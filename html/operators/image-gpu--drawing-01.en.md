@@ -6,7 +6,7 @@ Drawing and dispatch — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -44,14 +44,14 @@ DispatchSize:
 | `cb`, `render_pass`, `compute_pass` | Context/command buffer or pass in which the pipeline becomes current. |
 | `surface`, `blendMode`, `srcColorFactor`, `dstColorFactor`, `colorOperation`, `srcAlphaFactor`, `dstAlphaFactor`, `alphaOperation` | Surface/blend mode, source/destination factors and separate color/alpha operations. |
 
-- [`image\gpu\BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43668)
+- [`image.gpu\BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43668)
 
   Binds a compute pipeline on a command buffer for use in compute dispatch.
 
   **Call shape [`SDL_BindGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43668):**
 
   ```lm2
-  image\gpu\sdl\BindGPUComputePipeline(input_compute_pass input_compute_pipeline)
+  image.gpu\sdl\BindGPUComputePipeline(input_compute_pass input_compute_pipeline)
   ```
 
   <details>
@@ -71,14 +71,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44388)
+- [`image.gpu\BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44388)
 
   Binds a graphics pipeline on a render pass to be used in rendering.
 
   **Call shape [`SDL_BindGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44388):**
 
   ```lm2
-  image\gpu\sdl\BindGPUGraphicsPipeline(input_render_pass input_graphics_pipeline)
+  image.gpu\sdl\BindGPUGraphicsPipeline(input_render_pass input_graphics_pipeline)
   ```
 
   <details>
@@ -100,7 +100,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43098)
+- [`image.gpu\ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43098)
 
   Compose a custom blend mode for renderers.
 
@@ -110,7 +110,7 @@ DispatchSize:
   **Call shape [`SDL_ComposeCustomBlendMode`](../../docs/core_catalog/bindings/image.lm2#L43098):**
 
   ```lm2
-  image\gpu\sdl\ComposeCustomBlendMode(input_srcColorFactor input_dstColorFactor input_colorOperation input_srcAlphaFactor input_dstAlphaFactor input_alphaOperation)
+  image.gpu\sdl\ComposeCustomBlendMode(input_srcColorFactor input_dstColorFactor input_colorOperation input_srcAlphaFactor input_dstAlphaFactor input_alphaOperation)
   ```
 
   <details>
@@ -196,7 +196,7 @@ DispatchSize:
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\gpu\CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L44131)
+- [`image.gpu\CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L44131)
 
   Creates a pipeline object to be used in a compute workflow.
 
@@ -206,7 +206,7 @@ DispatchSize:
   **Call shape [`SDL_CreateGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L44131):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUComputePipeline(input_device input_createinfo)
+  image.gpu\sdl\CreateGPUComputePipeline(input_device input_createinfo)
   ```
 
   <details>
@@ -262,7 +262,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44146)
+- [`image.gpu\CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44146)
 
   Creates a pipeline object to be used in a graphics workflow.
 
@@ -272,7 +272,7 @@ DispatchSize:
   **Call shape [`SDL_CreateGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L44146):**
 
   ```lm2
-  image\gpu\sdl\CreateGPUGraphicsPipeline(input_device input_createinfo)
+  image.gpu\sdl\CreateGPUGraphicsPipeline(input_device input_createinfo)
   ```
 
   <details>
@@ -302,7 +302,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L45173)
+- [`image.gpu\CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L45173)
 
   Create custom GPU render state.
 
@@ -312,7 +312,7 @@ DispatchSize:
   **Call shape [`SDL_CreateGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L45173):**
 
   ```lm2
-  image\gpu\sdl\CreateGPURenderState(input_renderer input_createinfo)
+  image.gpu\sdl\CreateGPURenderState(input_renderer input_createinfo)
   ```
 
   <details>
@@ -339,7 +339,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L44041)
+- [`image.gpu\CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L44041)
 
   Create a 2D GPU rendering context.
 
@@ -349,7 +349,7 @@ DispatchSize:
   **Call shape [`SDL_CreateGPURenderer`](../../docs/core_catalog/bindings/image.lm2#L44041):**
 
   ```lm2
-  image\gpu\sdl\CreateGPURenderer(input_device input_window)
+  image.gpu\sdl\CreateGPURenderer(input_device input_window)
   ```
 
   <details>
@@ -389,7 +389,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L46673)
+- [`image.gpu\CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L46673)
 
   Create a 2D software rendering context for a surface.
 
@@ -399,7 +399,7 @@ DispatchSize:
   **Call shape [`SDL_CreateSoftwareRenderer`](../../docs/core_catalog/bindings/image.lm2#L46673):**
 
   ```lm2
-  image\gpu\sdl\CreateSoftwareRenderer(input_surface)
+  image.gpu\sdl\CreateSoftwareRenderer(input_surface)
   ```
 
   <details>
@@ -428,14 +428,14 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L46536)
+- [`image.gpu\DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L46536)
 
   Destroy custom GPU render state.
 
   **Call shape [`SDL_DestroyGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L46536):**
 
   ```lm2
-  image\gpu\sdl\DestroyGPURenderState(input_state)
+  image.gpu\sdl\DestroyGPURenderState(input_state)
   ```
 
   <details>
@@ -460,7 +460,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44732)
+- [`image.gpu\GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44732)
 
   Get the blend mode used for drawing operations.
 
@@ -470,7 +470,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44732):**
 
   ```lm2
-  image\gpu\sdl\GetRenderDrawBlendMode(input_renderer input_blendMode)
+  image.gpu\sdl\GetRenderDrawBlendMode(input_renderer input_blendMode)
   ```
 
   <a id="worked-capi_cbcc1d6bf4bf0137"></a>
@@ -480,7 +480,7 @@ DispatchSize:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
+  flag :native_bool image.gpu\sdl\GetRenderDrawBlendMode(renderer blendMode)
   if: flag
       matches += 1
   ```
@@ -508,14 +508,14 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43870)
+- [`image.gpu\ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43870)
 
   Frees the given compute pipeline as soon as it is safe to do so.
 
   **Call shape [`SDL_ReleaseGPUComputePipeline`](../../docs/core_catalog/bindings/image.lm2#L43870):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUComputePipeline(input_device input_compute_pipeline)
+  image.gpu\sdl\ReleaseGPUComputePipeline(input_device input_compute_pipeline)
   ```
 
   <details>
@@ -537,14 +537,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L43907)
+- [`image.gpu\ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L43907)
 
   Frees the given graphics pipeline as soon as it is safe to do so.
 
   **Call shape [`SDL_ReleaseGPUGraphicsPipeline`](../../docs/core_catalog/bindings/image.lm2#L43907):**
 
   ```lm2
-  image\gpu\sdl\ReleaseGPUGraphicsPipeline(input_device input_graphics_pipeline)
+  image.gpu\sdl\ReleaseGPUGraphicsPipeline(input_device input_graphics_pipeline)
   ```
 
   <details>
@@ -566,7 +566,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L44775)
+- [`image.gpu\SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L44775)
 
   Set custom GPU render state.
 
@@ -576,7 +576,7 @@ DispatchSize:
   **Call shape [`SDL_SetGPURenderState`](../../docs/core_catalog/bindings/image.lm2#L44775):**
 
   ```lm2
-  image\gpu\sdl\SetGPURenderState(input_renderer input_state)
+  image.gpu\sdl\SetGPURenderState(input_renderer input_state)
   ```
 
   <details>
@@ -602,7 +602,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44458)
+- [`image.gpu\SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44458)
 
   Set the blend mode used for drawing operations.
 
@@ -612,7 +612,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderDrawBlendMode`](../../docs/core_catalog/bindings/image.lm2#L44458):**
 
   ```lm2
-  image\gpu\sdl\SetRenderDrawBlendMode(input_renderer input_blendMode)
+  image.gpu\sdl\SetRenderDrawBlendMode(input_renderer input_blendMode)
   ```
 
   <details>
@@ -641,14 +641,14 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55281)
+- [`image.gpu\scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55281)
 
   record apply pipeline command
 
   **Call shape [`scb_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55281):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
+  image.gpu\sokol\scb_apply_pipeline(input_cb input_pip)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1363) · [LMX adapter: image.lm2:55274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55274)
@@ -674,7 +674,7 @@ DispatchSize:
 | `storage_buffer_bindings`, `storage_texture_bindings`, `num_storage_buffer_bindings`, `num_storage_texture_bindings` | Storage buffers/textures available to computation and binding count for each kind. |
 | `buf`, `buffer`, `indirect`, `offset` | Indirect-command buffer and byte offset. Indirect dispatch reads launch dimensions from this buffer. |
 
-- [`image\gpu\BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L43580)
+- [`image.gpu\BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L43580)
 
   Begins a compute pass on a command buffer.
 
@@ -683,7 +683,7 @@ DispatchSize:
   **Call shape [`SDL_BeginGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L43580):**
 
   ```lm2
-  image\gpu\sdl\BeginGPUComputePass(input_command_buffer input_storage_texture_bindings input_num_storage_texture_bindings input_storage_buffer_bindings input_num_storage_buffer_bindings)
+  image.gpu\sdl\BeginGPUComputePass(input_command_buffer input_storage_texture_bindings input_num_storage_texture_bindings input_storage_buffer_bindings input_num_storage_buffer_bindings)
   ```
 
   <details>
@@ -726,7 +726,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46397)
+- [`image.gpu\BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46397)
 
   Begins a copy pass on a command buffer.
 
@@ -735,7 +735,7 @@ DispatchSize:
   **Call shape [`SDL_BeginGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46397):**
 
   ```lm2
-  image\gpu\sdl\BeginGPUCopyPass(input_command_buffer)
+  image.gpu\sdl\BeginGPUCopyPass(input_command_buffer)
   ```
 
   <a id="worked-capi_d90731f649409bd1"></a>
@@ -744,7 +744,7 @@ DispatchSize:
   Save the address returned by `BeginGPUCopyPass` and check it before accessing the data.
 
   ```lm2
-  address :@image\gpu\sdl\SDL_GPUCopyPass image\gpu\sdl\BeginGPUCopyPass(command_buffer)
+  address :@image.gpu\sdl\SDL_GPUCopyPass image.gpu\sdl\BeginGPUCopyPass(command_buffer)
   hasAddress :int (address != 0)
   ```
 
@@ -775,14 +775,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L43594)
+- [`image.gpu\DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L43594)
 
   Dispatches compute work.
 
   **Call shape [`SDL_DispatchGPUCompute`](../../docs/core_catalog/bindings/image.lm2#L43594):**
 
   ```lm2
-  image\gpu\sdl\DispatchGPUCompute(input_compute_pass input_groupcount_x input_groupcount_y input_groupcount_z)
+  image.gpu\sdl\DispatchGPUCompute(input_compute_pass input_groupcount_x input_groupcount_y input_groupcount_z)
   ```
 
   <details>
@@ -809,14 +809,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L43656)
+- [`image.gpu\DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L43656)
 
   Dispatches compute work with parameters set from a buffer.
 
   **Call shape [`SDL_DispatchGPUComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L43656):**
 
   ```lm2
-  image\gpu\sdl\DispatchGPUComputeIndirect(input_compute_pass input_buffer input_offset)
+  image.gpu\sdl\DispatchGPUComputeIndirect(input_compute_pass input_buffer input_offset)
   ```
 
   <details>
@@ -845,14 +845,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L46429)
+- [`image.gpu\EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L46429)
 
   Ends the current compute pass.
 
   **Call shape [`SDL_EndGPUComputePass`](../../docs/core_catalog/bindings/image.lm2#L46429):**
 
   ```lm2
-  image\gpu\sdl\EndGPUComputePass(input_compute_pass)
+  image.gpu\sdl\EndGPUComputePass(input_compute_pass)
   ```
 
   <details>
@@ -875,14 +875,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46439)
+- [`image.gpu\EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46439)
 
   Ends the current copy pass.
 
   **Call shape [`SDL_EndGPUCopyPass`](../../docs/core_catalog/bindings/image.lm2#L46439):**
 
   ```lm2
-  image\gpu\sdl\EndGPUCopyPass(input_copy_pass)
+  image.gpu\sdl\EndGPUCopyPass(input_copy_pass)
   ```
 
   <details>
@@ -902,12 +902,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L9301)
+- [`image.gpu\glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L9301)
 
   **Call shape [`glDispatchCompute`](../../docs/core_catalog/bindings/image.lm2#L9301):**
 
   ```lm2
-  image\gpu\sdl\glDispatchCompute(input_num_groups_x input_num_groups_y input_num_groups_z)
+  image.gpu\sdl\glDispatchCompute(input_num_groups_x input_num_groups_y input_num_groups_z)
   ```
 
   Source: [SDL_opengl_glext.h:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2771) · [LMX adapter: image.lm2:9294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9294) · [glDispatchCompute.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDispatchCompute.xml)
@@ -918,12 +918,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L9290)
+- [`image.gpu\glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L9290)
 
   **Call shape [`glDispatchComputeGroupSizeARB`](../../docs/core_catalog/bindings/image.lm2#L9290):**
 
   ```lm2
-  image\gpu\sdl\glDispatchComputeGroupSizeARB(input_num_groups_x input_num_groups_y input_num_groups_z input_group_size_x input_group_size_y input_group_size_z)
+  image.gpu\sdl\glDispatchComputeGroupSizeARB(input_num_groups_x input_num_groups_y input_num_groups_z input_group_size_x input_group_size_y input_group_size_z)
   ```
 
   Source: [SDL_opengl_glext.h:3314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3314) · [LMX adapter: image.lm2:9280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9280) · [gl.xml:11171](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11171)
@@ -934,12 +934,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L8124)
+- [`image.gpu\glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L8124)
 
   **Call shape [`glDispatchComputeIndirect`](../../docs/core_catalog/bindings/image.lm2#L8124):**
 
   ```lm2
-  image\gpu\sdl\glDispatchComputeIndirect(input_indirect)
+  image.gpu\sdl\glDispatchComputeIndirect(input_indirect)
   ```
 
   Source: [SDL_opengl_glext.h:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2772) · [LMX adapter: image.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8118) · [glDispatchComputeIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDispatchComputeIndirect.xml)
@@ -950,14 +950,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L55177)
+- [`image.gpu\scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L55177)
 
   record dispatch command
 
   **Call shape [`scb_dispatch`](../../docs/core_catalog/bindings/image.lm2#L55177):**
 
   ```lm2
-  image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
+  image.gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1425) · [LMX adapter: image.lm2:55168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55168)
@@ -970,14 +970,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55261)
+- [`image.gpu\scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55261)
 
   record dispatch-indirect command
 
   **Call shape [`scb_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55261):**
 
   ```lm2
-  image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
+  image.gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1435) · [LMX adapter: image.lm2:55252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55252)
@@ -1002,12 +1002,12 @@ DispatchSize:
 | `drawcount`, `drawCount`, `maxdrawcount`, `maxDrawCount`, `primcount`, `stride` | Command count or count-buffer offset, maximum count and record stride in bytes. In *IndirectCount, drawcount is the count’s parameter-buffer offset. |
 | `vertexBufferCount` | Vertex-buffer description count included in each bindless command. |
 
-- [`image\gpu\glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24405)
+- [`image.gpu\glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24405)
 
   **Call shape [`glDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24405):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysIndirect(input_mode input_indirect)
+  image.gpu\sdl\glDrawArraysIndirect(input_mode input_indirect)
   ```
 
   Source: [SDL_opengl_glext.h:2060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2060) · [LMX adapter: image.lm2:24395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24395) · [glDrawArraysIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysIndirect.xml)
@@ -1018,12 +1018,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15758)
+- [`image.gpu\glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15758)
 
   **Call shape [`glDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15758):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsIndirect(input_mode input_type input_indirect)
+  image.gpu\sdl\glDrawElementsIndirect(input_mode input_type input_indirect)
   ```
 
   Source: [SDL_opengl_glext.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2061) · [LMX adapter: image.lm2:15747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15747) · [glDrawElementsIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsIndirect.xml)
@@ -1034,12 +1034,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L8129)
+- [`image.gpu\glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L8129)
 
   **Call shape [`glDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L8129):**
 
   ```lm2
-  image\gpu\sdl\glDrawMeshTasksIndirectNV(input_indirect)
+  image.gpu\sdl\glDrawMeshTasksIndirectNV(input_indirect)
   ```
 
   Source: [SDL_opengl_glext.h:10750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10750) · [LMX adapter: image.lm2:8118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8118) · [gl.xml:11518](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11518)
@@ -1050,12 +1050,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24508)
+- [`image.gpu\glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24508)
 
   **Call shape [`glMultiDrawArraysIndirect`](../../docs/core_catalog/bindings/image.lm2#L24508):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirect(input_mode input_indirect input_drawcount input_stride)
+  image.gpu\sdl\glMultiDrawArraysIndirect(input_mode input_indirect input_drawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2783) · [LMX adapter: image.lm2:24495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24495) · [glMultiDrawArraysIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArraysIndirect.xml)
@@ -1066,12 +1066,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L24542)
+- [`image.gpu\glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L24542)
 
   **Call shape [`glMultiDrawArraysIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L24542):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectAMD(input_mode input_indirect input_primcount input_stride)
+  image.gpu\sdl\glMultiDrawArraysIndirectAMD(input_mode input_indirect input_primcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:5917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5917) · [LMX adapter: image.lm2:24529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24529) · [glMultiDrawArraysIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArraysIndirect.xml)
@@ -1082,12 +1082,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L24579)
+- [`image.gpu\glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L24579)
 
   **Call shape [`glMultiDrawArraysIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L24579):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectBindlessCountNV(input_mode input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
+  image.gpu\sdl\glMultiDrawArraysIndirectBindlessCountNV(input_mode input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
   ```
 
   Source: [SDL_opengl_glext.h:9877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9877) · [LMX adapter: image.lm2:24565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24565) · [gl.xml:18092](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18092)
@@ -1098,12 +1098,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L24560)
+- [`image.gpu\glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L24560)
 
   **Call shape [`glMultiDrawArraysIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L24560):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectBindlessNV(input_mode input_indirect input_drawCount input_stride input_vertexBufferCount)
+  image.gpu\sdl\glMultiDrawArraysIndirectBindlessNV(input_mode input_indirect input_drawCount input_stride input_vertexBufferCount)
   ```
 
   Source: [SDL_opengl_glext.h:9867](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9867) · [LMX adapter: image.lm2:24547](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24547) · [gl.xml:18101](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18101)
@@ -1114,12 +1114,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L24476)
+- [`image.gpu\glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L24476)
 
   **Call shape [`glMultiDrawArraysIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L24476):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectCount(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
+  image.gpu\sdl\glMultiDrawArraysIndirectCount(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:3172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3172) · [LMX adapter: image.lm2:24459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24459) · [glMultiDrawArraysIndirectCount.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArraysIndirectCount.xml)
@@ -1130,12 +1130,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L24490)
+- [`image.gpu\glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L24490)
 
   **Call shape [`glMultiDrawArraysIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L24490):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectCountARB(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
+  image.gpu\sdl\glMultiDrawArraysIndirectCountARB(input_mode input_indirect input_drawcount input_maxdrawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:3908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3908) · [LMX adapter: image.lm2:24459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24459) · [glMultiDrawArraysIndirectCount.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArraysIndirectCount.xml)
@@ -1146,12 +1146,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L24525)
+- [`image.gpu\glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L24525)
 
   **Call shape [`glMultiDrawArraysIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L24525):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysIndirectEXT(input_mode input_indirect input_drawcount input_stride)
+  image.gpu\sdl\glMultiDrawArraysIndirectEXT(input_mode input_indirect input_drawcount input_stride)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1630) · [LMX adapter: image.lm2:24512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24512) · [glMultiDrawArraysIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArraysIndirect.xml)
@@ -1162,12 +1162,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15818)
+- [`image.gpu\glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15818)
 
   **Call shape [`glMultiDrawElementsIndirect`](../../docs/core_catalog/bindings/image.lm2#L15818):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirect(input_mode input_type input_indirect input_drawcount input_stride)
+  image.gpu\sdl\glMultiDrawElementsIndirect(input_mode input_type input_indirect input_drawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2784) · [LMX adapter: image.lm2:15803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15803) · [glMultiDrawElementsIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElementsIndirect.xml)
@@ -1178,12 +1178,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L15856)
+- [`image.gpu\glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L15856)
 
   **Call shape [`glMultiDrawElementsIndirectAMD`](../../docs/core_catalog/bindings/image.lm2#L15856):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectAMD(input_mode input_type input_indirect input_primcount input_stride)
+  image.gpu\sdl\glMultiDrawElementsIndirectAMD(input_mode input_type input_indirect input_primcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:5918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5918) · [LMX adapter: image.lm2:15841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15841) · [glMultiDrawElementsIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElementsIndirect.xml)
@@ -1194,12 +1194,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L15895)
+- [`image.gpu\glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L15895)
 
   **Call shape [`glMultiDrawElementsIndirectBindlessCountNV`](../../docs/core_catalog/bindings/image.lm2#L15895):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectBindlessCountNV(input_mode input_type input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
+  image.gpu\sdl\glMultiDrawElementsIndirectBindlessCountNV(input_mode input_type input_indirect input_drawCount input_maxDrawCount input_stride input_vertexBufferCount)
   ```
 
   Source: [SDL_opengl_glext.h:9878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9878) · [LMX adapter: image.lm2:15880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15880) · [gl.xml:18194](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18194)
@@ -1210,12 +1210,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L15875)
+- [`image.gpu\glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L15875)
 
   **Call shape [`glMultiDrawElementsIndirectBindlessNV`](../../docs/core_catalog/bindings/image.lm2#L15875):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectBindlessNV(input_mode input_type input_indirect input_drawCount input_stride input_vertexBufferCount)
+  image.gpu\sdl\glMultiDrawElementsIndirectBindlessNV(input_mode input_type input_indirect input_drawCount input_stride input_vertexBufferCount)
   ```
 
   Source: [SDL_opengl_glext.h:9868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9868) · [LMX adapter: image.lm2:15861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15861) · [gl.xml:18204](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18204)
@@ -1226,12 +1226,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L15782)
+- [`image.gpu\glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L15782)
 
   **Call shape [`glMultiDrawElementsIndirectCount`](../../docs/core_catalog/bindings/image.lm2#L15782):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectCount(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
+  image.gpu\sdl\glMultiDrawElementsIndirectCount(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:3173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3173) · [LMX adapter: image.lm2:15763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15763) · [glMultiDrawElementsIndirectCount.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElementsIndirectCount.xml)
@@ -1242,12 +1242,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L15798)
+- [`image.gpu\glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L15798)
 
   **Call shape [`glMultiDrawElementsIndirectCountARB`](../../docs/core_catalog/bindings/image.lm2#L15798):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectCountARB(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
+  image.gpu\sdl\glMultiDrawElementsIndirectCountARB(input_mode input_type input_indirect input_drawcount input_maxdrawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:3909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3909) · [LMX adapter: image.lm2:15763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15763) · [glMultiDrawElementsIndirectCount.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElementsIndirectCount.xml)
@@ -1258,12 +1258,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L15837)
+- [`image.gpu\glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L15837)
 
   **Call shape [`glMultiDrawElementsIndirectEXT`](../../docs/core_catalog/bindings/image.lm2#L15837):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsIndirectEXT(input_mode input_type input_indirect input_drawcount input_stride)
+  image.gpu\sdl\glMultiDrawElementsIndirectEXT(input_mode input_type input_indirect input_drawcount input_stride)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1631) · [LMX adapter: image.lm2:15822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15822) · [glMultiDrawElementsIndirect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElementsIndirect.xml)
@@ -1274,12 +1274,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L28382)
+- [`image.gpu\glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L28382)
 
   **Call shape [`glMultiDrawMeshTasksIndirectCountNV`](../../docs/core_catalog/bindings/image.lm2#L28382):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(input_indirect input_drawcount input_maxdrawcount input_stride)
+  image.gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(input_indirect input_drawcount input_maxdrawcount input_stride)
   ```
 
   <a id="worked-capi_51832bbad143ef43"></a>
@@ -1289,7 +1289,7 @@ DispatchSize:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(indirect drawcount maxdrawcount stride)
+      image.gpu\sdl\glMultiDrawMeshTasksIndirectCountNV(indirect drawcount maxdrawcount stride)
       calls += 1
   ```
 
@@ -1303,12 +1303,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L28395)
+- [`image.gpu\glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L28395)
 
   **Call shape [`glMultiDrawMeshTasksIndirectNV`](../../docs/core_catalog/bindings/image.lm2#L28395):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawMeshTasksIndirectNV(input_indirect input_drawcount input_stride)
+  image.gpu\sdl\glMultiDrawMeshTasksIndirectNV(input_indirect input_drawcount input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:10751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10751) · [LMX adapter: image.lm2:28387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28387) · [gl.xml:18247](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18247)
@@ -1319,14 +1319,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55269)
+- [`image.gpu\scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55269)
 
   record draw-indirect command
 
   **Call shape [`scb_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55269):**
 
   ```lm2
-  image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
+  image.gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1415) · [LMX adapter: image.lm2:55252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55252)
@@ -1357,7 +1357,7 @@ DispatchSize:
 | `buf`, `buffer`, `indirects`, `drawcount`, `primcount`, `modestride`, `sizes`, `size`, `list`, `segment`, `states`, `fbos`, `event` | Buffer/batch-command array, count/stride and framebuffer states; event receives an extension completion marker. |
 | `src`, `dst`, `pixels`, `format`, `pname`, `value`, `mask`, `preserveMask` | Pixel source/destination, format, selected state and clear/preserve masks; s specifies uniform Sokol scaling. |
 
-- [`image\gpu\ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L44747)
+- [`image.gpu\ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L44747)
 
   Convert the coordinates in an event to render coordinates.
 
@@ -1367,7 +1367,7 @@ DispatchSize:
   **Call shape [`SDL_ConvertEventToRenderCoordinates`](../../docs/core_catalog/bindings/image.lm2#L44747):**
 
   ```lm2
-  image\gpu\sdl\ConvertEventToRenderCoordinates(input_renderer input_event)
+  image.gpu\sdl\ConvertEventToRenderCoordinates(input_renderer input_event)
   ```
 
   <details>
@@ -1411,14 +1411,14 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L46516)
+- [`image.gpu\GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L46516)
 
   Call this to suspend GPU operation on Xbox when you receive the SDL_EVENT_DID_ENTER_BACKGROUND event.
 
   **Call shape [`SDL_GDKSuspendGPU`](../../docs/core_catalog/bindings/image.lm2#L46516):**
 
   ```lm2
-  image\gpu\sdl\GDKSuspendGPU(input_device)
+  image.gpu\sdl\GDKSuspendGPU(input_device)
   ```
 
   <details>
@@ -1443,7 +1443,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45287)
+- [`image.gpu\GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45287)
 
   Get the current output size in pixels of a rendering context.
 
@@ -1453,7 +1453,7 @@ DispatchSize:
   **Call shape [`SDL_GetCurrentRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45287):**
 
   ```lm2
-  image\gpu\sdl\GetCurrentRenderOutputSize(input_renderer input_w input_h)
+  image.gpu\sdl\GetCurrentRenderOutputSize(input_renderer input_w input_h)
   ```
 
   <details>
@@ -1483,7 +1483,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L44790)
+- [`image.gpu\GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L44790)
 
   Get the clip rectangle for the current target.
 
@@ -1493,7 +1493,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L44790):**
 
   ```lm2
-  image\gpu\sdl\GetRenderClipRect(input_renderer input_rect)
+  image.gpu\sdl\GetRenderClipRect(input_renderer input_rect)
   ```
 
   <details>
@@ -1521,7 +1521,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L45225)
+- [`image.gpu\GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L45225)
 
   Get the color scale used for render operations.
 
@@ -1531,7 +1531,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L45225):**
 
   ```lm2
-  image\gpu\sdl\GetRenderColorScale(input_renderer input_scale)
+  image.gpu\sdl\GetRenderColorScale(input_renderer input_scale)
   ```
 
   <details>
@@ -1555,7 +1555,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L45086)
+- [`image.gpu\GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L45086)
 
   Get the color used for drawing operations (Rect, Line and Clear).
 
@@ -1565,7 +1565,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L45086):**
 
   ```lm2
-  image\gpu\sdl\GetRenderDrawColor(input_renderer input_r input_g input_b input_a)
+  image.gpu\sdl\GetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1590,7 +1590,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L45257)
+- [`image.gpu\GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L45257)
 
   Get the color used for drawing operations (Rect, Line and Clear).
 
@@ -1600,7 +1600,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L45257):**
 
   ```lm2
-  image\gpu\sdl\GetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
+  image.gpu\sdl\GetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1625,7 +1625,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L45313)
+- [`image.gpu\GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L45313)
 
   Get device independent resolution and presentation mode for rendering.
 
@@ -1635,7 +1635,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L45313):**
 
   ```lm2
-  image\gpu\sdl\GetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
+  image.gpu\sdl\GetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
 
   <details>
@@ -1665,7 +1665,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L44761)
+- [`image.gpu\GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L44761)
 
   Get the final presentation rectangle for rendering.
 
@@ -1675,7 +1675,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderLogicalPresentationRect`](../../docs/core_catalog/bindings/image.lm2#L44761):**
 
   ```lm2
-  image\gpu\sdl\GetRenderLogicalPresentationRect(input_renderer input_rect)
+  image.gpu\sdl\GetRenderLogicalPresentationRect(input_renderer input_rect)
   ```
 
   <details>
@@ -1707,7 +1707,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45296)
+- [`image.gpu\GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45296)
 
   Get the output size in pixels of a rendering context.
 
@@ -1717,7 +1717,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderOutputSize`](../../docs/core_catalog/bindings/image.lm2#L45296):**
 
   ```lm2
-  image\gpu\sdl\GetRenderOutputSize(input_renderer input_w input_h)
+  image.gpu\sdl\GetRenderOutputSize(input_renderer input_w input_h)
   ```
 
   <details>
@@ -1747,7 +1747,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L44798)
+- [`image.gpu\GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L44798)
 
   Get the safe area for rendering within the current viewport.
 
@@ -1757,7 +1757,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderSafeArea`](../../docs/core_catalog/bindings/image.lm2#L44798):**
 
   ```lm2
-  image\gpu\sdl\GetRenderSafeArea(input_renderer input_rect)
+  image.gpu\sdl\GetRenderSafeArea(input_renderer input_rect)
   ```
 
   <details>
@@ -1786,7 +1786,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L45240)
+- [`image.gpu\GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L45240)
 
   Get the drawing scale for the current target.
 
@@ -1796,7 +1796,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L45240):**
 
   ```lm2
-  image\gpu\sdl\GetRenderScale(input_renderer input_scaleX input_scaleY)
+  image.gpu\sdl\GetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
   <details>
@@ -1823,7 +1823,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L44806)
+- [`image.gpu\GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L44806)
 
   Get the drawing area for the current target.
 
@@ -1833,7 +1833,7 @@ DispatchSize:
   **Call shape [`SDL_GetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L44806):**
 
   ```lm2
-  image\gpu\sdl\GetRenderViewport(input_renderer input_rect)
+  image.gpu\sdl\GetRenderViewport(input_renderer input_rect)
   ```
 
   <details>
@@ -1861,7 +1861,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderClear`](../../docs/core_catalog/bindings/image.lm2#L46577)
+- [`image.gpu\RenderClear`](../../docs/core_catalog/bindings/image.lm2#L46577)
 
   Clear the current rendering target with the drawing color.
 
@@ -1871,7 +1871,7 @@ DispatchSize:
   **Call shape [`SDL_RenderClear`](../../docs/core_catalog/bindings/image.lm2#L46577):**
 
   ```lm2
-  image\gpu\sdl\RenderClear(input_renderer)
+  image.gpu\sdl\RenderClear(input_renderer)
   ```
 
   <a id="worked-capi_5f5015589b2b37a7"></a>
@@ -1881,7 +1881,7 @@ DispatchSize:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\RenderClear(renderer)
+  flag :native_bool image.gpu\sdl\RenderClear(renderer)
   if: flag
       matches += 1
   ```
@@ -1914,7 +1914,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L46584)
+- [`image.gpu\RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L46584)
 
   Get whether clipping is enabled on the given render target.
 
@@ -1924,7 +1924,7 @@ DispatchSize:
   **Call shape [`SDL_RenderClipEnabled`](../../docs/core_catalog/bindings/image.lm2#L46584):**
 
   ```lm2
-  image\gpu\sdl\RenderClipEnabled(input_renderer)
+  image.gpu\sdl\RenderClipEnabled(input_renderer)
   ```
 
   <details>
@@ -1952,7 +1952,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L45125)
+- [`image.gpu\RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L45125)
 
   Fill a rectangle on the current rendering target with the drawing color at subpixel precision.
 
@@ -1962,7 +1962,7 @@ DispatchSize:
   **Call shape [`SDL_RenderFillRect`](../../docs/core_catalog/bindings/image.lm2#L45125):**
 
   ```lm2
-  image\gpu\sdl\RenderFillRect(input_renderer input_rect)
+  image.gpu\sdl\RenderFillRect(input_renderer input_rect)
   ```
 
   <details>
@@ -1986,7 +1986,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L45150)
+- [`image.gpu\RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L45150)
 
   Fill some number of rectangles on the current rendering target with the drawing color at subpixel precision.
 
@@ -1996,7 +1996,7 @@ DispatchSize:
   **Call shape [`SDL_RenderFillRects`](../../docs/core_catalog/bindings/image.lm2#L45150):**
 
   ```lm2
-  image\gpu\sdl\RenderFillRects(input_renderer input_rects input_count)
+  image.gpu\sdl\RenderFillRects(input_renderer input_rects input_count)
   ```
 
   <details>
@@ -2020,7 +2020,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L45068)
+- [`image.gpu\RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L45068)
 
   Render a list of triangles, optionally using a texture and indices into the vertex array Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored).
 
@@ -2030,7 +2030,7 @@ DispatchSize:
   **Call shape [`SDL_RenderGeometry`](../../docs/core_catalog/bindings/image.lm2#L45068):**
 
   ```lm2
-  image\gpu\sdl\RenderGeometry(input_renderer input_texture input_vertices input_num_vertices input_indices input_num_indices)
+  image.gpu\sdl\RenderGeometry(input_renderer input_texture input_vertices input_num_vertices input_indices input_num_indices)
   ```
 
   <details>
@@ -2055,7 +2055,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L44901)
+- [`image.gpu\RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L44901)
 
   Render a list of triangles, optionally using a texture and indices into the vertex arrays Color and alpha modulation is done per vertex (SDL_SetTextureColorMod and SDL_SetTextureAlphaMod are ignored).
 
@@ -2065,7 +2065,7 @@ DispatchSize:
   **Call shape [`SDL_RenderGeometryRaw`](../../docs/core_catalog/bindings/image.lm2#L44901):**
 
   ```lm2
-  image\gpu\sdl\RenderGeometryRaw(input_renderer input_texture input_xy input_xy_stride input_color input_color_stride input_uv input_uv_stride input_num_vertices input_indices input_num_indices input_size_indices)
+  image.gpu\sdl\RenderGeometryRaw(input_renderer input_texture input_xy input_xy_stride input_color input_color_stride input_uv input_uv_stride input_num_vertices input_indices input_num_indices input_size_indices)
   ```
 
   <details>
@@ -2090,7 +2090,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderLine`](../../docs/core_catalog/bindings/image.lm2#L44652)
+- [`image.gpu\RenderLine`](../../docs/core_catalog/bindings/image.lm2#L44652)
 
   Draw a line on the current rendering target at subpixel precision.
 
@@ -2100,7 +2100,7 @@ DispatchSize:
   **Call shape [`SDL_RenderLine`](../../docs/core_catalog/bindings/image.lm2#L44652):**
 
   ```lm2
-  image\gpu\sdl\RenderLine(input_renderer input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\RenderLine(input_renderer input_x1 input_y1 input_x2 input_y2)
   ```
 
   <details>
@@ -2124,7 +2124,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderLines`](../../docs/core_catalog/bindings/image.lm2#L45102)
+- [`image.gpu\RenderLines`](../../docs/core_catalog/bindings/image.lm2#L45102)
 
   Draw a series of connected lines on the current rendering target at subpixel precision.
 
@@ -2134,7 +2134,7 @@ DispatchSize:
   **Call shape [`SDL_RenderLines`](../../docs/core_catalog/bindings/image.lm2#L45102):**
 
   ```lm2
-  image\gpu\sdl\RenderLines(input_renderer input_points input_count)
+  image.gpu\sdl\RenderLines(input_renderer input_points input_count)
   ```
 
   <details>
@@ -2158,7 +2158,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L44601)
+- [`image.gpu\RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L44601)
 
   Draw a point on the current rendering target at subpixel precision.
 
@@ -2168,7 +2168,7 @@ DispatchSize:
   **Call shape [`SDL_RenderPoint`](../../docs/core_catalog/bindings/image.lm2#L44601):**
 
   ```lm2
-  image\gpu\sdl\RenderPoint(input_renderer input_x input_y)
+  image.gpu\sdl\RenderPoint(input_renderer input_x input_y)
   ```
 
   <details>
@@ -2192,7 +2192,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L45111)
+- [`image.gpu\RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L45111)
 
   Draw multiple points on the current rendering target at subpixel precision.
 
@@ -2202,7 +2202,7 @@ DispatchSize:
   **Call shape [`SDL_RenderPoints`](../../docs/core_catalog/bindings/image.lm2#L45111):**
 
   ```lm2
-  image\gpu\sdl\RenderPoints(input_renderer input_points input_count)
+  image.gpu\sdl\RenderPoints(input_renderer input_points input_count)
   ```
 
   <details>
@@ -2226,7 +2226,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L46591)
+- [`image.gpu\RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L46591)
 
   Update the screen with any rendering performed since the previous call.
 
@@ -2236,7 +2236,7 @@ DispatchSize:
   **Call shape [`SDL_RenderPresent`](../../docs/core_catalog/bindings/image.lm2#L46591):**
 
   ```lm2
-  image\gpu\sdl\RenderPresent(input_renderer)
+  image.gpu\sdl\RenderPresent(input_renderer)
   ```
 
   <details>
@@ -2294,7 +2294,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L45211)
+- [`image.gpu\RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L45211)
 
   Read pixels from the current rendering target.
 
@@ -2304,7 +2304,7 @@ DispatchSize:
   **Call shape [`SDL_RenderReadPixels`](../../docs/core_catalog/bindings/image.lm2#L45211):**
 
   ```lm2
-  image\gpu\sdl\RenderReadPixels(input_renderer input_rect)
+  image.gpu\sdl\RenderReadPixels(input_renderer input_rect)
   ```
 
   <details>
@@ -2337,7 +2337,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderRect`](../../docs/core_catalog/bindings/image.lm2#L45134)
+- [`image.gpu\RenderRect`](../../docs/core_catalog/bindings/image.lm2#L45134)
 
   Draw a rectangle on the current rendering target at subpixel precision.
 
@@ -2347,7 +2347,7 @@ DispatchSize:
   **Call shape [`SDL_RenderRect`](../../docs/core_catalog/bindings/image.lm2#L45134):**
 
   ```lm2
-  image\gpu\sdl\RenderRect(input_renderer input_rect)
+  image.gpu\sdl\RenderRect(input_renderer input_rect)
   ```
 
   <details>
@@ -2371,7 +2371,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderRects`](../../docs/core_catalog/bindings/image.lm2#L45159)
+- [`image.gpu\RenderRects`](../../docs/core_catalog/bindings/image.lm2#L45159)
 
   Draw some number of rectangles on the current rendering target at subpixel precision.
 
@@ -2381,7 +2381,7 @@ DispatchSize:
   **Call shape [`SDL_RenderRects`](../../docs/core_catalog/bindings/image.lm2#L45159):**
 
   ```lm2
-  image\gpu\sdl\RenderRects(input_renderer input_rects input_count)
+  image.gpu\sdl\RenderRects(input_renderer input_rects input_count)
   ```
 
   <details>
@@ -2405,7 +2405,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L46599)
+- [`image.gpu\RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L46599)
 
   Return whether an explicit rectangle was set as the viewport.
 
@@ -2415,7 +2415,7 @@ DispatchSize:
   **Call shape [`SDL_RenderViewportSet`](../../docs/core_catalog/bindings/image.lm2#L46599):**
 
   ```lm2
-  image\gpu\sdl\RenderViewportSet(input_renderer)
+  image.gpu\sdl\RenderViewportSet(input_renderer)
   ```
 
   <details>
@@ -2446,14 +2446,14 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L44215)
+- [`image.gpu\SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L44215)
 
   Sets the current blend constants on a command buffer.
 
   **Call shape [`SDL_SetGPUBlendConstants`](../../docs/core_catalog/bindings/image.lm2#L44215):**
 
   ```lm2
-  image\gpu\sdl\SetGPUBlendConstants(input_render_pass input_blend_constants)
+  image.gpu\sdl\SetGPUBlendConstants(input_render_pass input_blend_constants)
   ```
 
   <details>
@@ -2476,7 +2476,7 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L45188)
+- [`image.gpu\SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L45188)
 
   Set the clip rectangle for rendering on the specified target.
 
@@ -2486,7 +2486,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderClipRect`](../../docs/core_catalog/bindings/image.lm2#L45188):**
 
   ```lm2
-  image\gpu\sdl\SetRenderClipRect(input_renderer input_rect)
+  image.gpu\sdl\SetRenderClipRect(input_renderer input_rect)
   ```
 
   <details>
@@ -2514,7 +2514,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L44572)
+- [`image.gpu\SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L44572)
 
   Set the color scale used for render operations.
 
@@ -2524,7 +2524,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderColorScale`](../../docs/core_catalog/bindings/image.lm2#L44572):**
 
   ```lm2
-  image\gpu\sdl\SetRenderColorScale(input_renderer input_scale)
+  image.gpu\sdl\SetRenderColorScale(input_renderer input_scale)
   ```
 
   <details>
@@ -2556,7 +2556,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L44558)
+- [`image.gpu\SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L44558)
 
   Set the color used for drawing operations.
 
@@ -2566,7 +2566,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderDrawColor`](../../docs/core_catalog/bindings/image.lm2#L44558):**
 
   ```lm2
-  image\gpu\sdl\SetRenderDrawColor(input_renderer input_r input_g input_b input_a)
+  image.gpu\sdl\SetRenderDrawColor(input_renderer input_r input_g input_b input_a)
   ```
 
   <details>
@@ -2594,7 +2594,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L44636)
+- [`image.gpu\SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L44636)
 
   Set the color used for drawing operations (Rect, Line and Clear).
 
@@ -2604,7 +2604,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderDrawColorFloat`](../../docs/core_catalog/bindings/image.lm2#L44636):**
 
   ```lm2
-  image\gpu\sdl\SetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
+  image.gpu\sdl\SetRenderDrawColorFloat(input_renderer input_r input_g input_b input_a)
   ```
 
   <details>
@@ -2632,7 +2632,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L44718)
+- [`image.gpu\SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L44718)
 
   Set a device-independent resolution and presentation mode for rendering.
 
@@ -2642,7 +2642,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderLogicalPresentation`](../../docs/core_catalog/bindings/image.lm2#L44718):**
 
   ```lm2
-  image\gpu\sdl\SetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
+  image.gpu\sdl\SetRenderLogicalPresentation(input_renderer input_w input_h input_mode)
   ```
 
   <details>
@@ -2695,7 +2695,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L44587)
+- [`image.gpu\SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L44587)
 
   Set the drawing scale for rendering on the current target.
 
@@ -2705,7 +2705,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderScale`](../../docs/core_catalog/bindings/image.lm2#L44587):**
 
   ```lm2
-  image\gpu\sdl\SetRenderScale(input_renderer input_scaleX input_scaleY)
+  image.gpu\sdl\SetRenderScale(input_renderer input_scaleX input_scaleY)
   ```
 
   <details>
@@ -2740,7 +2740,7 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L45197)
+- [`image.gpu\SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L45197)
 
   Set the drawing area for rendering on the current target.
 
@@ -2750,7 +2750,7 @@ DispatchSize:
   **Call shape [`SDL_SetRenderViewport`](../../docs/core_catalog/bindings/image.lm2#L45197):**
 
   ```lm2
-  image\gpu\sdl\SetRenderViewport(input_renderer input_rect)
+  image.gpu\sdl\SetRenderViewport(input_renderer input_rect)
   ```
 
   <details>
@@ -2784,12 +2784,12 @@ DispatchSize:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L5061)
+- [`image.gpu\glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L5061)
 
   **Call shape [`glBlendColor`](../../docs/core_catalog/bindings/image.lm2#L5061):**
 
   ```lm2
-  image\gpu\sdl\glBlendColor(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glBlendColor(input_red input_green input_blue input_alpha)
   ```
 
   Source: [SDL_opengl.h:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2406) · [LMX adapter: image.lm2:5053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5053) · [glBlendColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendColor.xml)
@@ -2800,12 +2800,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L6997)
+- [`image.gpu\glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L6997)
 
   **Call shape [`glBlendColorEXT`](../../docs/core_catalog/bindings/image.lm2#L6997):**
 
   ```lm2
-  image\gpu\sdl\glBlendColorEXT(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glBlendColorEXT(input_red input_green input_blue input_alpha)
   ```
 
   Source: [SDL_opengl_glext.h:6828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6828) · [LMX adapter: image.lm2:6989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6989) · [glBlendColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendColor.xml)
@@ -2816,12 +2816,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6484)
+- [`image.gpu\glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6484)
 
   **Call shape [`glBlendColorxOES`](../../docs/core_catalog/bindings/image.lm2#L6484):**
 
   ```lm2
-  image\gpu\sdl\glBlendColorxOES(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glBlendColorxOES(input_red input_green input_blue input_alpha)
   ```
 
   Source: [SDL_opengl_glext.h:5562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5562) · [LMX adapter: image.lm2:6472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6472) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2832,12 +2832,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L5802)
+- [`image.gpu\glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L5802)
 
   **Call shape [`glBlendEquation`](../../docs/core_catalog/bindings/image.lm2#L5802):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquation(input_mode)
+  image.gpu\sdl\glBlendEquation(input_mode)
   ```
 
   Source: [SDL_opengl.h:2404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2404) · [LMX adapter: image.lm2:5788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5788) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -2848,12 +2848,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L5744)
+- [`image.gpu\glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L5744)
 
   **Call shape [`glBlendEquationEXT`](../../docs/core_catalog/bindings/image.lm2#L5744):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationEXT(input_mode)
+  image.gpu\sdl\glBlendEquationEXT(input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:6866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6866) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5728) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -2864,12 +2864,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30394)
+- [`image.gpu\glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30394)
 
   **Call shape [`glBlendEquationIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30394):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationIndexedAMD(input_buf input_mode)
+  image.gpu\sdl\glBlendEquationIndexedAMD(input_buf input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:5739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5739) · [LMX adapter: image.lm2:30385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30385) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -2880,12 +2880,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L5705)
+- [`image.gpu\glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L5705)
 
   **Call shape [`glBlendEquationSeparate`](../../docs/core_catalog/bindings/image.lm2#L5705):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparate(input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparate(input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:1040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1040) · [LMX adapter: image.lm2:5696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5696) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2896,12 +2896,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L5714)
+- [`image.gpu\glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L5714)
 
   **Call shape [`glBlendEquationSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L5714):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparateEXT(input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparateEXT(input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:6838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6838) · [LMX adapter: image.lm2:5696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5696) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2912,12 +2912,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30808)
+- [`image.gpu\glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30808)
 
   **Call shape [`glBlendEquationSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30808):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparateIndexedAMD(input_buf input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparateIndexedAMD(input_buf input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:5740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5740) · [LMX adapter: image.lm2:30796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30796) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2928,12 +2928,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30819)
+- [`image.gpu\glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30819)
 
   **Call shape [`glBlendEquationSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30819):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparatei(input_buf input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparatei(input_buf input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:2057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2057) · [LMX adapter: image.lm2:30796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30796) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2944,12 +2944,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30830)
+- [`image.gpu\glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30830)
 
   **Call shape [`glBlendEquationSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30830):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparateiARB(input_buf input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparateiARB(input_buf input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:3433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3433) · [LMX adapter: image.lm2:30796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30796) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2960,12 +2960,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30846)
+- [`image.gpu\glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30846)
 
   **Call shape [`glBlendEquationSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30846):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparateiEXT(input_buf input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparateiEXT(input_buf input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1367) · [LMX adapter: image.lm2:30834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30834) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2976,12 +2976,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L30857)
+- [`image.gpu\glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L30857)
 
   **Call shape [`glBlendEquationSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L30857):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationSeparateiOES(input_buf input_modeRGB input_modeAlpha)
+  image.gpu\sdl\glBlendEquationSeparateiOES(input_buf input_modeRGB input_modeAlpha)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-321) · [LMX adapter: image.lm2:30834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30834) · [glBlendEquationSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquationSeparate.xml)
@@ -2992,12 +2992,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L30402)
+- [`image.gpu\glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L30402)
 
   **Call shape [`glBlendEquationi`](../../docs/core_catalog/bindings/image.lm2#L30402):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationi(input_buf input_mode)
+  image.gpu\sdl\glBlendEquationi(input_buf input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:2056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2056) · [LMX adapter: image.lm2:30385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30385) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -3008,12 +3008,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L30410)
+- [`image.gpu\glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L30410)
 
   **Call shape [`glBlendEquationiARB`](../../docs/core_catalog/bindings/image.lm2#L30410):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationiARB(input_buf input_mode)
+  image.gpu\sdl\glBlendEquationiARB(input_buf input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3432) · [LMX adapter: image.lm2:30385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30385) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -3024,12 +3024,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L30423)
+- [`image.gpu\glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L30423)
 
   **Call shape [`glBlendEquationiEXT`](../../docs/core_catalog/bindings/image.lm2#L30423):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationiEXT(input_buf input_mode)
+  image.gpu\sdl\glBlendEquationiEXT(input_buf input_mode)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1366) · [LMX adapter: image.lm2:30414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30414) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -3040,12 +3040,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L30431)
+- [`image.gpu\glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L30431)
 
   **Call shape [`glBlendEquationiOES`](../../docs/core_catalog/bindings/image.lm2#L30431):**
 
   ```lm2
-  image\gpu\sdl\glBlendEquationiOES(input_buf input_mode)
+  image.gpu\sdl\glBlendEquationiOES(input_buf input_mode)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-320) · [LMX adapter: image.lm2:30414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30414) · [glBlendEquation.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendEquation.xml)
@@ -3056,12 +3056,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L6035)
+- [`image.gpu\glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L6035)
 
   **Call shape [`glBlendFunc`](../../docs/core_catalog/bindings/image.lm2#L6035):**
 
   ```lm2
-  image\gpu\sdl\glBlendFunc(input_sfactor input_dfactor)
+  image.gpu\sdl\glBlendFunc(input_sfactor input_dfactor)
   ```
 
   Source: [SDL_opengl.h:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-799) · [LMX adapter: image.lm2:6024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6024) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3072,12 +3072,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30874)
+- [`image.gpu\glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30874)
 
   **Call shape [`glBlendFuncIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30874):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncIndexedAMD(input_buf input_src input_dst)
+  image.gpu\sdl\glBlendFuncIndexedAMD(input_buf input_src input_dst)
   ```
 
   Source: [SDL_opengl_glext.h:5737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5737) · [LMX adapter: image.lm2:30861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30861) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3088,12 +3088,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L5996)
+- [`image.gpu\glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L5996)
 
   **Call shape [`glBlendFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L5996):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparate(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
+  image.gpu\sdl\glBlendFuncSeparate(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-713) · [LMX adapter: image.lm2:5984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5984) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3104,12 +3104,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L6008)
+- [`image.gpu\glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L6008)
 
   **Call shape [`glBlendFuncSeparateEXT`](../../docs/core_catalog/bindings/image.lm2#L6008):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateEXT(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
+  image.gpu\sdl\glBlendFuncSeparateEXT(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:6850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6850) · [LMX adapter: image.lm2:5984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5984) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3120,12 +3120,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L6020)
+- [`image.gpu\glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L6020)
 
   **Call shape [`glBlendFuncSeparateINGR`](../../docs/core_catalog/bindings/image.lm2#L6020):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateINGR(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
+  image.gpu\sdl\glBlendFuncSeparateINGR(input_sfactorRGB input_dfactorRGB input_sfactorAlpha input_dfactorAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:9535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9535) · [LMX adapter: image.lm2:5984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5984) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3136,12 +3136,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30946)
+- [`image.gpu\glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30946)
 
   **Call shape [`glBlendFuncSeparateIndexedAMD`](../../docs/core_catalog/bindings/image.lm2#L30946):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateIndexedAMD(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
+  image.gpu\sdl\glBlendFuncSeparateIndexedAMD(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:5738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5738) · [LMX adapter: image.lm2:30932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30932) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3152,12 +3152,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30959)
+- [`image.gpu\glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30959)
 
   **Call shape [`glBlendFuncSeparatei`](../../docs/core_catalog/bindings/image.lm2#L30959):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparatei(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
+  image.gpu\sdl\glBlendFuncSeparatei(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2059) · [LMX adapter: image.lm2:30932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30932) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3168,12 +3168,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30972)
+- [`image.gpu\glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30972)
 
   **Call shape [`glBlendFuncSeparateiARB`](../../docs/core_catalog/bindings/image.lm2#L30972):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateiARB(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
+  image.gpu\sdl\glBlendFuncSeparateiARB(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
   ```
 
   Source: [SDL_opengl_glext.h:3435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3435) · [LMX adapter: image.lm2:30932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30932) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3184,12 +3184,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30990)
+- [`image.gpu\glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30990)
 
   **Call shape [`glBlendFuncSeparateiEXT`](../../docs/core_catalog/bindings/image.lm2#L30990):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateiEXT(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
+  image.gpu\sdl\glBlendFuncSeparateiEXT(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1369) · [LMX adapter: image.lm2:30976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30976) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3200,12 +3200,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L31003)
+- [`image.gpu\glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L31003)
 
   **Call shape [`glBlendFuncSeparateiOES`](../../docs/core_catalog/bindings/image.lm2#L31003):**
 
   ```lm2
-  image\gpu\sdl\glBlendFuncSeparateiOES(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
+  image.gpu\sdl\glBlendFuncSeparateiOES(input_buf input_srcRGB input_dstRGB input_srcAlpha input_dstAlpha)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-323) · [LMX adapter: image.lm2:30976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30976) · [glBlendFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFuncSeparate.xml)
@@ -3216,12 +3216,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L30886)
+- [`image.gpu\glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L30886)
 
   **Call shape [`glBlendFunci`](../../docs/core_catalog/bindings/image.lm2#L30886):**
 
   ```lm2
-  image\gpu\sdl\glBlendFunci(input_buf input_src input_dst)
+  image.gpu\sdl\glBlendFunci(input_buf input_src input_dst)
   ```
 
   Source: [SDL_opengl_glext.h:2058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2058) · [LMX adapter: image.lm2:30861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30861) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3232,12 +3232,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L30898)
+- [`image.gpu\glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L30898)
 
   **Call shape [`glBlendFunciARB`](../../docs/core_catalog/bindings/image.lm2#L30898):**
 
   ```lm2
-  image\gpu\sdl\glBlendFunciARB(input_buf input_src input_dst)
+  image.gpu\sdl\glBlendFunciARB(input_buf input_src input_dst)
   ```
 
   Source: [SDL_opengl_glext.h:3434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3434) · [LMX adapter: image.lm2:30861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30861) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3248,12 +3248,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L30915)
+- [`image.gpu\glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L30915)
 
   **Call shape [`glBlendFunciEXT`](../../docs/core_catalog/bindings/image.lm2#L30915):**
 
   ```lm2
-  image\gpu\sdl\glBlendFunciEXT(input_buf input_src input_dst)
+  image.gpu\sdl\glBlendFunciEXT(input_buf input_src input_dst)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1368) · [LMX adapter: image.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30902) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3264,12 +3264,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L30927)
+- [`image.gpu\glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L30927)
 
   **Call shape [`glBlendFunciOES`](../../docs/core_catalog/bindings/image.lm2#L30927):**
 
   ```lm2
-  image\gpu\sdl\glBlendFunciOES(input_buf input_src input_dst)
+  image.gpu\sdl\glBlendFunciOES(input_buf input_src input_dst)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-322) · [LMX adapter: image.lm2:30902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30902) · [glBlendFunc.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlendFunc.xml)
@@ -3280,12 +3280,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18221)
+- [`image.gpu\glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18221)
 
   **Call shape [`glBlendParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L18221):**
 
   ```lm2
-  image\gpu\sdl\glBlendParameteriNV(input_pname input_value)
+  image.gpu\sdl\glBlendParameteriNV(input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:9968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9968) · [LMX adapter: image.lm2:18214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18214) · [gl.xml:8188](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8188)
@@ -3296,12 +3296,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L19891)
+- [`image.gpu\glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L19891)
 
   **Call shape [`glDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L19891):**
 
   ```lm2
-  image\gpu\sdl\glDrawArrays(input_mode input_first input_count)
+  image.gpu\sdl\glDrawArrays(input_mode input_first input_count)
   ```
 
   Source: [SDL_opengl.h:1184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1184) · [LMX adapter: image.lm2:19880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19880) · [glDrawArrays.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArrays.xml)
@@ -3312,12 +3312,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L19869)
+- [`image.gpu\glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L19869)
 
   **Call shape [`glDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L19869):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysEXT(input_mode input_first input_count)
+  image.gpu\sdl\glDrawArraysEXT(input_mode input_first input_count)
   ```
 
   Source: [SDL_opengl_glext.h:9078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9078) · [LMX adapter: image.lm2:19858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19858) · [glDrawArrays.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArrays.xml)
@@ -3328,12 +3328,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L19908)
+- [`image.gpu\glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L19908)
 
   **Call shape [`glDrawArraysInstanced`](../../docs/core_catalog/bindings/image.lm2#L19908):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstanced(input_mode input_first input_count input_instancecount)
+  image.gpu\sdl\glDrawArraysInstanced(input_mode input_first input_count input_instancecount)
   ```
 
   Source: [SDL_opengl_glext.h:1665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1665) · [LMX adapter: image.lm2:19896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19896) · [glDrawArraysInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstanced.xml)
@@ -3344,12 +3344,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L19940)
+- [`image.gpu\glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L19940)
 
   **Call shape [`glDrawArraysInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L19940):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedANGLE(input_mode input_first input_count input_primcount)
+  image.gpu\sdl\glDrawArraysInstancedANGLE(input_mode input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-895) · [LMX adapter: image.lm2:19928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19928) · [glDrawArraysInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstanced.xml)
@@ -3360,12 +3360,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L19924)
+- [`image.gpu\glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L19924)
 
   **Call shape [`glDrawArraysInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L19924):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedARB(input_mode input_first input_count input_primcount)
+  image.gpu\sdl\glDrawArraysInstancedARB(input_mode input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:3452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3452) · [LMX adapter: image.lm2:19912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19912) · [glDrawArraysInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstanced.xml)
@@ -3376,12 +3376,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L19999)
+- [`image.gpu\glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L19999)
 
   **Call shape [`glDrawArraysInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L19999):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedBaseInstance(input_mode input_first input_count input_instancecount input_baseinstance)
+  image.gpu\sdl\glDrawArraysInstancedBaseInstance(input_mode input_first input_count input_instancecount input_baseinstance)
   ```
 
   Source: [SDL_opengl_glext.h:2448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2448) · [LMX adapter: image.lm2:19985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19985) · [glDrawArraysInstancedBaseInstance.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstancedBaseInstance.xml)
@@ -3392,12 +3392,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L20017)
+- [`image.gpu\glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L20017)
 
   **Call shape [`glDrawArraysInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L20017):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedBaseInstanceEXT(input_mode input_first input_count input_instancecount input_baseinstance)
+  image.gpu\sdl\glDrawArraysInstancedBaseInstanceEXT(input_mode input_first input_count input_instancecount input_baseinstance)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1114) · [LMX adapter: image.lm2:20003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20003) · [glDrawArraysInstancedBaseInstance.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstancedBaseInstance.xml)
@@ -3408,12 +3408,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L19980)
+- [`image.gpu\glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L19980)
 
   **Call shape [`glDrawArraysInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L19980):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedEXT(input_mode input_start input_count input_primcount)
+  image.gpu\sdl\glDrawArraysInstancedEXT(input_mode input_start input_count input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:7626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7626) · [LMX adapter: image.lm2:19968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19968) · [glDrawArraysInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstanced.xml)
@@ -3424,12 +3424,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L19950)
+- [`image.gpu\glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L19950)
 
   **Call shape [`glDrawArraysInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L19950):**
 
   ```lm2
-  image\gpu\sdl\glDrawArraysInstancedNV(input_mode input_first input_count input_primcount)
+  image.gpu\sdl\glDrawArraysInstancedNV(input_mode input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2803) · [LMX adapter: image.lm2:19928](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19928) · [glDrawArraysInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawArraysInstanced.xml)
@@ -3440,12 +3440,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L26011)
+- [`image.gpu\glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L26011)
 
   **Call shape [`glDrawCommandsAddressNV`](../../docs/core_catalog/bindings/image.lm2#L26011):**
 
   ```lm2
-  image\gpu\sdl\glDrawCommandsAddressNV(input_primitiveMode input_indirects input_sizes input_count)
+  image.gpu\sdl\glDrawCommandsAddressNV(input_primitiveMode input_indirects input_sizes input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10043) · [LMX adapter: image.lm2:25999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25999) · [gl.xml:11301](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11301)
@@ -3456,12 +3456,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L24329)
+- [`image.gpu\glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L24329)
 
   **Call shape [`glDrawCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L24329):**
 
   ```lm2
-  image\gpu\sdl\glDrawCommandsNV(input_primitiveMode input_buffer input_indirects input_sizes input_count)
+  image.gpu\sdl\glDrawCommandsNV(input_primitiveMode input_buffer input_indirects input_sizes input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10042) · [LMX adapter: image.lm2:24315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24315) · [gl.xml:11308](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11308)
@@ -3472,12 +3472,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L45761)
+- [`image.gpu\glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L45761)
 
   **Call shape [`glDrawCommandsStatesAddressNV`](../../docs/core_catalog/bindings/image.lm2#L45761):**
 
   ```lm2
-  image\gpu\sdl\glDrawCommandsStatesAddressNV(input_indirects input_sizes input_states input_fbos input_count)
+  image.gpu\sdl\glDrawCommandsStatesAddressNV(input_indirects input_sizes input_states input_fbos input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10045) · [LMX adapter: image.lm2:45748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45748) · [gl.xml:11316](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11316)
@@ -3488,12 +3488,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L42652)
+- [`image.gpu\glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L42652)
 
   **Call shape [`glDrawCommandsStatesNV`](../../docs/core_catalog/bindings/image.lm2#L42652):**
 
   ```lm2
-  image\gpu\sdl\glDrawCommandsStatesNV(input_buffer input_indirects input_sizes input_states input_fbos input_count)
+  image.gpu\sdl\glDrawCommandsStatesNV(input_buffer input_indirects input_sizes input_states input_fbos input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10044) · [LMX adapter: image.lm2:42637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-42637) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3504,12 +3504,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19876)
+- [`image.gpu\glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19876)
 
   **Call shape [`glDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L19876):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementArrayAPPLE(input_mode input_first input_count)
+  image.gpu\sdl\glDrawElementArrayAPPLE(input_mode input_first input_count)
   ```
 
   Source: [SDL_opengl_glext.h:6135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6135) · [LMX adapter: image.lm2:19858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19858) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3520,12 +3520,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L20687)
+- [`image.gpu\glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L20687)
 
   **Call shape [`glDrawElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L20687):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementArrayATI(input_mode input_count)
+  image.gpu\sdl\glDrawElementArrayATI(input_mode input_count)
   ```
 
   Source: [SDL_opengl_glext.h:6356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6356) · [LMX adapter: image.lm2:20680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20680) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3536,12 +3536,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L21477)
+- [`image.gpu\glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L21477)
 
   **Call shape [`glDrawElements`](../../docs/core_catalog/bindings/image.lm2#L21477):**
 
   ```lm2
-  image\gpu\sdl\glDrawElements(input_mode input_count input_type input_indices)
+  image.gpu\sdl\glDrawElements(input_mode input_count input_type input_indices)
   ```
 
   Source: [SDL_opengl.h:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1186) · [LMX adapter: image.lm2:21462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21462) · [glDrawElements.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElements.xml)
@@ -3552,12 +3552,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L21225)
+- [`image.gpu\glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L21225)
 
   **Call shape [`glDrawElementsInstanced`](../../docs/core_catalog/bindings/image.lm2#L21225):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstanced(input_mode input_count input_type input_indices input_instancecount)
+  image.gpu\sdl\glDrawElementsInstanced(input_mode input_count input_type input_indices input_instancecount)
   ```
 
   Source: [SDL_opengl_glext.h:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1666) · [LMX adapter: image.lm2:21208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21208) · [glDrawElementsInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstanced.xml)
@@ -3568,12 +3568,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L21280)
+- [`image.gpu\glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L21280)
 
   **Call shape [`glDrawElementsInstancedANGLE`](../../docs/core_catalog/bindings/image.lm2#L21280):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedANGLE(input_mode input_count input_type input_indices input_primcount)
+  image.gpu\sdl\glDrawElementsInstancedANGLE(input_mode input_count input_type input_indices input_primcount)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-896) · [LMX adapter: image.lm2:21263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21263) · [glDrawElementsInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstanced.xml)
@@ -3584,12 +3584,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L21246)
+- [`image.gpu\glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L21246)
 
   **Call shape [`glDrawElementsInstancedARB`](../../docs/core_catalog/bindings/image.lm2#L21246):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedARB(input_mode input_count input_type input_indices input_primcount)
+  image.gpu\sdl\glDrawElementsInstancedARB(input_mode input_count input_type input_indices input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:3453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3453) · [LMX adapter: image.lm2:21229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21229) · [glDrawElementsInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstanced.xml)
@@ -3600,12 +3600,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L21409)
+- [`image.gpu\glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L21409)
 
   **Call shape [`glDrawElementsInstancedBaseInstance`](../../docs/core_catalog/bindings/image.lm2#L21409):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedBaseInstance(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
+  image.gpu\sdl\glDrawElementsInstancedBaseInstance(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
   ```
 
   Source: [SDL_opengl_glext.h:2449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2449) · [LMX adapter: image.lm2:21390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21390) · [glDrawElementsInstancedBaseInstance.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstancedBaseInstance.xml)
@@ -3616,12 +3616,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L21432)
+- [`image.gpu\glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L21432)
 
   **Call shape [`glDrawElementsInstancedBaseInstanceEXT`](../../docs/core_catalog/bindings/image.lm2#L21432):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedBaseInstanceEXT(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
+  image.gpu\sdl\glDrawElementsInstancedBaseInstanceEXT(input_mode input_count input_type input_indices input_instancecount input_baseinstance)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1115) · [LMX adapter: image.lm2:21413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21413) · [glDrawElementsInstancedBaseInstance.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstancedBaseInstance.xml)
@@ -3632,12 +3632,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21259)
+- [`image.gpu\glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21259)
 
   **Call shape [`glDrawElementsInstancedEXT`](../../docs/core_catalog/bindings/image.lm2#L21259):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedEXT(input_mode input_count input_type input_indices input_primcount)
+  image.gpu\sdl\glDrawElementsInstancedEXT(input_mode input_count input_type input_indices input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:7627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7627) · [LMX adapter: image.lm2:21229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21229) · [glDrawElementsInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstanced.xml)
@@ -3648,12 +3648,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L21293)
+- [`image.gpu\glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L21293)
 
   **Call shape [`glDrawElementsInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L21293):**
 
   ```lm2
-  image\gpu\sdl\glDrawElementsInstancedNV(input_mode input_count input_type input_indices input_primcount)
+  image.gpu\sdl\glDrawElementsInstancedNV(input_mode input_count input_type input_indices input_primcount)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2804) · [LMX adapter: image.lm2:21263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21263) · [glDrawElementsInstanced.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawElementsInstanced.xml)
@@ -3664,12 +3664,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L19964)
+- [`image.gpu\glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L19964)
 
   **Call shape [`glDrawMeshArraysSUN`](../../docs/core_catalog/bindings/image.lm2#L19964):**
 
   ```lm2
-  image\gpu\sdl\glDrawMeshArraysSUN(input_mode input_first input_count input_width)
+  image.gpu\sdl\glDrawMeshArraysSUN(input_mode input_first input_count input_width)
   ```
 
   Source: [SDL_opengl_glext.h:13066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13066) · [LMX adapter: image.lm2:19954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19954) · [gl.xml:11496](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11496)
@@ -3680,12 +3680,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L8890)
+- [`image.gpu\glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L8890)
 
   **Call shape [`glDrawMeshTasksNV`](../../docs/core_catalog/bindings/image.lm2#L8890):**
 
   ```lm2
-  image\gpu\sdl\glDrawMeshTasksNV(input_first input_count)
+  image.gpu\sdl\glDrawMeshTasksNV(input_first input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10749) · [LMX adapter: image.lm2:8884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8884) · [gl.xml:11509](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11509)
@@ -3696,12 +3696,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L28595)
+- [`image.gpu\glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L28595)
 
   **Call shape [`glDrawPixels`](../../docs/core_catalog/bindings/image.lm2#L28595):**
 
   ```lm2
-  image\gpu\sdl\glDrawPixels(input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glDrawPixels(input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1259) · [LMX adapter: image.lm2:28577](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28577) · [glDrawPixels.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glDrawPixels.xml)
@@ -3712,12 +3712,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23391)
+- [`image.gpu\glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23391)
 
   **Call shape [`glDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23391):**
 
   ```lm2
-  image\gpu\sdl\glDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count)
+  image.gpu\sdl\glDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count)
   ```
 
   Source: [SDL_opengl_glext.h:6136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6136) · [LMX adapter: image.lm2:23379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23379) · [gl.xml:11532](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11532)
@@ -3728,12 +3728,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L23487)
+- [`image.gpu\glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L23487)
 
   **Call shape [`glDrawRangeElementArrayATI`](../../docs/core_catalog/bindings/image.lm2#L23487):**
 
   ```lm2
-  image\gpu\sdl\glDrawRangeElementArrayATI(input_mode input_start input_end input_count)
+  image.gpu\sdl\glDrawRangeElementArrayATI(input_mode input_start input_end input_count)
   ```
 
   Source: [SDL_opengl_glext.h:6357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6357) · [LMX adapter: image.lm2:23477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23477) · [gl.xml:11540](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11540)
@@ -3744,14 +3744,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L23586)
+- [`image.gpu\glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L23586)
 
   OpenGL 1.2
 
   **Call shape [`glDrawRangeElements`](../../docs/core_catalog/bindings/image.lm2#L23586):**
 
   ```lm2
-  image\gpu\sdl\glDrawRangeElements(input_mode input_start input_end input_count input_type input_indices)
+  image.gpu\sdl\glDrawRangeElements(input_mode input_start input_end input_count input_type input_indices)
   ```
 
   Source: [SDL_opengl.h:2186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2186) · [LMX adapter: image.lm2:23567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23567) · [SDL_opengl.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2234) · [LMX adapter: image.lm2:23567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23567)
@@ -3762,12 +3762,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L23510)
+- [`image.gpu\glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L23510)
 
   **Call shape [`glDrawRangeElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L23510):**
 
   ```lm2
-  image\gpu\sdl\glDrawRangeElementsEXT(input_mode input_start input_end input_count input_type input_indices)
+  image.gpu\sdl\glDrawRangeElementsEXT(input_mode input_start input_end input_count input_type input_indices)
   ```
 
   Source: [SDL_opengl_glext.h:7637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7637) · [LMX adapter: image.lm2:23492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23492) · [glDrawRangeElements.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawRangeElements.xml)
@@ -3778,12 +3778,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEndList`](../../docs/core_catalog/bindings/image.lm2#L46200)
+- [`image.gpu\glEndList`](../../docs/core_catalog/bindings/image.lm2#L46200)
 
   **Call shape [`glEndList`](../../docs/core_catalog/bindings/image.lm2#L46200):**
 
   ```lm2
-  image\gpu\sdl\glEndList()
+  image.gpu\sdl\glEndList()
   ```
 
   Source: [SDL_opengl.h:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-954) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46190)
@@ -3794,12 +3794,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L4770)
+- [`image.gpu\glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L4770)
 
   **Call shape [`glEndTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L4770):**
 
   ```lm2
-  image\gpu\sdl\glEndTilingQCOM(input_preserveMask)
+  image.gpu\sdl\glEndTilingQCOM(input_preserveMask)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:4015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-4015) · [LMX adapter: image.lm2:4765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4765) · [gl.xml:11909](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11909)
@@ -3810,12 +3810,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L41784)
+- [`image.gpu\glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L41784)
 
   **Call shape [`glListDrawCommandsStatesClientNV`](../../docs/core_catalog/bindings/image.lm2#L41784):**
 
   ```lm2
-  image\gpu\sdl\glListDrawCommandsStatesClientNV(input_list input_segment input_indirects input_sizes input_states input_fbos input_count)
+  image.gpu\sdl\glListDrawCommandsStatesClientNV(input_list input_segment input_indirects input_sizes input_states input_fbos input_count)
   ```
 
   Source: [SDL_opengl_glext.h:10049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10049) · [LMX adapter: image.lm2:41768](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41768) · [gl.xml:17302](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17302)
@@ -3826,12 +3826,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L25684)
+- [`image.gpu\glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L25684)
 
   **Call shape [`glMultiDrawArrays`](../../docs/core_catalog/bindings/image.lm2#L25684):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArrays(input_mode input_first input_count input_drawcount)
+  image.gpu\sdl\glMultiDrawArrays(input_mode input_first input_count input_drawcount)
   ```
 
   Source: [SDL_opengl_glext.h:714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-714) · [LMX adapter: image.lm2:25671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25671) · [glMultiDrawArrays.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArrays.xml)
@@ -3842,12 +3842,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L25701)
+- [`image.gpu\glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L25701)
 
   **Call shape [`glMultiDrawArraysEXT`](../../docs/core_catalog/bindings/image.lm2#L25701):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawArraysEXT(input_mode input_first input_count input_primcount)
+  image.gpu\sdl\glMultiDrawArraysEXT(input_mode input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:8133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8133) · [LMX adapter: image.lm2:25688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25688) · [glMultiDrawArrays.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawArrays.xml)
@@ -3858,12 +3858,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25709)
+- [`image.gpu\glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25709)
 
   **Call shape [`glMultiDrawElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L25709):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementArrayAPPLE(input_mode input_first input_count input_primcount)
+  image.gpu\sdl\glMultiDrawElementArrayAPPLE(input_mode input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6137) · [LMX adapter: image.lm2:25688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25688) · [gl.xml:18134](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18134)
@@ -3874,12 +3874,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L25844)
+- [`image.gpu\glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L25844)
 
   **Call shape [`glMultiDrawElements`](../../docs/core_catalog/bindings/image.lm2#L25844):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElements(input_mode input_count input_type input_indices input_drawcount)
+  image.gpu\sdl\glMultiDrawElements(input_mode input_count input_type input_indices input_drawcount)
   ```
 
   Source: [SDL_opengl_glext.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-715) · [LMX adapter: image.lm2:25827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25827) · [glMultiDrawElements.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElements.xml)
@@ -3890,12 +3890,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L25865)
+- [`image.gpu\glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L25865)
 
   **Call shape [`glMultiDrawElementsEXT`](../../docs/core_catalog/bindings/image.lm2#L25865):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawElementsEXT(input_mode input_count input_type input_indices input_primcount)
+  image.gpu\sdl\glMultiDrawElementsEXT(input_mode input_count input_type input_indices input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:8134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8134) · [LMX adapter: image.lm2:25848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25848) · [glMultiDrawElements.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glMultiDrawElements.xml)
@@ -3906,12 +3906,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23857)
+- [`image.gpu\glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23857)
 
   **Call shape [`glMultiDrawRangeElementArrayAPPLE`](../../docs/core_catalog/bindings/image.lm2#L23857):**
 
   ```lm2
-  image\gpu\sdl\glMultiDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count input_primcount)
+  image.gpu\sdl\glMultiDrawRangeElementArrayAPPLE(input_mode input_start input_end input_first input_count input_primcount)
   ```
 
   Source: [SDL_opengl_glext.h:6138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6138) · [LMX adapter: image.lm2:23843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23843) · [gl.xml:18267](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18267)
@@ -3922,12 +3922,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L45691)
+- [`image.gpu\glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L45691)
 
   **Call shape [`glMultiModeDrawArraysIBM`](../../docs/core_catalog/bindings/image.lm2#L45691):**
 
   ```lm2
-  image\gpu\sdl\glMultiModeDrawArraysIBM(input_mode input_first input_count input_primcount input_modestride)
+  image.gpu\sdl\glMultiModeDrawArraysIBM(input_mode input_first input_count input_primcount input_modestride)
   ```
 
   Source: [SDL_opengl_glext.h:9468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9468) · [LMX adapter: image.lm2:45678](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45678) · [gl.xml:18276](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18276)
@@ -3938,12 +3938,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L45711)
+- [`image.gpu\glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L45711)
 
   **Call shape [`glMultiModeDrawElementsIBM`](../../docs/core_catalog/bindings/image.lm2#L45711):**
 
   ```lm2
-  image\gpu\sdl\glMultiModeDrawElementsIBM(input_mode input_count input_type input_indices input_primcount input_modestride)
+  image.gpu\sdl\glMultiModeDrawElementsIBM(input_mode input_count input_type input_indices input_primcount input_modestride)
   ```
 
   Source: [SDL_opengl_glext.h:9469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9469) · [LMX adapter: image.lm2:45696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45696) · [gl.xml:18284](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18284)
@@ -3954,12 +3954,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPointSize`](../../docs/core_catalog/bindings/image.lm2#L7144)
+- [`image.gpu\glPointSize`](../../docs/core_catalog/bindings/image.lm2#L7144)
 
   **Call shape [`glPointSize`](../../docs/core_catalog/bindings/image.lm2#L7144):**
 
   ```lm2
-  image\gpu\sdl\glPointSize(input_size)
+  image.gpu\sdl\glPointSize(input_size)
   ```
 
   Source: [SDL_opengl.h:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-807) · [LMX adapter: image.lm2:7139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7139) · [glPointSize.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glPointSize.xml)
@@ -3970,12 +3970,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L6545)
+- [`image.gpu\glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L6545)
 
   **Call shape [`glPointSizexOES`](../../docs/core_catalog/bindings/image.lm2#L6545):**
 
   ```lm2
-  image\gpu\sdl\glPointSizexOES(input_size)
+  image.gpu\sdl\glPointSizexOES(input_size)
   ```
 
   Source: [SDL_opengl_glext.h:5551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5551) · [LMX adapter: image.lm2:6540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6540) · [gl.xml:20457](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20457)
@@ -3986,12 +3986,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4735)
+- [`image.gpu\glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4735)
 
   **Call shape [`glRenderGpuMaskNV`](../../docs/core_catalog/bindings/image.lm2#L4735):**
 
   ```lm2
-  image\gpu\sdl\glRenderGpuMaskNV(input_mask)
+  image.gpu\sdl\glRenderGpuMaskNV(input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:10447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10447) · [LMX adapter: image.lm2:4710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4710) · [gl.xml:22505](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22505)
@@ -4002,14 +4002,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_draw`](../../docs/core_catalog/bindings/image.lm2#L55164)
+- [`image.gpu\scb_draw`](../../docs/core_catalog/bindings/image.lm2#L55164)
 
   record draw command
 
   **Call shape [`scb_draw`](../../docs/core_catalog/bindings/image.lm2#L55164):**
 
   ```lm2
-  image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
+  image.gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1395) · [LMX adapter: image.lm2:55155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55155)
@@ -4022,14 +4022,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L55193)
+- [`image.gpu\scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L55193)
 
   record draw-ex command
 
   **Call shape [`scb_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L55193):**
 
   ```lm2
-  image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
+  image.gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1405) · [LMX adapter: image.lm2:55182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55182)
@@ -4042,12 +4042,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEnd`](../../docs/core_catalog/bindings/image.lm2#L46195)
+- [`image.gpu\glEnd`](../../docs/core_catalog/bindings/image.lm2#L46195)
 
   **Call shape [`glEnd`](../../docs/core_catalog/bindings/image.lm2#L46195):**
 
   ```lm2
-  image\gpu\sdl\glEnd()
+  image.gpu\sdl\glEnd()
   ```
 
   Source: [SDL_opengl.h:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-970) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46190)
@@ -4074,12 +4074,12 @@ DispatchSize:
 | `metricQueryMask`, `metrics`, `stride`, `returnedSpacing`, `advanceScale`, `kerningScale`, `transformType` | Glyph-metric mask, strided output metrics and output spacing; factors scale advance and kerning. |
 | `target`, `pname`, `param`, `params`, `value`, `mask`, `index`, `color`, `mode`, `factor`, `units`, `v1`, `v2` | Selected command/path property and value; masks/color control drawing, while u/v parameters describe an evaluator grid. |
 
-- [`image\gpu\glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9182)
+- [`image.gpu\glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9182)
 
   **Call shape [`glCallCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9182):**
 
   ```lm2
-  image\gpu\sdl\glCallCommandListNV(input_list)
+  image.gpu\sdl\glCallCommandListNV(input_list)
   ```
 
   Source: [SDL_opengl_glext.h:10052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10052) · [LMX adapter: image.lm2:9177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9177) · [gl.xml:8387](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8387)
@@ -4090,12 +4090,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCallList`](../../docs/core_catalog/bindings/image.lm2#L9196)
+- [`image.gpu\glCallList`](../../docs/core_catalog/bindings/image.lm2#L9196)
 
   **Call shape [`glCallList`](../../docs/core_catalog/bindings/image.lm2#L9196):**
 
   ```lm2
-  image\gpu\sdl\glCallList(input_list)
+  image.gpu\sdl\glCallList(input_list)
   ```
 
   Source: [SDL_opengl.h:956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-956) · [LMX adapter: image.lm2:9191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9191) · [glCallList.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCallList.xml)
@@ -4106,12 +4106,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCallLists`](../../docs/core_catalog/bindings/image.lm2#L28572)
+- [`image.gpu\glCallLists`](../../docs/core_catalog/bindings/image.lm2#L28572)
 
   **Call shape [`glCallLists`](../../docs/core_catalog/bindings/image.lm2#L28572):**
 
   ```lm2
-  image\gpu\sdl\glCallLists(input_n input_type input_lists)
+  image.gpu\sdl\glCallLists(input_n input_type input_lists)
   ```
 
   Source: [SDL_opengl.h:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-958) · [LMX adapter: image.lm2:28561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28561) · [glCallLists.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glCallLists.xml)
@@ -4122,12 +4122,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L9154)
+- [`image.gpu\glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L9154)
 
   **Call shape [`glCommandListSegmentsNV`](../../docs/core_catalog/bindings/image.lm2#L9154):**
 
   ```lm2
-  image\gpu\sdl\glCommandListSegmentsNV(input_list input_segments)
+  image.gpu\sdl\glCommandListSegmentsNV(input_list input_segments)
   ```
 
   Source: [SDL_opengl_glext.h:10050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10050) · [LMX adapter: image.lm2:9148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9148) · [gl.xml:9381](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9381)
@@ -4138,12 +4138,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9187)
+- [`image.gpu\glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9187)
 
   **Call shape [`glCompileCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9187):**
 
   ```lm2
-  image\gpu\sdl\glCompileCommandListNV(input_list)
+  image.gpu\sdl\glCompileCommandListNV(input_list)
   ```
 
   Source: [SDL_opengl_glext.h:10051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10051) · [LMX adapter: image.lm2:9177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9177) · [gl.xml:9386](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L9386)
@@ -4154,12 +4154,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L28968)
+- [`image.gpu\glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L28968)
 
   **Call shape [`glCreateCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L28968):**
 
   ```lm2
-  image\gpu\sdl\glCreateCommandListsNV(input_n input_lists)
+  image.gpu\sdl\glCreateCommandListsNV(input_n input_lists)
   ```
 
   Source: [SDL_opengl_glext.h:10046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10046) · [LMX adapter: image.lm2:28961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28961) · [gl.xml:10440](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10440)
@@ -4170,12 +4170,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L29418)
+- [`image.gpu\glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L29418)
 
   **Call shape [`glDeleteCommandListsNV`](../../docs/core_catalog/bindings/image.lm2#L29418):**
 
   ```lm2
-  image\gpu\sdl\glDeleteCommandListsNV(input_n input_lists)
+  image.gpu\sdl\glDeleteCommandListsNV(input_n input_lists)
   ```
 
   Source: [SDL_opengl_glext.h:10047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10047) · [LMX adapter: image.lm2:29411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29411) · [gl.xml:10726](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10726)
@@ -4186,12 +4186,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L38699)
+- [`image.gpu\glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L38699)
 
   **Call shape [`glDeleteLists`](../../docs/core_catalog/bindings/image.lm2#L38699):**
 
   ```lm2
-  image\gpu\sdl\glDeleteLists(input_list input_range)
+  image.gpu\sdl\glDeleteLists(input_list input_range)
   ```
 
   Source: [SDL_opengl.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-948) · [LMX adapter: image.lm2:38692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38692) · [glDeleteLists.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glDeleteLists.xml)
@@ -4202,12 +4202,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenLists`](../../docs/core_catalog/bindings/image.lm2#L8437)
+- [`image.gpu\glGenLists`](../../docs/core_catalog/bindings/image.lm2#L8437)
 
   **Call shape [`glGenLists`](../../docs/core_catalog/bindings/image.lm2#L8437):**
 
   ```lm2
-  image\gpu\sdl\glGenLists(input_range)
+  image.gpu\sdl\glGenLists(input_range)
   ```
 
   Source: [SDL_opengl.h:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-950) · [LMX adapter: image.lm2:8432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8432) · [glGenLists.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glGenLists.xml)
@@ -4218,12 +4218,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L33642)
+- [`image.gpu\glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L33642)
 
   **Call shape [`glGetListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L33642):**
 
   ```lm2
-  image\gpu\sdl\glGetListParameterfvSGIX(input_list input_pname input_params)
+  image.gpu\sdl\glGetListParameterfvSGIX(input_list input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12784) · [LMX adapter: image.lm2:33633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33633) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4234,12 +4234,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L33941)
+- [`image.gpu\glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L33941)
 
   **Call shape [`glGetListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L33941):**
 
   ```lm2
-  image\gpu\sdl\glGetListParameterivSGIX(input_list input_pname input_params)
+  image.gpu\sdl\glGetListParameterivSGIX(input_list input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12785) · [LMX adapter: image.lm2:33932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33932) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4250,12 +4250,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L22728)
+- [`image.gpu\glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L22728)
 
   **Call shape [`glGetMapControlPointsNV`](../../docs/core_catalog/bindings/image.lm2#L22728):**
 
   ```lm2
-  image\gpu\sdl\glGetMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_packed input_points)
+  image.gpu\sdl\glGetMapControlPointsNV(input_target input_index input_type input_ustride input_vstride input_packed input_points)
   ```
 
   Source: [SDL_opengl_glext.h:10228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10228) · [LMX adapter: image.lm2:22711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22711) · [gl.xml:14090](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14090)
@@ -4266,12 +4266,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L16034)
+- [`image.gpu\glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L16034)
 
   **Call shape [`glGetPathColorGenfvNV`](../../docs/core_catalog/bindings/image.lm2#L16034):**
 
   ```lm2
-  image\gpu\sdl\glGetPathColorGenfvNV(input_color input_pname input_value)
+  image.gpu\sdl\glGetPathColorGenfvNV(input_color input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11107) · [LMX adapter: image.lm2:16026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16026) · [gl.xml:14575](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14575)
@@ -4282,12 +4282,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L16330)
+- [`image.gpu\glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L16330)
 
   **Call shape [`glGetPathColorGenivNV`](../../docs/core_catalog/bindings/image.lm2#L16330):**
 
   ```lm2
-  image\gpu\sdl\glGetPathColorGenivNV(input_color input_pname input_value)
+  image.gpu\sdl\glGetPathColorGenivNV(input_color input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11106) · [LMX adapter: image.lm2:16322](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16322) · [gl.xml:14581](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14581)
@@ -4298,12 +4298,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41950)
+- [`image.gpu\glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41950)
 
   **Call shape [`glGetPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L41950):**
 
   ```lm2
-  image\gpu\sdl\glGetPathCommandsNV(input_path input_commands)
+  image.gpu\sdl\glGetPathCommandsNV(input_path input_commands)
   ```
 
   Source: [SDL_opengl_glext.h:11078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11078) · [LMX adapter: image.lm2:41943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41943) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4314,12 +4314,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41910)
+- [`image.gpu\glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41910)
 
   **Call shape [`glGetPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L41910):**
 
   ```lm2
-  image\gpu\sdl\glGetPathCoordsNV(input_path input_coords)
+  image.gpu\sdl\glGetPathCoordsNV(input_path input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:11079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11079) · [LMX adapter: image.lm2:41903](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41903) · [gl.xml:14592](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14592)
@@ -4330,12 +4330,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41921)
+- [`image.gpu\glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41921)
 
   **Call shape [`glGetPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L41921):**
 
   ```lm2
-  image\gpu\sdl\glGetPathDashArrayNV(input_path input_dashArray)
+  image.gpu\sdl\glGetPathDashArrayNV(input_path input_dashArray)
   ```
 
   Source: [SDL_opengl_glext.h:11080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11080) · [LMX adapter: image.lm2:41914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41914) · [gl.xml:14597](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14597)
@@ -4346,12 +4346,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L38998)
+- [`image.gpu\glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L38998)
 
   **Call shape [`glGetPathLengthNV`](../../docs/core_catalog/bindings/image.lm2#L38998):**
 
   ```lm2
-  image\gpu\sdl\glGetPathLengthNV(input_path input_startSegment input_numSegments)
+  image.gpu\sdl\glGetPathLengthNV(input_path input_startSegment input_numSegments)
   ```
 
   Source: [SDL_opengl_glext.h:11086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11086) · [LMX adapter: image.lm2:38990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38990) · [gl.xml:14602](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14602)
@@ -4362,12 +4362,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L12129)
+- [`image.gpu\glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L12129)
 
   **Call shape [`glGetPathMetricRangeNV`](../../docs/core_catalog/bindings/image.lm2#L12129):**
 
   ```lm2
-  image\gpu\sdl\glGetPathMetricRangeNV(input_metricQueryMask input_firstPathName input_numPaths input_stride input_metrics)
+  image.gpu\sdl\glGetPathMetricRangeNV(input_metricQueryMask input_firstPathName input_numPaths input_stride input_metrics)
   ```
 
   Source: [SDL_opengl_glext.h:11082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11082) · [LMX adapter: image.lm2:12117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12117) · [gl.xml:14608](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14608)
@@ -4378,12 +4378,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L12085)
+- [`image.gpu\glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L12085)
 
   **Call shape [`glGetPathMetricsNV`](../../docs/core_catalog/bindings/image.lm2#L12085):**
 
   ```lm2
-  image\gpu\sdl\glGetPathMetricsNV(input_metricQueryMask input_numPaths input_pathNameType input_paths input_pathBase input_stride input_metrics)
+  image.gpu\sdl\glGetPathMetricsNV(input_metricQueryMask input_numPaths input_pathNameType input_paths input_pathBase input_stride input_metrics)
   ```
 
   Source: [SDL_opengl_glext.h:11081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11081) · [LMX adapter: image.lm2:12068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12068) · [gl.xml:14616](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14616)
@@ -4394,12 +4394,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L33655)
+- [`image.gpu\glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L33655)
 
   **Call shape [`glGetPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L33655):**
 
   ```lm2
-  image\gpu\sdl\glGetPathParameterfvNV(input_path input_pname input_value)
+  image.gpu\sdl\glGetPathParameterfvNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11077) · [LMX adapter: image.lm2:33646](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33646) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4410,12 +4410,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L33967)
+- [`image.gpu\glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L33967)
 
   **Call shape [`glGetPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L33967):**
 
   ```lm2
-  image\gpu\sdl\glGetPathParameterivNV(input_path input_pname input_value)
+  image.gpu\sdl\glGetPathParameterivNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11076) · [LMX adapter: image.lm2:33958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33958) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4426,12 +4426,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L21457)
+- [`image.gpu\glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L21457)
 
   **Call shape [`glGetPathSpacingNV`](../../docs/core_catalog/bindings/image.lm2#L21457):**
 
   ```lm2
-  image\gpu\sdl\glGetPathSpacingNV(input_pathListMode input_numPaths input_pathNameType input_paths input_pathBase input_advanceScale input_kerningScale input_transformType input_returnedSpacing)
+  image.gpu\sdl\glGetPathSpacingNV(input_pathListMode input_numPaths input_pathNameType input_paths input_pathBase input_advanceScale input_kerningScale input_transformType input_returnedSpacing)
   ```
 
   Source: [SDL_opengl_glext.h:11083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11083) · [LMX adapter: image.lm2:21437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21437) · [gl.xml:14638](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14638)
@@ -4442,12 +4442,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9163)
+- [`image.gpu\glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9163)
 
   **Call shape [`glIsCommandListNV`](../../docs/core_catalog/bindings/image.lm2#L9163):**
 
   ```lm2
-  image\gpu\sdl\glIsCommandListNV(input_list)
+  image.gpu\sdl\glIsCommandListNV(input_list)
   ```
 
   Source: [SDL_opengl_glext.h:10048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10048) · [LMX adapter: image.lm2:9158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9158) · [gl.xml:16880](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16880)
@@ -4458,14 +4458,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsList`](../../docs/core_catalog/bindings/image.lm2#L9173)
+- [`image.gpu\glIsList`](../../docs/core_catalog/bindings/image.lm2#L9173)
 
   Display Lists
 
   **Call shape [`glIsList`](../../docs/core_catalog/bindings/image.lm2#L9173):**
 
   ```lm2
-  image\gpu\sdl\glIsList(input_list)
+  image.gpu\sdl\glIsList(input_list)
   ```
 
   Source: [SDL_opengl.h:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-942) · [LMX adapter: image.lm2:9167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9167) · [SDL_opengl.h:946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-946) · [LMX adapter: image.lm2:9167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9167)
@@ -4476,12 +4476,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L9310)
+- [`image.gpu\glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L9310)
 
   **Call shape [`glIsPathNV`](../../docs/core_catalog/bindings/image.lm2#L9310):**
 
   ```lm2
-  image\gpu\sdl\glIsPathNV(input_path)
+  image.gpu\sdl\glIsPathNV(input_path)
   ```
 
   Source: [SDL_opengl_glext.h:11048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11048) · [LMX adapter: image.lm2:9305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9305)
@@ -4492,12 +4492,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L40856)
+- [`image.gpu\glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L40856)
 
   **Call shape [`glIsPointInFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L40856):**
 
   ```lm2
-  image\gpu\sdl\glIsPointInFillPathNV(input_path input_mask input_x input_y)
+  image.gpu\sdl\glIsPointInFillPathNV(input_path input_mask input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:11084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11084) · [LMX adapter: image.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40847) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4508,12 +4508,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L35069)
+- [`image.gpu\glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L35069)
 
   **Call shape [`glIsPointInStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L35069):**
 
   ```lm2
-  image\gpu\sdl\glIsPointInStrokePathNV(input_path input_x input_y)
+  image.gpu\sdl\glIsPointInStrokePathNV(input_path input_x input_y)
   ```
 
   Source: [SDL_opengl_glext.h:11085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11085) · [LMX adapter: image.lm2:35061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35061) · [gl.xml:16993](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16993)
@@ -4524,12 +4524,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListBase`](../../docs/core_catalog/bindings/image.lm2#L8705)
+- [`image.gpu\glListBase`](../../docs/core_catalog/bindings/image.lm2#L8705)
 
   **Call shape [`glListBase`](../../docs/core_catalog/bindings/image.lm2#L8705):**
 
   ```lm2
-  image\gpu\sdl\glListBase(input_base)
+  image.gpu\sdl\glListBase(input_base)
   ```
 
   Source: [SDL_opengl.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-961) · [LMX adapter: image.lm2:8699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8699) · [glListBase.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glListBase.xml)
@@ -4540,12 +4540,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L31415)
+- [`image.gpu\glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L31415)
 
   **Call shape [`glListParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L31415):**
 
   ```lm2
-  image\gpu\sdl\glListParameterfSGIX(input_list input_pname input_param)
+  image.gpu\sdl\glListParameterfSGIX(input_list input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:12786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12786) · [LMX adapter: image.lm2:31406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31406) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4556,12 +4556,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L34627)
+- [`image.gpu\glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L34627)
 
   **Call shape [`glListParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L34627):**
 
   ```lm2
-  image\gpu\sdl\glListParameterfvSGIX(input_list input_pname input_params)
+  image.gpu\sdl\glListParameterfvSGIX(input_list input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12787) · [LMX adapter: image.lm2:34618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34618) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4572,12 +4572,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L31508)
+- [`image.gpu\glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L31508)
 
   **Call shape [`glListParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L31508):**
 
   ```lm2
-  image\gpu\sdl\glListParameteriSGIX(input_list input_pname input_param)
+  image.gpu\sdl\glListParameteriSGIX(input_list input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:12788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12788) · [LMX adapter: image.lm2:31499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31499) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4588,12 +4588,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L34689)
+- [`image.gpu\glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L34689)
 
   **Call shape [`glListParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L34689):**
 
   ```lm2
-  image\gpu\sdl\glListParameterivSGIX(input_list input_pname input_params)
+  image.gpu\sdl\glListParameterivSGIX(input_list input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12789) · [LMX adapter: image.lm2:34680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34680) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4604,12 +4604,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNewList`](../../docs/core_catalog/bindings/image.lm2#L30624)
+- [`image.gpu\glNewList`](../../docs/core_catalog/bindings/image.lm2#L30624)
 
   **Call shape [`glNewList`](../../docs/core_catalog/bindings/image.lm2#L30624):**
 
   ```lm2
-  image\gpu\sdl\glNewList(input_list input_mode)
+  image.gpu\sdl\glNewList(input_list input_mode)
   ```
 
   Source: [SDL_opengl.h:952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-952) · [LMX adapter: image.lm2:30617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30617) · [glNewList.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glNewList.xml)
@@ -4620,12 +4620,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L6825)
+- [`image.gpu\glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L6825)
 
   **Call shape [`glPathStencilDepthOffsetNV`](../../docs/core_catalog/bindings/image.lm2#L6825):**
 
   ```lm2
-  image\gpu\sdl\glPathStencilDepthOffsetNV(input_factor input_units)
+  image.gpu\sdl\glPathStencilDepthOffsetNV(input_factor input_units)
   ```
 
   Source: [SDL_opengl_glext.h:11066](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11066) · [LMX adapter: image.lm2:6819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6819) · [gl.xml:20152](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20152)
@@ -4636,12 +4636,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectd`](../../docs/core_catalog/bindings/image.lm2#L5320)
+- [`image.gpu\glRectd`](../../docs/core_catalog/bindings/image.lm2#L5320)
 
   **Call shape [`glRectd`](../../docs/core_catalog/bindings/image.lm2#L5320):**
 
   ```lm2
-  image\gpu\sdl\glRectd(input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\glRectd(input_x1 input_y1 input_x2 input_y2)
   ```
 
   Source: [SDL_opengl.h:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1147) · [LMX adapter: image.lm2:5312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5312) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4652,12 +4652,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectdv`](../../docs/core_catalog/bindings/image.lm2#L46971)
+- [`image.gpu\glRectdv`](../../docs/core_catalog/bindings/image.lm2#L46971)
 
   **Call shape [`glRectdv`](../../docs/core_catalog/bindings/image.lm2#L46971):**
 
   ```lm2
-  image\gpu\sdl\glRectdv(input_v1 input_v2)
+  image.gpu\sdl\glRectdv(input_v1 input_v2)
   ```
 
   Source: [SDL_opengl.h:1153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1153) · [LMX adapter: image.lm2:46965](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46965) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4668,12 +4668,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectf`](../../docs/core_catalog/bindings/image.lm2#L7327)
+- [`image.gpu\glRectf`](../../docs/core_catalog/bindings/image.lm2#L7327)
 
   **Call shape [`glRectf`](../../docs/core_catalog/bindings/image.lm2#L7327):**
 
   ```lm2
-  image\gpu\sdl\glRectf(input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\glRectf(input_x1 input_y1 input_x2 input_y2)
   ```
 
   Source: [SDL_opengl.h:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1148) · [LMX adapter: image.lm2:7319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7319) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4684,12 +4684,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectfv`](../../docs/core_catalog/bindings/image.lm2#L47424)
+- [`image.gpu\glRectfv`](../../docs/core_catalog/bindings/image.lm2#L47424)
 
   **Call shape [`glRectfv`](../../docs/core_catalog/bindings/image.lm2#L47424):**
 
   ```lm2
-  image\gpu\sdl\glRectfv(input_v1 input_v2)
+  image.gpu\sdl\glRectfv(input_v1 input_v2)
   ```
 
   Source: [SDL_opengl.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1154) · [LMX adapter: image.lm2:47418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47418) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4700,12 +4700,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRecti`](../../docs/core_catalog/bindings/image.lm2#L7991)
+- [`image.gpu\glRecti`](../../docs/core_catalog/bindings/image.lm2#L7991)
 
   **Call shape [`glRecti`](../../docs/core_catalog/bindings/image.lm2#L7991):**
 
   ```lm2
-  image\gpu\sdl\glRecti(input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\glRecti(input_x1 input_y1 input_x2 input_y2)
   ```
 
   Source: [SDL_opengl.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1149) · [LMX adapter: image.lm2:7983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7983) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4716,12 +4716,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectiv`](../../docs/core_catalog/bindings/image.lm2#L47679)
+- [`image.gpu\glRectiv`](../../docs/core_catalog/bindings/image.lm2#L47679)
 
   **Call shape [`glRectiv`](../../docs/core_catalog/bindings/image.lm2#L47679):**
 
   ```lm2
-  image\gpu\sdl\glRectiv(input_v1 input_v2)
+  image.gpu\sdl\glRectiv(input_v1 input_v2)
   ```
 
   Source: [SDL_opengl.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1155) · [LMX adapter: image.lm2:47673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47673) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4732,12 +4732,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRects`](../../docs/core_catalog/bindings/image.lm2#L8291)
+- [`image.gpu\glRects`](../../docs/core_catalog/bindings/image.lm2#L8291)
 
   **Call shape [`glRects`](../../docs/core_catalog/bindings/image.lm2#L8291):**
 
   ```lm2
-  image\gpu\sdl\glRects(input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\glRects(input_x1 input_y1 input_x2 input_y2)
   ```
 
   Source: [SDL_opengl.h:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1150) · [LMX adapter: image.lm2:8283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8283) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4748,12 +4748,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectsv`](../../docs/core_catalog/bindings/image.lm2#L47847)
+- [`image.gpu\glRectsv`](../../docs/core_catalog/bindings/image.lm2#L47847)
 
   **Call shape [`glRectsv`](../../docs/core_catalog/bindings/image.lm2#L47847):**
 
   ```lm2
-  image\gpu\sdl\glRectsv(input_v1 input_v2)
+  image.gpu\sdl\glRectsv(input_v1 input_v2)
   ```
 
   Source: [SDL_opengl.h:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1156) · [LMX adapter: image.lm2:47841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47841) · [glRect.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRect.xml)
@@ -4764,12 +4764,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L6627)
+- [`image.gpu\glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L6627)
 
   **Call shape [`glRectxOES`](../../docs/core_catalog/bindings/image.lm2#L6627):**
 
   ```lm2
-  image\gpu\sdl\glRectxOES(input_x1 input_y1 input_x2 input_y2)
+  image.gpu\sdl\glRectxOES(input_x1 input_y1 input_x2 input_y2)
   ```
 
   Source: [SDL_opengl_glext.h:5610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5610) · [LMX adapter: image.lm2:6619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6619) · [gl.xml:22480](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22480)
@@ -4780,12 +4780,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L47252)
+- [`image.gpu\glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L47252)
 
   **Call shape [`glRectxvOES`](../../docs/core_catalog/bindings/image.lm2#L47252):**
 
   ```lm2
-  image\gpu\sdl\glRectxvOES(input_v1 input_v2)
+  image.gpu\sdl\glRectxvOES(input_v1 input_v2)
   ```
 
   Source: [SDL_opengl_glext.h:5611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5611) · [LMX adapter: image.lm2:47246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47246) · [gl.xml:22487](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22487)
@@ -4796,14 +4796,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L55210)
+- [`image.gpu\scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L55210)
 
   record apply-scissor-rect command (integer variant)
 
   **Call shape [`scb_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L55210):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1342) · [LMX adapter: image.lm2:55198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55198)
@@ -4816,14 +4816,14 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L55139)
+- [`image.gpu\scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L55139)
 
   record apply-scissor-rect command (float variant)
 
   **Call shape [`scb_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L55139):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_cmdbuf.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1352) · [LMX adapter: image.lm2:55127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55127)
@@ -4836,12 +4836,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57178)
+- [`image.gpu\sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57178)
 
   **Call shape [`sg_add_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57178):**
 
   ```lm2
-  image\gpu\sokol\sg_add_commit_listener(input_listener)
+  image.gpu\sokol\sg_add_commit_listener(input_listener)
   ```
 
   <a id="worked-capi_b1cea3acbd560b9f"></a>
@@ -4851,7 +4851,7 @@ DispatchSize:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sg_add_commit_listener(listener)
+  flag :native_bool image.gpu\sokol\sg_add_commit_listener(listener)
   if: flag
       matches += 1
   ```
@@ -4884,12 +4884,12 @@ DispatchSize:
 | `dashArray`, `dashCount`, `pname`, `value`, `range` | Dash/gap-length array and count, and selected path property. |
 | `startSegment`, `numSegments`, `distance`, `x`, `y`, `tangentX`, `tangentY` | Segment range and distance along the path; output point and tangent coordinates. |
 
-- [`image\gpu\glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L9620)
+- [`image.gpu\glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L9620)
 
   **Call shape [`glCopyPathNV`](../../docs/core_catalog/bindings/image.lm2#L9620):**
 
   ```lm2
-  image\gpu\sdl\glCopyPathNV(input_resultPath input_srcPath)
+  image.gpu\sdl\glCopyPathNV(input_resultPath input_srcPath)
   ```
 
   Source: [SDL_opengl_glext.h:11057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11057) · [LMX adapter: image.lm2:9614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9614) · [gl.xml:10144](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10144)
@@ -4900,12 +4900,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28416)
+- [`image.gpu\glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28416)
 
   **Call shape [`glCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28416):**
 
   ```lm2
-  image\gpu\sdl\glCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
+  image.gpu\sdl\glCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11074) · [LMX adapter: image.lm2:28400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28400) · [gl.xml:10388](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10388)
@@ -4916,12 +4916,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30646)
+- [`image.gpu\glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30646)
 
   **Call shape [`glCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L30646):**
 
   ```lm2
-  image\gpu\sdl\glCoverFillPathNV(input_path input_coverMode)
+  image.gpu\sdl\glCoverFillPathNV(input_path input_coverMode)
   ```
 
   Source: [SDL_opengl_glext.h:11072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11072) · [LMX adapter: image.lm2:30639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30639) · [gl.xml:10398](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10398)
@@ -4932,12 +4932,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28427)
+- [`image.gpu\glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28427)
 
   **Call shape [`glCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28427):**
 
   ```lm2
-  image\gpu\sdl\glCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
+  image.gpu\sdl\glCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_coverMode input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11075) · [LMX adapter: image.lm2:28400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28400) · [gl.xml:10403](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10403)
@@ -4948,12 +4948,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L30652)
+- [`image.gpu\glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L30652)
 
   **Call shape [`glCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L30652):**
 
   ```lm2
-  image\gpu\sdl\glCoverStrokePathNV(input_path input_coverMode)
+  image.gpu\sdl\glCoverStrokePathNV(input_path input_coverMode)
   ```
 
   Source: [SDL_opengl_glext.h:11073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11073) · [LMX adapter: image.lm2:30639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30639) · [gl.xml:10413](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10413)
@@ -4964,12 +4964,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L38721)
+- [`image.gpu\glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L38721)
 
   **Call shape [`glDeletePathsNV`](../../docs/core_catalog/bindings/image.lm2#L38721):**
 
   ```lm2
-  image\gpu\sdl\glDeletePathsNV(input_path input_range)
+  image.gpu\sdl\glDeletePathsNV(input_path input_range)
   ```
 
   Source: [SDL_opengl_glext.h:11047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11047) · [LMX adapter: image.lm2:38714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38714) · [gl.xml:10795](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10795)
@@ -4980,12 +4980,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L8428)
+- [`image.gpu\glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L8428)
 
   **Call shape [`glGenPathsNV`](../../docs/core_catalog/bindings/image.lm2#L8428):**
 
   ```lm2
-  image\gpu\sdl\glGenPathsNV(input_range)
+  image.gpu\sdl\glGenPathsNV(input_range)
   ```
 
   Source: [SDL_opengl_glext.h:11046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11046) · [LMX adapter: image.lm2:8418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8418) · [gl.xml:12881](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12881)
@@ -4996,12 +4996,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L41508)
+- [`image.gpu\glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L41508)
 
   **Call shape [`glInterpolatePathsNV`](../../docs/core_catalog/bindings/image.lm2#L41508):**
 
   ```lm2
-  image\gpu\sdl\glInterpolatePathsNV(input_resultPath input_pathA input_pathB input_weight)
+  image.gpu\sdl\glInterpolatePathsNV(input_resultPath input_pathA input_pathB input_weight)
   ```
 
   Source: [SDL_opengl_glext.h:11058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11058) · [LMX adapter: image.lm2:41499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41499) · [gl.xml:16798](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16798)
@@ -5012,12 +5012,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L13666)
+- [`image.gpu\glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L13666)
 
   **Call shape [`glPathColorGenNV`](../../docs/core_catalog/bindings/image.lm2#L13666):**
 
   ```lm2
-  image\gpu\sdl\glPathColorGenNV(input_color input_genMode input_colorFormat input_coeffs)
+  image.gpu\sdl\glPathColorGenNV(input_color input_genMode input_colorFormat input_coeffs)
   ```
 
   Source: [SDL_opengl_glext.h:11103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11103) · [LMX adapter: image.lm2:13656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13656) · [gl.xml:20034](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20034)
@@ -5028,12 +5028,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39829)
+- [`image.gpu\glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39829)
 
   **Call shape [`glPathCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39829):**
 
   ```lm2
-  image\gpu\sdl\glPathCommandsNV(input_path input_numCommands input_commands input_numCoords input_coordType input_coords)
+  image.gpu\sdl\glPathCommandsNV(input_path input_numCommands input_commands input_numCoords input_coordType input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:11049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11049) · [LMX adapter: image.lm2:39814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39814) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5044,12 +5044,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L38985)
+- [`image.gpu\glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L38985)
 
   **Call shape [`glPathCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L38985):**
 
   ```lm2
-  image\gpu\sdl\glPathCoordsNV(input_path input_numCoords input_coordType input_coords)
+  image.gpu\sdl\glPathCoordsNV(input_path input_numCoords input_coordType input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:11050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11050) · [LMX adapter: image.lm2:38974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38974) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5060,12 +5060,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L5663)
+- [`image.gpu\glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L5663)
 
   **Call shape [`glPathCoverDepthFuncNV`](../../docs/core_catalog/bindings/image.lm2#L5663):**
 
   ```lm2
-  image\gpu\sdl\glPathCoverDepthFuncNV(input_func)
+  image.gpu\sdl\glPathCoverDepthFuncNV(input_func)
   ```
 
   <a id="worked-capi_1bb250291dccaae7"></a>
@@ -5075,7 +5075,7 @@ DispatchSize:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glPathCoverDepthFuncNV(func)
+      image.gpu\sdl\glPathCoverDepthFuncNV(func)
       calls += 1
   ```
 
@@ -5089,12 +5089,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L39627)
+- [`image.gpu\glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L39627)
 
   **Call shape [`glPathDashArrayNV`](../../docs/core_catalog/bindings/image.lm2#L39627):**
 
   ```lm2
-  image\gpu\sdl\glPathDashArrayNV(input_path input_dashCount input_dashArray)
+  image.gpu\sdl\glPathDashArrayNV(input_path input_dashCount input_dashArray)
   ```
 
   Source: [SDL_opengl_glext.h:11064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11064) · [LMX adapter: image.lm2:39618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39618) · [gl.xml:20061](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20061)
@@ -5105,12 +5105,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L5682)
+- [`image.gpu\glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L5682)
 
   **Call shape [`glPathFogGenNV`](../../docs/core_catalog/bindings/image.lm2#L5682):**
 
   ```lm2
-  image\gpu\sdl\glPathFogGenNV(input_genMode)
+  image.gpu\sdl\glPathFogGenNV(input_genMode)
   ```
 
   Source: [SDL_opengl_glext.h:11105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11105) · [LMX adapter: image.lm2:5677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5677) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5121,12 +5121,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L33377)
+- [`image.gpu\glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L33377)
 
   **Call shape [`glPathGlyphIndexArrayNV`](../../docs/core_catalog/bindings/image.lm2#L33377):**
 
   ```lm2
-  image\gpu\sdl\glPathGlyphIndexArrayNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyphIndex input_numGlyphs input_pathParameterTemplate input_emScale)
+  image.gpu\sdl\glPathGlyphIndexArrayNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyphIndex input_numGlyphs input_pathParameterTemplate input_emScale)
   ```
 
   Source: [SDL_opengl_glext.h:11099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11099) · [LMX adapter: image.lm2:33358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33358) · [gl.xml:20071](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20071)
@@ -5137,12 +5137,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L24454)
+- [`image.gpu\glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L24454)
 
   **Call shape [`glPathGlyphIndexRangeNV`](../../docs/core_catalog/bindings/image.lm2#L24454):**
 
   ```lm2
-  image\gpu\sdl\glPathGlyphIndexRangeNV(input_fontTarget input_fontName input_fontStyle input_pathParameterTemplate input_emScale input_baseAndCount)
+  image.gpu\sdl\glPathGlyphIndexRangeNV(input_fontTarget input_fontName input_fontStyle input_pathParameterTemplate input_emScale input_baseAndCount)
   ```
 
   Source: [SDL_opengl_glext.h:11098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11098) · [LMX adapter: image.lm2:24439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24439) · [gl.xml:20082](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20082)
@@ -5153,12 +5153,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L33353)
+- [`image.gpu\glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L33353)
 
   **Call shape [`glPathGlyphRangeNV`](../../docs/core_catalog/bindings/image.lm2#L33353):**
 
   ```lm2
-  image\gpu\sdl\glPathGlyphRangeNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyph input_numGlyphs input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
+  image.gpu\sdl\glPathGlyphRangeNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_firstGlyph input_numGlyphs input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
   ```
 
   Source: [SDL_opengl_glext.h:11055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11055) · [LMX adapter: image.lm2:33332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33332) · [gl.xml:20091](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20091)
@@ -5169,12 +5169,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L33327)
+- [`image.gpu\glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L33327)
 
   **Call shape [`glPathGlyphsNV`](../../docs/core_catalog/bindings/image.lm2#L33327):**
 
   ```lm2
-  image\gpu\sdl\glPathGlyphsNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_numGlyphs input_type input_charcodes input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
+  image.gpu\sdl\glPathGlyphsNV(input_firstPathName input_fontTarget input_fontName input_fontStyle input_numGlyphs input_type input_charcodes input_handleMissingGlyphs input_pathParameterTemplate input_emScale)
   ```
 
   Source: [SDL_opengl_glext.h:11054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11054) · [LMX adapter: image.lm2:33304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33304) · [gl.xml:20103](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20103)
@@ -5185,12 +5185,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L31428)
+- [`image.gpu\glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L31428)
 
   **Call shape [`glPathParameterfNV`](../../docs/core_catalog/bindings/image.lm2#L31428):**
 
   ```lm2
-  image\gpu\sdl\glPathParameterfNV(input_path input_pname input_value)
+  image.gpu\sdl\glPathParameterfNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11063) · [LMX adapter: image.lm2:31419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31419) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5201,12 +5201,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L34640)
+- [`image.gpu\glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L34640)
 
   **Call shape [`glPathParameterfvNV`](../../docs/core_catalog/bindings/image.lm2#L34640):**
 
   ```lm2
-  image\gpu\sdl\glPathParameterfvNV(input_path input_pname input_value)
+  image.gpu\sdl\glPathParameterfvNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11062) · [LMX adapter: image.lm2:34631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34631) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5217,12 +5217,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L31521)
+- [`image.gpu\glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L31521)
 
   **Call shape [`glPathParameteriNV`](../../docs/core_catalog/bindings/image.lm2#L31521):**
 
   ```lm2
-  image\gpu\sdl\glPathParameteriNV(input_path input_pname input_value)
+  image.gpu\sdl\glPathParameteriNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11061) · [LMX adapter: image.lm2:31512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31512) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5233,12 +5233,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34715)
+- [`image.gpu\glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34715)
 
   **Call shape [`glPathParameterivNV`](../../docs/core_catalog/bindings/image.lm2#L34715):**
 
   ```lm2
-  image\gpu\sdl\glPathParameterivNV(input_path input_pname input_value)
+  image.gpu\sdl\glPathParameterivNV(input_path input_pname input_value)
   ```
 
   Source: [SDL_opengl_glext.h:11060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11060) · [LMX adapter: image.lm2:34706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34706) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5249,12 +5249,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L20068)
+- [`image.gpu\glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L20068)
 
   **Call shape [`glPathStencilFuncNV`](../../docs/core_catalog/bindings/image.lm2#L20068):**
 
   ```lm2
-  image\gpu\sdl\glPathStencilFuncNV(input_func input_ref input_mask)
+  image.gpu\sdl\glPathStencilFuncNV(input_func input_ref input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:11065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11065) · [LMX adapter: image.lm2:20059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20059) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5265,12 +5265,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L32552)
+- [`image.gpu\glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L32552)
 
   **Call shape [`glPathStringNV`](../../docs/core_catalog/bindings/image.lm2#L32552):**
 
   ```lm2
-  image\gpu\sdl\glPathStringNV(input_path input_format input_length input_pathString)
+  image.gpu\sdl\glPathStringNV(input_path input_format input_length input_pathString)
   ```
 
   Source: [SDL_opengl_glext.h:11053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11053) · [LMX adapter: image.lm2:32541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32541) · [gl.xml:20163](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20163)
@@ -5281,12 +5281,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39092)
+- [`image.gpu\glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39092)
 
   **Call shape [`glPathSubCommandsNV`](../../docs/core_catalog/bindings/image.lm2#L39092):**
 
   ```lm2
-  image\gpu\sdl\glPathSubCommandsNV(input_path input_commandStart input_commandsToDelete input_numCommands input_commands input_numCoords input_coordType input_coords)
+  image.gpu\sdl\glPathSubCommandsNV(input_path input_commandStart input_commandsToDelete input_numCommands input_commands input_numCoords input_coordType input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:11051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11051) · [LMX adapter: image.lm2:39075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39075) · [gl.xml:20170](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20170)
@@ -5297,12 +5297,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L39050)
+- [`image.gpu\glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L39050)
 
   **Call shape [`glPathSubCoordsNV`](../../docs/core_catalog/bindings/image.lm2#L39050):**
 
   ```lm2
-  image\gpu\sdl\glPathSubCoordsNV(input_path input_coordStart input_numCoords input_coordType input_coords)
+  image.gpu\sdl\glPathSubCoordsNV(input_path input_coordStart input_numCoords input_coordType input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:11052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11052) · [LMX adapter: image.lm2:39038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39038) · [gl.xml:20181](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20181)
@@ -5313,12 +5313,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L39070)
+- [`image.gpu\glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L39070)
 
   **Call shape [`glPointAlongPathNV`](../../docs/core_catalog/bindings/image.lm2#L39070):**
 
   ```lm2
-  image\gpu\sdl\glPointAlongPathNV(input_path input_startSegment input_numSegments input_distance input_x input_y input_tangentX input_tangentY)
+  image.gpu\sdl\glPointAlongPathNV(input_path input_startSegment input_numSegments input_distance input_x input_y input_tangentX input_tangentY)
   ```
 
   Source: [SDL_opengl_glext.h:11087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11087) · [LMX adapter: image.lm2:39055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39055) · [gl.xml:20335](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20335)
@@ -5329,12 +5329,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28476)
+- [`image.gpu\glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28476)
 
   **Call shape [`glStencilFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28476):**
 
   ```lm2
-  image\gpu\sdl\glStencilFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_transformType input_transformValues)
+  image.gpu\sdl\glStencilFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11069) · [LMX adapter: image.lm2:28457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28457) · [gl.xml:23610](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23610)
@@ -5345,12 +5345,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32630)
+- [`image.gpu\glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32630)
 
   **Call shape [`glStencilFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32630):**
 
   ```lm2
-  image\gpu\sdl\glStencilFillPathNV(input_path input_fillMode input_mask)
+  image.gpu\sdl\glStencilFillPathNV(input_path input_fillMode input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:11067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11067) · [LMX adapter: image.lm2:32621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32621) · [gl.xml:23621](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23621)
@@ -5361,12 +5361,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28525)
+- [`image.gpu\glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28525)
 
   **Call shape [`glStencilStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28525):**
 
   ```lm2
-  image\gpu\sdl\glStencilStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_transformType input_transformValues)
+  image.gpu\sdl\glStencilStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11070) · [LMX adapter: image.lm2:28506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28506) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5377,12 +5377,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L37994)
+- [`image.gpu\glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L37994)
 
   **Call shape [`glStencilStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L37994):**
 
   ```lm2
-  image\gpu\sdl\glStencilStrokePathNV(input_path input_reference input_mask)
+  image.gpu\sdl\glStencilStrokePathNV(input_path input_reference input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:11068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11068) · [LMX adapter: image.lm2:37985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-37985) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5393,12 +5393,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28452)
+- [`image.gpu\glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28452)
 
   **Call shape [`glStencilThenCoverFillPathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28452):**
 
   ```lm2
-  image\gpu\sdl\glStencilThenCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_coverMode input_transformType input_transformValues)
+  image.gpu\sdl\glStencilThenCoverFillPathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_fillMode input_mask input_coverMode input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11096) · [LMX adapter: image.lm2:28432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28432) · [gl.xml:23702](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23702)
@@ -5409,12 +5409,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32691)
+- [`image.gpu\glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32691)
 
   **Call shape [`glStencilThenCoverFillPathNV`](../../docs/core_catalog/bindings/image.lm2#L32691):**
 
   ```lm2
-  image\gpu\sdl\glStencilThenCoverFillPathNV(input_path input_fillMode input_mask input_coverMode)
+  image.gpu\sdl\glStencilThenCoverFillPathNV(input_path input_fillMode input_mask input_coverMode)
   ```
 
   Source: [SDL_opengl_glext.h:11094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11094) · [LMX adapter: image.lm2:32680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32680) · [gl.xml:23714](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23714)
@@ -5425,12 +5425,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28501)
+- [`image.gpu\glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28501)
 
   **Call shape [`glStencilThenCoverStrokePathInstancedNV`](../../docs/core_catalog/bindings/image.lm2#L28501):**
 
   ```lm2
-  image\gpu\sdl\glStencilThenCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_coverMode input_transformType input_transformValues)
+  image.gpu\sdl\glStencilThenCoverStrokePathInstancedNV(input_numPaths input_pathNameType input_paths input_pathBase input_reference input_mask input_coverMode input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11097) · [LMX adapter: image.lm2:28481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28481) · [gl.xml:23721](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23721)
@@ -5441,12 +5441,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L38213)
+- [`image.gpu\glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L38213)
 
   **Call shape [`glStencilThenCoverStrokePathNV`](../../docs/core_catalog/bindings/image.lm2#L38213):**
 
   ```lm2
-  image\gpu\sdl\glStencilThenCoverStrokePathNV(input_path input_reference input_mask input_coverMode)
+  image.gpu\sdl\glStencilThenCoverStrokePathNV(input_path input_reference input_mask input_coverMode)
   ```
 
   Source: [SDL_opengl_glext.h:11095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11095) · [LMX adapter: image.lm2:38202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38202) · [gl.xml:23733](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23733)
@@ -5457,12 +5457,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L40785)
+- [`image.gpu\glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L40785)
 
   **Call shape [`glTransformPathNV`](../../docs/core_catalog/bindings/image.lm2#L40785):**
 
   ```lm2
-  image\gpu\sdl\glTransformPathNV(input_resultPath input_srcPath input_transformType input_transformValues)
+  image.gpu\sdl\glTransformPathNV(input_resultPath input_srcPath input_transformType input_transformValues)
   ```
 
   Source: [SDL_opengl_glext.h:11059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11059) · [LMX adapter: image.lm2:40775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40775) · [gl.xml:25739](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25739)
@@ -5473,12 +5473,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L39965)
+- [`image.gpu\glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L39965)
 
   **Call shape [`glWeightPathsNV`](../../docs/core_catalog/bindings/image.lm2#L39965):**
 
   ```lm2
-  image\gpu\sdl\glWeightPathsNV(input_resultPath input_numPaths input_paths input_weights)
+  image.gpu\sdl\glWeightPathsNV(input_resultPath input_numPaths input_paths input_weights)
   ```
 
   Source: [SDL_opengl_glext.h:11056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11056) · [LMX adapter: image.lm2:39954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39954) · [gl.xml:29264](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29264)
@@ -5499,12 +5499,12 @@ DispatchSize:
 | `bitmap`, `width`, `height` | Bitmap image mask and dimensions in pixels. |
 | `xorig`, `yorig`, `xmove`, `ymove` | Bitmap origin relative to the raster position and raster-position advance after drawing. |
 
-- [`image\gpu\glBitmap`](../../docs/core_catalog/bindings/image.lm2#L28635)
+- [`image.gpu\glBitmap`](../../docs/core_catalog/bindings/image.lm2#L28635)
 
   **Call shape [`glBitmap`](../../docs/core_catalog/bindings/image.lm2#L28635):**
 
   ```lm2
-  image\gpu\sdl\glBitmap(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
+  image.gpu\sdl\glBitmap(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
   ```
 
   <a id="worked-capi_1d94a0686aca08bc"></a>
@@ -5514,7 +5514,7 @@ DispatchSize:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glBitmap(width height xorig yorig xmove ymove bitmap)
+      image.gpu\sdl\glBitmap(width height xorig yorig xmove ymove bitmap)
       calls += 1
   ```
 
@@ -5528,12 +5528,12 @@ DispatchSize:
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L28613)
+- [`image.gpu\glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L28613)
 
   **Call shape [`glBitmapxOES`](../../docs/core_catalog/bindings/image.lm2#L28613):**
 
   ```lm2
-  image\gpu\sdl\glBitmapxOES(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
+  image.gpu\sdl\glBitmapxOES(input_width input_height input_xorig input_yorig input_xmove input_ymove input_bitmap)
   ```
 
   Source: [SDL_opengl_glext.h:5561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5561) · [LMX adapter: image.lm2:28600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28600) · [gl.xml:7930](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7930)
@@ -5553,14 +5553,14 @@ DispatchSize:
 | --- | --- |
 | `mode` | Primitive mode for vertices submitted between Begin and End. |
 
-- [`image\gpu\glBegin`](../../docs/core_catalog/bindings/image.lm2#L5796)
+- [`image.gpu\glBegin`](../../docs/core_catalog/bindings/image.lm2#L5796)
 
   Drawing Functions
 
   **Call shape [`glBegin`](../../docs/core_catalog/bindings/image.lm2#L5796):**
 
   ```lm2
-  image\gpu\sdl\glBegin(input_mode)
+  image.gpu\sdl\glBegin(input_mode)
   ```
 
   <a id="worked-capi_ab59d4d052d2b9bf"></a>
@@ -5570,7 +5570,7 @@ DispatchSize:
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glBegin(mode)
+      image.gpu\sdl\glBegin(mode)
       settingsChanged := 0
   ```
 

@@ -19,6 +19,7 @@ from call_syntax import format_actuals
 from library_help_types import companion_header, observation_type
 from native_type_table import load_table
 from lmx_declarations import single, single_from_old
+from package_notation import package_code, package_path, package_type
 
 MAX_HELP_BYTES = 48 * 1024
 REVISION = '2026-12-14'
@@ -174,7 +175,7 @@ def call_expression(path, formals, values):
     if len(formals) != len(values):
         raise ValueError(f'Argument count mismatch for {path}: {len(values)} vs {len(formals)}')
     actuals = format_actuals(values)
-    return path + '(' + actuals + ')'
+    return package_path(path) + '(' + package_code(actuals) + ')'
 
 
 def observations(topic, *, table=None):
@@ -265,8 +266,8 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
     component, selected = topic['component'], topic['selected_candidate']
     key, root = slug(component), 'C99Help_' + slug(component)
     external = companion_header(binding, table=table)
-    formals = external['formals']
-    result = external['return_type'] or selected['actual_data_header']['return_type'] or 'void'
+    formals = [dict(field, type=package_type(field['type'])) for field in external['formals']]
+    result = package_type(external['return_type'] or selected['actual_data_header']['return_type'] or 'void')
     examples_path = root + '\\Examples\\usage\\run'
     test_path = root + '\\Tests\\behavior\\check'
     observer_entries = observations(topic, table=table)
@@ -284,8 +285,8 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
     for name, value in [('title', topic['title']), ('summary', topic['brief']),
                         ('operation', topic['operation']), ('nativeSymbol', selected['symbol']),
                         ('cDeclaration', selected['signature']), ('nativeResult', selected['native_return_c']),
-                        ('resultModel', selected['native_return_lmx']),
-                        ('adapterResult', selected['exposed_return_lmx']),
+                        ('resultModel', package_type(selected['native_return_lmx'])),
+                        ('adapterResult', package_type(selected['exposed_return_lmx'])),
                         ('version', topic.get('version') or 'Recorded source snapshot'),
                         ('license', topic.get('license') or 'See the retained license notices'),
                         ('nativeAvailability', selected['availability'])]:
@@ -313,15 +314,15 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
         text_field(lines, 2, 'observationScope', 'Keep native storage and observation DATA alive until the synchronous check returns. An observer must not fabricate a value or equate pointer identity with resource contents.')
     lines += ['    ---', '    Fixture:']
     text_field(lines, 2, 'entry', selected['id'])
-    text_field(lines, 2, 'adapter', selected['public_path'])
-    text_field(lines, 2, 'call', selected['public_path'])
+    text_field(lines, 2, 'adapter', package_path(selected['public_path']))
+    text_field(lines, 2, 'call', package_path(selected['public_path']))
     text_field(lines, 2, 'state', 'Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force.')
     for index, argument in enumerate(topic.get('fixture_arguments', [])):
         lines.append(f'        argument{index:02}:')
         text_field(lines, 3, 'name', argument['name'])
         text_field(lines, 3, 'meaning', argument['meaning'])
         if 'value_lmx' in argument:
-            text_field(lines, 3, 'valueNotation', argument['value_lmx'])
+            text_field(lines, 3, 'valueNotation', package_code(argument['value_lmx']))
     if not available:
         lines += ['    ---', '    Examples:', '        usage:']
         text_field(lines, 3, 'status', 'No fixed native wrapper is generated for this source declaration.')
@@ -341,7 +342,7 @@ def help_source(topic, language='en', *, binding, table=None, implementations=No
         lines += ['    ---', '    Examples:', '        usage:']
         defaults = topic.get('example_args_lmx', cases[0]['args_lmx']) if cases else []
         for i, formal in enumerate(formals):
-            default = ' := ' + defaults[i] if cases else ''
+            default = ' := ' + package_code(defaults[i]) if cases else ''
             lines.append(f'            {formal["type"]}: {formal["name"]}' + default)
         if result != 'void':
             lines.append('            return: ' + result)

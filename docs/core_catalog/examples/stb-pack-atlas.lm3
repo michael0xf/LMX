@@ -4,9 +4,9 @@ include: "../bindings/image.lm2"
 StbPackAtlas:
     return: int
     run:
-        context :image\stb\stbrp_context
-        nodes :[8]image\stb\stbrp_node
-        items :[4]image\stb\stbrp_rect
+        context :image.stb\stbrp_context
+        nodes :[8]image.stb\stbrp_node
+        items :[4]image.stb\stbrp_rect
         i :int 0
         while: i < 4
             items[i]\id := i
@@ -16,8 +16,8 @@ StbPackAtlas:
                 items[i]\w := 8
                 items[i]\h := 2
             i += 1
-        image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-        if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+        image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+        if: image.stbrp_pack_rects(@context @items[0] 4) != 1
             return: 1
         i := 0
         while: i < 4

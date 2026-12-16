@@ -6,7 +6,7 @@ Byte buffers — the MPack and QCBOR libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,14 +27,14 @@ A buffer is described by an address and length; a slice changes the available ra
 | `uOffset`, `uAmount` | A byte offset, slice length or new buffer length. Realloc variants take the old allocation, used length and required capacity. |
 | `BytesToSearch`, `BytesToFind`, `szString`, `value`, `d`, `f`, `u32`, `u64` | A searched/search range, string or scalar to convert between a number and its bit representation. |
 
-- [`document\binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779)
+- [`document.binary\UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779)
 
   Deprecated function; use UsefulBuf_Unconst() instead
 
   **Call shape [`UsefulBufC_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8779):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
+  document.binary\qcbor\UsefulBufC_Unconst(input_UBC)
   ```
 
   **Implementation in header:** [UsefulBuf.h:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-697) · [LMX adapter: document.lm2:8773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8773)
@@ -47,7 +47,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827)
+- [`document.binary\UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827)
 
   Copy a `double` to a `uint64_t.`
 
@@ -60,7 +60,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBufUtil_CopyDoubleToUint64`](../../docs/core_catalog/bindings/document.lm2#L8827):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
+  document.binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1953) · [LMX adapter: document.lm2:8819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8819)
@@ -73,7 +73,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840)
+- [`document.binary\UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840)
 
   Copy a `float` to a `uint32_t.`
 
@@ -86,7 +86,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBufUtil_CopyFloatToUint32`](../../docs/core_catalog/bindings/document.lm2#L8840):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
+  document.binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1946) · [LMX adapter: document.lm2:8832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8832)
@@ -99,7 +99,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437)
+- [`document.binary\UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437)
 
   Copy a `uint32_t` to a `float.`
 
@@ -112,7 +112,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBufUtil_CopyUint32ToFloat`](../../docs/core_catalog/bindings/document.lm2#L14437):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
+  document.binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1967) · [LMX adapter: document.lm2:14429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14429)
@@ -125,7 +125,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450)
+- [`document.binary\UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450)
 
   Copy a `uint64_t` to a `double.`
 
@@ -138,7 +138,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBufUtil_CopyUint64ToDouble`](../../docs/core_catalog/bindings/document.lm2#L14450):**
 
   ```lm2
-  document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
+  document.binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1960) · [LMX adapter: document.lm2:14442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14442)
@@ -151,7 +151,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769)
+- [`document.binary\UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769)
 
   Compare one `UsefulBufC` to another.
 
@@ -172,7 +172,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Compare`](../../docs/core_catalog/bindings/document.lm2#L8769):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
+  document.binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
   ```
 
   <details>
@@ -192,7 +192,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802)
+- [`document.binary\UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802)
 
   Convert a non-const `UsefulBuf` to a const `UsefulBufC`.
 
@@ -201,7 +201,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Const`](../../docs/core_catalog/bindings/document.lm2#L8802):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Const(input_UB)
+  document.binary\qcbor\UsefulBuf_Const(input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1818) · [LMX adapter: document.lm2:8795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8795)
@@ -214,7 +214,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907)
+- [`document.binary\UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907)
 
   Copy one `UsefulBuf` into another.
 
@@ -232,7 +232,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Copy`](../../docs/core_catalog/bindings/document.lm2#L8907):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
+  document.binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1851) · [LMX adapter: document.lm2:8896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8896)
@@ -245,7 +245,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945)
+- [`document.binary\UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945)
 
   Copy one `UsefulBuf` into another at an offset.
 
@@ -266,7 +266,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_CopyOffset`](../../docs/core_catalog/bindings/document.lm2#L8945):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
+  document.binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
   ```
 
   <details>
@@ -286,7 +286,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925)
+- [`document.binary\UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925)
 
   Copy a pointer into a `UsefulBuf`.
 
@@ -302,7 +302,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_CopyPtr`](../../docs/core_catalog/bindings/document.lm2#L8925):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
+  document.binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1869) · [LMX adapter: document.lm2:8912](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8912)
@@ -315,7 +315,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698)
+- [`document.binary\UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698)
 
   Find one `UsefulBufC` in another.
 
@@ -324,7 +324,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_FindBytes`](../../docs/core_catalog/bindings/document.lm2#L8698):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
+  document.binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
   ```
 
   <a id="worked-capi_23e430ef57d7f276"></a>
@@ -333,7 +333,7 @@ A buffer is described by an address and length; a slice changes the available ra
   Compare the result of `UsefulBuf_FindBytes` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+  observed :size_t document.binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
   matches :int (observed = expected)
   ```
 
@@ -356,7 +356,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814)
+- [`document.binary\UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814)
 
   Convert a NULL-terminated string to a `UsefulBufC`.
 
@@ -365,7 +365,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_FromSZ`](../../docs/core_catalog/bindings/document.lm2#L8814):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
+  document.binary\qcbor\UsefulBuf_FromSZ(input_szString)
   ```
 
   <details>
@@ -388,7 +388,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868)
+- [`document.binary\UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868)
 
   Returns a truncation of a `UsefulBufC`.
 
@@ -397,7 +397,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Head`](../../docs/core_catalog/bindings/document.lm2#L8868):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
+  document.binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1878) · [LMX adapter: document.lm2:8859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8859)
@@ -410,7 +410,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891)
+- [`document.binary\UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891)
 
   Convert an offset to a pointer with bounds checking.
 
@@ -419,7 +419,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L8891):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
+  document.binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1933) · [LMX adapter: document.lm2:8882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8882)
@@ -432,7 +432,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854)
+- [`document.binary\UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854)
 
   Convert a pointer to an offset with bounds checking.
 
@@ -441,7 +441,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L8854):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
+  document.binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1910) · [LMX adapter: document.lm2:8845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8845)
@@ -454,14 +454,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959)
+- [`document.binary\UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959)
 
   Set all bytes in a `UsefulBuf` to a value, for example to 0.
 
   **Call shape [`UsefulBuf_Set`](../../docs/core_catalog/bindings/document.lm2#L8959):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
+  document.binary\qcbor\UsefulBuf_Set(input_pDest input_value)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1857) · [LMX adapter: document.lm2:8950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8950)
@@ -474,7 +474,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878)
+- [`document.binary\UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878)
 
   Returns bytes from the end of a `UsefulBufC`.
 
@@ -488,7 +488,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Tail`](../../docs/core_catalog/bindings/document.lm2#L8878):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
+  document.binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1892) · [LMX adapter: document.lm2:8859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8859)
@@ -501,7 +501,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790)
+- [`document.binary\UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790)
 
   Convert a const `UsefulBufC` to a non-const `UsefulBuf`.
 
@@ -520,7 +520,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulBuf_Unconst`](../../docs/core_catalog/bindings/document.lm2#L8790):**
 
   ```lm2
-  document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
+  document.binary\qcbor\UsefulBuf_Unconst(input_UBC)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1827](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1827) · [LMX adapter: document.lm2:8773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8773)
@@ -533,7 +533,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536)
+- [`document.binary\UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536)
 
   Copies the valid data into a supplied buffer
 
@@ -547,7 +547,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulOutBuf_CopyOut`](../../docs/core_catalog/bindings/document.lm2#L13536):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
+  document.binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
   ```
 
   <details>
@@ -579,7 +579,7 @@ A buffer is described by an address and length; a slice changes the available ra
 | `s1`, `s2` | A searched/search range, string or scalar to convert between a number and its bit representation. |
 | `track`, `n`, `type`, `read`, `count`, `cancel` | Track records unfinished MessagePack containers; type/count describes expected content, and cancel selects cancellation on completion. |
 
-- [`document\binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449)
+- [`document.binary\UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449)
 
   Check if there are unconsumed bytes.
 
@@ -588,7 +588,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulInputBuf_BytesAvailable`](../../docs/core_catalog/bindings/document.lm2#L13449):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
+  document.binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2345) · [LMX adapter: document.lm2:13440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13440)
@@ -601,7 +601,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258)
+- [`document.binary\UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258)
 
   Returns the number of bytes from the cursor to the end of the buffer, the unconsumed bytes.
 
@@ -612,7 +612,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulInputBuf_BytesUnconsumed`](../../docs/core_catalog/bindings/document.lm2#L14258):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
   ```
 
   <a id="worked-capi_1ff3f3cbafe681ee"></a>
@@ -621,7 +621,7 @@ A buffer is described by an address and length; a slice changes the available ra
   Compare the result of `UsefulInputBuf_BytesUnconsumed` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+  measured :size_t document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -644,14 +644,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421)
+- [`document.binary\UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421)
 
   Initialize the `UsefulInputBuf` structure before use.
 
   **Call shape [`UsefulInputBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13421):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
+  document.binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2289) · [LMX adapter: document.lm2:13414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13414)
@@ -664,7 +664,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508)
+- [`document.binary\UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508)
 
   Convert an offset to a pointer with bounds checking.
 
@@ -673,7 +673,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulInputBuf_OffsetToPointer`](../../docs/core_catalog/bindings/document.lm2#L13508):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
+  document.binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2357) · [LMX adapter: document.lm2:13499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13499)
@@ -686,7 +686,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435)
+- [`document.binary\UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435)
 
   Convert a pointer to an offset with bounds checking.
 
@@ -695,7 +695,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulInputBuf_PointerToOffset`](../../docs/core_catalog/bindings/document.lm2#L13435):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
+  document.binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2351) · [LMX adapter: document.lm2:13426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13426)
@@ -708,14 +708,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521)
+- [`document.binary\UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521)
 
   Sets the current position in input buffer.
 
   **Call shape [`UsefulInputBuf_Seek`](../../docs/core_catalog/bindings/document.lm2#L13521):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
+  document.binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2309) · [LMX adapter: document.lm2:13512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13512)
@@ -728,14 +728,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465)
+- [`document.binary\UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465)
 
   Alters the input buffer length (use with caution).
 
   **Call shape [`UsefulInputBuf_SetBufferLength`](../../docs/core_catalog/bindings/document.lm2#L13465):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
+  document.binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
   ```
 
   <details>
@@ -756,7 +756,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273)
+- [`document.binary\UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273)
 
   Returns current position in input buffer.
 
@@ -767,7 +767,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulInputBuf_Tell`](../../docs/core_catalog/bindings/document.lm2#L14273):**
 
   ```lm2
-  document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
+  document.binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2297) · [LMX adapter: document.lm2:14251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14251)
@@ -780,14 +780,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550)
+- [`document.binary\UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550)
 
   Initialize and supply the actual output buffer.
 
   **Call shape [`UsefulOutBuf_Init`](../../docs/core_catalog/bindings/document.lm2#L13550):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
+  document.binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
   ```
 
   <details>
@@ -809,7 +809,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362)
+- [`document.binary\UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362)
 
   Returns the resulting valid data in a UsefulOutBuf
 
@@ -818,7 +818,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulOutBuf_OutUBuf`](../../docs/core_catalog/bindings/document.lm2#L14362):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
   ```
 
   <details>
@@ -847,14 +847,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424)
+- [`document.binary\UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424)
 
   Reset a `UsefulOutBuf` for re use.
 
   **Call shape [`UsefulOutBuf_Reset`](../../docs/core_catalog/bindings/document.lm2#L14424):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:1978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1978) · [LMX adapter: document.lm2:14417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14417)
@@ -867,7 +867,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351)
+- [`document.binary\UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351)
 
   Retrieve the storage buffer passed in to UsefulOutBuf_Init().
 
@@ -880,7 +880,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulOutBuf_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14351):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2281) · [LMX adapter: document.lm2:14330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14330)
@@ -893,7 +893,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413)
+- [`document.binary\UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413)
 
   Returns number of bytes unused used in the output buffer.
 
@@ -906,7 +906,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulOutBuf_RoomLeft`](../../docs/core_catalog/bindings/document.lm2#L14413):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2248) · [LMX adapter: document.lm2:14396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14396)
@@ -919,14 +919,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619)
+- [`document.binary\UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619)
 
   Return a substring of the output data.
 
   **Call shape [`UsefulOutBuf_SubString`](../../docs/core_catalog/bindings/document.lm2#L13619):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
+  document.binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
   ```
 
   <details>
@@ -948,7 +948,7 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736)
+- [`document.binary\UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736)
 
   Returns 1 if some number of bytes will fit in the `UsefulOutBuf`.
 
@@ -961,7 +961,7 @@ A buffer is described by an address and length; a slice changes the available ra
   **Call shape [`UsefulOutBuf_WillItFit`](../../docs/core_catalog/bindings/document.lm2#L13736):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
+  document.binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
   ```
 
   **Implementation in header:** [UsefulBuf.h:2254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2254) · [LMX adapter: document.lm2:13726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13726)
@@ -974,14 +974,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056)
+- [`document.binary\mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056)
 
   If we don't have these stdlib functions, we need to define them ourselves. Either way we give them a lowercase name to make the code a bit nicer.
 
   **Call shape [`mpack_memcmp`](../../docs/core_catalog/bindings/document.lm2#L3056):**
 
   ```lm2
-  document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
   ```
 
   <details>
@@ -1002,12 +1002,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707)
+- [`document.binary\mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707)
 
   **Call shape [`mpack_memcpy`](../../docs/core_catalog/bindings/document.lm2#L5707):**
 
   ```lm2
-  document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
   ```
 
   **C implementation:** [mpack-platform.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-157)
@@ -1020,12 +1020,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501)
+- [`document.binary\mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501)
 
   **Call shape [`mpack_memmove`](../../docs/core_catalog/bindings/document.lm2#L3501):**
 
   ```lm2
-  document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
+  document.binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
   ```
 
   **C implementation:** [mpack-platform.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-167)
@@ -1038,12 +1038,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515)
+- [`document.binary\mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515)
 
   **Call shape [`mpack_memset`](../../docs/core_catalog/bindings/document.lm2#L3515):**
 
   ```lm2
-  document\binary\mpack\mpack_memset(input_s input_c input_n)
+  document.binary\mpack\mpack_memset(input_s input_c input_n)
   ```
 
   **C implementation:** [mpack-platform.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-183)
@@ -1056,12 +1056,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528)
+- [`document.binary\mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528)
 
   **Call shape [`mpack_realloc`](../../docs/core_catalog/bindings/document.lm2#L3528):**
 
   ```lm2
-  document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
+  document.binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
   ```
 
   **C implementation:** [mpack-platform.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-204)
@@ -1076,12 +1076,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883)
+- [`document.binary\mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883)
 
   **Call shape [`mpack_strlen`](../../docs/core_catalog/bindings/document.lm2#L2883):**
 
   ```lm2
-  document\binary\mpack\mpack_strlen(input_s)
+  document.binary\mpack\mpack_strlen(input_s)
   ```
 
   **C implementation:** [mpack-platform.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-193)
@@ -1094,12 +1094,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904)
+- [`document.binary\mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904)
 
   **Call shape [`mpack_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4904):**
 
   ```lm2
-  document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
+  document.binary\mpack\mpack_track_bytes(input_track input_read input_count)
   ```
 
   **C implementation:** [mpack-common.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-528)
@@ -1112,12 +1112,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577)
+- [`document.binary\mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577)
 
   **Call shape [`mpack_track_check_empty`](../../docs/core_catalog/bindings/document.lm2#L6577):**
 
   ```lm2
-  document\binary\mpack\mpack_track_check_empty(input_track)
+  document.binary\mpack\mpack_track_check_empty(input_track)
   ```
 
   **C implementation:** [mpack-common.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-581)
@@ -1130,12 +1130,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873)
+- [`document.binary\mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873)
 
   **Call shape [`mpack_track_destroy`](../../docs/core_catalog/bindings/document.lm2#L4873):**
 
   ```lm2
-  document\binary\mpack\mpack_track_destroy(input_track input_cancel)
+  document.binary\mpack\mpack_track_destroy(input_track input_cancel)
   ```
 
   **C implementation:** [mpack-common.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-589)
@@ -1148,12 +1148,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884)
+- [`document.binary\mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884)
 
   **Call shape [`mpack_track_element`](../../docs/core_catalog/bindings/document.lm2#L4884):**
 
   ```lm2
-  document\binary\mpack\mpack_track_element(input_track input_read)
+  document.binary\mpack\mpack_track_element(input_track input_read)
   ```
 
   **C implementation:** [mpack-common.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-508)
@@ -1166,12 +1166,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582)
+- [`document.binary\mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582)
 
   **Call shape [`mpack_track_grow`](../../docs/core_catalog/bindings/document.lm2#L6582):**
 
   ```lm2
-  document\binary\mpack\mpack_track_grow(input_track)
+  document.binary\mpack\mpack_track_grow(input_track)
   ```
 
   **C implementation:** [mpack-common.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-376)
@@ -1184,14 +1184,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589)
+- [`document.binary\mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589)
 
   seems like a reasonable number. we grow by doubling, and it only needs to be as long as the maximum depth of the message.
 
   **Call shape [`mpack_track_init`](../../docs/core_catalog/bindings/document.lm2#L6589):**
 
   ```lm2
-  document\binary\mpack\mpack_track_init(input_track)
+  document.binary\mpack\mpack_track_init(input_track)
   ```
 
   **C implementation:** [mpack-common.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-367)
@@ -1204,12 +1204,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833)
+- [`document.binary\mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833)
 
   **Call shape [`mpack_track_pop`](../../docs/core_catalog/bindings/document.lm2#L4833):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop(input_track input_type)
+  document.binary\mpack\mpack_track_pop(input_track input_type)
   ```
 
   **C implementation:** [mpack-common.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-475)
@@ -1222,12 +1222,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839)
+- [`document.binary\mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839)
 
   **Call shape [`mpack_track_pop_builder`](../../docs/core_catalog/bindings/document.lm2#L4839):**
 
   ```lm2
-  document\binary\mpack\mpack_track_pop_builder(input_track input_type)
+  document.binary\mpack\mpack_track_pop_builder(input_track input_type)
   ```
 
   **C implementation:** [mpack-common.c:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-479)
@@ -1240,12 +1240,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860)
+- [`document.binary\mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860)
 
   **Call shape [`mpack_track_push`](../../docs/core_catalog/bindings/document.lm2#L4860):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push(input_track input_type input_count)
+  document.binary\mpack\mpack_track_push(input_track input_type input_count)
   ```
 
   **C implementation:** [mpack-common.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-392)
@@ -1258,14 +1258,14 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846)
+- [`document.binary\mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846)
 
   TODO dedupe this
 
   **Call shape [`mpack_track_push_builder`](../../docs/core_catalog/bindings/document.lm2#L4846):**
 
   ```lm2
-  document\binary\mpack\mpack_track_push_builder(input_track input_type)
+  document.binary\mpack\mpack_track_push_builder(input_track input_type)
   ```
 
   **C implementation:** [mpack-common.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-413)
@@ -1278,12 +1278,12 @@ A buffer is described by an address and length; a slice changes the available ra
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911)
+- [`document.binary\mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911)
 
   **Call shape [`mpack_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4911):**
 
   ```lm2
-  document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
+  document.binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
   ```
 
   **C implementation:** [mpack-common.c:561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-561)

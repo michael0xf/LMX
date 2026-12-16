@@ -1,64 +1,6 @@
 <details>
-<summary>Связанные материалы (225)</summary>
+<summary>Связанные материалы (167)</summary>
 
-- [LMX adapter: math.lm2:1512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512)
-- [LMX adapter: math.lm2:1529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529)
-- [LMX adapter: math.lm2:1546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1546)
-- [LMX adapter: math.lm2:1560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1560)
-- [LMX adapter: math.lm2:1574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1574)
-- [LMX adapter: math.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588)
-- [LMX adapter: math.lm2:1607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1607)
-- [LMX adapter: math.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1621)
-- [LMX adapter: math.lm2:1634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
-- [LMX adapter: math.lm2:1649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1649)
-- [LMX adapter: math.lm2:1663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
-- [LMX adapter: math.lm2:1676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
-- [LMX adapter: math.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
-- [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
-- [LMX adapter: math.lm2:1723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
-- [LMX adapter: math.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
-- [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
-- [LMX adapter: math.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
-- [LMX adapter: math.lm2:1796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
-- [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
-- [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
-- [LMX adapter: sensor.lm2:129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
-- [LMX adapter: sensor.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-152)
-- [LMX adapter: sensor.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-162)
-- [LMX adapter: sensor.lm2:173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-173)
-- [LMX adapter: sensor.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-184)
-- [LMX adapter: sensor.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
-- [LMX adapter: sensor.lm2:221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-221)
-- [LMX adapter: sensor.lm2:245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
-- [LMX adapter: sensor.lm2:273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
-- [LMX adapter: sensor.lm2:284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
-- [LMX adapter: sensor.lm2:295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
-- [LMX adapter: sensor.lm2:306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
-- [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
-- [LMX adapter: sensor.lm2:380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
-- [LMX adapter: sensor.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
-- [LMX adapter: sensor.lm2:404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
-- [LMX adapter: sensor.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
-- [LMX adapter: sensor.lm2:440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
-- [LMX adapter: sensor.lm2:452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
-- [LMX adapter: sensor.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
-- [LMX adapter: sensor.lm2:474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
-- [LMX adapter: sensor.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
-- [LMX adapter: sensor.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-498)
-- [LMX adapter: sensor.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-510)
-- [LMX adapter: sensor.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-522)
-- [LMX adapter: sensor.lm2:535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-535)
-- [LMX adapter: sensor.lm2:549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-549)
-- [LMX adapter: sensor.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-564)
-- [LMX adapter: sensor.lm2:575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-575)
-- [LMX adapter: sensor.lm2:588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-588)
-- [LMX adapter: sensor.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-603)
-- [LMX adapter: sensor.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-615)
-- [LMX adapter: sensor.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
-- [LMX adapter: sensor.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
-- [LMX adapter: sensor.lm2:655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
-- [LMX adapter: sensor.lm2:669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
-- [LMX adapter: sensor.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
 - [Исходник C: fixkalman.h:165 (fixkalman: kalman\_filter\_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-165)
 - [Исходник C: fixkalman.h:175 (fixkalman: kalman\_predict\_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-175)
 - [Исходник C: fixkalman.h:185 (fixkalman: kalman\_predict\_P)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-185)
@@ -298,15 +240,15 @@ Prediction продвигает модель во времени, а update уч
 Filter и observation инициализированы: x=10, P=4, z=14, H=1, R=4 в Q16.16.
 
 ```lmx
-math\filter\kalman_correct(@filter @observation)
+math.filter\kalman_correct(@filter @observation)
 Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
 ```
 
 Estimate становится 12, variance — 2 при этих assumptions.
 
-Пример и операции: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=ru#line-17) · [math\\filter\\kalman\_correct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1658) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711) · [number\\fixed\\fix16\_to\_dbl](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12359).
+Полный пример: [more\_science\_scalar\_measurement\_update.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_scalar_measurement_update.lm3&lang=ru#line-17).
 
 <a id="reading-figure-4"></a>
 
@@ -332,15 +274,15 @@ Estimate становится 12, variance — 2 при этих assumptions.
 q=(w,x,y,z)=(√0.5,0,0,√0.5).
 
 ```lmx
-angles :sensor\fusion\FusionEuler sensor\FusionQuaternionToEuler(q)
-Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
-Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
-Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
+Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
+Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
+Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
 ```
 
 Yaw равен 90° при нулевых roll и pitch.
 
-Пример и операции: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=ru#line-13) · [sensor\\FusionQuaternionToEuler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-280) · [math\\fabsf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36891).
+Полный пример: [more\_science\_quaternion\_heading.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_quaternion_heading.lm3&lang=ru#line-13).
 
 <a id="reading-figure-5"></a>
 
@@ -359,14 +301,14 @@ Quaternion в примере задаёт quarter turn вокруг z и пер�
 Q16.16 matrix a=diag(2,3), b=(4,5); output обнулён.
 
 ```lmx
-math\linear\mf16_mul(@out @a @b)
+math.linear\mf16_mul(@out @a @b)
 Standard\assert(out\rows = 2 && out\columns = 1 && out\errors = 0)
 Standard\assert(out\data[0][0] = 8 * LibFixMathNative\one() && out\data[1][0] = 15 * LibFixMathNative\one())
 ```
 
 Matrix multiplication даёт (8,15); это linear transform, а не Kalman measurement update.
 
-Пример и операции: [more\_science\_fixed\_matrix\_scale.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=ru#line-20) · [math\\linear\\mf16\_mul](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-32525).
+Полный пример: [more\_science\_fixed\_matrix\_scale.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_fixed_matrix_scale.lm3&lang=ru#line-20).
 
 <a id="reading-figure-6"></a>
 
@@ -586,66 +528,8 @@ Matrix multiplication даёт (8,15); это linear transform, а не Kalman m
 3. libfixkalman: overview — перевод [libfixkalman — библиотека вычисления Kalman filter для microcontrollers…](https://github.com/sunsided/libfixkalman#fixed-point-kalman-filter-library).
 
 <details>
-<summary>Связанные материалы (225)</summary>
+<summary>Связанные материалы (167)</summary>
 
-- [LMX adapter: math.lm2:1512](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1512)
-- [LMX adapter: math.lm2:1529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1529)
-- [LMX adapter: math.lm2:1546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1546)
-- [LMX adapter: math.lm2:1560](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1560)
-- [LMX adapter: math.lm2:1574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1574)
-- [LMX adapter: math.lm2:1588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1588)
-- [LMX adapter: math.lm2:1607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1607)
-- [LMX adapter: math.lm2:1621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1621)
-- [LMX adapter: math.lm2:1634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
-- [LMX adapter: math.lm2:1649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1649)
-- [LMX adapter: math.lm2:1663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
-- [LMX adapter: math.lm2:1676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
-- [LMX adapter: math.lm2:1691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
-- [LMX adapter: math.lm2:1705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
-- [LMX adapter: math.lm2:1723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
-- [LMX adapter: math.lm2:1735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
-- [LMX adapter: math.lm2:1745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
-- [LMX adapter: math.lm2:1784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
-- [LMX adapter: math.lm2:1796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
-- [LMX adapter: math.lm2:1806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
-- [LMX adapter: math.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
-- [LMX adapter: sensor.lm2:129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-129)
-- [LMX adapter: sensor.lm2:152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-152)
-- [LMX adapter: sensor.lm2:162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-162)
-- [LMX adapter: sensor.lm2:173](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-173)
-- [LMX adapter: sensor.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-184)
-- [LMX adapter: sensor.lm2:195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-195)
-- [LMX adapter: sensor.lm2:221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-221)
-- [LMX adapter: sensor.lm2:245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-245)
-- [LMX adapter: sensor.lm2:273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-273)
-- [LMX adapter: sensor.lm2:284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-284)
-- [LMX adapter: sensor.lm2:295](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-295)
-- [LMX adapter: sensor.lm2:306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-306)
-- [LMX adapter: sensor.lm2:344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-344)
-- [LMX adapter: sensor.lm2:380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-380)
-- [LMX adapter: sensor.lm2:392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-392)
-- [LMX adapter: sensor.lm2:404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-404)
-- [LMX adapter: sensor.lm2:415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-415)
-- [LMX adapter: sensor.lm2:440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-440)
-- [LMX adapter: sensor.lm2:452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-452)
-- [LMX adapter: sensor.lm2:463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-463)
-- [LMX adapter: sensor.lm2:474](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-474)
-- [LMX adapter: sensor.lm2:485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-485)
-- [LMX adapter: sensor.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-498)
-- [LMX adapter: sensor.lm2:510](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-510)
-- [LMX adapter: sensor.lm2:522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-522)
-- [LMX adapter: sensor.lm2:535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-535)
-- [LMX adapter: sensor.lm2:549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-549)
-- [LMX adapter: sensor.lm2:564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-564)
-- [LMX adapter: sensor.lm2:575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-575)
-- [LMX adapter: sensor.lm2:588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-588)
-- [LMX adapter: sensor.lm2:603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-603)
-- [LMX adapter: sensor.lm2:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-615)
-- [LMX adapter: sensor.lm2:627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-627)
-- [LMX adapter: sensor.lm2:641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-641)
-- [LMX adapter: sensor.lm2:655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-655)
-- [LMX adapter: sensor.lm2:669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-669)
-- [LMX adapter: sensor.lm2:745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=ru#line-745)
 - [Исходник C: fixkalman.h:165 (fixkalman: kalman\_filter\_initialize)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-165)
 - [Исходник C: fixkalman.h:175 (fixkalman: kalman\_predict\_x)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-175)
 - [Исходник C: fixkalman.h:185 (fixkalman: kalman\_predict\_P)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-185)

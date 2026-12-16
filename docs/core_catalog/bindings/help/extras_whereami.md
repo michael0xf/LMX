@@ -15,7 +15,7 @@ PathBufferSize:
     run:
         int:
             capacity := 0
-            length := os\path\whereami\wai_getExecutablePath(destination capacity directoryLength)
+            length := os.path\whereami\wai_getExecutablePath(destination capacity directoryLength)
         if: length < 0
             return: length
         return: length + 1
@@ -79,7 +79,7 @@ Example license — MIT.
 **Call shape [`wai_getExecutablePath`](../os.lm2#L6562):**
 
 ```lm2
-os\path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
+os.path\whereami\wai_getExecutablePath(input_out input_capacity input_dirname_length)
 ```
 
 <details>
@@ -111,12 +111,12 @@ MoreSystemsExecutableDirectory:
     return: int
     run:
         int:
-            length := os\path\whereami\wai_getExecutablePath(0 0 0)
+            length := os.path\whereami\wai_getExecutablePath(0 0 0)
             directoryEnd := 0
         Standard\assert(length > 0)
         path :@char Standard\malloc(length + 1)
         Standard\assert(path != 0)
-        Standard\assert(os\path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
+        Standard\assert(os.path\whereami\wai_getExecutablePath(path length @directoryEnd) = length)
         path[length] := 0
         Standard\assert(path[0] = 47 && directoryEnd > 0 && directoryEnd < length)
         Standard\assert(path[directoryEnd] = 47)
@@ -175,7 +175,7 @@ Example license — MIT.
 **Call shape [`wai_getModulePath`](../os.lm2#L6569):**
 
 ```lm2
-os\path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
+os.path\whereami\wai_getModulePath(input_out input_capacity input_dirname_length)
 ```
 
 <details>

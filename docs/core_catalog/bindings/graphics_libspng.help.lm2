@@ -35,8 +35,8 @@ C99Help_graphics_libspng:
     ---
     Fixture:
         entry :[]char "capi_990f3d70ee3bd816"
-        adapter :[]char "image\\spng_decoded_image_size"
-        call :[]char "image\\spng_decoded_image_size"
+        adapter :[]char "image.spng_decoded_image_size"
+        call :[]char "image.spng_decoded_image_size"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ctx"
@@ -50,16 +50,16 @@ C99Help_graphics_libspng:
             meaning :[]char "Writable native size_t initialized to a sentinel."
     ---
     Contracts:
-        ObserveDecodedBytes :: (input0 :@image\libspng\spng_ctx; input1 :int; input2 :@size_t; nativeResult :int; return: size_t)
+        ObserveDecodedBytes :: (input0 :@image.libspng\spng_ctx; input1 :int; input2 :@size_t; nativeResult :int; return: size_t)
     ---
     Examples:
         usage:
-            ctx :@image\libspng\spng_ctx
+            ctx :@image.libspng\spng_ctx
             fmt :int
             len :@size_t
             return: int
             run:
-                return: image\spng_decoded_image_size(ctx fmt len)
+                return: image.spng_decoded_image_size(ctx fmt len)
     ---
     Tests:
         file :[]char "graphics_libspng.help.lm2"
@@ -74,7 +74,7 @@ C99Help_graphics_libspng:
             resultType :[]char "size_t"
             expected :[]char "4"
         behavior:
-            ctx :@image\libspng\spng_ctx
+            ctx :@image.libspng\spng_ctx
             fmt :int
             len :@size_t
             observeDecodedBytes :@C99Help_graphics_libspng\Contracts\ObserveDecodedBytes
@@ -82,7 +82,7 @@ C99Help_graphics_libspng:
             check:
                 throws: copy(@(observeDecodedBytes\throws))
                 savedDecodedBytes :@C99Help_graphics_libspng\Contracts\ObserveDecodedBytes observeDecodedBytes
-                input00_00 :@image\libspng\spng_ctx ctx
+                input00_00 :@image.libspng\spng_ctx ctx
                 input00_01 :int fmt
                 input00_02 :@size_t len
                 actual00 :int C99Help_graphics_libspng\Examples\usage\run(input00_00 input00_01 input00_02)

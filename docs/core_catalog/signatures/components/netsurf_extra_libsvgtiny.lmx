@@ -3,13 +3,13 @@
 
 C99Signatures_netsurf_extra_libsvgtiny:
     Facades:
-        svgtiny_create :: image\svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
-        svgtiny_free :: image\svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
-        svgtiny_parse :: image\svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
+        svgtiny_create :: image.svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
+        svgtiny_free :: image.svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
+        svgtiny_parse :: image.svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
     Native:
-        svgtiny_create :: image\svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
-        svgtiny_free :: image\svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
-        svgtiny_parse :: image\svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
+        svgtiny_create :: image.svg\libsvgtiny\case\none\empty_to_ref_struct_svgtiny_diagram
+        svgtiny_free :: image.svg\libsvgtiny\case\ref_struct_svgtiny_diagram\svg_to_void
+        svgtiny_parse :: image.svg\libsvgtiny\case\mixed_ref_struct_svgtiny_diagram_const_char_ptr_size_t_const_char_ptr_int_int\diagram_buffer_size_url_width_height_to_svgtiny_code
 
 C99SignatureIndex_netsurf_extra_libsvgtiny:
     format :[]char "lmx.named-c-contracts.v1"

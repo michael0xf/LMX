@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | `name` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `ip`, `value` | Буфер, в который get_att читает значения атрибута; выбранный суффикс функции задаёт тип элементов в памяти. |
 
-- [`document\netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510)
+- [`document.netcdf\nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510)
 
   Чтение атрибута любого type.
 
@@ -67,7 +67,7 @@
   **Форма вызова [`nc_get_att`](../../docs/core_catalog/bindings/document.lm2#L71510):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att(input_ncid input_varid input_name input_ip)
   ```
 
   <a id="worked-capi_ec90447970c63479"></a>
@@ -77,7 +77,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_get_att(ncid varid name ip)
+      status := document.netcdf\netcdf\nc_get_att(ncid varid name ip)
       succeeded := status = 0
   ```
 
@@ -104,7 +104,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555)
+- [`document.netcdf\nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -119,7 +119,7 @@
   **Форма вызова [`nc_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L71555):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-453)
@@ -132,7 +132,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573)
+- [`document.netcdf\nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -147,7 +147,7 @@
   **Форма вызова [`nc_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L71573):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-420)
@@ -160,7 +160,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611)
+- [`document.netcdf\nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -175,7 +175,7 @@
   **Форма вызова [`nc_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L71611):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-354)
@@ -188,7 +188,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629)
+- [`document.netcdf\nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -203,7 +203,7 @@
   **Форма вызова [`nc_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L71629):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-387)
@@ -216,7 +216,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647)
+- [`document.netcdf\nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -231,7 +231,7 @@
   **Форма вызова [`nc_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71647):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-585)
@@ -244,7 +244,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750)
+- [`document.netcdf\nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -259,7 +259,7 @@
   **Форма вызова [`nc_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71750):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-255)
@@ -272,7 +272,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768)
+- [`document.netcdf\nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -287,7 +287,7 @@
   **Форма вызова [`nc_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L71768):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-321)
@@ -300,7 +300,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732)
+- [`document.netcdf\nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732)
 
   nc_get_att_string_example Пример
 
@@ -364,7 +364,7 @@
   **Форма вызова [`nc_get_att_string`](../../docs/core_catalog/bindings/document.lm2#L71732):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_string(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-711)
@@ -377,7 +377,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537)
+- [`document.netcdf\nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -420,7 +420,7 @@
   **Форма вызова [`nc_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L71537):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_text(input_ncid input_varid input_name input_ip)
   ```
 
   <details>
@@ -446,7 +446,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807)
+- [`document.netcdf\nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -461,7 +461,7 @@
   **Форма вызова [`nc_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71807):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-486)
@@ -474,7 +474,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818)
+- [`document.netcdf\nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -489,7 +489,7 @@
   **Форма вызова [`nc_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71818):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-288)
@@ -502,7 +502,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836)
+- [`document.netcdf\nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -517,7 +517,7 @@
   **Форма вызова [`nc_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71836):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-552)
@@ -530,7 +530,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855)
+- [`document.netcdf\nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -545,7 +545,7 @@
   **Форма вызова [`nc_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71855):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-618)
@@ -558,7 +558,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873)
+- [`document.netcdf\nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873)
 
   **Результат:** ::NC_NOERR для успеха.
   ::NC_EBADID Неверный NCID.
@@ -573,7 +573,7 @@
   **Форма вызова [`nc_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71873):**
 
   ```lm2
-  document\netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\nc_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dattget.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattget.c&lang=ru#line-519)
@@ -586,12 +586,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440)
+- [`document.netcdf\ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440)
 
   **Форма вызова [`ncmpi_get_att`](../../docs/core_catalog/bindings/document.lm2#L79440):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
+  document.netcdf\pnetcdf\ncmpi_get_att(input_ncid input_varid input_name input_value)
   ```
 
   Источник: [pnetcdf.h.in:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-995) · [LMX adapter: document.lm2:79430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79430) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
@@ -602,12 +602,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485)
+- [`document.netcdf\ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485)
 
   **Форма вызова [`ncmpi_get_att_double`](../../docs/core_catalog/bindings/document.lm2#L79485):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_double(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1013) · [LMX adapter: document.lm2:79475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79475) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -618,12 +618,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500)
+- [`document.netcdf\ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500)
 
   **Форма вызова [`ncmpi_get_att_float`](../../docs/core_catalog/bindings/document.lm2#L79500):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_float(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1010) · [LMX adapter: document.lm2:79490](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79490) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -634,12 +634,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530)
+- [`document.netcdf\ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530)
 
   **Форма вызова [`ncmpi_get_att_int`](../../docs/core_catalog/bindings/document.lm2#L79530):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_int(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1007) · [LMX adapter: document.lm2:79520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79520) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -650,12 +650,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569)
+- [`document.netcdf\ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569)
 
   **Форма вызова [`ncmpi_get_att_long`](../../docs/core_catalog/bindings/document.lm2#L79569):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_long(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1058) · [LMX adapter: document.lm2:79559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79559) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -666,12 +666,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584)
+- [`document.netcdf\ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584)
 
   **Форма вызова [`ncmpi_get_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79584):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_longlong(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1016) · [LMX adapter: document.lm2:79574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79574) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -682,12 +682,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632)
+- [`document.netcdf\ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632)
 
   **Форма вызова [`ncmpi_get_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79632):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_schar(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1001) · [LMX adapter: document.lm2:79622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79622) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -698,12 +698,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647)
+- [`document.netcdf\ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647)
 
   **Форма вызова [`ncmpi_get_att_short`](../../docs/core_catalog/bindings/document.lm2#L79647):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_short(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1004) · [LMX adapter: document.lm2:79637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79637) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -714,12 +714,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470)
+- [`document.netcdf\ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470)
 
   **Форма вызова [`ncmpi_get_att_text`](../../docs/core_catalog/bindings/document.lm2#L79470):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_text(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-998) · [LMX adapter: document.lm2:79460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79460) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -730,12 +730,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662)
+- [`document.netcdf\ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662)
 
   **Форма вызова [`ncmpi_get_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79662):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ubyte(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1049) · [LMX adapter: document.lm2:79652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79652) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -746,12 +746,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670)
+- [`document.netcdf\ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670)
 
   **Форма вызова [`ncmpi_get_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79670):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_uchar(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1046) · [LMX adapter: document.lm2:79652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79652) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -762,12 +762,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685)
+- [`document.netcdf\ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685)
 
   **Форма вызова [`ncmpi_get_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79685):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_uint(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1055) · [LMX adapter: document.lm2:79675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79675) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -778,12 +778,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700)
+- [`document.netcdf\ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700)
 
   **Форма вызова [`ncmpi_get_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79700):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ulonglong(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1061) · [LMX adapter: document.lm2:79690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79690) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -794,12 +794,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715)
+- [`document.netcdf\ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715)
 
   **Форма вызова [`ncmpi_get_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79715):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
+  document.netcdf\pnetcdf\ncmpi_get_att_ushort(input_ncid input_varid input_name input_ip)
   ```
 
   Источник: [pnetcdf.h.in:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1052) · [LMX adapter: document.lm2:79705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79705) · [pnetcdf.m4:986](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L986)
@@ -819,7 +819,7 @@
 | `xtype`, `datatype` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `len`, `op`, `value`, `nelems` | Исходные значения атрибута и их число. Для текстового атрибута длина задаётся в символах типа char, для численного — в элементах выбранного типа. |
 
-- [`document\netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478)
+- [`document.netcdf\NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478)
 
   Запрещен доступ read-only.
 
@@ -828,7 +828,7 @@
   **Форма вызова [`NC_RO_put_att`](../../docs/core_catalog/bindings/document.lm2#L71478):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
+  document.netcdf\netcdf\NC_RO_put_att(input_ncid input_varid input_name input_datatype input_len input_value input_arg7)
   ```
 
   **Реализация C:** [dreadonly.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-61)
@@ -841,7 +841,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454)
+- [`document.netcdf\nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454)
 
   Напишите атрибут любого type.
 
@@ -884,7 +884,7 @@
   **Форма вызова [`nc_put_att`](../../docs/core_catalog/bindings/document.lm2#L71454):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   <details>
@@ -906,7 +906,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197)
+- [`document.netcdf\nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -917,7 +917,7 @@
   **Форма вызова [`nc_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L71197):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-460)
@@ -930,7 +930,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219)
+- [`document.netcdf\nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -941,7 +941,7 @@
   **Форма вызова [`nc_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L71219):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-426)
@@ -954,7 +954,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241)
+- [`document.netcdf\nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -965,7 +965,7 @@
   **Форма вызова [`nc_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L71241):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-358)
@@ -978,7 +978,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263)
+- [`document.netcdf\nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -989,7 +989,7 @@
   **Форма вызова [`nc_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L71263):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-392)
@@ -1002,7 +1002,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285)
+- [`document.netcdf\nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1013,7 +1013,7 @@
   **Форма вызова [`nc_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L71285):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-596)
@@ -1026,7 +1026,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307)
+- [`document.netcdf\nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1037,7 +1037,7 @@
   **Форма вызова [`nc_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L71307):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-256)
@@ -1050,7 +1050,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329)
+- [`document.netcdf\nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1061,7 +1061,7 @@
   **Форма вызова [`nc_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L71329):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-324)
@@ -1074,7 +1074,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914)
+- [`document.netcdf\nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1085,7 +1085,7 @@
   **Форма вызова [`nc_put_att_string`](../../docs/core_catalog/bindings/document.lm2#L71914):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\netcdf\nc_put_att_string(input_ncid input_varid input_name input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-75)
@@ -1098,7 +1098,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894)
+- [`document.netcdf\nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894)
 
   Начать {put,get}_att
 
@@ -1141,7 +1141,7 @@
   **Форма вызова [`nc_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L71894):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\netcdf\nc_put_att_text(input_ncid input_varid input_name input_len input_op)
   ```
 
   <a id="worked-capi_090a6d7088166c4a"></a>
@@ -1151,7 +1151,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_put_att_text(ncid varid name len op)
+      status := document.netcdf\netcdf\nc_put_att_text(ncid varid name len op)
       succeeded := status = 0
   ```
 
@@ -1176,7 +1176,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352)
+- [`document.netcdf\nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352)
 
   Начало устаревшего, то же, что и function с заменой "_ubyte" на "_uchar".
 
@@ -1189,7 +1189,7 @@
   **Форма вызова [`nc_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L71352):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-494)
@@ -1202,7 +1202,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365)
+- [`document.netcdf\nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1213,7 +1213,7 @@
   **Форма вызова [`nc_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L71365):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-290)
@@ -1226,7 +1226,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387)
+- [`document.netcdf\nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1237,7 +1237,7 @@
   **Форма вызова [`nc_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L71387):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-562)
@@ -1250,7 +1250,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409)
+- [`document.netcdf\nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1261,7 +1261,7 @@
   **Форма вызова [`nc_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L71409):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-631)
@@ -1274,7 +1274,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431)
+- [`document.netcdf\nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431)
 
   **Результат:** ::NC_NOERR Нет ошибок.
   ::NC_EINVAL Недопустимое или глобальное значение _FillValue.
@@ -1285,7 +1285,7 @@
   **Форма вызова [`nc_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L71431):**
 
   ```lm2
-  document\netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\nc_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dattput.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdattput.c&lang=ru#line-528)
@@ -1298,12 +1298,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425)
+- [`document.netcdf\ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425)
 
   **Форма вызова [`ncmpi_put_att`](../../docs/core_catalog/bindings/document.lm2#L79425):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
+  document.netcdf\pnetcdf\ncmpi_put_att(input_ncid input_varid input_name input_xtype input_nelems input_value)
   ```
 
   Источник: [pnetcdf.h.in:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-963) · [LMX adapter: document.lm2:79411](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79411) · [pnetcdf.m4:1103](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L1103)
@@ -1314,12 +1314,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205)
+- [`document.netcdf\ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205)
 
   **Форма вызова [`ncmpi_put_att_double`](../../docs/core_catalog/bindings/document.lm2#L79205):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_double(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-987) · [LMX adapter: document.lm2:79191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79191) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1330,12 +1330,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224)
+- [`document.netcdf\ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224)
 
   **Форма вызова [`ncmpi_put_att_float`](../../docs/core_catalog/bindings/document.lm2#L79224):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_float(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-983) · [LMX adapter: document.lm2:79210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79210) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1346,12 +1346,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243)
+- [`document.netcdf\ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243)
 
   **Форма вызова [`ncmpi_put_att_int`](../../docs/core_catalog/bindings/document.lm2#L79243):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_int(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-979) · [LMX adapter: document.lm2:79229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79229) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1362,12 +1362,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262)
+- [`document.netcdf\ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262)
 
   **Форма вызова [`ncmpi_put_att_long`](../../docs/core_catalog/bindings/document.lm2#L79262):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_long(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1038) · [LMX adapter: document.lm2:79248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79248) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1378,12 +1378,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281)
+- [`document.netcdf\ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281)
 
   **Форма вызова [`ncmpi_put_att_longlong`](../../docs/core_catalog/bindings/document.lm2#L79281):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_longlong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-991) · [LMX adapter: document.lm2:79267](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79267) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1394,12 +1394,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300)
+- [`document.netcdf\ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300)
 
   **Форма вызова [`ncmpi_put_att_schar`](../../docs/core_catalog/bindings/document.lm2#L79300):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_schar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-971) · [LMX adapter: document.lm2:79286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79286) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1410,12 +1410,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319)
+- [`document.netcdf\ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319)
 
   **Форма вызова [`ncmpi_put_att_short`](../../docs/core_catalog/bindings/document.lm2#L79319):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_short(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-975) · [LMX adapter: document.lm2:79305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79305) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1426,12 +1426,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151)
+- [`document.netcdf\ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151)
 
   **Форма вызова [`ncmpi_put_att_text`](../../docs/core_catalog/bindings/document.lm2#L79151):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_text(input_ncid input_varid input_name input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-967) · [LMX adapter: document.lm2:79139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79139) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1442,12 +1442,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338)
+- [`document.netcdf\ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338)
 
   **Форма вызова [`ncmpi_put_att_ubyte`](../../docs/core_catalog/bindings/document.lm2#L79338):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ubyte(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1026) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79324) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1458,14 +1458,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349)
+- [`document.netcdf\ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349)
 
   type пропуска: uchar, ubyte, ushort, uint, long, ulonglong string.
 
   **Форма вызова [`ncmpi_put_att_uchar`](../../docs/core_catalog/bindings/document.lm2#L79349):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_uchar(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1019) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79324) · [pnetcdf.h.in:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1022) · [LMX adapter: document.lm2:79324](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79324)
@@ -1476,12 +1476,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368)
+- [`document.netcdf\ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368)
 
   **Форма вызова [`ncmpi_put_att_uint`](../../docs/core_catalog/bindings/document.lm2#L79368):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_uint(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1034) · [LMX adapter: document.lm2:79354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79354) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1492,12 +1492,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387)
+- [`document.netcdf\ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387)
 
   **Форма вызова [`ncmpi_put_att_ulonglong`](../../docs/core_catalog/bindings/document.lm2#L79387):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ulonglong(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1042) · [LMX adapter: document.lm2:79373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79373) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1508,12 +1508,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406)
+- [`document.netcdf\ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406)
 
   **Форма вызова [`ncmpi_put_att_ushort`](../../docs/core_catalog/bindings/document.lm2#L79406):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\pnetcdf\ncmpi_put_att_ushort(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   Источник: [pnetcdf.h.in:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Finclude%2Fpnetcdf.h.in&lang=ru#line-1030) · [LMX adapter: document.lm2:79392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-79392) · [pnetcdf.m4:995](https://github.com/michael0xf/LMX/blob/43981fc237f54a0f3aba678fe2af357a6956b472/third_party/lmx_c99_compact/vendor/pnetcdf/man/pnetcdf.m4#L995)
@@ -1533,7 +1533,7 @@
 | `xtypep`, `xtype` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `xtypep`, `lenp`, `newname`, `attnum`, `idp`, `attrid`, `bufsize` | Индекс/ID, тип и длина атрибута либо новое имя при переименовании; bufsize ограничивает буфер отдельных универсальных интерфейсов. |
 
-- [`document\netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019)
+- [`document.netcdf\NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019)
 
   Запрещен доступ read-only.
 
@@ -1542,7 +1542,7 @@
   **Форма вызова [`NC_RO_del_att`](../../docs/core_catalog/bindings/document.lm2#L71019):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
+  document.netcdf\netcdf\NC_RO_del_att(input_ncid input_varid input_arg3)
   ```
 
   **Реализация C:** [dreadonly.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-41)
@@ -1555,7 +1555,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102)
+- [`document.netcdf\NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102)
 
   Запрещен доступ read-only.
 
@@ -1564,7 +1564,7 @@
   **Форма вызова [`NC_RO_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71102):**
 
   ```lm2
-  document\netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\NC_RO_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   **Реализация C:** [dreadonly.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdreadonly.c&lang=ru#line-25)
@@ -1577,14 +1577,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966)
+- [`document.netcdf\cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966)
 
   Возвращает метаданные атрибута заданного атрибута ID, указанного им ID 'attrid'  данной переменной, указанной его ID, 'varid'. . Возвращаемые метаданные включают имя атрибута, внешний datatype netCDF, количество элементов и pointer на его содержимое во внешнем format, т. е. в Big-Endian. Примечание. Пользователи не должны изменять содержимое, указанное argument 'name' и 'value'.
 
   **Форма вызова [`cdl_hdr_inq_attr`](../../docs/core_catalog/bindings/document.lm2#L81966):**
 
   ```lm2
-  document\netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
+  document.netcdf\pnetcdf\cdl_hdr_inq_attr(input_hid input_varid input_attrid input_name input_xtype input_nelems input_value)
   ```
 
   **Реализация C:** [cdl_header_parser.c:892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fcdl_header_parser.c&lang=ru#line-892)
@@ -1597,7 +1597,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145)
+- [`document.netcdf\nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145)
 
   Скопируйте атрибут из одного открытого файла в другой.
 
@@ -1606,7 +1606,7 @@
   **Форма вызова [`nc_copy_att`](../../docs/core_catalog/bindings/document.lm2#L71145):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\netcdf\nc_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   <details>
@@ -1628,7 +1628,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046)
+- [`document.netcdf\nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046)
 
   Удалить атрибут.
 
@@ -1668,7 +1668,7 @@
   **Форма вызова [`nc_del_att`](../../docs/core_catalog/bindings/document.lm2#L71046):**
 
   ```lm2
-  document\netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
+  document.netcdf\netcdf\nc_del_att(input_ncid input_varid input_name)
   ```
 
   <details>
@@ -1688,7 +1688,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713)
+- [`document.netcdf\nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713)
 
   Начать _att
 
@@ -1729,7 +1729,7 @@
   **Форма вызова [`nc_inq_att`](../../docs/core_catalog/bindings/document.lm2#L71713):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\netcdf\nc_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   <details>
@@ -1751,7 +1751,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594)
+- [`document.netcdf\nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594)
 
   nc_inq_attid_example Пример
 
@@ -1800,7 +1800,7 @@
   **Форма вызова [`nc_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L71594):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
+  document.netcdf\netcdf\nc_inq_attid(input_ncid input_varid input_name input_idp)
   ```
 
   <details>
@@ -1820,7 +1820,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789)
+- [`document.netcdf\nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789)
 
   nc_inq_attlen_example Пример
 
@@ -1862,7 +1862,7 @@
   **Форма вызова [`nc_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L71789):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
+  document.netcdf\netcdf\nc_inq_attlen(input_ncid input_varid input_name input_lenp)
   ```
 
   <a id="worked-capi_063563c6093871fa"></a>
@@ -1872,7 +1872,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
+      status := document.netcdf\netcdf\nc_inq_attlen(ncid varid name lenp)
       succeeded := status = 0
   ```
 
@@ -1895,7 +1895,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804)
+- [`document.netcdf\nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804)
 
   nc_inq_attname_example Пример
 
@@ -1959,7 +1959,7 @@
   **Форма вызова [`nc_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L74804):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\netcdf\nc_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
   <details>
@@ -1979,7 +1979,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668)
+- [`document.netcdf\nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668)
 
   nc_inq_atttype_example Пример
 
@@ -2013,7 +2013,7 @@
   **Форма вызова [`nc_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L71668):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
+  document.netcdf\netcdf\nc_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
 
   <details>
@@ -2033,7 +2033,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118)
+- [`document.netcdf\nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118)
 
   Переименуйте атрибут.
 
@@ -2072,7 +2072,7 @@
   **Форма вызова [`nc_rename_att`](../../docs/core_catalog/bindings/document.lm2#L71118):**
 
   ```lm2
-  document\netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\nc_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   <details>
@@ -2092,14 +2092,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155)
+- [`document.netcdf\ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155)
 
   **Результат:** 0 для успеха или -1 для неудачи.
 
   **Форма вызова [`ncattcopy`](../../docs/core_catalog/bindings/document.lm2#L71155):**
 
   ```lm2
-  document\netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\netcdf\ncattcopy(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   **Реализация C:** [dv2i.c:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1511)
@@ -2112,14 +2112,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065)
+- [`document.netcdf\ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065)
 
   **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова [`ncattdel`](../../docs/core_catalog/bindings/document.lm2#L71065):**
 
   ```lm2
-  document\netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
+  document.netcdf\netcdf\ncattdel(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [dv2i.c:1604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1604)
@@ -2132,14 +2132,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519)
+- [`document.netcdf\ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519)
 
   **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова [`ncattget`](../../docs/core_catalog/bindings/document.lm2#L71519):**
 
   ```lm2
-  document\netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
+  document.netcdf\netcdf\ncattget(input_ncid input_varid input_name input_ip)
   ```
 
   **Реализация C:** [dv2i.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1479)
@@ -2152,14 +2152,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687)
+- [`document.netcdf\ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687)
 
   **Результат:** 1 для успеха или -1 для неудачи. (Это восхитительный артефакт ушедшей эпохи программирования на C, не так ли?)
 
   **Форма вызова [`ncattinq`](../../docs/core_catalog/bindings/document.lm2#L71687):**
 
   ```lm2
-  document\netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\netcdf\ncattinq(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   **Реализация C:** [dv2i.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1440)
@@ -2172,14 +2172,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813)
+- [`document.netcdf\ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813)
 
   **Результат:** attnum в случае успеха или -1 в случае неудачи.
 
   **Форма вызова [`ncattname`](../../docs/core_catalog/bindings/document.lm2#L74813):**
 
   ```lm2
-  document\netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\netcdf\ncattname(input_ncid input_varid input_attnum input_name)
   ```
 
   **Реализация C:** [dv2i.c:1543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1543)
@@ -2192,14 +2192,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175)
+- [`document.netcdf\ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175)
 
   **Результат:** dimid или -1 в случае сбоя.
 
   **Форма вызова [`ncattput`](../../docs/core_catalog/bindings/document.lm2#L71175):**
 
   ```lm2
-  document\netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
+  document.netcdf\netcdf\ncattput(input_ncid input_varid input_name input_xtype input_len input_op)
   ```
 
   **Реализация C:** [dv2i.c:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1405)
@@ -2212,14 +2212,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127)
+- [`document.netcdf\ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127)
 
   **Результат:** 1 для успеха или -1 для неудачи.
 
   **Форма вызова [`ncattrename`](../../docs/core_catalog/bindings/document.lm2#L71127):**
 
   ```lm2
-  document\netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
+  document.netcdf\netcdf\ncattrename(input_ncid input_varid input_name input_newname)
   ```
 
   **Реализация C:** [dv2i.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdv2i.c&lang=ru#line-1574)
@@ -2232,12 +2232,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914)
+- [`document.netcdf\ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914)
 
   **Форма вызова [`ncmpi_buffer_attach`](../../docs/core_catalog/bindings/document.lm2#L78914):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
+  document.netcdf\pnetcdf\ncmpi_buffer_attach(input_ncid input_bufsize)
   ```
 
   **Реализация C:** [file.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2756)
@@ -2250,14 +2250,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186)
+- [`document.netcdf\ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186)
 
   Это коллективная подпрограмма. ncid_out должен находиться в режиме определения. Если имя атрибута varid_in уже существовало в varid_out, это означает перезапись атрибута в varid_out. В этом случае, если пространство, используемое атрибутом varid_in, больше, чем пространство varid_out, то этот API должен вызываться, когда файл находится в режиме определения.
 
   **Форма вызова [`ncmpi_copy_att`](../../docs/core_catalog/bindings/document.lm2#L79186):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
+  document.netcdf\pnetcdf\ncmpi_copy_att(input_ncid_in input_varid_in input_name input_ncid_out input_varid_out)
   ```
 
   **Реализация C:** [attribute.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-128)
@@ -2270,14 +2270,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108)
+- [`document.netcdf\ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108)
 
   Это коллективная подпрограмма. Этот API должен вызываться в режиме определения.
 
   **Форма вызова [`ncmpi_del_att`](../../docs/core_catalog/bindings/document.lm2#L79108):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
+  document.netcdf\pnetcdf\ncmpi_del_att(input_ncid input_varid input_name)
   ```
 
   **Реализация C:** [attribute.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-363)
@@ -2290,14 +2290,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617)
+- [`document.netcdf\ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617)
 
   Начать _att
 
   **Форма вызова [`ncmpi_inq_att`](../../docs/core_catalog/bindings/document.lm2#L79617):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
+  document.netcdf\pnetcdf\ncmpi_inq_att(input_ncid input_varid input_name input_xtypep input_lenp)
   ```
 
   **Реализация C:** [attribute.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-23)
@@ -2310,14 +2310,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516)
+- [`document.netcdf\ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_attid`](../../docs/core_catalog/bindings/document.lm2#L79516):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
+  document.netcdf\pnetcdf\ncmpi_inq_attid(input_ncid input_varid input_name input_idp)
   ```
 
   **Реализация C:** [attribute.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-73)
@@ -2330,12 +2330,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455)
+- [`document.netcdf\ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455)
 
   **Форма вызова [`ncmpi_inq_attlen`](../../docs/core_catalog/bindings/document.lm2#L79455):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
+  document.netcdf\pnetcdf\ncmpi_inq_attlen(input_ncid input_varid input_name input_lenp)
   ```
 
   **Реализация C:** [attribute.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-62)
@@ -2348,12 +2348,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940)
+- [`document.netcdf\ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940)
 
   **Форма вызова [`ncmpi_inq_attname`](../../docs/core_catalog/bindings/document.lm2#L81940):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
+  document.netcdf\pnetcdf\ncmpi_inq_attname(input_ncid input_varid input_attnum input_name)
   ```
 
   **Реализация C:** [attribute.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-100)
@@ -2366,12 +2366,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599)
+- [`document.netcdf\ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599)
 
   **Форма вызова [`ncmpi_inq_atttype`](../../docs/core_catalog/bindings/document.lm2#L79599):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
+  document.netcdf\pnetcdf\ncmpi_inq_atttype(input_ncid input_varid input_name input_xtypep)
   ```
 
   **Реализация C:** [attribute.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-51)
@@ -2384,14 +2384,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167)
+- [`document.netcdf\ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167)
 
   Это коллективная подпрограмма. Если новое имя длиннее старого, этот API должен быть вызван в режиме определения.
 
   **Форма вызова [`ncmpi_rename_att`](../../docs/core_catalog/bindings/document.lm2#L79167):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)
+  document.netcdf\pnetcdf\ncmpi_rename_att(input_ncid input_varid input_name input_newname)
   ```
 
   **Реализация C:** [attribute.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Fattribute.c&lang=ru#line-238)

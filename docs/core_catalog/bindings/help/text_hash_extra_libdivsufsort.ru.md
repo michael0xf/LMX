@@ -9,16 +9,16 @@
 
 ```lm2
 CountOccurrences:
-    const: original :@text\search\libdivsufsort\sauchar_t
-    const: pattern :@text\search\libdivsufsort\sauchar_t
-    const: suffixes :@text\search\libdivsufsort\saidx_t
-    firstMatch :@text\search\libdivsufsort\saidx_t
-    return: text\search\libdivsufsort\saidx_t
+    const: original :@text.search\libdivsufsort\sauchar_t
+    const: pattern :@text.search\libdivsufsort\sauchar_t
+    const: suffixes :@text.search\libdivsufsort\saidx_t
+    firstMatch :@text.search\libdivsufsort\saidx_t
+    return: text.search\libdivsufsort\saidx_t
     run:
-        textSize :text\search\libdivsufsort\saidx_t 6
-        patternSize :text\search\libdivsufsort\saidx_t 3
-        count :text\search\libdivsufsort\saidx_t 6
-        return: text\search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
+        textSize :text.search\libdivsufsort\saidx_t 6
+        patternSize :text.search\libdivsufsort\saidx_t 3
+        count :text.search\libdivsufsort\saidx_t 6
+        return: text.search\libdivsufsort\sa_search(original textSize pattern patternSize suffixes count firstMatch)
 ```
 
 Функция вернёт 2. Вхождения начинаются на позициях 1 и 3 в исходном слове и имеют общую букву.
@@ -67,7 +67,7 @@ DIVSUFSORT_API saint_t bw_transform ( const sauchar_t * T , sauchar_t * U , said
 **Форма вызова [`bw_transform`](../text.lm2#L9026):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
+text.search\libdivsufsort\bw_transform(input_T input_U input_SA input_n input_idx)
 ```
 
 <details>
@@ -110,7 +110,7 @@ DIVSUFSORT_API saint_t bw_transform64 ( const sauchar_t * T , sauchar_t * U , sa
 **Форма вызова [`bw_transform64`](../text.lm2#L8969):**
 
 ```lm2
-text\search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
+text.search\libdivsufsort\bw_transform64(input_T input_U input_SA input_n input_idx)
 ```
 
 **Реализация C:** [utils.c:53 (bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-53)
@@ -145,7 +145,7 @@ DIVSUFSORT_API saidx_t divbwt ( const sauchar_t * T , sauchar_t * U , saidx_t * 
 **Форма вызова [`divbwt`](../text.lm2#L9006):**
 
 ```lm2
-text\search\libdivsufsort\divbwt(input_T input_U input_A input_n)
+text.search\libdivsufsort\divbwt(input_T input_U input_A input_n)
 ```
 
 **Реализация C:** [divsufsort.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
@@ -180,7 +180,7 @@ DIVSUFSORT_API saidx64_t divbwt64 ( const sauchar_t * T , sauchar_t * U , saidx6
 **Форма вызова [`divbwt64`](../text.lm2#L8949):**
 
 ```lm2
-text\search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
+text.search\libdivsufsort\divbwt64(input_T input_U input_A input_n)
 ```
 
 **Реализация C:** [divsufsort.c:361 (divbwt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-361)
@@ -214,7 +214,7 @@ DIVSUFSORT_API saint_t divsufsort ( const sauchar_t * T , saidx_t * SA , saidx_t
 **Форма вызова [`divsufsort`](../text.lm2#L8931):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort(input_T input_SA input_n)
+text.search\libdivsufsort\divsufsort(input_T input_SA input_n)
 ```
 
 <details>
@@ -247,10 +247,10 @@ DivsufsortSearch:
             expected := [5, 3, 1, 0, 4, 2]
             suffixes
         first :int32_t -1
-        Standard\assert(text\search\divsufsort((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
-        Standard\assert(text\search\sufcheck((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
+        Standard\assert(text.search\divsufsort((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6) = 0)
+        Standard\assert(text.search\sufcheck((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), @suffixes[0], 6, 0) = 0)
         Standard\assert(Standard\memcmp(@suffixes[0], @expected[0], 6 * sizeof(expected[0])) = 0)
-        Standard\assert(text\search\sa_search((cast: (const: @(text\search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text\search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
+        Standard\assert(text.search\sa_search((cast: (const: @(text.search\libdivsufsort\sauchar_t)) @sourceText[0]), 6, (cast: (const: @(text.search\libdivsufsort\sauchar_t)) "ana"), 3, @suffixes[0], 6, @first) = 2)
         Standard\assert(first = 1 && suffixes[first] = 3 && suffixes[first + 1] = 1)
         Standard\puts("banana: ana occurs at positions 1 and 3")
         return: 0
@@ -285,7 +285,7 @@ DIVSUFSORT_API saint_t divsufsort64 ( const sauchar_t * T , saidx64_t * SA , sai
 **Форма вызова [`divsufsort64`](../text.lm2#L8915):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort64(input_T input_SA input_n)
+text.search\libdivsufsort\divsufsort64(input_T input_SA input_n)
 ```
 
 **Реализация C:** [divsufsort.c:332 (divsufsort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-332)
@@ -315,7 +315,7 @@ DIVSUFSORT_API const char * divsufsort64_version ( void )
 **Форма вызова [`divsufsort64_version`](../text.lm2#L9152):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort64_version()
+text.search\libdivsufsort\divsufsort64_version()
 ```
 
 **Реализация C:** [divsufsort.c:396 (divsufsort_version)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Fdivsufsort.c&lang=ru#line-396)
@@ -345,7 +345,7 @@ DIVSUFSORT_API const char * divsufsort_version ( void )
 **Форма вызова [`divsufsort_version`](../text.lm2#L9159):**
 
 ```lm2
-text\search\libdivsufsort\divsufsort_version()
+text.search\libdivsufsort\divsufsort_version()
 ```
 
 <a id="worked-capi_9125061f60b06864"></a>
@@ -354,7 +354,7 @@ text\search\libdivsufsort\divsufsort_version()
 Сохраним адрес, возвращённый `divsufsort_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char text\search\libdivsufsort\divsufsort_version()
+const: address :@char text.search\libdivsufsort\divsufsort_version()
 hasAddress :int (address != 0)
 ```
 
@@ -393,7 +393,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform ( const sauchar_t * T , sauchar_t * 
 **Форма вызова [`inverse_bw_transform`](../text.lm2#L9045):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
+text.search\libdivsufsort\inverse_bw_transform(input_T input_U input_A input_n input_idx)
 ```
 
 <details>
@@ -436,7 +436,7 @@ DIVSUFSORT_API saint_t inverse_bw_transform64 ( const sauchar_t * T , sauchar_t 
 **Форма вызова [`inverse_bw_transform64`](../text.lm2#L8988):**
 
 ```lm2
-text\search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
+text.search\libdivsufsort\inverse_bw_transform64(input_T input_U input_A input_n input_idx)
 ```
 
 **Реализация C:** [utils.c:112 (inverse_bw_transform)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-112)
@@ -474,7 +474,7 @@ DIVSUFSORT_API saidx_t sa_search ( const sauchar_t * T , saidx_t Tsize , const s
 **Форма вызова [`sa_search`](../text.lm2#L9141):**
 
 ```lm2
-text\search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
+text.search\libdivsufsort\sa_search(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 **Реализация C:** [utils.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
@@ -512,7 +512,7 @@ DIVSUFSORT_API saidx64_t sa_search64 ( const sauchar_t * T , saidx64_t Tsize , c
 **Форма вызова [`sa_search64`](../text.lm2#L9093):**
 
 ```lm2
-text\search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
+text.search\libdivsufsort\sa_search64(input_T input_Tsize input_P input_Psize input_SA input_SAsize input_left)
 ```
 
 **Реализация C:** [utils.c:259 (sa_search)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-259)
@@ -549,7 +549,7 @@ DIVSUFSORT_API saidx_t sa_simplesearch ( const sauchar_t * T , saidx_t Tsize , c
 **Форма вызова [`sa_simplesearch`](../text.lm2#L9116):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
+text.search\libdivsufsort\sa_simplesearch(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 **Реализация C:** [utils.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
@@ -586,7 +586,7 @@ DIVSUFSORT_API saidx64_t sa_simplesearch64 ( const sauchar_t * T , saidx64_t Tsi
 **Форма вызова [`sa_simplesearch64`](../text.lm2#L9068):**
 
 ```lm2
-text\search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
+text.search\libdivsufsort\sa_simplesearch64(input_T input_Tsize input_SA input_SAsize input_c input_left)
 ```
 
 **Реализация C:** [utils.c:329 (sa_simplesearch)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-329)
@@ -621,7 +621,7 @@ DIVSUFSORT_API saint_t sufcheck ( const sauchar_t * T , const saidx_t * SA , sai
 **Форма вызова [`sufcheck`](../text.lm2#L8899):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
+text.search\libdivsufsort\sufcheck(input_T input_SA input_n input_verbose)
 ```
 
 <details>
@@ -663,7 +663,7 @@ DIVSUFSORT_API saint_t sufcheck64 ( const sauchar_t * T , const saidx64_t * SA ,
 **Форма вызова [`sufcheck64`](../text.lm2#L8881):**
 
 ```lm2
-text\search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
+text.search\libdivsufsort\sufcheck64(input_T input_SA input_n input_verbose)
 ```
 
 **Реализация C:** [utils.c:161 (sufcheck)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdivsufsort%2Flib%2Futils.c&lang=ru#line-161)

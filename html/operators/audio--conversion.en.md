@@ -30,7 +30,7 @@ Format conversion changes sample representation; channel conversion changes chan
 | `ditherMode` | Dithering mode when reducing bit depth. |
 | `pConverter`, `pConfig` | Converter state and input/output format settings. |
 
-- [`audio\ConvertAudioSamples`](../../docs/core_catalog/bindings/audio.lm2#L57961)
+- [`audio.ConvertAudioSamples`](../../docs/core_catalog/bindings/audio.lm2#L57961)
 
   Convert some audio data of one format to another format.
 
@@ -40,7 +40,7 @@ Format conversion changes sample representation; channel conversion changes chan
   **Call shape [`SDL_ConvertAudioSamples`](../../docs/core_catalog/bindings/audio.lm2#L57961):**
 
   ```lm2
-  audio\sdl\ConvertAudioSamples(input_src_spec input_src_data input_src_len input_dst_spec input_dst_data input_dst_len)
+  audio.sdl\ConvertAudioSamples(input_src_spec input_src_data input_src_len input_dst_spec input_dst_data input_dst_len)
   ```
 
   <details>
@@ -72,7 +72,7 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetAudioFormatName`](../../docs/core_catalog/bindings/audio.lm2#L57504)
+- [`audio.GetAudioFormatName`](../../docs/core_catalog/bindings/audio.lm2#L57504)
 
   Get the human readable name of an audio format.
 
@@ -82,7 +82,7 @@ Format conversion changes sample representation; channel conversion changes chan
   **Call shape [`SDL_GetAudioFormatName`](../../docs/core_catalog/bindings/audio.lm2#L57504):**
 
   ```lm2
-  audio\sdl\GetAudioFormatName(input_format)
+  audio.sdl\GetAudioFormatName(input_format)
   ```
 
   <details>
@@ -104,7 +104,7 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\GetSilenceValueForFormat`](../../docs/core_catalog/bindings/audio.lm2#L57515)
+- [`audio.GetSilenceValueForFormat`](../../docs/core_catalog/bindings/audio.lm2#L57515)
 
   Get the appropriate memset value for silencing an audio format.
 
@@ -113,7 +113,7 @@ Format conversion changes sample representation; channel conversion changes chan
   **Call shape [`SDL_GetSilenceValueForFormat`](../../docs/core_catalog/bindings/audio.lm2#L57515):**
 
   ```lm2
-  audio\sdl\GetSilenceValueForFormat(input_format)
+  audio.sdl\GetSilenceValueForFormat(input_format)
   ```
 
   <a id="worked-capi_5b7be9bd8d64f605"></a>
@@ -125,8 +125,8 @@ Format conversion changes sample representation; channel conversion changes chan
   QuietByte:
       return: int
       run:
-          format :audio\sdl\SDL_AudioFormat 0x0008
-          return: audio\sdl\GetSilenceValueForFormat(format)
+          format :audio.sdl\SDL_AudioFormat 0x0008
+          return: audio.sdl\GetSilenceValueForFormat(format)
   ```
 
   The function returns 128, the midpoint of the 0 to 255 range. It represents zero amplitude.
@@ -154,14 +154,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`audio\ma_convert_frames`](../../docs/core_catalog/bindings/audio.lm2#L41289)
+- [`audio.ma_convert_frames`](../../docs/core_catalog/bindings/audio.lm2#L41289)
 
   High-level helper for doing a full format conversion in one go. Returns the number of output frames. Call this with pOut set to NULL to determine the required size of the output buffer. frameCountOut should be set to the capacity of pOut. If pOut is NULL, frameCountOut is ignored.
 
   **Call shape [`ma_convert_frames`](../../docs/core_catalog/bindings/audio.lm2#L41289):**
 
   ```lm2
-  audio\miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
+  audio.miniaudio\ma_convert_frames(input_pOut input_frameCountOut input_formatOut input_channelsOut input_sampleRateOut input_pIn input_frameCountIn input_formatIn input_channelsIn input_sampleRateIn)
   ```
 
   <details>
@@ -183,12 +183,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_convert_frames_ex`](../../docs/core_catalog/bindings/audio.lm2#L41193)
+- [`audio.ma_convert_frames_ex`](../../docs/core_catalog/bindings/audio.lm2#L41193)
 
   **Call shape [`ma_convert_frames_ex`](../../docs/core_catalog/bindings/audio.lm2#L41193):**
 
   ```lm2
-  audio\miniaudio\ma_convert_frames_ex(input_pOut input_frameCountOut input_pIn input_frameCountIn input_pConfig)
+  audio.miniaudio\ma_convert_frames_ex(input_pOut input_frameCountOut input_pIn input_frameCountIn input_pConfig)
   ```
 
   **Implementation in header:** [miniaudio.h:58248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58248) · [LMX adapter: audio.lm2:41178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41178)
@@ -201,12 +201,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_convert_pcm_frames_format`](../../docs/core_catalog/bindings/audio.lm2#L41173)
+- [`audio.ma_convert_pcm_frames_format`](../../docs/core_catalog/bindings/audio.lm2#L41173)
 
   **Call shape [`ma_convert_pcm_frames_format`](../../docs/core_catalog/bindings/audio.lm2#L41173):**
 
   ```lm2
-  audio\miniaudio\ma_convert_pcm_frames_format(input_pOut input_formatOut input_pIn input_formatIn input_frameCount input_channels input_ditherMode)
+  audio.miniaudio\ma_convert_pcm_frames_format(input_pOut input_formatOut input_pIn input_formatIn input_frameCount input_channels input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:47236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47236) · [LMX adapter: audio.lm2:41156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41156)
@@ -219,12 +219,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40077)
+- [`audio.ma_data_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40077)
 
   **Call shape [`ma_data_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40077):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_config_init(input_formatIn input_formatOut input_channelsIn input_channelsOut input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_data_converter_config_init(input_formatIn input_formatOut input_channelsIn input_channelsOut input_sampleRateIn input_sampleRateOut)
   ```
 
   **Implementation in header:** [miniaudio.h:56119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56119) · [LMX adapter: audio.lm2:40066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40066)
@@ -237,12 +237,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49649)
+- [`audio.ma_data_converter_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49649)
 
   **Call shape [`ma_data_converter_config_init_default`](../../docs/core_catalog/bindings/audio.lm2#L49649):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_config_init_default()
+  audio.miniaudio\ma_data_converter_config_init_default()
   ```
 
   **Implementation in header:** [miniaudio.h:56104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56104) · [LMX adapter: audio.lm2:49644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49644)
@@ -255,12 +255,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41897)
+- [`audio.ma_data_converter_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41897)
 
   **Call shape [`ma_data_converter_get_expected_output_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41897):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_expected_output_frame_count(input_pConverter input_inputFrameCount input_pOutputFrameCount)
+  audio.miniaudio\ma_data_converter_get_expected_output_frame_count(input_pConverter input_inputFrameCount input_pOutputFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:57206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57206) · [LMX adapter: audio.lm2:41886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41886)
@@ -273,12 +273,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41881)
+- [`audio.ma_data_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41881)
 
   **Call shape [`ma_data_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41881):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_data_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:56260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56260) · [LMX adapter: audio.lm2:41871](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41871)
@@ -291,12 +291,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41928)
+- [`audio.ma_data_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41928)
 
   **Call shape [`ma_data_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41928):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_data_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:57226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57226) · [LMX adapter: audio.lm2:41918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41918)
@@ -309,12 +309,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L49817)
+- [`audio.ma_data_converter_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L49817)
 
   **Call shape [`ma_data_converter_get_input_latency`](../../docs/core_catalog/bindings/audio.lm2#L49817):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_input_latency(input_pConverter)
+  audio.miniaudio\ma_data_converter_get_input_latency(input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:57160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57160) · [LMX adapter: audio.lm2:49811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49811)
@@ -327,12 +327,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41936)
+- [`audio.ma_data_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41936)
 
   **Call shape [`ma_data_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41936):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_data_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:57241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57241) · [LMX adapter: audio.lm2:41918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41918)
@@ -345,12 +345,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L49823)
+- [`audio.ma_data_converter_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L49823)
 
   **Call shape [`ma_data_converter_get_output_latency`](../../docs/core_catalog/bindings/audio.lm2#L49823):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_output_latency(input_pConverter)
+  audio.miniaudio\ma_data_converter_get_output_latency(input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:57173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57173) · [LMX adapter: audio.lm2:49811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49811)
@@ -363,12 +363,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41913)
+- [`audio.ma_data_converter_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41913)
 
   **Call shape [`ma_data_converter_get_required_input_frame_count`](../../docs/core_catalog/bindings/audio.lm2#L41913):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_get_required_input_frame_count(input_pConverter input_outputFrameCount input_pInputFrameCount)
+  audio.miniaudio\ma_data_converter_get_required_input_frame_count(input_pConverter input_outputFrameCount input_pInputFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:57186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57186) · [LMX adapter: audio.lm2:41901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41901)
@@ -381,12 +381,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41866)
+- [`audio.ma_data_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41866)
 
   **Call shape [`ma_data_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41866):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
+  audio.miniaudio\ma_data_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:56414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56414) · [LMX adapter: audio.lm2:41853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41853)
@@ -399,12 +399,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41848)
+- [`audio.ma_data_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41848)
 
   **Call shape [`ma_data_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41848):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
+  audio.miniaudio\ma_data_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:56281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56281) · [LMX adapter: audio.lm2:41835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41835)
@@ -417,12 +417,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44305)
+- [`audio.ma_data_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44305)
 
   **Call shape [`ma_data_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44305):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_process_pcm_frames(input_pConverter input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
+  audio.miniaudio\ma_data_converter_process_pcm_frames(input_pConverter input_pFramesIn input_pFrameCountIn input_pFramesOut input_pFrameCountOut)
   ```
 
   **Implementation in header:** [miniaudio.h:57116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57116) · [LMX adapter: audio.lm2:44288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44288)
@@ -435,12 +435,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_reset`](../../docs/core_catalog/bindings/audio.lm2#L51000)
+- [`audio.ma_data_converter_reset`](../../docs/core_catalog/bindings/audio.lm2#L51000)
 
   **Call shape [`ma_data_converter_reset`](../../docs/core_catalog/bindings/audio.lm2#L51000):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_reset(input_pConverter)
+  audio.miniaudio\ma_data_converter_reset(input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:57256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57256) · [LMX adapter: audio.lm2:50994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50994)
@@ -453,12 +453,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44332)
+- [`audio.ma_data_converter_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44332)
 
   **Call shape [`ma_data_converter_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L44332):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_set_rate(input_pConverter input_sampleRateIn input_sampleRateOut)
+  audio.miniaudio\ma_data_converter_set_rate(input_pConverter input_sampleRateIn input_sampleRateOut)
   ```
 
   **Implementation in header:** [miniaudio.h:57134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57134) · [LMX adapter: audio.lm2:44323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44323)
@@ -471,12 +471,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44318)
+- [`audio.ma_data_converter_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44318)
 
   **Call shape [`ma_data_converter_set_rate_ratio`](../../docs/core_catalog/bindings/audio.lm2#L44318):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_set_rate_ratio(input_pConverter input_ratioInOut)
+  audio.miniaudio\ma_data_converter_set_rate_ratio(input_pConverter input_ratioInOut)
   ```
 
   **Implementation in header:** [miniaudio.h:57147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-57147) · [LMX adapter: audio.lm2:44310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44310)
@@ -489,12 +489,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44345)
+- [`audio.ma_data_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44345)
 
   **Call shape [`ma_data_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44345):**
 
   ```lm2
-  audio\miniaudio\ma_data_converter_uninit(input_pConverter input_pAllocationCallbacks)
+  audio.miniaudio\ma_data_converter_uninit(input_pConverter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:56444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56444) · [LMX adapter: audio.lm2:44337](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44337)
@@ -507,14 +507,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_deinterleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40575)
+- [`audio.ma_deinterleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40575)
 
   Deinterleaves an interleaved buffer.
 
   **Call shape [`ma_deinterleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40575):**
 
   ```lm2
-  audio\miniaudio\ma_deinterleave_pcm_frames(input_format input_channels input_frameCount input_pInterleavedPCMFrames input_ppDeinterleavedPCMFrames)
+  audio.miniaudio\ma_deinterleave_pcm_frames(input_format input_channels input_frameCount input_pInterleavedPCMFrames input_ppDeinterleavedPCMFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:47241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47241) · [LMX adapter: audio.lm2:40561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40561)
@@ -527,7 +527,7 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_bytes_per_frame`](../../docs/core_catalog/bindings/audio.lm2#L40100)
+- [`audio.ma_get_bytes_per_frame`](../../docs/core_catalog/bindings/audio.lm2#L40100)
 
   **Upstream usage excerpt:**
 
@@ -552,7 +552,7 @@ Format conversion changes sample representation; channel conversion changes chan
   **Call shape [`ma_get_bytes_per_frame`](../../docs/core_catalog/bindings/audio.lm2#L40100):**
 
   ```lm2
-  audio\miniaudio\ma_get_bytes_per_frame(input_format input_channels)
+  audio.miniaudio\ma_get_bytes_per_frame(input_format input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:6171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-6171) · [LMX adapter: audio.lm2:40093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40093)
@@ -565,14 +565,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_bytes_per_sample`](../../docs/core_catalog/bindings/audio.lm2#L39664)
+- [`audio.ma_get_bytes_per_sample`](../../docs/core_catalog/bindings/audio.lm2#L39664)
 
   Retrieves the size of a sample in bytes for the given format.
 
   **Call shape [`ma_get_bytes_per_sample`](../../docs/core_catalog/bindings/audio.lm2#L39664):**
 
   ```lm2
-  audio\miniaudio\ma_get_bytes_per_sample(input_format)
+  audio.miniaudio\ma_get_bytes_per_sample(input_format)
   ```
 
   <details>
@@ -595,14 +595,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_get_format_name`](../../docs/core_catalog/bindings/audio.lm2#L39654)
+- [`audio.ma_get_format_name`](../../docs/core_catalog/bindings/audio.lm2#L39654)
 
   Retrieves a friendly name for a format.
 
   **Call shape [`ma_get_format_name`](../../docs/core_catalog/bindings/audio.lm2#L39654):**
 
   ```lm2
-  audio\miniaudio\ma_get_format_name(input_format)
+  audio.miniaudio\ma_get_format_name(input_format)
   ```
 
   **Implementation in header:** [miniaudio.h:59284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59284) · [LMX adapter: audio.lm2:39648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39648)
@@ -615,14 +615,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_interleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40537)
+- [`audio.ma_interleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40537)
 
   Interleaves a group of deinterleaved buffers.
 
   **Call shape [`ma_interleave_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L40537):**
 
   ```lm2
-  audio\miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frameCount input_ppDeinterleavedPCMFrames input_pInterleavedPCMFrames)
+  audio.miniaudio\ma_interleave_pcm_frames(input_format input_channels input_frameCount input_ppDeinterleavedPCMFrames input_pInterleavedPCMFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:47291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47291) · [LMX adapter: audio.lm2:40523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40523)
@@ -635,12 +635,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_offset_pcm_frames_const_ptr`](../../docs/core_catalog/bindings/audio.lm2#L39920)
+- [`audio.ma_offset_pcm_frames_const_ptr`](../../docs/core_catalog/bindings/audio.lm2#L39920)
 
   **Call shape [`ma_offset_pcm_frames_const_ptr`](../../docs/core_catalog/bindings/audio.lm2#L39920):**
 
   ```lm2
-  audio\miniaudio\ma_offset_pcm_frames_const_ptr(input_p input_offsetInFrames input_format input_channels)
+  audio.miniaudio\ma_offset_pcm_frames_const_ptr(input_p input_offsetInFrames input_format input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:44810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44810) · [LMX adapter: audio.lm2:39909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39909)
@@ -653,12 +653,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_offset_pcm_frames_const_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L39864)
+- [`audio.ma_offset_pcm_frames_const_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L39864)
 
   **Call shape [`ma_offset_pcm_frames_const_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L39864):**
 
   ```lm2
-  audio\miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames input_channels)
+  audio.miniaudio\ma_offset_pcm_frames_const_ptr_f32(input_p input_offsetInFrames input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:9793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9793) · [LMX adapter: audio.lm2:39855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39855)
@@ -671,14 +671,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_offset_pcm_frames_ptr`](../../docs/core_catalog/bindings/audio.lm2#L41241)
+- [`audio.ma_offset_pcm_frames_ptr`](../../docs/core_catalog/bindings/audio.lm2#L41241)
 
   Offsets a pointer by the specified number of PCM frames.
 
   **Call shape [`ma_offset_pcm_frames_ptr`](../../docs/core_catalog/bindings/audio.lm2#L41241):**
 
   ```lm2
-  audio\miniaudio\ma_offset_pcm_frames_ptr(input_p input_offsetInFrames input_format input_channels)
+  audio.miniaudio\ma_offset_pcm_frames_ptr(input_p input_offsetInFrames input_format input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:44805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44805) · [LMX adapter: audio.lm2:41229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41229)
@@ -691,12 +691,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_offset_pcm_frames_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L43825)
+- [`audio.ma_offset_pcm_frames_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L43825)
 
   **Call shape [`ma_offset_pcm_frames_ptr_f32`](../../docs/core_catalog/bindings/audio.lm2#L43825):**
 
   ```lm2
-  audio\miniaudio\ma_offset_pcm_frames_ptr_f32(input_p input_offsetInFrames input_channels)
+  audio.miniaudio\ma_offset_pcm_frames_ptr_f32(input_p input_offsetInFrames input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:9792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-9792) · [LMX adapter: audio.lm2:43816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43816)
@@ -709,12 +709,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_convert`](../../docs/core_catalog/bindings/audio.lm2#L41151)
+- [`audio.ma_pcm_convert`](../../docs/core_catalog/bindings/audio.lm2#L41151)
 
   **Call shape [`ma_pcm_convert`](../../docs/core_catalog/bindings/audio.lm2#L41151):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_convert(input_pOut input_formatOut input_pIn input_formatIn input_sampleCount input_ditherMode)
+  audio.miniaudio\ma_pcm_convert(input_pOut input_formatOut input_pIn input_formatIn input_sampleCount input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:47163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47163) · [LMX adapter: audio.lm2:41136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41136)
@@ -727,12 +727,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40858)
+- [`audio.ma_pcm_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40858)
 
   **Call shape [`ma_pcm_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40858):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_f32_to_s16(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_f32_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46942) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -745,12 +745,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_f32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40867)
+- [`audio.ma_pcm_f32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40867)
 
   **Call shape [`ma_pcm_f32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40867):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_f32_to_s24(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_f32_to_s24(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:47011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47011) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -763,12 +763,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40876)
+- [`audio.ma_pcm_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40876)
 
   **Call shape [`ma_pcm_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40876):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_f32_to_s32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_f32_to_s32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:47076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-47076) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -781,12 +781,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_f32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40885)
+- [`audio.ma_pcm_f32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40885)
 
   **Call shape [`ma_pcm_f32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40885):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_f32_to_u8(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_f32_to_u8(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46620) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -799,12 +799,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40894)
+- [`audio.ma_pcm_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40894)
 
   **Call shape [`ma_pcm_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40894):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s16_to_f32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s16_to_f32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45844) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -817,12 +817,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s16_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40903)
+- [`audio.ma_pcm_s16_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40903)
 
   **Call shape [`ma_pcm_s16_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40903):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s16_to_s24(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s16_to_s24(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45728) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -835,12 +835,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40912)
+- [`audio.ma_pcm_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40912)
 
   **Call shape [`ma_pcm_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40912):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s16_to_s32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s16_to_s32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45780) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -853,12 +853,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s16_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40921)
+- [`audio.ma_pcm_s16_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40921)
 
   **Call shape [`ma_pcm_s16_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40921):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s16_to_u8(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s16_to_u8(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45667) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -871,12 +871,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40930)
+- [`audio.ma_pcm_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40930)
 
   **Call shape [`ma_pcm_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40930):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s24_to_f32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s24_to_f32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46166) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -889,12 +889,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40939)
+- [`audio.ma_pcm_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40939)
 
   **Call shape [`ma_pcm_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40939):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s24_to_s16(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s24_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46042) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -907,12 +907,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40948)
+- [`audio.ma_pcm_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40948)
 
   **Call shape [`ma_pcm_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L40948):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s24_to_s32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s24_to_s32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46102) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -925,12 +925,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s24_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40957)
+- [`audio.ma_pcm_s24_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40957)
 
   **Call shape [`ma_pcm_s24_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40957):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s24_to_u8(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s24_to_u8(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45972) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -943,12 +943,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40966)
+- [`audio.ma_pcm_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40966)
 
   **Call shape [`ma_pcm_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L40966):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s32_to_f32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s32_to_f32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46497) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -961,12 +961,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40975)
+- [`audio.ma_pcm_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40975)
 
   **Call shape [`ma_pcm_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L40975):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s32_to_s16(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s32_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46372) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -979,12 +979,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40984)
+- [`audio.ma_pcm_s32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40984)
 
   **Call shape [`ma_pcm_s32_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L40984):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s32_to_s24(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s32_to_s24(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46427) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -997,12 +997,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_s32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40993)
+- [`audio.ma_pcm_s32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40993)
 
   **Call shape [`ma_pcm_s32_to_u8`](../../docs/core_catalog/bindings/audio.lm2#L40993):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_s32_to_u8(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_s32_to_u8(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:46302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-46302) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -1015,12 +1015,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L41002)
+- [`audio.ma_pcm_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L41002)
 
   **Call shape [`ma_pcm_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L41002):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_u8_to_f32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45515) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -1033,14 +1033,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L41013)
+- [`audio.ma_pcm_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L41013)
 
   *********************************************************************************************************************************************************
 
   **Call shape [`ma_pcm_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L41013):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_u8_to_s16(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   <details>
@@ -1062,12 +1062,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_u8_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L41022)
+- [`audio.ma_pcm_u8_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L41022)
 
   **Call shape [`ma_pcm_u8_to_s24`](../../docs/core_catalog/bindings/audio.lm2#L41022):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_u8_to_s24(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_u8_to_s24(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45404) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -1080,12 +1080,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L41031)
+- [`audio.ma_pcm_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L41031)
 
   **Call shape [`ma_pcm_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L41031):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_u8_to_s32(input_pOut input_pIn input_count input_ditherMode)
+  audio.miniaudio\ma_pcm_u8_to_s32(input_pOut input_pIn input_count input_ditherMode)
   ```
 
   **Implementation in header:** [miniaudio.h:45459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-45459) · [LMX adapter: audio.lm2:40847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40847)
@@ -1098,14 +1098,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_silence_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41225)
+- [`audio.ma_silence_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41225)
 
   Copies silent frames into the given buffer.
 
   **Call shape [`ma_silence_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41225):**
 
   ```lm2
-  audio\miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
+  audio.miniaudio\ma_silence_pcm_frames(input_p input_frameCount input_format input_channels)
   ```
 
   <details>
@@ -1140,12 +1140,12 @@ Format conversion changes sample representation; channel conversion changes chan
 | `mixingMode` | Mixing rule when channel layouts differ. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_channel_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40596)
+- [`audio.ma_channel_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40596)
 
   **Call shape [`ma_channel_converter_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40596):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_config_init(input_format input_channelsIn input_pChannelMapIn input_channelsOut input_pChannelMapOut input_mixingMode)
+  audio.miniaudio\ma_channel_converter_config_init(input_format input_channelsIn input_pChannelMapIn input_channelsOut input_pChannelMapOut input_mixingMode)
   ```
 
   **Implementation in header:** [miniaudio.h:54590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-54590) · [LMX adapter: audio.lm2:40580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40580)
@@ -1158,12 +1158,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41735)
+- [`audio.ma_channel_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41735)
 
   **Call shape [`ma_channel_converter_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L41735):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_channel_converter_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_326141c75acdce34"></a>
@@ -1173,11 +1173,11 @@ Format conversion changes sample representation; channel conversion changes chan
 
   ```lm2
   MixStereo:
-      const: stereoToMono :@audio\miniaudio\ma_channel_converter_config
+      const: stereoToMono :@audio.miniaudio\ma_channel_converter_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_channel_converter_get_heap_size(stereoToMono, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 256
@@ -1195,12 +1195,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41750)
+- [`audio.ma_channel_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41750)
 
   **Call shape [`ma_channel_converter_get_input_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41750):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_channel_converter_get_input_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:56076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56076) · [LMX adapter: audio.lm2:41740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41740)
@@ -1213,12 +1213,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41758)
+- [`audio.ma_channel_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41758)
 
   **Call shape [`ma_channel_converter_get_output_channel_map`](../../docs/core_catalog/bindings/audio.lm2#L41758):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_channel_converter_get_output_channel_map(input_pConverter input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:56087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56087) · [LMX adapter: audio.lm2:41740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41740)
@@ -1231,12 +1231,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41720)
+- [`audio.ma_channel_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41720)
 
   **Call shape [`ma_channel_converter_init`](../../docs/core_catalog/bindings/audio.lm2#L41720):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
+  audio.miniaudio\ma_channel_converter_init(input_pConfig input_pAllocationCallbacks input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:55687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55687) · [LMX adapter: audio.lm2:41707](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41707)
@@ -1249,12 +1249,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41702)
+- [`audio.ma_channel_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41702)
 
   **Call shape [`ma_channel_converter_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L41702):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
+  audio.miniaudio\ma_channel_converter_init_preallocated(input_pConfig input_pHeap input_pConverter)
   ```
 
   **Implementation in header:** [miniaudio.h:55466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55466) · [LMX adapter: audio.lm2:41689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41689)
@@ -1267,12 +1267,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44151)
+- [`audio.ma_channel_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44151)
 
   **Call shape [`ma_channel_converter_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44151):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_process_pcm_frames(input_pConverter input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_channel_converter_process_pcm_frames(input_pConverter input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:56047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-56047) · [LMX adapter: audio.lm2:44137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44137)
@@ -1285,12 +1285,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44164)
+- [`audio.ma_channel_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44164)
 
   **Call shape [`ma_channel_converter_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44164):**
 
   ```lm2
-  audio\miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCallbacks)
+  audio.miniaudio\ma_channel_converter_uninit(input_pConverter input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:55717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-55717) · [LMX adapter: audio.lm2:44156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44156)
@@ -1303,14 +1303,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_copy`](../../docs/core_catalog/bindings/audio.lm2#L44190)
+- [`audio.ma_channel_map_copy`](../../docs/core_catalog/bindings/audio.lm2#L44190)
 
   Copies a channel map.
 
   **Call shape [`ma_channel_map_copy`](../../docs/core_catalog/bindings/audio.lm2#L44190):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
+  audio.miniaudio\ma_channel_map_copy(input_pOut input_pIn input_channels)
   ```
 
   <details>
@@ -1330,14 +1330,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_copy_or_default`](../../docs/core_catalog/bindings/audio.lm2#L44206)
+- [`audio.ma_channel_map_copy_or_default`](../../docs/core_catalog/bindings/audio.lm2#L44206)
 
   Copies a channel map if one is specified, otherwise copies the default channel map.
 
   **Call shape [`ma_channel_map_copy_or_default`](../../docs/core_catalog/bindings/audio.lm2#L44206):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
+  audio.miniaudio\ma_channel_map_copy_or_default(input_pOut input_channelMapCapOut input_pIn input_channels)
   ```
 
   <details>
@@ -1357,14 +1357,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_get_channel`](../../docs/core_catalog/bindings/audio.lm2#L41795)
+- [`audio.ma_channel_map_get_channel`](../../docs/core_catalog/bindings/audio.lm2#L41795)
 
   Retrieves the channel position of the specified channel in the given channel map.
 
   **Call shape [`ma_channel_map_get_channel`](../../docs/core_catalog/bindings/audio.lm2#L41795):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
+  audio.miniaudio\ma_channel_map_get_channel(input_pChannelMap input_channelCount input_channelIndex)
   ```
 
   <details>
@@ -1384,14 +1384,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_init_blank`](../../docs/core_catalog/bindings/audio.lm2#L44176)
+- [`audio.ma_channel_map_init_blank`](../../docs/core_catalog/bindings/audio.lm2#L44176)
 
   Initializes a blank channel map.
 
   **Call shape [`ma_channel_map_init_blank`](../../docs/core_catalog/bindings/audio.lm2#L44176):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
+  audio.miniaudio\ma_channel_map_init_blank(input_pChannelMap input_channels)
   ```
 
   <details>
@@ -1411,14 +1411,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_init_standard`](../../docs/core_catalog/bindings/audio.lm2#L40640)
+- [`audio.ma_channel_map_init_standard`](../../docs/core_catalog/bindings/audio.lm2#L40640)
 
   Helper for retrieving a standard channel map.
 
   **Call shape [`ma_channel_map_init_standard`](../../docs/core_catalog/bindings/audio.lm2#L40640):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
+  audio.miniaudio\ma_channel_map_init_standard(input_standardChannelMap input_pChannelMap input_channelMapCap input_channels)
   ```
 
   <details>
@@ -1438,14 +1438,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_is_blank`](../../docs/core_catalog/bindings/audio.lm2#L41772)
+- [`audio.ma_channel_map_is_blank`](../../docs/core_catalog/bindings/audio.lm2#L41772)
 
   Helper for determining if a channel map is blank (all channels set to MA_CHANNEL_NONE).
 
   **Call shape [`ma_channel_map_is_blank`](../../docs/core_catalog/bindings/audio.lm2#L41772):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
+  audio.miniaudio\ma_channel_map_is_blank(input_pChannelMap input_channels)
   ```
 
   <details>
@@ -1465,14 +1465,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_is_equal`](../../docs/core_catalog/bindings/audio.lm2#L41830)
+- [`audio.ma_channel_map_is_equal`](../../docs/core_catalog/bindings/audio.lm2#L41830)
 
   Helper for comparing two channel maps for equality.
 
   **Call shape [`ma_channel_map_is_equal`](../../docs/core_catalog/bindings/audio.lm2#L41830):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
+  audio.miniaudio\ma_channel_map_is_equal(input_pChannelMapA input_pChannelMapB input_channels)
   ```
 
   <details>
@@ -1494,14 +1494,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_is_valid`](../../docs/core_catalog/bindings/audio.lm2#L41780)
+- [`audio.ma_channel_map_is_valid`](../../docs/core_catalog/bindings/audio.lm2#L41780)
 
   Determines whether or not a channel map is valid.
 
   **Call shape [`ma_channel_map_is_valid`](../../docs/core_catalog/bindings/audio.lm2#L41780):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
+  audio.miniaudio\ma_channel_map_is_valid(input_pChannelMap input_channels)
   ```
 
   <details>
@@ -1528,14 +1528,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_channel_map_to_string`](../../docs/core_catalog/bindings/audio.lm2#L41814)
+- [`audio.ma_channel_map_to_string`](../../docs/core_catalog/bindings/audio.lm2#L41814)
 
   Generates a string representing the given channel map.
 
   **Call shape [`ma_channel_map_to_string`](../../docs/core_catalog/bindings/audio.lm2#L41814):**
 
   ```lm2
-  audio\miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
+  audio.miniaudio\ma_channel_map_to_string(input_pChannelMap input_channels input_pBufferOut input_bufferCap)
   ```
 
   <details>
@@ -1570,12 +1570,12 @@ Format conversion changes sample representation; channel conversion changes chan
 | `pOptionalPreallocatedBuffer`, `pAllocationCallbacks` | Preallocated storage or callbacks used to allocate it. |
 | `format`, `channels`, `sampleRate` | Sample format, channel count and sample rate in Hz; In/Out variants specify the two sides of a conversion. |
 
-- [`audio\ma_pcm_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L46963)
+- [`audio.ma_pcm_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L46963)
 
   **Call shape [`ma_pcm_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L46963):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_acquire_read(input_pRB input_pSizeInFrames input_ppBufferOut)
+  audio.miniaudio\ma_pcm_rb_acquire_read(input_pRB input_pSizeInFrames input_ppBufferOut)
   ```
 
   **Implementation in header:** [miniaudio.h:58914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58914) · [LMX adapter: audio.lm2:46952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46952)
@@ -1588,12 +1588,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L46972)
+- [`audio.ma_pcm_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L46972)
 
   **Call shape [`ma_pcm_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L46972):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_acquire_write(input_pRB input_pSizeInFrames input_ppBufferOut)
+  audio.miniaudio\ma_pcm_rb_acquire_write(input_pRB input_pSizeInFrames input_ppBufferOut)
   ```
 
   **Implementation in header:** [miniaudio.h:58943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58943) · [LMX adapter: audio.lm2:46952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46952)
@@ -1606,12 +1606,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51497)
+- [`audio.ma_pcm_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51497)
 
   **Call shape [`ma_pcm_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51497):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_available_read(input_pRB)
+  audio.miniaudio\ma_pcm_rb_available_read(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58999) · [LMX adapter: audio.lm2:51491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -1624,12 +1624,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51503)
+- [`audio.ma_pcm_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51503)
 
   **Call shape [`ma_pcm_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51503):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_available_write(input_pRB)
+  audio.miniaudio\ma_pcm_rb_available_write(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59008) · [LMX adapter: audio.lm2:51491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -1642,12 +1642,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L46913)
+- [`audio.ma_pcm_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L46913)
 
   **Call shape [`ma_pcm_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L46913):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_commit_read(input_pRB input_sizeInFrames)
+  audio.miniaudio\ma_pcm_rb_commit_read(input_pRB input_sizeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:58934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58934) · [LMX adapter: audio.lm2:46905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46905)
@@ -1660,12 +1660,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L46920)
+- [`audio.ma_pcm_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L46920)
 
   **Call shape [`ma_pcm_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L46920):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_commit_write(input_pRB input_sizeInFrames)
+  audio.miniaudio\ma_pcm_rb_commit_write(input_pRB input_sizeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:58963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58963) · [LMX adapter: audio.lm2:46905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46905)
@@ -1678,12 +1678,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50229)
+- [`audio.ma_pcm_rb_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50229)
 
   **Call shape [`ma_pcm_rb_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50229):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_channels(input_pRB)
+  audio.miniaudio\ma_pcm_rb_get_channels(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59062) · [LMX adapter: audio.lm2:50223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50223)
@@ -1696,12 +1696,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_format`](../../docs/core_catalog/bindings/audio.lm2#L50219)
+- [`audio.ma_pcm_rb_get_format`](../../docs/core_catalog/bindings/audio.lm2#L50219)
 
   **Call shape [`ma_pcm_rb_get_format`](../../docs/core_catalog/bindings/audio.lm2#L50219):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_format(input_pRB)
+  audio.miniaudio\ma_pcm_rb_get_format(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59053) · [LMX adapter: audio.lm2:50213](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50213)
@@ -1714,12 +1714,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L50235)
+- [`audio.ma_pcm_rb_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L50235)
 
   **Call shape [`ma_pcm_rb_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L50235):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_sample_rate(input_pRB)
+  audio.miniaudio\ma_pcm_rb_get_sample_rate(input_pRB)
   ```
 
   <a id="worked-capi_a45ba938780a4e12"></a>
@@ -1729,10 +1729,10 @@ Format conversion changes sample representation; channel conversion changes chan
 
   ```lm2
   SameRate:
-      const: ring :@audio\miniaudio\ma_pcm_rb
+      const: ring :@audio.miniaudio\ma_pcm_rb
       return: int
       run:
-          rate :audio\miniaudio\ma_uint32 audio\miniaudio\ma_pcm_rb_get_sample_rate(ring)
+          rate :audio.miniaudio\ma_uint32 audio.miniaudio\ma_pcm_rb_get_sample_rate(ring)
           return: rate = 48000
   ```
 
@@ -1748,12 +1748,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L46932)
+- [`audio.ma_pcm_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L46932)
 
   **Call shape [`ma_pcm_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L46932):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
+  audio.miniaudio\ma_pcm_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:59035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59035) · [LMX adapter: audio.lm2:46924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46924)
@@ -1766,12 +1766,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L46947)
+- [`audio.ma_pcm_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L46947)
 
   **Call shape [`ma_pcm_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L46947):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
+  audio.miniaudio\ma_pcm_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:59044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59044) · [LMX adapter: audio.lm2:46937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46937)
@@ -1784,12 +1784,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51509)
+- [`audio.ma_pcm_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51509)
 
   **Call shape [`ma_pcm_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51509):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_subbuffer_size(input_pRB)
+  audio.miniaudio\ma_pcm_rb_get_subbuffer_size(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59017) · [LMX adapter: audio.lm2:51491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -1802,12 +1802,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51515)
+- [`audio.ma_pcm_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51515)
 
   **Call shape [`ma_pcm_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51515):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_get_subbuffer_stride(input_pRB)
+  audio.miniaudio\ma_pcm_rb_get_subbuffer_stride(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59026) · [LMX adapter: audio.lm2:51491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51491)
@@ -1820,12 +1820,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40518)
+- [`audio.ma_pcm_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40518)
 
   **Call shape [`ma_pcm_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40518):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_init(input_format input_channels input_bufferSizeInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+  audio.miniaudio\ma_pcm_rb_init(input_format input_channels input_bufferSizeInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58890) · [LMX adapter: audio.lm2:40501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40501)
@@ -1838,12 +1838,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L40457)
+- [`audio.ma_pcm_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L40457)
 
   **Call shape [`ma_pcm_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L40457):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSizeInFrames input_subbufferCount input_subbufferStrideInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+  audio.miniaudio\ma_pcm_rb_init_ex(input_format input_channels input_subbufferSizeInFrames input_subbufferCount input_subbufferStrideInFrames input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58850) · [LMX adapter: audio.lm2:40438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40438)
@@ -1856,14 +1856,14 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51487)
+- [`audio.ma_pcm_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51487)
 
   Return value is in frames.
 
   **Call shape [`ma_pcm_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51487):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_pointer_distance(input_pRB)
+  audio.miniaudio\ma_pcm_rb_pointer_distance(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58990) · [LMX adapter: audio.lm2:51480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51480)
@@ -1876,12 +1876,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51524)
+- [`audio.ma_pcm_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51524)
 
   **Call shape [`ma_pcm_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51524):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_reset(input_pRB)
+  audio.miniaudio\ma_pcm_rb_reset(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58905) · [LMX adapter: audio.lm2:51519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51519)
@@ -1894,12 +1894,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L46883)
+- [`audio.ma_pcm_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L46883)
 
   **Call shape [`ma_pcm_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L46883):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_seek_read(input_pRB input_offsetInFrames)
+  audio.miniaudio\ma_pcm_rb_seek_read(input_pRB input_offsetInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:58972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58972) · [LMX adapter: audio.lm2:46875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46875)
@@ -1912,12 +1912,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L46890)
+- [`audio.ma_pcm_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L46890)
 
   **Call shape [`ma_pcm_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L46890):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_seek_write(input_pRB input_offsetInFrames)
+  audio.miniaudio\ma_pcm_rb_seek_write(input_pRB input_offsetInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:58981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58981) · [LMX adapter: audio.lm2:46875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46875)
@@ -1930,12 +1930,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46901)
+- [`audio.ma_pcm_rb_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46901)
 
   **Call shape [`ma_pcm_rb_set_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L46901):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_set_sample_rate(input_pRB input_sampleRate)
+  audio.miniaudio\ma_pcm_rb_set_sample_rate(input_pRB input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:59080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59080) · [LMX adapter: audio.lm2:46894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46894)
@@ -1948,12 +1948,12 @@ Format conversion changes sample representation; channel conversion changes chan
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_pcm_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51530)
+- [`audio.ma_pcm_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51530)
 
   **Call shape [`ma_pcm_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51530):**
 
   ```lm2
-  audio\miniaudio\ma_pcm_rb_uninit(input_pRB)
+  audio.miniaudio\ma_pcm_rb_uninit(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58895) · [LMX adapter: audio.lm2:51519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51519)

@@ -11,7 +11,7 @@
 WebpMajorVersion:
     return: int
     run:
-        version :int image\libwebp\WebPGetDecoderVersion()
+        version :int image.libwebp\WebPGetDecoderVersion()
         return: version >> 16
 ```
 
@@ -60,7 +60,7 @@ SHARPYUV_EXTERN void SharpYuvComputeConversionMatrix ( const SharpYuvColorSpace 
 **Форма вызова [`SharpYuvComputeConversionMatrix`](../image.lm2#L67373):**
 
 ```lm2
-image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
+image.libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
 ```
 
 **Реализация C:** [sharpyuv_csp.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv_csp.c&lang=ru#line-22)
@@ -107,7 +107,7 @@ SHARPYUV_EXTERN int SharpYuvConvert ( const void * r_ptr , const void * g_ptr , 
 **Форма вызова [`SharpYuvConvert`](../image.lm2#L66734):**
 
 ```lm2
-image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
+image.libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
 ```
 
 <details>
@@ -165,7 +165,7 @@ SHARPYUV_EXTERN int SharpYuvConvertWithOptions ( const void * r_ptr , const void
 **Форма вызова [`SharpYuvConvertWithOptions`](../image.lm2#L66770):**
 
 ```lm2
-image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
+image.libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
 ```
 
 **Реализация C:** [sharpyuv.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-510)
@@ -197,7 +197,7 @@ SHARPYUV_EXTERN const SharpYuvConversionMatrix * SharpYuvGetConversionMatrix ( S
 **Форма вызова [`SharpYuvGetConversionMatrix`](../image.lm2#L66187):**
 
 ```lm2
-image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
+image.libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 ```
 
 <a id="worked-capi_5306b2a0a522c21d"></a>
@@ -206,7 +206,7 @@ image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
 Сохраним адрес, возвращённый `SharpYuvGetConversionMatrix`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@image\libwebp\SharpYuvConversionMatrix image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+const: address :@image.libwebp\SharpYuvConversionMatrix image.libwebp\SharpYuvGetConversionMatrix(matrix_type)
 hasAddress :int (address != 0)
 ```
 
@@ -239,7 +239,7 @@ SHARPYUV_EXTERN int SharpYuvGetVersion ( void )
 **Форма вызова [`SharpYuvGetVersion`](../image.lm2#L67947):**
 
 ```lm2
-image\libwebp\SharpYuvGetVersion()
+image.libwebp\SharpYuvGetVersion()
 ```
 
 **Реализация C:** [sharpyuv.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-29)
@@ -272,10 +272,10 @@ static SHARPYUV_INLINE int SharpYuvOptionsInit ( const SharpYuvConversionMatrix 
 **Форма вызова [`SharpYuvOptionsInit`](../image.lm2#L67389):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
+image.libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
 ```
 
-**Реализация в заголовке:** [sharpyuv.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=ru#line-163) · [Адаптер LMX: image.lm2:67378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67378)
+**Реализация в заголовке:** [sharpyuv.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=ru#line-163) · [LMX adapter: image.lm2:67378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67378)
 
 Источник: [sharpyuv.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=ru#line-160) · [LMX adapter: image.lm2:67378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67378) · [sharpyuv.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=ru#line-163) · [LMX adapter: image.lm2:67378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67378)
 
@@ -306,7 +306,7 @@ SHARPYUV_EXTERN int SharpYuvOptionsInitInternal ( const SharpYuvConversionMatrix
 **Форма вызова [`SharpYuvOptionsInitInternal`](../image.lm2#L67405):**
 
 ```lm2
-image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [sharpyuv.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=ru#line-495)
@@ -336,7 +336,7 @@ WEBP_EXTERN void WebPAnimDecoderDelete ( WebPAnimDecoder * dec )
 **Форма вызова [`WebPAnimDecoderDelete`](../image.lm2#L68003):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderDelete(input_dec)
+image.libwebp\WebPAnimDecoderDelete(input_dec)
 ```
 
 **Реализация C:** [anim_decode.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-473)
@@ -368,7 +368,7 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDemuxer * WebPAnimDecoderGetDemuxer ( const
 **Форма вызова [`WebPAnimDecoderGetDemuxer`](../image.lm2#L68330):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetDemuxer(input_dec)
+image.libwebp\WebPAnimDecoderGetDemuxer(input_dec)
 ```
 
 <details>
@@ -409,7 +409,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetInfo ( const WebPAnimDecoder * 
 **Форма вызова [`WebPAnimDecoderGetInfo`](../image.lm2#L67420):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
+image.libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 ```
 
 <a id="worked-capi_02dde58c9e069586"></a>
@@ -419,11 +419,11 @@ image\libwebp\WebPAnimDecoderGetInfo(input_dec input_info)
 
 ```lm2
 ReadWebPAnimDecoderGetInfo:
-    const: dec :@image\libwebp\WebPAnimDecoder
-    info :@image\libwebp\WebPAnimInfo
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: dec :@image.libwebp\WebPAnimDecoder
+    info :@image.libwebp\WebPAnimInfo
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPAnimDecoderGetInfo(dec info)
+        return: image.libwebp\WebPAnimDecoderGetInfo(dec info)
 ```
 
 При вызове `run` получим значение типа `WEBP_NODISCARD_int`. Его можно передать следующему методу с таким же типом входа.
@@ -459,7 +459,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderGetNext ( WebPAnimDecoder * dec , 
 **Форма вызова [`WebPAnimDecoderGetNext`](../image.lm2#L66838):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
+image.libwebp\WebPAnimDecoderGetNext(input_dec input_buf input_timestamp)
 ```
 
 **Реализация C:** [anim_decode.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-331)
@@ -492,7 +492,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderHasMoreFrames ( const WebPAnimDeco
 **Форма вызова [`WebPAnimDecoderHasMoreFrames`](../image.lm2#L68318):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
+image.libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 ```
 
 <a id="worked-capi_dfcac8f66bb386c1"></a>
@@ -502,10 +502,10 @@ image\libwebp\WebPAnimDecoderHasMoreFrames(input_dec)
 
 ```lm2
 ReadWebPAnimDecoderHasMoreFrames:
-    const: dec :@image\libwebp\WebPAnimDecoder
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: dec :@image.libwebp\WebPAnimDecoder
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPAnimDecoderHasMoreFrames(dec)
+        return: image.libwebp\WebPAnimDecoderHasMoreFrames(dec)
 ```
 
 При вызове `run` получим значение типа `WEBP_NODISCARD_int`. Его можно передать следующему методу с таким же типом входа.
@@ -540,10 +540,10 @@ WEBP_NODISCARD static WEBP_INLINE WebPAnimDecoder * WebPAnimDecoderNew ( const W
 **Форма вызова [`WebPAnimDecoderNew`](../image.lm2#L67553):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
+image.libwebp\WebPAnimDecoderNew(input_webp_data input_dec_options)
 ```
 
-**Реализация в заголовке:** [demux.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-291) · [Адаптер LMX: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539)
+**Реализация в заголовке:** [demux.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-291) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539)
 
 Источник: [demux.h:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-281) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539) · [demux.h:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-291) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539) · [demux.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-285) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539) · [demux.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-283) · [LMX adapter: image.lm2:67539](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67539)
 
@@ -574,7 +574,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPAnimDecoder * WebPAnimDecoderNewInternal ( const 
 **Форма вызова [`WebPAnimDecoderNewInternal`](../image.lm2#L67569):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\WebPAnimDecoderNewInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [anim_decode.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-99)
@@ -606,10 +606,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimDecoderOptionsInit ( WebPAnimDecod
 **Форма вызова [`WebPAnimDecoderOptionsInit`](../image.lm2#L68025):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
+image.libwebp\WebPAnimDecoderOptionsInit(input_dec_options)
 ```
 
-**Реализация в заголовке:** [demux.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-271) · [Адаптер LMX: image.lm2:68016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68016)
+**Реализация в заголовке:** [demux.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-271) · [LMX adapter: image.lm2:68016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68016)
 
 Источник: [demux.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-267) · [LMX adapter: image.lm2:68016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68016) · [demux.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-271) · [LMX adapter: image.lm2:68016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68016)
 
@@ -639,7 +639,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimDecoderOptionsInitInternal ( WebPAnimDeco
 **Форма вызова [`WebPAnimDecoderOptionsInitInternal`](../image.lm2#L66818):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPAnimDecoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [anim_decode.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-64)
@@ -669,7 +669,7 @@ WEBP_EXTERN void WebPAnimDecoderReset ( WebPAnimDecoder * dec )
 **Форма вызова [`WebPAnimDecoderReset`](../image.lm2#L68011):**
 
 ```lm2
-image\libwebp\WebPAnimDecoderReset(input_dec)
+image.libwebp\WebPAnimDecoderReset(input_dec)
 ```
 
 **Реализация C:** [anim_decode.c:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fanim_decode.c&lang=ru#line-458)
@@ -705,7 +705,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAdd ( WebPAnimEncoder * enc , stru
 **Форма вызова [`WebPAnimEncoderAdd`](../image.lm2#L66932):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
+image.libwebp\WebPAnimEncoderAdd(input_enc input_frame input_timestamp_ms input_config)
 ```
 
 <details>
@@ -747,7 +747,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPAnimEncoderAssemble ( WebPAnimEncoder * enc ,
 **Форма вызова [`WebPAnimEncoderAssemble`](../image.lm2#L66909):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
+image.libwebp\WebPAnimEncoderAssemble(input_enc input_webp_data)
 ```
 
 **Реализация C:** [anim_encode.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-1532)
@@ -777,7 +777,7 @@ WEBP_EXTERN void WebPAnimEncoderDelete ( WebPAnimEncoder * enc )
 **Форма вызова [`WebPAnimEncoderDelete`](../image.lm2#L68049):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDelete(input_enc)
+image.libwebp\WebPAnimEncoderDelete(input_enc)
 ```
 
 **Реализация C:** [anim_encode.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-321)
@@ -812,7 +812,7 @@ WEBP_MUX_OK - об успехе.
 **Форма вызова [`WebPAnimEncoderDeleteChunk`](../image.lm2#L66870):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
+image.libwebp\WebPAnimEncoderDeleteChunk(input_enc input_fourcc)
 ```
 
 **Реализация C:** [anim_encode.c:1608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-1608)
@@ -848,7 +848,7 @@ WEBP_MUX_OK - об успехе.
 **Форма вызова [`WebPAnimEncoderGetChunk`](../image.lm2#L67441):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
+image.libwebp\WebPAnimEncoderGetChunk(input_enc input_fourcc input_chunk_data)
 ```
 
 **Реализация C:** [anim_encode.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-1602)
@@ -880,7 +880,7 @@ WEBP_EXTERN const char * WebPAnimEncoderGetError ( WebPAnimEncoder * enc )
 **Форма вызова [`WebPAnimEncoderGetError`](../image.lm2#L68040):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderGetError(input_enc)
+image.libwebp\WebPAnimEncoderGetError(input_enc)
 ```
 
 <a id="worked-capi_32e7b163ed690ccb"></a>
@@ -889,7 +889,7 @@ image\libwebp\WebPAnimEncoderGetError(input_enc)
 Сохраним адрес, возвращённый `WebPAnimEncoderGetError`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char image\libwebp\WebPAnimEncoderGetError(enc)
+const: address :@char image.libwebp\WebPAnimEncoderGetError(enc)
 hasAddress :int (address != 0)
 ```
 
@@ -927,10 +927,10 @@ static WEBP_INLINE WebPAnimEncoder * WebPAnimEncoderNew ( int width , int height
 **Форма вызова [`WebPAnimEncoderNew`](../image.lm2#L66787):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
+image.libwebp\WebPAnimEncoderNew(input_width input_height input_enc_options)
 ```
 
-**Реализация в заголовке:** [mux.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-479) · [Адаптер LMX: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66775)
+**Реализация в заголовке:** [mux.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-479) · [LMX adapter: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66775)
 
 Источник: [mux.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-471) · [LMX adapter: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66775) · [mux.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-479) · [LMX adapter: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66775) · [mux.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-474) · [LMX adapter: image.lm2:66775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66775)
 
@@ -962,7 +962,7 @@ WEBP_EXTERN WebPAnimEncoder * WebPAnimEncoderNewInternal ( int , int , const Web
 **Форма вызова [`WebPAnimEncoderNewInternal`](../image.lm2#L66804):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPAnimEncoderNewInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [anim_encode.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-240)
@@ -994,10 +994,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPAnimEncoderOptionsInit ( WebPAnimEncod
 **Форма вызова [`WebPAnimEncoderOptionsInit`](../image.lm2#L68063):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
+image.libwebp\WebPAnimEncoderOptionsInit(input_enc_options)
 ```
 
-**Реализация в заголовке:** [mux.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-462) · [Адаптер LMX: image.lm2:68054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68054)
+**Реализация в заголовке:** [mux.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-462) · [LMX adapter: image.lm2:68054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68054)
 
 Источник: [mux.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-458) · [LMX adapter: image.lm2:68054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68054) · [mux.h:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-462) · [LMX adapter: image.lm2:68054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68054)
 
@@ -1027,7 +1027,7 @@ WEBP_EXTERN int WebPAnimEncoderOptionsInitInternal ( WebPAnimEncoderOptions * , 
 **Форма вызова [`WebPAnimEncoderOptionsInitInternal`](../image.lm2#L66852):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPAnimEncoderOptionsInitInternal(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [anim_encode.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fanim_encode.c&lang=ru#line-186)
@@ -1064,7 +1064,7 @@ WEBP_MUX_OK - об успехе.
 **Форма вызова [`WebPAnimEncoderSetChunk`](../image.lm2#L66892):**
 
 ```lm2
-image\libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
+image.libwebp\WebPAnimEncoderSetChunk(input_enc input_fourcc input_chunk_data input_copy_data)
 ```
 
 <details>
@@ -1110,7 +1110,7 @@ WEBP_EXTERN void WebPBlendAlpha ( WebPPicture * picture , uint32_t background_rg
 **Форма вызова [`WebPBlendAlpha`](../image.lm2#L67360):**
 
 ```lm2
-image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
+image.libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 ```
 
 <a id="worked-capi_9f8553d3d6c17151"></a>
@@ -1120,7 +1120,7 @@ image\libwebp\WebPBlendAlpha(input_picture input_background_rgb)
 
 ```lm2
 if: hasItem
-    image\libwebp\WebPBlendAlpha(picture background_rgb)
+    image.libwebp\WebPBlendAlpha(picture background_rgb)
     calls += 1
 ```
 
@@ -1153,7 +1153,7 @@ WEBP_EXTERN void WebPCleanupTransparentArea ( WebPPicture * picture )
 **Форма вызова [`WebPCleanupTransparentArea`](../image.lm2#L68298):**
 
 ```lm2
-image\libwebp\WebPCleanupTransparentArea(input_picture)
+image.libwebp\WebPCleanupTransparentArea(input_picture)
 ```
 
 **Реализация C:** [picture_tools_enc.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_tools_enc.c&lang=ru#line-104)
@@ -1185,10 +1185,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigInit ( WebPConfig * config )
 **Форма вызова [`WebPConfigInit`](../image.lm2#L68103):**
 
 ```lm2
-image\libwebp\WebPConfigInit(input_config)
+image.libwebp\WebPConfigInit(input_config)
 ```
 
-**Реализация в заголовке:** [encode.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-176) · [Адаптер LMX: image.lm2:68095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68095)
+**Реализация в заголовке:** [encode.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-176) · [LMX adapter: image.lm2:68095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68095)
 
 Источник: [encode.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-172) · [LMX adapter: image.lm2:68095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68095) · [encode.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-176) · [LMX adapter: image.lm2:68095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68095)
 
@@ -1220,7 +1220,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigInitInternal ( WebPConfig * , WebPPrese
 **Форма вызова [`WebPConfigInitInternal`](../image.lm2#L66966):**
 
 ```lm2
-image\libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPConfigInitInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -1261,7 +1261,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPConfigLosslessPreset ( WebPConfig * config , 
 **Форма вызова [`WebPConfigLosslessPreset`](../image.lm2#L66982):**
 
 ```lm2
-image\libwebp\WebPConfigLosslessPreset(input_config input_level)
+image.libwebp\WebPConfigLosslessPreset(input_config input_level)
 ```
 
 **Реализация C:** [config_enc.c:148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fconfig_enc.c&lang=ru#line-148)
@@ -1295,10 +1295,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPConfigPreset ( WebPConfig * config , W
 **Форма вызова [`WebPConfigPreset`](../image.lm2#L66949):**
 
 ```lm2
-image\libwebp\WebPConfigPreset(input_config input_preset input_quality)
+image.libwebp\WebPConfigPreset(input_config input_preset input_quality)
 ```
 
-**Реализация в заголовке:** [encode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-185) · [Адаптер LMX: image.lm2:66937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66937)
+**Реализация в заголовке:** [encode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-185) · [LMX adapter: image.lm2:66937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66937)
 
 Источник: [encode.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-181) · [LMX adapter: image.lm2:66937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66937) · [encode.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-185) · [LMX adapter: image.lm2:66937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66937)
 
@@ -1345,10 +1345,10 @@ int ExUtilInitCommandLineArguments(int argc, const char* argv[],
 **Форма вызова [`WebPDataClear`](../image.lm2#L68113):**
 
 ```lm2
-image\libwebp\WebPDataClear(input_webp_data)
+image.libwebp\WebPDataClear(input_webp_data)
 ```
 
-**Реализация в заголовке:** [mux_types.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [Адаптер LMX: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108)
+**Реализация в заголовке:** [mux_types.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108)
 
 Источник: [mux_types.h:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-72) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108) · [mux_types.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108) · [example_util.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibwebp%2Fexamples%2Fexample_util.c&lang=ru#line-80)
 
@@ -1378,10 +1378,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPDataCopy ( const WebPData * src , WebP
 **Форма вызова [`WebPDataCopy`](../image.lm2#L67517):**
 
 ```lm2
-image\libwebp\WebPDataCopy(input_src input_dst)
+image.libwebp\WebPDataCopy(input_src input_dst)
 ```
 
-**Реализация в заголовке:** [mux_types.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [Адаптер LMX: image.lm2:67509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67509)
+**Реализация в заголовке:** [mux_types.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [LMX adapter: image.lm2:67509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67509)
 
 Источник: [mux_types.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-81) · [LMX adapter: image.lm2:67509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67509) · [mux_types.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [LMX adapter: image.lm2:67509](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67509)
 
@@ -1428,7 +1428,7 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 **Форма вызова [`WebPDataInit`](../image.lm2#L68119):**
 
 ```lm2
-image\libwebp\WebPDataInit(input_webp_data)
+image.libwebp\WebPDataInit(input_webp_data)
 ```
 
 <a id="worked-capi_ed404817c844e0d8"></a>
@@ -1438,13 +1438,13 @@ image\libwebp\WebPDataInit(input_webp_data)
 
 ```lm2
 if: settingsChanged
-    image\libwebp\WebPDataInit(webp_data)
+    image.libwebp\WebPDataInit(webp_data)
     settingsChanged := 0
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-**Реализация в заголовке:** [mux_types.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [Адаптер LMX: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108)
+**Реализация в заголовке:** [mux_types.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108)
 
 Источник: [mux_types.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-65) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108) · [mux_types.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-66) · [LMX adapter: image.lm2:68108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108) · [example_util.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibwebp%2Fexamples%2Fexample_util.c&lang=ru#line-73)
 
@@ -1475,7 +1475,7 @@ WEBP_EXTERN VP8StatusCode WebPDecode ( const uint8_t * data , size_t data_size ,
 **Форма вызова [`WebPDecode`](../image.lm2#L66458):**
 
 ```lm2
-image\libwebp\WebPDecode(input_data input_data_size input_config)
+image.libwebp\WebPDecode(input_data input_data_size input_config)
 ```
 
 **Реализация C:** [webp_dec.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-822)
@@ -1510,7 +1510,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGB ( const uint8_t * data , siz
 **Форма вызова [`WebPDecodeARGB`](../image.lm2#L66525):**
 
 ```lm2
-image\libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeARGB(input_data input_data_size input_width input_height)
 ```
 
 **Реализация C:** [webp_dec.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-656)
@@ -1544,7 +1544,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeARGBInto ( const uint8_t * data ,
 **Форма вызова [`WebPDecodeARGBInto`](../image.lm2#L66608):**
 
 ```lm2
-image\libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeARGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **Реализация C:** [webp_dec.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-570)
@@ -1579,7 +1579,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGR ( const uint8_t * data , size
 **Форма вызова [`WebPDecodeBGR`](../image.lm2#L66534):**
 
 ```lm2
-image\libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeBGR(input_data input_data_size input_width input_height)
 ```
 
 **Реализация C:** [webp_dec.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-661)
@@ -1614,7 +1614,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRA ( const uint8_t * data , siz
 **Форма вызова [`WebPDecodeBGRA`](../image.lm2#L66543):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeBGRA(input_data input_data_size input_width input_height)
 ```
 
 **Реализация C:** [webp_dec.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-666)
@@ -1648,7 +1648,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRAInto ( const uint8_t * data ,
 **Форма вызова [`WebPDecodeBGRAInto`](../image.lm2#L66618):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeBGRAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **Реализация C:** [webp_dec.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-580)
@@ -1682,7 +1682,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeBGRInto ( const uint8_t * data , 
 **Форма вызова [`WebPDecodeBGRInto`](../image.lm2#L66628):**
 
 ```lm2
-image\libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeBGRInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **Реализация C:** [webp_dec.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-575)
@@ -1717,7 +1717,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGB ( const uint8_t * data , size
 **Форма вызова [`WebPDecodeRGB`](../image.lm2#L66553):**
 
 ```lm2
-image\libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeRGB(input_data input_data_size input_width input_height)
 ```
 
 **Реализация C:** [webp_dec.c:646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-646)
@@ -1752,7 +1752,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBA ( const uint8_t * data , siz
 **Форма вызова [`WebPDecodeRGBA`](../image.lm2#L66564):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
+image.libwebp\WebPDecodeRGBA(input_data input_data_size input_width input_height)
 ```
 
 **Реализация C:** [webp_dec.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-651)
@@ -1788,7 +1788,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBAInto ( const uint8_t * data ,
 **Форма вызова [`WebPDecodeRGBAInto`](../image.lm2#L66641):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeRGBAInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **Реализация C:** [webp_dec.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-565)
@@ -1824,7 +1824,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeRGBInto ( const uint8_t * data , 
 **Форма вызова [`WebPDecodeRGBInto`](../image.lm2#L66652):**
 
 ```lm2
-image\libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPDecodeRGBInto(input_data input_data_size input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 **Реализация C:** [webp_dec.c:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-560)
@@ -1863,7 +1863,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUV ( const uint8_t * data , size
 **Форма вызова [`WebPDecodeYUV`](../image.lm2#L66589):**
 
 ```lm2
-image\libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
+image.libwebp\WebPDecodeYUV(input_data input_data_size input_width input_height input_u input_v input_stride input_uv_stride)
 ```
 
 <details>
@@ -1912,7 +1912,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPDecodeYUVInto ( const uint8_t * data , 
 **Форма вызова [`WebPDecodeYUVInto`](../image.lm2#L66686):**
 
 ```lm2
-image\libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+image.libwebp\WebPDecodeYUVInto(input_data input_data_size input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 **Реализация C:** [webp_dec.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-585)
@@ -1944,10 +1944,10 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemux ( const WebPData * dat
 **Форма вызова [`WebPDemux`](../image.lm2#L68353):**
 
 ```lm2
-image\libwebp\WebPDemux(input_data)
+image.libwebp\WebPDemux(input_data)
 ```
 
-**Реализация в заголовке:** [demux.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [Адаптер LMX: image.lm2:68346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68346)
+**Реализация в заголовке:** [demux.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [LMX adapter: image.lm2:68346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68346)
 
 Источник: [demux.h:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-94) · [LMX adapter: image.lm2:68346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68346) · [demux.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [LMX adapter: image.lm2:68346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68346)
 
@@ -1974,7 +1974,7 @@ WEBP_EXTERN void WebPDemuxDelete ( WebPDemuxer * dmux )
 **Форма вызова [`WebPDemuxDelete`](../image.lm2#L68176):**
 
 ```lm2
-image\libwebp\WebPDemuxDelete(input_dmux)
+image.libwebp\WebPDemuxDelete(input_dmux)
 ```
 
 **Реализация C:** [demux.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-767)
@@ -2009,7 +2009,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetChunk ( const WebPDemuxer * dmux , co
 **Форма вызова [`WebPDemuxGetChunk`](../image.lm2#L67606):**
 
 ```lm2
-image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
+image.libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
 ```
 
 **Реализация C:** [demux.c:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-947)
@@ -2043,7 +2043,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxGetFrame ( const WebPDemuxer * dmux , in
 **Форма вызова [`WebPDemuxGetFrame`](../image.lm2#L67624):**
 
 ```lm2
-image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
+image.libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
 ```
 
 **Реализация C:** [demux.c:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-875)
@@ -2076,7 +2076,7 @@ WEBP_EXTERN uint32_t WebPDemuxGetI ( const WebPDemuxer * dmux , WebPFormatFeatur
 **Форма вызова [`WebPDemuxGetI`](../image.lm2#L67586):**
 
 ```lm2
-image\libwebp\WebPDemuxGetI(input_dmux input_feature)
+image.libwebp\WebPDemuxGetI(input_dmux input_feature)
 ```
 
 **Реализация C:** [demux.c:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-787)
@@ -2111,7 +2111,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPDemuxer * WebPDemuxInternal ( const WebPData * , 
 **Форма вызова [`WebPDemuxInternal`](../image.lm2#L67504):**
 
 ```lm2
-image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [demux.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-708)
@@ -2143,7 +2143,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextChunk ( WebPChunkIterator * iter )
 **Форма вызова [`WebPDemuxNextChunk`](../image.lm2#L68075):**
 
 ```lm2
-image\libwebp\WebPDemuxNextChunk(input_iter)
+image.libwebp\WebPDemuxNextChunk(input_iter)
 ```
 
 **Реализация C:** [demux.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-957)
@@ -2175,7 +2175,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxNextFrame ( WebPIterator * iter )
 **Форма вызова [`WebPDemuxNextFrame`](../image.lm2#L68199):**
 
 ```lm2
-image\libwebp\WebPDemuxNextFrame(input_iter)
+image.libwebp\WebPDemuxNextFrame(input_iter)
 ```
 
 **Реализация C:** [demux.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-883)
@@ -2208,10 +2208,10 @@ WEBP_NODISCARD static WEBP_INLINE WebPDemuxer * WebPDemuxPartial ( const WebPDat
 **Форма вызова [`WebPDemuxPartial`](../image.lm2#L67534):**
 
 ```lm2
-image\libwebp\WebPDemuxPartial(input_data input_state)
+image.libwebp\WebPDemuxPartial(input_data input_state)
 ```
 
-**Реализация в заголовке:** [demux.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [Адаптер LMX: image.lm2:67522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67522)
+**Реализация в заголовке:** [demux.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [LMX adapter: image.lm2:67522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67522)
 
 Источник: [demux.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-101) · [LMX adapter: image.lm2:67522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67522) · [demux.h:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [LMX adapter: image.lm2:67522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67522)
 
@@ -2238,7 +2238,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevChunk ( WebPChunkIterator * iter )
 **Форма вызова [`WebPDemuxPrevChunk`](../image.lm2#L68080):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevChunk(input_iter)
+image.libwebp\WebPDemuxPrevChunk(input_iter)
 ```
 
 **Реализация C:** [demux.c:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-966)
@@ -2268,7 +2268,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPDemuxPrevFrame ( WebPIterator * iter )
 **Форма вызова [`WebPDemuxPrevFrame`](../image.lm2#L68204):**
 
 ```lm2
-image\libwebp\WebPDemuxPrevFrame(input_iter)
+image.libwebp\WebPDemuxPrevFrame(input_iter)
 ```
 
 **Реализация C:** [demux.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-888)
@@ -2298,7 +2298,7 @@ WEBP_EXTERN void WebPDemuxReleaseChunkIterator ( WebPChunkIterator * iter )
 **Форма вызова [`WebPDemuxReleaseChunkIterator`](../image.lm2#L68090):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
+image.libwebp\WebPDemuxReleaseChunkIterator(input_iter)
 ```
 
 **Реализация C:** [demux.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-975)
@@ -2328,7 +2328,7 @@ WEBP_EXTERN void WebPDemuxReleaseIterator ( WebPIterator * iter )
 **Форма вызова [`WebPDemuxReleaseIterator`](../image.lm2#L68214):**
 
 ```lm2
-image\libwebp\WebPDemuxReleaseIterator(input_iter)
+image.libwebp\WebPDemuxReleaseIterator(input_iter)
 ```
 
 **Реализация C:** [demux.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-894)
@@ -2361,7 +2361,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPEncode ( const WebPConfig * config , WebPPict
 **Форма вызова [`WebPEncode`](../image.lm2#L67454):**
 
 ```lm2
-image\libwebp\WebPEncode(input_config input_picture)
+image.libwebp\WebPEncode(input_config input_picture)
 ```
 
 <details>
@@ -2408,7 +2408,7 @@ WEBP_EXTERN size_t WebPEncodeBGR ( const uint8_t * bgr , int width , int height 
 **Форма вызова [`WebPEncodeBGR`](../image.lm2#L66257):**
 
 ```lm2
-image\libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeBGR(input_bgr input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-284) · [тело макроса: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-275)
@@ -2443,7 +2443,7 @@ WEBP_EXTERN size_t WebPEncodeBGRA ( const uint8_t * bgra , int width , int heigh
 **Форма вызова [`WebPEncodeBGRA`](../image.lm2#L66274):**
 
 ```lm2
-image\libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeBGRA(input_bgra input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-285) · [тело макроса: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-275)
@@ -2477,7 +2477,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGR ( const uint8_t * bgr , int width , int
 **Форма вызова [`WebPEncodeLosslessBGR`](../image.lm2#L66326):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessBGR(input_bgr input_width input_height input_stride input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-299) · [тело макроса: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-291)
@@ -2511,7 +2511,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessBGRA ( const uint8_t * bgra , int width , i
 **Форма вызова [`WebPEncodeLosslessBGRA`](../image.lm2#L66341):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessBGRA(input_bgra input_width input_height input_stride input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-300) · [тело макроса: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-291)
@@ -2547,7 +2547,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGB ( const uint8_t * rgb , int width , int
 **Форма вызова [`WebPEncodeLosslessRGB`](../image.lm2#L66359):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessRGB(input_rgb input_width input_height input_stride input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-296) · [тело макроса: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-291)
@@ -2581,7 +2581,7 @@ WEBP_EXTERN size_t WebPEncodeLosslessRGBA ( const uint8_t * rgba , int width , i
 **Форма вызова [`WebPEncodeLosslessRGBA`](../image.lm2#L66374):**
 
 ```lm2
-image\libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
+image.libwebp\WebPEncodeLosslessRGBA(input_rgba input_width input_height input_stride input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-297) · [тело макроса: picture_enc.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-291)
@@ -2604,16 +2604,16 @@ MoreSystemsWebpLossless:
     run:
         pixels :[]uchar [20 40 60 255 90 120 150 128]
         encoded :@uchar 0
-        size :size_t image\libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
+        size :size_t image.libwebp\WebPEncodeLosslessRGBA(@pixels[0] 2 1 8 @encoded)
         Standard\assert(size > 0 && encoded != 0)
         int:
             width := 0
             height := 0
-        restored :@uchar image\libwebp\WebPDecodeRGBA(encoded size @width @height)
+        restored :@uchar image.libwebp\WebPDecodeRGBA(encoded size @width @height)
         Standard\assert(restored != 0 && width = 2 && height = 1)
         Standard\assert(Standard\memcmp(restored @pixels[0] 8) = 0)
-        image\libwebp\WebPFree(restored)
-        image\libwebp\WebPFree(encoded)
+        image.libwebp\WebPFree(restored)
+        image.libwebp\WebPFree(encoded)
         Standard\puts("WebP lossless: 2 RGBA pixels preserved")
         return: 0
 ```
@@ -2650,7 +2650,7 @@ WEBP_EXTERN size_t WebPEncodeRGB ( const uint8_t * rgb , int width , int height 
 **Форма вызова [`WebPEncodeRGB`](../image.lm2#L66293):**
 
 ```lm2
-image\libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeRGB(input_rgb input_width input_height input_stride input_quality_factor input_output)
 ```
 
 <details>
@@ -2693,7 +2693,7 @@ WEBP_EXTERN size_t WebPEncodeRGBA ( const uint8_t * rgba , int width , int heigh
 **Форма вызова [`WebPEncodeRGBA`](../image.lm2#L66310):**
 
 ```lm2
-image\libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
+image.libwebp\WebPEncodeRGBA(input_rgba input_width input_height input_stride input_quality_factor input_output)
 ```
 
 **Реализация через макрос:** [picture_enc.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-282) · [тело макроса: picture_enc.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-275)
@@ -2743,7 +2743,7 @@ void ExUtilDeleteCommandLineArguments(CommandLineArguments* const args) {
 **Форма вызова [`WebPFree`](../image.lm2#L67993):**
 
 ```lm2
-image\libwebp\WebPFree(input_ptr)
+image.libwebp\WebPFree(input_ptr)
 ```
 
 <a id="worked-capi_3cb9e938104f69fa"></a>
@@ -2753,7 +2753,7 @@ image\libwebp\WebPFree(input_ptr)
 
 ```lm2
 if: releasePending
-    image\libwebp\WebPFree(ptr)
+    image.libwebp\WebPFree(ptr)
     releasePending := 0
 ```
 
@@ -2786,7 +2786,7 @@ WEBP_EXTERN void WebPFreeDecBuffer ( WebPDecBuffer * buffer )
 **Форма вызова [`WebPFreeDecBuffer`](../image.lm2#L68141):**
 
 ```lm2
-image\libwebp\WebPFreeDecBuffer(input_buffer)
+image.libwebp\WebPFreeDecBuffer(input_buffer)
 ```
 
 <details>
@@ -2845,7 +2845,7 @@ WEBP_EXTERN int WebPGetDecoderVersion ( void )
 **Пример LMX:**
 
 ```lm2
-image\libwebp\WebPGetDecoderVersion()
+image.libwebp\WebPGetDecoderVersion()
 ```
 
 Ожидаемый результат — `67072`.
@@ -2853,7 +2853,7 @@ image\libwebp\WebPGetDecoderVersion()
 **Форма вызова [`WebPGetDecoderVersion`](../image.lm2#L67954):**
 
 ```lm2
-image\libwebp\WebPGetDecoderVersion()
+image.libwebp\WebPGetDecoderVersion()
 ```
 
 **Реализация C:** [vp8_dec.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fvp8_dec.c&lang=ru#line-36)
@@ -2883,7 +2883,7 @@ WEBP_EXTERN int WebPGetDemuxVersion ( void )
 **Форма вызова [`WebPGetDemuxVersion`](../image.lm2#L67960):**
 
 ```lm2
-image\libwebp\WebPGetDemuxVersion()
+image.libwebp\WebPGetDemuxVersion()
 ```
 
 <a id="worked-capi_63dd141c89e87558"></a>
@@ -2893,7 +2893,7 @@ image\libwebp\WebPGetDemuxVersion()
 
 ```lm2
 int:
-    versionCode := image\libwebp\WebPGetDemuxVersion()
+    versionCode := image.libwebp\WebPGetDemuxVersion()
     sameVersion := versionCode = expectedVersion
 ```
 
@@ -2933,7 +2933,7 @@ WEBP_EXTERN int WebPGetEncoderVersion ( void )
 **Форма вызова [`WebPGetEncoderVersion`](../image.lm2#L67967):**
 
 ```lm2
-image\libwebp\WebPGetEncoderVersion()
+image.libwebp\WebPGetEncoderVersion()
 ```
 
 <a id="worked-capi_c90284965b3412c7"></a>
@@ -2943,7 +2943,7 @@ image\libwebp\WebPGetEncoderVersion()
 
 ```lm2
 int:
-    versionCode := image\libwebp\WebPGetEncoderVersion()
+    versionCode := image.libwebp\WebPGetEncoderVersion()
     sameVersion := versionCode = expectedVersion
 ```
 
@@ -3000,7 +3000,7 @@ static WebPInfoStatus ProcessImageChunk(const ChunkData* const chunk_data,
 **Форма вызова [`WebPGetFeatures`](../image.lm2#L66423):**
 
 ```lm2
-image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
+image.libwebp\WebPGetFeatures(input_data input_data_size input_features)
 ```
 
 <details>
@@ -3010,7 +3010,7 @@ image\libwebp\WebPGetFeatures(input_data input_data_size input_features)
 
 </details>
 
-**Реализация в заголовке:** [decode.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-440) · [Адаптер LMX: image.lm2:66409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66409)
+**Реализация в заголовке:** [decode.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-440) · [LMX adapter: image.lm2:66409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66409)
 
 Источник: [decode.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-429) · [LMX adapter: image.lm2:66409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66409) · [decode.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-440) · [LMX adapter: image.lm2:66409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66409) · [webpinfo.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibwebp%2Fexamples%2Fwebpinfo.c&lang=ru#line-800)
 
@@ -3042,7 +3042,7 @@ WEBP_EXTERN VP8StatusCode WebPGetFeaturesInternal ( const uint8_t * , size_t , W
 **Форма вызова [`WebPGetFeaturesInternal`](../image.lm2#L66441):**
 
 ```lm2
-image\libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+image.libwebp\WebPGetFeaturesInternal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [webp_dec.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-810)
@@ -3077,7 +3077,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPGetInfo ( const uint8_t * data , size_t data_
 **Форма вызова [`WebPGetInfo`](../image.lm2#L66510):**
 
 ```lm2
-image\libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
+image.libwebp\WebPGetInfo(input_data input_data_size input_width input_height)
 ```
 
 <details>
@@ -3136,7 +3136,7 @@ WEBP_EXTERN int WebPGetMuxVersion ( void )
 **Форма вызова [`WebPGetMuxVersion`](../image.lm2#L67973):**
 
 ```lm2
-image\libwebp\WebPGetMuxVersion()
+image.libwebp\WebPGetMuxVersion()
 ```
 
 <details>
@@ -3177,7 +3177,7 @@ WEBP_EXTERN VP8StatusCode WebPIAppend ( WebPIDecoder * idec , const uint8_t * da
 **Форма вызова [`WebPIAppend`](../image.lm2#L67024):**
 
 ```lm2
-image\libwebp\WebPIAppend(input_idec input_data input_data_size)
+image.libwebp\WebPIAppend(input_idec input_data input_data_size)
 ```
 
 **Реализация C:** [idec_dec.c:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-804)
@@ -3213,7 +3213,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetRGB ( const WebPIDecoder * idec 
 **Форма вызова [`WebPIDecGetRGB`](../image.lm2#L67643):**
 
 ```lm2
-image\libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
+image.libwebp\WebPIDecGetRGB(input_idec input_last_y input_width input_height input_stride)
 ```
 
 **Реализация C:** [idec_dec.c:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-877)
@@ -3252,10 +3252,10 @@ WEBP_NODISCARD static WEBP_INLINE uint8_t * WebPIDecGetYUV ( const WebPIDecoder 
 **Форма вызова [`WebPIDecGetYUV`](../image.lm2#L67707):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
+image.libwebp\WebPIDecGetYUV(input_idec input_last_y input_u input_v input_width input_height input_stride input_uv_stride)
 ```
 
-**Реализация в заголовке:** [decode.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-365) · [Адаптер LMX: image.lm2:67690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67690)
+**Реализация в заголовке:** [decode.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-365) · [LMX adapter: image.lm2:67690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67690)
 
 Источник: [decode.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-363) · [LMX adapter: image.lm2:67690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67690) · [decode.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-365) · [LMX adapter: image.lm2:67690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67690)
 
@@ -3293,7 +3293,7 @@ WEBP_NODISCARD WEBP_EXTERN uint8_t * WebPIDecGetYUVA ( const WebPIDecoder * idec
 **Форма вызова [`WebPIDecGetYUVA`](../image.lm2#L67685):**
 
 ```lm2
-image\libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
+image.libwebp\WebPIDecGetYUVA(input_idec input_last_y input_u input_v input_a input_width input_height input_stride input_uv_stride input_a_stride)
 ```
 
 **Реализация C:** [idec_dec.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-893)
@@ -3327,7 +3327,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPIDecode ( const uint8_t * data , s
 **Форма вызова [`WebPIDecode`](../image.lm2#L66475):**
 
 ```lm2
-image\libwebp\WebPIDecode(input_data input_data_size input_config)
+image.libwebp\WebPIDecode(input_data input_data_size input_config)
 ```
 
 <details>
@@ -3374,7 +3374,7 @@ WEBP_NODISCARD WEBP_EXTERN const WebPDecBuffer * WebPIDecodedArea ( const WebPID
 **Форма вызова [`WebPIDecodedArea`](../image.lm2#L67661):**
 
 ```lm2
-image\libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
+image.libwebp\WebPIDecodedArea(input_idec input_left input_top input_width input_height)
 ```
 
 **Реализация C:** [idec_dec.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-861)
@@ -3404,7 +3404,7 @@ WEBP_EXTERN void WebPIDelete ( WebPIDecoder * idec )
 **Форма вызова [`WebPIDelete`](../image.lm2#L68187):**
 
 ```lm2
-image\libwebp\WebPIDelete(input_idec)
+image.libwebp\WebPIDelete(input_idec)
 ```
 
 **Реализация C:** [idec_dec.c:693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-693)
@@ -3436,7 +3436,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewDecoder ( WebPDecBuffer * outp
 **Форма вызова [`WebPINewDecoder`](../image.lm2#L68154):**
 
 ```lm2
-image\libwebp\WebPINewDecoder(input_output_buffer)
+image.libwebp\WebPINewDecoder(input_output_buffer)
 ```
 
 <details>
@@ -3484,7 +3484,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewRGB ( WEBP_CSP_MODE csp , uint
 **Форма вызова [`WebPINewRGB`](../image.lm2#L66239):**
 
 ```lm2
-image\libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
+image.libwebp\WebPINewRGB(input_csp input_output_buffer input_output_buffer_size input_output_stride)
 ```
 
 <details>
@@ -3533,7 +3533,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUV ( uint8_t * luma , size_t 
 **Форма вызова [`WebPINewYUV`](../image.lm2#L67937):**
 
 ```lm2
-image\libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
+image.libwebp\WebPINewYUV(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride)
 ```
 
 **Реализация C:** [idec_dec.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-782)
@@ -3576,7 +3576,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPIDecoder * WebPINewYUVA ( uint8_t * luma , size_t
 **Форма вызова [`WebPINewYUVA`](../image.lm2#L67910):**
 
 ```lm2
-image\libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
+image.libwebp\WebPINewYUVA(input_luma input_luma_size input_luma_stride input_u input_u_size input_u_stride input_v input_v_size input_v_stride input_a input_a_size input_a_stride)
 ```
 
 <details>
@@ -3621,7 +3621,7 @@ WEBP_EXTERN VP8StatusCode WebPIUpdate ( WebPIDecoder * idec , const uint8_t * da
 **Форма вызова [`WebPIUpdate`](../image.lm2#L67034):**
 
 ```lm2
-image\libwebp\WebPIUpdate(input_idec input_data input_data_size)
+image.libwebp\WebPIUpdate(input_idec input_data input_data_size)
 ```
 
 **Реализация C:** [idec_dec.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fidec_dec.c&lang=ru#line-825)
@@ -3653,10 +3653,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecBuffer ( WebPDecBuffer * buffer
 **Форма вызова [`WebPInitDecBuffer`](../image.lm2#L68131):**
 
 ```lm2
-image\libwebp\WebPInitDecBuffer(input_buffer)
+image.libwebp\WebPInitDecBuffer(input_buffer)
 ```
 
-**Реализация в заголовке:** [decode.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-224) · [Адаптер LMX: image.lm2:68124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68124)
+**Реализация в заголовке:** [decode.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-224) · [LMX adapter: image.lm2:68124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68124)
 
 Источник: [decode.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-222) · [LMX adapter: image.lm2:68124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68124) · [decode.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-224) · [LMX adapter: image.lm2:68124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68124)
 
@@ -3686,7 +3686,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecBufferInternal ( WebPDecBuffer * , int
 **Форма вызова [`WebPInitDecBufferInternal`](../image.lm2#L66995):**
 
 ```lm2
-image\libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
+image.libwebp\WebPInitDecBufferInternal(input_arg1 input_arg2)
 ```
 
 <details>
@@ -3725,10 +3725,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPInitDecoderConfig ( WebPDecoderConfig 
 **Форма вызова [`WebPInitDecoderConfig`](../image.lm2#L68166):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfig(input_config)
+image.libwebp\WebPInitDecoderConfig(input_config)
 ```
 
-**Реализация в заголовке:** [decode.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-481) · [Адаптер LMX: image.lm2:68159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68159)
+**Реализация в заголовке:** [decode.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-481) · [LMX adapter: image.lm2:68159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68159)
 
 Источник: [decode.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-478) · [LMX adapter: image.lm2:68159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68159) · [decode.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-481) · [LMX adapter: image.lm2:68159](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68159)
 
@@ -3758,7 +3758,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPInitDecoderConfigInternal ( WebPDecoderConfig
 **Форма вызова [`WebPInitDecoderConfigInternal`](../image.lm2#L67008):**
 
 ```lm2
-image\libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
+image.libwebp\WebPInitDecoderConfigInternal(input_arg1 input_arg2)
 ```
 
 <details>
@@ -3795,10 +3795,10 @@ static WEBP_INLINE int WebPIsAlphaMode ( WEBP_CSP_MODE mode )
 **Форма вызова [`WebPIsAlphaMode`](../image.lm2#L66197):**
 
 ```lm2
-image\libwebp\WebPIsAlphaMode(input_mode)
+image.libwebp\WebPIsAlphaMode(input_mode)
 ```
 
-**Реализация в заголовке:** [decode.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-171) · [Адаптер LMX: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
+**Реализация в заголовке:** [decode.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-171) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
 Источник: [decode.h:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-171) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
@@ -3827,10 +3827,10 @@ static WEBP_INLINE int WebPIsPremultipliedMode ( WEBP_CSP_MODE mode )
 **Форма вызова [`WebPIsPremultipliedMode`](../image.lm2#L66203):**
 
 ```lm2
-image\libwebp\WebPIsPremultipliedMode(input_mode)
+image.libwebp\WebPIsPremultipliedMode(input_mode)
 ```
 
-**Реализация в заголовке:** [decode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-166) · [Адаптер LMX: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
+**Реализация в заголовке:** [decode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-166) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
 Источник: [decode.h:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-165) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192) · [decode.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-166) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
@@ -3857,10 +3857,10 @@ static WEBP_INLINE int WebPIsRGBMode ( WEBP_CSP_MODE mode )
 **Форма вызова [`WebPIsRGBMode`](../image.lm2#L66208):**
 
 ```lm2
-image\libwebp\WebPIsRGBMode(input_mode)
+image.libwebp\WebPIsRGBMode(input_mode)
 ```
 
-**Реализация в заголовке:** [decode.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-177) · [Адаптер LMX: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
+**Реализация в заголовке:** [decode.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-177) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
 Источник: [decode.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdecode.h&lang=ru#line-177) · [LMX adapter: image.lm2:66192](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-66192)
 
@@ -3909,7 +3909,7 @@ for (cur = strtok((char*)args->argv_data.bytes, sep);
 **Форма вызова [`WebPMalloc`](../image.lm2#L68394):**
 
 ```lm2
-image\libwebp\WebPMalloc(input_size)
+image.libwebp\WebPMalloc(input_size)
 ```
 
 <details>
@@ -3950,7 +3950,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPMemoryWrite ( const uint8_t * data , size_t d
 **Форма вызова [`WebPMemoryWrite`](../image.lm2#L66491):**
 
 ```lm2
-image\libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
+image.libwebp\WebPMemoryWrite(input_data input_data_size input_picture)
 ```
 
 **Реализация C:** [picture_enc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-197)
@@ -3980,7 +3980,7 @@ WEBP_EXTERN void WebPMemoryWriterClear ( WebPMemoryWriter * writer )
 **Форма вызова [`WebPMemoryWriterClear`](../image.lm2#L68225):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterClear(input_writer)
+image.libwebp\WebPMemoryWriterClear(input_writer)
 ```
 
 **Реализация C:** [picture_enc.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-229)
@@ -4010,7 +4010,7 @@ WEBP_EXTERN void WebPMemoryWriterInit ( WebPMemoryWriter * writer )
 **Форма вызова [`WebPMemoryWriterInit`](../image.lm2#L68232):**
 
 ```lm2
-image\libwebp\WebPMemoryWriterInit(input_writer)
+image.libwebp\WebPMemoryWriterInit(input_writer)
 ```
 
 <details>
@@ -4074,7 +4074,7 @@ static int WriteWebP(WebPMux* const mux, const char* filename) {
 **Форма вызова [`WebPMuxAssemble`](../image.lm2#L67107):**
 
 ```lm2
-image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
+image.libwebp\WebPMuxAssemble(input_mux input_assembled_data)
 ```
 
 **Реализация C:** [muxedit.c:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-610)
@@ -4128,10 +4128,10 @@ static int CreateMux(const char* const filename, WebPMux** mux) {
 **Форма вызова [`WebPMuxCreate`](../image.lm2#L67472):**
 
 ```lm2
-image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
+image.libwebp\WebPMuxCreate(input_bitstream input_copy_data)
 ```
 
-**Реализация в заголовке:** [mux.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [Адаптер LMX: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459)
+**Реализация в заголовке:** [mux.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459)
 
 Источник: [mux.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-130) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459) · [mux.h:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459) · [webpmux.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibwebp%2Fexamples%2Fwebpmux.c&lang=ru#line-403) · [mux.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-132) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459) · [mux.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-133) · [LMX adapter: image.lm2:67459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459)
 
@@ -4162,7 +4162,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPMuxCreateInternal ( const WebPData * , 
 **Форма вызова [`WebPMuxCreateInternal`](../image.lm2#L67487):**
 
 ```lm2
-image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
+image.libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [muxread.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-187)
@@ -4212,7 +4212,7 @@ static int ParseFrameArgs(const char* args, WebPMuxFrameInfo* const info) {
 **Форма вызова [`WebPMuxDelete`](../image.lm2#L68242):**
 
 ```lm2
-image\libwebp\WebPMuxDelete(input_mux)
+image.libwebp\WebPMuxDelete(input_mux)
 ```
 
 **Реализация C:** [muxedit.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-65)
@@ -4267,7 +4267,7 @@ case ACTION_STRIP: {
 **Форма вызова [`WebPMuxDeleteChunk`](../image.lm2#L67052):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
+image.libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
 ```
 
 <details>
@@ -4309,7 +4309,7 @@ WEBP_MUX_OK - об успехе.
 **Форма вызова [`WebPMuxDeleteFrame`](../image.lm2#L67181):**
 
 ```lm2
-image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
+image.libwebp\WebPMuxDeleteFrame(input_mux input_nth)
 ```
 
 **Реализация C:** [muxedit.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-391)
@@ -4364,7 +4364,7 @@ assert(err == WEBP_MUX_OK);
 **Форма вызова [`WebPMuxGetAnimationParams`](../image.lm2#L67762):**
 
 ```lm2
-image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
+image.libwebp\WebPMuxGetAnimationParams(input_mux input_params)
 ```
 
 **Реализация C:** [muxread.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-515)
@@ -4420,7 +4420,7 @@ static WebPMuxError DisplayInfo(const WebPMux* mux) {
 **Форма вызова [`WebPMuxGetCanvasSize`](../image.lm2#L67780):**
 
 ```lm2
-image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
+image.libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
 ```
 
 **Реализация C:** [muxread.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-374)
@@ -4476,7 +4476,7 @@ if (flag & EXIF_FLAG) {
 **Форма вызова [`WebPMuxGetChunk`](../image.lm2#L67746):**
 
 ```lm2
-image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
+image.libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
 ```
 
 **Реализация C:** [muxread.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-437)
@@ -4531,7 +4531,7 @@ if (flag == 0) {
 **Форма вызова [`WebPMuxGetFeatures`](../image.lm2#L67799):**
 
 ```lm2
-image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
+image.libwebp\WebPMuxGetFeatures(input_mux input_flags)
 ```
 
 **Реализация C:** [muxread.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-381)
@@ -4589,7 +4589,7 @@ for (i = 1; i <= nFrames; i++) {
 **Форма вызова [`WebPMuxGetFrame`](../image.lm2#L67820):**
 
 ```lm2
-image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
+image.libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
 ```
 
 **Реализация C:** [muxread.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-494)
@@ -4640,10 +4640,10 @@ static WebPMux* DuplicateMuxHeader(const WebPMux* const mux) {
 **Форма вызова [`WebPMuxNew`](../image.lm2#L67983):**
 
 ```lm2
-image\libwebp\WebPMuxNew()
+image.libwebp\WebPMuxNew()
 ```
 
-**Реализация в заголовке:** [mux.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [Адаптер LMX: image.lm2:67976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67976)
+**Реализация в заголовке:** [mux.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [LMX adapter: image.lm2:67976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67976)
 
 Источник: [mux.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-110) · [LMX adapter: image.lm2:67976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67976) · [mux.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [LMX adapter: image.lm2:67976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67976) · [webpmux.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Flibwebp%2Fexamples%2Fwebpmux.c&lang=ru#line-445)
 
@@ -4695,7 +4695,7 @@ if (nFrames > 0) {
 **Форма вызова [`WebPMuxNumChunks`](../image.lm2#L67725):**
 
 ```lm2
-image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
+image.libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
 ```
 
 **Реализация C:** [muxread.c:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-553)
@@ -4751,7 +4751,7 @@ WEBP_MUX_OK - об успехе.
 **Форма вызова [`WebPMuxPushFrame`](../image.lm2#L67165):**
 
 ```lm2
-image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
+image.libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
 ```
 
 <details>
@@ -4815,7 +4815,7 @@ if (err == WEBP_MUX_OK) {
 **Форма вызова [`WebPMuxSetAnimationParams`](../image.lm2#L67144):**
 
 ```lm2
-image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
+image.libwebp\WebPMuxSetAnimationParams(input_mux input_params)
 ```
 
 **Реализация C:** [muxedit.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-336)
@@ -4849,7 +4849,7 @@ WEBP_EXTERN WebPMuxError WebPMuxSetCanvasSize ( WebPMux * mux , int width , int 
 **Форма вызова [`WebPMuxSetCanvasSize`](../image.lm2#L67089):**
 
 ```lm2
-image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
+image.libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 ```
 
 <a id="worked-capi_71108fe4dc023c97"></a>
@@ -4859,11 +4859,11 @@ image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
 
 ```lm2
 ReadWebPMuxSetCanvasSize:
-    mux :@image\libwebp\WebPMux
+    mux :@image.libwebp\WebPMux
     int: width height
-    return: image\libwebp\WebPMuxError
+    return: image.libwebp\WebPMuxError
     run:
-        return: image\libwebp\WebPMuxSetCanvasSize(mux width height)
+        return: image.libwebp\WebPMuxSetCanvasSize(mux width height)
 ```
 
 При вызове `run` получим значение типа `WebPMuxError`. Его можно передать следующему методу с таким же типом входа.
@@ -4933,7 +4933,7 @@ for (i = 1; i <= 3; ++i) {
 **Форма вызова [`WebPMuxSetChunk`](../image.lm2#L67073):**
 
 ```lm2
-image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
+image.libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
 ```
 
 <details>
@@ -5007,7 +5007,7 @@ ok = WriteWebP(mux_single, config->output);
 **Форма вызова [`WebPMuxSetImage`](../image.lm2#L67128):**
 
 ```lm2
-image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
+image.libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
 ```
 
 <details>
@@ -5046,7 +5046,7 @@ WEBP_NODISCARD WEBP_EXTERN WebPMux * WebPNewInternal ( int )
 **Форма вызова [`WebPNewInternal`](../image.lm2#L66218):**
 
 ```lm2
-image\libwebp\WebPNewInternal(input_arg1)
+image.libwebp\WebPNewInternal(input_arg1)
 ```
 
 **Реализация C:** [muxedit.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-37)
@@ -5079,7 +5079,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVA ( WebPPicture * picture , W
 **Форма вызова [`WebPPictureARGBToYUVA`](../image.lm2#L67197):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
+image.libwebp\WebPPictureARGBToYUVA(input_picture input_arg2)
 ```
 
 **Реализация C:** [picture_csp_enc.c:657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-657)
@@ -5113,7 +5113,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureARGBToYUVADithered ( WebPPicture * pic
 **Форма вызова [`WebPPictureARGBToYUVADithered`](../image.lm2#L67213):**
 
 ```lm2
-image\libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
+image.libwebp\WebPPictureARGBToYUVADithered(input_picture input_colorspace input_dithering)
 ```
 
 **Реализация C:** [picture_csp_enc.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-652)
@@ -5145,7 +5145,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureAlloc ( WebPPicture * picture )
 **Форма вызова [`WebPPictureAlloc`](../image.lm2#L68265):**
 
 ```lm2
-image\libwebp\WebPPictureAlloc(input_picture)
+image.libwebp\WebPPictureAlloc(input_picture)
 ```
 
 <details>
@@ -5188,7 +5188,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCopy ( const WebPPicture * src , WebPP
 **Форма вызова [`WebPPictureCopy`](../image.lm2#L67856):**
 
 ```lm2
-image\libwebp\WebPPictureCopy(input_src input_dst)
+image.libwebp\WebPPictureCopy(input_src input_dst)
 ```
 
 **Реализация C — варианты исходников:** [picture_rescale_enc.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-63) · [picture_rescale_enc.c:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-284)
@@ -5224,7 +5224,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureCrop ( WebPPicture * picture , int lef
 **Форма вызова [`WebPPictureCrop`](../image.lm2#L67346):**
 
 ```lm2
-image\libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
+image.libwebp\WebPPictureCrop(input_picture input_left input_top input_width input_height)
 ```
 
 <details>
@@ -5266,7 +5266,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureDistortion ( const WebPPicture * src ,
 **Форма вызова [`WebPPictureDistortion`](../image.lm2#L67875):**
 
 ```lm2
-image\libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
+image.libwebp\WebPPictureDistortion(input_src input_ref input_metric_type input_result)
 ```
 
 <details>
@@ -5305,7 +5305,7 @@ WEBP_EXTERN void WebPPictureFree ( WebPPicture * picture )
 **Форма вызова [`WebPPictureFree`](../image.lm2#L68306):**
 
 ```lm2
-image\libwebp\WebPPictureFree(input_picture)
+image.libwebp\WebPPictureFree(input_picture)
 ```
 
 **Реализация C:** [picture_enc.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-180)
@@ -5337,7 +5337,7 @@ WEBP_EXTERN int WebPPictureHasTransparency ( const WebPPicture * picture )
 **Форма вызова [`WebPPictureHasTransparency`](../image.lm2#L68376):**
 
 ```lm2
-image\libwebp\WebPPictureHasTransparency(input_picture)
+image.libwebp\WebPPictureHasTransparency(input_picture)
 ```
 
 <details>
@@ -5378,7 +5378,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGR ( WebPPicture * picture , co
 **Форма вызова [`WebPPictureImportBGR`](../image.lm2#L67228):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
+image.libwebp\WebPPictureImportBGR(input_picture input_bgr input_bgr_stride)
 ```
 
 <details>
@@ -5417,7 +5417,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRA ( WebPPicture * picture , c
 **Форма вызова [`WebPPictureImportBGRA`](../image.lm2#L67241):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
+image.libwebp\WebPPictureImportBGRA(input_picture input_bgra input_bgra_stride)
 ```
 
 **Реализация C:** [picture_csp_enc.c:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-811)
@@ -5449,7 +5449,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportBGRX ( WebPPicture * picture , c
 **Форма вызова [`WebPPictureImportBGRX`](../image.lm2#L67254):**
 
 ```lm2
-image\libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
+image.libwebp\WebPPictureImportBGRX(input_picture input_bgrx input_bgrx_stride)
 ```
 
 **Реализация C:** [picture_csp_enc.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-819)
@@ -5483,7 +5483,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGB ( WebPPicture * picture , co
 **Форма вызова [`WebPPictureImportRGB`](../image.lm2#L67269):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
+image.libwebp\WebPPictureImportRGB(input_picture input_rgb input_rgb_stride)
 ```
 
 **Реализация C:** [picture_csp_enc.c:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-828)
@@ -5517,7 +5517,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBA ( WebPPicture * picture , c
 **Форма вызова [`WebPPictureImportRGBA`](../image.lm2#L67283):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
+image.libwebp\WebPPictureImportRGBA(input_picture input_rgba input_rgba_stride)
 ```
 
 **Реализация C:** [picture_csp_enc.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-835)
@@ -5551,7 +5551,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureImportRGBX ( WebPPicture * picture , c
 **Форма вызова [`WebPPictureImportRGBX`](../image.lm2#L67298):**
 
 ```lm2
-image\libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
+image.libwebp\WebPPictureImportRGBX(input_picture input_rgbx input_rgbx_stride)
 ```
 
 **Реализация C:** [picture_csp_enc.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-842)
@@ -5583,10 +5583,10 @@ WEBP_NODISCARD static WEBP_INLINE int WebPPictureInit ( WebPPicture * picture )
 **Форма вызова [`WebPPictureInit`](../image.lm2#L68255):**
 
 ```lm2
-image\libwebp\WebPPictureInit(input_picture)
+image.libwebp\WebPPictureInit(input_picture)
 ```
 
-**Реализация в заголовке:** [encode.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-379) · [Адаптер LMX: image.lm2:68247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68247)
+**Реализация в заголовке:** [encode.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-379) · [LMX adapter: image.lm2:68247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68247)
 
 Источник: [encode.h:375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-375) · [LMX adapter: image.lm2:68247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68247) · [encode.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fencode.h&lang=ru#line-379) · [LMX adapter: image.lm2:68247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68247)
 
@@ -5616,7 +5616,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureInitInternal ( WebPPicture * , int )
 **Форма вызова [`WebPPictureInitInternal`](../image.lm2#L67311):**
 
 ```lm2
-image\libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
+image.libwebp\WebPPictureInitInternal(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [picture_enc.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_enc.c&lang=ru#line-37)
@@ -5648,7 +5648,7 @@ WEBP_EXTERN int WebPPictureIsView ( const WebPPicture * picture )
 **Форма вызова [`WebPPictureIsView`](../image.lm2#L68382):**
 
 ```lm2
-image\libwebp\WebPPictureIsView(input_picture)
+image.libwebp\WebPPictureIsView(input_picture)
 ```
 
 **Реализация C:** [picture_rescale_enc.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-90)
@@ -5682,7 +5682,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureRescale ( WebPPicture * picture , int 
 **Форма вызова [`WebPPictureRescale`](../image.lm2#L67327):**
 
 ```lm2
-image\libwebp\WebPPictureRescale(input_picture input_width input_height)
+image.libwebp\WebPPictureRescale(input_picture input_width input_height)
 ```
 
 **Реализация C — варианты исходников:** [picture_rescale_enc.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-209) · [picture_rescale_enc.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_rescale_enc.c&lang=ru#line-300)
@@ -5714,7 +5714,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSharpARGBToYUVA ( WebPPicture * pictur
 **Форма вызова [`WebPPictureSharpARGBToYUVA`](../image.lm2#L68273):**
 
 ```lm2
-image\libwebp\WebPPictureSharpARGBToYUVA(input_picture)
+image.libwebp\WebPPictureSharpARGBToYUVA(input_picture)
 ```
 
 **Реализация C:** [picture_csp_enc.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_csp_enc.c&lang=ru#line-661)
@@ -5746,7 +5746,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureSmartARGBToYUVA ( WebPPicture * pictur
 **Форма вызова [`WebPPictureSmartARGBToYUVA`](../image.lm2#L68279):**
 
 ```lm2
-image\libwebp\WebPPictureSmartARGBToYUVA(input_picture)
+image.libwebp\WebPPictureSmartARGBToYUVA(input_picture)
 ```
 
 <details>
@@ -5790,7 +5790,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureView ( const WebPPicture * src , int l
 **Форма вызова [`WebPPictureView`](../image.lm2#L67841):**
 
 ```lm2
-image\libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
+image.libwebp\WebPPictureView(input_src input_left input_top input_width input_height input_dst)
 ```
 
 <details>
@@ -5833,7 +5833,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPictureYUVAToARGB ( WebPPicture * picture )
 **Форма вызова [`WebPPictureYUVAToARGB`](../image.lm2#L68288):**
 
 ```lm2
-image\libwebp\WebPPictureYUVAToARGB(input_picture)
+image.libwebp\WebPPictureYUVAToARGB(input_picture)
 ```
 
 <details>
@@ -5881,7 +5881,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPPlaneDistortion ( const uint8_t * src , size_
 **Форма вызова [`WebPPlaneDistortion`](../image.lm2#L66404):**
 
 ```lm2
-image\libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
+image.libwebp\WebPPlaneDistortion(input_src input_src_stride input_ref input_ref_stride input_width input_height input_x_step input_type input_distortion input_result)
 ```
 
 **Реализация C — варианты исходников:** [picture_psnr_enc.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=ru#line-133) · [picture_psnr_enc.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fenc%2Fpicture_psnr_enc.c&lang=ru#line-230)
@@ -5913,7 +5913,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateConfig ( const WebPConfig * config )
 **Форма вызова [`WebPValidateConfig`](../image.lm2#L68341):**
 
 ```lm2
-image\libwebp\WebPValidateConfig(input_config)
+image.libwebp\WebPValidateConfig(input_config)
 ```
 
 <a id="worked-capi_c415a924a107d3a6"></a>
@@ -5923,10 +5923,10 @@ image\libwebp\WebPValidateConfig(input_config)
 
 ```lm2
 ReadWebPValidateConfig:
-    const: config :@image\libwebp\WebPConfig
-    return: image\libwebp\WEBP_NODISCARD_int
+    const: config :@image.libwebp\WebPConfig
+    return: image.libwebp\WEBP_NODISCARD_int
     run:
-        return: image\libwebp\WebPValidateConfig(config)
+        return: image.libwebp\WebPValidateConfig(config)
 ```
 
 При вызове `run` получим значение типа `WEBP_NODISCARD_int`. Его можно передать следующему методу с таким же типом входа.
@@ -5960,7 +5960,7 @@ WEBP_NODISCARD WEBP_EXTERN int WebPValidateDecoderConfig ( const WebPDecoderConf
 **Форма вызова [`WebPValidateDecoderConfig`](../image.lm2#L68364):**
 
 ```lm2
-image\libwebp\WebPValidateDecoderConfig(input_config)
+image.libwebp\WebPValidateDecoderConfig(input_config)
 ```
 
 **Реализация C:** [webp_dec.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdec%2Fwebp_dec.c&lang=ru#line-759)

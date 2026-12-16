@@ -35,8 +35,8 @@ C99Help_bundles_extra_cute_png:
     ---
     Fixture:
         entry :[]char "capi_aaeba1d4aaa853bc"
-        adapter :[]char "image\\cp_inflate"
-        call :[]char "image\\cp_inflate"
+        adapter :[]char "image.cp_inflate"
+        call :[]char "image.cp_inflate"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "in"
@@ -64,7 +64,7 @@ C99Help_bundles_extra_cute_png:
             out_bytes :int
             return: int
             run:
-                return: image\cp_inflate(in in_bytes out out_bytes)
+                return: image.cp_inflate(in in_bytes out out_bytes)
     ---
     Tests:
         file :[]char "bundles_extra_cute_png.help.lm2"

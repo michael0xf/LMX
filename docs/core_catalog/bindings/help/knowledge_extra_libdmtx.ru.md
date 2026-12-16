@@ -9,10 +9,10 @@
 
 ```lm2
 EdgeLength:
-    const: edge :@image\barcode\libdmtx\DmtxVector2
+    const: edge :@image.barcode\libdmtx\DmtxVector2
     return: double
     run:
-        return: image\barcode\libdmtx\dmtxVector2Mag(edge)
+        return: image.barcode\libdmtx\dmtxVector2Mag(edge)
 ```
 
 Длина ребра равна 5 пикселям. При таком измерении учитываются оба направления смещения.
@@ -62,7 +62,7 @@ extern DmtxByteList dmtxByteListBuild ( DmtxByte * storage , int capacity )
 **Форма вызова [`dmtxByteListBuild`](../image.lm2#L492):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
+image.barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
 ```
 
 **Реализация C:** [dmtxbytelist.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-21)
@@ -90,7 +90,7 @@ extern void dmtxByteListClear ( DmtxByteList * list )
 **Форма вызова [`dmtxByteListClear`](../image.lm2#L1087):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListClear(input_list)
+image.barcode\libdmtx\dmtxByteListClear(input_list)
 ```
 
 **Реализация C:** [dmtxbytelist.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-56)
@@ -120,7 +120,7 @@ extern void dmtxByteListCopy ( DmtxByteList * dst , const DmtxByteList * src , D
 **Форма вызова [`dmtxByteListCopy`](../image.lm2#L479):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
+image.barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
 ```
 
 **Реализация C:** [dmtxbytelist.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-77)
@@ -150,7 +150,7 @@ extern DmtxBoolean dmtxByteListHasCapacity ( DmtxByteList * list )
 **Форма вызова [`dmtxByteListHasCapacity`](../image.lm2#L1079):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
+image.barcode\libdmtx\dmtxByteListHasCapacity(input_list)
 ```
 
 <a id="worked-capi_be0ed761f58da80f"></a>
@@ -160,10 +160,10 @@ image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
 
 ```lm2
 ReadDmtxByteListHasCapacity:
-    list :@image\barcode\libdmtx\DmtxByteList
-    return: image\barcode\libdmtx\DmtxBoolean
+    list :@image.barcode\libdmtx\DmtxByteList
+    return: image.barcode\libdmtx\DmtxBoolean
     run:
-        return: image\barcode\libdmtx\dmtxByteListHasCapacity(list)
+        return: image.barcode\libdmtx\dmtxByteListHasCapacity(list)
 ```
 
 При вызове `run` получим значение типа `DmtxBoolean`. Его можно передать следующему методу с таким же типом входа.
@@ -196,7 +196,7 @@ extern void dmtxByteListInit ( DmtxByteList * list , int length , DmtxByte value
 **Форма вызова [`dmtxByteListInit`](../image.lm2#L443):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
+image.barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
 ```
 
 **Реализация C:** [dmtxbytelist.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-37)
@@ -227,7 +227,7 @@ extern DmtxByte dmtxByteListPop ( DmtxByteList * list , DmtxPassFail * passFail 
 **Форма вызова [`dmtxByteListPop`](../image.lm2#L455):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
+image.barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
 ```
 
 **Реализация C:** [dmtxbytelist.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-119)
@@ -256,7 +256,7 @@ extern void dmtxByteListPrint ( DmtxByteList * list , char * prefix )
 **Форма вызова [`dmtxByteListPrint`](../image.lm2#L466):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
+image.barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
 ```
 
 **Реализация C:** [dmtxbytelist.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-131)
@@ -286,7 +286,7 @@ extern void dmtxByteListPush ( DmtxByteList * list , DmtxByte value , DmtxPassFa
 **Форма вызова [`dmtxByteListPush`](../image.lm2#L428):**
 
 ```lm2
-image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
+image.barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
 ```
 
 **Реализация C:** [dmtxbytelist.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=ru#line-101)
@@ -319,7 +319,7 @@ extern DmtxDecode * dmtxDecodeCreate ( DmtxImage * img , int scale )
 **Форма вызова [`dmtxDecodeCreate`](../image.lm2#L771):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
+image.barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
 ```
 
 <details>
@@ -359,7 +359,7 @@ extern unsigned char * dmtxDecodeCreateDiagnostic ( DmtxDecode * dec , int * tot
 **Форма вызова [`dmtxDecodeCreateDiagnostic`](../image.lm2#L668):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
+image.barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
 ```
 
 **Реализация C:** [dmtxdecode.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-492)
@@ -391,7 +391,7 @@ extern DmtxPassFail dmtxDecodeDestroy ( DmtxDecode * * dec )
 **Форма вызова [`dmtxDecodeDestroy`](../image.lm2#L1147):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
+image.barcode\libdmtx\dmtxDecodeDestroy(input_dec)
 ```
 
 **Реализация C:** [dmtxdecode.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-73)
@@ -425,7 +425,7 @@ extern unsigned char * dmtxDecodeGetCache ( DmtxDecode * dec , int x , int y )
 **Форма вызова [`dmtxDecodeGetCache`](../image.lm2#L549):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
+image.barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
 ```
 
 **Реализация C:** [dmtxdecode.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-205)
@@ -459,7 +459,7 @@ extern DmtxPassFail dmtxDecodeGetPixelValue ( DmtxDecode * dec , int x , int y ,
 **Форма вызова [`dmtxDecodeGetPixelValue`](../image.lm2#L565):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
+image.barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
 ```
 
 **Реализация C:** [dmtxdecode.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-228)
@@ -492,7 +492,7 @@ extern int dmtxDecodeGetProp ( DmtxDecode * dec , int prop )
 **Форма вызова [`dmtxDecodeGetProp`](../image.lm2#L506):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
+image.barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
 ```
 
 <a id="worked-capi_13f85e5700306751"></a>
@@ -502,7 +502,7 @@ image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
 
 ```lm2
 int:
-    observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+    observed := image.barcode\libdmtx\dmtxDecodeGetProp(dec prop)
     matches := observed = expected
 ```
 
@@ -539,7 +539,7 @@ extern DmtxMessage * dmtxDecodeMatrixRegion ( DmtxDecode * dec , DmtxRegion * re
 **Форма вызова [`dmtxDecodeMatrixRegion`](../image.lm2#L611):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
+image.barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
 ```
 
 **Реализация C:** [dmtxdecode.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-331)
@@ -573,7 +573,7 @@ extern DmtxMessage * dmtxDecodeMosaicRegion ( DmtxDecode * dec , DmtxRegion * re
 **Форма вызова [`dmtxDecodeMosaicRegion`](../image.lm2#L621):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
+image.barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
 ```
 
 **Реализация C:** [dmtxdecode.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-428)
@@ -607,7 +607,7 @@ extern DmtxMessage * dmtxDecodePopulatedArray ( int sizeIdx , DmtxMessage * msg 
 **Форма вызова [`dmtxDecodePopulatedArray`](../image.lm2#L415):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
+image.barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
 ```
 
 <details>
@@ -649,7 +649,7 @@ extern DmtxPassFail dmtxDecodeSetProp ( DmtxDecode * dec , int prop , int value 
 **Форма вызова [`dmtxDecodeSetProp`](../image.lm2#L521):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
+image.barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
 ```
 
 **Реализация C:** [dmtxdecode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=ru#line-96)
@@ -680,7 +680,7 @@ extern double dmtxDistanceAlongRay2 ( const DmtxRay2 * r , const DmtxVector2 * q
 **Форма вызова [`dmtxDistanceAlongRay2`](../image.lm2#L1007):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
+image.barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
 ```
 
 **Реализация C:** [dmtxvector2.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-161)
@@ -711,7 +711,7 @@ extern double dmtxDistanceFromRay2 ( const DmtxRay2 * r , const DmtxVector2 * q 
 **Форма вызова [`dmtxDistanceFromRay2`](../image.lm2#L1013):**
 
 ```lm2
-image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
+image.barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
 ```
 
 <a id="worked-capi_9bf6be919f125d2d"></a>
@@ -721,7 +721,7 @@ image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
 
 ```lm2
 double:
-    observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+    observed := image.barcode\libdmtx\dmtxDistanceFromRay2(r q)
     difference := observed - reference
 ```
 
@@ -754,7 +754,7 @@ extern DmtxEncode * dmtxEncodeCreate ( void )
 **Форма вызова [`dmtxEncodeCreate`](../image.lm2#L1057):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeCreate()
+image.barcode\libdmtx\dmtxEncodeCreate()
 ```
 
 <details>
@@ -794,7 +794,7 @@ extern DmtxPassFail dmtxEncodeDataMatrix ( DmtxEncode * enc , int n , unsigned c
 **Форма вызова [`dmtxEncodeDataMatrix`](../image.lm2#L729):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
+image.barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
 ```
 
 Источник: [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718) · [dmtx.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=ru#line-564) · [LMX adapter: image.lm2:718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-718)
@@ -815,20 +815,20 @@ DmtxRoundtrip:
     return: int
     run:
         input :[]char "box-42\0"
-        encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
+        encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
         Standard\assert(encoder != 0)
-        Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-        decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
+        Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+        decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
         Standard\assert(decoder != 0)
-        limit :image\barcode\libdmtx\DmtxTime image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-        region :@image\barcode\libdmtx\DmtxRegion image\barcode\dmtxRegionFindNext(decoder, @limit)
+        limit :image.barcode\libdmtx\DmtxTime image.barcode\dmtxTimeAdd(image.barcode\dmtxTimeNow(), 2000)
+        region :@image.barcode\libdmtx\DmtxRegion image.barcode\dmtxRegionFindNext(decoder, @limit)
         Standard\assert(region != 0)
-        message :@image\barcode\libdmtx\DmtxMessage image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+        message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
         Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
-        Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
-        Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
-        Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
-        Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+        Standard\assert(image.barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+        Standard\assert(image.barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+        Standard\assert(image.barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+        Standard\assert(image.barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
         Standard\puts("Data Matrix: box-42")
         return: 0
 ```
@@ -862,7 +862,7 @@ extern DmtxPassFail dmtxEncodeDataMosaic ( DmtxEncode * enc , int n , unsigned c
 **Форма вызова [`dmtxEncodeDataMosaic`](../image.lm2#L713):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
+image.barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
 ```
 
 <details>
@@ -903,7 +903,7 @@ extern DmtxPassFail dmtxEncodeDestroy ( DmtxEncode * * enc )
 **Форма вызова [`dmtxEncodeDestroy`](../image.lm2#L1159):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
+image.barcode\libdmtx\dmtxEncodeDestroy(input_enc)
 ```
 
 **Реализация C:** [dmtxencode.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-67)
@@ -936,7 +936,7 @@ extern int dmtxEncodeGetProp ( DmtxEncode * enc , int prop )
 **Форма вызова [`dmtxEncodeGetProp`](../image.lm2#L682):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
+image.barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
 ```
 
 <a id="worked-capi_95e595b61076b3d5"></a>
@@ -946,7 +946,7 @@ image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
 
 ```lm2
 int:
-    observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+    observed := image.barcode\libdmtx\dmtxEncodeGetProp(enc prop)
     matches := observed = expected
 ```
 
@@ -983,7 +983,7 @@ extern DmtxPassFail dmtxEncodeSetProp ( DmtxEncode * enc , int prop , int value 
 **Форма вызова [`dmtxEncodeSetProp`](../image.lm2#L697):**
 
 ```lm2
-image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
+image.barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
 ```
 
 **Реализация C:** [dmtxencode.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=ru#line-96)
@@ -1016,7 +1016,7 @@ extern int dmtxGetBlockDataSize ( int sizeIdx , int blockIdx )
 **Форма вызова [`dmtxGetBlockDataSize`](../image.lm2#L269):**
 
 ```lm2
-image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
+image.barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
 ```
 
 <a id="worked-capi_1ae0e69ff7a5d2c0"></a>
@@ -1026,7 +1026,7 @@ image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
 
 ```lm2
 int:
-    measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+    measured := image.barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
     atLeast16 := measured >= 16
 ```
 
@@ -1062,7 +1062,7 @@ extern int dmtxGetSymbolAttribute ( int attribute , int sizeIdx )
 **Форма вызова [`dmtxGetSymbolAttribute`](../image.lm2#L245):**
 
 ```lm2
-image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
+image.barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
 ```
 
 **Реализация C:** [dmtxsymbol.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-47)
@@ -1090,7 +1090,7 @@ extern DmtxBoolean dmtxHasReaderProgramming ( void )
 **Форма вызова [`dmtxHasReaderProgramming`](../image.lm2#L1038):**
 
 ```lm2
-image\barcode\libdmtx\dmtxHasReaderProgramming()
+image.barcode\libdmtx\dmtxHasReaderProgramming()
 ```
 
 **Реализация C:** [dmtx.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=ru#line-95)
@@ -1124,7 +1124,7 @@ extern DmtxBoolean dmtxImageContainsFloat ( DmtxImage * img , double x , double 
 **Форма вызова [`dmtxImageContainsFloat`](../image.lm2#L744):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
+image.barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
 ```
 
 **Реализация C:** [dmtximage.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-387)
@@ -1159,7 +1159,7 @@ extern DmtxBoolean dmtxImageContainsInt ( DmtxImage * img , int margin , int x ,
 **Форма вызова [`dmtxImageContainsInt`](../image.lm2#L828):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
+image.barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
 ```
 
 **Реализация C:** [dmtximage.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-368)
@@ -1194,7 +1194,7 @@ extern DmtxImage * dmtxImageCreate ( unsigned char * pxl , int width , int heigh
 **Форма вызова [`dmtxImageCreate`](../image.lm2#L1029):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
+image.barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
 ```
 
 <details>
@@ -1233,7 +1233,7 @@ extern DmtxPassFail dmtxImageDestroy ( DmtxImage * * img )
 **Форма вызова [`dmtxImageDestroy`](../image.lm2#L1171):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageDestroy(input_img)
+image.barcode\libdmtx\dmtxImageDestroy(input_img)
 ```
 
 **Реализация C:** [dmtximage.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-151)
@@ -1267,7 +1267,7 @@ extern int dmtxImageGetByteOffset ( DmtxImage * img , int x , int y )
 **Форма вызова [`dmtxImageGetByteOffset`](../image.lm2#L812):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
+image.barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
 ```
 
 **Реализация C:** [dmtximage.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-255)
@@ -1301,7 +1301,7 @@ extern DmtxPassFail dmtxImageGetPixelValue ( DmtxImage * img , int x , int y , i
 **Форма вызова [`dmtxImageGetPixelValue`](../image.lm2#L859):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
+image.barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
 ```
 
 **Реализация C:** [dmtximage.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-274)
@@ -1334,7 +1334,7 @@ extern int dmtxImageGetProp ( DmtxImage * img , int prop )
 **Форма вызова [`dmtxImageGetProp`](../image.lm2#L758):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
+image.barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
 ```
 
 <a id="worked-capi_dbf5a3fce9eee00e"></a>
@@ -1344,7 +1344,7 @@ image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
 
 ```lm2
 int:
-    observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+    observed := image.barcode\libdmtx\dmtxImageGetProp(img prop)
     matches := observed = expected
 ```
 
@@ -1379,7 +1379,7 @@ extern DmtxPassFail dmtxImageSetChannel ( DmtxImage * img , int channelStart , i
 **Форма вызова [`dmtxImageSetChannel`](../image.lm2#L784):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
+image.barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
 ```
 
 **Реализация C:** [dmtximage.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-168)
@@ -1413,7 +1413,7 @@ extern DmtxPassFail dmtxImageSetPixelValue ( DmtxImage * img , int x , int y , i
 **Форма вызова [`dmtxImageSetPixelValue`](../image.lm2#L843):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
+image.barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
 ```
 
 **Реализация C:** [dmtximage.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-319)
@@ -1447,7 +1447,7 @@ extern DmtxPassFail dmtxImageSetProp ( DmtxImage * img , int prop , int value )
 **Форма вызова [`dmtxImageSetProp`](../image.lm2#L798):**
 
 ```lm2
-image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
+image.barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
 ```
 
 **Реализация C:** [dmtximage.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=ru#line-190)
@@ -1478,7 +1478,7 @@ extern void dmtxMatrix3Copy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 **Форма вызова [`dmtxMatrix3Copy`](../image.lm2#L182):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
+image.barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
 ```
 
 <details>
@@ -1525,7 +1525,7 @@ Transform "m" (ничего не меняет)
 **Форма вызова [`dmtxMatrix3Identity`](../image.lm2#L213):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
+image.barcode\libdmtx\dmtxMatrix3Identity(input_m)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-49)
@@ -1558,7 +1558,7 @@ extern void dmtxMatrix3LineSkewSide ( DmtxMatrix3 m , double b0 , double b1 , do
 **Форма вызова [`dmtxMatrix3LineSkewSide`](../image.lm2#L352):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
+image.barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-232)
@@ -1591,7 +1591,7 @@ extern void dmtxMatrix3LineSkewSideInv ( DmtxMatrix3 m , double b0 , double b1 ,
 **Форма вызова [`dmtxMatrix3LineSkewSideInv`](../image.lm2#L362):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
+image.barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-251)
@@ -1638,7 +1638,7 @@ extern void dmtxMatrix3LineSkewTop ( DmtxMatrix3 m , double b0 , double b1 , dou
 **Форма вызова [`dmtxMatrix3LineSkewTop`](../image.lm2#L374):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
+image.barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-194)
@@ -1671,7 +1671,7 @@ extern void dmtxMatrix3LineSkewTopInv ( DmtxMatrix3 m , double b0 , double b1 , 
 **Форма вызова [`dmtxMatrix3LineSkewTopInv`](../image.lm2#L384):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
+image.barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-213)
@@ -1703,7 +1703,7 @@ extern void dmtxMatrix3Multiply ( DmtxMatrix3 mOut , DmtxMatrix3 m0 , DmtxMatrix
 **Форма вызова [`dmtxMatrix3Multiply`](../image.lm2#L202):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
+image.barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-269)
@@ -1734,7 +1734,7 @@ extern void dmtxMatrix3MultiplyBy ( DmtxMatrix3 m0 , DmtxMatrix3 m1 )
 **Форма вызова [`dmtxMatrix3MultiplyBy`](../image.lm2#L190):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
+image.barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-292)
@@ -1764,7 +1764,7 @@ extern void dmtxMatrix3Print ( DmtxMatrix3 m )
 **Форма вызова [`dmtxMatrix3Print`](../image.lm2#L220):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Print(input_m)
+image.barcode\libdmtx\dmtxMatrix3Print(input_m)
 ```
 
 <a id="worked-capi_a127f70923637aac"></a>
@@ -1774,7 +1774,7 @@ image\barcode\libdmtx\dmtxMatrix3Print(input_m)
 
 ```lm2
 if: hasItem
-    image\barcode\libdmtx\dmtxMatrix3Print(m)
+    image.barcode\libdmtx\dmtxMatrix3Print(m)
     calls += 1
 ```
 
@@ -1815,7 +1815,7 @@ o Преобразование "m" / ` ___ / ` (0,1)  x----o |/ \ x * (cos(a),si
 **Форма вызова [`dmtxMatrix3Rotate`](../image.lm2#L295):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
+image.barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-105)
@@ -1858,7 +1858,7 @@ _____     (0,sy) x-------o (sx,sy) \ |             |       |
 **Форма вызова [`dmtxMatrix3Scale`](../image.lm2#L323):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
+image.barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-141)
@@ -1894,7 +1894,7 @@ extern void dmtxMatrix3Shear ( DmtxMatrix3 m , double shx , double shy )
 **Форма вызова [`dmtxMatrix3Shear`](../image.lm2#L309):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
+image.barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-160)
@@ -1937,7 +1937,7 @@ _____    (tx,1+ty) x----o (1+tx,1+ty) \ |               |    |
 **Форма вызова [`dmtxMatrix3Translate`](../image.lm2#L337):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
+image.barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-78)
@@ -1971,7 +1971,7 @@ extern int dmtxMatrix3VMultiply ( DmtxVector2 * vOut , DmtxVector2 * vIn , DmtxM
 **Форма вызова [`dmtxMatrix3VMultiply`](../image.lm2#L915):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
+image.barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-308)
@@ -2004,7 +2004,7 @@ extern int dmtxMatrix3VMultiplyBy ( DmtxVector2 * v , DmtxMatrix3 m )
 **Форма вызова [`dmtxMatrix3VMultiplyBy`](../image.lm2#L888):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
+image.barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
 ```
 
 **Реализация C:** [dmtxmatrix3.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=ru#line-332)
@@ -2037,7 +2037,7 @@ extern DmtxMessage * dmtxMessageCreate ( int sizeIdx , int symbolFormat )
 **Форма вызова [`dmtxMessageCreate`](../image.lm2#L281):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
+image.barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
 ```
 
 <details>
@@ -2076,7 +2076,7 @@ extern DmtxPassFail dmtxMessageDestroy ( DmtxMessage * * msg )
 **Форма вызова [`dmtxMessageDestroy`](../image.lm2#L1183):**
 
 ```lm2
-image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
+image.barcode\libdmtx\dmtxMessageDestroy(input_msg)
 ```
 
 **Реализация C:** [dmtxmessage.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=ru#line-81)
@@ -2108,7 +2108,7 @@ extern DmtxPassFail dmtxPointAlongRay2 ( DmtxVector2 * point , const DmtxRay2 * 
 **Форма вызова [`dmtxPointAlongRay2`](../image.lm2#L929):**
 
 ```lm2
-image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
+image.barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
 ```
 
 **Реализация C:** [dmtxvector2.c:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-200)
@@ -2140,7 +2140,7 @@ extern DmtxPassFail dmtxRay2Intersect ( DmtxVector2 * point , const DmtxRay2 * p
 **Форма вызова [`dmtxRay2Intersect`](../image.lm2#L942):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
+image.barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
 ```
 
 **Реализация C:** [dmtxvector2.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-180)
@@ -2172,7 +2172,7 @@ extern DmtxRegion * dmtxRegionCreate ( DmtxRegion * reg )
 **Форма вызова [`dmtxRegionCreate`](../image.lm2#L1099):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionCreate(input_reg)
+image.barcode\libdmtx\dmtxRegionCreate(input_reg)
 ```
 
 <details>
@@ -2211,7 +2211,7 @@ extern DmtxPassFail dmtxRegionDestroy ( DmtxRegion * * reg )
 **Форма вызова [`dmtxRegionDestroy`](../image.lm2#L1195):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
+image.barcode\libdmtx\dmtxRegionDestroy(input_reg)
 ```
 
 <a id="worked-capi_447baded7695bb22"></a>
@@ -2221,10 +2221,10 @@ image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
 
 ```lm2
 ReadDmtxRegionDestroy:
-    reg :@@image\barcode\libdmtx\DmtxRegion
-    return: image\barcode\libdmtx\DmtxPassFail
+    reg :@@image.barcode\libdmtx\DmtxRegion
+    return: image.barcode\libdmtx\DmtxPassFail
     run:
-        return: image\barcode\libdmtx\dmtxRegionDestroy(reg)
+        return: image.barcode\libdmtx\dmtxRegionDestroy(reg)
 ```
 
 При вызове `run` получим значение типа `DmtxPassFail`. Его можно передать следующему методу с таким же типом входа.
@@ -2259,7 +2259,7 @@ extern DmtxRegion * dmtxRegionFindNext ( DmtxDecode * dec , DmtxTime * timeout )
 **Форма вызова [`dmtxRegionFindNext`](../image.lm2#L652):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
+image.barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
 ```
 
 **Реализация C:** [dmtxregion.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-64)
@@ -2292,7 +2292,7 @@ extern DmtxRegion * dmtxRegionFindNextDeterministic ( DmtxDecode * dec , DmtxSca
 **Форма вызова [`dmtxRegionFindNextDeterministic`](../image.lm2#L638):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
+image.barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
 ```
 
 **Реализация C:** [dmtxregion.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-94)
@@ -2326,7 +2326,7 @@ extern DmtxRegion * dmtxRegionScanPixel ( DmtxDecode * dec , int x , int y )
 **Форма вызова [`dmtxRegionScanPixel`](../image.lm2#L535):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
+image.barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
 ```
 
 **Реализация C:** [dmtxregion.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-147)
@@ -2361,7 +2361,7 @@ extern DmtxPassFail dmtxRegionUpdateCorners ( DmtxDecode * dec , DmtxRegion * re
 **Форма вызова [`dmtxRegionUpdateCorners`](../image.lm2#L594):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
+image.barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
 ```
 
 **Реализация C:** [dmtxregion.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-427)
@@ -2392,7 +2392,7 @@ extern DmtxPassFail dmtxRegionUpdateXfrms ( DmtxDecode * dec , DmtxRegion * reg 
 **Форма вызова [`dmtxRegionUpdateXfrms`](../image.lm2#L577):**
 
 ```lm2
-image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
+image.barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
 ```
 
 **Реализация C:** [dmtxregion.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=ru#line-530)
@@ -2427,7 +2427,7 @@ extern int dmtxSymbolModuleStatus ( DmtxMessage * mapping , int sizeIdx , int ro
 **Форма вызова [`dmtxSymbolModuleStatus`](../image.lm2#L874):**
 
 ```lm2
-image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
+image.barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
 ```
 
 <details>
@@ -2467,7 +2467,7 @@ extern DmtxTime dmtxTimeAdd ( DmtxTime t , long msec )
 **Форма вызова [`dmtxTimeAdd`](../image.lm2#L398):**
 
 ```lm2
-image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
+image.barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
 ```
 
 **Реализация C:** [dmtxtime.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-109)
@@ -2499,7 +2499,7 @@ extern int dmtxTimeExceeded ( DmtxTime timeout )
 **Форма вызова [`dmtxTimeExceeded`](../image.lm2#L232):**
 
 ```lm2
-image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
+image.barcode\libdmtx\dmtxTimeExceeded(input_timeout)
 ```
 
 <a id="worked-capi_349fde8f40c73756"></a>
@@ -2509,7 +2509,7 @@ image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
 
 ```lm2
 int:
-    observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+    observed := image.barcode\libdmtx\dmtxTimeExceeded(timeout)
     matches := observed = expected
 ```
 
@@ -2542,7 +2542,7 @@ extern DmtxTime dmtxTimeNow ( void )
 **Форма вызова [`dmtxTimeNow`](../image.lm2#L1047):**
 
 ```lm2
-image\barcode\libdmtx\dmtxTimeNow()
+image.barcode\libdmtx\dmtxTimeNow()
 ```
 
 **Реализация C — варианты исходников:** [dmtxtime.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-30) · [dmtxtime.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-56) · [dmtxtime.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=ru#line-85)
@@ -2574,7 +2574,7 @@ extern DmtxVector2 * dmtxVector2Add ( DmtxVector2 * vOut , const DmtxVector2 * v
 **Форма вызова [`dmtxVector2Add`](../image.lm2#L988):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-35)
@@ -2607,7 +2607,7 @@ extern DmtxVector2 * dmtxVector2AddTo ( DmtxVector2 * v1 , const DmtxVector2 * v
 **Форма вызова [`dmtxVector2AddTo`](../image.lm2#L955):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-22)
@@ -2638,7 +2638,7 @@ extern double dmtxVector2Cross ( const DmtxVector2 * v1 , const DmtxVector2 * v2
 **Форма вызова [`dmtxVector2Cross`](../image.lm2#L1120):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-97)
@@ -2669,7 +2669,7 @@ extern double dmtxVector2Dot ( const DmtxVector2 * v1 , const DmtxVector2 * v2 )
 **Форма вызова [`dmtxVector2Dot`](../image.lm2#L1126):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-126)
@@ -2699,7 +2699,7 @@ extern double dmtxVector2Mag ( const DmtxVector2 * v )
 **Форма вызова [`dmtxVector2Mag`](../image.lm2#L1135):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Mag(input_v)
+image.barcode\libdmtx\dmtxVector2Mag(input_v)
 ```
 
 **Реализация C:** [dmtxvector2.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-136)
@@ -2729,7 +2729,7 @@ extern double dmtxVector2Norm ( DmtxVector2 * v )
 **Форма вызова [`dmtxVector2Norm`](../image.lm2#L1109):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Norm(input_v)
+image.barcode\libdmtx\dmtxVector2Norm(input_v)
 ```
 
 <a id="worked-capi_9dba7c51be2d0216"></a>
@@ -2738,7 +2738,7 @@ image\barcode\libdmtx\dmtxVector2Norm(input_v)
 Вектор edge идёт вдоль стороны штрихкода и имеет координаты 3 и 4. Приведём его длину к единице.
 
 ```lm2
-original :double image\barcode\libdmtx\dmtxVector2Norm(edge)
+original :double image.barcode\libdmtx\dmtxVector2Norm(edge)
 usable :int (original > 0.0)
 ```
 
@@ -2773,7 +2773,7 @@ extern DmtxVector2 * dmtxVector2Scale ( DmtxVector2 * vOut , const DmtxVector2 *
 **Форма вызова [`dmtxVector2Scale`](../image.lm2#L975):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
+image.barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
 ```
 
 **Реализация C:** [dmtxvector2.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-85)
@@ -2804,7 +2804,7 @@ extern DmtxVector2 * dmtxVector2ScaleBy ( DmtxVector2 * v , double s )
 **Форма вызова [`dmtxVector2ScaleBy`](../image.lm2#L900):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
+image.barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
 ```
 
 **Реализация C:** [dmtxvector2.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-72)
@@ -2836,7 +2836,7 @@ extern DmtxVector2 * dmtxVector2Sub ( DmtxVector2 * vOut , const DmtxVector2 * v
 **Форма вызова [`dmtxVector2Sub`](../image.lm2#L995):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-60)
@@ -2867,7 +2867,7 @@ extern DmtxVector2 * dmtxVector2SubFrom ( DmtxVector2 * v1 , const DmtxVector2 *
 **Форма вызова [`dmtxVector2SubFrom`](../image.lm2#L961):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
+image.barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
 ```
 
 **Реализация C:** [dmtxvector2.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=ru#line-47)
@@ -2897,7 +2897,7 @@ extern char * dmtxVersion ( void )
 **Форма вызова [`dmtxVersion`](../image.lm2#L1069):**
 
 ```lm2
-image\barcode\libdmtx\dmtxVersion()
+image.barcode\libdmtx\dmtxVersion()
 ```
 
 <a id="worked-capi_55b1ffb777e83f32"></a>
@@ -2906,7 +2906,7 @@ image\barcode\libdmtx\dmtxVersion()
 Сохраним адрес, возвращённый `dmtxVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char image\barcode\libdmtx\dmtxVersion()
+address :@char image.barcode\libdmtx\dmtxVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -2942,7 +2942,7 @@ extern int getSizeIdxFromSymbolDimension ( int rows , int cols )
 **Форма вызова [`getSizeIdxFromSymbolDimension`](../image.lm2#L257):**
 
 ```lm2
-image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
+image.barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
 ```
 
 **Реализация C:** [dmtxsymbol.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=ru#line-26)

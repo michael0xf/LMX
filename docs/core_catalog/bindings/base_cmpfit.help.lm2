@@ -33,8 +33,8 @@ C99Help_base_cmpfit:
     ---
     Fixture:
         entry :[]char "capi_093ab4309a828439"
-        adapter :[]char "math\\fit\\mpfit"
-        call :[]char "math\\fit\\mpfit"
+        adapter :[]char "math.fit\\mpfit"
+        call :[]char "math.fit\\mpfit"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "funct"
@@ -71,16 +71,16 @@ C99Help_base_cmpfit:
     ---
     Examples:
         usage:
-            funct :math\fit\cmpfit\mp_func
+            funct :math.fit\cmpfit\mp_func
             int: m npar
             xall :@double
-            pars :@math\fit\cmpfit\mp_par
-            config :@math\fit\cmpfit\mp_config
+            pars :@math.fit\cmpfit\mp_par
+            config :@math.fit\cmpfit\mp_config
             private_data :@
-            result :@math\fit\cmpfit\mp_result
+            result :@math.fit\cmpfit\mp_result
             return: int
             run:
-                return: math\fit\mpfit(funct m npar xall pars config private_data result)
+                return: math.fit\mpfit(funct m npar xall pars config private_data result)
     ---
     Tests:
         file :[]char "base_cmpfit.help.lm2"
@@ -90,24 +90,24 @@ C99Help_base_cmpfit:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Check the explicit missing-callback error before a fit can start."
         behavior:
-            funct :math\fit\cmpfit\mp_func
+            funct :math.fit\cmpfit\mp_func
             int: m npar
             xall :@double
-            pars :@math\fit\cmpfit\mp_par
-            config :@math\fit\cmpfit\mp_config
+            pars :@math.fit\cmpfit\mp_par
+            config :@math.fit\cmpfit\mp_config
             private_data :@
-            result :@math\fit\cmpfit\mp_result
+            result :@math.fit\cmpfit\mp_result
             return: int
             check:
-                input00_00 :math\fit\cmpfit\mp_func funct
+                input00_00 :math.fit\cmpfit\mp_func funct
                 int:
                     input00_01 := m
                     input00_02 := npar
                 input00_03 :@double xall
-                input00_04 :@math\fit\cmpfit\mp_par pars
-                input00_05 :@math\fit\cmpfit\mp_config config
+                input00_04 :@math.fit\cmpfit\mp_par pars
+                input00_05 :@math.fit\cmpfit\mp_config config
                 input00_06 :@ private_data
-                input00_07 :@math\fit\cmpfit\mp_result result
+                input00_07 :@math.fit\cmpfit\mp_result result
                 actual00 :int C99Help_base_cmpfit\Examples\usage\run(input00_00 input00_01 input00_02 input00_03 input00_04 input00_05 input00_06 input00_07)
                 if: actual00 != (-17)
                     return: 0

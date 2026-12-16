@@ -35,8 +35,8 @@ C99Help_documents_md4c:
     ---
     Fixture:
         entry :[]char "capi_30bf1b1fd3228f1f"
-        adapter :[]char "document\\markup\\md_parse"
-        call :[]char "document\\markup\\md_parse"
+        adapter :[]char "document.markup\\md_parse"
+        call :[]char "document.markup\\md_parse"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "text"
@@ -54,20 +54,20 @@ C99Help_documents_md4c:
             meaning :[]char "A live callback collector recording block/span/text events."
     ---
     Contracts:
-        ObserveEventCount :: (const: input0 :@document\markup\md4c\MD_CHAR; input1 :document\markup\md4c\MD_SIZE; const: input2 :@document\markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: size_t)
-        ObserveHeadingLevel :: (const: input0 :@document\markup\md4c\MD_CHAR; input1 :document\markup\md4c\MD_SIZE; const: input2 :@document\markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: uint)
-        ObserveHeadingText :: (const: input0 :@document\markup\md4c\MD_CHAR; input1 :document\markup\md4c\MD_SIZE; const: input2 :@document\markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: []uint8_t)
-        ObserveBalancedHeadingEvents :: (const: input0 :@document\markup\md4c\MD_CHAR; input1 :document\markup\md4c\MD_SIZE; const: input2 :@document\markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: int)
+        ObserveEventCount :: (const: input0 :@document.markup\md4c\MD_CHAR; input1 :document.markup\md4c\MD_SIZE; const: input2 :@document.markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: size_t)
+        ObserveHeadingLevel :: (const: input0 :@document.markup\md4c\MD_CHAR; input1 :document.markup\md4c\MD_SIZE; const: input2 :@document.markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: uint)
+        ObserveHeadingText :: (const: input0 :@document.markup\md4c\MD_CHAR; input1 :document.markup\md4c\MD_SIZE; const: input2 :@document.markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: []uint8_t)
+        ObserveBalancedHeadingEvents :: (const: input0 :@document.markup\md4c\MD_CHAR; input1 :document.markup\md4c\MD_SIZE; const: input2 :@document.markup\md4c\MD_PARSER; input3 :@; nativeResult :int; return: int)
     ---
     Examples:
         usage:
-            const: text :@document\markup\md4c\MD_CHAR
-            size :document\markup\md4c\MD_SIZE
-            const: parser :@document\markup\md4c\MD_PARSER
+            const: text :@document.markup\md4c\MD_CHAR
+            size :document.markup\md4c\MD_SIZE
+            const: parser :@document.markup\md4c\MD_PARSER
             userdata :@
             return: int
             run:
-                return: document\markup\md_parse(text size parser userdata)
+                return: document.markup\md_parse(text size parser userdata)
     ---
     Tests:
         file :[]char "documents_md4c.help.lm2"
@@ -97,9 +97,9 @@ C99Help_documents_md4c:
             resultType :[]char "int"
             expected :[]char "1"
         behavior:
-            const: text :@document\markup\md4c\MD_CHAR
-            size :document\markup\md4c\MD_SIZE
-            const: parser :@document\markup\md4c\MD_PARSER
+            const: text :@document.markup\md4c\MD_CHAR
+            size :document.markup\md4c\MD_SIZE
+            const: parser :@document.markup\md4c\MD_PARSER
             userdata :@
             observeEventCount :@C99Help_documents_md4c\Contracts\ObserveEventCount
             observeHeadingLevel :@C99Help_documents_md4c\Contracts\ObserveHeadingLevel
@@ -112,9 +112,9 @@ C99Help_documents_md4c:
                 savedHeadingLevel :@C99Help_documents_md4c\Contracts\ObserveHeadingLevel observeHeadingLevel
                 savedHeadingText :@C99Help_documents_md4c\Contracts\ObserveHeadingText observeHeadingText
                 savedBalancedHeadingEvents :@C99Help_documents_md4c\Contracts\ObserveBalancedHeadingEvents observeBalancedHeadingEvents
-                const: input00_00 :@document\markup\md4c\MD_CHAR text
-                input00_01 :document\markup\md4c\MD_SIZE size
-                const: input00_02 :@document\markup\md4c\MD_PARSER parser
+                const: input00_00 :@document.markup\md4c\MD_CHAR text
+                input00_01 :document.markup\md4c\MD_SIZE size
+                const: input00_02 :@document.markup\md4c\MD_PARSER parser
                 input00_03 :@ userdata
                 actual00 :int C99Help_documents_md4c\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)

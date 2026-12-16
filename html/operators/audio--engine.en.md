@@ -32,14 +32,14 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 | `gainDB`, `volume` | Gain in dB or linear volume. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\cs_update`](../../docs/core_catalog/bindings/audio.lm2#L987)
+- [`audio.cs_update`](../../docs/core_catalog/bindings/audio.lm2#L987)
 
   Call this function once per game-tick.
 
   **Call shape [`cs_update`](../../docs/core_catalog/bindings/audio.lm2#L987):**
 
   ```lm2
-  audio\cute_sound\cs_update(input_dt)
+  audio.cute_sound\cs_update(input_dt)
   ```
 
   **Implementation in header:** [cute_sound.h:1070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1070) · [LMX adapter: audio.lm2:982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-982)
@@ -52,12 +52,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49681)
+- [`audio.ma_engine_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49681)
 
   **Call shape [`ma_engine_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49681):**
 
   ```lm2
-  audio\miniaudio\ma_engine_config_init()
+  audio.miniaudio\ma_engine_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:77729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77729) · [LMX adapter: audio.lm2:49676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49676)
@@ -70,12 +70,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L49951)
+- [`audio.ma_engine_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L49951)
 
   **Call shape [`ma_engine_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L49951):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_channels(input_pEngine)
+  audio.miniaudio\ma_engine_get_channels(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78253) · [LMX adapter: audio.lm2:49945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49945)
@@ -88,12 +88,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_device`](../../docs/core_catalog/bindings/audio.lm2#L51200)
+- [`audio.ma_engine_get_device`](../../docs/core_catalog/bindings/audio.lm2#L51200)
 
   **Call shape [`ma_engine_get_device`](../../docs/core_catalog/bindings/audio.lm2#L51200):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_device(input_pEngine)
+  audio.miniaudio\ma_engine_get_device(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78180) · [LMX adapter: audio.lm2:51194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51194)
@@ -106,12 +106,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51220)
+- [`audio.ma_engine_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51220)
 
   **Call shape [`ma_engine_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51220):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_endpoint(input_pEngine)
+  audio.miniaudio\ma_engine_get_endpoint(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78218) · [LMX adapter: audio.lm2:51214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51214)
@@ -124,12 +124,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L51146)
+- [`audio.ma_engine_get_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L51146)
 
   **Call shape [`ma_engine_get_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L51146):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_gain_db(input_pEngine)
+  audio.miniaudio\ma_engine_get_gain_db(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78349) · [LMX adapter: audio.lm2:51140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51140)
@@ -142,12 +142,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51210)
+- [`audio.ma_engine_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51210)
 
   **Call shape [`ma_engine_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51210):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_log(input_pEngine)
+  audio.miniaudio\ma_engine_get_log(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78197) · [LMX adapter: audio.lm2:51204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51204)
@@ -160,12 +160,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L51230)
+- [`audio.ma_engine_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L51230)
 
   **Call shape [`ma_engine_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L51230):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_node_graph(input_pEngine)
+  audio.miniaudio\ma_engine_get_node_graph(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78152) · [LMX adapter: audio.lm2:51224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51224)
@@ -178,12 +178,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_resource_manager`](../../docs/core_catalog/bindings/audio.lm2#L51240)
+- [`audio.ma_engine_get_resource_manager`](../../docs/core_catalog/bindings/audio.lm2#L51240)
 
   **Call shape [`ma_engine_get_resource_manager`](../../docs/core_catalog/bindings/audio.lm2#L51240):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_resource_manager(input_pEngine)
+  audio.miniaudio\ma_engine_get_resource_manager(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78162) · [LMX adapter: audio.lm2:51234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51234)
@@ -196,12 +196,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49963)
+- [`audio.ma_engine_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49963)
 
   **Call shape [`ma_engine_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L49963):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_sample_rate(input_pEngine)
+  audio.miniaudio\ma_engine_get_sample_rate(input_pEngine)
   ```
 
   <a id="worked-capi_a75e67638e298ec9"></a>
@@ -211,10 +211,10 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   ```lm2
   HalfSecond:
-      const: engine :@audio\miniaudio\ma_engine
-      return: audio\miniaudio\ma_uint32
+      const: engine :@audio.miniaudio\ma_engine
+      return: audio.miniaudio\ma_uint32
       run:
-          rate :audio\miniaudio\ma_uint32 audio\miniaudio\ma_engine_get_sample_rate(engine)
+          rate :audio.miniaudio\ma_uint32 audio.miniaudio\ma_engine_get_sample_rate(engine)
           return: rate / 2
   ```
 
@@ -230,14 +230,14 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_time`](../../docs/core_catalog/bindings/audio.lm2#L49974)
+- [`audio.ma_engine_get_time`](../../docs/core_catalog/bindings/audio.lm2#L49974)
 
   Deprecated. Use ma_engine_get_time_in_pcm_frames(). Will be removed in version 0.12.
 
   **Call shape [`ma_engine_get_time`](../../docs/core_catalog/bindings/audio.lm2#L49974):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_time(input_pEngine)
+  audio.miniaudio\ma_engine_get_time(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78243) · [LMX adapter: audio.lm2:49967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -250,12 +250,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L49980)
+- [`audio.ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L49980)
 
   **Call shape [`ma_engine_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L49980):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_time_in_milliseconds(input_pEngine)
+  audio.miniaudio\ma_engine_get_time_in_milliseconds(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78228) · [LMX adapter: audio.lm2:49967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -268,12 +268,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49986)
+- [`audio.ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49986)
 
   **Call shape [`ma_engine_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L49986):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_time_in_pcm_frames(input_pEngine)
+  audio.miniaudio\ma_engine_get_time_in_pcm_frames(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78223) · [LMX adapter: audio.lm2:49967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49967)
@@ -286,12 +286,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L51152)
+- [`audio.ma_engine_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L51152)
 
   **Call shape [`ma_engine_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L51152):**
 
   ```lm2
-  audio\miniaudio\ma_engine_get_volume(input_pEngine)
+  audio.miniaudio\ma_engine_get_volume(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78335) · [LMX adapter: audio.lm2:51140](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51140)
@@ -304,7 +304,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_init`](../../docs/core_catalog/bindings/audio.lm2#L42046)
+- [`audio.ma_engine_init`](../../docs/core_catalog/bindings/audio.lm2#L42046)
 
   **Upstream usage excerpt:**
 
@@ -329,7 +329,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_engine_init`](../../docs/core_catalog/bindings/audio.lm2#L42046):**
 
   ```lm2
-  audio\miniaudio\ma_engine_init(input_pConfig input_pEngine)
+  audio.miniaudio\ma_engine_init(input_pConfig input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:77795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77795) · [LMX adapter: audio.lm2:42036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42036)
@@ -342,12 +342,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L45098)
+- [`audio.ma_engine_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L45098)
 
   **Call shape [`ma_engine_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L45098):**
 
   ```lm2
-  audio\miniaudio\ma_engine_node_config_init(input_pEngine input_type input_flags)
+  audio.miniaudio\ma_engine_node_config_init(input_pEngine input_type input_flags)
   ```
 
   **Implementation in header:** [miniaudio.h:76840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-76840) · [LMX adapter: audio.lm2:45087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45087)
@@ -360,12 +360,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42171)
+- [`audio.ma_engine_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42171)
 
   **Call shape [`ma_engine_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42171):**
 
   ```lm2
-  audio\miniaudio\ma_engine_node_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_engine_node_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:77452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77452) · [LMX adapter: audio.lm2:42162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42162)
@@ -378,12 +378,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_node_init`](../../docs/core_catalog/bindings/audio.lm2#L42157)
+- [`audio.ma_engine_node_init`](../../docs/core_catalog/bindings/audio.lm2#L42157)
 
   **Call shape [`ma_engine_node_init`](../../docs/core_catalog/bindings/audio.lm2#L42157):**
 
   ```lm2
-  audio\miniaudio\ma_engine_node_init(input_pConfig input_pAllocationCallbacks input_pEngineNode)
+  audio.miniaudio\ma_engine_node_init(input_pConfig input_pAllocationCallbacks input_pEngineNode)
   ```
 
   **Implementation in header:** [miniaudio.h:77624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77624) · [LMX adapter: audio.lm2:42145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42145)
@@ -396,12 +396,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42140)
+- [`audio.ma_engine_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42140)
 
   **Call shape [`ma_engine_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42140):**
 
   ```lm2
-  audio\miniaudio\ma_engine_node_init_preallocated(input_pConfig input_pHeap input_pEngineNode)
+  audio.miniaudio\ma_engine_node_init_preallocated(input_pConfig input_pHeap input_pEngineNode)
   ```
 
   **Implementation in header:** [miniaudio.h:77473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77473) · [LMX adapter: audio.lm2:42128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42128)
@@ -414,12 +414,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45233)
+- [`audio.ma_engine_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45233)
 
   **Call shape [`ma_engine_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45233):**
 
   ```lm2
-  audio\miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_engine_node_uninit(input_pEngineNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:77654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77654) · [LMX adapter: audio.lm2:45225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45225)
@@ -432,7 +432,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L45032)
+- [`audio.ma_engine_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L45032)
 
   Fire and forget.
 
@@ -459,7 +459,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_engine_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L45032):**
 
   ```lm2
-  audio\miniaudio\ma_engine_play_sound(input_pEngine input_pFilePath input_pGroup)
+  audio.miniaudio\ma_engine_play_sound(input_pEngine input_pFilePath input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:78629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78629) · [LMX adapter: audio.lm2:45020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45020)
@@ -472,12 +472,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_play_sound_ex`](../../docs/core_catalog/bindings/audio.lm2#L45015)
+- [`audio.ma_engine_play_sound_ex`](../../docs/core_catalog/bindings/audio.lm2#L45015)
 
   **Call shape [`ma_engine_play_sound_ex`](../../docs/core_catalog/bindings/audio.lm2#L45015):**
 
   ```lm2
-  audio\miniaudio\ma_engine_play_sound_ex(input_pEngine input_pFilePath input_pNode input_nodeInputBusIndex)
+  audio.miniaudio\ma_engine_play_sound_ex(input_pEngine input_pFilePath input_pNode input_nodeInputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:78511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78511) · [LMX adapter: audio.lm2:45002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45002)
@@ -490,12 +490,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45252)
+- [`audio.ma_engine_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45252)
 
   **Call shape [`ma_engine_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45252):**
 
   ```lm2
-  audio\miniaudio\ma_engine_read_pcm_frames(input_pEngine input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_engine_read_pcm_frames(input_pEngine input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:78127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78127) · [LMX adapter: audio.lm2:45238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45238)
@@ -508,12 +508,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_set_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L45069)
+- [`audio.ma_engine_set_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L45069)
 
   **Call shape [`ma_engine_set_gain_db`](../../docs/core_catalog/bindings/audio.lm2#L45069):**
 
   ```lm2
-  audio\miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
+  audio.miniaudio\ma_engine_set_gain_db(input_pEngine input_gainDB)
   ```
 
   **Implementation in header:** [miniaudio.h:78344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78344) · [LMX adapter: audio.lm2:45061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45061)
@@ -526,14 +526,14 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_set_time`](../../docs/core_catalog/bindings/audio.lm2#L45206)
+- [`audio.ma_engine_set_time`](../../docs/core_catalog/bindings/audio.lm2#L45206)
 
   Deprecated. Use ma_engine_set_time_in_pcm_frames(). Will be removed in version 0.12.
 
   **Call shape [`ma_engine_set_time`](../../docs/core_catalog/bindings/audio.lm2#L45206):**
 
   ```lm2
-  audio\miniaudio\ma_engine_set_time(input_pEngine input_globalTime)
+  audio.miniaudio\ma_engine_set_time(input_pEngine input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:78248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78248) · [LMX adapter: audio.lm2:45197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -546,12 +546,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45213)
+- [`audio.ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45213)
 
   **Call shape [`ma_engine_set_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L45213):**
 
   ```lm2
-  audio\miniaudio\ma_engine_set_time_in_milliseconds(input_pEngine input_globalTime)
+  audio.miniaudio\ma_engine_set_time_in_milliseconds(input_pEngine input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:78238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78238) · [LMX adapter: audio.lm2:45197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -564,12 +564,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45220)
+- [`audio.ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45220)
 
   **Call shape [`ma_engine_set_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45220):**
 
   ```lm2
-  audio\miniaudio\ma_engine_set_time_in_pcm_frames(input_pEngine input_globalTime)
+  audio.miniaudio\ma_engine_set_time_in_pcm_frames(input_pEngine input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:78233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78233) · [LMX adapter: audio.lm2:45197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45197)
@@ -582,12 +582,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L45082)
+- [`audio.ma_engine_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L45082)
 
   **Call shape [`ma_engine_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L45082):**
 
   ```lm2
-  audio\miniaudio\ma_engine_set_volume(input_pEngine input_volume)
+  audio.miniaudio\ma_engine_set_volume(input_pEngine input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:78326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78326) · [LMX adapter: audio.lm2:45073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45073)
@@ -600,12 +600,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_start`](../../docs/core_catalog/bindings/audio.lm2#L51162)
+- [`audio.ma_engine_start`](../../docs/core_catalog/bindings/audio.lm2#L51162)
 
   **Call shape [`ma_engine_start`](../../docs/core_catalog/bindings/audio.lm2#L51162):**
 
   ```lm2
-  audio\miniaudio\ma_engine_start(input_pEngine)
+  audio.miniaudio\ma_engine_start(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78268) · [LMX adapter: audio.lm2:51156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51156)
@@ -618,12 +618,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_stop`](../../docs/core_catalog/bindings/audio.lm2#L51168)
+- [`audio.ma_engine_stop`](../../docs/core_catalog/bindings/audio.lm2#L51168)
 
   **Call shape [`ma_engine_stop`](../../docs/core_catalog/bindings/audio.lm2#L51168):**
 
   ```lm2
-  audio\miniaudio\ma_engine_stop(input_pEngine)
+  audio.miniaudio\ma_engine_stop(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78297) · [LMX adapter: audio.lm2:51156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51156)
@@ -636,7 +636,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_engine_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51249)
+- [`audio.ma_engine_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51249)
 
   **Upstream usage excerpt:**
 
@@ -657,7 +657,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_engine_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51249):**
 
   ```lm2
-  audio\miniaudio\ma_engine_uninit(input_pEngine)
+  audio.miniaudio\ma_engine_uninit(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:78069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78069) · [LMX adapter: audio.lm2:51244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51244)
@@ -682,12 +682,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 | `volumeBeg`, `volumeEnd`, `pVolume` | Initial/final linear volume; `pVolume` receives the current master gain of `gainer`. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_fader_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40187)
+- [`audio.ma_fader_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40187)
 
   **Call shape [`ma_fader_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40187):**
 
   ```lm2
-  audio\miniaudio\ma_fader_config_init(input_format input_channels input_sampleRate)
+  audio.miniaudio\ma_fader_config_init(input_format input_channels input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:51485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51485) · [LMX adapter: audio.lm2:40179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40179)
@@ -700,12 +700,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_get_current_volume`](../../docs/core_catalog/bindings/audio.lm2#L49997)
+- [`audio.ma_fader_get_current_volume`](../../docs/core_catalog/bindings/audio.lm2#L49997)
 
   **Call shape [`ma_fader_get_current_volume`](../../docs/core_catalog/bindings/audio.lm2#L49997):**
 
   ```lm2
-  audio\miniaudio\ma_fader_get_current_volume(input_pFader)
+  audio.miniaudio\ma_fader_get_current_volume(input_pFader)
   ```
 
   **Implementation in header:** [miniaudio.h:51652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51652) · [LMX adapter: audio.lm2:49991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49991)
@@ -718,12 +718,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42200)
+- [`audio.ma_fader_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42200)
 
   **Call shape [`ma_fader_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L42200):**
 
   ```lm2
-  audio\miniaudio\ma_fader_get_data_format(input_pFader input_pFormat input_pChannels input_pSampleRate)
+  audio.miniaudio\ma_fader_get_data_format(input_pFader input_pFormat input_pChannels input_pSampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:51598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51598) · [LMX adapter: audio.lm2:42190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42190)
@@ -736,12 +736,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_init`](../../docs/core_catalog/bindings/audio.lm2#L42185)
+- [`audio.ma_fader_init`](../../docs/core_catalog/bindings/audio.lm2#L42185)
 
   **Call shape [`ma_fader_init`](../../docs/core_catalog/bindings/audio.lm2#L42185):**
 
   ```lm2
-  audio\miniaudio\ma_fader_init(input_pConfig input_pFader)
+  audio.miniaudio\ma_fader_init(input_pConfig input_pFader)
   ```
 
   **Implementation in header:** [miniaudio.h:51498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51498) · [LMX adapter: audio.lm2:42176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42176)
@@ -754,12 +754,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45388)
+- [`audio.ma_fader_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45388)
 
   **Call shape [`ma_fader_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45388):**
 
   ```lm2
-  audio\miniaudio\ma_fader_process_pcm_frames(input_pFader input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_fader_process_pcm_frames(input_pFader input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:51524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51524) · [LMX adapter: audio.lm2:45374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45374)
@@ -772,12 +772,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_set_fade`](../../docs/core_catalog/bindings/audio.lm2#L45350)
+- [`audio.ma_fader_set_fade`](../../docs/core_catalog/bindings/audio.lm2#L45350)
 
   **Call shape [`ma_fader_set_fade`](../../docs/core_catalog/bindings/audio.lm2#L45350):**
 
   ```lm2
-  audio\miniaudio\ma_fader_set_fade(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames)
+  audio.miniaudio\ma_fader_set_fade(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:51617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51617) · [LMX adapter: audio.lm2:45339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45339)
@@ -790,12 +790,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_fader_set_fade_ex`](../../docs/core_catalog/bindings/audio.lm2#L45369)
+- [`audio.ma_fader_set_fade_ex`](../../docs/core_catalog/bindings/audio.lm2#L45369)
 
   **Call shape [`ma_fader_set_fade_ex`](../../docs/core_catalog/bindings/audio.lm2#L45369):**
 
   ```lm2
-  audio\miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames input_startOffsetInFrames)
+  audio.miniaudio\ma_fader_set_fade_ex(input_pFader input_volumeBeg input_volumeEnd input_lengthInFrames input_startOffsetInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:51622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51622) · [LMX adapter: audio.lm2:45355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45355)
@@ -808,12 +808,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39747)
+- [`audio.ma_gainer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39747)
 
   **Call shape [`ma_gainer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39747):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_config_init(input_channels input_smoothTimeInFrames)
+  audio.miniaudio\ma_gainer_config_init(input_channels input_smoothTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:50717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50717) · [LMX adapter: audio.lm2:39741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39741)
@@ -826,12 +826,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42248)
+- [`audio.ma_gainer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42248)
 
   **Call shape [`ma_gainer_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L42248):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_gainer_get_heap_size(input_pConfig input_pHeapSizeInBytes)
   ```
 
   <a id="worked-capi_25c954cad7f5b8d5"></a>
@@ -841,11 +841,11 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   ```lm2
   StereoGain:
-      const: stereo :@audio\miniaudio\ma_gainer_config
+      const: stereo :@audio.miniaudio\ma_gainer_config
       return: int
       run:
           bytes :size_t 0
-          status :audio\miniaudio\ma_result audio\miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
+          status :audio.miniaudio\ma_result audio.miniaudio\ma_gainer_get_heap_size(stereo, @bytes)
           if: status != 0
               return: 0
           return: bytes <= 16
@@ -863,12 +863,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42261)
+- [`audio.ma_gainer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42261)
 
   **Call shape [`ma_gainer_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L42261):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_get_master_volume(input_pGainer input_pVolume)
+  audio.miniaudio\ma_gainer_get_master_volume(input_pGainer input_pVolume)
   ```
 
   **Implementation in header:** [miniaudio.h:51265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51265) · [LMX adapter: audio.lm2:42253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42253)
@@ -881,12 +881,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_init`](../../docs/core_catalog/bindings/audio.lm2#L42234)
+- [`audio.ma_gainer_init`](../../docs/core_catalog/bindings/audio.lm2#L42234)
 
   **Call shape [`ma_gainer_init`](../../docs/core_catalog/bindings/audio.lm2#L42234):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_init(input_pConfig input_pAllocationCallbacks input_pGainer)
+  audio.miniaudio\ma_gainer_init(input_pConfig input_pAllocationCallbacks input_pGainer)
   ```
 
   **Implementation in header:** [miniaudio.h:50828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50828) · [LMX adapter: audio.lm2:42222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42222)
@@ -899,12 +899,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42217)
+- [`audio.ma_gainer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42217)
 
   **Call shape [`ma_gainer_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L42217):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_init_preallocated(input_pConfig input_pHeap input_pGainer)
+  audio.miniaudio\ma_gainer_init_preallocated(input_pConfig input_pHeap input_pGainer)
   ```
 
   **Implementation in header:** [miniaudio.h:50789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50789) · [LMX adapter: audio.lm2:42205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42205)
@@ -917,12 +917,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45434)
+- [`audio.ma_gainer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45434)
 
   **Call shape [`ma_gainer_process_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L45434):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_process_pcm_frames(input_pGainer input_pFramesOut input_pFramesIn input_frameCount)
+  audio.miniaudio\ma_gainer_process_pcm_frames(input_pGainer input_pFramesOut input_pFramesIn input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:51190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51190) · [LMX adapter: audio.lm2:45420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45420)
@@ -935,12 +935,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L45402)
+- [`audio.ma_gainer_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L45402)
 
   **Call shape [`ma_gainer_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L45402):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_set_gain(input_pGainer input_newGain)
+  audio.miniaudio\ma_gainer_set_gain(input_pGainer input_newGain)
   ```
 
   **Implementation in header:** [miniaudio.h:51218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51218) · [LMX adapter: audio.lm2:45393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45393)
@@ -953,12 +953,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_set_gains`](../../docs/core_catalog/bindings/audio.lm2#L45460)
+- [`audio.ma_gainer_set_gains`](../../docs/core_catalog/bindings/audio.lm2#L45460)
 
   **Call shape [`ma_gainer_set_gains`](../../docs/core_catalog/bindings/audio.lm2#L45460):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_set_gains(input_pGainer input_pNewGains)
+  audio.miniaudio\ma_gainer_set_gains(input_pGainer input_pNewGains)
   ```
 
   **Implementation in header:** [miniaudio.h:51236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51236) · [LMX adapter: audio.lm2:45452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45452)
@@ -971,12 +971,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L45415)
+- [`audio.ma_gainer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L45415)
 
   **Call shape [`ma_gainer_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L45415):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_set_master_volume(input_pGainer input_volume)
+  audio.miniaudio\ma_gainer_set_master_volume(input_pGainer input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:51254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-51254) · [LMX adapter: audio.lm2:45406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45406)
@@ -989,12 +989,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_gainer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45447)
+- [`audio.ma_gainer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45447)
 
   **Call shape [`ma_gainer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L45447):**
 
   ```lm2
-  audio\miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
+  audio.miniaudio\ma_gainer_uninit(input_pGainer input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:50858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-50858) · [LMX adapter: audio.lm2:45439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45439)
@@ -1019,7 +1019,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 | `volume` | Linear output-bus volume. |
 | `pConfig`, `pAllocationCallbacks`, `pHeap`, `pHeapSizeInBytes` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_node_attach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46530)
+- [`audio.ma_node_attach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46530)
 
   **Upstream usage excerpt:**
 
@@ -1044,7 +1044,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_attach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46530):**
 
   ```lm2
-  audio\miniaudio\ma_node_attach_output_bus(input_pNode input_outputBusIndex input_pOtherNode input_otherNodeInputBusIndex)
+  audio.miniaudio\ma_node_attach_output_bus(input_pNode input_outputBusIndex input_pOtherNode input_otherNodeInputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:75135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75135) · [LMX adapter: audio.lm2:46516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46516)
@@ -1057,12 +1057,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49689)
+- [`audio.ma_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49689)
 
   **Call shape [`ma_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49689):**
 
   ```lm2
-  audio\miniaudio\ma_node_config_init()
+  audio.miniaudio\ma_node_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:74590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74590) · [LMX adapter: audio.lm2:49684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49684)
@@ -1075,12 +1075,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_detach_all_output_buses`](../../docs/core_catalog/bindings/audio.lm2#L51427)
+- [`audio.ma_node_detach_all_output_buses`](../../docs/core_catalog/bindings/audio.lm2#L51427)
 
   **Call shape [`ma_node_detach_all_output_buses`](../../docs/core_catalog/bindings/audio.lm2#L51427):**
 
   ```lm2
-  audio\miniaudio\ma_node_detach_all_output_buses(input_pNode)
+  audio.miniaudio\ma_node_detach_all_output_buses(input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75120) · [LMX adapter: audio.lm2:51421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51421)
@@ -1093,12 +1093,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_detach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46495)
+- [`audio.ma_node_detach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46495)
 
   **Call shape [`ma_node_detach_output_bus`](../../docs/core_catalog/bindings/audio.lm2#L46495):**
 
   ```lm2
-  audio\miniaudio\ma_node_detach_output_bus(input_pNode input_outputBusIndex)
+  audio.miniaudio\ma_node_detach_output_bus(input_pNode input_outputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:75093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75093) · [LMX adapter: audio.lm2:46487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46487)
@@ -1111,12 +1111,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46394)
+- [`audio.ma_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46394)
 
   **Call shape [`ma_node_get_heap_size`](../../docs/core_catalog/bindings/audio.lm2#L46394):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_heap_size(input_pNodeGraph input_pConfig input_pHeapSizeInBytes)
+  audio.miniaudio\ma_node_get_heap_size(input_pNodeGraph input_pConfig input_pHeapSizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:74826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74826) · [LMX adapter: audio.lm2:46382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46382)
@@ -1129,12 +1129,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_input_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50123)
+- [`audio.ma_node_get_input_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50123)
 
   **Call shape [`ma_node_get_input_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50123):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_input_bus_count(input_pNode)
+  audio.miniaudio\ma_node_get_input_bus_count(input_pNode)
   ```
 
   <a id="worked-capi_3f436d8149f193f4"></a>
@@ -1144,10 +1144,10 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   ```lm2
   CanMixPair:
-      const: mixer :@audio\miniaudio\ma_node
+      const: mixer :@audio.miniaudio\ma_node
       return: int
       run:
-          buses :audio\miniaudio\ma_uint32 audio\miniaudio\ma_node_get_input_bus_count(mixer)
+          buses :audio.miniaudio\ma_uint32 audio.miniaudio\ma_node_get_input_bus_count(mixer)
           return: buses >= 2
   ```
 
@@ -1163,12 +1163,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L42979)
+- [`audio.ma_node_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L42979)
 
   **Call shape [`ma_node_get_input_channels`](../../docs/core_catalog/bindings/audio.lm2#L42979):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_input_channels(input_pNode input_inputBusIndex)
+  audio.miniaudio\ma_node_get_input_channels(input_pNode input_inputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:75022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75022) · [LMX adapter: audio.lm2:42971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42971)
@@ -1181,12 +1181,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L50149)
+- [`audio.ma_node_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L50149)
 
   **Call shape [`ma_node_get_node_graph`](../../docs/core_catalog/bindings/audio.lm2#L50149):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_node_graph(input_pNode)
+  audio.miniaudio\ma_node_get_node_graph(input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:74994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74994) · [LMX adapter: audio.lm2:50143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50143)
@@ -1199,12 +1199,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_output_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50129)
+- [`audio.ma_node_get_output_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50129)
 
   **Call shape [`ma_node_get_output_bus_count`](../../docs/core_catalog/bindings/audio.lm2#L50129):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_output_bus_count(input_pNode)
+  audio.miniaudio\ma_node_get_output_bus_count(input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75012) · [LMX adapter: audio.lm2:50117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50117)
@@ -1217,12 +1217,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L42991)
+- [`audio.ma_node_get_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L42991)
 
   **Call shape [`ma_node_get_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L42991):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_output_bus_volume(input_pNode input_outputBusIndex)
+  audio.miniaudio\ma_node_get_output_bus_volume(input_pNode input_outputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:75178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75178) · [LMX adapter: audio.lm2:42983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42983)
@@ -1235,12 +1235,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L43003)
+- [`audio.ma_node_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L43003)
 
   **Call shape [`ma_node_get_output_channels`](../../docs/core_catalog/bindings/audio.lm2#L43003):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_output_channels(input_pNode input_outputBusIndex)
+  audio.miniaudio\ma_node_get_output_channels(input_pNode input_outputBusIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:75037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75037) · [LMX adapter: audio.lm2:42995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42995)
@@ -1253,12 +1253,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_state`](../../docs/core_catalog/bindings/audio.lm2#L50113)
+- [`audio.ma_node_get_state`](../../docs/core_catalog/bindings/audio.lm2#L50113)
 
   **Call shape [`ma_node_get_state`](../../docs/core_catalog/bindings/audio.lm2#L50113):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_state(input_pNode)
+  audio.miniaudio\ma_node_get_state(input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75206) · [LMX adapter: audio.lm2:50107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50107)
@@ -1271,12 +1271,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_state_by_time`](../../docs/core_catalog/bindings/audio.lm2#L43016)
+- [`audio.ma_node_get_state_by_time`](../../docs/core_catalog/bindings/audio.lm2#L43016)
 
   **Call shape [`ma_node_get_state_by_time`](../../docs/core_catalog/bindings/audio.lm2#L43016):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_state_by_time(input_pNode input_globalTime)
+  audio.miniaudio\ma_node_get_state_by_time(input_pNode input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:75247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75247) · [LMX adapter: audio.lm2:43008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43008)
@@ -1289,12 +1289,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_state_by_time_range`](../../docs/core_catalog/bindings/audio.lm2#L43030)
+- [`audio.ma_node_get_state_by_time_range`](../../docs/core_catalog/bindings/audio.lm2#L43030)
 
   **Call shape [`ma_node_get_state_by_time_range`](../../docs/core_catalog/bindings/audio.lm2#L43030):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_state_by_time_range(input_pNode input_globalTimeBeg input_globalTimeEnd)
+  audio.miniaudio\ma_node_get_state_by_time_range(input_pNode input_globalTimeBeg input_globalTimeEnd)
   ```
 
   **Implementation in header:** [miniaudio.h:75256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75256) · [LMX adapter: audio.lm2:43021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43021)
@@ -1307,12 +1307,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_state_time`](../../docs/core_catalog/bindings/audio.lm2#L42966)
+- [`audio.ma_node_get_state_time`](../../docs/core_catalog/bindings/audio.lm2#L42966)
 
   **Call shape [`ma_node_get_state_time`](../../docs/core_catalog/bindings/audio.lm2#L42966):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_state_time(input_pNode input_state)
+  audio.miniaudio\ma_node_get_state_time(input_pNode input_state)
   ```
 
   **Implementation in header:** [miniaudio.h:75233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75233) · [LMX adapter: audio.lm2:42958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42958)
@@ -1325,12 +1325,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50139)
+- [`audio.ma_node_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50139)
 
   **Call shape [`ma_node_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50139):**
 
   ```lm2
-  audio\miniaudio\ma_node_get_time(input_pNode)
+  audio.miniaudio\ma_node_get_time(input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75288) · [LMX adapter: audio.lm2:50133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50133)
@@ -1343,7 +1343,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39756)
+- [`audio.ma_node_graph_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39756)
 
   **Upstream usage excerpt:**
 
@@ -1368,7 +1368,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_graph_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39756):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_config_init(input_channels)
+  audio.miniaudio\ma_node_graph_config_init(input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:73795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73795) · [LMX adapter: audio.lm2:39751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39751)
@@ -1381,12 +1381,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50160)
+- [`audio.ma_node_graph_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50160)
 
   **Call shape [`ma_node_graph_get_channels`](../../docs/core_catalog/bindings/audio.lm2#L50160):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_get_channels(input_pNodeGraph)
+  audio.miniaudio\ma_node_graph_get_channels(input_pNodeGraph)
   ```
 
   **Implementation in header:** [miniaudio.h:74081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74081) · [LMX adapter: audio.lm2:50154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50154)
@@ -1399,7 +1399,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51438)
+- [`audio.ma_node_graph_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51438)
 
   **Upstream usage excerpt:**
 
@@ -1424,7 +1424,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_graph_get_endpoint`](../../docs/core_catalog/bindings/audio.lm2#L51438):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_get_endpoint(input_pNodeGraph)
+  audio.miniaudio\ma_node_graph_get_endpoint(input_pNodeGraph)
   ```
 
   **Implementation in header:** [miniaudio.h:73970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73970) · [LMX adapter: audio.lm2:51432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51432)
@@ -1437,12 +1437,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/bindings/audio.lm2#L50166)
+- [`audio.ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/bindings/audio.lm2#L50166)
 
   **Call shape [`ma_node_graph_get_processing_size_in_frames`](../../docs/core_catalog/bindings/audio.lm2#L50166):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_get_processing_size_in_frames(input_pNodeGraph)
+  audio.miniaudio\ma_node_graph_get_processing_size_in_frames(input_pNodeGraph)
   ```
 
   **Implementation in header:** [miniaudio.h:74108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74108) · [LMX adapter: audio.lm2:50154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50154)
@@ -1455,12 +1455,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50176)
+- [`audio.ma_node_graph_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50176)
 
   **Call shape [`ma_node_graph_get_time`](../../docs/core_catalog/bindings/audio.lm2#L50176):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_get_time(input_pNodeGraph)
+  audio.miniaudio\ma_node_graph_get_time(input_pNodeGraph)
   ```
 
   **Implementation in header:** [miniaudio.h:74090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74090) · [LMX adapter: audio.lm2:50170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50170)
@@ -1473,7 +1473,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_init`](../../docs/core_catalog/bindings/audio.lm2#L42953)
+- [`audio.ma_node_graph_init`](../../docs/core_catalog/bindings/audio.lm2#L42953)
 
   **Upstream usage excerpt:**
 
@@ -1498,7 +1498,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_graph_init`](../../docs/core_catalog/bindings/audio.lm2#L42953):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_init(input_pConfig input_pAllocationCallbacks input_pNodeGraph)
+  audio.miniaudio\ma_node_graph_init(input_pConfig input_pAllocationCallbacks input_pNodeGraph)
   ```
 
   **Implementation in header:** [miniaudio.h:73877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73877) · [LMX adapter: audio.lm2:42941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-42941)
@@ -1511,7 +1511,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46164)
+- [`audio.ma_node_graph_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46164)
 
   **Upstream usage excerpt:**
 
@@ -1536,7 +1536,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_graph_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46164):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_read_pcm_frames(input_pNodeGraph input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_node_graph_read_pcm_frames(input_pNodeGraph input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:73979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73979) · [LMX adapter: audio.lm2:46150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46150)
@@ -1549,12 +1549,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46145)
+- [`audio.ma_node_graph_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46145)
 
   **Call shape [`ma_node_graph_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46145):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_set_time(input_pNodeGraph input_globalTime)
+  audio.miniaudio\ma_node_graph_set_time(input_pNodeGraph input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:74099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74099) · [LMX adapter: audio.lm2:46137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46137)
@@ -1567,7 +1567,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_graph_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46177)
+- [`audio.ma_node_graph_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46177)
 
   **Upstream usage excerpt:**
 
@@ -1589,7 +1589,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_graph_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46177):**
 
   ```lm2
-  audio\miniaudio\ma_node_graph_uninit(input_pNodeGraph input_pAllocationCallbacks)
+  audio.miniaudio\ma_node_graph_uninit(input_pNodeGraph input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:73950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73950) · [LMX adapter: audio.lm2:46169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46169)
@@ -1602,12 +1602,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46377)
+- [`audio.ma_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46377)
 
   **Call shape [`ma_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46377):**
 
   ```lm2
-  audio\miniaudio\ma_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
+  audio.miniaudio\ma_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:74939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74939) · [LMX adapter: audio.lm2:46362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46362)
@@ -1620,12 +1620,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46357)
+- [`audio.ma_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46357)
 
   **Call shape [`ma_node_init_preallocated`](../../docs/core_catalog/bindings/audio.lm2#L46357):**
 
   ```lm2
-  audio\miniaudio\ma_node_init_preallocated(input_pNodeGraph input_pConfig input_pHeap input_pNode)
+  audio.miniaudio\ma_node_init_preallocated(input_pNodeGraph input_pConfig input_pHeap input_pNode)
   ```
 
   **Implementation in header:** [miniaudio.h:74847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74847) · [LMX adapter: audio.lm2:46342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46342)
@@ -1638,7 +1638,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_set_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L46511)
+- [`audio.ma_node_set_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L46511)
 
   **Upstream usage excerpt:**
 
@@ -1663,7 +1663,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_node_set_output_bus_volume`](../../docs/core_catalog/bindings/audio.lm2#L46511):**
 
   ```lm2
-  audio\miniaudio\ma_node_set_output_bus_volume(input_pNode input_outputBusIndex input_volume)
+  audio.miniaudio\ma_node_set_output_bus_volume(input_pNode input_outputBusIndex input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:75163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75163) · [LMX adapter: audio.lm2:46500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46500)
@@ -1676,12 +1676,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_set_state`](../../docs/core_catalog/bindings/audio.lm2#L46467)
+- [`audio.ma_node_set_state`](../../docs/core_catalog/bindings/audio.lm2#L46467)
 
   **Call shape [`ma_node_set_state`](../../docs/core_catalog/bindings/audio.lm2#L46467):**
 
   ```lm2
-  audio\miniaudio\ma_node_set_state(input_pNode input_state)
+  audio.miniaudio\ma_node_set_state(input_pNode input_state)
   ```
 
   **Implementation in header:** [miniaudio.h:75193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75193) · [LMX adapter: audio.lm2:46459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46459)
@@ -1694,12 +1694,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_set_state_time`](../../docs/core_catalog/bindings/audio.lm2#L46482)
+- [`audio.ma_node_set_state_time`](../../docs/core_catalog/bindings/audio.lm2#L46482)
 
   **Call shape [`ma_node_set_state_time`](../../docs/core_catalog/bindings/audio.lm2#L46482):**
 
   ```lm2
-  audio\miniaudio\ma_node_set_state_time(input_pNode input_state input_globalTime)
+  audio.miniaudio\ma_node_set_state_time(input_pNode input_state input_globalTime)
   ```
 
   **Implementation in header:** [miniaudio.h:75217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75217) · [LMX adapter: audio.lm2:46472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46472)
@@ -1712,12 +1712,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46543)
+- [`audio.ma_node_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46543)
 
   **Call shape [`ma_node_set_time`](../../docs/core_catalog/bindings/audio.lm2#L46543):**
 
   ```lm2
-  audio\miniaudio\ma_node_set_time(input_pNode input_localTime)
+  audio.miniaudio\ma_node_set_time(input_pNode input_localTime)
   ```
 
   **Implementation in header:** [miniaudio.h:75297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75297) · [LMX adapter: audio.lm2:46535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46535)
@@ -1730,12 +1730,12 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46556)
+- [`audio.ma_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46556)
 
   **Call shape [`ma_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46556):**
 
   ```lm2
-  audio\miniaudio\ma_node_uninit(input_pNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_node_uninit(input_pNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:74969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-74969) · [LMX adapter: audio.lm2:46548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46548)
@@ -1748,7 +1748,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_splitter_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39765)
+- [`audio.ma_splitter_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39765)
 
   **Upstream usage excerpt:**
 
@@ -1773,7 +1773,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_splitter_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39765):**
 
   ```lm2
-  audio\miniaudio\ma_splitter_node_config_init(input_channels)
+  audio.miniaudio\ma_splitter_node_config_init(input_channels)
   ```
 
   **Implementation in header:** [miniaudio.h:75832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75832) · [LMX adapter: audio.lm2:39760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39760)
@@ -1786,7 +1786,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_splitter_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46454)
+- [`audio.ma_splitter_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46454)
 
   **Upstream usage excerpt:**
 
@@ -1811,7 +1811,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_splitter_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46454):**
 
   ```lm2
-  audio\miniaudio\ma_splitter_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pSplitterNode)
+  audio.miniaudio\ma_splitter_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pSplitterNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75875) · [LMX adapter: audio.lm2:46439](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46439)
@@ -1824,7 +1824,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_splitter_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49069)
+- [`audio.ma_splitter_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49069)
 
   **Upstream usage excerpt:**
 
@@ -1849,7 +1849,7 @@ An audio engine combines sources, a processing graph and output. Nodes connect t
   **Call shape [`ma_splitter_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L49069):**
 
   ```lm2
-  audio\miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_splitter_node_uninit(input_pSplitterNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:75917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75917) · [LMX adapter: audio.lm2:49061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49061)

@@ -1,8 +1,6 @@
 <details>
-<summary>Related materials (8)</summary>
+<summary>Related materials (6)</summary>
 
-- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68090)
-- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68111)
 - [C source: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59)
 - [C source: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488)
 - [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte)
@@ -96,12 +94,10 @@ Inline parsing recognizes emphasis, links and code spans within a text block. Bl
 source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context.
 
 ```lmx
-document\markup\md4c\md_html(source 6 output_callback userdata 0 0)
+document.markup\md4c\md_html(source 6 output_callback userdata 0 0)
 ```
 
 MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string.
-
-Example and operations: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68106).
 
 <a id="reading-figure-4"></a>
 
@@ -116,12 +112,10 @@ The reader sees emphasized moon rather than the delimiters.
 source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above.
 
 ```lmx
-document\markup\md4c\md_html(source 8 output_callback userdata 0 0)
+document.markup\md4c\md_html(source 8 output_callback userdata 0 0)
 ```
 
 Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis.
-
-Example and operations: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68106).
 
 <a id="reading-figure-5"></a>
 
@@ -140,12 +134,10 @@ A renderer converts parsed structure to HTML or another format. The same parser 
 source contains Markdown and source_size is its length. parser is an MD_PARSER with block, span and text callbacks; userdata holds traversal state.
 
 ```lmx
-document\markup\md4c\md_parse(source source_size parser userdata)
+document.markup\md4c\md_parse(source source_size parser userdata)
 ```
 
 This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build.
-
-Example and operations: [document\\markup\\md4c\\md\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68126).
 
 <a id="reading-figure-6"></a>
 
@@ -176,10 +168,8 @@ Sources, translations and rights
 3. CommonMark 0.31.2 — Characters and lines — [Any sequence of characters is a valid CommonMark…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
 <details>
-<summary>Related materials (8)</summary>
+<summary>Related materials (6)</summary>
 
-- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68090)
-- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-68111)
 - [C source: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=en#line-59)
 - [C source: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=en#line-488)
 - [DevDocs: Byte strings (related C representation)](https://devdocs.io/c/string/byte)

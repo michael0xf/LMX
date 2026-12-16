@@ -9,10 +9,10 @@ Allocate three pairs of match offsets with `pcre2_match_data_create_8`. One pair
 
 ```lm2
 CaptureCapacity:
-    matchData :@text\regex\pcre2\pcre2_match_data_8
+    matchData :@text.regex\pcre2\pcre2_match_data_8
     return: uint32_t
     run:
-        pairs :uint32_t text\regex\pcre2\pcre2_get_ovector_count_8(matchData)
+        pairs :uint32_t text.regex\pcre2\pcre2_get_ovector_count_8(matchData)
         return: pairs - 1
 ```
 
@@ -62,7 +62,7 @@ extern int pcre2_callout_enumerate_16 ( const pcre2_code_16 * , int ( * ) ( pcre
 **Call shape [`pcre2_callout_enumerate_16`](../text.lm2#L4306):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_callout_enumerate_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -94,7 +94,7 @@ extern int pcre2_callout_enumerate_32 ( const pcre2_code_32 * , int ( * ) ( pcre
 **Call shape [`pcre2_callout_enumerate_32`](../text.lm2#L4461):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_callout_enumerate_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -126,7 +126,7 @@ extern int pcre2_callout_enumerate_8 ( const pcre2_code_8 * , int ( * ) ( pcre2_
 **Call shape [`pcre2_callout_enumerate_8`](../text.lm2#L4616):**
 
 ```lm2
-text\regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_callout_enumerate_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:266 (pcre2_callout_enumerate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-266)
@@ -156,7 +156,7 @@ extern pcre2_code_16 * pcre2_code_copy_16 ( const pcre2_code_16 * )
 **Call shape [`pcre2_code_copy_16`](../text.lm2#L6026):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_16(input_arg1)
+text.regex\pcre2\pcre2_code_copy_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -186,7 +186,7 @@ extern pcre2_code_32 * pcre2_code_copy_32 ( const pcre2_code_32 * )
 **Call shape [`pcre2_code_copy_32`](../text.lm2#L6041):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_32(input_arg1)
+text.regex\pcre2\pcre2_code_copy_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -216,7 +216,7 @@ extern pcre2_code_8 * pcre2_code_copy_8 ( const pcre2_code_8 * )
 **Call shape [`pcre2_code_copy_8`](../text.lm2#L6056):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_8(input_arg1)
+text.regex\pcre2\pcre2_code_copy_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1132 (pcre2_code_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1132)
@@ -246,7 +246,7 @@ extern pcre2_code_16 * pcre2_code_copy_with_tables_16 ( const pcre2_code_16 * )
 **Call shape [`pcre2_code_copy_with_tables_16`](../text.lm2#L6031):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
+text.regex\pcre2\pcre2_code_copy_with_tables_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -276,7 +276,7 @@ extern pcre2_code_32 * pcre2_code_copy_with_tables_32 ( const pcre2_code_32 * )
 **Call shape [`pcre2_code_copy_with_tables_32`](../text.lm2#L6046):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
+text.regex\pcre2\pcre2_code_copy_with_tables_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -306,7 +306,7 @@ extern pcre2_code_8 * pcre2_code_copy_with_tables_8 ( const pcre2_code_8 * )
 **Call shape [`pcre2_code_copy_with_tables_8`](../text.lm2#L6061):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
+text.regex\pcre2\pcre2_code_copy_with_tables_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1166 (pcre2_code_copy_with_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1166)
@@ -334,7 +334,7 @@ extern void pcre2_code_free_16 ( pcre2_code_16 * )
 **Call shape [`pcre2_code_free_16`](../text.lm2#L6070):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_16(input_arg1)
+text.regex\pcre2\pcre2_code_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -362,7 +362,7 @@ extern void pcre2_code_free_32 ( pcre2_code_32 * )
 **Call shape [`pcre2_code_free_32`](../text.lm2#L6079):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_32(input_arg1)
+text.regex\pcre2\pcre2_code_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -390,7 +390,7 @@ extern void pcre2_code_free_8 ( pcre2_code_8 * )
 **Call shape [`pcre2_code_free_8`](../text.lm2#L6088):**
 
 ```lm2
-text\regex\pcre2\pcre2_code_free_8(input_arg1)
+text.regex\pcre2\pcre2_code_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_compile.c:1201 (pcre2_code_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-1201)
@@ -425,7 +425,7 @@ extern pcre2_code_16 * pcre2_compile_16 ( PCRE2_SPTR16 , size_t , uint32_t , int
 **Call shape [`pcre2_compile_16`](../text.lm2#L3969):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_compile_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -460,7 +460,7 @@ extern pcre2_code_32 * pcre2_compile_32 ( PCRE2_SPTR32 , size_t , uint32_t , int
 **Call shape [`pcre2_compile_32`](../text.lm2#L4011):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_compile_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -495,7 +495,7 @@ extern pcre2_code_8 * pcre2_compile_8 ( PCRE2_SPTR8 , size_t , uint32_t , int * 
 **Call shape [`pcre2_compile_8`](../text.lm2#L4053):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_compile_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_compile.c:10308 (pcre2_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_compile.c&lang=en#line-10308)
@@ -519,16 +519,16 @@ Pcre2Capture:
     run:
         error :int
         offset :size_t
-        pattern :@text\regex\pcre2\pcre2_code_8 text\regex\pcre2_compile_8((cast: (text\regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
+        pattern :@text.regex\pcre2\pcre2_code_8 text.regex\pcre2_compile_8((cast: (text.regex\pcre2\PCRE2_SPTR8) "^([a-z]+)=([0-9]+)$"), Pcre2Native\PCRE2_ZERO_TERMINATED(), 0, @error, @offset, 0)
         Standard\assert(pattern != 0)
-        match :@text\regex\pcre2\pcre2_match_data_8 text\regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
+        match :@text.regex\pcre2\pcre2_match_data_8 text.regex\pcre2_match_data_create_from_pattern_8(pattern, 0)
         Standard\assert(match != 0)
-        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
-        bounds :@size_t text\regex\pcre2_get_ovector_pointer_8(match)
+        Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=42"), 7, 0, 0, match, 0) = 3)
+        bounds :@size_t text.regex\pcre2_get_ovector_pointer_8(match)
         Standard\assert(bounds[2] = 0 && bounds[3] = 4 && bounds[4] = 5 && bounds[5] = 7)
-        Standard\assert(text\regex\pcre2_match_8(pattern, (cast: (text\regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
-        text\regex\pcre2_match_data_free_8(match)
-        text\regex\pcre2_code_free_8(pattern)
+        Standard\assert(text.regex\pcre2_match_8(pattern, (cast: (text.regex\pcre2\PCRE2_SPTR8) "item=x"), 6, 0, 0, match, 0) = Pcre2Native\PCRE2_ERROR_NOMATCH())
+        text.regex\pcre2_match_data_free_8(match)
+        text.regex\pcre2_code_free_8(pattern)
         Standard\puts("capture groups: item, 42; invalid record rejected")
         return: 0
 ```
@@ -558,7 +558,7 @@ extern pcre2_compile_context_16 * pcre2_compile_context_copy_16 ( pcre2_compile_
 **Call shape [`pcre2_compile_context_copy_16`](../text.lm2#L6098):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
+text.regex\pcre2\pcre2_compile_context_copy_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -588,7 +588,7 @@ extern pcre2_compile_context_32 * pcre2_compile_context_copy_32 ( pcre2_compile_
 **Call shape [`pcre2_compile_context_copy_32`](../text.lm2#L6116):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
+text.regex\pcre2\pcre2_compile_context_copy_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -618,7 +618,7 @@ extern pcre2_compile_context_8 * pcre2_compile_context_copy_8 ( pcre2_compile_co
 **Call shape [`pcre2_compile_context_copy_8`](../text.lm2#L6134):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
+text.regex\pcre2\pcre2_compile_context_copy_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:243 (pcre2_compile_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-243)
@@ -648,7 +648,7 @@ extern pcre2_compile_context_16 * pcre2_compile_context_create_16 ( pcre2_genera
 **Call shape [`pcre2_compile_context_create_16`](../text.lm2#L6230):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_16(input_arg1)
+text.regex\pcre2\pcre2_compile_context_create_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -678,7 +678,7 @@ extern pcre2_compile_context_32 * pcre2_compile_context_create_32 ( pcre2_genera
 **Call shape [`pcre2_compile_context_create_32`](../text.lm2#L6289):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_32(input_arg1)
+text.regex\pcre2\pcre2_compile_context_create_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -708,7 +708,7 @@ extern pcre2_compile_context_8 * pcre2_compile_context_create_8 ( pcre2_general_
 **Call shape [`pcre2_compile_context_create_8`](../text.lm2#L6348):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_create_8(input_arg1)
+text.regex\pcre2\pcre2_compile_context_create_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:148 (pcre2_compile_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-148)
@@ -736,7 +736,7 @@ extern void pcre2_compile_context_free_16 ( pcre2_compile_context_16 * )
 **Call shape [`pcre2_compile_context_free_16`](../text.lm2#L6106):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_16(input_arg1)
+text.regex\pcre2\pcre2_compile_context_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -764,7 +764,7 @@ extern void pcre2_compile_context_free_32 ( pcre2_compile_context_32 * )
 **Call shape [`pcre2_compile_context_free_32`](../text.lm2#L6124):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_32(input_arg1)
+text.regex\pcre2\pcre2_compile_context_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -792,7 +792,7 @@ extern void pcre2_compile_context_free_8 ( pcre2_compile_context_8 * )
 **Call shape [`pcre2_compile_context_free_8`](../text.lm2#L6142):**
 
 ```lm2
-text\regex\pcre2\pcre2_compile_context_free_8(input_arg1)
+text.regex\pcre2\pcre2_compile_context_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:291 (pcre2_compile_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-291)
@@ -823,7 +823,7 @@ extern int pcre2_config_16 ( uint32_t , void * )
 **Call shape [`pcre2_config_16`](../text.lm2#L5926):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_config_16(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -854,7 +854,7 @@ extern int pcre2_config_32 ( uint32_t , void * )
 **Call shape [`pcre2_config_32`](../text.lm2#L5932):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_config_32(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -885,7 +885,7 @@ extern int pcre2_config_8 ( uint32_t , void * )
 **Call shape [`pcre2_config_8`](../text.lm2#L5938):**
 
 ```lm2
-text\regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_config_8(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [pcre2_config.c:71 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_config.c&lang=en#line-71) · [pcre2test.c:2952 (pcre2_config)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2test.c&lang=en#line-2952)
@@ -915,7 +915,7 @@ extern pcre2_convert_context_16 * pcre2_convert_context_copy_16 ( pcre2_convert_
 **Call shape [`pcre2_convert_context_copy_16`](../text.lm2#L6153):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
+text.regex\pcre2\pcre2_convert_context_copy_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -945,7 +945,7 @@ extern pcre2_convert_context_32 * pcre2_convert_context_copy_32 ( pcre2_convert_
 **Call shape [`pcre2_convert_context_copy_32`](../text.lm2#L6173):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
+text.regex\pcre2\pcre2_convert_context_copy_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -975,7 +975,7 @@ extern pcre2_convert_context_8 * pcre2_convert_context_copy_8 ( pcre2_convert_co
 **Call shape [`pcre2_convert_context_copy_8`](../text.lm2#L6193):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
+text.regex\pcre2\pcre2_convert_context_copy_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:267 (pcre2_convert_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-267)
@@ -1005,7 +1005,7 @@ extern pcre2_convert_context_16 * pcre2_convert_context_create_16 ( pcre2_genera
 **Call shape [`pcre2_convert_context_create_16`](../text.lm2#L6239):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_16(input_arg1)
+text.regex\pcre2\pcre2_convert_context_create_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -1035,7 +1035,7 @@ extern pcre2_convert_context_32 * pcre2_convert_context_create_32 ( pcre2_genera
 **Call shape [`pcre2_convert_context_create_32`](../text.lm2#L6298):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_32(input_arg1)
+text.regex\pcre2\pcre2_convert_context_create_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -1065,7 +1065,7 @@ extern pcre2_convert_context_8 * pcre2_convert_context_create_8 ( pcre2_general_
 **Call shape [`pcre2_convert_context_create_8`](../text.lm2#L6357):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_create_8(input_arg1)
+text.regex\pcre2\pcre2_convert_context_create_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:214 (pcre2_convert_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-214)
@@ -1093,7 +1093,7 @@ extern void pcre2_convert_context_free_16 ( pcre2_convert_context_16 * )
 **Call shape [`pcre2_convert_context_free_16`](../text.lm2#L6162):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_16(input_arg1)
+text.regex\pcre2\pcre2_convert_context_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -1121,7 +1121,7 @@ extern void pcre2_convert_context_free_32 ( pcre2_convert_context_32 * )
 **Call shape [`pcre2_convert_context_free_32`](../text.lm2#L6182):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_32(input_arg1)
+text.regex\pcre2\pcre2_convert_context_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -1149,7 +1149,7 @@ extern void pcre2_convert_context_free_8 ( pcre2_convert_context_8 * )
 **Call shape [`pcre2_convert_context_free_8`](../text.lm2#L6202):**
 
 ```lm2
-text\regex\pcre2\pcre2_convert_context_free_8(input_arg1)
+text.regex\pcre2\pcre2_convert_context_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:307 (pcre2_convert_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-307)
@@ -1177,7 +1177,7 @@ extern void pcre2_converted_pattern_free_16 ( PCRE2_UCHAR16 * )
 **Call shape [`pcre2_converted_pattern_free_16`](../text.lm2#L5983):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
+text.regex\pcre2\pcre2_converted_pattern_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -1205,7 +1205,7 @@ extern void pcre2_converted_pattern_free_32 ( PCRE2_UCHAR32 * )
 **Call shape [`pcre2_converted_pattern_free_32`](../text.lm2#L5997):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
+text.regex\pcre2\pcre2_converted_pattern_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -1233,7 +1233,7 @@ extern void pcre2_converted_pattern_free_8 ( PCRE2_UCHAR8 * )
 **Call shape [`pcre2_converted_pattern_free_8`](../text.lm2#L6011):**
 
 ```lm2
-text\regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
+text.regex\pcre2\pcre2_converted_pattern_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_convert.c:1253 (pcre2_converted_pattern_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1253)
@@ -1271,7 +1271,7 @@ extern int pcre2_dfa_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 **Call shape [`pcre2_dfa_match_16`](../text.lm2#L4229):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+text.regex\pcre2\pcre2_dfa_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1309,7 +1309,7 @@ extern int pcre2_dfa_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 **Call shape [`pcre2_dfa_match_32`](../text.lm2#L4384):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+text.regex\pcre2\pcre2_dfa_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1347,7 +1347,7 @@ extern int pcre2_dfa_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 **Call shape [`pcre2_dfa_match_8`](../text.lm2#L4539):**
 
 ```lm2
-text\regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
+text.regex\pcre2\pcre2_dfa_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9)
 ```
 
 **C implementation:** [pcre2_dfa_match.c:3370 (pcre2_dfa_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_dfa_match.c&lang=en#line-3370)
@@ -1377,7 +1377,7 @@ extern pcre2_general_context_16 * pcre2_general_context_copy_16 ( pcre2_general_
 **Call shape [`pcre2_general_context_copy_16`](../text.lm2#L6212):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_16(input_arg1)
+text.regex\pcre2\pcre2_general_context_copy_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -1407,7 +1407,7 @@ extern pcre2_general_context_32 * pcre2_general_context_copy_32 ( pcre2_general_
 **Call shape [`pcre2_general_context_copy_32`](../text.lm2#L6271):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_32(input_arg1)
+text.regex\pcre2\pcre2_general_context_copy_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -1437,7 +1437,7 @@ extern pcre2_general_context_8 * pcre2_general_context_copy_8 ( pcre2_general_co
 **Call shape [`pcre2_general_context_copy_8`](../text.lm2#L6330):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_copy_8(input_arg1)
+text.regex\pcre2\pcre2_general_context_copy_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:231 (pcre2_general_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-231)
@@ -1469,7 +1469,7 @@ extern pcre2_general_context_16 * pcre2_general_context_create_16 ( void * ( * )
 **Call shape [`pcre2_general_context_create_16`](../text.lm2#L4149):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_general_context_create_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -1501,7 +1501,7 @@ extern pcre2_general_context_32 * pcre2_general_context_create_32 ( void * ( * )
 **Call shape [`pcre2_general_context_create_32`](../text.lm2#L4163):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_general_context_create_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -1533,7 +1533,7 @@ extern pcre2_general_context_8 * pcre2_general_context_create_8 ( void * ( * ) (
 **Call shape [`pcre2_general_context_create_8`](../text.lm2#L4177):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_general_context_create_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:111 (pcre2_general_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-111)
@@ -1561,7 +1561,7 @@ extern void pcre2_general_context_free_16 ( pcre2_general_context_16 * )
 **Call shape [`pcre2_general_context_free_16`](../text.lm2#L6256):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_16(input_arg1)
+text.regex\pcre2\pcre2_general_context_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -1589,7 +1589,7 @@ extern void pcre2_general_context_free_32 ( pcre2_general_context_32 * )
 **Call shape [`pcre2_general_context_free_32`](../text.lm2#L6315):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_32(input_arg1)
+text.regex\pcre2\pcre2_general_context_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -1617,7 +1617,7 @@ extern void pcre2_general_context_free_8 ( pcre2_general_context_8 * )
 **Call shape [`pcre2_general_context_free_8`](../text.lm2#L6374):**
 
 ```lm2
-text\regex\pcre2\pcre2_general_context_free_8(input_arg1)
+text.regex\pcre2\pcre2_general_context_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:283 (pcre2_general_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-283)
@@ -1649,7 +1649,7 @@ extern int pcre2_get_error_message_16 ( int , PCRE2_UCHAR16 * , size_t )
 **Call shape [`pcre2_get_error_message_16`](../text.lm2#L4089):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_get_error_message_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -1681,7 +1681,7 @@ extern int pcre2_get_error_message_32 ( int , PCRE2_UCHAR32 * , size_t )
 **Call shape [`pcre2_get_error_message_32`](../text.lm2#L4103):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_get_error_message_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -1713,7 +1713,7 @@ extern int pcre2_get_error_message_8 ( int , PCRE2_UCHAR8 * , size_t )
 **Call shape [`pcre2_get_error_message_8`](../text.lm2#L4117):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_get_error_message_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_error.c:333 (pcre2_get_error_message)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_error.c&lang=en#line-333)
@@ -1743,7 +1743,7 @@ extern PCRE2_SPTR16 pcre2_get_mark_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_mark_16`](../text.lm2#L6470):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_16(input_arg1)
+text.regex\pcre2\pcre2_get_mark_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -1773,7 +1773,7 @@ extern PCRE2_SPTR32 pcre2_get_mark_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_mark_32`](../text.lm2#L6525):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_32(input_arg1)
+text.regex\pcre2\pcre2_get_mark_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -1803,7 +1803,7 @@ extern PCRE2_SPTR8 pcre2_get_mark_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_mark_8`](../text.lm2#L6580):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_mark_8(input_arg1)
+text.regex\pcre2\pcre2_get_mark_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:118 (pcre2_get_mark)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-118)
@@ -1833,7 +1833,7 @@ extern size_t pcre2_get_match_data_heapframes_size_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_match_data_heapframes_size_16`](../text.lm2#L6488):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_heapframes_size_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1863,7 +1863,7 @@ extern size_t pcre2_get_match_data_heapframes_size_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_match_data_heapframes_size_32`](../text.lm2#L6543):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_heapframes_size_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1893,7 +1893,7 @@ extern size_t pcre2_get_match_data_heapframes_size_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_match_data_heapframes_size_8`](../text.lm2#L6598):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_heapframes_size_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:179 (pcre2_get_match_data_heapframes_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-179)
@@ -1923,7 +1923,7 @@ extern size_t pcre2_get_match_data_size_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_match_data_size_16`](../text.lm2#L6493):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_size_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-166)
@@ -1953,7 +1953,7 @@ extern size_t pcre2_get_match_data_size_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_match_data_size_32`](../text.lm2#L6548):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_size_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:166 (pcre2_get_match_data_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-166)
@@ -1983,7 +1983,7 @@ extern size_t pcre2_get_match_data_size_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_match_data_size_8`](../text.lm2#L6603):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
+text.regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
 ```
 
 <a id="worked-capi_007a864eb88ddccb"></a>
@@ -1992,7 +1992,7 @@ text\regex\pcre2\pcre2_get_match_data_size_8(input_arg1)
 Compare the result of `pcre2_get_match_data_size_8` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t text\regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
+measured :size_t text.regex\pcre2\pcre2_get_match_data_size_8(inputPcre2MatchData81)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2025,7 +2025,7 @@ extern uint32_t pcre2_get_ovector_count_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_ovector_count_16`](../text.lm2#L6507):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
 ```
 
 <a id="worked-capi_1f2a32b07aed4bd4"></a>
@@ -2034,7 +2034,7 @@ text\regex\pcre2\pcre2_get_ovector_count_16(input_arg1)
 Compare the result of `pcre2_get_ovector_count_16` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint32_t text\regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
+measured :uint32_t text.regex\pcre2\pcre2_get_ovector_count_16(inputPcre2MatchData161)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2067,7 +2067,7 @@ extern uint32_t pcre2_get_ovector_count_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_ovector_count_32`](../text.lm2#L6562):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_count_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142)
@@ -2097,7 +2097,7 @@ extern uint32_t pcre2_get_ovector_count_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_ovector_count_8`](../text.lm2#L6617):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_count_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:142 (pcre2_get_ovector_count)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-142)
@@ -2127,7 +2127,7 @@ extern size_t * pcre2_get_ovector_pointer_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_ovector_pointer_16`](../text.lm2#L6479):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_pointer_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -2157,7 +2157,7 @@ extern size_t * pcre2_get_ovector_pointer_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_ovector_pointer_32`](../text.lm2#L6534):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_pointer_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -2187,7 +2187,7 @@ extern size_t * pcre2_get_ovector_pointer_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_ovector_pointer_8`](../text.lm2#L6589):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
+text.regex\pcre2\pcre2_get_ovector_pointer_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:130 (pcre2_get_ovector_pointer)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-130)
@@ -2217,7 +2217,7 @@ extern size_t pcre2_get_startchar_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_get_startchar_16`](../text.lm2#L6498):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_16(input_arg1)
+text.regex\pcre2\pcre2_get_startchar_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -2247,7 +2247,7 @@ extern size_t pcre2_get_startchar_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_get_startchar_32`](../text.lm2#L6553):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_32(input_arg1)
+text.regex\pcre2\pcre2_get_startchar_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -2277,7 +2277,7 @@ extern size_t pcre2_get_startchar_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_get_startchar_8`](../text.lm2#L6608):**
 
 ```lm2
-text\regex\pcre2\pcre2_get_startchar_8(input_arg1)
+text.regex\pcre2\pcre2_get_startchar_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:154 (pcre2_get_startchar)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-154)
@@ -2308,7 +2308,7 @@ extern int pcre2_jit_compile_16 ( pcre2_code_16 * , uint32_t )
 **Call shape [`pcre2_jit_compile_16`](../text.lm2#L4672):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_jit_compile_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -2339,7 +2339,7 @@ extern int pcre2_jit_compile_32 ( pcre2_code_32 * , uint32_t )
 **Call shape [`pcre2_jit_compile_32`](../text.lm2#L4684):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_jit_compile_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -2370,7 +2370,7 @@ extern int pcre2_jit_compile_8 ( pcre2_code_8 * , uint32_t )
 **Call shape [`pcre2_jit_compile_8`](../text.lm2#L4696):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_jit_compile_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_jit_compile.c:14304 (pcre2_jit_compile)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_compile.c&lang=en#line-14304)
@@ -2398,7 +2398,7 @@ extern void pcre2_jit_free_unused_memory_16 ( pcre2_general_context_16 * )
 **Call shape [`pcre2_jit_free_unused_memory_16`](../text.lm2#L6261):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
+text.regex\pcre2\pcre2_jit_free_unused_memory_16(input_arg1)
 ```
 
 Source: [pcre2.h.in:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:6252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6252) · [pcre2_jit_misc_inc.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6252) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:6252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6252)
@@ -2424,7 +2424,7 @@ extern void pcre2_jit_free_unused_memory_32 ( pcre2_general_context_32 * )
 **Call shape [`pcre2_jit_free_unused_memory_32`](../text.lm2#L6320):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
+text.regex\pcre2\pcre2_jit_free_unused_memory_32(input_arg1)
 ```
 
 Source: [pcre2.h.in:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:6311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6311) · [pcre2_jit_misc_inc.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6311) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:6311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6311)
@@ -2450,7 +2450,7 @@ extern void pcre2_jit_free_unused_memory_8 ( pcre2_general_context_8 * )
 **Call shape [`pcre2_jit_free_unused_memory_8`](../text.lm2#L6379):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
+text.regex\pcre2\pcre2_jit_free_unused_memory_8(input_arg1)
 ```
 
 Source: [pcre2.h.in:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:6370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6370) · [pcre2_jit_misc_inc.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-107) · [LMX adapter: text.lm2:6370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6370) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:6370](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6370)
@@ -2484,7 +2484,7 @@ extern int pcre2_jit_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , 
 **Call shape [`pcre2_jit_match_16`](../text.lm2#L4280):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_jit_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Source: [pcre2.h.in:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4264) · [pcre2_jit_match_inc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4264) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4264)
@@ -2518,7 +2518,7 @@ extern int pcre2_jit_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , 
 **Call shape [`pcre2_jit_match_32`](../text.lm2#L4405):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_jit_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Source: [pcre2.h.in:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:4389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4389) · [pcre2_jit_match_inc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4389) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:4389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4389)
@@ -2552,7 +2552,7 @@ extern int pcre2_jit_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , siz
 **Call shape [`pcre2_jit_match_8`](../text.lm2#L4590):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_jit_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 Source: [pcre2.h.in:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:4574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4574) · [pcre2_jit_match_inc.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_match_inc.h&lang=en#line-91) · [LMX adapter: text.lm2:4574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4574) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:4574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-4574)
@@ -2580,7 +2580,7 @@ extern void pcre2_jit_stack_assign_16 ( pcre2_match_context_16 * , pcre2_jit_cal
 **Call shape [`pcre2_jit_stack_assign_16`](../text.lm2#L5060):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_assign_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:5052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5052) · [pcre2_jit_misc_inc.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5052) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5052)
@@ -2608,7 +2608,7 @@ extern void pcre2_jit_stack_assign_32 ( pcre2_match_context_32 * , pcre2_jit_cal
 **Call shape [`pcre2_jit_stack_assign_32`](../text.lm2#L5176):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_assign_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:5168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5168) · [pcre2_jit_misc_inc.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5168) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5168)
@@ -2636,7 +2636,7 @@ extern void pcre2_jit_stack_assign_8 ( pcre2_match_context_8 * , pcre2_jit_callb
 **Call shape [`pcre2_jit_stack_assign_8`](../text.lm2#L5292):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_assign_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:5284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5284) · [pcre2_jit_misc_inc.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-166) · [LMX adapter: text.lm2:5284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5284) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5284)
@@ -2666,7 +2666,7 @@ extern pcre2_jit_stack_16 * pcre2_jit_stack_create_16 ( size_t , size_t , pcre2_
 **Call shape [`pcre2_jit_stack_create_16`](../text.lm2#L5888):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_create_16(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:5880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5880) · [pcre2_jit_misc_inc.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5880) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5880)
@@ -2696,7 +2696,7 @@ extern pcre2_jit_stack_32 * pcre2_jit_stack_create_32 ( size_t , size_t , pcre2_
 **Call shape [`pcre2_jit_stack_create_32`](../text.lm2#L5901):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_create_32(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5893) · [pcre2_jit_misc_inc.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5893) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5893)
@@ -2726,7 +2726,7 @@ extern pcre2_jit_stack_8 * pcre2_jit_stack_create_8 ( size_t , size_t , pcre2_ge
 **Call shape [`pcre2_jit_stack_create_8`](../text.lm2#L5914):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_jit_stack_create_8(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [pcre2.h.in:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1022) · [LMX adapter: text.lm2:5906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5906) · [pcre2_jit_misc_inc.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-126) · [LMX adapter: text.lm2:5906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5906) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:5906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-5906)
@@ -2752,7 +2752,7 @@ extern void pcre2_jit_stack_free_16 ( pcre2_jit_stack_16 * )
 **Call shape [`pcre2_jit_stack_free_16`](../text.lm2#L6388):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
+text.regex\pcre2\pcre2_jit_stack_free_16(input_arg1)
 ```
 
 Source: [pcre2.h.in:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1026) · [LMX adapter: text.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6384) · [pcre2_jit_misc_inc.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-188) · [LMX adapter: text.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6384) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:6384](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6384)
@@ -2778,7 +2778,7 @@ extern void pcre2_jit_stack_free_32 ( pcre2_jit_stack_32 * )
 **Call shape [`pcre2_jit_stack_free_32`](../text.lm2#L6397):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
+text.regex\pcre2\pcre2_jit_stack_free_32(input_arg1)
 ```
 
 Source: [pcre2.h.in:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.in&lang=en#line-1030) · [LMX adapter: text.lm2:6393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6393) · [pcre2_jit_misc_inc.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_jit_misc_inc.h&lang=en#line-188) · [LMX adapter: text.lm2:6393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6393) · [pcre2.h.generic:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2.h.generic&lang=en#line-881) · [LMX adapter: text.lm2:6393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-6393)
@@ -2804,7 +2804,7 @@ extern void pcre2_jit_stack_free_8 ( pcre2_jit_stack_8 * )
 **Call shape [`pcre2_jit_stack_free_8`](../text.lm2#L6406):**
 
 ```lm2
-text\regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
+text.regex\pcre2\pcre2_jit_stack_free_8(input_arg1)
 ```
 
 <a id="worked-capi_870bfbc9073975bf"></a>
@@ -2814,7 +2814,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    text\regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
+    text.regex\pcre2\pcre2_jit_stack_free_8(inputPcre2JitStack81)
     releasePending := 0
 ```
 
@@ -2845,7 +2845,7 @@ extern const uint8_t * pcre2_maketables_16 ( pcre2_general_context_16 * )
 **Call shape [`pcre2_maketables_16`](../text.lm2#L6221):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_16(input_arg1)
+text.regex\pcre2\pcre2_maketables_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2875,7 +2875,7 @@ extern const uint8_t * pcre2_maketables_32 ( pcre2_general_context_32 * )
 **Call shape [`pcre2_maketables_32`](../text.lm2#L6280):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_32(input_arg1)
+text.regex\pcre2\pcre2_maketables_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2905,7 +2905,7 @@ extern const uint8_t * pcre2_maketables_8 ( pcre2_general_context_8 * )
 **Call shape [`pcre2_maketables_8`](../text.lm2#L6339):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_8(input_arg1)
+text.regex\pcre2\pcre2_maketables_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_maketables.c:81 (pcre2_maketables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-81)
@@ -2934,7 +2934,7 @@ extern void pcre2_maketables_free_16 ( pcre2_general_context_16 * , const uint8_
 **Call shape [`pcre2_maketables_free_16`](../text.lm2#L5025):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_maketables_free_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -2963,7 +2963,7 @@ extern void pcre2_maketables_free_32 ( pcre2_general_context_32 * , const uint8_
 **Call shape [`pcre2_maketables_free_32`](../text.lm2#L5036):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_maketables_free_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -2992,7 +2992,7 @@ extern void pcre2_maketables_free_8 ( pcre2_general_context_8 * , const uint8_t 
 **Call shape [`pcre2_maketables_free_8`](../text.lm2#L5047):**
 
 ```lm2
-text\regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_maketables_free_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_maketables.c:168 (pcre2_maketables_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_maketables.c&lang=en#line-168)
@@ -3028,7 +3028,7 @@ extern int pcre2_match_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t , size
 **Call shape [`pcre2_match_16`](../text.lm2#L4291):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_match_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -3064,7 +3064,7 @@ extern int pcre2_match_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t , size
 **Call shape [`pcre2_match_32`](../text.lm2#L4416):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_match_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -3100,7 +3100,7 @@ extern int pcre2_match_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , size_t 
 **Call shape [`pcre2_match_8`](../text.lm2#L4601):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+text.regex\pcre2\pcre2_match_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [pcre2_match.c:6973 (pcre2_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match.c&lang=en#line-6973)
@@ -3130,7 +3130,7 @@ extern pcre2_match_context_16 * pcre2_match_context_copy_16 ( pcre2_match_contex
 **Call shape [`pcre2_match_context_copy_16`](../text.lm2#L6416):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_16(input_arg1)
+text.regex\pcre2\pcre2_match_context_copy_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -3160,7 +3160,7 @@ extern pcre2_match_context_32 * pcre2_match_context_copy_32 ( pcre2_match_contex
 **Call shape [`pcre2_match_context_copy_32`](../text.lm2#L6434):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_32(input_arg1)
+text.regex\pcre2\pcre2_match_context_copy_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -3190,7 +3190,7 @@ extern pcre2_match_context_8 * pcre2_match_context_copy_8 ( pcre2_match_context_
 **Call shape [`pcre2_match_context_copy_8`](../text.lm2#L6452):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_copy_8(input_arg1)
+text.regex\pcre2\pcre2_match_context_copy_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:255 (pcre2_match_context_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-255)
@@ -3220,7 +3220,7 @@ extern pcre2_match_context_16 * pcre2_match_context_create_16 ( pcre2_general_co
 **Call shape [`pcre2_match_context_create_16`](../text.lm2#L6248):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_16(input_arg1)
+text.regex\pcre2\pcre2_match_context_create_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -3250,7 +3250,7 @@ extern pcre2_match_context_32 * pcre2_match_context_create_32 ( pcre2_general_co
 **Call shape [`pcre2_match_context_create_32`](../text.lm2#L6307):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_32(input_arg1)
+text.regex\pcre2\pcre2_match_context_create_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -3280,7 +3280,7 @@ extern pcre2_match_context_8 * pcre2_match_context_create_8 ( pcre2_general_cont
 **Call shape [`pcre2_match_context_create_8`](../text.lm2#L6366):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_create_8(input_arg1)
+text.regex\pcre2\pcre2_match_context_create_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:184 (pcre2_match_context_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-184)
@@ -3308,7 +3308,7 @@ extern void pcre2_match_context_free_16 ( pcre2_match_context_16 * )
 **Call shape [`pcre2_match_context_free_16`](../text.lm2#L6424):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_16(input_arg1)
+text.regex\pcre2\pcre2_match_context_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -3336,7 +3336,7 @@ extern void pcre2_match_context_free_32 ( pcre2_match_context_32 * )
 **Call shape [`pcre2_match_context_free_32`](../text.lm2#L6442):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_32(input_arg1)
+text.regex\pcre2\pcre2_match_context_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -3364,7 +3364,7 @@ extern void pcre2_match_context_free_8 ( pcre2_match_context_8 * )
 **Call shape [`pcre2_match_context_free_8`](../text.lm2#L6460):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_context_free_8(input_arg1)
+text.regex\pcre2\pcre2_match_context_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_context.c:299 (pcre2_match_context_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-299)
@@ -3395,7 +3395,7 @@ extern pcre2_match_data_16 * pcre2_match_data_create_16 ( uint32_t , pcre2_gener
 **Call shape [`pcre2_match_data_create_16`](../text.lm2#L5950):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -3426,7 +3426,7 @@ extern pcre2_match_data_32 * pcre2_match_data_create_32 ( uint32_t , pcre2_gener
 **Call shape [`pcre2_match_data_create_32`](../text.lm2#L5962):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -3457,7 +3457,7 @@ extern pcre2_match_data_8 * pcre2_match_data_create_8 ( uint32_t , pcre2_general
 **Call shape [`pcre2_match_data_create_8`](../text.lm2#L5974):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:54 (pcre2_match_data_create)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-54)
@@ -3488,7 +3488,7 @@ extern pcre2_match_data_16 * pcre2_match_data_create_from_pattern_16 ( const pcr
 **Call shape [`pcre2_match_data_create_from_pattern_16`](../text.lm2#L4318):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_from_pattern_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -3519,7 +3519,7 @@ extern pcre2_match_data_32 * pcre2_match_data_create_from_pattern_32 ( const pcr
 **Call shape [`pcre2_match_data_create_from_pattern_32`](../text.lm2#L4473):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_from_pattern_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -3550,7 +3550,7 @@ extern pcre2_match_data_8 * pcre2_match_data_create_from_pattern_8 ( const pcre2
 **Call shape [`pcre2_match_data_create_from_pattern_8`](../text.lm2#L4628):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_match_data_create_from_pattern_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_match_data.c:81 (pcre2_match_data_create_from_pattern)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-81)
@@ -3578,7 +3578,7 @@ extern void pcre2_match_data_free_16 ( pcre2_match_data_16 * )
 **Call shape [`pcre2_match_data_free_16`](../text.lm2#L6515):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_16(input_arg1)
+text.regex\pcre2\pcre2_match_data_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -3606,7 +3606,7 @@ extern void pcre2_match_data_free_32 ( pcre2_match_data_32 * )
 **Call shape [`pcre2_match_data_free_32`](../text.lm2#L6570):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_32(input_arg1)
+text.regex\pcre2\pcre2_match_data_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -3634,7 +3634,7 @@ extern void pcre2_match_data_free_8 ( pcre2_match_data_8 * )
 **Call shape [`pcre2_match_data_free_8`](../text.lm2#L6625):**
 
 ```lm2
-text\regex\pcre2\pcre2_match_data_free_8(input_arg1)
+text.regex\pcre2\pcre2_match_data_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_match_data.c:97 (pcre2_match_data_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_data.c&lang=en#line-97)
@@ -3666,7 +3666,7 @@ extern int pcre2_next_match_16 ( pcre2_match_data_16 * , size_t * , uint32_t * )
 **Call shape [`pcre2_next_match_16`](../text.lm2#L5469):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_next_match_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_match_next.c:97 (pcre2_next_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=en#line-97)
@@ -3698,7 +3698,7 @@ extern int pcre2_next_match_32 ( pcre2_match_data_32 * , size_t * , uint32_t * )
 **Call shape [`pcre2_next_match_32`](../text.lm2#L5589):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_next_match_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_match_next.c:97 (pcre2_next_match)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_match_next.c&lang=en#line-97)
@@ -3730,7 +3730,7 @@ extern int pcre2_next_match_8 ( pcre2_match_data_8 * , size_t * , uint32_t * )
 **Call shape [`pcre2_next_match_8`](../text.lm2#L5709):**
 
 ```lm2
-text\regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_next_match_8(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_973b8559d04fec29"></a>
@@ -3740,7 +3740,7 @@ Compare the result of `pcre2_next_match_8` with a reference value `expected` of 
 
 ```lm2
 int:
-    observed := text\regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
+    observed := text.regex\pcre2\pcre2_next_match_8(inputPcre2MatchData81 inputSizeT2 inputUint32T3)
     matches := observed = expected
 ```
 
@@ -3778,7 +3778,7 @@ extern int pcre2_pattern_convert_16 ( PCRE2_SPTR16 , size_t , uint32_t , PCRE2_U
 **Call shape [`pcre2_pattern_convert_16`](../text.lm2#L3991):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_pattern_convert_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -3813,7 +3813,7 @@ extern int pcre2_pattern_convert_32 ( PCRE2_SPTR32 , size_t , uint32_t , PCRE2_U
 **Call shape [`pcre2_pattern_convert_32`](../text.lm2#L4033):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_pattern_convert_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -3848,7 +3848,7 @@ extern int pcre2_pattern_convert_8 ( PCRE2_SPTR8 , size_t , uint32_t , PCRE2_UCH
 **Call shape [`pcre2_pattern_convert_8`](../text.lm2#L4075):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+text.regex\pcre2\pcre2_pattern_convert_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [pcre2_convert.c:1117 (pcre2_pattern_convert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_convert.c&lang=en#line-1117)
@@ -3880,7 +3880,7 @@ extern int pcre2_pattern_info_16 ( const pcre2_code_16 * , uint32_t , void * )
 **Call shape [`pcre2_pattern_info_16`](../text.lm2#L4332):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_pattern_info_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -3912,7 +3912,7 @@ extern int pcre2_pattern_info_32 ( const pcre2_code_32 * , uint32_t , void * )
 **Call shape [`pcre2_pattern_info_32`](../text.lm2#L4487):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_pattern_info_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -3944,7 +3944,7 @@ extern int pcre2_pattern_info_8 ( const pcre2_code_8 * , uint32_t , void * )
 **Call shape [`pcre2_pattern_info_8`](../text.lm2#L4642):**
 
 ```lm2
-text\regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_pattern_info_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_pattern_info.c:62 (pcre2_pattern_info)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_pattern_info.c&lang=en#line-62)
@@ -3979,7 +3979,7 @@ various non-zero codes on failure
 **Call shape [`pcre2_regcomp`](../text.lm2#L5875):**
 
 ```lm2
-text\regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_regcomp(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -4024,7 +4024,7 @@ PCRE2POSIX_EXP_DECL size_t PCRE2_CALL_CONVENTION pcre2_regerror ( int , const re
 **Call shape [`pcre2_regerror`](../text.lm2#L4135):**
 
 ```lm2
-text\regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_regerror(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2posix.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-199)
@@ -4058,7 +4058,7 @@ PCRE2POSIX_EXP_DECL int PCRE2_CALL_CONVENTION pcre2_regexec ( const regex_t * , 
 **Call shape [`pcre2_regexec`](../text.lm2#L4660):**
 
 ```lm2
-text\regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+text.regex\pcre2\pcre2_regexec(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [pcre2posix.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-355)
@@ -4090,7 +4090,7 @@ PCRE2POSIX_EXP_DECL void PCRE2_CALL_CONVENTION pcre2_regfree ( regex_t * )
 **Call shape [`pcre2_regfree`](../text.lm2#L6664):**
 
 ```lm2
-text\regex\pcre2\pcre2_regfree(input_arg1)
+text.regex\pcre2\pcre2_regfree(input_arg1)
 ```
 
 **C implementation:** [pcre2posix.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2posix.c&lang=en#line-255)
@@ -4123,7 +4123,7 @@ extern int32_t pcre2_serialize_decode_16 ( pcre2_code_16 * * , int32_t , const u
 **Call shape [`pcre2_serialize_decode_16`](../text.lm2#L5825):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_serialize_decode_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -4156,7 +4156,7 @@ extern int32_t pcre2_serialize_decode_32 ( pcre2_code_32 * * , int32_t , const u
 **Call shape [`pcre2_serialize_decode_32`](../text.lm2#L5841):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_serialize_decode_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -4189,7 +4189,7 @@ extern int32_t pcre2_serialize_decode_8 ( pcre2_code_8 * * , int32_t , const uin
 **Call shape [`pcre2_serialize_decode_8`](../text.lm2#L5857):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_serialize_decode_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_serialize.c:161 (pcre2_serialize_decode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-161)
@@ -4223,7 +4223,7 @@ extern int32_t pcre2_serialize_encode_16 ( const pcre2_code_16 * * , int32_t , u
 **Call shape [`pcre2_serialize_encode_16`](../text.lm2#L5773):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+text.regex\pcre2\pcre2_serialize_encode_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -4257,7 +4257,7 @@ extern int32_t pcre2_serialize_encode_32 ( const pcre2_code_32 * * , int32_t , u
 **Call shape [`pcre2_serialize_encode_32`](../text.lm2#L5791):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+text.regex\pcre2\pcre2_serialize_encode_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -4291,7 +4291,7 @@ extern int32_t pcre2_serialize_encode_8 ( const pcre2_code_8 * * , int32_t , uin
 **Call shape [`pcre2_serialize_encode_8`](../text.lm2#L5809):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+text.regex\pcre2\pcre2_serialize_encode_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [pcre2_serialize.c:70 (pcre2_serialize_encode)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-70)
@@ -4319,7 +4319,7 @@ extern void pcre2_serialize_free_16 ( uint8_t * )
 **Call shape [`pcre2_serialize_free_16`](../text.lm2#L6673):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_16(input_arg1)
+text.regex\pcre2\pcre2_serialize_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -4347,7 +4347,7 @@ extern void pcre2_serialize_free_32 ( uint8_t * )
 **Call shape [`pcre2_serialize_free_32`](../text.lm2#L6678):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_32(input_arg1)
+text.regex\pcre2\pcre2_serialize_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -4375,7 +4375,7 @@ extern void pcre2_serialize_free_8 ( uint8_t * )
 **Call shape [`pcre2_serialize_free_8`](../text.lm2#L6683):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_free_8(input_arg1)
+text.regex\pcre2\pcre2_serialize_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_serialize.c:286 (pcre2_serialize_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-286)
@@ -4405,7 +4405,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_16 ( const uint8_t * )
 **Call shape [`pcre2_serialize_get_number_of_codes_16`](../text.lm2#L3939):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
+text.regex\pcre2\pcre2_serialize_get_number_of_codes_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-268)
@@ -4435,7 +4435,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_32 ( const uint8_t * )
 **Call shape [`pcre2_serialize_get_number_of_codes_32`](../text.lm2#L3944):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
+text.regex\pcre2\pcre2_serialize_get_number_of_codes_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_serialize.c:268 (pcre2_serialize_get_number_of_codes)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_serialize.c&lang=en#line-268)
@@ -4465,7 +4465,7 @@ extern int32_t pcre2_serialize_get_number_of_codes_8 ( const uint8_t * )
 **Call shape [`pcre2_serialize_get_number_of_codes_8`](../text.lm2#L3949):**
 
 ```lm2
-text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
+text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 ```
 
 <a id="worked-capi_5be393a8d5a237f2"></a>
@@ -4474,7 +4474,7 @@ text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(input_arg1)
 Compare the result of `pcre2_serialize_get_number_of_codes_8` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :int32_t text\regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
+measured :int32_t text.regex\pcre2\pcre2_serialize_get_number_of_codes_8(inputUint8TPtr1)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -4508,7 +4508,7 @@ extern int pcre2_set_bsr_16 ( pcre2_compile_context_16 * , uint32_t )
 **Call shape [`pcre2_set_bsr_16`](../text.lm2#L4752):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_bsr_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -4539,7 +4539,7 @@ extern int pcre2_set_bsr_32 ( pcre2_compile_context_32 * , uint32_t )
 **Call shape [`pcre2_set_bsr_32`](../text.lm2#L4838):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_bsr_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -4570,7 +4570,7 @@ extern int pcre2_set_bsr_8 ( pcre2_compile_context_8 * , uint32_t )
 **Call shape [`pcre2_set_bsr_8`](../text.lm2#L4924):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_bsr_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:334 (pcre2_set_bsr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-334)
@@ -4602,7 +4602,7 @@ extern int pcre2_set_callout_16 ( pcre2_match_context_16 * , int ( * ) ( pcre2_c
 **Call shape [`pcre2_set_callout_16`](../text.lm2#L5075):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -4634,7 +4634,7 @@ extern int pcre2_set_callout_32 ( pcre2_match_context_32 * , int ( * ) ( pcre2_c
 **Call shape [`pcre2_set_callout_32`](../text.lm2#L5191):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -4666,7 +4666,7 @@ extern int pcre2_set_callout_8 ( pcre2_match_context_8 * , int ( * ) ( pcre2_cal
 **Call shape [`pcre2_set_callout_8`](../text.lm2#L5307):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:447 (pcre2_set_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-447)
@@ -4697,7 +4697,7 @@ extern int pcre2_set_character_tables_16 ( pcre2_compile_context_16 * , const ui
 **Call shape [`pcre2_set_character_tables_16`](../text.lm2#L4708):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_character_tables_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -4728,7 +4728,7 @@ extern int pcre2_set_character_tables_32 ( pcre2_compile_context_32 * , const ui
 **Call shape [`pcre2_set_character_tables_32`](../text.lm2#L4794):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_character_tables_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -4759,7 +4759,7 @@ extern int pcre2_set_character_tables_8 ( pcre2_compile_context_8 * , const uint
 **Call shape [`pcre2_set_character_tables_8`](../text.lm2#L4880):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_character_tables_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:326 (pcre2_set_character_tables)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-326)
@@ -4790,7 +4790,7 @@ extern int pcre2_set_compile_extra_options_16 ( pcre2_compile_context_16 * , uin
 **Call shape [`pcre2_set_compile_extra_options_16`](../text.lm2#L4758):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_compile_extra_options_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -4821,7 +4821,7 @@ extern int pcre2_set_compile_extra_options_32 ( pcre2_compile_context_32 * , uin
 **Call shape [`pcre2_set_compile_extra_options_32`](../text.lm2#L4844):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_compile_extra_options_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -4852,7 +4852,7 @@ extern int pcre2_set_compile_extra_options_8 ( pcre2_compile_context_8 * , uint3
 **Call shape [`pcre2_set_compile_extra_options_8`](../text.lm2#L4930):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_compile_extra_options_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:396 (pcre2_set_compile_extra_options)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-396)
@@ -4884,7 +4884,7 @@ extern int pcre2_set_compile_recursion_guard_16 ( pcre2_compile_context_16 * , i
 **Call shape [`pcre2_set_compile_recursion_guard_16`](../text.lm2#L4722):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_compile_recursion_guard_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -4916,7 +4916,7 @@ extern int pcre2_set_compile_recursion_guard_32 ( pcre2_compile_context_32 * , i
 **Call shape [`pcre2_set_compile_recursion_guard_32`](../text.lm2#L4808):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_compile_recursion_guard_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -4948,7 +4948,7 @@ extern int pcre2_set_compile_recursion_guard_8 ( pcre2_compile_context_8 * , int
 **Call shape [`pcre2_set_compile_recursion_guard_8`](../text.lm2#L4894):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_compile_recursion_guard_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:403 (pcre2_set_compile_recursion_guard)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-403)
@@ -4979,7 +4979,7 @@ extern int pcre2_set_depth_limit_16 ( pcre2_match_context_16 * , uint32_t )
 **Call shape [`pcre2_set_depth_limit_16`](../text.lm2#L5145):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_depth_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -5010,7 +5010,7 @@ extern int pcre2_set_depth_limit_32 ( pcre2_match_context_32 * , uint32_t )
 **Call shape [`pcre2_set_depth_limit_32`](../text.lm2#L5261):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_depth_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -5041,7 +5041,7 @@ extern int pcre2_set_depth_limit_8 ( pcre2_match_context_8 * , uint32_t )
 **Call shape [`pcre2_set_depth_limit_8`](../text.lm2#L5377):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_depth_limit_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:491 (pcre2_set_depth_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-491)
@@ -5072,7 +5072,7 @@ extern int pcre2_set_glob_escape_16 ( pcre2_convert_context_16 * , uint32_t )
 **Call shape [`pcre2_set_glob_escape_16`](../text.lm2#L4967):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_escape_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -5103,7 +5103,7 @@ extern int pcre2_set_glob_escape_32 ( pcre2_convert_context_32 * , uint32_t )
 **Call shape [`pcre2_set_glob_escape_32`](../text.lm2#L4987):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_escape_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -5134,7 +5134,7 @@ extern int pcre2_set_glob_escape_8 ( pcre2_convert_context_8 * , uint32_t )
 **Call shape [`pcre2_set_glob_escape_8`](../text.lm2#L5007):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_escape_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:548 (pcre2_set_glob_escape)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-548)
@@ -5165,7 +5165,7 @@ extern int pcre2_set_glob_separator_16 ( pcre2_convert_context_16 * , uint32_t )
 **Call shape [`pcre2_set_glob_separator_16`](../text.lm2#L4974):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_separator_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -5196,7 +5196,7 @@ extern int pcre2_set_glob_separator_32 ( pcre2_convert_context_32 * , uint32_t )
 **Call shape [`pcre2_set_glob_separator_32`](../text.lm2#L4994):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_separator_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -5227,7 +5227,7 @@ extern int pcre2_set_glob_separator_8 ( pcre2_convert_context_8 * , uint32_t )
 **Call shape [`pcre2_set_glob_separator_8`](../text.lm2#L5014):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_glob_separator_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:529 (pcre2_set_glob_separator)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-529)
@@ -5258,7 +5258,7 @@ extern int pcre2_set_heap_limit_16 ( pcre2_match_context_16 * , uint32_t )
 **Call shape [`pcre2_set_heap_limit_16`](../text.lm2#L5151):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_heap_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-477)
@@ -5289,7 +5289,7 @@ extern int pcre2_set_heap_limit_32 ( pcre2_match_context_32 * , uint32_t )
 **Call shape [`pcre2_set_heap_limit_32`](../text.lm2#L5267):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_heap_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:477 (pcre2_set_heap_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-477)
@@ -5320,7 +5320,7 @@ extern int pcre2_set_heap_limit_8 ( pcre2_match_context_8 * , uint32_t )
 **Call shape [`pcre2_set_heap_limit_8`](../text.lm2#L5383):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_heap_limit_8(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_569b3ecf5fe62978"></a>
@@ -5330,7 +5330,7 @@ Compare the result of `pcre2_set_heap_limit_8` with a reference value `expected`
 
 ```lm2
 int:
-    observed := text\regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
+    observed := text.regex\pcre2\pcre2_set_heap_limit_8(inputPcre2MatchContext81 inputUint32T2)
     matches := observed = expected
 ```
 
@@ -5364,7 +5364,7 @@ extern int pcre2_set_match_limit_16 ( pcre2_match_context_16 * , uint32_t )
 **Call shape [`pcre2_set_match_limit_16`](../text.lm2#L5157):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_match_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:484 (pcre2_set_match_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-484)
@@ -5395,7 +5395,7 @@ extern int pcre2_set_match_limit_32 ( pcre2_match_context_32 * , uint32_t )
 **Call shape [`pcre2_set_match_limit_32`](../text.lm2#L5273):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_match_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:484 (pcre2_set_match_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-484)
@@ -5426,7 +5426,7 @@ extern int pcre2_set_match_limit_8 ( pcre2_match_context_8 * , uint32_t )
 **Call shape [`pcre2_set_match_limit_8`](../text.lm2#L5389):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_match_limit_8(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_dafba33fdb91c090"></a>
@@ -5436,7 +5436,7 @@ Compare the result of `pcre2_set_match_limit_8` with a reference value `expected
 
 ```lm2
 int:
-    observed := text\regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
+    observed := text.regex\pcre2\pcre2_set_match_limit_8(inputPcre2MatchContext81 inputUint32T2)
     matches := observed = expected
 ```
 
@@ -5470,7 +5470,7 @@ extern int pcre2_set_max_pattern_compiled_length_16 ( pcre2_compile_context_16 *
 **Call shape [`pcre2_set_max_pattern_compiled_length_16`](../text.lm2#L4734):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_compiled_length_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -5501,7 +5501,7 @@ extern int pcre2_set_max_pattern_compiled_length_32 ( pcre2_compile_context_32 *
 **Call shape [`pcre2_set_max_pattern_compiled_length_32`](../text.lm2#L4820):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_compiled_length_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -5532,7 +5532,7 @@ extern int pcre2_set_max_pattern_compiled_length_8 ( pcre2_compile_context_8 * ,
 **Call shape [`pcre2_set_max_pattern_compiled_length_8`](../text.lm2#L4906):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_compiled_length_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:356 (pcre2_set_max_pattern_compiled_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-356)
@@ -5563,7 +5563,7 @@ extern int pcre2_set_max_pattern_length_16 ( pcre2_compile_context_16 * , size_t
 **Call shape [`pcre2_set_max_pattern_length_16`](../text.lm2#L4740):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_length_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-349)
@@ -5594,7 +5594,7 @@ extern int pcre2_set_max_pattern_length_32 ( pcre2_compile_context_32 * , size_t
 **Call shape [`pcre2_set_max_pattern_length_32`](../text.lm2#L4826):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_length_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:349 (pcre2_set_max_pattern_length)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-349)
@@ -5625,7 +5625,7 @@ extern int pcre2_set_max_pattern_length_8 ( pcre2_compile_context_8 * , size_t )
 **Call shape [`pcre2_set_max_pattern_length_8`](../text.lm2#L4912):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_pattern_length_8(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_fe4106436edcfb85"></a>
@@ -5635,7 +5635,7 @@ Compare the result of `pcre2_set_max_pattern_length_8` with a reference value `e
 
 ```lm2
 int:
-    observed := text\regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
+    observed := text.regex\pcre2\pcre2_set_max_pattern_length_8(inputPcre2CompileContext81 inputSizeT2)
     matches := observed = expected
 ```
 
@@ -5669,7 +5669,7 @@ extern int pcre2_set_max_varlookbehind_16 ( pcre2_compile_context_16 * , uint32_
 **Call shape [`pcre2_set_max_varlookbehind_16`](../text.lm2#L4764):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_varlookbehind_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -5700,7 +5700,7 @@ extern int pcre2_set_max_varlookbehind_32 ( pcre2_compile_context_32 * , uint32_
 **Call shape [`pcre2_set_max_varlookbehind_32`](../text.lm2#L4850):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_varlookbehind_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -5731,7 +5731,7 @@ extern int pcre2_set_max_varlookbehind_8 ( pcre2_compile_context_8 * , uint32_t 
 **Call shape [`pcre2_set_max_varlookbehind_8`](../text.lm2#L4936):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_max_varlookbehind_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:382 (pcre2_set_max_varlookbehind)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-382)
@@ -5762,7 +5762,7 @@ extern int pcre2_set_newline_16 ( pcre2_compile_context_16 * , uint32_t )
 **Call shape [`pcre2_set_newline_16`](../text.lm2#L4770):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_newline_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -5793,7 +5793,7 @@ extern int pcre2_set_newline_32 ( pcre2_compile_context_32 * , uint32_t )
 **Call shape [`pcre2_set_newline_32`](../text.lm2#L4856):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_newline_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -5824,7 +5824,7 @@ extern int pcre2_set_newline_8 ( pcre2_compile_context_8 * , uint32_t )
 **Call shape [`pcre2_set_newline_8`](../text.lm2#L4942):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_newline_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:363 (pcre2_set_newline)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-363)
@@ -5855,7 +5855,7 @@ extern int pcre2_set_offset_limit_16 ( pcre2_match_context_16 * , size_t )
 **Call shape [`pcre2_set_offset_limit_16`](../text.lm2#L5133):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_offset_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -5886,7 +5886,7 @@ extern int pcre2_set_offset_limit_32 ( pcre2_match_context_32 * , size_t )
 **Call shape [`pcre2_set_offset_limit_32`](../text.lm2#L5249):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_offset_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -5917,7 +5917,7 @@ extern int pcre2_set_offset_limit_8 ( pcre2_match_context_8 * , size_t )
 **Call shape [`pcre2_set_offset_limit_8`](../text.lm2#L5365):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_offset_limit_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:498 (pcre2_set_offset_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-498)
@@ -5948,7 +5948,7 @@ extern int pcre2_set_optimize_16 ( pcre2_compile_context_16 * , uint32_t )
 **Call shape [`pcre2_set_optimize_16`](../text.lm2#L4776):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_optimize_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -5979,7 +5979,7 @@ extern int pcre2_set_optimize_32 ( pcre2_compile_context_32 * , uint32_t )
 **Call shape [`pcre2_set_optimize_32`](../text.lm2#L4862):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_optimize_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -6010,7 +6010,7 @@ extern int pcre2_set_optimize_8 ( pcre2_compile_context_8 * , uint32_t )
 **Call shape [`pcre2_set_optimize_8`](../text.lm2#L4948):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_optimize_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:412 (pcre2_set_optimize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-412)
@@ -6041,7 +6041,7 @@ extern int pcre2_set_parens_nest_limit_16 ( pcre2_compile_context_16 * , uint32_
 **Call shape [`pcre2_set_parens_nest_limit_16`](../text.lm2#L4782):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_parens_nest_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -6072,7 +6072,7 @@ extern int pcre2_set_parens_nest_limit_32 ( pcre2_compile_context_32 * , uint32_
 **Call shape [`pcre2_set_parens_nest_limit_32`](../text.lm2#L4868):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_parens_nest_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -6103,7 +6103,7 @@ extern int pcre2_set_parens_nest_limit_8 ( pcre2_compile_context_8 * , uint32_t 
 **Call shape [`pcre2_set_parens_nest_limit_8`](../text.lm2#L4954):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_parens_nest_limit_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:389 (pcre2_set_parens_nest_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-389)
@@ -6134,7 +6134,7 @@ extern int pcre2_set_recursion_limit_16 ( pcre2_match_context_16 * , uint32_t )
 **Call shape [`pcre2_set_recursion_limit_16`](../text.lm2#L5163):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_recursion_limit_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -6165,7 +6165,7 @@ extern int pcre2_set_recursion_limit_32 ( pcre2_match_context_32 * , uint32_t )
 **Call shape [`pcre2_set_recursion_limit_32`](../text.lm2#L5279):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_recursion_limit_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -6196,7 +6196,7 @@ extern int pcre2_set_recursion_limit_8 ( pcre2_match_context_8 * , uint32_t )
 **Call shape [`pcre2_set_recursion_limit_8`](../text.lm2#L5395):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_set_recursion_limit_8(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_context.c:508 (pcre2_set_recursion_limit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-508)
@@ -6229,7 +6229,7 @@ extern int pcre2_set_recursion_memory_management_16 ( pcre2_match_context_16 * ,
 **Call shape [`pcre2_set_recursion_memory_management_16`](../text.lm2#L5091):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_set_recursion_memory_management_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -6262,7 +6262,7 @@ extern int pcre2_set_recursion_memory_management_32 ( pcre2_match_context_32 * ,
 **Call shape [`pcre2_set_recursion_memory_management_32`](../text.lm2#L5207):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_set_recursion_memory_management_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -6295,7 +6295,7 @@ extern int pcre2_set_recursion_memory_management_8 ( pcre2_match_context_8 * , v
 **Call shape [`pcre2_set_recursion_memory_management_8`](../text.lm2#L5323):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_set_recursion_memory_management_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_context.c:514 (pcre2_set_recursion_memory_management)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-514)
@@ -6327,7 +6327,7 @@ extern int pcre2_set_substitute_callout_16 ( pcre2_match_context_16 * , int ( * 
 **Call shape [`pcre2_set_substitute_callout_16`](../text.lm2#L5106):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-456)
@@ -6359,7 +6359,7 @@ extern int pcre2_set_substitute_callout_32 ( pcre2_match_context_32 * , int ( * 
 **Call shape [`pcre2_set_substitute_callout_32`](../text.lm2#L5222):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:456 (pcre2_set_substitute_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-456)
@@ -6391,7 +6391,7 @@ extern int pcre2_set_substitute_callout_8 ( pcre2_match_context_8 * , int ( * ) 
 **Call shape [`pcre2_set_substitute_callout_8`](../text.lm2#L5338):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_b56faff9bfddc8d7"></a>
@@ -6401,7 +6401,7 @@ Compare the result of `pcre2_set_substitute_callout_8` with a reference value `e
 
 ```lm2
 int:
-    observed := text\regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
+    observed := text.regex\pcre2\pcre2_set_substitute_callout_8(inputPcre2MatchContext81 inputPcre2SetSubstituteCallout8Arg2Callback2 arg3)
     matches := observed = expected
 ```
 
@@ -6436,7 +6436,7 @@ extern int pcre2_set_substitute_case_callout_16 ( pcre2_match_context_16 * , siz
 **Call shape [`pcre2_set_substitute_case_callout_16`](../text.lm2#L5121):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_case_callout_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -6468,7 +6468,7 @@ extern int pcre2_set_substitute_case_callout_32 ( pcre2_match_context_32 * , siz
 **Call shape [`pcre2_set_substitute_case_callout_32`](../text.lm2#L5237):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_case_callout_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -6500,7 +6500,7 @@ extern int pcre2_set_substitute_case_callout_8 ( pcre2_match_context_8 * , size_
 **Call shape [`pcre2_set_substitute_case_callout_8`](../text.lm2#L5353):**
 
 ```lm2
-text\regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_set_substitute_case_callout_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_context.c:466 (pcre2_set_substitute_case_callout)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_context.c&lang=en#line-466)
@@ -6540,7 +6540,7 @@ extern int pcre2_substitute_16 ( const pcre2_code_16 * , PCRE2_SPTR16 , size_t ,
 **Call shape [`pcre2_substitute_16`](../text.lm2#L4259):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+text.regex\pcre2\pcre2_substitute_16(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -6580,7 +6580,7 @@ extern int pcre2_substitute_32 ( const pcre2_code_32 * , PCRE2_SPTR32 , size_t ,
 **Call shape [`pcre2_substitute_32`](../text.lm2#L4446):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+text.regex\pcre2\pcre2_substitute_32(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -6620,7 +6620,7 @@ extern int pcre2_substitute_8 ( const pcre2_code_8 * , PCRE2_SPTR8 , size_t , si
 **Call shape [`pcre2_substitute_8`](../text.lm2#L4569):**
 
 ```lm2
-text\regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
+text.regex\pcre2\pcre2_substitute_8(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_arg11)
 ```
 
 **C implementation:** [pcre2_substitute.c:743 (pcre2_substitute)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substitute.c&lang=en#line-743)
@@ -6653,7 +6653,7 @@ extern int pcre2_substring_copy_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16
 **Call shape [`pcre2_substring_copy_byname_16`](../text.lm2#L5411):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -6686,7 +6686,7 @@ extern int pcre2_substring_copy_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32
 **Call shape [`pcre2_substring_copy_byname_32`](../text.lm2#L5531):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -6719,7 +6719,7 @@ extern int pcre2_substring_copy_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , 
 **Call shape [`pcre2_substring_copy_byname_8`](../text.lm2#L5651):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:69 (pcre2_substring_copy_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-69)
@@ -6752,7 +6752,7 @@ extern int pcre2_substring_copy_bynumber_16 ( pcre2_match_data_16 * , uint32_t ,
 **Call shape [`pcre2_substring_copy_bynumber_16`](../text.lm2#L5485):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -6785,7 +6785,7 @@ extern int pcre2_substring_copy_bynumber_32 ( pcre2_match_data_32 * , uint32_t ,
 **Call shape [`pcre2_substring_copy_bynumber_32`](../text.lm2#L5605):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -6818,7 +6818,7 @@ extern int pcre2_substring_copy_bynumber_8 ( pcre2_match_data_8 * , uint32_t , P
 **Call shape [`pcre2_substring_copy_bynumber_8`](../text.lm2#L5725):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_copy_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:117 (pcre2_substring_copy_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-117)
@@ -6846,7 +6846,7 @@ extern void pcre2_substring_free_16 ( PCRE2_UCHAR16 * )
 **Call shape [`pcre2_substring_free_16`](../text.lm2#L5988):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_16(input_arg1)
+text.regex\pcre2\pcre2_substring_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -6874,7 +6874,7 @@ extern void pcre2_substring_free_32 ( PCRE2_UCHAR32 * )
 **Call shape [`pcre2_substring_free_32`](../text.lm2#L6002):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_32(input_arg1)
+text.regex\pcre2\pcre2_substring_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -6902,7 +6902,7 @@ extern void pcre2_substring_free_8 ( PCRE2_UCHAR8 * )
 **Call shape [`pcre2_substring_free_8`](../text.lm2#L6016):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_free_8(input_arg1)
+text.regex\pcre2\pcre2_substring_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:238 (pcre2_substring_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-238)
@@ -6935,7 +6935,7 @@ extern int pcre2_substring_get_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR16 
 **Call shape [`pcre2_substring_get_byname_16`](../text.lm2#L5427):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_byname_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -6968,7 +6968,7 @@ extern int pcre2_substring_get_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR32 
 **Call shape [`pcre2_substring_get_byname_32`](../text.lm2#L5547):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_byname_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -7001,7 +7001,7 @@ extern int pcre2_substring_get_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 , P
 **Call shape [`pcre2_substring_get_byname_8`](../text.lm2#L5667):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_byname_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:157 (pcre2_substring_get_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-157)
@@ -7034,7 +7034,7 @@ extern int pcre2_substring_get_bynumber_16 ( pcre2_match_data_16 * , uint32_t , 
 **Call shape [`pcre2_substring_get_bynumber_16`](../text.lm2#L5501):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_bynumber_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -7067,7 +7067,7 @@ extern int pcre2_substring_get_bynumber_32 ( pcre2_match_data_32 * , uint32_t , 
 **Call shape [`pcre2_substring_get_bynumber_32`](../text.lm2#L5621):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_bynumber_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -7100,7 +7100,7 @@ extern int pcre2_substring_get_bynumber_8 ( pcre2_match_data_8 * , uint32_t , PC
 **Call shape [`pcre2_substring_get_bynumber_8`](../text.lm2#L5741):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_get_bynumber_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:205 (pcre2_substring_get_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-205)
@@ -7132,7 +7132,7 @@ extern int pcre2_substring_length_byname_16 ( pcre2_match_data_16 * , PCRE2_SPTR
 **Call shape [`pcre2_substring_length_byname_16`](../text.lm2#L5441):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_byname_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -7164,7 +7164,7 @@ extern int pcre2_substring_length_byname_32 ( pcre2_match_data_32 * , PCRE2_SPTR
 **Call shape [`pcre2_substring_length_byname_32`](../text.lm2#L5561):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_byname_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -7196,7 +7196,7 @@ extern int pcre2_substring_length_byname_8 ( pcre2_match_data_8 * , PCRE2_SPTR8 
 **Call shape [`pcre2_substring_length_byname_8`](../text.lm2#L5681):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_byname_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:265 (pcre2_substring_length_byname)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-265)
@@ -7228,7 +7228,7 @@ extern int pcre2_substring_length_bynumber_16 ( pcre2_match_data_16 * , uint32_t
 **Call shape [`pcre2_substring_length_bynumber_16`](../text.lm2#L5515):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_bynumber_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -7260,7 +7260,7 @@ extern int pcre2_substring_length_bynumber_32 ( pcre2_match_data_32 * , uint32_t
 **Call shape [`pcre2_substring_length_bynumber_32`](../text.lm2#L5635):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_bynumber_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -7292,7 +7292,7 @@ extern int pcre2_substring_length_bynumber_8 ( pcre2_match_data_8 * , uint32_t ,
 **Call shape [`pcre2_substring_length_bynumber_8`](../text.lm2#L5755):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_length_bynumber_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:313 (pcre2_substring_length_bynumber)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-313)
@@ -7320,7 +7320,7 @@ extern void pcre2_substring_list_free_16 ( PCRE2_UCHAR16 * * )
 **Call shape [`pcre2_substring_list_free_16`](../text.lm2#L6634):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_16(input_arg1)
+text.regex\pcre2\pcre2_substring_list_free_16(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -7348,7 +7348,7 @@ extern void pcre2_substring_list_free_32 ( PCRE2_UCHAR32 * * )
 **Call shape [`pcre2_substring_list_free_32`](../text.lm2#L6643):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_32(input_arg1)
+text.regex\pcre2\pcre2_substring_list_free_32(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -7376,7 +7376,7 @@ extern void pcre2_substring_list_free_8 ( PCRE2_UCHAR8 * * )
 **Call shape [`pcre2_substring_list_free_8`](../text.lm2#L6652):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_free_8(input_arg1)
+text.regex\pcre2\pcre2_substring_list_free_8(input_arg1)
 ```
 
 **C implementation:** [pcre2_substring.c:452 (pcre2_substring_list_free)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-452)
@@ -7408,7 +7408,7 @@ extern int pcre2_substring_list_get_16 ( pcre2_match_data_16 * , PCRE2_UCHAR16 *
 **Call shape [`pcre2_substring_list_get_16`](../text.lm2#L5455):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_list_get_16(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -7440,7 +7440,7 @@ extern int pcre2_substring_list_get_32 ( pcre2_match_data_32 * , PCRE2_UCHAR32 *
 **Call shape [`pcre2_substring_list_get_32`](../text.lm2#L5575):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_list_get_32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -7472,7 +7472,7 @@ extern int pcre2_substring_list_get_8 ( pcre2_match_data_8 * , PCRE2_UCHAR8 * * 
 **Call shape [`pcre2_substring_list_get_8`](../text.lm2#L5695):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
+text.regex\pcre2\pcre2_substring_list_get_8(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [pcre2_substring.c:379 (pcre2_substring_list_get)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-379)
@@ -7505,7 +7505,7 @@ extern int pcre2_substring_nametable_scan_16 ( const pcre2_code_16 * , PCRE2_SPT
 **Call shape [`pcre2_substring_nametable_scan_16`](../text.lm2#L4204):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_nametable_scan_16(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -7538,7 +7538,7 @@ extern int pcre2_substring_nametable_scan_32 ( const pcre2_code_32 * , PCRE2_SPT
 **Call shape [`pcre2_substring_nametable_scan_32`](../text.lm2#L4359):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_nametable_scan_32(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -7571,7 +7571,7 @@ extern int pcre2_substring_nametable_scan_8 ( const pcre2_code_8 * , PCRE2_SPTR8
 **Call shape [`pcre2_substring_nametable_scan_8`](../text.lm2#L4514):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
+text.regex\pcre2\pcre2_substring_nametable_scan_8(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [pcre2_substring.c:487 (pcre2_substring_nametable_scan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-487)
@@ -7602,7 +7602,7 @@ extern int pcre2_substring_number_from_name_16 ( const pcre2_code_16 * , PCRE2_S
 **Call shape [`pcre2_substring_number_from_name_16`](../text.lm2#L4189):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_substring_number_from_name_16(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-548)
@@ -7633,7 +7633,7 @@ extern int pcre2_substring_number_from_name_32 ( const pcre2_code_32 * , PCRE2_S
 **Call shape [`pcre2_substring_number_from_name_32`](../text.lm2#L4344):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_substring_number_from_name_32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [pcre2_substring.c:548 (pcre2_substring_number_from_name)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcre2%2Fsrc%2Fpcre2_substring.c&lang=en#line-548)
@@ -7664,7 +7664,7 @@ extern int pcre2_substring_number_from_name_8 ( const pcre2_code_8 * , PCRE2_SPT
 **Call shape [`pcre2_substring_number_from_name_8`](../text.lm2#L4499):**
 
 ```lm2
-text\regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
+text.regex\pcre2\pcre2_substring_number_from_name_8(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_5cae0161a2c56c27"></a>
@@ -7674,7 +7674,7 @@ A capture group in the regular expression has a unique name. Look up its number 
 
 ```lm2
 int:
-    groupNumber := text\regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
+    groupNumber := text.regex\pcre2\pcre2_substring_number_from_name_8(pattern groupName)
     found := groupNumber > 0
 ```
 

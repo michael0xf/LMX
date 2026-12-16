@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Скалярное произведение сводит пару векторов к одному значению; векторная арифметика сохраняет набор элементов; матричное умножение суммирует произведения по общей размерности. Размеры и вещественный или комплексный тип задаются выбранным семейством.
 
@@ -41,7 +41,7 @@ MatrixProduct:
 
 Например, произведение матрицы 2 × 3 на матрицу 3 × 4 имеет размер 2 × 4. Общая размерность `inner` равна 3. В `z` нужно место для восьми чисел. Сам метод возвращает код состояния.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87521c170ed40a54).
+[`audio.dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87521c170ed40a54).
 
 <a id="purpose-vector-math"></a>
 ## Векторные и матричные вычисления
@@ -57,14 +57,14 @@ MatrixProduct:
 | `_y` | Место для одного скалярного или комплексного результата произведения. |
 | `_select` | Выбор реализации вычисления скалярного произведения. |
 
-- [`audio\dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181)
+- [`audio.dsp\dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`dotprod_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_copy(input__q)
   ```
 
   <a id="worked-capi_16df1114383b8a79"></a>
@@ -74,10 +74,10 @@ MatrixProduct:
 
   ```lm2
   ReadDotprodCccfCopy:
-      _q :audio\dsp\liquid_dsp\dotprod_cccf
-      return: audio\dsp\liquid_dsp\dotprod_cccf
+      _q :audio.dsp\liquid_dsp\dotprod_cccf
+      return: audio.dsp\liquid_dsp\dotprod_cccf
       run:
-          return: audio\dsp\liquid_dsp\dotprod_cccf_copy(_q)
+          return: audio.dsp\liquid_dsp\dotprod_cccf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `dotprod_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -92,14 +92,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063)
+- [`audio.dsp\dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063)
 
   Создать object векторного скалярного произведения
 
   **Форма вызова [`dotprod_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_create(input__v input__n)
   ```
 
   **Реализация C:** [dotprod.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-178)
@@ -112,14 +112,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070)
+- [`audio.dsp\dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
   **Форма вызова [`dotprod_cccf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L21070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_create_rev(input__v input__n)
   ```
 
   **Реализация C:** [dotprod.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-185)
@@ -132,14 +132,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191)
+- [`audio.dsp\dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
   **Форма вызова [`dotprod_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6191):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [dotprod.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-253)
@@ -152,14 +152,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030)
+- [`audio.dsp\dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030)
 
   Выполнить скалярное произведение во входном array
 
   **Форма вызова [`dotprod_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11030):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [dotprod.proto.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-313)
@@ -172,14 +172,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197)
+- [`audio.dsp\dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
   **Форма вызова [`dotprod_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_cccf_print(input__q)
   ```
 
   **Реализация C:** [dotprod.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-269)
@@ -192,14 +192,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046)
+- [`audio.dsp\dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
   **Форма вызова [`dotprod_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_recreate(input__q input__v input__n)
   ```
 
   **Реализация C:** [dotprod.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-195)
@@ -212,14 +212,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056)
+- [`audio.dsp\dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
   **Форма вызова [`dotprod_cccf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_cccf_recreate_rev(input__q input__v input__n)
   ```
 
   **Реализация C:** [dotprod.proto.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-207)
@@ -232,14 +232,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927)
+- [`audio.dsp\dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
   **Форма вызова [`dotprod_cccf_run`](../../docs/core_catalog/bindings/audio.lm2#L20927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_run(input__v input__x input__n input__y)
   ```
 
   **Реализация C:** [dotprod.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-67)
@@ -252,14 +252,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937)
+- [`audio.dsp\dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
   **Форма вызова [`dotprod_cccf_run4`](../../docs/core_catalog/bindings/audio.lm2#L20937):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_cccf_run4(input__v input__x input__n input__y)
   ```
 
   **Реализация C:** [dotprod.proto.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-89)
@@ -272,14 +272,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016)
+- [`audio.dsp\dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
   **Форма вызова [`dotprod_cccf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_cccf_runtime_select(input__q input__select)
   ```
 
   **Реализация C:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-276)
@@ -292,14 +292,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208)
+- [`audio.dsp\dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`dotprod_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_copy(input__q)
   ```
 
   **Реализация C:** [dotprod.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-216)
@@ -312,14 +312,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353)
+- [`audio.dsp\dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353)
 
   Создать object векторного скалярного произведения
 
   **Форма вызова [`dotprod_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_create(input__v input__n)
   ```
 
   **Реализация C:** [dotprod_crcf.av.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-131)
@@ -332,14 +332,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360)
+- [`audio.dsp\dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
   **Форма вызова [`dotprod_crcf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_create_rev(input__v input__n)
   ```
 
   **Реализация C:** [dotprod_crcf.av.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-137)
@@ -352,14 +352,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218)
+- [`audio.dsp\dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
   **Форма вызова [`dotprod_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_destroy(input__q)
   ```
 
   <details>
@@ -379,14 +379,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110)
+- [`audio.dsp\dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110)
 
   Выполнить скалярное произведение во входном array
 
   **Форма вызова [`dotprod_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [dotprod_crcf.av.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-187)
@@ -399,14 +399,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224)
+- [`audio.dsp\dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
   **Форма вызова [`dotprod_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_crcf_print(input__q)
   ```
 
   <details>
@@ -426,14 +426,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086)
+- [`audio.dsp\dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
   **Форма вызова [`dotprod_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11086):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_recreate(input__q input__v input__n)
   ```
 
   <details>
@@ -453,14 +453,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096)
+- [`audio.dsp\dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
   **Форма вызова [`dotprod_crcf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_crcf_recreate_rev(input__q input__v input__n)
   ```
 
   <details>
@@ -480,14 +480,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246)
+- [`audio.dsp\dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
   **Форма вызова [`dotprod_crcf_run`](../../docs/core_catalog/bindings/audio.lm2#L19246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_run(input__v input__x input__n input__y)
   ```
 
   **Реализация C:** [dotprod_crcf.av.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-41)
@@ -500,14 +500,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256)
+- [`audio.dsp\dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
   **Форма вызова [`dotprod_crcf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_crcf_run4(input__v input__x input__n input__y)
   ```
 
   **Реализация C:** [dotprod_crcf.av.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_crcf.av.c&lang=ru#line-59)
@@ -520,14 +520,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070)
+- [`audio.dsp\dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
   **Форма вызова [`dotprod_crcf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_crcf_runtime_select(input__q input__select)
   ```
 
   **Реализация C:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-276)
@@ -540,14 +540,14 @@ MatrixProduct:
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235)
+- [`audio.dsp\dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`dotprod_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6235):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [dotprod.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-216)
@@ -560,14 +560,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372)
+- [`audio.dsp\dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372)
 
   Создать object векторного скалярного произведения
 
   **Форма вызова [`dotprod_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19372):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_create(input__v input__n)
   ```
 
   **Реализация C:** [dotprod_rrrf.av.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-126)
@@ -580,14 +580,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379)
+- [`audio.dsp\dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379)
 
   Создайте векторный object скалярного произведения с коэффициентами, обращенными во времени
 
   **Форма вызова [`dotprod_rrrf_create_rev`](../../docs/core_catalog/bindings/audio.lm2#L19379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_create_rev(input__v input__n)
   ```
 
   **Реализация C:** [dotprod_rrrf.av.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod_rrrf.av.c&lang=ru#line-132)
@@ -600,14 +600,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245)
+- [`audio.dsp\dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245)
 
   Уничтожить object dotprod, освободив всю внутреннюю memory.
 
   **Форма вызова [`dotprod_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_destroy(input__q)
   ```
 
   <details>
@@ -627,14 +627,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138)
+- [`audio.dsp\dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138)
 
   Выполнить скалярное произведение во входном array
 
   **Форма вызова [`dotprod_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_execute(input__q input__x input__y)
   ```
 
   <details>
@@ -670,11 +670,11 @@ MatrixProduct:
               weights := [0.25, 0.5, 0.25]
               samples := [2, 4, 6]
           result :float
-          filter :audio\dsp\liquid_dsp\dotprod_rrrf audio\dsp\dotprod_rrrf_create(@weights[0] 3)
+          filter :audio.dsp\liquid_dsp\dotprod_rrrf audio.dsp\dotprod_rrrf_create(@weights[0] 3)
           Standard\assert(filter != 0)
-          Standard\assert(audio\dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_execute(filter @samples[0] @result) = LiquidDspNative\okay())
           Standard\assert(result = 4)
-          Standard\assert(audio\dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
+          Standard\assert(audio.dsp\dotprod_rrrf_destroy(filter) = LiquidDspNative\okay())
           Standard\puts("three-tap smoothed sample = 4")
           return: 0
   ```
@@ -683,14 +683,14 @@ MatrixProduct:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_three_tap_smoothing.lm3&lang=ru&ref=main#line-1)
 
-- [`audio\dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251)
+- [`audio.dsp\dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251)
 
   Распечатать внутренние данные object dotprod на стандартный вывод
 
   **Форма вызова [`dotprod_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\dotprod_rrrf_print(input__q)
   ```
 
   <details>
@@ -710,14 +710,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154)
+- [`audio.dsp\dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается.
 
   **Форма вызова [`dotprod_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L11154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_recreate(input__q input__v input__n)
   ```
 
   <details>
@@ -737,14 +737,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164)
+- [`audio.dsp\dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164)
 
   Воссоздайте object скалярного произведения потенциально другой длины с другими коэффициентами. Если длина object скалярного произведения не изменяется, перераспределение memory не вызывается. Коэффициенты фильтра сохраняются в обратном порядке.
 
   **Форма вызова [`dotprod_rrrf_recreate_rev`](../../docs/core_catalog/bindings/audio.lm2#L11164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
+  audio.dsp\liquid_dsp\dotprod_rrrf_recreate_rev(input__q input__v input__n)
   ```
 
   <details>
@@ -764,14 +764,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161)
+- [`audio.dsp\dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161)
 
   Запустите скалярное произведение без создания object. Это менее эффективно, чем создание object, поскольку это неоптимизированная переносимая реализация, которая не использует преимущества расширений процессора. Он предназначен для обеспечения основы для сравнения производительности и удобного способа вызова операции скалярного произведения, когда быстрая операция не требуется.
 
   **Форма вызова [`dotprod_rrrf_run`](../../docs/core_catalog/bindings/audio.lm2#L19161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_run(input__v input__x input__n input__y)
   ```
 
   <details>
@@ -793,14 +793,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171)
+- [`audio.dsp\dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171)
 
   Это обеспечивает ту же неоптимизированную операцию, что и описанный выше method run(), но с развертыванием цикла в 4. Это немного быстрее, чем «run()», без развертывания цикла.
 
   **Форма вызова [`dotprod_rrrf_run4`](../../docs/core_catalog/bindings/audio.lm2#L19171):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
+  audio.dsp\liquid_dsp\dotprod_rrrf_run4(input__v input__x input__n input__y)
   ```
 
   <details>
@@ -820,14 +820,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124)
+- [`audio.dsp\dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124)
 
   Выберите method выполнения во время выполнения. Это устанавливается автоматически во время создания object; однако перенос этого method в общедоступный позволяет пользователю отменить автоматический выбор и упрощает внутреннее тестирование.
 
   **Форма вызова [`dotprod_rrrf_runtime_select`](../../docs/core_catalog/bindings/audio.lm2#L11124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
+  audio.dsp\liquid_dsp\dotprod_rrrf_runtime_select(input__q input__select)
   ```
 
   **Реализация C:** [dotprod.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fdotprod.proto.c&lang=ru#line-276)
@@ -840,14 +840,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326)
+- [`audio.dsp\liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326)
 
   вычислить двоичное скалярное произведение двух целых чисел
 
   **Форма вызова [`liquid_bdotprod`](../../docs/core_catalog/bindings/audio.lm2#L31326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod(input__x input__y)
   ```
 
   <details>
@@ -867,14 +867,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364)
+- [`audio.dsp\liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364)
 
   вычислить двоичные скалярные произведения на битовых словах 16
 
   **Форма вызова [`liquid_bdotprod_uint16`](../../docs/core_catalog/bindings/audio.lm2#L31364):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint16(input__x input__y)
   ```
 
   **Реализация C:** [byte_utilities.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-115)
@@ -887,14 +887,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392)
+- [`audio.dsp\liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392)
 
   вычислить двоичные скалярные произведения на битовых словах 32
 
   **Форма вызова [`liquid_bdotprod_uint32`](../../docs/core_catalog/bindings/audio.lm2#L31392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint32(input__x input__y)
   ```
 
   **Реализация C:** [byte_utilities.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-121)
@@ -907,14 +907,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420)
+- [`audio.dsp\liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420)
 
   вычислить двоичные скалярные произведения на битовых словах 8
 
   **Форма вызова [`liquid_bdotprod_uint8`](../../docs/core_catalog/bindings/audio.lm2#L31420):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
+  audio.dsp\liquid_dsp\liquid_bdotprod_uint8(input__x input__y)
   ```
 
   **Реализация C:** [byte_utilities.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Futility%2Fsrc%2Fbyte_utilities.c&lang=ru#line-109)
@@ -927,12 +927,12 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081)
+- [`audio.dsp\liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081)
 
   **Форма вызова [`liquid_sumsqcf`](../../docs/core_catalog/bindings/audio.lm2#L21081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
+  audio.dsp\liquid_dsp\liquid_sumsqcf(input__v input__n)
   ```
 
   **Реализация C — варианты исходников:** [sumsq.avx.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx.c&lang=ru#line-150) · [sumsq.avx512f.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx512f.c&lang=ru#line-137) · [sumsq.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.c&lang=ru#line-65) · [sumsq.sse.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.sse.c&lang=ru#line-165)
@@ -945,14 +945,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391)
+- [`audio.dsp\liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391)
 
   method суммы квадратов
 
   **Форма вызова [`liquid_sumsqf`](../../docs/core_catalog/bindings/audio.lm2#L19391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
+  audio.dsp\liquid_dsp\liquid_sumsqf(input__v input__n)
   ```
 
   **Реализация C — варианты исходников:** [sumsq.avx.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx.c&lang=ru#line-137) · [sumsq.avx512f.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.avx512f.c&lang=ru#line-124) · [sumsq.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.c&lang=ru#line-36) · [sumsq.sse.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fdotprod%2Fsrc%2Fsumsq.sse.c&lang=ru#line-152)
@@ -975,14 +975,14 @@ MatrixProduct:
 | `_c`, `_a`, `_b` | Скалярный множитель, добавка или ограничивающие значения. |
 | `_theta` | Угол поворота комплексных отсчётов в радианах. |
 
-- [`audio\dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901)
+- [`audio.dsp\liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901)
 
   сравнить два значения (например, qsort), float single precision
 
   **Форма вызова [`liquid_compare_float`](../../docs/core_catalog/bindings/audio.lm2#L5901):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_compare_float(input__a input__b)
+  audio.dsp\liquid_dsp\liquid_compare_float(input__a input__b)
   ```
 
   <a id="worked-capi_9121422902cac25e"></a>
@@ -992,7 +992,7 @@ MatrixProduct:
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\liquid_compare_float(_a _b)
+      observed := audio.dsp\liquid_dsp\liquid_compare_float(_a _b)
       matches := observed = expected
   ```
 
@@ -1008,14 +1008,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291)
+- [`audio.dsp\liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291)
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
   **Форма вызова [`liquid_vectorcf_abs`](../../docs/core_catalog/bindings/audio.lm2#L21291):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_abs(input__x input__n input__y)
   ```
 
   **Реализация C:** [vector_trig.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-111)
@@ -1028,14 +1028,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966)
+- [`audio.dsp\liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966)
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
   **Форма вызова [`liquid_vectorcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorcf_add(input__x input__y input__n input__z)
   ```
 
   **Реализация C:** [vector_add.proto.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=ru#line-36)
@@ -1048,14 +1048,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254)
+- [`audio.dsp\liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254)
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
   **Форма вызова [`liquid_vectorcf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L21254):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_addscalar(input__x input__n input__c input__y)
   ```
 
   **Реализация C:** [vector_add.proto.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=ru#line-63)
@@ -1068,14 +1068,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278)
+- [`audio.dsp\liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278)
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
   **Форма вызова [`liquid_vectorcf_carg`](../../docs/core_catalog/bindings/audio.lm2#L21278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
+  audio.dsp\liquid_dsp\liquid_vectorcf_carg(input__x input__n input__theta)
   ```
 
   **Реализация C:** [vector_trig.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-74)
@@ -1088,14 +1088,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782)
+- [`audio.dsp\liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782)
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
   **Форма вызова [`liquid_vectorcf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
+  audio.dsp\liquid_dsp\liquid_vectorcf_cexpj(input__theta input__n input__x)
   ```
 
   **Реализация C:** [vector_trig.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-37)
@@ -1108,7 +1108,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b)
+- [`audio.dsp\liquid_vectorcf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_b0bb096e16acb95b)
 
   Инициализировать вектор скаляром: x[i] = c (скаляр)
 
@@ -1122,14 +1122,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975)
+- [`audio.dsp\liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975)
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
   **Форма вызова [`liquid_vectorcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorcf_mul(input__x input__y input__n input__z)
   ```
 
   **Реализация C:** [vectorcf_mul.neon.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorcf_mul.neon.c&lang=ru#line-37)
@@ -1142,14 +1142,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263)
+- [`audio.dsp\liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263)
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
   **Форма вызова [`liquid_vectorcf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L21263):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_mulscalar(input__x input__n input__c input__y)
   ```
 
   **Реализация C:** [vectorcf_mul.neon.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvectorcf_mul.neon.c&lang=ru#line-86)
@@ -1162,14 +1162,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094)
+- [`audio.dsp\liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094)
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
   **Форма вызова [`liquid_vectorcf_norm`](../../docs/core_catalog/bindings/audio.lm2#L21094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
+  audio.dsp\liquid_dsp\liquid_vectorcf_norm(input__x input__n)
   ```
 
   **Реализация C:** [vector_norm.proto.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=ru#line-35)
@@ -1182,14 +1182,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365)
+- [`audio.dsp\liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365)
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
   **Форма вызова [`liquid_vectorcf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L21365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorcf_normalize(input__x input__n input__y)
   ```
 
   **Реализация C:** [vector_norm.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=ru#line-68)
@@ -1202,7 +1202,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89)
+- [`audio.dsp\liquid_vectorcf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0e38ab058af05a89)
 
   Вычислить норму l-p: { sum{ |x|^p } }^(1/p)
 
@@ -1216,7 +1216,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4)
+- [`audio.dsp\liquid_vectorcf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_4a4efd7a166ac5e4)
 
   Вычислите сумму квадратов: sum{ |x|^2 }
 
@@ -1230,14 +1230,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605)
+- [`audio.dsp\liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605)
 
   Вычислите абсолютное значение каждого элемента: y[i] = |x[i]|
 
   **Форма вызова [`liquid_vectorf_abs`](../../docs/core_catalog/bindings/audio.lm2#L19605):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_abs(input__x input__n input__y)
   ```
 
   **Реализация C:** [vector_trig.proto.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-111)
@@ -1250,14 +1250,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200)
+- [`audio.dsp\liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200)
 
   Добавляем каждый элемент поточечно: z[i] = x[i] + y[i]
 
   **Форма вызова [`liquid_vectorf_add`](../../docs/core_catalog/bindings/audio.lm2#L19200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorf_add(input__x input__y input__n input__z)
   ```
 
   **Реализация C:** [vector_add.proto.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=ru#line-36)
@@ -1270,14 +1270,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460)
+- [`audio.dsp\liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460)
 
   Добавьте скаляр к каждому элементу: y[i] = x[i] + c
 
   **Форма вызова [`liquid_vectorf_addscalar`](../../docs/core_catalog/bindings/audio.lm2#L19460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_addscalar(input__x input__n input__c input__y)
   ```
 
   **Реализация C:** [vector_add.proto.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_add.proto.c&lang=ru#line-63)
@@ -1290,14 +1290,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578)
+- [`audio.dsp\liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578)
 
   Вычислите угол каждого элемента: theta[i] = arg{ x[i] }
 
   **Форма вызова [`liquid_vectorf_carg`](../../docs/core_catalog/bindings/audio.lm2#L19578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
+  audio.dsp\liquid_dsp\liquid_vectorf_carg(input__x input__n input__theta)
   ```
 
   **Реализация C:** [vector_trig.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-74)
@@ -1310,14 +1310,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565)
+- [`audio.dsp\liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565)
 
   Вычислите комплексное вращение фаз: x[i] = exp{j theta[i]}
 
   **Форма вызова [`liquid_vectorf_cexpj`](../../docs/core_catalog/bindings/audio.lm2#L19565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
+  audio.dsp\liquid_dsp\liquid_vectorf_cexpj(input__theta input__n input__x)
   ```
 
   **Реализация C:** [vector_trig.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_trig.proto.c&lang=ru#line-37)
@@ -1330,7 +1330,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8)
+- [`audio.dsp\liquid_vectorf_init`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_a8644c103975aab8)
 
   Инициализировать вектор скаляром: x[i] = c (скаляр)
 
@@ -1344,14 +1344,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209)
+- [`audio.dsp\liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209)
 
   Умножьте каждый элемент поточечно: z[i] = x[i] * y[i]
 
   **Форма вызова [`liquid_vectorf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
+  audio.dsp\liquid_dsp\liquid_vectorf_mul(input__x input__y input__n input__z)
   ```
 
   <details>
@@ -1371,14 +1371,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469)
+- [`audio.dsp\liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469)
 
   Умножьте каждый элемент на скаляр: y[i] = x[i] * c
 
   **Форма вызова [`liquid_vectorf_mulscalar`](../../docs/core_catalog/bindings/audio.lm2#L19469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_mulscalar(input__x input__n input__c input__y)
   ```
 
   <details>
@@ -1398,14 +1398,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403)
+- [`audio.dsp\liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403)
 
   Вычислите норму l-2: sqrt{ sum{ |x|^2 } }
 
   **Форма вызова [`liquid_vectorf_norm`](../../docs/core_catalog/bindings/audio.lm2#L19403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
+  audio.dsp\liquid_dsp\liquid_vectorf_norm(input__x input__n)
   ```
 
   **Реализация C:** [vector_norm.proto.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=ru#line-35)
@@ -1418,14 +1418,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613)
+- [`audio.dsp\liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613)
 
   Масштабируйте элементы вектора по норме l-2: y[i] = x[i]/norm(x)
 
   **Форма вызова [`liquid_vectorf_normalize`](../../docs/core_catalog/bindings/audio.lm2#L19613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
+  audio.dsp\liquid_dsp\liquid_vectorf_normalize(input__x input__n input__y)
   ```
 
   **Реализация C:** [vector_norm.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fvector%2Fsrc%2Fvector_norm.proto.c&lang=ru#line-68)
@@ -1438,7 +1438,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8)
+- [`audio.dsp\liquid_vectorf_pnorm`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_7ef07890663f7be8)
 
   Вычислить норму l-p: { sum{ |x|^p } }^(1/p)
 
@@ -1452,7 +1452,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d)
+- [`audio.dsp\liquid_vectorf_sumsq`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_97972fa471d7d59d)
 
   Вычислите сумму квадратов: sum{ |x|^2 }
 
@@ -1474,14 +1474,14 @@ MatrixProduct:
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_level`, `_file`, `_line`, `_format`, `_ap` | Уровень, исходная позиция, формат и подготовленный список аргументов сообщения. |
 
-- [`audio\dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582)
+- [`audio.dsp\liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582)
 
   добавить сообщение журнала в регистратор с переменными argument
 
   **Форма вызова [`liquid_vlog`](../../docs/core_catalog/bindings/audio.lm2#L16582):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
+  audio.dsp\liquid_dsp\liquid_vlog(input__q input__level input__file input__line input__format input__ap)
   ```
 
   <a id="worked-capi_7816f04ef38903c7"></a>
@@ -1491,7 +1491,7 @@ MatrixProduct:
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
+      observed := audio.dsp\liquid_dsp\liquid_vlog(_q _level _file _line _format _ap)
       matches := observed = expected
   ```
 
@@ -1524,14 +1524,14 @@ MatrixProduct:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464)
+- [`audio.dsp\matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrix_add`](../../docs/core_catalog/bindings/audio.lm2#L18464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_add(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-37)
@@ -1544,14 +1544,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928)
+- [`audio.dsp\matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
   **Форма вызова [`matrix_aug`](../../docs/core_catalog/bindings/audio.lm2#L18928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrix_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-135)
@@ -1564,14 +1564,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658)
+- [`audio.dsp\matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
   **Форма вызова [`matrix_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L18658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrix_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=ru#line-45)
@@ -1584,14 +1584,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610)
+- [`audio.dsp\matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Форма вызова [`matrix_chol`](../../docs/core_catalog/bindings/audio.lm2#L18610):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrix_chol(input__a input__n input__l)
   ```
 
   **Реализация C:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=ru#line-37)
@@ -1604,14 +1604,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718)
+- [`audio.dsp\matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
   **Форма вызова [`matrix_det`](../../docs/core_catalog/bindings/audio.lm2#L18718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_det(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-189)
@@ -1624,14 +1624,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446)
+- [`audio.dsp\matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
   **Форма вызова [`matrix_div`](../../docs/core_catalog/bindings/audio.lm2#L18446):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrix_div(input__x input__y input__z input__n)
   ```
 
   **Реализация C:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-156)
@@ -1644,14 +1644,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579)
+- [`audio.dsp\matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
   **Форма вызова [`matrix_eye`](../../docs/core_catalog/bindings/audio.lm2#L18579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrix_eye(input__x input__n)
   ```
 
   **Реализация C:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-47)
@@ -1664,14 +1664,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731)
+- [`audio.dsp\matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
   **Форма вызова [`matrix_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L18731):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_gjelim(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-79)
@@ -1684,14 +1684,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795)
+- [`audio.dsp\matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
   **Форма вызова [`matrix_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18795):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrix_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **Реализация C:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=ru#line-55)
@@ -1704,14 +1704,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739)
+- [`audio.dsp\matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
   **Форма вызова [`matrix_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_hermitian(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-231)
@@ -1724,14 +1724,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810)
+- [`audio.dsp\matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrix_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L18810):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrix_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-349)
@@ -1744,14 +1744,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747)
+- [`audio.dsp\matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
   **Форма вызова [`matrix_inv`](../../docs/core_catalog/bindings/audio.lm2#L18747):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_inv(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-29)
@@ -1764,14 +1764,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668)
+- [`audio.dsp\matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Форма вызова [`matrix_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L18668):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrix_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=ru#line-37)
@@ -1784,14 +1784,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892)
+- [`audio.dsp\matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892)
 
   Выполните разложение L/U/P, используя method Краута.
 
   **Форма вызова [`matrix_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L18892):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrix_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-30)
@@ -1804,14 +1804,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903)
+- [`audio.dsp\matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903)
 
   Выполните разложение L/U/P, method Дулитла.
 
   **Форма вызова [`matrix_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L18903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrix_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-85)
@@ -1824,14 +1824,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943)
+- [`audio.dsp\matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
   **Форма вызова [`matrix_mul`](../../docs/core_catalog/bindings/audio.lm2#L18943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrix_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-105)
@@ -1844,14 +1844,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840)
+- [`audio.dsp\matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrix_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L18840):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrix_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **Реализация C:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-316)
@@ -1864,14 +1864,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855)
+- [`audio.dsp\matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrix_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L18855):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrix_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **Реализация C:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-248)
@@ -1884,14 +1884,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755)
+- [`audio.dsp\matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755)
 
   Сгенерируйте матрицу размера \(n\)
 
   **Форма вызова [`matrix_ones`](../../docs/core_catalog/bindings/audio.lm2#L18755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_ones(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-59)
@@ -1904,14 +1904,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476)
+- [`audio.dsp\matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrix_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L18476):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-91)
@@ -1924,14 +1924,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959)
+- [`audio.dsp\matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
   **Форма вызова [`matrix_pivot`](../../docs/core_catalog/bindings/audio.lm2#L18959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrix_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-125)
@@ -1944,14 +1944,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488)
+- [`audio.dsp\matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrix_pmul`](../../docs/core_catalog/bindings/audio.lm2#L18488):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-73)
@@ -1964,14 +1964,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763)
+- [`audio.dsp\matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763)
 
   Распечатать array как матрицу на стандартный вывод
 
   **Форма вызова [`matrix_print`](../../docs/core_catalog/bindings/audio.lm2#L18763):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_print(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-31)
@@ -1984,14 +1984,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874)
+- [`audio.dsp\matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrix_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L18874):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrix_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   <details>
@@ -2013,14 +2013,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500)
+- [`audio.dsp\matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrix_sub`](../../docs/core_catalog/bindings/audio.lm2#L18500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrix_sub(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-55)
@@ -2033,14 +2033,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974)
+- [`audio.dsp\matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
   **Форма вызова [`matrix_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L18974):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrix_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   <a id="worked-capi_893e6947463f6256"></a>
@@ -2050,7 +2050,7 @@ MatrixProduct:
 
   ```lm2
   uint: rows := 2, columns := 3
-  status :int audio\dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
+  status :int audio.dsp\liquid_dsp\matrix_swaprows(readings rows columns 0 1)
   ```
 
   При нулевом коде первые три элемента `readings` содержат бывшую вторую строку, а следующие три — первую.
@@ -2065,14 +2065,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771)
+- [`audio.dsp\matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
   **Форма вызова [`matrix_trans`](../../docs/core_catalog/bindings/audio.lm2#L18771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_trans(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-216)
@@ -2085,14 +2085,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825)
+- [`audio.dsp\matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrix_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L18825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrix_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-282)
@@ -2105,14 +2105,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779)
+- [`audio.dsp\matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
   **Форма вызова [`matrix_zeros`](../../docs/core_catalog/bindings/audio.lm2#L18779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrix_zeros(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-70)
@@ -2125,14 +2125,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157)
+- [`audio.dsp\matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixc_add`](../../docs/core_catalog/bindings/audio.lm2#L20157):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_add(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-37)
@@ -2145,14 +2145,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587)
+- [`audio.dsp\matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
   **Форма вызова [`matrixc_aug`](../../docs/core_catalog/bindings/audio.lm2#L20587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixc_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-135)
@@ -2165,14 +2165,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380)
+- [`audio.dsp\matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
   **Форма вызова [`matrixc_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L20380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixc_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=ru#line-45)
@@ -2185,14 +2185,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318)
+- [`audio.dsp\matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Форма вызова [`matrixc_chol`](../../docs/core_catalog/bindings/audio.lm2#L20318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixc_chol(input__a input__n input__l)
   ```
 
   **Реализация C:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=ru#line-37)
@@ -2205,14 +2205,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486)
+- [`audio.dsp\matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixc_det`](../../docs/core_catalog/bindings/audio.lm2#L20486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_det(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-189)
@@ -2225,14 +2225,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208)
+- [`audio.dsp\matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
   **Форма вызова [`matrixc_div`](../../docs/core_catalog/bindings/audio.lm2#L20208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixc_div(input__x input__y input__z input__n)
   ```
 
   **Реализация C:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-156)
@@ -2245,14 +2245,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287)
+- [`audio.dsp\matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
   **Форма вызова [`matrixc_eye`](../../docs/core_catalog/bindings/audio.lm2#L20287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixc_eye(input__x input__n)
   ```
 
   **Реализация C:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-47)
@@ -2265,14 +2265,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425)
+- [`audio.dsp\matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
   **Форма вызова [`matrixc_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L20425):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_gjelim(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-79)
@@ -2285,14 +2285,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502)
+- [`audio.dsp\matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
   **Форма вызова [`matrixc_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixc_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **Реализация C:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=ru#line-55)
@@ -2305,14 +2305,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433)
+- [`audio.dsp\matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixc_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20433):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_hermitian(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-231)
@@ -2325,14 +2325,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517)
+- [`audio.dsp\matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixc_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L20517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixc_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-349)
@@ -2345,14 +2345,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441)
+- [`audio.dsp\matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
   **Форма вызова [`matrixc_inv`](../../docs/core_catalog/bindings/audio.lm2#L20441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_inv(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-29)
@@ -2365,14 +2365,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390)
+- [`audio.dsp\matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Форма вызова [`matrixc_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L20390):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixc_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=ru#line-37)
@@ -2385,14 +2385,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639)
+- [`audio.dsp\matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639)
 
   Выполните разложение L/U/P, используя method Краута.
 
   **Форма вызова [`matrixc_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixc_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-30)
@@ -2405,14 +2405,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650)
+- [`audio.dsp\matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650)
 
   Выполните разложение L/U/P, method Дулитла.
 
   **Форма вызова [`matrixc_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20650):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixc_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-85)
@@ -2425,14 +2425,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602)
+- [`audio.dsp\matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
   **Форма вызова [`matrixc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20602):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixc_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-105)
@@ -2445,14 +2445,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547)
+- [`audio.dsp\matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixc_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L20547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixc_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **Реализация C:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-316)
@@ -2465,14 +2465,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562)
+- [`audio.dsp\matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixc_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L20562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixc_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **Реализация C:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-248)
@@ -2485,14 +2485,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449)
+- [`audio.dsp\matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449)
 
   Сгенерируйте матрицу размера \(n\)
 
   **Форма вызова [`matrixc_ones`](../../docs/core_catalog/bindings/audio.lm2#L20449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_ones(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-59)
@@ -2505,14 +2505,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169)
+- [`audio.dsp\matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixc_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-91)
@@ -2525,14 +2525,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666)
+- [`audio.dsp\matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
   **Форма вызова [`matrixc_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20666):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixc_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-125)
@@ -2545,14 +2545,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181)
+- [`audio.dsp\matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixc_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-73)
@@ -2565,14 +2565,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457)
+- [`audio.dsp\matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457)
 
   Распечатать array как матрицу на стандартный вывод
 
   **Форма вызова [`matrixc_print`](../../docs/core_catalog/bindings/audio.lm2#L20457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_print(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-31)
@@ -2585,14 +2585,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621)
+- [`audio.dsp\matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixc_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L20621):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixc_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   <details>
@@ -2614,14 +2614,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193)
+- [`audio.dsp\matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixc_sub`](../../docs/core_catalog/bindings/audio.lm2#L20193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_sub(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-55)
@@ -2634,14 +2634,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681)
+- [`audio.dsp\matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixc_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20681):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixc_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-153)
@@ -2654,14 +2654,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465)
+- [`audio.dsp\matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
   **Форма вызова [`matrixc_trans`](../../docs/core_catalog/bindings/audio.lm2#L20465):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_trans(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-216)
@@ -2674,14 +2674,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532)
+- [`audio.dsp\matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixc_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L20532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixc_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-282)
@@ -2694,14 +2694,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473)
+- [`audio.dsp\matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
   **Форма вызова [`matrixc_zeros`](../../docs/core_catalog/bindings/audio.lm2#L20473):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixc_zeros(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-70)
@@ -2714,14 +2714,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035)
+- [`audio.dsp\matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixf_add`](../../docs/core_catalog/bindings/audio.lm2#L19035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_add(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-37)
@@ -2734,14 +2734,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076)
+- [`audio.dsp\matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
   **Форма вызова [`matrixf_aug`](../../docs/core_catalog/bindings/audio.lm2#L20076):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-135)
@@ -2754,14 +2754,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646)
+- [`audio.dsp\matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
   **Форма вызова [`matrixf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L19646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=ru#line-45)
@@ -2774,14 +2774,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534)
+- [`audio.dsp\matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Форма вызова [`matrixf_chol`](../../docs/core_catalog/bindings/audio.lm2#L19534):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixf_chol(input__a input__n input__l)
   ```
 
   **Реализация C:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=ru#line-37)
@@ -2794,14 +2794,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835)
+- [`audio.dsp\matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixf_det`](../../docs/core_catalog/bindings/audio.lm2#L19835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_det(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-189)
@@ -2814,14 +2814,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017)
+- [`audio.dsp\matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
   **Форма вызова [`matrixf_div`](../../docs/core_catalog/bindings/audio.lm2#L19017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixf_div(input__x input__y input__z input__n)
   ```
 
   **Реализация C:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-156)
@@ -2834,14 +2834,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415)
+- [`audio.dsp\matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
   **Форма вызова [`matrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L19415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixf_eye(input__x input__n)
   ```
 
   **Реализация C:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-47)
@@ -2854,14 +2854,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848)
+- [`audio.dsp\matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
   **Форма вызова [`matrixf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L19848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_gjelim(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-79)
@@ -2874,14 +2874,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912)
+- [`audio.dsp\matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
   **Форма вызова [`matrixf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **Реализация C:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=ru#line-55)
@@ -2894,14 +2894,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856)
+- [`audio.dsp\matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_hermitian(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-231)
@@ -2914,14 +2914,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927)
+- [`audio.dsp\matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L19927):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-349)
@@ -2934,14 +2934,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864)
+- [`audio.dsp\matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
   **Форма вызова [`matrixf_inv`](../../docs/core_catalog/bindings/audio.lm2#L19864):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_inv(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-29)
@@ -2954,14 +2954,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656)
+- [`audio.dsp\matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Форма вызова [`matrixf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L19656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=ru#line-37)
@@ -2974,14 +2974,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040)
+- [`audio.dsp\matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040)
 
   Выполните разложение L/U/P, используя method Краута.
 
   **Форма вызова [`matrixf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L20040):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-30)
@@ -2994,14 +2994,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051)
+- [`audio.dsp\matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051)
 
   Выполните разложение L/U/P, method Дулитла.
 
   **Форма вызова [`matrixf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L20051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-85)
@@ -3014,14 +3014,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091)
+- [`audio.dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
   **Форма вызова [`matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-105)
@@ -3034,14 +3034,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957)
+- [`audio.dsp\matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L19957):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **Реализация C:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-316)
@@ -3054,14 +3054,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972)
+- [`audio.dsp\matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L19972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **Реализация C:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-248)
@@ -3074,14 +3074,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872)
+- [`audio.dsp\matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872)
 
   Сгенерируйте матрицу размера \(n\)
 
   **Форма вызова [`matrixf_ones`](../../docs/core_catalog/bindings/audio.lm2#L19872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_ones(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-59)
@@ -3094,14 +3094,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047)
+- [`audio.dsp\matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L19047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-91)
@@ -3114,14 +3114,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107)
+- [`audio.dsp\matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
   **Форма вызова [`matrixf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L20107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-125)
@@ -3134,14 +3134,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059)
+- [`audio.dsp\matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L19059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-73)
@@ -3154,14 +3154,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880)
+- [`audio.dsp\matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880)
 
   Распечатать array как матрицу на стандартный вывод
 
   **Форма вызова [`matrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L19880):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_print(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-31)
@@ -3174,14 +3174,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991)
+- [`audio.dsp\matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L19991):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   <details>
@@ -3203,14 +3203,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071)
+- [`audio.dsp\matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixf_sub`](../../docs/core_catalog/bindings/audio.lm2#L19071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_sub(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-55)
@@ -3223,14 +3223,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122)
+- [`audio.dsp\matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L20122):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-153)
@@ -3243,14 +3243,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888)
+- [`audio.dsp\matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
   **Форма вызова [`matrixf_trans`](../../docs/core_catalog/bindings/audio.lm2#L19888):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_trans(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-216)
@@ -3263,14 +3263,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942)
+- [`audio.dsp\matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L19942):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-282)
@@ -3283,14 +3283,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896)
+- [`audio.dsp\matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
   **Форма вызова [`matrixf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L19896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixf_zeros(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-70)
@@ -3313,14 +3313,14 @@ MatrixProduct:
 | `_A`, `_b`, `_n`, `_opts` | Коэффициенты квадратной системы размера `_n`, правая часть и настройки решателя. |
 | `_l`, `_u`, `_p` | Выходные нижний/верхний треугольные множители и перестановка для разложения. |
 
-- [`audio\dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728)
+- [`audio.dsp\matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728)
 
   Выполните поточечное сложение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохраняя результат в выходной матрице \(\vec{Z}\). То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}+\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixcf_add`](../../docs/core_catalog/bindings/audio.lm2#L20728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_add(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-37)
@@ -3333,14 +3333,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718)
+- [`audio.dsp\matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718)
 
   Дополните две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\) примечание: _rz = _rx = _ry, _rx = _ry и _cz = _cx + _cy
 
   **Форма вызова [`matrixcf_aug`](../../docs/core_catalog/bindings/audio.lm2#L21718):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixcf_aug(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-135)
@@ -3353,14 +3353,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383)
+- [`audio.dsp\matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383)
 
   Решите линейную систему уравнений method сопряженных градиентов.
 
   **Форма вызова [`matrixcf_cgsolve`](../../docs/core_catalog/bindings/audio.lm2#L21383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixcf_cgsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.cgsolve.proto.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.cgsolve.proto.c&lang=ru#line-45)
@@ -3373,14 +3373,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307)
+- [`audio.dsp\matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307)
 
   Вычислите разложение Холецкого симметричной/эрмитовой положительно определенной матрицы как \( \vec{A} = \vec{L}\vec{L}^T \)
 
   **Форма вызова [`matrixcf_chol`](../../docs/core_catalog/bindings/audio.lm2#L21307):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
+  audio.dsp\liquid_dsp\matrixcf_chol(input__a input__n input__l)
   ```
 
   **Реализация C:** [matrix.chol.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.chol.proto.c&lang=ru#line-37)
@@ -3393,14 +3393,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569)
+- [`audio.dsp\matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569)
 
   Вычислить определитель квадратной матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixcf_det`](../../docs/core_catalog/bindings/audio.lm2#L21569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_det(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-189)
@@ -3413,14 +3413,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779)
+- [`audio.dsp\matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779)
 
   Решите \(\vec{X} = \vec{Y} \vec{Z}\) для \(\vec{Z}\) для квадратных матриц размера \(n\)
 
   **Форма вызова [`matrixcf_div`](../../docs/core_catalog/bindings/audio.lm2#L20779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
+  audio.dsp\liquid_dsp\matrixcf_div(input__x input__y input__z input__n)
   ```
 
   **Реализация C:** [matrix.math.proto.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-156)
@@ -3433,14 +3433,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113)
+- [`audio.dsp\matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113)
 
   Сгенерируйте единичную квадратную матрицу размера \(n\)
 
   **Форма вызова [`matrixcf_eye`](../../docs/core_catalog/bindings/audio.lm2#L21113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_eye(input__x input__n)
+  audio.dsp\liquid_dsp\matrixcf_eye(input__x input__n)
   ```
 
   **Реализация C:** [matrix.base.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-47)
@@ -3453,14 +3453,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508)
+- [`audio.dsp\matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508)
 
   Выполните исключение Гаусса-Жордана на матрице \(\vec{X}\)
 
   **Форма вызова [`matrixcf_gjelim`](../../docs/core_catalog/bindings/audio.lm2#L21508):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_gjelim(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-79)
@@ -3473,14 +3473,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585)
+- [`audio.dsp\matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585)
 
   Выполните ортонормировку с помощью алгоритма Грама-Шмидта.
 
   **Форма вызова [`matrixcf_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21585):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
+  audio.dsp\liquid_dsp\matrixcf_gramschmidt(input__A input__r input__c input__v)
   ```
 
   **Реализация C:** [matrix.gramschmidt.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.gramschmidt.proto.c&lang=ru#line-55)
@@ -3493,14 +3493,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516)
+- [`audio.dsp\matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516)
 
   Вычислите эрмитово транспонирование на месте матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixcf_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21516):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_hermitian(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-231)
@@ -3513,14 +3513,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600)
+- [`audio.dsp\matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600)
 
   Вычислите \(\vec{X}^H\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixcf_hermitian_mul`](../../docs/core_catalog/bindings/audio.lm2#L21600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
+  audio.dsp\liquid_dsp\matrixcf_hermitian_mul(input__x input__m input__n input__xHx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-349)
@@ -3533,14 +3533,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524)
+- [`audio.dsp\matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524)
 
   Вычислить обратную квадратную матрицу \(\vec{X}\)
 
   **Форма вызова [`matrixcf_inv`](../../docs/core_catalog/bindings/audio.lm2#L21524):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_inv(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-29)
@@ -3553,14 +3553,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393)
+- [`audio.dsp\matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393)
 
   Решите линейную систему \(n\) уравнений: \(\vec{A}\vec{x} = \vec{b}\)
 
   **Форма вызова [`matrixcf_linsolve`](../../docs/core_catalog/bindings/audio.lm2#L21393):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
+  audio.dsp\liquid_dsp\matrixcf_linsolve(input__A input__n input__b input__x input__opts)
   ```
 
   **Реализация C:** [matrix.linsolve.proto.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.linsolve.proto.c&lang=ru#line-37)
@@ -3573,14 +3573,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682)
+- [`audio.dsp\matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682)
 
   Выполните разложение L/U/P, используя method Краута.
 
   **Форма вызова [`matrixcf_ludecomp_crout`](../../docs/core_catalog/bindings/audio.lm2#L21682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixcf_ludecomp_crout(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-30)
@@ -3593,14 +3593,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693)
+- [`audio.dsp\matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693)
 
   Выполните разложение L/U/P, method Дулитла.
 
   **Форма вызова [`matrixcf_ludecomp_doolittle`](../../docs/core_catalog/bindings/audio.lm2#L21693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
+  audio.dsp\liquid_dsp\matrixcf_ludecomp_doolittle(input__x input__rx input__cx input__l input__u input__p)
   ```
 
   **Реализация C:** [matrix.ludecomp.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.ludecomp.proto.c&lang=ru#line-85)
@@ -3613,14 +3613,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733)
+- [`audio.dsp\matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733)
 
   Умножьте две матрицы \(\vec{X}\) и \(\vec{Y}\), сохранив результат в \(\vec{Z}\). примечание: _rz = _rx, _cz = _cy и _cx = _ry
 
   **Форма вызова [`matrixcf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
+  audio.dsp\liquid_dsp\matrixcf_mul(input__x input__rx input__cx input__y input__ry input__cy input__z input__rz input__cz)
   ```
 
   **Реализация C:** [matrix.math.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-105)
@@ -3633,14 +3633,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630)
+- [`audio.dsp\matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630)
 
   Вычислите \(\vec{X}\vec{X}^H\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixcf_mul_hermitian`](../../docs/core_catalog/bindings/audio.lm2#L21630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
+  audio.dsp\liquid_dsp\matrixcf_mul_hermitian(input__x input__m input__n input__xxH)
   ```
 
   **Реализация C:** [matrix.math.proto.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-316)
@@ -3653,14 +3653,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645)
+- [`audio.dsp\matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645)
 
   Вычислите \(\vec{X}\vec{X}^T\) на матрице \(m \times n\). Результатом является матрица \(m \times m\).
 
   **Форма вызова [`matrixcf_mul_transpose`](../../docs/core_catalog/bindings/audio.lm2#L21645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
+  audio.dsp\liquid_dsp\matrixcf_mul_transpose(input__x input__m input__n input__xxT)
   ```
 
   **Реализация C:** [matrix.math.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-248)
@@ -3673,14 +3673,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532)
+- [`audio.dsp\matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532)
 
   Сгенерируйте матрицу размера \(n\)
 
   **Форма вызова [`matrixcf_ones`](../../docs/core_catalog/bindings/audio.lm2#L21532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_ones(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-59)
@@ -3693,14 +3693,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740)
+- [`audio.dsp\matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740)
 
   Выполнить поточечное деление между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}/\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixcf_pdiv`](../../docs/core_catalog/bindings/audio.lm2#L20740):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_pdiv(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-91)
@@ -3713,14 +3713,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749)
+- [`audio.dsp\matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749)
 
   Поворот на элементе \(\vec{X}_{i,j}\)
 
   **Форма вызова [`matrixcf_pivot`](../../docs/core_catalog/bindings/audio.lm2#L21749):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
+  audio.dsp\liquid_dsp\matrixcf_pivot(input__x input__r input__c input__i input__j)
   ```
 
   **Реализация C:** [matrix.inv.proto.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.inv.proto.c&lang=ru#line-125)
@@ -3733,14 +3733,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752)
+- [`audio.dsp\matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752)
 
   Выполните поточечное умножение между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j} \vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixcf_pmul`](../../docs/core_catalog/bindings/audio.lm2#L20752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_pmul(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-73)
@@ -3753,14 +3753,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540)
+- [`audio.dsp\matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540)
 
   Распечатать array как матрицу на стандартный вывод
 
   **Форма вызова [`matrixcf_print`](../../docs/core_catalog/bindings/audio.lm2#L21540):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_print(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-31)
@@ -3773,14 +3773,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664)
+- [`audio.dsp\matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664)
 
   Выполните разложение Q/R с использованием алгоритма Грама-Шмидта так, чтобы \( \vec{A} = \vec{Q} \vec{R} \) и \( \vec{Q}^T \vec{Q} = \vec{I}_n \) и \(\vec{R\}\) является диагональной \(m \times m\) матрицей.
 
   **Форма вызова [`matrixcf_qrdecomp_gramschmidt`](../../docs/core_catalog/bindings/audio.lm2#L21664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
+  audio.dsp\liquid_dsp\matrixcf_qrdecomp_gramschmidt(input__a input__m input__n input__q input__r)
   ```
 
   <details>
@@ -3802,14 +3802,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764)
+- [`audio.dsp\matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764)
 
   Выполнить поточечное вычитание между двумя матрицами \(\vec{X}\) и \(\vec{Y}\), сохранив результат в выходной матрице \(\vec{Z}\) То есть \(\vec{Z}_{i,j}=\vec{X}_{i,j}-\vec{Y}_{i,j} \), \( \forall_{i \in r} \) и \( \forall_{j \in c} \)
 
   **Форма вызова [`matrixcf_sub`](../../docs/core_catalog/bindings/audio.lm2#L20764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_sub(input__x input__y input__z input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-55)
@@ -3822,14 +3822,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764)
+- [`audio.dsp\matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764)
 
   Поменять местами строки _r1 и _r2 матрицы \(\vec{X}\)
 
   **Форма вызова [`matrixcf_swaprows`](../../docs/core_catalog/bindings/audio.lm2#L21764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
+  audio.dsp\liquid_dsp\matrixcf_swaprows(input__x input__r input__c input__r1 input__r2)
   ```
 
   <a id="worked-capi_285a09891566887a"></a>
@@ -3839,7 +3839,7 @@ MatrixProduct:
 
   ```lm2
   uint: rows := 3, columns := 2
-  status :int audio\dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
+  status :int audio.dsp\liquid_dsp\matrixcf_swaprows(samples rows columns 0 2)
   ```
 
   Строки нумеруются с нуля. После обмена строк 0 и 2 средняя строка остаётся на месте. Ноль в `status` означает успех.
@@ -3854,14 +3854,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548)
+- [`audio.dsp\matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548)
 
   Вычислить транспонирование матрицы \(\vec{X}\) на месте
 
   **Форма вызова [`matrixcf_trans`](../../docs/core_catalog/bindings/audio.lm2#L21548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_trans(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.math.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-216)
@@ -3874,14 +3874,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615)
+- [`audio.dsp\matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615)
 
   Вычислите \(\vec{X}^T\vec{X}\) на матрице \(m \times n\). Результатом является матрица \(n \times n\).
 
   **Форма вызова [`matrixcf_transpose_mul`](../../docs/core_catalog/bindings/audio.lm2#L21615):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
+  audio.dsp\liquid_dsp\matrixcf_transpose_mul(input__x input__m input__n input__xTx)
   ```
 
   **Реализация C:** [matrix.math.proto.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.math.proto.c&lang=ru#line-282)
@@ -3894,14 +3894,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556)
+- [`audio.dsp\matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556)
 
   Сгенерируйте матрицу, состоящую из всех нулей, размером \(n\)
 
   **Форма вызова [`matrixcf_zeros`](../../docs/core_catalog/bindings/audio.lm2#L21556):**
 
   ```lm2
-  audio\dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
+  audio.dsp\liquid_dsp\matrixcf_zeros(input__x input__r input__c)
   ```
 
   **Реализация C:** [matrix.base.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fmatrix.base.proto.c&lang=ru#line-70)
@@ -3924,14 +3924,14 @@ MatrixProduct:
 | `_w`, `_roots` | Барицентрические веса либо выходной массив `_k−1` корней. |
 | `_a`, `_b`, `_c`, `_order_a`, `_order_b` | Множимые полиномы с указанными порядками и массив коэффициентов результата. |
 
-- [`audio\dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704)
+- [`audio.dsp\poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
   **Форма вызова [`poly_findroots`](../../docs/core_catalog/bindings/audio.lm2#L18704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\poly_findroots(input__poly input__n input__roots)
   ```
 
   **Реализация C:** [poly.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.c&lang=ru#line-51)
@@ -3944,7 +3944,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce)
+- [`audio.dsp\poly_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_809342120ac699ce)
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
@@ -3958,14 +3958,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566)
+- [`audio.dsp\poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
   **Форма вызова [`poly_fit`](../../docs/core_catalog/bindings/audio.lm2#L18566):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\poly_fit(input__x input__y input__n input__p input__k)
   ```
 
   **Реализация C:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-46)
@@ -3978,14 +3978,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548)
+- [`audio.dsp\poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
   **Форма вызова [`poly_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18548):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\poly_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-31)
@@ -3998,14 +3998,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640)
+- [`audio.dsp\poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
   **Форма вызова [`poly_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18640):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\poly_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-104)
@@ -4018,14 +4018,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689)
+- [`audio.dsp\poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
   **Форма вызова [`poly_mul`](../../docs/core_catalog/bindings/audio.lm2#L18689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\poly_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **Реализация C:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-227)
@@ -4038,14 +4038,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594)
+- [`audio.dsp\poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594)
 
   Оценить полином _p по значению _x
 
   **Форма вызова [`poly_val`](../../docs/core_catalog/bindings/audio.lm2#L18594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\poly_val(input__p input__k input__x)
   ```
 
   <a id="worked-capi_43017aeaa47925be"></a>
@@ -4055,7 +4055,7 @@ MatrixProduct:
 
   ```lm2
   double:
-      observed := audio\dsp\liquid_dsp\poly_val(_p _k _x)
+      observed := audio.dsp\liquid_dsp\poly_val(_p _k _x)
       difference := observed - reference
   ```
 
@@ -4071,14 +4071,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431)
+- [`audio.dsp\poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
   **Форма вызова [`poly_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L18431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\poly_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-129)
@@ -4091,14 +4091,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332)
+- [`audio.dsp\polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
   **Форма вызова [`polyc_findroots`](../../docs/core_catalog/bindings/audio.lm2#L20332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polyc_findroots(input__poly input__n input__roots)
   ```
 
   **Реализация C:** [polyc.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolyc.c&lang=ru#line-51)
@@ -4111,7 +4111,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871)
+- [`audio.dsp\polyc_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_9dc111f7a461d871)
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
@@ -4125,14 +4125,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242)
+- [`audio.dsp\polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
   **Форма вызова [`polyc_fit`](../../docs/core_catalog/bindings/audio.lm2#L20242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polyc_fit(input__x input__y input__n input__p input__k)
   ```
 
   **Реализация C:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-46)
@@ -4145,14 +4145,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274)
+- [`audio.dsp\polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
   **Форма вызова [`polyc_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polyc_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-31)
@@ -4165,14 +4165,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362)
+- [`audio.dsp\polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
   **Форма вызова [`polyc_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polyc_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-104)
@@ -4185,14 +4185,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411)
+- [`audio.dsp\polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
   **Форма вызова [`polyc_mul`](../../docs/core_catalog/bindings/audio.lm2#L20411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polyc_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **Реализация C:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-227)
@@ -4205,14 +4205,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302)
+- [`audio.dsp\polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302)
 
   Оценить полином _p по значению _x
 
   **Форма вызова [`polyc_val`](../../docs/core_catalog/bindings/audio.lm2#L20302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polyc_val(input__p input__k input__x)
   ```
 
   **Реализация C:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-34)
@@ -4225,14 +4225,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139)
+- [`audio.dsp\polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
   **Форма вызова [`polyc_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polyc_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-129)
@@ -4245,14 +4245,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321)
+- [`audio.dsp\polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
   **Форма вызова [`polycf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L21321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polycf_findroots(input__poly input__n input__roots)
   ```
 
   **Реализация C:** [polycf.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolycf.c&lang=ru#line-51)
@@ -4265,7 +4265,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6)
+- [`audio.dsp\polycf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_117a5fcd194c62d6)
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
@@ -4279,14 +4279,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893)
+- [`audio.dsp\polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
   **Форма вызова [`polycf_fit`](../../docs/core_catalog/bindings/audio.lm2#L20893):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polycf_fit(input__x input__y input__n input__p input__k)
   ```
 
   **Реализация C:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-46)
@@ -4299,14 +4299,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952)
+- [`audio.dsp\polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
   **Форма вызова [`polycf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20952):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polycf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-31)
@@ -4319,14 +4319,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351)
+- [`audio.dsp\polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
   **Форма вызова [`polycf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L21351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polycf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-104)
@@ -4339,14 +4339,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481)
+- [`audio.dsp\polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
   **Форма вызова [`polycf_mul`](../../docs/core_catalog/bindings/audio.lm2#L21481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polycf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **Реализация C:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-227)
@@ -4359,14 +4359,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238)
+- [`audio.dsp\polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238)
 
   Оценить полином _p по значению _x
 
   **Форма вызова [`polycf_val`](../../docs/core_catalog/bindings/audio.lm2#L21238):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polycf_val(input__p input__k input__x)
   ```
 
   **Реализация C:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-34)
@@ -4379,14 +4379,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710)
+- [`audio.dsp\polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
   **Форма вызова [`polycf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L20710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polycf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-129)
@@ -4399,14 +4399,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769)
+- [`audio.dsp\polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769)
 
   Найдите комплексные корни многочлена. _p : полиномиальные коэффициенты, [размер: _n x 1] _k : полиномиальная длина
 
   **Форма вызова [`polyf_findroots`](../../docs/core_catalog/bindings/audio.lm2#L19769):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
+  audio.dsp\liquid_dsp\polyf_findroots(input__poly input__n input__roots)
   ```
 
   **Реализация C:** [polyf.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpolyf.c&lang=ru#line-51)
@@ -4419,7 +4419,7 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e)
+- [`audio.dsp\polyf_findroots_bairstow`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_1fa607c128c66e8e)
 
   Найдите комплексные корни многочлена, используя method Бэрстоу.
 
@@ -4433,14 +4433,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227)
+- [`audio.dsp\polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227)
 
   Выполните аппроксимацию полиномом по методу наименьших квадратов для dataset
 
   **Форма вызова [`polyf_fit`](../../docs/core_catalog/bindings/audio.lm2#L19227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
+  audio.dsp\liquid_dsp\polyf_fit(input__x input__y input__n input__p input__k)
   ```
 
   **Реализация C:** [poly.common.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-46)
@@ -4453,14 +4453,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186)
+- [`audio.dsp\polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186)
 
   Выполните точную подгонку полинома Лагранжа к dataset
 
   **Форма вызова [`polyf_fit_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19186):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
+  audio.dsp\liquid_dsp\polyf_fit_lagrange(input__x input__y input__n input__p)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-31)
@@ -4473,14 +4473,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592)
+- [`audio.dsp\polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592)
 
   Вычислите подгонку полинома Лагранжа в барицентрической форме.
 
   **Форма вызова [`polyf_fit_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19592):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
+  audio.dsp\liquid_dsp\polyf_fit_lagrange_barycentric(input__x input__n input__w)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-104)
@@ -4493,14 +4493,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754)
+- [`audio.dsp\polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754)
 
   Разложите умножение двух многочленов \( (a[0] + a[1]x + a[2]x^2 + ...) (b[0] + b[1]x + b[2]x^2 + ...) \) as \( c[0] + c[1]x + c[2]x^2 + ... + c[n]x^n \) где order(c) = order(a) + порядок(b) + 1 и, следовательно, длина(c) = длина(a) + длина(b) - 1
 
   **Форма вызова [`polyf_mul`](../../docs/core_catalog/bindings/audio.lm2#L19754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
+  audio.dsp\liquid_dsp\polyf_mul(input__a input__order_a input__b input__order_b input__c)
   ```
 
   **Реализация C:** [poly.expand.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.expand.proto.c&lang=ru#line-227)
@@ -4513,14 +4513,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444)
+- [`audio.dsp\polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444)
 
   Оценить полином _p по значению _x
 
   **Форма вызова [`polyf_val`](../../docs/core_catalog/bindings/audio.lm2#L19444):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val(input__p input__k input__x)
+  audio.dsp\liquid_dsp\polyf_val(input__p input__k input__x)
   ```
 
   **Реализация C:** [poly.common.proto.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.common.proto.c&lang=ru#line-34)
@@ -4533,14 +4533,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002)
+- [`audio.dsp\polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002)
 
   Выполните интерполяцию полинома Лагранжа с помощью барицентрической формы весов.
 
   **Форма вызова [`polyf_val_lagrange_barycentric`](../../docs/core_catalog/bindings/audio.lm2#L19002):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
+  audio.dsp\liquid_dsp\polyf_val_lagrange_barycentric(input__x input__y input__w input__x0 input__n)
   ```
 
   **Реализация C:** [poly.lagrange.proto.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=ru#line-129)
@@ -4563,14 +4563,14 @@ MatrixProduct:
 | `_v` | Значение записываемого элемента разреженной матрицы. |
 | `_x`, `_y`, `_z`, `_A` | Матрицы или векторы выбранной операции: `_z` — результат бинарных матричных операций, `_y` — выход произведения с вектором. |
 
-- [`audio\dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217)
+- [`audio.dsp\smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217)
 
   Обнулить все элементы и сохранить выделенную memory
 
   **Форма вызова [`smatrixb_clear`](../../docs/core_catalog/bindings/audio.lm2#L29217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixb_clear(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-257)
@@ -4583,14 +4583,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759)
+- [`audio.dsp\smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
   **Форма вызова [`smatrixb_create`](../../docs/core_catalog/bindings/audio.lm2#L30759):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_create(input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-70)
@@ -4603,14 +4603,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003)
+- [`audio.dsp\smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
   **Форма вызова [`smatrixb_create_array`](../../docs/core_catalog/bindings/audio.lm2#L22003):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_create_array(input__x input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-115)
@@ -4623,14 +4623,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108)
+- [`audio.dsp\smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108)
 
   Удалить элемент по index, освободив memory
 
   **Форма вызова [`smatrixb_delete`](../../docs/core_catalog/bindings/audio.lm2#L23108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_delete(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-364)
@@ -4643,14 +4643,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223)
+- [`audio.dsp\smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223)
 
   Уничтожить object, освободив всю внутреннюю memory
 
   **Форма вызова [`smatrixb_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29223):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixb_destroy(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-137)
@@ -4663,14 +4663,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230)
+- [`audio.dsp\smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
   **Форма вызова [`smatrixb_eye`](../../docs/core_catalog/bindings/audio.lm2#L29230):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixb_eye(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-463)
@@ -4683,14 +4683,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129)
+- [`audio.dsp\smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129)
 
   Получить значение из матрицы в указанной строке и столбце
 
   **Форма вызова [`smatrixb_get`](../../docs/core_catalog/bindings/audio.lm2#L23129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_get(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-444)
@@ -4703,14 +4703,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145)
+- [`audio.dsp\smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
   **Форма вызова [`smatrixb_insert`](../../docs/core_catalog/bindings/audio.lm2#L23145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixb_insert(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-311)
@@ -4723,14 +4723,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116)
+- [`audio.dsp\smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116)
 
   Определите, установлено ли значение (выделенная memory)
 
   **Форма вызова [`smatrixb_isset`](../../docs/core_catalog/bindings/audio.lm2#L23116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_isset(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-292)
@@ -4743,14 +4743,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260)
+- [`audio.dsp\smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Форма вызова [`smatrixb_mul`](../../docs/core_catalog/bindings/audio.lm2#L29260):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixb_mul(input__x input__y input__z)
   ```
 
   **Реализация C:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-477)
@@ -4763,14 +4763,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066)
+- [`audio.dsp\smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066)
 
   матричные перекрестные method
 
   **Форма вызова [`smatrixb_mulf`](../../docs/core_catalog/bindings/audio.lm2#L23066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
+  audio.dsp\liquid_dsp\smatrixb_mulf(input__A input__x input__mx input__nx input__y input__my input__ny)
   ```
 
   <details>
@@ -4794,14 +4794,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236)
+- [`audio.dsp\smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
   **Форма вызова [`smatrixb_print`](../../docs/core_catalog/bindings/audio.lm2#L29236):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_print(input__q)
+  audio.dsp\liquid_dsp\smatrixb_print(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-164)
@@ -4814,14 +4814,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248)
+- [`audio.dsp\smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248)
 
   Обнулить все элементы и очистить memory
 
   **Форма вызова [`smatrixb_reset`](../../docs/core_catalog/bindings/audio.lm2#L29248):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixb_reset(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-279)
@@ -4834,14 +4834,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154)
+- [`audio.dsp\smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
   **Форма вызова [`smatrixb_set`](../../docs/core_catalog/bindings/audio.lm2#L23154):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixb_set(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-414)
@@ -4854,14 +4854,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094)
+- [`audio.dsp\smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
   **Форма вызова [`smatrixb_size`](../../docs/core_catalog/bindings/audio.lm2#L23094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixb_size(input__q input__m input__n)
   ```
 
   <a id="worked-capi_a2a8b7d1bfef5641"></a>
@@ -4872,7 +4872,7 @@ MatrixProduct:
   ```lm2
   uint: rows := 0, columns := 0
   int:
-      status := audio\dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
+      status := audio.dsp\liquid_dsp\smatrixb_size(matrix @rows @columns)
       square := status = 0 && rows = columns
   ```
 
@@ -4888,14 +4888,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080)
+- [`audio.dsp\smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080)
 
   Умножьте разреженную матрицу на вектор
 
   **Форма вызова [`smatrixb_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixb_vmul(input__q input__x input__y)
   ```
 
   **Реализация C:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-551)
@@ -4908,14 +4908,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045)
+- [`audio.dsp\smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045)
 
   умножить разреженную двоичную матрицу на вектор с плавающей запятой
 
   **Форма вызова [`smatrixb_vmulf`](../../docs/core_catalog/bindings/audio.lm2#L23045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixb_vmulf(input__q input__x input__y)
   ```
 
   <details>
@@ -4935,14 +4935,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271)
+- [`audio.dsp\smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271)
 
   Обнулить все элементы и сохранить выделенную memory
 
   **Форма вызова [`smatrixf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29271):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixf_clear(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-257)
@@ -4955,14 +4955,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770)
+- [`audio.dsp\smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
   **Форма вызова [`smatrixf_create`](../../docs/core_catalog/bindings/audio.lm2#L30770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_create(input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-70)
@@ -4975,14 +4975,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822)
+- [`audio.dsp\smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
   **Форма вызова [`smatrixf_create_array`](../../docs/core_catalog/bindings/audio.lm2#L19822):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_create_array(input__x input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-115)
@@ -4995,14 +4995,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209)
+- [`audio.dsp\smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209)
 
   Удалить элемент по index, освободив memory
 
   **Форма вызова [`smatrixf_delete`](../../docs/core_catalog/bindings/audio.lm2#L23209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_delete(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-364)
@@ -5015,14 +5015,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277)
+- [`audio.dsp\smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277)
 
   Уничтожить object, освободив всю внутреннюю memory
 
   **Форма вызова [`smatrixf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixf_destroy(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-137)
@@ -5035,14 +5035,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284)
+- [`audio.dsp\smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
   **Форма вызова [`smatrixf_eye`](../../docs/core_catalog/bindings/audio.lm2#L29284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixf_eye(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-463)
@@ -5055,14 +5055,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196)
+- [`audio.dsp\smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196)
 
   Получить значение из матрицы в указанной строке и столбце
 
   **Форма вызова [`smatrixf_get`](../../docs/core_catalog/bindings/audio.lm2#L23196):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_get(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-444)
@@ -5075,14 +5075,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233)
+- [`audio.dsp\smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
   **Форма вызова [`smatrixf_insert`](../../docs/core_catalog/bindings/audio.lm2#L23233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixf_insert(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-311)
@@ -5095,14 +5095,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217)
+- [`audio.dsp\smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217)
 
   Определите, установлено ли значение (выделенная memory)
 
   **Форма вызова [`smatrixf_isset`](../../docs/core_catalog/bindings/audio.lm2#L23217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_isset(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-292)
@@ -5115,14 +5115,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314)
+- [`audio.dsp\smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Форма вызова [`smatrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L29314):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixf_mul(input__x input__y input__z)
   ```
 
   **Реализация C:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-477)
@@ -5135,14 +5135,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290)
+- [`audio.dsp\smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
   **Форма вызова [`smatrixf_print`](../../docs/core_catalog/bindings/audio.lm2#L29290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_print(input__q)
+  audio.dsp\liquid_dsp\smatrixf_print(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-164)
@@ -5155,14 +5155,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302)
+- [`audio.dsp\smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302)
 
   Обнулить все элементы и очистить memory
 
   **Форма вызова [`smatrixf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixf_reset(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-279)
@@ -5175,14 +5175,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242)
+- [`audio.dsp\smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
   **Форма вызова [`smatrixf_set`](../../docs/core_catalog/bindings/audio.lm2#L23242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixf_set(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-414)
@@ -5195,14 +5195,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182)
+- [`audio.dsp\smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
   **Форма вызова [`smatrixf_size`](../../docs/core_catalog/bindings/audio.lm2#L23182):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixf_size(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-247)
@@ -5215,14 +5215,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168)
+- [`audio.dsp\smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168)
 
   Умножьте разреженную матрицу на вектор
 
   **Форма вызова [`smatrixf_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23168):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixf_vmul(input__q input__x input__y)
   ```
 
   **Реализация C:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-551)
@@ -5235,14 +5235,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325)
+- [`audio.dsp\smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325)
 
   Обнулить все элементы и сохранить выделенную memory
 
   **Форма вызова [`smatrixi_clear`](../../docs/core_catalog/bindings/audio.lm2#L29325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_clear(input__q)
+  audio.dsp\liquid_dsp\smatrixi_clear(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-257)
@@ -5255,14 +5255,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781)
+- [`audio.dsp\smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную нулями.
 
   **Форма вызова [`smatrixi_create`](../../docs/core_catalog/bindings/audio.lm2#L30781):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create(input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_create(input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-70)
@@ -5275,14 +5275,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778)
+- [`audio.dsp\smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778)
 
   Создайте \(M \times N\) разреженную матрицу, инициализированную в array.
 
   **Форма вызова [`smatrixi_create_array`](../../docs/core_catalog/bindings/audio.lm2#L21778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_create_array(input__x input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-115)
@@ -5295,14 +5295,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284)
+- [`audio.dsp\smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284)
 
   Удалить элемент по index, освободив memory
 
   **Форма вызова [`smatrixi_delete`](../../docs/core_catalog/bindings/audio.lm2#L23284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_delete(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-364)
@@ -5315,14 +5315,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331)
+- [`audio.dsp\smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331)
 
   Уничтожить object, освободив всю внутреннюю memory
 
   **Форма вызова [`smatrixi_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29331):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_destroy(input__q)
+  audio.dsp\liquid_dsp\smatrixi_destroy(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-137)
@@ -5335,14 +5335,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338)
+- [`audio.dsp\smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338)
 
   Инициализировать единичную матрицу; установите для всех диагональных элементов значение 1, для всех остальных — 0. Это делается как с квадратными, так и с неквадратными матрицами.
 
   **Форма вызова [`smatrixi_eye`](../../docs/core_catalog/bindings/audio.lm2#L29338):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_eye(input__q)
+  audio.dsp\liquid_dsp\smatrixi_eye(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-463)
@@ -5355,14 +5355,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305)
+- [`audio.dsp\smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305)
 
   Получить значение из матрицы в указанной строке и столбце
 
   **Форма вызова [`smatrixi_get`](../../docs/core_catalog/bindings/audio.lm2#L23305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_get(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-444)
@@ -5375,14 +5375,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321)
+- [`audio.dsp\smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321)
 
   Вставьте элемент по index, выделив memory по мере необходимости.
 
   **Форма вызова [`smatrixi_insert`](../../docs/core_catalog/bindings/audio.lm2#L23321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixi_insert(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-311)
@@ -5395,14 +5395,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292)
+- [`audio.dsp\smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292)
 
   Определите, установлено ли значение (выделенная memory)
 
   **Форма вызова [`smatrixi_isset`](../../docs/core_catalog/bindings/audio.lm2#L23292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_isset(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-292)
@@ -5415,14 +5415,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368)
+- [`audio.dsp\smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368)
 
   Умножьте две разреженные матрицы, \( \vec{Z} = \vec{X} \vec{Y} \)
 
   **Форма вызова [`smatrixi_mul`](../../docs/core_catalog/bindings/audio.lm2#L29368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
+  audio.dsp\liquid_dsp\smatrixi_mul(input__x input__y input__z)
   ```
 
   **Реализация C:** [smatrix.proto.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-477)
@@ -5435,14 +5435,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344)
+- [`audio.dsp\smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344)
 
   Распечатать разреженную матрицу в компактной форме на стандартный вывод
 
   **Форма вызова [`smatrixi_print`](../../docs/core_catalog/bindings/audio.lm2#L29344):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_print(input__q)
+  audio.dsp\liquid_dsp\smatrixi_print(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-164)
@@ -5455,14 +5455,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356)
+- [`audio.dsp\smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356)
 
   Обнулить все элементы и очистить memory
 
   **Форма вызова [`smatrixi_reset`](../../docs/core_catalog/bindings/audio.lm2#L29356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_reset(input__q)
+  audio.dsp\liquid_dsp\smatrixi_reset(input__q)
   ```
 
   **Реализация C:** [smatrix.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-279)
@@ -5475,14 +5475,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330)
+- [`audio.dsp\smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330)
 
   Установите значение в матрице в указанной строке и столбце, при необходимости выделив memory.
 
   **Форма вызова [`smatrixi_set`](../../docs/core_catalog/bindings/audio.lm2#L23330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
+  audio.dsp\liquid_dsp\smatrixi_set(input__q input__m input__n input__v)
   ```
 
   **Реализация C:** [smatrix.proto.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-414)
@@ -5495,14 +5495,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270)
+- [`audio.dsp\smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270)
 
   Получить размер разреженной матрицы (количество строк и столбцов)
 
   **Форма вызова [`smatrixi_size`](../../docs/core_catalog/bindings/audio.lm2#L23270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
+  audio.dsp\liquid_dsp\smatrixi_size(input__q input__m input__n)
   ```
 
   **Реализация C:** [smatrix.proto.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-247)
@@ -5515,14 +5515,14 @@ MatrixProduct:
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256)
+- [`audio.dsp\smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256)
 
   Умножьте разреженную матрицу на вектор
 
   **Форма вызова [`smatrixi_vmul`](../../docs/core_catalog/bindings/audio.lm2#L23256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
+  audio.dsp\liquid_dsp\smatrixi_vmul(input__q input__x input__y)
   ```
 
   **Реализация C:** [smatrix.proto.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmatrix%2Fsrc%2Fsmatrix.proto.c&lang=ru#line-551)

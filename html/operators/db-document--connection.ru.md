@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\document`.
+Группа: `db.document`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -23,12 +23,12 @@ URI задаёт адреса и параметры подключения. На
 | --- | --- |
 | `uri`, `option`, `value`, `key`, `fallback`, `uri_string`, `hostname`, `port` | Имя базы/коллекции либо адрес и параметры подключения. URI-методы читают или меняют отдельную option; fallback возвращается при отсутствии значения. |
 
-- [`db\document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414)
+- [`db.document\mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414)
 
   **Форма вызова [`mongoc_uri_copy`](../../docs/core_catalog/bindings/db.lm2#L10414):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_copy(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_copy(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2782)
@@ -41,7 +41,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532)
+- [`db.document\mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532)
 
   **Фрагмент исходного примера:**
 
@@ -64,7 +64,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_destroy`](../../docs/core_catalog/bindings/db.lm2#L11532):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_destroy(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_destroy(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2757)
@@ -77,12 +77,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252)
+- [`db.document\mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252)
 
   **Форма вызова [`mongoc_uri_get_appname`](../../docs/core_catalog/bindings/db.lm2#L10252):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_appname(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2618)
@@ -95,12 +95,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258)
+- [`db.document\mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258)
 
   **Форма вызова [`mongoc_uri_get_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L10258):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_auth_mechanism(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2156)
@@ -113,12 +113,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264)
+- [`db.document\mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264)
 
   **Форма вызова [`mongoc_uri_get_auth_source`](../../docs/core_catalog/bindings/db.lm2#L10264):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_auth_source(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2541)
@@ -131,12 +131,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332)
+- [`db.document\mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332)
 
   **Форма вызова [`mongoc_uri_get_compressors`](../../docs/core_catalog/bindings/db.lm2#L10332):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_compressors(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2673)
@@ -149,12 +149,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354)
+- [`db.document\mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354)
 
   **Форма вызова [`mongoc_uri_get_hosts`](../../docs/core_catalog/bindings/db.lm2#L10354):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_hosts(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2125)
@@ -167,12 +167,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098)
+- [`db.document\mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098)
 
   **Форма вызова [`mongoc_uri_get_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L2098):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
+  db.document\mongo_c_driver\mongoc_uri_get_mechanism_properties(input_uri input_properties)
   ```
 
   **Реализация C:** [mongoc-uri.c:2190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2190)
@@ -185,7 +185,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057)
+- [`db.document\mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057)
 
   --------------------------------------------------------------------------
 
@@ -196,7 +196,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_get_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L2057):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(input_uri input_option input_fallback)
   ```
 
   <a id="worked-capi_ba3364b07a9d07c4"></a>
@@ -206,7 +206,7 @@ URI задаёт адреса и параметры подключения. На
 
   ```lm2
   matches :int 0
-  flag :native_bool db\document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
+  flag :native_bool db.document\mongo_c_driver\mongoc_uri_get_option_as_bool(uri option fallback)
   if: flag
       matches += 1
   ```
@@ -236,7 +236,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021)
+- [`db.document\mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021)
 
   --------------------------------------------------------------------------
 
@@ -247,7 +247,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_get_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L2021):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_int32(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -277,7 +277,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039)
+- [`db.document\mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039)
 
   --------------------------------------------------------------------------
 
@@ -288,7 +288,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_get_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L2039):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_int64(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -319,7 +319,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003)
+- [`db.document\mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003)
 
   --------------------------------------------------------------------------
 
@@ -330,7 +330,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_get_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L2003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
+  db.document\mongo_c_driver\mongoc_uri_get_option_as_utf8(input_uri input_option input_fallback)
   ```
 
   <details>
@@ -356,12 +356,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344)
+- [`db.document\mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344)
 
   **Форма вызова [`mongoc_uri_get_options`](../../docs/core_catalog/bindings/db.lm2#L10344):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_options(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_options(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2749)
@@ -374,12 +374,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276)
+- [`db.document\mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276)
 
   **Форма вызова [`mongoc_uri_get_password`](../../docs/core_catalog/bindings/db.lm2#L10276):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_password(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_password(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2476)
@@ -392,12 +392,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282)
+- [`db.document\mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282)
 
   **Форма вызова [`mongoc_uri_get_replica_set`](../../docs/core_catalog/bindings/db.lm2#L10282):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_replica_set(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2133)
@@ -410,12 +410,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294)
+- [`db.document\mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294)
 
   **Форма вызова [`mongoc_uri_get_srv_hostname`](../../docs/core_catalog/bindings/db.lm2#L10294):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_srv_hostname(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2717)
@@ -428,12 +428,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300)
+- [`db.document\mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300)
 
   **Форма вызова [`mongoc_uri_get_srv_service_name`](../../docs/core_catalog/bindings/db.lm2#L10300):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_srv_service_name(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2733)
@@ -446,12 +446,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306)
+- [`db.document\mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306)
 
   **Форма вызова [`mongoc_uri_get_string`](../../docs/core_catalog/bindings/db.lm2#L10306):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_string(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_string(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2822)
@@ -464,12 +464,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322)
+- [`db.document\mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322)
 
   **Форма вызова [`mongoc_uri_get_tls`](../../docs/core_catalog/bindings/db.lm2#L10322):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_tls(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2902)
@@ -482,12 +482,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312)
+- [`db.document\mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312)
 
   **Форма вызова [`mongoc_uri_get_username`](../../docs/core_catalog/bindings/db.lm2#L10312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_get_username(input_uri)
+  db.document\mongo_c_driver\mongoc_uri_get_username(input_uri)
   ```
 
   **Реализация C:** [mongoc-uri.c:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2446)
@@ -500,12 +500,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986)
+- [`db.document\mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986)
 
   **Форма вызова [`mongoc_uri_has_option`](../../docs/core_catalog/bindings/db.lm2#L1986):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
+  db.document\mongo_c_driver\mongoc_uri_has_option(input_uri input_key)
   ```
 
   **Реализация C:** [mongoc-uri.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-683)
@@ -518,12 +518,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216)
+- [`db.document\mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216)
 
   **Форма вызова [`mongoc_uri_new`](../../docs/core_catalog/bindings/db.lm2#L1216):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new(input_uri_string)
+  db.document\mongo_c_driver\mongoc_uri_new(input_uri_string)
   ```
 
   **Реализация C:** [mongoc-uri.c:2414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2414)
@@ -536,12 +536,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401)
+- [`db.document\mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401)
 
   **Форма вызова [`mongoc_uri_new_for_host_port`](../../docs/core_catalog/bindings/db.lm2#L1401):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
+  db.document\mongo_c_driver\mongoc_uri_new_for_host_port(input_hostname input_port)
   ```
 
   **Реализация C:** [mongoc-uri.c:2429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2429)
@@ -554,12 +554,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172)
+- [`db.document\mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172)
 
   **Форма вызова [`mongoc_uri_option_is_bool`](../../docs/core_catalog/bindings/db.lm2#L1172):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_bool(input_key)
   ```
 
   **Реализация C:** [mongoc-uri.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-708)
@@ -572,12 +572,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177)
+- [`db.document\mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177)
 
   **Форма вызова [`mongoc_uri_option_is_int32`](../../docs/core_catalog/bindings/db.lm2#L1177):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_int32(input_key)
   ```
 
   **Реализация C:** [mongoc-uri.c:690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-690)
@@ -590,12 +590,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182)
+- [`db.document\mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182)
 
   **Форма вызова [`mongoc_uri_option_is_int64`](../../docs/core_catalog/bindings/db.lm2#L1182):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_int64(input_key)
   ```
 
   **Реализация C:** [mongoc-uri.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-702)
@@ -608,12 +608,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187)
+- [`db.document\mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187)
 
   **Форма вызова [`mongoc_uri_option_is_utf8`](../../docs/core_catalog/bindings/db.lm2#L1187):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
+  db.document\mongo_c_driver\mongoc_uri_option_is_utf8(input_key)
   ```
 
   **Реализация C:** [mongoc-uri.c:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-731)
@@ -626,12 +626,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599)
+- [`db.document\mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599)
 
   **Форма вызова [`mongoc_uri_set_appname`](../../docs/core_catalog/bindings/db.lm2#L7599):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_appname(input_uri input_value)
   ```
 
   **Реализация C:** [mongoc-uri.c:2627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2627)
@@ -644,12 +644,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606)
+- [`db.document\mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606)
 
   **Форма вызова [`mongoc_uri_set_auth_mechanism`](../../docs/core_catalog/bindings/db.lm2#L7606):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_auth_mechanism(input_uri input_value)
   ```
 
   **Реализация C:** [mongoc-uri.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2171)
@@ -662,12 +662,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613)
+- [`db.document\mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613)
 
   **Форма вызова [`mongoc_uri_set_auth_source`](../../docs/core_catalog/bindings/db.lm2#L7613):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_auth_source(input_uri input_value)
   ```
 
   **Реализация C:** [mongoc-uri.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2594)
@@ -680,12 +680,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620)
+- [`db.document\mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620)
 
   **Форма вызова [`mongoc_uri_set_compressors`](../../docs/core_catalog/bindings/db.lm2#L7620):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_compressors(input_uri input_value)
   ```
 
   **Реализация C:** [mongoc-uri.c:2645](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2645)
@@ -698,12 +698,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712)
+- [`db.document\mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712)
 
   **Форма вызова [`mongoc_uri_set_mechanism_properties`](../../docs/core_catalog/bindings/db.lm2#L7712):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
+  db.document\mongo_c_driver\mongoc_uri_set_mechanism_properties(input_uri input_properties)
   ```
 
   **Реализация C:** [mongoc-uri.c:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2213)
@@ -716,7 +716,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698)
+- [`db.document\mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698)
 
   --------------------------------------------------------------------------
 
@@ -727,7 +727,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_set_option_as_bool`](../../docs/core_catalog/bindings/db.lm2#L7698):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_bool(input_uri input_option input_value)
   ```
 
   <details>
@@ -761,7 +761,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662)
+- [`db.document\mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662)
 
   --------------------------------------------------------------------------
 
@@ -772,7 +772,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_set_option_as_int32`](../../docs/core_catalog/bindings/db.lm2#L7662):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_int32(input_uri input_option input_value)
   ```
 
   <details>
@@ -806,7 +806,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680)
+- [`db.document\mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680)
 
   --------------------------------------------------------------------------
 
@@ -817,7 +817,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_set_option_as_int64`](../../docs/core_catalog/bindings/db.lm2#L7680):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_int64(input_uri input_option input_value)
   ```
 
   <details>
@@ -851,7 +851,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644)
+- [`db.document\mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644)
 
   --------------------------------------------------------------------------
 
@@ -862,7 +862,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_uri_set_option_as_utf8`](../../docs/core_catalog/bindings/db.lm2#L7644):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
+  db.document\mongo_c_driver\mongoc_uri_set_option_as_utf8(input_uri input_option input_value)
   ```
 
   <details>
@@ -897,12 +897,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575)
+- [`db.document\mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575)
 
   **Форма вызова [`mongoc_uri_set_password`](../../docs/core_catalog/bindings/db.lm2#L7575):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
+  db.document\mongo_c_driver\mongoc_uri_set_password(input_uri input_password)
   ```
 
   **Реализация C:** [mongoc-uri.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2484)
@@ -915,12 +915,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587)
+- [`db.document\mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587)
 
   **Форма вызова [`mongoc_uri_set_username`](../../docs/core_catalog/bindings/db.lm2#L7587):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
+  db.document\mongo_c_driver\mongoc_uri_set_username(input_uri input_username)
   ```
 
   **Реализация C:** [mongoc-uri.c:2454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2454)
@@ -933,12 +933,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163)
+- [`db.document\mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163)
 
   **Форма вызова [`mongoc_uri_unescape`](../../docs/core_catalog/bindings/db.lm2#L1163):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
+  db.document\mongo_c_driver\mongoc_uri_unescape(input_escaped_string)
   ```
 
   **Реализация C:** [mongoc-uri.c:2830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-uri.c&lang=ru#line-2830)
@@ -961,12 +961,12 @@ URI задаёт адреса и параметры подключения. На
 | `opts` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `max_pool_size`, `appname`, `api`, `name`, `version`, `platform` | Предел пула, имя приложения, версия Server API и сведения о клиентском драйвере. Пользовательский обработчик ожидания получает своё user_data. |
 
-- [`db\document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609)
+- [`db.document\mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609)
 
   **Форма вызова [`mongoc_client_pool_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4609):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
+  db.document\mongo_c_driver\mongoc_client_pool_append_metadata(input_pool input_name input_version input_platform)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-716)
@@ -979,12 +979,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925)
+- [`db.document\mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925)
 
   **Форма вызова [`mongoc_client_pool_destroy`](../../docs/core_catalog/bindings/db.lm2#L10925):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_destroy(input_pool)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-236)
@@ -997,12 +997,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726)
+- [`db.document\mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726)
 
   **Форма вызова [`mongoc_client_pool_max_size`](../../docs/core_catalog/bindings/db.lm2#L4726):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
+  db.document\mongo_c_driver\mongoc_client_pool_max_size(input_pool input_max_pool_size)
   ```
 
   <a id="worked-capi_973c7be0a802fbd5"></a>
@@ -1012,7 +1012,7 @@ URI задаёт адреса и параметры подключения. На
 
   ```lm2
   if: hasItem
-      db\document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
+      db.document\mongo_c_driver\mongoc_client_pool_max_size(pool max_pool_size)
       calls += 1
   ```
 
@@ -1028,12 +1028,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394)
+- [`db.document\mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394)
 
   **Форма вызова [`mongoc_client_pool_new`](../../docs/core_catalog/bindings/db.lm2#L10394):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_new(input_uri)
+  db.document\mongo_c_driver\mongoc_client_pool_new(input_uri)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-130)
@@ -1046,12 +1046,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912)
+- [`db.document\mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912)
 
   **Форма вызова [`mongoc_client_pool_pop`](../../docs/core_catalog/bindings/db.lm2#L10912):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_pop(input_pool)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-317)
@@ -1064,12 +1064,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715)
+- [`db.document\mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715)
 
   **Форма вызова [`mongoc_client_pool_push`](../../docs/core_catalog/bindings/db.lm2#L4715):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
+  db.document\mongo_c_driver\mongoc_client_pool_push(input_pool input_client)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-443)
@@ -1082,12 +1082,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595)
+- [`db.document\mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595)
 
   **Форма вызова [`mongoc_client_pool_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4595):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
+  db.document\mongo_c_driver\mongoc_client_pool_set_appname(input_pool input_appname)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-644)
@@ -1100,12 +1100,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649)
+- [`db.document\mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649)
 
   **Форма вызова [`mongoc_client_pool_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L4649):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
+  db.document\mongo_c_driver\mongoc_client_pool_set_server_api(input_pool input_api input_error)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-668)
@@ -1118,12 +1118,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661)
+- [`db.document\mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661)
 
   **Форма вызова [`mongoc_client_pool_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L4661):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
+  db.document\mongo_c_driver\mongoc_client_pool_set_ssl_opts(input_pool input_opts)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-78)
@@ -1136,12 +1136,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917)
+- [`db.document\mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917)
 
   **Форма вызова [`mongoc_client_pool_try_pop`](../../docs/core_catalog/bindings/db.lm2#L10917):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
+  db.document\mongo_c_driver\mongoc_client_pool_try_pop(input_pool)
   ```
 
   **Реализация C:** [mongoc-client-pool.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client-pool.c&lang=ru#line-368)
@@ -1165,12 +1165,12 @@ URI задаёт адреса и параметры подключения. На
 | `opts`, `read_prefs` | Опции выполнения и правила чтения/подтверждения записи. Передают готовый документ опций или подготовленный объект read/write concern нужной операции. |
 | `appname`, `api`, `name`, `version`, `platform`, `n`, `usleep_func`, `user_data` | Предел пула, имя приложения, версия Server API и сведения о клиентском драйвере. Пользовательский обработчик ожидания получает своё user_data. |
 
-- [`db\document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883)
+- [`db.document\mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883)
 
   **Форма вызова [`mongoc_client_append_metadata`](../../docs/core_catalog/bindings/db.lm2#L4883):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
+  db.document\mongo_c_driver\mongoc_client_append_metadata(input_client input_name input_version input_platform)
   ```
 
   **Реализация C:** [mongoc-client.c:2829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2829)
@@ -1183,7 +1183,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979)
+- [`db.document\mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979)
 
   **Фрагмент исходного примера:**
 
@@ -1208,7 +1208,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_client_command_simple`](../../docs/core_catalog/bindings/db.lm2#L4979):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_simple(input_client input_db_name input_command input_read_prefs input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:1810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1810)
@@ -1221,12 +1221,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930)
+- [`db.document\mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930)
 
   **Форма вызова [`mongoc_client_command_simple_with_server_id`](../../docs/core_catalog/bindings/db.lm2#L4930):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_simple_with_server_id(input_client input_db_name input_command input_read_prefs input_server_id input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2144)
@@ -1239,12 +1239,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007)
+- [`db.document\mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007)
 
   **Форма вызова [`mongoc_client_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5007):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2120)
@@ -1257,7 +1257,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970)
+- [`db.document\mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970)
 
   --------------------------------------------------------------------------
 
@@ -1285,7 +1285,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_client_destroy`](../../docs/core_catalog/bindings/db.lm2#L10970):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_destroy(input_client)
+  db.document\mongo_c_driver\mongoc_client_destroy(input_client)
   ```
 
   <details>
@@ -1312,12 +1312,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324)
+- [`db.document\mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324)
 
   **Форма вызова [`mongoc_client_get_server_description`](../../docs/core_catalog/bindings/db.lm2#L5324):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
+  db.document\mongo_c_driver\mongoc_client_get_server_description(input_client input_server_id)
   ```
 
   **Реализация C:** [mongoc-client.c:2413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2413)
@@ -1330,12 +1330,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828)
+- [`db.document\mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828)
 
   **Форма вызова [`mongoc_client_get_server_descriptions`](../../docs/core_catalog/bindings/db.lm2#L1828):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
+  db.document\mongo_c_driver\mongoc_client_get_server_descriptions(input_client input_n)
   ```
 
   **Реализация C:** [mongoc-client.c:2428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2428)
@@ -1348,7 +1348,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594)
+- [`db.document\mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594)
 
   --------------------------------------------------------------------------
 
@@ -1362,7 +1362,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_client_get_uri`](../../docs/core_catalog/bindings/db.lm2#L9594):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_get_uri(input_client)
+  db.document\mongo_c_driver\mongoc_client_get_uri(input_client)
   ```
 
   <a id="worked-capi_a0315974fcd064d7"></a>
@@ -1371,7 +1371,7 @@ URI задаёт адреса и параметры подключения. На
   Сохраним адрес, возвращённый `mongoc_client_get_uri`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@db\document\mongo_c_driver\mongoc_uri_t db\document\mongo_c_driver\mongoc_client_get_uri(client)
+  const: address :@db.document\mongo_c_driver\mongoc_uri_t db.document\mongo_c_driver\mongoc_client_get_uri(client)
   hasAddress :int (address != 0)
   ```
 
@@ -1396,12 +1396,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207)
+- [`db.document\mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207)
 
   **Форма вызова [`mongoc_client_new`](../../docs/core_catalog/bindings/db.lm2#L1207):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new(input_uri_string)
+  db.document\mongo_c_driver\mongoc_client_new(input_uri_string)
   ```
 
   **Реализация C:** [mongoc-client.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-950)
@@ -1414,7 +1414,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404)
+- [`db.document\mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404)
 
   **Фрагмент исходного примера:**
 
@@ -1439,7 +1439,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_client_new_from_uri`](../../docs/core_catalog/bindings/db.lm2#L10404):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
+  db.document\mongo_c_driver\mongoc_client_new_from_uri(input_uri)
   ```
 
   **Реализация C:** [mongoc-client.c:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1052)
@@ -1452,12 +1452,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024)
+- [`db.document\mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024)
 
   **Форма вызова [`mongoc_client_read_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5024):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_read_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2049)
@@ -1470,12 +1470,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040)
+- [`db.document\mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040)
 
   **Форма вызова [`mongoc_client_read_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L5040):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_read_write_command_with_opts(input_client input_db_name input_command input_read_prefs input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2096)
@@ -1488,12 +1488,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976)
+- [`db.document\mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976)
 
   **Форма вызова [`mongoc_client_reset`](../../docs/core_catalog/bindings/db.lm2#L10976):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_reset(input_client)
+  db.document\mongo_c_driver\mongoc_client_reset(input_client)
   ```
 
   **Реализация C:** [mongoc-client.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2689)
@@ -1506,12 +1506,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112)
+- [`db.document\mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112)
 
   **Форма вызова [`mongoc_client_select_server`](../../docs/core_catalog/bindings/db.lm2#L5112):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
+  db.document\mongo_c_driver\mongoc_client_select_server(input_client input_for_writes input_prefs input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2453)
@@ -1524,7 +1524,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836)
+- [`db.document\mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836)
 
   **Фрагмент исходного примера:**
 
@@ -1549,7 +1549,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_client_set_appname`](../../docs/core_catalog/bindings/db.lm2#L4836):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
+  db.document\mongo_c_driver\mongoc_client_set_appname(input_client input_appname)
   ```
 
   **Реализация C:** [mongoc-client.c:2524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2524)
@@ -1562,12 +1562,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219)
+- [`db.document\mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219)
 
   **Форма вызова [`mongoc_client_set_server_api`](../../docs/core_catalog/bindings/db.lm2#L5219):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
+  db.document\mongo_c_driver\mongoc_client_set_server_api(input_client input_api input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2737)
@@ -1580,12 +1580,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251)
+- [`db.document\mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251)
 
   **Форма вызова [`mongoc_client_set_ssl_opts`](../../docs/core_catalog/bindings/db.lm2#L5251):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
+  db.document\mongo_c_driver\mongoc_client_set_ssl_opts(input_client input_opts)
   ```
 
   **Реализация C:** [mongoc-client.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-1006)
@@ -1598,12 +1598,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093)
+- [`db.document\mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093)
 
   **Форма вызова [`mongoc_client_set_usleep_impl`](../../docs/core_catalog/bindings/db.lm2#L5093):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
+  db.document\mongo_c_driver\mongoc_client_set_usleep_impl(input_client input_usleep_func input_user_data)
   ```
 
   **Реализация C:** [mongoc-util.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-util.c&lang=ru#line-110)
@@ -1616,12 +1616,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159)
+- [`db.document\mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159)
 
   **Форма вызова [`mongoc_client_watch`](../../docs/core_catalog/bindings/db.lm2#L5159):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
+  db.document\mongo_c_driver\mongoc_client_watch(input_client input_pipeline input_opts)
   ```
 
   **Реализация C:** [mongoc-client.c:2715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2715)
@@ -1634,12 +1634,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954)
+- [`db.document\mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954)
 
   **Форма вызова [`mongoc_client_write_command_with_opts`](../../docs/core_catalog/bindings/db.lm2#L4954):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
+  db.document\mongo_c_driver\mongoc_client_write_command_with_opts(input_client input_db_name input_command input_opts input_reply input_error)
   ```
 
   **Реализация C:** [mongoc-client.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2073)
@@ -1660,7 +1660,7 @@ URI задаёт адреса и параметры подключения. На
 | `opt_timer` | Обработчик получения удостоверений, его пользовательские данные и параметры обращения к сервису токенов. |
 | `description`, `api`, `version`, `sds`, `strict`, `n` | Описание сервера или настройка Server API; массив описаний сопровождается числом элементов, strict включает строгий режим API. |
 
-- [`db\document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288)
+- [`db.document\gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288)
 
   Аналогичен `gcp_access_token_from_gcp_server`, но запрашивает идентификационный token.
 
@@ -1669,7 +1669,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`gcp_identity_token_from_gcp_server`](../../docs/core_catalog/bindings/db.lm2#L2288):**
 
   ```lm2
-  db\document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
+  db.document\mongo_c_driver\gcp_identity_token_from_gcp_server(input_out input_audience input_opt_timer input_error)
   ```
 
   <details>
@@ -1689,12 +1689,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990)
+- [`db.document\mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990)
 
   **Форма вызова [`mongoc_server_api_copy`](../../docs/core_catalog/bindings/db.lm2#L9990):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_copy(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_copy(input_api)
   ```
 
   **Реализация C:** [mongoc-server-api.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-58)
@@ -1707,12 +1707,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301)
+- [`db.document\mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301)
 
   **Форма вызова [`mongoc_server_api_destroy`](../../docs/core_catalog/bindings/db.lm2#L11301):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_destroy(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_destroy(input_api)
   ```
 
   **Реализация C:** [mongoc-server-api.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-75)
@@ -1725,12 +1725,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981)
+- [`db.document\mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981)
 
   **Форма вызова [`mongoc_server_api_get_strict`](../../docs/core_catalog/bindings/db.lm2#L9981):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_strict(input_api)
   ```
 
   **Реализация C:** [mongoc-server-api.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-106)
@@ -1743,12 +1743,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967)
+- [`db.document\mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967)
 
   **Форма вызова [`mongoc_server_api_get_version`](../../docs/core_catalog/bindings/db.lm2#L9967):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_get_version(input_api)
+  db.document\mongo_c_driver\mongoc_server_api_get_version(input_api)
   ```
 
   <a id="worked-capi_48788b4fbe8ce1e4"></a>
@@ -1758,10 +1758,10 @@ URI задаёт адреса и параметры подключения. На
 
   ```lm2
   ReadMongocServerApiGetVersion:
-      const: api :@db\document\mongo_c_driver\mongoc_server_api_t
-      return: db\document\mongo_c_driver\mongoc_server_api_version_t
+      const: api :@db.document\mongo_c_driver\mongoc_server_api_t
+      return: db.document\mongo_c_driver\mongoc_server_api_version_t
       run:
-          return: db\document\mongo_c_driver\mongoc_server_api_get_version(api)
+          return: db.document\mongo_c_driver\mongoc_server_api_get_version(api)
   ```
 
   При вызове `run` получим значение типа `mongoc_server_api_version_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1776,12 +1776,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033)
+- [`db.document\mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033)
 
   **Форма вызова [`mongoc_server_api_new`](../../docs/core_catalog/bindings/db.lm2#L8033):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_new(input_version)
+  db.document\mongo_c_driver\mongoc_server_api_new(input_version)
   ```
 
   **Реализация C:** [mongoc-server-api.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-45)
@@ -1794,12 +1794,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073)
+- [`db.document\mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073)
 
   **Форма вызова [`mongoc_server_api_strict`](../../docs/core_catalog/bindings/db.lm2#L7073):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
+  db.document\mongo_c_driver\mongoc_server_api_strict(input_api input_strict)
   ```
 
   **Реализация C:** [mongoc-server-api.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-85)
@@ -1812,12 +1812,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365)
+- [`db.document\mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365)
 
   **Форма вызова [`mongoc_server_api_version_from_string`](../../docs/core_catalog/bindings/db.lm2#L1365):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
+  db.document\mongo_c_driver\mongoc_server_api_version_from_string(input_version input_out)
   ```
 
   **Реализация C:** [mongoc-server-api.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-34)
@@ -1830,12 +1830,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024)
+- [`db.document\mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024)
 
   **Форма вызова [`mongoc_server_api_version_to_string`](../../docs/core_catalog/bindings/db.lm2#L8024):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
+  db.document\mongo_c_driver\mongoc_server_api_version_to_string(input_version)
   ```
 
   **Реализация C:** [mongoc-server-api.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-api.c&lang=ru#line-23)
@@ -1848,7 +1848,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016)
+- [`db.document\mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016)
 
   --------------------------------------------------------------------------
 
@@ -1859,7 +1859,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_compressor_id`](../../docs/core_catalog/bindings/db.lm2#L10016):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_compressor_id(input_description)
   ```
 
   <details>
@@ -1881,7 +1881,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312)
+- [`db.document\mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312)
 
   --------------------------------------------------------------------------
 
@@ -1895,7 +1895,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_destroy`](../../docs/core_catalog/bindings/db.lm2#L11312):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_destroy(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_destroy(input_description)
   ```
 
   <details>
@@ -1918,7 +1918,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048)
+- [`db.document\mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048)
 
   --------------------------------------------------------------------------
 
@@ -1929,7 +1929,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_hello_response`](../../docs/core_catalog/bindings/db.lm2#L10048):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_hello_response(input_description)
   ```
 
   <details>
@@ -1951,7 +1951,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061)
+- [`db.document\mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061)
 
   --------------------------------------------------------------------------
 
@@ -1962,7 +1962,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_host`](../../docs/core_catalog/bindings/db.lm2#L10061):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_host(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_host(input_description)
   ```
 
   <details>
@@ -1984,7 +1984,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084)
+- [`db.document\mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084)
 
   --------------------------------------------------------------------------
 
@@ -1995,7 +1995,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_id`](../../docs/core_catalog/bindings/db.lm2#L10084):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_id(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_id(input_description)
   ```
 
   <details>
@@ -2017,12 +2017,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026)
+- [`db.document\mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026)
 
   **Форма вызова [`mongoc_server_description_last_update_time`](../../docs/core_catalog/bindings/db.lm2#L10026):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_last_update_time(input_description)
   ```
 
   **Реализация C:** [mongoc-server-description.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-server-description.c&lang=ru#line-304)
@@ -2035,14 +2035,14 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072)
+- [`db.document\mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072)
 
   -------------------------------------------------------------------------
 
   **Форма вызова [`mongoc_server_description_new_copy`](../../docs/core_catalog/bindings/db.lm2#L10072):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_new_copy(input_description)
   ```
 
   <details>
@@ -2066,7 +2066,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035)
+- [`db.document\mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035)
 
   --------------------------------------------------------------------------
 
@@ -2077,7 +2077,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_round_trip_time`](../../docs/core_catalog/bindings/db.lm2#L10035):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_round_trip_time(input_description)
   ```
 
   <details>
@@ -2100,7 +2100,7 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003)
+- [`db.document\mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003)
 
   --------------------------------------------------------------------------
 
@@ -2111,7 +2111,7 @@ URI задаёт адреса и параметры подключения. На
   **Форма вызова [`mongoc_server_description_type`](../../docs/core_catalog/bindings/db.lm2#L10003):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_description_type(input_description)
+  db.document\mongo_c_driver\mongoc_server_description_type(input_description)
   ```
 
   <details>
@@ -2134,12 +2134,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851)
+- [`db.document\mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851)
 
   **Форма вызова [`mongoc_server_descriptions_destroy_all`](../../docs/core_catalog/bindings/db.lm2#L7851):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
+  db.document\mongo_c_driver\mongoc_server_descriptions_destroy_all(input_sds input_n)
   ```
 
   **Реализация C:** [mongoc-client.c:2440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-client.c&lang=ru#line-2440)
@@ -2152,12 +2152,12 @@ URI задаёт адреса и параметры подключения. На
 
   [По теме: Как document database хранит вложенные записи и выполняет query](../read.html?doc=html/reading/document-database.ru.md&lang=ru)
 
-- [`db\document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130)
+- [`db.document\mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130)
 
   **Форма вызова [`mongoc_ssl_opt_get_default`](../../docs/core_catalog/bindings/db.lm2#L8130):**
 
   ```lm2
-  db\document\mongo_c_driver\mongoc_ssl_opt_get_default()
+  db.document\mongo_c_driver\mongoc_ssl_opt_get_default()
   ```
 
   **Реализация C:** [mongoc-ssl.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibmongoc%2Fsrc%2Fmongoc%2Fmongoc-ssl.c&lang=ru#line-56)

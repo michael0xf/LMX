@@ -47,7 +47,7 @@ Order:
         return: seq\mapMany((prices; quantities; discounts), @(OrderLine\amount))
 ```
 
-[Пример на LMX](../../docs/spec/examples/sequences/map_many.lm3) · [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50)
+[Пример на LMX](../../docs/spec/examples/sequences/map_many.lm3) · [`seq.mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50)
 
 Сначала `amount` получает `10`, `2` и `1`. Стоимость первой позиции составляет `10 × 2 − 1 = 19`. Для второй получаем `20 × 3 − 4 = 56`. Третьего количества нет, поэтому `Order\totals()` возвращает две записи со значениями `19` и `56`.
 
@@ -55,132 +55,132 @@ Order:
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Сохранить элементы, принятые предикатом, в исходном порядке и профиле хранения. |
-| [`seq\foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Последовательно накапливать результат слева направо, начиная с заданного значения. |
-| [`seq\groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Сгруппировать элементы по ключам, сохранив порядок групп и элементов. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Применить метод к каждому элементу по порядку и собрать результаты. |
-| [`seq\mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50) | `mapMany(sources, transform)` | Передать методу по одному элементу из каждого источника и собрать результаты. |
-| [`seq\scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Вернуть начальное значение и все промежуточные результаты накопления слева направо. |
-| [`seq\transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Транспонировать прямоугольную структуру строк. |
-| [`seq\traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Собрать присутствующие результаты Maybe; остановиться при первом отсутствии. |
-| [`seq\zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Составить пары соответствующих элементов до конца более короткой последовательности. |
-| [`seq\zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Применить бинарный метод к соответствующим элементам двух последовательностей. |
+| [`seq.filter`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L80) | `filter(items, accepts)` | Сохранить элементы, принятые предикатом, в исходном порядке и профиле хранения. |
+| [`seq.foldl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L108) | `foldl(items, seed, step)` | Последовательно накапливать результат слева направо, начиная с заданного значения. |
+| [`seq.groupBy`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L259) | `groupBy(items, keyOf, sameKey)` | Сгруппировать элементы по ключам, сохранив порядок групп и элементов. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq.map`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L68) | `map(items, transform)` | Применить метод к каждому элементу по порядку и собрать результаты. |
+| [`seq.mapMany`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L50) | `mapMany(sources, transform)` | Передать методу по одному элементу из каждого источника и собрать результаты. |
+| [`seq.scanl`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L167) | `scanl(items, seed, step)` | Вернуть начальное значение и все промежуточные результаты накопления слева направо. |
+| [`seq.transpose`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L218) | `transpose(rows)` | Транспонировать прямоугольную структуру строк. |
+| [`seq.traverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L193) | `traverse(items, next)` | Собрать присутствующие результаты Maybe; остановиться при первом отсутствии. |
+| [`seq.zip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L132) | `zip(first, second)` | Составить пары соответствующих элементов до конца более короткой последовательности. |
+| [`seq.zipWith`](../../docs/spec/patterns/LMX_Fn_Receivers/src/collections.lmx#L154) | `zipWith(first, second, combine)` | Применить бинарный метод к соответствующим элементам двух последовательностей. |
 
 ### Значения и продолжения
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\bind`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L91) (Array) | `bind(input, next)` | Применить метод к элементам и объединить полученные последовательности на один уровень. |
-| [`seq\list`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L83) | `list(values)` | Создать поверхностную копию последовательности в массиве ссылок. |
+| [`seq.bind`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L91) (Array) | `bind(input, next)` | Применить метод к элементам и объединить полученные последовательности на один уровень. |
+| [`seq.list`](../../docs/spec/patterns/LMX_Fn_Receivers/src/containers.lmx#L83) | `list(values)` | Создать поверхностную копию последовательности в массиве ссылок. |
 
 ### Поиск, сравнение и повтор
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\findFirst`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L9) | `findFirst(items, accepts)` | Вернуть Maybe с первым элементом, принятым предикатом. |
+| [`seq.findFirst`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreComparisonGroups.lmx#L9) | `findFirst(items, accepts)` | Вернуть Maybe с первым элементом, принятым предикатом. |
 
 ### Сортировка и уникальные значения
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\sort`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L15) | `sort(items, compare)` | Создать устойчиво отсортированную последовательность по заданному сравнению. |
-| [`seq\unique`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L77) | `unique(items, same)` | Сохранить первые вхождения различных значений в исходном порядке. По умолчанию: `same` — `0`. |
+| [`seq.sort`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L15) | `sort(items, compare)` | Создать устойчиво отсортированную последовательность по заданному сравнению. |
+| [`seq.unique`](../../docs/spec/patterns/LMX_Fn_Receivers/src/corePerlExamples.lmx#L77) | `unique(items, same)` | Сохранить первые вхождения различных значений в исходном порядке. По умолчанию: `same` — `0`. |
 
 ### Разбиение, накопление и множества
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\adjoin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L487) | `adjoin(items, value, same)` | Добавить значение в начало нового массива, если его ещё нет в источнике. По умолчанию: `same` — `0`. |
-| [`seq\chunks`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L161) | `chunks(items, size, strict)` | Разделить последовательность на неперекрывающиеся части заданного размера. По умолчанию: `strict` — `0`. |
-| [`seq\collect`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L453) | `collect(next, limit)` | Собирать значения производителя до Stop или заданного предела. По умолчанию: `limit` — `-1`. |
-| [`seq\cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L391) | `cycle(items, count, rejectNegative)` | Повторить последовательность заданное конечное число раз. По умолчанию: `rejectNegative` — `0`. |
-| [`seq\difference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L525) | `difference(first, second, same)` | Сохранить уникальные значения первого источника, отсутствующие во втором. По умолчанию: `same` — `0`. |
-| [`seq\drop`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L39) | `drop(items, count)` | Создать суффикс после указанного количества элементов. |
-| [`seq\dropWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L75) | `dropWhile(items, accepts)` | Вернуть суффикс начиная с первого отвергнутого предикатом элемента. |
-| [`seq\enumerate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L111) | `enumerate(items, start)` | Сопоставить элементам последовательные индексы, начиная с указанного числа. По умолчанию: `start` — `0`. |
-| [`seq\filterMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L278) | `filterMap(items, transform)` | Преобразовать элементы в Maybe и собрать присутствующие значения. |
-| [`seq\findMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L284) | `findMap(items, transform)` | Вернуть первый присутствующий результат преобразования в Maybe. |
-| [`seq\foldr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L233) | `foldr(items, seed, step)` | Накапливать результат справа налево, передавая шагу элемент и аккумулятор. |
-| [`seq\groupAdjacent`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L336) | `groupAdjacent(items, keyOf, sameKey)` | Объединить соседние элементы с одинаковым ключом. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
-| [`seq\includes`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L478) | `includes(items, value, same)` | Проверить присутствие значения по выбранному сравнению. По умолчанию: `same` — `0`. |
-| [`seq\intersection`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L522) | `intersection(first, second, same)` | Сохранить уникальные значения первого источника, встречающиеся во втором. По умолчанию: `same` — `0`. |
-| [`seq\intersperse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L174) | `intersperse(items, separator)` | Вставить заданный разделитель между соседними элементами. |
-| [`seq\isSubset`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L537) | `isSubset(first, second, same)` | Проверить, встречается ли каждое различное значение первого источника во втором. По умолчанию: `same` — `0`. |
-| [`seq\join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L201) (Array) | `join(parts, separator)` | Объединить части последовательности с заданным разделителем. |
-| [`seq\mapAccumL`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L322) | `mapAccumL(items, seed, step)` | Преобразовать элементы слева направо, передавая состояние между шагами. |
-| [`seq\mapAccumR`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L325) | `mapAccumR(items, seed, step)` | Преобразовать элементы справа налево, сохранив выходы на исходных позициях. |
-| [`seq\mapWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L281) | `mapWhile(items, transform)` | Преобразовывать элементы в Maybe до первого отсутствующего результата. |
-| [`seq\partition`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L88) | `partition(items, accepts)` | Разделить элементы на две устойчивые группы по результату предиката. |
-| [`seq\replicate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L374) | `replicate(value, count)` | Создать заданное число копий готовой записи значения; ссылки сохраняют общую цель. |
-| [`seq\scanr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L236) | `scanr(items, seed, step)` | Вернуть результаты накопления справа налево, включая начальное значение в конце. |
-| [`seq\span`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L79) | `span(items, accepts)` | За один проход предиката получить принимаемый префикс и оставшийся суффикс. |
-| [`seq\splitAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L42) | `splitAt(items, count)` | Разделить последовательность в одной проверенной позиции и вернуть обе части. |
-| [`seq\starmap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L406) | `starmap(rows, operation)` | Использовать каждую строку как набор аргументов одного вызова метода. |
-| [`seq\symmetricDifference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L528) | `symmetricDifference(first, second, same)` | Собрать значения, присутствующие только в одном из двух источников. По умолчанию: `same` — `0`. |
-| [`seq\take`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L36) | `take(items, count)` | Создать префикс указанной длины, ограниченной длиной источника. |
-| [`seq\takeWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L71) | `takeWhile(items, accepts)` | Взять наибольший начальный фрагмент, принимаемый предикатом. |
-| [`seq\union`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L519) | `union(first, second, same)` | Собрать уникальные значения первого, затем второго источника. По умолчанию: `same` — `0`. |
-| [`seq\unzip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L213) | `unzip(pairs)` | Разделить последовательность пар на две последовательности. |
-| [`seq\windows`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L135) | `windows(items, width, step, partial)` | Получить окна заданной ширины и шага; partial разрешает последнее неполное окно. По умолчанию: `width` — `2`, `step` — `1`, `partial` — `0`. |
-| [`seq\zipLongest`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L426) | `zipLongest(first, second, fill)` | Соединить последовательности до большей длины, дополняя отсутствующие элементы заданным значением. |
+| [`seq.adjoin`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L487) | `adjoin(items, value, same)` | Добавить значение в начало нового массива, если его ещё нет в источнике. По умолчанию: `same` — `0`. |
+| [`seq.chunks`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L161) | `chunks(items, size, strict)` | Разделить последовательность на неперекрывающиеся части заданного размера. По умолчанию: `strict` — `0`. |
+| [`seq.collect`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L453) | `collect(next, limit)` | Собирать значения производителя до Stop или заданного предела. По умолчанию: `limit` — `-1`. |
+| [`seq.cycle`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L391) | `cycle(items, count, rejectNegative)` | Повторить последовательность заданное конечное число раз. По умолчанию: `rejectNegative` — `0`. |
+| [`seq.difference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L525) | `difference(first, second, same)` | Сохранить уникальные значения первого источника, отсутствующие во втором. По умолчанию: `same` — `0`. |
+| [`seq.drop`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L39) | `drop(items, count)` | Создать суффикс после указанного количества элементов. |
+| [`seq.dropWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L75) | `dropWhile(items, accepts)` | Вернуть суффикс начиная с первого отвергнутого предикатом элемента. |
+| [`seq.enumerate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L111) | `enumerate(items, start)` | Сопоставить элементам последовательные индексы, начиная с указанного числа. По умолчанию: `start` — `0`. |
+| [`seq.filterMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L278) | `filterMap(items, transform)` | Преобразовать элементы в Maybe и собрать присутствующие значения. |
+| [`seq.findMap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L284) | `findMap(items, transform)` | Вернуть первый присутствующий результат преобразования в Maybe. |
+| [`seq.foldr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L233) | `foldr(items, seed, step)` | Накапливать результат справа налево, передавая шагу элемент и аккумулятор. |
+| [`seq.groupAdjacent`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L336) | `groupAdjacent(items, keyOf, sameKey)` | Объединить соседние элементы с одинаковым ключом. По умолчанию: `keyOf` — `0`, `sameKey` — `0`. |
+| [`seq.includes`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L478) | `includes(items, value, same)` | Проверить присутствие значения по выбранному сравнению. По умолчанию: `same` — `0`. |
+| [`seq.intersection`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L522) | `intersection(first, second, same)` | Сохранить уникальные значения первого источника, встречающиеся во втором. По умолчанию: `same` — `0`. |
+| [`seq.intersperse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L174) | `intersperse(items, separator)` | Вставить заданный разделитель между соседними элементами. |
+| [`seq.isSubset`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L537) | `isSubset(first, second, same)` | Проверить, встречается ли каждое различное значение первого источника во втором. По умолчанию: `same` — `0`. |
+| [`seq.join`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L201) (Array) | `join(parts, separator)` | Объединить части последовательности с заданным разделителем. |
+| [`seq.mapAccumL`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L322) | `mapAccumL(items, seed, step)` | Преобразовать элементы слева направо, передавая состояние между шагами. |
+| [`seq.mapAccumR`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L325) | `mapAccumR(items, seed, step)` | Преобразовать элементы справа налево, сохранив выходы на исходных позициях. |
+| [`seq.mapWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L281) | `mapWhile(items, transform)` | Преобразовывать элементы в Maybe до первого отсутствующего результата. |
+| [`seq.partition`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L88) | `partition(items, accepts)` | Разделить элементы на две устойчивые группы по результату предиката. |
+| [`seq.replicate`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L374) | `replicate(value, count)` | Создать заданное число копий готовой записи значения; ссылки сохраняют общую цель. |
+| [`seq.scanr`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L236) | `scanr(items, seed, step)` | Вернуть результаты накопления справа налево, включая начальное значение в конце. |
+| [`seq.span`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L79) | `span(items, accepts)` | За один проход предиката получить принимаемый префикс и оставшийся суффикс. |
+| [`seq.splitAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L42) | `splitAt(items, count)` | Разделить последовательность в одной проверенной позиции и вернуть обе части. |
+| [`seq.starmap`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L406) | `starmap(rows, operation)` | Использовать каждую строку как набор аргументов одного вызова метода. |
+| [`seq.symmetricDifference`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L528) | `symmetricDifference(first, second, same)` | Собрать значения, присутствующие только в одном из двух источников. По умолчанию: `same` — `0`. |
+| [`seq.take`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L36) | `take(items, count)` | Создать префикс указанной длины, ограниченной длиной источника. |
+| [`seq.takeWhile`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L71) | `takeWhile(items, accepts)` | Взять наибольший начальный фрагмент, принимаемый предикатом. |
+| [`seq.union`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L519) | `union(first, second, same)` | Собрать уникальные значения первого, затем второго источника. По умолчанию: `same` — `0`. |
+| [`seq.unzip`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L213) | `unzip(pairs)` | Разделить последовательность пар на две последовательности. |
+| [`seq.windows`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L135) | `windows(items, width, step, partial)` | Получить окна заданной ширины и шага; partial разрешает последнее неполное окно. По умолчанию: `width` — `2`, `step` — `1`, `partial` — `0`. |
+| [`seq.zipLongest`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardFunctional.lmx#L426) | `zipLongest(first, second, fill)` | Соединить последовательности до большей длины, дополняя отсутствующие элементы заданным значением. |
 
 ### Обработка значений и полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\findField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L180) | `findField(source, label, occurrence)` | Вернуть Maybe с указанным вхождением именованного поля. |
-| [`seq\getField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L209) | `getField(source, label, occurrence)` | Получить запись указанного вхождения поля; отсутствие даёт FxIndex. |
-| [`seq\hasField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L201) | `hasField(source, label, occurrence)` | Проверить наличие указанного вхождения именованного поля. |
+| [`seq.findField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L180) | `findField(source, label, occurrence)` | Вернуть Maybe с указанным вхождением именованного поля. |
+| [`seq.getField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L209) | `getField(source, label, occurrence)` | Получить запись указанного вхождения поля; отсутствие даёт FxIndex. |
+| [`seq.hasField`](../../docs/spec/patterns/LMX_Fn_Receivers/src/coreStandardObjects.lmx#L201) | `hasField(source, label, occurrence)` | Проверить наличие указанного вхождения именованного поля. |
 
 ### Заполнение массива
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\fill`](../../docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx#L5) | `fill(target, value)` | Записать заданное значение во все элементы существующего массива, сохранив его длину и идентичность. |
+| [`seq.fill`](../../docs/spec/patterns/LMX_Fn_Receivers/src/fill.lmx#L5) | `fill(target, value)` | Записать заданное значение во все элементы существующего массива, сохранив его длину и идентичность. |
 
 ### Последние элементы
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\last`](../../docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx#L5) | `last(items, count)` | Создать массив из последних min(count, length) элементов в исходном порядке. |
+| [`seq.last`](../../docs/spec/patterns/LMX_Fn_Receivers/src/last.lmx#L5) | `last(items, count)` | Создать массив из последних min(count, length) элементов в исходном порядке. |
 
 ### Двоичный поиск
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\lowerBound`](../../docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx#L6) | `lowerBound(items, needle, less)` | Двоичным поиском найти первый элемент, для которого less(element, needle) ложно. |
+| [`seq.lowerBound`](../../docs/spec/patterns/LMX_Fn_Receivers/src/lowerBound.lmx#L6) | `lowerBound(items, needle, less)` | Двоичным поиском найти первый элемент, для которого less(element, needle) ложно. |
 
 ### Профили последовательностей и текста
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L50) (profile) | `format(value, profile, arguments)` | Преобразовать значение в представление по явно выбранному профилю. `arguments` по умолчанию — пустая группа `()`. |
-| [`seq\parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L59) (profile) | `parse(source, profile, arguments)` | Разобрать источник по явно выбранному профилю и его контракту результата. `arguments` по умолчанию — пустая группа `()`. |
-| [`seq\range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L17) (profile) | `range(start, stop, step, profile)` | Построить диапазон по профилю, задающему тип массива, порядок, проверку и шаг. |
+| [`seq.format`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L50) (profile) | `format(value, profile, arguments)` | Преобразовать значение в представление по явно выбранному профилю. `arguments` по умолчанию — пустая группа `()`. |
+| [`seq.parse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L59) (profile) | `parse(source, profile, arguments)` | Разобрать источник по явно выбранному профилю и его контракту результата. `arguments` по умолчанию — пустая группа `()`. |
+| [`seq.range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequence_profiles.lmx#L17) (profile) | `range(start, stop, step, profile)` | Построить диапазон по профилю, задающему тип массива, порядок, проверку и шаг. |
 
 ### Диапазоны, срезы и поиск
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\all`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L182) | `all(items, accepts)` | Проверять элементы по порядку до первого ложного результата. |
-| [`seq\any`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L161) | `any(items, accepts)` | Проверять элементы по порядку до первого истинного результата. |
-| [`seq\compress`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L128) | `compress(source, mask)` | Выбрать элементы по логической маске той же длины. |
-| [`seq\concat`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L80) | `concat(parts)` | Объединить последовательности на один уровень. |
-| [`seq\count`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L224) | `count(items, accepts)` | Посчитать элементы, принятые предикатом. |
-| [`seq\index`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L203) | `index(items, accepts)` | Вернуть Maybe с индексом первого принятого предикатом элемента. |
-| [`seq\range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L9) | `range(start, stop, step)` | Построить полуоткрытый диапазон с заданными началом, концом и шагом. По умолчанию: `step` — `1`. |
-| [`seq\reverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L65) | `reverse(source)` | Создать контейнер с обратным порядком элементов, сохранив адреса целей ссылок. |
-| [`seq\slice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L50) | `slice(source, begin, end)` | Создать проверенный полуоткрытый срез с исходным профилем хранения. |
+| [`seq.all`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L182) | `all(items, accepts)` | Проверять элементы по порядку до первого ложного результата. |
+| [`seq.any`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L161) | `any(items, accepts)` | Проверять элементы по порядку до первого истинного результата. |
+| [`seq.compress`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L128) | `compress(source, mask)` | Выбрать элементы по логической маске той же длины. |
+| [`seq.concat`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L80) | `concat(parts)` | Объединить последовательности на один уровень. |
+| [`seq.count`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L224) | `count(items, accepts)` | Посчитать элементы, принятые предикатом. |
+| [`seq.index`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L203) | `index(items, accepts)` | Вернуть Maybe с индексом первого принятого предикатом элемента. |
+| [`seq.range`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L9) | `range(start, stop, step)` | Построить полуоткрытый диапазон с заданными началом, концом и шагом. По умолчанию: `step` — `1`. |
+| [`seq.reverse`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L65) | `reverse(source)` | Создать контейнер с обратным порядком элементов, сохранив адреса целей ссылок. |
+| [`seq.slice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences.lmx#L50) | `slice(source, begin, end)` | Создать проверенный полуоткрытый срез с исходным профилем хранения. |
 
 ### Изменение диапазонов
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| [`seq\append`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L91) | `append(target, values)` | Добавить значения в конец и вернуть ту же цель. |
-| [`seq\deleteAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L111) | `deleteAt(target, begin, end)` | Удалить указанный диапазон и вернуть ту же цель. |
-| [`seq\insert`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L102) | `insert(target, position, values)` | Вставить значения в указанную позицию и вернуть ту же цель. |
-| [`seq\replaceRange`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L13) | `replaceRange(target, begin, end, values)` | Заменить диапазон с безопасной обработкой перекрытия и вернуть ту же цель. |
-| [`seq\splice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L75) | `splice(target, begin, end, values)` | Заменить диапазон и вернуть удалённые элементы в отдельном поверхностном контейнере. |
+| [`seq.append`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L91) | `append(target, values)` | Добавить значения в конец и вернуть ту же цель. |
+| [`seq.deleteAt`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L111) | `deleteAt(target, begin, end)` | Удалить указанный диапазон и вернуть ту же цель. |
+| [`seq.insert`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L102) | `insert(target, position, values)` | Вставить значения в указанную позицию и вернуть ту же цель. |
+| [`seq.replaceRange`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L13) | `replaceRange(target, begin, end, values)` | Заменить диапазон с безопасной обработкой перекрытия и вернуть ту же цель. |
+| [`seq.splice`](../../docs/spec/patterns/LMX_Fn_Receivers/src/sequences_mutation.lmx#L75) | `splice(target, begin, end, values)` | Заменить диапазон и вернуть удалённые элементы в отдельном поверхностном контейнере. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 
@@ -212,7 +212,7 @@ Order:
 | `key`, `name`, `val`, `default_value` | Ключ/имя свойства, значение и запасное значение при отсутствии ключа. В APR hash klen задаёт длину ключа; hi хранит текущую позицию итератора. |
 | `p`, `src`, `dst`, `nelts`, `first`, `second`, `overlay`, `base` | Источник/назначение копирования или объединения, размеры массива и callbacks сравнения/слияния/освобождения. Pool задаёт время жизни APR-контейнера. |
 
-- [`seq\ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107)
+- [`seq.ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107)
 
   Удалить свойство из группы свойств.
 
@@ -221,7 +221,7 @@ Order:
   **Форма вызова [`SDL_ClearProperty`](../../docs/core_catalog/bindings/seq.lm2#L5107):**
 
   ```lm2
-  seq\sdl\ClearProperty(input_props input_name)
+  seq.sdl\ClearProperty(input_props input_name)
   ```
 
   <details>
@@ -243,7 +243,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064)
+- [`seq.CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064)
 
   Скопируйте группу свойств.
 
@@ -252,7 +252,7 @@ Order:
   **Форма вызова [`SDL_CopyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5064):**
 
   ```lm2
-  seq\sdl\CopyProperties(input_src input_dst)
+  seq.sdl\CopyProperties(input_src input_dst)
   ```
 
   <details>
@@ -276,7 +276,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371)
+- [`seq.CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371)
 
   Создайте группу свойств.
 
@@ -285,7 +285,7 @@ Order:
   **Форма вызова [`SDL_CreateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5371):**
 
   ```lm2
-  seq\sdl\CreateProperties()
+  seq.sdl\CreateProperties()
   ```
 
   <details>
@@ -311,14 +311,14 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046)
+- [`seq.DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046)
 
   Уничтожить группу объектов.
 
   **Форма вызова [`SDL_DestroyProperties`](../../docs/core_catalog/bindings/seq.lm2#L5046):**
 
   ```lm2
-  seq\sdl\DestroyProperties(input_props)
+  seq.sdl\DestroyProperties(input_props)
   ```
 
   <details>
@@ -344,7 +344,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080)
+- [`seq.EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080)
 
   Перечислите свойства, содержащиеся в группе свойств.
 
@@ -353,7 +353,7 @@ Order:
   **Форма вызова [`SDL_EnumerateProperties`](../../docs/core_catalog/bindings/seq.lm2#L5080):**
 
   ```lm2
-  seq\sdl\EnumerateProperties(input_props input_callback input_userdata)
+  seq.sdl\EnumerateProperties(input_props input_callback input_userdata)
   ```
 
   <details>
@@ -377,7 +377,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222)
+- [`seq.GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222)
 
   Получите boolean свойство из группы свойств.
 
@@ -386,7 +386,7 @@ Order:
   **Форма вызова [`SDL_GetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5222):**
 
   ```lm2
-  seq\sdl\GetBooleanProperty(input_props input_name input_default_value)
+  seq.sdl\GetBooleanProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -414,7 +414,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191)
+- [`seq.GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191)
 
   Получите свойство с плавающей запятой из группы свойств.
 
@@ -423,7 +423,7 @@ Order:
   **Форма вызова [`SDL_GetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5191):**
 
   ```lm2
-  seq\sdl\GetFloatProperty(input_props input_name input_default_value)
+  seq.sdl\GetFloatProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -451,7 +451,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378)
+- [`seq.GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378)
 
   Получите глобальные свойства SDL.
 
@@ -460,7 +460,7 @@ Order:
   **Форма вызова [`SDL_GetGlobalProperties`](../../docs/core_catalog/bindings/seq.lm2#L5378):**
 
   ```lm2
-  seq\sdl\GetGlobalProperties()
+  seq.sdl\GetGlobalProperties()
   ```
 
   <details>
@@ -482,7 +482,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131)
+- [`seq.GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131)
 
   Получите числовое свойство из группы свойств.
 
@@ -491,7 +491,7 @@ Order:
   **Форма вызова [`SDL_GetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5131):**
 
   ```lm2
-  seq\sdl\GetNumberProperty(input_props input_name input_default_value)
+  seq.sdl\GetNumberProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -519,7 +519,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253)
+- [`seq.GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253)
 
   Получите свойство pointer из группы свойств.
 
@@ -528,7 +528,7 @@ Order:
   **Форма вызова [`SDL_GetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5253):**
 
   ```lm2
-  seq\sdl\GetPointerProperty(input_props input_name input_default_value)
+  seq.sdl\GetPointerProperty(input_props input_name input_default_value)
   ```
 
   <details>
@@ -561,7 +561,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094)
+- [`seq.GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094)
 
   Получите type свойства в группе свойств.
 
@@ -570,7 +570,7 @@ Order:
   **Форма вызова [`SDL_GetPropertyType`](../../docs/core_catalog/bindings/seq.lm2#L5094):**
 
   ```lm2
-  seq\sdl\GetPropertyType(input_props input_name)
+  seq.sdl\GetPropertyType(input_props input_name)
   ```
 
   <details>
@@ -594,7 +594,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115)
+- [`seq.HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115)
 
   Возвращает значение, существует ли свойство в группе свойств.
 
@@ -603,7 +603,7 @@ Order:
   **Форма вызова [`SDL_HasProperty`](../../docs/core_catalog/bindings/seq.lm2#L5115):**
 
   ```lm2
-  seq\sdl\HasProperty(input_props input_name)
+  seq.sdl\HasProperty(input_props input_name)
   ```
 
   <a id="worked-capi_41335ad8b39f8ea0"></a>
@@ -613,7 +613,7 @@ Order:
 
   ```lm2
   matches :int 0
-  flag :native_bool seq\sdl\HasProperty(props name)
+  flag :native_bool seq.sdl\HasProperty(props name)
   if: flag
       matches += 1
   ```
@@ -641,7 +641,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037)
+- [`seq.LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037)
 
   Заблокируйте группу свойств.
 
@@ -650,7 +650,7 @@ Order:
   **Форма вызова [`SDL_LockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5037):**
 
   ```lm2
-  seq\sdl\LockProperties(input_props)
+  seq.sdl\LockProperties(input_props)
   ```
 
   <details>
@@ -678,14 +678,14 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052)
+- [`seq.UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052)
 
   Разблокируйте группу свойств.
 
   **Форма вызова [`SDL_UnlockProperties`](../../docs/core_catalog/bindings/seq.lm2#L5052):**
 
   ```lm2
-  seq\sdl\UnlockProperties(input_props)
+  seq.sdl\UnlockProperties(input_props)
   ```
 
   <details>
@@ -709,7 +709,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\array_append`](../../docs/core_catalog/bindings/seq.lm2#L321)
+- [`seq.array_append`](../../docs/core_catalog/bindings/seq.lm2#L321)
 
   Добавьте один array в конец другого, создавая при этом новый array.
 
@@ -718,7 +718,7 @@ Order:
   **Форма вызова [`apr_array_append`](../../docs/core_catalog/bindings/seq.lm2#L321):**
 
   ```lm2
-  seq\apr\array_append(input_p input_first input_second)
+  seq.apr\array_append(input_p input_first input_second)
   ```
 
   **Реализация C:** [apr_tables.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-213)
@@ -731,14 +731,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137)
+- [`seq.array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137)
 
   Объедините два array вместе.
 
   **Форма вызова [`apr_array_cat`](../../docs/core_catalog/bindings/seq.lm2#L137):**
 
   ```lm2
-  seq\apr\array_cat(input_dst input_src)
+  seq.apr\array_cat(input_dst input_src)
   ```
 
   **Реализация C:** [apr_tables.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-143)
@@ -751,14 +751,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597)
+- [`seq.array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597)
 
   Удалить все элементы из array. Поскольку базовое storage выделяется из пула, эта операция не освобождает memory, но доступна для повторного использования.
 
   **Форма вызова [`apr_array_clear`](../../docs/core_catalog/bindings/seq.lm2#L597):**
 
   ```lm2
-  seq\apr\array_clear(input_arr)
+  seq.apr\array_clear(input_arr)
   ```
 
   **Реализация C:** [apr_tables.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-93)
@@ -771,7 +771,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279)
+- [`seq.array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279)
 
   Скопируйте весь array. Альтернативный метод apr_array_copy_hdr() копирует только заголовок и организует копирование элементов, если (и только если) код впоследствии выполняет push или arraycat.
 
@@ -780,7 +780,7 @@ Order:
   **Форма вызова [`apr_array_copy`](../../docs/core_catalog/bindings/seq.lm2#L279):**
 
   ```lm2
-  seq\apr\array_copy(input_p input_arr)
+  seq.apr\array_copy(input_p input_arr)
   ```
 
   **Реализация C:** [apr_tables.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-168)
@@ -793,7 +793,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288)
+- [`seq.array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288)
 
   Скопируйте заголовки array и организуйте копирование элементов тогда и только тогда, когда код впоследствии выполняет push или arraycat. Альтернативный apr_array_copy() копирует *весь* array.
 
@@ -802,7 +802,7 @@ Order:
   **Форма вызова [`apr_array_copy_hdr`](../../docs/core_catalog/bindings/seq.lm2#L288):**
 
   ```lm2
-  seq\apr\array_copy_hdr(input_p input_arr)
+  seq.apr\array_copy_hdr(input_p input_arr)
   ```
 
   **Реализация C:** [apr_tables.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-199)
@@ -815,7 +815,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_make`](../../docs/core_catalog/bindings/seq.lm2#L247)
+- [`seq.array_make`](../../docs/core_catalog/bindings/seq.lm2#L247)
 
   Создайте array.
 
@@ -824,7 +824,7 @@ Order:
   **Форма вызова [`apr_array_make`](../../docs/core_catalog/bindings/seq.lm2#L247):**
 
   ```lm2
-  seq\apr\array_make(input_p input_nelts input_elt_size)
+  seq.apr\array_make(input_p input_nelts input_elt_size)
   ```
 
   **Реализация C:** [apr_tables.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-83)
@@ -837,7 +837,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579)
+- [`seq.array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579)
 
   Удалить элемент из array (в виде stack «первый вошел — последний вышел»). Если в array нет элементов, возвращается NULL.
 
@@ -846,7 +846,7 @@ Order:
   **Форма вызова [`apr_array_pop`](../../docs/core_catalog/bindings/seq.lm2#L579):**
 
   ```lm2
-  seq\apr\array_pop(input_arr)
+  seq.apr\array_pop(input_arr)
   ```
 
   **Реализация C:** [apr_tables.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-98)
@@ -859,7 +859,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\array_push`](../../docs/core_catalog/bindings/seq.lm2#L587)
+- [`seq.array_push`](../../docs/core_catalog/bindings/seq.lm2#L587)
 
   Добавьте новый элемент в array (в виде stack «первым пришел — последним вышел»). Если в array нет свободных мест, то эта function выделит новое место для нового элемента.
 
@@ -868,7 +868,7 @@ Order:
   **Форма вызова [`apr_array_push`](../../docs/core_catalog/bindings/seq.lm2#L587):**
 
   ```lm2
-  seq\apr\array_push(input_arr)
+  seq.apr\array_push(input_arr)
   ```
 
   **Реализация C:** [apr_tables.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-107)
@@ -881,7 +881,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697)
+- [`seq.is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697)
 
   Определите, пуст ли array (NULL или не содержит элементов).
 
@@ -890,7 +890,7 @@ Order:
   **Форма вызова [`apr_is_empty_array`](../../docs/core_catalog/bindings/seq.lm2#L697):**
 
   ```lm2
-  seq\apr\is_empty_array(input_a)
+  seq.apr\is_empty_array(input_a)
   ```
 
   **Реализация C:** [apr_tables.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-78)
@@ -903,7 +903,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709)
+- [`seq.is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709)
 
   Определите, пуста ли таблица (NULL или не содержит элементов).
 
@@ -912,7 +912,7 @@ Order:
   **Форма вызова [`apr_is_empty_table`](../../docs/core_catalog/bindings/seq.lm2#L709):**
 
   ```lm2
-  seq\apr\is_empty_table(input_t)
+  seq.apr\is_empty_table(input_t)
   ```
 
   **Реализация C:** [apr_tables.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-395)
@@ -925,14 +925,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_add`](../../docs/core_catalog/bindings/seq.lm2#L476)
+- [`seq.table_add`](../../docs/core_catalog/bindings/seq.lm2#L476)
 
   Добавляйте данные в таблицу независимо от того, существует ли другой элемент с тем же ключом. При добавлении данных эта function создает копию ключа и значения.
 
   **Форма вызова [`apr_table_add`](../../docs/core_catalog/bindings/seq.lm2#L476):**
 
   ```lm2
-  seq\apr\table_add(input_t input_key input_val)
+  seq.apr\table_add(input_t input_key input_val)
   ```
 
   **Реализация C:** [apr_tables.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-790)
@@ -945,14 +945,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486)
+- [`seq.table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486)
 
   Добавляйте данные в таблицу независимо от того, существует ли другой элемент с тем же ключом. При добавлении данных эта function не создает копию ключа или значения, поэтому следует позаботиться о том, чтобы значения не изменились после их добавления.
 
   **Форма вызова [`apr_table_addn`](../../docs/core_catalog/bindings/seq.lm2#L486):**
 
   ```lm2
-  seq\apr\table_addn(input_t input_key input_val)
+  seq.apr\table_addn(input_t input_key input_val)
   ```
 
   **Реализация C:** [apr_tables.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-810)
@@ -965,14 +965,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685)
+- [`seq.table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685)
 
   Удалить все элементы из таблицы.
 
   **Форма вызова [`apr_table_clear`](../../docs/core_catalog/bindings/seq.lm2#L685):**
 
   ```lm2
-  seq\apr\table_clear(input_t)
+  seq.apr\table_clear(input_t)
   ```
 
   **Реализация C:** [apr_tables.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-465)
@@ -985,7 +985,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389)
+- [`seq.table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389)
 
   Создайте новую таблицу, содержимое которой глубоко скопировано из данной таблицы. Операция глубокого копирования копирует все field и создает копии динамически выделенной memory, на которую указывают field.
 
@@ -994,7 +994,7 @@ Order:
   **Форма вызова [`apr_table_clone`](../../docs/core_catalog/bindings/seq.lm2#L389):**
 
   ```lm2
-  seq\apr\table_clone(input_p input_t)
+  seq.apr\table_clone(input_p input_t)
   ```
 
   **Реализация C:** [apr_tables.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-434)
@@ -1007,14 +1007,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552)
+- [`seq.table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552)
 
   Удалите избыточные записи в таблице, перезаписав или объединив дубликаты.
 
   **Форма вызова [`apr_table_compress`](../../docs/core_catalog/bindings/seq.lm2#L552):**
 
   ```lm2
-  seq\apr\table_compress(input_t input_flags)
+  seq.apr\table_compress(input_t input_flags)
   ```
 
   <details>
@@ -1034,7 +1034,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397)
+- [`seq.table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397)
 
   Создайте новую таблицу и скопируйте в нее другую таблицу.
 
@@ -1043,7 +1043,7 @@ Order:
   **Форма вызова [`apr_table_copy`](../../docs/core_catalog/bindings/seq.lm2#L397):**
 
   ```lm2
-  seq\apr\table_copy(input_p input_t)
+  seq.apr\table_copy(input_p input_t)
   ```
 
   <details>
@@ -1063,7 +1063,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_do`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7)
+- [`seq.table_do`](../../docs/core_catalog/bindings/help/platform_extra_apr.md#method-capi_bd5e5f28cadf9be7)
 
   Выполните итерацию по таблице, запустив предоставленную function один раз для каждого элемента таблицы. array varargs должен представлять собой список из нуля или более (char *) ключей, за которыми следует pointer NULL. Если задано ноль ключей, function `comp` будет вызываться для каждого элемента таблицы. В противном случае function вызывается только для тех элементов, которые соответствуют указанным ключам.
 
@@ -1092,7 +1092,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720)
+- [`seq.table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720)
 
   Получить элементы из таблицы.
 
@@ -1101,7 +1101,7 @@ Order:
   **Форма вызова [`apr_table_elts`](../../docs/core_catalog/bindings/seq.lm2#L720):**
 
   ```lm2
-  seq\apr\table_elts(input_t)
+  seq.apr\table_elts(input_t)
   ```
 
   **Реализация C:** [apr_tables.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-390)
@@ -1114,7 +1114,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_get`](../../docs/core_catalog/bindings/seq.lm2#L566)
+- [`seq.table_get`](../../docs/core_catalog/bindings/seq.lm2#L566)
 
   Получите значение, связанное с данным ключом, из таблицы. После этого вызова данные все еще находятся в таблице.
 
@@ -1123,7 +1123,7 @@ Order:
   **Форма вызова [`apr_table_get`](../../docs/core_catalog/bindings/seq.lm2#L566):**
 
   ```lm2
-  seq\apr\table_get(input_t input_key)
+  seq.apr\table_get(input_t input_key)
   ```
 
   **Реализация C:** [apr_tables.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-471)
@@ -1136,7 +1136,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414)
+- [`seq.table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414)
 
   Получите значения, связанные с данным ключом, из таблицы. Если существует более одного значения, верните список значений, разделенных запятыми. После этого вызова данные все еще находятся в таблице.
 
@@ -1145,7 +1145,7 @@ Order:
   **Форма вызова [`apr_table_getm`](../../docs/core_catalog/bindings/seq.lm2#L414):**
 
   ```lm2
-  seq\apr\table_getm(input_p input_t input_key)
+  seq.apr\table_getm(input_p input_t input_key)
   ```
 
   **Реализация C:** [apr_tables.c:1280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-1280)
@@ -1158,7 +1158,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_make`](../../docs/core_catalog/bindings/seq.lm2#L232)
+- [`seq.table_make`](../../docs/core_catalog/bindings/seq.lm2#L232)
 
   Создайте новую таблицу.
 
@@ -1167,7 +1167,7 @@ Order:
   **Форма вызова [`apr_table_make`](../../docs/core_catalog/bindings/seq.lm2#L232):**
 
   ```lm2
-  seq\apr\table_make(input_p input_nelts)
+  seq.apr\table_make(input_p input_nelts)
   ```
 
   <details>
@@ -1187,14 +1187,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496)
+- [`seq.table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496)
 
   Добавьте данные в таблицу, объединив значение с уже сохраненными данными. Слияние осуществляется путем объединения двух значений, разделенных string ", ". Если ключ не найден, то эта function действует как apr_table_add().
 
   **Форма вызова [`apr_table_merge`](../../docs/core_catalog/bindings/seq.lm2#L496):**
 
   ```lm2
-  seq\apr\table_merge(input_t input_key input_val)
+  seq.apr\table_merge(input_t input_key input_val)
   ```
 
   **Реализация C:** [apr_tables.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-698)
@@ -1207,14 +1207,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506)
+- [`seq.table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506)
 
   Добавьте данные в таблицу, объединив значение с уже сохраненными данными. Слияние осуществляется путем объединения двух значений, разделенных string ", ". Если ключ не найден, то эта function действует как apr_table_addn().
 
   **Форма вызова [`apr_table_mergen`](../../docs/core_catalog/bindings/seq.lm2#L506):**
 
   ```lm2
-  seq\apr\table_mergen(input_t input_key input_val)
+  seq.apr\table_mergen(input_t input_key input_val)
   ```
 
   **Реализация C:** [apr_tables.c:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-735)
@@ -1227,14 +1227,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539)
+- [`seq.table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539)
 
   Концептуально apr_table_overlap делает это:
 
   **Форма вызова [`apr_table_overlap`](../../docs/core_catalog/bindings/seq.lm2#L539):**
 
   ```lm2
-  seq\apr\table_overlap(input_a input_b input_flags)
+  seq.apr\table_overlap(input_a input_b input_flags)
   ```
 
   <details>
@@ -1272,7 +1272,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429)
+- [`seq.table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429)
 
   Объедините две таблицы в одну новую.
 
@@ -1281,7 +1281,7 @@ Order:
   **Форма вызова [`apr_table_overlay`](../../docs/core_catalog/bindings/seq.lm2#L429):**
 
   ```lm2
-  seq\apr\table_overlay(input_p input_overlay input_base)
+  seq.apr\table_overlay(input_p input_overlay input_base)
   ```
 
   **Реализация C:** [apr_tables.c:843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-843)
@@ -1294,14 +1294,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_set`](../../docs/core_catalog/bindings/seq.lm2#L515)
+- [`seq.table_set`](../../docs/core_catalog/bindings/seq.lm2#L515)
 
   Добавьте пару ключ/значение в таблицу. Если другой элемент с таким же ключом уже существует, старые данные будут перезаписаны. При добавлении данных эта function создает копию ключа и значения.
 
   **Форма вызова [`apr_table_set`](../../docs/core_catalog/bindings/seq.lm2#L515):**
 
   ```lm2
-  seq\apr\table_set(input_t input_key input_val)
+  seq.apr\table_set(input_t input_key input_val)
   ```
 
   **Реализация C:** [apr_tables.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-500)
@@ -1314,14 +1314,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524)
+- [`seq.table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524)
 
   Добавьте пару ключ/значение в таблицу. Если другой элемент с таким же ключом уже существует, старые данные будут перезаписаны.
 
   **Форма вызова [`apr_table_setn`](../../docs/core_catalog/bindings/seq.lm2#L524):**
 
   ```lm2
-  seq\apr\table_setn(input_t input_key input_val)
+  seq.apr\table_setn(input_t input_key input_val)
   ```
 
   <details>
@@ -1341,14 +1341,14 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462)
+- [`seq.table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462)
 
   Удалить данные из таблицы.
 
   **Форма вызова [`apr_table_unset`](../../docs/core_catalog/bindings/seq.lm2#L462):**
 
   ```lm2
-  seq\apr\table_unset(input_t input_key)
+  seq.apr\table_unset(input_t input_key)
   ```
 
   **Реализация C:** [apr_tables.c:644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_tables.c&lang=ru#line-644)
@@ -1361,7 +1361,7 @@ Order:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450)
+- [`seq.table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450)
 
   Выполните итерацию по таблице, запустив предоставленную function один раз для каждого элемента таблицы. parameter `vp` varargs должен представлять собой список из нуля или более (char *) ключей, за которыми следует pointer NULL. Если задано ноль ключей, function `comp` будет вызываться для каждого элемента таблицы. В противном случае function вызывается только для тех элементов, которые соответствуют указанным ключам.
 
@@ -1370,7 +1370,7 @@ Order:
   **Форма вызова [`apr_table_vdo`](../../docs/core_catalog/bindings/seq.lm2#L450):**
 
   ```lm2
-  seq\apr\table_vdo(input_comp input_rec input_t input_vp)
+  seq.apr\table_vdo(input_comp input_rec input_t input_vp)
   ```
 
   <details>
@@ -1403,7 +1403,7 @@ Order:
 | `name`, `value`, `key`, `ke`, `hi`, `klen`, `len`, `val` | Ключ/имя свойства, значение и запасное значение при отсутствии ключа. В APR hash klen задаёт длину ключа; hi хранит текущую позицию итератора. |
 | `p`, `pool`, `size`, `overlay`, `base`, `hash_func`, `merger`, `cleanup` | Источник/назначение копирования или объединения, размеры массива и callbacks сравнения/слияния/освобождения. Pool задаёт время жизни APR-контейнера. |
 
-- [`seq\SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237)
+- [`seq.SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237)
 
   Установите boolean свойство в группе свойств.
 
@@ -1412,7 +1412,7 @@ Order:
   **Форма вызова [`SDL_SetBooleanProperty`](../../docs/core_catalog/bindings/seq.lm2#L5237):**
 
   ```lm2
-  seq\sdl\SetBooleanProperty(input_props input_name input_value)
+  seq.sdl\SetBooleanProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1436,7 +1436,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206)
+- [`seq.SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206)
 
   Установите свойство с плавающей запятой в группе свойств.
 
@@ -1445,7 +1445,7 @@ Order:
   **Форма вызова [`SDL_SetFloatProperty`](../../docs/core_catalog/bindings/seq.lm2#L5206):**
 
   ```lm2
-  seq\sdl\SetFloatProperty(input_props input_name input_value)
+  seq.sdl\SetFloatProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1469,7 +1469,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146)
+- [`seq.SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146)
 
   Установите integer свойство в группе свойств.
 
@@ -1478,7 +1478,7 @@ Order:
   **Форма вызова [`SDL_SetNumberProperty`](../../docs/core_catalog/bindings/seq.lm2#L5146):**
 
   ```lm2
-  seq\sdl\SetNumberProperty(input_props input_name input_value)
+  seq.sdl\SetNumberProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1502,7 +1502,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268)
+- [`seq.SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268)
 
   Установите свойство pointer в группе свойств.
 
@@ -1511,7 +1511,7 @@ Order:
   **Форма вызова [`SDL_SetPointerProperty`](../../docs/core_catalog/bindings/seq.lm2#L5268):**
 
   ```lm2
-  seq\sdl\SetPointerProperty(input_props input_name input_value)
+  seq.sdl\SetPointerProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1541,7 +1541,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290)
+- [`seq.SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290)
 
   Установите свойство pointer в группе свойств с помощью function очистки, которая вызывается при удалении свойства.
 
@@ -1550,7 +1550,7 @@ Order:
   **Форма вызова [`SDL_SetPointerPropertyWithCleanup`](../../docs/core_catalog/bindings/seq.lm2#L5290):**
 
   ```lm2
-  seq\sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
+  seq.sdl\SetPointerPropertyWithCleanup(input_props input_name input_value input_cleanup input_userdata)
   ```
 
   <details>
@@ -1580,7 +1580,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175)
+- [`seq.SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175)
 
   Установите строковое свойство в группе свойств.
 
@@ -1589,7 +1589,7 @@ Order:
   **Форма вызова [`SDL_SetStringProperty`](../../docs/core_catalog/bindings/seq.lm2#L5175):**
 
   ```lm2
-  seq\sdl\SetStringProperty(input_props input_name input_value)
+  seq.sdl\SetStringProperty(input_props input_name input_value)
   ```
 
   <details>
@@ -1615,7 +1615,7 @@ Order:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148)
+- [`seq.bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148)
 
   Установите размер buffer чтения, выделенного корзиной FILE (по умолчанию — `APR_BUCKET_BUFF_SIZE`). Отображение memory отключено.) Актуально/используется только тогда, когда отображение memory отключено (@см. apr_bucket_file_enable_mmap)
 
@@ -1624,7 +1624,7 @@ Order:
   **Форма вызова [`apr_bucket_file_set_buf_size`](../../docs/core_catalog/bindings/seq.lm2#L1148):**
 
   ```lm2
-  seq\apr_util\bucket_file_set_buf_size(input_b input_size)
+  seq.apr_util\bucket_file_set_buf_size(input_b input_size)
   ```
 
   **Реализация C:** [apr_buckets_file.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_file.c&lang=ru#line-199)
@@ -1637,14 +1637,14 @@ Order:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`seq\hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663)
+- [`seq.hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663)
 
   Очистите все пары ключ/значение в hash table.
 
   **Форма вызова [`apr_hash_clear`](../../docs/core_catalog/bindings/seq.lm2#L663):**
 
   ```lm2
-  seq\apr\hash_clear(input_ht)
+  seq.apr\hash_clear(input_ht)
   ```
 
   **Реализация C:** [apr_hash.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-407)
@@ -1657,7 +1657,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335)
+- [`seq.hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335)
 
   Сделать копию hash table. Делает неглубокую копию.
 
@@ -1666,7 +1666,7 @@ Order:
   **Форма вызова [`apr_hash_copy`](../../docs/core_catalog/bindings/seq.lm2#L335):**
 
   ```lm2
-  seq\apr\hash_copy(input_pool input_h)
+  seq.apr\hash_copy(input_pool input_h)
   ```
 
   **Реализация C:** [apr_hash.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-324)
@@ -1679,7 +1679,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654)
+- [`seq.hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654)
 
   Получите количество пар ключ/значение в hash table.
 
@@ -1688,7 +1688,7 @@ Order:
   **Форма вызова [`apr_hash_count`](../../docs/core_catalog/bindings/seq.lm2#L654):**
 
   ```lm2
-  seq\apr\hash_count(input_ht)
+  seq.apr\hash_count(input_ht)
   ```
 
   **Реализация C:** [apr_hash.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-402)
@@ -1701,7 +1701,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154)
+- [`seq.hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154)
 
   Выполните итерацию по hash table, запустив предоставленную function один раз для каждого элемента hash table. function `comp` будет вызываться для каждого элемента hash table.
 
@@ -1710,7 +1710,7 @@ Order:
   **Форма вызова [`apr_hash_do`](../../docs/core_catalog/bindings/seq.lm2#L154):**
 
   ```lm2
-  seq\apr\hash_do(input_comp input_rec input_ht)
+  seq.apr\hash_do(input_comp input_rec input_ht)
   ```
 
   <details>
@@ -1730,7 +1730,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264)
+- [`seq.hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264)
 
   Начните перебирать записи в hash table. Нет ограничений на добавление или удаление записей хеша во время итерации (хотя результаты могут быть непредсказуемыми, если только вы не удалите текущую запись), и одновременно может выполняться несколько итераций.
 
@@ -1755,7 +1755,7 @@ Order:
   **Форма вызова [`apr_hash_first`](../../docs/core_catalog/bindings/seq.lm2#L264):**
 
   ```lm2
-  seq\apr\hash_first(input_p input_ht)
+  seq.apr\hash_first(input_p input_ht)
   ```
 
   <details>
@@ -1775,7 +1775,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187)
+- [`seq.hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187)
 
   Найдите значение, связанное с ключом, в hash table.
 
@@ -1784,7 +1784,7 @@ Order:
   **Форма вызова [`apr_hash_get`](../../docs/core_catalog/bindings/seq.lm2#L187):**
 
   ```lm2
-  seq\apr\hash_get(input_ht input_key input_klen)
+  seq.apr\hash_get(input_ht input_key input_klen)
   ```
 
   **Реализация C:** [apr_hash.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-362)
@@ -1797,7 +1797,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675)
+- [`seq.hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675)
 
   Создайте hash table.
 
@@ -1806,7 +1806,7 @@ Order:
   **Форма вызова [`apr_hash_make`](../../docs/core_catalog/bindings/seq.lm2#L675):**
 
   ```lm2
-  seq\apr\hash_make(input_pool)
+  seq.apr\hash_make(input_pool)
   ```
 
   **Реализация C:** [apr_hash.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-96)
@@ -1819,7 +1819,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218)
+- [`seq.hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218)
 
   Создайте hash table с собственной хеш-function.
 
@@ -1828,7 +1828,7 @@ Order:
   **Форма вызова [`apr_hash_make_custom`](../../docs/core_catalog/bindings/seq.lm2#L218):**
 
   ```lm2
-  seq\apr\hash_make_custom(input_pool input_hash_func)
+  seq.apr\hash_make_custom(input_pool input_hash_func)
   ```
 
   **Реализация C:** [apr_hash.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-114)
@@ -1841,7 +1841,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374)
+- [`seq.hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374)
 
   Объедините две hash table в одну новую hash table. Если один и тот же ключ присутствует в обеих таблицах, вызовите предоставленную function слияния, чтобы создать объединенное значение для ключа в новой таблице. Обе hash table должны использовать одну и ту же хеш-function.
 
@@ -1850,7 +1850,7 @@ Order:
   **Форма вызова [`apr_hash_merge`](../../docs/core_catalog/bindings/seq.lm2#L374):**
 
   ```lm2
-  seq\apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
+  seq.apr\hash_merge(input_p input_h1 input_h2 input_merger input_data)
   ```
 
   **Реализация C:** [apr_hash.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-421)
@@ -1863,7 +1863,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609)
+- [`seq.hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609)
 
   Продолжайте перебирать записи в hash table.
 
@@ -1872,7 +1872,7 @@ Order:
   **Форма вызова [`apr_hash_next`](../../docs/core_catalog/bindings/seq.lm2#L609):**
 
   ```lm2
-  seq\apr\hash_next(input_hi)
+  seq.apr\hash_next(input_hi)
   ```
 
   **Реализация C:** [apr_hash.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-127)
@@ -1885,7 +1885,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351)
+- [`seq.hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351)
 
   Объедините две hash table в одну новую hash table. Значения наложенного хеша переопределяют значения базового, если оба имеют один и тот же ключ. Обе hash table должны использовать одну и ту же хеш-function.
 
@@ -1894,7 +1894,7 @@ Order:
   **Форма вызова [`apr_hash_overlay`](../../docs/core_catalog/bindings/seq.lm2#L351):**
 
   ```lm2
-  seq\apr\hash_overlay(input_p input_overlay input_base)
+  seq.apr\hash_overlay(input_p input_overlay input_base)
   ```
 
   **Реализация C:** [apr_hash.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-414)
@@ -1907,14 +1907,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204)
+- [`seq.hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204)
 
   Свяжите значение с ключом в hash table. Если значение равно NULL, запись хеша удаляется. Ключ хранится как есть, поэтому срок его действия должен быть не меньше срока действия пула hash table.
 
   **Форма вызова [`apr_hash_set`](../../docs/core_catalog/bindings/seq.lm2#L204):**
 
   ```lm2
-  seq\apr\hash_set(input_ht input_key input_klen input_val)
+  seq.apr\hash_set(input_ht input_key input_klen input_val)
   ```
 
   **Реализация C:** [apr_hash.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-374)
@@ -1927,14 +1927,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171)
+- [`seq.hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171)
 
   Получите сведения о текущей записи из состояния итерации. pointer возврата должны указывать на переменную, которой будут присвоены соответствующие данные, или они могут иметь вид NULL, если данные не представляют интереса.
 
   **Форма вызова [`apr_hash_this`](../../docs/core_catalog/bindings/seq.lm2#L171):**
 
   ```lm2
-  seq\apr\hash_this(input_hi input_key input_klen input_val)
+  seq.apr\hash_this(input_hi input_key input_klen input_val)
   ```
 
   **Реализация C:** [apr_hash.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-155)
@@ -1947,7 +1947,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631)
+- [`seq.hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631)
 
   Получите ключ текущей записи из состояния итерации.
 
@@ -1956,7 +1956,7 @@ Order:
   **Форма вызова [`apr_hash_this_key`](../../docs/core_catalog/bindings/seq.lm2#L631):**
 
   ```lm2
-  seq\apr\hash_this_key(input_hi)
+  seq.apr\hash_this_key(input_hi)
   ```
 
   **Реализация C:** [apr_hash.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-165)
@@ -1969,7 +1969,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620)
+- [`seq.hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620)
 
   Получите длину ключа текущей записи из состояния итерации.
 
@@ -1978,7 +1978,7 @@ Order:
   **Форма вызова [`apr_hash_this_key_len`](../../docs/core_catalog/bindings/seq.lm2#L620):**
 
   ```lm2
-  seq\apr\hash_this_key_len(input_hi)
+  seq.apr\hash_this_key_len(input_hi)
   ```
 
   <a id="worked-capi_7c0ae68a74e0cf63"></a>
@@ -1988,10 +1988,10 @@ Order:
 
   ```lm2
   ReadHashThisKeyLen:
-      hi :@seq\apr\apr_hash_index_t
-      return: seq\apr\apr_ssize_t
+      hi :@seq.apr\apr_hash_index_t
+      return: seq.apr\apr_ssize_t
       run:
-          return: seq\apr\hash_this_key_len(hi)
+          return: seq.apr\hash_this_key_len(hi)
   ```
 
   При вызове `run` получим значение типа `apr_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2006,7 +2006,7 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642)
+- [`seq.hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642)
 
   Получите значение текущей записи из состояния итерации.
 
@@ -2015,7 +2015,7 @@ Order:
   **Форма вызова [`apr_hash_this_val`](../../docs/core_catalog/bindings/seq.lm2#L642):**
 
   ```lm2
-  seq\apr\hash_this_val(input_hi)
+  seq.apr\hash_this_val(input_hi)
   ```
 
   **Реализация C:** [apr_hash.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-181)
@@ -2028,14 +2028,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125)
+- [`seq.hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125)
 
   Хэш-function по умолчанию.
 
   **Форма вызова [`apr_hashfunc_default`](../../docs/core_catalog/bindings/seq.lm2#L125):**
 
   ```lm2
-  seq\apr\hashfunc_default(input_key input_klen)
+  seq.apr\hashfunc_default(input_key input_klen)
   ```
 
   **Реализация C:** [apr_hash.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_hash.c&lang=ru#line-270)
@@ -2048,14 +2048,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138)
+- [`seq.bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138)
 
   Установите размер cache. Эффективен только при компиляции с -DBGZF_CACHE.
 
   **Форма вызова [`bgzf_set_cache_size`](../../docs/core_catalog/bindings/seq.lm2#L3138):**
 
   ```lm2
-  seq\klib\bgzf_set_cache_size(input_fp input_size)
+  seq.klib\bgzf_set_cache_size(input_fp input_size)
   ```
 
   **Реализация C:** [bgzf.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-455)
@@ -2068,14 +2068,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002)
+- [`seq.c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002)
 
   Общие function
 
   **Форма вызова [`c_basehash_n`](../../docs/core_catalog/bindings/seq.lm2#L6002):**
 
   ```lm2
-  seq\stc\c_basehash_n(input_key input_len)
+  seq.stc\c_basehash_n(input_key input_len)
   ```
 
   **Реализация в заголовке:** [common.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-240) · [LMX adapter: seq.lm2:5994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
@@ -2088,12 +2088,12 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008)
+- [`seq.c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008)
 
   **Форма вызова [`c_hash_n`](../../docs/core_catalog/bindings/seq.lm2#L6008):**
 
   ```lm2
-  seq\stc\c_hash_n(input_key input_len)
+  seq.stc\c_hash_n(input_key input_len)
   ```
 
   **Реализация в заголовке:** [common.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-254) · [LMX adapter: seq.lm2:5994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5994)
@@ -2106,12 +2106,12 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724)
+- [`seq.c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724)
 
   **Форма вызова [`c_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L5724):**
 
   ```lm2
-  seq\stc\c_hash_str(input_str)
+  seq.stc\c_hash_str(input_str)
   ```
 
   **Реализация в заголовке:** [common.h:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcommon.h&lang=ru#line-263) · [LMX adapter: seq.lm2:5719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5719)
@@ -2124,12 +2124,12 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214)
+- [`seq.cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214)
 
   **Форма вызова [`cbits_set_all`](../../docs/core_catalog/bindings/seq.lm2#L6214):**
 
   ```lm2
-  seq\stc\cbits_set_all(input_self input_value)
+  seq.stc\cbits_set_all(input_self input_value)
   ```
 
   **Реализация в заголовке:** [cbits.h:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-251) · [LMX adapter: seq.lm2:6208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6208)
@@ -2142,12 +2142,12 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225)
+- [`seq.cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225)
 
   **Форма вызова [`cbits_set_pattern`](../../docs/core_catalog/bindings/seq.lm2#L6225):**
 
   ```lm2
-  seq\stc\cbits_set_pattern(input_self input_pattern)
+  seq.stc\cbits_set_pattern(input_self input_pattern)
   ```
 
   **Реализация в заголовке:** [cbits.h:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcbits.h&lang=ru#line-254) · [LMX adapter: seq.lm2:6219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6219)
@@ -2160,12 +2160,12 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812)
+- [`seq.csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812)
 
   **Форма вызова [`csview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6812):**
 
   ```lm2
-  seq\stc\csview_hash(input_self)
+  seq.stc\csview_hash(input_self)
   ```
 
   **Реализация в заголовке:** [csview.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcsview.h&lang=ru#line-58) · [LMX adapter: seq.lm2:6807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6807)
@@ -2178,14 +2178,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081)
+- [`seq.ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081)
 
   установить математические function по умолчанию
 
   **Форма вызова [`ke_set_default_func`](../../docs/core_catalog/bindings/seq.lm2#L4081):**
 
   ```lm2
-  seq\klib\ke_set_default_func(input_ke)
+  seq.klib\ke_set_default_func(input_ke)
   ```
 
   **Реализация C:** [kexpr.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-494)
@@ -2198,14 +2198,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589)
+- [`seq.ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589)
 
   установите для переменной integer значение и верните вхождение переменной
 
   **Форма вызова [`ke_set_int`](../../docs/core_catalog/bindings/seq.lm2#L3589):**
 
   ```lm2
-  seq\klib\ke_set_int(input_ke input_var input_x)
+  seq.klib\ke_set_int(input_ke input_var input_x)
   ```
 
   **Реализация C:** [kexpr.c:432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-432)
@@ -2218,14 +2218,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574)
+- [`seq.ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574)
 
   установите для переменной реальное значение и верните вхождение переменной
 
   **Форма вызова [`ke_set_real`](../../docs/core_catalog/bindings/seq.lm2#L3574):**
 
   ```lm2
-  seq\klib\ke_set_real(input_ke input_var input_x)
+  seq.klib\ke_set_real(input_ke input_var input_x)
   ```
 
   **Реализация C:** [kexpr.c:444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-444)
@@ -2238,14 +2238,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604)
+- [`seq.ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604)
 
   установить пользовательскую function
 
   **Форма вызова [`ke_set_real_func1`](../../docs/core_catalog/bindings/seq.lm2#L3604):**
 
   ```lm2
-  seq\klib\ke_set_real_func1(input_ke input_name input_func)
+  seq.klib\ke_set_real_func1(input_ke input_name input_func)
   ```
 
   **Реализация C:** [kexpr.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-472)
@@ -2258,12 +2258,12 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618)
+- [`seq.ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618)
 
   **Форма вызова [`ke_set_real_func2`](../../docs/core_catalog/bindings/seq.lm2#L3618):**
 
   ```lm2
-  seq\klib\ke_set_real_func2(input_ke input_name input_func)
+  seq.klib\ke_set_real_func2(input_ke input_name input_func)
   ```
 
   **Реализация C:** [kexpr.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-483)
@@ -2276,14 +2276,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559)
+- [`seq.ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559)
 
   установите переменную в строковое значение и верните вхождение переменной
 
   **Форма вызова [`ke_set_str`](../../docs/core_catalog/bindings/seq.lm2#L3559):**
 
   ```lm2
-  seq\klib\ke_set_str(input_ke input_var input_x)
+  seq.klib\ke_set_str(input_ke input_var input_x)
   ```
 
   **Реализация C:** [kexpr.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-456)
@@ -2296,12 +2296,12 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944)
+- [`seq.kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944)
 
   **Форма вызова [`kh_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L2944):**
 
   ```lm2
-  seq\klib\kh_hash_bytes(input_len input_s)
+  seq.klib\kh_hash_bytes(input_len input_s)
   ```
 
   **Реализация в заголовке:** [khashl.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
@@ -2314,12 +2314,12 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664)
+- [`seq.kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664)
 
   **Форма вызова [`kh_hash_str`](../../docs/core_catalog/bindings/seq.lm2#L2664):**
 
   ```lm2
-  seq\klib\kh_hash_str(input_s)
+  seq.klib\kh_hash_str(input_s)
   ```
 
   **Реализация в заголовке:** [khashl.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
@@ -2332,14 +2332,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685)
+- [`seq.kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685)
 
   *********************************** Общие function хеширования и равенства * *************************************
 
   **Форма вызова [`kh_hash_uint32`](../../docs/core_catalog/bindings/seq.lm2#L2685):**
 
   ```lm2
-  seq\klib\kh_hash_uint32(input_x)
+  seq.klib\kh_hash_uint32(input_x)
   ```
 
   **Реализация в заголовке:** [khashl.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
@@ -2352,12 +2352,12 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674)
+- [`seq.kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674)
 
   **Форма вызова [`kh_hash_uint64`](../../docs/core_catalog/bindings/seq.lm2#L2674):**
 
   ```lm2
-  seq\klib\kh_hash_uint64(input_x)
+  seq.klib\kh_hash_uint64(input_x)
   ```
 
   **Реализация в заголовке:** [khashl.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
@@ -2370,14 +2370,14 @@ Order:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`seq\stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535)
+- [`seq.stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535)
 
   это хеш-function, используемые внутри, если вы хотите их протестировать или использовать для других целей.
 
   **Форма вызова [`stbds_hash_bytes`](../../docs/core_catalog/bindings/seq.lm2#L5535):**
 
   ```lm2
-  seq\stb\stbds_hash_bytes(input_p input_len input_seed)
+  seq.stb\stbds_hash_bytes(input_p input_len input_seed)
   ```
 
   **Реализация в заголовке:** [stb_ds.h:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1173) · [LMX adapter: seq.lm2:5526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
@@ -2390,12 +2390,12 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562)
+- [`seq.stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562)
 
   **Форма вызова [`stbds_hash_string`](../../docs/core_catalog/bindings/seq.lm2#L5562):**
 
   ```lm2
-  seq\stb\stbds_hash_string(input_str input_seed)
+  seq.stb\stbds_hash_string(input_str input_seed)
   ```
 
   **Реализация в заголовке:** [stb_ds.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1072) · [LMX adapter: seq.lm2:5555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
@@ -2408,14 +2408,14 @@ Order:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856)
+- [`seq.zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856)
 
   ---- Вспомогательные function контейнера ----
 
   **Форма вызова [`zsview_hash`](../../docs/core_catalog/bindings/seq.lm2#L6856):**
 
   ```lm2
-  seq\stc\zsview_hash(input_self)
+  seq.stc\zsview_hash(input_self)
   ```
 
   **Реализация в заголовке:** [zsview.h:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fzsview.h&lang=ru#line-141) · [LMX adapter: seq.lm2:6850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6850)
@@ -2435,10 +2435,10 @@ Order:
 
 ```lm2
 DictionarySize:
-    dictionary :@seq\apr\apr_hash_t
+    dictionary :@seq.apr\apr_hash_t
     return: uint
     run:
-        return: seq\apr\hash_count(dictionary)
+        return: seq.apr\hash_count(dictionary)
 ```
 
 Два разных ключа дают две записи. Замена значения по уже известному ключу не увеличит счётчик.
@@ -2460,7 +2460,7 @@ DictionarySize:
 | `data`, `resource`, `pool`, `free_func`, `datap`, `queue_capacity`, `min`, `smax` | Передаваемый элемент или ресурс, ёмкость очереди/пула и время ожидания. Con/de создают и уничтожают ресурс с переданными params. |
 | `buf`, `key`, `mp`, `nbyte`, `length`, `size`, `sizep`, `p` | Буфер/пул памяти с размером, ключ/значение списка или исходный элемент клонирования. Sizep/keyp/valuep получают сведения о текущем элементе соответствующего контейнера. |
 
-- [`seq\bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050)
+- [`seq.bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050)
 
   Создайте сегмент, ссылаясь на memory в heap. Если вызывающая сторона запрашивает копирование данных, эта function всегда выделяет 4 КБ memory, чтобы в корзину можно было добавить больше данных, не требуя другого выделения. Поэтому не все данные могут быть помещены в корзину. Если копирование не запрошено, сегмент берет на себя ответственность за free()ing memory.
 
@@ -2469,7 +2469,7 @@ DictionarySize:
   **Форма вызова [`apr_bucket_heap_create`](../../docs/core_catalog/bindings/seq.lm2#L1050):**
 
   ```lm2
-  seq\apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
+  seq.apr_util\bucket_heap_create(input_buf input_nbyte input_free_func input_list)
   ```
 
   **Реализация C:** [apr_buckets_heap.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=ru#line-76)
@@ -2482,7 +2482,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475)
+- [`seq.bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475)
 
   Сделать корзину, переданную в корзину, ссылкой на данные heap
 
@@ -2491,7 +2491,7 @@ DictionarySize:
   **Форма вызова [`apr_bucket_heap_make`](../../docs/core_catalog/bindings/seq.lm2#L1475):**
 
   ```lm2
-  seq\apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
+  seq.apr_util\bucket_heap_make(input_b input_buf input_nbyte input_free_func)
   ```
 
   **Реализация C:** [apr_buckets_heap.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_heap.c&lang=ru#line-43)
@@ -2504,7 +2504,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093)
+- [`seq.bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093)
 
   Создайте сегмент, ссылающийся на memory, выделенную из пула.
 
@@ -2513,7 +2513,7 @@ DictionarySize:
   **Форма вызова [`apr_bucket_pool_create`](../../docs/core_catalog/bindings/seq.lm2#L1093):**
 
   ```lm2
-  seq\apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
+  seq.apr_util\bucket_pool_create(input_buf input_length input_pool input_list)
   ```
 
   **Реализация C:** [apr_buckets_pool.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=ru#line-122)
@@ -2526,7 +2526,7 @@ DictionarySize:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493)
+- [`seq.bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493)
 
   Сделайте так, чтобы сегмент, переданный в сегменте, ссылался на данные пула
 
@@ -2535,7 +2535,7 @@ DictionarySize:
   **Форма вызова [`apr_bucket_pool_make`](../../docs/core_catalog/bindings/seq.lm2#L1493):**
 
   ```lm2
-  seq\apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
+  seq.apr_util\bucket_pool_make(input_b input_buf input_length input_pool)
   ```
 
   **Реализация C:** [apr_buckets_pool.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fbuckets%2Fapr_buckets_pool.c&lang=ru#line-93)
@@ -2548,14 +2548,14 @@ DictionarySize:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`seq\queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866)
+- [`seq.queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866)
 
   создать queue FIFO
 
   **Форма вызова [`apr_queue_create`](../../docs/core_catalog/bindings/seq.lm2#L1866):**
 
   ```lm2
-  seq\apr_util\queue_create(input_queue input_queue_capacity input_a)
+  seq.apr_util\queue_create(input_queue input_queue_capacity input_a)
   ```
 
   **Реализация C:** [apr_queue.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-101)
@@ -2568,14 +2568,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046)
+- [`seq.queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046)
 
   прервать все thread, блокирующиеся в этой queue.
 
   **Форма вызова [`apr_queue_interrupt_all`](../../docs/core_catalog/bindings/seq.lm2#L2046):**
 
   ```lm2
-  seq\apr_util\queue_interrupt_all(input_queue)
+  seq.apr_util\queue_interrupt_all(input_queue)
   ```
 
   **Реализация C:** [apr_queue.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-362)
@@ -2588,7 +2588,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766)
+- [`seq.queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766)
 
   вытащить/получить object из queue, блокируя, если queue уже пуста
 
@@ -2597,7 +2597,7 @@ DictionarySize:
   **Форма вызова [`apr_queue_pop`](../../docs/core_catalog/bindings/seq.lm2#L1766):**
 
   ```lm2
-  seq\apr_util\queue_pop(input_queue input_data)
+  seq.apr_util\queue_pop(input_queue input_data)
   ```
 
   **Реализация C:** [apr_queue.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-261)
@@ -2610,7 +2610,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742)
+- [`seq.queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742)
 
   отправить/добавить object в queue, блокируя, если queue уже заполнена
 
@@ -2619,7 +2619,7 @@ DictionarySize:
   **Форма вызова [`apr_queue_push`](../../docs/core_catalog/bindings/seq.lm2#L1742):**
 
   ```lm2
-  seq\apr_util\queue_push(input_queue input_data)
+  seq.apr_util\queue_push(input_queue input_data)
   ```
 
   **Реализация C:** [apr_queue.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-148)
@@ -2632,7 +2632,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063)
+- [`seq.queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063)
 
   возвращает размер queue.
 
@@ -2641,7 +2641,7 @@ DictionarySize:
   **Форма вызова [`apr_queue_size`](../../docs/core_catalog/bindings/seq.lm2#L2063):**
 
   ```lm2
-  seq\apr_util\queue_size(input_queue)
+  seq.apr_util\queue_size(input_queue)
   ```
 
   <a id="worked-capi_abec617f584ee888"></a>
@@ -2650,7 +2650,7 @@ DictionarySize:
   Сравним результат `queue_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint seq\apr_util\queue_size(queue)
+  measured :uint seq.apr_util\queue_size(queue)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2673,14 +2673,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052)
+- [`seq.queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052)
 
   завершить queue, отправив прерывание всем блокирующим thread
 
   **Форма вызова [`apr_queue_term`](../../docs/core_catalog/bindings/seq.lm2#L2052):**
 
   ```lm2
-  seq\apr_util\queue_term(input_queue)
+  seq.apr_util\queue_term(input_queue)
   ```
 
   **Реализация C:** [apr_queue.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-379)
@@ -2693,7 +2693,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775)
+- [`seq.queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775)
 
   вытащить/получить object в queue, немедленно вернувшись, если queue пуста
 
@@ -2702,7 +2702,7 @@ DictionarySize:
   **Форма вызова [`apr_queue_trypop`](../../docs/core_catalog/bindings/seq.lm2#L1775):**
 
   ```lm2
-  seq\apr_util\queue_trypop(input_queue input_data)
+  seq.apr_util\queue_trypop(input_queue input_data)
   ```
 
   **Реализация C:** [apr_queue.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-325)
@@ -2715,7 +2715,7 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751)
+- [`seq.queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751)
 
   нажать/добавить object в queue, немедленно вернувшись, если queue заполнена
 
@@ -2724,7 +2724,7 @@ DictionarySize:
   **Форма вызова [`apr_queue_trypush`](../../docs/core_catalog/bindings/seq.lm2#L1751):**
 
   ```lm2
-  seq\apr_util\queue_trypush(input_queue input_data)
+  seq.apr_util\queue_trypush(input_queue input_data)
   ```
 
   **Реализация C:** [apr_queue.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_queue.c&lang=ru#line-211)
@@ -2737,14 +2737,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837)
+- [`seq.reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837)
 
   Извлеките ресурс из списка, при необходимости создав новый. Если мы достигли максимального количества ресурсов, мы заблокируем их до тех пор, пока один из них не станет доступным.
 
   **Форма вызова [`apr_reslist_acquire`](../../docs/core_catalog/bindings/seq.lm2#L1837):**
 
   ```lm2
-  seq\apr_util\reslist_acquire(input_reslist input_resource)
+  seq.apr_util\reslist_acquire(input_reslist input_resource)
   ```
 
   **Реализация C:** [apr_reslist.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-330)
@@ -2757,14 +2757,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094)
+- [`seq.reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094)
 
   Возвращает количество невыплаченных ресурсов.
 
   **Форма вызова [`apr_reslist_acquired_count`](../../docs/core_catalog/bindings/seq.lm2#L2094):**
 
   ```lm2
-  seq\apr_util\reslist_acquired_count(input_reslist)
+  seq.apr_util\reslist_acquired_count(input_reslist)
   ```
 
   **Реализация C:** [apr_reslist.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-439)
@@ -2777,14 +2777,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802)
+- [`seq.reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802)
 
   Установите порядок очистки списка переписок. Если используется APR_RESLIST_CLEANUP_FIRST, деструкторы будут вызываться перед уничтожением дочерних пулов пула, использованного для создания списка ресурсов. Это позволяет явно уничтожать дочерние пулы внутри деструкторов reslist.
 
   **Форма вызова [`apr_reslist_cleanup_order_set`](../../docs/core_catalog/bindings/seq.lm2#L1802):**
 
   ```lm2
-  seq\apr_util\reslist_cleanup_order_set(input_reslist input_mode)
+  seq.apr_util\reslist_cleanup_order_set(input_reslist input_mode)
   ```
 
   **Реализация C:** [apr_reslist.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-470)
@@ -2797,14 +2797,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896)
+- [`seq.reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896)
 
   Создайте новый список ресурсов со следующими parameter: Если APR был скомпилирован без поддержки thread, hmax будет автоматически установлен на 1, а значения min и smax будут принудительно установлены на 1 для любого ненулевого значения.
 
   **Форма вызова [`apr_reslist_create`](../../docs/core_catalog/bindings/seq.lm2#L1896):**
 
   ```lm2
-  seq\apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
+  seq.apr_util\reslist_create(input_reslist input_min input_smax input_hmax input_ttl input_con input_de input_params input_pool)
   ```
 
   **Реализация C:** [apr_reslist.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-255)
@@ -2817,14 +2817,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077)
+- [`seq.reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077)
 
   Уничтожить данный список ресурсов и все ресурсы, контролируемые этим списком. FIXME: Следует ли блокировать до тех пор, пока не станут доступны все ресурсы, или, может быть, просто уничтожить все свободные, или, может быть, уничтожить их, даже если они могут использоваться чем-то другим? В настоящее время она будет прервана, если есть ресурсы, которые не были освобождены, поэтому предполагается, что все ресурсы были добавлены в список до вызова этой function.
 
   **Форма вызова [`apr_reslist_destroy`](../../docs/core_catalog/bindings/seq.lm2#L2077):**
 
   ```lm2
-  seq\apr_util\reslist_destroy(input_reslist)
+  seq.apr_util\reslist_destroy(input_reslist)
   ```
 
   **Реализация C:** [apr_reslist.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-325)
@@ -2837,14 +2837,14 @@ DictionarySize:
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`seq\reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816)
+- [`seq.reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816)
 
   Сделайте недействительным ресурс в пуле – например. соединение с базой данных, которое возвращает ошибку "lost connection" и не может быть восстановлено. Используйте это вместо apr_reslist_release, если ресурс плохой.
 
   **Форма вызова [`apr_reslist_invalidate`](../../docs/core_catalog/bindings/seq.lm2#L1816):**
 
   ```lm2
-  seq\apr_util\reslist_invalidate(input_reslist input_resource)
+  seq.apr_util\reslist_invalidate(input_reslist input_resource)
   ```
 
   **Реализация C:** [apr_reslist.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-454)
@@ -2857,14 +2857,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084)
+- [`seq.reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084)
 
   Выполните плановое обслуживание списка ресурсов. Этот вызов может создать экземпляр новых ресурсов или истечь срок действия старых ресурсов.
 
   **Форма вызова [`apr_reslist_maintain`](../../docs/core_catalog/bindings/seq.lm2#L2084):**
 
   ```lm2
-  seq\apr_util\reslist_maintain(input_reslist)
+  seq.apr_util\reslist_maintain(input_reslist)
   ```
 
   **Реализация C:** [apr_reslist.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-178)
@@ -2877,14 +2877,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823)
+- [`seq.reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823)
 
   Верните ресурс обратно в список доступных ресурсов.
 
   **Форма вызова [`apr_reslist_release`](../../docs/core_catalog/bindings/seq.lm2#L1823):**
 
   ```lm2
-  seq\apr_util\reslist_release(input_reslist input_resource)
+  seq.apr_util\reslist_release(input_reslist input_resource)
   ```
 
   **Реализация C:** [apr_reslist.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-414)
@@ -2897,14 +2897,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787)
+- [`seq.reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787)
 
   Установите timeout, в течение которого сбор будет ждать свободного ресурса при превышении максимального количества ресурсов.
 
   **Форма вызова [`apr_reslist_timeout_set`](../../docs/core_catalog/bindings/seq.lm2#L1787):**
 
   ```lm2
-  seq\apr_util\reslist_timeout_set(input_reslist input_timeout)
+  seq.apr_util\reslist_timeout_set(input_reslist input_timeout)
   ```
 
   **Реализация C:** [apr_reslist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_reslist.c&lang=ru#line-433)
@@ -2917,12 +2917,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898)
+- [`seq.kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898)
 
   **Форма вызова [`kmp_alloc`](../../docs/core_catalog/bindings/seq.lm2#L3898):**
 
   ```lm2
-  seq\klib\kmp_alloc(input_mp)
+  seq.klib\kmp_alloc(input_mp)
   ```
 
   **Реализация C:** [kmempool.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-51)
@@ -2935,12 +2935,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915)
+- [`seq.kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915)
 
   **Форма вызова [`kmp_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3915):**
 
   ```lm2
-  seq\klib\kmp_destroy(input_mp)
+  seq.klib\kmp_destroy(input_mp)
   ```
 
   **Реализация C:** [kmempool.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-42)
@@ -2953,12 +2953,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907)
+- [`seq.kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907)
 
   **Форма вызова [`kmp_free`](../../docs/core_catalog/bindings/seq.lm2#L3907):**
 
   ```lm2
-  seq\klib\kmp_free(input_mp input_p)
+  seq.klib\kmp_free(input_mp input_p)
   ```
 
   **Реализация C:** [kmempool.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-65)
@@ -2971,12 +2971,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194)
+- [`seq.kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194)
 
   **Форма вызова [`kmp_init`](../../docs/core_catalog/bindings/seq.lm2#L4194):**
 
   ```lm2
-  seq\klib\kmp_init(input_sz)
+  seq.klib\kmp_init(input_sz)
   ```
 
   **Реализация C:** [kmempool.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-37)
@@ -2989,12 +2989,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215)
+- [`seq.kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215)
 
   **Форма вызова [`kt_forpool`](../../docs/core_catalog/bindings/seq.lm2#L3215):**
 
   ```lm2
-  seq\klib\kt_forpool(input__fp input_func input_data input_n)
+  seq.klib\kt_forpool(input__fp input_func input_data input_n)
   ```
 
   **Реализация C:** [kthread.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-158)
@@ -3007,12 +3007,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838)
+- [`seq.kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838)
 
   **Форма вызова [`kt_forpool_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3838):**
 
   ```lm2
-  seq\klib\kt_forpool_destroy(input__fp)
+  seq.klib\kt_forpool_destroy(input__fp)
   ```
 
   **Реализация C:** [kthread.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-145)
@@ -3025,12 +3025,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654)
+- [`seq.kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654)
 
   **Форма вызова [`kt_forpool_init`](../../docs/core_catalog/bindings/seq.lm2#L2654):**
 
   ```lm2
-  seq\klib\kt_forpool_init(input_n_threads)
+  seq.klib\kt_forpool_init(input_n_threads)
   ```
 
   **Реализация C:** [kthread.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-126)
@@ -3043,7 +3043,7 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861)
+- [`seq.ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861)
 
   Вставить свойства
 
@@ -3052,7 +3052,7 @@ DictionarySize:
   **Форма вызова [`ncproplistadd`](../../docs/core_catalog/bindings/seq.lm2#L4861):**
 
   ```lm2
-  seq\netcdf\ncproplistadd(input_plist input_key input_value)
+  seq.netcdf\ncproplistadd(input_plist input_key input_value)
   ```
 
   <details>
@@ -3072,7 +3072,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824)
+- [`seq.ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824)
 
   Вставьте instance type NCP_BYTES.
 
@@ -3081,7 +3081,7 @@ DictionarySize:
   **Форма вызова [`ncproplistaddbytes`](../../docs/core_catalog/bindings/seq.lm2#L4824):**
 
   ```lm2
-  seq\netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
+  seq.netcdf\ncproplistaddbytes(input_plist input_key input_value input_size)
   ```
 
   <details>
@@ -3102,7 +3102,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845)
+- [`seq.ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845)
 
   Добавить instance сложного type
 
@@ -3111,7 +3111,7 @@ DictionarySize:
   **Форма вызова [`ncproplistaddx`](../../docs/core_catalog/bindings/seq.lm2#L4845):**
 
   ```lm2
-  seq\netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
+  seq.netcdf\ncproplistaddx(input_plist input_key input_value input_size input_userdata input_typefcn)
   ```
 
   <details>
@@ -3133,14 +3133,14 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892)
+- [`seq.ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892)
 
   клон; ключи являются копиями, а значения копируются с использованием NCPtypefcn.
 
   **Форма вызова [`ncproplistclone`](../../docs/core_catalog/bindings/seq.lm2#L4892):**
 
   ```lm2
-  seq\netcdf\ncproplistclone(input_src input_clone)
+  seq.netcdf\ncproplistclone(input_src input_clone)
   ```
 
   <details>
@@ -3160,7 +3160,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935)
+- [`seq.ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935)
 
   Освободить memory, используемую списком свойств
 
@@ -3169,7 +3169,7 @@ DictionarySize:
   **Форма вызова [`ncproplistfree`](../../docs/core_catalog/bindings/seq.lm2#L4935):**
 
   ```lm2
-  seq\netcdf\ncproplistfree(input_arg1)
+  seq.netcdf\ncproplistfree(input_arg1)
   ```
 
   **Реализация C:** [ncproplist.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fncproplist.c&lang=ru#line-123)
@@ -3182,7 +3182,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879)
+- [`seq.ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879)
 
   Ключ поиска и return value.
 
@@ -3193,7 +3193,7 @@ DictionarySize:
   **Форма вызова [`ncproplistget`](../../docs/core_catalog/bindings/seq.lm2#L4879):**
 
   ```lm2
-  seq\netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
+  seq.netcdf\ncproplistget(input_arg1 input_key input_datap input_sizep)
   ```
 
   <details>
@@ -3213,7 +3213,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912)
+- [`seq.ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912)
 
   получить i-й ключ+значение
 
@@ -3222,7 +3222,7 @@ DictionarySize:
   **Форма вызова [`ncproplistith`](../../docs/core_catalog/bindings/seq.lm2#L4912):**
 
   ```lm2
-  seq\netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
+  seq.netcdf\ncproplistith(input_arg1 input_i input_keyp input_valuep input_sizep)
   ```
 
   <details>
@@ -3242,7 +3242,7 @@ DictionarySize:
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`seq\ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923)
+- [`seq.ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923)
 
   Создать, бесплатно и т. д.
 
@@ -3251,7 +3251,7 @@ DictionarySize:
   **Форма вызова [`ncproplistnew`](../../docs/core_catalog/bindings/seq.lm2#L4923):**
 
   ```lm2
-  seq\netcdf\ncproplistnew()
+  seq.netcdf\ncproplistnew()
   ```
 
   <details>
@@ -3280,7 +3280,7 @@ DictionarySize:
 | --- | --- |
 | `base`, `count`, `size`, `compare`, `items`, `temp`, `nmemb`, `key` | Массив, число и размер элементов, рабочая память и сравнение с пользовательским контекстом. Key задаёт искомое значение для поиска в упорядоченном массиве. |
 
-- [`seq\bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308)
+- [`seq.bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308)
 
   Выполните двоичный поиск в ранее отсортированном array.
 
@@ -3289,7 +3289,7 @@ DictionarySize:
   **Форма вызова [`SDL_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L5308):**
 
   ```lm2
-  seq\sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
+  seq.sdl\bsearch(input_key input_base input_nmemb input_size input_compare)
   ```
 
   <details>
@@ -3344,7 +3344,7 @@ DictionarySize:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328)
+- [`seq.bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328)
 
   Выполните двоичный поиск в ранее отсортированном array, передав pointer пользовательских данных в function сравнения.
 
@@ -3353,7 +3353,7 @@ DictionarySize:
   **Форма вызова [`SDL_bsearch_r`](../../docs/core_catalog/bindings/seq.lm2#L5328):**
 
   ```lm2
-  seq\sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
+  seq.sdl\bsearch_r(input_key input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   <details>
@@ -3418,14 +3418,14 @@ DictionarySize:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343)
+- [`seq.qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343)
 
   Сортировка array.
 
   **Форма вызова [`SDL_qsort`](../../docs/core_catalog/bindings/seq.lm2#L5343):**
 
   ```lm2
-  seq\sdl\qsort(input_base input_nmemb input_size input_compare)
+  seq.sdl\qsort(input_base input_nmemb input_size input_compare)
   ```
 
   <details>
@@ -3479,14 +3479,14 @@ DictionarySize:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360)
+- [`seq.qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360)
 
   Отсортируйте array, передав pointer пользовательских данных в function сравнения.
 
   **Форма вызова [`SDL_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L5360):**
 
   ```lm2
-  seq\sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
+  seq.sdl\qsort_r(input_base input_nmemb input_size input_compare input_userdata)
   ```
 
   <details>
@@ -3546,12 +3546,12 @@ DictionarySize:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`seq\radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362)
+- [`seq.radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362)
 
   **Форма вызова [`gb_radix_sort_u16`](../../docs/core_catalog/bindings/seq.lm2#L2362):**
 
   ```lm2
-  seq\gb\radix_sort_u16(input_items input_temp input_count)
+  seq.gb\radix_sort_u16(input_items input_temp input_count)
   ```
 
   Источник: [gb.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1331) · [LMX adapter: seq.lm2:2355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2355)
@@ -3562,12 +3562,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374)
+- [`seq.radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374)
 
   **Форма вызова [`gb_radix_sort_u32`](../../docs/core_catalog/bindings/seq.lm2#L2374):**
 
   ```lm2
-  seq\gb\radix_sort_u32(input_items input_temp input_count)
+  seq.gb\radix_sort_u32(input_items input_temp input_count)
   ```
 
   Источник: [gb.h:1332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1332) · [LMX adapter: seq.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2367)
@@ -3578,12 +3578,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386)
+- [`seq.radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386)
 
   **Форма вызова [`gb_radix_sort_u64`](../../docs/core_catalog/bindings/seq.lm2#L2386):**
 
   ```lm2
-  seq\gb\radix_sort_u64(input_items input_temp input_count)
+  seq.gb\radix_sort_u64(input_items input_temp input_count)
   ```
 
   Источник: [gb.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1333) · [LMX adapter: seq.lm2:2379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2379)
@@ -3594,12 +3594,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398)
+- [`seq.radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398)
 
   **Форма вызова [`gb_radix_sort_u8`](../../docs/core_catalog/bindings/seq.lm2#L2398):**
 
   ```lm2
-  seq\gb\radix_sort_u8(input_items input_temp input_count)
+  seq.gb\radix_sort_u8(input_items input_temp input_count)
   ```
 
   Источник: [gb.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1330) · [LMX adapter: seq.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2391)
@@ -3610,14 +3610,14 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\sort`](../../docs/core_catalog/bindings/seq.lm2#L2350)
+- [`seq.sort`](../../docs/core_catalog/bindings/seq.lm2#L2350)
 
   Примечание к лучшим алгоритмам сортировки (счет): используется быстрая сортировка для больших array, а сортировка вставками для небольших.
 
   **Форма вызова [`gb_sort`](../../docs/core_catalog/bindings/seq.lm2#L2350):**
 
   ```lm2
-  seq\gb\sort(input_base input_count input_size input_compare_proc)
+  seq.gb\sort(input_base input_count input_size input_compare_proc)
   ```
 
   **Реализация в заголовке:** [gb.h:5862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5862) · [LMX adapter: seq.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2340)
@@ -3630,12 +3630,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522)
+- [`seq.kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522)
 
   **Форма вызова [`kson_by_index`](../../docs/core_catalog/bindings/seq.lm2#L3522):**
 
   ```lm2
-  seq\klib\kson_by_index(input_p input_i)
+  seq.klib\kson_by_index(input_p input_i)
   ```
 
   **Реализация в заголовке:** [kson.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
@@ -3648,12 +3648,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510)
+- [`seq.kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510)
 
   **Форма вызова [`kson_by_key`](../../docs/core_catalog/bindings/seq.lm2#L3510):**
 
   ```lm2
-  seq\klib\kson_by_key(input_p input_key)
+  seq.klib\kson_by_key(input_p input_key)
   ```
 
   **Реализация в заголовке:** [kson.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
@@ -3666,7 +3666,7 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
+- [`seq.kson_by_path`](../../docs/core_catalog/bindings/help/base_klib.md#method-capi_6a6994a7b0ac0713)
 
   **Форма вызова `kson_by_path`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3680,12 +3680,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136)
+- [`seq.kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136)
 
   **Форма вызова [`kson_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4136):**
 
   ```lm2
-  seq\klib\kson_destroy(input_kson)
+  seq.klib\kson_destroy(input_kson)
   ```
 
   **Реализация C:** [kson.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-111)
@@ -3698,12 +3698,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996)
+- [`seq.kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996)
 
   **Форма вызова [`kson_format`](../../docs/core_catalog/bindings/seq.lm2#L3996):**
 
   ```lm2
-  seq\klib\kson_format(input_root)
+  seq.klib\kson_format(input_root)
   ```
 
   **Реализация C:** [kson.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-186)
@@ -3716,12 +3716,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522)
+- [`seq.kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522)
 
   **Форма вызова [`kson_parse`](../../docs/core_catalog/bindings/seq.lm2#L2522):**
 
   ```lm2
-  seq\klib\kson_parse(input_json)
+  seq.klib\kson_parse(input_json)
   ```
 
   <a id="worked-capi_0425f146f2569bbb"></a>
@@ -3730,7 +3730,7 @@ DictionarySize:
   Сохраним адрес, возвращённый `kson_parse`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@seq\klib\kson_t seq\klib\kson_parse(json)
+  address :@seq.klib\kson_t seq.klib\kson_parse(json)
   hasAddress :int (address != 0)
   ```
 
@@ -3746,12 +3746,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259)
+- [`seq.lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259)
 
   **Форма вызова [`lmx_ea_bsearch`](../../docs/core_catalog/bindings/seq.lm2#L2259):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_bsearch(input_key input_base input_count input_size input_compare)
   ```
 
   **Реализация C:** [bsearch.c:49 (bsearch)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fbsearch.c&lang=ru#line-49)
@@ -3764,12 +3764,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275)
+- [`seq.lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275)
 
   **Форма вызова [`lmx_ea_heapsort`](../../docs/core_catalog/bindings/seq.lm2#L2275):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_heapsort(input_base input_count input_size input_compare)
   ```
 
   **Реализация C:** [heapsort.c:142 (heapsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort.c&lang=ru#line-142)
@@ -3782,12 +3782,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307)
+- [`seq.lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307)
 
   **Форма вызова [`lmx_ea_heapsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2307):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
+  seq.ea_libc\lmx_ea_heapsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   **Реализация C:** [heapsort_r.c:142 (heapsort_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fheapsort_r.c&lang=ru#line-142)
@@ -3800,12 +3800,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289)
+- [`seq.lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289)
 
   **Форма вызова [`lmx_ea_qsort`](../../docs/core_catalog/bindings/seq.lm2#L2289):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
+  seq.ea_libc\lmx_ea_qsort(input_base input_count input_size input_compare)
   ```
 
   **Реализация C:** [qsort.c:255 (qsort)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fqsort.c&lang=ru#line-255)
@@ -3818,12 +3818,12 @@ DictionarySize:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`seq\lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323)
+- [`seq.lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323)
 
   **Форма вызова [`lmx_ea_qsort_r`](../../docs/core_catalog/bindings/seq.lm2#L2323):**
 
   ```lm2
-  seq\ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
+  seq.ea_libc\lmx_ea_qsort_r(input_base input_count input_size input_context input_compare)
   ```
 
   Источник: [lmx_ea_libc.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fbundles_extra%2Finclude%2Flmx_ea_libc.h&lang=ru#line-61) · [LMX adapter: seq.lm2:2311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2311)
@@ -3845,12 +3845,12 @@ DictionarySize:
 | `ku`, `ke`, `err`, `n`, `_s`, `b`, `q`, `y` | Разобранное выражение и его значение/тип либо численные массивы и параметры алгоритма. Eps/max_iter задают точность и предел итераций, err принимает ошибку разбора. |
 | `fd`, `url`, `buf`, `nbytes`, `offset`, `whence` | Источник потока, байтовый буфер и длина для вспомогательного I/O; offset/whence задают позицию чтения. |
 
-- [`seq\cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819)
+- [`seq.cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819)
 
   **Форма вызова [`cco_make_timer_sec`](../../docs/core_catalog/bindings/seq.lm2#L5819):**
 
   ```lm2
-  seq\stc\cco_make_timer_sec(input_sec)
+  seq.stc\cco_make_timer_sec(input_sec)
   ```
 
   **Реализация в заголовке:** [coroutine.h:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Fcoroutine.h&lang=ru#line-405) · [LMX adapter: seq.lm2:5814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5814)
@@ -3863,12 +3863,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793)
+- [`seq.kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793)
 
   **Форма вызова [`kbi_DNAcount64`](../../docs/core_catalog/bindings/seq.lm2#L3793):**
 
   ```lm2
-  seq\klib\kbi_DNAcount64(input_y input_c)
+  seq.klib\kbi_DNAcount64(input_y input_c)
   ```
 
   **Реализация в заголовке:** [kbit.h:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
@@ -3881,12 +3881,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213)
+- [`seq.kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213)
 
   **Форма вызова [`kbi_popcount64`](../../docs/core_catalog/bindings/seq.lm2#L4213):**
 
   ```lm2
-  seq\klib\kbi_popcount64(input_y)
+  seq.klib\kbi_popcount64(input_y)
   ```
 
   <a id="worked-capi_b4d0dbe3a1b44fd8"></a>
@@ -3895,7 +3895,7 @@ DictionarySize:
   Сравним результат `kbi_popcount64` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint64_t seq\klib\kbi_popcount64(y)
+  measured :uint64_t seq.klib\kbi_popcount64(y)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3911,7 +3911,7 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033)
+- [`seq.ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033)
 
   Вычислите собственные значения и собственные векторы для трехдиагональной матрицы
 
@@ -3920,7 +3920,7 @@ DictionarySize:
   **Форма вызова [`ke_core_sstq`](../../docs/core_catalog/bindings/seq.lm2#L3033):**
 
   ```lm2
-  seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
+  seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
   ```
 
   **Реализация C:** [keigen.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-79)
@@ -3933,14 +3933,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011)
+- [`seq.ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011)
 
   Преобразуйте действительную симметричную матрицу в трехдиагональную матрицу
 
   **Форма вызова [`ke_core_strq`](../../docs/core_catalog/bindings/seq.lm2#L3011):**
 
   ```lm2
-  seq\klib\ke_core_strq(input_n input_q input_b input_c)
+  seq.klib\ke_core_strq(input_n input_q input_b input_c)
   ```
 
   **Реализация C:** [keigen.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-5)
@@ -3953,14 +3953,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090)
+- [`seq.ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090)
 
   свободная memory, выделяемая во время синтаксического анализа
 
   **Форма вызова [`ke_destroy`](../../docs/core_catalog/bindings/seq.lm2#L4090):**
 
   ```lm2
-  seq\klib\ke_destroy(input_ke)
+  seq.klib\ke_destroy(input_ke)
   ```
 
   **Реализация C:** [kexpr.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-421)
@@ -3973,7 +3973,7 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997)
+- [`seq.ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997)
 
   Вычислите собственные значения/векторы для плотной симметричной матрицы
 
@@ -3982,7 +3982,7 @@ DictionarySize:
   **Форма вызова [`ke_eigen_sd`](../../docs/core_catalog/bindings/seq.lm2#L2997):**
 
   ```lm2
-  seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
+  seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
   ```
 
   **Реализация C:** [keigen.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-175)
@@ -3995,14 +3995,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485)
+- [`seq.ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485)
 
   оценить выражение; вернуть error code; окончательное значение возвращается через pointer
 
   **Форма вызова [`ke_eval`](../../docs/core_catalog/bindings/seq.lm2#L3485):**
 
   ```lm2
-  seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
+  seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
   ```
 
   **Реализация C:** [kexpr.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-366)
@@ -4015,12 +4015,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466)
+- [`seq.ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466)
 
   **Форма вызова [`ke_eval_int`](../../docs/core_catalog/bindings/seq.lm2#L3466):**
 
   ```lm2
-  seq\klib\ke_eval_int(input_ke input_err)
+  seq.klib\ke_eval_int(input_ke input_err)
   ```
 
   **Реализация C:** [kexpr.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-401)
@@ -4033,12 +4033,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455)
+- [`seq.ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455)
 
   **Форма вызова [`ke_eval_real`](../../docs/core_catalog/bindings/seq.lm2#L3455):**
 
   ```lm2
-  seq\klib\ke_eval_real(input_ke input_err)
+  seq.klib\ke_eval_real(input_ke input_err)
   ```
 
   **Реализация C:** [kexpr.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-411)
@@ -4051,14 +4051,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767)
+- [`seq.ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767)
 
   проанализировать выражение и вернуть ошибки в $err
 
   **Форма вызова [`ke_parse`](../../docs/core_catalog/bindings/seq.lm2#L2767):**
 
   ```lm2
-  seq\klib\ke_parse(input__s input_err)
+  seq.klib\ke_parse(input__s input_err)
   ```
 
   **Реализация C:** [kexpr.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-354)
@@ -4071,14 +4071,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987)
+- [`seq.ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987)
 
   напечатайте выражение в обратной польской записи (RPN)
 
   **Форма вызова [`ke_print`](../../docs/core_catalog/bindings/seq.lm2#L3987):**
 
   ```lm2
-  seq\klib\ke_print(input_ke)
+  seq.klib\ke_print(input_ke)
   ```
 
   **Реализация C:** [kexpr.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-517)
@@ -4091,14 +4091,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071)
+- [`seq.ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071)
 
   отметить все переменные как неустановленные
 
   **Форма вызова [`ke_unset`](../../docs/core_catalog/bindings/seq.lm2#L4071):**
 
   ```lm2
-  seq\klib\ke_unset(input_e)
+  seq.klib\ke_unset(input_e)
   ```
 
   **Реализация C:** [kexpr.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-508)
@@ -4111,12 +4111,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726)
+- [`seq.kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726)
 
   **Форма вызова [`kurl_buflen`](../../docs/core_catalog/bindings/seq.lm2#L3726):**
 
   ```lm2
-  seq\klib\kurl_buflen(input_ku input_len)
+  seq.klib\kurl_buflen(input_ku input_len)
   ```
 
   **Реализация C:** [kurl.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-209)
@@ -4129,12 +4129,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173)
+- [`seq.kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173)
 
   **Форма вызова [`kurl_close`](../../docs/core_catalog/bindings/seq.lm2#L4173):**
 
   ```lm2
-  seq\klib\kurl_close(input_ku)
+  seq.klib\kurl_close(input_ku)
   ```
 
   **Реализация C:** [kurl.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-127)
@@ -4147,12 +4147,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829)
+- [`seq.kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829)
 
   **Форма вызова [`kurl_destroy`](../../docs/core_catalog/bindings/seq.lm2#L3829):**
 
   ```lm2
-  seq\klib\kurl_destroy()
+  seq.klib\kurl_destroy()
   ```
 
   **Реализация C:** [kurl.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-48)
@@ -4165,12 +4165,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623)
+- [`seq.kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623)
 
   **Форма вызова [`kurl_dopen`](../../docs/core_catalog/bindings/seq.lm2#L2623):**
 
   ```lm2
-  seq\klib\kurl_dopen(input_fd)
+  seq.klib\kurl_dopen(input_fd)
   ```
 
   **Реализация C:** [kurl.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-195)
@@ -4183,12 +4183,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006)
+- [`seq.kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006)
 
   **Форма вызова [`kurl_eof`](../../docs/core_catalog/bindings/seq.lm2#L4006):**
 
   ```lm2
-  seq\klib\kurl_eof(input_ku)
+  seq.klib\kurl_eof(input_ku)
   ```
 
   **Реализация C:** [kurl.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-281)
@@ -4201,12 +4201,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011)
+- [`seq.kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011)
 
   **Форма вызова [`kurl_error`](../../docs/core_catalog/bindings/seq.lm2#L4011):**
 
   ```lm2
-  seq\klib\kurl_error(input_ku)
+  seq.klib\kurl_error(input_ku)
   ```
 
   **Реализация C:** [kurl.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-293)
@@ -4219,12 +4219,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016)
+- [`seq.kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016)
 
   **Форма вызова [`kurl_fileno`](../../docs/core_catalog/bindings/seq.lm2#L4016):**
 
   ```lm2
-  seq\klib\kurl_fileno(input_ku)
+  seq.klib\kurl_fileno(input_ku)
   ```
 
   **Реализация C:** [kurl.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-287)
@@ -4237,12 +4237,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814)
+- [`seq.kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814)
 
   **Форма вызова [`kurl_init`](../../docs/core_catalog/bindings/seq.lm2#L3814):**
 
   ```lm2
-  seq\klib\kurl_init()
+  seq.klib\kurl_init()
   ```
 
   **Реализация C:** [kurl.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-43)
@@ -4255,12 +4255,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815)
+- [`seq.kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815)
 
   **Форма вызова [`kurl_open`](../../docs/core_catalog/bindings/seq.lm2#L2815):**
 
   ```lm2
-  seq\klib\kurl_open(input_url input_opt)
+  seq.klib\kurl_open(input_url input_opt)
   ```
 
   **Реализация C:** [kurl.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-141)
@@ -4273,12 +4273,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754)
+- [`seq.kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754)
 
   **Форма вызова [`kurl_read`](../../docs/core_catalog/bindings/seq.lm2#L3754):**
 
   ```lm2
-  seq\klib\kurl_read(input_ku input_buf input_nbytes)
+  seq.klib\kurl_read(input_ku input_buf input_nbytes)
   ```
 
   **Реализация C:** [kurl.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-219)
@@ -4291,12 +4291,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740)
+- [`seq.kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740)
 
   **Форма вызова [`kurl_seek`](../../docs/core_catalog/bindings/seq.lm2#L3740):**
 
   ```lm2
-  seq\klib\kurl_seek(input_ku input_offset input_whence)
+  seq.klib\kurl_seek(input_ku input_offset input_whence)
   ```
 
   **Реализация C:** [kurl.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-241)
@@ -4309,12 +4309,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025)
+- [`seq.kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025)
 
   **Форма вызова [`kurl_tell`](../../docs/core_catalog/bindings/seq.lm2#L4025):**
 
   ```lm2
-  seq\klib\kurl_tell(input_ku)
+  seq.klib\kurl_tell(input_ku)
   ```
 
   **Реализация C:** [kurl.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-275)
@@ -4336,12 +4336,12 @@ DictionarySize:
 | --- | --- |
 | `hp`, `rng`, `seed`, `hd`, `stream`, `d`, `r`, `he` | Состояние генератора/распределения и seed либо параметры HMM и последовательность наблюдений. Low/high задают диапазон выборки, размеры матриц — отдельные аргументы. |
 
-- [`seq\calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645)
+- [`seq.calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645)
 
   **Форма вызова [`calloc2`](../../docs/core_catalog/bindings/seq.lm2#L2645):**
 
   ```lm2
-  seq\klib\calloc2(input_n_row input_n_col input_size)
+  seq.klib\calloc2(input_n_row input_n_col input_size)
   ```
 
   **Реализация в заголовке:** [khmm.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
@@ -4354,12 +4354,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011)
+- [`seq.crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011)
 
   **Форма вызова [`crand32_from`](../../docs/core_catalog/bindings/seq.lm2#L7011):**
 
   ```lm2
-  seq\stc\crand32_from(input_seed)
+  seq.stc\crand32_from(input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-185) · [LMX adapter: seq.lm2:7006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7006)
@@ -4372,12 +4372,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838)
+- [`seq.crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838)
 
   **Форма вызова [`crand32_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5838):**
 
   ```lm2
-  seq\stc\crand32_make_uniform(input_low input_high)
+  seq.stc\crand32_make_uniform(input_low input_high)
   ```
 
   **Реализация в заголовке:** [random.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-202) · [LMX adapter: seq.lm2:5832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5832)
@@ -4390,12 +4390,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695)
+- [`seq.crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695)
 
   **Форма вызова [`crand32_real`](../../docs/core_catalog/bindings/seq.lm2#L6695):**
 
   ```lm2
-  seq\stc\crand32_real()
+  seq.stc\crand32_real()
   ```
 
   <a id="worked-capi_69c44d1a57682945"></a>
@@ -4404,7 +4404,7 @@ DictionarySize:
   Измерим отклонение результата `crand32_real` от опорного значения `reference`.
 
   ```lm2
-  double: observed := seq\stc\crand32_real(), difference := observed - reference
+  double: observed := seq.stc\crand32_real(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -4419,12 +4419,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401)
+- [`seq.crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401)
 
   **Форма вызова [`crand32_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6401):**
 
   ```lm2
-  seq\stc\crand32_real_r(input_rng input_stream)
+  seq.stc\crand32_real_r(input_rng input_stream)
   ```
 
   **Реализация в заголовке:** [random.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-174) · [LMX adapter: seq.lm2:6394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6394)
@@ -4437,12 +4437,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019)
+- [`seq.crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019)
 
   **Форма вызова [`crand32_seed`](../../docs/core_catalog/bindings/seq.lm2#L7019):**
 
   ```lm2
-  seq\stc\crand32_seed(input_seed)
+  seq.stc\crand32_seed(input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-182) · [LMX adapter: seq.lm2:7015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7015)
@@ -4455,12 +4455,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390)
+- [`seq.crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390)
 
   **Форма вызова [`crand32_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6390):**
 
   ```lm2
-  seq\stc\crand32_seed_r(input_rng input_seed)
+  seq.stc\crand32_seed_r(input_rng input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-156) · [LMX adapter: seq.lm2:6384](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6384)
@@ -4473,12 +4473,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708)
+- [`seq.crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708)
 
   **Форма вызова [`crand32_uint`](../../docs/core_catalog/bindings/seq.lm2#L6708):**
 
   ```lm2
-  seq\stc\crand32_uint()
+  seq.stc\crand32_uint()
   ```
 
   **Реализация в заголовке:** [random.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-188) · [LMX adapter: seq.lm2:6703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6703)
@@ -4491,14 +4491,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413)
+- [`seq.crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413)
 
   Минимальная длина периода 2^32 для каждого stream. 2^31 stream (только нечетные числа)
 
   **Форма вызова [`crand32_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6413):**
 
   ```lm2
-  seq\stc\crand32_uint_r(input_rng input_stream)
+  seq.stc\crand32_uint_r(input_rng input_stream)
   ```
 
   **Реализация в заголовке:** [random.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-165) · [LMX adapter: seq.lm2:6405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6405)
@@ -4511,12 +4511,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914)
+- [`seq.crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914)
 
   **Форма вызова [`crand32_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6914):**
 
   ```lm2
-  seq\stc\crand32_uniform(input_d)
+  seq.stc\crand32_uniform(input_d)
   ```
 
   **Реализация в заголовке:** [random.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-217) · [LMX adapter: seq.lm2:6908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6908)
@@ -4529,12 +4529,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428)
+- [`seq.crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428)
 
   **Форма вызова [`crand32_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6428):**
 
   ```lm2
-  seq\stc\crand32_uniform_r(input_rng input_stream input_d)
+  seq.stc\crand32_uniform_r(input_rng input_stream input_d)
   ```
 
   **Реализация в заголовке:** [random.h:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-209) · [LMX adapter: seq.lm2:6418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6418)
@@ -4547,12 +4547,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029)
+- [`seq.crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029)
 
   **Форма вызова [`crand64_from`](../../docs/core_catalog/bindings/seq.lm2#L7029):**
 
   ```lm2
-  seq\stc\crand64_from(input_seed)
+  seq.stc\crand64_from(input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-102) · [LMX adapter: seq.lm2:7024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7024)
@@ -4565,12 +4565,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849)
+- [`seq.crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849)
 
   **Форма вызова [`crand64_make_uniform`](../../docs/core_catalog/bindings/seq.lm2#L5849):**
 
   ```lm2
-  seq\stc\crand64_make_uniform(input_low input_high)
+  seq.stc\crand64_make_uniform(input_low input_high)
   ```
 
   **Реализация в заголовке:** [random.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-119) · [LMX adapter: seq.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5843)
@@ -4583,12 +4583,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924)
+- [`seq.crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924)
 
   **Форма вызова [`crand64_normal`](../../docs/core_catalog/bindings/seq.lm2#L6924):**
 
   ```lm2
-  seq\stc\crand64_normal(input_d)
+  seq.stc\crand64_normal(input_d)
   ```
 
   **Реализация в заголовке:** [random.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-246) · [LMX adapter: seq.lm2:6919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6919)
@@ -4601,12 +4601,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476)
+- [`seq.crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476)
 
   **Форма вызова [`crand64_normal_r`](../../docs/core_catalog/bindings/seq.lm2#L6476):**
 
   ```lm2
-  seq\stc\crand64_normal_r(input_rng input_stream input_d)
+  seq.stc\crand64_normal_r(input_rng input_stream input_d)
   ```
 
   **Реализация в заголовке:** [random.h:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-230) · [LMX adapter: seq.lm2:6467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6467)
@@ -4619,12 +4619,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700)
+- [`seq.crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700)
 
   **Форма вызова [`crand64_real`](../../docs/core_catalog/bindings/seq.lm2#L6700):**
 
   ```lm2
-  seq\stc\crand64_real()
+  seq.stc\crand64_real()
   ```
 
   **Реализация в заголовке:** [random.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-108) · [LMX adapter: seq.lm2:6684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6684)
@@ -4637,12 +4637,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450)
+- [`seq.crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450)
 
   **Форма вызова [`crand64_real_r`](../../docs/core_catalog/bindings/seq.lm2#L6450):**
 
   ```lm2
-  seq\stc\crand64_real_r(input_rng input_stream)
+  seq.stc\crand64_real_r(input_rng input_stream)
   ```
 
   **Реализация в заголовке:** [random.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-91) · [LMX adapter: seq.lm2:6443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6443)
@@ -4655,12 +4655,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037)
+- [`seq.crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037)
 
   **Форма вызова [`crand64_seed`](../../docs/core_catalog/bindings/seq.lm2#L7037):**
 
   ```lm2
-  seq\stc\crand64_seed(input_seed)
+  seq.stc\crand64_seed(input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-99) · [LMX adapter: seq.lm2:7033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-7033)
@@ -4673,12 +4673,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439)
+- [`seq.crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439)
 
   **Форма вызова [`crand64_seed_r`](../../docs/core_catalog/bindings/seq.lm2#L6439):**
 
   ```lm2
-  seq\stc\crand64_seed_r(input_rng input_seed)
+  seq.stc\crand64_seed_r(input_rng input_seed)
   ```
 
   **Реализация в заголовке:** [random.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-73) · [LMX adapter: seq.lm2:6433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6433)
@@ -4691,12 +4691,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716)
+- [`seq.crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716)
 
   **Форма вызова [`crand64_uint`](../../docs/core_catalog/bindings/seq.lm2#L6716):**
 
   ```lm2
-  seq\stc\crand64_uint()
+  seq.stc\crand64_uint()
   ```
 
   **Реализация в заголовке:** [random.h:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-105) · [LMX adapter: seq.lm2:6711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6711)
@@ -4709,14 +4709,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462)
+- [`seq.crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462)
 
   Минимальная длина периода 2^64 для каждого stream. 2^63 stream (только нечетные числа)
 
   **Форма вызова [`crand64_uint_r`](../../docs/core_catalog/bindings/seq.lm2#L6462):**
 
   ```lm2
-  seq\stc\crand64_uint_r(input_rng input_stream)
+  seq.stc\crand64_uint_r(input_rng input_stream)
   ```
 
   **Реализация в заголовке:** [random.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-82) · [LMX adapter: seq.lm2:6454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6454)
@@ -4729,12 +4729,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935)
+- [`seq.crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935)
 
   **Форма вызова [`crand64_uniform`](../../docs/core_catalog/bindings/seq.lm2#L6935):**
 
   ```lm2
-  seq\stc\crand64_uniform(input_d)
+  seq.stc\crand64_uniform(input_d)
   ```
 
   **Реализация в заголовке:** [random.h:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-149) · [LMX adapter: seq.lm2:6929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6929)
@@ -4747,12 +4747,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491)
+- [`seq.crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491)
 
   **Форма вызова [`crand64_uniform_r`](../../docs/core_catalog/bindings/seq.lm2#L6491):**
 
   ```lm2
-  seq\stc\crand64_uniform_r(input_rng input_stream input_d)
+  seq.stc\crand64_uniform_r(input_rng input_stream input_d)
   ```
 
   **Реализация в заголовке:** [random.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstc%2Finclude%2Fstc%2Frandom.h&lang=ru#line-139) · [LMX adapter: seq.lm2:6481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-6481)
@@ -4765,14 +4765,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384)
+- [`seq.hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384)
 
   function Q, которая должна быть максимизирована в EM
 
   **Форма вызова [`hmm_Q`](../../docs/core_catalog/bindings/seq.lm2#L3384):**
 
   ```lm2
-  seq\klib\hmm_Q(input_hp input_he)
+  seq.klib\hmm_Q(input_hp input_he)
   ```
 
   <details>
@@ -4792,12 +4792,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443)
+- [`seq.hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443)
 
   **Форма вызова [`hmm_Q0`](../../docs/core_catalog/bindings/seq.lm2#L3443):**
 
   ```lm2
-  seq\klib\hmm_Q0(input_hp input_he)
+  seq.klib\hmm_Q0(input_hp input_he)
   ```
 
   **Реализация C:** [khmm.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-326)
@@ -4810,14 +4810,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399)
+- [`seq.hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399)
 
   Витерби, прямые и обратные алгоритмы
 
   **Форма вызова [`hmm_Viterbi`](../../docs/core_catalog/bindings/seq.lm2#L3399):**
 
   ```lm2
-  seq\klib\hmm_Viterbi(input_hp input_hd)
+  seq.klib\hmm_Viterbi(input_hp input_hd)
   ```
 
   <details>
@@ -4837,14 +4837,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320)
+- [`seq.hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320)
 
   добавить счетчики he0 к счетчикам he1
 
   **Форма вызова [`hmm_add_expect`](../../docs/core_catalog/bindings/seq.lm2#L3320):**
 
   ```lm2
-  seq\klib\hmm_add_expect(input_he0 input_he1)
+  seq.klib\hmm_add_expect(input_he0 input_he1)
   ```
 
   <details>
@@ -4864,14 +4864,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412)
+- [`seq.hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412)
 
   обратный алгоритм
 
   **Форма вызова [`hmm_backward`](../../docs/core_catalog/bindings/seq.lm2#L3412):**
 
   ```lm2
-  seq\klib\hmm_backward(input_hp input_hd)
+  seq.klib\hmm_backward(input_hp input_hd)
   ```
 
   **Реализация C:** [khmm.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-210)
@@ -4884,12 +4884,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035)
+- [`seq.hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035)
 
   **Форма вызова [`hmm_delete_data`](../../docs/core_catalog/bindings/seq.lm2#L4035):**
 
   ```lm2
-  seq\klib\hmm_delete_data(input_hd)
+  seq.klib\hmm_delete_data(input_hd)
   ```
 
   **Реализация C:** [khmm.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-46)
@@ -4902,12 +4902,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044)
+- [`seq.hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044)
 
   **Форма вызова [`hmm_delete_exp`](../../docs/core_catalog/bindings/seq.lm2#L4044):**
 
   ```lm2
-  seq\klib\hmm_delete_exp(input_he)
+  seq.klib\hmm_delete_exp(input_he)
   ```
 
   **Реализация C:** [khmm.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-71)
@@ -4920,12 +4920,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054)
+- [`seq.hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054)
 
   **Форма вызова [`hmm_delete_par`](../../docs/core_catalog/bindings/seq.lm2#L4054):**
 
   ```lm2
-  seq\klib\hmm_delete_par(input_hp)
+  seq.klib\hmm_delete_par(input_hp)
   ```
 
   **Реализация C:** [khmm.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-24)
@@ -4938,14 +4938,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349)
+- [`seq.hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349)
 
   ожидаемое количество переходов и выбросов
 
   **Форма вызова [`hmm_expect`](../../docs/core_catalog/bindings/seq.lm2#L3349):**
 
   ```lm2
-  seq\klib\hmm_expect(input_hp input_hd)
+  seq.klib\hmm_expect(input_hp input_hd)
   ```
 
   <details>
@@ -4965,14 +4965,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421)
+- [`seq.hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421)
 
   прямой алгоритм
 
   **Форма вызова [`hmm_forward`](../../docs/core_catalog/bindings/seq.lm2#L3421):**
 
   ```lm2
-  seq\klib\hmm_forward(input_hp input_hd)
+  seq.klib\hmm_forward(input_hp input_hd)
   ```
 
   **Реализация C:** [khmm.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-145)
@@ -4985,14 +4985,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965)
+- [`seq.hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965)
 
   логарифмическое правдоподобие наблюдений (естественное)
 
   **Форма вызова [`hmm_lk`](../../docs/core_catalog/bindings/seq.lm2#L3965):**
 
   ```lm2
-  seq\klib\hmm_lk(input_hd)
+  seq.klib\hmm_lk(input_hd)
   ```
 
   <details>
@@ -5012,14 +5012,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932)
+- [`seq.hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932)
 
   инициализировать и уничтожить hmm_data_t
 
   **Форма вызова [`hmm_new_data`](../../docs/core_catalog/bindings/seq.lm2#L2932):**
 
   ```lm2
-  seq\klib\hmm_new_data(input_L input_seq input_hp)
+  seq.klib\hmm_new_data(input_L input_seq input_hp)
   ```
 
   <details>
@@ -5039,14 +5039,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977)
+- [`seq.hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977)
 
   инициализировать и уничтожить hmm_exp_t
 
   **Форма вызова [`hmm_new_exp`](../../docs/core_catalog/bindings/seq.lm2#L3977):**
 
   ```lm2
-  seq\klib\hmm_new_exp(input_hp)
+  seq.klib\hmm_new_exp(input_hp)
   ```
 
   <details>
@@ -5066,14 +5066,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634)
+- [`seq.hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634)
 
   инициализировать и уничтожить hmm_par_t
 
   **Форма вызова [`hmm_new_par`](../../docs/core_catalog/bindings/seq.lm2#L2634):**
 
   ```lm2
-  seq\klib\hmm_new_par(input_m input_n)
+  seq.klib\hmm_new_par(input_m input_n)
   ```
 
   <details>
@@ -5093,14 +5093,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430)
+- [`seq.hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430)
 
   апостериорное декодирование
 
   **Форма вызова [`hmm_post_decode`](../../docs/core_catalog/bindings/seq.lm2#L3430):**
 
   ```lm2
-  seq\klib\hmm_post_decode(input_hp input_hd)
+  seq.klib\hmm_post_decode(input_hp input_hd)
   ```
 
   **Реализация C:** [khmm.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-264)
@@ -5113,14 +5113,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369)
+- [`seq.hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369)
 
   апостериорная вероятность в позиции последовательности
 
   **Форма вызова [`hmm_post_state`](../../docs/core_catalog/bindings/seq.lm2#L3369):**
 
   ```lm2
-  seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
+  seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
   ```
 
   <details>
@@ -5140,14 +5140,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061)
+- [`seq.hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061)
 
   предварительно рассчитать hp->ae
 
   **Форма вызова [`hmm_pre_backward`](../../docs/core_catalog/bindings/seq.lm2#L4061):**
 
   ```lm2
-  seq\klib\hmm_pre_backward(input_hp)
+  seq.klib\hmm_pre_backward(input_hp)
   ```
 
   **Реализация C:** [khmm.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-194)
@@ -5160,14 +5160,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334)
+- [`seq.hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334)
 
   моделировать последовательности
 
   **Форма вызова [`hmm_simulate`](../../docs/core_catalog/bindings/seq.lm2#L3334):**
 
   ```lm2
-  seq\klib\hmm_simulate(input_hp input_L)
+  seq.klib\hmm_simulate(input_hp input_L)
   ```
 
   <details>
@@ -5187,12 +5187,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110)
+- [`seq.kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110)
 
   **Форма вызова [`kr_drand_r`](../../docs/core_catalog/bindings/seq.lm2#L4110):**
 
   ```lm2
-  seq\klib\kr_drand_r(input_r)
+  seq.klib\kr_drand_r(input_r)
   ```
 
   **Реализация в заголовке:** [krng.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
@@ -5205,12 +5205,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119)
+- [`seq.kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119)
 
   **Форма вызова [`kr_rand_r`](../../docs/core_catalog/bindings/seq.lm2#L4119):**
 
   ```lm2
-  seq\klib\kr_rand_r(input_r)
+  seq.klib\kr_rand_r(input_r)
   ```
 
   **Реализация в заголовке:** [krng.h:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
@@ -5223,12 +5223,12 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659)
+- [`seq.kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659)
 
   **Форма вызова [`kr_srand_r`](../../docs/core_catalog/bindings/seq.lm2#L3659):**
 
   ```lm2
-  seq\klib\kr_srand_r(input_r input_seed)
+  seq.klib\kr_srand_r(input_r input_seed)
   ```
 
   **Реализация в заголовке:** [krng.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
@@ -5241,14 +5241,14 @@ DictionarySize:
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`seq\stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623)
+- [`seq.stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623)
 
   для защиты от злоумышленников задайте в библиотеке случайное число, хотя бы time(), но лучше чем сильнее
 
   **Форма вызова [`stbds_rand_seed`](../../docs/core_catalog/bindings/seq.lm2#L5623):**
 
   ```lm2
-  seq\stb\stbds_rand_seed(input_seed)
+  seq.stb\stbds_rand_seed(input_seed)
   ```
 
   **Реализация в заголовке:** [stb_ds.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-907) · [LMX adapter: seq.lm2:5618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)

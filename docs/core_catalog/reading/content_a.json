@@ -737,13 +737,13 @@
             "en": "Room for one object"
           },
           "lead": {
-            "ru": "pool — уже созданный TLSF allocator с живым backing buffer, то есть памятью, из которой он выдаёт блоки. Запросим 64 bytes.",
-            "en": "pool is an initialized TLSF allocator with a live backing buffer, the storage from which it hands out blocks. Request 64 bytes."
+            "ru": "pool — инициализированный TLSF allocator с живым backing buffer, запасом памяти для выдачи блоков. Фрагмент находится в операции с результатом int: при отказе она возвращает 1.",
+            "en": "pool is an initialized TLSF allocator with a live backing buffer, the storage from which it hands out blocks. The surrounding operation returns int; it returns 1 if allocation fails."
           },
-          "code": "os\\memory\\tlsf\\tlsf_malloc(pool 64)",
+          "code": "block :@ os.memory\\tlsf\\tlsf_malloc(pool 64)\nif: block = 0\n    return: 1",
           "explanation": {
-            "ru": "Результат — pointer или null при нехватке места. До проверки результата нельзя записывать объект; backing buffer должен жить дольше блока.",
-            "en": "The result is a pointer, or null when space is unavailable. Check it before writing an object; the backing buffer must outlive the block."
+            "ru": "После проверки block указывает на участок как минимум из 64 bytes. Только теперь в него можно записывать объект; backing buffer должен пережить этот блок.",
+            "en": "After the check, block points to at least 64 bytes. Only then may the object be written; the backing buffer must outlive this block."
           },
           "after_section": 3,
           "sources": [
@@ -771,7 +771,7 @@
             "ru": "block — ненулевой результат успешного TLSF allocation. Пока блок жив, спросим его размер.",
             "en": "block is a non-null result of a successful TLSF allocation. Ask for its size while the block remains live."
           },
-          "code": "os\\memory\\tlsf\\tlsf_block_size(block)",
+          "code": "allocated_bytes :size_t os.memory\\tlsf\\tlsf_block_size(block)",
           "explanation": {
             "ru": "Allocator может округлять размер. Полученное число описывает выделенный блок; оно не сообщает, сколько осмысленных элементов программа уже записала.",
             "en": "The allocator may round the size. This number describes the allocated block; it does not tell how many meaningful elements the program has written."
@@ -802,7 +802,7 @@
             "ru": "Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.",
             "en": "Every user of block has finished. pool is the same TLSF allocator that allocated this block."
           },
-          "code": "os\\memory\\tlsf\\tlsf_free(pool block)",
+          "code": "os.memory\\tlsf\\tlsf_free(pool block)",
           "explanation": {
             "ru": "После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.",
             "en": "After this call, the old pointer no longer permits reads or writes. A variable may still contain the address: releasing memory does not erase every copy."
@@ -877,8 +877,8 @@
             "en": "An interface travels with its conditions"
           },
           "body": {
-            "ru": "C11 задаёт версию языка и standard library; APR — Apache Portable Runtime — отдельно сглаживает различия операционных систем. Header-only означает размещение реализации в подключаемых headers, а не отсутствие правил сборки. Ни один из этих вариантов не превращает pointer в самопроверяемый массив. В LMX adapter полезно узнавать знакомое имя C операции, но время жизни, допустимые размеры и release function всё равно берутся из её конкретного договора.",
-            "en": "C11 identifies a language and standard-library revision; APR, the Apache Portable Runtime, separately abstracts operating-system differences. Header-only means implementation is distributed in included headers, not that build rules disappear. None makes a pointer a self-checking array. An LMX adapter exposes familiar C operations, while lifetimes, valid lengths and the release function still come from each operation’s contract."
+            "ru": "C11 задаёт версию языка и standard library; APR — Apache Portable Runtime — отдельно сглаживает различия операционных систем. Header-only означает размещение реализации в подключаемых headers, а не отсутствие правил сборки. Ни один из этих вариантов не превращает pointer в самопроверяемый массив. В LMX можно вызвать знакомую C операцию; время жизни, допустимые размеры и release function всё равно берутся из её конкретного договора.",
+            "en": "C11 identifies a language and standard-library revision; APR, the Apache Portable Runtime, separately abstracts operating-system differences. Header-only means implementation is distributed in included headers, not that build rules disappear. None makes a pointer a self-checking array. LMX can call familiar C operations; lifetimes, valid lengths and the release function still come from each operation’s contract."
           }
         }
       ],
@@ -1648,7 +1648,7 @@
             "ru": "word указывает на C string «orbit»: пять ASCII bytes и завершающий NUL byte.",
             "en": "word points to the C string “orbit”: five ASCII bytes followed by a NUL byte."
           },
-          "code": "text\\ea_libc\\lmx_ea_strlen(word)",
+          "code": "text.ea_libc\\lmx_ea_strlen(word)",
           "explanation": {
             "ru": "Длина равна 5, хотя buffer занимает хотя бы 6 bytes. Эта операция не считает Unicode graphemes — воспринимаемые читателем символы.",
             "en": "The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader."
@@ -1679,7 +1679,7 @@
             "ru": "src указывает на первые четыре bytes ABCD; dst — на следующий byte того же writable buffer ABCDE.",
             "en": "src points to the first four bytes ABCD; dst points one byte later in the same writable buffer ABCDE."
           },
-          "code": "os\\memory\\ea_libc\\lmx_ea_memmove(dst src 4)",
+          "code": "os.memory\\ea_libc\\lmx_ea_memmove(dst src 4)",
           "explanation": {
             "ru": "В результате пять bytes равны AABCD. memmove допускает перекрытие; границы обоих участков всё равно должны оставаться внутри живой памяти.",
             "en": "The five bytes become AABCD. memmove permits overlap; both regions must still stay inside live storage."
@@ -1710,7 +1710,7 @@
             "ru": "first и second — C strings «orbit» и «orbital». Сравним только первые пять bytes.",
             "en": "first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes."
           },
-          "code": "text\\ea_libc\\lmx_ea_strncmp(first second 5)",
+          "code": "text.ea_libc\\lmx_ea_strncmp(first second 5)",
           "explanation": {
             "ru": "Результат 0 означает равенство выбранного префикса. Полные строки различны: ограничение n является частью вопроса, который мы задали.",
             "en": "A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked."
@@ -2320,7 +2320,7 @@
             "ru": "compiler — уже созданный SLJIT compiler, которому переданы инструкции будущей функции.",
             "en": "compiler is an initialized SLJIT compiler to which instructions for a future function have been emitted."
           },
-          "code": "code\\jit\\sljit\\sljit_get_compiler_error(compiler)",
+          "code": "code.jit\\sljit\\sljit_get_compiler_error(compiler)",
           "explanation": {
             "ru": "Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.",
             "en": "The return code reports the generator’s error state. It is neither the generated function’s result nor proof that its algorithm is correct."
@@ -2351,7 +2351,7 @@
             "ru": "Для compiler уже успешно выполнен этап генерации machine code — инструкций выбранного processor.",
             "en": "Machine-code generation, producing instructions for the selected processor, has already succeeded for compiler."
           },
-          "code": "code\\jit\\sljit\\sljit_get_generated_code_size(compiler)",
+          "code": "code.jit\\sljit\\sljit_get_generated_code_size(compiler)",
           "explanation": {
             "ru": "Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.",
             "en": "The result is generated-code size in bytes. It differs from input bytecode size and from the size of all temporary compiler structures."
@@ -2382,7 +2382,7 @@
             "ru": "compiler больше не нужен для генерации. Ранее полученный executable code учитывается как отдельный ресурс.",
             "en": "compiler is no longer needed for generation. Previously produced executable code is tracked as a separate resource."
           },
-          "code": "code\\jit\\sljit\\sljit_free_compiler(compiler)",
+          "code": "code.jit\\sljit\\sljit_free_compiler(compiler)",
           "explanation": {
             "ru": "Вызов освобождает compiler. У выпущенного code buffer свой lifetime и соответствующая операция освобождения: освобождение workspace не заменяет её.",
             "en": "The call releases the compiler. The generated code buffer has its own lifetime and matching release operation; releasing the workspace does not replace it."
@@ -3220,7 +3220,7 @@
             "ru": "text — шесть bytes banana; suffixes — writable array из шести saidx_t. Завершающий NUL не входит в n.",
             "en": "text contains the six bytes banana; suffixes is a writable six-element saidx_t array. A terminating NUL is not included in n."
           },
-          "code": "text\\search\\libdivsufsort\\divsufsort(text suffixes 6)",
+          "code": "text.search\\libdivsufsort\\divsufsort(text suffixes 6)",
           "explanation": {
             "ru": "При успехе suffixes содержит 5, 3, 1, 0, 4, 2: позиции суффиксов в лексикографическом порядке. Сначала проверяется код возврата.",
             "en": "On success, suffixes contains 5, 3, 1, 0, 4, 2: suffix positions in lexicographic order. Check the return code first."
@@ -3251,7 +3251,7 @@
             "ru": "text и suffixes — тот же текст и уже заполненный suffix array. Последний аргумент выключает подробный вывод.",
             "en": "text and suffixes are the same text and its completed suffix array. The last argument disables verbose output."
           },
-          "code": "text\\search\\libdivsufsort\\sufcheck(text suffixes 6 0)",
+          "code": "text.search\\libdivsufsort\\sufcheck(text suffixes 6 0)",
           "explanation": {
             "ru": "Проверяется соответствие index тексту и порядок суффиксов. После изменения text прежний index нельзя автоматически считать актуальным.",
             "en": "This checks the index against the text and its suffix ordering. Editing text does not automatically update the old index."
@@ -3282,7 +3282,7 @@
             "ru": "pattern содержит три bytes ana; left — pointer на writable saidx_t для начала найденного интервала. Остальные buffers — из предыдущего примера.",
             "en": "pattern contains the three bytes ana; left points to a writable saidx_t for the found interval’s start. Other buffers are from the previous example."
           },
-          "code": "text\\search\\libdivsufsort\\sa_search(text 6 pattern 3 suffixes 6 left)",
+          "code": "text.search\\libdivsufsort\\sa_search(text 6 pattern 3 suffixes 6 left)",
           "explanation": {
             "ru": "Два подходящих суффикса стоят рядом в index: ana и anana. Их исходные позиции — 3 и 1; порядок index не равен порядку в тексте.",
             "en": "Two matching suffixes are adjacent in the index: ana and anana. Their original positions are 3 and 1; index order differs from text order."
@@ -4042,7 +4042,7 @@
             "ru": "data содержит ровно три bytes abc. Seed, начальное значение выбранного hash algorithm, здесь равен нулю.",
             "en": "data contains exactly three bytes abc. The seed, the chosen hash algorithm’s initial value, is zero here."
           },
-          "code": "hash\\xxhash_modern\\XXH32(data 3 0)",
+          "code": "hash.xxhash_modern\\XXH32(data 3 0)",
           "explanation": {
             "ru": "XXH32 выдаёт 32-bit hash. Совпавший hash помогает найти кандидата, но после него keys всё равно сравнивают полностью.",
             "en": "XXH32 produces a 32-bit hash. A matching hash locates a candidate, but complete keys still need comparison."
@@ -4073,7 +4073,7 @@
             "ru": "state — уже выделенный XXH32 state; новый подсчёт использует тот же seed 0.",
             "en": "state is an already allocated XXH32 state; the new calculation uses the same seed 0."
           },
-          "code": "hash\\xxhash_modern\\XXH32_reset(state 0)",
+          "code": "hash.xxhash_modern\\XXH32_reset(state 0)",
           "explanation": {
             "ru": "Reset начинает новый hash, а не добавляет bytes к предыдущему. Его код возврата проверяют до update.",
             "en": "Reset starts a new hash instead of appending bytes to the previous one. Check its result before updating."
@@ -4104,7 +4104,7 @@
             "ru": "state успешно сброшен с seed 0; first содержит a, second — bc.",
             "en": "state was successfully reset with seed 0; first contains a and second contains bc."
           },
-          "code": "hash\\xxhash_modern\\XXH32_update(state first 1)\nhash\\xxhash_modern\\XXH32_update(state second 2)\nhash\\xxhash_modern\\XXH32_digest(state)",
+          "code": "hash.xxhash_modern\\XXH32_update(state first 1)\nhash.xxhash_modern\\XXH32_update(state second 2)\nhash.xxhash_modern\\XXH32_digest(state)",
           "explanation": {
             "ru": "После успешных updates итог равен one-shot hash bytes abc. Границы кусков не меняют сообщение; другой порядок bytes меняет его.",
             "en": "After successful updates, the result equals the one-shot hash of abc. Chunk boundaries do not change the message; changing byte order does."
@@ -4735,13 +4735,13 @@
             "en": "Enter and leave a protected region"
           },
           "lead": {
-            "ru": "mutex — pointer на созданный cute_sync mutex. Между этими двумя вызовами приложение выполняет небольшой согласованный доступ к общей структуре.",
-            "en": "mutex points to an initialized cute_sync mutex. The application performs a small coordinated access to shared state between these two calls."
+            "ru": "mutex указывает на инициализированный cute_sync mutex, а shared содержит общий int count. В этом шаге count равен 7 при получении lock. Все участники защищают его тем же mutex. Вмещающая операция возвращает int; 1 означает отказ.",
+            "en": "mutex points to an initialized cute_sync mutex, and shared contains the shared int count. In this step, count is 7 when the lock is acquired. Every participant protects it with the same mutex. The surrounding operation returns int; 1 reports failure."
           },
-          "code": "os\\thread\\cute_sync\\cute_lock(mutex)\nos\\thread\\cute_sync\\cute_unlock(mutex)",
+          "code": "if: os.thread\\cute_sync\\cute_lock(mutex) = 0\n    return: 1\nshared\\count := shared\\count + 1\nif: os.thread\\cute_sync\\cute_unlock(mutex) = 0\n    return: 1",
           "explanation": {
-            "ru": "Показаны границы critical section — участка под lock. Одна пара вызовов без работы между ними ничего не меняет; все участники обязаны соблюдать тот же protocol.",
-            "en": "These are the boundaries of a critical section, code protected by the lock. An empty pair changes nothing; every participant must follow the same protocol."
+            "ru": "Счётчик становится 8 внутри critical section — участка кода под защитой lock. Неудачное получение lock не допускает обновления; результат освобождения тоже проверяется.",
+            "en": "The count becomes 8 inside the critical section, the code protected by the lock. Failed lock acquisition prevents the update, and unlocking is checked too."
           },
           "after_section": 3,
           "sources": [
@@ -4779,7 +4779,7 @@
             "ru": "counter — pointer на инициализированный cute_atomic_int_t со значением 7.",
             "en": "counter points to an initialized cute_atomic_int_t holding 7."
           },
-          "code": "os\\thread\\cute_sync\\cute_atomic_add(counter 1)",
+          "code": "previous :int os.thread\\cute_sync\\cute_atomic_add(counter 1)",
           "explanation": {
             "ru": "Вызов возвращает прежнее значение 7, а counter становится 8. Эта atomic operation неделима, но не объединяет обновление другой переменной в ту же transaction.",
             "en": "The call returns the old value 7 while counter becomes 8. This atomic operation is indivisible but does not include updating another variable in the same transaction."
@@ -4810,7 +4810,7 @@
             "ru": "available — pointer на semaphore, счётчик разрешений; producer закончил подготовку одного элемента.",
             "en": "available points to a semaphore, a count of permits; the producer has finished preparing one item."
           },
-          "code": "os\\thread\\cute_sync\\cute_semaphore_post(available)",
+          "code": "os.thread\\cute_sync\\cute_semaphore_post(available)",
           "explanation": {
             "ru": "Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.",
             "en": "A successful post returns 1 and adds a permit; 0 reports failure. The consumer separately calls wait to take a permit or wait; a coordinated protocol manages queue data."
@@ -5483,7 +5483,7 @@
             "ru": "Dyad инициализирован, streams созданы, callbacks зарегистрированы. Callback — функция, которую library вызывает при событии.",
             "en": "Dyad is initialized, streams exist, and callbacks are registered. A callback is a function the library invokes when an event occurs."
           },
-          "code": "net\\dyad\\dyad_update()",
+          "code": "net.dyad\\dyad_update()",
           "explanation": {
             "ru": "Update обслуживает события. Долгая работа внутри callback задержит другие события того же loop; async не означает автоматически parallel.",
             "en": "Update services events. Long work inside a callback delays other events on that loop; async does not automatically mean parallel."
@@ -5514,7 +5514,7 @@
             "ru": "stream — живой Dyad stream; установим его timeout в 5 секунд.",
             "en": "stream is a live Dyad stream; set its timeout to 5 seconds."
           },
-          "code": "net\\dyad\\dyad_setTimeout(stream 5.0)",
+          "code": "net.dyad\\dyad_setTimeout(stream 5.0)",
           "explanation": {
             "ru": "Это правило library для данного stream, а не таймер, прерывающий любой участок программы. Обслуживание loop всё ещё должно продолжаться.",
             "en": "This is a library rule for this stream, not a timer that interrupts arbitrary application code. The loop must still continue to run."
@@ -5545,7 +5545,7 @@
             "ru": "В stream уже поставлены bytes для отправки; новых данных больше не будет.",
             "en": "Bytes are already queued for stream to send; no new data will be added."
           },
-          "code": "net\\dyad\\dyad_end(stream)",
+          "code": "net.dyad\\dyad_end(stream)",
           "explanation": {
             "ru": "End планирует закрытие после отправки queued data. Объект нельзя считать немедленно уничтоженным: завершение доводится через events.",
             "en": "End schedules closure after queued data is sent. Do not treat the object as immediately destroyed; events carry completion through."
@@ -6176,7 +6176,7 @@
             "ru": "accent — NUL-terminated bytes 65 CC 81 00: латинская e и combining acute accent, добавляемое ударение.",
             "en": "accent holds the NUL-terminated bytes 65 CC 81 00: Latin e followed by a combining acute accent."
           },
-          "code": "text\\utf8\\utf8valid(accent)",
+          "code": "text.utf8\\utf8valid(accent)",
           "explanation": {
             "ru": "Для этой корректной UTF-8 строки результат null. При ошибке library возвращает pointer на проблемное место; это не то же самое, что число символов.",
             "en": "This valid UTF-8 string produces null. For invalid input the library returns a pointer to the problem; that is different from a character count."
@@ -6207,7 +6207,7 @@
             "ru": "accent — та же проверенная строка e с combining accent. Grapheme — воспринимаемый читателем цельный знак.",
             "en": "accent is the same validated e plus combining accent. A grapheme is a whole character as perceived by a reader."
           },
-          "code": "text\\utf8\\utf8len(accent)",
+          "code": "text.utf8\\utf8len(accent)",
           "explanation": {
             "ru": "Результат равен 2 code points. Перемещение caret, текстового курсора, обычно должно учитывать один grapheme, а не останавливаться между буквой и accent.",
             "en": "The result is 2 code points. Caret movement, movement of the text cursor, usually needs to respect one grapheme instead of stopping between the letter and accent."
@@ -6238,7 +6238,7 @@
             "ru": "accent — тот же buffer. utf8size считает bytes вместе с завершающим NUL.",
             "en": "accent is the same buffer. utf8size counts bytes including its terminating NUL."
           },
-          "code": "text\\utf8\\utf8size(accent)",
+          "code": "text.utf8\\utf8size(accent)",
           "explanation": {
             "ru": "Получается 4 bytes: три bytes текста и один NUL. Это третье число, отличное и от двух code points, и от одного grapheme.",
             "en": "The result is 4 bytes: three text bytes and one NUL. This is a third count, different from both two code points and one grapheme."
@@ -6915,7 +6915,7 @@
             "ru": "digits — C string [0-9]+. Этот pattern принадлежит поддерживаемому tiny-regex-c подмножеству.",
             "en": "digits is the C string [0-9]+. This pattern belongs to the supported tiny-regex-c subset."
           },
-          "code": "text\\tiny_regex_c\\re_compile(digits)",
+          "code": "text.tiny_regex_c\\re_compile(digits)",
           "explanation": {
             "ru": "Результат использует static storage library: его не освобождают. Следующий re_compile или re_match перезаписывает этот compiled pattern; re_matchp должен использовать его раньше.",
             "en": "The result uses the library’s static storage and must not be freed. The next re_compile or re_match overwrites this compiled pattern; use it with re_matchp beforehand."
@@ -6946,7 +6946,7 @@
             "ru": "compiled получен из [0-9]+; после этого re_compile и re_match ещё не вызывались. text — C string moon42; length указывает на writable int.",
             "en": "compiled came from [0-9]+, with no intervening re_compile or re_match. text is the C string moon42; length points to a writable int."
           },
-          "code": "text\\tiny_regex_c\\re_matchp(compiled text length)",
+          "code": "text.tiny_regex_c\\re_matchp(compiled text length)",
           "explanation": {
             "ru": "Совпадение начинается с offset 4 и имеет length 2. Успешный search не утверждает, что вся строка состоит из цифр.",
             "en": "The match starts at offset 4 and has length 2. A successful search does not say the entire string consists of digits."
@@ -6977,7 +6977,7 @@
             "ru": "whole — C string ^[0-9]+$; text по-прежнему moon42; length — writable int pointer.",
             "en": "whole is the C string ^[0-9]+$; text is still moon42; length is a writable int pointer."
           },
-          "code": "text\\tiny_regex_c\\re_match(whole text length)",
+          "code": "text.tiny_regex_c\\re_match(whole text length)",
           "explanation": {
             "ru": "Здесь результат — отсутствие совпадения: anchors ^ и $ требуют начала и конца строки. Для text = 42 этот вопрос имел бы другой ответ.",
             "en": "This finds no match: the ^ and $ anchors require the beginning and end. With text = 42 the same question would have a different answer."
@@ -7545,13 +7545,13 @@
             "en": "Parse an object with an explicit length"
           },
           "lead": {
-            "ru": "input содержит bytes JSON {\"moons\":2}; input_size — доступная длина buffer.",
-            "en": "input contains the JSON bytes {\"moons\":2}; input_size is the available buffer length."
+            "ru": "input содержит JSON bytes {\"moons\":2}; input_size — доступная длина buffer. Фрагмент находится в операции с результатом int, где 1 сообщает об ошибке.",
+            "en": "input contains the JSON bytes {\"moons\":2}; input_size is the available buffer length. The surrounding operation returns int, with 1 reporting failure."
           },
-          "code": "document\\json\\cjson\\ParseWithLength(input input_size)",
+          "code": "root :@document.json\\cjson\\cJSON document.json\\cjson\\ParseWithLength(input input_size)\nif: root = 0\n    return: 1",
           "explanation": {
-            "ru": "Сначала проверяют полученный root. Успешный parse строит дерево JSON; правила приложения, например допустимый диапазон moons, проверяются отдельно.",
-            "en": "Check the returned root first. A successful parse builds a JSON tree; application rules such as the allowed moons range are checked separately."
+            "ru": "Успешный разбор сохраняет корень JSON tree в root. Отказ завершает операцию до обращения к дереву; допустимый диапазон moons проверяется отдельно.",
+            "en": "Successful parsing retains the JSON tree’s root in root. Failure ends the operation before tree access; the allowed range of moons is checked separately."
           },
           "after_section": 3,
           "sources": [
@@ -7576,13 +7576,13 @@
             "en": "Find a member and check its type"
           },
           "lead": {
-            "ru": "root — успешно разобранный object; name — C string moons. Объявление item сохраняет результат lookup для следующей проверки.",
-            "en": "root is a successfully parsed object; name is the C string moons. The item declaration retains the lookup result for the next check."
+            "ru": "root — успешно разобранный object; name — C string moons. Продолжается операция с результатом int из предыдущего фрагмента: item хранит найденный элемент, а отказ освобождает принадлежащее операции дерево.",
+            "en": "root is a successfully parsed object; name is the C string moons. This continues the int-returning operation above: item retains the found member, and the failure path releases the tree owned by the operation."
           },
-          "code": "item :@document\\json\\cjson\\cJSON document\\json\\cjson\\GetObjectItemCaseSensitive(root name)\ndocument\\json\\cjson\\IsNumber(item)",
+          "code": "item :@document.json\\cjson\\cJSON document.json\\cjson\\GetObjectItemCaseSensitive(root name)\nif: document.json\\cjson\\IsNumber(item) = 0\n    document.json\\cjson\\Delete(root)\n    return: 1",
           "explanation": {
-            "ru": "Case-sensitive lookup различает moons и Moons. Найденное поле ещё надо проверить: строка \"2\", число 2 и отсутствие поля — три разных состояния.",
-            "en": "Case-sensitive lookup distinguishes moons from Moons. A found member still needs checking: the string \"2\", the number 2 and a missing member are different states."
+            "ru": "Поиск различает moons и Moons. Строка \"2\" и отсутствующее поле не проходят IsNumber; число 2 проходит. Следующий фрагмент освобождает root после успешного чтения.",
+            "en": "Lookup distinguishes moons from Moons. The string \"2\" and a missing member fail IsNumber; the number 2 passes. The next fragment releases root after successful use."
           },
           "after_section": 3,
           "sources": [
@@ -7612,6 +7612,11 @@
               "path": "docs/core_catalog/bindings/document.lm2",
               "symbol": "document\\json\\cjson\\IsNumber",
               "line": 64120
+            },
+            {
+              "path": "docs/core_catalog/bindings/document.lm2",
+              "symbol": "document\\json\\cjson\\Delete",
+              "line": 64096
             }
           ]
         },
@@ -7625,7 +7630,7 @@
             "ru": "Все чтения закончены; root — исходный owning root, а item лишь заимствован из его дерева.",
             "en": "All reads have finished; root is the original owning root, while item is merely borrowed from its tree."
           },
-          "code": "document\\json\\cjson\\Delete(root)",
+          "code": "document.json\\cjson\\Delete(root)",
           "explanation": {
             "ru": "Удаление root освобождает принадлежащие ему children. Item после этого недействителен; удалять его отдельно как второй owner нельзя.",
             "en": "Deleting root releases the children it owns. Item becomes invalid afterwards; do not delete it separately as a second owner."
@@ -8252,7 +8257,7 @@
             "ru": "writer — cmp_ctx_t с настроенным write callback и живым output buffer.",
             "en": "writer is a cmp_ctx_t with a configured write callback and a live output buffer."
           },
-          "code": "document\\binary\\cmp\\cmp_write_array(writer 2)",
+          "code": "document.binary\\cmp\\cmp_write_array(writer 2)",
           "explanation": {
             "ru": "Вызов записывает header array из двух элементов. Сами два значения ещё не записаны; возврат сообщает, удалось ли передать header.",
             "en": "The call writes a header for a two-element array. The two values have not yet been written; the return value reports whether the header was written."
@@ -8283,7 +8288,7 @@
             "ru": "Для writer уже успешно записан header array длины 2.",
             "en": "A two-element array header was successfully written through writer."
           },
-          "code": "document\\binary\\cmp\\cmp_write_u32(writer 42)\ndocument\\binary\\cmp\\cmp_write_u32(writer 7)",
+          "code": "document.binary\\cmp\\cmp_write_u32(writer 42)\ndocument.binary\\cmp\\cmp_write_u32(writer 7)",
           "explanation": {
             "ru": "Проверив успех обоих вызовов, получаем MessagePack array [42,7]. В wire format, последовательности передаваемых bytes, есть type markers, поэтому это не простая копия двух C integers.",
             "en": "After checking both results, the MessagePack array is [42,7]. Its wire format, the transmitted byte representation, contains type markers rather than a raw copy of two C integers."
@@ -8314,7 +8319,7 @@
             "ru": "reader настроен на тот же MessagePack stream; header уже прочитан. value указывает на writable uint32_t.",
             "en": "reader is configured for the same MessagePack stream; its array header has been consumed. value points to a writable uint32_t."
           },
-          "code": "document\\binary\\cmp\\cmp_read_u32(reader value)",
+          "code": "document.binary\\cmp\\cmp_read_u32(reader value)",
           "explanation": {
             "ru": "Первое значение становится 42 только при успешном чтении. Ошибка type или конец input не должны превращаться в «успешный ноль».",
             "en": "The first value becomes 42 only on a successful read. A type mismatch or end of input must not turn into a “successful zero”."
@@ -8887,7 +8892,7 @@
             "ru": "settings — разобранная TOML table; name — C string retries.",
             "en": "settings is a parsed TOML table; name is the C string retries."
           },
-          "code": "document\\config\\tomlc99\\toml_key_exists(settings name)",
+          "code": "document.config\\tomlc99\\toml_key_exists(settings name)",
           "explanation": {
             "ru": "Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.",
             "en": "Key presence says nothing about its type or validity. This is the first question before choosing a default value."
@@ -8918,7 +8923,7 @@
             "ru": "settings содержит retries = 3; name указывает на retries.",
             "en": "settings contains retries = 3; name points to retries."
           },
-          "code": "document\\config\\tomlc99\\toml_int_in(settings name)",
+          "code": "document.config\\tomlc99\\toml_int_in(settings name)",
           "explanation": {
             "ru": "Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.",
             "en": "The toml_datum_t result includes an ok flag and a value. After ok, the application checks its range, for example 0 through 5 inclusive."
@@ -8949,7 +8954,7 @@
             "ru": "В другом документе записано retries = \"3\". name снова указывает на retries.",
             "en": "A different document contains retries = \"3\". name again points to retries."
           },
-          "code": "document\\config\\tomlc99\\toml_string_in(settings name)",
+          "code": "document.config\\tomlc99\\toml_string_in(settings name)",
           "explanation": {
             "ru": "Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.",
             "en": "The type is now string. A successful read does not make it an integer; release the library-allocated string according to its contract after use."
@@ -9606,7 +9611,7 @@
             "ru": "root — разобранный XML element `<sky><moon name=\"Io\"/></sky>`; child_name — C string moon.",
             "en": "root is the parsed XML element `<sky><moon name=\"Io\"/></sky>`; child_name is the C string moon."
           },
-          "code": "document\\markup\\ezxml\\ezxml_child(root child_name)",
+          "code": "document.markup\\ezxml\\ezxml_child(root child_name)",
           "explanation": {
             "ru": "Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.",
             "en": "The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression."
@@ -9637,7 +9642,7 @@
             "ru": "moon — ненулевой child из предыдущего шага; attribute_name — C string name.",
             "en": "moon is the non-null child from the previous step; attribute_name is the C string name."
           },
-          "code": "document\\markup\\ezxml\\ezxml_attr(moon attribute_name)",
+          "code": "document.markup\\ezxml\\ezxml_attr(moon attribute_name)",
           "explanation": {
             "ru": "Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.",
             "en": "The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document."
@@ -9668,7 +9673,7 @@
             "ru": "root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.",
             "en": "root is the handle returned by the parser; error checking happens before tree contents are used."
           },
-          "code": "document\\markup\\ezxml\\ezxml_error(root)",
+          "code": "document.markup\\ezxml\\ezxml_error(root)",
           "explanation": {
             "ru": "Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.",
             "en": "The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation."
@@ -10239,7 +10244,7 @@
             "ru": "source — C string `<ul><li>Io<li>Europa</ul>`. Gumbo использует правила HTML parsing.",
             "en": "source is the C string `<ul><li>Io<li>Europa</ul>`. Gumbo applies HTML parsing rules."
           },
-          "code": "document\\markup\\gumbo\\gumbo_parse(source)",
+          "code": "document.markup\\gumbo\\gumbo_parse(source)",
           "explanation": {
             "ru": "В дереве у ul будут два li siblings, соседних elements. Отсутствие отдельных `</li>` здесь не означает вложение Europa внутрь Io.",
             "en": "The tree gives ul two li siblings, neighbouring elements. Missing individual `</li>` tags here do not nest Europa inside Io."
@@ -10270,7 +10275,7 @@
             "ru": "name — NUL-terminated C string li.",
             "en": "name is the NUL-terminated C string li."
           },
-          "code": "document\\markup\\gumbo\\gumbo_tag_enum(name)",
+          "code": "document.markup\\gumbo\\gumbo_tag_enum(name)",
           "explanation": {
             "ru": "Результат — enum, именованный код HTML tag. Он распознаёт имя, но не ищет соответствующий element в уже построенном дереве.",
             "en": "The result is an enum, a named code for an HTML tag. It recognizes the name without searching for an element in an existing tree."
@@ -10301,7 +10306,7 @@
             "ru": "output — ранее возвращённый GumboOutput; options указывает на те же default options, с которыми выполнялся gumbo_parse.",
             "en": "output is the previously returned GumboOutput; options points to the same default options used by gumbo_parse."
           },
-          "code": "document\\markup\\gumbo\\gumbo_destroy_output(options output)",
+          "code": "document.markup\\gumbo\\gumbo_destroy_output(options output)",
           "explanation": {
             "ru": "После уничтожения output сохранённые pointers на nodes недействительны. HTML parser не является browser: этот вызов не завершает CSS layout или JavaScript execution.",
             "en": "Saved node pointers become invalid after output is destroyed. An HTML parser is not a browser; this call does not finish CSS layout or JavaScript execution."
@@ -10948,7 +10953,7 @@
             "ru": "source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.",
             "en": "source contains the six bytes *moon*; output_callback receives output chunks, and userdata is its live context."
           },
-          "code": "document\\markup\\md4c\\md_html(source 6 output_callback userdata 0 0)",
+          "code": "document.markup\\md4c\\md_html(source 6 output_callback userdata 0 0)",
           "explanation": {
             "ru": "MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.",
             "en": "MD4C emits HTML with em inside a paragraph. Output may arrive in multiple chunks; the callback uses their lengths rather than assuming one NUL-terminated string."
@@ -10979,7 +10984,7 @@
             "ru": "source содержит восемь bytes `*moon*`, включая два backticks; callback и userdata настроены как выше.",
             "en": "source contains the eight bytes `*moon*`, including two backticks; callback and userdata are configured as above."
           },
-          "code": "document\\markup\\md4c\\md_html(source 8 output_callback userdata 0 0)",
+          "code": "document.markup\\md4c\\md_html(source 8 output_callback userdata 0 0)",
           "explanation": {
             "ru": "Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.",
             "en": "Now *moon* belongs to a code span, an inline-code fragment. Its asterisks remain visible instead of marking emphasis."
@@ -11010,7 +11015,7 @@
             "ru": "source содержит Markdown, source_size задаёт длину. parser — MD_PARSER с callbacks для blocks, spans и text; userdata хранит состояние обхода.",
             "en": "source contains Markdown and source_size is its length. parser is an MD_PARSER with block, span and text callbacks; userdata holds traversal state."
           },
-          "code": "document\\markup\\md4c\\md_parse(source source_size parser userdata)",
+          "code": "document.markup\\md4c\\md_parse(source source_size parser userdata)",
           "explanation": {
             "ru": "Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.",
             "en": "This can collect headings without extracting them from HTML with a regex. Parser events describe structure; the application chooses what result to build."
@@ -11745,7 +11750,7 @@
             "ru": "pdf и page — созданные PDFGen document и page; label — C string Moon; colour — выбранный PDFGen colour.",
             "en": "pdf and page are an initialized PDFGen document and page; label is the C string Moon; colour is a chosen PDFGen colour."
           },
-          "code": "document\\pdf\\pdfgen\\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)",
+          "code": "document.pdf\\pdfgen\\pdf_add_text(pdf page label 12.0 50.0 20.0 colour)",
           "explanation": {
             "ru": "Текст размера 12 размещается в coordinates (50,20). Это элементы страницы в points, а не позиции characters в потоке текста.",
             "en": "Text at size 12 is positioned at coordinates (50,20). These are page positions measured in points, not character offsets in a text stream."
@@ -11776,7 +11781,7 @@
             "ru": "Используются те же pdf, page и colour.",
             "en": "The same pdf, page and colour are used."
           },
-          "code": "document\\pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)",
+          "code": "document.pdf\\pdfgen\\pdf_add_line(pdf page 50.0 40.0 150.0 40.0 2.0 colour)",
           "explanation": {
             "ru": "Получается горизонтальный отрезок длиной 100 points и толщиной 2 points. Оба конца имеют одинаковый y = 40.",
             "en": "This draws a horizontal line 100 points long and 2 points thick. Both endpoints have y = 40."
@@ -11807,7 +11812,7 @@
             "ru": "Страница уже заполнена; filename — C string moon.pdf.",
             "en": "The page has been populated; filename is the C string moon.pdf."
           },
-          "code": "document\\pdf\\pdfgen\\pdf_save(pdf filename)",
+          "code": "document.pdf\\pdfgen\\pdf_save(pdf filename)",
           "explanation": {
             "ru": "Проверяется код сохранения. Успешная запись файла не заменяет проверки шрифтов, reading order и пробной печати; document затем освобождают отдельной операцией.",
             "en": "Check the save result. Successful file writing does not replace font, reading-order or print checks; release the document separately afterwards."
@@ -12538,7 +12543,7 @@
             "ru": "sheet — открытый XLSXIO read handle; приложение обходит worksheet по rows.",
             "en": "sheet is an open XLSXIO read handle; the application traverses a worksheet by rows."
           },
-          "code": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
+          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_row(sheet)",
           "explanation": {
             "ru": "Ненулевой результат сообщает, что доступна следующая row. Параметры пропуска пустых cells выбирают заранее: они влияют на сохранение column positions.",
             "en": "A nonzero result means another row is available. Choose empty-cell skipping options beforehand; they affect preservation of column positions."
@@ -12569,7 +12574,7 @@
             "ru": "Следующая cell содержит 12; amount указывает на writable int64_t.",
             "en": "The next cell contains 12; amount points to a writable int64_t."
           },
-          "code": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet amount)",
+          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_cell_int(sheet amount)",
           "explanation": {
             "ru": "После проверки успеха amount получает 12. Прикладной смысл — количество, номер или часть даты — задаётся schema таблицы, а не самим integer type.",
             "en": "After checking success, amount holds 12. Whether it means a quantity, identifier or part of a date comes from the table’s schema, not the integer type."
@@ -12600,7 +12605,7 @@
             "ru": "text_out указывает на writable variable text типа XLSXIOCHAR pointer. Показан путь успешного чтения: между read и free приложение использует полученную text.",
             "en": "text_out points to the writable XLSXIOCHAR pointer variable text. This is the successful-read path: the application uses the returned text between read and free."
           },
-          "code": "document\\sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet text_out)\ndocument\\sheet\\xlsxio\\xlsxioread_free(text)",
+          "code": "document.sheet\\xlsxio\\xlsxioread_sheet_next_cell_string(sheet text_out)\ndocument.sheet\\xlsxio\\xlsxioread_free(text)",
           "explanation": {
             "ru": "String освобождается после использования. Освобождение не выполняют для неуспешного чтения, а borrowed pointers на characters не сохраняют дольше строки.",
             "en": "Release the string after use. Do not free a failed read result, and do not retain borrowed character pointers beyond the string’s lifetime."
@@ -13312,7 +13317,7 @@
             "ru": "input_size — допустимый размер исходного LZ4 block, например 64 bytes.",
             "en": "input_size is a valid source-block size, for example 64 bytes."
           },
-          "code": "archive\\lz4\\compressBound(input_size)",
+          "code": "capacity :int archive.lz4\\compressBound(input_size)",
           "explanation": {
             "ru": "Возвращается верхняя граница output size, а не ожидаемая степень сжатия. Buffer выделяют по этой границе до compression.",
             "en": "The result is an upper bound on output size, not the expected compression ratio. Allocate the buffer using this bound before compression."
@@ -13340,13 +13345,13 @@
             "en": "Compress a block into an allocated buffer"
           },
           "lead": {
-            "ru": "source содержит source_size bytes; compressed имеет capacity, полученную через compressBound.",
-            "en": "source contains source_size bytes; compressed has the capacity obtained from compressBound."
+            "ru": "source содержит source_size bytes; compressed имеет capacity из compressBound. Вмещающая операция возвращает int, где 1 означает отказ.",
+            "en": "source contains source_size bytes; compressed has the capacity from compressBound. The surrounding operation returns int, with 1 reporting failure."
           },
-          "code": "archive\\lz4\\compress_default(source compressed source_size capacity)",
+          "code": "compressed_size :int archive.lz4\\compress_default(source compressed source_size capacity)\nif: compressed_size = 0\n    return: 1",
           "explanation": {
-            "ru": "Положительный результат — фактический compressed_size; ноль означает неуспех. Для передачи используют записанную длину, а не всю capacity.",
-            "en": "A positive result is the actual compressed_size; zero means failure. Transmit the written length rather than the entire capacity."
+            "ru": "После проверки compressed_size — число действительно записанных bytes. Передавайте эту длину вместе с содержимым, а не всю capacity.",
+            "en": "After the check, compressed_size is the number of bytes actually written. Transmit that length and contents, rather than the entire capacity."
           },
           "after_section": 3,
           "sources": [
@@ -13371,13 +13376,13 @@
             "en": "Restore a block into a bounded buffer"
           },
           "lead": {
-            "ru": "compressed_size — точная длина сохранённого block; restored имеет известную capacity.",
-            "en": "compressed_size is the exact stored block length; restored has a known capacity."
+            "ru": "compressed_size — точная длина сохранённого блока; restored имеет известную capacity. Вмещающая операция возвращает int, где 1 означает отказ.",
+            "en": "compressed_size is the exact stored block length; restored has a known capacity. The surrounding operation returns int, with 1 reporting failure."
           },
-          "code": "archive\\lz4\\decompress_safe(compressed restored compressed_size restored_capacity)",
+          "code": "restored_size :int archive.lz4\\decompress_safe(compressed restored compressed_size restored_capacity)\nif: restored_size < 0\n    return: 1",
           "explanation": {
-            "ru": "Отрицательный результат — ошибка, не размер. Raw LZ4 block не хранит обе длины: container должен сохранить или вывести их из собственного договора.",
-            "en": "A negative result is an error, not a length. A raw LZ4 block does not contain both sizes; its container must store or derive them from its own contract."
+            "ru": "После проверки restored_size — длина восстановленных bytes; отрицательное значение не попадает в роль длины. Raw LZ4 block не хранит оба размера: container должен хранить их или выводить по своему договору.",
+            "en": "After the check, restored_size is the decoded byte count; a negative result is never used as a length. A raw LZ4 block does not contain both sizes, so its container must store or derive them."
           },
           "after_section": 4,
           "sources": [
@@ -13970,7 +13975,7 @@
             "ru": "tar — открытый для записи microtar handle; name — C string moon.txt. Payload будет состоять из пяти bytes hello.",
             "en": "tar is an open microtar write handle; name is the C string moon.txt. The payload will contain the five bytes hello."
           },
-          "code": "archive\\microtar\\mtar_write_file_header(tar name 5)",
+          "code": "archive.microtar\\mtar_write_file_header(tar name 5)",
           "explanation": {
             "ru": "Header сохраняет имя и длину payload. Значение 5 относится к содержимому файла, а не ко всему размеру archive.",
             "en": "The header records the name and payload length. The number 5 describes file contents, not the complete archive size."
@@ -14001,7 +14006,7 @@
             "ru": "Предыдущий header записан успешно; payload указывает на пять bytes hello.",
             "en": "The preceding header was written successfully; payload points to the five bytes hello."
           },
-          "code": "archive\\microtar\\mtar_write_data(tar payload 5)",
+          "code": "archive.microtar\\mtar_write_data(tar payload 5)",
           "explanation": {
             "ru": "После успеха записано ровно заявленное содержимое. Tar дополняет запись до границы block; padding не является частью извлекаемого hello.",
             "en": "On success the declared contents have been written. Tar pads the entry to a block boundary; padding is not part of the extracted hello."
@@ -14032,7 +14037,7 @@
             "ru": "Все tar members уже записаны успешно; новых файлов не будет.",
             "en": "All tar members have been written successfully; no further files will be added."
           },
-          "code": "archive\\microtar\\mtar_finalize(tar)",
+          "code": "archive.microtar\\mtar_finalize(tar)",
           "explanation": {
             "ru": "Finalize добавляет завершающие blocks. Затем проверяют результат и отдельно закрывают handle; формирование конца archive и освобождение ресурса — разные шаги.",
             "en": "Finalize appends end blocks. Check the result, then close the handle separately; marking the archive end and releasing the resource are different steps."
@@ -14603,7 +14608,7 @@
             "ru": "data содержит bytes MOON, size = 4. Для нового Adler-32 берётся initial value 1.",
             "en": "data contains the bytes MOON, with size = 4. A new Adler-32 uses initial value 1."
           },
-          "code": "archive\\zlib\\adler32(1 data 4)",
+          "code": "archive.zlib\\adler32(1 data 4)",
           "explanation": {
             "ru": "Результат — checksum этих четырёх bytes. Продолжение получает этот результат как первый аргумент и следующие bytes как второй.",
             "en": "The result is the checksum of these four bytes. To continue, pass that result as the first argument and the next bytes as the second."
@@ -14634,7 +14639,7 @@
             "ru": "data содержит те же четыре bytes MOON. Для нового zlib CRC-32 initial value равен 0.",
             "en": "data contains the same four bytes MOON. A new zlib CRC-32 uses initial value 0."
           },
-          "code": "archive\\zlib\\crc32(0 data 4)",
+          "code": "archive.zlib\\crc32(0 data 4)",
           "explanation": {
             "ru": "Здесь initial value отличается от Adler-32. Algorithm и параметры — часть checksum contract; одинаковая длина результата не делает algorithms взаимозаменяемыми.",
             "en": "Its initial value differs from Adler-32. Algorithm and parameters belong to the checksum contract; equal result width does not make algorithms interchangeable."
@@ -14665,7 +14670,7 @@
             "ru": "first_crc — CRC-32 bytes MO; second_crc — CRC-32 bytes ON. Вторая часть имеет длину 2.",
             "en": "first_crc is the CRC-32 of MO; second_crc is the CRC-32 of ON. The second part has length 2."
           },
-          "code": "archive\\zlib\\crc32_combine(first_crc second_crc 2)",
+          "code": "archive.zlib\\crc32_combine(first_crc second_crc 2)",
           "explanation": {
             "ru": "Итог равен CRC-32 последовательности MOON. Нужны порядок частей и длина второй: простое XOR двух checksums не выполняет эту задачу.",
             "en": "The result equals CRC-32 of MOON. Part order and the second part’s length matter; simply XORing the two checksums does not perform this operation."
@@ -15242,7 +15247,7 @@
             "ru": "Для cwalk выбран UNIX path style; path — C string /sky/moon.txt.",
             "en": "cwalk uses UNIX path style here; path is the C string /sky/moon.txt."
           },
-          "code": "os\\path\\cwalk\\cwk_path_is_absolute(path)",
+          "code": "os.path\\cwalk\\cwk_path_is_absolute(path)",
           "explanation": {
             "ru": "Результат истинен по форме path. Операция не утверждает, что файл существует или доступен для чтения.",
             "en": "The path is absolute by its spelling. The operation does not establish that the file exists or can be read."
@@ -15273,7 +15278,7 @@
             "ru": "base содержит /sky, name — moon.txt; output — writable buffer вместимостью 64 bytes. Выбран UNIX style.",
             "en": "base contains /sky and name contains moon.txt; output is a writable 64-byte buffer. UNIX style is selected."
           },
-          "code": "os\\path\\cwalk\\cwk_path_join(base name output 64)",
+          "code": "os.path\\cwalk\\cwk_path_join(base name output 64)",
           "explanation": {
             "ru": "При достаточной вместимости output содержит /sky/moon.txt. Возвращённую требуемую длину используют для проверки возможного усечения.",
             "en": "With sufficient capacity, output contains /sky/moon.txt. Use the returned required length to detect possible truncation."
@@ -15304,7 +15309,7 @@
             "ru": "path содержит /sky/./moon.txt; output — writable buffer на 64 bytes; style — UNIX.",
             "en": "path contains /sky/./moon.txt; output is a writable 64-byte buffer; the style is UNIX."
           },
-          "code": "os\\path\\cwalk\\cwk_path_normalize(path output 64)",
+          "code": "os.path\\cwalk\\cwk_path_normalize(path output 64)",
           "explanation": {
             "ru": "Получается /sky/moon.txt. Это lexical normalization: преобразование записи. Разрешение symbolic links и проверка доступа требуют обращения к filesystem.",
             "en": "The result is /sky/moon.txt. This is lexical normalization, a spelling transformation. Resolving symbolic links and checking access require filesystem operations."
@@ -15859,7 +15864,7 @@
             "ru": "db — открытый SQLite connection; sql — C string SELECT name FROM moons WHERE radius > ?1. stmt_out и tail_out указывают на writable output variables.",
             "en": "db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables."
           },
-          "code": "db\\sql\\sqlite3\\prepare_v2(db sql -1 stmt_out tail_out)",
+          "code": "db.sql\\sqlite3\\prepare_v2(db sql -1 stmt_out tail_out)",
           "explanation": {
             "ru": "После успешной подготовки stmt_out содержит statement handle. Placeholder ?1 остаётся местом для value; SQL grammar уже разобрана.",
             "en": "After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed."
@@ -15890,7 +15895,7 @@
             "ru": "stmt — успешно подготовленный statement из предыдущего примера. Первый parameter имеет index 1.",
             "en": "stmt is the successfully prepared statement from the previous example. The first parameter has index 1."
           },
-          "code": "db\\sql\\sqlite3\\bind_int(stmt 1 100)",
+          "code": "db.sql\\sqlite3\\bind_int(stmt 1 100)",
           "explanation": {
             "ru": "Число 100 становится значением условия radius > ?1. Binding передаёт value; он не превращает это число в новый fragment SQL text.",
             "en": "The number 100 becomes the value in radius > ?1. Binding passes a value rather than turning the number into a new SQL-text fragment."
@@ -15921,7 +15926,7 @@
             "ru": "stmt подготовлен, binding успешен. Один вызов делает один шаг выполнения.",
             "en": "stmt is prepared and binding succeeded. One call takes one execution step."
           },
-          "code": "db\\sql\\sqlite3\\step(stmt)",
+          "code": "db.sql\\sqlite3\\step(stmt)",
           "explanation": {
             "ru": "SQLITE_ROW означает доступную row; SQLITE_DONE — завершение; прочие результаты проверяют как status. После окончания statement освобождают через finalize.",
             "en": "SQLITE_ROW means a row is available; SQLITE_DONE means completion; inspect other results as status values. Finalize the statement after finishing."
@@ -16585,7 +16590,7 @@
             "ru": "connection — подключённый blocking Redis context. argv содержит C string pointers GET и moon:name; lengths содержит их byte lengths.",
             "en": "connection is a connected blocking Redis context. argv contains C-string pointers for GET and moon:name; lengths contains their byte lengths."
           },
-          "code": "db\\redis\\hiredis\\redisCommandArgv(connection 2 argv lengths)",
+          "code": "db.redis\\hiredis\\redisCommandArgv(connection 2 argv lengths)",
           "explanation": {
             "ru": "Сначала проверяют reply на null, затем его type. Длины отделены от данных, поэтому binary values не обрываются на внутреннем NUL. Полученный reply освобождают после использования.",
             "en": "Check the reply for null, then inspect its type. Separate lengths allow binary values containing NUL. Release a received reply after use."
@@ -16616,7 +16621,7 @@
             "ru": "connection — тот же blocking context. first_argv и second_argv — arrays из двух arguments для GET moon:name и GET moon:radius; рядом передаются arrays длин.",
             "en": "connection is the same blocking context. first_argv and second_argv hold the two arguments for GET moon:name and GET moon:radius, each with its length array."
           },
-          "code": "db\\redis\\hiredis\\redisAppendCommandArgv(connection 2 first_argv first_lengths)\ndb\\redis\\hiredis\\redisAppendCommandArgv(connection 2 second_argv second_lengths)",
+          "code": "db.redis\\hiredis\\redisAppendCommandArgv(connection 2 first_argv first_lengths)\ndb.redis\\hiredis\\redisAppendCommandArgv(connection 2 second_argv second_lengths)",
           "explanation": {
             "ru": "После двух успешных appends ожидаются два replies. Это pipeline — несколько отправляемых запросов без ожидания после каждого, а не одна atomic transaction.",
             "en": "After two successful appends, two replies are expected. This is a pipeline, multiple requests without a wait after each, not one atomic transaction."
@@ -16647,7 +16652,7 @@
             "ru": "Два commands уже поставлены в pipeline. reply_out указывает на writable reply pointer.",
             "en": "Two commands have been queued in the pipeline. reply_out points to a writable reply pointer."
           },
-          "code": "db\\redis\\hiredis\\redisGetReply(connection reply_out)",
+          "code": "db.redis\\hiredis\\redisGetReply(connection reply_out)",
           "explanation": {
             "ru": "При успехе приходит reply первого command. Для второго нужен следующий get; каждый полученный reply освобождают через freeReplyObject после использования.",
             "en": "On success this obtains the first command’s reply. Another get is needed for the second; release each received reply with freeReplyObject after use."
@@ -17240,7 +17245,7 @@
             "ru": "collection — открытая MongoDB collection; filter, options и read_preferences — подготовленные objects с нужным lifetime.",
             "en": "collection is an open MongoDB collection; filter, options and read_preferences are prepared objects with appropriate lifetimes."
           },
-          "code": "db\\document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter options read_preferences)",
+          "code": "db.document\\mongo_c_driver\\mongoc_collection_find_with_opts(collection filter options read_preferences)",
           "explanation": {
             "ru": "Возвращается cursor, объект последовательного чтения результатов. Получение cursor ещё не означает, что все данные уже загружены или query завершён успешно.",
             "en": "The result is a cursor, an object for reading results sequentially. Obtaining it does not mean every document is loaded or the query has completed successfully."
@@ -17271,7 +17276,7 @@
             "ru": "cursor создан; document_out указывает на переменную для borrowed bson_t pointer.",
             "en": "cursor exists; document_out points to a variable for a borrowed bson_t pointer."
           },
-          "code": "db\\document\\mongo_c_driver\\mongoc_cursor_next(cursor document_out)",
+          "code": "db.document\\mongo_c_driver\\mongoc_cursor_next(cursor document_out)",
           "explanation": {
             "ru": "True даёт текущий document. Borrowed data действительны до следующего next или уничтожения cursor; для хранения дольше нужна независимая copy.",
             "en": "True supplies the current document. Borrowed data remain valid until the next next call or cursor destruction; longer retention requires an independent copy."
@@ -17302,7 +17307,7 @@
             "ru": "Обычный, non-tailable cursor вернул false из cursor_next; error указывает на writable bson_error_t. Tailable cursor, следящий за новыми documents, имеет другие правила ожидания.",
             "en": "An ordinary, non-tailable cursor returned false from cursor_next; error points to a writable bson_error_t. A tailable cursor, which follows new documents, has different waiting rules."
           },
-          "code": "db\\document\\mongo_c_driver\\mongoc_cursor_error(cursor error)",
+          "code": "db.document\\mongo_c_driver\\mongoc_cursor_error(cursor error)",
           "explanation": {
             "ru": "Отсутствие ошибки означает исчерпанный cursor. Наличие ошибки сообщает неполный результат; уже увиденные documents не доказывают, что query завершился полностью.",
             "en": "No error means the cursor is exhausted. An error means the result is incomplete; previously seen documents do not prove the query completed."
@@ -18013,7 +18018,7 @@
             "ru": "file_id — открытый netCDF dataset; name — C string temperature; variable_out указывает на writable int.",
             "en": "file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int."
           },
-          "code": "document\\netcdf\\netcdf\\nc_inq_varid(file_id name variable_out)",
+          "code": "document.netcdf\\netcdf\\nc_inq_varid(file_id name variable_out)",
           "explanation": {
             "ru": "При успехе получаем variable_id. Identifier даёт доступ к variable, но не сообщает её units, порядок dimensions или missing-value convention.",
             "en": "Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention."
@@ -18044,7 +18049,7 @@
             "ru": "Variable имеет dimensions [time,row,column]. start содержит [2,0,0], count — [1,2,3]; output вмещает шесть double values.",
             "en": "The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values."
           },
-          "code": "document\\netcdf\\netcdf\\nc_get_vara_double(file_id variable_id start count output)",
+          "code": "document.netcdf\\netcdf\\nc_get_vara_double(file_id variable_id start count output)",
           "explanation": {
             "ru": "Читается только time index 2 и прямоугольник из двух rows, трёх columns. Shape selection не преобразует units и не определяет смысл fill values.",
             "en": "This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values."
@@ -18075,7 +18080,7 @@
             "ru": "Все reads закончены; file_id больше не понадобится.",
             "en": "All reads are finished and file_id is no longer needed."
           },
-          "code": "document\\netcdf\\netcdf\\nc_close(file_id)",
+          "code": "document.netcdf\\netcdf\\nc_close(file_id)",
           "explanation": {
             "ru": "После успешного close identifier недействителен. Уже скопированные в caller-owned output числа могут жить дольше dataset; pointers во внутреннее состояние — нет.",
             "en": "After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot."
@@ -18771,7 +18776,7 @@
             "ru": "host — созданный ENet host; event указывает на writable ENetEvent. Timeout 0 запрещает ждать новое событие.",
             "en": "host is an initialized ENet host; event points to a writable ENetEvent. A zero timeout prevents waiting for a new event."
           },
-          "code": "net\\enet\\enet_host_service(host event 0)",
+          "code": "net.enet\\enet_host_service(host event 0)",
           "explanation": {
             "ru": "Положительный результат сообщает event, ноль — отсутствие готового event, отрицательный — ошибку. Service также продвигает работу transport.",
             "en": "A positive result reports an event, zero means none is ready, and a negative result means failure. Service also advances transport work."
@@ -18802,7 +18807,7 @@
             "ru": "payload содержит четыре bytes PING. Flags 0 выбирают обычный packet без флага reliable.",
             "en": "payload contains the four bytes PING. Flags 0 select an ordinary packet without the reliable flag."
           },
-          "code": "net\\enet\\enet_packet_create(payload 4 0)",
+          "code": "net.enet\\enet_packet_create(payload 4 0)",
           "explanation": {
             "ru": "Проверенный ненулевой result — packet. Граница этого message задана library; её нельзя автоматически переносить на произвольный TCP stream.",
             "en": "A checked non-null result is a packet. The library defines this message boundary; an arbitrary TCP stream does not inherit it."
@@ -18833,7 +18838,7 @@
             "ru": "peer — connected ENet peer; packet — успешно созданный packet, ещё не переданный другому owner.",
             "en": "peer is a connected ENet peer; packet is a successfully created packet not yet transferred to another owner."
           },
-          "code": "net\\enet\\enet_peer_send(peer 0 packet)",
+          "code": "net.enet\\enet_peer_send(peer 0 packet)",
           "explanation": {
             "ru": "При успехе ENet принимает ownership packet. При ошибке caller всё ещё отвечает за него. Очередь продвигается последующими service calls.",
             "en": "On success ENet takes packet ownership. On failure the caller remains responsible. Subsequent service calls advance the queue."
@@ -19419,7 +19424,7 @@
             "ru": "family — AF_INET6 выбранной native platform; text — C string ::1; address — writable buffer для 16-byte IPv6 address.",
             "en": "family is the native platform’s AF_INET6; text is the C string ::1; address is writable storage for a 16-byte IPv6 address."
           },
-          "code": "net\\dns\\cares\\ares_inet_pton(family text address)",
+          "code": "net.dns\\cares\\ares_inet_pton(family text address)",
           "explanation": {
             "ru": "Это parsing literal address, без DNS request. Успех даёт binary representation IPv6 loopback address.",
             "en": "This parses a literal address without a DNS request. Success gives the binary representation of the IPv6 loopback address."
@@ -19450,7 +19455,7 @@
             "ru": "address содержит корректный IPv6 address; text — writable buffer на 64 bytes; family — AF_INET6.",
             "en": "address contains a valid IPv6 address; text is a writable 64-byte buffer; family is AF_INET6."
           },
-          "code": "net\\dns\\cares\\ares_inet_ntop(family address text 64)",
+          "code": "net.dns\\cares\\ares_inet_ntop(family address text 64)",
           "explanation": {
             "ru": "Результат проверяют перед чтением text. Эквивалентные IPv6 spellings могут выглядеть по-разному; текстовая форма не является новым DNS name.",
             "en": "Check the result before reading text. Equivalent IPv6 spellings can differ; formatting does not create a DNS name."
@@ -19481,7 +19486,7 @@
             "ru": "channel — инициализированный c-ares channel; node — example.org; service — 443. hints, callback и context готовы и живут до completion.",
             "en": "channel is an initialized c-ares channel; node is example.org and service is 443. hints, callback and context are ready and remain live through completion."
           },
-          "code": "net\\dns\\cares\\ares_getaddrinfo(channel node service hints callback context)",
+          "code": "net.dns\\cares\\ares_getaddrinfo(channel node service hints callback context)",
           "explanation": {
             "ru": "Callback может выполниться сразу внутри вызова или позже при обслуживании channel. Он получает несколько addresses либо ошибку; имя не обещает один постоянный address.",
             "en": "The callback may run immediately inside the call or later as the channel is serviced. It receives addresses or an error; a name does not promise one permanent address."
@@ -20125,7 +20130,7 @@
             "ru": "libcurl global initialization уже выполнена; создаётся отдельный easy handle для одного настроенного transfer.",
             "en": "libcurl global initialization has already completed; create an easy handle for a configured transfer."
           },
-          "code": "net\\curl\\curl_easy_init()",
+          "code": "net.curl\\curl_easy_init()",
           "explanation": {
             "ru": "Ненулевой handle получает URL, callbacks и прочие options перед perform. Сам init ещё ничего не загружает.",
             "en": "A non-null handle receives its URL, callbacks and other options before perform. Initialization alone downloads nothing."
@@ -20156,7 +20161,7 @@
             "ru": "transfer — easy handle с URL, timeout и write callback. Callback context и output storage остаются живыми на время perform и последующего cleanup.",
             "en": "transfer is an easy handle configured with URL, timeout and a write callback. Callback context and output storage remain live through perform and subsequent cleanup."
           },
-          "code": "net\\curl\\curl_easy_perform(transfer)",
+          "code": "net.curl\\curl_easy_perform(transfer)",
           "explanation": {
             "ru": "Этот interface блокирует caller до результата. CURLcode описывает transfer status; HTTP status и ожидаемое содержимое response проверяются отдельно.",
             "en": "This interface blocks the caller until it returns. CURLcode describes transfer status; inspect the HTTP status and expected response contents separately."
@@ -20187,7 +20192,7 @@
             "ru": "perform завершился и status сохранён. Callback context ещё жив: cleanup тоже может вызвать callbacks.",
             "en": "perform returned and its status was retained. Callback context is still live because cleanup can also invoke callbacks."
           },
-          "code": "net\\curl\\curl_easy_cleanup(transfer)",
+          "code": "net.curl\\curl_easy_cleanup(transfer)",
           "explanation": {
             "ru": "Cleanup освобождает handle. Полученные application data имеют свой ownership: их сохраняют или освобождают согласно write callback contract.",
             "en": "Cleanup releases the handle. Received application data have their own ownership; keep or release them according to the write callback contract."
@@ -20809,7 +20814,7 @@
             "ru": "handle — открытый SFTP file после проверки SSH peer и authentication; buffer вмещает 1024 writable bytes.",
             "en": "handle is an open SFTP file after SSH-peer verification and authentication; buffer holds 1024 writable bytes."
           },
-          "code": "net\\ssh\\libssh2\\sftp_read(handle buffer 1024)",
+          "code": "net.ssh\\libssh2\\sftp_read(handle buffer 1024)",
           "explanation": {
             "ru": "Положительный result — фактическое число bytes; ноль — конец файла. LIBSSH2_ERROR_EAGAIN означает, что нужно дождаться readiness и повторить согласно API.",
             "en": "A positive result is the actual byte count; zero means end of file. LIBSSH2_ERROR_EAGAIN means waiting for readiness and retrying according to the API."
@@ -20840,7 +20845,7 @@
             "ru": "handle открыт для записи; data содержит size bytes. Это уже согласованная часть file-transfer protocol.",
             "en": "handle is open for writing and data contains size bytes. This is an agreed step in the file-transfer protocol."
           },
-          "code": "net\\ssh\\libssh2\\sftp_write(handle data size)",
+          "code": "net.ssh\\libssh2\\sftp_write(handle data size)",
           "explanation": {
             "ru": "Положительный result может быть меньше size. Продолжение учитывает принятый префикс; buffer сохраняют на весь срок, требуемый API при незавершённом write.",
             "en": "A positive result may be smaller than size. Continue after the accepted prefix, retaining the buffer for the lifetime required by the API during an unfinished write."
@@ -20871,7 +20876,7 @@
             "ru": "Все transfers закончены; handle больше не должен принимать новую работу.",
             "en": "All transfers are finished and handle must accept no new work."
           },
-          "code": "net\\ssh\\libssh2\\sftp_close_handle(handle)",
+          "code": "net.ssh\\libssh2\\sftp_close_handle(handle)",
           "explanation": {
             "ru": "Проверяют result: nonblocking close тоже может потребовать продолжения после EAGAIN. Только завершённое закрытие освобождает этот этап protocol.",
             "en": "Check the result: a nonblocking close may also need continuation after EAGAIN. Only a completed close finishes this protocol stage."
@@ -21462,7 +21467,7 @@
             "ru": "context — подключённый coreMQTT context; готовится publish с QoS 1.",
             "en": "context is a connected coreMQTT context; a QoS 1 publish is being prepared."
           },
-          "code": "net\\mqtt\\coremqtt\\MQTT_GetPacketId(context)",
+          "code": "net.mqtt\\coremqtt\\MQTT_GetPacketId(context)",
           "explanation": {
             "ru": "Ненулевой packet_id нужен protocol exchange. Это не application message ID, который можно использовать для бессрочной дедупликации действий.",
             "en": "A nonzero packet_id identifies the protocol exchange. It is not an application message ID suitable for indefinitely deduplicating actions."
@@ -21493,10 +21498,10 @@
             "ru": "info — MQTTPublishInfo_t с topic moon/temperature, payload и QoS 1; properties — допустимый MQTT 5 property builder; packet_id получен заранее.",
             "en": "info is an MQTTPublishInfo_t with topic moon/temperature, payload and QoS 1; properties is a valid MQTT 5 property builder; packet_id was obtained earlier."
           },
-          "code": "net\\mqtt\\coremqtt\\MQTT_Publish(context info packet_id properties)",
+          "code": "net.mqtt\\coremqtt\\MQTT_Publish(context info packet_id properties)",
           "explanation": {
-            "ru": "Проверяется status. Четвёртый аргумент относится к MQTT 5 properties в текущем adapter; payload и topic имеют явные длины внутри info.",
-            "en": "Check the status. The fourth argument carries MQTT 5 properties in this adapter; info contains explicit payload and topic lengths."
+            "ru": "Проверяется status. Четвёртый аргумент передаёт MQTT 5 properties; payload и topic имеют явные длины внутри info.",
+            "en": "Check the status. The fourth argument carries MQTT 5 properties; info contains explicit payload and topic lengths."
           },
           "after_section": 3,
           "sources": [
@@ -21524,7 +21529,7 @@
             "ru": "context остаётся живым и подключённым; callbacks готовы принять входящие messages и acknowledgements.",
             "en": "context stays live and connected; callbacks are ready for incoming messages and acknowledgements."
           },
-          "code": "net\\mqtt\\coremqtt\\MQTT_ProcessLoop(context)",
+          "code": "net.mqtt\\coremqtt\\MQTT_ProcessLoop(context)",
           "explanation": {
             "ru": "Processing обслуживает поступающие packets. Publish call и последующая обработка подтверждения — разные stages; состояние context нельзя менять несогласованно из нескольких threads.",
             "en": "Processing services incoming packets. Publishing and later handling its acknowledgement are separate stages; several threads must not modify context without coordination."
@@ -22184,7 +22189,7 @@
             "ru": "device — настроенный nanoMODBUS context учебного устройства; registers — writable array двух uint16_t. Читаются protocol addresses 10 и 11.",
             "en": "device is a configured nanoMODBUS context for a teaching device; registers is a writable two-element uint16_t array. Read protocol addresses 10 and 11."
           },
-          "code": "net\\modbus\\nanomodbus\\nmbs_read_holding_registers(device 10 2 registers)",
+          "code": "net.modbus\\nanomodbus\\nmbs_read_holding_registers(device 10 2 registers)",
           "explanation": {
             "ru": "Результат проверяют до чтения array. По договору нашего примера первый register хранит count, второй capacity; protocol сам не сообщает эти meanings.",
             "en": "Check the result before reading the array. In this example’s contract, the first register stores count and the second capacity; the protocol does not supply these meanings."
@@ -22215,7 +22220,7 @@
             "ru": "Тот же учебный contract разрешает записывать count в register address 10; новое значение равно 8.",
             "en": "The same teaching contract permits writing count at register address 10; the new value is 8."
           },
-          "code": "net\\modbus\\nanomodbus\\nmbs_write_single_register(device 10 8)",
+          "code": "net.modbus\\nanomodbus\\nmbs_write_single_register(device 10 8)",
           "explanation": {
             "ru": "Успех относится к Modbus operation. Связь числа 8 с физическим смыслом и допустимостью состояния задаётся документацией устройства.",
             "en": "Success concerns the Modbus operation. The physical meaning of 8 and whether the state is permitted come from the device’s specification."
@@ -22246,7 +22251,7 @@
             "ru": "device уже создан; read timeout задаётся в milliseconds.",
             "en": "device is initialized; the read timeout uses milliseconds."
           },
-          "code": "net\\modbus\\nanomodbus\\nmbs_set_read_timeout(device 1000)",
+          "code": "net.modbus\\nanomodbus\\nmbs_set_read_timeout(device 1000)",
           "explanation": {
             "ru": "1000 milliseconds — одна секунда. Предел ожидания не превращает отсутствующий ответ в нулевое измерение; application сохраняет отдельный status.",
             "en": "1000 milliseconds is one second. A waiting limit does not turn a missing response into a zero measurement; the application retains a separate status."
@@ -22867,10 +22872,10 @@
             "en": "Encrypt a message and bind its header"
           },
           "lead": {
-            "ru": "key и nonce — подготовленные native buffers на 32 и 24 bytes; tag вмещает 16 bytes. Ciphertext вмещает message_size bytes; header передаётся открыто как associated data.",
-            "en": "key and nonce are prepared 32- and 24-byte native buffers; tag holds 16 bytes. Ciphertext holds message_size bytes; header is public associated data."
+            "ru": "key и nonce — готовые native buffers на 32 и 24 bytes; nonce новый для этого key. tag вмещает 16 bytes, ciphertext — message_size bytes. header — открытые associated data, данные, подлинность которых тоже проверяется.",
+            "en": "key and nonce are prepared 32- and 24-byte native buffers; nonce is fresh for this key. tag holds 16 bytes and ciphertext holds message_size bytes. header is public associated data, whose authenticity is checked too."
           },
-          "code": "crypto\\monocypher\\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)",
+          "code": "crypto.monocypher\\crypto_aead_lock(ciphertext tag key nonce header header_size plaintext message_size)",
           "explanation": {
             "ru": "Получаются ciphertext и authentication tag. Header не шифруется, но его изменение будет обнаружено при проверке вместе с message.",
             "en": "The call produces ciphertext and an authentication tag. The header is not encrypted, but altering it is detected when verifying the message."
@@ -22898,13 +22903,13 @@
             "en": "Accept plaintext only after verification"
           },
           "lead": {
-            "ru": "key, nonce, header, tag и ciphertext соответствуют одному message; plaintext — writable buffer нужного размера.",
-            "en": "key, nonce, header, tag and ciphertext belong to one message; plaintext is writable storage of the required size."
+            "ru": "key, nonce, header, tag и ciphertext относятся к одному сообщению; plaintext — writable buffer нужного размера. Фрагмент находится в операции с результатом int и возвращает ненулевой status при отказе.",
+            "en": "key, nonce, header, tag and ciphertext belong to one message; plaintext is writable storage of the required size. The surrounding operation returns int and propagates nonzero status on failure."
           },
-          "code": "crypto\\monocypher\\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)",
+          "code": "status :int crypto.monocypher\\crypto_aead_unlock(plaintext tag key nonce header header_size ciphertext message_size)\nif: status != 0\n    return: status",
           "explanation": {
-            "ru": "Return value 0 означает успешную проверку. При неуспехе application отвергает результат и не использует plaintext как данные message.",
-            "en": "A return value of 0 means verification succeeded. Otherwise reject the result rather than using plaintext as message data."
+            "ru": "Дальше операция идёт только при status = 0: проверка подлинности прошла. При любом другом результате она завершается, не используя plaintext как данные сообщения.",
+            "en": "The operation continues only when status = 0, after successful authentication. Any other result ends the operation before plaintext is used as message data."
           },
           "after_section": 3,
           "sources": [
@@ -22932,7 +22937,7 @@
             "ru": "key — принадлежащий caller writable buffer на 32 bytes; все cryptographic operations с этой copy завершены.",
             "en": "key is a caller-owned writable 32-byte buffer; all cryptographic operations using this copy have finished."
           },
-          "code": "crypto\\monocypher\\crypto_wipe(key 32)",
+          "code": "crypto.monocypher\\crypto_wipe(key 32)",
           "explanation": {
             "ru": "Wipe очищает указанный buffer. Другие copies key, если они существовали, требуют собственного lifetime management: очистка одной области не находит их автоматически.",
             "en": "Wipe clears the specified buffer. Other key copies, if any, need their own lifetime management; clearing one region does not find them automatically."
@@ -23591,7 +23596,7 @@
             "ru": "После sodium initialization seed содержит 32 cryptographically random bytes; public_key и secret_key — writable buffers на 32 и 64 bytes.",
             "en": "After sodium initialization, seed contains 32 cryptographically random bytes; public_key and secret_key are writable 32- and 64-byte buffers."
           },
-          "code": "crypto\\libsodium\\crypto_sign_seed_keypair(public_key secret_key seed)",
+          "code": "crypto.libsodium\\crypto_sign_seed_keypair(public_key secret_key seed)",
           "explanation": {
             "ru": "Одинаковый seed воспроизводит тот же keypair. Поэтому seed остаётся secret; эта операция не добавляет непредсказуемость плохому исходному seed.",
             "en": "The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed."
@@ -23622,7 +23627,7 @@
             "ru": "signature вмещает 64 bytes; signature_size указывает на writable unsigned-long-long; message содержит length bytes, secret_key — Ed25519 secret key.",
             "en": "signature holds 64 bytes; signature_size points to a writable unsigned long long; message contains length bytes and secret_key is an Ed25519 secret key."
           },
-          "code": "crypto\\libsodium\\crypto_sign_detached(signature signature_size message length secret_key)",
+          "code": "crypto.libsodium\\crypto_sign_detached(signature signature_size message length secret_key)",
           "explanation": {
             "ru": "Detached signature хранится отдельно. После проверки status передают исходное message и signature; сам message не стал зашифрованным.",
             "en": "A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted."
@@ -23653,7 +23658,7 @@
             "ru": "signature, message и length получены вместе; public_key заранее связан с ожидаемым автором через выбранное trust rule.",
             "en": "signature, message and length were received together; an established trust rule already binds public_key to the expected author."
           },
-          "code": "crypto\\libsodium\\crypto_sign_verify_detached(signature message length public_key)",
+          "code": "crypto.libsodium\\crypto_sign_verify_detached(signature message length public_key)",
           "explanation": {
             "ru": "0 означает корректную signature этих bytes для данного key. Это не доказывает истинность утверждений внутри message или благонадёжность неизвестного key.",
             "en": "0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy."
@@ -24373,7 +24378,7 @@
             "ru": "После sodium initialization auth_key содержит 32 secret bytes; tag — writable buffer на 32 bytes; message имеет length bytes.",
             "en": "After sodium initialization, auth_key holds 32 secret bytes; tag is a writable 32-byte buffer and message contains length bytes."
           },
-          "code": "crypto\\libsodium\\crypto_auth(tag message length auth_key)",
+          "code": "crypto.libsodium\\crypto_auth(tag message length auth_key)",
           "explanation": {
             "ru": "Status проверяется перед отправкой tag. Message остаётся открытым: MAC, Message Authentication Code, подтверждает знание secret key, не скрывая содержимое.",
             "en": "Check status before transmitting the tag. The message remains public: a MAC, Message Authentication Code, authenticates possession of the secret key without hiding contents."
@@ -24404,7 +24409,7 @@
             "ru": "tag и message получены вместе; auth_key — тот же согласованный secret key.",
             "en": "tag and message were received together; auth_key is the agreed secret key."
           },
-          "code": "crypto\\libsodium\\crypto_auth_verify(tag message length auth_key)",
+          "code": "crypto.libsodium\\crypto_auth_verify(tag message length auth_key)",
           "explanation": {
             "ru": "0 означает успех, иной result — отказ проверки. Используют специальную verify operation, не заменяя её обычным сравнением strings.",
             "en": "0 means success; another result means verification failed. Use the dedicated verify operation rather than replacing it with ordinary string comparison."
@@ -24435,7 +24440,7 @@
             "ru": "digest вмещает 32 bytes; hash_key — отдельный 32-byte key для этой задачи, не auth_key. Message имеет length bytes.",
             "en": "digest holds 32 bytes; hash_key is a separate 32-byte key for this purpose, not auth_key. Message contains length bytes."
           },
-          "code": "crypto\\libsodium\\crypto_generichash(digest 32 message length hash_key 32)",
+          "code": "crypto.libsodium\\crypto_generichash(digest 32 message length hash_key 32)",
           "explanation": {
             "ru": "Вызов использует keyed BLAKE2b через generic-hash API. Output length и наличие key входят в договор: это не взаимозаменяемая запись любого SHA или HMAC.",
             "en": "The generic-hash API uses keyed BLAKE2b here. Output length and key presence belong to the agreement; it is not interchangeable notation for any SHA or HMAC."
@@ -25152,7 +25157,7 @@
             "ru": "После успешной sodium initialization key — writable native buffer на 32 bytes.",
             "en": "After successful sodium initialization, key is a writable 32-byte native buffer."
           },
-          "code": "random\\libsodium\\randombytes_buf(key 32)",
+          "code": "random.libsodium\\randombytes_buf(key 32)",
           "explanation": {
             "ru": "Library заполняет buffer непредсказуемыми bytes. Вводить собственный seed из времени или номера процесса для этой операции не требуется.",
             "en": "The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier."
@@ -25183,10 +25188,10 @@
             "ru": "Нужен равновероятный index для array из шести элементов.",
             "en": "A uniformly distributed index is needed for a six-element array."
           },
-          "code": "random\\libsodium\\randombytes_uniform(6)",
+          "code": "index :uint32_t random.libsodium\\randombytes_uniform(6)\nface :uint32_t (index + 1)",
           "explanation": {
-            "ru": "Возможны 0, 1, 2, 3, 4, 5; граница 6 исключена. Для привычной игральной кости application затем прибавляет 1.",
-            "en": "Possible values are 0, 1, 2, 3, 4 and 5; 6 is excluded. For a conventional die, the application then adds 1."
+            "ru": "index принимает 0, 1, 2, 3, 4 или 5; 6 исключено. Прибавление единицы даёт face от 1 до 6 для обычного игрального кубика.",
+            "en": "index can be 0, 1, 2, 3, 4 or 5; 6 is excluded. Adding one gives face from 1 through 6 for an ordinary die."
           },
           "after_section": 3,
           "sources": [
@@ -25214,7 +25219,7 @@
             "ru": "key — тот же writable buffer на 32 bytes; эта copy больше не нужна.",
             "en": "key is the same writable 32-byte buffer; this copy is no longer needed."
           },
-          "code": "crypto\\libsodium\\memzero(key 32)",
+          "code": "crypto.libsodium\\memzero(key 32)",
           "explanation": {
             "ru": "Очищается выбранная область. Временные copies и logs не исчезают от этого вызова; удобнее не создавать лишних copies secret material.",
             "en": "The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material."
@@ -25935,7 +25940,7 @@
             "ru": "variant — native constant sodium_base64_VARIANT_ORIGINAL. Binary input содержит три bytes Man.",
             "en": "variant is the native constant sodium_base64_VARIANT_ORIGINAL. The binary input contains the three bytes Man."
           },
-          "code": "crypto\\libsodium\\base64_encoded_len(3 variant)",
+          "code": "crypto.libsodium\\base64_encoded_len(3 variant)",
           "explanation": {
             "ru": "Требуется 5 bytes: четыре Base64 characters и завершающий NUL. Этот размер предназначен для buffer, а не для длины передаваемой строки.",
             "en": "The buffer needs 5 bytes: four Base64 characters and a terminating NUL. This is storage size, not the transmitted string length."
@@ -25966,7 +25971,7 @@
             "ru": "input содержит три bytes Man; output вмещает 5 bytes; variant — ORIGINAL.",
             "en": "input contains the three bytes Man; output holds 5 bytes; variant is ORIGINAL."
           },
-          "code": "crypto\\libsodium\\bin2base64(output 5 input 3 variant)",
+          "code": "crypto.libsodium\\bin2base64(output 5 input 3 variant)",
           "explanation": {
             "ru": "После успешного вызова text равен TWFu. Он обратим без secret key: encoding меняет представление, но не скрывает данные.",
             "en": "After success, the text is TWFu. It is reversible without a secret key: encoding changes representation without concealing data."
@@ -25997,7 +26002,7 @@
             "ru": "text содержит четыре characters TWFu; output вмещает 3 bytes. ignore — пустая C string; decoded_size и end_out — writable output pointers; variant — ORIGINAL.",
             "en": "text contains the four characters TWFu; output holds 3 bytes. ignore is an empty C string; decoded_size and end_out are writable output pointers; variant is ORIGINAL."
           },
-          "code": "crypto\\libsodium\\base642bin(output 3 text 4 ignore decoded_size end_out variant)",
+          "code": "crypto.libsodium\\base642bin(output 3 text 4 ignore decoded_size end_out variant)",
           "explanation": {
             "ru": "Проверяют status, decoded_size и конец потреблённого input. Для этого примера получаются три bytes Man; произвольный trailing text не принимают молча.",
             "en": "Check status, decoded_size and the consumed-input end. This example produces the three bytes Man; do not silently accept arbitrary trailing text."

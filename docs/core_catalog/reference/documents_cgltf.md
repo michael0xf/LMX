@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_cgltf.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\scene](../bindings/image.lm2#L70661).
+Адаптеры: [image.scene](../bindings/image.lm2#L70661).
 
 Версия: `v1.15`.
 Записей: **206**; кандидатов вызова: **39**; scalar prototypes: **0**.
 
-Пакеты: `image\scene`.
+Пакеты: `image.scene`.
 CMake: `LMX::cgltf`.
 
 | Категория | Записи |

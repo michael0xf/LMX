@@ -1,0 +1,15 @@
+{
+  "transport": "MCP stdio",
+  "rule": "syntax.service_paths",
+  "source": {
+    "file": "lmx-dev/redesign/astra/01-LMX-rules.ru.md",
+    "anchor": "repair-paths",
+    "lineStart": 75,
+    "lineEnd": 91
+  },
+  "sectionHash": "a488f434714cec2c80069b87dd52268dfc2a8a985c1d32326e5b821371aa4faa",
+  "text_and_hash": "MATCH_CURRENT_FILE",
+  "syntax_scope": "Any identifier root accepts its first dot; known package roots are only migration inventory.",
+  "compilerWindow": "closed",
+  "programsExecuted": false
+}

@@ -32,8 +32,8 @@ C99Help_netsurf_extra_libcss:
     ---
     Fixture:
         entry :[]char "capi_d727ee68b3b0352c"
-        adapter :[]char "document\\css\\css_int_to_fixed"
-        call :[]char "document\\css\\css_int_to_fixed"
+        adapter :[]char "document.css\\css_int_to_fixed"
+        call :[]char "document.css\\css_int_to_fixed"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -43,9 +43,9 @@ C99Help_netsurf_extra_libcss:
     Examples:
         usage:
             const: a :int
-            return: document\css\libcss\css_fixed
+            return: document.css\libcss\css_fixed
             run:
-                return: document\css\css_int_to_fixed(a)
+                return: document.css\css_int_to_fixed(a)
     ---
     Tests:
         file :[]char "netsurf_extra_libcss.help.lm2"
@@ -59,7 +59,7 @@ C99Help_netsurf_extra_libcss:
             return: int
             check:
                 const: input00_00 :int a
-                actual00 :document\css\libcss\css_fixed C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
+                actual00 :document.css\libcss\css_fixed C99Help_netsurf_extra_libcss\Examples\usage\run(input00_00)
                 if: actual00 != (2048)
                     return: 0
                 return: 1

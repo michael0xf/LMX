@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\bson`.
+Группа: `document.bson`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -36,12 +36,12 @@ Array builder добавляет элементы в порядке вызово
 | `value`, `child`, `iter`, `array`, `scope` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | Содержимое выбранного BSON-типа: binary с subtype и длиной, ObjectId, regex с опциями или timestamp из секунд и increment. |
 
-- [`document\bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040)
+- [`document.bson\bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040)
 
   **Форма вызова [`bson_array_builder_append_array`](../../docs/core_catalog/bindings/document.lm2#L19040):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
+  document.bson\mongo_c_driver\bson_array_builder_append_array(input_bab input_array)
   ```
 
   **Реализация C:** [bson.c:2599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2599)
@@ -54,12 +54,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081)
+- [`document.bson\bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081)
 
   **Форма вызова [`bson_array_builder_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L19081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_builder_begin(input_bab input_child)
   ```
 
   **Реализация C:** [bson.c:2818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2818)
@@ -72,12 +72,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038)
+- [`document.bson\bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038)
 
   **Форма вызова [`bson_array_builder_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L21038):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_builder_end(input_bab input_child)
   ```
 
   **Реализация C:** [bson.c:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2824)
@@ -90,12 +90,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005)
+- [`document.bson\bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005)
 
   **Форма вызова [`bson_array_builder_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19005):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_array_from_vector(input_bab input_iter)
   ```
 
   **Реализация C:** [bson.c:2606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2606)
@@ -108,12 +108,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769)
+- [`document.bson\bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769)
 
   **Форма вызова [`bson_array_builder_append_binary`](../../docs/core_catalog/bindings/document.lm2#L18769):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_binary(input_bab input_subtype input_binary input_length)
   ```
 
   **Реализация C:** [bson.c:2613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2613)
@@ -126,12 +126,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786)
+- [`document.bson\bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786)
 
   **Форма вызова [`bson_array_builder_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L18786):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_binary_uninit(input_bab input_subtype input_binary input_length)
   ```
 
   **Реализация C:** [bson.c:2623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2623)
@@ -144,12 +144,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943)
+- [`document.bson\bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943)
 
   **Форма вызова [`bson_array_builder_append_bool`](../../docs/core_catalog/bindings/document.lm2#L18943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_bool(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2633)
@@ -162,12 +162,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799)
+- [`document.bson\bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799)
 
   **Форма вызова [`bson_array_builder_append_code`](../../docs/core_catalog/bindings/document.lm2#L18799):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
+  document.bson\mongo_c_driver\bson_array_builder_append_code(input_bab input_javascript)
   ```
 
   **Реализация C:** [bson.c:2640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2640)
@@ -180,12 +180,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884)
+- [`document.bson\bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884)
 
   **Форма вызова [`bson_array_builder_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L18884):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
+  document.bson\mongo_c_driver\bson_array_builder_append_code_with_scope(input_bab input_javascript input_scope)
   ```
 
   **Реализация C:** [bson.c:2647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2647)
@@ -198,12 +198,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923)
+- [`document.bson\bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923)
 
   **Форма вызова [`bson_array_builder_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L18923):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_date_time(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2790)
@@ -216,12 +216,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868)
+- [`document.bson\bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868)
 
   **Форма вызова [`bson_array_builder_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L18868):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
+  document.bson\mongo_c_driver\bson_array_builder_append_dbpointer(input_bab input_collection input_oid)
   ```
 
   **Реализация C:** [bson.c:2654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2654)
@@ -234,12 +234,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991)
+- [`document.bson\bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991)
 
   **Форма вызова [`bson_array_builder_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L18991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_decimal128(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2703)
@@ -252,12 +252,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053)
+- [`document.bson\bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053)
 
   **Форма вызова [`bson_array_builder_append_document`](../../docs/core_catalog/bindings/document.lm2#L19053):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_document(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2668)
@@ -270,12 +270,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957)
+- [`document.bson\bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957)
 
   **Форма вызова [`bson_array_builder_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L18957):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_document_begin(input_bab input_child)
   ```
 
   **Реализация C:** [bson.c:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2675)
@@ -288,12 +288,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965)
+- [`document.bson\bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965)
 
   **Форма вызова [`bson_array_builder_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L18965):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
+  document.bson\mongo_c_driver\bson_array_builder_append_document_end(input_bab input_child)
   ```
 
   **Реализация C:** [bson.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2682)
@@ -306,12 +306,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897)
+- [`document.bson\bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897)
 
   **Форма вызова [`bson_array_builder_append_double`](../../docs/core_catalog/bindings/document.lm2#L18897):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_double(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2661)
@@ -324,7 +324,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910)
+- [`document.bson\bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910)
 
   **Фрагмент исходного примера:**
 
@@ -349,7 +349,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_array_builder_append_int32`](../../docs/core_catalog/bindings/document.lm2#L18910):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_int32(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2689)
@@ -362,12 +362,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930)
+- [`document.bson\bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930)
 
   **Форма вызова [`bson_array_builder_append_int64`](../../docs/core_catalog/bindings/document.lm2#L18930):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_int64(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2696)
@@ -380,12 +380,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013)
+- [`document.bson\bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013)
 
   **Форма вызова [`bson_array_builder_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19013):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_iter(input_bab input_iter)
   ```
 
   **Реализация C:** [bson.c:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2710)
@@ -398,12 +398,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048)
+- [`document.bson\bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048)
 
   **Форма вызова [`bson_array_builder_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L21048):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_maxkey(input_bab)
   ```
 
   **Реализация C:** [bson.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2724)
@@ -416,12 +416,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054)
+- [`document.bson\bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054)
 
   **Форма вызова [`bson_array_builder_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L21054):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_minkey(input_bab)
   ```
 
   **Реализация C:** [bson.c:2717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2717)
@@ -434,12 +434,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060)
+- [`document.bson\bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060)
 
   **Форма вызова [`bson_array_builder_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L21060):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_now_utc(input_bab)
   ```
 
   **Реализация C:** [bson.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2797)
@@ -452,12 +452,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066)
+- [`document.bson\bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066)
 
   **Форма вызова [`bson_array_builder_append_null`](../../docs/core_catalog/bindings/document.lm2#L21066):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_null(input_bab)
   ```
 
   <a id="worked-capi_987a0345c0bb7f75"></a>
@@ -467,7 +467,7 @@ Array builder добавляет элементы в порядке вызово
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_array_builder_append_null(bab)
+  flag :native_bool document.bson\mongo_c_driver\bson_array_builder_append_null(bab)
   if: flag
       matches += 1
   ```
@@ -484,12 +484,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026)
+- [`document.bson\bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026)
 
   **Форма вызова [`bson_array_builder_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19026):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
+  document.bson\mongo_c_driver\bson_array_builder_append_oid(input_bab input_oid)
   ```
 
   **Реализация C:** [bson.c:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2738)
@@ -502,12 +502,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813)
+- [`document.bson\bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813)
 
   **Форма вызова [`bson_array_builder_append_regex`](../../docs/core_catalog/bindings/document.lm2#L18813):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
+  document.bson\mongo_c_driver\bson_array_builder_append_regex(input_bab input_regex input_options)
   ```
 
   **Реализация C:** [bson.c:2745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2745)
@@ -520,12 +520,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853)
+- [`document.bson\bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853)
 
   **Форма вызова [`bson_array_builder_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L18853):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
+  document.bson\mongo_c_driver\bson_array_builder_append_regex_w_len(input_bab input_regex input_regex_length input_options)
   ```
 
   **Реализация C:** [bson.c:2752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2752)
@@ -538,12 +538,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828)
+- [`document.bson\bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828)
 
   **Форма вызова [`bson_array_builder_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L18828):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_symbol(input_bab input_value input_length)
   ```
 
   **Реализация C:** [bson.c:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2769)
@@ -556,12 +556,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107)
+- [`document.bson\bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107)
 
   **Форма вызова [`bson_array_builder_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L19107):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_time_t(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2776)
@@ -574,12 +574,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121)
+- [`document.bson\bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121)
 
   **Форма вызова [`bson_array_builder_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19121):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_array_builder_append_timestamp(input_bab input_timestamp input_increment)
   ```
 
   **Реализация C:** [bson.c:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2804)
@@ -592,12 +592,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094)
+- [`document.bson\bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094)
 
   **Форма вызова [`bson_array_builder_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L19094):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_timeval(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2783)
@@ -610,12 +610,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072)
+- [`document.bson\bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072)
 
   **Форма вызова [`bson_array_builder_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L21072):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_append_undefined(input_bab)
   ```
 
   **Реализация C:** [bson.c:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2811)
@@ -628,12 +628,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836)
+- [`document.bson\bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836)
 
   **Форма вызова [`bson_array_builder_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L18836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
+  document.bson\mongo_c_driver\bson_array_builder_append_utf8(input_bab input_value input_length)
   ```
 
   **Реализация C:** [bson.c:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2762)
@@ -646,12 +646,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067)
+- [`document.bson\bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067)
 
   **Форма вызова [`bson_array_builder_append_value`](../../docs/core_catalog/bindings/document.lm2#L19067):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
+  document.bson\mongo_c_driver\bson_array_builder_append_value(input_bab input_value)
   ```
 
   **Реализация C:** [bson.c:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2592)
@@ -664,12 +664,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913)
+- [`document.bson\bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913)
 
   **Форма вызова [`bson_array_builder_append_vector_elements`](../../docs/core_catalog/bindings/document.lm2#L20913):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_elements(input_builder input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-602)
@@ -682,12 +682,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873)
+- [`document.bson\bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873)
 
   **Форма вызова [`bson_array_builder_append_vector_float32_elements`](../../docs/core_catalog/bindings/document.lm2#L20873):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_float32_elements(input_builder input_view)
   ```
 
   **Реализация C:** [bson-vector.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-570)
@@ -700,12 +700,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886)
+- [`document.bson\bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886)
 
   **Форма вызова [`bson_array_builder_append_vector_int8_elements`](../../docs/core_catalog/bindings/document.lm2#L20886):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_int8_elements(input_builder input_view)
   ```
 
   **Реализация C:** [bson-vector.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-553)
@@ -718,12 +718,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899)
+- [`document.bson\bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899)
 
   **Форма вызова [`bson_array_builder_append_vector_packed_bit_elements`](../../docs/core_catalog/bindings/document.lm2#L20899):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
+  document.bson\mongo_c_driver\bson_array_builder_append_vector_packed_bit_elements(input_builder input_view)
   ```
 
   **Реализация C:** [bson-vector.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-585)
@@ -736,7 +736,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978)
+- [`document.bson\bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978)
 
   **Фрагмент исходного примера:**
 
@@ -761,7 +761,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_array_builder_build`](../../docs/core_catalog/bindings/document.lm2#L18978):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
+  document.bson\mongo_c_driver\bson_array_builder_build(input_bab input_out)
   ```
 
   **Реализация C:** [bson.c:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2831)
@@ -774,7 +774,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081)
+- [`document.bson\bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081)
 
   **Фрагмент исходного примера:**
 
@@ -797,7 +797,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_array_builder_destroy`](../../docs/core_catalog/bindings/document.lm2#L21081):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
+  document.bson\mongo_c_driver\bson_array_builder_destroy(input_bab)
   ```
 
   **Реализация C:** [bson.c:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2844)
@@ -810,7 +810,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991)
+- [`document.bson\bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991)
 
   bson_array_builder_new можно использовать для создания array BSON верхнего уровня. Пример: `[1,2,3]`. Чтобы добавить field array в документ (пример: `{ "field": [1,2,3] }`), используйте `bson_append_array_builder_begin`.
 
@@ -837,7 +837,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_array_builder_new`](../../docs/core_catalog/bindings/document.lm2#L20991):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_builder_new()
+  document.bson\mongo_c_driver\bson_array_builder_new()
   ```
 
   **Реализация C:** [bson.c:2546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2546)
@@ -859,12 +859,12 @@ Array builder добавляет элементы в порядке вызово
 | `view_out`, `view`, `element_count` | Представление плотного вектора и массив элементов. element_count и vector_offset_elements измеряются в элементах; view_out получает созданное представление. |
 | `binary_data`, `binary_data_len` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 
-- [`document\bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876)
+- [`document.bson\bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876)
 
   **Форма вызова [`bson_append_array_from_vector`](../../docs/core_catalog/bindings/document.lm2#L19876):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
+  document.bson\mongo_c_driver\bson_append_array_from_vector(input_bson input_key input_key_length input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-678)
@@ -877,12 +877,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596)
+- [`document.bson\bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596)
 
   **Форма вызова [`bson_append_array_from_vector_float32`](../../docs/core_catalog/bindings/document.lm2#L19596):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_float32(input_bson input_key input_key_length input_view)
   ```
 
   **Реализация C:** [bson-vector.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-643)
@@ -895,12 +895,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613)
+- [`document.bson\bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613)
 
   **Форма вызова [`bson_append_array_from_vector_int8`](../../docs/core_catalog/bindings/document.lm2#L19613):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_int8(input_bson input_key input_key_length input_view)
   ```
 
   **Реализация C:** [bson-vector.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-629)
@@ -913,12 +913,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630)
+- [`document.bson\bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630)
 
   **Форма вызова [`bson_append_array_from_vector_packed_bit`](../../docs/core_catalog/bindings/document.lm2#L19630):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
+  document.bson\mongo_c_driver\bson_append_array_from_vector_packed_bit(input_bson input_key input_key_length input_view)
   ```
 
   **Реализация C:** [bson-vector.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-660)
@@ -931,12 +931,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905)
+- [`document.bson\bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905)
 
   **Форма вызова [`bson_append_vector_float32_from_array`](../../docs/core_catalog/bindings/document.lm2#L19905):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_float32_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **Реализация C:** [bson-vector.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-458)
@@ -949,12 +949,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047)
+- [`document.bson\bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047)
 
   **Форма вызова [`bson_append_vector_float32_uninit`](../../docs/core_catalog/bindings/document.lm2#L20047):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_float32_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **Реализация C:** [bson-vector.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-321)
@@ -967,12 +967,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917)
+- [`document.bson\bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917)
 
   **Форма вызова [`bson_append_vector_int8_from_array`](../../docs/core_catalog/bindings/document.lm2#L19917):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_int8_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **Реализация C:** [bson-vector.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-406)
@@ -985,12 +985,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066)
+- [`document.bson\bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066)
 
   **Форма вызова [`bson_append_vector_int8_uninit`](../../docs/core_catalog/bindings/document.lm2#L20066):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_int8_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **Реализация C:** [bson-vector.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-296)
@@ -1003,12 +1003,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929)
+- [`document.bson\bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929)
 
   **Форма вызова [`bson_append_vector_packed_bit_from_array`](../../docs/core_catalog/bindings/document.lm2#L19929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
+  document.bson\mongo_c_driver\bson_append_vector_packed_bit_from_array(input_bson input_key input_key_length input_iter input_error)
   ```
 
   **Реализация C:** [bson-vector.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-500)
@@ -1021,12 +1021,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085)
+- [`document.bson\bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085)
 
   **Форма вызова [`bson_append_vector_packed_bit_uninit`](../../docs/core_catalog/bindings/document.lm2#L20085):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
+  document.bson\mongo_c_driver\bson_append_vector_packed_bit_uninit(input_bson input_key input_key_length input_element_count input_view_out)
   ```
 
   **Реализация C:** [bson-vector.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-346)
@@ -1039,12 +1039,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220)
+- [`document.bson\bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220)
 
   **Форма вызова [`bson_vector_float32_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20220):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **Реализация C:** [bson-vector.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-139)
@@ -1057,12 +1057,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260)
+- [`document.bson\bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260)
 
   **Форма вызова [`bson_vector_float32_view_init`](../../docs/core_catalog/bindings/document.lm2#L20260):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_float32_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **Реализация C:** [bson-vector.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-121)
@@ -1075,12 +1075,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275)
+- [`document.bson\bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275)
 
   **Форма вызова [`bson_vector_int8_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20275):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   <a id="worked-capi_3d8c9848db716794"></a>
@@ -1090,7 +1090,7 @@ Array builder добавляет элементы в порядке вызово
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
+  flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_const_view_init(view_out binary_data binary_data_len)
   if: flag
       matches += 1
   ```
@@ -1107,12 +1107,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315)
+- [`document.bson\bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315)
 
   **Форма вызова [`bson_vector_int8_view_init`](../../docs/core_catalog/bindings/document.lm2#L20315):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_int8_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **Реализация C:** [bson-vector.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-83)
@@ -1125,12 +1125,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330)
+- [`document.bson\bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_init`](../../docs/core_catalog/bindings/document.lm2#L20330):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **Реализация C:** [bson-vector.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-179)
@@ -1143,12 +1143,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370)
+- [`document.bson\bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370)
 
   **Форма вызова [`bson_vector_packed_bit_view_init`](../../docs/core_catalog/bindings/document.lm2#L20370):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_init(input_view_out input_binary_data input_binary_data_len)
   ```
 
   **Реализация C:** [bson-vector.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-159)
@@ -1169,12 +1169,12 @@ Array builder добавляет элементы в порядке вызово
 | `key`, `key_length` | Имя поля и длина имени в байтах; key_length допускает −1 для строки с NUL. dotkey задаёт путь для поиска потомка, first_exclude — первый исключаемый ключ при копировании. |
 | `child`, `value`, `array` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 
-- [`document\bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961)
+- [`document.bson\bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961)
 
   **Форма вызова [`bson_append_array`](../../docs/core_catalog/bindings/document.lm2#L19961):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
+  document.bson\mongo_c_driver\bson_append_array(input_bson input_key input_key_length input_array)
   ```
 
   **Реализация C:** [bson.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-659)
@@ -1187,7 +1187,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
+- [`document.bson\bson_append_array_begin`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_86d8096c51438810)
 
   **Форма вызова `bson_append_array_begin`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -1201,7 +1201,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012)
+- [`document.bson\bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012)
 
   **Фрагмент исходного примера:**
 
@@ -1226,7 +1226,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_append_array_builder_begin`](../../docs/core_catalog/bindings/document.lm2#L20012):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_array_builder_begin(input_bson input_key input_key_length input_child)
   ```
 
   **Реализация C:** [bson.c:2854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2854)
@@ -1239,7 +1239,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178)
+- [`document.bson\bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178)
 
   **Фрагмент исходного примера:**
 
@@ -1264,7 +1264,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_append_array_builder_end`](../../docs/core_catalog/bindings/document.lm2#L20178):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_array_builder_end(input_bson input_child)
   ```
 
   **Реализация C:** [bson.c:2869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2869)
@@ -1277,12 +1277,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198)
+- [`document.bson\bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198)
 
   **Форма вызова [`bson_append_array_end`](../../docs/core_catalog/bindings/document.lm2#L21198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_array_end(input_bson input_child)
   ```
 
   <a id="worked-capi_cee4358a3d95c185"></a>
@@ -1292,7 +1292,7 @@ Array builder добавляет элементы в порядке вызово
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_append_array_end(bson child)
+  flag :native_bool document.bson\mongo_c_driver\bson_append_array_end(bson child)
   if: flag
       matches += 1
   ```
@@ -1309,12 +1309,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836)
+- [`document.bson\bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836)
 
   **Форма вызова [`bson_append_array_unsafe_begin`](../../docs/core_catalog/bindings/document.lm2#L19836):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_array_unsafe_begin(input_bson input_key input_key_length input_child)
   ```
 
   **Реализация C:** [bson.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-528)
@@ -1327,12 +1327,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976)
+- [`document.bson\bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976)
 
   **Форма вызова [`bson_append_document`](../../docs/core_catalog/bindings/document.lm2#L19976):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_document(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1119)
@@ -1345,7 +1345,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844)
+- [`document.bson\bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844)
 
   **Фрагмент исходного примера:**
 
@@ -1370,7 +1370,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_append_document_begin`](../../docs/core_catalog/bindings/document.lm2#L19844):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
+  document.bson\mongo_c_driver\bson_append_document_begin(input_bson input_key input_key_length input_child)
   ```
 
   **Реализация C:** [bson.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-596)
@@ -1383,7 +1383,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204)
+- [`document.bson\bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204)
 
   **Фрагмент исходного примера:**
 
@@ -1408,7 +1408,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_append_document_end`](../../docs/core_catalog/bindings/document.lm2#L21204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
+  document.bson\mongo_c_driver\bson_append_document_end(input_bson input_child)
   ```
 
   **Реализация C:** [bson.c:629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-629)
@@ -1430,12 +1430,12 @@ Array builder добавляет элементы в порядке вызово
 | `value`, `scope`, `iter` | Добавляемое значение, готовый массив/документ или дочерний документ для пары begin/end. Child строится в памяти родителя и завершается соответствующим end. |
 | `length`, `binary`, `subtype`, `javascript`, `oid`, `regex`, `options`, `regex_length` | Содержимое выбранного BSON-типа: binary с subtype и длиной, ObjectId, regex с опциями или timestamp из секунд и increment. |
 
-- [`document\bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558)
+- [`document.bson\bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558)
 
   **Форма вызова [`bson_append_binary`](../../docs/core_catalog/bindings/document.lm2#L19558):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_append_binary(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   **Реализация C:** [bson.c:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-804)
@@ -1448,12 +1448,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579)
+- [`document.bson\bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579)
 
   **Форма вызова [`bson_append_binary_uninit`](../../docs/core_catalog/bindings/document.lm2#L19579):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
+  document.bson\mongo_c_driver\bson_append_binary_uninit(input_bson input_key input_key_length input_subtype input_binary input_length)
   ```
 
   **Реализация C:** [bson.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-844)
@@ -1466,12 +1466,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818)
+- [`document.bson\bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818)
 
   **Форма вызова [`bson_append_bool`](../../docs/core_catalog/bindings/document.lm2#L19818):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_bool(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-879)
@@ -1484,12 +1484,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646)
+- [`document.bson\bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646)
 
   **Форма вызова [`bson_append_code`](../../docs/core_catalog/bindings/document.lm2#L19646):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
+  document.bson\mongo_c_driver\bson_append_code(input_bson input_key input_key_length input_javascript)
   ```
 
   **Реализация C:** [bson.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-931)
@@ -1502,12 +1502,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746)
+- [`document.bson\bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746)
 
   **Форма вызова [`bson_append_code_with_scope`](../../docs/core_catalog/bindings/document.lm2#L19746):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
+  document.bson\mongo_c_driver\bson_append_code_with_scope(input_bson input_key input_key_length input_javascript input_scope)
   ```
 
   **Реализация C:** [bson.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-984)
@@ -1520,12 +1520,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794)
+- [`document.bson\bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794)
 
   **Форма вызова [`bson_append_date_time`](../../docs/core_catalog/bindings/document.lm2#L19794):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_date_time(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1695)
@@ -1538,12 +1538,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728)
+- [`document.bson\bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728)
 
   **Форма вызова [`bson_append_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L19728):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
+  document.bson\mongo_c_driver\bson_append_dbpointer(input_bson input_key input_key_length input_collection input_oid)
   ```
 
   **Реализация C:** [bson.c:1057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1057)
@@ -1556,12 +1556,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860)
+- [`document.bson\bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860)
 
   **Форма вызова [`bson_append_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_decimal128(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1225)
@@ -1574,12 +1574,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762)
+- [`document.bson\bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762)
 
   **Форма вызова [`bson_append_double`](../../docs/core_catalog/bindings/document.lm2#L19762):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_double(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1147)
@@ -1592,7 +1592,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778)
+- [`document.bson\bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778)
 
   **Фрагмент исходного примера:**
 
@@ -1617,7 +1617,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_append_int32`](../../docs/core_catalog/bindings/document.lm2#L19778):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_int32(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1173)
@@ -1642,17 +1642,17 @@ Array builder добавляет элементы в порядке вызово
   BsonDocument:
       return: int
       run:
-          sensorDocument :@document\bson\mongo_c_driver\bson_t document\bson\bson_new()
-          field :document\bson\mongo_c_driver\bson_iter_t
+          sensorDocument :@document.bson\mongo_c_driver\bson_t document.bson\bson_new()
+          field :document.bson\mongo_c_driver\bson_iter_t
           length :uint32_t
           Standard\assert(sensorDocument != 0)
-          Standard\assert(document\bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
-          Standard\assert(document\bson\bson_append_int32(sensorDocument, "rate", -1, 42))
-          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "rate") && document\bson\bson_iter_int32(@field) = 42)
-          Standard\assert(document\bson\bson_iter_init_find(@field, sensorDocument, "name"))
-          const: name :@char document\bson\bson_iter_utf8(@field, @length)
+          Standard\assert(document.bson\bson_append_utf8(sensorDocument, "name", -1, "north", -1))
+          Standard\assert(document.bson\bson_append_int32(sensorDocument, "rate", -1, 42))
+          Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "rate") && document.bson\bson_iter_int32(@field) = 42)
+          Standard\assert(document.bson\bson_iter_init_find(@field, sensorDocument, "name"))
+          const: name :@char document.bson\bson_iter_utf8(@field, @length)
           Standard\assert(length = 5 && Standard\strcmp(name, "north") = 0)
-          document\bson\bson_destroy(sensorDocument)
+          document.bson\bson_destroy(sensorDocument)
           Standard\puts("BSON sensor north: rate 42")
           return: 0
   ```
@@ -1661,12 +1661,12 @@ Array builder добавляет элементы в порядке вызово
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_bson_document.lm3&lang=ru&ref=main#line-1)
 
-- [`document\bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802)
+- [`document.bson\bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802)
 
   **Форма вызова [`bson_append_int64`](../../docs/core_catalog/bindings/document.lm2#L19802):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_int64(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1199)
@@ -1679,12 +1679,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884)
+- [`document.bson\bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884)
 
   **Форма вызова [`bson_append_iter`](../../docs/core_catalog/bindings/document.lm2#L19884):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
+  document.bson\mongo_c_driver\bson_append_iter(input_bson input_key input_key_length input_iter)
   ```
 
   **Реализация C:** [bson.c:1254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1254)
@@ -1697,12 +1697,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510)
+- [`document.bson\bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510)
 
   **Форма вызова [`bson_append_maxkey`](../../docs/core_catalog/bindings/document.lm2#L19510):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_maxkey(input_bson input_key input_key_length)
   ```
 
   **Реализация C:** [bson.c:1406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1406)
@@ -1715,12 +1715,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517)
+- [`document.bson\bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517)
 
   **Форма вызова [`bson_append_minkey`](../../docs/core_catalog/bindings/document.lm2#L19517):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_minkey(input_bson input_key input_key_length)
   ```
 
   **Реализация C:** [bson.c:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1429)
@@ -1733,12 +1733,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524)
+- [`document.bson\bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524)
 
   **Форма вызова [`bson_append_now_utc`](../../docs/core_catalog/bindings/document.lm2#L19524):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_now_utc(input_bson input_key input_key_length)
   ```
 
   **Реализация C:** [bson.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1684)
@@ -1751,12 +1751,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531)
+- [`document.bson\bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531)
 
   **Форма вызова [`bson_append_null`](../../docs/core_catalog/bindings/document.lm2#L19531):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_null(input_bson input_key input_key_length)
   ```
 
   <a id="worked-capi_63bbe01d450d0ecc"></a>
@@ -1766,7 +1766,7 @@ Array builder добавляет элементы в порядке вызово
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_append_null(bson key key_length)
+  flag :native_bool document.bson\mongo_c_driver\bson_append_null(bson key key_length)
   if: flag
       matches += 1
   ```
@@ -1783,12 +1783,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945)
+- [`document.bson\bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945)
 
   **Форма вызова [`bson_append_oid`](../../docs/core_catalog/bindings/document.lm2#L19945):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
+  document.bson\mongo_c_driver\bson_append_oid(input_bson input_key input_key_length input_oid)
   ```
 
   **Реализация C:** [bson.c:1475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1475)
@@ -1801,12 +1801,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663)
+- [`document.bson\bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663)
 
   **Форма вызова [`bson_append_regex`](../../docs/core_catalog/bindings/document.lm2#L19663):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
+  document.bson\mongo_c_driver\bson_append_regex(input_bson input_key input_key_length input_regex input_options)
   ```
 
   **Реализация C:** [bson.c:1500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1500)
@@ -1819,12 +1819,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710)
+- [`document.bson\bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710)
 
   **Форма вызова [`bson_append_regex_w_len`](../../docs/core_catalog/bindings/document.lm2#L19710):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
+  document.bson\mongo_c_driver\bson_append_regex_w_len(input_bson input_key input_key_length input_regex input_regex_length input_options)
   ```
 
   **Реализация C:** [bson.c:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1507)
@@ -1837,12 +1837,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681)
+- [`document.bson\bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681)
 
   **Форма вызова [`bson_append_symbol`](../../docs/core_catalog/bindings/document.lm2#L19681):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
+  document.bson\mongo_c_driver\bson_append_symbol(input_bson input_key input_key_length input_value input_length)
   ```
 
   **Реализация C:** [bson.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1598)
@@ -1855,12 +1855,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101)
+- [`document.bson\bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101)
 
   **Форма вызова [`bson_append_time_t`](../../docs/core_catalog/bindings/document.lm2#L20101):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_time_t(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1642)
@@ -1873,12 +1873,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118)
+- [`document.bson\bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118)
 
   **Форма вызова [`bson_append_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20118):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_append_timestamp(input_bson input_key input_key_length input_timestamp input_increment)
   ```
 
   **Реализация C:** [bson.c:1658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1658)
@@ -1891,12 +1891,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028)
+- [`document.bson\bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028)
 
   **Форма вызова [`bson_append_timeval`](../../docs/core_catalog/bindings/document.lm2#L20028):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_timeval(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1721)
@@ -1909,12 +1909,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538)
+- [`document.bson\bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538)
 
   **Форма вызова [`bson_append_undefined`](../../docs/core_catalog/bindings/document.lm2#L19538):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
+  document.bson\mongo_c_driver\bson_append_undefined(input_bson input_key input_key_length)
   ```
 
   **Реализация C:** [bson.c:1735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1735)
@@ -1927,12 +1927,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690)
+- [`document.bson\bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690)
 
   **Форма вызова [`bson_append_utf8`](../../docs/core_catalog/bindings/document.lm2#L19690):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
+  document.bson\mongo_c_driver\bson_append_utf8(input_bson input_key input_key_length input_value input_length)
   ```
 
   **Реализация C:** [bson.c:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1554)
@@ -1945,12 +1945,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994)
+- [`document.bson\bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994)
 
   **Форма вызова [`bson_append_value`](../../docs/core_catalog/bindings/document.lm2#L19994):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
+  document.bson\mongo_c_driver\bson_append_value(input_bson input_key input_key_length input_value)
   ```
 
   **Реализация C:** [bson.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1758)
@@ -1972,12 +1972,12 @@ Array builder добавляет элементы в порядке вызово
 | `data`, `src`, `dst`, `length`, `buf`, `str`, `len`, `size` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `error`, `allow_multiple`, `fd`, `close_on_destroy`, `realloc_func`, `realloc_func_ctx`, `flags`, `mode` | Режим чтения/JSON-вывода, предел длины, диагностика и callbacks памяти. close_on_destroy определяет закрытие файлового дескриптора вместе с reader. |
 
-- [`document\bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192)
+- [`document.bson\bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192)
 
   **Форма вызова [`bson_concat`](../../docs/core_catalog/bindings/document.lm2#L20192):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_concat(input_dst input_src)
+  document.bson\mongo_c_driver\bson_concat(input_dst input_src)
   ```
 
   **Реализация C:** [bson.c:2521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2521)
@@ -1990,12 +1990,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033)
+- [`document.bson\bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033)
 
   **Форма вызова [`bson_context_new`](../../docs/core_catalog/bindings/document.lm2#L18033):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_new(input_flags)
+  document.bson\mongo_c_driver\bson_context_new(input_flags)
   ```
 
   **Реализация C:** [bson-context.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-312)
@@ -2008,12 +2008,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588)
+- [`document.bson\bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588)
 
   **Форма вызова [`bson_copy`](../../docs/core_catalog/bindings/document.lm2#L21588):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy(input_bson)
+  document.bson\mongo_c_driver\bson_copy(input_bson)
   ```
 
   **Реализация C:** [bson.c:2067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2067)
@@ -2026,12 +2026,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737)
+- [`document.bson\bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737)
 
   **Форма вызова [`bson_copy_to`](../../docs/core_catalog/bindings/document.lm2#L20737):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to(input_src input_dst)
+  document.bson\mongo_c_driver\bson_copy_to(input_src input_dst)
   ```
 
   **Реализация C:** [bson.c:2079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2079)
@@ -2044,7 +2044,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
+- [`document.bson\bson_copy_to_excluding_noinit`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_41cb49475db49c0b)
 
   **Форма вызова `bson_copy_to_excluding_noinit`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2058,12 +2058,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754)
+- [`document.bson\bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754)
 
   **Форма вызова [`bson_copy_to_excluding_noinit_va`](../../docs/core_catalog/bindings/document.lm2#L20754):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
+  document.bson\mongo_c_driver\bson_copy_to_excluding_noinit_va(input_src input_dst input_first_exclude input_args)
   ```
 
   **Реализация C:** [bson.c:2137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2137)
@@ -2076,7 +2076,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183)
+- [`document.bson\bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183)
 
   **Фрагмент исходного примера:**
 
@@ -2101,7 +2101,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_init`](../../docs/core_catalog/bindings/document.lm2#L21183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init(input_b)
+  document.bson\mongo_c_driver\bson_init(input_b)
   ```
 
   **Реализация C:** [bson.c:1857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1857)
@@ -2114,12 +2114,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136)
+- [`document.bson\bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136)
 
   **Форма вызова [`bson_init_from_json`](../../docs/core_catalog/bindings/document.lm2#L20136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
+  document.bson\mongo_c_driver\bson_init_from_json(input_bson input_data input_len input_error)
   ```
 
   **Реализация C:** [bson-json.c:2304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2304)
@@ -2132,12 +2132,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150)
+- [`document.bson\bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150)
 
   **Форма вызова [`bson_init_static`](../../docs/core_catalog/bindings/document.lm2#L20150):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
+  document.bson\mongo_c_driver\bson_init_static(input_b input_data input_length)
   ```
 
   **Реализация C:** [bson.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1893)
@@ -2150,12 +2150,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310)
+- [`document.bson\bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310)
 
   **Форма вызова [`bson_iter_init`](../../docs/core_catalog/bindings/document.lm2#L19310):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
+  document.bson\mongo_c_driver\bson_iter_init(input_iter input_bson)
   ```
 
   **Реализация C:** [bson-iter.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-47)
@@ -2168,12 +2168,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325)
+- [`document.bson\bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325)
 
   **Форма вызова [`bson_iter_init_find`](../../docs/core_catalog/bindings/document.lm2#L19325):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
+  document.bson\mongo_c_driver\bson_iter_init_find(input_iter input_bson input_key)
   ```
 
   **Реализация C:** [bson-iter.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-206)
@@ -2186,12 +2186,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333)
+- [`document.bson\bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333)
 
   **Форма вызова [`bson_iter_init_find_case`](../../docs/core_catalog/bindings/document.lm2#L19333):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
+  document.bson\mongo_c_driver\bson_iter_init_find_case(input_iter input_bson input_key)
   ```
 
   **Реализация C:** [bson-iter.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-266)
@@ -2204,12 +2204,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350)
+- [`document.bson\bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350)
 
   **Форма вызова [`bson_iter_init_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19350):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
+  document.bson\mongo_c_driver\bson_iter_init_find_w_len(input_iter input_bson input_key input_keylen)
   ```
 
   **Реализация C:** [bson-iter.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-236)
@@ -2222,12 +2222,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198)
+- [`document.bson\bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198)
 
   **Форма вызова [`bson_iter_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19198):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
+  document.bson\mongo_c_driver\bson_iter_init_from_data(input_iter input_data input_length)
   ```
 
   **Реализация C:** [bson-iter.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-92)
@@ -2240,12 +2240,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216)
+- [`document.bson\bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216)
 
   **Форма вызова [`bson_iter_init_from_data_at_offset`](../../docs/core_catalog/bindings/document.lm2#L19216):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
+  document.bson\mongo_c_driver\bson_iter_init_from_data_at_offset(input_iter input_data input_length input_offset input_keylen)
   ```
 
   **Реализация C:** [bson-iter.c:2590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2590)
@@ -2258,12 +2258,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680)
+- [`document.bson\bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680)
 
   **Форма вызова [`bson_json_data_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18680):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
+  document.bson\mongo_c_driver\bson_json_data_reader_new(input_allow_multiple input_size)
   ```
 
   **Реализация C:** [bson-json.c:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2247)
@@ -2276,12 +2276,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256)
+- [`document.bson\bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256)
 
   **Форма вызова [`bson_json_opts_new`](../../docs/core_catalog/bindings/document.lm2#L18256):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
+  document.bson\mongo_c_driver\bson_json_opts_new(input_mode input_max_len)
   ```
 
   **Реализация C:** [bson-json.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-404)
@@ -2294,12 +2294,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698)
+- [`document.bson\bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698)
 
   **Форма вызова [`bson_json_reader_new`](../../docs/core_catalog/bindings/document.lm2#L18698):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
+  document.bson\mongo_c_driver\bson_json_reader_new(input_data input_cb input_dcb input_allow_multiple input_buf_size)
   ```
 
   **Реализация C:** [bson-json.c:2133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2133)
@@ -2312,12 +2312,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642)
+- [`document.bson\bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642)
 
   **Форма вызова [`bson_json_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18642):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
+  document.bson\mongo_c_driver\bson_json_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   **Реализация C:** [bson-json.c:2382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2382)
@@ -2330,12 +2330,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503)
+- [`document.bson\bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503)
 
   **Форма вызова [`bson_json_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18503):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
+  document.bson\mongo_c_driver\bson_json_reader_new_from_file(input_filename input_error)
   ```
 
   **Реализация C:** [bson-json.c:2399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2399)
@@ -2348,7 +2348,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009)
+- [`document.bson\bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009)
 
   bson_new:
 
@@ -2357,7 +2357,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_new`](../../docs/core_catalog/bindings/document.lm2#L21009):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new()
+  document.bson\mongo_c_driver\bson_new()
   ```
 
   <details>
@@ -2377,12 +2377,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842)
+- [`document.bson\bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842)
 
   **Форма вызова [`bson_new_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L20842):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
+  document.bson\mongo_c_driver\bson_new_from_buffer(input_buf input_buf_len input_realloc_func input_realloc_func_ctx)
   ```
 
   **Реализация C:** [bson.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2016)
@@ -2395,12 +2395,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630)
+- [`document.bson\bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630)
 
   **Форма вызова [`bson_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18630):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_data(input_data input_length)
+  document.bson\mongo_c_driver\bson_new_from_data(input_data input_length)
   ```
 
   **Реализация C:** [bson.c:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1991)
@@ -2413,12 +2413,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607)
+- [`document.bson\bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607)
 
   **Форма вызова [`bson_new_from_json`](../../docs/core_catalog/bindings/document.lm2#L18607):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
+  document.bson\mongo_c_driver\bson_new_from_json(input_data input_len input_error)
   ```
 
   **Реализация C:** [bson-json.c:2270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2270)
@@ -2431,12 +2431,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661)
+- [`document.bson\bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661)
 
   **Форма вызова [`bson_oid_copy`](../../docs/core_catalog/bindings/document.lm2#L20661):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
+  document.bson\mongo_c_driver\bson_oid_copy(input_src input_dst)
   ```
 
   **Реализация C:** [bson-oid.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-213)
@@ -2449,14 +2449,14 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670)
+- [`document.bson\bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670)
 
   bson_oid_copy_unsafe:
 
   **Форма вызова [`bson_oid_copy_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20670):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
+  document.bson\mongo_c_driver\bson_oid_copy_unsafe(input_src input_dst)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-135) · [LMX adapter: document.lm2:20655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20655)
@@ -2469,12 +2469,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462)
+- [`document.bson\bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462)
 
   **Форма вызова [`bson_oid_init`](../../docs/core_catalog/bindings/document.lm2#L19462):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init(input_oid input_context)
+  document.bson\mongo_c_driver\bson_oid_init(input_oid input_context)
   ```
 
   **Реализация C:** [bson-oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-82)
@@ -2487,12 +2487,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451)
+- [`document.bson\bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451)
 
   **Форма вызова [`bson_oid_init_from_data`](../../docs/core_catalog/bindings/document.lm2#L19451):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
+  document.bson\mongo_c_driver\bson_oid_init_from_data(input_oid input_data)
   ```
 
   **Реализация C:** [bson-oid.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-103)
@@ -2505,12 +2505,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430)
+- [`document.bson\bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430)
 
   **Форма вызова [`bson_oid_init_from_string`](../../docs/core_catalog/bindings/document.lm2#L19430):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_init_from_string(input_oid input_str)
   ```
 
   **Реализация C:** [bson-oid.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-114)
@@ -2523,14 +2523,14 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440)
+- [`document.bson\bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440)
 
   bson_oid_init_from_string_unsafe:
 
   **Форма вызова [`bson_oid_init_from_string_unsafe`](../../docs/core_catalog/bindings/document.lm2#L19440):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_init_from_string_unsafe(input_oid input_str)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-211) · [LMX adapter: document.lm2:19424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-19424)
@@ -2543,12 +2543,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619)
+- [`document.bson\bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619)
 
   **Форма вызова [`bson_reader_new_from_data`](../../docs/core_catalog/bindings/document.lm2#L18619):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
+  document.bson\mongo_c_driver\bson_reader_new_from_data(input_data input_length)
   ```
 
   **Реализация C:** [bson-reader.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-521)
@@ -2561,12 +2561,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653)
+- [`document.bson\bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653)
 
   **Форма вызова [`bson_reader_new_from_fd`](../../docs/core_catalog/bindings/document.lm2#L18653):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
+  document.bson\mongo_c_driver\bson_reader_new_from_fd(input_fd input_close_on_destroy)
   ```
 
   **Реализация C:** [bson-reader.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-292)
@@ -2579,12 +2579,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515)
+- [`document.bson\bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515)
 
   **Форма вызова [`bson_reader_new_from_file`](../../docs/core_catalog/bindings/document.lm2#L18515):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
+  document.bson\mongo_c_driver\bson_reader_new_from_file(input_path input_error)
   ```
 
   **Реализация C:** [bson-reader.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-768)
@@ -2597,7 +2597,7 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716)
+- [`document.bson\bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716)
 
   --------------------------------------------------------------------------
 
@@ -2612,7 +2612,7 @@ Array builder добавляет элементы в порядке вызово
   **Форма вызова [`bson_reader_new_from_handle`](../../docs/core_catalog/bindings/document.lm2#L18716):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
+  document.bson\mongo_c_driver\bson_reader_new_from_handle(input_handle input_rf input_df)
   ```
 
   <details>
@@ -2637,12 +2637,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188)
+- [`document.bson\bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188)
 
   **Форма вызова [`bson_reinit`](../../docs/core_catalog/bindings/document.lm2#L21188):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reinit(input_b)
+  document.bson\mongo_c_driver\bson_reinit(input_b)
   ```
 
   **Реализация C:** [bson.c:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-1874)
@@ -2655,12 +2655,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691)
+- [`document.bson\bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691)
 
   **Форма вызова [`bson_sized_new`](../../docs/core_catalog/bindings/document.lm2#L21691):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_sized_new(input_size)
+  document.bson\mongo_c_driver\bson_sized_new(input_size)
   ```
 
   <a id="worked-capi_3e2380ee66efd6c6"></a>
@@ -2669,7 +2669,7 @@ Array builder добавляет элементы в порядке вызово
   Сохраним адрес, возвращённый `bson_sized_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\bson\mongo_c_driver\bson_t document\bson\mongo_c_driver\bson_sized_new(size)
+  address :@document.bson\mongo_c_driver\bson_t document.bson\mongo_c_driver\bson_sized_new(size)
   hasAddress :int (address != 0)
   ```
 
@@ -2685,12 +2685,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826)
+- [`document.bson\bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826)
 
   **Форма вызова [`bson_value_copy`](../../docs/core_catalog/bindings/document.lm2#L20826):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_copy(input_src input_dst)
+  document.bson\mongo_c_driver\bson_value_copy(input_src input_dst)
   ```
 
   **Реализация C:** [bson-value.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=ru#line-29)
@@ -2703,12 +2703,12 @@ Array builder добавляет элементы в порядке вызово
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860)
+- [`document.bson\bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860)
 
   **Форма вызова [`bson_writer_new`](../../docs/core_catalog/bindings/document.lm2#L20860):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
+  document.bson\mongo_c_driver\bson_writer_new(input_buf input_buflen input_offset input_realloc_func input_realloc_func_ctx)
   ```
 
   **Реализация C:** [bson-writer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-62)
@@ -2734,12 +2734,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | `length`, `data`, `len` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `opts`, `error` | Режим чтения/JSON-вывода, предел длины, диагностика и callbacks памяти. close_on_destroy определяет закрытие файлового дескриптора вместе с reader. |
 
-- [`document\bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767)
+- [`document.bson\bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767)
 
   **Форма вызова [`bson_array_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20767):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_canonical_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2477)
@@ -2752,12 +2752,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774)
+- [`document.bson\bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774)
 
   **Форма вызова [`bson_array_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20774):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_legacy_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2461)
@@ -2770,7 +2770,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781)
+- [`document.bson\bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781)
 
   **Фрагмент исходного примера:**
 
@@ -2795,7 +2795,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_array_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20781):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_array_as_relaxed_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2469)
@@ -2808,7 +2808,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787)
+- [`document.bson\bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787)
 
   **Фрагмент исходного примера:**
 
@@ -2833,7 +2833,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_as_canonical_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20787):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_canonical_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2437)
@@ -2846,12 +2846,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813)
+- [`document.bson\bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813)
 
   **Форма вызова [`bson_as_json_with_opts`](../../docs/core_catalog/bindings/document.lm2#L20813):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
+  document.bson\mongo_c_driver\bson_as_json_with_opts(input_bson input_length input_opts)
   ```
 
   **Реализация C:** [bson.c:2400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2400)
@@ -2864,12 +2864,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793)
+- [`document.bson\bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793)
 
   **Форма вызова [`bson_as_legacy_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20793):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_legacy_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2445)
@@ -2882,7 +2882,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799)
+- [`document.bson\bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799)
 
   **Фрагмент исходного примера:**
 
@@ -2907,7 +2907,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_as_relaxed_extended_json`](../../docs/core_catalog/bindings/document.lm2#L20799):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
+  document.bson\mongo_c_driver\bson_as_relaxed_extended_json(input_bson input_length)
   ```
 
   **Реализация C:** [bson.c:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2453)
@@ -2920,12 +2920,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403)
+- [`document.bson\bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403)
 
   **Форма вызова [`bson_json_data_reader_ingest`](../../docs/core_catalog/bindings/document.lm2#L19403):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
+  document.bson\mongo_c_driver\bson_json_data_reader_ingest(input_reader input_data input_len)
   ```
 
   **Реализация C:** [bson-json.c:2257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2257)
@@ -2938,12 +2938,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141)
+- [`document.bson\bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141)
 
   **Форма вызова [`bson_json_opts_destroy`](../../docs/core_catalog/bindings/document.lm2#L21141):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
+  document.bson\mongo_c_driver\bson_json_opts_destroy(input_opts)
   ```
 
   **Реализация C:** [bson-json.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-419)
@@ -2956,12 +2956,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390)
+- [`document.bson\bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390)
 
   **Форма вызова [`bson_json_opts_set_outermost_array`](../../docs/core_catalog/bindings/document.lm2#L19390):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
+  document.bson\mongo_c_driver\bson_json_opts_set_outermost_array(input_opts input_is_outermost_array)
   ```
 
   **Реализация C:** [bson-json.c:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2213)
@@ -2974,12 +2974,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150)
+- [`document.bson\bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150)
 
   **Форма вызова [`bson_json_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21150):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
+  document.bson\mongo_c_driver\bson_json_reader_destroy(input_reader)
   ```
 
   **Реализация C:** [bson-json.c:2166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2166)
@@ -2992,12 +2992,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419)
+- [`document.bson\bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419)
 
   **Форма вызова [`bson_json_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19419):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
+  document.bson\mongo_c_driver\bson_json_reader_read(input_reader input_bson input_error)
   ```
 
   **Реализация C:** [bson-json.c:2040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-json.c&lang=ru#line-2040)
@@ -3010,12 +3010,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473)
+- [`document.bson\bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473)
 
   **Форма вызова [`bson_reader_set_destroy_func`](../../docs/core_catalog/bindings/document.lm2#L19473):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
+  document.bson\mongo_c_driver\bson_reader_set_destroy_func(input_reader input_func)
   ```
 
   **Реализация C:** [bson-reader.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-366)
@@ -3028,12 +3028,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484)
+- [`document.bson\bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484)
 
   **Форма вызова [`bson_reader_set_read_func`](../../docs/core_catalog/bindings/document.lm2#L19484):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
+  document.bson\mongo_c_driver\bson_reader_set_read_func(input_reader input_func)
   ```
 
   **Реализация C:** [bson-reader.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-335)
@@ -3046,12 +3046,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477)
+- [`document.bson\bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477)
 
   **Форма вызова [`bson_utf8_escape_for_json`](../../docs/core_catalog/bindings/document.lm2#L18477):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
+  document.bson\mongo_c_driver\bson_utf8_escape_for_json(input_utf8 input_utf8_len)
   ```
 
   <a id="worked-capi_938bc0703f6911dc"></a>
@@ -3060,7 +3060,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним адрес, возвращённый `bson_utf8_escape_for_json`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char document\bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
+  address :@char document.bson\mongo_c_driver\bson_utf8_escape_for_json(utf8 utf8_len)
   hasAddress :int (address != 0)
   ```
 
@@ -3082,12 +3082,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | --- | --- |
 | `oid`, `oid1`, `oid2`, `dec`, `str`, `string`, `len`, `length` | ObjectId или Decimal128 и их текстовое представление. ObjectId записывается 24 шестнадцатеричными символами; функции сравнения получают два OID. |
 
-- [`document\bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490)
+- [`document.bson\bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490)
 
   **Форма вызова [`bson_decimal128_from_string`](../../docs/core_catalog/bindings/document.lm2#L18490):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
+  document.bson\mongo_c_driver\bson_decimal128_from_string(input_string input_dec)
   ```
 
   **Реализация C:** [bson-decimal128.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-448)
@@ -3100,12 +3100,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465)
+- [`document.bson\bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465)
 
   **Форма вызова [`bson_decimal128_from_string_w_len`](../../docs/core_catalog/bindings/document.lm2#L18465):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
+  document.bson\mongo_c_driver\bson_decimal128_from_string_w_len(input_string input_len input_dec)
   ```
 
   **Реализация C:** [bson-decimal128.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-481)
@@ -3118,12 +3118,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423)
+- [`document.bson\bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423)
 
   **Форма вызова [`bson_decimal128_to_string`](../../docs/core_catalog/bindings/document.lm2#L20423):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
+  document.bson\mongo_c_driver\bson_decimal128_to_string(input_dec input_str)
   ```
 
   **Реализация C:** [bson-decimal128.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-decimal128.c&lang=ru#line-131)
@@ -3136,12 +3136,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483)
+- [`document.bson\bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483)
 
   **Форма вызова [`bson_oid_compare`](../../docs/core_catalog/bindings/document.lm2#L21483):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_compare(input_oid1 input_oid2)
   ```
 
   **Реализация C:** [bson-oid.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-191)
@@ -3154,7 +3154,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494)
+- [`document.bson\bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494)
 
   bson_oid_compare_unsafe:
 
@@ -3164,7 +3164,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_oid_compare_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21494):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_compare_unsafe(input_oid1 input_oid2)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-71) · [LMX adapter: document.lm2:21477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21477)
@@ -3177,12 +3177,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504)
+- [`document.bson\bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504)
 
   **Форма вызова [`bson_oid_equal`](../../docs/core_catalog/bindings/document.lm2#L21504):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_equal(input_oid1 input_oid2)
   ```
 
   **Реализация C:** [bson-oid.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-202)
@@ -3195,7 +3195,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514)
+- [`document.bson\bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514)
 
   bson_oid_equal_unsafe:
 
@@ -3204,7 +3204,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_oid_equal_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21514):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
+  document.bson\mongo_c_driver\bson_oid_equal_unsafe(input_oid1 input_oid2)
   ```
 
   <a id="worked-capi_4c00eede778f1dfd"></a>
@@ -3214,7 +3214,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
+  flag :native_bool document.bson\mongo_c_driver\bson_oid_equal_unsafe(oid1 oid2)
   if: flag
       matches += 1
   ```
@@ -3231,12 +3231,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523)
+- [`document.bson\bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523)
 
   **Форма вызова [`bson_oid_get_time_t`](../../docs/core_catalog/bindings/document.lm2#L21523):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
+  document.bson\mongo_c_driver\bson_oid_get_time_t(input_oid)
   ```
 
   **Реализация C:** [bson-oid.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-125)
@@ -3249,7 +3249,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530)
+- [`document.bson\bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530)
 
   bson_oid_get_time_t_unsafe:
 
@@ -3258,7 +3258,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_oid_get_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21530):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
+  document.bson\mongo_c_driver\bson_oid_get_time_t_unsafe(input_oid)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-232) · [LMX adapter: document.lm2:21518](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21518)
@@ -3271,12 +3271,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539)
+- [`document.bson\bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539)
 
   **Форма вызова [`bson_oid_hash`](../../docs/core_catalog/bindings/document.lm2#L21539):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash(input_oid)
+  document.bson\mongo_c_driver\bson_oid_hash(input_oid)
   ```
 
   **Реализация C:** [bson-oid.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-182)
@@ -3289,7 +3289,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549)
+- [`document.bson\bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549)
 
   bson_oid_hash_unsafe:
 
@@ -3298,7 +3298,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_oid_hash_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21549):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
+  document.bson\mongo_c_driver\bson_oid_hash_unsafe(input_oid)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-109) · [LMX adapter: document.lm2:21534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21534)
@@ -3311,12 +3311,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555)
+- [`document.bson\bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555)
 
   **Форма вызова [`bson_oid_is_valid`](../../docs/core_catalog/bindings/document.lm2#L18555):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
+  document.bson\mongo_c_driver\bson_oid_is_valid(input_str input_length)
   ```
 
   **Реализация C:** [bson-oid.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-224)
@@ -3329,7 +3329,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184)
+- [`document.bson\bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184)
 
   bson_oid_parse_hex_char:
 
@@ -3338,7 +3338,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_oid_parse_hex_char`](../../docs/core_catalog/bindings/document.lm2#L18184):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
+  document.bson\mongo_c_driver\bson_oid_parse_hex_char(input_hex)
   ```
 
   **Реализация в заголовке:** [bson-oid.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.h&lang=ru#line-152) · [LMX adapter: document.lm2:18175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18175)
@@ -3351,12 +3351,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650)
+- [`document.bson\bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650)
 
   **Форма вызова [`bson_oid_to_string`](../../docs/core_catalog/bindings/document.lm2#L20650):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
+  document.bson\mongo_c_driver\bson_oid_to_string(input_oid input_str)
   ```
 
   **Реализация C:** [bson-oid.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-oid.c&lang=ru#line-134)
@@ -3375,12 +3375,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | --- | --- |
 | `utf8`, `utf8_len`, `len`, `unichar`, `allow_null` | UTF-8 с длиной в байтах либо одна кодовая точка Unicode. allow_null разрешает байт NUL внутри проверяемого диапазона. |
 
-- [`document\bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269)
+- [`document.bson\bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269)
 
   **Форма вызова [`bson_utf8_from_unichar`](../../docs/core_catalog/bindings/document.lm2#L18269):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
+  document.bson\mongo_c_driver\bson_utf8_from_unichar(input_unichar input_utf8 input_len)
   ```
 
   **Реализация C:** [bson-utf8.c:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-358)
@@ -3393,12 +3393,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222)
+- [`document.bson\bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222)
 
   **Форма вызова [`bson_utf8_get_char`](../../docs/core_catalog/bindings/document.lm2#L18222):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
+  document.bson\mongo_c_driver\bson_utf8_get_char(input_utf8)
   ```
 
   **Реализация C:** [bson-utf8.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-280)
@@ -3411,12 +3411,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213)
+- [`document.bson\bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213)
 
   **Форма вызова [`bson_utf8_next_char`](../../docs/core_catalog/bindings/document.lm2#L18213):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
+  document.bson\mongo_c_driver\bson_utf8_next_char(input_utf8)
   ```
 
   **Реализация C:** [bson-utf8.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-utf8.c&lang=ru#line-321)
@@ -3429,12 +3429,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580)
+- [`document.bson\bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580)
 
   **Форма вызова [`bson_utf8_validate`](../../docs/core_catalog/bindings/document.lm2#L18580):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
+  document.bson\mongo_c_driver\bson_utf8_validate(input_utf8 input_utf8_len input_allow_null)
   ```
 
   <a id="worked-capi_8d00c5b16d2bf8be"></a>
@@ -3444,7 +3444,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
+  flag :native_bool document.bson\mongo_c_driver\bson_utf8_validate(utf8 utf8_len allow_null)
   if: flag
       matches += 1
   ```
@@ -3468,12 +3468,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 | `bson` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `view`, `v`, `value`, `key`, `vtable`, `error`, `domain`, `code` | Значение/представление BSON, ключ поиска либо таблица аллокаторов. Domain/code и format формируют диагностическую ошибку. |
 
-- [`document\bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999)
+- [`document.bson\bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999)
 
   **Форма вызова [`bson_context_get_default`](../../docs/core_catalog/bindings/document.lm2#L20999):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_get_default()
+  document.bson\mongo_c_driver\bson_context_get_default()
   ```
 
   **Реализация C:** [bson-context.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-337)
@@ -3486,12 +3486,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579)
+- [`document.bson\bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579)
 
   **Форма вызова [`bson_get_data`](../../docs/core_catalog/bindings/document.lm2#L21579):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_data(input_bson)
+  document.bson\mongo_c_driver\bson_get_data(input_bson)
   ```
 
   **Реализация C:** [bson.c:2320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2320)
@@ -3504,14 +3504,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958)
+- [`document.bson\bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958)
 
   bson_get_major_version:
 
   **Форма вызова [`bson_get_major_version`](../../docs/core_catalog/bindings/document.lm2#L20958):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_major_version()
+  document.bson\mongo_c_driver\bson_get_major_version()
   ```
 
   <details>
@@ -3531,14 +3531,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964)
+- [`document.bson\bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964)
 
   bson_get_micro_version:
 
   **Форма вызова [`bson_get_micro_version`](../../docs/core_catalog/bindings/document.lm2#L20964):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_micro_version()
+  document.bson\mongo_c_driver\bson_get_micro_version()
   ```
 
   <details>
@@ -3558,14 +3558,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970)
+- [`document.bson\bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970)
 
   bson_get_minor_version:
 
   **Форма вызова [`bson_get_minor_version`](../../docs/core_catalog/bindings/document.lm2#L20970):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_minor_version()
+  document.bson\mongo_c_driver\bson_get_minor_version()
   ```
 
   <details>
@@ -3585,7 +3585,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981)
+- [`document.bson\bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981)
 
   --------------------------------------------------------------------------
 
@@ -3599,7 +3599,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_get_monotonic_time`](../../docs/core_catalog/bindings/document.lm2#L20981):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_monotonic_time()
+  document.bson\mongo_c_driver\bson_get_monotonic_time()
   ```
 
   <details>
@@ -3623,14 +3623,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949)
+- [`document.bson\bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949)
 
   bson_get_version:
 
   **Форма вызова [`bson_get_version`](../../docs/core_catalog/bindings/document.lm2#L20949):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_get_version()
+  document.bson\mongo_c_driver\bson_get_version()
   ```
 
   <a id="worked-capi_7ee1338abd8c6261"></a>
@@ -3639,7 +3639,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   Сохраним адрес, возвращённый `bson_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\bson\mongo_c_driver\bson_get_version()
+  const: address :@char document.bson\mongo_c_driver\bson_get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -3662,12 +3662,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726)
+- [`document.bson\bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726)
 
   **Форма вызова [`bson_has_field`](../../docs/core_catalog/bindings/document.lm2#L20726):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_has_field(input_bson input_key)
+  document.bson\mongo_c_driver\bson_has_field(input_bson input_key)
   ```
 
   **Реализация C:** [bson.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2347)
@@ -3680,12 +3680,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713)
+- [`document.bson\bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713)
 
   **Форма вызова [`bson_is_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21713):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_is_power_of_two(input_v)
+  document.bson\mongo_c_driver\bson_is_power_of_two(input_v)
   ```
 
   **Реализация в заголовке:** [bson-types.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-466) · [LMX adapter: document.lm2:21708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21708)
@@ -3698,7 +3698,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472)
+- [`document.bson\bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472)
 
   --------------------------------------------------------------------------
 
@@ -3712,7 +3712,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_mem_set_vtable`](../../docs/core_catalog/bindings/document.lm2#L21472):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
+  document.bson\mongo_c_driver\bson_mem_set_vtable(input_vtable)
   ```
 
   <details>
@@ -3738,7 +3738,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703)
+- [`document.bson\bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703)
 
   bson_next_power_of_two:
 
@@ -3747,7 +3747,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
   **Форма вызова [`bson_next_power_of_two`](../../docs/core_catalog/bindings/document.lm2#L21703):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_next_power_of_two(input_v)
+  document.bson\mongo_c_driver\bson_next_power_of_two(input_v)
   ```
 
   **Реализация в заголовке:** [bson-types.h:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-types.h&lang=ru#line-448) · [LMX adapter: document.lm2:21695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21695)
@@ -3760,7 +3760,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
+- [`document.bson\bson_set_error`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_a2e8e6ae5474efe1)
 
   **Форма вызова `bson_set_error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -3774,12 +3774,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234)
+- [`document.bson\bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234)
 
   **Форма вызова [`bson_value_destroy`](../../docs/core_catalog/bindings/document.lm2#L21234):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_value_destroy(input_value)
+  document.bson\mongo_c_driver\bson_value_destroy(input_value)
   ```
 
   **Реализация C:** [bson-value.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-value.c&lang=ru#line-152)
@@ -3792,14 +3792,14 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045)
+- [`document.bson\bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045)
 
   Деталь реализации. Получите константную ссылку из неконстантной ссылки без повторной проверки.
 
   **Форма вызова [`bson_vector_binary_view_impl_as_const`](../../docs/core_catalog/bindings/document.lm2#L18045):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_binary_view_impl_as_const(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-67) · [LMX adapter: document.lm2:18038](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18038)
@@ -3812,12 +3812,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065)
+- [`document.bson\bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065)
 
   **Форма вызова [`bson_vector_float32_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18065):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_view_as_const(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-117) · [LMX adapter: document.lm2:18060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18060)
@@ -3830,12 +3830,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103)
+- [`document.bson\bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103)
 
   **Форма вызова [`bson_vector_int8_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18103):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_as_const(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-109) · [LMX adapter: document.lm2:18098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18098)
@@ -3848,12 +3848,12 @@ OID, Decimal128, строки и векторы имеют отдельные п
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151)
+- [`document.bson\bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151)
 
   **Форма вызова [`bson_vector_packed_bit_view_as_const`](../../docs/core_catalog/bindings/document.lm2#L18151):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_as_const(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-125) · [LMX adapter: document.lm2:18146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18146)
@@ -3875,7 +3875,7 @@ OID, Decimal128, строки и векторы имеют отдельные п
 BsonSeriesTwo:
     return: int
     run:
-        major :int document\bson\mongo_c_driver\bson_get_major_version()
+        major :int document.bson\mongo_c_driver\bson_get_major_version()
         return: major = 2
 ```
 
@@ -3900,12 +3900,12 @@ BsonSeriesTwo:
 | `key`, `keylen`, `dotkey` | Имя поля и длина имени в байтах; key_length допускает −1 для строки с NUL. dotkey задаёт путь для поиска потомка, first_exclude — первый исключаемый ключ при копировании. |
 | `descendant`, `child`, `visitor`, `data` | Descendant/child получают итератор найденного или вложенного поля. Visitor задаёт обработчики типов, data передаётся им как пользовательский контекст. |
 
-- [`document\bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148)
+- [`document.bson\bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148)
 
   **Форма вызова [`bson_iter_find`](../../docs/core_catalog/bindings/document.lm2#L19148):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find(input_iter input_key)
+  document.bson\mongo_c_driver\bson_iter_find(input_iter input_key)
   ```
 
   **Реализация C:** [bson-iter.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-338)
@@ -3918,12 +3918,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154)
+- [`document.bson\bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154)
 
   **Форма вызова [`bson_iter_find_case`](../../docs/core_catalog/bindings/document.lm2#L19154):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
+  document.bson\mongo_c_driver\bson_iter_find_case(input_iter input_key)
   ```
 
   **Реализация C:** [bson-iter.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-367)
@@ -3936,12 +3936,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183)
+- [`document.bson\bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183)
 
   **Форма вызова [`bson_iter_find_descendant`](../../docs/core_catalog/bindings/document.lm2#L19183):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
+  document.bson\mongo_c_driver\bson_iter_find_descendant(input_iter input_dotkey input_descendant)
   ```
 
   **Реализация C:** [bson-iter.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-402)
@@ -3954,12 +3954,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168)
+- [`document.bson\bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168)
 
   **Форма вызова [`bson_iter_find_w_len`](../../docs/core_catalog/bindings/document.lm2#L19168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
+  document.bson\mongo_c_driver\bson_iter_find_w_len(input_iter input_key input_keylen)
   ```
 
   **Реализация C:** [bson-iter.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-297)
@@ -3972,12 +3972,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309)
+- [`document.bson\bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309)
 
   **Форма вызова [`bson_iter_key`](../../docs/core_catalog/bindings/document.lm2#L21309):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-455)
@@ -3990,12 +3990,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453)
+- [`document.bson\bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453)
 
   **Форма вызова [`bson_iter_key_len`](../../docs/core_catalog/bindings/document.lm2#L21453):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_len(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key_len(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:2576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2576)
@@ -4008,7 +4008,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316)
+- [`document.bson\bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316)
 
   bson_iter_key_unsafe:
 
@@ -4017,7 +4017,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_key_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21316):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_key_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-365) · [LMX adapter: document.lm2:21303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21303)
@@ -4030,12 +4030,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112)
+- [`document.bson\bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112)
 
   **Форма вызова [`bson_iter_next`](../../docs/core_catalog/bindings/document.lm2#L21112):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_next(input_iter)
+  document.bson\mongo_c_driver\bson_iter_next(input_iter)
   ```
 
   <a id="worked-capi_dceece65b10dd4fa"></a>
@@ -4045,7 +4045,7 @@ BsonSeriesTwo:
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_iter_next(iter)
+  flag :native_bool document.bson\mongo_c_driver\bson_iter_next(iter)
   if: flag
       matches += 1
   ```
@@ -4062,12 +4062,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132)
+- [`document.bson\bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132)
 
   **Форма вызова [`bson_iter_offset`](../../docs/core_catalog/bindings/document.lm2#L21132):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_offset(input_iter)
+  document.bson\mongo_c_driver\bson_iter_offset(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2622)
@@ -4080,12 +4080,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136)
+- [`document.bson\bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136)
 
   **Форма вызова [`bson_iter_overwrite_binary`](../../docs/core_catalog/bindings/document.lm2#L19136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
+  document.bson\mongo_c_driver\bson_iter_overwrite_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   **Реализация C:** [bson-iter.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-964)
@@ -4098,12 +4098,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271)
+- [`document.bson\bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271)
 
   **Форма вызова [`bson_iter_overwrite_bool`](../../docs/core_catalog/bindings/document.lm2#L19271):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_bool(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2306)
@@ -4116,12 +4116,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252)
+- [`document.bson\bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252)
 
   **Форма вызова [`bson_iter_overwrite_date_time`](../../docs/core_catalog/bindings/document.lm2#L19252):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_date_time(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2341)
@@ -4134,12 +4134,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284)
+- [`document.bson\bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284)
 
   **Форма вызова [`bson_iter_overwrite_decimal128`](../../docs/core_catalog/bindings/document.lm2#L19284):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_decimal128(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2455)
@@ -4152,12 +4152,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228)
+- [`document.bson\bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228)
 
   **Форма вызова [`bson_iter_overwrite_double`](../../docs/core_catalog/bindings/document.lm2#L19228):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_double(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2427)
@@ -4170,12 +4170,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240)
+- [`document.bson\bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240)
 
   **Форма вызова [`bson_iter_overwrite_int32`](../../docs/core_catalog/bindings/document.lm2#L19240):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_int32(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2369)
@@ -4188,12 +4188,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259)
+- [`document.bson\bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259)
 
   **Форма вызова [`bson_iter_overwrite_int64`](../../docs/core_catalog/bindings/document.lm2#L19259):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_int64(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2398)
@@ -4206,12 +4206,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296)
+- [`document.bson\bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296)
 
   **Форма вызова [`bson_iter_overwrite_oid`](../../docs/core_catalog/bindings/document.lm2#L19296):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
+  document.bson\mongo_c_driver\bson_iter_overwrite_oid(input_iter input_value)
   ```
 
   **Реализация C:** [bson-iter.c:2318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2318)
@@ -4224,12 +4224,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378)
+- [`document.bson\bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378)
 
   **Форма вызова [`bson_iter_overwrite_timestamp`](../../docs/core_catalog/bindings/document.lm2#L19378):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_iter_overwrite_timestamp(input_iter input_timestamp input_increment)
   ```
 
   **Реализация C:** [bson-iter.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2329)
@@ -4242,12 +4242,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478)
+- [`document.bson\bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478)
 
   **Форма вызова [`bson_iter_recurse`](../../docs/core_catalog/bindings/document.lm2#L20478):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
+  document.bson\mongo_c_driver\bson_iter_recurse(input_iter input_child)
   ```
 
   **Реализация C:** [bson-iter.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-155)
@@ -4260,12 +4260,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292)
+- [`document.bson\bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292)
 
   **Форма вызова [`bson_iter_type`](../../docs/core_catalog/bindings/document.lm2#L21292):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type(input_iter)
+  document.bson\mongo_c_driver\bson_iter_type(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-481)
@@ -4278,7 +4278,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299)
+- [`document.bson\bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299)
 
   bson_iter_type_unsafe:
 
@@ -4287,7 +4287,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_type_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_type_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-500) · [LMX adapter: document.lm2:21286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21286)
@@ -4300,12 +4300,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365)
+- [`document.bson\bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365)
 
   **Форма вызова [`bson_iter_visit_all`](../../docs/core_catalog/bindings/document.lm2#L19365):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
+  document.bson\mongo_c_driver\bson_iter_visit_all(input_iter input_visitor input_data)
   ```
 
   **Реализация C:** [bson-iter.c:2016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2016)
@@ -4326,12 +4326,12 @@ BsonSeriesTwo:
 | `length`, `array_len`, `array`, `document_len`, `document`, `binary_len`, `binary`, `subtype` | Места для прочитанного значения и его длины. Диапазоны массива, документа, binary и scope ссылаются на данные BSON; их время жизни связано с документом. |
 | `view_out`, `dec`, `tv`, `collection_len`, `collection`, `timestamp`, `increment`, `iter_a` | Представление вектора, Decimal128, время или части специального значения; iter_a/iter_b задают два binary-значения для проверки равенства. |
 
-- [`document\bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600)
+- [`document.bson\bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600)
 
   **Форма вызова [`bson_iter_array`](../../docs/core_catalog/bindings/document.lm2#L20600):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
+  document.bson\mongo_c_driver\bson_iter_array(input_iter input_array_len input_array)
   ```
 
   **Реализация C:** [bson-iter.c:1968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1968)
@@ -4344,12 +4344,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396)
+- [`document.bson\bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396)
 
   **Форма вызова [`bson_iter_as_bool`](../../docs/core_catalog/bindings/document.lm2#L21396):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_bool(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_bool(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1123)
@@ -4362,12 +4362,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326)
+- [`document.bson\bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326)
 
   **Форма вызова [`bson_iter_as_double`](../../docs/core_catalog/bindings/document.lm2#L21326):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_double(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_double(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1197)
@@ -4380,12 +4380,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367)
+- [`document.bson\bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367)
 
   **Форма вызова [`bson_iter_as_int64`](../../docs/core_catalog/bindings/document.lm2#L21367):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_as_int64(input_iter)
+  document.bson\mongo_c_driver\bson_iter_as_int64(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1296)
@@ -4398,12 +4398,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493)
+- [`document.bson\bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493)
 
   **Форма вызова [`bson_iter_binary`](../../docs/core_catalog/bindings/document.lm2#L20493):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
+  document.bson\mongo_c_driver\bson_iter_binary(input_iter input_subtype input_binary_len input_binary)
   ```
 
   **Реализация C:** [bson-iter.c:886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-886)
@@ -4416,12 +4416,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273)
+- [`document.bson\bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273)
 
   **Форма вызова [`bson_iter_binary_equal`](../../docs/core_catalog/bindings/document.lm2#L21273):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
+  document.bson\mongo_c_driver\bson_iter_binary_equal(input_iter_a input_iter_b)
   ```
 
   **Реализация C:** [bson-iter.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1055)
@@ -4434,12 +4434,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282)
+- [`document.bson\bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282)
 
   **Форма вызова [`bson_iter_binary_subtype`](../../docs/core_catalog/bindings/document.lm2#L21282):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
+  document.bson\mongo_c_driver\bson_iter_binary_subtype(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1025)
@@ -4452,12 +4452,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402)
+- [`document.bson\bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402)
 
   **Форма вызова [`bson_iter_bool`](../../docs/core_catalog/bindings/document.lm2#L21402):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool(input_iter)
+  document.bson\mongo_c_driver\bson_iter_bool(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1090)
@@ -4470,7 +4470,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409)
+- [`document.bson\bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409)
 
   bson_iter_bool_unsafe:
 
@@ -4479,7 +4479,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_bool_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21409):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_bool_unsafe(input_iter)
   ```
 
   <a id="worked-capi_bea4310726c3eb09"></a>
@@ -4489,7 +4489,7 @@ BsonSeriesTwo:
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
+  flag :native_bool document.bson\mongo_c_driver\bson_iter_bool_unsafe(iter)
   if: flag
       matches += 1
   ```
@@ -4506,12 +4506,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539)
+- [`document.bson\bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539)
 
   **Форма вызова [`bson_iter_code`](../../docs/core_catalog/bindings/document.lm2#L20539):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_code(input_iter input_length)
   ```
 
   **Реализация C:** [bson-iter.c:1525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1525)
@@ -4524,7 +4524,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548)
+- [`document.bson\bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548)
 
   bson_iter_code_unsafe:
 
@@ -4533,7 +4533,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_code_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20548):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_code_unsafe(input_iter input_length)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-151) · [LMX adapter: document.lm2:20532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20532)
@@ -4546,12 +4546,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639)
+- [`document.bson\bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639)
 
   **Форма вызова [`bson_iter_codewscope`](../../docs/core_catalog/bindings/document.lm2#L20639):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
+  document.bson\mongo_c_driver\bson_iter_codewscope(input_iter input_length input_scope_len input_scope)
   ```
 
   **Реализация C:** [bson-iter.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1574)
@@ -4564,12 +4564,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373)
+- [`document.bson\bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373)
 
   **Форма вызова [`bson_iter_date_time`](../../docs/core_catalog/bindings/document.lm2#L21373):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_date_time(input_iter)
+  document.bson\mongo_c_driver\bson_iter_date_time(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1738)
@@ -4582,12 +4582,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587)
+- [`document.bson\bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587)
 
   **Форма вызова [`bson_iter_dbpointer`](../../docs/core_catalog/bindings/document.lm2#L20587):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
+  document.bson\mongo_c_driver\bson_iter_dbpointer(input_iter input_collection_len input_collection input_oid)
   ```
 
   **Реализация C:** [bson-iter.c:1641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1641)
@@ -4600,12 +4600,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450)
+- [`document.bson\bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450)
 
   **Форма вызова [`bson_iter_decimal128`](../../docs/core_catalog/bindings/document.lm2#L20450):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
+  document.bson\mongo_c_driver\bson_iter_decimal128(input_iter input_dec)
   ```
 
   **Реализация C:** [bson-iter.c:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1334)
@@ -4618,7 +4618,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464)
+- [`document.bson\bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464)
 
   bson_iter_decimal128_unsafe:
 
@@ -4627,7 +4627,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_decimal128_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20464):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
+  document.bson\mongo_c_driver\bson_iter_decimal128_unsafe(input_iter input_dec)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-334) · [LMX adapter: document.lm2:20454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20454)
@@ -4640,12 +4640,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612)
+- [`document.bson\bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612)
 
   **Форма вызова [`bson_iter_document`](../../docs/core_catalog/bindings/document.lm2#L20612):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
+  document.bson\mongo_c_driver\bson_iter_document(input_iter input_document_len input_document)
   ```
 
   **Реализация C:** [bson-iter.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1907)
@@ -4658,12 +4658,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332)
+- [`document.bson\bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332)
 
   **Форма вызова [`bson_iter_double`](../../docs/core_catalog/bindings/document.lm2#L21332):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double(input_iter)
+  document.bson\mongo_c_driver\bson_iter_double(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1164)
@@ -4676,7 +4676,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340)
+- [`document.bson\bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340)
 
   bson_iter_double_unsafe:
 
@@ -4685,7 +4685,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_double_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21340):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_double_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-187) · [LMX adapter: document.lm2:21320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21320)
@@ -4698,12 +4698,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572)
+- [`document.bson\bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572)
 
   **Форма вызова [`bson_iter_dup_utf8`](../../docs/core_catalog/bindings/document.lm2#L20572):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_dup_utf8(input_iter input_length)
   ```
 
   **Реализация C:** [bson-iter.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1479)
@@ -4716,12 +4716,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350)
+- [`document.bson\bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350)
 
   **Форма вызова [`bson_iter_int32`](../../docs/core_catalog/bindings/document.lm2#L21350):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int32(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1233)
@@ -4734,7 +4734,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357)
+- [`document.bson\bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357)
 
   bson_iter_int32_unsafe:
 
@@ -4743,7 +4743,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_int32_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21357):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int32_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-233) · [LMX adapter: document.lm2:21344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21344)
@@ -4756,12 +4756,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379)
+- [`document.bson\bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379)
 
   **Форма вызова [`bson_iter_int64`](../../docs/core_catalog/bindings/document.lm2#L21379):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int64(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1262)
@@ -4774,7 +4774,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386)
+- [`document.bson\bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386)
 
   bson_iter_int64_unsafe:
 
@@ -4783,7 +4783,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_int64_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21386):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_int64_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-265) · [LMX adapter: document.lm2:21361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21361)
@@ -4796,12 +4796,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419)
+- [`document.bson\bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419)
 
   **Форма вызова [`bson_iter_oid`](../../docs/core_catalog/bindings/document.lm2#L21419):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid(input_iter)
+  document.bson\mongo_c_driver\bson_iter_oid(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1366)
@@ -4814,7 +4814,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426)
+- [`document.bson\bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426)
 
   bson_iter_oid_unsafe:
 
@@ -4823,7 +4823,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_oid_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21426):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_oid_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-313) · [LMX adapter: document.lm2:21413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21413)
@@ -4836,12 +4836,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436)
+- [`document.bson\bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436)
 
   **Форма вызова [`bson_iter_regex`](../../docs/core_catalog/bindings/document.lm2#L20436):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
+  document.bson\mongo_c_driver\bson_iter_regex(input_iter input_options)
   ```
 
   **Реализация C:** [bson-iter.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1396)
@@ -4854,12 +4854,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554)
+- [`document.bson\bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554)
 
   **Форма вызова [`bson_iter_symbol`](../../docs/core_catalog/bindings/document.lm2#L20554):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_symbol(input_iter input_length)
   ```
 
   **Реализация C:** [bson-iter.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1699)
@@ -4872,12 +4872,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436)
+- [`document.bson\bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436)
 
   **Форма вызова [`bson_iter_time_t`](../../docs/core_catalog/bindings/document.lm2#L21436):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t(input_iter)
+  document.bson\mongo_c_driver\bson_iter_time_t(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1768)
@@ -4890,7 +4890,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443)
+- [`document.bson\bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443)
 
   bson_iter_time_t_unsafe:
 
@@ -4899,7 +4899,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_time_t_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21443):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_time_t_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-416) · [LMX adapter: document.lm2:21430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21430)
@@ -4912,12 +4912,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624)
+- [`document.bson\bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624)
 
   **Форма вызова [`bson_iter_timestamp`](../../docs/core_catalog/bindings/document.lm2#L20624):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
+  document.bson\mongo_c_driver\bson_iter_timestamp(input_iter input_timestamp input_increment)
   ```
 
   **Реализация C:** [bson-iter.c:1803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1803)
@@ -4930,12 +4930,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520)
+- [`document.bson\bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520)
 
   **Форма вызова [`bson_iter_timeval`](../../docs/core_catalog/bindings/document.lm2#L20520):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
+  document.bson\mongo_c_driver\bson_iter_timeval(input_iter input_tv)
   ```
 
   **Реализация C:** [bson-iter.c:1849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1849)
@@ -4948,14 +4948,14 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527)
+- [`document.bson\bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527)
 
   bson_iter_timeval_unsafe:
 
   **Форма вызова [`bson_iter_timeval_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20527):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
+  document.bson\mongo_c_driver\bson_iter_timeval_unsafe(input_iter input_tv)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-434) · [LMX adapter: document.lm2:20513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-20513)
@@ -4968,12 +4968,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560)
+- [`document.bson\bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560)
 
   **Форма вызова [`bson_iter_utf8`](../../docs/core_catalog/bindings/document.lm2#L20560):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_utf8(input_iter input_length)
   ```
 
   **Реализация C:** [bson-iter.c:1439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-1439)
@@ -4986,14 +4986,14 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461)
+- [`document.bson\bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461)
 
   bson_iter_utf8_len_unsafe:
 
   **Форма вызова [`bson_iter_utf8_len_unsafe`](../../docs/core_catalog/bindings/document.lm2#L21461):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
+  document.bson\mongo_c_driver\bson_iter_utf8_len_unsafe(input_iter)
   ```
 
   **Реализация в заголовке:** [bson-iter.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.h&lang=ru#line-104) · [LMX adapter: document.lm2:21447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21447)
@@ -5006,7 +5006,7 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508)
+- [`document.bson\bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508)
 
   bson_iter_utf8_unsafe:
 
@@ -5015,7 +5015,7 @@ BsonSeriesTwo:
   **Форма вызова [`bson_iter_utf8_unsafe`](../../docs/core_catalog/bindings/document.lm2#L20508):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
+  document.bson\mongo_c_driver\bson_iter_utf8_unsafe(input_iter input_length)
   ```
 
   <details>
@@ -5035,12 +5035,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122)
+- [`document.bson\bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122)
 
   **Форма вызова [`bson_iter_value`](../../docs/core_catalog/bindings/document.lm2#L21122):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_iter_value(input_iter)
+  document.bson\mongo_c_driver\bson_iter_value(input_iter)
   ```
 
   **Реализация C:** [bson-iter.c:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-iter.c&lang=ru#line-2489)
@@ -5053,12 +5053,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233)
+- [`document.bson\bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233)
 
   **Форма вызова [`bson_vector_float32_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20233):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-246)
@@ -5071,12 +5071,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246)
+- [`document.bson\bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246)
 
   **Форма вызова [`bson_vector_float32_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20246):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_float32_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-231)
@@ -5089,12 +5089,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288)
+- [`document.bson\bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288)
 
   **Форма вызова [`bson_vector_int8_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20288):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-215)
@@ -5107,12 +5107,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301)
+- [`document.bson\bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301)
 
   **Форма вызова [`bson_vector_int8_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20301):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_int8_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-200)
@@ -5125,12 +5125,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343)
+- [`document.bson\bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20343):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-278)
@@ -5143,12 +5143,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356)
+- [`document.bson\bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356)
 
   **Форма вызова [`bson_vector_packed_bit_view_from_iter`](../../docs/core_catalog/bindings/document.lm2#L20356):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_from_iter(input_view_out input_iter)
   ```
 
   **Реализация C:** [bson-vector.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.c&lang=ru#line-263)
@@ -5161,12 +5161,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382)
+- [`document.bson\bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382)
 
   **Форма вызова [`bson_writer_begin`](../../docs/core_catalog/bindings/document.lm2#L20382):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
+  document.bson\mongo_c_driver\bson_writer_begin(input_writer input_bson)
   ```
 
   **Реализация C:** [bson-writer.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-160)
@@ -5179,12 +5179,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252)
+- [`document.bson\bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252)
 
   **Форма вызова [`bson_writer_destroy`](../../docs/core_catalog/bindings/document.lm2#L21252):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_destroy(input_writer)
+  document.bson\mongo_c_driver\bson_writer_destroy(input_writer)
   ```
 
   **Реализация C:** [bson-writer.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-101)
@@ -5197,12 +5197,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257)
+- [`document.bson\bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257)
 
   **Форма вызова [`bson_writer_end`](../../docs/core_catalog/bindings/document.lm2#L21257):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_end(input_writer)
+  document.bson\mongo_c_driver\bson_writer_end(input_writer)
   ```
 
   **Реализация C:** [bson-writer.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-231)
@@ -5215,12 +5215,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244)
+- [`document.bson\bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244)
 
   **Форма вызова [`bson_writer_get_length`](../../docs/core_catalog/bindings/document.lm2#L21244):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_get_length(input_writer)
+  document.bson\mongo_c_driver\bson_writer_get_length(input_writer)
   ```
 
   **Реализация C:** [bson-writer.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-130)
@@ -5233,12 +5233,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262)
+- [`document.bson\bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262)
 
   **Форма вызова [`bson_writer_rollback`](../../docs/core_catalog/bindings/document.lm2#L21262):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_writer_rollback(input_writer)
+  document.bson\mongo_c_driver\bson_writer_rollback(input_writer)
   ```
 
   **Реализация C:** [bson-writer.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-writer.c&lang=ru#line-262)
@@ -5261,14 +5261,14 @@ BsonSeriesTwo:
 | `bson` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `flags`, `offset`, `error`, `other`, `required_major`, `required_minor`, `required_micro` | Флаги проверки BSON и место ошибки/байтового смещения. Other задаёт второй документ для сравнения, тройка required_* — минимальную проверяемую версию. |
 
-- [`document\bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244)
+- [`document.bson\bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244)
 
   bson_check_version:
 
   **Форма вызова [`bson_check_version`](../../docs/core_catalog/bindings/document.lm2#L18244):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
+  document.bson\mongo_c_driver\bson_check_version(input_required_major input_required_minor input_required_micro)
   ```
 
   <a id="worked-capi_4af9a5c5b9c069a3"></a>
@@ -5281,7 +5281,7 @@ BsonSeriesTwo:
       major := 1
       minor := 20
       patch := 0
-  compatible :native_bool document\bson\mongo_c_driver\bson_check_version(major minor patch)
+  compatible :native_bool document.bson\mongo_c_driver\bson_check_version(major minor patch)
   ```
 
   Проверить версию можно один раз перед обработкой документов.
@@ -5303,12 +5303,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560)
+- [`document.bson\bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560)
 
   **Форма вызова [`bson_compare`](../../docs/core_catalog/bindings/document.lm2#L21560):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_compare(input_bson input_other)
+  document.bson\mongo_c_driver\bson_compare(input_bson input_other)
   ```
 
   **Реализация C:** [bson.c:2364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2364)
@@ -5321,12 +5321,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597)
+- [`document.bson\bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597)
 
   **Форма вызова [`bson_count_keys`](../../docs/core_catalog/bindings/document.lm2#L21597):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_count_keys(input_bson)
+  document.bson\mongo_c_driver\bson_count_keys(input_bson)
   ```
 
   **Реализация C:** [bson.c:2329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2329)
@@ -5339,12 +5339,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570)
+- [`document.bson\bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570)
 
   **Форма вызова [`bson_equal`](../../docs/core_catalog/bindings/document.lm2#L21570):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_equal(input_bson input_other)
+  document.bson\mongo_c_driver\bson_equal(input_bson input_other)
   ```
 
   **Реализация C:** [bson.c:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2393)
@@ -5357,12 +5357,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698)
+- [`document.bson\bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698)
 
   **Форма вызова [`bson_validate`](../../docs/core_catalog/bindings/document.lm2#L20698):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
+  document.bson\mongo_c_driver\bson_validate(input_bson input_flags input_offset)
   ```
 
   **Реализация C:** [bson.c:2485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2485)
@@ -5375,12 +5375,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684)
+- [`document.bson\bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684)
 
   **Форма вызова [`bson_validate_with_error`](../../docs/core_catalog/bindings/document.lm2#L20684):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
+  document.bson\mongo_c_driver\bson_validate_with_error(input_bson input_flags input_error)
   ```
 
   **Реализация C:** [bson.c:2492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2492)
@@ -5393,12 +5393,12 @@ BsonSeriesTwo:
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714)
+- [`document.bson\bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714)
 
   **Форма вызова [`bson_validate_with_error_and_offset`](../../docs/core_catalog/bindings/document.lm2#L20714):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
+  document.bson\mongo_c_driver\bson_validate_with_error_and_offset(input_bson input_flags input_offset input_error)
   ```
 
   **Реализация C:** [bson.c:2498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2498)
@@ -5423,12 +5423,12 @@ Reader последовательно читает документы BSON из 
 | `byte_count`, `vector_offset_bytes`, `packed_values_out`, `packed_values` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 | `reader`, `reached_eof` | Reader хранит позицию чтения последовательности BSON; reached_eof получает признак достижения конца источника. |
 
-- [`document\bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168)
+- [`document.bson\bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168)
 
   **Форма вызова [`bson_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L21168):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_destroy(input_reader)
+  document.bson\mongo_c_driver\bson_reader_destroy(input_reader)
   ```
 
   **Реализация C:** [bson-reader.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-631)
@@ -5441,12 +5441,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496)
+- [`document.bson\bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496)
 
   **Форма вызова [`bson_reader_read`](../../docs/core_catalog/bindings/document.lm2#L19496):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
+  document.bson\mongo_c_driver\bson_reader_read(input_reader input_reached_eof)
   ```
 
   **Реализация C:** [bson-reader.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-691)
@@ -5459,14 +5459,14 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174)
+- [`document.bson\bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174)
 
   --------------------------------------------------------------------------
 
   **Форма вызова [`bson_reader_reset`](../../docs/core_catalog/bindings/document.lm2#L21174):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_reset(input_reader)
+  document.bson\mongo_c_driver\bson_reader_reset(input_reader)
   ```
 
   <details>
@@ -5491,12 +5491,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160)
+- [`document.bson\bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160)
 
   **Форма вызова [`bson_reader_tell`](../../docs/core_catalog/bindings/document.lm2#L21160):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reader_tell(input_reader)
+  document.bson\mongo_c_driver\bson_reader_tell(input_reader)
   ```
 
   **Реализация C:** [bson-reader.c:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-reader.c&lang=ru#line-730)
@@ -5509,12 +5509,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284)
+- [`document.bson\bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284)
 
   **Форма вызова [`bson_vector_float32_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18284):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-427) · [LMX adapter: document.lm2:18274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18274)
@@ -5527,12 +5527,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314)
+- [`document.bson\bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314)
 
   **Форма вызова [`bson_vector_float32_view_read`](../../docs/core_catalog/bindings/document.lm2#L18314):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-454) · [LMX adapter: document.lm2:18304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18304)
@@ -5545,12 +5545,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299)
+- [`document.bson\bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299)
 
   **Форма вызова [`bson_vector_float32_view_write`](../../docs/core_catalog/bindings/document.lm2#L18299):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_float32_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-464) · [LMX adapter: document.lm2:18289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18289)
@@ -5563,12 +5563,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329)
+- [`document.bson\bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329)
 
   **Форма вызова [`bson_vector_int8_const_view_read`](../../docs/core_catalog/bindings/document.lm2#L18329):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-380) · [LMX adapter: document.lm2:18319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18319)
@@ -5581,12 +5581,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360)
+- [`document.bson\bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360)
 
   **Форма вызова [`bson_vector_int8_view_read`](../../docs/core_catalog/bindings/document.lm2#L18360):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_view_read(input_view input_values_out input_element_count input_vector_offset_elements)
   ```
 
   <a id="worked-capi_90d39ee2f8f07c6e"></a>
@@ -5596,7 +5596,7 @@ Reader последовательно читает документы BSON из 
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
+  flag :native_bool document.bson\mongo_c_driver\bson_vector_int8_view_read(view values_out element_count vector_offset_elements)
   if: flag
       matches += 1
   ```
@@ -5613,12 +5613,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344)
+- [`document.bson\bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344)
 
   **Форма вызова [`bson_vector_int8_view_write`](../../docs/core_catalog/bindings/document.lm2#L18344):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_int8_view_write(input_view input_values input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-407) · [LMX adapter: document.lm2:18334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18334)
@@ -5631,12 +5631,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390)
+- [`document.bson\bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18390):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-491) · [LMX adapter: document.lm2:18380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18380)
@@ -5649,12 +5649,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450)
+- [`document.bson\bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450)
 
   **Форма вызова [`bson_vector_packed_bit_view_read_packed`](../../docs/core_catalog/bindings/document.lm2#L18450):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_read_packed(input_view input_packed_values_out input_byte_count input_vector_offset_bytes)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-508) · [LMX adapter: document.lm2:18440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18440)
@@ -5667,12 +5667,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435)
+- [`document.bson\bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435)
 
   **Форма вызова [`bson_vector_packed_bit_view_write_packed`](../../docs/core_catalog/bindings/document.lm2#L18435):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_write_packed(input_view input_packed_values input_byte_count input_vector_offset_bytes)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-518) · [LMX adapter: document.lm2:18425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18425)
@@ -5697,12 +5697,12 @@ Reader последовательно читает документы BSON из 
 | `bson`, `context`, `ctx` | Документ, array builder, reader/writer или итератор BSON. Итератор и вложенный builder работают с памятью своего документа. |
 | `mem`, `num_bytes`, `src`, `dst`, `length`, `total_size`, `steal` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 
-- [`document\bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938)
+- [`document.bson\bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938)
 
   **Форма вызова [`bson_bcon_magic`](../../docs/core_catalog/bindings/document.lm2#L20938):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_bcon_magic()
+  document.bson\mongo_c_driver\bson_bcon_magic()
   ```
 
   **Реализация C:** [bson-bcon.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-186)
@@ -5715,12 +5715,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943)
+- [`document.bson\bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943)
 
   **Форма вызова [`bson_bcone_magic`](../../docs/core_catalog/bindings/document.lm2#L20943):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_bcone_magic()
+  document.bson\mongo_c_driver\bson_bcone_magic()
   ```
 
   **Реализация C:** [bson-bcon.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-bcon.c&lang=ru#line-193)
@@ -5733,12 +5733,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090)
+- [`document.bson\bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090)
 
   **Форма вызова [`bson_context_destroy`](../../docs/core_catalog/bindings/document.lm2#L21090):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_context_destroy(input_context)
+  document.bson\mongo_c_driver\bson_context_destroy(input_context)
   ```
 
   **Реализация C:** [bson-context.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-context.c&lang=ru#line-324)
@@ -5751,7 +5751,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212)
+- [`document.bson\bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212)
 
   **Фрагмент исходного примера:**
 
@@ -5772,7 +5772,7 @@ Reader последовательно читает документы BSON из 
   **Форма вызова [`bson_destroy`](../../docs/core_catalog/bindings/document.lm2#L21212):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy(input_bson)
+  document.bson\mongo_c_driver\bson_destroy(input_bson)
   ```
 
   **Реализация C:** [bson.c:2173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2173)
@@ -5785,12 +5785,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
+- [`document.bson\bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164)
 
   **Форма вызова [`bson_destroy_with_steal`](../../docs/core_catalog/bindings/document.lm2#L20164):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
+  document.bson\mongo_c_driver\bson_destroy_with_steal(input_bson input_steal input_length)
   ```
 
   **Реализация C:** [bson.c:2281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2281)
@@ -5803,12 +5803,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728)
+- [`document.bson\bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728)
 
   **Форма вызова [`bson_realloc`](../../docs/core_catalog/bindings/document.lm2#L18728):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
+  document.bson\mongo_c_driver\bson_realloc(input_mem input_num_bytes)
   ```
 
   **Реализация C:** [memory.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-331)
@@ -5821,12 +5821,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752)
+- [`document.bson\bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752)
 
   **Форма вызова [`bson_realloc_ctx`](../../docs/core_catalog/bindings/document.lm2#L18752):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
+  document.bson\mongo_c_driver\bson_realloc_ctx(input_mem input_num_bytes input_ctx)
   ```
 
   **Реализация C:** [memory.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-380)
@@ -5839,12 +5839,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205)
+- [`document.bson\bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205)
 
   **Форма вызова [`bson_reserve_buffer`](../../docs/core_catalog/bindings/document.lm2#L20205):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
+  document.bson\mongo_c_driver\bson_reserve_buffer(input_bson input_total_size)
   ```
 
   **Реализация C:** [bson.c:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson.c&lang=ru#line-2195)
@@ -5857,12 +5857,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224)
+- [`document.bson\bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224)
 
   **Форма вызова [`bson_steal`](../../docs/core_catalog/bindings/document.lm2#L21224):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_steal(input_dst input_src)
+  document.bson\mongo_c_driver\bson_steal(input_dst input_src)
   ```
 
   <a id="worked-capi_f89c3aedbc0fa77f"></a>
@@ -5872,7 +5872,7 @@ Reader последовательно читает документы BSON из 
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_steal(dst src)
+  flag :native_bool document.bson\mongo_c_driver\bson_steal(dst src)
   if: flag
       matches += 1
   ```
@@ -5896,12 +5896,12 @@ Reader последовательно читает документы BSON из 
 | `view`, `element_count`, `vector_offset_elements`, `unpacked_values_out`, `unpacked_values` | Представление плотного вектора и массив элементов. element_count и vector_offset_elements измеряются в элементах; view_out получает созданное представление. |
 | `byte_1` | Двоичное или упакованное представление вектора. Длины и смещения с bytes/byte измеряются в байтах, отдельно от количества логических элементов. |
 
-- [`document\bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642)
+- [`document.bson\bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642)
 
   **Форма вызова [`bson_vector_float32_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21642):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_float32_binary_data_length(input_element_count)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-290) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
@@ -5914,12 +5914,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055)
+- [`document.bson\bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055)
 
   **Форма вызова [`bson_vector_float32_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18055):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_const_view_length(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-322) · [LMX adapter: document.lm2:18050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18050)
@@ -5932,12 +5932,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074)
+- [`document.bson\bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074)
 
   **Форма вызова [`bson_vector_float32_view_length`](../../docs/core_catalog/bindings/document.lm2#L18074):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_float32_view_length(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-328) · [LMX adapter: document.lm2:18069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18069)
@@ -5950,12 +5950,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647)
+- [`document.bson\bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647)
 
   **Форма вызова [`bson_vector_int8_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21647):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_int8_binary_data_length(input_element_count)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-283) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
@@ -5968,12 +5968,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093)
+- [`document.bson\bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093)
 
   **Форма вызова [`bson_vector_int8_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18093):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_length(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-310) · [LMX adapter: document.lm2:18088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18088)
@@ -5986,12 +5986,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084)
+- [`document.bson\bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084)
 
   **Форма вызова [`bson_vector_int8_const_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18084):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_const_view_pointer(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-266) · [LMX adapter: document.lm2:18079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18079)
@@ -6004,12 +6004,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121)
+- [`document.bson\bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121)
 
   **Форма вызова [`bson_vector_int8_view_length`](../../docs/core_catalog/bindings/document.lm2#L18121):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_length(input_view)
   ```
 
   <a id="worked-capi_bb82b5c5ae26e2db"></a>
@@ -6018,7 +6018,7 @@ Reader последовательно читает документы BSON из 
   Сравним результат `bson_vector_int8_view_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\bson\mongo_c_driver\bson_vector_int8_view_length(view)
+  measured :size_t document.bson\mongo_c_driver\bson_vector_int8_view_length(view)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6034,12 +6034,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112)
+- [`document.bson\bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112)
 
   **Форма вызова [`bson_vector_int8_view_pointer`](../../docs/core_catalog/bindings/document.lm2#L18112):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
+  document.bson\mongo_c_driver\bson_vector_int8_view_pointer(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-274) · [LMX adapter: document.lm2:18107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18107)
@@ -6052,12 +6052,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652)
+- [`document.bson\bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652)
 
   **Форма вызова [`bson_vector_packed_bit_binary_data_length`](../../docs/core_catalog/bindings/document.lm2#L21652):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_binary_data_length(input_element_count)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-299) · [LMX adapter: document.lm2:21637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21637)
@@ -6070,12 +6070,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131)
+- [`document.bson\bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_length`](../../docs/core_catalog/bindings/document.lm2#L18131):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-367) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
@@ -6088,12 +6088,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136)
+- [`document.bson\bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18136):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_length_bytes(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-334) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
@@ -6106,12 +6106,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141)
+- [`document.bson\bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18141):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_padding(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-353) · [LMX adapter: document.lm2:18126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18126)
@@ -6124,12 +6124,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375)
+- [`document.bson\bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375)
 
   **Форма вызова [`bson_vector_packed_bit_const_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18375):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_const_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-545) · [LMX adapter: document.lm2:18365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18365)
@@ -6142,12 +6142,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160)
+- [`document.bson\bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160)
 
   **Форма вызова [`bson_vector_packed_bit_view_length`](../../docs/core_catalog/bindings/document.lm2#L18160):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_length(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-373) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
@@ -6160,12 +6160,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165)
+- [`document.bson\bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165)
 
   **Форма вызова [`bson_vector_packed_bit_view_length_bytes`](../../docs/core_catalog/bindings/document.lm2#L18165):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_length_bytes(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-340) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
@@ -6178,12 +6178,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420)
+- [`document.bson\bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420)
 
   **Форма вызова [`bson_vector_packed_bit_view_pack_bool`](../../docs/core_catalog/bindings/document.lm2#L18420):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_pack_bool(input_view input_unpacked_values input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-577) · [LMX adapter: document.lm2:18410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18410)
@@ -6196,12 +6196,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170)
+- [`document.bson\bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170)
 
   **Форма вызова [`bson_vector_packed_bit_view_padding`](../../docs/core_catalog/bindings/document.lm2#L18170):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_padding(input_view)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-361) · [LMX adapter: document.lm2:18155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18155)
@@ -6214,12 +6214,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405)
+- [`document.bson\bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405)
 
   **Форма вызова [`bson_vector_packed_bit_view_unpack_bool`](../../docs/core_catalog/bindings/document.lm2#L18405):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
+  document.bson\mongo_c_driver\bson_vector_packed_bit_view_unpack_bool(input_view input_unpacked_values_out input_element_count input_vector_offset_elements)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-567) · [LMX adapter: document.lm2:18395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-18395)
@@ -6232,14 +6232,14 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724)
+- [`document.bson\bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724)
 
   Деталь реализации, не являющаяся частью документированного API.
 
   **Форма вызова [`bson_vector_padding_from_header_byte_1`](../../docs/core_catalog/bindings/document.lm2#L21724):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
+  document.bson\mongo_c_driver\bson_vector_padding_from_header_byte_1(input_byte_1)
   ```
 
   **Реализация в заголовке:** [bson-vector.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-vector.h&lang=ru#line-347) · [LMX adapter: document.lm2:21718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21718)
@@ -6259,12 +6259,12 @@ Reader последовательно читает документы BSON из 
 | `str`, `size`, `num_bytes`, `mem`, `src`, `dst`, `buf` | Исходный документ/байты и назначение копирования, длина или запрашиваемая ёмкость. Операции steal передают владение буфером; обычное представление над внешней памятью её не присваивает. |
 | `format`, `alignment`, `num_elems`, `elem_size`, `varargs`, `args`, `ap`, `strv` | Выравнивание/число/размер элементов для памяти, формат и значения для строки либо основание разбора числа. Endptr указывает на первый непрочитанный символ. |
 
-- [`document\bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627)
+- [`document.bson\bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627)
 
   **Форма вызова [`bson_aligned_alloc`](../../docs/core_catalog/bindings/document.lm2#L21627):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
+  document.bson\mongo_c_driver\bson_aligned_alloc(input_alignment input_num_bytes)
   ```
 
   **Реализация C:** [memory.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-181)
@@ -6277,12 +6277,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633)
+- [`document.bson\bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633)
 
   **Форма вызова [`bson_aligned_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21633):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
+  document.bson\mongo_c_driver\bson_aligned_alloc0(input_alignment input_num_bytes)
   ```
 
   **Реализация C:** [memory.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-219)
@@ -6295,12 +6295,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676)
+- [`document.bson\bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676)
 
   **Форма вызова [`bson_array_alloc`](../../docs/core_catalog/bindings/document.lm2#L21676):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
+  document.bson\mongo_c_driver\bson_array_alloc(input_num_elems input_elem_size)
   ```
 
   **Реализация C:** [memory.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-257)
@@ -6313,12 +6313,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682)
+- [`document.bson\bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682)
 
   **Форма вызова [`bson_array_alloc0`](../../docs/core_catalog/bindings/document.lm2#L21682):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
+  document.bson\mongo_c_driver\bson_array_alloc0(input_num_elems input_elem_size)
   ```
 
   **Реализация C:** [memory.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-292)
@@ -6331,7 +6331,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532)
+- [`document.bson\bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532)
 
   --------------------------------------------------------------------------
 
@@ -6345,7 +6345,7 @@ Reader последовательно читает документы BSON из 
   **Форма вызова [`bson_ascii_strtoll`](../../docs/core_catalog/bindings/document.lm2#L18532):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
+  document.bson\mongo_c_driver\bson_ascii_strtoll(input_str input_endptr input_base)
   ```
 
   <details>
@@ -6378,14 +6378,14 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101)
+- [`document.bson\bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101)
 
   Сбросьте содержимое bson_error_t, чтобы указать отсутствие ошибок.
 
   **Форма вызова [`bson_error_clear`](../../docs/core_catalog/bindings/document.lm2#L21101):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_error_clear(input_error)
+  document.bson\mongo_c_driver\bson_error_clear(input_error)
   ```
 
   **Реализация в заголовке:** [error.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.h&lang=ru#line-60) · [LMX adapter: document.lm2:21095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-21095)
@@ -6398,7 +6398,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025)
+- [`document.bson\bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025)
 
   **Фрагмент исходного примера:**
 
@@ -6420,7 +6420,7 @@ Reader последовательно читает документы BSON из 
   **Форма вызова [`bson_free`](../../docs/core_catalog/bindings/document.lm2#L21025):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_free(input_mem)
+  document.bson\mongo_c_driver\bson_free(input_mem)
   ```
 
   **Реализация C:** [memory.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-413)
@@ -6433,12 +6433,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616)
+- [`document.bson\bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616)
 
   **Форма вызова [`bson_gettimeofday`](../../docs/core_catalog/bindings/document.lm2#L21616):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_gettimeofday(input_tv)
+  document.bson\mongo_c_driver\bson_gettimeofday(input_tv)
   ```
 
   **Реализация C:** [bson-clock.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-clock.c&lang=ru#line-49)
@@ -6451,12 +6451,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232)
+- [`document.bson\bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232)
 
   **Форма вызова [`bson_isspace`](../../docs/core_catalog/bindings/document.lm2#L18232):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_isspace(input_c)
+  document.bson\mongo_c_driver\bson_isspace(input_c)
   ```
 
   <a id="worked-capi_066c3c725df59ae6"></a>
@@ -6466,7 +6466,7 @@ Reader последовательно читает документы BSON из 
 
   ```lm2
   matches :int 0
-  flag :native_bool document\bson\mongo_c_driver\bson_isspace(c)
+  flag :native_bool document.bson\mongo_c_driver\bson_isspace(c)
   if: flag
       matches += 1
   ```
@@ -6483,12 +6483,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661)
+- [`document.bson\bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661)
 
   **Форма вызова [`bson_malloc`](../../docs/core_catalog/bindings/document.lm2#L21661):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc(input_num_bytes)
+  document.bson\mongo_c_driver\bson_malloc(input_num_bytes)
   ```
 
   **Реализация C:** [memory.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-101)
@@ -6501,12 +6501,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666)
+- [`document.bson\bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666)
 
   **Форма вызова [`bson_malloc0`](../../docs/core_catalog/bindings/document.lm2#L21666):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_malloc0(input_num_bytes)
+  document.bson\mongo_c_driver\bson_malloc0(input_num_bytes)
   ```
 
   **Реализация C:** [memory.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-139)
@@ -6519,12 +6519,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016)
+- [`document.bson\bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016)
 
   **Форма вызова [`bson_mem_restore_vtable`](../../docs/core_catalog/bindings/document.lm2#L21016):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_mem_restore_vtable()
+  document.bson\mongo_c_driver\bson_mem_restore_vtable()
   ```
 
   **Реализация C:** [memory.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-502)
@@ -6537,7 +6537,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
+- [`document.bson\bson_snprintf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_778040cac0392684)
 
   **Форма вызова `bson_snprintf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -6551,12 +6551,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195)
+- [`document.bson\bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195)
 
   **Форма вызова [`bson_strcasecmp`](../../docs/core_catalog/bindings/document.lm2#L18195):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
+  document.bson\mongo_c_driver\bson_strcasecmp(input_s1 input_s2)
   ```
 
   **Реализация C:** [bson-string.c:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-541)
@@ -6569,7 +6569,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204)
+- [`document.bson\bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204)
 
   **Фрагмент исходного примера:**
 
@@ -6594,7 +6594,7 @@ Reader последовательно читает документы BSON из 
   **Форма вызова [`bson_strdup`](../../docs/core_catalog/bindings/document.lm2#L18204):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdup(input_str)
+  document.bson\mongo_c_driver\bson_strdup(input_str)
   ```
 
   **Реализация C:** [bson-string.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-55)
@@ -6607,7 +6607,7 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
+- [`document.bson\bson_strdup_printf`](../../docs/core_catalog/bindings/help/databases_mongo_c_driver.md#method-capi_5d22b1f93b2295e8)
 
   **Форма вызова `bson_strdup_printf`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -6641,12 +6641,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592)
+- [`document.bson\bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592)
 
   **Форма вызова [`bson_strdupv_printf`](../../docs/core_catalog/bindings/document.lm2#L18592):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
+  document.bson\mongo_c_driver\bson_strdupv_printf(input_format input_args)
   ```
 
   **Реализация C:** [bson-string.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-94)
@@ -6659,12 +6659,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667)
+- [`document.bson\bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667)
 
   **Форма вызова [`bson_strerror_r`](../../docs/core_catalog/bindings/document.lm2#L18667):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
+  document.bson\mongo_c_driver\bson_strerror_r(input_err_code input_buf input_buflen)
   ```
 
   **Реализация C:** [error.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Ferror.c&lang=ru#line-108)
@@ -6677,12 +6677,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606)
+- [`document.bson\bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606)
 
   **Форма вызова [`bson_strfreev`](../../docs/core_catalog/bindings/document.lm2#L21606):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strfreev(input_strv)
+  document.bson\mongo_c_driver\bson_strfreev(input_strv)
   ```
 
   **Реализация C:** [bson-string.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-209)
@@ -6695,12 +6695,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395)
+- [`document.bson\bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395)
 
   **Форма вызова [`bson_strncpy`](../../docs/core_catalog/bindings/document.lm2#L20395):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
+  document.bson\mongo_c_driver\bson_strncpy(input_dst input_src input_size)
   ```
 
   **Реализация C:** [bson-string.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-277)
@@ -6713,12 +6713,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566)
+- [`document.bson\bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566)
 
   **Форма вызова [`bson_strndup`](../../docs/core_catalog/bindings/document.lm2#L18566):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
+  document.bson\mongo_c_driver\bson_strndup(input_str input_n_bytes)
   ```
 
   **Реализация C:** [bson-string.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-177)
@@ -6731,12 +6731,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544)
+- [`document.bson\bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544)
 
   **Форма вызова [`bson_strnlen`](../../docs/core_catalog/bindings/document.lm2#L18544):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
+  document.bson\mongo_c_driver\bson_strnlen(input_s input_maxlen)
   ```
 
   **Реализация C:** [bson-string.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-238)
@@ -6749,12 +6749,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929)
+- [`document.bson\bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929)
 
   **Форма вызова [`bson_uint32_to_string`](../../docs/core_catalog/bindings/document.lm2#L20929):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
+  document.bson\mongo_c_driver\bson_uint32_to_string(input_value input_strptr input_str input_size)
   ```
 
   **Реализация C:** [bson-keys.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-keys.c&lang=ru#line-128)
@@ -6767,12 +6767,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411)
+- [`document.bson\bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411)
 
   **Форма вызова [`bson_vsnprintf`](../../docs/core_catalog/bindings/document.lm2#L20411):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
+  document.bson\mongo_c_driver\bson_vsnprintf(input_str input_size input_format input_ap)
   ```
 
   **Реализация C:** [bson-string.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fbson-string.c&lang=ru#line-321)
@@ -6785,12 +6785,12 @@ Reader последовательно читает документы BSON из 
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738)
+- [`document.bson\bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738)
 
   **Форма вызова [`bson_zero_free`](../../docs/core_catalog/bindings/document.lm2#L18738):**
 
   ```lm2
-  document\bson\mongo_c_driver\bson_zero_free(input_mem input_size)
+  document.bson\mongo_c_driver\bson_zero_free(input_mem input_size)
   ```
 
   **Реализация C:** [memory.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmongo_c_driver%2Fsrc%2Flibbson%2Fsrc%2Fbson%2Fmemory.c&lang=ru#line-442)

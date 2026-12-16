@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_libtiff.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\tiff](../bindings/image.lm2#L76950).
+Адаптеры: [image.tiff](../bindings/image.lm2#L76950).
 
 Версия: `4.7.2`.
 Записей: **224**; кандидатов вызова: **194**; scalar prototypes: **5**.
 
-Пакеты: `image\tiff`.
+Пакеты: `image.tiff`.
 CMake: `LMX::tiff`.
 
 | Категория | Записи |

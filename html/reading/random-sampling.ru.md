@@ -1,99 +1,6 @@
 <details>
-<summary>Связанные материалы (609)</summary>
+<summary>Связанные материалы (516)</summary>
 
-- [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
-- [LMX adapter: random.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1115)
-- [LMX adapter: random.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1132)
-- [LMX adapter: random.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1154)
-- [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
-- [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
-- [LMX adapter: random.lm2:1284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1284)
-- [LMX adapter: random.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1306)
-- [LMX adapter: random.lm2:1329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1329)
-- [LMX adapter: random.lm2:1340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1340)
-- [LMX adapter: random.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1362)
-- [LMX adapter: random.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1387)
-- [LMX adapter: random.lm2:1404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1404)
-- [LMX adapter: random.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1415)
-- [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
-- [LMX adapter: random.lm2:1457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1457)
-- [LMX adapter: random.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1468)
-- [LMX adapter: random.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1479)
-- [LMX adapter: random.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1491)
-- [LMX adapter: random.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1515)
-- [LMX adapter: random.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1539)
-- [LMX adapter: random.lm2:1550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1550)
-- [LMX adapter: random.lm2:1561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1561)
-- [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
-- [LMX adapter: random.lm2:1603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1603)
-- [LMX adapter: random.lm2:1620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1620)
-- [LMX adapter: random.lm2:1631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1631)
-- [LMX adapter: random.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1643)
-- [LMX adapter: random.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1654)
-- [LMX adapter: random.lm2:1665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1665)
-- [LMX adapter: random.lm2:1677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1677)
-- [LMX adapter: random.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1689)
-- [LMX adapter: random.lm2:1701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1701)
-- [LMX adapter: random.lm2:1713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1713)
-- [LMX adapter: random.lm2:1725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1725)
-- [LMX adapter: random.lm2:1733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1733)
-- [LMX adapter: random.lm2:1743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1743)
-- [LMX adapter: random.lm2:1751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1751)
-- [LMX adapter: random.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1760)
-- [LMX adapter: random.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1774)
-- [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
-- [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
-- [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
-- [LMX adapter: random.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1899)
-- [LMX adapter: random.lm2:1918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1918)
-- [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
-- [LMX adapter: random.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1984)
-- [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
-- [LMX adapter: random.lm2:2052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2052)
-- [LMX adapter: random.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2066)
-- [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
-- [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
-- [LMX adapter: random.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2175)
-- [LMX adapter: random.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2194)
-- [LMX adapter: random.lm2:2205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2205)
-- [LMX adapter: random.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2226)
-- [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
-- [LMX adapter: random.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2264)
-- [LMX adapter: random.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2273)
-- [LMX adapter: random.lm2:2282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2282)
-- [LMX adapter: random.lm2:2301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2301)
-- [LMX adapter: random.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2310)
-- [LMX adapter: random.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2329)
-- [LMX adapter: random.lm2:2338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2338)
-- [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
-- [LMX adapter: random.lm2:2371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2371)
-- [LMX adapter: random.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2385)
-- [LMX adapter: random.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2394)
-- [LMX adapter: random.lm2:2403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2403)
-- [LMX adapter: random.lm2:2412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2412)
-- [LMX adapter: random.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2421)
-- [LMX adapter: random.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2434)
-- [LMX adapter: random.lm2:2457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2457)
-- [LMX adapter: random.lm2:2466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2466)
-- [LMX adapter: random.lm2:2475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2475)
-- [LMX adapter: random.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2488)
-- [LMX adapter: random.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2508)
-- [LMX adapter: random.lm2:2517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2517)
-- [LMX adapter: random.lm2:2525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2525)
-- [LMX adapter: random.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2534)
-- [LMX adapter: random.lm2:2549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2549)
-- [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
-- [LMX adapter: random.lm2:2588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2588)
-- [LMX adapter: random.lm2:2598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2598)
-- [LMX adapter: random.lm2:769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-769)
-- [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
-- [LMX adapter: random.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-810)
-- [LMX adapter: random.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-832)
-- [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
-- [LMX adapter: random.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-933)
-- [LMX adapter: random.lm2:950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-950)
-- [LMX adapter: random.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-972)
-- [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
 - [Исходник C: pcg\_variants.h:1003 (pcg-c: pcg\_unique\_128\_xsh\_rs\_64\_random\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1003)
 - [Исходник C: pcg\_variants.h:1012 (pcg-c: pcg\_unique\_128\_xsh\_rs\_64\_boundedrand\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1012)
 - [Исходник C: pcg\_variants.h:1024 (pcg-c: pcg\_setseq\_16\_xsh\_rs\_8\_random\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1024)
@@ -682,10 +589,10 @@ Low-discrepancy sequences, например Sobol, целенаправленн�
 generator объявлен; expected=[4,4,3,2,2,5].
 
 ```lmx
-random\pcg_setseq_64_srandom_r(@generator 42 54)
+random.pcg_setseq_64_srandom_r(@generator 42 54)
 i :int 0
 while: i < 6
-    face :uint32_t (1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
+    face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
     Standard\assert(face >= 1)
     Standard\assert(face <= 6)
     Standard\assert(face = expected[i])
@@ -694,7 +601,7 @@ while: i < 6
 
 Bounded output 0…5 смещается на 1 для faces 1…6.
 
-Пример и операции: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_boundedrand\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1586).
+Полный пример: [pcg-six-sided-die.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -720,18 +627,18 @@ Seed задаёт начальное состояние PRNG, pseudorandom numbe
 first и second — разные state objects; sequence выделен для шести integers.
 
 ```lmx
-random\pcg_setseq_64_srandom_r(@first 42 54)
-random\pcg_setseq_64_srandom_r(@second 42 54)
+random.pcg_setseq_64_srandom_r(@first 42 54)
+random.pcg_setseq_64_srandom_r(@second 42 54)
 i :int 0
 while: i < 6
-    sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-    Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+    sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)
+    Standard\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
     i := i + 1
 ```
 
 Совпадающие seed и stream дают одинаковые последовательности.
 
-Пример и операции: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru#line-9) · [random\\pcg\_setseq\_64\_srandom\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1638) · [random\\pcg\_setseq\_64\_xsh\_rr\_32\_random\_r](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2357).
+Полный пример: [pcg-repeatable-sequence.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru#line-9).
 
 <a id="reading-figure-5"></a>
 
@@ -752,7 +659,7 @@ seed=0, point имеет два float; expected содержит проверя�
 ```lmx
 i :int 0
 while: i < 4
-    random\lmx_sobol_i4_sobol(2 @seed @point[0])
+    random.lmx_sobol_i4_sobol(2 @seed @point[0])
     Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
     i := i + 1
 Standard\assert(seed = 4)
@@ -760,7 +667,7 @@ Standard\assert(seed = 4)
 
 Получаются (0,0), (0.5,0.5), (0.75,0.25), (0.25,0.75).
 
-Пример и операции: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru#line-10) · [random\\lmx\_sobol\_i4\_sobol](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3328).
+Полный пример: [more\_science\_sobol\_square\_samples.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru#line-10).
 
 <a id="reading-figure-6"></a>
 
@@ -1380,101 +1287,8 @@ Standard\assert(seed = 4)
 3. PCG: bounded random values — перевод [Генерирует равномерно распределённый 32-bit unsigned integer меньше bound…](https://www.pcg-random.org/using-pcg-c-basic.html#pcg32_boundedrand_r).
 
 <details>
-<summary>Связанные материалы (609)</summary>
+<summary>Связанные материалы (516)</summary>
 
-- [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
-- [LMX adapter: random.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1115)
-- [LMX adapter: random.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1132)
-- [LMX adapter: random.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1154)
-- [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
-- [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
-- [LMX adapter: random.lm2:1284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1284)
-- [LMX adapter: random.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1306)
-- [LMX adapter: random.lm2:1329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1329)
-- [LMX adapter: random.lm2:1340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1340)
-- [LMX adapter: random.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1362)
-- [LMX adapter: random.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1387)
-- [LMX adapter: random.lm2:1404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1404)
-- [LMX adapter: random.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1415)
-- [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
-- [LMX adapter: random.lm2:1457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1457)
-- [LMX adapter: random.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1468)
-- [LMX adapter: random.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1479)
-- [LMX adapter: random.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1491)
-- [LMX adapter: random.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1515)
-- [LMX adapter: random.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1539)
-- [LMX adapter: random.lm2:1550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1550)
-- [LMX adapter: random.lm2:1561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1561)
-- [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
-- [LMX adapter: random.lm2:1603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1603)
-- [LMX adapter: random.lm2:1620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1620)
-- [LMX adapter: random.lm2:1631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1631)
-- [LMX adapter: random.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1643)
-- [LMX adapter: random.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1654)
-- [LMX adapter: random.lm2:1665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1665)
-- [LMX adapter: random.lm2:1677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1677)
-- [LMX adapter: random.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1689)
-- [LMX adapter: random.lm2:1701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1701)
-- [LMX adapter: random.lm2:1713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1713)
-- [LMX adapter: random.lm2:1725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1725)
-- [LMX adapter: random.lm2:1733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1733)
-- [LMX adapter: random.lm2:1743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1743)
-- [LMX adapter: random.lm2:1751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1751)
-- [LMX adapter: random.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1760)
-- [LMX adapter: random.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1774)
-- [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
-- [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
-- [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
-- [LMX adapter: random.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1899)
-- [LMX adapter: random.lm2:1918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1918)
-- [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
-- [LMX adapter: random.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1984)
-- [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
-- [LMX adapter: random.lm2:2052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2052)
-- [LMX adapter: random.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2066)
-- [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
-- [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
-- [LMX adapter: random.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2175)
-- [LMX adapter: random.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2194)
-- [LMX adapter: random.lm2:2205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2205)
-- [LMX adapter: random.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2226)
-- [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
-- [LMX adapter: random.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2264)
-- [LMX adapter: random.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2273)
-- [LMX adapter: random.lm2:2282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2282)
-- [LMX adapter: random.lm2:2301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2301)
-- [LMX adapter: random.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2310)
-- [LMX adapter: random.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2329)
-- [LMX adapter: random.lm2:2338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2338)
-- [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
-- [LMX adapter: random.lm2:2371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2371)
-- [LMX adapter: random.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2385)
-- [LMX adapter: random.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2394)
-- [LMX adapter: random.lm2:2403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2403)
-- [LMX adapter: random.lm2:2412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2412)
-- [LMX adapter: random.lm2:2421](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2421)
-- [LMX adapter: random.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2434)
-- [LMX adapter: random.lm2:2457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2457)
-- [LMX adapter: random.lm2:2466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2466)
-- [LMX adapter: random.lm2:2475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2475)
-- [LMX adapter: random.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2488)
-- [LMX adapter: random.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2508)
-- [LMX adapter: random.lm2:2517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2517)
-- [LMX adapter: random.lm2:2525](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2525)
-- [LMX adapter: random.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2534)
-- [LMX adapter: random.lm2:2549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2549)
-- [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
-- [LMX adapter: random.lm2:2588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2588)
-- [LMX adapter: random.lm2:2598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2598)
-- [LMX adapter: random.lm2:769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-769)
-- [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
-- [LMX adapter: random.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-810)
-- [LMX adapter: random.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-832)
-- [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
-- [LMX adapter: random.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-933)
-- [LMX adapter: random.lm2:950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-950)
-- [LMX adapter: random.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-972)
-- [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
 - [Исходник C: pcg\_variants.h:1003 (pcg-c: pcg\_unique\_128\_xsh\_rs\_64\_random\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1003)
 - [Исходник C: pcg\_variants.h:1012 (pcg-c: pcg\_unique\_128\_xsh\_rs\_64\_boundedrand\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1012)
 - [Исходник C: pcg\_variants.h:1024 (pcg-c: pcg\_setseq\_16\_xsh\_rs\_8\_random\_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1024)

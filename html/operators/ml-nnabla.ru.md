@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `ml\nnabla`.
+Группа: `ml.nnabla`.
 
 Для выполнения сети подготовьте контекст, входные тензоры и память, затем запускайте вычисление и читайте выходы. Отдельные операции используют контексты функций; формат сериализованной сети и параметры тензоров описываются отдельно.
 
@@ -33,14 +33,14 @@
 | `data`, `size` | Буфер сериализованной сети и его размер в байтах для чтения/проверки NNB. |
 | `context` | Контекст выполнения, который связывается с прочитанной сетью NNB. |
 
-- [`ml\nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
+- [`ml.nnabla\allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348)
 
   Выделить локальный context Flip
 
   **Форма вызова [`allocate_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2348):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
   ```
 
   <details>
@@ -60,14 +60,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
+- [`ml.nnabla\allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354)
 
   @}
 
   **Форма вызова [`allocate_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2354):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
   ```
 
   <details>
@@ -87,14 +87,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
+- [`ml.nnabla\allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372)
 
   @}
 
   **Форма вызова [`allocate_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2372):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
   ```
 
   <details>
@@ -114,14 +114,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
+- [`ml.nnabla\allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378)
 
   @}
 
   **Форма вызова [`allocate_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2378):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
   ```
 
   <details>
@@ -141,14 +141,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
+- [`ml.nnabla\allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498)
 
   Выделить локальный context Shift
 
   **Форма вызова [`allocate_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2498):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
   ```
 
   <details>
@@ -168,14 +168,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
+- [`ml.nnabla\free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092)
 
   Локальный context Free Flip
 
   **Форма вызова [`free_flip_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3092):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
   ```
 
   <a id="worked-capi_b4aaf2256969bab9"></a>
@@ -184,7 +184,7 @@
   Вызовем `free_flip_local_context` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\free_flip_local_context(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -200,14 +200,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
+- [`ml.nnabla\free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098)
 
   Локальный context Free Identity
 
   **Форма вызова [`free_identity_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3098):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
   ```
 
   **Реализация C:** [identity.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-70)
@@ -220,14 +220,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
+- [`ml.nnabla\free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116)
 
   Бесплатный локальный context MatrixDiag
 
   **Форма вызова [`free_matrix_diag_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3116):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
   ```
 
   **Реализация C:** [matrix_diag.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-77)
@@ -240,14 +240,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
+- [`ml.nnabla\free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122)
 
   Бесплатный локальный context MatrixDiagPart
 
   **Форма вызова [`free_matrix_diag_part_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3122):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
   ```
 
   **Реализация C:** [matrix_diag_part.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-77)
@@ -260,14 +260,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
+- [`ml.nnabla\free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242)
 
   Местный context Free Shift
 
   **Форма вызова [`free_shift_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3242):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
   ```
 
   **Реализация C:** [shift.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-102)
@@ -280,12 +280,12 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027)
+- [`ml.nnabla\lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027)
 
   **Форма вызова [`lmx_nnabla_initialize_nnb`](../../docs/core_catalog/bindings/ml.lm2#L2027):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
+  ml.nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
   ```
 
   **Реализация C:** [nnb_checked.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=ru#line-126)
@@ -306,14 +306,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
+- [`ml.nnabla\free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260)
 
   Локальный context Free Slice
 
   **Форма вызова [`free_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3260):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
   ```
 
   **Реализация C:** [slice.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=ru#line-94)
@@ -326,14 +326,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
+- [`ml.nnabla\allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516)
 
   Выделить локальный context Slice
 
   **Форма вызова [`allocate_slice_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2516):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
   ```
 
   <details>
@@ -353,14 +353,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
+- [`ml.nnabla\allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294)
 
   Выделить объединение локального context
 
   **Форма вызова [`allocate_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2294):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
   ```
 
   <details>
@@ -380,14 +380,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
+- [`ml.nnabla\allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432)
 
   Выделить локальный context Pad
 
   **Форма вызова [`allocate_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2432):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
   ```
 
   <details>
@@ -407,14 +407,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
+- [`ml.nnabla\allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480)
 
   Выделить локальный context Reshape
 
   **Форма вызова [`allocate_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2480):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
   ```
 
   <details>
@@ -434,14 +434,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528)
+- [`ml.nnabla\allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528)
 
   Выделить локальный context разделения
 
   **Форма вызова [`allocate_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2528):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
   ```
 
   <details>
@@ -461,14 +461,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534)
+- [`ml.nnabla\allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534)
 
   Выделить локальный context stack
 
   **Форма вызова [`allocate_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2534):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
   ```
 
   <details>
@@ -488,14 +488,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570)
+- [`ml.nnabla\allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570)
 
   Выделить Транспонировать локальный context
 
   **Форма вызова [`allocate_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2570):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
   ```
 
   <details>
@@ -515,14 +515,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666)
+- [`ml.nnabla\exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666)
 
   Объединение руководителей
 
   **Форма вызова [`exec_concatenate`](../../docs/core_catalog/bindings/ml.lm2#L2666):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_concatenate(input_f)
   ```
 
   **Реализация C:** [concatenate.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-96)
@@ -535,14 +535,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852)
+- [`ml.nnabla\exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852)
 
   Исполнительное изменение формы
 
   **Форма вызова [`exec_reshape`](../../docs/core_catalog/bindings/ml.lm2#L2852):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_reshape(input_f)
   ```
 
   **Реализация C:** [reshape.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-89)
@@ -555,14 +555,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888)
+- [`ml.nnabla\exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888)
 
   Исполнительный срез
 
   **Форма вызова [`exec_slice`](../../docs/core_catalog/bindings/ml.lm2#L2888):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_slice(input_f)
   ```
 
   <a id="worked-capi_8b99bffc782babe6"></a>
@@ -571,7 +571,7 @@
   Вызовем `exec_slice` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_slice(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_slice(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -587,14 +587,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900)
+- [`ml.nnabla\exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900)
 
   Исполнительный Сплит
 
   **Форма вызова [`exec_split`](../../docs/core_catalog/bindings/ml.lm2#L2900):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_split(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_split(input_f)
   ```
 
   **Реализация C:** [split.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-81)
@@ -607,14 +607,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906)
+- [`ml.nnabla\exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906)
 
   Исполнительный stack
 
   **Форма вызова [`exec_stack`](../../docs/core_catalog/bindings/ml.lm2#L2906):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_stack(input_f)
   ```
 
   **Реализация C:** [stack.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-78)
@@ -627,14 +627,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942)
+- [`ml.nnabla\exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942)
 
   Исполнительное транспонирование
 
   **Форма вызова [`exec_transpose`](../../docs/core_catalog/bindings/ml.lm2#L2942):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_transpose(input_f)
   ```
 
   **Реализация C:** [transpose.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-105)
@@ -647,14 +647,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
+- [`ml.nnabla\free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038)
 
   Свободное объединение локального context
 
   **Форма вызова [`free_concatenate_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3038):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
   ```
 
   **Реализация C:** [concatenate.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-83)
@@ -667,14 +667,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
+- [`ml.nnabla\free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176)
 
   Локальный context Free Pad
 
   **Форма вызова [`free_pad_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3176):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
   ```
 
   **Реализация C:** [pad.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=ru#line-90)
@@ -687,14 +687,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
+- [`ml.nnabla\free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224)
 
   Бесплатное изменение локального context
 
   **Форма вызова [`free_reshape_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3224):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
   ```
 
   **Реализация C:** [reshape.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-83)
@@ -707,14 +707,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272)
+- [`ml.nnabla\free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272)
 
   Свободный локальный context Сплита
 
   **Форма вызова [`free_split_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3272):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_split_local_context(input_f)
   ```
 
   **Реализация C:** [split.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-73)
@@ -727,14 +727,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278)
+- [`ml.nnabla\free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278)
 
   Локальный context бесплатного stack
 
   **Форма вызова [`free_stack_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3278):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
   ```
 
   **Реализация C:** [stack.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-70)
@@ -747,14 +747,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314)
+- [`ml.nnabla\free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314)
 
   Свободное транспонирование локального context
 
   **Форма вызова [`free_transpose_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3314):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
   ```
 
   **Реализация C:** [transpose.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-92)
@@ -778,14 +778,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
+- [`ml.nnabla\allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210)
 
   @}
 
   **Форма вызова [`allocate_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2210):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
   ```
 
   <details>
@@ -805,14 +805,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
+- [`ml.nnabla\allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216)
 
   Выделить локальный context Add2
 
   **Форма вызова [`allocate_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2216):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
   ```
 
   <details>
@@ -832,14 +832,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
+- [`ml.nnabla\allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222)
 
   Выделить локальный context AddScalar
 
   **Форма вызова [`allocate_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2222):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
   ```
 
   <details>
@@ -859,14 +859,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
+- [`ml.nnabla\allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324)
 
   Выделить локальный context Div2
 
   **Форма вызова [`allocate_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2324):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
   ```
 
   <details>
@@ -886,14 +886,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
+- [`ml.nnabla\allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342)
 
   @}
 
   **Форма вызова [`allocate_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2342):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
   ```
 
   <details>
@@ -913,14 +913,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
+- [`ml.nnabla\allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366)
 
   @}
 
   **Форма вызова [`allocate_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2366):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
   ```
 
   <details>
@@ -940,14 +940,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
+- [`ml.nnabla\allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390)
 
   @}
 
   **Форма вызова [`allocate_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2390):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
   ```
 
   <details>
@@ -967,14 +967,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
+- [`ml.nnabla\allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396)
 
   Выделить локальный context MaximumScalar
 
   **Форма вызова [`allocate_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2396):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
   ```
 
   <details>
@@ -994,14 +994,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
+- [`ml.nnabla\allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408)
 
   @}
 
   **Форма вызова [`allocate_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2408):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
   ```
 
   <details>
@@ -1021,14 +1021,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
+- [`ml.nnabla\allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414)
 
   Выделить локальный context MinimumScalar
 
   **Форма вызова [`allocate_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2414):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1048,14 +1048,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
+- [`ml.nnabla\allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420)
 
   Выделить локальный context Mul2
 
   **Форма вызова [`allocate_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2420):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
   ```
 
   <details>
@@ -1075,14 +1075,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
+- [`ml.nnabla\allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426)
 
   Выделить локальный context MulScalar
 
   **Форма вызова [`allocate_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2426):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1102,14 +1102,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
+- [`ml.nnabla\allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438)
 
   Выделить локальный context Pow2
 
   **Форма вызова [`allocate_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2438):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
   ```
 
   <details>
@@ -1129,14 +1129,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
+- [`ml.nnabla\allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444)
 
   Выделить локальный context PowScalar
 
   **Форма вызова [`allocate_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2444):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1156,14 +1156,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
+- [`ml.nnabla\allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456)
 
   Выделить локальный context RDivScalar
 
   **Форма вызова [`allocate_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2456):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1183,14 +1183,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
+- [`ml.nnabla\allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462)
 
   Выделить локальный context RPowScalar
 
   **Форма вызова [`allocate_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2462):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1210,14 +1210,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
+- [`ml.nnabla\allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468)
 
   Выделить локальный context RSubScalar
 
   **Форма вызова [`allocate_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2468):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
+- [`ml.nnabla\allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486)
 
   @}
 
   **Форма вызова [`allocate_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2486):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
   ```
 
   <details>
@@ -1264,14 +1264,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
+- [`ml.nnabla\allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510)
 
   Выделить локальный context Sign
 
   **Форма вызова [`allocate_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2510):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
   ```
 
   <details>
@@ -1291,14 +1291,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540)
+- [`ml.nnabla\allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540)
 
   Выделить локальный context Sub2
 
   **Форма вызова [`allocate_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2540):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
   ```
 
   <details>
@@ -1318,14 +1318,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582)
+- [`ml.nnabla\exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582)
 
   Исполнительный пресс
 
   **Форма вызова [`exec_abs`](../../docs/core_catalog/bindings/ml.lm2#L2582):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_abs(input_f)
   ```
 
   <a id="worked-capi_7086e769364ea4bd"></a>
@@ -1334,7 +1334,7 @@
   Вызовем `exec_abs` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_abs(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_abs(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1350,14 +1350,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588)
+- [`ml.nnabla\exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588)
 
   Руководитель Add2
 
   **Форма вызова [`exec_add2`](../../docs/core_catalog/bindings/ml.lm2#L2588):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_add2(input_f)
   ```
 
   **Реализация C:** [add2.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-80)
@@ -1370,14 +1370,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594)
+- [`ml.nnabla\exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594)
 
   Выполнить AddScalar.
 
   **Форма вызова [`exec_add_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2594):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
   ```
 
   **Реализация C:** [add_scalar.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-69)
@@ -1390,14 +1390,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696)
+- [`ml.nnabla\exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696)
 
   Выполнить Div2.
 
   **Форма вызова [`exec_div2`](../../docs/core_catalog/bindings/ml.lm2#L2696):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_div2(input_f)
   ```
 
   **Реализация C:** [div2.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-78)
@@ -1410,14 +1410,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714)
+- [`ml.nnabla\exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714)
 
   Опыт руководителя
 
   **Форма вызова [`exec_exp`](../../docs/core_catalog/bindings/ml.lm2#L2714):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_exp(input_f)
   ```
 
   **Реализация C:** [exp.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-81)
@@ -1430,14 +1430,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738)
+- [`ml.nnabla\exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738)
 
   Журнал руководителей
 
   **Форма вызова [`exec_log`](../../docs/core_catalog/bindings/ml.lm2#L2738):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_log(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_log(input_f)
   ```
 
   **Реализация C:** [log.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-80)
@@ -1450,14 +1450,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762)
+- [`ml.nnabla\exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762)
 
   Выполнить Maximum2.
 
   **Форма вызова [`exec_maximum2`](../../docs/core_catalog/bindings/ml.lm2#L2762):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_maximum2(input_f)
   ```
 
   **Реализация C:** [maximum2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-58)
@@ -1470,14 +1470,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
+- [`ml.nnabla\exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768)
 
   Выполнить MaximumScalar
 
   **Форма вызова [`exec_maximum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2768):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
   ```
 
   **Реализация C:** [maximum_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-56)
@@ -1490,14 +1490,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780)
+- [`ml.nnabla\exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780)
 
   Выполнить Minimum2.
 
   **Форма вызова [`exec_minimum2`](../../docs/core_catalog/bindings/ml.lm2#L2780):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_minimum2(input_f)
   ```
 
   **Реализация C:** [minimum2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-58)
@@ -1510,14 +1510,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786)
+- [`ml.nnabla\exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786)
 
   Выполнить MinimumScalar.
 
   **Форма вызова [`exec_minimum_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2786):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
   ```
 
   **Реализация C:** [minimum_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-56)
@@ -1530,14 +1530,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792)
+- [`ml.nnabla\exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792)
 
   Выполнить Mul2.
 
   **Форма вызова [`exec_mul2`](../../docs/core_catalog/bindings/ml.lm2#L2792):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mul2(input_f)
   ```
 
   **Реализация C:** [mul2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-79)
@@ -1550,14 +1550,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798)
+- [`ml.nnabla\exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798)
 
   Исполнительный директор MulScalar
 
   **Форма вызова [`exec_mul_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2798):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
   ```
 
   **Реализация C:** [mul_scalar.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-74)
@@ -1570,14 +1570,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810)
+- [`ml.nnabla\exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810)
 
   Исполнительный Pow2
 
   **Форма вызова [`exec_pow2`](../../docs/core_catalog/bindings/ml.lm2#L2810):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pow2(input_f)
   ```
 
   **Реализация C:** [pow2.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-58)
@@ -1590,14 +1590,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816)
+- [`ml.nnabla\exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816)
 
   Исполнительный PowScalar
 
   **Форма вызова [`exec_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2816):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
   ```
 
   **Реализация C:** [pow_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-56)
@@ -1610,14 +1610,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828)
+- [`ml.nnabla\exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828)
 
   Исполнительный RDivScalar
 
   **Форма вызова [`exec_r_div_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2828):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
   ```
 
   **Реализация C:** [r_div_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-56)
@@ -1630,14 +1630,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834)
+- [`ml.nnabla\exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834)
 
   Исполнительный RPowScalar
 
   **Форма вызова [`exec_r_pow_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2834):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
   ```
 
   **Реализация C:** [r_pow_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-56)
@@ -1650,14 +1650,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840)
+- [`ml.nnabla\exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840)
 
   Исполнительный RSubScalar
 
   **Форма вызова [`exec_r_sub_scalar`](../../docs/core_catalog/bindings/ml.lm2#L2840):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
   ```
 
   **Реализация C:** [r_sub_scalar.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-56)
@@ -1670,14 +1670,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858)
+- [`ml.nnabla\exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858)
 
   Исполнительный раунд
 
   **Форма вызова [`exec_round`](../../docs/core_catalog/bindings/ml.lm2#L2858):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_round(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_round(input_f)
   ```
 
   **Реализация C:** [round.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-80)
@@ -1690,14 +1690,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882)
+- [`ml.nnabla\exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882)
 
   Знак руководителя
 
   **Форма вызова [`exec_sign`](../../docs/core_catalog/bindings/ml.lm2#L2882):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sign(input_f)
   ```
 
   **Реализация C:** [sign.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-45)
@@ -1710,14 +1710,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912)
+- [`ml.nnabla\exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912)
 
   Выполнить Sub2
 
   **Форма вызова [`exec_sub2`](../../docs/core_catalog/bindings/ml.lm2#L2912):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sub2(input_f)
   ```
 
   **Реализация C:** [sub2.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-79)
@@ -1730,14 +1730,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
+- [`ml.nnabla\free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954)
 
   Свободный пресс в местном context
 
   **Форма вызова [`free_abs_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2954):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
   ```
 
   **Реализация C:** [abs.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=ru#line-77)
@@ -1750,14 +1750,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
+- [`ml.nnabla\free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960)
 
   Бесплатный локальный context Add2
 
   **Форма вызова [`free_add2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2960):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
   ```
 
   **Реализация C:** [add2.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-75)
@@ -1770,14 +1770,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
+- [`ml.nnabla\free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966)
 
   Бесплатный локальный context AddScalar
 
   **Форма вызова [`free_add_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2966):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [add_scalar.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-64)
@@ -1790,14 +1790,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
+- [`ml.nnabla\free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068)
 
   Бесплатный локальный context Div2
 
   **Форма вызова [`free_div2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3068):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
   ```
 
   **Реализация C:** [div2.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-73)
@@ -1810,14 +1810,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
+- [`ml.nnabla\free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086)
 
   Местный context свободного опыта
 
   **Форма вызова [`free_exp_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3086):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
   ```
 
   **Реализация C:** [exp.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-76)
@@ -1830,14 +1830,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
+- [`ml.nnabla\free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110)
 
   Локальный context свободного журнала
 
   **Форма вызова [`free_log_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3110):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_log_local_context(input_f)
   ```
 
   **Реализация C:** [log.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-75)
@@ -1850,14 +1850,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
+- [`ml.nnabla\free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134)
 
   Бесплатный локальный context Maximum2
 
   **Форма вызова [`free_maximum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3134):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
   ```
 
   **Реализация C:** [maximum2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-53)
@@ -1870,14 +1870,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
+- [`ml.nnabla\free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140)
 
   Свободный локальный context MaximumScalar
 
   **Форма вызова [`free_maximum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3140):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [maximum_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-51)
@@ -1890,14 +1890,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
+- [`ml.nnabla\free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152)
 
   Освободить local context Minimum2.
 
   **Форма вызова [`free_minimum2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3152):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
   ```
 
   **Реализация C:** [minimum2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-53)
@@ -1910,14 +1910,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
+- [`ml.nnabla\free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158)
 
   Освободить локальный context MinimumScalar.
 
   **Форма вызова [`free_minimum_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [minimum_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-51)
@@ -1930,14 +1930,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
+- [`ml.nnabla\free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164)
 
   Бесплатный локальный context Mul2
 
   **Форма вызова [`free_mul2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
   ```
 
   **Реализация C:** [mul2.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-74)
@@ -1950,14 +1950,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
+- [`ml.nnabla\free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170)
 
   Свободный локальный context MulScalar
 
   **Форма вызова [`free_mul_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [mul_scalar.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-69)
@@ -1970,14 +1970,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
+- [`ml.nnabla\free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182)
 
   Бесплатный локальный context Pow2
 
   **Форма вызова [`free_pow2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3182):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
   ```
 
   **Реализация C:** [pow2.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-53)
@@ -1990,14 +1990,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
+- [`ml.nnabla\free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188)
 
   Бесплатный локальный context PowScalar
 
   **Форма вызова [`free_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3188):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [pow_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-51)
@@ -2010,14 +2010,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
+- [`ml.nnabla\free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200)
 
   Бесплатный локальный context RDivScalar
 
   **Форма вызова [`free_r_div_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3200):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [r_div_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-51)
@@ -2030,14 +2030,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
+- [`ml.nnabla\free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206)
 
   Бесплатный локальный context RPowScalar
 
   **Форма вызова [`free_r_pow_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3206):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [r_pow_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-51)
@@ -2050,14 +2050,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
+- [`ml.nnabla\free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212)
 
   Свободный локальный context RSubScalar
 
   **Форма вызова [`free_r_sub_scalar_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3212):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
   ```
 
   **Реализация C:** [r_sub_scalar.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-51)
@@ -2070,14 +2070,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
+- [`ml.nnabla\free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230)
 
   Бесплатный раунд в местном context
 
   **Форма вызова [`free_round_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3230):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_round_local_context(input_f)
   ```
 
   **Реализация C:** [round.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-75)
@@ -2090,14 +2090,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
+- [`ml.nnabla\free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254)
 
   Бесплатный знак в местном context
 
   **Форма вызова [`free_sign_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3254):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
   ```
 
   **Реализация C:** [sign.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-40)
@@ -2110,14 +2110,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284)
+- [`ml.nnabla\free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284)
 
   Бесплатный локальный context Sub2
 
   **Форма вызова [`free_sub2_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3284):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
   ```
 
   **Реализация C:** [sub2.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-74)
@@ -2135,14 +2135,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
+- [`ml.nnabla\allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240)
 
   Выделить локальный context BatchMatmul
 
   **Форма вызова [`allocate_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2240):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
   ```
 
   <details>
@@ -2162,14 +2162,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612)
+- [`ml.nnabla\exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612)
 
   Exec BatchMatmul
 
   **Форма вызова [`exec_batch_matmul`](../../docs/core_catalog/bindings/ml.lm2#L2612):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
   ```
 
   <a id="worked-capi_1af3c3f7fbccb42f"></a>
@@ -2178,7 +2178,7 @@
   Вызовем `exec_batch_matmul` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_matmul(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2194,14 +2194,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
+- [`ml.nnabla\free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984)
 
   Бесплатный локальный context BatchMatmul
 
   **Форма вызова [`free_batch_matmul_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2984):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
   ```
 
   **Реализация C:** [batch_matmul.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=ru#line-110)
@@ -2219,14 +2219,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
+- [`ml.nnabla\allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246)
 
   Выделить локальный context BatchNormalization
 
   **Форма вызова [`allocate_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2246):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
   ```
 
   <details>
@@ -2246,14 +2246,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618)
+- [`ml.nnabla\exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618)
 
   Выполнить BatchNormalization.
 
   **Форма вызова [`exec_batch_normalization`](../../docs/core_catalog/bindings/ml.lm2#L2618):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
   ```
 
   <a id="worked-capi_1c38ae42c07e6d5a"></a>
@@ -2262,7 +2262,7 @@
   Вызовем `exec_batch_normalization` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_normalization(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2278,14 +2278,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
+- [`ml.nnabla\free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990)
 
   Локальный context Free BatchNormalization
 
   **Форма вызова [`free_batch_normalization_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2990):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
   ```
 
   **Реализация C:** [batch_normalization.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=ru#line-94)
@@ -2303,14 +2303,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
+- [`ml.nnabla\allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402)
 
   Выделить локальный context MeanSubtraction
 
   **Форма вызова [`allocate_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2402):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
   ```
 
   <details>
@@ -2330,14 +2330,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774)
+- [`ml.nnabla\exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774)
 
   Выполнить MeanSubtraction.
 
   **Форма вызова [`exec_mean_subtraction`](../../docs/core_catalog/bindings/ml.lm2#L2774):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
   ```
 
   <a id="worked-capi_b63a70e5b2148838"></a>
@@ -2346,7 +2346,7 @@
   Вызовем `exec_mean_subtraction` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2369,14 +2369,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
+- [`ml.nnabla\free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146)
 
   Свободный локальный context MeanSubtraction
 
   **Форма вызова [`free_mean_subtraction_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3146):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
   ```
 
   **Реализация C:** [mean_subtraction.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-53)
@@ -2394,14 +2394,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546)
+- [`ml.nnabla\allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546)
 
   Выделить сумму в локальном context
 
   **Форма вызова [`allocate_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2546):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
   ```
 
   <details>
@@ -2421,14 +2421,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918)
+- [`ml.nnabla\exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918)
 
   Исполнительная сумма
 
   **Форма вызова [`exec_sum`](../../docs/core_catalog/bindings/ml.lm2#L2918):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sum(input_f)
   ```
 
   <a id="worked-capi_a05a946e247687a2"></a>
@@ -2437,7 +2437,7 @@
   Вызовем `exec_sum` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_sum(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_sum(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2453,14 +2453,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290)
+- [`ml.nnabla\free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290)
 
   Свободная сумма в местном context
 
   **Форма вызова [`free_sum_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3290):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
   ```
 
   **Реализация C:** [sum.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=ru#line-76)
@@ -2484,14 +2484,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
+- [`ml.nnabla\allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264)
 
   @}
 
   **Форма вызова [`allocate_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2264):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
   ```
 
   <details>
@@ -2515,14 +2515,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
+- [`ml.nnabla\allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270)
 
   @}
 
   **Форма вызова [`allocate_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2270):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
   ```
 
   <details>
@@ -2542,14 +2542,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
+- [`ml.nnabla\allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306)
 
   Выделить локальный context CReLU
 
   **Форма вызова [`allocate_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2306):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
   ```
 
   <details>
@@ -2569,14 +2569,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
+- [`ml.nnabla\allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360)
 
   Выделить локальный context LeakyReLU
 
   **Форма вызова [`allocate_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2360):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
   ```
 
   <details>
@@ -2596,14 +2596,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
+- [`ml.nnabla\allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450)
 
   Выделить локальный context PReLU
 
   **Форма вызова [`allocate_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2450):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
   ```
 
   <details>
@@ -2623,14 +2623,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
+- [`ml.nnabla\allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474)
 
   Выделить локальный context ReLU
 
   **Форма вызова [`allocate_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2474):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
   ```
 
   <details>
@@ -2650,14 +2650,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
+- [`ml.nnabla\allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504)
 
   @}
 
   **Форма вызова [`allocate_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2504):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
   ```
 
   <details>
@@ -2681,14 +2681,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564)
+- [`ml.nnabla\allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564)
 
   @}
 
   **Форма вызова [`allocate_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2564):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
   ```
 
   <details>
@@ -2708,14 +2708,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636)
+- [`ml.nnabla\exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636)
 
   Выполнить BinarySigmoid.
 
   **Форма вызова [`exec_binary_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2636):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
   ```
 
   **Реализация C:** [binary_sigmoid.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-76)
@@ -2728,14 +2728,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642)
+- [`ml.nnabla\exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642)
 
   Выполнить BinaryTanh.
 
   **Форма вызова [`exec_binary_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2642):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
   ```
 
   **Реализация C:** [binary_tanh.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-76)
@@ -2748,14 +2748,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678)
+- [`ml.nnabla\exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678)
 
   Исполнительный директор CReLU
 
   **Форма вызова [`exec_crelu`](../../docs/core_catalog/bindings/ml.lm2#L2678):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_crelu(input_f)
   ```
 
   <details>
@@ -2775,14 +2775,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732)
+- [`ml.nnabla\exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732)
 
   Исполнительный директор LeakyReLU
 
   **Форма вызова [`exec_leaky_relu`](../../docs/core_catalog/bindings/ml.lm2#L2732):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
   ```
 
   **Реализация C:** [leakyrelu.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-62)
@@ -2795,14 +2795,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822)
+- [`ml.nnabla\exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822)
 
   Выполнить PReLU
 
   **Форма вызова [`exec_prelu`](../../docs/core_catalog/bindings/ml.lm2#L2822):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_prelu(input_f)
   ```
 
   **Реализация C:** [prelu.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-86)
@@ -2815,14 +2815,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846)
+- [`ml.nnabla\exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846)
 
   Выполнить ReLU.
 
   **Форма вызова [`exec_relu`](../../docs/core_catalog/bindings/ml.lm2#L2846):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_relu(input_f)
   ```
 
   <a id="worked-capi_042a9c4f38cc5ef9"></a>
@@ -2831,7 +2831,7 @@
   Вызовем `exec_relu` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_relu(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_relu(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2880,7 +2880,7 @@
               inputs := [@input]
               outputs := [@output]
           NnablaNative\ReluContext: local
-          operation :ml\nnabla\nnabla_c_runtime\rt_function_t
+          operation :ml.nnabla\nnabla_c_runtime\rt_function_t
           Standard\memset(@local 0 sizeof(local))
           Standard\memset(@operation 0 sizeof(operation))
           operation\num_of_inputs := 1
@@ -2888,13 +2888,13 @@
           operation\num_of_outputs := 1
           operation\outputs := @outputs[0]
           operation\local_context := @local
-          Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-          Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
           i :int 0
           while: i < 4
               Standard\assert(result[i] = expected[i])
               i := i + 1
-          Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+          Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
           Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
           return: 0
   ```
@@ -2903,14 +2903,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_relu_tensor.lm3&lang=ru&ref=main#line-1)
 
-- [`ml\nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876)
+- [`ml.nnabla\exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876)
 
   Исполнительный сигмовидный
 
   **Форма вызова [`exec_sigmoid`](../../docs/core_catalog/bindings/ml.lm2#L2876):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
   ```
 
   **Реализация C:** [sigmoid.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-83)
@@ -2923,14 +2923,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936)
+- [`ml.nnabla\exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936)
 
   Исполнительный Тан
 
   **Форма вызова [`exec_tanh`](../../docs/core_catalog/bindings/ml.lm2#L2936):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_tanh(input_f)
   ```
 
   **Реализация C:** [tanh.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-77)
@@ -2943,14 +2943,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
+- [`ml.nnabla\free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008)
 
   Бесплатный локальный context BinarySigmoid
 
   **Форма вызова [`free_binary_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3008):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
   ```
 
   **Реализация C:** [binary_sigmoid.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-71)
@@ -2963,14 +2963,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
+- [`ml.nnabla\free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014)
 
   Бесплатный локальный context BinaryTanh
 
   **Форма вызова [`free_binary_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3014):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
   ```
 
   **Реализация C:** [binary_tanh.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-71)
@@ -2983,14 +2983,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
+- [`ml.nnabla\free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050)
 
   Бесплатный локальный context CReLU
 
   **Форма вызова [`free_crelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3050):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
   ```
 
   **Реализация C:** [crelu.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-80)
@@ -3003,14 +3003,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
+- [`ml.nnabla\free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104)
 
   Бесплатный локальный context LeakyReLU
 
   **Форма вызова [`free_leaky_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3104):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
   ```
 
   **Реализация C:** [leakyrelu.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-57)
@@ -3023,14 +3023,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
+- [`ml.nnabla\free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194)
 
   Бесплатный локальный context PReLU
 
   **Форма вызова [`free_prelu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3194):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
   ```
 
   **Реализация C:** [prelu.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-76)
@@ -3043,14 +3043,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
+- [`ml.nnabla\free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218)
 
   Бесплатный локальный context ReLU
 
   **Форма вызова [`free_relu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3218):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
   ```
 
   **Реализация C:** [relu.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=ru#line-90)
@@ -3063,14 +3063,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
+- [`ml.nnabla\free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248)
 
   Свободный локальный context сигмовидной кишки
 
   **Форма вызова [`free_sigmoid_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3248):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
   ```
 
   **Реализация C:** [sigmoid.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-78)
@@ -3083,14 +3083,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308)
+- [`ml.nnabla\free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308)
 
   Свободный местный context Таня
 
   **Форма вызова [`free_tanh_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3308):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
   ```
 
   **Реализация C:** [tanh.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-72)
@@ -3108,14 +3108,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
+- [`ml.nnabla\allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288)
 
   Выделить локальный context CELU
 
   **Форма вызова [`allocate_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2288):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
   ```
 
   <details>
@@ -3135,14 +3135,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
+- [`ml.nnabla\allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336)
 
   Выделить локальный context ELU
 
   **Форма вызова [`allocate_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2336):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
   ```
 
   **Реализация C:** [elu.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=ru#line-26)
@@ -3155,14 +3155,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
+- [`ml.nnabla\allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492)
 
   Выделить локальный context SELU
 
   **Форма вызова [`allocate_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2492):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
   ```
 
   **Реализация C:** [selu.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-26)
@@ -3175,14 +3175,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558)
+- [`ml.nnabla\allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558)
 
   @}
 
   **Форма вызова [`allocate_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2558):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
   ```
 
   <details>
@@ -3202,14 +3202,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660)
+- [`ml.nnabla\exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660)
 
   Исполнительный CELU
 
   **Форма вызова [`exec_celu`](../../docs/core_catalog/bindings/ml.lm2#L2660):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_celu(input_f)
   ```
 
   <details>
@@ -3229,14 +3229,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708)
+- [`ml.nnabla\exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708)
 
   Исполнительный ELU
 
   **Форма вызова [`exec_elu`](../../docs/core_catalog/bindings/ml.lm2#L2708):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_elu(input_f)
   ```
 
   <a id="worked-capi_553420b88ae17257"></a>
@@ -3245,7 +3245,7 @@
   Вызовем `exec_elu` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_elu(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_elu(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3261,14 +3261,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864)
+- [`ml.nnabla\exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864)
 
   Исполнительный SELU
 
   **Форма вызова [`exec_selu`](../../docs/core_catalog/bindings/ml.lm2#L2864):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_selu(input_f)
   ```
 
   **Реализация C:** [selu.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-45)
@@ -3281,14 +3281,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930)
+- [`ml.nnabla\exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930)
 
   Исполнительный Свиш
 
   **Форма вызова [`exec_swish`](../../docs/core_catalog/bindings/ml.lm2#L2930):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_swish(input_f)
   ```
 
   **Реализация C:** [swish.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-82)
@@ -3301,14 +3301,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
+- [`ml.nnabla\free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032)
 
   Бесплатный локальный context CELU
 
   **Форма вызова [`free_celu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3032):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
   ```
 
   **Реализация C:** [celu.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-79)
@@ -3321,14 +3321,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
+- [`ml.nnabla\free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080)
 
   Бесплатный локальный context ELU
 
   **Форма вызова [`free_elu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
   ```
 
   **Реализация C:** [elu.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=ru#line-40)
@@ -3341,14 +3341,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
+- [`ml.nnabla\free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236)
 
   Бесплатный локальный context SELU
 
   **Форма вызова [`free_selu_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3236):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
   ```
 
   **Реализация C:** [selu.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-40)
@@ -3361,14 +3361,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302)
+- [`ml.nnabla\free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302)
 
   Бесплатный местный context Swish
 
   **Форма вызова [`free_swish_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3302):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
   ```
 
   **Реализация C:** [swish.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-77)
@@ -3386,14 +3386,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522)
+- [`ml.nnabla\allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522)
 
   Выделить локальный context Softmax
 
   **Форма вызова [`allocate_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2522):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
   ```
 
   **Реализация C:** [softmax.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=ru#line-35)
@@ -3406,14 +3406,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894)
+- [`ml.nnabla\exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894)
 
   Исполнительный директор Softmax
 
   **Форма вызова [`exec_softmax`](../../docs/core_catalog/bindings/ml.lm2#L2894):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_softmax(input_f)
   ```
 
   <a id="worked-capi_37a9350ce8f5a4e4"></a>
@@ -3422,7 +3422,7 @@
   Вызовем `exec_softmax` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_softmax(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3438,14 +3438,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266)
+- [`ml.nnabla\free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266)
 
   Бесплатный локальный context Softmax
 
   **Форма вызова [`free_softmax_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3266):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
   ```
 
   **Реализация C:** [softmax.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=ru#line-73)
@@ -3465,14 +3465,14 @@
 
 **Аргументы:** `f` — `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память.
 
-- [`ml\nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
+- [`ml.nnabla\allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234)
 
   Выделить локальный context AveragePooling
 
   **Форма вызова [`allocate_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2234):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [average_pooling.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-22)
@@ -3485,14 +3485,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
+- [`ml.nnabla\allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258)
 
   Выделить локальный context BinaryConnectConvolution
 
   **Форма вызова [`allocate_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2258):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
   ```
 
   **Реализация C:** [binary_connect_convolution.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-29)
@@ -3505,14 +3505,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
+- [`ml.nnabla\allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282)
 
   Выделить локальный context BinaryWeightConvolution
 
   **Форма вызова [`allocate_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2282):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
   ```
 
   **Реализация C:** [binary_weight_convolution.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-29)
@@ -3525,14 +3525,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
+- [`ml.nnabla\allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300)
 
   Выделить локальный context свертки
 
   **Форма вызова [`allocate_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2300):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/convolution.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-35) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-35)
@@ -3545,14 +3545,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
+- [`ml.nnabla\allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312)
 
   Выделить локальный context деконволюции
 
   **Форма вызова [`allocate_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2312):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
   ```
 
   <details>
@@ -3572,14 +3572,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
+- [`ml.nnabla\allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318)
 
   Выделить локальный context DepthwiseConvolution
 
   **Форма вызова [`allocate_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2318):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-27) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-25)
@@ -3592,14 +3592,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
+- [`ml.nnabla\allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384)
 
   Выделить локальный context MaxPooling
 
   **Форма вызова [`allocate_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2384):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [max_pooling.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-25)
@@ -3612,14 +3612,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552)
+- [`ml.nnabla\allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552)
 
   Выделить локальный context SumPooling
 
   **Форма вызова [`allocate_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2552):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [sum_pooling.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-24)
@@ -3632,14 +3632,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576)
+- [`ml.nnabla\allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576)
 
   Выделение локального context отмены пула
 
   **Форма вызова [`allocate_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2576):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
   ```
 
   **Реализация C:** [unpooling.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-39)
@@ -3652,14 +3652,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606)
+- [`ml.nnabla\exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606)
 
   Exec AveragePooling
 
   **Форма вызова [`exec_average_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2606):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
   ```
 
   **Реализация C:** [average_pooling.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-41)
@@ -3672,14 +3672,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
+- [`ml.nnabla\exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630)
 
   Exec BinaryConnectConvolution
 
   **Форма вызова [`exec_binary_connect_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2630):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
   ```
 
   **Реализация C:** [binary_connect_convolution.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-58)
@@ -3692,14 +3692,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654)
+- [`ml.nnabla\exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654)
 
   Exec BinaryWeightConvolution
 
   **Форма вызова [`exec_binary_weight_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2654):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
   ```
 
   **Реализация C:** [binary_weight_convolution.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-58)
@@ -3712,14 +3712,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672)
+- [`ml.nnabla\exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672)
 
   Исполнительная свертка
 
   **Форма вызова [`exec_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2672):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_convolution(input_f)
   ```
 
   **Реализация C:** [convolution_float.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution_float.c&lang=ru#line-143)
@@ -3732,14 +3732,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684)
+- [`ml.nnabla\exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684)
 
   Исполнительная деконволюция
 
   **Форма вызова [`exec_deconvolution`](../../docs/core_catalog/bindings/ml.lm2#L2684):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
   ```
 
   **Реализация C:** [deconvolution.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-133)
@@ -3752,14 +3752,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690)
+- [`ml.nnabla\exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690)
 
   Exec DepthwiseConvolution
 
   **Форма вызова [`exec_depthwise_convolution`](../../docs/core_catalog/bindings/ml.lm2#L2690):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
   ```
 
   <a id="worked-capi_f4615defc46f9b8a"></a>
@@ -3768,7 +3768,7 @@
   Вызовем `exec_depthwise_convolution` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3784,14 +3784,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756)
+- [`ml.nnabla\exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756)
 
   Выполнить MaxPooling.
 
   **Форма вызова [`exec_max_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2756):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
   ```
 
   **Реализация C:** [max_pooling.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-43)
@@ -3804,14 +3804,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924)
+- [`ml.nnabla\exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924)
 
   Выполнить SumPooling
 
   **Форма вызова [`exec_sum_pooling`](../../docs/core_catalog/bindings/ml.lm2#L2924):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
   ```
 
   **Реализация C:** [sum_pooling.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-42)
@@ -3824,14 +3824,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948)
+- [`ml.nnabla\exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948)
 
   Эксплуатация
 
   **Форма вызова [`exec_unpooling`](../../docs/core_catalog/bindings/ml.lm2#L2948):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_unpooling(input_f)
   ```
 
   **Реализация C:** [unpooling.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-190)
@@ -3844,14 +3844,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
+- [`ml.nnabla\free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978)
 
   Бесплатный локальный context AveragePooling
 
   **Форма вызова [`free_average_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2978):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [average_pooling.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-34)
@@ -3864,14 +3864,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
+- [`ml.nnabla\free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002)
 
   Бесплатный локальный context BinaryConnectConvolution
 
   **Форма вызова [`free_binary_connect_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3002):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
   ```
 
   **Реализация C:** [binary_connect_convolution.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-53)
@@ -3884,14 +3884,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
+- [`ml.nnabla\free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026)
 
   Бесплатный локальный context BinaryWeightConvolution
 
   **Форма вызова [`free_binary_weight_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3026):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
   ```
 
   **Реализация C:** [binary_weight_convolution.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-53)
@@ -3904,14 +3904,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
+- [`ml.nnabla\free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044)
 
   Локальный context Free Convolution
 
   **Форма вызова [`free_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3044):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/convolution.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-52) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-99)
@@ -3924,14 +3924,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
+- [`ml.nnabla\free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056)
 
   Локальный context свободной деконволюции
 
   **Форма вызова [`free_deconvolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
   ```
 
   **Реализация C:** [deconvolution.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-119)
@@ -3944,14 +3944,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
+- [`ml.nnabla\free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062)
 
   Бесплатный локальный context DepthwiseConvolution
 
   **Форма вызова [`free_depthwise_convolution_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3062):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-71) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-203)
@@ -3964,14 +3964,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
+- [`ml.nnabla\free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128)
 
   Бесплатный локальный context MaxPooling
 
   **Форма вызова [`free_max_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3128):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [max_pooling.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-36)
@@ -3984,14 +3984,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296)
+- [`ml.nnabla\free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296)
 
   Бесплатный локальный context SumPooling
 
   **Форма вызова [`free_sum_pooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3296):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
   ```
 
   **Реализация C:** [sum_pooling.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-35)
@@ -4004,14 +4004,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320)
+- [`ml.nnabla\free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320)
 
   Бесплатное удаление локального context
 
   **Форма вызова [`free_unpooling_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3320):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
   ```
 
   **Реализация C:** [unpooling.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-87)
@@ -4034,7 +4034,7 @@
 | `f`, `type`, `allocate_local_context` | Объект функции, её тип и callback создания локального состояния для регистрации операции. |
 | `user_malloc`, `user_free` | Callback выделения и освобождения памяти переменных runtime. |
 
-- [`ml\nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012)
+- [`ml.nnabla\rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012)
 
   Добавьте callback в context времени выполнения.
 
@@ -4043,7 +4043,7 @@
   **Форма вызова [`rt_add_callback`](../../docs/core_catalog/bindings/ml.lm2#L2012):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
+  ml.nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-44) · [nnabla_c_runtime/src/runtime/runtime.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-74)
@@ -4056,14 +4056,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
+- [`ml.nnabla\allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228)
 
   Выделить аффинный локальный context
 
   **Форма вызова [`allocate_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2228):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
   ```
 
   <details>
@@ -4083,14 +4083,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
+- [`ml.nnabla\allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252)
 
   Выделить локальный context BinaryConnectAffine
 
   **Форма вызова [`allocate_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2252):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
   ```
 
   <details>
@@ -4110,14 +4110,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
+- [`ml.nnabla\allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276)
 
   Выделить локальный context BinaryWeightAffine
 
   **Форма вызова [`allocate_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2276):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
   ```
 
   <details>
@@ -4137,14 +4137,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
+- [`ml.nnabla\allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330)
 
   Выделить локальный context Dropout
 
   **Форма вызова [`allocate_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2330):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
   ```
 
   <details>
@@ -4164,14 +4164,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600)
+- [`ml.nnabla\exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600)
 
   Исполнительный Аффин
 
   **Форма вызова [`exec_affine`](../../docs/core_catalog/bindings/ml.lm2#L2600):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_affine(input_f)
   ```
 
   **Реализация C:** [affine.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-119)
@@ -4184,14 +4184,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624)
+- [`ml.nnabla\exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624)
 
   Exec BinaryConnectAffine
 
   **Форма вызова [`exec_binary_connect_affine`](../../docs/core_catalog/bindings/ml.lm2#L2624):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
   ```
 
   **Реализация C:** [binary_connect_affine.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-101)
@@ -4204,14 +4204,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648)
+- [`ml.nnabla\exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648)
 
   Выполнить BinaryWeightAffine
 
   **Форма вызова [`exec_binary_weight_affine`](../../docs/core_catalog/bindings/ml.lm2#L2648):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
   ```
 
   **Реализация C:** [binary_weight_affine.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-103)
@@ -4224,14 +4224,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702)
+- [`ml.nnabla\exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702)
 
   Отсев руководителя
 
   **Форма вызова [`exec_dropout`](../../docs/core_catalog/bindings/ml.lm2#L2702):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_dropout(input_f)
   ```
 
   **Реализация C:** [dropout.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-76)
@@ -4244,14 +4244,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
+- [`ml.nnabla\free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972)
 
   Бесплатный аффинный локальный context
 
   **Форма вызова [`free_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2972):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
   ```
 
   **Реализация C:** [affine.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-114)
@@ -4264,14 +4264,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
+- [`ml.nnabla\free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996)
 
   Бесплатный локальный context BinaryConnectAffine
 
   **Форма вызова [`free_binary_connect_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L2996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
   ```
 
   **Реализация C:** [binary_connect_affine.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-95)
@@ -4284,14 +4284,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
+- [`ml.nnabla\free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020)
 
   Бесплатный локальный context BinaryWeightAffine
 
   **Форма вызова [`free_binary_weight_affine_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3020):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
   ```
 
   **Реализация C:** [binary_weight_affine.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-97)
@@ -4304,14 +4304,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
+- [`ml.nnabla\free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074)
 
   Локальный context Free Dropout
 
   **Форма вызова [`free_dropout_local_context`](../../docs/core_catalog/bindings/ml.lm2#L3074):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
+  ml.nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
   ```
 
   **Реализация C:** [dropout.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-71)
@@ -4324,7 +4324,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
+- [`ml.nnabla\rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192)
 
   Создайте context времени выполнения. В этой function выделяется только context времени выполнения. Вы должны инициализировать context с помощью `rt_initialize_context`.
 
@@ -4333,7 +4333,7 @@
   **Форма вызова [`rt_allocate_context`](../../docs/core_catalog/bindings/ml.lm2#L2192):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-30) · [nnabla_c_runtime/src/runtime/runtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-30)
@@ -4346,14 +4346,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158)
+- [`ml.nnabla\rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158)
 
   вернуть string версии среды выполнения c
 
   **Форма вызова [`rt_c_runtime_version`](../../docs/core_catalog/bindings/ml.lm2#L2158):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
+  ml.nnabla\nnabla_c_runtime\rt_c_runtime_version()
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-237) · [nnabla_c_runtime/src/runtime/runtime.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-399)
@@ -4366,7 +4366,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350)
+- [`ml.nnabla\rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350)
 
   Выполнить упреждающий расчет.
 
@@ -4375,7 +4375,7 @@
   **Форма вызова [`rt_forward`](../../docs/core_catalog/bindings/ml.lm2#L3350):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_forward(input_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-226) · [nnabla_c_runtime/src/runtime/runtime.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-373)
@@ -4388,7 +4388,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199)
+- [`ml.nnabla\rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199)
 
   Свободный context.
 
@@ -4397,7 +4397,7 @@
   **Форма вызова [`rt_free_context`](../../docs/core_catalog/bindings/ml.lm2#L2199):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_free_context(input_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-161) · [nnabla_c_runtime/src/runtime/runtime.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-248)
@@ -4410,7 +4410,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042)
+- [`ml.nnabla\rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042)
 
   Инициализируйте context времени выполнения с помощью анализа `nn_network_t`. Инициализируйте все function в context и подготовьте прямой расчет.
 
@@ -4419,7 +4419,7 @@
   **Форма вызова [`rt_initialize_context`](../../docs/core_catalog/bindings/ml.lm2#L2042):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
+  ml.nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
   ```
 
   <details>
@@ -4460,7 +4460,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093)
+- [`ml.nnabla\rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093)
 
   Получить input buffer по индексному примечанию: эту function можно использовать в целях отладки.
 
@@ -4469,7 +4469,7 @@
   **Форма вызова [`rt_input_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2093):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-215) · [nnabla_c_runtime/src/runtime/runtime.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-318)
@@ -4482,7 +4482,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056)
+- [`ml.nnabla\rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056)
 
   Получить измерение входных данных по index
 
@@ -4491,7 +4491,7 @@
   **Форма вызова [`rt_input_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2056):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-211) · [nnabla_c_runtime/src/runtime/runtime.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-307)
@@ -4504,7 +4504,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139)
+- [`ml.nnabla\rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139)
 
   Размер формы shape_index.
 
@@ -4513,7 +4513,7 @@
   **Форма вызова [`rt_input_shape`](../../docs/core_catalog/bindings/ml.lm2#L2139):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-213) · [nnabla_c_runtime/src/runtime/runtime.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-312)
@@ -4526,7 +4526,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064)
+- [`ml.nnabla\rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064)
 
   Размер входных данных по index
 
@@ -4535,7 +4535,7 @@
   **Форма вызова [`rt_input_size`](../../docs/core_catalog/bindings/ml.lm2#L2064):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
   ```
 
   <a id="worked-capi_8687f6f531099ef7"></a>
@@ -4545,7 +4545,7 @@
 
   ```lm2
   int:
-      measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+      measured := ml.nnabla\nnabla_c_runtime\rt_input_size(context index)
       atLeast16 := measured >= 16
   ```
 
@@ -4561,7 +4561,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115)
+- [`ml.nnabla\rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115)
 
   Получить описание входной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp = 1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
@@ -4570,7 +4570,7 @@
   **Форма вызова [`rt_input_variable`](../../docs/core_catalog/bindings/ml.lm2#L2115):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-224) · [nnabla_c_runtime/src/runtime/runtime.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-357)
@@ -4583,14 +4583,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164)
+- [`ml.nnabla\rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164)
 
   вернуть string версии nnabla
 
   **Форма вызова [`rt_nnabla_version`](../../docs/core_catalog/bindings/ml.lm2#L2164):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnabla_version()
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-236) · [nnabla_c_runtime/src/runtime/runtime.c:397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-397)
@@ -4603,14 +4603,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170)
+- [`ml.nnabla\rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170)
 
   вернуть редакцию nnb
 
   **Форма вызова [`rt_nnb_revision`](../../docs/core_catalog/bindings/ml.lm2#L2170):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_revision()
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-242) · [nnabla_c_runtime/src/runtime/runtime.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-403)
@@ -4623,14 +4623,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179)
+- [`ml.nnabla\rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179)
 
   вернуть номер версии nnb
 
   **Пример LMX:**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_version()
   ```
 
   Ожидаемый результат — `3`.
@@ -4638,7 +4638,7 @@
   **Форма вызова [`rt_nnb_version`](../../docs/core_catalog/bindings/ml.lm2#L2179):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+  ml.nnabla\nnabla_c_runtime\rt_nnb_version()
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-238) · [nnabla_c_runtime/src/runtime/runtime.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-401)
@@ -4651,7 +4651,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332)
+- [`ml.nnabla\rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332)
 
   Получить количество сетевых входов.
 
@@ -4660,7 +4660,7 @@
   **Форма вызова [`rt_num_of_input`](../../docs/core_catalog/bindings/ml.lm2#L3332):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-207) · [nnabla_c_runtime/src/runtime/runtime.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-289)
@@ -4673,7 +4673,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339)
+- [`ml.nnabla\rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339)
 
   Получить количество сетевых выходов.
 
@@ -4682,7 +4682,7 @@
   **Форма вызова [`rt_num_of_output`](../../docs/core_catalog/bindings/ml.lm2#L3339):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
+  ml.nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-208) · [nnabla_c_runtime/src/runtime/runtime.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-323)
@@ -4695,7 +4695,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101)
+- [`ml.nnabla\rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101)
 
   Получить output buffer в индексном примечании: эту function можно использовать в целях отладки.
 
@@ -4704,7 +4704,7 @@
   **Форма вызова [`rt_output_buffer`](../../docs/core_catalog/bindings/ml.lm2#L2101):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-216) · [nnabla_c_runtime/src/runtime/runtime.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-352)
@@ -4717,7 +4717,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072)
+- [`ml.nnabla\rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072)
 
   Получить измерение выходных данных по index
 
@@ -4726,7 +4726,7 @@
   **Форма вызова [`rt_output_dimension`](../../docs/core_catalog/bindings/ml.lm2#L2072):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-212) · [nnabla_c_runtime/src/runtime/runtime.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-341)
@@ -4739,7 +4739,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148)
+- [`ml.nnabla\rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148)
 
   Размер формы shape_index.
 
@@ -4748,7 +4748,7 @@
   **Форма вызова [`rt_output_shape`](../../docs/core_catalog/bindings/ml.lm2#L2148):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-214) · [nnabla_c_runtime/src/runtime/runtime.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-346)
@@ -4761,7 +4761,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080)
+- [`ml.nnabla\rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080)
 
   Размер выходных данных по index
 
@@ -4770,7 +4770,7 @@
   **Форма вызова [`rt_output_size`](../../docs/core_catalog/bindings/ml.lm2#L2080):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-210) · [nnabla_c_runtime/src/runtime/runtime.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-327)
@@ -4783,7 +4783,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124)
+- [`ml.nnabla\rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124)
 
   Получить описание выходной переменной по index. Эта function получает описание переменной, такое как datatype, положение с плавающей запятой (например, 0.5 означает fp=1) и т. д. Примечание. Эту function можно использовать в целях отладки.
 
@@ -4792,7 +4792,7 @@
   **Форма вызова [`rt_output_variable`](../../docs/core_catalog/bindings/ml.lm2#L2124):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
+  ml.nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-225) · [nnabla_c_runtime/src/runtime/runtime.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-365)
@@ -4805,14 +4805,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953)
+- [`ml.nnabla\rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953)
 
   Пользователь устанавливает свободную функцию.
 
   **Форма вызова [`rt_set_free`](../../docs/core_catalog/bindings/ml.lm2#L1953):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
+  ml.nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-42) · [nnabla_c_runtime/src/runtime/runtime.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-66)
@@ -4825,14 +4825,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963)
+- [`ml.nnabla\rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963)
 
   пользователь установил функцию malloc.
 
   **Форма вызова [`rt_set_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1963):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
+  ml.nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-41) · [nnabla_c_runtime/src/runtime/runtime.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-58)
@@ -4845,14 +4845,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973)
+- [`ml.nnabla\rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973)
 
   пользовательская переменная, свободная функция.
 
   **Форма вызова [`rt_set_variable_free`](../../docs/core_catalog/bindings/ml.lm2#L1973):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
+  ml.nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-40) · [nnabla_c_runtime/src/runtime/runtime.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-50)
@@ -4865,14 +4865,14 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983)
+- [`ml.nnabla\rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983)
 
   Пользователь устанавливает переменную malloc func.
 
   **Форма вызова [`rt_set_variable_malloc`](../../docs/core_catalog/bindings/ml.lm2#L1983):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
+  ml.nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
   ```
 
   **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-39) · [nnabla_c_runtime/src/runtime/runtime.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-42)
@@ -4894,7 +4894,7 @@
 MatchesModelVersion:
     return: int
     run:
-        const: version :int ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: version :int ml.nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3
 ```
 
@@ -4914,14 +4914,14 @@ MatchesModelVersion:
 | `f` | `rt_function_t`: `inputs`/`outputs` описывают тензоры (`shape`, `type`, `data`), `local_context` хранит параметры операции. `allocate_*` готовит её рабочую память, `exec_*` вычисляет выходы, `free_*` освобождает память. |
 | `data`, `size` | Буфер сериализованной сети и его размер в байтах для чтения/проверки NNB. |
 
-- [`ml\nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720)
+- [`ml.nnabla\exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720)
 
   Исполнительный флип
 
   **Форма вызова [`exec_flip`](../../docs/core_catalog/bindings/ml.lm2#L2720):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_flip(input_f)
   ```
 
   **Реализация C:** [flip.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=ru#line-83)
@@ -4934,14 +4934,14 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726)
+- [`ml.nnabla\exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726)
 
   Личность руководителя
 
   **Форма вызова [`exec_identity`](../../docs/core_catalog/bindings/ml.lm2#L2726):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_identity(input_f)
   ```
 
   **Реализация C:** [identity.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-75)
@@ -4954,14 +4954,14 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744)
+- [`ml.nnabla\exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744)
 
   Exec MatrixDiag
 
   **Форма вызова [`exec_matrix_diag`](../../docs/core_catalog/bindings/ml.lm2#L2744):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
   ```
 
   **Реализация C:** [matrix_diag.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-82)
@@ -4974,14 +4974,14 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750)
+- [`ml.nnabla\exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750)
 
   Exec MatrixDiagPart
 
   **Форма вызова [`exec_matrix_diag_part`](../../docs/core_catalog/bindings/ml.lm2#L2750):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
   ```
 
   **Реализация C:** [matrix_diag_part.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-82)
@@ -4994,14 +4994,14 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804)
+- [`ml.nnabla\exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804)
 
   Исполнительный блокнот
 
   **Форма вызова [`exec_pad`](../../docs/core_catalog/bindings/ml.lm2#L2804):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_pad(input_f)
   ```
 
   <a id="worked-capi_4d1bf3072e26bec3"></a>
@@ -5010,7 +5010,7 @@ MatchesModelVersion:
   Вызовем `exec_pad` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_pad(f)
+  observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_pad(f)
   matched :int (observed = expectedStatus)
   ```
 
@@ -5026,14 +5026,14 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870)
+- [`ml.nnabla\exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870)
 
   Исполнительная смена
 
   **Форма вызова [`exec_shift`](../../docs/core_catalog/bindings/ml.lm2#L2870):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
+  ml.nnabla\nnabla_c_runtime\exec_shift(input_f)
   ```
 
   **Реализация C:** [shift.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-118)
@@ -5046,12 +5046,12 @@ MatchesModelVersion:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`ml\nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996)
+- [`ml.nnabla\lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996)
 
   **Форма вызова [`lmx_nnabla_validate_nnb`](../../docs/core_catalog/bindings/ml.lm2#L1996):**
 
   ```lm2
-  ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
+  ml.nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
   ```
 
   **Реализация C:** [nnb_checked.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=ru#line-65)

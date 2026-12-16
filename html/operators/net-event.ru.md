@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\event`.
+Группа: `net.event`.
 
 Цикл событий ожидает готовности сокетов, таймеров и сигналов и вызывает назначенные обработчики. База событий удерживает регистрации; приложение добавляет события, запускает цикл и удаляет регистрации перед освобождением их данных.
 
@@ -42,14 +42,14 @@ Listener следит за входящими подключениями и пе
 
 `lev` — listener. `cb` и `arg` задают callback нового соединения и его user data; `errorcb` обрабатывает ошибку listener. Enable/disable получает только lev.
 
-- [`net\event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055)
+- [`net.event\evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055)
 
   Прекратите прослушивание соединений на evconnlistener.
 
   **Форма вызова [`evconnlistener_disable`](../../docs/core_catalog/bindings/net.lm2#L15055):**
 
   ```lm2
-  net\event\libevent\evconnlistener_disable(input_lev)
+  net.event\libevent\evconnlistener_disable(input_lev)
   ```
 
   **Реализация C:** [listener.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-307)
@@ -62,14 +62,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061)
+- [`net.event\evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061)
 
   Повторно включите evconnlistener, который был отключен.
 
   **Форма вызова [`evconnlistener_enable`](../../docs/core_catalog/bindings/net.lm2#L15061):**
 
   ```lm2
-  net\event\libevent\evconnlistener_enable(input_lev)
+  net.event\libevent\evconnlistener_enable(input_lev)
   ```
 
   <a id="worked-capi_b5d470def06317ef"></a>
@@ -79,7 +79,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   int:
-      observed := net\event\libevent\evconnlistener_enable(lev)
+      observed := net.event\libevent\evconnlistener_enable(lev)
       matches := observed = expected
   ```
 
@@ -95,14 +95,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159)
+- [`net.event\evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159)
 
   Измените callback прослушивателя на cb, а его user_data на arg.
 
   **Форма вызова [`evconnlistener_set_cb`](../../docs/core_catalog/bindings/net.lm2#L12159):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
+  net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
   ```
 
   **Реализация C:** [listener.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-370)
@@ -115,14 +115,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171)
+- [`net.event\evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171)
 
   Установите callback ошибки evconnlistener.
 
   **Форма вызова [`evconnlistener_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L12171):**
 
   ```lm2
-  net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
+  net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
   ```
 
   **Реализация C:** [listener.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-385)
@@ -141,14 +141,14 @@ Listener следит за входящими подключениями и пе
 
 `lev` — освобождаемый listener. `sock` — закрываемый сокет либо сокет, для которого включают закрытие при exec.
 
-- [`net\event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080)
+- [`net.event\evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080)
 
   Отключите и освободите evconnlistener.
 
   **Форма вызова [`evconnlistener_free`](../../docs/core_catalog/bindings/net.lm2#L15080):**
 
   ```lm2
-  net\event\libevent\evconnlistener_free(input_lev)
+  net.event\libevent\evconnlistener_free(input_lev)
   ```
 
   **Реализация C:** [listener.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-270)
@@ -161,7 +161,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114)
+- [`net.event\evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114)
 
   Выполните специфичный для платформы вызов, необходимый для закрытия socket, возвращаемого функциейocket() или Accept().
 
@@ -170,7 +170,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_closesocket`](../../docs/core_catalog/bindings/net.lm2#L10114):**
 
   ```lm2
-  net\event\libevent\evutil_closesocket(input_sock)
+  net.event\libevent\evutil_closesocket(input_sock)
   ```
 
   <a id="worked-capi_685c0cf74515b762"></a>
@@ -179,7 +179,7 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
   ```lm2
-  int: status := net\event\libevent\evutil_closesocket(sock), succeeded := status = 0
+  int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -194,7 +194,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143)
+- [`net.event\evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143)
 
   Выполняйте операции, специфичные для платформы, по мере необходимости, чтобы закрыть socket после успешного выполнения одной из function exec*().
 
@@ -203,7 +203,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_socket_closeonexec`](../../docs/core_catalog/bindings/net.lm2#L10143):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_closeonexec(input_sock)
+  net.event\libevent\evutil_make_socket_closeonexec(input_sock)
   ```
 
   **Реализация C:** [evutil.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-420)
@@ -222,14 +222,14 @@ Listener следит за входящими подключениями и пе
 
 `lev` выбирает listener для запроса его event base или сокета; `sock` — сокет, чей код ошибки требуется.
 
-- [`net\event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071)
+- [`net.event\evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071)
 
   Возвращает связанный с evconnlistener event_base.
 
   **Форма вызова [`evconnlistener_get_base`](../../docs/core_catalog/bindings/net.lm2#L15071):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_base(input_lev)
+  net.event\libevent\evconnlistener_get_base(input_lev)
   ```
 
   **Реализация C:** [listener.c:352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-352)
@@ -242,14 +242,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045)
+- [`net.event\evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045)
 
   Возвращает socket, который прослушивает evconnlistner.
 
   **Форма вызова [`evconnlistener_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15045):**
 
   ```lm2
-  net\event\libevent\evconnlistener_get_fd(input_lev)
+  net.event\libevent\evconnlistener_get_fd(input_lev)
   ```
 
   **Реализация C:** [listener.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-334)
@@ -262,14 +262,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164)
+- [`net.event\evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164)
 
   Возвращает самую последнюю ошибку socket, произошедшую при Sock.
 
   **Форма вызова [`evutil_socket_geterror`](../../docs/core_catalog/bindings/net.lm2#L10164):**
 
   ```lm2
-  net\event\libevent\evutil_socket_geterror(input_sock)
+  net.event\libevent\evutil_socket_geterror(input_sock)
   ```
 
   <a id="worked-capi_6777fe67208c8787"></a>
@@ -279,7 +279,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   int:
-      observed := net\event\libevent\evutil_socket_geterror(sock)
+      observed := net.event\libevent\evutil_socket_geterror(sock)
       matches := observed = expected
   ```
 
@@ -301,14 +301,14 @@ Listener следит за входящими подключениями и пе
 
 `base` обслуживает listener; `cb` получает соединения и `ptr` user data. New принимает готовый `fd`, new_bind — `sa` с размером `socklen`. `flags` и `backlog` задают режим и очередь подключения.
 
-- [`net\event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568)
+- [`net.event\evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568)
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному file descriptor.
 
   **Форма вызова [`evconnlistener_new`](../../docs/core_catalog/bindings/net.lm2#L12568):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
+  net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
   ```
 
   <a id="worked-capi_73d6553b008a99e0"></a>
@@ -317,7 +317,7 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evconnlistener_new`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\event\libevent\struct_evconnlistener net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+  address :@net.event\libevent\struct_evconnlistener net.event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
   hasAddress :int (address != 0)
   ```
 
@@ -333,14 +333,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593)
+- [`net.event\evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593)
 
   Выделите новый object evconnlistener для прослушивания входящих соединений TCP по заданному адресу.
 
   **Форма вызова [`evconnlistener_new_bind`](../../docs/core_catalog/bindings/net.lm2#L12593):**
 
   ```lm2
-  net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
+  net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
   ```
 
   **Реализация C:** [listener.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-211)
@@ -362,7 +362,7 @@ Listener следит за входящими подключениями и пе
 | `sock`, `errcode` | Sock — настраиваемый сокет. Errcode преобразуется в текст ошибки. |
 | `d`, `type`, `protocol`, `sv` | Socketpair создаёт пару сокетов семейства d, вида type и протокола protocol; sv получает два дескриптора. |
 
-- [`net\event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121)
+- [`net.event\evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121)
 
   Установите параметр привязки socket только для ipv6, чтобы прослушиватель работал только в socket ipv6.
 
@@ -371,7 +371,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_listen_socket_ipv6only`](../../docs/core_catalog/bindings/net.lm2#L10121):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
+  net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
   ```
 
   <details>
@@ -391,7 +391,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128)
+- [`net.event\evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128)
 
   Выполняйте операции, специфичные для платформы, чтобы сделать socket прослушивателя многоразовым.
 
@@ -400,7 +400,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_listen_socket_reuseable`](../../docs/core_catalog/bindings/net.lm2#L10128):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
+  net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
   ```
 
   <details>
@@ -422,7 +422,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135)
+- [`net.event\evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135)
 
   Выполните операции, специфичные для платформы, чтобы сделать порт прослушивателя многоразовым.
 
@@ -431,7 +431,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_listen_socket_reuseable_port`](../../docs/core_catalog/bindings/net.lm2#L10135):**
 
   ```lm2
-  net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
+  net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
   ```
 
   <details>
@@ -453,7 +453,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150)
+- [`net.event\evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150)
 
   Выполняйте операции, специфичные для платформы, по мере необходимости, чтобы сделать socket неблокируемым.
 
@@ -462,7 +462,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_socket_nonblocking`](../../docs/core_catalog/bindings/net.lm2#L10150):**
 
   ```lm2
-  net\event\libevent\evutil_make_socket_nonblocking(input_sock)
+  net.event\libevent\evutil_make_socket_nonblocking(input_sock)
   ```
 
   <a id="worked-capi_43587dccae11997f"></a>
@@ -472,7 +472,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   int:
-      status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+      status := net.event\libevent\evutil_make_socket_nonblocking(sock)
       succeeded := status = 0
   ```
 
@@ -488,7 +488,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158)
+- [`net.event\evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158)
 
   Если возможно, выполняйте операции, специфичные для платформы, чтобы socket прослушивателя TCP откладывал вызовы Accept() до тех пор, пока не появятся данные для чтения.
 
@@ -497,7 +497,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../../docs/core_catalog/bindings/net.lm2#L10158):**
 
   ```lm2
-  net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
+  net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
   ```
 
   <details>
@@ -517,14 +517,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207)
+- [`net.event\evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207)
 
   Преобразуйте ошибку socket в string.
 
   **Форма вызова [`evutil_socket_error_to_string`](../../docs/core_catalog/bindings/net.lm2#L10207):**
 
   ```lm2
-  net\event\libevent\evutil_socket_error_to_string(input_errcode)
+  net.event\libevent\evutil_socket_error_to_string(input_errcode)
   ```
 
   <details>
@@ -544,14 +544,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616)
+- [`net.event\evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616)
 
   Создайте два новых socket, соединенных друг с другом.
 
   **Форма вызова [`evutil_socketpair`](../../docs/core_catalog/bindings/net.lm2#L10616):**
 
   ```lm2
-  net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
+  net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
   ```
 
   <details>
@@ -586,7 +586,7 @@ Listener следит за входящими подключениями и пе
 | `base`, `duration`, `ev`, `timer`, `tp` | Base — цикл событий. Duration задаёт общий timeout в timeval; ev выбирает снимаемый таймер. Gettime записывает монотонное время в tp, используя base либо timer. |
 | `evbuf`, `tag`, `tv`, `need_tag`, `ptv` | Marshal добавляет tv в evbuf под tag; unmarshal ожидает need_tag и записывает значение времени в ptv. |
 
-- [`net\event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595)
+- [`net.event\wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595)
 
   Подождите, пока произойдет IO или истечет timeout.
 
@@ -595,7 +595,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`apr_wait_for_io_or_timeout`](../../docs/core_catalog/bindings/net.lm2#L9595):**
 
   ```lm2
-  net\event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
+  net.event\apr\wait_for_io_or_timeout(input_f input_s input_for_read)
   ```
 
   <details>
@@ -615,14 +615,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844)
+- [`net.event\base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844)
 
   Подготовьте event_base для использования большого количества timeout одинаковой продолжительности.
 
   **Форма вызова [`event_base_init_common_timeout`](../../docs/core_catalog/bindings/net.lm2#L12844):**
 
   ```lm2
-  net\event\libevent\base_init_common_timeout(input_base input_duration)
+  net.event\libevent\base_init_common_timeout(input_base input_duration)
   ```
 
   <details>
@@ -646,14 +646,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950)
+- [`net.event\gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950)
 
   Запросите текущее монотонное время у таймера для структуры event_base.
 
   **Форма вызова [`event_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L12950):**
 
   ```lm2
-  net\event\libevent\gettime_monotonic(input_base input_tp)
+  net.event\libevent\gettime_monotonic(input_base input_tp)
   ```
 
   <details>
@@ -673,7 +673,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218)
+- [`net.event\remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218)
 
   Удалите таймер из ожидающего события, не удаляя само событие.
 
@@ -682,7 +682,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`event_remove_timer`](../../docs/core_catalog/bindings/net.lm2#L15218):**
 
   ```lm2
-  net\event\libevent\remove_timer(input_ev)
+  net.event\libevent\remove_timer(input_ev)
   ```
 
   <a id="worked-capi_49cb31e91471149a"></a>
@@ -691,7 +691,7 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `remove_timer`.
 
   ```lm2
-  int: status := net\event\libevent\remove_timer(ev), succeeded := status = 0
+  int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -713,12 +713,12 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648)
+- [`net.event\evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648)
 
   **Форма вызова [`evtag_marshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11648):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
+  net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
   ```
 
   **Реализация C:** [event_tagging.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-312)
@@ -731,12 +731,12 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636)
+- [`net.event\evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636)
 
   **Форма вызова [`evtag_unmarshal_timeval`](../../docs/core_catalog/bindings/net.lm2#L11636):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
+  net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
   ```
 
   **Реализация C:** [event_tagging.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-585)
@@ -749,14 +749,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108)
+- [`net.event\evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108)
 
   Запросите текущее монотонное время из структуры evutil_monotonic_timer, ранее настроенной с помощью evutil_configure_monotonic_time(). Монотонное время гарантированно никогда не течет в обратном направлении, но оно не обязательно основано на эпохе или относительно какой-либо другой определенной точки. Используйте его для надежных измерений времени, прошедшего между событиями, даже если системное время может быть изменено.
 
   **Форма вызова [`evutil_gettime_monotonic`](../../docs/core_catalog/bindings/net.lm2#L14108):**
 
   ```lm2
-  net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
+  net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
   ```
 
   <details>
@@ -778,14 +778,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666)
+- [`net.event\evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666)
 
   Освободите структуру evutil_monotonic_timer, выделенную с помощью evutil_monotonic_timer_new().
 
   **Форма вызова [`evutil_monotonic_timer_free`](../../docs/core_catalog/bindings/net.lm2#L15666):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_free(input_timer)
+  net.event\libevent\evutil_monotonic_timer_free(input_timer)
   ```
 
   <details>
@@ -805,14 +805,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341)
+- [`net.event\evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341)
 
   Выделите новую структуру evutil_monotonic_timer для использования с function evutil_configure_monotonic_time() и evutil_gettime_monotonic(). Вы должны настроить таймер с помощью evutil_configure_monotonic_time() перед его использованием.
 
   **Форма вызова [`evutil_monotonic_timer_new`](../../docs/core_catalog/bindings/net.lm2#L14341):**
 
   ```lm2
-  net\event\libevent\evutil_monotonic_timer_new()
+  net.event\libevent\evutil_monotonic_timer_new()
   ```
 
   <details>
@@ -839,14 +839,14 @@ Listener следит за входящими подключениями и пе
 
 `base` — цикл событий; `sig` — номер сигнала, для которого нужно активировать зарегистрированные события.
 
-- [`net\event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757)
+- [`net.event\base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757)
 
   Активирует все ожидающие сигналы с заданным номером сигнала
 
   **Форма вызова [`event_base_active_by_signal`](../../docs/core_catalog/bindings/net.lm2#L12757):**
 
   ```lm2
-  net\event\libevent\base_active_by_signal(input_base input_sig)
+  net.event\libevent\base_active_by_signal(input_base input_sig)
   ```
 
   <a id="worked-capi_62734ad1bcca81ce"></a>
@@ -856,7 +856,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   if: hasItem
-      net\event\libevent\base_active_by_signal(base sig)
+      net.event\libevent\base_active_by_signal(base sig)
       calls += 1
   ```
 
@@ -896,7 +896,7 @@ Listener следит за входящими подключениями и пе
 | `key`, `data`, `data_size` | Add_meta сохраняет данные hook под key; find_meta возвращает указатель через data. Data_size задаёт или возвращает их длину в байтах. |
 | `req_new`, `req_new_arg`, `req_free`, `req_marshal`, `req_unmarshal`, `rpl_new`, `rpl_new_arg`, `rpl_free`, `rpl_clear`, `rpl_complete`, `rpl_marshal`, `rpl_unmarshal` | Парные req_*/rpl_* callbacks создают, кодируют, разбирают и освобождают объекты запроса/ответа. Req_new_arg/rpl_new_arg передаются их функциям создания; rpl_complete проверяет полноту ответа, rpl_clear очищает его перед разбором. |
 
-- [`net\event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669)
+- [`net.event\evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669)
 
   добавляет перехватчик обработки либо в базу RPC, либо в пул RPC
 
@@ -905,7 +905,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_add_hook`](../../docs/core_catalog/bindings/net.lm2#L10669):**
 
   ```lm2
-  net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
+  net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
   ```
 
   <details>
@@ -929,14 +929,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632)
+- [`net.event\evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632)
 
   добавляет метаданные в запрос
 
   **Форма вызова [`evrpc_hook_add_meta`](../../docs/core_catalog/bindings/net.lm2#L10632):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
+  net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
   ```
 
   <details>
@@ -958,7 +958,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650)
+- [`net.event\evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650)
 
   извлекает метаданные, ранее связанные
 
@@ -967,7 +967,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_hook_find_meta`](../../docs/core_catalog/bindings/net.lm2#L10650):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
+  net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
   ```
 
   <details>
@@ -987,7 +987,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634)
+- [`net.event\evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634)
 
   Выполняет запрос RPC на основе предоставленного context.
 
@@ -996,7 +996,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_make_request`](../../docs/core_catalog/bindings/net.lm2#L15634):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request(input_ctx)
+  net.event\libevent\evrpc_make_request(input_ctx)
   ```
 
   <a id="worked-capi_966dce0f7cbcc8fa"></a>
@@ -1005,7 +1005,7 @@ Listener следит за входящими подключениями и пе
   Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
   ```lm2
-  int: status := net\event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+  int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1029,14 +1029,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002)
+- [`net.event\evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002)
 
   вместо этого используйте EVRPC_GENERATE
 
   **Форма вызова [`evrpc_make_request_ctx`](../../docs/core_catalog/bindings/net.lm2#L14002):**
 
   ```lm2
-  net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
+  net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
   ```
 
   **Реализация C:** [evrpc.c:823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-823)
@@ -1049,14 +1049,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043)
+- [`net.event\evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043)
 
   Добавляет соединение, по которому RPC может быть отправлен в пул.
 
   **Форма вызова [`evrpc_pool_add_connection`](../../docs/core_catalog/bindings/net.lm2#L14043):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
+  net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
   ```
 
   <details>
@@ -1078,14 +1078,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050)
+- [`net.event\evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050)
 
   Удаляет соединение из пула.
 
   **Форма вызова [`evrpc_pool_remove_connection`](../../docs/core_catalog/bindings/net.lm2#L14050):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
+  net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
   ```
 
   <details>
@@ -1105,14 +1105,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939)
+- [`net.event\evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939)
 
   function для регистрации универсального RPC с базой RPC.
 
   **Форма вызова [`evrpc_register_generic`](../../docs/core_catalog/bindings/net.lm2#L13939):**
 
   ```lm2
-  net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
+  net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
   ```
 
   <details>
@@ -1134,14 +1134,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958)
+- [`net.event\evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958)
 
   function низкого уровня для регистрации RPC на сервере.
 
   **Форма вызова [`evrpc_register_rpc`](../../docs/core_catalog/bindings/net.lm2#L13958):**
 
   ```lm2
-  net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1163,7 +1163,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685)
+- [`net.event\evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685)
 
   удаляет ранее добавленный хук
 
@@ -1172,7 +1172,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_remove_hook`](../../docs/core_catalog/bindings/net.lm2#L10685):**
 
   ```lm2
-  net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
+  net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
   ```
 
   <details>
@@ -1194,14 +1194,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622)
+- [`net.event\evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622)
 
   завершает ответ сервера на запрос RPC
 
   **Форма вызова [`evrpc_request_done`](../../docs/core_catalog/bindings/net.lm2#L15622):**
 
   ```lm2
-  net\event\libevent\evrpc_request_done(input_req)
+  net.event\libevent\evrpc_request_done(input_req)
   ```
 
   **Реализация C:** [evrpc.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-404)
@@ -1214,14 +1214,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699)
+- [`net.event\evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699)
 
   возобновить приостановленный запрос
 
   **Форма вызова [`evrpc_resume_request`](../../docs/core_catalog/bindings/net.lm2#L10699):**
 
   ```lm2
-  net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
+  net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
   ```
 
   **Реализация C:** [evrpc.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-779)
@@ -1234,14 +1234,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031)
+- [`net.event\evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031)
 
   function для отправки общего запроса RPC.
 
   **Форма вызова [`evrpc_send_request_generic`](../../docs/core_catalog/bindings/net.lm2#L14031):**
 
   ```lm2
-  net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
+  net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
   ```
 
   <details>
@@ -1263,7 +1263,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900)
+- [`net.event\evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900)
 
   Отменяет регистрацию уже зарегистрированного RPC.
 
@@ -1272,7 +1272,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_unregister_rpc`](../../docs/core_catalog/bindings/net.lm2#L13900):**
 
   ```lm2
-  net\event\libevent\evrpc_unregister_rpc(input_base input_name)
+  net.event\libevent\evrpc_unregister_rpc(input_base input_name)
   ```
 
   <details>
@@ -1298,14 +1298,14 @@ Listener следит за входящими подключениями и пе
 
 `base` — освобождаемый RPC server; `pool` — освобождаемый пул клиентских RPC-соединений.
 
-- [`net\event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587)
+- [`net.event\evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587)
 
   Освобождает базу evrpc
 
   **Форма вызова [`evrpc_free`](../../docs/core_catalog/bindings/net.lm2#L15587):**
 
   ```lm2
-  net\event\libevent\evrpc_free(input_base)
+  net.event\libevent\evrpc_free(input_base)
   ```
 
   <a id="worked-capi_585cd8a103801b75"></a>
@@ -1315,7 +1315,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   if: releasePending
-      net\event\libevent\evrpc_free(base)
+      net.event\libevent\evrpc_free(base)
       releasePending := 0
   ```
 
@@ -1340,14 +1340,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597)
+- [`net.event\evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597)
 
   освобождает пул соединений RPC
 
   **Форма вызова [`evrpc_pool_free`](../../docs/core_catalog/bindings/net.lm2#L15597):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_free(input_pool)
+  net.event\libevent\evrpc_pool_free(input_pool)
   ```
 
   <details>
@@ -1373,12 +1373,12 @@ Listener следит за входящими подключениями и пе
 
 `req` выбирает RPC-вызов для получения его request/reply. `ctx` выбирает hook для получения HTTP-соединения либо request wrapper для получения pool.
 
-- [`net\event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607)
+- [`net.event\evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607)
 
   **Форма вызова [`evrpc_get_reply`](../../docs/core_catalog/bindings/net.lm2#L15607):**
 
   ```lm2
-  net\event\libevent\evrpc_get_reply(input_req)
+  net.event\libevent\evrpc_get_reply(input_req)
   ```
 
   **Реализация C:** [evrpc.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-468)
@@ -1391,14 +1391,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613)
+- [`net.event\evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613)
 
   средства доступа для запроса и ответа
 
   **Форма вызова [`evrpc_get_request`](../../docs/core_catalog/bindings/net.lm2#L15613):**
 
   ```lm2
-  net\event\libevent\evrpc_get_request(input_req)
+  net.event\libevent\evrpc_get_request(input_req)
   ```
 
   **Реализация C:** [evrpc.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-462)
@@ -1411,7 +1411,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404)
+- [`net.event\evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404)
 
   возвращает object соединения, связанный с запросом
 
@@ -1420,7 +1420,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_hook_get_connection`](../../docs/core_catalog/bindings/net.lm2#L14404):**
 
   ```lm2
-  net\event\libevent\evrpc_hook_get_connection(input_ctx)
+  net.event\libevent\evrpc_hook_get_connection(input_ctx)
   ```
 
   <a id="worked-capi_a984b15c8d7cbf8d"></a>
@@ -1429,7 +1429,7 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evrpc_hook_get_connection`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\event\libevent\struct_evhttp_connection net\event\libevent\evrpc_hook_get_connection(ctx)
+  address :@net.event\libevent\struct_evhttp_connection net.event\libevent\evrpc_hook_get_connection(ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -1445,14 +1445,14 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645)
+- [`net.event\evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645)
 
   средства доступа для неясных и недокументированных функций
 
   **Форма вызова [`evrpc_request_get_pool`](../../docs/core_catalog/bindings/net.lm2#L15645):**
 
   ```lm2
-  net\event\libevent\evrpc_request_get_pool(input_ctx)
+  net.event\libevent\evrpc_request_get_pool(input_ctx)
   ```
 
   **Реализация C:** [evrpc.c:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1152)
@@ -1471,7 +1471,7 @@ Listener следит за входящими подключениями и пе
 
 `server` — HTTP server, на котором создают RPC server; `base` — цикл событий нового клиентского RPC pool.
 
-- [`net\event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385)
+- [`net.event\evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385)
 
   Создает новую базу RPC, из которой можно получать запросы RPC.
 
@@ -1480,7 +1480,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_init`](../../docs/core_catalog/bindings/net.lm2#L15385):**
 
   ```lm2
-  net\event\libevent\evrpc_init(input_server)
+  net.event\libevent\evrpc_init(input_server)
   ```
 
   <a id="worked-capi_6b81032c41204fcf"></a>
@@ -1489,7 +1489,7 @@ Listener следит за входящими подключениями и пе
   Сохраним адрес, возвращённый `evrpc_init`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\event\libevent\struct_evrpc_base net\event\libevent\evrpc_init(server)
+  address :@net.event\libevent\struct_evrpc_base net.event\libevent\evrpc_init(server)
   hasAddress :int (address != 0)
   ```
 
@@ -1512,7 +1512,7 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331)
+- [`net.event\evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331)
 
   создает пул соединений RPC
 
@@ -1521,7 +1521,7 @@ Listener следит за входящими подключениями и пе
   **Форма вызова [`evrpc_pool_new`](../../docs/core_catalog/bindings/net.lm2#L15331):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_new(input_base)
+  net.event\libevent\evrpc_pool_new(input_base)
   ```
 
   <details>
@@ -1553,14 +1553,14 @@ Listener следит за входящими подключениями и пе
 | `pool`, `timeout_in_secs`, `ctx` | Pool — клиентский пул; timeout_in_secs задаёт timeout запросов в секундах. Set_pool связывает request wrapper ctx с pool. |
 | `cb`, `cb_arg` | Cb получает status, request, reply и cb_arg при завершении вызова. |
 
-- [`net\event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973)
+- [`net.event\evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973)
 
   Устанавливает timeout в секундах, по истечении которого запрос должен быть выполнен. Выполнение RPC полностью прерывается, если оно не завершится к тому времени. Установка timeout на 0 означает, что он никогда не истекает по timeout и ​​может использоваться для реализации RPC type callback.
 
   **Форма вызова [`evrpc_pool_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13973):**
 
   ```lm2
-  net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
+  net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
   ```
 
   <a id="worked-capi_e49265ae8f42a141"></a>
@@ -1570,7 +1570,7 @@ Listener следит за входящими подключениями и пе
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
+      net.event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
       settingsChanged := 0
   ```
 
@@ -1593,12 +1593,12 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065)
+- [`net.event\evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065)
 
   **Форма вызова [`evrpc_request_set_cb`](../../docs/core_catalog/bindings/net.lm2#L14065):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
+  net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
   ```
 
   **Реализация C:** [evrpc.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1165)
@@ -1611,12 +1611,12 @@ Listener следит за входящими подключениями и пе
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077)
+- [`net.event\evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077)
 
   **Форма вызова [`evrpc_request_set_pool`](../../docs/core_catalog/bindings/net.lm2#L14077):**
 
   ```lm2
-  net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
+  net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
   ```
 
   **Реализация C:** [evrpc.c:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1158)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Кольцевой буфер разделяет запись и чтение потока. Скользящее окно сохраняет последние отсчёты, а линия задержки возвращает их с заданным смещением. Размер объекта определяет доступную историю.
 
@@ -28,14 +28,14 @@
 | `_v`, `_n` | Данные и число элементов: write копирует их в кольцо, read возвращает указатель на доступные элементы. |
 | `_num_requested`, `_num_read` | Запрошенное число элементов и выходное фактически доступное число. |
 
-- [`audio\dsp\cbuffercf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5597)
+- [`audio.dsp\cbuffercf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5597)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`cbuffercf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_copy(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_copy(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-95)
@@ -48,14 +48,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_create`](../../docs/core_catalog/bindings/audio.lm2#L30836)
+- [`audio.dsp\cbuffercf_create`](../../docs/core_catalog/bindings/audio.lm2#L30836)
 
   Создайте object кольцевого buffer определенной максимальной длины хранения.
 
   **Форма вызова [`cbuffercf_create`](../../docs/core_catalog/bindings/audio.lm2#L30836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create(input__max_size)
+  audio.dsp\liquid_dsp\cbuffercf_create(input__max_size)
   ```
 
   **Реализация C:** [cbuffer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-59)
@@ -68,14 +68,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30814)
+- [`audio.dsp\cbuffercf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30814)
 
   Создайте object кольцевого buffer определенного максимального размера storage и укажите максимальное количество элементов, которые можно прочитать в любой момент времени.
 
   **Форма вызова [`cbuffercf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_create_max(input__max_size input__max_read)
+  audio.dsp\liquid_dsp\cbuffercf_create_max(input__max_size input__max_read)
   ```
 
   **Реализация C:** [cbuffer.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-71)
@@ -88,14 +88,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5607)
+- [`audio.dsp\cbuffercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5607)
 
   Уничтожить object cbuffer, освободив всю внутреннюю memory.
 
   **Форма вызова [`cbuffercf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_destroy(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_destroy(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-114)
@@ -108,14 +108,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5613)
+- [`audio.dsp\cbuffercf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5613)
 
   flag возврата, указывающий, пуст ли buffer или нет.
 
   **Форма вызова [`cbuffercf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_empty(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_is_empty(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-164)
@@ -128,14 +128,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5619)
+- [`audio.dsp\cbuffercf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5619)
 
   flag возврата, указывающий, заполнен buffer или нет.
 
   **Форма вызова [`cbuffercf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_is_full(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_is_full(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-170)
@@ -148,14 +148,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5641)
+- [`audio.dsp\cbuffercf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5641)
 
   Получите максимальное количество элементов, которые вы можете прочитать одновременно
 
   **Форма вызова [`cbuffercf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5641):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_read(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_max_read(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-152)
@@ -168,14 +168,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5647)
+- [`audio.dsp\cbuffercf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5647)
 
   Получите максимальное количество элементов, которые может содержать buffer.
 
   **Форма вызова [`cbuffercf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5647):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_max_size(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_max_size(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-145)
@@ -188,14 +188,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10508)
+- [`audio.dsp\cbuffercf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10508)
 
   Удалите и верните один элемент из buffer, установив значение выходной выборки, на которую указывает _v.
 
   **Форма вызова [`cbuffercf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10508):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_pop(input__q input__v)
+  audio.dsp\liquid_dsp\cbuffercf_pop(input__q input__v)
   ```
 
   **Реализация C:** [cbuffer.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-230)
@@ -208,14 +208,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_print`](../../docs/core_catalog/bindings/audio.lm2#L5625)
+- [`audio.dsp\cbuffercf_print`](../../docs/core_catalog/bindings/audio.lm2#L5625)
 
   Распечатать свойства object cbuffer на стандартный вывод
 
   **Форма вызова [`cbuffercf_print`](../../docs/core_catalog/bindings/audio.lm2#L5625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_print(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_print(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-122)
@@ -228,14 +228,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_push`](../../docs/core_catalog/bindings/audio.lm2#L10495)
+- [`audio.dsp\cbuffercf_push`](../../docs/core_catalog/bindings/audio.lm2#L10495)
 
   Записать один образец в buffer
 
   **Форма вызова [`cbuffercf_push`](../../docs/core_catalog/bindings/audio.lm2#L10495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_push(input__q input__v)
+  audio.dsp\liquid_dsp\cbuffercf_push(input__q input__v)
   ```
 
   **Реализация C:** [cbuffer.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-178)
@@ -248,14 +248,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_read`](../../docs/core_catalog/bindings/audio.lm2#L10554)
+- [`audio.dsp\cbuffercf_read`](../../docs/core_catalog/bindings/audio.lm2#L10554)
 
   Прочитайте содержимое buffer, вернув pointer на линеаризованный array; обратите внимание, что возвращаемый pointer действителен только до тех пор, пока не будет выполнена другая операция с object кольцевого buffer.
 
   **Форма вызова [`cbuffercf_read`](../../docs/core_catalog/bindings/audio.lm2#L10554):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_read(input__q input__num_requested input__v input__num_read)
+  audio.dsp\liquid_dsp\cbuffercf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   **Реализация C:** [cbuffer.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-255)
@@ -268,14 +268,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_release`](../../docs/core_catalog/bindings/audio.lm2#L10536)
+- [`audio.dsp\cbuffercf_release`](../../docs/core_catalog/bindings/audio.lm2#L10536)
 
   Освободить _n выборок из buffer
 
   **Форма вызова [`cbuffercf_release`](../../docs/core_catalog/bindings/audio.lm2#L10536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_release(input__q input__n)
+  audio.dsp\liquid_dsp\cbuffercf_release(input__q input__n)
   ```
 
   **Реализация C:** [cbuffer.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-279)
@@ -288,14 +288,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5631)
+- [`audio.dsp\cbuffercf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5631)
 
   Очистить внутренний buffer
 
   **Форма вызова [`cbuffercf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5631):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_reset(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_reset(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-130)
@@ -308,14 +308,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_size`](../../docs/core_catalog/bindings/audio.lm2#L5653)
+- [`audio.dsp\cbuffercf_size`](../../docs/core_catalog/bindings/audio.lm2#L5653)
 
   Получить количество элементов, находящихся в настоящее время в buffer
 
   **Форма вызова [`cbuffercf_size`](../../docs/core_catalog/bindings/audio.lm2#L5653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_size(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_size(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-139)
@@ -328,14 +328,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5659)
+- [`audio.dsp\cbuffercf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5659)
 
   Получить количество доступных слотов (max_size - размер)
 
   **Форма вызова [`cbuffercf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_space_available(input__q)
+  audio.dsp\liquid_dsp\cbuffercf_space_available(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-158)
@@ -348,14 +348,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbuffercf_write`](../../docs/core_catalog/bindings/audio.lm2#L10523)
+- [`audio.dsp\cbuffercf_write`](../../docs/core_catalog/bindings/audio.lm2#L10523)
 
   Записать блок семплов в buffer
 
   **Форма вызова [`cbuffercf_write`](../../docs/core_catalog/bindings/audio.lm2#L10523):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbuffercf_write(input__q input__v input__n)
+  audio.dsp\liquid_dsp\cbuffercf_write(input__q input__v input__n)
   ```
 
   **Реализация C:** [cbuffer.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-201)
@@ -368,14 +368,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670)
+- [`audio.dsp\cbufferf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`cbufferf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_copy(input__q)
+  audio.dsp\liquid_dsp\cbufferf_copy(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-95)
@@ -388,14 +388,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_create`](../../docs/core_catalog/bindings/audio.lm2#L30846)
+- [`audio.dsp\cbufferf_create`](../../docs/core_catalog/bindings/audio.lm2#L30846)
 
   Создайте object кольцевого buffer определенной максимальной длины хранения.
 
   **Форма вызова [`cbufferf_create`](../../docs/core_catalog/bindings/audio.lm2#L30846):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create(input__max_size)
+  audio.dsp\liquid_dsp\cbufferf_create(input__max_size)
   ```
 
   **Реализация C:** [cbuffer.proto.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-59)
@@ -408,14 +408,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30826)
+- [`audio.dsp\cbufferf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30826)
 
   Создайте object кольцевого buffer определенного максимального размера storage и укажите максимальное количество элементов, которые можно прочитать в любой момент времени.
 
   **Форма вызова [`cbufferf_create_max`](../../docs/core_catalog/bindings/audio.lm2#L30826):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_create_max(input__max_size input__max_read)
+  audio.dsp\liquid_dsp\cbufferf_create_max(input__max_size input__max_read)
   ```
 
   **Реализация C:** [cbuffer.proto.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-71)
@@ -428,14 +428,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680)
+- [`audio.dsp\cbufferf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680)
 
   Уничтожить object cbuffer, освободив всю внутреннюю memory.
 
   **Форма вызова [`cbufferf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_destroy(input__q)
+  audio.dsp\liquid_dsp\cbufferf_destroy(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-114)
@@ -448,14 +448,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5686)
+- [`audio.dsp\cbufferf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5686)
 
   flag возврата, указывающий, пуст ли buffer или нет.
 
   **Форма вызова [`cbufferf_is_empty`](../../docs/core_catalog/bindings/audio.lm2#L5686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_empty(input__q)
+  audio.dsp\liquid_dsp\cbufferf_is_empty(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-164)
@@ -468,14 +468,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5692)
+- [`audio.dsp\cbufferf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5692)
 
   flag возврата, указывающий, заполнен buffer или нет.
 
   **Форма вызова [`cbufferf_is_full`](../../docs/core_catalog/bindings/audio.lm2#L5692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_is_full(input__q)
+  audio.dsp\liquid_dsp\cbufferf_is_full(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-170)
@@ -488,14 +488,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5714)
+- [`audio.dsp\cbufferf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5714)
 
   Получите максимальное количество элементов, которые вы можете прочитать одновременно
 
   **Форма вызова [`cbufferf_max_read`](../../docs/core_catalog/bindings/audio.lm2#L5714):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_read(input__q)
+  audio.dsp\liquid_dsp\cbufferf_max_read(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-152)
@@ -508,14 +508,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5720)
+- [`audio.dsp\cbufferf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5720)
 
   Получите максимальное количество элементов, которые может содержать buffer.
 
   **Форма вызова [`cbufferf_max_size`](../../docs/core_catalog/bindings/audio.lm2#L5720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_max_size(input__q)
+  audio.dsp\liquid_dsp\cbufferf_max_size(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-145)
@@ -528,14 +528,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10580)
+- [`audio.dsp\cbufferf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10580)
 
   Удалите и верните один элемент из buffer, установив значение выходной выборки, на которую указывает _v.
 
   **Форма вызова [`cbufferf_pop`](../../docs/core_catalog/bindings/audio.lm2#L10580):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_pop(input__q input__v)
+  audio.dsp\liquid_dsp\cbufferf_pop(input__q input__v)
   ```
 
   **Реализация C:** [cbuffer.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-230)
@@ -548,14 +548,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_print`](../../docs/core_catalog/bindings/audio.lm2#L5698)
+- [`audio.dsp\cbufferf_print`](../../docs/core_catalog/bindings/audio.lm2#L5698)
 
   Распечатать свойства object cbuffer на стандартный вывод
 
   **Форма вызова [`cbufferf_print`](../../docs/core_catalog/bindings/audio.lm2#L5698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_print(input__q)
+  audio.dsp\liquid_dsp\cbufferf_print(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-122)
@@ -568,14 +568,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_push`](../../docs/core_catalog/bindings/audio.lm2#L10567)
+- [`audio.dsp\cbufferf_push`](../../docs/core_catalog/bindings/audio.lm2#L10567)
 
   Записать один образец в buffer
 
   **Форма вызова [`cbufferf_push`](../../docs/core_catalog/bindings/audio.lm2#L10567):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_push(input__q input__v)
+  audio.dsp\liquid_dsp\cbufferf_push(input__q input__v)
   ```
 
   **Реализация C:** [cbuffer.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-178)
@@ -588,14 +588,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_read`](../../docs/core_catalog/bindings/audio.lm2#L10626)
+- [`audio.dsp\cbufferf_read`](../../docs/core_catalog/bindings/audio.lm2#L10626)
 
   Прочитайте содержимое buffer, вернув pointer на линеаризованный array; обратите внимание, что возвращаемый pointer действителен только до тех пор, пока не будет выполнена другая операция с object кольцевого buffer.
 
   **Форма вызова [`cbufferf_read`](../../docs/core_catalog/bindings/audio.lm2#L10626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_read(input__q input__num_requested input__v input__num_read)
+  audio.dsp\liquid_dsp\cbufferf_read(input__q input__num_requested input__v input__num_read)
   ```
 
   **Реализация C:** [cbuffer.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-255)
@@ -608,14 +608,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_release`](../../docs/core_catalog/bindings/audio.lm2#L10608)
+- [`audio.dsp\cbufferf_release`](../../docs/core_catalog/bindings/audio.lm2#L10608)
 
   Освободить _n выборок из buffer
 
   **Форма вызова [`cbufferf_release`](../../docs/core_catalog/bindings/audio.lm2#L10608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_release(input__q input__n)
+  audio.dsp\liquid_dsp\cbufferf_release(input__q input__n)
   ```
 
   **Реализация C:** [cbuffer.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-279)
@@ -628,14 +628,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5704)
+- [`audio.dsp\cbufferf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5704)
 
   Очистить внутренний buffer
 
   **Форма вызова [`cbufferf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5704):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_reset(input__q)
+  audio.dsp\liquid_dsp\cbufferf_reset(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-130)
@@ -648,14 +648,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_size`](../../docs/core_catalog/bindings/audio.lm2#L5726)
+- [`audio.dsp\cbufferf_size`](../../docs/core_catalog/bindings/audio.lm2#L5726)
 
   Получить количество элементов, находящихся в настоящее время в buffer
 
   **Форма вызова [`cbufferf_size`](../../docs/core_catalog/bindings/audio.lm2#L5726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_size(input__q)
+  audio.dsp\liquid_dsp\cbufferf_size(input__q)
   ```
 
   <a id="worked-capi_a17d209e9a48d225"></a>
@@ -664,7 +664,7 @@
   Сравним результат `cbufferf_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\cbufferf_size(_q)
+  measured :uint audio.dsp\liquid_dsp\cbufferf_size(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -680,14 +680,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5732)
+- [`audio.dsp\cbufferf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5732)
 
   Получить количество доступных слотов (max_size - размер)
 
   **Форма вызова [`cbufferf_space_available`](../../docs/core_catalog/bindings/audio.lm2#L5732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_space_available(input__q)
+  audio.dsp\liquid_dsp\cbufferf_space_available(input__q)
   ```
 
   **Реализация C:** [cbuffer.proto.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-158)
@@ -700,14 +700,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cbufferf_write`](../../docs/core_catalog/bindings/audio.lm2#L10595)
+- [`audio.dsp\cbufferf_write`](../../docs/core_catalog/bindings/audio.lm2#L10595)
 
   Записать блок семплов в buffer
 
   **Форма вызова [`cbufferf_write`](../../docs/core_catalog/bindings/audio.lm2#L10595):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cbufferf_write(input__q input__v input__n)
+  audio.dsp\liquid_dsp\cbufferf_write(input__q input__v input__n)
   ```
 
   **Реализация C:** [cbuffer.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fcbuffer.proto.c&lang=ru#line-201)
@@ -730,14 +730,14 @@
 | `_nmax`, `_delay`, `_delta` | Максимальная задержка, установленная задержка и её изменение в отсчётах. |
 | `_m`, `_npfb` | Полудлина фильтра и число фаз, используемых для дробной задержки. |
 
-- [`audio\dsp\fdelay_crcf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L11936)
+- [`audio.dsp\fdelay_crcf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L11936)
 
   Отрегулируйте абсолютную задержку object (количество выборок) с помощью _delta, игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_crcf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L11936):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_adjust_delay(input__q input__delta)
+  audio.dsp\liquid_dsp\fdelay_crcf_adjust_delay(input__q input__delta)
   ```
 
   **Реализация C:** [fdelay.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-172)
@@ -750,14 +750,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6660)
+- [`audio.dsp\fdelay_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6660)
 
   Скопируйте object задержки, включая все внутренние object и состояние.
 
   **Форма вызова [`fdelay_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6660):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_copy(input__q_orig)
+  audio.dsp\liquid_dsp\fdelay_crcf_copy(input__q_orig)
   ```
 
   **Реализация C:** [fdelay.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-86)
@@ -770,14 +770,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31071)
+- [`audio.dsp\fdelay_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31071)
 
   Создайте object задержки с максимальным offset и спецификацией фильтра.
 
   **Форма вызова [`fdelay_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31071):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create(input__nmax input__m input__npfb)
+  audio.dsp\liquid_dsp\fdelay_crcf_create(input__nmax input__m input__npfb)
   ```
 
   **Реализация C:** [fdelay.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-47)
@@ -790,14 +790,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31093)
+- [`audio.dsp\fdelay_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31093)
 
   Создайте object задержки с максимальным offset и parameter фильтра по умолчанию (_m = 8, _npfb = 64)
 
   **Форма вызова [`fdelay_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31093):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_create_default(input__nmax)
+  audio.dsp\liquid_dsp\fdelay_crcf_create_default(input__nmax)
   ```
 
   **Реализация C:** [fdelay.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-80)
@@ -810,14 +810,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6682)
+- [`audio.dsp\fdelay_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6682)
 
   Уничтожить object задержки и освободить всю внутреннюю memory.
 
   **Форма вызова [`fdelay_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-103)
@@ -830,14 +830,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11962)
+- [`audio.dsp\fdelay_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11962)
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
   **Форма вызова [`fdelay_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L11962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\fdelay_crcf_execute(input__q input__y)
   ```
 
   **Реализация C:** [fdelay.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-230)
@@ -850,14 +850,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11995)
+- [`audio.dsp\fdelay_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11995)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`fdelay_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L11995):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\fdelay_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [fdelay.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-243)
@@ -870,14 +870,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6671)
+- [`audio.dsp\fdelay_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6671)
 
   Получите текущую задержку от object (количество выборок), игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_get_delay(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-131)
@@ -890,14 +890,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6707)
+- [`audio.dsp\fdelay_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6707)
 
   Получите номинальную задержку фильтра (количество выборок)
 
   **Форма вызова [`fdelay_crcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6707):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_m(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_get_m(input__q)
   ```
 
   <a id="worked-capi_d75c3b8ef9f52252"></a>
@@ -906,7 +906,7 @@
   Сверим ответ `fdelay_crcf_get_m` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\fdelay_crcf_get_m(_q)
+  observed :uint audio.dsp\liquid_dsp\fdelay_crcf_get_m(_q)
   matches :int (observed = expected)
   ```
 
@@ -922,14 +922,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6714)
+- [`audio.dsp\fdelay_crcf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6714)
 
   Получить максимальную задержку, допустимую для object (количество выборок)
 
   **Форма вызова [`fdelay_crcf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6714):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_nmax(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_get_nmax(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-177)
@@ -942,14 +942,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6721)
+- [`audio.dsp\fdelay_crcf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6721)
 
   Получить количество фильтров в банке многофазных фильтров.
 
   **Форма вызова [`fdelay_crcf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_get_npfb(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_get_npfb(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-187)
@@ -962,14 +962,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6689)
+- [`audio.dsp\fdelay_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6689)
 
   Внутренние данные object задержки печати
 
   **Форма вызова [`fdelay_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_print(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_print(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-123)
@@ -982,14 +982,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L11949)
+- [`audio.dsp\fdelay_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L11949)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`fdelay_crcf_push`](../../docs/core_catalog/bindings/audio.lm2#L11949):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\fdelay_crcf_push(input__q input__x)
   ```
 
   **Реализация C:** [fdelay.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-195)
@@ -1002,14 +1002,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6696)
+- [`audio.dsp\fdelay_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6696)
 
   Сбросить внутренние параметры object задержки
 
   **Форма вызова [`fdelay_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6696):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\fdelay_crcf_reset(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-112)
@@ -1022,14 +1022,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L11923)
+- [`audio.dsp\fdelay_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L11923)
 
   Установите абсолютную задержку object (количество выборок), игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_crcf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L11923):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_set_delay(input__q input__delay)
+  audio.dsp\liquid_dsp\fdelay_crcf_set_delay(input__q input__delay)
   ```
 
   **Реализация C:** [fdelay.proto.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-136)
@@ -1042,14 +1042,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L11977)
+- [`audio.dsp\fdelay_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L11977)
 
   Запишите блок выборок во внутренний buffer object фильтра.
 
   **Форма вызова [`fdelay_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L11977):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_crcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\fdelay_crcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [fdelay.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-213)
@@ -1062,14 +1062,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L12022)
+- [`audio.dsp\fdelay_rrrf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L12022)
 
   Отрегулируйте абсолютную задержку object (количество выборок) с помощью _delta, игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_rrrf_adjust_delay`](../../docs/core_catalog/bindings/audio.lm2#L12022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_adjust_delay(input__q input__delta)
+  audio.dsp\liquid_dsp\fdelay_rrrf_adjust_delay(input__q input__delta)
   ```
 
   **Реализация C:** [fdelay.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-172)
@@ -1082,14 +1082,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6733)
+- [`audio.dsp\fdelay_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6733)
 
   Скопируйте object задержки, включая все внутренние object и состояние.
 
   **Форма вызова [`fdelay_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_copy(input__q_orig)
+  audio.dsp\liquid_dsp\fdelay_rrrf_copy(input__q_orig)
   ```
 
   **Реализация C:** [fdelay.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-86)
@@ -1102,14 +1102,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31083)
+- [`audio.dsp\fdelay_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31083)
 
   Создайте object задержки с максимальным offset и спецификацией фильтра.
 
   **Форма вызова [`fdelay_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L31083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create(input__nmax input__m input__npfb)
+  audio.dsp\liquid_dsp\fdelay_rrrf_create(input__nmax input__m input__npfb)
   ```
 
   **Реализация C:** [fdelay.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-47)
@@ -1122,14 +1122,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31103)
+- [`audio.dsp\fdelay_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31103)
 
   Создайте object задержки с максимальным offset и parameter фильтра по умолчанию (_m = 8, _npfb = 64)
 
   **Форма вызова [`fdelay_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31103):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_create_default(input__nmax)
+  audio.dsp\liquid_dsp\fdelay_rrrf_create_default(input__nmax)
   ```
 
   **Реализация C:** [fdelay.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-80)
@@ -1142,14 +1142,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6755)
+- [`audio.dsp\fdelay_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6755)
 
   Уничтожить object задержки и освободить всю внутреннюю memory.
 
   **Форма вызова [`fdelay_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-103)
@@ -1162,14 +1162,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12047)
+- [`audio.dsp\fdelay_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12047)
 
   Выполнить векторное скалярное произведение внутреннего buffer и коэффициентов фильтра.
 
   **Форма вызова [`fdelay_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12047):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute(input__q input__y)
+  audio.dsp\liquid_dsp\fdelay_rrrf_execute(input__q input__y)
   ```
 
   **Реализация C:** [fdelay.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-230)
@@ -1182,14 +1182,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12080)
+- [`audio.dsp\fdelay_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12080)
 
   Выполнить фильтр на блоке входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`fdelay_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L12080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\fdelay_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **Реализация C:** [fdelay.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-243)
@@ -1202,14 +1202,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6744)
+- [`audio.dsp\fdelay_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6744)
 
   Получите текущую задержку от object (количество выборок), игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_get_delay(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-131)
@@ -1222,14 +1222,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6780)
+- [`audio.dsp\fdelay_rrrf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6780)
 
   Получите номинальную задержку фильтра (количество выборок)
 
   **Форма вызова [`fdelay_rrrf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L6780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_m(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_get_m(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-182)
@@ -1242,14 +1242,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6787)
+- [`audio.dsp\fdelay_rrrf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6787)
 
   Получить максимальную задержку, допустимую для object (количество выборок)
 
   **Форма вызова [`fdelay_rrrf_get_nmax`](../../docs/core_catalog/bindings/audio.lm2#L6787):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_nmax(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_get_nmax(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-177)
@@ -1262,14 +1262,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6794)
+- [`audio.dsp\fdelay_rrrf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6794)
 
   Получить количество фильтров в банке многофазных фильтров.
 
   **Форма вызова [`fdelay_rrrf_get_npfb`](../../docs/core_catalog/bindings/audio.lm2#L6794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_get_npfb(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_get_npfb(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-187)
@@ -1282,14 +1282,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6762)
+- [`audio.dsp\fdelay_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6762)
 
   Внутренние данные object задержки печати
 
   **Форма вызова [`fdelay_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6762):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_print(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-123)
@@ -1302,14 +1302,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12034)
+- [`audio.dsp\fdelay_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12034)
 
   Поместите образец во внутренний buffer object фильтра.
 
   **Форма вызова [`fdelay_rrrf_push`](../../docs/core_catalog/bindings/audio.lm2#L12034):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_push(input__q input__x)
+  audio.dsp\liquid_dsp\fdelay_rrrf_push(input__q input__x)
   ```
 
   **Реализация C:** [fdelay.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-195)
@@ -1322,14 +1322,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6769)
+- [`audio.dsp\fdelay_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6769)
 
   Сбросить внутренние параметры object задержки
 
   **Форма вызова [`fdelay_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6769):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\fdelay_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [fdelay.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-112)
@@ -1342,14 +1342,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12009)
+- [`audio.dsp\fdelay_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12009)
 
   Установите абсолютную задержку object (количество выборок), игнорируя номинальную задержку фильтра.
 
   **Форма вызова [`fdelay_rrrf_set_delay`](../../docs/core_catalog/bindings/audio.lm2#L12009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_set_delay(input__q input__delay)
+  audio.dsp\liquid_dsp\fdelay_rrrf_set_delay(input__q input__delay)
   ```
 
   **Реализация C:** [fdelay.proto.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-136)
@@ -1362,14 +1362,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fdelay_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12062)
+- [`audio.dsp\fdelay_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12062)
 
   Запишите блок выборок во внутренний buffer object фильтра.
 
   **Форма вызова [`fdelay_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L12062):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fdelay_rrrf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\fdelay_rrrf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [fdelay.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffdelay.proto.c&lang=ru#line-213)
@@ -1391,14 +1391,14 @@
 | `_delay` | Задержка в числе отсчётов. |
 | `_v` | Добавляемый отсчёт либо место для отсчёта, прочитанного после задержки. |
 
-- [`audio\dsp\wdelaycf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31431)
+- [`audio.dsp\wdelaycf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31431)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`wdelaycf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_copy(input__q)
+  audio.dsp\liquid_dsp\wdelaycf_copy(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-87)
@@ -1411,14 +1411,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_create`](../../docs/core_catalog/bindings/audio.lm2#L30441)
+- [`audio.dsp\wdelaycf_create`](../../docs/core_catalog/bindings/audio.lm2#L30441)
 
   Создайте object buffer задержки с определенным количеством выборок задержки.
 
   **Форма вызова [`wdelaycf_create`](../../docs/core_catalog/bindings/audio.lm2#L30441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_create(input__delay)
+  audio.dsp\liquid_dsp\wdelaycf_create(input__delay)
   ```
 
   **Реализация C:** [wdelay.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-40)
@@ -1431,14 +1431,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31441)
+- [`audio.dsp\wdelaycf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31441)
 
   Уничтожить object buffer задержки, освободив внутреннюю memory
 
   **Форма вызова [`wdelaycf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31441):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_destroy(input__q)
+  audio.dsp\liquid_dsp\wdelaycf_destroy(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-106)
@@ -1451,14 +1451,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_print`](../../docs/core_catalog/bindings/audio.lm2#L31447)
+- [`audio.dsp\wdelaycf_print`](../../docs/core_catalog/bindings/audio.lm2#L31447)
 
   Распечатать состояние object buffer задержки на стандартный вывод
 
   **Форма вызова [`wdelaycf_print`](../../docs/core_catalog/bindings/audio.lm2#L31447):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_print(input__q)
+  audio.dsp\liquid_dsp\wdelaycf_print(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-117)
@@ -1471,14 +1471,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_push`](../../docs/core_catalog/bindings/audio.lm2#L26448)
+- [`audio.dsp\wdelaycf_push`](../../docs/core_catalog/bindings/audio.lm2#L26448)
 
   Поместите новый сэмпл в object buffer задержки.
 
   **Форма вызова [`wdelaycf_push`](../../docs/core_catalog/bindings/audio.lm2#L26448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_push(input__q input__v)
+  audio.dsp\liquid_dsp\wdelaycf_push(input__q input__v)
   ```
 
   **Реализация C:** [wdelay.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-145)
@@ -1491,14 +1491,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_read`](../../docs/core_catalog/bindings/audio.lm2#L26461)
+- [`audio.dsp\wdelaycf_read`](../../docs/core_catalog/bindings/audio.lm2#L26461)
 
   Считайте отложенную выборку в начале buffer и сохраните ее в выходном pointer.
 
   **Форма вызова [`wdelaycf_read`](../../docs/core_catalog/bindings/audio.lm2#L26461):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_read(input__q input__v)
+  audio.dsp\liquid_dsp\wdelaycf_read(input__q input__v)
   ```
 
   **Реализация C:** [wdelay.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-134)
@@ -1511,14 +1511,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26474)
+- [`audio.dsp\wdelaycf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26474)
 
   Воссоздать object buffer задержки, отрегулировав размер задержки, сохранив внутреннее состояние object.
 
   **Форма вызова [`wdelaycf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_recreate(input__q input__delay)
+  audio.dsp\liquid_dsp\wdelaycf_recreate(input__q input__delay)
   ```
 
   **Реализация C:** [wdelay.proto.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-61)
@@ -1531,14 +1531,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelaycf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31453)
+- [`audio.dsp\wdelaycf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31453)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`wdelaycf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31453):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelaycf_reset(input__q)
+  audio.dsp\liquid_dsp\wdelaycf_reset(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-124)
@@ -1551,14 +1551,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31464)
+- [`audio.dsp\wdelayf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31464)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`wdelayf_copy`](../../docs/core_catalog/bindings/audio.lm2#L31464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_copy(input__q)
+  audio.dsp\liquid_dsp\wdelayf_copy(input__q)
   ```
 
   <a id="worked-capi_c22740442f4b9d11"></a>
@@ -1568,10 +1568,10 @@
 
   ```lm2
   ReadWdelayfCopy:
-      _q :audio\dsp\liquid_dsp\wdelayf
-      return: audio\dsp\liquid_dsp\wdelayf
+      _q :audio.dsp\liquid_dsp\wdelayf
+      return: audio.dsp\liquid_dsp\wdelayf
       run:
-          return: audio\dsp\liquid_dsp\wdelayf_copy(_q)
+          return: audio.dsp\liquid_dsp\wdelayf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `wdelayf`. Его можно передать следующему методу с таким же типом входа.
@@ -1586,14 +1586,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_create`](../../docs/core_catalog/bindings/audio.lm2#L30451)
+- [`audio.dsp\wdelayf_create`](../../docs/core_catalog/bindings/audio.lm2#L30451)
 
   Создайте object buffer задержки с определенным количеством выборок задержки.
 
   **Форма вызова [`wdelayf_create`](../../docs/core_catalog/bindings/audio.lm2#L30451):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_create(input__delay)
+  audio.dsp\liquid_dsp\wdelayf_create(input__delay)
   ```
 
   **Реализация C:** [wdelay.proto.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-40)
@@ -1606,14 +1606,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31474)
+- [`audio.dsp\wdelayf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31474)
 
   Уничтожить object buffer задержки, освободив внутреннюю memory
 
   **Форма вызова [`wdelayf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L31474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_destroy(input__q)
+  audio.dsp\liquid_dsp\wdelayf_destroy(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-106)
@@ -1626,14 +1626,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_print`](../../docs/core_catalog/bindings/audio.lm2#L31480)
+- [`audio.dsp\wdelayf_print`](../../docs/core_catalog/bindings/audio.lm2#L31480)
 
   Распечатать состояние object buffer задержки на стандартный вывод
 
   **Форма вызова [`wdelayf_print`](../../docs/core_catalog/bindings/audio.lm2#L31480):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_print(input__q)
+  audio.dsp\liquid_dsp\wdelayf_print(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-117)
@@ -1646,14 +1646,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_push`](../../docs/core_catalog/bindings/audio.lm2#L26487)
+- [`audio.dsp\wdelayf_push`](../../docs/core_catalog/bindings/audio.lm2#L26487)
 
   Поместите новый сэмпл в object buffer задержки.
 
   **Форма вызова [`wdelayf_push`](../../docs/core_catalog/bindings/audio.lm2#L26487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_push(input__q input__v)
+  audio.dsp\liquid_dsp\wdelayf_push(input__q input__v)
   ```
 
   **Реализация C:** [wdelay.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-145)
@@ -1666,14 +1666,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_read`](../../docs/core_catalog/bindings/audio.lm2#L26500)
+- [`audio.dsp\wdelayf_read`](../../docs/core_catalog/bindings/audio.lm2#L26500)
 
   Считайте отложенную выборку в начале buffer и сохраните ее в выходном pointer.
 
   **Форма вызова [`wdelayf_read`](../../docs/core_catalog/bindings/audio.lm2#L26500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_read(input__q input__v)
+  audio.dsp\liquid_dsp\wdelayf_read(input__q input__v)
   ```
 
   **Реализация C:** [wdelay.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-134)
@@ -1686,14 +1686,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26513)
+- [`audio.dsp\wdelayf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26513)
 
   Воссоздать object buffer задержки, отрегулировав размер задержки, сохранив внутреннее состояние object.
 
   **Форма вызова [`wdelayf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L26513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_recreate(input__q input__delay)
+  audio.dsp\liquid_dsp\wdelayf_recreate(input__q input__delay)
   ```
 
   **Реализация C:** [wdelay.proto.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-61)
@@ -1706,14 +1706,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\wdelayf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31486)
+- [`audio.dsp\wdelayf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31486)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`wdelayf_reset`](../../docs/core_catalog/bindings/audio.lm2#L31486):**
 
   ```lm2
-  audio\dsp\liquid_dsp\wdelayf_reset(input__q)
+  audio.dsp\liquid_dsp\wdelayf_reset(input__q)
   ```
 
   **Реализация C:** [wdelay.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fbuffer%2Fsrc%2Fwdelay.proto.c&lang=ru#line-124)

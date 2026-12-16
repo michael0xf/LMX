@@ -6,7 +6,7 @@ XML parsing and SAX — the Apache APR-util and libxml2 libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xml`.
+Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `enc`, `options`, `size`, `len`, `encoding`, `filename`, `URL`, `fd` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `user_data`, `userData`, `handler` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820)
+- [`document.xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820)
 
   Convert parsed tree in EBCDIC
 
@@ -35,7 +35,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
+  document.xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
   ```
 
   **C implementation:** [apr_xml.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-1067)
@@ -48,7 +48,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950)
+- [`document.xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950)
 
   Create an XML parser
 
@@ -57,7 +57,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_create(input_pool)
+  document.xml\apr_util\xml_parser_create(input_pool)
   ```
 
   **C implementation:** [apr_xml.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-403)
@@ -70,7 +70,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938)
+- [`document.xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938)
 
   Terminate the parsing and return the result Use apr_xml_parser_geterror() to get more error information.
 
@@ -79,7 +79,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
+  document.xml\apr_util\xml_parser_done(input_parser input_pdoc)
   ```
 
   **C implementation:** [apr_xml.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-471)
@@ -92,7 +92,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907)
+- [`document.xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907)
 
   Feed input into the parser Use apr_xml_parser_geterror() to get more error information.
 
@@ -101,7 +101,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
+  document.xml\apr_util\xml_parser_feed(input_parser input_data input_len)
   ```
 
   **C implementation:** [apr_xml.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-464)
@@ -114,7 +114,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923)
+- [`document.xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923)
 
   Fetch additional error information from the parser.
 
@@ -123,7 +123,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
+  document.xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
   ```
 
   **C implementation:** [apr_xml.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-487)
@@ -136,7 +136,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945)
+- [`document.xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945)
 
   Create a buffered parser input for progressive parsing.
 
@@ -145,7 +145,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945):**
 
   ```lm2
-  document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
+  document.xml\libxml2\xmlAllocParserInputBuffer(input_enc)
   ```
 
   <details>
@@ -169,14 +169,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543)
+- [`document.xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543)
 
   Same as #xmlCtxtReset
 
   **Call shape [`xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543):**
 
   ```lm2
-  document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlClearParserCtxt(input_ctxt)
   ```
 
   <details>
@@ -196,7 +196,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050)
+- [`document.xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050)
 
   Creates a parser context for an XML in-memory document.
 
@@ -205,7 +205,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateDocParserCtxt(input_cur)
+  document.xml\libxml2\xmlCreateDocParserCtxt(input_cur)
   ```
 
   **C implementation:** [parser.c:12934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12934)
@@ -218,7 +218,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555)
+- [`document.xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555)
 
   Parser context.
 
@@ -227,7 +227,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
+  document.xml\libxml2\xmlCreateFileParserCtxt(input_filename)
   ```
 
   <details>
@@ -251,7 +251,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374)
+- [`document.xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374)
 
   Special I/O mode.
 
@@ -260,7 +260,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
+  document.xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
   ```
 
   <details>
@@ -281,7 +281,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060)
+- [`document.xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060)
 
   Create a parser context for an XML in-memory document. The input buffer must not contain a terminating null byte.
 
@@ -290,7 +290,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
+  document.xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
 
   **C implementation:** [parser.c:12737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12737)
@@ -303,7 +303,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352)
+- [`document.xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352)
 
   Interfaces for the Push mode.
 
@@ -313,7 +313,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352):**
 
   ```lm2
-  document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
+  document.xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
   ```
 
   <details>
@@ -342,7 +342,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098)
+- [`document.xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098)
 
   Create a parser context for a file or URL content. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time and for file accesses
 
@@ -351,7 +351,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
+  document.xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
   ```
 
   <details>
@@ -371,14 +371,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940)
+- [`document.xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940)
 
   Handle an out-of-memory error.
 
   **Call shape [`xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
+  document.xml\libxml2\xmlCtxtErrMemory(input_ctxt)
   ```
 
   <details>
@@ -398,14 +398,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871)
+- [`document.xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871)
 
   **Result:** the dictionary.
 
   **Call shape [`xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDict(input_ctxt)
   ```
 
   <details>
@@ -425,7 +425,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529)
+- [`document.xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529)
 
   Return data from the doctype declaration.
 
@@ -434,7 +434,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
+  document.xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
   ```
 
   <details>
@@ -456,7 +456,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882)
+- [`document.xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882)
 
   **Result:** the parsed document or NULL if a fatal error occurred when
   parsing. The document must be freed by the caller. Resets the
@@ -465,7 +465,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDocument(input_ctxt)
   ```
 
   <details>
@@ -485,7 +485,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275)
+- [`document.xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275)
 
   Return input position.
 
@@ -494,7 +494,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
+  document.xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
   ```
 
   <details>
@@ -524,7 +524,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294)
+- [`document.xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294)
 
   Return window into input data.
 
@@ -533,7 +533,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
+  document.xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
   ```
 
   <details>
@@ -561,7 +561,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833)
+- [`document.xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833)
 
   Get the last error raised.
 
@@ -570,7 +570,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
+  document.xml\libxml2\xmlCtxtGetLastError(input_ctx)
   ```
 
   <details>
@@ -593,7 +593,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893)
+- [`document.xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893)
 
   Return the current node being parsed.
 
@@ -602,7 +602,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetNode(input_ctxt)
   ```
 
   <details>
@@ -629,7 +629,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668)
+- [`document.xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668)
 
   Get the current options of the parser context.
 
@@ -638,7 +638,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetOptions(input_ctxt)
   ```
 
   <details>
@@ -658,14 +658,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724)
+- [`document.xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724)
 
   **Result:** the private application data.
 
   **Call shape [`xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
   ```
 
   <details>
@@ -685,7 +685,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921)
+- [`document.xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921)
 
   **Result:** the SAX handler struct. This is not a copy and must not
   be freed. Handlers can be updated.
@@ -693,7 +693,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
   ```
 
   <details>
@@ -713,14 +713,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674)
+- [`document.xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674)
 
   **Result:** the value from the standalone document declaration.
 
   **Call shape [`xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
   ```
 
   <details>
@@ -740,7 +740,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977)
+- [`document.xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977)
 
   Get well-formedness and validation status after parsing. Also reports catastrophic errors which are not related to parsing like out-of-memory, I/O or other errors.
 
@@ -749,7 +749,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetStatus(input_ctxt)
   ```
 
   <details>
@@ -769,7 +769,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731)
+- [`document.xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731)
 
   Return user data.
 
@@ -778,7 +778,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetUserData(input_ctxt)
   ```
 
   <details>
@@ -801,14 +801,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861)
+- [`document.xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861)
 
   **Result:** the version from the XML declaration.
 
   **Call shape [`xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetVersion(input_ctxt)
   ```
 
   <details>
@@ -828,14 +828,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680)
+- [`document.xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680)
 
   **Result:** 1 if this is a HTML parser context, 0 otherwise.
 
   **Call shape [`xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsHtml(input_ctxt)
   ```
 
   <details>
@@ -855,7 +855,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687)
+- [`document.xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687)
 
   Check whether a DTD subset is being parsed.
 
@@ -864,7 +864,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
   ```
 
   <details>
@@ -892,7 +892,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694)
+- [`document.xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694)
 
   Check whether the parser is stopped.
 
@@ -901,7 +901,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsStopped(input_ctxt)
   ```
 
   <details>
@@ -924,7 +924,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812)
+- [`document.xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812)
 
   Parse a well-balanced chunk of XML matching the 'content' production.
 
@@ -933,7 +933,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
+  document.xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
   ```
 
   <details>
@@ -958,7 +958,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732)
+- [`document.xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732)
 
   Parse an XML document and return the resulting document tree. Takes ownership of the input object.
 
@@ -967,7 +967,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
+  document.xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
   ```
 
   <details>
@@ -987,7 +987,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904)
+- [`document.xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904)
 
   Pops the top parser input from the input stack
 
@@ -996,7 +996,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtPopInput(input_ctxt)
+  document.xml\libxml2\xmlCtxtPopInput(input_ctxt)
   ```
 
   **C implementation:** [parser.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-1996)
@@ -1009,7 +1009,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719)
+- [`document.xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719)
 
   Pushes a new parser input on top of the input stack
 
@@ -1018,7 +1018,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
+  document.xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
   ```
 
   **C implementation:** [parser.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-1928)
@@ -1031,7 +1031,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366)
+- [`document.xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366)
 
   Parse an XML in-memory document and build a tree.
 
@@ -1040,7 +1040,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1061,7 +1061,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254)
+- [`document.xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254)
 
   Parse an XML document from a file descriptor and build a tree.
 
@@ -1070,7 +1070,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1094,7 +1094,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109)
+- [`document.xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109)
 
   Parse an XML file from the filesystem or a global, user-defined resource loader.
 
@@ -1103,7 +1103,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
 
   **C implementation:** [parser.c:13632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13632)
@@ -1116,7 +1116,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890)
+- [`document.xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890)
 
   Parse an XML document from I/O functions and source and build a tree. This reuses the existing `ctxt` parser context
 
@@ -1125,7 +1125,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1146,7 +1146,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149)
+- [`document.xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149)
 
   Parse an XML in-memory document and build a tree. The input buffer must not contain a terminating null byte.
 
@@ -1155,7 +1155,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1176,14 +1176,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946)
+- [`document.xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946)
 
   Reset a parser context
 
   **Call shape [`xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReset(input_ctxt)
+  document.xml\libxml2\xmlCtxtReset(input_ctxt)
   ```
 
   **C implementation:** [parser.c:13035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13035)
@@ -1196,14 +1196,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842)
+- [`document.xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842)
 
   Reset the last parser error to success. This does not change the well-formedness status.
 
   **Call shape [`xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtResetLastError(input_ctx)
+  document.xml\libxml2\xmlCtxtResetLastError(input_ctx)
   ```
 
   **C implementation:** [parserInternals.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-159)
@@ -1216,7 +1216,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128)
+- [`document.xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128)
 
   Reset a push parser context
 
@@ -1225,7 +1225,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
+  document.xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
   ```
 
   **C implementation:** [parser.c:13142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13142)
@@ -1238,14 +1238,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852)
+- [`document.xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852)
 
   Installs a custom implementation to convert between character encodings.
 
   **Call shape [`xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
+  document.xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
   ```
 
   <details>
@@ -1268,14 +1268,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634)
+- [`document.xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634)
 
   Set the dictionary. This should only be done immediately after creating a parser context.
 
   **Call shape [`xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
+  document.xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
   ```
 
   <details>
@@ -1295,14 +1295,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919)
+- [`document.xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919)
 
   Register a callback function that will be called on errors and warnings. If handler is NULL, the error handler will be deactivated.
 
   **Call shape [`xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
+  document.xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
   <details>
@@ -1336,14 +1336,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838)
+- [`document.xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838)
 
   To protect against exponential entity expansion ("billion laughs"), the size of serialized output is (roughly) limited to the input size multiplied by this factor. The default value is 5.
 
   **Call shape [`xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
+  document.xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
   ```
 
   <details>
@@ -1365,7 +1365,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227)
+- [`document.xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227)
 
   Applies the options to the parser context. Unset options are cleared.
 
@@ -1375,7 +1375,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
+  document.xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -1397,14 +1397,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317)
+- [`document.xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317)
 
   Set the private application data.
 
   **Call shape [`xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
+  document.xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
   ```
 
   <details>
@@ -1424,14 +1424,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904)
+- [`document.xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904)
 
   Installs a custom callback to load documents, DTDs or external entities.
 
   **Call shape [`xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
+  document.xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
   ```
 
   <details>
@@ -1453,7 +1453,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499)
+- [`document.xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499)
 
   Set the SAX handler struct to a copy of `sax`.
 
@@ -1463,7 +1463,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
+  document.xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
   ```
 
   <details>
@@ -1483,7 +1483,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235)
+- [`document.xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235)
 
   Applies the options to the parser context. The following options are never cleared and can only be enabled:
 
@@ -1493,7 +1493,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
+  document.xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -1525,14 +1525,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952)
+- [`document.xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952)
 
   Free all the memory used by a parser context. However the parsed document in ctxt->myDoc is not freed.
 
   **Call shape [`xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlFreeParserCtxt(input_ctxt)
   ```
 
   **C implementation:** [parserInternals.c:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2946)
@@ -1545,14 +1545,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007)
+- [`document.xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007)
 
   Free up the memory used by a buffered parser input
 
   **Call shape [`xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeParserInputBuffer(input_in)
+  document.xml\libxml2\xmlFreeParserInputBuffer(input_in)
   ```
 
   **C implementation:** [xmlIO.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1411)
@@ -1565,12 +1565,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383)
+- [`document.xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383)
 
   **Call shape [`xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383):**
 
   ```lm2
-  document\xml\libxml2\xmlInitGlobals()
+  document.xml\libxml2\xmlInitGlobals()
   ```
 
   <details>
@@ -1590,14 +1590,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024)
+- [`document.xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024)
 
   Initialize (set to initial state) node info sequence
 
   **Call shape [`xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024):**
 
   ```lm2
-  document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
+  document.xml\libxml2\xmlInitNodeInfoSeq(input_seq)
   ```
 
   <details>
@@ -1617,14 +1617,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621)
+- [`document.xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621)
 
   Init/Cleanup
 
   **Call shape [`xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621):**
 
   ```lm2
-  document\xml\libxml2\xmlInitParser()
+  document.xml\libxml2\xmlInitParser()
   ```
 
   <details>
@@ -1651,7 +1651,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701)
+- [`document.xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701)
 
   Initialize a parser context
 
@@ -1660,7 +1660,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701):**
 
   ```lm2
-  document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlInitParserCtxt(input_ctxt)
   ```
 
   <details>
@@ -1681,14 +1681,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389)
+- [`document.xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389)
 
   Library wide APIs.
 
   **Call shape [`xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389):**
 
   ```lm2
-  document\xml\libxml2\xmlInitThreads()
+  document.xml\libxml2\xmlInitThreads()
   ```
 
   <details>
@@ -1708,7 +1708,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558)
+- [`document.xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558)
 
   Parser contexts handling.
 
@@ -1717,7 +1717,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558):**
 
   ```lm2
-  document\xml\libxml2\xmlNewParserCtxt()
+  document.xml\libxml2\xmlNewParserCtxt()
   ```
 
   <details>
@@ -1737,7 +1737,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034)
+- [`document.xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034)
 
   Allocate and initialize a new SAX parser context. If userData is NULL, the parser context will be passed as user data.
 
@@ -1746,7 +1746,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034):**
 
   ```lm2
-  document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
+  document.xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
   ```
 
   <details>
@@ -1770,7 +1770,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619)
+- [`document.xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619)
 
   Create a buffered parser input for the progressive parsing for the input from a file descriptor
 
@@ -1779,7 +1779,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
   ```
 
   <details>
@@ -1803,7 +1803,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868)
+- [`document.xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868)
 
   Create a buffered parser input for the progressive parsing of a FILE * buffered C I/O
 
@@ -1812,7 +1812,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
   ```
 
   <details>
@@ -1836,7 +1836,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431)
+- [`document.xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431)
 
   Create a buffered parser input for the progressive parsing of a file Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. Do an encoding check if enc == XML_CHAR_ENCODING_NONE
 
@@ -1845,7 +1845,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
   ```
 
   <details>
@@ -1868,7 +1868,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021)
+- [`document.xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021)
 
   Registers a callback for URI input file handling
 
@@ -1877,7 +1877,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
   ```
 
   <a id="worked-capi_029187799f4659ad"></a>
@@ -1887,10 +1887,10 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   ```lm2
   ReadXmlParserInputBufferCreateFilenameDefault:
-      func :document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
-      return: document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+      func :document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+      return: document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
       run:
-          return: document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
+          return: document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
   ```
 
   Calling `run` yields a `xmlParserInputBufferCreateFilenameFunc` value that another method of the same input type can receive.
@@ -1912,7 +1912,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226)
+- [`document.xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226)
 
   Create a buffered parser input for the progressive parsing for the input from an I/O handler
 
@@ -1921,7 +1921,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
   ```
 
   <details>
@@ -1945,7 +1945,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225)
+- [`document.xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225)
 
   Create a parser input buffer for parsing from a memory area.
 
@@ -1954,7 +1954,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
   ```
 
   <details>
@@ -1983,7 +1983,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234)
+- [`document.xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234)
 
   Create a parser input buffer for parsing from a memory area.
 
@@ -1992,7 +1992,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
   ```
 
   <details>
@@ -2020,7 +2020,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948)
+- [`document.xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948)
 
   Grow up the content of the input buffer, the old data are preserved This routine handle the I18N transcoding to internal UTF-8 This routine is used when operating the parser in normal (pull) mode
 
@@ -2030,7 +2030,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
+  document.xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
   ```
 
   <details>
@@ -2050,7 +2050,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973)
+- [`document.xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973)
 
   Push the content of the arry in the input buffer This routine handle the I18N transcoding to internal UTF-8 This is used when operating the parser in progressive (push) mode.
 
@@ -2060,7 +2060,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
+  document.xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
   ```
 
   <details>
@@ -2080,7 +2080,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956)
+- [`document.xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956)
 
   Same as #xmlParserInputBufferGrow.
 
@@ -2090,7 +2090,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
+  document.xml\libxml2\xmlParserInputBufferRead(input_in input_len)
   ```
 
   <details>
@@ -2110,7 +2110,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001)
+- [`document.xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001)
 
   This function increase the input for the parser. It tries to preserve pointers to the input buffer, and keep already read data
 
@@ -2120,7 +2120,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputGrow(input_in input_len)
+  document.xml\libxml2\xmlParserInputGrow(input_in input_len)
   ```
 
   <details>
@@ -2140,14 +2140,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987)
+- [`document.xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987)
 
   Input functions
 
   **Call shape [`xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputRead(input_in input_len)
+  document.xml\libxml2\xmlParserInputRead(input_in input_len)
   ```
 
   **C implementation:** [parserInternals.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-605)
@@ -2160,14 +2160,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988)
+- [`document.xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988)
 
   This function removes used input for the parser.
 
   **Call shape [`xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputShrink(input_in)
+  document.xml\libxml2\xmlParserInputShrink(input_in)
   ```
 
   <details>
@@ -2187,7 +2187,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032)
+- [`document.xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032)
 
   Set per-thread default value.
 
@@ -2196,7 +2196,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
   ```
 
   <details>
@@ -2225,7 +2225,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `URL`, `encoding`, `options`, `size`, `buffer`, `filename`, `fd`, `chunk` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `sax`, `user_data`, `ioread`, `ioclose`, `ioctx` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 
-- [`document\xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891)
+- [`document.xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891)
 
   Parse a File, producing a xml_doc
 
@@ -2234,7 +2234,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`apr_xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891):**
 
   ```lm2
-  document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
+  document.xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
   ```
 
   **C implementation:** [apr_xml.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=en#line-534)
@@ -2247,7 +2247,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`document\xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824)
+- [`document.xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824)
 
   Parse a well-balanced chunk of an XML document called by the parser The allowed sequence for the Well Balanced Chunk is the one defined by the content production in the XML grammar:
 
@@ -2257,7 +2257,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824):**
 
   ```lm2
-  document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
+  document.xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
   ```
 
   <details>
@@ -2281,7 +2281,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848)
+- [`document.xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848)
 
   Parse a well-balanced chunk of an XML document
 
@@ -2291,7 +2291,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848):**
 
   ```lm2
-  document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
+  document.xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
   ```
 
   <details>
@@ -2322,7 +2322,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166)
+- [`document.xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166)
 
   Parse a chunk of memory in push parser mode.
 
@@ -2331,7 +2331,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166):**
 
   ```lm2
-  document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
+  document.xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
   <details>
@@ -2366,7 +2366,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039)
+- [`document.xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039)
 
   Basic parsing Interfaces
 
@@ -2375,7 +2375,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDoc(input_cur)
+  document.xml\libxml2\xmlParseDoc(input_cur)
   ```
 
   <details>
@@ -2400,14 +2400,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573)
+- [`document.xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573)
 
   Parse a DOCTYPE declaration
 
   **Call shape [`xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
+  document.xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
   ```
 
   <details>
@@ -2434,7 +2434,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708)
+- [`document.xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708)
 
   Less common routines and SAX interfaces
 
@@ -2443,7 +2443,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDocument(input_ctxt)
+  document.xml\libxml2\xmlParseDocument(input_ctxt)
   ```
 
   <details>
@@ -2465,7 +2465,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544)
+- [`document.xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time.
 
@@ -2475,7 +2475,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544):**
 
   ```lm2
-  document\xml\libxml2\xmlParseFile(input_filename)
+  document.xml\libxml2\xmlParseFile(input_filename)
   ```
 
   <a id="worked-capi_a1d43ad08f523e3c"></a>
@@ -2484,7 +2484,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Save the address returned by `xmlParseFile` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlDoc document\xml\libxml2\xmlParseFile(filename)
+  address :@document.xml\libxml2\xmlDoc document.xml\libxml2\xmlParseFile(filename)
   hasAddress :int (address != 0)
   ```
 
@@ -2510,7 +2510,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046)
+- [`document.xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046)
 
   Parse an XML in-memory block and build a tree.
 
@@ -2519,7 +2519,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMemory(input_buffer input_size)
+  document.xml\libxml2\xmlParseMemory(input_buffer input_size)
   ```
 
   <details>
@@ -2542,7 +2542,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407)
+- [`document.xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407)
 
   Convenience function to parse an XML document from a zero-terminated string.
 
@@ -2551,7 +2551,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407):**
 
   ```lm2
-  document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2571,7 +2571,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529)
+- [`document.xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529)
 
   Parse an XML from a file descriptor and build a tree.
 
@@ -2580,7 +2580,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529):**
 
   ```lm2
-  document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2603,7 +2603,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898)
+- [`document.xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898)
 
   Convenience function to parse an XML file from the filesystem or a global, user-defined resource loader.
 
@@ -2612,7 +2612,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898):**
 
   ```lm2
-  document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2636,7 +2636,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187)
+- [`document.xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187)
 
   Parse an XML document from I/O functions and context and build a tree.
 
@@ -2645,7 +2645,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187):**
 
   ```lm2
-  document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2665,7 +2665,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156)
+- [`document.xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156)
 
   Parse an XML in-memory document and build a tree. The input buffer must not contain a terminating null byte.
 
@@ -2674,7 +2674,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156):**
 
   ```lm2
-  document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2708,14 +2708,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
       return: int
       run:
           input :[]char "<sensor rate='42'/>\0"
-          xmlDocument :@document\xml\libxml2\xmlDoc document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          xmlDocument :@document.xml\libxml2\xmlDoc document.xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
           Standard\assert(xmlDocument != 0)
-          root :@document\xml\libxml2\xmlNode document\xml\xmlDocGetRootElement(xmlDocument)
-          Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @(document\xml\libxml2\xmlChar)) "sensor")))
-          rate :@document\xml\libxml2\xmlChar document\xml\xmlGetProp(root, (cast: (const: @(document\xml\libxml2\xmlChar)) "rate"))
-          Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @(document\xml\libxml2\xmlChar)) "42")))
+          root :@document.xml\libxml2\xmlNode document.xml\xmlDocGetRootElement(xmlDocument)
+          Standard\assert(root != 0 && document.xml\xmlStrEqual(root\name, (cast: (const: @(document.xml\libxml2\xmlChar)) "sensor")))
+          rate :@document.xml\libxml2\xmlChar document.xml\xmlGetProp(root, (cast: (const: @(document.xml\libxml2\xmlChar)) "rate"))
+          Standard\assert(rate != 0 && document.xml\xmlStrEqual(rate, (cast: (const: @(document.xml\libxml2\xmlChar)) "42")))
           LibxmlNative\freeString(rate)
-          document\xml\xmlFreeDoc(xmlDocument)
+          document.xml\xmlFreeDoc(xmlDocument)
           Standard\puts("XML sensor rate: 42")
           return: 0
   ```
@@ -2733,14 +2733,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `sax`, `user_data` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `name`, `data`, `len`, `localname`, `prefix`, `URI`, `publicId`, `systemId` | Syntax-event data: name/namespace, text and length or attribute/namespace arrays with their counts. |
 
-- [`document\xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366)
+- [`document.xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366)
 
   Initialize the default SAX2 handler
 
   **Call shape [`xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366):**
 
   ```lm2
-  document\xml\libxml2\xmlDefaultSAXHandlerInit()
+  document.xml\libxml2\xmlDefaultSAXHandlerInit()
   ```
 
   <details>
@@ -2761,14 +2761,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142)
+- [`document.xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142)
 
   An attribute definition has been parsed
 
   **Call shape [`xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
+  document.xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
   ```
 
   **C implementation:** [SAX2.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-614)
@@ -2781,14 +2781,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046)
+- [`document.xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046)
 
   called when a pcdata block has been parsed
 
   **Call shape [`xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
+  document.xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
   ```
 
   **C implementation:** [SAX2.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2679)
@@ -2801,14 +2801,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026)
+- [`document.xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026)
 
   receiving some chars from the parser.
 
   **Call shape [`xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
+  document.xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
   ```
 
   **C implementation:** [SAX2.c:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2605)
@@ -2821,14 +2821,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002)
+- [`document.xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002)
 
   A #xmlSAX2Comment has been parsed.
 
   **Call shape [`xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Comment(input_ctx input_value)
+  document.xml\libxml2\xmlSAX2Comment(input_ctx input_value)
   ```
 
   **C implementation:** [SAX2.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2655)
@@ -2841,14 +2841,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081)
+- [`document.xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081)
 
   An element definition has been parsed
 
   **Call shape [`xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
+  document.xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
   ```
 
   **C implementation:** [SAX2.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-675)
@@ -2861,14 +2861,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848)
+- [`document.xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848)
 
   called when the document end has been detected.
 
   **Call shape [`xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndDocument(input_ctx)
+  document.xml\libxml2\xmlSAX2EndDocument(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-842)
@@ -2881,12 +2881,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959)
+- [`document.xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959)
 
   **Call shape [`xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
+  document.xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
   ```
 
   **C implementation:** [SAX2.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-1747)
@@ -2899,12 +2899,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155)
+- [`document.xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155)
 
   **Call shape [`xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
+  document.xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
   ```
 
   **C implementation:** [SAX2.c:2417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2417)
@@ -2917,14 +2917,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168)
+- [`document.xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168)
 
   Callback on external subset declaration.
 
   **Call shape [`xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
   ```
 
   **C implementation:** [SAX2.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-272)
@@ -2937,7 +2937,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750)
+- [`document.xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750)
 
   Provide the column number of the current parsing point.
 
@@ -2946,7 +2946,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
+  document.xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-182)
@@ -2959,7 +2959,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757)
+- [`document.xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757)
 
   Provide the line number of the current parsing point.
 
@@ -2968,7 +2968,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
+  document.xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
   ```
 
   <a id="worked-capi_bce850cf11405c1f"></a>
@@ -2978,7 +2978,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   ```lm2
   int:
-      measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+      measured := document.xml\libxml2\xmlSAX2GetLineNumber(ctx)
       atLeast16 := measured >= 16
   ```
 
@@ -2994,12 +2994,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815)
+- [`document.xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815)
 
   **Call shape [`xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
+  document.xml\libxml2\xmlSAX2GetPublicId(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-140)
@@ -3012,7 +3012,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822)
+- [`document.xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822)
 
   Provides the system ID, basically URL or filename e.g. http://www.sgmlsource.com/dtds/memo.dtd
 
@@ -3021,7 +3021,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetSystemId(input_ctx)
+  document.xml\libxml2\xmlSAX2GetSystemId(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-154)
@@ -3034,7 +3034,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764)
+- [`document.xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764)
 
   Does this document has an external subset
 
@@ -3043,7 +3043,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
+  document.xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-224)
@@ -3056,7 +3056,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771)
+- [`document.xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771)
 
   Does this document has an internal subset
 
@@ -3065,7 +3065,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
+  document.xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-210)
@@ -3078,12 +3078,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033)
+- [`document.xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033)
 
   **Call shape [`xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
+  document.xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
   ```
 
   **C implementation:** [SAX2.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2619)
@@ -3096,14 +3096,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297)
+- [`document.xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297)
 
   Initialize the default XML SAX2 handler
 
   **Call shape [`xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
+  document.xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
   ```
 
   **C implementation:** [SAX2.c:2767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2767)
@@ -3116,14 +3116,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157)
+- [`document.xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157)
 
   Initialize the default HTML SAX2 handler
 
   **Call shape [`xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
+  document.xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
   ```
 
   **C implementation:** [SAX2.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2797)
@@ -3136,14 +3136,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177)
+- [`document.xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177)
 
   Callback on internal subset declaration.
 
   **Call shape [`xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
   ```
 
   **C implementation:** [SAX2.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-240)
@@ -3156,7 +3156,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778)
+- [`document.xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778)
 
   Is this document tagged standalone ?
 
@@ -3165,7 +3165,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2IsStandalone(input_ctx)
+  document.xml\libxml2\xmlSAX2IsStandalone(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-196)
@@ -3178,14 +3178,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122)
+- [`document.xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122)
 
   A processing instruction has been parsed.
 
   **Call shape [`xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
+  document.xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
   ```
 
   **C implementation:** [SAX2.c:2631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2631)
@@ -3198,14 +3198,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991)
+- [`document.xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991)
 
   called when an entity #xmlSAX2Reference is detected.
 
   **Call shape [`xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Reference(input_ctx input_name)
+  document.xml\libxml2\xmlSAX2Reference(input_ctx input_name)
   ```
 
   **C implementation:** [SAX2.c:2447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2447)
@@ -3218,12 +3218,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251)
+- [`document.xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251)
 
   **Call shape [`xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
+  document.xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
   ```
 
   **C implementation:** [SAX2.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-782)
@@ -3236,14 +3236,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854)
+- [`document.xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854)
 
   called when the document start being processed.
 
   **Call shape [`xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartDocument(input_ctx)
+  document.xml\libxml2\xmlSAX2StartDocument(input_ctx)
   ```
 
   **C implementation:** [SAX2.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-792)
@@ -3256,14 +3256,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240)
+- [`document.xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240)
 
   Called when an opening tag has been processed.
 
   **Call shape [`xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
+  document.xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
   ```
 
   <details>
@@ -3285,14 +3285,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210)
+- [`document.xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210)
 
   SAX2 callback when an element start has been detected by the parser. It provides the namespace information for the element, as well as the new namespace declarations on the element.
 
   **Call shape [`xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
+  document.xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
   ```
 
   **C implementation:** [SAX2.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2146)
@@ -3305,7 +3305,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824)
+- [`document.xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824)
 
   Has no effect.
 
@@ -3314,7 +3314,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXDefaultVersion(input_version)
+  document.xml\libxml2\xmlSAXDefaultVersion(input_version)
   ```
 
   <details>
@@ -3334,7 +3334,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391)
+- [`document.xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391)
 
   Parse an XML in-memory document and build a tree. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
@@ -3343,7 +3343,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
+  document.xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
   ```
 
   <details>
@@ -3366,7 +3366,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214)
+- [`document.xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
@@ -3375,7 +3375,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
+  document.xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
   ```
 
   <details>
@@ -3398,7 +3398,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272)
+- [`document.xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. It use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
@@ -3407,7 +3407,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
+  document.xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
   ```
 
   <details>
@@ -3433,7 +3433,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232)
+- [`document.xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232)
 
   Parse an XML in-memory block and use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
@@ -3442,7 +3442,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
+  document.xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
   ```
 
   <details>
@@ -3465,7 +3465,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252)
+- [`document.xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252)
 
   Parse an XML in-memory block and use the given SAX function block to handle the parsing callback. If sax is NULL, fallback to the default DOM tree building routines.
 
@@ -3474,7 +3474,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
+  document.xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
   ```
 
   <details>
@@ -3500,7 +3500,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314)
+- [`document.xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314)
 
   Parse an XML file and call the given SAX handler routines. Automatic support for ZLIB/Compress compressed document is provided
 
@@ -3509,7 +3509,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
+  document.xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
   ```
 
   <details>
@@ -3532,7 +3532,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332)
+- [`document.xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332)
 
   Parse an XML in-memory buffer and call the given SAX handler routines.
 
@@ -3541,7 +3541,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
+  document.xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
   ```
 
   <details>
@@ -3564,7 +3564,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286)
+- [`document.xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286)
 
   Initialize the default XML SAX handler according to the version
 
@@ -3573,7 +3573,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXVersion(input_hdlr input_version)
+  document.xml\libxml2\xmlSAXVersion(input_hdlr input_version)
   ```
 
   **C implementation:** [SAX2.c:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2710)
@@ -3594,7 +3594,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `len`, `filename`, `options` | A file/URI, descriptor or source-byte chunk with its length. Encoding sets the encoding, options the parse mode, and terminate completes a push stream. |
 | `name`, `publicId`, `value`, `len`, `systemId`, `data` | Syntax-event data: name/namespace, text and length or attribute/namespace arrays with their counts. |
 
-- [`document\xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513)
+- [`document.xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513)
 
   Really core function shared with HTML parser.
 
@@ -3603,7 +3603,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513):**
 
   ```lm2
-  document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
+  document.xml\libxml2\xmlCurrentChar(input_ctxt input_len)
   ```
 
   <details>
@@ -3635,14 +3635,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549)
+- [`document.xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549)
 
   Skip to the next char input char.
 
   **Call shape [`xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549):**
 
   ```lm2
-  document\xml\libxml2\xmlNextChar(input_ctxt)
+  document.xml\libxml2\xmlNextChar(input_ctxt)
   ```
 
   <details>
@@ -3662,7 +3662,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775)
+- [`document.xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775)
 
   Parse a value for an attribute
 
@@ -3672,7 +3672,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttValue(input_ctxt)
+  document.xml\libxml2\xmlParseAttValue(input_ctxt)
   ```
 
   <details>
@@ -3721,7 +3721,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569)
+- [`document.xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569)
 
   Parse an attribute
 
@@ -3730,7 +3730,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
+  document.xml\libxml2\xmlParseAttribute(input_ctxt input_value)
   ```
 
   <details>
@@ -3773,14 +3773,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555)
+- [`document.xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555)
 
   Parse an attribute list declaration for an element. Always consumes '<!'.
 
   **Call shape [`xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
+  document.xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
   ```
 
   <details>
@@ -3804,7 +3804,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600)
+- [`document.xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600)
 
   Parse the Attribute list def for an element
 
@@ -3813,7 +3813,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
+  document.xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
   ```
 
   <details>
@@ -3869,14 +3869,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561)
+- [`document.xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561)
 
   Parse escaped pure raw content. Always consumes '<!['.
 
   **Call shape [`xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCDSect(input_ctxt)
+  document.xml\libxml2\xmlParseCDSect(input_ctxt)
   ```
 
   <details>
@@ -3904,12 +3904,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179)
+- [`document.xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179)
 
   **Call shape [`xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
+  document.xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
   ```
 
   **C implementation:** [parser.c:4765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4765)
@@ -3922,7 +3922,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590)
+- [`document.xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590)
 
   Compare the string to the encoding schemes already known. Note that the comparison is case insensitive accordingly to the section [XML] 4.3.3 Character Encoding in Entities.
 
@@ -3932,7 +3932,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharEncoding(input_name)
+  document.xml\libxml2\xmlParseCharEncoding(input_name)
   ```
 
   **C implementation:** [encoding.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-643)
@@ -3945,7 +3945,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488)
+- [`document.xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488)
 
   Parse a numeric character reference. Always consumes '&'.
 
@@ -3954,7 +3954,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharRef(input_ctxt)
+  document.xml\libxml2\xmlParseCharRef(input_ctxt)
   ```
 
   <details>
@@ -3981,14 +3981,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567)
+- [`document.xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567)
 
   Parse an XML (SGML) comment. Always consumes '<!'.
 
   **Call shape [`xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567):**
 
   ```lm2
-  document\xml\libxml2\xmlParseComment(input_ctxt)
+  document.xml\libxml2\xmlParseComment(input_ctxt)
   ```
 
   <details>
@@ -4013,14 +4013,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959)
+- [`document.xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959)
 
   Parse XML element content. This is useful if you're only interested in custom SAX callbacks. If you want a node list, use #xmlCtxtParseContent.
 
   **Call shape [`xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959):**
 
   ```lm2
-  document\xml\libxml2\xmlParseContent(input_ctxt)
+  document.xml\libxml2\xmlParseContent(input_ctxt)
   ```
 
   **C implementation:** [parser.c:9681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9681)
@@ -4033,7 +4033,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556)
+- [`document.xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556)
 
   Parse an attribute default declaration
 
@@ -4043,7 +4043,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
+  document.xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
   ```
 
   <details>
@@ -4081,14 +4081,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579)
+- [`document.xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579)
 
   Parse an XML element
 
   **Call shape [`xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElement(input_ctxt)
+  document.xml\libxml2\xmlParseElement(input_ctxt)
   ```
 
   <details>
@@ -4114,7 +4114,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205)
+- [`document.xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205)
 
   Parse the declaration for a Mixed Element content The leading '(' and spaces have been skipped in #xmlParseElementContentDecl
 
@@ -4124,7 +4124,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
+  document.xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
   ```
 
   <details>
@@ -4163,7 +4163,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485)
+- [`document.xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485)
 
   Parse the declaration for an Element content either Mixed or Children, the cases EMPTY and ANY are handled directly in #xmlParseElementDecl
 
@@ -4172,7 +4172,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
+  document.xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
   ```
 
   <details>
@@ -4194,7 +4194,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495)
+- [`document.xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495)
 
   Parse an element declaration. Always consumes '<!'.
 
@@ -4203,7 +4203,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementDecl(input_ctxt)
+  document.xml\libxml2\xmlParseElementDecl(input_ctxt)
   ```
 
   <details>
@@ -4228,7 +4228,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214)
+- [`document.xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214)
 
   Parse the declaration for a Mixed Element content The leading '(' and spaces have been skipped in #xmlParseElementContentDecl
 
@@ -4237,7 +4237,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
+  document.xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
   ```
 
   <details>
@@ -4266,7 +4266,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782)
+- [`document.xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782)
 
   Parse the XML encoding name
 
@@ -4275,7 +4275,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEncName(input_ctxt)
+  document.xml\libxml2\xmlParseEncName(input_ctxt)
   ```
 
   <details>
@@ -4297,7 +4297,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742)
+- [`document.xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742)
 
   Parse the XML encoding declaration
 
@@ -4306,7 +4306,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
+  document.xml\libxml2\xmlParseEncodingDecl(input_ctxt)
   ```
 
   <details>
@@ -4331,14 +4331,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585)
+- [`document.xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585)
 
   Parse an end of tag
 
   **Call shape [`xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEndTag(input_ctxt)
+  document.xml\libxml2\xmlParseEndTag(input_ctxt)
   ```
 
   <details>
@@ -4364,7 +4364,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608)
+- [`document.xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608)
 
   Parse an Enumerated attribute type.
 
@@ -4373,7 +4373,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
+  document.xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
   ```
 
   <details>
@@ -4397,7 +4397,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838)
+- [`document.xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838)
 
   Parse an Enumeration attribute type.
 
@@ -4406,7 +4406,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
+  document.xml\libxml2\xmlParseEnumerationType(input_ctxt)
   ```
 
   <details>
@@ -4432,7 +4432,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503)
+- [`document.xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503)
 
   Parse a general parsed entity An external general parsed entity is well-formed if it matches the production labeled extParsedEnt.
 
@@ -4442,7 +4442,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
+  document.xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
   ```
 
   <details>
@@ -4464,7 +4464,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586)
+- [`document.xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586)
 
   Parse an External ID or a Public ID
 
@@ -4475,7 +4475,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
+  document.xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
   ```
 
   <details>
@@ -4503,14 +4503,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419)
+- [`document.xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419)
 
   Parse Markup declarations from an external subset
 
   **Call shape [`xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
+  document.xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
   ```
 
   <details>
@@ -4535,7 +4535,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538)
+- [`document.xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538)
 
   Parse a well-balanced chunk of an XML document within the context (DTD, namespaces, etc ...) of the given node.
 
@@ -4545,7 +4545,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538):**
 
   ```lm2
-  document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
+  document.xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
   ```
 
   <details>
@@ -4573,14 +4573,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597)
+- [`document.xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597)
 
   Parse markup declarations. Always consumes '<!' or '<?'.
 
   **Call shape [`xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
+  document.xml\libxml2\xmlParseMarkupDecl(input_ctxt)
   ```
 
   <details>
@@ -4616,14 +4616,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603)
+- [`document.xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603)
 
   Parse an XML Misc* optional field.
 
   **Call shape [`xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMisc(input_ctxt)
+  document.xml\libxml2\xmlParseMisc(input_ctxt)
   ```
 
   <details>
@@ -4645,7 +4645,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749)
+- [`document.xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749)
 
   Generic production rules.
 
@@ -4654,7 +4654,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749):**
 
   ```lm2
-  document\xml\libxml2\xmlParseName(input_ctxt)
+  document.xml\libxml2\xmlParseName(input_ctxt)
   ```
 
   <details>
@@ -4683,7 +4683,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789)
+- [`document.xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789)
 
   Parse an XML Nmtoken.
 
@@ -4692,7 +4692,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNmtoken(input_ctxt)
+  document.xml\libxml2\xmlParseNmtoken(input_ctxt)
   ```
 
   <details>
@@ -4716,14 +4716,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615)
+- [`document.xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615)
 
   Parse a parameter entity reference.
 
   **Call shape [`xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePEReference(input_ctxt)
+  document.xml\libxml2\xmlParsePEReference(input_ctxt)
   ```
 
   <details>
@@ -4743,14 +4743,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621)
+- [`document.xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621)
 
   Parse an XML Processing Instruction.
 
   **Call shape [`xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePI(input_ctxt)
+  document.xml\libxml2\xmlParsePI(input_ctxt)
   ```
 
   <details>
@@ -4774,7 +4774,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756)
+- [`document.xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756)
 
   Parse the name of a PI
 
@@ -4783,7 +4783,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePITarget(input_ctxt)
+  document.xml\libxml2\xmlParsePITarget(input_ctxt)
   ```
 
   <details>
@@ -4805,7 +4805,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796)
+- [`document.xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796)
 
   Parse an XML public literal
 
@@ -4814,7 +4814,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
+  document.xml\libxml2\xmlParsePubidLiteral(input_ctxt)
   ```
 
   <details>
@@ -4836,14 +4836,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629)
+- [`document.xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629)
 
   Parse and handle entity references in content, depending on the SAX interface, this may end-up in a call to character() if this is a CharRef, a predefined entity, if there is no reference() callback. or if the parser was asked to switch to that mode.
 
   **Call shape [`xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629):**
 
   ```lm2
-  document\xml\libxml2\xmlParseReference(input_ctxt)
+  document.xml\libxml2\xmlParseReference(input_ctxt)
   ```
 
   <details>
@@ -4867,7 +4867,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512)
+- [`document.xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512)
 
   Parse the XML standalone declaration
 
@@ -4880,7 +4880,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512):**
 
   ```lm2
-  document\xml\libxml2\xmlParseSDDecl(input_ctxt)
+  document.xml\libxml2\xmlParseSDDecl(input_ctxt)
   ```
 
   <details>
@@ -4917,7 +4917,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763)
+- [`document.xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763)
 
   Parse a start tag. Always consumes '<'.
 
@@ -4926,7 +4926,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763):**
 
   ```lm2
-  document\xml\libxml2\xmlParseStartTag(input_ctxt)
+  document.xml\libxml2\xmlParseStartTag(input_ctxt)
   ```
 
   <details>
@@ -4964,7 +4964,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803)
+- [`document.xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803)
 
   Parse an XML Literal
 
@@ -4973,7 +4973,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803):**
 
   ```lm2
-  document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
+  document.xml\libxml2\xmlParseSystemLiteral(input_ctxt)
   ```
 
   <details>
@@ -4995,14 +4995,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635)
+- [`document.xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635)
 
   Parse an XML declaration header for external entities
 
   **Call shape [`xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635):**
 
   ```lm2
-  document\xml\libxml2\xmlParseTextDecl(input_ctxt)
+  document.xml\libxml2\xmlParseTextDecl(input_ctxt)
   ```
 
   <details>
@@ -5024,7 +5024,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633)
+- [`document.xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633)
 
   Parse an URI based on RFC 3986
 
@@ -5033,7 +5033,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURI(input_str)
+  document.xml\libxml2\xmlParseURI(input_str)
   ```
 
   <details>
@@ -5053,7 +5053,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document\xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124)
+- [`document.xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124)
 
   Parse an URI but allows to keep intact the original fragments.
 
@@ -5062,7 +5062,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
+  document.xml\libxml2\xmlParseURIRaw(input_str input_raw)
   ```
 
   <details>
@@ -5082,7 +5082,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document\xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613)
+- [`document.xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613)
 
   Parse an URI reference string based on RFC 3986 and fills in the appropriate fields of the `uri` structure
 
@@ -5091,7 +5091,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURIReference(input_uri input_str)
+  document.xml\libxml2\xmlParseURIReference(input_uri input_str)
   ```
 
   <details>
@@ -5111,7 +5111,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document\xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294)
+- [`document.xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294)
 
   Parse an URI based on RFC 3986
 
@@ -5121,7 +5121,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURISafe(input_str input_uri)
+  document.xml\libxml2\xmlParseURISafe(input_str input_uri)
   ```
 
   <details>
@@ -5143,7 +5143,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`document\xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810)
+- [`document.xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810)
 
   Parse the XML version.
 
@@ -5152,7 +5152,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810):**
 
   ```lm2
-  document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
+  document.xml\libxml2\xmlParseVersionInfo(input_ctxt)
   ```
 
   <details>
@@ -5176,7 +5176,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817)
+- [`document.xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817)
 
   Parse the XML version value.
 
@@ -5185,7 +5185,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817):**
 
   ```lm2
-  document\xml\libxml2\xmlParseVersionNum(input_ctxt)
+  document.xml\libxml2\xmlParseVersionNum(input_ctxt)
   ```
 
   <a id="worked-capi_88f00d0f2121579f"></a>
@@ -5194,7 +5194,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   Save the address returned by `xmlParseVersionNum` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\XML_DEPRECATED_xmlChar document\xml\libxml2\xmlParseVersionNum(ctxt)
+  address :@document.xml\libxml2\XML_DEPRECATED_xmlChar document.xml\libxml2\xmlParseVersionNum(ctxt)
   hasAddress :int (address != 0)
   ```
 
@@ -5221,14 +5221,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641)
+- [`document.xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641)
 
   Parse an XML declaration header
 
   **Call shape [`xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641):**
 
   ```lm2
-  document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
+  document.xml\libxml2\xmlParseXMLDecl(input_ctxt)
   ```
 
   <details>
@@ -5250,14 +5250,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825)
+- [`document.xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825)
 
   Insert node info record into the sorted sequence
 
   **Call shape [`xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825):**
 
   ```lm2
-  document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
+  document.xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
   ```
 
   <details>
@@ -5277,7 +5277,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac47c1e73e01d28e)
+- [`document.xml\xmlParserError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac47c1e73e01d28e)
 
   Legacy error handlers.
 
@@ -5293,7 +5293,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692)
+- [`document.xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692)
 
   Node infos.
 
@@ -5302,7 +5302,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692):**
 
   ```lm2
-  document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
+  document.xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
   ```
 
   <details>
@@ -5324,7 +5324,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029)
+- [`document.xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029)
 
   Find the index that the info record for the given node is or should be at in a sorted sequence.
 
@@ -5333,7 +5333,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029):**
 
   ```lm2
-  document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
+  document.xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
   ```
 
   <details>
@@ -5353,7 +5353,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532)
+- [`document.xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532)
 
   lookup the directory for that file
 
@@ -5362,7 +5362,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532):**
 
   ```lm2
-  document\xml\libxml2\xmlParserGetDirectory(input_filename)
+  document.xml\libxml2\xmlParserGetDirectory(input_filename)
   ```
 
   **C implementation:** [xmlIO.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2712)
@@ -5375,14 +5375,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647)
+- [`document.xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647)
 
   [69] PEReference ::= '%' Name ';'
 
   **Call shape [`xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647):**
 
   ```lm2
-  document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
+  document.xml\libxml2\xmlParserHandlePEReference(input_ctxt)
   ```
 
   <details>
@@ -5428,14 +5428,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546)
+- [`document.xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546)
 
   Displays current context within the input content for error reporting.
 
   **Call shape [`xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546):**
 
   ```lm2
-  document\xml\libxml2\xmlParserPrintFileContext(input_input)
+  document.xml\libxml2\xmlParserPrintFileContext(input_input)
   ```
 
   <details>
@@ -5455,14 +5455,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552)
+- [`document.xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552)
 
   Displays the associated file and line information for the current input.
 
   **Call shape [`xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552):**
 
   ```lm2
-  document\xml\libxml2\xmlParserPrintFileInfo(input_input)
+  document.xml\libxml2\xmlParserPrintFileInfo(input_input)
   ```
 
   <details>
@@ -5482,7 +5482,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_761414720c44c260)
+- [`document.xml\xmlParserWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_761414720c44c260)
 
   **Call form `xmlParserWarning`:** variadic arguments require a finite typed specialization
 
@@ -5496,14 +5496,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657)
+- [`document.xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657)
 
   **Result:** the current xmlChar in the parser context
 
   **Call shape [`xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657):**
 
   ```lm2
-  document\xml\libxml2\xmlPopInput(input_ctxt)
+  document.xml\libxml2\xmlPopInput(input_ctxt)
   ```
 
   <details>
@@ -5523,7 +5523,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706)
+- [`document.xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706)
 
   Push an input stream onto the stack.
 
@@ -5532,7 +5532,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706):**
 
   ```lm2
-  document\xml\libxml2\xmlPushInput(input_ctxt input_input)
+  document.xml\libxml2\xmlPushInput(input_ctxt input_input)
   ```
 
   <details>
@@ -5552,7 +5552,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519)
+- [`document.xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519)
 
   other commodities shared between parser.c and parserInternals.
 
@@ -5561,7 +5561,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519):**
 
   ```lm2
-  document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
+  document.xml\libxml2\xmlSkipBlankChars(input_ctxt)
   ```
 
   <details>
@@ -5583,12 +5583,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452)
+- [`document.xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452)
 
   **Call shape [`xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452):**
 
   ```lm2
-  document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
+  document.xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
   ```
 
   **C implementation:** [parserInternals.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1062)
@@ -5610,7 +5610,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 | `handler` | SAX and I/O callbacks with user state. Err/warn/serror receives diagnostics; ioread/ioclose services the opened source. |
 | `flags`, `input`, `out`, `handler`, `size`, `enc`, `len`, `encoding` | An input buffer, encoding converter and parser settings. Flags/feature selects a capability, while limit sets the corresponding processing bound. |
 
-- [`document\xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533)
+- [`document.xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533)
 
   This function provides the current index of the parser relative to the start of the current entity. This function is computed in bytes from the beginning starting at zero and finishing at the size in byte of the file if parsing a file. The function is of constant cost if the input is UTF-8 but can be costly if run on non-UTF-8 input.
 
@@ -5620,7 +5620,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533):**
 
   ```lm2
-  document\xml\libxml2\xmlByteConsumed(input_ctxt)
+  document.xml\libxml2\xmlByteConsumed(input_ctxt)
   ```
 
   <details>
@@ -5640,7 +5640,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061)
+- [`document.xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061)
 
   Checks that the value conforms to the LanguageID production:
 
@@ -5649,7 +5649,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckLanguageID(input_lang)
+  document.xml\libxml2\xmlCheckLanguageID(input_lang)
   ```
 
   <details>
@@ -5720,7 +5720,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440)
+- [`document.xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440)
 
   Check whether thread-local storage could be allocated.
 
@@ -5731,7 +5731,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckThreadLocalStorage()
+  document.xml\libxml2\xmlCheckThreadLocalStorage()
   ```
 
   <details>
@@ -5756,12 +5756,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349)
+- [`document.xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349)
 
   **Call shape [`xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupGlobals()
+  document.xml\libxml2\xmlCleanupGlobals()
   ```
 
   <details>
@@ -5784,14 +5784,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615)
+- [`document.xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615)
 
   Free global memory allocations.
 
   **Call shape [`xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupParser()
+  document.xml\libxml2\xmlCleanupParser()
   ```
 
   <details>
@@ -5831,12 +5831,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360)
+- [`document.xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360)
 
   **Call shape [`xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupThreads()
+  document.xml\libxml2\xmlCleanupThreads()
   ```
 
   <details>
@@ -5859,14 +5859,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018)
+- [`document.xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018)
 
   Clear (release memory and reinitialize) node info sequence
 
   **Call shape [`xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018):**
 
   ```lm2
-  document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
+  document.xml\libxml2\xmlClearNodeInfoSeq(input_seq)
   ```
 
   <details>
@@ -5886,12 +5886,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590)
+- [`document.xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590)
 
   **Call shape [`xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
+  document.xml\libxml2\xmlCopyChar(input_len input_out input_val)
   ```
 
   **C implementation:** [parserInternals.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1129)
@@ -5904,7 +5904,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835)
+- [`document.xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835)
 
   append the char value in the array
 
@@ -5913,7 +5913,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
+  document.xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
   ```
 
   <details>
@@ -5933,14 +5933,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785)
+- [`document.xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785)
 
   Frees the DOM-wrapper context.
 
   **Call shape [`xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
+  document.xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
   ```
 
   **C implementation:** [tree.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6950)
@@ -5953,7 +5953,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528)
+- [`document.xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528)
 
   DOM-wrapper helper functions.
 
@@ -5962,7 +5962,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapNewCtxt()
+  document.xml\libxml2\xmlDOMWrapNewCtxt()
   ```
 
   <details>
@@ -5982,12 +5982,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308)
+- [`document.xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308)
 
   **Call shape [`xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308):**
 
   ```lm2
-  document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
+  document.xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
   ```
 
   Source: [threads.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fthreads.h&lang=en#line-70) · [LMX adapter: document.lm2:107299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107299)
@@ -5998,14 +5998,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997)
+- [`document.xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997)
 
   Free up an input stream.
 
   **Call shape [`xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeInputStream(input_input)
+  document.xml\libxml2\xmlFreeInputStream(input_input)
   ```
 
   **C implementation:** [parserInternals.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1768)
@@ -6018,14 +6018,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192)
+- [`document.xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192)
 
   Free a mutex.
 
   **Call shape [`xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeMutex(input_tok)
+  document.xml\libxml2\xmlFreeMutex(input_tok)
   ```
 
   **C implementation:** [threads.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-108)
@@ -6038,14 +6038,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093)
+- [`document.xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093)
 
   Used to reclaim resources associated with a reentrant mutex.
 
   **Call shape [`xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeRMutex(input_tok)
+  document.xml\libxml2\xmlFreeRMutex(input_tok)
   ```
 
   **C implementation:** [threads.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-219)
@@ -6058,7 +6058,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986)
+- [`document.xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986)
 
   Examines if the library has been compiled with a given feature.
 
@@ -6068,7 +6068,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986):**
 
   ```lm2
-  document\xml\libxml2\xmlHasFeature(input_feature)
+  document.xml\libxml2\xmlHasFeature(input_feature)
   ```
 
   <a id="worked-capi_526e0055397c2431"></a>
@@ -6078,7 +6078,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlHasFeature(feature)
+      observed := document.xml\libxml2\xmlHasFeature(feature)
       matches := observed = expected
   ```
 
@@ -6094,7 +6094,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015)
+- [`document.xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015)
 
   Use encoding handler to decode input data.
 
@@ -6103,7 +6103,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015):**
 
   ```lm2
-  document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
+  document.xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
   ```
 
   <details>
@@ -6123,7 +6123,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671)
+- [`document.xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671)
 
   Check whether the character is allowed by the production
 
@@ -6132,7 +6132,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671):**
 
   ```lm2
-  document\xml\libxml2\xmlIsLetter(input_c)
+  document.xml\libxml2\xmlIsLetter(input_c)
   ```
 
   <details>
@@ -6156,7 +6156,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790)
+- [`document.xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790)
 
   Set and return the previous value for default blanks text nodes support.
 
@@ -6165,7 +6165,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790):**
 
   ```lm2
-  document\xml\libxml2\xmlKeepBlanksDefault(input_val)
+  document.xml\libxml2\xmlKeepBlanksDefault(input_val)
   ```
 
   <details>
@@ -6185,12 +6185,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799)
+- [`document.xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799)
 
   **Call shape [`xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799):**
 
   ```lm2
-  document\xml\libxml2\xmlLineNumbersDefault(input_val)
+  document.xml\libxml2\xmlLineNumbersDefault(input_val)
   ```
 
   **C implementation:** [parserInternals.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3700)
@@ -6203,14 +6203,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633)
+- [`document.xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633)
 
   #xmlLockLibrary is used to take out a re-entrant lock on the libxml2 library.
 
   **Call shape [`xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633):**
 
   ```lm2
-  document\xml\libxml2\xmlLockLibrary()
+  document.xml\libxml2\xmlLockLibrary()
   ```
 
   **C implementation:** [threads.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-294)
@@ -6223,14 +6223,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198)
+- [`document.xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198)
 
   #xmlMutexLock is used to lock a libxml2 token.
 
   **Call shape [`xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198):**
 
   ```lm2
-  document\xml\libxml2\xmlMutexLock(input_tok)
+  document.xml\libxml2\xmlMutexLock(input_tok)
   ```
 
   **C implementation:** [threads.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-123)
@@ -6243,14 +6243,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204)
+- [`document.xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204)
 
   #xmlMutexUnlock is used to unlock a libxml2 token.
 
   **Call shape [`xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204):**
 
   ```lm2
-  document\xml\libxml2\xmlMutexUnlock(input_tok)
+  document.xml\libxml2\xmlMutexUnlock(input_tok)
   ```
 
   **C implementation:** [threads.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-145)
@@ -6263,7 +6263,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761)
+- [`document.xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761)
 
   Create a new input stream structure encapsulating the `input` into a stream suitable for the parser.
 
@@ -6272,7 +6272,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761):**
 
   ```lm2
-  document\xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
+  document.xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
   ```
 
   **C implementation:** [parserInternals.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2193)
@@ -6285,7 +6285,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250)
+- [`document.xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250)
 
   Creates a new parser input to read from a file descriptor.
 
@@ -6294,7 +6294,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
+  document.xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
   ```
 
   <details>
@@ -6323,7 +6323,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092)
+- [`document.xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092)
 
   Create a new input stream based on a file or an URL.
 
@@ -6332,7 +6332,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
+  document.xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
   ```
 
   <details>
@@ -6355,12 +6355,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465)
+- [`document.xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465)
 
   **Call shape [`xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
+  document.xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
   ```
 
   **C implementation:** [parserInternals.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2091)
@@ -6373,7 +6373,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018)
+- [`document.xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018)
 
   Creates a new parser input to read from a memory area.
 
@@ -6382,7 +6382,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
+  document.xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
   ```
 
   <details>
@@ -6413,7 +6413,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000)
+- [`document.xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000)
 
   Creates a new parser input to read from a zero-terminated string.
 
@@ -6422,7 +6422,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
+  document.xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
   ```
 
   <details>
@@ -6449,7 +6449,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481)
+- [`document.xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481)
 
   New input API
 
@@ -6458,7 +6458,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
+  document.xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
   ```
 
   <details>
@@ -6495,7 +6495,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911)
+- [`document.xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911)
 
   Create a new input stream structure.
 
@@ -6504,7 +6504,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputStream(input_ctxt)
+  document.xml\libxml2\xmlNewInputStream(input_ctxt)
   ```
 
   <details>
@@ -6524,7 +6524,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548)
+- [`document.xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548)
 
   #xmlNewMutex is used to allocate a libxml2 token struct for use in synchronizing access to data.
 
@@ -6533,7 +6533,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548):**
 
   ```lm2
-  document\xml\libxml2\xmlNewMutex()
+  document.xml\libxml2\xmlNewMutex()
   ```
 
   **C implementation:** [threads.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-74)
@@ -6546,7 +6546,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569)
+- [`document.xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569)
 
   Used to allocate a reentrant mutex for use in synchronizing access to data. token_r is a re-entrant lock and thus useful for synchronizing access to data structures that may be manipulated in a recursive fashion.
 
@@ -6555,7 +6555,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569):**
 
   ```lm2
-  document\xml\libxml2\xmlNewRMutex()
+  document.xml\libxml2\xmlNewRMutex()
   ```
 
   **C implementation:** [threads.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-184)
@@ -6568,7 +6568,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331)
+- [`document.xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331)
 
   Input Streams.
 
@@ -6577,7 +6577,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331):**
 
   ```lm2
-  document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
+  document.xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
   ```
 
   <details>
@@ -6599,7 +6599,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806)
+- [`document.xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806)
 
   Set and return the previous value for enabling pedantic warnings.
 
@@ -6608,7 +6608,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806):**
 
   ```lm2
-  document\xml\libxml2\xmlPedanticParserDefault(input_val)
+  document.xml\libxml2\xmlPedanticParserDefault(input_val)
   ```
 
   <details>
@@ -6628,14 +6628,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099)
+- [`document.xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099)
 
   #xmlRMutexLock is used to lock a libxml2 token_r.
 
   **Call shape [`xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099):**
 
   ```lm2
-  document\xml\libxml2\xmlRMutexLock(input_tok)
+  document.xml\libxml2\xmlRMutexLock(input_tok)
   ```
 
   **C implementation:** [threads.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-233)
@@ -6648,12 +6648,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104)
+- [`document.xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104)
 
   **Call shape [`xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104):**
 
   ```lm2
-  document\xml\libxml2\xmlRMutexUnlock(input_tok)
+  document.xml\libxml2\xmlRMutexUnlock(input_tok)
   ```
 
   **C implementation:** [threads.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-265)
@@ -6666,7 +6666,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017)
+- [`document.xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017)
 
   Recovery mode
 
@@ -6675,7 +6675,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverDoc(input_cur)
+  document.xml\libxml2\xmlRecoverDoc(input_cur)
   ```
 
   <details>
@@ -6702,7 +6702,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521)
+- [`document.xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521)
 
   Parse an XML file and build a tree. Automatic support for ZLIB/Compress compressed document is provided by default if found at compile-time. In the case the document is not Well Formed, it attempts to build a tree anyway
 
@@ -6711,7 +6711,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverFile(input_filename)
+  document.xml\libxml2\xmlRecoverFile(input_filename)
   ```
 
   <details>
@@ -6734,7 +6734,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033)
+- [`document.xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033)
 
   Parse an XML in-memory block and build a tree. In the case the document is not Well Formed, an attempt to build a tree is tried anyway
 
@@ -6743,7 +6743,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
+  document.xml\libxml2\xmlRecoverMemory(input_buffer input_size)
   ```
 
   <details>
@@ -6766,7 +6766,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167)
+- [`document.xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167)
 
   Semi private function used to pass information to a parser context which are a combination of xmlRelaxNGParserFlag .
 
@@ -6775,7 +6775,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167):**
 
   ```lm2
-  document\xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
+  document.xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
   ```
 
   **C implementation:** [relaxng.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-1328)
@@ -6788,7 +6788,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181)
+- [`document.xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181)
 
   Semi private function used to set the include recursion limit to a parser context. Set to 0 to use the default value.
 
@@ -6797,7 +6797,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181):**
 
   ```lm2
-  document\xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
+  document.xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
   ```
 
   **C implementation:** [relaxng.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-1352)
@@ -6810,14 +6810,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347)
+- [`document.xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347)
 
   Setup the parser context to parse a new buffer; Clears any prior contents from the parser context. The buffer parameter must not be NULL, but the filename parameter can be
 
   **Call shape [`xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347):**
 
   ```lm2
-  document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
+  document.xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
   ```
 
   <details>
@@ -6837,7 +6837,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468)
+- [`document.xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468)
 
   Namespaces.
 
@@ -6847,7 +6847,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
+  document.xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
   ```
 
   <details>
@@ -6869,14 +6869,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965)
+- [`document.xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965)
 
   Blocks further parser processing
 
   **Call shape [`xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965):**
 
   ```lm2
-  document\xml\libxml2\xmlStopParser(input_ctxt)
+  document.xml\libxml2\xmlStopParser(input_ctxt)
   ```
 
   **C implementation:** [parser.c:11428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11428)
@@ -6889,7 +6889,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866)
+- [`document.xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866)
 
   Use encoding specified by enum to decode input data. This overrides the encoding found in the XML declaration.
 
@@ -6898,7 +6898,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
+  document.xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
   ```
 
   <details>
@@ -6919,7 +6919,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079)
+- [`document.xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079)
 
   Use specified encoding to decode input data. This overrides the encoding found in the XML declaration.
 
@@ -6928,7 +6928,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
+  document.xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
   ```
 
   <details>
@@ -6951,7 +6951,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794)
+- [`document.xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794)
 
   Use encoding handler to decode input data.
 
@@ -6960,7 +6960,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
+  document.xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
   ```
 
   <details>
@@ -6980,7 +6980,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622)
+- [`document.xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622)
 
   Use encoding handler to decode input data.
 
@@ -6989,7 +6989,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
+  document.xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
   ```
 
   <details>
@@ -7010,7 +7010,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732)
+- [`document.xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732)
 
   Set per-thread default value.
 
@@ -7019,7 +7019,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
   ```
 
   <details>
@@ -7039,7 +7039,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746)
+- [`document.xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746)
 
   Set per-thread default value.
 
@@ -7048,7 +7048,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
   ```
 
   <details>
@@ -7069,12 +7069,12 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751)
+- [`document.xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751)
 
   **Call shape [`xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
   ```
 
   **C implementation:** [globals.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1006)
@@ -7087,7 +7087,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765)
+- [`document.xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765)
 
   Set per-thread default value.
 
@@ -7096,7 +7096,7 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
   **Call shape [`xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
   ```
 
   <details>
@@ -7116,14 +7116,14 @@ Parse XML from a file, memory or a stream. A context retains parse state; push p
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657)
+- [`document.xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657)
 
   #xmlUnlockLibrary is used to release a re-entrant lock on the libxml2 library.
 
   **Call shape [`xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657):**
 
   ```lm2
-  document\xml\libxml2\xmlUnlockLibrary()
+  document.xml\libxml2\xmlUnlockLibrary()
   ```
 
   **C implementation:** [threads.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-304)

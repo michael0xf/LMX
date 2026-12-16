@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | `name`, `content`, `ns`, `value`, `len`, `parent`, `target`, `prefix` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `recursive` | Источник и назначение переноса/копирования дерева, место получаемого клона и глубина копии. Old выбирает заменяемый узел, list — цепочку добавляемых узлов. |
 
-- [`document\xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072)
+- [`document.xml\xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072)
 
   Скопируйте документ. Если рекурсивно, дерево содержимого также будет скопировано, а также DTD, namespace и объекты.
 
@@ -35,7 +35,7 @@
   **Форма вызова [`xmlCopyDoc`](../../docs/core_catalog/bindings/document.lm2#L109072):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
+  document.xml\libxml2\xmlCopyDoc(input_doc input_recursive)
   ```
 
   **Реализация C:** [tree.c:4318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4318)
@@ -48,7 +48,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402)
+- [`document.xml\xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402)
 
   Скопируйте namespace.
 
@@ -57,7 +57,7 @@
   **Форма вызова [`xmlCopyNamespace`](../../docs/core_catalog/bindings/document.lm2#L116402):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespace(input_cur)
+  document.xml\libxml2\xmlCopyNamespace(input_cur)
   ```
 
   **Реализация C:** [tree.c:3616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3616)
@@ -70,7 +70,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409)
+- [`document.xml\xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409)
 
   Скопируйте список namespace.
 
@@ -79,7 +79,7 @@
   **Форма вызова [`xmlCopyNamespaceList`](../../docs/core_catalog/bindings/document.lm2#L116409):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNamespaceList(input_cur)
+  document.xml\libxml2\xmlCopyNamespaceList(input_cur)
   ```
 
   **Реализация C:** [tree.c:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3638)
@@ -92,7 +92,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565)
+- [`document.xml\xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565)
 
   Скопируйте узел.
 
@@ -101,7 +101,7 @@
   **Форма вызова [`xmlCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110565):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNode(input_node input_recursive)
+  document.xml\libxml2\xmlCopyNode(input_node input_recursive)
   ```
 
   <details>
@@ -127,7 +127,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281)
+- [`document.xml\xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281)
 
   Скопируйте список узлов и всех дочерних узлов.
 
@@ -136,7 +136,7 @@
   **Форма вызова [`xmlCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L116281):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNodeList(input_node)
+  document.xml\libxml2\xmlCopyNodeList(input_node)
   ```
 
   <details>
@@ -156,7 +156,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763)
+- [`document.xml\xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763)
 
   Создайте копию атрибута. Эта function устанавливает родительский pointer копии на `target`, но не устанавливает атрибут целевого элемента. Пользователям следует рассмотреть возможность установки атрибута путем последующего вызова #xmlAddChild или сброса родительского pointer на NULL.
 
@@ -165,7 +165,7 @@
   **Форма вызова [`xmlCopyProp`](../../docs/core_catalog/bindings/document.lm2#L110763):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyProp(input_target input_cur)
+  document.xml\libxml2\xmlCopyProp(input_target input_cur)
   ```
 
   **Реализация C:** [tree.c:3792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3792)
@@ -178,7 +178,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772)
+- [`document.xml\xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772)
 
   Создайте копию списка атрибутов. Эта function устанавливает родительские pointer скопированных атрибутов на `target`, но не устанавливает атрибуты в целевом элементе.
 
@@ -187,7 +187,7 @@
   **Форма вызова [`xmlCopyPropList`](../../docs/core_catalog/bindings/document.lm2#L110772):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyPropList(input_target input_cur)
+  document.xml\libxml2\xmlCopyPropList(input_target input_cur)
   ```
 
   **Реализация C:** [tree.c:3807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3807)
@@ -200,14 +200,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846)
+- [`document.xml\xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846)
 
   Освободите документ, включая все дочерние элементы и связанные DTD.
 
   **Форма вызова [`xmlFreeDoc`](../../docs/core_catalog/bindings/document.lm2#L115846):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDoc(input_cur)
+  document.xml\libxml2\xmlFreeDoc(input_cur)
   ```
 
   **Реализация C:** [tree.c:923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-923)
@@ -220,14 +220,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245)
+- [`document.xml\xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245)
 
   Освободите узел, включая всех дочерних элементов.
 
   **Форма вызова [`xmlFreeNode`](../../docs/core_catalog/bindings/document.lm2#L116245):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNode(input_cur)
+  document.xml\libxml2\xmlFreeNode(input_cur)
   ```
 
   <details>
@@ -247,14 +247,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251)
+- [`document.xml\xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251)
 
   Освободите список узлов, включая всех дочерних узлов.
 
   **Форма вызова [`xmlFreeNodeList`](../../docs/core_catalog/bindings/document.lm2#L116251):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNodeList(input_cur)
+  document.xml\libxml2\xmlFreeNodeList(input_cur)
   ```
 
   **Реализация C:** [tree.c:3328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3328)
@@ -267,14 +267,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418)
+- [`document.xml\xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418)
 
   Освободите object xmlNs.
 
   **Форма вызова [`xmlFreeNs`](../../docs/core_catalog/bindings/document.lm2#L116418):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNs(input_cur)
+  document.xml\libxml2\xmlFreeNs(input_cur)
   ```
 
   **Реализация C:** [tree.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-595)
@@ -287,14 +287,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424)
+- [`document.xml\xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424)
 
   Освободите список object xmlNs.
 
   **Форма вызова [`xmlFreeNsList`](../../docs/core_catalog/bindings/document.lm2#L116424):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNsList(input_cur)
+  document.xml\libxml2\xmlFreeNsList(input_cur)
   ```
 
   **Реализация C:** [tree.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-610)
@@ -307,14 +307,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584)
+- [`document.xml\xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584)
 
   Освободите атрибут, включая всех дочерних элементов.
 
   **Форма вызова [`xmlFreeProp`](../../docs/core_catalog/bindings/document.lm2#L115584):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeProp(input_cur)
+  document.xml\libxml2\xmlFreeProp(input_cur)
   ```
 
   **Реализация C:** [tree.c:1684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1684)
@@ -327,14 +327,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590)
+- [`document.xml\xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590)
 
   Освободите список атрибутов, включая всех дочерних элементов.
 
   **Форма вызова [`xmlFreePropList`](../../docs/core_catalog/bindings/document.lm2#L115590):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePropList(input_cur)
+  document.xml\libxml2\xmlFreePropList(input_cur)
   ```
 
   **Реализация C:** [tree.c:1668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1668)
@@ -347,7 +347,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230)
+- [`document.xml\xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230)
 
   Создайте узел раздела CDATA.
 
@@ -356,7 +356,7 @@
   **Форма вызова [`xmlNewCDataBlock`](../../docs/core_catalog/bindings/document.lm2#L109230):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
+  document.xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
   ```
 
   **Реализация C:** [tree.c:2380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2380)
@@ -369,7 +369,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214)
+- [`document.xml\xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214)
 
   Создайте пустой узел ссылки на объект.
 
@@ -378,7 +378,7 @@
   **Форма вызова [`xmlNewCharRef`](../../docs/core_catalog/bindings/document.lm2#L109214):**
 
   ```lm2
-  document\xml\libxml2\xmlNewCharRef(input_doc input_name)
+  document.xml\libxml2\xmlNewCharRef(input_doc input_name)
   ```
 
   <details>
@@ -402,7 +402,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906)
+- [`document.xml\xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906)
 
   Создайте новый дочерний элемент и добавьте его к родительскому элементу.
 
@@ -411,7 +411,7 @@
   **Форма вызова [`xmlNewChild`](../../docs/core_catalog/bindings/document.lm2#L110906):**
 
   ```lm2
-  document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
+  document.xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
   ```
 
   <details>
@@ -433,7 +433,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999)
+- [`document.xml\xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999)
 
   Использование этой function — DISCOURAGED в пользу #xmlNewDocComment.
 
@@ -442,7 +442,7 @@
   **Форма вызова [`xmlNewComment`](../../docs/core_catalog/bindings/document.lm2#L114999):**
 
   ```lm2
-  document\xml\libxml2\xmlNewComment(input_content)
+  document.xml\libxml2\xmlNewComment(input_content)
   ```
 
   <details>
@@ -462,7 +462,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419)
+- [`document.xml\xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419)
 
   Создает новый документ XML. Если используется версия NULL, `"1.0"` .
 
@@ -471,7 +471,7 @@
   **Форма вызова [`xmlNewDoc`](../../docs/core_catalog/bindings/document.lm2#L115419):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDoc(input_version)
+  document.xml\libxml2\xmlNewDoc(input_version)
   ```
 
   **Реализация C:** [tree.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-880)
@@ -484,7 +484,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153)
+- [`document.xml\xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153)
 
   Создайте узел комментариев.
 
@@ -493,7 +493,7 @@
   **Форма вызова [`xmlNewDocComment`](../../docs/core_catalog/bindings/document.lm2#L109153):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocComment(input_doc input_content)
+  document.xml\libxml2\xmlNewDocComment(input_doc input_content)
   ```
 
   **Реализация C:** [tree.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2415)
@@ -506,7 +506,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868)
+- [`document.xml\xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868)
 
   Создайте узел фрагмента документа.
 
@@ -515,7 +515,7 @@
   **Форма вызова [`xmlNewDocFragment`](../../docs/core_catalog/bindings/document.lm2#L115868):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocFragment(input_doc)
+  document.xml\libxml2\xmlNewDocFragment(input_doc)
   ```
 
   **Реализация C:** [tree.c:2008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2008)
@@ -528,7 +528,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749)
+- [`document.xml\xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749)
 
   Создание новых узлов.
 
@@ -537,7 +537,7 @@
   **Форма вызова [`xmlNewDocNode`](../../docs/core_catalog/bindings/document.lm2#L109749):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -564,7 +564,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777)
+- [`document.xml\xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777)
 
   Создайте узел элемента.
 
@@ -573,7 +573,7 @@
   **Форма вызова [`xmlNewDocNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L109777):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -593,7 +593,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298)
+- [`document.xml\xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298)
 
   Создайте object инструкции обработки.
 
@@ -602,7 +602,7 @@
   **Форма вызова [`xmlNewDocPI`](../../docs/core_catalog/bindings/document.lm2#L109298):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
+  document.xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
   ```
 
   **Реализация C:** [tree.c:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1753)
@@ -615,7 +615,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312)
+- [`document.xml\xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312)
 
   Создайте узел атрибута.
 
@@ -624,7 +624,7 @@
   **Форма вызова [`xmlNewDocProp`](../../docs/core_catalog/bindings/document.lm2#L109312):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
+  document.xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
   ```
 
   <details>
@@ -645,7 +645,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759)
+- [`document.xml\xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759)
 
   Создайте узел элемента.
 
@@ -654,7 +654,7 @@
   **Форма вызова [`xmlNewDocRawNode`](../../docs/core_catalog/bindings/document.lm2#L109759):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
+  document.xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
   ```
 
   <details>
@@ -674,7 +674,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763)
+- [`document.xml\xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763)
 
   Создайте новый текстовый узел.
 
@@ -683,7 +683,7 @@
   **Форма вызова [`xmlNewDocText`](../../docs/core_catalog/bindings/document.lm2#L107763):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocText(input_doc input_content)
+  document.xml\libxml2\xmlNewDocText(input_doc input_content)
   ```
 
   **Реализация C:** [tree.c:2269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2269)
@@ -696,7 +696,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239)
+- [`document.xml\xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239)
 
   Создайте новый текстовый узел.
 
@@ -705,7 +705,7 @@
   **Форма вызова [`xmlNewDocTextLen`](../../docs/core_catalog/bindings/document.lm2#L109239):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
+  document.xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
   ```
 
   **Реализация C:** [tree.c:2324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-2324)
@@ -718,7 +718,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948)
+- [`document.xml\xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948)
 
   Создайте узел элемента.
 
@@ -727,7 +727,7 @@
   **Форма вызова [`xmlNewNode`](../../docs/core_catalog/bindings/document.lm2#L110948):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNode(input_ns input_name)
+  document.xml\libxml2\xmlNewNode(input_ns input_name)
   ```
 
   <details>
@@ -747,7 +747,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962)
+- [`document.xml\xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962)
 
   Создайте узел элемента.
 
@@ -756,7 +756,7 @@
   **Форма вызова [`xmlNewNodeEatName`](../../docs/core_catalog/bindings/document.lm2#L110962):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
+  document.xml\libxml2\xmlNewNodeEatName(input_ns input_name)
   ```
 
   <details>
@@ -778,7 +778,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724)
+- [`document.xml\xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724)
 
   Создайте новое namespace. Для namespace по умолчанию `prefix` должно быть NULL. namespace URI в `href` не проверяется. Вы должны обязательно передать действительный URI.
 
@@ -787,7 +787,7 @@
   **Форма вызова [`xmlNewNs`](../../docs/core_catalog/bindings/document.lm2#L110724):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
+  document.xml\libxml2\xmlNewNs(input_node input_href input_prefix)
   ```
 
   <details>
@@ -807,7 +807,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880)
+- [`document.xml\xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880)
 
   Создайте узел атрибута.
 
@@ -816,7 +816,7 @@
   **Форма вызова [`xmlNewNsProp`](../../docs/core_catalog/bindings/document.lm2#L110880):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -838,7 +838,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934)
+- [`document.xml\xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934)
 
   Создайте узел атрибута.
 
@@ -847,7 +847,7 @@
   **Форма вызова [`xmlNewNsPropEatName`](../../docs/core_catalog/bindings/document.lm2#L110934):**
 
   ```lm2
-  document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -867,7 +867,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073)
+- [`document.xml\xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073)
 
   Создайте узел инструкций обработки.
 
@@ -876,7 +876,7 @@
   **Форма вызова [`xmlNewPI`](../../docs/core_catalog/bindings/document.lm2#L115073):**
 
   ```lm2
-  document\xml\libxml2\xmlNewPI(input_name input_content)
+  document.xml\libxml2\xmlNewPI(input_name input_content)
   ```
 
   <details>
@@ -896,7 +896,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738)
+- [`document.xml\xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738)
 
   Создайте узел атрибута.
 
@@ -905,7 +905,7 @@
   **Форма вызова [`xmlNewProp`](../../docs/core_catalog/bindings/document.lm2#L110738):**
 
   ```lm2
-  document\xml\libxml2\xmlNewProp(input_node input_name input_value)
+  document.xml\libxml2\xmlNewProp(input_node input_name input_value)
   ```
 
   <details>
@@ -927,7 +927,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800)
+- [`document.xml\xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800)
 
   Создайте новый узел ссылки на объект, связав результат с объектом в `doc`, если он найден.
 
@@ -936,7 +936,7 @@
   **Форма вызова [`xmlNewReference`](../../docs/core_catalog/bindings/document.lm2#L107800):**
 
   ```lm2
-  document\xml\libxml2\xmlNewReference(input_doc input_name)
+  document.xml\libxml2\xmlNewReference(input_doc input_name)
   ```
 
   <details>
@@ -956,7 +956,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006)
+- [`document.xml\xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006)
 
   Создайте текстовый узел.
 
@@ -965,7 +965,7 @@
   **Форма вызова [`xmlNewText`](../../docs/core_catalog/bindings/document.lm2#L115006):**
 
   ```lm2
-  document\xml\libxml2\xmlNewText(input_content)
+  document.xml\libxml2\xmlNewText(input_content)
   ```
 
   <details>
@@ -985,7 +985,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916)
+- [`document.xml\xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916)
 
   Создайте новый дочерний элемент и добавьте его к родительскому элементу.
 
@@ -994,7 +994,7 @@
   **Форма вызова [`xmlNewTextChild`](../../docs/core_catalog/bindings/document.lm2#L110916):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
+  document.xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
   ```
 
   <details>
@@ -1016,7 +1016,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438)
+- [`document.xml\xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438)
 
   Создайте новый текстовый узел.
 
@@ -1025,7 +1025,7 @@
   **Форма вызова [`xmlNewTextLen`](../../docs/core_catalog/bindings/document.lm2#L107438):**
 
   ```lm2
-  document\xml\libxml2\xmlNewTextLen(input_content input_len)
+  document.xml\libxml2\xmlNewTextLen(input_content input_len)
   ```
 
   <a id="worked-capi_9ca2a367d122b4fb"></a>
@@ -1034,7 +1034,7 @@
   Сохраним адрес, возвращённый `xmlNewTextLen`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlNewTextLen(content len)
+  address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlNewTextLen(content len)
   hasAddress :int (address != 0)
   ```
 
@@ -1065,7 +1065,7 @@
 | `parent` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `options`, `sourceDoc`, `destDoc`, `destParent`, `tree`, `clonedNode`, `deep`, `old` | Источник и назначение переноса/копирования дерева, место получаемого клона и глубина копии. Old выбирает заменяемый узел, list — цепочку добавляемых узлов. |
 
-- [`document\xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338)
+- [`document.xml\xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338)
 
   Отсоедините `cur` и добавьте его к дочерним элементам `parent`.
 
@@ -1074,7 +1074,7 @@
   **Форма вызова [`xmlAddChild`](../../docs/core_catalog/bindings/document.lm2#L116338):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChild(input_parent input_cur)
+  document.xml\libxml2\xmlAddChild(input_parent input_cur)
   ```
 
   <a id="worked-capi_e810c89c2d8f8eed"></a>
@@ -1083,7 +1083,7 @@
   Сохраним адрес, возвращённый `xmlAddChild`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlAddChild(parent cur)
+  address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlAddChild(parent cur)
   hasAddress :int (address != 0)
   ```
 
@@ -1121,7 +1121,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346)
+- [`document.xml\xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346)
 
   Добавьте список узлов к другому узлу.
 
@@ -1130,7 +1130,7 @@
   **Форма вызова [`xmlAddChildList`](../../docs/core_catalog/bindings/document.lm2#L116346):**
 
   ```lm2
-  document\xml\libxml2\xmlAddChildList(input_parent input_cur)
+  document.xml\libxml2\xmlAddChildList(input_parent input_cur)
   ```
 
   <details>
@@ -1150,7 +1150,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218)
+- [`document.xml\xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218)
 
   Отключает `cur` и вставляет его как следующего родственного элемента после `prev`.
 
@@ -1159,7 +1159,7 @@
   **Форма вызова [`xmlAddNextSibling`](../../docs/core_catalog/bindings/document.lm2#L116218):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddNextSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1183,7 +1183,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227)
+- [`document.xml\xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227)
 
   Отключает `cur` и вставляет его как предыдущий одноуровневый элемент перед `next`.
 
@@ -1192,7 +1192,7 @@
   **Форма вызова [`xmlAddPrevSibling`](../../docs/core_catalog/bindings/document.lm2#L116227):**
 
   ```lm2
-  document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1216,7 +1216,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236)
+- [`document.xml\xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236)
 
   Отключает `cur` и вставляет его как последний родственный элемент `node`.
 
@@ -1225,7 +1225,7 @@
   **Форма вызова [`xmlAddSibling`](../../docs/core_catalog/bindings/document.lm2#L116236):**
 
   ```lm2
-  document\xml\libxml2\xmlAddSibling(input_cur input_elem)
+  document.xml\libxml2\xmlAddSibling(input_cur input_elem)
   ```
 
   <details>
@@ -1249,7 +1249,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951)
+- [`document.xml\xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951)
 
   Исправьте namespace перед перемещением узла.
 
@@ -1258,7 +1258,7 @@
   **Форма вызова [`xmlDOMWrapAdoptNode`](../../docs/core_catalog/bindings/document.lm2#L108951):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
+  document.xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
   ```
 
   <details>
@@ -1286,12 +1286,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928)
+- [`document.xml\xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928)
 
   **Форма вызова [`xmlDOMWrapCloneNode`](../../docs/core_catalog/bindings/document.lm2#L108928):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
+  document.xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
   ```
 
   **Реализация C:** [tree.c:8154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-8154)
@@ -1304,12 +1304,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966)
+- [`document.xml\xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966)
 
   **Форма вызова [`xmlDOMWrapReconcileNamespaces`](../../docs/core_catalog/bindings/document.lm2#L108966):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
+  document.xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
   ```
 
   **Реализация C:** [tree.c:7609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-7609)
@@ -1322,12 +1322,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903)
+- [`document.xml\xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903)
 
   **Форма вызова [`xmlDOMWrapRemoveNode`](../../docs/core_catalog/bindings/document.lm2#L108903):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
+  document.xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
   ```
 
   **Реализация C:** [tree.c:7095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-7095)
@@ -1340,7 +1340,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542)
+- [`document.xml\xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542)
 
   Обработка namespace.
 
@@ -1349,7 +1349,7 @@
   **Форма вызова [`xmlReconciliateNs`](../../docs/core_catalog/bindings/document.lm2#L109542):**
 
   ```lm2
-  document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
+  document.xml\libxml2\xmlReconciliateNs(input_doc input_tree)
   ```
 
   <details>
@@ -1369,7 +1369,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307)
+- [`document.xml\xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307)
 
   Отсоедините старый узел. Если указан `cur`, он отсоединяется и вставляется вместо `old`.
 
@@ -1378,7 +1378,7 @@
   **Форма вызова [`xmlReplaceNode`](../../docs/core_catalog/bindings/document.lm2#L116307):**
 
   ```lm2
-  document\xml\libxml2\xmlReplaceNode(input_old input_cur)
+  document.xml\libxml2\xmlReplaceNode(input_old input_cur)
   ```
 
   <details>
@@ -1402,7 +1402,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787)
+- [`document.xml\xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787)
 
   Свяжите все поддеревья в `list` с новым документом.
 
@@ -1412,7 +1412,7 @@
   **Форма вызова [`xmlSetListDoc`](../../docs/core_catalog/bindings/document.lm2#L110787):**
 
   ```lm2
-  document\xml\libxml2\xmlSetListDoc(input_list input_doc)
+  document.xml\libxml2\xmlSetListDoc(input_list input_doc)
   ```
 
   <details>
@@ -1432,7 +1432,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801)
+- [`document.xml\xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801)
 
   Свяжите все узлы дерева с новым документом.
 
@@ -1442,7 +1442,7 @@
   **Форма вызова [`xmlSetTreeDoc`](../../docs/core_catalog/bindings/document.lm2#L110801):**
 
   ```lm2
-  document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
+  document.xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
   ```
 
   <details>
@@ -1465,14 +1465,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257)
+- [`document.xml\xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257)
 
   Отсоединить узел от его дерева.
 
   **Форма вызова [`xmlUnlinkNode`](../../docs/core_catalog/bindings/document.lm2#L116257):**
 
   ```lm2
-  document\xml\libxml2\xmlUnlinkNode(input_cur)
+  document.xml\libxml2\xmlUnlinkNode(input_cur)
   ```
 
   <details>
@@ -1500,12 +1500,12 @@
 | `name`, `content`, `len`, `ns`, `nameSpace`, `value`, `prefix`, `href` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `buf`, `buffer`, `data`, `string`, `l` | Буфер текста либо список узлов/данных. Walker/func обслуживает обход, compare задаёт порядок, deallocator освобождает содержимое списка. |
 
-- [`document\xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544)
+- [`document.xml\xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544)
 
   **Форма вызова [`xmlAttrSerializeTxtContent`](../../docs/core_catalog/bindings/document.lm2#L108544):**
 
   ```lm2
-  document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
+  document.xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
   ```
 
   **Реализация C:** [xmlsave.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=ru#line-2159)
@@ -1518,7 +1518,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918)
+- [`document.xml\xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918)
 
   Несколько общедоступных процедур для xmlBuf. Поскольку предполагается, что они будут использоваться в основном внутри компании, большая часть процедур находится внутри buf.h.
 
@@ -1527,7 +1527,7 @@
   **Форма вызова [`xmlBufContent`](../../docs/core_catalog/bindings/document.lm2#L114918):**
 
   ```lm2
-  document\xml\libxml2\xmlBufContent(input_buf)
+  document.xml\libxml2\xmlBufContent(input_buf)
   ```
 
   <details>
@@ -1547,7 +1547,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331)
+- [`document.xml\xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331)
 
   Добавьте строковое значение узла к `buf`. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
@@ -1556,7 +1556,7 @@
   **Форма вызова [`xmlBufGetNodeContent`](../../docs/core_catalog/bindings/document.lm2#L108331):**
 
   ```lm2
-  document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
+  document.xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
   ```
 
   <details>
@@ -1576,7 +1576,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941)
+- [`document.xml\xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941)
 
   Получить pointer на содержимое buffer.
 
@@ -1585,7 +1585,7 @@
   **Форма вызова [`xmlBufferContent`](../../docs/core_catalog/bindings/document.lm2#L114941):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferContent(input_buf)
+  document.xml\libxml2\xmlBufferContent(input_buf)
   ```
 
   **Реализация C:** [buf.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-938)
@@ -1598,12 +1598,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686)
+- [`document.xml\xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686)
 
   **Форма вызова [`xmlBufferSetAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L108686):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
+  document.xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
   ```
 
   **Реализация C:** [buf.c:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-780)
@@ -1616,7 +1616,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639)
+- [`document.xml\xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639)
 
   Создайте QName из префикса и локального имени.
 
@@ -1625,7 +1625,7 @@
   **Форма вызова [`xmlBuildQName`](../../docs/core_catalog/bindings/document.lm2#L107639):**
 
   ```lm2
-  document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
+  document.xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
   ```
 
   <details>
@@ -1646,7 +1646,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429)
+- [`document.xml\xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429)
 
   Получите схему распределения buffer.
 
@@ -1655,7 +1655,7 @@
   **Форма вызова [`xmlGetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L114429):**
 
   ```lm2
-  document\xml\libxml2\xmlGetBufferAllocationScheme()
+  document.xml\libxml2\xmlGetBufferAllocationScheme()
   ```
 
   <details>
@@ -1675,7 +1675,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964)
+- [`document.xml\xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964)
 
   Найдите значение атрибута элемента.
 
@@ -1684,7 +1684,7 @@
   **Форма вызова [`xmlGetNoNsProp`](../../docs/core_catalog/bindings/document.lm2#L107964):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
+  document.xml\libxml2\xmlGetNoNsProp(input_node input_name)
   ```
 
   <details>
@@ -1710,7 +1710,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525)
+- [`document.xml\xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525)
 
   Создайте путь на основе structure для данного узла.
 
@@ -1719,7 +1719,7 @@
   **Форма вызова [`xmlGetNodePath`](../../docs/core_catalog/bindings/document.lm2#L115525):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNodePath(input_node)
+  document.xml\libxml2\xmlGetNodePath(input_node)
   ```
 
   **Реализация C:** [tree.c:4458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4458)
@@ -1732,7 +1732,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859)
+- [`document.xml\xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859)
 
   Найдите все namespace узла в scope.
 
@@ -1741,7 +1741,7 @@
   **Форма вызова [`xmlGetNsList`](../../docs/core_catalog/bindings/document.lm2#L107859):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsList(input_doc input_node)
+  document.xml\libxml2\xmlGetNsList(input_doc input_node)
   ```
 
   <details>
@@ -1761,12 +1761,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889)
+- [`document.xml\xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889)
 
   **Форма вызова [`xmlGetNsListSafe`](../../docs/core_catalog/bindings/document.lm2#L107889):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
+  document.xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
   ```
 
   **Реализация C:** [tree.c:5516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5516)
@@ -1779,7 +1779,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002)
+- [`document.xml\xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002)
 
   Найдите значение атрибута элемента.
 
@@ -1788,7 +1788,7 @@
   **Форма вызова [`xmlGetNsProp`](../../docs/core_catalog/bindings/document.lm2#L108002):**
 
   ```lm2
-  document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
+  document.xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
   ```
 
   <details>
@@ -1814,7 +1814,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972)
+- [`document.xml\xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972)
 
   Найдите значение атрибута элемента.
 
@@ -1823,7 +1823,7 @@
   **Форма вызова [`xmlGetProp`](../../docs/core_catalog/bindings/document.lm2#L107972):**
 
   ```lm2
-  document\xml\libxml2\xmlGetProp(input_node input_name)
+  document.xml\libxml2\xmlGetProp(input_node input_name)
   ```
 
   <details>
@@ -1850,7 +1850,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988)
+- [`document.xml\xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988)
 
   Поиск атрибута элемента.
 
@@ -1859,7 +1859,7 @@
   **Форма вызова [`xmlHasNsProp`](../../docs/core_catalog/bindings/document.lm2#L107988):**
 
   ```lm2
-  document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
+  document.xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
   ```
 
   <details>
@@ -1881,7 +1881,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951)
+- [`document.xml\xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951)
 
   Поиск атрибута элемента.
 
@@ -1890,7 +1890,7 @@
   **Форма вызова [`xmlHasProp`](../../docs/core_catalog/bindings/document.lm2#L107951):**
 
   ```lm2
-  document\xml\libxml2\xmlHasProp(input_node input_name)
+  document.xml\libxml2\xmlHasProp(input_node input_name)
   ```
 
   <details>
@@ -1910,7 +1910,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420)
+- [`document.xml\xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420)
 
   Вставьте данные в упорядоченный список в начале для этого значения.
 
@@ -1919,7 +1919,7 @@
   **Форма вызова [`xmlListInsert`](../../docs/core_catalog/bindings/document.lm2#L110420):**
 
   ```lm2
-  document\xml\libxml2\xmlListInsert(input_l input_data)
+  document.xml\libxml2\xmlListInsert(input_l input_data)
   ```
 
   **Реализация C:** [list.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-251)
@@ -1932,7 +1932,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609)
+- [`document.xml\xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609)
 
   Добавьте дополнительную подстроку к содержимому узла.
 
@@ -1941,7 +1941,7 @@
   **Форма вызова [`xmlNodeAddContent`](../../docs/core_catalog/bindings/document.lm2#L110609):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
+  document.xml\libxml2\xmlNodeAddContent(input_cur input_content)
   ```
 
   <details>
@@ -1963,7 +1963,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683)
+- [`document.xml\xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683)
 
   Добавьте дополнительную подстроку к содержимому узла.
 
@@ -1972,7 +1972,7 @@
   **Форма вызова [`xmlNodeAddContentLen`](../../docs/core_catalog/bindings/document.lm2#L110683):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
+  document.xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
   ```
 
   <a id="worked-capi_c1a29d6c5171b1e0"></a>
@@ -1982,7 +1982,7 @@
 
   ```lm2
   int:
-      status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+      status := document.xml\libxml2\xmlNodeAddContentLen(cur content len)
       succeeded := status = 0
   ```
 
@@ -2007,7 +2007,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489)
+- [`document.xml\xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489)
 
   Добавьте строковое значение узла к `buffer`. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
@@ -2016,7 +2016,7 @@
   **Форма вызова [`xmlNodeBufGetContent`](../../docs/core_catalog/bindings/document.lm2#L108489):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
+  document.xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
   ```
 
   <details>
@@ -2036,7 +2036,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845)
+- [`document.xml\xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845)
 
   См. #xmlNodeGetBaseSafe. Эта function не позволяет отличить ошибки memory allocation от несуществующей базы.
 
@@ -2045,7 +2045,7 @@
   **Форма вызова [`xmlNodeGetBase`](../../docs/core_catalog/bindings/document.lm2#L107845):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
+  document.xml\libxml2\xmlNodeGetBase(input_doc input_cur)
   ```
 
   **Реализация C:** [tree.c:5091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5091)
@@ -2058,7 +2058,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908)
+- [`document.xml\xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908)
 
   Ищет базу URI. Код должен работать как с документами XML, так и с HTML, даже если базовые механизмы совершенно разные. Он возвращает базу, определенную в разделах RFC 2396  "5.1.1. Base URI within Document Content" и "5.1.2. Base URI from the Encapsulating Entity". Однако он не возвращает базу документов (в данном случае 5.1.3),  используйте `doc->URL`.
 
@@ -2067,7 +2067,7 @@
   **Форма вызова [`xmlNodeGetBaseSafe`](../../docs/core_catalog/bindings/document.lm2#L107908):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
+  document.xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
   ```
 
   <details>
@@ -2087,7 +2087,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477)
+- [`document.xml\xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477)
 
   Возвращает строковое значение узла. Для текстовых узлов строковое значение представляет собой текстовое содержимое. В противном случае строковое значение представляет собой объединение строковых значений потомков узла.
 
@@ -2096,7 +2096,7 @@
   **Форма вызова [`xmlNodeGetContent`](../../docs/core_catalog/bindings/document.lm2#L115477):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetContent(input_cur)
+  document.xml\libxml2\xmlNodeGetContent(input_cur)
   ```
 
   <details>
@@ -2118,7 +2118,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485)
+- [`document.xml\xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485)
 
   Найдите `xml:lang` узла.
 
@@ -2127,7 +2127,7 @@
   **Форма вызова [`xmlNodeGetLang`](../../docs/core_catalog/bindings/document.lm2#L115485):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetLang(input_cur)
+  document.xml\libxml2\xmlNodeGetLang(input_cur)
   ```
 
   <details>
@@ -2147,7 +2147,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465)
+- [`document.xml\xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465)
 
   Найдите `xml:space` узла.
 
@@ -2156,7 +2156,7 @@
   **Форма вызова [`xmlNodeGetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L115465):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
+  document.xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
   ```
 
   <details>
@@ -2176,7 +2176,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503)
+- [`document.xml\xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503)
 
   Проверьте, является ли узел текстовым узлом.
 
@@ -2185,7 +2185,7 @@
   **Форма вызова [`xmlNodeIsText`](../../docs/core_catalog/bindings/document.lm2#L115503):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeIsText(input_node)
+  document.xml\libxml2\xmlNodeIsText(input_node)
   ```
 
   **Реализация C:** [tree.c:6620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6620)
@@ -2198,7 +2198,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654)
+- [`document.xml\xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654)
 
   Установите (или сбросьте) базовый URI узла, т.е. значение атрибута `xml:base`.
 
@@ -2207,7 +2207,7 @@
   **Форма вызова [`xmlNodeSetBase`](../../docs/core_catalog/bindings/document.lm2#L110654):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
+  document.xml\libxml2\xmlNodeSetBase(input_cur input_uri)
   ```
 
   **Реализация C:** [tree.c:4921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4921)
@@ -2220,7 +2220,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617)
+- [`document.xml\xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617)
 
   Замените текстовое содержимое узла.
 
@@ -2229,7 +2229,7 @@
   **Форма вызова [`xmlNodeSetContent`](../../docs/core_catalog/bindings/document.lm2#L110617):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
+  document.xml\libxml2\xmlNodeSetContent(input_cur input_content)
   ```
 
   <details>
@@ -2252,7 +2252,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692)
+- [`document.xml\xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692)
 
   См. #xmlNodeSetContent.
 
@@ -2261,7 +2261,7 @@
   **Форма вызова [`xmlNodeSetContentLen`](../../docs/core_catalog/bindings/document.lm2#L110692):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
+  document.xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
   ```
 
   **Реализация C:** [tree.c:5400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5400)
@@ -2274,7 +2274,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630)
+- [`document.xml\xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630)
 
   Установите атрибут `xml:lang` узла.
 
@@ -2283,7 +2283,7 @@
   **Форма вызова [`xmlNodeSetLang`](../../docs/core_catalog/bindings/document.lm2#L110630):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
+  document.xml\libxml2\xmlNodeSetLang(input_cur input_lang)
   ```
 
   **Реализация C:** [tree.c:4742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4742)
@@ -2296,14 +2296,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641)
+- [`document.xml\xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641)
 
   Установите (или сбросьте) имя узла.
 
   **Форма вызова [`xmlNodeSetName`](../../docs/core_catalog/bindings/document.lm2#L110641):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetName(input_cur input_name)
+  document.xml\libxml2\xmlNodeSetName(input_cur input_name)
   ```
 
   **Реализация C:** [tree.c:4874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4874)
@@ -2316,7 +2316,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552)
+- [`document.xml\xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552)
 
   Установите атрибут `xml:space` узла.
 
@@ -2325,7 +2325,7 @@
   **Форма вызова [`xmlNodeSetSpacePreserve`](../../docs/core_catalog/bindings/document.lm2#L110552):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
+  document.xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
   ```
 
   **Реализация C:** [tree.c:4802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4802)
@@ -2338,14 +2338,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105)
+- [`document.xml\xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105)
 
   **Результат:** копия пути.
 
   **Форма вызова [`xmlNormalizeWindowsPath`](../../docs/core_catalog/bindings/document.lm2#L115105):**
 
   ```lm2
-  document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
+  document.xml\libxml2\xmlNormalizeWindowsPath(input_path)
   ```
 
   <details>
@@ -2365,7 +2365,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575)
+- [`document.xml\xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575)
 
   Удаление контента.
 
@@ -2374,7 +2374,7 @@
   **Форма вызова [`xmlRemoveProp`](../../docs/core_catalog/bindings/document.lm2#L115575):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveProp(input_cur)
+  document.xml\libxml2\xmlRemoveProp(input_cur)
   ```
 
   <details>
@@ -2398,14 +2398,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666)
+- [`document.xml\xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666)
 
   namespace.
 
   **Форма вызова [`xmlSearchNs`](../../docs/core_catalog/bindings/document.lm2#L109666):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
+  document.xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
   ```
 
   **Реализация C:** [tree.c:5743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5743)
@@ -2418,12 +2418,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652)
+- [`document.xml\xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652)
 
   **Форма вызова [`xmlSearchNsByHref`](../../docs/core_catalog/bindings/document.lm2#L109652):**
 
   ```lm2
-  document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
+  document.xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
   ```
 
   **Реализация C:** [tree.c:5892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5892)
@@ -2436,14 +2436,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888)
+- [`document.xml\xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888)
 
   Обрабатывая buffer, старые видят `xmlBuf` для новых.
 
   **Форма вызова [`xmlSetBufferAllocationScheme`](../../docs/core_catalog/bindings/document.lm2#L117888):**
 
   ```lm2
-  document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
+  document.xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
   ```
 
   **Реализация C:** [buf.c:631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-631)
@@ -2456,14 +2456,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847)
+- [`document.xml\xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847)
 
   Установите namespace элемента или узла атрибута. Передача namespace NULL сбрасывает namespace.
 
   **Форма вызова [`xmlSetNs`](../../docs/core_catalog/bindings/document.lm2#L110847):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNs(input_node input_ns)
+  document.xml\libxml2\xmlSetNs(input_node input_ns)
   ```
 
   **Реализация C:** [tree.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-580)
@@ -2476,7 +2476,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890)
+- [`document.xml\xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890)
 
   Установите (или сбросьте) атрибут элемента.
 
@@ -2485,7 +2485,7 @@
   **Форма вызова [`xmlSetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110890):**
 
   ```lm2
-  document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
+  document.xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
   ```
 
   <details>
@@ -2505,7 +2505,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747)
+- [`document.xml\xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747)
 
   Изменение контента.
 
@@ -2514,7 +2514,7 @@
   **Форма вызова [`xmlSetProp`](../../docs/core_catalog/bindings/document.lm2#L110747):**
 
   ```lm2
-  document\xml\libxml2\xmlSetProp(input_node input_name input_value)
+  document.xml\libxml2\xmlSetProp(input_node input_name input_value)
   ```
 
   <details>
@@ -2534,7 +2534,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669)
+- [`document.xml\xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669)
 
   Разберите полное имя XML.
 
@@ -2543,7 +2543,7 @@
   **Форма вызова [`xmlSplitQName2`](../../docs/core_catalog/bindings/document.lm2#L107669):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
+  document.xml\libxml2\xmlSplitQName2(input_name input_prefix)
   ```
 
   <details>
@@ -2569,7 +2569,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654)
+- [`document.xml\xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654)
 
   Разберите полное имя XML.
 
@@ -2578,7 +2578,7 @@
   **Форма вызова [`xmlSplitQName3`](../../docs/core_catalog/bindings/document.lm2#L107654):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName3(input_name input_len)
+  document.xml\libxml2\xmlSplitQName3(input_name input_len)
   ```
 
   **Реализация C:** [tree.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-268)
@@ -2591,7 +2591,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707)
+- [`document.xml\xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707)
 
   Соедините данную string в конце существующего содержимого узла.
 
@@ -2600,7 +2600,7 @@
   **Форма вызова [`xmlTextConcat`](../../docs/core_catalog/bindings/document.lm2#L110707):**
 
   ```lm2
-  document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
+  document.xml\libxml2\xmlTextConcat(input_node input_content input_len)
   ```
 
   <details>
@@ -2620,7 +2620,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270)
+- [`document.xml\xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270)
 
   Объедините второй текстовый узел с первым. Если `first` — это NULL, `second` , возвращается. В противном случае второй узел отключается и освобождается.
 
@@ -2629,7 +2629,7 @@
   **Форма вызова [`xmlTextMerge`](../../docs/core_catalog/bindings/document.lm2#L116270):**
 
   ```lm2
-  document\xml\libxml2\xmlTextMerge(input_first input_second)
+  document.xml\libxml2\xmlTextMerge(input_first input_second)
   ```
 
   **Реализация C:** [tree.c:5482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-5482)
@@ -2642,7 +2642,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863)
+- [`document.xml\xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863)
 
   Удалить атрибут элемента.
 
@@ -2651,7 +2651,7 @@
   **Форма вызова [`xmlUnsetNsProp`](../../docs/core_catalog/bindings/document.lm2#L110863):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
+  document.xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
   ```
 
   **Реализация C:** [tree.c:6493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6493)
@@ -2664,7 +2664,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667)
+- [`document.xml\xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667)
 
   Удалить атрибут элемента. Это обрабатывает только атрибуты без namespace.
 
@@ -2673,7 +2673,7 @@
   **Форма вызова [`xmlUnsetProp`](../../docs/core_catalog/bindings/document.lm2#L110667):**
 
   ```lm2
-  document\xml\libxml2\xmlUnsetProp(input_node input_name)
+  document.xml\libxml2\xmlUnsetProp(input_node input_name)
   ```
 
   **Реализация C:** [tree.c:6473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6473)
@@ -2694,7 +2694,7 @@
 | `len`, `parent`, `name` | Имя, текст и namespace узла/атрибута; len ограничивает текст в байтах. Parent/target задаёт место нового узла или processing instruction. |
 | `l`, `buf`, `data`, `str`, `func`, `size`, `string`, `list` | Буфер текста либо список узлов/данных. Walker/func обслуживает обход, compare задаёт порядок, deallocator освобождает содержимое списка. |
 
-- [`document\xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846)
+- [`document.xml\xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846)
 
   пустой элемент XML
 
@@ -2703,7 +2703,7 @@
   **Форма вызова [`apr_xml_empty_elem`](../../docs/core_catalog/bindings/document.lm2#L104846):**
 
   ```lm2
-  document\xml\apr_util\xml_empty_elem(input_p input_elem)
+  document.xml\apr_util\xml_empty_elem(input_p input_elem)
   ```
 
   **Реализация C:** [apr_xml.c:976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-976)
@@ -2716,7 +2716,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675)
+- [`document.xml\xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675)
 
   Возвращает pointer на конец содержимого buffer.
 
@@ -2725,7 +2725,7 @@
   **Форма вызова [`xmlBufEnd`](../../docs/core_catalog/bindings/document.lm2#L115675):**
 
   ```lm2
-  document\xml\libxml2\xmlBufEnd(input_buf)
+  document.xml\libxml2\xmlBufEnd(input_buf)
   ```
 
   **Реализация C:** [buf.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-377)
@@ -2738,7 +2738,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364)
+- [`document.xml\xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364)
 
   Отбросить byte в начале buffer.
 
@@ -2747,7 +2747,7 @@
   **Форма вызова [`xmlBufShrink`](../../docs/core_catalog/bindings/document.lm2#L108364):**
 
   ```lm2
-  document\xml\libxml2\xmlBufShrink(input_buf input_len)
+  document.xml\libxml2\xmlBufShrink(input_buf input_len)
   ```
 
   <details>
@@ -2769,7 +2769,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686)
+- [`document.xml\xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686)
 
   Возвращает размер содержимого buffer.
 
@@ -2778,7 +2778,7 @@
   **Форма вызова [`xmlBufUse`](../../docs/core_catalog/bindings/document.lm2#L115686):**
 
   ```lm2
-  document\xml\libxml2\xmlBufUse(input_buf)
+  document.xml\libxml2\xmlBufUse(input_buf)
   ```
 
   **Реализация C:** [buf.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-413)
@@ -2791,7 +2791,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465)
+- [`document.xml\xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465)
 
   Добавить byte в buffer.
 
@@ -2800,7 +2800,7 @@
   **Форма вызова [`xmlBufferAdd`](../../docs/core_catalog/bindings/document.lm2#L108465):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
+  document.xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
   ```
 
   <details>
@@ -2820,7 +2820,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474)
+- [`document.xml\xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474)
 
   Добавлять byte в buffer.
 
@@ -2829,7 +2829,7 @@
   **Форма вызова [`xmlBufferAddHead`](../../docs/core_catalog/bindings/document.lm2#L108474):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
+  document.xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
   ```
 
   <details>
@@ -2849,7 +2849,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378)
+- [`document.xml\xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378)
 
   Добавьте string C с нулевым завершением в buffer.
 
@@ -2858,7 +2858,7 @@
   **Форма вызова [`xmlBufferCCat`](../../docs/core_catalog/bindings/document.lm2#L108378):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCCat(input_buf input_str)
+  document.xml\libxml2\xmlBufferCCat(input_buf input_str)
   ```
 
   **Реализация C:** [buf.c:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1090)
@@ -2871,7 +2871,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431)
+- [`document.xml\xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431)
 
   Добавить string с нулевым завершением в buffer.
 
@@ -2880,7 +2880,7 @@
   **Форма вызова [`xmlBufferCat`](../../docs/core_catalog/bindings/document.lm2#L108431):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCat(input_buf input_str)
+  document.xml\libxml2\xmlBufferCat(input_buf input_str)
   ```
 
   **Реализация C:** [buf.c:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1078)
@@ -2893,7 +2893,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518)
+- [`document.xml\xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518)
 
   Создайте buffer.
 
@@ -2902,7 +2902,7 @@
   **Форма вызова [`xmlBufferCreate`](../../docs/core_catalog/bindings/document.lm2#L114518):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreate()
+  document.xml\libxml2\xmlBufferCreate()
   ```
 
   <details>
@@ -2922,7 +2922,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813)
+- [`document.xml\xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813)
 
   Создайте buffer с начальным размером.
 
@@ -2931,7 +2931,7 @@
   **Форма вызова [`xmlBufferCreateSize`](../../docs/core_catalog/bindings/document.lm2#L117813):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateSize(input_size)
+  document.xml\libxml2\xmlBufferCreateSize(input_size)
   ```
 
   <a id="worked-capi_35caf0a3dea541df"></a>
@@ -2940,7 +2940,7 @@
   Сохраним адрес, возвращённый `xmlBufferCreateSize`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlBuffer document\xml\libxml2\xmlBufferCreateSize(size)
+  address :@document.xml\libxml2\xmlBuffer document.xml\libxml2\xmlBufferCreateSize(size)
   hasAddress :int (address != 0)
   ```
 
@@ -2956,7 +2956,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265)
+- [`document.xml\xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265)
 
   Создайте статический buffer.
 
@@ -2965,7 +2965,7 @@
   **Форма вызова [`xmlBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L107265):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
+  document.xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
   ```
 
   <details>
@@ -2985,7 +2985,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698)
+- [`document.xml\xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698)
 
   Извлечь содержимое buffer.
 
@@ -2994,7 +2994,7 @@
   **Форма вызова [`xmlBufferDetach`](../../docs/core_catalog/bindings/document.lm2#L115698):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferDetach(input_buf)
+  document.xml\libxml2\xmlBufferDetach(input_buf)
   ```
 
   <details>
@@ -3016,14 +3016,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707)
+- [`document.xml\xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707)
 
   Очистить buffer.
 
   **Форма вызова [`xmlBufferEmpty`](../../docs/core_catalog/bindings/document.lm2#L115707):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferEmpty(input_buf)
+  document.xml\libxml2\xmlBufferEmpty(input_buf)
   ```
 
   **Реализация C:** [buf.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-808)
@@ -3036,14 +3036,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713)
+- [`document.xml\xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713)
 
   Освободите buffer.
 
   **Форма вызова [`xmlBufferFree`](../../docs/core_catalog/bindings/document.lm2#L115713):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferFree(input_buf)
+  document.xml\libxml2\xmlBufferFree(input_buf)
   ```
 
   **Реализация C:** [buf.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-790)
@@ -3056,7 +3056,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654)
+- [`document.xml\xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654)
 
   Вырастить buffer.
 
@@ -3065,7 +3065,7 @@
   **Форма вызова [`xmlBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L108654):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferGrow(input_buf input_len)
+  document.xml\libxml2\xmlBufferGrow(input_buf input_len)
   ```
 
   <details>
@@ -3085,7 +3085,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930)
+- [`document.xml\xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930)
 
   Получите размер содержимого buffer.
 
@@ -3094,7 +3094,7 @@
   **Форма вызова [`xmlBufferLength`](../../docs/core_catalog/bindings/document.lm2#L114930):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferLength(input_buf)
+  document.xml\libxml2\xmlBufferLength(input_buf)
   ```
 
   **Реализация C:** [buf.c:953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-953)
@@ -3107,7 +3107,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675)
+- [`document.xml\xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675)
 
   Измените размер buffer до минимального размера.
 
@@ -3116,7 +3116,7 @@
   **Форма вызова [`xmlBufferResize`](../../docs/core_catalog/bindings/document.lm2#L108675):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferResize(input_buf input_size)
+  document.xml\libxml2\xmlBufferResize(input_buf input_size)
   ```
 
   <details>
@@ -3136,7 +3136,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662)
+- [`document.xml\xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662)
 
   Отбросить byte в начале buffer.
 
@@ -3145,7 +3145,7 @@
   **Форма вызова [`xmlBufferShrink`](../../docs/core_catalog/bindings/document.lm2#L108662):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferShrink(input_buf input_len)
+  document.xml\libxml2\xmlBufferShrink(input_buf input_len)
   ```
 
   <details>
@@ -3165,14 +3165,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442)
+- [`document.xml\xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442)
 
   Добавьте в buffer string `xmlChar` с нулевым завершением.
 
   **Форма вызова [`xmlBufferWriteCHAR`](../../docs/core_catalog/bindings/document.lm2#L108442):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
   ```
 
   **Реализация C:** [buf.c:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=ru#line-1101)
@@ -3185,14 +3185,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389)
+- [`document.xml\xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389)
 
   Добавьте string C с нулевым завершением в buffer.
 
   **Форма вызова [`xmlBufferWriteChar`](../../docs/core_catalog/bindings/document.lm2#L108389):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteChar(input_buf input_string)
   ```
 
   <details>
@@ -3212,14 +3212,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449)
+- [`document.xml\xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449)
 
   Добавить string в кавычках в buffer.
 
   **Форма вызова [`xmlBufferWriteQuotedString`](../../docs/core_catalog/bindings/document.lm2#L108449):**
 
   ```lm2
-  document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
+  document.xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
   ```
 
   <details>
@@ -3239,7 +3239,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357)
+- [`document.xml\xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357)
 
   Интерфейсы 5 от DOM ElementTraversal, но отличаются обходом сущностей.
 
@@ -3248,7 +3248,7 @@
   **Форма вызова [`xmlChildElementCount`](../../docs/core_catalog/bindings/document.lm2#L116357):**
 
   ```lm2
-  document\xml\libxml2\xmlChildElementCount(input_parent)
+  document.xml\libxml2\xmlChildElementCount(input_parent)
   ```
 
   <details>
@@ -3270,7 +3270,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329)
+- [`document.xml\xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329)
 
   Создание/освобождение новых structure.
 
@@ -3279,7 +3279,7 @@
   **Форма вызова [`xmlCreateIntSubset`](../../docs/core_catalog/bindings/document.lm2#L109329):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -3302,7 +3302,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733)
+- [`document.xml\xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733)
 
   ********************************************************** * Проверка процедур * * *************************************************************
 
@@ -3311,7 +3311,7 @@
   **Форма вызова [`xmlDebugCheckDocument`](../../docs/core_catalog/bindings/document.lm2#L106733):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
+  document.xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
   ```
 
   <details>
@@ -3331,7 +3331,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957)
+- [`document.xml\xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957)
 
   Регистрирует callback для уничтожения узла
 
@@ -3340,7 +3340,7 @@
   **Форма вызова [`xmlDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117957):**
 
   ```lm2
-  document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
+  document.xml\libxml2\xmlDeregisterNodeDefault(input_func)
   ```
 
   <details>
@@ -3360,7 +3360,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817)
+- [`document.xml\xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817)
 
   Скопируйте узел в другой документ.
 
@@ -3369,7 +3369,7 @@
   **Форма вызова [`xmlDocCopyNode`](../../docs/core_catalog/bindings/document.lm2#L110817):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
+  document.xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
   ```
 
   <details>
@@ -3393,7 +3393,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515)
+- [`document.xml\xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515)
 
   Скопируйте список узлов и всех дочерних узлов в новый документ.
 
@@ -3402,7 +3402,7 @@
   **Форма вызова [`xmlDocCopyNodeList`](../../docs/core_catalog/bindings/document.lm2#L109515):**
 
   ```lm2
-  document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
+  document.xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
   ```
 
   **Реализация C:** [tree.c:4185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-4185)
@@ -3415,7 +3415,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453)
+- [`document.xml\xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453)
 
   Получите корневой элемент документа.
 
@@ -3424,7 +3424,7 @@
   **Форма вызова [`xmlDocGetRootElement`](../../docs/core_catalog/bindings/document.lm2#L115453):**
 
   ```lm2
-  document\xml\libxml2\xmlDocGetRootElement(input_doc)
+  document.xml\libxml2\xmlDocGetRootElement(input_doc)
   ```
 
   <details>
@@ -3444,7 +3444,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529)
+- [`document.xml\xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529)
 
   Изменение structure.
 
@@ -3453,7 +3453,7 @@
   **Форма вызова [`xmlDocSetRootElement`](../../docs/core_catalog/bindings/document.lm2#L109529):**
 
   ```lm2
-  document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
+  document.xml\libxml2\xmlDocSetRootElement(input_doc input_root)
   ```
 
   <details>
@@ -3477,7 +3477,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318)
+- [`document.xml\xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318)
 
   Найдите первый дочерний узел, который является элементом.
 
@@ -3486,7 +3486,7 @@
   **Форма вызова [`xmlFirstElementChild`](../../docs/core_catalog/bindings/document.lm2#L116318):**
 
   ```lm2
-  document\xml\libxml2\xmlFirstElementChild(input_parent)
+  document.xml\libxml2\xmlFirstElementChild(input_parent)
   ```
 
   <details>
@@ -3506,7 +3506,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314)
+- [`document.xml\xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314)
 
   Получите глобальный уровень сжатия на основе ZLIB.
 
@@ -3515,7 +3515,7 @@
   **Форма вызова [`xmlGetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L114314):**
 
   ```lm2
-  document\xml\libxml2\xmlGetCompressMode()
+  document.xml\libxml2\xmlGetCompressMode()
   ```
 
   <details>
@@ -3535,7 +3535,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431)
+- [`document.xml\xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431)
 
   Сжатие.
 
@@ -3544,7 +3544,7 @@
   **Форма вызова [`xmlGetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L115431):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDocCompressMode(input_doc)
+  document.xml\libxml2\xmlGetDocCompressMode(input_doc)
   ```
 
   <details>
@@ -3564,7 +3564,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442)
+- [`document.xml\xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442)
 
   Получить внутреннюю часть документа.
 
@@ -3573,7 +3573,7 @@
   **Форма вызова [`xmlGetIntSubset`](../../docs/core_catalog/bindings/document.lm2#L115442):**
 
   ```lm2
-  document\xml\libxml2\xmlGetIntSubset(input_doc)
+  document.xml\libxml2\xmlGetIntSubset(input_doc)
   ```
 
   **Реализация C:** [tree.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-691)
@@ -3586,7 +3586,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536)
+- [`document.xml\xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536)
 
   Найдите последнего дочернего элемента узла.
 
@@ -3595,7 +3595,7 @@
   **Форма вызова [`xmlGetLastChild`](../../docs/core_catalog/bindings/document.lm2#L115536):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLastChild(input_parent)
+  document.xml\libxml2\xmlGetLastChild(input_parent)
   ```
 
   **Реализация C:** [tree.c:3141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-3141)
@@ -3608,7 +3608,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514)
+- [`document.xml\xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514)
 
   Навигация.
 
@@ -3617,7 +3617,7 @@
   **Форма вызова [`xmlGetLineNo`](../../docs/core_catalog/bindings/document.lm2#L115514):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLineNo(input_node)
+  document.xml\libxml2\xmlGetLineNo(input_node)
   ```
 
   <details>
@@ -3638,7 +3638,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496)
+- [`document.xml\xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496)
 
   Проверяет, является ли этот узел пустым или текстовым узлом, содержащим только пробелы.
 
@@ -3647,7 +3647,7 @@
   **Форма вызова [`xmlIsBlankNode`](../../docs/core_catalog/bindings/document.lm2#L115496):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlankNode(input_node)
+  document.xml\libxml2\xmlIsBlankNode(input_node)
   ```
 
   **Реализация C:** [tree.c:6635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6635)
@@ -3660,7 +3660,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313)
+- [`document.xml\xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313)
 
   XHTML
 
@@ -3669,7 +3669,7 @@
   **Форма вызова [`xmlIsXHTML`](../../docs/core_catalog/bindings/document.lm2#L115313):**
 
   ```lm2
-  document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
+  document.xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
   ```
 
   <details>
@@ -3689,7 +3689,7 @@
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325)
+- [`document.xml\xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325)
 
   Найдите последний дочерний узел, который является элементом.
 
@@ -3698,7 +3698,7 @@
   **Форма вызова [`xmlLastElementChild`](../../docs/core_catalog/bindings/document.lm2#L116325):**
 
   ```lm2
-  document\xml\libxml2\xmlLastElementChild(input_parent)
+  document.xml\libxml2\xmlLastElementChild(input_parent)
   ```
 
   <details>
@@ -3718,7 +3718,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053)
+- [`document.xml\xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053)
 
   operator связи
 
@@ -3727,7 +3727,7 @@
   **Форма вызова [`xmlLinkGetData`](../../docs/core_catalog/bindings/document.lm2#L116053):**
 
   ```lm2
-  document\xml\libxml2\xmlLinkGetData(input_lk)
+  document.xml\libxml2\xmlLinkGetData(input_lk)
   ```
 
   <details>
@@ -3747,7 +3747,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412)
+- [`document.xml\xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412)
 
   Вставьте данные в упорядоченный список в конце для этого значения.
 
@@ -3756,7 +3756,7 @@
   **Форма вызова [`xmlListAppend`](../../docs/core_catalog/bindings/document.lm2#L110412):**
 
   ```lm2
-  document\xml\libxml2\xmlListAppend(input_l input_data)
+  document.xml\libxml2\xmlListAppend(input_l input_data)
   ```
 
   **Реализация C:** [list.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-278)
@@ -3769,14 +3769,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121)
+- [`document.xml\xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121)
 
   Удалить все данные в списке
 
   **Форма вызова [`xmlListClear`](../../docs/core_catalog/bindings/document.lm2#L116121):**
 
   ```lm2
-  document\xml\libxml2\xmlListClear(input_l)
+  document.xml\libxml2\xmlListClear(input_l)
   ```
 
   **Реализация C:** [list.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-384)
@@ -3789,7 +3789,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066)
+- [`document.xml\xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066)
 
   Переместить все элементы из старого списка в новый список
 
@@ -3798,7 +3798,7 @@
   **Форма вызова [`xmlListCopy`](../../docs/core_catalog/bindings/document.lm2#L116066):**
 
   ```lm2
-  document\xml\libxml2\xmlListCopy(input_cur input_old)
+  document.xml\libxml2\xmlListCopy(input_cur input_old)
   ```
 
   **Реализация C:** [list.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-694)
@@ -3811,7 +3811,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240)
+- [`document.xml\xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240)
 
   Создание/Удаление
 
@@ -3820,7 +3820,7 @@
   **Форма вызова [`xmlListCreate`](../../docs/core_catalog/bindings/document.lm2#L114240):**
 
   ```lm2
-  document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
+  document.xml\libxml2\xmlListCreate(input_deallocator input_compare)
   ```
 
   <details>
@@ -3840,14 +3840,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127)
+- [`document.xml\xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127)
 
   Удаляет список и связанные с ним данные
 
   **Форма вызова [`xmlListDelete`](../../docs/core_catalog/bindings/document.lm2#L116127):**
 
   ```lm2
-  document\xml\libxml2\xmlListDelete(input_l)
+  document.xml\libxml2\xmlListDelete(input_l)
   ```
 
   **Реализация C:** [list.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-302)
@@ -3860,7 +3860,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162)
+- [`document.xml\xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162)
 
   Дублировать список
 
@@ -3869,7 +3869,7 @@
   **Форма вызова [`xmlListDup`](../../docs/core_catalog/bindings/document.lm2#L116162):**
 
   ```lm2
-  document\xml\libxml2\xmlListDup(input_old)
+  document.xml\libxml2\xmlListDup(input_old)
   ```
 
   **Реализация C:** [list.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-666)
@@ -3882,7 +3882,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087)
+- [`document.xml\xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087)
 
   Список пуст?
 
@@ -3891,7 +3891,7 @@
   **Форма вызова [`xmlListEmpty`](../../docs/core_catalog/bindings/document.lm2#L116087):**
 
   ```lm2
-  document\xml\libxml2\xmlListEmpty(input_l)
+  document.xml\libxml2\xmlListEmpty(input_l)
   ```
 
   **Реализация C:** [list.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-406)
@@ -3904,7 +3904,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105)
+- [`document.xml\xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105)
 
   Получить последний элемент в списке
 
@@ -3913,7 +3913,7 @@
   **Форма вызова [`xmlListEnd`](../../docs/core_catalog/bindings/document.lm2#L116105):**
 
   ```lm2
-  document\xml\libxml2\xmlListEnd(input_l)
+  document.xml\libxml2\xmlListEnd(input_l)
   ```
 
   **Реализация C:** [list.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-434)
@@ -3926,7 +3926,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112)
+- [`document.xml\xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112)
 
   Получить первый элемент в списке
 
@@ -3935,7 +3935,7 @@
   **Форма вызова [`xmlListFront`](../../docs/core_catalog/bindings/document.lm2#L116112):**
 
   ```lm2
-  document\xml\libxml2\xmlListFront(input_l)
+  document.xml\libxml2\xmlListFront(input_l)
   ```
 
   **Реализация C:** [list.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-420)
@@ -3948,14 +3948,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076)
+- [`document.xml\xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076)
 
   включить все элементы второго списка в первый и очистить второй список
 
   **Форма вызова [`xmlListMerge`](../../docs/core_catalog/bindings/document.lm2#L116076):**
 
   ```lm2
-  document\xml\libxml2\xmlListMerge(input_l1 input_l2)
+  document.xml\libxml2\xmlListMerge(input_l1 input_l2)
   ```
 
   **Реализация C:** [list.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-653)
@@ -3968,14 +3968,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133)
+- [`document.xml\xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133)
 
   Удаляет последний элемент в списке
 
   **Форма вызова [`xmlListPopBack`](../../docs/core_catalog/bindings/document.lm2#L116133):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopBack(input_l)
+  document.xml\libxml2\xmlListPopBack(input_l)
   ```
 
   **Реализация C:** [list.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-478)
@@ -3988,14 +3988,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139)
+- [`document.xml\xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139)
 
   Удаляет первый элемент в списке
 
   **Форма вызова [`xmlListPopFront`](../../docs/core_catalog/bindings/document.lm2#L116139):**
 
   ```lm2
-  document\xml\libxml2\xmlListPopFront(input_l)
+  document.xml\libxml2\xmlListPopFront(input_l)
   ```
 
   **Реализация C:** [list.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-466)
@@ -4008,7 +4008,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428)
+- [`document.xml\xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428)
 
   добавить новые данные в конец списка
 
@@ -4017,7 +4017,7 @@
   **Форма вызова [`xmlListPushBack`](../../docs/core_catalog/bindings/document.lm2#L110428):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushBack(input_l input_data)
+  document.xml\libxml2\xmlListPushBack(input_l input_data)
   ```
 
   **Реализация C:** [list.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-519)
@@ -4030,7 +4030,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436)
+- [`document.xml\xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436)
 
   добавить новые данные в начало списка
 
@@ -4039,7 +4039,7 @@
   **Форма вызова [`xmlListPushFront`](../../docs/core_catalog/bindings/document.lm2#L110436):**
 
   ```lm2
-  document\xml\libxml2\xmlListPushFront(input_l input_data)
+  document.xml\libxml2\xmlListPushFront(input_l input_data)
   ```
 
   **Реализация C:** [list.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-492)
@@ -4052,7 +4052,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444)
+- [`document.xml\xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444)
 
   Удалить все instance, связанные с данными в списке.
 
@@ -4061,7 +4061,7 @@
   **Форма вызова [`xmlListRemoveAll`](../../docs/core_catalog/bindings/document.lm2#L110444):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveAll(input_l input_data)
+  document.xml\libxml2\xmlListRemoveAll(input_l input_data)
   ```
 
   **Реализация C:** [list.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-366)
@@ -4074,7 +4074,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452)
+- [`document.xml\xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452)
 
   Удалить первый instance, связанный с данными в списке.
 
@@ -4083,7 +4083,7 @@
   **Форма вызова [`xmlListRemoveFirst`](../../docs/core_catalog/bindings/document.lm2#L110452):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
+  document.xml\libxml2\xmlListRemoveFirst(input_l input_data)
   ```
 
   **Реализация C:** [list.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-320)
@@ -4096,7 +4096,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460)
+- [`document.xml\xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460)
 
   Удалить последний instance, связанный с данными в списке.
 
@@ -4105,7 +4105,7 @@
   **Форма вызова [`xmlListRemoveLast`](../../docs/core_catalog/bindings/document.lm2#L110460):**
 
   ```lm2
-  document\xml\libxml2\xmlListRemoveLast(input_l input_data)
+  document.xml\libxml2\xmlListRemoveLast(input_l input_data)
   ```
 
   **Реализация C:** [list.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-343)
@@ -4118,14 +4118,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145)
+- [`document.xml\xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145)
 
   Продвинутые operator
 
   **Форма вызова [`xmlListReverse`](../../docs/core_catalog/bindings/document.lm2#L116145):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverse(input_l)
+  document.xml\libxml2\xmlListReverse(input_l)
   ```
 
   <details>
@@ -4145,7 +4145,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473)
+- [`document.xml\xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473)
 
   Найдите в списке в обратном порядке существующее значение `data`.
 
@@ -4154,7 +4154,7 @@
   **Форма вызова [`xmlListReverseSearch`](../../docs/core_catalog/bindings/document.lm2#L110473):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseSearch(input_l input_data)
+  document.xml\libxml2\xmlListReverseSearch(input_l input_data)
   ```
 
   **Реализация C:** [list.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-232)
@@ -4167,14 +4167,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495)
+- [`document.xml\xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495)
 
   Пройдитесь по всему элементу списка в обратном порядке и примените к нему function walker.
 
   **Форма вызова [`xmlListReverseWalk`](../../docs/core_catalog/bindings/document.lm2#L110495):**
 
   ```lm2
-  document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
+  document.xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
   ```
 
   **Реализация C:** [list.c:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-634)
@@ -4187,7 +4187,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481)
+- [`document.xml\xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481)
 
   Основные operator
 
@@ -4196,7 +4196,7 @@
   **Форма вызова [`xmlListSearch`](../../docs/core_catalog/bindings/document.lm2#L110481):**
 
   ```lm2
-  document\xml\libxml2\xmlListSearch(input_l input_data)
+  document.xml\libxml2\xmlListSearch(input_l input_data)
   ```
 
   <details>
@@ -4216,7 +4216,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094)
+- [`document.xml\xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094)
 
   Получить количество элементов в списке
 
@@ -4225,7 +4225,7 @@
   **Форма вызова [`xmlListSize`](../../docs/core_catalog/bindings/document.lm2#L116094):**
 
   ```lm2
-  document\xml\libxml2\xmlListSize(input_l)
+  document.xml\libxml2\xmlListSize(input_l)
   ```
 
   **Реализация C:** [list.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-448)
@@ -4238,14 +4238,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151)
+- [`document.xml\xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151)
 
   Сортировка всех элементов в списке
 
   **Форма вызова [`xmlListSort`](../../docs/core_catalog/bindings/document.lm2#L116151):**
 
   ```lm2
-  document\xml\libxml2\xmlListSort(input_l)
+  document.xml\libxml2\xmlListSort(input_l)
   ```
 
   **Реализация C:** [list.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-582)
@@ -4258,14 +4258,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503)
+- [`document.xml\xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503)
 
   Пройдитесь по всему элементу первого от первого до последнего и примените к нему function walker
 
   **Форма вызова [`xmlListWalk`](../../docs/core_catalog/bindings/document.lm2#L110503):**
 
   ```lm2
-  document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
+  document.xml\libxml2\xmlListWalk(input_l input_walker input_user)
   ```
 
   **Реализация C:** [list.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=ru#line-614)
@@ -4278,7 +4278,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288)
+- [`document.xml\xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288)
 
   Найдите ближайшего следующего родственного элемента, который является элементом.
 
@@ -4287,7 +4287,7 @@
   **Форма вызова [`xmlNextElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116288):**
 
   ```lm2
-  document\xml\libxml2\xmlNextElementSibling(input_node)
+  document.xml\libxml2\xmlNextElementSibling(input_node)
   ```
 
   <details>
@@ -4307,7 +4307,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019)
+- [`document.xml\xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019)
 
   Найдите значение атрибута элемента.
 
@@ -4316,7 +4316,7 @@
   **Форма вызова [`xmlNodeGetAttrValue`](../../docs/core_catalog/bindings/document.lm2#L108019):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
+  document.xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
   ```
 
   <details>
@@ -4340,12 +4340,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874)
+- [`document.xml\xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874)
 
   **Форма вызова [`xmlNodeListGetRawString`](../../docs/core_catalog/bindings/document.lm2#L107874):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
+  document.xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
   ```
 
   **Реализация C:** [tree.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-1413)
@@ -4358,7 +4358,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371)
+- [`document.xml\xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371)
 
   Сериализует дочерние элементы атрибутов (текстовые узлы и узлы ссылок на сущности) в string.
 
@@ -4367,7 +4367,7 @@
   **Форма вызова [`xmlNodeListGetString`](../../docs/core_catalog/bindings/document.lm2#L109371):**
 
   ```lm2
-  document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
+  document.xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
   ```
 
   <details>
@@ -4391,7 +4391,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295)
+- [`document.xml\xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295)
 
   Найдите ближайшего предыдущего брата, который является элементом.
 
@@ -4400,7 +4400,7 @@
   **Форма вызова [`xmlPreviousElementSibling`](../../docs/core_catalog/bindings/document.lm2#L116295):**
 
   ```lm2
-  document\xml\libxml2\xmlPreviousElementSibling(input_node)
+  document.xml\libxml2\xmlPreviousElementSibling(input_node)
   ```
 
   <details>
@@ -4420,7 +4420,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044)
+- [`document.xml\xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044)
 
   Регистрирует callback для создания узла
 
@@ -4429,7 +4429,7 @@
   **Форма вызова [`xmlRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118044):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterNodeDefault(input_func)
+  document.xml\libxml2\xmlRegisterNodeDefault(input_func)
   ```
 
   <details>
@@ -4449,14 +4449,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692)
+- [`document.xml\xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692)
 
   Установите глобальный уровень сжатия на основе ZLIB.
 
   **Форма вызова [`xmlSetCompressMode`](../../docs/core_catalog/bindings/document.lm2#L105692):**
 
   ```lm2
-  document\xml\libxml2\xmlSetCompressMode(input_mode)
+  document.xml\libxml2\xmlSetCompressMode(input_mode)
   ```
 
   <details>
@@ -4478,14 +4478,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059)
+- [`document.xml\xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059)
 
   Установите уровень сжатия документа на основе ZLIB.
 
   **Форма вызова [`xmlSetDocCompressMode`](../../docs/core_catalog/bindings/document.lm2#L109059):**
 
   ```lm2
-  document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
+  document.xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
   ```
 
   <details>
@@ -4505,7 +4505,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964)
+- [`document.xml\xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -4514,7 +4514,7 @@
   **Форма вызова [`xmlThrDefDeregisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L117964):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
+  document.xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
   ```
 
   <details>
@@ -4534,7 +4534,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051)
+- [`document.xml\xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -4543,7 +4543,7 @@
   **Форма вызова [`xmlThrDefRegisterNodeDefault`](../../docs/core_catalog/bindings/document.lm2#L118051):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
+  document.xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
   ```
 
   <details>

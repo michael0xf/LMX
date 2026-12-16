@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\event`.
+Группа: `net.event`.
 
 evbuffer хранит последовательность байтов, а bufferevent связывает входной и выходной буферы с событиями обмена. Вход потребляют из буфера, выход добавляют в очередь; пороги и ограничения скорости управляют объёмом ожидающей работы.
 
@@ -28,14 +28,14 @@ evbuffer хранит последовательность байтов, а buff
 | `read_rate`, `write_rate`, `read_burst`, `write_burst`, `tick_len`, `share`, `decr` | Rate задаёт число байтов на tick_len, burst — запас байтов bucket. Share — минимальная доля группы в байтах. Decr вычитает байты из доступного лимита; отрицательное значение увеличивает его. |
 | `total_read_out`, `total_written_out` | Выходные суммарные счётчики прочитанных и записанных байтов группы. |
 
-- [`net\event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121)
+- [`net.event\bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121)
 
   Добавьте 'bev' в список буферных событий, совокупное чтение и запись которых ограничено 'g'. Если 'g' — это NULL, удалите 'bev' из текущей группы.
 
   **Форма вызова [`bufferevent_add_to_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L11121):**
 
   ```lm2
-  net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
+  net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
   ```
 
   <details>
@@ -58,12 +58,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919)
+- [`net.event\bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919)
 
   **Форма вызова [`bufferevent_decrement_read_limit`](../../docs/core_catalog/bindings/net.lm2#L10919):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
+  net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-969)
@@ -76,12 +76,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925)
+- [`net.event\bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925)
 
   **Форма вызова [`bufferevent_decrement_write_limit`](../../docs/core_catalog/bindings/net.lm2#L10925):**
 
   ```lm2
-  net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
+  net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-996)
@@ -94,14 +94,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741)
+- [`net.event\bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741)
 
   В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
   **Форма вызова [`bufferevent_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14741):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_read_limit(input_bev)
+  net.event\libevent\bufferevent_get_read_limit(input_bev)
   ```
 
   <a id="worked-capi_9dfc9d9b9482b5f5"></a>
@@ -111,10 +111,10 @@ evbuffer хранит последовательность байтов, а buff
 
   ```lm2
   ReadBuffereventGetReadLimit:
-      bev :@net\event\libevent\struct_bufferevent
-      return: net\event\libevent\ev_ssize_t
+      bev :@net.event\libevent\struct_bufferevent
+      return: net.event\libevent\ev_ssize_t
       run:
-          return: net\event\libevent\bufferevent_get_read_limit(bev)
+          return: net.event\libevent\bufferevent_get_read_limit(bev)
   ```
 
   При вызове `run` получим значение типа `ev_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -129,12 +129,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425)
+- [`net.event\bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425)
 
   **Форма вызова [`bufferevent_get_token_bucket_cfg`](../../docs/core_catalog/bindings/net.lm2#L14425):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
+  net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-925)
@@ -147,14 +147,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748)
+- [`net.event\bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748)
 
   Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() скорее всего то, что вам нужно.
 
   **Форма вызова [`bufferevent_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14748):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_write_limit(input_bev)
+  net.event\libevent\bufferevent_get_write_limit(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-838)
@@ -167,14 +167,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262)
+- [`net.event\bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262)
 
   Извлекает водяные знаки для событий чтения или записи. Возвращает ненулевое значение, если события содержат не только EV_READ или EV_WRITE. Возвращает ноль, если события равны EV_READ или EV_WRITE.
 
   **Форма вызова [`bufferevent_getwatermark`](../../docs/core_catalog/bindings/net.lm2#L11262):**
 
   ```lm2
-  net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
+  net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   **Реализация C:** [bufferevent.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-641)
@@ -187,12 +187,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988)
+- [`net.event\bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988)
 
   **Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../../docs/core_catalog/bindings/net.lm2#L10988):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:1025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1025)
@@ -205,12 +205,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995)
+- [`net.event\bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995)
 
   **Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../../docs/core_catalog/bindings/net.lm2#L10995):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:1045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1045)
@@ -223,14 +223,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928)
+- [`net.event\bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928)
 
   Освободите группу, ограничивающую скорость. При вызове этой function в группе не должно быть участников.
 
   **Форма вызова [`bufferevent_rate_limit_group_free`](../../docs/core_catalog/bindings/net.lm2#L14928):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-724)
@@ -243,14 +243,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910)
+- [`net.event\bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910)
 
   В большинстве случаев вы не захотите использовать эту function изнутри libevent; bufferevent_get_read_max_() скорее всего то, что вам нужно.
 
   **Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../../docs/core_catalog/bindings/net.lm2#L14910):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-945)
@@ -263,14 +263,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024)
+- [`net.event\bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024)
 
   Проверьте общее количество byte, прочитанных/записанных в группе.
 
   **Форма вызова [`bufferevent_rate_limit_group_get_totals`](../../docs/core_catalog/bindings/net.lm2#L11024):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
+  net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
   ```
 
   <details>
@@ -290,14 +290,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918)
+- [`net.event\bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918)
 
   Чаще всего вы не захотите использовать эту function изнутри libevent; bufferevent_get_write_max_() — это, скорее всего, то, что вам нужно.
 
   **Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../../docs/core_catalog/bindings/net.lm2#L14918):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
+  net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-958)
@@ -310,14 +310,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817)
+- [`net.event\bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817)
 
   Создайте новую группу ограничения скорости для буферных событий. Группа ограничения скорости ограничивает максимальное количество отправленных и полученных byte в целом всеми ее буферными событиями.
 
   **Форма вызова [`bufferevent_rate_limit_group_new`](../../docs/core_catalog/bindings/net.lm2#L12817):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
+  net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-638)
@@ -330,14 +330,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938)
+- [`net.event\bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938)
 
   Сброс общего количества прочитанных/записанных byte в группе.
 
   **Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../../docs/core_catalog/bindings/net.lm2#L14938):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
+  net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
   ```
 
   <details>
@@ -357,14 +357,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010)
+- [`net.event\bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010)
 
   Измените настройки ограничения скорости для данной группы ограничения скорости.
 
   **Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../../docs/core_catalog/bindings/net.lm2#L11010):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
   ```
 
   <details>
@@ -384,14 +384,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039)
+- [`net.event\bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039)
 
   Измените наименьший такт, который мы готовы выделить любому отдельному буферному событию в группе для одновременного чтения или записи.
 
   **Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../../docs/core_catalog/bindings/net.lm2#L11039):**
 
   ```lm2
-  net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
+  net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
   ```
 
   <details>
@@ -415,14 +415,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764)
+- [`net.event\bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764)
 
   Удалите 'bev' из текущей группы ограничения скорости (если таковая имеется).
 
   **Форма вызова [`bufferevent_remove_from_rate_limit_group`](../../docs/core_catalog/bindings/net.lm2#L14764):**
 
   ```lm2
-  net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
+  net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-781)
@@ -435,14 +435,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136)
+- [`net.event\bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136)
 
   Установите ограничение скорости для события буфера 'bev' на значение, указанное в 'cfg'. Если 'cfg' равен NULL, отключите любое ограничение скорости событий для каждого буфера на 'bev'.
 
   **Форма вызова [`bufferevent_set_rate_limit`](../../docs/core_catalog/bindings/net.lm2#L11136):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
+  net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
   ```
 
   <details>
@@ -465,14 +465,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277)
+- [`net.event\bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277)
 
   Устанавливает водяные знаки для событий чтения и записи.
 
   **Форма вызова [`bufferevent_setwatermark`](../../docs/core_catalog/bindings/net.lm2#L11277):**
 
   ```lm2
-  net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
+  net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
   ```
 
   <details>
@@ -497,14 +497,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949)
+- [`net.event\ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949)
 
   Освободите все storage в 'cfg'.
 
   **Форма вызова [`ev_token_bucket_cfg_free`](../../docs/core_catalog/bindings/net.lm2#L14949):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
+  net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
   ```
 
   <details>
@@ -524,14 +524,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138)
+- [`net.event\ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138)
 
   Инициализируйте и верните новый object, чтобы настроить поведение буферных событий, ограничивающее скорость.
 
   **Форма вызова [`ev_token_bucket_cfg_new`](../../docs/core_catalog/bindings/net.lm2#L14138):**
 
   ```lm2
-  net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
+  net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-143)
@@ -558,7 +558,7 @@ evbuffer хранит последовательность байтов, а buff
 | `sa`, `socklen`, `evdns_base`, `family`, `hostname`, `port` | Connect читает адрес sa размером socklen байтов. Connect_hostname использует resolver evdns_base и family для hostname/port. |
 | `ssl`, `state`, `allow_dirty_shutdown` | Ssl — TLS object, state выбирает connecting/accepting/open. Allow_dirty_shutdown определяет, считать ли EOF без TLS close_notify обычным завершением. |
 
-- [`net\event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858)
+- [`net.event\bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858)
 
   Назначьте событие буфера конкретному event_base.
 
@@ -567,7 +567,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_base_set`](../../docs/core_catalog/bindings/net.lm2#L12858):**
 
   ```lm2
-  net\event\libevent\bufferevent_base_set(input_base input_bufev)
+  net.event\libevent\bufferevent_base_set(input_base input_bufev)
   ```
 
   <details>
@@ -591,7 +591,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830)
+- [`net.event\bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830)
 
   Открытый интерфейс для ручного уменьшения reference count буферного события.
 
@@ -600,7 +600,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_decref`](../../docs/core_catalog/bindings/net.lm2#L14830):**
 
   ```lm2
-  net\event\libevent\bufferevent_decref(input_bufev)
+  net.event\libevent\bufferevent_decref(input_bufev)
   ```
 
   <details>
@@ -620,7 +620,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194)
+- [`net.event\bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194)
 
   Отключите буферное событие.
 
@@ -629,7 +629,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_disable`](../../docs/core_catalog/bindings/net.lm2#L11194):**
 
   ```lm2
-  net\event\libevent\bufferevent_disable(input_bufev input_event)
+  net.event\libevent\bufferevent_disable(input_bufev input_event)
   ```
 
   <details>
@@ -649,7 +649,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202)
+- [`net.event\bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202)
 
   Включите буферное событие.
 
@@ -658,7 +658,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_enable`](../../docs/core_catalog/bindings/net.lm2#L11202):**
 
   ```lm2
-  net\event\libevent\bufferevent_enable(input_bufev input_event)
+  net.event\libevent\bufferevent_enable(input_bufev input_event)
   ```
 
   <details>
@@ -678,14 +678,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891)
+- [`net.event\bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891)
 
   Выделите новое буферное событие фильтрации поверх существующего буферного события.
 
   **Форма вызова [`bufferevent_filter_new`](../../docs/core_catalog/bindings/net.lm2#L10891):**
 
   ```lm2
-  net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
+  net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
   ```
 
   **Реализация C:** [bufferevent_filter.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=ru#line-170)
@@ -698,7 +698,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218)
+- [`net.event\bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218)
 
   Запускает событие буфера для создания большего количества данных, если это возможно.
 
@@ -707,7 +707,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_flush`](../../docs/core_catalog/bindings/net.lm2#L11218):**
 
   ```lm2
-  net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
+  net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
   ```
 
   **Реализация C:** [bufferevent.c:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-667)
@@ -720,14 +720,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878)
+- [`net.event\bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878)
 
   Освободите память, связанную со structure bufferevent.
 
   **Форма вызова [`bufferevent_free`](../../docs/core_catalog/bindings/net.lm2#L14878):**
 
   ```lm2
-  net\event\libevent\bufferevent_free(input_bufev)
+  net.event\libevent\bufferevent_free(input_bufev)
   ```
 
   <details>
@@ -747,14 +747,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787)
+- [`net.event\bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787)
 
   Вернуть event_base, используемый буферным событием.
 
   **Форма вызова [`bufferevent_get_base`](../../docs/core_catalog/bindings/net.lm2#L14787):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_base(input_bev)
+  net.event\libevent\bufferevent_get_base(input_bev)
   ```
 
   **Реализация C:** [bufferevent.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-436)
@@ -767,7 +767,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869)
+- [`net.event\bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869)
 
   Возвращает события, которые включены в данном буферном событии.
 
@@ -776,7 +776,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_get_enabled`](../../docs/core_catalog/bindings/net.lm2#L14869):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_enabled(input_bufev)
+  net.event\libevent\bufferevent_get_enabled(input_bufev)
   ```
 
   **Реализация C:** [bufferevent.c:919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-919)
@@ -789,7 +789,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841)
+- [`net.event\bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841)
 
   Возвращает input buffer.
 
@@ -798,7 +798,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_get_input`](../../docs/core_catalog/bindings/net.lm2#L14841):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_input(input_bufev)
+  net.event\libevent\bufferevent_get_input(input_bufev)
   ```
 
   <a id="worked-capi_145f0c07779ef50b"></a>
@@ -807,7 +807,7 @@ evbuffer хранит последовательность байтов, а buff
   Сохраним адрес, возвращённый `bufferevent_get_input`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\event\libevent\struct_evbuffer net\event\libevent\bufferevent_get_input(bufev)
+  address :@net.event\libevent\struct_evbuffer net.event\libevent\bufferevent_get_input(bufev)
   hasAddress :int (address != 0)
   ```
 
@@ -830,14 +830,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718)
+- [`net.event\bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718)
 
   Получите текущий предел размера для одной операции чтения.
 
   **Форма вызова [`bufferevent_get_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L14718):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_read(input_bev)
+  net.event\libevent\bufferevent_get_max_single_read(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-883)
@@ -850,14 +850,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724)
+- [`net.event\bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724)
 
   Получите текущий предел размера для одной операции записи.
 
   **Форма вызова [`bufferevent_get_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L14724):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_single_write(input_bev)
+  net.event\libevent\bufferevent_get_max_single_write(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-894)
@@ -870,12 +870,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729)
+- [`net.event\bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729)
 
   **Форма вызова [`bufferevent_get_max_to_read`](../../docs/core_catalog/bindings/net.lm2#L14729):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_read(input_bev)
+  net.event\libevent\bufferevent_get_max_to_read(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-905)
@@ -888,12 +888,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734)
+- [`net.event\bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734)
 
   **Форма вызова [`bufferevent_get_max_to_write`](../../docs/core_catalog/bindings/net.lm2#L14734):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_max_to_write(input_bev)
+  net.event\libevent\bufferevent_get_max_to_write(input_bev)
   ```
 
   **Реализация C:** [bufferevent_ratelim.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-915)
@@ -906,14 +906,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797)
+- [`net.event\bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797)
 
   Возвращает самую последнюю ошибку OpenSSL, зарегистрированную в событии буфера SSL.
 
   **Форма вызова [`bufferevent_get_openssl_error`](../../docs/core_catalog/bindings/net.lm2#L14797):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_openssl_error(input_bev)
+  net.event\libevent\bufferevent_get_openssl_error(input_bev)
   ```
 
   Источник: [bufferevent_ssl.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-124) · [LMX adapter: net.lm2:14791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791) · [bufferevent_ssl.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-126) · [LMX adapter: net.lm2:14791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791)
@@ -924,7 +924,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848)
+- [`net.event\bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848)
 
   Возвращает output buffer.
 
@@ -933,7 +933,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_get_output`](../../docs/core_catalog/bindings/net.lm2#L14848):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_output(input_bufev)
+  net.event\libevent\bufferevent_get_output(input_bufev)
   ```
 
   <details>
@@ -955,14 +955,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435)
+- [`net.event\bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435)
 
   Возвращает приоритет буферного события.
 
   **Форма вызова [`bufferevent_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14435):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_priority(input_bufev)
+  net.event\libevent\bufferevent_get_priority(input_bufev)
   ```
 
   <details>
@@ -982,14 +982,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808)
+- [`net.event\bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808)
 
   Возвращает базовое событие буфера, связанное с событием буфера (если событие буфера является оболочкой), или NULL, если базовое событие буфера отсутствует.
 
   **Форма вызова [`bufferevent_get_underlying`](../../docs/core_catalog/bindings/net.lm2#L14808):**
 
   ```lm2
-  net\event\libevent\bufferevent_get_underlying(input_bufev)
+  net.event\libevent\bufferevent_get_underlying(input_bufev)
   ```
 
   **Реализация C:** [bufferevent.c:929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-929)
@@ -1002,14 +1002,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076)
+- [`net.event\bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076)
 
   Получает callback для буферного события.
 
   **Форма вызова [`bufferevent_getcb`](../../docs/core_catalog/bindings/net.lm2#L11076):**
 
   ```lm2
-  net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
+  net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
   ```
 
   <details>
@@ -1029,14 +1029,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819)
+- [`net.event\bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819)
 
   Возвращает file descriptor, связанный с событием буфера, или -1, если с событием буфера не связан ни один file descriptor.
 
   **Форма вызова [`bufferevent_getfd`](../../docs/core_catalog/bindings/net.lm2#L14819):**
 
   ```lm2
-  net\event\libevent\bufferevent_getfd(input_bufev)
+  net.event\libevent\bufferevent_getfd(input_bufev)
   ```
 
   **Реализация C:** [bufferevent.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-880)
@@ -1049,14 +1049,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885)
+- [`net.event\bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885)
 
   Открытый интерфейс для ручного увеличения reference count буферного события. Это полезно в ситуациях, когда пользователь может ссылаться на буферное событие где-то еще (неизвестно libevent).
 
   **Форма вызова [`bufferevent_incref`](../../docs/core_catalog/bindings/net.lm2#L14885):**
 
   ```lm2
-  net\event\libevent\bufferevent_incref(input_bufev)
+  net.event\libevent\bufferevent_incref(input_bufev)
   ```
 
   **Реализация C:** [bufferevent.c:815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-815)
@@ -1069,14 +1069,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891)
+- [`net.event\bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891)
 
   Получите lock буферного события. Не имеет никакого эффекта, если lock не была включена с помощью BEV_OPT_THREADSAFE.
 
   **Форма вызова [`bufferevent_lock`](../../docs/core_catalog/bindings/net.lm2#L14891):**
 
   ```lm2
-  net\event\libevent\bufferevent_lock(input_bufev)
+  net.event\libevent\bufferevent_lock(input_bufev)
   ```
 
   <details>
@@ -1096,7 +1096,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484)
+- [`net.event\bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484)
 
   Создайте новое буферное событие для fd.
 
@@ -1105,7 +1105,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L10484):**
 
   ```lm2
-  net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
+  net.event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
   ```
 
   <details>
@@ -1139,7 +1139,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879)
+- [`net.event\bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879)
 
   Создайте новое буферное событие SSL для отправки его данных через другое буферное событие.
 
@@ -1148,7 +1148,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_openssl_filter_new`](../../docs/core_catalog/bindings/net.lm2#L12879):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
+  net.event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
   ```
 
   Источник: [bufferevent_ssl.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-56) · [LMX adapter: net.lm2:12863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863) · [bufferevent_ssl.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-69) · [LMX adapter: net.lm2:12863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863)
@@ -1159,14 +1159,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758)
+- [`net.event\bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758)
 
   Контролируйте, как сообщать о некорректных отключениях SSL.
 
   **Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14758):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
+  net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
   ```
 
   <details>
@@ -1189,14 +1189,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858)
+- [`net.event\bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858)
 
   Верните базовый object openssl SSL * для события буфера SSL.
 
   **Форма вызова [`bufferevent_openssl_get_ssl`](../../docs/core_catalog/bindings/net.lm2#L14858):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
+  net.event\libevent\bufferevent_openssl_get_ssl(input_bufev)
   ```
 
   Источник: [bufferevent_ssl.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-115) · [LMX adapter: net.lm2:14852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852) · [bufferevent_ssl.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-118) · [LMX adapter: net.lm2:14852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852)
@@ -1207,12 +1207,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949)
+- [`net.event\bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949)
 
   **Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../../docs/core_catalog/bindings/net.lm2#L10949):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
+  net.event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
   ```
 
   Источник: [bufferevent_ssl.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-112) · [LMX adapter: net.lm2:10943](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10943)
@@ -1223,7 +1223,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668)
+- [`net.event\bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668)
 
   Создайте новое событие буфера SSL для отправки его данных через SSL * в socket.
 
@@ -1232,7 +1232,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_openssl_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12668):**
 
   ```lm2
-  net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
+  net.event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
   ```
 
   Источник: [bufferevent_ssl.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-75) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653) · [bufferevent_ssl.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-87) · [LMX adapter: net.lm2:12653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653)
@@ -1243,14 +1243,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708)
+- [`net.event\bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708)
 
   Учитывая одно буферное событие, возвращенное bufferevent_pair_new(), возвращает другое, если оно все еще существует. В противном случае возвращается NULL.
 
   **Форма вызова [`bufferevent_pair_get_partner`](../../docs/core_catalog/bindings/net.lm2#L14708):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_get_partner(input_bev)
+  net.event\libevent\bufferevent_pair_get_partner(input_bev)
   ```
 
   **Реализация C:** [bufferevent_pair.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-340)
@@ -1263,7 +1263,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787)
+- [`net.event\bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787)
 
   Выделите пару связанных буферных событий. События буфера ведут себя так же, как два instance bufferevent_sock, подключенные к противоположным концам пары сокетов(), за исключением того, что внутренняя пара сокетов не выделяется.
 
@@ -1272,7 +1272,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_pair_new`](../../docs/core_catalog/bindings/net.lm2#L12787):**
 
   ```lm2
-  net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
+  net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
   ```
 
   **Реализация C:** [bufferevent_pair.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-115)
@@ -1285,7 +1285,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962)
+- [`net.event\bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962)
 
   Назначьте приоритет буферному событию.
 
@@ -1294,7 +1294,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_priority_set`](../../docs/core_catalog/bindings/net.lm2#L10962):**
 
   ```lm2
-  net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
+  net.event\libevent\bufferevent_priority_set(input_bufev input_pri)
   ```
 
   <details>
@@ -1316,7 +1316,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055)
+- [`net.event\bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055)
 
   Чтение данных из buffer buffer событий.
 
@@ -1325,7 +1325,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_read`](../../docs/core_catalog/bindings/net.lm2#L11055):**
 
   ```lm2
-  net\event\libevent\bufferevent_read(input_bufev input_data input_size)
+  net.event\libevent\bufferevent_read(input_bufev input_data input_size)
   ```
 
   <details>
@@ -1345,7 +1345,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150)
+- [`net.event\bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150)
 
   Считайте данные из buffer bufferevent в evbuffer. Это позволяет избежать копирования memory.
 
@@ -1354,7 +1354,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_read_buffer`](../../docs/core_catalog/bindings/net.lm2#L11150):**
 
   ```lm2
-  net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
+  net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
   ```
 
   **Реализация C:** [bufferevent.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-476)
@@ -1367,14 +1367,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290)
+- [`net.event\bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290)
 
   Установите ограничение размера для одной операции чтения.
 
   **Форма вызова [`bufferevent_set_max_single_read`](../../docs/core_catalog/bindings/net.lm2#L11290):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
+  net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
   ```
 
   <details>
@@ -1396,14 +1396,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297)
+- [`net.event\bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297)
 
   Установите ограничение размера для одной операции записи.
 
   **Форма вызова [`bufferevent_set_max_single_write`](../../docs/core_catalog/bindings/net.lm2#L11297):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
+  net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
   ```
 
   <details>
@@ -1425,14 +1425,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106)
+- [`net.event\bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106)
 
   Установите timeout чтения и записи для буферного события.
 
   **Форма вызова [`bufferevent_set_timeouts`](../../docs/core_catalog/bindings/net.lm2#L11106):**
 
   ```lm2
-  net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
+  net.event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
   ```
 
   <details>
@@ -1458,14 +1458,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870)
+- [`net.event\bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870)
 
   Изменяет callback для буферного события.
 
   **Форма вызова [`bufferevent_setcb`](../../docs/core_catalog/bindings/net.lm2#L10870):**
 
   ```lm2
-  net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
+  net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
   ```
 
   <details>
@@ -1485,14 +1485,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938)
+- [`net.event\bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938)
 
   Изменяет file descriptor, с которым работает буферное событие. Не поддерживается для всех type буферных событий.
 
   **Форма вызова [`bufferevent_setfd`](../../docs/core_catalog/bindings/net.lm2#L10938):**
 
   ```lm2
-  net\event\libevent\bufferevent_setfd(input_bufev input_fd)
+  net.event\libevent\bufferevent_setfd(input_bufev input_fd)
   ```
 
   **Реализация C:** [bufferevent.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-865)
@@ -1505,14 +1505,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975)
+- [`net.event\bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975)
 
   Установите timeout чтения и записи для буферизованного события.
 
   **Форма вызова [`bufferevent_settimeout`](../../docs/core_catalog/bindings/net.lm2#L10975):**
 
   ```lm2
-  net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
+  net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
   ```
 
   <details>
@@ -1532,7 +1532,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092)
+- [`net.event\bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092)
 
   Запустите попытку подключения() с буферным событием на основе socket.
 
@@ -1541,7 +1541,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L11092):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1565,7 +1565,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180)
+- [`net.event\bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180)
 
   Разрешите имя хоста 'hostname' и подключитесь к нему, как в случае с bufferevent_socket_connect().
 
@@ -1583,7 +1583,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_socket_connect_hostname`](../../docs/core_catalog/bindings/net.lm2#L11180):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [bufferevent_sock.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-501)
@@ -1596,7 +1596,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628)
+- [`net.event\bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628)
 
   Создайте новое событие буфера socket поверх существующего socket.
 
@@ -1605,7 +1605,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_socket_new`](../../docs/core_catalog/bindings/net.lm2#L12628):**
 
   ```lm2
-  net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
+  net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
   ```
 
   <details>
@@ -1625,14 +1625,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777)
+- [`net.event\bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777)
 
   Сообщает буферному событию начать повторное согласование SSL.
 
   **Форма вызова [`bufferevent_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L14777):**
 
   ```lm2
-  net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
+  net.event\libevent\bufferevent_ssl_renegotiate(input_bev)
   ```
 
   Источник: [bufferevent_ssl.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-120) · [LMX adapter: net.lm2:14752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent_ssl.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-122) · [LMX adapter: net.lm2:14752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
@@ -1643,14 +1643,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232)
+- [`net.event\bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232)
 
   Запускает callback данных буферного события.
 
   **Форма вызова [`bufferevent_trigger`](../../docs/core_catalog/bindings/net.lm2#L11232):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
+  net.event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
   ```
 
   <details>
@@ -1670,14 +1670,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245)
+- [`net.event\bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245)
 
   Запускает callback события bufferevent.
 
   **Форма вызова [`bufferevent_trigger_event`](../../docs/core_catalog/bindings/net.lm2#L11245):**
 
   ```lm2
-  net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
+  net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
   ```
 
   <details>
@@ -1697,14 +1697,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897)
+- [`net.event\bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897)
 
   Снимите lock буферного события. Не имеет никакого эффекта, если lock не была включена с помощью BEV_OPT_THREADSAFE.
 
   **Форма вызова [`bufferevent_unlock`](../../docs/core_catalog/bindings/net.lm2#L14897):**
 
   ```lm2
-  net\event\libevent\bufferevent_unlock(input_bufev)
+  net.event\libevent\bufferevent_unlock(input_bufev)
   ```
 
   **Реализация C:** [bufferevent.c:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1033)
@@ -1717,7 +1717,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907)
+- [`net.event\bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907)
 
   Запись данных в buffer buffer событий.
 
@@ -1726,7 +1726,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_write`](../../docs/core_catalog/bindings/net.lm2#L10907):**
 
   ```lm2
-  net\event\libevent\bufferevent_write(input_bufev input_data input_size)
+  net.event\libevent\bufferevent_write(input_bufev input_data input_size)
   ```
 
   <details>
@@ -1748,7 +1748,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158)
+- [`net.event\bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158)
 
   Запись данных из evbuffer в buffer bufferevent. В результате evbuffer опустошается.
 
@@ -1757,7 +1757,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`bufferevent_write_buffer`](../../docs/core_catalog/bindings/net.lm2#L11158):**
 
   ```lm2
-  net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
+  net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
   ```
 
   <details>
@@ -1791,7 +1791,7 @@ evbuffer хранит последовательность байтов, а buff
 | `pos`, `ptr`, `position`, `how`, `start`, `end`, `at_front` | Pos/start/end ограничивают поиск или копирование. Ptr_set меняет ptr на position байтов по правилу how. At_front выбирает начало либо конец при freeze/unfreeze. |
 | `n_read_out`, `eol_len_out`, `eol_style`, `fmt`, `varargs`, `ap`, `tag` | Readln возвращает длину строки в n_read_out; search_eol — длину окончания в eol_len_out. Eol_style выбирает окончание строки. Fmt с аргументами задаёт текст; tag маркирует сериализуемый data-buffer. |
 
-- [`net\event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386)
+- [`net.event\evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386)
 
   Добавить данные в конец evbuffer.
 
@@ -1800,7 +1800,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add`](../../docs/core_catalog/bindings/net.lm2#L11386):**
 
   ```lm2
-  net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
+  net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
   ```
 
   <details>
@@ -1820,7 +1820,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015)
+- [`net.event\evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015)
 
   Переместите все данные из одного евбуфера в другой евбуфер.
 
@@ -1829,7 +1829,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_buffer`](../../docs/core_catalog/bindings/net.lm2#L15015):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
+  net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
   ```
 
   <details>
@@ -1851,7 +1851,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023)
+- [`net.event\evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023)
 
   Скопируйте данные из одного евбуфера в другой евбуфер.
 
@@ -1860,7 +1860,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_buffer_reference`](../../docs/core_catalog/bindings/net.lm2#L15023):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
+  net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
   ```
 
   <details>
@@ -1882,7 +1882,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712)
+- [`net.event\evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712)
 
   Добавьте новый callback в evbuffer.
 
@@ -1891,7 +1891,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_cb`](../../docs/core_catalog/bindings/net.lm2#L11712):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
   ```
 
   <details>
@@ -1911,7 +1911,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832)
+- [`net.event\evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832)
 
   Скопируйте данные из файла в evbuffer для записи в socket.
 
@@ -1920,7 +1920,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_file`](../../docs/core_catalog/bindings/net.lm2#L11832):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
+  net.event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
   ```
 
   <details>
@@ -1946,7 +1946,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020)
+- [`net.event\evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020)
 
   Вставьте часть или весь evbuffer_file_segment в конец evbuffer.
 
@@ -1955,7 +1955,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_file_segment`](../../docs/core_catalog/bindings/net.lm2#L12020):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
+  net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
   ```
 
   <details>
@@ -1977,7 +1977,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051)
+- [`net.event\evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051)
 
   Добавить данные из 1 или более iovec в evbuffer.
 
@@ -1986,7 +1986,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_iovec`](../../docs/core_catalog/bindings/net.lm2#L12051):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
+  net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
   ```
 
   <details>
@@ -2006,7 +2006,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_printf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c35aa7a491da2b58)
+- [`net.event\evbuffer_add_printf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_c35aa7a491da2b58)
 
   Добавьте отформатированную string в конец evbuffer.
 
@@ -2035,7 +2035,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422)
+- [`net.event\evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422)
 
   Ссылка на memory в евбуфер без копирования.
 
@@ -2044,7 +2044,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_reference`](../../docs/core_catalog/bindings/net.lm2#L11422):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
+  net.event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
   ```
 
   <details>
@@ -2064,7 +2064,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354)
+- [`net.event\evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354)
 
   Добавьте string в формате va_list в конец evbuffer.
 
@@ -2073,7 +2073,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_add_vprintf`](../../docs/core_catalog/bindings/net.lm2#L11354):**
 
   ```lm2
-  net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
+  net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
   ```
 
   **Реализация C:** [buffer.c:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2849)
@@ -2086,7 +2086,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994)
+- [`net.event\evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994)
 
   Измените flag, установленные для callback в buffer, удалив некоторые
 
@@ -2095,7 +2095,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_cb_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11994):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
+  net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
   ```
 
   **Реализация C:** [buffer.c:3394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3394)
@@ -2108,7 +2108,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003)
+- [`net.event\evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003)
 
   Измените flag, установленные для callback в buffer, добавив дополнительные.
 
@@ -2117,7 +2117,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_cb_set_flags`](../../docs/core_catalog/bindings/net.lm2#L12003):**
 
   ```lm2
-  net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
+  net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
   ```
 
   **Реализация C:** [buffer.c:3382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3382)
@@ -2130,7 +2130,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662)
+- [`net.event\evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662)
 
   Измените flag, установленные для evbuffer, удалив некоторые из них.
 
@@ -2139,7 +2139,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_clear_flags`](../../docs/core_catalog/bindings/net.lm2#L11662):**
 
   ```lm2
-  net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
+  net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
   ```
 
   **Реализация C:** [buffer.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-387)
@@ -2152,7 +2152,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036)
+- [`net.event\evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036)
 
   Зафиксирует ранее зарезервированное пространство.
 
@@ -2161,7 +2161,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_commit_space`](../../docs/core_catalog/bindings/net.lm2#L12036):**
 
   ```lm2
-  net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
+  net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
   ```
 
   <details>
@@ -2187,7 +2187,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877)
+- [`net.event\evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877)
 
   Считайте данные из evbuffer и оставьте buffer без изменений.
 
@@ -2196,7 +2196,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_copyout`](../../docs/core_catalog/bindings/net.lm2#L11877):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
+  net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
   ```
 
   <details>
@@ -2216,7 +2216,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895)
+- [`net.event\evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895)
 
   Считайте данные из середины евбуфера и оставьте buffer без изменений.
 
@@ -2225,7 +2225,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_copyout_from`](../../docs/core_catalog/bindings/net.lm2#L11895):**
 
   ```lm2
-  net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
+  net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
   ```
 
   <details>
@@ -2245,14 +2245,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118)
+- [`net.event\evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118)
 
   Принудительно запускать все callback в evbuffer не сразу после изменения evbuffer, а изнутри event loop.
 
   **Форма вызова [`evbuffer_defer_callbacks`](../../docs/core_catalog/bindings/net.lm2#L12118):**
 
   ```lm2
-  net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
+  net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
   ```
 
   <details>
@@ -2272,7 +2272,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145)
+- [`net.event\evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145)
 
   Удалить указанное количество byte данных из начала evbuffer.
 
@@ -2281,7 +2281,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_drain`](../../docs/core_catalog/bindings/net.lm2#L12145):**
 
   ```lm2
-  net\event\libevent\evbuffer_drain(input_buf input_len)
+  net.event\libevent\evbuffer_drain(input_buf input_len)
   ```
 
   **Реализация C:** [buffer.c:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1106)
@@ -2294,7 +2294,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846)
+- [`net.event\evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846)
 
   Включите блокировку evbuffer, чтобы его можно было безопасно использовать несколькими thread одновременно.
 
@@ -2303,7 +2303,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_enable_locking`](../../docs/core_catalog/bindings/net.lm2#L11846):**
 
   ```lm2
-  net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
+  net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
   ```
 
   <details>
@@ -2323,7 +2323,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132)
+- [`net.event\evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132)
 
   Расширяет доступное пространство в evbuffer.
 
@@ -2332,7 +2332,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_expand`](../../docs/core_catalog/bindings/net.lm2#L12132):**
 
   ```lm2
-  net\event\libevent\evbuffer_expand(input_buf input_datlen)
+  net.event\libevent\evbuffer_expand(input_buf input_datlen)
   ```
 
   <details>
@@ -2352,14 +2352,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791)
+- [`net.event\evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791)
 
   Добавьте callback очистки и argument для callback в evbuffer_file_segment.
 
   **Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../../docs/core_catalog/bindings/net.lm2#L11791):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
+  net.event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
   ```
 
   <details>
@@ -2379,14 +2379,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034)
+- [`net.event\evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034)
 
   Бесплатно evbuffer_file_segment
 
   **Форма вызова [`evbuffer_file_segment_free`](../../docs/core_catalog/bindings/net.lm2#L15034):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_free(input_seg)
+  net.event\libevent\evbuffer_file_segment_free(input_seg)
   ```
 
   <details>
@@ -2406,7 +2406,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601)
+- [`net.event\evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601)
 
   Создайте и верните новый evbuffer_file_segment для чтения данных из файла и отправки их через evbuffer.
 
@@ -2415,7 +2415,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_file_segment_new`](../../docs/core_catalog/bindings/net.lm2#L10601):**
 
   ```lm2
-  net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
+  net.event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
   ```
 
   <details>
@@ -2441,7 +2441,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370)
+- [`net.event\evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370)
 
   Найдите string в evbuffer.
 
@@ -2450,7 +2450,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_find`](../../docs/core_catalog/bindings/net.lm2#L11370):**
 
   ```lm2
-  net\event\libevent\evbuffer_find(input_buffer input_what input_len)
+  net.event\libevent\evbuffer_find(input_buffer input_what input_len)
   ```
 
   **Реализация C:** [buffer.c:2583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2583)
@@ -2463,14 +2463,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959)
+- [`net.event\evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959)
 
   Освободите память для evbuffer.
 
   **Форма вызова [`evbuffer_free`](../../docs/core_catalog/bindings/net.lm2#L14959):**
 
   ```lm2
-  net\event\libevent\evbuffer_free(input_buf)
+  net.event\libevent\evbuffer_free(input_buf)
   ```
 
   **Реализация C:** [buffer.c:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-588)
@@ -2483,7 +2483,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806)
+- [`net.event\evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806)
 
   Предотвратите успешные вызовы, которые изменяют evbuffer. buffer может быть заморожен спереди, сзади или одновременно спереди и сзади.
 
@@ -2492,7 +2492,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_freeze`](../../docs/core_catalog/bindings/net.lm2#L11806):**
 
   ```lm2
-  net\event\libevent\evbuffer_freeze(input_buf input_at_front)
+  net.event\libevent\evbuffer_freeze(input_buf input_at_front)
   ```
 
   <details>
@@ -2512,7 +2512,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447)
+- [`net.event\evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447)
 
   Возвращает количество смежных доступных byte в первой цепочке buffer.
 
@@ -2521,7 +2521,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_get_contiguous_space`](../../docs/core_catalog/bindings/net.lm2#L14447):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_contiguous_space(input_buf)
+  net.event\libevent\evbuffer_get_contiguous_space(input_buf)
   ```
 
   <a id="worked-capi_b4d4af7d8f99346d"></a>
@@ -2530,7 +2530,7 @@ evbuffer хранит последовательность байтов, а buff
   Сверим ответ `evbuffer_get_contiguous_space` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t net\event\libevent\evbuffer_get_contiguous_space(buf)
+  observed :size_t net.event\libevent\evbuffer_get_contiguous_space(buf)
   matches :int (observed = expected)
   ```
 
@@ -2553,7 +2553,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454)
+- [`net.event\evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454)
 
   Возвращает общее количество byte, хранящихся в evbuffer
 
@@ -2562,7 +2562,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_get_length`](../../docs/core_catalog/bindings/net.lm2#L14454):**
 
   ```lm2
-  net\event\libevent\evbuffer_get_length(input_buf)
+  net.event\libevent\evbuffer_get_length(input_buf)
   ```
 
   **Реализация C:** [buffer.c:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-607)
@@ -2575,14 +2575,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965)
+- [`net.event\evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965)
 
   Получите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
   **Форма вызова [`evbuffer_lock`](../../docs/core_catalog/bindings/net.lm2#L14965):**
 
   ```lm2
-  net\event\libevent\evbuffer_lock(input_buf)
+  net.event\libevent\evbuffer_lock(input_buf)
   ```
 
   **Реализация C:** [buffer.c:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-595)
@@ -2595,7 +2595,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286)
+- [`net.event\evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286)
 
   Выделите память для нового evbuffer.
 
@@ -2604,7 +2604,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_new`](../../docs/core_catalog/bindings/net.lm2#L14286):**
 
   ```lm2
-  net\event\libevent\evbuffer_new()
+  net.event\libevent\evbuffer_new()
   ```
 
   **Реализация C:** [buffer.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-362)
@@ -2630,20 +2630,20 @@ evbuffer хранит последовательность байтов, а buff
   MoreSystemsEventSplitLines:
       return: int
       run:
-          buffer :@net\event\libevent\struct_evbuffer net\event\libevent\evbuffer_new()
+          buffer :@net.event\libevent\struct_evbuffer net.event\libevent\evbuffer_new()
           Standard\assert(buffer != 0)
-          Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+          Standard\assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
           length :size_t 0
-          Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
-          Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-          line :@char net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          Standard\assert(net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+          Standard\assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+          line :@char net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
           Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
           Standard\free(line)
-          line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+          line := net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
           Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
           Standard\free(line)
-          Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
-          net\event\libevent\evbuffer_free(buffer)
+          Standard\assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
+          net.event\libevent\evbuffer_free(buffer)
           Standard\puts("buffered lines = alpha, beta; remaining = 0")
           return: 0
   ```
@@ -2652,7 +2652,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_event_split_lines.lm3&lang=ru&ref=main#line-1)
 
-- [`net\event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482)
+- [`net.event\evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482)
 
   function для просмотра данных внутри evbuffer без их удаления или копирования.
 
@@ -2661,7 +2661,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_peek`](../../docs/core_catalog/bindings/net.lm2#L11482):**
 
   ```lm2
-  net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
+  net.event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
   ```
 
   <details>
@@ -2683,7 +2683,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401)
+- [`net.event\evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401)
 
   Добавляет данные в начало evbuffer
 
@@ -2692,7 +2692,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_prepend`](../../docs/core_catalog/bindings/net.lm2#L11401):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
+  net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
   ```
 
   **Реализация C:** [buffer.c:1832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1832)
@@ -2705,7 +2705,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994)
+- [`net.event\evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994)
 
   Добавляет все данные из src evbuffer в начало dst evbuffer.
 
@@ -2714,7 +2714,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_prepend_buffer`](../../docs/core_catalog/bindings/net.lm2#L14994):**
 
   ```lm2
-  net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
+  net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
   ```
 
   **Реализация C:** [buffer.c:1060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1060)
@@ -2727,7 +2727,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088)
+- [`net.event\evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088)
 
   Устанавливает pointer поиска в buffer в положение.
 
@@ -2736,7 +2736,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_ptr_set`](../../docs/core_catalog/bindings/net.lm2#L12088):**
 
   ```lm2
-  net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
+  net.event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
   ```
 
   <details>
@@ -2760,7 +2760,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437)
+- [`net.event\evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437)
 
   Делает данные в начале evbuffer непрерывными.
 
@@ -2769,7 +2769,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_pullup`](../../docs/core_catalog/bindings/net.lm2#L11437):**
 
   ```lm2
-  net\event\libevent\evbuffer_pullup(input_buf input_size)
+  net.event\libevent\evbuffer_pullup(input_buf input_size)
   ```
 
   **Реализация C:** [buffer.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1355)
@@ -2782,7 +2782,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776)
+- [`net.event\evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776)
 
   Прочитайте file descriptor и сохраните результат в evbuffer.
 
@@ -2791,7 +2791,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_read`](../../docs/core_catalog/bindings/net.lm2#L11776):**
 
   ```lm2
-  net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
+  net.event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
   ```
 
   <details>
@@ -2813,7 +2813,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982)
+- [`net.event\evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982)
 
   Устаревший псевдоним для evbuffer_readln(buffer, NULL, EVBUFFER_EOL_ANY).
 
@@ -2822,7 +2822,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_readline`](../../docs/core_catalog/bindings/net.lm2#L14982):**
 
   ```lm2
-  net\event\libevent\evbuffer_readline(input_buffer)
+  net.event\libevent\evbuffer_readline(input_buffer)
   ```
 
   <details>
@@ -2845,7 +2845,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964)
+- [`net.event\evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964)
 
   Прочитайте одну строку из evbuffer.
 
@@ -2854,7 +2854,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_readln`](../../docs/core_catalog/bindings/net.lm2#L11964):**
 
   ```lm2
-  net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
+  net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
   ```
 
   <details>
@@ -2874,7 +2874,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862)
+- [`net.event\evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862)
 
   Считайте данные из evbuffer и очистите прочитанные byte.
 
@@ -2883,7 +2883,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_remove`](../../docs/core_catalog/bindings/net.lm2#L11862):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
+  net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
   ```
 
   <details>
@@ -2905,7 +2905,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104)
+- [`net.event\evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104)
 
   Считайте данные из евбуфера в другой евбуфер, сливая byte из исходного buffer. Эта function позволяет избежать операций копирования, насколько это возможно.
 
@@ -2914,7 +2914,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_remove_buffer`](../../docs/core_catalog/bindings/net.lm2#L12104):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
+  net.event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
   ```
 
   <details>
@@ -2936,7 +2936,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696)
+- [`net.event\evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696)
 
   Удалите callback из evbuffer, учитывая function и argument, использованные для его добавления.
 
@@ -2945,7 +2945,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_remove_cb`](../../docs/core_catalog/bindings/net.lm2#L11696):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
   ```
 
   **Реализация C:** [buffer.c:3365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3365)
@@ -2958,7 +2958,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978)
+- [`net.event\evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978)
 
   Удалить callback из евбуфера, учитывая handle, возвращенный из evbuffer_add_cb.
 
@@ -2967,7 +2967,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_remove_cb_entry`](../../docs/core_catalog/bindings/net.lm2#L11978):**
 
   ```lm2
-  net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
+  net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
   ```
 
   <details>
@@ -2987,7 +2987,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457)
+- [`net.event\evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457)
 
   Резервирует место в последней цепочке или цепочках евбуфера.
 
@@ -2996,7 +2996,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_reserve_space`](../../docs/core_catalog/bindings/net.lm2#L11457):**
 
   ```lm2
-  net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
+  net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
   ```
 
   <details>
@@ -3027,7 +3027,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338)
+- [`net.event\evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338)
 
   Найдите string в evbuffer.
 
@@ -3036,7 +3036,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_search`](../../docs/core_catalog/bindings/net.lm2#L11338):**
 
   ```lm2
-  net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
+  net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
   ```
 
   **Реализация C:** [buffer.c:2720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2720)
@@ -3049,7 +3049,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070)
+- [`net.event\evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070)
 
   Найдите строку конца строки в evbuffer.
 
@@ -3058,7 +3058,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_search_eol`](../../docs/core_catalog/bindings/net.lm2#L12070):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
+  net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
   ```
 
   **Реализация C:** [buffer.c:1602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1602)
@@ -3071,7 +3071,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319)
+- [`net.event\evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319)
 
   Поиск string внутри части evbuffer.
 
@@ -3080,7 +3080,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_search_range`](../../docs/core_catalog/bindings/net.lm2#L11319):**
 
   ```lm2
-  net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
+  net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
   ```
 
   **Реализация C:** [buffer.c:2726](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2726)
@@ -3093,7 +3093,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670)
+- [`net.event\evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670)
 
   Измените flag, установленные для evbuffer, добавив дополнительные.
 
@@ -3102,7 +3102,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_set_flags`](../../docs/core_catalog/bindings/net.lm2#L11670):**
 
   ```lm2
-  net\event\libevent\evbuffer_set_flags(input_buf input_flags)
+  net.event\libevent\evbuffer_set_flags(input_buf input_flags)
   ```
 
   **Реализация C:** [buffer.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-378)
@@ -3115,7 +3115,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729)
+- [`net.event\evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729)
 
   Замените все callback в evbuffer одним новым callback или удалите их.
 
@@ -3124,7 +3124,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_setcb`](../../docs/core_catalog/bindings/net.lm2#L11729):**
 
   ```lm2
-  net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
+  net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
   ```
 
   <details>
@@ -3146,7 +3146,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814)
+- [`net.event\evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814)
 
   Повторно включите вызовы, которые изменяют evbuffer.
 
@@ -3155,7 +3155,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_unfreeze`](../../docs/core_catalog/bindings/net.lm2#L11814):**
 
   ```lm2
-  net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
+  net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
   ```
 
   **Реализация C:** [buffer.c:3418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3418)
@@ -3168,14 +3168,14 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971)
+- [`net.event\evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971)
 
   Снимите lock evbuffer. Не имеет никакого эффекта, если lock не была включена с помощью evbuffer_enable_locking.
 
   **Форма вызова [`evbuffer_unlock`](../../docs/core_catalog/bindings/net.lm2#L14971):**
 
   ```lm2
-  net\event\libevent\evbuffer_unlock(input_buf)
+  net.event\libevent\evbuffer_unlock(input_buf)
   ```
 
   **Реализация C:** [buffer.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-601)
@@ -3188,7 +3188,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743)
+- [`net.event\evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743)
 
   Запишите содержимое evbuffer в file descriptor.
 
@@ -3197,7 +3197,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_write`](../../docs/core_catalog/bindings/net.lm2#L11743):**
 
   ```lm2
-  net\event\libevent\evbuffer_write(input_buffer input_fd)
+  net.event\libevent\evbuffer_write(input_buffer input_fd)
   ```
 
   <details>
@@ -3219,7 +3219,7 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759)
+- [`net.event\evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759)
 
   Запишите часть содержимого evbuffer в file descriptor.
 
@@ -3228,7 +3228,7 @@ evbuffer хранит последовательность байтов, а buff
   **Форма вызова [`evbuffer_write_atmost`](../../docs/core_catalog/bindings/net.lm2#L11759):**
 
   ```lm2
-  net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
+  net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
   ```
 
   <details>
@@ -3250,12 +3250,12 @@ evbuffer хранит последовательность байтов, а buff
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622)
+- [`net.event\evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622)
 
   **Форма вызова [`evtag_marshal_buffer`](../../docs/core_catalog/bindings/net.lm2#L11622):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
+  net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
   ```
 
   **Реализация C:** [event_tagging.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-271)
@@ -3275,10 +3275,10 @@ evbuffer хранит последовательность байтов, а buff
 
 ```lm2
 BytesQueued:
-    const: queue :@net\event\libevent\struct_evbuffer
+    const: queue :@net.event\libevent\struct_evbuffer
     return: size_t
     run:
-        return: net\event\libevent\evbuffer_get_length(queue)
+        return: net.event\libevent\evbuffer_get_length(queue)
 ```
 
 В очереди 3 байта. Запрос длины оставляет их доступными для последующего чтения.

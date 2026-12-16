@@ -3,15 +3,15 @@
 
 C99Signatures_documents_yxml:
     Facades:
-        yxml_eof :: document\markup\yxml\case\ref_yxml_t\arg1_to_yxml_ret_t
-        yxml_init :: document\markup\yxml\case\mixed_ref_yxml_t_ref__size_t\arg1_arg2_arg3_to_void
-        yxml_parse :: document\markup\yxml\case\mixed_ref_yxml_t_int\arg1_arg2_to_yxml_ret_t
-        yxml_symlen :: document\markup\yxml\case\mixed_ref_yxml_t_const_char_ptr\xs_to_size_t
+        yxml_eof :: document.markup\yxml\case\ref_yxml_t\arg1_to_yxml_ret_t
+        yxml_init :: document.markup\yxml\case\mixed_ref_yxml_t_ref__size_t\arg1_arg2_arg3_to_void
+        yxml_parse :: document.markup\yxml\case\mixed_ref_yxml_t_int\arg1_arg2_to_yxml_ret_t
+        yxml_symlen :: document.markup\yxml\case\mixed_ref_yxml_t_const_char_ptr\xs_to_size_t
     Native:
-        yxml_eof :: document\markup\yxml\case\ref_yxml_t\arg1_to_yxml_ret_t
-        yxml_init :: document\markup\yxml\case\mixed_ref_yxml_t_ref__size_t\arg1_arg2_arg3_to_void
-        yxml_parse :: document\markup\yxml\case\mixed_ref_yxml_t_int\arg1_arg2_to_yxml_ret_t
-        yxml_symlen :: document\markup\yxml\case\mixed_ref_yxml_t_const_char_ptr\xs_to_size_t
+        yxml_eof :: document.markup\yxml\case\ref_yxml_t\arg1_to_yxml_ret_t
+        yxml_init :: document.markup\yxml\case\mixed_ref_yxml_t_ref__size_t\arg1_arg2_arg3_to_void
+        yxml_parse :: document.markup\yxml\case\mixed_ref_yxml_t_int\arg1_arg2_to_yxml_ret_t
+        yxml_symlen :: document.markup\yxml\case\mixed_ref_yxml_t_const_char_ptr\xs_to_size_t
 
 C99SignatureIndex_documents_yxml:
     format :[]char "lmx.named-c-contracts.v1"

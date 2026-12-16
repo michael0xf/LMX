@@ -32,8 +32,8 @@ C99Help_knowledge_extra_libxls:
     ---
     Fixture:
         entry :[]char "capi_ae34785fdcd44863"
-        adapter :[]char "document\\sheet\\xls_getColor"
-        call :[]char "document\\sheet\\xls_getColor"
+        adapter :[]char "document.sheet\\xls_getColor"
+        call :[]char "document.sheet\\xls_getColor"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "color"
@@ -46,11 +46,11 @@ C99Help_knowledge_extra_libxls:
     ---
     Examples:
         usage:
-            const: color :document\sheet\libxls\WORD
-            def :document\sheet\libxls\WORD
-            return: document\sheet\libxls\DWORD
+            const: color :document.sheet\libxls\WORD
+            def :document.sheet\libxls\WORD
+            return: document.sheet\libxls\DWORD
             run:
-                return: document\sheet\xls_getColor(color def)
+                return: document.sheet\xls_getColor(color def)
     ---
     Tests:
         file :[]char "knowledge_extra_libxls.help.lm2"
@@ -60,13 +60,13 @@ C99Help_knowledge_extra_libxls:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Map palette index 8 to black RGB value 0."
         behavior:
-            const: color :document\sheet\libxls\WORD
-            def :document\sheet\libxls\WORD
+            const: color :document.sheet\libxls\WORD
+            def :document.sheet\libxls\WORD
             return: int
             check:
-                const: input00_00 :document\sheet\libxls\WORD color
-                input00_01 :document\sheet\libxls\WORD def
-                actual00 :document\sheet\libxls\DWORD C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
+                const: input00_00 :document.sheet\libxls\WORD color
+                input00_01 :document.sheet\libxls\WORD def
+                actual00 :document.sheet\libxls\DWORD C99Help_knowledge_extra_libxls\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (0)
                     return: 0
                 return: 1

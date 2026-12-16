@@ -6,7 +6,7 @@ Data over audio — the Quiet library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\modem`.
+Group: `audio.modem`.
 
 An audio modem carries byte frames as sound. A profile specifies modulation and coding parameters; the encoder accepts bytes and emits samples, while the decoder accepts samples and emits recovered frames. Both objects retain state between blocks.
 
@@ -34,12 +34,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 | `sample_rate` | Audio sample rate in Hz. |
 | `sec`, `nano` | Wait timeout: seconds and nanoseconds. |
 
-- [`audio\modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56528)
+- [`audio.modem\constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56528)
 
   **Call shape [`constrained_write`](../../docs/core_catalog/bindings/audio.lm2#L56528):**
 
   ```lm2
-  audio\modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
+  audio.modem\quiet\constrained_write(input_src input_src_len input_dst input_dest_len)
   ```
 
   **C implementation:** [utility.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-29)
@@ -52,12 +52,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583)
+- [`audio.modem\demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583)
 
   **Call shape [`demodulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56583):**
 
   ```lm2
-  audio\modem\quiet\demodulator_create(input_opt)
+  audio.modem\quiet\demodulator_create(input_opt)
   ```
 
   **C implementation:** [demodulator.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-3)
@@ -70,12 +70,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649)
+- [`audio.modem\demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649)
 
   **Call shape [`demodulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56649):**
 
   ```lm2
-  audio\modem\quiet\demodulator_destroy(input_d)
+  audio.modem\quiet\demodulator_destroy(input_d)
   ```
 
   **C implementation:** [demodulator.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-83)
@@ -88,12 +88,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175)
+- [`audio.modem\demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175)
 
   **Call shape [`demodulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56175):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush(input_d input_symbols)
+  audio.modem\quiet\demodulator_flush(input_d input_symbols)
   ```
 
   **C implementation:** [demodulator.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-69)
@@ -106,12 +106,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572)
+- [`audio.modem\demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572)
 
   **Call shape [`demodulator_flush_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56572):**
 
   ```lm2
-  audio\modem\quiet\demodulator_flush_symbol_len(input_d)
+  audio.modem\quiet\demodulator_flush_symbol_len(input_d)
   ```
 
   **C implementation:** [demodulator.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-61)
@@ -124,12 +124,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163)
+- [`audio.modem\demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163)
 
   **Call shape [`demodulator_recv`](../../docs/core_catalog/bindings/audio.lm2#L56163):**
 
   ```lm2
-  audio\modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
+  audio.modem\quiet\demodulator_recv(input_d input_samples input_sample_len input_symbols)
   ```
 
   **C implementation:** [demodulator.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdemodulator.c&lang=en#line-28)
@@ -142,12 +142,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189)
+- [`audio.modem\encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189)
 
   **Call shape [`encoder_fillsymbols`](../../docs/core_catalog/bindings/audio.lm2#L56189):**
 
   ```lm2
-  audio\modem\quiet\encoder_fillsymbols(input_e input_requested_length)
+  audio.modem\quiet\encoder_fillsymbols(input_e input_requested_length)
   ```
 
   **C implementation:** [encoder.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-323)
@@ -160,12 +160,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660)
+- [`audio.modem\encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660)
 
   **Call shape [`encoder_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L56660):**
 
   ```lm2
-  audio\modem\quiet\encoder_is_assembled(input_e)
+  audio.modem\quiet\encoder_is_assembled(input_e)
   ```
 
   **C implementation:** [encoder.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-199)
@@ -178,12 +178,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053)
+- [`audio.modem\encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053)
 
   **Call shape [`encoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56053):**
 
   ```lm2
-  audio\modem\quiet\encoder_modem_create(input_opt input_e)
+  audio.modem\quiet\encoder_modem_create(input_opt input_e)
   ```
 
   **C implementation:** [encoder.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-39)
@@ -196,12 +196,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061)
+- [`audio.modem\encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061)
 
   **Call shape [`encoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56061):**
 
   ```lm2
-  audio\modem\quiet\encoder_ofdm_create(input_opt input_e)
+  audio.modem\quiet\encoder_ofdm_create(input_opt input_e)
   ```
 
   **C implementation:** [encoder.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-3)
@@ -214,12 +214,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594)
+- [`audio.modem\modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594)
 
   **Call shape [`modulator_create`](../../docs/core_catalog/bindings/audio.lm2#L56594):**
 
   ```lm2
-  audio\modem\quiet\modulator_create(input_opt)
+  audio.modem\quiet\modulator_create(input_opt)
   ```
 
   **C implementation:** [modulator.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-3)
@@ -232,12 +232,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680)
+- [`audio.modem\modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680)
 
   **Call shape [`modulator_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56680):**
 
   ```lm2
-  audio\modem\quiet\modulator_destroy(input_m)
+  audio.modem\quiet\modulator_destroy(input_m)
   ```
 
   **C implementation:** [modulator.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-114)
@@ -250,14 +250,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208)
+- [`audio.modem\modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208)
 
   modulator_emit assumes that samples is large enough to store symbol_len * samples_per_symbol samples returns number of samples written to *samples
 
   **Call shape [`modulator_emit`](../../docs/core_catalog/bindings/audio.lm2#L56208):**
 
   ```lm2
-  audio\modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
+  audio.modem\quiet\modulator_emit(input_m input_symbols input_symbol_len input_samples)
   ```
 
   **C implementation:** [modulator.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-50)
@@ -270,12 +270,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221)
+- [`audio.modem\modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221)
 
   **Call shape [`modulator_flush`](../../docs/core_catalog/bindings/audio.lm2#L56221):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush(input_m input_samples)
+  audio.modem\quiet\modulator_flush(input_m input_samples)
   ```
 
   **C implementation:** [modulator.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-87)
@@ -288,12 +288,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671)
+- [`audio.modem\modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671)
 
   **Call shape [`modulator_flush_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56671):**
 
   ```lm2
-  audio\modem\quiet\modulator_flush_sample_len(input_m)
+  audio.modem\quiet\modulator_flush_sample_len(input_m)
   ```
 
   **C implementation:** [modulator.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-79)
@@ -306,12 +306,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686)
+- [`audio.modem\modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686)
 
   **Call shape [`modulator_reset`](../../docs/core_catalog/bindings/audio.lm2#L56686):**
 
   ```lm2
-  audio\modem\quiet\modulator_reset(input_m)
+  audio.modem\quiet\modulator_reset(input_m)
   ```
 
   **C implementation:** [modulator.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-105)
@@ -324,12 +324,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086)
+- [`audio.modem\modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086)
 
   **Call shape [`modulator_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56086):**
 
   ```lm2
-  audio\modem\quiet\modulator_sample_len(input_m input_symbol_len)
+  audio.modem\quiet\modulator_sample_len(input_m input_symbol_len)
   ```
 
   **C implementation:** [modulator.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-31)
@@ -342,12 +342,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074)
+- [`audio.modem\modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074)
 
   **Call shape [`modulator_symbol_len`](../../docs/core_catalog/bindings/audio.lm2#L56074):**
 
   ```lm2
-  audio\modem\quiet\modulator_symbol_len(input_m input_sample_len)
+  audio.modem\quiet\modulator_symbol_len(input_m input_sample_len)
   ```
 
   **C implementation:** [modulator.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fmodulator.c&lang=en#line-39)
@@ -360,7 +360,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402)
+- [`audio.modem\quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402)
 
   Clamp frame length to largest possible for sample length
 
@@ -369,7 +369,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_clamp_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56402):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
+  audio.modem\quiet\quiet_encoder_clamp_frame_len(input_e input_sample_len)
   ```
 
   **C implementation:** [encoder.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-143)
@@ -382,14 +382,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785)
+- [`audio.modem\quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785)
 
   Close encoder
 
   **Call shape [`quiet_encoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56785):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_close(input_e)
+  audio.modem\quiet\quiet_encoder_close(input_e)
   ```
 
   **C implementation:** [encoder.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-243)
@@ -402,7 +402,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118)
+- [`audio.modem\quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118)
 
   Create encoder
 
@@ -411,7 +411,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56118):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
+  audio.modem\quiet\quiet_encoder_create(input_opt input_sample_rate)
   ```
 
   **C implementation:** [encoder.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-83)
@@ -424,14 +424,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793)
+- [`audio.modem\quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793)
 
   Destroy encoder
 
   **Call shape [`quiet_encoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56793):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_destroy(input_e)
+  audio.modem\quiet\quiet_encoder_destroy(input_e)
   ```
 
   **C implementation:** [encoder.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-489)
@@ -444,7 +444,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369)
+- [`audio.modem\quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369)
 
   Emit samples foo bar baz qux quuux
 
@@ -463,7 +463,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_emit`](../../docs/core_catalog/bindings/audio.lm2#L56369):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
+  audio.modem\quiet\quiet_encoder_emit(input_e input_samplebuf input_samplebuf_len)
   ```
 
   **C implementation:** [encoder.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-374)
@@ -476,7 +476,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629)
+- [`audio.modem\quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629)
 
   Retrieve encoder frame length
 
@@ -486,7 +486,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L56629):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_get_frame_len(input_e)
+  audio.modem\quiet\quiet_encoder_get_frame_len(input_e)
   ```
 
   **C implementation:** [encoder.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-139)
@@ -499,7 +499,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002)
+- [`audio.modem\quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002)
 
   Get encoder profile from file
 
@@ -509,7 +509,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L56002):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
+  audio.modem\quiet\quiet_encoder_profile_file(input_f input_profilename)
   ```
 
   **C implementation:** [profile.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-150)
@@ -522,7 +522,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905)
+- [`audio.modem\quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905)
 
   Get encoder profile from filename
 
@@ -532,7 +532,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55905):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
+  audio.modem\quiet\quiet_encoder_profile_filename(input_fname input_profilename)
   ```
 
   <a id="worked-capi_7b5d017764978fc6"></a>
@@ -541,7 +541,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   Save the address returned by `quiet_encoder_profile_filename` and check it before accessing the data.
 
   ```lm2
-  address :@audio\modem\quiet\quiet_encoder_options audio\modem\quiet\quiet_encoder_profile_filename(fname profilename)
+  address :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet\quiet_encoder_profile_filename(fname profilename)
   hasAddress :int (address != 0)
   ```
 
@@ -557,7 +557,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933)
+- [`audio.modem\quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933)
 
   Get encoder profile from string
 
@@ -567,7 +567,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55933):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
+  audio.modem\quiet\quiet_encoder_profile_str(input_input input_profilename)
   ```
 
   **C implementation:** [profile.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-179)
@@ -580,12 +580,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382)
+- [`audio.modem\quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382)
 
   **Call shape [`quiet_encoder_sample_len`](../../docs/core_catalog/bindings/audio.lm2#L56382):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
+  audio.modem\quiet\quiet_encoder_sample_len(input_e input_data_len)
   ```
 
   **C implementation:** [encoder.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-293)
@@ -598,7 +598,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338)
+- [`audio.modem\quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338)
 
   Send a single frame
 
@@ -608,7 +608,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
   **Call shape [`quiet_encoder_send`](../../docs/core_catalog/bindings/audio.lm2#L56338):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_send(input_e input_buf input_len)
+  audio.modem\quiet\quiet_encoder_send(input_e input_buf input_len)
   ```
 
   **C implementation:** [encoder.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-210)
@@ -635,41 +635,41 @@ Payload size and profile parameters define the frame. Supply data to the encoder
       return: int
       run:
           const: profile :@char QuietProfiles\audible
-          eo :@audio\modem\quiet\quiet_encoder_options audio\modem\quiet_encoder_profile_str(profile "audible")
-          decoder_options :@audio\modem\quiet\quiet_decoder_options audio\modem\quiet_decoder_profile_str(profile "audible")
+          eo :@audio.modem\quiet\quiet_encoder_options audio.modem\quiet_encoder_profile_str(profile "audible")
+          decoder_options :@audio.modem\quiet\quiet_decoder_options audio.modem\quiet_decoder_profile_str(profile "audible")
           Standard\assert(eo != 0 && decoder_options != 0)
-          encoder :@audio\modem\quiet\quiet_encoder audio\modem\quiet_encoder_create(eo 44100)
-          decoder :@audio\modem\quiet\quiet_decoder audio\modem\quiet_decoder_create(decoder_options 44100)
+          encoder :@audio.modem\quiet\quiet_encoder audio.modem\quiet_encoder_create(eo 44100)
+          decoder :@audio.modem\quiet\quiet_decoder audio.modem\quiet_decoder_create(decoder_options 44100)
           Standard\assert(encoder != 0 && decoder != 0)
-          audio\modem\quiet_decoder_set_nonblocking(decoder)
-          Standard\assert(audio\modem\quiet_encoder_send(encoder "LMX" 3) = 3)
-          audio\modem\quiet_encoder_close(encoder)
+          audio.modem\quiet_decoder_set_nonblocking(decoder)
+          Standard\assert(audio.modem\quiet_encoder_send(encoder "LMX" 3) = 3)
+          audio.modem\quiet_encoder_close(encoder)
           samples :[1024]float
           int:
               blocks := 0
               emitting := 1
           while: emitting
-              count :ssize_t audio\modem\quiet_encoder_emit(encoder @samples[0] 1024)
+              count :ssize_t audio.modem\quiet_encoder_emit(encoder @samples[0] 1024)
               blocks := blocks + 1
               Standard\assert(count >= 0 && blocks < 1000)
               if: count = 0
                   emitting := 0
               else:
-                  Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] count) = count)
+                  Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] count) = count)
           sample :size_t 0
           while: sample < length(@samples)
               samples[sample] := 0
               sample := sample + 1
           i :int 0
           while: i < 4
-              Standard\assert(audio\modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
+              Standard\assert(audio.modem\quiet_decoder_consume(decoder @samples[0] 1024) = 1024)
               i := i + 1
-          audio\modem\quiet_decoder_flush(decoder)
+          audio.modem\quiet_decoder_flush(decoder)
           message :[16]uint8_t
-          Standard\assert(audio\modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
+          Standard\assert(audio.modem\quiet_decoder_recv(decoder @message[0] 16) = 3)
           Standard\assert(Standard\memcmp(@message[0] "LMX" 3) = 0)
-          audio\modem\quiet_decoder_destroy(decoder)
-          audio\modem\quiet_encoder_destroy(encoder)
+          audio.modem\quiet_decoder_destroy(decoder)
+          audio.modem\quiet_encoder_destroy(encoder)
           Standard\free(decoder_options)
           Standard\free(eo)
           Standard\puts("PCM modem round trip = LMX (3 bytes)")
@@ -680,14 +680,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_pcm_message_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`audio\modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56420)
+- [`audio.modem\quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56420)
 
   Set blocking mode of quiet_encoder_send
 
   **Call shape [`quiet_encoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56420):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
+  audio.modem\quiet\quiet_encoder_set_blocking(input_e input_sec input_nano)
   ```
 
   **C implementation:** [encoder.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-187)
@@ -700,7 +700,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7)
+- [`audio.modem\quiet_encoder_set_emit_blocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_92bd1a36c7925ba7)
 
   Set blocking mode of quiet_encoder_emit
 
@@ -714,7 +714,7 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1)
+- [`audio.modem\quiet_encoder_set_emit_nonblocking`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f012e4e3e11e5ee1)
 
   Set nonblocking mode of quiet_encoder_emit
 
@@ -728,14 +728,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801)
+- [`audio.modem\quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801)
 
   Set nonblocking mode of quiet_encoder_send
 
   **Call shape [`quiet_encoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56801):**
 
   ```lm2
-  audio\modem\quiet\quiet_encoder_set_nonblocking(input_e)
+  audio.modem\quiet\quiet_encoder_set_nonblocking(input_e)
   ```
 
   **C implementation:** [encoder.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fencoder.c&lang=en#line-193)
@@ -748,14 +748,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512)
+- [`audio.modem\ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512)
 
   must be called with lock held
 
   **Call shape [`ring_set_writer_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56512):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
+  audio.modem\quiet\ring_set_writer_blocking(input_r input_sec input_nano)
   ```
 
   **C implementation:** [ring_blocking.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-117)
@@ -768,14 +768,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867)
+- [`audio.modem\ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867)
 
   must be called with lock held
 
   **Call shape [`ring_set_writer_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56867):**
 
   ```lm2
-  audio\modem\quiet\ring_set_writer_nonblocking(input_r)
+  audio.modem\quiet\ring_set_writer_nonblocking(input_r)
   ```
 
   **C implementation:** [ring_blocking.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-122)
@@ -788,14 +788,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436)
+- [`audio.modem\ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436)
 
   must be called with lock held
 
   **Call shape [`ring_write`](../../docs/core_catalog/bindings/audio.lm2#L56436):**
 
   ```lm2
-  audio\modem\quiet\ring_write(input_r input_buf input_len)
+  audio.modem\quiet\ring_write(input_r input_buf input_len)
   ```
 
   **C implementation — source variants:** [ring.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-37) · [ring_atomic.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-40) · [ring_blocking.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-127)
@@ -808,12 +808,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444)
+- [`audio.modem\ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444)
 
   **Call shape [`ring_write_partial`](../../docs/core_catalog/bindings/audio.lm2#L56444):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial(input_r input_buf input_len)
+  audio.modem\quiet\ring_write_partial(input_r input_buf input_len)
   ```
 
   **C implementation — source variants:** [ring.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-148) · [ring_atomic.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-176) · [ring_blocking.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-247)
@@ -826,12 +826,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823)
+- [`audio.modem\ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823)
 
   **Call shape [`ring_write_partial_commit`](../../docs/core_catalog/bindings/audio.lm2#L56823):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_commit(input_r)
+  audio.modem\quiet\ring_write_partial_commit(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-173) · [ring_atomic.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-201) · [ring_blocking.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-272)
@@ -844,14 +844,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474)
+- [`audio.modem\ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474)
 
   must be called with lock held
 
   **Call shape [`ring_write_partial_init`](../../docs/core_catalog/bindings/audio.lm2#L56474):**
 
   ```lm2
-  audio\modem\quiet\ring_write_partial_init(input_r input_len)
+  audio.modem\quiet\ring_write_partial_init(input_r input_len)
   ```
 
   **C implementation — source variants:** [ring.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-115) · [ring_atomic.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-140) · [ring_blocking.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-193)
@@ -864,14 +864,14 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876)
+- [`audio.modem\ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876)
 
   lock functions ring_atomic supports one reader and one writer simultaneously without any locking if there will be more than 1 simultaneous writers, then every writer must use ring_writer_lock/ring_writer_unlock if there will be more than 1 simultaneous readers, then every reader must use ring_reader_lock/ring_reader_unlock
 
   **Call shape [`ring_writer_lock`](../../docs/core_catalog/bindings/audio.lm2#L56876):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_lock(input_r)
+  audio.modem\quiet\ring_writer_lock(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-216) · [ring_atomic.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-238) · [ring_blocking.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-371)
@@ -884,12 +884,12 @@ Payload size and profile parameters define the frame. Supply data to the encoder
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882)
+- [`audio.modem\ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882)
 
   **Call shape [`ring_writer_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56882):**
 
   ```lm2
-  audio\modem\quiet\ring_writer_unlock(input_r)
+  audio.modem\quiet\ring_writer_unlock(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-220) · [ring_atomic.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-242) · [ring_blocking.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-375)
@@ -909,10 +909,10 @@ A message contains 60 bytes. Ask the configured Quiet encoder how many payload b
 
 ```lm2
 FitsOneFrame:
-    const: encoder :@audio\modem\quiet\quiet_encoder
+    const: encoder :@audio.modem\quiet\quiet_encoder
     return: int
     run:
-        capacity :size_t audio\modem\quiet\quiet_encoder_get_frame_len(encoder)
+        capacity :size_t audio.modem\quiet\quiet_encoder_get_frame_len(encoder)
         return: capacity >= 60
 ```
 
@@ -937,12 +937,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 | `header`, `header_valid`, `payload_valid`, `stats` | Header, validation flags and received-frame statistics. |
 | `sec`, `nano` | Wait timeout in seconds and nanoseconds. |
 
-- [`audio\modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56640)
+- [`audio.modem\decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56640)
 
   **Call shape [`decoder_max_len`](../../docs/core_catalog/bindings/audio.lm2#L56640):**
 
   ```lm2
-  audio\modem\quiet\decoder_max_len(input_d)
+  audio.modem\quiet\decoder_max_len(input_d)
   ```
 
   **C implementation:** [decoder.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-492)
@@ -955,12 +955,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032)
+- [`audio.modem\decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032)
 
   **Call shape [`decoder_modem_create`](../../docs/core_catalog/bindings/audio.lm2#L56032):**
 
   ```lm2
-  audio\modem\quiet\decoder_modem_create(input_opt input_d)
+  audio.modem\quiet\decoder_modem_create(input_opt input_d)
   ```
 
   **C implementation:** [decoder.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-185)
@@ -973,12 +973,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040)
+- [`audio.modem\decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040)
 
   **Call shape [`decoder_ofdm_create`](../../docs/core_catalog/bindings/audio.lm2#L56040):**
 
   ```lm2
-  audio\modem\quiet\decoder_ofdm_create(input_opt input_d)
+  audio.modem\quiet\decoder_ofdm_create(input_opt input_d)
   ```
 
   **C implementation:** [decoder.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-151)
@@ -991,12 +991,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552)
+- [`audio.modem\decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552)
 
   **Call shape [`decoder_on_decode`](../../docs/core_catalog/bindings/audio.lm2#L56552):**
 
   ```lm2
-  audio\modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
+  audio.modem\quiet\decoder_on_decode(input_header input_header_valid input_payload input_payload_len input_payload_valid input_stats input_dvoid)
   ```
 
   **C implementation:** [decoder.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-111)
@@ -1009,7 +1009,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617)
+- [`audio.modem\quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617)
 
   Return number of failed frames
 
@@ -1018,7 +1018,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_checksum_fails`](../../docs/core_catalog/bindings/audio.lm2#L56617):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_checksum_fails(input_d)
+  audio.modem\quiet\quiet_decoder_checksum_fails(input_d)
   ```
 
   **C implementation:** [decoder.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-3)
@@ -1031,14 +1031,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726)
+- [`audio.modem\quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726)
 
   Close decoder
 
   **Call shape [`quiet_decoder_close`](../../docs/core_catalog/bindings/audio.lm2#L56726):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_close(input_d)
+  audio.modem\quiet\quiet_decoder_close(input_d)
   ```
 
   **C implementation:** [decoder.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-686)
@@ -1051,7 +1051,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241)
+- [`audio.modem\quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241)
 
   Feed received sound samples to decoder
 
@@ -1060,7 +1060,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_consume`](../../docs/core_catalog/bindings/audio.lm2#L56241):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
+  audio.modem\quiet\quiet_decoder_consume(input_d input_samplebuf input_sample_len)
   ```
 
   **C implementation:** [decoder.c:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-500)
@@ -1073,7 +1073,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260)
+- [`audio.modem\quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260)
 
   Fetch stats from last call to quiet_decoder_consume
 
@@ -1083,7 +1083,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_consume_stats`](../../docs/core_catalog/bindings/audio.lm2#L56260):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
+  audio.modem\quiet\quiet_decoder_consume_stats(input_d input_num_frames)
   ```
 
   **C implementation:** [decoder.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-360)
@@ -1096,7 +1096,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102)
+- [`audio.modem\quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102)
 
   Create decoder
 
@@ -1105,7 +1105,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_create`](../../docs/core_catalog/bindings/audio.lm2#L56102):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
+  audio.modem\quiet\quiet_decoder_create(input_opt input_sample_rate)
   ```
 
   **C implementation:** [decoder.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-229)
@@ -1118,14 +1118,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734)
+- [`audio.modem\quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734)
 
   Destroy decoder
 
   **Call shape [`quiet_decoder_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56734):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_destroy(input_d)
+  audio.modem\quiet\quiet_decoder_destroy(input_d)
   ```
 
   **C implementation:** [decoder.c:698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-698)
@@ -1138,14 +1138,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741)
+- [`audio.modem\quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741)
 
   Disable stats collection
 
   **Call shape [`quiet_decoder_disable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56741):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_disable_stats(input_d)
+  audio.modem\quiet\quiet_decoder_disable_stats(input_d)
   ```
 
   **C implementation:** [decoder.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-327)
@@ -1158,14 +1158,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750)
+- [`audio.modem\quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750)
 
   Enable stats collection
 
   **Call shape [`quiet_decoder_enable_stats`](../../docs/core_catalog/bindings/audio.lm2#L56750):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_enable_stats(input_d)
+  audio.modem\quiet\quiet_decoder_enable_stats(input_d)
   ```
 
   **C implementation:** [decoder.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-310)
@@ -1178,14 +1178,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759)
+- [`audio.modem\quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759)
 
   Flush existing state through decoder
 
   **Call shape [`quiet_decoder_flush`](../../docs/core_catalog/bindings/audio.lm2#L56759):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_flush(input_d)
+  audio.modem\quiet\quiet_decoder_flush(input_d)
   ```
 
   **C implementation:** [decoder.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-615)
@@ -1198,7 +1198,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703)
+- [`audio.modem\quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703)
 
   Check if a frame is likely being received
 
@@ -1207,7 +1207,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_frame_in_progress`](../../docs/core_catalog/bindings/audio.lm2#L56703):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_frame_in_progress(input_d)
+  audio.modem\quiet\quiet_decoder_frame_in_progress(input_d)
   ```
 
   <a id="worked-capi_e38f27c7853fe360"></a>
@@ -1217,7 +1217,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   ```lm2
   matches :int 0
-  flag :native_bool audio\modem\quiet\quiet_decoder_frame_in_progress(d)
+  flag :native_bool audio.modem\quiet\quiet_decoder_frame_in_progress(d)
   if: flag
       matches += 1
   ```
@@ -1234,7 +1234,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987)
+- [`audio.modem\quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987)
 
   Get decoder profile from file
 
@@ -1244,7 +1244,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_profile_file`](../../docs/core_catalog/bindings/audio.lm2#L55987):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
+  audio.modem\quiet\quiet_decoder_profile_file(input_f input_profilename)
   ```
 
   **C implementation:** [profile.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-310)
@@ -1257,7 +1257,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889)
+- [`audio.modem\quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889)
 
   Get decoder profile from filename
 
@@ -1267,7 +1267,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_profile_filename`](../../docs/core_catalog/bindings/audio.lm2#L55889):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
+  audio.modem\quiet\quiet_decoder_profile_filename(input_fname input_profilename)
   ```
 
   **C implementation:** [profile.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-324)
@@ -1280,7 +1280,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919)
+- [`audio.modem\quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919)
 
   Get decoder profile from string
 
@@ -1290,7 +1290,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_profile_str`](../../docs/core_catalog/bindings/audio.lm2#L55919):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
+  audio.modem\quiet\quiet_decoder_profile_str(input_input input_profilename)
   ```
 
   **C implementation:** [profile.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-339)
@@ -1303,7 +1303,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286)
+- [`audio.modem\quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286)
 
   Try to receive a single frame
 
@@ -1313,7 +1313,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_decoder_recv`](../../docs/core_catalog/bindings/audio.lm2#L56286):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv(input_d input_data input_len)
+  audio.modem\quiet\quiet_decoder_recv(input_d input_data input_len)
   ```
 
   **C implementation:** [decoder.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-447)
@@ -1326,12 +1326,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713)
+- [`audio.modem\quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713)
 
   **Call shape [`quiet_decoder_recv_stats`](../../docs/core_catalog/bindings/audio.lm2#L56713):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_recv_stats(input_d)
+  audio.modem\quiet\quiet_decoder_recv_stats(input_d)
   ```
 
   **C implementation:** [decoder.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-366)
@@ -1344,14 +1344,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304)
+- [`audio.modem\quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304)
 
   Set blocking mode of quiet_decoder_recv
 
   **Call shape [`quiet_decoder_set_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56304):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
+  audio.modem\quiet\quiet_decoder_set_blocking(input_d input_sec input_nano)
   ```
 
   **C implementation:** [decoder.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-282)
@@ -1364,14 +1364,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767)
+- [`audio.modem\quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767)
 
   Set nonblocking mode of quiet_decoder_recv
 
   **Call shape [`quiet_decoder_set_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56767):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_nonblocking(input_d)
+  audio.modem\quiet\quiet_decoder_set_nonblocking(input_d)
   ```
 
   **C implementation:** [decoder.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-288)
@@ -1384,12 +1384,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313)
+- [`audio.modem\quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313)
 
   **Call shape [`quiet_decoder_set_stats_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56313):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
+  audio.modem\quiet\quiet_decoder_set_stats_blocking(input_d input_sec input_nano)
   ```
 
   **C implementation:** [decoder.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-294)
@@ -1402,12 +1402,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773)
+- [`audio.modem\quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773)
 
   **Call shape [`quiet_decoder_set_stats_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56773):**
 
   ```lm2
-  audio\modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
+  audio.modem\quiet\quiet_decoder_set_stats_nonblocking(input_d)
   ```
 
   **C implementation:** [decoder.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fdecoder.c&lang=en#line-302)
@@ -1420,14 +1420,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486)
+- [`audio.modem\ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486)
 
   must be called with lock held
 
   **Call shape [`ring_advance_reader`](../../docs/core_catalog/bindings/audio.lm2#L56486):**
 
   ```lm2
-  audio\modem\quiet\ring_advance_reader(input_r input_len)
+  audio.modem\quiet\ring_advance_reader(input_r input_len)
   ```
 
   **C implementation — source variants:** [ring.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-111) · [ring_atomic.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-134) · [ring_blocking.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-354)
@@ -1440,14 +1440,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460)
+- [`audio.modem\ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460)
 
   must be called with lock held
 
   **Call shape [`ring_read`](../../docs/core_catalog/bindings/audio.lm2#L56460):**
 
   ```lm2
-  audio\modem\quiet\ring_read(input_r input_dst input_len)
+  audio.modem\quiet\ring_read(input_r input_dst input_len)
   ```
 
   **C implementation — source variants:** [ring.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-78) · [ring_atomic.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-95) · [ring_blocking.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-293)
@@ -1460,14 +1460,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847)
+- [`audio.modem\ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847)
 
   there's only one mutex here, but this api allows us to mimic atomic ring
 
   **Call shape [`ring_reader_lock`](../../docs/core_catalog/bindings/audio.lm2#L56847):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_lock(input_r)
+  audio.modem\quiet\ring_reader_lock(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-208) · [ring_atomic.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-246) · [ring_blocking.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-363)
@@ -1480,12 +1480,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853)
+- [`audio.modem\ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853)
 
   **Call shape [`ring_reader_unlock`](../../docs/core_catalog/bindings/audio.lm2#L56853):**
 
   ```lm2
-  audio\modem\quiet\ring_reader_unlock(input_r)
+  audio.modem\quiet\ring_reader_unlock(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-212) · [ring_atomic.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-250) · [ring_blocking.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-367)
@@ -1498,14 +1498,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502)
+- [`audio.modem\ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502)
 
   must be called with lock held
 
   **Call shape [`ring_set_reader_blocking`](../../docs/core_catalog/bindings/audio.lm2#L56502):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
+  audio.modem\quiet\ring_set_reader_blocking(input_r input_sec input_nano)
   ```
 
   **C implementation:** [ring_blocking.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-107)
@@ -1518,14 +1518,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860)
+- [`audio.modem\ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860)
 
   must be called with lock held
 
   **Call shape [`ring_set_reader_nonblocking`](../../docs/core_catalog/bindings/audio.lm2#L56860):**
 
   ```lm2
-  audio\modem\quiet\ring_set_reader_nonblocking(input_r)
+  audio.modem\quiet\ring_set_reader_nonblocking(input_r)
   ```
 
   **C implementation:** [ring_blocking.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-112)
@@ -1543,7 +1543,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
 **Arguments:** `err` — Error code to store; the no-argument getter returns the last error.
 
-- [`audio\modem\quiet_get_last_error`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc)
+- [`audio.modem\quiet_get_last_error`](../../docs/core_catalog/bindings/help/acoustic_quiet.md#method-capi_f56657d99d0acccc)
 
   Get last error set by libquiet
 
@@ -1568,12 +1568,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561)
+- [`audio.modem\quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561)
 
   **Call shape [`quiet_set_last_error`](../../docs/core_catalog/bindings/audio.lm2#L56561):**
 
   ```lm2
-  audio\modem\quiet\quiet_set_last_error(input_err)
+  audio.modem\quiet\quiet_set_last_error(input_err)
   ```
 
   <a id="worked-capi_d204261396b003a6"></a>
@@ -1583,7 +1583,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   ```lm2
   if: settingsChanged
-      audio\modem\quiet\quiet_set_last_error(err)
+      audio.modem\quiet\quiet_set_last_error(err)
       settingsChanged := 0
   ```
 
@@ -1608,12 +1608,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 | `src`, `dst`, `length` | Source/destination buffers and copy length in bytes. |
 | `f`, `fname`, `input`, `numkeys`, `opt` | Profile source, number of discovered keys and modem options. |
 
-- [`audio\modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56604)
+- [`audio.modem\ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56604)
 
   **Call shape [`ofdm_subcarriers_create`](../../docs/core_catalog/bindings/audio.lm2#L56604):**
 
   ```lm2
-  audio\modem\quiet\ofdm_subcarriers_create(input_opt)
+  audio.modem\quiet\ofdm_subcarriers_create(input_opt)
   ```
 
   **C implementation:** [utility.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Futility.c&lang=en#line-3)
@@ -1626,7 +1626,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019)
+- [`audio.modem\quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019)
 
   Get list of profile keys from file
 
@@ -1637,7 +1637,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_profile_keys_file`](../../docs/core_catalog/bindings/audio.lm2#L56019):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
+  audio.modem\quiet\quiet_profile_keys_file(input_f input_numkeys)
   ```
 
   **C implementation:** [profile.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-374)
@@ -1650,7 +1650,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950)
+- [`audio.modem\quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950)
 
   Get list of profile keys from filename
 
@@ -1661,7 +1661,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_profile_keys_filename`](../../docs/core_catalog/bindings/audio.lm2#L55950):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
+  audio.modem\quiet\quiet_profile_keys_filename(input_fname input_numkeys)
   ```
 
   <a id="worked-capi_8a4f9dcad6189c63"></a>
@@ -1670,7 +1670,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   Save the address returned by `quiet_profile_keys_filename` and check it before accessing the data.
 
   ```lm2
-  address :@@char audio\modem\quiet\quiet_profile_keys_filename(fname numkeys)
+  address :@@char audio.modem\quiet\quiet_profile_keys_filename(fname numkeys)
   hasAddress :int (address != 0)
   ```
 
@@ -1686,7 +1686,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966)
+- [`audio.modem\quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966)
 
   Get list of profile keys from string
 
@@ -1697,7 +1697,7 @@ Feed successive portions of input audio to the same decoder. Read completed fram
   **Call shape [`quiet_profile_keys_str`](../../docs/core_catalog/bindings/audio.lm2#L55966):**
 
   ```lm2
-  audio\modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
+  audio.modem\quiet\quiet_profile_keys_str(input_input input_numkeys)
   ```
 
   **C implementation:** [profile.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fprofile.c&lang=en#line-402)
@@ -1710,12 +1710,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147)
+- [`audio.modem\ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147)
 
   **Call shape [`ring_calculate_advance`](../../docs/core_catalog/bindings/audio.lm2#L56147):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_advance(input_r input_p input_adv)
+  audio.modem\quiet\ring_calculate_advance(input_r input_p input_adv)
   ```
 
   **C implementation — source variants:** [ring.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-32) · [ring_atomic.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-35) · [ring_blocking.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-101)
@@ -1728,12 +1728,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132)
+- [`audio.modem\ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132)
 
   **Call shape [`ring_calculate_distance`](../../docs/core_catalog/bindings/audio.lm2#L56132):**
 
   ```lm2
-  audio\modem\quiet\ring_calculate_distance(input_r input_src input_dst)
+  audio.modem\quiet\ring_calculate_distance(input_r input_src input_dst)
   ```
 
   **C implementation — source variants:** [ring.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-27) · [ring_atomic.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-30) · [ring_blocking.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-96)
@@ -1746,14 +1746,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833)
+- [`audio.modem\ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833)
 
   must be called with lock held
 
   **Call shape [`ring_close`](../../docs/core_catalog/bindings/audio.lm2#L56833):**
 
   ```lm2
-  audio\modem\quiet\ring_close(input_r)
+  audio.modem\quiet\ring_close(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-103) · [ring.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-107) · [ring_atomic.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-126) · [ring_blocking.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-347)
@@ -1766,12 +1766,12 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892)
+- [`audio.modem\ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892)
 
   **Call shape [`ring_create`](../../docs/core_catalog/bindings/audio.lm2#L56892):**
 
   ```lm2
-  audio\modem\quiet\ring_create(input_length)
+  audio.modem\quiet\ring_create(input_length)
   ```
 
   **C implementation — source variants:** [ring.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-3) · [ring_atomic.c:3](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-3) · [ring_blocking.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-68)
@@ -1784,14 +1784,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840)
+- [`audio.modem\ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840)
 
   pointers equal -- can write all, read none write == read - 1 -- can read all, write none
 
   **Call shape [`ring_destroy`](../../docs/core_catalog/bindings/audio.lm2#L56840):**
 
   ```lm2
-  audio\modem\quiet\ring_destroy(input_r)
+  audio.modem\quiet\ring_destroy(input_r)
   ```
 
   **C implementation — source variants:** [ring.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring.c&lang=en#line-22) · [ring_atomic.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-23) · [ring_blocking.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-88)
@@ -1804,14 +1804,14 @@ Feed successive portions of input audio to the same decoder. Read completed fram
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813)
+- [`audio.modem\ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813)
 
   must be called with lock held
 
   **Call shape [`ring_is_closed`](../../docs/core_catalog/bindings/audio.lm2#L56813):**
 
   ```lm2
-  audio\modem\quiet\ring_is_closed(input_r)
+  audio.modem\quiet\ring_is_closed(input_r)
   ```
 
   **C implementation — source variants:** [ring_atomic.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_atomic.c&lang=en#line-130) · [ring_blocking.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fquiet%2Fsrc%2Fring_blocking.c&lang=en#line-359)

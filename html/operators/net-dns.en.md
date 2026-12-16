@@ -6,7 +6,7 @@ DNS name resolution — the c-ares library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\dns`.
+Group: `net.dns`.
 
 DNS resolves names to addresses and returns other domain records. Create a resolver with its settings, submit a query and service sockets and timers until its callback. Parse the response by record type, then release the returned data.
 
@@ -32,14 +32,14 @@ Supply the domain in `name`, the class in `dnsclass` and the record type in `rec
 
 The method builds the packet in memory. The library writes its address through `buf` and its length through `buflen`. The `max_udp_size` parameter tells the server how large a UDP reply you can receive. Send the resulting packet separately.
 
-- [`net\dns\cares\ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18)
+- [`net.dns\cares\ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18)
 
   Encodes a DNS query for the given name and record type, returning the packet buffer and its length in bytes.
 
   **Call shape [`ares_create_query`](../../docs/core_catalog/bindings/typed/net.lm2#L18):**
 
   ```lm2
-  net\dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
+  net.dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
   ```
 
   <a id="worked-capi_d3385e7b78e22336"></a>
@@ -53,7 +53,7 @@ The method builds the packet in memory. The library writes its address through `
   packet :@uchar
   int:
       length := 0
-      status := net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
+      status := net.dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
   ```
 
   Status 0 yields a 29-byte packet. The final zero omits extension fields. Release the packet with ares_free_string when done.
@@ -76,7 +76,7 @@ The following methods operate on the selected family’s state and data.
 | `buf`, `buflen`, `qbuf`, `qlen` | Mkquery returns an allocated packet and byte length through buf/buflen. Send reads qlen bytes of a prepared packet at qbuf. |
 | `callback`, `arg`, `qid` | Callback receives the response and supplied arg when the query completes. Qid receives the assigned query ID. |
 
-- [`net\dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387)
+- [`net.dns\ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387)
 
   Add a query to the DNS Record. Typically a record will have only 1 query. Most DNS servers will reject queries with more than 1 question.
 
@@ -85,7 +85,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_query_add`](../../docs/core_catalog/bindings/net.lm2#L6387):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
+  net.dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
   ```
 
   **C implementation:** [ares_dns_record.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-252)
@@ -98,7 +98,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138)
+- [`net.dns\ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138)
 
   Get the count of queries in the DNS Record
 
@@ -107,7 +107,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_query_cnt`](../../docs/core_catalog/bindings/net.lm2#L7138):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
+  net.dns\cares\ares_dns_record_query_cnt(input_dnsrec)
   ```
 
   <a id="worked-capi_4218afbeac84ae3a"></a>
@@ -116,7 +116,7 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `ares_dns_record_query_cnt` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+  observed :size_t net.dns\cares\ares_dns_record_query_cnt(dnsrec)
   matches :int (observed = expected)
   ```
 
@@ -132,7 +132,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
+- [`net.dns\ares_mkquery`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_34f55336748dadb8)
 
   **Call form `ares_mkquery`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -146,7 +146,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
+- [`net.dns\ares_query`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_53cf74c128c6a1db)
 
   **Call form `ares_query`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -160,7 +160,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112)
+- [`net.dns\ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112)
 
   Perform a DNS query with a callback containing the parsed DNS record.
 
@@ -169,7 +169,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_query_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6112):**
 
   ```lm2
-  net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
+  net.dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
   ```
 
   **C implementation:** [ares_query.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=en#line-115)
@@ -182,7 +182,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_search`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1e5f90fa5f6dcce2)
+- [`net.dns\ares_search`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_1e5f90fa5f6dcce2)
 
   Search for a DNS name with given class and type. Wrapper around ares_search_int() where the DNS record to search is first constructed.
 
@@ -198,7 +198,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
+- [`net.dns\ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235)
 
   Search for a complete DNS message.
 
@@ -209,7 +209,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_search_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6235):**
 
   ```lm2
-  net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
+  net.dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
   ```
 
   <details>
@@ -229,7 +229,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
+- [`net.dns\ares_send`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_46361b7488313b91)
 
   **Call form `ares_send`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -243,7 +243,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215)
+- [`net.dns\ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215)
 
   Send a DNS query as an ares_dns_record_t with a callback containing the parsed DNS record.
 
@@ -252,7 +252,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_send_dnsrec`](../../docs/core_catalog/bindings/net.lm2#L6215):**
 
   ```lm2
-  net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
+  net.dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
   ```
 
   **C implementation:** [ares_send.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-293)
@@ -275,7 +275,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `channel`, `node`, `service`, `addr`, `addrlen`, `family`, `sa`, `salen`, `flags` | Channel performs lookup by node/name, service, or address addr/sa. Family selects the address family; addrlen/salen gives the address size in bytes. Flags controls getnameinfo. |
 | `hints`, `callback`, `arg`, `host` | Hints constrains getaddrinfo results. Callback receives the asynchronous result with arg; gethostbyname_file returns host directly through a pointer. |
 
-- [`net\dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714)
+- [`net.dns\ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714)
 
   Get the data about the query at the provided index.
 
@@ -284,7 +284,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_query_get`](../../docs/core_catalog/bindings/net.lm2#L6714):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
+  net.dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
   ```
 
   **C implementation:** [ares_dns_record.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-323)
@@ -297,7 +297,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420)
+- [`net.dns\ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420)
 
   Replace the question name with a new name. This may be used when performing a search with aliases.
 
@@ -306,7 +306,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_query_set_name`](../../docs/core_catalog/bindings/net.lm2#L6420):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
+  net.dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
   ```
 
   <a id="worked-capi_7b3036322d12205c"></a>
@@ -315,7 +315,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `ares_dns_record_query_set_name` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
   matched :int (observed = expectedStatus)
   ```
 
@@ -339,12 +339,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132)
+- [`net.dns\ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132)
 
   **Call shape [`ares_getaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L6132):**
 
   ```lm2
-  net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
+  net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
   ```
 
   **C implementation:** [ares_getaddrinfo.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=en#line-756)
@@ -357,12 +357,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179)
+- [`net.dns\ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179)
 
   **Call shape [`ares_gethostbyaddr`](../../docs/core_catalog/bindings/net.lm2#L6179):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
+  net.dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
   ```
 
   **C implementation:** [ares_gethostbyaddr.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyaddr.c&lang=en#line-108)
@@ -375,7 +375,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
+- [`net.dns\ares_gethostbyname`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_8b4dcaf574db13d7)
 
   **Call form `ares_gethostbyname`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -389,12 +389,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148)
+- [`net.dns\ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148)
 
   **Call shape [`ares_gethostbyname_file`](../../docs/core_catalog/bindings/net.lm2#L6148):**
 
   ```lm2
-  net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
+  net.dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
   ```
 
   **C implementation:** [ares_gethostbyname.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=en#line-329)
@@ -407,12 +407,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296)
+- [`net.dns\ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296)
 
   **Call shape [`ares_getnameinfo`](../../docs/core_catalog/bindings/net.lm2#L6296):**
 
   ```lm2
-  net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
+  net.dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
   ```
 
   **C implementation:** [ares_getnameinfo.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getnameinfo.c&lang=en#line-188)
@@ -431,7 +431,7 @@ Settings control subsequent work; a callback connects an event to an application
 
 `dnsrec` is the DNS record; `idx` selects a question in its array, and `qtype` sets that question’s new type.
 
-- [`net\dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404)
+- [`net.dns\ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404)
 
   Replace the question type with a different type. This may be used when needing to query more than one address class (e.g. A and AAAA)
 
@@ -440,7 +440,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_record_query_set_type`](../../docs/core_catalog/bindings/net.lm2#L6404):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
+  net.dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
   ```
 
   <a id="worked-capi_e1adc67dd016803f"></a>
@@ -449,7 +449,7 @@ Settings control subsequent work; a callback connects an event to an application
   Call `ares_dns_record_query_set_type` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
   matched :int (observed = expectedStatus)
   ```
 
@@ -483,7 +483,7 @@ The following methods operate on the selected family’s state and data.
 | `host`, `addrttls`, `naddrttls`, `caa_out`, `mx_out`, `naptr_out`, `soa_out`, `srv_out`, `txt_out`, `uri_out` | Parse_*_reply returns the decoded response through its corresponding output. Naddrttls supplies addrttls capacity in entries and receives the count of addresses with TTL written. |
 | `qclass`, `str`, `opcode`, `rcode`, `qtype`, `section` | Fromstr reads str and writes enum qclass/qtype. Tostr converts the supplied class/type/opcode/rcode/section/key to text. |
 
-- [`net\dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213)
+- [`net.dns\ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213)
 
   Convert an ip address into the PTR format for in-addr.arpa or in6.arpa
 
@@ -492,7 +492,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_addr_to_ptr`](../../docs/core_catalog/bindings/net.lm2#L7213):**
 
   ```lm2
-  net\dns\cares\ares_dns_addr_to_ptr(input_addr)
+  net.dns\cares\ares_dns_addr_to_ptr(input_addr)
   ```
 
   **C implementation:** [ares_dns_record.c:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1496)
@@ -505,7 +505,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323)
+- [`net.dns\ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323)
 
   Convert DNS class name as string to ares_dns_class_t
 
@@ -514,7 +514,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_class_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6323):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
+  net.dns\cares\ares_dns_class_fromstr(input_qclass input_str)
   ```
 
   **C implementation:** [ares_dns_mapping.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-678)
@@ -527,7 +527,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699)
+- [`net.dns\ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699)
 
   String representation of DNS Class
 
@@ -536,7 +536,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_class_tostr`](../../docs/core_catalog/bindings/net.lm2#L5699):**
 
   ```lm2
-  net\dns\cares\ares_dns_class_tostr(input_qclass)
+  net.dns\cares\ares_dns_class_tostr(input_qclass)
   ```
 
   <a id="worked-capi_879a54335204b2d6"></a>
@@ -545,7 +545,7 @@ The following methods operate on the selected family’s state and data.
   Save the address returned by `ares_dns_class_tostr` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_dns_class_tostr(qclass)
+  const: address :@char net.dns\cares\ares_dns_class_tostr(qclass)
   hasAddress :int (address != 0)
   ```
 
@@ -561,7 +561,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711)
+- [`net.dns\ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711)
 
   String representation of DNS OpCode
 
@@ -570,7 +570,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_opcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5711):**
 
   ```lm2
-  net\dns\cares\ares_dns_opcode_tostr(input_opcode)
+  net.dns\cares\ares_dns_opcode_tostr(input_opcode)
   ```
 
   **C implementation:** [ares_dns_mapping.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-268)
@@ -583,7 +583,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925)
+- [`net.dns\ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925)
 
   Parse a complete DNS message.
 
@@ -592,7 +592,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_parse`](../../docs/core_catalog/bindings/net.lm2#L5925):**
 
   ```lm2
-  net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
+  net.dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_parse.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_parse.c&lang=en#line-1338)
@@ -605,7 +605,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870)
+- [`net.dns\ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870)
 
   Convert any valid ip address (ipv4 or ipv6) into struct ares_addr and return the starting pointer of the network byte order address and the length of the address (4 or 16).
 
@@ -614,7 +614,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_pton`](../../docs/core_catalog/bindings/net.lm2#L5870):**
 
   ```lm2
-  net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
+  net.dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
   ```
 
   **C implementation:** [ares_hosts_file.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_hosts_file.c&lang=en#line-103)
@@ -627,7 +627,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723)
+- [`net.dns\ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723)
 
   Convert DNS response code as string to from ares_dns_rcode_t
 
@@ -636,7 +636,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rcode_tostr`](../../docs/core_catalog/bindings/net.lm2#L5723):**
 
   ```lm2
-  net\dns\cares\ares_dns_rcode_tostr(input_rcode)
+  net.dns\cares\ares_dns_rcode_tostr(input_rcode)
   ```
 
   **C implementation:** [ares_dns_mapping.c:917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-917)
@@ -649,7 +649,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337)
+- [`net.dns\ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337)
 
   Convert DNS record type as string to ares_dns_rec_type_t
 
@@ -658,7 +658,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rec_type_fromstr`](../../docs/core_catalog/bindings/net.lm2#L6337):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
+  net.dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
   ```
 
   **C implementation:** [ares_dns_mapping.c:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-707)
@@ -671,7 +671,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735)
+- [`net.dns\ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735)
 
   String representation of DNS Record Type
 
@@ -680,7 +680,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rec_type_tostr`](../../docs/core_catalog/bindings/net.lm2#L5735):**
 
   ```lm2
-  net\dns\cares\ares_dns_rec_type_tostr(input_type)
+  net.dns\cares\ares_dns_rec_type_tostr(input_type)
   ```
 
   **C implementation:** [ares_dns_mapping.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-204)
@@ -693,7 +693,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127)
+- [`net.dns\ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127)
 
   Duplicate a complete DNS message. This does not copy internal members (such as the ttl decrement capability).
 
@@ -702,7 +702,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_duplicate`](../../docs/core_catalog/bindings/net.lm2#L7127):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
+  net.dns\cares\ares_dns_record_duplicate(input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_record.c:1695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1695)
@@ -715,7 +715,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970)
+- [`net.dns\ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970)
 
   Add a Resource Record to the DNS Record.
 
@@ -724,7 +724,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_rr_add`](../../docs/core_catalog/bindings/net.lm2#L6970):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
+  net.dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
   ```
 
   **C implementation:** [ares_dns_record.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-396)
@@ -737,7 +737,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660)
+- [`net.dns\ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660)
 
   Get the count of Resource Records in the provided section
 
@@ -746,7 +746,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_rr_cnt`](../../docs/core_catalog/bindings/net.lm2#L6660):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
+  net.dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
   ```
 
   **C implementation:** [ares_dns_record.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-349)
@@ -759,7 +759,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353)
+- [`net.dns\ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353)
 
   Remove the resource record based on the section and index
 
@@ -768,7 +768,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_record_rr_del`](../../docs/core_catalog/bindings/net.lm2#L6353):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
   ```
 
   **C implementation:** [ares_dns_record.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-450)
@@ -781,7 +781,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470)
+- [`net.dns\ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470)
 
   Add binary array value (ABINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value will Be added as the last element in the array.
 
@@ -790,7 +790,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_add_abin`](../../docs/core_catalog/bindings/net.lm2#L6470):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
+  net.dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
   ```
 
   **C implementation:** [ares_dns_record.c:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-925)
@@ -803,7 +803,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532)
+- [`net.dns\ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532)
 
   Delete binary array value (ABINP) data for specified resource record and key by specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. The value at the index will be deleted.
 
@@ -812,7 +812,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_del_abin`](../../docs/core_catalog/bindings/net.lm2#L6532):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
+  net.dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
   ```
 
   **C implementation:** [ares_dns_record.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-908)
@@ -825,7 +825,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582)
+- [`net.dns\ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582)
 
   Delete the option for the RR by id
 
@@ -834,7 +834,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_del_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6582):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
+  net.dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
   ```
 
   **C implementation:** [ares_dns_record.c:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1459)
@@ -847,7 +847,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747)
+- [`net.dns\ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747)
 
   Retrieve the datatype associated with a Resource Record key.
 
@@ -856,7 +856,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_key_datatype`](../../docs/core_catalog/bindings/net.lm2#L5747):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_datatype(input_key)
+  net.dns\cares\ares_dns_rr_key_datatype(input_key)
   ```
 
   **C implementation:** [ares_dns_mapping.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-466)
@@ -869,7 +869,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758)
+- [`net.dns\ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758)
 
   Retrieve the DNS Resource Record type associated with a Resource Record key.
 
@@ -878,7 +878,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_key_to_rec_type`](../../docs/core_catalog/bindings/net.lm2#L5758):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
+  net.dns\cares\ares_dns_rr_key_to_rec_type(input_key)
   ```
 
   **C implementation:** [ares_dns_mapping.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-191)
@@ -891,7 +891,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769)
+- [`net.dns\ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769)
 
   String representation of DNS Resource Record Parameter
 
@@ -900,7 +900,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_rr_key_tostr`](../../docs/core_catalog/bindings/net.lm2#L5769):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_key_tostr(input_key)
+  net.dns\cares\ares_dns_rr_key_tostr(input_key)
   ```
 
   **C implementation:** [ares_dns_mapping.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-285)
@@ -913,7 +913,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781)
+- [`net.dns\ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781)
 
   String representation of DNS Resource Record section
 
@@ -922,7 +922,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_section_tostr`](../../docs/core_catalog/bindings/net.lm2#L5781):**
 
   ```lm2
-  net\dns\cares\ares_dns_section_tostr(input_section)
+  net.dns\cares\ares_dns_section_tostr(input_section)
   ```
 
   **C implementation:** [ares_dns_mapping.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-752)
@@ -935,7 +935,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693)
+- [`net.dns\ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693)
 
   Write a complete DNS message
 
@@ -944,7 +944,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_dns_write`](../../docs/core_catalog/bindings/net.lm2#L6693):**
 
   ```lm2
-  net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
+  net.dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
   ```
 
   **C implementation:** [ares_dns_write.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_write.c&lang=en#line-1201)
@@ -957,7 +957,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_a_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_444979bf6982a56c)
+- [`net.dns\ares_parse_a_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_444979bf6982a56c)
 
   * Parse the buffer, starting at *abuf and of length alen bytes, previously * obtained from an ares_search call. Put the results in *host, if nonnull. * Also, if addrttls is nonnull, put up to *naddrttls IPv4 addresses along with * their TTLs in that array, and set *naddrttls to the number of addresses * so written.
 
@@ -973,7 +973,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
+- [`net.dns\ares_parse_aaaa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_ff85b05e2a514ba7)
 
   **Call form `ares_parse_aaaa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -987,7 +987,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
+- [`net.dns\ares_parse_caa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_4e93763143f1ac53)
 
   **Call form `ares_parse_caa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1001,7 +1001,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
+- [`net.dns\ares_parse_mx_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_2d2e1fe3150272c1)
 
   **Call form `ares_parse_mx_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1015,7 +1015,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
+- [`net.dns\ares_parse_naptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_865b1ce5110a50f5)
 
   **Call form `ares_parse_naptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1029,7 +1029,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
+- [`net.dns\ares_parse_ns_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_d8c54d3ac76afb16)
 
   **Call form `ares_parse_ns_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1043,7 +1043,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
+- [`net.dns\ares_parse_ptr_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b7ade3b482baad48)
 
   **Call form `ares_parse_ptr_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1057,7 +1057,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
+- [`net.dns\ares_parse_soa_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_fc4340bd09fcf4f5)
 
   **Call form `ares_parse_soa_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1071,7 +1071,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
+- [`net.dns\ares_parse_srv_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_944c47b59f462df1)
 
   **Call form `ares_parse_srv_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1085,7 +1085,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
+- [`net.dns\ares_parse_txt_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_905a01a7abffc3f0)
 
   **Call form `ares_parse_txt_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1099,7 +1099,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
+- [`net.dns\ares_parse_txt_reply_ext`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_5731d24b8dfd6562)
 
   **Call form `ares_parse_txt_reply_ext`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1113,7 +1113,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
+- [`net.dns\ares_parse_uri_reply`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_c9145241c3e6e291)
 
   **Call form `ares_parse_uri_reply`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1136,7 +1136,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `dnsrec`, `dns_rr`, `rr`, `sect`, `idx`, `key`, `opt`, `type` | Dnsrec holds a message, dns_rr/rr an individual record. Sect/idx selects a record, key a field; opt or idx selects a field option. Type selects the record type whose keys are queried. |
 | `len`, `val`, `val_len`, `cnt` | Len/val_len receives the binary value’s byte size; val receives the option-data pointer. Cnt receives the key count returned by get_keys. Getter data belongs to the record. |
 
-- [`net\dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839)
+- [`net.dns\ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839)
 
   The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the best match for a datatype for interpreting the option record.
 
@@ -1145,7 +1145,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_opt_get_datatype`](../../docs/core_catalog/bindings/net.lm2#L5839):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
+  net.dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
   ```
 
   **C implementation:** [ares_dns_mapping.c:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-830)
@@ -1158,7 +1158,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853)
+- [`net.dns\ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853)
 
   The options/parameters extensions to some RRs can be somewhat opaque, this is a helper to return the name if the option is known.
 
@@ -1167,7 +1167,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_opt_get_name`](../../docs/core_catalog/bindings/net.lm2#L5853):**
 
   ```lm2
-  net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
+  net.dns\cares\ares_dns_opt_get_name(input_key input_opt)
   ```
 
   **C implementation:** [ares_dns_mapping.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-903)
@@ -1180,7 +1180,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149)
+- [`net.dns\ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149)
 
   Get the DNS Record Flags
 
@@ -1189,7 +1189,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_get_flags`](../../docs/core_catalog/bindings/net.lm2#L7149):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_flags(input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_record.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-109)
@@ -1202,7 +1202,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156)
+- [`net.dns\ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156)
 
   Get the DNS Query ID
 
@@ -1211,7 +1211,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_get_id`](../../docs/core_catalog/bindings/net.lm2#L7156):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_id(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_id(input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_record.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-92)
@@ -1224,7 +1224,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105)
+- [`net.dns\ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105)
 
   Get the DNS Record OpCode
 
@@ -1233,7 +1233,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_get_opcode`](../../docs/core_catalog/bindings/net.lm2#L7105):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_opcode(input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_record.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-117)
@@ -1246,7 +1246,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116)
+- [`net.dns\ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116)
 
   Get the DNS Record RCode
 
@@ -1255,7 +1255,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_get_rcode`](../../docs/core_catalog/bindings/net.lm2#L7116):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
+  net.dns\cares\ares_dns_record_get_rcode(input_dnsrec)
   ```
 
   **C implementation:** [ares_dns_record.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-125)
@@ -1268,7 +1268,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368)
+- [`net.dns\ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368)
 
   Fetch a writable resource record based on the section and index.
 
@@ -1277,7 +1277,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_rr_get`](../../docs/core_catalog/bindings/net.lm2#L6368):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
   ```
 
   **C implementation:** [ares_dns_record.c:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-474)
@@ -1290,7 +1290,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676)
+- [`net.dns\ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676)
 
   Fetch a non-writeable resource record based on the section and index.
 
@@ -1299,7 +1299,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_record_rr_get_const`](../../docs/core_catalog/bindings/net.lm2#L6676):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
+  net.dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
   ```
 
   **C implementation:** [ares_dns_record.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-499)
@@ -1312,7 +1312,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875)
+- [`net.dns\ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875)
 
   Retrieve a pointer to the binary array data from the specified index. Can only be used on keys with datatype ARES_DATATYPE_ABINP. If ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length. If want all array membersconcatenated, may use ares_dns_rr_get_bin() instead.
 
@@ -1321,7 +1321,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_abin`](../../docs/core_catalog/bindings/net.lm2#L6875):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
+  net.dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
   ```
 
   **C implementation:** [ares_dns_record.c:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-890)
@@ -1334,7 +1334,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769)
+- [`net.dns\ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769)
 
   Retrieve the count of the array of stored binary values. Can only be used on keys with datatype ARES_DATATYPE_ABINP.
 
@@ -1343,7 +1343,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_abin_cnt`](../../docs/core_catalog/bindings/net.lm2#L6769):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-873)
@@ -1356,7 +1356,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755)
+- [`net.dns\ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755)
 
   Retrieve a pointer to the ipv4 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR.
 
@@ -1365,7 +1365,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_addr`](../../docs/core_catalog/bindings/net.lm2#L6755):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-748)
@@ -1378,7 +1378,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742)
+- [`net.dns\ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742)
 
   Retrieve a pointer to the ipv6 address. Can only be used on keys with datatype ARES_DATATYPE_INADDR6.
 
@@ -1387,7 +1387,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_addr6`](../../docs/core_catalog/bindings/net.lm2#L6742):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-765)
@@ -1400,7 +1400,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834)
+- [`net.dns\ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834)
 
   Retrieve a pointer to the binary data. Can only be used on keys with datatype ARES_DATATYPE_BIN, ARES_DATATYPE_BINP, or ARES_DATATYPE_ABINP. If BINP or ABINP, the data is guaranteed to have a NULL terminator which is NOT included in the length.
 
@@ -1409,7 +1409,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_bin`](../../docs/core_catalog/bindings/net.lm2#L6834):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
+  net.dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
   ```
 
   **C implementation:** [ares_dns_record.c:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-833)
@@ -1422,7 +1422,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168)
+- [`net.dns\ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168)
 
   Retrieve the resource record class
 
@@ -1431,7 +1431,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_class`](../../docs/core_catalog/bindings/net.lm2#L7168):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_class(input_rr)
+  net.dns\cares\ares_dns_rr_get_class(input_rr)
   ```
 
   **C implementation:** [ares_dns_record.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-521)
@@ -1444,7 +1444,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824)
+- [`net.dns\ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824)
 
   Retrieve a list of Resource Record keys that can be set or retrieved for the Resource record type.
 
@@ -1453,7 +1453,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_keys`](../../docs/core_catalog/bindings/net.lm2#L5824):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
+  net.dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
   ```
 
   **C implementation:** [ares_dns_mapping.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-603)
@@ -1466,7 +1466,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190)
+- [`net.dns\ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190)
 
   Retrieve the resource record Name/Hostname
 
@@ -1475,7 +1475,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_name`](../../docs/core_catalog/bindings/net.lm2#L7190):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_name(input_rr)
+  net.dns\cares\ares_dns_rr_get_name(input_rr)
   ```
 
   **C implementation:** [ares_dns_record.c:505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-505)
@@ -1488,7 +1488,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855)
+- [`net.dns\ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855)
 
   Retrieve the option for the RR by index.
 
@@ -1497,7 +1497,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_opt`](../../docs/core_catalog/bindings/net.lm2#L6855):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
+  net.dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
   ```
 
   **C implementation:** [ares_dns_record.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1018)
@@ -1510,7 +1510,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896)
+- [`net.dns\ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896)
 
   Retrieve the option for the RR by the option key/id.
 
@@ -1519,7 +1519,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_opt_byid`](../../docs/core_catalog/bindings/net.lm2#L6896):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
+  net.dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   **C implementation:** [ares_dns_record.c:1056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1056)
@@ -1532,7 +1532,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777)
+- [`net.dns\ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777)
 
   Retrieve the number of options stored for the RR.
 
@@ -1541,7 +1541,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_opt_cnt`](../../docs/core_catalog/bindings/net.lm2#L6777):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1001)
@@ -1554,7 +1554,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729)
+- [`net.dns\ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729)
 
   Retrieve a pointer to the string. Can only be used on keys with datatype ARES_DATATYPE_STR and ARES_DATATYPE_NAME.
 
@@ -1563,7 +1563,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_str`](../../docs/core_catalog/bindings/net.lm2#L6729):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-983)
@@ -1576,7 +1576,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201)
+- [`net.dns\ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201)
 
   Retrieve the resource record TTL
 
@@ -1585,7 +1585,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_ttl`](../../docs/core_catalog/bindings/net.lm2#L7201):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_ttl(input_rr)
+  net.dns\cares\ares_dns_rr_get_ttl(input_rr)
   ```
 
   <a id="worked-capi_4226932c0c050588"></a>
@@ -1594,7 +1594,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `ares_dns_rr_get_ttl` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint net\dns\cares\ares_dns_rr_get_ttl(rr)
+  observed :uint net.dns\cares\ares_dns_rr_get_ttl(rr)
   matches :int (observed = expected)
   ```
 
@@ -1610,7 +1610,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179)
+- [`net.dns\ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179)
 
   Retrieve the resource record type
 
@@ -1619,7 +1619,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_type`](../../docs/core_catalog/bindings/net.lm2#L7179):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_type(input_rr)
+  net.dns\cares\ares_dns_rr_get_type(input_rr)
   ```
 
   **C implementation:** [ares_dns_record.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-513)
@@ -1632,7 +1632,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816)
+- [`net.dns\ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816)
 
   Retrieve an 16bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U16.
 
@@ -1641,7 +1641,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_u16`](../../docs/core_catalog/bindings/net.lm2#L6816):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-799)
@@ -1654,7 +1654,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803)
+- [`net.dns\ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803)
 
   Retrieve an 32bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U32.
 
@@ -1663,7 +1663,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_u32`](../../docs/core_catalog/bindings/net.lm2#L6803):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-816)
@@ -1676,7 +1676,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790)
+- [`net.dns\ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790)
 
   Retrieve an 8bit unsigned integer. Can only be used on keys with datatype ARES_DATATYPE_U8.
 
@@ -1685,7 +1685,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`ares_dns_rr_get_u8`](../../docs/core_catalog/bindings/net.lm2#L6790):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
+  net.dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
   ```
 
   **C implementation:** [ares_dns_record.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-782)
@@ -1704,7 +1704,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `dnsrec`, `id`, `flags`, `opcode`, `rcode` — Dnsrec receives a new DNS message. Id, flags, opcode, and rcode sets its header: identifier, flags, operation, and response code.
 
-- [`net\dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945)
+- [`net.dns\ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945)
 
   Create a new DNS record object
 
@@ -1713,7 +1713,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`ares_dns_record_create`](../../docs/core_catalog/bindings/net.lm2#L6945):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
+  net.dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
   ```
 
   <a id="worked-capi_d7c7020a8feffb51"></a>
@@ -1722,7 +1722,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `ares_dns_record_create` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+  observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1744,14 +1744,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `dnsrec` is the DNS record that destroy releases along with its owned data.
 
-- [`net\dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071)
+- [`net.dns\ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071)
 
   Destroy a DNS record object
 
   **Call shape [`ares_dns_record_destroy`](../../docs/core_catalog/bindings/net.lm2#L7071):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_destroy(input_dnsrec)
+  net.dns\cares\ares_dns_record_destroy(input_dnsrec)
   ```
 
   <a id="worked-capi_3a08efdb6d63d01c"></a>
@@ -1761,7 +1761,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\dns\cares\ares_dns_record_destroy(dnsrec)
+      net.dns\cares\ares_dns_record_destroy(dnsrec)
       releasePending := 0
   ```
 
@@ -1786,7 +1786,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `dnsrec`, `id`, `dns_rr`, `key`, `opt` | Set_id changes the dnsrec message ID. Other setters select key in dns_rr; set_opt also selects option ID opt. |
 | `addr`, `val`, `len`, `val_len` | Addr/val is the new field value: an address, string, number, or binary data. Len/val_len specifies the binary-data length in bytes. |
 
-- [`net\dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434)
+- [`net.dns\ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434)
 
   Overwrite the DNS query id
 
@@ -1795,7 +1795,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_record_set_id`](../../docs/core_catalog/bindings/net.lm2#L6434):**
 
   ```lm2
-  net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
+  net.dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
   ```
 
   <a id="worked-capi_94a9d522015c7d62"></a>
@@ -1805,11 +1805,11 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   ReadAresDnsRecordSetId:
-      dnsrec :@net\dns\cares\ares_dns_record_t
+      dnsrec :@net.dns\cares\ares_dns_record_t
       id :ushort
-      return: net\dns\cares\ares_bool_t
+      return: net.dns\cares\ares_bool_t
       run:
-          return: net\dns\cares\ares_dns_record_set_id(dnsrec id)
+          return: net.dns\cares\ares_dns_record_set_id(dnsrec id)
   ```
 
   Calling `run` yields a `ares_bool_t` value that another method of the same input type can receive.
@@ -1824,7 +1824,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515)
+- [`net.dns\ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515)
 
   Set ipv4 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR
 
@@ -1833,7 +1833,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_addr`](../../docs/core_catalog/bindings/net.lm2#L6515):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
+  net.dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
   ```
 
   **C implementation:** [ares_dns_record.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1105)
@@ -1846,7 +1846,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498)
+- [`net.dns\ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498)
 
   Set ipv6 address data type for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_INADDR6
 
@@ -1855,7 +1855,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_addr6`](../../docs/core_catalog/bindings/net.lm2#L6498):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
+  net.dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
   ```
 
   **C implementation:** [ares_dns_record.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1123)
@@ -1868,7 +1868,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481)
+- [`net.dns\ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481)
 
   Set binary (BIN or BINP) data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_BIN or ARES_DATATYPE_BINP.
 
@@ -1877,7 +1877,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_bin`](../../docs/core_catalog/bindings/net.lm2#L6481):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
+  net.dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
   ```
 
   **C implementation:** [ares_dns_record.c:1242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1242)
@@ -1890,7 +1890,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618)
+- [`net.dns\ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618)
 
   Set the option for the RR
 
@@ -1899,7 +1899,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_opt`](../../docs/core_catalog/bindings/net.lm2#L6618):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
+  net.dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
   ```
 
   **C implementation:** [ares_dns_record.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1424)
@@ -1912,7 +1912,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451)
+- [`net.dns\ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451)
 
   Set string data for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_STR or ARES_DATATYPE_NAME.
 
@@ -1921,7 +1921,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_str`](../../docs/core_catalog/bindings/net.lm2#L6451):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
   ```
 
   **C implementation:** [ares_dns_record.c:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1314)
@@ -1934,7 +1934,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598)
+- [`net.dns\ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598)
 
   Set 16bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U16
 
@@ -1943,7 +1943,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_u16`](../../docs/core_catalog/bindings/net.lm2#L6598):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
   ```
 
   **C implementation:** [ares_dns_record.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1160)
@@ -1956,7 +1956,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566)
+- [`net.dns\ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566)
 
   Set 32bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U32
 
@@ -1965,7 +1965,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_u32`](../../docs/core_catalog/bindings/net.lm2#L6566):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
   ```
 
   **C implementation:** [ares_dns_record.c:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1178)
@@ -1978,7 +1978,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549)
+- [`net.dns\ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549)
 
   Set 8bit unsigned integer for specified resource record and key. Can only be used on keys with datatype ARES_DATATYPE_U8
 
@@ -1987,7 +1987,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_dns_rr_set_u8`](../../docs/core_catalog/bindings/net.lm2#L6549):**
 
   ```lm2
-  net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
+  net.dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
   ```
 
   **C implementation:** [ares_dns_record.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1142)
@@ -2011,12 +2011,12 @@ Conversions distinguish textual names, numeric addresses and structured represen
 | `af`, `src`, `dst`, `size` | Ntop reads binary src and writes text into dst with size-byte capacity. Pton reads text src and writes binary dst; af selects IPv4/IPv6. |
 | `host`, `ai` | The hostent or addrinfo object to release with its matching function. |
 
-- [`net\dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888)
+- [`net.dns\ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888)
 
   **Call shape [`ares_expand_name`](../../docs/core_catalog/bindings/net.lm2#L5888):**
 
   ```lm2
-  net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
+  net.dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   **C implementation:** [ares_expand_name.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_name.c&lang=en#line-84)
@@ -2029,12 +2029,12 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906)
+- [`net.dns\ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906)
 
   **Call shape [`ares_expand_string`](../../docs/core_catalog/bindings/net.lm2#L5906):**
 
   ```lm2
-  net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
+  net.dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
   ```
 
   **C implementation:** [ares_expand_string.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_string.c&lang=en#line-93)
@@ -2047,12 +2047,12 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251)
+- [`net.dns\ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251)
 
   **Call shape [`ares_free_hostent`](../../docs/core_catalog/bindings/net.lm2#L7251):**
 
   ```lm2
-  net\dns\cares\ares_free_hostent(input_host)
+  net.dns\cares\ares_free_hostent(input_host)
   ```
 
   **C implementation:** [ares_free_hostent.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_hostent.c&lang=en#line-33)
@@ -2065,12 +2065,12 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232)
+- [`net.dns\ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232)
 
   **Call shape [`ares_freeaddrinfo`](../../docs/core_catalog/bindings/net.lm2#L7232):**
 
   ```lm2
-  net\dns\cares\ares_freeaddrinfo(input_ai)
+  net.dns\cares\ares_freeaddrinfo(input_ai)
   ```
 
   **C implementation:** [ares_freeaddrinfo.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_freeaddrinfo.c&lang=en#line-57)
@@ -2083,7 +2083,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978)
+- [`net.dns\ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978)
 
   char * inet_ntop(af, src, dst, size) convert a network format address to presentation format.
 
@@ -2094,7 +2094,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
   **Call shape [`ares_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L5978):**
 
   ```lm2
-  net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
+  net.dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
   ```
 
   <a id="worked-capi_2a1d5121729b5dcd"></a>
@@ -2103,7 +2103,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
   Save the address returned by `ares_inet_ntop` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_inet_ntop(af src dst size)
+  const: address :@char net.dns\cares\ares_inet_ntop(af src dst size)
   hasAddress :int (address != 0)
   ```
 
@@ -2119,7 +2119,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960)
+- [`net.dns\ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960)
 
   int inet_pton(af, src, dst) convert an address (not a network) from presentation to network format, like POSIX inet_pton(). A "/bits" prefix length denotes a prefix, not an address (RFC 4291 Section 2.3 vs. the address text forms of Section 2.2), and is rejected; dst is always fully written on success (4 bytes for AF_INET, 16 bytes for AF_INET6). For a network with a prefix length, use ares_inet_net_pton().
 
@@ -2130,7 +2130,7 @@ Conversions distinguish textual names, numeric addresses and structured represen
   **Call shape [`ares_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L5960):**
 
   ```lm2
-  net\dns\cares\ares_inet_pton(input_af input_src input_dst)
+  net.dns\cares\ares_inet_pton(input_af input_src input_dst)
   ```
 
   **C implementation:** [inet_net_pton.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443)
@@ -2155,7 +2155,7 @@ ParseLoopback:
     bytes :@
     return: int
     run:
-        return: net\dns\cares\ares_inet_pton(family address bytes)
+        return: net.dns\cares\ares_inet_pton(family address bytes)
 ```
 
 A return value of 1 leaves bytes `[127, 0, 0, 1]` in network order.
@@ -2182,14 +2182,14 @@ The following methods operate on the selected family’s state and data.
 | `timeout_ms`, `maxtv`, `tv` | Queue_wait_empty waits at most timeout_ms milliseconds. Timeout compares the resolver’s next deadline with maxtv and writes the selected wait into tv when needed. |
 | `options`, `optmask`, `code` | Save_options writes settings into options and their mask into optmask. Code selects the strerror message. |
 
-- [`net\dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051)
+- [`net.dns\ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051)
 
   ares_cancel() cancels all ongoing requests/resolves that might be going on on the given channel. It does NOT kill the channel, use ares_destroy() for that.
 
   **Call shape [`ares_cancel`](../../docs/core_catalog/bindings/net.lm2#L7051):**
 
   ```lm2
-  net\dns\cares\ares_cancel(input_channel)
+  net.dns\cares\ares_cancel(input_channel)
   ```
 
   **C implementation:** [ares_cancel.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=en#line-34)
@@ -2202,14 +2202,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909)
+- [`net.dns\ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909)
 
   ares_dup() duplicates a channel handle with all its options and returns a new channel handle
 
   **Call shape [`ares_dup`](../../docs/core_catalog/bindings/net.lm2#L6909):**
 
   ```lm2
-  net\dns\cares\ares_dup(input_dest input_src)
+  net.dns\cares\ares_dup(input_dest input_src)
   ```
 
   **C implementation:** [ares_init.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-473)
@@ -2222,7 +2222,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
+- [`net.dns\ares_fds`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_a0a0c8239d43796e)
 
   **Call form `ares_fds`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2236,7 +2236,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_process`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_86dbe5150ff40109)
+- [`net.dns\ares_process`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_86dbe5150ff40109)
 
   Something interesting happened on the wire, or there was a timeout. See what's up and respond accordingly.
 
@@ -2252,12 +2252,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046)
+- [`net.dns\ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046)
 
   **Call shape [`ares_process_fd`](../../docs/core_catalog/bindings/net.lm2#L6046):**
 
   ```lm2
-  net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
+  net.dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
   ```
 
   **C implementation:** [ares_process.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-342)
@@ -2270,7 +2270,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257)
+- [`net.dns\ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257)
 
   Process events on multiple file descriptors based on the event mask associated with each file descriptor. Recommended over calling ares_process_fd() multiple times since it would trigger additional logic such as timeout processing on each call.
 
@@ -2280,7 +2280,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_process_fds`](../../docs/core_catalog/bindings/net.lm2#L6257):**
 
   ```lm2
-  net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
+  net.dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
   ```
 
   **C implementation:** [ares_process.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-326)
@@ -2293,12 +2293,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061)
+- [`net.dns\ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061)
 
   **Call shape [`ares_process_pending_write`](../../docs/core_catalog/bindings/net.lm2#L7061):**
 
   ```lm2
-  net\dns\cares\ares_process_pending_write(input_channel)
+  net.dns\cares\ares_process_pending_write(input_channel)
   ```
 
   **C implementation:** [ares_process.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-483)
@@ -2311,7 +2311,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093)
+- [`net.dns\ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093)
 
   Retrieve the total number of active queries pending answers from servers. Some c-ares requests may spawn multiple queries, such as ares_getaddrinfo() when using AF_UNSPEC, which will be reflected in this number.
 
@@ -2320,7 +2320,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_queue_active_queries`](../../docs/core_catalog/bindings/net.lm2#L7093):**
 
   ```lm2
-  net\dns\cares\ares_queue_active_queries(input_channel)
+  net.dns\cares\ares_queue_active_queries(input_channel)
   ```
 
   **C implementation:** [ares_send.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-356)
@@ -2333,7 +2333,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194)
+- [`net.dns\ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194)
 
   Block until notified that there are no longer any queries in queue, or the specified timeout has expired.
 
@@ -2343,7 +2343,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_queue_wait_empty`](../../docs/core_catalog/bindings/net.lm2#L6194):**
 
   ```lm2
-  net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
+  net.dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
   ```
 
   <details>
@@ -2363,12 +2363,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633)
+- [`net.dns\ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633)
 
   **Call shape [`ares_save_options`](../../docs/core_catalog/bindings/net.lm2#L6633):**
 
   ```lm2
-  net\dns\cares\ares_save_options(input_channel input_options input_optmask)
+  net.dns\cares\ares_save_options(input_channel input_options input_optmask)
   ```
 
   **C implementation:** [ares_options.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-249)
@@ -2381,12 +2381,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791)
+- [`net.dns\ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791)
 
   **Call shape [`ares_strerror`](../../docs/core_catalog/bindings/net.lm2#L5791):**
 
   ```lm2
-  net\dns\cares\ares_strerror(input_code)
+  net.dns\cares\ares_strerror(input_code)
   ```
 
   **C implementation:** [ares_strerror.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_strerror.c&lang=en#line-30)
@@ -2399,7 +2399,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981)
+- [`net.dns\ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981)
 
   Whether or not the c-ares library was built with threadsafety
 
@@ -2408,7 +2408,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`ares_threadsafety`](../../docs/core_catalog/bindings/net.lm2#L6981):**
 
   ```lm2
-  net\dns\cares\ares_threadsafety()
+  net.dns\cares\ares_threadsafety()
   ```
 
   <a id="worked-capi_a168d376a044b0de"></a>
@@ -2418,9 +2418,9 @@ The following methods operate on the selected family’s state and data.
 
   ```lm2
   ReadAresThreadsafety:
-      return: net\dns\cares\ares_bool_t
+      return: net.dns\cares\ares_bool_t
       run:
-          return: net\dns\cares\ares_threadsafety()
+          return: net.dns\cares\ares_threadsafety()
   ```
 
   Calling `run` yields a `ares_bool_t` value that another method of the same input type can receive.
@@ -2435,12 +2435,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646)
+- [`net.dns\ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646)
 
   **Call shape [`ares_timeout`](../../docs/core_catalog/bindings/net.lm2#L6646):**
 
   ```lm2
-  net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
+  net.dns\cares\ares_timeout(input_channel input_maxtv input_tv)
   ```
 
   **C implementation:** [ares_timeout.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_timeout.c&lang=en#line-146)
@@ -2459,12 +2459,12 @@ Completion operations close an exchange or release resources owned by an object.
 
 `channel`, `options`, `dataptr`, `str` — Destroy releases channel; destroy_options releases saved options. Free_data/free_string releases a c-ares result of the corresponding kind through dataptr/str. Library_cleanup takes no arguments.
 
-- [`net\dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056)
+- [`net.dns\ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056)
 
   **Call shape [`ares_destroy`](../../docs/core_catalog/bindings/net.lm2#L7056):**
 
   ```lm2
-  net\dns\cares\ares_destroy(input_channel)
+  net.dns\cares\ares_destroy(input_channel)
   ```
 
   <a id="worked-capi_792ff55d21c6ae27"></a>
@@ -2474,7 +2474,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\dns\cares\ares_destroy(channel)
+      net.dns\cares\ares_destroy(channel)
       releasePending := 0
   ```
 
@@ -2490,12 +2490,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242)
+- [`net.dns\ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242)
 
   **Call shape [`ares_destroy_options`](../../docs/core_catalog/bindings/net.lm2#L7242):**
 
   ```lm2
-  net\dns\cares\ares_destroy_options(input_options)
+  net.dns\cares\ares_destroy_options(input_options)
   ```
 
   **C implementation:** [ares_options.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-37)
@@ -2508,14 +2508,14 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014)
+- [`net.dns\ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014)
 
   * ares_free_data() - c-ares external API function. * * This function must be used by the application to free data memory that * has been internally allocated by some c-ares function and for which a * pointer has already been returned to the calling application. The list * of c-ares functions returning pointers that must be free'ed using this * function is: * * ares_get_servers() * ares_parse_srv_reply() * ares_parse_txt_reply()
 
   **Call shape [`ares_free_data`](../../docs/core_catalog/bindings/net.lm2#L7014):**
 
   ```lm2
-  net\dns\cares\ares_free_data(input_dataptr)
+  net.dns\cares\ares_free_data(input_dataptr)
   ```
 
   **C implementation:** [ares_data.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=en#line-46)
@@ -2528,12 +2528,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022)
+- [`net.dns\ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022)
 
   **Call shape [`ares_free_string`](../../docs/core_catalog/bindings/net.lm2#L7022):**
 
   ```lm2
-  net\dns\cares\ares_free_string(input_str)
+  net.dns\cares\ares_free_string(input_str)
   ```
 
   **C implementation:** [ares_free_string.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_string.c&lang=en#line-30)
@@ -2546,12 +2546,12 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001)
+- [`net.dns\ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001)
 
   **Call shape [`ares_library_cleanup`](../../docs/core_catalog/bindings/net.lm2#L7001):**
 
   ```lm2
-  net\dns\cares\ares_library_cleanup()
+  net.dns\cares\ares_library_cleanup()
   ```
 
   **C implementation:** [ares_library_init.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-158)
@@ -2573,7 +2573,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `channel`, `servers` | Channel is the resolver whose DNS servers are queried. Servers receives an allocated address list; get_servers_csv returns a string directly. |
 | `socks`, `numsocks`, `version` | Getsock fills socks with capacity numsocks entries and returns a readiness-interest mask. Version receives the numeric version; the function returns its text. |
 
-- [`net\dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
+- [`net.dns\ares_get_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_3a76d772a579a006)
 
   **Call form `ares_get_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2587,12 +2587,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081)
+- [`net.dns\ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081)
 
   **Call shape [`ares_get_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L7081):**
 
   ```lm2
-  net\dns\cares\ares_get_servers_csv(input_channel)
+  net.dns\cares\ares_get_servers_csv(input_channel)
   ```
 
   **C implementation:** [ares_update_servers.c:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1358)
@@ -2605,7 +2605,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
+- [`net.dns\ares_get_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_de6cfc047109d74b)
 
   **Call form `ares_get_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2619,7 +2619,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
+- [`net.dns\ares_getsock`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_288ca4cd988aecea)
 
   **Call form `ares_getsock`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2633,12 +2633,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223)
+- [`net.dns\ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223)
 
   **Call shape [`ares_version`](../../docs/core_catalog/bindings/net.lm2#L7223):**
 
   ```lm2
-  net\dns\cares\ares_version(input_version)
+  net.dns\cares\ares_version(input_version)
   ```
 
   <a id="worked-capi_c3ac82fe01cec1dd"></a>
@@ -2647,7 +2647,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Save the address returned by `ares_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\dns\cares\ares_version(version)
+  const: address :@char net.dns\cares\ares_version(version)
   hasAddress :int (address != 0)
   ```
 
@@ -2672,7 +2672,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `channelptr`, `options`, `optmask`, `channel`, `flags` | Init returns a new resolver through channelptr; options supplies settings selected by optmask. Reinit refreshes channel. Flags selects global library initialization. |
 | `connectivity_manager`, `jvm`, `amalloc`, `afree`, `arealloc` | Connectivity_manager and jvm connect Android system name resolution. Amalloc/afree/arealloc replaces memory-management functions. |
 
-- [`net\dns\ares_init`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_59e2ba490163eff2)
+- [`net.dns\ares_init`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_59e2ba490163eff2)
 
   From the Bionic sources
 
@@ -2688,12 +2688,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924)
+- [`net.dns\ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924)
 
   **Call shape [`ares_init_options`](../../docs/core_catalog/bindings/net.lm2#L6924):**
 
   ```lm2
-  net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
+  net.dns\cares\ares_init_options(input_channelptr input_options input_optmask)
   ```
 
   **C implementation:** [ares_init.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-256)
@@ -2706,12 +2706,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989)
+- [`net.dns\ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989)
 
   **Call shape [`ares_library_android_initialized`](../../docs/core_catalog/bindings/net.lm2#L6989):**
 
   ```lm2
-  net\dns\cares\ares_library_android_initialized()
+  net.dns\cares\ares_library_android_initialized()
   ```
 
   **C implementation:** [ares_android.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-234)
@@ -2724,12 +2724,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800)
+- [`net.dns\ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800)
 
   **Call shape [`ares_library_init`](../../docs/core_catalog/bindings/net.lm2#L5800):**
 
   ```lm2
-  net\dns\cares\ares_library_init(input_flags)
+  net.dns\cares\ares_library_init(input_flags)
   ```
 
   <a id="worked-capi_3a55036aae11e3df"></a>
@@ -2738,7 +2738,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Compare the result of `ares_library_init` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\dns\cares\ares_library_init(flags), matches := observed = expected
+  int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2766,26 +2766,26 @@ Creation and initialization prepare working state; reset returns it to the start
   MoreSystemsCaresDnsPacket:
       return: int
       run:
-          Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
-          @net\dns\cares\ares_dns_record_t:
+          Standard\assert(net.dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+          @net.dns\cares\ares_dns_record_t:
               query := 0
               parsed := 0
-          Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
-          Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
           wire :@uchar 0
           size :size_t 0
-          Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
-          Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
-          Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+          Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
+          Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+          Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
           name :@char 0
-          type :net\dns\cares\ares_dns_rec_type_t
-          category :net\dns\cares\ares_dns_class_t
-          Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
+          type :net.dns\cares\ares_dns_rec_type_t
+          category :net.dns\cares\ares_dns_class_t
+          Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
           Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
-          net\dns\cares\ares_dns_record_destroy(parsed)
-          net\dns\cares\ares_free_string(wire)
-          net\dns\cares\ares_dns_record_destroy(query)
-          net\dns\cares\ares_library_cleanup()
+          net.dns\cares\ares_dns_record_destroy(parsed)
+          net.dns\cares\ares_free_string(wire)
+          net.dns\cares\ares_dns_record_destroy(query)
+          net.dns\cares\ares_library_cleanup()
           Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
           return: 0
   ```
@@ -2794,12 +2794,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_cares_dns_packet.lm3&lang=en&ref=main#line-1)
 
-- [`net\dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810)
+- [`net.dns\ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810)
 
   **Call shape [`ares_library_init_android`](../../docs/core_catalog/bindings/net.lm2#L5810):**
 
   ```lm2
-  net\dns\cares\ares_library_init_android(input_connectivity_manager)
+  net.dns\cares\ares_library_init_android(input_connectivity_manager)
   ```
 
   **C implementation:** [ares_android.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-107)
@@ -2812,12 +2812,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031)
+- [`net.dns\ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031)
 
   **Call shape [`ares_library_init_jvm`](../../docs/core_catalog/bindings/net.lm2#L7031):**
 
   ```lm2
-  net\dns\cares\ares_library_init_jvm(input_jvm)
+  net.dns\cares\ares_library_init_jvm(input_jvm)
   ```
 
   **C implementation:** [ares_android.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-102)
@@ -2830,12 +2830,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941)
+- [`net.dns\ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941)
 
   **Call shape [`ares_library_init_mem`](../../docs/core_catalog/bindings/net.lm2#L5941):**
 
   ```lm2
-  net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
+  net.dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
   ```
 
   **C implementation:** [ares_library_init.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-142)
@@ -2848,12 +2848,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994)
+- [`net.dns\ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994)
 
   **Call shape [`ares_library_initialized`](../../docs/core_catalog/bindings/net.lm2#L6994):**
 
   ```lm2
-  net\dns\cares\ares_library_initialized()
+  net.dns\cares\ares_library_initialized()
   ```
 
   **C implementation:** [ares_library_init.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-179)
@@ -2866,12 +2866,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041)
+- [`net.dns\ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041)
 
   **Call shape [`ares_reinit`](../../docs/core_catalog/bindings/net.lm2#L7041):**
 
   ```lm2
-  net\dns\cares\ares_reinit(input_channel)
+  net.dns\cares\ares_reinit(input_channel)
   ```
 
   **C implementation:** [ares_init.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-425)
@@ -2894,14 +2894,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `servers`, `sortstr` | Servers supplies DNS servers as an address list or CSV string. Sortstr specifies result-address ordering by network. |
 | `callback`, `user_data`, `funcs` | Callback with user_data handles socket creation/configuration, server-state changes, or pending writes, as selected by the setter. Funcs supplies socket functions with the same user_data. |
 
-- [`net\dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058)
+- [`net.dns\ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058)
 
   local_dev_name should be null terminated.
 
   **Call shape [`ares_set_local_dev`](../../docs/core_catalog/bindings/net.lm2#L6058):**
 
   ```lm2
-  net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
+  net.dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
   ```
 
   **C implementation:** [ares_init.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-596)
@@ -2914,14 +2914,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309)
+- [`net.dns\ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309)
 
   These next 3 configure local binding for the out-going socket connection. Use these to specify source IP and/or network device on multi-homed systems.
 
   **Call shape [`ares_set_local_ip4`](../../docs/core_catalog/bindings/net.lm2#L6309):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
+  net.dns\cares\ares_set_local_ip4(input_channel input_local_ip)
   ```
 
   **C implementation:** [ares_init.c:574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-574)
@@ -2934,14 +2934,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160)
+- [`net.dns\ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160)
 
   local_ip6 should be 16 bytes in length
 
   **Call shape [`ares_set_local_ip6`](../../docs/core_catalog/bindings/net.lm2#L6160):**
 
   ```lm2
-  net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
+  net.dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
   ```
 
   **C implementation:** [ares_init.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-585)
@@ -2954,12 +2954,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992)
+- [`net.dns\ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992)
 
   **Call shape [`ares_set_pending_write_cb`](../../docs/core_catalog/bindings/net.lm2#L5992):**
 
   ```lm2
-  net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
   ```
 
   **C implementation:** [ares_socket.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-445)
@@ -2972,12 +2972,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006)
+- [`net.dns\ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006)
 
   **Call shape [`ares_set_server_state_callback`](../../docs/core_catalog/bindings/net.lm2#L6006):**
 
   ```lm2
-  net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
   ```
 
   **C implementation:** [ares_update_servers.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1398)
@@ -2990,7 +2990,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
+- [`net.dns\ares_set_servers`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_b1ad1ac624ed6bd5)
 
   **Call form `ares_set_servers`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -3004,14 +3004,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070)
+- [`net.dns\ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070)
 
   Incoming string format: host[:port][,host[:port]]...
 
   **Call shape [`ares_set_servers_csv`](../../docs/core_catalog/bindings/net.lm2#L6070):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_csv(input_channel input_servers)
+  net.dns\cares\ares_set_servers_csv(input_channel input_servers)
   ```
 
   <a id="worked-capi_715108815d0e7412"></a>
@@ -3021,7 +3021,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      observed := net\dns\cares\ares_set_servers_csv(channel servers)
+      observed := net.dns\cares\ares_set_servers_csv(channel servers)
       matches := observed = expected
   ```
 
@@ -3044,7 +3044,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
+- [`net.dns\ares_set_servers_ports`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_9e7d233b6a4276af)
 
   **Call form `ares_set_servers_ports`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -3058,12 +3058,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076)
+- [`net.dns\ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076)
 
   **Call shape [`ares_set_servers_ports_csv`](../../docs/core_catalog/bindings/net.lm2#L6076):**
 
   ```lm2
-  net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
+  net.dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
   ```
 
   **C implementation:** [ares_update_servers.c:1353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1353)
@@ -3076,12 +3076,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034)
+- [`net.dns\ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034)
 
   **Call shape [`ares_set_socket_callback`](../../docs/core_catalog/bindings/net.lm2#L6034):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
   ```
 
   **C implementation:** [ares_socket.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-424)
@@ -3094,12 +3094,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020)
+- [`net.dns\ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020)
 
   **Call shape [`ares_set_socket_configure_callback`](../../docs/core_catalog/bindings/net.lm2#L6020):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
+  net.dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
   ```
 
   **C implementation:** [ares_socket.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-434)
@@ -3112,7 +3112,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
+- [`net.dns\ares_set_socket_functions`](../../docs/core_catalog/bindings/help/network_extra_cares.md#method-capi_6d43c933f0fe6dc6)
 
   **Call form `ares_set_socket_functions`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -3126,7 +3126,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276)
+- [`net.dns\ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276)
 
   Override the native socket functions for the OS with the provided set. An optional user data thunk may be specified which will be passed to each registered callback. Replaces ares_set_socket_functions().
 
@@ -3136,7 +3136,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`ares_set_socket_functions_ex`](../../docs/core_catalog/bindings/net.lm2#L6276):**
 
   ```lm2
-  net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
+  net.dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
   ```
 
   **C implementation:** [ares_set_socket_functions.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=en#line-89)
@@ -3149,12 +3149,12 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How DNS turns names into addresses and discovers nearby devices](../read.html?doc=html/reading/names-addresses.en.md&lang=en)
 
-- [`net\dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087)
+- [`net.dns\ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087)
 
   **Call shape [`ares_set_sortlist`](../../docs/core_catalog/bindings/net.lm2#L6087):**
 
   ```lm2
-  net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
+  net.dns\cares\ares_set_sortlist(input_channel input_sortstr)
   ```
 
   **C implementation:** [ares_init.c:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-609)

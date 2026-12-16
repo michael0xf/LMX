@@ -32,8 +32,8 @@ C99Help_documents_fast_obj:
     ---
     Fixture:
         entry :[]char "capi_5849ffce6b154bdf"
-        adapter :[]char "image\\scene\\fast_obj_read_with_callbacks"
-        call :[]char "image\\scene\\fast_obj_read_with_callbacks"
+        adapter :[]char "image.scene\\fast_obj_read_with_callbacks"
+        call :[]char "image.scene\\fast_obj_read_with_callbacks"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "path"
@@ -51,11 +51,11 @@ C99Help_documents_fast_obj:
     Examples:
         usage:
             const: path :@char
-            const: callbacks :@image\scene\fast_obj\fastObjCallbacks
+            const: callbacks :@image.scene\fast_obj\fastObjCallbacks
             user_data :@
-            return: @image\scene\fast_obj\fastObjMesh
+            return: @image.scene\fast_obj\fastObjMesh
             run:
-                return: image\scene\fast_obj_read_with_callbacks(path callbacks user_data)
+                return: image.scene\fast_obj_read_with_callbacks(path callbacks user_data)
     ---
     Tests:
         file :[]char "documents_fast_obj.help.lm2"
@@ -66,14 +66,14 @@ C99Help_documents_fast_obj:
         oracle :[]char "Check the explicit rejection of an absent file-callback table before I/O."
         behavior:
             const: path :@char
-            const: callbacks :@image\scene\fast_obj\fastObjCallbacks
+            const: callbacks :@image.scene\fast_obj\fastObjCallbacks
             user_data :@
             return: int
             check:
                 const: input00_00 :@char path
-                const: input00_01 :@image\scene\fast_obj\fastObjCallbacks callbacks
+                const: input00_01 :@image.scene\fast_obj\fastObjCallbacks callbacks
                 input00_02 :@ user_data
-                actual00 :@image\scene\fast_obj\fastObjMesh C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
+                actual00 :@image.scene\fast_obj\fastObjMesh C99Help_documents_fast_obj\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != 0
                     return: 0
                 return: 1

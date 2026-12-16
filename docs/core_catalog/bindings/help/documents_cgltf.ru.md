@@ -9,10 +9,10 @@
 
 ```lm2
 TriangleCoordinates:
-    vectorType :image\scene\cgltf\cgltf_type
-    return: image\scene\cgltf\cgltf_size
+    vectorType :image.scene\cgltf\cgltf_type
+    return: image.scene\cgltf\cgltf_size
     run:
-        components :image\scene\cgltf\cgltf_size image\scene\cgltf\cgltf_num_components(vectorType)
+        components :image.scene\cgltf\cgltf_size image.scene\cgltf\cgltf_num_components(vectorType)
         return: components * 3
 ```
 
@@ -57,10 +57,10 @@ cgltf_size cgltf_accessor_index ( const cgltf_data * data , const cgltf_accessor
 **Форма вызова [`cgltf_accessor_index`](../image.lm2#L70812):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_index(input_data input_object)
+image.scene\cgltf\cgltf_accessor_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2550) · [Адаптер LMX: image.lm2:70803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70803)
+**Реализация в заголовке:** [cgltf.h:2550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2550) · [LMX adapter: image.lm2:70803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70803)
 
 Источник: [cgltf.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-891) · [LMX adapter: image.lm2:70803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70803)
 
@@ -90,10 +90,10 @@ cgltf_bool cgltf_accessor_read_float ( const cgltf_accessor * accessor , cgltf_s
 **Форма вызова [`cgltf_accessor_read_float`](../image.lm2#L70724):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
+image.scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2355) · [Адаптер LMX: image.lm2:70712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70712)
+**Реализация в заголовке:** [cgltf.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2355) · [LMX adapter: image.lm2:70712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70712)
 
 Источник: [cgltf.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-875) · [LMX adapter: image.lm2:70712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70712)
 
@@ -121,10 +121,10 @@ cgltf_size cgltf_accessor_read_index ( const cgltf_accessor * accessor , cgltf_s
 **Форма вызова [`cgltf_accessor_read_index`](../image.lm2#L70707):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
+image.scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2519) · [Адаптер LMX: image.lm2:70699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70699)
+**Реализация в заголовке:** [cgltf.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2519) · [LMX adapter: image.lm2:70699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70699)
 
 Источник: [cgltf.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-877) · [LMX adapter: image.lm2:70699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70699)
 
@@ -154,10 +154,10 @@ cgltf_bool cgltf_accessor_read_uint ( const cgltf_accessor * accessor , cgltf_si
 **Форма вызова [`cgltf_accessor_read_uint`](../image.lm2#L70741):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
+image.scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2499) · [Адаптер LMX: image.lm2:70729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70729)
+**Реализация в заголовке:** [cgltf.h:2499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2499) · [LMX adapter: image.lm2:70729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70729)
 
 Источник: [cgltf.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-876) · [LMX adapter: image.lm2:70729](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70729)
 
@@ -186,10 +186,10 @@ cgltf_size cgltf_accessor_unpack_floats ( const cgltf_accessor * accessor , cglt
 **Форма вызова [`cgltf_accessor_unpack_floats`](../image.lm2#L70772):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
+image.scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2375) · [Адаптер LMX: image.lm2:70762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70762)
+**Реализация в заголовке:** [cgltf.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2375) · [LMX adapter: image.lm2:70762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70762)
 
 Источник: [cgltf.h:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-883) · [LMX adapter: image.lm2:70762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70762)
 
@@ -219,10 +219,10 @@ cgltf_size cgltf_accessor_unpack_indices ( const cgltf_accessor * accessor , voi
 **Форма вызова [`cgltf_accessor_unpack_indices`](../image.lm2#L70757):**
 
 ```lm2
-image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
+image.scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2634) · [Адаптер LMX: image.lm2:70746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70746)
+**Реализация в заголовке:** [cgltf.h:2634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2634) · [LMX adapter: image.lm2:70746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70746)
 
 Источник: [cgltf.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-884) · [LMX adapter: image.lm2:70746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70746)
 
@@ -250,10 +250,10 @@ cgltf_size cgltf_animation_channel_index ( const cgltf_animation * animation , c
 **Форма вызова [`cgltf_animation_channel_index`](../image.lm2#L70785):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
+image.scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2628) · [Адаптер LMX: image.lm2:70777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70777)
+**Реализация в заголовке:** [cgltf.h:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2628) · [LMX adapter: image.lm2:70777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70777)
 
 Источник: [cgltf.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-904) · [LMX adapter: image.lm2:70777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70777)
 
@@ -281,10 +281,10 @@ cgltf_size cgltf_animation_index ( const cgltf_data * data , const cgltf_animati
 **Форма вызова [`cgltf_animation_index`](../image.lm2#L70826):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_index(input_data input_object)
+image.scene\cgltf\cgltf_animation_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2616) · [Адаптер LMX: image.lm2:70817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70817)
+**Реализация в заголовке:** [cgltf.h:2616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2616) · [LMX adapter: image.lm2:70817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70817)
 
 Источник: [cgltf.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-902) · [LMX adapter: image.lm2:70817](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70817)
 
@@ -312,10 +312,10 @@ cgltf_size cgltf_animation_sampler_index ( const cgltf_animation * animation , c
 **Форма вызова [`cgltf_animation_sampler_index`](../image.lm2#L70798):**
 
 ```lm2
-image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
+image.scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2622) · [Адаптер LMX: image.lm2:70790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70790)
+**Реализация в заголовке:** [cgltf.h:2622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2622) · [LMX adapter: image.lm2:70790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70790)
 
 Источник: [cgltf.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-903) · [LMX adapter: image.lm2:70790](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70790)
 
@@ -343,10 +343,10 @@ cgltf_size cgltf_buffer_index ( const cgltf_data * data , const cgltf_buffer * o
 **Форма вызова [`cgltf_buffer_index`](../image.lm2#L70840):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_index(input_data input_object)
+image.scene\cgltf\cgltf_buffer_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2562) · [Адаптер LMX: image.lm2:70831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70831)
+**Реализация в заголовке:** [cgltf.h:2562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2562) · [LMX adapter: image.lm2:70831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70831)
 
 Источник: [cgltf.h:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-893) · [LMX adapter: image.lm2:70831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70831)
 
@@ -373,10 +373,10 @@ const uint8_t * cgltf_buffer_view_data ( const cgltf_buffer_view * view )
 **Форма вызова [`cgltf_buffer_view_data`](../image.lm2#L71196):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_view_data(input_view)
+image.scene\cgltf\cgltf_buffer_view_data(input_view)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2330) · [Адаптер LMX: image.lm2:71190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71190)
+**Реализация в заголовке:** [cgltf.h:2330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2330) · [LMX adapter: image.lm2:71190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71190)
 
 Источник: [cgltf.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-871) · [LMX adapter: image.lm2:71190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71190)
 
@@ -404,10 +404,10 @@ cgltf_size cgltf_buffer_view_index ( const cgltf_data * data , const cgltf_buffe
 **Форма вызова [`cgltf_buffer_view_index`](../image.lm2#L70854):**
 
 ```lm2
-image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
+image.scene\cgltf\cgltf_buffer_view_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2556) · [Адаптер LMX: image.lm2:70845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70845)
+**Реализация в заголовке:** [cgltf.h:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2556) · [LMX adapter: image.lm2:70845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70845)
 
 Источник: [cgltf.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-892) · [LMX adapter: image.lm2:70845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70845)
 
@@ -435,10 +435,10 @@ cgltf_size cgltf_calc_size ( cgltf_type type , cgltf_component_type component_ty
 **Форма вызова [`cgltf_calc_size`](../image.lm2#L70694):**
 
 ```lm2
-image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
+image.scene\cgltf\cgltf_calc_size(input_type input_component_type)
 ```
 
-**Реализация в заголовке:** [cgltf.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6336) · [Адаптер LMX: image.lm2:70686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70686)
+**Реализация в заголовке:** [cgltf.h:6336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6336) · [LMX adapter: image.lm2:70686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70686)
 
 Источник: [cgltf.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-881) · [LMX adapter: image.lm2:70686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70686)
 
@@ -466,10 +466,10 @@ cgltf_size cgltf_camera_index ( const cgltf_data * data , const cgltf_camera * o
 **Форма вызова [`cgltf_camera_index`](../image.lm2#L70868):**
 
 ```lm2
-image\scene\cgltf\cgltf_camera_index(input_data input_object)
+image.scene\cgltf\cgltf_camera_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2592) · [Адаптер LMX: image.lm2:70859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70859)
+**Реализация в заголовке:** [cgltf.h:2592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2592) · [LMX adapter: image.lm2:70859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70859)
 
 Источник: [cgltf.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-898) · [LMX adapter: image.lm2:70859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70859)
 
@@ -496,7 +496,7 @@ cgltf_size cgltf_component_size ( cgltf_component_type component_type )
 **Форма вызова [`cgltf_component_size`](../image.lm2#L70671):**
 
 ```lm2
-image\scene\cgltf\cgltf_component_size(input_component_type)
+image.scene\cgltf\cgltf_component_size(input_component_type)
 ```
 
 <a id="worked-capi_02de531a783504ac"></a>
@@ -506,15 +506,15 @@ image\scene\cgltf\cgltf_component_size(input_component_type)
 
 ```lm2
 ReadCgltfComponentSize:
-    component_type :image\scene\cgltf\cgltf_component_type
-    return: image\scene\cgltf\cgltf_size
+    component_type :image.scene\cgltf\cgltf_component_type
+    return: image.scene\cgltf\cgltf_size
     run:
-        return: image\scene\cgltf\cgltf_component_size(component_type)
+        return: image.scene\cgltf\cgltf_component_size(component_type)
 ```
 
 При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cgltf.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6318) · [Адаптер LMX: image.lm2:70665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70665)
+**Реализация в заголовке:** [cgltf.h:6318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6318) · [LMX adapter: image.lm2:70665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70665)
 
 Источник: [cgltf.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-880) · [LMX adapter: image.lm2:70665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70665)
 
@@ -546,10 +546,10 @@ cgltf_result cgltf_copy_extras_json ( const cgltf_data * data , const cgltf_extr
 **Форма вызова [`cgltf_copy_extras_json`](../image.lm2#L70886):**
 
 ```lm2
-image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
+image.scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1803) · [Адаптер LMX: image.lm2:70873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70873)
+**Реализация в заголовке:** [cgltf.h:1803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1803) · [LMX adapter: image.lm2:70873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70873)
 
 Источник: [cgltf.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-886) · [LMX adapter: image.lm2:70873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70873) · [cgltf.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-887) · [LMX adapter: image.lm2:70873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70873)
 
@@ -576,10 +576,10 @@ cgltf_size cgltf_decode_string ( char * string )
 **Форма вызова [`cgltf_decode_string`](../image.lm2#L71176):**
 
 ```lm2
-image\scene\cgltf\cgltf_decode_string(input_string)
+image.scene\cgltf\cgltf_decode_string(input_string)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1376) · [Адаптер LMX: image.lm2:71171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71171)
+**Реализация в заголовке:** [cgltf.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1376) · [LMX adapter: image.lm2:71171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71171)
 
 Источник: [cgltf.h:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-861) · [LMX adapter: image.lm2:71171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71171)
 
@@ -606,10 +606,10 @@ cgltf_size cgltf_decode_uri ( char * uri )
 **Форма вызова [`cgltf_decode_uri`](../image.lm2#L71185):**
 
 ```lm2
-image\scene\cgltf\cgltf_decode_uri(input_uri)
+image.scene\cgltf\cgltf_decode_uri(input_uri)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1447) · [Адаптер LMX: image.lm2:71180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71180)
+**Реализация в заголовке:** [cgltf.h:1447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1447) · [LMX adapter: image.lm2:71180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71180)
 
 Источник: [cgltf.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-862) · [LMX adapter: image.lm2:71180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71180)
 
@@ -638,10 +638,10 @@ const cgltf_accessor * cgltf_find_accessor ( const cgltf_primitive * prim , cglt
 **Форма вызова [`cgltf_find_accessor`](../image.lm2#L71146):**
 
 ```lm2
-image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
+image.scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2343) · [Адаптер LMX: image.lm2:71136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71136)
+**Реализация в заголовке:** [cgltf.h:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2343) · [LMX adapter: image.lm2:71136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71136)
 
 Источник: [cgltf.h:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-873) · [LMX adapter: image.lm2:71136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71136)
 
@@ -666,10 +666,10 @@ void cgltf_free ( cgltf_data * data )
 **Форма вызова [`cgltf_free`](../image.lm2#L71166):**
 
 ```lm2
-image\scene\cgltf\cgltf_free(input_data)
+image.scene\cgltf\cgltf_free(input_data)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1846) · [Адаптер LMX: image.lm2:71161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71161)
+**Реализация в заголовке:** [cgltf.h:1846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1846) · [LMX adapter: image.lm2:71161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71161)
 
 Источник: [cgltf.h:866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-866) · [LMX adapter: image.lm2:71161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71161)
 
@@ -697,10 +697,10 @@ cgltf_size cgltf_image_index ( const cgltf_data * data , const cgltf_image * obj
 **Форма вызова [`cgltf_image_index`](../image.lm2#L70900):**
 
 ```lm2
-image\scene\cgltf\cgltf_image_index(input_data input_object)
+image.scene\cgltf\cgltf_image_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2568) · [Адаптер LMX: image.lm2:70891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70891)
+**Реализация в заголовке:** [cgltf.h:2568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2568) · [LMX adapter: image.lm2:70891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70891)
 
 Источник: [cgltf.h:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-894) · [LMX adapter: image.lm2:70891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70891)
 
@@ -728,10 +728,10 @@ cgltf_size cgltf_light_index ( const cgltf_data * data , const cgltf_light * obj
 **Форма вызова [`cgltf_light_index`](../image.lm2#L70914):**
 
 ```lm2
-image\scene\cgltf\cgltf_light_index(input_data input_object)
+image.scene\cgltf\cgltf_light_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2598) · [Адаптер LMX: image.lm2:70905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70905)
+**Реализация в заголовке:** [cgltf.h:2598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2598) · [LMX adapter: image.lm2:70905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70905)
 
 Источник: [cgltf.h:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-899) · [LMX adapter: image.lm2:70905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70905)
 
@@ -761,10 +761,10 @@ cgltf_result cgltf_load_buffer_base64 ( const cgltf_options * options , cgltf_si
 **Форма вызова [`cgltf_load_buffer_base64`](../image.lm2#L71049):**
 
 ```lm2
-image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
+image.scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1320) · [Адаптер LMX: image.lm2:71037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71037)
+**Реализация в заголовке:** [cgltf.h:1320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1320) · [LMX adapter: image.lm2:71037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71037)
 
 Источник: [cgltf.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-859) · [LMX adapter: image.lm2:71037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71037)
 
@@ -793,10 +793,10 @@ cgltf_result cgltf_load_buffers ( const cgltf_options * options , cgltf_data * d
 **Форма вызова [`cgltf_load_buffers`](../image.lm2#L71113):**
 
 ```lm2
-image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
+image.scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1478) · [Адаптер LMX: image.lm2:71102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71102)
+**Реализация в заголовке:** [cgltf.h:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1478) · [LMX adapter: image.lm2:71102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71102)
 
 Источник: [cgltf.h:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-854) · [LMX adapter: image.lm2:71102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71102)
 
@@ -824,10 +824,10 @@ cgltf_size cgltf_material_index ( const cgltf_data * data , const cgltf_material
 **Форма вызова [`cgltf_material_index`](../image.lm2#L70928):**
 
 ```lm2
-image\scene\cgltf\cgltf_material_index(input_data input_object)
+image.scene\cgltf\cgltf_material_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2544) · [Адаптер LMX: image.lm2:70919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70919)
+**Реализация в заголовке:** [cgltf.h:2544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2544) · [LMX adapter: image.lm2:70919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70919)
 
 Источник: [cgltf.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-890) · [LMX adapter: image.lm2:70919](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70919)
 
@@ -855,7 +855,7 @@ cgltf_size cgltf_mesh_index ( const cgltf_data * data , const cgltf_mesh * objec
 **Форма вызова [`cgltf_mesh_index`](../image.lm2#L70942):**
 
 ```lm2
-image\scene\cgltf\cgltf_mesh_index(input_data input_object)
+image.scene\cgltf\cgltf_mesh_index(input_data input_object)
 ```
 
 <a id="worked-capi_6fd247c65a86bf2c"></a>
@@ -865,16 +865,16 @@ image\scene\cgltf\cgltf_mesh_index(input_data input_object)
 
 ```lm2
 ReadCgltfMeshIndex:
-    const: data :@image\scene\cgltf\cgltf_data
-    const: object :@image\scene\cgltf\cgltf_mesh
-    return: image\scene\cgltf\cgltf_size
+    const: data :@image.scene\cgltf\cgltf_data
+    const: object :@image.scene\cgltf\cgltf_mesh
+    return: image.scene\cgltf\cgltf_size
     run:
-        return: image\scene\cgltf\cgltf_mesh_index(data object)
+        return: image.scene\cgltf\cgltf_mesh_index(data object)
 ```
 
 При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [cgltf.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2538) · [Адаптер LMX: image.lm2:70933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70933)
+**Реализация в заголовке:** [cgltf.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2538) · [LMX adapter: image.lm2:70933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70933)
 
 Источник: [cgltf.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-889) · [LMX adapter: image.lm2:70933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70933)
 
@@ -902,10 +902,10 @@ cgltf_size cgltf_node_index ( const cgltf_data * data , const cgltf_node * objec
 **Форма вызова [`cgltf_node_index`](../image.lm2#L70956):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_index(input_data input_object)
+image.scene\cgltf\cgltf_node_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2604) · [Адаптер LMX: image.lm2:70947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70947)
+**Реализация в заголовке:** [cgltf.h:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2604) · [LMX adapter: image.lm2:70947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70947)
 
 Источник: [cgltf.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-900) · [LMX adapter: image.lm2:70947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70947)
 
@@ -931,10 +931,10 @@ void cgltf_node_transform_local ( const cgltf_node * node , cgltf_float * out_ma
 **Форма вызова [`cgltf_node_transform_local`](../image.lm2#L71024):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
+image.scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2132) · [Адаптер LMX: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
+**Реализация в заголовке:** [cgltf.h:2132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2132) · [LMX adapter: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
 
 Источник: [cgltf.h:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-868) · [LMX adapter: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
 
@@ -960,10 +960,10 @@ void cgltf_node_transform_world ( const cgltf_node * node , cgltf_float * out_ma
 **Форма вызова [`cgltf_node_transform_world`](../image.lm2#L71032):**
 
 ```lm2
-image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
+image.scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2177) · [Адаптер LMX: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
+**Реализация в заголовке:** [cgltf.h:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2177) · [LMX adapter: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
 
 Источник: [cgltf.h:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-869) · [LMX adapter: image.lm2:71017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
 
@@ -990,10 +990,10 @@ cgltf_size cgltf_num_components ( cgltf_type type )
 **Форма вызова [`cgltf_num_components`](../image.lm2#L70681):**
 
 ```lm2
-image\scene\cgltf\cgltf_num_components(input_type)
+image.scene\cgltf\cgltf_num_components(input_type)
 ```
 
-**Реализация в заголовке:** [cgltf.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6296) · [Адаптер LMX: image.lm2:70676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70676)
+**Реализация в заголовке:** [cgltf.h:6296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6296) · [LMX adapter: image.lm2:70676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70676)
 
 Источник: [cgltf.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-879) · [LMX adapter: image.lm2:70676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70676)
 
@@ -1023,10 +1023,10 @@ cgltf_result cgltf_parse ( const cgltf_options * options , const void * data , c
 **Форма вызова [`cgltf_parse`](../image.lm2#L71097):**
 
 ```lm2
-image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
+image.scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1111) · [Адаптер LMX: image.lm2:71085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71085)
+**Реализация в заголовке:** [cgltf.h:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1111) · [LMX adapter: image.lm2:71085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71085)
 
 Источник: [cgltf.h:843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-843) · [LMX adapter: image.lm2:71085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71085)
 
@@ -1048,14 +1048,14 @@ CgltfTransform:
         json :[]char "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
         CgltfNative\Options: options
         Standard\memset(@options, 0, sizeof(options))
-        data :@image\scene\cgltf\cgltf_data 0
+        data :@image.scene\cgltf\cgltf_data 0
         matrix :[16]float
-        Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
-        Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
-        image\scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
+        Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+        Standard\assert(image.scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+        image.scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
         Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
         Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
-        image\scene\cgltf_free(data)
+        image.scene\cgltf_free(data)
         Standard\puts("world translation: 2, 3, 4")
         return: 0
 ```
@@ -1087,10 +1087,10 @@ cgltf_result cgltf_parse_file ( const cgltf_options * options , const char * pat
 **Форма вызова [`cgltf_parse_file`](../image.lm2#L71080):**
 
 ```lm2
-image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
+image.scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1243) · [Адаптер LMX: image.lm2:71070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71070)
+**Реализация в заголовке:** [cgltf.h:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1243) · [LMX adapter: image.lm2:71070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71070)
 
 Источник: [cgltf.h:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-849) · [LMX adapter: image.lm2:71070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71070)
 
@@ -1118,10 +1118,10 @@ cgltf_size cgltf_sampler_index ( const cgltf_data * data , const cgltf_sampler *
 **Форма вызова [`cgltf_sampler_index`](../image.lm2#L70970):**
 
 ```lm2
-image\scene\cgltf\cgltf_sampler_index(input_data input_object)
+image.scene\cgltf\cgltf_sampler_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2580) · [Адаптер LMX: image.lm2:70961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70961)
+**Реализация в заголовке:** [cgltf.h:2580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2580) · [LMX adapter: image.lm2:70961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70961)
 
 Источник: [cgltf.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-896) · [LMX adapter: image.lm2:70961](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70961)
 
@@ -1149,10 +1149,10 @@ cgltf_size cgltf_scene_index ( const cgltf_data * data , const cgltf_scene * obj
 **Форма вызова [`cgltf_scene_index`](../image.lm2#L70984):**
 
 ```lm2
-image\scene\cgltf\cgltf_scene_index(input_data input_object)
+image.scene\cgltf\cgltf_scene_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2610) · [Адаптер LMX: image.lm2:70975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70975)
+**Реализация в заголовке:** [cgltf.h:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2610) · [LMX adapter: image.lm2:70975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70975)
 
 Источник: [cgltf.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-901) · [LMX adapter: image.lm2:70975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70975)
 
@@ -1180,10 +1180,10 @@ cgltf_size cgltf_skin_index ( const cgltf_data * data , const cgltf_skin * objec
 **Форма вызова [`cgltf_skin_index`](../image.lm2#L70998):**
 
 ```lm2
-image\scene\cgltf\cgltf_skin_index(input_data input_object)
+image.scene\cgltf\cgltf_skin_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2586) · [Адаптер LMX: image.lm2:70989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70989)
+**Реализация в заголовке:** [cgltf.h:2586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2586) · [LMX adapter: image.lm2:70989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70989)
 
 Источник: [cgltf.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-897) · [LMX adapter: image.lm2:70989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70989)
 
@@ -1211,10 +1211,10 @@ cgltf_size cgltf_texture_index ( const cgltf_data * data , const cgltf_texture *
 **Форма вызова [`cgltf_texture_index`](../image.lm2#L71012):**
 
 ```lm2
-image\scene\cgltf\cgltf_texture_index(input_data input_object)
+image.scene\cgltf\cgltf_texture_index(input_data input_object)
 ```
 
-**Реализация в заголовке:** [cgltf.h:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2574) · [Адаптер LMX: image.lm2:71003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71003)
+**Реализация в заголовке:** [cgltf.h:2574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2574) · [LMX adapter: image.lm2:71003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71003)
 
 Источник: [cgltf.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-895) · [LMX adapter: image.lm2:71003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71003)
 
@@ -1241,10 +1241,10 @@ cgltf_result cgltf_validate ( cgltf_data * data )
 **Форма вызова [`cgltf_validate`](../image.lm2#L71157):**
 
 ```lm2
-image\scene\cgltf\cgltf_validate(input_data)
+image.scene\cgltf\cgltf_validate(input_data)
 ```
 
-**Реализация в заголовке:** [cgltf.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1592) · [Адаптер LMX: image.lm2:71151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71151)
+**Реализация в заголовке:** [cgltf.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1592) · [LMX adapter: image.lm2:71151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71151)
 
 Источник: [cgltf.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-864) · [LMX adapter: image.lm2:71151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71151)
 
@@ -1274,10 +1274,10 @@ cgltf_size cgltf_write ( const cgltf_options * options , char * buffer , cgltf_s
 **Форма вызова [`cgltf_write`](../image.lm2#L71131):**
 
 ```lm2
-image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
+image.scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
 ```
 
-**Реализация в заголовке:** [cgltf_write.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1334) · [Адаптер LMX: image.lm2:71118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71118)
+**Реализация в заголовке:** [cgltf_write.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1334) · [LMX adapter: image.lm2:71118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71118)
 
 Источник: [cgltf_write.h:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-43) · [LMX adapter: image.lm2:71118](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71118)
 
@@ -1306,10 +1306,10 @@ cgltf_result cgltf_write_file ( const cgltf_options * options , const char * pat
 **Форма вызова [`cgltf_write_file`](../image.lm2#L71065):**
 
 ```lm2
-image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
+image.scene\cgltf\cgltf_write_file(input_options input_path input_data)
 ```
 
-**Реализация в заголовке:** [cgltf_write.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1245) · [Адаптер LMX: image.lm2:71054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71054)
+**Реализация в заголовке:** [cgltf_write.h:1245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1245) · [LMX adapter: image.lm2:71054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71054)
 
 Источник: [cgltf_write.h:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-42) · [LMX adapter: image.lm2:71054](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71054)
 

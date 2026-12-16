@@ -35,8 +35,8 @@ C99Help_text_hash_extra_libccd:
     ---
     Fixture:
         entry :[]char "capi_6bc0a889cada71cd"
-        adapter :[]char "geo\\collision\\ccdGJKIntersect"
-        call :[]char "geo\\collision\\ccdGJKIntersect"
+        adapter :[]char "geo.collision\\ccdGJKIntersect"
+        call :[]char "geo.collision\\ccdGJKIntersect"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "obj1"
@@ -51,10 +51,10 @@ C99Help_text_hash_extra_libccd:
     Examples:
         usage:
             const: @: obj1 obj2
-            const: ccd :@geo\collision\libccd\ccd_t
+            const: ccd :@geo.collision\libccd\ccd_t
             return: int
             run:
-                return: geo\collision\ccdGJKIntersect(obj1 obj2 ccd)
+                return: geo.collision\ccdGJKIntersect(obj1 obj2 ccd)
     ---
     Tests:
         file :[]char "text_hash_extra_libccd.help.lm2"
@@ -65,13 +65,13 @@ C99Help_text_hash_extra_libccd:
         oracle :[]char "Test two axis-aligned boxes with half-extent 1 and centers (0,0,0) and (3,0,0); they do not intersect."
         behavior:
             const: @: obj1 obj2
-            const: ccd :@geo\collision\libccd\ccd_t
+            const: ccd :@geo.collision\libccd\ccd_t
             return: int
             check:
                 const: @:
                     input00_00 := obj1
                     input00_01 := obj2
-                const: input00_02 :@geo\collision\libccd\ccd_t ccd
+                const: input00_02 :@geo.collision\libccd\ccd_t ccd
                 actual00 :int C99Help_text_hash_extra_libccd\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0

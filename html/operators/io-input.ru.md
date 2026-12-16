@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `io\input`.
+Группа: `io.input`.
 
 События сообщают об изменениях ввода, а запрос состояния возвращает текущее положение, кнопку или ось. Выберите устройство, обработайте события и используйте его шкалы и идентификаторы; gamepad предоставляет стандартную раскладку поверх конкретного joystick.
 
@@ -34,7 +34,7 @@
 
 Window — окно, в котором очищается ещё не завершённая композиция ввода IME.
 
-- [`io\input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3342)
+- [`io.input\ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3342)
 
   Закройте окно композиции/IME, не отключая подсистему.
 
@@ -43,7 +43,7 @@ Window — окно, в котором очищается ещё не завер
   **Форма вызова [`SDL_ClearComposition`](../../docs/core_catalog/bindings/io.lm2#L3342):**
 
   ```lm2
-  io\input\sdl\ClearComposition(input_window)
+  io.input\sdl\ClearComposition(input_window)
   ```
 
   <a id="worked-capi_6dbbc8528d27c9c3"></a>
@@ -53,7 +53,7 @@ Window — окно, в котором очищается ещё не завер
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\ClearComposition(window)
+  flag :native_bool io.input\sdl\ClearComposition(window)
   if: flag
       matches += 1
   ```
@@ -88,7 +88,7 @@ Window — окно, в котором очищается ещё не завер
 
 Name — текстовое имя клавиши для GetKeyFromName; key — SDL_Keycode для обратного преобразования GetKeyName.
 
-- [`io\input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1383)
+- [`io.input\GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1383)
 
   Получите код ключа от удобочитаемого имени.
 
@@ -97,7 +97,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyFromName`](../../docs/core_catalog/bindings/io.lm2#L1383):**
 
   ```lm2
-  io\input\sdl\GetKeyFromName(input_name)
+  io.input\sdl\GetKeyFromName(input_name)
   ```
 
   <details>
@@ -123,7 +123,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1215)
+- [`io.input\GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1215)
 
   Получите удобочитаемое имя для ключа.
 
@@ -132,7 +132,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyName`](../../docs/core_catalog/bindings/io.lm2#L1215):**
 
   ```lm2
-  io\input\sdl\GetKeyName(input_key)
+  io.input\sdl\GetKeyName(input_key)
   ```
 
   <a id="worked-capi_4e0b7d6bcd10dce3"></a>
@@ -141,7 +141,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   Сохраним адрес, возвращённый `GetKeyName`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char io\input\sdl\GetKeyName(key)
+  const: address :@char io.input\sdl\GetKeyName(key)
   hasAddress :int (address != 0)
   ```
 
@@ -186,7 +186,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 | `window`, `props` | Window выбирает окно текстового ввода; props задаёт свойства StartTextInputWithProperties. Start/Stop включает и выключает ввод, Active/ScreenKeyboardShown запрашивает состояние. |
 | `rect`, `cursor` | SetTextInputArea получает прямоугольник в координатах окна и смещение курсора относительно rect.x. GetTextInputArea записывает эти значения через выходные указатели rect/cursor. |
 
-- [`io\input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1609)
+- [`io.input\GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1609)
 
   Получите код клавиши, соответствующий данному скан-коду, в соответствии с текущей layout клавиатуры.
 
@@ -195,7 +195,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyFromScancode`](../../docs/core_catalog/bindings/io.lm2#L1609):**
 
   ```lm2
-  io\input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
+  io.input\sdl\GetKeyFromScancode(input_scancode input_modstate input_key_event)
   ```
 
   <details>
@@ -222,7 +222,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2733)
+- [`io.input\GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2733)
 
   Запросите окно, которое в данный момент находится в фокусе клавиатуры.
 
@@ -231,7 +231,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyboardFocus`](../../docs/core_catalog/bindings/io.lm2#L2733):**
 
   ```lm2
-  io\input\sdl\GetKeyboardFocus()
+  io.input\sdl\GetKeyboardFocus()
   ```
 
   <details>
@@ -253,7 +253,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1203)
+- [`io.input\GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1203)
 
   Получить имя клавиатуры.
 
@@ -262,7 +262,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyboardNameForID`](../../docs/core_catalog/bindings/io.lm2#L1203):**
 
   ```lm2
-  io\input\sdl\GetKeyboardNameForID(input_instance_id)
+  io.input\sdl\GetKeyboardNameForID(input_instance_id)
   ```
 
   <details>
@@ -288,7 +288,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3526)
+- [`io.input\GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3526)
 
   Получите снимок текущего состояния клавиатуры.
 
@@ -297,7 +297,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyboardState`](../../docs/core_catalog/bindings/io.lm2#L3526):**
 
   ```lm2
-  io\input\sdl\GetKeyboardState(input_numkeys)
+  io.input\sdl\GetKeyboardState(input_numkeys)
   ```
 
   <details>
@@ -334,7 +334,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3479)
+- [`io.input\GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3479)
 
   Получите список подключенных в данный момент клавиатур.
 
@@ -343,7 +343,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetKeyboards`](../../docs/core_catalog/bindings/io.lm2#L3479):**
 
   ```lm2
-  io\input\sdl\GetKeyboards(input_count)
+  io.input\sdl\GetKeyboards(input_count)
   ```
 
   <details>
@@ -370,7 +370,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1578)
+- [`io.input\GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1578)
 
   Получите скан-код, соответствующий данному коду клавиши, в соответствии с текущей layout клавиатуры.
 
@@ -379,7 +379,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetScancodeFromKey`](../../docs/core_catalog/bindings/io.lm2#L1578):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromKey(input_key input_modstate)
+  io.input\sdl\GetScancodeFromKey(input_key input_modstate)
   ```
 
   <details>
@@ -406,7 +406,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1395)
+- [`io.input\GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1395)
 
   Получите сканкод от удобочитаемого имени.
 
@@ -415,7 +415,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetScancodeFromName`](../../docs/core_catalog/bindings/io.lm2#L1395):**
 
   ```lm2
-  io\input\sdl\GetScancodeFromName(input_name)
+  io.input\sdl\GetScancodeFromName(input_name)
   ```
 
   <details>
@@ -441,7 +441,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1263)
+- [`io.input\GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1263)
 
   Получите удобочитаемое имя для сканкода.
 
@@ -450,7 +450,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1263):**
 
   ```lm2
-  io\input\sdl\GetScancodeName(input_scancode)
+  io.input\sdl\GetScancodeName(input_scancode)
   ```
 
   <details>
@@ -478,7 +478,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2517)
+- [`io.input\GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2517)
 
   Получите область, используемую для ввода текста в Юникоде.
 
@@ -487,7 +487,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2517):**
 
   ```lm2
-  io\input\sdl\GetTextInputArea(input_window input_rect input_cursor)
+  io.input\sdl\GetTextInputArea(input_window input_rect input_cursor)
   ```
 
   <details>
@@ -513,7 +513,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2647)
+- [`io.input\HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2647)
 
   Возвращает информацию о том, подключена ли в данный момент клавиатура.
 
@@ -522,7 +522,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_HasKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2647):**
 
   ```lm2
-  io\input\sdl\HasKeyboard()
+  io.input\sdl\HasKeyboard()
   ```
 
   <a id="worked-capi_7f7a1620a0dc5748"></a>
@@ -532,7 +532,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\HasKeyboard()
+  flag :native_bool io.input\sdl\HasKeyboard()
   if: flag
       matches += 1
   ```
@@ -560,7 +560,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2661)
+- [`io.input\HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2661)
 
   Проверьте, поддерживает ли платформа экранную клавиатуру.
 
@@ -569,7 +569,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_HasScreenKeyboardSupport`](../../docs/core_catalog/bindings/io.lm2#L2661):**
 
   ```lm2
-  io\input\sdl\HasScreenKeyboardSupport()
+  io.input\sdl\HasScreenKeyboardSupport()
   ```
 
   <details>
@@ -594,14 +594,14 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2760)
+- [`io.input\ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2760)
 
   Очистите состояние клавиатуры.
 
   **Форма вызова [`SDL_ResetKeyboard`](../../docs/core_catalog/bindings/io.lm2#L2760):**
 
   ```lm2
-  io\input\sdl\ResetKeyboard()
+  io.input\sdl\ResetKeyboard()
   ```
 
   <details>
@@ -627,7 +627,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3356)
+- [`io.input\ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3356)
 
   Проверьте, отображается ли экранная клавиатура для данного окна.
 
@@ -636,7 +636,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_ScreenKeyboardShown`](../../docs/core_catalog/bindings/io.lm2#L3356):**
 
   ```lm2
-  io\input\sdl\ScreenKeyboardShown(input_window)
+  io.input\sdl\ScreenKeyboardShown(input_window)
   ```
 
   <details>
@@ -660,7 +660,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1624)
+- [`io.input\SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1624)
 
   Установите удобочитаемое имя для сканкода.
 
@@ -669,7 +669,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_SetScancodeName`](../../docs/core_catalog/bindings/io.lm2#L1624):**
 
   ```lm2
-  io\input\sdl\SetScancodeName(input_scancode input_name)
+  io.input\sdl\SetScancodeName(input_scancode input_name)
   ```
 
   <details>
@@ -693,7 +693,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2534)
+- [`io.input\SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2534)
 
   Установите область, используемую для ввода текста в Юникоде.
 
@@ -702,7 +702,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_SetTextInputArea`](../../docs/core_catalog/bindings/io.lm2#L2534):**
 
   ```lm2
-  io\input\sdl\SetTextInputArea(input_window input_rect input_cursor)
+  io.input\sdl\SetTextInputArea(input_window input_rect input_cursor)
   ```
 
   <details>
@@ -729,7 +729,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3363)
+- [`io.input\StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3363)
 
   Начните принимать события ввода текста в формате Unicode в окне.
 
@@ -738,7 +738,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_StartTextInput`](../../docs/core_catalog/bindings/io.lm2#L3363):**
 
   ```lm2
-  io\input\sdl\StartTextInput(input_window)
+  io.input\sdl\StartTextInput(input_window)
   ```
 
   <details>
@@ -771,7 +771,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2474)
+- [`io.input\StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2474)
 
   Начните принимать события ввода текста в Юникоде в окне со свойствами, описывающими ввод.
 
@@ -780,7 +780,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_StartTextInputWithProperties`](../../docs/core_catalog/bindings/io.lm2#L2474):**
 
   ```lm2
-  io\input\sdl\StartTextInputWithProperties(input_window input_props)
+  io.input\sdl\StartTextInputWithProperties(input_window input_props)
   ```
 
   <details>
@@ -824,7 +824,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3370)
+- [`io.input\StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3370)
 
   Прекратите получать любые события ввода текста в окне.
 
@@ -833,7 +833,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_StopTextInput`](../../docs/core_catalog/bindings/io.lm2#L3370):**
 
   ```lm2
-  io\input\sdl\StopTextInput(input_window)
+  io.input\sdl\StopTextInput(input_window)
   ```
 
   <details>
@@ -859,7 +859,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3377)
+- [`io.input\TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3377)
 
   Проверьте, включены ли события ввода текста в Юникоде для окна.
 
@@ -868,7 +868,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_TextInputActive`](../../docs/core_catalog/bindings/io.lm2#L3377):**
 
   ```lm2
-  io\input\sdl\TextInputActive(input_window)
+  io.input\sdl\TextInputActive(input_window)
   ```
 
   <details>
@@ -898,7 +898,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Без аргументов. Возвращает текущую маску модификаторов клавиатуры SDL_Keymod.
 
-- [`io\input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2609)
+- [`io.input\GetModState`](../../docs/core_catalog/bindings/io.lm2#L2609)
 
   Получите текущее состояние модификатора клавиши для клавиатуры.
 
@@ -907,7 +907,7 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
   **Форма вызова [`SDL_GetModState`](../../docs/core_catalog/bindings/io.lm2#L2609):**
 
   ```lm2
-  io\input\sdl\GetModState()
+  io.input\sdl\GetModState()
   ```
 
   <a id="worked-capi_c4dd0821b877ea31"></a>
@@ -917,9 +917,9 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
   ```lm2
   ReadGetModState:
-      return: io\input\sdl\SDL_Keymod
+      return: io.input\sdl\SDL_Keymod
       run:
-          return: io\input\sdl\GetModState()
+          return: io.input\sdl\GetModState()
   ```
 
   При вызове `run` получим значение типа `SDL_Keymod`. Его можно передать следующему методу с таким же типом входа.
@@ -952,14 +952,14 @@ Name — текстовое имя клавиши для GetKeyFromName; key —
 
 Modstate — новая маска модификаторов SDL_Keymod, сохраняемая как текущее состояние.
 
-- [`io\input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1225)
+- [`io.input\SetModState`](../../docs/core_catalog/bindings/io.lm2#L1225)
 
   Установите текущее состояние модификатора клавиши для клавиатуры.
 
   **Форма вызова [`SDL_SetModState`](../../docs/core_catalog/bindings/io.lm2#L1225):**
 
   ```lm2
-  io\input\sdl\SetModState(input_modstate)
+  io.input\sdl\SetModState(input_modstate)
   ```
 
   <a id="worked-capi_ae0437e300527836"></a>
@@ -969,7 +969,7 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
   ```lm2
   if: settingsChanged
-      io\input\sdl\SetModState(modstate)
+      io.input\sdl\SetModState(modstate)
       settingsChanged := 0
   ```
 
@@ -1016,7 +1016,7 @@ Modstate — новая маска модификаторов SDL_Keymod, сох
 
 ShowCursor/HideCursor меняют видимость без аргументов; CursorVisible и HasMouse запрашивают видимость и наличие мыши.
 
-- [`io\input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2583)
+- [`io.input\CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2583)
 
   Захват мыши и отслеживание ввода за пределами окна SDL.
 
@@ -1025,7 +1025,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CaptureMouse`](../../docs/core_catalog/bindings/io.lm2#L2583):**
 
   ```lm2
-  io\input\sdl\CaptureMouse(input_enabled)
+  io.input\sdl\CaptureMouse(input_enabled)
   ```
 
   <details>
@@ -1059,7 +1059,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2619)
+- [`io.input\CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2619)
 
   Возвращает, отображается ли курсор в данный момент.
 
@@ -1068,7 +1068,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CursorVisible`](../../docs/core_catalog/bindings/io.lm2#L2619):**
 
   ```lm2
-  io\input\sdl\CursorVisible()
+  io.input\sdl\CursorVisible()
   ```
 
   <details>
@@ -1093,7 +1093,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2654)
+- [`io.input\HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2654)
 
   Возвращает информацию о том, подключена ли в данный момент мышь.
 
@@ -1102,7 +1102,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_HasMouse`](../../docs/core_catalog/bindings/io.lm2#L2654):**
 
   ```lm2
-  io\input\sdl\HasMouse()
+  io.input\sdl\HasMouse()
   ```
 
   <a id="worked-capi_5bff44e04e67d691"></a>
@@ -1112,7 +1112,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\HasMouse()
+  flag :native_bool io.input\sdl\HasMouse()
   if: flag
       matches += 1
   ```
@@ -1140,7 +1140,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2668)
+- [`io.input\HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2668)
 
   Скрыть курсор.
 
@@ -1149,7 +1149,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_HideCursor`](../../docs/core_catalog/bindings/io.lm2#L2668):**
 
   ```lm2
-  io\input\sdl\HideCursor()
+  io.input\sdl\HideCursor()
   ```
 
   <details>
@@ -1174,7 +1174,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2696)
+- [`io.input\ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2696)
 
   Покажите курсор.
 
@@ -1183,7 +1183,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_ShowCursor`](../../docs/core_catalog/bindings/io.lm2#L2696):**
 
   ```lm2
-  io\input\sdl\ShowCursor()
+  io.input\sdl\ShowCursor()
   ```
 
   <details>
@@ -1208,7 +1208,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1444)
+- [`io.input\WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1444)
 
   Переместите указатель мыши в заданную позицию в глобальном пространстве экрана.
 
@@ -1217,7 +1217,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_WarpMouseGlobal`](../../docs/core_catalog/bindings/io.lm2#L1444):**
 
   ```lm2
-  io\input\sdl\WarpMouseGlobal(input_x input_y)
+  io.input\sdl\WarpMouseGlobal(input_x input_y)
   ```
 
   <details>
@@ -1247,14 +1247,14 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2487)
+- [`io.input\WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2487)
 
   Переместите курсор мыши в заданную позицию в окне.
 
   **Форма вызова [`SDL_WarpMouseInWindow`](../../docs/core_catalog/bindings/io.lm2#L2487):**
 
   ```lm2
-  io\input\sdl\WarpMouseInWindow(input_window input_x input_y)
+  io.input\sdl\WarpMouseInWindow(input_window input_x input_y)
   ```
 
   <details>
@@ -1293,7 +1293,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 | `hot_x`, `hot_y` | Положение активной точки внутри изображения в пикселях: 0 ≤ hot_x < ширина, 0 ≤ hot_y < высота. |
 | `id` | SDL_SystemCursor выбирает стандартный системный курсор. |
 
-- [`io\input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1667)
+- [`io.input\CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1667)
 
   Создайте анимированный цветной курсор.
 
@@ -1302,7 +1302,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CreateAnimatedCursor`](../../docs/core_catalog/bindings/io.lm2#L1667):**
 
   ```lm2
-  io\input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
+  io.input\sdl\CreateAnimatedCursor(input_frames input_frame_count input_hot_x input_hot_y)
   ```
 
   <details>
@@ -1341,7 +1341,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2460)
+- [`io.input\CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2460)
 
   Создайте цветной курсор.
 
@@ -1350,7 +1350,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CreateColorCursor`](../../docs/core_catalog/bindings/io.lm2#L2460):**
 
   ```lm2
-  io\input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
+  io.input\sdl\CreateColorCursor(input_surface input_hot_x input_hot_y)
   ```
 
   <details>
@@ -1383,7 +1383,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2571)
+- [`io.input\CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2571)
 
   Создайте курсор, используя указанные растровые данные и mask (в format MSB).
 
@@ -1392,7 +1392,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CreateCursor`](../../docs/core_catalog/bindings/io.lm2#L2571):**
 
   ```lm2
-  io\input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
+  io.input\sdl\CreateCursor(input_data input_mask input_w input_h input_hot_x input_hot_y)
   ```
 
   <details>
@@ -1437,7 +1437,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1275)
+- [`io.input\CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1275)
 
   Создайте системный курсор.
 
@@ -1446,7 +1446,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   **Форма вызова [`SDL_CreateSystemCursor`](../../docs/core_catalog/bindings/io.lm2#L1275):**
 
   ```lm2
-  io\input\sdl\CreateSystemCursor(input_id)
+  io.input\sdl\CreateSystemCursor(input_id)
   ```
 
   <a id="worked-capi_969d47d23db58ec1"></a>
@@ -1455,7 +1455,7 @@ ShowCursor/HideCursor меняют видимость без аргументо�
   Сохраним адрес, возвращённый `CreateSystemCursor`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@io\input\sdl\SDL_Cursor io\input\sdl\CreateSystemCursor(id)
+  address :@io.input\sdl\SDL_Cursor io.input\sdl\CreateSystemCursor(id)
   hasAddress :int (address != 0)
   ```
 
@@ -1488,14 +1488,14 @@ ShowCursor/HideCursor меняют видимость без аргументо�
 
 Cursor — созданный SDL-курсор, память которого освобождается.
 
-- [`io\input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2799)
+- [`io.input\DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2799)
 
   Освободите ранее созданный курсор.
 
   **Форма вызова [`SDL_DestroyCursor`](../../docs/core_catalog/bindings/io.lm2#L2799):**
 
   ```lm2
-  io\input\sdl\DestroyCursor(input_cursor)
+  io.input\sdl\DestroyCursor(input_cursor)
   ```
 
   <a id="worked-capi_e61edc4629b4fbe4"></a>
@@ -1505,7 +1505,7 @@ Cursor — созданный SDL-курсор, память которого о
 
   ```lm2
   if: releasePending
-      io\input\sdl\DestroyCursor(cursor)
+      io.input\sdl\DestroyCursor(cursor)
       releasePending := 0
   ```
 
@@ -1550,7 +1550,7 @@ Cursor — созданный SDL-курсор, память которого о
 
 GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргументов и возвращают текущий курсор, курсор по умолчанию или окно с фокусом мыши.
 
-- [`io\input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2706)
+- [`io.input\GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2706)
 
   Получите активный курсор.
 
@@ -1559,7 +1559,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetCursor`](../../docs/core_catalog/bindings/io.lm2#L2706):**
 
   ```lm2
-  io\input\sdl\GetCursor()
+  io.input\sdl\GetCursor()
   ```
 
   <details>
@@ -1585,7 +1585,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2713)
+- [`io.input\GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2713)
 
   Получите курсор по умолчанию.
 
@@ -1594,7 +1594,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetDefaultCursor`](../../docs/core_catalog/bindings/io.lm2#L2713):**
 
   ```lm2
-  io\input\sdl\GetDefaultCursor()
+  io.input\sdl\GetDefaultCursor()
   ```
 
   <details>
@@ -1618,7 +1618,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3416)
+- [`io.input\GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3416)
 
   Запросите у платформы состояние асинхронной кнопки мыши и положение курсора платформы относительно рабочего стола.
 
@@ -1627,7 +1627,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetGlobalMouseState`](../../docs/core_catalog/bindings/io.lm2#L3416):**
 
   ```lm2
-  io\input\sdl\GetGlobalMouseState(input_x input_y)
+  io.input\sdl\GetGlobalMouseState(input_x input_y)
   ```
 
   <details>
@@ -1661,7 +1661,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3491)
+- [`io.input\GetMice`](../../docs/core_catalog/bindings/io.lm2#L3491)
 
   Получите список подключенных в данный момент мышей.
 
@@ -1670,7 +1670,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetMice`](../../docs/core_catalog/bindings/io.lm2#L3491):**
 
   ```lm2
-  io\input\sdl\GetMice(input_count)
+  io.input\sdl\GetMice(input_count)
   ```
 
   <details>
@@ -1698,7 +1698,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2740)
+- [`io.input\GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2740)
 
   Получите окно, которое в данный момент находится в фокусе мыши.
 
@@ -1707,7 +1707,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetMouseFocus`](../../docs/core_catalog/bindings/io.lm2#L2740):**
 
   ```lm2
-  io\input\sdl\GetMouseFocus()
+  io.input\sdl\GetMouseFocus()
   ```
 
   <details>
@@ -1729,7 +1729,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3426)
+- [`io.input\GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3426)
 
   Запросите cache SDL для синхронного состояния кнопки мыши и положения курсора SDL относительно окна.
 
@@ -1738,7 +1738,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetMouseState`](../../docs/core_catalog/bindings/io.lm2#L3426):**
 
   ```lm2
-  io\input\sdl\GetMouseState(input_x input_y)
+  io.input\sdl\GetMouseState(input_x input_y)
   ```
 
   <details>
@@ -1771,7 +1771,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3434)
+- [`io.input\GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3434)
 
   Запросите cache SDL на предмет синхронного состояния кнопки мыши и накопленной разницы мыши с момента последнего вызова.
 
@@ -1780,7 +1780,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetRelativeMouseState`](../../docs/core_catalog/bindings/io.lm2#L3434):**
 
   ```lm2
-  io\input\sdl\GetRelativeMouseState(input_x input_y)
+  io.input\sdl\GetRelativeMouseState(input_x input_y)
   ```
 
   <details>
@@ -1813,7 +1813,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3349)
+- [`io.input\GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3349)
 
   Запросить, включен ли относительный режим мыши для окна.
 
@@ -1822,7 +1822,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
   **Форма вызова [`SDL_GetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L3349):**
 
   ```lm2
-  io\input\sdl\GetWindowRelativeMouseMode(input_window)
+  io.input\sdl\GetWindowRelativeMouseMode(input_window)
   ```
 
   <a id="worked-capi_ea8cb65139f5e9b1"></a>
@@ -1832,7 +1832,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\GetWindowRelativeMouseMode(window)
+  flag :native_bool io.input\sdl\GetWindowRelativeMouseMode(window)
   if: flag
       matches += 1
   ```
@@ -1866,7 +1866,7 @@ GetCursor/GetDefaultCursor/GetMouseFocus вызываются без аргум�
 
 Instance_id — SDL_MouseID мыши, имя которой запрашивается.
 
-- [`io\input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1237)
+- [`io.input\GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1237)
 
   Узнайте имя мышки.
 
@@ -1875,7 +1875,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_GetMouseNameForID`](../../docs/core_catalog/bindings/io.lm2#L1237):**
 
   ```lm2
-  io\input\sdl\GetMouseNameForID(input_instance_id)
+  io.input\sdl\GetMouseNameForID(input_instance_id)
   ```
 
   <a id="worked-capi_3f79a00a7a5e2320"></a>
@@ -1884,7 +1884,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   Сохраним адрес, возвращённый `GetMouseNameForID`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char io\input\sdl\GetMouseNameForID(instance_id)
+  const: address :@char io.input\sdl\GetMouseNameForID(instance_id)
   hasAddress :int (address != 0)
   ```
 
@@ -1919,7 +1919,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
 Без аргументов. IsMouseHaptic проверяет поддержку тактильной обратной связи, OpenHapticFromMouse открывает устройство для управления эффектами мыши.
 
-- [`io\input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2675)
+- [`io.input\IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2675)
 
   Запросите, имеет ли текущая мышь тактильные возможности.
 
@@ -1928,7 +1928,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_IsMouseHaptic`](../../docs/core_catalog/bindings/io.lm2#L2675):**
 
   ```lm2
-  io\input\sdl\IsMouseHaptic()
+  io.input\sdl\IsMouseHaptic()
   ```
 
   <a id="worked-capi_cdba7ce382addab6"></a>
@@ -1938,7 +1938,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\IsMouseHaptic()
+  flag :native_bool io.input\sdl\IsMouseHaptic()
   if: flag
       matches += 1
   ```
@@ -1964,7 +1964,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2723)
+- [`io.input\OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2723)
 
   Попробуйте открыть тактильное устройство с помощью текущей мыши.
 
@@ -1973,7 +1973,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_OpenHapticFromMouse`](../../docs/core_catalog/bindings/io.lm2#L2723):**
 
   ```lm2
-  io\input\sdl\OpenHapticFromMouse()
+  io.input\sdl\OpenHapticFromMouse()
   ```
 
   <details>
@@ -2006,7 +2006,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 | `window`, `enabled` | Window выбирает окно; enabled включает или выключает относительный режим мыши. |
 | `callback`, `userdata` | Callback преобразует относительное движение мыши и получает userdata; NULL возвращает стандартное преобразование. |
 
-- [`io\input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2790)
+- [`io.input\SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2790)
 
   Установите активный курсор.
 
@@ -2015,7 +2015,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_SetCursor`](../../docs/core_catalog/bindings/io.lm2#L2790):**
 
   ```lm2
-  io\input\sdl\SetCursor(input_cursor)
+  io.input\sdl\SetCursor(input_cursor)
   ```
 
   <a id="worked-capi_b18f37ac420274a8"></a>
@@ -2025,7 +2025,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\SetCursor(cursor)
+  flag :native_bool io.input\sdl\SetCursor(cursor)
   if: flag
       matches += 1
   ```
@@ -2057,7 +2057,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1593)
+- [`io.input\SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1593)
 
   Установите определяемую пользователем function для преобразования относительных входных данных мыши.
 
@@ -2066,7 +2066,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_SetRelativeMouseTransform`](../../docs/core_catalog/bindings/io.lm2#L1593):**
 
   ```lm2
-  io\input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
+  io.input\sdl\SetRelativeMouseTransform(input_callback input_userdata)
   ```
 
   <details>
@@ -2091,7 +2091,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2501)
+- [`io.input\SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2501)
 
   Установите относительный режим мыши для окна.
 
@@ -2100,7 +2100,7 @@ Instance_id — SDL_MouseID мыши, имя которой запрашивае
   **Форма вызова [`SDL_SetWindowRelativeMouseMode`](../../docs/core_catalog/bindings/io.lm2#L2501):**
 
   ```lm2
-  io\input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
+  io.input\sdl\SetWindowRelativeMouseMode(input_window input_enabled)
   ```
 
   <details>
@@ -2145,7 +2145,7 @@ Joystick предоставляет оси и кнопки устройства;
 | `gamepad`, `guid`, `instance_id` | Открытый gamepad, GUID модели или ID устройства выбирает привязки для запроса/замены. |
 | `count` | Выходная длина списка привязок или строк mapping, возвращённого запросом. |
 
-- [`io\input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1372)
+- [`io.input\AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1372)
 
   Добавьте поддержку геймпадов, о которых SDL не знает, или измените binding существующего геймпада.
 
@@ -2154,7 +2154,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_AddGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1372):**
 
   ```lm2
-  io\input\sdl\AddGamepadMapping(input_mapping)
+  io.input\sdl\AddGamepadMapping(input_mapping)
   ```
 
   <details>
@@ -2202,7 +2202,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1360)
+- [`io.input\AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1360)
 
   Загрузите набор сопоставлений геймпада из файла.
 
@@ -2211,7 +2211,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_AddGamepadMappingsFromFile`](../../docs/core_catalog/bindings/io.lm2#L1360):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromFile(input_file)
+  io.input\sdl\AddGamepadMappingsFromFile(input_file)
   ```
 
   <details>
@@ -2249,7 +2249,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2168)
+- [`io.input\AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2168)
 
   Загрузите набор сопоставлений геймпада из SDL_IOStream.
 
@@ -2258,7 +2258,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_AddGamepadMappingsFromIO`](../../docs/core_catalog/bindings/io.lm2#L2168):**
 
   ```lm2
-  io\input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
+  io.input\sdl\AddGamepadMappingsFromIO(input_src input_closeio)
   ```
 
   <details>
@@ -2300,7 +2300,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2004)
+- [`io.input\GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2004)
 
   Получите binding слоя джойстика SDL для геймпада.
 
@@ -2309,7 +2309,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_GetGamepadBindings`](../../docs/core_catalog/bindings/io.lm2#L2004):**
 
   ```lm2
-  io\input\sdl\GetGamepadBindings(input_gamepad input_count)
+  io.input\sdl\GetGamepadBindings(input_gamepad input_count)
   ```
 
   <details>
@@ -2333,7 +2333,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3004)
+- [`io.input\GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3004)
 
   Получите текущее отображение геймпада.
 
@@ -2342,7 +2342,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_GetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L3004):**
 
   ```lm2
-  io\input\sdl\GetGamepadMapping(input_gamepad)
+  io.input\sdl\GetGamepadMapping(input_gamepad)
   ```
 
   <details>
@@ -2373,7 +2373,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L891)
+- [`io.input\GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L891)
 
   Получите string сопоставления геймпада для данного GUID.
 
@@ -2382,7 +2382,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_GetGamepadMappingForGUID`](../../docs/core_catalog/bindings/io.lm2#L891):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForGUID(input_guid)
+  io.input\sdl\GetGamepadMappingForGUID(input_guid)
   ```
 
   <details>
@@ -2409,7 +2409,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1191)
+- [`io.input\GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1191)
 
   Получите отображение геймпада.
 
@@ -2418,7 +2418,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_GetGamepadMappingForID`](../../docs/core_catalog/bindings/io.lm2#L1191):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappingForID(input_instance_id)
+  io.input\sdl\GetGamepadMappingForID(input_instance_id)
   ```
 
   <details>
@@ -2445,7 +2445,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3515)
+- [`io.input\GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3515)
 
   Получите текущие сопоставления геймпада.
 
@@ -2454,7 +2454,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_GetGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L3515):**
 
   ```lm2
-  io\input\sdl\GetGamepadMappings(input_count)
+  io.input\sdl\GetGamepadMappings(input_count)
   ```
 
   <details>
@@ -2476,7 +2476,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2689)
+- [`io.input\ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2689)
 
   Повторно инициализируйте базу данных сопоставления SDL в исходное состояние.
 
@@ -2485,7 +2485,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_ReloadGamepadMappings`](../../docs/core_catalog/bindings/io.lm2#L2689):**
 
   ```lm2
-  io\input\sdl\ReloadGamepadMappings()
+  io.input\sdl\ReloadGamepadMappings()
   ```
 
   <details>
@@ -2509,7 +2509,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1563)
+- [`io.input\SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1563)
 
   Установите текущее отображение джойстика или геймпада.
 
@@ -2518,7 +2518,7 @@ Joystick предоставляет оси и кнопки устройства;
   **Форма вызова [`SDL_SetGamepadMapping`](../../docs/core_catalog/bindings/io.lm2#L1563):**
 
   ```lm2
-  io\input\sdl\SetGamepadMapping(input_instance_id input_mapping)
+  io.input\sdl\SetGamepadMapping(input_instance_id input_mapping)
   ```
 
   <a id="worked-capi_47b98ec99688f664"></a>
@@ -2528,7 +2528,7 @@ Joystick предоставляет оси и кнопки устройства;
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\SetGamepadMapping(instance_id mapping)
+  flag :native_bool io.input\sdl\SetGamepadMapping(instance_id mapping)
   if: flag
       matches += 1
   ```
@@ -2573,7 +2573,7 @@ Joystick предоставляет оси и кнопки устройства;
 
 Has*/EventsEnabled запрашивают наличие устройств и включённость событий; Update* обновляет состояние. LockJoysticks/UnlockJoysticks образуют парную блокировку доступа к joystick. Эти операции не принимают аргументов.
 
-- [`io\input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3401)
+- [`io.input\AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3401)
 
   Прикрепите новый виртуальный джойстик.
 
@@ -2582,7 +2582,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_AttachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L3401):**
 
   ```lm2
-  io\input\sdl\AttachVirtualJoystick(input_desc)
+  io.input\sdl\AttachVirtualJoystick(input_desc)
   ```
 
   <details>
@@ -2618,7 +2618,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1126)
+- [`io.input\DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1126)
 
   Отсоедините виртуальный джойстик.
 
@@ -2627,7 +2627,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_DetachVirtualJoystick`](../../docs/core_catalog/bindings/io.lm2#L1126):**
 
   ```lm2
-  io\input\sdl\DetachVirtualJoystick(input_instance_id)
+  io.input\sdl\DetachVirtualJoystick(input_instance_id)
   ```
 
   <details>
@@ -2651,7 +2651,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2981)
+- [`io.input\GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2981)
 
   Проверьте, открыт ли геймпад и подключен ли он в данный момент.
 
@@ -2662,7 +2662,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_GamepadConnected`](../../docs/core_catalog/bindings/io.lm2#L2981):**
 
   ```lm2
-  io\input\sdl\GamepadConnected(input_gamepad)
+  io.input\sdl\GamepadConnected(input_gamepad)
   ```
 
   <details>
@@ -2686,7 +2686,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2626)
+- [`io.input\GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2626)
 
   Запросить состояние обработки событий геймпада.
 
@@ -2695,7 +2695,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_GamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2626):**
 
   ```lm2
-  io\input\sdl\GamepadEventsEnabled()
+  io.input\sdl\GamepadEventsEnabled()
   ```
 
   <details>
@@ -2721,7 +2721,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2633)
+- [`io.input\HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2633)
 
   Возвращает информацию о том, подключен ли в данный момент геймпад.
 
@@ -2730,7 +2730,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_HasGamepad`](../../docs/core_catalog/bindings/io.lm2#L2633):**
 
   ```lm2
-  io\input\sdl\HasGamepad()
+  io.input\sdl\HasGamepad()
   ```
 
   <a id="worked-capi_22a16fe1820bb5ff"></a>
@@ -2740,7 +2740,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\HasGamepad()
+  flag :native_bool io.input\sdl\HasGamepad()
   if: flag
       matches += 1
   ```
@@ -2768,7 +2768,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2640)
+- [`io.input\HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2640)
 
   Возвращает информацию о том, подключен ли в данный момент джойстик.
 
@@ -2777,7 +2777,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_HasJoystick`](../../docs/core_catalog/bindings/io.lm2#L2640):**
 
   ```lm2
-  io\input\sdl\HasJoystick()
+  io.input\sdl\HasJoystick()
   ```
 
   <details>
@@ -2801,7 +2801,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1134)
+- [`io.input\IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1134)
 
   Проверьте, поддерживается ли данный джойстик интерфейсом геймпада.
 
@@ -2810,7 +2810,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_IsGamepad`](../../docs/core_catalog/bindings/io.lm2#L1134):**
 
   ```lm2
-  io\input\sdl\IsGamepad(input_instance_id)
+  io.input\sdl\IsGamepad(input_instance_id)
   ```
 
   <details>
@@ -2837,7 +2837,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1141)
+- [`io.input\IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1141)
 
   Запросите, является ли джойстик виртуальным.
 
@@ -2846,7 +2846,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_IsJoystickVirtual`](../../docs/core_catalog/bindings/io.lm2#L1141):**
 
   ```lm2
-  io\input\sdl\IsJoystickVirtual(input_instance_id)
+  io.input\sdl\IsJoystickVirtual(input_instance_id)
   ```
 
   <details>
@@ -2868,7 +2868,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3309)
+- [`io.input\JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3309)
 
   Получить статус указанного джойстика.
 
@@ -2879,7 +2879,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_JoystickConnected`](../../docs/core_catalog/bindings/io.lm2#L3309):**
 
   ```lm2
-  io\input\sdl\JoystickConnected(input_joystick)
+  io.input\sdl\JoystickConnected(input_joystick)
   ```
 
   <details>
@@ -2903,7 +2903,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2682)
+- [`io.input\JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2682)
 
   Запросить состояние обработки событий джойстика.
 
@@ -2912,7 +2912,7 @@ Has*/EventsEnabled запрашивают наличие устройств и �
   **Форма вызова [`SDL_JoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2682):**
 
   ```lm2
-  io\input\sdl\JoystickEventsEnabled()
+  io.input\sdl\JoystickEventsEnabled()
   ```
 
   <details>
@@ -2938,14 +2938,14 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2748)
+- [`io.input\LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2748)
 
   Блокировка atomic доступа к джойстику API.
 
   **Форма вызова [`SDL_LockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2748):**
 
   ```lm2
-  io\input\sdl\LockJoysticks()
+  io.input\sdl\LockJoysticks()
   ```
 
   <details>
@@ -2969,14 +2969,14 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2766)
+- [`io.input\UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2766)
 
   Разблокировка для атомного доступа к джойстику API.
 
   **Форма вызова [`SDL_UnlockJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2766):**
 
   ```lm2
-  io\input\sdl\UnlockJoysticks()
+  io.input\sdl\UnlockJoysticks()
   ```
 
   <details>
@@ -2998,14 +2998,14 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2772)
+- [`io.input\UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2772)
 
   Вручную качать обновления геймпада, если не использовать шлейф.
 
   **Форма вызова [`SDL_UpdateGamepads`](../../docs/core_catalog/bindings/io.lm2#L2772):**
 
   ```lm2
-  io\input\sdl\UpdateGamepads()
+  io.input\sdl\UpdateGamepads()
   ```
 
   <details>
@@ -3031,14 +3031,14 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2778)
+- [`io.input\UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2778)
 
   Обновите текущее состояние открытых джойстиков.
 
   **Форма вызова [`SDL_UpdateJoysticks`](../../docs/core_catalog/bindings/io.lm2#L2778):**
 
   ```lm2
-  io\input\sdl\UpdateJoysticks()
+  io.input\sdl\UpdateJoysticks()
   ```
 
   <details>
@@ -3068,14 +3068,14 @@ Has*/EventsEnabled запрашивают наличие устройств и �
 
 Gamepad или joystick — открытое устройство, которое закрывает соответствующая функция.
 
-- [`io\input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3013)
+- [`io.input\CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3013)
 
   Закройте геймпад, ранее открытый с помощью SDL_OpenGamepad().
 
   **Форма вызова [`SDL_CloseGamepad`](../../docs/core_catalog/bindings/io.lm2#L3013):**
 
   ```lm2
-  io\input\sdl\CloseGamepad(input_gamepad)
+  io.input\sdl\CloseGamepad(input_gamepad)
   ```
 
   <a id="worked-capi_1b6588c4d04638ee"></a>
@@ -3085,7 +3085,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   ```lm2
   if: releasePending
-      io\input\sdl\CloseGamepad(gamepad)
+      io.input\sdl\CloseGamepad(gamepad)
       releasePending := 0
   ```
 
@@ -3112,14 +3112,14 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3330)
+- [`io.input\CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3330)
 
   Закройте джойстик, ранее открытый с помощью SDL_OpenJoystick().
 
   **Форма вызова [`SDL_CloseJoystick`](../../docs/core_catalog/bindings/io.lm2#L3330):**
 
   ```lm2
-  io\input\sdl\CloseJoystick(input_joystick)
+  io.input\sdl\CloseJoystick(input_joystick)
   ```
 
   <details>
@@ -3156,7 +3156,7 @@ Gamepad или joystick — открытое устройство, которо�
 | `state`, `dx`, `dy` | Выходы: начальное значение оси в state или относительное перемещение trackball в dx/dy. |
 | `value`, `xrel`, `yrel` | Входы виртуального устройства: value задаёт значение оси Sint16 либо маску SDL_HAT_*; xrel/yrel — относительное движение trackball. |
 
-- [`io\input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1756)
+- [`io.input\GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1756)
 
   Запросить, имеет ли геймпад заданную ось.
 
@@ -3165,7 +3165,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GamepadHasAxis`](../../docs/core_catalog/bindings/io.lm2#L1756):**
 
   ```lm2
-  io\input\sdl\GamepadHasAxis(input_gamepad input_axis)
+  io.input\sdl\GamepadHasAxis(input_gamepad input_axis)
   ```
 
   <details>
@@ -3194,7 +3194,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1743)
+- [`io.input\GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1743)
 
   Вернуть sfSymbolsName для заданной оси на геймпаде на платформах Apple.
 
@@ -3203,7 +3203,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForAxis`](../../docs/core_catalog/bindings/io.lm2#L1743):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
+  io.input\sdl\GetGamepadAppleSFSymbolsNameForAxis(input_gamepad input_axis)
   ```
 
   <details>
@@ -3227,7 +3227,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1730)
+- [`io.input\GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1730)
 
   Получите текущее состояние элемента управления осью на геймпаде.
 
@@ -3236,7 +3236,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadAxis`](../../docs/core_catalog/bindings/io.lm2#L1730):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxis(input_gamepad input_axis)
+  io.input\sdl\GetGamepadAxis(input_gamepad input_axis)
   ```
 
   <details>
@@ -3271,7 +3271,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1407)
+- [`io.input\GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1407)
 
   Преобразуйте string в перечисление SDL_GamepadAxis.
 
@@ -3280,7 +3280,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadAxisFromString`](../../docs/core_catalog/bindings/io.lm2#L1407):**
 
   ```lm2
-  io\input\sdl\GetGamepadAxisFromString(input_str)
+  io.input\sdl\GetGamepadAxisFromString(input_str)
   ```
 
   <details>
@@ -3311,7 +3311,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L904)
+- [`io.input\GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L904)
 
   Преобразование перечисления SDL_GamepadAxis в string.
 
@@ -3320,7 +3320,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadStringForAxis`](../../docs/core_catalog/bindings/io.lm2#L904):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForAxis(input_axis)
+  io.input\sdl\GetGamepadStringForAxis(input_axis)
   ```
 
   <details>
@@ -3346,7 +3346,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2268)
+- [`io.input\GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2268)
 
   Получите текущее состояние управления осью на джойстике.
 
@@ -3355,7 +3355,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetJoystickAxis`](../../docs/core_catalog/bindings/io.lm2#L2268):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxis(input_joystick input_axis)
+  io.input\sdl\GetJoystickAxis(input_joystick input_axis)
   ```
 
   <details>
@@ -3385,7 +3385,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2412)
+- [`io.input\GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2412)
 
   Получите исходное состояние управления осью на джойстике.
 
@@ -3394,7 +3394,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetJoystickAxisInitialState`](../../docs/core_catalog/bindings/io.lm2#L2412):**
 
   ```lm2
-  io\input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
+  io.input\sdl\GetJoystickAxisInitialState(input_joystick input_axis input_state)
   ```
 
   <details>
@@ -3422,7 +3422,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2429)
+- [`io.input\GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2429)
 
   Получите изменение оси шара с момента последнего опроса.
 
@@ -3431,7 +3431,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetJoystickBall`](../../docs/core_catalog/bindings/io.lm2#L2429):**
 
   ```lm2
-  io\input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
+  io.input\sdl\GetJoystickBall(input_joystick input_ball input_dx input_dy)
   ```
 
   <details>
@@ -3461,7 +3461,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2294)
+- [`io.input\GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2294)
 
   Получите текущее состояние шляпы POV на джойстике.
 
@@ -3470,7 +3470,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetJoystickHat`](../../docs/core_catalog/bindings/io.lm2#L2294):**
 
   ```lm2
-  io\input\sdl\GetJoystickHat(input_joystick input_hat)
+  io.input\sdl\GetJoystickHat(input_joystick input_hat)
   ```
 
   <details>
@@ -3498,7 +3498,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3276)
+- [`io.input\GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3276)
 
   Получите количество трекболов на джойстике.
 
@@ -3507,7 +3507,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetNumJoystickBalls`](../../docs/core_catalog/bindings/io.lm2#L3276):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickBalls(input_joystick)
+  io.input\sdl\GetNumJoystickBalls(input_joystick)
   ```
 
   <details>
@@ -3540,7 +3540,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3290)
+- [`io.input\GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3290)
 
   Получите количество шляп POV на джойстике.
 
@@ -3549,7 +3549,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetNumJoystickHats`](../../docs/core_catalog/bindings/io.lm2#L3290):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickHats(input_joystick)
+  io.input\sdl\GetNumJoystickHats(input_joystick)
   ```
 
   <a id="worked-capi_9a6b42dd585b9d17"></a>
@@ -3558,7 +3558,7 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickHats` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io\input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
+  int: measured := io.input\sdl\GetNumJoystickHats(joystick), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -3589,7 +3589,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2324)
+- [`io.input\SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2324)
 
   Установите состояние оси на открытом виртуальном джойстике.
 
@@ -3598,7 +3598,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_SetJoystickVirtualAxis`](../../docs/core_catalog/bindings/io.lm2#L2324):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
+  io.input\sdl\SetJoystickVirtualAxis(input_joystick input_axis input_value)
   ```
 
   <details>
@@ -3631,7 +3631,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2341)
+- [`io.input\SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2341)
 
   Генерируйте движение мяча с помощью открытого виртуального джойстика.
 
@@ -3640,7 +3640,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_SetJoystickVirtualBall`](../../docs/core_catalog/bindings/io.lm2#L2341):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
+  io.input\sdl\SetJoystickVirtualBall(input_joystick input_ball input_xrel input_yrel)
   ```
 
   <details>
@@ -3671,7 +3671,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2357)
+- [`io.input\SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2357)
 
   Установите состояние шапки на открытом виртуальном джойстике.
 
@@ -3680,7 +3680,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_SetJoystickVirtualHat`](../../docs/core_catalog/bindings/io.lm2#L2357):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
+  io.input\sdl\SetJoystickVirtualHat(input_joystick input_hat input_value)
   ```
 
   <details>
@@ -3721,7 +3721,7 @@ Gamepad или joystick — открытое устройство, которо�
 | `str`, `type` | Str — имя кнопки для преобразования; type — SDL_GamepadType для выбора обозначения кнопки по виду контроллера. |
 | `down` | Новое состояние кнопки виртуального joystick: true — нажата, false — отпущена. |
 
-- [`io\input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1796)
+- [`io.input\GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1796)
 
   Запросить, есть ли на геймпаде данная кнопка.
 
@@ -3730,7 +3730,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GamepadHasButton`](../../docs/core_catalog/bindings/io.lm2#L1796):**
 
   ```lm2
-  io\input\sdl\GamepadHasButton(input_gamepad input_button)
+  io.input\sdl\GamepadHasButton(input_gamepad input_button)
   ```
 
   <details>
@@ -3758,7 +3758,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1783)
+- [`io.input\GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1783)
 
   Верните sfSymbolsName для данной кнопки на геймпаде на платформах Apple.
 
@@ -3767,7 +3767,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadAppleSFSymbolsNameForButton`](../../docs/core_catalog/bindings/io.lm2#L1783):**
 
   ```lm2
-  io\input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
+  io.input\sdl\GetGamepadAppleSFSymbolsNameForButton(input_gamepad input_button)
   ```
 
   <details>
@@ -3791,7 +3791,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1804)
+- [`io.input\GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1804)
 
   Получите текущее состояние кнопки на геймпаде.
 
@@ -3800,7 +3800,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadButton`](../../docs/core_catalog/bindings/io.lm2#L1804):**
 
   ```lm2
-  io\input\sdl\GetGamepadButton(input_gamepad input_button)
+  io.input\sdl\GetGamepadButton(input_gamepad input_button)
   ```
 
   <details>
@@ -3827,7 +3827,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1419)
+- [`io.input\GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1419)
 
   Преобразуйте string в перечисление SDL_GamepadButton.
 
@@ -3836,7 +3836,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadButtonFromString`](../../docs/core_catalog/bindings/io.lm2#L1419):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonFromString(input_str)
+  io.input\sdl\GetGamepadButtonFromString(input_str)
   ```
 
   <details>
@@ -3863,7 +3863,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1770)
+- [`io.input\GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1770)
 
   Получите метку кнопки на геймпаде.
 
@@ -3872,7 +3872,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadButtonLabel`](../../docs/core_catalog/bindings/io.lm2#L1770):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
+  io.input\sdl\GetGamepadButtonLabel(input_gamepad input_button)
   ```
 
   <details>
@@ -3896,7 +3896,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1549)
+- [`io.input\GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1549)
 
   Получите метку кнопки на геймпаде.
 
@@ -3905,7 +3905,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadButtonLabelForType`](../../docs/core_catalog/bindings/io.lm2#L1549):**
 
   ```lm2
-  io\input\sdl\GetGamepadButtonLabelForType(input_type input_button)
+  io.input\sdl\GetGamepadButtonLabelForType(input_type input_button)
   ```
 
   <details>
@@ -3929,7 +3929,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L917)
+- [`io.input\GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L917)
 
   Преобразование перечисления SDL_GamepadButton в string.
 
@@ -3938,7 +3938,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetGamepadStringForButton`](../../docs/core_catalog/bindings/io.lm2#L917):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForButton(input_button)
+  io.input\sdl\GetGamepadStringForButton(input_button)
   ```
 
   <details>
@@ -3964,7 +3964,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2281)
+- [`io.input\GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2281)
 
   Получите текущее состояние кнопки на джойстике.
 
@@ -3973,7 +3973,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetJoystickButton`](../../docs/core_catalog/bindings/io.lm2#L2281):**
 
   ```lm2
-  io\input\sdl\GetJoystickButton(input_joystick input_button)
+  io.input\sdl\GetJoystickButton(input_joystick input_button)
   ```
 
   <details>
@@ -3999,7 +3999,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3283)
+- [`io.input\GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3283)
 
   Получите количество кнопок на джойстике.
 
@@ -4008,7 +4008,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_GetNumJoystickButtons`](../../docs/core_catalog/bindings/io.lm2#L3283):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickButtons(input_joystick)
+  io.input\sdl\GetNumJoystickButtons(input_joystick)
   ```
 
   <a id="worked-capi_59a1399cbfa248a7"></a>
@@ -4017,7 +4017,7 @@ Gamepad или joystick — открытое устройство, которо�
   Сравним результат `GetNumJoystickButtons` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io\input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
+  int: measured := io.input\sdl\GetNumJoystickButtons(joystick), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4048,7 +4048,7 @@ Gamepad или joystick — открытое устройство, которо�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2396)
+- [`io.input\SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2396)
 
   Установите состояние кнопки на открытом виртуальном джойстике.
 
@@ -4057,7 +4057,7 @@ Gamepad или joystick — открытое устройство, которо�
   **Форма вызова [`SDL_SetJoystickVirtualButton`](../../docs/core_catalog/bindings/io.lm2#L2396):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
+  io.input\sdl\SetJoystickVirtualButton(input_joystick input_button input_down)
   ```
 
   <details>
@@ -4101,7 +4101,7 @@ Gamepad или joystick — открытое устройство, которо�
 
 GetGamepadSensorDataRate возвращает частоту обновления сенсора в герцах.
 
-- [`io\input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1831)
+- [`io.input\GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1831)
 
   Возвращает информацию о том, есть ли на геймпаде определенный датчик.
 
@@ -4110,7 +4110,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GamepadHasSensor`](../../docs/core_catalog/bindings/io.lm2#L1831):**
 
   ```lm2
-  io\input\sdl\GamepadHasSensor(input_gamepad input_type)
+  io.input\sdl\GamepadHasSensor(input_gamepad input_type)
   ```
 
   <details>
@@ -4136,7 +4136,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1839)
+- [`io.input\GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1839)
 
   Запросите, включена ли передача данных датчиков для геймпада.
 
@@ -4145,7 +4145,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1839):**
 
   ```lm2
-  io\input\sdl\GamepadSensorEnabled(input_gamepad input_type)
+  io.input\sdl\GamepadSensorEnabled(input_gamepad input_type)
   ```
 
   <details>
@@ -4171,7 +4171,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1873)
+- [`io.input\GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1873)
 
   Получите текущее состояние датчика геймпада.
 
@@ -4180,7 +4180,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadSensorData`](../../docs/core_catalog/bindings/io.lm2#L1873):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
+  io.input\sdl\GetGamepadSensorData(input_gamepad input_type input_data input_num_values)
   ```
 
   <details>
@@ -4207,7 +4207,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1818)
+- [`io.input\GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1818)
 
   Получите скорость передачи данных (количество событий в секунду) датчика геймпада.
 
@@ -4216,7 +4216,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadSensorDataRate`](../../docs/core_catalog/bindings/io.lm2#L1818):**
 
   ```lm2
-  io\input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
+  io.input\sdl\GetGamepadSensorDataRate(input_gamepad input_type)
   ```
 
   <details>
@@ -4240,7 +4240,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1989)
+- [`io.input\GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1989)
 
   Получите текущее состояние пальца на тачпаде геймпада.
 
@@ -4249,7 +4249,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadTouchpadFinger`](../../docs/core_catalog/bindings/io.lm2#L1989):**
 
   ```lm2
-  io\input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
+  io.input\sdl\GetGamepadTouchpadFinger(input_gamepad input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   <details>
@@ -4273,7 +4273,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1966)
+- [`io.input\GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1966)
 
   Получите количество поддерживаемых одновременных пальцев на сенсорной панели игрового геймпада.
 
@@ -4282,7 +4282,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetNumGamepadTouchpadFingers`](../../docs/core_catalog/bindings/io.lm2#L1966):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
+  io.input\sdl\GetNumGamepadTouchpadFingers(input_gamepad input_touchpad)
   ```
 
   <details>
@@ -4309,7 +4309,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2969)
+- [`io.input\GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2969)
 
   Получите количество тачпадов на геймпаде.
 
@@ -4318,7 +4318,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetNumGamepadTouchpads`](../../docs/core_catalog/bindings/io.lm2#L2969):**
 
   ```lm2
-  io\input\sdl\GetNumGamepadTouchpads(input_gamepad)
+  io.input\sdl\GetNumGamepadTouchpads(input_gamepad)
   ```
 
   <a id="worked-capi_a02158d3bbeb3ce8"></a>
@@ -4327,7 +4327,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сравним результат `GetNumGamepadTouchpads` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := io\input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
+  int: measured := io.input\sdl\GetNumGamepadTouchpads(gamepad), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4353,7 +4353,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2188)
+- [`io.input\SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2188)
 
   Отправьте обновление датчика для открытого виртуального джойстика.
 
@@ -4362,7 +4362,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SendJoystickVirtualSensorData`](../../docs/core_catalog/bindings/io.lm2#L2188):**
 
   ```lm2
-  io\input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
+  io.input\sdl\SendJoystickVirtualSensorData(input_joystick input_type input_sensor_timestamp input_data input_num_values)
   ```
 
   <details>
@@ -4393,7 +4393,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1855)
+- [`io.input\SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1855)
 
   Установите, включена ли передача данных для датчика геймпада.
 
@@ -4402,7 +4402,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetGamepadSensorEnabled`](../../docs/core_catalog/bindings/io.lm2#L1855):**
 
   ```lm2
-  io\input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
+  io.input\sdl\SetGamepadSensorEnabled(input_gamepad input_type input_enabled)
   ```
 
   <details>
@@ -4429,7 +4429,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2380)
+- [`io.input\SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2380)
 
   Установите состояние пальца сенсорной панели на открытом виртуальном джойстике.
 
@@ -4438,7 +4438,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetJoystickVirtualTouchpad`](../../docs/core_catalog/bindings/io.lm2#L2380):**
 
   ```lm2
-  io\input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
+  io.input\sdl\SetJoystickVirtualTouchpad(input_joystick input_touchpad input_finger input_down input_x input_y input_pressure)
   ```
 
   <details>
@@ -4479,7 +4479,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `percent` | Выходной заряд в процентах; -1 означает, что оценка неизвестна. |
 | `count` | Выходное число ID в возвращённом списке устройств. |
 
-- [`io\input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2858)
+- [`io.input\GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2858)
 
   Получите состояние подключения геймпада.
 
@@ -4488,7 +4488,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadConnectionState`](../../docs/core_catalog/bindings/io.lm2#L2858):**
 
   ```lm2
-  io\input\sdl\GetGamepadConnectionState(input_gamepad)
+  io.input\sdl\GetGamepadConnectionState(input_gamepad)
   ```
 
   <details>
@@ -4510,7 +4510,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2992)
+- [`io.input\GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2992)
 
   Возьмите основной джойстик от геймпада.
 
@@ -4519,7 +4519,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadJoystick`](../../docs/core_catalog/bindings/io.lm2#L2992):**
 
   ```lm2
-  io\input\sdl\GetGamepadJoystick(input_gamepad)
+  io.input\sdl\GetGamepadJoystick(input_gamepad)
   ```
 
   <details>
@@ -4547,7 +4547,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2018)
+- [`io.input\GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2018)
 
   Получите состояние батареи геймпада.
 
@@ -4556,7 +4556,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2018):**
 
   ```lm2
-  io\input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
+  io.input\sdl\GetGamepadPowerInfo(input_gamepad input_percent)
   ```
 
   <details>
@@ -4580,7 +4580,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2924)
+- [`io.input\GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2924)
 
   Получите handle ввода Steam открытого геймпада, если он доступен.
 
@@ -4589,7 +4589,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadSteamHandle`](../../docs/core_catalog/bindings/io.lm2#L2924):**
 
   ```lm2
-  io\input\sdl\GetGamepadSteamHandle(input_gamepad)
+  io.input\sdl\GetGamepadSteamHandle(input_gamepad)
   ```
 
   <details>
@@ -4613,7 +4613,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3459)
+- [`io.input\GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3459)
 
   Получите список подключенных в данный момент геймпадов.
 
@@ -4622,7 +4622,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepads`](../../docs/core_catalog/bindings/io.lm2#L3459):**
 
   ```lm2
-  io\input\sdl\GetGamepads(input_count)
+  io.input\sdl\GetGamepads(input_count)
   ```
 
   <a id="worked-capi_2b4e49e184404af6"></a>
@@ -4631,7 +4631,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   Сохраним адрес, возвращённый `GetGamepads`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@io\input\sdl\SDL_JoystickID io\input\sdl\GetGamepads(count)
+  address :@io.input\sdl\SDL_JoystickID io.input\sdl\GetGamepads(count)
   hasAddress :int (address != 0)
   ```
 
@@ -4659,7 +4659,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3157)
+- [`io.input\GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3157)
 
   Получите состояние подключения джойстика.
 
@@ -4668,7 +4668,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickConnectionState`](../../docs/core_catalog/bindings/io.lm2#L3157):**
 
   ```lm2
-  io\input\sdl\GetJoystickConnectionState(input_joystick)
+  io.input\sdl\GetJoystickConnectionState(input_joystick)
   ```
 
   <details>
@@ -4690,7 +4690,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2445)
+- [`io.input\GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2445)
 
   Получите состояние батареи джойстика.
 
@@ -4699,7 +4699,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickPowerInfo`](../../docs/core_catalog/bindings/io.lm2#L2445):**
 
   ```lm2
-  io\input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
+  io.input\sdl\GetJoystickPowerInfo(input_joystick input_percent)
   ```
 
   <details>
@@ -4723,7 +4723,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3467)
+- [`io.input\GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3467)
 
   Получите список подключенных в данный момент джойстиков.
 
@@ -4732,7 +4732,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoysticks`](../../docs/core_catalog/bindings/io.lm2#L3467):**
 
   ```lm2
-  io\input\sdl\GetJoysticks(input_count)
+  io.input\sdl\GetJoysticks(input_count)
   ```
 
   <details>
@@ -4768,7 +4768,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `guid`, `vendor`, `product`, `version`, `crc16` | GetJoystickGUIDInfo разбирает входной GUID и записывает vendor/product/version/crc16 через выходные указатели. |
 | `type`, `str` | SDL_GamepadType и его строковое имя для взаимного преобразования. |
 
-- [`io\input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2892)
+- [`io.input\GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2892)
 
   Получите версию прошивки открытого геймпада, если таковая имеется.
 
@@ -4777,7 +4777,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L2892):**
 
   ```lm2
-  io\input\sdl\GetGamepadFirmwareVersion(input_gamepad)
+  io.input\sdl\GetGamepadFirmwareVersion(input_gamepad)
   ```
 
   <details>
@@ -4801,7 +4801,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1153)
+- [`io.input\GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1153)
 
   Получите SDL_Gamepad, связанный с instance джойстика ID, если он был открыт.
 
@@ -4810,7 +4810,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadFromID`](../../docs/core_catalog/bindings/io.lm2#L1153):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromID(input_instance_id)
+  io.input\sdl\GetGamepadFromID(input_instance_id)
   ```
 
   <details>
@@ -4834,7 +4834,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1468)
+- [`io.input\GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1468)
 
   Получите SDL_Gamepad, связанный с index игрока.
 
@@ -4843,7 +4843,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1468):**
 
   ```lm2
-  io\input\sdl\GetGamepadFromPlayerIndex(input_player_index)
+  io.input\sdl\GetGamepadFromPlayerIndex(input_player_index)
   ```
 
   <details>
@@ -4870,7 +4870,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L974)
+- [`io.input\GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L974)
 
   Получите зависящий от реализации GUID геймпада.
 
@@ -4879,7 +4879,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L974):**
 
   ```lm2
-  io\input\sdl\GetGamepadGUIDForID(input_instance_id)
+  io.input\sdl\GetGamepadGUIDForID(input_instance_id)
   ```
 
   <details>
@@ -4906,7 +4906,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2870)
+- [`io.input\GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2870)
 
   Получите instance ID открытого геймпада.
 
@@ -4915,7 +4915,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadID`](../../docs/core_catalog/bindings/io.lm2#L2870):**
 
   ```lm2
-  io\input\sdl\GetGamepadID(input_gamepad)
+  io.input\sdl\GetGamepadID(input_gamepad)
   ```
 
   <details>
@@ -4937,7 +4937,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2936)
+- [`io.input\GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2936)
 
   Получите зависящее от реализации имя открытого геймпада.
 
@@ -4946,7 +4946,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadName`](../../docs/core_catalog/bindings/io.lm2#L2936):**
 
   ```lm2
-  io\input\sdl\GetGamepadName(input_gamepad)
+  io.input\sdl\GetGamepadName(input_gamepad)
   ```
 
   <details>
@@ -4970,7 +4970,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1073)
+- [`io.input\GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1073)
 
   Получите имя геймпада, зависящее от реализации.
 
@@ -4979,7 +4979,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadNameForID`](../../docs/core_catalog/bindings/io.lm2#L1073):**
 
   ```lm2
-  io\input\sdl\GetGamepadNameForID(input_instance_id)
+  io.input\sdl\GetGamepadNameForID(input_instance_id)
   ```
 
   <details>
@@ -5006,7 +5006,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2944)
+- [`io.input\GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2944)
 
   Получите зависящий от реализации путь для открытого геймпада.
 
@@ -5015,7 +5015,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadPath`](../../docs/core_catalog/bindings/io.lm2#L2944):**
 
   ```lm2
-  io\input\sdl\GetGamepadPath(input_gamepad)
+  io.input\sdl\GetGamepadPath(input_gamepad)
   ```
 
   <details>
@@ -5039,7 +5039,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1081)
+- [`io.input\GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1081)
 
   Получите путь, зависящий от реализации геймпада.
 
@@ -5048,7 +5048,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadPathForID`](../../docs/core_catalog/bindings/io.lm2#L1081):**
 
   ```lm2
-  io\input\sdl\GetGamepadPathForID(input_instance_id)
+  io.input\sdl\GetGamepadPathForID(input_instance_id)
   ```
 
   <details>
@@ -5075,7 +5075,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2962)
+- [`io.input\GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2962)
 
   Получите index игрока открытого геймпада.
 
@@ -5084,7 +5084,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2962):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndex(input_gamepad)
+  io.input\sdl\GetGamepadPlayerIndex(input_gamepad)
   ```
 
   <details>
@@ -5110,7 +5110,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1108)
+- [`io.input\GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1108)
 
   Получите index игрока геймпада.
 
@@ -5119,7 +5119,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1108):**
 
   ```lm2
-  io\input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
+  io.input\sdl\GetGamepadPlayerIndexForID(input_instance_id)
   ```
 
   <details>
@@ -5146,7 +5146,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2899)
+- [`io.input\GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2899)
 
   Получите продукт USB ID открытого геймпада, если таковой имеется.
 
@@ -5155,7 +5155,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadProduct`](../../docs/core_catalog/bindings/io.lm2#L2899):**
 
   ```lm2
-  io\input\sdl\GetGamepadProduct(input_gamepad)
+  io.input\sdl\GetGamepadProduct(input_gamepad)
   ```
 
   <details>
@@ -5181,7 +5181,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1023)
+- [`io.input\GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1023)
 
   Приобретите продукт USB ID для геймпада, если он доступен.
 
@@ -5190,7 +5190,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadProductForID`](../../docs/core_catalog/bindings/io.lm2#L1023):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductForID(input_instance_id)
+  io.input\sdl\GetGamepadProductForID(input_instance_id)
   ```
 
   <details>
@@ -5217,7 +5217,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2906)
+- [`io.input\GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2906)
 
   Получите версию продукта открытого геймпада, если она доступна.
 
@@ -5226,7 +5226,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadProductVersion`](../../docs/core_catalog/bindings/io.lm2#L2906):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersion(input_gamepad)
+  io.input\sdl\GetGamepadProductVersion(input_gamepad)
   ```
 
   <details>
@@ -5252,7 +5252,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1030)
+- [`io.input\GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1030)
 
   Получите версию геймпада, если таковая имеется.
 
@@ -5261,7 +5261,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1030):**
 
   ```lm2
-  io\input\sdl\GetGamepadProductVersionForID(input_instance_id)
+  io.input\sdl\GetGamepadProductVersionForID(input_instance_id)
   ```
 
   <a id="worked-capi_0e0c3d330834a544"></a>
@@ -5271,10 +5271,10 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   ```lm2
   ReadGetGamepadProductVersionForID:
-      instance_id :io\input\sdl\SDL_JoystickID
-      return: io\input\sdl\Uint16
+      instance_id :io.input\sdl\SDL_JoystickID
+      return: io.input\sdl\Uint16
       run:
-          return: io\input\sdl\GetGamepadProductVersionForID(instance_id)
+          return: io.input\sdl\GetGamepadProductVersionForID(instance_id)
   ```
 
   При вызове `run` получим значение типа `Uint16`. Его можно передать следующему методу с таким же типом входа.
@@ -5303,7 +5303,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2881)
+- [`io.input\GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2881)
 
   Получите свойства, связанные с открытым геймпадом.
 
@@ -5312,7 +5312,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadProperties`](../../docs/core_catalog/bindings/io.lm2#L2881):**
 
   ```lm2
-  io\input\sdl\GetGamepadProperties(input_gamepad)
+  io.input\sdl\GetGamepadProperties(input_gamepad)
   ```
 
   <details>
@@ -5344,7 +5344,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2951)
+- [`io.input\GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2951)
 
   Получите серийный номер открытого геймпада, если таковой имеется.
 
@@ -5353,7 +5353,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadSerial`](../../docs/core_catalog/bindings/io.lm2#L2951):**
 
   ```lm2
-  io\input\sdl\GetGamepadSerial(input_gamepad)
+  io.input\sdl\GetGamepadSerial(input_gamepad)
   ```
 
   <details>
@@ -5377,7 +5377,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L930)
+- [`io.input\GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L930)
 
   Преобразование перечисления SDL_GamepadType в string.
 
@@ -5386,7 +5386,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadStringForType`](../../docs/core_catalog/bindings/io.lm2#L930):**
 
   ```lm2
-  io\input\sdl\GetGamepadStringForType(input_type)
+  io.input\sdl\GetGamepadStringForType(input_type)
   ```
 
   <details>
@@ -5412,7 +5412,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2839)
+- [`io.input\GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2839)
 
   Получите type открытого геймпада.
 
@@ -5421,7 +5421,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2839):**
 
   ```lm2
-  io\input\sdl\GetGamepadType(input_gamepad)
+  io.input\sdl\GetGamepadType(input_gamepad)
   ```
 
   <details>
@@ -5445,7 +5445,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L993)
+- [`io.input\GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L993)
 
   Получите type геймпада.
 
@@ -5454,7 +5454,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L993):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeForID(input_instance_id)
+  io.input\sdl\GetGamepadTypeForID(input_instance_id)
   ```
 
   <details>
@@ -5482,7 +5482,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1431)
+- [`io.input\GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1431)
 
   Преобразуйте string в перечисление SDL_GamepadType.
 
@@ -5491,7 +5491,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadTypeFromString`](../../docs/core_catalog/bindings/io.lm2#L1431):**
 
   ```lm2
-  io\input\sdl\GetGamepadTypeFromString(input_str)
+  io.input\sdl\GetGamepadTypeFromString(input_str)
   ```
 
   <details>
@@ -5520,7 +5520,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2913)
+- [`io.input\GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2913)
 
   Получите USB поставщика ID открытого геймпада, если таковой имеется.
 
@@ -5529,7 +5529,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadVendor`](../../docs/core_catalog/bindings/io.lm2#L2913):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendor(input_gamepad)
+  io.input\sdl\GetGamepadVendor(input_gamepad)
   ```
 
   <details>
@@ -5555,7 +5555,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1037)
+- [`io.input\GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1037)
 
   Получите геймпад USB от производителя ID, если таковой имеется.
 
@@ -5564,7 +5564,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetGamepadVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1037):**
 
   ```lm2
-  io\input\sdl\GetGamepadVendorForID(input_instance_id)
+  io.input\sdl\GetGamepadVendorForID(input_instance_id)
   ```
 
   <details>
@@ -5591,7 +5591,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3202)
+- [`io.input\GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3202)
 
   Получите версию прошивки открытого джойстика, если таковая имеется.
 
@@ -5600,7 +5600,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickFirmwareVersion`](../../docs/core_catalog/bindings/io.lm2#L3202):**
 
   ```lm2
-  io\input\sdl\GetJoystickFirmwareVersion(input_joystick)
+  io.input\sdl\GetJoystickFirmwareVersion(input_joystick)
   ```
 
   <details>
@@ -5624,7 +5624,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1172)
+- [`io.input\GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1172)
 
   Получите SDL_Joystick, связанный с instance ID, если он был открыт.
 
@@ -5633,7 +5633,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickFromID`](../../docs/core_catalog/bindings/io.lm2#L1172):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromID(input_instance_id)
+  io.input\sdl\GetJoystickFromID(input_instance_id)
   ```
 
   <details>
@@ -5657,7 +5657,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1479)
+- [`io.input\GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1479)
 
   Получите SDL_Joystick, связанный с index игрока.
 
@@ -5666,7 +5666,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickFromPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1479):**
 
   ```lm2
-  io\input\sdl\GetJoystickFromPlayerIndex(input_player_index)
+  io.input\sdl\GetJoystickFromPlayerIndex(input_player_index)
   ```
 
   <details>
@@ -5693,7 +5693,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3145)
+- [`io.input\GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3145)
 
   Получите зависящий от реализации GUID для джойстика.
 
@@ -5702,7 +5702,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickGUID`](../../docs/core_catalog/bindings/io.lm2#L3145):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUID(input_joystick)
+  io.input\sdl\GetJoystickGUID(input_joystick)
   ```
 
   <details>
@@ -5729,7 +5729,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L982)
+- [`io.input\GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L982)
 
   Получите зависящий от реализации GUID джойстика.
 
@@ -5738,7 +5738,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickGUIDForID`](../../docs/core_catalog/bindings/io.lm2#L982):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDForID(input_instance_id)
+  io.input\sdl\GetJoystickGUIDForID(input_instance_id)
   ```
 
   <details>
@@ -5767,14 +5767,14 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1535)
+- [`io.input\GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1535)
 
   Получите информацию об устройстве, закодированную в structure SDL_GUID.
 
   **Форма вызова [`SDL_GetJoystickGUIDInfo`](../../docs/core_catalog/bindings/io.lm2#L1535):**
 
   ```lm2
-  io\input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
+  io.input\sdl\GetJoystickGUIDInfo(input_guid input_vendor input_product input_version input_crc16)
   ```
 
   <details>
@@ -5798,7 +5798,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3169)
+- [`io.input\GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3169)
 
   Получите instance ID открытого джойстика.
 
@@ -5807,7 +5807,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickID`](../../docs/core_catalog/bindings/io.lm2#L3169):**
 
   ```lm2
-  io\input\sdl\GetJoystickID(input_joystick)
+  io.input\sdl\GetJoystickID(input_joystick)
   ```
 
   <details>
@@ -5831,7 +5831,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3235)
+- [`io.input\GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3235)
 
   Получите имя джойстика, зависящее от реализации.
 
@@ -5840,7 +5840,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickName`](../../docs/core_catalog/bindings/io.lm2#L3235):**
 
   ```lm2
-  io\input\sdl\GetJoystickName(input_joystick)
+  io.input\sdl\GetJoystickName(input_joystick)
   ```
 
   <details>
@@ -5866,7 +5866,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1089)
+- [`io.input\GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1089)
 
   Получите имя джойстика, зависящее от реализации.
 
@@ -5875,7 +5875,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickNameForID`](../../docs/core_catalog/bindings/io.lm2#L1089):**
 
   ```lm2
-  io\input\sdl\GetJoystickNameForID(input_instance_id)
+  io.input\sdl\GetJoystickNameForID(input_instance_id)
   ```
 
   <details>
@@ -5902,7 +5902,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3243)
+- [`io.input\GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3243)
 
   Получите путь джойстика, зависящий от реализации.
 
@@ -5911,7 +5911,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickPath`](../../docs/core_catalog/bindings/io.lm2#L3243):**
 
   ```lm2
-  io\input\sdl\GetJoystickPath(input_joystick)
+  io.input\sdl\GetJoystickPath(input_joystick)
   ```
 
   <details>
@@ -5937,7 +5937,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1097)
+- [`io.input\GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1097)
 
   Получите путь джойстика, зависящий от реализации.
 
@@ -5946,7 +5946,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickPathForID`](../../docs/core_catalog/bindings/io.lm2#L1097):**
 
   ```lm2
-  io\input\sdl\GetJoystickPathForID(input_instance_id)
+  io.input\sdl\GetJoystickPathForID(input_instance_id)
   ```
 
   <details>
@@ -5975,7 +5975,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3261)
+- [`io.input\GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3261)
 
   Получите index игрока открытого джойстика.
 
@@ -5984,7 +5984,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L3261):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndex(input_joystick)
+  io.input\sdl\GetJoystickPlayerIndex(input_joystick)
   ```
 
   <details>
@@ -6012,7 +6012,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1115)
+- [`io.input\GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1115)
 
   Получите index игрока джойстика.
 
@@ -6021,7 +6021,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickPlayerIndexForID`](../../docs/core_catalog/bindings/io.lm2#L1115):**
 
   ```lm2
-  io\input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
+  io.input\sdl\GetJoystickPlayerIndexForID(input_instance_id)
   ```
 
   <details>
@@ -6050,7 +6050,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3209)
+- [`io.input\GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3209)
 
   Получите продукт USB ID открытого джойстика, если таковой имеется.
 
@@ -6059,7 +6059,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickProduct`](../../docs/core_catalog/bindings/io.lm2#L3209):**
 
   ```lm2
-  io\input\sdl\GetJoystickProduct(input_joystick)
+  io.input\sdl\GetJoystickProduct(input_joystick)
   ```
 
   <details>
@@ -6085,7 +6085,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1045)
+- [`io.input\GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1045)
 
   Приобретите джойстик USB ID, если таковой имеется.
 
@@ -6094,7 +6094,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickProductForID`](../../docs/core_catalog/bindings/io.lm2#L1045):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductForID(input_instance_id)
+  io.input\sdl\GetJoystickProductForID(input_instance_id)
   ```
 
   <details>
@@ -6121,7 +6121,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3216)
+- [`io.input\GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3216)
 
   Получите версию продукта открытого джойстика, если она доступна.
 
@@ -6130,7 +6130,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickProductVersion`](../../docs/core_catalog/bindings/io.lm2#L3216):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersion(input_joystick)
+  io.input\sdl\GetJoystickProductVersion(input_joystick)
   ```
 
   <details>
@@ -6156,7 +6156,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1053)
+- [`io.input\GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1053)
 
   Получите версию джойстика, если она доступна.
 
@@ -6165,7 +6165,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickProductVersionForID`](../../docs/core_catalog/bindings/io.lm2#L1053):**
 
   ```lm2
-  io\input\sdl\GetJoystickProductVersionForID(input_instance_id)
+  io.input\sdl\GetJoystickProductVersionForID(input_instance_id)
   ```
 
   <details>
@@ -6192,7 +6192,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3191)
+- [`io.input\GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3191)
 
   Получите свойства, связанные с джойстиком.
 
@@ -6201,7 +6201,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickProperties`](../../docs/core_catalog/bindings/io.lm2#L3191):**
 
   ```lm2
-  io\input\sdl\GetJoystickProperties(input_joystick)
+  io.input\sdl\GetJoystickProperties(input_joystick)
   ```
 
   <details>
@@ -6233,7 +6233,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3250)
+- [`io.input\GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3250)
 
   Получите серийный номер открытого джойстика, если таковой имеется.
 
@@ -6242,7 +6242,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickSerial`](../../docs/core_catalog/bindings/io.lm2#L3250):**
 
   ```lm2
-  io\input\sdl\GetJoystickSerial(input_joystick)
+  io.input\sdl\GetJoystickSerial(input_joystick)
   ```
 
   <details>
@@ -6266,7 +6266,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3180)
+- [`io.input\GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3180)
 
   Получить type открытого джойстика.
 
@@ -6275,7 +6275,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickType`](../../docs/core_catalog/bindings/io.lm2#L3180):**
 
   ```lm2
-  io\input\sdl\GetJoystickType(input_joystick)
+  io.input\sdl\GetJoystickType(input_joystick)
   ```
 
   <details>
@@ -6299,7 +6299,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1012)
+- [`io.input\GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1012)
 
   Получите type джойстика, если он доступен.
 
@@ -6308,7 +6308,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1012):**
 
   ```lm2
-  io\input\sdl\GetJoystickTypeForID(input_instance_id)
+  io.input\sdl\GetJoystickTypeForID(input_instance_id)
   ```
 
   <details>
@@ -6335,7 +6335,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3223)
+- [`io.input\GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3223)
 
   Получите у поставщика USB ID открытого джойстика, если таковой имеется.
 
@@ -6344,7 +6344,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickVendor`](../../docs/core_catalog/bindings/io.lm2#L3223):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendor(input_joystick)
+  io.input\sdl\GetJoystickVendor(input_joystick)
   ```
 
   <details>
@@ -6370,7 +6370,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1061)
+- [`io.input\GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1061)
 
   Приобретите джойстик USB у поставщика ID, если таковой имеется.
 
@@ -6379,7 +6379,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetJoystickVendorForID`](../../docs/core_catalog/bindings/io.lm2#L1061):**
 
   ```lm2
-  io\input\sdl\GetJoystickVendorForID(input_instance_id)
+  io.input\sdl\GetJoystickVendorForID(input_instance_id)
   ```
 
   <details>
@@ -6406,7 +6406,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3269)
+- [`io.input\GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3269)
 
   Получите количество элементов управления общей осью на джойстике.
 
@@ -6415,7 +6415,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetNumJoystickAxes`](../../docs/core_catalog/bindings/io.lm2#L3269):**
 
   ```lm2
-  io\input\sdl\GetNumJoystickAxes(input_joystick)
+  io.input\sdl\GetNumJoystickAxes(input_joystick)
   ```
 
   <details>
@@ -6446,7 +6446,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2846)
+- [`io.input\GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2846)
 
   Получите type открытого геймпада, игнорируя любые переопределения сопоставления.
 
@@ -6455,7 +6455,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetRealGamepadType`](../../docs/core_catalog/bindings/io.lm2#L2846):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadType(input_gamepad)
+  io.input\sdl\GetRealGamepadType(input_gamepad)
   ```
 
   <details>
@@ -6479,7 +6479,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1000)
+- [`io.input\GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1000)
 
   Получите type геймпада, игнорируя любые переопределения сопоставления.
 
@@ -6488,7 +6488,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_GetRealGamepadTypeForID`](../../docs/core_catalog/bindings/io.lm2#L1000):**
 
   ```lm2
-  io\input\sdl\GetRealGamepadTypeForID(input_instance_id)
+  io.input\sdl\GetRealGamepadTypeForID(input_instance_id)
   ```
 
   <details>
@@ -6516,7 +6516,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1953)
+- [`io.input\SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1953)
 
   Установите index игрока открытого геймпада.
 
@@ -6525,7 +6525,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetGamepadPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L1953):**
 
   ```lm2
-  io\input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
+  io.input\sdl\SetGamepadPlayerIndex(input_gamepad input_player_index)
   ```
 
   <details>
@@ -6551,7 +6551,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2308)
+- [`io.input\SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2308)
 
   Установите index игрока открытого джойстика.
 
@@ -6560,7 +6560,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetJoystickPlayerIndex`](../../docs/core_catalog/bindings/io.lm2#L2308):**
 
   ```lm2
-  io\input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
+  io.input\sdl\SetJoystickPlayerIndex(input_joystick input_player_index)
   ```
 
   <details>
@@ -6597,7 +6597,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 | `data`, `size` | Send*Effect читает описание эффекта из входного буфера на size байтов; формат зависит от устройства. |
 | `red`, `green`, `blue` | Входные компоненты LED от 0 до 255. |
 
-- [`io\input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3301)
+- [`io.input\IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3301)
 
   Запросите, есть ли у джойстика тактильные функции.
 
@@ -6606,7 +6606,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_IsJoystickHaptic`](../../docs/core_catalog/bindings/io.lm2#L3301):**
 
   ```lm2
-  io\input\sdl\IsJoystickHaptic(input_joystick)
+  io.input\sdl\IsJoystickHaptic(input_joystick)
   ```
 
   <a id="worked-capi_38c0711c98c8cdf9"></a>
@@ -6616,7 +6616,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\IsJoystickHaptic(joystick)
+  flag :native_bool io.input\sdl\IsJoystickHaptic(joystick)
   if: flag
       matches += 1
   ```
@@ -6642,7 +6642,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3321)
+- [`io.input\OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3321)
 
   Откройте тактильное устройство для использования с джойстика.
 
@@ -6651,7 +6651,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_OpenHapticFromJoystick`](../../docs/core_catalog/bindings/io.lm2#L3321):**
 
   ```lm2
-  io\input\sdl\OpenHapticFromJoystick(input_joystick)
+  io.input\sdl\OpenHapticFromJoystick(input_joystick)
   ```
 
   <details>
@@ -6678,7 +6678,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1906)
+- [`io.input\RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1906)
 
   Запустите эффект грохота на геймпаде.
 
@@ -6687,7 +6687,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_RumbleGamepad`](../../docs/core_catalog/bindings/io.lm2#L1906):**
 
   ```lm2
-  io\input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
+  io.input\sdl\RumbleGamepad(input_gamepad input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   <details>
@@ -6713,7 +6713,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1890)
+- [`io.input\RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1890)
 
   Запустите эффект грохота в триггерах геймпада.
 
@@ -6722,7 +6722,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_RumbleGamepadTriggers`](../../docs/core_catalog/bindings/io.lm2#L1890):**
 
   ```lm2
-  io\input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
+  io.input\sdl\RumbleGamepadTriggers(input_gamepad input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   <details>
@@ -6752,7 +6752,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2221)
+- [`io.input\RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2221)
 
   Запустите эффект грохота.
 
@@ -6761,7 +6761,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_RumbleJoystick`](../../docs/core_catalog/bindings/io.lm2#L2221):**
 
   ```lm2
-  io\input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
+  io.input\sdl\RumbleJoystick(input_joystick input_low_frequency_rumble input_high_frequency_rumble input_duration_ms)
   ```
 
   <details>
@@ -6787,7 +6787,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2205)
+- [`io.input\RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2205)
 
   Запустите эффект грохота в триггерах джойстика.
 
@@ -6796,7 +6796,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_RumbleJoystickTriggers`](../../docs/core_catalog/bindings/io.lm2#L2205):**
 
   ```lm2
-  io\input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
+  io.input\sdl\RumbleJoystickTriggers(input_joystick input_left_rumble input_right_rumble input_duration_ms)
   ```
 
   <details>
@@ -6826,7 +6826,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1938)
+- [`io.input\SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1938)
 
   Отправьте packet эффектов, специфичный для геймпада.
 
@@ -6835,7 +6835,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SendGamepadEffect`](../../docs/core_catalog/bindings/io.lm2#L1938):**
 
   ```lm2
-  io\input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
+  io.input\sdl\SendGamepadEffect(input_gamepad input_data input_size)
   ```
 
   <details>
@@ -6857,7 +6857,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2253)
+- [`io.input\SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2253)
 
   Отправьте packet эффектов, специфичный для джойстика.
 
@@ -6866,7 +6866,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SendJoystickEffect`](../../docs/core_catalog/bindings/io.lm2#L2253):**
 
   ```lm2
-  io\input\sdl\SendJoystickEffect(input_joystick input_data input_size)
+  io.input\sdl\SendJoystickEffect(input_joystick input_data input_size)
   ```
 
   <details>
@@ -6888,7 +6888,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1922)
+- [`io.input\SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1922)
 
   Обновите цвет LED геймпада.
 
@@ -6897,7 +6897,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetGamepadLED`](../../docs/core_catalog/bindings/io.lm2#L1922):**
 
   ```lm2
-  io\input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
+  io.input\sdl\SetGamepadLED(input_gamepad input_red input_green input_blue)
   ```
 
   <details>
@@ -6923,7 +6923,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2237)
+- [`io.input\SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2237)
 
   Обновите цвет LED джойстика.
 
@@ -6932,7 +6932,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
   **Форма вызова [`SDL_SetJoystickLED`](../../docs/core_catalog/bindings/io.lm2#L2237):**
 
   ```lm2
-  io\input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
+  io.input\sdl\SetJoystickLED(input_joystick input_red input_green input_blue)
   ```
 
   <details>
@@ -6964,7 +6964,7 @@ GetGamepadSensorDataRate возвращает частоту обновлени�
 
 Instance_id — SDL_JoystickID устройства; Open возвращает открытый gamepad или joystick для следующих операций.
 
-- [`io\input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1160)
+- [`io.input\OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1160)
 
   Откройте геймпад для использования.
 
@@ -6973,7 +6973,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   **Форма вызова [`SDL_OpenGamepad`](../../docs/core_catalog/bindings/io.lm2#L1160):**
 
   ```lm2
-  io\input\sdl\OpenGamepad(input_instance_id)
+  io.input\sdl\OpenGamepad(input_instance_id)
   ```
 
   <a id="worked-capi_af464113b3c0a0a6"></a>
@@ -6982,7 +6982,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   Сохраним адрес, возвращённый `OpenGamepad`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@io\input\sdl\SDL_Gamepad io\input\sdl\OpenGamepad(instance_id)
+  address :@io.input\sdl\SDL_Gamepad io.input\sdl\OpenGamepad(instance_id)
   hasAddress :int (address != 0)
   ```
 
@@ -7014,7 +7014,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1179)
+- [`io.input\OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1179)
 
   Откройте джойстик для использования.
 
@@ -7023,7 +7023,7 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
   **Форма вызова [`SDL_OpenJoystick`](../../docs/core_catalog/bindings/io.lm2#L1179):**
 
   ```lm2
-  io\input\sdl\OpenJoystick(input_instance_id)
+  io.input\sdl\OpenJoystick(input_instance_id)
   ```
 
   <details>
@@ -7059,14 +7059,14 @@ Instance_id — SDL_JoystickID устройства; Open возвращает �
 
 Enabled включает или выключает события gamepad либо joystick.
 
-- [`io\input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2592)
+- [`io.input\SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2592)
 
   Установите состояние обработки событий геймпада.
 
   **Форма вызова [`SDL_SetGamepadEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2592):**
 
   ```lm2
-  io\input\sdl\SetGamepadEventsEnabled(input_enabled)
+  io.input\sdl\SetGamepadEventsEnabled(input_enabled)
   ```
 
   <a id="worked-capi_0c671e049c82e9ff"></a>
@@ -7076,7 +7076,7 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   if: settingsChanged
-      io\input\sdl\SetGamepadEventsEnabled(enabled)
+      io.input\sdl\SetGamepadEventsEnabled(enabled)
       settingsChanged := 0
   ```
 
@@ -7106,14 +7106,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2598)
+- [`io.input\SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2598)
 
   Установите состояние обработки событий джойстика.
 
   **Форма вызова [`SDL_SetJoystickEventsEnabled`](../../docs/core_catalog/bindings/io.lm2#L2598):**
 
   ```lm2
-  io\input\sdl\SetJoystickEventsEnabled(input_enabled)
+  io.input\sdl\SetJoystickEventsEnabled(input_enabled)
   ```
 
   <details>
@@ -7151,7 +7151,7 @@ Enabled включает или выключает события gamepad либ
 | `touchID` | Сенсорное устройство для запроса имени, типа или текущих контактов. |
 | `count` | Выходное число устройств или пальцев в возвращённом массиве. |
 
-- [`io\input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1250)
+- [`io.input\GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1250)
 
   Получите type устройства данного пера.
 
@@ -7160,7 +7160,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetPenDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1250):**
 
   ```lm2
-  io\input\sdl\GetPenDeviceType(input_instance_id)
+  io.input\sdl\GetPenDeviceType(input_instance_id)
   ```
 
   <a id="worked-capi_f884441ba237fe30"></a>
@@ -7170,10 +7170,10 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   ReadGetPenDeviceType:
-      instance_id :io\input\sdl\SDL_PenID
-      return: io\input\sdl\SDL_PenDeviceType
+      instance_id :io.input\sdl\SDL_PenID
+      return: io.input\sdl\SDL_PenDeviceType
       run:
-          return: io\input\sdl\GetPenDeviceType(instance_id)
+          return: io.input\sdl\GetPenDeviceType(instance_id)
   ```
 
   При вызове `run` получим значение типа `SDL_PenDeviceType`. Его можно передать следующему методу с таким же типом входа.
@@ -7199,7 +7199,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1298)
+- [`io.input\GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1298)
 
   Получите имя сенсорного устройства, сообщенное драйвером.
 
@@ -7208,7 +7208,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetTouchDeviceName`](../../docs/core_catalog/bindings/io.lm2#L1298):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceName(input_touchID)
+  io.input\sdl\GetTouchDeviceName(input_touchID)
   ```
 
   <details>
@@ -7228,7 +7228,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1287)
+- [`io.input\GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1287)
 
   Получить type данного сенсорного устройства.
 
@@ -7237,7 +7237,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetTouchDeviceType`](../../docs/core_catalog/bindings/io.lm2#L1287):**
 
   ```lm2
-  io\input\sdl\GetTouchDeviceType(input_touchID)
+  io.input\sdl\GetTouchDeviceType(input_touchID)
   ```
 
   <details>
@@ -7257,7 +7257,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3503)
+- [`io.input\GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3503)
 
   Получите список зарегистрированных сенсорных устройств.
 
@@ -7266,7 +7266,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetTouchDevices`](../../docs/core_catalog/bindings/io.lm2#L3503):**
 
   ```lm2
-  io\input\sdl\GetTouchDevices(input_count)
+  io.input\sdl\GetTouchDevices(input_count)
   ```
 
   <details>
@@ -7290,7 +7290,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1639)
+- [`io.input\GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1639)
 
   Получите список активных пальцев для данного сенсорного устройства.
 
@@ -7299,7 +7299,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetTouchFingers`](../../docs/core_catalog/bindings/io.lm2#L1639):**
 
   ```lm2
-  io\input\sdl\GetTouchFingers(input_touchID input_count)
+  io.input\sdl\GetTouchFingers(input_touchID input_count)
   ```
 
   <details>
@@ -7319,7 +7319,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L962)
+- [`io.input\OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L962)
 
   Откройте тактильное устройство для использования.
 
@@ -7328,7 +7328,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_OpenHaptic`](../../docs/core_catalog/bindings/io.lm2#L962):**
 
   ```lm2
-  io\input\sdl\OpenHaptic(input_instance_id)
+  io.input\sdl\OpenHaptic(input_instance_id)
   ```
 
   <details>
@@ -7374,14 +7374,14 @@ Enabled включает или выключает события gamepad либ
 | `autocenter`, `gain` | Уровень автоматического центрирования и общий коэффициент усиления в процентах, от 0 до 100. |
 | `count` | Выходная длина списка ID, возвращённого GetHaptics. |
 
-- [`io\input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3132)
+- [`io.input\CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3132)
 
   Закройте тактильное устройство, ранее открытое с помощью SDL_OpenHaptic().
 
   **Форма вызова [`SDL_CloseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3132):**
 
   ```lm2
-  io\input\sdl\CloseHaptic(input_haptic)
+  io.input\sdl\CloseHaptic(input_haptic)
   ```
 
   <details>
@@ -7403,7 +7403,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2141)
+- [`io.input\CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2141)
 
   Создайте новый тактильный эффект на указанном устройстве.
 
@@ -7412,7 +7412,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_CreateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2141):**
 
   ```lm2
-  io\input\sdl\CreateHapticEffect(input_haptic input_effect)
+  io.input\sdl\CreateHapticEffect(input_haptic input_effect)
   ```
 
   <details>
@@ -7436,14 +7436,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2051)
+- [`io.input\DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2051)
 
   Уничтожьте тактильный эффект на устройстве.
 
   **Форма вызова [`SDL_DestroyHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2051):**
 
   ```lm2
-  io\input\sdl\DestroyHapticEffect(input_haptic input_effect)
+  io.input\sdl\DestroyHapticEffect(input_haptic input_effect)
   ```
 
   <details>
@@ -7467,7 +7467,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2032)
+- [`io.input\GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2032)
 
   Получите статус текущего эффекта на указанном тактильном устройстве.
 
@@ -7476,7 +7476,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticEffectStatus`](../../docs/core_catalog/bindings/io.lm2#L2032):**
 
   ```lm2
-  io\input\sdl\GetHapticEffectStatus(input_haptic input_effect)
+  io.input\sdl\GetHapticEffectStatus(input_haptic input_effect)
   ```
 
   <details>
@@ -7500,7 +7500,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3038)
+- [`io.input\GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3038)
 
   Получите побитовую информацию о поддерживаемых функциях тактильного устройства.
 
@@ -7509,7 +7509,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticFeatures`](../../docs/core_catalog/bindings/io.lm2#L3038):**
 
   ```lm2
-  io\input\sdl\GetHapticFeatures(input_haptic)
+  io.input\sdl\GetHapticFeatures(input_haptic)
   ```
 
   <details>
@@ -7532,7 +7532,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L955)
+- [`io.input\GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L955)
 
   Получите SDL_Haptic, связанный с instance ID, если он был открыт.
 
@@ -7541,7 +7541,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticFromID`](../../docs/core_catalog/bindings/io.lm2#L955):**
 
   ```lm2
-  io\input\sdl\GetHapticFromID(input_instance_id)
+  io.input\sdl\GetHapticFromID(input_instance_id)
   ```
 
   <details>
@@ -7561,7 +7561,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3026)
+- [`io.input\GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3026)
 
   Получите instance ID открытого тактильного устройства.
 
@@ -7570,7 +7570,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticID`](../../docs/core_catalog/bindings/io.lm2#L3026):**
 
   ```lm2
-  io\input\sdl\GetHapticID(input_haptic)
+  io.input\sdl\GetHapticID(input_haptic)
   ```
 
   <details>
@@ -7590,7 +7590,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3050)
+- [`io.input\GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3050)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
@@ -7599,7 +7599,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticName`](../../docs/core_catalog/bindings/io.lm2#L3050):**
 
   ```lm2
-  io\input\sdl\GetHapticName(input_haptic)
+  io.input\sdl\GetHapticName(input_haptic)
   ```
 
   <details>
@@ -7621,7 +7621,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L943)
+- [`io.input\GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L943)
 
   Получите имя тактильного устройства, зависящее от реализации.
 
@@ -7630,7 +7630,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHapticNameForID`](../../docs/core_catalog/bindings/io.lm2#L943):**
 
   ```lm2
-  io\input\sdl\GetHapticNameForID(input_instance_id)
+  io.input\sdl\GetHapticNameForID(input_instance_id)
   ```
 
   <details>
@@ -7655,7 +7655,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3447)
+- [`io.input\GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3447)
 
   Получите список подключенных в данный момент тактильных устройств.
 
@@ -7664,7 +7664,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetHaptics`](../../docs/core_catalog/bindings/io.lm2#L3447):**
 
   ```lm2
-  io\input\sdl\GetHaptics(input_count)
+  io.input\sdl\GetHaptics(input_count)
   ```
 
   <details>
@@ -7686,7 +7686,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3062)
+- [`io.input\GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3062)
 
   Получите количество эффектов, которые может сохранить тактильное устройство.
 
@@ -7695,7 +7695,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetMaxHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3062):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffects(input_haptic)
+  io.input\sdl\GetMaxHapticEffects(input_haptic)
   ```
 
   <details>
@@ -7720,7 +7720,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3070)
+- [`io.input\GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3070)
 
   Получите количество эффектов, которые тактильное устройство может воспроизводить одновременно.
 
@@ -7729,7 +7729,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetMaxHapticEffectsPlaying`](../../docs/core_catalog/bindings/io.lm2#L3070):**
 
   ```lm2
-  io\input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
+  io.input\sdl\GetMaxHapticEffectsPlaying(input_haptic)
   ```
 
   <details>
@@ -7754,7 +7754,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3077)
+- [`io.input\GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3077)
 
   Получите количество тактильных осей, которые имеет устройство.
 
@@ -7763,7 +7763,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetNumHapticAxes`](../../docs/core_catalog/bindings/io.lm2#L3077):**
 
   ```lm2
-  io\input\sdl\GetNumHapticAxes(input_haptic)
+  io.input\sdl\GetNumHapticAxes(input_haptic)
   ```
 
   <a id="worked-capi_593e02531011d9ea"></a>
@@ -7773,7 +7773,7 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   int:
-      axes := io\input\sdl\GetNumHapticAxes(device)
+      axes := io.input\sdl\GetNumHapticAxes(device)
       enoughAxes := axes >= 2
       failed := axes < 0
   ```
@@ -7799,7 +7799,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2154)
+- [`io.input\HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2154)
 
   Проверьте, поддерживается ли эффект тактильным устройством.
 
@@ -7808,7 +7808,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_HapticEffectSupported`](../../docs/core_catalog/bindings/io.lm2#L2154):**
 
   ```lm2
-  io\input\sdl\HapticEffectSupported(input_haptic input_effect)
+  io.input\sdl\HapticEffectSupported(input_haptic input_effect)
   ```
 
   <details>
@@ -7831,7 +7831,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3088)
+- [`io.input\HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3088)
 
   Проверьте, поддерживается ли вибрация на тактильном устройстве.
 
@@ -7840,7 +7840,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_HapticRumbleSupported`](../../docs/core_catalog/bindings/io.lm2#L3088):**
 
   ```lm2
-  io\input\sdl\HapticRumbleSupported(input_haptic)
+  io.input\sdl\HapticRumbleSupported(input_haptic)
   ```
 
   <details>
@@ -7862,7 +7862,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3095)
+- [`io.input\InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3095)
 
   Инициализируйте тактильное устройство для простого воспроизведения грохота.
 
@@ -7871,7 +7871,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_InitHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3095):**
 
   ```lm2
-  io\input\sdl\InitHapticRumble(input_haptic)
+  io.input\sdl\InitHapticRumble(input_haptic)
   ```
 
   <details>
@@ -7895,7 +7895,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3102)
+- [`io.input\PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3102)
 
   Приостановите тактильное устройство.
 
@@ -7904,7 +7904,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_PauseHaptic`](../../docs/core_catalog/bindings/io.lm2#L3102):**
 
   ```lm2
-  io\input\sdl\PauseHaptic(input_haptic)
+  io.input\sdl\PauseHaptic(input_haptic)
   ```
 
   <details>
@@ -7930,7 +7930,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2099)
+- [`io.input\PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2099)
 
   Запустите простой эффект грохота на тактильном устройстве.
 
@@ -7939,7 +7939,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_PlayHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L2099):**
 
   ```lm2
-  io\input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
+  io.input\sdl\PlayHapticRumble(input_haptic input_strength input_length)
   ```
 
   <details>
@@ -7962,7 +7962,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3109)
+- [`io.input\ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3109)
 
   Возобновите работу тактильного устройства.
 
@@ -7971,7 +7971,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_ResumeHaptic`](../../docs/core_catalog/bindings/io.lm2#L3109):**
 
   ```lm2
-  io\input\sdl\ResumeHaptic(input_haptic)
+  io.input\sdl\ResumeHaptic(input_haptic)
   ```
 
   <details>
@@ -7995,7 +7995,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067)
+- [`io.input\RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067)
 
   Запустите тактильный эффект на связанном с ним тактильном устройстве.
 
@@ -8004,7 +8004,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_RunHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2067):**
 
   ```lm2
-  io\input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
+  io.input\sdl\RunHapticEffect(input_haptic input_effect input_iterations)
   ```
 
   <details>
@@ -8030,7 +8030,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2113)
+- [`io.input\SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2113)
 
   Установите глобальный автоцентр устройства.
 
@@ -8039,7 +8039,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_SetHapticAutocenter`](../../docs/core_catalog/bindings/io.lm2#L2113):**
 
   ```lm2
-  io\input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
+  io.input\sdl\SetHapticAutocenter(input_haptic input_autocenter)
   ```
 
   <details>
@@ -8065,7 +8065,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2126)
+- [`io.input\SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2126)
 
   Установите глобальное усиление указанного тактильного устройства.
 
@@ -8074,7 +8074,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_SetHapticGain`](../../docs/core_catalog/bindings/io.lm2#L2126):**
 
   ```lm2
-  io\input\sdl\SetHapticGain(input_haptic input_gain)
+  io.input\sdl\SetHapticGain(input_haptic input_gain)
   ```
 
   <details>
@@ -8100,7 +8100,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2040)
+- [`io.input\StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2040)
 
   Остановите тактильный эффект на связанном с ним тактильном устройстве.
 
@@ -8109,7 +8109,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_StopHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2040):**
 
   ```lm2
-  io\input\sdl\StopHapticEffect(input_haptic input_effect)
+  io.input\sdl\StopHapticEffect(input_haptic input_effect)
   ```
 
   <details>
@@ -8132,7 +8132,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3116)
+- [`io.input\StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3116)
 
   Остановите все воспроизводимые в данный момент эффекты на тактильном устройстве.
 
@@ -8141,7 +8141,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_StopHapticEffects`](../../docs/core_catalog/bindings/io.lm2#L3116):**
 
   ```lm2
-  io\input\sdl\StopHapticEffects(input_haptic)
+  io.input\sdl\StopHapticEffects(input_haptic)
   ```
 
   <details>
@@ -8164,7 +8164,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3123)
+- [`io.input\StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3123)
 
   Остановите простой грохот на тактильном устройстве.
 
@@ -8173,7 +8173,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_StopHapticRumble`](../../docs/core_catalog/bindings/io.lm2#L3123):**
 
   ```lm2
-  io\input\sdl\StopHapticRumble(input_haptic)
+  io.input\sdl\StopHapticRumble(input_haptic)
   ```
 
   <details>
@@ -8195,7 +8195,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083)
+- [`io.input\UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083)
 
   Обновите свойства эффекта.
 
@@ -8204,7 +8204,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_UpdateHapticEffect`](../../docs/core_catalog/bindings/io.lm2#L2083):**
 
   ```lm2
-  io\input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
+  io.input\sdl\UpdateHapticEffect(input_haptic input_effect input_data)
   ```
 
   <details>
@@ -8246,7 +8246,7 @@ Enabled включает или выключает события gamepad либ
 | `events`, `numevents`, `action` | PeepEvents получает массив и число его элементов; ADD читает events, PEEK/GET заполняет его. RegisterEvents использует numevents как число новых типов для резервирования. |
 | `timeoutMS` | Максимальное время ожидания события в миллисекундах. |
 
-- [`io\input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1493)
+- [`io.input\AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1493)
 
   Добавьте callback, который будет запускаться при добавлении события в queue событий.
 
@@ -8255,7 +8255,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_AddEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1493):**
 
   ```lm2
-  io\input\sdl\AddEventWatch(input_filter input_userdata)
+  io.input\sdl\AddEventWatch(input_filter input_userdata)
   ```
 
   <details>
@@ -8289,7 +8289,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1332)
+- [`io.input\EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1332)
 
   Запросить состояние обработки событий по type.
 
@@ -8298,7 +8298,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_EventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1332):**
 
   ```lm2
-  io\input\sdl\EventEnabled(input_type)
+  io.input\sdl\EventEnabled(input_type)
   ```
 
   <details>
@@ -8322,14 +8322,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1505)
+- [`io.input\FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1505)
 
   Запустите определенную function фильтра в текущей queue событий, удалив все события, для которых фильтр возвращает false.
 
   **Форма вызова [`SDL_FilterEvents`](../../docs/core_catalog/bindings/io.lm2#L1505):**
 
   ```lm2
-  io\input\sdl\FilterEvents(input_filter input_userdata)
+  io.input\sdl\FilterEvents(input_filter input_userdata)
   ```
 
   <details>
@@ -8356,14 +8356,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1348)
+- [`io.input\FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1348)
 
   Удалить события определенного type из queue событий.
 
   **Форма вызова [`SDL_FlushEvent`](../../docs/core_catalog/bindings/io.lm2#L1348):**
 
   ```lm2
-  io\input\sdl\FlushEvent(input_type)
+  io.input\sdl\FlushEvent(input_type)
   ```
 
   <details>
@@ -8395,14 +8395,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1321)
+- [`io.input\FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1321)
 
   Удаление событий различных type из queue событий.
 
   **Форма вызова [`SDL_FlushEvents`](../../docs/core_catalog/bindings/io.lm2#L1321):**
 
   ```lm2
-  io\input\sdl\FlushEvents(input_minType input_maxType)
+  io.input\sdl\FlushEvents(input_minType input_maxType)
   ```
 
   <details>
@@ -8432,7 +8432,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1339)
+- [`io.input\HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1339)
 
   Проверьте наличие определенного type событий в queue событий.
 
@@ -8441,7 +8441,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_HasEvent`](../../docs/core_catalog/bindings/io.lm2#L1339):**
 
   ```lm2
-  io\input\sdl\HasEvent(input_type)
+  io.input\sdl\HasEvent(input_type)
   ```
 
   <a id="worked-capi_065ff86cf84b71c3"></a>
@@ -8451,7 +8451,7 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\HasEvent(givenType)
+  flag :native_bool io.input\sdl\HasEvent(givenType)
   if: flag
       matches += 1
   ```
@@ -8481,7 +8481,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1311)
+- [`io.input\HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1311)
 
   Проверьте наличие определенных type событий в queue событий.
 
@@ -8490,7 +8490,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_HasEvents`](../../docs/core_catalog/bindings/io.lm2#L1311):**
 
   ```lm2
-  io\input\sdl\HasEvents(input_minType input_maxType)
+  io.input\sdl\HasEvents(input_minType input_maxType)
   ```
 
   <details>
@@ -8516,7 +8516,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1716)
+- [`io.input\PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1716)
 
   Проверьте queue событий на наличие сообщений и при необходимости верните их.
 
@@ -8525,7 +8525,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_PeepEvents`](../../docs/core_catalog/bindings/io.lm2#L1716):**
 
   ```lm2
-  io\input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
+  io.input\sdl\PeepEvents(input_events input_numevents input_action input_minType input_maxType)
   ```
 
   <details>
@@ -8560,7 +8560,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2811)
+- [`io.input\PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2811)
 
   Опрос на предстоящие события.
 
@@ -8569,7 +8569,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_PollEvent`](../../docs/core_catalog/bindings/io.lm2#L2811):**
 
   ```lm2
-  io\input\sdl\PollEvent(input_event)
+  io.input\sdl\PollEvent(input_event)
   ```
 
   <details>
@@ -8622,14 +8622,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2754)
+- [`io.input\PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2754)
 
   Прокачивайте event loop, собирая события с устройств ввода.
 
   **Форма вызова [`SDL_PumpEvents`](../../docs/core_catalog/bindings/io.lm2#L2754):**
 
   ```lm2
-  io\input\sdl\PumpEvents()
+  io.input\sdl\PumpEvents()
   ```
 
   <details>
@@ -8658,7 +8658,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2819)
+- [`io.input\PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2819)
 
   Добавьте событие в queue событий.
 
@@ -8667,7 +8667,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_PushEvent`](../../docs/core_catalog/bindings/io.lm2#L2819):**
 
   ```lm2
-  io\input\sdl\PushEvent(input_event)
+  io.input\sdl\PushEvent(input_event)
   ```
 
   <details>
@@ -8702,7 +8702,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1457)
+- [`io.input\RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1457)
 
   Выделите набор пользовательских событий и верните начальный номер события для этого набора событий.
 
@@ -8711,7 +8711,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_RegisterEvents`](../../docs/core_catalog/bindings/io.lm2#L1457):**
 
   ```lm2
-  io\input\sdl\RegisterEvents(input_numevents)
+  io.input\sdl\RegisterEvents(input_numevents)
   ```
 
   <details>
@@ -8735,14 +8735,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1512)
+- [`io.input\RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1512)
 
   Удалите callback наблюдения за событиями, добавленный с помощью SDL_AddEventWatch().
 
   **Форма вызова [`SDL_RemoveEventWatch`](../../docs/core_catalog/bindings/io.lm2#L1512):**
 
   ```lm2
-  io\input\sdl\RemoveEventWatch(input_filter input_userdata)
+  io.input\sdl\RemoveEventWatch(input_filter input_userdata)
   ```
 
   <details>
@@ -8768,7 +8768,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2827)
+- [`io.input\WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2827)
 
   Подождите бесконечно до следующего доступного события.
 
@@ -8777,7 +8777,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_WaitEvent`](../../docs/core_catalog/bindings/io.lm2#L2827):**
 
   ```lm2
-  io\input\sdl\WaitEvent(input_event)
+  io.input\sdl\WaitEvent(input_event)
   ```
 
   <details>
@@ -8807,7 +8807,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1695)
+- [`io.input\WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1695)
 
   Дождитесь указанного timeout (в миллисекундах) для следующего доступного события.
 
@@ -8816,7 +8816,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_WaitEventTimeout`](../../docs/core_catalog/bindings/io.lm2#L1695):**
 
   ```lm2
-  io\input\sdl\WaitEventTimeout(input_event input_timeoutMS)
+  io.input\sdl\WaitEventTimeout(input_event input_timeoutMS)
   ```
 
   <details>
@@ -8857,7 +8857,7 @@ Enabled включает или выключает события gamepad либ
 | `event`, `buf`, `buflen` | Event — входное событие. GetEventDescription записывает его описание в buf ёмкостью buflen байтов; GetWindowFromEvent возвращает связанное окно. |
 | `filter`, `userdata` | Выходные указатели для установленного фильтра событий и данных, передаваемых ему. |
 
-- [`io\input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2550)
+- [`io.input\GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2550)
 
   Создайте описание события на английском языке.
 
@@ -8866,7 +8866,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetEventDescription`](../../docs/core_catalog/bindings/io.lm2#L2550):**
 
   ```lm2
-  io\input\sdl\GetEventDescription(input_event input_buf input_buflen)
+  io.input\sdl\GetEventDescription(input_event input_buf input_buflen)
   ```
 
   <details>
@@ -8898,7 +8898,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1681)
+- [`io.input\GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1681)
 
   Запросить текущий фильтр событий.
 
@@ -8907,7 +8907,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1681):**
 
   ```lm2
-  io\input\sdl\GetEventFilter(input_filter input_userdata)
+  io.input\sdl\GetEventFilter(input_filter input_userdata)
   ```
 
   <a id="worked-capi_3c9c003237eaa239"></a>
@@ -8917,7 +8917,7 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   matches :int 0
-  flag :native_bool io\input\sdl\GetEventFilter(filter userdata)
+  flag :native_bool io.input\sdl\GetEventFilter(filter userdata)
   if: flag
       matches += 1
   ```
@@ -8947,7 +8947,7 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3389)
+- [`io.input\GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3389)
 
   Получить окно, связанное с событием.
 
@@ -8956,7 +8956,7 @@ Enabled включает или выключает события gamepad либ
   **Форма вызова [`SDL_GetWindowFromEvent`](../../docs/core_catalog/bindings/io.lm2#L3389):**
 
   ```lm2
-  io\input\sdl\GetWindowFromEvent(input_event)
+  io.input\sdl\GetWindowFromEvent(input_event)
   ```
 
   <details>
@@ -8991,14 +8991,14 @@ Enabled включает или выключает события gamepad либ
 | `type`, `enabled` | Type выбирает тип события SDL; enabled включает или выключает его поступление. |
 | `filter`, `userdata` | Новый фильтр событий и данные для его вызовов; фильтр решает, пропускать ли событие в очередь. |
 
-- [`io\input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1651)
+- [`io.input\SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1651)
 
   Установите состояние обработки событий по type.
 
   **Форма вызова [`SDL_SetEventEnabled`](../../docs/core_catalog/bindings/io.lm2#L1651):**
 
   ```lm2
-  io\input\sdl\SetEventEnabled(input_type input_enabled)
+  io.input\sdl\SetEventEnabled(input_type input_enabled)
   ```
 
   <a id="worked-capi_c7996478c1d2a781"></a>
@@ -9008,7 +9008,7 @@ Enabled включает или выключает события gamepad либ
 
   ```lm2
   if: settingsChanged
-      io\input\sdl\SetEventEnabled(givenType enabled)
+      io.input\sdl\SetEventEnabled(givenType enabled)
       settingsChanged := 0
   ```
 
@@ -9035,14 +9035,14 @@ Enabled включает или выключает события gamepad либ
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`io\input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1519)
+- [`io.input\SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1519)
 
   Настройте фильтр для обработки всех событий перед их добавлением во внутреннюю queue событий.
 
   **Форма вызова [`SDL_SetEventFilter`](../../docs/core_catalog/bindings/io.lm2#L1519):**
 
   ```lm2
-  io\input\sdl\SetEventFilter(input_filter input_userdata)
+  io.input\sdl\SetEventFilter(input_filter input_userdata)
   ```
 
   <details>

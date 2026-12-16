@@ -14,7 +14,7 @@ PositiveRemainder:
         int:
             dividend := -7
             divisor := 3
-            quotient := image\stb\stb_div_eucl(dividend divisor)
+            quotient := image.stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -72,7 +72,7 @@ STB_HEXWAVE_DEF void hexwave_change ( HexWave * hex , int reflect , float peak_t
 **Форма вызова [`hexwave_change`](../image.lm2#L74544):**
 
 ```lm2
-image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+image.stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
 <details>
@@ -83,7 +83,7 @@ half_height  не закреплен zero_wait зафиксирован к 0..1
 
 </details>
 
-**Реализация в заголовке:** [stb_hexwave.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-287) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
+**Реализация в заголовке:** [stb_hexwave.h:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-287) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
 Источник: [stb_hexwave.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-242) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-249) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
@@ -116,10 +116,10 @@ STB_HEXWAVE_DEF void hexwave_create ( HexWave * hex , int reflect , float peak_t
 **Форма вызова [`hexwave_create`](../image.lm2#L74554):**
 
 ```lm2
-image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+image.stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
 ```
 
-**Реализация в заголовке:** [stb_hexwave.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
+**Реализация в заголовке:** [stb_hexwave.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-297) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
 Источник: [stb_hexwave.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-239) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532) · [stb_hexwave.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-241) · [LMX adapter: image.lm2:74532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74532)
 
@@ -151,7 +151,7 @@ STB_HEXWAVE_DEF void hexwave_generate_samples ( float * output , int num_samples
 **Форма вызова [`hexwave_generate_samples`](../image.lm2#L74925):**
 
 ```lm2
-image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
+image.stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
 ```
 
 <a id="worked-capi_16f4cf6b52e69e2f"></a>
@@ -161,13 +161,13 @@ image\stb\hexwave_generate_samples(input_output input_num_samples input_hex inpu
 
 ```lm2
 if: hasItem
-    image\stb\hexwave_generate_samples(output num_samples hex freq)
+    image.stb\hexwave_generate_samples(output num_samples hex freq)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [stb_hexwave.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-418) · [Адаптер LMX: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
+**Реализация в заголовке:** [stb_hexwave.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-418) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
 
 Источник: [stb_hexwave.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-250) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913) · [stb_hexwave.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-252) · [LMX adapter: image.lm2:74913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74913)
 
@@ -198,10 +198,10 @@ STB_HEXWAVE_DEF void hexwave_init ( int width , int oversample , float * user_bu
 **Форма вызова [`hexwave_init`](../image.lm2#L74467):**
 
 ```lm2
-image\stb\hexwave_init(input_width input_oversample input_user_buffer)
+image.stb\hexwave_init(input_width input_oversample input_user_buffer)
 ```
 
-**Реализация в заголовке:** [stb_hexwave.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-557) · [Адаптер LMX: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
+**Реализация в заголовке:** [stb_hexwave.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-557) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
 
 Источник: [stb_hexwave.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-556) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458) · [stb_hexwave.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-228) · [LMX adapter: image.lm2:74458](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74458)
 
@@ -230,7 +230,7 @@ STB_HEXWAVE_DEF void hexwave_shutdown ( float * user_buffer )
 **Форма вызова [`hexwave_shutdown`](../image.lm2#L76143):**
 
 ```lm2
-image\stb\hexwave_shutdown(input_user_buffer)
+image.stb\hexwave_shutdown(input_user_buffer)
 ```
 
 <details>
@@ -240,7 +240,7 @@ image\stb\hexwave_shutdown(input_user_buffer)
 
 </details>
 
-**Реализация в заголовке:** [stb_hexwave.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-546) · [Адаптер LMX: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
+**Реализация в заголовке:** [stb_hexwave.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-546) · [LMX adapter: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
 
 Источник: [stb_hexwave.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-229) · [LMX adapter: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134) · [stb_hexwave.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=ru#line-238) · [LMX adapter: image.lm2:76134](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76134)
 
@@ -269,7 +269,7 @@ extern void stb_c_lexer_get_location ( const stb_lexer * lexer , const char * wh
 **Форма вызова [`stb_c_lexer_get_location`](../image.lm2#L74908):**
 
 ```lm2
-image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
+image.stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 ```
 
 <details>
@@ -279,7 +279,7 @@ image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
 
 </details>
 
-**Реализация в заголовке:** [stb_c_lexer.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-308) · [Адаптер LMX: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
+**Реализация в заголовке:** [stb_c_lexer.h:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-308) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
 
 Источник: [stb_c_lexer.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-164) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896) · [stb_c_lexer.h:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-172) · [LMX adapter: image.lm2:74896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74896)
 
@@ -308,7 +308,7 @@ extern int stb_c_lexer_get_token ( stb_lexer * lexer )
 **Форма вызова [`stb_c_lexer_get_token`](../image.lm2#L76156):**
 
 ```lm2
-image\stb\stb_c_lexer_get_token(input_lexer)
+image.stb\stb_c_lexer_get_token(input_lexer)
 ```
 
 <details>
@@ -318,7 +318,7 @@ image\stb\stb_c_lexer_get_token(input_lexer)
 
 </details>
 
-**Реализация в заголовке:** [stb_c_lexer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
+**Реализация в заголовке:** [stb_c_lexer.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-599) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
 
 Источник: [stb_c_lexer.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-151) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148) · [stb_c_lexer.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-163) · [LMX adapter: image.lm2:76148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76148)
 
@@ -349,10 +349,10 @@ extern void stb_c_lexer_init ( stb_lexer * lexer , const char * input_stream , c
 **Форма вызова [`stb_c_lexer_init`](../image.lm2#L74942):**
 
 ```lm2
-image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
+image.stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
 ```
 
-**Реализация в заголовке:** [stb_c_lexer.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-298) · [Адаптер LMX: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
+**Реализация в заголовке:** [stb_c_lexer.h:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-298) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
 
 Источник: [stb_c_lexer.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-297) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930) · [stb_c_lexer.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=ru#line-150) · [LMX adapter: image.lm2:74930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74930)
 
@@ -380,10 +380,10 @@ STBDDEF void stb_compress_bc4_block ( unsigned char * dest , const unsigned char
 **Форма вызова [`stb_compress_bc4_block`](../image.lm2#L75941):**
 
 ```lm2
-image\stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
+image.stb\stb_compress_bc4_block(input_dest input_src_r_one_byte_per_pixel)
 ```
 
-**Реализация в заголовке:** [stb_dxt.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-619) · [Адаптер LMX: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
+**Реализация в заголовке:** [stb_dxt.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-619) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
 
 Источник: [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933) · [stb_dxt.h:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-60) · [LMX adapter: image.lm2:75933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75933)
 
@@ -411,10 +411,10 @@ STBDDEF void stb_compress_bc5_block ( unsigned char * dest , const unsigned char
 **Форма вызова [`stb_compress_bc5_block`](../image.lm2#L75953):**
 
 ```lm2
-image\stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
+image.stb\stb_compress_bc5_block(input_dest input_src_rg_two_byte_per_pixel)
 ```
 
-**Реализация в заголовке:** [stb_dxt.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
+**Реализация в заголовке:** [stb_dxt.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-624) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
 
 Источник: [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945) · [stb_dxt.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-61) · [LMX adapter: image.lm2:75945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75945)
 
@@ -444,10 +444,10 @@ STBDDEF void stb_compress_dxt_block ( unsigned char * dest , const unsigned char
 **Форма вызова [`stb_compress_dxt_block`](../image.lm2#L75969):**
 
 ```lm2
-image\stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
+image.stb\stb_compress_dxt_block(input_dest input_src_rgba_four_bytes_per_pixel input_alpha input_mode)
 ```
 
-**Реализация в заголовке:** [stb_dxt.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-601) · [Адаптер LMX: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
+**Реализация в заголовке:** [stb_dxt.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-601) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
 
 Источник: [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958) · [stb_dxt.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_dxt.h&lang=ru#line-59) · [LMX adapter: image.lm2:75958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75958)
 
@@ -475,10 +475,10 @@ extern int stb_div_eucl ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_div_eucl`](../image.lm2#L74014):**
 
 ```lm2
-image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
-**Реализация в заголовке:** [stb_divide.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-115) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-83) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -506,10 +506,10 @@ extern int stb_div_floor ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_div_floor`](../image.lm2#L74020):**
 
 ```lm2
-image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
-**Реализация в заголовке:** [stb_divide.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-106) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-106) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-82) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -537,10 +537,10 @@ extern int stb_div_trunc ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_div_trunc`](../image.lm2#L74026):**
 
 ```lm2
-image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
-**Реализация в заголовке:** [stb_divide.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-101) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-101) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-81) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -572,10 +572,10 @@ char * stb_include_file ( const char * filename , const char * inject , const ch
 **Форма вызова [`stb_include_file`](../image.lm2#L74075):**
 
 ```lm2
-image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
+image.stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
 ```
 
-**Реализация в заголовке:** [stb_include.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-361) · [Адаптер LMX: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
+**Реализация в заголовке:** [stb_include.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-361) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
 
 Источник: [stb_include.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-76) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064) · [stb_include.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-78) · [LMX adapter: image.lm2:74064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74064)
 
@@ -602,10 +602,10 @@ void stb_include_free ( char * p )
 **Форма вызова [`stb_include_free`](../image.lm2#L76129):**
 
 ```lm2
-image\stb\stb_include_free(input_p)
+image.stb\stb_include_free(input_p)
 ```
 
-**Реализация в заголовке:** [stb_include.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-108) · [Адаптер LMX: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
+**Реализация в заголовке:** [stb_include.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-108) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
 
 Источник: [stb_include.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-80) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124) · [stb_include.h:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-81) · [LMX adapter: image.lm2:76124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76124)
 
@@ -638,7 +638,7 @@ char * stb_include_string ( const char * str , const char * inject , const char 
 **Форма вызова [`stb_include_string`](../image.lm2#L74091):**
 
 ```lm2
-image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
+image.stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
 <a id="worked-capi_c5643ba4d958ca38"></a>
@@ -647,13 +647,13 @@ image\stb\stb_include_string(input_str input_inject input_path_to_includes input
 Сохраним адрес, возвращённый `stb_include_string`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+address :@char image.stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [stb_include.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-266) · [Адаптер LMX: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
+**Реализация в заголовке:** [stb_include.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-266) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
 
 Источник: [stb_include.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-70) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080) · [stb_include.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-71) · [LMX adapter: image.lm2:74080](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74080)
 
@@ -687,10 +687,10 @@ char * stb_include_strings ( const char * * strs , int count , const char * inje
 **Форма вызова [`stb_include_strings`](../image.lm2#L74300):**
 
 ```lm2
-image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
+image.stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
 ```
 
-**Реализация в заголовке:** [stb_include.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-342) · [Адаптер LMX: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
+**Реализация в заголовке:** [stb_include.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-342) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
 
 Источник: [stb_include.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-73) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285) · [stb_include.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=ru#line-74) · [LMX adapter: image.lm2:74285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74285)
 
@@ -720,10 +720,10 @@ extern void * stb_leakcheck_calloc ( size_t nelem , size_t sz , const char * fil
 **Форма вызова [`stb_leakcheck_calloc`](../image.lm2#L75998):**
 
 ```lm2
-image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
+image.stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
 ```
 
-**Реализация в заголовке:** [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [Адаптер LMX: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
+**Реализация в заголовке:** [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
 
 Источник: [stb_leakcheck.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-158) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988) · [stb_leakcheck.h:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-53) · [LMX adapter: image.lm2:75988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75988)
 
@@ -746,10 +746,10 @@ extern void stb_leakcheck_dumpmem ( void )
 **Форма вызова [`stb_leakcheck_dumpmem`](../image.lm2#L76052):**
 
 ```lm2
-image\stb\stb_leakcheck_dumpmem()
+image.stb\stb_leakcheck_dumpmem()
 ```
 
-**Реализация в заголовке:** [stb_leakcheck.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-128) · [Адаптер LMX: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
+**Реализация в заголовке:** [stb_leakcheck.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-128) · [LMX adapter: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
 
 Источник: [stb_leakcheck.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-161) · [LMX adapter: image.lm2:76048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76048)
 
@@ -774,10 +774,10 @@ extern void stb_leakcheck_free ( void * ptr )
 **Форма вызова [`stb_leakcheck_free`](../image.lm2#L76061):**
 
 ```lm2
-image\stb\stb_leakcheck_free(input_ptr)
+image.stb\stb_leakcheck_free(input_ptr)
 ```
 
-**Реализация в заголовке:** [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [Адаптер LMX: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
+**Реализация в заголовке:** [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
 
 Источник: [stb_leakcheck.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-160) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057) · [stb_leakcheck.h:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-62) · [LMX adapter: image.lm2:76057](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76057)
 
@@ -806,10 +806,10 @@ extern void * stb_leakcheck_malloc ( size_t sz , const char * file , int line )
 **Форма вызова [`stb_leakcheck_malloc`](../image.lm2#L75983):**
 
 ```lm2
-image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
+image.stb\stb_leakcheck_malloc(input_sz input_file input_line)
 ```
 
-**Реализация в заголовке:** [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [Адаптер LMX: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
+**Реализация в заголовке:** [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
 
 Источник: [stb_leakcheck.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-157) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974) · [stb_leakcheck.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-38) · [LMX adapter: image.lm2:75974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75974)
 
@@ -839,10 +839,10 @@ extern void * stb_leakcheck_realloc ( void * ptr , size_t sz , const char * file
 **Форма вызова [`stb_leakcheck_realloc`](../image.lm2#L74846):**
 
 ```lm2
-image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
+image.stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
 ```
 
-**Реализация в заголовке:** [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [Адаптер LMX: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
+**Реализация в заголовке:** [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
 
 Источник: [stb_leakcheck.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-159) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835) · [stb_leakcheck.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=ru#line-80) · [LMX adapter: image.lm2:74835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74835)
 
@@ -870,7 +870,7 @@ extern int stb_mod_eucl ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_mod_eucl`](../image.lm2#L74032):**
 
 ```lm2
-image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 ```
 
 <a id="worked-capi_fb06337e95c622d7"></a>
@@ -880,13 +880,13 @@ image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
 
 ```lm2
 int:
-    observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+    observed := image.stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
     matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [stb_divide.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-138) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-138) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-86) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -914,10 +914,10 @@ extern int stb_mod_floor ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_mod_floor`](../image.lm2#L74038):**
 
 ```lm2
-image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
 ```
 
-**Реализация в заголовке:** [stb_divide.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-129) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-129) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-85) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -945,10 +945,10 @@ extern int stb_mod_trunc ( int value_to_be_divided , int value_to_divide_by )
 **Форма вызова [`stb_mod_trunc`](../image.lm2#L74044):**
 
 ```lm2
-image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
+image.stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
 ```
 
-**Реализация в заголовке:** [stb_divide.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-124) · [Адаптер LMX: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
+**Реализация в заголовке:** [stb_divide.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-124) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
 Источник: [stb_divide.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=ru#line-84) · [LMX adapter: image.lm2:74008](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74008)
 
@@ -980,10 +980,10 @@ extern float stb_perlin_fbm_noise3 ( float x , float y , float z , float lacunar
 **Форма вызова [`stb_perlin_fbm_noise3`](../math.lm2#L38895):**
 
 ```lm2
-math\stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_fbm_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+**Реализация в заголовке:** [stb_perlin.h:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-445) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
 Источник: [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-121) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
@@ -1015,10 +1015,10 @@ extern float stb_perlin_noise3 ( float x , float y , float z , int x_wrap , int 
 **Форма вызова [`stb_perlin_noise3`](../math.lm2#L38921):**
 
 ```lm2
-math\stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
+math.stb\stb_perlin_noise3(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [Адаптер LMX: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
+**Реализация в заголовке:** [stb_perlin.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-410) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
 
 Источник: [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910) · [stb_perlin.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-111) · [LMX adapter: math.lm2:38910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38910)
 
@@ -1054,10 +1054,10 @@ extern float stb_perlin_noise3_derivatives ( float x , float y , float z , int x
 **Форма вызова [`stb_perlin_noise3_derivatives`](../math.lm2#L38959):**
 
 ```lm2
-math\stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
+math.stb\stb_perlin_noise3_derivatives(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed input_dx input_dy input_dz)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [Адаптер LMX: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
+**Реализация в заголовке:** [stb_perlin.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-367) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
 
 Источник: [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943) · [stb_perlin.h:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-119) · [LMX adapter: math.lm2:38943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38943)
 
@@ -1090,10 +1090,10 @@ extern float stb_perlin_noise3_seed ( float x , float y , float z , int x_wrap ,
 **Форма вызова [`stb_perlin_noise3_seed`](../math.lm2#L38938):**
 
 ```lm2
-math\stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_seed(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [Адаптер LMX: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
+**Реализация в заголовке:** [stb_perlin.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-415) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
 
 Источник: [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926) · [stb_perlin.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-117) · [LMX adapter: math.lm2:38926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38926)
 
@@ -1126,10 +1126,10 @@ extern float stb_perlin_noise3_wrap_nonpow2 ( float x , float y , float z , int 
 **Форма вызова [`stb_perlin_noise3_wrap_nonpow2`](../math.lm2#L38977):**
 
 ```lm2
-math\stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
+math.stb\stb_perlin_noise3_wrap_nonpow2(input_x input_y input_z input_x_wrap input_y_wrap input_z_wrap input_seed)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [Адаптер LMX: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
+**Реализация в заголовке:** [stb_perlin.h:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-420) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
 
 Источник: [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964) · [stb_perlin.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-118) · [LMX adapter: math.lm2:38964](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38964)
 
@@ -1162,10 +1162,10 @@ extern float stb_perlin_ridge_noise3 ( float x , float y , float z , float lacun
 **Форма вызова [`stb_perlin_ridge_noise3`](../math.lm2#L38879):**
 
 ```lm2
-math\stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
+math.stb\stb_perlin_ridge_noise3(input_x input_y input_z input_lacunarity input_gain input_offset input_octaves)
 ```
 
-**Реализация в заголовке:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [Адаптер LMX: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
+**Реализация в заголовке:** [stb_perlin.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-425) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
 
 Источник: [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867) · [stb_perlin.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-120) · [LMX adapter: math.lm2:38867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38867)
 
@@ -1197,7 +1197,7 @@ extern float stb_perlin_turbulence_noise3 ( float x , float y , float z , float 
 **Форма вызова [`stb_perlin_turbulence_noise3`](../math.lm2#L38905):**
 
 ```lm2
-math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
+math.stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity input_gain input_octaves)
 ```
 
 <a id="worked-capi_8740dbae905613df"></a>
@@ -1207,13 +1207,13 @@ math\stb\stb_perlin_turbulence_noise3(input_x input_y input_z input_lacunarity i
 
 ```lm2
 float:
-    observed := math\stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
+    observed := math.stb\stb_perlin_turbulence_noise3(x y z lacunarity gain octaves)
     difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [stb_perlin.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-460) · [Адаптер LMX: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
+**Реализация в заголовке:** [stb_perlin.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-460) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
 Источник: [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884) · [stb_perlin.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_perlin.h&lang=ru#line-122) · [LMX adapter: math.lm2:38884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-38884)
 
@@ -1244,10 +1244,10 @@ extern unsigned int stbcc_get_unique_id ( stbcc_grid * g , int x , int y )
 **Форма вызова [`stbcc_get_unique_id`](../image.lm2#L74970):**
 
 ```lm2
-image\stb\stbcc_get_unique_id(input_g input_x input_y)
+image.stb\stbcc_get_unique_id(input_g input_x input_y)
 ```
 
-**Реализация в заголовке:** [stb_connected_components.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [Адаптер LMX: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
+**Реализация в заголовке:** [stb_connected_components.h:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-297) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
 
 Источник: [stb_connected_components.h:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-133) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960) · [stb_connected_components.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-135) · [LMX adapter: image.lm2:74960](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74960)
 
@@ -1274,7 +1274,7 @@ extern size_t stbcc_grid_sizeof ( void )
 **Форма вызова [`stbcc_grid_sizeof`](../image.lm2#L76045):**
 
 ```lm2
-image\stb\stbcc_grid_sizeof()
+image.stb\stbcc_grid_sizeof()
 ```
 
 <a id="worked-capi_f4f68748e9e2c5b4"></a>
@@ -1283,7 +1283,7 @@ image\stb\stbcc_grid_sizeof()
 Сравним результат `stbcc_grid_sizeof` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t image\stb\stbcc_grid_sizeof()
+measured :size_t image.stb\stbcc_grid_sizeof()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1298,7 +1298,7 @@ atLeast16 :int (measured >= 16)
 
 </details>
 
-**Реализация в заголовке:** [stb_connected_components.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [Адаптер LMX: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
+**Реализация в заголовке:** [stb_connected_components.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-583) · [LMX adapter: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
 
 Источник: [stb_connected_components.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-95) · [LMX adapter: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039) · [stb_connected_components.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-101) · [LMX adapter: image.lm2:76039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76039)
 
@@ -1328,10 +1328,10 @@ extern void stbcc_init_grid ( stbcc_grid * g , unsigned char * map , int w , int
 **Форма вызова [`stbcc_init_grid`](../image.lm2#L75015):**
 
 ```lm2
-image\stb\stbcc_init_grid(input_g input_map input_w input_h)
+image.stb\stbcc_init_grid(input_g input_map input_w input_h)
 ```
 
-**Реализация в заголовке:** [stb_connected_components.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [Адаптер LMX: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
+**Реализация в заголовке:** [stb_connected_components.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-588) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
 
 Источник: [stb_connected_components.h:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-103) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005) · [stb_connected_components.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-104) · [LMX adapter: image.lm2:75005](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75005)
 
@@ -1364,10 +1364,10 @@ extern int stbcc_query_grid_node_connection ( stbcc_grid * g , int x1 , int y1 ,
 **Форма вызова [`stbcc_query_grid_node_connection`](../image.lm2#L75000):**
 
 ```lm2
-image\stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
+image.stb\stbcc_query_grid_node_connection(input_g input_x1 input_y1 input_x2 input_y2)
 ```
 
-**Реализация в заголовке:** [stb_connected_components.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [Адаптер LMX: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
+**Реализация в заголовке:** [stb_connected_components.h:273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-273) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
 
 Источник: [stb_connected_components.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-116) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989) · [stb_connected_components.h:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-117) · [LMX adapter: image.lm2:74989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74989)
 
@@ -1398,10 +1398,10 @@ extern int stbcc_query_grid_open ( stbcc_grid * g , int x , int y )
 **Форма вызова [`stbcc_query_grid_open`](../image.lm2#L74956):**
 
 ```lm2
-image\stb\stbcc_query_grid_open(input_g input_x input_y)
+image.stb\stbcc_query_grid_open(input_g input_x input_y)
 ```
 
-**Реализация в заголовке:** [stb_connected_components.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [Адаптер LMX: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
+**Реализация в заголовке:** [stb_connected_components.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-292) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
 
 Источник: [stb_connected_components.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-130) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947) · [stb_connected_components.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-131) · [LMX adapter: image.lm2:74947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74947)
 
@@ -1428,7 +1428,7 @@ extern void stbcc_update_batch_begin ( stbcc_grid * g )
 **Форма вызова [`stbcc_update_batch_begin`](../image.lm2#L76166):**
 
 ```lm2
-image\stb\stbcc_update_batch_begin(input_g)
+image.stb\stbcc_update_batch_begin(input_g)
 ```
 
 <details>
@@ -1440,7 +1440,7 @@ image\stb\stbcc_update_batch_begin(input_g)
 
 </details>
 
-**Реализация в заголовке:** [stb_connected_components.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+**Реализация в заголовке:** [stb_connected_components.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-570) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
 Источник: [stb_connected_components.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-120) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-127) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
@@ -1465,10 +1465,10 @@ extern void stbcc_update_batch_end ( stbcc_grid * g )
 **Форма вызова [`stbcc_update_batch_end`](../image.lm2#L76171):**
 
 ```lm2
-image\stb\stbcc_update_batch_end(input_g)
+image.stb\stbcc_update_batch_end(input_g)
 ```
 
-**Реализация в заголовке:** [stb_connected_components.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [Адаптер LMX: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
+**Реализация в заголовке:** [stb_connected_components.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-576) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
 Источник: [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161) · [stb_connected_components.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-128) · [LMX adapter: image.lm2:76161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76161)
 
@@ -1498,7 +1498,7 @@ extern void stbcc_update_grid ( stbcc_grid * g , int x , int y , int solid )
 **Форма вызова [`stbcc_update_grid`](../image.lm2#L74984):**
 
 ```lm2
-image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
+image.stb\stbcc_update_grid(input_g input_x input_y input_solid)
 ```
 
 <details>
@@ -1510,7 +1510,7 @@ image\stb\stbcc_update_grid(input_g input_x input_y input_solid)
 
 </details>
 
-**Реализация в заголовке:** [stb_connected_components.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [Адаптер LMX: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
+**Реализация в заголовке:** [stb_connected_components.h:529](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-529) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
 
 Источник: [stb_connected_components.h:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-107) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975) · [stb_connected_components.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_connected_components.h&lang=ru#line-114) · [LMX adapter: image.lm2:74975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74975)
 
@@ -1535,10 +1535,10 @@ extern void stbds_arrfreef ( void * a )
 **Форма вызова [`stbds_arrfreef`](../seq.lm2#L5604):**
 
 ```lm2
-seq\stb\stbds_arrfreef(input_a)
+seq.stb\stbds_arrfreef(input_a)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-855) · [Адаптер LMX: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
+**Реализация в заголовке:** [stb_ds.h:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-855) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
 
 Источник: [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600) · [stb_ds.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-535) · [LMX adapter: seq.lm2:5600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5600)
 
@@ -1570,7 +1570,7 @@ extern void * stbds_arrgrowf ( void * a , size_t elemsize , size_t addlen , size
 **Форма вызова [`stbds_arrgrowf`](../seq.lm2#L5550):**
 
 ```lm2
-seq\stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
+seq.stb\stbds_arrgrowf(input_a input_elemsize input_addlen input_min_cap)
 ```
 
 <details>
@@ -1581,7 +1581,7 @@ int num_prev;
 
 </details>
 
-**Реализация в заголовке:** [stb_ds.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-819) · [Адаптер LMX: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
+**Реализация в заголовке:** [stb_ds.h:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-819) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
 
 Источник: [stb_ds.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-812) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540) · [stb_ds.h:534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-534) · [LMX adapter: seq.lm2:5540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5540)
 
@@ -1612,10 +1612,10 @@ extern size_t stbds_hash_bytes ( void * p , size_t len , size_t seed )
 **Форма вызова [`stbds_hash_bytes`](../seq.lm2#L5535):**
 
 ```lm2
-seq\stb\stbds_hash_bytes(input_p input_len input_seed)
+seq.stb\stbds_hash_bytes(input_p input_len input_seed)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1173) · [Адаптер LMX: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
+**Реализация в заголовке:** [stb_ds.h:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1173) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
 
 Источник: [stb_ds.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-517) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526) · [stb_ds.h:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-518) · [LMX adapter: seq.lm2:5526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5526)
 
@@ -1643,10 +1643,10 @@ extern size_t stbds_hash_string ( char * str , size_t seed )
 **Форма вызова [`stbds_hash_string`](../seq.lm2#L5562):**
 
 ```lm2
-seq\stb\stbds_hash_string(input_str input_seed)
+seq.stb\stbds_hash_string(input_str input_seed)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1072) · [Адаптер LMX: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
+**Реализация в заголовке:** [stb_ds.h:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1072) · [LMX adapter: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
 
 Источник: [stb_ds.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-519) · [LMX adapter: seq.lm2:5555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5555)
 
@@ -1678,10 +1678,10 @@ extern void * stbds_hmdel_key ( void * a , size_t elemsize , const void * key , 
 **Форма вызова [`stbds_hmdel_key`](../seq.lm2#L5521):**
 
 ```lm2
-seq\stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
+seq.stb\stbds_hmdel_key(input_a input_elemsize input_key input_keysize input_keyoffset input_mode)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1512) · [Адаптер LMX: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
+**Реализация в заголовке:** [stb_ds.h:1512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1512) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
 
 Источник: [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507) · [stb_ds.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-541) · [LMX adapter: seq.lm2:5507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5507)
 
@@ -1707,10 +1707,10 @@ extern void stbds_hmfree_func ( void * p , size_t elemsize )
 **Форма вызова [`stbds_hmfree_func`](../seq.lm2#L5455):**
 
 ```lm2
-seq\stb\stbds_hmfree_func(input_p input_elemsize)
+seq.stb\stbds_hmfree_func(input_p input_elemsize)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1273) · [Адаптер LMX: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
+**Реализация в заголовке:** [stb_ds.h:1273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1273) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
 
 Источник: [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449) · [stb_ds.h:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-536) · [LMX adapter: seq.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5449)
 
@@ -1741,10 +1741,10 @@ extern void * stbds_hmget_key ( void * a , size_t elemsize , const void * key , 
 **Форма вызова [`stbds_hmget_key`](../seq.lm2#L5473):**
 
 ```lm2
-seq\stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
+seq.stb\stbds_hmget_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1362) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
+**Реализация в заголовке:** [stb_ds.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1362) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
 Источник: [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-537) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
@@ -1776,10 +1776,10 @@ extern void * stbds_hmget_key_ts ( void * a , size_t elemsize , const void * key
 **Форма вызова [`stbds_hmget_key_ts`](../seq.lm2#L5502):**
 
 ```lm2
-seq\stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
+seq.stb\stbds_hmget_key_ts(input_a input_elemsize input_key input_keysize input_temp input_mode)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1327) · [Адаптер LMX: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
+**Реализация в заголовке:** [stb_ds.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1327) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
 
 Источник: [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487) · [stb_ds.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-538) · [LMX adapter: seq.lm2:5487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5487)
 
@@ -1807,10 +1807,10 @@ extern void * stbds_hminit_impl ( void * a , size_t elemsize )
 **Форма вызова [`stbds_hminit_impl`](../seq.lm2#L5439):**
 
 ```lm2
-seq\stb\stbds_hminit_impl(input_a input_elemsize)
+seq.stb\stbds_hminit_impl(input_a input_elemsize)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1349) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
+**Реализация в заголовке:** [stb_ds.h:1349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1349) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
 Источник: [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-543) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
@@ -1838,10 +1838,10 @@ extern void * stbds_hmput_default ( void * a , size_t elemsize )
 **Форма вызова [`stbds_hmput_default`](../seq.lm2#L5445):**
 
 ```lm2
-seq\stb\stbds_hmput_default(input_a input_elemsize)
+seq.stb\stbds_hmput_default(input_a input_elemsize)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1376) · [Адаптер LMX: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
+**Реализация в заголовке:** [stb_ds.h:1376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1376) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
 Источник: [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432) · [stb_ds.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-539) · [LMX adapter: seq.lm2:5432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5432)
 
@@ -1872,10 +1872,10 @@ extern void * stbds_hmput_key ( void * a , size_t elemsize , const void * key , 
 **Форма вызова [`stbds_hmput_key`](../seq.lm2#L5482):**
 
 ```lm2
-seq\stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
+seq.stb\stbds_hmput_key(input_a input_elemsize input_key input_keysize input_mode)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1393) · [Адаптер LMX: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
+**Реализация в заголовке:** [stb_ds.h:1393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1393) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
 Источник: [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460) · [stb_ds.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-540) · [LMX adapter: seq.lm2:5460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5460)
 
@@ -1902,10 +1902,10 @@ extern void stbds_rand_seed ( size_t seed )
 **Форма вызова [`stbds_rand_seed`](../seq.lm2#L5623):**
 
 ```lm2
-seq\stb\stbds_rand_seed(input_seed)
+seq.stb\stbds_rand_seed(input_seed)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-907) · [Адаптер LMX: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
+**Реализация в заголовке:** [stb_ds.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-907) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
 
 Источник: [stb_ds.h:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-514) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618) · [stb_ds.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-515) · [LMX adapter: seq.lm2:5618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5618)
 
@@ -1933,10 +1933,10 @@ extern void * stbds_shmode_func ( size_t elemsize , int mode )
 **Форма вызова [`stbds_shmode_func`](../seq.lm2#L5586):**
 
 ```lm2
-seq\stb\stbds_shmode_func(input_elemsize input_mode)
+seq.stb\stbds_shmode_func(input_elemsize input_mode)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1501) · [Адаптер LMX: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
+**Реализация в заголовке:** [stb_ds.h:1501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1501) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
 
 Источник: [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579) · [stb_ds.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-542) · [LMX adapter: seq.lm2:5579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5579)
 
@@ -1964,10 +1964,10 @@ extern char * stbds_stralloc ( stbds_string_arena * a , char * str )
 **Форма вызова [`stbds_stralloc`](../seq.lm2#L5574):**
 
 ```lm2
-seq\stb\stbds_stralloc(input_a input_str)
+seq.stb\stbds_stralloc(input_a input_str)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1591) · [Адаптер LMX: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
+**Реализация в заголовке:** [stb_ds.h:1591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1591) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
 
 Источник: [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567) · [stb_ds.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-523) · [LMX adapter: seq.lm2:5567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5567)
 
@@ -1992,10 +1992,10 @@ extern void stbds_strreset ( stbds_string_arena * a )
 **Форма вызова [`stbds_strreset`](../seq.lm2#L5613):**
 
 ```lm2
-seq\stb\stbds_strreset(input_a)
+seq.stb\stbds_strreset(input_a)
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1639) · [Адаптер LMX: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
+**Реализация в заголовке:** [stb_ds.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1639) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
 
 Источник: [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609) · [stb_ds.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-524) · [LMX adapter: seq.lm2:5609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5609)
 
@@ -2020,10 +2020,10 @@ extern void stbds_unit_tests ( void )
 **Форма вызова [`stbds_unit_tests`](../seq.lm2#L5595):**
 
 ```lm2
-seq\stb\stbds_unit_tests()
+seq.stb\stbds_unit_tests()
 ```
 
-**Реализация в заголовке:** [stb_ds.h:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1682) · [Адаптер LMX: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
+**Реализация в заголовке:** [stb_ds.h:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1682) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
 
 Источник: [stb_ds.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-526) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590) · [stb_ds.h:527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-527) · [LMX adapter: seq.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-5590)
 
@@ -2056,10 +2056,10 @@ STBHW_EXTERN int stbhw_build_tileset_from_image ( stbhw_tileset * ts , unsigned 
 **Форма вызова [`stbhw_build_tileset_from_image`](../image.lm2#L75085):**
 
 ```lm2
-image\stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
+image.stb\stbhw_build_tileset_from_image(input_ts input_pixels input_stride_in_bytes input_w input_h)
 ```
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [Адаптер LMX: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-882) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
 
 Источник: [stb_herringbone_wang_tile.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-179) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071) · [stb_herringbone_wang_tile.h:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-183) · [LMX adapter: image.lm2:75071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75071)
 
@@ -2086,10 +2086,10 @@ STBHW_EXTERN void stbhw_free_tileset ( stbhw_tileset * ts )
 **Форма вызова [`stbhw_free_tileset`](../image.lm2#L76181):**
 
 ```lm2
-image\stb\stbhw_free_tileset(input_ts)
+image.stb\stbhw_free_tileset(input_ts)
 ```
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [Адаптер LMX: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-950) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
 
 Источник: [stb_herringbone_wang_tile.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-186) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176) · [stb_herringbone_wang_tile.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-187) · [LMX adapter: image.lm2:76176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76176)
 
@@ -2123,10 +2123,10 @@ STBHW_EXTERN int stbhw_generate_image ( stbhw_tileset * ts , int * * weighting ,
 **Форма вызова [`stbhw_generate_image`](../image.lm2#L75066):**
 
 ```lm2
-image\stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
+image.stb\stbhw_generate_image(input_ts input_weighting input_pixels input_stride_in_bytes input_w input_h)
 ```
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [Адаптер LMX: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-702) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
 
 Источник: [stb_herringbone_wang_tile.h:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-189) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050) · [stb_herringbone_wang_tile.h:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-193) · [LMX adapter: image.lm2:75050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75050)
 
@@ -2153,10 +2153,10 @@ STBHW_EXTERN const char * stbhw_get_last_error ( void )
 **Форма вызова [`stbhw_get_last_error`](../image.lm2#L76008):**
 
 ```lm2
-image\stb\stbhw_get_last_error()
+image.stb\stbhw_get_last_error()
 ```
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-357) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
 Источник: [stb_herringbone_wang_tile.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-176) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002) · [stb_herringbone_wang_tile.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-177) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
@@ -2185,7 +2185,7 @@ STBHW_EXTERN void stbhw_get_template_size ( stbhw_config * c , int * w , int * h
 **Форма вызова [`stbhw_get_template_size`](../image.lm2#L75028):**
 
 ```lm2
-image\stb\stbhw_get_template_size(input_c input_w input_h)
+image.stb\stbhw_get_template_size(input_c input_w input_h)
 ```
 
 <a id="worked-capi_0853a51ca9ccf512"></a>
@@ -2195,13 +2195,13 @@ image\stb\stbhw_get_template_size(input_c input_w input_h)
 
 ```lm2
 if: hasItem
-    image\stb\stbhw_get_template_size(c w h)
+    image.stb\stbhw_get_template_size(c w h)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [Адаптер LMX: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-487) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
 
 Источник: [stb_herringbone_wang_tile.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-247) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020) · [stb_herringbone_wang_tile.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-248) · [LMX adapter: image.lm2:75020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75020)
 
@@ -2234,10 +2234,10 @@ STBHW_EXTERN int stbhw_make_template ( stbhw_config * c , unsigned char * data ,
 **Форма вызова [`stbhw_make_template`](../image.lm2#L75045):**
 
 ```lm2
-image\stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
+image.stb\stbhw_make_template(input_c input_data input_w input_h input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [Адаптер LMX: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
+**Реализация в заголовке:** [stb_herringbone_wang_tile.h:1184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-1184) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
 
 Источник: [stb_herringbone_wang_tile.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-250) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033) · [stb_herringbone_wang_tile.h:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_herringbone_wang_tile.h&lang=ru#line-251) · [LMX adapter: image.lm2:75033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75033)
 
@@ -2264,10 +2264,10 @@ STBIDEF void stbi_convert_iphone_png_to_rgb ( int flag_true_if_should_convert )
 **Форма вызова [`stbi_convert_iphone_png_to_rgb`](../image.lm2#L73923):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
+image.stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
 ```
 
-**Реализация в заголовке:** [stb_image.h:5082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5082) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
+**Реализация в заголовке:** [stb_image.h:5082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5082) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
 Источник: [stb_image.h:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-577) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-579) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
@@ -2292,10 +2292,10 @@ STBIDEF void stbi_convert_iphone_png_to_rgb_thread ( int flag_true_if_should_con
 **Форма вызова [`stbi_convert_iphone_png_to_rgb_thread`](../image.lm2#L73928):**
 
 ```lm2
-image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
+image.stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
 ```
 
-**Реализация в заголовке:** [stb_image.h:5100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5100) · [Адаптер LMX: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
+**Реализация в заголовке:** [stb_image.h:5100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5100) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
 Источник: [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918) · [stb_image.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-588) · [LMX adapter: image.lm2:73918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73918)
 
@@ -2324,10 +2324,10 @@ STBIDEF int stbi_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , cons
 **Форма вызова [`stbi_convert_wchar_to_utf8`](../image.lm2#L74884):**
 
 ```lm2
-image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+image.stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1389) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
+**Реализация в заголовке:** [stb_image.h:1389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1389) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
 Источник: [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image.h:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-479) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
@@ -2352,10 +2352,10 @@ STBIDEF const char * stbi_failure_reason ( void )
 **Форма вызова [`stbi_failure_reason`](../image.lm2#L76013):**
 
 ```lm2
-image\stb\stbi_failure_reason()
+image.stb\stbi_failure_reason()
 ```
 
-**Реализация в заголовке:** [stb_image.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1033) · [Адаптер LMX: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
+**Реализация в заголовке:** [stb_image.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1033) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
 Источник: [stb_image.h:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-530) · [LMX adapter: image.lm2:76002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76002)
 
@@ -2380,10 +2380,10 @@ STBIWDEF void stbi_flip_vertically_on_write ( int flip_boolean )
 **Форма вызова [`stbi_flip_vertically_on_write`](../image.lm2#L73970):**
 
 ```lm2
-image\stb\stbi_flip_vertically_on_write(input_flip_boolean)
+image.stb\stbi_flip_vertically_on_write(input_flip_boolean)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-296) · [Адаптер LMX: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
+**Реализация в заголовке:** [stb_image_write.h:296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-296) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
 
 Источник: [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966) · [stb_image_write.h:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-227) · [LMX adapter: image.lm2:73966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73966)
 
@@ -2408,10 +2408,10 @@ STBIDEF void stbi_hdr_to_ldr_gamma ( float gamma )
 **Форма вызова [`stbi_hdr_to_ldr_gamma`](../image.lm2#L73895):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
+image.stb\stbi_hdr_to_ldr_gamma(input_gamma)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1644) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
+**Реализация в заголовке:** [stb_image.h:1644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1644) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
 Источник: [stb_image.h:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-510) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
@@ -2436,10 +2436,10 @@ STBIDEF void stbi_hdr_to_ldr_scale ( float scale )
 **Форма вызова [`stbi_hdr_to_ldr_scale`](../image.lm2#L73908):**
 
 ```lm2
-image\stb\stbi_hdr_to_ldr_scale(input_scale)
+image.stb\stbi_hdr_to_ldr_scale(input_scale)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
+**Реализация в заголовке:** [stb_image.h:1645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1645) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
 Источник: [stb_image.h:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-511) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
@@ -2466,10 +2466,10 @@ STBIDEF void stbi_image_free ( void * retval_from_stbi_load )
 **Форма вызова [`stbi_image_free`](../image.lm2#L76070):**
 
 ```lm2
-image\stb\stbi_image_free(input_retval_from_stbi_load)
+image.stb\stbi_image_free(input_retval_from_stbi_load)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1164) · [Адаптер LMX: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
+**Реализация в заголовке:** [stb_image.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1164) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
 
 Источник: [stb_image.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-532) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065) · [stb_image.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-533) · [LMX adapter: image.lm2:76065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76065)
 
@@ -2499,10 +2499,10 @@ STBIDEF int stbi_info ( char const * filename , int * x , int * y , int * comp )
 **Форма вызова [`stbi_info`](../image.lm2#L74314):**
 
 ```lm2
-image\stb\stbi_info(input_filename input_x input_y input_comp)
+image.stb\stbi_info(input_filename input_x input_y input_comp)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7449) · [Адаптер LMX: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
+**Реализация в заголовке:** [stb_image.h:7449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7449) · [LMX adapter: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
 
 Источник: [stb_image.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-564) · [LMX adapter: image.lm2:74305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74305)
 
@@ -2529,10 +2529,10 @@ STBIDEF stbi_info_res stbi_info2 ( char const * filename )
 **Форма вызова [`stbi_info2`](../image.lm2#L73886):**
 
 ```lm2
-image\stb\stbi_info2(input_filename)
+image.stb\stbi_info2(input_filename)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7470) · [Адаптер LMX: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
+**Реализация в заголовке:** [stb_image.h:7470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7470) · [LMX adapter: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
 
 Источник: [stb_image.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-553) · [LMX adapter: image.lm2:73881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73881)
 
@@ -2560,10 +2560,10 @@ STBIDEF stbi_info_res stbi_info2_from_callbacks ( stbi_io_callbacks const * clbk
 **Форма вызова [`stbi_info2_from_callbacks`](../image.lm2#L75114):**
 
 ```lm2
-image\stb\stbi_info2_from_callbacks(input_clbk input_user)
+image.stb\stbi_info2_from_callbacks(input_clbk input_user)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7542) · [Адаптер LMX: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
+**Реализация в заголовке:** [stb_image.h:7542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7542) · [LMX adapter: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
 
 Источник: [stb_image.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-550) · [LMX adapter: image.lm2:75107](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75107)
 
@@ -2590,10 +2590,10 @@ STBIDEF stbi_info_res stbi_info2_from_file ( FILE * f )
 **Форма вызова [`stbi_info2_from_file`](../image.lm2#L76094):**
 
 ```lm2
-image\stb\stbi_info2_from_file(input_f)
+image.stb\stbi_info2_from_file(input_f)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7484) · [Адаптер LMX: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
+**Реализация в заголовке:** [stb_image.h:7484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7484) · [LMX adapter: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
 
 Источник: [stb_image.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-554) · [LMX adapter: image.lm2:76089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76089)
 
@@ -2621,10 +2621,10 @@ STBIDEF stbi_info_res stbi_info2_from_memory ( stbi_uc const * buffer , int len 
 **Форма вызова [`stbi_info2_from_memory`](../image.lm2#L75211):**
 
 ```lm2
-image\stb\stbi_info2_from_memory(input_buffer input_len)
+image.stb\stbi_info2_from_memory(input_buffer input_len)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7535) · [Адаптер LMX: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
+**Реализация в заголовке:** [stb_image.h:7535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7535) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
 
 Источник: [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204) · [stb_image.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-549) · [LMX adapter: image.lm2:75204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75204)
 
@@ -2655,10 +2655,10 @@ STBIDEF int stbi_info_from_callbacks ( stbi_io_callbacks const * clbk , void * u
 **Форма вызова [`stbi_info_from_callbacks`](../image.lm2#L75130):**
 
 ```lm2
-image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
+image.stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7525) · [Адаптер LMX: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
+**Реализация в заголовке:** [stb_image.h:7525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7525) · [LMX adapter: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
 
 Источник: [stb_image.h:559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-559) · [LMX adapter: image.lm2:75119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75119)
 
@@ -2688,10 +2688,10 @@ STBIDEF int stbi_info_from_file ( FILE * f , int * x , int * y , int * comp )
 **Форма вызова [`stbi_info_from_file`](../image.lm2#L74481):**
 
 ```lm2
-image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
+image.stb\stbi_info_from_file(input_f input_x input_y input_comp)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7459) · [Адаптер LMX: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
+**Реализация в заголовке:** [stb_image.h:7459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7459) · [LMX adapter: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
 
 Источник: [stb_image.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-565) · [LMX adapter: image.lm2:74472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74472)
 
@@ -2724,10 +2724,10 @@ STBIDEF int stbi_info_from_memory ( stbi_uc const * buffer , int len , int * x ,
 **Форма вызова [`stbi_info_from_memory`](../image.lm2#L75228):**
 
 ```lm2
-image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
+image.stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7518) · [Адаптер LMX: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
+**Реализация в заголовке:** [stb_image.h:7518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7518) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
 
 Источник: [stb_image.h:557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-557) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216) · [stb_image.h:558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-558) · [LMX adapter: image.lm2:75216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75216)
 
@@ -2754,10 +2754,10 @@ STBIDEF int stbi_is_16_bit ( char const * filename )
 **Форма вызова [`stbi_is_16_bit`](../image.lm2#L73872):**
 
 ```lm2
-image\stb\stbi_is_16_bit(input_filename)
+image.stb\stbi_is_16_bit(input_filename)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7495) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
+**Реализация в заголовке:** [stb_image.h:7495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7495) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
 Источник: [stb_image.h:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-566) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
@@ -2785,10 +2785,10 @@ STBIDEF int stbi_is_16_bit_from_callbacks ( stbi_io_callbacks const * clbk , voi
 **Форма вызова [`stbi_is_16_bit_from_callbacks`](../image.lm2#L75097):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
+image.stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7558) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
+**Реализация в заголовке:** [stb_image.h:7558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7558) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
 Источник: [stb_image.h:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-561) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
@@ -2815,10 +2815,10 @@ STBIDEF int stbi_is_16_bit_from_file ( FILE * f )
 **Форма вызова [`stbi_is_16_bit_from_file`](../image.lm2#L76080):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_file(input_f)
+image.stb\stbi_is_16_bit_from_file(input_f)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7505) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
+**Реализация в заголовке:** [stb_image.h:7505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7505) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
 Источник: [stb_image.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-567) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
@@ -2846,10 +2846,10 @@ STBIDEF int stbi_is_16_bit_from_memory ( stbi_uc const * buffer , int len )
 **Форма вызова [`stbi_is_16_bit_from_memory`](../image.lm2#L75194):**
 
 ```lm2
-image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
+image.stb\stbi_is_16_bit_from_memory(input_buffer input_len)
 ```
 
-**Реализация в заголовке:** [stb_image.h:7549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7549) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
+**Реализация в заголовке:** [stb_image.h:7549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-7549) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
 Источник: [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-560) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
@@ -2876,7 +2876,7 @@ STBIDEF int stbi_is_hdr ( char const * filename )
 **Форма вызова [`stbi_is_hdr`](../image.lm2#L73877):**
 
 ```lm2
-image\stb\stbi_is_hdr(input_filename)
+image.stb\stbi_is_hdr(input_filename)
 ```
 
 <a id="worked-capi_5957a98128561320"></a>
@@ -2885,14 +2885,14 @@ image\stb\stbi_is_hdr(input_filename)
 Сохраним ответ `stbi_is_hdr` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := image\stb\stbi_is_hdr(filename)
+int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [stb_image.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1592) · [Адаптер LMX: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
+**Реализация в заголовке:** [stb_image.h:1592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1592) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
 Источник: [stb_image.h:523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-523) · [LMX adapter: image.lm2:73867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73867)
 
@@ -2920,10 +2920,10 @@ STBIDEF int stbi_is_hdr_from_callbacks ( stbi_io_callbacks const * clbk , void *
 **Форма вызова [`stbi_is_hdr_from_callbacks`](../image.lm2#L75103):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
+image.stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1619) · [Адаптер LMX: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
+**Реализация в заголовке:** [stb_image.h:1619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1619) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
 Источник: [stb_image.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-520) · [LMX adapter: image.lm2:75090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75090)
 
@@ -2950,10 +2950,10 @@ STBIDEF int stbi_is_hdr_from_file ( FILE * f )
 **Форма вызова [`stbi_is_hdr_from_file`](../image.lm2#L76085):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_file(input_f)
+image.stb\stbi_is_hdr_from_file(input_f)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1603) · [Адаптер LMX: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
+**Реализация в заголовке:** [stb_image.h:1603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1603) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
 Источник: [stb_image.h:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-524) · [LMX adapter: image.lm2:76075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76075)
 
@@ -2981,10 +2981,10 @@ STBIDEF int stbi_is_hdr_from_memory ( stbi_uc const * buffer , int len )
 **Форма вызова [`stbi_is_hdr_from_memory`](../image.lm2#L75200):**
 
 ```lm2
-image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
+image.stb\stbi_is_hdr_from_memory(input_buffer input_len)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1578) · [Адаптер LMX: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
+**Реализация в заголовке:** [stb_image.h:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1578) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
 Источник: [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187) · [stb_image.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-521) · [LMX adapter: image.lm2:75187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75187)
 
@@ -3009,10 +3009,10 @@ STBIDEF void stbi_ldr_to_hdr_gamma ( float gamma )
 **Форма вызова [`stbi_ldr_to_hdr_gamma`](../image.lm2#L73900):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
+image.stb\stbi_ldr_to_hdr_gamma(input_gamma)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1638) · [Адаптер LMX: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
+**Реализация в заголовке:** [stb_image.h:1638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1638) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
 Источник: [stb_image.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-515) · [LMX adapter: image.lm2:73891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73891)
 
@@ -3037,10 +3037,10 @@ STBIDEF void stbi_ldr_to_hdr_scale ( float scale )
 **Форма вызова [`stbi_ldr_to_hdr_scale`](../image.lm2#L73913):**
 
 ```lm2
-image\stb\stbi_ldr_to_hdr_scale(input_scale)
+image.stb\stbi_ldr_to_hdr_scale(input_scale)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639) · [Адаптер LMX: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
+**Реализация в заголовке:** [stb_image.h:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1639) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
 Источник: [stb_image.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-516) · [LMX adapter: image.lm2:73904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73904)
 
@@ -3071,10 +3071,10 @@ STBIDEF stbi_uc * stbi_load ( char const * filename , int * x , int * y , int * 
 **Форма вызова [`stbi_load`](../image.lm2#L74345):**
 
 ```lm2
-image\stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1424) · [Адаптер LMX: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
+**Реализация в заголовке:** [stb_image.h:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1424) · [LMX adapter: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
 
 Источник: [stb_image.h:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-469) · [LMX adapter: image.lm2:74334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74334)
 
@@ -3105,10 +3105,10 @@ STBIDEF stbi_us * stbi_load_16 ( char const * filename , int * x , int * y , int
 **Форма вызова [`stbi_load_16`](../image.lm2#L74360):**
 
 ```lm2
-image\stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1454) · [Адаптер LMX: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
+**Реализация в заголовке:** [stb_image.h:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1454) · [LMX adapter: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
 
 Источник: [stb_image.h:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-491) · [LMX adapter: image.lm2:74349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74349)
 
@@ -3140,10 +3140,10 @@ STBIDEF stbi_us * stbi_load_16_from_callbacks ( stbi_io_callbacks const * clbk ,
 **Форма вызова [`stbi_load_16_from_callbacks`](../image.lm2#L75182):**
 
 ```lm2
-image\stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1474) · [Адаптер LMX: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
+**Реализация в заголовке:** [stb_image.h:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1474) · [LMX adapter: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
 
 Источник: [stb_image.h:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-488) · [LMX adapter: image.lm2:75169](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75169)
 
@@ -3177,7 +3177,7 @@ STBIDEF stbi_us * stbi_load_16_from_memory ( stbi_uc const * buffer , int len , 
 **Форма вызова [`stbi_load_16_from_memory`](../image.lm2#L75283):**
 
 ```lm2
-image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3187,7 +3187,7 @@ image\stb\stbi_load_16_from_memory(input_buffer input_len input_x input_y input_
 
 </details>
 
-**Реализация в заголовке:** [stb_image.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1467) · [Адаптер LMX: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
+**Реализация в заголовке:** [stb_image.h:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1467) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
 
 Источник: [stb_image.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-482) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269) · [stb_image.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-487) · [LMX adapter: image.lm2:75269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75269)
 
@@ -3219,10 +3219,10 @@ STBIDEF stbi_uc * stbi_load_from_callbacks ( stbi_io_callbacks const * clbk , vo
 **Форма вызова [`stbi_load_from_callbacks`](../image.lm2#L75165):**
 
 ```lm2
-image\stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1491) · [Адаптер LMX: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
+**Реализация в заголовке:** [stb_image.h:1491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1491) · [LMX adapter: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
 
 Источник: [stb_image.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-466) · [LMX adapter: image.lm2:75152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75152)
 
@@ -3253,10 +3253,10 @@ STBIDEF stbi_uc * stbi_load_from_file ( FILE * f , int * x , int * y , int * cha
 **Форма вызова [`stbi_load_from_file`](../image.lm2#L74512):**
 
 ```lm2
-image\stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1434) · [Адаптер LMX: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
+**Реализация в заголовке:** [stb_image.h:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1434) · [LMX adapter: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
 
 Источник: [stb_image.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-470) · [LMX adapter: image.lm2:74501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74501)
 
@@ -3287,10 +3287,10 @@ STBIDEF stbi_us * stbi_load_from_file_16 ( FILE * f , int * x , int * y , int * 
 **Форма вызова [`stbi_load_from_file_16`](../image.lm2#L74527):**
 
 ```lm2
-image\stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_file_16(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1444) · [Адаптер LMX: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
+**Реализация в заголовке:** [stb_image.h:1444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1444) · [LMX adapter: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
 
 Источник: [stb_image.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-492) · [LMX adapter: image.lm2:74516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74516)
 
@@ -3324,7 +3324,7 @@ STBIDEF stbi_uc * stbi_load_from_memory ( stbi_uc const * buffer , int len , int
 **Форма вызова [`stbi_load_from_memory`](../image.lm2#L75265):**
 
 ```lm2
-image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3334,7 +3334,7 @@ image\stb\stbi_load_from_memory(input_buffer input_len input_x input_y input_cha
 
 </details>
 
-**Реализация в заголовке:** [stb_image.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1484) · [Адаптер LMX: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
+**Реализация в заголовке:** [stb_image.h:1484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1484) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
 
 Источник: [stb_image.h:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-460) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251) · [stb_image.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-465) · [LMX adapter: image.lm2:75251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75251)
 
@@ -3370,10 +3370,10 @@ STBIDEF stbi_uc * stbi_load_gif_from_memory ( stbi_uc const * buffer , int len ,
 **Форма вызова [`stbi_load_gif_from_memory`](../image.lm2#L75305):**
 
 ```lm2
-image\stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
+image.stb\stbi_load_gif_from_memory(input_buffer input_len input_delays input_x input_y input_z input_comp input_req_comp)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1502) · [Адаптер LMX: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
+**Реализация в заголовке:** [stb_image.h:1502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1502) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
 
 Источник: [stb_image.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-471) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288) · [stb_image.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-475) · [LMX adapter: image.lm2:75288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75288)
 
@@ -3404,10 +3404,10 @@ STBIDEF float * stbi_loadf ( char const * filename , int * x , int * y , int * c
 **Форма вызова [`stbi_loadf`](../image.lm2#L74330):**
 
 ```lm2
-image\stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf(input_filename input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1551) · [Адаптер LMX: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
+**Реализация в заголовке:** [stb_image.h:1551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1551) · [LMX adapter: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
 
 Источник: [stb_image.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-504) · [LMX adapter: image.lm2:74319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74319)
 
@@ -3439,10 +3439,10 @@ STBIDEF float * stbi_loadf_from_callbacks ( stbi_io_callbacks const * clbk , voi
 **Форма вызова [`stbi_loadf_from_callbacks`](../image.lm2#L75148):**
 
 ```lm2
-image\stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_callbacks(input_clbk input_user input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1540) · [Адаптер LMX: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
+**Реализация в заголовке:** [stb_image.h:1540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1540) · [LMX adapter: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
 
 Источник: [stb_image.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-501) · [LMX adapter: image.lm2:75135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75135)
 
@@ -3473,10 +3473,10 @@ STBIDEF float * stbi_loadf_from_file ( FILE * f , int * x , int * y , int * chan
 **Форма вызова [`stbi_loadf_from_file`](../image.lm2#L74497):**
 
 ```lm2
-image\stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_file(input_f input_x input_y input_channels_in_file input_desired_channels)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1561) · [Адаптер LMX: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
+**Реализация в заголовке:** [stb_image.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1561) · [LMX adapter: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
 
 Источник: [stb_image.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-505) · [LMX adapter: image.lm2:74486](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74486)
 
@@ -3510,7 +3510,7 @@ STBIDEF float * stbi_loadf_from_memory ( stbi_uc const * buffer , int len , int 
 **Форма вызова [`stbi_loadf_from_memory`](../image.lm2#L75247):**
 
 ```lm2
-image\stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
+image.stb\stbi_loadf_from_memory(input_buffer input_len input_x input_y input_channels_in_file input_desired_channels)
 ```
 
 <details>
@@ -3520,7 +3520,7 @@ float-поканальный интерфейс
 
 </details>
 
-**Реализация в заголовке:** [stb_image.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1533) · [Адаптер LMX: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
+**Реализация в заголовке:** [stb_image.h:1533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1533) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
 
 Источник: [stb_image.h:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-495) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233) · [stb_image.h:500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-500) · [LMX adapter: image.lm2:75233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75233)
 
@@ -3547,10 +3547,10 @@ STBIDEF void stbi_set_flip_vertically_on_load ( int flag_true_if_should_flip )
 **Форма вызова [`stbi_set_flip_vertically_on_load`](../image.lm2#L73937):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
+image.stb\stbi_set_flip_vertically_on_load(input_flag_true_if_should_flip)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1179) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
+**Реализация в заголовке:** [stb_image.h:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1179) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
 Источник: [stb_image.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-581) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-582) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
@@ -3575,10 +3575,10 @@ STBIDEF void stbi_set_flip_vertically_on_load_thread ( int flag_true_if_should_f
 **Форма вызова [`stbi_set_flip_vertically_on_load_thread`](../image.lm2#L73942):**
 
 ```lm2
-image\stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
+image.stb\stbi_set_flip_vertically_on_load_thread(input_flag_true_if_should_flip)
 ```
 
-**Реализация в заголовке:** [stb_image.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1189) · [Адаптер LMX: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
+**Реализация в заголовке:** [stb_image.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-1189) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
 Источник: [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932) · [stb_image.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-589) · [LMX adapter: image.lm2:73932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73932)
 
@@ -3605,10 +3605,10 @@ STBIDEF void stbi_set_unpremultiply_on_load ( int flag_true_if_should_unpremulti
 **Форма вызова [`stbi_set_unpremultiply_on_load`](../image.lm2#L73953):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
+image.stb\stbi_set_unpremultiply_on_load(input_flag_true_if_should_unpremultiply)
 ```
 
-**Реализация в заголовке:** [stb_image.h:5077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5077) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
+**Реализация в заголовке:** [stb_image.h:5077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5077) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
 Источник: [stb_image.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-572) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-575) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
@@ -3635,10 +3635,10 @@ STBIDEF void stbi_set_unpremultiply_on_load_thread ( int flag_true_if_should_unp
 **Форма вызова [`stbi_set_unpremultiply_on_load_thread`](../image.lm2#L73962):**
 
 ```lm2
-image\stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
+image.stb\stbi_set_unpremultiply_on_load_thread(input_flag_true_if_should_unpremultiply)
 ```
 
-**Реализация в заголовке:** [stb_image.h:5094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5094) · [Адаптер LMX: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
+**Реализация в заголовке:** [stb_image.h:5094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-5094) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
 Источник: [stb_image.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-584) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946) · [stb_image.h:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-587) · [LMX adapter: image.lm2:73946](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73946)
 
@@ -3669,10 +3669,10 @@ STBIWDEF int stbi_write_bmp ( char const * filename , int w , int h , int comp ,
 **Форма вызова [`stbi_write_bmp`](../image.lm2#L74141):**
 
 ```lm2
-image\stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_bmp(input_filename input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-624) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
+**Реализация в заголовке:** [stb_image_write.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-624) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
 Источник: [stb_image_write.h:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-199) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
@@ -3704,10 +3704,10 @@ STBIWDEF int stbi_write_bmp_strided ( char const * filename , int w , int h , in
 **Форма вызова [`stbi_write_bmp_strided`](../image.lm2#L74186):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_bmp_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-613) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+**Реализация в заголовке:** [stb_image_write.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-613) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 Источник: [stb_image_write.h:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-204) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
@@ -3740,10 +3740,10 @@ STBIWDEF int stbi_write_bmp_strided_to_func ( stbi_write_func * func , void * co
 **Форма вызова [`stbi_write_bmp_strided_to_func`](../image.lm2#L75411):**
 
 ```lm2
-image\stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_bmp_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-599) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+**Реализация в заголовке:** [stb_image_write.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-599) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 Источник: [stb_image_write.h:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-222) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
@@ -3775,10 +3775,10 @@ STBIWDEF int stbi_write_bmp_to_func ( stbi_write_func * func , void * context , 
 **Форма вызова [`stbi_write_bmp_to_func`](../image.lm2#L75361):**
 
 ```lm2
-image\stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_bmp_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-607) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
+**Реализация в заголовке:** [stb_image_write.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-607) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
 Источник: [stb_image_write.h:217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-217) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
@@ -3809,10 +3809,10 @@ STBIWDEF int stbi_write_hdr ( char const * filename , int w , int h , int comp ,
 **Форма вызова [`stbi_write_hdr`](../image.lm2#L74107):**
 
 ```lm2
-image\stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_hdr(input_filename input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-972) · [Адаптер LMX: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
+**Реализация в заголовке:** [stb_image_write.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-972) · [LMX adapter: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
 
 Источник: [stb_image_write.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-201) · [LMX adapter: image.lm2:74096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74096)
 
@@ -3844,10 +3844,10 @@ STBIWDEF int stbi_write_hdr_strided ( char const * filename , int w , int h , in
 **Форма вызова [`stbi_write_hdr_strided`](../image.lm2#L74125):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_hdr_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-961) · [Адаптер LMX: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
+**Реализация в заголовке:** [stb_image_write.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-961) · [LMX adapter: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
 
 Источник: [stb_image_write.h:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-206) · [LMX adapter: image.lm2:74112](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74112)
 
@@ -3880,10 +3880,10 @@ STBIWDEF int stbi_write_hdr_strided_to_func ( stbi_write_func * func , void * co
 **Форма вызова [`stbi_write_hdr_strided_to_func`](../image.lm2#L75343):**
 
 ```lm2
-image\stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_hdr_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-946) · [Адаптер LMX: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
+**Реализация в заголовке:** [stb_image_write.h:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-946) · [LMX adapter: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
 
 Источник: [stb_image_write.h:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-224) · [LMX adapter: image.lm2:75328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75328)
 
@@ -3915,10 +3915,10 @@ STBIWDEF int stbi_write_hdr_to_func ( stbi_write_func * func , void * context , 
 **Форма вызова [`stbi_write_hdr_to_func`](../image.lm2#L75323):**
 
 ```lm2
-image\stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_hdr_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-954) · [Адаптер LMX: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
+**Реализация в заголовке:** [stb_image_write.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-954) · [LMX adapter: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
 
 Источник: [stb_image_write.h:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-219) · [LMX adapter: image.lm2:75310](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75310)
 
@@ -3950,10 +3950,10 @@ STBIWDEF int stbi_write_jpg ( char const * filename , int x , int y , int comp ,
 **Форма вызова [`stbi_write_jpg`](../image.lm2#L74168):**
 
 ```lm2
-image\stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
+image.stb\stbi_write_jpg(input_filename input_x input_y input_comp input_data input_quality)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1825) · [Адаптер LMX: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
+**Реализация в заголовке:** [stb_image_write.h:1825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1825) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
 
 Источник: [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155) · [stb_image_write.h:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-202) · [LMX adapter: image.lm2:74155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74155)
 
@@ -3986,10 +3986,10 @@ STBIWDEF int stbi_write_jpg_strided ( char const * filename , int x , int y , in
 **Форма вызова [`stbi_write_jpg_strided`](../image.lm2#L74226):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
+image.stb\stbi_write_jpg_strided(input_filename input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1814) · [Адаптер LMX: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
+**Реализация в заголовке:** [stb_image_write.h:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1814) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
 
 Источник: [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211) · [stb_image_write.h:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-207) · [LMX adapter: image.lm2:74211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74211)
 
@@ -4023,10 +4023,10 @@ STBIWDEF int stbi_write_jpg_strided_to_func ( stbi_write_func * func , void * co
 **Форма вызова [`stbi_write_jpg_strided_to_func`](../image.lm2#L75455):**
 
 ```lm2
-image\stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
+image.stb\stbi_write_jpg_strided_to_func(input_func input_context input_x input_y input_comp input_data input_stride_in_bytes input_quality)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1800) · [Адаптер LMX: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
+**Реализация в заголовке:** [stb_image_write.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1800) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
 
 Источник: [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438) · [stb_image_write.h:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-225) · [LMX adapter: image.lm2:75438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75438)
 
@@ -4059,10 +4059,10 @@ STBIWDEF int stbi_write_jpg_to_func ( stbi_write_func * func , void * context , 
 **Форма вызова [`stbi_write_jpg_to_func`](../image.lm2#L75391):**
 
 ```lm2
-image\stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
+image.stb\stbi_write_jpg_to_func(input_func input_context input_x input_y input_comp input_data input_quality)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1808) · [Адаптер LMX: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
+**Реализация в заголовке:** [stb_image_write.h:1808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1808) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
 
 Источник: [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376) · [stb_image_write.h:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-220) · [LMX adapter: image.lm2:75376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75376)
 
@@ -4094,10 +4094,10 @@ STBIWDEF int stbi_write_png ( char const * filename , int w , int h , int comp ,
 **Форма вызова [`stbi_write_png`](../image.lm2#L74196):**
 
 ```lm2
-image\stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_png(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1403) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+**Реализация в заголовке:** [stb_image_write.h:1403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1403) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 Источник: [stb_image_write.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-198) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
@@ -4130,10 +4130,10 @@ STBIWDEF int stbi_write_png_to_func ( stbi_write_func * func , void * context , 
 **Форма вызова [`stbi_write_png_to_func`](../image.lm2#L75422):**
 
 ```lm2
-image\stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_png_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1419) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+**Реализация в заголовке:** [stb_image_write.h:1419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-1419) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 Источник: [stb_image_write.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-216) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
@@ -4164,10 +4164,10 @@ STBIWDEF int stbi_write_tga ( char const * filename , int w , int h , int comp ,
 **Форма вызова [`stbi_write_tga`](../image.lm2#L74150):**
 
 ```lm2
-image\stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
+image.stb\stbi_write_tga(input_filename input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-737) · [Адаптер LMX: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
+**Реализация в заголовке:** [stb_image_write.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-737) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
 Источник: [stb_image_write.h:200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-200) · [LMX adapter: image.lm2:74130](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74130)
 
@@ -4199,10 +4199,10 @@ STBIWDEF int stbi_write_tga_strided ( char const * filename , int w , int h , in
 **Форма вызова [`stbi_write_tga_strided`](../image.lm2#L74206):**
 
 ```lm2
-image\stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_tga_strided(input_filename input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-726) · [Адаптер LMX: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
+**Реализация в заголовке:** [stb_image_write.h:726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-726) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
 Источник: [stb_image_write.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-205) · [LMX adapter: image.lm2:74173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74173)
 
@@ -4235,10 +4235,10 @@ STBIWDEF int stbi_write_tga_strided_to_func ( stbi_write_func * func , void * co
 **Форма вызова [`stbi_write_tga_strided_to_func`](../image.lm2#L75433):**
 
 ```lm2
-image\stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
+image.stb\stbi_write_tga_strided_to_func(input_func input_context input_w input_h input_comp input_data input_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-712) · [Адаптер LMX: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
+**Реализация в заголовке:** [stb_image_write.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-712) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
 Источник: [stb_image_write.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-223) · [LMX adapter: image.lm2:75396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75396)
 
@@ -4270,10 +4270,10 @@ STBIWDEF int stbi_write_tga_to_func ( stbi_write_func * func , void * context , 
 **Форма вызова [`stbi_write_tga_to_func`](../image.lm2#L75371):**
 
 ```lm2
-image\stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
+image.stb\stbi_write_tga_to_func(input_func input_context input_w input_h input_comp input_data)
 ```
 
-**Реализация в заголовке:** [stb_image_write.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-720) · [Адаптер LMX: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
+**Реализация в заголовке:** [stb_image_write.h:720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-720) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
 Источник: [stb_image_write.h:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-218) · [LMX adapter: image.lm2:75348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75348)
 
@@ -4303,7 +4303,7 @@ STBIDEF int stbi_zlib_decode_buffer ( char * obuffer , int olen , const char * i
 **Форма вызова [`stbi_zlib_decode_buffer`](../image.lm2#L74862):**
 
 ```lm2
-image\stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+image.stb\stbi_zlib_decode_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
 Источник: [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-596) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
@@ -4333,7 +4333,7 @@ STBIDEF char * stbi_zlib_decode_malloc ( const char * buffer , int len , int * o
 **Форма вызова [`stbi_zlib_decode_malloc`](../image.lm2#L74273):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
+image.stb\stbi_zlib_decode_malloc(input_buffer input_len input_outlen)
 ```
 
 Источник: [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-595) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
@@ -4366,7 +4366,7 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize ( const char * buffer , int len
 **Форма вызова [`stbi_zlib_decode_malloc_guesssize`](../image.lm2#L74242):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
+image.stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial_size input_outlen)
 ```
 
 <a id="worked-capi_ea955e0063a4c42e"></a>
@@ -4375,13 +4375,13 @@ image\stb\stbi_zlib_decode_malloc_guesssize(input_buffer input_len input_initial
 Сохраним адрес, возвращённый `stbi_zlib_decode_malloc_guesssize`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char image\stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
+address :@char image.stb\stbi_zlib_decode_malloc_guesssize(buffer len initial_size outlen)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [stb_image.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4600) · [Адаптер LMX: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
+**Реализация в заголовке:** [stb_image.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4600) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
 
 Источник: [stb_image.h:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-591) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231) · [stb_image.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-593) · [LMX adapter: image.lm2:74231](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74231)
 
@@ -4412,10 +4412,10 @@ STBIDEF char * stbi_zlib_decode_malloc_guesssize_headerflag ( const char * buffe
 **Форма вызова [`stbi_zlib_decode_malloc_guesssize_headerflag`](../image.lm2#L74259):**
 
 ```lm2
-image\stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
+image.stb\stbi_zlib_decode_malloc_guesssize_headerflag(input_buffer input_len input_initial_size input_outlen input_parse_header)
 ```
 
-**Реализация в заголовке:** [stb_image.h:4621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4621) · [Адаптер LMX: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
+**Реализация в заголовке:** [stb_image.h:4621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4621) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
 
 Источник: [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247) · [stb_image.h:594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-594) · [LMX adapter: image.lm2:74247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74247)
 
@@ -4445,10 +4445,10 @@ STBIDEF int stbi_zlib_decode_noheader_buffer ( char * obuffer , int olen , const
 **Форма вызова [`stbi_zlib_decode_noheader_buffer`](../image.lm2#L74870):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
+image.stb\stbi_zlib_decode_noheader_buffer(input_obuffer input_olen input_ibuffer input_ilen)
 ```
 
-**Реализация в заголовке:** [stb_image.h:4664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4664) · [Адаптер LMX: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
+**Реализация в заголовке:** [stb_image.h:4664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-4664) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
 
 Источник: [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851) · [stb_image.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-599) · [LMX adapter: image.lm2:74851](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74851)
 
@@ -4477,7 +4477,7 @@ STBIDEF char * stbi_zlib_decode_noheader_malloc ( const char * buffer , int len 
 **Форма вызова [`stbi_zlib_decode_noheader_malloc`](../image.lm2#L74280):**
 
 ```lm2
-image\stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
+image.stb\stbi_zlib_decode_noheader_malloc(input_buffer input_len input_outlen)
 ```
 
 Источник: [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264) · [stb_image.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=ru#line-598) · [LMX adapter: image.lm2:74264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74264)
@@ -4507,7 +4507,7 @@ STBIRDEF int stbir_build_samplers ( STBIR_RESIZE * resize )
 **Форма вызова [`stbir_build_samplers`](../image.lm2#L76105):**
 
 ```lm2
-image\stb\stbir_build_samplers(input_resize)
+image.stb\stbir_build_samplers(input_resize)
 ```
 
 <a id="worked-capi_3af6b0963c29cc16"></a>
@@ -4516,7 +4516,7 @@ image\stb\stbir_build_samplers(input_resize)
 Сверим ответ `stbir_build_samplers` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image\stb\stbir_build_samplers(resize), matches := observed = expected
+int: observed := image.stb\stbir_build_samplers(resize), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4533,7 +4533,7 @@ int: observed := image\stb\stbir_build_samplers(resize), matches := observed = e
 
 </details>
 
-**Реализация в заголовке:** [stb_image_resize2.h:10019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
+**Реализация в заголовке:** [stb_image_resize2.h:10019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10019) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
 Источник: [stb_image_resize2.h:746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-746) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099) · [stb_image_resize2.h:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-757) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
@@ -4563,7 +4563,7 @@ STBIRDEF int stbir_build_samplers_with_splits ( STBIR_RESIZE * resize , int try_
 **Форма вызова [`stbir_build_samplers_with_splits`](../image.lm2#L74659):**
 
 ```lm2
-image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
+image.stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 ```
 
 <details>
@@ -4576,7 +4576,7 @@ image\stb\stbir_build_samplers_with_splits(input_resize input_try_splits)
 
 </details>
 
-**Реализация в заголовке:** [stb_image_resize2.h:10003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003) · [Адаптер LMX: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
+**Реализация в заголовке:** [stb_image_resize2.h:10003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10003) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
 
 Источник: [stb_image_resize2.h:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-768) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649) · [stb_image_resize2.h:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-781) · [LMX adapter: image.lm2:74649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74649)
 
@@ -4603,10 +4603,10 @@ STBIRDEF void stbir_free_samplers ( STBIR_RESIZE * resize )
 **Форма вызова [`stbir_free_samplers`](../image.lm2#L76119):**
 
 ```lm2
-image\stb\stbir_free_samplers(input_resize)
+image.stb\stbir_free_samplers(input_resize)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993) · [Адаптер LMX: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
+**Реализация в заголовке:** [stb_image_resize2.h:9993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9993) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
 
 Источник: [stb_image_resize2.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-759) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114) · [stb_image_resize2.h:760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-760) · [LMX adapter: image.lm2:76114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76114)
 
@@ -4646,10 +4646,10 @@ STBIRDEF void * stbir_resize ( const void * input_pixels , int input_w , int inp
 **Форма вызова [`stbir_resize`](../image.lm2#L74453):**
 
 ```lm2
-image\stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
+image.stb\stbir_resize(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type input_edge input_filter)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186) · [Адаптер LMX: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
+**Реализация в заголовке:** [stb_image_resize2.h:10186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10186) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
 
 Источник: [stb_image_resize2.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-601) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427) · [stb_image_resize2.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-602) · [LMX adapter: image.lm2:74427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74427)
 
@@ -4677,10 +4677,10 @@ STBIRDEF void stbir_resize_build_profile_info ( STBIR_PROFILE_INFO * out_info , 
 **Форма вызова [`stbir_resize_build_profile_info`](../image.lm2#L74566):**
 
 ```lm2
-image\stb\stbir_resize_build_profile_info(input_out_info input_resize)
+image.stb\stbir_resize_build_profile_info(input_out_info input_resize)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
+**Реализация в заголовке:** [stb_image_resize2.h:10198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10198) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
 Источник: [stb_image_resize2.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-875) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-876) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
@@ -4707,7 +4707,7 @@ STBIRDEF int stbir_resize_extended ( STBIR_RESIZE * resize )
 **Форма вызова [`stbir_resize_extended`](../image.lm2#L76110):**
 
 ```lm2
-image\stb\stbir_resize_extended(input_resize)
+image.stb\stbir_resize_extended(input_resize)
 ```
 
 <a id="worked-capi_e256e4651278c9a2"></a>
@@ -4716,12 +4716,12 @@ image\stb\stbir_resize_extended(input_resize)
 Сверим ответ `stbir_resize_extended` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image\stb\stbir_resize_extended(resize), matches := observed = expected
+int: observed := image.stb\stbir_resize_extended(resize), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [stb_image_resize2.h:10024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10024) · [Адаптер LMX: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
+**Реализация в заголовке:** [stb_image_resize2.h:10024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10024) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
 Источник: [stb_image_resize2.h:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-765) · [LMX adapter: image.lm2:76099](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76099)
 
@@ -4749,10 +4749,10 @@ STBIRDEF void stbir_resize_extended_profile_info ( STBIR_PROFILE_INFO * out_info
 **Форма вызова [`stbir_resize_extended_profile_info`](../image.lm2#L74573):**
 
 ```lm2
-image\stb\stbir_resize_extended_profile_info(input_out_info input_resize)
+image.stb\stbir_resize_extended_profile_info(input_out_info input_resize)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250) · [Адаптер LMX: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
+**Реализация в заголовке:** [stb_image_resize2.h:10250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10250) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
 Источник: [stb_image_resize2.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-878) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559) · [stb_image_resize2.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-879) · [LMX adapter: image.lm2:74559](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74559)
 
@@ -4783,7 +4783,7 @@ STBIRDEF int stbir_resize_extended_split ( STBIR_RESIZE * resize , int split_sta
 **Форма вызова [`stbir_resize_extended_split`](../image.lm2#L74674):**
 
 ```lm2
-image\stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
+image.stb\stbir_resize_extended_split(input_resize input_split_start input_split_count)
 ```
 
 <details>
@@ -4796,7 +4796,7 @@ image\stb\stbir_resize_extended_split(input_resize input_split_start input_split
 
 </details>
 
-**Реализация в заголовке:** [stb_image_resize2.h:10062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062) · [Адаптер LMX: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
+**Реализация в заголовке:** [stb_image_resize2.h:10062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10062) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
 
 Источник: [stb_image_resize2.h:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-783) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664) · [stb_image_resize2.h:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-794) · [LMX adapter: image.lm2:74664](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74664)
 
@@ -4831,10 +4831,10 @@ STBIRDEF float * stbir_resize_float_linear ( const float * input_pixels , int in
 **Форма вызова [`stbir_resize_float_linear`](../image.lm2#L74384):**
 
 ```lm2
-image\stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_float_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176) · [Адаптер LMX: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
+**Реализация в заголовке:** [stb_image_resize2.h:10176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10176) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
 
 Источник: [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365) · [stb_image_resize2.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-549) · [LMX adapter: image.lm2:74365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74365)
 
@@ -4871,7 +4871,7 @@ STBIRDEF void stbir_resize_init ( STBIR_RESIZE * resize , const void * input_pix
 **Форма вызова [`stbir_resize_init`](../image.lm2#L74616):**
 
 ```lm2
-image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
+image.stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_layout input_data_type)
 ```
 
 <details>
@@ -4881,7 +4881,7 @@ image\stb\stbir_resize_init(input_resize input_input_pixels input_input_w input_
 
 </details>
 
-**Реализация в заголовке:** [stb_image_resize2.h:9731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731) · [Адаптер LMX: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
+**Реализация в заголовке:** [stb_image_resize2.h:9731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9731) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
 
 Источник: [stb_image_resize2.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-684) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-688) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-689) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593) · [stb_image_resize2.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-690) · [LMX adapter: image.lm2:74593](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74593)
 
@@ -4911,10 +4911,10 @@ STBIRDEF void stbir_resize_split_profile_info ( STBIR_PROFILE_INFO * out_info , 
 **Форма вызова [`stbir_resize_split_profile_info`](../image.lm2#L74588):**
 
 ```lm2
-image\stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
+image.stb\stbir_resize_split_profile_info(input_out_info input_resize input_split_start input_split_num)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212) · [Адаптер LMX: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
+**Реализация в заголовке:** [stb_image_resize2.h:10212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10212) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
 
 Источник: [stb_image_resize2.h:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-881) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578) · [stb_image_resize2.h:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-882) · [LMX adapter: image.lm2:74578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74578)
 
@@ -4949,10 +4949,10 @@ STBIRDEF unsigned char * stbir_resize_uint8_linear ( const unsigned char * input
 **Форма вызова [`stbir_resize_uint8_linear`](../image.lm2#L74408):**
 
 ```lm2
-image\stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_uint8_linear(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:10157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
+**Реализация в заголовке:** [stb_image_resize2.h:10157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10157) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
 Источник: [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-545) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
@@ -4989,7 +4989,7 @@ STBIRDEF unsigned char * stbir_resize_uint8_srgb ( const unsigned char * input_p
 **Форма вызова [`stbir_resize_uint8_srgb`](../image.lm2#L74422):**
 
 ```lm2
-image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
+image.stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h input_input_stride_in_bytes input_output_pixels input_output_w input_output_h input_output_stride_in_bytes input_pixel_type)
 ```
 
 <details>
@@ -5000,7 +5000,7 @@ image\stb\stbir_resize_uint8_srgb(input_input_pixels input_input_w input_input_h
 
 </details>
 
-**Реализация в заголовке:** [stb_image_resize2.h:10166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166) · [Адаптер LMX: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
+**Реализация в заголовке:** [stb_image_resize2.h:10166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-10166) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
 Источник: [stb_image_resize2.h:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-535) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389) · [stb_image_resize2.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-541) · [LMX adapter: image.lm2:74389](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74389)
 
@@ -5029,10 +5029,10 @@ STBIRDEF void stbir_set_buffer_ptrs ( STBIR_RESIZE * resize , const void * input
 **Форма вызова [`stbir_set_buffer_ptrs`](../image.lm2#L74633):**
 
 ```lm2
-image\stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
+image.stb\stbir_set_buffer_ptrs(input_resize input_input_pixels input_input_stride_in_bytes input_output_pixels input_output_stride_in_bytes)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777) · [Адаптер LMX: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
+**Реализация в заголовке:** [stb_image_resize2.h:9777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9777) · [LMX adapter: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
 
 Источник: [stb_image_resize2.h:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-700) · [LMX adapter: image.lm2:74621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74621)
 
@@ -5059,10 +5059,10 @@ STBIRDEF void stbir_set_datatypes ( STBIR_RESIZE * resize , stbir_datatype input
 **Форма вызова [`stbir_set_datatypes`](../image.lm2#L74776):**
 
 ```lm2
-image\stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
+image.stb\stbir_set_datatypes(input_resize input_input_type input_output_type)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750) · [Адаптер LMX: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
+**Реализация в заголовке:** [stb_image_resize2.h:9750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9750) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
 
 Источник: [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769) · [stb_image_resize2.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-697) · [LMX adapter: image.lm2:74769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74769)
 
@@ -5091,10 +5091,10 @@ STBIRDEF int stbir_set_edgemodes ( STBIR_RESIZE * resize , stbir_edge horizontal
 **Форма вызова [`stbir_set_edgemodes`](../image.lm2#L74789):**
 
 ```lm2
-image\stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
+image.stb\stbir_set_edgemodes(input_resize input_horizontal_edge input_vertical_edge)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788) · [Адаптер LMX: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
+**Реализация в заголовке:** [stb_image_resize2.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9788) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
 
 Источник: [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781) · [stb_image_resize2.h:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-710) · [LMX adapter: image.lm2:74781](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74781)
 
@@ -5127,10 +5127,10 @@ STBIRDEF int stbir_set_filter_callbacks ( STBIR_RESIZE * resize , stbir__kernel_
 **Форма вызова [`stbir_set_filter_callbacks`](../image.lm2#L74751):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
+image.stb\stbir_set_filter_callbacks(input_resize input_horizontal_filter input_horizontal_support input_vertical_filter input_vertical_support)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824) · [Адаптер LMX: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
+**Реализация в заголовке:** [stb_image_resize2.h:9824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9824) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
 
 Источник: [stb_image_resize2.h:734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-734) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736) · [stb_image_resize2.h:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-735) · [LMX adapter: image.lm2:74736](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74736)
 
@@ -5163,10 +5163,10 @@ STBIRDEF int stbir_set_filter_callbacks_new ( STBIR_RESIZE * resize , stbir__ker
 **Форма вызова [`stbir_set_filter_callbacks_new`](../image.lm2#L74731):**
 
 ```lm2
-image\stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
+image.stb\stbir_set_filter_callbacks_new(input_resize input_horizontal_filter input_horizontal_support input_horizontal_radius input_vertical_filter input_vertical_support input_vertical_radius)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804) · [Адаптер LMX: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
+**Реализация в заголовке:** [stb_image_resize2.h:9804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9804) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
 
 Источник: [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714) · [stb_image_resize2.h:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-732) · [LMX adapter: image.lm2:74714](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74714)
 
@@ -5195,10 +5195,10 @@ STBIRDEF int stbir_set_filters ( STBIR_RESIZE * resize , stbir_filter horizontal
 **Форма вызова [`stbir_set_filters`](../image.lm2#L74802):**
 
 ```lm2
-image\stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
+image.stb\stbir_set_filters(input_resize input_horizontal_filter input_vertical_filter)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796) · [Адаптер LMX: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
+**Реализация в заголовке:** [stb_image_resize2.h:9796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9796) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
 
 Источник: [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794) · [stb_image_resize2.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-712) · [LMX adapter: image.lm2:74794](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74794)
 
@@ -5229,10 +5229,10 @@ STBIRDEF int stbir_set_input_subrect ( STBIR_RESIZE * resize , stbir_real s0 , s
 **Форма вызова [`stbir_set_input_subrect`](../image.lm2#L74830):**
 
 ```lm2
-image\stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
+image.stb\stbir_set_input_subrect(input_resize input_s0 input_t0 input_s1 input_t1)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856) · [Адаптер LMX: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
+**Реализация в заголовке:** [stb_image_resize2.h:9856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9856) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
 
 Источник: [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820) · [stb_image_resize2.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-738) · [LMX adapter: image.lm2:74820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74820)
 
@@ -5260,10 +5260,10 @@ STBIRDEF int stbir_set_non_pm_alpha_speed_over_quality ( STBIR_RESIZE * resize ,
 **Форма вызова [`stbir_set_non_pm_alpha_speed_over_quality`](../image.lm2#L74645):**
 
 ```lm2
-image\stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
+image.stb\stbir_set_non_pm_alpha_speed_over_quality(input_resize input_non_pma_alpha_speed_over_quality)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849) · [Адаптер LMX: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
+**Реализация в заголовке:** [stb_image_resize2.h:9849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9849) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
 
 Источник: [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638) · [stb_image_resize2.h:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-745) · [LMX adapter: image.lm2:74638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74638)
 
@@ -5294,10 +5294,10 @@ STBIRDEF int stbir_set_output_pixel_subrect ( STBIR_RESIZE * resize , int subx ,
 **Форма вызова [`stbir_set_output_pixel_subrect`](../image.lm2#L74689):**
 
 ```lm2
-image\stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+image.stb\stbir_set_output_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
+**Реализация в заголовке:** [stb_image_resize2.h:9876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9876) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
 Источник: [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-739) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
@@ -5324,10 +5324,10 @@ STBIRDEF void stbir_set_pixel_callbacks ( STBIR_RESIZE * resize , stbir_input_ca
 **Форма вызова [`stbir_set_pixel_callbacks`](../image.lm2#L74764):**
 
 ```lm2
-image\stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
+image.stb\stbir_set_pixel_callbacks(input_resize input_input_cb input_output_cb)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758) · [Адаптер LMX: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
+**Реализация в заголовке:** [stb_image_resize2.h:9758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9758) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
 
 Источник: [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756) · [stb_image_resize2.h:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-698) · [LMX adapter: image.lm2:74756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74756)
 
@@ -5356,10 +5356,10 @@ STBIRDEF int stbir_set_pixel_layouts ( STBIR_RESIZE * resize , stbir_pixel_layou
 **Форма вызова [`stbir_set_pixel_layouts`](../image.lm2#L74815):**
 
 ```lm2
-image\stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
+image.stb\stbir_set_pixel_layouts(input_resize input_input_pixel_layout input_output_pixel_layout)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840) · [Адаптер LMX: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
+**Реализация в заголовке:** [stb_image_resize2.h:9840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9840) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
 
 Источник: [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807) · [stb_image_resize2.h:709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-709) · [LMX adapter: image.lm2:74807](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74807)
 
@@ -5390,10 +5390,10 @@ STBIRDEF int stbir_set_pixel_subrect ( STBIR_RESIZE * resize , int subx , int su
 **Форма вызова [`stbir_set_pixel_subrect`](../image.lm2#L74698):**
 
 ```lm2
-image\stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
+image.stb\stbir_set_pixel_subrect(input_resize input_subx input_suby input_subw input_subh)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891) · [Адаптер LMX: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
+**Реализация в заголовке:** [stb_image_resize2.h:9891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9891) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
 Источник: [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679) · [stb_image_resize2.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-737) · [LMX adapter: image.lm2:74679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74679)
 
@@ -5419,10 +5419,10 @@ STBIRDEF void stbir_set_user_data ( STBIR_RESIZE * resize , void * user_data )
 **Форма вызова [`stbir_set_user_data`](../image.lm2#L74709):**
 
 ```lm2
-image\stb\stbir_set_user_data(input_resize input_user_data)
+image.stb\stbir_set_user_data(input_resize input_user_data)
 ```
 
-**Реализация в заголовке:** [stb_image_resize2.h:9770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770) · [Адаптер LMX: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
+**Реализация в заголовке:** [stb_image_resize2.h:9770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-9770) · [LMX adapter: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
 
 Источник: [stb_image_resize2.h:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_resize2.h&lang=ru#line-699) · [LMX adapter: image.lm2:74703](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74703)
 
@@ -5451,7 +5451,7 @@ STBIWDEF int stbiw_convert_wchar_to_utf8 ( char * buffer , size_t bufferlen , co
 **Форма вызова [`stbiw_convert_wchar_to_utf8`](../image.lm2#L74891):**
 
 ```lm2
-image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+image.stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 ```
 
 <a id="worked-capi_75c40c0af4d9dd45"></a>
@@ -5461,13 +5461,13 @@ image\stb\stbiw_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
 
 ```lm2
 int:
-    observed := image\stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
+    observed := image.stb\stbiw_convert_wchar_to_utf8(buffer bufferlen input)
     matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [stb_image_write.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-338) · [Адаптер LMX: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
+**Реализация в заголовке:** [stb_image_write.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-338) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
 Источник: [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875) · [stb_image_write.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image_write.h&lang=ru#line-210) · [LMX adapter: image.lm2:74875](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74875)
 
@@ -5496,10 +5496,10 @@ STBRP_DEF void stbrp_init_target ( stbrp_context * context , int width , int hei
 **Форма вызова [`stbrp_init_target`](../image.lm2#L75496):**
 
 ```lm2
-image\stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
+image.stb\stbrp_init_target(input_context input_width input_height input_nodes input_num_nodes)
 ```
 
-**Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_truetype.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032) · [Адаптер LMX: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
+**Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-262) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_truetype.h:4032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4032) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
 
 Источник: [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485) · [stb_rect_pack.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-131) · [LMX adapter: image.lm2:75485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75485)
 
@@ -5530,10 +5530,10 @@ STBRP_DEF int stbrp_pack_rects ( stbrp_context * context , stbrp_rect * rects , 
 **Форма вызова [`stbrp_pack_rects`](../image.lm2#L75511):**
 
 ```lm2
-image\stb\stbrp_pack_rects(input_context input_rects input_num_rects)
+image.stb\stbrp_pack_rects(input_context input_rects input_num_rects)
 ```
 
-**Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_truetype.h:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043) · [Адаптер LMX: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
+**Реализация в заголовке — варианты исходников:** [stb_rect_pack.h:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-547) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_truetype.h:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4043) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
 
 Источник: [stb_rect_pack.h:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-89) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501) · [stb_rect_pack.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-91) · [LMX adapter: image.lm2:75501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75501)
 
@@ -5551,9 +5551,9 @@ include: "../bindings/image.lm2"
 StbPackAtlas:
     return: int
     run:
-        context :image\stb\stbrp_context
-        nodes :[8]image\stb\stbrp_node
-        items :[4]image\stb\stbrp_rect
+        context :image.stb\stbrp_context
+        nodes :[8]image.stb\stbrp_node
+        items :[4]image.stb\stbrp_rect
         i :int 0
         while: i < 4
             items[i]\id := i
@@ -5563,8 +5563,8 @@ StbPackAtlas:
                 items[i]\w := 8
                 items[i]\h := 2
             i += 1
-        image\stbrp_init_target(@context 8 8 @nodes[0] 8)
-        if: image\stbrp_pack_rects(@context @items[0] 4) != 1
+        image.stbrp_init_target(@context 8 8 @nodes[0] 8)
+        if: image.stbrp_pack_rects(@context @items[0] 4) != 1
             return: 1
         i := 0
         while: i < 4
@@ -5607,7 +5607,7 @@ STBRP_DEF void stbrp_setup_allow_out_of_mem ( stbrp_context * context , int allo
 **Форма вызова [`stbrp_setup_allow_out_of_mem`](../image.lm2#L75468):**
 
 ```lm2
-image\stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
+image.stb\stbrp_setup_allow_out_of_mem(input_context input_allow_out_of_mem)
 ```
 
 <details>
@@ -5627,7 +5627,7 @@ function "shutdown" нет. memory 'nodes' должна оставаться д�
 
 </details>
 
-**Реализация в заголовке:** [stb_rect_pack.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242) · [Адаптер LMX: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
+**Реализация в заголовке:** [stb_rect_pack.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-242) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
 
 Источник: [stb_rect_pack.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-132) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460) · [stb_rect_pack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-152) · [LMX adapter: image.lm2:75460](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75460)
 
@@ -5655,7 +5655,7 @@ STBRP_DEF void stbrp_setup_heuristic ( stbrp_context * context , int heuristic )
 **Форма вызова [`stbrp_setup_heuristic`](../image.lm2#L75480):**
 
 ```lm2
-image\stb\stbrp_setup_heuristic(input_context input_heuristic)
+image.stb\stbrp_setup_heuristic(input_context input_heuristic)
 ```
 
 <a id="worked-capi_00aefcbf38860088"></a>
@@ -5665,13 +5665,13 @@ image\stb\stbrp_setup_heuristic(input_context input_heuristic)
 
 ```lm2
 if: settingsChanged
-    image\stb\stbrp_setup_heuristic(context heuristic)
+    image.stb\stbrp_setup_heuristic(context heuristic)
     settingsChanged := 0
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-**Реализация в заголовке:** [stb_rect_pack.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-230) · [Адаптер LMX: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
+**Реализация в заголовке:** [stb_rect_pack.h:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-230) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
 
 Источник: [stb_rect_pack.h:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-153) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472) · [stb_rect_pack.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_rect_pack.h&lang=ru#line-158) · [LMX adapter: image.lm2:75472](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75472)
 
@@ -5697,10 +5697,10 @@ extern void stbsp_set_separators ( char comma , char period )
 **Форма вызова [`stbsp_set_separators`](../text.lm2#L9270):**
 
 ```lm2
-text\stb\stbsp_set_separators(input_comma input_period)
+text.stb\stbsp_set_separators(input_comma input_period)
 ```
 
-**Реализация в заголовке:** [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [Адаптер LMX: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
+**Реализация в заголовке:** [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
 
 Источник: [stb_sprintf.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-214) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265) · [stb_sprintf.h:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-274) · [LMX adapter: text.lm2:9265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9265)
 
@@ -5791,10 +5791,10 @@ extern int stbsp_vsnprintf ( char * buf , int count , char const * fmt , va_list
 **Форма вызова [`stbsp_vsnprintf`](../text.lm2#L9318):**
 
 ```lm2
-text\stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
+text.stb\stbsp_vsnprintf(input_buf input_count input_fmt input_va)
 ```
 
-**Реализация в заголовке:** [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [Адаптер LMX: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
+**Реализация в заголовке:** [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
 Источник: [stb_sprintf.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-209) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307) · [stb_sprintf.h:1430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1430) · [LMX adapter: text.lm2:9307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9307)
 
@@ -5823,10 +5823,10 @@ extern int stbsp_vsprintf ( char * buf , char const * fmt , va_list va )
 **Форма вызова [`stbsp_vsprintf`](../text.lm2#L9302):**
 
 ```lm2
-text\stb\stbsp_vsprintf(input_buf input_fmt input_va)
+text.stb\stbsp_vsprintf(input_buf input_fmt input_va)
 ```
 
-**Реализация в заголовке:** [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [Адаптер LMX: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
+**Реализация в заголовке:** [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
 
 Источник: [stb_sprintf.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-208) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293) · [stb_sprintf.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-1472) · [LMX adapter: text.lm2:9293](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9293)
 
@@ -5857,10 +5857,10 @@ extern int stbsp_vsprintfcb ( STBSP_SPRINTFCB * callback , void * user , char * 
 **Форма вызова [`stbsp_vsprintfcb`](../text.lm2#L9288):**
 
 ```lm2
-text\stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
+text.stb\stbsp_vsprintfcb(input_callback input_user input_buf input_fmt input_va)
 ```
 
-**Реализация в заголовке:** [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [Адаптер LMX: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
+**Реализация в заголовке:** [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
 
 Источник: [stb_sprintf.h:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-213) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275) · [stb_sprintf.h:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_sprintf.h&lang=ru#line-349) · [LMX adapter: text.lm2:9275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-9275)
 
@@ -5886,10 +5886,10 @@ extern void stbte_action ( stbte_tilemap * tm , enum stbte_action act )
 **Форма вызова [`stbte_action`](../image.lm2#L75540):**
 
 ```lm2
-image\stb\stbte_action(input_tm input_act)
+image.stb\stbte_action(input_tm input_act)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [Адаптер LMX: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4083) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
 
 Источник: [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534) · [stb_tilemap_editor.h:438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-438) · [LMX adapter: image.lm2:75534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75534)
 
@@ -5916,10 +5916,10 @@ extern void stbte_clear_map ( stbte_tilemap * tm )
 **Форма вызова [`stbte_clear_map`](../image.lm2#L76191):**
 
 ```lm2
-image\stb\stbte_clear_map(input_tm)
+image.stb\stbte_clear_map(input_tm)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1213) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
 Источник: [stb_tilemap_editor.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-467) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-470) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
@@ -5953,7 +5953,7 @@ extern stbte_tilemap * stbte_create_map ( int map_x , int map_y , int map_layers
 **Форма вызова [`stbte_create_map`](../image.lm2#L73995):**
 
 ```lm2
-image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
+image.stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacing_x input_spacing_y input_max_tiles)
 ```
 
 <details>
@@ -5963,7 +5963,7 @@ image\stb\stbte_create_map(input_map_x input_map_y input_map_layers input_spacin
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [Адаптер LMX: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1007) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
 
 Источник: [stb_tilemap_editor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-362) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984) · [stb_tilemap_editor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-367) · [LMX adapter: image.lm2:73984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73984)
 
@@ -5993,7 +5993,7 @@ extern void stbte_define_tile ( stbte_tilemap * tm , unsigned short id , unsigne
 **Форма вызова [`stbte_define_tile`](../image.lm2#L75773):**
 
 ```lm2
-image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
+image.stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 ```
 
 <details>
@@ -6005,7 +6005,7 @@ image\stb\stbte_define_tile(input_tm input_id input_layermask input_category)
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [Адаптер LMX: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1102) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
 
 Источник: [stb_tilemap_editor.h:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-368) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759) · [stb_tilemap_editor.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-378) · [LMX adapter: image.lm2:75759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75759)
 
@@ -6032,7 +6032,7 @@ extern void stbte_draw ( stbte_tilemap * tm )
 **Форма вызова [`stbte_draw`](../image.lm2#L76197):**
 
 ```lm2
-image\stb\stbte_draw(input_tm)
+image.stb\stbte_draw(input_tm)
 ```
 
 <details>
@@ -6044,7 +6044,7 @@ image\stb\stbte_draw(input_tm)
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [Адаптер LMX: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4053) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
 Источник: [stb_tilemap_editor.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-388) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186) · [stb_tilemap_editor.h:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-396) · [LMX adapter: image.lm2:76186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76186)
 
@@ -6073,7 +6073,7 @@ extern void stbte_get_dimensions ( stbte_tilemap * tm , int * max_x , int * max_
 **Форма вызова [`stbte_get_dimensions`](../image.lm2#L75742):**
 
 ```lm2
-image\stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
+image.stb\stbte_get_dimensions(input_tm input_max_x input_max_y)
 ```
 
 <details>
@@ -6085,7 +6085,7 @@ format файла редактора не существует. Вам прид�
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [Адаптер LMX: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1135) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
 
 Источник: [stb_tilemap_editor.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-440) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734) · [stb_tilemap_editor.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-451) · [LMX adapter: image.lm2:75734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75734)
 
@@ -6116,10 +6116,10 @@ extern void stbte_get_link ( stbte_tilemap * tm , int x , int y , int * destx , 
 **Форма вызова [`stbte_get_link`](../image.lm2#L75729):**
 
 ```lm2
-image\stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
+image.stb\stbte_get_link(input_tm input_x input_y input_destx input_desty)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [Адаптер LMX: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1157) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
 
 Источник: [stb_tilemap_editor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-459) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717) · [stb_tilemap_editor.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-463) · [LMX adapter: image.lm2:75717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75717)
 
@@ -6150,10 +6150,10 @@ extern float * stbte_get_properties ( stbte_tilemap * tm , int x , int y )
 **Форма вызова [`stbte_get_properties`](../image.lm2#L75594):**
 
 ```lm2
-image\stb\stbte_get_properties(input_tm input_x input_y)
+image.stb\stbte_get_properties(input_tm input_x input_y)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [Адаптер LMX: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1149) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
 
 Источник: [stb_tilemap_editor.h:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-455) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584) · [stb_tilemap_editor.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-458) · [LMX adapter: image.lm2:75584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75584)
 
@@ -6184,10 +6184,10 @@ extern short * stbte_get_tile ( stbte_tilemap * tm , int x , int y )
 **Форма вызова [`stbte_get_tile`](../image.lm2#L75607):**
 
 ```lm2
-image\stb\stbte_get_tile(input_tm input_x input_y)
+image.stb\stbte_get_tile(input_tm input_x input_y)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [Адаптер LMX: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1141) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
 
 Источник: [stb_tilemap_editor.h:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-452) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598) · [stb_tilemap_editor.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-454) · [LMX adapter: image.lm2:75598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75598)
 
@@ -6218,10 +6218,10 @@ extern void stbte_mouse_button ( stbte_tilemap * tm , int x , int y , int right 
 **Форма вызова [`stbte_mouse_button`](../image.lm2#L75695):**
 
 ```lm2
-image\stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
+image.stb\stbte_mouse_button(input_tm input_x input_y input_right input_down input_shifted input_scrollkey)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [Адаптер LMX: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4067) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
 
 Источник: [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684) · [stb_tilemap_editor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-411) · [LMX adapter: image.lm2:75684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75684)
 
@@ -6252,10 +6252,10 @@ extern void stbte_mouse_move ( stbte_tilemap * tm , int x , int y , int shifted 
 **Форма вызова [`stbte_mouse_move`](../image.lm2#L75679):**
 
 ```lm2
-image\stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
+image.stb\stbte_mouse_move(input_tm input_x input_y input_shifted input_scrollkey)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [Адаптер LMX: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4059) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
 
 Источник: [stb_tilemap_editor.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-409) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669) · [stb_tilemap_editor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-410) · [LMX adapter: image.lm2:75669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75669)
 
@@ -6287,7 +6287,7 @@ extern void stbte_mouse_sdl ( stbte_tilemap * tm , const void * sdl_event , floa
 **Форма вызова [`stbte_mouse_sdl`](../image.lm2#L75529):**
 
 ```lm2
-image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
+image.stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale input_xoffset input_yoffset)
 ```
 
 <details>
@@ -6300,7 +6300,7 @@ image\stb\stbte_mouse_sdl(input_tm input_sdl_event input_xscale input_yscale inp
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [Адаптер LMX: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4114) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
 
 Источник: [stb_tilemap_editor.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-400) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516) · [stb_tilemap_editor.h:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-407) · [LMX adapter: image.lm2:75516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75516)
 
@@ -6328,10 +6328,10 @@ extern void stbte_mouse_wheel ( stbte_tilemap * tm , int x , int y , int vscroll
 **Форма вызова [`stbte_mouse_wheel`](../image.lm2#L75620):**
 
 ```lm2
-image\stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
+image.stb\stbte_mouse_wheel(input_tm input_x input_y input_vscroll)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [Адаптер LMX: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4078) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
 
 Источник: [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612) · [stb_tilemap_editor.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-412) · [LMX adapter: image.lm2:75612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75612)
 
@@ -6359,7 +6359,7 @@ extern void stbte_set_background_tile ( stbte_tilemap * tm , short id )
 **Форма вызова [`stbte_set_background_tile`](../image.lm2#L75754):**
 
 ```lm2
-image\stb\stbte_set_background_tile(input_tm input_id)
+image.stb\stbte_set_background_tile(input_tm input_id)
 ```
 
 <details>
@@ -6371,7 +6371,7 @@ image\stb\stbte_set_background_tile(input_tm input_id)
 
 </details>
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [Адаптер LMX: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1067) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
 
 Источник: [stb_tilemap_editor.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-481) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747) · [stb_tilemap_editor.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-489) · [LMX adapter: image.lm2:75747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75747)
 
@@ -6400,10 +6400,10 @@ extern void stbte_set_dimensions ( stbte_tilemap * tm , int max_x , int max_y )
 **Форма вызова [`stbte_set_dimensions`](../image.lm2#L75580):**
 
 ```lm2
-image\stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
+image.stb\stbte_set_dimensions(input_tm input_max_x input_max_y)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [Адаптер LMX: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1203) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
 
 Источник: [stb_tilemap_editor.h:1200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1200) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571) · [stb_tilemap_editor.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-466) · [LMX adapter: image.lm2:75571](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75571)
 
@@ -6433,10 +6433,10 @@ extern void stbte_set_display ( int x0 , int y0 , int x1 , int y1 )
 **Форма вызова [`stbte_set_display`](../image.lm2#L74059):**
 
 ```lm2
-image\stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
+image.stb\stbte_set_display(input_x0 input_y0 input_x1 input_y1)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [Адаптер LMX: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1094) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
 
 Источник: [stb_tilemap_editor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-379) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048) · [stb_tilemap_editor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-387) · [LMX adapter: image.lm2:74048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-74048)
 
@@ -6465,10 +6465,10 @@ extern void stbte_set_layername ( stbte_tilemap * tm , int layer , const char * 
 **Форма вызова [`stbte_set_layername`](../image.lm2#L75566):**
 
 ```lm2
-image\stb\stbte_set_layername(input_tm input_layer input_layername)
+image.stb\stbte_set_layername(input_tm input_layer input_layername)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [Адаптер LMX: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1123) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
 
 Источник: [stb_tilemap_editor.h:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-498) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556) · [stb_tilemap_editor.h:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-501) · [LMX adapter: image.lm2:75556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75556)
 
@@ -6499,10 +6499,10 @@ extern void stbte_set_link ( stbte_tilemap * tm , int x , int y , int destx , in
 **Форма вызова [`stbte_set_link`](../image.lm2#L75665):**
 
 ```lm2
-image\stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
+image.stb\stbte_set_link(input_tm input_x input_y input_destx input_desty)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [Адаптер LMX: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1190) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
 
 Источник: [stb_tilemap_editor.h:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-478) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655) · [stb_tilemap_editor.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-480) · [LMX adapter: image.lm2:75655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75655)
 
@@ -6533,10 +6533,10 @@ extern void stbte_set_property ( stbte_tilemap * tm , int x , int y , int n , fl
 **Форма вызова [`stbte_set_property`](../image.lm2#L75636):**
 
 ```lm2
-image\stb\stbte_set_property(input_tm input_x input_y input_n input_val)
+image.stb\stbte_set_property(input_tm input_x input_y input_n input_val)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [Адаптер LMX: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1174) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
 
 Источник: [stb_tilemap_editor.h:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-475) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625) · [stb_tilemap_editor.h:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-477) · [LMX adapter: image.lm2:75625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75625)
 
@@ -6564,7 +6564,7 @@ extern void stbte_set_sidewidths ( int left , int right )
 **Форма вызова [`stbte_set_sidewidths`](../image.lm2#L73980):**
 
 ```lm2
-image\stb\stbte_set_sidewidths(input_left input_right)
+image.stb\stbte_set_sidewidths(input_left input_right)
 ```
 
 <a id="worked-capi_eeac7db476c9d225"></a>
@@ -6574,13 +6574,13 @@ image\stb\stbte_set_sidewidths(input_left input_right)
 
 ```lm2
 if: settingsChanged
-    image\stb\stbte_set_sidewidths(left right)
+    image.stb\stbte_set_sidewidths(left right)
     settingsChanged := 0
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [Адаптер LMX: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1088) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
 
 Источник: [stb_tilemap_editor.h:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-490) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974) · [stb_tilemap_editor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-493) · [LMX adapter: image.lm2:73974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73974)
 
@@ -6611,10 +6611,10 @@ extern void stbte_set_spacing ( stbte_tilemap * tm , int spacing_x , int spacing
 **Форма вызова [`stbte_set_spacing`](../image.lm2#L75651):**
 
 ```lm2
-image\stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
+image.stb\stbte_set_spacing(input_tm input_spacing_x input_spacing_y input_palette_spacing_x input_palette_spacing_y)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [Адаптер LMX: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1080) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
 
 Источник: [stb_tilemap_editor.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-494) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641) · [stb_tilemap_editor.h:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-497) · [LMX adapter: image.lm2:75641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75641)
 
@@ -6645,10 +6645,10 @@ extern void stbte_set_tile ( stbte_tilemap * tm , int x , int y , int layer , si
 **Форма вызова [`stbte_set_tile`](../image.lm2#L75712):**
 
 ```lm2
-image\stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
+image.stb\stbte_set_tile(input_tm input_x input_y input_layer input_tile)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [Адаптер LMX: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
+**Реализация в заголовке:** [stb_tilemap_editor.h:1230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-1230) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
 
 Источник: [stb_tilemap_editor.h:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-471) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700) · [stb_tilemap_editor.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-474) · [LMX adapter: image.lm2:75700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75700)
 
@@ -6674,10 +6674,10 @@ extern void stbte_tick ( stbte_tilemap * tm , float time_in_seconds_since_last_f
 **Форма вызова [`stbte_tick`](../image.lm2#L75551):**
 
 ```lm2
-image\stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
+image.stb\stbte_tick(input_tm input_time_in_seconds_since_last_frame)
 ```
 
-**Реализация в заголовке:** [stb_tilemap_editor.h:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [Адаптер LMX: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
+**Реализация в заголовке:** [stb_tilemap_editor.h:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-4106) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
 
 Источник: [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545) · [stb_tilemap_editor.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_tilemap_editor.h&lang=ru#line-398) · [LMX adapter: image.lm2:75545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75545)
 
@@ -6712,10 +6712,10 @@ STBTT_DEF int stbtt_BakeFontBitmap ( const unsigned char * data , int offset , f
 **Форма вызова [`stbtt_BakeFontBitmap`](../text.lm2#L1779):**
 
 ```lm2
-text\font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
+text.font\stb\stbtt_BakeFontBitmap(input_data input_offset input_pixel_height input_pixels input_pw input_ph input_first_char input_num_chars input_chardata)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:5179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5179) · [Адаптер LMX: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
+**Реализация в заголовке:** [stb_truetype.h:5179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5179) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
 
 Источник: [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-537) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-540) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-539) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761) · [stb_truetype.h:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-538) · [LMX adapter: text.lm2:1761](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1761)
 
@@ -6745,10 +6745,10 @@ STBTT_DEF int stbtt_CompareUTF8toUTF16_bigendian ( const char * s1 , int len1 , 
 **Форма вызова [`stbtt_CompareUTF8toUTF16_bigendian`](../text.lm2#L1705):**
 
 ```lm2
-text\font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
+text.font\stb\stbtt_CompareUTF8toUTF16_bigendian(input_s1 input_len1 input_s2 input_len2)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5206) · [Адаптер LMX: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
+**Реализация в заголовке:** [stb_truetype.h:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5206) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
 
 Источник: [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694) · [stb_truetype.h:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1049) · [LMX adapter: text.lm2:1694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1694)
 
@@ -6778,7 +6778,7 @@ STBTT_DEF int stbtt_FindGlyphIndex ( const stbtt_fontinfo * info , int unicode_c
 **Форма вызова [`stbtt_FindGlyphIndex`](../text.lm2#L2007):**
 
 ```lm2
-text\font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
+text.font\stb\stbtt_FindGlyphIndex(input_info input_unicode_codepoint)
 ```
 
 <details>
@@ -6790,7 +6790,7 @@ CHARACTER TO GLYPH-INDEX CONVERSION
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1525) · [Адаптер LMX: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
+**Реализация в заголовке:** [stb_truetype.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1525) · [LMX adapter: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
 
 Источник: [stb_truetype.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-738) · [LMX adapter: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996) · [stb_truetype.h:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-749) · [LMX adapter: text.lm2:1996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1996)
 
@@ -6821,7 +6821,7 @@ STBTT_DEF int stbtt_FindMatchingFont ( const unsigned char * fontdata , const ch
 **Форма вызова [`stbtt_FindMatchingFont`](../text.lm2#L1723):**
 
 ```lm2
-text\font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
+text.font\stb\stbtt_FindMatchingFont(input_fontdata input_name input_flags)
 ```
 
 <details>
@@ -6863,7 +6863,7 @@ stbtt_GetFontNameString() , что позволит вам самостояте�
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5201) · [Адаптер LMX: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
+**Реализация в заголовке:** [stb_truetype.h:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5201) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
 
 Источник: [stb_truetype.h:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-967) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710) · [stb_truetype.h:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1038) · [LMX adapter: text.lm2:1710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1710)
 
@@ -6893,10 +6893,10 @@ STBTT_DEF unsigned char * stbtt_FindSVGDoc ( const stbtt_fontinfo * info , int g
 **Форма вызова [`stbtt_FindSVGDoc`](../text.lm2#L1981):**
 
 ```lm2
-text\font\stb\stbtt_FindSVGDoc(input_info input_gl)
+text.font\stb\stbtt_FindSVGDoc(input_info input_gl)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2790) · [Адаптер LMX: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
+**Реализация в заголовке:** [stb_truetype.h:2790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2790) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
 
 Источник: [stb_truetype.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-875) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973) · [stb_truetype.h:877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-877) · [LMX adapter: text.lm2:1973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1973)
 
@@ -6924,7 +6924,7 @@ STBTT_DEF void stbtt_FreeBitmap ( unsigned char * bitmap , void * userdata )
 **Форма вызова [`stbtt_FreeBitmap`](../text.lm2#L2730):**
 
 ```lm2
-text\font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
+text.font\stb\stbtt_FreeBitmap(input_bitmap input_userdata)
 ```
 
 <details>
@@ -6936,7 +6936,7 @@ BITMAP RENDERING
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:3823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3823) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+**Реализация в заголовке:** [stb_truetype.h:3823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3823) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
 Источник: [stb_truetype.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-880) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-888) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
@@ -6962,10 +6962,10 @@ STBTT_DEF void stbtt_FreeSDF ( unsigned char * bitmap , void * userdata )
 **Форма вызова [`stbtt_FreeSDF`](../text.lm2#L2736):**
 
 ```lm2
-text\font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
+text.font\stb\stbtt_FreeSDF(input_bitmap input_userdata)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4889) · [Адаптер LMX: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
+**Реализация в заголовке:** [stb_truetype.h:4889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4889) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
 Источник: [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723) · [stb_truetype.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-962) · [LMX adapter: text.lm2:2723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2723)
 
@@ -6993,7 +6993,7 @@ STBTT_DEF void stbtt_FreeShape ( const stbtt_fontinfo * info , stbtt_vertex * ve
 **Форма вызова [`stbtt_FreeShape`](../text.lm2#L2383):**
 
 ```lm2
-text\font\stb\stbtt_FreeShape(input_info input_vertices)
+text.font\stb\stbtt_FreeShape(input_info input_vertices)
 ```
 
 <details>
@@ -7003,7 +7003,7 @@ text\font\stb\stbtt_FreeShape(input_info input_vertices)
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2785) · [Адаптер LMX: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
+**Реализация в заголовке:** [stb_truetype.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2785) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
 
 Источник: [stb_truetype.h:864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-864) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376) · [stb_truetype.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-874) · [LMX adapter: text.lm2:2376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2376)
 
@@ -7035,10 +7035,10 @@ STBTT_DEF void stbtt_GetBakedQuad ( const stbtt_bakedchar * chardata , int pw , 
 **Форма вызова [`stbtt_GetBakedQuad`](../text.lm2#L1800):**
 
 ```lm2
-text\font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
+text.font\stb\stbtt_GetBakedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_opengl_fillrule)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3974) · [Адаптер LMX: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
+**Реализация в заголовке:** [stb_truetype.h:3974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3974) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
 
 Источник: [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-554) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-553) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-556) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784) · [stb_truetype.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-555) · [LMX adapter: text.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1784)
 
@@ -7074,10 +7074,10 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmap ( const stbtt_fontinfo * info
 **Форма вызова [`stbtt_GetCodepointBitmap`](../text.lm2#L1900):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointBitmap(input_info input_scale_x input_scale_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3912) · [Адаптер LMX: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
+**Реализация в заголовке:** [stb_truetype.h:3912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3912) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
 
 Источник: [stb_truetype.h:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-889) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884) · [stb_truetype.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-891) · [LMX adapter: text.lm2:1884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1884)
 
@@ -7111,10 +7111,10 @@ STBTT_DEF void stbtt_GetCodepointBitmapBox ( const stbtt_fontinfo * font , int c
 **Форма вызова [`stbtt_GetCodepointBitmapBox`](../text.lm2#L2098):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetCodepointBitmapBox(input_font input_codepoint input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2862) · [Адаптер LMX: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
+**Реализация в заголовке:** [stb_truetype.h:2862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2862) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
 
 Источник: [stb_truetype.h:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-915) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083) · [stb_truetype.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-918) · [LMX adapter: text.lm2:2083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2083)
 
@@ -7150,10 +7150,10 @@ STBTT_DEF void stbtt_GetCodepointBitmapBoxSubpixel ( const stbtt_fontinfo * font
 **Форма вызова [`stbtt_GetCodepointBitmapBoxSubpixel`](../text.lm2#L2058):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetCodepointBitmapBoxSubpixel(input_font input_codepoint input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2857) · [Адаптер LMX: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
+**Реализация в заголовке:** [stb_truetype.h:2857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2857) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
 
 Источник: [stb_truetype.h:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-919) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039) · [stb_truetype.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-925) · [LMX adapter: text.lm2:2039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2039)
 
@@ -7191,7 +7191,7 @@ STBTT_DEF unsigned char * stbtt_GetCodepointBitmapSubpixel ( const stbtt_fontinf
 **Форма вызова [`stbtt_GetCodepointBitmapSubpixel`](../text.lm2#L1858):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint input_width input_height input_xoff input_yoff)
 ```
 
 <details>
@@ -7201,7 +7201,7 @@ xoff/yoff — это offset в пикселях от начала координ
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3897) · [Адаптер LMX: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
+**Реализация в заголовке:** [stb_truetype.h:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3897) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
 
 Источник: [stb_truetype.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-892) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838) · [stb_truetype.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-900) · [LMX adapter: text.lm2:1838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1838)
 
@@ -7235,10 +7235,10 @@ STBTT_DEF int stbtt_GetCodepointBox ( const stbtt_fontinfo * info , int codepoin
 **Форма вызова [`stbtt_GetCodepointBox`](../text.lm2#L2204):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetCodepointBox(input_info input_codepoint input_x0 input_y0 input_x1 input_y1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1687) · [Адаптер LMX: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
+**Реализация в заголовке:** [stb_truetype.h:1687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1687) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
 
 Источник: [stb_truetype.h:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-810) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191) · [stb_truetype.h:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-812) · [LMX adapter: text.lm2:2191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2191)
 
@@ -7268,7 +7268,7 @@ STBTT_DEF void stbtt_GetCodepointHMetrics ( const stbtt_fontinfo * info , int co
 **Форма вызова [`stbtt_GetCodepointHMetrics`](../text.lm2#L2159):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
+text.font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanceWidth input_leftSideBearing)
 ```
 
 <details>
@@ -7278,7 +7278,7 @@ text\font\stb\stbtt_GetCodepointHMetrics(input_info input_codepoint input_advanc
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2714) · [Адаптер LMX: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
+**Реализация в заголовке:** [stb_truetype.h:2714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2714) · [LMX adapter: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
 
 Источник: [stb_truetype.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-800) · [LMX adapter: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149) · [stb_truetype.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-804) · [LMX adapter: text.lm2:2149](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2149)
 
@@ -7309,10 +7309,10 @@ STBTT_DEF int stbtt_GetCodepointKernAdvance ( const stbtt_fontinfo * info , int 
 **Форма вызова [`stbtt_GetCodepointKernAdvance`](../text.lm2#L2132):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
+text.font\stb\stbtt_GetCodepointKernAdvance(input_info input_ch1 input_ch2)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2707) · [Адаптер LMX: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
+**Реализация в заголовке:** [stb_truetype.h:2707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2707) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
 
 Источник: [stb_truetype.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-805) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121) · [stb_truetype.h:809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-809) · [LMX adapter: text.lm2:2121](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2121)
 
@@ -7348,10 +7348,10 @@ STBTT_DEF unsigned char * stbtt_GetCodepointSDF ( const stbtt_fontinfo * info , 
 **Форма вызова [`stbtt_GetCodepointSDF`](../text.lm2#L1944):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetCodepointSDF(input_info input_scale input_codepoint input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4884) · [Адаптер LMX: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
+**Реализация в заголовке:** [stb_truetype.h:4884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4884) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
 
 Источник: [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925) · [stb_truetype.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-966) · [LMX adapter: text.lm2:1925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1925)
 
@@ -7380,10 +7380,10 @@ STBTT_DEF int stbtt_GetCodepointSVG ( const stbtt_fontinfo * info , int unicode_
 **Форма вызова [`stbtt_GetCodepointSVG`](../text.lm2#L2034):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
+text.font\stb\stbtt_GetCodepointSVG(input_info input_unicode_codepoint input_svg)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2824) · [Адаптер LMX: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
+**Реализация в заголовке:** [stb_truetype.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2824) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
 
 Источник: [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025) · [stb_truetype.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-878) · [LMX adapter: text.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2025)
 
@@ -7414,10 +7414,10 @@ STBTT_DEF int stbtt_GetCodepointShape ( const stbtt_fontinfo * info , int unicod
 **Форма вызова [`stbtt_GetCodepointShape`](../text.lm2#L2248):**
 
 ```lm2
-text\font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
+text.font\stb\stbtt_GetCodepointShape(input_info input_unicode_codepoint input_vertices)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:1635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1635) · [Адаптер LMX: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
+**Реализация в заголовке:** [stb_truetype.h:1635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1635) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
 
 Источник: [stb_truetype.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-860) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238) · [stb_truetype.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-862) · [LMX adapter: text.lm2:2238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2238)
 
@@ -7448,7 +7448,7 @@ STBTT_DEF void stbtt_GetFontBoundingBox ( const stbtt_fontinfo * info , int * x0
 **Форма вызова [`stbtt_GetFontBoundingBox`](../text.lm2#L2357):**
 
 ```lm2
-text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 input_y1)
 ```
 
 <details>
@@ -7458,7 +7458,7 @@ text\font\stb\stbtt_GetFontBoundingBox(input_info input_x0 input_y0 input_x1 inp
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2749) · [Адаптер LMX: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
+**Реализация в заголовке:** [stb_truetype.h:2749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2749) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
 
 Источник: [stb_truetype.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-791) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346) · [stb_truetype.h:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-796) · [LMX adapter: text.lm2:2346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2346)
 
@@ -7488,10 +7488,10 @@ STBTT_DEF void stbtt_GetFontHMetrics ( const stbtt_fontinfo * info , int * vertT
 **Форма вызова [`stbtt_GetFontHMetrics`](../text.lm2#L2341):**
 
 ```lm2
-text\font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
+text.font\stb\stbtt_GetFontHMetrics(input_info input_vertTypoAscender input_vertTypoDescender input_vertTypoLineGap)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2731) · [Адаптер LMX: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
+**Реализация в заголовке:** [stb_truetype.h:2731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2731) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
 
 Источник: [stb_truetype.h:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-780) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329) · [stb_truetype.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-787) · [LMX adapter: text.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2329)
 
@@ -7522,7 +7522,7 @@ STBTT_DEF int stbtt_GetFontNameDefault ( const stbtt_fontinfo * font , char * ou
 **Форма вызова [`stbtt_GetFontNameDefault`](../text.lm2#L2264):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
+text.font\stb\stbtt_GetFontNameDefault(input_font input_output_buffer input_output_buffer_len)
 ```
 
 <details>
@@ -7534,7 +7534,7 @@ http://www.microsoft.com/typography/otspec/name.htm
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5041) · [Адаптер LMX: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
+**Реализация в заголовке:** [stb_truetype.h:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5041) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
 
 Источник: [stb_truetype.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1054) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253) · [stb_truetype.h:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1061) · [LMX adapter: text.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2253)
 
@@ -7568,10 +7568,10 @@ STBTT_DEF const char * stbtt_GetFontNameString ( const stbtt_fontinfo * font , i
 **Форма вызова [`stbtt_GetFontNameString`](../text.lm2#L2283):**
 
 ```lm2
-text\font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
+text.font\stb\stbtt_GetFontNameString(input_font input_length input_platformID input_encodingID input_languageID input_nameID)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4946) · [Адаптер LMX: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
+**Реализация в заголовке:** [stb_truetype.h:4946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4946) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
 
 Источник: [stb_truetype.h:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1050) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269) · [stb_truetype.h:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1053) · [LMX adapter: text.lm2:2269](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2269)
 
@@ -7601,10 +7601,10 @@ STBTT_DEF int stbtt_GetFontOffsetForIndex ( const unsigned char * data , int ind
 **Форма вызова [`stbtt_GetFontOffsetForIndex`](../text.lm2#L1739):**
 
 ```lm2
-text\font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
+text.font\stb\stbtt_GetFontOffsetForIndex(input_data input_index)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5186) · [Адаптер LMX: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
+**Реализация в заголовке:** [stb_truetype.h:5186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5186) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
 
 Источник: [stb_truetype.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-702) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728) · [stb_truetype.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-708) · [LMX adapter: text.lm2:1728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1728)
 
@@ -7635,10 +7635,10 @@ STBTT_DEF int stbtt_GetFontUnderlineMetrics ( const stbtt_fontinfo * info , int 
 **Форма вызова [`stbtt_GetFontUnderlineMetrics`](../text.lm2#L2297):**
 
 ```lm2
-text\font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
+text.font\stb\stbtt_GetFontUnderlineMetrics(input_info input_position input_thickness)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2757) · [Адаптер LMX: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
+**Реализация в заголовке:** [stb_truetype.h:2757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2757) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
 
 Источник: [stb_truetype.h:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-797) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288) · [stb_truetype.h:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-799) · [LMX adapter: text.lm2:2288](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2288)
 
@@ -7668,10 +7668,10 @@ STBTT_DEF void stbtt_GetFontVMetrics ( const stbtt_fontinfo * info , int * ascen
 **Форма вызова [`stbtt_GetFontVMetrics`](../text.lm2#L2312):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
+text.font\stb\stbtt_GetFontVMetrics(input_info input_ascent input_descent input_lineGap)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2724) · [Адаптер LMX: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
+**Реализация в заголовке:** [stb_truetype.h:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2724) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
 
 Источник: [stb_truetype.h:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-775) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302) · [stb_truetype.h:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-779) · [LMX adapter: text.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2302)
 
@@ -7701,10 +7701,10 @@ STBTT_DEF int stbtt_GetFontVMetricsOS2 ( const stbtt_fontinfo * info , int * typ
 **Форма вызова [`stbtt_GetFontVMetricsOS2`](../text.lm2#L2325):**
 
 ```lm2
-text\font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
+text.font\stb\stbtt_GetFontVMetricsOS2(input_info input_typoAscent input_typoDescent input_typoLineGap)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2738) · [Адаптер LMX: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
+**Реализация в заголовке:** [stb_truetype.h:2738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2738) · [LMX adapter: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
 
 Источник: [stb_truetype.h:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-790) · [LMX adapter: text.lm2:2316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2316)
 
@@ -7740,7 +7740,7 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmap ( const stbtt_fontinfo * info , f
 **Форма вызова [`stbtt_GetGlyphBitmap`](../text.lm2#L1920):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
 <details>
@@ -7750,7 +7750,7 @@ text\font\stb\stbtt_GetGlyphBitmap(input_info input_scale_x input_scale_y input_
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3868) · [Адаптер LMX: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
+**Реализация в заголовке:** [stb_truetype.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3868) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
 
 Источник: [stb_truetype.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-926) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904) · [stb_truetype.h:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-931) · [LMX adapter: text.lm2:1904](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1904)
 
@@ -7782,10 +7782,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBox ( const stbtt_fontinfo * font , int glyph
 **Форма вызова [`stbtt_GetGlyphBitmapBox`](../text.lm2#L2116):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetGlyphBitmapBox(input_font input_glyph input_scale_x input_scale_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2852) · [Адаптер LMX: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
+**Реализация в заголовке:** [stb_truetype.h:2852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2852) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
 
 Источник: [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102) · [stb_truetype.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-936) · [LMX adapter: text.lm2:2102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2102)
 
@@ -7819,10 +7819,10 @@ STBTT_DEF void stbtt_GetGlyphBitmapBoxSubpixel ( const stbtt_fontinfo * font , i
 **Форма вызова [`stbtt_GetGlyphBitmapBoxSubpixel`](../text.lm2#L2078):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
+text.font\stb\stbtt_GetGlyphBitmapBoxSubpixel(input_font input_glyph input_scale_x input_scale_y input_shift_x input_shift_y input_ix0 input_iy0 input_ix1 input_iy1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2834) · [Адаптер LMX: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
+**Реализация в заголовке:** [stb_truetype.h:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2834) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
 
 Источник: [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062) · [stb_truetype.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-937) · [LMX adapter: text.lm2:2062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2062)
 
@@ -7858,10 +7858,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphBitmapSubpixel ( const stbtt_fontinfo * 
 **Форма вызова [`stbtt_GetGlyphBitmapSubpixel`](../text.lm2#L1879):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphBitmapSubpixel(input_info input_scale_x input_scale_y input_shift_x input_shift_y input_glyph input_width input_height input_xoff input_yoff)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3828) · [Адаптер LMX: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
+**Реализация в заголовке:** [stb_truetype.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3828) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
 
 Источник: [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862) · [stb_truetype.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-932) · [LMX adapter: text.lm2:1862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1862)
 
@@ -7893,10 +7893,10 @@ STBTT_DEF int stbtt_GetGlyphBox ( const stbtt_fontinfo * info , int glyph_index 
 **Форма вызова [`stbtt_GetGlyphBox`](../text.lm2#L2220):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
+text.font\stb\stbtt_GetGlyphBox(input_info input_glyph_index input_x0 input_y0 input_x1 input_y1)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1671) · [Адаптер LMX: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
+**Реализация в заголовке:** [stb_truetype.h:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1671) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
 
 Источник: [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208) · [stb_truetype.h:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-818) · [LMX adapter: text.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2208)
 
@@ -7926,10 +7926,10 @@ STBTT_DEF void stbtt_GetGlyphHMetrics ( const stbtt_fontinfo * info , int glyph_
 **Форма вызова [`stbtt_GetGlyphHMetrics`](../text.lm2#L2186):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
+text.font\stb\stbtt_GetGlyphHMetrics(input_info input_glyph_index input_advanceWidth input_leftSideBearing)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2363) · [Адаптер LMX: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
+**Реализация в заголовке:** [stb_truetype.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2363) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
 
 Источник: [stb_truetype.h:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-813) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176) · [stb_truetype.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-815) · [LMX adapter: text.lm2:2176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2176)
 
@@ -7958,10 +7958,10 @@ STBTT_DEF int stbtt_GetGlyphKernAdvance ( const stbtt_fontinfo * info , int glyp
 **Форма вызова [`stbtt_GetGlyphKernAdvance`](../text.lm2#L2144):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
+text.font\stb\stbtt_GetGlyphKernAdvance(input_info input_glyph1 input_glyph2)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2694) · [Адаптер LMX: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
+**Реализация в заголовке:** [stb_truetype.h:2694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2694) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
 
 Источник: [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136) · [stb_truetype.h:817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-817) · [LMX adapter: text.lm2:2136](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2136)
 
@@ -7999,10 +7999,10 @@ STBTT_DEF unsigned char * stbtt_GetGlyphSDF ( const stbtt_fontinfo * info , floa
 **Форма вызова [`stbtt_GetGlyphSDF`](../text.lm2#L1968):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
+text.font\stb\stbtt_GetGlyphSDF(input_info input_scale input_glyph input_padding input_onedge_value input_pixel_dist_scale input_width input_height input_xoff input_yoff)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4692) · [Адаптер LMX: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
+**Реализация в заголовке:** [stb_truetype.h:4692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4692) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
 
 Источник: [stb_truetype.h:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-963) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948) · [stb_truetype.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-965) · [LMX adapter: text.lm2:1948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1948)
 
@@ -8031,10 +8031,10 @@ STBTT_DEF int stbtt_GetGlyphSVG ( const stbtt_fontinfo * info , int gl , const c
 **Форма вызова [`stbtt_GetGlyphSVG`](../text.lm2#L2021):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
+text.font\stb\stbtt_GetGlyphSVG(input_info input_gl input_svg)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2807) · [Адаптер LMX: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
+**Реализация в заголовке:** [stb_truetype.h:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2807) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
 
 Источник: [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012) · [stb_truetype.h:879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-879) · [LMX adapter: text.lm2:2012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2012)
 
@@ -8063,10 +8063,10 @@ STBTT_DEF int stbtt_GetGlyphShape ( const stbtt_fontinfo * info , int glyph_inde
 **Форма вызова [`stbtt_GetGlyphShape`](../text.lm2#L2234):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
+text.font\stb\stbtt_GetGlyphShape(input_info input_glyph_index input_vertices)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2355) · [Адаптер LMX: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
+**Реализация в заголовке:** [stb_truetype.h:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2355) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
 
 Источник: [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225) · [stb_truetype.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-863) · [LMX adapter: text.lm2:2225](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2225)
 
@@ -8094,10 +8094,10 @@ STBTT_DEF void stbtt_GetGlyphVMetrics ( const stbtt_fontinfo * info , int glyph_
 **Форма вызова [`stbtt_GetGlyphVMetrics`](../text.lm2#L2172):**
 
 ```lm2
-text\font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
+text.font\stb\stbtt_GetGlyphVMetrics(input_info input_glyph_index input_advanceHeight input_topSideBearing)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2375) · [Адаптер LMX: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
+**Реализация в заголовке:** [stb_truetype.h:2375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2375) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
 
 Источник: [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163) · [stb_truetype.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-816) · [LMX adapter: text.lm2:2163](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2163)
 
@@ -8126,10 +8126,10 @@ STBTT_DEF int stbtt_GetKerningTable ( const stbtt_fontinfo * info , stbtt_kernin
 **Форма вызова [`stbtt_GetKerningTable`](../text.lm2#L2371):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
+text.font\stb\stbtt_GetKerningTable(input_info input_table input_table_length)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2396) · [Адаптер LMX: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
+**Реализация в заголовке:** [stb_truetype.h:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2396) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
 
 Источник: [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362) · [stb_truetype.h:829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-829) · [LMX adapter: text.lm2:2362](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2362)
 
@@ -8156,7 +8156,7 @@ STBTT_DEF int stbtt_GetKerningTableLength ( const stbtt_fontinfo * info )
 **Форма вызова [`stbtt_GetKerningTableLength`](../text.lm2#L2746):**
 
 ```lm2
-text\font\stb\stbtt_GetKerningTableLength(input_info)
+text.font\stb\stbtt_GetKerningTableLength(input_info)
 ```
 
 <a id="worked-capi_188da48024c3241a"></a>
@@ -8166,13 +8166,13 @@ text\font\stb\stbtt_GetKerningTableLength(input_info)
 
 ```lm2
 int:
-    measured := text\font\stb\stbtt_GetKerningTableLength(info)
+    measured := text.font\stb\stbtt_GetKerningTableLength(info)
     atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [stb_truetype.h:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2381) · [Адаптер LMX: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
+**Реализация в заголовке:** [stb_truetype.h:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2381) · [LMX adapter: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
 
 Источник: [stb_truetype.h:828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-828) · [LMX adapter: text.lm2:2741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2741)
 
@@ -8201,7 +8201,7 @@ STBTT_DEF int stbtt_GetNumberOfFonts ( const unsigned char * data )
 **Форма вызова [`stbtt_GetNumberOfFonts`](../text.lm2#L1689):**
 
 ```lm2
-text\font\stb\stbtt_GetNumberOfFonts(input_data)
+text.font\stb\stbtt_GetNumberOfFonts(input_data)
 ```
 
 <a id="worked-capi_2b0769f198608214"></a>
@@ -8210,7 +8210,7 @@ text\font\stb\stbtt_GetNumberOfFonts(input_data)
 Сравним результат `stbtt_GetNumberOfFonts` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := text\font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
+int: measured := text.font\stb\stbtt_GetNumberOfFonts(data), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -8222,7 +8222,7 @@ FONT LOADING
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5191) · [Адаптер LMX: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
+**Реализация в заголовке:** [stb_truetype.h:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5191) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
 
 Источник: [stb_truetype.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-695) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683) · [stb_truetype.h:701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-701) · [LMX adapter: text.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1683)
 
@@ -8256,10 +8256,10 @@ STBTT_DEF void stbtt_GetPackedQuad ( const stbtt_packedchar * chardata , int pw 
 **Форма вызова [`stbtt_GetPackedQuad`](../text.lm2#L2549):**
 
 ```lm2
-text\font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
+text.font\stb\stbtt_GetPackedQuad(input_chardata input_pw input_ph input_char_index input_xpos input_ypos input_q input_align_to_integer)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4480) · [Адаптер LMX: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
+**Реализация в заголовке:** [stb_truetype.h:4480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4480) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
 
 Источник: [stb_truetype.h:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-656) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-661) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-662) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-664) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530) · [stb_truetype.h:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-663) · [LMX adapter: text.lm2:2530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2530)
 
@@ -8289,10 +8289,10 @@ STBTT_DEF void stbtt_GetScaledFontVMetrics ( const unsigned char * fontdata , in
 **Форма вызова [`stbtt_GetScaledFontVMetrics`](../text.lm2#L1756):**
 
 ```lm2
-text\font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
+text.font\stb\stbtt_GetScaledFontVMetrics(input_fontdata input_index input_size input_ascent input_descent input_lineGap)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4467) · [Адаптер LMX: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
+**Реализация в заголовке:** [stb_truetype.h:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4467) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
 
 Источник: [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744) · [stb_truetype.h:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-568) · [LMX adapter: text.lm2:1744](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1744)
 
@@ -8321,10 +8321,10 @@ STBTT_DEF int stbtt_InitFont ( stbtt_fontinfo * info , const unsigned char * dat
 **Форма вызова [`stbtt_InitFont`](../text.lm2#L2590):**
 
 ```lm2
-text\font\stb\stbtt_InitFont(input_info input_data input_offset)
+text.font\stb\stbtt_InitFont(input_info input_data input_offset)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5196) · [Адаптер LMX: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
+**Реализация в заголовке:** [stb_truetype.h:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-5196) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
 
 Источник: [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581) · [stb_truetype.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-737) · [LMX adapter: text.lm2:2581](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2581)
 
@@ -8352,10 +8352,10 @@ STBTT_DEF int stbtt_IsGlyphEmpty ( const stbtt_fontinfo * info , int glyph_index
 **Форма вызова [`stbtt_IsGlyphEmpty`](../text.lm2#L1992):**
 
 ```lm2
-text\font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
+text.font\stb\stbtt_IsGlyphEmpty(input_info input_glyph_index)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1692) · [Адаптер LMX: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
+**Реализация в заголовке:** [stb_truetype.h:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-1692) · [LMX adapter: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
 
 Источник: [stb_truetype.h:859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-859) · [LMX adapter: text.lm2:1985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1985)
 
@@ -8389,10 +8389,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmap ( const stbtt_fontinfo * info , unsigne
 **Форма вызова [`stbtt_MakeCodepointBitmap`](../text.lm2#L2506):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_codepoint)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3917) · [Адаптер LMX: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
+**Реализация в заголовке:** [stb_truetype.h:3917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3917) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
 
 Источник: [stb_truetype.h:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-901) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490) · [stb_truetype.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-904) · [LMX adapter: text.lm2:2490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2490)
 
@@ -8428,10 +8428,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixel ( const stbtt_fontinfo * info ,
 **Форма вызова [`stbtt_MakeCodepointBitmapSubpixel`](../text.lm2#L2464):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_codepoint)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3907) · [Адаптер LMX: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
+**Реализация в заголовке:** [stb_truetype.h:3907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3907) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
 
 Источник: [stb_truetype.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-905) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444) · [stb_truetype.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-910) · [LMX adapter: text.lm2:2444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2444)
 
@@ -8471,10 +8471,10 @@ STBTT_DEF void stbtt_MakeCodepointBitmapSubpixelPrefilter ( const stbtt_fontinfo
 **Форма вызова [`stbtt_MakeCodepointBitmapSubpixelPrefilter`](../text.lm2#L2439):**
 
 ```lm2
-text\font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
+text.font\stb\stbtt_MakeCodepointBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_codepoint)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3902) · [Адаптер LMX: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
+**Реализация в заголовке:** [stb_truetype.h:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3902) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
 
 Источник: [stb_truetype.h:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-911) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415) · [stb_truetype.h:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-914) · [LMX adapter: text.lm2:2415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2415)
 
@@ -8506,10 +8506,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmap ( const stbtt_fontinfo * info , unsigned ch
 **Форма вызова [`stbtt_MakeGlyphBitmap`](../text.lm2#L2525):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmap(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_glyph)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3892) · [Адаптер LMX: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
+**Реализация в заголовке:** [stb_truetype.h:3892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3892) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
 
 Источник: [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510) · [stb_truetype.h:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-933) · [LMX adapter: text.lm2:2510](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2510)
 
@@ -8543,10 +8543,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixel ( const stbtt_fontinfo * info , uns
 **Форма вызова [`stbtt_MakeGlyphBitmapSubpixel`](../text.lm2#L2485):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmapSubpixel(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_glyph)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3873) · [Адаптер LMX: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
+**Реализация в заголовке:** [stb_truetype.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3873) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
 
 Источник: [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468) · [stb_truetype.h:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-934) · [LMX adapter: text.lm2:2468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2468)
 
@@ -8584,10 +8584,10 @@ STBTT_DEF void stbtt_MakeGlyphBitmapSubpixelPrefilter ( const stbtt_fontinfo * i
 **Форма вызова [`stbtt_MakeGlyphBitmapSubpixelPrefilter`](../text.lm2#L2411):**
 
 ```lm2
-text\font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
+text.font\stb\stbtt_MakeGlyphBitmapSubpixelPrefilter(input_info input_output input_out_w input_out_h input_out_stride input_scale_x input_scale_y input_shift_x input_shift_y input_oversample_x input_oversample_y input_sub_x input_sub_y input_glyph)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4299) · [Адаптер LMX: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
+**Реализация в заголовке:** [stb_truetype.h:4299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4299) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
 
 Источник: [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388) · [stb_truetype.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-935) · [LMX adapter: text.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2388)
 
@@ -8620,10 +8620,10 @@ STBTT_DEF int stbtt_PackBegin ( stbtt_pack_context * spc , unsigned char * pixel
 **Форма вызова [`stbtt_PackBegin`](../text.lm2#L2703):**
 
 ```lm2
-text\font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
+text.font\stb\stbtt_PackBegin(input_spc input_pixels input_width input_height input_stride_in_bytes input_padding input_alloc_context)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4072) · [Адаптер LMX: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
+**Реализация в заголовке:** [stb_truetype.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4072) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
 
 Источник: [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689) · [stb_truetype.h:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-592) · [LMX adapter: text.lm2:2689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2689)
 
@@ -8650,7 +8650,7 @@ STBTT_DEF void stbtt_PackEnd ( stbtt_pack_context * spc )
 **Форма вызова [`stbtt_PackEnd`](../text.lm2#L2759):**
 
 ```lm2
-text\font\stb\stbtt_PackEnd(input_spc)
+text.font\stb\stbtt_PackEnd(input_spc)
 ```
 
 <a id="worked-capi_f5a045ed7289a027"></a>
@@ -8660,7 +8660,7 @@ text\font\stb\stbtt_PackEnd(input_spc)
 
 ```lm2
 if: hasItem
-    text\font\stb\stbtt_PackEnd(spc)
+    text.font\stb\stbtt_PackEnd(spc)
     calls += 1
 ```
 
@@ -8673,7 +8673,7 @@ if: hasItem
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4104) · [Адаптер LMX: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
+**Реализация в заголовке:** [stb_truetype.h:4104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4104) · [LMX adapter: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
 
 Источник: [stb_truetype.h:593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-593) · [LMX adapter: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751) · [stb_truetype.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-603) · [LMX adapter: text.lm2:2751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2751)
 
@@ -8708,10 +8708,10 @@ STBTT_DEF int stbtt_PackFontRange ( stbtt_pack_context * spc , const unsigned ch
 **Форма вызова [`stbtt_PackFontRange`](../text.lm2#L2613):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
+text.font\stb\stbtt_PackFontRange(input_spc input_fontdata input_font_index input_font_size input_first_unicode_char_in_range input_num_chars_in_range input_chardata_for_range)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4455) · [Адаптер LMX: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
+**Реализация в заголовке:** [stb_truetype.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4455) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
 
 Источник: [stb_truetype.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-604) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595) · [stb_truetype.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-608) · [LMX adapter: text.lm2:2595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2595)
 
@@ -8742,10 +8742,10 @@ STBTT_DEF int stbtt_PackFontRanges ( stbtt_pack_context * spc , const unsigned c
 **Форма вызова [`stbtt_PackFontRanges`](../text.lm2#L2631):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
+text.font\stb\stbtt_PackFontRanges(input_spc input_fontdata input_font_index input_ranges input_num_ranges)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4419) · [Адаптер LMX: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
+**Реализация в заголовке:** [stb_truetype.h:4419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4419) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
 
 Источник: [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618) · [stb_truetype.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-633) · [LMX adapter: text.lm2:2618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2618)
 
@@ -8776,10 +8776,10 @@ STBTT_DEF int stbtt_PackFontRangesGatherRects ( stbtt_pack_context * spc , const
 **Форма вызова [`stbtt_PackFontRangesGatherRects`](../text.lm2#L2662):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
+text.font\stb\stbtt_PackFontRangesGatherRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4264) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+**Реализация в заголовке:** [stb_truetype.h:4264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4264) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
 Источник: [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-667) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
@@ -8806,10 +8806,10 @@ STBTT_DEF void stbtt_PackFontRangesPackRects ( stbtt_pack_context * spc , stbrp_
 **Форма вызова [`stbtt_PackFontRangesPackRects`](../text.lm2#L2684):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
+text.font\stb\stbtt_PackFontRangesPackRects(input_spc input_rects input_num_rects)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4414) · [Адаптер LMX: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
+**Реализация в заголовке:** [stb_truetype.h:4414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4414) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
 
 Источник: [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676) · [stb_truetype.h:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-668) · [LMX adapter: text.lm2:2676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2676)
 
@@ -8840,10 +8840,10 @@ STBTT_DEF int stbtt_PackFontRangesRenderIntoRects ( stbtt_pack_context * spc , c
 **Форма вызова [`stbtt_PackFontRangesRenderIntoRects`](../text.lm2#L2671):**
 
 ```lm2
-text\font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
+text.font\stb\stbtt_PackFontRangesRenderIntoRects(input_spc input_info input_ranges input_num_ranges input_rects)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4323) · [Адаптер LMX: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
+**Реализация в заголовке:** [stb_truetype.h:4323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4323) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
 Источник: [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649) · [stb_truetype.h:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-669) · [LMX adapter: text.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2649)
 
@@ -8872,10 +8872,10 @@ STBTT_DEF void stbtt_PackSetOversampling ( stbtt_pack_context * spc , unsigned i
 **Форма вызова [`stbtt_PackSetOversampling`](../text.lm2#L2718):**
 
 ```lm2
-text\font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
+text.font\stb\stbtt_PackSetOversampling(input_spc input_h_oversample input_v_oversample)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4110) · [Адаптер LMX: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
+**Реализация в заголовке:** [stb_truetype.h:4110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4110) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
 
 Источник: [stb_truetype.h:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-634) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708) · [stb_truetype.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-639) · [LMX adapter: text.lm2:2708](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2708)
 
@@ -8903,7 +8903,7 @@ STBTT_DEF void stbtt_PackSetSkipMissingCodepoints ( stbtt_pack_context * spc , i
 **Форма вызова [`stbtt_PackSetSkipMissingCodepoints`](../text.lm2#L2644):**
 
 ```lm2
-text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
+text.font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 ```
 
 <details>
@@ -8916,7 +8916,7 @@ text\font\stb\stbtt_PackSetSkipMissingCodepoints(input_spc input_skip)
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4120) · [Адаптер LMX: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
+**Реализация в заголовке:** [stb_truetype.h:4120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-4120) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
 
 Источник: [stb_truetype.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-640) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636) · [stb_truetype.h:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-655) · [LMX adapter: text.lm2:2636](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2636)
 
@@ -8954,10 +8954,10 @@ STBTT_DEF void stbtt_Rasterize ( stbtt__bitmap * result , float flatness_in_pixe
 **Форма вызова [`stbtt_Rasterize`](../text.lm2#L2576):**
 
 ```lm2
-text\font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
+text.font\stb\stbtt_Rasterize(input_result input_flatness_in_pixels input_vertices input_num_verts input_scale_x input_scale_y input_shift_x input_shift_y input_x_off input_y_off input_invert input_userdata)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3810) · [Адаптер LMX: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
+**Реализация в заголовке:** [stb_truetype.h:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-3810) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
 
 Источник: [stb_truetype.h:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-947) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-949) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-955) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-951) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-948) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-952) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-953) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-950) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554) · [stb_truetype.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-954) · [LMX adapter: text.lm2:2554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-2554)
 
@@ -8987,10 +8987,10 @@ STBTT_DEF float stbtt_ScaleForMappingEmToPixels ( const stbtt_fontinfo * info , 
 **Форма вызова [`stbtt_ScaleForMappingEmToPixels`](../text.lm2#L1814):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
+text.font\stb\stbtt_ScaleForMappingEmToPixels(input_info input_pixels)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2779) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+**Реализация в заголовке:** [stb_truetype.h:2779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2779) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 Источник: [stb_truetype.h:771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-771) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-774) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
@@ -9020,7 +9020,7 @@ STBTT_DEF float stbtt_ScaleForPixelHeight ( const stbtt_fontinfo * info , float 
 **Форма вызова [`stbtt_ScaleForPixelHeight`](../text.lm2#L1823):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
+text.font\stb\stbtt_ScaleForPixelHeight(input_info input_pixels)
 ```
 
 <details>
@@ -9032,7 +9032,7 @@ CHARACTER PROPERTIES
 
 </details>
 
-**Реализация в заголовке:** [stb_truetype.h:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2767) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+**Реализация в заголовке:** [stb_truetype.h:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2767) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 Источник: [stb_truetype.h:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-750) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-762) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
@@ -9062,10 +9062,10 @@ STBTT_DEF float stbtt_ScaleForPixelWidth ( const stbtt_fontinfo * info , float p
 **Форма вызова [`stbtt_ScaleForPixelWidth`](../text.lm2#L1833):**
 
 ```lm2
-text\font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
+text.font\stb\stbtt_ScaleForPixelWidth(input_info input_pixels)
 ```
 
-**Реализация в заголовке:** [stb_truetype.h:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2773) · [Адаптер LMX: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
+**Реализация в заголовке:** [stb_truetype.h:2773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-2773) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
 Источник: [stb_truetype.h:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-763) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805) · [stb_truetype.h:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_truetype.h&lang=ru#line-770) · [LMX adapter: text.lm2:1805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-1805)
 
@@ -9095,7 +9095,7 @@ STBVXDEC void stbvox_get_bounds ( stbvox_mesh_maker * mm , float bounds [ 2 ] [ 
 **Форма вызова [`stbvox_get_bounds`](../image.lm2#L75787):**
 
 ```lm2
-image\stb\stbvox_get_bounds(input_mm input_bounds)
+image.stb\stbvox_get_bounds(input_mm input_bounds)
 ```
 
 <a id="worked-capi_cb83e165e06122e7"></a>
@@ -9105,13 +9105,13 @@ image\stb\stbvox_get_bounds(input_mm input_bounds)
 
 ```lm2
 if: hasItem
-    image\stb\stbvox_get_bounds(mm bounds)
+    image.stb\stbvox_get_bounds(mm bounds)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [stb_voxel_render.h:3619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3619) · [Адаптер LMX: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
+**Реализация в заголовке:** [stb_voxel_render.h:3619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3619) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
 
 Источник: [stb_voxel_render.h:481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-481) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778) · [stb_voxel_render.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-484) · [LMX adapter: image.lm2:75778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75778)
 
@@ -9140,7 +9140,7 @@ STBVXDEC int stbvox_get_buffer_count ( stbvox_mesh_maker * mm )
 **Форма вызова [`stbvox_get_buffer_count`](../image.lm2#L76210):**
 
 ```lm2
-image\stb\stbvox_get_buffer_count(input_mm)
+image.stb\stbvox_get_buffer_count(input_mm)
 ```
 
 <details>
@@ -9158,7 +9158,7 @@ image\stb\stbvox_get_buffer_count(input_mm)
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+**Реализация в заголовке:** [stb_voxel_render.h:3532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3532) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
 Источник: [stb_voxel_render.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-364) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-388) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
@@ -9188,7 +9188,7 @@ STBVXDEC int stbvox_get_buffer_size_per_quad ( stbvox_mesh_maker * mm , int slot
 **Форма вызова [`stbvox_get_buffer_size_per_quad`](../image.lm2#L75845):**
 
 ```lm2
-image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
+image.stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 ```
 
 <a id="worked-capi_cad5b81aac518059"></a>
@@ -9198,16 +9198,16 @@ image\stb\stbvox_get_buffer_size_per_quad(input_mm input_slot)
 
 ```lm2
 ReadStbvoxGetBufferSizePerQuad:
-    mm :@image\stb\stbvox_mesh_maker
+    mm :@image.stb\stbvox_mesh_maker
     slot :int
-    return: image\stb\STBVXDEC_int
+    return: image.stb\STBVXDEC_int
     run:
-        return: image\stb\stbvox_get_buffer_size_per_quad(mm slot)
+        return: image.stb\stbvox_get_buffer_size_per_quad(mm slot)
 ```
 
 При вызове `run` получим значение типа `STBVXDEC_int`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [stb_voxel_render.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [Адаптер LMX: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
+**Реализация в заголовке:** [stb_voxel_render.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3538) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
 
 Источник: [stb_voxel_render.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-389) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837) · [stb_voxel_render.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-391) · [LMX adapter: image.lm2:75837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75837)
 
@@ -9234,10 +9234,10 @@ STBVXDEC char * stbvox_get_fragment_shader ( void )
 **Форма вызова [`stbvox_get_fragment_shader`](../image.lm2#L76022):**
 
 ```lm2
-image\stb\stbvox_get_fragment_shader()
+image.stb\stbvox_get_fragment_shader()
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+**Реализация в заголовке:** [stb_voxel_render.h:1976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1976) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 Источник: [stb_voxel_render.h:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-517) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-519) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
@@ -9264,10 +9264,10 @@ STBVXDEC char * stbvox_get_fragment_shader_alpha_only ( void )
 **Форма вызова [`stbvox_get_fragment_shader_alpha_only`](../image.lm2#L76029):**
 
 ```lm2
-image\stb\stbvox_get_fragment_shader_alpha_only()
+image.stb\stbvox_get_fragment_shader_alpha_only()
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1981) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+**Реализация в заголовке:** [stb_voxel_render.h:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1981) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 Источник: [stb_voxel_render.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-520) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-525) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
@@ -9296,10 +9296,10 @@ STBVXDEC stbvox_input_description * stbvox_get_input_description ( stbvox_mesh_m
 **Форма вызова [`stbvox_get_input_description`](../image.lm2#L76248):**
 
 ```lm2
-image\stb\stbvox_get_input_description(input_mm)
+image.stb\stbvox_get_input_description(input_mm)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [Адаптер LMX: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
+**Реализация в заголовке:** [stb_voxel_render.h:3577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3577) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
 
 Источник: [stb_voxel_render.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-398) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241) · [stb_voxel_render.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-402) · [LMX adapter: image.lm2:76241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76241)
 
@@ -9329,7 +9329,7 @@ STBVXDEC int stbvox_get_quad_count ( stbvox_mesh_maker * mm , int mesh )
 **Форма вызова [`stbvox_get_quad_count`](../image.lm2#L75819):**
 
 ```lm2
-image\stb\stbvox_get_quad_count(input_mm input_mesh)
+image.stb\stbvox_get_quad_count(input_mm input_mesh)
 ```
 
 <details>
@@ -9341,7 +9341,7 @@ image\stb\stbvox_get_quad_count(input_mm input_mesh)
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [Адаптер LMX: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
+**Реализация в заголовке:** [stb_voxel_render.h:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3572) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
 
 Источник: [stb_voxel_render.h:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-447) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808) · [stb_voxel_render.h:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-464) · [LMX adapter: image.lm2:75808](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75808)
 
@@ -9371,10 +9371,10 @@ STBVXDEC void stbvox_get_transform ( stbvox_mesh_maker * mm , float transform [ 
 **Форма вызова [`stbvox_get_transform`](../image.lm2#L75803):**
 
 ```lm2
-image\stb\stbvox_get_transform(input_mm input_transform)
+image.stb\stbvox_get_transform(input_mm input_transform)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [Адаптер LMX: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
+**Реализация в заголовке:** [stb_voxel_render.h:3599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3599) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
 
 Источник: [stb_voxel_render.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-485) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792) · [stb_voxel_render.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-492) · [LMX adapter: image.lm2:75792](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75792)
 
@@ -9402,10 +9402,10 @@ STBVXDEC int stbvox_get_uniform_info ( stbvox_uniform_info * info , int uniform 
 **Форма вызова [`stbvox_get_uniform_info`](../image.lm2#L75928):**
 
 ```lm2
-image\stb\stbvox_get_uniform_info(input_info input_uniform)
+image.stb\stbvox_get_uniform_info(input_info input_uniform)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [Адаптер LMX: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
+**Реализация в заголовке:** [stb_voxel_render.h:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-2007) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
 
 Источник: [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921) · [stb_voxel_render.h:532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-532) · [LMX adapter: image.lm2:75921](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75921)
 
@@ -9432,7 +9432,7 @@ STBVXDEC char * stbvox_get_vertex_shader ( void )
 **Форма вызова [`stbvox_get_vertex_shader`](../image.lm2#L76036):**
 
 ```lm2
-image\stb\stbvox_get_vertex_shader()
+image.stb\stbvox_get_vertex_shader()
 ```
 
 <details>
@@ -9444,7 +9444,7 @@ RENDERING
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [Адаптер LMX: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
+**Реализация в заголовке:** [stb_voxel_render.h:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-1971) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
 Источник: [stb_voxel_render.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-506) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016) · [stb_voxel_render.h:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-516) · [LMX adapter: image.lm2:76016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76016)
 
@@ -9473,7 +9473,7 @@ STBVXDEC void stbvox_init_mesh_maker ( stbvox_mesh_maker * mm )
 **Форма вызова [`stbvox_init_mesh_maker`](../image.lm2#L76228):**
 
 ```lm2
-image\stb\stbvox_init_mesh_maker(input_mm)
+image.stb\stbvox_init_mesh_maker(input_mm)
 ```
 
 <details>
@@ -9544,7 +9544,7 @@ MESHING
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+**Реализация в заголовке:** [stb_voxel_render.h:3523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3523) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
 Источник: [stb_voxel_render.h:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-247) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-358) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
@@ -9573,7 +9573,7 @@ STBVXDEC int stbvox_make_mesh ( stbvox_mesh_maker * mm )
 **Форма вызова [`stbvox_make_mesh`](../image.lm2#L76218):**
 
 ```lm2
-image\stb\stbvox_make_mesh(input_mm)
+image.stb\stbvox_make_mesh(input_mm)
 ```
 
 <details>
@@ -9593,7 +9593,7 @@ image\stb\stbvox_make_mesh(input_mm)
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [Адаптер LMX: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
+**Реализация в заголовке:** [stb_voxel_render.h:3492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3492) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
 Источник: [stb_voxel_render.h:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-416) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202) · [stb_voxel_render.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-446) · [LMX adapter: image.lm2:76202](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76202)
 
@@ -9622,7 +9622,7 @@ STBVXDEC void stbvox_reset_buffers ( stbvox_mesh_maker * mm )
 **Форма вызова [`stbvox_reset_buffers`](../image.lm2#L76237):**
 
 ```lm2
-image\stb\stbvox_reset_buffers(input_mm)
+image.stb\stbvox_reset_buffers(input_mm)
 ```
 
 <details>
@@ -9636,7 +9636,7 @@ image\stb\stbvox_reset_buffers(input_mm)
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [Адаптер LMX: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
+**Реализация в заголовке:** [stb_voxel_render.h:3543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3543) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
 Источник: [stb_voxel_render.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-493) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222) · [stb_voxel_render.h:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-505) · [LMX adapter: image.lm2:76222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-76222)
 
@@ -9669,10 +9669,10 @@ STBVXDEC void stbvox_set_buffer ( stbvox_mesh_maker * mm , int mesh , int slot ,
 **Форма вызова [`stbvox_set_buffer`](../image.lm2#L75916):**
 
 ```lm2
-image\stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
+image.stb\stbvox_set_buffer(input_mm input_mesh input_slot input_buffer input_len)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [Адаптер LMX: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
+**Реализация в заголовке:** [stb_voxel_render.h:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3552) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
 
 Источник: [stb_voxel_render.h:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-359) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902) · [stb_voxel_render.h:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-363) · [LMX adapter: image.lm2:75902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75902)
 
@@ -9702,10 +9702,10 @@ STBVXDEC void stbvox_set_default_mesh ( stbvox_mesh_maker * mm , int mesh )
 **Форма вызова [`stbvox_set_default_mesh`](../image.lm2#L75833):**
 
 ```lm2
-image\stb\stbvox_set_default_mesh(input_mm input_mesh)
+image.stb\stbvox_set_default_mesh(input_mm input_mesh)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:3567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [Адаптер LMX: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
+**Реализация в заголовке:** [stb_voxel_render.h:3567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3567) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
 
 Источник: [stb_voxel_render.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-392) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823) · [stb_voxel_render.h:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-397) · [LMX adapter: image.lm2:75823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75823)
 
@@ -9740,10 +9740,10 @@ STBVXDEC void stbvox_set_input_range ( stbvox_mesh_maker * mm , int x0 , int y0 
 **Форма вызова [`stbvox_set_input_range`](../image.lm2#L75897):**
 
 ```lm2
-image\stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
+image.stb\stbvox_set_input_range(input_mm input_x0 input_y0 input_z0 input_x1 input_y1 input_z1)
 ```
 
-**Реализация в заголовке:** [stb_voxel_render.h:3582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [Адаптер LMX: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
+**Реализация в заголовке:** [stb_voxel_render.h:3582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3582) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
 
 Источник: [stb_voxel_render.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-411) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883) · [stb_voxel_render.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-415) · [LMX adapter: image.lm2:75883](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75883)
 
@@ -9774,7 +9774,7 @@ STBVXDEC void stbvox_set_input_stride ( stbvox_mesh_maker * mm , int x_stride_in
 **Форма вызова [`stbvox_set_input_stride`](../image.lm2#L75861):**
 
 ```lm2
-image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
+image.stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_stride_in_elements)
 ```
 
 <details>
@@ -9784,7 +9784,7 @@ image\stb\stbvox_set_input_stride(input_mm input_x_stride_in_elements input_y_st
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [Адаптер LMX: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
+**Реализация в заголовке:** [stb_voxel_render.h:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3636) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
 
 Источник: [stb_voxel_render.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-403) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850) · [stb_voxel_render.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-410) · [LMX adapter: image.lm2:75850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75850)
 
@@ -9816,7 +9816,7 @@ STBVXDEC void stbvox_set_mesh_coordinates ( stbvox_mesh_maker * mm , int x , int
 **Форма вызова [`stbvox_set_mesh_coordinates`](../image.lm2#L75878):**
 
 ```lm2
-image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
+image.stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 ```
 
 <details>
@@ -9829,7 +9829,7 @@ image\stb\stbvox_set_mesh_coordinates(input_mm input_x input_y input_z)
 
 </details>
 
-**Реализация в заголовке:** [stb_voxel_render.h:3629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [Адаптер LMX: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
+**Реализация в заголовке:** [stb_voxel_render.h:3629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-3629) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
 
 Источник: [stb_voxel_render.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-465) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866) · [stb_voxel_render.h:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=ru#line-480) · [LMX adapter: image.lm2:75866](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-75866)
 
@@ -9856,7 +9856,7 @@ char * strkey ( int n )
 **Форма вызова [`strkey`](../image.lm2#L74004):**
 
 ```lm2
-image\stb\strkey(input_n)
+image.stb\strkey(input_n)
 ```
 
 <a id="worked-capi_106a58ff7d7712fd"></a>
@@ -9865,13 +9865,13 @@ image\stb\strkey(input_n)
 Сохраним адрес, возвращённый `strkey`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@char image\stb\strkey(n)
+address :@char image.stb\strkey(n)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [Адаптер LMX: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
+**Реализация в заголовке:** [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [LMX adapter: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
 
 Источник: [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [LMX adapter: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999) · [stb_ds.h:1672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_ds.h&lang=ru#line-1672) · [LMX adapter: image.lm2:73999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-73999)
 

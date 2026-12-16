@@ -35,8 +35,8 @@ C99Help_media_dr_flac:
     ---
     Fixture:
         entry :[]char "capi_f08afdc52770e901"
-        adapter :[]char "audio\\drflac_seek_to_pcm_frame"
-        call :[]char "audio\\drflac_seek_to_pcm_frame"
+        adapter :[]char "audio.drflac_seek_to_pcm_frame"
+        call :[]char "audio.drflac_seek_to_pcm_frame"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "pFlac"
@@ -47,15 +47,15 @@ C99Help_media_dr_flac:
             valueNotation :[]char "0"
     ---
     Contracts:
-        ObserveCurrentFrame :: (input0 :@audio\dr_flac\drflac; input1 :audio\dr_flac\drflac_uint64; nativeResult :audio\dr_flac\drflac_bool32; return: uint64_t)
+        ObserveCurrentFrame :: (input0 :@audio.dr_flac\drflac; input1 :audio.dr_flac\drflac_uint64; nativeResult :audio.dr_flac\drflac_bool32; return: uint64_t)
     ---
     Examples:
         usage:
-            pFlac :@audio\dr_flac\drflac
-            pcmFrameIndex :audio\dr_flac\drflac_uint64
-            return: audio\dr_flac\drflac_bool32
+            pFlac :@audio.dr_flac\drflac
+            pcmFrameIndex :audio.dr_flac\drflac_uint64
+            return: audio.dr_flac\drflac_bool32
             run:
-                return: audio\drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
+                return: audio.drflac_seek_to_pcm_frame(pFlac pcmFrameIndex)
     ---
     Tests:
         file :[]char "media_dr_flac.help.lm2"
@@ -70,16 +70,16 @@ C99Help_media_dr_flac:
             resultType :[]char "uint64_t"
             expected :[]char "0"
         behavior:
-            pFlac :@audio\dr_flac\drflac
-            pcmFrameIndex :audio\dr_flac\drflac_uint64
+            pFlac :@audio.dr_flac\drflac
+            pcmFrameIndex :audio.dr_flac\drflac_uint64
             observeCurrentFrame :@C99Help_media_dr_flac\Contracts\ObserveCurrentFrame
             return: int
             check:
                 throws: copy(@(observeCurrentFrame\throws))
                 savedCurrentFrame :@C99Help_media_dr_flac\Contracts\ObserveCurrentFrame observeCurrentFrame
-                input00_00 :@audio\dr_flac\drflac pFlac
-                input00_01 :audio\dr_flac\drflac_uint64 pcmFrameIndex
-                actual00 :audio\dr_flac\drflac_bool32 C99Help_media_dr_flac\Examples\usage\run(input00_00 input00_01)
+                input00_00 :@audio.dr_flac\drflac pFlac
+                input00_01 :audio.dr_flac\drflac_uint64 pcmFrameIndex
+                actual00 :audio.dr_flac\drflac_bool32 C99Help_media_dr_flac\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)
                     return: 0
                 observed0CurrentFrame :uint64_t savedCurrentFrame(input00_00 input00_01 actual00)

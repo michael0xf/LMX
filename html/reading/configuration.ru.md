@@ -1,83 +1,6 @@
 <details>
-<summary>Связанные материалы (269)</summary>
+<summary>Связанные материалы (192)</summary>
 
-- [LMX adapter: document.lm2:22772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22772)
-- [LMX adapter: document.lm2:22789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22789)
-- [LMX adapter: document.lm2:22806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22806)
-- [LMX adapter: document.lm2:22825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22825)
-- [LMX adapter: document.lm2:22844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22844)
-- [LMX adapter: document.lm2:22893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22893)
-- [LMX adapter: document.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22902)
-- [LMX adapter: document.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22914)
-- [LMX adapter: document.lm2:22927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22927)
-- [LMX adapter: document.lm2:22941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22941)
-- [LMX adapter: document.lm2:22958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22958)
-- [LMX adapter: document.lm2:22972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22972)
-- [LMX adapter: document.lm2:22986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22986)
-- [LMX adapter: document.lm2:23004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23004)
-- [LMX adapter: document.lm2:23014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23014)
-- [LMX adapter: document.lm2:23024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23024)
-- [LMX adapter: document.lm2:23034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23034)
-- [LMX adapter: document.lm2:23045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23045)
-- [LMX adapter: document.lm2:23056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23056)
-- [LMX adapter: document.lm2:23071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23071)
-- [LMX adapter: document.lm2:23083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23083)
-- [LMX adapter: document.lm2:23095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23095)
-- [LMX adapter: document.lm2:23108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23108)
-- [LMX adapter: document.lm2:23119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23119)
-- [LMX adapter: document.lm2:23130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23130)
-- [LMX adapter: document.lm2:23142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23142)
-- [LMX adapter: document.lm2:23154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23154)
-- [LMX adapter: document.lm2:23171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23171)
-- [LMX adapter: document.lm2:23188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23188)
-- [LMX adapter: document.lm2:23208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23208)
-- [LMX adapter: document.lm2:23225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23225)
-- [LMX adapter: document.lm2:23237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23237)
-- [LMX adapter: document.lm2:23250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23250)
-- [LMX adapter: document.lm2:23261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23261)
-- [LMX adapter: document.lm2:23273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23273)
-- [LMX adapter: document.lm2:23285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23285)
-- [LMX adapter: document.lm2:23298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23298)
-- [LMX adapter: document.lm2:23310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23310)
-- [LMX adapter: document.lm2:23320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23320)
-- [LMX adapter: document.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23328)
-- [LMX adapter: document.lm2:23338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23338)
-- [LMX adapter: document.lm2:23349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23349)
-- [LMX adapter: document.lm2:23358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23358)
-- [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23367)
-- [LMX adapter: document.lm2:23391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23391)
-- [LMX adapter: document.lm2:23400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23400)
-- [LMX adapter: document.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23419)
-- [LMX adapter: document.lm2:23428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23428)
-- [LMX adapter: document.lm2:23437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23437)
-- [LMX adapter: document.lm2:23446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23446)
-- [LMX adapter: document.lm2:23712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23712)
-- [LMX adapter: document.lm2:23723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23723)
-- [LMX adapter: document.lm2:23738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23738)
-- [LMX adapter: document.lm2:23752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23752)
-- [LMX adapter: document.lm2:23767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23767)
-- [LMX adapter: document.lm2:23782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23782)
-- [LMX adapter: document.lm2:23794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23794)
-- [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23805)
-- [LMX adapter: document.lm2:23841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23841)
-- [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23853)
-- [LMX adapter: document.lm2:23889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23889)
-- [LMX adapter: document.lm2:23901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23901)
-- [LMX adapter: document.lm2:23913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23913)
-- [LMX adapter: document.lm2:23924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23924)
-- [LMX adapter: document.lm2:23936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23936)
-- [LMX adapter: document.lm2:23949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23949)
-- [LMX adapter: document.lm2:23961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23961)
-- [LMX adapter: document.lm2:23977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23977)
-- [LMX adapter: document.lm2:23990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23990)
-- [LMX adapter: document.lm2:24003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24003)
-- [LMX adapter: document.lm2:24015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24015)
-- [LMX adapter: document.lm2:24027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24027)
-- [LMX adapter: document.lm2:24044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24044)
-- [LMX adapter: document.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24054)
-- [LMX adapter: document.lm2:24065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24065)
-- [LMX adapter: document.lm2:24075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24075)
-- [LMX adapter: document.lm2:24098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24098)
 - [Исходник C: ini.h:102 (inih: ini\_parse\_string\_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-102)
 - [Исходник C: ini.h:82 (inih: ini\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-82)
 - [Исходник C: ini.h:86 (inih: ini\_parse\_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-86)
@@ -349,12 +272,10 @@ INI обычно удобен как набор sections и строковых k
 settings — разобранная TOML table; name — C string retries.
 
 ```lmx
-document\config\tomlc99\toml_key_exists(settings name)
+document.config\tomlc99\toml_key_exists(settings name)
 ```
 
 Наличие key не сообщает его type или допустимость значения. Это первый вопрос перед выбором default, значения по умолчанию.
-
-Пример и операции: [document\\config\\tomlc99\\toml\_key\_exists](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23897).
 
 <a id="reading-figure-4"></a>
 
@@ -369,12 +290,10 @@ document\config\tomlc99\toml_key_exists(settings name)
 settings содержит retries = 3; name указывает на retries.
 
 ```lmx
-document\config\tomlc99\toml_int_in(settings name)
+document.config\tomlc99\toml_int_in(settings name)
 ```
 
 Результат toml_datum_t включает признак ok и значение. После ok приложение проверяет диапазон: например, от 0 до 5 включительно.
-
-Пример и операции: [document\\config\\tomlc99\\toml\_int\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23872).
 
 <a id="reading-figure-5"></a>
 
@@ -393,12 +312,10 @@ Default — выбранное значение на случай отсутст
 В другом документе записано retries = "3". name снова указывает на retries.
 
 ```lmx
-document\config\tomlc99\toml_string_in(settings name)
+document.config\tomlc99\toml_string_in(settings name)
 ```
 
 Теперь type — string. Успех чтения не делает её integer; выделенную library строку освобождают согласно её договору после использования.
-
-Пример и операции: [document\\config\\tomlc99\\toml\_string\_in](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23879).
 
 <a id="reading-figure-6"></a>
 
@@ -630,85 +547,8 @@ document\config\tomlc99\toml_string_in(settings name)
 3. TOML v1.0.0 — Key/Value Pair — перевод [Неуказанные значения недопустимы…](https://toml.io/en/v1.0.0#keyvalue-pair).
 
 <details>
-<summary>Связанные материалы (269)</summary>
+<summary>Связанные материалы (192)</summary>
 
-- [LMX adapter: document.lm2:22772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22772)
-- [LMX adapter: document.lm2:22789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22789)
-- [LMX adapter: document.lm2:22806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22806)
-- [LMX adapter: document.lm2:22825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22825)
-- [LMX adapter: document.lm2:22844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22844)
-- [LMX adapter: document.lm2:22893](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22893)
-- [LMX adapter: document.lm2:22902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22902)
-- [LMX adapter: document.lm2:22914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22914)
-- [LMX adapter: document.lm2:22927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22927)
-- [LMX adapter: document.lm2:22941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22941)
-- [LMX adapter: document.lm2:22958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22958)
-- [LMX adapter: document.lm2:22972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22972)
-- [LMX adapter: document.lm2:22986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22986)
-- [LMX adapter: document.lm2:23004](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23004)
-- [LMX adapter: document.lm2:23014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23014)
-- [LMX adapter: document.lm2:23024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23024)
-- [LMX adapter: document.lm2:23034](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23034)
-- [LMX adapter: document.lm2:23045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23045)
-- [LMX adapter: document.lm2:23056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23056)
-- [LMX adapter: document.lm2:23071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23071)
-- [LMX adapter: document.lm2:23083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23083)
-- [LMX adapter: document.lm2:23095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23095)
-- [LMX adapter: document.lm2:23108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23108)
-- [LMX adapter: document.lm2:23119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23119)
-- [LMX adapter: document.lm2:23130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23130)
-- [LMX adapter: document.lm2:23142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23142)
-- [LMX adapter: document.lm2:23154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23154)
-- [LMX adapter: document.lm2:23171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23171)
-- [LMX adapter: document.lm2:23188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23188)
-- [LMX adapter: document.lm2:23208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23208)
-- [LMX adapter: document.lm2:23225](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23225)
-- [LMX adapter: document.lm2:23237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23237)
-- [LMX adapter: document.lm2:23250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23250)
-- [LMX adapter: document.lm2:23261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23261)
-- [LMX adapter: document.lm2:23273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23273)
-- [LMX adapter: document.lm2:23285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23285)
-- [LMX adapter: document.lm2:23298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23298)
-- [LMX adapter: document.lm2:23310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23310)
-- [LMX adapter: document.lm2:23320](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23320)
-- [LMX adapter: document.lm2:23328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23328)
-- [LMX adapter: document.lm2:23338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23338)
-- [LMX adapter: document.lm2:23349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23349)
-- [LMX adapter: document.lm2:23358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23358)
-- [LMX adapter: document.lm2:23367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23367)
-- [LMX adapter: document.lm2:23391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23391)
-- [LMX adapter: document.lm2:23400](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23400)
-- [LMX adapter: document.lm2:23419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23419)
-- [LMX adapter: document.lm2:23428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23428)
-- [LMX adapter: document.lm2:23437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23437)
-- [LMX adapter: document.lm2:23446](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23446)
-- [LMX adapter: document.lm2:23712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23712)
-- [LMX adapter: document.lm2:23723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23723)
-- [LMX adapter: document.lm2:23738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23738)
-- [LMX adapter: document.lm2:23752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23752)
-- [LMX adapter: document.lm2:23767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23767)
-- [LMX adapter: document.lm2:23782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23782)
-- [LMX adapter: document.lm2:23794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23794)
-- [LMX adapter: document.lm2:23805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23805)
-- [LMX adapter: document.lm2:23841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23841)
-- [LMX adapter: document.lm2:23853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23853)
-- [LMX adapter: document.lm2:23889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23889)
-- [LMX adapter: document.lm2:23901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23901)
-- [LMX adapter: document.lm2:23913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23913)
-- [LMX adapter: document.lm2:23924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23924)
-- [LMX adapter: document.lm2:23936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23936)
-- [LMX adapter: document.lm2:23949](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23949)
-- [LMX adapter: document.lm2:23961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23961)
-- [LMX adapter: document.lm2:23977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23977)
-- [LMX adapter: document.lm2:23990](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-23990)
-- [LMX adapter: document.lm2:24003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24003)
-- [LMX adapter: document.lm2:24015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24015)
-- [LMX adapter: document.lm2:24027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24027)
-- [LMX adapter: document.lm2:24044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24044)
-- [LMX adapter: document.lm2:24054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24054)
-- [LMX adapter: document.lm2:24065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24065)
-- [LMX adapter: document.lm2:24075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24075)
-- [LMX adapter: document.lm2:24098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-24098)
 - [Исходник C: ini.h:102 (inih: ini\_parse\_string\_length)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-102)
 - [Исходник C: ini.h:82 (inih: ini\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-82)
 - [Исходник C: ini.h:86 (inih: ini\_parse\_file)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Finih%2Fini.h&lang=ru#line-86)

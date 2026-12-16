@@ -6,7 +6,7 @@ Spectral transforms — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 FFT converts a block between time and frequency representations. Spectrum analyzers accumulate estimates across successive blocks; spectrogram and waterfall operations also relate the spectrum to time.
 
@@ -31,14 +31,14 @@ Transform signals and estimate their spectral characteristics.
 | `_ascii`, `_peakval`, `_peakfreq` | Output line and peak values: level in dB and normalized frequency. |
 | `_ref`, `_div` | ASCII reference level and scale step in dB. |
 
-- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227)
+- [`audio.dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227)
 
   Disable automatic display scaling based on noise floor estimation
 
   **Call shape [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
+  audio.dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-137)
@@ -51,14 +51,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233)
+- [`audio.dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233)
 
   Enable automatic display scaling based on noise floor estimation
 
   **Call shape [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
+  audio.dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-130)
@@ -71,14 +71,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217)
+- [`audio.dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217)
 
   Copy object including all internal objects and state
 
   **Call shape [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_copy(input__q)
+  audio.dsp\liquid_dsp\asgramcf_copy(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-85)
@@ -91,14 +91,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027)
+- [`audio.dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027)
 
   Create asgram object with size _nfft
 
   **Call shape [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_create(input__nfft)
+  audio.dsp\liquid_dsp\asgramcf_create(input__nfft)
   ```
 
   **C implementation:** [asgram.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-54)
@@ -111,14 +111,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239)
+- [`audio.dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239)
 
   Destroy asgram object, freeing all internally-allocated memory
 
   **Call shape [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_destroy(input__q)
+  audio.dsp\liquid_dsp\asgramcf_destroy(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-109)
@@ -131,14 +131,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066)
+- [`audio.dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066)
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
   **Call shape [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
+  audio.dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   **C implementation:** [asgram.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-209)
@@ -151,14 +151,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245)
+- [`audio.dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245)
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
   **Call shape [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_print(input__q)
+  audio.dsp\liquid_dsp\asgramcf_print(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-279)
@@ -171,14 +171,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049)
+- [`audio.dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049)
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
   **Call shape [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\asgramcf_push(input__q input__x)
   ```
 
   **C implementation:** [asgram.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-185)
@@ -191,14 +191,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251)
+- [`audio.dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251)
 
   Reset the internal state of the asgram object
 
   **Call shape [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_reset(input__q)
+  audio.dsp\liquid_dsp\asgramcf_reset(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-124)
@@ -211,14 +211,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022)
+- [`audio.dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022)
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
   **Call shape [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
+  audio.dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
   ```
 
   **C implementation:** [asgram.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-166)
@@ -231,14 +231,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036)
+- [`audio.dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036)
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
   **Call shape [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
+  audio.dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
   ```
 
   **C implementation:** [asgram.proto.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-147)
@@ -251,14 +251,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081)
+- [`audio.dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081)
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
   **Call shape [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [asgram.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-196)
@@ -271,14 +271,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272)
+- [`audio.dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272)
 
   Disable automatic display scaling based on noise floor estimation
 
   **Call shape [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
+  audio.dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-137)
@@ -291,14 +291,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278)
+- [`audio.dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278)
 
   Enable automatic display scaling based on noise floor estimation
 
   **Call shape [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
+  audio.dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-130)
@@ -311,14 +311,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262)
+- [`audio.dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262)
 
   Copy object including all internal objects and state
 
   **Call shape [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_copy(input__q)
+  audio.dsp\liquid_dsp\asgramf_copy(input__q)
   ```
 
   <a id="worked-capi_e7d30974669dabfa"></a>
@@ -328,10 +328,10 @@ Transform signals and estimate their spectral characteristics.
 
   ```lm2
   ReadAsgramfCopy:
-      _q :audio\dsp\liquid_dsp\asgramf
-      return: audio\dsp\liquid_dsp\asgramf
+      _q :audio.dsp\liquid_dsp\asgramf
+      return: audio.dsp\liquid_dsp\asgramf
       run:
-          return: audio\dsp\liquid_dsp\asgramf_copy(_q)
+          return: audio.dsp\liquid_dsp\asgramf_copy(_q)
   ```
 
   Calling `run` yields a `asgramf` value that another method of the same input type can receive.
@@ -346,14 +346,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037)
+- [`audio.dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037)
 
   Create asgram object with size _nfft
 
   **Call shape [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_create(input__nfft)
+  audio.dsp\liquid_dsp\asgramf_create(input__nfft)
   ```
 
   **C implementation:** [asgram.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-54)
@@ -366,14 +366,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284)
+- [`audio.dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284)
 
   Destroy asgram object, freeing all internally-allocated memory
 
   **Call shape [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_destroy(input__q)
+  audio.dsp\liquid_dsp\asgramf_destroy(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-109)
@@ -386,14 +386,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138)
+- [`audio.dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138)
 
   Compute spectral periodogram output from current buffer contents and return the ascii character string to display along with the peak value and its frequency location
 
   **Call shape [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
+  audio.dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   **C implementation:** [asgram.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-209)
@@ -406,14 +406,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290)
+- [`audio.dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290)
 
   Compute spectral periodogram output from current buffer contents and print standard format to stdout
 
   **Call shape [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_print(input__q)
+  audio.dsp\liquid_dsp\asgramf_print(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-279)
@@ -426,14 +426,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107)
+- [`audio.dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107)
 
   Push a single sample into the asgram object, executing internal transform as necessary.
 
   **Call shape [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_push(input__q input__x)
+  audio.dsp\liquid_dsp\asgramf_push(input__q input__x)
   ```
 
   **C implementation:** [asgram.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-185)
@@ -446,14 +446,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296)
+- [`audio.dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296)
 
   Reset the internal state of the asgram object
 
   **Call shape [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_reset(input__q)
+  audio.dsp\liquid_dsp\asgramf_reset(input__q)
   ```
 
   **C implementation:** [asgram.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-124)
@@ -466,14 +466,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094)
+- [`audio.dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094)
 
   Set the display's 10 characters for output string starting from the weakest and ending with the strongest
 
   **Call shape [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
+  audio.dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
   ```
 
   **C implementation:** [asgram.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-166)
@@ -486,14 +486,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121)
+- [`audio.dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121)
 
   Set the scale and offset for spectrogram in terms of dB for display purposes
 
   **Call shape [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
+  audio.dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
   ```
 
   **C implementation:** [asgram.proto.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-147)
@@ -506,14 +506,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153)
+- [`audio.dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153)
 
   Write a block of samples to the asgram object, executing internal transforms as necessary.
 
   **Call shape [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [asgram.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=en#line-196)
@@ -535,12 +535,12 @@ Transform signals and estimate their spectral characteristics.
 | `_n`, `_x`, `_y` | Transform length and input/output arrays of the appropriate type. |
 | `_dir`, `_type`, `_flags` | FFT direction or real-transform type, and planning flags. |
 
-- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379)
+- [`audio.dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379)
 
   **Call shape [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
+  audio.dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
   ```
 
   **C implementation:** [fft_common.proto.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-123)
@@ -553,12 +553,12 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113)
+- [`audio.dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113)
 
   **Call shape [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
+  audio.dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
   ```
 
   **C implementation:** [fft_r2r_1d.proto.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_r2r_1d.proto.c&lang=en#line-38)
@@ -571,14 +571,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972)
+- [`audio.dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972)
 
   Destroy transform and free all internally-allocated memory
 
   **Call shape [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_destroy_plan(input__p)
+  audio.dsp\liquid_dsp\fft_destroy_plan(input__p)
   ```
 
   **C implementation:** [fft_common.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-162)
@@ -591,14 +591,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978)
+- [`audio.dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978)
 
   Run the transform on the assigned input buffer and write the result to the assigned output buffer.
 
   **Call shape [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_execute(input__p)
+  audio.dsp\liquid_dsp\fft_execute(input__p)
   ```
 
   <a id="worked-capi_7f706b2572b7504a"></a>
@@ -607,7 +607,7 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `fft_execute` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -622,14 +622,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457)
+- [`audio.dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457)
 
   Free the one-dimensional array allocated by fft_malloc.
 
   **Call shape [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_free(input__x)
+  audio.dsp\liquid_dsp\fft_free(input__x)
   ```
 
   **C implementation:** [fft_common.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-112)
@@ -642,14 +642,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973)
+- [`audio.dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973)
 
   Allocate a one-dimensional array similar to the ordinary malloc. The implementation may internally align the allocated memory to support some optimizations. Use the result as the input or output array argument to one of the fft_create* methods. As with the ordinary malloc, the result must be typecast to the proper type. Memory allocated by this function must be deallocated by fft_free and not by the ordinary free.
 
   **Call shape [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_malloc(input__n)
+  audio.dsp\liquid_dsp\fft_malloc(input__n)
   ```
 
   **C implementation:** [fft_common.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-105)
@@ -662,14 +662,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985)
+- [`audio.dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985)
 
   Print transform plan and internal strategy to stdout. This includes information on the strategy for computing large transforms with many prime factors or with large prime factors.
 
   **Call shape [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_print_plan(input__p)
+  audio.dsp\liquid_dsp\fft_print_plan(input__p)
   ```
 
   **C implementation:** [fft_common.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-203)
@@ -682,14 +682,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129)
+- [`audio.dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129)
 
   Perform n-point real one-dimensional FFT allocating plan internally _nfft : fft size
 
   **Call shape [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
+  audio.dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
   ```
 
   **C implementation:** [fft_common.proto.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-326)
@@ -702,14 +702,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395)
+- [`audio.dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395)
 
   Perform n-point FFT allocating plan internally _nfft : fft size
 
   **Call shape [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
+  audio.dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
   ```
 
   **C implementation:** [fft_common.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-303)
@@ -722,14 +722,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106)
+- [`audio.dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106)
 
   Perform _n-point FFT shift in O(n) time and O(1) memory
 
   **Call shape [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_shift(input__x input__n)
+  audio.dsp\liquid_dsp\fft_shift(input__x input__n)
   ```
 
   **C implementation:** [fft_common.proto.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=en#line-344)
@@ -742,14 +742,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504)
+- [`audio.dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504)
 
   If using fftw library (and not overridden with configuration), clean up planner's persistent data. This must be done outside any methods as fftw uses *static memory* in its planner which cannot be cleaned up if any other function or method in the calling process creates or uses an fftw plan.
 
   **Call shape [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
+  audio.dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
   ```
 
   <details>
@@ -779,14 +779,14 @@ Transform signals and estimate their spectral characteristics.
 | `_x`, `_y`, `_n` | Input/output blocks of `_n` samples; `_n` is selected when creating the FFT filter. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843)
+- [`audio.dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843)
 
   Copy object including all internal objects and state
 
   **Call shape [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-101)
@@ -799,14 +799,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495)
+- [`audio.dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495)
 
   Create FFT-based FIR filter using external coefficients
 
   **Call shape [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
   ```
 
   **C implementation:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-53)
@@ -819,14 +819,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853)
+- [`audio.dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853)
 
   Destroy filter object and free all internal memory
 
   **Call shape [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-131)
@@ -839,14 +839,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202)
+- [`audio.dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
   **Call shape [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-194)
@@ -859,14 +859,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875)
+- [`audio.dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875)
 
   Get length of filter object's internal coefficients
 
   **Call shape [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
   ```
 
   <a id="worked-capi_e3b5ffac48ce8642"></a>
@@ -875,7 +875,7 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `fftfilt_cccf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -891,14 +891,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187)
+- [`audio.dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187)
 
   Get output scaling for filter
 
   **Call shape [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-182)
@@ -911,14 +911,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859)
+- [`audio.dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859)
 
   Print filter object information to stdout
 
   **Call shape [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_print(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-161)
@@ -931,14 +931,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865)
+- [`audio.dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865)
 
   Reset filter object's internal buffer
 
   **Call shape [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-150)
@@ -951,14 +951,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174)
+- [`audio.dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174)
 
   Set output scaling for filter
 
   **Call shape [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-173)
@@ -971,14 +971,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886)
+- [`audio.dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886)
 
   Copy object including all internal objects and state
 
   **Call shape [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-101)
@@ -991,14 +991,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796)
+- [`audio.dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796)
 
   Create FFT-based FIR filter using external coefficients
 
   **Call shape [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
   ```
 
   **C implementation:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-53)
@@ -1011,14 +1011,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896)
+- [`audio.dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896)
 
   Destroy filter object and free all internal memory
 
   **Call shape [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-131)
@@ -1031,14 +1031,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243)
+- [`audio.dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
   **Call shape [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-194)
@@ -1051,14 +1051,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918)
+- [`audio.dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918)
 
   Get length of filter object's internal coefficients
 
   **Call shape [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-257)
@@ -1071,14 +1071,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228)
+- [`audio.dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228)
 
   Get output scaling for filter
 
   **Call shape [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-182)
@@ -1091,14 +1091,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902)
+- [`audio.dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902)
 
   Print filter object information to stdout
 
   **Call shape [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_print(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-161)
@@ -1111,14 +1111,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908)
+- [`audio.dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908)
 
   Reset filter object's internal buffer
 
   **Call shape [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-150)
@@ -1131,14 +1131,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215)
+- [`audio.dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215)
 
   Set output scaling for filter
 
   **Call shape [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-173)
@@ -1151,14 +1151,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929)
+- [`audio.dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929)
 
   Copy object including all internal objects and state
 
   **Call shape [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-101)
@@ -1171,14 +1171,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809)
+- [`audio.dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809)
 
   Create FFT-based FIR filter using external coefficients
 
   **Call shape [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
   ```
 
   **C implementation:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-53)
@@ -1191,14 +1191,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939)
+- [`audio.dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939)
 
   Destroy filter object and free all internal memory
 
   **Call shape [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-131)
@@ -1211,14 +1211,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284)
+- [`audio.dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284)
 
   Execute the filter on internal buffer and coefficients given a block of input samples; in-place operation is permitted (_x and _y may point to the same place in memory)
 
   **Call shape [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-194)
@@ -1231,14 +1231,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961)
+- [`audio.dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961)
 
   Get length of filter object's internal coefficients
 
   **Call shape [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-257)
@@ -1251,14 +1251,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269)
+- [`audio.dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269)
 
   Get output scaling for filter
 
   **Call shape [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-182)
@@ -1271,14 +1271,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945)
+- [`audio.dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945)
 
   Print filter object information to stdout
 
   **Call shape [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-161)
@@ -1291,14 +1291,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951)
+- [`audio.dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951)
 
   Reset filter object's internal buffer
 
   **Call shape [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
   ```
 
   **C implementation:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-150)
@@ -1311,14 +1311,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256)
+- [`audio.dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256)
 
   Set output scaling for filter
 
   **Call shape [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=en#line-173)
@@ -1344,14 +1344,14 @@ Transform signals and estimate their spectral characteristics.
 | `_freq`, `_rate` | Center frequency and sample rate used to label the scale. |
 | `_filename` | Spectrogram-output settings: filename, formatting commands, image size and number of retained time slices. |
 
-- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402)
+- [`audio.dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402)
 
   Clears the internal state of the object, but not the internal buffer
 
   **Call shape [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_clear(input__q)
+  audio.dsp\liquid_dsp\spgramcf_clear(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-230)
@@ -1364,14 +1364,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380)
+- [`audio.dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380)
 
   Copy object including all internal objects and state
 
   **Call shape [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_copy(input__q)
+  audio.dsp\liquid_dsp\spgramcf_copy(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-172)
@@ -1384,14 +1384,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857)
+- [`audio.dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857)
 
   Create spgram object, fully defined
 
   **Call shape [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
+  audio.dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   **C implementation:** [spgram.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-80)
@@ -1404,14 +1404,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048)
+- [`audio.dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048)
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
   **Call shape [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create_default(input__nfft)
+  audio.dsp\liquid_dsp\spgramcf_create_default(input__nfft)
   ```
 
   **C implementation:** [spgram.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-162)
@@ -1424,14 +1424,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409)
+- [`audio.dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409)
 
   Destroy spgram object, freeing all internally-allocated memory
 
   **Call shape [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_destroy(input__q)
+  audio.dsp\liquid_dsp\spgramcf_destroy(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-210)
@@ -1444,14 +1444,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487)
+- [`audio.dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487)
 
   Estimate spectrum on input signal (create temporary object for convenience
 
   **Call shape [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
+  audio.dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-545)
@@ -1464,14 +1464,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344)
+- [`audio.dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344)
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
   **Call shape [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
+  audio.dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
   ```
 
   **C implementation:** [spgram.proto.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-486)
@@ -1484,14 +1484,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391)
+- [`audio.dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391)
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
   **Call shape [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_alpha(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_alpha(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-363)
@@ -1504,14 +1504,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442)
+- [`audio.dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442)
 
   Get delay between transforms
 
   **Call shape [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_delay(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-327)
@@ -1524,14 +1524,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449)
+- [`audio.dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449)
 
   Get transform (FFT) size
 
   **Call shape [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_nfft(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_nfft(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-315)
@@ -1544,14 +1544,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467)
+- [`audio.dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467)
 
   Get number of samples processed since reset
 
   **Call shape [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-339)
@@ -1564,14 +1564,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474)
+- [`audio.dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474)
 
   Get number of samples processed since object was created
 
   **Call shape [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-345)
@@ -1584,14 +1584,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481)
+- [`audio.dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481)
 
   Get number of transforms processed since reset
 
   **Call shape [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-351)
@@ -1604,14 +1604,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488)
+- [`audio.dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488)
 
   Get number of transforms processed since object was created
 
   **Call shape [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-357)
@@ -1624,14 +1624,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412)
+- [`audio.dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412)
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
   **Call shape [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-468)
@@ -1644,14 +1644,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419)
+- [`audio.dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419)
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
   **Call shape [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-448)
@@ -1664,14 +1664,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456)
+- [`audio.dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456)
 
   Get length of input tapering window
 
   **Call shape [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_window_len(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-321)
@@ -1684,14 +1684,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416)
+- [`audio.dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416)
 
   Get window type used for spectral estimation
 
   **Call shape [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_wtype(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-333)
@@ -1704,14 +1704,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423)
+- [`audio.dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423)
 
   Print internal state of the object to stdout
 
   **Call shape [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_print(input__q)
+  audio.dsp\liquid_dsp\spgramcf_print(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-264)
@@ -1724,14 +1724,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399)
+- [`audio.dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399)
 
   Push a single sample into the object, executing internal transform as necessary.
 
   **Call shape [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spgramcf_push(input__q input__x)
   ```
 
   **C implementation:** [spgram.proto.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-371)
@@ -1744,14 +1744,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431)
+- [`audio.dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
   **Call shape [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_reset(input__q)
+  audio.dsp\liquid_dsp\spgramcf_reset(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-249)
@@ -1764,14 +1764,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360)
+- [`audio.dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360)
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
   **Call shape [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
+  audio.dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
   ```
 
   **C implementation:** [spgram.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-272)
@@ -1784,14 +1784,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373)
+- [`audio.dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
   ```
 
   **C implementation:** [spgram.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-295)
@@ -1804,14 +1804,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386)
+- [`audio.dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [spgram.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-303)
@@ -1824,14 +1824,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434)
+- [`audio.dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
   **Call shape [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [spgram.proto.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-396)
@@ -1844,14 +1844,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522)
+- [`audio.dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522)
 
   Clears the internal state of the object, but not the internal buffer
 
   **Call shape [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_clear(input__q)
+  audio.dsp\liquid_dsp\spgramf_clear(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-230)
@@ -1864,14 +1864,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500)
+- [`audio.dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500)
 
   Copy object including all internal objects and state
 
   **Call shape [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_copy(input__q)
+  audio.dsp\liquid_dsp\spgramf_copy(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-172)
@@ -1884,14 +1884,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872)
+- [`audio.dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872)
 
   Create spgram object, fully defined
 
   **Call shape [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
+  audio.dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   **C implementation:** [spgram.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-80)
@@ -1904,14 +1904,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059)
+- [`audio.dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059)
 
   Create default spgram object of a particular transform size using the Kaiser-Bessel window (LIQUID_WINDOW_KAISER), a window length equal to _nfft/2, and a delay of _nfft/4
 
   **Call shape [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create_default(input__nfft)
+  audio.dsp\liquid_dsp\spgramf_create_default(input__nfft)
   ```
 
   **C implementation:** [spgram.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-162)
@@ -1924,14 +1924,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529)
+- [`audio.dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529)
 
   Destroy spgram object, freeing all internally-allocated memory
 
   **Call shape [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_destroy(input__q)
+  audio.dsp\liquid_dsp\spgramf_destroy(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-210)
@@ -1944,14 +1944,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237)
+- [`audio.dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237)
 
   Estimate spectrum on input signal (create temporary object for convenience
 
   **Call shape [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
+  audio.dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-545)
@@ -1964,14 +1964,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448)
+- [`audio.dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448)
 
   Export stand-alone gnuplot file for plotting output spectrum, returning 0 on success, anything other than 0 for failure
 
   **Call shape [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
+  audio.dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
   ```
 
   **C implementation:** [spgram.proto.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-486)
@@ -1984,14 +1984,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511)
+- [`audio.dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511)
 
   Get the filter bandwidth for accumulating independent transform squared magnitude outputs.
 
   **Call shape [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_alpha(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_alpha(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-363)
@@ -2004,14 +2004,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562)
+- [`audio.dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562)
 
   Get delay between transforms
 
   **Call shape [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_delay(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-327)
@@ -2024,14 +2024,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569)
+- [`audio.dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569)
 
   Get transform (FFT) size
 
   **Call shape [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_nfft(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_nfft(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-315)
@@ -2044,14 +2044,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587)
+- [`audio.dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587)
 
   Get number of samples processed since reset
 
   **Call shape [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_samples(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-339)
@@ -2064,14 +2064,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594)
+- [`audio.dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594)
 
   Get number of samples processed since object was created
 
   **Call shape [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-345)
@@ -2084,14 +2084,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601)
+- [`audio.dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601)
 
   Get number of transforms processed since reset
 
   **Call shape [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-351)
@@ -2104,14 +2104,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608)
+- [`audio.dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608)
 
   Get number of transforms processed since object was created
 
   **Call shape [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-357)
@@ -2124,14 +2124,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515)
+- [`audio.dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515)
 
   Compute spectral periodogram output (fft-shifted values in dB) from current buffer contents
 
   **Call shape [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-468)
@@ -2144,14 +2144,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522)
+- [`audio.dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522)
 
   Compute spectral periodogram output (fft-shifted values, linear) from current buffer contents
 
   **Call shape [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
   ```
 
   **C implementation:** [spgram.proto.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-448)
@@ -2164,14 +2164,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576)
+- [`audio.dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576)
 
   Get length of input tapering window
 
   **Call shape [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_window_len(input__q)
   ```
 
   <a id="worked-capi_38f904b866f1a039"></a>
@@ -2180,7 +2180,7 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `spgramf_get_window_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+  measured :uint audio.dsp\liquid_dsp\spgramf_get_window_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2196,14 +2196,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536)
+- [`audio.dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536)
 
   Get window type used for spectral estimation
 
   **Call shape [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_wtype(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-333)
@@ -2216,14 +2216,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543)
+- [`audio.dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543)
 
   Print internal state of the object to stdout
 
   **Call shape [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_print(input__q)
+  audio.dsp\liquid_dsp\spgramf_print(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-264)
@@ -2236,14 +2236,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502)
+- [`audio.dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502)
 
   Push a single sample into the object, executing internal transform as necessary.
 
   **Call shape [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spgramf_push(input__q input__x)
   ```
 
   **C implementation:** [spgram.proto.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-371)
@@ -2256,14 +2256,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551)
+- [`audio.dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
   **Call shape [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_reset(input__q)
+  audio.dsp\liquid_dsp\spgramf_reset(input__q)
   ```
 
   **C implementation:** [spgram.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-249)
@@ -2276,14 +2276,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464)
+- [`audio.dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464)
 
   Set the filter bandwidth for accumulating independent transform squared magnitude outputs. This is used to compute a running time-average power spectral density output. The value of _alpha determines how the power spectral estimate is accumulated across transforms and can range from 0 to 1 with a special case of -1 to accumulate infinitely. Setting _alpha to 0 minimizes the bandwidth and the PSD estimate will never update. Setting _alpha to 1 forces the object to always use the most recent spectral estimate. Setting _alpha to -1 is a special case to enable infinite spectral accumulation.
 
   **Call shape [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
+  audio.dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
   ```
 
   **C implementation:** [spgram.proto.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-272)
@@ -2296,14 +2296,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477)
+- [`audio.dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
   ```
 
   **C implementation:** [spgram.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-295)
@@ -2316,14 +2316,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490)
+- [`audio.dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [spgram.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-303)
@@ -2336,14 +2336,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537)
+- [`audio.dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
   **Call shape [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [spgram.proto.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=en#line-396)
@@ -2367,14 +2367,14 @@ Transform signals and estimate their spectral characteristics.
 | `_freq`, `_rate` | Center frequency and sample rate used to label the scale. |
 | `_base`, `_commands`, `_width`, `_height`, `_time` | Spectrogram-output settings: filename, formatting commands, image size and number of retained time slices. |
 
-- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639)
+- [`audio.dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639)
 
   Clears the internal state of the object, but not the internal buffer
 
   **Call shape [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_clear(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_clear(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-178)
@@ -2387,14 +2387,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619)
+- [`audio.dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619)
 
   Copy object including all internal objects and state
 
   **Call shape [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_copy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_copy(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-134)
@@ -2407,14 +2407,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889)
+- [`audio.dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889)
 
   Create spwaterfall object, fully defined
 
   **Call shape [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
+  audio.dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   **C implementation:** [spwaterfall.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-73)
@@ -2427,14 +2427,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006)
+- [`audio.dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006)
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
   **Call shape [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
+  audio.dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
   ```
 
   **C implementation:** [spwaterfall.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-122)
@@ -2447,14 +2447,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645)
+- [`audio.dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645)
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
   **Call shape [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-162)
@@ -2467,14 +2467,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550)
+- [`audio.dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550)
 
   Export set of files for plotting
 
   **Call shape [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
+  audio.dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
   ```
 
   **C implementation:** [spwaterfall.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-331)
@@ -2487,14 +2487,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674)
+- [`audio.dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674)
 
   Get delay between transforms used in spectral estimation
 
   **Call shape [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-227)
@@ -2507,14 +2507,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680)
+- [`audio.dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680)
 
   Get FFT size (columns in PSD output)
 
   **Call shape [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-209)
@@ -2527,14 +2527,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702)
+- [`audio.dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702)
 
   Get number of samples processed since object was created
 
   **Call shape [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-203)
@@ -2547,14 +2547,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686)
+- [`audio.dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686)
 
   Get number of accumulated FFTs (rows in PSD output)
 
   **Call shape [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-215)
@@ -2567,14 +2567,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629)
+- [`audio.dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629)
 
   Get power spectral density (PSD), size: nfft x time
 
   **Call shape [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-239)
@@ -2587,14 +2587,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692)
+- [`audio.dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692)
 
   Get window length used in spectral estimation
 
   **Call shape [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-221)
@@ -2607,14 +2607,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651)
+- [`audio.dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651)
 
   Get window type used in spectral estimation
 
   **Call shape [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-233)
@@ -2627,14 +2627,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657)
+- [`audio.dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657)
 
   Print internal state of the object to stdout
 
   **Call shape [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_print(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_print(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-196)
@@ -2647,14 +2647,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602)
+- [`audio.dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602)
 
   Push a single sample into the object, executing internal transform as necessary.
 
   **Call shape [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
   ```
 
   **C implementation:** [spwaterfall.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-302)
@@ -2667,14 +2667,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664)
+- [`audio.dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
   **Call shape [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_reset(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_reset(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-187)
@@ -2687,14 +2687,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562)
+- [`audio.dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562)
 
   Set commands for executing directly before 'plot' statement.
 
   **Call shape [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
   ```
 
   **C implementation:** [spwaterfall.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-275)
@@ -2707,14 +2707,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631)
+- [`audio.dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631)
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
   ```
 
   **C implementation:** [spwaterfall.proto.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-265)
@@ -2727,14 +2727,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576)
+- [`audio.dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
   ```
 
   **C implementation:** [spwaterfall.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-245)
@@ -2747,14 +2747,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589)
+- [`audio.dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [spwaterfall.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-253)
@@ -2767,14 +2767,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617)
+- [`audio.dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
   **Call shape [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [spwaterfall.proto.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-317)
@@ -2787,14 +2787,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733)
+- [`audio.dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733)
 
   Clears the internal state of the object, but not the internal buffer
 
   **Call shape [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_clear(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_clear(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-178)
@@ -2807,14 +2807,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713)
+- [`audio.dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713)
 
   Copy object including all internal objects and state
 
   **Call shape [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_copy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_copy(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-134)
@@ -2827,14 +2827,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905)
+- [`audio.dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905)
 
   Create spwaterfall object, fully defined
 
   **Call shape [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
+  audio.dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   **C implementation:** [spwaterfall.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-73)
@@ -2847,14 +2847,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017)
+- [`audio.dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017)
 
   Create default spwaterfall object (Kaiser-Bessel window)
 
   **Call shape [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
+  audio.dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
   ```
 
   **C implementation:** [spwaterfall.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-122)
@@ -2867,14 +2867,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739)
+- [`audio.dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739)
 
   Destroy spwaterfall object, freeing all internally-allocated memory
 
   **Call shape [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_destroy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_destroy(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-162)
@@ -2887,14 +2887,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644)
+- [`audio.dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644)
 
   Export set of files for plotting
 
   **Call shape [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
+  audio.dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
   ```
 
   **C implementation:** [spwaterfall.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-331)
@@ -2907,14 +2907,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768)
+- [`audio.dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768)
 
   Get delay between transforms used in spectral estimation
 
   **Call shape [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-227)
@@ -2927,14 +2927,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774)
+- [`audio.dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774)
 
   Get FFT size (columns in PSD output)
 
   **Call shape [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
   ```
 
   <a id="worked-capi_b0db5670f139b53f"></a>
@@ -2943,7 +2943,7 @@ Transform signals and estimate their spectral characteristics.
   Compare the result of `spwaterfallf_get_num_freq` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+  measured :uint audio.dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2959,14 +2959,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796)
+- [`audio.dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796)
 
   Get number of samples processed since object was created
 
   **Call shape [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-203)
@@ -2979,14 +2979,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780)
+- [`audio.dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780)
 
   Get number of accumulated FFTs (rows in PSD output)
 
   **Call shape [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-215)
@@ -2999,14 +2999,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723)
+- [`audio.dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723)
 
   Get power spectral density (PSD), size: nfft x time
 
   **Call shape [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-239)
@@ -3019,14 +3019,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786)
+- [`audio.dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786)
 
   Get window length used in spectral estimation
 
   **Call shape [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-221)
@@ -3039,14 +3039,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745)
+- [`audio.dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745)
 
   Get window type used in spectral estimation
 
   **Call shape [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-233)
@@ -3059,14 +3059,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751)
+- [`audio.dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751)
 
   Print internal state of the object to stdout
 
   **Call shape [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_print(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_print(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-196)
@@ -3079,14 +3079,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695)
+- [`audio.dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695)
 
   Push a single sample into the object, executing internal transform as necessary.
 
   **Call shape [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
   ```
 
   **C implementation:** [spwaterfall.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-302)
@@ -3099,14 +3099,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758)
+- [`audio.dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758)
 
   Reset the object to its original state completely. This effectively executes the clear() method and then resets the internal buffer
 
   **Call shape [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_reset(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_reset(input__q)
   ```
 
   **C implementation:** [spwaterfall.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-187)
@@ -3119,14 +3119,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656)
+- [`audio.dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656)
 
   Set commands for executing directly before 'plot' statement.
 
   **Call shape [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
+  audio.dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
   ```
 
   **C implementation:** [spwaterfall.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-275)
@@ -3139,14 +3139,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724)
+- [`audio.dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724)
 
   Set the canvas size. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
+  audio.dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
   ```
 
   **C implementation:** [spwaterfall.proto.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-265)
@@ -3159,14 +3159,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670)
+- [`audio.dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670)
 
   Set the center frequency of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
   ```
 
   **C implementation:** [spwaterfall.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-245)
@@ -3179,14 +3179,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683)
+- [`audio.dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683)
 
   Set the sample rate (frequency) of the received signal. This is for display purposes only when generating the output image.
 
   **Call shape [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [spwaterfall.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-253)
@@ -3199,14 +3199,14 @@ Transform signals and estimate their spectral characteristics.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710)
+- [`audio.dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710)
 
   Write a block of samples to the object, executing internal transform as necessary.
 
   **Call shape [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
   ```
 
   **C implementation:** [spwaterfall.proto.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=en#line-317)

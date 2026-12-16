@@ -9,10 +9,10 @@ An atomic counter tracks how many of 50 jobs have finished. Suppose `cute_atomic
 
 ```lm2
 JobsLeft:
-    completed :@os\thread\cute_sync\cute_atomic_int_t
+    completed :@os.thread\cute_sync\cute_atomic_int_t
     return: int
     run:
-        finished :int os\thread\cute_sync\cute_atomic_get(completed)
+        finished :int os.thread\cute_sync\cute_atomic_get(completed)
         return: 50 - finished
 ```
 
@@ -59,7 +59,7 @@ int cute_atomic_add ( cute_atomic_int_t * atomic , int addend )
 **Call shape [`cute_atomic_add`](../os.lm2#L10613):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_add(input_atomic input_addend)
+os.thread\cute_sync\cute_atomic_add(input_atomic input_addend)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-399) · [LMX adapter: os.lm2:10604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10604) · [cute_sync.h:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-436) · [LMX adapter: os.lm2:10604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10604) · [cute_sync.h:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-482) · [LMX adapter: os.lm2:10604](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10604)
@@ -93,7 +93,7 @@ int cute_atomic_cas ( cute_atomic_int_t * atomic , int expected , int value )
 **Call shape [`cute_atomic_cas`](../os.lm2#L10639):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
+os.thread\cute_sync\cute_atomic_cas(input_atomic input_expected input_value)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-414) · [LMX adapter: os.lm2:10630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10630) · [cute_sync.h:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-451) · [LMX adapter: os.lm2:10630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10630) · [cute_sync.h:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-504) · [LMX adapter: os.lm2:10630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10630)
@@ -125,7 +125,7 @@ int cute_atomic_get ( cute_atomic_int_t * atomic )
 **Call shape [`cute_atomic_get`](../os.lm2#L10705):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_get(input_atomic)
+os.thread\cute_sync\cute_atomic_get(input_atomic)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-409) · [LMX adapter: os.lm2:10699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10699) · [cute_sync.h:446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-446) · [LMX adapter: os.lm2:10699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10699) · [cute_sync.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-499) · [LMX adapter: os.lm2:10699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10699)
@@ -159,7 +159,7 @@ int cute_atomic_ptr_cas ( void * * atomic , void * expected , void * value )
 **Call shape [`cute_atomic_ptr_cas`](../os.lm2#L10694):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
+os.thread\cute_sync\cute_atomic_ptr_cas(input_atomic input_expected input_value)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-429) · [LMX adapter: os.lm2:10685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10685) · [cute_sync.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-468) · [LMX adapter: os.lm2:10685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10685) · [cute_sync.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-526) · [LMX adapter: os.lm2:10685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10685)
@@ -191,7 +191,7 @@ void * cute_atomic_ptr_get ( void * * atomic )
 **Call shape [`cute_atomic_ptr_get`](../os.lm2#L10905):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_get(input_atomic)
+os.thread\cute_sync\cute_atomic_ptr_get(input_atomic)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-424) · [LMX adapter: os.lm2:10899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10899) · [cute_sync.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-463) · [LMX adapter: os.lm2:10899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10899) · [cute_sync.h:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-521) · [LMX adapter: os.lm2:10899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10899)
@@ -224,7 +224,7 @@ void * cute_atomic_ptr_set ( void * * atomic , void * value )
 **Call shape [`cute_atomic_ptr_set`](../os.lm2#L10680):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
+os.thread\cute_sync\cute_atomic_ptr_set(input_atomic input_value)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-419) · [LMX adapter: os.lm2:10672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10672) · [cute_sync.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-458) · [LMX adapter: os.lm2:10672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10672) · [cute_sync.h:509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-509) · [LMX adapter: os.lm2:10672](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10672)
@@ -257,7 +257,7 @@ int cute_atomic_set ( cute_atomic_int_t * atomic , int value )
 **Call shape [`cute_atomic_set`](../os.lm2#L10625):**
 
 ```lm2
-os\thread\cute_sync\cute_atomic_set(input_atomic input_value)
+os.thread\cute_sync\cute_atomic_set(input_atomic input_value)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-404) · [LMX adapter: os.lm2:10617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10617) · [cute_sync.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-441) · [LMX adapter: os.lm2:10617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10617) · [cute_sync.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-487) · [LMX adapter: os.lm2:10617](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10617)
@@ -285,7 +285,7 @@ cute_cacheline_size();
 **Call shape [`cute_cacheline_size`](../typed/os.lm2#L137):**
 
 ```lm2
-os\thread\cute_sync\cute_cacheline_size()
+os.thread\cute_sync\cute_cacheline_size()
 ```
 
 <a id="worked-capi_093da2395376c214"></a>
@@ -295,7 +295,7 @@ Place counters on separate cache lines. Find the fourth counter’s offset from 
 
 ```lm2
 int:
-    lineBytes := os\thread\cute_sync\cute_cacheline_size()
+    lineBytes := os.thread\cute_sync\cute_cacheline_size()
     offset := lineBytes > 0 ? 3 * lineBytes : 0
 ```
 
@@ -324,7 +324,7 @@ cute_core_count();
 **Call shape [`cute_core_count`](../typed/os.lm2#L141):**
 
 ```lm2
-os\thread\cute_sync\cute_core_count()
+os.thread\cute_sync\cute_core_count()
 ```
 
 <a id="worked-capi_1e5cf3e629de3a08"></a>
@@ -333,7 +333,7 @@ os\thread\cute_sync\cute_core_count()
 Leave one logical processor for the user interface and use the rest for worker threads.
 
 ```lm2
-int: cores := os\thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
+int: cores := os.thread\cute_sync\cute_core_count(), workers := cores > 1 ? cores - 1 : 1
 ```
 
 Eight processors give seven workers. If only one is available or the count is unknown, use one worker.
@@ -387,7 +387,7 @@ void cute_cv_destroy ( cute_cv_t * cv )
 **Call shape [`cute_cv_destroy`](../os.lm2#L10732):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_destroy(input_cv)
+os.thread\cute_sync\cute_cv_destroy(input_cv)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-595) · [LMX adapter: os.lm2:10728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10728) · [cute_sync.h:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-738) · [LMX adapter: os.lm2:10728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10728) · [cute_sync.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-921) · [LMX adapter: os.lm2:10728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10728)
@@ -420,7 +420,7 @@ int cute_cv_wait ( cute_cv_t * cv , cute_mutex_t * mutex )
 **Call shape [`cute_cv_wait`](../os.lm2#L10652):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wait(input_cv input_mutex)
+os.thread\cute_sync\cute_cv_wait(input_cv input_mutex)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-588) · [LMX adapter: os.lm2:10644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10644) · [cute_sync.h:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-733) · [LMX adapter: os.lm2:10644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10644) · [cute_sync.h:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-916) · [LMX adapter: os.lm2:10644](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10644)
@@ -452,7 +452,7 @@ int cute_cv_wake_all ( cute_cv_t * cv )
 **Call shape [`cute_cv_wake_all`](../os.lm2#L10717):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_all(input_cv)
+os.thread\cute_sync\cute_cv_wake_all(input_cv)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-574) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710) · [cute_sync.h:721](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-721) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710) · [cute_sync.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-904) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710)
@@ -484,7 +484,7 @@ int cute_cv_wake_one ( cute_cv_t * cv )
 **Call shape [`cute_cv_wake_one`](../os.lm2#L10724):**
 
 ```lm2
-os\thread\cute_sync\cute_cv_wake_one(input_cv)
+os.thread\cute_sync\cute_cv_wake_one(input_cv)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-581) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710) · [cute_sync.h:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-727) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710) · [cute_sync.h:910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-910) · [LMX adapter: os.lm2:10710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10710)
@@ -516,7 +516,7 @@ int cute_lock ( cute_mutex_t * mutex )
 **Call shape [`cute_lock`](../os.lm2#L10743):**
 
 ```lm2
-os\thread\cute_sync\cute_lock(input_mutex)
+os.thread\cute_sync\cute_lock(input_mutex)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-542) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-690) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-874) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737)
@@ -570,7 +570,7 @@ void cute_mutex_destroy ( cute_mutex_t * mutex )
 **Call shape [`cute_mutex_destroy`](../os.lm2#L10763):**
 
 ```lm2
-os\thread\cute_sync\cute_mutex_destroy(input_mutex)
+os.thread\cute_sync\cute_mutex_destroy(input_mutex)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-562) · [LMX adapter: os.lm2:10759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10759) · [cute_sync.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-708) · [LMX adapter: os.lm2:10759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10759) · [cute_sync.h:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-891) · [LMX adapter: os.lm2:10759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10759)
@@ -598,7 +598,7 @@ cute_ram_size();
 **Call shape [`cute_ram_size`](../typed/os.lm2#L145):**
 
 ```lm2
-os\thread\cute_sync\cute_ram_size()
+os.thread\cute_sync\cute_ram_size()
 ```
 
 <a id="worked-capi_60b26145a6d4b5f6"></a>
@@ -608,7 +608,7 @@ Limit an image cache to one sixteenth of total physical memory.
 
 ```lm2
 int:
-    memoryMB := os\thread\cute_sync\cute_ram_size()
+    memoryMB := os.thread\cute_sync\cute_ram_size()
     cacheMB := memoryMB > 0 ? memoryMB / 16 : 0
 ```
 
@@ -639,7 +639,7 @@ void cute_read_lock ( cute_rw_lock_t * rw )
 **Call shape [`cute_read_lock`](../os.lm2#L10773):**
 
 ```lm2
-os\thread\cute_sync\cute_read_lock(input_rw)
+os.thread\cute_sync\cute_read_lock(input_rw)
 ```
 
 **Implementation in header:** [cute_sync.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1155) · [LMX adapter: os.lm2:10768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10768)
@@ -669,7 +669,7 @@ void cute_read_unlock ( cute_rw_lock_t * rw )
 **Call shape [`cute_read_unlock`](../os.lm2#L10779):**
 
 ```lm2
-os\thread\cute_sync\cute_read_unlock(input_rw)
+os.thread\cute_sync\cute_read_unlock(input_rw)
 ```
 
 **Implementation in header:** [cute_sync.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1164) · [LMX adapter: os.lm2:10768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10768)
@@ -725,7 +725,7 @@ void cute_rw_lock_destroy ( cute_rw_lock_t * rw )
 **Call shape [`cute_rw_lock_destroy`](../os.lm2#L10785):**
 
 ```lm2
-os\thread\cute_sync\cute_rw_lock_destroy(input_rw)
+os.thread\cute_sync\cute_rw_lock_destroy(input_rw)
 ```
 
 **Implementation in header:** [cute_sync.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1203) · [LMX adapter: os.lm2:10768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10768)
@@ -757,7 +757,7 @@ cute_semaphore_t cute_semaphore_create ( int initial_count )
 **Call shape [`cute_semaphore_create`](../os.lm2#L10570):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_create(input_initial_count)
+os.thread\cute_sync\cute_semaphore_create(input_initial_count)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-600) · [LMX adapter: os.lm2:10564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10564) · [cute_sync.h:744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-744) · [LMX adapter: os.lm2:10564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10564) · [cute_sync.h:928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-928) · [LMX adapter: os.lm2:10564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10564) · [cute_sync.h:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-977) · [LMX adapter: os.lm2:10564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10564)
@@ -778,14 +778,14 @@ include: "../bindings/standard.lm2"
 MoreSystemsCuteSemaphore:
     return: int
     run:
-        slots :os\thread\cute_sync\cute_semaphore_t os\thread\cute_sync\cute_semaphore_create(2)
-        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
-        Standard\assert(os\thread\cute_sync\cute_semaphore_post(@slots))
-        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots))
-        Standard\assert(os\thread\cute_sync\cute_semaphore_try(@slots) = 0)
-        os\thread\cute_sync\cute_semaphore_destroy(@slots)
+        slots :os.thread\cute_sync\cute_semaphore_t os.thread\cute_sync\cute_semaphore_create(2)
+        Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots) = 0)
+        Standard\assert(os.thread\cute_sync\cute_semaphore_post(@slots))
+        Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots))
+        Standard\assert(os.thread\cute_sync\cute_semaphore_try(@slots) = 0)
+        os.thread\cute_sync\cute_semaphore_destroy(@slots)
         Standard\puts("semaphore: 2 permits consumed, 1 returned and consumed")
         return: 0
 ```
@@ -813,7 +813,7 @@ void cute_semaphore_destroy ( cute_semaphore_t * semaphore )
 **Call shape [`cute_semaphore_destroy`](../os.lm2#L10835):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_destroy(input_semaphore)
+os.thread\cute_sync\cute_semaphore_destroy(input_semaphore)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-633) · [LMX adapter: os.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10831) · [cute_sync.h:787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-787) · [LMX adapter: os.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10831) · [cute_sync.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-959) · [LMX adapter: os.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10831) · [cute_sync.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1043) · [LMX adapter: os.lm2:10831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10831)
@@ -845,7 +845,7 @@ int cute_semaphore_post ( cute_semaphore_t * semaphore )
 **Call shape [`cute_semaphore_post`](../os.lm2#L10809):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_post(input_semaphore)
+os.thread\cute_sync\cute_semaphore_post(input_semaphore)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-608) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-752) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-937) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-990) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802)
@@ -877,7 +877,7 @@ int cute_semaphore_try ( cute_semaphore_t * semaphore )
 **Call shape [`cute_semaphore_try`](../os.lm2#L10815):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_try(input_semaphore)
+os.thread\cute_sync\cute_semaphore_try(input_semaphore)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-615) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-772) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-942) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1002) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802)
@@ -907,7 +907,7 @@ int cute_semaphore_value ( cute_semaphore_t * semaphore )
 **Call shape [`cute_semaphore_value`](../os.lm2#L10820):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_value(input_semaphore)
+os.thread\cute_sync\cute_semaphore_value(input_semaphore)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-628) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-782) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-952) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1033) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802)
@@ -939,7 +939,7 @@ int cute_semaphore_wait ( cute_semaphore_t * semaphore )
 **Call shape [`cute_semaphore_wait`](../os.lm2#L10827):**
 
 ```lm2
-os\thread\cute_sync\cute_semaphore_wait(input_semaphore)
+os.thread\cute_sync\cute_semaphore_wait(input_semaphore)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-621) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-777) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-947) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802) · [cute_sync.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1015) · [LMX adapter: os.lm2:10802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10802)
@@ -971,7 +971,7 @@ cute_thread_t * cute_thread_create ( cute_thread_fn func , const char * name , v
 **Call shape [`cute_thread_create`](../os.lm2#L10584):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_create(input_func input_name input_udata)
+os.thread\cute_sync\cute_thread_create(input_func input_name input_udata)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-638) · [LMX adapter: os.lm2:10575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10575) · [cute_sync.h:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-792) · [LMX adapter: os.lm2:10575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10575) · [cute_sync.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1074) · [LMX adapter: os.lm2:10575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10575)
@@ -1001,7 +1001,7 @@ void cute_thread_detach ( cute_thread_t * thread )
 **Call shape [`cute_thread_detach`](../os.lm2#L10871):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_detach(input_thread)
+os.thread\cute_sync\cute_thread_detach(input_thread)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-643) · [LMX adapter: os.lm2:10863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10863) · [cute_sync.h:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-800) · [LMX adapter: os.lm2:10863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10863) · [cute_sync.h:1093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1093) · [LMX adapter: os.lm2:10863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10863)
@@ -1031,7 +1031,7 @@ cute_thread_id_t cute_thread_get_id ( cute_thread_t * thread )
 **Call shape [`cute_thread_get_id`](../os.lm2#L10846):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_get_id(input_thread)
+os.thread\cute_sync\cute_thread_get_id(input_thread)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-648) · [LMX adapter: os.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10840) · [cute_sync.h:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-805) · [LMX adapter: os.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10840) · [cute_sync.h:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1098) · [LMX adapter: os.lm2:10840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10840)
@@ -1087,7 +1087,7 @@ int cute_thread_wait ( cute_thread_t * thread )
 **Call shape [`cute_thread_wait`](../os.lm2#L10859):**
 
 ```lm2
-os\thread\cute_sync\cute_thread_wait(input_thread)
+os.thread\cute_sync\cute_thread_wait(input_thread)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-658) · [LMX adapter: os.lm2:10850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10850) · [cute_sync.h:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-815) · [LMX adapter: os.lm2:10850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10850) · [cute_sync.h:1108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1108) · [LMX adapter: os.lm2:10850](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10850)
@@ -1119,7 +1119,7 @@ void cute_threadpool_add_task ( cute_threadpool_t * pool , void ( * func ) ( voi
 **Call shape [`cute_threadpool_add_task`](../os.lm2#L10667):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
+os.thread\cute_sync\cute_threadpool_add_task(input_pool input_func input_param)
 ```
 
 **Implementation in header:** [cute_sync.h:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1307) · [LMX adapter: os.lm2:10657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10657)
@@ -1152,7 +1152,7 @@ cute_threadpool_t * cute_threadpool_create ( int thread_count , void * mem_ctx )
 **Call shape [`cute_threadpool_create`](../os.lm2#L10599):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
+os.thread\cute_sync\cute_threadpool_create(input_thread_count input_mem_ctx)
 ```
 
 <details>
@@ -1193,7 +1193,7 @@ void cute_threadpool_destroy ( cute_threadpool_t * pool )
 **Call shape [`cute_threadpool_destroy`](../os.lm2#L10881):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_destroy(input_pool)
+os.thread\cute_sync\cute_threadpool_destroy(input_pool)
 ```
 
 **Implementation in header:** [cute_sync.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1363) · [LMX adapter: os.lm2:10876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10876)
@@ -1223,7 +1223,7 @@ void cute_threadpool_kick ( cute_threadpool_t * pool )
 **Call shape [`cute_threadpool_kick`](../os.lm2#L10887):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick(input_pool)
+os.thread\cute_sync\cute_threadpool_kick(input_pool)
 ```
 
 **Implementation in header:** [cute_sync.h:1348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1348) · [LMX adapter: os.lm2:10876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10876)
@@ -1253,7 +1253,7 @@ void cute_threadpool_kick_and_wait ( cute_threadpool_t * pool )
 **Call shape [`cute_threadpool_kick_and_wait`](../os.lm2#L10894):**
 
 ```lm2
-os\thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
+os.thread\cute_sync\cute_threadpool_kick_and_wait(input_pool)
 ```
 
 **Implementation in header:** [cute_sync.h:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1328) · [LMX adapter: os.lm2:10876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10876)
@@ -1285,7 +1285,7 @@ int cute_trylock ( cute_mutex_t * mutex )
 **Call shape [`cute_trylock`](../os.lm2#L10749):**
 
 ```lm2
-os\thread\cute_sync\cute_trylock(input_mutex)
+os.thread\cute_sync\cute_trylock(input_mutex)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-556) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-702) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-886) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737)
@@ -1317,7 +1317,7 @@ int cute_unlock ( cute_mutex_t * mutex )
 **Call shape [`cute_unlock`](../os.lm2#L10755):**
 
 ```lm2
-os\thread\cute_sync\cute_unlock(input_mutex)
+os.thread\cute_sync\cute_unlock(input_mutex)
 ```
 
 **Implementation in header — source variants:** [cute_sync.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-549) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-696) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737) · [cute_sync.h:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-880) · [LMX adapter: os.lm2:10737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10737)
@@ -1347,7 +1347,7 @@ void cute_write_lock ( cute_rw_lock_t * rw )
 **Call shape [`cute_write_lock`](../os.lm2#L10791):**
 
 ```lm2
-os\thread\cute_sync\cute_write_lock(input_rw)
+os.thread\cute_sync\cute_write_lock(input_rw)
 ```
 
 <details>
@@ -1385,7 +1385,7 @@ void cute_write_unlock ( cute_rw_lock_t * rw )
 **Call shape [`cute_write_unlock`](../os.lm2#L10797):**
 
 ```lm2
-os\thread\cute_sync\cute_write_unlock(input_rw)
+os.thread\cute_sync\cute_write_unlock(input_rw)
 ```
 
 **Implementation in header:** [cute_sync.h:1189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sync.h&lang=en#line-1189) · [LMX adapter: os.lm2:10768](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-10768)

@@ -1,94 +1,6 @@
 <details>
-<summary>Related materials (147)</summary>
+<summary>Related materials (59)</summary>
 
-- [LMX adapter: archive.lm2:10119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10119)
-- [LMX adapter: archive.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-782)
-- [LMX adapter: archive.lm2:8691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8691)
-- [LMX adapter: archive.lm2:8714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8714)
-- [LMX adapter: audio.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10457)
-- [LMX adapter: audio.lm2:10826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10826)
-- [LMX adapter: audio.lm2:10848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10848)
-- [LMX adapter: audio.lm2:10863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10863)
-- [LMX adapter: audio.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11061)
-- [LMX adapter: audio.lm2:11075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11075)
-- [LMX adapter: audio.lm2:11101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11101)
-- [LMX adapter: audio.lm2:11914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11914)
-- [LMX adapter: audio.lm2:11927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11927)
-- [LMX adapter: audio.lm2:11941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11941)
-- [LMX adapter: audio.lm2:11954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11954)
-- [LMX adapter: audio.lm2:11967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11967)
-- [LMX adapter: audio.lm2:11982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11982)
-- [LMX adapter: audio.lm2:16043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16043)
-- [LMX adapter: audio.lm2:17247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17247)
-- [LMX adapter: audio.lm2:17259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17259)
-- [LMX adapter: audio.lm2:17279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17279)
-- [LMX adapter: audio.lm2:17291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17291)
-- [LMX adapter: audio.lm2:17303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17303)
-- [LMX adapter: audio.lm2:17316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17316)
-- [LMX adapter: audio.lm2:17330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17330)
-- [LMX adapter: audio.lm2:17353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17353)
-- [LMX adapter: audio.lm2:17367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17367)
-- [LMX adapter: audio.lm2:17381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17381)
-- [LMX adapter: audio.lm2:17394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17394)
-- [LMX adapter: audio.lm2:18406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18406)
-- [LMX adapter: audio.lm2:19232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19232)
-- [LMX adapter: audio.lm2:19345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19345)
-- [LMX adapter: audio.lm2:23811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23811)
-- [LMX adapter: audio.lm2:23823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23823)
-- [LMX adapter: audio.lm2:23836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23836)
-- [LMX adapter: audio.lm2:23850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23850)
-- [LMX adapter: audio.lm2:23869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23869)
-- [LMX adapter: audio.lm2:24039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24039)
-- [LMX adapter: audio.lm2:24052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24052)
-- [LMX adapter: audio.lm2:24063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24063)
-- [LMX adapter: audio.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24081)
-- [LMX adapter: audio.lm2:24092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24092)
-- [LMX adapter: audio.lm2:24104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24104)
-- [LMX adapter: audio.lm2:24138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24138)
-- [LMX adapter: audio.lm2:24153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24153)
-- [LMX adapter: audio.lm2:24169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24169)
-- [LMX adapter: audio.lm2:25076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25076)
-- [LMX adapter: audio.lm2:26163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26163)
-- [LMX adapter: audio.lm2:27335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27335)
-- [LMX adapter: audio.lm2:27346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27346)
-- [LMX adapter: audio.lm2:27378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27378)
-- [LMX adapter: audio.lm2:27410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27410)
-- [LMX adapter: audio.lm2:27787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27787)
-- [LMX adapter: audio.lm2:29977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29977)
-- [LMX adapter: audio.lm2:29988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29988)
-- [LMX adapter: audio.lm2:30013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30013)
-- [LMX adapter: audio.lm2:30242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30242)
-- [LMX adapter: audio.lm2:30259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30259)
-- [LMX adapter: audio.lm2:30281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30281)
-- [LMX adapter: audio.lm2:30291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30291)
-- [LMX adapter: audio.lm2:30476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30476)
-- [LMX adapter: audio.lm2:31063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31063)
-- [LMX adapter: audio.lm2:31087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31087)
-- [LMX adapter: audio.lm2:4874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4874)
-- [LMX adapter: audio.lm2:4885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4885)
-- [LMX adapter: audio.lm2:4932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4932)
-- [LMX adapter: audio.lm2:5011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5011)
-- [LMX adapter: audio.lm2:5557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5557)
-- [LMX adapter: audio.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5843)
-- [LMX adapter: audio.lm2:6060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6060)
-- [LMX adapter: audio.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6202)
-- [LMX adapter: audio.lm2:6212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6212)
-- [LMX adapter: audio.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6653)
-- [LMX adapter: audio.lm2:6664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6664)
-- [LMX adapter: audio.lm2:6675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6675)
-- [LMX adapter: audio.lm2:6700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6700)
-- [LMX adapter: audio.lm2:9621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9621)
-- [LMX adapter: audio.lm2:9676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9676)
-- [LMX adapter: audio.lm2:9688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9688)
-- [LMX adapter: audio.lm2:9700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9700)
-- [LMX adapter: audio.lm2:9713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9713)
-- [LMX adapter: audio.lm2:9726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9726)
-- [LMX adapter: audio.lm2:9738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9738)
-- [LMX adapter: audio.lm2:9752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9752)
-- [LMX adapter: audio.lm2:9767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9767)
-- [LMX adapter: audio.lm2:9782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9782)
-- [LMX adapter: audio.lm2:9800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9800)
-- [LMX description: acoustic\_liquid\_dsp.lmx:1742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_liquid_dsp.lmx&lang=en#line-1742)
 - [C source: zip.h:369 (kuba\_zip: zip\_entry\_crc32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369)
 - [C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_adjust\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_adjust\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_cexpf) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_copy) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_cos) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_create) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_destroy) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_vcodirect\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_block\_down) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_block\_up) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_down) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_up) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_pll\_set\_bandwidth) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_pll\_step) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_print) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_reset) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_vcodirect\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_sin) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_sincos) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10019)
 - [C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_adjust\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_adjust\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_create) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_despread) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_despread\_triple) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_destroy) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_current) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_half\_next) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_half\_previous) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_length) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_block\_down) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_block\_up) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_down) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_up) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_pll\_set\_bandwidth) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_pll\_step) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_reset) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_set\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_set\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_spread) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10099)
@@ -239,12 +151,10 @@ An incremental calculation retains the current checksum and adds bytes in their 
 data contains the bytes MOON, with size = 4. A new Adler-32 uses initial value 1.
 
 ```lmx
-archive\zlib\adler32(1 data 4)
+archive.zlib\adler32(1 data 4)
 ```
 
 The result is the checksum of these four bytes. To continue, pass that result as the first argument and the next bytes as the second.
-
-Example and operations: [archive\\zlib\\adler32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12433).
 
 <a id="reading-figure-4"></a>
 
@@ -259,12 +169,10 @@ A later chunk continues the resulting state.
 data contains the same four bytes MOON. A new zlib CRC-32 uses initial value 0.
 
 ```lmx
-archive\zlib\crc32(0 data 4)
+archive.zlib\crc32(0 data 4)
 ```
 
 Its initial value differs from Adler-32. Algorithm and parameters belong to the checksum contract; equal result width does not make algorithms interchangeable.
-
-Example and operations: [archive\\zlib\\crc32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12448).
 
 <a id="reading-figure-5"></a>
 
@@ -283,12 +191,10 @@ A combine operation calculates the concatenated message’s checksum from part c
 first_crc is the CRC-32 of MO; second_crc is the CRC-32 of ON. The second part has length 2.
 
 ```lmx
-archive\zlib\crc32_combine(first_crc second_crc 2)
+archive.zlib\crc32_combine(first_crc second_crc 2)
 ```
 
 The result equals CRC-32 of MOON. Part order and the second part’s length matter; simply XORing the two checksums does not perform this operation.
-
-Example and operations: [archive\\zlib\\crc32\_combine](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-12524).
 
 <a id="reading-figure-6"></a>
 
@@ -672,96 +578,8 @@ Sources, translations and rights
 3. zlib manual — Checksum Functions — [Combine two CRC-32 check values into one…](https://zlib.net/manual.html#Checksum).
 
 <details>
-<summary>Related materials (147)</summary>
+<summary>Related materials (59)</summary>
 
-- [LMX adapter: archive.lm2:10119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-10119)
-- [LMX adapter: archive.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-782)
-- [LMX adapter: archive.lm2:8691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8691)
-- [LMX adapter: archive.lm2:8714](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=en#line-8714)
-- [LMX adapter: audio.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10457)
-- [LMX adapter: audio.lm2:10826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10826)
-- [LMX adapter: audio.lm2:10848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10848)
-- [LMX adapter: audio.lm2:10863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-10863)
-- [LMX adapter: audio.lm2:11061](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11061)
-- [LMX adapter: audio.lm2:11075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11075)
-- [LMX adapter: audio.lm2:11101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11101)
-- [LMX adapter: audio.lm2:11914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11914)
-- [LMX adapter: audio.lm2:11927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11927)
-- [LMX adapter: audio.lm2:11941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11941)
-- [LMX adapter: audio.lm2:11954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11954)
-- [LMX adapter: audio.lm2:11967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11967)
-- [LMX adapter: audio.lm2:11982](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-11982)
-- [LMX adapter: audio.lm2:16043](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-16043)
-- [LMX adapter: audio.lm2:17247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17247)
-- [LMX adapter: audio.lm2:17259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17259)
-- [LMX adapter: audio.lm2:17279](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17279)
-- [LMX adapter: audio.lm2:17291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17291)
-- [LMX adapter: audio.lm2:17303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17303)
-- [LMX adapter: audio.lm2:17316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17316)
-- [LMX adapter: audio.lm2:17330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17330)
-- [LMX adapter: audio.lm2:17353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17353)
-- [LMX adapter: audio.lm2:17367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17367)
-- [LMX adapter: audio.lm2:17381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17381)
-- [LMX adapter: audio.lm2:17394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-17394)
-- [LMX adapter: audio.lm2:18406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-18406)
-- [LMX adapter: audio.lm2:19232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19232)
-- [LMX adapter: audio.lm2:19345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-19345)
-- [LMX adapter: audio.lm2:23811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23811)
-- [LMX adapter: audio.lm2:23823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23823)
-- [LMX adapter: audio.lm2:23836](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23836)
-- [LMX adapter: audio.lm2:23850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23850)
-- [LMX adapter: audio.lm2:23869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-23869)
-- [LMX adapter: audio.lm2:24039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24039)
-- [LMX adapter: audio.lm2:24052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24052)
-- [LMX adapter: audio.lm2:24063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24063)
-- [LMX adapter: audio.lm2:24081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24081)
-- [LMX adapter: audio.lm2:24092](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24092)
-- [LMX adapter: audio.lm2:24104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24104)
-- [LMX adapter: audio.lm2:24138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24138)
-- [LMX adapter: audio.lm2:24153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24153)
-- [LMX adapter: audio.lm2:24169](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-24169)
-- [LMX adapter: audio.lm2:25076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-25076)
-- [LMX adapter: audio.lm2:26163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-26163)
-- [LMX adapter: audio.lm2:27335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27335)
-- [LMX adapter: audio.lm2:27346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27346)
-- [LMX adapter: audio.lm2:27378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27378)
-- [LMX adapter: audio.lm2:27410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27410)
-- [LMX adapter: audio.lm2:27787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-27787)
-- [LMX adapter: audio.lm2:29977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29977)
-- [LMX adapter: audio.lm2:29988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-29988)
-- [LMX adapter: audio.lm2:30013](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30013)
-- [LMX adapter: audio.lm2:30242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30242)
-- [LMX adapter: audio.lm2:30259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30259)
-- [LMX adapter: audio.lm2:30281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30281)
-- [LMX adapter: audio.lm2:30291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30291)
-- [LMX adapter: audio.lm2:30476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-30476)
-- [LMX adapter: audio.lm2:31063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31063)
-- [LMX adapter: audio.lm2:31087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-31087)
-- [LMX adapter: audio.lm2:4874](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4874)
-- [LMX adapter: audio.lm2:4885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4885)
-- [LMX adapter: audio.lm2:4932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-4932)
-- [LMX adapter: audio.lm2:5011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5011)
-- [LMX adapter: audio.lm2:5557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5557)
-- [LMX adapter: audio.lm2:5843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-5843)
-- [LMX adapter: audio.lm2:6060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6060)
-- [LMX adapter: audio.lm2:6202](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6202)
-- [LMX adapter: audio.lm2:6212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6212)
-- [LMX adapter: audio.lm2:6653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6653)
-- [LMX adapter: audio.lm2:6664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6664)
-- [LMX adapter: audio.lm2:6675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6675)
-- [LMX adapter: audio.lm2:6700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-6700)
-- [LMX adapter: audio.lm2:9621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9621)
-- [LMX adapter: audio.lm2:9676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9676)
-- [LMX adapter: audio.lm2:9688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9688)
-- [LMX adapter: audio.lm2:9700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9700)
-- [LMX adapter: audio.lm2:9713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9713)
-- [LMX adapter: audio.lm2:9726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9726)
-- [LMX adapter: audio.lm2:9738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9738)
-- [LMX adapter: audio.lm2:9752](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9752)
-- [LMX adapter: audio.lm2:9767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9767)
-- [LMX adapter: audio.lm2:9782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9782)
-- [LMX adapter: audio.lm2:9800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-9800)
-- [LMX description: acoustic\_liquid\_dsp.lmx:1742](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Facoustic_liquid_dsp.lmx&lang=en#line-1742)
 - [C source: zip.h:369 (kuba\_zip: zip\_entry\_crc32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.h&lang=en#line-369)
 - [C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_adjust\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_adjust\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_cexpf) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_copy) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_cos) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_create) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_destroy) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_get\_vcodirect\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_block\_down) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_block\_up) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_down) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_mix\_up) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_pll\_set\_bandwidth) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_pll\_step) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_print) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_reset) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_phase) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_set\_vcodirect\_frequency) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_sin) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_sincos) / C source: liquid.h:10019 (liquid\_dsp: nco\_crcf\_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10019)
 - [C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_adjust\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_adjust\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_create) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_despread) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_despread\_triple) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_destroy) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_current) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_half\_next) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_half\_previous) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_length) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_get\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_block\_down) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_block\_up) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_down) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_mix\_up) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_pll\_set\_bandwidth) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_pll\_step) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_reset) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_set\_frequency) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_set\_phase) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_spread) / C source: liquid.h:10099 (liquid\_dsp: synth\_crcf\_step)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-10099)

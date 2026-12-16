@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\binary`.
+Группа: `document.binary`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@
 | `max_count`, `count`, `min_count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `substream` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374)
+- [`document.binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374)
 
   Считывает начало карты, возвращая количество ее элементов.
 
   **Форма вызова [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map(input_reader)
+  document.binary\mpack\mpack_expect_map(input_reader)
   ```
 
   <details>
@@ -61,14 +61,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617)
+- [`document.binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617)
 
   Считывает начало карты точного заданного размера.
 
   **Форма вызова [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_match(input_reader input_count)
+  document.binary\mpack\mpack_expect_map_match(input_reader input_count)
   ```
 
   <details>
@@ -92,14 +92,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644)
+- [`document.binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644)
 
   Считывает начало карты с количеством элементов не более `max_count`, возвращая количество элементов.
 
   **Форма вызова [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
+  document.binary\mpack\mpack_expect_map_max(input_reader input_max_count)
   ```
 
   <details>
@@ -125,7 +125,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707)
+- [`document.binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707)
 
   Считывает нулевой узел или начало карты с числом элементов не более max_count, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
@@ -134,7 +134,7 @@
   **Форма вызова [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
+  document.binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
   ```
 
   <details>
@@ -158,7 +158,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373)
+- [`document.binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373)
 
   Считывает нулевой узел или начало карты, возвращая информацию о том, была ли карта прочитана, и подсчитывает количество пар ключ/значение.
 
@@ -167,7 +167,7 @@
   **Форма вызова [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
+  document.binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
   ```
 
   <a id="worked-capi_e6daeed1dae0a129"></a>
@@ -177,7 +177,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\mpack\mpack_expect_map_or_nil(reader count)
+  flag :native_bool document.binary\mpack\mpack_expect_map_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -207,14 +207,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729)
+- [`document.binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729)
 
   Считывает начало карты с количеством элементов в заданном диапазоне, возвращая количество элементов.
 
   **Форма вызова [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
+  document.binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
   ```
 
   <details>
@@ -240,12 +240,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344)
+- [`document.binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344)
 
   **Форма вызова [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344):**
 
   ```lm2
-  document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
+  document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
   ```
 
   **Реализация C:** [pb_decode.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-386)
@@ -267,14 +267,14 @@
 | `max_value`, `min_value`, `count` | Ограничения значения или числа элементов, допустимые численные преобразования и требования к семантическому тегу CBOR. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 
-- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213)
+- [`document.binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213)
 
   Читает подписанный int.
 
   **Форма вызова [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int(input_reader)
+  document.binary\mpack\mpack_expect_int(input_reader)
   ```
 
   <details>
@@ -296,14 +296,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899)
+- [`document.binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899)
 
   Считывает integer со знаком, гарантируя, что оно точно соответствует заданному значению.
 
   **Форма вызова [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_match(input_reader input_value)
+  document.binary\mpack\mpack_expect_int_match(input_reader input_value)
   ```
 
   <details>
@@ -323,14 +323,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821)
+- [`document.binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821)
 
   Считывает int, гарантируя, что оно равно как минимум нулю и максимум `max_value.`.
 
   **Форма вызова [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_int_max(input_reader input_max_value)
   ```
 
   <details>
@@ -352,14 +352,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954)
+- [`document.binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954)
 
   Считывает integer со знаком, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -381,14 +381,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075)
+- [`document.binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075)
 
   Ожидает unsigned integer ключ сопоставления между 0 и count-1, помечая его как найденный в заданном array bool и возвращая его.
 
   **Форма вызова [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
+  document.binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
   ```
 
   <details>
@@ -414,14 +414,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402)
+- [`document.binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402)
 
   Считывает double как необработанный uint64_t. Базовое значение должно быть double, а не float или integer.
 
   **Форма вызова [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_double(input_reader)
+  document.binary\mpack\mpack_expect_raw_double(input_reader)
   ```
 
   <details>
@@ -441,14 +441,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380)
+- [`document.binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380)
 
   Считывает float как необработанный uint32_t. Базовое значение должно быть float, а не double или integer.
 
   **Форма вызова [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_float(input_reader)
+  document.binary\mpack\mpack_expect_raw_float(input_reader)
   ```
 
   <details>
@@ -468,14 +468,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352)
+- [`document.binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352)
 
   Считывает 16-битное integer без знака.
 
   **Форма вызова [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16(input_reader)
+  document.binary\mpack\mpack_expect_u16(input_reader)
   ```
 
   <details>
@@ -497,14 +497,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577)
+- [`document.binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
   ```
 
   <details>
@@ -526,14 +526,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591)
+- [`document.binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591)
 
   Считывает 16-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -555,14 +555,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392)
+- [`document.binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392)
 
   Считывает 32-битное integer без знака.
 
   **Форма вызова [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32(input_reader)
+  document.binary\mpack\mpack_expect_u32(input_reader)
   ```
 
   <details>
@@ -584,14 +584,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656)
+- [`document.binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
   ```
 
   <details>
@@ -613,14 +613,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742)
+- [`document.binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742)
 
   Считывает 32-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -642,14 +642,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408)
+- [`document.binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408)
 
   Считывает 64-битное integer без знака.
 
   **Форма вызова [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64(input_reader)
+  document.binary\mpack\mpack_expect_u64(input_reader)
   ```
 
   <details>
@@ -671,14 +671,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755)
+- [`document.binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
   ```
 
   <details>
@@ -700,14 +700,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780)
+- [`document.binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780)
 
   Считывает 64-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -729,14 +729,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418)
+- [`document.binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418)
 
   Считывает 8-битное unsigned integer.
 
   **Форма вызова [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8(input_reader)
+  document.binary\mpack\mpack_expect_u8(input_reader)
   ```
 
   <details>
@@ -760,14 +760,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793)
+- [`document.binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
   ```
 
   <details>
@@ -789,14 +789,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807)
+- [`document.binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807)
 
   Считывает 8-битное unsigned integer, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -818,14 +818,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342)
+- [`document.binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342)
 
   Считывает unsigned int.
 
   **Форма вызова [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint(input_reader)
+  document.binary\mpack\mpack_expect_uint(input_reader)
   ```
 
   <details>
@@ -847,14 +847,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766)
+- [`document.binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766)
 
   Считывает integer без знака, гарантируя, что оно точно соответствует заданному значению.
 
   **Форма вызова [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
+  document.binary\mpack\mpack_expect_uint_match(input_reader input_value)
   ```
 
   <details>
@@ -876,14 +876,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564)
+- [`document.binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564)
 
   Считывает unsigned integer, гарантируя, что оно не превышает `max_value.`.
 
   **Форма вызова [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
   ```
 
   <details>
@@ -905,14 +905,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821)
+- [`document.binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821)
 
   Считывает integer без знака, гарантируя, что оно попадает в заданный диапазон.
 
   **Форма вызова [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -934,12 +934,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791)
+- [`document.binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791)
 
   **Форма вызова [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791):**
 
   ```lm2
-  document\binary\mpack\mpack_load_double(input_p)
+  document.binary\mpack\mpack_load_double(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-961) · [LMX adapter: document.lm2:2786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2786)
@@ -952,12 +952,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800)
+- [`document.binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800)
 
   **Форма вызова [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800):**
 
   ```lm2
-  document\binary\mpack\mpack_load_float(input_p)
+  document.binary\mpack\mpack_load_float(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-948) · [LMX adapter: document.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2795)
@@ -970,12 +970,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845)
+- [`document.binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845)
 
   **Форма вызова [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u16(input_p)
+  document.binary\mpack\mpack_load_u16(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-851) · [LMX adapter: document.lm2:2840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2840)
@@ -988,12 +988,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854)
+- [`document.binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854)
 
   **Форма вызова [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u32(input_p)
+  document.binary\mpack\mpack_load_u32(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-862) · [LMX adapter: document.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2849)
@@ -1006,12 +1006,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863)
+- [`document.binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863)
 
   **Форма вызова [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u64(input_p)
+  document.binary\mpack\mpack_load_u64(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-875) · [LMX adapter: document.lm2:2858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2858)
@@ -1024,14 +1024,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874)
+- [`document.binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874)
 
   Помощники для выполнения невыровненных сетевых загрузок и сохранений по произвольным address. Встроенные функции подкачки byte используются, если они доступны и повышают производительность.
 
   **Форма вызова [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u8(input_p)
+  document.binary\mpack\mpack_load_u8(input_p)
   ```
 
   <details>
@@ -1051,14 +1051,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960)
+- [`document.binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960)
 
   Устарело.
 
   **Форма вызова [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960):**
 
   ```lm2
-  document\binary\mpack\mpack_print(input_data input_len)
+  document.binary\mpack\mpack_print(input_data input_len)
   ```
 
   <details>
@@ -1078,14 +1078,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041)
+- [`document.binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041)
 
   Преобразует большой двоичный объект MessagePack в string псевдо-JSON для целей отладки, помещая результат в заданный buffer с нулевым завершающим элементом.
 
   **Форма вызова [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
+  document.binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
   ```
 
   <details>
@@ -1107,14 +1107,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010)
+- [`document.binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010)
 
   Преобразует узел в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
   **Форма вызова [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
+  document.binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
   ```
 
   <details>
@@ -1136,14 +1136,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024)
+- [`document.binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно печатает его в заданный файл.
 
   **Форма вызова [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
+  document.binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
   ```
 
   **Реализация C:** [mpack-reader.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1252)
@@ -1156,14 +1156,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967)
+- [`document.binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967)
 
   Преобразует большой объект MessagePack в псевдо-JSON для целей отладки и аккуратно выводит его на стандартный вывод.
 
   **Форма вызова [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
+  document.binary\mpack\mpack_print_data_to_stdout(input_data input_len)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-863) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2953)
@@ -1176,14 +1176,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474)
+- [`document.binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474)
 
   Преобразует MessagePack, содержащийся в заданном `FILE*`, в псевдо-JSON в целях отладки, вызывая заданный callback столько раз, сколько необходимо для вывода символьных данных.
 
   **Форма вызова [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474):**
 
   ```lm2
-  document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
+  document.binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
   ```
 
   **Реализация C:** [mpack-reader.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-1269)
@@ -1196,14 +1196,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035)
+- [`document.binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035)
 
   Декодируйте значение bool в format varint.
 
   **Форма вызова [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_bool(input_stream input_dest)
+  document.binary\nanopb\pb_decode_bool(input_stream input_dest)
   ```
 
   <a id="worked-capi_d09f8c7bad46bb3c"></a>
@@ -1213,7 +1213,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_decode_bool(stream dest)
+  flag :native_bool document.binary\nanopb\pb_decode_bool(stream dest)
   if: flag
       matches += 1
   ```
@@ -1237,14 +1237,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007)
+- [`document.binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007)
 
   Декодируйте значение double в переменную float.
 
   **Форма вызова [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
+  document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1767)
@@ -1257,14 +1257,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021)
+- [`document.binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021)
 
   Декодируйте integer в format зигзагообразного сваринта. Это работает для sint32 и sint64.
 
   **Форма вызова [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
+  document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1460)
@@ -1277,14 +1277,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113)
+- [`document.binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32, int64, uint32 и uint64.
 
   **Форма вызова [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint(input_stream input_dest)
+  document.binary\nanopb\pb_decode_varint(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-246)
@@ -1297,14 +1297,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099)
+- [`document.binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099)
 
   Декодируйте integer в format varint. Это работает для type field enum, int32 и uint32.
 
   **Форма вызова [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
+  document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-240)
@@ -1326,14 +1326,14 @@
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `substream`, `wire_type`, `eof` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710)
+- [`document.binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710)
 
   Ожидает ключ сопоставления string, соответствующий одной из string в заданном списке ключей, помечая его как найденный в заданном array bool и возвращая его index.
 
   **Форма вызова [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
+  document.binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
   ```
 
   <details>
@@ -1361,14 +1361,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470)
+- [`document.binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470)
 
   Считывает ноль, повышая `mpack_error_type`, если значение не равно нулю.
 
   **Форма вызова [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_nil(input_reader)
+  document.binary\mpack\mpack_expect_nil(input_reader)
   ```
 
   <details>
@@ -1388,14 +1388,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386)
+- [`document.binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386)
 
   Считывает начало string, возвращая ее размер в byte.
 
   **Форма вызова [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str(input_reader)
+  document.binary\mpack\mpack_expect_str(input_reader)
   ```
 
   <details>
@@ -1421,14 +1421,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118)
+- [`document.binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118)
 
   Считывает string не более заданного размера, записывает ее в заданный buffer и возвращает ее размер в byte.
 
   **Форма вызова [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
+  document.binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
   ```
 
   <details>
@@ -1450,14 +1450,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625)
+- [`document.binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625)
 
   Считывает начало string, вызывая ошибку, если ее длина не равна точно заданному количеству byte (без учета null terminator-терминатора).
 
   **Форма вызова [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_length(input_reader input_count)
+  document.binary\mpack\mpack_expect_str_length(input_reader input_count)
   ```
 
   <details>
@@ -1479,14 +1479,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778)
+- [`document.binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778)
 
   Считывает string, гарантируя, что она точно соответствует заданной string.
 
   **Форма вызова [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
+  document.binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
   ```
 
   <details>
@@ -1506,14 +1506,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678)
+- [`document.binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678)
 
   Считывает начало string, вызывая ошибку, если ее длина не превышает заданного количества byte (не включая нуль-терминатор).
 
   **Форма вызова [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
   ```
 
   <details>
@@ -1536,14 +1536,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047)
+- [`document.binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047)
 
   Считывает заголовок object MessagePack (тег MPack), ожидая, что он точно соответствует данному тегу.
 
   **Форма вызова [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_tag(input_reader input_tag)
+  document.binary\mpack\mpack_expect_tag(input_reader input_tag)
   ```
 
   <details>
@@ -1572,14 +1572,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165)
+- [`document.binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165)
 
   Считывает string в заданный buffer, проверяет, является ли она допустимой string UTF-8  без символов NUL, и добавляет в конец нулевой знак завершения.
 
   **Форма вызова [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
+  document.binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
   ```
 
   <details>
@@ -1602,14 +1602,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488)
+- [`document.binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488)
 
   Считывает string с заданным общим максимальным размером (включая место для нулевого терминатора), выделяет для нее память, проверяет ее правильность UTF-8  без null terminator и добавляет нулевой терминатор в конец. Вы принимаете на себя владение возвращенным pointer, если чтение прошло успешно.
 
   **Форма вызова [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
   ```
 
   <details>
@@ -1636,14 +1636,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296)
+- [`document.binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296)
 
   Анализирует следующий заголовок object MessagePack (тег MPack), не перемещая средство чтения.
 
   **Форма вызова [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296):**
 
   ```lm2
-  document\binary\mpack\mpack_peek_tag(input_reader)
+  document.binary\mpack\mpack_peek_tag(input_reader)
   ```
 
   <details>
@@ -1668,14 +1668,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191)
+- [`document.binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191)
 
   Считывает byte из string, двоичного object или object расширения, копируя их в заданный buffer.
 
   **Форма вызова [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_bytes(input_reader input_p input_count)
   ```
 
   <details>
@@ -1699,14 +1699,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451)
+- [`document.binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451)
 
   Считывает byte из string, двоичного object большого двоичного object или object расширения, выделяя для них память и возвращая выделенный pointer.
 
   **Форма вызова [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
+  document.binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
   ```
 
   <a id="worked-capi_a1ec6f051041eb91"></a>
@@ -1715,7 +1715,7 @@
   Сохраним адрес, возвращённый `mpack_read_bytes_alloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char document\binary\mpack\mpack_read_bytes_alloc(reader count)
+  address :@char document.binary\mpack\mpack_read_bytes_alloc(reader count)
   hasAddress :int (address != 0)
   ```
 
@@ -1740,14 +1740,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516)
+- [`document.binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516)
 
   При этом можно дополнительно добавить нулевой терминатор, но при этом не проверяется, содержат ли данные null terminator. Это необходимо сделать отдельно в function чтения cstring (возможно, как часть проверки UTF-8 ).
 
   **Форма вызова [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
+  document.binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
   ```
 
   **Реализация C:** [mpack-reader.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-508)
@@ -1760,14 +1760,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387)
+- [`document.binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387)
 
   Считывает byte из string, двоичного object или object расширения прямо в buffer. Это можно использовать, чтобы избежать копирования данных.
 
   **Форма вызова [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
+  document.binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
   ```
 
   <details>
@@ -1801,14 +1801,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225)
+- [`document.binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225)
 
   Считывает byte из string, проверяет, что string не содержит byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
   **Форма вызова [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225):**
 
   ```lm2
-  document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
+  document.binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   <details>
@@ -1841,14 +1841,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208)
+- [`document.binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208)
 
   Считывает счетчик byte в p. Используется, когда в buffer осталось недостаточно byte для чтения.
 
   **Форма вызова [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
   ```
 
   **Реализация C:** [mpack-reader.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-294)
@@ -1861,14 +1861,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302)
+- [`document.binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302)
 
   Считывает заголовок object MessagePack (тег MPack).
 
   **Форма вызова [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302):**
 
   ```lm2
-  document\binary\mpack\mpack_read_tag(input_reader)
+  document.binary\mpack\mpack_read_tag(input_reader)
   ```
 
   <details>
@@ -1899,14 +1899,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236)
+- [`document.binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236)
 
   Считывает byte из string, проверяет, что string действительна UTF-8  без byte NUL, копирует byte в заданный buffer и добавляет нулевой терминатор.
 
   **Форма вызова [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
+  document.binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   <details>
@@ -1940,14 +1940,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332)
+- [`document.binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332)
 
   Возвращает пользовательский context для callback чтения.
 
   **Форма вызова [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_context(input_reader)
+  document.binary\mpack\mpack_reader_context(input_reader)
   ```
 
   <details>
@@ -1969,14 +1969,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270)
+- [`document.binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270)
 
   Очищает программу чтения MPack, гарантируя, что все составные элементы будут полностью прочитаны. Возвращает окончательное состояние ошибки считывателя.
 
   **Форма вызова [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_destroy(input_reader)
+  document.binary\mpack\mpack_reader_destroy(input_reader)
   ```
 
   <details>
@@ -2000,12 +2000,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431)
+- [`document.binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431)
 
   **Форма вызова [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
+  document.binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
   ```
 
   Источник: [mpack-reader.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-898) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
@@ -2016,14 +2016,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087)
+- [`document.binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087)
 
   Устанавливает пользовательский pointer для передачи в callback средства чтения, такие как заполнение или удаление.
 
   **Форма вызова [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_context(input_reader input_context)
+  document.binary\mpack\mpack_reader_set_context(input_reader input_context)
   ```
 
   <details>
@@ -2043,12 +2043,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406)
+- [`document.binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406)
 
   **Форма вызова [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
+  document.binary\mpack\mpack_reader_track_bytes(input_reader input_count)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-944) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
@@ -2061,12 +2061,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412)
+- [`document.binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412)
 
   **Форма вызова [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
+  document.binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-949) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4399)
@@ -2079,14 +2079,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438)
+- [`document.binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438)
 
   Возвращает true, если прочитать заданное количество byte на месте — хорошая идея.
 
   **Форма вызова [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438):**
 
   ```lm2
-  document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
+  document.binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
   ```
 
   <details>
@@ -2110,14 +2110,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463)
+- [`document.binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463)
 
   Пропускает byte из базового stream. Используется только для пропуска содержимого string, двоичного object или object расширения.
 
   **Форма вызова [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463):**
 
   ```lm2
-  document\binary\mpack\mpack_skip_bytes(input_reader input_count)
+  document.binary\mpack\mpack_skip_bytes(input_reader input_count)
   ```
 
   **Реализация C:** [mpack-reader.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-395)
@@ -2130,14 +2130,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085)
+- [`document.binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085)
 
   Раскодируйте тег для следующего field в stream. Указывает type провода и тег field. В конце сообщения возвращает false и присваивает eof значение true.
 
   **Форма вызова [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
+  document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
   ```
 
   **Реализация C:** [pb_decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-294)
@@ -2150,14 +2150,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811)
+- [`document.binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811)
 
   Создайте input stream для чтения из buffer memory.
 
   **Форма вызова [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811):**
 
   ```lm2
-  document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
+  document.binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
   ```
 
   <details>
@@ -2180,14 +2180,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352)
+- [`document.binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352)
 
   Создайте подпоток ограниченной длины для чтения field PB_WT_STRING.
 
   **Форма вызова [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352):**
 
   ```lm2
-  document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
+  document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
   ```
 
   <details>
@@ -2217,14 +2217,14 @@
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Место для прочитанных байтов и его ёмкость. Byte/string-операции считают байты; array/map count считает элементы или пары по формату. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb получает описание полей и объект назначения; substream ограничивает вложенное поле, wire_type выбирает способ чтения. Callbacks обслуживают поступление байтов и ошибки. |
 
-- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312)
+- [`document.binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312)
 
   Считывает метку времени.
 
   **Форма вызова [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp(input_reader)
+  document.binary\mpack\mpack_expect_timestamp(input_reader)
   ```
 
   <details>
@@ -2244,14 +2244,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249)
+- [`document.binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249)
 
   Считывает метку времени в секундах, усекая наносекунды (если есть).
 
   **Форма вызова [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
+  document.binary\mpack\mpack_expect_timestamp_truncate(input_reader)
   ```
 
   <details>
@@ -2271,14 +2271,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476)
+- [`document.binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476)
 
   Считывает boolean значение, повышая `mpack_error_type`, если его значение не `true.`.
 
   **Форма вызова [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_true(input_reader)
+  document.binary\mpack\mpack_expect_true(input_reader)
   ```
 
   **Реализация C:** [mpack-expect.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=ru#line-334)
@@ -2291,14 +2291,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126)
+- [`document.binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126)
 
   Считывает string в заданный buffer, проверяя, что она является допустимой string UTF-8 , и возвращает ее размер в byte.
 
   **Форма вызова [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
+  document.binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
   ```
 
   <details>
@@ -2325,12 +2325,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809)
+- [`document.binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809)
 
   **Форма вызова [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i16(input_p)
+  document.binary\mpack\mpack_load_i16(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-939) · [LMX adapter: document.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2804)
@@ -2343,12 +2343,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818)
+- [`document.binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818)
 
   **Форма вызова [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i32(input_p)
+  document.binary\mpack\mpack_load_i32(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-940) · [LMX adapter: document.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2813)
@@ -2361,12 +2361,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827)
+- [`document.binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827)
 
   **Форма вызова [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i64(input_p)
+  document.binary\mpack\mpack_load_i64(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-941) · [LMX adapter: document.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2822)
@@ -2379,12 +2379,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836)
+- [`document.binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836)
 
   **Форма вызова [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i8(input_p)
+  document.binary\mpack\mpack_load_i8(input_p)
   ```
 
   **Реализация в заголовке:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=ru#line-938) · [LMX adapter: document.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-2831)
@@ -2397,14 +2397,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200)
+- [`document.binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200)
 
   Считывает счетчик byte в p, откладывая выполнение mpack_read_native_straddle(), если требуется больше byte, чем доступно в buffer.
 
   **Форма вызова [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_native(input_reader input_p input_count)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-918) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4182)
@@ -2417,14 +2417,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500)
+- [`document.binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500)
 
   Считывает метку времени, содержащуюся в object ext заданного размера, закрывая type ext.
 
   **Форма вызова [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500):**
 
   ```lm2
-  document\binary\mpack\mpack_read_timestamp(input_reader input_size)
+  document.binary\mpack\mpack_read_timestamp(input_reader input_size)
   ```
 
   <details>
@@ -2450,14 +2450,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178)
+- [`document.binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178)
 
   Считывает byte из string, проверяет правильность string UTF-8,  и копирует byte в заданный buffer.
 
   **Форма вызова [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
+  document.binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
   ```
 
   <details>
@@ -2487,14 +2487,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395)
+- [`document.binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395)
 
   Считывает byte из string в buffer и проверяет их корректность. UTF-8. Это можно использовать, чтобы избежать копирования данных.
 
   **Форма вызова [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
+  document.binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
   ```
 
   <details>
@@ -2531,14 +2531,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425)
+- [`document.binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425)
 
   Гарантирует, что в данных осталось не менее `count` byte, выдает ошибку и возвращает false, если дополнительные данные не могут быть доступны.
 
   **Форма вызова [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure(input_reader input_count)
+  document.binary\mpack\mpack_reader_ensure(input_reader input_count)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-905) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-4416)
@@ -2551,14 +2551,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276)
+- [`document.binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276)
 
   Запрашивает состояние ошибки устройства чтения MPack.
 
   **Форма вызова [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_error(input_reader)
+  document.binary\mpack\mpack_reader_error(input_reader)
   ```
 
   <details>
@@ -2578,14 +2578,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979)
+- [`document.binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979)
 
   Переводит считыватель в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
   **Форма вызова [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_flag_error(input_reader input_error)
   ```
 
   <details>
@@ -2607,14 +2607,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968)
+- [`document.binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968)
 
   Переводит устройство чтения в заданное состояние ошибки, если данная ошибка не mpack_ok, возвращая результирующее состояние ошибки устройства чтения.
 
   **Форма вызова [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
   ```
 
   <details>
@@ -2636,14 +2636,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251)
+- [`document.binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251)
 
   Инициализирует программу чтения MPack с заданным buffer. Считыватель не принимает на себя владение buffer, но buffer должен быть доступен для записи, если для его пополнения будет использоваться function заполнения.
 
   **Форма вызова [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
+  document.binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
   ```
 
   **Реализация C:** [mpack-reader.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-32)
@@ -2656,14 +2656,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765)
+- [`document.binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765)
 
   Инициализирует средство чтения MPack для анализа предварительно загруженного непрерывного фрагмента данных. Читатель не берет на себя ответственность за данные.
 
   **Форма вызова [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
+  document.binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
   ```
 
   **Реализация C:** [mpack-reader.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-57)
@@ -2676,14 +2676,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987)
+- [`document.binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987)
 
   Инициализирует устройство чтения MPack непосредственно в состоянии ошибки. Используйте это, если вы пишете оболочку для mpack_reader_init(), которая может привести к сбою при настройке.
 
   **Форма вызова [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_init_error(input_reader input_error)
   ```
 
   **Реализация C:** [mpack-reader.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=ru#line-49)
@@ -2696,14 +2696,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685)
+- [`document.binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685)
 
   Устарело.
 
   **Форма вызова [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
+  document.binary\mpack\mpack_reader_init_file(input_reader input_filename)
   ```
 
   <details>
@@ -2723,14 +2723,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692)
+- [`document.binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692)
 
   Инициализирует программу чтения MPack, которая читает из файла.
 
   **Форма вызова [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
+  document.binary\mpack\mpack_reader_init_filename(input_reader input_filename)
   ```
 
   <details>
@@ -2750,14 +2750,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103)
+- [`document.binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103)
 
   Инициализирует программу чтения MPack, которая читает из библиотеки libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
   **Форма вызова [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
+  document.binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
   ```
 
   <details>
@@ -2777,7 +2777,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750)
+- [`document.binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750)
 
   Возвращает byte, оставшиеся в buffer читателя.
 
@@ -2786,7 +2786,7 @@
   **Форма вызова [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_remaining(input_reader input_data)
+  document.binary\mpack\mpack_reader_remaining(input_reader input_data)
   ```
 
   <details>
@@ -2810,14 +2810,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999)
+- [`document.binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999)
 
   Устанавливает function ошибки, которая будет вызываться при обнаружении ошибки на считывателе.
 
   **Форма вызова [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
+  document.binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
   ```
 
   <details>
@@ -2841,14 +2841,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011)
+- [`document.binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011)
 
   Устанавливает function заполнения для пополнения buffer данных, когда в нем заканчиваются данные.
 
   **Форма вызова [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
+  document.binary\mpack\mpack_reader_set_fill(input_reader input_fill)
   ```
 
   <details>
@@ -2872,14 +2872,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023)
+- [`document.binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023)
 
   Устанавливает function пропуска для удаления byte из исходного stream.
 
   **Форма вызова [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
+  document.binary\mpack\mpack_reader_set_skip(input_reader input_skip)
   ```
 
   <details>
@@ -2903,14 +2903,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035)
+- [`document.binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении устройства чтения.
 
   **Форма вызова [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
+  document.binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
   ```
 
   <details>
@@ -2930,12 +2930,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281)
+- [`document.binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281)
 
   **Форма вызова [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_element(input_reader)
+  document.binary\mpack\mpack_reader_track_element(input_reader)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-936) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
@@ -2948,12 +2948,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286)
+- [`document.binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286)
 
   **Форма вызова [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_peek_element(input_reader)
+  document.binary\mpack\mpack_reader_track_peek_element(input_reader)
   ```
 
   **Реализация в заголовке:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=ru#line-940) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6263)
@@ -2966,14 +2966,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972)
+- [`document.binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972)
 
   Декодируйте сообщение buffer одного протокола из input stream в structure C. Возвращает true в случае успеха и false в случае неудачи. Фактическая structure, на которую указывает dest, должна соответствовать описанию в field. field callback целевой structure должны быть инициализированы вызывающей стороной. Все остальные field будут инициализированы этой function.
 
   **Форма вызова [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972):**
 
   ```lm2
-  document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
+  document.binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
   ```
 
   <details>
@@ -3001,14 +3001,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993)
+- [`document.binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993)
 
   Расширенная версия pb_decode, с несколькими опциями управления процессом декодирования:
 
   **Форма вызова [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
+  document.binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
   ```
 
   <details>
@@ -3037,14 +3037,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944)
+- [`document.binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944)
 
   Декодировать значение fixed32, sfixed32 или float. Нужно передать pointer на C variable размером 4 byte.
 
   **Форма вызова [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
+  document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1474)
@@ -3057,14 +3057,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952)
+- [`document.binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952)
 
   Декодируйте значение fixed64, sfixed64 или double. Вам нужно передать pointer на переменную C размером 8 bytes.
 
   **Форма вызова [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
+  document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
   ```
 
   **Реализация C:** [pb_decode.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1497)
@@ -3077,14 +3077,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052)
+- [`document.binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052)
 
   function для чтения из pb_istream_t. Вы можете использовать это, если вам нужно прочитать некоторые данные пользовательского заголовка или прочитать данные в callback field.
 
   **Форма вызова [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052):**
 
   ```lm2
-  document\binary\nanopb\pb_read(input_stream input_buf input_count)
+  document.binary\nanopb\pb_read(input_stream input_buf input_count)
   ```
 
   **Реализация C:** [pb_decode.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-82)
@@ -3097,14 +3097,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826)
+- [`document.binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826)
 
   Освободите все выделенные field pointer. Если вы используете динамическое размещение, вам следует вызывать это для любого успешно декодированного сообщения, когда вы закончите с ним. Если pb_decode() возвращает ошибку, сообщение уже выпущено.
 
   **Форма вызова [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826):**
 
   ```lm2
-  document\binary\nanopb\pb_release(input_fields input_dest_struct)
+  document.binary\nanopb\pb_release(input_fields input_dest_struct)
   ```
 
   **Реализация C — варианты исходников:** [pb_decode.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1424) · [pb_decode.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=ru#line-1440)
@@ -3117,14 +3117,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930)
+- [`document.binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930)
 
   Пропустите данные payload field, учитывая type провода.
 
   **Форма вызова [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930):**
 
   ```lm2
-  document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
+  document.binary\nanopb\pb_skip_field(input_stream input_wire_type)
   ```
 
   <a id="worked-capi_ce05218773a74065"></a>
@@ -3134,7 +3134,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_skip_field(stream wire_type)
+  flag :native_bool document.binary\nanopb\pb_skip_field(stream wire_type)
   if: flag
       matches += 1
   ```

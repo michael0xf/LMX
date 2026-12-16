@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/numeric_extra_softfloat.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\float](../bindings/number.lm2#L13013).
+Адаптеры: [number.float](../bindings/number.lm2#L13013).
 
 Версия: `3e (2018-01-20)`.
 Записей: **222**; кандидатов вызова: **222**; scalar prototypes: **0**.
 
-Пакеты: `number\float`.
+Пакеты: `number.float`.
 CMake: `LMX::softfloat`.
 
 | Категория | Записи |

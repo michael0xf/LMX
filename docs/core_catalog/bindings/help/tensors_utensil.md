@@ -9,12 +9,12 @@ The prediction tensor holds 1 and 3 and the target holds 1 and 1. Request the me
 
 ```lm2
 MeanSquareLoss:
-    prediction :@tensor\utensil\ut_tensor
-    target :@tensor\utensil\ut_tensor
-    gradient :@tensor\utensil\ut_tensor
+    prediction :@tensor.utensil\ut_tensor
+    target :@tensor.utensil\ut_tensor
+    gradient :@tensor.utensil\ut_tensor
     return: float
     run:
-        return: tensor\utensil\ut_mse(prediction target gradient)
+        return: tensor.utensil\ut_mse(prediction target gradient)
 ```
 
 The squared differences are 0 and 4. Their mean is 2.
@@ -65,7 +65,7 @@ static void ew_add ( float * out , const float * a , const float * b , int n )
 **Call shape [`ew_add`](../tensor.lm2#L1237):**
 
 ```lm2
-tensor\utensil\ew_add(input_out input_a input_b input_n)
+tensor.utensil\ew_add(input_out input_a input_b input_n)
 ```
 
 **Implementation in header:** [utensil.h:1155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1155) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
@@ -103,7 +103,7 @@ static ut_tensor * ew_binary ( ut_tensor * a , ut_tensor * b , const char * kern
 **Call shape [`ew_binary`](../tensor.lm2#L2062):**
 
 ```lm2
-tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
+tensor.utensil\ew_binary(input_a input_b input_kern input_fn)
 ```
 
 **Implementation in header:** [utensil.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1182) · [LMX adapter: tensor.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2047)
@@ -139,7 +139,7 @@ static void ew_div ( float * out , const float * a , const float * b , int n )
 **Call shape [`ew_div`](../tensor.lm2#L1249):**
 
 ```lm2
-tensor\utensil\ew_div(input_out input_a input_b input_n)
+tensor.utensil\ew_div(input_out input_a input_b input_n)
 ```
 
 **Implementation in header:** [utensil.h:1164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1164) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
@@ -174,7 +174,7 @@ static void ew_exp ( float * out , const float * a , int n )
 **Call shape [`ew_exp`](../tensor.lm2#L1290):**
 
 ```lm2
-tensor\utensil\ew_exp(input_out input_a input_n)
+tensor.utensil\ew_exp(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1134) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -209,7 +209,7 @@ static void ew_hardsigmoid ( float * out , const float * a , int n )
 **Call shape [`ew_hardsigmoid`](../tensor.lm2#L1301):**
 
 ```lm2
-tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
+tensor.utensil\ew_hardsigmoid(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1149) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -244,7 +244,7 @@ static void ew_hardswish ( float * out , const float * a , int n )
 **Call shape [`ew_hardswish`](../tensor.lm2#L1312):**
 
 ```lm2
-tensor\utensil\ew_hardswish(input_out input_a input_n)
+tensor.utensil\ew_hardswish(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1152) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -280,7 +280,7 @@ static void ew_mul ( float * out , const float * a , const float * b , int n )
 **Call shape [`ew_mul`](../tensor.lm2#L1261):**
 
 ```lm2
-tensor\utensil\ew_mul(input_out input_a input_b input_n)
+tensor.utensil\ew_mul(input_out input_a input_b input_n)
 ```
 
 **Implementation in header:** [utensil.h:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1161) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
@@ -315,7 +315,7 @@ static void ew_neg ( float * out , const float * a , int n )
 **Call shape [`ew_neg`](../tensor.lm2#L1323):**
 
 ```lm2
-tensor\utensil\ew_neg(input_out input_a input_n)
+tensor.utensil\ew_neg(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1131) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -350,7 +350,7 @@ static void ew_relu ( float * out , const float * a , int n )
 **Call shape [`ew_relu`](../tensor.lm2#L1334):**
 
 ```lm2
-tensor\utensil\ew_relu(input_out input_a input_n)
+tensor.utensil\ew_relu(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1143) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -385,7 +385,7 @@ static void ew_relu6 ( float * out , const float * a , int n )
 **Call shape [`ew_relu6`](../tensor.lm2#L1345):**
 
 ```lm2
-tensor\utensil\ew_relu6(input_out input_a input_n)
+tensor.utensil\ew_relu6(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1146) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -420,7 +420,7 @@ static void ew_sigmoid ( float * out , const float * a , int n )
 **Call shape [`ew_sigmoid`](../tensor.lm2#L1356):**
 
 ```lm2
-tensor\utensil\ew_sigmoid(input_out input_a input_n)
+tensor.utensil\ew_sigmoid(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1137) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -456,7 +456,7 @@ static void ew_sub ( float * out , const float * a , const float * b , int n )
 **Call shape [`ew_sub`](../tensor.lm2#L1273):**
 
 ```lm2
-tensor\utensil\ew_sub(input_out input_a input_b input_n)
+tensor.utensil\ew_sub(input_out input_a input_b input_n)
 ```
 
 **Implementation in header:** [utensil.h:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1158) · [LMX adapter: tensor.lm2:1224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1224)
@@ -491,7 +491,7 @@ static void ew_tanh ( float * out , const float * a , int n )
 **Call shape [`ew_tanh`](../tensor.lm2#L1367):**
 
 ```lm2
-tensor\utensil\ew_tanh(input_out input_a input_n)
+tensor.utensil\ew_tanh(input_out input_a input_n)
 ```
 
 **Implementation in header:** [utensil.h:1140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1140) · [LMX adapter: tensor.lm2:1278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1278)
@@ -528,7 +528,7 @@ static ut_tensor * ew_unary ( ut_tensor * a , const char * kern , void ( * fn ) 
 **Call shape [`ew_unary`](../tensor.lm2#L1825):**
 
 ```lm2
-tensor\utensil\ew_unary(input_a input_kern input_fn)
+tensor.utensil\ew_unary(input_a input_kern input_fn)
 ```
 
 **Implementation in header:** [utensil.h:1167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1167) · [LMX adapter: tensor.lm2:1811](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1811)
@@ -568,7 +568,7 @@ static void gemm ( const float * a , const float * b , float * c , int m , int n
 **Call shape [`gemm`](../tensor.lm2#L1007):**
 
 ```lm2
-tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
+tensor.utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
 ```
 
 **Implementation in header:** [utensil.h:1235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1235) · [LMX adapter: tensor.lm2:989](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-989)
@@ -609,7 +609,7 @@ ut_adam ut_adam_alloc ( ut_tensor * * params , int n , float lr , float beta1 , 
 **Call shape [`ut_adam_alloc`](../tensor.lm2#L1408):**
 
 ```lm2
-tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
+tensor.utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
 ```
 
 **Implementation in header:** [utensil.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2879) · [LMX adapter: tensor.lm2:1391](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1391)
@@ -642,7 +642,7 @@ void ut_adam_free ( ut_adam * o )
 **Call shape [`ut_adam_free`](../tensor.lm2#L2134):**
 
 ```lm2
-tensor\utensil\ut_adam_free(input_o)
+tensor.utensil\ut_adam_free(input_o)
 ```
 
 **Implementation in header:** [utensil.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2924) · [LMX adapter: tensor.lm2:2125](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2125)
@@ -676,7 +676,7 @@ void ut_adam_step ( ut_adam * o , float clip )
 **Call shape [`ut_adam_step`](../tensor.lm2#L1424):**
 
 ```lm2
-tensor\utensil\ut_adam_step(input_o input_clip)
+tensor.utensil\ut_adam_step(input_o input_clip)
 ```
 
 **Implementation in header:** [utensil.h:2898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2898) · [LMX adapter: tensor.lm2:1413](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1413)
@@ -712,7 +712,7 @@ ut_tensor * ut_add ( ut_tensor * a , ut_tensor * b )
 **Call shape [`ut_add`](../tensor.lm2#L2452):**
 
 ```lm2
-tensor\utensil\ut_add(input_a input_b)
+tensor.utensil\ut_add(input_a input_b)
 ```
 
 **Implementation in header:** [utensil.h:1209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1209) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
@@ -749,7 +749,7 @@ ut_tensor * ut_alloc ( int ndim , const int * dim , ut_dev dev )
 **Call shape [`ut_alloc`](../tensor.lm2#L1061):**
 
 ```lm2
-tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
+tensor.utensil\ut_alloc(input_ndim input_dim input_dev)
 ```
 
 **Implementation in header:** [utensil.h:993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-993) · [LMX adapter: tensor.lm2:1048](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1048)
@@ -790,7 +790,7 @@ ut_tensor * ut_avgpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 **Call shape [`ut_avgpool2d`](../tensor.lm2#L1962):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
 ```
 
 **Implementation in header:** [utensil.h:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2691) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
@@ -833,7 +833,7 @@ ut_tensor * ut_avgpool2d_backward ( ut_tensor * grad_out , int N , int C , int H
 **Call shape [`ut_avgpool2d_backward`](../tensor.lm2#L2020):**
 
 ```lm2
-tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
 **Implementation in header:** [utensil.h:2713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2713) · [LMX adapter: tensor.lm2:2002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2002)
@@ -869,7 +869,7 @@ ut_batchnorm2d ut_batchnorm2d_alloc ( int c , ut_dev dev )
 **Call shape [`ut_batchnorm2d_alloc`](../tensor.lm2#L1204):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
+tensor.utensil\ut_batchnorm2d_alloc(input_c input_dev)
 ```
 
 **Implementation in header:** [utensil.h:2373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2373) · [LMX adapter: tensor.lm2:1193](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1193)
@@ -908,7 +908,7 @@ ut_tensor * ut_batchnorm2d_backward ( ut_batchnorm2d * l , ut_batchnorm2d_cache 
 **Call shape [`ut_batchnorm2d_backward`](../tensor.lm2#L1446):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:2497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2497) · [LMX adapter: tensor.lm2:1429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1429)
@@ -941,7 +941,7 @@ void ut_batchnorm2d_cache_free ( ut_batchnorm2d_cache * c )
 **Call shape [`ut_batchnorm2d_cache_free`](../tensor.lm2#L2162):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_cache_free(input_c)
+tensor.utensil\ut_batchnorm2d_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:2573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2573) · [LMX adapter: tensor.lm2:2153](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2153)
@@ -981,7 +981,7 @@ ut_tensor * ut_batchnorm2d_forward ( ut_batchnorm2d * l , ut_tensor * x , bool t
 **Call shape [`ut_batchnorm2d_forward`](../tensor.lm2#L1471):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
+tensor.utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
 ```
 
 **Implementation in header:** [utensil.h:2392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2392) · [LMX adapter: tensor.lm2:1451](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1451)
@@ -1014,7 +1014,7 @@ void ut_batchnorm2d_free ( ut_batchnorm2d * l )
 **Call shape [`ut_batchnorm2d_free`](../tensor.lm2#L2148):**
 
 ```lm2
-tensor\utensil\ut_batchnorm2d_free(input_l)
+tensor.utensil\ut_batchnorm2d_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2577) · [LMX adapter: tensor.lm2:2139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2139)
@@ -1049,7 +1049,7 @@ ut_tensor * ut_clone ( ut_tensor * t )
 **Call shape [`ut_clone`](../tensor.lm2#L2544):**
 
 ```lm2
-tensor\utensil\ut_clone(input_t)
+tensor.utensil\ut_clone(input_t)
 ```
 
 <a id="worked-capi_8dbff3b9f9b59fd7"></a>
@@ -1058,7 +1058,7 @@ tensor\utensil\ut_clone(input_t)
 Save the address returned by `ut_clone` and check it before accessing the data.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_clone(t)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_clone(t)
 hasAddress :int (address != 0)
 ```
 
@@ -1104,7 +1104,7 @@ ut_tensor * ut_col2im ( ut_tensor * col , int N , int C , int H , int W , int kh
 **Call shape [`ut_col2im`](../tensor.lm2#L1998):**
 
 ```lm2
-tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
 ```
 
 **Implementation in header:** [utensil.h:1636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1636) · [LMX adapter: tensor.lm2:1980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1980)
@@ -1145,7 +1145,7 @@ ut_conv1d ut_conv1d_alloc ( int in_c , int out_c , int kw , int stride , int pad
 **Call shape [`ut_conv1d_alloc`](../tensor.lm2#L1127):**
 
 ```lm2
-tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
 ```
 
 **Implementation in header:** [utensil.h:1676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1676) · [LMX adapter: tensor.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1110)
@@ -1184,7 +1184,7 @@ ut_tensor * ut_conv1d_backward ( ut_conv1d * l , ut_conv1d_cache * cache , ut_te
 **Call shape [`ut_conv1d_backward`](../tensor.lm2#L1492):**
 
 ```lm2
-tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:1723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1723) · [LMX adapter: tensor.lm2:1476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1476)
@@ -1217,7 +1217,7 @@ void ut_conv1d_cache_free ( ut_conv1d_cache * c )
 **Call shape [`ut_conv1d_cache_free`](../tensor.lm2#L2189):**
 
 ```lm2
-tensor\utensil\ut_conv1d_cache_free(input_c)
+tensor.utensil\ut_conv1d_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1768) · [LMX adapter: tensor.lm2:2181](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2181)
@@ -1254,7 +1254,7 @@ ut_tensor * ut_conv1d_forward ( ut_conv1d * l , ut_tensor * x , ut_conv1d_cache 
 **Call shape [`ut_conv1d_forward`](../tensor.lm2#L1511):**
 
 ```lm2
-tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
+tensor.utensil\ut_conv1d_forward(input_l input_x input_cache)
 ```
 
 **Implementation in header:** [utensil.h:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1685) · [LMX adapter: tensor.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1497)
@@ -1287,7 +1287,7 @@ void ut_conv1d_free ( ut_conv1d * l )
 **Call shape [`ut_conv1d_free`](../tensor.lm2#L2176):**
 
 ```lm2
-tensor\utensil\ut_conv1d_free(input_l)
+tensor.utensil\ut_conv1d_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:1772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1772) · [LMX adapter: tensor.lm2:2167](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2167)
@@ -1329,7 +1329,7 @@ ut_conv2d ut_conv2d_alloc ( int in_c , int out_c , int kh , int kw , int stride 
 **Call shape [`ut_conv2d_alloc`](../tensor.lm2#L1084):**
 
 ```lm2
-tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
 **Implementation in header:** [utensil.h:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2023) · [LMX adapter: tensor.lm2:1066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1066)
@@ -1368,7 +1368,7 @@ ut_tensor * ut_conv2d_backward ( ut_conv2d * l , ut_conv2d_cache * cache , ut_te
 **Call shape [`ut_conv2d_backward`](../tensor.lm2#L1532):**
 
 ```lm2
-tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2110) · [LMX adapter: tensor.lm2:1516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1516)
@@ -1401,7 +1401,7 @@ void ut_conv2d_cache_free ( ut_conv2d_cache * c )
 **Call shape [`ut_conv2d_cache_free`](../tensor.lm2#L2216):**
 
 ```lm2
-tensor\utensil\ut_conv2d_cache_free(input_c)
+tensor.utensil\ut_conv2d_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2196) · [LMX adapter: tensor.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2208)
@@ -1438,7 +1438,7 @@ ut_tensor * ut_conv2d_forward ( ut_conv2d * l , ut_tensor * x , ut_conv2d_cache 
 **Call shape [`ut_conv2d_forward`](../tensor.lm2#L1551):**
 
 ```lm2
-tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
+tensor.utensil\ut_conv2d_forward(input_l input_x input_cache)
 ```
 
 **Implementation in header:** [utensil.h:2033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2033) · [LMX adapter: tensor.lm2:1537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1537)
@@ -1471,7 +1471,7 @@ void ut_conv2d_free ( ut_conv2d * l )
 **Call shape [`ut_conv2d_free`](../tensor.lm2#L2203):**
 
 ```lm2
-tensor\utensil\ut_conv2d_free(input_l)
+tensor.utensil\ut_conv2d_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:2201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2201) · [LMX adapter: tensor.lm2:2194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2194)
@@ -1508,7 +1508,7 @@ float ut_cross_entropy ( ut_tensor * logits , const int * labels , ut_tensor * g
 **Call shape [`ut_cross_entropy`](../tensor.lm2#L1843):**
 
 ```lm2
-tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
+tensor.utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
 ```
 
 **Implementation in header:** [utensil.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2784) · [LMX adapter: tensor.lm2:1830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1830)
@@ -1544,7 +1544,7 @@ ut_tensor * ut_div ( ut_tensor * a , ut_tensor * b )
 **Call shape [`ut_div`](../tensor.lm2#L2462):**
 
 ```lm2
-tensor\utensil\ut_div(input_a input_b)
+tensor.utensil\ut_div(input_a input_b)
 ```
 
 **Implementation in header:** [utensil.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1212) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
@@ -1585,7 +1585,7 @@ ut_dwconv2d ut_dwconv2d_alloc ( int c , int kh , int kw , int stride , int pad ,
 **Call shape [`ut_dwconv2d_alloc`](../tensor.lm2#L1106):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
+tensor.utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
 ```
 
 **Implementation in header:** [utensil.h:2213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2213) · [LMX adapter: tensor.lm2:1089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1089)
@@ -1624,7 +1624,7 @@ ut_tensor * ut_dwconv2d_backward ( ut_dwconv2d * l , ut_dwconv2d_cache * cache ,
 **Call shape [`ut_dwconv2d_backward`](../tensor.lm2#L1571):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:2283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2283) · [LMX adapter: tensor.lm2:1556](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1556)
@@ -1657,7 +1657,7 @@ void ut_dwconv2d_cache_free ( ut_dwconv2d_cache * c )
 **Call shape [`ut_dwconv2d_cache_free`](../tensor.lm2#L2242):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_cache_free(input_c)
+tensor.utensil\ut_dwconv2d_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2361) · [LMX adapter: tensor.lm2:2234](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2234)
@@ -1696,7 +1696,7 @@ ut_tensor * ut_dwconv2d_forward ( ut_dwconv2d * l , ut_tensor * x , ut_dwconv2d_
 **Call shape [`ut_dwconv2d_forward`](../tensor.lm2#L1591):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
+tensor.utensil\ut_dwconv2d_forward(input_l input_x input_cache)
 ```
 
 **Implementation in header:** [utensil.h:2224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2224) · [LMX adapter: tensor.lm2:1576](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1576)
@@ -1729,7 +1729,7 @@ void ut_dwconv2d_free ( ut_dwconv2d * l )
 **Call shape [`ut_dwconv2d_free`](../tensor.lm2#L2229):**
 
 ```lm2
-tensor\utensil\ut_dwconv2d_free(input_l)
+tensor.utensil\ut_dwconv2d_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:2365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2365) · [LMX adapter: tensor.lm2:2221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2221)
@@ -1764,7 +1764,7 @@ ut_tensor * ut_exp ( ut_tensor * a )
 **Call shape [`ut_exp`](../tensor.lm2#L2375):**
 
 ```lm2
-tensor\utensil\ut_exp(input_a)
+tensor.utensil\ut_exp(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1202) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -1797,7 +1797,7 @@ void ut_free ( ut_tensor * t )
 **Call shape [`ut_free`](../tensor.lm2#L2565):**
 
 ```lm2
-tensor\utensil\ut_free(input_t)
+tensor.utensil\ut_free(input_t)
 ```
 
 **Implementation in header:** [utensil.h:1035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1035) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
@@ -1835,7 +1835,7 @@ ut_tensor * ut_from_data ( int ndim , const int * dim , const float * data , ut_
 **Call shape [`ut_from_data`](../tensor.lm2#L1043):**
 
 ```lm2
-tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
+tensor.utensil\ut_from_data(input_ndim input_dim input_data input_dev)
 ```
 
 **Implementation in header:** [utensil.h:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1020) · [LMX adapter: tensor.lm2:1028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1028)
@@ -1872,7 +1872,7 @@ ut_tensor * ut_global_avgpool2d ( ut_tensor * x )
 **Call shape [`ut_global_avgpool2d`](../tensor.lm2#L2598):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d(input_x)
+tensor.utensil\ut_global_avgpool2d(input_x)
 ```
 
 <a id="worked-capi_5c1951294be48454"></a>
@@ -1881,7 +1881,7 @@ tensor\utensil\ut_global_avgpool2d(input_x)
 Save the address returned by `ut_global_avgpool2d` and check it before accessing the data.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_global_avgpool2d(x)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_global_avgpool2d(x)
 hasAddress :int (address != 0)
 ```
 
@@ -1928,7 +1928,7 @@ ut_tensor * ut_global_avgpool2d_backward ( ut_tensor * grad_out , int H , int W 
 **Call shape [`ut_global_avgpool2d_backward`](../tensor.lm2#L1926):**
 
 ```lm2
-tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
+tensor.utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
 ```
 
 **Implementation in header:** [utensil.h:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2615) · [LMX adapter: tensor.lm2:1914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1914)
@@ -1963,7 +1963,7 @@ ut_tensor * ut_hardsigmoid ( ut_tensor * a )
 **Call shape [`ut_hardsigmoid`](../tensor.lm2#L2384):**
 
 ```lm2
-tensor\utensil\ut_hardsigmoid(input_a)
+tensor.utensil\ut_hardsigmoid(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1207) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -1998,7 +1998,7 @@ ut_tensor * ut_hardswish ( ut_tensor * a )
 **Call shape [`ut_hardswish`](../tensor.lm2#L2393):**
 
 ```lm2
-tensor\utensil\ut_hardswish(input_a)
+tensor.utensil\ut_hardswish(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1208) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -2037,7 +2037,7 @@ ut_tensor * ut_im2col ( ut_tensor * x , int kh , int kw , int stride , int pad )
 **Call shape [`ut_im2col`](../tensor.lm2#L1975):**
 
 ```lm2
-tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
+tensor.utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
 ```
 
 **Implementation in header:** [utensil.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1598) · [LMX adapter: tensor.lm2:1947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1947)
@@ -2073,7 +2073,7 @@ int ut_index ( ut_shape s , const int * idx )
 **Call shape [`ut_index`](../tensor.lm2#L2111):**
 
 ```lm2
-tensor\utensil\ut_index(input_s input_idx)
+tensor.utensil\ut_index(input_s input_idx)
 ```
 
 **Implementation in header:** [utensil.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-938) · [LMX adapter: tensor.lm2:2100](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2100)
@@ -2109,7 +2109,7 @@ ut_layernorm ut_layernorm_alloc ( int d , ut_dev dev )
 **Call shape [`ut_layernorm_alloc`](../tensor.lm2#L1219):**
 
 ```lm2
-tensor\utensil\ut_layernorm_alloc(input_d input_dev)
+tensor.utensil\ut_layernorm_alloc(input_d input_dev)
 ```
 
 <a id="worked-capi_8149f5151d020171"></a>
@@ -2120,10 +2120,10 @@ Collect the inputs of `ut_layernorm_alloc` in one method description.
 ```lm2
 ReadUtLayernormAlloc:
     d :int
-    dev :tensor\utensil\ut_dev
-    return: tensor\utensil\ut_layernorm
+    dev :tensor.utensil\ut_dev
+    return: tensor.utensil\ut_layernorm
     run:
-        return: tensor\utensil\ut_layernorm_alloc(d dev)
+        return: tensor.utensil\ut_layernorm_alloc(d dev)
 ```
 
 Calling `run` yields a `ut_layernorm` value that another method of the same input type can receive.
@@ -2164,7 +2164,7 @@ ut_tensor * ut_layernorm_backward ( ut_layernorm * l , ut_layernorm_cache * cach
 **Call shape [`ut_layernorm_backward`](../tensor.lm2#L1613):**
 
 ```lm2
-tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
+tensor.utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:1526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1526) · [LMX adapter: tensor.lm2:1596](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1596)
@@ -2197,7 +2197,7 @@ void ut_layernorm_cache_free ( ut_layernorm_cache * c )
 **Call shape [`ut_layernorm_cache_free`](../tensor.lm2#L2270):**
 
 ```lm2
-tensor\utensil\ut_layernorm_cache_free(input_c)
+tensor.utensil\ut_layernorm_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:1585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1585) · [LMX adapter: tensor.lm2:2261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2261)
@@ -2234,7 +2234,7 @@ ut_tensor * ut_layernorm_forward ( ut_layernorm * l , ut_tensor * x , ut_layerno
 **Call shape [`ut_layernorm_forward`](../tensor.lm2#L1633):**
 
 ```lm2
-tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
+tensor.utensil\ut_layernorm_forward(input_l input_x input_cache)
 ```
 
 **Implementation in header:** [utensil.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1446) · [LMX adapter: tensor.lm2:1618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1618)
@@ -2267,7 +2267,7 @@ void ut_layernorm_free ( ut_layernorm * l )
 **Call shape [`ut_layernorm_free`](../tensor.lm2#L2256):**
 
 ```lm2
-tensor\utensil\ut_layernorm_free(input_l)
+tensor.utensil\ut_layernorm_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:1589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1589) · [LMX adapter: tensor.lm2:2247](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2247)
@@ -2305,7 +2305,7 @@ ut_linear ut_linear_alloc ( int in , int out , bool bias , ut_dev dev )
 **Call shape [`ut_linear_alloc`](../tensor.lm2#L1146):**
 
 ```lm2
-tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
+tensor.utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
 ```
 
 **Implementation in header:** [utensil.h:1330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1330) · [LMX adapter: tensor.lm2:1132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1132)
@@ -2344,7 +2344,7 @@ ut_tensor * ut_linear_backward ( ut_linear * l , ut_tensor * x , ut_tensor * gra
 **Call shape [`ut_linear_backward`](../tensor.lm2#L1669):**
 
 ```lm2
-tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
+tensor.utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
 ```
 
 **Implementation in header:** [utensil.h:1362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1362) · [LMX adapter: tensor.lm2:1655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1655)
@@ -2382,7 +2382,7 @@ ut_tensor * ut_linear_forward ( ut_linear * l , ut_tensor * x )
 **Call shape [`ut_linear_forward`](../tensor.lm2#L1650):**
 
 ```lm2
-tensor\utensil\ut_linear_forward(input_l input_x)
+tensor.utensil\ut_linear_forward(input_l input_x)
 ```
 
 <a id="worked-capi_8f9847aea7bbb0c2"></a>
@@ -2391,7 +2391,7 @@ tensor\utensil\ut_linear_forward(input_l input_x)
 Save the address returned by `ut_linear_forward` and check it before accessing the data.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_linear_forward(l x)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_linear_forward(l x)
 hasAddress :int (address != 0)
 ```
 
@@ -2427,7 +2427,7 @@ void ut_linear_free ( ut_linear * l )
 **Call shape [`ut_linear_free`](../tensor.lm2#L2283):**
 
 ```lm2
-tensor\utensil\ut_linear_free(input_l)
+tensor.utensil\ut_linear_free(input_l)
 ```
 
 **Implementation in header:** [utensil.h:1385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1385) · [LMX adapter: tensor.lm2:2275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2275)
@@ -2466,7 +2466,7 @@ ut_lstm ut_lstm_alloc ( int in , int hidden , ut_dev dev )
 **Call shape [`ut_lstm_alloc`](../tensor.lm2#L1167):**
 
 ```lm2
-tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
+tensor.utensil\ut_lstm_alloc(input_in input_hidden input_dev)
 ```
 
 **Implementation in header:** [utensil.h:1787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1787) · [LMX adapter: tensor.lm2:1151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1151)
@@ -2510,7 +2510,7 @@ void ut_lstm_backward ( ut_lstm * l , ut_lstm_cache * c , ut_tensor * dh , ut_te
 **Call shape [`ut_lstm_backward`](../tensor.lm2#L1697):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
+tensor.utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
 ```
 
 **Implementation in header:** [utensil.h:1864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1864) · [LMX adapter: tensor.lm2:1674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1674)
@@ -2552,7 +2552,7 @@ ut_tensor * ut_lstm_backward_seq ( ut_lstm * l , ut_lstm_seq_cache * cache , ut_
 **Call shape [`ut_lstm_backward_seq`](../tensor.lm2#L1721):**
 
 ```lm2
-tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
+tensor.utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
 ```
 
 **Implementation in header:** [utensil.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1985) · [LMX adapter: tensor.lm2:1702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1702)
@@ -2585,7 +2585,7 @@ void ut_lstm_cache_free ( ut_lstm_cache * c )
 **Call shape [`ut_lstm_cache_free`](../tensor.lm2#L2310):**
 
 ```lm2
-tensor\utensil\ut_lstm_cache_free(input_c)
+tensor.utensil\ut_lstm_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:1931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1931) · [LMX adapter: tensor.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2302)
@@ -2628,7 +2628,7 @@ ut_tensor * ut_lstm_forward_seq ( ut_lstm * l , ut_tensor * x_seq , ut_tensor * 
 **Call shape [`ut_lstm_forward_seq`](../tensor.lm2#L1773):**
 
 ```lm2
-tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
+tensor.utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
 ```
 
 **Implementation in header:** [utensil.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1946) · [LMX adapter: tensor.lm2:1751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1751)
@@ -2661,7 +2661,7 @@ void ut_lstm_free ( ut_lstm * l )
 **Call shape [`ut_lstm_free`](../tensor.lm2#L2297):**
 
 ```lm2
-tensor\utensil\ut_lstm_free(input_l)
+tensor.utensil\ut_lstm_free(input_l)
 ```
 
 <a id="worked-capi_92ec5eff87bb8ad3"></a>
@@ -2671,7 +2671,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    tensor\utensil\ut_lstm_free(l)
+    tensor.utensil\ut_lstm_free(l)
     releasePending := 0
 ```
 
@@ -2707,7 +2707,7 @@ void ut_lstm_seq_cache_free ( ut_lstm_seq_cache * c )
 **Call shape [`ut_lstm_seq_cache_free`](../tensor.lm2#L2323):**
 
 ```lm2
-tensor\utensil\ut_lstm_seq_cache_free(input_c)
+tensor.utensil\ut_lstm_seq_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:2013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2013) · [LMX adapter: tensor.lm2:2315](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2315)
@@ -2749,7 +2749,7 @@ ut_tensor * ut_lstm_step ( ut_lstm * l , ut_tensor * x , ut_tensor * h_prev , ut
 **Call shape [`ut_lstm_step`](../tensor.lm2#L1746):**
 
 ```lm2
-tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
+tensor.utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
 ```
 
 **Implementation in header:** [utensil.h:1804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1804) · [LMX adapter: tensor.lm2:1726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1726)
@@ -2785,7 +2785,7 @@ ut_tensor * ut_matmul ( ut_tensor * a , ut_tensor * b )
 **Call shape [`ut_matmul`](../tensor.lm2#L2472):**
 
 ```lm2
-tensor\utensil\ut_matmul(input_a input_b)
+tensor.utensil\ut_matmul(input_a input_b)
 ```
 
 **Implementation in header:** [utensil.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1250) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
@@ -2811,20 +2811,20 @@ UtensilMatrixProduct:
             av := [1, 2, 3, 4]
             bv := [2, 0, 1, 2]
             expected := [4, 4, 10, 8]
-        @tensor\utensil\ut_tensor:
-            a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-            b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+        @tensor.utensil\ut_tensor:
+            a := tensor.ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+            b := tensor.ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
         Standard\assert(a != 0 && b != 0)
-        out :@tensor\utensil\ut_tensor tensor\ut_matmul(a b)
+        out :@tensor.utensil\ut_tensor tensor.ut_matmul(a b)
         Standard\assert(out != 0)
         Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
         i :int 0
         while: i < 4
             Standard\assert(out\data[i] = expected[i])
             i := i + 1
-        tensor\ut_free(out)
-        tensor\ut_free(b)
-        tensor\ut_free(a)
+        tensor.ut_free(out)
+        tensor.ut_free(b)
+        tensor.ut_free(a)
         Standard\puts("matrix product = [[4, 4], [10, 8]]")
         return: 0
 ```
@@ -2862,7 +2862,7 @@ static ut_tensor * ut_matmul_t ( ut_tensor * a , ut_tensor * b , bool ta , bool 
 **Call shape [`ut_matmul_t`](../tensor.lm2#L2080):**
 
 ```lm2
-tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
+tensor.utensil\ut_matmul_t(input_a input_b input_ta input_tb)
 ```
 
 **Implementation in header:** [utensil.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1301) · [LMX adapter: tensor.lm2:2067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2067)
@@ -2902,7 +2902,7 @@ ut_tensor * ut_maxpool2d ( ut_tensor * x , int kh , int kw , int stride , int pa
 **Call shape [`ut_maxpool2d`](../tensor.lm2#L2042):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
+tensor.utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
 ```
 
 **Implementation in header:** [utensil.h:2643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2643) · [LMX adapter: tensor.lm2:2025](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2025)
@@ -2938,7 +2938,7 @@ ut_tensor * ut_maxpool2d_backward ( ut_maxpool2d_cache * cache , ut_tensor * gra
 **Call shape [`ut_maxpool2d_backward`](../tensor.lm2#L1790):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
+tensor.utensil\ut_maxpool2d_backward(input_cache input_grad_out)
 ```
 
 **Implementation in header:** [utensil.h:2675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2675) · [LMX adapter: tensor.lm2:1778](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1778)
@@ -2971,7 +2971,7 @@ void ut_maxpool2d_cache_free ( ut_maxpool2d_cache * c )
 **Call shape [`ut_maxpool2d_cache_free`](../tensor.lm2#L2337):**
 
 ```lm2
-tensor\utensil\ut_maxpool2d_cache_free(input_c)
+tensor.utensil\ut_maxpool2d_cache_free(input_c)
 ```
 
 **Implementation in header:** [utensil.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2684) · [LMX adapter: tensor.lm2:2328](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2328)
@@ -2999,7 +2999,7 @@ void * ut_metal_ctx ( void )
 **Call shape [`ut_metal_ctx`](../tensor.lm2#L2120):**
 
 ```lm2
-tensor\utensil\ut_metal_ctx()
+tensor.utensil\ut_metal_ctx()
 ```
 
 **Implementation in header — source variants:** [utensil.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-887) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2115) · [utensil.h:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-904) · [LMX adapter: tensor.lm2:2115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2115)
@@ -3036,7 +3036,7 @@ float ut_mse ( ut_tensor * pred , ut_tensor * target , ut_tensor * grad_in )
 **Call shape [`ut_mse`](../tensor.lm2#L2531):**
 
 ```lm2
-tensor\utensil\ut_mse(input_pred input_target input_grad_in)
+tensor.utensil\ut_mse(input_pred input_target input_grad_in)
 ```
 
 **Implementation in header:** [utensil.h:2808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2808) · [LMX adapter: tensor.lm2:2520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2520)
@@ -3072,7 +3072,7 @@ ut_tensor * ut_mul ( ut_tensor * a , ut_tensor * b )
 **Call shape [`ut_mul`](../tensor.lm2#L2482):**
 
 ```lm2
-tensor\utensil\ut_mul(input_a input_b)
+tensor.utensil\ut_mul(input_a input_b)
 ```
 
 **Implementation in header:** [utensil.h:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1211) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
@@ -3107,7 +3107,7 @@ ut_tensor * ut_neg ( ut_tensor * a )
 **Call shape [`ut_neg`](../tensor.lm2#L2402):**
 
 ```lm2
-tensor\utensil\ut_neg(input_a)
+tensor.utensil\ut_neg(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1201) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -3146,7 +3146,7 @@ ut_tensor * ut_randn ( int ndim , int * dim , float mean , float stddev , ut_dev
 **Call shape [`ut_randn`](../tensor.lm2#L1188):**
 
 ```lm2
-tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
+tensor.utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 ```
 
 <a id="worked-capi_b6beaacb0d6c64bb"></a>
@@ -3155,7 +3155,7 @@ tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
 Save the address returned by `ut_randn` and check it before accessing the data.
 
 ```lm2
-address :@tensor\utensil\ut_tensor tensor\utensil\ut_randn(ndim dim mean stddev dev)
+address :@tensor.utensil\ut_tensor tensor.utensil\ut_randn(ndim dim mean stddev dev)
 hasAddress :int (address != 0)
 ```
 
@@ -3193,7 +3193,7 @@ ut_tensor * ut_relu ( ut_tensor * a )
 **Call shape [`ut_relu`](../tensor.lm2#L2411):**
 
 ```lm2
-tensor\utensil\ut_relu(input_a)
+tensor.utensil\ut_relu(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1205) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -3228,7 +3228,7 @@ ut_tensor * ut_relu6 ( ut_tensor * a )
 **Call shape [`ut_relu6`](../tensor.lm2#L2420):**
 
 ```lm2
-tensor\utensil\ut_relu6(input_a)
+tensor.utensil\ut_relu6(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1206) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -3264,7 +3264,7 @@ ut_tensor * ut_relu6_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 **Call shape [`ut_relu6_backward`](../tensor.lm2#L2506):**
 
 ```lm2
-tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
+tensor.utensil\ut_relu6_backward(input_grad_out input_fwd_input)
 ```
 
 **Implementation in header:** [utensil.h:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1409) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
@@ -3300,7 +3300,7 @@ ut_tensor * ut_relu_backward ( ut_tensor * grad_out , ut_tensor * fwd_input )
 **Call shape [`ut_relu_backward`](../tensor.lm2#L2516):**
 
 ```lm2
-tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
+tensor.utensil\ut_relu_backward(input_grad_out input_fwd_input)
 ```
 
 **Implementation in header:** [utensil.h:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1390) · [LMX adapter: tensor.lm2:2496](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2496)
@@ -3335,7 +3335,7 @@ void ut_reshape ( ut_tensor * t , int ndim , const int * dims )
 **Call shape [`ut_reshape`](../tensor.lm2#L1909):**
 
 ```lm2
-tensor\utensil\ut_reshape(input_t input_ndim input_dims)
+tensor.utensil\ut_reshape(input_t input_ndim input_dims)
 ```
 
 **Implementation in header:** [utensil.h:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1067) · [LMX adapter: tensor.lm2:1897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1897)
@@ -3370,7 +3370,7 @@ ut_tensor * ut_retain ( ut_tensor * t )
 **Call shape [`ut_retain`](../tensor.lm2#L2553):**
 
 ```lm2
-tensor\utensil\ut_retain(input_t)
+tensor.utensil\ut_retain(input_t)
 ```
 
 **Implementation in header:** [utensil.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1052) · [LMX adapter: tensor.lm2:2535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2535)
@@ -3406,7 +3406,7 @@ ut_tensor * ut_scale ( ut_tensor * a , float s )
 **Call shape [`ut_scale`](../tensor.lm2#L1859):**
 
 ```lm2
-tensor\utensil\ut_scale(input_a input_s)
+tensor.utensil\ut_scale(input_a input_s)
 ```
 
 **Implementation in header:** [utensil.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1213) · [LMX adapter: tensor.lm2:1848](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1848)
@@ -3444,7 +3444,7 @@ ut_sgd ut_sgd_alloc ( ut_tensor * * params , int n , float lr , float mom )
 **Call shape [`ut_sgd_alloc`](../tensor.lm2#L1386):**
 
 ```lm2
-tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
+tensor.utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
 ```
 
 **Implementation in header:** [utensil.h:2826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2826) · [LMX adapter: tensor.lm2:1372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1372)
@@ -3477,7 +3477,7 @@ void ut_sgd_free ( ut_sgd * o )
 **Call shape [`ut_sgd_free`](../tensor.lm2#L2351):**
 
 ```lm2
-tensor\utensil\ut_sgd_free(input_o)
+tensor.utensil\ut_sgd_free(input_o)
 ```
 
 <a id="worked-capi_3272f0466d3f1099"></a>
@@ -3487,7 +3487,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    tensor\utensil\ut_sgd_free(o)
+    tensor.utensil\ut_sgd_free(o)
     releasePending := 0
 ```
 
@@ -3524,7 +3524,7 @@ void ut_sgd_step ( ut_sgd * o , float clip )
 **Call shape [`ut_sgd_step`](../tensor.lm2#L1806):**
 
 ```lm2
-tensor\utensil\ut_sgd_step(input_o input_clip)
+tensor.utensil\ut_sgd_step(input_o input_clip)
 ```
 
 **Implementation in header:** [utensil.h:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2849) · [LMX adapter: tensor.lm2:1795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1795)
@@ -3557,7 +3557,7 @@ void ut_sgd_zero ( ut_sgd * o )
 **Call shape [`ut_sgd_zero`](../tensor.lm2#L2361):**
 
 ```lm2
-tensor\utensil\ut_sgd_zero(input_o)
+tensor.utensil\ut_sgd_zero(input_o)
 ```
 
 **Implementation in header:** [utensil.h:2844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2844) · [LMX adapter: tensor.lm2:2342](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2342)
@@ -3593,7 +3593,7 @@ ut_shape ut_shape_new ( int ndim , const int * dim )
 **Call shape [`ut_shape_new`](../tensor.lm2#L1023):**
 
 ```lm2
-tensor\utensil\ut_shape_new(input_ndim input_dim)
+tensor.utensil\ut_shape_new(input_ndim input_dim)
 ```
 
 **Implementation in header:** [utensil.h:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-932) · [LMX adapter: tensor.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1012)
@@ -3628,7 +3628,7 @@ ut_tensor * ut_sigmoid ( ut_tensor * a )
 **Call shape [`ut_sigmoid`](../tensor.lm2#L2429):**
 
 ```lm2
-tensor\utensil\ut_sigmoid(input_a)
+tensor.utensil\ut_sigmoid(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1203) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -3664,7 +3664,7 @@ ut_tensor * ut_softmax ( ut_tensor * t , int dim )
 **Call shape [`ut_softmax`](../tensor.lm2#L1875):**
 
 ```lm2
-tensor\utensil\ut_softmax(input_t input_dim)
+tensor.utensil\ut_softmax(input_t input_dim)
 ```
 
 **Implementation in header:** [utensil.h:2739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-2739) · [LMX adapter: tensor.lm2:1864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1864)
@@ -3700,7 +3700,7 @@ ut_tensor * ut_sub ( ut_tensor * a , ut_tensor * b )
 **Call shape [`ut_sub`](../tensor.lm2#L2492):**
 
 ```lm2
-tensor\utensil\ut_sub(input_a input_b)
+tensor.utensil\ut_sub(input_a input_b)
 ```
 
 **Implementation in header:** [utensil.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1210) · [LMX adapter: tensor.lm2:2442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2442)
@@ -3733,7 +3733,7 @@ void ut_sync_cpu ( ut_tensor * t )
 **Call shape [`ut_sync_cpu`](../tensor.lm2#L2574):**
 
 ```lm2
-tensor\utensil\ut_sync_cpu(input_t)
+tensor.utensil\ut_sync_cpu(input_t)
 ```
 
 **Implementation in header:** [utensil.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-944) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
@@ -3766,7 +3766,7 @@ void ut_sync_gpu ( ut_tensor * t )
 **Call shape [`ut_sync_gpu`](../tensor.lm2#L2583):**
 
 ```lm2
-tensor\utensil\ut_sync_gpu(input_t)
+tensor.utensil\ut_sync_gpu(input_t)
 ```
 
 **Implementation in header:** [utensil.h:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-959) · [LMX adapter: tensor.lm2:2557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2557)
@@ -3801,7 +3801,7 @@ ut_tensor * ut_tanh ( ut_tensor * a )
 **Call shape [`ut_tanh`](../tensor.lm2#L2438):**
 
 ```lm2
-tensor\utensil\ut_tanh(input_a)
+tensor.utensil\ut_tanh(input_a)
 ```
 
 **Implementation in header:** [utensil.h:1204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1204) · [LMX adapter: tensor.lm2:2366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2366)
@@ -3835,7 +3835,7 @@ void ut_to_device ( ut_tensor * t , ut_dev dev )
 **Call shape [`ut_to_device`](../tensor.lm2#L2095):**
 
 ```lm2
-tensor\utensil\ut_to_device(input_t input_dev)
+tensor.utensil\ut_to_device(input_t input_dev)
 ```
 
 **Implementation in header:** [utensil.h:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-965) · [LMX adapter: tensor.lm2:2085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-2085)
@@ -3872,7 +3872,7 @@ ut_tensor * ut_transpose ( ut_tensor * t , int dim0 , int dim1 )
 **Call shape [`ut_transpose`](../tensor.lm2#L1942):**
 
 ```lm2
-tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
+tensor.utensil\ut_transpose(input_t input_dim0 input_dim1)
 ```
 
 **Implementation in header:** [utensil.h:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1073) · [LMX adapter: tensor.lm2:1930](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1930)
@@ -3909,7 +3909,7 @@ ut_tensor * ut_view ( ut_tensor * t , int ndim , const int * dim )
 **Call shape [`ut_view`](../tensor.lm2#L1893):**
 
 ```lm2
-tensor\utensil\ut_view(input_t input_ndim input_dim)
+tensor.utensil\ut_view(input_t input_ndim input_dim)
 ```
 
 **Implementation in header:** [utensil.h:1054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=en#line-1054) · [LMX adapter: tensor.lm2:1880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=en#line-1880)

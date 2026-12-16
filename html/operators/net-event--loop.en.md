@@ -6,7 +6,7 @@ Event loop and handlers — the Apache APR and Libevent libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\event`.
+Group: `net.event`.
 
 A registration connects an event source, a readiness condition and a callback. One loop can service many sources; stopping the loop ends waiting, while deleting an event removes that registration.
 
@@ -28,14 +28,14 @@ Registration defines the observed sources; waiting returns ready events.
 | `pollcb`, `pollset`, `size`, `p`, `flags`, `method`, `descriptor` | Create returns pollcb/pollset with size-entry capacity using pool p. Flags/method selects capabilities and backend; descriptor supplies the entry to add or remove. |
 | `timeout`, `func`, `baton`, `num`, `descriptors` | Timeout is in microseconds. Pollcb invokes func with baton for ready descriptors; pollset_poll returns their array through descriptors and count through num. |
 
-- [`net\event\poll`](../../docs/core_catalog/bindings/net.lm2#L9664)
+- [`net.event\poll`](../../docs/core_catalog/bindings/net.lm2#L9664)
 
   Poll the descriptors in the poll structure The number of descriptors signalled is returned in the third argument. This is a blocking call, and it will not return until either a descriptor has been signalled or the timeout has expired. The rtnevents field in the apr_pollfd_t array will only be filled- in if the return value is APR_SUCCESS.
 
   **Call shape [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L9664):**
 
   ```lm2
-  net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
+  net.event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
   ```
 
   **C implementation — source variants:** [os2/poll.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpoll.c&lang=en#line-21) · [unix/poll.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpoll.c&lang=en#line-71) · [select.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fselect.c&lang=en#line-32)
@@ -48,14 +48,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807)
+- [`net.event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807)
 
   Return a printable representation of the default pollset method (APR_POLLSET_DEFAULT).
 
   **Call shape [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807):**
 
   ```lm2
-  net\event\apr\poll_method_defname()
+  net.event\apr\poll_method_defname()
   ```
 
   **C implementation — source variants:** [os2/pollset.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-311) · [unix/pollset.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-191)
@@ -68,14 +68,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633)
+- [`net.event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633)
 
   Add a socket or file descriptor to a pollcb If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollcb_poll(). Unlike the apr_pollset API, the descriptor is not copied, and users must retain the memory used by descriptor, as the same pointer will be returned to them from apr_pollcb_poll. Do not add the same socket or file descriptor to the same pollcb multiple times, even if the requested events differ for the different calls to apr_pollcb_add().
 
   **Call shape [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633):**
 
   ```lm2
-  net\event\apr\pollcb_add(input_pollcb input_descriptor)
+  net.event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
 
   <details>
@@ -97,14 +97,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732)
+- [`net.event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732)
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
   **Call shape [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732):**
 
   ```lm2
-  net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
+  net.event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
   ```
 
   **C implementation:** [pollcb.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-183)
@@ -117,14 +117,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754)
+- [`net.event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754)
 
   Set up a pollcb object If flags contains APR_POLLSET_WAKEABLE, then a pollcb is created with an additional internal pipe object used for the apr_pollcb_wakeup() call. The actual size of pollcb is in that case `size` + 1. Pollcb is only supported on some platforms; the apr_pollcb_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported.
 
   **Call shape [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754):**
 
   ```lm2
-  net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
+  net.event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
   ```
 
   **C implementation:** [pollcb.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-90)
@@ -137,14 +137,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829)
+- [`net.event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829)
 
   Return a printable representation of the pollcb method.
 
   **Call shape [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829):**
 
   ```lm2
-  net\event\apr\pollcb_method_name(input_pollcb)
+  net.event\apr\pollcb_method_name(input_pollcb)
   ```
 
   **C implementation:** [pollcb.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-221)
@@ -157,14 +157,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617)
+- [`net.event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617)
 
   Block for activity on the descriptor(s) in a pollcb Multiple signalled conditions for the same descriptor may be reported in one or more calls to the callback function, depending on the implementation. APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE and apr_pollcb_wakeup() has been called while waiting for activity.
 
   **Call shape [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617):**
 
   ```lm2
-  net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
+  net.event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
   ```
 
   **C implementation:** [pollcb.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-205)
@@ -177,14 +177,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642)
+- [`net.event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642)
 
   Remove a descriptor from a pollcb If the descriptor is not found, APR_NOTFOUND is returned. apr_pollcb_remove() cannot be used to remove a subset of requested events for a descriptor. The reqevents field in the apr_pollfd_t parameter must contain the same value when removing as when adding.
 
   **Call shape [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642):**
 
   ```lm2
-  net\event\apr\pollcb_remove(input_pollcb input_descriptor)
+  net.event\apr\pollcb_remove(input_pollcb input_descriptor)
   ```
 
   **C implementation:** [pollcb.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=en#line-198)
@@ -197,14 +197,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819)
+- [`net.event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819)
 
   Interrupt the blocked apr_pollcb_poll() call. If the pollcb was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
   **Call shape [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819):**
 
   ```lm2
-  net\event\apr\pollcb_wakeup(input_pollcb)
+  net.event\apr\pollcb_wakeup(input_pollcb)
   ```
 
   <a id="worked-capi_8693b60fab130aa4"></a>
@@ -213,7 +213,7 @@ Registration defines the observed sources; waiting returns ready events.
   Call `pollcb_wakeup` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\event\apr\apr_status_t net\event\apr\pollcb_wakeup(pollcb)
+  observed :net.event\apr\apr_status_t net.event\apr\pollcb_wakeup(pollcb)
   matched :int (observed = expectedStatus)
   ```
 
@@ -229,14 +229,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702)
+- [`net.event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702)
 
   Add a socket or file descriptor to a pollset If you set client_data in the descriptor, that value will be returned in the client_data field whenever this descriptor is signalled in apr_pollset_poll().
 
   **Call shape [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702):**
 
   ```lm2
-  net\event\apr\pollset_add(input_pollset input_descriptor)
+  net.event\apr\pollset_add(input_pollset input_descriptor)
   ```
 
   <details>
@@ -260,14 +260,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774)
+- [`net.event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774)
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with an additional internal pipe object used for the apr_pollset_wakeup() call.
 
   **Call shape [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774):**
 
   ```lm2
-  net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
+  net.event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
 
   <details>
@@ -291,14 +291,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797)
+- [`net.event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797)
 
   Set up a pollset object If flags contains APR_POLLSET_THREADSAFE, then a pollset is created on which it is safe to make concurrent calls to apr_pollset_add(), apr_pollset_remove() and apr_pollset_poll() from separate threads. This feature is only supported on some platforms; the apr_pollset_create_ex() call will fail with APR_ENOTIMPL on platforms where it is not supported. If flags contains APR_POLLSET_WAKEABLE, then a pollset is created with additional internal pipe object used for the apr_pollset_wakeup() call.
 
   **Call shape [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797):**
 
   ```lm2
-  net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
+  net.event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
 
   <details>
@@ -322,14 +322,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840)
+- [`net.event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840)
 
   Destroy a pollset object
 
   **Call shape [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840):**
 
   ```lm2
-  net\event\apr\pollset_destroy(input_pollset)
+  net.event\apr\pollset_destroy(input_pollset)
   ```
 
   **C implementation — source variants:** [os2/pollset.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-108) · [unix/pollset.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-211)
@@ -342,14 +342,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857)
+- [`net.event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857)
 
   Return a printable representation of the pollset method.
 
   **Call shape [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857):**
 
   ```lm2
-  net\event\apr\pollset_method_name(input_pollset)
+  net.event\apr\pollset_method_name(input_pollset)
   ```
 
   **C implementation — source variants:** [os2/pollset.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-318) · [unix/pollset.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-186)
@@ -362,14 +362,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686)
+- [`net.event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686)
 
   Block for activity on the descriptor(s) in a pollset APR_EINTR will be returned if the pollset has been created with APR_POLLSET_WAKEABLE, apr_pollset_wakeup() has been called while waiting for activity, and there were no signalled descriptors at the time of the wakeup call. Multiple signalled conditions for the same descriptor may be reported in one or more returned apr_pollfd_t structures, depending on the implementation.
 
   **Call shape [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686):**
 
   ```lm2
-  net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
+  net.event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
   ```
 
   **C implementation — source variants:** [os2/pollset.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-206) · [unix/pollset.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-241)
@@ -382,14 +382,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712)
+- [`net.event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712)
 
   Remove a descriptor from a pollset If the descriptor is not found, APR_NOTFOUND is returned. If the pollset has been created with APR_POLLSET_THREADSAFE and thread T1 is blocked in a call to apr_pollset_poll() for this same pollset that is being modified via apr_pollset_remove() in thread T2, the currently executing apr_pollset_poll() call in T1 will either: (1) automatically exclude the newly added descriptor in the set of descriptors it is watching or (2) return immediately with APR_EINTR.
 
   **Call shape [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712):**
 
   ```lm2
-  net\event\apr\pollset_remove(input_pollset input_descriptor)
+  net.event\apr\pollset_remove(input_pollset input_descriptor)
   ```
 
   <details>
@@ -411,14 +411,14 @@ Registration defines the observed sources; waiting returns ready events.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847)
+- [`net.event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847)
 
   Interrupt the blocked apr_pollset_poll() call. If the pollset was not created with APR_POLLSET_WAKEABLE the return value is APR_EINIT.
 
   **Call shape [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847):**
 
   ```lm2
-  net\event\apr\pollset_wakeup(input_pollset)
+  net.event\apr\pollset_wakeup(input_pollset)
   ```
 
   **C implementation — source variants:** [os2/pollset.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=en#line-299) · [unix/pollset.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=en#line-221)
@@ -443,14 +443,14 @@ An event associates a source with a handler and the base that services it.
 | `cfg`, `method`, `feature`, `flag`, `cpus`, `max_interval`, `max_callbacks`, `min_priority` | Cfg holds loop configuration. Method excludes a backend, feature requires capabilities, flag enables behavior, and cpus supplies a CPU-count hint. Max_interval/max_callbacks bounds a dispatch batch for priorities at or below min_priority. |
 | `which`, `malloc_fn`, `realloc_fn`, `free_fn` | Which selects debug-logging categories; malloc_fn/realloc_fn/free_fn supplies libevent memory management. |
 
-- [`net\event\active`](../../docs/core_catalog/bindings/net.lm2#L13120)
+- [`net.event\active`](../../docs/core_catalog/bindings/net.lm2#L13120)
 
   Make an event active.
 
   **Call shape [`event_active`](../../docs/core_catalog/bindings/net.lm2#L13120):**
 
   ```lm2
-  net\event\libevent\active(input_ev input_res input_ncalls)
+  net.event\libevent\active(input_ev input_res input_ncalls)
   ```
 
   <details>
@@ -475,7 +475,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L13134)
+- [`net.event\add`](../../docs/core_catalog/bindings/net.lm2#L13134)
 
   Add an event to the set of pending events.
 
@@ -484,7 +484,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_add`](../../docs/core_catalog/bindings/net.lm2#L13134):**
 
   ```lm2
-  net\event\libevent\add(input_ev input_timeout)
+  net.event\libevent\add(input_ev input_timeout)
   ```
 
   <details>
@@ -516,7 +516,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L13156)
+- [`net.event\assign`](../../docs/core_catalog/bindings/net.lm2#L13156)
 
   Prepare a new, already-allocated event structure to be added.
 
@@ -525,7 +525,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L13156):**
 
   ```lm2
-  net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   <details>
@@ -569,7 +569,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007)
+- [`net.event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007)
 
   Enters an event method that should be avoided into the configuration.
 
@@ -578,7 +578,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007):**
 
   ```lm2
-  net\event\libevent\config_avoid_method(input_cfg input_method)
+  net.event\libevent\config_avoid_method(input_cfg input_method)
   ```
 
   <details>
@@ -601,14 +601,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L15352)
+- [`net.event\config_free`](../../docs/core_catalog/bindings/net.lm2#L15352)
 
   Deallocates all memory associated with an event configuration object
 
   **Call shape [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L15352):**
 
   ```lm2
-  net\event\libevent\config_free(input_cfg)
+  net.event\libevent\config_free(input_cfg)
   ```
 
   **C implementation:** [event.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1160)
@@ -621,7 +621,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L14321)
+- [`net.event\config_new`](../../docs/core_catalog/bindings/net.lm2#L14321)
 
   Allocates a new event configuration object.
 
@@ -631,7 +631,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L14321):**
 
   ```lm2
-  net\event\libevent\config_new()
+  net.event\libevent\config_new()
   ```
 
   <details>
@@ -654,7 +654,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036)
+- [`net.event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036)
 
   Enters a required event method feature that the application demands.
 
@@ -663,7 +663,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036):**
 
   ```lm2
-  net\event\libevent\config_require_features(input_cfg input_feature)
+  net.event\libevent\config_require_features(input_cfg input_feature)
   ```
 
   <details>
@@ -695,14 +695,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050)
+- [`net.event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050)
 
   Sets one or more flags to configure what parts of the eventual event_base will be initialized, and how they'll work.
 
   **Call shape [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050):**
 
   ```lm2
-  net\event\libevent\config_set_flag(input_cfg input_flag)
+  net.event\libevent\config_set_flag(input_cfg input_flag)
   ```
 
   <details>
@@ -722,7 +722,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074)
+- [`net.event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074)
 
   Record an interval and/or a number of callbacks after which the event base should check for new events. By default, the event base will run as many events are as activated at the highest activated priority before checking for new events. If you configure it by setting max_interval, it will check the time after each callback, and not allow more than max_interval to elapse before checking for new events. If you configure it by setting max_callbacks to a value >= 0, it will run no more than max_callbacks callbacks before checking for new events.
 
@@ -731,7 +731,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074):**
 
   ```lm2
-  net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
+  net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
 
   <details>
@@ -754,7 +754,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022)
+- [`net.event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022)
 
   Records a hint for the number of CPUs in the system. This is used for tuning thread pools, etc, for optimal performance. In Libevent 2.0, it is only on Windows, and only when IOCP is in use.
 
@@ -763,7 +763,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022):**
 
   ```lm2
-  net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
+  net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
   ```
 
   **C implementation:** [event.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1208)
@@ -776,14 +776,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187)
+- [`net.event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187)
 
   When debugging mode is enabled, informs Libevent that an event should no longer be considered as assigned. When debugging mode is not enabled, does nothing.
 
   **Call shape [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187):**
 
   ```lm2
-  net\event\libevent\debug_unassign(input_arg1)
+  net.event\libevent\debug_unassign(input_arg1)
   ```
 
   <details>
@@ -805,7 +805,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L15177)
+- [`net.event\del`](../../docs/core_catalog/bindings/net.lm2#L15177)
 
   Remove an event from the set of monitored events.
 
@@ -814,7 +814,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_del`](../../docs/core_catalog/bindings/net.lm2#L15177):**
 
   ```lm2
-  net\event\libevent\del(input_arg1)
+  net.event\libevent\del(input_arg1)
   ```
 
   <details>
@@ -838,14 +838,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L15204)
+- [`net.event\del_block`](../../docs/core_catalog/bindings/net.lm2#L15204)
 
   As event_del(), but always blocks while the event's callback is running in another thread, even if the event was constructed with the EV_FINALIZE flag.
 
   **Call shape [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L15204):**
 
   ```lm2
-  net\event\libevent\del_block(input_ev)
+  net.event\libevent\del_block(input_ev)
   ```
 
   **C implementation:** [event.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2807)
@@ -858,14 +858,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211)
+- [`net.event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211)
 
   As event_del(), but never blocks while the event's callback is running in another thread, even if the event was constructed without the EV_FINALIZE flag.
 
   **Call shape [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211):**
 
   ```lm2
-  net\event\libevent\del_noblock(input_ev)
+  net.event\libevent\del_noblock(input_ev)
   ```
 
   **C implementation:** [event.c:2813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2813)
@@ -878,14 +878,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205)
+- [`net.event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205)
 
   Loop to process events.
 
   **Call shape [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205):**
 
   ```lm2
-  net\event\libevent\dispatch()
+  net.event\libevent\dispatch()
   ```
 
   <details>
@@ -913,14 +913,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034)
+- [`net.event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034)
 
   Turn on debugging logs and have them sent to the default log handler.
 
   **Call shape [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034):**
 
   ```lm2
-  net\event\libevent\enable_debug_logging(input_which)
+  net.event\libevent\enable_debug_logging(input_which)
   ```
 
   <details>
@@ -944,14 +944,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360)
+- [`net.event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360)
 
   Enable some relatively expensive debugging checks in Libevent that would normally be turned off. Generally, these checks cause code that would otherwise crash mysteriously to fail earlier with an assertion failure. Note that this method MUST be called before any events or event_bases have been created.
 
   **Call shape [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360):**
 
   ```lm2
-  net\event\libevent\enable_debug_mode()
+  net.event\libevent\enable_debug_mode()
   ```
 
   <details>
@@ -982,12 +982,12 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L14152)
+- [`net.event\finalize`](../../docs/core_catalog/bindings/net.lm2#L14152)
 
   **Call shape [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L14152):**
 
   ```lm2
-  net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [event.c:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2291)
@@ -1000,14 +1000,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L15193)
+- [`net.event\free`](../../docs/core_catalog/bindings/net.lm2#L15193)
 
   Deallocate a struct event * returned by event_new().
 
   **Call shape [`event_free`](../../docs/core_catalog/bindings/net.lm2#L15193):**
 
   ```lm2
-  net\event\libevent\free(input_arg1)
+  net.event\libevent\free(input_arg1)
   ```
 
   <details>
@@ -1028,12 +1028,12 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159)
+- [`net.event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159)
 
   **Call shape [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159):**
 
   ```lm2
-  net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [event.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2297)
@@ -1046,14 +1046,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767)
+- [`net.event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767)
 
   Extract _all_ of arguments given to construct a given event. The event_base is copied into *base_out, the fd is copied into *fd_out, and so on.
 
   **Call shape [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767):**
 
   ```lm2
-  net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
+  net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
 
   <details>
@@ -1073,14 +1073,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L14512)
+- [`net.event\get_base`](../../docs/core_catalog/bindings/net.lm2#L14512)
 
   Get the event_base associated with an event.
 
   **Call shape [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L14512):**
 
   ```lm2
-  net\event\libevent\get_base(input_ev)
+  net.event\libevent\get_base(input_ev)
   ```
 
   **C implementation:** [event.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2463)
@@ -1093,14 +1093,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465)
+- [`net.event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465)
 
   Return the callback assigned to an event.
 
   **Call shape [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465):**
 
   ```lm2
-  net\event\libevent\get_callback(input_ev)
+  net.event\libevent\get_callback(input_ev)
   ```
 
   **C implementation:** [event.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2477)
@@ -1113,14 +1113,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502)
+- [`net.event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502)
 
   Return the callback argument assigned to an event.
 
   **Call shape [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502):**
 
   ```lm2
-  net\event\libevent\get_callback_arg(input_ev)
+  net.event\libevent\get_callback_arg(input_ev)
   ```
 
   **C implementation:** [event.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2484)
@@ -1133,14 +1133,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L14522)
+- [`net.event\get_events`](../../docs/core_catalog/bindings/net.lm2#L14522)
 
   Return the events (EV_READ, EV_WRITE, etc) assigned to an event.
 
   **Call shape [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L14522):**
 
   ```lm2
-  net\event\libevent\get_events(input_ev)
+  net.event\libevent\get_events(input_ev)
   ```
 
   **C implementation:** [event.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2470)
@@ -1153,14 +1153,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475)
+- [`net.event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475)
 
   Get the socket or signal assigned to an event, or -1 if the event has no socket.
 
   **Call shape [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475):**
 
   ```lm2
-  net\event\libevent\get_fd(input_ev)
+  net.event\libevent\get_fd(input_ev)
   ```
 
   **C implementation:** [event.c:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2456)
@@ -1173,14 +1173,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L14169)
+- [`net.event\get_method`](../../docs/core_catalog/bindings/net.lm2#L14169)
 
   Get the kernel event notification mechanism used by Libevent.
 
   **Call shape [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L14169):**
 
   ```lm2
-  net\event\libevent\get_method()
+  net.event\libevent\get_method()
   ```
 
   <details>
@@ -1207,14 +1207,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485)
+- [`net.event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485)
 
   Return the priority of an event.
 
   **Call shape [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485):**
 
   ```lm2
-  net\event\libevent\get_priority(input_ev)
+  net.event\libevent\get_priority(input_ev)
   ```
 
   <details>
@@ -1234,14 +1234,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350)
+- [`net.event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350)
 
   Return the size of struct event that the Libevent library was compiled with.
 
   **Call shape [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350):**
 
   ```lm2
-  net\event\libevent\get_struct_event_size()
+  net.event\libevent\get_struct_event_size()
   ```
 
   <details>
@@ -1268,7 +1268,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187)
+- [`net.event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187)
 
   Gets all event notification mechanisms supported by Libevent.
 
@@ -1279,7 +1279,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187):**
 
   ```lm2
-  net\event\libevent\get_supported_methods()
+  net.event\libevent\get_supported_methods()
   ```
 
   <details>
@@ -1302,7 +1302,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L14176)
+- [`net.event\get_version`](../../docs/core_catalog/bindings/net.lm2#L14176)
 
   Get the Libevent version.
 
@@ -1311,7 +1311,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L14176):**
 
   ```lm2
-  net\event\libevent\get_version()
+  net.event\libevent\get_version()
   ```
 
   <a id="worked-capi_282483f696452efa"></a>
@@ -1320,7 +1320,7 @@ An event associates a source with a handler and the base that services it.
   Save the address returned by `get_version` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\event\libevent\get_version()
+  const: address :@char net.event\libevent\get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -1347,14 +1347,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196)
+- [`net.event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
   Return a numeric representation of Libevent's version.
 
   **Call shape [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196):**
 
   ```lm2
-  net\event\libevent\get_version_number()
+  net.event\libevent\get_version_number()
   ```
 
   <details>
@@ -1380,14 +1380,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L14311)
+- [`net.event\init`](../../docs/core_catalog/bindings/net.lm2#L14311)
 
   Initialize the event API.
 
   **Call shape [`event_init`](../../docs/core_catalog/bindings/net.lm2#L14311):**
 
   ```lm2
-  net\event\libevent\init()
+  net.event\libevent\init()
   ```
 
   <details>
@@ -1415,7 +1415,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L14492)
+- [`net.event\initialized`](../../docs/core_catalog/bindings/net.lm2#L14492)
 
   Test if an event structure might be initialized.
 
@@ -1425,7 +1425,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L14492):**
 
   ```lm2
-  net\event\libevent\initialized(input_ev)
+  net.event\libevent\initialized(input_ev)
   ```
 
   <details>
@@ -1451,14 +1451,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L10175)
+- [`net.event\loop`](../../docs/core_catalog/bindings/net.lm2#L10175)
 
   Handle events.
 
   **Call shape [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L10175):**
 
   ```lm2
-  net\event\libevent\loop(input_arg1)
+  net.event\libevent\loop(input_arg1)
   ```
 
   <details>
@@ -1486,14 +1486,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266)
+- [`net.event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
   Abort the active event_loop() immediately.
 
   **Call shape [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266):**
 
   ```lm2
-  net\event\libevent\loopbreak()
+  net.event\libevent\loopbreak()
   ```
 
   <details>
@@ -1520,14 +1520,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696)
+- [`net.event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696)
 
   Exit the event loop after the specified time.
 
   **Call shape [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696):**
 
   ```lm2
-  net\event\libevent\loopexit(input_arg1)
+  net.event\libevent\loopexit(input_arg1)
   ```
 
   <details>
@@ -1554,7 +1554,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L12724)
+- [`net.event\new`](../../docs/core_catalog/bindings/net.lm2#L12724)
 
   Allocate and assign a new event structure, ready to be added.
 
@@ -1564,7 +1564,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_new`](../../docs/core_catalog/bindings/net.lm2#L12724):**
 
   ```lm2
-  net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1618,14 +1618,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L10520)
+- [`net.event\once`](../../docs/core_catalog/bindings/net.lm2#L10520)
 
   Schedule a one-time event to occur.
 
   **Call shape [`event_once`](../../docs/core_catalog/bindings/net.lm2#L10520):**
 
   ```lm2
-  net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1651,7 +1651,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L10785)
+- [`net.event\pending`](../../docs/core_catalog/bindings/net.lm2#L10785)
 
   Checks if a specific event is pending or scheduled.
 
@@ -1661,7 +1661,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L10785):**
 
   ```lm2
-  net\event\libevent\pending(input_ev input_events input_tv)
+  net.event\libevent\pending(input_ev input_events input_tv)
   ```
 
   **C implementation:** [event.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-2389)
@@ -1674,14 +1674,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181)
+- [`net.event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181)
 
   Set the number of different event priorities.
 
   **Call shape [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181):**
 
   ```lm2
-  net\event\libevent\priority_init(input_arg1)
+  net.event\libevent\priority_init(input_arg1)
   ```
 
   <details>
@@ -1705,7 +1705,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106)
+- [`net.event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106)
 
   Assign a priority to an event.
 
@@ -1714,7 +1714,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106):**
 
   ```lm2
-  net\event\libevent\priority_set(input_arg1 input_arg2)
+  net.event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
   <details>
@@ -1737,7 +1737,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L15298)
+- [`net.event\reinit`](../../docs/core_catalog/bindings/net.lm2#L15298)
 
   Reinitialize the event base after a fork
 
@@ -1746,7 +1746,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L15298):**
 
   ```lm2
-  net\event\libevent\reinit(input_base)
+  net.event\libevent\reinit(input_base)
   ```
 
   <details>
@@ -1771,7 +1771,7 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276)
+- [`net.event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276)
 
   Return a value used to specify that the event itself must be used as the callback argument.
 
@@ -1781,7 +1781,7 @@ An event associates a source with a handler and the base that services it.
   **Call shape [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276):**
 
   ```lm2
-  net\event\libevent\self_cbarg()
+  net.event\libevent\self_cbarg()
   ```
 
   <details>
@@ -1815,14 +1815,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L13092)
+- [`net.event\set`](../../docs/core_catalog/bindings/net.lm2#L13092)
 
   Prepare an event structure to be added.
 
   **Call shape [`event_set`](../../docs/core_catalog/bindings/net.lm2#L13092):**
 
   ```lm2
-  net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1844,14 +1844,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079)
+- [`net.event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079)
 
   Override Libevent's behavior in the event of a fatal internal error.
 
   **Call shape [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079):**
 
   ```lm2
-  net\event\libevent\set_fatal_callback(input_cb)
+  net.event\libevent\set_fatal_callback(input_cb)
   ```
 
   <details>
@@ -1878,14 +1878,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091)
+- [`net.event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091)
 
   Redirect Libevent's log messages.
 
   **Call shape [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091):**
 
   ```lm2
-  net\event\libevent\set_log_callback(input_cb)
+  net.event\libevent\set_log_callback(input_cb)
   ```
 
   **C implementation:** [log.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=en#line-213)
@@ -1898,14 +1898,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449)
+- [`net.event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449)
 
   Override the functions that Libevent uses for memory management.
 
   **Call shape [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449):**
 
   ```lm2
-  net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
+  net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   <details>
@@ -1938,14 +1938,14 @@ An event associates a source with a handler and the base that services it.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392)
+- [`net.event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392)
 
   Release up all globally-allocated resources allocated by Libevent.
 
   **Call shape [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392):**
 
   ```lm2
-  net\event\libevent\libevent_global_shutdown()
+  net.event\libevent\libevent_global_shutdown()
   ```
 
   <details>
@@ -1985,14 +1985,14 @@ A base retains registrations and dispatches ready events.
 | `fd`, `events`, `callback`, `arg`, `fn` | Fd/events selects a readiness event; callback receives it with arg. Foreach_event invokes fn for registered events with arg. |
 | `flags`, `tv`, `npriorities`, `type`, `clear`, `output` | Flags selects loop behavior; tv specifies an once/loopexit delay or receives cached time. Npriorities sets priority levels. Type selects events to count; clear resets the maximum; output is the dump_events stream. |
 
-- [`net\event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682)
+- [`net.event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682)
 
   Activates all pending events for the given fd and event mask.
 
   **Call shape [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682):**
 
   ```lm2
-  net\event\libevent\base_active_by_fd(input_base input_fd input_events)
+  net.event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
   <details>
@@ -2013,7 +2013,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230)
+- [`net.event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230)
 
   Event dispatching loop
 
@@ -2023,7 +2023,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230):**
 
   ```lm2
-  net\event\libevent\base_dispatch(input_arg1)
+  net.event\libevent\base_dispatch(input_arg1)
   ```
 
   <details>
@@ -2047,14 +2047,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799)
+- [`net.event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799)
 
   Writes a human-readable description of all inserted and/or active events to a provided stdio stream.
 
   **Call shape [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799):**
 
   ```lm2
-  net\event\libevent\base_dump_events(input_arg1 input_arg2)
+  net.event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2075,7 +2075,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610)
+- [`net.event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610)
 
   Iterate over all added or active events events in an event loop, and invoke a given callback on each one.
 
@@ -2085,7 +2085,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610):**
 
   ```lm2
-  net\event\libevent\base_foreach_event(input_base input_fn input_arg)
+  net.event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
   <details>
@@ -2118,14 +2118,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L15267)
+- [`net.event\base_free`](../../docs/core_catalog/bindings/net.lm2#L15267)
 
   Deallocate all memory associated with an event_base, and free the base.
 
   **Call shape [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L15267):**
 
   ```lm2
-  net\event\libevent\base_free(input_arg1)
+  net.event\libevent\base_free(input_arg1)
   ```
 
   <details>
@@ -2149,14 +2149,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273)
+- [`net.event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
   As event_base_free, but do not run finalizers.
 
   **Call shape [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273):**
 
   ```lm2
-  net\event\libevent\base_free_nofinalize(input_arg1)
+  net.event\libevent\base_free_nofinalize(input_arg1)
   ```
 
   **C implementation:** [event.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-949)
@@ -2169,14 +2169,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545)
+- [`net.event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545)
 
   Return a bitmask of the features implemented by an event base. This will be a bitwise OR of one or more of the values of event_method_feature
 
   **Call shape [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545):**
 
   ```lm2
-  net\event\libevent\base_get_features(input_base)
+  net.event\libevent\base_get_features(input_base)
   ```
 
   <details>
@@ -2196,7 +2196,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993)
+- [`net.event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993)
 
   Get the maximum number of events in a given event_base as specified in the flags.
 
@@ -2205,7 +2205,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993):**
 
   ```lm2
-  net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [event.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1315)
@@ -2218,7 +2218,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534)
+- [`net.event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534)
 
   Get the kernel event notification mechanism used by Libevent.
 
@@ -2227,7 +2227,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534):**
 
   ```lm2
-  net\event\libevent\base_get_method(input_arg1)
+  net.event\libevent\base_get_method(input_arg1)
   ```
 
   **C implementation:** [event.c:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=en#line-1835)
@@ -2240,7 +2240,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342)
+- [`net.event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342)
 
   Get the number of different event priorities.
 
@@ -2249,7 +2249,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342):**
 
   ```lm2
-  net\event\libevent\base_get_npriorities(input_eb)
+  net.event\libevent\base_get_npriorities(input_eb)
   ```
 
   <details>
@@ -2269,7 +2269,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977)
+- [`net.event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977)
 
   Gets the number of events in event_base, as specified in the flags.
 
@@ -2278,7 +2278,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977):**
 
   ```lm2
-  net\event\libevent\base_get_num_events(input_arg1 input_arg2)
+  net.event\libevent\base_get_num_events(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_f39065169f2b00fa"></a>
@@ -2288,7 +2288,7 @@ A base retains registrations and dispatches ready events.
 
   ```lm2
   int:
-      measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+      measured := net.event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
       atLeast16 := measured >= 16
   ```
 
@@ -2319,14 +2319,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308)
+- [`net.event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308)
 
   If called from within the callback for an event, returns that event.
 
   **Call shape [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308):**
 
   ```lm2
-  net\event\libevent\base_get_running_event(input_base)
+  net.event\libevent\base_get_running_event(input_base)
   ```
 
   <details>
@@ -2347,14 +2347,14 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963)
+- [`net.event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963)
 
   Sets 'tv' to the current time (as returned by gettimeofday()), looking at the cached value in 'base' if possible, and calling gettimeofday() or clock_gettime() as appropriate if there is no cached time.
 
   **Call shape [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963):**
 
   ```lm2
-  net\event\libevent\base_gettimeofday_cached(input_base input_tv)
+  net.event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
 
   <details>
@@ -2378,7 +2378,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237)
+- [`net.event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237)
 
   Checks if the event loop was told to abort immediately by event_base_loopbreak().
 
@@ -2388,7 +2388,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237):**
 
   ```lm2
-  net\event\libevent\base_got_break(input_arg1)
+  net.event\libevent\base_got_break(input_arg1)
   ```
 
   <details>
@@ -2412,7 +2412,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244)
+- [`net.event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244)
 
   Checks if the event loop was told to exit by event_base_loopexit().
 
@@ -2422,7 +2422,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244):**
 
   ```lm2
-  net\event\libevent\base_got_exit(input_arg1)
+  net.event\libevent\base_got_exit(input_arg1)
   ```
 
   <details>
@@ -2446,7 +2446,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738)
+- [`net.event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738)
 
   Wait for events to become active, and run their callbacks.
 
@@ -2456,7 +2456,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738):**
 
   ```lm2
-  net\event\libevent\base_loop(input_arg1 input_arg2)
+  net.event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2484,7 +2484,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251)
+- [`net.event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251)
 
   Abort the active event_base_loop() immediately.
 
@@ -2493,7 +2493,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251):**
 
   ```lm2
-  net\event\libevent\base_loopbreak(input_arg1)
+  net.event\libevent\base_loopbreak(input_arg1)
   ```
 
   <details>
@@ -2519,7 +2519,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258)
+- [`net.event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258)
 
   Tell the active event_base_loop() to scan for new events immediately.
 
@@ -2528,7 +2528,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258):**
 
   ```lm2
-  net\event\libevent\base_loopcontinue(input_arg1)
+  net.event\libevent\base_loopcontinue(input_arg1)
   ```
 
   <details>
@@ -2558,7 +2558,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832)
+- [`net.event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832)
 
   Exit the event loop after the specified time
 
@@ -2567,7 +2567,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832):**
 
   ```lm2
-  net\event\libevent\base_loopexit(input_arg1 input_arg2)
+  net.event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2593,7 +2593,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L14305)
+- [`net.event\base_new`](../../docs/core_catalog/bindings/net.lm2#L14305)
 
   Create and return a new event_base to use with the rest of Libevent.
 
@@ -2602,7 +2602,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L14305):**
 
   ```lm2
-  net\event\libevent\base_new()
+  net.event\libevent\base_new()
   ```
 
   <details>
@@ -2622,7 +2622,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559)
+- [`net.event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559)
 
   Initialize the event API.
 
@@ -2632,7 +2632,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559):**
 
   ```lm2
-  net\event\libevent\base_new_with_config(input_arg1)
+  net.event\libevent\base_new_with_config(input_arg1)
   ```
 
   <details>
@@ -2656,7 +2656,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L12704)
+- [`net.event\base_once`](../../docs/core_catalog/bindings/net.lm2#L12704)
 
   Schedule a one-time event
 
@@ -2665,7 +2665,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L12704):**
 
   ```lm2
-  net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   <details>
@@ -2693,7 +2693,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746)
+- [`net.event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746)
 
   Set the number of different event priorities
 
@@ -2702,7 +2702,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746):**
 
   ```lm2
-  net\event\libevent\base_priority_init(input_arg1 input_arg2)
+  net.event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2741,7 +2741,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L12937)
+- [`net.event\base_set`](../../docs/core_catalog/bindings/net.lm2#L12937)
 
   Associate a different event base with an event.
 
@@ -2750,7 +2750,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L12937):**
 
   ```lm2
-  net\event\libevent\base_set(input_arg1 input_arg2)
+  net.event\libevent\base_set(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2770,7 +2770,7 @@ A base retains registrations and dispatches ready events.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284)
+- [`net.event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284)
 
   Update cached_tv in the 'base' to the current time
 
@@ -2779,7 +2779,7 @@ A base retains registrations and dispatches ready events.
   **Call shape [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284):**
 
   ```lm2
-  net\event\libevent\base_update_cache_time(input_base)
+  net.event\libevent\base_update_cache_time(input_base)
   ```
 
   <details>
@@ -2817,12 +2817,12 @@ Error codes and text describe operation outcomes; capability information helps s
 | `str1`, `str2`, `n`, `s`, `endptr` | Strcasecmp/strncasecmp compares strings ignoring ASCII case; n limits length. Strtoll reads a number from s and returns the ending position through endptr; its base selects the radix. |
 | `date`, `datelen`, `tm`, `err`, `buflen`, `format`, `varargs`, `ap` | Date receives RFC1123 text for tm within datelen bytes. Snprintf/vsnprintf formats into buf with buflen-byte capacity; format and its arguments supply content. Err is a resolver error code. |
 
-- [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003)
+- [`net.event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003)
 
   **Call shape [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003):**
 
   ```lm2
-  net\event\libevent\evtag_consume(input_evbuf)
+  net.event\libevent\evtag_consume(input_evbuf)
   ```
 
   **C implementation:** [event_tagging.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-459)
@@ -2835,14 +2835,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494)
+- [`net.event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494)
 
   Encode an integer and store it in an evbuffer.
 
   **Call shape [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int(input_evbuf input_number)
+  net.event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
 
   <details>
@@ -2864,12 +2864,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680)
+- [`net.event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680)
 
   **Call shape [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int64(input_evbuf input_number)
+  net.event\libevent\evtag_encode_int64(input_evbuf input_number)
   ```
 
   **C implementation:** [event_tagging.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-165)
@@ -2882,14 +2882,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373)
+- [`net.event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373)
 
   Marshaling tagged data - We assume that all tags are inserted in their numeric order - so that unknown tags will always be higher than the known ones - and we can just ignore the end of an event buffer.
 
   **Call shape [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373):**
 
   ```lm2
-  net\event\libevent\evtag_init()
+  net.event\libevent\evtag_init()
   ```
 
   **C implementation:** [event_tagging.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-106)
@@ -2902,14 +2902,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523)
+- [`net.event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523)
 
   Marshal a data type, the general format is as follows:
 
   **Call shape [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523):**
 
   ```lm2
-  net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
+  net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
 
   <details>
@@ -2929,14 +2929,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536)
+- [`net.event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536)
 
   Marshaling for integers
 
   **Call shape [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
+  net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
   ```
 
   **C implementation:** [event_tagging.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-282)
@@ -2949,12 +2949,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549)
+- [`net.event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549)
 
   **Call shape [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
+  net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
   ```
 
   **C implementation:** [event_tagging.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-293)
@@ -2967,12 +2967,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507)
+- [`net.event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507)
 
   **Call shape [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
+  net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
   ```
 
   **C implementation:** [event_tagging.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-305)
@@ -2985,12 +2985,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907)
+- [`net.event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907)
 
   **Call shape [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907):**
 
   ```lm2
-  net\event\libevent\evtag_payload_length(input_evbuf input_plength)
+  net.event\libevent\evtag_payload_length(input_evbuf input_plength)
   ```
 
   **C implementation:** [event_tagging.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-425)
@@ -3003,12 +3003,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924)
+- [`net.event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924)
 
   **Call shape [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924):**
 
   ```lm2
-  net\event\libevent\evtag_peek(input_evbuf input_ptag)
+  net.event\libevent\evtag_peek(input_evbuf input_ptag)
   ```
 
   **C implementation:** [event_tagging.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-401)
@@ -3021,12 +3021,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913)
+- [`net.event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913)
 
   **Call shape [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913):**
 
   ```lm2
-  net\event\libevent\evtag_peek_length(input_evbuf input_plength)
+  net.event\libevent\evtag_peek_length(input_evbuf input_plength)
   ```
 
   **C implementation:** [event_tagging.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-407)
@@ -3039,14 +3039,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947)
+- [`net.event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947)
 
   Reads the data type from an event buffer
 
   **Call shape [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
+  net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
   ```
 
   **C implementation:** [event_tagging.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-472)
@@ -3059,14 +3059,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566)
+- [`net.event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566)
 
   Unmarshal a fixed length tag
 
   **Call shape [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
+  net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
   ```
 
   **C implementation:** [event_tagging.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-544)
@@ -3079,7 +3079,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932)
+- [`net.event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932)
 
   Unmarshals the header and returns the length of the payload
 
@@ -3088,7 +3088,7 @@ Error codes and text describe operation outcomes; capability information helps s
   **Call shape [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
+  net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
   <details>
@@ -3110,14 +3110,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581)
+- [`net.event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581)
 
   Marshaling for integers
 
   **Call shape [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
+  net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
   ```
 
   **C implementation:** [event_tagging.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-490)
@@ -3130,12 +3130,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595)
+- [`net.event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595)
 
   **Call shape [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
+  net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
   ```
 
   **C implementation:** [event_tagging.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-516)
@@ -3148,12 +3148,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609)
+- [`net.event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609)
 
   **Call shape [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
+  net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
   ```
 
   **C implementation:** [event_tagging.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=en#line-563)
@@ -3166,14 +3166,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380)
+- [`net.event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380)
 
   Enable debugging wrappers around the current lock callbacks. If Libevent makes one of several common locking errors, exit with an assertion failure.
 
   **Call shape [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380):**
 
   ```lm2
-  net\event\libevent\evthread_enable_lock_debugging()
+  net.event\libevent\evthread_enable_lock_debugging()
   ```
 
   <details>
@@ -3194,14 +3194,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386)
+- [`net.event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386)
 
   Old (misspelled) version: This is deprecated; use evthread_enable_log_debugging instead.
 
   **Call shape [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386):**
 
   ```lm2
-  net\event\libevent\evthread_enable_lock_debuging()
+  net.event\libevent\evthread_enable_lock_debuging()
   ```
 
   <details>
@@ -3221,7 +3221,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291)
+- [`net.event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291)
 
   Make sure it's safe to tell an event base to wake up from another thread or a signal handler.
 
@@ -3230,7 +3230,7 @@ Error codes and text describe operation outcomes; capability information helps s
   **Call shape [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291):**
 
   ```lm2
-  net\event\libevent\evthread_make_base_notifiable(input_base)
+  net.event\libevent\evthread_make_base_notifiable(input_base)
   ```
 
   <a id="worked-capi_8fbd39dd6cbf1134"></a>
@@ -3240,7 +3240,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   ```lm2
   int:
-      status := net\event\libevent\evthread_make_base_notifiable(base)
+      status := net.event\libevent\evthread_make_base_notifiable(base)
       succeeded := status = 0
   ```
 
@@ -3264,14 +3264,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671)
+- [`net.event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671)
 
   Sets a group of functions that Libevent should use for condition variables. For full information on the required callback API, see the documentation for the individual members of evthread_condition_callbacks.
 
   **Call shape [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671):**
 
   ```lm2
-  net\event\libevent\evthread_set_condition_callbacks(input_arg1)
+  net.event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
 
   <details>
@@ -3293,14 +3293,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102)
+- [`net.event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102)
 
   Sets the function for determining the thread id.
 
   **Call shape [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102):**
 
   ```lm2
-  net\event\libevent\evthread_set_id_callback(input_id_fn)
+  net.event\libevent\evthread_set_id_callback(input_id_fn)
   ```
 
   **C implementation:** [evthread.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=en#line-72)
@@ -3313,14 +3313,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684)
+- [`net.event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684)
 
   Sets a group of functions that Libevent should use for locking. For full information on the required callback API, see the documentation for the individual members of evthread_lock_callbacks.
 
   **Call shape [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684):**
 
   ```lm2
-  net\event\libevent\evthread_set_lock_callbacks(input_arg1)
+  net.event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
 
   <details>
@@ -3342,7 +3342,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246)
+- [`net.event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246)
 
   Sets up Libevent for use with Pthreads locking and thread ID functions. Unavailable if Libevent is not build for use with pthreads. Requires libraries to link against Libevent_pthreads as well as Libevent.
 
@@ -3351,7 +3351,7 @@ Error codes and text describe operation outcomes; capability information helps s
   **Call shape [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246):**
 
   ```lm2
-  net\event\libevent\evthread_use_pthreads()
+  net.event\libevent\evthread_use_pthreads()
   ```
 
   **C implementation:** [evthread_pthread.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=en#line-164)
@@ -3364,7 +3364,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254)
+- [`net.event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254)
 
   Sets up Libevent for use with Windows builtin locking and thread ID functions. Unavailable if Libevent is not built for Windows.
 
@@ -3373,7 +3373,7 @@ Error codes and text describe operation outcomes; capability information helps s
   **Call shape [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254):**
 
   ```lm2
-  net\event\libevent\evthread_use_windows_threads()
+  net.event\libevent\evthread_use_windows_threads()
   ```
 
   **C implementation:** [evthread_win32.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=en#line-300)
@@ -3386,14 +3386,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986)
+- [`net.event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986)
 
   As strcasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
   **Call shape [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
+  net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
   ```
 
   **C implementation:** [evutil.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2394)
@@ -3406,14 +3406,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265)
+- [`net.event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265)
 
   As strncasecmp, but always compares the characters in locale-independent ASCII. That's useful if you're handling data in ASCII-based protocols.
 
   **Call shape [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
+  net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
   ```
 
   **C implementation:** [evutil.c:2408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2408)
@@ -3426,14 +3426,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728)
+- [`net.event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728)
 
   Format a date string using RFC 1123 format (used in HTTP). If `tm` is NULL, current system's time will be used. The number of characters written will be returned. One should check if the return value is smaller than `datelen` to check if the result is truncated or not.
 
   **Call shape [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728):**
 
   ```lm2
-  net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
+  net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
   ```
 
   **C implementation:** [evutil_time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-184)
@@ -3446,12 +3446,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197)
+- [`net.event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197)
 
   **Call shape [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197):**
 
   ```lm2
-  net\event\libevent\evutil_gai_strerror(input_err)
+  net.event\libevent\evutil_gai_strerror(input_err)
   ```
 
   **C implementation:** [evutil.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1640)
@@ -3464,7 +3464,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
+- [`net.event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
 
   Replacement for snprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
@@ -3480,14 +3480,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368)
+- [`net.event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368)
 
   Parse a 64-bit value from a string. Arguments are as for strtol.
 
   **Call shape [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368):**
 
   ```lm2
-  net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
+  net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
   ```
 
   **C implementation:** [evutil.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-465)
@@ -3500,14 +3500,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746)
+- [`net.event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746)
 
   Replacement for vsnprintf to get consistent behavior on platforms for which the return value of snprintf does not conform to C99.
 
   **Call shape [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746):**
 
   ```lm2
-  net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
+  net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
   ```
 
   **C implementation:** [evutil.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1870)
@@ -3529,14 +3529,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 | `timer`, `flags` | Timer is the monotonic-clock object; flags selects the requested time-source behavior. |
 | `tv`, `tz` | Gettimeofday writes the current time into tv; pass NULL for tz. |
 
-- [`net\event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091)
+- [`net.event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091)
 
   Set up a struct evutil_monotonic_timer; flags can include EV_MONOT_PRECISE and EV_MONOT_FALLBACK.
 
   **Call shape [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091):**
 
   ```lm2
-  net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
+  net.event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
   ```
 
   <a id="worked-capi_bce747e11186a060"></a>
@@ -3546,7 +3546,7 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   ```lm2
   int:
-      observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+      observed := net.event\libevent\evutil_configure_monotonic_time(timer flags)
       matches := observed = expected
   ```
 
@@ -3569,12 +3569,12 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120)
+- [`net.event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120)
 
   **Call shape [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120):**
 
   ```lm2
-  net\event\libevent\evutil_gettimeofday(input_tv input_tz)
+  net.event\libevent\evutil_gettimeofday(input_tv input_tz)
   ```
 
   **C implementation:** [evutil_time.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=en#line-72)
@@ -3596,14 +3596,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `af`, `src`, `dst`, `len`, `indexp` | Ntop reads binary src and writes text into dst with len-byte capacity. Pton does the reverse; af selects IPv4/IPv6. Pton_scope also returns the interface index through indexp. |
 | `str`, `out`, `outlen`, `sa1`, `sa2`, `include_port` | Parse_sockaddr_port reads str and fills out; outlen supplies capacity and receives the address size. Compare compares sa1/sa2, including the port when include_port is set. |
 
-- [`net\event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583)
+- [`net.event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583)
 
   Replacement for inet_ntop for platforms which lack it.
 
   **Call shape [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583):**
 
   ```lm2
-  net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
+  net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
   ```
 
   **C implementation:** [evutil.c:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1897)
@@ -3616,14 +3616,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549)
+- [`net.event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549)
 
   Replacement for inet_pton for platforms which lack it.
 
   **Call shape [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
+  net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
   ```
 
   **C implementation:** [evutil.c:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2029)
@@ -3636,14 +3636,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566)
+- [`net.event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566)
 
   Variation of inet_pton that also parses IPv6 scopes. Public for unit tests. No reason to call this directly.
 
   **Call shape [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
+  net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
   ```
 
   **C implementation:** [evutil.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-1993)
@@ -3656,7 +3656,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409)
+- [`net.event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409)
 
   Parse an IPv4 or IPv6 address, with optional port, from a string.
 
@@ -3667,7 +3667,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409):**
 
   ```lm2
-  net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
+  net.event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
   ```
 
   <a id="worked-capi_581fac0b0e0521b3"></a>
@@ -3677,7 +3677,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   ```lm2
   int:
-      status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+      status := net.event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
       succeeded := status = 0
   ```
 
@@ -3707,14 +3707,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851)
+- [`net.event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851)
 
   Compare two sockaddrs; return 0 if they are equal, or less than 0 if sa1 preceeds sa2, or greater than 0 if sa1 follows sa2. If include_port is true, consider the port as well as the address. Only implemented for AF_INET and AF_INET6 addresses. The ordering is not guaranteed to remain the same between Libevent versions.
 
   **Call shape [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851):**
 
   ```lm2
-  net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
+  net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
   ```
 
   **C implementation:** [evutil.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=en#line-2277)
@@ -3733,14 +3733,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 `dat`, `datlen`, `buf`, `n`, `fname` — Add_bytes mixes datlen input bytes from dat. Get_bytes fills buf with n random bytes. Fname selects the randomness-source file.
 
-- [`net\event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421)
+- [`net.event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421)
 
   Seed the random number generator with extra random bytes.
 
   **Call shape [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
+  net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
   <details>
@@ -3767,14 +3767,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711)
+- [`net.event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711)
 
   Generate n bytes of secure pseudorandom data, and store them in buf.
 
   **Call shape [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
+  net.event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
   ```
 
   <a id="worked-capi_7ea7fc027bff4e9c"></a>
@@ -3784,7 +3784,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: hasItem
-      net\event\libevent\evutil_secure_rng_get_bytes(buf n)
+      net.event\libevent\evutil_secure_rng_get_bytes(buf n)
       calls += 1
   ```
 
@@ -3812,14 +3812,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260)
+- [`net.event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260)
 
   Seed the secure random number generator if needed, and return 0 on success or -1 on failure.
 
   **Call shape [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_init()
+  net.event\libevent\evutil_secure_rng_init()
   ```
 
   <details>
@@ -3849,14 +3849,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415)
+- [`net.event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415)
 
   Set a filename to use in place of /dev/urandom for seeding the secure PRNG. Return 0 on success, -1 on failure.
 
   **Call shape [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
+  net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
 
   <details>

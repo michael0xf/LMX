@@ -9,10 +9,10 @@
 
 ```lm2
 BytesQueued:
-    const: queue :@net\event\libevent\struct_evbuffer
+    const: queue :@net.event\libevent\struct_evbuffer
     return: size_t
     run:
-        return: net\event\libevent\evbuffer_get_length(queue)
+        return: net.event\libevent\evbuffer_get_length(queue)
 ```
 
 В очереди 3 байта. Запрос длины оставляет их доступными для последующего чтения.
@@ -70,7 +70,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_add_to_rate_limit_group ( struct buffereven
 **Форма вызова [`bufferevent_add_to_rate_limit_group`](../net.lm2#L11121):**
 
 ```lm2
-net\event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
+net.event\libevent\bufferevent_add_to_rate_limit_group(input_bev input_g)
 ```
 
 <details>
@@ -113,7 +113,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_base_set ( struct event_base * base , struc
 **Форма вызова [`bufferevent_base_set`](../net.lm2#L12858):**
 
 ```lm2
-net\event\libevent\bufferevent_base_set(input_base input_bufev)
+net.event\libevent\bufferevent_base_set(input_base input_bufev)
 ```
 
 <details>
@@ -156,7 +156,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decref ( struct bufferevent * bufev )
 **Форма вызова [`bufferevent_decref`](../net.lm2#L14830):**
 
 ```lm2
-net\event\libevent\bufferevent_decref(input_bufev)
+net.event\libevent\bufferevent_decref(input_bufev)
 ```
 
 <details>
@@ -194,7 +194,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_read_limit ( struct bufferevent *
 **Форма вызова [`bufferevent_decrement_read_limit`](../net.lm2#L10919):**
 
 ```lm2
-net\event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
+net.event\libevent\bufferevent_decrement_read_limit(input_bev input_decr)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-969)
@@ -225,7 +225,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_decrement_write_limit ( struct bufferevent 
 **Форма вызова [`bufferevent_decrement_write_limit`](../net.lm2#L10925):**
 
 ```lm2
-net\event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
+net.event\libevent\bufferevent_decrement_write_limit(input_bev input_decr)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-996)
@@ -258,7 +258,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_disable ( struct bufferevent * bufev , shor
 **Форма вызова [`bufferevent_disable`](../net.lm2#L11194):**
 
 ```lm2
-net\event\libevent\bufferevent_disable(input_bufev input_event)
+net.event\libevent\bufferevent_disable(input_bufev input_event)
 ```
 
 <details>
@@ -298,7 +298,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_enable ( struct bufferevent * bufev , short
 **Форма вызова [`bufferevent_enable`](../net.lm2#L11202):**
 
 ```lm2
-net\event\libevent\bufferevent_enable(input_bufev input_event)
+net.event\libevent\bufferevent_enable(input_bufev input_event)
 ```
 
 <details>
@@ -342,7 +342,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_filter_new ( struct buffer
 **Форма вызова [`bufferevent_filter_new`](../net.lm2#L10891):**
 
 ```lm2
-net\event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
+net.event\libevent\bufferevent_filter_new(input_underlying input_input_filter input_output_filter input_options input_free_context input_ctx)
 ```
 
 **Реализация C:** [bufferevent_filter.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_filter.c&lang=ru#line-170)
@@ -376,7 +376,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_flush ( struct bufferevent * bufev , short 
 **Форма вызова [`bufferevent_flush`](../net.lm2#L11218):**
 
 ```lm2
-net\event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
+net.event\libevent\bufferevent_flush(input_bufev input_iotype input_mode)
 ```
 
 **Реализация C:** [bufferevent.c:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-667)
@@ -406,7 +406,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_free ( struct bufferevent * bufev )
 **Форма вызова [`bufferevent_free`](../net.lm2#L14878):**
 
 ```lm2
-net\event\libevent\bufferevent_free(input_bufev)
+net.event\libevent\bufferevent_free(input_bufev)
 ```
 
 <details>
@@ -445,7 +445,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * bufferevent_get_base ( struct buffereve
 **Форма вызова [`bufferevent_get_base`](../net.lm2#L14787):**
 
 ```lm2
-net\event\libevent\bufferevent_get_base(input_bev)
+net.event\libevent\bufferevent_get_base(input_bev)
 ```
 
 **Реализация C:** [bufferevent.c:436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-436)
@@ -477,7 +477,7 @@ EVENT2_EXPORT_SYMBOL short bufferevent_get_enabled ( struct bufferevent * bufev 
 **Форма вызова [`bufferevent_get_enabled`](../net.lm2#L14869):**
 
 ```lm2
-net\event\libevent\bufferevent_get_enabled(input_bufev)
+net.event\libevent\bufferevent_get_enabled(input_bufev)
 ```
 
 **Реализация C:** [bufferevent.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-919)
@@ -509,7 +509,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_input ( struct buffereven
 **Форма вызова [`bufferevent_get_input`](../net.lm2#L14841):**
 
 ```lm2
-net\event\libevent\bufferevent_get_input(input_bufev)
+net.event\libevent\bufferevent_get_input(input_bufev)
 ```
 
 <a id="worked-capi_145f0c07779ef50b"></a>
@@ -518,7 +518,7 @@ net\event\libevent\bufferevent_get_input(input_bufev)
 Сохраним адрес, возвращённый `bufferevent_get_input`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\event\libevent\struct_evbuffer net\event\libevent\bufferevent_get_input(bufev)
+address :@net.event\libevent\struct_evbuffer net.event\libevent\bufferevent_get_input(bufev)
 hasAddress :int (address != 0)
 ```
 
@@ -560,7 +560,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_read ( struct buffere
 **Форма вызова [`bufferevent_get_max_single_read`](../net.lm2#L14718):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_single_read(input_bev)
+net.event\libevent\bufferevent_get_max_single_read(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-883)
@@ -592,7 +592,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_single_write ( struct buffer
 **Форма вызова [`bufferevent_get_max_single_write`](../net.lm2#L14724):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_single_write(input_bev)
+net.event\libevent\bufferevent_get_max_single_write(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-894)
@@ -622,7 +622,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_read ( struct bufferevent
 **Форма вызова [`bufferevent_get_max_to_read`](../net.lm2#L14729):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_to_read(input_bev)
+net.event\libevent\bufferevent_get_max_to_read(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-905)
@@ -652,7 +652,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_max_to_write ( struct buffereven
 **Форма вызова [`bufferevent_get_max_to_write`](../net.lm2#L14734):**
 
 ```lm2
-net\event\libevent\bufferevent_get_max_to_write(input_bev)
+net.event\libevent\bufferevent_get_max_to_write(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-915)
@@ -684,7 +684,7 @@ EVENT2_EXPORT_SYMBOL unsigned long bufferevent_get_openssl_error ( struct buffer
 **Форма вызова [`bufferevent_get_openssl_error`](../net.lm2#L14797):**
 
 ```lm2
-net\event\libevent\bufferevent_get_openssl_error(input_bev)
+net.event\libevent\bufferevent_get_openssl_error(input_bev)
 ```
 
 Источник: [bufferevent_ssl.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-124) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791) · [bufferevent_ssl.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-126) · [LMX adapter: net.lm2:14791](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14791)
@@ -714,7 +714,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * bufferevent_get_output ( struct buffereve
 **Форма вызова [`bufferevent_get_output`](../net.lm2#L14848):**
 
 ```lm2
-net\event\libevent\bufferevent_get_output(input_bufev)
+net.event\libevent\bufferevent_get_output(input_bufev)
 ```
 
 <details>
@@ -755,7 +755,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_get_priority ( const struct bufferevent * b
 **Форма вызова [`bufferevent_get_priority`](../net.lm2#L14435):**
 
 ```lm2
-net\event\libevent\bufferevent_get_priority(input_bufev)
+net.event\libevent\bufferevent_get_priority(input_bufev)
 ```
 
 <details>
@@ -794,7 +794,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_read_limit ( struct bufferevent 
 **Форма вызова [`bufferevent_get_read_limit`](../net.lm2#L14741):**
 
 ```lm2
-net\event\libevent\bufferevent_get_read_limit(input_bev)
+net.event\libevent\bufferevent_get_read_limit(input_bev)
 ```
 
 <a id="worked-capi_9dfc9d9b9482b5f5"></a>
@@ -804,10 +804,10 @@ net\event\libevent\bufferevent_get_read_limit(input_bev)
 
 ```lm2
 ReadBuffereventGetReadLimit:
-    bev :@net\event\libevent\struct_bufferevent
-    return: net\event\libevent\ev_ssize_t
+    bev :@net.event\libevent\struct_bufferevent
+    return: net.event\libevent\ev_ssize_t
     run:
-        return: net\event\libevent\bufferevent_get_read_limit(bev)
+        return: net.event\libevent\bufferevent_get_read_limit(bev)
 ```
 
 При вызове `run` получим значение типа `ev_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -839,7 +839,7 @@ EVENT2_EXPORT_SYMBOL const struct ev_token_bucket_cfg * bufferevent_get_token_bu
 **Форма вызова [`bufferevent_get_token_bucket_cfg`](../net.lm2#L14425):**
 
 ```lm2
-net\event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
+net.event\libevent\bufferevent_get_token_bucket_cfg(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-925)
@@ -871,7 +871,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_get_underlying ( struct bu
 **Форма вызова [`bufferevent_get_underlying`](../net.lm2#L14808):**
 
 ```lm2
-net\event\libevent\bufferevent_get_underlying(input_bufev)
+net.event\libevent\bufferevent_get_underlying(input_bufev)
 ```
 
 **Реализация C:** [bufferevent.c:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-929)
@@ -903,7 +903,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_get_write_limit ( struct bufferevent
 **Форма вызова [`bufferevent_get_write_limit`](../net.lm2#L14748):**
 
 ```lm2
-net\event\libevent\bufferevent_get_write_limit(input_bev)
+net.event\libevent\bufferevent_get_write_limit(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-838)
@@ -937,7 +937,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_getcb ( struct bufferevent * bufev , buffe
 **Форма вызова [`bufferevent_getcb`](../net.lm2#L11076):**
 
 ```lm2
-net\event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
+net.event\libevent\bufferevent_getcb(input_bufev input_readcb_ptr input_writecb_ptr input_eventcb_ptr input_cbarg_ptr)
 ```
 
 <details>
@@ -976,7 +976,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t bufferevent_getfd ( struct bufferevent * bu
 **Форма вызова [`bufferevent_getfd`](../net.lm2#L14819):**
 
 ```lm2
-net\event\libevent\bufferevent_getfd(input_bufev)
+net.event\libevent\bufferevent_getfd(input_bufev)
 ```
 
 **Реализация C:** [bufferevent.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-880)
@@ -1011,7 +1011,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_getwatermark ( struct bufferevent * bufev ,
 **Форма вызова [`bufferevent_getwatermark`](../net.lm2#L11262):**
 
 ```lm2
-net\event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
+net.event\libevent\bufferevent_getwatermark(input_bufev input_events input_lowmark input_highmark)
 ```
 
 **Реализация C:** [bufferevent.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-641)
@@ -1041,7 +1041,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_incref ( struct bufferevent * bufev )
 **Форма вызова [`bufferevent_incref`](../net.lm2#L14885):**
 
 ```lm2
-net\event\libevent\bufferevent_incref(input_bufev)
+net.event\libevent\bufferevent_incref(input_bufev)
 ```
 
 **Реализация C:** [bufferevent.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-815)
@@ -1071,7 +1071,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_lock ( struct bufferevent * bufev )
 **Форма вызова [`bufferevent_lock`](../net.lm2#L14891):**
 
 ```lm2
-net\event\libevent\bufferevent_lock(input_bufev)
+net.event\libevent\bufferevent_lock(input_bufev)
 ```
 
 <details>
@@ -1114,7 +1114,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_new ( evutil_socket_t fd ,
 **Форма вызова [`bufferevent_new`](../net.lm2#L10484):**
 
 ```lm2
-net\event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
+net.event\libevent\bufferevent_new(input_fd input_readcb input_writecb input_errorcb input_cbarg)
 ```
 
 <details>
@@ -1171,7 +1171,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_filter_new ( struc
 **Форма вызова [`bufferevent_openssl_filter_new`](../net.lm2#L12879):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
+net.event\libevent\bufferevent_openssl_filter_new(input_base input_underlying input_ssl input_state input_options)
 ```
 
 Источник: [bufferevent_ssl.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-56) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863) · [bufferevent_ssl.h:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-69) · [LMX adapter: net.lm2:12863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12863)
@@ -1201,7 +1201,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_openssl_get_allow_dirty_shutdown ( struct b
 **Форма вызова [`bufferevent_openssl_get_allow_dirty_shutdown`](../net.lm2#L14758):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
+net.event\libevent\bufferevent_openssl_get_allow_dirty_shutdown(input_bev)
 ```
 
 <details>
@@ -1243,7 +1243,7 @@ EVENT2_EXPORT_SYMBOL struct ssl_st * bufferevent_openssl_get_ssl ( struct buffer
 **Форма вызова [`bufferevent_openssl_get_ssl`](../net.lm2#L14858):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_get_ssl(input_bufev)
+net.event\libevent\bufferevent_openssl_get_ssl(input_bufev)
 ```
 
 Источник: [bufferevent_ssl.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-115) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852) · [bufferevent_ssl.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-118) · [LMX adapter: net.lm2:14852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14852)
@@ -1270,7 +1270,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_openssl_set_allow_dirty_shutdown ( struct 
 **Форма вызова [`bufferevent_openssl_set_allow_dirty_shutdown`](../net.lm2#L10949):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
+net.event\libevent\bufferevent_openssl_set_allow_dirty_shutdown(input_bev input_allow_dirty_shutdown)
 ```
 
 Источник: [bufferevent_ssl.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-112) · [LMX adapter: net.lm2:10943](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-10943)
@@ -1304,7 +1304,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_openssl_socket_new ( struc
 **Форма вызова [`bufferevent_openssl_socket_new`](../net.lm2#L12668):**
 
 ```lm2
-net\event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
+net.event\libevent\bufferevent_openssl_socket_new(input_base input_fd input_ssl input_state input_options)
 ```
 
 Источник: [bufferevent_ssl.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-75) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653) · [bufferevent_ssl.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-87) · [LMX adapter: net.lm2:12653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-12653)
@@ -1334,7 +1334,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_pair_get_partner ( struct 
 **Форма вызова [`bufferevent_pair_get_partner`](../net.lm2#L14708):**
 
 ```lm2
-net\event\libevent\bufferevent_pair_get_partner(input_bev)
+net.event\libevent\bufferevent_pair_get_partner(input_bev)
 ```
 
 **Реализация C:** [bufferevent_pair.c:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-340)
@@ -1368,7 +1368,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_pair_new ( struct event_base * base , int o
 **Форма вызова [`bufferevent_pair_new`](../net.lm2#L12787):**
 
 ```lm2
-net\event\libevent\bufferevent_pair_new(input_base input_options input_pair)
+net.event\libevent\bufferevent_pair_new(input_base input_options input_pair)
 ```
 
 **Реализация C:** [bufferevent_pair.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_pair.c&lang=ru#line-115)
@@ -1401,7 +1401,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_priority_set ( struct bufferevent * bufev ,
 **Форма вызова [`bufferevent_priority_set`](../net.lm2#L10962):**
 
 ```lm2
-net\event\libevent\bufferevent_priority_set(input_bufev input_pri)
+net.event\libevent\bufferevent_priority_set(input_bufev input_pri)
 ```
 
 <details>
@@ -1441,7 +1441,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_read ( struct bu
 **Форма вызова [`bufferevent_rate_limit_group_decrement_read`](../net.lm2#L10988):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
+net.event\libevent\bufferevent_rate_limit_group_decrement_read(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1025)
@@ -1472,7 +1472,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_decrement_write ( struct b
 **Форма вызова [`bufferevent_rate_limit_group_decrement_write`](../net.lm2#L10995):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
+net.event\libevent\bufferevent_rate_limit_group_decrement_write(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:1045](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-1045)
@@ -1502,7 +1502,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_free ( struct bufferevent
 **Форма вызова [`bufferevent_rate_limit_group_free`](../net.lm2#L14928):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_free(input_arg1)
+net.event\libevent\bufferevent_rate_limit_group_free(input_arg1)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-724)
@@ -1534,7 +1534,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_read_limit ( st
 **Форма вызова [`bufferevent_rate_limit_group_get_read_limit`](../net.lm2#L14910):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
+net.event\libevent\bufferevent_rate_limit_group_get_read_limit(input_arg1)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-945)
@@ -1566,7 +1566,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_get_totals ( struct buffe
 **Форма вызова [`bufferevent_rate_limit_group_get_totals`](../net.lm2#L11024):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
+net.event\libevent\bufferevent_rate_limit_group_get_totals(input_grp input_total_read_out input_total_written_out)
 ```
 
 <details>
@@ -1605,7 +1605,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t bufferevent_rate_limit_group_get_write_limit ( s
 **Форма вызова [`bufferevent_rate_limit_group_get_write_limit`](../net.lm2#L14918):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
+net.event\libevent\bufferevent_rate_limit_group_get_write_limit(input_arg1)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-958)
@@ -1638,7 +1638,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent_rate_limit_group * bufferevent_rate_limi
 **Форма вызова [`bufferevent_rate_limit_group_new`](../net.lm2#L12817):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
+net.event\libevent\bufferevent_rate_limit_group_new(input_base input_cfg)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-638)
@@ -1668,7 +1668,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_rate_limit_group_reset_totals ( struct buf
 **Форма вызова [`bufferevent_rate_limit_group_reset_totals`](../net.lm2#L14938):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
+net.event\libevent\bufferevent_rate_limit_group_reset_totals(input_grp)
 ```
 
 <details>
@@ -1708,7 +1708,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_cfg ( struct buffereve
 **Форма вызова [`bufferevent_rate_limit_group_set_cfg`](../net.lm2#L11010):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
+net.event\libevent\bufferevent_rate_limit_group_set_cfg(input_arg1 input_arg2)
 ```
 
 <details>
@@ -1748,7 +1748,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_rate_limit_group_set_min_share ( struct buf
 **Форма вызова [`bufferevent_rate_limit_group_set_min_share`](../net.lm2#L11039):**
 
 ```lm2
-net\event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
+net.event\libevent\bufferevent_rate_limit_group_set_min_share(input_arg1 input_arg2)
 ```
 
 <details>
@@ -1793,7 +1793,7 @@ EVENT2_EXPORT_SYMBOL size_t bufferevent_read ( struct bufferevent * bufev , void
 **Форма вызова [`bufferevent_read`](../net.lm2#L11055):**
 
 ```lm2
-net\event\libevent\bufferevent_read(input_bufev input_data input_size)
+net.event\libevent\bufferevent_read(input_bufev input_data input_size)
 ```
 
 <details>
@@ -1833,7 +1833,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_read_buffer ( struct bufferevent * bufev , 
 **Форма вызова [`bufferevent_read_buffer`](../net.lm2#L11150):**
 
 ```lm2
-net\event\libevent\bufferevent_read_buffer(input_bufev input_buf)
+net.event\libevent\bufferevent_read_buffer(input_bufev input_buf)
 ```
 
 **Реализация C:** [bufferevent.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-476)
@@ -1865,7 +1865,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_remove_from_rate_limit_group ( struct buffe
 **Форма вызова [`bufferevent_remove_from_rate_limit_group`](../net.lm2#L14764):**
 
 ```lm2
-net\event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
+net.event\libevent\bufferevent_remove_from_rate_limit_group(input_bev)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-781)
@@ -1898,7 +1898,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_read ( struct bufferevent * 
 **Форма вызова [`bufferevent_set_max_single_read`](../net.lm2#L11290):**
 
 ```lm2
-net\event\libevent\bufferevent_set_max_single_read(input_bev input_size)
+net.event\libevent\bufferevent_set_max_single_read(input_bev input_size)
 ```
 
 <details>
@@ -1940,7 +1940,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_max_single_write ( struct bufferevent *
 **Форма вызова [`bufferevent_set_max_single_write`](../net.lm2#L11297):**
 
 ```lm2
-net\event\libevent\bufferevent_set_max_single_write(input_bev input_size)
+net.event\libevent\bufferevent_set_max_single_write(input_bev input_size)
 ```
 
 <details>
@@ -1982,7 +1982,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_rate_limit ( struct bufferevent * bev ,
 **Форма вызова [`bufferevent_set_rate_limit`](../net.lm2#L11136):**
 
 ```lm2
-net\event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
+net.event\libevent\bufferevent_set_rate_limit(input_bev input_cfg)
 ```
 
 <details>
@@ -2026,7 +2026,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_set_timeouts ( struct bufferevent * bufev ,
 **Форма вызова [`bufferevent_set_timeouts`](../net.lm2#L11106):**
 
 ```lm2
-net\event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
+net.event\libevent\bufferevent_set_timeouts(input_bufev input_timeout_read input_timeout_write)
 ```
 
 <details>
@@ -2073,7 +2073,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setcb ( struct bufferevent * bufev , buffe
 **Форма вызова [`bufferevent_setcb`](../net.lm2#L10870):**
 
 ```lm2
-net\event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
+net.event\libevent\bufferevent_setcb(input_bufev input_readcb input_writecb input_eventcb input_cbarg)
 ```
 
 <details>
@@ -2113,7 +2113,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_setfd ( struct bufferevent * bufev , evutil
 **Форма вызова [`bufferevent_setfd`](../net.lm2#L10938):**
 
 ```lm2
-net\event\libevent\bufferevent_setfd(input_bufev input_fd)
+net.event\libevent\bufferevent_setfd(input_bufev input_fd)
 ```
 
 **Реализация C:** [bufferevent.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-865)
@@ -2145,7 +2145,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_settimeout ( struct bufferevent * bufev , 
 **Форма вызова [`bufferevent_settimeout`](../net.lm2#L10975):**
 
 ```lm2
-net\event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
+net.event\libevent\bufferevent_settimeout(input_bufev input_timeout_read input_timeout_write)
 ```
 
 <details>
@@ -2185,7 +2185,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_setwatermark ( struct bufferevent * bufev 
 **Форма вызова [`bufferevent_setwatermark`](../net.lm2#L11277):**
 
 ```lm2
-net\event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
+net.event\libevent\bufferevent_setwatermark(input_bufev input_events input_lowmark input_highmark)
 ```
 
 <details>
@@ -2231,7 +2231,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_connect ( struct bufferevent * , con
 **Форма вызова [`bufferevent_socket_connect`](../net.lm2#L11092):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
+net.event\libevent\bufferevent_socket_connect(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -2287,7 +2287,7 @@ www.example.com	(hostname)
 **Форма вызова [`bufferevent_socket_connect_hostname`](../net.lm2#L11180):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.event\libevent\bufferevent_socket_connect_hostname(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [bufferevent_sock.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_sock.c&lang=ru#line-501)
@@ -2319,7 +2319,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_socket_get_dns_error ( struct bufferevent *
 **Форма вызова [`bufferevent_socket_get_dns_error`](../net.lm2#L14771):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_get_dns_error(input_bev)
+net.event\libevent\bufferevent_socket_get_dns_error(input_bev)
 ```
 
 <details>
@@ -2360,7 +2360,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * bufferevent_socket_new ( struct event_
 **Форма вызова [`bufferevent_socket_new`](../net.lm2#L12628):**
 
 ```lm2
-net\event\libevent\bufferevent_socket_new(input_base input_fd input_options)
+net.event\libevent\bufferevent_socket_new(input_base input_fd input_options)
 ```
 
 <details>
@@ -2399,7 +2399,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_ssl_renegotiate ( struct bufferevent * bev 
 **Форма вызова [`bufferevent_ssl_renegotiate`](../net.lm2#L14777):**
 
 ```lm2
-net\event\libevent\bufferevent_ssl_renegotiate(input_bev)
+net.event\libevent\bufferevent_ssl_renegotiate(input_bev)
 ```
 
 Источник: [bufferevent_ssl.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-120) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752) · [bufferevent_ssl.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Finclude%2Fevent2%2Fbufferevent_ssl.h&lang=ru#line-122) · [LMX adapter: net.lm2:14752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-14752)
@@ -2429,7 +2429,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger ( struct bufferevent * bufev , sho
 **Форма вызова [`bufferevent_trigger`](../net.lm2#L11232):**
 
 ```lm2
-net\event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
+net.event\libevent\bufferevent_trigger(input_bufev input_iotype input_options)
 ```
 
 <details>
@@ -2468,7 +2468,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_trigger_event ( struct bufferevent * bufev
 **Форма вызова [`bufferevent_trigger_event`](../net.lm2#L11245):**
 
 ```lm2
-net\event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
+net.event\libevent\bufferevent_trigger_event(input_bufev input_what input_options)
 ```
 
 <details>
@@ -2505,7 +2505,7 @@ EVENT2_EXPORT_SYMBOL void bufferevent_unlock ( struct bufferevent * bufev )
 **Форма вызова [`bufferevent_unlock`](../net.lm2#L14897):**
 
 ```lm2
-net\event\libevent\bufferevent_unlock(input_bufev)
+net.event\libevent\bufferevent_unlock(input_bufev)
 ```
 
 **Реализация C:** [bufferevent.c:1033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent.c&lang=ru#line-1033)
@@ -2539,7 +2539,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write ( struct bufferevent * bufev , const 
 **Форма вызова [`bufferevent_write`](../net.lm2#L10907):**
 
 ```lm2
-net\event\libevent\bufferevent_write(input_bufev input_data input_size)
+net.event\libevent\bufferevent_write(input_bufev input_data input_size)
 ```
 
 <details>
@@ -2581,7 +2581,7 @@ EVENT2_EXPORT_SYMBOL int bufferevent_write_buffer ( struct bufferevent * bufev ,
 **Форма вызова [`bufferevent_write_buffer`](../net.lm2#L11158):**
 
 ```lm2
-net\event\libevent\bufferevent_write_buffer(input_bufev input_buf)
+net.event\libevent\bufferevent_write_buffer(input_bufev input_buf)
 ```
 
 <details>
@@ -2618,7 +2618,7 @@ EVENT2_EXPORT_SYMBOL void ev_token_bucket_cfg_free ( struct ev_token_bucket_cfg 
 **Форма вызова [`ev_token_bucket_cfg_free`](../net.lm2#L14949):**
 
 ```lm2
-net\event\libevent\ev_token_bucket_cfg_free(input_cfg)
+net.event\libevent\ev_token_bucket_cfg_free(input_cfg)
 ```
 
 <details>
@@ -2661,7 +2661,7 @@ EVENT2_EXPORT_SYMBOL struct ev_token_bucket_cfg * ev_token_bucket_cfg_new ( size
 **Форма вызова [`ev_token_bucket_cfg_new`](../net.lm2#L14138):**
 
 ```lm2
-net\event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
+net.event\libevent\ev_token_bucket_cfg_new(input_read_rate input_read_burst input_write_rate input_write_burst input_tick_len)
 ```
 
 **Реализация C:** [bufferevent_ratelim.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbufferevent_ratelim.c&lang=ru#line-143)
@@ -2695,7 +2695,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add ( struct evbuffer * buf , const void * dat
 **Форма вызова [`evbuffer_add`](../net.lm2#L11386):**
 
 ```lm2
-net\event\libevent\evbuffer_add(input_buf input_data input_datlen)
+net.event\libevent\evbuffer_add(input_buf input_data input_datlen)
 ```
 
 <details>
@@ -2735,7 +2735,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer ( struct evbuffer * outbuf , struct
 **Форма вызова [`evbuffer_add_buffer`](../net.lm2#L15015):**
 
 ```lm2
-net\event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
+net.event\libevent\evbuffer_add_buffer(input_outbuf input_inbuf)
 ```
 
 <details>
@@ -2777,7 +2777,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_buffer_reference ( struct evbuffer * outbu
 **Форма вызова [`evbuffer_add_buffer_reference`](../net.lm2#L15023):**
 
 ```lm2
-net\event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
+net.event\libevent\evbuffer_add_buffer_reference(input_outbuf input_inbuf)
 ```
 
 <details>
@@ -2820,7 +2820,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_cb_entry * evbuffer_add_cb ( struct evbuffe
 **Форма вызова [`evbuffer_add_cb`](../net.lm2#L11712):**
 
 ```lm2
-net\event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
+net.event\libevent\evbuffer_add_cb(input_buffer input_cb input_cbarg)
 ```
 
 <details>
@@ -2862,7 +2862,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file ( struct evbuffer * outbuf , int fd ,
 **Форма вызова [`evbuffer_add_file`](../net.lm2#L11832):**
 
 ```lm2
-net\event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
+net.event\libevent\evbuffer_add_file(input_outbuf input_fd input_offset input_length)
 ```
 
 <details>
@@ -2910,7 +2910,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_file_segment ( struct evbuffer * buf , str
 **Форма вызова [`evbuffer_add_file_segment`](../net.lm2#L12020):**
 
 ```lm2
-net\event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
+net.event\libevent\evbuffer_add_file_segment(input_buf input_seg input_offset input_length)
 ```
 
 <details>
@@ -2953,7 +2953,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_add_iovec ( struct evbuffer * buffer , stru
 **Форма вызова [`evbuffer_add_iovec`](../net.lm2#L12051):**
 
 ```lm2
-net\event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
+net.event\libevent\evbuffer_add_iovec(input_buffer input_vec input_n_vec)
 ```
 
 <details>
@@ -3039,7 +3039,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_reference ( struct evbuffer * outbuf , con
 **Форма вызова [`evbuffer_add_reference`](../net.lm2#L11422):**
 
 ```lm2
-net\event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
+net.event\libevent\evbuffer_add_reference(input_outbuf input_data input_datlen input_cleanupfn input_cleanupfn_arg)
 ```
 
 <details>
@@ -3080,7 +3080,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_add_vprintf ( struct evbuffer * buf , const ch
 **Форма вызова [`evbuffer_add_vprintf`](../net.lm2#L11354):**
 
 ```lm2
-net\event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
+net.event\libevent\evbuffer_add_vprintf(input_buf input_fmt input_ap)
 ```
 
 **Реализация C:** [buffer.c:2849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2849)
@@ -3114,7 +3114,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_clear_flags ( struct evbuffer * buffer , st
 **Форма вызова [`evbuffer_cb_clear_flags`](../net.lm2#L11994):**
 
 ```lm2
-net\event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
+net.event\libevent\evbuffer_cb_clear_flags(input_buffer input_cb input_flags)
 ```
 
 **Реализация C:** [buffer.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3394)
@@ -3148,7 +3148,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_cb_set_flags ( struct evbuffer * buffer , stru
 **Форма вызова [`evbuffer_cb_set_flags`](../net.lm2#L12003):**
 
 ```lm2
-net\event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
+net.event\libevent\evbuffer_cb_set_flags(input_buffer input_cb input_flags)
 ```
 
 **Реализация C:** [buffer.c:3382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3382)
@@ -3181,7 +3181,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_clear_flags ( struct evbuffer * buf , ev_uint6
 **Форма вызова [`evbuffer_clear_flags`](../net.lm2#L11662):**
 
 ```lm2
-net\event\libevent\evbuffer_clear_flags(input_buf input_flags)
+net.event\libevent\evbuffer_clear_flags(input_buf input_flags)
 ```
 
 **Реализация C:** [buffer.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-387)
@@ -3215,7 +3215,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_commit_space ( struct evbuffer * buf , struct 
 **Форма вызова [`evbuffer_commit_space`](../net.lm2#L12036):**
 
 ```lm2
-net\event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
+net.event\libevent\evbuffer_commit_space(input_buf input_vec input_n_vecs)
 ```
 
 <details>
@@ -3262,7 +3262,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout ( struct evbuffer * buf , void 
 **Форма вызова [`evbuffer_copyout`](../net.lm2#L11877):**
 
 ```lm2
-net\event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
+net.event\libevent\evbuffer_copyout(input_buf input_data_out input_datlen)
 ```
 
 <details>
@@ -3304,7 +3304,7 @@ EVENT2_EXPORT_SYMBOL ev_ssize_t evbuffer_copyout_from ( struct evbuffer * buf , 
 **Форма вызова [`evbuffer_copyout_from`](../net.lm2#L11895):**
 
 ```lm2
-net\event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
+net.event\libevent\evbuffer_copyout_from(input_buf input_pos input_data_out input_datlen)
 ```
 
 <details>
@@ -3344,7 +3344,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_defer_callbacks ( struct evbuffer * buffer , s
 **Форма вызова [`evbuffer_defer_callbacks`](../net.lm2#L12118):**
 
 ```lm2
-net\event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
+net.event\libevent\evbuffer_defer_callbacks(input_buffer input_base)
 ```
 
 <details>
@@ -3384,7 +3384,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_drain ( struct evbuffer * buf , size_t len )
 **Форма вызова [`evbuffer_drain`](../net.lm2#L12145):**
 
 ```lm2
-net\event\libevent\evbuffer_drain(input_buf input_len)
+net.event\libevent\evbuffer_drain(input_buf input_len)
 ```
 
 **Реализация C:** [buffer.c:1106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1106)
@@ -3417,7 +3417,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_enable_locking ( struct evbuffer * buf , void 
 **Форма вызова [`evbuffer_enable_locking`](../net.lm2#L11846):**
 
 ```lm2
-net\event\libevent\evbuffer_enable_locking(input_buf input_lock)
+net.event\libevent\evbuffer_enable_locking(input_buf input_lock)
 ```
 
 <details>
@@ -3457,7 +3457,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_expand ( struct evbuffer * buf , size_t datlen
 **Форма вызова [`evbuffer_expand`](../net.lm2#L12132):**
 
 ```lm2
-net\event\libevent\evbuffer_expand(input_buf input_datlen)
+net.event\libevent\evbuffer_expand(input_buf input_datlen)
 ```
 
 <details>
@@ -3496,7 +3496,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_add_cleanup_cb ( struct evbuffer
 **Форма вызова [`evbuffer_file_segment_add_cleanup_cb`](../net.lm2#L11791):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
+net.event\libevent\evbuffer_file_segment_add_cleanup_cb(input_seg input_cb input_arg)
 ```
 
 <details>
@@ -3533,7 +3533,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_file_segment_free ( struct evbuffer_file_segm
 **Форма вызова [`evbuffer_file_segment_free`](../net.lm2#L15034):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_free(input_seg)
+net.event\libevent\evbuffer_file_segment_free(input_seg)
 ```
 
 <details>
@@ -3575,7 +3575,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_file_segment * evbuffer_file_segment_new ( 
 **Форма вызова [`evbuffer_file_segment_new`](../net.lm2#L10601):**
 
 ```lm2
-net\event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
+net.event\libevent\evbuffer_file_segment_new(input_fd input_offset input_length input_flags)
 ```
 
 <details>
@@ -3622,7 +3622,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_find ( struct evbuffer * buffer , 
 **Форма вызова [`evbuffer_find`](../net.lm2#L11370):**
 
 ```lm2
-net\event\libevent\evbuffer_find(input_buffer input_what input_len)
+net.event\libevent\evbuffer_find(input_buffer input_what input_len)
 ```
 
 **Реализация C:** [buffer.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2583)
@@ -3652,7 +3652,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_free ( struct evbuffer * buf )
 **Форма вызова [`evbuffer_free`](../net.lm2#L14959):**
 
 ```lm2
-net\event\libevent\evbuffer_free(input_buf)
+net.event\libevent\evbuffer_free(input_buf)
 ```
 
 **Реализация C:** [buffer.c:588](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-588)
@@ -3685,7 +3685,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_freeze ( struct evbuffer * buf , int at_front 
 **Форма вызова [`evbuffer_freeze`](../net.lm2#L11806):**
 
 ```lm2
-net\event\libevent\evbuffer_freeze(input_buf input_at_front)
+net.event\libevent\evbuffer_freeze(input_buf input_at_front)
 ```
 
 <details>
@@ -3724,7 +3724,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_contiguous_space ( const struct evbuffe
 **Форма вызова [`evbuffer_get_contiguous_space`](../net.lm2#L14447):**
 
 ```lm2
-net\event\libevent\evbuffer_get_contiguous_space(input_buf)
+net.event\libevent\evbuffer_get_contiguous_space(input_buf)
 ```
 
 <a id="worked-capi_b4d4af7d8f99346d"></a>
@@ -3733,7 +3733,7 @@ net\event\libevent\evbuffer_get_contiguous_space(input_buf)
 Сверим ответ `evbuffer_get_contiguous_space` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :size_t net\event\libevent\evbuffer_get_contiguous_space(buf)
+observed :size_t net.event\libevent\evbuffer_get_contiguous_space(buf)
 matches :int (observed = expected)
 ```
 
@@ -3775,7 +3775,7 @@ EVENT2_EXPORT_SYMBOL size_t evbuffer_get_length ( const struct evbuffer * buf )
 **Форма вызова [`evbuffer_get_length`](../net.lm2#L14454):**
 
 ```lm2
-net\event\libevent\evbuffer_get_length(input_buf)
+net.event\libevent\evbuffer_get_length(input_buf)
 ```
 
 **Реализация C:** [buffer.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-607)
@@ -3805,7 +3805,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_lock ( struct evbuffer * buf )
 **Форма вызова [`evbuffer_lock`](../net.lm2#L14965):**
 
 ```lm2
-net\event\libevent\evbuffer_lock(input_buf)
+net.event\libevent\evbuffer_lock(input_buf)
 ```
 
 **Реализация C:** [buffer.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-595)
@@ -3835,7 +3835,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evbuffer_new ( void )
 **Форма вызова [`evbuffer_new`](../net.lm2#L14286):**
 
 ```lm2
-net\event\libevent\evbuffer_new()
+net.event\libevent\evbuffer_new()
 ```
 
 **Реализация C:** [buffer.c:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-362)
@@ -3857,20 +3857,20 @@ include: "../bindings/extensions/network_extra_libevent.lm2"
 MoreSystemsEventSplitLines:
     return: int
     run:
-        buffer :@net\event\libevent\struct_evbuffer net\event\libevent\evbuffer_new()
+        buffer :@net.event\libevent\struct_evbuffer net.event\libevent\evbuffer_new()
         Standard\assert(buffer != 0)
-        Standard\assert(net\event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
+        Standard\assert(net.event\libevent\evbuffer_add(buffer "alpha\r" 6) = 0)
         length :size_t 0
-        Standard\assert(net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
-        Standard\assert(net\event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
-        line :@char net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        Standard\assert(net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT()) = 0)
+        Standard\assert(net.event\libevent\evbuffer_add(buffer "\nbeta\r\n" 7) = 0)
+        line :@char net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
         Standard\assert(line != 0 && length = 5 && Standard\strcmp(line "alpha") = 0)
         Standard\free(line)
-        line := net\event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
+        line := net.event\libevent\evbuffer_readln(buffer @length EventNative\EVBUFFER_EOL_CRLF_STRICT())
         Standard\assert(line != 0 && length = 4 && Standard\strcmp(line "beta") = 0)
         Standard\free(line)
-        Standard\assert(net\event\libevent\evbuffer_get_length(buffer) = 0)
-        net\event\libevent\evbuffer_free(buffer)
+        Standard\assert(net.event\libevent\evbuffer_get_length(buffer) = 0)
+        net.event\libevent\evbuffer_free(buffer)
         Standard\puts("buffered lines = alpha, beta; remaining = 0")
         return: 0
 ```
@@ -3906,7 +3906,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_peek ( struct evbuffer * buffer , ev_ssize_t l
 **Форма вызова [`evbuffer_peek`](../net.lm2#L11482):**
 
 ```lm2
-net\event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
+net.event\libevent\evbuffer_peek(input_buffer input_len input_start_at input_vec_out input_n_vec)
 ```
 
 <details>
@@ -3949,7 +3949,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend ( struct evbuffer * buf , const void *
 **Форма вызова [`evbuffer_prepend`](../net.lm2#L11401):**
 
 ```lm2
-net\event\libevent\evbuffer_prepend(input_buf input_data input_size)
+net.event\libevent\evbuffer_prepend(input_buf input_data input_size)
 ```
 
 **Реализация C:** [buffer.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1832)
@@ -3982,7 +3982,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_prepend_buffer ( struct evbuffer * dst , struc
 **Форма вызова [`evbuffer_prepend_buffer`](../net.lm2#L14994):**
 
 ```lm2
-net\event\libevent\evbuffer_prepend_buffer(input_dst input_src)
+net.event\libevent\evbuffer_prepend_buffer(input_dst input_src)
 ```
 
 **Реализация C:** [buffer.c:1060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1060)
@@ -4017,7 +4017,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_ptr_set ( struct evbuffer * buffer , struct ev
 **Форма вызова [`evbuffer_ptr_set`](../net.lm2#L12088):**
 
 ```lm2
-net\event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
+net.event\libevent\evbuffer_ptr_set(input_buffer input_ptr input_position input_how)
 ```
 
 <details>
@@ -4061,7 +4061,7 @@ EVENT2_EXPORT_SYMBOL unsigned char * evbuffer_pullup ( struct evbuffer * buf , e
 **Форма вызова [`evbuffer_pullup`](../net.lm2#L11437):**
 
 ```lm2
-net\event\libevent\evbuffer_pullup(input_buf input_size)
+net.event\libevent\evbuffer_pullup(input_buf input_size)
 ```
 
 **Реализация C:** [buffer.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1355)
@@ -4095,7 +4095,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_read ( struct evbuffer * buffer , evutil_socke
 **Форма вызова [`evbuffer_read`](../net.lm2#L11776):**
 
 ```lm2
-net\event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
+net.event\libevent\evbuffer_read(input_buffer input_fd input_howmuch)
 ```
 
 <details>
@@ -4136,7 +4136,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readline ( struct evbuffer * buffer )
 **Форма вызова [`evbuffer_readline`](../net.lm2#L14982):**
 
 ```lm2
-net\event\libevent\evbuffer_readline(input_buffer)
+net.event\libevent\evbuffer_readline(input_buffer)
 ```
 
 <details>
@@ -4180,7 +4180,7 @@ EVENT2_EXPORT_SYMBOL char * evbuffer_readln ( struct evbuffer * buffer , size_t 
 **Форма вызова [`evbuffer_readln`](../net.lm2#L11964):**
 
 ```lm2
-net\event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
+net.event\libevent\evbuffer_readln(input_buffer input_n_read_out input_eol_style)
 ```
 
 <details>
@@ -4221,7 +4221,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove ( struct evbuffer * buf , void * data ,
 **Форма вызова [`evbuffer_remove`](../net.lm2#L11862):**
 
 ```lm2
-net\event\libevent\evbuffer_remove(input_buf input_data input_datlen)
+net.event\libevent\evbuffer_remove(input_buf input_data input_datlen)
 ```
 
 <details>
@@ -4264,7 +4264,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_buffer ( struct evbuffer * src , struct
 **Форма вызова [`evbuffer_remove_buffer`](../net.lm2#L12104):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
+net.event\libevent\evbuffer_remove_buffer(input_src input_dst input_datlen)
 ```
 
 <details>
@@ -4307,7 +4307,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb ( struct evbuffer * buffer , evbuffe
 **Форма вызова [`evbuffer_remove_cb`](../net.lm2#L11696):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
+net.event\libevent\evbuffer_remove_cb(input_buffer input_cb input_cbarg)
 ```
 
 **Реализация C:** [buffer.c:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3365)
@@ -4340,7 +4340,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_remove_cb_entry ( struct evbuffer * buffer , s
 **Форма вызова [`evbuffer_remove_cb_entry`](../net.lm2#L11978):**
 
 ```lm2
-net\event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
+net.event\libevent\evbuffer_remove_cb_entry(input_buffer input_ent)
 ```
 
 <details>
@@ -4382,7 +4382,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_reserve_space ( struct evbuffer * buf , ev_ssi
 **Форма вызова [`evbuffer_reserve_space`](../net.lm2#L11457):**
 
 ```lm2
-net\event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
+net.event\libevent\evbuffer_reserve_space(input_buf input_size input_vec input_n_vec)
 ```
 
 <details>
@@ -4435,7 +4435,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search ( struct evbuffer * buf
 **Форма вызова [`evbuffer_search`](../net.lm2#L11338):**
 
 ```lm2
-net\event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
+net.event\libevent\evbuffer_search(input_buffer input_what input_len input_start)
 ```
 
 **Реализация C:** [buffer.c:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2720)
@@ -4470,7 +4470,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_eol ( struct evbuffer *
 **Форма вызова [`evbuffer_search_eol`](../net.lm2#L12070):**
 
 ```lm2
-net\event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
+net.event\libevent\evbuffer_search_eol(input_buffer input_start input_eol_len_out input_eol_style)
 ```
 
 **Реализация C:** [buffer.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-1602)
@@ -4506,7 +4506,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer_ptr evbuffer_search_range ( struct evbuffer
 **Форма вызова [`evbuffer_search_range`](../net.lm2#L11319):**
 
 ```lm2
-net\event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
+net.event\libevent\evbuffer_search_range(input_buffer input_what input_len input_start input_end)
 ```
 
 **Реализация C:** [buffer.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-2726)
@@ -4539,7 +4539,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_set_flags ( struct evbuffer * buf , ev_uint64_
 **Форма вызова [`evbuffer_set_flags`](../net.lm2#L11670):**
 
 ```lm2
-net\event\libevent\evbuffer_set_flags(input_buf input_flags)
+net.event\libevent\evbuffer_set_flags(input_buf input_flags)
 ```
 
 **Реализация C:** [buffer.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-378)
@@ -4573,7 +4573,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_setcb ( struct evbuffer * buffer , evbuffer_cb
 **Форма вызова [`evbuffer_setcb`](../net.lm2#L11729):**
 
 ```lm2
-net\event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
+net.event\libevent\evbuffer_setcb(input_buffer input_cb input_cbarg)
 ```
 
 <details>
@@ -4615,7 +4615,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_unfreeze ( struct evbuffer * buf , int at_fron
 **Форма вызова [`evbuffer_unfreeze`](../net.lm2#L11814):**
 
 ```lm2
-net\event\libevent\evbuffer_unfreeze(input_buf input_at_front)
+net.event\libevent\evbuffer_unfreeze(input_buf input_at_front)
 ```
 
 **Реализация C:** [buffer.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-3418)
@@ -4645,7 +4645,7 @@ EVENT2_EXPORT_SYMBOL void evbuffer_unlock ( struct evbuffer * buf )
 **Форма вызова [`evbuffer_unlock`](../net.lm2#L14971):**
 
 ```lm2
-net\event\libevent\evbuffer_unlock(input_buf)
+net.event\libevent\evbuffer_unlock(input_buf)
 ```
 
 **Реализация C:** [buffer.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fbuffer.c&lang=ru#line-601)
@@ -4678,7 +4678,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write ( struct evbuffer * buffer , evutil_sock
 **Форма вызова [`evbuffer_write`](../net.lm2#L11743):**
 
 ```lm2
-net\event\libevent\evbuffer_write(input_buffer input_fd)
+net.event\libevent\evbuffer_write(input_buffer input_fd)
 ```
 
 <details>
@@ -4721,7 +4721,7 @@ EVENT2_EXPORT_SYMBOL int evbuffer_write_atmost ( struct evbuffer * buffer , evut
 **Форма вызова [`evbuffer_write_atmost`](../net.lm2#L11759):**
 
 ```lm2
-net\event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
+net.event\libevent\evbuffer_write_atmost(input_buffer input_fd input_howmuch)
 ```
 
 <details>
@@ -4762,7 +4762,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_disable ( struct evconnlistener * lev )
 **Форма вызова [`evconnlistener_disable`](../net.lm2#L15055):**
 
 ```lm2
-net\event\libevent\evconnlistener_disable(input_lev)
+net.event\libevent\evconnlistener_disable(input_lev)
 ```
 
 **Реализация C:** [listener.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-307)
@@ -4794,7 +4794,7 @@ EVENT2_EXPORT_SYMBOL int evconnlistener_enable ( struct evconnlistener * lev )
 **Форма вызова [`evconnlistener_enable`](../net.lm2#L15061):**
 
 ```lm2
-net\event\libevent\evconnlistener_enable(input_lev)
+net.event\libevent\evconnlistener_enable(input_lev)
 ```
 
 <a id="worked-capi_b5d470def06317ef"></a>
@@ -4804,7 +4804,7 @@ net\event\libevent\evconnlistener_enable(input_lev)
 
 ```lm2
 int:
-    observed := net\event\libevent\evconnlistener_enable(lev)
+    observed := net.event\libevent\evconnlistener_enable(lev)
     matches := observed = expected
 ```
 
@@ -4837,7 +4837,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_free ( struct evconnlistener * lev )
 **Форма вызова [`evconnlistener_free`](../net.lm2#L15080):**
 
 ```lm2
-net\event\libevent\evconnlistener_free(input_lev)
+net.event\libevent\evconnlistener_free(input_lev)
 ```
 
 **Реализация C:** [listener.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-270)
@@ -4869,7 +4869,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evconnlistener_get_base ( struct evconn
 **Форма вызова [`evconnlistener_get_base`](../net.lm2#L15071):**
 
 ```lm2
-net\event\libevent\evconnlistener_get_base(input_lev)
+net.event\libevent\evconnlistener_get_base(input_lev)
 ```
 
 **Реализация C:** [listener.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-352)
@@ -4901,7 +4901,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evconnlistener_get_fd ( struct evconnlisten
 **Форма вызова [`evconnlistener_get_fd`](../net.lm2#L15045):**
 
 ```lm2
-net\event\libevent\evconnlistener_get_fd(input_lev)
+net.event\libevent\evconnlistener_get_fd(input_lev)
 ```
 
 **Реализация C:** [listener.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-334)
@@ -4938,7 +4938,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new ( struct event_b
 **Форма вызова [`evconnlistener_new`](../net.lm2#L12568):**
 
 ```lm2
-net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
+net.event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags input_backlog input_fd)
 ```
 
 <a id="worked-capi_73d6553b008a99e0"></a>
@@ -4947,7 +4947,7 @@ net\event\libevent\evconnlistener_new(input_base input_cb input_ptr input_flags 
 Сохраним адрес, возвращённый `evconnlistener_new`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\event\libevent\struct_evconnlistener net\event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
+address :@net.event\libevent\struct_evconnlistener net.event\libevent\evconnlistener_new(base cb ptr flags backlog fd)
 hasAddress :int (address != 0)
 ```
 
@@ -4988,7 +4988,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evconnlistener_new_bind ( struct ev
 **Форма вызова [`evconnlistener_new_bind`](../net.lm2#L12593):**
 
 ```lm2
-net\event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
+net.event\libevent\evconnlistener_new_bind(input_base input_cb input_ptr input_flags input_backlog input_sa input_socklen)
 ```
 
 **Реализация C:** [listener.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-211)
@@ -5020,7 +5020,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_cb ( struct evconnlistener * lev , 
 **Форма вызова [`evconnlistener_set_cb`](../net.lm2#L12159):**
 
 ```lm2
-net\event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
+net.event\libevent\evconnlistener_set_cb(input_lev input_cb input_arg)
 ```
 
 **Реализация C:** [listener.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-370)
@@ -5051,7 +5051,7 @@ EVENT2_EXPORT_SYMBOL void evconnlistener_set_error_cb ( struct evconnlistener * 
 **Форма вызова [`evconnlistener_set_error_cb`](../net.lm2#L12171):**
 
 ```lm2
-net\event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
+net.event\libevent\evconnlistener_set_error_cb(input_lev input_errorcb)
 ```
 
 **Реализация C:** [listener.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flistener.c&lang=ru#line-385)
@@ -5086,7 +5086,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port ( evutil_s
 **Форма вызова [`evdns_add_server_port`](../net.lm2#L10501):**
 
 ```lm2
-net\event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
+net.event\libevent\evdns_add_server_port(input_socket input_flags input_callback input_user_data)
 ```
 
 <details>
@@ -5129,7 +5129,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_server_port * evdns_add_server_port_with_base 
 **Форма вызова [`evdns_add_server_port_with_base`](../net.lm2#L12648):**
 
 ```lm2
-net\event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
+net.event\libevent\evdns_add_server_port_with_base(input_base input_socket input_flags input_callback input_user_data)
 ```
 
 <details>
@@ -5166,7 +5166,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_clear_host_addresses ( struct evdns_base * 
 **Форма вызова [`evdns_base_clear_host_addresses`](../net.lm2#L15127):**
 
 ```lm2
-net\event\libevent\evdns_base_clear_host_addresses(input_base)
+net.event\libevent\evdns_base_clear_host_addresses(input_base)
 ```
 
 **Реализация C:** [evdns.c:4173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4173)
@@ -5198,7 +5198,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_clear_nameservers_and_suspend ( struct evdns
 **Форма вызова [`evdns_base_clear_nameservers_and_suspend`](../net.lm2#L15103):**
 
 ```lm2
-net\event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
+net.event\libevent\evdns_base_clear_nameservers_and_suspend(input_base)
 ```
 
 <details>
@@ -5241,7 +5241,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_config_windows_nameservers ( struct evdns_ba
 **Форма вызова [`evdns_base_config_windows_nameservers`](../net.lm2#L15092):**
 
 ```lm2
-net\event\libevent\evdns_base_config_windows_nameservers(input_arg1)
+net.event\libevent\evdns_base_config_windows_nameservers(input_arg1)
 ```
 
 <details>
@@ -5282,7 +5282,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_count_nameservers ( struct evdns_base * base
 **Форма вызова [`evdns_base_count_nameservers`](../net.lm2#L15110):**
 
 ```lm2
-net\event\libevent\evdns_base_count_nameservers(input_base)
+net.event\libevent\evdns_base_count_nameservers(input_base)
 ```
 
 <a id="worked-capi_34eb19bbe7fc2b7f"></a>
@@ -5292,7 +5292,7 @@ net\event\libevent\evdns_base_count_nameservers(input_base)
 
 ```lm2
 int:
-    measured := net\event\libevent\evdns_base_count_nameservers(base)
+    measured := net.event\libevent\evdns_base_count_nameservers(base)
     atLeast16 := measured >= 16
 ```
 
@@ -5337,7 +5337,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_free ( struct evdns_base * base , int fail_
 **Форма вызова [`evdns_base_free`](../net.lm2#L12300):**
 
 ```lm2
-net\event\libevent\evdns_base_free(input_base input_fail_requests)
+net.event\libevent\evdns_base_free(input_base input_fail_requests)
 ```
 
 <details>
@@ -5381,7 +5381,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_get_nameserver_addr ( struct evdns_base * ba
 **Форма вызова [`evdns_base_get_nameserver_addr`](../net.lm2#L12336):**
 
 ```lm2
-net\event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
+net.event\libevent\evdns_base_get_nameserver_addr(input_base input_idx input_sa input_len)
 ```
 
 **Реализация C:** [evdns.c:2691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2691)
@@ -5414,7 +5414,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_load_hosts ( struct evdns_base * base , cons
 **Форма вызова [`evdns_base_load_hosts`](../net.lm2#L12195):**
 
 ```lm2
-net\event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
+net.event\libevent\evdns_base_load_hosts(input_base input_hosts_fname)
 ```
 
 <details>
@@ -5460,7 +5460,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_add ( struct evdns_base * base , 
 **Форма вызова [`evdns_base_nameserver_add`](../net.lm2#L12419):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_add(input_base input_address)
+net.event\libevent\evdns_base_nameserver_add(input_base input_address)
 ```
 
 <details>
@@ -5505,7 +5505,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_ip_add ( struct evdns_base * base
 **Форма вызова [`evdns_base_nameserver_ip_add`](../net.lm2#L12208):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
+net.event\libevent\evdns_base_nameserver_ip_add(input_base input_ip_as_string)
 ```
 
 <details>
@@ -5558,7 +5558,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_nameserver_sockaddr_add ( struct evdns_base 
 **Форма вызова [`evdns_base_nameserver_sockaddr_add`](../net.lm2#L12393):**
 
 ```lm2
-net\event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
+net.event\libevent\evdns_base_nameserver_sockaddr_add(input_base input_sa input_len input_flags)
 ```
 
 **Реализация C:** [evdns.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-2679)
@@ -5591,7 +5591,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_base_new ( struct event_base * ev
 **Форма вызова [`evdns_base_new`](../net.lm2#L12770):**
 
 ```lm2
-net\event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
+net.event\libevent\evdns_base_new(input_event_base input_initialize_nameservers)
 ```
 
 <details>
@@ -5634,7 +5634,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resolv_conf_parse ( struct evdns_base * base
 **Форма вызова [`evdns_base_resolv_conf_parse`](../net.lm2#L12317):**
 
 ```lm2
-net\event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
+net.event\libevent\evdns_base_resolv_conf_parse(input_base input_flags input_filename)
 ```
 
 <details>
@@ -5685,7 +5685,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv4 ( struct evd
 **Форма вызова [`evdns_base_resolve_ipv4`](../net.lm2#L12264):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
+net.event\libevent\evdns_base_resolve_ipv4(input_base input_name input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -5730,7 +5730,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_ipv6 ( struct evd
 **Форма вызова [`evdns_base_resolve_ipv6`](../net.lm2#L12275):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
+net.event\libevent\evdns_base_resolve_ipv6(input_base input_name input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -5775,7 +5775,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse ( struct 
 **Форма вызова [`evdns_base_resolve_reverse`](../net.lm2#L12376):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
+net.event\libevent\evdns_base_resolve_reverse(input_base input_in input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -5818,7 +5818,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_request * evdns_base_resolve_reverse_ipv6 ( st
 **Форма вызова [`evdns_base_resolve_reverse_ipv6`](../net.lm2#L12356):**
 
 ```lm2
-net\event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
+net.event\libevent\evdns_base_resolve_reverse_ipv6(input_base input_in input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -5857,7 +5857,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_resume ( struct evdns_base * base )
 **Форма вызова [`evdns_base_resume`](../net.lm2#L15117):**
 
 ```lm2
-net\event\libevent\evdns_base_resume(input_base)
+net.event\libevent\evdns_base_resume(input_base)
 ```
 
 <details>
@@ -5899,7 +5899,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_add ( struct evdns_base * base , con
 **Форма вызова [`evdns_base_search_add`](../net.lm2#L12183):**
 
 ```lm2
-net\event\libevent\evdns_base_search_add(input_base input_domain)
+net.event\libevent\evdns_base_search_add(input_base input_domain)
 ```
 
 <details>
@@ -5936,7 +5936,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_clear ( struct evdns_base * base )
 **Форма вызова [`evdns_base_search_clear`](../net.lm2#L15133):**
 
 ```lm2
-net\event\libevent\evdns_base_search_clear(input_base)
+net.event\libevent\evdns_base_search_clear(input_base)
 ```
 
 <details>
@@ -5974,7 +5974,7 @@ EVENT2_EXPORT_SYMBOL void evdns_base_search_ndots_set ( struct evdns_base * base
 **Форма вызова [`evdns_base_search_ndots_set`](../net.lm2#L12287):**
 
 ```lm2
-net\event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
+net.event\libevent\evdns_base_search_ndots_set(input_base input_ndots)
 ```
 
 <details>
@@ -6017,7 +6017,7 @@ EVENT2_EXPORT_SYMBOL int evdns_base_set_option ( struct evdns_base * base , cons
 **Форма вызова [`evdns_base_set_option`](../net.lm2#L12223):**
 
 ```lm2
-net\event\libevent\evdns_base_set_option(input_base input_option input_val)
+net.event\libevent\evdns_base_set_option(input_base input_option input_val)
 ```
 
 <details>
@@ -6061,7 +6061,7 @@ EVENT2_EXPORT_SYMBOL void evdns_cancel_request ( struct evdns_base * base , stru
 **Форма вызова [`evdns_cancel_request`](../net.lm2#L12405):**
 
 ```lm2
-net\event\libevent\evdns_cancel_request(input_base input_req)
+net.event\libevent\evdns_cancel_request(input_base input_req)
 ```
 
 <details>
@@ -6100,7 +6100,7 @@ EVENT2_EXPORT_SYMBOL int evdns_clear_nameservers_and_suspend ( void )
 **Форма вызова [`evdns_clear_nameservers_and_suspend`](../net.lm2#L14212):**
 
 ```lm2
-net\event\libevent\evdns_clear_nameservers_and_suspend()
+net.event\libevent\evdns_clear_nameservers_and_suspend()
 ```
 
 <details>
@@ -6141,7 +6141,7 @@ EVENT2_EXPORT_SYMBOL void evdns_close_server_port ( struct evdns_server_port * p
 **Форма вызова [`evdns_close_server_port`](../net.lm2#L15154):**
 
 ```lm2
-net\event\libevent\evdns_close_server_port(input_port)
+net.event\libevent\evdns_close_server_port(input_port)
 ```
 
 <details>
@@ -6176,7 +6176,7 @@ EVENT2_EXPORT_SYMBOL int evdns_config_windows_nameservers ( void )
 **Форма вызова [`evdns_config_windows_nameservers`](../net.lm2#L14217):**
 
 ```lm2
-net\event\libevent\evdns_config_windows_nameservers()
+net.event\libevent\evdns_config_windows_nameservers()
 ```
 
 **Реализация C:** [evdns.c:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-3954)
@@ -6206,7 +6206,7 @@ EVENT2_EXPORT_SYMBOL int evdns_count_nameservers ( void )
 **Форма вызова [`evdns_count_nameservers`](../net.lm2#L14224):**
 
 ```lm2
-net\event\libevent\evdns_count_nameservers()
+net.event\libevent\evdns_count_nameservers()
 ```
 
 <details>
@@ -6249,7 +6249,7 @@ EVENT2_EXPORT_SYMBOL const char * evdns_err_to_string ( int err )
 **Форма вызова [`evdns_err_to_string`](../net.lm2#L10192):**
 
 ```lm2
-net\event\libevent\evdns_err_to_string(input_err)
+net.event\libevent\evdns_err_to_string(input_err)
 ```
 
 **Реализация C:** [evdns.c:4067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-4067)
@@ -6279,7 +6279,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_base * evdns_get_global_base ( void )
 **Форма вызова [`evdns_get_global_base`](../net.lm2#L14295):**
 
 ```lm2
-net\event\libevent\evdns_get_global_base()
+net.event\libevent\evdns_get_global_base()
 ```
 
 <details>
@@ -6323,7 +6323,7 @@ EVENT2_EXPORT_SYMBOL struct evdns_getaddrinfo_request * evdns_getaddrinfo ( stru
 **Форма вызова [`evdns_getaddrinfo`](../net.lm2#L12244):**
 
 ```lm2
-net\event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
+net.event\libevent\evdns_getaddrinfo(input_dns_base input_nodename input_servname input_hints_in input_cb input_arg)
 ```
 
 <details>
@@ -6368,7 +6368,7 @@ EVENT2_EXPORT_SYMBOL void evdns_getaddrinfo_cancel ( struct evdns_getaddrinfo_re
 **Форма вызова [`evdns_getaddrinfo_cancel`](../net.lm2#L15144):**
 
 ```lm2
-net\event\libevent\evdns_getaddrinfo_cancel(input_req)
+net.event\libevent\evdns_getaddrinfo_cancel(input_req)
 ```
 
 <a id="worked-capi_3b87e7b31e4110b3"></a>
@@ -6378,7 +6378,7 @@ net\event\libevent\evdns_getaddrinfo_cancel(input_req)
 
 ```lm2
 if: hasItem
-    net\event\libevent\evdns_getaddrinfo_cancel(req)
+    net.event\libevent\evdns_getaddrinfo_cancel(req)
     calls += 1
 ```
 
@@ -6411,7 +6411,7 @@ EVENT2_EXPORT_SYMBOL int evdns_init ( void )
 **Форма вызова [`evdns_init`](../net.lm2#L14231):**
 
 ```lm2
-net\event\libevent\evdns_init()
+net.event\libevent\evdns_init()
 ```
 
 <details>
@@ -6454,7 +6454,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_add ( unsigned long int address )
 **Форма вызова [`evdns_nameserver_add`](../net.lm2#L15678):**
 
 ```lm2
-net\event\libevent\evdns_nameserver_add(input_address)
+net.event\libevent\evdns_nameserver_add(input_address)
 ```
 
 <details>
@@ -6498,7 +6498,7 @@ EVENT2_EXPORT_SYMBOL int evdns_nameserver_ip_add ( const char * ip_as_string )
 **Форма вызова [`evdns_nameserver_ip_add`](../net.lm2#L9964):**
 
 ```lm2
-net\event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
+net.event\libevent\evdns_nameserver_ip_add(input_ip_as_string)
 ```
 
 <details>
@@ -6542,7 +6542,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolv_conf_parse ( int flags , const char * cons
 **Форма вызова [`evdns_resolv_conf_parse`](../net.lm2#L10534):**
 
 ```lm2
-net\event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
+net.event\libevent\evdns_resolv_conf_parse(input_flags input_filename)
 ```
 
 <details>
@@ -6592,7 +6592,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv4 ( const char * name , int flags , ev
 **Форма вызова [`evdns_resolve_ipv4`](../net.lm2#L10327):**
 
 ```lm2
-net\event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
+net.event\libevent\evdns_resolve_ipv4(input_name input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -6636,7 +6636,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_ipv6 ( const char * name , int flags , ev
 **Форма вызова [`evdns_resolve_ipv6`](../net.lm2#L10337):**
 
 ```lm2
-net\event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
+net.event\libevent\evdns_resolve_ipv6(input_name input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -6678,7 +6678,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse ( const struct in_addr * in , int
 **Форма вызова [`evdns_resolve_reverse`](../net.lm2#L10835):**
 
 ```lm2
-net\event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
+net.event\libevent\evdns_resolve_reverse(input_in input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -6722,7 +6722,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resolve_reverse_ipv6 ( const struct in6_addr * in
 **Форма вызова [`evdns_resolve_reverse_ipv6`](../net.lm2#L10817):**
 
 ```lm2
-net\event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
+net.event\libevent\evdns_resolve_reverse_ipv6(input_in input_flags input_callback input_ptr)
 ```
 
 <details>
@@ -6761,7 +6761,7 @@ EVENT2_EXPORT_SYMBOL int evdns_resume ( void )
 **Форма вызова [`evdns_resume`](../net.lm2#L14238):**
 
 ```lm2
-net\event\libevent\evdns_resume()
+net.event\libevent\evdns_resume()
 ```
 
 <details>
@@ -6802,7 +6802,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_add ( const char * domain )
 **Форма вызова [`evdns_search_add`](../net.lm2#L9942):**
 
 ```lm2
-net\event\libevent\evdns_search_add(input_domain)
+net.event\libevent\evdns_search_add(input_domain)
 ```
 
 <details>
@@ -6837,7 +6837,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_clear ( void )
 **Форма вызова [`evdns_search_clear`](../net.lm2#L14366):**
 
 ```lm2
-net\event\libevent\evdns_search_clear()
+net.event\libevent\evdns_search_clear()
 ```
 
 <details>
@@ -6874,7 +6874,7 @@ EVENT2_EXPORT_SYMBOL void evdns_search_ndots_set ( const int ndots )
 **Форма вызова [`evdns_search_ndots_set`](../net.lm2#L10022):**
 
 ```lm2
-net\event\libevent\evdns_search_ndots_set(input_ndots)
+net.event\libevent\evdns_search_ndots_set(input_ndots)
 ```
 
 <details>
@@ -6919,7 +6919,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_a_reply ( struct evdns_server_
 **Форма вызова [`evdns_server_request_add_a_reply`](../net.lm2#L12454):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
+net.event\libevent\evdns_server_request_add_a_reply(input_req input_name input_n input_addrs input_ttl)
 ```
 
 **Реализация C:** [evdns.c:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1851)
@@ -6955,7 +6955,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_aaaa_reply ( struct evdns_serv
 **Форма вызова [`evdns_server_request_add_aaaa_reply`](../net.lm2#L12464):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
+net.event\libevent\evdns_server_request_add_aaaa_reply(input_req input_name input_n input_addrs input_ttl)
 ```
 
 **Реализация C:** [evdns.c:1860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1860)
@@ -6990,7 +6990,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_cname_reply ( struct evdns_ser
 **Форма вызова [`evdns_server_request_add_cname_reply`](../net.lm2#L12435):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
+net.event\libevent\evdns_server_request_add_cname_reply(input_req input_name input_cname input_ttl)
 ```
 
 **Реализация C:** [evdns.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1893)
@@ -7026,7 +7026,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_ptr_reply ( struct evdns_serve
 **Форма вызова [`evdns_server_request_add_ptr_reply`](../net.lm2#L12529):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
+net.event\libevent\evdns_server_request_add_ptr_reply(input_req input_in input_inaddr_name input_hostname input_ttl)
 ```
 
 **Реализация C:** [evdns.c:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1869)
@@ -7066,7 +7066,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_add_reply ( struct evdns_server_re
 **Форма вызова [`evdns_server_request_add_reply`](../net.lm2#L12511):**
 
 ```lm2
-net\event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
+net.event\libevent\evdns_server_request_add_reply(input_req input_section input_name input_type input_dns_class input_ttl input_datalen input_is_name input_data)
 ```
 
 <details>
@@ -7105,7 +7105,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_drop ( struct evdns_server_request
 **Форма вызова [`evdns_server_request_drop`](../net.lm2#L15165):**
 
 ```lm2
-net\event\libevent\evdns_server_request_drop(input_req)
+net.event\libevent\evdns_server_request_drop(input_req)
 ```
 
 <a id="worked-capi_ac091d22e584d78b"></a>
@@ -7115,7 +7115,7 @@ net\event\libevent\evdns_server_request_drop(input_req)
 
 ```lm2
 int:
-    observed := net\event\libevent\evdns_server_request_drop(req)
+    observed := net.event\libevent\evdns_server_request_drop(req)
     matches := observed = expected
 ```
 
@@ -7159,7 +7159,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_get_requesting_addr ( struct evdns
 **Форма вызова [`evdns_server_request_get_requesting_addr`](../net.lm2#L12544):**
 
 ```lm2
-net\event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
+net.event\libevent\evdns_server_request_get_requesting_addr(input_req input_sa input_addr_len)
 ```
 
 <details>
@@ -7199,7 +7199,7 @@ EVENT2_EXPORT_SYMBOL int evdns_server_request_respond ( struct evdns_server_requ
 **Форма вызова [`evdns_server_request_respond`](../net.lm2#L12477):**
 
 ```lm2
-net\event\libevent\evdns_server_request_respond(input_req input_err)
+net.event\libevent\evdns_server_request_respond(input_req input_err)
 ```
 
 <details>
@@ -7237,7 +7237,7 @@ EVENT2_EXPORT_SYMBOL void evdns_server_request_set_flags ( struct evdns_server_r
 **Форма вызова [`evdns_server_request_set_flags`](../net.lm2#L12488):**
 
 ```lm2
-net\event\libevent\evdns_server_request_set_flags(input_req input_flags)
+net.event\libevent\evdns_server_request_set_flags(input_req input_flags)
 ```
 
 <details>
@@ -7274,7 +7274,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_log_fn ( evdns_debug_log_fn_type fn )
 **Форма вызова [`evdns_set_log_fn`](../net.lm2#L10045):**
 
 ```lm2
-net\event\libevent\evdns_set_log_fn(input_fn)
+net.event\libevent\evdns_set_log_fn(input_fn)
 ```
 
 **Реализация C:** [evdns.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-439)
@@ -7308,7 +7308,7 @@ EVENT2_EXPORT_SYMBOL int evdns_set_option ( const char * option , const char * v
 **Форма вызова [`evdns_set_option`](../net.lm2#L10232):**
 
 ```lm2
-net\event\libevent\evdns_set_option(input_option input_val input_flags)
+net.event\libevent\evdns_set_option(input_option input_val input_flags)
 ```
 
 <details>
@@ -7349,7 +7349,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_random_bytes_fn ( void ( * fn ) ( char * , s
 **Форма вызова [`evdns_set_random_bytes_fn`](../net.lm2#L10057):**
 
 ```lm2
-net\event\libevent\evdns_set_random_bytes_fn(input_fn)
+net.event\libevent\evdns_set_random_bytes_fn(input_fn)
 ```
 
 <details>
@@ -7386,7 +7386,7 @@ EVENT2_EXPORT_SYMBOL void evdns_set_transaction_id_fn ( ev_uint16_t ( * fn ) ( v
 **Форма вызова [`evdns_set_transaction_id_fn`](../net.lm2#L10069):**
 
 ```lm2
-net\event\libevent\evdns_set_transaction_id_fn(input_fn)
+net.event\libevent\evdns_set_transaction_id_fn(input_fn)
 ```
 
 **Реализация C:** [evdns.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevdns.c&lang=ru#line-1322)
@@ -7416,7 +7416,7 @@ EVENT2_EXPORT_SYMBOL void evdns_shutdown ( int fail_requests )
 **Форма вызова [`evdns_shutdown`](../net.lm2#L10217):**
 
 ```lm2
-net\event\libevent\evdns_shutdown(input_fail_requests)
+net.event\libevent\evdns_shutdown(input_fail_requests)
 ```
 
 <details>
@@ -7459,7 +7459,7 @@ EVENT2_EXPORT_SYMBOL void event_active ( struct event * ev , int res , short nca
 **Форма вызова [`event_active`](../net.lm2#L13120):**
 
 ```lm2
-net\event\libevent\active(input_ev input_res input_ncalls)
+net.event\libevent\active(input_ev input_res input_ncalls)
 ```
 
 <details>
@@ -7501,7 +7501,7 @@ EVENT2_EXPORT_SYMBOL int event_add ( struct event * ev , const struct timeval * 
 **Форма вызова [`event_add`](../net.lm2#L13134):**
 
 ```lm2
-net\event\libevent\add(input_ev input_timeout)
+net.event\libevent\add(input_ev input_timeout)
 ```
 
 <details>
@@ -7549,7 +7549,7 @@ EVENT2_EXPORT_SYMBOL int event_assign ( struct event * , struct event_base * , e
 **Форма вызова [`event_assign`](../net.lm2#L13156):**
 
 ```lm2
-net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+net.event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 <details>
@@ -7600,7 +7600,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_fd ( struct event_base * base , e
 **Форма вызова [`event_base_active_by_fd`](../net.lm2#L12682):**
 
 ```lm2
-net\event\libevent\base_active_by_fd(input_base input_fd input_events)
+net.event\libevent\base_active_by_fd(input_base input_fd input_events)
 ```
 
 <details>
@@ -7638,7 +7638,7 @@ EVENT2_EXPORT_SYMBOL void event_base_active_by_signal ( struct event_base * base
 **Форма вызова [`event_base_active_by_signal`](../net.lm2#L12757):**
 
 ```lm2
-net\event\libevent\base_active_by_signal(input_base input_sig)
+net.event\libevent\base_active_by_signal(input_base input_sig)
 ```
 
 <a id="worked-capi_62734ad1bcca81ce"></a>
@@ -7648,7 +7648,7 @@ net\event\libevent\base_active_by_signal(input_base input_sig)
 
 ```lm2
 if: hasItem
-    net\event\libevent\base_active_by_signal(base sig)
+    net.event\libevent\base_active_by_signal(base sig)
     calls += 1
 ```
 
@@ -7690,7 +7690,7 @@ EVENT2_EXPORT_SYMBOL int event_base_dispatch ( struct event_base * )
 **Форма вызова [`event_base_dispatch`](../net.lm2#L15230):**
 
 ```lm2
-net\event\libevent\base_dispatch(input_arg1)
+net.event\libevent\base_dispatch(input_arg1)
 ```
 
 <details>
@@ -7730,7 +7730,7 @@ EVENT2_EXPORT_SYMBOL void event_base_dump_events ( struct event_base * , FILE * 
 **Форма вызова [`event_base_dump_events`](../net.lm2#L12799):**
 
 ```lm2
-net\event\libevent\base_dump_events(input_arg1 input_arg2)
+net.event\libevent\base_dump_events(input_arg1 input_arg2)
 ```
 
 <details>
@@ -7771,7 +7771,7 @@ EVENT2_EXPORT_SYMBOL int event_base_foreach_event ( struct event_base * base , e
 **Форма вызова [`event_base_foreach_event`](../net.lm2#L12610):**
 
 ```lm2
-net\event\libevent\base_foreach_event(input_base input_fn input_arg)
+net.event\libevent\base_foreach_event(input_base input_fn input_arg)
 ```
 
 <details>
@@ -7814,7 +7814,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free ( struct event_base * )
 **Форма вызова [`event_base_free`](../net.lm2#L15267):**
 
 ```lm2
-net\event\libevent\base_free(input_arg1)
+net.event\libevent\base_free(input_arg1)
 ```
 
 <details>
@@ -7853,7 +7853,7 @@ EVENT2_EXPORT_SYMBOL void event_base_free_nofinalize ( struct event_base * )
 **Форма вызова [`event_base_free_nofinalize`](../net.lm2#L15273):**
 
 ```lm2
-net\event\libevent\base_free_nofinalize(input_arg1)
+net.event\libevent\base_free_nofinalize(input_arg1)
 ```
 
 **Реализация C:** [event.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-949)
@@ -7885,7 +7885,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_features ( const struct event_base * bas
 **Форма вызова [`event_base_get_features`](../net.lm2#L14545):**
 
 ```lm2
-net\event\libevent\base_get_features(input_base)
+net.event\libevent\base_get_features(input_base)
 ```
 
 <details>
@@ -7926,7 +7926,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_max_events ( struct event_base * , unsig
 **Форма вызова [`event_base_get_max_events`](../net.lm2#L12993):**
 
 ```lm2
-net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
+net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [event.c:1315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1315)
@@ -7958,7 +7958,7 @@ EVENT2_EXPORT_SYMBOL const char * event_base_get_method ( const struct event_bas
 **Форма вызова [`event_base_get_method`](../net.lm2#L14534):**
 
 ```lm2
-net\event\libevent\base_get_method(input_arg1)
+net.event\libevent\base_get_method(input_arg1)
 ```
 
 **Реализация C:** [event.c:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1835)
@@ -7990,7 +7990,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_npriorities ( struct event_base * eb )
 **Форма вызова [`event_base_get_npriorities`](../net.lm2#L15342):**
 
 ```lm2
-net\event\libevent\base_get_npriorities(input_eb)
+net.event\libevent\base_get_npriorities(input_eb)
 ```
 
 <details>
@@ -8030,7 +8030,7 @@ EVENT2_EXPORT_SYMBOL int event_base_get_num_events ( struct event_base * , unsig
 **Форма вызова [`event_base_get_num_events`](../net.lm2#L12977):**
 
 ```lm2
-net\event\libevent\base_get_num_events(input_arg1 input_arg2)
+net.event\libevent\base_get_num_events(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_f39065169f2b00fa"></a>
@@ -8040,7 +8040,7 @@ net\event\libevent\base_get_num_events(input_arg1 input_arg2)
 
 ```lm2
 int:
-    measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+    measured := net.event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
     atLeast16 := measured >= 16
 ```
 
@@ -8084,7 +8084,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_base_get_running_event ( struct event_
 **Форма вызова [`event_base_get_running_event`](../net.lm2#L15308):**
 
 ```lm2
-net\event\libevent\base_get_running_event(input_base)
+net.event\libevent\base_get_running_event(input_base)
 ```
 
 <details>
@@ -8124,7 +8124,7 @@ EVENT2_EXPORT_SYMBOL int event_base_gettimeofday_cached ( struct event_base * ba
 **Форма вызова [`event_base_gettimeofday_cached`](../net.lm2#L12963):**
 
 ```lm2
-net\event\libevent\base_gettimeofday_cached(input_base input_tv)
+net.event\libevent\base_gettimeofday_cached(input_base input_tv)
 ```
 
 <details>
@@ -8165,7 +8165,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_break ( struct event_base * )
 **Форма вызова [`event_base_got_break`](../net.lm2#L15237):**
 
 ```lm2
-net\event\libevent\base_got_break(input_arg1)
+net.event\libevent\base_got_break(input_arg1)
 ```
 
 <details>
@@ -8207,7 +8207,7 @@ EVENT2_EXPORT_SYMBOL int event_base_got_exit ( struct event_base * )
 **Форма вызова [`event_base_got_exit`](../net.lm2#L15244):**
 
 ```lm2
-net\event\libevent\base_got_exit(input_arg1)
+net.event\libevent\base_got_exit(input_arg1)
 ```
 
 <details>
@@ -8250,7 +8250,7 @@ EVENT2_EXPORT_SYMBOL const struct timeval * event_base_init_common_timeout ( str
 **Форма вызова [`event_base_init_common_timeout`](../net.lm2#L12844):**
 
 ```lm2
-net\event\libevent\base_init_common_timeout(input_base input_duration)
+net.event\libevent\base_init_common_timeout(input_base input_duration)
 ```
 
 <details>
@@ -8294,7 +8294,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loop ( struct event_base * , int )
 **Форма вызова [`event_base_loop`](../net.lm2#L12738):**
 
 ```lm2
-net\event\libevent\base_loop(input_arg1 input_arg2)
+net.event\libevent\base_loop(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8338,7 +8338,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopbreak ( struct event_base * )
 **Форма вызова [`event_base_loopbreak`](../net.lm2#L15251):**
 
 ```lm2
-net\event\libevent\base_loopbreak(input_arg1)
+net.event\libevent\base_loopbreak(input_arg1)
 ```
 
 <details>
@@ -8382,7 +8382,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopcontinue ( struct event_base * )
 **Форма вызова [`event_base_loopcontinue`](../net.lm2#L15258):**
 
 ```lm2
-net\event\libevent\base_loopcontinue(input_arg1)
+net.event\libevent\base_loopcontinue(input_arg1)
 ```
 
 <details>
@@ -8429,7 +8429,7 @@ EVENT2_EXPORT_SYMBOL int event_base_loopexit ( struct event_base * , const struc
 **Форма вызова [`event_base_loopexit`](../net.lm2#L12832):**
 
 ```lm2
-net\event\libevent\base_loopexit(input_arg1 input_arg2)
+net.event\libevent\base_loopexit(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8470,7 +8470,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new ( void )
 **Форма вызова [`event_base_new`](../net.lm2#L14305):**
 
 ```lm2
-net\event\libevent\base_new()
+net.event\libevent\base_new()
 ```
 
 <details>
@@ -8509,7 +8509,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_base_new_with_config ( const stru
 **Форма вызова [`event_base_new_with_config`](../net.lm2#L14559):**
 
 ```lm2
-net\event\libevent\base_new_with_config(input_arg1)
+net.event\libevent\base_new_with_config(input_arg1)
 ```
 
 <details>
@@ -8555,7 +8555,7 @@ EVENT2_EXPORT_SYMBOL int event_base_once ( struct event_base * , evutil_socket_t
 **Форма вызова [`event_base_once`](../net.lm2#L12704):**
 
 ```lm2
-net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+net.event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 <details>
@@ -8597,7 +8597,7 @@ EVENT2_EXPORT_SYMBOL int event_base_priority_init ( struct event_base * , int )
 **Форма вызова [`event_base_priority_init`](../net.lm2#L12746):**
 
 ```lm2
-net\event\libevent\base_priority_init(input_arg1 input_arg2)
+net.event\libevent\base_priority_init(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8644,7 +8644,7 @@ EVENT2_EXPORT_SYMBOL int event_base_set ( struct event_base * , struct event * )
 **Форма вызова [`event_base_set`](../net.lm2#L12937):**
 
 ```lm2
-net\event\libevent\base_set(input_arg1 input_arg2)
+net.event\libevent\base_set(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8683,7 +8683,7 @@ EVENT2_EXPORT_SYMBOL int event_base_update_cache_time ( struct event_base * base
 **Форма вызова [`event_base_update_cache_time`](../net.lm2#L15284):**
 
 ```lm2
-net\event\libevent\base_update_cache_time(input_base)
+net.event\libevent\base_update_cache_time(input_base)
 ```
 
 <details>
@@ -8725,7 +8725,7 @@ EVENT2_EXPORT_SYMBOL int event_config_avoid_method ( struct event_config * cfg ,
 **Форма вызова [`event_config_avoid_method`](../net.lm2#L13007):**
 
 ```lm2
-net\event\libevent\config_avoid_method(input_cfg input_method)
+net.event\libevent\config_avoid_method(input_cfg input_method)
 ```
 
 <details>
@@ -8762,7 +8762,7 @@ EVENT2_EXPORT_SYMBOL void event_config_free ( struct event_config * cfg )
 **Форма вызова [`event_config_free`](../net.lm2#L15352):**
 
 ```lm2
-net\event\libevent\config_free(input_cfg)
+net.event\libevent\config_free(input_cfg)
 ```
 
 **Реализация C:** [event.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1160)
@@ -8792,7 +8792,7 @@ EVENT2_EXPORT_SYMBOL struct event_config * event_config_new ( void )
 **Форма вызова [`event_config_new`](../net.lm2#L14321):**
 
 ```lm2
-net\event\libevent\config_new()
+net.event\libevent\config_new()
 ```
 
 <details>
@@ -8834,7 +8834,7 @@ EVENT2_EXPORT_SYMBOL int event_config_require_features ( struct event_config * c
 **Форма вызова [`event_config_require_features`](../net.lm2#L13036):**
 
 ```lm2
-net\event\libevent\config_require_features(input_cfg input_feature)
+net.event\libevent\config_require_features(input_cfg input_feature)
 ```
 
 <details>
@@ -8879,7 +8879,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_flag ( struct event_config * cfg , int
 **Форма вызова [`event_config_set_flag`](../net.lm2#L13050):**
 
 ```lm2
-net\event\libevent\config_set_flag(input_cfg input_flag)
+net.event\libevent\config_set_flag(input_cfg input_flag)
 ```
 
 <details>
@@ -8921,7 +8921,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_max_dispatch_interval ( struct event_c
 **Форма вызова [`event_config_set_max_dispatch_interval`](../net.lm2#L13074):**
 
 ```lm2
-net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
+net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
 ```
 
 <details>
@@ -8961,7 +8961,7 @@ EVENT2_EXPORT_SYMBOL int event_config_set_num_cpus_hint ( struct event_config * 
 **Форма вызова [`event_config_set_num_cpus_hint`](../net.lm2#L13022):**
 
 ```lm2
-net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
+net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
 ```
 
 **Реализация C:** [event.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1208)
@@ -8991,7 +8991,7 @@ EVENT2_EXPORT_SYMBOL void event_debug_unassign ( struct event * )
 **Форма вызова [`event_debug_unassign`](../net.lm2#L15187):**
 
 ```lm2
-net\event\libevent\debug_unassign(input_arg1)
+net.event\libevent\debug_unassign(input_arg1)
 ```
 
 <details>
@@ -9032,7 +9032,7 @@ EVENT2_EXPORT_SYMBOL int event_del ( struct event * )
 **Форма вызова [`event_del`](../net.lm2#L15177):**
 
 ```lm2
-net\event\libevent\del(input_arg1)
+net.event\libevent\del(input_arg1)
 ```
 
 <details>
@@ -9073,7 +9073,7 @@ EVENT2_EXPORT_SYMBOL int event_del_block ( struct event * ev )
 **Форма вызова [`event_del_block`](../net.lm2#L15204):**
 
 ```lm2
-net\event\libevent\del_block(input_ev)
+net.event\libevent\del_block(input_ev)
 ```
 
 **Реализация C:** [event.c:2807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2807)
@@ -9105,7 +9105,7 @@ EVENT2_EXPORT_SYMBOL int event_del_noblock ( struct event * ev )
 **Форма вызова [`event_del_noblock`](../net.lm2#L15211):**
 
 ```lm2
-net\event\libevent\del_noblock(input_ev)
+net.event\libevent\del_noblock(input_ev)
 ```
 
 **Реализация C:** [event.c:2813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2813)
@@ -9135,7 +9135,7 @@ EVENT2_EXPORT_SYMBOL int event_dispatch ( void )
 **Форма вызова [`event_dispatch`](../net.lm2#L14205):**
 
 ```lm2
-net\event\libevent\dispatch()
+net.event\libevent\dispatch()
 ```
 
 <details>
@@ -9178,7 +9178,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_logging ( ev_uint32_t which )
 **Форма вызова [`event_enable_debug_logging`](../net.lm2#L10034):**
 
 ```lm2
-net\event\libevent\enable_debug_logging(input_which)
+net.event\libevent\enable_debug_logging(input_which)
 ```
 
 <details>
@@ -9215,7 +9215,7 @@ EVENT2_EXPORT_SYMBOL void event_enable_debug_mode ( void )
 **Форма вызова [`event_enable_debug_mode`](../net.lm2#L14360):**
 
 ```lm2
-net\event\libevent\enable_debug_mode()
+net.event\libevent\enable_debug_mode()
 ```
 
 <details>
@@ -9259,7 +9259,7 @@ EVENT2_EXPORT_SYMBOL int event_finalize ( unsigned , struct event * , event_fina
 **Форма вызова [`event_finalize`](../net.lm2#L14152):**
 
 ```lm2
-net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
+net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [event.c:2291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2291)
@@ -9289,7 +9289,7 @@ EVENT2_EXPORT_SYMBOL void event_free ( struct event * )
 **Форма вызова [`event_free`](../net.lm2#L15193):**
 
 ```lm2
-net\event\libevent\free(input_arg1)
+net.event\libevent\free(input_arg1)
 ```
 
 <details>
@@ -9328,7 +9328,7 @@ EVENT2_EXPORT_SYMBOL int event_free_finalize ( unsigned , struct event * , event
 **Форма вызова [`event_free_finalize`](../net.lm2#L14159):**
 
 ```lm2
-net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
+net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [event.c:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2297)
@@ -9363,7 +9363,7 @@ EVENT2_EXPORT_SYMBOL void event_get_assignment ( const struct event * event , st
 **Форма вызова [`event_get_assignment`](../net.lm2#L10767):**
 
 ```lm2
-net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
+net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
 ```
 
 <details>
@@ -9402,7 +9402,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_get_base ( const struct event * e
 **Форма вызова [`event_get_base`](../net.lm2#L14512):**
 
 ```lm2
-net\event\libevent\get_base(input_ev)
+net.event\libevent\get_base(input_ev)
 ```
 
 **Реализация C:** [event.c:2463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2463)
@@ -9434,7 +9434,7 @@ EVENT2_EXPORT_SYMBOL event_callback_fn event_get_callback ( const struct event *
 **Форма вызова [`event_get_callback`](../net.lm2#L14465):**
 
 ```lm2
-net\event\libevent\get_callback(input_ev)
+net.event\libevent\get_callback(input_ev)
 ```
 
 **Реализация C:** [event.c:2477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2477)
@@ -9466,7 +9466,7 @@ EVENT2_EXPORT_SYMBOL void * event_get_callback_arg ( const struct event * ev )
 **Форма вызова [`event_get_callback_arg`](../net.lm2#L14502):**
 
 ```lm2
-net\event\libevent\get_callback_arg(input_ev)
+net.event\libevent\get_callback_arg(input_ev)
 ```
 
 **Реализация C:** [event.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2484)
@@ -9498,7 +9498,7 @@ EVENT2_EXPORT_SYMBOL short event_get_events ( const struct event * ev )
 **Форма вызова [`event_get_events`](../net.lm2#L14522):**
 
 ```lm2
-net\event\libevent\get_events(input_ev)
+net.event\libevent\get_events(input_ev)
 ```
 
 **Реализация C:** [event.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2470)
@@ -9530,7 +9530,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t event_get_fd ( const struct event * ev )
 **Форма вызова [`event_get_fd`](../net.lm2#L14475):**
 
 ```lm2
-net\event\libevent\get_fd(input_ev)
+net.event\libevent\get_fd(input_ev)
 ```
 
 **Реализация C:** [event.c:2456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2456)
@@ -9560,7 +9560,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_method ( void )
 **Форма вызова [`event_get_method`](../net.lm2#L14169):**
 
 ```lm2
-net\event\libevent\get_method()
+net.event\libevent\get_method()
 ```
 
 <details>
@@ -9603,7 +9603,7 @@ EVENT2_EXPORT_SYMBOL int event_get_priority ( const struct event * ev )
 **Форма вызова [`event_get_priority`](../net.lm2#L14485):**
 
 ```lm2
-net\event\libevent\get_priority(input_ev)
+net.event\libevent\get_priority(input_ev)
 ```
 
 <details>
@@ -9640,7 +9640,7 @@ EVENT2_EXPORT_SYMBOL size_t event_get_struct_event_size ( void )
 **Форма вызова [`event_get_struct_event_size`](../net.lm2#L14350):**
 
 ```lm2
-net\event\libevent\get_struct_event_size()
+net.event\libevent\get_struct_event_size()
 ```
 
 <details>
@@ -9681,7 +9681,7 @@ EVENT2_EXPORT_SYMBOL const char * * event_get_supported_methods ( void )
 **Форма вызова [`event_get_supported_methods`](../net.lm2#L14187):**
 
 ```lm2
-net\event\libevent\get_supported_methods()
+net.event\libevent\get_supported_methods()
 ```
 
 <details>
@@ -9718,7 +9718,7 @@ EVENT2_EXPORT_SYMBOL const char * event_get_version ( void )
 **Форма вызова [`event_get_version`](../net.lm2#L14176):**
 
 ```lm2
-net\event\libevent\get_version()
+net.event\libevent\get_version()
 ```
 
 <a id="worked-capi_282483f696452efa"></a>
@@ -9727,7 +9727,7 @@ net\event\libevent\get_version()
 Сохраним адрес, возвращённый `get_version`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char net\event\libevent\get_version()
+const: address :@char net.event\libevent\get_version()
 hasAddress :int (address != 0)
 ```
 
@@ -9769,7 +9769,7 @@ EVENT2_EXPORT_SYMBOL ev_uint32_t event_get_version_number ( void )
 **Форма вызова [`event_get_version_number`](../net.lm2#L14196):**
 
 ```lm2
-net\event\libevent\get_version_number()
+net.event\libevent\get_version_number()
 ```
 
 <details>
@@ -9811,7 +9811,7 @@ EVENT2_EXPORT_SYMBOL int event_gettime_monotonic ( struct event_base * base , st
 **Форма вызова [`event_gettime_monotonic`](../net.lm2#L12950):**
 
 ```lm2
-net\event\libevent\gettime_monotonic(input_base input_tp)
+net.event\libevent\gettime_monotonic(input_base input_tp)
 ```
 
 <details>
@@ -9848,7 +9848,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * event_init ( void )
 **Форма вызова [`event_init`](../net.lm2#L14311):**
 
 ```lm2
-net\event\libevent\init()
+net.event\libevent\init()
 ```
 
 <details>
@@ -9892,7 +9892,7 @@ EVENT2_EXPORT_SYMBOL int event_initialized ( const struct event * ev )
 **Форма вызова [`event_initialized`](../net.lm2#L14492):**
 
 ```lm2
-net\event\libevent\initialized(input_ev)
+net.event\libevent\initialized(input_ev)
 ```
 
 <details>
@@ -9933,7 +9933,7 @@ EVENT2_EXPORT_SYMBOL int event_loop ( int )
 **Форма вызова [`event_loop`](../net.lm2#L10175):**
 
 ```lm2
-net\event\libevent\loop(input_arg1)
+net.event\libevent\loop(input_arg1)
 ```
 
 <details>
@@ -9976,7 +9976,7 @@ EVENT2_EXPORT_SYMBOL int event_loopbreak ( void )
 **Форма вызова [`event_loopbreak`](../net.lm2#L14266):**
 
 ```lm2
-net\event\libevent\loopbreak()
+net.event\libevent\loopbreak()
 ```
 
 <details>
@@ -10019,7 +10019,7 @@ EVENT2_EXPORT_SYMBOL int event_loopexit ( const struct timeval * )
 **Форма вызова [`event_loopexit`](../net.lm2#L14696):**
 
 ```lm2
-net\event\libevent\loopexit(input_arg1)
+net.event\libevent\loopexit(input_arg1)
 ```
 
 <details>
@@ -10066,7 +10066,7 @@ EVENT2_EXPORT_SYMBOL struct event * event_new ( struct event_base * , evutil_soc
 **Форма вызова [`event_new`](../net.lm2#L12724):**
 
 ```lm2
-net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <details>
@@ -10124,7 +10124,7 @@ EVENT2_EXPORT_SYMBOL int event_once ( evutil_socket_t , short , void ( * ) ( evu
 **Форма вызова [`event_once`](../net.lm2#L10520):**
 
 ```lm2
-net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <details>
@@ -10169,7 +10169,7 @@ EVENT2_EXPORT_SYMBOL int event_pending ( const struct event * ev , short events 
 **Форма вызова [`event_pending`](../net.lm2#L10785):**
 
 ```lm2
-net\event\libevent\pending(input_ev input_events input_tv)
+net.event\libevent\pending(input_ev input_events input_tv)
 ```
 
 **Реализация C:** [event.c:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2389)
@@ -10201,7 +10201,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_init ( int )
 **Форма вызова [`event_priority_init`](../net.lm2#L10181):**
 
 ```lm2
-net\event\libevent\priority_init(input_arg1)
+net.event\libevent\priority_init(input_arg1)
 ```
 
 <details>
@@ -10243,7 +10243,7 @@ EVENT2_EXPORT_SYMBOL int event_priority_set ( struct event * , int )
 **Форма вызова [`event_priority_set`](../net.lm2#L13106):**
 
 ```lm2
-net\event\libevent\priority_set(input_arg1 input_arg2)
+net.event\libevent\priority_set(input_arg1 input_arg2)
 ```
 
 <details>
@@ -10284,7 +10284,7 @@ EVENT2_EXPORT_SYMBOL int event_reinit ( struct event_base * base )
 **Форма вызова [`event_reinit`](../net.lm2#L15298):**
 
 ```lm2
-net\event\libevent\reinit(input_base)
+net.event\libevent\reinit(input_base)
 ```
 
 <details>
@@ -10327,7 +10327,7 @@ EVENT2_EXPORT_SYMBOL int event_remove_timer ( struct event * ev )
 **Форма вызова [`event_remove_timer`](../net.lm2#L15218):**
 
 ```lm2
-net\event\libevent\remove_timer(input_ev)
+net.event\libevent\remove_timer(input_ev)
 ```
 
 <a id="worked-capi_49cb31e91471149a"></a>
@@ -10336,7 +10336,7 @@ net\event\libevent\remove_timer(input_ev)
 Проверим, успешно ли завершился вызов `remove_timer`.
 
 ```lm2
-int: status := net\event\libevent\remove_timer(ev), succeeded := status = 0
+int: status := net.event\libevent\remove_timer(ev), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -10375,7 +10375,7 @@ EVENT2_EXPORT_SYMBOL void * event_self_cbarg ( void )
 **Форма вызова [`event_self_cbarg`](../net.lm2#L14276):**
 
 ```lm2
-net\event\libevent\self_cbarg()
+net.event\libevent\self_cbarg()
 ```
 
 <details>
@@ -10424,7 +10424,7 @@ EVENT2_EXPORT_SYMBOL void event_set ( struct event * , evutil_socket_t , short ,
 **Форма вызова [`event_set`](../net.lm2#L13092):**
 
 ```lm2
-net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 <details>
@@ -10462,7 +10462,7 @@ EVENT2_EXPORT_SYMBOL void event_set_fatal_callback ( event_fatal_cb cb )
 **Форма вызова [`event_set_fatal_callback`](../net.lm2#L10079):**
 
 ```lm2
-net\event\libevent\set_fatal_callback(input_cb)
+net.event\libevent\set_fatal_callback(input_cb)
 ```
 
 <details>
@@ -10501,7 +10501,7 @@ EVENT2_EXPORT_SYMBOL void event_set_log_callback ( event_log_cb cb )
 **Форма вызова [`event_set_log_callback`](../net.lm2#L10091):**
 
 ```lm2
-net\event\libevent\set_log_callback(input_cb)
+net.event\libevent\set_log_callback(input_cb)
 ```
 
 **Реализация C:** [log.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=ru#line-213)
@@ -10533,7 +10533,7 @@ EVENT2_EXPORT_SYMBOL void event_set_mem_functions ( void * ( * malloc_fn ) ( siz
 **Форма вызова [`event_set_mem_functions`](../net.lm2#L10449):**
 
 ```lm2
-net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
+net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 <details>
@@ -10578,7 +10578,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_accept_socket ( struct evhttp * http , evutil_so
 **Форма вызова [`evhttp_accept_socket`](../net.lm2#L13519):**
 
 ```lm2
-net\event\libevent\evhttp_accept_socket(input_http input_fd)
+net.event\libevent\evhttp_accept_socket(input_http input_fd)
 ```
 
 <details>
@@ -10622,7 +10622,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_accept_socket_with_hand
 **Форма вызова [`evhttp_accept_socket_with_handle`](../net.lm2#L13532):**
 
 ```lm2
-net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
+net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
 ```
 
 <details>
@@ -10665,7 +10665,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_header ( struct evkeyvalq * headers , const 
 **Форма вызова [`evhttp_add_header`](../net.lm2#L13886):**
 
 ```lm2
-net\event\libevent\evhttp_add_header(input_headers input_key input_value)
+net.event\libevent\evhttp_add_header(input_headers input_key input_value)
 ```
 
 <details>
@@ -10705,7 +10705,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_server_alias ( struct evhttp * http , const 
 **Форма вызова [`evhttp_add_server_alias`](../net.lm2#L13355):**
 
 ```lm2
-net\event\libevent\evhttp_add_server_alias(input_http input_alias)
+net.event\libevent\evhttp_add_server_alias(input_http input_alias)
 ```
 
 <details>
@@ -10746,7 +10746,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_add_virtual_host ( struct evhttp * http , const 
 **Форма вызова [`evhttp_add_virtual_host`](../net.lm2#L13441):**
 
 ```lm2
-net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
+net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
 ```
 
 <details>
@@ -10792,7 +10792,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_listener ( struct 
 **Форма вызова [`evhttp_bind_listener`](../net.lm2#L13598):**
 
 ```lm2
-net\event\libevent\evhttp_bind_listener(input_http input_listener)
+net.event\libevent\evhttp_bind_listener(input_http input_listener)
 ```
 
 **Реализация C:** [http.c:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3794)
@@ -10826,7 +10826,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_bind_socket ( struct evhttp * http , const char 
 **Форма вызова [`evhttp_bind_socket`](../net.lm2#L13390):**
 
 ```lm2
-net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
+net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
 ```
 
 <details>
@@ -10869,7 +10869,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_bound_socket * evhttp_bind_socket_with_handle
 **Форма вызова [`evhttp_bind_socket_with_handle`](../net.lm2#L13405):**
 
 ```lm2
-net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
+net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
 ```
 
 <details>
@@ -10910,7 +10910,7 @@ EVENT2_EXPORT_SYMBOL evutil_socket_t evhttp_bound_socket_get_fd ( struct evhttp_
 **Форма вызова [`evhttp_bound_socket_get_fd`](../net.lm2#L15397):**
 
 ```lm2
-net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
+net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
 ```
 
 <details>
@@ -10949,7 +10949,7 @@ EVENT2_EXPORT_SYMBOL struct evconnlistener * evhttp_bound_socket_get_listener ( 
 **Форма вызова [`evhttp_bound_socket_get_listener`](../net.lm2#L15407):**
 
 ```lm2
-net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
+net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
 ```
 
 **Реализация C:** [http.c:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3816)
@@ -10979,7 +10979,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_cancel_request ( struct evhttp_request * req )
 **Форма вызова [`evhttp_cancel_request`](../net.lm2#L15539):**
 
 ```lm2
-net\event\libevent\evhttp_cancel_request(input_req)
+net.event\libevent\evhttp_cancel_request(input_req)
 ```
 
 <details>
@@ -11018,7 +11018,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_clear_headers ( struct evkeyvalq * headers )
 **Форма вызова [`evhttp_clear_headers`](../net.lm2#L15577):**
 
 ```lm2
-net\event\libevent\evhttp_clear_headers(input_headers)
+net.event\libevent\evhttp_clear_headers(input_headers)
 ```
 
 **Реализация C:** [http.c:1947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1947)
@@ -11054,7 +11054,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_buffereve
 **Форма вызова [`evhttp_connection_base_bufferevent_new`](../net.lm2#L12923):**
 
 ```lm2
-net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
+net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
 ```
 
 **Реализация C:** [http.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2545)
@@ -11089,7 +11089,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_base_new ( str
 **Форма вызова [`evhttp_connection_base_new`](../net.lm2#L12899):**
 
 ```lm2
-net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
+net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
 ```
 
 **Реализация C:** [http.c:2621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2621)
@@ -11119,7 +11119,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free ( struct evhttp_connection * ev
 **Форма вызова [`evhttp_connection_free`](../net.lm2#L15449):**
 
 ```lm2
-net\event\libevent\evhttp_connection_free(input_evcon)
+net.event\libevent\evhttp_connection_free(input_evcon)
 ```
 
 <details>
@@ -11156,7 +11156,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_free_on_completion ( struct evhttp_c
 **Форма вызова [`evhttp_connection_free_on_completion`](../net.lm2#L15455):**
 
 ```lm2
-net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
+net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
 ```
 
 <details>
@@ -11195,7 +11195,7 @@ EVENT2_EXPORT_SYMBOL const struct sockaddr * evhttp_connection_get_addr ( struct
 **Форма вызова [`evhttp_connection_get_addr`](../net.lm2#L15420):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_addr(input_evcon)
+net.event\libevent\evhttp_connection_get_addr(input_evcon)
 ```
 
 **Реализация C:** [http.c:2724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2724)
@@ -11227,7 +11227,7 @@ EVENT2_EXPORT_SYMBOL struct event_base * evhttp_connection_get_base ( struct evh
 **Форма вызова [`evhttp_connection_get_base`](../net.lm2#L15465):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_base(input_req)
+net.event\libevent\evhttp_connection_get_base(input_req)
 ```
 
 **Реализация C:** [http.c:4247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4247)
@@ -11259,7 +11259,7 @@ EVENT2_EXPORT_SYMBOL struct bufferevent * evhttp_connection_get_bufferevent ( st
 **Форма вызова [`evhttp_connection_get_bufferevent`](../net.lm2#L15430):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
+net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
 ```
 
 **Реализация C:** [http.c:2609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2609)
@@ -11291,7 +11291,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_get_peer ( struct evhttp_connection 
 **Форма вызова [`evhttp_connection_get_peer`](../net.lm2#L13299):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
+net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
 ```
 
 **Реализация C:** [http.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2716)
@@ -11323,7 +11323,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_connection_get_server ( struct evhtt
 **Форма вызова [`evhttp_connection_get_server`](../net.lm2#L15440):**
 
 ```lm2
-net\event\libevent\evhttp_connection_get_server(input_evcon)
+net.event\libevent\evhttp_connection_get_server(input_evcon)
 ```
 
 **Реализация C:** [http.c:2615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2615)
@@ -11356,7 +11356,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_connection_new ( const ch
 **Форма вызова [`evhttp_connection_new`](../net.lm2#L10309):**
 
 ```lm2
-net\event\libevent\evhttp_connection_new(input_address input_port)
+net.event\libevent\evhttp_connection_new(input_address input_port)
 ```
 
 <details>
@@ -11398,7 +11398,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_base ( struct evhttp_connection 
 **Форма вызова [`evhttp_connection_set_base`](../net.lm2#L13312):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
+net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
 ```
 
 <details>
@@ -11437,7 +11437,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_closecb ( struct evhttp_connecti
 **Форма вызова [`evhttp_connection_set_closecb`](../net.lm2#L13215):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
+net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
 ```
 
 **Реализация C:** [http.c:2708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2708)
@@ -11468,7 +11468,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_family ( struct evhttp_connectio
 **Форма вызова [`evhttp_connection_set_family`](../net.lm2#L13227):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
+net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
 ```
 
 **Реализация C:** [http.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2627)
@@ -11501,7 +11501,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_connection_set_flags ( struct evhttp_connection 
 **Форма вызова [`evhttp_connection_set_flags`](../net.lm2#L13240):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
+net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
 ```
 
 <details>
@@ -11539,7 +11539,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_initial_retry_tv ( struct evhttp
 **Форма вызова [`evhttp_connection_set_initial_retry_tv`](../net.lm2#L13277):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
+net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
 ```
 
 **Реализация C:** [http.c:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2689)
@@ -11570,7 +11570,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_address ( struct evhttp_co
 **Форма вызова [`evhttp_connection_set_local_address`](../net.lm2#L13168):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
+net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
 ```
 
 **Реализация C:** [http.c:1293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1293)
@@ -11601,7 +11601,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_local_port ( struct evhttp_conne
 **Форма вызова [`evhttp_connection_set_local_port`](../net.lm2#L13201):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
+net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
 ```
 
 **Реализация C:** [http.c:1304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1304)
@@ -11630,7 +11630,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_body_size ( struct evhttp_co
 **Форма вызова [`evhttp_connection_set_max_body_size`](../net.lm2#L13179):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
+net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
 ```
 
 **Реализация C:** [http.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-652)
@@ -11659,7 +11659,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_max_headers_size ( struct evhttp
 **Форма вызова [`evhttp_connection_set_max_headers_size`](../net.lm2#L13189):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
+net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
 ```
 
 **Реализация C:** [http.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-643)
@@ -11690,7 +11690,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_retries ( struct evhttp_connecti
 **Форма вызова [`evhttp_connection_set_retries`](../net.lm2#L13251):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
+net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
 ```
 
 **Реализация C:** [http.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2701)
@@ -11721,7 +11721,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout ( struct evhttp_connecti
 **Форма вызова [`evhttp_connection_set_timeout`](../net.lm2#L13262):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
+net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
 ```
 
 **Реализация C:** [http.c:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2660)
@@ -11752,7 +11752,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_connection_set_timeout_tv ( struct evhttp_conne
 **Форма вызова [`evhttp_connection_set_timeout_tv`](../net.lm2#L13285):**
 
 ```lm2
-net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
+net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
 ```
 
 **Реализация C:** [http.c:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2674)
@@ -11784,7 +11784,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_decode_uri ( const char * uri )
 **Форма вызова [`evhttp_decode_uri`](../net.lm2#L10012):**
 
 ```lm2
-net\event\libevent\evhttp_decode_uri(input_uri)
+net.event\libevent\evhttp_decode_uri(input_uri)
 ```
 
 <details>
@@ -11826,7 +11826,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_del_accept_socket ( struct evhttp * http , stru
 **Форма вызова [`evhttp_del_accept_socket`](../net.lm2#L13610):**
 
 ```lm2
-net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
+net.event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
 ```
 
 <details>
@@ -11873,7 +11873,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_del_cb ( struct evhttp * , const char * )
 **Форма вызова [`evhttp_del_cb`](../net.lm2#L13343):**
 
 ```lm2
-net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
+net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [http.c:4106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4106)
@@ -11905,7 +11905,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_encode_uri ( const char * str )
 **Форма вызова [`evhttp_encode_uri`](../net.lm2#L9999):**
 
 ```lm2
-net\event\libevent\evhttp_encode_uri(input_str)
+net.event\libevent\evhttp_encode_uri(input_str)
 ```
 
 <details>
@@ -11945,7 +11945,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_find_header ( const struct evkeyvalq * 
 **Форма вызова [`evhttp_find_header`](../net.lm2#L10799):**
 
 ```lm2
-net\event\libevent\evhttp_find_header(input_headers input_key)
+net.event\libevent\evhttp_find_header(input_headers input_key)
 ```
 
 <details>
@@ -11984,7 +11984,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_foreach_bound_socket ( struct evhttp * http , e
 **Форма вызова [`evhttp_foreach_bound_socket`](../net.lm2#L13584):**
 
 ```lm2
-net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
+net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
 ```
 
 **Реализация C:** [http.c:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3760)
@@ -12014,7 +12014,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_free ( struct evhttp * http )
 **Форма вызова [`evhttp_free`](../net.lm2#L15362):**
 
 ```lm2
-net\event\libevent\evhttp_free(input_http)
+net.event\libevent\evhttp_free(input_http)
 ```
 
 <details>
@@ -12055,7 +12055,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_htmlescape ( const char * html )
 **Форма вызова [`evhttp_htmlescape`](../net.lm2#L9953):**
 
 ```lm2
-net\event\libevent\evhttp_htmlescape(input_html)
+net.event\libevent\evhttp_htmlescape(input_html)
 ```
 
 <details>
@@ -12103,7 +12103,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_make_request ( struct evhttp_connection * evcon 
 **Форма вызова [`evhttp_make_request`](../net.lm2#L13330):**
 
 ```lm2
-net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
+net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
 ```
 
 <details>
@@ -12147,7 +12147,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_new ( struct event_base * base )
 **Форма вызова [`evhttp_new`](../net.lm2#L15319):**
 
 ```lm2
-net\event\libevent\evhttp_new(input_base)
+net.event\libevent\evhttp_new(input_base)
 ```
 
 <details>
@@ -12187,7 +12187,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query ( const char * uri , struct evkeyval
 **Форма вызова [`evhttp_parse_query`](../net.lm2#L10382):**
 
 ```lm2
-net\event\libevent\evhttp_parse_query(input_uri input_headers)
+net.event\libevent\evhttp_parse_query(input_uri input_headers)
 ```
 
 <details>
@@ -12235,7 +12235,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_parse_query_str ( const char * uri , struct evke
 **Форма вызова [`evhttp_parse_query_str`](../net.lm2#L10390):**
 
 ```lm2
-net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
+net.event\libevent\evhttp_parse_query_str(input_uri input_headers)
 ```
 
 <details>
@@ -12281,7 +12281,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_header ( struct evkeyvalq * headers , con
 **Форма вызова [`evhttp_remove_header`](../net.lm2#L13871):**
 
 ```lm2
-net\event\libevent\evhttp_remove_header(input_headers input_key)
+net.event\libevent\evhttp_remove_header(input_headers input_key)
 ```
 
 <details>
@@ -12324,7 +12324,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_server_alias ( struct evhttp * http , con
 **Форма вызова [`evhttp_remove_server_alias`](../net.lm2#L13362):**
 
 ```lm2
-net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
+net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
 ```
 
 <details>
@@ -12364,7 +12364,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_remove_virtual_host ( struct evhttp * http , str
 **Форма вызова [`evhttp_remove_virtual_host`](../net.lm2#L15374):**
 
 ```lm2
-net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
+net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
 ```
 
 <details>
@@ -12401,7 +12401,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_free ( struct evhttp_request * req )
 **Форма вызова [`evhttp_request_free`](../net.lm2#L15545):**
 
 ```lm2
-net\event\libevent\evhttp_request_free(input_req)
+net.event\libevent\evhttp_request_free(input_req)
 ```
 
 **Реализация C:** [http.c:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4195)
@@ -12433,7 +12433,7 @@ EVENT2_EXPORT_SYMBOL enum evhttp_cmd_type evhttp_request_get_command ( const str
 **Форма вызова [`evhttp_request_get_command`](../net.lm2#L14585):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_command(input_req)
+net.event\libevent\evhttp_request_get_command(input_req)
 ```
 
 **Реализация C:** [http.c:4339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4339)
@@ -12465,7 +12465,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evhttp_request_get_connection ( 
 **Форма вызова [`evhttp_request_get_connection`](../net.lm2#L15514):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_connection(input_req)
+net.event\libevent\evhttp_request_get_connection(input_req)
 ```
 
 <details>
@@ -12504,7 +12504,7 @@ EVENT2_EXPORT_SYMBOL const struct evhttp_uri * evhttp_request_get_evhttp_uri ( c
 **Форма вызова [`evhttp_request_get_evhttp_uri`](../net.lm2#L14604):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
+net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
 ```
 
 **Реализация C:** [http.c:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4293)
@@ -12536,7 +12536,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_host ( struct evhttp_reques
 **Форма вызова [`evhttp_request_get_host`](../net.lm2#L15478):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_host(input_req)
+net.event\libevent\evhttp_request_get_host(input_req)
 ```
 
 **Реализация C:** [http.c:4301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4301)
@@ -12568,7 +12568,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_input_buffer ( struct 
 **Форма вызова [`evhttp_request_get_input_buffer`](../net.lm2#L15498):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_input_buffer(input_req)
+net.event\libevent\evhttp_request_get_input_buffer(input_req)
 ```
 
 **Реализация C:** [http.c:4368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4368)
@@ -12600,7 +12600,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_input_headers ( struc
 **Форма вызова [`evhttp_request_get_input_headers`](../net.lm2#L15524):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_input_headers(input_req)
+net.event\libevent\evhttp_request_get_input_headers(input_req)
 ```
 
 **Реализация C:** [http.c:4356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4356)
@@ -12632,7 +12632,7 @@ EVENT2_EXPORT_SYMBOL struct evbuffer * evhttp_request_get_output_buffer ( struct
 **Форма вызова [`evhttp_request_get_output_buffer`](../net.lm2#L15504):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_output_buffer(input_req)
+net.event\libevent\evhttp_request_get_output_buffer(input_req)
 ```
 
 **Реализация C:** [http.c:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4374)
@@ -12664,7 +12664,7 @@ EVENT2_EXPORT_SYMBOL struct evkeyvalq * evhttp_request_get_output_headers ( stru
 **Форма вызова [`evhttp_request_get_output_headers`](../net.lm2#L15530):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_output_headers(input_req)
+net.event\libevent\evhttp_request_get_output_headers(input_req)
 ```
 
 **Реализация C:** [http.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4362)
@@ -12694,7 +12694,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_get_response_code ( const struct evhttp_
 **Форма вызова [`evhttp_request_get_response_code`](../net.lm2#L14594):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_response_code(input_req)
+net.event\libevent\evhttp_request_get_response_code(input_req)
 ```
 
 **Реализация C:** [http.c:4344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4344)
@@ -12724,7 +12724,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_response_code_line ( const 
 **Форма вызова [`evhttp_request_get_response_code_line`](../net.lm2#L14569):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_response_code_line(input_req)
+net.event\libevent\evhttp_request_get_response_code_line(input_req)
 ```
 
 **Реализация C:** [http.c:4350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4350)
@@ -12756,7 +12756,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_request_get_uri ( const struct evhttp_r
 **Форма вызова [`evhttp_request_get_uri`](../net.lm2#L14575):**
 
 ```lm2
-net\event\libevent\evhttp_request_get_uri(input_req)
+net.event\libevent\evhttp_request_get_uri(input_req)
 ```
 
 <details>
@@ -12795,7 +12795,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_request_is_owned ( struct evhttp_request * req )
 **Форма вызова [`evhttp_request_is_owned`](../net.lm2#L15488):**
 
 ```lm2
-net\event\libevent\evhttp_request_is_owned(input_req)
+net.event\libevent\evhttp_request_is_owned(input_req)
 ```
 
 <a id="worked-capi_eb45204751b91773"></a>
@@ -12804,7 +12804,7 @@ net\event\libevent\evhttp_request_is_owned(input_req)
 Сохраним ответ `evhttp_request_is_owned` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := net\event\libevent\evhttp_request_is_owned(req)
+int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
 if: flag
     matches += 1
 ```
@@ -12841,7 +12841,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_request * evhttp_request_new ( void ( * cb ) 
 **Форма вызова [`evhttp_request_new`](../net.lm2#L10463):**
 
 ```lm2
-net\event\libevent\evhttp_request_new(input_cb input_arg)
+net.event\libevent\evhttp_request_new(input_cb input_arg)
 ```
 
 <details>
@@ -12878,7 +12878,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_own ( struct evhttp_request * req )
 **Форма вызова [`evhttp_request_own`](../net.lm2#L15551):**
 
 ```lm2
-net\event\libevent\evhttp_request_own(input_req)
+net.event\libevent\evhttp_request_own(input_req)
 ```
 
 <details>
@@ -12916,7 +12916,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_chunked_cb ( struct evhttp_request 
 **Форма вызова [`evhttp_request_set_chunked_cb`](../net.lm2#L13624):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
+net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
 ```
 
 **Реализация C:** [http.c:4253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4253)
@@ -12947,7 +12947,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_error_cb ( struct evhttp_request * 
 **Форма вызова [`evhttp_request_set_error_cb`](../net.lm2#L13636):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
+net.event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
 ```
 
 <details>
@@ -12987,7 +12987,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_header_cb ( struct evhttp_request *
 **Форма вызова [`evhttp_request_set_header_cb`](../net.lm2#L13649):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
+net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
 ```
 
 **Реализация C:** [http.c:4260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4260)
@@ -13019,7 +13019,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_request_set_on_complete_cb ( struct evhttp_requ
 **Форма вызова [`evhttp_request_set_on_complete_cb`](../net.lm2#L13664):**
 
 ```lm2
-net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
+net.event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
 ```
 
 <details>
@@ -13058,7 +13058,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_error ( struct evhttp_request * req , int 
 **Форма вызова [`evhttp_send_error`](../net.lm2#L13692):**
 
 ```lm2
-net\event\libevent\evhttp_send_error(input_req input_error input_reason)
+net.event\libevent\evhttp_send_error(input_req input_error input_reason)
 ```
 
 <details>
@@ -13098,7 +13098,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply ( struct evhttp_request * req , int 
 **Форма вызова [`evhttp_send_reply`](../net.lm2#L13708):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
+net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
 ```
 
 <details>
@@ -13136,7 +13136,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk ( struct evhttp_request * req 
 **Форма вызова [`evhttp_send_reply_chunk`](../net.lm2#L13720):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
+net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
 ```
 
 <details>
@@ -13176,7 +13176,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_chunk_with_cb ( struct evhttp_reques
 **Форма вызова [`evhttp_send_reply_chunk_with_cb`](../net.lm2#L13736):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
+net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
 ```
 
 <details>
@@ -13213,7 +13213,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_end ( struct evhttp_request * req )
 **Форма вызова [`evhttp_send_reply_end`](../net.lm2#L15557):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_end(input_req)
+net.event\libevent\evhttp_send_reply_end(input_req)
 ```
 
 **Реализация C:** [http.c:3092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3092)
@@ -13245,7 +13245,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_send_reply_start ( struct evhttp_request * req 
 **Форма вызова [`evhttp_send_reply_start`](../net.lm2#L13678):**
 
 ```lm2
-net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
+net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
 ```
 
 <details>
@@ -13285,7 +13285,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_allowed_methods ( struct evhttp * http , ev
 **Форма вызова [`evhttp_set_allowed_methods`](../net.lm2#L13476):**
 
 ```lm2
-net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
+net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
 ```
 
 <details>
@@ -13326,7 +13326,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_bevcb ( struct evhttp * http , struct buffe
 **Форма вызова [`evhttp_set_bevcb`](../net.lm2#L13491):**
 
 ```lm2
-net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
+net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
 ```
 
 <details>
@@ -13370,7 +13370,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_cb ( struct evhttp * http , const char * pat
 **Форма вызова [`evhttp_set_cb`](../net.lm2#L13424):**
 
 ```lm2
-net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
+net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
 ```
 
 **Реализация C:** [http.c:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4076)
@@ -13401,7 +13401,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_default_content_type ( struct evhttp * http
 **Форма вызова [`evhttp_set_default_content_type`](../net.lm2#L13374):**
 
 ```lm2
-net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
+net.event\libevent\evhttp_set_default_content_type(input_http input_content_type)
 ```
 
 **Реализация C:** [http.c:4064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4064)
@@ -13434,7 +13434,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_set_flags ( struct evhttp * http , int flags )
 **Форма вызова [`evhttp_set_flags`](../net.lm2#L13546):**
 
 ```lm2
-net\event\libevent\evhttp_set_flags(input_http input_flags)
+net.event\libevent\evhttp_set_flags(input_http input_flags)
 ```
 
 <details>
@@ -13473,7 +13473,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_gencb ( struct evhttp * http , void ( * cb 
 **Форма вызова [`evhttp_set_gencb`](../net.lm2#L13505):**
 
 ```lm2
-net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
+net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
 ```
 
 <details>
@@ -13511,7 +13511,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_body_size ( struct evhttp * http , ev_s
 **Форма вызова [`evhttp_set_max_body_size`](../net.lm2#L13453):**
 
 ```lm2
-net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
+net.event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
 ```
 
 <a id="worked-capi_e0a60e7e1a88893c"></a>
@@ -13521,7 +13521,7 @@ net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
 
 ```lm2
 if: settingsChanged
-    net\event\libevent\evhttp_set_max_body_size(http max_body_size)
+    net.event\libevent\evhttp_set_max_body_size(http max_body_size)
     settingsChanged := 0
 ```
 
@@ -13555,7 +13555,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_max_headers_size ( struct evhttp * http , e
 **Форма вызова [`evhttp_set_max_headers_size`](../net.lm2#L13464):**
 
 ```lm2
-net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
+net.event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
 ```
 
 <a id="worked-capi_0bd1651f57b30cb7"></a>
@@ -13565,7 +13565,7 @@ net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size
 
 ```lm2
 if: settingsChanged
-    net\event\libevent\evhttp_set_max_headers_size(http max_headers_size)
+    net.event\libevent\evhttp_set_max_headers_size(http max_headers_size)
     settingsChanged := 0
 ```
 
@@ -13599,7 +13599,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout ( struct evhttp * http , int timeou
 **Форма вызова [`evhttp_set_timeout`](../net.lm2#L13557):**
 
 ```lm2
-net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
+net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
 ```
 
 **Реализация C:** [http.c:4009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4009)
@@ -13630,7 +13630,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_set_timeout_tv ( struct evhttp * http , const s
 **Форма вызова [`evhttp_set_timeout_tv`](../net.lm2#L13569):**
 
 ```lm2
-net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
+net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
 ```
 
 **Реализация C:** [http.c:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4022)
@@ -13663,7 +13663,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp * evhttp_start ( const char * address , ev_ui
 **Форма вызова [`evhttp_start`](../net.lm2#L10296):**
 
 ```lm2
-net\event\libevent\evhttp_start(input_address input_port)
+net.event\libevent\evhttp_start(input_address input_port)
 ```
 
 <details>
@@ -13702,7 +13702,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_free ( struct evhttp_uri * uri )
 **Форма вызова [`evhttp_uri_free`](../net.lm2#L15567):**
 
 ```lm2
-net\event\libevent\evhttp_uri_free(input_uri)
+net.event\libevent\evhttp_uri_free(input_uri)
 ```
 
 <details>
@@ -13741,7 +13741,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_fragment ( const struct evhttp_
 **Форма вызова [`evhttp_uri_get_fragment`](../net.lm2#L14615):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_fragment(input_uri)
+net.event\libevent\evhttp_uri_get_fragment(input_uri)
 ```
 
 **Реализация C:** [http.c:5206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5206)
@@ -13773,7 +13773,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_host ( const struct evhttp_uri 
 **Форма вызова [`evhttp_uri_get_host`](../net.lm2#L14623):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_host(input_uri)
+net.event\libevent\evhttp_uri_get_host(input_uri)
 ```
 
 <details>
@@ -13812,7 +13812,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_path ( const struct evhttp_uri 
 **Форма вызова [`evhttp_uri_get_path`](../net.lm2#L14629):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_path(input_uri)
+net.event\libevent\evhttp_uri_get_path(input_uri)
 ```
 
 **Реализация C:** [http.c:5196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5196)
@@ -13844,7 +13844,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_get_port ( const struct evhttp_uri * uri )
 **Форма вызова [`evhttp_uri_get_port`](../net.lm2#L14658):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_port(input_uri)
+net.event\libevent\evhttp_uri_get_port(input_uri)
 ```
 
 **Реализация C:** [http.c:5191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5191)
@@ -13876,7 +13876,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_query ( const struct evhttp_uri
 **Форма вызова [`evhttp_uri_get_query`](../net.lm2#L14635):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_query(input_uri)
+net.event\libevent\evhttp_uri_get_query(input_uri)
 ```
 
 **Реализация C:** [http.c:5201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5201)
@@ -13908,7 +13908,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_scheme ( const struct evhttp_ur
 **Форма вызова [`evhttp_uri_get_scheme`](../net.lm2#L14642):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_scheme(input_uri)
+net.event\libevent\evhttp_uri_get_scheme(input_uri)
 ```
 
 **Реализация C:** [http.c:5176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5176)
@@ -13940,7 +13940,7 @@ EVENT2_EXPORT_SYMBOL const char * evhttp_uri_get_userinfo ( const struct evhttp_
 **Форма вызова [`evhttp_uri_get_userinfo`](../net.lm2#L14648):**
 
 ```lm2
-net\event\libevent\evhttp_uri_get_userinfo(input_uri)
+net.event\libevent\evhttp_uri_get_userinfo(input_uri)
 ```
 
 **Реализация C:** [http.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5181)
@@ -13974,7 +13974,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uri_join ( struct evhttp_uri * uri , char * b
 **Форма вызова [`evhttp_uri_join`](../net.lm2#L13845):**
 
 ```lm2
-net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
+net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
 ```
 
 <details>
@@ -14013,7 +14013,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_new ( void )
 **Форма вызова [`evhttp_uri_new`](../net.lm2#L14330):**
 
 ```lm2
-net\event\libevent\evhttp_uri_new()
+net.event\libevent\evhttp_uri_new()
 ```
 
 **Реализация C:** [http.c:4656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4656)
@@ -14045,7 +14045,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse ( const char * source_
 **Форма вызова [`evhttp_uri_parse`](../net.lm2#L9974):**
 
 ```lm2
-net\event\libevent\evhttp_uri_parse(input_source_uri)
+net.event\libevent\evhttp_uri_parse(input_source_uri)
 ```
 
 **Реализация C:** [http.c:4929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4929)
@@ -14078,7 +14078,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_uri * evhttp_uri_parse_with_flags ( const cha
 **Форма вызова [`evhttp_uri_parse_with_flags`](../net.lm2#L10435):**
 
 ```lm2
-net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
+net.event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
 ```
 
 <details>
@@ -14133,7 +14133,7 @@ EVENT2_EXPORT_SYMBOL void evhttp_uri_set_flags ( struct evhttp_uri * uri , unsig
 **Форма вызова [`evhttp_uri_set_flags`](../net.lm2#L13857):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
+net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
 ```
 
 **Реализация C:** [http.c:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4665)
@@ -14166,7 +14166,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_fragment ( struct evhttp_uri * uri , con
 **Форма вызова [`evhttp_uri_set_fragment`](../net.lm2#L13750):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
+net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
 ```
 
 **Реализация C:** [http.c:5286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5286)
@@ -14199,7 +14199,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_host ( struct evhttp_uri * uri , const c
 **Форма вызова [`evhttp_uri_set_host`](../net.lm2#L13763):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_host(input_uri input_host)
+net.event\libevent\evhttp_uri_set_host(input_uri input_host)
 ```
 
 **Реализация C:** [http.c:5242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5242)
@@ -14232,7 +14232,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_path ( struct evhttp_uri * uri , const c
 **Форма вызова [`evhttp_uri_set_path`](../net.lm2#L13776):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_path(input_uri input_path)
+net.event\libevent\evhttp_uri_set_path(input_uri input_path)
 ```
 
 **Реализация C:** [http.c:5269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5269)
@@ -14265,7 +14265,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_port ( struct evhttp_uri * uri , int por
 **Форма вызова [`evhttp_uri_set_port`](../net.lm2#L13829):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_port(input_uri input_port)
+net.event\libevent\evhttp_uri_set_port(input_uri input_port)
 ```
 
 **Реализация C:** [http.c:5258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5258)
@@ -14298,7 +14298,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_query ( struct evhttp_uri * uri , const 
 **Форма вызова [`evhttp_uri_set_query`](../net.lm2#L13789):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_query(input_uri input_query)
+net.event\libevent\evhttp_uri_set_query(input_uri input_query)
 ```
 
 **Реализация C:** [http.c:5278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5278)
@@ -14331,7 +14331,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_scheme ( struct evhttp_uri * uri , const
 **Форма вызова [`evhttp_uri_set_scheme`](../net.lm2#L13802):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
+net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
 ```
 
 **Реализация C:** [http.c:5225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5225)
@@ -14364,7 +14364,7 @@ EVENT2_EXPORT_SYMBOL int evhttp_uri_set_userinfo ( struct evhttp_uri * uri , con
 **Форма вызова [`evhttp_uri_set_userinfo`](../net.lm2#L13815):**
 
 ```lm2
-net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
+net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
 ```
 
 **Реализация C:** [http.c:5234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5234)
@@ -14398,7 +14398,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uridecode ( const char * uri , int decode_plu
 **Форма вызова [`evhttp_uridecode`](../net.lm2#L10353):**
 
 ```lm2
-net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
+net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
 ```
 
 <details>
@@ -14441,7 +14441,7 @@ EVENT2_EXPORT_SYMBOL char * evhttp_uriencode ( const char * str , ev_ssize_t siz
 **Форма вызова [`evhttp_uriencode`](../net.lm2#L10282):**
 
 ```lm2
-net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
+net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
 ```
 
 <details>
@@ -14486,7 +14486,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_add_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 **Форма вызова [`evrpc_add_hook`](../net.lm2#L10669):**
 
 ```lm2
-net\event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
+net.event\libevent\evrpc_add_hook(input_vbase input_hook_type input_cb input_cb_arg)
 ```
 
 <details>
@@ -14527,7 +14527,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_free ( struct evrpc_base * base )
 **Форма вызова [`evrpc_free`](../net.lm2#L15587):**
 
 ```lm2
-net\event\libevent\evrpc_free(input_base)
+net.event\libevent\evrpc_free(input_base)
 ```
 
 <a id="worked-capi_585cd8a103801b75"></a>
@@ -14537,7 +14537,7 @@ net\event\libevent\evrpc_free(input_base)
 
 ```lm2
 if: releasePending
-    net\event\libevent\evrpc_free(base)
+    net.event\libevent\evrpc_free(base)
     releasePending := 0
 ```
 
@@ -14579,7 +14579,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_reply ( struct evrpc_req_generic * req )
 **Форма вызова [`evrpc_get_reply`](../net.lm2#L15607):**
 
 ```lm2
-net\event\libevent\evrpc_get_reply(input_req)
+net.event\libevent\evrpc_get_reply(input_req)
 ```
 
 **Реализация C:** [evrpc.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-468)
@@ -14611,7 +14611,7 @@ EVENT2_EXPORT_SYMBOL void * evrpc_get_request ( struct evrpc_req_generic * req )
 **Форма вызова [`evrpc_get_request`](../net.lm2#L15613):**
 
 ```lm2
-net\event\libevent\evrpc_get_request(input_req)
+net.event\libevent\evrpc_get_request(input_req)
 ```
 
 **Реализация C:** [evrpc.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-462)
@@ -14644,7 +14644,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_hook_add_meta ( void * ctx , const char * key , 
 **Форма вызова [`evrpc_hook_add_meta`](../net.lm2#L10632):**
 
 ```lm2
-net\event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
+net.event\libevent\evrpc_hook_add_meta(input_ctx input_key input_data input_data_size)
 ```
 
 <details>
@@ -14688,7 +14688,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_hook_find_meta ( void * ctx , const char * key , 
 **Форма вызова [`evrpc_hook_find_meta`](../net.lm2#L10650):**
 
 ```lm2
-net\event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
+net.event\libevent\evrpc_hook_find_meta(input_ctx input_key input_data input_data_size)
 ```
 
 <details>
@@ -14727,7 +14727,7 @@ EVENT2_EXPORT_SYMBOL struct evhttp_connection * evrpc_hook_get_connection ( void
 **Форма вызова [`evrpc_hook_get_connection`](../net.lm2#L14404):**
 
 ```lm2
-net\event\libevent\evrpc_hook_get_connection(input_ctx)
+net.event\libevent\evrpc_hook_get_connection(input_ctx)
 ```
 
 <a id="worked-capi_a984b15c8d7cbf8d"></a>
@@ -14736,7 +14736,7 @@ net\event\libevent\evrpc_hook_get_connection(input_ctx)
 Сохраним адрес, возвращённый `evrpc_hook_get_connection`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\event\libevent\struct_evhttp_connection net\event\libevent\evrpc_hook_get_connection(ctx)
+address :@net.event\libevent\struct_evhttp_connection net.event\libevent\evrpc_hook_get_connection(ctx)
 hasAddress :int (address != 0)
 ```
 
@@ -14771,7 +14771,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_base * evrpc_init ( struct evhttp * server )
 **Форма вызова [`evrpc_init`](../net.lm2#L15385):**
 
 ```lm2
-net\event\libevent\evrpc_init(input_server)
+net.event\libevent\evrpc_init(input_server)
 ```
 
 <a id="worked-capi_6b81032c41204fcf"></a>
@@ -14780,7 +14780,7 @@ net\event\libevent\evrpc_init(input_server)
 Сохраним адрес, возвращённый `evrpc_init`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@net\event\libevent\struct_evrpc_base net\event\libevent\evrpc_init(server)
+address :@net.event\libevent\struct_evrpc_base net.event\libevent\evrpc_init(server)
 hasAddress :int (address != 0)
 ```
 
@@ -14822,7 +14822,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_make_request ( struct evrpc_request_wrapper * ctx
 **Форма вызова [`evrpc_make_request`](../net.lm2#L15634):**
 
 ```lm2
-net\event\libevent\evrpc_make_request(input_ctx)
+net.event\libevent\evrpc_make_request(input_ctx)
 ```
 
 <a id="worked-capi_966dce0f7cbcc8fa"></a>
@@ -14831,7 +14831,7 @@ net\event\libevent\evrpc_make_request(input_ctx)
 Проверим, успешно ли завершился вызов `evrpc_make_request`.
 
 ```lm2
-int: status := net\event\libevent\evrpc_make_request(ctx), succeeded := status = 0
+int: status := net.event\libevent\evrpc_make_request(ctx), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -14882,7 +14882,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_request_wrapper * evrpc_make_request_ctx ( str
 **Форма вызова [`evrpc_make_request_ctx`](../net.lm2#L14002):**
 
 ```lm2
-net\event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
+net.event\libevent\evrpc_make_request_ctx(input_pool input_request input_reply input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal input_cb input_cbarg)
 ```
 
 **Реализация C:** [evrpc.c:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-823)
@@ -14913,7 +14913,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_add_connection ( struct evrpc_pool * pool ,
 **Форма вызова [`evrpc_pool_add_connection`](../net.lm2#L14043):**
 
 ```lm2
-net\event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
+net.event\libevent\evrpc_pool_add_connection(input_pool input_evcon)
 ```
 
 <details>
@@ -14952,7 +14952,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_free ( struct evrpc_pool * pool )
 **Форма вызова [`evrpc_pool_free`](../net.lm2#L15597):**
 
 ```lm2
-net\event\libevent\evrpc_pool_free(input_pool)
+net.event\libevent\evrpc_pool_free(input_pool)
 ```
 
 <details>
@@ -14991,7 +14991,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_pool_new ( struct event_base * ba
 **Форма вызова [`evrpc_pool_new`](../net.lm2#L15331):**
 
 ```lm2
-net\event\libevent\evrpc_pool_new(input_base)
+net.event\libevent\evrpc_pool_new(input_base)
 ```
 
 <details>
@@ -15032,7 +15032,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_remove_connection ( struct evrpc_pool * poo
 **Форма вызова [`evrpc_pool_remove_connection`](../net.lm2#L14050):**
 
 ```lm2
-net\event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
+net.event\libevent\evrpc_pool_remove_connection(input_pool input_evcon)
 ```
 
 <details>
@@ -15070,7 +15070,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_pool_set_timeout ( struct evrpc_pool * pool , in
 **Форма вызова [`evrpc_pool_set_timeout`](../net.lm2#L13973):**
 
 ```lm2
-net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
+net.event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
 ```
 
 <a id="worked-capi_e49265ae8f42a141"></a>
@@ -15080,7 +15080,7 @@ net\event\libevent\evrpc_pool_set_timeout(input_pool input_timeout_in_secs)
 
 ```lm2
 if: settingsChanged
-    net\event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
+    net.event\libevent\evrpc_pool_set_timeout(pool timeout_in_secs)
     settingsChanged := 0
 ```
 
@@ -15134,7 +15134,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_generic ( struct evrpc_base * base , con
 **Форма вызова [`evrpc_register_generic`](../net.lm2#L13939):**
 
 ```lm2
-net\event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
+net.event\libevent\evrpc_register_generic(input_base input_name input_callback input_cbarg input_req_new input_req_new_arg input_req_free input_req_unmarshal input_rpl_new input_rpl_new_arg input_rpl_free input_rpl_complete input_rpl_marshal)
 ```
 
 <details>
@@ -15178,7 +15178,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_register_rpc ( struct evrpc_base * , struct evrpc
 **Форма вызова [`evrpc_register_rpc`](../net.lm2#L13958):**
 
 ```lm2
-net\event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
+net.event\libevent\evrpc_register_rpc(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <details>
@@ -15221,7 +15221,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_remove_hook ( void * vbase , enum EVRPC_HOOK_TYPE
 **Форма вызова [`evrpc_remove_hook`](../net.lm2#L10685):**
 
 ```lm2
-net\event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
+net.event\libevent\evrpc_remove_hook(input_vbase input_hook_type input_handle)
 ```
 
 <details>
@@ -15260,7 +15260,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_done ( struct evrpc_req_generic * req )
 **Форма вызова [`evrpc_request_done`](../net.lm2#L15622):**
 
 ```lm2
-net\event\libevent\evrpc_request_done(input_req)
+net.event\libevent\evrpc_request_done(input_req)
 ```
 
 **Реализация C:** [evrpc.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-404)
@@ -15292,7 +15292,7 @@ EVENT2_EXPORT_SYMBOL struct evrpc_pool * evrpc_request_get_pool ( struct evrpc_r
 **Форма вызова [`evrpc_request_get_pool`](../net.lm2#L15645):**
 
 ```lm2
-net\event\libevent\evrpc_request_get_pool(input_ctx)
+net.event\libevent\evrpc_request_get_pool(input_ctx)
 ```
 
 **Реализация C:** [evrpc.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1152)
@@ -15322,7 +15322,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_cb ( struct evrpc_request_wrapper * 
 **Форма вызова [`evrpc_request_set_cb`](../net.lm2#L14065):**
 
 ```lm2
-net\event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
+net.event\libevent\evrpc_request_set_cb(input_ctx input_cb input_cb_arg)
 ```
 
 **Реализация C:** [evrpc.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1165)
@@ -15351,7 +15351,7 @@ EVENT2_EXPORT_SYMBOL void evrpc_request_set_pool ( struct evrpc_request_wrapper 
 **Форма вызова [`evrpc_request_set_pool`](../net.lm2#L14077):**
 
 ```lm2
-net\event\libevent\evrpc_request_set_pool(input_ctx input_pool)
+net.event\libevent\evrpc_request_set_pool(input_ctx input_pool)
 ```
 
 **Реализация C:** [evrpc.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-1158)
@@ -15385,7 +15385,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_resume_request ( void * vbase , void * ctx , enum
 **Форма вызова [`evrpc_resume_request`](../net.lm2#L10699):**
 
 ```lm2
-net\event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
+net.event\libevent\evrpc_resume_request(input_vbase input_ctx input_res)
 ```
 
 **Реализация C:** [evrpc.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevrpc.c&lang=ru#line-779)
@@ -15425,7 +15425,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_send_request_generic ( struct evrpc_pool * pool ,
 **Форма вызова [`evrpc_send_request_generic`](../net.lm2#L14031):**
 
 ```lm2
-net\event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
+net.event\libevent\evrpc_send_request_generic(input_pool input_request input_reply input_cb input_cb_arg input_rpcname input_req_marshal input_rpl_clear input_rpl_unmarshal)
 ```
 
 <details>
@@ -15467,7 +15467,7 @@ EVENT2_EXPORT_SYMBOL int evrpc_unregister_rpc ( struct evrpc_base * base , const
 **Форма вызова [`evrpc_unregister_rpc`](../net.lm2#L13900):**
 
 ```lm2
-net\event\libevent\evrpc_unregister_rpc(input_base input_name)
+net.event\libevent\evrpc_unregister_rpc(input_base input_name)
 ```
 
 <details>
@@ -15504,7 +15504,7 @@ EVENT2_EXPORT_SYMBOL int evtag_consume ( struct evbuffer * evbuf )
 **Форма вызова [`evtag_consume`](../net.lm2#L15003):**
 
 ```lm2
-net\event\libevent\evtag_consume(input_evbuf)
+net.event\libevent\evtag_consume(input_evbuf)
 ```
 
 **Реализация C:** [event_tagging.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-459)
@@ -15535,7 +15535,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int ( struct evbuffer * evbuf , ev_uint32
 **Форма вызова [`evtag_encode_int`](../net.lm2#L11494):**
 
 ```lm2
-net\event\libevent\evtag_encode_int(input_evbuf input_number)
+net.event\libevent\evtag_encode_int(input_evbuf input_number)
 ```
 
 <details>
@@ -15571,7 +15571,7 @@ EVENT2_EXPORT_SYMBOL void evtag_encode_int64 ( struct evbuffer * evbuf , ev_uint
 **Форма вызова [`evtag_encode_int64`](../net.lm2#L11680):**
 
 ```lm2
-net\event\libevent\evtag_encode_int64(input_evbuf input_number)
+net.event\libevent\evtag_encode_int64(input_evbuf input_number)
 ```
 
 **Реализация C:** [event_tagging.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-165)
@@ -15599,7 +15599,7 @@ EVENT2_EXPORT_SYMBOL void evtag_init ( void )
 **Форма вызова [`evtag_init`](../net.lm2#L14373):**
 
 ```lm2
-net\event\libevent\evtag_init()
+net.event\libevent\evtag_init()
 ```
 
 **Реализация C:** [event_tagging.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-106)
@@ -15632,7 +15632,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal ( struct evbuffer * evbuf , ev_uint32_t 
 **Форма вызова [`evtag_marshal`](../net.lm2#L11523):**
 
 ```lm2
-net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
+net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
 ```
 
 <details>
@@ -15669,7 +15669,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_buffer ( struct evbuffer * evbuf , ev_ui
 **Форма вызова [`evtag_marshal_buffer`](../net.lm2#L11622):**
 
 ```lm2
-net\event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
+net.event\libevent\evtag_marshal_buffer(input_evbuf input_tag input_data)
 ```
 
 **Реализация C:** [event_tagging.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-271)
@@ -15701,7 +15701,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int ( struct evbuffer * evbuf , ev_uint3
 **Форма вызова [`evtag_marshal_int`](../net.lm2#L11536):**
 
 ```lm2
-net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
+net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
 ```
 
 **Реализация C:** [event_tagging.c:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-282)
@@ -15731,7 +15731,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_int64 ( struct evbuffer * evbuf , ev_uin
 **Форма вызова [`evtag_marshal_int64`](../net.lm2#L11549):**
 
 ```lm2
-net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
+net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
 ```
 
 **Реализация C:** [event_tagging.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-293)
@@ -15761,7 +15761,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_string ( struct evbuffer * buf , ev_uint
 **Форма вызова [`evtag_marshal_string`](../net.lm2#L11507):**
 
 ```lm2
-net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
+net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
 ```
 
 **Реализация C:** [event_tagging.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-305)
@@ -15791,7 +15791,7 @@ EVENT2_EXPORT_SYMBOL void evtag_marshal_timeval ( struct evbuffer * evbuf , ev_u
 **Форма вызова [`evtag_marshal_timeval`](../net.lm2#L11648):**
 
 ```lm2
-net\event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
+net.event\libevent\evtag_marshal_timeval(input_evbuf input_tag input_tv)
 ```
 
 **Реализация C:** [event_tagging.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-312)
@@ -15822,7 +15822,7 @@ EVENT2_EXPORT_SYMBOL int evtag_payload_length ( struct evbuffer * evbuf , ev_uin
 **Форма вызова [`evtag_payload_length`](../net.lm2#L11907):**
 
 ```lm2
-net\event\libevent\evtag_payload_length(input_evbuf input_plength)
+net.event\libevent\evtag_payload_length(input_evbuf input_plength)
 ```
 
 **Реализация C:** [event_tagging.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-425)
@@ -15853,7 +15853,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek ( struct evbuffer * evbuf , ev_uint32_t * pt
 **Форма вызова [`evtag_peek`](../net.lm2#L11924):**
 
 ```lm2
-net\event\libevent\evtag_peek(input_evbuf input_ptag)
+net.event\libevent\evtag_peek(input_evbuf input_ptag)
 ```
 
 **Реализация C:** [event_tagging.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-401)
@@ -15884,7 +15884,7 @@ EVENT2_EXPORT_SYMBOL int evtag_peek_length ( struct evbuffer * evbuf , ev_uint32
 **Форма вызова [`evtag_peek_length`](../net.lm2#L11913):**
 
 ```lm2
-net\event\libevent\evtag_peek_length(input_evbuf input_plength)
+net.event\libevent\evtag_peek_length(input_evbuf input_plength)
 ```
 
 **Реализация C:** [event_tagging.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-407)
@@ -15918,7 +15918,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal ( struct evbuffer * src , ev_uint32_t *
 **Форма вызова [`evtag_unmarshal`](../net.lm2#L11947):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
+net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
 ```
 
 **Реализация C:** [event_tagging.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-472)
@@ -15953,7 +15953,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_fixed ( struct evbuffer * src , ev_uint
 **Форма вызова [`evtag_unmarshal_fixed`](../net.lm2#L11566):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
+net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
 ```
 
 **Реализация C:** [event_tagging.c:544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-544)
@@ -15986,7 +15986,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_header ( struct evbuffer * evbuf , ev_u
 **Форма вызова [`evtag_unmarshal_header`](../net.lm2#L11932):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
+net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
 ```
 
 <details>
@@ -16029,7 +16029,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int ( struct evbuffer * evbuf , ev_uint
 **Форма вызова [`evtag_unmarshal_int`](../net.lm2#L11581):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
+net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
 ```
 
 **Реализация C:** [event_tagging.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-490)
@@ -16061,7 +16061,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_int64 ( struct evbuffer * evbuf , ev_ui
 **Форма вызова [`evtag_unmarshal_int64`](../net.lm2#L11595):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
+net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
 ```
 
 **Реализация C:** [event_tagging.c:516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-516)
@@ -16093,7 +16093,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_string ( struct evbuffer * evbuf , ev_u
 **Форма вызова [`evtag_unmarshal_string`](../net.lm2#L11609):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
+net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
 ```
 
 **Реализация C:** [event_tagging.c:563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-563)
@@ -16125,7 +16125,7 @@ EVENT2_EXPORT_SYMBOL int evtag_unmarshal_timeval ( struct evbuffer * evbuf , ev_
 **Форма вызова [`evtag_unmarshal_timeval`](../net.lm2#L11636):**
 
 ```lm2
-net\event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
+net.event\libevent\evtag_unmarshal_timeval(input_evbuf input_need_tag input_ptv)
 ```
 
 **Реализация C:** [event_tagging.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-585)
@@ -16153,7 +16153,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debugging ( void )
 **Форма вызова [`evthread_enable_lock_debugging`](../net.lm2#L14380):**
 
 ```lm2
-net\event\libevent\evthread_enable_lock_debugging()
+net.event\libevent\evthread_enable_lock_debugging()
 ```
 
 <details>
@@ -16188,7 +16188,7 @@ EVENT2_EXPORT_SYMBOL void evthread_enable_lock_debuging ( void )
 **Форма вызова [`evthread_enable_lock_debuging`](../net.lm2#L14386):**
 
 ```lm2
-net\event\libevent\evthread_enable_lock_debuging()
+net.event\libevent\evthread_enable_lock_debuging()
 ```
 
 <details>
@@ -16227,7 +16227,7 @@ EVENT2_EXPORT_SYMBOL int evthread_make_base_notifiable ( struct event_base * bas
 **Форма вызова [`evthread_make_base_notifiable`](../net.lm2#L15291):**
 
 ```lm2
-net\event\libevent\evthread_make_base_notifiable(input_base)
+net.event\libevent\evthread_make_base_notifiable(input_base)
 ```
 
 <a id="worked-capi_8fbd39dd6cbf1134"></a>
@@ -16237,7 +16237,7 @@ net\event\libevent\evthread_make_base_notifiable(input_base)
 
 ```lm2
 int:
-    status := net\event\libevent\evthread_make_base_notifiable(base)
+    status := net.event\libevent\evthread_make_base_notifiable(base)
     succeeded := status = 0
 ```
 
@@ -16279,7 +16279,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_condition_callbacks ( const struct evthrea
 **Форма вызова [`evthread_set_condition_callbacks`](../net.lm2#L14671):**
 
 ```lm2
-net\event\libevent\evthread_set_condition_callbacks(input_arg1)
+net.event\libevent\evthread_set_condition_callbacks(input_arg1)
 ```
 
 <details>
@@ -16316,7 +16316,7 @@ EVENT2_EXPORT_SYMBOL void evthread_set_id_callback ( unsigned long ( * id_fn ) (
 **Форма вызова [`evthread_set_id_callback`](../net.lm2#L10102):**
 
 ```lm2
-net\event\libevent\evthread_set_id_callback(input_id_fn)
+net.event\libevent\evthread_set_id_callback(input_id_fn)
 ```
 
 **Реализация C:** [evthread.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-72)
@@ -16348,7 +16348,7 @@ EVENT2_EXPORT_SYMBOL int evthread_set_lock_callbacks ( const struct evthread_loc
 **Форма вызова [`evthread_set_lock_callbacks`](../net.lm2#L14684):**
 
 ```lm2
-net\event\libevent\evthread_set_lock_callbacks(input_arg1)
+net.event\libevent\evthread_set_lock_callbacks(input_arg1)
 ```
 
 <details>
@@ -16385,7 +16385,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_pthreads ( void )
 **Форма вызова [`evthread_use_pthreads`](../net.lm2#L14246):**
 
 ```lm2
-net\event\libevent\evthread_use_pthreads()
+net.event\libevent\evthread_use_pthreads()
 ```
 
 **Реализация C:** [evthread_pthread.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=ru#line-164)
@@ -16415,7 +16415,7 @@ EVENT2_EXPORT_SYMBOL int evthread_use_windows_threads ( void )
 **Форма вызова [`evthread_use_windows_threads`](../net.lm2#L14254):**
 
 ```lm2
-net\event\libevent\evthread_use_windows_threads()
+net.event\libevent\evthread_use_windows_threads()
 ```
 
 **Реализация C:** [evthread_win32.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=ru#line-300)
@@ -16448,7 +16448,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strcasecmp ( const char * str1 , const cha
 **Форма вызова [`evutil_ascii_strcasecmp`](../net.lm2#L9986):**
 
 ```lm2
-net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
+net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
 ```
 
 **Реализация C:** [evutil.c:2394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2394)
@@ -16482,7 +16482,7 @@ EVENT2_EXPORT_SYMBOL int evutil_ascii_strncasecmp ( const char * str1 , const ch
 **Форма вызова [`evutil_ascii_strncasecmp`](../net.lm2#L10265):**
 
 ```lm2
-net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
+net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
 ```
 
 **Реализация C:** [evutil.c:2408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2408)
@@ -16514,7 +16514,7 @@ EVENT2_EXPORT_SYMBOL int evutil_closesocket ( evutil_socket_t sock )
 **Форма вызова [`evutil_closesocket`](../net.lm2#L10114):**
 
 ```lm2
-net\event\libevent\evutil_closesocket(input_sock)
+net.event\libevent\evutil_closesocket(input_sock)
 ```
 
 <a id="worked-capi_685c0cf74515b762"></a>
@@ -16523,7 +16523,7 @@ net\event\libevent\evutil_closesocket(input_sock)
 Проверим, успешно ли завершился вызов `evutil_closesocket`.
 
 ```lm2
-int: status := net\event\libevent\evutil_closesocket(sock), succeeded := status = 0
+int: status := net.event\libevent\evutil_closesocket(sock), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -16558,7 +16558,7 @@ EVENT2_EXPORT_SYMBOL int evutil_configure_monotonic_time ( struct evutil_monoton
 **Форма вызова [`evutil_configure_monotonic_time`](../net.lm2#L14091):**
 
 ```lm2
-net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
+net.event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 ```
 
 <a id="worked-capi_bce747e11186a060"></a>
@@ -16568,7 +16568,7 @@ net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
 
 ```lm2
 int:
-    observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+    observed := net.event\libevent\evutil_configure_monotonic_time(timer flags)
     matches := observed = expected
 ```
 
@@ -16612,7 +16612,7 @@ EVENT2_EXPORT_SYMBOL int evutil_date_rfc1123 ( char * date , const size_t datele
 **Форма вызова [`evutil_date_rfc1123`](../net.lm2#L10728):**
 
 ```lm2
-net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
+net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
 ```
 
 **Реализация C:** [evutil_time.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-184)
@@ -16642,7 +16642,7 @@ EVENT2_EXPORT_SYMBOL void evutil_freeaddrinfo ( struct evutil_addrinfo * ai )
 **Форма вызова [`evutil_freeaddrinfo`](../net.lm2#L15655):**
 
 ```lm2
-net\event\libevent\evutil_freeaddrinfo(input_ai)
+net.event\libevent\evutil_freeaddrinfo(input_ai)
 ```
 
 **Реализация C:** [evutil.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1577)
@@ -16672,7 +16672,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_gai_strerror ( int err )
 **Форма вызова [`evutil_gai_strerror`](../net.lm2#L10197):**
 
 ```lm2
-net\event\libevent\evutil_gai_strerror(input_err)
+net.event\libevent\evutil_gai_strerror(input_err)
 ```
 
 **Реализация C:** [evutil.c:1640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1640)
@@ -16707,7 +16707,7 @@ EVENT2_EXPORT_SYMBOL int evutil_getaddrinfo ( const char * nodename , const char
 **Форма вызова [`evutil_getaddrinfo`](../net.lm2#L10250):**
 
 ```lm2
-net\event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
+net.event\libevent\evutil_getaddrinfo(input_nodename input_servname input_hints_in input_res)
 ```
 
 <details>
@@ -16751,7 +16751,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettime_monotonic ( struct evutil_monotonic_time
 **Форма вызова [`evutil_gettime_monotonic`](../net.lm2#L14108):**
 
 ```lm2
-net\event\libevent\evutil_gettime_monotonic(input_timer input_tp)
+net.event\libevent\evutil_gettime_monotonic(input_timer input_tp)
 ```
 
 <details>
@@ -16791,7 +16791,7 @@ EVENT2_EXPORT_SYMBOL int evutil_gettimeofday ( struct timeval * tv , struct time
 **Форма вызова [`evutil_gettimeofday`](../net.lm2#L14120):**
 
 ```lm2
-net\event\libevent\evutil_gettimeofday(input_tv input_tz)
+net.event\libevent\evutil_gettimeofday(input_tv input_tz)
 ```
 
 **Реализация C:** [evutil_time.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-72)
@@ -16826,7 +16826,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_inet_ntop ( int af , const void * src ,
 **Форма вызова [`evutil_inet_ntop`](../net.lm2#L10583):**
 
 ```lm2
-net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
+net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
 ```
 
 **Реализация C:** [evutil.c:1897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1897)
@@ -16860,7 +16860,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton ( int af , const char * src , void * d
 **Форма вызова [`evutil_inet_pton`](../net.lm2#L10549):**
 
 ```lm2
-net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
+net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
 ```
 
 **Реализация C:** [evutil.c:2029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2029)
@@ -16895,7 +16895,7 @@ EVENT2_EXPORT_SYMBOL int evutil_inet_pton_scope ( int af , const char * src , vo
 **Форма вызова [`evutil_inet_pton_scope`](../net.lm2#L10566):**
 
 ```lm2
-net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
+net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
 ```
 
 **Реализация C:** [evutil.c:1993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1993)
@@ -16927,7 +16927,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_ipv6only ( evutil_socket_t so
 **Форма вызова [`evutil_make_listen_socket_ipv6only`](../net.lm2#L10121):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
+net.event\libevent\evutil_make_listen_socket_ipv6only(input_sock)
 ```
 
 <details>
@@ -16966,7 +16966,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable ( evutil_socket_t s
 **Форма вызова [`evutil_make_listen_socket_reuseable`](../net.lm2#L10128):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_reuseable(input_sock)
+net.event\libevent\evutil_make_listen_socket_reuseable(input_sock)
 ```
 
 <details>
@@ -17007,7 +17007,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_listen_socket_reuseable_port ( evutil_socke
 **Форма вызова [`evutil_make_listen_socket_reuseable_port`](../net.lm2#L10135):**
 
 ```lm2
-net\event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
+net.event\libevent\evutil_make_listen_socket_reuseable_port(input_sock)
 ```
 
 <details>
@@ -17048,7 +17048,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_closeonexec ( evutil_socket_t sock )
 **Форма вызова [`evutil_make_socket_closeonexec`](../net.lm2#L10143):**
 
 ```lm2
-net\event\libevent\evutil_make_socket_closeonexec(input_sock)
+net.event\libevent\evutil_make_socket_closeonexec(input_sock)
 ```
 
 **Реализация C:** [evutil.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-420)
@@ -17080,7 +17080,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_socket_nonblocking ( evutil_socket_t sock )
 **Форма вызова [`evutil_make_socket_nonblocking`](../net.lm2#L10150):**
 
 ```lm2
-net\event\libevent\evutil_make_socket_nonblocking(input_sock)
+net.event\libevent\evutil_make_socket_nonblocking(input_sock)
 ```
 
 <a id="worked-capi_43587dccae11997f"></a>
@@ -17090,7 +17090,7 @@ net\event\libevent\evutil_make_socket_nonblocking(input_sock)
 
 ```lm2
 int:
-    status := net\event\libevent\evutil_make_socket_nonblocking(sock)
+    status := net.event\libevent\evutil_make_socket_nonblocking(sock)
     succeeded := status = 0
 ```
 
@@ -17125,7 +17125,7 @@ EVENT2_EXPORT_SYMBOL int evutil_make_tcp_listen_socket_deferred ( evutil_socket_
 **Форма вызова [`evutil_make_tcp_listen_socket_deferred`](../net.lm2#L10158):**
 
 ```lm2
-net\event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
+net.event\libevent\evutil_make_tcp_listen_socket_deferred(input_sock)
 ```
 
 <details>
@@ -17162,7 +17162,7 @@ EVENT2_EXPORT_SYMBOL void evutil_monotonic_timer_free ( struct evutil_monotonic_
 **Форма вызова [`evutil_monotonic_timer_free`](../net.lm2#L15666):**
 
 ```lm2
-net\event\libevent\evutil_monotonic_timer_free(input_timer)
+net.event\libevent\evutil_monotonic_timer_free(input_timer)
 ```
 
 <details>
@@ -17199,7 +17199,7 @@ EVENT2_EXPORT_SYMBOL struct evutil_monotonic_timer * evutil_monotonic_timer_new 
 **Форма вызова [`evutil_monotonic_timer_new`](../net.lm2#L14341):**
 
 ```lm2
-net\event\libevent\evutil_monotonic_timer_new()
+net.event\libevent\evutil_monotonic_timer_new()
 ```
 
 <details>
@@ -17240,7 +17240,7 @@ EVENT2_EXPORT_SYMBOL int evutil_parse_sockaddr_port ( const char * str , struct 
 **Форма вызова [`evutil_parse_sockaddr_port`](../net.lm2#L10409):**
 
 ```lm2
-net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
+net.event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 ```
 
 <a id="worked-capi_581fac0b0e0521b3"></a>
@@ -17250,7 +17250,7 @@ net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
 
 ```lm2
 int:
-    status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+    status := net.event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
     succeeded := status = 0
 ```
 
@@ -17298,7 +17298,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_add_bytes ( const char * dat , size_
 **Форма вызова [`evutil_secure_rng_add_bytes`](../net.lm2#L10421):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
+net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
 ```
 
 <details>
@@ -17338,7 +17338,7 @@ EVENT2_EXPORT_SYMBOL void evutil_secure_rng_get_bytes ( void * buf , size_t n )
 **Форма вызова [`evutil_secure_rng_get_bytes`](../net.lm2#L10711):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
+net.event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
 ```
 
 <a id="worked-capi_7ea7fc027bff4e9c"></a>
@@ -17348,7 +17348,7 @@ net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
 
 ```lm2
 if: hasItem
-    net\event\libevent\evutil_secure_rng_get_bytes(buf n)
+    net.event\libevent\evutil_secure_rng_get_bytes(buf n)
     calls += 1
 ```
 
@@ -17388,7 +17388,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_init ( void )
 **Форма вызова [`evutil_secure_rng_init`](../net.lm2#L14260):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_init()
+net.event\libevent\evutil_secure_rng_init()
 ```
 
 <details>
@@ -17429,7 +17429,7 @@ EVENT2_EXPORT_SYMBOL int evutil_secure_rng_set_urandom_device_file ( char * fnam
 **Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../net.lm2#L14415):**
 
 ```lm2
-net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
+net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
 ```
 
 <details>
@@ -17509,7 +17509,7 @@ EVENT2_EXPORT_SYMBOL int evutil_sockaddr_cmp ( const struct sockaddr * sa1 , con
 **Форма вызова [`evutil_sockaddr_cmp`](../net.lm2#L10851):**
 
 ```lm2
-net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
+net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
 ```
 
 **Реализация C:** [evutil.c:2277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2277)
@@ -17541,7 +17541,7 @@ EVENT2_EXPORT_SYMBOL const char * evutil_socket_error_to_string ( int errcode )
 **Форма вызова [`evutil_socket_error_to_string`](../net.lm2#L10207):**
 
 ```lm2
-net\event\libevent\evutil_socket_error_to_string(input_errcode)
+net.event\libevent\evutil_socket_error_to_string(input_errcode)
 ```
 
 <details>
@@ -17580,7 +17580,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socket_geterror ( evutil_socket_t sock )
 **Форма вызова [`evutil_socket_geterror`](../net.lm2#L10164):**
 
 ```lm2
-net\event\libevent\evutil_socket_geterror(input_sock)
+net.event\libevent\evutil_socket_geterror(input_sock)
 ```
 
 <a id="worked-capi_6777fe67208c8787"></a>
@@ -17590,7 +17590,7 @@ net\event\libevent\evutil_socket_geterror(input_sock)
 
 ```lm2
 int:
-    observed := net\event\libevent\evutil_socket_geterror(sock)
+    observed := net.event\libevent\evutil_socket_geterror(sock)
     matches := observed = expected
 ```
 
@@ -17628,7 +17628,7 @@ EVENT2_EXPORT_SYMBOL int evutil_socketpair ( int d , int type , int protocol , e
 **Форма вызова [`evutil_socketpair`](../net.lm2#L10616):**
 
 ```lm2
-net\event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
+net.event\libevent\evutil_socketpair(input_d input_type input_protocol input_sv)
 ```
 
 <details>
@@ -17673,7 +17673,7 @@ EVENT2_EXPORT_SYMBOL ev_int64_t evutil_strtoll ( const char * s , char * * endpt
 **Форма вызова [`evutil_strtoll`](../net.lm2#L10368):**
 
 ```lm2
-net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
+net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
 ```
 
 **Реализация C:** [evutil.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-465)
@@ -17708,7 +17708,7 @@ EVENT2_EXPORT_SYMBOL int evutil_vsnprintf ( char * buf , size_t buflen , const c
 **Форма вызова [`evutil_vsnprintf`](../net.lm2#L10746):**
 
 ```lm2
-net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
+net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
 ```
 
 **Реализация C:** [evutil.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1870)
@@ -17736,7 +17736,7 @@ EVENT2_EXPORT_SYMBOL void libevent_global_shutdown ( void )
 **Форма вызова [`libevent_global_shutdown`](../net.lm2#L14392):**
 
 ```lm2
-net\event\libevent\libevent_global_shutdown()
+net.event\libevent\libevent_global_shutdown()
 ```
 
 <details>

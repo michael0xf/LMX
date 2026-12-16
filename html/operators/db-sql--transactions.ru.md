@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\sql`.
+Группа: `db.sql`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,12 +27,12 @@
 | `driver`, `pool` | Driver выбирает реализацию SQL-доступа APR; pool задаёт время жизни создаваемых объектов APR. |
 | `trans`, `arg1`, `arg2`, `arg3`, `mode` | Транзакция APR и режим её выполнения. В sqlite3_commit_hook/rollback_hook arg1 — соединение, arg2 — callback, arg3 — его пользовательское состояние. |
 
-- [`db\sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670)
+- [`db.sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670)
 
   **Форма вызова [`PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
+  db.sql\postgresql_libpq\PQtransactionStatus(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7589)
@@ -45,7 +45,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434)
+- [`db.sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434)
 
   apr_dbd_transaction_end: завершить транзакцию (фиксация в случае успеха, откат в случае ошибки). Может быть, нет операции.
 
@@ -54,7 +54,7 @@
   **Форма вызова [`apr_dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
+  db.sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
   ```
 
   **Реализация C:** [apr_dbd.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-255)
@@ -67,7 +67,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134)
+- [`db.sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134)
 
   apr_dbd_transaction_mode_get: получить режим транзакции
 
@@ -76,7 +76,7 @@
   **Форма вызова [`apr_dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
+  db.sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
   ```
 
   <a id="worked-capi_0de1514c4ba9fff3"></a>
@@ -86,7 +86,7 @@
 
   ```lm2
   int:
-      observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+      observed := db.sql\apr_util\dbd_transaction_mode_get(driver trans)
       matches := observed = expected
   ```
 
@@ -102,7 +102,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150)
+- [`db.sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150)
 
   apr_dbd_transaction_mode_set: установить режим транзакции
 
@@ -111,7 +111,7 @@
   **Форма вызова [`apr_dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
+  db.sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
   ```
 
   **Реализация C:** [apr_dbd.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-269)
@@ -124,7 +124,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346)
+- [`db.sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346)
 
   apr_dbd_transaction_start: начать транзакцию. Может быть, нет операции.
 
@@ -133,7 +133,7 @@
   **Форма вызова [`apr_dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
+  db.sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
   ```
 
   <details>
@@ -153,14 +153,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025)
+- [`db.sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025)
 
   callback уведомлений о фиксации и откате
 
   **Форма вызова [`sqlite3_commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025):**
 
   ```lm2
-  db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -194,14 +194,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408)
+- [`db.sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408)
 
   проверка режима автоматической фиксации
 
   **Форма вызова [`sqlite3_get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408):**
 
   ```lm2
-  db\sql\sqlite3\get_autocommit(input_arg1)
+  db.sql\sqlite3\get_autocommit(input_arg1)
   ```
 
   <details>
@@ -251,21 +251,21 @@
               withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
               rollbackSql := "ROLLBACK\0"
               readBalanceSql := "SELECT balance FROM account\0"
-          connection :@db\sql\sqlite3\sqlite3 0
-          query :@db\sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\get_autocommit(connection) = 0)
-          Standard\assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\get_autocommit(connection) != 0)
-          Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          balance :int db\sql\column_int(query, 0)
+          connection :@db.sql\sqlite3\sqlite3 0
+          query :@db.sql\sqlite3\sqlite3_stmt 0
+          Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\get_autocommit(connection) = 0)
+          Standard\assert(db.sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\get_autocommit(connection) != 0)
+          Standard\assert(db.sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+          balance :int db.sql\column_int(query, 0)
           Standard\assert(balance = 50)
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
-          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(connection) = SqliteNative\SQLITE_OK())
           Standard\assert(balance = 50)
           Standard\puts("balance after rollback: 50")
           return: 0
@@ -275,12 +275,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm3&lang=ru&ref=main#line-1)
 
-- [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091)
+- [`db.sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091)
 
   **Форма вызова [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091):**
 
   ```lm2
-  db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:190773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-190773)
@@ -299,14 +299,14 @@
 | --- | --- |
 | `p`, `pDest`, `zDestName`, `pSource`, `zSourceName`, `nPage` | Соединения и имена баз назначения/источника. p — объект backup, nPage — число страниц для одного шага; отрицательное значение просит перенести все оставшиеся страницы. |
 
-- [`db\sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573)
+- [`db.sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573)
 
   * Освободите все ресурсы, связанные с handle sqlite3_backup*.
 
   **Форма вызова [`sqlite3_backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573):**
 
   ```lm2
-  db\sql\sqlite3\backup_finish(input_p)
+  db.sql\sqlite3\backup_finish(input_p)
   ```
 
   **Реализация C:** [sqlite3.c:84986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84986)
@@ -319,14 +319,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761)
+- [`db.sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761)
 
   онлайн-резервное копирование API.
 
   **Форма вызова [`sqlite3_backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761):**
 
   ```lm2
-  db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
+  db.sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
   ```
 
   <details>
@@ -419,14 +419,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579)
+- [`db.sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579)
 
   * Возвращает общее количество страниц в исходной базе данных на момент * самого последнего вызова sqlite3_backup_step().
 
   **Форма вызова [`sqlite3_backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579):**
 
   ```lm2
-  db\sql\sqlite3\backup_pagecount(input_p)
+  db.sql\sqlite3\backup_pagecount(input_p)
   ```
 
   <a id="worked-capi_634eb57b6bb82d58"></a>
@@ -435,7 +435,7 @@
   Сравним результат `backup_pagecount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := db\sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
+  int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -450,14 +450,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585)
+- [`db.sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585)
 
   * Возвращает количество страниц, подлежащих резервному копированию, на момент последнего * вызова sqlite3_backup_step().
 
   **Форма вызова [`sqlite3_backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585):**
 
   ```lm2
-  db\sql\sqlite3\backup_remaining(input_p)
+  db.sql\sqlite3\backup_remaining(input_p)
   ```
 
   **Реализация C:** [sqlite3.c:85042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-85042)
@@ -470,14 +470,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787)
+- [`db.sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787)
 
   * Скопируйте страницы nPage из исходного b-дерева в место назначения.
 
   **Форма вызова [`sqlite3_backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787):**
 
   ```lm2
-  db\sql\sqlite3\backup_step(input_p input_nPage)
+  db.sql\sqlite3\backup_step(input_p input_nPage)
   ```
 
   **Реализация C:** [sqlite3.c:84713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-84713)
@@ -509,25 +509,25 @@
               mainSchema := "main\0"
               changeCounterSql := "UPDATE counter SET value=99\0"
               readCounterSql := "SELECT value FROM counter\0"
-          @db\sql\sqlite3\sqlite3:
+          @db.sql\sqlite3\sqlite3:
               original := 0
               snapshot := 0
-          query :@db\sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          backup :@db\sql\sqlite3\sqlite3_backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+          query :@db.sql\sqlite3\sqlite3_stmt 0
+          Standard\assert(db.sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          backup :@db.sql\sqlite3\sqlite3_backup db.sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
           Standard\assert(backup != 0)
-          Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
-          Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          saved :int db\sql\column_int(query, 0)
+          Standard\assert(db.sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db.sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+          saved :int db.sql\column_int(query, 0)
           Standard\assert(saved = 7)
-          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(original) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(original) = SqliteNative\SQLITE_OK())
           Standard\assert(saved = 7)
           Standard\puts("snapshot value: 7")
           return: 0
@@ -544,14 +544,14 @@
 | `db` | Открытое соединение с базой данных, в котором выполняется операция. |
 | `db`, `zSchema`, `zDb`, `ppSnapshot`, `pSnapshot`, `p1`, `p2`, `arg1` | Соединение и имя схемы, получаемый/открываемый snapshot либо два snapshots для сравнения. В sqlite3_snapshot_free arg1 — освобождаемый snapshot. |
 
-- [`db\sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861)
+- [`db.sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861)
 
   Сравните возраст двух handle моментальных снимков.
 
   **Форма вызова [`sqlite3_snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
+  db.sql\sqlite3\snapshot_cmp(input_p1 input_p2)
   ```
 
   <details>
@@ -584,14 +584,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847)
+- [`db.sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847)
 
   Уничтожить снимок
 
   **Форма вызова [`sqlite3_snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_free(input_arg1)
+  db.sql\sqlite3\snapshot_free(input_arg1)
   ```
 
   <a id="worked-capi_36de700cd1d32470"></a>
@@ -601,7 +601,7 @@
 
   ```lm2
   if: releasePending
-      db\sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
+      db.sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
       releasePending := 0
   ```
 
@@ -630,14 +630,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741)
+- [`db.sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741)
 
   Запись снимка базы данных
 
   **Форма вызова [`sqlite3_snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
+  db.sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
   ```
 
   <details>
@@ -680,14 +680,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799)
+- [`db.sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799)
 
   Запуск транзакции чтения для исторического снимка
 
   **Форма вызова [`sqlite3_snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
+  db.sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
   ```
 
   <details>
@@ -721,14 +721,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279)
+- [`db.sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279)
 
   восстановление снимков из файла wal
 
   **Форма вызова [`sqlite3_snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_recover(input_db input_zDb)
+  db.sql\sqlite3\snapshot_recover(input_db input_zDb)
   ```
 
   <details>
@@ -771,14 +771,14 @@
 | `arg2`, `arg3`, `arg4`, `bNew`, `iCol`, `iVal`, `pVal`, `nVal` | В change_double/null/text arg2/arg3 соответствуют bNew/iCol: новое или старое значение и индекс столбца. У change_double arg4 — добавляемое число; text получает текст UTF-8 через pVal/nVal, где nVal — число байтов либо отрицательное значение для строки с NUL в конце. |
 | `pp`, `ppNew`, `ppSession` | Места для созданных объектов: pp — changegroup, ppNew — rebaser, ppSession — session. Каждый объект освобождают соответствующим методом *_delete. |
 
-- [`db\sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444)
+- [`db.sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444)
 
   Настройка автоматической контрольной точки
 
   **Форма вызова [`sqlite3_wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444):**
 
   ```lm2
-  db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
+  db.sql\sqlite3\wal_autocheckpoint(input_db input_N)
   ```
 
   <details>
@@ -820,14 +820,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290)
+- [`db.sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290)
 
   контрольная точка базы данных
 
   **Форма вызова [`sqlite3_wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290):**
 
   ```lm2
-  db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
+  db.sql\sqlite3\wal_checkpoint(input_db input_zDb)
   ```
 
   <details>
@@ -857,14 +857,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562)
+- [`db.sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562)
 
   контрольная точка базы данных
 
   **Форма вызова [`sqlite3_wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562):**
 
   ```lm2
-  db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
+  db.sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
   ```
 
   <details>
@@ -924,14 +924,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187)
+- [`db.sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187)
 
   Перехватчик фиксации журнала упреждающей записи
 
   **Форма вызова [`sqlite3_wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187):**
 
   ```lm2
-  db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -969,14 +969,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988)
+- [`db.sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988)
 
   Добавить набор изменений в группу изменений
 
   **Форма вызова [`sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
+  db.sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
   ```
 
   <details>
@@ -1015,14 +1015,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040)
+- [`db.sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040)
 
   добавление одного изменения в группу изменений.
 
   **Форма вызова [`sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
+  db.sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
   ```
 
   <details>
@@ -1050,14 +1050,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075)
+- [`db.sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075)
 
   * Потоковые версии changegroup_add().
 
   **Форма вызова [`sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
+  db.sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
   ```
 
   **Реализация C:** [sqlite3.c:241917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241917)
@@ -1070,14 +1070,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862)
+- [`db.sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862)
 
   Начало добавления изменения в группу изменений.
 
   **Форма вызова [`sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
+  db.sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
   ```
 
   <details>
@@ -1115,14 +1115,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936)
+- [`db.sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936)
 
   добавьте double в группу изменений
 
   **Форма вызова [`sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1146,14 +1146,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006)
+- [`db.sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006)
 
   завершить добавление по одному изменений в группу изменений.
 
   **Форма вызова [`sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
+  db.sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
   ```
 
   <details>
@@ -1197,14 +1197,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955)
+- [`db.sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955)
 
   Добавьте битовое integer 64 в группу изменений.
 
   **Форма вызова [`sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
+  db.sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
   ```
 
   <details>
@@ -1236,14 +1236,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878)
+- [`db.sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878)
 
   добавьте NULL в группу изменений
 
   **Форма вызова [`sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1267,14 +1267,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898)
+- [`db.sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898)
 
   добавление текстового значения в группу изменений
 
   **Форма вызова [`sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
+  db.sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
   ```
 
   <details>
@@ -1298,14 +1298,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971)
+- [`db.sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971)
 
   Настройте object группы изменений
 
   **Форма вызова [`sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
+  db.sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
   ```
 
   <details>
@@ -1329,14 +1329,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617)
+- [`db.sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617)
 
   удалить object группы изменений
 
   **Форма вызова [`sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
+  db.sql\sqlite3\sqlite3changegroup_delete(input_arg1)
   ```
 
   <a id="worked-capi_437514c827c5037a"></a>
@@ -1346,7 +1346,7 @@
 
   ```lm2
   if: releasePending
-      db\sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
+      db.sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
       releasePending := 0
   ```
 
@@ -1371,14 +1371,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312)
+- [`db.sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312)
 
   Создать новый object группы изменений
 
   **Форма вызова [`sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_new(input_pp)
+  db.sql\sqlite3\sqlite3changegroup_new(input_pp)
   ```
 
   <details>
@@ -1418,14 +1418,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024)
+- [`db.sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024)
 
   Получить составной набор изменений из группы изменений.
 
   **Форма вызова [`sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
+  db.sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
   ```
 
   <details>
@@ -1454,14 +1454,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091)
+- [`db.sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091)
 
   * Потоковые версии changegroup_output().
 
   **Форма вызова [`sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
   ```
 
   **Реализация C:** [sqlite3.c:241936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-241936)
@@ -1474,14 +1474,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059)
+- [`db.sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059)
 
   добавление схемы в группу изменений.
 
   **Форма вызова [`sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
+  db.sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
   ```
 
   <details>
@@ -1513,14 +1513,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699)
+- [`db.sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699)
 
   Настройте object перебазирования набора изменений. EXPERIMENTAL
 
   **Форма вызова [`sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
+  db.sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
   ```
 
   <details>
@@ -1544,14 +1544,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325)
+- [`db.sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325)
 
   Создайте object ребазера набора изменений. EXPERIMENTAL
 
   **Форма вызова [`sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
+  db.sql\sqlite3\sqlite3rebaser_create(input_ppNew)
   ```
 
   <details>
@@ -1575,14 +1575,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790)
+- [`db.sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790)
 
   Удалить object ребазера набора изменений. EXPERIMENTAL
 
   **Форма вызова [`sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_delete(input_p)
+  db.sql\sqlite3\sqlite3rebaser_delete(input_p)
   ```
 
   <details>
@@ -1606,14 +1606,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722)
+- [`db.sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722)
 
   Перебазировать набор изменений EXPERIMENTAL
 
   **Форма вызова [`sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
+  db.sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
   ```
 
   <details>
@@ -1637,14 +1637,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744)
+- [`db.sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744)
 
   * Перебазируйте набор изменений в соответствии с текущей конфигурацией ребазера.
 
   **Форма вызова [`sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
   ```
 
   **Реализация C:** [sqlite3.c:242339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-242339)
@@ -1657,14 +1657,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815)
+- [`db.sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815)
 
   присоединение таблицы к object сеанса
 
   **Форма вызова [`sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
+  db.sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
   ```
 
   <details>
@@ -1708,14 +1708,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603)
+- [`db.sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603)
 
   Настройка глобальных parameter
 
   **Форма вызова [`sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
+  db.sql\sqlite3\sqlite3session_config(input_op input_pArg)
   ```
 
   <details>
@@ -1749,14 +1749,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722)
+- [`db.sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722)
 
   Создать новый object сеанса
 
   **Форма вызова [`sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
+  db.sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
   ```
 
   <details>
@@ -1786,14 +1786,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835)
+- [`db.sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835)
 
   удалить object сеанса
 
   **Форма вызова [`sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_delete(input_pSession)
+  db.sql\sqlite3\sqlite3session_delete(input_pSession)
   ```
 
   <details>
@@ -1819,14 +1819,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834)
+- [`db.sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834)
 
   загрузка разницы между таблицами в сеанс
 
   **Форма вызова [`sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
+  db.sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
   ```
 
   <details>
@@ -1870,14 +1870,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849)
+- [`db.sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849)
 
   включить или отключить object сеанса
 
   **Форма вызова [`sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
+  db.sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
   ```
 
   <details>
@@ -1905,14 +1905,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864)
+- [`db.sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864)
 
   установка или снятие flag косвенного изменения
 
   **Форма вызова [`sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
+  db.sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
   ```
 
   <details>
@@ -1945,14 +1945,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803)
+- [`db.sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803)
 
   Проверьте, записаны ли в наборе изменений какие-либо изменения.
 
   **Форма вызова [`sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_isempty(input_pSession)
+  db.sql\sqlite3\sqlite3session_isempty(input_pSession)
   ```
 
   <details>
@@ -1979,14 +1979,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823)
+- [`db.sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823)
 
   Запрос объема динамической memory, используемой object сеанса.
 
   **Форма вызова [`sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
+  db.sql\sqlite3\sqlite3session_memory_used(input_pSession)
   ```
 
   <details>
@@ -2010,14 +2010,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881)
+- [`db.sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881)
 
   Настройка object сеанса
 
   **Форма вызова [`sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
+  db.sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
   ```
 
   <details>
@@ -2041,14 +2041,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916)
+- [`db.sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916)
 
   Создание набора исправлений из object сеанса
 
   **Форма вызова [`sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
+  db.sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
   ```
 
   <details>
@@ -2079,14 +2079,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948)
+- [`db.sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948)
 
   * Потоковая версия sqlite3session_patchset().
 
   **Форма вызова [`sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
   ```
 
   **Реализация C:** [sqlite3.c:238324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-238324)
@@ -2099,14 +2099,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966)
+- [`db.sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966)
 
   Установите фильтр таблицы для object сеанса.
 
   **Форма вызова [`sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
+  db.sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
   ```
 
   <details>

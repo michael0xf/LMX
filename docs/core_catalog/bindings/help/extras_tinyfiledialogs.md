@@ -12,7 +12,7 @@ UnknownOption:
     const: name :@char
     return: int
     run:
-        option :int ui\tinyfiledialogs\tinyfd_getGlobalInt(name)
+        option :int ui.tinyfiledialogs\tinyfd_getGlobalInt(name)
         return: option = -1
 ```
 
@@ -72,7 +72,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_beep`](../ui.lm2#L13741):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_beep()
+ui.tinyfiledialogs\tinyfd_beep()
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-738) · [tinyfiledialogs.c:4713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4713)
@@ -127,7 +127,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_colorChooser`](../ui.lm2#L13583):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+ui.tinyfiledialogs\tinyfd_colorChooser(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3572) · [tinyfiledialogs.c:8063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-8063)
@@ -182,7 +182,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_colorChooserW`](../ui.lm2#L13664):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
+ui.tinyfiledialogs\tinyfd_colorChooserW(input_aTitle input_aDefaultHexRGB input_aDefaultRGB input_aoResultRGB)
 ```
 
 **C implementation:** [tinyfiledialogs.c:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2234)
@@ -214,7 +214,7 @@ char const * tinyfd_getGlobalChar ( char const * aCharVariableName )
 **Call shape [`tinyfd_getGlobalChar`](../ui.lm2#L13404):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
+ui.tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 ```
 
 <a id="worked-capi_2f500e747cc363d4"></a>
@@ -223,7 +223,7 @@ ui\tinyfiledialogs\tinyfd_getGlobalChar(input_aCharVariableName)
 Save the address returned by `tinyfd_getGlobalChar` and check it before accessing the data.
 
 ```lm2
-const: address :@char ui\tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
+const: address :@char ui.tinyfiledialogs\tinyfd_getGlobalChar(aCharVariableName)
 hasAddress :int (address != 0)
 ```
 
@@ -258,7 +258,7 @@ int tinyfd_getGlobalInt ( char const * aIntVariableName )
 **Call shape [`tinyfd_getGlobalInt`](../ui.lm2#L13415):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
+ui.tinyfiledialogs\tinyfd_getGlobalInt(input_aIntVariableName)
 ```
 
 **C implementation:** [tinyfiledialogs.c:498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-498)
@@ -279,13 +279,13 @@ include: "../bindings/standard.lm2"
 MoreSystemsTinyfdConsoleSettings:
     return: int
     run:
-        original :int ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
+        original :int ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole")
         Standard\assert(original >= 0)
-        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
-        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
-        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
-        Standard\assert(ui\tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
-        Standard\assert(ui\tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
+        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" 1) = 1)
+        Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = 1)
+        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("unknown_setting" 1) = -1)
+        Standard\assert(ui.tinyfiledialogs\tinyfd_setGlobalInt("tinyfd_forceConsole" original) = original)
+        Standard\assert(ui.tinyfiledialogs\tinyfd_getGlobalInt("tinyfd_forceConsole") = original)
         Standard\puts("dialog console preference set and restored")
         return: 0
 ```
@@ -339,7 +339,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_inputBox`](../ui.lm2#L13459):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
+ui.tinyfiledialogs\tinyfd_inputBox(input_aTitle input_aMessage input_aDefaultInput)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3249) · [tinyfiledialogs.c:6074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6074)
@@ -393,7 +393,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_inputBoxW`](../ui.lm2#L13518):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
+ui.tinyfiledialogs\tinyfd_inputBoxW(input_aTitle input_aMessage input_aDefaultInput)
 ```
 
 **C implementation:** [tinyfiledialogs.c:1734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1734)
@@ -423,7 +423,7 @@ wchar_t * tinyfd_mbcsTo16 ( char const * aMbcsString )
 **Call shape [`tinyfd_mbcsTo16`](../ui.lm2#L13433):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
+ui.tinyfiledialogs\tinyfd_mbcsTo16(input_aMbcsString)
 ```
 
 **C implementation:** [tinyfiledialogs.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-644)
@@ -453,7 +453,7 @@ char * tinyfd_mbcsTo8 ( char const * aMbcsString )
 **Call shape [`tinyfd_mbcsTo8`](../ui.lm2#L13424):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
+ui.tinyfiledialogs\tinyfd_mbcsTo8(input_aMbcsString)
 ```
 
 **C implementation:** [tinyfiledialogs.c:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-730)
@@ -509,7 +509,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_messageBox`](../ui.lm2#L13563):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+ui.tinyfiledialogs\tinyfd_messageBox(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3108) · [tinyfiledialogs.c:4784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-4784)
@@ -565,7 +565,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_messageBoxW`](../ui.lm2#L13682):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
+ui.tinyfiledialogs\tinyfd_messageBoxW(input_aTitle input_aMessage input_aDialogType input_aIconType input_aDefaultButton)
 ```
 
 **C implementation:** [tinyfiledialogs.c:1069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1069)
@@ -619,7 +619,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_notifyPopup`](../ui.lm2#L13472):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
+ui.tinyfiledialogs\tinyfd_notifyPopup(input_aTitle input_aMessage input_aIconType)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3229) · [tinyfiledialogs.c:5819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-5819)
@@ -673,7 +673,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_notifyPopupW`](../ui.lm2#L13531):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
+ui.tinyfiledialogs\tinyfd_notifyPopupW(input_aTitle input_aMessage input_aIconType)
 ```
 
 **C implementation:** [tinyfiledialogs.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1545)
@@ -730,7 +730,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_openFileDialog`](../ui.lm2#L13630):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+ui.tinyfiledialogs\tinyfd_openFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3457) · [tinyfiledialogs.c:7146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7146)
@@ -787,7 +787,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_openFileDialogW`](../ui.lm2#L13707):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
+ui.tinyfiledialogs\tinyfd_openFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription input_aAllowMultipleSelects)
 ```
 
 **C implementation:** [tinyfiledialogs.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1986)
@@ -843,7 +843,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_saveFileDialog`](../ui.lm2#L13605):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+ui.tinyfiledialogs\tinyfd_saveFileDialog(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3387) · [tinyfiledialogs.c:6672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-6672)
@@ -899,7 +899,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_saveFileDialogW`](../ui.lm2#L13729):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
+ui.tinyfiledialogs\tinyfd_saveFileDialogW(input_aTitle input_aDefaultPathAndOrFile input_aNumOfFilterPatterns input_aFilterPatterns input_aSingleFilterDescription)
 ```
 
 **C implementation:** [tinyfiledialogs.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-1884)
@@ -952,7 +952,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_selectFolderDialog`](../ui.lm2#L13445):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
+ui.tinyfiledialogs\tinyfd_selectFolderDialog(input_aTitle input_aDefaultPath)
 ```
 
 **C implementation — source variants:** [tinyfiledialogs.c:3522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-3522) · [tinyfiledialogs.c:7736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-7736)
@@ -1005,7 +1005,7 @@ The example uses Win32 system dialogs. Example license — Zlib.
 **Call shape [`tinyfd_selectFolderDialogW`](../ui.lm2#L13504):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
+ui.tinyfiledialogs\tinyfd_selectFolderDialogW(input_aTitle input_aDefaultPath)
 ```
 
 **C implementation:** [tinyfiledialogs.c:2183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-2183)
@@ -1038,7 +1038,7 @@ int tinyfd_setGlobalInt ( char const * aIntVariableName , int aValue )
 **Call shape [`tinyfd_setGlobalInt`](../ui.lm2#L13644):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
+ui.tinyfiledialogs\tinyfd_setGlobalInt(input_aIntVariableName input_aValue)
 ```
 
 <a id="worked-capi_320c029b6afce95d"></a>
@@ -1048,7 +1048,7 @@ Compare the result of `tinyfd_setGlobalInt` with a reference value `expected` of
 
 ```lm2
 int:
-    observed := ui\tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
+    observed := ui.tinyfiledialogs\tinyfd_setGlobalInt(aIntVariableName aValue)
     matches := observed = expected
 ```
 
@@ -1081,7 +1081,7 @@ char * tinyfd_utf16to8 ( wchar_t const * aUtf16string )
 **Call shape [`tinyfd_utf16to8`](../ui.lm2#L13540):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
+ui.tinyfiledialogs\tinyfd_utf16to8(input_aUtf16string)
 ```
 
 **C implementation:** [tinyfiledialogs.c:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-712)
@@ -1111,7 +1111,7 @@ char * tinyfd_utf16toMbcs ( wchar_t const * aUtf16string )
 **Call shape [`tinyfd_utf16toMbcs`](../ui.lm2#L13545):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
+ui.tinyfiledialogs\tinyfd_utf16toMbcs(input_aUtf16string)
 ```
 
 **C implementation:** [tinyfiledialogs.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-686)
@@ -1161,7 +1161,7 @@ Windows uses system dialogs. POSIX uses an external dialog tool or the console. 
 **Call shape [`tinyfd_utf8to16`](../ui.lm2#L13491):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
+ui.tinyfiledialogs\tinyfd_utf8to16(input_aUtf8string)
 ```
 
 **C implementation:** [tinyfiledialogs.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-662)
@@ -1193,7 +1193,7 @@ char * tinyfd_utf8toMbcs ( char const * aUtf8string )
 **Call shape [`tinyfd_utf8toMbcs`](../ui.lm2#L13482):**
 
 ```lm2
-ui\tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
+ui.tinyfiledialogs\tinyfd_utf8toMbcs(input_aUtf8string)
 ```
 
 **C implementation:** [tinyfiledialogs.c:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinyfiledialogs%2Ftinyfiledialogs.c&lang=en#line-704)

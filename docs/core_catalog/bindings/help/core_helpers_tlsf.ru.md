@@ -11,7 +11,7 @@
 PoolAlignment:
     return: size_t
     run:
-        return: os\memory\tlsf\tlsf_align_size()
+        return: os.memory\tlsf\tlsf_align_size()
 ```
 
 В зависимости от разрядности оно равно 4 или 8 байтам. Начальный адрес должен делиться на полученное число без остатка.
@@ -58,7 +58,7 @@ pool_t tlsf_add_pool ( tlsf_t tlsf , void * mem , size_t bytes )
 **Форма вызова [`tlsf_add_pool`](../os.lm2#L5573):**
 
 ```lm2
-os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
+os.memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
 ```
 
 **Реализация C:** [tlsf.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-980)
@@ -86,7 +86,7 @@ size_t tlsf_align_size ( void )
 **Пример LMX:**
 
 ```lm2
-os\memory\tlsf\tlsf_align_size()
+os.memory\tlsf\tlsf_align_size()
 ```
 
 Ожидаемый результат — `8`.
@@ -94,7 +94,7 @@ os\memory\tlsf\tlsf_align_size()
 **Форма вызова [`tlsf_align_size`](../os.lm2#L5625):**
 
 ```lm2
-os\memory\tlsf\tlsf_align_size()
+os.memory\tlsf\tlsf_align_size()
 ```
 
 **Реализация C:** [tlsf.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950)
@@ -122,7 +122,7 @@ size_t tlsf_alloc_overhead ( void )
 **Форма вызова [`tlsf_alloc_overhead`](../os.lm2#L5630):**
 
 ```lm2
-os\memory\tlsf\tlsf_alloc_overhead()
+os.memory\tlsf\tlsf_alloc_overhead()
 ```
 
 **Реализация C:** [tlsf.c:975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-975)
@@ -154,7 +154,7 @@ size_t tlsf_block_size ( void * ptr )
 **Форма вызова [`tlsf_block_size`](../os.lm2#L5684):**
 
 ```lm2
-os\memory\tlsf\tlsf_block_size(input_ptr)
+os.memory\tlsf\tlsf_block_size(input_ptr)
 ```
 
 **Реализация C:** [tlsf.c:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-921)
@@ -182,7 +182,7 @@ size_t tlsf_block_size_max ( void )
 **Форма вызова [`tlsf_block_size_max`](../os.lm2#L5635):**
 
 ```lm2
-os\memory\tlsf\tlsf_block_size_max()
+os.memory\tlsf\tlsf_block_size_max()
 ```
 
 **Реализация C:** [tlsf.c:960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-960)
@@ -210,7 +210,7 @@ size_t tlsf_block_size_min ( void )
 **Форма вызова [`tlsf_block_size_min`](../os.lm2#L5640):**
 
 ```lm2
-os\memory\tlsf\tlsf_block_size_min()
+os.memory\tlsf\tlsf_block_size_min()
 ```
 
 **Реализация C:** [tlsf.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-955)
@@ -242,7 +242,7 @@ int tlsf_check ( tlsf_t tlsf )
 **Форма вызова [`tlsf_check`](../os.lm2#L5695):**
 
 ```lm2
-os\memory\tlsf\tlsf_check(input_tlsf)
+os.memory\tlsf\tlsf_check(input_tlsf)
 ```
 
 <a id="worked-capi_6cd6e0531a558856"></a>
@@ -251,7 +251,7 @@ os\memory\tlsf\tlsf_check(input_tlsf)
 Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := os\memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -283,7 +283,7 @@ int tlsf_check_pool ( pool_t pool )
 **Форма вызова [`tlsf_check_pool`](../os.lm2#L5663):**
 
 ```lm2
-os\memory\tlsf\tlsf_check_pool(input_pool)
+os.memory\tlsf\tlsf_check_pool(input_pool)
 ```
 
 **Реализация C:** [tlsf.c:932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-932)
@@ -315,7 +315,7 @@ tlsf_t tlsf_create ( void * mem )
 **Форма вызова [`tlsf_create`](../os.lm2#L5674):**
 
 ```lm2
-os\memory\tlsf\tlsf_create(input_mem)
+os.memory\tlsf\tlsf_create(input_mem)
 ```
 
 **Реализация C:** [tlsf.c:1076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1076)
@@ -346,7 +346,7 @@ tlsf_t tlsf_create_with_pool ( void * mem , size_t bytes )
 **Форма вызова [`tlsf_create_with_pool`](../os.lm2#L5536):**
 
 ```lm2
-os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
+os.memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
 ```
 
 **Реализация C:** [tlsf.c:1097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1097)
@@ -369,17 +369,17 @@ MoreSystemsTlsfResize:
     run:
         storage :@ Standard\malloc(8192)
         Standard\assert(storage != 0)
-        pool :os\memory\tlsf\tlsf_t os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+        pool :os.memory\tlsf\tlsf_t os.memory\tlsf\tlsf_create_with_pool(storage 8192)
         Standard\assert(pool != 0)
-        text :@char os\memory\tlsf\tlsf_malloc(pool 16)
+        text :@char os.memory\tlsf\tlsf_malloc(pool 16)
         Standard\assert(text != 0)
         Standard\memcpy(text "saved message" 14)
-        larger :@char os\memory\tlsf\tlsf_realloc(pool text 128)
+        larger :@char os.memory\tlsf\tlsf_realloc(pool text 128)
         Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
-        Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
-        os\memory\tlsf\tlsf_free(pool larger)
-        Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
-        os\memory\tlsf\tlsf_destroy(pool)
+        Standard\assert(os.memory\tlsf\tlsf_block_size(larger) >= 128)
+        os.memory\tlsf\tlsf_free(pool larger)
+        Standard\assert(os.memory\tlsf\tlsf_check(pool) = 0)
+        os.memory\tlsf\tlsf_destroy(pool)
         Standard\free(storage)
         Standard\puts("TLSF: message preserved after growth")
         return: 0
@@ -408,7 +408,7 @@ void tlsf_destroy ( tlsf_t tlsf )
 **Форма вызова [`tlsf_destroy`](../os.lm2#L5712):**
 
 ```lm2
-os\memory\tlsf\tlsf_destroy(input_tlsf)
+os.memory\tlsf\tlsf_destroy(input_tlsf)
 ```
 
 **Реализация C:** [tlsf.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1104)
@@ -437,7 +437,7 @@ void tlsf_free ( tlsf_t tlsf , void * ptr )
 **Форма вызова [`tlsf_free`](../os.lm2#L5558):**
 
 ```lm2
-os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
+os.memory\tlsf\tlsf_free(input_tlsf input_ptr)
 ```
 
 **Реализация C:** [tlsf.c:1180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1180)
@@ -467,7 +467,7 @@ pool_t tlsf_get_pool ( tlsf_t tlsf )
 **Форма вызова [`tlsf_get_pool`](../os.lm2#L5704):**
 
 ```lm2
-os\memory\tlsf\tlsf_get_pool(input_tlsf)
+os.memory\tlsf\tlsf_get_pool(input_tlsf)
 ```
 
 **Реализация C:** [tlsf.c:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1110)
@@ -500,7 +500,7 @@ void * tlsf_malloc ( tlsf_t tlsf , size_t bytes )
 **Форма вызова [`tlsf_malloc`](../os.lm2#L5603):**
 
 ```lm2
-os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
+os.memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
 ```
 
 **Реализация C:** [tlsf.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1115)
@@ -532,7 +532,7 @@ void * tlsf_memalign ( tlsf_t tlsf , size_t align , size_t bytes )
 **Форма вызова [`tlsf_memalign`](../os.lm2#L5616):**
 
 ```lm2
-os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
+os.memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
 ```
 
 **Реализация C:** [tlsf.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1123)
@@ -562,7 +562,7 @@ size_t tlsf_pool_overhead ( void )
 **Форма вызова [`tlsf_pool_overhead`](../os.lm2#L5647):**
 
 ```lm2
-os\memory\tlsf\tlsf_pool_overhead()
+os.memory\tlsf\tlsf_pool_overhead()
 ```
 
 **Реализация C:** [tlsf.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-970)
@@ -596,7 +596,7 @@ void * tlsf_realloc ( tlsf_t tlsf , void * ptr , size_t size )
 **Форма вызова [`tlsf_realloc`](../os.lm2#L5590):**
 
 ```lm2
-os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
+os.memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
 ```
 
 <details>
@@ -638,7 +638,7 @@ void tlsf_remove_pool ( tlsf_t tlsf , pool_t pool )
 **Форма вызова [`tlsf_remove_pool`](../os.lm2#L5547):**
 
 ```lm2
-os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
+os.memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
 ```
 
 **Реализация C:** [tlsf.c:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1029)
@@ -668,7 +668,7 @@ size_t tlsf_size ( void )
 **Форма вызова [`tlsf_size`](../os.lm2#L5653):**
 
 ```lm2
-os\memory\tlsf\tlsf_size()
+os.memory\tlsf\tlsf_size()
 ```
 
 <a id="worked-capi_3d226a183b34852d"></a>
@@ -677,7 +677,7 @@ os\memory\tlsf\tlsf_size()
 Сравним результат `tlsf_size` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t os\memory\tlsf\tlsf_size()
+measured :size_t os.memory\tlsf\tlsf_size()
 atLeast16 :int (measured >= 16)
 ```
 
@@ -718,7 +718,7 @@ void tlsf_walk_pool ( pool_t pool , tlsf_walker walker , void * user )
 **Форма вызова [`tlsf_walk_pool`](../os.lm2#L5524):**
 
 ```lm2
-os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
+os.memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
 ```
 
 **Реализация C:** [tlsf.c:904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-904)

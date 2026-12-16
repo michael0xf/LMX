@@ -28,12 +28,12 @@
 | `p`, `q`, `r`, `h` | Add/sub читает кодированные точки `p`/`q` и записывает `r`; from_hash/from_uniform отображает вход `h` в точку. Размеры возвращают байты/hashbytes/uniformbytes. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | Scalar-операции используют 32-байтовые скаляры. Reduce читает 64 байта и записывает 32; random создаёт скаляр, complement/invert/negate записывает отдельный результат. |
 
-- [`crypto\crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
+- [`crypto.crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
 
   **Форма вызова [`crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ed25519_add(input_r input_p input_q)
   ```
 
   **Реализация C:** [core_ed25519.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-26)
@@ -46,12 +46,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
+- [`crypto.crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
 
   **Форма вызова [`crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_bytes()
+  crypto.libsodium\crypto_core_ed25519_bytes()
   ```
 
   **Реализация C:** [core_ed25519.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-200)
@@ -64,14 +64,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
+- [`crypto.crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
 
   LCOV_EXCL_START
 
   **Форма вызова [`crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
+  crypto.libsodium\crypto_core_ed25519_from_hash(input_p input_h)
   ```
 
   **Реализация C:** [core_ed25519.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-75)
@@ -84,14 +84,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
+- [`crypto.crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
 
   Уведомление об удалении: эта function недокументирована и помечена как устаревшая начиная с 2019. Оно будет удалено. binding не должны ссылаться на него.
 
   **Форма вызова [`crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
+  crypto.libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
   ```
 
   **Реализация C:** [core_ed25519.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-66)
@@ -104,12 +104,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
+- [`crypto.crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
 
   **Форма вызова [`crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_hashbytes()
+  crypto.libsodium\crypto_core_ed25519_hashbytes()
   ```
 
   **Реализация C:** [core_ed25519.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-218)
@@ -122,12 +122,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167)
+- [`crypto.crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167)
 
   **Форма вызова [`crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
+  crypto.libsodium\crypto_core_ed25519_is_valid_point(input_p)
   ```
 
   <a id="worked-capi_28b967732bb4b42f"></a>
@@ -136,7 +136,7 @@
   Сохраним ответ `crypto_core_ed25519_is_valid_point` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+  int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -153,12 +153,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
+- [`crypto.crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
 
   **Форма вызова [`crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
+  crypto.libsodium\crypto_core_ed25519_nonreducedscalarbytes()
   ```
 
   **Реализация C:** [core_ed25519.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-206)
@@ -171,14 +171,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270)
+- [`crypto.crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270)
 
   LCOV_EXCL_STOP
 
   **Форма вызова [`crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_random(input_p)
+  crypto.libsodium\crypto_core_ed25519_random(input_p)
   ```
 
   **Реализация C:** [core_ed25519.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-84)
@@ -191,12 +191,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826)
+- [`crypto.crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826)
 
   **Форма вызова [`crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ed25519.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-156)
@@ -209,12 +209,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
+- [`crypto.crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
 
   **Форма вызова [`crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
   ```
 
   **Реализация C:** [core_ed25519.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-136)
@@ -227,12 +227,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633)
+- [`crypto.crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633)
 
   **Форма вызова [`crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
   ```
 
   **Реализация C:** [core_ed25519.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-103)
@@ -245,12 +245,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833)
+- [`crypto.crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833)
 
   **Форма вызова [`crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ed25519.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-181)
@@ -263,12 +263,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539)
+- [`crypto.crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539)
 
   **Форма вызова [`crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
   ```
 
   **Реализация C:** [core_ed25519.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-118)
@@ -281,12 +281,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336)
+- [`crypto.crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336)
 
   **Форма вызова [`crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
+  crypto.libsodium\crypto_core_ed25519_scalar_random(input_r)
   ```
 
   **Реализация C:** [core_ed25519.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-93)
@@ -299,14 +299,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650)
+- [`crypto.crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650)
 
   Интервал `s`, из которого производится выборка, должен содержать не менее 317 bit, чтобы обеспечить почти единообразие `r` по сравнению с `L`.
 
   **Форма вызова [`crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
   ```
 
   **Реализация C:** [core_ed25519.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-188)
@@ -319,12 +319,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840)
+- [`crypto.crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840)
 
   **Форма вызова [`crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
   ```
 
   **Реализация C:** [core_ed25519.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-171)
@@ -337,12 +337,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
+- [`crypto.crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
 
   **Форма вызова [`crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalarbytes()
+  crypto.libsodium\crypto_core_ed25519_scalarbytes()
   ```
 
   **Реализация C:** [core_ed25519.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-224)
@@ -355,12 +355,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
+- [`crypto.crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
 
   **Форма вызова [`crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
   ```
 
   **Реализация C:** [core_ed25519.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-46)
@@ -373,12 +373,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
+- [`crypto.crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
 
   **Форма вызова [`crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_uniformbytes()
+  crypto.libsodium\crypto_core_ed25519_uniformbytes()
   ```
 
   **Реализация C:** [core_ed25519.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=ru#line-212)
@@ -403,12 +403,12 @@
 | `h_ram`, `r`, `a`, `b`, `c`, `reduced`, `expanded`, `point`, `scalar`, `in`, `out` | Низкоуровневые `eddsa` операции работают с точками и скалярами. Reduce преобразует `expanded`[64] в `reduced`[32]; mul_add вычисляет `r` = `a` × `b` + `c` для 32-байтовых скаляров. |
 | `x25519`, `eddsa`, `curve25519_pk`, `ed25519_pk`, `curve25519_sk`, `ed25519_sk` | Преобразование получает ключ исходной схемы и записывает представление целевой; public/private варианты имеют разные функции. |
 
-- [`crypto\crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678)
+- [`crypto.crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678)
 
   **Форма вызова [`crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
+  crypto.monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-475)
@@ -421,12 +421,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414)
+- [`crypto.crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414)
 
   **Форма вызова [`crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
+  crypto.monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-417)
@@ -439,12 +439,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650)
+- [`crypto.crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650)
 
   **Форма вызова [`crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
+  crypto.monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-492)
@@ -457,14 +457,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371)
+- [`crypto.crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371)
 
   Варианты предварительного хеширования
 
   **Форма вызова [`crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
+  crypto.monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-485)
@@ -477,12 +477,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349)
+- [`crypto.crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349)
 
   **Форма вызова [`crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
+  crypto.monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-469)
@@ -495,12 +495,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686)
+- [`crypto.crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686)
 
   **Форма вызова [`crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
+  crypto.monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher.c:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2363)
@@ -534,18 +534,18 @@
           while: i < 32
               seed[i] := i + 7
               i += 1
-          crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
-          crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-          ok :int (crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
+          crypto.crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+          crypto.crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+          ok :int (crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
           message[0] ^= 1
-          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
           message[0] ^= 1
           signature[12] ^= 1
-          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
-          crypto\crypto_wipe(@secret[0] 64)
-          crypto\crypto_wipe(@seed[0] 32)
+          crypto.crypto_wipe(@secret[0] 64)
+          crypto.crypto_wipe(@seed[0] 32)
           if: ok = 0
               return: 1
           Standard\puts("monocypher-signed-message: ok")
@@ -556,12 +556,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=ru&ref=main#line-1)
 
-- [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663)
+- [`crypto.crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663)
 
   **Форма вызова [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
+  crypto.monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
   ```
 
   **Реализация C:** [monocypher.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2000)
@@ -574,12 +574,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421)
+- [`crypto.crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421)
 
   **Форма вызова [`crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
+  crypto.monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   **Реализация C:** [monocypher.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2248)
@@ -592,12 +592,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294)
+- [`crypto.crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294)
 
   **Форма вызова [`crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
+  crypto.monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
   ```
 
   **Реализация C:** [monocypher.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1699)
@@ -610,12 +610,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334)
+- [`crypto.crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334)
 
   **Форма вызова [`crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
+  crypto.monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
   ```
 
   **Реализация C:** [monocypher.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1690)
@@ -628,12 +628,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234)
+- [`crypto.crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234)
 
   **Форма вызова [`crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
+  crypto.monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
   ```
 
   **Реализация C:** [monocypher.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2240)
@@ -646,12 +646,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357)
+- [`crypto.crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357)
 
   **Форма вызова [`crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
+  crypto.monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2335)
@@ -664,14 +664,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256)
+- [`crypto.crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256)
 
   Конвертация в X25519
 
   **Форма вызова [`crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
+  crypto.monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
   ```
 
   **Реализация C:** [monocypher.c:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2374)
@@ -684,14 +684,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206)
+- [`crypto.crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206)
 
   Строительные блоки EdDSA
 
   **Форма вызова [`crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
+  crypto.monocypher\crypto_eddsa_trim_scalar(input_out input_in)
   ```
 
   **Реализация C:** [monocypher.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-1501)
@@ -704,12 +704,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315)
+- [`crypto.crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315)
 
   **Форма вызова [`crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315):**
 
   ```lm2
-  crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **Реализация C:** [crypto_sign.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-60)
@@ -722,12 +722,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819)
+- [`crypto.crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819)
 
   **Форма вызова [`crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_bytes()
+  crypto.libsodium\crypto_sign_bytes()
   ```
 
   <a id="worked-capi_8a501c1cdc87c9eb"></a>
@@ -736,7 +736,7 @@
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_sign_bytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -751,12 +751,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289)
+- [`crypto.crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289)
 
   **Форма вызова [`crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   **Реализация C:** [crypto_sign.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-76)
@@ -769,12 +769,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324)
+- [`crypto.crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324)
 
   **Форма вызова [`crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **Реализация C:** [sign.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-105)
@@ -787,12 +787,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824)
+- [`crypto.crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824)
 
   **Форма вызова [`crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_bytes()
+  crypto.libsodium\crypto_sign_ed25519_bytes()
   ```
 
   **Реализация C:** [sign_ed25519.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-15)
@@ -805,12 +805,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298)
+- [`crypto.crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298)
 
   **Форма вызова [`crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   **Реализация C:** [sign.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=ru#line-97)
@@ -823,12 +823,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315)
+- [`crypto.crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315)
 
   **Форма вызова [`crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
   ```
 
   **Реализация C:** [keypair.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-33)
@@ -841,12 +841,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829)
+- [`crypto.crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829)
 
   **Форма вызова [`crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
+  crypto.libsodium\crypto_sign_ed25519_messagebytes_max()
   ```
 
   **Реализация C:** [sign_ed25519.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-39)
@@ -859,12 +859,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254)
+- [`crypto.crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254)
 
   **Форма вызова [`crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **Реализация C:** [open.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-69)
@@ -877,12 +877,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518)
+- [`crypto.crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518)
 
   **Форма вызова [`crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
+  crypto.libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
   ```
 
   **Реализация C:** [keypair.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-46)
@@ -895,12 +895,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834)
+- [`crypto.crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834)
 
   **Форма вызова [`crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_publickeybytes()
+  crypto.libsodium\crypto_sign_ed25519_publickeybytes()
   ```
 
   **Реализация C:** [sign_ed25519.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-27)
@@ -913,12 +913,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839)
+- [`crypto.crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839)
 
   **Форма вызова [`crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
+  crypto.libsodium\crypto_sign_ed25519_secretkeybytes()
   ```
 
   **Реализация C:** [sign_ed25519.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-33)
@@ -931,12 +931,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722)
+- [`crypto.crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722)
 
   **Форма вызова [`crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **Реализация C:** [keypair.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-13)
@@ -949,12 +949,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844)
+- [`crypto.crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844)
 
   **Форма вызова [`crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_seedbytes()
+  crypto.libsodium\crypto_sign_ed25519_seedbytes()
   ```
 
   **Реализация C:** [sign_ed25519.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-21)
@@ -967,12 +967,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529)
+- [`crypto.crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529)
 
   **Форма вызова [`crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
   ```
 
   **Реализация C:** [keypair.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=ru#line-71)
@@ -985,12 +985,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568)
+- [`crypto.crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568)
 
   **Форма вызова [`crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
   ```
 
   **Реализация C:** [sign_ed25519.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-53)
@@ -1003,12 +1003,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668)
+- [`crypto.crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668)
 
   **Форма вызова [`crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
   ```
 
   **Реализация C:** [sign_ed25519.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-45)
@@ -1021,12 +1021,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512)
+- [`crypto.crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512)
 
   **Форма вызова [`crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
+  crypto.libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   **Реализация C:** [open.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=ru#line-60)
@@ -1039,12 +1039,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242)
+- [`crypto.crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242)
 
   **Форма вызова [`crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
+  crypto.libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   **Реализация C:** [sign_ed25519.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-75)
@@ -1057,12 +1057,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212)
+- [`crypto.crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212)
 
   **Форма вызова [`crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
+  crypto.libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
   ```
 
   **Реализация C:** [sign_ed25519.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-88)
@@ -1075,12 +1075,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207)
+- [`crypto.crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207)
 
   **Форма вызова [`crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
+  crypto.libsodium\crypto_sign_ed25519ph_init(input_state)
   ```
 
   **Реализация C:** [sign_ed25519.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-61)
@@ -1093,12 +1093,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849)
+- [`crypto.crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849)
 
   **Форма вызова [`crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_statebytes()
+  crypto.libsodium\crypto_sign_ed25519ph_statebytes()
   ```
 
   **Реализация C:** [sign_ed25519.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-9)
@@ -1111,12 +1111,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226)
+- [`crypto.crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226)
 
   **Форма вызова [`crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
+  crypto.libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
   ```
 
   **Реализация C:** [sign_ed25519.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=ru#line-68)
@@ -1129,12 +1129,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
+- [`crypto.crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
 
   **Форма вызова [`crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **Реализация C:** [obsolete.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-32)
@@ -1147,14 +1147,14 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322)
+- [`crypto.crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322)
 
   LCOV_EXCL_START
 
   **Форма вызова [`crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
   ```
 
   **Реализация C:** [obsolete.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-15)
@@ -1167,12 +1167,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263)
+- [`crypto.crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263)
 
   **Форма вызова [`crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **Реализация C:** [obsolete.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=ru#line-70)
@@ -1185,12 +1185,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285)
+- [`crypto.crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285)
 
   **Форма вызова [`crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
+  crypto.libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   **Реализация C:** [crypto_sign.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-104)
@@ -1203,12 +1203,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255)
+- [`crypto.crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255)
 
   **Форма вызова [`crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
+  crypto.libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
   ```
 
   **Реализация C:** [crypto_sign.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-111)
@@ -1221,12 +1221,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217)
+- [`crypto.crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217)
 
   **Форма вызова [`crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_init(input_state)
+  crypto.libsodium\crypto_sign_init(input_state)
   ```
 
   **Реализация C:** [crypto_sign.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-91)
@@ -1239,12 +1239,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328)
+- [`crypto.crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328)
 
   **Форма вызова [`crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_keypair(input_pk input_sk)
   ```
 
   **Реализация C:** [crypto_sign.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-54)
@@ -1257,12 +1257,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854)
+- [`crypto.crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854)
 
   **Форма вызова [`crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_messagebytes_max()
+  crypto.libsodium\crypto_sign_messagebytes_max()
   ```
 
   **Реализация C:** [crypto_sign.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-35)
@@ -1275,12 +1275,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272)
+- [`crypto.crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272)
 
   **Форма вызова [`crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **Реализация C:** [crypto_sign.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-68)
@@ -1293,12 +1293,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388)
+- [`crypto.crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388)
 
   **Форма вызова [`crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_primitive()
+  crypto.libsodium\crypto_sign_primitive()
   ```
 
   **Реализация C:** [crypto_sign.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-41)
@@ -1311,12 +1311,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859)
+- [`crypto.crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859)
 
   **Форма вызова [`crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_publickeybytes()
+  crypto.libsodium\crypto_sign_publickeybytes()
   ```
 
   **Реализация C:** [crypto_sign.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-23)
@@ -1329,12 +1329,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864)
+- [`crypto.crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864)
 
   **Форма вызова [`crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_secretkeybytes()
+  crypto.libsodium\crypto_sign_secretkeybytes()
   ```
 
   **Реализация C:** [crypto_sign.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-29)
@@ -1347,12 +1347,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729)
+- [`crypto.crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729)
 
   **Форма вызова [`crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **Реализация C:** [crypto_sign.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-47)
@@ -1365,12 +1365,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869)
+- [`crypto.crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869)
 
   **Форма вызова [`crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_seedbytes()
+  crypto.libsodium\crypto_sign_seedbytes()
   ```
 
   **Реализация C:** [crypto_sign.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-17)
@@ -1383,12 +1383,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874)
+- [`crypto.crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874)
 
   **Форма вызова [`crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_statebytes()
+  crypto.libsodium\crypto_sign_statebytes()
   ```
 
   **Реализация C:** [crypto_sign.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-5)
@@ -1401,12 +1401,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269)
+- [`crypto.crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269)
 
   **Форма вызова [`crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
+  crypto.libsodium\crypto_sign_update(input_state input_m input_mlen)
   ```
 
   **Реализация C:** [crypto_sign.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-97)
@@ -1419,12 +1419,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520)
+- [`crypto.crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520)
 
   **Форма вызова [`crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
+  crypto.libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   **Реализация C:** [crypto_sign.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=ru#line-84)
@@ -1451,14 +1451,14 @@
 | `hmac`, `key_size`, `data`, `datalen`, `pkcs7`, `cert` | Вспомогательный SHA-512/`hmac` получает ключ и данные; PKCS#7 verification получает signed-`data` объект, сертификат и внешнее сообщение или `hash`. |
 | `key_len` | Выход `lms_export_public_key`: число байтов, записанных в буфер открытого ключа. |
 
-- [`crypto\crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754)
+- [`crypto.crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754)
 
   Примечание. Не используйте результат этой function непосредственно для key exchange.
 
   **Форма вызова [`crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
   ```
 
   <details>
@@ -1480,12 +1480,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610)
+- [`crypto.crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610)
 
   **Форма вызова [`crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
   ```
 
   **Реализация C:** [scalarmult_ed25519_ref10.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-98)
@@ -1498,12 +1498,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
+- [`crypto.crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
 
   **Форма вызова [`crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
   ```
 
   **Реализация C:** [scalarmult_ed25519_ref10.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-105)
@@ -1516,12 +1516,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655)
+- [`crypto.crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655)
 
   **Форма вызова [`crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+  crypto.libsodium\crypto_scalarmult_ed25519_bytes()
   ```
 
   <a id="worked-capi_775d9a54866f5668"></a>
@@ -1531,7 +1531,7 @@
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+      bytes := crypto.libsodium\crypto_scalarmult_ed25519_bytes()
       hexDigits := bytes * 2
   ```
 
@@ -1547,12 +1547,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761)
+- [`crypto.crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761)
 
   **Форма вызова [`crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
   ```
 
   **Реализация C:** [scalarmult_ed25519_ref10.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-67)
@@ -1565,12 +1565,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660)
+- [`crypto.crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660)
 
   **Форма вызова [`crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
+  crypto.libsodium\crypto_scalarmult_ed25519_scalarbytes()
   ```
 
   **Реализация C:** [scalarmult_ed25519_ref10.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=ru#line-118)
@@ -1583,12 +1583,12 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385)
+- [`crypto.crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385)
 
   **Форма вызова [`crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
+  crypto.monocypher\crypto_sha512(input_hash input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-304)
@@ -1601,12 +1601,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899)
+- [`crypto.crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899)
 
   **Форма вызова [`crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
+  crypto.monocypher\crypto_sha512_final(input_ctx input_hash)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-275)
@@ -1619,12 +1619,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403)
+- [`crypto.crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403)
 
   **Форма вызова [`crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
+  crypto.monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-354)
@@ -1637,12 +1637,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936)
+- [`crypto.crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936)
 
   **Форма вызова [`crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
+  crypto.monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-338)
@@ -1655,12 +1655,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912)
+- [`crypto.crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912)
 
   **Форма вызова [`crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
+  crypto.monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-315)
@@ -1673,12 +1673,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925)
+- [`crypto.crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925)
 
   **Форма вызова [`crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-332)
@@ -1691,14 +1691,14 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432)
+- [`crypto.crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432)
 
   SHA 512 -------
 
   **Форма вызова [`crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_init(input_ctx)
+  crypto.monocypher\crypto_sha512_init(input_ctx)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-196)
@@ -1711,12 +1711,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887)
+- [`crypto.crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887)
 
   **Форма вызова [`crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-212)
@@ -1729,14 +1729,14 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195)
+- [`crypto.crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195)
 
   Преобразование в EdDSA
 
   **Форма вызова [`crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
+  crypto.monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
   ```
 
   **Реализация C:** [monocypher.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2389)
@@ -1749,7 +1749,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713)
+- [`crypto.mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713)
 
   Эта function вычисляет public key LMS из context LMS, который уже содержит private key.
 
@@ -1759,7 +1759,7 @@
   **Форма вызова [`mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
+  crypto.mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
   ```
 
   <details>
@@ -1779,7 +1779,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
+- [`crypto.mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
 
   Эта function экспортирует public key LMS из открытого context LMS, который уже содержит public key.
 
@@ -1789,7 +1789,7 @@
   **Форма вызова [`mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
+  crypto.mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
   ```
 
   <details>
@@ -1811,7 +1811,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654)
+- [`crypto.mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654)
 
   Эта function генерирует private key LMS и сохраняет его в частном context LMS.
 
@@ -1821,7 +1821,7 @@
   **Форма вызова [`mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
+  crypto.mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
   ```
 
   <details>
@@ -1843,7 +1843,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698)
+- [`crypto.mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698)
 
   Эта function импортирует public key LMS в открытый context LMS.
 
@@ -1853,7 +1853,7 @@
   **Форма вызова [`mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
+  crypto.mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
   ```
 
   <details>
@@ -1875,14 +1875,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171)
+- [`crypto.mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171)
 
   Эта function деинициализирует частный context LMS.
 
   **Форма вызова [`mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
+  crypto.mbedtls\mbedtls_lms_private_free(input_ctx)
   ```
 
   **Реализация C:** [lms.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-542)
@@ -1895,14 +1895,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177)
+- [`crypto.mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177)
 
   Эта function инициализирует частный context LMS.
 
   **Форма вызова [`mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
+  crypto.mbedtls\mbedtls_lms_private_init(input_ctx)
   ```
 
   **Реализация C:** [lms.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-537)
@@ -1915,14 +1915,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187)
+- [`crypto.mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187)
 
   Эта function деинициализирует публичный context LMS.
 
   **Форма вызова [`mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
+  crypto.mbedtls\mbedtls_lms_public_free(input_ctx)
   ```
 
   **Реализация C:** [lms.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-233)
@@ -1935,14 +1935,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193)
+- [`crypto.mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193)
 
   Эта function инициализирует публичный context LMS.
 
   **Форма вызова [`mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
+  crypto.mbedtls\mbedtls_lms_public_init(input_ctx)
   ```
 
   **Реализация C:** [lms.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=ru#line-228)
@@ -1955,7 +1955,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681)
+- [`crypto.mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681)
 
   Эта function создает подпись LMS, используя context LMS, который содержит неиспользуемые private key.
 
@@ -1965,7 +1965,7 @@
   **Форма вызова [`mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
+  crypto.mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
   ```
 
   <details>
@@ -1989,7 +1989,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555)
+- [`crypto.mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555)
 
   Эта function проверяет подпись LMS, используя context LMS, содержащий public key.
 
@@ -1999,7 +1999,7 @@
   **Форма вызова [`mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
+  crypto.mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
   ```
 
   <details>
@@ -2019,7 +2019,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200)
+- [`crypto.mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200)
 
   Выполните безопасное условное копирование MPI, которое не покажет, было ли условие истинным или нет.
 
@@ -2030,7 +2030,7 @@
   **Форма вызова [`mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
+  crypto.mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
   ```
 
   <details>
@@ -2050,7 +2050,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740)
+- [`crypto.mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740)
 
   Сделайте подпись, включая дополнения, если это необходимо.
 
@@ -2059,7 +2059,7 @@
   **Форма вызова [`mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2082,7 +2082,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027)
+- [`crypto.mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027)
 
   Создать подпись с учетом type подписи.
 
@@ -2091,7 +2091,7 @@
   **Форма вызова [`mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2114,7 +2114,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710)
+- [`crypto.mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710)
 
   Перезапускаемая версия `mbedtls_pk_sign`()
 
@@ -2124,7 +2124,7 @@
   **Форма вызова [`mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -2146,7 +2146,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810)
+- [`crypto.mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810)
 
   Проверка подписи PKCS #7 по сертификату, предоставленному вызывающим абонентом.
 
@@ -2155,7 +2155,7 @@
   **Форма вызова [`mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
+  crypto.mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
   ```
 
   <details>
@@ -2181,7 +2181,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827)
+- [`crypto.mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827)
 
   Проверка подписи PKCS #7 по сертификату, предоставленному вызывающим абонентом.
 
@@ -2190,7 +2190,7 @@
   **Форма вызова [`mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
+  crypto.mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
   ```
 
   <details>
@@ -2216,7 +2216,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253)
+- [`crypto.mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253)
 
   Эта function выполняет частную операцию RSA для подписания дайджеста сообщения с помощью PKCS#1.
 
@@ -2226,7 +2226,7 @@
   **Форма вызова [`mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -2252,7 +2252,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273)
+- [`crypto.mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273)
 
   Эта function выполняет операцию подписи PKCS#1 v1.5 (RSASSA-PKCS1-v1_5-SIGN).
 
@@ -2262,7 +2262,7 @@
   **Форма вызова [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   **Реализация C:** [rsa.c:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=ru#line-2482)
@@ -2275,7 +2275,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292)
+- [`crypto.mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292)
 
   Эта function выполняет операцию подписи PKCS#1 v2.1 PSS  (RSASSA-PSS-SIGN).
 
@@ -2285,7 +2285,7 @@
   **Форма вызова [`mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -2308,7 +2308,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326)
+- [`crypto.mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326)
 
   Эта function выполняет операцию подписи PKCS#1 v2.1 PSS  (RSASSA-PSS-SIGN).
 
@@ -2318,7 +2318,7 @@
   **Форма вызова [`mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
   ```
 
   <details>
@@ -2353,7 +2353,7 @@
 | `r`, `s`, `sig`, `slen`, `sig_size` | Low-level sign/verify использует пару MPI `r`/`s`; read/write_signature — кодированную подпись с длиной/ёмкостью. |
 | `der`, `der_len`, `der_size`, `raw`, `raw_size`, `raw_len` | `der`/`raw` conversion читает исходное представление и пишет целевое, получая отдельные размер входа, ёмкость выхода и фактическую длину. |
 
-- [`crypto\mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280)
+- [`crypto.mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280)
 
   Эта function проверяет, может ли данная группа использоваться для ECDSA.
 
@@ -2362,7 +2362,7 @@
   **Форма вызова [`mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
+  crypto.mbedtls\mbedtls_ecdsa_can_do(input_gid)
   ```
 
   <a id="worked-capi_0b17f78b1f5992b4"></a>
@@ -2371,7 +2371,7 @@
   Сверим ответ `mbedtls_ecdsa_can_do` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+  int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2386,7 +2386,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679)
+- [`crypto.mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679)
 
   Преобразуйте подпись ECDSA из format DER ASN.1  в необработанный format.
 
@@ -2397,7 +2397,7 @@
   **Форма вызова [`mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
+  crypto.mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
   ```
 
   <details>
@@ -2417,7 +2417,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001)
+- [`crypto.mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001)
 
   Эта function освобождает context ECDSA.
 
@@ -2444,7 +2444,7 @@
   **Форма вызова [`mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_free(input_ctx)
   ```
 
   <details>
@@ -2464,7 +2464,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636)
+- [`crypto.mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636)
 
   Эта function устанавливает context ECDSA из key pair EC.
 
@@ -2474,7 +2474,7 @@
   **Форма вызова [`mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
+  crypto.mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
   ```
 
   <details>
@@ -2496,7 +2496,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549)
+- [`crypto.mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549)
 
   Эта function генерирует пару ключей ECDSA по заданной кривой.
 
@@ -2526,7 +2526,7 @@
   **Форма вызова [`mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2549,7 +2549,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007)
+- [`crypto.mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007)
 
   Эта function инициализирует context ECDSA.
 
@@ -2576,7 +2576,7 @@
   **Форма вызова [`mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_init(input_ctx)
   ```
 
   <details>
@@ -2596,7 +2596,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706)
+- [`crypto.mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706)
 
   Преобразуйте подпись ECDSA из необработанного format в format DER ASN.1 .
 
@@ -2607,7 +2607,7 @@
   **Форма вызова [`mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
+  crypto.mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
   ```
 
   <details>
@@ -2627,7 +2627,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531)
+- [`crypto.mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531)
 
   Эта function считывает и проверяет подпись ECDSA.
 
@@ -2658,7 +2658,7 @@
   **Форма вызова [`mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
+  crypto.mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
   ```
 
   <details>
@@ -2682,7 +2682,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506)
+- [`crypto.mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506)
 
   Эта function считывает и проверяет подпись ECDSA с возможностью перезапуска.
 
@@ -2695,7 +2695,7 @@
   **Форма вызова [`mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
   ```
 
   <details>
@@ -2719,14 +2719,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018)
+- [`crypto.mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018)
 
   Освободите компоненты context перезапуска.
 
   **Форма вызова [`mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
   ```
 
   <details>
@@ -2746,14 +2746,14 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024)
+- [`crypto.mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024)
 
   Инициализируйте context перезапуска.
 
   **Форма вызова [`mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
   ```
 
   <details>
@@ -2773,7 +2773,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148)
+- [`crypto.mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148)
 
   Эта function вычисляет подпись ECDSA ранее хешированного сообщения.
 
@@ -2783,7 +2783,7 @@
   **Форма вызова [`mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2810,7 +2810,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120)
+- [`crypto.mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120)
 
   Эта function вычисляет подпись ECDSA ранее хешированного сообщения, детерминированной версии.
 
@@ -2820,7 +2820,7 @@
   **Форма вызова [`mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
+  crypto.mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
   ```
 
   <details>
@@ -2847,7 +2847,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220)
+- [`crypto.mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220)
 
   Эта function вычисляет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
@@ -2858,7 +2858,7 @@
   **Форма вызова [`mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   <details>
@@ -2887,7 +2887,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185)
+- [`crypto.mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185)
 
   Эта function вычисляет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
@@ -2898,7 +2898,7 @@
   **Форма вызова [`mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   <details>
@@ -2929,7 +2929,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820)
+- [`crypto.mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820)
 
   Эта function проверяет подпись ECDSA ранее хешированного сообщения.
 
@@ -2939,7 +2939,7 @@
   **Форма вызова [`mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
+  crypto.mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
   ```
 
   <details>
@@ -2965,7 +2965,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
+- [`crypto.mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
 
   Эта function проверяет подпись ECDSA ранее хешированного сообщения перезапускаемым способом.
 
@@ -2976,7 +2976,7 @@
   **Форма вызова [`mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
   ```
 
   <details>
@@ -3003,7 +3003,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583)
+- [`crypto.mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583)
 
   Эта function вычисляет подпись ECDSA и записывает ее в buffer, сериализованный, как определено в RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS).
 
@@ -3033,7 +3033,7 @@
   **Форма вызова [`mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -3064,7 +3064,7 @@
 
   [По теме: Как public-key cryptography получает shared secret и проверяет signature](../read.html?doc=html/reading/public-key.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620)
+- [`crypto.mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620)
 
   Эта function вычисляет подпись ECDSA и записывает ее в buffer с возможностью перезапуска.
 
@@ -3075,7 +3075,7 @@
   **Форма вызова [`mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -3110,7 +3110,7 @@
 | `input`, `input_length`, `hash`, `hash_length` | Sign/verify_message получает байты сообщения; sign/verify_hash — готовый `hash`. Длины — байты. |
 | `signature`, `signature_size`, `signature_length`, `mac`, `mac_size`, `mac_length` | Sign/finish записывает результат с заданной ёмкостью; verify читает `signature`. Выходные указатели длины принимают фактический размер. |
 
-- [`crypto\psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617)
+- [`crypto.psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617)
 
   Завершите расчет MAC сообщения.
 
@@ -3147,7 +3147,7 @@
   **Форма вызова [`psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
+  crypto.mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
   ```
 
   <details>
@@ -3174,7 +3174,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573)
+- [`crypto.psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573)
 
   Настройте составную операцию вычисления MAC.
 
@@ -3214,7 +3214,7 @@
   **Форма вызова [`psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3250,7 +3250,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359)
+- [`crypto.psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359)
 
   Подпишите хэш или короткое сообщение private key.
 
@@ -3274,7 +3274,7 @@
   **Форма вызова [`psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3297,7 +3297,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680)
+- [`crypto.psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680)
 
   Прервать операцию хеширования знака.
 
@@ -3310,7 +3310,7 @@
   **Форма вызова [`psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_abort(input_operation)
+  crypto.mbedtls\psa_sign_hash_abort(input_operation)
   ```
 
   <details>
@@ -3337,7 +3337,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920)
+- [`crypto.psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920)
 
   Продолжите и, в конечном итоге, завершите действие по подписанию хэша или короткого сообщения private key в прерываемом режиме.
 
@@ -3366,7 +3366,7 @@
   **Форма вызова [`psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3401,7 +3401,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686)
+- [`crypto.psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686)
 
   Получите количество операций, выполненных на данный момент для операции подписания хеша. Если операция завершена, это будет означать количество операций, необходимых для всей операции. После инициализации или вызова psa_sign_hash_interruptible_abort() в операции будет возвращено значение 0.
 
@@ -3410,7 +3410,7 @@
   **Форма вызова [`psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
+  crypto.mbedtls\psa_sign_hash_get_num_ops(input_operation)
   ```
 
   <a id="worked-capi_c39097a504378de3"></a>
@@ -3419,7 +3419,7 @@
   Сравним результат `psa_sign_hash_get_num_ops` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint32_t crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+  measured :uint32_t crypto.mbedtls\psa_sign_hash_get_num_ops(operation)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3446,12 +3446,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910)
+- [`crypto.psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910)
 
   **Форма вызова [`psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
+  crypto.mbedtls\psa_sign_hash_interruptible_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-477) · [LMX adapter: crypto.lm2:20905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20905)
@@ -3464,7 +3464,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885)
+- [`crypto.psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885)
 
   Начните подписывать хэш или короткое сообщение private key в прерываемом режиме.
 
@@ -3489,7 +3489,7 @@
   **Форма вызова [`psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
+  crypto.mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
   ```
 
   <details>
@@ -3520,7 +3520,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483)
+- [`crypto.psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483)
 
   Подпишите сообщение private key. Для алгоритмов хеширования и знака это включает этап хеширования.
 
@@ -3546,7 +3546,7 @@
   **Форма вызова [`psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3568,7 +3568,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324)
+- [`crypto.psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324)
 
   Проверьте подпись сообщения с помощью public key, используя алгоритм проверки хеш-подписи.
 
@@ -3591,7 +3591,7 @@
   **Форма вызова [`psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
   ```
 
   <details>
@@ -3614,7 +3614,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263)
+- [`crypto.psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263)
 
   Проверьте подпись хеша или короткого сообщения с помощью public key.
 
@@ -3635,7 +3635,7 @@
   **Форма вызова [`psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   <details>
@@ -3658,7 +3658,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694)
+- [`crypto.psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694)
 
   Прервите операцию проверки хэша.
 
@@ -3671,7 +3671,7 @@
   **Форма вызова [`psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_abort(input_operation)
+  crypto.mbedtls\psa_verify_hash_abort(input_operation)
   ```
 
   <details>
@@ -3700,7 +3700,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715)
+- [`crypto.psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715)
 
   Продолжите и, в конечном итоге, завершите действие по чтению и проверке хэша или короткого сообщения, подписанного private key, в прерываемом режиме.
 
@@ -3727,7 +3727,7 @@
   **Форма вызова [`psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_complete(input_operation)
+  crypto.mbedtls\psa_verify_hash_complete(input_operation)
   ```
 
   <details>
@@ -3762,7 +3762,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701)
+- [`crypto.psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701)
 
   Получите количество операций, выполненных на данный момент операцией проверки хеша. Если операция завершена, это будет означать количество операций, необходимых для всей операции. После инициализации или вызова \c psa_verify_hash_interruptible_abort() в операции будет возвращено значение 0.
 
@@ -3771,7 +3771,7 @@
   **Форма вызова [`psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
+  crypto.mbedtls\psa_verify_hash_get_num_ops(input_operation)
   ```
 
   <details>
@@ -3793,12 +3793,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918)
+- [`crypto.psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918)
 
   **Форма вызова [`psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
+  crypto.mbedtls\psa_verify_hash_interruptible_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-515) · [LMX adapter: crypto.lm2:20913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20913)
@@ -3811,7 +3811,7 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956)
+- [`crypto.psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956)
 
   Начните читать и проверять хэш или короткое сообщение в прерываемом режиме.
 
@@ -3834,7 +3834,7 @@
   **Форма вызова [`psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   <details>

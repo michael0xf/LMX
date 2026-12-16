@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\scene`.
+Группа: `image.scene`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -35,12 +35,12 @@
 | `path`, `gltf_path`, `data`, `base64` | Путь документа или входные байты и длина. gltf_path задаёт базу для поиска внешних ресурсов glTF. |
 | `accessor` | Описание доступа, номер элемента и размер элемента при чтении структурированных данных. |
 
-- [`image\scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L70724)
+- [`image.scene\cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L70724)
 
   **Форма вызова [`cgltf_accessor_read_float`](../../docs/core_catalog/bindings/image.lm2#L70724):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
+  image.scene\cgltf\cgltf_accessor_read_float(input_accessor input_index input_out input_element_size)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2355) · [LMX adapter: image.lm2:70712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70712)
@@ -53,12 +53,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L70707)
+- [`image.scene\cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L70707)
 
   **Форма вызова [`cgltf_accessor_read_index`](../../docs/core_catalog/bindings/image.lm2#L70707):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
+  image.scene\cgltf\cgltf_accessor_read_index(input_accessor input_index)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2519) · [LMX adapter: image.lm2:70699](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70699)
@@ -71,12 +71,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L70741)
+- [`image.scene\cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L70741)
 
   **Форма вызова [`cgltf_accessor_read_uint`](../../docs/core_catalog/bindings/image.lm2#L70741):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
+  image.scene\cgltf\cgltf_accessor_read_uint(input_accessor input_index input_out input_element_size)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2499) · [LMX adapter: image.lm2:70729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70729)
@@ -89,12 +89,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L71049)
+- [`image.scene\cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L71049)
 
   **Форма вызова [`cgltf_load_buffer_base64`](../../docs/core_catalog/bindings/image.lm2#L71049):**
 
   ```lm2
-  image\scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
+  image.scene\cgltf\cgltf_load_buffer_base64(input_options input_size input_base64 input_out_data)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1320) · [LMX adapter: image.lm2:71037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71037)
@@ -107,12 +107,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L71113)
+- [`image.scene\cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L71113)
 
   **Форма вызова [`cgltf_load_buffers`](../../docs/core_catalog/bindings/image.lm2#L71113):**
 
   ```lm2
-  image\scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
+  image.scene\cgltf\cgltf_load_buffers(input_options input_data input_gltf_path)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1478) · [LMX adapter: image.lm2:71102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71102)
@@ -125,12 +125,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L71097)
+- [`image.scene\cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L71097)
 
   **Форма вызова [`cgltf_parse`](../../docs/core_catalog/bindings/image.lm2#L71097):**
 
   ```lm2
-  image\scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
+  image.scene\cgltf\cgltf_parse(input_options input_data input_size input_out_data)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1111) · [LMX adapter: image.lm2:71085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71085)
@@ -159,14 +159,14 @@
           json :[]char "{\"asset\":{\"version\":\"2.0\"},\"nodes\":[{\"translation\":[2,3,4]}],\"scenes\":[{\"nodes\":[0]}],\"scene\":0}\0"
           CgltfNative\Options: options
           Standard\memset(@options, 0, sizeof(options))
-          data :@image\scene\cgltf\cgltf_data 0
+          data :@image.scene\cgltf\cgltf_data 0
           matrix :[16]float
-          Standard\assert(image\scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
-          Standard\assert(image\scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
-          image\scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
+          Standard\assert(image.scene\cgltf_parse(@options, @json[0], Standard\strlen(@json[0]), @data) = CgltfNative\cgltf_result_success())
+          Standard\assert(image.scene\cgltf_validate(data) = CgltfNative\cgltf_result_success() && data\nodes_count = 1)
+          image.scene\cgltf_node_transform_world(@(data\nodes[0]), @matrix[0])
           Standard\assert(matrix[0] = 1 && matrix[5] = 1 && matrix[10] = 1 && matrix[15] = 1)
           Standard\assert(matrix[12] = 2 && matrix[13] = 3 && matrix[14] = 4)
-          image\scene\cgltf_free(data)
+          image.scene\cgltf_free(data)
           Standard\puts("world translation: 2, 3, 4")
           return: 0
   ```
@@ -175,12 +175,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cgltf_transform.lm3&lang=ru&ref=main#line-1)
 
-- [`image\scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L71080)
+- [`image.scene\cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L71080)
 
   **Форма вызова [`cgltf_parse_file`](../../docs/core_catalog/bindings/image.lm2#L71080):**
 
   ```lm2
-  image\scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
+  image.scene\cgltf\cgltf_parse_file(input_options input_path input_out_data)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1243) · [LMX adapter: image.lm2:71070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71070)
@@ -193,12 +193,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L71575)
+- [`image.scene\fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L71575)
 
   **Форма вызова [`fast_obj_read`](../../docs/core_catalog/bindings/image.lm2#L71575):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_read(input_path)
+  image.scene\fast_obj\fast_obj_read(input_path)
   ```
 
   <a id="worked-capi_41fe1c6e5be4d9fe"></a>
@@ -207,7 +207,7 @@
   Сохраним адрес, возвращённый `fast_obj_read`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj\fast_obj_read(path)
+  address :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj\fast_obj_read(path)
   hasAddress :int (address != 0)
   ```
 
@@ -240,11 +240,11 @@
           Standard\assert(file != 0)
           Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
           Standard\assert(Standard\fclose(file) = 0)
-          mesh :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj_read("triangle.obj")
+          mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
           Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
           Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
           Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
-          image\scene\fast_obj_destroy(mesh)
+          image.scene\fast_obj_destroy(mesh)
           Standard\assert(Standard\remove("triangle.obj") = 0)
           Standard\puts("triangle: 3 vertices, 1 face")
           return: 0
@@ -254,12 +254,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_fast_obj_triangle.lm3&lang=ru&ref=main#line-1)
 
-- [`image\scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L71590)
+- [`image.scene\fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L71590)
 
   **Форма вызова [`fast_obj_read_with_callbacks`](../../docs/core_catalog/bindings/image.lm2#L71590):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
+  image.scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
   ```
 
   **Реализация в заголовке:** [fast_obj.h:1423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [LMX adapter: image.lm2:71580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
@@ -280,11 +280,11 @@
 ```lm2
 MissingFileHandlers:
     const: filename :@char
-    const: handlers :@image\scene\fast_obj\fastObjCallbacks
+    const: handlers :@image.scene\fast_obj\fastObjCallbacks
     context :@
-    return: @image\scene\fast_obj\fastObjMesh
+    return: @image.scene\fast_obj\fastObjMesh
     run:
-        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
+        return: image.scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
 ```
 
 Загрузчик возвращает пустой указатель ещё до открытия файла. Для чтения модели нужна таблица функций.
@@ -308,12 +308,12 @@ MissingFileHandlers:
 | `node`, `object`, `animation` | Узел либо объект документа, положение которого запрашивается. |
 | `out_matrix` | Массив из 16 чисел для локальной или мировой матрицы узла. |
 
-- [`image\scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L70785)
+- [`image.scene\cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L70785)
 
   **Форма вызова [`cgltf_animation_channel_index`](../../docs/core_catalog/bindings/image.lm2#L70785):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
+  image.scene\cgltf\cgltf_animation_channel_index(input_animation input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2628) · [LMX adapter: image.lm2:70777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70777)
@@ -326,12 +326,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L70826)
+- [`image.scene\cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L70826)
 
   **Форма вызова [`cgltf_animation_index`](../../docs/core_catalog/bindings/image.lm2#L70826):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_index(input_data input_object)
+  image.scene\cgltf\cgltf_animation_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2616) · [LMX adapter: image.lm2:70817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70817)
@@ -344,12 +344,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70798)
+- [`image.scene\cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70798)
 
   **Форма вызова [`cgltf_animation_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70798):**
 
   ```lm2
-  image\scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
+  image.scene\cgltf\cgltf_animation_sampler_index(input_animation input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2622) · [LMX adapter: image.lm2:70790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70790)
@@ -362,12 +362,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L70928)
+- [`image.scene\cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L70928)
 
   **Форма вызова [`cgltf_material_index`](../../docs/core_catalog/bindings/image.lm2#L70928):**
 
   ```lm2
-  image\scene\cgltf\cgltf_material_index(input_data input_object)
+  image.scene\cgltf\cgltf_material_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2544) · [LMX adapter: image.lm2:70919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70919)
@@ -380,12 +380,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L70942)
+- [`image.scene\cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L70942)
 
   **Форма вызова [`cgltf_mesh_index`](../../docs/core_catalog/bindings/image.lm2#L70942):**
 
   ```lm2
-  image\scene\cgltf\cgltf_mesh_index(input_data input_object)
+  image.scene\cgltf\cgltf_mesh_index(input_data input_object)
   ```
 
   <a id="worked-capi_6fd247c65a86bf2c"></a>
@@ -395,11 +395,11 @@ MissingFileHandlers:
 
   ```lm2
   ReadCgltfMeshIndex:
-      const: data :@image\scene\cgltf\cgltf_data
-      const: object :@image\scene\cgltf\cgltf_mesh
-      return: image\scene\cgltf\cgltf_size
+      const: data :@image.scene\cgltf\cgltf_data
+      const: object :@image.scene\cgltf\cgltf_mesh
+      return: image.scene\cgltf\cgltf_size
       run:
-          return: image\scene\cgltf\cgltf_mesh_index(data object)
+          return: image.scene\cgltf\cgltf_mesh_index(data object)
   ```
 
   При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
@@ -414,12 +414,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L70956)
+- [`image.scene\cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L70956)
 
   **Форма вызова [`cgltf_node_index`](../../docs/core_catalog/bindings/image.lm2#L70956):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_index(input_data input_object)
+  image.scene\cgltf\cgltf_node_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2604) · [LMX adapter: image.lm2:70947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70947)
@@ -432,12 +432,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L71024)
+- [`image.scene\cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L71024)
 
   **Форма вызова [`cgltf_node_transform_local`](../../docs/core_catalog/bindings/image.lm2#L71024):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
+  image.scene\cgltf\cgltf_node_transform_local(input_node input_out_matrix)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2132) · [LMX adapter: image.lm2:71017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
@@ -450,12 +450,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L71032)
+- [`image.scene\cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L71032)
 
   **Форма вызова [`cgltf_node_transform_world`](../../docs/core_catalog/bindings/image.lm2#L71032):**
 
   ```lm2
-  image\scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
+  image.scene\cgltf\cgltf_node_transform_world(input_node input_out_matrix)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2177) · [LMX adapter: image.lm2:71017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71017)
@@ -468,12 +468,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L70998)
+- [`image.scene\cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L70998)
 
   **Форма вызова [`cgltf_skin_index`](../../docs/core_catalog/bindings/image.lm2#L70998):**
 
   ```lm2
-  image\scene\cgltf\cgltf_skin_index(input_data input_object)
+  image.scene\cgltf\cgltf_skin_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2586) · [LMX adapter: image.lm2:70989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70989)
@@ -486,12 +486,12 @@ MissingFileHandlers:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L71012)
+- [`image.scene\cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L71012)
 
   **Форма вызова [`cgltf_texture_index`](../../docs/core_catalog/bindings/image.lm2#L71012):**
 
   ```lm2
-  image\scene\cgltf\cgltf_texture_index(input_data input_object)
+  image.scene\cgltf\cgltf_texture_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2574) · [LMX adapter: image.lm2:71003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71003)
@@ -520,12 +520,12 @@ Accessor определяет тип элемента, число компоне
 | `out`, `dest` | Выходной массив или место для прочитанного значения. |
 | `path`, `uri`, `string` | Путь, URI или строка и доступный размер её буфера. |
 
-- [`image\scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L70812)
+- [`image.scene\cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L70812)
 
   **Форма вызова [`cgltf_accessor_index`](../../docs/core_catalog/bindings/image.lm2#L70812):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_index(input_data input_object)
+  image.scene\cgltf\cgltf_accessor_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2550) · [LMX adapter: image.lm2:70803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70803)
@@ -538,12 +538,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L70772)
+- [`image.scene\cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L70772)
 
   **Форма вызова [`cgltf_accessor_unpack_floats`](../../docs/core_catalog/bindings/image.lm2#L70772):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
+  image.scene\cgltf\cgltf_accessor_unpack_floats(input_accessor input_out input_float_count)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2375) · [LMX adapter: image.lm2:70762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70762)
@@ -556,12 +556,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L70757)
+- [`image.scene\cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L70757)
 
   **Форма вызова [`cgltf_accessor_unpack_indices`](../../docs/core_catalog/bindings/image.lm2#L70757):**
 
   ```lm2
-  image\scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
+  image.scene\cgltf\cgltf_accessor_unpack_indices(input_accessor input_out input_out_component_size input_index_count)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2634) · [LMX adapter: image.lm2:70746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70746)
@@ -574,12 +574,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L70840)
+- [`image.scene\cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L70840)
 
   **Форма вызова [`cgltf_buffer_index`](../../docs/core_catalog/bindings/image.lm2#L70840):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_index(input_data input_object)
+  image.scene\cgltf\cgltf_buffer_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2562) · [LMX adapter: image.lm2:70831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70831)
@@ -592,12 +592,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L71196)
+- [`image.scene\cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L71196)
 
   **Форма вызова [`cgltf_buffer_view_data`](../../docs/core_catalog/bindings/image.lm2#L71196):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_view_data(input_view)
+  image.scene\cgltf\cgltf_buffer_view_data(input_view)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2330) · [LMX adapter: image.lm2:71190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71190)
@@ -610,12 +610,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L70854)
+- [`image.scene\cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L70854)
 
   **Форма вызова [`cgltf_buffer_view_index`](../../docs/core_catalog/bindings/image.lm2#L70854):**
 
   ```lm2
-  image\scene\cgltf\cgltf_buffer_view_index(input_data input_object)
+  image.scene\cgltf\cgltf_buffer_view_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2556) · [LMX adapter: image.lm2:70845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70845)
@@ -628,12 +628,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L70694)
+- [`image.scene\cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L70694)
 
   **Форма вызова [`cgltf_calc_size`](../../docs/core_catalog/bindings/image.lm2#L70694):**
 
   ```lm2
-  image\scene\cgltf\cgltf_calc_size(input_type input_component_type)
+  image.scene\cgltf\cgltf_calc_size(input_type input_component_type)
   ```
 
   **Реализация в заголовке:** [cgltf.h:6336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6336) · [LMX adapter: image.lm2:70686](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70686)
@@ -646,12 +646,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L70868)
+- [`image.scene\cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L70868)
 
   **Форма вызова [`cgltf_camera_index`](../../docs/core_catalog/bindings/image.lm2#L70868):**
 
   ```lm2
-  image\scene\cgltf\cgltf_camera_index(input_data input_object)
+  image.scene\cgltf\cgltf_camera_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2592) · [LMX adapter: image.lm2:70859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70859)
@@ -664,12 +664,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L70671)
+- [`image.scene\cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L70671)
 
   **Форма вызова [`cgltf_component_size`](../../docs/core_catalog/bindings/image.lm2#L70671):**
 
   ```lm2
-  image\scene\cgltf\cgltf_component_size(input_component_type)
+  image.scene\cgltf\cgltf_component_size(input_component_type)
   ```
 
   <a id="worked-capi_02de531a783504ac"></a>
@@ -679,10 +679,10 @@ Accessor определяет тип элемента, число компоне
 
   ```lm2
   ReadCgltfComponentSize:
-      component_type :image\scene\cgltf\cgltf_component_type
-      return: image\scene\cgltf\cgltf_size
+      component_type :image.scene\cgltf\cgltf_component_type
+      return: image.scene\cgltf\cgltf_size
       run:
-          return: image\scene\cgltf\cgltf_component_size(component_type)
+          return: image.scene\cgltf\cgltf_component_size(component_type)
   ```
 
   При вызове `run` получим значение типа `cgltf_size`. Его можно передать следующему методу с таким же типом входа.
@@ -697,14 +697,14 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L70886)
+- [`image.scene\cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L70886)
 
   эта function устарела и будет удалена в будущем; вместо этого используйте cgltf_extras::data
 
   **Форма вызова [`cgltf_copy_extras_json`](../../docs/core_catalog/bindings/image.lm2#L70886):**
 
   ```lm2
-  image\scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
+  image.scene\cgltf\cgltf_copy_extras_json(input_data input_extras input_dest input_dest_size)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1803) · [LMX adapter: image.lm2:70873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70873)
@@ -717,12 +717,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L71176)
+- [`image.scene\cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L71176)
 
   **Форма вызова [`cgltf_decode_string`](../../docs/core_catalog/bindings/image.lm2#L71176):**
 
   ```lm2
-  image\scene\cgltf\cgltf_decode_string(input_string)
+  image.scene\cgltf\cgltf_decode_string(input_string)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1376) · [LMX adapter: image.lm2:71171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71171)
@@ -735,12 +735,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L71185)
+- [`image.scene\cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L71185)
 
   **Форма вызова [`cgltf_decode_uri`](../../docs/core_catalog/bindings/image.lm2#L71185):**
 
   ```lm2
-  image\scene\cgltf\cgltf_decode_uri(input_uri)
+  image.scene\cgltf\cgltf_decode_uri(input_uri)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1447) · [LMX adapter: image.lm2:71180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71180)
@@ -753,12 +753,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L71146)
+- [`image.scene\cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L71146)
 
   **Форма вызова [`cgltf_find_accessor`](../../docs/core_catalog/bindings/image.lm2#L71146):**
 
   ```lm2
-  image\scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
+  image.scene\cgltf\cgltf_find_accessor(input_prim input_type input_index)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2343) · [LMX adapter: image.lm2:71136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71136)
@@ -771,12 +771,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L71166)
+- [`image.scene\cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L71166)
 
   **Форма вызова [`cgltf_free`](../../docs/core_catalog/bindings/image.lm2#L71166):**
 
   ```lm2
-  image\scene\cgltf\cgltf_free(input_data)
+  image.scene\cgltf\cgltf_free(input_data)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1846) · [LMX adapter: image.lm2:71161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71161)
@@ -789,12 +789,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L70900)
+- [`image.scene\cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L70900)
 
   **Форма вызова [`cgltf_image_index`](../../docs/core_catalog/bindings/image.lm2#L70900):**
 
   ```lm2
-  image\scene\cgltf\cgltf_image_index(input_data input_object)
+  image.scene\cgltf\cgltf_image_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2568) · [LMX adapter: image.lm2:70891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70891)
@@ -807,12 +807,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L70914)
+- [`image.scene\cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L70914)
 
   **Форма вызова [`cgltf_light_index`](../../docs/core_catalog/bindings/image.lm2#L70914):**
 
   ```lm2
-  image\scene\cgltf\cgltf_light_index(input_data input_object)
+  image.scene\cgltf\cgltf_light_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2598) · [LMX adapter: image.lm2:70905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70905)
@@ -825,12 +825,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L70681)
+- [`image.scene\cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L70681)
 
   **Форма вызова [`cgltf_num_components`](../../docs/core_catalog/bindings/image.lm2#L70681):**
 
   ```lm2
-  image\scene\cgltf\cgltf_num_components(input_type)
+  image.scene\cgltf\cgltf_num_components(input_type)
   ```
 
   **Реализация в заголовке:** [cgltf.h:6296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-6296) · [LMX adapter: image.lm2:70676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70676)
@@ -843,12 +843,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70970)
+- [`image.scene\cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70970)
 
   **Форма вызова [`cgltf_sampler_index`](../../docs/core_catalog/bindings/image.lm2#L70970):**
 
   ```lm2
-  image\scene\cgltf\cgltf_sampler_index(input_data input_object)
+  image.scene\cgltf\cgltf_sampler_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2580) · [LMX adapter: image.lm2:70961](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70961)
@@ -861,12 +861,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L70984)
+- [`image.scene\cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L70984)
 
   **Форма вызова [`cgltf_scene_index`](../../docs/core_catalog/bindings/image.lm2#L70984):**
 
   ```lm2
-  image\scene\cgltf\cgltf_scene_index(input_data input_object)
+  image.scene\cgltf\cgltf_scene_index(input_data input_object)
   ```
 
   **Реализация в заголовке:** [cgltf.h:2610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-2610) · [LMX adapter: image.lm2:70975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-70975)
@@ -879,12 +879,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L71157)
+- [`image.scene\cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L71157)
 
   **Форма вызова [`cgltf_validate`](../../docs/core_catalog/bindings/image.lm2#L71157):**
 
   ```lm2
-  image\scene\cgltf\cgltf_validate(input_data)
+  image.scene\cgltf\cgltf_validate(input_data)
   ```
 
   **Реализация в заголовке:** [cgltf.h:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf.h&lang=ru#line-1592) · [LMX adapter: image.lm2:71151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71151)
@@ -897,12 +897,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L71131)
+- [`image.scene\cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L71131)
 
   **Форма вызова [`cgltf_write`](../../docs/core_catalog/bindings/image.lm2#L71131):**
 
   ```lm2
-  image\scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
+  image.scene\cgltf\cgltf_write(input_options input_buffer input_size input_data)
   ```
 
   **Реализация в заголовке:** [cgltf_write.h:1334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1334) · [LMX adapter: image.lm2:71118](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71118)
@@ -915,12 +915,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L71065)
+- [`image.scene\cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L71065)
 
   **Форма вызова [`cgltf_write_file`](../../docs/core_catalog/bindings/image.lm2#L71065):**
 
   ```lm2
-  image\scene\cgltf\cgltf_write_file(input_options input_path input_data)
+  image.scene\cgltf\cgltf_write_file(input_options input_path input_data)
   ```
 
   **Реализация в заголовке:** [cgltf_write.h:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcgltf%2Fcgltf_write.h&lang=ru#line-1245) · [LMX adapter: image.lm2:71054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71054)
@@ -933,12 +933,12 @@ Accessor определяет тип элемента, число компоне
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`image\scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L71599)
+- [`image.scene\fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L71599)
 
   **Форма вызова [`fast_obj_destroy`](../../docs/core_catalog/bindings/image.lm2#L71599):**
 
   ```lm2
-  image\scene\fast_obj\fast_obj_destroy(input_mesh)
+  image.scene\fast_obj\fast_obj_destroy(input_mesh)
   ```
 
   **Реализация в заголовке:** [fast_obj.h:1378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [LMX adapter: image.lm2:71595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
@@ -958,10 +958,10 @@ Accessor определяет тип элемента, число компоне
 
 ```lm2
 TriangleCoordinates:
-    vectorType :image\scene\cgltf\cgltf_type
-    return: image\scene\cgltf\cgltf_size
+    vectorType :image.scene\cgltf\cgltf_type
+    return: image.scene\cgltf\cgltf_size
     run:
-        components :image\scene\cgltf\cgltf_size image\scene\cgltf\cgltf_num_components(vectorType)
+        components :image.scene\cgltf\cgltf_size image.scene\cgltf\cgltf_num_components(vectorType)
         return: components * 3
 ```
 

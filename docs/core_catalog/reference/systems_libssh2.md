@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_libssh2.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [net\ssh](../bindings/net.lm2#L29354).
+Адаптеры: [net.ssh](../bindings/net.lm2#L29354).
 
 Версия: `libssh2-1.11.1`.
 Записей: **219**; кандидатов вызова: **138**; scalar prototypes: **2**.
 
-Пакеты: `net\ssh`.
+Пакеты: `net.ssh`.
 CMake: `LMX::libssh2`.
 
 | Категория | Записи |

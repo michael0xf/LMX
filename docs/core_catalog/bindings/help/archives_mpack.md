@@ -9,10 +9,10 @@ Read an array header from MessagePack. Once the tag is known to describe an arra
 
 ```lm2
 HasThreeItems:
-    arrayTag :@document\binary\mpack\mpack_tag_t
+    arrayTag :@document.binary\mpack\mpack_tag_t
     return: int
     run:
-        count :uint32_t document\binary\mpack\mpack_tag_array_count(arrayTag)
+        count :uint32_t document.binary\mpack\mpack_tag_array_count(arrayTag)
         return: count = 3
 ```
 
@@ -59,7 +59,7 @@ void mpack_assert_fail ( const char * message )
 **Call shape [`mpack_assert_fail`](../document.lm2#L2775):**
 
 ```lm2
-document\binary\mpack\mpack_assert_fail(input_message)
+document.binary\mpack\mpack_assert_fail(input_message)
 ```
 
 <details>
@@ -102,7 +102,7 @@ void mpack_break_hit ( const char * message )
 **Call shape [`mpack_break_hit`](../document.lm2#L2782):**
 
 ```lm2
-document\binary\mpack\mpack_break_hit(input_message)
+document.binary\mpack\mpack_break_hit(input_message)
 ```
 
 <details>
@@ -168,7 +168,7 @@ void mpack_build_array ( struct mpack_writer_t * writer )
 **Call shape [`mpack_build_array`](../document.lm2#L6795):**
 
 ```lm2
-document\binary\mpack\mpack_build_array(input_writer)
+document.binary\mpack\mpack_build_array(input_writer)
 ```
 
 <details>
@@ -218,7 +218,7 @@ void mpack_build_map ( struct mpack_writer_t * writer )
 **Call shape [`mpack_build_map`](../document.lm2#L6801):**
 
 ```lm2
-document\binary\mpack\mpack_build_map(input_writer)
+document.binary\mpack\mpack_build_map(input_writer)
 ```
 
 <details>
@@ -286,7 +286,7 @@ MPACK_INLINE void mpack_builder_compound_pop ( mpack_writer_t * writer )
 **Call shape [`mpack_builder_compound_pop`](../document.lm2#L6726):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_pop(input_writer)
+document.binary\mpack\mpack_builder_compound_pop(input_writer)
 ```
 
 **Implementation in header:** [mpack-writer.h:719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-719) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6722)
@@ -314,7 +314,7 @@ MPACK_INLINE void mpack_builder_compound_push ( mpack_writer_t * writer )
 **Call shape [`mpack_builder_compound_push`](../document.lm2#L6731):**
 
 ```lm2
-document\binary\mpack\mpack_builder_compound_push(input_writer)
+document.binary\mpack\mpack_builder_compound_push(input_writer)
 ```
 
 **Implementation in header:** [mpack-writer.h:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-708) · [LMX adapter: document.lm2:6722](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6722)
@@ -344,7 +344,7 @@ void mpack_complete_array ( struct mpack_writer_t * writer )
 **Call shape [`mpack_complete_array`](../document.lm2#L6807):**
 
 ```lm2
-document\binary\mpack\mpack_complete_array(input_writer)
+document.binary\mpack\mpack_complete_array(input_writer)
 ```
 
 <details>
@@ -381,7 +381,7 @@ void mpack_complete_map ( struct mpack_writer_t * writer )
 **Call shape [`mpack_complete_map`](../document.lm2#L6813):**
 
 ```lm2
-document\binary\mpack\mpack_complete_map(input_writer)
+document.binary\mpack\mpack_complete_map(input_writer)
 ```
 
 <details>
@@ -418,7 +418,7 @@ void mpack_discard ( mpack_reader_t * reader )
 **Call shape [`mpack_discard`](../document.lm2#L6428):**
 
 ```lm2
-document\binary\mpack\mpack_discard(input_reader)
+document.binary\mpack\mpack_discard(input_reader)
 ```
 
 **C implementation:** [mpack-reader.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-991)
@@ -448,7 +448,7 @@ MPACK_INLINE void mpack_done_array ( mpack_reader_t * reader )
 **Call shape [`mpack_done_array`](../document.lm2#L6434):**
 
 ```lm2
-document\binary\mpack\mpack_done_array(input_reader)
+document.binary\mpack\mpack_done_array(input_reader)
 ```
 
 <details>
@@ -485,7 +485,7 @@ MPACK_INLINE void mpack_done_bin ( mpack_reader_t * reader )
 **Call shape [`mpack_done_bin`](../document.lm2#L6440):**
 
 ```lm2
-document\binary\mpack\mpack_done_bin(input_reader)
+document.binary\mpack\mpack_done_bin(input_reader)
 ```
 
 <details>
@@ -524,7 +524,7 @@ MPACK_INLINE void mpack_done_ext ( mpack_reader_t * reader )
 **Call shape [`mpack_done_ext`](../document.lm2#L6446):**
 
 ```lm2
-document\binary\mpack\mpack_done_ext(input_reader)
+document.binary\mpack\mpack_done_ext(input_reader)
 ```
 
 <details>
@@ -565,7 +565,7 @@ MPACK_INLINE void mpack_done_map ( mpack_reader_t * reader )
 **Call shape [`mpack_done_map`](../document.lm2#L6452):**
 
 ```lm2
-document\binary\mpack\mpack_done_map(input_reader)
+document.binary\mpack\mpack_done_map(input_reader)
 ```
 
 <details>
@@ -604,7 +604,7 @@ MPACK_INLINE void mpack_done_str ( mpack_reader_t * reader )
 **Call shape [`mpack_done_str`](../document.lm2#L6458):**
 
 ```lm2
-document\binary\mpack\mpack_done_str(input_reader)
+document.binary\mpack\mpack_done_str(input_reader)
 ```
 
 <details>
@@ -644,7 +644,7 @@ void mpack_done_type ( mpack_reader_t * reader , mpack_type_t type )
 **Call shape [`mpack_done_type`](../document.lm2#L4059):**
 
 ```lm2
-document\binary\mpack\mpack_done_type(input_reader input_type)
+document.binary\mpack\mpack_done_type(input_reader input_type)
 ```
 
 <details>
@@ -686,7 +686,7 @@ const char * mpack_error_to_string ( mpack_error_t error )
 **Call shape [`mpack_error_to_string`](../document.lm2#L5718):**
 
 ```lm2
-document\binary\mpack\mpack_error_to_string(input_error)
+document.binary\mpack\mpack_error_to_string(input_error)
 ```
 
 **C implementation:** [mpack-common.c:28](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-28)
@@ -718,7 +718,7 @@ uint32_t mpack_expect_array ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_array`](../document.lm2#L6362):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array(input_reader)
+document.binary\mpack\mpack_expect_array(input_reader)
 ```
 
 <details>
@@ -769,7 +769,7 @@ void * mpack_expect_array_alloc_impl ( mpack_reader_t * reader , size_t element_
 **Call shape [`mpack_expect_array_alloc_impl`](../document.lm2#L4551):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
+document.binary\mpack\mpack_expect_array_alloc_impl(input_reader input_element_size input_max_count input_out_count input_allow_nil)
 ```
 
 **C implementation:** [mpack-expect.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-454)
@@ -800,7 +800,7 @@ void mpack_expect_array_match ( mpack_reader_t * reader , uint32_t count )
 **Call shape [`mpack_expect_array_match`](../document.lm2#L4603):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_match(input_reader input_count)
+document.binary\mpack\mpack_expect_array_match(input_reader input_count)
 ```
 
 <details>
@@ -844,7 +844,7 @@ MPACK_INLINE uint32_t mpack_expect_array_max ( mpack_reader_t * reader , uint32_
 **Call shape [`mpack_expect_array_max`](../document.lm2#L4637):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max(input_reader input_max_count)
+document.binary\mpack\mpack_expect_array_max(input_reader input_max_count)
 ```
 
 <details>
@@ -892,7 +892,7 @@ or an error occurred.
 **Call shape [`mpack_expect_array_max_or_nil`](../document.lm2#L4696):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
+document.binary\mpack\mpack_expect_array_max_or_nil(input_reader input_max_count input_count)
 ```
 
 <details>
@@ -937,7 +937,7 @@ or an error occurred.
 **Call shape [`mpack_expect_array_or_nil`](../document.lm2#L4363):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
+document.binary\mpack\mpack_expect_array_or_nil(input_reader input_count)
 ```
 
 <a id="worked-capi_1e82a50ef8dea3e4"></a>
@@ -947,7 +947,7 @@ Record the answer from `mpack_expect_array_or_nil` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_array_or_nil(reader count)
+flag :native_bool document.binary\mpack\mpack_expect_array_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -1005,7 +1005,7 @@ uint32_t mpack_expect_array_range ( mpack_reader_t * reader , uint32_t min_count
 **Call shape [`mpack_expect_array_range`](../document.lm2#L4721):**
 
 ```lm2
-document\binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
+document.binary\mpack\mpack_expect_array_range(input_reader input_min_count input_max_count)
 ```
 
 <details>
@@ -1050,7 +1050,7 @@ uint32_t mpack_expect_bin ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_bin`](../document.lm2#L6368):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin(input_reader)
+document.binary\mpack\mpack_expect_bin(input_reader)
 ```
 
 <details>
@@ -1095,7 +1095,7 @@ char * mpack_expect_bin_alloc ( mpack_reader_t * reader , size_t maxsize , size_
 **Call shape [`mpack_expect_bin_alloc`](../document.lm2#L4532):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
+document.binary\mpack\mpack_expect_bin_alloc(input_reader input_maxsize input_size)
 ```
 
 **C implementation:** [mpack-expect.c:717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-717)
@@ -1129,7 +1129,7 @@ size_t mpack_expect_bin_buf ( mpack_reader_t * reader , char * buf , size_t size
 **Call shape [`mpack_expect_bin_buf`](../document.lm2#L4141):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_bin_buf(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1171,7 +1171,7 @@ MPACK_INLINE uint32_t mpack_expect_bin_max ( mpack_reader_t * reader , uint32_t 
 **Call shape [`mpack_expect_bin_max`](../document.lm2#L4669):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_bin_max(input_reader input_maxsize)
 ```
 
 <details>
@@ -1214,7 +1214,7 @@ MPACK_INLINE void mpack_expect_bin_size ( mpack_reader_t * reader , uint32_t cou
 **Call shape [`mpack_expect_bin_size`](../document.lm2#L4610):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size(input_reader input_count)
+document.binary\mpack\mpack_expect_bin_size(input_reader input_count)
 ```
 
 <details>
@@ -1258,7 +1258,7 @@ void mpack_expect_bin_size_buf ( mpack_reader_t * reader , char * buf , uint32_t
 **Call shape [`mpack_expect_bin_size_buf`](../document.lm2#L4266):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_bin_size_buf(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1302,7 +1302,7 @@ bool mpack_expect_bool ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_bool`](../document.lm2#L6322):**
 
 ```lm2
-document\binary\mpack\mpack_expect_bool(input_reader)
+document.binary\mpack\mpack_expect_bool(input_reader)
 ```
 
 <a id="worked-capi_f7b8a7cc8e78cdb5"></a>
@@ -1312,7 +1312,7 @@ Record the answer from `mpack_expect_bool` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_bool(reader)
+flag :native_bool document.binary\mpack\mpack_expect_bool(reader)
 if: flag
     matches += 1
 ```
@@ -1355,7 +1355,7 @@ void mpack_expect_cstr ( mpack_reader_t * reader , char * buf , size_t size )
 **Call shape [`mpack_expect_cstr`](../document.lm2#L4155):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_cstr(input_reader input_buf input_size)
 ```
 
 <details>
@@ -1396,7 +1396,7 @@ char * mpack_expect_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 **Call shape [`mpack_expect_cstr_alloc`](../document.lm2#L4478):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_cstr_alloc(input_reader input_maxsize)
 ```
 
 <details>
@@ -1438,7 +1438,7 @@ MPACK_INLINE void mpack_expect_cstr_match ( mpack_reader_t * reader , const char
 **Call shape [`mpack_expect_cstr_match`](../document.lm2#L3674):**
 
 ```lm2
-document\binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
+document.binary\mpack\mpack_expect_cstr_match(input_reader input_cstr)
 ```
 
 <details>
@@ -1478,7 +1478,7 @@ double mpack_expect_double ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_double`](../document.lm2#L6178):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double(input_reader)
+document.binary\mpack\mpack_expect_double(input_reader)
 ```
 
 <details>
@@ -1522,7 +1522,7 @@ double mpack_expect_double_range ( mpack_reader_t * reader , double min_value , 
 **Call shape [`mpack_expect_double_range`](../document.lm2#L3793):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_double_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -1564,7 +1564,7 @@ double mpack_expect_double_strict ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_double_strict`](../document.lm2#L6185):**
 
 ```lm2
-document\binary\mpack\mpack_expect_double_strict(input_reader)
+document.binary\mpack\mpack_expect_double_strict(input_reader)
 ```
 
 <details>
@@ -1614,7 +1614,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum(reader, fruits, COUNT);
 **Call shape [`mpack_expect_enum`](../document.lm2#L3726):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
+document.binary\mpack\mpack_expect_enum(input_reader input_strings input_count)
 ```
 
 <details>
@@ -1679,7 +1679,7 @@ fruit_t fruit = (fruit_t)mpack_expect_enum_optional(reader, fruits, COUNT);
 **Call shape [`mpack_expect_enum_optional`](../document.lm2#L3736):**
 
 ```lm2
-document\binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
+document.binary\mpack\mpack_expect_enum_optional(input_reader input_strings input_count)
 ```
 
 <details>
@@ -1732,7 +1732,7 @@ uint32_t mpack_expect_ext ( mpack_reader_t * reader , int8_t * type )
 **Call shape [`mpack_expect_ext`](../document.lm2#L4279):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext(input_reader input_type)
+document.binary\mpack\mpack_expect_ext(input_reader input_type)
 ```
 
 <details>
@@ -1792,7 +1792,7 @@ char * mpack_expect_ext_alloc ( mpack_reader_t * reader , int8_t * type , size_t
 **Call shape [`mpack_expect_ext_alloc`](../document.lm2#L4316):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
+document.binary\mpack\mpack_expect_ext_alloc(input_reader input_type input_maxsize input_size)
 ```
 
 <details>
@@ -1850,7 +1850,7 @@ size_t mpack_expect_ext_buf ( mpack_reader_t * reader , int8_t * type , char * b
 **Call shape [`mpack_expect_ext_buf`](../document.lm2#L4297):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
+document.binary\mpack\mpack_expect_ext_buf(input_reader input_type input_buf input_size)
 ```
 
 <details>
@@ -1907,7 +1907,7 @@ MPACK_INLINE uint32_t mpack_expect_ext_max ( mpack_reader_t * reader , int8_t * 
 **Call shape [`mpack_expect_ext_max`](../document.lm2#L4347):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
+document.binary\mpack\mpack_expect_ext_max(input_reader input_type input_maxsize)
 ```
 
 <details>
@@ -1966,7 +1966,7 @@ MPACK_INLINE void mpack_expect_ext_size ( mpack_reader_t * reader , int8_t * typ
 **Call shape [`mpack_expect_ext_size`](../document.lm2#L4331):**
 
 ```lm2
-document\binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
+document.binary\mpack\mpack_expect_ext_size(input_reader input_type input_count)
 ```
 
 <details>
@@ -2023,7 +2023,7 @@ void mpack_expect_false ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_false`](../document.lm2#L6464):**
 
 ```lm2
-document\binary\mpack\mpack_expect_false(input_reader)
+document.binary\mpack\mpack_expect_false(input_reader)
 ```
 
 **C implementation:** [mpack-expect.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-339)
@@ -2055,7 +2055,7 @@ float mpack_expect_float ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_float`](../document.lm2#L6196):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float(input_reader)
+document.binary\mpack\mpack_expect_float(input_reader)
 ```
 
 <details>
@@ -2099,7 +2099,7 @@ float mpack_expect_float_range ( mpack_reader_t * reader , float min_value , flo
 **Call shape [`mpack_expect_float_range`](../document.lm2#L3808):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_float_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2141,7 +2141,7 @@ float mpack_expect_float_strict ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_float_strict`](../document.lm2#L6203):**
 
 ```lm2
-document\binary\mpack\mpack_expect_float_strict(input_reader)
+document.binary\mpack\mpack_expect_float_strict(input_reader)
 ```
 
 <details>
@@ -2180,7 +2180,7 @@ int16_t mpack_expect_i16 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_i16`](../document.lm2#L6223):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16(input_reader)
+document.binary\mpack\mpack_expect_i16(input_reader)
 ```
 
 <details>
@@ -2223,7 +2223,7 @@ MPACK_INLINE int16_t mpack_expect_i16_max ( mpack_reader_t * reader , int16_t ma
 **Call shape [`mpack_expect_i16_max`](../document.lm2#L3834):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i16_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2267,7 +2267,7 @@ int16_t mpack_expect_i16_range ( mpack_reader_t * reader , int16_t min_value , i
 **Call shape [`mpack_expect_i16_range`](../document.lm2#L3848):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i16_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2309,7 +2309,7 @@ int32_t mpack_expect_i32 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_i32`](../document.lm2#L6233):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32(input_reader)
+document.binary\mpack\mpack_expect_i32(input_reader)
 ```
 
 <details>
@@ -2352,7 +2352,7 @@ MPACK_INLINE int32_t mpack_expect_i32_max ( mpack_reader_t * reader , int32_t ma
 **Call shape [`mpack_expect_i32_max`](../document.lm2#L3861):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i32_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2396,7 +2396,7 @@ int32_t mpack_expect_i32_range ( mpack_reader_t * reader , int32_t min_value , i
 **Call shape [`mpack_expect_i32_range`](../document.lm2#L3875):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i32_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2438,7 +2438,7 @@ int64_t mpack_expect_i64 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_i64`](../document.lm2#L6243):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64(input_reader)
+document.binary\mpack\mpack_expect_i64(input_reader)
 ```
 
 <details>
@@ -2481,7 +2481,7 @@ MPACK_INLINE int64_t mpack_expect_i64_max ( mpack_reader_t * reader , int64_t ma
 **Call shape [`mpack_expect_i64_max`](../document.lm2#L3888):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i64_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2525,7 +2525,7 @@ int64_t mpack_expect_i64_range ( mpack_reader_t * reader , int64_t min_value , i
 **Call shape [`mpack_expect_i64_range`](../document.lm2#L3913):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i64_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2567,7 +2567,7 @@ int8_t mpack_expect_i8 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_i8`](../document.lm2#L6259):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8(input_reader)
+document.binary\mpack\mpack_expect_i8(input_reader)
 ```
 
 <details>
@@ -2610,7 +2610,7 @@ MPACK_INLINE int8_t mpack_expect_i8_max ( mpack_reader_t * reader , int8_t max_v
 **Call shape [`mpack_expect_i8_max`](../document.lm2#L3926):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_i8_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2654,7 +2654,7 @@ int8_t mpack_expect_i8_range ( mpack_reader_t * reader , int8_t min_value , int8
 **Call shape [`mpack_expect_i8_range`](../document.lm2#L3940):**
 
 ```lm2
-document\binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_i8_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2696,7 +2696,7 @@ MPACK_INLINE int mpack_expect_int ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_int`](../document.lm2#L6213):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int(input_reader)
+document.binary\mpack\mpack_expect_int(input_reader)
 ```
 
 <details>
@@ -2737,7 +2737,7 @@ void mpack_expect_int_match ( mpack_reader_t * reader , int64_t value )
 **Call shape [`mpack_expect_int_match`](../document.lm2#L3899):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_match(input_reader input_value)
+document.binary\mpack\mpack_expect_int_match(input_reader input_value)
 ```
 
 <details>
@@ -2778,7 +2778,7 @@ MPACK_INLINE int mpack_expect_int_max ( mpack_reader_t * reader , int max_value 
 **Call shape [`mpack_expect_int_max`](../document.lm2#L3821):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_int_max(input_reader input_max_value)
 ```
 
 <details>
@@ -2822,7 +2822,7 @@ MPACK_INLINE int mpack_expect_int_range ( mpack_reader_t * reader , int min_valu
 **Call shape [`mpack_expect_int_range`](../document.lm2#L3954):**
 
 ```lm2
-document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -2867,7 +2867,7 @@ size_t mpack_expect_key_cstr ( mpack_reader_t * reader , const char * keys [ ] ,
 **Call shape [`mpack_expect_key_cstr`](../document.lm2#L3710):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
+document.binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
 ```
 
 <details>
@@ -2923,7 +2923,7 @@ size_t mpack_expect_key_uint ( mpack_reader_t * reader , bool found [ ] , size_t
 **Call shape [`mpack_expect_key_uint`](../document.lm2#L4075):**
 
 ```lm2
-document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
+document.binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
 ```
 
 <details>
@@ -2976,7 +2976,7 @@ uint32_t mpack_expect_map ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_map`](../document.lm2#L6374):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map(input_reader)
+document.binary\mpack\mpack_expect_map(input_reader)
 ```
 
 <details>
@@ -3033,7 +3033,7 @@ void mpack_expect_map_match ( mpack_reader_t * reader , uint32_t count )
 **Call shape [`mpack_expect_map_match`](../document.lm2#L4617):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_match(input_reader input_count)
+document.binary\mpack\mpack_expect_map_match(input_reader input_count)
 ```
 
 <details>
@@ -3082,7 +3082,7 @@ MPACK_INLINE uint32_t mpack_expect_map_max ( mpack_reader_t * reader , uint32_t 
 **Call shape [`mpack_expect_map_max`](../document.lm2#L4644):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
+document.binary\mpack\mpack_expect_map_max(input_reader input_max_count)
 ```
 
 <details>
@@ -3135,7 +3135,7 @@ or an error occurred.
 **Call shape [`mpack_expect_map_max_or_nil`](../document.lm2#L4707):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
+document.binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
 ```
 
 <details>
@@ -3185,7 +3185,7 @@ or an error occurred.
 **Call shape [`mpack_expect_map_or_nil`](../document.lm2#L4373):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
+document.binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
 ```
 
 <a id="worked-capi_e6daeed1dae0a129"></a>
@@ -3195,7 +3195,7 @@ Record the answer from `mpack_expect_map_or_nil` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\mpack\mpack_expect_map_or_nil(reader count)
+flag :native_bool document.binary\mpack\mpack_expect_map_or_nil(reader count)
 if: flag
     matches += 1
 ```
@@ -3257,7 +3257,7 @@ uint32_t mpack_expect_map_range ( mpack_reader_t * reader , uint32_t min_count ,
 **Call shape [`mpack_expect_map_range`](../document.lm2#L4729):**
 
 ```lm2
-document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
+document.binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
 ```
 
 <details>
@@ -3305,7 +3305,7 @@ void mpack_expect_nil ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_nil`](../document.lm2#L6470):**
 
 ```lm2
-document\binary\mpack\mpack_expect_nil(input_reader)
+document.binary\mpack\mpack_expect_nil(input_reader)
 ```
 
 <details>
@@ -3344,7 +3344,7 @@ uint64_t mpack_expect_raw_double ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_raw_double`](../document.lm2#L6402):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_double(input_reader)
+document.binary\mpack\mpack_expect_raw_double(input_reader)
 ```
 
 <details>
@@ -3383,7 +3383,7 @@ uint32_t mpack_expect_raw_float ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_raw_float`](../document.lm2#L6380):**
 
 ```lm2
-document\binary\mpack\mpack_expect_raw_float(input_reader)
+document.binary\mpack\mpack_expect_raw_float(input_reader)
 ```
 
 <details>
@@ -3422,7 +3422,7 @@ uint32_t mpack_expect_str ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_str`](../document.lm2#L6386):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str(input_reader)
+document.binary\mpack\mpack_expect_str(input_reader)
 ```
 
 <details>
@@ -3471,7 +3471,7 @@ size_t mpack_expect_str_buf ( mpack_reader_t * reader , char * buf , size_t bufs
 **Call shape [`mpack_expect_str_buf`](../document.lm2#L4118):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
+document.binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
 ```
 
 <details>
@@ -3512,7 +3512,7 @@ MPACK_INLINE void mpack_expect_str_length ( mpack_reader_t * reader , uint32_t c
 **Call shape [`mpack_expect_str_length`](../document.lm2#L4625):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_length(input_reader input_count)
+document.binary\mpack\mpack_expect_str_length(input_reader input_count)
 ```
 
 <details>
@@ -3556,7 +3556,7 @@ void mpack_expect_str_match ( mpack_reader_t * reader , const char * str , size_
 **Call shape [`mpack_expect_str_match`](../document.lm2#L3778):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
+document.binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
 ```
 
 <details>
@@ -3597,7 +3597,7 @@ MPACK_INLINE uint32_t mpack_expect_str_max ( mpack_reader_t * reader , uint32_t 
 **Call shape [`mpack_expect_str_max`](../document.lm2#L4678):**
 
 ```lm2
-document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
 ```
 
 <details>
@@ -3640,7 +3640,7 @@ void mpack_expect_tag ( mpack_reader_t * reader , mpack_tag_t tag )
 **Call shape [`mpack_expect_tag`](../document.lm2#L4047):**
 
 ```lm2
-document\binary\mpack\mpack_expect_tag(input_reader input_tag)
+document.binary\mpack\mpack_expect_tag(input_reader input_tag)
 ```
 
 <details>
@@ -3690,7 +3690,7 @@ mpack_timestamp_t mpack_expect_timestamp ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_timestamp`](../document.lm2#L6312):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp(input_reader)
+document.binary\mpack\mpack_expect_timestamp(input_reader)
 ```
 
 <details>
@@ -3729,7 +3729,7 @@ int64_t mpack_expect_timestamp_truncate ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_timestamp_truncate`](../document.lm2#L6249):**
 
 ```lm2
-document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
+document.binary\mpack\mpack_expect_timestamp_truncate(input_reader)
 ```
 
 <details>
@@ -3766,7 +3766,7 @@ void mpack_expect_true ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_true`](../document.lm2#L6476):**
 
 ```lm2
-document\binary\mpack\mpack_expect_true(input_reader)
+document.binary\mpack\mpack_expect_true(input_reader)
 ```
 
 **C implementation:** [mpack-expect.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-334)
@@ -3798,7 +3798,7 @@ uint16_t mpack_expect_u16 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_u16`](../document.lm2#L6352):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16(input_reader)
+document.binary\mpack\mpack_expect_u16(input_reader)
 ```
 
 <details>
@@ -3841,7 +3841,7 @@ MPACK_INLINE uint16_t mpack_expect_u16_max ( mpack_reader_t * reader , uint16_t 
 **Call shape [`mpack_expect_u16_max`](../document.lm2#L4577):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
 ```
 
 <details>
@@ -3885,7 +3885,7 @@ uint16_t mpack_expect_u16_range ( mpack_reader_t * reader , uint16_t min_value ,
 **Call shape [`mpack_expect_u16_range`](../document.lm2#L4591):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -3927,7 +3927,7 @@ uint32_t mpack_expect_u32 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_u32`](../document.lm2#L6392):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32(input_reader)
+document.binary\mpack\mpack_expect_u32(input_reader)
 ```
 
 <details>
@@ -3970,7 +3970,7 @@ MPACK_INLINE uint32_t mpack_expect_u32_max ( mpack_reader_t * reader , uint32_t 
 **Call shape [`mpack_expect_u32_max`](../document.lm2#L4656):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4014,7 +4014,7 @@ uint32_t mpack_expect_u32_range ( mpack_reader_t * reader , uint32_t min_value ,
 **Call shape [`mpack_expect_u32_range`](../document.lm2#L4742):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4056,7 +4056,7 @@ uint64_t mpack_expect_u64 ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_u64`](../document.lm2#L6408):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64(input_reader)
+document.binary\mpack\mpack_expect_u64(input_reader)
 ```
 
 <details>
@@ -4099,7 +4099,7 @@ MPACK_INLINE uint64_t mpack_expect_u64_max ( mpack_reader_t * reader , uint64_t 
 **Call shape [`mpack_expect_u64_max`](../document.lm2#L4755):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4143,7 +4143,7 @@ uint64_t mpack_expect_u64_range ( mpack_reader_t * reader , uint64_t min_value ,
 **Call shape [`mpack_expect_u64_range`](../document.lm2#L4780):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4185,7 +4185,7 @@ MPACK_SILENCE_WARNINGS_BEGIN MPACK_EXTERN_C_BEGIN uint8_t mpack_expect_u8 ( mpac
 **Call shape [`mpack_expect_u8`](../document.lm2#L6418):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8(input_reader)
+document.binary\mpack\mpack_expect_u8(input_reader)
 ```
 
 <details>
@@ -4230,7 +4230,7 @@ MPACK_INLINE uint8_t mpack_expect_u8_max ( mpack_reader_t * reader , uint8_t max
 **Call shape [`mpack_expect_u8_max`](../document.lm2#L4793):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4274,7 +4274,7 @@ uint8_t mpack_expect_u8_range ( mpack_reader_t * reader , uint8_t min_value , ui
 **Call shape [`mpack_expect_u8_range`](../document.lm2#L4807):**
 
 ```lm2
-document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4316,7 +4316,7 @@ MPACK_INLINE unsigned int mpack_expect_uint ( mpack_reader_t * reader )
 **Call shape [`mpack_expect_uint`](../document.lm2#L6342):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint(input_reader)
+document.binary\mpack\mpack_expect_uint(input_reader)
 ```
 
 <details>
@@ -4357,7 +4357,7 @@ void mpack_expect_uint_match ( mpack_reader_t * reader , uint64_t value )
 **Call shape [`mpack_expect_uint_match`](../document.lm2#L4766):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
+document.binary\mpack\mpack_expect_uint_match(input_reader input_value)
 ```
 
 <details>
@@ -4400,7 +4400,7 @@ MPACK_INLINE unsigned int mpack_expect_uint_max ( mpack_reader_t * reader , unsi
 **Call shape [`mpack_expect_uint_max`](../document.lm2#L4564):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
+document.binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
 ```
 
 <details>
@@ -4444,7 +4444,7 @@ MPACK_INLINE unsigned int mpack_expect_uint_range ( mpack_reader_t * reader , un
 **Call shape [`mpack_expect_uint_range`](../document.lm2#L4821):**
 
 ```lm2
-document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
+document.binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
 ```
 
 <details>
@@ -4488,7 +4488,7 @@ size_t mpack_expect_utf8 ( mpack_reader_t * reader , char * buf , size_t bufsize
 **Call shape [`mpack_expect_utf8`](../document.lm2#L4126):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
+document.binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
 ```
 
 <details>
@@ -4536,7 +4536,7 @@ void mpack_expect_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t size
 **Call shape [`mpack_expect_utf8_cstr`](../document.lm2#L4165):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
+document.binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
 ```
 
 <details>
@@ -4581,7 +4581,7 @@ char * mpack_expect_utf8_cstr_alloc ( mpack_reader_t * reader , size_t maxsize )
 **Call shape [`mpack_expect_utf8_cstr_alloc`](../document.lm2#L4488):**
 
 ```lm2
-document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
+document.binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
 ```
 
 <details>
@@ -4632,7 +4632,7 @@ MPACK_INLINE void mpack_finish_array ( mpack_writer_t * writer )
 **Call shape [`mpack_finish_array`](../document.lm2#L6737):**
 
 ```lm2
-document\binary\mpack\mpack_finish_array(input_writer)
+document.binary\mpack\mpack_finish_array(input_writer)
 ```
 
 <details>
@@ -4675,7 +4675,7 @@ MPACK_INLINE void mpack_finish_bin ( mpack_writer_t * writer )
 **Call shape [`mpack_finish_bin`](../document.lm2#L6743):**
 
 ```lm2
-document\binary\mpack\mpack_finish_bin(input_writer)
+document.binary\mpack\mpack_finish_bin(input_writer)
 ```
 
 <details>
@@ -4718,7 +4718,7 @@ MPACK_INLINE void mpack_finish_ext ( mpack_writer_t * writer )
 **Call shape [`mpack_finish_ext`](../document.lm2#L6749):**
 
 ```lm2
-document\binary\mpack\mpack_finish_ext(input_writer)
+document.binary\mpack\mpack_finish_ext(input_writer)
 ```
 
 <details>
@@ -4763,7 +4763,7 @@ MPACK_INLINE void mpack_finish_map ( mpack_writer_t * writer )
 **Call shape [`mpack_finish_map`](../document.lm2#L6755):**
 
 ```lm2
-document\binary\mpack\mpack_finish_map(input_writer)
+document.binary\mpack\mpack_finish_map(input_writer)
 ```
 
 <details>
@@ -4806,7 +4806,7 @@ MPACK_INLINE void mpack_finish_str ( mpack_writer_t * writer )
 **Call shape [`mpack_finish_str`](../document.lm2#L6761):**
 
 ```lm2
-document\binary\mpack\mpack_finish_str(input_writer)
+document.binary\mpack\mpack_finish_str(input_writer)
 ```
 
 <details>
@@ -4850,7 +4850,7 @@ MPACK_INLINE void mpack_finish_type ( mpack_writer_t * writer , mpack_type_t typ
 **Call shape [`mpack_finish_type`](../document.lm2#L5424):**
 
 ```lm2
-document\binary\mpack\mpack_finish_type(input_writer input_type)
+document.binary\mpack\mpack_finish_type(input_writer input_type)
 ```
 
 <details>
@@ -4891,7 +4891,7 @@ MPACK_INLINE double mpack_load_double ( const char * p )
 **Call shape [`mpack_load_double`](../document.lm2#L2791):**
 
 ```lm2
-document\binary\mpack\mpack_load_double(input_p)
+document.binary\mpack\mpack_load_double(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2786)
@@ -4921,7 +4921,7 @@ MPACK_INLINE float mpack_load_float ( const char * p )
 **Call shape [`mpack_load_float`](../document.lm2#L2800):**
 
 ```lm2
-document\binary\mpack\mpack_load_float(input_p)
+document.binary\mpack\mpack_load_float(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:948](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2795)
@@ -4951,7 +4951,7 @@ MPACK_INLINE int16_t mpack_load_i16 ( const char * p )
 **Call shape [`mpack_load_i16`](../document.lm2#L2809):**
 
 ```lm2
-document\binary\mpack\mpack_load_i16(input_p)
+document.binary\mpack\mpack_load_i16(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2804](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2804)
@@ -4981,7 +4981,7 @@ MPACK_INLINE int32_t mpack_load_i32 ( const char * p )
 **Call shape [`mpack_load_i32`](../document.lm2#L2818):**
 
 ```lm2
-document\binary\mpack\mpack_load_i32(input_p)
+document.binary\mpack\mpack_load_i32(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2813)
@@ -5011,7 +5011,7 @@ MPACK_INLINE int64_t mpack_load_i64 ( const char * p )
 **Call shape [`mpack_load_i64`](../document.lm2#L2827):**
 
 ```lm2
-document\binary\mpack\mpack_load_i64(input_p)
+document.binary\mpack\mpack_load_i64(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2822](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2822)
@@ -5041,7 +5041,7 @@ MPACK_INLINE int8_t mpack_load_i8 ( const char * p )
 **Call shape [`mpack_load_i8`](../document.lm2#L2836):**
 
 ```lm2
-document\binary\mpack\mpack_load_i8(input_p)
+document.binary\mpack\mpack_load_i8(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2831)
@@ -5071,7 +5071,7 @@ MPACK_INLINE uint16_t mpack_load_u16 ( const char * p )
 **Call shape [`mpack_load_u16`](../document.lm2#L2845):**
 
 ```lm2
-document\binary\mpack\mpack_load_u16(input_p)
+document.binary\mpack\mpack_load_u16(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2840](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2840)
@@ -5101,7 +5101,7 @@ MPACK_INLINE uint32_t mpack_load_u32 ( const char * p )
 **Call shape [`mpack_load_u32`](../document.lm2#L2854):**
 
 ```lm2
-document\binary\mpack\mpack_load_u32(input_p)
+document.binary\mpack\mpack_load_u32(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2849)
@@ -5131,7 +5131,7 @@ MPACK_INLINE uint64_t mpack_load_u64 ( const char * p )
 **Call shape [`mpack_load_u64`](../document.lm2#L2863):**
 
 ```lm2
-document\binary\mpack\mpack_load_u64(input_p)
+document.binary\mpack\mpack_load_u64(input_p)
 ```
 
 **Implementation in header:** [mpack-common.h:875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2858)
@@ -5163,7 +5163,7 @@ MPACK_INLINE uint8_t mpack_load_u8 ( const char * p )
 **Call shape [`mpack_load_u8`](../document.lm2#L2874):**
 
 ```lm2
-document\binary\mpack\mpack_load_u8(input_p)
+document.binary\mpack\mpack_load_u8(input_p)
 ```
 
 <details>
@@ -5205,7 +5205,7 @@ int mpack_memcmp ( const void * s1 , const void * s2 , size_t n )
 **Call shape [`mpack_memcmp`](../document.lm2#L3056):**
 
 ```lm2
-document\binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memcmp(input_s1 input_s2 input_n)
 ```
 
 <details>
@@ -5245,7 +5245,7 @@ void * mpack_memcpy ( void * MPACK_RESTRICT s1 , const void * MPACK_RESTRICT s2 
 **Call shape [`mpack_memcpy`](../document.lm2#L5707):**
 
 ```lm2
-document\binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memcpy(input_s1 input_s2 input_n)
 ```
 
 **C implementation:** [mpack-platform.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-157)
@@ -5277,7 +5277,7 @@ void * mpack_memmove ( void * s1 , const void * s2 , size_t n )
 **Call shape [`mpack_memmove`](../document.lm2#L3501):**
 
 ```lm2
-document\binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
+document.binary\mpack\mpack_memmove(input_s1 input_s2 input_n)
 ```
 
 **C implementation:** [mpack-platform.c:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-167)
@@ -5309,7 +5309,7 @@ void * mpack_memset ( void * s , int c , size_t n )
 **Call shape [`mpack_memset`](../document.lm2#L3515):**
 
 ```lm2
-document\binary\mpack\mpack_memset(input_s input_c input_n)
+document.binary\mpack\mpack_memset(input_s input_c input_n)
 ```
 
 **C implementation:** [mpack-platform.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-183)
@@ -5342,7 +5342,7 @@ MPACK_INLINE mpack_node_t mpack_node ( mpack_tree_t * tree , mpack_node_data_t *
 **Call shape [`mpack_node`](../document.lm2#L5078):**
 
 ```lm2
-document\binary\mpack\mpack_node(input_tree input_data)
+document.binary\mpack\mpack_node(input_tree input_data)
 ```
 
 **Implementation in header:** [mpack-node.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-277) · [LMX adapter: document.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5069)
@@ -5375,7 +5375,7 @@ mpack_node_t mpack_node_array_at ( mpack_node_t node , size_t index )
 **Call shape [`mpack_node_array_at`](../document.lm2#L3348):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_at(input_node input_index)
+document.binary\mpack\mpack_node_array_at(input_node input_index)
 ```
 
 **C implementation:** [mpack-node.c:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2347)
@@ -5407,7 +5407,7 @@ size_t mpack_node_array_length ( mpack_node_t node )
 **Call shape [`mpack_node_array_length`](../document.lm2#L5917):**
 
 ```lm2
-document\binary\mpack\mpack_node_array_length(input_node)
+document.binary\mpack\mpack_node_array_length(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2335)
@@ -5439,7 +5439,7 @@ const char * mpack_node_bin_data ( mpack_node_t node )
 **Call shape [`mpack_node_bin_data`](../document.lm2#L5729):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_data(input_node)
+document.binary\mpack\mpack_node_bin_data(input_node)
 ```
 
 <details>
@@ -5481,7 +5481,7 @@ size_t mpack_node_bin_size ( mpack_node_t node )
 **Call shape [`mpack_node_bin_size`](../document.lm2#L5923):**
 
 ```lm2
-document\binary\mpack\mpack_node_bin_size(input_node)
+document.binary\mpack\mpack_node_bin_size(input_node)
 ```
 
 <a id="worked-capi_af3c39b2306fc97e"></a>
@@ -5490,7 +5490,7 @@ document\binary\mpack\mpack_node_bin_size(input_node)
 Compare the result of `mpack_node_bin_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\binary\mpack\mpack_node_bin_size(givenNode)
+measured :size_t document.binary\mpack\mpack_node_bin_size(givenNode)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5534,7 +5534,7 @@ bool mpack_node_bool ( mpack_node_t node )
 **Call shape [`mpack_node_bool`](../document.lm2#L5894):**
 
 ```lm2
-document\binary\mpack\mpack_node_bool(input_node)
+document.binary\mpack\mpack_node_bool(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1970)
@@ -5564,7 +5564,7 @@ void mpack_node_check_utf8 ( mpack_node_t node )
 **Call shape [`mpack_node_check_utf8`](../document.lm2#L6026):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8(input_node)
+document.binary\mpack\mpack_node_check_utf8(input_node)
 ```
 
 <details>
@@ -5611,7 +5611,7 @@ void mpack_node_check_utf8_cstr ( mpack_node_t node )
 **Call shape [`mpack_node_check_utf8_cstr`](../document.lm2#L6032):**
 
 ```lm2
-document\binary\mpack\mpack_node_check_utf8_cstr(input_node)
+document.binary\mpack\mpack_node_check_utf8_cstr(input_node)
 ```
 
 <details>
@@ -5663,7 +5663,7 @@ MPACK_INLINE mpack_node_data_t * mpack_node_child ( mpack_node_t node , size_t c
 **Call shape [`mpack_node_child`](../document.lm2#L3334):**
 
 ```lm2
-document\binary\mpack\mpack_node_child(input_node input_child)
+document.binary\mpack\mpack_node_child(input_node input_child)
 ```
 
 **Implementation in header:** [mpack-node.h:284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-284) · [LMX adapter: document.lm2:3327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3327)
@@ -5695,7 +5695,7 @@ void mpack_node_copy_cstr ( mpack_node_t node , char * buffer , size_t size )
 **Call shape [`mpack_node_copy_cstr`](../document.lm2#L3313):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
+document.binary\mpack\mpack_node_copy_cstr(input_node input_buffer input_size)
 ```
 
 <details>
@@ -5739,7 +5739,7 @@ size_t mpack_node_copy_data ( mpack_node_t node , char * buffer , size_t bufsize
 **Call shape [`mpack_node_copy_data`](../document.lm2#L3289):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
+document.binary\mpack\mpack_node_copy_data(input_node input_buffer input_bufsize)
 ```
 
 <details>
@@ -5781,7 +5781,7 @@ size_t mpack_node_copy_utf8 ( mpack_node_t node , char * buffer , size_t bufsize
 **Call shape [`mpack_node_copy_utf8`](../document.lm2#L3299):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
+document.binary\mpack\mpack_node_copy_utf8(input_node input_buffer input_bufsize)
 ```
 
 <details>
@@ -5821,7 +5821,7 @@ void mpack_node_copy_utf8_cstr ( mpack_node_t node , char * buffer , size_t size
 **Call shape [`mpack_node_copy_utf8_cstr`](../document.lm2#L3322):**
 
 ```lm2
-document\binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
+document.binary\mpack\mpack_node_copy_utf8_cstr(input_node input_buffer input_size)
 ```
 
 <details>
@@ -5864,7 +5864,7 @@ char * mpack_node_cstr_alloc ( mpack_node_t node , size_t maxsize )
 **Call shape [`mpack_node_cstr_alloc`](../document.lm2#L3375):**
 
 ```lm2
-document\binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_cstr_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -5909,7 +5909,7 @@ const char * mpack_node_data ( mpack_node_t node )
 **Call shape [`mpack_node_data`](../document.lm2#L5735):**
 
 ```lm2
-document\binary\mpack\mpack_node_data(input_node)
+document.binary\mpack\mpack_node_data(input_node)
 ```
 
 <details>
@@ -5959,7 +5959,7 @@ char * mpack_node_data_alloc ( mpack_node_t node , size_t maxsize )
 **Call shape [`mpack_node_data_alloc`](../document.lm2#L3383):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_data_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -6004,7 +6004,7 @@ uint32_t mpack_node_data_len ( mpack_node_t node )
 **Call shape [`mpack_node_data_len`](../document.lm2#L5967):**
 
 ```lm2
-document\binary\mpack\mpack_node_data_len(input_node)
+document.binary\mpack\mpack_node_data_len(input_node)
 ```
 
 <details>
@@ -6046,7 +6046,7 @@ double mpack_node_double ( mpack_node_t node )
 **Call shape [`mpack_node_double`](../document.lm2#L5752):**
 
 ```lm2
-document\binary\mpack\mpack_node_double(input_node)
+document.binary\mpack\mpack_node_double(input_node)
 ```
 
 <details>
@@ -6088,7 +6088,7 @@ double mpack_node_double_strict ( mpack_node_t node )
 **Call shape [`mpack_node_double_strict`](../document.lm2#L5759):**
 
 ```lm2
-document\binary\mpack\mpack_node_double_strict(input_node)
+document.binary\mpack\mpack_node_double_strict(input_node)
 ```
 
 <details>
@@ -6138,7 +6138,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum(node, fruits, COUNT);
 **Call shape [`mpack_node_enum`](../document.lm2#L3133):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum(input_node input_strings input_count)
+document.binary\mpack\mpack_node_enum(input_node input_strings input_count)
 ```
 
 <details>
@@ -6198,7 +6198,7 @@ fruit_t fruit = (fruit_t)mpack_node_enum_optional(node, fruits, COUNT);
 **Call shape [`mpack_node_enum_optional`](../document.lm2#L3143):**
 
 ```lm2
-document\binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
+document.binary\mpack\mpack_node_enum_optional(input_node input_strings input_count)
 ```
 
 <details>
@@ -6246,7 +6246,7 @@ MPACK_INLINE mpack_error_t mpack_node_error ( mpack_node_t node )
 **Call shape [`mpack_node_error`](../document.lm2#L5853):**
 
 ```lm2
-document\binary\mpack\mpack_node_error(input_node)
+document.binary\mpack\mpack_node_error(input_node)
 ```
 
 **Implementation in header:** [mpack-node.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-619) · [LMX adapter: document.lm2:5847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5847)
@@ -6278,7 +6278,7 @@ int8_t mpack_node_exttype ( mpack_node_t node )
 **Call shape [`mpack_node_exttype`](../document.lm2#L5836):**
 
 ```lm2
-document\binary\mpack\mpack_node_exttype(input_node)
+document.binary\mpack\mpack_node_exttype(input_node)
 ```
 
 <details>
@@ -6317,7 +6317,7 @@ void mpack_node_false ( mpack_node_t node )
 **Call shape [`mpack_node_false`](../document.lm2#L6038):**
 
 ```lm2
-document\binary\mpack\mpack_node_false(input_node)
+document.binary\mpack\mpack_node_false(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1986)
@@ -6348,7 +6348,7 @@ void mpack_node_flag_error ( mpack_node_t node , mpack_error_t error )
 **Call shape [`mpack_node_flag_error`](../document.lm2#L3232):**
 
 ```lm2
-document\binary\mpack\mpack_node_flag_error(input_node input_error)
+document.binary\mpack\mpack_node_flag_error(input_node input_error)
 ```
 
 <details>
@@ -6393,7 +6393,7 @@ float mpack_node_float ( mpack_node_t node )
 **Call shape [`mpack_node_float`](../document.lm2#L5770):**
 
 ```lm2
-document\binary\mpack\mpack_node_float(input_node)
+document.binary\mpack\mpack_node_float(input_node)
 ```
 
 <details>
@@ -6435,7 +6435,7 @@ float mpack_node_float_strict ( mpack_node_t node )
 **Call shape [`mpack_node_float_strict`](../document.lm2#L5777):**
 
 ```lm2
-document\binary\mpack\mpack_node_float_strict(input_node)
+document.binary\mpack\mpack_node_float_strict(input_node)
 ```
 
 <details>
@@ -6474,7 +6474,7 @@ int16_t mpack_node_i16 ( mpack_node_t node )
 **Call shape [`mpack_node_i16`](../document.lm2#L5798):**
 
 ```lm2
-document\binary\mpack\mpack_node_i16(input_node)
+document.binary\mpack\mpack_node_i16(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2039)
@@ -6506,7 +6506,7 @@ int32_t mpack_node_i32 ( mpack_node_t node )
 **Call shape [`mpack_node_i32`](../document.lm2#L5809):**
 
 ```lm2
-document\binary\mpack\mpack_node_i32(input_node)
+document.binary\mpack\mpack_node_i32(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2071)
@@ -6538,7 +6538,7 @@ int64_t mpack_node_i64 ( mpack_node_t node )
 **Call shape [`mpack_node_i64`](../document.lm2#L5820):**
 
 ```lm2
-document\binary\mpack\mpack_node_i64(input_node)
+document.binary\mpack\mpack_node_i64(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2102)
@@ -6570,7 +6570,7 @@ int8_t mpack_node_i8 ( mpack_node_t node )
 **Call shape [`mpack_node_i8`](../document.lm2#L5843):**
 
 ```lm2
-document\binary\mpack\mpack_node_i8(input_node)
+document.binary\mpack\mpack_node_i8(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2007)
@@ -6602,7 +6602,7 @@ int mpack_node_int ( mpack_node_t node )
 **Call shape [`mpack_node_int`](../document.lm2#L5787):**
 
 ```lm2
-document\binary\mpack\mpack_node_int(input_node)
+document.binary\mpack\mpack_node_int(input_node)
 ```
 
 <details>
@@ -6643,7 +6643,7 @@ bool mpack_node_is_missing ( mpack_node_t node )
 **Call shape [`mpack_node_is_missing`](../document.lm2#L5900):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_missing(input_node)
+document.binary\mpack\mpack_node_is_missing(input_node)
 ```
 
 <details>
@@ -6683,7 +6683,7 @@ bool mpack_node_is_nil ( mpack_node_t node )
 **Call shape [`mpack_node_is_nil`](../document.lm2#L5906):**
 
 ```lm2
-document\binary\mpack\mpack_node_is_nil(input_node)
+document.binary\mpack\mpack_node_is_nil(input_node)
 ```
 
 <details>
@@ -6724,7 +6724,7 @@ bool mpack_node_map_contains_cstr ( mpack_node_t node , const char * cstr )
 **Call shape [`mpack_node_map_contains_cstr`](../document.lm2#L3117):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
+document.binary\mpack\mpack_node_map_contains_cstr(input_node input_cstr)
 ```
 
 <details>
@@ -6768,7 +6768,7 @@ bool mpack_node_map_contains_int ( mpack_node_t node , int64_t num )
 **Call shape [`mpack_node_map_contains_int`](../document.lm2#L3220):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_int(input_node input_num)
+document.binary\mpack\mpack_node_map_contains_int(input_node input_num)
 ```
 
 <details>
@@ -6813,7 +6813,7 @@ bool mpack_node_map_contains_str ( mpack_node_t node , const char * str , size_t
 **Call shape [`mpack_node_map_contains_str`](../document.lm2#L3184):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_contains_str(input_node input_str input_length)
 ```
 
 <details>
@@ -6857,7 +6857,7 @@ bool mpack_node_map_contains_uint ( mpack_node_t node , uint64_t num )
 **Call shape [`mpack_node_map_contains_uint`](../document.lm2#L3427):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_contains_uint(input_node input_num)
+document.binary\mpack\mpack_node_map_contains_uint(input_node input_num)
 ```
 
 <details>
@@ -6900,7 +6900,7 @@ size_t mpack_node_map_count ( mpack_node_t node )
 **Call shape [`mpack_node_map_count`](../document.lm2#L5930):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_count(input_node)
+document.binary\mpack\mpack_node_map_count(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2364)
@@ -6933,7 +6933,7 @@ mpack_node_t mpack_node_map_cstr ( mpack_node_t node , const char * cstr )
 **Call shape [`mpack_node_map_cstr`](../document.lm2#L3095):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr(input_node input_cstr)
+document.binary\mpack\mpack_node_map_cstr(input_node input_cstr)
 ```
 
 <details>
@@ -6973,29 +6973,29 @@ MpackRecord:
             nameKey := "name\0"
             personName := "Ada\0"
             retriesKey := "retries\0"
-        writer :document\binary\mpack\mpack_writer_t
-        tree :document\binary\mpack\mpack_tree_t
+        writer :document.binary\mpack\mpack_writer_t
+        tree :document.binary\mpack\mpack_tree_t
         data :@char 0
         bytes :size_t 0
-        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-        document\binary\mpack_start_map(@writer, 2)
-        document\binary\mpack_write_cstr(@writer, @nameKey[0])
-        document\binary\mpack_write_cstr(@writer, @personName[0])
-        document\binary\mpack_write_cstr(@writer, @retriesKey[0])
-        document\binary\mpack_write_u32(@writer, 4)
-        document\binary\mpack_finish_map(@writer)
-        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+        document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document.binary\mpack_start_map(@writer, 2)
+        document.binary\mpack_write_cstr(@writer, @nameKey[0])
+        document.binary\mpack_write_cstr(@writer, @personName[0])
+        document.binary\mpack_write_cstr(@writer, @retriesKey[0])
+        document.binary\mpack_write_u32(@writer, 4)
+        document.binary\mpack_finish_map(@writer)
+        Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
         Standard\assert(data != 0 && bytes > 0)
-        document\binary\mpack_tree_init_data(@tree, data, bytes)
-        document\binary\mpack_tree_parse(@tree)
-        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        document\binary\mpack\mpack_node_t:
-            root := document\binary\mpack_tree_root(@tree)
-            name := document\binary\mpack_node_map_cstr(root, @nameKey[0])
-        Standard\assert(document\binary\mpack_node_strlen(name) = 3)
-        Standard\assert(Standard\memcmp(document\binary\mpack_node_str(name), "Ada", 3) = 0)
-        Standard\assert(document\binary\mpack_node_u32(document\binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
-        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack_tree_init_data(@tree, data, bytes)
+        document.binary\mpack_tree_parse(@tree)
+        Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack\mpack_node_t:
+            root := document.binary\mpack_tree_root(@tree)
+            name := document.binary\mpack_node_map_cstr(root, @nameKey[0])
+        Standard\assert(document.binary\mpack_node_strlen(name) = 3)
+        Standard\assert(Standard\memcmp(document.binary\mpack_node_str(name), "Ada", 3) = 0)
+        Standard\assert(document.binary\mpack_node_u32(document.binary\mpack_node_map_cstr(root, @retriesKey[0])) = 4)
+        Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
         Standard\free(data)
         Standard\puts("record: Ada, retries: 4")
         return: 0
@@ -7030,7 +7030,7 @@ not exist, or a nil node in case of error
 **Call shape [`mpack_node_map_cstr_optional`](../document.lm2#L3105):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
+document.binary\mpack\mpack_node_map_cstr_optional(input_node input_cstr)
 ```
 
 <details>
@@ -7076,7 +7076,7 @@ mpack_node_t mpack_node_map_int ( mpack_node_t node , int64_t num )
 **Call shape [`mpack_node_map_int`](../document.lm2#L3198):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int(input_node input_num)
+document.binary\mpack\mpack_node_map_int(input_node input_num)
 ```
 
 <details>
@@ -7124,7 +7124,7 @@ not exist, or a nil node in case of error
 **Call shape [`mpack_node_map_int_optional`](../document.lm2#L3208):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_int_optional(input_node input_num)
+document.binary\mpack\mpack_node_map_int_optional(input_node input_num)
 ```
 
 <details>
@@ -7170,7 +7170,7 @@ mpack_node_t mpack_node_map_key_at ( mpack_node_t node , size_t index )
 **Call shape [`mpack_node_map_key_at`](../document.lm2#L3355):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_key_at(input_node input_index)
+document.binary\mpack\mpack_node_map_key_at(input_node input_index)
 ```
 
 <details>
@@ -7214,7 +7214,7 @@ mpack_node_t mpack_node_map_str ( mpack_node_t node , const char * str , size_t 
 **Call shape [`mpack_node_map_str`](../document.lm2#L3159):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_str(input_node input_str input_length)
 ```
 
 <details>
@@ -7263,7 +7263,7 @@ not exist, or a nil node in case of error
 **Call shape [`mpack_node_map_str_optional`](../document.lm2#L3170):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
+document.binary\mpack\mpack_node_map_str_optional(input_node input_str input_length)
 ```
 
 <details>
@@ -7309,7 +7309,7 @@ mpack_node_t mpack_node_map_uint ( mpack_node_t node , uint64_t num )
 **Call shape [`mpack_node_map_uint`](../document.lm2#L3405):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint(input_node input_num)
+document.binary\mpack\mpack_node_map_uint(input_node input_num)
 ```
 
 <details>
@@ -7357,7 +7357,7 @@ not exist, or a nil node in case of error
 **Call shape [`mpack_node_map_uint_optional`](../document.lm2#L3415):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_uint_optional(input_node input_num)
+document.binary\mpack\mpack_node_map_uint_optional(input_node input_num)
 ```
 
 <details>
@@ -7403,7 +7403,7 @@ mpack_node_t mpack_node_map_value_at ( mpack_node_t node , size_t index )
 **Call shape [`mpack_node_map_value_at`](../document.lm2#L3362):**
 
 ```lm2
-document\binary\mpack\mpack_node_map_value_at(input_node input_index)
+document.binary\mpack\mpack_node_map_value_at(input_node input_index)
 ```
 
 <details>
@@ -7443,7 +7443,7 @@ void mpack_node_missing ( mpack_node_t node )
 **Call shape [`mpack_node_missing`](../document.lm2#L6044):**
 
 ```lm2
-document\binary\mpack\mpack_node_missing(input_node)
+document.binary\mpack\mpack_node_missing(input_node)
 ```
 
 <details>
@@ -7480,7 +7480,7 @@ void mpack_node_nil ( mpack_node_t node )
 **Call shape [`mpack_node_nil`](../document.lm2#L6050):**
 
 ```lm2
-document\binary\mpack\mpack_node_nil(input_node)
+document.binary\mpack\mpack_node_nil(input_node)
 ```
 
 <details>
@@ -7517,7 +7517,7 @@ MPACK_INLINE void mpack_node_print ( mpack_node_t node )
 **Call shape [`mpack_node_print`](../document.lm2#L6056):**
 
 ```lm2
-document\binary\mpack\mpack_node_print(input_node)
+document.binary\mpack\mpack_node_print(input_node)
 ```
 
 <details>
@@ -7556,7 +7556,7 @@ void mpack_node_print_to_buffer ( mpack_node_t node , char * buffer , size_t buf
 **Call shape [`mpack_node_print_to_buffer`](../document.lm2#L3274):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
+document.binary\mpack\mpack_node_print_to_buffer(input_node input_buffer input_buffer_size)
 ```
 
 <details>
@@ -7599,7 +7599,7 @@ void mpack_node_print_to_callback ( mpack_node_t node , mpack_print_callback_t c
 **Call shape [`mpack_node_print_to_callback`](../document.lm2#L3247):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
+document.binary\mpack\mpack_node_print_to_callback(input_node input_callback input_context)
 ```
 
 <details>
@@ -7640,7 +7640,7 @@ void mpack_node_print_to_file ( mpack_node_t node , FILE * file )
 **Call shape [`mpack_node_print_to_file`](../document.lm2#L3259):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_file(input_node input_file)
+document.binary\mpack\mpack_node_print_to_file(input_node input_file)
 ```
 
 <details>
@@ -7678,7 +7678,7 @@ MPACK_INLINE void mpack_node_print_to_stdout ( mpack_node_t node )
 **Call shape [`mpack_node_print_to_stdout`](../document.lm2#L6062):**
 
 ```lm2
-document\binary\mpack\mpack_node_print_to_stdout(input_node)
+document.binary\mpack\mpack_node_print_to_stdout(input_node)
 ```
 
 <details>
@@ -7718,7 +7718,7 @@ uint64_t mpack_node_raw_double ( mpack_node_t node )
 **Call shape [`mpack_node_raw_double`](../document.lm2#L5999):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_double(input_node)
+document.binary\mpack\mpack_node_raw_double(input_node)
 ```
 
 <details>
@@ -7757,7 +7757,7 @@ uint32_t mpack_node_raw_float ( mpack_node_t node )
 **Call shape [`mpack_node_raw_float`](../document.lm2#L5974):**
 
 ```lm2
-document\binary\mpack\mpack_node_raw_float(input_node)
+document.binary\mpack\mpack_node_raw_float(input_node)
 ```
 
 <details>
@@ -7796,7 +7796,7 @@ const char * mpack_node_str ( mpack_node_t node )
 **Call shape [`mpack_node_str`](../document.lm2#L5741):**
 
 ```lm2
-document\binary\mpack\mpack_node_str(input_node)
+document.binary\mpack\mpack_node_str(input_node)
 ```
 
 <details>
@@ -7844,7 +7844,7 @@ size_t mpack_node_strlen ( mpack_node_t node )
 **Call shape [`mpack_node_strlen`](../document.lm2#L5936):**
 
 ```lm2
-document\binary\mpack\mpack_node_strlen(input_node)
+document.binary\mpack\mpack_node_strlen(input_node)
 ```
 
 <details>
@@ -7885,7 +7885,7 @@ mpack_tag_t mpack_node_tag ( mpack_node_t node )
 **Call shape [`mpack_node_tag`](../document.lm2#L5863):**
 
 ```lm2
-document\binary\mpack\mpack_node_tag(input_node)
+document.binary\mpack\mpack_node_tag(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1253)
@@ -7917,7 +7917,7 @@ mpack_timestamp_t mpack_node_timestamp ( mpack_node_t node )
 **Call shape [`mpack_node_timestamp`](../document.lm2#L5873):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp(input_node)
+document.binary\mpack\mpack_node_timestamp(input_node)
 ```
 
 <details>
@@ -7960,7 +7960,7 @@ uint32_t mpack_node_timestamp_nanoseconds ( mpack_node_t node )
 **Call shape [`mpack_node_timestamp_nanoseconds`](../document.lm2#L5981):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
+document.binary\mpack\mpack_node_timestamp_nanoseconds(input_node)
 ```
 
 <details>
@@ -8001,7 +8001,7 @@ int64_t mpack_node_timestamp_seconds ( mpack_node_t node )
 **Call shape [`mpack_node_timestamp_seconds`](../document.lm2#L5826):**
 
 ```lm2
-document\binary\mpack\mpack_node_timestamp_seconds(input_node)
+document.binary\mpack\mpack_node_timestamp_seconds(input_node)
 ```
 
 <details>
@@ -8040,7 +8040,7 @@ void mpack_node_true ( mpack_node_t node )
 **Call shape [`mpack_node_true`](../document.lm2#L6068):**
 
 ```lm2
-document\binary\mpack\mpack_node_true(input_node)
+document.binary\mpack\mpack_node_true(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1981)
@@ -8072,7 +8072,7 @@ mpack_type_t mpack_node_type ( mpack_node_t node )
 **Call shape [`mpack_node_type`](../document.lm2#L5883):**
 
 ```lm2
-document\binary\mpack\mpack_node_type(input_node)
+document.binary\mpack\mpack_node_type(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1934)
@@ -8104,7 +8104,7 @@ uint16_t mpack_node_u16 ( mpack_node_t node )
 **Call shape [`mpack_node_u16`](../document.lm2#L5957):**
 
 ```lm2
-document\binary\mpack\mpack_node_u16(input_node)
+document.binary\mpack\mpack_node_u16(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2023)
@@ -8136,7 +8136,7 @@ uint32_t mpack_node_u32 ( mpack_node_t node )
 **Call shape [`mpack_node_u32`](../document.lm2#L5988):**
 
 ```lm2
-document\binary\mpack\mpack_node_u32(input_node)
+document.binary\mpack\mpack_node_u32(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2055)
@@ -8168,7 +8168,7 @@ uint64_t mpack_node_u64 ( mpack_node_t node )
 **Call shape [`mpack_node_u64`](../document.lm2#L6006):**
 
 ```lm2
-document\binary\mpack\mpack_node_u64(input_node)
+document.binary\mpack\mpack_node_u64(input_node)
 ```
 
 **C implementation:** [mpack-node.c:2087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-2087)
@@ -8200,7 +8200,7 @@ uint8_t mpack_node_u8 ( mpack_node_t node )
 **Call shape [`mpack_node_u8`](../document.lm2#L6017):**
 
 ```lm2
-document\binary\mpack\mpack_node_u8(input_node)
+document.binary\mpack\mpack_node_u8(input_node)
 ```
 
 **C implementation:** [mpack-node.c:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1991)
@@ -8232,7 +8232,7 @@ unsigned int mpack_node_uint ( mpack_node_t node )
 **Call shape [`mpack_node_uint`](../document.lm2#L5946):**
 
 ```lm2
-document\binary\mpack\mpack_node_uint(input_node)
+document.binary\mpack\mpack_node_uint(input_node)
 ```
 
 <details>
@@ -8274,7 +8274,7 @@ char * mpack_node_utf8_cstr_alloc ( mpack_node_t node , size_t maxsize )
 **Call shape [`mpack_node_utf8_cstr_alloc`](../document.lm2#L3391):**
 
 ```lm2
-document\binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
+document.binary\mpack\mpack_node_utf8_cstr_alloc(input_node input_maxsize)
 ```
 
 <details>
@@ -8320,7 +8320,7 @@ mpack_tag_t mpack_peek_tag ( mpack_reader_t * reader )
 **Call shape [`mpack_peek_tag`](../document.lm2#L6296):**
 
 ```lm2
-document\binary\mpack\mpack_peek_tag(input_reader)
+document.binary\mpack\mpack_peek_tag(input_reader)
 ```
 
 <details>
@@ -8367,7 +8367,7 @@ MPACK_INLINE void mpack_print ( const char * data , size_t len )
 **Call shape [`mpack_print`](../document.lm2#L2960):**
 
 ```lm2
-document\binary\mpack\mpack_print(input_data input_len)
+document.binary\mpack\mpack_print(input_data input_len)
 ```
 
 <details>
@@ -8404,7 +8404,7 @@ void mpack_print_append ( mpack_print_t * print , const char * data , size_t cou
 **Call shape [`mpack_print_append`](../document.lm2#L3662):**
 
 ```lm2
-document\binary\mpack\mpack_print_append(input_print input_data input_count)
+document.binary\mpack\mpack_print_append(input_print input_data input_count)
 ```
 
 **C implementation:** [mpack-common.c:708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-708)
@@ -8433,7 +8433,7 @@ MPACK_INLINE void mpack_print_append_cstr ( mpack_print_t * print , const char *
 **Call shape [`mpack_print_append_cstr`](../document.lm2#L3649):**
 
 ```lm2
-document\binary\mpack\mpack_print_append_cstr(input_print input_cstr)
+document.binary\mpack\mpack_print_append_cstr(input_print input_cstr)
 ```
 
 **Implementation in header:** [mpack-common.h:730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-730) · [LMX adapter: document.lm2:3643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3643)
@@ -8466,7 +8466,7 @@ void mpack_print_data_to_buffer ( const char * data , size_t data_size , char * 
 **Call shape [`mpack_print_data_to_buffer`](../document.lm2#L3041):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
+document.binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
 ```
 
 <details>
@@ -8510,7 +8510,7 @@ void mpack_print_data_to_callback ( const char * data , size_t size , mpack_prin
 **Call shape [`mpack_print_data_to_callback`](../document.lm2#L3010):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
+document.binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
 ```
 
 <details>
@@ -8552,7 +8552,7 @@ void mpack_print_data_to_file ( const char * data , size_t len , FILE * file )
 **Call shape [`mpack_print_data_to_file`](../document.lm2#L3024):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
+document.binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
 ```
 
 **C implementation:** [mpack-reader.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1252)
@@ -8583,7 +8583,7 @@ MPACK_INLINE void mpack_print_data_to_stdout ( const char * data , size_t len )
 **Call shape [`mpack_print_data_to_stdout`](../document.lm2#L2967):**
 
 ```lm2
-document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
+document.binary\mpack\mpack_print_data_to_stdout(input_data input_len)
 ```
 
 **Implementation in header:** [mpack-reader.h:863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
@@ -8613,7 +8613,7 @@ void mpack_print_file_callback ( void * context , const char * data , size_t cou
 **Call shape [`mpack_print_file_callback`](../document.lm2#L3487):**
 
 ```lm2
-document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
+document.binary\mpack\mpack_print_file_callback(input_context input_data input_count)
 ```
 
 **C implementation:** [mpack-common.c:745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-745)
@@ -8641,7 +8641,7 @@ void mpack_print_flush ( mpack_print_t * print )
 **Call shape [`mpack_print_flush`](../document.lm2#L6166):**
 
 ```lm2
-document\binary\mpack\mpack_print_flush(input_print)
+document.binary\mpack\mpack_print_flush(input_print)
 ```
 
 **C implementation:** [mpack-common.c:738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-738)
@@ -8673,7 +8673,7 @@ void mpack_print_stdfile_to_callback ( FILE * file , mpack_print_callback_t call
 **Call shape [`mpack_print_stdfile_to_callback`](../document.lm2#L3474):**
 
 ```lm2
-document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
+document.binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
 ```
 
 **C implementation:** [mpack-reader.c:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1269)
@@ -8705,7 +8705,7 @@ void mpack_read_bytes ( mpack_reader_t * reader , char * p , size_t count )
 **Call shape [`mpack_read_bytes`](../document.lm2#L4191):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
+document.binary\mpack\mpack_read_bytes(input_reader input_p input_count)
 ```
 
 <details>
@@ -8753,7 +8753,7 @@ MPACK_INLINE char * mpack_read_bytes_alloc ( mpack_reader_t * reader , size_t co
 **Call shape [`mpack_read_bytes_alloc`](../document.lm2#L4451):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
+document.binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 ```
 
 <a id="worked-capi_a1ec6f051041eb91"></a>
@@ -8762,7 +8762,7 @@ document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
 Save the address returned by `mpack_read_bytes_alloc` and check it before accessing the data.
 
 ```lm2
-address :@char document\binary\mpack\mpack_read_bytes_alloc(reader count)
+address :@char document.binary\mpack\mpack_read_bytes_alloc(reader count)
 hasAddress :int (address != 0)
 ```
 
@@ -8809,7 +8809,7 @@ char * mpack_read_bytes_alloc_impl ( mpack_reader_t * reader , size_t count , bo
 **Call shape [`mpack_read_bytes_alloc_impl`](../document.lm2#L4516):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
+document.binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
 ```
 
 **C implementation:** [mpack-reader.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-508)
@@ -8842,7 +8842,7 @@ const char * mpack_read_bytes_inplace ( mpack_reader_t * reader , size_t count )
 **Call shape [`mpack_read_bytes_inplace`](../document.lm2#L4387):**
 
 ```lm2
-document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
+document.binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
 ```
 
 <details>
@@ -8906,7 +8906,7 @@ void mpack_read_cstr ( mpack_reader_t * reader , char * buf , size_t buffer_size
 **Call shape [`mpack_read_cstr`](../document.lm2#L4225):**
 
 ```lm2
-document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
+document.binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 <details>
@@ -8965,7 +8965,7 @@ MPACK_INLINE void mpack_read_native ( mpack_reader_t * reader , char * p , size_
 **Call shape [`mpack_read_native`](../document.lm2#L4200):**
 
 ```lm2
-document\binary\mpack\mpack_read_native(input_reader input_p input_count)
+document.binary\mpack\mpack_read_native(input_reader input_p input_count)
 ```
 
 **Implementation in header:** [mpack-reader.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
@@ -8997,7 +8997,7 @@ void mpack_read_native_straddle ( mpack_reader_t * reader , char * p , size_t co
 **Call shape [`mpack_read_native_straddle`](../document.lm2#L4208):**
 
 ```lm2
-document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
+document.binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
 ```
 
 **C implementation:** [mpack-reader.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-294)
@@ -9029,7 +9029,7 @@ mpack_tag_t mpack_read_tag ( mpack_reader_t * reader )
 **Call shape [`mpack_read_tag`](../document.lm2#L6302):**
 
 ```lm2
-document\binary\mpack\mpack_read_tag(input_reader)
+document.binary\mpack\mpack_read_tag(input_reader)
 ```
 
 <details>
@@ -9086,7 +9086,7 @@ mpack_timestamp_t mpack_read_timestamp ( mpack_reader_t * reader , size_t size )
 **Call shape [`mpack_read_timestamp`](../document.lm2#L4500):**
 
 ```lm2
-document\binary\mpack\mpack_read_timestamp(input_reader input_size)
+document.binary\mpack\mpack_read_timestamp(input_reader input_size)
 ```
 
 <details>
@@ -9135,7 +9135,7 @@ void mpack_read_utf8 ( mpack_reader_t * reader , char * p , size_t byte_count )
 **Call shape [`mpack_read_utf8`](../document.lm2#L4178):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
+document.binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
 ```
 
 <details>
@@ -9192,7 +9192,7 @@ void mpack_read_utf8_cstr ( mpack_reader_t * reader , char * buf , size_t buffer
 **Call shape [`mpack_read_utf8_cstr`](../document.lm2#L4236):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
+document.binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
 ```
 
 <details>
@@ -9255,7 +9255,7 @@ const char * mpack_read_utf8_inplace ( mpack_reader_t * reader , size_t count )
 **Call shape [`mpack_read_utf8_inplace`](../document.lm2#L4395):**
 
 ```lm2
-document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
+document.binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
 ```
 
 <details>
@@ -9322,7 +9322,7 @@ MPACK_INLINE void * mpack_reader_context ( mpack_reader_t * reader )
 **Call shape [`mpack_reader_context`](../document.lm2#L6332):**
 
 ```lm2
-document\binary\mpack\mpack_reader_context(input_reader)
+document.binary\mpack\mpack_reader_context(input_reader)
 ```
 
 <details>
@@ -9363,7 +9363,7 @@ mpack_error_t mpack_reader_destroy ( mpack_reader_t * reader )
 **Call shape [`mpack_reader_destroy`](../document.lm2#L6270):**
 
 ```lm2
-document\binary\mpack\mpack_reader_destroy(input_reader)
+document.binary\mpack\mpack_reader_destroy(input_reader)
 ```
 
 <details>
@@ -9410,7 +9410,7 @@ MPACK_INLINE bool mpack_reader_ensure ( mpack_reader_t * reader , size_t count )
 **Call shape [`mpack_reader_ensure`](../document.lm2#L4425):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure(input_reader input_count)
+document.binary\mpack\mpack_reader_ensure(input_reader input_count)
 ```
 
 **Implementation in header:** [mpack-reader.h:905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
@@ -9441,7 +9441,7 @@ bool mpack_reader_ensure_straddle ( mpack_reader_t * reader , size_t count )
 **Call shape [`mpack_reader_ensure_straddle`](../document.lm2#L4431):**
 
 ```lm2
-document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
+document.binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
 ```
 
 Source: [mpack-reader.h:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-898) · [LMX adapter: document.lm2:4416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
@@ -9471,7 +9471,7 @@ MPACK_INLINE mpack_error_t mpack_reader_error ( mpack_reader_t * reader )
 **Call shape [`mpack_reader_error`](../document.lm2#L6276):**
 
 ```lm2
-document\binary\mpack\mpack_reader_error(input_reader)
+document.binary\mpack\mpack_reader_error(input_reader)
 ```
 
 <details>
@@ -9510,7 +9510,7 @@ void mpack_reader_flag_error ( mpack_reader_t * reader , mpack_error_t error )
 **Call shape [`mpack_reader_flag_error`](../document.lm2#L3979):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
+document.binary\mpack\mpack_reader_flag_error(input_reader input_error)
 ```
 
 <details>
@@ -9554,7 +9554,7 @@ MPACK_INLINE mpack_error_t mpack_reader_flag_if_error ( mpack_reader_t * reader 
 **Call shape [`mpack_reader_flag_if_error`](../document.lm2#L3968):**
 
 ```lm2
-document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
+document.binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
 ```
 
 <details>
@@ -9598,7 +9598,7 @@ void mpack_reader_init ( mpack_reader_t * reader , char * buffer , size_t size ,
 **Call shape [`mpack_reader_init`](../document.lm2#L4251):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
+document.binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
 ```
 
 **C implementation:** [mpack-reader.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-32)
@@ -9630,7 +9630,7 @@ void mpack_reader_init_data ( mpack_reader_t * reader , const char * data , size
 **Call shape [`mpack_reader_init_data`](../document.lm2#L3765):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
+document.binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
 ```
 
 **C implementation:** [mpack-reader.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-57)
@@ -9661,7 +9661,7 @@ void mpack_reader_init_error ( mpack_reader_t * reader , mpack_error_t error )
 **Call shape [`mpack_reader_init_error`](../document.lm2#L3987):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_error(input_reader input_error)
+document.binary\mpack\mpack_reader_init_error(input_reader input_error)
 ```
 
 **C implementation:** [mpack-reader.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-49)
@@ -9692,7 +9692,7 @@ MPACK_INLINE void mpack_reader_init_file ( mpack_reader_t * reader , const char 
 **Call shape [`mpack_reader_init_file`](../document.lm2#L3685):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
+document.binary\mpack\mpack_reader_init_file(input_reader input_filename)
 ```
 
 <details>
@@ -9730,7 +9730,7 @@ void mpack_reader_init_filename ( mpack_reader_t * reader , const char * filenam
 **Call shape [`mpack_reader_init_filename`](../document.lm2#L3692):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
+document.binary\mpack\mpack_reader_init_filename(input_reader input_filename)
 ```
 
 <details>
@@ -9769,7 +9769,7 @@ void mpack_reader_init_stdfile ( mpack_reader_t * reader , FILE * stdfile , bool
 **Call shape [`mpack_reader_init_stdfile`](../document.lm2#L4103):**
 
 ```lm2
-document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
+document.binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
 ```
 
 <details>
@@ -9811,7 +9811,7 @@ size_t mpack_reader_remaining ( mpack_reader_t * reader , const char * * data )
 **Call shape [`mpack_reader_remaining`](../document.lm2#L3750):**
 
 ```lm2
-document\binary\mpack\mpack_reader_remaining(input_reader input_data)
+document.binary\mpack\mpack_reader_remaining(input_reader input_data)
 ```
 
 <details>
@@ -9858,7 +9858,7 @@ MPACK_INLINE void mpack_reader_set_context ( mpack_reader_t * reader , void * co
 **Call shape [`mpack_reader_set_context`](../document.lm2#L4087):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_context(input_reader input_context)
+document.binary\mpack\mpack_reader_set_context(input_reader input_context)
 ```
 
 <details>
@@ -9896,7 +9896,7 @@ MPACK_INLINE void mpack_reader_set_error_handler ( mpack_reader_t * reader , mpa
 **Call shape [`mpack_reader_set_error_handler`](../document.lm2#L3999):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
+document.binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
 ```
 
 <details>
@@ -9940,7 +9940,7 @@ void mpack_reader_set_fill ( mpack_reader_t * reader , mpack_reader_fill_t fill 
 **Call shape [`mpack_reader_set_fill`](../document.lm2#L4011):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
+document.binary\mpack\mpack_reader_set_fill(input_reader input_fill)
 ```
 
 <details>
@@ -9987,7 +9987,7 @@ void mpack_reader_set_skip ( mpack_reader_t * reader , mpack_reader_skip_t skip 
 **Call shape [`mpack_reader_set_skip`](../document.lm2#L4023):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
+document.binary\mpack\mpack_reader_set_skip(input_reader input_skip)
 ```
 
 <details>
@@ -10033,7 +10033,7 @@ MPACK_INLINE void mpack_reader_set_teardown ( mpack_reader_t * reader , mpack_re
 **Call shape [`mpack_reader_set_teardown`](../document.lm2#L4035):**
 
 ```lm2
-document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
+document.binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
 ```
 
 <details>
@@ -10072,7 +10072,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_bytes ( mpack_reader_t * reader , 
 **Call shape [`mpack_reader_track_bytes`](../document.lm2#L4406):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
+document.binary\mpack\mpack_reader_track_bytes(input_reader input_count)
 ```
 
 **Implementation in header:** [mpack-reader.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
@@ -10102,7 +10102,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_element ( mpack_reader_t * reader 
 **Call shape [`mpack_reader_track_element`](../document.lm2#L6281):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_element(input_reader)
+document.binary\mpack\mpack_reader_track_element(input_reader)
 ```
 
 **Implementation in header:** [mpack-reader.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
@@ -10132,7 +10132,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_peek_element ( mpack_reader_t * re
 **Call shape [`mpack_reader_track_peek_element`](../document.lm2#L6286):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_peek_element(input_reader)
+document.binary\mpack\mpack_reader_track_peek_element(input_reader)
 ```
 
 **Implementation in header:** [mpack-reader.h:940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
@@ -10163,7 +10163,7 @@ MPACK_INLINE mpack_error_t mpack_reader_track_str_bytes_all ( mpack_reader_t * r
 **Call shape [`mpack_reader_track_str_bytes_all`](../document.lm2#L4412):**
 
 ```lm2
-document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
+document.binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
 ```
 
 **Implementation in header:** [mpack-reader.h:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
@@ -10195,7 +10195,7 @@ void * mpack_realloc ( void * old_ptr , size_t used_size , size_t new_size )
 **Call shape [`mpack_realloc`](../document.lm2#L3528):**
 
 ```lm2
-document\binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
+document.binary\mpack\mpack_realloc(input_old_ptr input_used_size input_new_size)
 ```
 
 **C implementation:** [mpack-platform.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-204)
@@ -10229,7 +10229,7 @@ MPACK_INLINE float mpack_shorten_raw_double_to_float ( uint64_t d )
 **Call shape [`mpack_shorten_raw_double_to_float`](../document.lm2#L6858):**
 
 ```lm2
-document\binary\mpack\mpack_shorten_raw_double_to_float(input_d)
+document.binary\mpack\mpack_shorten_raw_double_to_float(input_d)
 ```
 
 <details>
@@ -10271,7 +10271,7 @@ MPACK_INLINE bool mpack_should_read_bytes_inplace ( mpack_reader_t * reader , si
 **Call shape [`mpack_should_read_bytes_inplace`](../document.lm2#L4438):**
 
 ```lm2
-document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
+document.binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
 ```
 
 <details>
@@ -10317,7 +10317,7 @@ void mpack_skip_bytes ( mpack_reader_t * reader , size_t count )
 **Call shape [`mpack_skip_bytes`](../document.lm2#L4463):**
 
 ```lm2
-document\binary\mpack\mpack_skip_bytes(input_reader input_count)
+document.binary\mpack\mpack_skip_bytes(input_reader input_count)
 ```
 
 **C implementation:** [mpack-reader.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-395)
@@ -10348,7 +10348,7 @@ void mpack_start_array ( mpack_writer_t * writer , uint32_t count )
 **Call shape [`mpack_start_array`](../document.lm2#L5606):**
 
 ```lm2
-document\binary\mpack\mpack_start_array(input_writer input_count)
+document.binary\mpack\mpack_start_array(input_writer input_count)
 ```
 
 <details>
@@ -10393,7 +10393,7 @@ void mpack_start_bin ( mpack_writer_t * writer , uint32_t count )
 **Call shape [`mpack_start_bin`](../document.lm2#L5614):**
 
 ```lm2
-document\binary\mpack\mpack_start_bin(input_writer input_count)
+document.binary\mpack\mpack_start_bin(input_writer input_count)
 ```
 
 **C implementation:** [mpack-writer.c:1202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1202)
@@ -10425,7 +10425,7 @@ void mpack_start_ext ( mpack_writer_t * writer , int8_t exttype , uint32_t count
 **Call shape [`mpack_start_ext`](../document.lm2#L5368):**
 
 ```lm2
-document\binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
+document.binary\mpack\mpack_start_ext(input_writer input_exttype input_count)
 ```
 
 <details>
@@ -10466,7 +10466,7 @@ void mpack_start_map ( mpack_writer_t * writer , uint32_t count )
 **Call shape [`mpack_start_map`](../document.lm2#L5621):**
 
 ```lm2
-document\binary\mpack\mpack_start_map(input_writer input_count)
+document.binary\mpack\mpack_start_map(input_writer input_count)
 ```
 
 <details>
@@ -10515,7 +10515,7 @@ void mpack_start_str ( mpack_writer_t * writer , uint32_t count )
 **Call shape [`mpack_start_str`](../document.lm2#L5629):**
 
 ```lm2
-document\binary\mpack\mpack_start_str(input_writer input_count)
+document.binary\mpack\mpack_start_str(input_writer input_count)
 ```
 
 <details>
@@ -10555,7 +10555,7 @@ MPACK_INLINE void mpack_store_double ( char * p , double value )
 **Call shape [`mpack_store_double`](../document.lm2#L3539):**
 
 ```lm2
-document\binary\mpack\mpack_store_double(input_p input_value)
+document.binary\mpack\mpack_store_double(input_p input_value)
 ```
 
 **Implementation in header:** [mpack-common.h:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-986) · [LMX adapter: document.lm2:3533](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3533)
@@ -10584,7 +10584,7 @@ MPACK_INLINE void mpack_store_float ( char * p , float value )
 **Call shape [`mpack_store_float`](../document.lm2#L3550):**
 
 ```lm2
-document\binary\mpack\mpack_store_float(input_p input_value)
+document.binary\mpack\mpack_store_float(input_p input_value)
 ```
 
 **Implementation in header:** [mpack-common.h:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-974) · [LMX adapter: document.lm2:3544](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3544)
@@ -10613,7 +10613,7 @@ MPACK_INLINE void mpack_store_i16 ( char * p , int16_t val )
 **Call shape [`mpack_store_i16`](../document.lm2#L3561):**
 
 ```lm2
-document\binary\mpack\mpack_store_i16(input_p input_val)
+document.binary\mpack\mpack_store_i16(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-943) · [LMX adapter: document.lm2:3555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3555)
@@ -10642,7 +10642,7 @@ MPACK_INLINE void mpack_store_i32 ( char * p , int32_t val )
 **Call shape [`mpack_store_i32`](../document.lm2#L3572):**
 
 ```lm2
-document\binary\mpack\mpack_store_i32(input_p input_val)
+document.binary\mpack\mpack_store_i32(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-944) · [LMX adapter: document.lm2:3566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3566)
@@ -10671,7 +10671,7 @@ MPACK_INLINE void mpack_store_i64 ( char * p , int64_t val )
 **Call shape [`mpack_store_i64`](../document.lm2#L3583):**
 
 ```lm2
-document\binary\mpack\mpack_store_i64(input_p input_val)
+document.binary\mpack\mpack_store_i64(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:945](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-945) · [LMX adapter: document.lm2:3577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3577)
@@ -10700,7 +10700,7 @@ MPACK_INLINE void mpack_store_i8 ( char * p , int8_t val )
 **Call shape [`mpack_store_i8`](../document.lm2#L3594):**
 
 ```lm2
-document\binary\mpack\mpack_store_i8(input_p input_val)
+document.binary\mpack\mpack_store_i8(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-942) · [LMX adapter: document.lm2:3588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3588)
@@ -10729,7 +10729,7 @@ MPACK_INLINE void mpack_store_u16 ( char * p , uint16_t val )
 **Call shape [`mpack_store_u16`](../document.lm2#L3605):**
 
 ```lm2
-document\binary\mpack\mpack_store_u16(input_p input_val)
+document.binary\mpack\mpack_store_u16(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-897) · [LMX adapter: document.lm2:3599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3599)
@@ -10758,7 +10758,7 @@ MPACK_INLINE void mpack_store_u32 ( char * p , uint32_t val )
 **Call shape [`mpack_store_u32`](../document.lm2#L3616):**
 
 ```lm2
-document\binary\mpack\mpack_store_u32(input_p input_val)
+document.binary\mpack\mpack_store_u32(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-908) · [LMX adapter: document.lm2:3610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3610)
@@ -10787,7 +10787,7 @@ MPACK_INLINE void mpack_store_u64 ( char * p , uint64_t val )
 **Call shape [`mpack_store_u64`](../document.lm2#L3627):**
 
 ```lm2
-document\binary\mpack\mpack_store_u64(input_p input_val)
+document.binary\mpack\mpack_store_u64(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-921) · [LMX adapter: document.lm2:3621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3621)
@@ -10816,7 +10816,7 @@ MPACK_INLINE void mpack_store_u8 ( char * p , uint8_t val )
 **Call shape [`mpack_store_u8`](../document.lm2#L3638):**
 
 ```lm2
-document\binary\mpack\mpack_store_u8(input_p input_val)
+document.binary\mpack\mpack_store_u8(input_p input_val)
 ```
 
 **Implementation in header:** [mpack-common.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-892) · [LMX adapter: document.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-3632)
@@ -10849,7 +10849,7 @@ bool mpack_str_check_no_null ( const char * str , size_t bytes )
 **Call shape [`mpack_str_check_no_null`](../document.lm2#L2979):**
 
 ```lm2
-document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
+document.binary\mpack\mpack_str_check_no_null(input_str input_bytes)
 ```
 
 **C implementation:** [mpack-common.c:699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-699)
@@ -10879,7 +10879,7 @@ size_t mpack_strlen ( const char * s )
 **Call shape [`mpack_strlen`](../document.lm2#L2883):**
 
 ```lm2
-document\binary\mpack\mpack_strlen(input_s)
+document.binary\mpack\mpack_strlen(input_s)
 ```
 
 **C implementation:** [mpack-platform.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-platform.c&lang=en#line-193)
@@ -10909,7 +10909,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_array ( int32_t count )
 **Call shape [`mpack_tag_array`](../document.lm2#L2913):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array(input_count)
+document.binary\mpack\mpack_tag_array(input_count)
 ```
 
 <details>
@@ -10948,7 +10948,7 @@ MPACK_INLINE uint32_t mpack_tag_array_count ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_array_count`](../document.lm2#L6527):**
 
 ```lm2
-document\binary\mpack\mpack_tag_array_count(input_tag)
+document.binary\mpack\mpack_tag_array_count(input_tag)
 ```
 
 <details>
@@ -10988,7 +10988,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bin ( int32_t length )
 **Call shape [`mpack_tag_bin`](../document.lm2#L2927):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin(input_length)
+document.binary\mpack\mpack_tag_bin(input_length)
 ```
 
 <details>
@@ -11027,7 +11027,7 @@ MPACK_INLINE uint32_t mpack_tag_bin_length ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_bin_length`](../document.lm2#L6533):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bin_length(input_tag)
+document.binary\mpack\mpack_tag_bin_length(input_tag)
 ```
 
 <details>
@@ -11067,7 +11067,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_bool ( bool value )
 **Call shape [`mpack_tag_bool`](../document.lm2#L6114):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool(input_value)
+document.binary\mpack\mpack_tag_bool(input_value)
 ```
 
 <details>
@@ -11106,7 +11106,7 @@ MPACK_INLINE bool mpack_tag_bool_value ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_bool_value`](../document.lm2#L6517):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bool_value(input_tag)
+document.binary\mpack\mpack_tag_bool_value(input_tag)
 ```
 
 <details>
@@ -11146,7 +11146,7 @@ MPACK_INLINE uint32_t mpack_tag_bytes ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_bytes`](../document.lm2#L6539):**
 
 ```lm2
-document\binary\mpack\mpack_tag_bytes(input_tag)
+document.binary\mpack\mpack_tag_bytes(input_tag)
 ```
 
 <a id="worked-capi_11dc1d7811d71460"></a>
@@ -11155,7 +11155,7 @@ document\binary\mpack\mpack_tag_bytes(input_tag)
 Compare the result of `mpack_tag_bytes` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint32_t document\binary\mpack\mpack_tag_bytes(tag)
+measured :uint32_t document.binary\mpack\mpack_tag_bytes(tag)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -11204,7 +11204,7 @@ int mpack_tag_cmp ( mpack_tag_t left , mpack_tag_t right )
 **Call shape [`mpack_tag_cmp`](../document.lm2#L6081):**
 
 ```lm2
-document\binary\mpack\mpack_tag_cmp(input_left input_right)
+document.binary\mpack\mpack_tag_cmp(input_left input_right)
 ```
 
 <details>
@@ -11250,7 +11250,7 @@ void mpack_tag_debug_describe ( mpack_tag_t tag , char * buffer , size_t buffer_
 **Call shape [`mpack_tag_debug_describe`](../document.lm2#L3441):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
+document.binary\mpack\mpack_tag_debug_describe(input_tag input_buffer input_buffer_size)
 ```
 
 <details>
@@ -11292,7 +11292,7 @@ void mpack_tag_debug_pseudo_json ( mpack_tag_t tag , char * buffer , size_t buff
 **Call shape [`mpack_tag_debug_pseudo_json`](../document.lm2#L3459):**
 
 ```lm2
-document\binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
+document.binary\mpack\mpack_tag_debug_pseudo_json(input_tag input_buffer input_buffer_size input_prefix input_prefix_size)
 ```
 
 <details>
@@ -11333,7 +11333,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_double ( double value )
 **Call shape [`mpack_tag_double`](../document.lm2#L2893):**
 
 ```lm2
-document\binary\mpack\mpack_tag_double(input_value)
+document.binary\mpack\mpack_tag_double(input_value)
 ```
 
 <details>
@@ -11373,7 +11373,7 @@ MPACK_INLINE bool mpack_tag_equal ( mpack_tag_t left , mpack_tag_t right )
 **Call shape [`mpack_tag_equal`](../document.lm2#L6093):**
 
 ```lm2
-document\binary\mpack\mpack_tag_equal(input_left input_right)
+document.binary\mpack\mpack_tag_equal(input_left input_right)
 ```
 
 <details>
@@ -11421,7 +11421,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_ext ( int8_t exttype , int32_t length )
 **Call shape [`mpack_tag_ext`](../document.lm2#L3068):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext(input_exttype input_length)
+document.binary\mpack\mpack_tag_ext(input_exttype input_length)
 ```
 
 <details>
@@ -11460,7 +11460,7 @@ MPACK_INLINE int8_t mpack_tag_ext_exttype ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_ext_exttype`](../document.lm2#L6497):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_exttype(input_tag)
+document.binary\mpack\mpack_tag_ext_exttype(input_tag)
 ```
 
 <details>
@@ -11504,7 +11504,7 @@ MPACK_INLINE uint32_t mpack_tag_ext_length ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_ext_length`](../document.lm2#L6545):**
 
 ```lm2
-document\binary\mpack\mpack_tag_ext_length(input_tag)
+document.binary\mpack\mpack_tag_ext_length(input_tag)
 ```
 
 <details>
@@ -11544,7 +11544,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_false ( void )
 **Call shape [`mpack_tag_false`](../document.lm2#L6129):**
 
 ```lm2
-document\binary\mpack\mpack_tag_false()
+document.binary\mpack\mpack_tag_false()
 ```
 
 <details>
@@ -11581,7 +11581,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_float ( float value )
 **Call shape [`mpack_tag_float`](../document.lm2#L2903):**
 
 ```lm2
-document\binary\mpack\mpack_tag_float(input_value)
+document.binary\mpack\mpack_tag_float(input_value)
 ```
 
 <details>
@@ -11618,7 +11618,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_int ( int64_t value )
 **Call shape [`mpack_tag_int`](../document.lm2#L2942):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int(input_value)
+document.binary\mpack\mpack_tag_int(input_value)
 ```
 
 <details>
@@ -11657,7 +11657,7 @@ MPACK_INLINE int64_t mpack_tag_int_value ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_int_value`](../document.lm2#L6487):**
 
 ```lm2
-document\binary\mpack\mpack_tag_int_value(input_tag)
+document.binary\mpack\mpack_tag_int_value(input_tag)
 ```
 
 <details>
@@ -11704,7 +11704,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_array ( uint32_t count )
 **Call shape [`mpack_tag_make_array`](../document.lm2#L6824):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_array(input_count)
+document.binary\mpack\mpack_tag_make_array(input_count)
 ```
 
 **Implementation in header:** [mpack-common.h:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-374) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6818)
@@ -11736,7 +11736,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bin ( uint32_t length )
 **Call shape [`mpack_tag_make_bin`](../document.lm2#L6840):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bin(input_length)
+document.binary\mpack\mpack_tag_make_bin(input_length)
 ```
 
 **Implementation in header:** [mpack-common.h:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-398) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6834)
@@ -11768,7 +11768,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_bool ( bool value )
 **Call shape [`mpack_tag_make_bool`](../document.lm2#L6120):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_bool(input_value)
+document.binary\mpack\mpack_tag_make_bool(input_value)
 ```
 
 **Implementation in header:** [mpack-common.h:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-306) · [LMX adapter: document.lm2:6109](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6109)
@@ -11801,7 +11801,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_ext ( int8_t exttype , uint32_t length )
 **Call shape [`mpack_tag_make_ext`](../document.lm2#L3081):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_ext(input_exttype input_length)
+document.binary\mpack\mpack_tag_make_ext(input_exttype input_length)
 ```
 
 <details>
@@ -11838,7 +11838,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_false ( void )
 **Call shape [`mpack_tag_make_false`](../document.lm2#L6135):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_false()
+document.binary\mpack\mpack_tag_make_false()
 ```
 
 **Implementation in header:** [mpack-common.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-322) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -11870,7 +11870,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_int ( int64_t value )
 **Call shape [`mpack_tag_make_int`](../document.lm2#L2948):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_int(input_value)
+document.binary\mpack\mpack_tag_make_int(input_value)
 ```
 
 **Implementation in header:** [mpack-common.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-330) · [LMX adapter: document.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2937)
@@ -11902,7 +11902,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_map ( uint32_t count )
 **Call shape [`mpack_tag_make_map`](../document.lm2#L6830):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_map(input_count)
+document.binary\mpack\mpack_tag_make_map(input_count)
 ```
 
 **Implementation in header:** [mpack-common.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-382) · [LMX adapter: document.lm2:6818](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6818)
@@ -11932,7 +11932,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_nil ( void )
 **Call shape [`mpack_tag_make_nil`](../document.lm2#L6141):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_nil()
+document.binary\mpack\mpack_tag_make_nil()
 ```
 
 **Implementation in header:** [mpack-common.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-299) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -12016,7 +12016,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_str ( uint32_t length )
 **Call shape [`mpack_tag_make_str`](../document.lm2#L6846):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_str(input_length)
+document.binary\mpack\mpack_tag_make_str(input_length)
 ```
 
 **Implementation in header:** [mpack-common.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-390) · [LMX adapter: document.lm2:6834](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6834)
@@ -12046,7 +12046,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_true ( void )
 **Call shape [`mpack_tag_make_true`](../document.lm2#L6147):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_true()
+document.binary\mpack\mpack_tag_make_true()
 ```
 
 **Implementation in header:** [mpack-common.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-314) · [LMX adapter: document.lm2:6124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6124)
@@ -12078,7 +12078,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_make_uint ( uint64_t value )
 **Call shape [`mpack_tag_make_uint`](../document.lm2#L6868):**
 
 ```lm2
-document\binary\mpack\mpack_tag_make_uint(input_value)
+document.binary\mpack\mpack_tag_make_uint(input_value)
 ```
 
 **Implementation in header:** [mpack-common.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-338) · [LMX adapter: document.lm2:6862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6862)
@@ -12108,7 +12108,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_map ( int32_t count )
 **Call shape [`mpack_tag_map`](../document.lm2#L2918):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map(input_count)
+document.binary\mpack\mpack_tag_map(input_count)
 ```
 
 <details>
@@ -12147,7 +12147,7 @@ MPACK_INLINE uint32_t mpack_tag_map_count ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_map_count`](../document.lm2#L6551):**
 
 ```lm2
-document\binary\mpack\mpack_tag_map_count(input_tag)
+document.binary\mpack\mpack_tag_map_count(input_tag)
 ```
 
 <details>
@@ -12185,7 +12185,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_nil ( void )
 **Call shape [`mpack_tag_nil`](../document.lm2#L6152):**
 
 ```lm2
-document\binary\mpack\mpack_tag_nil()
+document.binary\mpack\mpack_tag_nil()
 ```
 
 <details>
@@ -12270,7 +12270,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_str ( int32_t length )
 **Call shape [`mpack_tag_str`](../document.lm2#L2932):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str(input_length)
+document.binary\mpack\mpack_tag_str(input_length)
 ```
 
 <details>
@@ -12309,7 +12309,7 @@ MPACK_INLINE uint32_t mpack_tag_str_length ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_str_length`](../document.lm2#L6557):**
 
 ```lm2
-document\binary\mpack\mpack_tag_str_length(input_tag)
+document.binary\mpack\mpack_tag_str_length(input_tag)
 ```
 
 <details>
@@ -12347,7 +12347,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_true ( void )
 **Call shape [`mpack_tag_true`](../document.lm2#L6157):**
 
 ```lm2
-document\binary\mpack\mpack_tag_true()
+document.binary\mpack\mpack_tag_true()
 ```
 
 <details>
@@ -12386,7 +12386,7 @@ MPACK_INLINE mpack_type_t mpack_tag_type ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_type`](../document.lm2#L6507):**
 
 ```lm2
-document\binary\mpack\mpack_tag_type(input_tag)
+document.binary\mpack\mpack_tag_type(input_tag)
 ```
 
 **Implementation in header:** [mpack-common.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-432) · [LMX adapter: document.lm2:6501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6501)
@@ -12416,7 +12416,7 @@ MPACK_INLINE mpack_tag_t mpack_tag_uint ( uint64_t value )
 **Call shape [`mpack_tag_uint`](../document.lm2#L6873):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint(input_value)
+document.binary\mpack\mpack_tag_uint(input_value)
 ```
 
 <details>
@@ -12455,7 +12455,7 @@ MPACK_INLINE uint64_t mpack_tag_uint_value ( mpack_tag_t * tag )
 **Call shape [`mpack_tag_uint_value`](../document.lm2#L6567):**
 
 ```lm2
-document\binary\mpack\mpack_tag_uint_value(input_tag)
+document.binary\mpack\mpack_tag_uint_value(input_tag)
 ```
 
 <details>
@@ -12502,7 +12502,7 @@ mpack_error_t mpack_track_bytes ( mpack_track_t * track , bool read , size_t cou
 **Call shape [`mpack_track_bytes`](../document.lm2#L4904):**
 
 ```lm2
-document\binary\mpack\mpack_track_bytes(input_track input_read input_count)
+document.binary\mpack\mpack_track_bytes(input_track input_read input_count)
 ```
 
 **C implementation:** [mpack-common.c:528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-528)
@@ -12532,7 +12532,7 @@ mpack_error_t mpack_track_check_empty ( mpack_track_t * track )
 **Call shape [`mpack_track_check_empty`](../document.lm2#L6577):**
 
 ```lm2
-document\binary\mpack\mpack_track_check_empty(input_track)
+document.binary\mpack\mpack_track_check_empty(input_track)
 ```
 
 **C implementation:** [mpack-common.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-581)
@@ -12563,7 +12563,7 @@ mpack_error_t mpack_track_destroy ( mpack_track_t * track , bool cancel )
 **Call shape [`mpack_track_destroy`](../document.lm2#L4873):**
 
 ```lm2
-document\binary\mpack\mpack_track_destroy(input_track input_cancel)
+document.binary\mpack\mpack_track_destroy(input_track input_cancel)
 ```
 
 **C implementation:** [mpack-common.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-589)
@@ -12594,7 +12594,7 @@ mpack_error_t mpack_track_element ( mpack_track_t * track , bool read )
 **Call shape [`mpack_track_element`](../document.lm2#L4884):**
 
 ```lm2
-document\binary\mpack\mpack_track_element(input_track input_read)
+document.binary\mpack\mpack_track_element(input_track input_read)
 ```
 
 **C implementation:** [mpack-common.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-508)
@@ -12624,7 +12624,7 @@ mpack_error_t mpack_track_grow ( mpack_track_t * track )
 **Call shape [`mpack_track_grow`](../document.lm2#L6582):**
 
 ```lm2
-document\binary\mpack\mpack_track_grow(input_track)
+document.binary\mpack\mpack_track_grow(input_track)
 ```
 
 **C implementation:** [mpack-common.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-376)
@@ -12656,7 +12656,7 @@ mpack_error_t mpack_track_init ( mpack_track_t * track )
 **Call shape [`mpack_track_init`](../document.lm2#L6589):**
 
 ```lm2
-document\binary\mpack\mpack_track_init(input_track)
+document.binary\mpack\mpack_track_init(input_track)
 ```
 
 **C implementation:** [mpack-common.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-367)
@@ -12687,7 +12687,7 @@ mpack_error_t mpack_track_peek_element ( mpack_track_t * track , bool read )
 **Call shape [`mpack_track_peek_element`](../document.lm2#L4890):**
 
 ```lm2
-document\binary\mpack\mpack_track_peek_element(input_track input_read)
+document.binary\mpack\mpack_track_peek_element(input_track input_read)
 ```
 
 **C implementation:** [mpack-common.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-483)
@@ -12718,7 +12718,7 @@ mpack_error_t mpack_track_pop ( mpack_track_t * track , mpack_type_t type )
 **Call shape [`mpack_track_pop`](../document.lm2#L4833):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop(input_track input_type)
+document.binary\mpack\mpack_track_pop(input_track input_type)
 ```
 
 **C implementation:** [mpack-common.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-475)
@@ -12749,7 +12749,7 @@ mpack_error_t mpack_track_pop_builder ( mpack_track_t * track , mpack_type_t typ
 **Call shape [`mpack_track_pop_builder`](../document.lm2#L4839):**
 
 ```lm2
-document\binary\mpack\mpack_track_pop_builder(input_track input_type)
+document.binary\mpack\mpack_track_pop_builder(input_track input_type)
 ```
 
 **C implementation:** [mpack-common.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-479)
@@ -12781,7 +12781,7 @@ mpack_error_t mpack_track_push ( mpack_track_t * track , mpack_type_t type , uin
 **Call shape [`mpack_track_push`](../document.lm2#L4860):**
 
 ```lm2
-document\binary\mpack\mpack_track_push(input_track input_type input_count)
+document.binary\mpack\mpack_track_push(input_track input_type input_count)
 ```
 
 **C implementation:** [mpack-common.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-392)
@@ -12814,7 +12814,7 @@ mpack_error_t mpack_track_push_builder ( mpack_track_t * track , mpack_type_t ty
 **Call shape [`mpack_track_push_builder`](../document.lm2#L4846):**
 
 ```lm2
-document\binary\mpack\mpack_track_push_builder(input_track input_type)
+document.binary\mpack\mpack_track_push_builder(input_track input_type)
 ```
 
 **C implementation:** [mpack-common.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-413)
@@ -12846,7 +12846,7 @@ mpack_error_t mpack_track_str_bytes_all ( mpack_track_t * track , bool read , si
 **Call shape [`mpack_track_str_bytes_all`](../document.lm2#L4911):**
 
 ```lm2
-document\binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
+document.binary\mpack\mpack_track_str_bytes_all(input_track input_read input_count)
 ```
 
 **C implementation:** [mpack-common.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-561)
@@ -12878,7 +12878,7 @@ MPACK_INLINE void * mpack_tree_context ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_context`](../document.lm2#L6646):**
 
 ```lm2
-document\binary\mpack\mpack_tree_context(input_tree)
+document.binary\mpack\mpack_tree_context(input_tree)
 ```
 
 <details>
@@ -12918,7 +12918,7 @@ mpack_error_t mpack_tree_destroy ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_destroy`](../document.lm2#L6600):**
 
 ```lm2
-document\binary\mpack\mpack_tree_destroy(input_tree)
+document.binary\mpack\mpack_tree_destroy(input_tree)
 ```
 
 **C implementation:** [mpack-node.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1218)
@@ -12950,7 +12950,7 @@ MPACK_INLINE mpack_error_t mpack_tree_error ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_error`](../document.lm2#L6606):**
 
 ```lm2
-document\binary\mpack\mpack_tree_error(input_tree)
+document.binary\mpack\mpack_tree_error(input_tree)
 ```
 
 **Implementation in header:** [mpack-node.h:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-508) · [LMX adapter: document.lm2:6594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6594)
@@ -12981,7 +12981,7 @@ void mpack_tree_flag_error ( mpack_tree_t * tree , mpack_error_t error )
 **Call shape [`mpack_tree_flag_error`](../document.lm2#L4985):**
 
 ```lm2
-document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
+document.binary\mpack\mpack_tree_flag_error(input_tree input_error)
 ```
 
 <details>
@@ -13024,7 +13024,7 @@ MPACK_INLINE void mpack_tree_init ( mpack_tree_t * tree , const char * data , si
 **Call shape [`mpack_tree_init`](../document.lm2#L4925):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
+document.binary\mpack\mpack_tree_init(input_tree input_data input_length)
 ```
 
 <details>
@@ -13063,7 +13063,7 @@ void mpack_tree_init_data ( mpack_tree_t * tree , const char * data , size_t len
 **Call shape [`mpack_tree_init_data`](../document.lm2#L4933):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
+document.binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
 ```
 
 <details>
@@ -13108,7 +13108,7 @@ void mpack_tree_init_error ( mpack_tree_t * tree , mpack_error_t error )
 **Call shape [`mpack_tree_init_error`](../document.lm2#L4993):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_error(input_tree input_error)
+document.binary\mpack\mpack_tree_init_error(input_tree input_error)
 ```
 
 **C implementation:** [mpack-node.c:1063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=en#line-1063)
@@ -13140,7 +13140,7 @@ MPACK_INLINE void mpack_tree_init_file ( mpack_tree_t * tree , const char * file
 **Call shape [`mpack_tree_init_file`](../document.lm2#L4946):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
+document.binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
 ```
 
 <details>
@@ -13179,7 +13179,7 @@ void mpack_tree_init_filename ( mpack_tree_t * tree , const char * filename , si
 **Call shape [`mpack_tree_init_filename`](../document.lm2#L4955):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
+document.binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
 ```
 
 <details>
@@ -13221,7 +13221,7 @@ void mpack_tree_init_pool ( mpack_tree_t * tree , const char * data , size_t len
 **Call shape [`mpack_tree_init_pool`](../document.lm2#L4973):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
+document.binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
 ```
 
 <details>
@@ -13266,7 +13266,7 @@ void mpack_tree_init_stdfile ( mpack_tree_t * tree , FILE * stdfile , size_t max
 **Call shape [`mpack_tree_init_stdfile`](../document.lm2#L5064):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
+document.binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
 ```
 
 <details>
@@ -13314,7 +13314,7 @@ void mpack_tree_init_stream ( mpack_tree_t * tree , mpack_tree_read_t read_fn , 
 **Call shape [`mpack_tree_init_stream`](../document.lm2#L5022):**
 
 ```lm2
-document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
+document.binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
 ```
 
 <details>
@@ -13367,7 +13367,7 @@ MPACK_INLINE mpack_node_t mpack_tree_missing_node ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_missing_node`](../document.lm2#L6615):**
 
 ```lm2
-document\binary\mpack\mpack_tree_missing_node(input_tree)
+document.binary\mpack\mpack_tree_missing_node(input_tree)
 ```
 
 **Implementation in header:** [mpack-node.h:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-292) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6610)
@@ -13397,7 +13397,7 @@ MPACK_INLINE mpack_node_t mpack_tree_nil_node ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_nil_node`](../document.lm2#L6620):**
 
 ```lm2
-document\binary\mpack\mpack_tree_nil_node(input_tree)
+document.binary\mpack\mpack_tree_nil_node(input_tree)
 ```
 
 **Implementation in header:** [mpack-node.h:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=en#line-288) · [LMX adapter: document.lm2:6610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6610)
@@ -13427,7 +13427,7 @@ void mpack_tree_parse ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_parse`](../document.lm2#L6665):**
 
 ```lm2
-document\binary\mpack\mpack_tree_parse(input_tree)
+document.binary\mpack\mpack_tree_parse(input_tree)
 ```
 
 <details>
@@ -13478,7 +13478,7 @@ mpack_node_t mpack_tree_root ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_root`](../document.lm2#L6626):**
 
 ```lm2
-document\binary\mpack\mpack_tree_root(input_tree)
+document.binary\mpack\mpack_tree_root(input_tree)
 ```
 
 <details>
@@ -13520,7 +13520,7 @@ MPACK_INLINE void mpack_tree_set_context ( mpack_tree_t * tree , void * context 
 **Call shape [`mpack_tree_set_context`](../document.lm2#L5046):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_context(input_tree input_context)
+document.binary\mpack\mpack_tree_set_context(input_tree input_context)
 ```
 
 <details>
@@ -13558,7 +13558,7 @@ MPACK_INLINE void mpack_tree_set_error_handler ( mpack_tree_t * tree , mpack_tre
 **Call shape [`mpack_tree_set_error_handler`](../document.lm2#L5005):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
+document.binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
 ```
 
 <details>
@@ -13603,7 +13603,7 @@ void mpack_tree_set_limits ( mpack_tree_t * tree , size_t max_message_size , siz
 **Call shape [`mpack_tree_set_limits`](../document.lm2#L5091):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
+document.binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
 ```
 
 <details>
@@ -13647,7 +13647,7 @@ MPACK_INLINE void mpack_tree_set_teardown ( mpack_tree_t * tree , mpack_tree_tea
 **Call shape [`mpack_tree_set_teardown`](../document.lm2#L5034):**
 
 ```lm2
-document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
+document.binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
 ```
 
 <details>
@@ -13687,7 +13687,7 @@ MPACK_INLINE size_t mpack_tree_size ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_size`](../document.lm2#L6656):**
 
 ```lm2
-document\binary\mpack\mpack_tree_size(input_tree)
+document.binary\mpack\mpack_tree_size(input_tree)
 ```
 
 <a id="worked-capi_a5ac14d4475c244a"></a>
@@ -13696,7 +13696,7 @@ document\binary\mpack\mpack_tree_size(input_tree)
 Compare the result of `mpack_tree_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\binary\mpack\mpack_tree_size(tree)
+measured :size_t document.binary\mpack\mpack_tree_size(tree)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -13743,7 +13743,7 @@ bool mpack_tree_try_parse ( mpack_tree_t * tree )
 **Call shape [`mpack_tree_try_parse`](../document.lm2#L6636):**
 
 ```lm2
-document\binary\mpack\mpack_tree_try_parse(input_tree)
+document.binary\mpack\mpack_tree_try_parse(input_tree)
 ```
 
 <details>
@@ -13798,7 +13798,7 @@ const char * mpack_type_to_string ( mpack_type_t type )
 **Call shape [`mpack_type_to_string`](../document.lm2#L6104):**
 
 ```lm2
-document\binary\mpack\mpack_type_to_string(input_type)
+document.binary\mpack\mpack_type_to_string(input_type)
 ```
 
 **C implementation:** [mpack-common.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-52)
@@ -13831,7 +13831,7 @@ bool mpack_utf8_check ( const char * str , size_t bytes )
 **Call shape [`mpack_utf8_check`](../document.lm2#L2986):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check(input_str input_bytes)
+document.binary\mpack\mpack_utf8_check(input_str input_bytes)
 ```
 
 **C implementation:** [mpack-common.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-691)
@@ -13864,7 +13864,7 @@ bool mpack_utf8_check_no_null ( const char * str , size_t bytes )
 **Call shape [`mpack_utf8_check_no_null`](../document.lm2#L2993):**
 
 ```lm2
-document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
+document.binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
 ```
 
 **C implementation:** [mpack-common.c:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=en#line-695)
@@ -13897,7 +13897,7 @@ MPACK_EXTERN_C_END MPACK_INLINE void mpack_write ( mpack_writer_t * writer , int
 **Call shape [`mpack_write`](../document.lm2#L5326):**
 
 ```lm2
-document\binary\mpack\mpack_write(input_writer input_value)
+document.binary\mpack\mpack_write(input_writer input_value)
 ```
 
 <details>
@@ -13946,7 +13946,7 @@ void mpack_write_bin ( mpack_writer_t * writer , const char * data , uint32_t co
 **Call shape [`mpack_write_bin`](../document.lm2#L5200):**
 
 ```lm2
-document\binary\mpack\mpack_write_bin(input_writer input_data input_count)
+document.binary\mpack\mpack_write_bin(input_writer input_data input_count)
 ```
 
 <details>
@@ -13980,20 +13980,20 @@ MpackBinary:
     run:
         payloadBytes :[]char "A\0B!\0"
         const: payload :@char @payloadBytes[0]
-        writer :document\binary\mpack\mpack_writer_t
-        tree :document\binary\mpack\mpack_tree_t
+        writer :document.binary\mpack\mpack_writer_t
+        tree :document.binary\mpack\mpack_tree_t
         data :@char 0
         bytes :size_t 0
-        document\binary\mpack_writer_init_growable(@writer, @data, @bytes)
-        document\binary\mpack_write_bin(@writer, payload, 4)
-        Standard\assert(document\binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
-        document\binary\mpack_tree_init_data(@tree, data, bytes)
-        document\binary\mpack_tree_parse(@tree)
-        Standard\assert(document\binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
-        value :document\binary\mpack\mpack_node_t document\binary\mpack_tree_root(@tree)
-        Standard\assert(document\binary\mpack_node_bin_size(value) = 4)
-        Standard\assert(Standard\memcmp(document\binary\mpack_node_bin_data(value), payload, 4) = 0)
-        Standard\assert(document\binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
+        document.binary\mpack_writer_init_growable(@writer, @data, @bytes)
+        document.binary\mpack_write_bin(@writer, payload, 4)
+        Standard\assert(document.binary\mpack_writer_destroy(@writer) = MpackNative\mpack_ok())
+        document.binary\mpack_tree_init_data(@tree, data, bytes)
+        document.binary\mpack_tree_parse(@tree)
+        Standard\assert(document.binary\mpack_tree_error(@tree) = MpackNative\mpack_ok())
+        value :document.binary\mpack\mpack_node_t document.binary\mpack_tree_root(@tree)
+        Standard\assert(document.binary\mpack_node_bin_size(value) = 4)
+        Standard\assert(Standard\memcmp(document.binary\mpack_node_bin_data(value), payload, 4) = 0)
+        Standard\assert(document.binary\mpack_tree_destroy(@tree) = MpackNative\mpack_ok())
         Standard\free(data)
         Standard\puts("binary bytes: 4, zero preserved")
         return: 0
@@ -14025,7 +14025,7 @@ void mpack_write_bool ( mpack_writer_t * writer , bool value )
 **Call shape [`mpack_write_bool`](../document.lm2#L5515):**
 
 ```lm2
-document\binary\mpack\mpack_write_bool(input_writer input_value)
+document.binary\mpack\mpack_write_bool(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-648)
@@ -14057,7 +14057,7 @@ void mpack_write_bytes ( mpack_writer_t * writer , const char * data , size_t co
 **Call shape [`mpack_write_bytes`](../document.lm2#L5186):**
 
 ```lm2
-document\binary\mpack\mpack_write_bytes(input_writer input_data input_count)
+document.binary\mpack\mpack_write_bytes(input_writer input_data input_count)
 ```
 
 <details>
@@ -14111,7 +14111,7 @@ void mpack_write_cstr ( mpack_writer_t * writer , const char * cstr )
 **Call shape [`mpack_write_cstr`](../document.lm2#L5103):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr(input_writer input_cstr)
+document.binary\mpack\mpack_write_cstr(input_writer input_cstr)
 ```
 
 <details>
@@ -14155,7 +14155,7 @@ void mpack_write_cstr_or_nil ( mpack_writer_t * writer , const char * cstr )
 **Call shape [`mpack_write_cstr_or_nil`](../document.lm2#L5111):**
 
 ```lm2
-document\binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
+document.binary\mpack\mpack_write_cstr_or_nil(input_writer input_cstr)
 ```
 
 <details>
@@ -14199,7 +14199,7 @@ void mpack_write_double ( mpack_writer_t * writer , double value )
 **Call shape [`mpack_write_double`](../document.lm2#L5233):**
 
 ```lm2
-document\binary\mpack\mpack_write_double(input_writer input_value)
+document.binary\mpack\mpack_write_double(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1084)
@@ -14232,7 +14232,7 @@ void mpack_write_ext ( mpack_writer_t * writer , int8_t exttype , const char * d
 **Call shape [`mpack_write_ext`](../document.lm2#L5353):**
 
 ```lm2
-document\binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
+document.binary\mpack\mpack_write_ext(input_writer input_exttype input_data input_count)
 ```
 
 <details>
@@ -14277,7 +14277,7 @@ void mpack_write_false ( mpack_writer_t * writer )
 **Call shape [`mpack_write_false`](../document.lm2#L6767):**
 
 ```lm2
-document\binary\mpack\mpack_write_false(input_writer)
+document.binary\mpack\mpack_write_false(input_writer)
 ```
 
 **C implementation:** [mpack-writer.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-656)
@@ -14308,7 +14308,7 @@ void mpack_write_float ( mpack_writer_t * writer , float value )
 **Call shape [`mpack_write_float`](../document.lm2#L5245):**
 
 ```lm2
-document\binary\mpack\mpack_write_float(input_writer input_value)
+document.binary\mpack\mpack_write_float(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1072)
@@ -14339,7 +14339,7 @@ void mpack_write_i16 ( mpack_writer_t * writer , int16_t value )
 **Call shape [`mpack_write_i16`](../document.lm2#L5257):**
 
 ```lm2
-document\binary\mpack\mpack_write_i16(input_writer input_value)
+document.binary\mpack\mpack_write_i16(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-986)
@@ -14370,7 +14370,7 @@ void mpack_write_i32 ( mpack_writer_t * writer , int32_t value )
 **Call shape [`mpack_write_i32`](../document.lm2#L5269):**
 
 ```lm2
-document\binary\mpack\mpack_write_i32(input_writer input_value)
+document.binary\mpack\mpack_write_i32(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1008)
@@ -14401,7 +14401,7 @@ void mpack_write_i64 ( mpack_writer_t * writer , int64_t value )
 **Call shape [`mpack_write_i64`](../document.lm2#L5292):**
 
 ```lm2
-document\binary\mpack\mpack_write_i64(input_writer input_value)
+document.binary\mpack\mpack_write_i64(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1034)
@@ -14432,7 +14432,7 @@ void mpack_write_i8 ( mpack_writer_t * writer , int8_t value )
 **Call shape [`mpack_write_i8`](../document.lm2#L5337):**
 
 ```lm2
-document\binary\mpack\mpack_write_i8(input_writer input_value)
+document.binary\mpack\mpack_write_i8(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-972)
@@ -14463,7 +14463,7 @@ MPACK_INLINE void mpack_write_int ( mpack_writer_t * writer , int64_t value )
 **Call shape [`mpack_write_int`](../document.lm2#L5299):**
 
 ```lm2
-document\binary\mpack\mpack_write_int(input_writer input_value)
+document.binary\mpack\mpack_write_int(input_writer input_value)
 ```
 
 **Implementation in header:** [mpack-writer.h:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-572) · [LMX adapter: document.lm2:5285](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5285)
@@ -14495,7 +14495,7 @@ MPACK_INLINE void mpack_write_kv ( mpack_writer_t * writer , const char * key , 
 **Call shape [`mpack_write_kv`](../document.lm2#L5158):**
 
 ```lm2
-document\binary\mpack\mpack_write_kv(input_writer input_key input_value)
+document.binary\mpack\mpack_write_kv(input_writer input_key input_value)
 ```
 
 <details>
@@ -14542,7 +14542,7 @@ void mpack_write_nil ( mpack_writer_t * writer )
 **Call shape [`mpack_write_nil`](../document.lm2#L6773):**
 
 ```lm2
-document\binary\mpack\mpack_write_nil(input_writer)
+document.binary\mpack\mpack_write_nil(input_writer)
 ```
 
 **C implementation:** [mpack-writer.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-644)
@@ -14574,7 +14574,7 @@ void mpack_write_object_bytes ( mpack_writer_t * writer , const char * data , si
 **Call shape [`mpack_write_object_bytes`](../document.lm2#L5172):**
 
 ```lm2
-document\binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
+document.binary\mpack\mpack_write_object_bytes(input_writer input_data input_bytes)
 ```
 
 **C implementation:** [mpack-writer.c:660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-660)
@@ -14605,7 +14605,7 @@ void mpack_write_raw_double ( mpack_writer_t * writer , uint64_t raw_value )
 **Call shape [`mpack_write_raw_double`](../document.lm2#L5663):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
+document.binary\mpack\mpack_write_raw_double(input_writer input_raw_value)
 ```
 
 **C implementation:** [mpack-writer.c:1089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1089)
@@ -14636,7 +14636,7 @@ void mpack_write_raw_float ( mpack_writer_t * writer , uint32_t raw_value )
 **Call shape [`mpack_write_raw_float`](../document.lm2#L5640):**
 
 ```lm2
-document\binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
+document.binary\mpack\mpack_write_raw_float(input_writer input_raw_value)
 ```
 
 **C implementation:** [mpack-writer.c:1077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-1077)
@@ -14668,7 +14668,7 @@ void mpack_write_str ( mpack_writer_t * writer , const char * str , uint32_t len
 **Call shape [`mpack_write_str`](../document.lm2#L5213):**
 
 ```lm2
-document\binary\mpack\mpack_write_str(input_writer input_str input_length)
+document.binary\mpack\mpack_write_str(input_writer input_str input_length)
 ```
 
 <details>
@@ -14716,7 +14716,7 @@ void mpack_write_tag ( mpack_writer_t * writer , mpack_tag_t tag )
 **Call shape [`mpack_write_tag`](../document.lm2#L5400):**
 
 ```lm2
-document\binary\mpack\mpack_write_tag(input_writer input_tag)
+document.binary\mpack\mpack_write_tag(input_writer input_tag)
 ```
 
 <details>
@@ -14766,7 +14766,7 @@ void mpack_write_timestamp ( mpack_writer_t * writer , int64_t seconds , uint32_
 **Call shape [`mpack_write_timestamp`](../document.lm2#L5313):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
+document.binary\mpack\mpack_write_timestamp(input_writer input_seconds input_nanoseconds)
 ```
 
 <details>
@@ -14804,7 +14804,7 @@ MPACK_INLINE void mpack_write_timestamp_seconds ( mpack_writer_t * writer , int6
 **Call shape [`mpack_write_timestamp_seconds`](../document.lm2#L5281):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
+document.binary\mpack\mpack_write_timestamp_seconds(input_writer input_seconds)
 ```
 
 <details>
@@ -14842,7 +14842,7 @@ MPACK_INLINE void mpack_write_timestamp_struct ( mpack_writer_t * writer , mpack
 **Call shape [`mpack_write_timestamp_struct`](../document.lm2#L5412):**
 
 ```lm2
-document\binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
+document.binary\mpack\mpack_write_timestamp_struct(input_writer input_timestamp)
 ```
 
 <details>
@@ -14879,7 +14879,7 @@ void mpack_write_true ( mpack_writer_t * writer )
 **Call shape [`mpack_write_true`](../document.lm2#L6779):**
 
 ```lm2
-document\binary\mpack\mpack_write_true(input_writer)
+document.binary\mpack\mpack_write_true(input_writer)
 ```
 
 **C implementation:** [mpack-writer.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-652)
@@ -14910,7 +14910,7 @@ void mpack_write_u16 ( mpack_writer_t * writer , uint16_t value )
 **Call shape [`mpack_write_u16`](../document.lm2#L5594):**
 
 ```lm2
-document\binary\mpack\mpack_write_u16(input_writer input_value)
+document.binary\mpack\mpack_write_u16(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-924)
@@ -14941,7 +14941,7 @@ void mpack_write_u32 ( mpack_writer_t * writer , uint32_t value )
 **Call shape [`mpack_write_u32`](../document.lm2#L5651):**
 
 ```lm2
-document\binary\mpack\mpack_write_u32(input_writer input_value)
+document.binary\mpack\mpack_write_u32(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-939)
@@ -14972,7 +14972,7 @@ void mpack_write_u64 ( mpack_writer_t * writer , uint64_t value )
 **Call shape [`mpack_write_u64`](../document.lm2#L5674):**
 
 ```lm2
-document\binary\mpack\mpack_write_u64(input_writer input_value)
+document.binary\mpack\mpack_write_u64(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-956)
@@ -15003,7 +15003,7 @@ void mpack_write_u8 ( mpack_writer_t * writer , uint8_t value )
 **Call shape [`mpack_write_u8`](../document.lm2#L5693):**
 
 ```lm2
-document\binary\mpack\mpack_write_u8(input_writer input_value)
+document.binary\mpack\mpack_write_u8(input_writer input_value)
 ```
 
 **C implementation:** [mpack-writer.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-911)
@@ -15034,7 +15034,7 @@ MPACK_INLINE void mpack_write_uint ( mpack_writer_t * writer , uint64_t value )
 **Call shape [`mpack_write_uint`](../document.lm2#L5681):**
 
 ```lm2
-document\binary\mpack\mpack_write_uint(input_writer input_value)
+document.binary\mpack\mpack_write_uint(input_writer input_value)
 ```
 
 **Implementation in header:** [mpack-writer.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-589) · [LMX adapter: document.lm2:5667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-5667)
@@ -15066,7 +15066,7 @@ void mpack_write_utf8 ( mpack_writer_t * writer , const char * str , uint32_t le
 **Call shape [`mpack_write_utf8`](../document.lm2#L5221):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8(input_writer input_str input_length)
+document.binary\mpack\mpack_write_utf8(input_writer input_str input_length)
 ```
 
 <details>
@@ -15110,7 +15110,7 @@ void mpack_write_utf8_cstr ( mpack_writer_t * writer , const char * cstr )
 **Call shape [`mpack_write_utf8_cstr`](../document.lm2#L5118):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
+document.binary\mpack\mpack_write_utf8_cstr(input_writer input_cstr)
 ```
 
 <details>
@@ -15154,7 +15154,7 @@ void mpack_write_utf8_cstr_or_nil ( mpack_writer_t * writer , const char * cstr 
 **Call shape [`mpack_write_utf8_cstr_or_nil`](../document.lm2#L5126):**
 
 ```lm2
-document\binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
+document.binary\mpack\mpack_write_utf8_cstr_or_nil(input_writer input_cstr)
 ```
 
 <details>
@@ -15199,7 +15199,7 @@ MPACK_INLINE size_t mpack_writer_buffer_left ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_buffer_left`](../document.lm2#L6704):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_left(input_writer)
+document.binary\mpack\mpack_writer_buffer_left(input_writer)
 ```
 
 **Implementation in header:** [mpack-writer.h:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-492) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6697)
@@ -15231,7 +15231,7 @@ MPACK_INLINE size_t mpack_writer_buffer_size ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_buffer_size`](../document.lm2#L6711):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_size(input_writer)
+document.binary\mpack\mpack_writer_buffer_size(input_writer)
 ```
 
 <a id="worked-capi_c65c200fe1e86757"></a>
@@ -15240,7 +15240,7 @@ document\binary\mpack\mpack_writer_buffer_size(input_writer)
 Compare the result of `mpack_writer_buffer_size` with a reference value `expected` of the same type.
 
 ```lm2
-observed :size_t document\binary\mpack\mpack_writer_buffer_size(writer)
+observed :size_t document.binary\mpack\mpack_writer_buffer_size(writer)
 matches :int (observed = expected)
 ```
 
@@ -15275,7 +15275,7 @@ MPACK_INLINE size_t mpack_writer_buffer_used ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_buffer_used`](../document.lm2#L6718):**
 
 ```lm2
-document\binary\mpack\mpack_writer_buffer_used(input_writer)
+document.binary\mpack\mpack_writer_buffer_used(input_writer)
 ```
 
 **Implementation in header:** [mpack-writer.h:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.h&lang=en#line-484) · [LMX adapter: document.lm2:6697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6697)
@@ -15307,7 +15307,7 @@ MPACK_INLINE void * mpack_writer_context ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_context`](../document.lm2#L6693):**
 
 ```lm2
-document\binary\mpack\mpack_writer_context(input_writer)
+document.binary\mpack\mpack_writer_context(input_writer)
 ```
 
 <details>
@@ -15347,7 +15347,7 @@ mpack_error_t mpack_writer_destroy ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_destroy`](../document.lm2#L6677):**
 
 ```lm2
-document\binary\mpack\mpack_writer_destroy(input_writer)
+document.binary\mpack\mpack_writer_destroy(input_writer)
 ```
 
 <details>
@@ -15406,7 +15406,7 @@ MPACK_INLINE mpack_error_t mpack_writer_error ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_error`](../document.lm2#L6683):**
 
 ```lm2
-document\binary\mpack\mpack_writer_error(input_writer)
+document.binary\mpack\mpack_writer_error(input_writer)
 ```
 
 <details>
@@ -15445,7 +15445,7 @@ void mpack_writer_flag_error ( mpack_writer_t * writer , mpack_error_t error )
 **Call shape [`mpack_writer_flag_error`](../document.lm2#L5380):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flag_error(input_writer input_error)
+document.binary\mpack\mpack_writer_flag_error(input_writer input_error)
 ```
 
 <details>
@@ -15492,7 +15492,7 @@ void mpack_writer_flush_message ( mpack_writer_t * writer )
 **Call shape [`mpack_writer_flush_message`](../document.lm2#L6785):**
 
 ```lm2
-document\binary\mpack\mpack_writer_flush_message(input_writer)
+document.binary\mpack\mpack_writer_flush_message(input_writer)
 ```
 
 <details>
@@ -15544,7 +15544,7 @@ void mpack_writer_init ( mpack_writer_t * writer , char * buffer , size_t size )
 **Call shape [`mpack_writer_init`](../document.lm2#L5557):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
+document.binary\mpack\mpack_writer_init(input_writer input_buffer input_size)
 ```
 
 <details>
@@ -15585,7 +15585,7 @@ void mpack_writer_init_error ( mpack_writer_t * writer , mpack_error_t error )
 **Call shape [`mpack_writer_init_error`](../document.lm2#L5388):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_error(input_writer input_error)
+document.binary\mpack\mpack_writer_init_error(input_writer input_error)
 ```
 
 **C implementation:** [mpack-writer.c:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-139)
@@ -15616,7 +15616,7 @@ MPACK_INLINE void mpack_writer_init_file ( mpack_writer_t * writer , const char 
 **Call shape [`mpack_writer_init_file`](../document.lm2#L5137):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_file(input_writer input_filename)
+document.binary\mpack\mpack_writer_init_file(input_writer input_filename)
 ```
 
 <details>
@@ -15654,7 +15654,7 @@ void mpack_writer_init_filename ( mpack_writer_t * writer , const char * filenam
 **Call shape [`mpack_writer_init_filename`](../document.lm2#L5144):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_filename(input_writer input_filename)
+document.binary\mpack\mpack_writer_init_filename(input_writer input_filename)
 ```
 
 <details>
@@ -15694,7 +15694,7 @@ void mpack_writer_init_growable ( mpack_writer_t * writer , char * * data , size
 **Call shape [`mpack_writer_init_growable`](../document.lm2#L5571):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
+document.binary\mpack\mpack_writer_init_growable(input_writer input_data input_size)
 ```
 
 <details>
@@ -15741,7 +15741,7 @@ void mpack_writer_init_stdfile ( mpack_writer_t * writer , FILE * stdfile , bool
 **Call shape [`mpack_writer_init_stdfile`](../document.lm2#L5543):**
 
 ```lm2
-document\binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
+document.binary\mpack\mpack_writer_init_stdfile(input_writer input_stdfile input_close_when_done)
 ```
 
 <details>
@@ -15782,7 +15782,7 @@ MPACK_INLINE void mpack_writer_set_context ( mpack_writer_t * writer , void * co
 **Call shape [`mpack_writer_set_context`](../document.lm2#L5527):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_context(input_writer input_context)
+document.binary\mpack\mpack_writer_set_context(input_writer input_context)
 ```
 
 <details>
@@ -15820,7 +15820,7 @@ MPACK_INLINE void mpack_writer_set_error_handler ( mpack_writer_t * writer , mpa
 **Call shape [`mpack_writer_set_error_handler`](../document.lm2#L5479):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
+document.binary\mpack\mpack_writer_set_error_handler(input_writer input_error_fn)
 ```
 
 <details>
@@ -15864,7 +15864,7 @@ void mpack_writer_set_flush ( mpack_writer_t * writer , mpack_writer_flush_t flu
 **Call shape [`mpack_writer_set_flush`](../document.lm2#L5491):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_flush(input_writer input_flush)
+document.binary\mpack\mpack_writer_set_flush(input_writer input_flush)
 ```
 
 <details>
@@ -15908,7 +15908,7 @@ MPACK_INLINE void mpack_writer_set_teardown ( mpack_writer_t * writer , mpack_wr
 **Call shape [`mpack_writer_set_teardown`](../document.lm2#L5503):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
+document.binary\mpack\mpack_writer_set_teardown(input_writer input_teardown)
 ```
 
 <details>
@@ -15947,7 +15947,7 @@ MPACK_INLINE void mpack_writer_set_version ( mpack_writer_t * writer , mpack_ver
 **Call shape [`mpack_writer_set_version`](../document.lm2#L5467):**
 
 ```lm2
-document\binary\mpack\mpack_writer_set_version(input_writer input_version)
+document.binary\mpack\mpack_writer_set_version(input_writer input_version)
 ```
 
 <details>
@@ -15986,7 +15986,7 @@ void mpack_writer_track_bytes ( mpack_writer_t * writer , size_t count )
 **Call shape [`mpack_writer_track_bytes`](../document.lm2#L5582):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_bytes(input_writer input_count)
+document.binary\mpack\mpack_writer_track_bytes(input_writer input_count)
 ```
 
 **C implementation:** [mpack-writer.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-60)
@@ -16017,7 +16017,7 @@ void mpack_writer_track_pop ( mpack_writer_t * writer , mpack_type_t type )
 **Call shape [`mpack_writer_track_pop`](../document.lm2#L5430):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop(input_writer input_type)
+document.binary\mpack\mpack_writer_track_pop(input_writer input_type)
 ```
 
 **C implementation:** [mpack-writer.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-50)
@@ -16048,7 +16048,7 @@ void mpack_writer_track_pop_builder ( mpack_writer_t * writer , mpack_type_t typ
 **Call shape [`mpack_writer_track_pop_builder`](../document.lm2#L5436):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
+document.binary\mpack\mpack_writer_track_pop_builder(input_writer input_type)
 ```
 
 **C implementation:** [mpack-writer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-55)
@@ -16080,7 +16080,7 @@ void mpack_writer_track_push ( mpack_writer_t * writer , mpack_type_t type , uin
 **Call shape [`mpack_writer_track_push`](../document.lm2#L5455):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
+document.binary\mpack\mpack_writer_track_push(input_writer input_type input_count)
 ```
 
 **C implementation:** [mpack-writer.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-40)
@@ -16111,7 +16111,7 @@ void mpack_writer_track_push_builder ( mpack_writer_t * writer , mpack_type_t ty
 **Call shape [`mpack_writer_track_push_builder`](../document.lm2#L5442):**
 
 ```lm2
-document\binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
+document.binary\mpack\mpack_writer_track_push_builder(input_writer input_type)
 ```
 
 **C implementation:** [mpack-writer.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-writer.c&lang=en#line-45)

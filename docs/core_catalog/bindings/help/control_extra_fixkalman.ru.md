@@ -9,10 +9,10 @@
 
 ```lm2
 CurrentEstimate:
-    filter :@math\filter\fixkalman\kalman16_t
-    return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+    filter :@math.filter\fixkalman\kalman16_t
+    return: @math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
     run:
-        return: math\filter\fixkalman\kalman_get_state_vector(filter)
+        return: math.filter\fixkalman\kalman_get_state_vector(filter)
 ```
 
 Получаем указатель на столбец из двух чисел внутри фильтра. Он действителен, пока существует фильтр. Для сохранения старой оценки скопируйте значения.
@@ -58,7 +58,7 @@ HOT NONNULL void kalman_correct ( kalman16_t * kf , kalman16_observation_t * kfm
 **Форма вызова [`kalman_correct`](../math.lm2#L1658):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct(input_kf input_kfm)
+math.filter\fixkalman\kalman_correct(input_kf input_kfm)
 ```
 
 **Реализация C:** [fixkalman.c:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-680)
@@ -80,19 +80,19 @@ include: "../bindings/extensions/numeric_extra_libfixmath.lm2"
 ScalarMeasurementUpdate:
     return: int
     run:
-        filter :math\filter\fixkalman\kalman16_t
-        observation :math\filter\fixkalman\kalman16_observation_t
-        math\filter\kalman_filter_initialize(@filter 1 0)
-        math\filter\kalman_observation_initialize(@observation 1 1)
+        filter :math.filter\fixkalman\kalman16_t
+        observation :math.filter\fixkalman\kalman16_observation_t
+        math.filter\kalman_filter_initialize(@filter 1 0)
+        math.filter\kalman_observation_initialize(@observation 1 1)
         filter\x\data[0][0] := 10 * LibFixMathNative\one()
         filter\P\data[0][0] := 4 * LibFixMathNative\one()
         observation\z\data[0][0] := 14 * LibFixMathNative\one()
         observation\H\data[0][0] := LibFixMathNative\one()
         observation\R\data[0][0] := 4 * LibFixMathNative\one()
-        math\filter\kalman_correct(@filter @observation)
+        math.filter\kalman_correct(@filter @observation)
         Standard\assert(filter\x\errors = 0 && filter\P\errors = 0)
-        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
-        Standard\assert(math\fabs(number\fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
+        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\x\data[0][0]) - 12) < 0.001)
+        Standard\assert(math.fabs(number.fixed\fix16_to_dbl(filter\P\data[0][0]) - 2) < 0.001)
         Standard\puts("Kalman estimate = 12; variance = 2")
         return: 0
 ```
@@ -125,10 +125,10 @@ HOT NONNULL STATIC_INLINE void kalman_correct_uc ( kalman16_uc_t * kf , kalman16
 **Форма вызова [`kalman_correct_uc`](../math.lm2#L1700):**
 
 ```lm2
-math\filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
+math.filter\fixkalman\kalman_correct_uc(input_kf input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [Адаптер LMX: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
+**Реализация в заголовке:** [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
 
 Источник: [fixkalman.h:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-545) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691) · [fixkalman.h:550](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-550) · [LMX adapter: math.lm2:1691](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1691)
 
@@ -158,7 +158,7 @@ HOT NONNULL void kalman_cpredict_P_uc ( register kalman16_uc_t * const kf , regi
 **Форма вызова [`kalman_cpredict_P_uc`](../math.lm2#L1596):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_P_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -201,7 +201,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_cpredict_uc ( kalman16_uc_t * kf , regi
 **Форма вызова [`kalman_cpredict_uc`](../math.lm2#L1672):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -212,7 +212,7 @@ math\filter\fixkalman\kalman_cpredict_uc(input_kf input_deltaT)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [Адаптер LMX: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
+**Реализация в заголовке:** [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
 
 Источник: [fixkalman.h:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-485) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663) · [fixkalman.h:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-496) · [LMX adapter: math.lm2:1663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1663)
 
@@ -242,7 +242,7 @@ HOT NONNULL void kalman_cpredict_x_uc ( register kalman16_uc_t * const kf , regi
 **Форма вызова [`kalman_cpredict_x_uc`](../math.lm2#L1603):**
 
 ```lm2
-math\filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
+math.filter\fixkalman\kalman_cpredict_x_uc(input_kf input_deltaT)
 ```
 
 <details>
@@ -286,7 +286,7 @@ COLD NONNULL void kalman_filter_initialize ( kalman16_t * const kf , uint_fast8_
 **Форма вызова [`kalman_filter_initialize`](../math.lm2#L1583):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
+math.filter\fixkalman\kalman_filter_initialize(input_kf input_num_states input_num_inputs)
 ```
 
 **Реализация C:** [fixkalman.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-297)
@@ -319,7 +319,7 @@ COLD NONNULL void kalman_filter_initialize_uc ( kalman16_uc_t * const kf , uint_
 **Форма вызова [`kalman_filter_initialize_uc`](../math.lm2#L1629):**
 
 ```lm2
-math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
+math.filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 ```
 
 <a id="worked-capi_406ef932083b3559"></a>
@@ -329,7 +329,7 @@ math\filter\fixkalman\kalman_filter_initialize_uc(input_kf input_num_states)
 
 ```lm2
 if: settingsChanged
-    math\filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
+    math.filter\fixkalman\kalman_filter_initialize_uc(kf num_states)
     settingsChanged := 0
 ```
 
@@ -364,10 +364,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Форма вызова [`kalman_get_input_covariance`](../math.lm2#L1752):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_covariance(input_kf)
+math.filter\fixkalman\kalman_get_input_covariance(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [Адаптер LMX: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
 Источник: [fixkalman.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-327) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-333) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
@@ -396,10 +396,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Форма вызова [`kalman_get_input_transition`](../math.lm2#L1759):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_transition(input_kf)
+math.filter\fixkalman\kalman_get_input_transition(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [Адаптер LMX: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
 Источник: [fixkalman.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-316) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-322) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
@@ -428,7 +428,7 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_inp
 **Форма вызова [`kalman_get_input_vector`](../math.lm2#L1766):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_input_vector(input_kf)
+math.filter\fixkalman\kalman_get_input_vector(input_kf)
 ```
 
 <a id="worked-capi_dc9d63e9766d5445"></a>
@@ -437,13 +437,13 @@ math\filter\fixkalman\kalman_get_input_vector(input_kf)
 Сохраним адрес, возвращённый `kalman_get_input_vector`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 math\filter\fixkalman\kalman_get_input_vector(kf)
+address :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 math.filter\fixkalman\kalman_get_input_vector(kf)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [Адаптер LMX: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
 Источник: [fixkalman.h:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-305) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-311) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
@@ -472,10 +472,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 **Форма вызова [`kalman_get_observation_process_noise`](../math.lm2#L1712):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
+math.filter\fixkalman\kalman_get_observation_process_noise(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [Адаптер LMX: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+**Реализация в заголовке:** [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
 
 Источник: [fixkalman.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-376) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705) · [fixkalman.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-382) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
 
@@ -504,10 +504,10 @@ RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_observat
 **Форма вызова [`kalman_get_observation_transformation`](../math.lm2#L1730):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_transformation(input_kfm)
+math.filter\fixkalman\kalman_get_observation_transformation(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [Адаптер LMX: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
+**Реализация в заголовке:** [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
 
 Источник: [fixkalman.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-365) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723) · [fixkalman.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-371) · [LMX adapter: math.lm2:1723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1723)
 
@@ -536,10 +536,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_obs
 **Форма вызова [`kalman_get_observation_vector`](../math.lm2#L1719):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_observation_vector(input_kfm)
+math.filter\fixkalman\kalman_get_observation_vector(input_kfm)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [Адаптер LMX: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
+**Реализация в заголовке:** [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
 
 Источник: [fixkalman.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-354) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705) · [fixkalman.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-360) · [LMX adapter: math.lm2:1705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1705)
 
@@ -568,10 +568,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Форма вызова [`kalman_get_state_transition`](../math.lm2#L1773):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition(input_kf)
+math.filter\fixkalman\kalman_get_state_transition(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [Адаптер LMX: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
 Источник: [fixkalman.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-283) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-289) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
@@ -600,10 +600,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Форма вызова [`kalman_get_state_transition_uc`](../math.lm2#L1813):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_transition_uc(input_kf)
+math.filter\fixkalman\kalman_get_state_transition_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [Адаптер LMX: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
 
 Источник: [fixkalman.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-567) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806) · [fixkalman.h:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-573) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
 
@@ -632,10 +632,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Форма вызова [`kalman_get_state_vector`](../math.lm2#L1780):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector(input_kf)
+math.filter\fixkalman\kalman_get_state_vector(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [Адаптер LMX: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
+**Реализация в заголовке:** [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
 Источник: [fixkalman.h:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-272) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745) · [fixkalman.h:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-278) · [LMX adapter: math.lm2:1745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1745)
 
@@ -664,10 +664,10 @@ LEAF RETURNS_NONNULL NONNULL HOT PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_sta
 **Форма вызова [`kalman_get_state_vector_uc`](../math.lm2#L1820):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_state_vector_uc(input_kf)
+math.filter\fixkalman\kalman_get_state_vector_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [Адаптер LMX: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
 
 Источник: [fixkalman.h:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-556) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806) · [fixkalman.h:562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-562) · [LMX adapter: math.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1806)
 
@@ -696,10 +696,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Форма вызова [`kalman_get_system_covariance`](../math.lm2#L1791):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance(input_kf)
+math.filter\fixkalman\kalman_get_system_covariance(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [Адаптер LMX: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
+**Реализация в заголовке:** [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
 
 Источник: [fixkalman.h:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-294) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784) · [fixkalman.h:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-300) · [LMX adapter: math.lm2:1784](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1784)
 
@@ -728,10 +728,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Форма вызова [`kalman_get_system_covariance_uc`](../math.lm2#L1831):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
+math.filter\fixkalman\kalman_get_system_covariance_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [Адаптер LMX: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+**Реализация в заголовке:** [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
 
 Источник: [fixkalman.h:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-578) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824) · [fixkalman.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-584) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
 
@@ -760,10 +760,10 @@ LEAF RETURNS_NONNULL NONNULL PURE EXTERN_INLINE_KALMAN mf16 * kalman_get_system_
 **Форма вызова [`kalman_get_system_process_noise_uc`](../math.lm2#L1838):**
 
 ```lm2
-math\filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
+math.filter\fixkalman\kalman_get_system_process_noise_uc(input_kf)
 ```
 
-**Реализация в заголовке:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [Адаптер LMX: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
+**Реализация в заголовке:** [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
 
 Источник: [fixkalman.h:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-589) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824) · [fixkalman.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-595) · [LMX adapter: math.lm2:1824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1824)
 
@@ -794,7 +794,7 @@ COLD LEAF NONNULL void kalman_observation_initialize ( kalman16_observation_t * 
 **Форма вызова [`kalman_observation_initialize`](../math.lm2#L1555):**
 
 ```lm2
-math\filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
+math.filter\fixkalman\kalman_observation_initialize(input_kfm input_num_states input_num_observations)
 ```
 
 **Реализация C:** [fixkalman.c:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.c&lang=ru#line-381)
@@ -826,7 +826,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict ( kalman16_t * kf )
 **Форма вызова [`kalman_predict`](../math.lm2#L1741):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict(input_kf)
+math.filter\fixkalman\kalman_predict(input_kf)
 ```
 
 <details>
@@ -837,7 +837,7 @@ math\filter\fixkalman\kalman_predict(input_kf)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [Адаптер LMX: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
+**Реализация в заголовке:** [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
 
 Источник: [fixkalman.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-201) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735) · [fixkalman.h:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-212) · [LMX adapter: math.lm2:1735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1735)
 
@@ -866,7 +866,7 @@ HOT NONNULL void kalman_predict_P ( register kalman16_t * const kf )
 **Форма вызова [`kalman_predict_P`](../math.lm2#L1518):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P(input_kf)
+math.filter\fixkalman\kalman_predict_P(input_kf)
 ```
 
 <details>
@@ -907,7 +907,7 @@ HOT NONNULL void kalman_predict_P_tuned ( register kalman16_t * const kf , fix16
 **Форма вызова [`kalman_predict_P_tuned`](../math.lm2#L1569):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_P_tuned(input_kf input_lambda)
 ```
 
 <details>
@@ -948,7 +948,7 @@ HOT NONNULL void kalman_predict_P_tuned_uc ( register kalman16_uc_t * const kf ,
 **Форма вызова [`kalman_predict_P_tuned_uc`](../math.lm2#L1616):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_P_tuned_uc(input_kf input_lambda)
 ```
 
 <details>
@@ -988,7 +988,7 @@ HOT NONNULL void kalman_predict_P_uc ( register kalman16_uc_t * const kf )
 **Форма вызова [`kalman_predict_P_uc`](../math.lm2#L1535):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_P_uc(input_kf)
+math.filter\fixkalman\kalman_predict_P_uc(input_kf)
 ```
 
 <details>
@@ -1029,7 +1029,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned ( kalman16_t * kf , f
 **Форма вызова [`kalman_predict_tuned`](../math.lm2#L1644):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 ```
 
 <details>
@@ -1040,7 +1040,7 @@ math\filter\fixkalman\kalman_predict_tuned(input_kf input_lambda)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [Адаптер LMX: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
+**Реализация в заголовке:** [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
 
 Источник: [fixkalman.h:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-231) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634) · [fixkalman.h:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-242) · [LMX adapter: math.lm2:1634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1634)
 
@@ -1070,7 +1070,7 @@ HOT NONNULL EXTERN_INLINE_KALMAN void kalman_predict_tuned_uc ( kalman16_uc_t * 
 **Форма вызова [`kalman_predict_tuned_uc`](../math.lm2#L1686):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
+math.filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 ```
 
 <details>
@@ -1081,7 +1081,7 @@ math\filter\fixkalman\kalman_predict_tuned_uc(input_kf input_lambda)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [Адаптер LMX: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
+**Реализация в заголовке:** [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
 
 Источник: [fixkalman.h:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-515) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676) · [fixkalman.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-526) · [LMX adapter: math.lm2:1676](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1676)
 
@@ -1110,7 +1110,7 @@ NONNULL EXTERN_INLINE_KALMAN void kalman_predict_uc ( kalman16_uc_t * kf )
 **Форма вызова [`kalman_predict_uc`](../math.lm2#L1802):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_uc(input_kf)
+math.filter\fixkalman\kalman_predict_uc(input_kf)
 ```
 
 <details>
@@ -1121,7 +1121,7 @@ math\filter\fixkalman\kalman_predict_uc(input_kf)
 
 </details>
 
-**Реализация в заголовке:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [Адаптер LMX: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
+**Реализация в заголовке:** [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
 
 Источник: [fixkalman.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-457) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796) · [fixkalman.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffixkalman%2Ffixkalman.h&lang=ru#line-468) · [LMX adapter: math.lm2:1796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-1796)
 
@@ -1150,7 +1150,7 @@ HOT NONNULL void kalman_predict_x ( register kalman16_t * const kf )
 **Форма вызова [`kalman_predict_x`](../math.lm2#L1524):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x(input_kf)
+math.filter\fixkalman\kalman_predict_x(input_kf)
 ```
 
 <a id="worked-capi_1f78aa14d54ea612"></a>
@@ -1160,7 +1160,7 @@ math\filter\fixkalman\kalman_predict_x(input_kf)
 
 ```lm2
 if: hasItem
-    math\filter\fixkalman\kalman_predict_x(kf)
+    math.filter\fixkalman\kalman_predict_x(kf)
     calls += 1
 ```
 
@@ -1203,7 +1203,7 @@ HOT NONNULL void kalman_predict_x_uc ( register kalman16_uc_t * const kf )
 **Форма вызова [`kalman_predict_x_uc`](../math.lm2#L1541):**
 
 ```lm2
-math\filter\fixkalman\kalman_predict_x_uc(input_kf)
+math.filter\fixkalman\kalman_predict_x_uc(input_kf)
 ```
 
 <details>

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\gpu`.
+Группа: `image.gpu`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -46,14 +46,14 @@ Scissor:
 | `render_pass`, `cb`, `origin_top_left` | Графический проход/командный буфер и выбор начала координат в левом верхнем углу. |
 | `xcoeff`, `ycoeff` | Коэффициенты коррекции viewport по двум осям. |
 
-- [`image\gpu\SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L44426)
+- [`image.gpu\SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L44426)
 
   Устанавливает текущее состояние ножниц в командном buffer.
 
   **Форма вызова [`SDL_SetGPUScissor`](../../docs/core_catalog/bindings/image.lm2#L44426):**
 
   ```lm2
-  image\gpu\sdl\SetGPUScissor(input_render_pass input_scissor)
+  image.gpu\sdl\SetGPUScissor(input_render_pass input_scissor)
   ```
 
   <a id="worked-capi_351edea5ef675107"></a>
@@ -63,7 +63,7 @@ Scissor:
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\SetGPUScissor(render_pass scissor)
+      image.gpu\sdl\SetGPUScissor(render_pass scissor)
       settingsChanged := 0
   ```
 
@@ -86,14 +86,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L44414)
+- [`image.gpu\SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L44414)
 
   Устанавливает текущее состояние viewport в command buffer.
 
   **Форма вызова [`SDL_SetGPUViewport`](../../docs/core_catalog/bindings/image.lm2#L44414):**
 
   ```lm2
-  image\gpu\sdl\SetGPUViewport(input_render_pass input_viewport)
+  image.gpu\sdl\SetGPUViewport(input_render_pass input_viewport)
   ```
 
   <details>
@@ -113,12 +113,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41450)
+- [`image.gpu\glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41450)
 
   **Форма вызова [`glMulticastScissorArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41450):**
 
   ```lm2
-  image\gpu\sdl\glMulticastScissorArrayvNVX(input_gpu input_first input_count input_v)
+  image.gpu\sdl\glMulticastScissorArrayvNVX(input_gpu input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9816) · [LMX adapter: image.lm2:41440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41440) · [gl.xml:19269](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19269)
@@ -129,12 +129,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41435)
+- [`image.gpu\glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41435)
 
   **Форма вызова [`glMulticastViewportArrayvNVX`](../../docs/core_catalog/bindings/image.lm2#L41435):**
 
   ```lm2
-  image\gpu\sdl\glMulticastViewportArrayvNVX(input_gpu input_first input_count input_v)
+  image.gpu\sdl\glMulticastViewportArrayvNVX(input_gpu input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:9814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9814) · [LMX adapter: image.lm2:41425](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-41425) · [gl.xml:19276](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19276)
@@ -145,12 +145,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L40843)
+- [`image.gpu\glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L40843)
 
   **Форма вызова [`glMulticastViewportPositionWScaleNVX`](../../docs/core_catalog/bindings/image.lm2#L40843):**
 
   ```lm2
-  image\gpu\sdl\glMulticastViewportPositionWScaleNVX(input_gpu input_index input_xcoeff input_ycoeff)
+  image.gpu\sdl\glMulticastViewportPositionWScaleNVX(input_gpu input_index input_xcoeff input_ycoeff)
   ```
 
   Источник: [SDL_opengl_glext.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9815) · [LMX adapter: image.lm2:40834](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-40834) · [gl.xml:19283](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19283)
@@ -161,12 +161,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissor`](../../docs/core_catalog/bindings/image.lm2#L26971)
+- [`image.gpu\glScissor`](../../docs/core_catalog/bindings/image.lm2#L26971)
 
   **Форма вызова [`glScissor`](../../docs/core_catalog/bindings/image.lm2#L26971):**
 
   ```lm2
-  image\gpu\sdl\glScissor(input_x input_y input_width input_height)
+  image.gpu\sdl\glScissor(input_x input_y input_width input_height)
   ```
 
   Источник: [SDL_opengl.h:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-825) · [LMX adapter: image.lm2:26960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26960) · [glScissor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissor.xml)
@@ -177,12 +177,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L39677)
+- [`image.gpu\glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L39677)
 
   **Форма вызова [`glScissorArrayv`](../../docs/core_catalog/bindings/image.lm2#L39677):**
 
   ```lm2
-  image\gpu\sdl\glScissorArrayv(input_first input_count input_v)
+  image.gpu\sdl\glScissorArrayv(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2311) · [LMX adapter: image.lm2:39667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39667) · [glScissorArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorArray.xml)
@@ -193,12 +193,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39698)
+- [`image.gpu\glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39698)
 
   **Форма вызова [`glScissorArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39698):**
 
   ```lm2
-  image\gpu\sdl\glScissorArrayvNV(input_first input_count input_v)
+  image.gpu\sdl\glScissorArrayvNV(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3739) · [LMX adapter: image.lm2:39688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39688) · [glScissorArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorArray.xml)
@@ -209,12 +209,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39706)
+- [`image.gpu\glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39706)
 
   **Форма вызова [`glScissorArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39706):**
 
   ```lm2
-  image\gpu\sdl\glScissorArrayvOES(input_first input_count input_v)
+  image.gpu\sdl\glScissorArrayvOES(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-779) · [LMX adapter: image.lm2:39688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39688) · [glScissorArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorArray.xml)
@@ -225,12 +225,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39684)
+- [`image.gpu\glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39684)
 
   **Форма вызова [`glScissorExclusiveArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39684):**
 
   ```lm2
-  image\gpu\sdl\glScissorExclusiveArrayvNV(input_first input_count input_v)
+  image.gpu\sdl\glScissorExclusiveArrayvNV(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:11349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11349) · [LMX adapter: image.lm2:39667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39667) · [gl.xml:23035](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23035)
@@ -241,12 +241,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L26956)
+- [`image.gpu\glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L26956)
 
   **Форма вызова [`glScissorExclusiveNV`](../../docs/core_catalog/bindings/image.lm2#L26956):**
 
   ```lm2
-  image\gpu\sdl\glScissorExclusiveNV(input_x input_y input_width input_height)
+  image.gpu\sdl\glScissorExclusiveNV(input_x input_y input_width input_height)
   ```
 
   Источник: [SDL_opengl_glext.h:11348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11348) · [LMX adapter: image.lm2:26947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26947) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -257,12 +257,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L36811)
+- [`image.gpu\glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L36811)
 
   **Форма вызова [`glScissorIndexed`](../../docs/core_catalog/bindings/image.lm2#L36811):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexed(input_index input_left input_bottom input_width input_height)
+  image.gpu\sdl\glScissorIndexed(input_index input_left input_bottom input_width input_height)
   ```
 
   Источник: [SDL_opengl_glext.h:2312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2312) · [LMX adapter: image.lm2:36800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36800) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -273,12 +273,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L36826)
+- [`image.gpu\glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L36826)
 
   **Форма вызова [`glScissorIndexedNV`](../../docs/core_catalog/bindings/image.lm2#L36826):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexedNV(input_index input_left input_bottom input_width input_height)
+  image.gpu\sdl\glScissorIndexedNV(input_index input_left input_bottom input_width input_height)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3740) · [LMX adapter: image.lm2:36815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36815) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -289,12 +289,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L36835)
+- [`image.gpu\glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L36835)
 
   **Форма вызова [`glScissorIndexedOES`](../../docs/core_catalog/bindings/image.lm2#L36835):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexedOES(input_index input_left input_bottom input_width input_height)
+  image.gpu\sdl\glScissorIndexedOES(input_index input_left input_bottom input_width input_height)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-780) · [LMX adapter: image.lm2:36815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-36815) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -305,12 +305,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L42499)
+- [`image.gpu\glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L42499)
 
   **Форма вызова [`glScissorIndexedv`](../../docs/core_catalog/bindings/image.lm2#L42499):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexedv(input_index input_v)
+  image.gpu\sdl\glScissorIndexedv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2313) · [LMX adapter: image.lm2:42491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42491) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -321,12 +321,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L42595)
+- [`image.gpu\glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L42595)
 
   **Форма вызова [`glScissorIndexedvNV`](../../docs/core_catalog/bindings/image.lm2#L42595):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexedvNV(input_index input_v)
+  image.gpu\sdl\glScissorIndexedvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3741) · [LMX adapter: image.lm2:42587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42587) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -337,12 +337,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L42602)
+- [`image.gpu\glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L42602)
 
   **Форма вызова [`glScissorIndexedvOES`](../../docs/core_catalog/bindings/image.lm2#L42602):**
 
   ```lm2
-  image\gpu\sdl\glScissorIndexedvOES(input_index input_v)
+  image.gpu\sdl\glScissorIndexedvOES(input_index input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-781) · [LMX adapter: image.lm2:42587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42587) · [glScissorIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glScissorIndexed.xml)
@@ -353,12 +353,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewport`](../../docs/core_catalog/bindings/image.lm2#L26981)
+- [`image.gpu\glViewport`](../../docs/core_catalog/bindings/image.lm2#L26981)
 
   **Форма вызова [`glViewport`](../../docs/core_catalog/bindings/image.lm2#L26981):**
 
   ```lm2
-  image\gpu\sdl\glViewport(input_x input_y input_width input_height)
+  image.gpu\sdl\glViewport(input_x input_y input_width input_height)
   ```
 
   Источник: [SDL_opengl.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-915) · [LMX adapter: image.lm2:26960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-26960) · [glViewport.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewport.xml)
@@ -369,12 +369,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L39546)
+- [`image.gpu\glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L39546)
 
   **Форма вызова [`glViewportArrayv`](../../docs/core_catalog/bindings/image.lm2#L39546):**
 
   ```lm2
-  image\gpu\sdl\glViewportArrayv(input_first input_count input_v)
+  image.gpu\sdl\glViewportArrayv(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2308) · [LMX adapter: image.lm2:39537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39537) · [glViewportArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportArray.xml)
@@ -385,12 +385,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39573)
+- [`image.gpu\glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39573)
 
   **Форма вызова [`glViewportArrayvNV`](../../docs/core_catalog/bindings/image.lm2#L39573):**
 
   ```lm2
-  image\gpu\sdl\glViewportArrayvNV(input_first input_count input_v)
+  image.gpu\sdl\glViewportArrayvNV(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3736) · [LMX adapter: image.lm2:39550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39550) · [glViewportArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportArray.xml)
@@ -401,12 +401,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39580)
+- [`image.gpu\glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39580)
 
   **Форма вызова [`glViewportArrayvOES`](../../docs/core_catalog/bindings/image.lm2#L39580):**
 
   ```lm2
-  image\gpu\sdl\glViewportArrayvOES(input_first input_count input_v)
+  image.gpu\sdl\glViewportArrayvOES(input_first input_count input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-776) · [LMX adapter: image.lm2:39550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-39550) · [glViewportArray.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportArray.xml)
@@ -417,12 +417,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L35131)
+- [`image.gpu\glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L35131)
 
   **Форма вызова [`glViewportIndexedf`](../../docs/core_catalog/bindings/image.lm2#L35131):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedf(input_index input_x input_y input_w input_h)
+  image.gpu\sdl\glViewportIndexedf(input_index input_x input_y input_w input_h)
   ```
 
   Источник: [SDL_opengl_glext.h:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2309) · [LMX adapter: image.lm2:35117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35117) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -433,12 +433,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35149)
+- [`image.gpu\glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35149)
 
   **Форма вызова [`glViewportIndexedfNV`](../../docs/core_catalog/bindings/image.lm2#L35149):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedfNV(input_index input_x input_y input_w input_h)
+  image.gpu\sdl\glViewportIndexedfNV(input_index input_x input_y input_w input_h)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3737) · [LMX adapter: image.lm2:35135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35135) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -449,12 +449,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35162)
+- [`image.gpu\glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35162)
 
   **Форма вызова [`glViewportIndexedfOES`](../../docs/core_catalog/bindings/image.lm2#L35162):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedfOES(input_index input_x input_y input_w input_h)
+  image.gpu\sdl\glViewportIndexedfOES(input_index input_x input_y input_w input_h)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-777) · [LMX adapter: image.lm2:35135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35135) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -465,12 +465,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L42426)
+- [`image.gpu\glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L42426)
 
   **Форма вызова [`glViewportIndexedfv`](../../docs/core_catalog/bindings/image.lm2#L42426):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedfv(input_index input_v)
+  image.gpu\sdl\glViewportIndexedfv(input_index input_v)
   ```
 
   Источник: [SDL_opengl_glext.h:2310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-2310) · [LMX adapter: image.lm2:42334](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42334) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -481,12 +481,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L42438)
+- [`image.gpu\glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L42438)
 
   **Форма вызова [`glViewportIndexedfvNV`](../../docs/core_catalog/bindings/image.lm2#L42438):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedfvNV(input_index input_v)
+  image.gpu\sdl\glViewportIndexedfvNV(input_index input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-3738) · [LMX adapter: image.lm2:42430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42430) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -497,12 +497,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L42445)
+- [`image.gpu\glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L42445)
 
   **Форма вызова [`glViewportIndexedfvOES`](../../docs/core_catalog/bindings/image.lm2#L42445):**
 
   ```lm2
-  image\gpu\sdl\glViewportIndexedfvOES(input_index input_v)
+  image.gpu\sdl\glViewportIndexedfvOES(input_index input_v)
   ```
 
   Источник: [SDL_opengles2_gl2ext.h:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=ru#line-778) · [LMX adapter: image.lm2:42430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-42430) · [glViewportIndexed.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glViewportIndexed.xml)
@@ -513,12 +513,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L35057)
+- [`image.gpu\glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L35057)
 
   **Форма вызова [`glViewportPositionWScaleNV`](../../docs/core_catalog/bindings/image.lm2#L35057):**
 
   ```lm2
-  image\gpu\sdl\glViewportPositionWScaleNV(input_index input_xcoeff input_ycoeff)
+  image.gpu\sdl\glViewportPositionWScaleNV(input_index input_xcoeff input_ycoeff)
   ```
 
   Источник: [SDL_opengl_glext.h:9993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-9993) · [LMX adapter: image.lm2:35049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-35049) · [gl.xml:29221](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29221)
@@ -529,14 +529,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L55221)
+- [`image.gpu\scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L55221)
 
   записать команду apply-viewport (integer вариант)
 
   **Форма вызова [`scb_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L55221):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1321) · [LMX adapter: image.lm2:55198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55198)
@@ -549,14 +549,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L55150)
+- [`image.gpu\scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L55150)
 
   записать команду apply-viewport (вариант float)
 
   **Форма вызова [`scb_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L55150):**
 
   ```lm2
-  image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_cmdbuf.h:1331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=ru#line-1331) · [LMX adapter: image.lm2:55127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-55127)
@@ -569,12 +569,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L54990)
+- [`image.gpu\sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L54990)
 
   **Форма вызова [`sg_apply_viewport`](../../docs/core_catalog/bindings/image.lm2#L54990):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29566) · [LMX adapter: image.lm2:54972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54972)
@@ -587,12 +587,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54800)
+- [`image.gpu\sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54800)
 
   **Форма вызова [`sg_apply_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54800):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_gfx.h:29581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=ru#line-29581) · [LMX adapter: image.lm2:54782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54782)
@@ -605,12 +605,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L54968)
+- [`image.gpu\sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L54968)
 
   **Форма вызова [`sgl_viewport`](../../docs/core_catalog/bindings/image.lm2#L54968):**
 
   ```lm2
-  image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
+  image.gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3901) · [LMX adapter: image.lm2:54950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54950)
@@ -623,12 +623,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54778)
+- [`image.gpu\sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54778)
 
   **Форма вызова [`sgl_viewportf`](../../docs/core_catalog/bindings/image.lm2#L54778):**
 
   ```lm2
-  image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
+  image.gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3920) · [LMX adapter: image.lm2:54760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54760)
@@ -654,12 +654,12 @@ Scissor:
 | `left`, `right`, `bottom`, `top`, `zNear`, `zFar` | Границы проекционного объёма. |
 | `pname`, `params`, `mantissa`, `exponent` | Выбранная матрица/свойство и выходные компоненты; запрос fixed-point матрицы возвращает мантиссы и показатели отдельно. |
 
-- [`image\gpu\glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L7753)
+- [`image.gpu\glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L7753)
 
   **Форма вызова [`glCurrentPaletteMatrixARB`](../../docs/core_catalog/bindings/image.lm2#L7753):**
 
   ```lm2
-  image\gpu\sdl\glCurrentPaletteMatrixARB(input_index)
+  image.gpu\sdl\glCurrentPaletteMatrixARB(input_index)
   ```
 
   Источник: [SDL_opengl_glext.h:3980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3980) · [LMX adapter: image.lm2:7748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7748) · [gl.xml:10564](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10564)
@@ -670,12 +670,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L22840)
+- [`image.gpu\glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L22840)
 
   **Форма вызова [`glGetTrackMatrixivNV`](../../docs/core_catalog/bindings/image.lm2#L22840):**
 
   ```lm2
-  image\gpu\sdl\glGetTrackMatrixivNV(input_target input_address input_pname input_params)
+  image.gpu\sdl\glGetTrackMatrixivNV(input_target input_address input_pname input_params)
   ```
 
   Источник: [SDL_opengl_glext.h:12091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12091) · [LMX adapter: image.lm2:22829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22829) · [gl.xml:15737](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L15737)
@@ -686,12 +686,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L46220)
+- [`image.gpu\glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L46220)
 
   **Форма вызова [`glLoadIdentity`](../../docs/core_catalog/bindings/image.lm2#L46220):**
 
   ```lm2
-  image\gpu\sdl\glLoadIdentity()
+  image.gpu\sdl\glLoadIdentity()
   ```
 
   Источник: [SDL_opengl.h:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-922) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46190)
@@ -702,12 +702,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46939)
+- [`image.gpu\glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46939)
 
   **Форма вызова [`glLoadMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46939):**
 
   ```lm2
-  image\gpu\sdl\glLoadMatrixd(input_m)
+  image.gpu\sdl\glLoadMatrixd(input_m)
   ```
 
   Источник: [SDL_opengl.h:924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-924) · [LMX adapter: image.lm2:46933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46933) · [glLoadMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadMatrix.xml)
@@ -718,12 +718,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47324)
+- [`image.gpu\glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47324)
 
   **Форма вызова [`glLoadMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47324):**
 
   ```lm2
-  image\gpu\sdl\glLoadMatrixf(input_m)
+  image.gpu\sdl\glLoadMatrixf(input_m)
   ```
 
   Источник: [SDL_opengl.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-925) · [LMX adapter: image.lm2:47318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47318) · [glLoadMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadMatrix.xml)
@@ -734,12 +734,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47227)
+- [`image.gpu\glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47227)
 
   **Форма вызова [`glLoadMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47227):**
 
   ```lm2
-  image\gpu\sdl\glLoadMatrixxOES(input_m)
+  image.gpu\sdl\glLoadMatrixxOES(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:5543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5543) · [LMX adapter: image.lm2:47222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47222) · [gl.xml:17363](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17363)
@@ -750,12 +750,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10090)
+- [`image.gpu\glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10090)
 
   **Форма вызова [`glLoadTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10090):**
 
   ```lm2
-  image\gpu\sdl\glLoadTransposeMatrixd(input_m)
+  image.gpu\sdl\glLoadTransposeMatrixd(input_m)
   ```
 
   Источник: [SDL_opengl.h:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2792) · [LMX adapter: image.lm2:10084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-10084) · [glLoadTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadTransposeMatrix.xml)
@@ -766,12 +766,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46923)
+- [`image.gpu\glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46923)
 
   **Форма вызова [`glLoadTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46923):**
 
   ```lm2
-  image\gpu\sdl\glLoadTransposeMatrixdARB(input_m)
+  image.gpu\sdl\glLoadTransposeMatrixdARB(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:4899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4899) · [LMX adapter: image.lm2:46917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46917) · [glLoadTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadTransposeMatrix.xml)
@@ -782,12 +782,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10107)
+- [`image.gpu\glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10107)
 
   **Форма вызова [`glLoadTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10107):**
 
   ```lm2
-  image\gpu\sdl\glLoadTransposeMatrixf(input_m)
+  image.gpu\sdl\glLoadTransposeMatrixf(input_m)
   ```
 
   Источник: [SDL_opengl.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2794) · [LMX adapter: image.lm2:10101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-10101) · [glLoadTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadTransposeMatrix.xml)
@@ -798,12 +798,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47308)
+- [`image.gpu\glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47308)
 
   **Форма вызова [`glLoadTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47308):**
 
   ```lm2
-  image\gpu\sdl\glLoadTransposeMatrixfARB(input_m)
+  image.gpu\sdl\glLoadTransposeMatrixfARB(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:4898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4898) · [LMX adapter: image.lm2:47302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47302) · [glLoadTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glLoadTransposeMatrix.xml)
@@ -814,12 +814,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47232)
+- [`image.gpu\glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47232)
 
   **Форма вызова [`glLoadTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47232):**
 
   ```lm2
-  image\gpu\sdl\glLoadTransposeMatrixxOES(input_m)
+  image.gpu\sdl\glLoadTransposeMatrixxOES(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:5584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5584) · [LMX adapter: image.lm2:47222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47222) · [gl.xml:17401](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17401)
@@ -830,12 +830,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L12650)
+- [`image.gpu\glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L12650)
 
   **Форма вызова [`glMatrixFrustumEXT`](../../docs/core_catalog/bindings/image.lm2#L12650):**
 
   ```lm2
-  image\gpu\sdl\glMatrixFrustumEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
+  image.gpu\sdl\glMatrixFrustumEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
   ```
 
   Источник: [SDL_opengl_glext.h:7366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7366) · [LMX adapter: image.lm2:12638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12638) · [gl.xml:17778](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17778)
@@ -846,12 +846,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L28297)
+- [`image.gpu\glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L28297)
 
   **Форма вызова [`glMatrixIndexubvARB`](../../docs/core_catalog/bindings/image.lm2#L28297):**
 
   ```lm2
-  image\gpu\sdl\glMatrixIndexubvARB(input_size input_indices)
+  image.gpu\sdl\glMatrixIndexubvARB(input_size input_indices)
   ```
 
   Источник: [SDL_opengl_glext.h:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3981) · [LMX adapter: image.lm2:28290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28290) · [gl.xml:17802](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17802)
@@ -862,12 +862,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L28320)
+- [`image.gpu\glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L28320)
 
   **Форма вызова [`glMatrixIndexuivARB`](../../docs/core_catalog/bindings/image.lm2#L28320):**
 
   ```lm2
-  image\gpu\sdl\glMatrixIndexuivARB(input_size input_indices)
+  image.gpu\sdl\glMatrixIndexuivARB(input_size input_indices)
   ```
 
   Источник: [SDL_opengl_glext.h:3983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3983) · [LMX adapter: image.lm2:28313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28313) · [gl.xml:17808](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17808)
@@ -878,12 +878,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L28343)
+- [`image.gpu\glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L28343)
 
   **Форма вызова [`glMatrixIndexusvARB`](../../docs/core_catalog/bindings/image.lm2#L28343):**
 
   ```lm2
-  image\gpu\sdl\glMatrixIndexusvARB(input_size input_indices)
+  image.gpu\sdl\glMatrixIndexusvARB(input_size input_indices)
   ```
 
   Источник: [SDL_opengl_glext.h:3982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-3982) · [LMX adapter: image.lm2:28336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-28336) · [gl.xml:17814](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17814)
@@ -894,12 +894,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25160)
+- [`image.gpu\glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25160)
 
   **Форма вызова [`glMatrixLoad3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25160):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoad3x2fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixLoad3x2fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11088) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17820](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17820)
@@ -910,12 +910,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25166)
+- [`image.gpu\glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25166)
 
   **Форма вызова [`glMatrixLoad3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25166):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoad3x3fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixLoad3x3fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11089) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17825](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17825)
@@ -926,12 +926,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L5749)
+- [`image.gpu\glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L5749)
 
   **Форма вызова [`glMatrixLoadIdentityEXT`](../../docs/core_catalog/bindings/image.lm2#L5749):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoadIdentityEXT(input_mode)
+  image.gpu\sdl\glMatrixLoadIdentityEXT(input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:7359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7359) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5728) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -942,12 +942,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25172)
+- [`image.gpu\glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25172)
 
   **Форма вызова [`glMatrixLoadTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25172):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoadTranspose3x3fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixLoadTranspose3x3fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11090) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17834](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17834)
@@ -958,12 +958,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24936)
+- [`image.gpu\glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24936)
 
   **Форма вызова [`glMatrixLoadTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24936):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoadTransposedEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixLoadTransposedEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7454) · [LMX adapter: image.lm2:24929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24929) · [gl.xml:17839](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17839)
@@ -974,12 +974,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25201)
+- [`image.gpu\glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25201)
 
   **Форма вызова [`glMatrixLoadTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25201):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoadTransposefEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixLoadTransposefEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7453) · [LMX adapter: image.lm2:25194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25194) · [gl.xml:17844](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17844)
@@ -990,12 +990,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L24942)
+- [`image.gpu\glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L24942)
 
   **Форма вызова [`glMatrixLoaddEXT`](../../docs/core_catalog/bindings/image.lm2#L24942):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoaddEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixLoaddEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7356) · [LMX adapter: image.lm2:24929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24929) · [gl.xml:17849](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17849)
@@ -1006,12 +1006,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L25207)
+- [`image.gpu\glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L25207)
 
   **Форма вызова [`glMatrixLoadfEXT`](../../docs/core_catalog/bindings/image.lm2#L25207):**
 
   ```lm2
-  image\gpu\sdl\glMatrixLoadfEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixLoadfEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7355) · [LMX adapter: image.lm2:25194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25194) · [gl.xml:17854](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17854)
@@ -1022,14 +1022,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L5831)
+- [`image.gpu\glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L5831)
 
   Трансформация
 
   **Форма вызова [`glMatrixMode`](../../docs/core_catalog/bindings/image.lm2#L5831):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMode(input_mode)
+  image.gpu\sdl\glMatrixMode(input_mode)
   ```
 
   <a id="worked-capi_507b59813c4fb107"></a>
@@ -1039,7 +1039,7 @@ Scissor:
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glMatrixMode(mode)
+      image.gpu\sdl\glMatrixMode(mode)
       settingsChanged := 0
   ```
 
@@ -1053,12 +1053,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25178)
+- [`image.gpu\glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25178)
 
   **Форма вызова [`glMatrixMult3x2fNV`](../../docs/core_catalog/bindings/image.lm2#L25178):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMult3x2fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixMult3x2fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11091) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17864](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17864)
@@ -1069,12 +1069,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25184)
+- [`image.gpu\glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25184)
 
   **Форма вызова [`glMatrixMult3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25184):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMult3x3fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixMult3x3fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11092) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17869](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17869)
@@ -1085,12 +1085,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25190)
+- [`image.gpu\glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25190)
 
   **Форма вызова [`glMatrixMultTranspose3x3fNV`](../../docs/core_catalog/bindings/image.lm2#L25190):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMultTranspose3x3fNV(input_matrixMode input_m)
+  image.gpu\sdl\glMatrixMultTranspose3x3fNV(input_matrixMode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:11093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-11093) · [LMX adapter: image.lm2:25153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25153) · [gl.xml:17874](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17874)
@@ -1101,12 +1101,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24948)
+- [`image.gpu\glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24948)
 
   **Форма вызова [`glMatrixMultTransposedEXT`](../../docs/core_catalog/bindings/image.lm2#L24948):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMultTransposedEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixMultTransposedEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7456) · [LMX adapter: image.lm2:24929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24929) · [gl.xml:17879](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17879)
@@ -1117,12 +1117,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25213)
+- [`image.gpu\glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25213)
 
   **Форма вызова [`glMatrixMultTransposefEXT`](../../docs/core_catalog/bindings/image.lm2#L25213):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMultTransposefEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixMultTransposefEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7455) · [LMX adapter: image.lm2:25194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25194) · [gl.xml:17884](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17884)
@@ -1133,12 +1133,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L24954)
+- [`image.gpu\glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L24954)
 
   **Форма вызова [`glMatrixMultdEXT`](../../docs/core_catalog/bindings/image.lm2#L24954):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMultdEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixMultdEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7358) · [LMX adapter: image.lm2:24929](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-24929) · [gl.xml:17889](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17889)
@@ -1149,12 +1149,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L25219)
+- [`image.gpu\glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L25219)
 
   **Форма вызова [`glMatrixMultfEXT`](../../docs/core_catalog/bindings/image.lm2#L25219):**
 
   ```lm2
-  image\gpu\sdl\glMatrixMultfEXT(input_mode input_m)
+  image.gpu\sdl\glMatrixMultfEXT(input_mode input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:7357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7357) · [LMX adapter: image.lm2:25194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-25194) · [gl.xml:17894](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17894)
@@ -1165,12 +1165,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L12661)
+- [`image.gpu\glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L12661)
 
   **Форма вызова [`glMatrixOrthoEXT`](../../docs/core_catalog/bindings/image.lm2#L12661):**
 
   ```lm2
-  image\gpu\sdl\glMatrixOrthoEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
+  image.gpu\sdl\glMatrixOrthoEXT(input_mode input_left input_right input_bottom input_top input_zNear input_zFar)
   ```
 
   Источник: [SDL_opengl_glext.h:7367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7367) · [LMX adapter: image.lm2:12638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12638) · [gl.xml:17899](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17899)
@@ -1181,12 +1181,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L5754)
+- [`image.gpu\glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L5754)
 
   **Форма вызова [`glMatrixPopEXT`](../../docs/core_catalog/bindings/image.lm2#L5754):**
 
   ```lm2
-  image\gpu\sdl\glMatrixPopEXT(input_mode)
+  image.gpu\sdl\glMatrixPopEXT(input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:7368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7368) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5728) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1197,12 +1197,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L5759)
+- [`image.gpu\glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L5759)
 
   **Форма вызова [`glMatrixPushEXT`](../../docs/core_catalog/bindings/image.lm2#L5759):**
 
   ```lm2
-  image\gpu\sdl\glMatrixPushEXT(input_mode)
+  image.gpu\sdl\glMatrixPushEXT(input_mode)
   ```
 
   Источник: [SDL_opengl_glext.h:7369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7369) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5728) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1213,12 +1213,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12584)
+- [`image.gpu\glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12584)
 
   **Форма вызова [`glMatrixRotatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12584):**
 
   ```lm2
-  image\gpu\sdl\glMatrixRotatedEXT(input_mode input_angle input_x input_y input_z)
+  image.gpu\sdl\glMatrixRotatedEXT(input_mode input_angle input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7361) · [LMX adapter: image.lm2:12574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12574) · [gl.xml:17917](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17917)
@@ -1229,12 +1229,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17890)
+- [`image.gpu\glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17890)
 
   **Форма вызова [`glMatrixRotatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17890):**
 
   ```lm2
-  image\gpu\sdl\glMatrixRotatefEXT(input_mode input_angle input_x input_y input_z)
+  image.gpu\sdl\glMatrixRotatefEXT(input_mode input_angle input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7360) · [LMX adapter: image.lm2:17880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17880) · [gl.xml:17925](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17925)
@@ -1245,12 +1245,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L12504)
+- [`image.gpu\glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L12504)
 
   **Форма вызова [`glMatrixScaledEXT`](../../docs/core_catalog/bindings/image.lm2#L12504):**
 
   ```lm2
-  image\gpu\sdl\glMatrixScaledEXT(input_mode input_x input_y input_z)
+  image.gpu\sdl\glMatrixScaledEXT(input_mode input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7363) · [LMX adapter: image.lm2:12495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12495) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1261,12 +1261,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L17810)
+- [`image.gpu\glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L17810)
 
   **Форма вызова [`glMatrixScalefEXT`](../../docs/core_catalog/bindings/image.lm2#L17810):**
 
   ```lm2
-  image\gpu\sdl\glMatrixScalefEXT(input_mode input_x input_y input_z)
+  image.gpu\sdl\glMatrixScalefEXT(input_mode input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7362) · [LMX adapter: image.lm2:17801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17801) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1277,12 +1277,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12512)
+- [`image.gpu\glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12512)
 
   **Форма вызова [`glMatrixTranslatedEXT`](../../docs/core_catalog/bindings/image.lm2#L12512):**
 
   ```lm2
-  image\gpu\sdl\glMatrixTranslatedEXT(input_mode input_x input_y input_z)
+  image.gpu\sdl\glMatrixTranslatedEXT(input_mode input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7365) · [LMX adapter: image.lm2:12495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-12495) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1293,12 +1293,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17818)
+- [`image.gpu\glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17818)
 
   **Форма вызова [`glMatrixTranslatefEXT`](../../docs/core_catalog/bindings/image.lm2#L17818):**
 
   ```lm2
-  image\gpu\sdl\glMatrixTranslatefEXT(input_mode input_x input_y input_z)
+  image.gpu\sdl\glMatrixTranslatefEXT(input_mode input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:7364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-7364) · [LMX adapter: image.lm2:17801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-17801) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1309,12 +1309,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46945)
+- [`image.gpu\glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46945)
 
   **Форма вызова [`glMultMatrixd`](../../docs/core_catalog/bindings/image.lm2#L46945):**
 
   ```lm2
-  image\gpu\sdl\glMultMatrixd(input_m)
+  image.gpu\sdl\glMultMatrixd(input_m)
   ```
 
   Источник: [SDL_opengl.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-927) · [LMX adapter: image.lm2:46933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46933) · [glMultMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultMatrix.xml)
@@ -1325,12 +1325,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47330)
+- [`image.gpu\glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47330)
 
   **Форма вызова [`glMultMatrixf`](../../docs/core_catalog/bindings/image.lm2#L47330):**
 
   ```lm2
-  image\gpu\sdl\glMultMatrixf(input_m)
+  image.gpu\sdl\glMultMatrixf(input_m)
   ```
 
   Источник: [SDL_opengl.h:928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-928) · [LMX adapter: image.lm2:47318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47318) · [glMultMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultMatrix.xml)
@@ -1341,12 +1341,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47237)
+- [`image.gpu\glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47237)
 
   **Форма вызова [`glMultMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47237):**
 
   ```lm2
-  image\gpu\sdl\glMultMatrixxOES(input_m)
+  image.gpu\sdl\glMultMatrixxOES(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:5546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5546) · [LMX adapter: image.lm2:47222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47222) · [gl.xml:18036](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18036)
@@ -1357,12 +1357,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10096)
+- [`image.gpu\glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10096)
 
   **Форма вызова [`glMultTransposeMatrixd`](../../docs/core_catalog/bindings/image.lm2#L10096):**
 
   ```lm2
-  image\gpu\sdl\glMultTransposeMatrixd(input_m)
+  image.gpu\sdl\glMultTransposeMatrixd(input_m)
   ```
 
   Источник: [SDL_opengl.h:2796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2796) · [LMX adapter: image.lm2:10084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-10084) · [glMultTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultTransposeMatrix.xml)
@@ -1373,12 +1373,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46929)
+- [`image.gpu\glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46929)
 
   **Форма вызова [`glMultTransposeMatrixdARB`](../../docs/core_catalog/bindings/image.lm2#L46929):**
 
   ```lm2
-  image\gpu\sdl\glMultTransposeMatrixdARB(input_m)
+  image.gpu\sdl\glMultTransposeMatrixdARB(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:4901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4901) · [LMX adapter: image.lm2:46917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46917) · [glMultTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultTransposeMatrix.xml)
@@ -1389,12 +1389,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10113)
+- [`image.gpu\glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10113)
 
   **Форма вызова [`glMultTransposeMatrixf`](../../docs/core_catalog/bindings/image.lm2#L10113):**
 
   ```lm2
-  image\gpu\sdl\glMultTransposeMatrixf(input_m)
+  image.gpu\sdl\glMultTransposeMatrixf(input_m)
   ```
 
   Источник: [SDL_opengl.h:2798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-2798) · [LMX adapter: image.lm2:10101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-10101) · [glMultTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultTransposeMatrix.xml)
@@ -1405,12 +1405,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47314)
+- [`image.gpu\glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47314)
 
   **Форма вызова [`glMultTransposeMatrixfARB`](../../docs/core_catalog/bindings/image.lm2#L47314):**
 
   ```lm2
-  image\gpu\sdl\glMultTransposeMatrixfARB(input_m)
+  image.gpu\sdl\glMultTransposeMatrixfARB(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:4900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-4900) · [LMX adapter: image.lm2:47302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47302) · [glMultTransposeMatrix.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultTransposeMatrix.xml)
@@ -1421,12 +1421,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47242)
+- [`image.gpu\glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47242)
 
   **Форма вызова [`glMultTransposeMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L47242):**
 
   ```lm2
-  image\gpu\sdl\glMultTransposeMatrixxOES(input_m)
+  image.gpu\sdl\glMultTransposeMatrixxOES(input_m)
   ```
 
   Источник: [SDL_opengl_glext.h:5589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5589) · [LMX adapter: image.lm2:47222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47222) · [gl.xml:18058](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L18058)
@@ -1437,12 +1437,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L46236)
+- [`image.gpu\glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L46236)
 
   **Форма вызова [`glPopMatrix`](../../docs/core_catalog/bindings/image.lm2#L46236):**
 
   ```lm2
-  image\gpu\sdl\glPopMatrix()
+  image.gpu\sdl\glPopMatrix()
   ```
 
   Источник: [SDL_opengl.h:920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-920) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46190)
@@ -1453,12 +1453,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L46246)
+- [`image.gpu\glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L46246)
 
   **Форма вызова [`glPushMatrix`](../../docs/core_catalog/bindings/image.lm2#L46246):**
 
   ```lm2
-  image\gpu\sdl\glPushMatrix()
+  image.gpu\sdl\glPushMatrix()
   ```
 
   Источник: [SDL_opengl.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-918) · [LMX adapter: image.lm2:46190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-46190)
@@ -1469,12 +1469,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L22706)
+- [`image.gpu\glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L22706)
 
   **Форма вызова [`glTrackMatrixNV`](../../docs/core_catalog/bindings/image.lm2#L22706):**
 
   ```lm2
-  image\gpu\sdl\glTrackMatrixNV(input_target input_address input_matrix input_transform)
+  image.gpu\sdl\glTrackMatrixNV(input_target input_address input_matrix input_transform)
   ```
 
   Источник: [SDL_opengl_glext.h:12105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-12105) · [LMX adapter: image.lm2:22696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-22696) · [gl.xml:25680](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25680)
@@ -1485,12 +1485,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L56372)
+- [`image.gpu\sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L56372)
 
   **Форма вызова [`sgl_load_identity`](../../docs/core_catalog/bindings/image.lm2#L56372):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_identity()
+  image.gpu\sokol\sgl_load_identity()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4352) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1503,12 +1503,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L54156)
+- [`image.gpu\sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L54156)
 
   **Форма вызова [`sgl_load_matrix`](../../docs/core_catalog/bindings/image.lm2#L54156):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_matrix(input_m)
+  image.gpu\sokol\sgl_load_matrix(input_m)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4362) · [LMX adapter: image.lm2:54152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
@@ -1521,12 +1521,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54161)
+- [`image.gpu\sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54161)
 
   **Форма вызова [`sgl_load_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54161):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_transpose_matrix(input_m)
+  image.gpu\sokol\sgl_load_transpose_matrix(input_m)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4372) · [LMX adapter: image.lm2:54152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
@@ -1539,14 +1539,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L56378)
+- [`image.gpu\sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L56378)
 
   function матричного stack
 
   **Форма вызова [`sgl_matrix_mode_modelview`](../../docs/core_catalog/bindings/image.lm2#L56378):**
 
   ```lm2
-  image\gpu\sokol\sgl_matrix_mode_modelview()
+  image.gpu\sokol\sgl_matrix_mode_modelview()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4328) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1559,12 +1559,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L56383)
+- [`image.gpu\sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L56383)
 
   **Форма вызова [`sgl_matrix_mode_projection`](../../docs/core_catalog/bindings/image.lm2#L56383):**
 
   ```lm2
-  image\gpu\sokol\sgl_matrix_mode_projection()
+  image.gpu\sokol\sgl_matrix_mode_projection()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4336) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1577,12 +1577,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L54166)
+- [`image.gpu\sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L54166)
 
   **Форма вызова [`sgl_mult_matrix`](../../docs/core_catalog/bindings/image.lm2#L54166):**
 
   ```lm2
-  image\gpu\sokol\sgl_mult_matrix(input_m)
+  image.gpu\sokol\sgl_mult_matrix(input_m)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4382) · [LMX adapter: image.lm2:54152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
@@ -1595,12 +1595,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54171)
+- [`image.gpu\sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54171)
 
   **Форма вызова [`sgl_mult_transpose_matrix`](../../docs/core_catalog/bindings/image.lm2#L54171):**
 
   ```lm2
-  image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
+  image.gpu\sokol\sgl_mult_transpose_matrix(input_m)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4393) · [LMX adapter: image.lm2:54152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54152)
@@ -1613,12 +1613,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L56393)
+- [`image.gpu\sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L56393)
 
   **Форма вызова [`sgl_pop_matrix`](../../docs/core_catalog/bindings/image.lm2#L56393):**
 
   ```lm2
-  image\gpu\sokol\sgl_pop_matrix()
+  image.gpu\sokol\sgl_pop_matrix()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4494) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1631,12 +1631,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L56403)
+- [`image.gpu\sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L56403)
 
   **Форма вызова [`sgl_push_matrix`](../../docs/core_catalog/bindings/image.lm2#L56403):**
 
   ```lm2
-  image\gpu\sokol\sgl_push_matrix()
+  image.gpu\sokol\sgl_push_matrix()
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4475) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-56186)
@@ -1649,12 +1649,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L43321)
+- [`image.gpu\glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L43321)
 
   **Форма вызова [`glQueryMatrixxOES`](../../docs/core_catalog/bindings/image.lm2#L43321):**
 
   ```lm2
-  image\gpu\sdl\glQueryMatrixxOES(input_mantissa input_exponent)
+  image.gpu\sdl\glQueryMatrixxOES(input_mantissa input_exponent)
   ```
 
   Источник: [SDL_opengl_glext.h:5635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5635) · [LMX adapter: image.lm2:43314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-43314) · [gl.xml:22138](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22138)
@@ -1677,12 +1677,12 @@ Scissor:
 | `fov_y`, `aspect` | Вертикальный угол обзора и отношение ширины viewport к высоте. В sgl_perspective угол задаётся в радианах. |
 | `angle`, `angle_rad`, `x`, `y`, `z` | Угол и ось поворота либо компоненты переноса/масштаба. angle_rad — радианы; glRotate принимает градусы. |
 
-- [`image\gpu\glFrustum`](../../docs/core_catalog/bindings/image.lm2#L5155)
+- [`image.gpu\glFrustum`](../../docs/core_catalog/bindings/image.lm2#L5155)
 
   **Форма вызова [`glFrustum`](../../docs/core_catalog/bindings/image.lm2#L5155):**
 
   ```lm2
-  image\gpu\sdl\glFrustum(input_left input_right input_bottom input_top input_near_val input_far_val)
+  image.gpu\sdl\glFrustum(input_left input_right input_bottom input_top input_near_val input_far_val)
   ```
 
   Источник: [SDL_opengl.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-911) · [LMX adapter: image.lm2:5143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5143) · [glFrustum.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glFrustum.xml)
@@ -1693,12 +1693,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L6851)
+- [`image.gpu\glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L6851)
 
   **Форма вызова [`glFrustumfOES`](../../docs/core_catalog/bindings/image.lm2#L6851):**
 
   ```lm2
-  image\gpu\sdl\glFrustumfOES(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sdl\glFrustumfOES(input_l input_r input_b input_t input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5657) · [LMX adapter: image.lm2:6841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6841) · [gl.xml:12789](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12789)
@@ -1709,12 +1709,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L6437)
+- [`image.gpu\glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L6437)
 
   **Форма вызова [`glFrustumxOES`](../../docs/core_catalog/bindings/image.lm2#L6437):**
 
   ```lm2
-  image\gpu\sdl\glFrustumxOES(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sdl\glFrustumxOES(input_l input_r input_b input_t input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5533) · [LMX adapter: image.lm2:6427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6427) · [gl.xml:12808](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12808)
@@ -1725,12 +1725,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glOrtho`](../../docs/core_catalog/bindings/image.lm2#L5167)
+- [`image.gpu\glOrtho`](../../docs/core_catalog/bindings/image.lm2#L5167)
 
   **Форма вызова [`glOrtho`](../../docs/core_catalog/bindings/image.lm2#L5167):**
 
   ```lm2
-  image\gpu\sdl\glOrtho(input_left input_right input_bottom input_top input_near_val input_far_val)
+  image.gpu\sdl\glOrtho(input_left input_right input_bottom input_top input_near_val input_far_val)
   ```
 
   Источник: [SDL_opengl.h:907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-907) · [LMX adapter: image.lm2:5143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5143) · [glOrtho.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glOrtho.xml)
@@ -1741,12 +1741,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L6861)
+- [`image.gpu\glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L6861)
 
   **Форма вызова [`glOrthofOES`](../../docs/core_catalog/bindings/image.lm2#L6861):**
 
   ```lm2
-  image\gpu\sdl\glOrthofOES(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sdl\glOrthofOES(input_l input_r input_b input_t input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5659) · [LMX adapter: image.lm2:6841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6841) · [gl.xml:19959](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19959)
@@ -1757,12 +1757,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L6447)
+- [`image.gpu\glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L6447)
 
   **Форма вызова [`glOrthoxOES`](../../docs/core_catalog/bindings/image.lm2#L6447):**
 
   ```lm2
-  image\gpu\sdl\glOrthoxOES(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sdl\glOrthoxOES(input_l input_r input_b input_t input_n input_f)
   ```
 
   Источник: [SDL_opengl_glext.h:5549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5549) · [LMX adapter: image.lm2:6427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6427) · [gl.xml:19978](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19978)
@@ -1773,12 +1773,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRotated`](../../docs/core_catalog/bindings/image.lm2#L5086)
+- [`image.gpu\glRotated`](../../docs/core_catalog/bindings/image.lm2#L5086)
 
   **Форма вызова [`glRotated`](../../docs/core_catalog/bindings/image.lm2#L5086):**
 
   ```lm2
-  image\gpu\sdl\glRotated(input_angle input_x input_y input_z)
+  image.gpu\sdl\glRotated(input_angle input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-930) · [LMX adapter: image.lm2:5078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5078) · [glRotate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRotate.xml)
@@ -1789,12 +1789,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRotatef`](../../docs/core_catalog/bindings/image.lm2#L6719)
+- [`image.gpu\glRotatef`](../../docs/core_catalog/bindings/image.lm2#L6719)
 
   **Форма вызова [`glRotatef`](../../docs/core_catalog/bindings/image.lm2#L6719):**
 
   ```lm2
-  image\gpu\sdl\glRotatef(input_angle input_x input_y input_z)
+  image.gpu\sdl\glRotatef(input_angle input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-932) · [LMX adapter: image.lm2:6711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6711) · [glRotate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRotate.xml)
@@ -1805,12 +1805,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L6395)
+- [`image.gpu\glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L6395)
 
   **Форма вызова [`glRotatexOES`](../../docs/core_catalog/bindings/image.lm2#L6395):**
 
   ```lm2
-  image\gpu\sdl\glRotatexOES(input_angle input_x input_y input_z)
+  image.gpu\sdl\glRotatexOES(input_angle input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5553) · [LMX adapter: image.lm2:6387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6387) · [gl.xml:22850](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22850)
@@ -1821,12 +1821,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScaled`](../../docs/core_catalog/bindings/image.lm2#L5403)
+- [`image.gpu\glScaled`](../../docs/core_catalog/bindings/image.lm2#L5403)
 
   **Форма вызова [`glScaled`](../../docs/core_catalog/bindings/image.lm2#L5403):**
 
   ```lm2
-  image\gpu\sdl\glScaled(input_x input_y input_z)
+  image.gpu\sdl\glScaled(input_x input_y input_z)
   ```
 
   <a id="worked-capi_91dcff622fea147c"></a>
@@ -1836,7 +1836,7 @@ Scissor:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glScaled(x y z)
+      image.gpu\sdl\glScaled(x y z)
       calls += 1
   ```
 
@@ -1850,12 +1850,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScalef`](../../docs/core_catalog/bindings/image.lm2#L7421)
+- [`image.gpu\glScalef`](../../docs/core_catalog/bindings/image.lm2#L7421)
 
   **Форма вызова [`glScalef`](../../docs/core_catalog/bindings/image.lm2#L7421):**
 
   ```lm2
-  image\gpu\sdl\glScalef(input_x input_y input_z)
+  image.gpu\sdl\glScalef(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-936) · [LMX adapter: image.lm2:7407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7407) · [glScale.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glScale.xml)
@@ -1866,12 +1866,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L6680)
+- [`image.gpu\glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L6680)
 
   **Форма вызова [`glScalexOES`](../../docs/core_catalog/bindings/image.lm2#L6680):**
 
   ```lm2
-  image\gpu\sdl\glScalexOES(input_x input_y input_z)
+  image.gpu\sdl\glScalexOES(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5554) · [LMX adapter: image.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6666)
@@ -1882,12 +1882,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glTranslated`](../../docs/core_catalog/bindings/image.lm2#L5410)
+- [`image.gpu\glTranslated`](../../docs/core_catalog/bindings/image.lm2#L5410)
 
   **Форма вызова [`glTranslated`](../../docs/core_catalog/bindings/image.lm2#L5410):**
 
   ```lm2
-  image\gpu\sdl\glTranslated(input_x input_y input_z)
+  image.gpu\sdl\glTranslated(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-938) · [LMX adapter: image.lm2:5389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5389) · [glTranslate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTranslate.xml)
@@ -1898,12 +1898,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L7428)
+- [`image.gpu\glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L7428)
 
   **Форма вызова [`glTranslatef`](../../docs/core_catalog/bindings/image.lm2#L7428):**
 
   ```lm2
-  image\gpu\sdl\glTranslatef(input_x input_y input_z)
+  image.gpu\sdl\glTranslatef(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-939) · [LMX adapter: image.lm2:7407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7407) · [glTranslate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTranslate.xml)
@@ -1914,12 +1914,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L6687)
+- [`image.gpu\glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L6687)
 
   **Форма вызова [`glTranslatexOES`](../../docs/core_catalog/bindings/image.lm2#L6687):**
 
   ```lm2
-  image\gpu\sdl\glTranslatexOES(input_x input_y input_z)
+  image.gpu\sdl\glTranslatexOES(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5559) · [LMX adapter: image.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6666)
@@ -1930,12 +1930,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L54257)
+- [`image.gpu\sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L54257)
 
   **Форма вызова [`sgl_frustum`](../../docs/core_catalog/bindings/image.lm2#L54257):**
 
   ```lm2
-  image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4435) · [LMX adapter: image.lm2:54248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
@@ -1948,12 +1948,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L54267)
+- [`image.gpu\sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L54267)
 
   **Форма вызова [`sgl_ortho`](../../docs/core_catalog/bindings/image.lm2#L54267):**
 
   ```lm2
-  image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
+  image.gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4445) · [LMX adapter: image.lm2:54248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54248)
@@ -1966,12 +1966,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L54183)
+- [`image.gpu\sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L54183)
 
   **Форма вызова [`sgl_rotate`](../../docs/core_catalog/bindings/image.lm2#L54183):**
 
   ```lm2
-  image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
+  image.gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4405) · [LMX adapter: image.lm2:54176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54176)
@@ -1984,12 +1984,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L54470)
+- [`image.gpu\sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L54470)
 
   **Форма вызова [`sgl_scale`](../../docs/core_catalog/bindings/image.lm2#L54470):**
 
   ```lm2
-  image\gpu\sokol\sgl_scale(input_x input_y input_z)
+  image.gpu\sokol\sgl_scale(input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4415) · [LMX adapter: image.lm2:54464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
@@ -2002,12 +2002,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L54477)
+- [`image.gpu\sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L54477)
 
   **Форма вызова [`sgl_translate`](../../docs/core_catalog/bindings/image.lm2#L54477):**
 
   ```lm2
-  image\gpu\sokol\sgl_translate(input_x input_y input_z)
+  image.gpu\sokol\sgl_translate(input_x input_y input_z)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4425) · [LMX adapter: image.lm2:54464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54464)
@@ -2020,12 +2020,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L54244)
+- [`image.gpu\sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L54244)
 
   **Форма вызова [`sgl_perspective`](../../docs/core_catalog/bindings/image.lm2#L54244):**
 
   ```lm2
-  image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
+  image.gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4455) · [LMX adapter: image.lm2:54237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54237)
@@ -2047,12 +2047,12 @@ Scissor:
 | --- | --- |
 | `x`, `y`, `z`, `w`, `v`, `coords` | Растровая позиция отдельными компонентами или массивом. RasterPos преобразует координаты текущими матрицами; WindowPos задаёт оконные координаты непосредственно. |
 
-- [`image\gpu\glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L5352)
+- [`image.gpu\glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L5352)
 
   **Форма вызова [`glRasterPos2d`](../../docs/core_catalog/bindings/image.lm2#L5352):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2d(input_x input_y)
+  image.gpu\sdl\glRasterPos2d(input_x input_y)
   ```
 
   Источник: [SDL_opengl.h:1116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1116) · [LMX adapter: image.lm2:5346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5346) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2063,12 +2063,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47064)
+- [`image.gpu\glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47064)
 
   **Форма вызова [`glRasterPos2dv`](../../docs/core_catalog/bindings/image.lm2#L47064):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2dv(input_v)
+  image.gpu\sdl\glRasterPos2dv(input_v)
   ```
 
   <a id="worked-capi_db2d3fecf672ce7c"></a>
@@ -2078,7 +2078,7 @@ Scissor:
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glRasterPos2dv(v)
+      image.gpu\sdl\glRasterPos2dv(v)
       calls += 1
   ```
 
@@ -2092,12 +2092,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L7370)
+- [`image.gpu\glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L7370)
 
   **Форма вызова [`glRasterPos2f`](../../docs/core_catalog/bindings/image.lm2#L7370):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2f(input_x input_y)
+  image.gpu\sdl\glRasterPos2f(input_x input_y)
   ```
 
   Источник: [SDL_opengl.h:1117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1117) · [LMX adapter: image.lm2:7364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7364) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2108,12 +2108,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47517)
+- [`image.gpu\glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47517)
 
   **Форма вызова [`glRasterPos2fv`](../../docs/core_catalog/bindings/image.lm2#L47517):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2fv(input_v)
+  image.gpu\sdl\glRasterPos2fv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1132) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47493) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2124,12 +2124,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L8023)
+- [`image.gpu\glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L8023)
 
   **Форма вызова [`glRasterPos2i`](../../docs/core_catalog/bindings/image.lm2#L8023):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2i(input_x input_y)
+  image.gpu\sdl\glRasterPos2i(input_x input_y)
   ```
 
   Источник: [SDL_opengl.h:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1118) · [LMX adapter: image.lm2:8017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8017) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2140,12 +2140,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47772)
+- [`image.gpu\glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47772)
 
   **Форма вызова [`glRasterPos2iv`](../../docs/core_catalog/bindings/image.lm2#L47772):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2iv(input_v)
+  image.gpu\sdl\glRasterPos2iv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1133) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47748) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2156,12 +2156,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L8323)
+- [`image.gpu\glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L8323)
 
   **Форма вызова [`glRasterPos2s`](../../docs/core_catalog/bindings/image.lm2#L8323):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2s(input_x input_y)
+  image.gpu\sdl\glRasterPos2s(input_x input_y)
   ```
 
   Источник: [SDL_opengl.h:1119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1119) · [LMX adapter: image.lm2:8317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8317) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2172,12 +2172,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47940)
+- [`image.gpu\glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47940)
 
   **Форма вызова [`glRasterPos2sv`](../../docs/core_catalog/bindings/image.lm2#L47940):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2sv(input_v)
+  image.gpu\sdl\glRasterPos2sv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1134) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47916) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2188,12 +2188,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L6656)
+- [`image.gpu\glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L6656)
 
   **Форма вызова [`glRasterPos2xOES`](../../docs/core_catalog/bindings/image.lm2#L6656):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2xOES(input_x input_y)
+  image.gpu\sdl\glRasterPos2xOES(input_x input_y)
   ```
 
   Источник: [SDL_opengl_glext.h:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5604) · [LMX adapter: image.lm2:6650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6650)
@@ -2204,12 +2204,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47168)
+- [`image.gpu\glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47168)
 
   **Форма вызова [`glRasterPos2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47168):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos2xvOES(input_coords)
+  image.gpu\sdl\glRasterPos2xvOES(input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:5605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5605) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47146) · [gl.xml:22211](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22211)
@@ -2220,12 +2220,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L5396)
+- [`image.gpu\glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L5396)
 
   **Форма вызова [`glRasterPos3d`](../../docs/core_catalog/bindings/image.lm2#L5396):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3d(input_x input_y input_z)
+  image.gpu\sdl\glRasterPos3d(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:1121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1121) · [LMX adapter: image.lm2:5389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5389) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2236,12 +2236,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47070)
+- [`image.gpu\glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47070)
 
   **Форма вызова [`glRasterPos3dv`](../../docs/core_catalog/bindings/image.lm2#L47070):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3dv(input_v)
+  image.gpu\sdl\glRasterPos3dv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1136) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47040) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2252,12 +2252,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L7414)
+- [`image.gpu\glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L7414)
 
   **Форма вызова [`glRasterPos3f`](../../docs/core_catalog/bindings/image.lm2#L7414):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3f(input_x input_y input_z)
+  image.gpu\sdl\glRasterPos3f(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1122) · [LMX adapter: image.lm2:7407](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7407) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2268,12 +2268,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47523)
+- [`image.gpu\glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47523)
 
   **Форма вызова [`glRasterPos3fv`](../../docs/core_catalog/bindings/image.lm2#L47523):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3fv(input_v)
+  image.gpu\sdl\glRasterPos3fv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1137) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47493) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2284,12 +2284,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L8067)
+- [`image.gpu\glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L8067)
 
   **Форма вызова [`glRasterPos3i`](../../docs/core_catalog/bindings/image.lm2#L8067):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3i(input_x input_y input_z)
+  image.gpu\sdl\glRasterPos3i(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1123) · [LMX adapter: image.lm2:8060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8060) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2300,12 +2300,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47778)
+- [`image.gpu\glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47778)
 
   **Форма вызова [`glRasterPos3iv`](../../docs/core_catalog/bindings/image.lm2#L47778):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3iv(input_v)
+  image.gpu\sdl\glRasterPos3iv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1138) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47748) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2316,12 +2316,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L8367)
+- [`image.gpu\glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L8367)
 
   **Форма вызова [`glRasterPos3s`](../../docs/core_catalog/bindings/image.lm2#L8367):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3s(input_x input_y input_z)
+  image.gpu\sdl\glRasterPos3s(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1124) · [LMX adapter: image.lm2:8360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8360) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2332,12 +2332,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47946)
+- [`image.gpu\glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47946)
 
   **Форма вызова [`glRasterPos3sv`](../../docs/core_catalog/bindings/image.lm2#L47946):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3sv(input_v)
+  image.gpu\sdl\glRasterPos3sv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1139) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47916) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2348,12 +2348,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L6673)
+- [`image.gpu\glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L6673)
 
   **Форма вызова [`glRasterPos3xOES`](../../docs/core_catalog/bindings/image.lm2#L6673):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3xOES(input_x input_y input_z)
+  image.gpu\sdl\glRasterPos3xOES(input_x input_y input_z)
   ```
 
   Источник: [SDL_opengl_glext.h:5606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5606) · [LMX adapter: image.lm2:6666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6666)
@@ -2364,12 +2364,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47174)
+- [`image.gpu\glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47174)
 
   **Форма вызова [`glRasterPos3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47174):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos3xvOES(input_coords)
+  image.gpu\sdl\glRasterPos3xvOES(input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:5607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5607) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47146) · [gl.xml:22269](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22269)
@@ -2380,12 +2380,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L5444)
+- [`image.gpu\glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L5444)
 
   **Форма вызова [`glRasterPos4d`](../../docs/core_catalog/bindings/image.lm2#L5444):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4d(input_x input_y input_z input_w)
+  image.gpu\sdl\glRasterPos4d(input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1126) · [LMX adapter: image.lm2:5436](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-5436) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2396,12 +2396,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L47076)
+- [`image.gpu\glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L47076)
 
   **Форма вызова [`glRasterPos4dv`](../../docs/core_catalog/bindings/image.lm2#L47076):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4dv(input_v)
+  image.gpu\sdl\glRasterPos4dv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1141) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47040) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2412,12 +2412,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L7462)
+- [`image.gpu\glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L7462)
 
   **Форма вызова [`glRasterPos4f`](../../docs/core_catalog/bindings/image.lm2#L7462):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4f(input_x input_y input_z input_w)
+  image.gpu\sdl\glRasterPos4f(input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl.h:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1127) · [LMX adapter: image.lm2:7454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-7454) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2428,12 +2428,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L47529)
+- [`image.gpu\glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L47529)
 
   **Форма вызова [`glRasterPos4fv`](../../docs/core_catalog/bindings/image.lm2#L47529):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4fv(input_v)
+  image.gpu\sdl\glRasterPos4fv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1142) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47493) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2444,12 +2444,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L8101)
+- [`image.gpu\glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L8101)
 
   **Форма вызова [`glRasterPos4i`](../../docs/core_catalog/bindings/image.lm2#L8101):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4i(input_x input_y input_z input_w)
+  image.gpu\sdl\glRasterPos4i(input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl.h:1128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1128) · [LMX adapter: image.lm2:8093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8093) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2460,12 +2460,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L47784)
+- [`image.gpu\glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L47784)
 
   **Форма вызова [`glRasterPos4iv`](../../docs/core_catalog/bindings/image.lm2#L47784):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4iv(input_v)
+  image.gpu\sdl\glRasterPos4iv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1143) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47748) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2476,12 +2476,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L8401)
+- [`image.gpu\glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L8401)
 
   **Форма вызова [`glRasterPos4s`](../../docs/core_catalog/bindings/image.lm2#L8401):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4s(input_x input_y input_z input_w)
+  image.gpu\sdl\glRasterPos4s(input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl.h:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1129) · [LMX adapter: image.lm2:8393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-8393) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2492,12 +2492,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L47952)
+- [`image.gpu\glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L47952)
 
   **Форма вызова [`glRasterPos4sv`](../../docs/core_catalog/bindings/image.lm2#L47952):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4sv(input_v)
+  image.gpu\sdl\glRasterPos4sv(input_v)
   ```
 
   Источник: [SDL_opengl.h:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=ru#line-1144) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47916) · [glRasterPos.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glRasterPos.xml)
@@ -2508,12 +2508,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L6706)
+- [`image.gpu\glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L6706)
 
   **Форма вызова [`glRasterPos4xOES`](../../docs/core_catalog/bindings/image.lm2#L6706):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4xOES(input_x input_y input_z input_w)
+  image.gpu\sdl\glRasterPos4xOES(input_x input_y input_z input_w)
   ```
 
   Источник: [SDL_opengl_glext.h:5608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5608) · [LMX adapter: image.lm2:6698](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-6698) · [gl.xml:22325](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22325)
@@ -2524,12 +2524,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47180)
+- [`image.gpu\glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47180)
 
   **Форма вызова [`glRasterPos4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47180):**
 
   ```lm2
-  image\gpu\sdl\glRasterPos4xvOES(input_coords)
+  image.gpu\sdl\glRasterPos4xvOES(input_coords)
   ```
 
   Источник: [SDL_opengl_glext.h:5609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=ru#line-5609) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-47146) · [gl.xml:22332](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22332)
@@ -2551,12 +2551,12 @@ Scissor:
 | `deg`, `rad` | Угол для перевода градусов в радианы или обратно. |
 | `width`, `height`, `desc` | Размеры исходной области и настройки вписывания в цель рисования. |
 
-- [`image\gpu\sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L54276)
+- [`image.gpu\sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L54276)
 
   **Форма вызова [`sgl_deg`](../../docs/core_catalog/bindings/image.lm2#L54276):**
 
   ```lm2
-  image\gpu\sokol\sgl_deg(input_rad)
+  image.gpu\sokol\sgl_deg(input_rad)
   ```
 
   <a id="worked-capi_1b1e43f67d853d6d"></a>
@@ -2565,7 +2565,7 @@ Scissor:
   Камера повернулась на пол-оборота. Выведем угол в градусах.
 
   ```lm2
-  float: radians := 3.14159265, degrees := image\gpu\sokol\sgl_deg(radians)
+  float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
   ```
 
   Пол-оборота соответствует 180°.
@@ -2580,12 +2580,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L54233)
+- [`image.gpu\sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L54233)
 
   **Форма вызова [`sgl_lookat`](../../docs/core_catalog/bindings/image.lm2#L54233):**
 
   ```lm2
-  image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
+  image.gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:4465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-4465) · [LMX adapter: image.lm2:54221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54221)
@@ -2598,12 +2598,12 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L54192)
+- [`image.gpu\sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L54192)
 
   **Форма вызова [`sgl_rad`](../../docs/core_catalog/bindings/image.lm2#L54192):**
 
   ```lm2
-  image\gpu\sokol\sgl_rad(input_deg)
+  image.gpu\sokol\sgl_rad(input_deg)
   ```
 
   **Реализация в заголовке:** [sokol_gl.h:3731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=ru#line-3731) · [LMX adapter: image.lm2:54187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54187)
@@ -2616,14 +2616,14 @@ Scissor:
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`image\gpu\slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L55005)
+- [`image.gpu\slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L55005)
 
   вычислить viewport для содержимого с фиксированным соотношением сторон 'letterboxing' во фреймбуфере с переменным соотношением сторон
 
   **Форма вызова [`slbx_letterbox`](../../docs/core_catalog/bindings/image.lm2#L55005):**
 
   ```lm2
-  image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
+  image.gpu\sokol\slbx_letterbox(input_width input_height input_desc)
   ```
 
   **Реализация в заголовке:** [sokol_letterbox.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=ru#line-198) · [LMX adapter: image.lm2:54995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-54995)

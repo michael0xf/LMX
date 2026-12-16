@@ -11,7 +11,7 @@ Find the probability below the centre of a standard normal distribution. At the 
 NormalMidpoint:
     return: double
     run:
-        double: offset := 0.0, errorFunction := math\cephes\erf(offset)
+        double: offset := 0.0, errorFunction := math.cephes\erf(offset)
         return: (errorFunction + 1.0) / 2.0
 ```
 
@@ -72,7 +72,7 @@ extern double lmx_cephes_acos ( double x )
 **Call shape [`lmx_cephes_acos`](../math.lm2#L236):**
 
 ```lm2
-math\cephes\acos(input_x)
+math.cephes\acos(input_x)
 ```
 
 **C implementation:** [asin.c:306 (acos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-306)
@@ -102,7 +102,7 @@ extern double lmx_cephes_acosh ( double x )
 **Call shape [`lmx_cephes_acosh`](../math.lm2#L241):**
 
 ```lm2
-math\cephes\acosh(input_x)
+math.cephes\acosh(input_x)
 ```
 
 **C implementation:** [acosh.c:137 (acosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Facosh.c&lang=en#line-137)
@@ -136,7 +136,7 @@ extern int lmx_cephes_airy ( double x , double * ai , double * aip , double * bi
 **Call shape [`lmx_cephes_airy`](../math.lm2#L671):**
 
 ```lm2
-math\cephes\airy(input_x input_ai input_aip input_bi input_bip)
+math.cephes\airy(input_x input_ai input_aip input_bi input_bip)
 ```
 
 **C implementation:** [airy.c:838 (airy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fairy.c&lang=en#line-838)
@@ -166,7 +166,7 @@ extern double lmx_cephes_asin ( double x )
 **Call shape [`lmx_cephes_asin`](../math.lm2#L246):**
 
 ```lm2
-math\cephes\asin(input_x)
+math.cephes\asin(input_x)
 ```
 
 **C implementation:** [asin.c:255 (asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasin.c&lang=en#line-255)
@@ -196,7 +196,7 @@ extern double lmx_cephes_asinh ( double xx )
 **Call shape [`lmx_cephes_asinh`](../math.lm2#L494):**
 
 ```lm2
-math\cephes\asinh(input_xx)
+math.cephes\asinh(input_xx)
 ```
 
 **C implementation:** [asinh.c:123 (asinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fasinh.c&lang=en#line-123)
@@ -226,7 +226,7 @@ extern double lmx_cephes_atan ( double x )
 **Call shape [`lmx_cephes_atan`](../math.lm2#L251):**
 
 ```lm2
-math\cephes\atan(input_x)
+math.cephes\atan(input_x)
 ```
 
 **C implementation:** [atan.c:191 (atan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-191)
@@ -257,7 +257,7 @@ extern double lmx_cephes_atan2 ( double y , double x )
 **Call shape [`lmx_cephes_atan2`](../math.lm2#L538):**
 
 ```lm2
-math\cephes\atan2(input_y input_x)
+math.cephes\atan2(input_y input_x)
 ```
 
 **C implementation:** [atan.c:250 (atan2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatan.c&lang=en#line-250)
@@ -287,7 +287,7 @@ extern double lmx_cephes_atanh ( double x )
 **Call shape [`lmx_cephes_atanh`](../math.lm2#L256):**
 
 ```lm2
-math\cephes\atanh(input_x)
+math.cephes\atanh(input_x)
 ```
 
 **C implementation:** [atanh.c:125 (atanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fatanh.c&lang=en#line-125)
@@ -319,7 +319,7 @@ extern double lmx_cephes_bdtr ( int k , int n , double p )
 **Call shape [`lmx_cephes_bdtr`](../math.lm2#L829):**
 
 ```lm2
-math\cephes\bdtr(input_k input_n input_p)
+math.cephes\bdtr(input_k input_n input_p)
 ```
 
 **C implementation:** [bdtr.c:198 (bdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-198)
@@ -341,10 +341,10 @@ CephesBinomialInspection:
     return: int
     run:
         double:
-            accepted := math\bdtr(1 10 0.1)
-            rejected := math\bdtrc(1 10 0.1)
-        Standard\assert(math\fabs(accepted - 0.7360989291) < 1e-12)
-        Standard\assert(math\fabs(accepted + rejected - 1.0) < 1e-12)
+            accepted := math.bdtr(1 10 0.1)
+            rejected := math.bdtrc(1 10 0.1)
+        Standard\assert(math.fabs(accepted - 0.7360989291) < 1e-12)
+        Standard\assert(math.fabs(accepted + rejected - 1.0) < 1e-12)
         Standard\puts("accept = 0.7360989291; reject = 0.2639010709")
         return: 0
 ```
@@ -376,7 +376,7 @@ extern double lmx_cephes_bdtrc ( int k , int n , double p )
 **Call shape [`lmx_cephes_bdtrc`](../math.lm2#L836):**
 
 ```lm2
-math\cephes\bdtrc(input_k input_n input_p)
+math.cephes\bdtrc(input_k input_n input_p)
 ```
 
 **C implementation:** [bdtr.c:160 (bdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-160)
@@ -408,7 +408,7 @@ extern double lmx_cephes_bdtri ( int k , int n , double y )
 **Call shape [`lmx_cephes_bdtri`](../math.lm2#L869):**
 
 ```lm2
-math\cephes\bdtri(input_k input_n input_y)
+math.cephes\bdtri(input_k input_n input_y)
 ```
 
 **C implementation:** [bdtr.c:230 (bdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbdtr.c&lang=en#line-230)
@@ -439,7 +439,7 @@ extern double lmx_cephes_beta ( double a , double b )
 **Call shape [`lmx_cephes_beta`](../math.lm2#L78):**
 
 ```lm2
-math\cephes\beta(input_a input_b)
+math.cephes\beta(input_a input_b)
 ```
 
 <a id="worked-capi_3d4cb6851988156f"></a>
@@ -452,7 +452,7 @@ UniformWeight:
     return: double
     run:
         double: first := 1.0, second := 1.0
-        return: math\cephes\beta(first second)
+        return: math.cephes\beta(first second)
 ```
 
 Integrating one from 0 to 1 gives 1.
@@ -486,7 +486,7 @@ extern double lmx_cephes_btdtr ( double a , double b , double x )
 **Call shape [`lmx_cephes_btdtr`](../math.lm2#L110):**
 
 ```lm2
-math\cephes\btdtr(input_a input_b input_x)
+math.cephes\btdtr(input_a input_b input_x)
 ```
 
 **C implementation:** [btdtr.c:59 (btdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fbtdtr.c&lang=en#line-59)
@@ -516,7 +516,7 @@ extern double lmx_cephes_cabs ( lmx_cephes_complex * z )
 **Call shape [`lmx_cephes_cabs`](../math.lm2#L960):**
 
 ```lm2
-math\cephes\cabs(input_z)
+math.cephes\cabs(input_z)
 ```
 
 <a id="worked-capi_c97bb84f7b8a882e"></a>
@@ -525,7 +525,7 @@ math\cephes\cabs(input_z)
 Measure how far the result of `cabs` lies from `reference`.
 
 ```lm2
-double: observed := math\cephes\cabs(z), difference := observed - reference
+double: observed := math.cephes\cabs(z), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -556,7 +556,7 @@ extern void lmx_cephes_cacos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_cacos`](../math.lm2#L969):**
 
 ```lm2
-math\cephes\cacos(input_z input_w)
+math.cephes\cacos(input_z input_w)
 ```
 
 **C implementation:** [clog.c:642 (cacos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-642)
@@ -585,7 +585,7 @@ extern void lmx_cephes_cacosh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 **Call shape [`lmx_cephes_cacosh`](../math.lm2#L975):**
 
 ```lm2
-math\cephes\cacosh(input_z input_w)
+math.cephes\cacosh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:887 (cacosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-887)
@@ -615,7 +615,7 @@ extern void lmx_cephes_cadd ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 **Call shape [`lmx_cephes_cadd`](../math.lm2#L920):**
 
 ```lm2
-math\cephes\cadd(input_a input_b input_c)
+math.cephes\cadd(input_a input_b input_c)
 ```
 
 **C implementation:** [cmplx.c:109 (cadd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-109)
@@ -644,7 +644,7 @@ extern void lmx_cephes_casin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_casin`](../math.lm2#L981):**
 
 ```lm2
-math\cephes\casin(input_z input_w)
+math.cephes\casin(input_z input_w)
 ```
 
 **C implementation:** [clog.c:524 (casin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-524)
@@ -673,7 +673,7 @@ extern void lmx_cephes_casinh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 **Call shape [`lmx_cephes_casinh`](../math.lm2#L987):**
 
 ```lm2
-math\cephes\casinh(input_z input_w)
+math.cephes\casinh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:805 (casinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-805)
@@ -702,7 +702,7 @@ extern void lmx_cephes_catan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_catan`](../math.lm2#L993):**
 
 ```lm2
-math\cephes\catan(input_z input_w)
+math.cephes\catan(input_z input_w)
 ```
 
 **C implementation:** [clog.c:697 (catan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-697)
@@ -731,7 +731,7 @@ extern void lmx_cephes_catanh ( lmx_cephes_complex * z , lmx_cephes_complex * w 
 **Call shape [`lmx_cephes_catanh`](../math.lm2#L999):**
 
 ```lm2
-math\cephes\catanh(input_z input_w)
+math.cephes\catanh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:971 (catanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-971)
@@ -761,7 +761,7 @@ extern double lmx_cephes_cbrt ( double x )
 **Call shape [`lmx_cephes_cbrt`](../math.lm2#L261):**
 
 ```lm2
-math\cephes\cbrt(input_x)
+math.cephes\cbrt(input_x)
 ```
 
 <a id="worked-capi_86d2aa733a3ead84"></a>
@@ -774,7 +774,7 @@ CubeEdge:
     return: double
     run:
         volume :double 125.0
-        return: math\cephes\cbrt(volume)
+        return: math.cephes\cbrt(volume)
 ```
 
 Each edge measures 5 cm.
@@ -805,7 +805,7 @@ extern void lmx_cephes_ccos ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_ccos`](../math.lm2#L1005):**
 
 ```lm2
-math\cephes\ccos(input_z input_w)
+math.cephes\ccos(input_z input_w)
 ```
 
 **C implementation:** [clog.c:255 (ccos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-255)
@@ -834,7 +834,7 @@ extern void lmx_cephes_ccosh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_ccosh`](../math.lm2#L1011):**
 
 ```lm2
-math\cephes\ccosh(input_z input_w)
+math.cephes\ccosh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:847 (ccosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-847)
@@ -863,7 +863,7 @@ extern void lmx_cephes_ccot ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_ccot`](../math.lm2#L1017):**
 
 ```lm2
-math\cephes\ccot(input_z input_w)
+math.cephes\ccot(input_z input_w)
 ```
 
 **C implementation:** [clog.c:365 (ccot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-365)
@@ -893,7 +893,7 @@ extern void lmx_cephes_cdiv ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 **Call shape [`lmx_cephes_cdiv`](../math.lm2#L927):**
 
 ```lm2
-math\cephes\cdiv(input_a input_b input_c)
+math.cephes\cdiv(input_a input_b input_c)
 ```
 
 **C implementation:** [cmplx.c:147 (cdiv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-147)
@@ -923,7 +923,7 @@ extern double lmx_cephes_ceil ( double x )
 **Call shape [`lmx_cephes_ceil`](../math.lm2#L266):**
 
 ```lm2
-math\cephes\ceil(input_x)
+math.cephes\ceil(input_x)
 ```
 
 **C implementation:** [floor.c:109 (ceil)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-109)
@@ -952,7 +952,7 @@ extern void lmx_cephes_cexp ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_cexp`](../math.lm2#L1023):**
 
 ```lm2
-math\cephes\cexp(input_z input_w)
+math.cephes\cexp(input_z input_w)
 ```
 
 **C implementation:** [clog.c:142 (cexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-142)
@@ -984,7 +984,7 @@ extern double lmx_cephes_chbevl ( double x , double * array , int n )
 **Call shape [`lmx_cephes_chbevl`](../math.lm2#L636):**
 
 ```lm2
-math\cephes\chbevl(input_x input_array input_n)
+math.cephes\chbevl(input_x input_array input_n)
 ```
 
 **C implementation:** [chbevl.c:60 (chbevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fchbevl.c&lang=en#line-60)
@@ -1015,7 +1015,7 @@ extern double lmx_cephes_chdtr ( double df , double x )
 **Call shape [`lmx_cephes_chdtr`](../math.lm2#L159):**
 
 ```lm2
-math\cephes\chdtr(input_df input_x)
+math.cephes\chdtr(input_df input_x)
 ```
 
 **C implementation:** [chdtr.c:173 (chdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-173)
@@ -1046,7 +1046,7 @@ extern double lmx_cephes_chdtrc ( double df , double x )
 **Call shape [`lmx_cephes_chdtrc`](../math.lm2#L165):**
 
 ```lm2
-math\cephes\chdtrc(input_df input_x)
+math.cephes\chdtrc(input_df input_x)
 ```
 
 **C implementation:** [chdtr.c:159 (chdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-159)
@@ -1077,7 +1077,7 @@ extern double lmx_cephes_chdtri ( double df , double y )
 **Call shape [`lmx_cephes_chdtri`](../math.lm2#L175):**
 
 ```lm2
-math\cephes\chdtri(input_df input_y)
+math.cephes\chdtri(input_df input_y)
 ```
 
 **C implementation:** [chdtr.c:187 (chdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fchdtr.c&lang=en#line-187)
@@ -1106,7 +1106,7 @@ extern void lmx_cephes_clog ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_clog`](../math.lm2#L1029):**
 
 ```lm2
-math\cephes\clog(input_z input_w)
+math.cephes\clog(input_z input_w)
 ```
 
 **C implementation:** [clog.c:86 (clog)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-86)
@@ -1135,7 +1135,7 @@ extern void lmx_cephes_cmov ( void * a , void * b )
 **Call shape [`lmx_cephes_cmov`](../math.lm2#L891):**
 
 ```lm2
-math\cephes\cmov(input_a input_b)
+math.cephes\cmov(input_a input_b)
 ```
 
 **C implementation:** [cmplx.c:177 (cmov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-177)
@@ -1165,7 +1165,7 @@ extern void lmx_cephes_cmul ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 **Call shape [`lmx_cephes_cmul`](../math.lm2#L934):**
 
 ```lm2
-math\cephes\cmul(input_a input_b input_c)
+math.cephes\cmul(input_a input_b input_c)
 ```
 
 **C implementation:** [cmplx.c:132 (cmul)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-132)
@@ -1193,7 +1193,7 @@ extern void lmx_cephes_cneg ( lmx_cephes_complex * a )
 **Call shape [`lmx_cephes_cneg`](../math.lm2#L910):**
 
 ```lm2
-math\cephes\cneg(input_a)
+math.cephes\cneg(input_a)
 ```
 
 **C implementation:** [cmplx.c:192 (cneg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-192)
@@ -1223,7 +1223,7 @@ extern double lmx_cephes_cos ( double x )
 **Call shape [`lmx_cephes_cos`](../math.lm2#L271):**
 
 ```lm2
-math\cephes\cos(input_x)
+math.cephes\cos(input_x)
 ```
 
 **C implementation:** [sin.c:297 (cos)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-297)
@@ -1253,7 +1253,7 @@ extern double lmx_cephes_cosdg ( double x )
 **Call shape [`lmx_cephes_cosdg`](../math.lm2#L276):**
 
 ```lm2
-math\cephes\cosdg(input_x)
+math.cephes\cosdg(input_x)
 ```
 
 <a id="worked-capi_3b1a44b875dcf302"></a>
@@ -1266,7 +1266,7 @@ GroundDistance:
     return: double
     run:
         degrees :double 60.0
-        return: math\cephes\cosdg(degrees) * 8.0
+        return: math.cephes\cosdg(degrees) * 8.0
 ```
 
 The projection is 4 m.
@@ -1298,7 +1298,7 @@ extern double lmx_cephes_cosh ( double x )
 **Call shape [`lmx_cephes_cosh`](../math.lm2#L281):**
 
 ```lm2
-math\cephes\cosh(input_x)
+math.cephes\cosh(input_x)
 ```
 
 **C implementation:** [cosh.c:58 (cosh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcosh.c&lang=en#line-58)
@@ -1328,7 +1328,7 @@ extern double lmx_cephes_cosm1 ( double x )
 **Call shape [`lmx_cephes_cosm1`](../math.lm2#L286):**
 
 ```lm2
-math\cephes\cosm1(input_x)
+math.cephes\cosm1(input_x)
 ```
 
 **C implementation:** [unity.c:128 (cosm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-128)
@@ -1358,7 +1358,7 @@ extern double lmx_cephes_cot ( double x )
 **Call shape [`lmx_cephes_cot`](../math.lm2#L291):**
 
 ```lm2
-math\cephes\cot(input_x)
+math.cephes\cot(input_x)
 ```
 
 **C implementation:** [tan.c:219 (cot)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-219)
@@ -1388,7 +1388,7 @@ extern double lmx_cephes_cotdg ( double x )
 **Call shape [`lmx_cephes_cotdg`](../math.lm2#L296):**
 
 ```lm2
-math\cephes\cotdg(input_x)
+math.cephes\cotdg(input_x)
 ```
 
 **C implementation:** [tandg.c:171 (cotdg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftandg.c&lang=en#line-171)
@@ -1418,7 +1418,7 @@ extern void lmx_cephes_cpow ( lmx_cephes_complex * a , lmx_cephes_complex * z , 
 **Call shape [`lmx_cephes_cpow`](../math.lm2#L951):**
 
 ```lm2
-math\cephes\cpow(input_a input_z input_w)
+math.cephes\cpow(input_a input_z input_w)
 ```
 
 **C implementation:** [clog.c:1018 (cpow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-1018)
@@ -1447,7 +1447,7 @@ extern void lmx_cephes_csin ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_csin`](../math.lm2#L1035):**
 
 ```lm2
-math\cephes\csin(input_z input_w)
+math.cephes\csin(input_z input_w)
 ```
 
 **C implementation:** [clog.c:187 (csin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-187)
@@ -1476,7 +1476,7 @@ extern void lmx_cephes_csinh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_csinh`](../math.lm2#L1041):**
 
 ```lm2
-math\cephes\csinh(input_z input_w)
+math.cephes\csinh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:765 (csinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-765)
@@ -1505,7 +1505,7 @@ extern void lmx_cephes_csqrt ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_csqrt`](../math.lm2#L1047):**
 
 ```lm2
-math\cephes\csqrt(input_z input_w)
+math.cephes\csqrt(input_z input_w)
 ```
 
 **C implementation:** [cmplx.c:390 (csqrt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-390)
@@ -1535,7 +1535,7 @@ extern void lmx_cephes_csub ( lmx_cephes_complex * a , lmx_cephes_complex * b , 
 **Call shape [`lmx_cephes_csub`](../math.lm2#L941):**
 
 ```lm2
-math\cephes\csub(input_a input_b input_c)
+math.cephes\csub(input_a input_b input_c)
 ```
 
 **C implementation:** [cmplx.c:121 (csub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fcmplx.c&lang=en#line-121)
@@ -1564,7 +1564,7 @@ extern void lmx_cephes_ctan ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_ctan`](../math.lm2#L1053):**
 
 ```lm2
-math\cephes\ctan(input_z input_w)
+math.cephes\ctan(input_z input_w)
 ```
 
 **C implementation:** [clog.c:304 (ctan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-304)
@@ -1593,7 +1593,7 @@ extern void lmx_cephes_ctanh ( lmx_cephes_complex * z , lmx_cephes_complex * w )
 **Call shape [`lmx_cephes_ctanh`](../math.lm2#L1059):**
 
 ```lm2
-math\cephes\ctanh(input_z input_w)
+math.cephes\ctanh(input_z input_w)
 ```
 
 **C implementation:** [clog.c:929 (ctanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fclog.c&lang=en#line-929)
@@ -1623,7 +1623,7 @@ extern int lmx_cephes_drand ( double * a )
 **Call shape [`lmx_cephes_drand`](../math.lm2#L901):**
 
 ```lm2
-math\cephes\drand(input_a)
+math.cephes\drand(input_a)
 ```
 
 **C implementation:** [drand.c:106 (drand)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fdrand.c&lang=en#line-106)
@@ -1653,7 +1653,7 @@ extern double lmx_cephes_erf ( double x )
 **LMX example:**
 
 ```lm2
-math\cephes\erf(0.0)
+math.cephes\erf(0.0)
 ```
 
 Expected result — `0.0`.
@@ -1661,7 +1661,7 @@ Expected result — `0.0`.
 **Call shape [`lmx_cephes_erf`](../math.lm2#L301):**
 
 ```lm2
-math\cephes\erf(input_x)
+math.cephes\erf(input_x)
 ```
 
 **C implementation:** [ndtr.c:513 (erf)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-513)
@@ -1691,7 +1691,7 @@ extern double lmx_cephes_erfc ( double a )
 **Call shape [`lmx_cephes_erfc`](../math.lm2#L31):**
 
 ```lm2
-math\cephes\erfc(input_a)
+math.cephes\erfc(input_a)
 ```
 
 **C implementation:** [ndtr.c:435 (erfc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fndtr.c&lang=en#line-435)
@@ -1721,7 +1721,7 @@ extern double lmx_cephes_exp ( double x )
 **Call shape [`lmx_cephes_exp`](../math.lm2#L306):**
 
 ```lm2
-math\cephes\exp(input_x)
+math.cephes\exp(input_x)
 ```
 
 **C implementation:** [exp.c:154 (exp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fexp.c&lang=en#line-154)
@@ -1751,7 +1751,7 @@ extern double lmx_cephes_exp10 ( double x )
 **Call shape [`lmx_cephes_exp10`](../math.lm2#L311):**
 
 ```lm2
-math\cephes\exp10(input_x)
+math.cephes\exp10(input_x)
 ```
 
 <a id="worked-capi_97202826a3bde671"></a>
@@ -1764,7 +1764,7 @@ KilometreInMetres:
     return: double
     run:
         exponent :double 3.0
-        return: math\cephes\exp10(exponent)
+        return: math.cephes\exp10(exponent)
 ```
 
 A kilometre contains 1,000 metres.
@@ -1796,7 +1796,7 @@ extern double lmx_cephes_exp2 ( double x )
 **Call shape [`lmx_cephes_exp2`](../math.lm2#L316):**
 
 ```lm2
-math\cephes\exp2(input_x)
+math.cephes\exp2(input_x)
 ```
 
 <a id="worked-capi_c88e9af4ff5e26f6"></a>
@@ -1809,7 +1809,7 @@ ColorCount:
     return: double
     run:
         bits :double 8.0
-        return: math\cephes\exp2(bits)
+        return: math.cephes\exp2(bits)
 ```
 
 Eight binary digits give 256 distinct codes.
@@ -1841,7 +1841,7 @@ extern double lmx_cephes_expm1 ( double x )
 **Call shape [`lmx_cephes_expm1`](../math.lm2#L321):**
 
 ```lm2
-math\cephes\expm1(input_x)
+math.cephes\expm1(input_x)
 ```
 
 **C implementation:** [unity.c:89 (expm1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-89)
@@ -1872,7 +1872,7 @@ extern double lmx_cephes_expx2 ( double x , int sign )
 **Call shape [`lmx_cephes_expx2`](../math.lm2#L622):**
 
 ```lm2
-math\cephes\expx2(input_x input_sign)
+math.cephes\expx2(input_x input_sign)
 ```
 
 **C implementation:** [expx2.c:61 (expx2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fexpx2.c&lang=en#line-61)
@@ -1902,7 +1902,7 @@ extern double lmx_cephes_fabs ( double x )
 **Call shape [`lmx_cephes_fabs`](../math.lm2#L326):**
 
 ```lm2
-math\cephes\fabs(input_x)
+math.cephes\fabs(input_x)
 ```
 
 **C implementation:** [fabs.c:32 (fabs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffabs.c&lang=en#line-32)
@@ -1934,7 +1934,7 @@ extern double lmx_cephes_fdtr ( int ia , int ib , double x )
 **Call shape [`lmx_cephes_fdtr`](../math.lm2#L798):**
 
 ```lm2
-math\cephes\fdtr(input_ia input_ib input_x)
+math.cephes\fdtr(input_ia input_ib input_x)
 ```
 
 **C implementation:** [fdtr.c:190 (fdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-190)
@@ -1966,7 +1966,7 @@ extern double lmx_cephes_fdtrc ( int ia , int ib , double x )
 **Call shape [`lmx_cephes_fdtrc`](../math.lm2#L805):**
 
 ```lm2
-math\cephes\fdtrc(input_ia input_ib input_x)
+math.cephes\fdtrc(input_ia input_ib input_x)
 ```
 
 **C implementation:** [fdtr.c:171 (fdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-171)
@@ -1998,7 +1998,7 @@ extern double lmx_cephes_fdtri ( int ia , int ib , double y )
 **Call shape [`lmx_cephes_fdtri`](../math.lm2#L817):**
 
 ```lm2
-math\cephes\fdtri(input_ia input_ib input_y)
+math.cephes\fdtri(input_ia input_ib input_y)
 ```
 
 **C implementation:** [fdtr.c:209 (fdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Ffdtr.c&lang=en#line-209)
@@ -2028,7 +2028,7 @@ extern double lmx_cephes_floor ( double x )
 **Call shape [`lmx_cephes_floor`](../math.lm2#L331):**
 
 ```lm2
-math\cephes\floor(input_x)
+math.cephes\floor(input_x)
 ```
 
 **C implementation:** [floor.c:166 (floor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-166)
@@ -2059,7 +2059,7 @@ extern double lmx_cephes_frexp ( double x , int * pw2 )
 **Call shape [`lmx_cephes_frexp`](../math.lm2#L684):**
 
 ```lm2
-math\cephes\frexp(input_x input_pw2)
+math.cephes\frexp(input_x input_pw2)
 ```
 
 **C implementation:** [floor.c:252 (frexp)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ffloor.c&lang=en#line-252)
@@ -2089,7 +2089,7 @@ extern double lmx_cephes_gamma ( double x )
 **Call shape [`lmx_cephes_gamma`](../math.lm2#L336):**
 
 ```lm2
-math\cephes\gamma(input_x)
+math.cephes\gamma(input_x)
 ```
 
 <a id="worked-capi_6bf54a6c5d8fab87"></a>
@@ -2102,7 +2102,7 @@ Permutations:
     return: double
     run:
         argument :double 6.0
-        return: math\cephes\gamma(argument)
+        return: math.cephes\gamma(argument)
 ```
 
 There are 120 arrangements.
@@ -2126,10 +2126,10 @@ CephesGammaFactorial:
     return: int
     run:
         double:
-            orders := math\gamma(6.0)
-            half := math\gamma(0.5)
+            orders := math.gamma(6.0)
+            half := math.gamma(0.5)
         Standard\assert(orders = 120.0)
-        Standard\assert(math\fabs(half - math\sqrt(3.14159265358979323846)) < 1e-12)
+        Standard\assert(math.fabs(half - math.sqrt(3.14159265358979323846)) < 1e-12)
         Standard\puts("permutations of five tasks = 120")
         return: 0
 ```
@@ -2161,7 +2161,7 @@ extern double lmx_cephes_gdtr ( double a , double b , double x )
 **Call shape [`lmx_cephes_gdtr`](../math.lm2#L117):**
 
 ```lm2
-math\cephes\gdtr(input_a input_b input_x)
+math.cephes\gdtr(input_a input_b input_x)
 ```
 
 **C implementation:** [gdtr.c:106 (gdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-106)
@@ -2193,7 +2193,7 @@ extern double lmx_cephes_gdtrc ( double a , double b , double x )
 **Call shape [`lmx_cephes_gdtrc`](../math.lm2#L124):**
 
 ```lm2
-math\cephes\gdtrc(input_a input_b input_x)
+math.cephes\gdtrc(input_a input_b input_x)
 ```
 
 **C implementation:** [gdtr.c:120 (gdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgdtr.c&lang=en#line-120)
@@ -2227,7 +2227,7 @@ extern double lmx_cephes_hyp2f0 ( double a , double b , double x , int type , do
 **Call shape [`lmx_cephes_hyp2f0`](../math.lm2#L587):**
 
 ```lm2
-math\cephes\hyp2f0(input_a input_b input_x input_type input_err)
+math.cephes\hyp2f0(input_a input_b input_x input_type input_err)
 ```
 
 **C implementation:** [hyperg.c:288 (hyp2f0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-288)
@@ -2260,7 +2260,7 @@ extern double lmx_cephes_hyp2f1 ( double a , double b , double c , double x )
 **Call shape [`lmx_cephes_hyp2f1`](../math.lm2#L99):**
 
 ```lm2
-math\cephes\hyp2f1(input_a input_b input_c input_x)
+math.cephes\hyp2f1(input_a input_b input_c input_x)
 ```
 
 **C implementation:** [hyp2f1.c:111 (hyp2f1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyp2f1.c&lang=en#line-111)
@@ -2292,7 +2292,7 @@ extern double lmx_cephes_hyperg ( double a , double b , double x )
 **Call shape [`lmx_cephes_hyperg`](../math.lm2#L133):**
 
 ```lm2
-math\cephes\hyperg(input_a input_b input_x)
+math.cephes\hyperg(input_a input_b input_x)
 ```
 
 **C implementation:** [hyperg.c:87 (hyperg)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fhyperg.c&lang=en#line-87)
@@ -2323,7 +2323,7 @@ extern double lmx_cephes_hypot ( double x , double y )
 **Call shape [`lmx_cephes_hypot`](../math.lm2#L504):**
 
 ```lm2
-math\cephes\hypot(input_x input_y)
+math.cephes\hypot(input_x input_y)
 ```
 
 <a id="worked-capi_20a89ab2d387434d"></a>
@@ -2336,7 +2336,7 @@ ScreenDiagonal:
     return: double
     run:
         double: width := 12.0, height := 5.0
-        return: math\cephes\hypot(width height)
+        return: math.cephes\hypot(width height)
 ```
 
 The diagonal measures 13 cm.
@@ -2368,7 +2368,7 @@ extern double lmx_cephes_i0 ( double x )
 **Call shape [`lmx_cephes_i0`](../math.lm2#L341):**
 
 ```lm2
-math\cephes\i0(input_x)
+math.cephes\i0(input_x)
 ```
 
 **C implementation:** [i0.c:362 (i0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-362)
@@ -2398,7 +2398,7 @@ extern double lmx_cephes_i0e ( double x )
 **Call shape [`lmx_cephes_i0e`](../math.lm2#L346):**
 
 ```lm2
-math\cephes\i0e(input_x)
+math.cephes\i0e(input_x)
 ```
 
 **C implementation:** [i0.c:382 (i0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi0.c&lang=en#line-382)
@@ -2428,7 +2428,7 @@ extern double lmx_cephes_i1 ( double x )
 **Call shape [`lmx_cephes_i1`](../math.lm2#L351):**
 
 ```lm2
-math\cephes\i1(input_x)
+math.cephes\i1(input_x)
 ```
 
 **C implementation:** [i1.c:362 (i1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-362)
@@ -2458,7 +2458,7 @@ extern double lmx_cephes_i1e ( double x )
 **Call shape [`lmx_cephes_i1e`](../math.lm2#L356):**
 
 ```lm2
-math\cephes\i1e(input_x)
+math.cephes\i1e(input_x)
 ```
 
 **C implementation:** [i1.c:384 (i1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fi1.c&lang=en#line-384)
@@ -2489,7 +2489,7 @@ extern double lmx_cephes_igam ( double a , double x )
 **Call shape [`lmx_cephes_igam`](../math.lm2#L143):**
 
 ```lm2
-math\cephes\igam(input_a input_x)
+math.cephes\igam(input_a input_x)
 ```
 
 **C implementation:** [igam.c:176 (igam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-176)
@@ -2520,7 +2520,7 @@ extern double lmx_cephes_igamc ( double a , double x )
 **Call shape [`lmx_cephes_igamc`](../math.lm2#L149):**
 
 ```lm2
-math\cephes\igamc(input_a input_x)
+math.cephes\igamc(input_a input_x)
 ```
 
 **C implementation:** [igam.c:101 (igamc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figam.c&lang=en#line-101)
@@ -2551,7 +2551,7 @@ extern double lmx_cephes_igami ( double a , double y0 )
 **Call shape [`lmx_cephes_igami`](../math.lm2#L46):**
 
 ```lm2
-math\cephes\igami(input_a input_y0)
+math.cephes\igami(input_a input_y0)
 ```
 
 **C implementation:** [igami.c:66 (igami)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Figami.c&lang=en#line-66)
@@ -2583,7 +2583,7 @@ extern double lmx_cephes_incbet ( double aa , double bb , double xx )
 **Call shape [`lmx_cephes_incbet`](../math.lm2#L57):**
 
 ```lm2
-math\cephes\incbet(input_aa input_bb input_xx)
+math.cephes\incbet(input_aa input_bb input_xx)
 ```
 
 **C implementation:** [incbet.c:90 (incbet)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbet.c&lang=en#line-90)
@@ -2615,7 +2615,7 @@ extern double lmx_cephes_incbi ( double aa , double bb , double yy0 )
 **Call shape [`lmx_cephes_incbi`](../math.lm2#L68):**
 
 ```lm2
-math\cephes\incbi(input_aa input_bb input_yy0)
+math.cephes\incbi(input_aa input_bb input_yy0)
 ```
 
 **C implementation:** [incbi.c:62 (incbi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fincbi.c&lang=en#line-62)
@@ -2645,7 +2645,7 @@ extern int lmx_cephes_isfinite ( double x )
 **Call shape [`lmx_cephes_isfinite`](../math.lm2#L475):**
 
 ```lm2
-math\cephes\isfinite(input_x)
+math.cephes\isfinite(input_x)
 ```
 
 <a id="worked-capi_df723c3806466f09"></a>
@@ -2658,7 +2658,7 @@ ValidReading:
     return: int
     run:
         reading :double 23.5
-        return: math\cephes\isfinite(reading)
+        return: math.cephes\isfinite(reading)
 ```
 
 A nonzero result says the reading is finite.
@@ -2690,7 +2690,7 @@ extern int lmx_cephes_isnan ( double x )
 **Call shape [`lmx_cephes_isnan`](../math.lm2#L480):**
 
 ```lm2
-math\cephes\isnan(input_x)
+math.cephes\isnan(input_x)
 ```
 
 **C implementation:** [isnan.c:119 (isnan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-119)
@@ -2721,7 +2721,7 @@ extern double lmx_cephes_iv ( double v , double x )
 **Call shape [`lmx_cephes_iv`](../math.lm2#L215):**
 
 ```lm2
-math\cephes\iv(input_v input_x)
+math.cephes\iv(input_v input_x)
 ```
 
 **C implementation:** [iv.c:68 (iv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fiv.c&lang=en#line-68)
@@ -2751,7 +2751,7 @@ extern double lmx_cephes_j0 ( double x )
 **Call shape [`lmx_cephes_j0`](../math.lm2#L361):**
 
 ```lm2
-math\cephes\j0(input_x)
+math.cephes\j0(input_x)
 ```
 
 **C implementation:** [j0.c:475 (j0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-475)
@@ -2773,10 +2773,10 @@ CephesBesselRadialNode:
     return: int
     run:
         node :double 2.4048255576957728
-        Standard\assert(math\j0(0.0) = 1.0)
-        Standard\assert(math\fabs(math\j0(node)) < 1e-12)
-        Standard\assert(math\j0(2.0) > 0.0)
-        Standard\assert(math\j0(3.0) < 0.0)
+        Standard\assert(math.j0(0.0) = 1.0)
+        Standard\assert(math.fabs(math.j0(node)) < 1e-12)
+        Standard\assert(math.j0(2.0) > 0.0)
+        Standard\assert(math.j0(3.0) < 0.0)
         Standard\puts("first radial node = 2.4048255577")
         return: 0
 ```
@@ -2806,7 +2806,7 @@ extern double lmx_cephes_j1 ( double x )
 **Call shape [`lmx_cephes_j1`](../math.lm2#L366):**
 
 ```lm2
-math\cephes\j1(input_x)
+math.cephes\j1(input_x)
 ```
 
 **C implementation:** [j1.c:461 (j1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-461)
@@ -2837,7 +2837,7 @@ extern double lmx_cephes_jn ( int n , double x )
 **Call shape [`lmx_cephes_jn`](../math.lm2#L779):**
 
 ```lm2
-math\cephes\jn(input_n input_x)
+math.cephes\jn(input_n input_x)
 ```
 
 **C implementation:** [jn.c:58 (jn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjn.c&lang=en#line-58)
@@ -2868,7 +2868,7 @@ extern double lmx_cephes_jv ( double n , double x )
 **Call shape [`lmx_cephes_jv`](../math.lm2#L196):**
 
 ```lm2
-math\cephes\jv(input_n input_x)
+math.cephes\jv(input_n input_x)
 ```
 
 **C implementation:** [jv.c:92 (jv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fjv.c&lang=en#line-92)
@@ -2898,7 +2898,7 @@ extern double lmx_cephes_k0 ( double x )
 **Call shape [`lmx_cephes_k0`](../math.lm2#L371):**
 
 ```lm2
-math\cephes\k0(input_x)
+math.cephes\k0(input_x)
 ```
 
 **C implementation:** [k0.c:288 (k0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-288)
@@ -2928,7 +2928,7 @@ extern double lmx_cephes_k0e ( double x )
 **Call shape [`lmx_cephes_k0e`](../math.lm2#L376):**
 
 ```lm2
-math\cephes\k0e(input_x)
+math.cephes\k0e(input_x)
 ```
 
 **C implementation:** [k0.c:313 (k0e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk0.c&lang=en#line-313)
@@ -2958,7 +2958,7 @@ extern double lmx_cephes_k1 ( double x )
 **Call shape [`lmx_cephes_k1`](../math.lm2#L381):**
 
 ```lm2
-math\cephes\k1(input_x)
+math.cephes\k1(input_x)
 ```
 
 **C implementation:** [k1.c:291 (k1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-291)
@@ -2988,7 +2988,7 @@ extern double lmx_cephes_k1e ( double x )
 **Call shape [`lmx_cephes_k1e`](../math.lm2#L386):**
 
 ```lm2
-math\cephes\k1e(input_x)
+math.cephes\k1e(input_x)
 ```
 
 **C implementation:** [k1.c:316 (k1e)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fk1.c&lang=en#line-316)
@@ -3019,7 +3019,7 @@ extern double lmx_cephes_kn ( int nn , double x )
 **Call shape [`lmx_cephes_kn`](../math.lm2#L757):**
 
 ```lm2
-math\cephes\kn(input_nn input_x)
+math.cephes\kn(input_nn input_x)
 ```
 
 **C implementation:** [kn.c:94 (kn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fkn.c&lang=en#line-94)
@@ -3049,7 +3049,7 @@ extern double lmx_cephes_kolmogi ( double p )
 **Call shape [`lmx_cephes_kolmogi`](../math.lm2#L205):**
 
 ```lm2
-math\cephes\kolmogi(input_p)
+math.cephes\kolmogi(input_p)
 ```
 
 **C implementation:** [kolmogorov.c:160 (kolmogi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-160)
@@ -3079,7 +3079,7 @@ extern double lmx_cephes_kolmogorov ( double y )
 **Call shape [`lmx_cephes_kolmogorov`](../math.lm2#L519):**
 
 ```lm2
-math\cephes\kolmogorov(input_y)
+math.cephes\kolmogorov(input_y)
 ```
 
 **C implementation:** [kolmogorov.c:93 (kolmogorov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-93)
@@ -3110,7 +3110,7 @@ extern double lmx_cephes_lbeta ( double a , double b )
 **Call shape [`lmx_cephes_lbeta`](../math.lm2#L84):**
 
 ```lm2
-math\cephes\lbeta(input_a input_b)
+math.cephes\lbeta(input_a input_b)
 ```
 
 **C implementation:** [beta.c:140 (lbeta)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fmisc%2Fbeta.c&lang=en#line-140)
@@ -3141,7 +3141,7 @@ extern double lmx_cephes_ldexp ( double x , int pw2 )
 **Call shape [`lmx_cephes_ldexp`](../math.lm2#L611):**
 
 ```lm2
-math\cephes\ldexp(input_x input_pw2)
+math.cephes\ldexp(input_x input_pw2)
 ```
 
 <a id="worked-capi_5a478906bb005183"></a>
@@ -3155,7 +3155,7 @@ EnlargeFraction:
     run:
         fraction :double 0.75
         shift :int 4
-        return: math\cephes\ldexp(fraction shift)
+        return: math.cephes\ldexp(fraction shift)
 ```
 
 The result is 12.
@@ -3187,7 +3187,7 @@ extern double lmx_cephes_lgam ( double x )
 **Call shape [`lmx_cephes_lgam`](../math.lm2#L391):**
 
 ```lm2
-math\cephes\lgam(input_x)
+math.cephes\lgam(input_x)
 ```
 
 **C implementation:** [gamma.c:577 (lgam)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fgamma.c&lang=en#line-577)
@@ -3217,7 +3217,7 @@ extern double lmx_cephes_log ( double x )
 **Call shape [`lmx_cephes_log`](../math.lm2#L396):**
 
 ```lm2
-math\cephes\log(input_x)
+math.cephes\log(input_x)
 ```
 
 **C implementation:** [log.c:209 (log)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Flog.c&lang=en#line-209)
@@ -3247,7 +3247,7 @@ extern double lmx_cephes_log10 ( double x )
 **Call shape [`lmx_cephes_log10`](../math.lm2#L401):**
 
 ```lm2
-math\cephes\log10(input_x)
+math.cephes\log10(input_x)
 ```
 
 <a id="worked-capi_edf5bff2e4c2e8d0"></a>
@@ -3260,7 +3260,7 @@ ScaleOrders:
     return: double
     run:
         ratio :double 10000.0
-        return: math\cephes\log10(ratio)
+        return: math.cephes\log10(ratio)
 ```
 
 The scales are four orders of magnitude apart.
@@ -3292,7 +3292,7 @@ extern double lmx_cephes_log1p ( double x )
 **Call shape [`lmx_cephes_log1p`](../math.lm2#L406):**
 
 ```lm2
-math\cephes\log1p(input_x)
+math.cephes\log1p(input_x)
 ```
 
 **C implementation:** [unity.c:56 (log1p)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Funity.c&lang=en#line-56)
@@ -3315,10 +3315,10 @@ CephesSmallRelativeChange:
     run:
         double:
             relativeChange := 1e-12
-            logarithmicChange := math\log1p(relativeChange)
-            recovered := math\expm1(logarithmicChange)
+            logarithmicChange := math.log1p(relativeChange)
+            recovered := math.expm1(logarithmicChange)
         Standard\assert(logarithmicChange > 0.0)
-        Standard\assert(math\fabs(recovered - relativeChange) < 1e-27)
+        Standard\assert(math.fabs(recovered - relativeChange) < 1e-27)
         Standard\puts("relative change recovered = 1e-12")
         return: 0
 ```
@@ -3348,7 +3348,7 @@ extern double lmx_cephes_log2 ( double x )
 **Call shape [`lmx_cephes_log2`](../math.lm2#L411):**
 
 ```lm2
-math\cephes\log2(input_x)
+math.cephes\log2(input_x)
 ```
 
 <a id="worked-capi_8e816e1b7f7cfe00"></a>
@@ -3361,7 +3361,7 @@ ChoiceBits:
     return: double
     run:
         choices :double 32.0
-        return: math\cephes\log2(choices)
+        return: math.cephes\log2(choices)
 ```
 
 Five bits suffice because 2⁵ = 32.
@@ -3394,7 +3394,7 @@ extern int lmx_cephes_mtherr ( char * name , int code )
 **Call shape [`lmx_cephes_mtherr`](../math.lm2#L881):**
 
 ```lm2
-math\cephes\mtherr(input_name input_code)
+math.cephes\mtherr(input_name input_code)
 ```
 
 <a id="worked-capi_2a187df77e099022"></a>
@@ -3403,7 +3403,7 @@ math\cephes\mtherr(input_name input_code)
 Compare the result of `mtherr` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := math\cephes\mtherr(name code), matches := observed = expected
+int: observed := math.cephes\mtherr(name code), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3437,7 +3437,7 @@ extern double lmx_cephes_nbdtr ( int k , int n , double p )
 **Call shape [`lmx_cephes_nbdtr`](../math.lm2#L843):**
 
 ```lm2
-math\cephes\nbdtr(input_k input_n input_p)
+math.cephes\nbdtr(input_k input_n input_p)
 ```
 
 **C implementation:** [nbdtr.c:147 (nbdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-147)
@@ -3469,7 +3469,7 @@ extern double lmx_cephes_nbdtrc ( int k , int n , double p )
 **Call shape [`lmx_cephes_nbdtrc`](../math.lm2#L850):**
 
 ```lm2
-math\cephes\nbdtrc(input_k input_n input_p)
+math.cephes\nbdtrc(input_k input_n input_p)
 ```
 
 **C implementation:** [nbdtr.c:125 (nbdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-125)
@@ -3501,7 +3501,7 @@ extern double lmx_cephes_nbdtri ( int k , int n , double p )
 **Call shape [`lmx_cephes_nbdtri`](../math.lm2#L857):**
 
 ```lm2
-math\cephes\nbdtri(input_k input_n input_p)
+math.cephes\nbdtri(input_k input_n input_p)
 ```
 
 **C implementation:** [nbdtr.c:168 (nbdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fnbdtr.c&lang=en#line-168)
@@ -3531,7 +3531,7 @@ extern double lmx_cephes_ndtr ( double a )
 **Call shape [`lmx_cephes_ndtr`](../math.lm2#L36):**
 
 ```lm2
-math\cephes\ndtr(input_a)
+math.cephes\ndtr(input_a)
 ```
 
 <a id="worked-capi_b6c2d7ef91645c69"></a>
@@ -3544,7 +3544,7 @@ BelowAverage:
     return: double
     run:
         deviations :double 0.0
-        return: math\cephes\ndtr(deviations)
+        return: math.cephes\ndtr(deviations)
 ```
 
 By symmetry the probability is 0.5.
@@ -3569,8 +3569,8 @@ CephesNormalTolerance:
     run:
         double:
             sigma := 0.5
-            probability := math\ndtr(1.0 / sigma) - math\ndtr(-1.0 / sigma)
-        Standard\assert(math\fabs(probability - 0.9544997361036416) < 1e-12)
+            probability := math.ndtr(1.0 / sigma) - math.ndtr(-1.0 / sigma)
+        Standard\assert(math.fabs(probability - 0.9544997361036416) < 1e-12)
         Standard\puts("within tolerance = 95.45%")
         return: 0
 ```
@@ -3600,7 +3600,7 @@ extern double lmx_cephes_ndtri ( double y0 )
 **Call shape [`lmx_cephes_ndtri`](../math.lm2#L528):**
 
 ```lm2
-math\cephes\ndtri(input_y0)
+math.cephes\ndtri(input_y0)
 ```
 
 <a id="worked-capi_f95e398fdfa64a9a"></a>
@@ -3613,7 +3613,7 @@ MedianPosition:
     return: double
     run:
         probability :double 0.5
-        return: math\cephes\ndtri(probability)
+        return: math.cephes\ndtri(probability)
 ```
 
 Half the distribution lies below zero. The median is 0.
@@ -3637,10 +3637,10 @@ CephesNormalQuantile:
     return: int
     run:
         double:
-            z := math\ndtri(0.95)
+            z := math.ndtri(0.95)
             cutoff := 100.0 + 15.0 * z
-        Standard\assert(math\fabs(cutoff - 124.67280440427209) < 1e-10)
-        Standard\assert(math\fabs(math\ndtr(z) - 0.95) < 1e-12)
+        Standard\assert(math.fabs(cutoff - 124.67280440427209) < 1e-10)
+        Standard\assert(math.fabs(math.ndtr(z) - 0.95) < 1e-12)
         Standard\puts("95th percentile = 124.673")
         return: 0
 ```
@@ -3674,7 +3674,7 @@ extern double lmx_cephes_onef2 ( double a , double b , double c , double x , dou
 **Call shape [`lmx_cephes_onef2`](../math.lm2#L556):**
 
 ```lm2
-math\cephes\onef2(input_a input_b input_c input_x input_err)
+math.cephes\onef2(input_a input_b input_c input_x input_err)
 ```
 
 **C implementation:** [struve.c:60 (onef2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-60)
@@ -3706,7 +3706,7 @@ extern double lmx_cephes_p1evl ( double x , double * coef , int N )
 **Call shape [`lmx_cephes_p1evl`](../math.lm2#L649):**
 
 ```lm2
-math\cephes\p1evl(input_x input_coef input_N)
+math.cephes\p1evl(input_x input_coef input_N)
 ```
 
 <a id="worked-capi_a055bd6490b30c33"></a>
@@ -3717,7 +3717,7 @@ Evaluate x² + 2x + 3 at x = 4. The array at coefficients holds 2 and 3. The lea
 ```lm2
 x :double 4.0
 degree :int 2
-value :double math\cephes\p1evl(x coefficients degree)
+value :double math.cephes\p1evl(x coefficients degree)
 ```
 
 The result is 16 + 8 + 3 = 27.
@@ -3750,7 +3750,7 @@ extern double lmx_cephes_pdtr ( int k , double m )
 **Call shape [`lmx_cephes_pdtr`](../math.lm2#L696):**
 
 ```lm2
-math\cephes\pdtr(input_k input_m)
+math.cephes\pdtr(input_k input_m)
 ```
 
 **C implementation:** [pdtr.c:154 (pdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-154)
@@ -3781,7 +3781,7 @@ extern double lmx_cephes_pdtrc ( int k , double m )
 **Call shape [`lmx_cephes_pdtrc`](../math.lm2#L702):**
 
 ```lm2
-math\cephes\pdtrc(input_k input_m)
+math.cephes\pdtrc(input_k input_m)
 ```
 
 **C implementation:** [pdtr.c:137 (pdtrc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-137)
@@ -3803,10 +3803,10 @@ CephesPoissonCapacity:
     return: int
     run:
         double:
-            overload := math\pdtrc(4 2.0)
-            withinCapacity := math\pdtr(4 2.0)
-        Standard\assert(math\fabs(overload - 0.05265301734371116) < 1e-12)
-        Standard\assert(math\fabs(overload + withinCapacity - 1.0) < 1e-12)
+            overload := math.pdtrc(4 2.0)
+            withinCapacity := math.pdtr(4 2.0)
+        Standard\assert(math.fabs(overload - 0.05265301734371116) < 1e-12)
+        Standard\assert(math.fabs(overload + withinCapacity - 1.0) < 1e-12)
         Standard\puts("overload probability = 0.0526530173")
         return: 0
 ```
@@ -3837,7 +3837,7 @@ extern double lmx_cephes_pdtri ( int k , double y )
 **Call shape [`lmx_cephes_pdtri`](../math.lm2#L735):**
 
 ```lm2
-math\cephes\pdtri(input_k input_y)
+math.cephes\pdtri(input_k input_y)
 ```
 
 **C implementation:** [pdtr.c:170 (pdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpdtr.c&lang=en#line-170)
@@ -3869,7 +3869,7 @@ extern double lmx_cephes_polevl ( double x , double * coef , int N )
 **Call shape [`lmx_cephes_polevl`](../math.lm2#L656):**
 
 ```lm2
-math\cephes\polevl(input_x input_coef input_N)
+math.cephes\polevl(input_x input_coef input_N)
 ```
 
 **C implementation:** [polevl.c:53 (polevl)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fpolevl.c&lang=en#line-53)
@@ -3891,7 +3891,7 @@ CalibrationPolynomial:
     return: int
     run:
         coefficients :[3]double [2.0, -3.0, 5.0]
-        measurement :double math\polevl(3.0 @coefficients[0] 2)
+        measurement :double math.polevl(3.0 @coefficients[0] 2)
         Standard\assert(measurement = 14.0)
         Standard\puts("calibrated = 14")
         return: 0
@@ -3923,7 +3923,7 @@ extern double lmx_cephes_pow ( double x , double y )
 **Call shape [`lmx_cephes_pow`](../math.lm2#L510):**
 
 ```lm2
-math\cephes\pow(input_x input_y)
+math.cephes\pow(input_x input_y)
 ```
 
 **C implementation:** [pow.c:366 (pow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fpow.c&lang=en#line-366)
@@ -3954,7 +3954,7 @@ extern double lmx_cephes_powi ( double x , int nn )
 **Call shape [`lmx_cephes_powi`](../math.lm2#L599):**
 
 ```lm2
-math\cephes\powi(input_x input_nn)
+math.cephes\powi(input_x input_nn)
 ```
 
 <a id="worked-capi_3e15da4c096424a9"></a>
@@ -3968,7 +3968,7 @@ GridCells:
     run:
         side :double 8.0
         dimensions :int 3
-        return: math\cephes\powi(side dimensions)
+        return: math.cephes\powi(side dimensions)
 ```
 
 It contains 512 cells.
@@ -4000,7 +4000,7 @@ extern double lmx_cephes_psi ( double x )
 **Call shape [`lmx_cephes_psi`](../math.lm2#L416):**
 
 ```lm2
-math\cephes\psi(input_x)
+math.cephes\psi(input_x)
 ```
 
 **C implementation:** [psi.c:122 (psi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fpsi.c&lang=en#line-122)
@@ -4032,7 +4032,7 @@ extern double lmx_cephes_radian ( double d , double m , double s )
 **Call shape [`lmx_cephes_radian`](../math.lm2#L186):**
 
 ```lm2
-math\cephes\radian(input_d input_m input_s)
+math.cephes\radian(input_d input_m input_s)
 ```
 
 <a id="worked-capi_b34f901217b6203d"></a>
@@ -4048,7 +4048,7 @@ QuarterTurn:
             degrees := 90.0
             minutes := 0.0
             seconds := 0.0
-        return: math\cephes\radian(degrees minutes seconds)
+        return: math.cephes\radian(degrees minutes seconds)
 ```
 
 A quarter turn is π/2, about 1.5708 radians.
@@ -4080,7 +4080,7 @@ extern double lmx_cephes_round ( double x )
 **Call shape [`lmx_cephes_round`](../math.lm2#L421):**
 
 ```lm2
-math\cephes\round(input_x)
+math.cephes\round(input_x)
 ```
 
 **C implementation:** [round.c:42 (round)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fround.c&lang=en#line-42)
@@ -4110,7 +4110,7 @@ extern int lmx_cephes_signbit ( double x )
 **Call shape [`lmx_cephes_signbit`](../math.lm2#L485):**
 
 ```lm2
-math\cephes\signbit(input_x)
+math.cephes\signbit(input_x)
 ```
 
 **C implementation:** [isnan.c:78 (signbit)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fisnan.c&lang=en#line-78)
@@ -4140,7 +4140,7 @@ extern double lmx_cephes_sin ( double x )
 **Call shape [`lmx_cephes_sin`](../math.lm2#L426):**
 
 ```lm2
-math\cephes\sin(input_x)
+math.cephes\sin(input_x)
 ```
 
 **C implementation:** [sin.c:217 (sin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsin.c&lang=en#line-217)
@@ -4170,7 +4170,7 @@ extern double lmx_cephes_sindg ( double x )
 **Call shape [`lmx_cephes_sindg`](../math.lm2#L431):**
 
 ```lm2
-math\cephes\sindg(input_x)
+math.cephes\sindg(input_x)
 ```
 
 <a id="worked-capi_e5fb67267e74e3fb"></a>
@@ -4183,7 +4183,7 @@ LadderHeight:
     return: double
     run:
         degrees :double 30.0
-        return: math\cephes\sindg(degrees) * 6.0
+        return: math.cephes\sindg(degrees) * 6.0
 ```
 
 The sine is 0.5, so the height is 3 m.
@@ -4215,7 +4215,7 @@ extern double lmx_cephes_sinh ( double x )
 **Call shape [`lmx_cephes_sinh`](../math.lm2#L436):**
 
 ```lm2
-math\cephes\sinh(input_x)
+math.cephes\sinh(input_x)
 ```
 
 **C implementation:** [sinh.c:111 (sinh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Fsinh.c&lang=en#line-111)
@@ -4246,7 +4246,7 @@ extern double lmx_cephes_smirnov ( int n , double e )
 **Call shape [`lmx_cephes_smirnov`](../math.lm2#L746):**
 
 ```lm2
-math\cephes\smirnov(input_n input_e)
+math.cephes\smirnov(input_n input_e)
 ```
 
 **C implementation:** [kolmogorov.c:41 (smirnov)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-41)
@@ -4277,7 +4277,7 @@ extern double lmx_cephes_smirnovi ( int n , double p )
 **Call shape [`lmx_cephes_smirnovi`](../math.lm2#L768):**
 
 ```lm2
-math\cephes\smirnovi(input_n input_p)
+math.cephes\smirnovi(input_n input_p)
 ```
 
 **C implementation:** [kolmogorov.c:118 (smirnovi)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fkolmogorov.c&lang=en#line-118)
@@ -4307,7 +4307,7 @@ extern double lmx_cephes_sqrt ( double x )
 **Call shape [`lmx_cephes_sqrt`](../math.lm2#L441):**
 
 ```lm2
-math\cephes\sqrt(input_x)
+math.cephes\sqrt(input_x)
 ```
 
 <a id="worked-capi_ea061486af6a4996"></a>
@@ -4320,7 +4320,7 @@ SquareSide:
     return: double
     run:
         area :double 144.0
-        return: math\cephes\sqrt(area)
+        return: math.cephes\sqrt(area)
 ```
 
 Each side measures 12 m.
@@ -4353,7 +4353,7 @@ extern double lmx_cephes_stdtr ( int k , double t )
 **Call shape [`lmx_cephes_stdtr`](../math.lm2#L724):**
 
 ```lm2
-math\cephes\stdtr(input_k input_t)
+math.cephes\stdtr(input_k input_t)
 ```
 
 **C implementation:** [stdtr.c:100 (stdtr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-100)
@@ -4384,7 +4384,7 @@ extern double lmx_cephes_stdtri ( int k , double p )
 **Call shape [`lmx_cephes_stdtri`](../math.lm2#L713):**
 
 ```lm2
-math\cephes\stdtri(input_k input_p)
+math.cephes\stdtri(input_k input_p)
 ```
 
 **C implementation:** [stdtr.c:187 (stdtri)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcprob%2Fstdtr.c&lang=en#line-187)
@@ -4415,7 +4415,7 @@ extern double lmx_cephes_struve ( double v , double x )
 **Call shape [`lmx_cephes_struve`](../math.lm2#L221):**
 
 ```lm2
-math\cephes\struve(input_v input_x)
+math.cephes\struve(input_v input_x)
 ```
 
 <a id="worked-capi_e6aa6da07e327a33"></a>
@@ -4424,7 +4424,7 @@ math\cephes\struve(input_v input_x)
 Measure how far the result of `struve` lies from `reference`.
 
 ```lm2
-double: observed := math\cephes\struve(v x), difference := observed - reference
+double: observed := math.cephes\struve(v x), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -4456,7 +4456,7 @@ extern double lmx_cephes_tan ( double x )
 **Call shape [`lmx_cephes_tan`](../math.lm2#L446):**
 
 ```lm2
-math\cephes\tan(input_x)
+math.cephes\tan(input_x)
 ```
 
 **C implementation:** [tan.c:199 (tan)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftan.c&lang=en#line-199)
@@ -4486,7 +4486,7 @@ extern double lmx_cephes_tandg ( double x )
 **Call shape [`lmx_cephes_tandg`](../math.lm2#L451):**
 
 ```lm2
-math\cephes\tandg(input_x)
+math.cephes\tandg(input_x)
 ```
 
 <a id="worked-capi_7997c922227d0171"></a>
@@ -4499,7 +4499,7 @@ RampRise:
     return: double
     run:
         degrees :double 45.0
-        return: math\cephes\tandg(degrees) * 3.0
+        return: math.cephes\tandg(degrees) * 3.0
 ```
 
 The tangent of 45° is 1, so the rise is 3 m.
@@ -4531,7 +4531,7 @@ extern double lmx_cephes_tanh ( double x )
 **Call shape [`lmx_cephes_tanh`](../math.lm2#L456):**
 
 ```lm2
-math\cephes\tanh(input_x)
+math.cephes\tanh(input_x)
 ```
 
 **C implementation:** [tanh.c:107 (tanh)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fcmath%2Ftanh.c&lang=en#line-107)
@@ -4565,7 +4565,7 @@ extern double lmx_cephes_threef0 ( double a , double b , double c , double x , d
 **Call shape [`lmx_cephes_threef0`](../math.lm2#L568):**
 
 ```lm2
-math\cephes\threef0(input_a input_b input_c input_x input_err)
+math.cephes\threef0(input_a input_b input_c input_x input_err)
 ```
 
 **C implementation:** [struve.c:129 (threef0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-129)
@@ -4595,7 +4595,7 @@ extern double lmx_cephes_y0 ( double x )
 **Call shape [`lmx_cephes_y0`](../math.lm2#L461):**
 
 ```lm2
-math\cephes\y0(input_x)
+math.cephes\y0(input_x)
 ```
 
 **C implementation:** [j0.c:518 (y0)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj0.c&lang=en#line-518)
@@ -4625,7 +4625,7 @@ extern double lmx_cephes_y1 ( double x )
 **Call shape [`lmx_cephes_y1`](../math.lm2#L466):**
 
 ```lm2
-math\cephes\y1(input_x)
+math.cephes\y1(input_x)
 ```
 
 **C implementation:** [j1.c:490 (y1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fj1.c&lang=en#line-490)
@@ -4656,7 +4656,7 @@ extern double lmx_cephes_yn ( int n , double x )
 **Call shape [`lmx_cephes_yn`](../math.lm2#L785):**
 
 ```lm2
-math\cephes\yn(input_n input_x)
+math.cephes\yn(input_n input_x)
 ```
 
 **C implementation:** [yn.c:65 (yn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fyn.c&lang=en#line-65)
@@ -4687,7 +4687,7 @@ extern double lmx_cephes_yv ( double v , double x )
 **Call shape [`lmx_cephes_yv`](../math.lm2#L227):**
 
 ```lm2
-math\cephes\yv(input_v input_x)
+math.cephes\yv(input_v input_x)
 ```
 
 **C implementation:** [struve.c:280 (yv)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcephes%2Fbessel%2Fstruve.c&lang=en#line-280)

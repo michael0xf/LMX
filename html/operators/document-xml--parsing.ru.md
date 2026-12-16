@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ XML можно разобрать из файла, памяти или пото�
 | `enc`, `options`, `size`, `len`, `encoding`, `filename`, `URL`, `fd` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `ioread`, `ioclose`, `ioctx`, `user_data`, `userData`, `handler` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820)
+- [`document.xml\xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820)
 
   Преобразовать разобранное дерево в EBCDIC
 
@@ -35,7 +35,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parser_convert_doc`](../../docs/core_catalog/bindings/document.lm2#L104820):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
+  document.xml\apr_util\xml_parser_convert_doc(input_p input_pdoc input_convset)
   ```
 
   **Реализация C:** [apr_xml.c:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-1067)
@@ -48,7 +48,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950)
+- [`document.xml\xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950)
 
   Создайте parser XML.
 
@@ -57,7 +57,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parser_create`](../../docs/core_catalog/bindings/document.lm2#L104950):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_create(input_pool)
+  document.xml\apr_util\xml_parser_create(input_pool)
   ```
 
   **Реализация C:** [apr_xml.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-403)
@@ -70,7 +70,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938)
+- [`document.xml\xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938)
 
   Завершите анализ и верните результат. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
 
@@ -79,7 +79,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parser_done`](../../docs/core_catalog/bindings/document.lm2#L104938):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_done(input_parser input_pdoc)
+  document.xml\apr_util\xml_parser_done(input_parser input_pdoc)
   ```
 
   **Реализация C:** [apr_xml.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-471)
@@ -92,7 +92,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907)
+- [`document.xml\xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907)
 
   Подайте входные данные в анализатор. Используйте apr_xml_parser_geterror(), чтобы получить дополнительную информацию об ошибках.
 
@@ -101,7 +101,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parser_feed`](../../docs/core_catalog/bindings/document.lm2#L104907):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_feed(input_parser input_data input_len)
+  document.xml\apr_util\xml_parser_feed(input_parser input_data input_len)
   ```
 
   **Реализация C:** [apr_xml.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-464)
@@ -114,7 +114,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923)
+- [`document.xml\xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923)
 
   Получите дополнительную информацию об ошибке от анализатора.
 
@@ -123,7 +123,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parser_geterror`](../../docs/core_catalog/bindings/document.lm2#L104923):**
 
   ```lm2
-  document\xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
+  document.xml\apr_util\xml_parser_geterror(input_parser input_errbuf input_errbufsize)
   ```
 
   **Реализация C:** [apr_xml.c:487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-487)
@@ -136,7 +136,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945)
+- [`document.xml\xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945)
 
   Создайте буферизованный вход синтаксического анализа для прогрессивного анализа.
 
@@ -145,7 +145,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlAllocParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117945):**
 
   ```lm2
-  document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
+  document.xml\libxml2\xmlAllocParserInputBuffer(input_enc)
   ```
 
   <details>
@@ -168,14 +168,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543)
+- [`document.xml\xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543)
 
   То же, что #xmlCtxtReset
 
   **Форма вызова [`xmlClearParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116543):**
 
   ```lm2
-  document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlClearParserCtxt(input_ctxt)
   ```
 
   <details>
@@ -195,7 +195,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050)
+- [`document.xml\xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050)
 
   Создает context синтаксического анализатора для документа XML, находящегося в memory.
 
@@ -204,7 +204,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreateDocParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L115050):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateDocParserCtxt(input_cur)
+  document.xml\libxml2\xmlCreateDocParserCtxt(input_cur)
   ```
 
   **Реализация C:** [parser.c:12934](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12934)
@@ -217,7 +217,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555)
+- [`document.xml\xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555)
 
   context parser.
 
@@ -226,7 +226,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreateFileParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L105555):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
+  document.xml\libxml2\xmlCreateFileParserCtxt(input_filename)
   ```
 
   <details>
@@ -249,7 +249,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374)
+- [`document.xml\xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374)
 
   Специальный режим ввода-вывода.
 
@@ -258,7 +258,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreateIOParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112374):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
+  document.xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
   ```
 
   <details>
@@ -278,7 +278,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060)
+- [`document.xml\xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060)
 
   Создайте context синтаксического анализатора для документа XML, находящегося в memory. input buffer не должен содержать null terminator.
 
@@ -287,7 +287,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreateMemoryParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106060):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
+  document.xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
   ```
 
   **Реализация C:** [parser.c:12737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-12737)
@@ -300,7 +300,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352)
+- [`document.xml\xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352)
 
   Интерфейсы для режима Push.
 
@@ -309,7 +309,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreatePushParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L112352):**
 
   ```lm2
-  document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
+  document.xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
   ```
 
   <details>
@@ -336,7 +336,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098)
+- [`document.xml\xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098)
 
   Создайте context синтаксического анализатора для файла или содержимого URL. Автоматическая поддержка сжатого документа ZLIB/Compress предоставляется по умолчанию, если он обнаружен во время компиляции, а также для доступа к файлу.
 
@@ -345,7 +345,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCreateURLParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L106098):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
+  document.xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
   ```
 
   <details>
@@ -365,14 +365,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940)
+- [`document.xml\xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940)
 
   Обработка ошибки нехватки memory.
 
   **Форма вызова [`xmlCtxtErrMemory`](../../docs/core_catalog/bindings/document.lm2#L116940):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
+  document.xml\libxml2\xmlCtxtErrMemory(input_ctxt)
   ```
 
   <details>
@@ -392,14 +392,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871)
+- [`document.xml\xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871)
 
   **Результат:** словарь.
 
   **Форма вызова [`xmlCtxtGetDict`](../../docs/core_catalog/bindings/document.lm2#L116871):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDict(input_ctxt)
   ```
 
   <details>
@@ -419,7 +419,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529)
+- [`document.xml\xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529)
 
   Возвращает данные из объявления типа документа.
 
@@ -428,7 +428,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L111529):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
+  document.xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
   ```
 
   <details>
@@ -450,14 +450,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882)
+- [`document.xml\xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882)
 
   **Результат:** разбираемый документ или NULL, если при разборе произошла фатальная ошибка. Документ должен быть освобожден вызывающим абонентом. Сбрасывает документ context на NULL.
 
   **Форма вызова [`xmlCtxtGetDocument`](../../docs/core_catalog/bindings/document.lm2#L116882):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDocument(input_ctxt)
   ```
 
   <details>
@@ -477,7 +477,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275)
+- [`document.xml\xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275)
 
   Вернуть позицию ввода.
 
@@ -486,7 +486,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetInputPosition`](../../docs/core_catalog/bindings/document.lm2#L111275):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
+  document.xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
   ```
 
   <details>
@@ -512,7 +512,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294)
+- [`document.xml\xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294)
 
   Окно возврата во входные данные.
 
@@ -521,7 +521,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetInputWindow`](../../docs/core_catalog/bindings/document.lm2#L111294):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
+  document.xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
   ```
 
   <details>
@@ -546,7 +546,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833)
+- [`document.xml\xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833)
 
   Получите последнюю возникшую ошибку.
 
@@ -555,7 +555,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114833):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
+  document.xml\libxml2\xmlCtxtGetLastError(input_ctx)
   ```
 
   <details>
@@ -576,7 +576,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893)
+- [`document.xml\xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893)
 
   Возвращает текущий анализируемый узел.
 
@@ -585,7 +585,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetNode`](../../docs/core_catalog/bindings/document.lm2#L116893):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetNode(input_ctxt)
   ```
 
   <details>
@@ -609,7 +609,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668)
+- [`document.xml\xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668)
 
   Получите текущие параметры context parser.
 
@@ -618,7 +618,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetOptions`](../../docs/core_catalog/bindings/document.lm2#L116668):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetOptions(input_ctxt)
   ```
 
   <details>
@@ -638,14 +638,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724)
+- [`document.xml\xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724)
 
   **Результат:** данные частного приложения.
 
   **Форма вызова [`xmlCtxtGetPrivate`](../../docs/core_catalog/bindings/document.lm2#L116724):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
   ```
 
   <details>
@@ -665,14 +665,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921)
+- [`document.xml\xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921)
 
   **Результат:** структура обработчика SAX. Это не копия и ее нельзя освобождать. Обработчики можно обновлять.
 
   **Форма вызова [`xmlCtxtGetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L116921):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
   ```
 
   <details>
@@ -692,14 +692,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674)
+- [`document.xml\xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674)
 
   **Результат:** значение из декларации отдельного документа.
 
   **Форма вызова [`xmlCtxtGetStandalone`](../../docs/core_catalog/bindings/document.lm2#L116674):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
   ```
 
   <details>
@@ -719,7 +719,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977)
+- [`document.xml\xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977)
 
   Получите правильность формирования и статус проверки после анализа. Также сообщает о катастрофических ошибках, не связанных с синтаксическим анализом, таких как нехватка memory, ошибки ввода-вывода или другие ошибки.
 
@@ -728,7 +728,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetStatus`](../../docs/core_catalog/bindings/document.lm2#L116977):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetStatus(input_ctxt)
   ```
 
   <details>
@@ -748,7 +748,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731)
+- [`document.xml\xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731)
 
   Возврат пользовательских данных.
 
@@ -757,7 +757,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtGetUserData`](../../docs/core_catalog/bindings/document.lm2#L116731):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetUserData(input_ctxt)
   ```
 
   <details>
@@ -779,14 +779,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861)
+- [`document.xml\xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861)
 
   **Результат:** версия из декларации XML.
 
   **Форма вызова [`xmlCtxtGetVersion`](../../docs/core_catalog/bindings/document.lm2#L116861):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetVersion(input_ctxt)
   ```
 
   <details>
@@ -806,14 +806,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680)
+- [`document.xml\xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680)
 
   **Результат:** 1, если это context parser HTML, в противном случае 0.
 
   **Форма вызова [`xmlCtxtIsHtml`](../../docs/core_catalog/bindings/document.lm2#L116680):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsHtml(input_ctxt)
   ```
 
   <details>
@@ -833,7 +833,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687)
+- [`document.xml\xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687)
 
   Проверьте, анализируется ли подмножество DTD.
 
@@ -842,7 +842,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtIsInSubset`](../../docs/core_catalog/bindings/document.lm2#L116687):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
   ```
 
   <details>
@@ -870,7 +870,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694)
+- [`document.xml\xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694)
 
   Проверьте, остановлен ли parser.
 
@@ -879,7 +879,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtIsStopped`](../../docs/core_catalog/bindings/document.lm2#L116694):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
+  document.xml\libxml2\xmlCtxtIsStopped(input_ctxt)
   ```
 
   <details>
@@ -901,7 +901,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812)
+- [`document.xml\xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812)
 
   Разберите хорошо сбалансированный фрагмент XML, соответствующий произведению 'content'.
 
@@ -910,7 +910,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtParseContent`](../../docs/core_catalog/bindings/document.lm2#L111812):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
+  document.xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
   ```
 
   <details>
@@ -934,7 +934,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732)
+- [`document.xml\xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732)
 
   Разберите документ XML и верните результирующее дерево документа. Становится владельцем входного object.
 
@@ -943,7 +943,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtParseDocument`](../../docs/core_catalog/bindings/document.lm2#L111732):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
+  document.xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
   ```
 
   <details>
@@ -963,7 +963,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904)
+- [`document.xml\xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904)
 
   Извлекает верхний ввод parser из входного stack
 
@@ -972,7 +972,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtPopInput`](../../docs/core_catalog/bindings/document.lm2#L116904):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtPopInput(input_ctxt)
+  document.xml\libxml2\xmlCtxtPopInput(input_ctxt)
   ```
 
   **Реализация C:** [parser.c:1996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-1996)
@@ -985,7 +985,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719)
+- [`document.xml\xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719)
 
   Помещает новый ввод parser поверх входного stack.
 
@@ -994,7 +994,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtPushInput`](../../docs/core_catalog/bindings/document.lm2#L111719):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
+  document.xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
   ```
 
   **Реализация C:** [parser.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-1928)
@@ -1007,7 +1007,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366)
+- [`document.xml\xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366)
 
   Разберите документ XML в memory и постройте дерево.
 
@@ -1016,7 +1016,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtReadDoc`](../../docs/core_catalog/bindings/document.lm2#L111366):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1036,7 +1036,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254)
+- [`document.xml\xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254)
 
   Разберите документ XML по file descriptor и постройте дерево.
 
@@ -1045,7 +1045,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtReadFd`](../../docs/core_catalog/bindings/document.lm2#L111254):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1067,7 +1067,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109)
+- [`document.xml\xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109)
 
   Анализируйте файл XML из файловой системы или глобального loader ресурсов, определяемого пользователем.
 
@@ -1076,7 +1076,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtReadFile`](../../docs/core_catalog/bindings/document.lm2#L111109):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
   ```
 
   **Реализация C:** [parser.c:13632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13632)
@@ -1089,7 +1089,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890)
+- [`document.xml\xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890)
 
   Разберите документ XML на основе function ввода-вывода, исходного кода и постройте дерево. При этом повторно используется существующий context parser `ctxt`.
 
@@ -1098,7 +1098,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtReadIO`](../../docs/core_catalog/bindings/document.lm2#L111890):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1118,7 +1118,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149)
+- [`document.xml\xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149)
 
   Разобрать XML-документ из memory и построить дерево. input buffer не должен содержать null terminator.
 
@@ -1127,7 +1127,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtReadMemory`](../../docs/core_catalog/bindings/document.lm2#L111149):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -1147,14 +1147,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946)
+- [`document.xml\xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946)
 
   Сбросить context parser
 
   **Форма вызова [`xmlCtxtReset`](../../docs/core_catalog/bindings/document.lm2#L116946):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtReset(input_ctxt)
+  document.xml\libxml2\xmlCtxtReset(input_ctxt)
   ```
 
   **Реализация C:** [parser.c:13035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13035)
@@ -1167,14 +1167,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842)
+- [`document.xml\xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842)
 
   Сбросить последнюю ошибку синтаксического анализатора до успеха. Это не меняет статуса правильности.
 
   **Форма вызова [`xmlCtxtResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114842):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtResetLastError(input_ctx)
+  document.xml\libxml2\xmlCtxtResetLastError(input_ctx)
   ```
 
   **Реализация C:** [parserInternals.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-159)
@@ -1187,7 +1187,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128)
+- [`document.xml\xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128)
 
   Сброс context push-parser
 
@@ -1196,7 +1196,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtResetPush`](../../docs/core_catalog/bindings/document.lm2#L111128):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
+  document.xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
   ```
 
   **Реализация C:** [parser.c:13142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-13142)
@@ -1209,14 +1209,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852)
+- [`document.xml\xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852)
 
   Устанавливает специальную реализацию для преобразования между кодировками символов.
 
   **Форма вызова [`xmlCtxtSetCharEncConvImpl`](../../docs/core_catalog/bindings/document.lm2#L111852):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
+  document.xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
   ```
 
   <details>
@@ -1238,14 +1238,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634)
+- [`document.xml\xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634)
 
   Установите словарь. Это следует делать только сразу после создания context parser.
 
   **Форма вызова [`xmlCtxtSetDict`](../../docs/core_catalog/bindings/document.lm2#L111634):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
+  document.xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
   ```
 
   <details>
@@ -1265,14 +1265,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919)
+- [`document.xml\xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919)
 
   Зарегистрируйте callback, которая будет вызываться при ошибках и предупреждениях. Если обработчик — NULL, обработчик ошибок будет деактивирован.
 
   **Форма вызова [`xmlCtxtSetErrorHandler`](../../docs/core_catalog/bindings/document.lm2#L111919):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
+  document.xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
   ```
 
   <details>
@@ -1304,14 +1304,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838)
+- [`document.xml\xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838)
 
   Чтобы защититься от экспоненциального расширения объекта ("billion laughs"), размер сериализованного вывода (примерно) ограничивается размером ввода, умноженным на этот коэффициент. Значение по умолчанию — 5.
 
   **Форма вызова [`xmlCtxtSetMaxAmplification`](../../docs/core_catalog/bindings/document.lm2#L111838):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
+  document.xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
   ```
 
   <details>
@@ -1331,7 +1331,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227)
+- [`document.xml\xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227)
 
   Применяет параметры к context синтаксического анализатора. Неустановленные параметры удаляются.
 
@@ -1340,7 +1340,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtSetOptions`](../../docs/core_catalog/bindings/document.lm2#L111227):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
+  document.xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -1362,14 +1362,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317)
+- [`document.xml\xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317)
 
   Установите данные частного приложения.
 
   **Форма вызова [`xmlCtxtSetPrivate`](../../docs/core_catalog/bindings/document.lm2#L111317):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
+  document.xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
   ```
 
   <details>
@@ -1389,14 +1389,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904)
+- [`document.xml\xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904)
 
   Устанавливает пользовательский callback для загрузки документов, DTD или внешних объектов.
 
   **Форма вызова [`xmlCtxtSetResourceLoader`](../../docs/core_catalog/bindings/document.lm2#L111904):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
+  document.xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
   ```
 
   <details>
@@ -1418,7 +1418,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499)
+- [`document.xml\xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499)
 
   Установите для структуры обработчика SAX копию `sax`.
 
@@ -1427,7 +1427,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtSetSaxHandler`](../../docs/core_catalog/bindings/document.lm2#L111499):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
+  document.xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
   ```
 
   <details>
@@ -1447,7 +1447,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235)
+- [`document.xml\xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235)
 
   Применяет параметры к context синтаксического анализатора. Следующие параметры никогда не сбрасываются и могут быть только включены:
 
@@ -1456,7 +1456,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCtxtUseOptions`](../../docs/core_catalog/bindings/document.lm2#L111235):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
+  document.xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
   ```
 
   <details>
@@ -1488,14 +1488,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952)
+- [`document.xml\xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952)
 
   Освободите всю memory, используемую context анализатора. Однако проанализированный документ в ctxt->myDoc не освобождается.
 
   **Форма вызова [`xmlFreeParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116952):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlFreeParserCtxt(input_ctxt)
   ```
 
   **Реализация C:** [parserInternals.c:2946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2946)
@@ -1508,14 +1508,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007)
+- [`document.xml\xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007)
 
   Освободите memory, используемую буферизованным вводом анализатора.
 
   **Форма вызова [`xmlFreeParserInputBuffer`](../../docs/core_catalog/bindings/document.lm2#L117007):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeParserInputBuffer(input_in)
+  document.xml\libxml2\xmlFreeParserInputBuffer(input_in)
   ```
 
   **Реализация C:** [xmlIO.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-1411)
@@ -1528,12 +1528,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383)
+- [`document.xml\xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383)
 
   **Форма вызова [`xmlInitGlobals`](../../docs/core_catalog/bindings/document.lm2#L114383):**
 
   ```lm2
-  document\xml\libxml2\xmlInitGlobals()
+  document.xml\libxml2\xmlInitGlobals()
   ```
 
   <details>
@@ -1553,14 +1553,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024)
+- [`document.xml\xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024)
 
   Инициализировать (установить в исходное состояние) последовательность информации об узле
 
   **Форма вызова [`xmlInitNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117024):**
 
   ```lm2
-  document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
+  document.xml\libxml2\xmlInitNodeInfoSeq(input_seq)
   ```
 
   <details>
@@ -1580,14 +1580,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621)
+- [`document.xml\xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621)
 
   Инициализация/Очистка
 
   **Форма вызова [`xmlInitParser`](../../docs/core_catalog/bindings/document.lm2#L114621):**
 
   ```lm2
-  document\xml\libxml2\xmlInitParser()
+  document.xml\libxml2\xmlInitParser()
   ```
 
   <details>
@@ -1611,7 +1611,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701)
+- [`document.xml\xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701)
 
   Инициализировать context parser
 
@@ -1620,7 +1620,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlInitParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L116701):**
 
   ```lm2
-  document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
+  document.xml\libxml2\xmlInitParserCtxt(input_ctxt)
   ```
 
   <details>
@@ -1640,14 +1640,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389)
+- [`document.xml\xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389)
 
   API всей библиотеки.
 
   **Форма вызова [`xmlInitThreads`](../../docs/core_catalog/bindings/document.lm2#L114389):**
 
   ```lm2
-  document\xml\libxml2\xmlInitThreads()
+  document.xml\libxml2\xmlInitThreads()
   ```
 
   <details>
@@ -1667,7 +1667,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558)
+- [`document.xml\xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558)
 
   Работа с context parser.
 
@@ -1676,7 +1676,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L114558):**
 
   ```lm2
-  document\xml\libxml2\xmlNewParserCtxt()
+  document.xml\libxml2\xmlNewParserCtxt()
   ```
 
   <details>
@@ -1696,7 +1696,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034)
+- [`document.xml\xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034)
 
   Выделите и инициализируйте новый context анализатора SAX. Если userData равен NULL, context анализатора будет передан как пользовательские данные.
 
@@ -1705,7 +1705,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewSAXParserCtxt`](../../docs/core_catalog/bindings/document.lm2#L108034):**
 
   ```lm2
-  document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
+  document.xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
   ```
 
   <details>
@@ -1727,7 +1727,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619)
+- [`document.xml\xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619)
 
   Создайте буферизованный вход синтаксического анализатора для прогрессивного анализа входных данных из file descriptor.
 
@@ -1736,7 +1736,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateFd`](../../docs/core_catalog/bindings/document.lm2#L106619):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
   ```
 
   <details>
@@ -1759,7 +1759,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868)
+- [`document.xml\xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868)
 
   Создайте буферизованный ввод синтаксического анализатора для прогрессивного анализа FILE * буферизованного ввода-вывода C.
 
@@ -1768,7 +1768,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateFile`](../../docs/core_catalog/bindings/document.lm2#L106868):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
   ```
 
   <details>
@@ -1791,7 +1791,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431)
+- [`document.xml\xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431)
 
   Создание буферизованных входных данных синтаксического анализатора для прогрессивного анализа файла. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Выполните проверку кодировки, если enc == XML_CHAR_ENCODING_NONE
 
@@ -1800,7 +1800,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateFilename`](../../docs/core_catalog/bindings/document.lm2#L106431):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
   ```
 
   <details>
@@ -1823,7 +1823,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021)
+- [`document.xml\xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021)
 
   Регистрирует callback для обработки входного файла URI.
 
@@ -1832,7 +1832,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118021):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
   ```
 
   <a id="worked-capi_029187799f4659ad"></a>
@@ -1842,10 +1842,10 @@ XML можно разобрать из файла, памяти или пото�
 
   ```lm2
   ReadXmlParserInputBufferCreateFilenameDefault:
-      func :document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
-      return: document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+      func :document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+      return: document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
       run:
-          return: document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
+          return: document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
   ```
 
   При вызове `run` получим значение типа `xmlParserInputBufferCreateFilenameFunc`. Его можно передать следующему методу с таким же типом входа.
@@ -1867,7 +1867,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226)
+- [`document.xml\xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226)
 
   Создайте буферизованный ввод синтаксического анализатора для прогрессивного анализа ввода от обработчика ввода-вывода.
 
@@ -1876,7 +1876,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateIO`](../../docs/core_catalog/bindings/document.lm2#L114226):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
   ```
 
   <details>
@@ -1899,7 +1899,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225)
+- [`document.xml\xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225)
 
   Создайте input buffer анализатора для анализа из области memory.
 
@@ -1908,7 +1908,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateMem`](../../docs/core_catalog/bindings/document.lm2#L106225):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
   ```
 
   <details>
@@ -1934,7 +1934,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234)
+- [`document.xml\xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234)
 
   Создайте input buffer анализатора для анализа из области memory.
 
@@ -1943,7 +1943,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferCreateStatic`](../../docs/core_catalog/bindings/document.lm2#L106234):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
+  document.xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
   ```
 
   <details>
@@ -1968,7 +1968,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948)
+- [`document.xml\xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948)
 
   Увеличение содержимого input buffer, старые данные сохраняются. Эта процедура обрабатывает перекодирование I18N во внутренний UTF-8 . Эта процедура используется при работе анализатора в обычном (вытягивающем) режиме.
 
@@ -1977,7 +1977,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferGrow`](../../docs/core_catalog/bindings/document.lm2#L111948):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
+  document.xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
   ```
 
   <details>
@@ -1997,7 +1997,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973)
+- [`document.xml\xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973)
 
   Поместить содержимое массива во input buffer. Эта процедура обрабатывает перекодирование I18N во внутренний UTF-8 . Это используется при работе анализатора в прогрессивном (push) режиме.
 
@@ -2006,7 +2006,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferPush`](../../docs/core_catalog/bindings/document.lm2#L111973):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
+  document.xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
   ```
 
   <details>
@@ -2026,7 +2026,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956)
+- [`document.xml\xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956)
 
   То же, что #xmlParserInputBufferGrow.
 
@@ -2035,7 +2035,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputBufferRead`](../../docs/core_catalog/bindings/document.lm2#L111956):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
+  document.xml\libxml2\xmlParserInputBufferRead(input_in input_len)
   ```
 
   <details>
@@ -2055,7 +2055,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001)
+- [`document.xml\xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001)
 
   Эта function увеличивает входные данные для анализатора. Он пытается сохранить pointer на input buffer и сохранить уже прочитанные данные.
 
@@ -2064,7 +2064,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserInputGrow`](../../docs/core_catalog/bindings/document.lm2#L112001):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputGrow(input_in input_len)
+  document.xml\libxml2\xmlParserInputGrow(input_in input_len)
   ```
 
   <details>
@@ -2084,14 +2084,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987)
+- [`document.xml\xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987)
 
   function ввода
 
   **Форма вызова [`xmlParserInputRead`](../../docs/core_catalog/bindings/document.lm2#L111987):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputRead(input_in input_len)
+  document.xml\libxml2\xmlParserInputRead(input_in input_len)
   ```
 
   **Реализация C:** [parserInternals.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-605)
@@ -2104,14 +2104,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988)
+- [`document.xml\xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988)
 
   Эта function удаляет использованные входные данные для синтаксического анализатора.
 
   **Форма вызова [`xmlParserInputShrink`](../../docs/core_catalog/bindings/document.lm2#L116988):**
 
   ```lm2
-  document\xml\libxml2\xmlParserInputShrink(input_in)
+  document.xml\libxml2\xmlParserInputShrink(input_in)
   ```
 
   <details>
@@ -2131,7 +2131,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032)
+- [`document.xml\xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -2140,7 +2140,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlThrDefParserInputBufferCreateFilenameDefault`](../../docs/core_catalog/bindings/document.lm2#L118032):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
+  document.xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
   ```
 
   <details>
@@ -2168,7 +2168,7 @@ XML можно разобрать из файла, памяти или пото�
 | `URL`, `encoding`, `options`, `size`, `buffer`, `filename`, `fd`, `chunk` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `sax`, `user_data`, `ioread`, `ioclose`, `ioctx` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 
-- [`document\xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891)
+- [`document.xml\xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891)
 
   Разобрать файл, создав xml_doc
 
@@ -2177,7 +2177,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`apr_xml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L104891):**
 
   ```lm2
-  document\xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
+  document.xml\apr_util\xml_parse_file(input_p input_parser input_ppdoc input_xmlfd input_buffer_length)
   ```
 
   **Реализация C:** [apr_xml.c:534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fxml%2Fapr_xml.c&lang=ru#line-534)
@@ -2190,7 +2190,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`document\xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824)
+- [`document.xml\xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824)
 
   Разобрать хорошо сбалансированный фрагмент документа XML, вызываемый анализатором. Допустимая последовательность для хорошо сбалансированного фрагмента — это та, которая определяется созданием контента в грамматике XML:
 
@@ -2199,7 +2199,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseBalancedChunkMemory`](../../docs/core_catalog/bindings/document.lm2#L109824):**
 
   ```lm2
-  document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
+  document.xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
   ```
 
   <details>
@@ -2222,7 +2222,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848)
+- [`document.xml\xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848)
 
   Разобрать хорошо сбалансированный фрагмент документа XML.
 
@@ -2231,7 +2231,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseBalancedChunkMemoryRecover`](../../docs/core_catalog/bindings/document.lm2#L109848):**
 
   ```lm2
-  document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
+  document.xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
   ```
 
   <details>
@@ -2258,7 +2258,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166)
+- [`document.xml\xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166)
 
   Разобрать фрагмент memory в режиме push-parser.
 
@@ -2267,7 +2267,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseChunk`](../../docs/core_catalog/bindings/document.lm2#L111166):**
 
   ```lm2
-  document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
+  document.xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
   ```
 
   <details>
@@ -2294,7 +2294,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039)
+- [`document.xml\xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039)
 
   Базовые интерфейсы синтаксического анализа
 
@@ -2303,7 +2303,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseDoc`](../../docs/core_catalog/bindings/document.lm2#L115039):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDoc(input_cur)
+  document.xml\libxml2\xmlParseDoc(input_cur)
   ```
 
   <details>
@@ -2327,14 +2327,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573)
+- [`document.xml\xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573)
 
   Анализ объявления DOCTYPE
 
   **Форма вызова [`xmlParseDocTypeDecl`](../../docs/core_catalog/bindings/document.lm2#L116573):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
+  document.xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
   ```
 
   <details>
@@ -2359,7 +2359,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708)
+- [`document.xml\xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708)
 
   Менее распространенные процедуры и интерфейсы SAX.
 
@@ -2368,7 +2368,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseDocument`](../../docs/core_catalog/bindings/document.lm2#L116708):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDocument(input_ctxt)
+  document.xml\libxml2\xmlParseDocument(input_ctxt)
   ```
 
   <details>
@@ -2388,7 +2388,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544)
+- [`document.xml\xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544)
 
   Разберите файл XML и постройте дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции.
 
@@ -2397,7 +2397,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseFile`](../../docs/core_catalog/bindings/document.lm2#L105544):**
 
   ```lm2
-  document\xml\libxml2\xmlParseFile(input_filename)
+  document.xml\libxml2\xmlParseFile(input_filename)
   ```
 
   <a id="worked-capi_a1d43ad08f523e3c"></a>
@@ -2406,7 +2406,7 @@ XML можно разобрать из файла, памяти или пото�
   Сохраним адрес, возвращённый `xmlParseFile`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlDoc document\xml\libxml2\xmlParseFile(filename)
+  address :@document.xml\libxml2\xmlDoc document.xml\libxml2\xmlParseFile(filename)
   hasAddress :int (address != 0)
   ```
 
@@ -2431,7 +2431,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046)
+- [`document.xml\xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046)
 
   Разберите блок memory XML и постройте дерево.
 
@@ -2440,7 +2440,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseMemory`](../../docs/core_catalog/bindings/document.lm2#L106046):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMemory(input_buffer input_size)
+  document.xml\libxml2\xmlParseMemory(input_buffer input_size)
   ```
 
   <details>
@@ -2462,7 +2462,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407)
+- [`document.xml\xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407)
 
   Удобная function для анализа документа XML из string с нулевым завершением.
 
@@ -2471,7 +2471,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlReadDoc`](../../docs/core_catalog/bindings/document.lm2#L107407):**
 
   ```lm2
-  document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2491,7 +2491,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529)
+- [`document.xml\xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529)
 
   Проанализируйте XML из file descriptor и постройте дерево.
 
@@ -2500,7 +2500,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlReadFd`](../../docs/core_catalog/bindings/document.lm2#L106529):**
 
   ```lm2
-  document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2522,7 +2522,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898)
+- [`document.xml\xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898)
 
   Удобная function для анализа файла XML из файловой системы или глобального, определяемого пользователем loader ресурсов.
 
@@ -2531,7 +2531,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlReadFile`](../../docs/core_catalog/bindings/document.lm2#L105898):**
 
   ```lm2
-  document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2554,7 +2554,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187)
+- [`document.xml\xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187)
 
   Разберите документ XML на основе function ввода-вывода и context и постройте дерево.
 
@@ -2563,7 +2563,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlReadIO`](../../docs/core_catalog/bindings/document.lm2#L114187):**
 
   ```lm2
-  document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2583,7 +2583,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156)
+- [`document.xml\xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156)
 
   Разобрать XML-документ из memory и построить дерево. input buffer не должен содержать null terminator.
 
@@ -2592,7 +2592,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlReadMemory`](../../docs/core_catalog/bindings/document.lm2#L106156):**
 
   ```lm2
-  document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
+  document.xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
   ```
 
   <details>
@@ -2626,14 +2626,14 @@ XML можно разобрать из файла, памяти или пото�
       return: int
       run:
           input :[]char "<sensor rate='42'/>\0"
-          xmlDocument :@document\xml\libxml2\xmlDoc document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+          xmlDocument :@document.xml\libxml2\xmlDoc document.xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
           Standard\assert(xmlDocument != 0)
-          root :@document\xml\libxml2\xmlNode document\xml\xmlDocGetRootElement(xmlDocument)
-          Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @(document\xml\libxml2\xmlChar)) "sensor")))
-          rate :@document\xml\libxml2\xmlChar document\xml\xmlGetProp(root, (cast: (const: @(document\xml\libxml2\xmlChar)) "rate"))
-          Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @(document\xml\libxml2\xmlChar)) "42")))
+          root :@document.xml\libxml2\xmlNode document.xml\xmlDocGetRootElement(xmlDocument)
+          Standard\assert(root != 0 && document.xml\xmlStrEqual(root\name, (cast: (const: @(document.xml\libxml2\xmlChar)) "sensor")))
+          rate :@document.xml\libxml2\xmlChar document.xml\xmlGetProp(root, (cast: (const: @(document.xml\libxml2\xmlChar)) "rate"))
+          Standard\assert(rate != 0 && document.xml\xmlStrEqual(rate, (cast: (const: @(document.xml\libxml2\xmlChar)) "42")))
           LibxmlNative\freeString(rate)
-          document\xml\xmlFreeDoc(xmlDocument)
+          document.xml\xmlFreeDoc(xmlDocument)
           Standard\puts("XML sensor rate: 42")
           return: 0
   ```
@@ -2651,14 +2651,14 @@ XML можно разобрать из файла, памяти или пото�
 | `sax`, `user_data` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 | `name`, `data`, `len`, `localname`, `prefix`, `URI`, `publicId`, `systemId` | Данные синтаксического события: имя/namespace, текст и длина либо массив атрибутов/пространств имён с числом элементов. |
 
-- [`document\xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366)
+- [`document.xml\xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366)
 
   Инициализируйте обработчик SAX2 по умолчанию.
 
   **Форма вызова [`xmlDefaultSAXHandlerInit`](../../docs/core_catalog/bindings/document.lm2#L114366):**
 
   ```lm2
-  document\xml\libxml2\xmlDefaultSAXHandlerInit()
+  document.xml\libxml2\xmlDefaultSAXHandlerInit()
   ```
 
   <details>
@@ -2678,14 +2678,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142)
+- [`document.xml\xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142)
 
   Определение атрибута было проанализировано
 
   **Форма вызова [`xmlSAX2AttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L107142):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
+  document.xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
   ```
 
   **Реализация C:** [SAX2.c:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-614)
@@ -2698,14 +2698,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046)
+- [`document.xml\xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046)
 
   вызывается, когда блок pcdata был проанализирован
 
   **Форма вызова [`xmlSAX2CDataBlock`](../../docs/core_catalog/bindings/document.lm2#L107046):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
+  document.xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
   ```
 
   **Реализация C:** [SAX2.c:2679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2679)
@@ -2718,14 +2718,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026)
+- [`document.xml\xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026)
 
   получение некоторых символов от parser.
 
   **Форма вызова [`xmlSAX2Characters`](../../docs/core_catalog/bindings/document.lm2#L107026):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
+  document.xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
   ```
 
   **Реализация C:** [SAX2.c:2605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2605)
@@ -2738,14 +2738,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002)
+- [`document.xml\xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002)
 
   #xmlSAX2Comment был проанализирован.
 
   **Форма вызова [`xmlSAX2Comment`](../../docs/core_catalog/bindings/document.lm2#L107002):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Comment(input_ctx input_value)
+  document.xml\libxml2\xmlSAX2Comment(input_ctx input_value)
   ```
 
   **Реализация C:** [SAX2.c:2655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2655)
@@ -2758,14 +2758,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081)
+- [`document.xml\xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081)
 
   Определение элемента было проанализировано
 
   **Форма вызова [`xmlSAX2ElementDecl`](../../docs/core_catalog/bindings/document.lm2#L107081):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
+  document.xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
   ```
 
   **Реализация C:** [SAX2.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-675)
@@ -2778,14 +2778,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848)
+- [`document.xml\xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848)
 
   вызывается, когда обнаружен конец документа.
 
   **Форма вызова [`xmlSAX2EndDocument`](../../docs/core_catalog/bindings/document.lm2#L114848):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndDocument(input_ctx)
+  document.xml\libxml2\xmlSAX2EndDocument(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-842)
@@ -2798,12 +2798,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959)
+- [`document.xml\xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959)
 
   **Форма вызова [`xmlSAX2EndElement`](../../docs/core_catalog/bindings/document.lm2#L106959):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
+  document.xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
   ```
 
   **Реализация C:** [SAX2.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-1747)
@@ -2816,12 +2816,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155)
+- [`document.xml\xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155)
 
   **Форма вызова [`xmlSAX2EndElementNs`](../../docs/core_catalog/bindings/document.lm2#L107155):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
+  document.xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
   ```
 
   **Реализация C:** [SAX2.c:2417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2417)
@@ -2834,14 +2834,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168)
+- [`document.xml\xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168)
 
   callback при объявлении внешнего подмножества.
 
   **Форма вызова [`xmlSAX2ExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107168):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
   ```
 
   **Реализация C:** [SAX2.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-272)
@@ -2854,7 +2854,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750)
+- [`document.xml\xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750)
 
   Укажите номер столбца текущей точки синтаксического анализа.
 
@@ -2863,7 +2863,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2GetColumnNumber`](../../docs/core_catalog/bindings/document.lm2#L114750):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
+  document.xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-182)
@@ -2876,7 +2876,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757)
+- [`document.xml\xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757)
 
   Укажите номер строки текущей точки синтаксического анализа.
 
@@ -2885,7 +2885,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2GetLineNumber`](../../docs/core_catalog/bindings/document.lm2#L114757):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
+  document.xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
   ```
 
   <a id="worked-capi_bce850cf11405c1f"></a>
@@ -2895,7 +2895,7 @@ XML можно разобрать из файла, памяти или пото�
 
   ```lm2
   int:
-      measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+      measured := document.xml\libxml2\xmlSAX2GetLineNumber(ctx)
       atLeast16 := measured >= 16
   ```
 
@@ -2911,12 +2911,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815)
+- [`document.xml\xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815)
 
   **Форма вызова [`xmlSAX2GetPublicId`](../../docs/core_catalog/bindings/document.lm2#L114815):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
+  document.xml\libxml2\xmlSAX2GetPublicId(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-140)
@@ -2929,7 +2929,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822)
+- [`document.xml\xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822)
 
   Предоставляет систему ID, в основном URL или имя файла, например. http://www.sgmlsource.com/dtds/memo.dtd
 
@@ -2938,7 +2938,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2GetSystemId`](../../docs/core_catalog/bindings/document.lm2#L114822):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2GetSystemId(input_ctx)
+  document.xml\libxml2\xmlSAX2GetSystemId(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-154)
@@ -2951,7 +2951,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764)
+- [`document.xml\xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764)
 
   Есть ли у этого документа внешнее подмножество?
 
@@ -2960,7 +2960,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2HasExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114764):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
+  document.xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-224)
@@ -2973,7 +2973,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771)
+- [`document.xml\xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771)
 
   Есть ли у этого документа внутреннее подмножество
 
@@ -2982,7 +2982,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2HasInternalSubset`](../../docs/core_catalog/bindings/document.lm2#L114771):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
+  document.xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-210)
@@ -2995,12 +2995,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033)
+- [`document.xml\xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033)
 
   **Форма вызова [`xmlSAX2IgnorableWhitespace`](../../docs/core_catalog/bindings/document.lm2#L107033):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
+  document.xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
   ```
 
   **Реализация C:** [SAX2.c:2619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2619)
@@ -3013,14 +3013,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297)
+- [`document.xml\xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297)
 
   Инициализируйте обработчик XML SAX2 handler по умолчанию.
 
   **Форма вызова [`xmlSAX2InitDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L112297):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
+  document.xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
   ```
 
   **Реализация C:** [SAX2.c:2767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2767)
@@ -3033,14 +3033,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157)
+- [`document.xml\xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157)
 
   Инициализируйте обработчик HTML SAX2 handler по умолчанию.
 
   **Форма вызова [`xmlSAX2InitHtmlDefaultSAXHandler`](../../docs/core_catalog/bindings/document.lm2#L117157):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
+  document.xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
   ```
 
   **Реализация C:** [SAX2.c:2797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2797)
@@ -3053,14 +3053,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как HTML, DOM и CSS создают web page](../read.html?doc=html/reading/html-dom.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177)
+- [`document.xml\xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177)
 
   callback при объявлении внутреннего подмножества.
 
   **Форма вызова [`xmlSAX2InternalSubset`](../../docs/core_catalog/bindings/document.lm2#L107177):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
   ```
 
   **Реализация C:** [SAX2.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-240)
@@ -3073,7 +3073,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778)
+- [`document.xml\xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778)
 
   Этот документ помечен как автономный?
 
@@ -3082,7 +3082,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAX2IsStandalone`](../../docs/core_catalog/bindings/document.lm2#L114778):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2IsStandalone(input_ctx)
+  document.xml\libxml2\xmlSAX2IsStandalone(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-196)
@@ -3095,14 +3095,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122)
+- [`document.xml\xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122)
 
   Инструкция обработки была проанализирована.
 
   **Форма вызова [`xmlSAX2ProcessingInstruction`](../../docs/core_catalog/bindings/document.lm2#L107122):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
+  document.xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
   ```
 
   **Реализация C:** [SAX2.c:2631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2631)
@@ -3115,14 +3115,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991)
+- [`document.xml\xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991)
 
   вызывается при обнаружении объекта #xmlSAX2Reference.
 
   **Форма вызова [`xmlSAX2Reference`](../../docs/core_catalog/bindings/document.lm2#L106991):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2Reference(input_ctx input_name)
+  document.xml\libxml2\xmlSAX2Reference(input_ctx input_name)
   ```
 
   **Реализация C:** [SAX2.c:2447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2447)
@@ -3135,12 +3135,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251)
+- [`document.xml\xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251)
 
   **Форма вызова [`xmlSAX2SetDocumentLocator`](../../docs/core_catalog/bindings/document.lm2#L107251):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
+  document.xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
   ```
 
   **Реализация C:** [SAX2.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-782)
@@ -3153,14 +3153,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854)
+- [`document.xml\xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854)
 
   вызывается, когда документ начинает обрабатываться.
 
   **Форма вызова [`xmlSAX2StartDocument`](../../docs/core_catalog/bindings/document.lm2#L114854):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartDocument(input_ctx)
+  document.xml\libxml2\xmlSAX2StartDocument(input_ctx)
   ```
 
   **Реализация C:** [SAX2.c:792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-792)
@@ -3173,14 +3173,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240)
+- [`document.xml\xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240)
 
   Вызывается при обработке открывающего тега.
 
   **Форма вызова [`xmlSAX2StartElement`](../../docs/core_catalog/bindings/document.lm2#L107240):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
+  document.xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
   ```
 
   <details>
@@ -3202,14 +3202,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210)
+- [`document.xml\xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210)
 
   callback SAX2, когда синтаксический анализатор обнаружил начало элемента. Он предоставляет информацию о namespace для элемента, а также новые объявления namespace для элемента.
 
   **Форма вызова [`xmlSAX2StartElementNs`](../../docs/core_catalog/bindings/document.lm2#L107210):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
+  document.xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
   ```
 
   **Реализация C:** [SAX2.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2146)
@@ -3222,7 +3222,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824)
+- [`document.xml\xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824)
 
   Не имеет никакого эффекта.
 
@@ -3231,7 +3231,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXDefaultVersion`](../../docs/core_catalog/bindings/document.lm2#L105824):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXDefaultVersion(input_version)
+  document.xml\libxml2\xmlSAXDefaultVersion(input_version)
   ```
 
   <details>
@@ -3251,7 +3251,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391)
+- [`document.xml\xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391)
 
   Разберите документ XML в memory и постройте дерево. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -3260,7 +3260,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXParseDoc`](../../docs/core_catalog/bindings/document.lm2#L112391):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
+  document.xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
   ```
 
   <details>
@@ -3282,7 +3282,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214)
+- [`document.xml\xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214)
 
   Разберите файл XML и постройте дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -3291,7 +3291,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXParseFile`](../../docs/core_catalog/bindings/document.lm2#L112214):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
+  document.xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
   ```
 
   <details>
@@ -3313,7 +3313,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272)
+- [`document.xml\xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272)
 
   Разберите файл XML и постройте дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. Он использует данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -3322,7 +3322,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXParseFileWithData`](../../docs/core_catalog/bindings/document.lm2#L112272):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
+  document.xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
   ```
 
   <details>
@@ -3346,7 +3346,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232)
+- [`document.xml\xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232)
 
   Проанализируйте блок XML в memory и используйте данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -3355,7 +3355,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112232):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
+  document.xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
   ```
 
   <details>
@@ -3377,7 +3377,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252)
+- [`document.xml\xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252)
 
   Проанализируйте блок XML в memory и используйте данный функциональный блок SAX для обработки callback синтаксического анализа. Если sax — NULL, вернитесь к процедурам построения дерева по умолчанию DOM.
 
@@ -3386,7 +3386,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXParseMemoryWithData`](../../docs/core_catalog/bindings/document.lm2#L112252):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
+  document.xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
   ```
 
   <details>
@@ -3410,7 +3410,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314)
+- [`document.xml\xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314)
 
   Разберите файл XML и вызовите заданные процедуры-обработчики SAX. Обеспечена автоматическая поддержка сжатых документов ZLIB/Compress.
 
@@ -3419,7 +3419,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXUserParseFile`](../../docs/core_catalog/bindings/document.lm2#L112314):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
+  document.xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
   ```
 
   <details>
@@ -3441,7 +3441,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332)
+- [`document.xml\xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332)
 
   Проанализируйте buffer XML в memory и вызовите заданные процедуры-обработчики SAX.
 
@@ -3450,7 +3450,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXUserParseMemory`](../../docs/core_catalog/bindings/document.lm2#L112332):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
+  document.xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
   ```
 
   <details>
@@ -3472,7 +3472,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286)
+- [`document.xml\xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286)
 
   Инициализируйте обработчик XML SAX handler по умолчанию в соответствии с версией.
 
@@ -3481,7 +3481,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSAXVersion`](../../docs/core_catalog/bindings/document.lm2#L112286):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXVersion(input_hdlr input_version)
+  document.xml\libxml2\xmlSAXVersion(input_hdlr input_version)
   ```
 
   **Реализация C:** [SAX2.c:2710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=ru#line-2710)
@@ -3502,7 +3502,7 @@ XML можно разобрать из файла, памяти или пото�
 | `len`, `filename`, `options` | Файл/URI, дескриптор или порция исходных байтов с длиной. Encoding задаёт кодировку, options — режим разбора; terminate завершает push-поток. |
 | `name`, `publicId`, `value`, `len`, `systemId`, `data` | Данные синтаксического события: имя/namespace, текст и длина либо массив атрибутов/пространств имён с числом элементов. |
 
-- [`document\xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513)
+- [`document.xml\xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513)
 
   Действительно основная function, общая с parser HTML.
 
@@ -3511,7 +3511,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111513):**
 
   ```lm2
-  document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
+  document.xml\libxml2\xmlCurrentChar(input_ctxt input_len)
   ```
 
   <details>
@@ -3538,14 +3538,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549)
+- [`document.xml\xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549)
 
   Перейдите к следующему входу char char.
 
   **Форма вызова [`xmlNextChar`](../../docs/core_catalog/bindings/document.lm2#L116549):**
 
   ```lm2
-  document\xml\libxml2\xmlNextChar(input_ctxt)
+  document.xml\libxml2\xmlNextChar(input_ctxt)
   ```
 
   <details>
@@ -3565,7 +3565,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775)
+- [`document.xml\xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775)
 
   Анализ значения атрибута. Примечание. Синтаксический анализатор не будет выполнять здесь замену сущностей, это будет обработано позже в #xmlStringGetNodeList.
 
@@ -3574,7 +3574,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseAttValue`](../../docs/core_catalog/bindings/document.lm2#L116775):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttValue(input_ctxt)
+  document.xml\libxml2\xmlParseAttValue(input_ctxt)
   ```
 
   <details>
@@ -3609,7 +3609,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569)
+- [`document.xml\xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569)
 
   Анализ атрибута
 
@@ -3618,7 +3618,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseAttribute`](../../docs/core_catalog/bindings/document.lm2#L111569):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
+  document.xml\libxml2\xmlParseAttribute(input_ctxt input_value)
   ```
 
   <details>
@@ -3654,14 +3654,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555)
+- [`document.xml\xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555)
 
   Разберите объявление списка атрибутов для элемента. Всегда потребляет '<!'.
 
   **Форма вызова [`xmlParseAttributeListDecl`](../../docs/core_catalog/bindings/document.lm2#L116555):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
+  document.xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
   ```
 
   <details>
@@ -3685,7 +3685,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600)
+- [`document.xml\xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600)
 
   Разобрать список атрибутов def для элемента
 
@@ -3694,7 +3694,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseAttributeType`](../../docs/core_catalog/bindings/document.lm2#L111600):**
 
   ```lm2
-  document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
+  document.xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
   ```
 
   <details>
@@ -3738,14 +3738,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561)
+- [`document.xml\xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561)
 
   Parse избегает чистого необработанного содержимого. Всегда использует '<!['.
 
   **Форма вызова [`xmlParseCDSect`](../../docs/core_catalog/bindings/document.lm2#L116561):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCDSect(input_ctxt)
+  document.xml\libxml2\xmlParseCDSect(input_ctxt)
   ```
 
   <details>
@@ -3773,12 +3773,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179)
+- [`document.xml\xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179)
 
   **Форма вызова [`xmlParseCharData`](../../docs/core_catalog/bindings/document.lm2#L111179):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
+  document.xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
   ```
 
   **Реализация C:** [parser.c:4765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-4765)
@@ -3791,7 +3791,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590)
+- [`document.xml\xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590)
 
   Сравните string с уже известными схемами кодирования. Обратите внимание, что сравнение нечувствительно к регистру в соответствии с разделом [XML] 4.3.3 Кодировка символов в сущностях.
 
@@ -3800,7 +3800,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseCharEncoding`](../../docs/core_catalog/bindings/document.lm2#L105590):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharEncoding(input_name)
+  document.xml\libxml2\xmlParseCharEncoding(input_name)
   ```
 
   **Реализация C:** [encoding.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=ru#line-643)
@@ -3813,7 +3813,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488)
+- [`document.xml\xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488)
 
   Разобрать числовую ссылку на символ. Всегда потребляет '&'.
 
@@ -3822,7 +3822,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseCharRef`](../../docs/core_catalog/bindings/document.lm2#L116488):**
 
   ```lm2
-  document\xml\libxml2\xmlParseCharRef(input_ctxt)
+  document.xml\libxml2\xmlParseCharRef(input_ctxt)
   ```
 
   <details>
@@ -3847,14 +3847,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567)
+- [`document.xml\xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567)
 
   Разберите комментарий XML (SGML) . Всегда потребляет '<!'.
 
   **Форма вызова [`xmlParseComment`](../../docs/core_catalog/bindings/document.lm2#L116567):**
 
   ```lm2
-  document\xml\libxml2\xmlParseComment(input_ctxt)
+  document.xml\libxml2\xmlParseComment(input_ctxt)
   ```
 
   <details>
@@ -3878,14 +3878,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959)
+- [`document.xml\xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959)
 
   Разобрать содержимое элемента XML. Это полезно, если вас интересуют только пользовательские callback SAX. Если вам нужен список узлов, используйте #xmlCtxtParseContent.
 
   **Форма вызова [`xmlParseContent`](../../docs/core_catalog/bindings/document.lm2#L116959):**
 
   ```lm2
-  document\xml\libxml2\xmlParseContent(input_ctxt)
+  document.xml\libxml2\xmlParseContent(input_ctxt)
   ```
 
   **Реализация C:** [parser.c:9681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-9681)
@@ -3898,7 +3898,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556)
+- [`document.xml\xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556)
 
   Анализ объявления атрибута по умолчанию
 
@@ -3908,7 +3908,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseDefaultDecl`](../../docs/core_catalog/bindings/document.lm2#L111556):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
+  document.xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
   ```
 
   <details>
@@ -3938,14 +3938,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579)
+- [`document.xml\xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579)
 
   Разобрать элемент XML
 
   **Форма вызова [`xmlParseElement`](../../docs/core_catalog/bindings/document.lm2#L116579):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElement(input_ctxt)
+  document.xml\libxml2\xmlParseElement(input_ctxt)
   ```
 
   <details>
@@ -3969,7 +3969,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205)
+- [`document.xml\xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205)
 
   Анализ объявления на наличие содержимого смешанного элемента. Начальный '(' и пробелы пропущены в #xmlParseElementContentDecl.
 
@@ -3978,7 +3978,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseElementChildrenContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111205):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
+  document.xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
   ```
 
   <details>
@@ -4009,7 +4009,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485)
+- [`document.xml\xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485)
 
   Разберите объявление для содержимого элемента, смешанного или дочернего, случаи EMPTY и ANY обрабатываются непосредственно в #xmlParseElementDecl.
 
@@ -4018,7 +4018,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseElementContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111485):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
+  document.xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
   ```
 
   <details>
@@ -4040,7 +4040,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495)
+- [`document.xml\xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495)
 
   Разберите объявление элемента. Всегда потребляет '<!'.
 
@@ -4049,7 +4049,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseElementDecl`](../../docs/core_catalog/bindings/document.lm2#L116495):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementDecl(input_ctxt)
+  document.xml\libxml2\xmlParseElementDecl(input_ctxt)
   ```
 
   <details>
@@ -4073,7 +4073,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214)
+- [`document.xml\xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214)
 
   Анализ объявления на наличие содержимого смешанного элемента. Начальный '(' и пробелы пропущены в #xmlParseElementContentDecl.
 
@@ -4082,7 +4082,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseElementMixedContentDecl`](../../docs/core_catalog/bindings/document.lm2#L111214):**
 
   ```lm2
-  document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
+  document.xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
   ```
 
   <details>
@@ -4109,7 +4109,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782)
+- [`document.xml\xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782)
 
   Разберите имя кодировки XML.
 
@@ -4118,7 +4118,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseEncName`](../../docs/core_catalog/bindings/document.lm2#L116782):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEncName(input_ctxt)
+  document.xml\libxml2\xmlParseEncName(input_ctxt)
   ```
 
   <details>
@@ -4140,7 +4140,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742)
+- [`document.xml\xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742)
 
   Разберите объявление кодировки XML.
 
@@ -4149,7 +4149,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseEncodingDecl`](../../docs/core_catalog/bindings/document.lm2#L116742):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
+  document.xml\libxml2\xmlParseEncodingDecl(input_ctxt)
   ```
 
   <details>
@@ -4174,14 +4174,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585)
+- [`document.xml\xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585)
 
   Разобрать конец тега
 
   **Форма вызова [`xmlParseEndTag`](../../docs/core_catalog/bindings/document.lm2#L116585):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEndTag(input_ctxt)
+  document.xml\libxml2\xmlParseEndTag(input_ctxt)
   ```
 
   <details>
@@ -4207,7 +4207,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608)
+- [`document.xml\xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608)
 
   Разберите перечислимый type атрибута.
 
@@ -4216,7 +4216,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseEnumeratedType`](../../docs/core_catalog/bindings/document.lm2#L111608):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
+  document.xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
   ```
 
   <details>
@@ -4240,7 +4240,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838)
+- [`document.xml\xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838)
 
   Анализ type атрибута перечисления.
 
@@ -4249,7 +4249,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseEnumerationType`](../../docs/core_catalog/bindings/document.lm2#L116838):**
 
   ```lm2
-  document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
+  document.xml\libxml2\xmlParseEnumerationType(input_ctxt)
   ```
 
   <details>
@@ -4273,7 +4273,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503)
+- [`document.xml\xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503)
 
   Анализ общего анализируемого объекта Внешний общий анализируемый объект считается правильно сформированным, если он соответствует продукту, помеченному extParsedEnt.
 
@@ -4282,7 +4282,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseExtParsedEnt`](../../docs/core_catalog/bindings/document.lm2#L116503):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
+  document.xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
   ```
 
   <details>
@@ -4304,7 +4304,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586)
+- [`document.xml\xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586)
 
   Анализ внешнего ID или общедоступного ID
 
@@ -4313,7 +4313,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseExternalID`](../../docs/core_catalog/bindings/document.lm2#L111586):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
+  document.xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
   ```
 
   <details>
@@ -4340,14 +4340,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419)
+- [`document.xml\xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419)
 
   Анализ объявлений разметки из внешнего подмножества
 
   **Форма вызова [`xmlParseExternalSubset`](../../docs/core_catalog/bindings/document.lm2#L111419):**
 
   ```lm2
-  document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
+  document.xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
   ```
 
   <details>
@@ -4372,7 +4372,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538)
+- [`document.xml\xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538)
 
   Разобрать хорошо сбалансированный фрагмент документа XML в context (DTD, namespace и т. д.) данного узла.
 
@@ -4381,7 +4381,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseInNodeContext`](../../docs/core_catalog/bindings/document.lm2#L110538):**
 
   ```lm2
-  document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
+  document.xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
   ```
 
   <details>
@@ -4407,14 +4407,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597)
+- [`document.xml\xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597)
 
   Анализ объявлений разметки. Всегда потребляет '<!' или '<?'.
 
   **Форма вызова [`xmlParseMarkupDecl`](../../docs/core_catalog/bindings/document.lm2#L116597):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
+  document.xml\libxml2\xmlParseMarkupDecl(input_ctxt)
   ```
 
   <details>
@@ -4442,14 +4442,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603)
+- [`document.xml\xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603)
 
   Анализ дополнительного field XML Misc*.
 
   **Форма вызова [`xmlParseMisc`](../../docs/core_catalog/bindings/document.lm2#L116603):**
 
   ```lm2
-  document\xml\libxml2\xmlParseMisc(input_ctxt)
+  document.xml\libxml2\xmlParseMisc(input_ctxt)
   ```
 
   <details>
@@ -4471,7 +4471,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749)
+- [`document.xml\xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749)
 
   Общие правила производства.
 
@@ -4480,7 +4480,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseName`](../../docs/core_catalog/bindings/document.lm2#L116749):**
 
   ```lm2
-  document\xml\libxml2\xmlParseName(input_ctxt)
+  document.xml\libxml2\xmlParseName(input_ctxt)
   ```
 
   <details>
@@ -4509,7 +4509,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789)
+- [`document.xml\xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789)
 
   Разберите Nmтокен XML.
 
@@ -4518,7 +4518,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseNmtoken`](../../docs/core_catalog/bindings/document.lm2#L116789):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNmtoken(input_ctxt)
+  document.xml\libxml2\xmlParseNmtoken(input_ctxt)
   ```
 
   <details>
@@ -4542,14 +4542,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615)
+- [`document.xml\xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615)
 
   Анализ ссылки на объект parameter.
 
   **Форма вызова [`xmlParsePEReference`](../../docs/core_catalog/bindings/document.lm2#L116615):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePEReference(input_ctxt)
+  document.xml\libxml2\xmlParsePEReference(input_ctxt)
   ```
 
   <details>
@@ -4569,14 +4569,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621)
+- [`document.xml\xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621)
 
   Разберите инструкцию обработки XML.
 
   **Форма вызова [`xmlParsePI`](../../docs/core_catalog/bindings/document.lm2#L116621):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePI(input_ctxt)
+  document.xml\libxml2\xmlParsePI(input_ctxt)
   ```
 
   <details>
@@ -4600,7 +4600,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756)
+- [`document.xml\xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756)
 
   Разобрать имя PI
 
@@ -4609,7 +4609,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParsePITarget`](../../docs/core_catalog/bindings/document.lm2#L116756):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePITarget(input_ctxt)
+  document.xml\libxml2\xmlParsePITarget(input_ctxt)
   ```
 
   <details>
@@ -4631,7 +4631,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796)
+- [`document.xml\xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796)
 
   Разобрать публичный литерал XML
 
@@ -4640,7 +4640,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParsePubidLiteral`](../../docs/core_catalog/bindings/document.lm2#L116796):**
 
   ```lm2
-  document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
+  document.xml\libxml2\xmlParsePubidLiteral(input_ctxt)
   ```
 
   <details>
@@ -4662,14 +4662,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629)
+- [`document.xml\xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629)
 
   Анализируйте и обрабатывайте ссылки на сущности в содержимом, в зависимости от интерфейса SAX, это может закончиться вызовом символа(), если это CharRef, предопределенный объект, если нет callback reference(). или если parser было предложено переключиться в этот режим.
 
   **Форма вызова [`xmlParseReference`](../../docs/core_catalog/bindings/document.lm2#L116629):**
 
   ```lm2
-  document\xml\libxml2\xmlParseReference(input_ctxt)
+  document.xml\libxml2\xmlParseReference(input_ctxt)
   ```
 
   <details>
@@ -4693,7 +4693,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512)
+- [`document.xml\xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512)
 
   Анализ автономного объявления XML
 
@@ -4704,7 +4704,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseSDDecl`](../../docs/core_catalog/bindings/document.lm2#L116512):**
 
   ```lm2
-  document\xml\libxml2\xmlParseSDDecl(input_ctxt)
+  document.xml\libxml2\xmlParseSDDecl(input_ctxt)
   ```
 
   <details>
@@ -4732,7 +4732,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763)
+- [`document.xml\xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763)
 
   Разобрать начальный тег. Всегда потребляет '<'.
 
@@ -4741,7 +4741,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseStartTag`](../../docs/core_catalog/bindings/document.lm2#L116763):**
 
   ```lm2
-  document\xml\libxml2\xmlParseStartTag(input_ctxt)
+  document.xml\libxml2\xmlParseStartTag(input_ctxt)
   ```
 
   <details>
@@ -4775,7 +4775,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803)
+- [`document.xml\xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803)
 
   Разобрать литерал XML
 
@@ -4784,7 +4784,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseSystemLiteral`](../../docs/core_catalog/bindings/document.lm2#L116803):**
 
   ```lm2
-  document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
+  document.xml\libxml2\xmlParseSystemLiteral(input_ctxt)
   ```
 
   <details>
@@ -4806,14 +4806,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635)
+- [`document.xml\xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635)
 
   Анализ заголовка объявления XML на наличие внешних объектов.
 
   **Форма вызова [`xmlParseTextDecl`](../../docs/core_catalog/bindings/document.lm2#L116635):**
 
   ```lm2
-  document\xml\libxml2\xmlParseTextDecl(input_ctxt)
+  document.xml\libxml2\xmlParseTextDecl(input_ctxt)
   ```
 
   <details>
@@ -4835,7 +4835,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633)
+- [`document.xml\xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633)
 
   Разобрать URI на основе RFC 3986
 
@@ -4844,7 +4844,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseURI`](../../docs/core_catalog/bindings/document.lm2#L105633):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURI(input_str)
+  document.xml\libxml2\xmlParseURI(input_str)
   ```
 
   <details>
@@ -4864,7 +4864,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124)
+- [`document.xml\xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124)
 
   Разберите URI, но сохраните исходные фрагменты.
 
@@ -4873,7 +4873,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseURIRaw`](../../docs/core_catalog/bindings/document.lm2#L106124):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
+  document.xml\libxml2\xmlParseURIRaw(input_str input_raw)
   ```
 
   <details>
@@ -4893,7 +4893,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613)
+- [`document.xml\xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613)
 
   Разобрать ссылочную string URI на основе RFC 3986  и заполнить соответствующие field structure `uri`.
 
@@ -4902,7 +4902,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseURIReference`](../../docs/core_catalog/bindings/document.lm2#L113613):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURIReference(input_uri input_str)
+  document.xml\libxml2\xmlParseURIReference(input_uri input_str)
   ```
 
   <details>
@@ -4922,7 +4922,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294)
+- [`document.xml\xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294)
 
   Разобрать URI на основе RFC 3986
 
@@ -4931,7 +4931,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseURISafe`](../../docs/core_catalog/bindings/document.lm2#L106294):**
 
   ```lm2
-  document\xml\libxml2\xmlParseURISafe(input_str input_uri)
+  document.xml\libxml2\xmlParseURISafe(input_str input_uri)
   ```
 
   <details>
@@ -4953,7 +4953,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как DNS и mDNS связывают имена, addresses и services](../read.html?doc=html/reading/names-addresses.ru.md&lang=ru)
 
-- [`document\xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810)
+- [`document.xml\xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810)
 
   Разберите версию XML.
 
@@ -4962,7 +4962,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseVersionInfo`](../../docs/core_catalog/bindings/document.lm2#L116810):**
 
   ```lm2
-  document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
+  document.xml\libxml2\xmlParseVersionInfo(input_ctxt)
   ```
 
   <details>
@@ -4986,7 +4986,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817)
+- [`document.xml\xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817)
 
   Проанализируйте значение версии XML.
 
@@ -4995,7 +4995,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParseVersionNum`](../../docs/core_catalog/bindings/document.lm2#L116817):**
 
   ```lm2
-  document\xml\libxml2\xmlParseVersionNum(input_ctxt)
+  document.xml\libxml2\xmlParseVersionNum(input_ctxt)
   ```
 
   <a id="worked-capi_88f00d0f2121579f"></a>
@@ -5004,7 +5004,7 @@ XML можно разобрать из файла, памяти или пото�
   Сохраним адрес, возвращённый `xmlParseVersionNum`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\XML_DEPRECATED_xmlChar document\xml\libxml2\xmlParseVersionNum(ctxt)
+  address :@document.xml\libxml2\XML_DEPRECATED_xmlChar document.xml\libxml2\xmlParseVersionNum(ctxt)
   hasAddress :int (address != 0)
   ```
 
@@ -5031,14 +5031,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641)
+- [`document.xml\xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641)
 
   Анализ заголовка объявления XML
 
   **Форма вызова [`xmlParseXMLDecl`](../../docs/core_catalog/bindings/document.lm2#L116641):**
 
   ```lm2
-  document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
+  document.xml\libxml2\xmlParseXMLDecl(input_ctxt)
   ```
 
   <details>
@@ -5060,14 +5060,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825)
+- [`document.xml\xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825)
 
   Вставить информационную record узла в отсортированную последовательность
 
   **Форма вызова [`xmlParserAddNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111825):**
 
   ```lm2
-  document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
+  document.xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
   ```
 
   <details>
@@ -5087,7 +5087,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac47c1e73e01d28e)
+- [`document.xml\xmlParserError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_ac47c1e73e01d28e)
 
   Устаревшие обработчики ошибок.
 
@@ -5103,7 +5103,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692)
+- [`document.xml\xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692)
 
   Информация об узлах.
 
@@ -5112,7 +5112,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserFindNodeInfo`](../../docs/core_catalog/bindings/document.lm2#L111692):**
 
   ```lm2
-  document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
+  document.xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
   ```
 
   <details>
@@ -5134,7 +5134,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029)
+- [`document.xml\xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029)
 
   Найдите index, по которому находится или должна находиться информационная record для данного узла в отсортированной последовательности.
 
@@ -5143,7 +5143,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserFindNodeInfoIndex`](../../docs/core_catalog/bindings/document.lm2#L112029):**
 
   ```lm2
-  document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
+  document.xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
   ```
 
   <details>
@@ -5163,7 +5163,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532)
+- [`document.xml\xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532)
 
   найдите каталог для этого файла
 
@@ -5172,7 +5172,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlParserGetDirectory`](../../docs/core_catalog/bindings/document.lm2#L105532):**
 
   ```lm2
-  document\xml\libxml2\xmlParserGetDirectory(input_filename)
+  document.xml\libxml2\xmlParserGetDirectory(input_filename)
   ```
 
   **Реализация C:** [xmlIO.c:2712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2712)
@@ -5185,14 +5185,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647)
+- [`document.xml\xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647)
 
   [69] PEReference ::= '%' Имя ';'
 
   **Форма вызова [`xmlParserHandlePEReference`](../../docs/core_catalog/bindings/document.lm2#L116647):**
 
   ```lm2
-  document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
+  document.xml\libxml2\xmlParserHandlePEReference(input_ctxt)
   ```
 
   <details>
@@ -5226,14 +5226,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546)
+- [`document.xml\xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546)
 
   Отображает текущий context во входном содержимом для отчета об ошибках.
 
   **Форма вызова [`xmlParserPrintFileContext`](../../docs/core_catalog/bindings/document.lm2#L115546):**
 
   ```lm2
-  document\xml\libxml2\xmlParserPrintFileContext(input_input)
+  document.xml\libxml2\xmlParserPrintFileContext(input_input)
   ```
 
   <details>
@@ -5253,14 +5253,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552)
+- [`document.xml\xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552)
 
   Отображает связанную информацию о файле и строке для текущего ввода.
 
   **Форма вызова [`xmlParserPrintFileInfo`](../../docs/core_catalog/bindings/document.lm2#L115552):**
 
   ```lm2
-  document\xml\libxml2\xmlParserPrintFileInfo(input_input)
+  document.xml\libxml2\xmlParserPrintFileInfo(input_input)
   ```
 
   <details>
@@ -5280,7 +5280,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlParserWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_761414720c44c260)
+- [`document.xml\xmlParserWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_761414720c44c260)
 
   **Форма вызова `xmlParserWarning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -5294,14 +5294,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657)
+- [`document.xml\xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657)
 
   **Результат:** текущий xmlChar в context parser
 
   **Форма вызова [`xmlPopInput`](../../docs/core_catalog/bindings/document.lm2#L116657):**
 
   ```lm2
-  document\xml\libxml2\xmlPopInput(input_ctxt)
+  document.xml\libxml2\xmlPopInput(input_ctxt)
   ```
 
   <details>
@@ -5321,7 +5321,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706)
+- [`document.xml\xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706)
 
   Поместите input stream в stack.
 
@@ -5330,7 +5330,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlPushInput`](../../docs/core_catalog/bindings/document.lm2#L111706):**
 
   ```lm2
-  document\xml\libxml2\xmlPushInput(input_ctxt input_input)
+  document.xml\libxml2\xmlPushInput(input_ctxt input_input)
   ```
 
   <details>
@@ -5350,7 +5350,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519)
+- [`document.xml\xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519)
 
   другие товары, используемые parser.c и parserInternals.
 
@@ -5359,7 +5359,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSkipBlankChars`](../../docs/core_catalog/bindings/document.lm2#L116519):**
 
   ```lm2
-  document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
+  document.xml\libxml2\xmlSkipBlankChars(input_ctxt)
   ```
 
   <details>
@@ -5381,12 +5381,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452)
+- [`document.xml\xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452)
 
   **Форма вызова [`xmlStringCurrentChar`](../../docs/core_catalog/bindings/document.lm2#L111452):**
 
   ```lm2
-  document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
+  document.xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
   ```
 
   **Реализация C:** [parserInternals.c:1062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1062)
@@ -5408,7 +5408,7 @@ XML можно разобрать из файла, памяти или пото�
 | `handler` | SAX и I/O-обработчики с пользовательским состоянием. Err/warn/serror получают диагностику; ioread/ioclose обслуживают открытый источник. |
 | `flags`, `input`, `out`, `handler`, `size`, `enc`, `len`, `encoding` | Входной буфер, преобразователь кодировки и настройки парсера. Flags/feature выбирают возможность, limit задаёт соответствующий предел обработки. |
 
-- [`document\xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533)
+- [`document.xml\xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533)
 
   Эта function предоставляет текущий index parser относительно начала текущего объекта. Эта function вычисляется в byte, начиная с нуля и заканчивая размером файла в byte при анализе файла. function имеет постоянную стоимость, если вход UTF-8 , но может быть дорогостоящей, если выполняется на входе, отличном от UTF-8 .
 
@@ -5417,7 +5417,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlByteConsumed`](../../docs/core_catalog/bindings/document.lm2#L116533):**
 
   ```lm2
-  document\xml\libxml2\xmlByteConsumed(input_ctxt)
+  document.xml\libxml2\xmlByteConsumed(input_ctxt)
   ```
 
   <details>
@@ -5437,7 +5437,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061)
+- [`document.xml\xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061)
 
   Проверяет, что значение соответствует продукции LanguageID:
 
@@ -5446,7 +5446,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCheckLanguageID`](../../docs/core_catalog/bindings/document.lm2#L115061):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckLanguageID(input_lang)
+  document.xml\libxml2\xmlCheckLanguageID(input_lang)
   ```
 
   <details>
@@ -5514,7 +5514,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440)
+- [`document.xml\xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440)
 
   Проверьте, можно ли выделить thread-local storage.
 
@@ -5523,7 +5523,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCheckThreadLocalStorage`](../../docs/core_catalog/bindings/document.lm2#L114440):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckThreadLocalStorage()
+  document.xml\libxml2\xmlCheckThreadLocalStorage()
   ```
 
   <details>
@@ -5545,12 +5545,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349)
+- [`document.xml\xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349)
 
   **Форма вызова [`xmlCleanupGlobals`](../../docs/core_catalog/bindings/document.lm2#L114349):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupGlobals()
+  document.xml\libxml2\xmlCleanupGlobals()
   ```
 
   <details>
@@ -5570,14 +5570,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615)
+- [`document.xml\xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615)
 
   Свободное распределение глобальной memory.
 
   **Форма вызова [`xmlCleanupParser`](../../docs/core_catalog/bindings/document.lm2#L114615):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupParser()
+  document.xml\libxml2\xmlCleanupParser()
   ```
 
   <details>
@@ -5607,12 +5607,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360)
+- [`document.xml\xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360)
 
   **Форма вызова [`xmlCleanupThreads`](../../docs/core_catalog/bindings/document.lm2#L114360):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupThreads()
+  document.xml\libxml2\xmlCleanupThreads()
   ```
 
   <details>
@@ -5632,14 +5632,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018)
+- [`document.xml\xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018)
 
   Очистить (освободить memory и повторно инициализировать) последовательность информации об узле.
 
   **Форма вызова [`xmlClearNodeInfoSeq`](../../docs/core_catalog/bindings/document.lm2#L117018):**
 
   ```lm2
-  document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
+  document.xml\libxml2\xmlClearNodeInfoSeq(input_seq)
   ```
 
   <details>
@@ -5659,12 +5659,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590)
+- [`document.xml\xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590)
 
   **Форма вызова [`xmlCopyChar`](../../docs/core_catalog/bindings/document.lm2#L106590):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
+  document.xml\libxml2\xmlCopyChar(input_len input_out input_val)
   ```
 
   **Реализация C:** [parserInternals.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1129)
@@ -5677,7 +5677,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835)
+- [`document.xml\xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835)
 
   добавить значение char в array
 
@@ -5686,7 +5686,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlCopyCharMultiByte`](../../docs/core_catalog/bindings/document.lm2#L108835):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
+  document.xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
   ```
 
   <details>
@@ -5706,14 +5706,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785)
+- [`document.xml\xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785)
 
   Освобождает context оболочки DOM.
 
   **Форма вызова [`xmlDOMWrapFreeCtxt`](../../docs/core_catalog/bindings/document.lm2#L115785):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
+  document.xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
   ```
 
   **Реализация C:** [tree.c:6950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=ru#line-6950)
@@ -5726,7 +5726,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528)
+- [`document.xml\xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528)
 
   DOM-вспомогательные function-обертки.
 
@@ -5735,7 +5735,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlDOMWrapNewCtxt`](../../docs/core_catalog/bindings/document.lm2#L114528):**
 
   ```lm2
-  document\xml\libxml2\xmlDOMWrapNewCtxt()
+  document.xml\libxml2\xmlDOMWrapNewCtxt()
   ```
 
   <details>
@@ -5755,12 +5755,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308)
+- [`document.xml\xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308)
 
   **Форма вызова [`xmlDllMain`](../../docs/core_catalog/bindings/document.lm2#L107308):**
 
   ```lm2
-  document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
+  document.xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
   ```
 
   Источник: [threads.h:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fthreads.h&lang=ru#line-70) · [LMX adapter: document.lm2:107299](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-107299)
@@ -5771,14 +5771,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997)
+- [`document.xml\xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997)
 
   Освободите input stream.
 
   **Форма вызова [`xmlFreeInputStream`](../../docs/core_catalog/bindings/document.lm2#L116997):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeInputStream(input_input)
+  document.xml\libxml2\xmlFreeInputStream(input_input)
   ```
 
   **Реализация C:** [parserInternals.c:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-1768)
@@ -5791,14 +5791,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192)
+- [`document.xml\xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192)
 
   Освободите mutex.
 
   **Форма вызова [`xmlFreeMutex`](../../docs/core_catalog/bindings/document.lm2#L116192):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeMutex(input_tok)
+  document.xml\libxml2\xmlFreeMutex(input_tok)
   ```
 
   **Реализация C:** [threads.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-108)
@@ -5811,14 +5811,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093)
+- [`document.xml\xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093)
 
   Используется для освобождения ресурсов, связанных с реентерабельным mutex.
 
   **Форма вызова [`xmlFreeRMutex`](../../docs/core_catalog/bindings/document.lm2#L117093):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeRMutex(input_tok)
+  document.xml\libxml2\xmlFreeRMutex(input_tok)
   ```
 
   **Реализация C:** [threads.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-219)
@@ -5831,7 +5831,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986)
+- [`document.xml\xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986)
 
   Проверяет, была ли скомпилирована библиотека с заданной функцией.
 
@@ -5840,7 +5840,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlHasFeature`](../../docs/core_catalog/bindings/document.lm2#L117986):**
 
   ```lm2
-  document\xml\libxml2\xmlHasFeature(input_feature)
+  document.xml\libxml2\xmlHasFeature(input_feature)
   ```
 
   <a id="worked-capi_526e0055397c2431"></a>
@@ -5850,7 +5850,7 @@ XML можно разобрать из файла, памяти или пото�
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlHasFeature(feature)
+      observed := document.xml\libxml2\xmlHasFeature(feature)
       matches := observed = expected
   ```
 
@@ -5866,7 +5866,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015)
+- [`document.xml\xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015)
 
   Используйте обработчик кодирования для декодирования входных данных.
 
@@ -5875,7 +5875,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlInputSetEncodingHandler`](../../docs/core_catalog/bindings/document.lm2#L112015):**
 
   ```lm2
-  document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
+  document.xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
   ```
 
   <details>
@@ -5895,7 +5895,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671)
+- [`document.xml\xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671)
 
   Проверьте, разрешен ли персонаж постановкой
 
@@ -5904,7 +5904,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlIsLetter`](../../docs/core_catalog/bindings/document.lm2#L105671):**
 
   ```lm2
-  document\xml\libxml2\xmlIsLetter(input_c)
+  document.xml\libxml2\xmlIsLetter(input_c)
   ```
 
   <details>
@@ -5928,7 +5928,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790)
+- [`document.xml\xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790)
 
   Установите и верните предыдущее значение для поддержки текстовых узлов с пробелами по умолчанию.
 
@@ -5937,7 +5937,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlKeepBlanksDefault`](../../docs/core_catalog/bindings/document.lm2#L105790):**
 
   ```lm2
-  document\xml\libxml2\xmlKeepBlanksDefault(input_val)
+  document.xml\libxml2\xmlKeepBlanksDefault(input_val)
   ```
 
   <details>
@@ -5957,12 +5957,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799)
+- [`document.xml\xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799)
 
   **Форма вызова [`xmlLineNumbersDefault`](../../docs/core_catalog/bindings/document.lm2#L105799):**
 
   ```lm2
-  document\xml\libxml2\xmlLineNumbersDefault(input_val)
+  document.xml\libxml2\xmlLineNumbersDefault(input_val)
   ```
 
   **Реализация C:** [parserInternals.c:3700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-3700)
@@ -5975,14 +5975,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633)
+- [`document.xml\xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633)
 
   #xmlLockLibrary используется для снятия повторной lock библиотеки libxml2.
 
   **Форма вызова [`xmlLockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114633):**
 
   ```lm2
-  document\xml\libxml2\xmlLockLibrary()
+  document.xml\libxml2\xmlLockLibrary()
   ```
 
   **Реализация C:** [threads.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-294)
@@ -5995,14 +5995,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198)
+- [`document.xml\xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198)
 
   #xmlMutexLock используется для lock token libxml2.
 
   **Форма вызова [`xmlMutexLock`](../../docs/core_catalog/bindings/document.lm2#L116198):**
 
   ```lm2
-  document\xml\libxml2\xmlMutexLock(input_tok)
+  document.xml\libxml2\xmlMutexLock(input_tok)
   ```
 
   **Реализация C:** [threads.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-123)
@@ -6015,14 +6015,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204)
+- [`document.xml\xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204)
 
   #xmlMutexUnlock используется для разблокировки token libxml2.
 
   **Форма вызова [`xmlMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L116204):**
 
   ```lm2
-  document\xml\libxml2\xmlMutexUnlock(input_tok)
+  document.xml\libxml2\xmlMutexUnlock(input_tok)
   ```
 
   **Реализация C:** [threads.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-145)
@@ -6035,7 +6035,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761)
+- [`document.xml\xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761)
 
   Создайте новую structure input stream, инкапсулирующую `input` в stream, подходящий для анализатора.
 
@@ -6044,7 +6044,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewIOInputStream`](../../docs/core_catalog/bindings/document.lm2#L111761):**
 
   ```lm2
-  document\xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
+  document.xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
   ```
 
   **Реализация C:** [parserInternals.c:2193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2193)
@@ -6057,7 +6057,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250)
+- [`document.xml\xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250)
 
   Создает новый ввод синтаксического анализатора для чтения из file descriptor.
 
@@ -6066,7 +6066,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputFromFd`](../../docs/core_catalog/bindings/document.lm2#L106250):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
+  document.xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
   ```
 
   <details>
@@ -6092,7 +6092,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092)
+- [`document.xml\xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092)
 
   Создайте новый input stream на основе файла или URL.
 
@@ -6101,7 +6101,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputFromFile`](../../docs/core_catalog/bindings/document.lm2#L111092):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
+  document.xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
   ```
 
   <details>
@@ -6123,12 +6123,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465)
+- [`document.xml\xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465)
 
   **Форма вызова [`xmlNewInputFromIO`](../../docs/core_catalog/bindings/document.lm2#L106465):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
+  document.xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
   ```
 
   **Реализация C:** [parserInternals.c:2091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2091)
@@ -6141,7 +6141,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018)
+- [`document.xml\xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018)
 
   Создает новый ввод синтаксического анализатора для чтения из области memory.
 
@@ -6150,7 +6150,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputFromMemory`](../../docs/core_catalog/bindings/document.lm2#L106018):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
+  document.xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
   ```
 
   <details>
@@ -6177,7 +6177,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000)
+- [`document.xml\xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000)
 
   Создает новый вход синтаксического анализатора для чтения из string с нулевым завершением.
 
@@ -6186,7 +6186,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputFromString`](../../docs/core_catalog/bindings/document.lm2#L106000):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
+  document.xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
   ```
 
   <details>
@@ -6210,7 +6210,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481)
+- [`document.xml\xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481)
 
   Новый вход API
 
@@ -6219,7 +6219,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputFromUrl`](../../docs/core_catalog/bindings/document.lm2#L106481):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
+  document.xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
   ```
 
   <details>
@@ -6254,7 +6254,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911)
+- [`document.xml\xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911)
 
   Создайте новую structure input stream.
 
@@ -6263,7 +6263,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewInputStream`](../../docs/core_catalog/bindings/document.lm2#L116911):**
 
   ```lm2
-  document\xml\libxml2\xmlNewInputStream(input_ctxt)
+  document.xml\libxml2\xmlNewInputStream(input_ctxt)
   ```
 
   <details>
@@ -6283,7 +6283,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548)
+- [`document.xml\xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548)
 
   #xmlNewMutex используется для выделения структуры token libxml2 для использования при синхронизации доступа к данным.
 
@@ -6292,7 +6292,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewMutex`](../../docs/core_catalog/bindings/document.lm2#L114548):**
 
   ```lm2
-  document\xml\libxml2\xmlNewMutex()
+  document.xml\libxml2\xmlNewMutex()
   ```
 
   **Реализация C:** [threads.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-74)
@@ -6305,7 +6305,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569)
+- [`document.xml\xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569)
 
   Используется для выделения реентерабельного mutex для использования при синхронизации доступа к данным. token_r — это повторная lock, поэтому она полезна для синхронизации доступа к structure данных, которыми можно манипулировать рекурсивно.
 
@@ -6314,7 +6314,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewRMutex`](../../docs/core_catalog/bindings/document.lm2#L114569):**
 
   ```lm2
-  document\xml\libxml2\xmlNewRMutex()
+  document.xml\libxml2\xmlNewRMutex()
   ```
 
   **Реализация C:** [threads.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-184)
@@ -6327,7 +6327,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331)
+- [`document.xml\xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331)
 
   input stream.
 
@@ -6336,7 +6336,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlNewStringInputStream`](../../docs/core_catalog/bindings/document.lm2#L111331):**
 
   ```lm2
-  document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
+  document.xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
   ```
 
   <details>
@@ -6358,7 +6358,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806)
+- [`document.xml\xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806)
 
   Установите и верните предыдущее значение для включения педантичных предупреждений.
 
@@ -6367,7 +6367,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlPedanticParserDefault`](../../docs/core_catalog/bindings/document.lm2#L105806):**
 
   ```lm2
-  document\xml\libxml2\xmlPedanticParserDefault(input_val)
+  document.xml\libxml2\xmlPedanticParserDefault(input_val)
   ```
 
   <details>
@@ -6387,14 +6387,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099)
+- [`document.xml\xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099)
 
   #xmlRMutexLock используется для lock libxml2 token_r.
 
   **Форма вызова [`xmlRMutexLock`](../../docs/core_catalog/bindings/document.lm2#L117099):**
 
   ```lm2
-  document\xml\libxml2\xmlRMutexLock(input_tok)
+  document.xml\libxml2\xmlRMutexLock(input_tok)
   ```
 
   **Реализация C:** [threads.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-233)
@@ -6407,12 +6407,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104)
+- [`document.xml\xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104)
 
   **Форма вызова [`xmlRMutexUnlock`](../../docs/core_catalog/bindings/document.lm2#L117104):**
 
   ```lm2
-  document\xml\libxml2\xmlRMutexUnlock(input_tok)
+  document.xml\libxml2\xmlRMutexUnlock(input_tok)
   ```
 
   **Реализация C:** [threads.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-265)
@@ -6425,7 +6425,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017)
+- [`document.xml\xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017)
 
   Режим восстановления
 
@@ -6434,7 +6434,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlRecoverDoc`](../../docs/core_catalog/bindings/document.lm2#L115017):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverDoc(input_cur)
+  document.xml\libxml2\xmlRecoverDoc(input_cur)
   ```
 
   <details>
@@ -6459,7 +6459,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521)
+- [`document.xml\xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521)
 
   Разберите файл XML и постройте дерево. Автоматическая поддержка сжатых документов ZLIB/Compress предоставляется по умолчанию, если они обнаружены во время компиляции. В случае, если документ некорректно сформирован, он все равно пытается построить дерево.
 
@@ -6468,7 +6468,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlRecoverFile`](../../docs/core_catalog/bindings/document.lm2#L105521):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverFile(input_filename)
+  document.xml\libxml2\xmlRecoverFile(input_filename)
   ```
 
   <details>
@@ -6490,7 +6490,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033)
+- [`document.xml\xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033)
 
   Разберите блок memory XML и постройте дерево. В случае, если документ имеет некорректный формат, в любом случае предпринимается попытка построить дерево.
 
@@ -6499,7 +6499,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlRecoverMemory`](../../docs/core_catalog/bindings/document.lm2#L106033):**
 
   ```lm2
-  document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
+  document.xml\libxml2\xmlRecoverMemory(input_buffer input_size)
   ```
 
   <details>
@@ -6521,7 +6521,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167)
+- [`document.xml\xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167)
 
   Полуприватная function, используемая для передачи информации в context синтаксического анализатора, который представляет собой комбинацию xmlRelaxNGParserFlag.
 
@@ -6530,7 +6530,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlRelaxParserSetFlag`](../../docs/core_catalog/bindings/document.lm2#L112167):**
 
   ```lm2
-  document\xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
+  document.xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
   ```
 
   **Реализация C:** [relaxng.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-1328)
@@ -6543,7 +6543,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181)
+- [`document.xml\xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181)
 
   Полуприватная function, используемая для установки ограничения рекурсии включения в context синтаксического анализатора. Установите значение 0, чтобы использовать значение по умолчанию.
 
@@ -6552,7 +6552,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlRelaxParserSetIncLImit`](../../docs/core_catalog/bindings/document.lm2#L112181):**
 
   ```lm2
-  document\xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
+  document.xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
   ```
 
   **Реализация C:** [relaxng.c:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=ru#line-1352)
@@ -6565,14 +6565,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347)
+- [`document.xml\xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347)
 
   Настройте context синтаксического анализатора для анализа нового buffer; Удаляет любое предыдущее содержимое из context синтаксического анализатора. parameter buffer не должен быть NULL, но parameter имени файла может быть
 
   **Форма вызова [`xmlSetupParserForBuffer`](../../docs/core_catalog/bindings/document.lm2#L111347):**
 
   ```lm2
-  document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
+  document.xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
   ```
 
   <details>
@@ -6592,7 +6592,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468)
+- [`document.xml\xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468)
 
   namespace.
 
@@ -6601,7 +6601,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSplitQName`](../../docs/core_catalog/bindings/document.lm2#L111468):**
 
   ```lm2
-  document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
+  document.xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
   ```
 
   <details>
@@ -6623,14 +6623,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965)
+- [`document.xml\xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965)
 
   Блокирует дальнейшую обработку parser
 
   **Форма вызова [`xmlStopParser`](../../docs/core_catalog/bindings/document.lm2#L116965):**
 
   ```lm2
-  document\xml\libxml2\xmlStopParser(input_ctxt)
+  document.xml\libxml2\xmlStopParser(input_ctxt)
   ```
 
   **Реализация C:** [parser.c:11428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=ru#line-11428)
@@ -6643,7 +6643,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866)
+- [`document.xml\xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866)
 
   Используйте кодировку, указанную в перечислении, для декодирования входных данных. Это переопределяет кодировку, указанную в объявлении XML.
 
@@ -6652,7 +6652,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSwitchEncoding`](../../docs/core_catalog/bindings/document.lm2#L111866):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
+  document.xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
   ```
 
   <details>
@@ -6672,7 +6672,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079)
+- [`document.xml\xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079)
 
   Используйте указанную кодировку для декодирования входных данных. Это переопределяет кодировку, указанную в объявлении XML.
 
@@ -6681,7 +6681,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSwitchEncodingName`](../../docs/core_catalog/bindings/document.lm2#L111079):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
+  document.xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
   ```
 
   <details>
@@ -6703,7 +6703,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794)
+- [`document.xml\xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794)
 
   Используйте обработчик кодирования для декодирования входных данных.
 
@@ -6712,7 +6712,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSwitchInputEncoding`](../../docs/core_catalog/bindings/document.lm2#L111794):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
+  document.xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
   ```
 
   <details>
@@ -6732,7 +6732,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622)
+- [`document.xml\xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622)
 
   Используйте обработчик кодирования для декодирования входных данных.
 
@@ -6741,7 +6741,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlSwitchToEncoding`](../../docs/core_catalog/bindings/document.lm2#L111622):**
 
   ```lm2
-  document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
+  document.xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
   ```
 
   <details>
@@ -6761,7 +6761,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732)
+- [`document.xml\xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -6770,7 +6770,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlThrDefGetWarningsDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105732):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
   ```
 
   <details>
@@ -6790,7 +6790,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746)
+- [`document.xml\xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -6799,7 +6799,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlThrDefKeepBlanksDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105746):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
   ```
 
   <details>
@@ -6820,12 +6820,12 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751)
+- [`document.xml\xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751)
 
   **Форма вызова [`xmlThrDefLineNumbersDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105751):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
   ```
 
   **Реализация C:** [globals.c:1006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=ru#line-1006)
@@ -6838,7 +6838,7 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765)
+- [`document.xml\xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765)
 
   Установите значение по умолчанию для каждого thread.
 
@@ -6847,7 +6847,7 @@ XML можно разобрать из файла, памяти или пото�
   **Форма вызова [`xmlThrDefPedanticParserDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105765):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
   ```
 
   <details>
@@ -6867,14 +6867,14 @@ XML можно разобрать из файла, памяти или пото�
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657)
+- [`document.xml\xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657)
 
   #xmlUnlockLibrary используется для снятия повторной lock библиотеки libxml2.
 
   **Форма вызова [`xmlUnlockLibrary`](../../docs/core_catalog/bindings/document.lm2#L114657):**
 
   ```lm2
-  document\xml\libxml2\xmlUnlockLibrary()
+  document.xml\libxml2\xmlUnlockLibrary()
   ```
 
   **Реализация C:** [threads.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=ru#line-304)

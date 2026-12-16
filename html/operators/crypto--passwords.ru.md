@@ -31,7 +31,7 @@
 | `out`, `outlen`, `str` | `out` принимает `outlen` байтов производного ключа. `str` принимает кодированный hash либо передаёт сохранённый hash в verify/needs_rehash. |
 | APR: `key`, `ivSize`, `type`, `mode`, `doPad`, `f`, `p` | Passphrase создаёт `key` в pool `p` через crypto context `f`; `type`/`mode`/`doPad` выбирают шифр и padding. `ivSize` принимает требуемую длину IV. |
 
-- [`crypto\crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254)
+- [`crypto.crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254)
 
   Создайте ключ на основе заданной фразы-пароля. По умолчанию для генерации ключа из парольной фразы используется алгоритм PBKDF2. Ожидается, что одна и та же фраза-пароль будет генерировать один и тот же ключ независимо от используемой серверной криптоплатформы. Ключ очищается при очистке context и может быть повторно использован в нескольких операциях шифрования или дешифрования.
 
@@ -41,7 +41,7 @@
   **Форма вызова [`apr_crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254):**
 
   ```lm2
-  crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
+  crypto.apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
   <details>
@@ -63,14 +63,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829)
+- [`crypto.crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829)
 
   С помощью этой function не забудьте сохранить все parameter, включая идентификатор алгоритма, чтобы получить детерминированный результат. Определения crypto_pwhash_*, включая crypto_pwhash_ALG_DEFAULT, могут измениться.
 
   **Форма вызова [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **Реализация C:** [crypto_pwhash.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-129)
@@ -83,12 +83,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
+- [`crypto.crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
 
   **Форма вызова [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_default()
+  crypto.libsodium\crypto_pwhash_alg_default()
   ```
 
   **Реализация C:** [crypto_pwhash.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-21)
@@ -101,12 +101,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490)
+- [`crypto.crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490)
 
   **Форма вызова [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_bytes_max()
+  crypto.libsodium\crypto_pwhash_bytes_max()
   ```
 
   **Реализация C:** [crypto_pwhash.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-33)
@@ -119,12 +119,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495)
+- [`crypto.crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495)
 
   **Форма вызова [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_bytes_min()
+  crypto.libsodium\crypto_pwhash_bytes_min()
   ```
 
   **Реализация C:** [crypto_pwhash.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-27)
@@ -137,12 +137,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500)
+- [`crypto.crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500)
 
   **Форма вызова [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_memlimit_interactive()
   ```
 
   **Реализация C:** [crypto_pwhash.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-99)
@@ -155,12 +155,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505)
+- [`crypto.crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505)
 
   **Форма вызова [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_max()
+  crypto.libsodium\crypto_pwhash_memlimit_max()
   ```
 
   **Реализация C:** [crypto_pwhash.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-87)
@@ -173,12 +173,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510)
+- [`crypto.crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510)
 
   **Форма вызова [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_min()
+  crypto.libsodium\crypto_pwhash_memlimit_min()
   ```
 
   **Реализация C:** [crypto_pwhash.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-81)
@@ -191,12 +191,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515)
+- [`crypto.crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515)
 
   **Форма вызова [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_memlimit_moderate()
   ```
 
   **Реализация C:** [crypto_pwhash.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-111)
@@ -209,12 +209,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520)
+- [`crypto.crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520)
 
   **Форма вызова [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_memlimit_sensitive()
   ```
 
   **Реализация C:** [crypto_pwhash.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-123)
@@ -227,12 +227,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525)
+- [`crypto.crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525)
 
   **Форма вызова [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_opslimit_interactive()
   ```
 
   **Реализация C:** [crypto_pwhash.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-93)
@@ -245,12 +245,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530)
+- [`crypto.crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530)
 
   **Форма вызова [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_max()
+  crypto.libsodium\crypto_pwhash_opslimit_max()
   ```
 
   **Реализация C:** [crypto_pwhash.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-75)
@@ -263,12 +263,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535)
+- [`crypto.crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535)
 
   **Форма вызова [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_min()
+  crypto.libsodium\crypto_pwhash_opslimit_min()
   ```
 
   **Реализация C:** [crypto_pwhash.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-69)
@@ -281,12 +281,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540)
+- [`crypto.crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540)
 
   **Форма вызова [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_opslimit_moderate()
   ```
 
   **Реализация C:** [crypto_pwhash.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-105)
@@ -299,12 +299,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545)
+- [`crypto.crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545)
 
   **Форма вызова [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_opslimit_sensitive()
   ```
 
   **Реализация C:** [crypto_pwhash.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-117)
@@ -317,12 +317,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550)
+- [`crypto.crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550)
 
   **Форма вызова [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_passwd_max()
+  crypto.libsodium\crypto_pwhash_passwd_max()
   ```
 
   **Реализация C:** [crypto_pwhash.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-45)
@@ -335,12 +335,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555)
+- [`crypto.crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555)
 
   **Форма вызова [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_passwd_min()
+  crypto.libsodium\crypto_pwhash_passwd_min()
   ```
 
   **Реализация C:** [crypto_pwhash.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-39)
@@ -353,12 +353,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358)
+- [`crypto.crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358)
 
   **Форма вызова [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_primitive()
+  crypto.libsodium\crypto_pwhash_primitive()
   ```
 
   **Реализация C:** [crypto_pwhash.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-210)
@@ -371,12 +371,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
+- [`crypto.crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
 
   **Форма вызова [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_saltbytes()
+  crypto.libsodium\crypto_pwhash_saltbytes()
   ```
 
   **Реализация C:** [crypto_pwhash.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-51)
@@ -389,14 +389,14 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234)
+- [`crypto.crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234)
 
   Выходная string уже содержит все необходимые parameter, включая идентификатор алгоритма. string — это все, что необходимо сохранить для проверки пароля.
 
   **Форма вызова [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [crypto_pwhash.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-148)
@@ -409,12 +409,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214)
+- [`crypto.crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214)
 
   **Форма вызова [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
   ```
 
   **Реализация C:** [crypto_pwhash.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-157)
@@ -427,12 +427,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392)
+- [`crypto.crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392)
 
   **Форма вызова [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [crypto_pwhash.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-193)
@@ -445,12 +445,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357)
+- [`crypto.crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357)
 
   **Форма вызова [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **Реализация C:** [crypto_pwhash.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-175)
@@ -463,12 +463,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635)
+- [`crypto.crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635)
 
   **Форма вызова [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_strbytes()
+  crypto.libsodium\crypto_pwhash_strbytes()
   ```
 
   <a id="worked-capi_efefb980a5ccbc1a"></a>
@@ -477,7 +477,7 @@
   Сравним результат `crypto_pwhash_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -493,12 +493,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368)
+- [`crypto.crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368)
 
   **Форма вызова [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_strprefix()
+  crypto.libsodium\crypto_pwhash_strprefix()
   ```
 
   **Реализация C:** [crypto_pwhash.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-63)
@@ -522,12 +522,12 @@
 | Libsodium: `passwd`, `passwdlen`, `salt`, `opslimit`, `memlimit`, `alg` | Пароль передаётся с длиной в байтах; `opslimit` и `memlimit` задают вычислительную стоимость и память в байтах. `alg` выбирает вариант Argon2. |
 | `hash`, `hash_size`, `out`, `outlen`, `str` | `hash`/`out` принимает двоичный результат заданной длины; `str` используется для кодированного хеш пароля и его проверки. |
 
-- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133)
+- [`crypto.crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133)
 
   **Форма вызова [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133):**
 
   ```lm2
-  crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
+  crypto.monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
   ```
 
   **Реализация C:** [monocypher.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-749)
@@ -540,12 +540,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
+- [`crypto.crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
 
   **Форма вызова [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_argon2i13()
+  crypto.libsodium\crypto_pwhash_alg_argon2i13()
   ```
 
   **Реализация C:** [crypto_pwhash.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-9)
@@ -558,12 +558,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
+- [`crypto.crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
 
   **Форма вызова [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_argon2id13()
+  crypto.libsodium\crypto_pwhash_alg_argon2id13()
   ```
 
   **Реализация C:** [crypto_pwhash.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=ru#line-15)
@@ -576,12 +576,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841)
+- [`crypto.crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841)
 
   **Форма вызова [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **Реализация C:** [pwhash_argon2i.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-140)
@@ -594,12 +594,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
+- [`crypto.crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
 
   **Форма вызова [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
+  crypto.libsodium\crypto_pwhash_argon2i_alg_argon2i13()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-22)
@@ -612,12 +612,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
+- [`crypto.crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
 
   **Форма вызова [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
+  crypto.libsodium\crypto_pwhash_argon2i_bytes_max()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-35)
@@ -630,12 +630,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
+- [`crypto.crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
 
   **Форма вызова [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
+  crypto.libsodium\crypto_pwhash_argon2i_bytes_min()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-28)
@@ -648,12 +648,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
+- [`crypto.crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
 
   **Форма вызова [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_interactive()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-110)
@@ -666,12 +666,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
+- [`crypto.crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
 
   **Форма вызова [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_max()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-97)
@@ -684,12 +684,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
+- [`crypto.crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
 
   **Форма вызова [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_min()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-90)
@@ -702,12 +702,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
+- [`crypto.crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
 
   **Форма вызова [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_moderate()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-122)
@@ -720,12 +720,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
+- [`crypto.crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
 
   **Форма вызова [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-134)
@@ -738,12 +738,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
+- [`crypto.crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
 
   **Форма вызова [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_interactive()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-104)
@@ -756,12 +756,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
+- [`crypto.crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
 
   **Форма вызова [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_max()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-83)
@@ -774,12 +774,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
+- [`crypto.crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
 
   **Форма вызова [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_min()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-76)
@@ -792,12 +792,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
+- [`crypto.crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
 
   **Форма вызова [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_moderate()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-116)
@@ -810,12 +810,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
+- [`crypto.crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
 
   **Форма вызова [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-128)
@@ -828,12 +828,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
+- [`crypto.crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
 
   **Форма вызова [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
+  crypto.libsodium\crypto_pwhash_argon2i_passwd_max()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-49)
@@ -846,12 +846,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
+- [`crypto.crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
 
   **Форма вызова [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
+  crypto.libsodium\crypto_pwhash_argon2i_passwd_min()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-42)
@@ -864,12 +864,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
+- [`crypto.crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
 
   **Форма вызова [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
+  crypto.libsodium\crypto_pwhash_argon2i_saltbytes()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-56)
@@ -882,12 +882,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252)
+- [`crypto.crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252)
 
   **Форма вызова [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_argon2i.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-186)
@@ -900,12 +900,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371)
+- [`crypto.crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371)
 
   **Форма вызова [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_argon2i.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-283)
@@ -918,12 +918,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336)
+- [`crypto.crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336)
 
   **Форма вызова [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **Реализация C:** [pwhash_argon2i.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-217)
@@ -936,12 +936,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
+- [`crypto.crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
 
   **Форма вызова [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  crypto.libsodium\crypto_pwhash_argon2i_strbytes()
   ```
 
   <a id="worked-capi_df799ca12c52ef72"></a>
@@ -950,7 +950,7 @@
   Сравним результат `crypto_pwhash_argon2i_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_argon2i_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -966,12 +966,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348)
+- [`crypto.crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348)
 
   **Форма вызова [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_strprefix()
+  crypto.libsodium\crypto_pwhash_argon2i_strprefix()
   ```
 
   **Реализация C:** [pwhash_argon2i.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-70)
@@ -984,12 +984,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853)
+- [`crypto.crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853)
 
   **Форма вызова [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **Реализация C:** [pwhash_argon2id.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-136)
@@ -1002,12 +1002,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
+- [`crypto.crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
 
   **Форма вызова [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
+  crypto.libsodium\crypto_pwhash_argon2id_alg_argon2id13()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-18)
@@ -1020,12 +1020,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
+- [`crypto.crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
 
   **Форма вызова [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
+  crypto.libsodium\crypto_pwhash_argon2id_bytes_max()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-31)
@@ -1038,12 +1038,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
+- [`crypto.crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
 
   **Форма вызова [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
+  crypto.libsodium\crypto_pwhash_argon2id_bytes_min()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-24)
@@ -1056,12 +1056,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
+- [`crypto.crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
 
   **Форма вызова [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_interactive()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-106)
@@ -1074,12 +1074,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
+- [`crypto.crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
 
   **Форма вызова [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_max()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-93)
@@ -1092,12 +1092,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
+- [`crypto.crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
 
   **Форма вызова [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_min()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-86)
@@ -1110,12 +1110,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
+- [`crypto.crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
 
   **Форма вызова [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_moderate()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-118)
@@ -1128,12 +1128,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
+- [`crypto.crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
 
   **Форма вызова [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-130)
@@ -1146,12 +1146,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
+- [`crypto.crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
 
   **Форма вызова [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_interactive()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-100)
@@ -1164,12 +1164,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
+- [`crypto.crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
 
   **Форма вызова [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_max()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-79)
@@ -1182,12 +1182,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
+- [`crypto.crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
 
   **Форма вызова [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_min()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-72)
@@ -1200,12 +1200,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
+- [`crypto.crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
 
   **Форма вызова [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_moderate()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-112)
@@ -1218,12 +1218,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
+- [`crypto.crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
 
   **Форма вызова [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-124)
@@ -1236,12 +1236,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
+- [`crypto.crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
 
   **Форма вызова [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
+  crypto.libsodium\crypto_pwhash_argon2id_passwd_max()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-45)
@@ -1254,12 +1254,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475)
+- [`crypto.crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475)
 
   **Форма вызова [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
+  crypto.libsodium\crypto_pwhash_argon2id_passwd_min()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-38)
@@ -1272,12 +1272,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480)
+- [`crypto.crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480)
 
   **Форма вызова [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
+  crypto.libsodium\crypto_pwhash_argon2id_saltbytes()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-52)
@@ -1290,12 +1290,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270)
+- [`crypto.crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270)
 
   **Форма вызова [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_argon2id.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-182)
@@ -1308,12 +1308,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378)
+- [`crypto.crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378)
 
   **Форма вызова [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_argon2i.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=ru#line-290)
@@ -1326,12 +1326,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343)
+- [`crypto.crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343)
 
   **Форма вызова [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **Реализация C:** [pwhash_argon2id.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-213)
@@ -1344,12 +1344,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485)
+- [`crypto.crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485)
 
   **Форма вызова [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_strbytes()
+  crypto.libsodium\crypto_pwhash_argon2id_strbytes()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-60)
@@ -1362,12 +1362,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353)
+- [`crypto.crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353)
 
   **Форма вызова [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_strprefix()
+  crypto.libsodium\crypto_pwhash_argon2id_strprefix()
   ```
 
   **Реализация C:** [pwhash_argon2id.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=ru#line-66)
@@ -1392,12 +1392,12 @@
 | `output`, `output_length`, `attributes`, `expected`, `expected_length` | `output` получает производные байты; output_key создаёт `key` по `attributes`. Verify сравнивает derivation с `expected` заданной длины. |
 | `custom`, `custom_data`, `custom_data_length`, `params`, `params_data_length` | Дополнительные параметры создания производного ключа. Форма custom читает описание `custom` и отдельные байты `custom_data`; форма ext читает `params`, а `params_data_length` задаёт длину `params->data` в байтах. |
 
-- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
+- [`crypto.crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
 
   **Форма вызова [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_bytes_max()
+  crypto.libsodium\crypto_kdf_blake2b_bytes_max()
   ```
 
   **Реализация C:** [kdf_blake2b.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-14)
@@ -1410,12 +1410,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
+- [`crypto.crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
 
   **Форма вызова [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_bytes_min()
+  crypto.libsodium\crypto_kdf_blake2b_bytes_min()
   ```
 
   **Реализация C:** [kdf_blake2b.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-8)
@@ -1428,12 +1428,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
+- [`crypto.crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
 
   **Форма вызова [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_contextbytes()
+  crypto.libsodium\crypto_kdf_blake2b_contextbytes()
   ```
 
   **Реализация C:** [kdf_blake2b.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-20)
@@ -1446,12 +1446,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633)
+- [`crypto.crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633)
 
   **Форма вызова [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+  crypto.libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   **Реализация C:** [kdf_blake2b.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-31)
@@ -1464,12 +1464,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
+- [`crypto.crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
 
   **Форма вызова [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_keybytes()
+  crypto.libsodium\crypto_kdf_blake2b_keybytes()
   ```
 
   **Реализация C:** [kdf_blake2b.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=ru#line-26)
@@ -1482,12 +1482,12 @@
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
+- [`crypto.crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
 
   **Форма вызова [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_bytes_max()
+  crypto.libsodium\crypto_kdf_bytes_max()
   ```
 
   **Реализация C:** [crypto_kdf.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-18)
@@ -1500,12 +1500,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
+- [`crypto.crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
 
   **Форма вызова [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_bytes_min()
+  crypto.libsodium\crypto_kdf_bytes_min()
   ```
 
   **Реализация C:** [crypto_kdf.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-12)
@@ -1518,12 +1518,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
+- [`crypto.crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
 
   **Форма вызова [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_contextbytes()
+  crypto.libsodium\crypto_kdf_contextbytes()
   ```
 
   **Реализация C:** [crypto_kdf.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-24)
@@ -1536,12 +1536,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614)
+- [`crypto.crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614)
 
   **Форма вызова [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+  crypto.libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   **Реализация C:** [crypto_kdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-36)
@@ -1554,12 +1554,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
+- [`crypto.crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
 
   **Форма вызова [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keybytes()
+  crypto.libsodium\crypto_kdf_keybytes()
   ```
 
   **Реализация C:** [crypto_kdf.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-30)
@@ -1572,12 +1572,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527)
+- [`crypto.crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527)
 
   **Форма вызова [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keygen(input_k)
+  crypto.libsodium\crypto_kdf_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_kdf.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-46)
@@ -1590,12 +1590,12 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328)
+- [`crypto.crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328)
 
   **Форма вызова [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_primitive()
+  crypto.libsodium\crypto_kdf_primitive()
   ```
 
   **Реализация C:** [crypto_kdf.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=ru#line-6)
@@ -1608,7 +1608,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627)
+- [`crypto.psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627)
 
   Прервать операцию получения ключа.
 
@@ -1622,7 +1622,7 @@
   **Форма вызова [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_abort(input_operation)
+  crypto.mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
   <details>
@@ -1646,7 +1646,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508)
+- [`crypto.psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508)
 
   Получите текущую мощность операции получения ключа.
 
@@ -1660,7 +1660,7 @@
   **Форма вызова [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
+  crypto.mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
   ```
 
   <a id="worked-capi_bac40cc3f1cab66d"></a>
@@ -1669,7 +1669,7 @@
   Вызовем `psa_key_derivation_get_capacity` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_key_derivation_get_capacity(operation capacity)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1692,7 +1692,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358)
+- [`crypto.psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358)
 
   Предоставьте входные данные для получения ключа или соглашения о ключах.
 
@@ -1709,7 +1709,7 @@
   **Форма вызова [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
+  crypto.mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
   <details>
@@ -1737,7 +1737,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438)
+- [`crypto.psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438)
 
   Введите числовой ввод для получения ключа или соглашения о ключах.
 
@@ -1754,7 +1754,7 @@
   **Форма вызова [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
+  crypto.mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
 
   <details>
@@ -1782,7 +1782,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416)
+- [`crypto.psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416)
 
   Предоставьте входные данные для получения ключа в виде ключа.
 
@@ -1802,7 +1802,7 @@
   **Форма вызова [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
+  crypto.mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
   <details>
@@ -1838,7 +1838,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391)
+- [`crypto.psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391)
 
   Выполните соглашение о ключах и используйте общий секрет в качестве входных данных для получения ключа.
 
@@ -1858,7 +1858,7 @@
   **Форма вызова [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
+  crypto.mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
 
   <details>
@@ -1888,14 +1888,14 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
+- [`crypto.psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
 
   Возвращает начальное значение для object операции получения ключа.
 
   **Форма вызова [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_operation_init()
+  crypto.mbedtls\psa_key_derivation_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-219) · [LMX adapter: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20817)
@@ -1908,7 +1908,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488)
+- [`crypto.psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488)
 
   Считайте некоторые данные из операции получения ключа.
 
@@ -1927,7 +1927,7 @@
   **Форма вызова [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
+  crypto.mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
 
   <details>
@@ -1955,7 +1955,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456)
+- [`crypto.psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456)
 
   Получите ключ на основе текущей операции получения ключа.
 
@@ -1984,7 +1984,7 @@
   **Форма вызова [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
+  crypto.mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
 
   <details>
@@ -2058,7 +2058,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383)
+- [`crypto.psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383)
 
   Получите ключ на основе текущей операции по созданию ключа с настраиваемыми производственными parameter.
 
@@ -2087,7 +2087,7 @@
   **Форма вызова [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
+  crypto.mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   <details>
@@ -2112,7 +2112,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423)
+- [`crypto.psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423)
 
   Получите ключ на основе текущей операции по созданию ключа с настраиваемыми производственными parameter.
 
@@ -2141,7 +2141,7 @@
   **Форма вызова [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
+  crypto.mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
   <details>
@@ -2166,7 +2166,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
+- [`crypto.psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
 
   Установите максимальную мощность операции получения ключа.
 
@@ -2181,7 +2181,7 @@
   **Форма вызова [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
+  crypto.mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
 
   <details>
@@ -2204,7 +2204,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334)
+- [`crypto.psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334)
 
   Настройте операцию key derivation.
 
@@ -2222,7 +2222,7 @@
   **Форма вызова [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
+  crypto.mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
 
   <details>
@@ -2264,7 +2264,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313)
+- [`crypto.psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313)
 
   Сравните выходные данные операции получения ключа с ожидаемым значением.
 
@@ -2292,7 +2292,7 @@
   **Форма вызова [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
+  crypto.mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
   ```
 
   <details>
@@ -2320,7 +2320,7 @@
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466)
+- [`crypto.psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466)
 
   Сравните выходные данные операции получения ключа с ожидаемым значением, хранящимся в ключевом object.
 
@@ -2341,7 +2341,7 @@
   **Форма вызова [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
+  crypto.mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
 
   <details>
@@ -2379,12 +2379,12 @@ Extract получает промежуточный ключ, expand строи�
 | `okm`, `okm_len`, `okm_size`, `out`, `out_len` | Выходной материал ключа и требуемая длина. Для Mbed TLS HKDF длина не превышает 255 × размер hash. |
 | `md`, `state` | `md` выбирает hash в Mbed TLS; `state` хранит промежуточный extract в пошаговом API. |
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
+- [`crypto.crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_max()
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-115)
@@ -2397,12 +2397,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
+- [`crypto.crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_min()
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-109)
@@ -2415,12 +2415,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480)
+- [`crypto.crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-55)
@@ -2433,12 +2433,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976)
+- [`crypto.crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-35)
@@ -2451,12 +2451,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-25)
@@ -2469,12 +2469,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-11)
@@ -2487,12 +2487,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-18)
@@ -2505,12 +2505,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
+- [`crypto.crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
   ```
 
   <a id="worked-capi_9a9c67a15c857a86"></a>
@@ -2520,7 +2520,7 @@ Extract получает промежуточный ключ, expand строи�
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+      bytes := crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -2536,12 +2536,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537)
+- [`crypto.crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-49)
@@ -2554,12 +2554,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
+- [`crypto.crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
 
   **Форма вызова [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_statebytes()
   ```
 
   **Реализация C:** [kdf_hkdf_sha256.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=ru#line-120)
@@ -2572,12 +2572,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
+- [`crypto.crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_max()
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-115)
@@ -2590,12 +2590,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
+- [`crypto.crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_min()
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-109)
@@ -2608,12 +2608,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499)
+- [`crypto.crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-55)
@@ -2626,12 +2626,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995)
+- [`crypto.crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-35)
@@ -2644,12 +2644,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-25)
@@ -2662,12 +2662,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-11)
@@ -2680,12 +2680,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-18)
@@ -2698,12 +2698,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
+- [`crypto.crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_keybytes()
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-103)
@@ -2716,12 +2716,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547)
+- [`crypto.crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-49)
@@ -2734,12 +2734,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
+- [`crypto.crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
 
   **Форма вызова [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_statebytes()
   ```
 
   **Реализация C:** [kdf_hkdf_sha512.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=ru#line-120)
@@ -2752,12 +2752,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076)
+- [`crypto.crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076)
 
   **Форма вызова [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
+  crypto.monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-399)
@@ -2770,12 +2770,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114)
+- [`crypto.crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114)
 
   **Форма вызова [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
+  crypto.monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
   ```
 
   **Реализация C:** [monocypher-ed25519.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=ru#line-366)
@@ -2788,7 +2788,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624)
+- [`crypto.mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624)
 
   Это function извлечения и расширения ключа на основе HMAC (HKDF).
 
@@ -2799,7 +2799,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
+  crypto.mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
   ```
 
   **Реализация C:** [hkdf.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=ru#line-16)
@@ -2812,7 +2812,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699)
+- [`crypto.mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699)
 
   Расширьте предоставленный `prk` на несколько дополнительных псевдослучайных ключей, что является результатом HKDF.
 
@@ -2823,7 +2823,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
+  crypto.mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
   <details>
@@ -2846,7 +2846,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670)
+- [`crypto.mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670)
 
   Возьмите входной ключевой материал `ikm` и извлеките из него псевдослучайный ключ фиксированной длины `prk.`.
 
@@ -2857,7 +2857,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
+  crypto.mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
 
   <details>
@@ -2890,12 +2890,12 @@ Extract получает промежуточный ключ, expand строи�
 | `N`, `r`, `p`, `opslimit`, `memlimit` | В scrypt `N` задаёт вычислительную стоимость, `r` — размер блока, `p` — степень параллелизма. В высокоуровневом API `opslimit` ограничивает вычислительную работу, `memlimit` — память в байтах. |
 | `out`, `outlen`, `buf`, `buflen`, `str` | `out`/`buf` принимает производные байты; `str` хранит кодированный хеш пароля для verify/needs_rehash. |
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-158)
@@ -2908,12 +2908,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-74)
@@ -2926,12 +2926,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-68)
@@ -2944,12 +2944,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
   ```
 
   **Реализация C:** [crypto_scrypt-common.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fcrypto_scrypt-common.c&lang=ru#line-244)
@@ -2962,12 +2962,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-140)
@@ -2980,12 +2980,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-128)
@@ -2998,12 +2998,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-122)
@@ -3016,12 +3016,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-152)
@@ -3034,12 +3034,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-134)
@@ -3052,12 +3052,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-116)
@@ -3070,12 +3070,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-110)
@@ -3088,12 +3088,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-146)
@@ -3106,12 +3106,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-86)
@@ -3124,12 +3124,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-80)
@@ -3142,12 +3142,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-92)
@@ -3160,12 +3160,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-191)
@@ -3178,12 +3178,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-275)
@@ -3196,12 +3196,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-245)
@@ -3214,12 +3214,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
   ```
 
   <a id="worked-capi_d24a59b115457b86"></a>
@@ -3228,7 +3228,7 @@ Extract получает промежуточный ключ, expand строи�
   Сравним результат `crypto_pwhash_scryptsalsa208sha256_strbytes` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3244,12 +3244,12 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363)
 
   **Форма вызова [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
   ```
 
   **Реализация C:** [pwhash_scryptsalsa208sha256.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=ru#line-104)
@@ -3275,7 +3275,7 @@ Extract получает промежуточный ключ, expand строи�
 | `password`, `peer_id_length`, `peer_len`, `user_len`, `input_length`, `output_size`, `output_length` | `password` в `set_password_key` — ID ключа с паролем. `peer_len`/`user_len` и `peer_id_length` получают длины идентификаторов. `input_length` — число входных байтов шага, `output_size` — ёмкость его выходного буфера, `output_length` — записанное число байтов. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260)
+- [`crypto.mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260)
 
   Проверьте, готов ли context ECJPAKE к использованию.
 
@@ -3285,7 +3285,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
   <details>
@@ -3305,7 +3305,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
+- [`crypto.mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
 
   Получите общий секрет (TLS: Pre-Master Secret).
 
@@ -3315,7 +3315,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecjpake.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-759)
@@ -3328,14 +3328,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035)
+- [`crypto.mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035)
 
   Это очищает context ECJPAKE и освобождает любую встроенную structure данных.
 
   **Форма вызова [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
   <details>
@@ -3357,14 +3357,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041)
+- [`crypto.mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041)
 
   Инициализируйте context ECJPAKE.
 
   **Форма вызова [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
 
   <details>
@@ -3384,7 +3384,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654)
+- [`crypto.mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654)
 
   Прочитайте и обработайте первое сообщение (TLS: содержимое расширения Client/ServerHello, исключая type расширения и длину в byte).
 
@@ -3394,7 +3394,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
+  crypto.mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -3414,7 +3414,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665)
+- [`crypto.mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665)
 
   Прочитайте и обработайте сообщение второго раунда (TLS: содержимое Client/ServerKeyExchange).
 
@@ -3424,7 +3424,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
+  crypto.mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -3444,7 +3444,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113)
+- [`crypto.mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113)
 
   План осмотра
 
@@ -3453,7 +3453,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ecjpake_self_test(input_verbose)
   ```
 
   **Реализация C — варианты исходников:** [ecjpake.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-831) · [ecjpake.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-1053)
@@ -3466,7 +3466,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680)
+- [`crypto.mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680)
 
   Установите format точек для будущих операций чтения и записи.
 
@@ -3476,7 +3476,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
+  crypto.mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
   ```
 
   **Реализация C:** [ecjpake.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-126)
@@ -3489,7 +3489,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705)
+- [`crypto.mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705)
 
   Настройте context ECJPAKE для использования.
 
@@ -3499,7 +3499,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
+  crypto.mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
 
   <details>
@@ -3521,7 +3521,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747)
+- [`crypto.mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747)
 
   Сгенерируйте и запишите первое сообщение (TLS: содержимое расширения Client/ServerHello, исключая type расширения и длину в byte).
 
@@ -3531,7 +3531,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecjpake.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-529)
@@ -3544,7 +3544,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763)
+- [`crypto.mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763)
 
   Сгенерируйте и напишите сообщение второго раунда (TLS: содержимое Client/ServerKeyExchange).
 
@@ -3554,7 +3554,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecjpake.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-652)
@@ -3567,7 +3567,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779)
+- [`crypto.mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779)
 
   Запишите материал общего ключа, который будет передан в function key derivation, как описано в RFC8236.
 
@@ -3577,7 +3577,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ecjpake.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=ru#line-793)
@@ -3590,7 +3590,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107)
+- [`crypto.psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107)
 
   Получите набор шифров из заданных входных данных.
 
@@ -3601,7 +3601,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
+  crypto.mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
   ```
 
   **Реализация C:** [psa_crypto.c:8747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8747)
@@ -3614,7 +3614,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165)
+- [`crypto.psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165)
 
   Получите пароль из заданных входов.
 
@@ -3624,7 +3624,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
+  crypto.mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
   ```
 
   **Реализация C:** [psa_crypto.c:8667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8667)
@@ -3637,7 +3637,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121)
+- [`crypto.psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121)
 
   Получите длину пароля в byte из заданных входных данных.
 
@@ -3647,7 +3647,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
   ```
 
   **Реализация C:** [psa_crypto.c:8654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8654)
@@ -3660,7 +3660,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183)
+- [`crypto.psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183)
 
   Получите идентификатор узла из заданных входных данных.
 
@@ -3671,7 +3671,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
+  crypto.mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
   ```
 
   **Реализация C:** [psa_crypto.c:8729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8729)
@@ -3684,7 +3684,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134)
+- [`crypto.psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134)
 
   Получите длину идентификатора узла в byte из заданных входных данных.
 
@@ -3694,7 +3694,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
   ```
 
   <a id="worked-capi_5a1d0cfd383b2367"></a>
@@ -3703,7 +3703,7 @@ Extract получает промежуточный ключ, expand строи�
   Вызовем `psa_crypto_driver_pake_get_peer_len` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3719,7 +3719,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201)
+- [`crypto.psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201)
 
   Получите идентификатор пользователя из заданных входных данных.
 
@@ -3730,7 +3730,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
   ```
 
   **Реализация C:** [psa_crypto.c:8698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8698)
@@ -3743,7 +3743,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147)
+- [`crypto.psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147)
 
   Получите длину идентификатора пользователя в byte из заданных входных данных.
 
@@ -3753,7 +3753,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
   ```
 
   **Реализация C:** [psa_crypto.c:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=ru#line-8685)
@@ -3766,7 +3766,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666)
+- [`crypto.psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666)
 
   Прервите операцию PAKE.
 
@@ -3779,7 +3779,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_abort(input_operation)
+  crypto.mbedtls\psa_pake_abort(input_operation)
   ```
 
   <details>
@@ -3803,14 +3803,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841)
+- [`crypto.psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841)
 
   Возвращает начальное значение для object набора шифров PAKE.
 
   **Форма вызова [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cipher_suite_init()
+  crypto.mbedtls\psa_pake_cipher_suite_init()
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2129) · [LMX adapter: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20835)
@@ -3823,7 +3823,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630)
+- [`crypto.psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630)
 
   Получите алгоритм PAKE из набора шифров PAKE.
 
@@ -3832,7 +3832,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2068) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
@@ -3845,7 +3845,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671)
+- [`crypto.psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671)
 
   Получите примитивный битовый размер PAKE из набора шифров PAKE.
 
@@ -3854,7 +3854,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2107) · [LMX adapter: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21664)
@@ -3867,7 +3867,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
+- [`crypto.psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
 
   Получите семейство PAKE из набора шифров PAKE.
 
@@ -3876,7 +3876,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_family(input_cipher_suite)
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2101) · [LMX adapter: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21642)
@@ -3889,7 +3889,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638)
+- [`crypto.psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638)
 
   Получите алгоритм хеширования из набора шифров PAKE.
 
@@ -3898,7 +3898,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2113) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21623)
@@ -3911,7 +3911,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660)
+- [`crypto.psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660)
 
   Получите примитив из набора шифров PAKE.
 
@@ -3920,7 +3920,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2085) · [LMX adapter: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-21653)
@@ -3933,14 +3933,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630)
+- [`crypto.psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630)
 
   Объявите алгоритм PAKE для набора шифров.
 
   **Форма вызова [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
+  crypto.mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
   <details>
@@ -3964,14 +3964,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642)
+- [`crypto.psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642)
 
   Объявите алгоритм хеширования для набора шифров PAKE.
 
   **Форма вызова [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
+  crypto.mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
   <details>
@@ -3995,14 +3995,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655)
+- [`crypto.psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655)
 
   Объявите примитив для набора шифров PAKE.
 
   **Форма вызова [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
+  crypto.mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
 
   <details>
@@ -4025,7 +4025,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852)
+- [`crypto.psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852)
 
   Получите неявно подтвержденный общий секрет от PAKE.
 
@@ -4045,7 +4045,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
+  crypto.mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
   <details>
@@ -4075,7 +4075,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776)
+- [`crypto.psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776)
 
   Предоставьте входные данные для этапа key exchange с аутентификацией по паролю.
 
@@ -4095,7 +4095,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
+  crypto.mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
 
   <details>
@@ -4122,14 +4122,14 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850)
+- [`crypto.psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850)
 
   Возвращает начальное значение для object операции PAKE.
 
   **Форма вызова [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_operation_init()
+  crypto.mbedtls\psa_pake_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_extra.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=ru#line-2135) · [LMX adapter: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20844)
@@ -4142,7 +4142,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805)
+- [`crypto.psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805)
 
   Получите выходные данные для шага key exchange с аутентификацией паролем.
 
@@ -4163,7 +4163,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -4193,7 +4193,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728)
+- [`crypto.psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728)
 
   Установите пароль для key exchange с аутентификацией по паролю из ключа ID.
 
@@ -4214,7 +4214,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
+  crypto.mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
   <details>
@@ -4237,7 +4237,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679)
+- [`crypto.psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679)
 
   Установите узел ID для key exchange с аутентификацией по паролю.
 
@@ -4253,7 +4253,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
+  crypto.mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
   <details>
@@ -4280,7 +4280,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750)
+- [`crypto.psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750)
 
   Установите роль приложения для key exchange с аутентификацией по паролю.
 
@@ -4295,7 +4295,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_role(input_operation input_role)
+  crypto.mbedtls\psa_pake_set_role(input_operation input_role)
   ```
 
   <details>
@@ -4318,7 +4318,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
+- [`crypto.psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
 
   Настройте пользователя ID для key exchange с аутентификацией по паролю.
 
@@ -4334,7 +4334,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
+  crypto.mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
 
   <details>
@@ -4361,7 +4361,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828)
+- [`crypto.psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828)
 
   Установите информацию о сеансе для key exchange с аутентификацией по паролю.
 
@@ -4376,7 +4376,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
+  crypto.mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
 
   <details>
@@ -4433,7 +4433,7 @@ Extract получает промежуточный ключ, expand строи�
 | `oid`, `pbe_params`, `data`, `datalen`, `len`, `output`, `output_size`, `output_len` | PBE получает параметры алгоритма и входные байты; `output` имеет заданную ёмкость, `output_len` принимает записанную длину. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180)
+- [`crypto.mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180)
 
   Перевести PKCS#12 PBE алгоритм OID в md_type и cipher_type
 
@@ -4442,7 +4442,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
+  crypto.mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
   ```
 
   **Реализация через макрос:** [oid.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-912) · [тело макроса: oid.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-95)
@@ -4455,7 +4455,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599)
+- [`crypto.mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599)
 
   function деривации PKCS#12 использует пароль и соль для создания псевдослучайных bit для конкретного "purpose".
 
@@ -4464,7 +4464,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
+  crypto.mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
   <details>
@@ -4486,7 +4486,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
+- [`crypto.mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
 
   PKCS12 function на основе пароля (шифрование/дешифрование) для PBE на основе шифрования и mbedtls_md.
 
@@ -4495,7 +4495,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
+  crypto.mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
 
   <details>
@@ -4526,7 +4526,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945)
+- [`crypto.mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945)
 
   PKCS12 function на основе пароля (шифрование/дешифрование) для PBE на основе шифрования и mbedtls_md.
 
@@ -4535,7 +4535,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -4560,7 +4560,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055)
+- [`crypto.mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055)
 
   PKCS#5 PBES2 function
 
@@ -4569,7 +4569,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
 
   <details>
@@ -4599,7 +4599,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086)
+- [`crypto.mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086)
 
   PKCS#5 PBES2 function
 
@@ -4608,7 +4608,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -4632,7 +4632,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835)
+- [`crypto.mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835)
 
   PKCS#5 PBKDF2 с использованием HMAC
 
@@ -4641,7 +4641,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   <details>
@@ -4661,7 +4661,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933)
+- [`crypto.mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933)
 
   PKCS#5 PBKDF2 с использованием HMAC без использования context HMAC
 
@@ -4670,7 +4670,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   **Реализация C:** [pkcs5.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=ru#line-369)
@@ -4683,7 +4683,7 @@ Extract получает промежуточный ключ, expand строи�
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169)
+- [`crypto.mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169)
 
   План осмотра
 
@@ -4692,7 +4692,7 @@ Extract получает промежуточный ключ, expand строи�
   **Форма вызова [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_pkcs5_self_test(input_verbose)
   ```
 
   <a id="worked-capi_b472d17fc095f685"></a>
@@ -4703,7 +4703,7 @@ Extract получает промежуточный ключ, expand строи�
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_pkcs5_self_test(verbose)
       passed := status = 0
   ```
 

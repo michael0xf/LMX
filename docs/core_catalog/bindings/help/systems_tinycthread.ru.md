@@ -9,11 +9,11 @@
 
 ```lm2
 SameThread:
-    owner :os\thread\tinycthread\thrd_t
-    worker :os\thread\tinycthread\thrd_t
+    owner :os.thread\tinycthread\thrd_t
+    worker :os.thread\tinycthread\thrd_t
     return: int
     run:
-        return: os\thread\tinycthread\thrd_equal(owner worker)
+        return: os.thread\tinycthread\thrd_equal(owner worker)
 ```
 
 Результат 0 подтверждает, что это разные потоки. Сравнение не зависит от способа хранения их идентификаторов.
@@ -58,7 +58,7 @@ int cnd_broadcast ( cnd_t * cond )
 **Форма вызова [`cnd_broadcast`](../os.lm2#L13075):**
 
 ```lm2
-os\thread\tinycthread\cnd_broadcast(input_cond)
+os.thread\tinycthread\cnd_broadcast(input_cond)
 ```
 
 **Реализация C:** [tinycthread.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-205)
@@ -88,7 +88,7 @@ void cnd_destroy ( cnd_t * cond )
 **Форма вызова [`cnd_destroy`](../os.lm2#L13100):**
 
 ```lm2
-os\thread\tinycthread\cnd_destroy(input_cond)
+os.thread\tinycthread\cnd_destroy(input_cond)
 ```
 
 **Реализация C:** [tinycthread.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-163)
@@ -120,7 +120,7 @@ int cnd_init ( cnd_t * cond )
 **Форма вызова [`cnd_init`](../os.lm2#L13082):**
 
 ```lm2
-os\thread\tinycthread\cnd_init(input_cond)
+os.thread\tinycthread\cnd_init(input_cond)
 ```
 
 **Реализация C:** [tinycthread.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-134)
@@ -152,7 +152,7 @@ int cnd_signal ( cnd_t * cond )
 **Форма вызова [`cnd_signal`](../os.lm2#L13091):**
 
 ```lm2
-os\thread\tinycthread\cnd_signal(input_cond)
+os.thread\tinycthread\cnd_signal(input_cond)
 ```
 
 **Реализация C:** [tinycthread.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-180)
@@ -186,7 +186,7 @@ int cnd_timedwait ( cnd_t * cond , mtx_t * mtx , const struct timespec * ts )
 **Форма вызова [`cnd_timedwait`](../os.lm2#L12935):**
 
 ```lm2
-os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
+os.thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 ```
 
 **Реализация C:** [tinycthread.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-288)
@@ -219,7 +219,7 @@ int cnd_wait ( cnd_t * cond , mtx_t * mtx )
 **Форма вызова [`cnd_wait`](../os.lm2#L12916):**
 
 ```lm2
-os\thread\tinycthread\cnd_wait(input_cond input_mtx)
+os.thread\tinycthread\cnd_wait(input_cond input_mtx)
 ```
 
 **Реализация C:** [tinycthread.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-279)
@@ -249,7 +249,7 @@ void mtx_destroy ( mtx_t * mtx )
 **Форма вызова [`mtx_destroy`](../os.lm2#L13138):**
 
 ```lm2
-os\thread\tinycthread\mtx_destroy(input_mtx)
+os.thread\tinycthread\mtx_destroy(input_mtx)
 ```
 
 **Реализация C:** [tinycthread.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-71)
@@ -282,7 +282,7 @@ int mtx_init ( mtx_t * mtx , int type )
 **Форма вызова [`mtx_init`](../os.lm2#L12967):**
 
 ```lm2
-os\thread\tinycthread\mtx_init(input_mtx input_type)
+os.thread\tinycthread\mtx_init(input_mtx input_type)
 ```
 
 <details>
@@ -321,7 +321,7 @@ int mtx_lock ( mtx_t * mtx )
 **Форма вызова [`mtx_lock`](../os.lm2#L13113):**
 
 ```lm2
-os\thread\tinycthread\mtx_lock(input_mtx)
+os.thread\tinycthread\mtx_lock(input_mtx)
 ```
 
 **Реализация C:** [tinycthread.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-80)
@@ -354,7 +354,7 @@ int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 **Форма вызова [`mtx_timedlock`](../os.lm2#L12980):**
 
 ```lm2
-os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
+os.thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 ```
 
 **Реализация C:** [tinycthread.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-95)
@@ -386,7 +386,7 @@ int mtx_trylock ( mtx_t * mtx )
 **Форма вызова [`mtx_trylock`](../os.lm2#L13122):**
 
 ```lm2
-os\thread\tinycthread\mtx_trylock(input_mtx)
+os.thread\tinycthread\mtx_trylock(input_mtx)
 ```
 
 **Реализация C:** [tinycthread.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-103)
@@ -418,7 +418,7 @@ int mtx_unlock ( mtx_t * mtx )
 **Форма вызова [`mtx_unlock`](../os.lm2#L13129):**
 
 ```lm2
-os\thread\tinycthread\mtx_unlock(input_mtx)
+os.thread\tinycthread\mtx_unlock(input_mtx)
 ```
 
 **Реализация C:** [tinycthread.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-118)
@@ -472,7 +472,7 @@ int main()
 **Форма вызова [`thrd_create`](../os.lm2#L12997):**
 
 ```lm2
-os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
+os.thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
 <details>
@@ -509,7 +509,7 @@ thrd_t thrd_current ( void )
 **Форма вызова [`thrd_current`](../os.lm2#L13052):**
 
 ```lm2
-os\thread\tinycthread\thrd_current()
+os.thread\tinycthread\thrd_current()
 ```
 
 **Реализация C:** [tinycthread.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-387)
@@ -541,7 +541,7 @@ int thrd_detach ( thrd_t thr )
 **Форма вызова [`thrd_detach`](../os.lm2#L13161):**
 
 ```lm2
-os\thread\tinycthread\thrd_detach(input_thr)
+os.thread\tinycthread\thrd_detach(input_thr)
 ```
 
 **Реализация C:** [tinycthread.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-396)
@@ -575,7 +575,7 @@ int thrd_equal ( thrd_t thr0 , thrd_t thr1 )
 **Форма вызова [`thrd_equal`](../os.lm2#L13151):**
 
 ```lm2
-os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
+os.thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 ```
 
 **Реализация C:** [tinycthread.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-403)
@@ -605,7 +605,7 @@ void thrd_exit ( int res )
 **Форма вызова [`thrd_exit`](../os.lm2#L12900):**
 
 ```lm2
-os\thread\tinycthread\thrd_exit(input_res)
+os.thread\tinycthread\thrd_exit(input_res)
 ```
 
 **Реализация C:** [tinycthread.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-412)
@@ -655,7 +655,7 @@ int thrd_join ( thrd_t thr , int * res )
 **Форма вызова [`thrd_join`](../os.lm2#L13027):**
 
 ```lm2
-os\thread\tinycthread\thrd_join(input_thr input_res)
+os.thread\tinycthread\thrd_join(input_thr input_res)
 ```
 
 **Реализация C:** [tinycthread.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-426)
@@ -688,7 +688,7 @@ int thrd_sleep ( const struct timespec * time_point , struct timespec * remainin
 **Форма вызова [`thrd_sleep`](../os.lm2#L12951):**
 
 ```lm2
-os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
+os.thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 ```
 
 <a id="worked-capi_eda223a0470adaa0"></a>
@@ -698,7 +698,7 @@ os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 
 ```lm2
 int:
-    observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+    observed := os.thread\tinycthread\thrd_sleep(time_point remaining)
     matches := observed = expected
 ```
 
@@ -729,7 +729,7 @@ void thrd_yield ( void )
 **Форма вызова [`thrd_yield`](../os.lm2#L13061):**
 
 ```lm2
-os\thread\tinycthread\thrd_yield()
+os.thread\tinycthread\thrd_yield()
 ```
 
 **Реализация C:** [tinycthread.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-506)
@@ -762,7 +762,7 @@ int tss_create ( tss_t * key , tss_dtor_t dtor )
 **Форма вызова [`tss_create`](../os.lm2#L13011):**
 
 ```lm2
-os\thread\tinycthread\tss_create(input_key input_dtor)
+os.thread\tinycthread\tss_create(input_key input_dtor)
 ```
 
 <details>
@@ -791,16 +791,16 @@ include: "../bindings/extensions/systems_tinycthread.lm2"
 MoreSystemsThreadLocalSlot:
     return: int
     run:
-        key :os\thread\tinycthread\tss_t
+        key :os.thread\tinycthread\tss_t
         counter :int 42
-        Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
-        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-        Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-        saved :@int os\thread\tinycthread\tss_get(key)
+        Standard\assert(os.thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+        Standard\assert(os.thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+        saved :@int os.thread\tinycthread\tss_get(key)
         Standard\assert(saved = @counter && saved[0] = 42)
-        Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
-        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-        os\thread\tinycthread\tss_delete(key)
+        Standard\assert(os.thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+        os.thread\tinycthread\tss_delete(key)
         Standard\puts("thread-local slot: 42, then empty")
         return: 0
 ```
@@ -830,7 +830,7 @@ void tss_delete ( tss_t key )
 **Форма вызова [`tss_delete`](../os.lm2#L13182):**
 
 ```lm2
-os\thread\tinycthread\tss_delete(input_key)
+os.thread\tinycthread\tss_delete(input_key)
 ```
 
 **Реализация C:** [tinycthread.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-537)
@@ -862,7 +862,7 @@ void * tss_get ( tss_t key )
 **Форма вызова [`tss_get`](../os.lm2#L13173):**
 
 ```lm2
-os\thread\tinycthread\tss_get(input_key)
+os.thread\tinycthread\tss_get(input_key)
 ```
 
 **Реализация C:** [tinycthread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-546)
@@ -895,7 +895,7 @@ int tss_set ( tss_t key , void * val )
 **Форма вызова [`tss_set`](../os.lm2#L13041):**
 
 ```lm2
-os\thread\tinycthread\tss_set(input_key input_val)
+os.thread\tinycthread\tss_set(input_key input_val)
 ```
 
 **Реализация C:** [tinycthread.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=ru#line-555)

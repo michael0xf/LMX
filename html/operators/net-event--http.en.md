@@ -6,7 +6,7 @@ HTTP servers and requests — the Libevent library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\event`.
+Group: `net.event`.
 
 An HTTP server connects a listening address with path handlers. A client creates a connection and a request; headers and body are populated separately. URI operations split a request address into its components.
 
@@ -29,7 +29,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 | `cb`, `arg`, `cb_arg`, `function`, `argument` | Set_cb/gencb installs request handlers; bevcb creates a bufferevent. The chunk callback reports completion of a reply chunk. Foreach invokes function with argument for listeners. |
 | `methods`, `content_type`, `flags`, `max_body_size`, `timeout_in_secs`, `tv` | Methods is the allowed HTTP-method mask; content_type is the default MIME type. Max_body_size limits body bytes; flags selects server behavior. Timeout uses seconds or timeval. |
 
-- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519)
+- [`net.event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519)
 
   Makes an HTTP server accept connections on the specified socket.
 
@@ -38,7 +38,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket(input_http input_fd)
+  net.event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
   <details>
@@ -66,7 +66,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532)
+- [`net.event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532)
 
   Like evhttp_accept_socket(), but returns a handle for referencing the socket.
 
@@ -75,7 +75,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
+  net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
   <details>
@@ -97,14 +97,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355)
+- [`net.event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355)
 
   Add a server alias to an http object. The http object can be a virtual host or the main server.
 
   **Call shape [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355):**
 
   ```lm2
-  net\event\libevent\evhttp_add_server_alias(input_http input_alias)
+  net.event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
 
   <details>
@@ -124,7 +124,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441)
+- [`net.event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441)
 
   Adds a virtual host to the http server.
 
@@ -133,7 +133,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441):**
 
   ```lm2
-  net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
+  net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
 
   <details>
@@ -164,14 +164,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598)
+- [`net.event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598)
 
   The most low-level evhttp_bind/accept method: takes an evconnlistener, and returns an evhttp_bound_socket. The listener will be freed when the bound socket is freed.
 
   **Call shape [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_listener(input_http input_listener)
+  net.event\libevent\evhttp_bind_listener(input_http input_listener)
   ```
 
   **C implementation:** [http.c:3794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3794)
@@ -184,7 +184,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390)
+- [`net.event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390)
 
   Binds an HTTP server on the specified address and port.
 
@@ -193,7 +193,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
+  net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
   <details>
@@ -216,7 +216,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405)
+- [`net.event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405)
 
   Like evhttp_bind_socket(), but returns a handle for referencing the socket.
 
@@ -225,7 +225,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
+  net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
   <details>
@@ -247,7 +247,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397)
+- [`net.event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397)
 
   Get the raw file descriptor referenced by an evhttp_bound_socket.
 
@@ -256,7 +256,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
+  net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
 
   <details>
@@ -276,14 +276,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407)
+- [`net.event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407)
 
   Return the listener used to implement a bound socket.
 
   **Call shape [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
+  net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
   ```
 
   **C implementation:** [http.c:3816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3816)
@@ -296,14 +296,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610)
+- [`net.event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610)
 
   Makes an HTTP server stop accepting connections on the specified socket
 
   **Call shape [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610):**
 
   ```lm2
-  net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
+  net.event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
 
   <details>
@@ -333,14 +333,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343)
+- [`net.event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343)
 
   Removes the callback for a specified URI
 
   **Call shape [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343):**
 
   ```lm2
-  net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
+  net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
   ```
 
   **C implementation:** [http.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4106)
@@ -353,14 +353,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584)
+- [`net.event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584)
 
   Applies the function specified in the first argument to all evhttp_bound_sockets associated with "http". The user must not attempt to free or remove any connections, sockets or listeners in the callback "function".
 
   **Call shape [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584):**
 
   ```lm2
-  net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
+  net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
   ```
 
   **C implementation:** [http.c:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3760)
@@ -373,14 +373,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362)
+- [`net.event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362)
 
   Free the previously created HTTP server.
 
   **Call shape [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362):**
 
   ```lm2
-  net\event\libevent\evhttp_free(input_http)
+  net.event\libevent\evhttp_free(input_http)
   ```
 
   <details>
@@ -402,7 +402,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319)
+- [`net.event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319)
 
   Create a new HTTP server.
 
@@ -412,7 +412,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319):**
 
   ```lm2
-  net\event\libevent\evhttp_new(input_base)
+  net.event\libevent\evhttp_new(input_base)
   ```
 
   <details>
@@ -432,7 +432,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382)
+- [`net.event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382)
 
   Helper function to parse out arguments in a query.
 
@@ -441,7 +441,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query(input_uri input_headers)
+  net.event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
 
   <details>
@@ -471,7 +471,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390)
+- [`net.event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390)
 
   Helper function to parse out arguments from the query portion of an HTTP URI.
 
@@ -480,7 +480,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
+  net.event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
   <details>
@@ -507,14 +507,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362)
+- [`net.event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362)
 
   Remove a server alias from an http object.
 
   **Call shape [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
+  net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
 
   <details>
@@ -534,7 +534,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374)
+- [`net.event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374)
 
   Removes a virtual host from the http server.
 
@@ -543,7 +543,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
+  net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
   <details>
@@ -563,14 +563,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692)
+- [`net.event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692)
 
   Send an HTML error message to the client.
 
   **Call shape [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692):**
 
   ```lm2
-  net\event\libevent\evhttp_send_error(input_req input_error input_reason)
+  net.event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
 
   <details>
@@ -590,14 +590,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708)
+- [`net.event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708)
 
   Send an HTML reply to the client.
 
   **Call shape [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
+  net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
   <details>
@@ -620,14 +620,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720)
+- [`net.event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720)
 
   Send another data chunk as part of an ongoing chunked reply.
 
   **Call shape [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
+  net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
   <details>
@@ -650,14 +650,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736)
+- [`net.event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736)
 
   Send another data chunk as part of an ongoing chunked reply.
 
   **Call shape [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
+  net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
 
   <details>
@@ -680,14 +680,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557)
+- [`net.event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
   Complete a chunked reply, freeing the request as appropriate.
 
   **Call shape [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_end(input_req)
+  net.event\libevent\evhttp_send_reply_end(input_req)
   ```
 
   **C implementation:** [http.c:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-3092)
@@ -700,14 +700,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678)
+- [`net.event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678)
 
   Initiate a reply that uses Transfer-Encoding chunked.
 
   **Call shape [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
+  net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
   <details>
@@ -732,14 +732,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476)
+- [`net.event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476)
 
   Sets the what HTTP methods are supported in requests accepted by this server, and passed to user callbacks.
 
   **Call shape [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476):**
 
   ```lm2
-  net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
+  net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
   <details>
@@ -761,14 +761,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491)
+- [`net.event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491)
 
   Set a callback used to create new bufferevents for connections to a given evhttp object.
 
   **Call shape [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491):**
 
   ```lm2
-  net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
+  net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
 
   <details>
@@ -792,7 +792,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424)
+- [`net.event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424)
 
   Set a callback for a specified URI
 
@@ -801,7 +801,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424):**
 
   ```lm2
-  net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
+  net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
   ```
 
   **C implementation:** [http.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4076)
@@ -814,14 +814,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374)
+- [`net.event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374)
 
   Set the value to use for the Content-Type header when none was provided. If the content type string is NULL, the Content-Type header will not be automatically added.
 
   **Call shape [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374):**
 
   ```lm2
-  net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
+  net.event\libevent\evhttp_set_default_content_type(input_http input_content_type)
   ```
 
   **C implementation:** [http.c:4064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4064)
@@ -834,7 +834,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546)
+- [`net.event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546)
 
   Set connection flags for HTTP server.
 
@@ -844,7 +844,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546):**
 
   ```lm2
-  net\event\libevent\evhttp_set_flags(input_http input_flags)
+  net.event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
   <details>
@@ -864,14 +864,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505)
+- [`net.event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505)
 
   Set a callback for all requests that are not caught by specific callbacks
 
   **Call shape [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505):**
 
   ```lm2
-  net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
+  net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
 
   <details>
@@ -893,14 +893,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453)
+- [`net.event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453)
 
   XXX Document.
 
   **Call shape [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
+  net.event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
   ```
 
   <a id="worked-capi_e0a60e7e1a88893c"></a>
@@ -910,7 +910,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evhttp_set_max_body_size(http max_body_size)
+      net.event\libevent\evhttp_set_max_body_size(http max_body_size)
       settingsChanged := 0
   ```
 
@@ -926,14 +926,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557)
+- [`net.event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557)
 
   Set the timeout for an HTTP request.
 
   **Call shape [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
+  net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
   ```
 
   **C implementation:** [http.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4009)
@@ -946,14 +946,14 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569)
+- [`net.event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569)
 
   Set the timeout for an HTTP request.
 
   **Call shape [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
+  net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
   ```
 
   **C implementation:** [http.c:4022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4022)
@@ -966,7 +966,7 @@ Bind a server to an address and install handlers; a response contains a status, 
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296)
+- [`net.event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296)
 
   Start an HTTP server on the specified address and port
 
@@ -976,7 +976,7 @@ Bind a server to an address and install handlers; a response contains a status, 
   **Call shape [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296):**
 
   ```lm2
-  net\event\libevent\evhttp_start(input_address input_port)
+  net.event\libevent\evhttp_start(input_address input_port)
   ```
 
   <details>
@@ -1008,7 +1008,7 @@ URL parsing and encoding are separate from constructing and reading request head
 | `uri`, `source_uri`, `str`, `html`, `flags`, `fragment`, `host`, `path`, `port`, `query`, `scheme`, `userinfo` | Parse reads source_uri and creates a URI object; setters assign its corresponding components. Encode/decode reads uri/str text; htmlescape reads html. Flags controls URI handling. |
 | `buf`, `limit`, `decode_plus`, `size_out`, `size`, `space_to_plus` | Join writes a URI into buf with limit-byte capacity. Decode_plus permits converting “+” to a space; size_out receives the result length. Encode reads size bytes and encodes a space as “+” when space_to_plus is set. |
 
-- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886)
+- [`net.event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886)
 
   Adds a header to a list of existing headers.
 
@@ -1017,7 +1017,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886):**
 
   ```lm2
-  net\event\libevent\evhttp_add_header(input_headers input_key input_value)
+  net.event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
 
   <details>
@@ -1037,14 +1037,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577)
+- [`net.event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
   Removes all headers from the header list.
 
   **Call shape [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577):**
 
   ```lm2
-  net\event\libevent\evhttp_clear_headers(input_headers)
+  net.event\libevent\evhttp_clear_headers(input_headers)
   ```
 
   **C implementation:** [http.c:1947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1947)
@@ -1057,12 +1057,12 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189)
+- [`net.event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189)
 
   **Call shape [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
+  net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
   ```
 
   **C implementation:** [http.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-643)
@@ -1075,7 +1075,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012)
+- [`net.event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012)
 
   Helper function to sort of decode a URI-encoded string. Unlike evhttp_uridecode, it decodes all plus characters that appear _after_ the first question mark character, but no plusses that occur before. This is not a good way to decode URIs in whole or in part.
 
@@ -1084,7 +1084,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012):**
 
   ```lm2
-  net\event\libevent\evhttp_decode_uri(input_uri)
+  net.event\libevent\evhttp_decode_uri(input_uri)
   ```
 
   <details>
@@ -1109,7 +1109,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999)
+- [`net.event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999)
 
   Helper function to encode a string for inclusion in a URI. All characters are replaced by their hex-escaped (%22) equivalents, except for characters explicitly unreserved by RFC3986 -- that is, ASCII alphanumeric characters, hyphen, dot, underscore, and tilde.
 
@@ -1118,7 +1118,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999):**
 
   ```lm2
-  net\event\libevent\evhttp_encode_uri(input_str)
+  net.event\libevent\evhttp_encode_uri(input_str)
   ```
 
   <details>
@@ -1138,7 +1138,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799)
+- [`net.event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799)
 
   Finds the value belonging to a header.
 
@@ -1148,7 +1148,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799):**
 
   ```lm2
-  net\event\libevent\evhttp_find_header(input_headers input_key)
+  net.event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
   <details>
@@ -1168,7 +1168,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953)
+- [`net.event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953)
 
   Escape HTML character entities in a string.
 
@@ -1177,7 +1177,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953):**
 
   ```lm2
-  net\event\libevent\evhttp_htmlescape(input_html)
+  net.event\libevent\evhttp_htmlescape(input_html)
   ```
 
   <details>
@@ -1205,7 +1205,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871)
+- [`net.event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871)
 
   Removes a header from a list of existing headers.
 
@@ -1214,7 +1214,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_header(input_headers input_key)
+  net.event\libevent\evhttp_remove_header(input_headers input_key)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604)
+- [`net.event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604)
 
   Returns the request URI (parsed)
 
   **Call shape [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
+  net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
   ```
 
   **C implementation:** [http.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4293)
@@ -1257,14 +1257,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524)
+- [`net.event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524)
 
   Returns the input headers
 
   **Call shape [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_headers(input_req)
+  net.event\libevent\evhttp_request_get_input_headers(input_req)
   ```
 
   **C implementation:** [http.c:4356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4356)
@@ -1277,14 +1277,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530)
+- [`net.event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530)
 
   Returns the output headers
 
   **Call shape [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_headers(input_req)
+  net.event\libevent\evhttp_request_get_output_headers(input_req)
   ```
 
   **C implementation:** [http.c:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4362)
@@ -1297,14 +1297,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575)
+- [`net.event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575)
 
   Returns the request URI
 
   **Call shape [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_uri(input_req)
+  net.event\libevent\evhttp_request_get_uri(input_req)
   ```
 
   <details>
@@ -1324,14 +1324,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649)
+- [`net.event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649)
 
   Register callback for additional parsing of request headers.
 
   **Call shape [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
+  net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
   ```
 
   **C implementation:** [http.c:4260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4260)
@@ -1344,14 +1344,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464)
+- [`net.event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464)
 
   XXX Document.
 
   **Call shape [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
+  net.event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
   ```
 
   <a id="worked-capi_0bd1651f57b30cb7"></a>
@@ -1361,7 +1361,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evhttp_set_max_headers_size(http max_headers_size)
+      net.event\libevent\evhttp_set_max_headers_size(http max_headers_size)
       settingsChanged := 0
   ```
 
@@ -1377,14 +1377,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567)
+- [`net.event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567)
 
   Free all memory allocated for a parsed uri. Only use this for URIs generated by evhttp_uri_parse.
 
   **Call shape [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_free(input_uri)
+  net.event\libevent\evhttp_uri_free(input_uri)
   ```
 
   <details>
@@ -1404,14 +1404,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615)
+- [`net.event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615)
 
   Return the fragment part of an evhttp_uri (excluding the leading "#"), or NULL if it has no fragment set
 
   **Call shape [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_fragment(input_uri)
+  net.event\libevent\evhttp_uri_get_fragment(input_uri)
   ```
 
   **C implementation:** [http.c:5206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5206)
@@ -1424,14 +1424,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623)
+- [`net.event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623)
 
   Return the host part of an evhttp_uri, or NULL if it has no host set. The host may either be a regular hostname (conforming to the RFC 3986 "regname" production), or an IPv4 address, or the empty string, or a bracketed IPv6 address, or a bracketed 'IP-Future' address.
 
   **Call shape [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_host(input_uri)
+  net.event\libevent\evhttp_uri_get_host(input_uri)
   ```
 
   <details>
@@ -1455,14 +1455,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629)
+- [`net.event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629)
 
   Return the path part of an evhttp_uri, or NULL if it has no path set
 
   **Call shape [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_path(input_uri)
+  net.event\libevent\evhttp_uri_get_path(input_uri)
   ```
 
   **C implementation:** [http.c:5196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5196)
@@ -1475,14 +1475,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658)
+- [`net.event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658)
 
   Return the port part of an evhttp_uri, or -1 if there is no port set.
 
   **Call shape [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_port(input_uri)
+  net.event\libevent\evhttp_uri_get_port(input_uri)
   ```
 
   **C implementation:** [http.c:5191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5191)
@@ -1495,14 +1495,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635)
+- [`net.event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635)
 
   Return the query part of an evhttp_uri (excluding the leading "?"), or NULL if it has no query set
 
   **Call shape [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_query(input_uri)
+  net.event\libevent\evhttp_uri_get_query(input_uri)
   ```
 
   **C implementation:** [http.c:5201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5201)
@@ -1515,14 +1515,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642)
+- [`net.event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642)
 
   Return the scheme of an evhttp_uri, or NULL if there is no scheme has been set and the evhttp_uri contains a Relative-Ref.
 
   **Call shape [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_scheme(input_uri)
+  net.event\libevent\evhttp_uri_get_scheme(input_uri)
   ```
 
   **C implementation:** [http.c:5176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5176)
@@ -1535,14 +1535,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648)
+- [`net.event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648)
 
   Return the userinfo part of an evhttp_uri, or NULL if it has no userinfo set.
 
   **Call shape [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_userinfo(input_uri)
+  net.event\libevent\evhttp_uri_get_userinfo(input_uri)
   ```
 
   **C implementation:** [http.c:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5181)
@@ -1555,7 +1555,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845)
+- [`net.event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845)
 
   Join together the uri parts from parsed data to form a URI-Reference.
 
@@ -1564,7 +1564,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
+  net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
   <details>
@@ -1588,14 +1588,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330)
+- [`net.event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330)
 
   Return a new empty evhttp_uri with no fields set.
 
   **Call shape [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_new()
+  net.event\libevent\evhttp_uri_new()
   ```
 
   **C implementation:** [http.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4656)
@@ -1608,14 +1608,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974)
+- [`net.event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974)
 
   Alias for evhttp_uri_parse_with_flags(source_uri, 0)
 
   **Call shape [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse(input_source_uri)
+  net.event\libevent\evhttp_uri_parse(input_source_uri)
   ```
 
   **C implementation:** [http.c:4929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4929)
@@ -1628,7 +1628,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435)
+- [`net.event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435)
 
   Helper function to parse a URI-Reference as specified by RFC3986.
 
@@ -1637,7 +1637,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
+  net.event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
 
   <details>
@@ -1682,14 +1682,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857)
+- [`net.event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857)
 
   Changes the flags set on a given URI. See EVHTTP_URI_* for a list of flags.
 
   **Call shape [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
+  net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
   ```
 
   **C implementation:** [http.c:4665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4665)
@@ -1702,14 +1702,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750)
+- [`net.event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750)
 
   Set the fragment of an evhttp_uri, or clear the fragment if fragment==NULL. The fragment should not include a leading "#". Returns 0 on success, -1 if fragment is not well-formed.
 
   **Call shape [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
+  net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
   ```
 
   **C implementation:** [http.c:5286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5286)
@@ -1722,14 +1722,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763)
+- [`net.event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763)
 
   Set the host of an evhttp_uri, or clear the host if host==NULL. Returns 0 on success, -1 if host is not well-formed.
 
   **Call shape [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_host(input_uri input_host)
+  net.event\libevent\evhttp_uri_set_host(input_uri input_host)
   ```
 
   **C implementation:** [http.c:5242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5242)
@@ -1742,14 +1742,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776)
+- [`net.event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776)
 
   Set the path of an evhttp_uri, or clear the path if path==NULL. Returns 0 on success, -1 if path is not well-formed.
 
   **Call shape [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_path(input_uri input_path)
+  net.event\libevent\evhttp_uri_set_path(input_uri input_path)
   ```
 
   **C implementation:** [http.c:5269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5269)
@@ -1762,14 +1762,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829)
+- [`net.event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829)
 
   Set the port of an evhttp_uri, or clear the port if port==-1. Returns 0 on success, -1 if port is not well-formed.
 
   **Call shape [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_port(input_uri input_port)
+  net.event\libevent\evhttp_uri_set_port(input_uri input_port)
   ```
 
   **C implementation:** [http.c:5258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5258)
@@ -1782,14 +1782,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789)
+- [`net.event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789)
 
   Set the query of an evhttp_uri, or clear the query if query==NULL. The query should not include a leading "?". Returns 0 on success, -1 if query is not well-formed.
 
   **Call shape [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_query(input_uri input_query)
+  net.event\libevent\evhttp_uri_set_query(input_uri input_query)
   ```
 
   **C implementation:** [http.c:5278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5278)
@@ -1802,14 +1802,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802)
+- [`net.event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802)
 
   Set the scheme of an evhttp_uri, or clear the scheme if scheme==NULL. Returns 0 on success, -1 if scheme is not well-formed.
 
   **Call shape [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
+  net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
   ```
 
   **C implementation:** [http.c:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5225)
@@ -1822,14 +1822,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815)
+- [`net.event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815)
 
   Set the userinfo of an evhttp_uri, or clear the userinfo if userinfo==NULL. Returns 0 on success, -1 if userinfo is not well-formed.
 
   **Call shape [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
+  net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
   ```
 
   **C implementation:** [http.c:5234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-5234)
@@ -1842,7 +1842,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353)
+- [`net.event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353)
 
   Helper function to decode a URI-escaped string or HTTP parameter.
 
@@ -1851,7 +1851,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353):**
 
   ```lm2
-  net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
+  net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
   <details>
@@ -1875,7 +1875,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282)
+- [`net.event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282)
 
   As evhttp_encode_uri, but if 'size' is nonnegative, treat the string as being 'size' bytes long. This allows you to encode strings that may contain 0-valued bytes.
 
@@ -1884,7 +1884,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282):**
 
   ```lm2
-  net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
+  net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
 
   <details>
@@ -1917,14 +1917,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 | `req`, `type`, `uri`, `cb`, `arg`, `cbarg`, `cb_arg` | Req is the request; type/uri supplies its HTTP method and path. Cb with arg/cbarg/cb_arg handles request completion, a chunk, an error, or connection closure, according to the setter. |
 | `tv`, `timeout_in_secs`, `retry_max`, `new_max_body_size` | Timeout uses timeval or integer seconds. Initial_retry_tv sets the initial retry delay; retry_max limits retries. New_max_body_size limits body bytes. |
 
-- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539)
+- [`net.event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539)
 
   Cancels a pending HTTP request.
 
   **Call shape [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539):**
 
   ```lm2
-  net\event\libevent\evhttp_cancel_request(input_req)
+  net.event\libevent\evhttp_cancel_request(input_req)
   ```
 
   <details>
@@ -1950,7 +1950,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923)
+- [`net.event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923)
 
   Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
@@ -1960,7 +1960,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Call shape [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
+  net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
   ```
 
   **C implementation:** [http.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2545)
@@ -1973,7 +1973,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899)
+- [`net.event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899)
 
   Create and return a connection object that can be used to for making HTTP requests. The connection object tries to resolve address and establish the connection when it is given an http request object.
 
@@ -1983,7 +1983,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Call shape [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
+  net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
   ```
 
   **C implementation:** [http.c:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2621)
@@ -1996,14 +1996,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449)
+- [`net.event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449)
 
   Frees an http connection
 
   **Call shape [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free(input_evcon)
+  net.event\libevent\evhttp_connection_free(input_evcon)
   ```
 
   <details>
@@ -2023,14 +2023,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455)
+- [`net.event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455)
 
   Disowns a given connection object
 
   **Call shape [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
+  net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
 
   <details>
@@ -2051,7 +2051,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420)
+- [`net.event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420)
 
   Get the remote address associated with this connection. extracted from getpeername() OR from nameserver.
 
@@ -2062,7 +2062,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Call shape [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_addr(input_evcon)
+  net.event\libevent\evhttp_connection_get_addr(input_evcon)
   ```
 
   **C implementation:** [http.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2724)
@@ -2075,14 +2075,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465)
+- [`net.event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465)
 
   Returns the underlying event_base for this connection
 
   **Call shape [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_base(input_req)
+  net.event\libevent\evhttp_connection_get_base(input_req)
   ```
 
   **C implementation:** [http.c:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4247)
@@ -2095,14 +2095,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430)
+- [`net.event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430)
 
   Return the bufferevent that an evhttp_connection is using.
 
   **Call shape [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
+  net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
   ```
 
   **C implementation:** [http.c:2609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2609)
@@ -2115,14 +2115,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299)
+- [`net.event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299)
 
   Get the remote address and port associated with this connection.
 
   **Call shape [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
+  net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
   ```
 
   **C implementation:** [http.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2716)
@@ -2135,14 +2135,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440)
+- [`net.event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440)
 
   Return the HTTP server associated with this connection, or NULL.
 
   **Call shape [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_server(input_evcon)
+  net.event\libevent\evhttp_connection_get_server(input_evcon)
   ```
 
   **C implementation:** [http.c:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2615)
@@ -2155,14 +2155,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309)
+- [`net.event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309)
 
   A connection object that can be used to for making HTTP requests. The connection object tries to establish the connection when it is given an http request object.
 
   **Call shape [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_new(input_address input_port)
+  net.event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
   <details>
@@ -2190,14 +2190,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312)
+- [`net.event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312)
 
   Associates an event base with the connection - can only be called on a freshly created connection object that has not been used yet.
 
   **Call shape [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
+  net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
 
   <details>
@@ -2217,14 +2217,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215)
+- [`net.event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215)
 
   Set a callback for connection close.
 
   **Call shape [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
+  net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
   ```
 
   **C implementation:** [http.c:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2708)
@@ -2237,14 +2237,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227)
+- [`net.event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227)
 
   Set family hint for DNS requests.
 
   **Call shape [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
+  net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
   ```
 
   **C implementation:** [http.c:2627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2627)
@@ -2257,7 +2257,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240)
+- [`net.event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240)
 
   Set connection flags.
 
@@ -2267,7 +2267,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Call shape [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
+  net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
 
   <details>
@@ -2287,14 +2287,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277)
+- [`net.event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277)
 
   Sets the delay before retrying requests on this connection. This is only used if evhttp_connection_set_retries is used to make the number of retries at least one. Each retry after the first is twice as long as the one before it.
 
   **Call shape [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
+  net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
   ```
 
   **C implementation:** [http.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2689)
@@ -2307,14 +2307,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168)
+- [`net.event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168)
 
   sets the ip address from which http connections are made
 
   **Call shape [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
+  net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
   ```
 
   **C implementation:** [http.c:1293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1293)
@@ -2327,14 +2327,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201)
+- [`net.event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201)
 
   sets the local port from which http connections are made
 
   **Call shape [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
+  net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
   ```
 
   **C implementation:** [http.c:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-1304)
@@ -2347,12 +2347,12 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179)
+- [`net.event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179)
 
   **Call shape [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
+  net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
   ```
 
   **C implementation:** [http.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-652)
@@ -2365,14 +2365,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251)
+- [`net.event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251)
 
   Sets the retry limit for this connection - -1 repeats indefinitely
 
   **Call shape [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
+  net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
   ```
 
   **C implementation:** [http.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2701)
@@ -2385,14 +2385,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262)
+- [`net.event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262)
 
   Sets the timeout in seconds for events related to this connection
 
   **Call shape [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
+  net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
   ```
 
   **C implementation:** [http.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2660)
@@ -2405,14 +2405,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285)
+- [`net.event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285)
 
   Sets the timeout for events related to this connection. Takes a struct timeval.
 
   **Call shape [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
+  net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
   ```
 
   **C implementation:** [http.c:2674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-2674)
@@ -2425,7 +2425,7 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330)
+- [`net.event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330)
 
   Make an HTTP request over the specified connection.
 
@@ -2434,7 +2434,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   **Call shape [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330):**
 
   ```lm2
-  net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
+  net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
   <details>
@@ -2461,14 +2461,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545)
+- [`net.event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545)
 
   Frees the request object and removes associated events.
 
   **Call shape [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545):**
 
   ```lm2
-  net\event\libevent\evhttp_request_free(input_req)
+  net.event\libevent\evhttp_request_free(input_req)
   ```
 
   **C implementation:** [http.c:4195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4195)
@@ -2481,14 +2481,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585)
+- [`net.event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585)
 
   Returns the request command
 
   **Call shape [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_command(input_req)
+  net.event\libevent\evhttp_request_get_command(input_req)
   ```
 
   **C implementation:** [http.c:4339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4339)
@@ -2501,14 +2501,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514)
+- [`net.event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514)
 
   Returns the connection object associated with the request or NULL
 
   **Call shape [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_connection(input_req)
+  net.event\libevent\evhttp_request_get_connection(input_req)
   ```
 
   <details>
@@ -2529,14 +2529,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478)
+- [`net.event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478)
 
   Returns the host associated with the request. If a client sends an absolute URI, the host part of that is preferred. Otherwise, the input headers are searched for a Host: header. NULL is returned if no absolute URI or Host: header is provided.
 
   **Call shape [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_host(input_req)
+  net.event\libevent\evhttp_request_get_host(input_req)
   ```
 
   **C implementation:** [http.c:4301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4301)
@@ -2549,14 +2549,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498)
+- [`net.event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498)
 
   Returns the input buffer
 
   **Call shape [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_buffer(input_req)
+  net.event\libevent\evhttp_request_get_input_buffer(input_req)
   ```
 
   **C implementation:** [http.c:4368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4368)
@@ -2569,14 +2569,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504)
+- [`net.event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504)
 
   Returns the output buffer
 
   **Call shape [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_buffer(input_req)
+  net.event\libevent\evhttp_request_get_output_buffer(input_req)
   ```
 
   **C implementation:** [http.c:4374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4374)
@@ -2589,12 +2589,12 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594)
+- [`net.event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594)
 
   **Call shape [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code(input_req)
+  net.event\libevent\evhttp_request_get_response_code(input_req)
   ```
 
   **C implementation:** [http.c:4344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4344)
@@ -2607,12 +2607,12 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569)
+- [`net.event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569)
 
   **Call shape [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code_line(input_req)
+  net.event\libevent\evhttp_request_get_response_code_line(input_req)
   ```
 
   **C implementation:** [http.c:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4350)
@@ -2625,14 +2625,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488)
+- [`net.event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488)
 
   Returns 1 if the request is owned by the user
 
   **Call shape [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488):**
 
   ```lm2
-  net\event\libevent\evhttp_request_is_owned(input_req)
+  net.event\libevent\evhttp_request_is_owned(input_req)
   ```
 
   <a id="worked-capi_eb45204751b91773"></a>
@@ -2641,7 +2641,7 @@ A request retains HTTP message parameters and is associated with a connection; a
   Record the answer from `evhttp_request_is_owned` and count true results.
 
   ```lm2
-  int: matches := 0, flag := net\event\libevent\evhttp_request_is_owned(req)
+  int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
   if: flag
       matches += 1
   ```
@@ -2658,14 +2658,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463)
+- [`net.event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463)
 
   Creates a new request object that needs to be filled in with the request parameters. The callback is executed when the request completed or an error occurred.
 
   **Call shape [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463):**
 
   ```lm2
-  net\event\libevent\evhttp_request_new(input_cb input_arg)
+  net.event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
   <details>
@@ -2685,14 +2685,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551)
+- [`net.event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551)
 
   Takes ownership of the request object
 
   **Call shape [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551):**
 
   ```lm2
-  net\event\libevent\evhttp_request_own(input_req)
+  net.event\libevent\evhttp_request_own(input_req)
   ```
 
   <details>
@@ -2713,14 +2713,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624)
+- [`net.event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624)
 
   Enable delivery of chunks to requestor.
 
   **Call shape [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
+  net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
   ```
 
   **C implementation:** [http.c:4253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=en#line-4253)
@@ -2733,14 +2733,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636)
+- [`net.event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636)
 
   Set a callback for errors
 
   **Call shape [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
+  net.event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2763,14 +2763,14 @@ A request retains HTTP message parameters and is associated with a connection; a
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664)
+- [`net.event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664)
 
   Set a callback to be called on request completion of evhttp_send_* function.
 
   **Call shape [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
+  net.event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
 
   <details>

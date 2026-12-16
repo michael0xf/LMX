@@ -6,7 +6,7 @@ Diagnostics and implementation information — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -31,14 +31,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `label`, `message`, `marker`, `string`, `text`, `length`, `len`, `bufSize` | Label/message text and length; for reads, bufSize bounds output storage and length returns actual length. |
 | `source`, `type`, `range`, `command_buffer` | Message source/type, named-object range or command buffer receiving the marker. |
 
-- [`image\gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L43484)
+- [`image.gpu\InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L43484)
 
   Inserts an arbitrary string label into the command buffer callstream.
 
   **Call shape [`SDL_InsertGPUDebugLabel`](../../docs/core_catalog/bindings/image.lm2#L43484):**
 
   ```lm2
-  image\gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
+  image.gpu\sdl\InsertGPUDebugLabel(input_command_buffer input_text)
   ```
 
   <details>
@@ -66,14 +66,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46419)
+- [`image.gpu\PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46419)
 
   Ends the most-recently pushed debug group.
 
   **Call shape [`SDL_PopGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46419):**
 
   ```lm2
-  image\gpu\sdl\PopGPUDebugGroup(input_command_buffer)
+  image.gpu\sdl\PopGPUDebugGroup(input_command_buffer)
   ```
 
   <a id="worked-capi_1b2e4bdc5810f645"></a>
@@ -83,7 +83,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\PopGPUDebugGroup(command_buffer)
+      image.gpu\sdl\PopGPUDebugGroup(command_buffer)
       calls += 1
   ```
 
@@ -113,14 +113,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L43473)
+- [`image.gpu\PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L43473)
 
   Begins a debug group with an arbitrary name.
 
   **Call shape [`SDL_PushGPUDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L43473):**
 
   ```lm2
-  image\gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
+  image.gpu\sdl\PushGPUDebugGroup(input_command_buffer input_name)
   ```
 
   <details>
@@ -158,12 +158,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9214)
+- [`image.gpu\glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9214)
 
   **Call shape [`glAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9214):**
 
   ```lm2
-  image\gpu\sdl\glAsyncMarkerSGIX(input_marker)
+  image.gpu\sdl\glAsyncMarkerSGIX(input_marker)
   ```
 
   Source: [SDL_opengl_glext.h:12581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12581) · [LMX adapter: image.lm2:9209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9209) · [gl.xml:7417](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L7417)
@@ -174,12 +174,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L38710)
+- [`image.gpu\glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L38710)
 
   **Call shape [`glDeleteAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L38710):**
 
   ```lm2
-  image\gpu\sdl\glDeleteAsyncMarkersSGIX(input_marker input_range)
+  image.gpu\sdl\glDeleteAsyncMarkersSGIX(input_marker input_range)
   ```
 
   Source: [SDL_opengl_glext.h:12585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12585) · [LMX adapter: image.lm2:38703](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38703) · [gl.xml:10710](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10710)
@@ -190,12 +190,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8423)
+- [`image.gpu\glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8423)
 
   **Call shape [`glGenAsyncMarkersSGIX`](../../docs/core_catalog/bindings/image.lm2#L8423):**
 
   ```lm2
-  image\gpu\sdl\glGenAsyncMarkersSGIX(input_range)
+  image.gpu\sdl\glGenAsyncMarkersSGIX(input_range)
   ```
 
   Source: [SDL_opengl_glext.h:12584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12584) · [LMX adapter: image.lm2:8418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8418) · [gl.xml:12817](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12817)
@@ -206,12 +206,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L22979)
+- [`image.gpu\glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L22979)
 
   **Call shape [`glGetObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L22979):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabel(input_identifier input_name input_bufSize input_length input_label)
+  image.gpu\sdl\glGetObjectLabel(input_identifier input_name input_bufSize input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:2809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2809) · [LMX adapter: image.lm2:22966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22966) · [gl.xml:14504](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14504)
@@ -222,12 +222,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L23013)
+- [`image.gpu\glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L23013)
 
   **Call shape [`glGetObjectLabelEXT`](../../docs/core_catalog/bindings/image.lm2#L23013):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabelEXT(input_type input_object input_bufSize input_length input_label)
+  image.gpu\sdl\glGetObjectLabelEXT(input_type input_object input_bufSize input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:7068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7068) · [LMX adapter: image.lm2:23000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23000) · [gl.xml:14512](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14512)
@@ -238,12 +238,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L22996)
+- [`image.gpu\glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L22996)
 
   **Call shape [`glGetObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L22996):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectLabelKHR(input_identifier input_name input_bufSize input_length input_label)
+  image.gpu\sdl\glGetObjectLabelKHR(input_identifier input_name input_bufSize input_length input_label)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-131) · [LMX adapter: image.lm2:22983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22983) · [gl.xml:14520](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14520)
@@ -254,12 +254,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43255)
+- [`image.gpu\glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43255)
 
   **Call shape [`glGetObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43255):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectPtrLabel(input_ptr input_bufSize input_length input_label)
+  image.gpu\sdl\glGetObjectPtrLabel(input_ptr input_bufSize input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2811) · [LMX adapter: image.lm2:43244](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43244) · [gl.xml:14548](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14548)
@@ -270,12 +270,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43270)
+- [`image.gpu\glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43270)
 
   **Call shape [`glGetObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43270):**
 
   ```lm2
-  image\gpu\sdl\glGetObjectPtrLabelKHR(input_ptr input_bufSize input_length input_label)
+  image.gpu\sdl\glGetObjectPtrLabelKHR(input_ptr input_bufSize input_length input_label)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-133) · [LMX adapter: image.lm2:43259](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43259) · [gl.xml:14555](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L14555)
@@ -286,12 +286,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29149)
+- [`image.gpu\glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29149)
 
   **Call shape [`glInsertEventMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29149):**
 
   ```lm2
-  image\gpu\sdl\glInsertEventMarkerEXT(input_length input_marker)
+  image.gpu\sdl\glInsertEventMarkerEXT(input_length input_marker)
   ```
 
   Source: [SDL_opengl_glext.h:7078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7078) · [LMX adapter: image.lm2:29142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29142) · [gl.xml:16781](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16781)
@@ -302,12 +302,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9205)
+- [`image.gpu\glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9205)
 
   **Call shape [`glIsAsyncMarkerSGIX`](../../docs/core_catalog/bindings/image.lm2#L9205):**
 
   ```lm2
-  image\gpu\sdl\glIsAsyncMarkerSGIX(input_marker)
+  image.gpu\sdl\glIsAsyncMarkerSGIX(input_marker)
   ```
 
   Source: [SDL_opengl_glext.h:12586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12586) · [LMX adapter: image.lm2:9200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9200) · [gl.xml:16863](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L16863)
@@ -318,12 +318,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L23089)
+- [`image.gpu\glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L23089)
 
   **Call shape [`glLabelObjectEXT`](../../docs/core_catalog/bindings/image.lm2#L23089):**
 
   ```lm2
-  image\gpu\sdl\glLabelObjectEXT(input_type input_object input_length input_label)
+  image.gpu\sdl\glLabelObjectEXT(input_type input_object input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:7067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7067) · [LMX adapter: image.lm2:23078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23078) · [gl.xml:17161](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L17161)
@@ -334,12 +334,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L23029)
+- [`image.gpu\glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L23029)
 
   **Call shape [`glObjectLabel`](../../docs/core_catalog/bindings/image.lm2#L23029):**
 
   ```lm2
-  image\gpu\sdl\glObjectLabel(input_identifier input_name input_length input_label)
+  image.gpu\sdl\glObjectLabel(input_identifier input_name input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2808) · [LMX adapter: image.lm2:23018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23018) · [gl.xml:19900](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19900)
@@ -350,12 +350,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L23044)
+- [`image.gpu\glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L23044)
 
   **Call shape [`glObjectLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L23044):**
 
   ```lm2
-  image\gpu\sdl\glObjectLabelKHR(input_identifier input_name input_length input_label)
+  image.gpu\sdl\glObjectLabelKHR(input_identifier input_name input_length input_label)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-130) · [LMX adapter: image.lm2:23033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23033) · [gl.xml:19907](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19907)
@@ -366,12 +366,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43284)
+- [`image.gpu\glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43284)
 
   **Call shape [`glObjectPtrLabel`](../../docs/core_catalog/bindings/image.lm2#L43284):**
 
   ```lm2
-  image\gpu\sdl\glObjectPtrLabel(input_ptr input_length input_label)
+  image.gpu\sdl\glObjectPtrLabel(input_ptr input_length input_label)
   ```
 
   Source: [SDL_opengl_glext.h:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2810) · [LMX adapter: image.lm2:43275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43275) · [gl.xml:19915](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19915)
@@ -382,12 +382,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43297)
+- [`image.gpu\glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43297)
 
   **Call shape [`glObjectPtrLabelKHR`](../../docs/core_catalog/bindings/image.lm2#L43297):**
 
   ```lm2
-  image\gpu\sdl\glObjectPtrLabelKHR(input_ptr input_length input_label)
+  image.gpu\sdl\glObjectPtrLabelKHR(input_ptr input_length input_label)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-132) · [LMX adapter: image.lm2:43288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43288) · [gl.xml:19921](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19921)
@@ -398,12 +398,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46122)
+- [`image.gpu\glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46122)
 
   **Call shape [`glPopDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L46122):**
 
   ```lm2
-  image\gpu\sdl\glPopDebugGroup()
+  image.gpu\sdl\glPopDebugGroup()
   ```
 
   Source: [SDL_opengl_glext.h:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2807) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -414,12 +414,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L46272)
+- [`image.gpu\glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L46272)
 
   **Call shape [`glPopDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L46272):**
 
   ```lm2
-  image\gpu\sdl\glPopDebugGroupKHR()
+  image.gpu\sdl\glPopDebugGroupKHR()
   ```
 
   Source: [SDL_opengles2_gl2ext.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-129) · [LMX adapter: image.lm2:46262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46262)
@@ -430,12 +430,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L46127)
+- [`image.gpu\glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L46127)
 
   **Call shape [`glPopGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L46127):**
 
   ```lm2
-  image\gpu\sdl\glPopGroupMarkerEXT()
+  image.gpu\sdl\glPopGroupMarkerEXT()
   ```
 
   Source: [SDL_opengl_glext.h:7080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7080) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -446,12 +446,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L23059)
+- [`image.gpu\glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L23059)
 
   **Call shape [`glPushDebugGroup`](../../docs/core_catalog/bindings/image.lm2#L23059):**
 
   ```lm2
-  image\gpu\sdl\glPushDebugGroup(input_source input_id input_length input_message)
+  image.gpu\sdl\glPushDebugGroup(input_source input_id input_length input_message)
   ```
 
   Source: [SDL_opengl_glext.h:2806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2806) · [LMX adapter: image.lm2:23048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23048) · [gl.xml:22098](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22098)
@@ -462,12 +462,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L23074)
+- [`image.gpu\glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L23074)
 
   **Call shape [`glPushDebugGroupKHR`](../../docs/core_catalog/bindings/image.lm2#L23074):**
 
   ```lm2
-  image\gpu\sdl\glPushDebugGroupKHR(input_source input_id input_length input_message)
+  image.gpu\sdl\glPushDebugGroupKHR(input_source input_id input_length input_message)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-128) · [LMX adapter: image.lm2:23063](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23063) · [gl.xml:22105](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22105)
@@ -478,12 +478,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29155)
+- [`image.gpu\glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29155)
 
   **Call shape [`glPushGroupMarkerEXT`](../../docs/core_catalog/bindings/image.lm2#L29155):**
 
   ```lm2
-  image\gpu\sdl\glPushGroupMarkerEXT(input_length input_marker)
+  image.gpu\sdl\glPushGroupMarkerEXT(input_length input_marker)
   ```
 
   Source: [SDL_opengl_glext.h:7079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7079) · [LMX adapter: image.lm2:29142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29142) · [gl.xml:22113](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22113)
@@ -494,12 +494,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L28700)
+- [`image.gpu\glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L28700)
 
   **Call shape [`glStringMarkerGREMEDY`](../../docs/core_catalog/bindings/image.lm2#L28700):**
 
   ```lm2
-  image\gpu\sdl\glStringMarkerGREMEDY(input_len input_string)
+  image.gpu\sdl\glStringMarkerGREMEDY(input_len input_string)
   ```
 
   Source: [SDL_opengl_glext.h:9400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9400) · [LMX adapter: image.lm2:28693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28693) · [gl.xml:23745](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23745)
@@ -510,12 +510,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L56293)
+- [`image.gpu\sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L56293)
 
   **Call shape [`sg_pop_debug_group`](../../docs/core_catalog/bindings/image.lm2#L56293):**
 
   ```lm2
-  image\gpu\sokol\sg_pop_debug_group()
+  image.gpu\sokol\sg_pop_debug_group()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30113) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -528,12 +528,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54112)
+- [`image.gpu\sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54112)
 
   **Call shape [`sg_push_debug_group`](../../docs/core_catalog/bindings/image.lm2#L54112):**
 
   ```lm2
-  image\gpu\sokol\sg_push_debug_group(input_name)
+  image.gpu\sokol\sg_push_debug_group(input_name)
   ```
 
   **Implementation in header:** [sokol_gfx.h:30106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30106) · [LMX adapter: image.lm2:54108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54108)
@@ -559,7 +559,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `renderer`, `str`, `x`, `y` | Renderer, text and screen coordinates for debug printing. |
 | `fmt`, `varargs`, `filename`, `line_nr`, `tag`, `log_item`, `log_level` | Message format/arguments, file/line, subsystem and log item/level. |
 
-- [`image\gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L44618)
+- [`image.gpu\RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L44618)
 
   Draw debug text to an SDL_Renderer.
 
@@ -569,7 +569,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Call shape [`SDL_RenderDebugText`](../../docs/core_catalog/bindings/image.lm2#L44618):**
 
   ```lm2
-  image\gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
+  image.gpu\sdl\RenderDebugText(input_renderer input_x input_y input_str)
   ```
 
   <a id="worked-capi_9909b83c0c330c66"></a>
@@ -579,7 +579,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\RenderDebugText(renderer x y str)
+  flag :native_bool image.gpu\sdl\RenderDebugText(renderer x y str)
   if: flag
       matches += 1
   ```
@@ -630,7 +630,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\RenderDebugTextFormat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3ee8c3b4f8cb2b)
+- [`image.gpu\RenderDebugTextFormat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ad3ee8c3b4f8cb2b)
 
   Draw debug text to an SDL_Renderer.
 
@@ -671,12 +671,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L12063)
+- [`image.gpu\glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L12063)
 
   **Call shape [`glDebugMessageCallback`](../../docs/core_catalog/bindings/image.lm2#L12063):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallback(input_callback input_userParam)
+  image.gpu\sdl\glDebugMessageCallback(input_callback input_userParam)
   ```
 
   Source: [SDL_opengl_glext.h:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2804) · [LMX adapter: image.lm2:12056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12056) · [gl.xml:10573](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10573)
@@ -687,12 +687,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L12027)
+- [`image.gpu\glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L12027)
 
   **Call shape [`glDebugMessageCallbackAMD`](../../docs/core_catalog/bindings/image.lm2#L12027):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackAMD(input_callback input_userParam)
+  image.gpu\sdl\glDebugMessageCallbackAMD(input_callback input_userParam)
   ```
 
   Source: [SDL_opengl_glext.h:5719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5719) · [LMX adapter: image.lm2:12020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12020) · [gl.xml:10578](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10578)
@@ -703,12 +703,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L12039)
+- [`image.gpu\glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L12039)
 
   **Call shape [`glDebugMessageCallbackARB`](../../docs/core_catalog/bindings/image.lm2#L12039):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackARB(input_callback input_userParam)
+  image.gpu\sdl\glDebugMessageCallbackARB(input_callback input_userParam)
   ```
 
   Source: [SDL_opengl_glext.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3370) · [LMX adapter: image.lm2:12032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12032) · [gl.xml:10583](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10583)
@@ -719,12 +719,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L12051)
+- [`image.gpu\glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L12051)
 
   **Call shape [`glDebugMessageCallbackKHR`](../../docs/core_catalog/bindings/image.lm2#L12051):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageCallbackKHR(input_callback input_userParam)
+  image.gpu\sdl\glDebugMessageCallbackKHR(input_callback input_userParam)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-126) · [LMX adapter: image.lm2:12044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12044) · [gl.xml:10589](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10589)
@@ -735,12 +735,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L13130)
+- [`image.gpu\glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L13130)
 
   **Call shape [`glDebugMessageControl`](../../docs/core_catalog/bindings/image.lm2#L13130):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControl(input_source input_type input_severity input_count input_ids input_enabled)
+  image.gpu\sdl\glDebugMessageControl(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Source: [SDL_opengl_glext.h:2802](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2802) · [LMX adapter: image.lm2:13116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13116) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
@@ -751,12 +751,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L13141)
+- [`image.gpu\glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L13141)
 
   **Call shape [`glDebugMessageControlARB`](../../docs/core_catalog/bindings/image.lm2#L13141):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControlARB(input_source input_type input_severity input_count input_ids input_enabled)
+  image.gpu\sdl\glDebugMessageControlARB(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Source: [SDL_opengl_glext.h:3368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3368) · [LMX adapter: image.lm2:13116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13116) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
@@ -767,12 +767,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L13159)
+- [`image.gpu\glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L13159)
 
   **Call shape [`glDebugMessageControlKHR`](../../docs/core_catalog/bindings/image.lm2#L13159):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageControlKHR(input_source input_type input_severity input_count input_ids input_enabled)
+  image.gpu\sdl\glDebugMessageControlKHR(input_source input_type input_severity input_count input_ids input_enabled)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-124) · [LMX adapter: image.lm2:13145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13145) · [glDebugMessageControl.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDebugMessageControl.xml)
@@ -783,12 +783,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L15330)
+- [`image.gpu\glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L15330)
 
   **Call shape [`glDebugMessageEnableAMD`](../../docs/core_catalog/bindings/image.lm2#L15330):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageEnableAMD(input_category input_severity input_count input_ids input_enabled)
+  image.gpu\sdl\glDebugMessageEnableAMD(input_category input_severity input_count input_ids input_enabled)
   ```
 
   Source: [SDL_opengl_glext.h:5717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5717) · [LMX adapter: image.lm2:15318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15318) · [gl.xml:10624](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10624)
@@ -799,12 +799,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L15449)
+- [`image.gpu\glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L15449)
 
   **Call shape [`glDebugMessageInsert`](../../docs/core_catalog/bindings/image.lm2#L15449):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsert(input_source input_type input_id input_severity input_length input_buf)
+  image.gpu\sdl\glDebugMessageInsert(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Source: [SDL_opengl_glext.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2803) · [LMX adapter: image.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15435) · [gl.xml:10632](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10632)
@@ -815,12 +815,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L15724)
+- [`image.gpu\glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L15724)
 
   **Call shape [`glDebugMessageInsertAMD`](../../docs/core_catalog/bindings/image.lm2#L15724):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertAMD(input_category input_severity input_id input_length input_buf)
+  image.gpu\sdl\glDebugMessageInsertAMD(input_category input_severity input_id input_length input_buf)
   ```
 
   Source: [SDL_opengl_glext.h:5718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5718) · [LMX adapter: image.lm2:15712](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15712) · [gl.xml:10641](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10641)
@@ -831,12 +831,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L15459)
+- [`image.gpu\glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L15459)
 
   **Call shape [`glDebugMessageInsertARB`](../../docs/core_catalog/bindings/image.lm2#L15459):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertARB(input_source input_type input_id input_severity input_length input_buf)
+  image.gpu\sdl\glDebugMessageInsertARB(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Source: [SDL_opengl_glext.h:3369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3369) · [LMX adapter: image.lm2:15435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15435) · [gl.xml:10649](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10649)
@@ -847,12 +847,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L15477)
+- [`image.gpu\glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L15477)
 
   **Call shape [`glDebugMessageInsertKHR`](../../docs/core_catalog/bindings/image.lm2#L15477):**
 
   ```lm2
-  image\gpu\sdl\glDebugMessageInsertKHR(input_source input_type input_id input_severity input_length input_buf)
+  image.gpu\sdl\glDebugMessageInsertKHR(input_source input_type input_id input_severity input_length input_buf)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-125) · [LMX adapter: image.lm2:15463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15463) · [gl.xml:10659](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L10659)
@@ -863,12 +863,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L39116)
+- [`image.gpu\glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L39116)
 
   **Call shape [`glGetDebugMessageLog`](../../docs/core_catalog/bindings/image.lm2#L39116):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLog(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
+  image.gpu\sdl\glGetDebugMessageLog(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Source: [SDL_opengl_glext.h:2805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2805) · [LMX adapter: image.lm2:39097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39097) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
@@ -879,12 +879,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L39173)
+- [`image.gpu\glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L39173)
 
   **Call shape [`glGetDebugMessageLogAMD`](../../docs/core_catalog/bindings/image.lm2#L39173):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogAMD(input_count input_bufSize input_categories input_severities input_ids input_lengths input_message)
+  image.gpu\sdl\glGetDebugMessageLogAMD(input_count input_bufSize input_categories input_severities input_ids input_lengths input_message)
   ```
 
   Source: [SDL_opengl_glext.h:5720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5720) · [LMX adapter: image.lm2:39157](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39157) · [gl.xml:13537](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13537)
@@ -895,12 +895,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L39129)
+- [`image.gpu\glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L39129)
 
   **Call shape [`glGetDebugMessageLogARB`](../../docs/core_catalog/bindings/image.lm2#L39129):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogARB(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
+  image.gpu\sdl\glGetDebugMessageLogARB(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Source: [SDL_opengl_glext.h:3371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3371) · [LMX adapter: image.lm2:39097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39097) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
@@ -911,12 +911,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L39152)
+- [`image.gpu\glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L39152)
 
   **Call shape [`glGetDebugMessageLogKHR`](../../docs/core_catalog/bindings/image.lm2#L39152):**
 
   ```lm2
-  image\gpu\sdl\glGetDebugMessageLogKHR(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
+  image.gpu\sdl\glGetDebugMessageLogKHR(input_count input_bufSize input_sources input_types input_ids input_severities input_lengths input_messageLog)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-127) · [LMX adapter: image.lm2:39133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39133) · [glGetDebugMessageLog.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetDebugMessageLog.xml)
@@ -927,12 +927,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L45965)
+- [`image.gpu\glGetError`](../../docs/core_catalog/bindings/image.lm2#L45965)
 
   **Call shape [`glGetError`](../../docs/core_catalog/bindings/image.lm2#L45965):**
 
   ```lm2
-  image\gpu\sdl\glGetError()
+  image.gpu\sdl\glGetError()
   ```
 
   Source: [SDL_opengl.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-868) · [LMX adapter: image.lm2:45960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45960)
@@ -943,12 +943,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L57731)
+- [`image.gpu\sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L57731)
 
   **Call shape [`sgl_context_error`](../../docs/core_catalog/bindings/image.lm2#L57731):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_error(input_ctx)
+  image.gpu\sokol\sgl_context_error(input_ctx)
   ```
 
   **Implementation in header:** [sokol_gl.h:3719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3719) · [LMX adapter: image.lm2:57726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57726)
@@ -961,12 +961,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L56161)
+- [`image.gpu\sgl_error`](../../docs/core_catalog/bindings/image.lm2#L56161)
 
   **Call shape [`sgl_error`](../../docs/core_catalog/bindings/image.lm2#L56161):**
 
   ```lm2
-  image\gpu\sokol\sgl_error()
+  image.gpu\sokol\sgl_error()
   ```
 
   **Implementation in header:** [sokol_gl.h:3707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3707) · [LMX adapter: image.lm2:56156](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56156)
@@ -979,14 +979,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L54693)
+- [`image.gpu\slog_func`](../../docs/core_catalog/bindings/image.lm2#L54693)
 
   Plug this function into the 'logger.func' struct item when initializing any of the sokol headers. For instance for sokol_audio.h it would look like this:
 
   **Call shape [`slog_func`](../../docs/core_catalog/bindings/image.lm2#L54693):**
 
   ```lm2
-  image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
+  image.gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
   ```
 
   <details>
@@ -1021,7 +1021,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | `driverControl`, `driverControls`, `num`, `size` | Driver-control ID or output list, capacity and returned count. |
 | `driverControlString`, `bufSize`, `length` | Control-description buffer, capacity and returned string length. |
 
-- [`image\gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L10157)
+- [`image.gpu\GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L10157)
 
   Get the name of a built in GPU driver.
 
@@ -1030,7 +1030,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Call shape [`SDL_GetGPUDriver`](../../docs/core_catalog/bindings/image.lm2#L10157):**
 
   ```lm2
-  image\gpu\sdl\GetGPUDriver(input_index)
+  image.gpu\sdl\GetGPUDriver(input_index)
   ```
 
   <details>
@@ -1059,7 +1059,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L46298)
+- [`image.gpu\GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L46298)
 
   Get the number of GPU drivers compiled into SDL.
 
@@ -1068,7 +1068,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Call shape [`SDL_GetNumGPUDrivers`](../../docs/core_catalog/bindings/image.lm2#L46298):**
 
   ```lm2
-  image\gpu\sdl\GetNumGPUDrivers()
+  image.gpu\sdl\GetNumGPUDrivers()
   ```
 
   <a id="worked-capi_30764ace3500210b"></a>
@@ -1077,7 +1077,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   Compare the result of `GetNumGPUDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image\gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
+  int: measured := image.gpu\sdl\GetNumGPUDrivers(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1101,7 +1101,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L46305)
+- [`image.gpu\GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L46305)
 
   Get the number of 2D rendering drivers available for the current display.
 
@@ -1110,7 +1110,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Call shape [`SDL_GetNumRenderDrivers`](../../docs/core_catalog/bindings/image.lm2#L46305):**
 
   ```lm2
-  image\gpu\sdl\GetNumRenderDrivers()
+  image.gpu\sdl\GetNumRenderDrivers()
   ```
 
   <details>
@@ -1141,7 +1141,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L10164)
+- [`image.gpu\GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L10164)
 
   Use this function to get the name of a built in 2D rendering driver.
 
@@ -1151,7 +1151,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
   **Call shape [`SDL_GetRenderDriver`](../../docs/core_catalog/bindings/image.lm2#L10164):**
 
   ```lm2
-  image\gpu\sdl\GetRenderDriver(input_index)
+  image.gpu\sdl\GetRenderDriver(input_index)
   ```
 
   <details>
@@ -1183,12 +1183,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8823)
+- [`image.gpu\glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8823)
 
   **Call shape [`glDisableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8823):**
 
   ```lm2
-  image\gpu\sdl\glDisableDriverControlQCOM(input_driverControl)
+  image.gpu\sdl\glDisableDriverControlQCOM(input_driverControl)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3832) · [LMX adapter: image.lm2:8818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8818) · [gl.xml:11092](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11092)
@@ -1199,12 +1199,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8828)
+- [`image.gpu\glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8828)
 
   **Call shape [`glEnableDriverControlQCOM`](../../docs/core_catalog/bindings/image.lm2#L8828):**
 
   ```lm2
-  image\gpu\sdl\glEnableDriverControlQCOM(input_driverControl)
+  image.gpu\sdl\glEnableDriverControlQCOM(input_driverControl)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3831) · [LMX adapter: image.lm2:8818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8818) · [gl.xml:11789](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11789)
@@ -1215,12 +1215,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L39189)
+- [`image.gpu\glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L39189)
 
   **Call shape [`glGetDriverControlStringQCOM`](../../docs/core_catalog/bindings/image.lm2#L39189):**
 
   ```lm2
-  image\gpu\sdl\glGetDriverControlStringQCOM(input_driverControl input_bufSize input_length input_driverControlString)
+  image.gpu\sdl\glGetDriverControlStringQCOM(input_driverControl input_bufSize input_length input_driverControlString)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3830) · [LMX adapter: image.lm2:39178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39178) · [gl.xml:13603](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13603)
@@ -1231,12 +1231,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43348)
+- [`image.gpu\glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43348)
 
   **Call shape [`glGetDriverControlsQCOM`](../../docs/core_catalog/bindings/image.lm2#L43348):**
 
   ```lm2
-  image\gpu\sdl\glGetDriverControlsQCOM(input_num input_size input_driverControls)
+  image.gpu\sdl\glGetDriverControlsQCOM(input_num input_size input_driverControls)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3829) · [LMX adapter: image.lm2:43339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43339) · [gl.xml:13610](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13610)
@@ -1247,12 +1247,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L5863)
+- [`image.gpu\glGetString`](../../docs/core_catalog/bindings/image.lm2#L5863)
 
   **Call shape [`glGetString`](../../docs/core_catalog/bindings/image.lm2#L5863):**
 
   ```lm2
-  image\gpu\sdl\glGetString(input_name)
+  image.gpu\sdl\glGetString(input_name)
   ```
 
   Source: [SDL_opengl.h:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-870) · [LMX adapter: image.lm2:5857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5857) · [glGetString.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetString.xml)
@@ -1263,12 +1263,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L22256)
+- [`image.gpu\glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L22256)
 
   **Call shape [`glGetStringi`](../../docs/core_catalog/bindings/image.lm2#L22256):**
 
   ```lm2
-  image\gpu\sdl\glGetStringi(input_name input_index)
+  image.gpu\sdl\glGetStringi(input_name input_index)
   ```
 
   Source: [SDL_opengl_glext.h:1559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1559) · [LMX adapter: image.lm2:22248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22248) · [glGetString.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetString.xml)
@@ -1288,14 +1288,14 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 | --- | --- |
 | `device`, `buffer`, `text` | SDL device, its buffer and debug name assigned to the buffer. |
 
-- [`image\gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L43858)
+- [`image.gpu\SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L43858)
 
   Sets an arbitrary string constant to label a buffer.
 
   **Call shape [`SDL_SetGPUBufferName`](../../docs/core_catalog/bindings/image.lm2#L43858):**
 
   ```lm2
-  image\gpu\sdl\SetGPUBufferName(input_device input_buffer input_text)
+  image.gpu\sdl\SetGPUBufferName(input_device input_buffer input_text)
   ```
 
   <a id="worked-capi_d875618aea54ec70"></a>
@@ -1305,7 +1305,7 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\SetGPUBufferName(device buffer text)
+      image.gpu\sdl\SetGPUBufferName(device buffer text)
       settingsChanged := 0
   ```
 
@@ -1345,12 +1345,12 @@ For example, label a buffer and bracket a frame stage with a debug group. A driv
 
 No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is initialized.
 
-- [`image\gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55889)
+- [`image.gpu\sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55889)
 
   **Call shape [`sg_isvalid`](../../docs/core_catalog/bindings/image.lm2#L55889):**
 
   ```lm2
-  image\gpu\sokol\sg_isvalid()
+  image.gpu\sokol\sg_isvalid()
   ```
 
   <a id="worked-capi_5ba9f62d7d2ec7ef"></a>
@@ -1360,7 +1360,7 @@ No arguments: sg_isvalid reports whether the current Sokol graphics subsystem is
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sg_isvalid()
+  flag :native_bool image.gpu\sokol\sg_isvalid()
   if: flag
       matches += 1
   ```

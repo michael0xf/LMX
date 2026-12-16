@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 FFT переводит блок между временным и частотным представлениями. Анализаторы спектра накапливают оценки по последовательным блокам; спектрограмма и waterfall дополнительно связывают спектр со временем.
 
@@ -31,14 +31,14 @@ FFT переводит блок между временным и частотн�
 | `_ascii`, `_peakval`, `_peakfreq` | Выходная строка и значения пика: уровень в dB и нормированная частота. |
 | `_ref`, `_div` | Опорный уровень и шаг шкалы ASCII в dB. |
 
-- [`audio\dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227)
+- [`audio.dsp\asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227)
 
   Отключить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
   **Форма вызова [`asgramcf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
+  audio.dsp\liquid_dsp\asgramcf_autoscale_disable(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-137)
@@ -51,14 +51,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233)
+- [`audio.dsp\asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233)
 
   Включить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
   **Форма вызова [`asgramcf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
+  audio.dsp\liquid_dsp\asgramcf_autoscale_enable(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-130)
@@ -71,14 +71,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217)
+- [`audio.dsp\asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`asgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_copy(input__q)
+  audio.dsp\liquid_dsp\asgramcf_copy(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-85)
@@ -91,14 +91,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027)
+- [`audio.dsp\asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027)
 
   Создайте object asgram размером _nfft.
 
   **Форма вызова [`asgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L31027):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_create(input__nfft)
+  audio.dsp\liquid_dsp\asgramcf_create(input__nfft)
   ```
 
   **Реализация C:** [asgram.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-54)
@@ -111,14 +111,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239)
+- [`audio.dsp\asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239)
 
   Уничтожить object asgram, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`asgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5239):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_destroy(input__q)
+  audio.dsp\liquid_dsp\asgramcf_destroy(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-109)
@@ -131,14 +131,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066)
+- [`audio.dsp\asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066)
 
   Вычислить выходные данные спектральной периодограммы из текущего содержимого buffer и вернуть string символов ascii для отображения вместе с пиковым значением и его местоположением на частоте.
 
   **Форма вызова [`asgramcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
+  audio.dsp\liquid_dsp\asgramcf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   **Реализация C:** [asgram.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-209)
@@ -151,14 +151,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245)
+- [`audio.dsp\asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245)
 
   Вычислить выходные данные спектральной периодограммы на основе текущего содержимого buffer и вывести стандартный format на стандартный вывод.
 
   **Форма вызова [`asgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L5245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_print(input__q)
+  audio.dsp\liquid_dsp\asgramcf_print(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-279)
@@ -171,14 +171,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049)
+- [`audio.dsp\asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049)
 
   Поместите один образец в object аграммы, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`asgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L10049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\asgramcf_push(input__q input__x)
   ```
 
   **Реализация C:** [asgram.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-185)
@@ -191,14 +191,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251)
+- [`audio.dsp\asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251)
 
   Сброс внутреннего состояния object аграммы
 
   **Форма вызова [`asgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5251):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_reset(input__q)
+  audio.dsp\liquid_dsp\asgramcf_reset(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-124)
@@ -211,14 +211,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022)
+- [`audio.dsp\asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022)
 
   Установите символы дисплея 10 для выходной string, начиная с самого слабого и заканчивая самым сильным.
 
   **Форма вызова [`asgramcf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
+  audio.dsp\liquid_dsp\asgramcf_set_display(input__q input__ascii)
   ```
 
   **Реализация C:** [asgram.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-166)
@@ -231,14 +231,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036)
+- [`audio.dsp\asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036)
 
   Установите масштаб и offset спектрограммы в формате dB для целей отображения.
 
   **Форма вызова [`asgramcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
+  audio.dsp\liquid_dsp\asgramcf_set_scale(input__q input__ref input__div)
   ```
 
   **Реализация C:** [asgram.proto.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-147)
@@ -251,14 +251,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081)
+- [`audio.dsp\asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081)
 
   Запишите блок образцов в object asgram, выполняя внутренние преобразования по мере необходимости.
 
   **Форма вызова [`asgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L10081):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\asgramcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [asgram.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-196)
@@ -271,14 +271,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272)
+- [`audio.dsp\asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272)
 
   Отключить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
   **Форма вызова [`asgramf_autoscale_disable`](../../docs/core_catalog/bindings/audio.lm2#L5272):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
+  audio.dsp\liquid_dsp\asgramf_autoscale_disable(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-137)
@@ -291,14 +291,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278)
+- [`audio.dsp\asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278)
 
   Включить автоматическое масштабирование дисплея на основе оценки минимального уровня шума.
 
   **Форма вызова [`asgramf_autoscale_enable`](../../docs/core_catalog/bindings/audio.lm2#L5278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
+  audio.dsp\liquid_dsp\asgramf_autoscale_enable(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-130)
@@ -311,14 +311,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262)
+- [`audio.dsp\asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`asgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L5262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_copy(input__q)
+  audio.dsp\liquid_dsp\asgramf_copy(input__q)
   ```
 
   <a id="worked-capi_e7d30974669dabfa"></a>
@@ -328,10 +328,10 @@ FFT переводит блок между временным и частотн�
 
   ```lm2
   ReadAsgramfCopy:
-      _q :audio\dsp\liquid_dsp\asgramf
-      return: audio\dsp\liquid_dsp\asgramf
+      _q :audio.dsp\liquid_dsp\asgramf
+      return: audio.dsp\liquid_dsp\asgramf
       run:
-          return: audio\dsp\liquid_dsp\asgramf_copy(_q)
+          return: audio.dsp\liquid_dsp\asgramf_copy(_q)
   ```
 
   При вызове `run` получим значение типа `asgramf`. Его можно передать следующему методу с таким же типом входа.
@@ -346,14 +346,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037)
+- [`audio.dsp\asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037)
 
   Создайте object asgram размером _nfft.
 
   **Форма вызова [`asgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L31037):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_create(input__nfft)
+  audio.dsp\liquid_dsp\asgramf_create(input__nfft)
   ```
 
   **Реализация C:** [asgram.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-54)
@@ -366,14 +366,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284)
+- [`audio.dsp\asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284)
 
   Уничтожить object asgram, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`asgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_destroy(input__q)
+  audio.dsp\liquid_dsp\asgramf_destroy(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-109)
@@ -386,14 +386,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138)
+- [`audio.dsp\asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138)
 
   Вычислить выходные данные спектральной периодограммы из текущего содержимого buffer и вернуть string символов ascii для отображения вместе с пиковым значением и его местоположением на частоте.
 
   **Форма вызова [`asgramf_execute`](../../docs/core_catalog/bindings/audio.lm2#L10138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
+  audio.dsp\liquid_dsp\asgramf_execute(input__q input__ascii input__peakval input__peakfreq)
   ```
 
   **Реализация C:** [asgram.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-209)
@@ -406,14 +406,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290)
+- [`audio.dsp\asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290)
 
   Вычислить выходные данные спектральной периодограммы на основе текущего содержимого buffer и вывести стандартный format на стандартный вывод.
 
   **Форма вызова [`asgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L5290):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_print(input__q)
+  audio.dsp\liquid_dsp\asgramf_print(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-279)
@@ -426,14 +426,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107)
+- [`audio.dsp\asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107)
 
   Поместите один образец в object аграммы, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`asgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L10107):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_push(input__q input__x)
+  audio.dsp\liquid_dsp\asgramf_push(input__q input__x)
   ```
 
   **Реализация C:** [asgram.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-185)
@@ -446,14 +446,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296)
+- [`audio.dsp\asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296)
 
   Сброс внутреннего состояния object аграммы
 
   **Форма вызова [`asgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L5296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_reset(input__q)
+  audio.dsp\liquid_dsp\asgramf_reset(input__q)
   ```
 
   **Реализация C:** [asgram.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-124)
@@ -466,14 +466,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094)
+- [`audio.dsp\asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094)
 
   Установите символы дисплея 10 для выходной string, начиная с самого слабого и заканчивая самым сильным.
 
   **Форма вызова [`asgramf_set_display`](../../docs/core_catalog/bindings/audio.lm2#L10094):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
+  audio.dsp\liquid_dsp\asgramf_set_display(input__q input__ascii)
   ```
 
   **Реализация C:** [asgram.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-166)
@@ -486,14 +486,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121)
+- [`audio.dsp\asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121)
 
   Установите масштаб и offset спектрограммы в формате dB для целей отображения.
 
   **Форма вызова [`asgramf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10121):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
+  audio.dsp\liquid_dsp\asgramf_set_scale(input__q input__ref input__div)
   ```
 
   **Реализация C:** [asgram.proto.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-147)
@@ -506,14 +506,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153)
+- [`audio.dsp\asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153)
 
   Запишите блок образцов в object asgram, выполняя внутренние преобразования по мере необходимости.
 
   **Форма вызова [`asgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L10153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\asgramf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [asgram.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fasgram.proto.c&lang=ru#line-196)
@@ -535,12 +535,12 @@ FFT переводит блок между временным и частотн�
 | `_n`, `_x`, `_y` | Длина преобразования и входной/выходной массивы соответствующего типа. |
 | `_dir`, `_type`, `_flags` | Направление FFT либо тип вещественного преобразования и флаги планирования. |
 
-- [`audio\dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379)
+- [`audio.dsp\fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379)
 
   **Форма вызова [`fft_create_plan`](../../docs/core_catalog/bindings/audio.lm2#L25379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
+  audio.dsp\liquid_dsp\fft_create_plan(input__n input__x input__y input__dir input__flags)
   ```
 
   **Реализация C:** [fft_common.proto.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-123)
@@ -553,12 +553,12 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113)
+- [`audio.dsp\fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113)
 
   **Форма вызова [`fft_create_plan_r2r_1d`](../../docs/core_catalog/bindings/audio.lm2#L25113):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
+  audio.dsp\liquid_dsp\fft_create_plan_r2r_1d(input__n input__x input__y input__type input__flags)
   ```
 
   **Реализация C:** [fft_r2r_1d.proto.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_r2r_1d.proto.c&lang=ru#line-38)
@@ -571,14 +571,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972)
+- [`audio.dsp\fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972)
 
   Уничтожить преобразование и освободить всю внутренне выделенную memory.
 
   **Форма вызова [`fft_destroy_plan`](../../docs/core_catalog/bindings/audio.lm2#L6972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_destroy_plan(input__p)
+  audio.dsp\liquid_dsp\fft_destroy_plan(input__p)
   ```
 
   **Реализация C:** [fft_common.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-162)
@@ -591,14 +591,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978)
+- [`audio.dsp\fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978)
 
   Запустите преобразование в назначенном input buffer и запишите результат в назначенный output buffer.
 
   **Форма вызова [`fft_execute`](../../docs/core_catalog/bindings/audio.lm2#L6978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_execute(input__p)
+  audio.dsp\liquid_dsp\fft_execute(input__p)
   ```
 
   <a id="worked-capi_7f706b2572b7504a"></a>
@@ -607,7 +607,7 @@ FFT переводит блок между временным и частотн�
   Сверим ответ `fft_execute` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\fft_execute(_p), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -622,14 +622,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457)
+- [`audio.dsp\fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457)
 
   Освободите одномерный array, выделенный fft_malloc.
 
   **Форма вызова [`fft_free`](../../docs/core_catalog/bindings/audio.lm2#L28457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_free(input__x)
+  audio.dsp\liquid_dsp\fft_free(input__x)
   ```
 
   **Реализация C:** [fft_common.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-112)
@@ -642,14 +642,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973)
+- [`audio.dsp\fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973)
 
   Выделите одномерный array, аналогичный обычному malloc. Реализация может внутренне выравнивать выделенную memory для поддержки некоторых оптимизаций. Используйте результат в качестве argument входного или выходного array для одного из method fft_create*. Как и в случае с обычным malloc, результат должен быть приведен к правильному type. memory, выделенная этой function, должна быть освобождена fft_free, а не обычным свободным.
 
   **Форма вызова [`fft_malloc`](../../docs/core_catalog/bindings/audio.lm2#L30973):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_malloc(input__n)
+  audio.dsp\liquid_dsp\fft_malloc(input__n)
   ```
 
   **Реализация C:** [fft_common.proto.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-105)
@@ -662,14 +662,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985)
+- [`audio.dsp\fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985)
 
   Вывести план преобразования и внутреннюю стратегию на стандартный вывод. Сюда входит информация о стратегии вычисления больших преобразований со многими простыми множителями или с большими простыми множителями.
 
   **Форма вызова [`fft_print_plan`](../../docs/core_catalog/bindings/audio.lm2#L6985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_print_plan(input__p)
+  audio.dsp\liquid_dsp\fft_print_plan(input__p)
   ```
 
   **Реализация C:** [fft_common.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-203)
@@ -682,14 +682,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129)
+- [`audio.dsp\fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129)
 
   Выполнить n-точечный реальный одномерный план распределения FFT внутри _nfft : размер fft
 
   **Форма вызова [`fft_r2r_1d_run`](../../docs/core_catalog/bindings/audio.lm2#L25129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
+  audio.dsp\liquid_dsp\fft_r2r_1d_run(input__n input__x input__y input__type input__flags)
   ```
 
   **Реализация C:** [fft_common.proto.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-326)
@@ -702,14 +702,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395)
+- [`audio.dsp\fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395)
 
   Выполнить внутренний план распределения n-точек FFT _nfft : размер fft
 
   **Форма вызова [`fft_run`](../../docs/core_catalog/bindings/audio.lm2#L25395):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
+  audio.dsp\liquid_dsp\fft_run(input__n input__x input__y input__dir input__flags)
   ```
 
   **Реализация C:** [fft_common.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-303)
@@ -722,14 +722,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106)
+- [`audio.dsp\fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106)
 
   Выполните сдвиг _n-точки FFT за время O(n) и memory O(1).
 
   **Форма вызова [`fft_shift`](../../docs/core_catalog/bindings/audio.lm2#L21106):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fft_shift(input__x input__n)
+  audio.dsp\liquid_dsp\fft_shift(input__x input__n)
   ```
 
   **Реализация C:** [fft_common.proto.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Ffft_common.proto.c&lang=ru#line-344)
@@ -742,14 +742,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504)
+- [`audio.dsp\liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504)
 
   Если вы используете библиотеку fftw (и не переопределены в конфигурации), очистите постоянные данные планировщика. Это необходимо делать вне каких-либо method, поскольку fftw использует *статическую memory* в своем планировщике, которую невозможно очистить, если какая-либо другая function или method в вызывающем процессе создает или использует план fftw.
 
   **Форма вызова [`liquid_fftwf_cleanup_wrapper`](../../docs/core_catalog/bindings/audio.lm2#L27504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
+  audio.dsp\liquid_dsp\liquid_fftwf_cleanup_wrapper()
   ```
 
   <details>
@@ -779,14 +779,14 @@ FFT переводит блок между временным и частотн�
 | `_x`, `_y`, `_n` | Блоки входа и выхода по `_n` отсчётов; `_n` выбирается при создании FFT-фильтра. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843)
+- [`audio.dsp\fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`fftfilt_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6843):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_copy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-101)
@@ -799,14 +799,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495)
+- [`audio.dsp\fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495)
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
   **Форма вызова [`fftfilt_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L21495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_cccf_create(input__h input__h_len input__n)
   ```
 
   **Реализация C:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-53)
@@ -819,14 +819,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853)
+- [`audio.dsp\fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`fftfilt_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6853):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-131)
@@ -839,14 +839,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202)
+- [`audio.dsp\fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202)
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`fftfilt_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_cccf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-194)
@@ -859,14 +859,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875)
+- [`audio.dsp\fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875)
 
   Получить длину внутренних коэффициентов object фильтра
 
   **Форма вызова [`fftfilt_cccf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6875):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_get_length(input__q)
   ```
 
   <a id="worked-capi_e3b5ffac48ce8642"></a>
@@ -875,7 +875,7 @@ FFT переводит блок между временным и частотн�
   Сравним результат `fftfilt_cccf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\fftfilt_cccf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -891,14 +891,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187)
+- [`audio.dsp\fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-182)
@@ -911,14 +911,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859)
+- [`audio.dsp\fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`fftfilt_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_print(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-161)
@@ -931,14 +931,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865)
+- [`audio.dsp\fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`fftfilt_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6865):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_cccf_reset(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-150)
@@ -951,14 +951,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174)
+- [`audio.dsp\fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-173)
@@ -971,14 +971,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886)
+- [`audio.dsp\fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`fftfilt_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6886):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_copy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-101)
@@ -991,14 +991,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796)
+- [`audio.dsp\fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796)
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
   **Форма вызова [`fftfilt_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L19796):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_crcf_create(input__h input__h_len input__n)
   ```
 
   **Реализация C:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-53)
@@ -1011,14 +1011,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896)
+- [`audio.dsp\fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`fftfilt_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6896):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-131)
@@ -1031,14 +1031,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243)
+- [`audio.dsp\fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243)
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`fftfilt_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12243):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_crcf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-194)
@@ -1051,14 +1051,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918)
+- [`audio.dsp\fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918)
 
   Получить длину внутренних коэффициентов object фильтра
 
   **Форма вызова [`fftfilt_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6918):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_get_length(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-257)
@@ -1071,14 +1071,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228)
+- [`audio.dsp\fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_crcf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-182)
@@ -1091,14 +1091,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902)
+- [`audio.dsp\fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`fftfilt_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L6902):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_print(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-161)
@@ -1111,14 +1111,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908)
+- [`audio.dsp\fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`fftfilt_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6908):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_crcf_reset(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-150)
@@ -1131,14 +1131,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215)
+- [`audio.dsp\fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12215):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_crcf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-173)
@@ -1151,14 +1151,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929)
+- [`audio.dsp\fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`fftfilt_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_copy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-101)
@@ -1171,14 +1171,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809)
+- [`audio.dsp\fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809)
 
   Создайте фильтр FIR на основе FFT с использованием внешних коэффициентов.
 
   **Форма вызова [`fftfilt_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L19809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_create(input__h input__h_len input__n)
   ```
 
   **Реализация C:** [fftfilt.proto.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-53)
@@ -1191,14 +1191,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939)
+- [`audio.dsp\fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939)
 
   Уничтожить object фильтра и освободить всю внутреннюю memory.
 
   **Форма вызова [`fftfilt_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_destroy(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-131)
@@ -1211,14 +1211,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284)
+- [`audio.dsp\fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284)
 
   Выполнить фильтр на внутреннем buffer и коэффициентах, заданных блоком входных выборок; разрешена операция на месте (_x и _y могут указывать на одно и то же место в memory)
 
   **Форма вызова [`fftfilt_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L12284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_execute(input__q input__x input__y)
   ```
 
   **Реализация C:** [fftfilt.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-194)
@@ -1231,14 +1231,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961)
+- [`audio.dsp\fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961)
 
   Получить длину внутренних коэффициентов object фильтра
 
   **Форма вызова [`fftfilt_rrrf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L6961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_get_length(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-257)
@@ -1251,14 +1251,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269)
+- [`audio.dsp\fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269)
 
   Получите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L12269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-182)
@@ -1271,14 +1271,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945)
+- [`audio.dsp\fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945)
 
   Вывести информацию об object фильтра на стандартный вывод
 
   **Форма вызова [`fftfilt_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L6945):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_print(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-161)
@@ -1291,14 +1291,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951)
+- [`audio.dsp\fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951)
 
   Сбросить внутренний buffer object фильтра
 
   **Форма вызова [`fftfilt_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6951):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_reset(input__q)
   ```
 
   **Реализация C:** [fftfilt.proto.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-150)
@@ -1311,14 +1311,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256)
+- [`audio.dsp\fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256)
 
   Установите выходное масштабирование для фильтра
 
   **Форма вызова [`fftfilt_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L12256):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\fftfilt_rrrf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [fftfilt.proto.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Ffftfilt.proto.c&lang=ru#line-173)
@@ -1344,14 +1344,14 @@ FFT переводит блок между временным и частотн�
 | `_freq`, `_rate` | Центральная частота и частота дискретизации для подписей шкалы. |
 | `_filename` | Параметры вывода спектрограммы: имя файла, команды оформления, размер изображения и число сохраняемых временных срезов. |
 
-- [`audio\dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402)
+- [`audio.dsp\spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402)
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
   **Форма вызова [`spgramcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29402):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_clear(input__q)
+  audio.dsp\liquid_dsp\spgramcf_clear(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-230)
@@ -1364,14 +1364,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380)
+- [`audio.dsp\spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`spgramcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_copy(input__q)
+  audio.dsp\liquid_dsp\spgramcf_copy(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-172)
@@ -1384,14 +1384,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857)
+- [`audio.dsp\spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857)
 
   Создать object spgram, полностью определенный
 
   **Форма вызова [`spgramcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
+  audio.dsp\liquid_dsp\spgramcf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   **Реализация C:** [spgram.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-80)
@@ -1404,14 +1404,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048)
+- [`audio.dsp\spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048)
 
   Создайте object программы по умолчанию определенного размера преобразования, используя окно Кайзера-Бесселя (LIQUID_WINDOW_KAISER), длину окна, равную _nfft/2, и задержку _nfft/4.
 
   **Форма вызова [`spgramcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_create_default(input__nfft)
+  audio.dsp\liquid_dsp\spgramcf_create_default(input__nfft)
   ```
 
   **Реализация C:** [spgram.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-162)
@@ -1424,14 +1424,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409)
+- [`audio.dsp\spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409)
 
   Уничтожить object spgram, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`spgramcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29409):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_destroy(input__q)
+  audio.dsp\liquid_dsp\spgramcf_destroy(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-210)
@@ -1444,14 +1444,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487)
+- [`audio.dsp\spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487)
 
   Оцените спектр входного сигнала (для удобства создайте временный object).
 
   **Форма вызова [`spgramcf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
+  audio.dsp\liquid_dsp\spgramcf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-545)
@@ -1464,14 +1464,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344)
+- [`audio.dsp\spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344)
 
   Экспортировать отдельный файл gnuplot для построения выходного спектра, возвращая 0 в случае успеха и все, кроме 0 в случае неудачи.
 
   **Форма вызова [`spgramcf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23344):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
+  audio.dsp\liquid_dsp\spgramcf_export_gnuplot(input__q input__filename)
   ```
 
   **Реализация C:** [spgram.proto.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-486)
@@ -1484,14 +1484,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391)
+- [`audio.dsp\spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391)
 
   Получите полосу пропускания фильтра для накопления независимых выходных значений квадрата величины преобразования.
 
   **Форма вызова [`spgramcf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29391):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_alpha(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_alpha(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-363)
@@ -1504,14 +1504,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442)
+- [`audio.dsp\spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442)
 
   Получить задержку между преобразованиями
 
   **Форма вызова [`spgramcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29442):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_delay(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-327)
@@ -1524,14 +1524,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449)
+- [`audio.dsp\spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449)
 
   Получить размер преобразования (FFT)
 
   **Форма вызова [`spgramcf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29449):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_nfft(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_nfft(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-315)
@@ -1544,14 +1544,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467)
+- [`audio.dsp\spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467)
 
   Получить количество образцов, обработанных с момента сброса
 
   **Форма вызова [`spgramcf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29467):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_samples(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-339)
@@ -1564,14 +1564,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474)
+- [`audio.dsp\spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474)
 
   Получить количество образцов, обработанных с момента создания object.
 
   **Форма вызова [`spgramcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_samples_total(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-345)
@@ -1584,14 +1584,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481)
+- [`audio.dsp\spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481)
 
   Получить количество преобразований, обработанных с момента сброса
 
   **Форма вызова [`spgramcf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_transforms(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-351)
@@ -1604,14 +1604,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488)
+- [`audio.dsp\spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488)
 
   Получить количество преобразований, обработанных с момента создания object.
 
   **Форма вызова [`spgramcf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29488):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_num_transforms_total(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-357)
@@ -1624,14 +1624,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412)
+- [`audio.dsp\spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412)
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT в dB) из текущего содержимого buffer
 
   **Форма вызова [`spgramcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23412):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramcf_get_psd(input__q input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-468)
@@ -1644,14 +1644,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419)
+- [`audio.dsp\spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419)
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT, линейные) из текущего содержимого buffer
 
   **Форма вызова [`spgramcf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23419):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramcf_get_psd_mag(input__q input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-448)
@@ -1664,14 +1664,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456)
+- [`audio.dsp\spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456)
 
   Получить длину входного окна сужения
 
   **Форма вызова [`spgramcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29456):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_window_len(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-321)
@@ -1684,14 +1684,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416)
+- [`audio.dsp\spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416)
 
   Получите type окна, используемый для спектральной оценки
 
   **Форма вызова [`spgramcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spgramcf_get_wtype(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-333)
@@ -1704,14 +1704,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423)
+- [`audio.dsp\spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423)
 
   Распечатать внутреннее состояние object на стандартный вывод
 
   **Форма вызова [`spgramcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29423):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_print(input__q)
+  audio.dsp\liquid_dsp\spgramcf_print(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-264)
@@ -1724,14 +1724,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399)
+- [`audio.dsp\spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399)
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spgramcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spgramcf_push(input__q input__x)
   ```
 
   **Реализация C:** [spgram.proto.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-371)
@@ -1744,14 +1744,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431)
+- [`audio.dsp\spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431)
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
   **Форма вызова [`spgramcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_reset(input__q)
+  audio.dsp\liquid_dsp\spgramcf_reset(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-249)
@@ -1764,14 +1764,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360)
+- [`audio.dsp\spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360)
 
   Установите полосу пропускания фильтра для накопления независимых выходных сигналов преобразования в квадрате величины.
 
   **Форма вызова [`spgramcf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
+  audio.dsp\liquid_dsp\spgramcf_set_alpha(input__q input__alpha)
   ```
 
   <details>
@@ -1791,14 +1791,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373)
+- [`audio.dsp\spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373)
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spgramcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spgramcf_set_freq(input__q input__freq)
   ```
 
   **Реализация C:** [spgram.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-295)
@@ -1811,14 +1811,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386)
+- [`audio.dsp\spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386)
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spgramcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23386):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spgramcf_set_rate(input__q input__rate)
   ```
 
   **Реализация C:** [spgram.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-303)
@@ -1831,14 +1831,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434)
+- [`audio.dsp\spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434)
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spgramcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23434):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spgramcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [spgram.proto.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-396)
@@ -1851,14 +1851,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522)
+- [`audio.dsp\spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522)
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
   **Форма вызова [`spgramf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_clear(input__q)
+  audio.dsp\liquid_dsp\spgramf_clear(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-230)
@@ -1871,14 +1871,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500)
+- [`audio.dsp\spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`spgramf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_copy(input__q)
+  audio.dsp\liquid_dsp\spgramf_copy(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-172)
@@ -1891,14 +1891,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872)
+- [`audio.dsp\spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872)
 
   Создать object spgram, полностью определенный
 
   **Форма вызова [`spgramf_create`](../../docs/core_catalog/bindings/audio.lm2#L24872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
+  audio.dsp\liquid_dsp\spgramf_create(input__nfft input__wtype input__window_len input__delay)
   ```
 
   **Реализация C:** [spgram.proto.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-80)
@@ -1911,14 +1911,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059)
+- [`audio.dsp\spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059)
 
   Создайте object программы по умолчанию определенного размера преобразования, используя окно Кайзера-Бесселя (LIQUID_WINDOW_KAISER), длину окна, равную _nfft/2, и задержку _nfft/4.
 
   **Форма вызова [`spgramf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_create_default(input__nfft)
+  audio.dsp\liquid_dsp\spgramf_create_default(input__nfft)
   ```
 
   **Реализация C:** [spgram.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-162)
@@ -1931,14 +1931,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529)
+- [`audio.dsp\spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529)
 
   Уничтожить object spgram, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`spgramf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29529):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_destroy(input__q)
+  audio.dsp\liquid_dsp\spgramf_destroy(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-210)
@@ -1951,14 +1951,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237)
+- [`audio.dsp\spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237)
 
   Оцените спектр входного сигнала (для удобства создайте временный object).
 
   **Форма вызова [`spgramf_estimate_psd`](../../docs/core_catalog/bindings/audio.lm2#L25237):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
+  audio.dsp\liquid_dsp\spgramf_estimate_psd(input__nfft input__x input__n input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-545)
@@ -1971,14 +1971,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448)
+- [`audio.dsp\spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448)
 
   Экспортировать отдельный файл gnuplot для построения выходного спектра, возвращая 0 в случае успеха и все, кроме 0 в случае неудачи.
 
   **Форма вызова [`spgramf_export_gnuplot`](../../docs/core_catalog/bindings/audio.lm2#L23448):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
+  audio.dsp\liquid_dsp\spgramf_export_gnuplot(input__q input__filename)
   ```
 
   **Реализация C:** [spgram.proto.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-486)
@@ -1991,14 +1991,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511)
+- [`audio.dsp\spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511)
 
   Получите полосу пропускания фильтра для накопления независимых выходных значений квадрата величины преобразования.
 
   **Форма вызова [`spgramf_get_alpha`](../../docs/core_catalog/bindings/audio.lm2#L29511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_alpha(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_alpha(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-363)
@@ -2011,14 +2011,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562)
+- [`audio.dsp\spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562)
 
   Получить задержку между преобразованиями
 
   **Форма вызова [`spgramf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_delay(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-327)
@@ -2031,14 +2031,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569)
+- [`audio.dsp\spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569)
 
   Получить размер преобразования (FFT)
 
   **Форма вызова [`spgramf_get_nfft`](../../docs/core_catalog/bindings/audio.lm2#L29569):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_nfft(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_nfft(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-315)
@@ -2051,14 +2051,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587)
+- [`audio.dsp\spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587)
 
   Получить количество образцов, обработанных с момента сброса
 
   **Форма вызова [`spgramf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L29587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_samples(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-339)
@@ -2071,14 +2071,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594)
+- [`audio.dsp\spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594)
 
   Получить количество образцов, обработанных с момента создания object.
 
   **Форма вызова [`spgramf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29594):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_samples_total(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-345)
@@ -2091,14 +2091,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601)
+- [`audio.dsp\spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601)
 
   Получить количество преобразований, обработанных с момента сброса
 
   **Форма вызова [`spgramf_get_num_transforms`](../../docs/core_catalog/bindings/audio.lm2#L29601):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_transforms(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-351)
@@ -2111,14 +2111,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608)
+- [`audio.dsp\spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608)
 
   Получить количество преобразований, обработанных с момента создания object.
 
   **Форма вызова [`spgramf_get_num_transforms_total`](../../docs/core_catalog/bindings/audio.lm2#L29608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_num_transforms_total(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-357)
@@ -2131,14 +2131,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515)
+- [`audio.dsp\spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515)
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT в dB) из текущего содержимого buffer
 
   **Форма вызова [`spgramf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L23515):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramf_get_psd(input__q input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-468)
@@ -2151,14 +2151,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522)
+- [`audio.dsp\spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522)
 
   Вычислить выходные данные спектральной периодограммы (значения со сдвигом FFT, линейные) из текущего содержимого buffer
 
   **Форма вызова [`spgramf_get_psd_mag`](../../docs/core_catalog/bindings/audio.lm2#L23522):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
+  audio.dsp\liquid_dsp\spgramf_get_psd_mag(input__q input__psd)
   ```
 
   **Реализация C:** [spgram.proto.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-448)
@@ -2171,14 +2171,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576)
+- [`audio.dsp\spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576)
 
   Получить длину входного окна сужения
 
   **Форма вызова [`spgramf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_window_len(input__q)
   ```
 
   <a id="worked-capi_38f904b866f1a039"></a>
@@ -2187,7 +2187,7 @@ FFT переводит блок между временным и частотн�
   Сравним результат `spgramf_get_window_len` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\spgramf_get_window_len(_q)
+  measured :uint audio.dsp\liquid_dsp\spgramf_get_window_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2203,14 +2203,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536)
+- [`audio.dsp\spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536)
 
   Получите type окна, используемый для спектральной оценки
 
   **Форма вызова [`spgramf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29536):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spgramf_get_wtype(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-333)
@@ -2223,14 +2223,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543)
+- [`audio.dsp\spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543)
 
   Распечатать внутреннее состояние object на стандартный вывод
 
   **Форма вызова [`spgramf_print`](../../docs/core_catalog/bindings/audio.lm2#L29543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_print(input__q)
+  audio.dsp\liquid_dsp\spgramf_print(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-264)
@@ -2243,14 +2243,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502)
+- [`audio.dsp\spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502)
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spgramf_push`](../../docs/core_catalog/bindings/audio.lm2#L23502):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spgramf_push(input__q input__x)
   ```
 
   **Реализация C:** [spgram.proto.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-371)
@@ -2263,14 +2263,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551)
+- [`audio.dsp\spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551)
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
   **Форма вызова [`spgramf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29551):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_reset(input__q)
+  audio.dsp\liquid_dsp\spgramf_reset(input__q)
   ```
 
   **Реализация C:** [spgram.proto.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-249)
@@ -2283,14 +2283,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464)
+- [`audio.dsp\spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464)
 
   Установите полосу пропускания фильтра для накопления независимых выходных сигналов преобразования в квадрате величины.
 
   **Форма вызова [`spgramf_set_alpha`](../../docs/core_catalog/bindings/audio.lm2#L23464):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
+  audio.dsp\liquid_dsp\spgramf_set_alpha(input__q input__alpha)
   ```
 
   <details>
@@ -2310,14 +2310,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477)
+- [`audio.dsp\spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477)
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spgramf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spgramf_set_freq(input__q input__freq)
   ```
 
   **Реализация C:** [spgram.proto.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-295)
@@ -2330,14 +2330,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490)
+- [`audio.dsp\spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490)
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spgramf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23490):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spgramf_set_rate(input__q input__rate)
   ```
 
   **Реализация C:** [spgram.proto.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-303)
@@ -2350,14 +2350,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537)
+- [`audio.dsp\spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537)
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spgramf_write`](../../docs/core_catalog/bindings/audio.lm2#L23537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spgramf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [spgram.proto.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspgram.proto.c&lang=ru#line-396)
@@ -2381,14 +2381,14 @@ FFT переводит блок между временным и частотн�
 | `_freq`, `_rate` | Центральная частота и частота дискретизации для подписей шкалы. |
 | `_base`, `_commands`, `_width`, `_height`, `_time` | Параметры вывода спектрограммы: имя файла, команды оформления, размер изображения и число сохраняемых временных срезов. |
 
-- [`audio\dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639)
+- [`audio.dsp\spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639)
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
   **Форма вызова [`spwaterfallcf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_clear(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_clear(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-178)
@@ -2401,14 +2401,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619)
+- [`audio.dsp\spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`spwaterfallcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_copy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_copy(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-134)
@@ -2421,14 +2421,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889)
+- [`audio.dsp\spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889)
 
   Создать object spwaterfall, полностью определенный
 
   **Форма вызова [`spwaterfallcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
+  audio.dsp\liquid_dsp\spwaterfallcf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-73)
@@ -2441,14 +2441,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006)
+- [`audio.dsp\spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006)
 
   Создать object spwaterfall по умолчанию (окно Кайзера-Бесселя)
 
   **Форма вызова [`spwaterfallcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31006):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
+  audio.dsp\liquid_dsp\spwaterfallcf_create_default(input__nfft input__time)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-122)
@@ -2461,14 +2461,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645)
+- [`audio.dsp\spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645)
 
   Уничтожить object spwaterfall, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`spwaterfallcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29645):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_destroy(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-162)
@@ -2481,14 +2481,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550)
+- [`audio.dsp\spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550)
 
   Экспорт набора файлов для печати
 
   **Форма вызова [`spwaterfallcf_export`](../../docs/core_catalog/bindings/audio.lm2#L23550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
+  audio.dsp\liquid_dsp\spwaterfallcf_export(input__q input__base)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-331)
@@ -2501,14 +2501,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674)
+- [`audio.dsp\spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674)
 
   Получите задержку между преобразованиями, используемыми в спектральной оценке
 
   **Форма вызова [`spwaterfallcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29674):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_delay(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-227)
@@ -2521,14 +2521,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680)
+- [`audio.dsp\spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680)
 
   Получить размер FFT (столбцы в выходных данных PSD)
 
   **Форма вызова [`spwaterfallcf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29680):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_freq(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-209)
@@ -2541,14 +2541,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702)
+- [`audio.dsp\spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702)
 
   Получить количество образцов, обработанных с момента создания object.
 
   **Форма вызова [`spwaterfallcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29702):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_samples_total(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-203)
@@ -2561,14 +2561,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686)
+- [`audio.dsp\spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686)
 
   Получить количество накопленных FFT (строки в выводе PSD)
 
   **Форма вызова [`spwaterfallcf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29686):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_num_time(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-215)
@@ -2581,14 +2581,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629)
+- [`audio.dsp\spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629)
 
   Получите спектральную плотность мощности (PSD), размер: nfft x time.
 
   **Форма вызова [`spwaterfallcf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_psd(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-239)
@@ -2601,14 +2601,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692)
+- [`audio.dsp\spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692)
 
   Получите длину окна, используемую в спектральной оценке
 
   **Форма вызова [`spwaterfallcf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_window_len(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-221)
@@ -2621,14 +2621,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651)
+- [`audio.dsp\spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651)
 
   Получить type окна, используемый в спектральной оценке
 
   **Форма вызова [`spwaterfallcf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_get_wtype(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-233)
@@ -2641,14 +2641,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657)
+- [`audio.dsp\spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657)
 
   Распечатать внутреннее состояние object на стандартный вывод
 
   **Форма вызова [`spwaterfallcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_print(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_print(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-196)
@@ -2661,14 +2661,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602)
+- [`audio.dsp\spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602)
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spwaterfallcf_push`](../../docs/core_catalog/bindings/audio.lm2#L23602):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spwaterfallcf_push(input__q input__x)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-302)
@@ -2681,14 +2681,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664)
+- [`audio.dsp\spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664)
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
   **Форма вызова [`spwaterfallcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_reset(input__q)
+  audio.dsp\liquid_dsp\spwaterfallcf_reset(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-187)
@@ -2701,14 +2701,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562)
+- [`audio.dsp\spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562)
 
   Установите команды для выполнения непосредственно перед оператором 'plot'.
 
   **Форма вызова [`spwaterfallcf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_commands(input__q input__commands)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-275)
@@ -2721,14 +2721,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631)
+- [`audio.dsp\spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631)
 
   Установите размер холста. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallcf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23631):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_dims(input__q input__width input__height)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-265)
@@ -2741,14 +2741,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576)
+- [`audio.dsp\spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576)
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallcf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_freq(input__q input__freq)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-245)
@@ -2761,14 +2761,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589)
+- [`audio.dsp\spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589)
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23589):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spwaterfallcf_set_rate(input__q input__rate)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-253)
@@ -2781,14 +2781,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617)
+- [`audio.dsp\spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617)
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spwaterfallcf_write`](../../docs/core_catalog/bindings/audio.lm2#L23617):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spwaterfallcf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-317)
@@ -2801,14 +2801,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733)
+- [`audio.dsp\spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733)
 
   Очищает внутреннее состояние object, но не внутренний buffer.
 
   **Форма вызова [`spwaterfallf_clear`](../../docs/core_catalog/bindings/audio.lm2#L29733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_clear(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_clear(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-178)
@@ -2821,14 +2821,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713)
+- [`audio.dsp\spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`spwaterfallf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_copy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_copy(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-134)
@@ -2841,14 +2841,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905)
+- [`audio.dsp\spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905)
 
   Создать object spwaterfall, полностью определенный
 
   **Форма вызова [`spwaterfallf_create`](../../docs/core_catalog/bindings/audio.lm2#L24905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
+  audio.dsp\liquid_dsp\spwaterfallf_create(input__nfft input__wtype input__window_len input__delay input__time)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-73)
@@ -2861,14 +2861,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017)
+- [`audio.dsp\spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017)
 
   Создать object spwaterfall по умолчанию (окно Кайзера-Бесселя)
 
   **Форма вызова [`spwaterfallf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L31017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
+  audio.dsp\liquid_dsp\spwaterfallf_create_default(input__nfft input__time)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-122)
@@ -2881,14 +2881,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739)
+- [`audio.dsp\spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739)
 
   Уничтожить object spwaterfall, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`spwaterfallf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_destroy(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_destroy(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-162)
@@ -2901,14 +2901,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644)
+- [`audio.dsp\spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644)
 
   Экспорт набора файлов для печати
 
   **Форма вызова [`spwaterfallf_export`](../../docs/core_catalog/bindings/audio.lm2#L23644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
+  audio.dsp\liquid_dsp\spwaterfallf_export(input__q input__base)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-331)
@@ -2921,14 +2921,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768)
+- [`audio.dsp\spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768)
 
   Получите задержку между преобразованиями, используемыми в спектральной оценке
 
   **Форма вызова [`spwaterfallf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29768):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_delay(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-227)
@@ -2941,14 +2941,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774)
+- [`audio.dsp\spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774)
 
   Получить размер FFT (столбцы в выходных данных PSD)
 
   **Форма вызова [`spwaterfallf_get_num_freq`](../../docs/core_catalog/bindings/audio.lm2#L29774):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_freq(input__q)
   ```
 
   <a id="worked-capi_b0db5670f139b53f"></a>
@@ -2957,7 +2957,7 @@ FFT переводит блок между временным и частотн�
   Сравним результат `spwaterfallf_get_num_freq` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
+  measured :uint audio.dsp\liquid_dsp\spwaterfallf_get_num_freq(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2973,14 +2973,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796)
+- [`audio.dsp\spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796)
 
   Получить количество образцов, обработанных с момента создания object.
 
   **Форма вызова [`spwaterfallf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29796):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_samples_total(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-203)
@@ -2993,14 +2993,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780)
+- [`audio.dsp\spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780)
 
   Получить количество накопленных FFT (строки в выводе PSD)
 
   **Форма вызова [`spwaterfallf_get_num_time`](../../docs/core_catalog/bindings/audio.lm2#L29780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_num_time(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-215)
@@ -3013,14 +3013,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723)
+- [`audio.dsp\spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723)
 
   Получите спектральную плотность мощности (PSD), размер: nfft x time.
 
   **Форма вызова [`spwaterfallf_get_psd`](../../docs/core_catalog/bindings/audio.lm2#L29723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_psd(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-239)
@@ -3033,14 +3033,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786)
+- [`audio.dsp\spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786)
 
   Получите длину окна, используемую в спектральной оценке
 
   **Форма вызова [`spwaterfallf_get_window_len`](../../docs/core_catalog/bindings/audio.lm2#L29786):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_window_len(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-221)
@@ -3053,14 +3053,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745)
+- [`audio.dsp\spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745)
 
   Получить type окна, используемый в спектральной оценке
 
   **Форма вызова [`spwaterfallf_get_wtype`](../../docs/core_catalog/bindings/audio.lm2#L29745):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_get_wtype(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-233)
@@ -3073,14 +3073,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751)
+- [`audio.dsp\spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751)
 
   Распечатать внутреннее состояние object на стандартный вывод
 
   **Форма вызова [`spwaterfallf_print`](../../docs/core_catalog/bindings/audio.lm2#L29751):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_print(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_print(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-196)
@@ -3093,14 +3093,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695)
+- [`audio.dsp\spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695)
 
   Вставьте один образец в object, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spwaterfallf_push`](../../docs/core_catalog/bindings/audio.lm2#L23695):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
+  audio.dsp\liquid_dsp\spwaterfallf_push(input__q input__x)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-302)
@@ -3113,14 +3113,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758)
+- [`audio.dsp\spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758)
 
   Полностью верните object в исходное состояние. Это эффективно выполняет методclear(), а затем сбрасывает внутренний buffer.
 
   **Форма вызова [`spwaterfallf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29758):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_reset(input__q)
+  audio.dsp\liquid_dsp\spwaterfallf_reset(input__q)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-187)
@@ -3133,14 +3133,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656)
+- [`audio.dsp\spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656)
 
   Установите команды для выполнения непосредственно перед оператором 'plot'.
 
   **Форма вызова [`spwaterfallf_set_commands`](../../docs/core_catalog/bindings/audio.lm2#L23656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
+  audio.dsp\liquid_dsp\spwaterfallf_set_commands(input__q input__commands)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-275)
@@ -3153,14 +3153,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724)
+- [`audio.dsp\spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724)
 
   Установите размер холста. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallf_set_dims`](../../docs/core_catalog/bindings/audio.lm2#L23724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
+  audio.dsp\liquid_dsp\spwaterfallf_set_dims(input__q input__width input__height)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-265)
@@ -3173,14 +3173,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670)
+- [`audio.dsp\spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670)
 
   Установите центральную частоту принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallf_set_freq`](../../docs/core_catalog/bindings/audio.lm2#L23670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
+  audio.dsp\liquid_dsp\spwaterfallf_set_freq(input__q input__freq)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-245)
@@ -3193,14 +3193,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683)
+- [`audio.dsp\spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683)
 
   Установите частоту дискретизации (частоту) принимаемого сигнала. Это предназначено только для отображения при создании выходного изображения.
 
   **Форма вызова [`spwaterfallf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L23683):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\spwaterfallf_set_rate(input__q input__rate)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-253)
@@ -3213,14 +3213,14 @@ FFT переводит блок между временным и частотн�
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710)
+- [`audio.dsp\spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710)
 
   Запишите в object блок образцов, при необходимости выполнив внутреннее преобразование.
 
   **Форма вызова [`spwaterfallf_write`](../../docs/core_catalog/bindings/audio.lm2#L23710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
+  audio.dsp\liquid_dsp\spwaterfallf_write(input__q input__x input__n)
   ```
 
   **Реализация C:** [spwaterfall.proto.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffft%2Fsrc%2Fspwaterfall.proto.c&lang=ru#line-317)

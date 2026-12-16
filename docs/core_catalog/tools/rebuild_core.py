@@ -21,6 +21,7 @@ from normalize_lmx_closers import normalize_text
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from selfbuild_signatures import read_signatures, write_signatures
 from lmx_declarations import single, inspection_line
+from package_notation import package_path
 
 LIB = Path('docs/spec/patterns/LMX_Fn_Receivers')
 
@@ -312,7 +313,7 @@ def main():
     for row in original:
         for variant in row['variants']:
             package=package_for(row,variant); source=LIB/variant['source']; contract=variant.get('implementation_contract',{})
-            record=dict(name=row['name'],family=variant['family'],package=package,path=package+'\\'+row['name'],
+            record=dict(name=row['name'],family=variant['family'],package=package,path=package_path(package+'\\'+row['name']),
                         signature=row['signature'],target=variant['api'],operandTarget=variant['operand']['target'],
                         source=str(source),sourceLine=source_line(project,source,variant['api']),
                         sourceSha256=hashlib.sha256((project/source).read_bytes()).hexdigest(),

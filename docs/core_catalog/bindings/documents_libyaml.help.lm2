@@ -33,15 +33,15 @@ C99Help_documents_libyaml:
     ---
     Fixture:
         entry :[]char "capi_1a91736824a0826b"
-        adapter :[]char "document\\config\\yaml_get_max_nest_level"
-        call :[]char "document\\config\\yaml_get_max_nest_level"
+        adapter :[]char "document.config\\yaml_get_max_nest_level"
+        call :[]char "document.config\\yaml_get_max_nest_level"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: document\config\yaml_get_max_nest_level()
+                return: document.config\yaml_get_max_nest_level()
     ---
     Tests:
         file :[]char "documents_libyaml.help.lm2"

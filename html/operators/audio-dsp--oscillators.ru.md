@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Осциллятор хранит фазу и частоту и выдаёт следующий отсчёт или блок. NCO также смешивает входной сигнал с собственной фазой; генераторы потоков собирают последовательности символов и несколько источников.
 
@@ -28,12 +28,12 @@
 | `_eta`, `_sig`, `_nstd` | Среднее и стандартное отклонение нормального распределения; `_nstd` — стандартное отклонение добавляемого шума. |
 | `_alpha`, `_beta`, `_gamma`, `_g`, `_lambda`, `_m`, `_omega`, `_K` | Параметры выбранного распределения: Gamma/Weibull, интенсивность exponential, форма/мощность Nakagami или коэффициент Rice. |
 
-- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985)
+- [`audio.dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985)
 
   **Форма вызова [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\awgn(input__x input__nstd)
+  audio.dsp\liquid_dsp\awgn(input__x input__nstd)
   ```
 
   **Реализация C:** [randn.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-50)
@@ -46,12 +46,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693)
+- [`audio.dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693)
 
   **Форма вызова [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
+  audio.dsp\liquid_dsp\cawgn(input__x input__nstd)
   ```
 
   **Реализация C:** [randn.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-79)
@@ -64,12 +64,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578)
+- [`audio.dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578)
 
   **Форма вызова [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crandnf(input__y)
+  audio.dsp\liquid_dsp\crandnf(input__y)
   ```
 
   **Реализация C:** [randn.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-56)
@@ -82,14 +82,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056)
+- [`audio.dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056)
 
   Экспонента f(x) = лямбда exp{ -lambda x } где лямбда = parameter распространения, лямбда > 0 x >= 0
 
   **Форма вызова [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf(input__lambda)
+  audio.dsp\liquid_dsp\randexpf(input__lambda)
   ```
 
   <a id="worked-capi_542b5682a7c3cd08"></a>
@@ -99,7 +99,7 @@
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\randexpf(_lambda)
+      observed := audio.dsp\liquid_dsp\randexpf(_lambda)
       difference := observed - reference
   ```
 
@@ -122,14 +122,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340)
+- [`audio.dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340)
 
   Кумулятивная function распределения экспоненциальных случайных чисел
 
   **Форма вызова [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
+  audio.dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
   ```
 
   **Реализация C:** [randexp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=ru#line-69)
@@ -142,14 +142,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347)
+- [`audio.dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347)
 
   Экспоненциальная function распределения вероятностей случайных чисел
 
   **Форма вызова [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
+  audio.dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
   ```
 
   **Реализация C:** [randexp.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=ru#line-53)
@@ -162,7 +162,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd8bb2080fccb3a0)
+- [`audio.dsp\randf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd8bb2080fccb3a0)
 
   MODULE : случайный (генератор чисел)
 
@@ -185,14 +185,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211)
+- [`audio.dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211)
 
   кумулятивная function распределения равномерного случайного числа
 
   **Форма вызова [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_cdf(input__x)
+  audio.dsp\liquid_dsp\randf_cdf(input__x)
   ```
 
   **Реализация C:** [rand.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-45)
@@ -205,14 +205,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217)
+- [`audio.dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217)
 
   function распределения вероятностей равномерного случайного числа
 
   **Форма вызова [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_pdf(input__x)
+  audio.dsp\liquid_dsp\randf_pdf(input__x)
   ```
 
   **Реализация C:** [rand.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-39)
@@ -225,14 +225,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959)
+- [`audio.dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959)
 
   Гамма x^(a-1) exp(-x/b) f(x) = ------------------- Гамма(a) b^a где a = альфа: parameter формы, a > 0 b = бета: parameter масштаба, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
   **Форма вызова [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
   <details>
@@ -252,14 +252,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300)
+- [`audio.dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300)
 
   Кумулятивная function распределения гамма-распределения F(x) = гамма(a,x/b) / Gamma(a), где a = альфа, альфа > 0 b = бета, бета > 0 gamma(a,z) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
   **Форма вызова [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
   ```
 
   **Реализация C:** [randgamma.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=ru#line-106)
@@ -272,14 +272,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309)
+- [`audio.dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309)
 
   Кумулятивная function распределения гамма-распределения x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a где a = альфа, a > 0 b = бета, b > 0 Гамма(z) = обычная гамма-function x >= 0
 
   **Форма вызова [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
   ```
 
   **Реализация C:** [randgamma.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=ru#line-74)
@@ -292,14 +292,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068)
+- [`audio.dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068)
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
   **Форма вызова [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
   <details>
@@ -319,14 +319,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360)
+- [`audio.dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360)
 
   Кумулятивная function распределения распределения Накагами-м F(x) = гамма(m, x^2 m / omega) / Gamma(m), где gamma(z,a) = нижняя неполная гамма-function Gamma(z) = обычная гамма-function
 
   **Форма вызова [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
   ```
 
   **Реализация C:** [randnakm.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=ru#line-92)
@@ -339,14 +339,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370)
+- [`audio.dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370)
 
   function распределения вероятностей распределения Накагами-м Накагами-м f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} где m : parameter формы, m >= 0.5 omega : parameter распространения, omega > 0 Gamma(z): обычная полная гамма-function x >= 0
 
   **Форма вызова [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
   ```
 
   **Реализация C:** [randnakm.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=ru#line-62)
@@ -359,7 +359,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f693373e764aca09)
+- [`audio.dsp\randnf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f693373e764aca09)
 
   Генератор случайных чисел Гаусса, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
@@ -382,14 +382,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321)
+- [`audio.dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321)
 
   Кумулятивная function распределения случайных чисел Гаусса
 
   **Форма вызова [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
+  audio.dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
   ```
 
   **Реализация C:** [randn.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-101)
@@ -402,14 +402,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329)
+- [`audio.dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329)
 
   function распределения вероятностей случайных чисел Гаусса
 
   **Форма вызова [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
+  audio.dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
   ```
 
   **Реализация C:** [randn.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=ru#line-85)
@@ -422,14 +422,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929)
+- [`audio.dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929)
 
   Рис-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
   **Форма вызова [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf(input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
   <details>
@@ -449,14 +449,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235)
+- [`audio.dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235)
 
   Кумулятивная function распределения случайных чисел Райса-К
 
   **Форма вызова [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
   ```
 
   **Реализация C:** [randricek.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=ru#line-83)
@@ -469,14 +469,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245)
+- [`audio.dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245)
 
   function распределения вероятностей случайных чисел Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) где s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) и K = parameter формы omega = parameter распространения I0 = модифицированная function Бесселя первого рода x >= 0
 
   **Форма вызова [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
   ```
 
   **Реализация C:** [randricek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=ru#line-56)
@@ -489,14 +489,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940)
+- [`audio.dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940)
 
   Равномерный генератор случайных чисел с произвольными границами, [a,b)
 
   **Форма вызова [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf(input__a input__b)
+  audio.dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
   <details>
@@ -516,14 +516,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257)
+- [`audio.dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257)
 
   кумулятивная function распределения равномерного случайного числа
 
   **Форма вызова [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
+  audio.dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
   ```
 
   **Реализация C:** [rand.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-83)
@@ -536,14 +536,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265)
+- [`audio.dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265)
 
   function распределения вероятностей равномерного случайного числа
 
   **Форма вызова [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
+  audio.dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
   ```
 
   **Реализация C:** [rand.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=ru#line-69)
@@ -556,14 +556,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972)
+- [`audio.dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972)
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } где a = альфа: parameter формы b = бета: parameter масштабирования g = гамма: parameter местоположения (порога)
 
   **Форма вызова [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
+  audio.dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
 
   <details>
@@ -583,14 +583,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278)
+- [`audio.dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278)
 
   Кумулятивная function распределения случайных чисел Вейбулла
 
   **Форма вызова [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
+  audio.dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
   ```
 
   **Реализация C:** [randweib.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=ru#line-80)
@@ -603,14 +603,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287)
+- [`audio.dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287)
 
   function распределения вероятностей случайных чисел Вейбулла
 
   **Форма вызова [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
+  audio.dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
   ```
 
   **Реализация C:** [randweib.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=ru#line-56)
@@ -631,14 +631,14 @@
 | `_q` | Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние. |
 | `_noise_floor`, `_snr` | Уровень шума и отношение сигнал/шум в dB для модели AWGN-канала. |
 
-- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653)
+- [`audio.dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653)
 
   Включить аддитивное ухудшение белого гауссовского шума
 
   **Форма вызова [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
+  audio.dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
   ```
 
   <a id="worked-capi_784076de596d9841"></a>
@@ -648,7 +648,7 @@
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+      observed := audio.dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
       matches := observed = expected
   ```
 
@@ -674,14 +674,14 @@
 | `_fc`, `_bw`, `_as` | Частота/полоса нормированы к частоте дискретизации; подавление `_as`/`_As` и неравномерность `_ap` задаются в dB. |
 | `_scale` | Множитель выходных отсчётов: значение для `set_scale`, место для результата `get_scale`. |
 
-- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100)
+- [`audio.dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_copy(input__q)
   ```
 
   **Реализация C:** [dds.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-145)
@@ -694,14 +694,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579)
+- [`audio.dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579)
 
   Создайте object цифрового синтезатора
 
   **Форма вызова [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
+  audio.dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
   ```
 
   **Реализация C:** [dds.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-67)
@@ -714,14 +714,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120)
+- [`audio.dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120)
 
   Уничтожить object цифрового синтезатора
 
   **Форма вызова [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_destroy(input__q)
   ```
 
   **Реализация C:** [dds.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-179)
@@ -734,14 +734,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148)
+- [`audio.dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148)
 
   Получить количество состояний полузоны в object DDS.
 
   **Форма вызова [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
   ```
 
   <a id="worked-capi_9f13e642e4f943d1"></a>
@@ -750,7 +750,7 @@
   Сравним результат `dds_cccf_get_num_stages` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+  measured :uint audio.dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -766,14 +766,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971)
+- [`audio.dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971)
 
   Получите выходное масштабирование для синтезатора
 
   **Форма вызова [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
   ```
 
   **Реализация C:** [dds.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-248)
@@ -786,14 +786,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126)
+- [`audio.dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126)
 
   Распечатать внутренние данные object синтезатора
 
   **Форма вызова [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_print(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_print(input__q)
   ```
 
   **Реализация C:** [dds.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-206)
@@ -806,14 +806,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132)
+- [`audio.dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132)
 
   Сбросить внутренние параметры object синтезатора
 
   **Форма вызова [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_reset(input__q)
   ```
 
   **Реализация C:** [dds.proto.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-223)
@@ -826,14 +826,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943)
+- [`audio.dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943)
 
   Установить масштабирование вывода для синтезатора
 
   **Форма вызова [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
   ```
 
   **Реализация C:** [dds.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=ru#line-238)
@@ -851,14 +851,14 @@
 
 **Аргументы:** `_q` — Объект обработки с текущими настройками и историей; `copy` получает исходный объект, `reset` сбрасывает его состояние.
 
-- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733)
+- [`audio.dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733)
 
   Сгенерируйте случайный символ для модуляции
 
   **Форма вызова [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
+  audio.dsp\liquid_dsp\modem_gen_rand_sym(input__q)
   ```
 
   <a id="worked-capi_e0b33ad8a211e736"></a>
@@ -867,7 +867,7 @@
   Сверим ответ `modem_gen_rand_sym` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+  observed :uint audio.dsp\liquid_dsp\modem_gen_rand_sym(_q)
   matches :int (observed = expected)
   ```
 
@@ -883,14 +883,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809)
+- [`audio.dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809)
 
   Сгенерируйте случайный символ для модуляции
 
   **Форма вызова [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
+  audio.dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-367)
@@ -915,14 +915,14 @@
 | `_buf`, `_num_samples` | Выходной буфер из `_num_samples` комплексных отсчётов суммарного сигнала. |
 | `_userdata`, `_callback` | Пользовательский генератор отсчётов и передаваемые ему данные. |
 
-- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899)
+- [`audio.dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899)
 
   Добавить чириканье в генератор сигналов, возвращающее идентификатор сигнала _single: запустить одиночный чириканье? или неоднократно
 
   **Форма вызова [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
+  audio.dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
   ```
 
   **Реализация C:** [msource.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-213)
@@ -935,14 +935,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980)
+- [`audio.dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980)
 
   Добавить источник сигнала модема с частотной манипуляцией, возвращающий идентификатор сигнала
 
   **Форма вызова [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
+  audio.dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
   ```
 
   **Реализация C:** [msource.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-253)
@@ -955,14 +955,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961)
+- [`audio.dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961)
 
   Добавьте источник сигнала модема GMSK, возвращающий идентификатор сигнала.
 
   **Форма вызова [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
+  audio.dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
   ```
 
   **Реализация C:** [msource.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-267)
@@ -975,14 +975,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921)
+- [`audio.dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921)
 
   Добавить источник сигнала модема, возвращая идентификатор сигнала
 
   **Форма вызова [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
+  audio.dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
   ```
 
   **Реализация C:** [msource.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-238)
@@ -995,14 +995,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870)
+- [`audio.dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870)
 
   Добавьте источник шума в генератор сигналов, возвращая идентификатор сигнала _nstd: ...
 
   **Форма вызова [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
+  audio.dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
   ```
 
   **Реализация C:** [msource.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-227)
@@ -1015,14 +1015,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879)
+- [`audio.dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879)
 
   Добавить тон в генератор сигналов, возвращая идентификатор сигнала
 
   **Форма вызова [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
+  audio.dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
   ```
 
   **Реализация C:** [msource.proto.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-202)
@@ -1035,14 +1035,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941)
+- [`audio.dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941)
 
   Добавить пользовательский генератор сигналов
 
   **Форма вызова [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
+  audio.dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
   ```
 
   **Реализация C:** [msource.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-189)
@@ -1055,14 +1055,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956)
+- [`audio.dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956)
 
   Рекурсивно копировать object, включая все внутренние object и состояние.
 
   **Форма вызова [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_copy(input__q)
+  audio.dsp\liquid_dsp\msourcecf_copy(input__q)
   ```
 
   **Реализация C:** [msource.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-118)
@@ -1075,14 +1075,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618)
+- [`audio.dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618)
 
   Создайте object msource, указав parameter канализатора.
 
   **Форма вызова [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
+  audio.dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
   ```
 
   **Реализация C:** [msource.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-74)
@@ -1095,14 +1095,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527)
+- [`audio.dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527)
 
   Создайте object msource по умолчанию с parameter по умолчанию: M = 1200, m = 4, as = 60.
 
   **Форма вызова [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create_default()
+  audio.dsp\liquid_dsp\msourcecf_create_default()
   ```
 
   **Реализация C:** [msource.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-112)
@@ -1115,14 +1115,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966)
+- [`audio.dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966)
 
   Уничтожить object msource
 
   **Форма вызова [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
+  audio.dsp\liquid_dsp\msourcecf_destroy(input__q)
   ```
 
   **Реализация C:** [msource.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-145)
@@ -1135,14 +1135,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993)
+- [`audio.dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993)
 
   Отключить источник сигнала с определенным идентификатором
 
   **Форма вызова [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_disable(input__q input__id)
   ```
 
   **Реализация C:** [msource.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-323)
@@ -1155,14 +1155,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000)
+- [`audio.dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000)
 
   Включить источник сигнала с определенным идентификатором
 
   **Форма вызова [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_enable(input__q input__id)
   ```
 
   **Реализация C:** [msource.proto.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-312)
@@ -1175,14 +1175,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051)
+- [`audio.dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051)
 
   Получить offset несущей для сигнала _fc: нормализованное offset несущей частоты.
 
   **Форма вызова [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
+  audio.dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
   ```
 
   **Реализация C:** [msource.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-406)
@@ -1195,14 +1195,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065)
+- [`audio.dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065)
 
   Получить усиление в децибелах по сигналу
 
   **Форма вызова [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
+  audio.dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
   ```
 
   **Реализация C:** [msource.proto.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-373)
@@ -1215,14 +1215,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988)
+- [`audio.dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988)
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
   **Форма вызова [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
   ```
 
   <a id="worked-capi_2152903379d67d4d"></a>
@@ -1231,7 +1231,7 @@
   Сравним результат `msourcecf_get_num_samples` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :ulonglong audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+  measured :ulonglong audio.dsp\liquid_dsp\msourcecf_get_num_samples(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1247,14 +1247,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080)
+- [`audio.dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080)
 
   Получить количество образцов, сгенерированных конкретным источником на данный момент
 
   **Форма вызова [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
+  audio.dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
   ```
 
   **Реализация C:** [msource.proto.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-341)
@@ -1267,14 +1267,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972)
+- [`audio.dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972)
 
   Распечатать object msource
 
   **Форма вызова [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_print(input__q)
+  audio.dsp\liquid_dsp\msourcecf_print(input__q)
   ```
 
   **Реализация C:** [msource.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-176)
@@ -1287,14 +1287,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007)
+- [`audio.dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007)
 
   Удалить сигнал с определенным идентификатором, вернув 0 в случае успеха.
 
   **Форма вызова [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_remove(input__q input__id)
   ```
 
   **Реализация C:** [msource.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-281)
@@ -1307,14 +1307,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978)
+- [`audio.dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978)
 
   Сбросить object msource
 
   **Форма вызова [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_reset(input__q)
+  audio.dsp\liquid_dsp\msourcecf_reset(input__q)
   ```
 
   **Реализация C:** [msource.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-168)
@@ -1327,14 +1327,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022)
+- [`audio.dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022)
 
   Установите offset несущей для сигнала _fc : нормализованное offset несущей частоты, -0.5 <= _fc <= 0.5
 
   **Форма вызова [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
+  audio.dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
   ```
 
   **Реализация C:** [msource.proto.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-390)
@@ -1347,14 +1347,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036)
+- [`audio.dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036)
 
   Установить усиление сигнала в децибелах
 
   **Форма вызова [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
+  audio.dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
   ```
 
   **Реализация C:** [msource.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-357)
@@ -1367,14 +1367,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095)
+- [`audio.dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095)
 
   Записать блок выборок в output buffer
 
   **Форма вызова [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [msource.proto.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=ru#line-423)
@@ -1399,14 +1399,14 @@
 | `_s`, `_c` | Места для синуса и косинуса текущей фазы. |
 | `_bw`, `_type` | Полоса PLL и тип генератора NCO. |
 
-- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311)
+- [`audio.dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311)
 
   Отрегулируйте частоту object nco с помощью размера шага в радианах на выборку.
 
   **Форма вызова [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
+  audio.dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
   ```
 
   **Реализация C:** [nco.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-302)
@@ -1419,14 +1419,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267)
+- [`audio.dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267)
 
   Отрегулируйте фазу object nco на шаг \(\Delta \phi\) радиан.
 
   **Форма вызова [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
+  audio.dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
   ```
 
   **Реализация C:** [nco.proto.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-326)
@@ -1439,14 +1439,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389)
+- [`audio.dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389)
 
   Вычислите комплексный экспоненциальный выходной сигнал с учетом внутренней фазы
 
   **Форма вызова [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
+  audio.dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
   ```
 
   **Реализация C:** [nco.proto.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-520)
@@ -1459,14 +1459,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342)
+- [`audio.dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_copy(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-177)
@@ -1479,14 +1479,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353)
+- [`audio.dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353)
 
   Вычислите выходной косинус, учитывая внутреннюю фазу
 
   **Форма вызова [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_cos(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-469)
@@ -1499,14 +1499,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627)
+- [`audio.dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627)
 
   Создайте object nco с фазой с фиксированной или с плавающей запятой.
 
   **Форма вызова [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_create(input__type)
+  audio.dsp\liquid_dsp\nco_crcf_create(input__type)
   ```
 
   **Реализация C:** [nco.proto.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-98)
@@ -1519,14 +1519,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385)
+- [`audio.dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385)
 
   Уничтожить object nco, освободив всю внутренне выделенную memory.
 
   **Форма вызова [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-205)
@@ -1539,14 +1539,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360)
+- [`audio.dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360)
 
   Получить частоту object nco в радианах на выборку
 
   **Форма вызова [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-361)
@@ -1559,14 +1559,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367)
+- [`audio.dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367)
 
   Получить фазу object nco в радианах
 
   **Форма вызова [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_get_phase(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-351)
@@ -1579,14 +1579,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376)
+- [`audio.dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376)
 
   Получить частоту object nco как долю частоты дискретизации (n/m)
 
   **Форма вызова [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
+  audio.dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
   ```
 
   **Реализация C:** [nco.proto.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-372)
@@ -1599,14 +1599,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406)
+- [`audio.dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406)
 
   Поворот входного вектора вниз на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
   **Форма вызова [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   **Реализация C:** [nco.proto.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-656)
@@ -1619,14 +1619,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416)
+- [`audio.dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416)
 
   Поворот входного вектора вверх на угол NCO (шаг). Обратите внимание, что это *действительно* регулирует внутреннюю фазу по мере того, как сигнал проходит через каждую входную выборку.
 
   **Форма вызова [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   **Реализация C:** [nco.proto.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-617)
@@ -1639,14 +1639,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340)
+- [`audio.dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340)
 
   Поверните входной образец вниз на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
   **Форма вызова [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
+  audio.dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
   ```
 
   **Реализация C:** [nco.proto.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-596)
@@ -1659,14 +1659,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348)
+- [`audio.dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348)
 
   Поверните входной образец вверх на угол nco. Обратите внимание, что это не регулирует внутреннюю фазу или частоту.
 
   **Форма вызова [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
+  audio.dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
   ```
 
   **Реализация C:** [nco.proto.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-579)
@@ -1679,14 +1679,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255)
+- [`audio.dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255)
 
   Установите полосу пропускания внутренней системы фазовой автоподстройки частоты
 
   **Форма вызова [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
+  audio.dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
   ```
 
   <a id="worked-capi_7530c861ac4d0567"></a>
@@ -1696,7 +1696,7 @@
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+      observed := audio.dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
       matches := observed = expected
   ```
 
@@ -1712,14 +1712,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275)
+- [`audio.dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275)
 
   Шаг внутренней фазовой автоподстройки частоты с учетом входной фазовой ошибки, регулировка внутренней фазы и частоты пропорциональны коэффициентам, определяемым внутренней полосой пропускания PLL
 
   **Форма вызова [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
+  audio.dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
   ```
 
   **Реализация C:** [nco.proto.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-554)
@@ -1732,14 +1732,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392)
+- [`audio.dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392)
 
   Распечатать внутренние данные object nco на стандартный вывод
 
   **Форма вызова [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_print(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_print(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-230)
@@ -1752,14 +1752,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399)
+- [`audio.dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399)
 
   Установите фазу/частоту на ноль и сбросьте состояние фильтра фазовой автоподстройки частоты.
 
   **Форма вызова [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_reset(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-269)
@@ -1772,14 +1772,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287)
+- [`audio.dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287)
 
   Установить частоту object nco в радианах на выборку
 
   **Форма вызова [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
+  audio.dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
   ```
 
   **Реализация C:** [nco.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-290)
@@ -1792,14 +1792,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299)
+- [`audio.dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299)
 
   Установить фазу object nco в радианах
 
   **Форма вызова [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
+  audio.dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
   ```
 
   **Реализация C:** [nco.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-314)
@@ -1812,14 +1812,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325)
+- [`audio.dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325)
 
   Установите частоту object nco как долю частоты дискретизации (n/m)
 
   **Форма вызова [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
+  audio.dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
   ```
 
   **Реализация C:** [nco.proto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-387)
@@ -1832,14 +1832,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374)
+- [`audio.dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374)
 
   Вычислите синусоидальный выход, учитывая внутреннюю фазу
 
   **Форма вызова [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_sin(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-451)
@@ -1852,14 +1852,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362)
+- [`audio.dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362)
 
   Вычислите синусоидальные и косинусоидальные выходные данные, учитывая внутреннюю фазу
 
   **Форма вызова [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
+  audio.dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
   ```
 
   **Реализация C:** [nco.proto.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-492)
@@ -1872,14 +1872,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406)
+- [`audio.dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406)
 
   Увеличение фазы на внутренний шаг фазы (частота)
 
   **Форма вызова [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_step(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_step(input__q)
   ```
 
   **Реализация C:** [nco.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=ru#line-338)
@@ -1899,14 +1899,14 @@
 
 Многочлен степени n может иметь комплексные корни даже при вещественных коэффициентах. Подготовьте в `roots` место для n комплексных чисел. Четыре метода различаются типом исходных коэффициентов и точностью вычислений. Они используют общую реализацию метода Дюрана — Кернера на C99. Если корни совпадают или близки друг к другу, итерации могут не сойтись. При ненулевом коде возврата выходной массив остаётся без изменений.
 
-- [`audio\dsp\liquid_dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12)
+- [`audio.dsp\liquid_dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12)
 
   Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `double` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.
 
   **Форма вызова [`poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_171fdad98ae31e9c"></a>
@@ -1918,7 +1918,7 @@
   coefficients :[]double [-1.0, 0.0, 1.0]
   roots :[2]double_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
   ```
 
   Оба массива передаются по имени в формалы `@[]...`, без копирования. При коде 0 массив `roots` содержит приближённые значения −1 и 1 в любом порядке.
@@ -1931,14 +1931,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30)
+- [`audio.dsp\liquid_dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30)
 
   Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `double_complex` подготовьте результат типа `double_complex`. При нулевом коде можно читать корни.
 
   **Форма вызова [`polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polyc_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_0f32d2228a61ca86"></a>
@@ -1950,7 +1950,7 @@
   roots :[1]double_complex
   count :uint 2
   int:
-      status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
+      status := audio.dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
       solved := status = 0
   ```
 
@@ -1964,14 +1964,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39)
+- [`audio.dsp\liquid_dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39)
 
   Находит комплексные корни методом Дюрана — Кернера. Для комплексных коэффициентов типа `float_complex` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.
 
   **Форма вызова [`polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polycf_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_c58b131823cdf0ca"></a>
@@ -1982,7 +1982,7 @@
   ```lm2
   roots :[2]float_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   При коде 0 корни близки к i и 2 + i. Проверить результат можно, раскрыв скобки в i(x − i)(x − 2 − i).
@@ -1995,14 +1995,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21)
+- [`audio.dsp\liquid_dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21)
 
   Находит комплексные корни методом Дюрана — Кернера. Для вещественных коэффициентов типа `float` подготовьте результат типа `float_complex`. При нулевом коде можно читать корни.
 
   **Форма вызова [`polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_7f4dcfac3dc36578"></a>
@@ -2014,7 +2014,7 @@
   coefficients :[]float [6.0, -5.0, 1.0]
   roots :[2]float_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   При коде 0 получим два корня, близкие к 2 и 3. Их сумму 5 и произведение 6 легко сверить с коэффициентами.
@@ -2039,14 +2039,14 @@
 | `_bw` | Нормированная полоса сигнала для `symstreamr`. |
 | `_buf`, `_buf_len` | Выходной буфер и число записываемых комплексных отсчётов. |
 
-- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807)
+- [`audio.dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_copy(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-103)
@@ -2059,14 +2059,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537)
+- [`audio.dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537)
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
   **Форма вызова [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create()
+  audio.dsp\liquid_dsp\symstreamcf_create()
   ```
 
   **Реализация C:** [symstream.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-46)
@@ -2079,14 +2079,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987)
+- [`audio.dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987)
 
   Создайте object symstream с линейной модуляцией
 
   **Форма вызова [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
+  audio.dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
   ```
 
   **Реализация C:** [symstream.proto.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-61)
@@ -2099,14 +2099,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839)
+- [`audio.dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839)
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
   **Форма вызова [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_destroy(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-124)
@@ -2119,14 +2119,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817)
+- [`audio.dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817)
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
   **Форма вызова [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_beta(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-180)
@@ -2139,14 +2139,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873)
+- [`audio.dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873)
 
   Получить задержку в образцах
 
   **Форма вызова [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_delay(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-215)
@@ -2159,14 +2159,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845)
+- [`audio.dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845)
 
   Получить type внутреннего фильтра
 
   **Форма вызова [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-162)
@@ -2179,14 +2179,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823)
+- [`audio.dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823)
 
   Получите внутреннее линейное усиление (до интерполяции)
 
   **Форма вызова [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_gain(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-209)
@@ -2199,14 +2199,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829)
+- [`audio.dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829)
 
   Получите внутренние выборки для каждого символа
 
   **Форма вызова [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_k(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-168)
@@ -2219,14 +2219,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879)
+- [`audio.dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879)
 
   Получить полудлину внутреннего фильтра
 
   **Форма вызова [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_m(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-174)
@@ -2239,14 +2239,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889)
+- [`audio.dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889)
 
   Получить количество сэмплов, сгенерированных object на данный момент. _return: количество сгенерированных сэмплов во временной области.
 
   **Форма вызова [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
   ```
 
   <a id="worked-capi_767a8907903e1bea"></a>
@@ -2255,7 +2255,7 @@
   Сравним результат `symstreamcf_get_num_samples_total` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :ulonglong audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+  measured :ulonglong audio.dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2271,14 +2271,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851)
+- [`audio.dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851)
 
   Получите внутреннюю схему линейной модуляции
 
   **Форма вызова [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-195)
@@ -2291,14 +2291,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857)
+- [`audio.dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857)
 
   Распечатать parameter object symstream
 
   **Форма вызова [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_print(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_print(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-138)
@@ -2311,14 +2311,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863)
+- [`audio.dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863)
 
   Сброс внутреннего состояния симстрима
 
   **Форма вызова [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_reset(input__q)
   ```
 
   **Реализация C:** [symstream.proto.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-151)
@@ -2331,14 +2331,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737)
+- [`audio.dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737)
 
   Установите внутреннее линейное усиление (до интерполяции)
 
   **Форма вызова [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
   ```
 
   **Реализация C:** [symstream.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-201)
@@ -2351,14 +2351,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750)
+- [`audio.dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750)
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
   **Форма вызова [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
+  audio.dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
   ```
 
   **Реализация C:** [symstream.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-187)
@@ -2371,14 +2371,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765)
+- [`audio.dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765)
 
   Записать блок выборок в output buffer
 
   **Форма вызова [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [symstream.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=ru#line-248)
@@ -2391,14 +2391,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900)
+- [`audio.dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_copy(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-92)
@@ -2411,14 +2411,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547)
+- [`audio.dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547)
 
   Создайте object symstream с parameter по умолчанию. Это эквивалентно вызову method create_linear() с _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3 и _ms=LIQUID_MODEM_QPSK.
 
   **Форма вызова [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create()
+  audio.dsp\liquid_dsp\symstreamrcf_create()
   ```
 
   **Реализация C:** [symstreamr.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-41)
@@ -2431,14 +2431,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672)
+- [`audio.dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672)
 
   Создайте object symstream с линейной модуляцией
 
   **Форма вызова [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
+  audio.dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
   ```
 
   **Реализация C:** [symstreamr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-56)
@@ -2451,14 +2451,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938)
+- [`audio.dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938)
 
   Уничтожить object symstream, освободив всю внутреннюю memory
 
   **Форма вызова [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_destroy(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-113)
@@ -2471,14 +2471,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910)
+- [`audio.dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910)
 
   Получить коэффициент избыточной полосы пропускания внутреннего фильтра
 
   **Форма вызова [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-171)
@@ -2491,14 +2491,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916)
+- [`audio.dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916)
 
   Получить внутреннюю полосу пропускания сигнала (скорость передачи символов)
 
   **Форма вызова [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-159)
@@ -2511,14 +2511,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922)
+- [`audio.dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922)
 
   Получить задержку в образцах
 
   **Форма вызова [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-204)
@@ -2531,14 +2531,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944)
+- [`audio.dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944)
 
   Получить type внутреннего фильтра
 
   **Форма вызова [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-153)
@@ -2551,14 +2551,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928)
+- [`audio.dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928)
 
   Получите внутреннее линейное усиление (до интерполяции)
 
   **Форма вызова [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-198)
@@ -2571,14 +2571,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972)
+- [`audio.dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972)
 
   Получить полудлину внутреннего фильтра
 
   **Форма вызова [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_m(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-165)
@@ -2591,14 +2591,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950)
+- [`audio.dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950)
 
   Получите внутреннюю схему линейной модуляции
 
   **Форма вызова [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-185)
@@ -2611,14 +2611,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956)
+- [`audio.dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956)
 
   Распечатать parameter object symstream
 
   **Форма вызова [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_print(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-128)
@@ -2631,14 +2631,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962)
+- [`audio.dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962)
 
   Сброс внутреннего состояния симстрима
 
   **Форма вызова [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_reset(input__q)
   ```
 
   **Реализация C:** [symstreamr.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-142)
@@ -2651,14 +2651,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778)
+- [`audio.dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778)
 
   Установите внутреннее линейное усиление (до интерполяции)
 
   **Форма вызова [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
   ```
 
   **Реализация C:** [symstreamr.proto.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-191)
@@ -2671,14 +2671,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791)
+- [`audio.dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791)
 
   Установите внутреннюю схему линейной модуляции, оставив parameter фильтра (интерполятор) неизмененными.
 
   **Форма вызова [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
+  audio.dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
   ```
 
   **Реализация C:** [symstreamr.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-178)
@@ -2691,14 +2691,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806)
+- [`audio.dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806)
 
   Записать блок выборок в output buffer
 
   **Форма вызова [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [symstreamr.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=ru#line-238)
@@ -2723,12 +2723,12 @@
 | `_x`, `_y`, `_n` | Входные `_x` и выходные `_y` отсчёты; блочные формы обрабатывают `_n` элементов. |
 | `_early`, `_punctual`, `_late`, `_bandwidth` | Точки корреляции для слежения и полоса контура. |
 
-- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059)
+- [`audio.dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059)
 
   **Форма вызова [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
+  audio.dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
   ```
 
   **Реализация C:** [synth.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-101)
@@ -2741,12 +2741,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070)
+- [`audio.dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070)
 
   **Форма вызова [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
+  audio.dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
   ```
 
   **Реализация C:** [synth.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-113)
@@ -2759,12 +2759,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414)
+- [`audio.dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414)
 
   **Форма вызова [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
+  audio.dsp\liquid_dsp\synth_crcf_create(input__table input__length)
   ```
 
   **Реализация C:** [synth.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-55)
@@ -2777,12 +2777,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148)
+- [`audio.dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148)
 
   **Форма вызова [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
   ```
 
   **Реализация C:** [synth.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-238)
@@ -2795,12 +2795,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164)
+- [`audio.dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164)
 
   **Форма вызова [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
+  audio.dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
   ```
 
   **Реализация C:** [synth.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-255)
@@ -2813,12 +2813,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296)
+- [`audio.dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296)
 
   **Форма вызова [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_destroy(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-74)
@@ -2831,12 +2831,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265)
+- [`audio.dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265)
 
   **Форма вызова [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_current(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-143)
@@ -2849,14 +2849,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249)
+- [`audio.dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249)
 
   получить/установить/отрегулировать внутреннюю частоту/фазу
 
   **Форма вызова [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-133)
@@ -2869,12 +2869,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271)
+- [`audio.dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271)
 
   **Форма вызова [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-153)
@@ -2887,12 +2887,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277)
+- [`audio.dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277)
 
   **Форма вызова [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-148)
@@ -2905,12 +2905,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287)
+- [`audio.dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287)
 
   **Форма вызова [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_length(input__q)
   ```
 
   <a id="worked-capi_9067c865a3a152a9"></a>
@@ -2919,7 +2919,7 @@
   Сравним результат `synth_crcf_get_length` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\synth_crcf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2935,12 +2935,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255)
+- [`audio.dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255)
 
   **Форма вызова [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_phase(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-127)
@@ -2953,14 +2953,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181)
+- [`audio.dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181)
 
   Поворот входного вектора вниз на угол SYNTH (шаговый ход)
 
   **Форма вызова [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   **Реализация C:** [synth.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-216)
@@ -2973,14 +2973,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192)
+- [`audio.dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192)
 
   Поворот входного вектора вверх на угол SYNTH (шаговый переход)
 
   **Форма вызова [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   **Реализация C:** [synth.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-204)
@@ -2993,14 +2993,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115)
+- [`audio.dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115)
 
   Повернуть входной образец вниз на угол SYNTH (без шага)
 
   **Форма вызова [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
   ```
 
   **Реализация C:** [synth.proto.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-199)
@@ -3013,14 +3013,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125)
+- [`audio.dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125)
 
   Поворот входного образца вверх на угол SYNTH (без шага)
 
   **Форма вызова [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
   ```
 
   **Реализация C:** [synth.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-194)
@@ -3033,14 +3033,14 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048)
+- [`audio.dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048)
 
   pll: петля фазовой автоподстройки частоты
 
   **Форма вызова [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
+  audio.dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
   ```
 
   **Реализация C:** [synth.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-166)
@@ -3053,12 +3053,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077)
+- [`audio.dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077)
 
   **Форма вызова [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
+  audio.dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
   ```
 
   **Реализация C:** [synth.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-178)
@@ -3071,12 +3071,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302)
+- [`audio.dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302)
 
   **Форма вызова [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_reset(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-84)
@@ -3089,12 +3089,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088)
+- [`audio.dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088)
 
   **Форма вызова [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
+  audio.dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
   ```
 
   **Реализация C:** [synth.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-96)
@@ -3107,12 +3107,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099)
+- [`audio.dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099)
 
   **Форма вызова [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
+  audio.dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
   ```
 
   **Реализация C:** [synth.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-106)
@@ -3125,12 +3125,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133)
+- [`audio.dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133)
 
   **Форма вызова [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
   ```
 
   **Реализация C:** [synth.proto.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-228)
@@ -3143,12 +3143,12 @@
 
   [По теме: Как checksum и CRC замечают повреждения данных](../read.html?doc=html/reading/checksums.ru.md&lang=ru)
 
-- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308)
+- [`audio.dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308)
 
   **Форма вызова [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_step(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_step(input__q)
   ```
 
   **Реализация C:** [synth.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=ru#line-119)

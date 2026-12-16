@@ -37,8 +37,8 @@ C99Help_media_jo_mpeg:
     ---
     Fixture:
         entry :[]char "capi_4b1df25f0240a045"
-        adapter :[]char "video\\jo_write_mpeg"
-        call :[]char "video\\jo_write_mpeg"
+        adapter :[]char "video.jo_write_mpeg"
+        call :[]char "video.jo_write_mpeg"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "fp"
@@ -71,7 +71,7 @@ C99Help_media_jo_mpeg:
             const: rgbx :@uchar
             int: width height fps
             run:
-                video\jo_write_mpeg(fp rgbx width height fps)
+                video.jo_write_mpeg(fp rgbx width height fps)
     ---
     Tests:
         file :[]char "media_jo_mpeg.help.lm2"

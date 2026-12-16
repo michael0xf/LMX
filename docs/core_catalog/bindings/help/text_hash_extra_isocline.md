@@ -13,7 +13,7 @@ IsDigit:
     return: native_bool
     run:
         length :long 1
-        return: ui\terminal\isocline\ic_char_is_digit(text length)
+        return: ui.terminal\isocline\ic_char_is_digit(text length)
 ```
 
 The result is true. Subtracting the code of character `0` would give numeric value 7.
@@ -65,7 +65,7 @@ bool ic_add_completion ( ic_completion_env_t * cenv , const char * completion )
 **Call shape [`ic_add_completion`](../ui.lm2#L11342):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
+ui.terminal\isocline\ic_add_completion(input_cenv input_completion)
 ```
 
 <details>
@@ -108,7 +108,7 @@ bool ic_add_completion_ex ( ic_completion_env_t * cenv , const char * completion
 **Call shape [`ic_add_completion_ex`](../ui.lm2#L11381):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
+ui.terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
 ```
 
 <details>
@@ -153,7 +153,7 @@ bool ic_add_completion_prim ( ic_completion_env_t * cenv , const char * completi
 **Call shape [`ic_add_completion_prim`](../ui.lm2#L11403):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
+ui.terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
 ```
 
 <details>
@@ -195,7 +195,7 @@ bool ic_add_completions ( ic_completion_env_t * cenv , const char * prefix , con
 **Call shape [`ic_add_completions`](../ui.lm2#L11421):**
 
 ```lm2
-ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
+ui.terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
 ```
 
 <details>
@@ -237,7 +237,7 @@ bool ic_async_stop ( void )
 **Call shape [`ic_async_stop`](../ui.lm2#L11670):**
 
 ```lm2
-ui\terminal\isocline\ic_async_stop()
+ui.terminal\isocline\ic_async_stop()
 ```
 
 **C implementation:** [isocline.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-153)
@@ -270,7 +270,7 @@ bool ic_char_is_digit ( const char * s , long len )
 **Call shape [`ic_char_is_digit`](../ui.lm2#L11118):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_digit(input_s input_len)
+ui.terminal\isocline\ic_char_is_digit(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-977)
@@ -303,7 +303,7 @@ bool ic_char_is_filename_letter ( const char * s , long len )
 **Call shape [`ic_char_is_filename_letter`](../ui.lm2#L11125):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
+ui.terminal\isocline\ic_char_is_filename_letter(input_s input_len)
 ```
 
 <details>
@@ -343,7 +343,7 @@ bool ic_char_is_hexdigit ( const char * s , long len )
 **Call shape [`ic_char_is_hexdigit`](../ui.lm2#L11132):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
+ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-984)
@@ -376,7 +376,7 @@ bool ic_char_is_idletter ( const char * s , long len )
 **Call shape [`ic_char_is_idletter`](../ui.lm2#L11139):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
+ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-998)
@@ -409,7 +409,7 @@ bool ic_char_is_letter ( const char * s , long len )
 **Call shape [`ic_char_is_letter`](../ui.lm2#L11146):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_letter(input_s input_len)
+ui.terminal\isocline\ic_char_is_letter(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-991)
@@ -442,7 +442,7 @@ bool ic_char_is_nonseparator ( const char * s , long len )
 **Call shape [`ic_char_is_nonseparator`](../ui.lm2#L11153):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
+ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-971)
@@ -475,7 +475,7 @@ bool ic_char_is_nonwhite ( const char * s , long len )
 **Call shape [`ic_char_is_nonwhite`](../ui.lm2#L11160):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
+ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
 ```
 
 **C implementation:** [stringbuf.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-959)
@@ -508,7 +508,7 @@ bool ic_char_is_separator ( const char * s , long len )
 **Call shape [`ic_char_is_separator`](../ui.lm2#L11168):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_separator(input_s input_len)
+ui.terminal\isocline\ic_char_is_separator(input_s input_len)
 ```
 
 <details>
@@ -548,7 +548,7 @@ bool ic_char_is_white ( const char * s , long len )
 **Call shape [`ic_char_is_white`](../ui.lm2#L11175):**
 
 ```lm2
-ui\terminal\isocline\ic_char_is_white(input_s input_len)
+ui.terminal\isocline\ic_char_is_white(input_s input_len)
 ```
 
 <a id="worked-capi_d8ef1e0e6a226db6"></a>
@@ -558,7 +558,7 @@ Record the answer from `ic_char_is_white` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_char_is_white(s len)
+flag :native_bool ui.terminal\isocline\ic_char_is_white(s len)
 if: flag
     matches += 1
 ```
@@ -596,7 +596,7 @@ void ic_complete_filename ( ic_completion_env_t * cenv , const char * prefix , c
 **Call shape [`ic_complete_filename`](../ui.lm2#L11363):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
+ui.terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
 ```
 
 <details>
@@ -636,7 +636,7 @@ void ic_complete_qword ( ic_completion_env_t * cenv , const char * prefix , ic_c
 **Call shape [`ic_complete_qword`](../ui.lm2#L11466):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
+ui.terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
 ```
 
 <details>
@@ -682,7 +682,7 @@ void ic_complete_qword_ex ( ic_completion_env_t * cenv , const char * prefix , i
 **Call shape [`ic_complete_qword_ex`](../ui.lm2#L11446):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
+ui.terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
 ```
 
 <details>
@@ -720,7 +720,7 @@ void ic_complete_word ( ic_completion_env_t * cenv , const char * prefix , ic_co
 **Call shape [`ic_complete_word`](../ui.lm2#L11480):**
 
 ```lm2
-ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
+ui.terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
 ```
 
 <details>
@@ -759,7 +759,7 @@ void * ic_completion_arg ( const ic_completion_env_t * cenv )
 **Call shape [`ic_completion_arg`](../ui.lm2#L11756):**
 
 ```lm2
-ui\terminal\isocline\ic_completion_arg(input_cenv)
+ui.terminal\isocline\ic_completion_arg(input_cenv)
 ```
 
 **C implementation:** [completions.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-157)
@@ -816,7 +816,7 @@ bool ic_enable_auto_tab ( bool enable )
 **Call shape [`ic_enable_auto_tab`](../ui.lm2#L11535):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_auto_tab(input_enable)
+ui.terminal\isocline\ic_enable_auto_tab(input_enable)
 ```
 
 **C implementation:** [isocline.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-225)
@@ -848,7 +848,7 @@ bool ic_enable_beep ( bool enable )
 **Call shape [`ic_enable_beep`](../ui.lm2#L11542):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_beep(input_enable)
+ui.terminal\isocline\ic_enable_beep(input_enable)
 ```
 
 **C implementation:** [isocline.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-190)
@@ -880,7 +880,7 @@ bool ic_enable_brace_insertion ( bool enable )
 **Call shape [`ic_enable_brace_insertion`](../ui.lm2#L11548):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
+ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
 ```
 
 **C implementation:** [isocline.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-300)
@@ -912,7 +912,7 @@ bool ic_enable_brace_matching ( bool enable )
 **Call shape [`ic_enable_brace_matching`](../ui.lm2#L11554):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_brace_matching(input_enable)
+ui.terminal\isocline\ic_enable_brace_matching(input_enable)
 ```
 
 **C implementation:** [isocline.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-281)
@@ -944,7 +944,7 @@ bool ic_enable_color ( bool enable )
 **Call shape [`ic_enable_color`](../ui.lm2#L11560):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_color(input_enable)
+ui.terminal\isocline\ic_enable_color(input_enable)
 ```
 
 <a id="worked-capi_24d07236d0cdd56d"></a>
@@ -954,7 +954,7 @@ Record the answer from `ic_enable_color` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_enable_color(enable)
+flag :native_bool ui.terminal\isocline\ic_enable_color(enable)
 if: flag
     matches += 1
 ```
@@ -990,7 +990,7 @@ bool ic_enable_completion_preview ( bool enable )
 **Call shape [`ic_enable_completion_preview`](../ui.lm2#L11566):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_completion_preview(input_enable)
+ui.terminal\isocline\ic_enable_completion_preview(input_enable)
 ```
 
 **C implementation:** [isocline.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-232)
@@ -1022,7 +1022,7 @@ bool ic_enable_highlight ( bool enable )
 **Call shape [`ic_enable_highlight`](../ui.lm2#L11573):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_highlight(input_enable)
+ui.terminal\isocline\ic_enable_highlight(input_enable)
 ```
 
 **C implementation:** [isocline.c:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-267)
@@ -1054,7 +1054,7 @@ bool ic_enable_hint ( bool enable )
 **Call shape [`ic_enable_hint`](../ui.lm2#L11580):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_hint(input_enable)
+ui.terminal\isocline\ic_enable_hint(input_enable)
 ```
 
 <a id="worked-capi_2322d43fc14d4e73"></a>
@@ -1064,7 +1064,7 @@ Record the answer from `ic_enable_hint` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_enable_hint(enable)
+flag :native_bool ui.terminal\isocline\ic_enable_hint(enable)
 if: flag
     matches += 1
 ```
@@ -1100,7 +1100,7 @@ bool ic_enable_history_duplicates ( bool enable )
 **Call shape [`ic_enable_history_duplicates`](../ui.lm2#L11586):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
+ui.terminal\isocline\ic_enable_history_duplicates(input_enable)
 ```
 
 <a id="worked-capi_a2e86ada4ec39d1c"></a>
@@ -1110,7 +1110,7 @@ Record the answer from `ic_enable_history_duplicates` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_enable_history_duplicates(enable)
+flag :native_bool ui.terminal\isocline\ic_enable_history_duplicates(enable)
 if: flag
     matches += 1
 ```
@@ -1146,7 +1146,7 @@ bool ic_enable_inline_help ( bool enable )
 **Call shape [`ic_enable_inline_help`](../ui.lm2#L11594):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_inline_help(input_enable)
+ui.terminal\isocline\ic_enable_inline_help(input_enable)
 ```
 
 **C implementation:** [isocline.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-274)
@@ -1178,7 +1178,7 @@ bool ic_enable_multiline ( bool enable )
 **Call shape [`ic_enable_multiline`](../ui.lm2#L11600):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_multiline(input_enable)
+ui.terminal\isocline\ic_enable_multiline(input_enable)
 ```
 
 **C implementation:** [isocline.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-183)
@@ -1210,7 +1210,7 @@ bool ic_enable_multiline_indent ( bool enable )
 **Call shape [`ic_enable_multiline_indent`](../ui.lm2#L11607):**
 
 ```lm2
-ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
+ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
 ```
 
 **C implementation:** [isocline.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-239)
@@ -1240,7 +1240,7 @@ void ic_free ( void * p )
 **Call shape [`ic_free`](../ui.lm2#L11726):**
 
 ```lm2
-ui\terminal\isocline\ic_free(input_p)
+ui.terminal\isocline\ic_free(input_p)
 ```
 
 <a id="worked-capi_687bed36b02f2175"></a>
@@ -1250,7 +1250,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    ui\terminal\isocline\ic_free(p)
+    ui.terminal\isocline\ic_free(p)
     releasePending := 0
 ```
 
@@ -1283,7 +1283,7 @@ const char * ic_get_continuation_prompt_marker ( void )
 **Call shape [`ic_get_continuation_prompt_marker`](../ui.lm2#L11644):**
 
 ```lm2
-ui\terminal\isocline\ic_get_continuation_prompt_marker()
+ui.terminal\isocline\ic_get_continuation_prompt_marker()
 ```
 
 **C implementation:** [isocline.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-173)
@@ -1313,7 +1313,7 @@ const char * ic_get_prompt_marker ( void )
 **Call shape [`ic_get_prompt_marker`](../ui.lm2#L11650):**
 
 ```lm2
-ui\terminal\isocline\ic_get_prompt_marker()
+ui.terminal\isocline\ic_get_prompt_marker()
 ```
 
 **C implementation:** [isocline.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-168)
@@ -1345,7 +1345,7 @@ bool ic_has_completions ( const ic_completion_env_t * cenv )
 **Call shape [`ic_has_completions`](../ui.lm2#L11738):**
 
 ```lm2
-ui\terminal\isocline\ic_has_completions(input_cenv)
+ui.terminal\isocline\ic_has_completions(input_cenv)
 ```
 
 <a id="worked-capi_997c2493e3e5d4c7"></a>
@@ -1355,7 +1355,7 @@ Record the answer from `ic_has_completions` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_has_completions(cenv)
+flag :native_bool ui.terminal\isocline\ic_has_completions(cenv)
 if: flag
     matches += 1
 ```
@@ -1392,7 +1392,7 @@ void ic_highlight ( ic_highlight_env_t * henv , long pos , long count , const ch
 **Call shape [`ic_highlight`](../ui.lm2#L11511):**
 
 ```lm2
-ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
+ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
 ```
 
 **C implementation:** [highlight.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-106)
@@ -1424,7 +1424,7 @@ void ic_highlight_formatted ( ic_highlight_env_t * henv , const char * input , c
 **Call shape [`ic_highlight_formatted`](../ui.lm2#L11496):**
 
 ```lm2
-ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
+ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
 ```
 
 **C implementation:** [highlight.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=en#line-111)
@@ -1454,7 +1454,7 @@ void ic_history_add ( const char * entry )
 **Call shape [`ic_history_add`](../ui.lm2#L10964):**
 
 ```lm2
-ui\terminal\isocline\ic_history_add(input_entry)
+ui.terminal\isocline\ic_history_add(input_entry)
 ```
 
 **C implementation:** [isocline.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-215)
@@ -1482,7 +1482,7 @@ void ic_history_clear ( void )
 **Call shape [`ic_history_clear`](../ui.lm2#L11678):**
 
 ```lm2
-ui\terminal\isocline\ic_history_clear()
+ui.terminal\isocline\ic_history_clear()
 ```
 
 **C implementation:** [isocline.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-220)
@@ -1510,7 +1510,7 @@ void ic_history_remove_last ( void )
 **Call shape [`ic_history_remove_last`](../ui.lm2#L11685):**
 
 ```lm2
-ui\terminal\isocline\ic_history_remove_last()
+ui.terminal\isocline\ic_history_remove_last()
 ```
 
 **C implementation:** [isocline.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-210)
@@ -1570,7 +1570,7 @@ long ic_is_token ( const char * s , long pos , ic_is_char_class_fun_t * is_token
 **Call shape [`ic_is_token`](../ui.lm2#L11211):**
 
 ```lm2
-ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
+ui.terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
 ```
 
 <details>
@@ -1610,7 +1610,7 @@ bool ic_istarts_with ( const char * s , const char * prefix )
 **Call shape [`ic_istarts_with`](../ui.lm2#L11019):**
 
 ```lm2
-ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
+ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
 ```
 
 **C implementation:** [common.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=en#line-103)
@@ -1642,7 +1642,7 @@ void * ic_malloc ( size_t sz )
 **Call shape [`ic_malloc`](../ui.lm2#L11767):**
 
 ```lm2
-ui\terminal\isocline\ic_malloc(input_sz)
+ui.terminal\isocline\ic_malloc(input_sz)
 ```
 
 <a id="worked-capi_5e2f6139bac65a1b"></a>
@@ -1651,7 +1651,7 @@ ui\terminal\isocline\ic_malloc(input_sz)
 Save the address returned by `ic_malloc` and check it before accessing the data.
 
 ```lm2
-address :@ ui\terminal\isocline\ic_malloc(sz)
+address :@ ui.terminal\isocline\ic_malloc(sz)
 hasAddress :int (address != 0)
 ```
 
@@ -1689,7 +1689,7 @@ long ic_match_any_token ( const char * s , long pos , ic_is_char_class_fun_t * i
 **Call shape [`ic_match_any_token`](../ui.lm2#L11249):**
 
 ```lm2
-ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
+ui.terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
 ```
 
 <details>
@@ -1734,7 +1734,7 @@ long ic_match_token ( const char * s , long pos , ic_is_char_class_fun_t * is_to
 **Call shape [`ic_match_token`](../ui.lm2#L11230):**
 
 ```lm2
-ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
+ui.terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
 ```
 
 <details>
@@ -1776,7 +1776,7 @@ long ic_next_char ( const char * s , long pos )
 **Call shape [`ic_next_char`](../ui.lm2#L11188):**
 
 ```lm2
-ui\terminal\isocline\ic_next_char(input_s input_pos)
+ui.terminal\isocline\ic_next_char(input_s input_pos)
 ```
 
 **C implementation:** [stringbuf.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=en#line-926)
@@ -1798,14 +1798,14 @@ MoreSystemsIsoclineUtf8Positions:
     return: int
     run:
         text :[]char "Aé猫"
-        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
-        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
-        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
-        Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
-        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
-        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
-        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
-        Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+        Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+        Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
         Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
         return: 0
 ```
@@ -1838,7 +1838,7 @@ long ic_prev_char ( const char * s , long pos )
 **Call shape [`ic_prev_char`](../ui.lm2#L11196):**
 
 ```lm2
-ui\terminal\isocline\ic_prev_char(input_s input_pos)
+ui.terminal\isocline\ic_prev_char(input_s input_pos)
 ```
 
 <a id="worked-capi_7bf81d9788fd6f6e"></a>
@@ -1847,7 +1847,7 @@ ui\terminal\isocline\ic_prev_char(input_s input_pos)
 Compare the result of `ic_prev_char` with a reference value `expected` of the same type.
 
 ```lm2
-observed :long ui\terminal\isocline\ic_prev_char(s pos)
+observed :long ui.terminal\isocline\ic_prev_char(s pos)
 matches :int (observed = expected)
 ```
 
@@ -1878,7 +1878,7 @@ void ic_print ( const char * s )
 **Call shape [`ic_print`](../ui.lm2#L11034):**
 
 ```lm2
-ui\terminal\isocline\ic_print(input_s)
+ui.terminal\isocline\ic_print(input_s)
 ```
 
 **C implementation:** [isocline.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-123)
@@ -1944,7 +1944,7 @@ void ic_println ( const char * s )
 **Call shape [`ic_println`](../ui.lm2#L11040):**
 
 ```lm2
-ui\terminal\isocline\ic_println(input_s)
+ui.terminal\isocline\ic_println(input_s)
 ```
 
 <a id="worked-capi_8622c71372dcb45a"></a>
@@ -1954,7 +1954,7 @@ Count calls to `ic_println` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\terminal\isocline\ic_println(s)
+    ui.terminal\isocline\ic_println(s)
     calls += 1
 ```
 
@@ -2003,7 +2003,7 @@ See also `ic_set_prompt_marker`(), `ic_style_def`()
 **Call shape [`ic_readline`](../ui.lm2#L10998):**
 
 ```lm2
-ui\terminal\isocline\ic_readline(input_prompt_text)
+ui.terminal\isocline\ic_readline(input_prompt_text)
 ```
 
 <a id="worked-capi_209ce23533dedb8d"></a>
@@ -2012,7 +2012,7 @@ ui\terminal\isocline\ic_readline(input_prompt_text)
 Save the address returned by `ic_readline` and check it before accessing the data.
 
 ```lm2
-address :@char ui\terminal\isocline\ic_readline(prompt_text)
+address :@char ui.terminal\isocline\ic_readline(prompt_text)
 hasAddress :int (address != 0)
 ```
 
@@ -2058,7 +2058,7 @@ char * ic_readline_ex ( const char * prompt_text , ic_completer_fun_t * complete
 **Call shape [`ic_readline_ex`](../ui.lm2#L11269):**
 
 ```lm2
-ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
+ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
 ```
 
 **C implementation:** [isocline.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-459)
@@ -2089,7 +2089,7 @@ void ic_set_default_completer ( ic_completer_fun_t * completer , void * arg )
 **Call shape [`ic_set_default_completer`](../ui.lm2#L11327):**
 
 ```lm2
-ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
+ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
 ```
 
 **C implementation:** [completions.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=en#line-291)
@@ -2120,7 +2120,7 @@ void ic_set_default_highlighter ( ic_highlight_fun_t * highlighter , void * arg 
 **Call shape [`ic_set_default_highlighter`](../ui.lm2#L11523):**
 
 ```lm2
-ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
+ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
 ```
 
 **C implementation:** [isocline.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-327)
@@ -2152,7 +2152,7 @@ long ic_set_hint_delay ( long delay_ms )
 **Call shape [`ic_set_hint_delay`](../ui.lm2#L11083):**
 
 ```lm2
-ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
+ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
 ```
 
 **C implementation:** [isocline.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-253)
@@ -2181,7 +2181,7 @@ void ic_set_history ( const char * fname , long max_entries )
 **Call shape [`ic_set_history`](../ui.lm2#L11106):**
 
 ```lm2
-ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
+ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
 ```
 
 **C implementation:** [isocline.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-205)
@@ -2211,7 +2211,7 @@ void ic_set_insertion_braces ( const char * brace_pairs )
 **Call shape [`ic_set_insertion_braces`](../ui.lm2#L10949):**
 
 ```lm2
-ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
+ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
 ```
 
 **C implementation:** [isocline.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-307)
@@ -2241,7 +2241,7 @@ void ic_set_matching_braces ( const char * brace_pairs )
 **Call shape [`ic_set_matching_braces`](../ui.lm2#L10955):**
 
 ```lm2
-ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
+ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
 ```
 
 **C implementation:** [isocline.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-288)
@@ -2270,7 +2270,7 @@ void ic_set_prompt_marker ( const char * prompt_marker , const char * continuati
 **Call shape [`ic_set_prompt_marker`](../ui.lm2#L10982):**
 
 ```lm2
-ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
+ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
 ```
 
 **C implementation:** [isocline.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-178)
@@ -2301,7 +2301,7 @@ void ic_set_tty_esc_delay ( long initial_delay_ms , long followup_delay_ms )
 **Call shape [`ic_set_tty_esc_delay`](../ui.lm2#L11095):**
 
 ```lm2
-ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
+ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
 ```
 
 **C implementation:** [isocline.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-260)
@@ -2334,7 +2334,7 @@ bool ic_starts_with ( const char * s , const char * prefix )
 **Call shape [`ic_starts_with`](../ui.lm2#L11026):**
 
 ```lm2
-ui\terminal\isocline\ic_starts_with(input_s input_prefix)
+ui.terminal\isocline\ic_starts_with(input_s input_prefix)
 ```
 
 <details>
@@ -2375,7 +2375,7 @@ bool ic_stop_completing ( const ic_completion_env_t * cenv )
 **Call shape [`ic_stop_completing`](../ui.lm2#L11745):**
 
 ```lm2
-ui\terminal\isocline\ic_stop_completing(input_cenv)
+ui.terminal\isocline\ic_stop_completing(input_cenv)
 ```
 
 <a id="worked-capi_5c9430ea973b3a65"></a>
@@ -2385,7 +2385,7 @@ Record the answer from `ic_stop_completing` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool ui\terminal\isocline\ic_stop_completing(cenv)
+flag :native_bool ui.terminal\isocline\ic_stop_completing(cenv)
 if: flag
     matches += 1
 ```
@@ -2421,7 +2421,7 @@ const char * ic_strdup ( const char * s )
 **Call shape [`ic_strdup`](../ui.lm2#L11008):**
 
 ```lm2
-ui\terminal\isocline\ic_strdup(input_s)
+ui.terminal\isocline\ic_strdup(input_s)
 ```
 
 **C implementation:** [isocline.c:344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-344)
@@ -2449,7 +2449,7 @@ void ic_style_close ( void )
 **Call shape [`ic_style_close`](../ui.lm2#L11691):**
 
 ```lm2
-ui\terminal\isocline\ic_style_close()
+ui.terminal\isocline\ic_style_close()
 ```
 
 <a id="worked-capi_38e0ba10921e93bd"></a>
@@ -2459,7 +2459,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    ui\terminal\isocline\ic_style_close()
+    ui.terminal\isocline\ic_style_close()
     releasePending := 0
 ```
 
@@ -2493,7 +2493,7 @@ void ic_style_def ( const char * style_name , const char * fmt )
 **Call shape [`ic_style_def`](../ui.lm2#L11063):**
 
 ```lm2
-ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
+ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
 ```
 
 **C implementation:** [isocline.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-133)
@@ -2523,7 +2523,7 @@ void ic_style_open ( const char * fmt )
 **Call shape [`ic_style_open`](../ui.lm2#L10973):**
 
 ```lm2
-ui\terminal\isocline\ic_style_open(input_fmt)
+ui.terminal\isocline\ic_style_open(input_fmt)
 ```
 
 <a id="worked-capi_b111cd99f579832a"></a>
@@ -2533,7 +2533,7 @@ Count calls to `ic_style_open` while processing the next item.
 
 ```lm2
 if: hasItem
-    ui\terminal\isocline\ic_style_open(fmt)
+    ui.terminal\isocline\ic_style_open(fmt)
     calls += 1
 ```
 
@@ -2566,7 +2566,7 @@ void ic_term_bold ( bool enable )
 **Call shape [`ic_term_bold`](../ui.lm2#L11616):**
 
 ```lm2
-ui\terminal\isocline\ic_term_bold(input_enable)
+ui.terminal\isocline\ic_term_bold(input_enable)
 ```
 
 **C implementation:** [isocline.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-420)
@@ -2597,7 +2597,7 @@ void ic_term_color_ansi ( bool foreground , int color )
 **Call shape [`ic_term_color_ansi`](../ui.lm2#L11301):**
 
 ```lm2
-ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
+ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
 ```
 
 **C implementation:** [isocline.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-440)
@@ -2628,7 +2628,7 @@ void ic_term_color_rgb ( bool foreground , uint32_t color )
 **Call shape [`ic_term_color_rgb`](../ui.lm2#L11314):**
 
 ```lm2
-ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
+ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
 ```
 
 **C implementation:** [isocline.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-447)
@@ -2656,7 +2656,7 @@ void ic_term_done ( void )
 **Call shape [`ic_term_done`](../ui.lm2#L11697):**
 
 ```lm2
-ui\terminal\isocline\ic_term_done()
+ui.terminal\isocline\ic_term_done()
 ```
 
 **C implementation:** [isocline.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-365)
@@ -2684,7 +2684,7 @@ void ic_term_flush ( void )
 **Call shape [`ic_term_flush`](../ui.lm2#L11703):**
 
 ```lm2
-ui\terminal\isocline\ic_term_flush()
+ui.terminal\isocline\ic_term_flush()
 ```
 
 **C implementation:** [isocline.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-371)
@@ -2714,7 +2714,7 @@ int ic_term_get_color_bits ( void )
 **Call shape [`ic_term_get_color_bits`](../ui.lm2#L11660):**
 
 ```lm2
-ui\terminal\isocline\ic_term_get_color_bits()
+ui.terminal\isocline\ic_term_get_color_bits()
 ```
 
 <details>
@@ -2753,7 +2753,7 @@ void ic_term_init ( void )
 **Call shape [`ic_term_init`](../ui.lm2#L11710):**
 
 ```lm2
-ui\terminal\isocline\ic_term_init()
+ui.terminal\isocline\ic_term_init()
 ```
 
 **C implementation:** [isocline.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-359)
@@ -2783,7 +2783,7 @@ void ic_term_italic ( bool enable )
 **Call shape [`ic_term_italic`](../ui.lm2#L11622):**
 
 ```lm2
-ui\terminal\isocline\ic_term_italic(input_enable)
+ui.terminal\isocline\ic_term_italic(input_enable)
 ```
 
 **C implementation:** [isocline.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-430)
@@ -2811,7 +2811,7 @@ void ic_term_reset ( void )
 **Call shape [`ic_term_reset`](../ui.lm2#L11716):**
 
 ```lm2
-ui\terminal\isocline\ic_term_reset()
+ui.terminal\isocline\ic_term_reset()
 ```
 
 **C implementation:** [isocline.c:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-402)
@@ -2841,7 +2841,7 @@ void ic_term_reverse ( bool enable )
 **Call shape [`ic_term_reverse`](../ui.lm2#L11628):**
 
 ```lm2
-ui\terminal\isocline\ic_term_reverse(input_enable)
+ui.terminal\isocline\ic_term_reverse(input_enable)
 ```
 
 **C implementation:** [isocline.c:435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-435)
@@ -2871,7 +2871,7 @@ void ic_term_style ( const char * style )
 **Call shape [`ic_term_style`](../ui.lm2#L11072):**
 
 ```lm2
-ui\terminal\isocline\ic_term_style(input_style)
+ui.terminal\isocline\ic_term_style(input_style)
 ```
 
 **C implementation:** [isocline.c:408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-408)
@@ -2901,7 +2901,7 @@ void ic_term_underline ( bool enable )
 **Call shape [`ic_term_underline`](../ui.lm2#L11634):**
 
 ```lm2
-ui\terminal\isocline\ic_term_underline(input_enable)
+ui.terminal\isocline\ic_term_underline(input_enable)
 ```
 
 **C implementation:** [isocline.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-425)
@@ -2932,7 +2932,7 @@ void ic_term_vwritef ( const char * fmt , va_list args )
 **Call shape [`ic_term_vwritef`](../ui.lm2#L11281):**
 
 ```lm2
-ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
+ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
 ```
 
 **C implementation:** [isocline.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-396)
@@ -2962,7 +2962,7 @@ void ic_term_write ( const char * s )
 **Call shape [`ic_term_write`](../ui.lm2#L11046):**
 
 ```lm2
-ui\terminal\isocline\ic_term_write(input_s)
+ui.terminal\isocline\ic_term_write(input_s)
 ```
 
 **C implementation:** [isocline.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-377)
@@ -3021,7 +3021,7 @@ void ic_term_writeln ( const char * s )
 **Call shape [`ic_term_writeln`](../ui.lm2#L11052):**
 
 ```lm2
-ui\terminal\isocline\ic_term_writeln(input_s)
+ui.terminal\isocline\ic_term_writeln(input_s)
 ```
 
 **C implementation:** [isocline.c:383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=en#line-383)
@@ -3052,7 +3052,7 @@ void ic_vprintf ( const char * fmt , va_list args )
 **Call shape [`ic_vprintf`](../ui.lm2#L11288):**
 
 ```lm2
-ui\terminal\isocline\ic_vprintf(input_fmt input_args)
+ui.terminal\isocline\ic_vprintf(input_fmt input_args)
 ```
 
 <details>

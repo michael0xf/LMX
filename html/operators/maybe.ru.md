@@ -12,21 +12,21 @@ Maybe хранит признак присутствия и само значе�
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `maybe\bind` (Maybe) | `bind(input, next)` | Передать присутствующее значение следующему методу, возвращающему Maybe. |
-| `maybe\none` | `none()` | Создать Maybe без значения. |
-| `maybe\some` | `some(value)` | Создать Maybe с присутствующим значением любого допустимого типа, включая null. |
+| `maybe.bind` (Maybe) | `bind(input, next)` | Передать присутствующее значение следующему методу, возвращающему Maybe. |
+| `maybe.none` | `none()` | Создать Maybe без значения. |
+| `maybe.some` | `some(value)` | Создать Maybe с присутствующим значением любого допустимого типа, включая null. |
 
 ### Обработка значений и полей
 
 | Метод | Форма | Действие |
 | --- | --- | --- |
-| `maybe\filterOption` | `filterOption(input, accepts)` | Сохранить присутствующий Maybe, если предикат принимает его значение. |
-| `maybe\flattenOption` | `flattenOption(input)` | Снять один уровень вложенности Maybe, сохранив внутренний контейнер. |
-| `maybe\foldOption` | `foldOption(input, whenEmpty, whenPresent)` | Выполнить одну ветвь: для отсутствия или для присутствующего значения. |
-| `maybe\mapOption` | `mapOption(input, transform)` | Преобразовать присутствующее значение в новый Maybe. |
-| `maybe\orElse` | `orElse(input, fallback)` | Вернуть присутствующее значение или уже вычисленное резервное значение. |
-| `maybe\orElseGet` | `orElseGet(input, fallback)` | Вернуть присутствующее значение или вызвать резервный метод без аргументов. |
-| `maybe\orElseOption` | `orElseOption(input, fallback)` | Вернуть присутствующий Maybe или Maybe, полученный резервным вызовом. |
+| `maybe.filterOption` | `filterOption(input, accepts)` | Сохранить присутствующий Maybe, если предикат принимает его значение. |
+| `maybe.flattenOption` | `flattenOption(input)` | Снять один уровень вложенности Maybe, сохранив внутренний контейнер. |
+| `maybe.foldOption` | `foldOption(input, whenEmpty, whenPresent)` | Выполнить одну ветвь: для отсутствия или для присутствующего значения. |
+| `maybe.mapOption` | `mapOption(input, transform)` | Преобразовать присутствующее значение в новый Maybe. |
+| `maybe.orElse` | `orElse(input, fallback)` | Вернуть присутствующее значение или уже вычисленное резервное значение. |
+| `maybe.orElseGet` | `orElseGet(input, fallback)` | Вернуть присутствующее значение или вызвать резервный метод без аргументов. |
+| `maybe.orElseOption` | `orElseOption(input, fallback)` | Вернуть присутствующий Maybe или Maybe, полученный резервным вызовом. |
 
 [Полные контракты методов](../../docs/core_catalog/core/inventory.lmx)
 

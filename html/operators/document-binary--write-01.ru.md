@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\binary`.
+Группа: `document.binary`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -33,14 +33,14 @@
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 | `parentEncoder`, `containerEncoder` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11454)
+- [`document.binary\QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11454)
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddB64TextToMap`](../../docs/core_catalog/bindings/document.lm2#L11454):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3756) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11445)
@@ -53,14 +53,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12357)
+- [`document.binary\QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12357)
 
   Вместо этого используйте QCBOREncode_AddTB64TextToMapN().
 
   **Форма вызова [`QCBOREncode_AddB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12357):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3764) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12348)
@@ -73,14 +73,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11462)
+- [`document.binary\QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11462)
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddB64URLTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11462):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3811) · [LMX adapter: document.lm2:11445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11445)
@@ -93,14 +93,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365)
+- [`document.binary\QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365)
 
   Вместо этого используйте QCBOREncode_AddTB64URLTextToMapN().
 
   **Форма вызова [`QCBOREncode_AddB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12365):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3822) · [LMX adapter: document.lm2:12348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12348)
@@ -113,14 +113,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11632)
+- [`document.binary\QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11632)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMap`](../../docs/core_catalog/bindings/document.lm2#L11632):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3632) · [LMX adapter: document.lm2:11619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11619)
@@ -133,14 +133,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12511)
+- [`document.binary\QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12511)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNumToMapN().
 
   **Форма вызова [`QCBOREncode_AddBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12511):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3647) · [LMX adapter: document.lm2:12498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12498)
@@ -153,14 +153,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11820)
+- [`document.binary\QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11820)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddBigFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11820):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3538) · [LMX adapter: document.lm2:11810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11810)
@@ -173,14 +173,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657)
+- [`document.binary\QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatToMapN().
 
   **Форма вызова [`QCBOREncode_AddBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12657):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3551) · [LMX adapter: document.lm2:12648](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12648)
@@ -193,14 +193,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11496)
+- [`document.binary\QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11496)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddBinaryUUIDToMap`](../../docs/core_catalog/bindings/document.lm2#L11496):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3155) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11487)
@@ -213,14 +213,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12399)
+- [`document.binary\QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12399)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUIDToMapN().
 
   **Форма вызова [`QCBOREncode_AddBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12399):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3163) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12390)
@@ -233,14 +233,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11834)
+- [`document.binary\QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11834)
 
   Вместо этого используйте QCBOREncode_AddBoolToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddBoolToMap`](../../docs/core_catalog/bindings/document.lm2#L11834):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
+  document.binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4085) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11825)
@@ -253,12 +253,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12670)
+- [`document.binary\QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12670)
 
   **Форма вызова [`QCBOREncode_AddBoolToMapN`](../../docs/core_catalog/bindings/document.lm2#L12670):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
+  document.binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4091) · [LMX adapter: document.lm2:12662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12662)
@@ -271,12 +271,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841)
+- [`document.binary\QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841)
 
   **Форма вызова [`QCBOREncode_AddBoolToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11841):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
+  document.binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4078) · [LMX adapter: document.lm2:11825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11825)
@@ -289,12 +289,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11503)
+- [`document.binary\QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11503)
 
   **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMap`](../../docs/core_catalog/bindings/document.lm2#L11503):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3099) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11487)
@@ -307,12 +307,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12406)
+- [`document.binary\QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12406)
 
   **Форма вызова [`QCBOREncode_AddBytesLenOnlyToMapN`](../../docs/core_catalog/bindings/document.lm2#L12406):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3108) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12390)
@@ -325,14 +325,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11511)
+- [`document.binary\QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11511)
 
   Вместо этого используйте QCBOREncode_AddBytesToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddBytesToMap`](../../docs/core_catalog/bindings/document.lm2#L11511):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3058) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11487)
@@ -345,12 +345,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12413)
+- [`document.binary\QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12413)
 
   **Форма вызова [`QCBOREncode_AddBytesToMapN`](../../docs/core_catalog/bindings/document.lm2#L12413):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3064) · [LMX adapter: document.lm2:12390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12390)
@@ -363,12 +363,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11518)
+- [`document.binary\QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11518)
 
   **Форма вызова [`QCBOREncode_AddBytesToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11518):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3049) · [LMX adapter: document.lm2:11487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11487)
@@ -381,14 +381,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11771)
+- [`document.binary\QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11771)
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDateEpochToMap`](../../docs/core_catalog/bindings/document.lm2#L11771):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
+  document.binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2991) · [LMX adapter: document.lm2:11762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11762)
@@ -401,14 +401,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12595)
+- [`document.binary\QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12595)
 
   Вместо этого используйте QCBOREncode_AddTDateEpochToMapN().
 
   **Форма вызова [`QCBOREncode_AddDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12595):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
+  document.binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3000) · [LMX adapter: document.lm2:12587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12587)
@@ -421,14 +421,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11645)
+- [`document.binary\QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11645)
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDateStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11645):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
+  document.binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3978) · [LMX adapter: document.lm2:11637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11637)
@@ -441,14 +441,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12525)
+- [`document.binary\QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12525)
 
   Вместо этого используйте QCBOREncode_AddTDateStringToMapN.
 
   **Форма вызова [`QCBOREncode_AddDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12525):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
+  document.binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3986) · [LMX adapter: document.lm2:12516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12516)
@@ -461,14 +461,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12494)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12494)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapN().
 
   **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12494):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3466) · [LMX adapter: document.lm2:12481](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12481)
@@ -481,14 +481,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11615)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11615)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNumToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11615):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3451) · [LMX adapter: document.lm2:11602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11602)
@@ -501,14 +501,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11806)
+- [`document.binary\QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11806)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDecimalFractionToMap`](../../docs/core_catalog/bindings/document.lm2#L11806):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3357) · [LMX adapter: document.lm2:11796](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11796)
@@ -521,14 +521,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12644)
+- [`document.binary\QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12644)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionToMapN().
 
   **Форма вызова [`QCBOREncode_AddDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12644):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3370) · [LMX adapter: document.lm2:12635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12635)
@@ -541,14 +541,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11699)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11699)
 
   Вместо этого используйте QCBOREncode_AddDoubleNoPreferredToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11699):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2909) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11690)
@@ -561,12 +561,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12550)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12550)
 
   **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12550):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2915) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12542)
@@ -579,12 +579,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11706)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11706)
 
   **Форма вызова [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11706):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2900) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11690)
@@ -597,14 +597,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11714)
+- [`document.binary\QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11714)
 
   Вместо этого используйте QCBOREncode_AddDoubleToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddDoubleToMap`](../../docs/core_catalog/bindings/document.lm2#L11714):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2850) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11690)
@@ -617,12 +617,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12557)
+- [`document.binary\QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12557)
 
   **Форма вызова [`QCBOREncode_AddDoubleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12557):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2856) · [LMX adapter: document.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12542)
@@ -635,12 +635,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11721)
+- [`document.binary\QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11721)
 
   **Форма вызова [`QCBOREncode_AddDoubleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11721):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2841) · [LMX adapter: document.lm2:11690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11690)
@@ -653,14 +653,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11531)
+- [`document.binary\QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11531)
 
   Вместо этого используйте QCBOREncode_AddEncodedToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddEncodedToMap`](../../docs/core_catalog/bindings/document.lm2#L11531):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
+  document.binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4334) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11522)
@@ -673,12 +673,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12425)
+- [`document.binary\QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12425)
 
   **Форма вызова [`QCBOREncode_AddEncodedToMapN`](../../docs/core_catalog/bindings/document.lm2#L12425):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
+  document.binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4340) · [LMX adapter: document.lm2:12417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12417)
@@ -691,12 +691,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11538)
+- [`document.binary\QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11538)
 
   **Форма вызова [`QCBOREncode_AddEncodedToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11538):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
+  document.binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4325) · [LMX adapter: document.lm2:11522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11522)
@@ -709,14 +709,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11735)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11735)
 
   Вместо этого используйте QCBOREncode_AddFloatNoPreferredToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMap`](../../docs/core_catalog/bindings/document.lm2#L11735):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2933) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11726)
@@ -729,12 +729,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12582)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12582)
 
   **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapN`](../../docs/core_catalog/bindings/document.lm2#L12582):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2939) · [LMX adapter: document.lm2:12574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12574)
@@ -747,12 +747,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11742)
+- [`document.binary\QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11742)
 
   **Форма вызова [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11742):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2924) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11726)
@@ -765,14 +765,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11750)
+- [`document.binary\QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11750)
 
   Вместо этого используйте QCBOREncode_AddFloatToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddFloatToMap`](../../docs/core_catalog/bindings/document.lm2#L11750):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2885) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11726)
@@ -785,12 +785,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12570)
+- [`document.binary\QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12570)
 
   **Форма вызова [`QCBOREncode_AddFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12570):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
+  document.binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2891) · [LMX adapter: document.lm2:12562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12562)
@@ -803,12 +803,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11757)
+- [`document.binary\QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11757)
 
   **Форма вызова [`QCBOREncode_AddFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11757):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2876) · [LMX adapter: document.lm2:11726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11726)
@@ -821,14 +821,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11784)
+- [`document.binary\QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11784)
 
   Вместо этого используйте QCBOREncode_AddInt64ToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11784):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
+  document.binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2693) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11775)
@@ -841,12 +841,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606)
+- [`document.binary\QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606)
 
   **Форма вызова [`QCBOREncode_AddInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12606):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
+  document.binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2699) · [LMX adapter: document.lm2:12599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12599)
@@ -859,12 +859,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11791)
+- [`document.binary\QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11791)
 
   **Форма вызова [`QCBOREncode_AddInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11791):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
+  document.binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2684) · [LMX adapter: document.lm2:11775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11775)
@@ -877,14 +877,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11551)
+- [`document.binary\QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11551)
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddMIMEDataToMap`](../../docs/core_catalog/bindings/document.lm2#L11551):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3924) · [LMX adapter: document.lm2:11542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11542)
@@ -897,14 +897,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12438)
+- [`document.binary\QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12438)
 
   Вместо этого используйте QCBOREncode_AddTMIMEDataToMapN().
 
   **Форма вызова [`QCBOREncode_AddMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12438):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3932) · [LMX adapter: document.lm2:12429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12429)
@@ -917,14 +917,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11345)
+- [`document.binary\QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11345)
 
   Вместо этого используйте QCBOREncode_AddNULLToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddNULLToMap`](../../docs/core_catalog/bindings/document.lm2#L11345):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4112) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -937,12 +937,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12280)
+- [`document.binary\QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12280)
 
   **Форма вызова [`QCBOREncode_AddNULLToMapN`](../../docs/core_catalog/bindings/document.lm2#L12280):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4118) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -955,12 +955,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11351)
+- [`document.binary\QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11351)
 
   **Форма вызова [`QCBOREncode_AddNULLToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11351):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4105) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -973,14 +973,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11475)
+- [`document.binary\QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11475)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddNegativeBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11475):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3272) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11466)
@@ -993,14 +993,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12378)
+- [`document.binary\QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12378)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignumToMapN().
 
   **Форма вызова [`QCBOREncode_AddNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12378):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3283) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12369)
@@ -1013,14 +1013,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11483)
+- [`document.binary\QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11483)
 
   QCBOREncode_AddTPositiveBignumToMapSZ() вместо этого
 
   **Форма вызова [`QCBOREncode_AddPositiveBignumToMap`](../../docs/core_catalog/bindings/document.lm2#L11483):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3212) · [LMX adapter: document.lm2:11466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11466)
@@ -1033,14 +1033,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12386)
+- [`document.binary\QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12386)
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignumToMapN().
 
   **Форма вызова [`QCBOREncode_AddPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12386):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3223) · [LMX adapter: document.lm2:12369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12369)
@@ -1053,14 +1053,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11564)
+- [`document.binary\QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11564)
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddRegexToMap`](../../docs/core_catalog/bindings/document.lm2#L11564):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
+  document.binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3869) · [LMX adapter: document.lm2:11555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11555)
@@ -1073,14 +1073,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12451)
+- [`document.binary\QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12451)
 
   Вместо этого используйте QCBOREncode_AddTRegexToMapN().
 
   **Форма вызова [`QCBOREncode_AddRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12451):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
+  document.binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3877) · [LMX adapter: document.lm2:12442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12442)
@@ -1093,14 +1093,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11657)
+- [`document.binary\QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11657)
 
   Вместо этого используйте QCBOREncode_AddSZStringToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddSZStringToMap`](../../docs/core_catalog/bindings/document.lm2#L11657):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
+  document.binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2787) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11649)
@@ -1113,12 +1113,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12537)
+- [`document.binary\QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12537)
 
   **Форма вызова [`QCBOREncode_AddSZStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12537):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
+  document.binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2793) · [LMX adapter: document.lm2:12529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12529)
@@ -1131,12 +1131,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11664)
+- [`document.binary\QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11664)
 
   **Форма вызова [`QCBOREncode_AddSZStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11664):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
+  document.binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2778) · [LMX adapter: document.lm2:11649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11649)
@@ -1149,14 +1149,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11678)
+- [`document.binary\QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11678)
 
   Вместо этого используйте QCBOREncode_AddSimpleToMapSZ.
 
   **Форма вызова [`QCBOREncode_AddSimpleToMap`](../../docs/core_catalog/bindings/document.lm2#L11678):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
+  document.binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4050) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11669)
@@ -1169,12 +1169,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12135)
+- [`document.binary\QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12135)
 
   **Форма вызова [`QCBOREncode_AddSimpleToMapN`](../../docs/core_catalog/bindings/document.lm2#L12135):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
+  document.binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4058) · [LMX adapter: document.lm2:12127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12127)
@@ -1187,12 +1187,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11685)
+- [`document.binary\QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11685)
 
   **Форма вызова [`QCBOREncode_AddSimpleToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11685):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
+  document.binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4041) · [LMX adapter: document.lm2:11669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11669)
@@ -1205,12 +1205,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12711)
+- [`document.binary\QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12711)
 
   **Форма вызова [`QCBOREncode_AddTB64TextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12711):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3740) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12701)
@@ -1223,12 +1223,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11890)
+- [`document.binary\QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11890)
 
   **Форма вызова [`QCBOREncode_AddTB64TextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11890):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3730) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11880)
@@ -1241,12 +1241,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12719)
+- [`document.binary\QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12719)
 
   **Форма вызова [`QCBOREncode_AddTB64URLTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12719):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3795) · [LMX adapter: document.lm2:12701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12701)
@@ -1259,12 +1259,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11898)
+- [`document.binary\QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11898)
 
   **Форма вызова [`QCBOREncode_AddTB64URLTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11898):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3785) · [LMX adapter: document.lm2:11880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11880)
@@ -1277,12 +1277,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12834)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12834)
 
   **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12834):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3603) · [LMX adapter: document.lm2:12820](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12820)
@@ -1295,12 +1295,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12013)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12013)
 
   **Форма вызова [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12013):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3587) · [LMX adapter: document.lm2:11999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11999)
@@ -1313,12 +1313,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12917)
+- [`document.binary\QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12917)
 
   **Форма вызова [`QCBOREncode_AddTBigFloatToMapN`](../../docs/core_catalog/bindings/document.lm2#L12917):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3516) · [LMX adapter: document.lm2:12906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12906)
@@ -1331,12 +1331,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12096)
+- [`document.binary\QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12096)
 
   **Форма вызова [`QCBOREncode_AddTBigFloatToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12096):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3505) · [LMX adapter: document.lm2:12085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12085)
@@ -1349,12 +1349,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12755)
+- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12755)
 
   **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapN`](../../docs/core_catalog/bindings/document.lm2#L12755):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3139) · [LMX adapter: document.lm2:12745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12745)
@@ -1367,12 +1367,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11934)
+- [`document.binary\QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11934)
 
   **Форма вызова [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11934):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3129) · [LMX adapter: document.lm2:11924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11924)
@@ -1385,12 +1385,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12872)
+- [`document.binary\QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12872)
 
   **Форма вызова [`QCBOREncode_AddTDateEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12872):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
+  document.binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2974) · [LMX adapter: document.lm2:12862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12862)
@@ -1403,12 +1403,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12051)
+- [`document.binary\QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12051)
 
   **Форма вызова [`QCBOREncode_AddTDateEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12051):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
+  document.binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2964) · [LMX adapter: document.lm2:12041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12041)
@@ -1421,12 +1421,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12849)
+- [`document.binary\QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12849)
 
   **Форма вызова [`QCBOREncode_AddTDateStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12849):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3962) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12839)
@@ -1439,12 +1439,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12028)
+- [`document.binary\QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12028)
 
   **Форма вызова [`QCBOREncode_AddTDateStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12028):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3952) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12018)
@@ -1457,12 +1457,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12886)
+- [`document.binary\QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12886)
 
   **Форма вызова [`QCBOREncode_AddTDaysEpochToMapN`](../../docs/core_catalog/bindings/document.lm2#L12886):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
+  document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3031) · [LMX adapter: document.lm2:12876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12876)
@@ -1475,12 +1475,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12065)
+- [`document.binary\QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12065)
 
   **Форма вызова [`QCBOREncode_AddTDaysEpochToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12065):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
+  document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3021) · [LMX adapter: document.lm2:12055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12055)
@@ -1493,12 +1493,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12857)
+- [`document.binary\QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12857)
 
   **Форма вызова [`QCBOREncode_AddTDaysStringToMapN`](../../docs/core_catalog/bindings/document.lm2#L12857):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4016) · [LMX adapter: document.lm2:12839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12839)
@@ -1511,12 +1511,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12036)
+- [`document.binary\QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12036)
 
   **Форма вызова [`QCBOREncode_AddTDaysStringToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12036):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4006) · [LMX adapter: document.lm2:12018](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12018)
@@ -1529,12 +1529,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12816)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12816)
 
   **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12816):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3422) · [LMX adapter: document.lm2:12802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12802)
@@ -1547,12 +1547,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11995)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11995)
 
   **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11995):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3406) · [LMX adapter: document.lm2:11981](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11981)
@@ -1565,12 +1565,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12902)
+- [`document.binary\QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12902)
 
   **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapN`](../../docs/core_catalog/bindings/document.lm2#L12902):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3332) · [LMX adapter: document.lm2:12891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12891)
@@ -1583,12 +1583,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12081)
+- [`document.binary\QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12081)
 
   **Форма вызова [`QCBOREncode_AddTDecimalFractionToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L12081):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3318) · [LMX adapter: document.lm2:12070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12070)
@@ -1601,12 +1601,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12769)
+- [`document.binary\QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12769)
 
   **Форма вызова [`QCBOREncode_AddTMIMEDataToMapN`](../../docs/core_catalog/bindings/document.lm2#L12769):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3908) · [LMX adapter: document.lm2:12759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12759)
@@ -1619,12 +1619,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11948)
+- [`document.binary\QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11948)
 
   **Форма вызова [`QCBOREncode_AddTMIMEDataToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11948):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3898) · [LMX adapter: document.lm2:11938](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11938)
@@ -1637,12 +1637,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12733)
+- [`document.binary\QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12733)
 
   **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12733):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3256) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12723)
@@ -1655,12 +1655,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11912)
+- [`document.binary\QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11912)
 
   **Форма вызова [`QCBOREncode_AddTNegativeBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11912):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3246) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11902)
@@ -1673,12 +1673,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12741)
+- [`document.binary\QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12741)
 
   **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapN`](../../docs/core_catalog/bindings/document.lm2#L12741):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3196) · [LMX adapter: document.lm2:12723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12723)
@@ -1691,12 +1691,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11920)
+- [`document.binary\QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11920)
 
   **Форма вызова [`QCBOREncode_AddTPositiveBignumToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11920):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3186) · [LMX adapter: document.lm2:11902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11902)
@@ -1709,12 +1709,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12783)
+- [`document.binary\QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12783)
 
   **Форма вызова [`QCBOREncode_AddTRegexToMapN`](../../docs/core_catalog/bindings/document.lm2#L12783):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
+  document.binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3853) · [LMX adapter: document.lm2:12773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12773)
@@ -1727,12 +1727,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11962)
+- [`document.binary\QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11962)
 
   **Форма вызова [`QCBOREncode_AddTRegexToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11962):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
+  document.binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3843) · [LMX adapter: document.lm2:11952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11952)
@@ -1745,12 +1745,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12797)
+- [`document.binary\QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12797)
 
   **Форма вызова [`QCBOREncode_AddTURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12797):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
+  document.binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3685) · [LMX adapter: document.lm2:12787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12787)
@@ -1763,12 +1763,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11976)
+- [`document.binary\QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11976)
 
   **Форма вызова [`QCBOREncode_AddTURIToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11976):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
+  document.binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3675) · [LMX adapter: document.lm2:11966](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11966)
@@ -1781,14 +1781,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11577)
+- [`document.binary\QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11577)
 
   Вместо этого используйте QCBOREncode_AddTextToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddTextToMap`](../../docs/core_catalog/bindings/document.lm2#L11577):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
+  document.binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2756) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11568)
@@ -1801,12 +1801,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12463)
+- [`document.binary\QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12463)
 
   **Форма вызова [`QCBOREncode_AddTextToMapN`](../../docs/core_catalog/bindings/document.lm2#L12463):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
+  document.binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2762) · [LMX adapter: document.lm2:12455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12455)
@@ -1819,12 +1819,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11584)
+- [`document.binary\QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11584)
 
   **Форма вызова [`QCBOREncode_AddTextToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11584):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
+  document.binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2747) · [LMX adapter: document.lm2:11568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11568)
@@ -1837,14 +1837,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11868)
+- [`document.binary\QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11868)
 
   Вместо этого используйте QCBOREncode_AddUInt64ToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddUInt64ToMap`](../../docs/core_catalog/bindings/document.lm2#L11868):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
+  document.binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2725) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11859)
@@ -1857,12 +1857,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12696)
+- [`document.binary\QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12696)
 
   **Форма вызова [`QCBOREncode_AddUInt64ToMapN`](../../docs/core_catalog/bindings/document.lm2#L12696):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
+  document.binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2731) · [LMX adapter: document.lm2:12688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12688)
@@ -1875,12 +1875,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11875)
+- [`document.binary\QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11875)
 
   **Форма вызова [`QCBOREncode_AddUInt64ToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11875):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
+  document.binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2716) · [LMX adapter: document.lm2:11859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11859)
@@ -1893,14 +1893,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11597)
+- [`document.binary\QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11597)
 
   Вместо этого используйте QCBOREncode_AddTURIToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddURIToMap`](../../docs/core_catalog/bindings/document.lm2#L11597):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
+  document.binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3701) · [LMX adapter: document.lm2:11588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11588)
@@ -1913,14 +1913,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12476)
+- [`document.binary\QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12476)
 
   Вместо этого используйте QCBOREncode_AddTURIToMapN().
 
   **Форма вызова [`QCBOREncode_AddURIToMapN`](../../docs/core_catalog/bindings/document.lm2#L12476):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
+  document.binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3709) · [LMX adapter: document.lm2:12467](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12467)
@@ -1933,14 +1933,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11358)
+- [`document.binary\QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11358)
 
   Вместо этого используйте QCBOREncode_AddUndefToMapSZ().
 
   **Форма вызова [`QCBOREncode_AddUndefToMap`](../../docs/core_catalog/bindings/document.lm2#L11358):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4139) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -1953,12 +1953,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12286)
+- [`document.binary\QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12286)
 
   **Форма вызова [`QCBOREncode_AddUndefToMapN`](../../docs/core_catalog/bindings/document.lm2#L12286):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4145) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -1971,12 +1971,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11364)
+- [`document.binary\QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11364)
 
   **Форма вызова [`QCBOREncode_AddUndefToMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11364):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4132) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -1989,14 +1989,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11371)
+- [`document.binary\QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11371)
 
   Вместо этого используйте QCBOREncode_BstrWrapInMapSZ().
 
   **Форма вызова [`QCBOREncode_BstrWrapInMap`](../../docs/core_catalog/bindings/document.lm2#L11371):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4304) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2009,12 +2009,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12292)
+- [`document.binary\QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12292)
 
   **Форма вызова [`QCBOREncode_BstrWrapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12292):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4310) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -2027,12 +2027,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11377)
+- [`document.binary\QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11377)
 
   **Форма вызова [`QCBOREncode_BstrWrapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11377):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4297) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2045,14 +2045,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14135)
+- [`document.binary\QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14135)
 
   Закройте открытый array.
 
   **Форма вызова [`QCBOREncode_CloseArray`](../../docs/core_catalog/bindings/document.lm2#L14135):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
+  document.binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
   ```
 
   <details>
@@ -2074,14 +2074,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14142)
+- [`document.binary\QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14142)
 
   Закройте открытый array неопределенной длины.
 
   **Форма вызова [`QCBOREncode_CloseArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14142):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
+  document.binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4248) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -2094,12 +2094,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13017)
+- [`document.binary\QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13017)
 
   **Форма вызова [`QCBOREncode_CloseBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L13017):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
+  document.binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4317) · [LMX adapter: document.lm2:13011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13011)
@@ -2112,14 +2112,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12956)
+- [`document.binary\QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12956)
 
   Закройте обертку bstr.
 
   **Форма вызова [`QCBOREncode_CloseBstrWrap2`](../../docs/core_catalog/bindings/document.lm2#L12956):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
+  document.binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
   ```
 
   **Реализация C:** [qcbor_encode.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-926)
@@ -2132,14 +2132,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13047)
+- [`document.binary\QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13047)
 
   Закройте string byte, записанную непосредственно в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_CloseBytes`](../../docs/core_catalog/bindings/document.lm2#L13047):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
+  document.binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
   ```
 
   **Реализация C:** [qcbor_encode.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-1019)
@@ -2152,14 +2152,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14151)
+- [`document.binary\QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14151)
 
   Закройте открытую карту.
 
   **Форма вызова [`QCBOREncode_CloseMap`](../../docs/core_catalog/bindings/document.lm2#L14151):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
+  document.binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
   ```
 
   <details>
@@ -2181,14 +2181,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14158)
+- [`document.binary\QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14158)
 
   Закройте открытую карту неопределенной длины.
 
   **Форма вызова [`QCBOREncode_CloseMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14158):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
+  document.binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4284) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -2201,14 +2201,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14165)
+- [`document.binary\QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14165)
 
   Указывает, что следующие добавленные элементы находятся в array.
 
   **Форма вызова [`QCBOREncode_OpenArray`](../../docs/core_catalog/bindings/document.lm2#L14165):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
+  document.binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
   ```
 
   <details>
@@ -2251,28 +2251,28 @@
       return: int
       run:
           bytes :[32]uint8_t
-          storage :document\binary\qcbor\UsefulBuf
+          storage :document.binary\qcbor\UsefulBuf
           storage\ptr := @bytes[0]
           storage\len := 32
-          encoded :document\binary\qcbor\UsefulBufC
-          encoder :document\binary\qcbor\QCBOREncodeContext
-          decoder :document\binary\qcbor\QCBORDecodeContext
+          encoded :document.binary\qcbor\UsefulBufC
+          encoder :document.binary\qcbor\QCBOREncodeContext
+          decoder :document.binary\qcbor\QCBORDecodeContext
           int64_t:
               first := 0
               second := 0
-          document\binary\QCBOREncode_Init(@encoder, storage)
-          document\binary\QCBOREncode_OpenArray(@encoder)
-          document\binary\QCBOREncode_AddInt64(@encoder, 7)
-          document\binary\QCBOREncode_AddInt64(@encoder, -2)
-          document\binary\QCBOREncode_CloseArray(@encoder)
-          Standard\assert(document\binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
+          document.binary\QCBOREncode_Init(@encoder, storage)
+          document.binary\QCBOREncode_OpenArray(@encoder)
+          document.binary\QCBOREncode_AddInt64(@encoder, 7)
+          document.binary\QCBOREncode_AddInt64(@encoder, -2)
+          document.binary\QCBOREncode_CloseArray(@encoder)
+          Standard\assert(document.binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
           Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-          document\binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
-          document\binary\QCBORDecode_EnterArray(@decoder, 0)
-          document\binary\QCBORDecode_GetInt64(@decoder, @first)
-          document\binary\QCBORDecode_GetInt64(@decoder, @second)
-          document\binary\QCBORDecode_ExitArray(@decoder)
-          Standard\assert(document\binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
+          document.binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
+          document.binary\QCBORDecode_EnterArray(@decoder, 0)
+          document.binary\QCBORDecode_GetInt64(@decoder, @first)
+          document.binary\QCBORDecode_GetInt64(@decoder, @second)
+          document.binary\QCBORDecode_ExitArray(@decoder)
+          Standard\assert(document.binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
           Standard\puts("QCBOR array: 7, -2; 3 bytes")
           return: 0
   ```
@@ -2281,14 +2281,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_qcbor_array.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11384)
+- [`document.binary\QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11384)
 
   Вместо этого используйте QCBOREncode_OpenArrayInMapSZ().
 
   **Форма вызова [`QCBOREncode_OpenArrayInMap`](../../docs/core_catalog/bindings/document.lm2#L11384):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4166) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2301,12 +2301,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12298)
+- [`document.binary\QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12298)
 
   **Форма вызова [`QCBOREncode_OpenArrayInMapN`](../../docs/core_catalog/bindings/document.lm2#L12298):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4173) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -2319,12 +2319,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11390)
+- [`document.binary\QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11390)
 
   **Форма вызова [`QCBOREncode_OpenArrayInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11390):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4159) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2337,14 +2337,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14173)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14173)
 
   Указывает, что следующие добавленные элементы находятся в array неопределенной длины.
 
   **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14173):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
+  document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4219) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -2357,14 +2357,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11397)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11397)
 
   Вместо этого используйте QCBOREncode_OpenArrayIndefiniteLengthInMapSZ().
 
   **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11397):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4233) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2377,12 +2377,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12304)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12304)
 
   **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12304):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4240) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -2395,12 +2395,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11403)
+- [`document.binary\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11403)
 
   **Форма вызова [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11403):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4225) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2413,14 +2413,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12979)
+- [`document.binary\QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12979)
 
   Настройте запись значения байтовой string непосредственно в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_OpenBytes`](../../docs/core_catalog/bindings/document.lm2#L12979):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
+  document.binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
   ```
 
   <details>
@@ -2440,12 +2440,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12683)
+- [`document.binary\QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12683)
 
   **Форма вызова [`QCBOREncode_OpenBytesInMapN`](../../docs/core_catalog/bindings/document.lm2#L12683):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
+  document.binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3082) · [LMX adapter: document.lm2:12675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12675)
@@ -2458,12 +2458,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11854)
+- [`document.binary\QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11854)
 
   **Форма вызова [`QCBOREncode_OpenBytesInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11854):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
+  document.binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3073) · [LMX adapter: document.lm2:11846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11846)
@@ -2476,14 +2476,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14184)
+- [`document.binary\QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14184)
 
   Указывает, что следующие добавленные элементы находятся на карте.
 
   **Форма вызова [`QCBOREncode_OpenMap`](../../docs/core_catalog/bindings/document.lm2#L14184):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
+  document.binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
   ```
 
   <details>
@@ -2510,14 +2510,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11410)
+- [`document.binary\QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11410)
 
   Вместо этого используйте QCBOREncode_OpenMapInMapSZ().
 
   **Форма вызова [`QCBOREncode_OpenMapInMap`](../../docs/core_catalog/bindings/document.lm2#L11410):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4200) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2530,12 +2530,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12310)
+- [`document.binary\QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12310)
 
   **Форма вызова [`QCBOREncode_OpenMapInMapN`](../../docs/core_catalog/bindings/document.lm2#L12310):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4206) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -2548,12 +2548,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
+- [`document.binary\QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416)
 
   **Форма вызова [`QCBOREncode_OpenMapInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11416):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4193) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2566,14 +2566,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14192)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14192)
 
   Указывает, что следующие добавленные элементы находятся на карте неопределенной длины.
 
   **Форма вызова [`QCBOREncode_OpenMapIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L14192):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
+  document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
   ```
 
   <a id="worked-capi_f5c16c4e87434922"></a>
@@ -2583,7 +2583,7 @@
 
   ```lm2
   if: settingsChanged
-      document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx)
+      document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx)
       settingsChanged := 0
   ```
 
@@ -2599,14 +2599,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11423)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11423)
 
   Вместо этого используйте QCBOREncode_OpenMapIndefiniteLengthInMapSZ().
 
   **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../../docs/core_catalog/bindings/document.lm2#L11423):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4269) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2619,12 +2619,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12316)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12316)
 
   **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../../docs/core_catalog/bindings/document.lm2#L12316):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4276) · [LMX adapter: document.lm2:12274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12274)
@@ -2637,12 +2637,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11429)
+- [`document.binary\QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11429)
 
   **Форма вызова [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../../docs/core_catalog/bindings/document.lm2#L11429):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
+  document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4261) · [LMX adapter: document.lm2:11338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11338)
@@ -2655,14 +2655,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13110)
+- [`document.binary\QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13110)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_CloseMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13110):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
+  document.binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
   ```
 
   **Реализация C:** [qcbor_encode.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-915)
@@ -2675,14 +2675,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13117)
+- [`document.binary\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13117)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13117):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
+  document.binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   **Реализация C:** [qcbor_encode.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-1042)
@@ -2695,14 +2695,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13124)
+- [`document.binary\QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13124)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_OpenMapOrArray`](../../docs/core_catalog/bindings/document.lm2#L13124):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
+  document.binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
   ```
 
   **Реализация C:** [qcbor_encode.c:752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-752)
@@ -2715,14 +2715,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13131)
+- [`document.binary\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13131)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../../docs/core_catalog/bindings/document.lm2#L13131):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
+  document.binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
   ```
 
   **Реализация C:** [qcbor_encode.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-797)
@@ -2735,14 +2735,14 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15638)
+- [`document.binary\cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15638)
 
   Закрывает контейнер CBOR (array or map), предоставленный `containerEncoder`, и обновляет stream CBOR, предоставленный `encoder.`. Оба parameter должны быть такими же, как были переданы в cbor_encoder_create_array() или cbor_encoder_create_map().
 
   **Форма вызова [`cbor_encoder_close_container`](../../docs/core_catalog/bindings/document.lm2#L15638):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
+  document.binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
   ```
 
   <details>
@@ -2764,12 +2764,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15644)
+- [`document.binary\cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15644)
 
   **Форма вызова [`cbor_encoder_close_container_checked`](../../docs/core_catalog/bindings/document.lm2#L15644):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
+  document.binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
   ```
 
   <details>
@@ -2795,14 +2795,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1905)
+- [`document.binary\cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1905)
 
   Записывает array на серверную часть.
 
   **Форма вызова [`cmp_write_array`](../../docs/core_catalog/bindings/document.lm2#L1905):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array(input_ctx input_size)
+  document.binary\cmp\cmp_write_array(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1292)
@@ -2829,22 +2829,22 @@
       return: int
       run:
           file :@Standard\File Standard\tmpfile()
-          document\binary\cmp\cmp_ctx_t: writer reader
+          document.binary\cmp\cmp_ctx_t: writer reader
           uint32_t:
               count := 0
               capacity := 8
           number :int32_t 0
           text :[8]char
           Standard\assert(file != 0)
-          document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
-          Standard\assert(document\binary\cmp_write_array(@writer, 2))
-          Standard\assert(document\binary\cmp_write_integer(@writer, -7))
-          Standard\assert(document\binary\cmp_write_str(@writer, "ok", 2))
+          document.binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+          Standard\assert(document.binary\cmp_write_array(@writer, 2))
+          Standard\assert(document.binary\cmp_write_integer(@writer, -7))
+          Standard\assert(document.binary\cmp_write_str(@writer, "ok", 2))
           Standard\rewind(file)
-          document\binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
-          Standard\assert(document\binary\cmp_read_array(@reader, @count) && count = 2)
-          Standard\assert(document\binary\cmp_read_int(@reader, @number) && number = -7)
-          Standard\assert(document\binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
+          document.binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+          Standard\assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
+          Standard\assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
+          Standard\assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
           Standard\assert(Standard\fclose(file) = 0)
           Standard\puts("MessagePack: [-7, ok]")
           return: 0
@@ -2854,12 +2854,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_cmp_messagepack.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1856)
+- [`document.binary\cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1856)
 
   **Форма вызова [`cmp_write_array16`](../../docs/core_catalog/bindings/document.lm2#L1856):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array16(input_ctx input_size)
+  document.binary\cmp\cmp_write_array16(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1266)
@@ -2872,12 +2872,12 @@
 
   [По теме: Как выбирать между array, linked list, queue и tree](../read.html?doc=html/reading/arrays-lists.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1912)
+- [`document.binary\cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1912)
 
   **Форма вызова [`cmp_write_array32`](../../docs/core_catalog/bindings/document.lm2#L1912):**
 
   ```lm2
-  document\binary\cmp\cmp_write_array32(input_ctx input_size)
+  document.binary\cmp\cmp_write_array32(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1279)
@@ -2900,14 +2900,14 @@
 | `uTagRequirement` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 | `nMantissa`, `Mantissa`, `nBase2Exponent`, `nBase10Exponent`, `bIsNegative`, `BigNumber` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 
-- [`document\binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12630)
+- [`document.binary\QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12630)
 
   Вместо этого используйте QCBOREncode_AddTBigFloat().
 
   **Форма вызова [`QCBOREncode_AddBigFloat`](../../docs/core_catalog/bindings/document.lm2#L12630):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3527) · [LMX adapter: document.lm2:12622](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12622)
@@ -2920,14 +2920,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11322)
+- [`document.binary\QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11322)
 
   Вместо этого используйте QCBOREncode_AddTBigFloatBigNum().
 
   **Форма вызова [`QCBOREncode_AddBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L11322):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3620) · [LMX adapter: document.lm2:11311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11311)
@@ -2940,14 +2940,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12930)
+- [`document.binary\QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12930)
 
   Добавьте стандартное boolean значение.
 
   **Форма вызова [`QCBOREncode_AddBool`](../../docs/core_catalog/bindings/document.lm2#L12930):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
+  document.binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4068) · [LMX adapter: document.lm2:12922](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12922)
@@ -2960,14 +2960,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12618)
+- [`document.binary\QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12618)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFraction().
 
   **Форма вызова [`QCBOREncode_AddDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L12618):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3346) · [LMX adapter: document.lm2:12610](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12610)
@@ -2980,14 +2980,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11307)
+- [`document.binary\QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11307)
 
   Вместо этого используйте QCBOREncode_AddTDecimalFractionBigNum().
 
   **Форма вызова [`QCBOREncode_AddDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L11307):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3438) · [LMX adapter: document.lm2:11296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11296)
@@ -3000,14 +3000,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12225)
+- [`document.binary\QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12225)
 
   Добавьте число с плавающей запятой точностью double к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddDouble`](../../docs/core_catalog/bindings/document.lm2#L12225):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2831) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12205)
@@ -3020,14 +3020,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12234)
+- [`document.binary\QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12234)
 
   Добавьте число с плавающей запятой точностью double без предпочтительной кодировки.
 
   **Форма вызова [`QCBOREncode_AddDoubleNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12234):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
+  document.binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2814) · [LMX adapter: document.lm2:12205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12205)
@@ -3040,14 +3040,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12249)
+- [`document.binary\QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12249)
 
   Добавьте число single precision с плавающей запятой к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddFloat`](../../docs/core_catalog/bindings/document.lm2#L12249):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2866) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12239)
@@ -3060,14 +3060,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12258)
+- [`document.binary\QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12258)
 
   Добавьте число с плавающей запятой single precision без предпочтительной кодировки.
 
   **Форма вызова [`QCBOREncode_AddFloatNoPreferred`](../../docs/core_catalog/bindings/document.lm2#L12258):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
+  document.binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2822) · [LMX adapter: document.lm2:12239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12239)
@@ -3080,14 +3080,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12343)
+- [`document.binary\QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12343)
 
   Добавьте битовое integer 64 со знаком в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_AddInt64`](../../docs/core_catalog/bindings/document.lm2#L12343):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
+  document.binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
   ```
 
   **Реализация C:** [qcbor_encode.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-585)
@@ -3100,14 +3100,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11177)
+- [`document.binary\QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11177)
 
   Вместо этого используйте QCBOREncode_AddTNegativeBignum().
 
   **Форма вызова [`QCBOREncode_AddNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L11177):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3266) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11170)
@@ -3120,14 +3120,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11184)
+- [`document.binary\QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11184)
 
   Вместо этого используйте QCBOREncode_AddTPositiveBignum().
 
   **Форма вызова [`QCBOREncode_AddPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L11184):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3206) · [LMX adapter: document.lm2:11170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11170)
@@ -3140,14 +3140,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13409)
+- [`document.binary\QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13409)
 
   Добавьте большое число с плавающей запятой к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTBigFloat`](../../docs/core_catalog/bindings/document.lm2#L13409):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
   ```
 
   <details>
@@ -3175,14 +3175,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13294)
+- [`document.binary\QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13294)
 
   Добавьте в закодированный вывод большое число с плавающей запятой и большой мантиссой.
 
   **Форма вызова [`QCBOREncode_AddTBigFloatBigNum`](../../docs/core_catalog/bindings/document.lm2#L13294):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+  document.binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
   ```
 
   <details>
@@ -3202,14 +3202,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13389)
+- [`document.binary\QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13389)
 
   Добавьте десятичную дробь к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTDecimalFraction`](../../docs/core_catalog/bindings/document.lm2#L13389):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
   ```
 
   <details>
@@ -3239,14 +3239,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13274)
+- [`document.binary\QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13274)
 
   Добавьте десятичную дробь с большой мантиссой к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTDecimalFractionBigNum`](../../docs/core_catalog/bindings/document.lm2#L13274):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+  document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
   ```
 
   <details>
@@ -3266,14 +3266,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13183)
+- [`document.binary\QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13183)
 
   Добавьте отрицательное большое число к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTNegativeBignum`](../../docs/core_catalog/bindings/document.lm2#L13183):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   <details>
@@ -3300,14 +3300,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13191)
+- [`document.binary\QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13191)
 
   Добавьте положительное большое число к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTPositiveBignum`](../../docs/core_catalog/bindings/document.lm2#L13191):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
+  document.binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
   ```
 
   <details>
@@ -3333,14 +3333,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13060)
+- [`document.binary\QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13060)
 
   Добавьте unsigned 64-битное integer к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddUInt64`](../../docs/core_catalog/bindings/document.lm2#L13060):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
+  document.binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
   ```
 
   <details>
@@ -3362,14 +3362,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12109)
+- [`document.binary\QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12109)
 
   Полуприватная function для добавления double с предпочтительной кодировкой. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_AddPreferredDouble`](../../docs/core_catalog/bindings/document.lm2#L12109):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
+  document.binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
   ```
 
   <details>
@@ -3389,14 +3389,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12122)
+- [`document.binary\QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12122)
 
   Полуприватная function для добавления float с предпочтительной кодировкой. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_AddPreferredFloat`](../../docs/core_catalog/bindings/document.lm2#L12122):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
+  document.binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
   ```
 
   <details>
@@ -3416,14 +3416,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13663)
+- [`document.binary\UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13663)
 
   Добавьте `double` к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendDouble`](../../docs/core_catalog/bindings/document.lm2#L13663):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
+  document.binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2234) · [LMX adapter: document.lm2:13655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13655)
@@ -3436,14 +3436,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13692)
+- [`document.binary\UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13692)
 
   Добавьте `float` к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendFloat`](../../docs/core_catalog/bindings/document.lm2#L13692):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
+  document.binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2227) · [LMX adapter: document.lm2:13684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13684)
@@ -3456,14 +3456,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13750)
+- [`document.binary\UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13750)
 
   Добавьте integer к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendUint16`](../../docs/core_catalog/bindings/document.lm2#L13750):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
+  document.binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2206) · [LMX adapter: document.lm2:13741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13741)
@@ -3476,14 +3476,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13780)
+- [`document.binary\UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13780)
 
   Добавьте integer к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendUint32`](../../docs/core_catalog/bindings/document.lm2#L13780):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
+  document.binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2212) · [LMX adapter: document.lm2:13771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13771)
@@ -3496,14 +3496,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13810)
+- [`document.binary\UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13810)
 
   Добавьте integer к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendUint64`](../../docs/core_catalog/bindings/document.lm2#L13810):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
+  document.binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2219) · [LMX adapter: document.lm2:13801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13801)
@@ -3516,14 +3516,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13679)
+- [`document.binary\UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13679)
 
   Вставьте `double` в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertDouble`](../../docs/core_catalog/bindings/document.lm2#L13679):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2162) · [LMX adapter: document.lm2:13668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13668)
@@ -3536,14 +3536,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13708)
+- [`document.binary\UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13708)
 
   Вставьте `float` в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertFloat`](../../docs/core_catalog/bindings/document.lm2#L13708):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2154) · [LMX adapter: document.lm2:13697](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13697)
@@ -3556,14 +3556,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13766)
+- [`document.binary\UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13766)
 
   Вставьте битовое integer 16 в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertUint16`](../../docs/core_catalog/bindings/document.lm2#L13766):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2027) · [LMX adapter: document.lm2:13755](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13755)
@@ -3576,14 +3576,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13796)
+- [`document.binary\UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13796)
 
   Вставьте битовое integer 32 в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertUint32`](../../docs/core_catalog/bindings/document.lm2#L13796):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2059) · [LMX adapter: document.lm2:13785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13785)
@@ -3596,14 +3596,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13826)
+- [`document.binary\UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13826)
 
   Вставьте битовое integer 64 в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertUint64`](../../docs/core_catalog/bindings/document.lm2#L13826):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2093) · [LMX adapter: document.lm2:13815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13815)
@@ -3616,12 +3616,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15590)
+- [`document.binary\cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15590)
 
   **Форма вызова [`cbor_encode_boolean`](../../docs/core_catalog/bindings/document.lm2#L15590):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-255) · [LMX adapter: document.lm2:15583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15583)
@@ -3634,12 +3634,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15547)
+- [`document.binary\cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15547)
 
   **Форма вызова [`cbor_encode_double`](../../docs/core_catalog/bindings/document.lm2#L15547):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_double(input_encoder input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-267) · [LMX adapter: document.lm2:15540](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15540)
@@ -3652,12 +3652,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15559)
+- [`document.binary\cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15559)
 
   **Форма вызова [`cbor_encode_float`](../../docs/core_catalog/bindings/document.lm2#L15559):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_float(input_encoder input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-265) · [LMX adapter: document.lm2:15552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15552)
@@ -3670,12 +3670,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15565)
+- [`document.binary\cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15565)
 
   **Форма вызова [`cbor_encode_float_as_half_float`](../../docs/core_catalog/bindings/document.lm2#L15565):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
   ```
 
   **Реализация C:** [cborencoder_float.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_float.c&lang=ru#line-32)
@@ -3688,14 +3688,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15461)
+- [`document.binary\cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15461)
 
   Добавляет значение с плавающей запятой type `fpType`, на которое указывает значение \a, к stream CBOR, предоставленному `encoder.`. Значение `fpType` должно быть одним из CborHalfFloatType, CborFloatType или CborDoubleType, в противном случае поведение этой function не определено.
 
   **Форма вызова [`cbor_encode_floating_point`](../../docs/core_catalog/bindings/document.lm2#L15461):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
+  document.binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
   ```
 
   <details>
@@ -3717,12 +3717,12 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15535)
+- [`document.binary\cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15535)
 
   **Форма вызова [`cbor_encode_half_float`](../../docs/core_catalog/bindings/document.lm2#L15535):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-262) · [LMX adapter: document.lm2:15527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15527)
@@ -3735,14 +3735,14 @@
 
   [По теме: Как floating-point, decimal и fixed-point ограничивают точность](../read.html?doc=html/reading/floating-point.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15578)
+- [`document.binary\cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15578)
 
   Добавляет подписанное битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
   **Форма вызова [`cbor_encode_int`](../../docs/core_catalog/bindings/document.lm2#L15578):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_int(input_encoder input_value)
   ```
 
   <details>
@@ -3762,14 +3762,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15676)
+- [`document.binary\cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15676)
 
   Добавляет отрицательное integer 64, абсолютное значение которого равно \a absolute_value, к stream CBOR, предоставленному `encoder.`.
 
   **Форма вызова [`cbor_encode_negative_int`](../../docs/core_catalog/bindings/document.lm2#L15676):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
+  document.binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
   ```
 
   <details>
@@ -3791,14 +3791,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15688)
+- [`document.binary\cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15688)
 
   Добавляет unsigned битовое integer 64 `value` к stream CBOR, предоставленному кодировщиком.
 
   **Форма вызова [`cbor_encode_uint`](../../docs/core_catalog/bindings/document.lm2#L15688):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_uint(input_encoder input_value)
   ```
 
   <details>
@@ -3818,14 +3818,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121)
+- [`document.binary\cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121)
 
   Записывает boolean значение в серверную часть
 
   **Форма вызова [`cmp_write_bool`](../../docs/core_catalog/bindings/document.lm2#L1121):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bool(input_ctx input_b)
+  document.binary\cmp\cmp_write_bool(input_ctx input_b)
   ```
 
   <a id="worked-capi_b784a2e284b05fc3"></a>
@@ -3835,7 +3835,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\cmp\cmp_write_bool(ctx b)
+  flag :native_bool document.binary\cmp\cmp_write_bool(ctx b)
   if: flag
       matches += 1
   ```
@@ -3852,14 +3852,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L797)
+- [`document.binary\cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L797)
 
   Записывает значение с плавающей запятой (одинарной точности или точности double) на серверную часть.
 
   **Форма вызова [`cmp_write_decimal`](../../docs/core_catalog/bindings/document.lm2#L797):**
 
   ```lm2
-  document\binary\cmp\cmp_write_decimal(input_ctx input_d)
+  document.binary\cmp\cmp_write_decimal(input_ctx input_d)
   ```
 
   **Реализация C:** [cmp.c:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-983)
@@ -3872,12 +3872,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L804)
+- [`document.binary\cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L804)
 
   **Форма вызова [`cmp_write_double`](../../docs/core_catalog/bindings/document.lm2#L804):**
 
   ```lm2
-  document\binary\cmp\cmp_write_double(input_ctx input_d)
+  document.binary\cmp\cmp_write_double(input_ctx input_d)
   ```
 
   **Реализация C:** [cmp.c:964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-964)
@@ -3899,14 +3899,14 @@
 | `size`, `len`, `slen`, `length`, `uPos`, `uStart` | Число элементов контейнера или длина строковых данных; позиции и длины UsefulOutBuf измеряются в байтах. |
 | `type`, `uTagRequirement`, `uTag`, `tag` | Тип или семантический тег формата. Для Protocol Buffers field_number выбирает поле, wiretype задаёт его представление. |
 
-- [`document\binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11159)
+- [`document.binary\QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11159)
 
   Вместо этого используйте QCBOREncode_AddTB64Text().
 
   **Форма вызова [`QCBOREncode_AddB64Text`](../../docs/core_catalog/bindings/document.lm2#L11159):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3750) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11152)
@@ -3919,14 +3919,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11166)
+- [`document.binary\QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11166)
 
   Вместо этого используйте QCBOREncode_AddTB64URLText().
 
   **Форма вызова [`QCBOREncode_AddB64URLText`](../../docs/core_catalog/bindings/document.lm2#L11166):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3805) · [LMX adapter: document.lm2:11152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11152)
@@ -3939,14 +3939,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11195)
+- [`document.binary\QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11195)
 
   Вместо этого используйте QCBOREncode_AddTBinaryUUID().
 
   **Форма вызова [`QCBOREncode_AddBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L11195):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3149) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11188)
@@ -3959,14 +3959,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11204)
+- [`document.binary\QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11204)
 
   Добавьте string byte в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_AddBytes`](../../docs/core_catalog/bindings/document.lm2#L11204):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3042) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11188)
@@ -3979,14 +3979,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11219)
+- [`document.binary\QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11219)
 
   Полуприватный method, позволяющий добавить только type и длину байтовой string.
 
   **Форма вызова [`QCBOREncode_AddBytesLenOnly`](../../docs/core_catalog/bindings/document.lm2#L11219):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3092) · [LMX adapter: document.lm2:11188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11188)
@@ -3999,14 +3999,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12270)
+- [`document.binary\QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12270)
 
   Вместо этого используйте QCBOREncode_AddTDateEpoch().
 
   **Форма вызова [`QCBOREncode_AddDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L12270):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
+  document.binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2984) · [LMX adapter: document.lm2:12263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12263)
@@ -4019,14 +4019,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11334)
+- [`document.binary\QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11334)
 
   Вместо этого используйте QCBOREncode_AddTDateString().
 
   **Форма вызова [`QCBOREncode_AddDateString`](../../docs/core_catalog/bindings/document.lm2#L11334):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
+  document.binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3972) · [LMX adapter: document.lm2:11327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11327)
@@ -4039,14 +4039,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11246)
+- [`document.binary\QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11246)
 
   Вместо этого используйте QCBOREncode_AddTMIMEData().
 
   **Форма вызова [`QCBOREncode_AddMIMEData`](../../docs/core_catalog/bindings/document.lm2#L11246):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3918) · [LMX adapter: document.lm2:11239](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11239)
@@ -4059,14 +4059,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14088)
+- [`document.binary\QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14088)
 
   Добавьте NULL к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddNULL`](../../docs/core_catalog/bindings/document.lm2#L14088):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
+  document.binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4099) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -4079,14 +4079,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11440)
+- [`document.binary\QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11440)
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddSZString`](../../docs/core_catalog/bindings/document.lm2#L11440):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
+  document.binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2772) · [LMX adapter: document.lm2:11433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11433)
@@ -4099,14 +4099,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12166)
+- [`document.binary\QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12166)
 
   Добавьте простое значение.
 
   **Форма вызова [`QCBOREncode_AddSimple`](../../docs/core_catalog/bindings/document.lm2#L12166):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
+  document.binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4027) · [LMX adapter: document.lm2:12154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12154)
@@ -4119,14 +4119,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13160)
+- [`document.binary\QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13160)
 
   Добавьте текст в кодировке Base64 в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_AddTB64Text`](../../docs/core_catalog/bindings/document.lm2#L13160):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   <details>
@@ -4146,14 +4146,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13170)
+- [`document.binary\QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13170)
 
   Добавьте данные в кодировке base64url в закодированный вывод.
 
   **Форма вызова [`QCBOREncode_AddTB64URLText`](../../docs/core_catalog/bindings/document.lm2#L13170):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
+  document.binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
   ```
 
   <details>
@@ -4174,14 +4174,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13206)
+- [`document.binary\QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13206)
 
   Добавьте двоичный код UUID к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTBinaryUUID`](../../docs/core_catalog/bindings/document.lm2#L13206):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
+  document.binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
   ```
 
   <details>
@@ -4201,14 +4201,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13352)
+- [`document.binary\QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13352)
 
   Добавьте дату на основе эпохи.
 
   **Форма вызова [`QCBOREncode_AddTDateEpoch`](../../docs/core_catalog/bindings/document.lm2#L13352):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
+  document.binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
   ```
 
   <details>
@@ -4228,14 +4228,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13314)
+- [`document.binary\QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13314)
 
   Добавьте string RFC 3339 date.
 
   **Форма вызова [`QCBOREncode_AddTDateString`](../../docs/core_catalog/bindings/document.lm2#L13314):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   <details>
@@ -4255,14 +4255,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13369)
+- [`document.binary\QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13369)
 
   Добавьте дату отсчета дней на основе эпохи.
 
   **Форма вызова [`QCBOREncode_AddTDaysEpoch`](../../docs/core_catalog/bindings/document.lm2#L13369):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
+  document.binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
   ```
 
   <details>
@@ -4282,14 +4282,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13328)
+- [`document.binary\QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13328)
 
   Добавьте string только с датой.
 
   **Форма вызова [`QCBOREncode_AddTDaysString`](../../docs/core_catalog/bindings/document.lm2#L13328):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
+  document.binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
   ```
 
   <details>
@@ -4309,14 +4309,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13221)
+- [`document.binary\QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13221)
 
   MIME закодированные данные на закодированный вывод.
 
   **Форма вызова [`QCBOREncode_AddTMIMEData`](../../docs/core_catalog/bindings/document.lm2#L13221):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
+  document.binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
   ```
 
   <details>
@@ -4343,14 +4343,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13252)
+- [`document.binary\QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13252)
 
   Добавьте текст URI к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddTURI`](../../docs/core_catalog/bindings/document.lm2#L13252):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
+  document.binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
   ```
 
   <details>
@@ -4370,14 +4370,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13078)
+- [`document.binary\QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13078)
 
   Добавьте номер тега.
 
   **Форма вызова [`QCBOREncode_AddTag`](../../docs/core_catalog/bindings/document.lm2#L13078):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
+  document.binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2803) · [LMX adapter: document.lm2:13064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13064)
@@ -4390,14 +4390,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11280)
+- [`document.binary\QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11280)
 
   Добавьте текстовую string UTF-8  к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddText`](../../docs/core_catalog/bindings/document.lm2#L11280):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
+  document.binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2741) · [LMX adapter: document.lm2:11261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11261)
@@ -4410,14 +4410,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11291)
+- [`document.binary\QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11291)
 
   Вместо этого используйте QCBOREncode_AddTURI().
 
   **Форма вызова [`QCBOREncode_AddURI`](../../docs/core_catalog/bindings/document.lm2#L11291):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
+  document.binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3695) · [LMX adapter: document.lm2:11284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11284)
@@ -4430,14 +4430,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14116)
+- [`document.binary\QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14116)
 
   Укажите начало закодированного CBOR, которое нужно обернуть в bstr.
 
   **Форма вызова [`QCBOREncode_BstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14116):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
+  document.binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4291) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -4450,14 +4450,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14125)
+- [`document.binary\QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14125)
 
   Отменить перенос string byte.
 
   **Форма вызова [`QCBOREncode_CancelBstrWrap`](../../docs/core_catalog/bindings/document.lm2#L14125):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
+  document.binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
   ```
 
   <details>
@@ -4479,7 +4479,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14055)
+- [`document.binary\QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14055)
 
   Укажите, является ли выходной buffer хранения NULL.
 
@@ -4490,7 +4490,7 @@
   **Форма вызова [`QCBOREncode_IsBufferNULL`](../../docs/core_catalog/bindings/document.lm2#L14055):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
+  document.binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4350) · [LMX adapter: document.lm2:14047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14047)
@@ -4503,7 +4503,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12149)
+- [`document.binary\QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12149)
 
   Получите подстроку закодированного CBOR для криптографического хеша.
 
@@ -4512,7 +4512,7 @@
   **Форма вызова [`QCBOREncode_SubString`](../../docs/core_catalog/bindings/document.lm2#L12149):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
+  document.binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
   ```
 
   <details>
@@ -4543,14 +4543,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13839)
+- [`document.binary\UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13839)
 
   Добавить byte к `UsefulOutBuf`
 
   **Форма вызова [`UsefulOutBuf_AppendByte`](../../docs/core_catalog/bindings/document.lm2#L13839):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
+  document.binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2199) · [LMX adapter: document.lm2:13831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13831)
@@ -4563,14 +4563,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13589)
+- [`document.binary\UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13589)
 
   Добавьте string, завершающуюся NULL, к `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendString`](../../docs/core_catalog/bindings/document.lm2#L13589):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
+  document.binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2188) · [LMX adapter: document.lm2:13582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13582)
@@ -4583,14 +4583,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13854)
+- [`document.binary\UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13854)
 
   Вставьте byte в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertByte`](../../docs/core_catalog/bindings/document.lm2#L13854):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2019) · [LMX adapter: document.lm2:13844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13844)
@@ -4603,14 +4603,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13603)
+- [`document.binary\UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13603)
 
   Вставьте string, завершающуюся NULL, в UsefulOutBuf.
 
   **Форма вызова [`UsefulOutBuf_InsertString`](../../docs/core_catalog/bindings/document.lm2#L13603):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2007) · [LMX adapter: document.lm2:13594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13594)
@@ -4623,7 +4623,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L617)
+- [`document.binary\base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L617)
 
   Закодируйте string EBCDIC, используя кодировку base64.
 
@@ -4632,7 +4632,7 @@
   **Форма вызова [`apr_base64_encode_binary`](../../docs/core_catalog/bindings/document.lm2#L617):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
+  document.binary\apr_util\base64_encode_binary(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   **Реализация C:** [apr_base64.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-257)
@@ -4645,7 +4645,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L475)
+- [`document.binary\decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L475)
 
   Преобразуйте base16 (шестнадцатеричный) в двоичные данные.
 
@@ -4654,7 +4654,7 @@
   **Форма вызова [`apr_decode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L475):**
 
   ```lm2
-  document\binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1451)
@@ -4667,7 +4667,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L495)
+- [`document.binary\decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L495)
 
   Преобразуйте base32 или base32hex с заполнением или без него в двоичные данные.
 
@@ -4676,7 +4676,7 @@
   **Форма вызова [`apr_decode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L495):**
 
   ```lm2
-  document\binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1031)
@@ -4689,7 +4689,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L515)
+- [`document.binary\decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L515)
 
   Преобразуйте base64 или base64url с заполнением или без него в двоичные данные.
 
@@ -4698,7 +4698,7 @@
   **Форма вызова [`apr_decode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L515):**
 
   ```lm2
-  document\binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-488)
@@ -4711,7 +4711,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L413)
+- [`document.binary\encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L413)
 
   Преобразуйте двоичные данные в base16 (шестнадцатеричный).
 
@@ -4720,7 +4720,7 @@
   **Форма вызова [`apr_encode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L413):**
 
   ```lm2
-  document\binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base16_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1269)
@@ -4733,7 +4733,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L429)
+- [`document.binary\encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L429)
 
   Преобразование двоичных данных в base32.
 
@@ -4742,7 +4742,7 @@
   **Форма вызова [`apr_encode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L429):**
 
   ```lm2
-  document\binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base32_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-741)
@@ -4755,7 +4755,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L446)
+- [`document.binary\encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L446)
 
   Преобразуйте двоичные данные в base64.
 
@@ -4764,7 +4764,7 @@
   **Форма вызова [`apr_encode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L446):**
 
   ```lm2
-  document\binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base64_binary(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-280)
@@ -4777,7 +4777,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L193)
+- [`document.binary\pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L193)
 
   Преобразуйте base16 (шестнадцатеричный) в двоичные данные и верните результаты из пула.
 
@@ -4786,7 +4786,7 @@
   **Форма вызова [`apr_pdecode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L193):**
 
   ```lm2
-  document\binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1553)
@@ -4799,7 +4799,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L207)
+- [`document.binary\pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L207)
 
   Преобразуйте base32 или base32hex с заполнением или без него в двоичные данные и верните результаты из пула.
 
@@ -4808,7 +4808,7 @@
   **Форма вызова [`apr_pdecode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L207):**
 
   ```lm2
-  document\binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1187)
@@ -4821,7 +4821,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L221)
+- [`document.binary\pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L221)
 
   Преобразуйте base64 или base64url с заполнением или без него в двоичные данные и верните результаты из пула.
 
@@ -4830,7 +4830,7 @@
   **Форма вызова [`apr_pdecode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L221):**
 
   ```lm2
-  document\binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-604)
@@ -4843,7 +4843,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L243)
+- [`document.binary\pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L243)
 
   Преобразуйте двоичные данные в формат base16 (шестнадцатеричный) и верните результаты из пула.
 
@@ -4852,7 +4852,7 @@
   **Форма вызова [`apr_pencode_base16_binary`](../../docs/core_catalog/bindings/document.lm2#L243):**
 
   ```lm2
-  document\binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base16_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1347)
@@ -4865,7 +4865,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L256)
+- [`document.binary\pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L256)
 
   Преобразуйте двоичные данные в base32 и верните результаты из пула.
 
@@ -4874,7 +4874,7 @@
   **Форма вызова [`apr_pencode_base32_binary`](../../docs/core_catalog/bindings/document.lm2#L256):**
 
   ```lm2
-  document\binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base32_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-874)
@@ -4887,7 +4887,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L270)
+- [`document.binary\pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L270)
 
   Преобразуйте двоичные данные в base64 и верните результаты из пула.
 
@@ -4896,7 +4896,7 @@
   **Форма вызова [`apr_pencode_base64_binary`](../../docs/core_catalog/bindings/document.lm2#L270):**
 
   ```lm2
-  document\binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base64_binary(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-371)
@@ -4909,14 +4909,14 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15522)
+- [`document.binary\cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15522)
 
   Добавляет string byte `string` длиной `length` к stream CBOR, предоставленному `encoder.` CBOR . string byte представляют собой произвольные необработанные данные.
 
   **Форма вызова [`cbor_encode_byte_string`](../../docs/core_catalog/bindings/document.lm2#L15522):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
+  document.binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
   ```
 
   <details>
@@ -4936,12 +4936,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16146)
+- [`document.binary\cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16146)
 
   **Форма вызова [`cbor_encode_null`](../../docs/core_catalog/bindings/document.lm2#L16146):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_null(input_encoder)
+  document.binary\tinycbor\cbor_encode_null(input_encoder)
   ```
 
   **Реализация в заголовке:** [cbor.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-257) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
@@ -4954,14 +4954,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15701)
+- [`document.binary\cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15701)
 
   Добавляет значение CBOR Simple Type `value` к stream CBOR, предоставленному кодировщиком.
 
   **Форма вызова [`cbor_encode_simple_value`](../../docs/core_catalog/bindings/document.lm2#L15701):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
+  document.binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
   ```
 
   <details>
@@ -4981,14 +4981,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15443)
+- [`document.binary\cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15443)
 
   Добавляет тег CBOR `tag` к stream CBOR, предоставленному `encoder.`.
 
   **Форма вызова [`cbor_encode_tag`](../../docs/core_catalog/bindings/document.lm2#L15443):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
+  document.binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
   ```
 
   <details>
@@ -5008,14 +5008,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15489)
+- [`document.binary\cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15489)
 
   Добавляет текстовую string `string` длины `length` к stream CBOR, предоставленному `encoder.` CBOR , требуется, чтобы `string` был действительным UTF-8, , но TinyCBOR не выполняет проверку правильности.
 
   **Форма вызова [`cbor_encode_text_string`](../../docs/core_catalog/bindings/document.lm2#L15489):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
+  document.binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
   ```
 
   <details>
@@ -5035,12 +5035,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15473)
+- [`document.binary\cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15473)
 
   **Форма вызова [`cbor_encode_text_stringz`](../../docs/core_catalog/bindings/document.lm2#L15473):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
+  document.binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
   ```
 
   **Реализация в заголовке:** [cbor.h:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-249) · [LMX adapter: document.lm2:15466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15466)
@@ -5053,12 +5053,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16151)
+- [`document.binary\cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16151)
 
   **Форма вызова [`cbor_encode_undefined`](../../docs/core_catalog/bindings/document.lm2#L16151):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_undefined(input_encoder)
+  document.binary\tinycbor\cbor_encode_undefined(input_encoder)
   ```
 
   **Реализация в заголовке:** [cbor.h:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-259) · [LMX adapter: document.lm2:16141](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
@@ -5071,12 +5071,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16209)
+- [`document.binary\cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16209)
 
   **Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../../docs/core_catalog/bindings/document.lm2#L16209):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
+  document.binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
   ```
 
   <a id="worked-capi_a902960495df5f9d"></a>
@@ -5085,7 +5085,7 @@
   Сравним результат `cbor_encoder_get_extra_bytes_needed` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
+  measured :size_t document.binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -5101,12 +5101,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16199)
+- [`document.binary\cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16199)
 
   **Форма вызова [`cbor_value_finish_string_iteration`](../../docs/core_catalog/bindings/document.lm2#L16199):**
 
   ```lm2
-  document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
+  document.binary\tinycbor\cbor_value_finish_string_iteration(input_value)
   ```
 
   **Реализация в заголовке:** [cbor.h:541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-541) · [LMX adapter: document.lm2:16189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
@@ -5119,14 +5119,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L758)
+- [`document.binary\cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L758)
 
   Записывает двоичные данные на серверную часть
 
   **Форма вызова [`cmp_write_bin`](../../docs/core_catalog/bindings/document.lm2#L758):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_bin(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [cmp.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1249)
@@ -5139,12 +5139,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L741)
+- [`document.binary\cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L741)
 
   **Форма вызова [`cmp_write_bin16`](../../docs/core_catalog/bindings/document.lm2#L741):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [cmp.c:1199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1199)
@@ -5157,12 +5157,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1864)
+- [`document.binary\cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1864)
 
   **Форма вызова [`cmp_write_bin16_marker`](../../docs/core_catalog/bindings/document.lm2#L1864):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1186)
@@ -5175,12 +5175,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L767)
+- [`document.binary\cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L767)
 
   **Форма вызова [`cmp_write_bin32`](../../docs/core_catalog/bindings/document.lm2#L767):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [cmp.c:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1226)
@@ -5193,12 +5193,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1920)
+- [`document.binary\cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1920)
 
   **Форма вызова [`cmp_write_bin32_marker`](../../docs/core_catalog/bindings/document.lm2#L1920):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1213)
@@ -5211,12 +5211,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L783)
+- [`document.binary\cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L783)
 
   **Форма вызова [`cmp_write_bin8`](../../docs/core_catalog/bindings/document.lm2#L783):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
+  document.binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
   ```
 
   **Реализация C:** [cmp.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1172)
@@ -5229,12 +5229,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2054)
+- [`document.binary\cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2054)
 
   **Форма вызова [`cmp_write_bin8_marker`](../../docs/core_catalog/bindings/document.lm2#L2054):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1161)
@@ -5247,14 +5247,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1930)
+- [`document.binary\cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1930)
 
   Записывает маркер двоичных данных на серверную часть. Это полезно, если вы записываете данные порциями, а не по одному.
 
   **Форма вызова [`cmp_write_bin_marker`](../../docs/core_catalog/bindings/document.lm2#L1930):**
 
   ```lm2
-  document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
+  document.binary\cmp\cmp_write_bin_marker(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1240)
@@ -5267,14 +5267,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1063)
+- [`document.binary\cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1063)
 
   Записывает расширенный type в бэкэнд
 
   **Форма вызова [`cmp_write_ext`](../../docs/core_catalog/bindings/document.lm2#L1063):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
   ```
 
   **Реализация C:** [cmp.c:1558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1558)
@@ -5287,12 +5287,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1017)
+- [`document.binary\cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1017)
 
   **Форма вызова [`cmp_write_ext16`](../../docs/core_catalog/bindings/document.lm2#L1017):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
   ```
 
   **Реализация C:** [cmp.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1499)
@@ -5305,12 +5305,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L999)
+- [`document.binary\cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L999)
 
   **Форма вызова [`cmp_write_ext16_marker`](../../docs/core_catalog/bindings/document.lm2#L999):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
   ```
 
   **Реализация C:** [cmp.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1481)
@@ -5323,12 +5323,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1073)
+- [`document.binary\cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1073)
 
   **Форма вызова [`cmp_write_ext32`](../../docs/core_catalog/bindings/document.lm2#L1073):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
   ```
 
   **Реализация C:** [cmp.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1528)
@@ -5341,12 +5341,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1033)
+- [`document.binary\cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1033)
 
   **Форма вызова [`cmp_write_ext32_marker`](../../docs/core_catalog/bindings/document.lm2#L1033):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
   ```
 
   **Реализация C:** [cmp.c:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1510)
@@ -5359,12 +5359,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1107)
+- [`document.binary\cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1107)
 
   **Форма вызова [`cmp_write_ext8`](../../docs/core_catalog/bindings/document.lm2#L1107):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
+  document.binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
   ```
 
   **Реализация C:** [cmp.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1470)
@@ -5377,12 +5377,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1089)
+- [`document.binary\cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1089)
 
   **Форма вызова [`cmp_write_ext8_marker`](../../docs/core_catalog/bindings/document.lm2#L1089):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
   ```
 
   **Реализация C:** [cmp.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1454)
@@ -5395,14 +5395,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1044)
+- [`document.binary\cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1044)
 
   Записывает маркер расширенного type в серверную часть. Это полезно, если вы хотите записывать данные type порциями, а не по одному.
 
   **Форма вызова [`cmp_write_ext_marker`](../../docs/core_catalog/bindings/document.lm2#L1044):**
 
   ```lm2
-  document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
+  document.binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
   ```
 
   **Реализация C:** [cmp.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1539)
@@ -5415,12 +5415,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L951)
+- [`document.binary\cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L951)
 
   **Форма вызова [`cmp_write_fixext1`](../../docs/core_catalog/bindings/document.lm2#L951):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
+  document.binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
   ```
 
   **Реализация C:** [cmp.c:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1355)
@@ -5433,12 +5433,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L959)
+- [`document.binary\cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L959)
 
   **Форма вызова [`cmp_write_fixext16`](../../docs/core_catalog/bindings/document.lm2#L959):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
+  document.binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
   ```
 
   **Реализация C:** [cmp.c:1443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1443)
@@ -5462,14 +5462,14 @@
 | `nMantissa`, `nExponent`, `BigNumMantissa`, `bBigNumIsNegative` | Мантисса, знак и степень для больших чисел и дробей CBOR; варианты Base2 и Base10 задают основание степени. |
 | `parentEncoder`, `buffer`, `pBytes`, `Storage`, `pEncodedCBOR`, `uEncodedLen` | Вложенный encoder связывают с родительским; Nanopb получает описание полей и исходный объект. Finish возвращает закодированный диапазон, callbacks обслуживают вывод и завершение. |
 
-- [`document\binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11235)
+- [`document.binary\QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11235)
 
   Добавьте несколько уже закодированных byte CBOR.
 
   **Форма вызова [`QCBOREncode_AddEncoded`](../../docs/core_catalog/bindings/document.lm2#L11235):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
+  document.binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
   ```
 
   **Реализация C:** [qcbor_encode.c:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-635)
@@ -5482,14 +5482,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11257)
+- [`document.binary\QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11257)
 
   Вместо этого используйте QCBOREncode_AddTRegex().
 
   **Форма вызова [`QCBOREncode_AddRegex`](../../docs/core_catalog/bindings/document.lm2#L11257):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
+  document.binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:3863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-3863) · [LMX adapter: document.lm2:11250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-11250)
@@ -5502,14 +5502,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13236)
+- [`document.binary\QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13236)
 
   Добавьте регулярное выражение, совместимое с Perl.
 
   **Форма вызова [`QCBOREncode_AddTRegex`](../../docs/core_catalog/bindings/document.lm2#L13236):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
+  document.binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
   ```
 
   <details>
@@ -5529,14 +5529,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14097)
+- [`document.binary\QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14097)
 
   Добавьте "undef" к закодированному выводу.
 
   **Форма вызова [`QCBOREncode_AddUndef`](../../docs/core_catalog/bindings/document.lm2#L14097):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
+  document.binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4126) · [LMX adapter: document.lm2:14081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14081)
@@ -5549,7 +5549,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8979)
+- [`document.binary\QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8979)
 
   Закодируйте заголовок элемента данных CBOR.
 
@@ -5558,7 +5558,7 @@
   **Форма вызова [`QCBOREncode_EncodeHead`](../../docs/core_catalog/bindings/document.lm2#L8979):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
+  document.binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
   ```
 
   <details>
@@ -5589,7 +5589,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13007)
+- [`document.binary\QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13007)
 
   Получите закодированный результат.
 
@@ -5624,7 +5624,7 @@
   **Форма вызова [`QCBOREncode_Finish`](../../docs/core_catalog/bindings/document.lm2#L13007):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
+  document.binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
   ```
 
   <details>
@@ -5654,7 +5654,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13032)
+- [`document.binary\QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13032)
 
   Получите закодированный CBOR и статус ошибки.
 
@@ -5665,7 +5665,7 @@
   **Форма вызова [`QCBOREncode_FinishGetSize`](../../docs/core_catalog/bindings/document.lm2#L13032):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
+  document.binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
   ```
 
   <a id="worked-capi_a540d99b5d4e2cfc"></a>
@@ -5675,11 +5675,11 @@
 
   ```lm2
   ReadQCBOREncodeFinishGetSize:
-      pCtx :@document\binary\qcbor\QCBOREncodeContext
+      pCtx :@document.binary\qcbor\QCBOREncodeContext
       uEncodedLen :@size_t
-      return: document\binary\qcbor\QCBORError
+      return: document.binary\qcbor\QCBORError
       run:
-          return: document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx uEncodedLen)
+          return: document.binary\qcbor\QCBOREncode_FinishGetSize(pCtx uEncodedLen)
   ```
 
   При вызове `run` получим значение типа `QCBORError`. Его можно передать следующему методу с таким же типом входа.
@@ -5701,7 +5701,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14031)
+- [`document.binary\QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14031)
 
   Получите состояние ошибки кодирования.
 
@@ -5712,7 +5712,7 @@
   **Форма вызова [`QCBOREncode_GetErrorState`](../../docs/core_catalog/bindings/document.lm2#L14031):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
+  document.binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4364) · [LMX adapter: document.lm2:14022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14022)
@@ -5725,14 +5725,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11147)
+- [`document.binary\QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11147)
 
   Инициализируйте кодировщик.
 
   **Форма вызова [`QCBOREncode_Init`](../../docs/core_catalog/bindings/document.lm2#L11147):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
+  document.binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
   ```
 
   <details>
@@ -5756,14 +5756,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13145)
+- [`document.binary\QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13145)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_AddBuffer`](../../docs/core_catalog/bindings/document.lm2#L13145):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
+  document.binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
   ```
 
   **Реализация C:** [qcbor_encode.c:622](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-622)
@@ -5776,14 +5776,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13098)
+- [`document.binary\QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13098)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_AddExpMantissa`](../../docs/core_catalog/bindings/document.lm2#L13098):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
+  document.binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
   ```
 
   **Реализация C:** [qcbor_encode.c:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=ru#line-710)
@@ -5796,14 +5796,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12183)
+- [`document.binary\QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12183)
 
   Полуприватный method для добавления простых элементов и чисел с плавающей запятой.
 
   **Форма вызова [`QCBOREncode_Private_AddType7`](../../docs/core_catalog/bindings/document.lm2#L12183):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
+  document.binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:2629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-2629) · [LMX adapter: document.lm2:12171](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-12171)
@@ -5816,14 +5816,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12200)
+- [`document.binary\QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12200)
 
   Полуприватная function, используемая общедоступными встроенными function. См. qcbor_encode.c.
 
   **Форма вызова [`QCBOREncode_Private_AppendCBORHead`](../../docs/core_catalog/bindings/document.lm2#L12200):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
+  document.binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
   ```
 
   <details>
@@ -5843,7 +5843,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14043)
+- [`document.binary\QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14043)
 
   Получите buffer хранения, переданный в QCBOREncode_Init().
 
@@ -5854,7 +5854,7 @@
   **Форма вызова [`QCBOREncode_RetrieveOutputStorage`](../../docs/core_catalog/bindings/document.lm2#L14043):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
+  document.binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4357) · [LMX adapter: document.lm2:14035](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14035)
@@ -5867,7 +5867,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14077)
+- [`document.binary\QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14077)
 
   Возвращает текущий конец закодированных данных.
 
@@ -5887,7 +5887,7 @@
   **Форма вызова [`QCBOREncode_Tell`](../../docs/core_catalog/bindings/document.lm2#L14077):**
 
   ```lm2
-  document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
+  document.binary\qcbor\QCBOREncode_Tell(input_pCtx)
   ```
 
   **Реализация в заголовке:** [qcbor_encode.h:4385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=ru#line-4385) · [LMX adapter: document.lm2:14059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14059)
@@ -5900,14 +5900,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13634)
+- [`document.binary\UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13634)
 
   Добавьте byte в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendData`](../../docs/core_catalog/bindings/document.lm2#L13634):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
+  document.binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2179) · [LMX adapter: document.lm2:13624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13624)
@@ -5920,14 +5920,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13563)
+- [`document.binary\UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13563)
 
   Добавьте `UsefulBuf` в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_AppendUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13563):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
+  document.binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-2171) · [LMX adapter: document.lm2:13555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-13555)
@@ -5940,7 +5940,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14373)
+- [`document.binary\UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14373)
 
   Возвращает, были ли добавлены какие-либо данные в `UsefulOutBuf`.
 
@@ -5949,7 +5949,7 @@
   **Форма вызова [`UsefulOutBuf_AtStart`](../../docs/core_catalog/bindings/document.lm2#L14373):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
+  document.binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
   ```
 
   **Реализация в заголовке:** [UsefulBuf.h:1991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=ru#line-1991) · [LMX adapter: document.lm2:14366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-14366)
@@ -5962,14 +5962,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13650)
+- [`document.binary\UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13650)
 
   Вставьте buffer данных в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertData`](../../docs/core_catalog/bindings/document.lm2#L13650):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
   ```
 
   <details>
@@ -5989,14 +5989,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13577)
+- [`document.binary\UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13577)
 
   Вставляет byte в `UsefulOutBuf`.
 
   **Форма вызова [`UsefulOutBuf_InsertUsefulBuf`](../../docs/core_catalog/bindings/document.lm2#L13577):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
+  document.binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
   ```
 
   <details>
@@ -6061,7 +6061,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L601)
+- [`document.binary\base64_encode`](../../docs/core_catalog/bindings/document.lm2#L601)
 
   Закодируйте текстовую string, используя кодировку base64.
 
@@ -6070,7 +6070,7 @@
   **Форма вызова [`apr_base64_encode`](../../docs/core_catalog/bindings/document.lm2#L601):**
 
   ```lm2
-  document\binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
+  document.binary\apr_util\base64_encode(input_coded_dst input_plain_src input_len_plain_src)
   ```
 
   **Реализация C:** [apr_base64.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-216)
@@ -6083,7 +6083,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L571)
+- [`document.binary\base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L571)
 
   Учитывая длину незакодированной string, получите длину закодированной string.
 
@@ -6092,7 +6092,7 @@
   **Форма вызова [`apr_base64_encode_len`](../../docs/core_catalog/bindings/document.lm2#L571):**
 
   ```lm2
-  document\binary\apr_util\base64_encode_len(input_len)
+  document.binary\apr_util\base64_encode_len(input_len)
   ```
 
   **Реализация C:** [apr_base64.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fencoding%2Fapr_base64.c&lang=ru#line-209)
@@ -6105,7 +6105,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L298)
+- [`document.binary\decode_base16`](../../docs/core_catalog/bindings/document.lm2#L298)
 
   Преобразование base16 (шестнадцатеричного) в текстовые данные.
 
@@ -6114,7 +6114,7 @@
   **Форма вызова [`apr_decode_base16`](../../docs/core_catalog/bindings/document.lm2#L298):**
 
   ```lm2
-  document\binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1373)
@@ -6127,7 +6127,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L317)
+- [`document.binary\decode_base32`](../../docs/core_catalog/bindings/document.lm2#L317)
 
   Преобразование base32 или base32hex с заполнением или без него в текстовые данные.
 
@@ -6136,7 +6136,7 @@
   **Форма вызова [`apr_decode_base32`](../../docs/core_catalog/bindings/document.lm2#L317):**
 
   ```lm2
-  document\binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-899)
@@ -6149,7 +6149,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L336)
+- [`document.binary\decode_base64`](../../docs/core_catalog/bindings/document.lm2#L336)
 
   Преобразуйте base64 или base64url с заполнением или без него в текстовые данные.
 
@@ -6158,7 +6158,7 @@
   **Форма вызова [`apr_decode_base64`](../../docs/core_catalog/bindings/document.lm2#L336):**
 
   ```lm2
-  document\binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\decode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-396)
@@ -6171,7 +6171,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L353)
+- [`document.binary\encode_base16`](../../docs/core_catalog/bindings/document.lm2#L353)
 
   Преобразование текстовых данных в формат base16 (шестнадцатеричный).
 
@@ -6180,7 +6180,7 @@
   **Форма вызова [`apr_encode_base16`](../../docs/core_catalog/bindings/document.lm2#L353):**
 
   ```lm2
-  document\binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base16(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1213)
@@ -6193,7 +6193,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L370)
+- [`document.binary\encode_base32`](../../docs/core_catalog/bindings/document.lm2#L370)
 
   Преобразование текстовых данных в base32.
 
@@ -6202,7 +6202,7 @@
   **Форма вызова [`apr_encode_base32`](../../docs/core_catalog/bindings/document.lm2#L370):**
 
   ```lm2
-  document\binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base32(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-630)
@@ -6215,7 +6215,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L388)
+- [`document.binary\encode_base64`](../../docs/core_catalog/bindings/document.lm2#L388)
 
   Преобразование текстовых данных в base64.
 
@@ -6224,7 +6224,7 @@
   **Форма вызова [`apr_encode_base64`](../../docs/core_catalog/bindings/document.lm2#L388):**
 
   ```lm2
-  document\binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
+  document.binary\apr\encode_base64(input_dest input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-211)
@@ -6237,7 +6237,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L100)
+- [`document.binary\pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L100)
 
   Преобразуйте base16 (шестнадцатеричный) и верните результаты из пула.
 
@@ -6246,7 +6246,7 @@
   **Форма вызова [`apr_pdecode_base16`](../../docs/core_catalog/bindings/document.lm2#L100):**
 
   ```lm2
-  document\binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1528)
@@ -6259,7 +6259,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L114)
+- [`document.binary\pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L114)
 
   Преобразуйте base32 или base32hex с заполнением или без него в текстовые данные и возвращайте результаты из пула.
 
@@ -6268,7 +6268,7 @@
   **Форма вызова [`apr_pdecode_base32`](../../docs/core_catalog/bindings/document.lm2#L114):**
 
   ```lm2
-  document\binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1162)
@@ -6281,7 +6281,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L128)
+- [`document.binary\pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L128)
 
   Преобразуйте base64 или base64url с заполнением или без него в текстовые данные и верните результаты из пула.
 
@@ -6290,7 +6290,7 @@
   **Форма вызова [`apr_pdecode_base64`](../../docs/core_catalog/bindings/document.lm2#L128):**
 
   ```lm2
-  document\binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pdecode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-579)
@@ -6303,7 +6303,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L142)
+- [`document.binary\pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L142)
 
   Преобразуйте текстовые данные в формат base16 (шестнадцатеричный) и верните результаты из пула.
 
@@ -6312,7 +6312,7 @@
   **Форма вызова [`apr_pencode_base16`](../../docs/core_catalog/bindings/document.lm2#L142):**
 
   ```lm2
-  document\binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base16(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-1322)
@@ -6325,7 +6325,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L156)
+- [`document.binary\pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L156)
 
   Преобразуйте текстовые данные в формат base32 и верните результаты из пула.
 
@@ -6334,7 +6334,7 @@
   **Форма вызова [`apr_pencode_base32`](../../docs/core_catalog/bindings/document.lm2#L156):**
 
   ```lm2
-  document\binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base32(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-849)
@@ -6347,7 +6347,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L171)
+- [`document.binary\pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L171)
 
   Преобразуйте текстовые данные в формат base64 и верните результаты из пула.
 
@@ -6356,7 +6356,7 @@
   **Форма вызова [`apr_pencode_base64`](../../docs/core_catalog/bindings/document.lm2#L171):**
 
   ```lm2
-  document\binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
+  document.binary\apr\pencode_base64(input_p input_src input_slen input_flags input_len)
   ```
 
   **Реализация C:** [apr_encode.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fencoding%2Fapr_encode.c&lang=ru#line-346)
@@ -6369,14 +6369,14 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`document\binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15507)
+- [`document.binary\cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15507)
 
   Помещает данные длиной `length` из `raw` в buffer кодирования \a encoder. Эту function можно использовать, если вы сохранили данные в кодировке CBOR и хотите поместить их в текущий buffer кодирования. Помните, что вы несете ответственность за достоверность данных в `raw` и за то, чтобы достоверность результирующего stream после этой операции оставалась действительной.
 
   **Форма вызова [`cbor_encode_raw`](../../docs/core_catalog/bindings/document.lm2#L15507):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
+  document.binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
   ```
 
   <details>
@@ -6396,14 +6396,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15607)
+- [`document.binary\cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15607)
 
   Создает array CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `arrayEncoder`, чтобы элементы можно было добавлять в array с помощью function CborEncoder. array необходимо завершить вызовом cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `arrayEncoder`.
 
   **Форма вызова [`cbor_encoder_create_array`](../../docs/core_catalog/bindings/document.lm2#L15607):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
+  document.binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
   ```
 
   <details>
@@ -6439,23 +6439,23 @@
       return: int
       run:
           bytes :[32]uint8_t
-          document\binary\tinycbor\CborEncoder: encoder array
-          parser :document\binary\tinycbor\CborParser
-          document\binary\tinycbor\CborValue: root item
+          document.binary\tinycbor\CborEncoder: encoder array
+          parser :document.binary\tinycbor\CborParser
+          document.binary\tinycbor\CborValue: root item
           int: first second
-          document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
-          Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
-          Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
-          Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
-          length :size_t document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+          document.binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
+          Standard\assert(document.binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
+          Standard\assert(document.binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document.binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
+          Standard\assert(document.binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
+          length :size_t document.binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
           Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-          Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
-          Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
-          Standard\assert(document\binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
-          Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
-          Standard\assert(document\binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
-          Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@item))
-          Standard\assert(document\binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@root))
+          Standard\assert(document.binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
+          Standard\assert(document.binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
+          Standard\assert(document.binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
+          Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
+          Standard\assert(document.binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
+          Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document.binary\cbor_value_at_end(@item))
+          Standard\assert(document.binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document.binary\cbor_value_at_end(@root))
           Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
           return: 0
   ```
@@ -6464,14 +6464,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_tinycbor_array.lm3&lang=ru&ref=main#line-1)
 
-- [`document\binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15623)
+- [`document.binary\cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15623)
 
   Создает карту CBOR в stream CBOR, предоставленном `parentEncoder`, и инициализирует `mapEncoder`, чтобы элементы можно было добавлять на карту с помощью function CborEncoder. Сопоставление должно быть завершено путем вызова cbor_encoder_close_container() или cbor_encoder_close_container_checked() с теми же parameter `encoder` и `mapEncoder`.
 
   **Форма вызова [`cbor_encoder_create_map`](../../docs/core_catalog/bindings/document.lm2#L15623):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
+  document.binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
   ```
 
   <details>
@@ -6496,12 +6496,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15770)
+- [`document.binary\cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15770)
 
   **Форма вызова [`cbor_encoder_get_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L15770):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
+  document.binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
   ```
 
   **Реализация в заголовке:** [cbor.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280) · [LMX adapter: document.lm2:15763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15763)
@@ -6514,14 +6514,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15661)
+- [`document.binary\cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15661)
 
   Инициализирует structure CborEncoder `encoder`, указывая ее на buffer \a buffer размера `size.`. field `flags` в настоящее время не используется и должно быть равно нулю.
 
   **Форма вызова [`cbor_encoder_init`](../../docs/core_catalog/bindings/document.lm2#L15661):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
+  document.binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
   ```
 
   **Реализация C:** [cborencoder.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-195)
@@ -6534,12 +6534,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15430)
+- [`document.binary\cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15430)
 
   **Форма вызова [`cbor_encoder_init_writer`](../../docs/core_catalog/bindings/document.lm2#L15430):**
 
   ```lm2
-  document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
+  document.binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
   ```
 
   **Реализация C:** [cborencoder.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-203)
@@ -6552,14 +6552,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2334)
+- [`document.binary\cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2334)
 
   Записывает false на серверную часть
 
   **Форма вызова [`cmp_write_false`](../../docs/core_catalog/bindings/document.lm2#L2334):**
 
   ```lm2
-  document\binary\cmp\cmp_write_false(input_ctx)
+  document.binary\cmp\cmp_write_false(input_ctx)
   ```
 
   **Реализация C:** [cmp.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1002)
@@ -6572,12 +6572,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2061)
+- [`document.binary\cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2061)
 
   **Форма вызова [`cmp_write_fixarray`](../../docs/core_catalog/bindings/document.lm2#L2061):**
 
   ```lm2
-  document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
+  document.binary\cmp\cmp_write_fixarray(input_ctx input_size)
   ```
 
   **Реализация C:** [cmp.c:1258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1258)
@@ -6600,7 +6600,7 @@ Base64Capacity:
     return: int
     run:
         sourceBytes :int 3
-        return: document\binary\apr_util\base64_encode_len(sourceBytes)
+        return: document.binary\apr_util\base64_encode_len(sourceBytes)
 ```
 
 Три исходных байта превращаются в четыре символа. С учётом нуля для результата нужно выделить 5 байтов.
@@ -6618,11 +6618,11 @@ Base64Capacity:
 
 ```lm2
 EncodedBytes:
-    const: encoder :@document\binary\tinycbor\CborEncoder
+    const: encoder :@document.binary\tinycbor\CborEncoder
     const: buffer :@uint8_t
     return: size_t
     run:
-        return: document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
+        return: document.binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
 ```
 
 Длина равна 2. Первый байт CBOR указывает способ записи, второй содержит число 24.

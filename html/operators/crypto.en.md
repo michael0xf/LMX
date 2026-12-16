@@ -18,7 +18,7 @@ Cryptographic operations are grouped by task: protect contents, authenticate dat
 
 ## Related groups
 
-- [Certificates](crypto-certificate.en.md) — `crypto\certificate`.
+- [Certificates](crypto-certificate.en.md) — `crypto.certificate`.
 
 ## Operations by purpose
 
@@ -57,7 +57,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `ctx` is the CTR-DRBG context that free clears and releases.
 
-- [`crypto\mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21900)
+- [`crypto.mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21900)
 
   This function resets CTR_DRBG context to the state immediately after initial call of mbedtls_ctr_drbg_init().
 
@@ -82,7 +82,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`mbedtls_ctr_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L21900):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_free(input_ctx)
+  crypto.mbedtls\mbedtls_ctr_drbg_free(input_ctx)
   ```
 
   <a id="worked-capi_455beb97ea308731"></a>
@@ -92,7 +92,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      crypto\mbedtls\mbedtls_ctr_drbg_free(ctx)
+      crypto.mbedtls\mbedtls_ctr_drbg_free(ctx)
       releasePending := 0
   ```
 
@@ -114,7 +114,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `ctx` is storage for a CTR-DRBG context; init prepares it for a subsequent seed call.
 
-- [`crypto\mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21907)
+- [`crypto.mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21907)
 
   This function initializes the CTR_DRBG context, and prepares it for mbedtls_ctr_drbg_seed() or mbedtls_ctr_drbg_free().
 
@@ -141,7 +141,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`mbedtls_ctr_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L21907):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_init(input_ctx)
+  crypto.mbedtls\mbedtls_ctr_drbg_init(input_ctx)
   ```
 
   <a id="worked-capi_b8598684b6849903"></a>
@@ -151,7 +151,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      crypto\mbedtls\mbedtls_ctr_drbg_init(ctx)
+      crypto.mbedtls\mbedtls_ctr_drbg_init(ctx)
       settingsChanged := 0
   ```
 
@@ -190,7 +190,7 @@ The following methods operate on the selected family’s state and data.
 | `additional`, `add_len`, `custom`, `len`, `seed`, `seed_size`, `perso`, `perso_size`, `data` | Additional input, seed and personalization use separate buffers and byte lengths. |
 | `path`, `verbose` | Path selects the seed file; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11854)
+- [`crypto.mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11854)
 
   **Result:** `0` on success.
   #MBEDTLS_ERR_CTR_DRBG_ENTROPY_SOURCE_FAILED or
@@ -219,7 +219,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11854):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_random(input_p_rng input_output input_output_len)
   ```
 
   **C implementation:** [ctr_drbg.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-696)
@@ -232,7 +232,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11897)
+- [`crypto.mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11897)
 
   This function updates a CTR_DRBG instance with additional data and uses it to generate random data.
 
@@ -243,7 +243,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11897):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
   <details>
@@ -288,7 +288,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L14974)
+- [`crypto.mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L14974)
 
   This function reseeds the CTR_DRBG context, that is extracts data from the entropy source.
 
@@ -298,7 +298,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L14974):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_reseed(input_ctx input_additional input_len)
   ```
 
   <details>
@@ -321,7 +321,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15023)
+- [`crypto.mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15023)
 
   - The `custom` string.
 
@@ -351,7 +351,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L15023):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_seed(input_ctx input_f_entropy input_p_entropy input_custom input_len)
   ```
 
   <details>
@@ -400,7 +400,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10099)
+- [`crypto.mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10099)
 
   The CTR_DRBG checkup routine.
 
@@ -410,7 +410,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10099):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ctr_drbg_self_test(input_verbose)
   ```
 
   <details>
@@ -430,7 +430,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L14958)
+- [`crypto.mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L14958)
 
   This function updates the state of the CTR_DRBG context.
 
@@ -441,7 +441,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L14958):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_update(input_ctx input_additional input_add_len)
   ```
 
   <details>
@@ -480,7 +480,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14932)
+- [`crypto.mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14932)
 
   This function reads and updates a seed file. The seed is added to this instance.
 
@@ -514,7 +514,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14932):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
+  crypto.mbedtls\mbedtls_ctr_drbg_update_seed_file(input_ctx input_path)
   ```
 
   **C implementation:** [ctr_drbg.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-753)
@@ -527,7 +527,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14941)
+- [`crypto.mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14941)
 
   This function writes a seed file.
 
@@ -559,7 +559,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_ctr_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L14941):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
+  crypto.mbedtls\mbedtls_ctr_drbg_write_seed_file(input_ctx input_path)
   ```
 
   **C implementation:** [ctr_drbg.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fctr_drbg.c&lang=en#line-720)
@@ -572,14 +572,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L11928)
+- [`crypto.mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L11928)
 
   Platform-specific entropy poll callback
 
   **Call shape [`mbedtls_platform_entropy_poll`](../../docs/core_catalog/bindings/crypto.lm2#L11928):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
+  crypto.mbedtls\mbedtls_platform_entropy_poll(input_data input_output input_len input_olen)
   ```
 
   **C implementation — source variants:** [entropy_poll.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=en#line-45) · [entropy_poll.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy_poll.c&lang=en#line-152)
@@ -592,7 +592,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L10742)
+- [`crypto.mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L10742)
 
   Inject an initial entropy seed for the random generator into secure storage.
 
@@ -611,7 +611,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_psa_inject_entropy`](../../docs/core_catalog/bindings/crypto.lm2#L10742):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
+  crypto.mbedtls\mbedtls_psa_inject_entropy(input_seed input_seed_size)
   ```
 
   <details>
@@ -674,7 +674,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20653)
+- [`crypto.psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20653)
 
   Generate random bytes.
 
@@ -693,7 +693,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_generate_random`](../../docs/core_catalog/bindings/crypto.lm2#L20653):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_random(input_output input_output_size)
+  crypto.mbedtls\psa_generate_random(input_output input_output_size)
   ```
 
   <a id="worked-capi_f1c3ad50ee95cf3c"></a>
@@ -702,7 +702,7 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_random` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_random(output output_size)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_generate_random(output output_size)
   matched :int (observed = expectedStatus)
   ```
 
@@ -729,7 +729,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20873)
+- [`crypto.psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20873)
 
   Force a reseed of the PSA random generator the next time it is used.
 
@@ -745,7 +745,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_random_deplete`](../../docs/core_catalog/bindings/crypto.lm2#L20873):**
 
   ```lm2
-  crypto\mbedtls\psa_random_deplete()
+  crypto.mbedtls\psa_random_deplete()
   ```
 
   <details>
@@ -782,7 +782,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L10723)
+- [`crypto.psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L10723)
 
   Force an immediate reseed of the PSA random generator.
 
@@ -800,7 +800,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_random_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L10723):**
 
   ```lm2
-  crypto\mbedtls\psa_random_reseed(input_perso input_perso_size)
+  crypto.mbedtls\psa_random_reseed(input_perso input_perso_size)
   ```
 
   <details>
@@ -874,14 +874,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `ctx`, `len` | Context selects CTR-DRBG; len sets entropy or nonce length in bytes for the corresponding setter. |
 | `resistance`, `enabled`, `interval` | Prediction resistance enables reseeding before generation; interval specifies requests between automatic reseeds. |
 
-- [`crypto\mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
+- [`crypto.mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15053)
 
   This function sets the amount of entropy grabbed on each seed or reseed.
 
   **Call shape [`mbedtls_ctr_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L15053):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_set_entropy_len(input_ctx input_len)
   ```
 
   <details>
@@ -914,7 +914,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15041)
+- [`crypto.mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15041)
 
   This function sets the amount of entropy grabbed as a nonce for the initial seeding.
 
@@ -927,7 +927,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ctr_drbg_set_nonce_len`](../../docs/core_catalog/bindings/crypto.lm2#L15041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
+  crypto.mbedtls\mbedtls_ctr_drbg_set_nonce_len(input_ctx input_len)
   ```
 
   <a id="worked-capi_949a89670e975fe7"></a>
@@ -937,7 +937,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
+      status := crypto.mbedtls\mbedtls_ctr_drbg_set_nonce_len(ctx len)
       succeeded := status = 0
   ```
 
@@ -961,7 +961,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L14997)
+- [`crypto.mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L14997)
 
   This function turns prediction resistance on or off. The default value is off.
 
@@ -988,7 +988,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_ctr_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L14997):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
+  crypto.mbedtls\mbedtls_ctr_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
   <details>
@@ -1012,14 +1012,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L14986)
+- [`crypto.mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L14986)
 
   This function sets the reseed interval.
 
   **Call shape [`mbedtls_ctr_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L14986):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
+  crypto.mbedtls\mbedtls_ctr_drbg_set_reseed_interval(input_ctx input_interval)
   ```
 
   <details>
@@ -1043,7 +1043,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L22788)
+- [`crypto.psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L22788)
 
   Enable or disable prediction resistance in the PSA random generator.
 
@@ -1062,7 +1062,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_random_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L22788):**
 
   ```lm2
-  crypto\mbedtls\psa_random_set_prediction_resistance(input_enabled)
+  crypto.mbedtls\psa_random_set_prediction_resistance(input_enabled)
   ```
 
   <details>
@@ -1118,7 +1118,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `context`, `p_rng` | Random-source state required by the corresponding PSA/Mbed TLS callback interface. |
 | `output`, `output_size`, `output_length` | The random-byte output buffer, its capacity and an output pointer for actual written length. |
 
-- [`crypto\mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L17901)
+- [`crypto.mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L17901)
 
   External random generator function, implemented by the platform.
 
@@ -1141,7 +1141,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_psa_external_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L17901):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
+  crypto.mbedtls\mbedtls_psa_external_get_random(input_context input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -1169,7 +1169,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L11873)
+- [`crypto.mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L11873)
 
   The random generator function for the PSA subsystem.
 
@@ -1182,7 +1182,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_psa_get_random`](../../docs/core_catalog/bindings/crypto.lm2#L11873):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
+  crypto.mbedtls\mbedtls_psa_get_random(input_p_rng input_output input_output_size)
   ```
 
   <a id="worked-capi_dc98c576d164b73a"></a>
@@ -1192,7 +1192,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   ```lm2
   int:
-      status := crypto\mbedtls\mbedtls_psa_get_random(p_rng output output_size)
+      status := crypto.mbedtls\mbedtls_psa_get_random(p_rng output output_size)
       succeeded := status = 0
   ```
 
@@ -1247,7 +1247,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `data`, `data_size`, `data_length`, `lifetime`, `slot_number` | Outputs receive domain parameters or key-storage details. Data_size is byte capacity, and data_length is the written length. |
 | `f`, `modes`, `types`, `oid`, `desc`, `stats` | APR crypto context f determines available modes/types; an OID is converted to desc. Stats receives PSA statistics. |
 
-- [`crypto\crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L313)
+- [`crypto.crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L313)
 
   Get a hash table of key modes, keyed by the name of the mode against a pointer to apr_crypto_block_key_mode_t, which in turn begins with an integer.
 
@@ -1256,7 +1256,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`apr_crypto_get_block_key_modes`](../../docs/core_catalog/bindings/crypto.lm2#L313):**
 
   ```lm2
-  crypto\apr_util\crypto_get_block_key_modes(input_modes input_f)
+  crypto.apr_util\crypto_get_block_key_modes(input_modes input_f)
   ```
 
   **C implementation:** [apr_crypto.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-421)
@@ -1269,7 +1269,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L327)
+- [`crypto.crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L327)
 
   Get a hash table of key types, keyed by the name of the type against a pointer to apr_crypto_block_key_type_t, which in turn begins with an integer.
 
@@ -1278,7 +1278,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`apr_crypto_get_block_key_types`](../../docs/core_catalog/bindings/crypto.lm2#L327):**
 
   ```lm2
-  crypto\apr_util\crypto_get_block_key_types(input_types input_f)
+  crypto.apr_util\crypto_get_block_key_types(input_types input_f)
   ```
 
   **C implementation:** [apr_crypto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_crypto.c&lang=en#line-406)
@@ -1291,7 +1291,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L12008)
+- [`crypto.mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L12008)
 
   Translate Extended Key Usage OID into description
 
@@ -1300,7 +1300,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_oid_get_extended_key_usage`](../../docs/core_catalog/bindings/crypto.lm2#L12008):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
+  crypto.mbedtls\mbedtls_oid_get_extended_key_usage(input_oid input_desc)
   ```
 
   **Macro-generated implementation:** [oid.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-350) · [macro body: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-82)
@@ -1313,14 +1313,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L22417)
+- [`crypto.mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L22417)
 
   Get statistics about resource consumption related to the PSA keystore.
 
   **Call shape [`mbedtls_psa_get_stats`](../../docs/core_catalog/bindings/crypto.lm2#L22417):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_get_stats(input_stats)
+  crypto.mbedtls\mbedtls_psa_get_stats(input_stats)
   ```
 
   <details>
@@ -1342,7 +1342,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L11607)
+- [`crypto.mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L11607)
 
   Platform function to obtain the location and slot number of a built-in key.
 
@@ -1363,7 +1363,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_psa_platform_get_builtin_key`](../../docs/core_catalog/bindings/crypto.lm2#L11607):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
+  crypto.mbedtls\mbedtls_psa_platform_get_builtin_key(input_key_id input_lifetime input_slot_number)
   ```
 
   <details>
@@ -1391,7 +1391,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10464)
+- [`crypto.mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10464)
 
   Check whether a key identifier is null.
 
@@ -1400,7 +1400,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_svc_key_id_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L10464):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_is_null(input_key)
+  crypto.mbedtls\mbedtls_svc_key_id_is_null(input_key)
   ```
 
   **Implementation in header — source variants:** [crypto_values.h:2473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2473) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457) · [crypto_values.h:2516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2516) · [LMX adapter: crypto.lm2:10457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10457)
@@ -1413,7 +1413,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21543)
+- [`crypto.psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21543)
 
   Retrieve the algorithm policy from key attributes.
 
@@ -1422,7 +1422,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21543):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_algorithm(input_attributes)
+  crypto.mbedtls\psa_get_key_algorithm(input_attributes)
   ```
 
   <details>
@@ -1444,7 +1444,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L11558)
+- [`crypto.psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L11558)
 
   Retrieve the attributes of a key.
 
@@ -1484,7 +1484,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L11558):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_attributes(input_key input_attributes)
+  crypto.mbedtls\psa_get_key_attributes(input_key input_attributes)
   ```
 
   <details>
@@ -1512,7 +1512,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21618)
+- [`crypto.psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21618)
 
   Retrieve the key size from key attributes.
 
@@ -1541,7 +1541,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21618):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_bits(input_attributes)
+  crypto.mbedtls\psa_get_key_bits(input_attributes)
   ```
 
   <details>
@@ -1563,7 +1563,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13490)
+- [`crypto.psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13490)
 
   Get domain parameters for a key.
 
@@ -1572,7 +1572,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L13490):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
+  crypto.mbedtls\psa_get_key_domain_parameters(input_attributes input_data input_data_size input_data_length)
   ```
 
   <details>
@@ -1594,7 +1594,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21550)
+- [`crypto.psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21550)
 
   Retrieve the enrollment algorithm policy from key attributes.
 
@@ -1603,7 +1603,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21550):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
+  crypto.mbedtls\psa_get_key_enrollment_algorithm(input_attributes)
   ```
 
   **Implementation in header:** [crypto_extra.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-100) · [LMX adapter: crypto.lm2:21536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21536)
@@ -1616,7 +1616,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21532)
+- [`crypto.psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21532)
 
   Retrieve the key identifier from key attributes.
 
@@ -1627,7 +1627,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L21532):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_id(input_attributes)
+  crypto.mbedtls\psa_get_key_id(input_attributes)
   ```
 
   <details>
@@ -1649,7 +1649,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21561)
+- [`crypto.psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21561)
 
   Retrieve the lifetime from key attributes.
 
@@ -1658,7 +1658,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L21561):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_lifetime(input_attributes)
+  crypto.mbedtls\psa_get_key_lifetime(input_attributes)
   ```
 
   <details>
@@ -1680,7 +1680,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13472)
+- [`crypto.psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13472)
 
   Retrieve the slot number where a key is stored.
 
@@ -1696,7 +1696,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L13472):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
+  crypto.mbedtls\psa_get_key_slot_number(input_attributes input_slot_number)
   ```
 
   <details>
@@ -1722,7 +1722,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21572)
+- [`crypto.psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21572)
 
   Retrieve the key type from key attributes.
 
@@ -1751,7 +1751,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L21572):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_type(input_attributes)
+  crypto.mbedtls\psa_get_key_type(input_attributes)
   ```
 
   <details>
@@ -1773,7 +1773,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21583)
+- [`crypto.psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21583)
 
   Retrieve the usage flags from key attributes.
 
@@ -1782,7 +1782,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_get_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L21583):**
 
   ```lm2
-  crypto\mbedtls\psa_get_key_usage_flags(input_attributes)
+  crypto.mbedtls\psa_get_key_usage_flags(input_attributes)
   ```
 
   <details>
@@ -1804,7 +1804,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L21009)
+- [`crypto.psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L21009)
 
   Check whether a handle is null.
 
@@ -1813,7 +1813,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_key_handle_is_null`](../../docs/core_catalog/bindings/crypto.lm2#L21009):**
 
   ```lm2
-  crypto\mbedtls\psa_key_handle_is_null(input_handle)
+  crypto.mbedtls\psa_key_handle_is_null(input_handle)
   ```
 
   **Implementation in header:** [crypto_compat.h:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_compat.h&lang=en#line-41) · [LMX adapter: crypto.lm2:21002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21002)
@@ -1826,7 +1826,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L21035)
+- [`crypto.psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L21035)
 
   Test whether a key identifier belongs to the builtin key range.
 
@@ -1838,7 +1838,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`psa_key_id_is_builtin`](../../docs/core_catalog/bindings/crypto.lm2#L21035):**
 
   ```lm2
-  crypto\mbedtls\psa_key_id_is_builtin(input_key_id)
+  crypto.mbedtls\psa_key_id_is_builtin(input_key_id)
   ```
 
   <a id="worked-capi_6d432b0170e1b2c7"></a>
@@ -1847,7 +1847,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Record the answer from `psa_key_id_is_builtin` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto\mbedtls\psa_key_id_is_builtin(key_id)
+  int: matches := 0, flag := crypto.mbedtls\psa_key_id_is_builtin(key_id)
   if: flag
       matches += 1
   ```
@@ -1876,7 +1876,7 @@ The following methods operate on the selected family’s state and data.
 | `id1`, `id2`, `unused`, `usage_flags` | IDs are compared as key/owner identifiers; usage_flags specifies permitted operations. |
 | APR: `key`, `rec`, `f`, `p` | Rec describes the key to create, f selects a crypto context and p a pool; key receives the APR key object. |
 
-- [`crypto\crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L276)
+- [`crypto.crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L276)
 
   Create a key from the provided secret or passphrase. The key is cleaned up when the context is cleaned, and may be reused with multiple encryption or decryption operations.
 
@@ -1889,7 +1889,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`apr_crypto_key`](../../docs/core_catalog/bindings/crypto.lm2#L276):**
 
   ```lm2
-  crypto\apr_util\crypto_key(input_key input_rec input_f input_p)
+  crypto.apr_util\crypto_key(input_key input_rec input_f input_p)
   ```
 
   <details>
@@ -1910,7 +1910,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10304)
+- [`crypto.mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10304)
 
   Compare two key owner identifiers.
 
@@ -1919,7 +1919,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_key_owner_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10304):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
+  crypto.mbedtls\mbedtls_key_owner_id_equal(input_id1 input_id2)
   ```
 
   **Implementation in header:** [crypto_platform.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_platform.h&lang=en#line-57) · [LMX adapter: crypto.lm2:10296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10296)
@@ -1932,7 +1932,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L21607)
+- [`crypto.mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L21607)
 
   Register a key that is already present in a secure element.
 
@@ -1965,7 +1965,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_psa_register_se_key`](../../docs/core_catalog/bindings/crypto.lm2#L21607):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_psa_register_se_key(input_attributes)
+  crypto.mbedtls\mbedtls_psa_register_se_key(input_attributes)
   ```
 
   <details>
@@ -1994,7 +1994,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10453)
+- [`crypto.mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10453)
 
   Compare two key identifiers.
 
@@ -2003,7 +2003,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_svc_key_id_equal`](../../docs/core_catalog/bindings/crypto.lm2#L10453):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
+  crypto.mbedtls\mbedtls_svc_key_id_equal(input_id1 input_id2)
   ```
 
   **Implementation in header — source variants:** [crypto_values.h:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2461) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445) · [crypto_values.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2503) · [LMX adapter: crypto.lm2:10445](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-10445)
@@ -2016,14 +2016,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20731)
+- [`crypto.mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20731)
 
   Utility to initialize a key identifier at runtime.
 
   **Call shape [`mbedtls_svc_key_id_make`](../../docs/core_catalog/bindings/crypto.lm2#L20731):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
+  crypto.mbedtls\mbedtls_svc_key_id_make(input_unused input_key_id)
   ```
 
   **Implementation in header — source variants:** [crypto_values.h:2446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2446) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723) · [crypto_values.h:2489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_values.h&lang=en#line-2489) · [LMX adapter: crypto.lm2:20723](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20723)
@@ -2036,14 +2036,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L22606)
+- [`crypto.psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L22606)
 
   Remove the slot number attribute from a key attribute structure.
 
   **Call shape [`psa_clear_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L22606):**
 
   ```lm2
-  crypto\mbedtls\psa_clear_key_slot_number(input_attributes)
+  crypto.mbedtls\psa_clear_key_slot_number(input_attributes)
   ```
 
   <details>
@@ -2063,7 +2063,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11515)
+- [`crypto.psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11515)
 
   Make a copy of a key.
 
@@ -2095,7 +2095,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_copy_key`](../../docs/core_catalog/bindings/crypto.lm2#L11515):**
 
   ```lm2
-  crypto\mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
+  crypto.mbedtls\psa_copy_key(input_source_key input_attributes input_target_key)
   ```
 
   <details>
@@ -2155,7 +2155,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L11634)
+- [`crypto.psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L11634)
 
   Export a key in binary format.
 
@@ -2183,7 +2183,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_export_key`](../../docs/core_catalog/bindings/crypto.lm2#L11634):**
 
   ```lm2
-  crypto\mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
+  crypto.mbedtls\psa_export_key(input_key input_data input_data_size input_data_length)
   ```
 
   <details>
@@ -2257,7 +2257,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L11652)
+- [`crypto.psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L11652)
 
   Export a public key or the public part of a key pair in binary format.
 
@@ -2285,7 +2285,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L11652):**
 
   ```lm2
-  crypto\mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
+  crypto.mbedtls\psa_export_public_key(input_key input_data input_data_size input_data_length)
   ```
 
   <details>
@@ -2343,12 +2343,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L22637)
+- [`crypto.psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L22637)
 
   **Call shape [`psa_extend_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L22637):**
 
   ```lm2
-  crypto\mbedtls\psa_extend_key_usage_flags(input_usage_flags)
+  crypto.mbedtls\psa_extend_key_usage_flags(input_usage_flags)
   ```
 
   **Implementation in header:** [crypto_struct.h:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-383) · [LMX adapter: crypto.lm2:22632](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-22632)
@@ -2361,7 +2361,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L13342)
+- [`crypto.psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L13342)
 
   Generate a key or key pair.
 
@@ -2391,7 +2391,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_generate_key`](../../docs/core_catalog/bindings/crypto.lm2#L13342):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key(input_attributes input_key)
+  crypto.mbedtls\psa_generate_key(input_attributes input_key)
   ```
 
   <a id="worked-capi_5eab350cca19aac6"></a>
@@ -2400,7 +2400,7 @@ The following methods operate on the selected family’s state and data.
   Call `psa_generate_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_generate_key(attributes key)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_generate_key(attributes key)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2439,7 +2439,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13288)
+- [`crypto.psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13288)
 
   Generate a key or key pair using custom production parameters.
 
@@ -2469,7 +2469,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_generate_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13288):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
+  crypto.mbedtls\psa_generate_key_custom(input_attributes input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   <details>
@@ -2499,7 +2499,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13318)
+- [`crypto.psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13318)
 
   Generate a key or key pair using custom production parameters.
 
@@ -2529,7 +2529,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_generate_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13318):**
 
   ```lm2
-  crypto\mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
+  crypto.mbedtls\psa_generate_key_ext(input_attributes input_params input_params_data_length input_key)
   ```
 
   <details>
@@ -2555,7 +2555,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L13256)
+- [`crypto.psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L13256)
 
   Import a key in binary format.
 
@@ -2610,7 +2610,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_import_key`](../../docs/core_catalog/bindings/crypto.lm2#L13256):**
 
   ```lm2
-  crypto\mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
+  crypto.mbedtls\psa_import_key(input_attributes input_data input_data_length input_key)
   ```
 
   <details>
@@ -2652,7 +2652,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L11582)
+- [`crypto.psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L11582)
 
   Open a handle to an existing persistent key.
 
@@ -2685,7 +2685,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_open_key`](../../docs/core_catalog/bindings/crypto.lm2#L11582):**
 
   ```lm2
-  crypto\mbedtls\psa_open_key(input_key input_handle)
+  crypto.mbedtls\psa_open_key(input_key input_handle)
   ```
 
   <details>
@@ -2732,7 +2732,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L10495)
+- [`crypto.psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L10495)
 
   Remove non-essential copies of key material from memory.
 
@@ -2748,7 +2748,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`psa_purge_key`](../../docs/core_catalog/bindings/crypto.lm2#L10495):**
 
   ```lm2
-  crypto\mbedtls\psa_purge_key(input_key)
+  crypto.mbedtls\psa_purge_key(input_key)
   ```
 
   <details>
@@ -2785,14 +2785,14 @@ Settings control subsequent work; a callback connects an event to an application
 | `alg`, `alg2`, `bits`, `type`, `usage_flags` | Algorithms, key width in bits, type and permitted operations use the corresponding PSA constants. |
 | `lifetime`, `slot_number`, `data`, `data_length` | Lifetime/slot selects storage; domain parameters use a buffer with a byte length. |
 
-- [`crypto\mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19173)
+- [`crypto.mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19173)
 
   Set the owner identifier of a key.
 
   **Call shape [`mbedtls_set_key_owner_id`](../../docs/core_catalog/bindings/crypto.lm2#L19173):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
+  crypto.mbedtls\mbedtls_set_key_owner_id(input_attributes input_owner)
   ```
 
   <details>
@@ -2819,7 +2819,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19210)
+- [`crypto.psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19210)
 
   Declare the permitted algorithm policy for a key.
 
@@ -2846,7 +2846,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_set_key_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19210):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_algorithm(input_attributes input_alg)
+  crypto.mbedtls\psa_set_key_algorithm(input_attributes input_alg)
   ```
 
   <details>
@@ -2889,7 +2889,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19290)
+- [`crypto.psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19290)
 
   Declare the size of a key.
 
@@ -2916,7 +2916,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_set_key_bits`](../../docs/core_catalog/bindings/crypto.lm2#L19290):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_bits(input_attributes input_bits)
+  crypto.mbedtls\psa_set_key_bits(input_attributes input_bits)
   ```
 
   <details>
@@ -2940,7 +2940,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19265)
+- [`crypto.psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19265)
 
   Set domain parameters for a key.
 
@@ -2950,7 +2950,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_set_key_domain_parameters`](../../docs/core_catalog/bindings/crypto.lm2#L19265):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
+  crypto.mbedtls\psa_set_key_domain_parameters(input_attributes input_type input_data input_data_length)
   ```
 
   <details>
@@ -2973,14 +2973,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19199)
+- [`crypto.psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19199)
 
   Declare the enrollment algorithm for a key.
 
   **Call shape [`psa_set_key_enrollment_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19199):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
+  crypto.mbedtls\psa_set_key_enrollment_algorithm(input_attributes input_alg2)
   ```
 
   <details>
@@ -3010,14 +3010,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19186)
+- [`crypto.psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19186)
 
   Declare a key as persistent and set its key identifier.
 
   **Call shape [`psa_set_key_id`](../../docs/core_catalog/bindings/crypto.lm2#L19186):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_id(input_attributes input_key)
+  crypto.mbedtls\psa_set_key_id(input_attributes input_key)
   ```
 
   <details>
@@ -3051,14 +3051,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19223)
+- [`crypto.psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19223)
 
   Set the location of a persistent key.
 
   **Call shape [`psa_set_key_lifetime`](../../docs/core_catalog/bindings/crypto.lm2#L19223):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
+  crypto.mbedtls\psa_set_key_lifetime(input_attributes input_lifetime)
   ```
 
   <details>
@@ -3094,14 +3094,14 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19235)
+- [`crypto.psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19235)
 
   Choose the slot number where a key is stored.
 
   **Call shape [`psa_set_key_slot_number`](../../docs/core_catalog/bindings/crypto.lm2#L19235):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
+  crypto.mbedtls\psa_set_key_slot_number(input_attributes input_slot_number)
   ```
 
   <a id="worked-capi_8f3143edf734a7dc"></a>
@@ -3111,7 +3111,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   ```lm2
   if: settingsChanged
-      crypto\mbedtls\psa_set_key_slot_number(attributes slot_number)
+      crypto.mbedtls\psa_set_key_slot_number(attributes slot_number)
       settingsChanged := 0
   ```
 
@@ -3150,7 +3150,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19247)
+- [`crypto.psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19247)
 
   Declare the type of a key.
 
@@ -3177,7 +3177,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_set_key_type`](../../docs/core_catalog/bindings/crypto.lm2#L19247):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_type(input_attributes input_type)
+  crypto.mbedtls\psa_set_key_type(input_attributes input_type)
   ```
 
   <details>
@@ -3202,7 +3202,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19277)
+- [`crypto.psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19277)
 
   Declare usage flags for a key.
 
@@ -3229,7 +3229,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`psa_set_key_usage_flags`](../../docs/core_catalog/bindings/crypto.lm2#L19277):**
 
   ```lm2
-  crypto\mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
+  crypto.mbedtls\psa_set_key_usage_flags(input_attributes input_usage_flags)
   ```
 
   <details>
@@ -3264,7 +3264,7 @@ Completion operations close an exchange or release resources owned by an object.
 
 `handle` is closed with psa_close_key; `key` is destroyed with psa_destroy_key. These are distinct operations on a handle and the key itself.
 
-- [`crypto\psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L21023)
+- [`crypto.psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L21023)
 
   Close a key handle.
 
@@ -3280,7 +3280,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`psa_close_key`](../../docs/core_catalog/bindings/crypto.lm2#L21023):**
 
   ```lm2
-  crypto\mbedtls\psa_close_key(input_handle)
+  crypto.mbedtls\psa_close_key(input_handle)
   ```
 
   <a id="worked-capi_dfd2c111724eb6f1"></a>
@@ -3289,7 +3289,7 @@ Completion operations close an exchange or release resources owned by an object.
   Call `psa_close_key` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_close_key(handle)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_close_key(handle)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3335,7 +3335,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L10486)
+- [`crypto.psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L10486)
 
   Destroy a key.
 
@@ -3388,7 +3388,7 @@ Completion operations close an exchange or release resources owned by an object.
   **Call shape [`psa_destroy_key`](../../docs/core_catalog/bindings/crypto.lm2#L10486):**
 
   ```lm2
-  crypto\mbedtls\psa_destroy_key(input_key)
+  crypto.mbedtls\psa_destroy_key(input_key)
   ```
 
   <details>
@@ -3431,14 +3431,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 Init functions take no arguments and return an empty attributes/policy value. In reset, `attributes` is the mutable object whose properties are cleared.
 
-- [`crypto\psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20814)
+- [`crypto.psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20814)
 
   Return an initial value for a key attributes structure.
 
   **Call shape [`psa_key_attributes_init`](../../docs/core_catalog/bindings/crypto.lm2#L20814):**
 
   ```lm2
-  crypto\mbedtls\psa_key_attributes_init()
+  crypto.mbedtls\psa_key_attributes_init()
   ```
 
   <a id="worked-capi_25848a56a473e3c9"></a>
@@ -3448,9 +3448,9 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   ```lm2
   ReadPsaKeyAttributesInit:
-      return: crypto\mbedtls\psa_key_attributes_t
+      return: crypto.mbedtls\psa_key_attributes_t
       run:
-          return: crypto\mbedtls\psa_key_attributes_init()
+          return: crypto.mbedtls\psa_key_attributes_init()
   ```
 
   Calling `run` yields a `psa_key_attributes_t` value that another method of the same input type can receive.
@@ -3465,12 +3465,12 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20902)
+- [`crypto.psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20902)
 
   **Call shape [`psa_key_policy_init`](../../docs/core_catalog/bindings/crypto.lm2#L20902):**
 
   ```lm2
-  crypto\mbedtls\psa_key_policy_init()
+  crypto.mbedtls\psa_key_policy_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-276) · [LMX adapter: crypto.lm2:20897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20897)
@@ -3483,14 +3483,14 @@ Init functions take no arguments and return an empty attributes/policy value. In
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L22612)
+- [`crypto.psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L22612)
 
   Reset a key attribute structure to a freshly initialized state.
 
   **Call shape [`psa_reset_key_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L22612):**
 
   ```lm2
-  crypto\mbedtls\psa_reset_key_attributes(input_attributes)
+  crypto.mbedtls\psa_reset_key_attributes(input_attributes)
   ```
 
   <details>
@@ -3530,12 +3530,12 @@ The following methods operate on the selected family’s state and data.
 | `seed` | A seed selects deterministic pair creation or encapsulation; its size depends on the selected variant and operation. |
 | publickeybytes / secretkeybytes / ciphertextbytes / sharedsecretbytes / seedbytes | These queries take no arguments and return byte sizes for their family. |
 
-- [`crypto\crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
+- [`crypto.crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7205)
 
   **Call shape [`crypto_kem_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7205):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_ciphertextbytes()
+  crypto.libsodium\crypto_kem_ciphertextbytes()
   ```
 
   **C implementation:** [crypto_kem.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-16)
@@ -3548,12 +3548,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3815)
+- [`crypto.crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3815)
 
   **Call shape [`crypto_kem_dec`](../../docs/core_catalog/bindings/crypto.lm2#L3815):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_dec(input_ss input_ct input_sk)
+  crypto.libsodium\crypto_kem_dec(input_ss input_ct input_sk)
   ```
 
   **C implementation:** [crypto_kem.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-59)
@@ -3566,12 +3566,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4673)
+- [`crypto.crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4673)
 
   **Call shape [`crypto_kem_enc`](../../docs/core_catalog/bindings/crypto.lm2#L4673):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_enc(input_ct input_ss input_pk)
+  crypto.libsodium\crypto_kem_enc(input_ct input_ss input_pk)
   ```
 
   **C implementation:** [crypto_kem.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-53)
@@ -3584,12 +3584,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8309)
+- [`crypto.crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8309)
 
   **Call shape [`crypto_kem_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8309):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_kem_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [crypto_kem.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-47)
@@ -3602,12 +3602,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
+- [`crypto.crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7210)
 
   **Call shape [`crypto_kem_mlkem768_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7210):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_ciphertextbytes()
+  crypto.libsodium\crypto_kem_mlkem768_ciphertextbytes()
   ```
 
   **C implementation:** [kem_mlkem768.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-17)
@@ -3620,12 +3620,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6071)
+- [`crypto.crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6071)
 
   **Call shape [`crypto_kem_mlkem768_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6071):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
+  crypto.libsodium\crypto_kem_mlkem768_dec(input_ss input_ct input_sk)
   ```
 
   **C implementation:** [kem_mlkem768.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-60)
@@ -3638,12 +3638,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6011)
+- [`crypto.crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6011)
 
   **Call shape [`crypto_kem_mlkem768_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6011):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
+  crypto.libsodium\crypto_kem_mlkem768_enc(input_ct input_ss input_pk)
   ```
 
   **C implementation:** [kem_mlkem768.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-47)
@@ -3656,12 +3656,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6028)
+- [`crypto.crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6028)
 
   **Call shape [`crypto_kem_mlkem768_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6028):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
+  crypto.libsodium\crypto_kem_mlkem768_enc_deterministic(input_ct input_ss input_pk input_seed)
   ```
 
   **C implementation:** [kem_mlkem768.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-53)
@@ -3674,12 +3674,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6055)
+- [`crypto.crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6055)
 
   **Call shape [`crypto_kem_mlkem768_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6055):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_kem_mlkem768_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [kem_mlkem768.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-41)
@@ -3692,12 +3692,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
+- [`crypto.crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7215)
 
   **Call shape [`crypto_kem_mlkem768_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7215):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_publickeybytes()
+  crypto.libsodium\crypto_kem_mlkem768_publickeybytes()
   ```
 
   **C implementation:** [kem_mlkem768.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-5)
@@ -3710,12 +3710,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
+- [`crypto.crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7220)
 
   **Call shape [`crypto_kem_mlkem768_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7220):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_secretkeybytes()
+  crypto.libsodium\crypto_kem_mlkem768_secretkeybytes()
   ```
 
   **C implementation:** [kem_mlkem768.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-11)
@@ -3728,12 +3728,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6043)
+- [`crypto.crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6043)
 
   **Call shape [`crypto_kem_mlkem768_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6043):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_kem_mlkem768_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [kem_mlkem768.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-35)
@@ -3746,12 +3746,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
+- [`crypto.crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7225)
 
   **Call shape [`crypto_kem_mlkem768_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7225):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_seedbytes()
+  crypto.libsodium\crypto_kem_mlkem768_seedbytes()
   ```
 
   **C implementation:** [kem_mlkem768.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-29)
@@ -3764,12 +3764,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
+- [`crypto.crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7230)
 
   **Call shape [`crypto_kem_mlkem768_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7230):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_mlkem768_sharedsecretbytes()
+  crypto.libsodium\crypto_kem_mlkem768_sharedsecretbytes()
   ```
 
   **C implementation:** [kem_mlkem768.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fmlkem768%2Fkem_mlkem768.c&lang=en#line-23)
@@ -3782,12 +3782,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6333)
+- [`crypto.crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6333)
 
   **Call shape [`crypto_kem_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6333):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_primitive()
+  crypto.libsodium\crypto_kem_primitive()
   ```
 
   **C implementation:** [crypto_kem.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-34)
@@ -3800,12 +3800,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
+- [`crypto.crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7235)
 
   **Call shape [`crypto_kem_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7235):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_publickeybytes()
+  crypto.libsodium\crypto_kem_publickeybytes()
   ```
 
   **C implementation:** [crypto_kem.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-4)
@@ -3818,12 +3818,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
+- [`crypto.crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7240)
 
   **Call shape [`crypto_kem_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7240):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_secretkeybytes()
+  crypto.libsodium\crypto_kem_secretkeybytes()
   ```
 
   **C implementation:** [crypto_kem.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-10)
@@ -3836,12 +3836,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4715)
+- [`crypto.crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4715)
 
   **Call shape [`crypto_kem_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4715):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_kem_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [crypto_kem.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-40)
@@ -3854,12 +3854,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
+- [`crypto.crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7245)
 
   **Call shape [`crypto_kem_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7245):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_seedbytes()
+  crypto.libsodium\crypto_kem_seedbytes()
   ```
 
   <a id="worked-capi_baa304d239a9b5b6"></a>
@@ -3868,7 +3868,7 @@ The following methods operate on the selected family’s state and data.
   How much space does a hexadecimal display of `crypto_kem_seedbytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_kem_seedbytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -3883,12 +3883,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
+- [`crypto.crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7250)
 
   **Call shape [`crypto_kem_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7250):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_sharedsecretbytes()
+  crypto.libsodium\crypto_kem_sharedsecretbytes()
   ```
 
   **C implementation:** [crypto_kem.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fcrypto_kem.c&lang=en#line-22)
@@ -3901,12 +3901,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
+- [`crypto.crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7255)
 
   **Call shape [`crypto_kem_xwing_ciphertextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7255):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_ciphertextbytes()
+  crypto.libsodium\crypto_kem_xwing_ciphertextbytes()
   ```
 
   **C implementation:** [kem_xwing.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-66)
@@ -3919,12 +3919,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6145)
+- [`crypto.crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6145)
 
   **Call shape [`crypto_kem_xwing_dec`](../../docs/core_catalog/bindings/crypto.lm2#L6145):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
+  crypto.libsodium\crypto_kem_xwing_dec(input_ss input_ct input_sk)
   ```
 
   **C implementation:** [kem_xwing.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-170)
@@ -3937,12 +3937,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6086)
+- [`crypto.crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6086)
 
   **Call shape [`crypto_kem_xwing_enc`](../../docs/core_catalog/bindings/crypto.lm2#L6086):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
+  crypto.libsodium\crypto_kem_xwing_enc(input_ct input_ss input_pk)
   ```
 
   **C implementation:** [kem_xwing.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-155)
@@ -3955,12 +3955,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6102)
+- [`crypto.crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6102)
 
   **Call shape [`crypto_kem_xwing_enc_deterministic`](../../docs/core_catalog/bindings/crypto.lm2#L6102):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
+  crypto.libsodium\crypto_kem_xwing_enc_deterministic(input_ct input_ss input_pk input_seed)
   ```
 
   **C implementation:** [kem_xwing.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-118)
@@ -3973,12 +3973,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6129)
+- [`crypto.crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6129)
 
   **Call shape [`crypto_kem_xwing_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6129):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_kem_xwing_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [kem_xwing.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-105)
@@ -3991,12 +3991,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
+- [`crypto.crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7260)
 
   **Call shape [`crypto_kem_xwing_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7260):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_publickeybytes()
+  crypto.libsodium\crypto_kem_xwing_publickeybytes()
   ```
 
   **C implementation:** [kem_xwing.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-54)
@@ -4009,12 +4009,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
+- [`crypto.crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7265)
 
   **Call shape [`crypto_kem_xwing_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7265):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_secretkeybytes()
+  crypto.libsodium\crypto_kem_xwing_secretkeybytes()
   ```
 
   **C implementation:** [kem_xwing.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-60)
@@ -4027,12 +4027,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6117)
+- [`crypto.crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6117)
 
   **Call shape [`crypto_kem_xwing_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L6117):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_kem_xwing_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [kem_xwing.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-84)
@@ -4045,12 +4045,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
+- [`crypto.crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7270)
 
   **Call shape [`crypto_kem_xwing_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7270):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_seedbytes()
+  crypto.libsodium\crypto_kem_xwing_seedbytes()
   ```
 
   **C implementation:** [kem_xwing.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-78)
@@ -4063,12 +4063,12 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
+- [`crypto.crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275)
 
   **Call shape [`crypto_kem_xwing_sharedsecretbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7275):**
 
   ```lm2
-  crypto\libsodium\crypto_kem_xwing_sharedsecretbytes()
+  crypto.libsodium\crypto_kem_xwing_sharedsecretbytes()
   ```
 
   **C implementation:** [kem_xwing.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kem%2Fxwing%2Fkem_xwing.c&lang=en#line-72)
@@ -4093,14 +4093,14 @@ Key wrapping protects key material for storage or transfer under another key.
 | `output`, `out_size`, `out_len` | The output buffer has out_size bytes; out_len receives the size of the recovered key material or wrapped result. |
 | `verbose` | A nonzero value enables detailed self-test output. |
 
-- [`crypto\mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L22294)
+- [`crypto.mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L22294)
 
   This function releases and clears the specified key wrapping context and underlying cipher sub-context.
 
   **Call shape [`mbedtls_nist_kw_free`](../../docs/core_catalog/bindings/crypto.lm2#L22294):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_free(input_ctx)
+  crypto.mbedtls\mbedtls_nist_kw_free(input_ctx)
   ```
 
   <details>
@@ -4120,14 +4120,14 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L22301)
+- [`crypto.mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L22301)
 
   This function initializes the specified key wrapping context to make references valid and prepare the context for mbedtls_nist_kw_setkey() or mbedtls_nist_kw_free().
 
   **Call shape [`mbedtls_nist_kw_init`](../../docs/core_catalog/bindings/crypto.lm2#L22301):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_init(input_ctx)
+  crypto.mbedtls\mbedtls_nist_kw_init(input_ctx)
   ```
 
   <details>
@@ -4147,7 +4147,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10162)
+- [`crypto.mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10162)
 
   The key wrapping checkup routine.
 
@@ -4157,7 +4157,7 @@ Key wrapping protects key material for storage or transfer under another key.
   **Call shape [`mbedtls_nist_kw_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10162):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_nist_kw_self_test(input_verbose)
   ```
 
   <a id="worked-capi_e823aa7929f9da55"></a>
@@ -4168,7 +4168,7 @@ Key wrapping protects key material for storage or transfer under another key.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_nist_kw_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_nist_kw_self_test(verbose)
       passed := status = 0
   ```
 
@@ -4184,7 +4184,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17403)
+- [`crypto.mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17403)
 
   This function initializes the key wrapping context set in the ctx parameter and sets the encryption key.
 
@@ -4197,7 +4197,7 @@ Key wrapping protects key material for storage or transfer under another key.
   **Call shape [`mbedtls_nist_kw_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L17403):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
+  crypto.mbedtls\mbedtls_nist_kw_setkey(input_ctx input_cipher input_key input_keybits input_is_wrap)
   ```
 
   **C implementation:** [nist_kw.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fnist_kw.c&lang=en#line-51)
@@ -4210,7 +4210,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17433)
+- [`crypto.mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17433)
 
   This function decrypts a buffer using key wrapping.
 
@@ -4222,7 +4222,7 @@ Key wrapping protects key material for storage or transfer under another key.
   **Call shape [`mbedtls_nist_kw_unwrap`](../../docs/core_catalog/bindings/crypto.lm2#L17433):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
+  crypto.mbedtls\mbedtls_nist_kw_unwrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
   <details>
@@ -4243,7 +4243,7 @@ Key wrapping protects key material for storage or transfer under another key.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17451)
+- [`crypto.mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17451)
 
   This function encrypts a buffer using key wrapping.
 
@@ -4254,7 +4254,7 @@ Key wrapping protects key material for storage or transfer under another key.
   **Call shape [`mbedtls_nist_kw_wrap`](../../docs/core_catalog/bindings/crypto.lm2#L17451):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
+  crypto.mbedtls\mbedtls_nist_kw_wrap(input_ctx input_mode input_input input_in_len input_output input_out_len input_out_size)
   ```
 
   <details>
@@ -4293,7 +4293,7 @@ The following methods operate on the selected family’s state and data.
 | `swap`, `r`, `ret`, `verbose` | Swap controls conditional swapping; r/ret receives specific check results, and verbose enables self-test output. |
 | `count`, `p`, `fout` | `count` is the MPI shift distance in bits. For `write_file`, `p` is the prefix and `fout` the output stream; `fout = NULL` selects standard output. |
 
-- [`crypto\mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17098)
+- [`crypto.mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17098)
 
   Perform an unsigned addition of MPIs: X = |A| + |B|
 
@@ -4304,7 +4304,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_add_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17098):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_add_abs(input_X input_A input_B)
   ```
 
   <details>
@@ -4324,7 +4324,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17023)
+- [`crypto.mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17023)
 
   Perform a signed addition of an MPI and an integer: X = A + b
 
@@ -4335,7 +4335,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_add_int`](../../docs/core_catalog/bindings/crypto.lm2#L17023):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
+  crypto.mbedtls\mbedtls_mpi_add_int(input_X input_A input_b)
   ```
 
   <details>
@@ -4355,7 +4355,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17108)
+- [`crypto.mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17108)
 
   Perform a signed addition of MPIs: X = A + B
 
@@ -4366,7 +4366,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_add_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17108):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_add_mpi(input_X input_A input_B)
   ```
 
   <details>
@@ -4386,7 +4386,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21388)
+- [`crypto.mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21388)
 
   Return the number of bits up to and including the most significant bit of value `1.`
 
@@ -4396,7 +4396,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21388):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_bitlen(input_X)
+  crypto.mbedtls\mbedtls_mpi_bitlen(input_X)
   ```
 
   <a id="worked-capi_5feb1e07ff2962e4"></a>
@@ -4405,7 +4405,7 @@ The following methods operate on the selected family’s state and data.
   Compare the result of `mbedtls_mpi_bitlen` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t crypto\mbedtls\mbedtls_mpi_bitlen(X)
+  observed :size_t crypto.mbedtls\mbedtls_mpi_bitlen(X)
   matches :int (observed = expected)
   ```
 
@@ -4431,7 +4431,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L21369)
+- [`crypto.mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L21369)
 
   Compare the absolute values of two MPIs.
 
@@ -4442,7 +4442,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_cmp_abs`](../../docs/core_catalog/bindings/crypto.lm2#L21369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
+  crypto.mbedtls\mbedtls_mpi_cmp_abs(input_X input_Y)
   ```
 
   <details>
@@ -4462,7 +4462,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L12777)
+- [`crypto.mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L12777)
 
   Compare an MPI with an integer.
 
@@ -4473,7 +4473,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_cmp_int`](../../docs/core_catalog/bindings/crypto.lm2#L12777):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
+  crypto.mbedtls\mbedtls_mpi_cmp_int(input_X input_z)
   ```
 
   <details>
@@ -4493,7 +4493,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L21377)
+- [`crypto.mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L21377)
 
   Compare two MPIs.
 
@@ -4504,7 +4504,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_cmp_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L21377):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
+  crypto.mbedtls\mbedtls_mpi_cmp_mpi(input_X input_Y)
   ```
 
   <details>
@@ -4524,7 +4524,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17006)
+- [`crypto.mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17006)
 
   Make a copy of an MPI.
 
@@ -4535,7 +4535,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_copy`](../../docs/core_catalog/bindings/crypto.lm2#L17006):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_copy(input_X input_Y)
+  crypto.mbedtls\mbedtls_mpi_copy(input_X input_Y)
   ```
 
   <details>
@@ -4563,7 +4563,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17220)
+- [`crypto.mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17220)
 
   Perform a division with remainder of an MPI by an integer: A = Q * b + R
 
@@ -4575,7 +4575,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_div_int`](../../docs/core_catalog/bindings/crypto.lm2#L17220):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
+  crypto.mbedtls\mbedtls_mpi_div_int(input_Q input_R input_A input_b)
   ```
 
   <details>
@@ -4595,7 +4595,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17239)
+- [`crypto.mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17239)
 
   Perform a division with remainder of two MPIs: A = Q * B + R
 
@@ -4607,7 +4607,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_div_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_div_mpi(input_Q input_R input_A input_B)
   ```
 
   <details>
@@ -4627,7 +4627,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17182)
+- [`crypto.mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17182)
 
   Perform a modular exponentiation: X = A^E mod N
 
@@ -4640,7 +4640,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_exp_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
+  crypto.mbedtls\mbedtls_mpi_exp_mod(input_X input_A input_E input_N input_prec_RR)
   ```
 
   **C implementation:** [bignum.c:1737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-1737)
@@ -4653,7 +4653,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17346)
+- [`crypto.mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17346)
 
   Fill an MPI with a number of random bytes.
 
@@ -4664,7 +4664,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_fill_random`](../../docs/core_catalog/bindings/crypto.lm2#L17346):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_mpi_fill_random(input_X input_size input_f_rng input_p_rng)
   ```
 
   <details>
@@ -4688,7 +4688,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17067)
+- [`crypto.mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17067)
 
   Compute the greatest common divisor: G = gcd(A, B)
 
@@ -4699,7 +4699,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_gcd`](../../docs/core_catalog/bindings/crypto.lm2#L17067):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_gcd(input_G input_A input_B)
   ```
 
   <details>
@@ -4720,7 +4720,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17327)
+- [`crypto.mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17327)
 
   Generate a prime number.
 
@@ -4732,7 +4732,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_gen_prime`](../../docs/core_catalog/bindings/crypto.lm2#L17327):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_mpi_gen_prime(input_X input_nbits input_flags input_f_rng input_p_rng)
   ```
 
   <details>
@@ -4752,7 +4752,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17295)
+- [`crypto.mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17295)
 
   Enlarge an MPI to the specified number of limbs.
 
@@ -4763,7 +4763,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_grow`](../../docs/core_catalog/bindings/crypto.lm2#L17295):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
+  crypto.mbedtls\mbedtls_mpi_grow(input_X input_nblimbs)
   ```
 
   <details>
@@ -4786,7 +4786,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17157)
+- [`crypto.mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17157)
 
   Compute the modular inverse: X = A^-1 mod N
 
@@ -4800,7 +4800,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_inv_mod`](../../docs/core_catalog/bindings/crypto.lm2#L17157):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
+  crypto.mbedtls\mbedtls_mpi_inv_mod(input_X input_A input_N)
   ```
 
   <details>
@@ -4822,7 +4822,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L21395)
+- [`crypto.mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L21395)
 
   Return the number of bits of value `0` before the least significant bit of value `1.`
 
@@ -4832,7 +4832,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_lsb`](../../docs/core_catalog/bindings/crypto.lm2#L21395):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lsb(input_X)
+  crypto.mbedtls\mbedtls_mpi_lsb(input_X)
   ```
 
   <details>
@@ -4855,7 +4855,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L12795)
+- [`crypto.mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L12795)
 
   Check if an MPI is less than the other in constant time.
 
@@ -4866,7 +4866,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_lt_mpi_ct`](../../docs/core_catalog/bindings/crypto.lm2#L12795):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
+  crypto.mbedtls\mbedtls_mpi_lt_mpi_ct(input_X input_Y input_ret)
   ```
 
   <details>
@@ -4889,7 +4889,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17381)
+- [`crypto.mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17381)
 
   Perform a modular reduction with respect to an integer. r = A mod b
 
@@ -4902,7 +4902,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_mod_int`](../../docs/core_catalog/bindings/crypto.lm2#L17381):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
+  crypto.mbedtls\mbedtls_mpi_mod_int(input_r input_A input_b)
   ```
 
   <details>
@@ -4922,7 +4922,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17083)
+- [`crypto.mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17083)
 
   Perform a modular reduction. R = A mod B
 
@@ -4935,7 +4935,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_mod_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17083):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_mod_mpi(input_R input_A input_B)
   ```
 
   <details>
@@ -4955,7 +4955,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17050)
+- [`crypto.mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17050)
 
   Perform a multiplication of an MPI with an unsigned integer: X = A * b
 
@@ -4966,7 +4966,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_mul_int`](../../docs/core_catalog/bindings/crypto.lm2#L17050):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
+  crypto.mbedtls\mbedtls_mpi_mul_int(input_X input_A input_b)
   ```
 
   <details>
@@ -4986,7 +4986,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17118)
+- [`crypto.mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17118)
 
   Perform a multiplication of two MPIs: X = A * B
 
@@ -4997,7 +4997,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_mul_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17118):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_mul_mpi(input_X input_A input_B)
   ```
 
   <details>
@@ -5017,7 +5017,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L16991)
+- [`crypto.mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L16991)
 
   Generate a random number uniformly in a range.
 
@@ -5035,7 +5035,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_random`](../../docs/core_catalog/bindings/crypto.lm2#L16991):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_mpi_random(input_X input_min input_N input_f_rng input_p_rng)
   ```
 
   <details>
@@ -5066,7 +5066,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L16908)
+- [`crypto.mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L16908)
 
   Import an MPI from unsigned big endian binary data.
 
@@ -5077,7 +5077,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_read_binary`](../../docs/core_catalog/bindings/crypto.lm2#L16908):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
+  crypto.mbedtls\mbedtls_mpi_read_binary(input_X input_buf input_buflen)
   ```
 
   <details>
@@ -5102,7 +5102,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L16918)
+- [`crypto.mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L16918)
 
   Import X from unsigned binary data, little endian
 
@@ -5113,7 +5113,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_read_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L16918):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
+  crypto.mbedtls\mbedtls_mpi_read_binary_le(input_X input_buf input_buflen)
   ```
 
   <details>
@@ -5138,7 +5138,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L16951)
+- [`crypto.mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L16951)
 
   Read an MPI from a line in an opened file.
 
@@ -5150,7 +5150,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_read_file`](../../docs/core_catalog/bindings/crypto.lm2#L16951):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
+  crypto.mbedtls\mbedtls_mpi_read_file(input_X input_radix input_fin)
   ```
 
   <details>
@@ -5178,7 +5178,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16934)
+- [`crypto.mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16934)
 
   Import an MPI from an ASCII string.
 
@@ -5188,7 +5188,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_read_string`](../../docs/core_catalog/bindings/crypto.lm2#L16934):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
+  crypto.mbedtls\mbedtls_mpi_read_string(input_X input_radix input_s)
   ```
 
   <details>
@@ -5208,7 +5208,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17256)
+- [`crypto.mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17256)
 
   Perform a safe conditional swap which doesn't reveal whether the condition was true or not.
 
@@ -5219,7 +5219,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_safe_cond_swap`](../../docs/core_catalog/bindings/crypto.lm2#L17256):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
+  crypto.mbedtls\mbedtls_mpi_safe_cond_swap(input_X input_Y input_swap)
   ```
 
   <details>
@@ -5253,7 +5253,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10155)
+- [`crypto.mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10155)
 
   Checkup routine
 
@@ -5262,7 +5262,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10155):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_mpi_self_test(input_verbose)
   ```
 
   **C implementation:** [bignum.c:2412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fbignum.c&lang=en#line-2412)
@@ -5275,7 +5275,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17272)
+- [`crypto.mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17272)
 
   Perform a left-shift on an MPI: X <<= count
 
@@ -5286,7 +5286,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_shift_l`](../../docs/core_catalog/bindings/crypto.lm2#L17272):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shift_l(input_X input_count)
+  crypto.mbedtls\mbedtls_mpi_shift_l(input_X input_count)
   ```
 
   <details>
@@ -5306,7 +5306,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17281)
+- [`crypto.mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17281)
 
   Perform a right-shift on an MPI: X >>= count
 
@@ -5317,7 +5317,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_shift_r`](../../docs/core_catalog/bindings/crypto.lm2#L17281):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shift_r(input_X input_count)
+  crypto.mbedtls\mbedtls_mpi_shift_r(input_X input_count)
   ```
 
   <details>
@@ -5337,7 +5337,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17304)
+- [`crypto.mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17304)
 
   This function resizes an MPI downwards, keeping at least the specified number of limbs.
 
@@ -5349,7 +5349,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_shrink`](../../docs/core_catalog/bindings/crypto.lm2#L17304):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
+  crypto.mbedtls\mbedtls_mpi_shrink(input_X input_nblimbs)
   ```
 
   <details>
@@ -5373,7 +5373,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17128)
+- [`crypto.mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17128)
 
   Perform an unsigned subtraction of MPIs: X = |A| - |B|
 
@@ -5384,7 +5384,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_sub_abs`](../../docs/core_catalog/bindings/crypto.lm2#L17128):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_sub_abs(input_X input_A input_B)
   ```
 
   <details>
@@ -5404,7 +5404,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17033)
+- [`crypto.mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17033)
 
   Perform a signed subtraction of an MPI and an integer: X = A - b
 
@@ -5415,7 +5415,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_sub_int`](../../docs/core_catalog/bindings/crypto.lm2#L17033):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
+  crypto.mbedtls\mbedtls_mpi_sub_int(input_X input_A input_b)
   ```
 
   <details>
@@ -5435,7 +5435,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17138)
+- [`crypto.mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17138)
 
   Perform a signed subtraction of MPIs: X = A - B
 
@@ -5446,7 +5446,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_sub_mpi`](../../docs/core_catalog/bindings/crypto.lm2#L17138):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
+  crypto.mbedtls\mbedtls_mpi_sub_mpi(input_X input_A input_B)
   ```
 
   <details>
@@ -5466,14 +5466,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L22268)
+- [`crypto.mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L22268)
 
   Swap the contents of two MPIs.
 
   **Call shape [`mbedtls_mpi_swap`](../../docs/core_catalog/bindings/crypto.lm2#L22268):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_swap(input_X input_Y)
+  crypto.mbedtls\mbedtls_mpi_swap(input_X input_Y)
   ```
 
   <details>
@@ -5493,7 +5493,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12813)
+- [`crypto.mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12813)
 
   Export X into unsigned binary data, big endian. Always fills the whole buffer, which will start with zeros if the number is smaller.
 
@@ -5505,7 +5505,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_write_binary`](../../docs/core_catalog/bindings/crypto.lm2#L12813):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
+  crypto.mbedtls\mbedtls_mpi_write_binary(input_X input_buf input_buflen)
   ```
 
   <details>
@@ -5527,7 +5527,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L12824)
+- [`crypto.mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L12824)
 
   Export X into unsigned binary data, little endian. Always fills the whole buffer, which will end with zeros if the number is smaller.
 
@@ -5539,7 +5539,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_write_binary_le`](../../docs/core_catalog/bindings/crypto.lm2#L12824):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
+  crypto.mbedtls\mbedtls_mpi_write_binary_le(input_X input_buf input_buflen)
   ```
 
   <details>
@@ -5561,7 +5561,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10540)
+- [`crypto.mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10540)
 
   Export an MPI into an opened file.
 
@@ -5571,7 +5571,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_write_file`](../../docs/core_catalog/bindings/crypto.lm2#L10540):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
+  crypto.mbedtls\mbedtls_mpi_write_file(input_p input_X input_radix input_fout)
   ```
 
   <details>
@@ -5591,7 +5591,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L12741)
+- [`crypto.mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L12741)
 
   Export an MPI to an ASCII string.
 
@@ -5605,7 +5605,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`mbedtls_mpi_write_string`](../../docs/core_catalog/bindings/crypto.lm2#L12741):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
+  crypto.mbedtls\mbedtls_mpi_write_string(input_X input_radix input_buf input_buflen input_olen)
   ```
 
   <details>
@@ -5634,14 +5634,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `X` is the MPI object whose storage is released by mbedtls_mpi_free.
 
-- [`crypto\mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
+- [`crypto.mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L22278)
 
   This function frees the components of an MPI context.
 
   **Call shape [`mbedtls_mpi_free`](../../docs/core_catalog/bindings/crypto.lm2#L22278):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_free(input_X)
+  crypto.mbedtls\mbedtls_mpi_free(input_X)
   ```
 
   <a id="worked-capi_45da6e3acb2b9ed0"></a>
@@ -5651,7 +5651,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      crypto\mbedtls\mbedtls_mpi_free(X)
+      crypto.mbedtls\mbedtls_mpi_free(X)
       releasePending := 0
   ```
 
@@ -5683,7 +5683,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `X`, `pos` | X is the integer to inspect; get_bit returns the bit numbered pos, and size returns binary-representation size in bytes. |
 | `rounds`, `f_rng`, `p_rng` | Primality testing uses the supplied round count and an RNG with its state. |
 
-- [`crypto\mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12839)
+- [`crypto.mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12839)
 
   Get a specific bit from an MPI.
 
@@ -5694,7 +5694,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_mpi_get_bit`](../../docs/core_catalog/bindings/crypto.lm2#L12839):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
+  crypto.mbedtls\mbedtls_mpi_get_bit(input_X input_pos)
   ```
 
   <details>
@@ -5714,7 +5714,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12763)
+- [`crypto.mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12763)
 
   Miller-Rabin primality test.
 
@@ -5726,7 +5726,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_mpi_is_prime_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12763):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_mpi_is_prime_ext(input_X input_rounds input_f_rng input_p_rng)
   ```
 
   <details>
@@ -5754,7 +5754,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L21402)
+- [`crypto.mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L21402)
 
   Return the total size of an MPI value in bytes.
 
@@ -5764,7 +5764,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`mbedtls_mpi_size`](../../docs/core_catalog/bindings/crypto.lm2#L21402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_size(input_X)
+  crypto.mbedtls\mbedtls_mpi_size(input_X)
   ```
 
   <a id="worked-capi_565d48b2b8aca765"></a>
@@ -5773,7 +5773,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `mbedtls_mpi_size` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t crypto\mbedtls\mbedtls_mpi_size(X)
+  observed :size_t crypto.mbedtls\mbedtls_mpi_size(X)
   matches :int (observed = expected)
   ```
 
@@ -5807,14 +5807,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `X` is storage for an MPI object; init prepares an empty integer.
 
-- [`crypto\mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L22284)
+- [`crypto.mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L22284)
 
   Initialize an MPI context.
 
   **Call shape [`mbedtls_mpi_init`](../../docs/core_catalog/bindings/crypto.lm2#L22284):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_init(input_X)
+  crypto.mbedtls\mbedtls_mpi_init(input_X)
   ```
 
   <a id="worked-capi_c25b4836965862f6"></a>
@@ -5824,7 +5824,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      crypto\mbedtls\mbedtls_mpi_init(X)
+      crypto.mbedtls\mbedtls_mpi_init(X)
       settingsChanged := 0
   ```
 
@@ -5859,7 +5859,7 @@ Settings control subsequent work; a callback connects an event to an application
 | `X`, `z` | Lset writes integer value z to MPI X. |
 | `pos`, `val` | Set_bit sets the bit of X numbered pos; val is 0 or 1. |
 
-- [`crypto\mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L16966)
+- [`crypto.mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L16966)
 
   Store integer value in MPI.
 
@@ -5870,7 +5870,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_mpi_lset`](../../docs/core_catalog/bindings/crypto.lm2#L16966):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_lset(input_X input_z)
+  crypto.mbedtls\mbedtls_mpi_lset(input_X input_z)
   ```
 
   <a id="worked-capi_e9ebac3da49ab2a5"></a>
@@ -5879,7 +5879,7 @@ Settings control subsequent work; a callback connects an event to an application
   Check whether `mbedtls_mpi_lset` succeeded.
 
   ```lm2
-  int: status := crypto\mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
+  int: status := crypto.mbedtls\mbedtls_mpi_lset(X z), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -5901,7 +5901,7 @@ Settings control subsequent work; a callback connects an event to an application
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17363)
+- [`crypto.mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17363)
 
   Modify a specific bit in an MPI.
 
@@ -5912,7 +5912,7 @@ Settings control subsequent work; a callback connects an event to an application
   **Call shape [`mbedtls_mpi_set_bit`](../../docs/core_catalog/bindings/crypto.lm2#L17363):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
+  crypto.mbedtls\mbedtls_mpi_set_bit(input_X input_pos input_val)
   ```
 
   <details>
@@ -5941,14 +5941,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 To compare two TLS session IDs, read their lengths first. Pass the address of `session` to `session_id_bytes` to access the bytes. Copy the ID before closing the session if you need it later.
 
-- [`crypto\mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20)
+- [`crypto.mbedtls\session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20)
 
   Returns the first byte address of the TLS session identifier. The session owns the buffer. Copy only as many bytes as `mbedtls_ssl_session_get_id_len` reports.
 
   **Call shape [`session_id_bytes`](../../docs/core_catalog/bindings/typed/session.lm2#L20):**
 
   ```lm2
-  crypto\mbedtls\session_id_bytes(input_session)
+  crypto.mbedtls\session_id_bytes(input_session)
   ```
 
   <a id="worked-capi_217fa96c0d098830"></a>
@@ -5957,9 +5957,9 @@ To compare two TLS session IDs, read their lengths first. Pass the address of `s
   How many hexadecimal digits do we need for this session identifier?
 
   ```lm2
-  const: data :@uchar crypto\mbedtls\session_id_bytes(session)
+  const: data :@uchar crypto.mbedtls\session_id_bytes(session)
   size_t:
-      used := net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+      used := net.tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
       digits := used * 2
   ```
 

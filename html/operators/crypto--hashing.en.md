@@ -30,12 +30,12 @@ Family parameters select the output size; keyed forms also accept a key.
 | `hash`, `hash_size`, `out`, `outlen` | A result buffer of the selected length. Monocypher permits 1…64 bytes; libsodium generichash bounds come from bytes_min/bytes_max. |
 | `key`, `key_size`, `keylen`, `k`, `salt`, `personal` | An optional key enables keyed hashing; salt/personal are separate fixed BLAKE2b fields. Sizes come from arguments or the family’s size functions. |
 
-- [`crypto\crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L26053)
+- [`crypto.crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L26053)
 
   **Call shape [`crypto_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L26053):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
+  crypto.monocypher\crypto_blake2b(input_hash input_hash_size input_message input_message_size)
   ```
 
   **C implementation:** [monocypher.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-650)
@@ -64,15 +64,15 @@ Family parameters select the output size; keyed forms also accept a key.
               message := [97 98 99]
               expected := [0xbd 0xdd 0x81 0x3c 0x63 0x42 0x39 0x72 0x31 0x71 0xef 0x3f 0xee 0x98 0x57 0x9b 0x94 0x96 0x4e 0x3b 0xb1 0xcb 0x3e 0x42 0x72 0x62 0xc8 0xc0 0x68 0xd5 0x23 0x19]
           [32]uint8_t: direct streamed
-          state :crypto\monocypher\crypto_blake2b_ctx
-          crypto\crypto_blake2b(@direct[0] 32 @message[0] 3)
-          crypto\crypto_blake2b_init(@state 32)
-          crypto\crypto_blake2b_update(@state @message[0] 1)
-          crypto\crypto_blake2b_update(@state @message[1] 2)
-          crypto\crypto_blake2b_final(@state @streamed[0])
-          if: crypto\crypto_verify32(@direct[0] @expected[0]) != 0
+          state :crypto.monocypher\crypto_blake2b_ctx
+          crypto.crypto_blake2b(@direct[0] 32 @message[0] 3)
+          crypto.crypto_blake2b_init(@state 32)
+          crypto.crypto_blake2b_update(@state @message[0] 1)
+          crypto.crypto_blake2b_update(@state @message[1] 2)
+          crypto.crypto_blake2b_final(@state @streamed[0])
+          if: crypto.crypto_verify32(@direct[0] @expected[0]) != 0
               return: 1
-          if: crypto\crypto_verify32(@streamed[0] @expected[0]) != 0
+          if: crypto.crypto_verify32(@streamed[0] @expected[0]) != 0
               return: 1
           Standard\puts("monocypher-blake2b-stream: ok")
           return: 0
@@ -82,12 +82,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-blake2b-stream.lm3&lang=en&ref=main#line-1)
 
-- [`crypto\crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L25805)
+- [`crypto.crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L25805)
 
   **Call shape [`crypto_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L25805):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_final(input_ctx input_hash)
+  crypto.monocypher\crypto_blake2b_final(input_ctx input_hash)
   ```
 
   **C implementation:** [monocypher.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-628)
@@ -100,12 +100,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L25817)
+- [`crypto.crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L25817)
 
   **Call shape [`crypto_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L25817):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_init(input_ctx input_hash_size)
+  crypto.monocypher\crypto_blake2b_init(input_ctx input_hash_size)
   ```
 
   **C implementation:** [monocypher.c:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-555)
@@ -118,12 +118,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L26096)
+- [`crypto.crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L26096)
 
   **Call shape [`crypto_blake2b_keyed`](../../docs/core_catalog/bindings/crypto.lm2#L26096):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
+  crypto.monocypher\crypto_blake2b_keyed(input_hash input_hash_size input_key input_key_size input_message input_message_size)
   ```
 
   **C implementation:** [monocypher.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-640)
@@ -136,12 +136,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L25833)
+- [`crypto.crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L25833)
 
   **Call shape [`crypto_blake2b_keyed_init`](../../docs/core_catalog/bindings/crypto.lm2#L25833):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
+  crypto.monocypher\crypto_blake2b_keyed_init(input_ctx input_hash_size input_key input_key_size)
   ```
 
   **C implementation:** [monocypher.c:531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-531)
@@ -154,12 +154,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L25793)
+- [`crypto.crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L25793)
 
   **Call shape [`crypto_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L25793):**
 
   ```lm2
-  crypto\monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_blake2b_update(input_ctx input_message input_message_size)
   ```
 
   **C implementation:** [monocypher.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-560)
@@ -172,12 +172,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L5585)
+- [`crypto.crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L5585)
 
   **Call shape [`crypto_generichash`](../../docs/core_catalog/bindings/crypto.lm2#L5585):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
+  crypto.libsodium\crypto_generichash(input_out input_outlen input_in input_inlen input_key input_keylen)
   ```
 
   **C implementation:** [crypto_generichash.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-54)
@@ -190,12 +190,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L5595)
+- [`crypto.crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L5595)
 
   **Call shape [`crypto_generichash_blake2b`](../../docs/core_catalog/bindings/crypto.lm2#L5595):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
+  crypto.libsodium\crypto_generichash_blake2b(input_out input_outlen input_in input_inlen input_key input_keylen)
   ```
 
   **C implementation:** [generichash_blake2b.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-12)
@@ -208,12 +208,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
+- [`crypto.crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6940)
 
   **Call shape [`crypto_generichash_blake2b_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6940):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_bytes()
+  crypto.libsodium\crypto_generichash_blake2b_bytes()
   ```
 
   **C implementation:** [generichash_blake2.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-15)
@@ -226,12 +226,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
+- [`crypto.crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6945)
 
   **Call shape [`crypto_generichash_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6945):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_bytes_max()
+  crypto.libsodium\crypto_generichash_blake2b_bytes_max()
   ```
 
   **C implementation:** [generichash_blake2.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-10)
@@ -244,12 +244,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
+- [`crypto.crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6950)
 
   **Call shape [`crypto_generichash_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6950):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_bytes_min()
+  crypto.libsodium\crypto_generichash_blake2b_bytes_min()
   ```
 
   **C implementation:** [generichash_blake2.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-5)
@@ -262,12 +262,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L2806)
+- [`crypto.crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L2806)
 
   **Call shape [`crypto_generichash_blake2b_final`](../../docs/core_catalog/bindings/crypto.lm2#L2806):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
+  crypto.libsodium\crypto_generichash_blake2b_final(input_state input_out input_outlen)
   ```
 
   **C implementation:** [generichash_blake2b.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-104)
@@ -280,12 +280,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L2778)
+- [`crypto.crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L2778)
 
   **Call shape [`crypto_generichash_blake2b_init`](../../docs/core_catalog/bindings/crypto.lm2#L2778):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
+  crypto.libsodium\crypto_generichash_blake2b_init(input_state input_key input_keylen input_outlen)
   ```
 
   **C implementation:** [generichash_blake2b.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-46)
@@ -298,12 +298,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L2763)
+- [`crypto.crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L2763)
 
   **Call shape [`crypto_generichash_blake2b_init_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L2763):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
+  crypto.libsodium\crypto_generichash_blake2b_init_salt_personal(input_state input_key input_keylen input_outlen input_salt input_personal)
   ```
 
   **C implementation:** [generichash_blake2b.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-69)
@@ -316,12 +316,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
+- [`crypto.crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6955)
 
   **Call shape [`crypto_generichash_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6955):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_keybytes()
+  crypto.libsodium\crypto_generichash_blake2b_keybytes()
   ```
 
   **C implementation:** [generichash_blake2.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-30)
@@ -334,12 +334,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
+- [`crypto.crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6960)
 
   **Call shape [`crypto_generichash_blake2b_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6960):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_keybytes_max()
+  crypto.libsodium\crypto_generichash_blake2b_keybytes_max()
   ```
 
   **C implementation:** [generichash_blake2.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-25)
@@ -352,12 +352,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
+- [`crypto.crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6965)
 
   **Call shape [`crypto_generichash_blake2b_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6965):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_keybytes_min()
+  crypto.libsodium\crypto_generichash_blake2b_keybytes_min()
   ```
 
   **C implementation:** [generichash_blake2.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-20)
@@ -370,12 +370,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8482)
+- [`crypto.crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8482)
 
   **Call shape [`crypto_generichash_blake2b_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8482):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_keygen(input_k)
+  crypto.libsodium\crypto_generichash_blake2b_keygen(input_k)
   ```
 
   **C implementation:** [generichash_blake2.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-52)
@@ -388,12 +388,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
+- [`crypto.crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970)
 
   **Call shape [`crypto_generichash_blake2b_personalbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6970):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_personalbytes()
+  crypto.libsodium\crypto_generichash_blake2b_personalbytes()
   ```
 
   **C implementation:** [generichash_blake2.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-40)
@@ -406,12 +406,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5565)
+- [`crypto.crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5565)
 
   **Call shape [`crypto_generichash_blake2b_salt_personal`](../../docs/core_catalog/bindings/crypto.lm2#L5565):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
+  crypto.libsodium\crypto_generichash_blake2b_salt_personal(input_out input_outlen input_in input_inlen input_key input_keylen input_salt input_personal)
   ```
 
   **C implementation:** [generichash_blake2b.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-28)
@@ -424,12 +424,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
+- [`crypto.crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6975)
 
   **Call shape [`crypto_generichash_blake2b_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6975):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_saltbytes()
+  crypto.libsodium\crypto_generichash_blake2b_saltbytes()
   ```
 
   **C implementation:** [generichash_blake2.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-35)
@@ -442,12 +442,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
+- [`crypto.crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6980)
 
   **Call shape [`crypto_generichash_blake2b_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6980):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_statebytes()
+  crypto.libsodium\crypto_generichash_blake2b_statebytes()
   ```
 
   **C implementation:** [generichash_blake2.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fgenerichash_blake2.c&lang=en#line-45)
@@ -460,12 +460,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L2792)
+- [`crypto.crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L2792)
 
   **Call shape [`crypto_generichash_blake2b_update`](../../docs/core_catalog/bindings/crypto.lm2#L2792):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_generichash_blake2b_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [generichash_blake2b.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fblake2b%2Fref%2Fgenerichash_blake2b.c&lang=en#line-95)
@@ -478,12 +478,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
+- [`crypto.crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985)
 
   **Call shape [`crypto_generichash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6985):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_bytes()
+  crypto.libsodium\crypto_generichash_bytes()
   ```
 
   <a id="worked-capi_28e5aa1bee01d7ed"></a>
@@ -492,7 +492,7 @@ Family parameters select the output size; keyed forms also accept a key.
   How much space does a hexadecimal display of `crypto_generichash_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_generichash_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -507,12 +507,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
+- [`crypto.crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6990)
 
   **Call shape [`crypto_generichash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6990):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_bytes_max()
+  crypto.libsodium\crypto_generichash_bytes_max()
   ```
 
   **C implementation:** [crypto_generichash.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-12)
@@ -525,12 +525,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
+- [`crypto.crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6995)
 
   **Call shape [`crypto_generichash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L6995):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_bytes_min()
+  crypto.libsodium\crypto_generichash_bytes_min()
   ```
 
   **C implementation:** [crypto_generichash.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-6)
@@ -543,12 +543,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L2849)
+- [`crypto.crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L2849)
 
   **Call shape [`crypto_generichash_final`](../../docs/core_catalog/bindings/crypto.lm2#L2849):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_final(input_state input_out input_outlen)
+  crypto.libsodium\crypto_generichash_final(input_state input_out input_outlen)
   ```
 
   **C implementation:** [crypto_generichash.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-80)
@@ -561,12 +561,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L2821)
+- [`crypto.crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L2821)
 
   **Call shape [`crypto_generichash_init`](../../docs/core_catalog/bindings/crypto.lm2#L2821):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
+  crypto.libsodium\crypto_generichash_init(input_state input_key input_keylen input_outlen)
   ```
 
   **C implementation:** [crypto_generichash.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-62)
@@ -579,12 +579,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000)
+- [`crypto.crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000)
 
   **Call shape [`crypto_generichash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7000):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_keybytes()
+  crypto.libsodium\crypto_generichash_keybytes()
   ```
 
   **C implementation:** [crypto_generichash.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-36)
@@ -597,12 +597,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7005)
+- [`crypto.crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7005)
 
   **Call shape [`crypto_generichash_keybytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7005):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_keybytes_max()
+  crypto.libsodium\crypto_generichash_keybytes_max()
   ```
 
   **C implementation:** [crypto_generichash.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-30)
@@ -615,12 +615,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7010)
+- [`crypto.crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7010)
 
   **Call shape [`crypto_generichash_keybytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7010):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_keybytes_min()
+  crypto.libsodium\crypto_generichash_keybytes_min()
   ```
 
   **C implementation:** [crypto_generichash.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-24)
@@ -633,12 +633,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8473)
+- [`crypto.crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8473)
 
   **Call shape [`crypto_generichash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8473):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_keygen(input_k)
+  crypto.libsodium\crypto_generichash_keygen(input_k)
   ```
 
   **C implementation:** [crypto_generichash.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-88)
@@ -651,12 +651,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6318)
+- [`crypto.crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6318)
 
   **Call shape [`crypto_generichash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6318):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_primitive()
+  crypto.libsodium\crypto_generichash_primitive()
   ```
 
   **C implementation:** [crypto_generichash.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-42)
@@ -669,12 +669,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015)
+- [`crypto.crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015)
 
   **Call shape [`crypto_generichash_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7015):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_statebytes()
+  crypto.libsodium\crypto_generichash_statebytes()
   ```
 
   **C implementation:** [crypto_generichash.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-48)
@@ -687,12 +687,12 @@ Family parameters select the output size; keyed forms also accept a key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L2835)
+- [`crypto.crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L2835)
 
   **Call shape [`crypto_generichash_update`](../../docs/core_catalog/bindings/crypto.lm2#L2835):**
 
   ```lm2
-  crypto\libsodium\crypto_generichash_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_generichash_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [crypto_generichash.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_generichash%2Fcrypto_generichash.c&lang=en#line-71)
@@ -717,12 +717,12 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 | `out`, `output`, `hash`, `hash_size`, `hash_length` | Compute/finish writes a hash into a buffer of explicit capacity; compare/verify reads the expected hash. Hash_length reports the length or supplies it in verify form. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4015)
+- [`crypto.crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4015)
 
   **Call shape [`crypto_hash`](../../docs/core_catalog/bindings/crypto.lm2#L4015):**
 
   ```lm2
-  crypto\libsodium\crypto_hash(input_out input_in input_inlen)
+  crypto.libsodium\crypto_hash(input_out input_in input_inlen)
   ```
 
   **C implementation:** [crypto_hash.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=en#line-11)
@@ -735,12 +735,12 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020)
+- [`crypto.crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020)
 
   **Call shape [`crypto_hash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7020):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_bytes()
+  crypto.libsodium\crypto_hash_bytes()
   ```
 
   **C implementation:** [crypto_hash.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=en#line-5)
@@ -753,12 +753,12 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6323)
+- [`crypto.crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6323)
 
   **Call shape [`crypto_hash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6323):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_primitive()
+  crypto.libsodium\crypto_hash_primitive()
   ```
 
   **C implementation:** [crypto_hash.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fcrypto_hash.c&lang=en#line-18)
@@ -771,7 +771,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L17915)
+- [`crypto.mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L17915)
 
   RIPEMD-160 process data block (internal use only)
 
@@ -780,7 +780,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_internal_ripemd160_process`](../../docs/core_catalog/bindings/crypto.lm2#L17915):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
+  crypto.mbedtls\mbedtls_internal_ripemd160_process(input_ctx input_data)
   ```
 
   <details>
@@ -800,7 +800,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L12718)
+- [`crypto.mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L12718)
 
   This function calculates the message-digest of a buffer, with respect to a configurable message-digest algorithm in a single call.
 
@@ -811,7 +811,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md`](../../docs/core_catalog/bindings/crypto.lm2#L12718):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_md(input_md_info input_input input_ilen input_output)
   ```
 
   <details>
@@ -832,7 +832,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16851)
+- [`crypto.mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16851)
 
   This function clones the state of a message-digest context.
 
@@ -846,7 +846,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16851):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_md_clone(input_dst input_src)
   ```
 
   <details>
@@ -873,7 +873,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L12591)
+- [`crypto.mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L12591)
 
   This function calculates the message-digest checksum result of the contents of the provided file.
 
@@ -885,7 +885,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_file`](../../docs/core_catalog/bindings/crypto.lm2#L12591):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_file(input_md_info input_path input_output)
+  crypto.mbedtls\mbedtls_md_file(input_md_info input_path input_output)
   ```
 
   <details>
@@ -906,7 +906,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16883)
+- [`crypto.mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16883)
 
   This function finishes the digest operation, and writes the result to the output buffer.
 
@@ -917,7 +917,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16883):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_md_finish(input_ctx input_output)
   ```
 
   <details>
@@ -942,7 +942,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L22250)
+- [`crypto.mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L22250)
 
   This function clears the internal structure of `ctx` and frees any embedded internal structure, but does not free ctx itself.
 
@@ -969,7 +969,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_free`](../../docs/core_catalog/bindings/crypto.lm2#L22250):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_free(input_ctx)
+  crypto.mbedtls\mbedtls_md_free(input_ctx)
   ```
 
   <details>
@@ -995,7 +995,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21334)
+- [`crypto.mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21334)
 
   This function returns the name of the message digest for the message-digest information structure given.
 
@@ -1004,7 +1004,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21334):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_name(input_md_info)
+  crypto.mbedtls\mbedtls_md_get_name(input_md_info)
   ```
 
   **C implementation:** [md.c:893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-893)
@@ -1017,7 +1017,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L21356)
+- [`crypto.mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L21356)
 
   This function extracts the message-digest size from the message-digest information structure.
 
@@ -1046,7 +1046,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_get_size`](../../docs/core_catalog/bindings/crypto.lm2#L21356):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_size(input_md_info)
+  crypto.mbedtls\mbedtls_md_get_size(input_md_info)
   ```
 
   **C implementation:** [md.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-746)
@@ -1059,7 +1059,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10339)
+- [`crypto.mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10339)
 
   This function gives the message-digest size associated to message-digest type.
 
@@ -1069,7 +1069,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_get_size_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10339):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_size_from_type(input_md_type)
+  crypto.mbedtls\mbedtls_md_get_size_from_type(input_md_type)
   ```
 
   <a id="worked-capi_3526697e9aa236d2"></a>
@@ -1078,7 +1078,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   Compare the result of `mbedtls_md_get_size_from_type` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uchar crypto\mbedtls\mbedtls_md_get_size_from_type(md_type)
+  observed :uchar crypto.mbedtls\mbedtls_md_get_size_from_type(md_type)
   matches :int (observed = expected)
   ```
 
@@ -1094,7 +1094,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21345)
+- [`crypto.mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21345)
 
   This function extracts the message-digest type from the message-digest information structure.
 
@@ -1103,7 +1103,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21345):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_get_type(input_md_info)
+  crypto.mbedtls\mbedtls_md_get_type(input_md_info)
   ```
 
   **C implementation:** [md.c:755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-755)
@@ -1116,7 +1116,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L21322)
+- [`crypto.mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L21322)
 
   This function returns the message-digest information from the given context.
 
@@ -1126,7 +1126,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_info_from_ctx`](../../docs/core_catalog/bindings/crypto.lm2#L21322):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_info_from_ctx(input_ctx)
+  crypto.mbedtls\mbedtls_md_info_from_ctx(input_ctx)
   ```
 
   **C implementation:** [md.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-908)
@@ -1139,7 +1139,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9941)
+- [`crypto.mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9941)
 
   This function returns the message-digest information associated with the given digest name.
 
@@ -1149,7 +1149,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_info_from_string`](../../docs/core_catalog/bindings/crypto.lm2#L9941):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_info_from_string(input_md_name)
+  crypto.mbedtls\mbedtls_md_info_from_string(input_md_name)
   ```
 
   **C implementation:** [md.c:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-878)
@@ -1162,7 +1162,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10328)
+- [`crypto.mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10328)
 
   This function returns the message-digest information associated with the given digest type.
 
@@ -1192,7 +1192,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10328):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_info_from_type(input_md_type)
+  crypto.mbedtls\mbedtls_md_info_from_type(input_md_type)
   ```
 
   **C implementation:** [md.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fmd.c&lang=en#line-139)
@@ -1205,7 +1205,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L22257)
+- [`crypto.mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L22257)
 
   This function initializes a message-digest context without binding it to a particular message-digest algorithm.
 
@@ -1232,7 +1232,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_init`](../../docs/core_catalog/bindings/crypto.lm2#L22257):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_init(input_ctx)
+  crypto.mbedtls\mbedtls_md_init(input_ctx)
   ```
 
   <details>
@@ -1254,7 +1254,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20750)
+- [`crypto.mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20750)
 
   This function returns the list of digests supported by the generic digest module.
 
@@ -1266,7 +1266,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_list`](../../docs/core_catalog/bindings/crypto.lm2#L20750):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_list()
+  crypto.mbedtls\mbedtls_md_list()
   ```
 
   <details>
@@ -1286,7 +1286,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10316)
+- [`crypto.mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10316)
 
   This function returns the PSA algorithm identifier associated with the given digest type.
 
@@ -1296,7 +1296,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_psa_alg_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10316):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
+  crypto.mbedtls\mbedtls_md_psa_alg_from_type(input_md_type)
   ```
 
   <details>
@@ -1320,7 +1320,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16869)
+- [`crypto.mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16869)
 
   This function selects the message digest algorithm to use, and allocates internal structures.
 
@@ -1352,7 +1352,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_setup`](../../docs/core_catalog/bindings/crypto.lm2#L16869):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
+  crypto.mbedtls\mbedtls_md_setup(input_ctx input_md_info input_hmac)
   ```
 
   <details>
@@ -1374,7 +1374,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22239)
+- [`crypto.mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22239)
 
   This function starts a message-digest computation.
 
@@ -1385,7 +1385,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_starts(input_ctx)
+  crypto.mbedtls\mbedtls_md_starts(input_ctx)
   ```
 
   <details>
@@ -1407,7 +1407,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20997)
+- [`crypto.mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20997)
 
   This function returns the given digest type associated with the PSA algorithm identifier.
 
@@ -1417,7 +1417,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_type_from_psa_alg`](../../docs/core_catalog/bindings/crypto.lm2#L20997):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
+  crypto.mbedtls\mbedtls_md_type_from_psa_alg(input_psa_alg)
   ```
 
   <details>
@@ -1438,7 +1438,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L16794)
+- [`crypto.mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L16794)
 
   This function feeds an input buffer into an ongoing message-digest computation.
 
@@ -1449,7 +1449,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_md_update`](../../docs/core_catalog/bindings/crypto.lm2#L16794):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_md_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -1471,7 +1471,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L10693)
+- [`crypto.mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L10693)
 
   Output = RIPEMD-160( input buffer )
 
@@ -1480,7 +1480,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_ripemd160`](../../docs/core_catalog/bindings/crypto.lm2#L10693):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_ripemd160(input_input input_ilen input_output)
   ```
 
   <details>
@@ -1500,14 +1500,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17943)
+- [`crypto.mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17943)
 
   Clone (the state of) a RIPEMD-160 context
 
   **Call shape [`mbedtls_ripemd160_clone`](../../docs/core_catalog/bindings/crypto.lm2#L17943):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_ripemd160_clone(input_dst input_src)
   ```
 
   **C implementation:** [ripemd160.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-42)
@@ -1520,7 +1520,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17957)
+- [`crypto.mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17957)
 
   RIPEMD-160 final digest
 
@@ -1529,7 +1529,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_ripemd160_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17957):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_ripemd160_finish(input_ctx input_output)
   ```
 
   **C implementation:** [ripemd160.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-327)
@@ -1542,14 +1542,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L22438)
+- [`crypto.mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L22438)
 
   Clear RIPEMD-160 context
 
   **Call shape [`mbedtls_ripemd160_free`](../../docs/core_catalog/bindings/crypto.lm2#L22438):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_free(input_ctx)
+  crypto.mbedtls\mbedtls_ripemd160_free(input_ctx)
   ```
 
   **C implementation:** [ripemd160.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-33)
@@ -1562,14 +1562,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L22444)
+- [`crypto.mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L22444)
 
   Initialize RIPEMD-160 context
 
   **Call shape [`mbedtls_ripemd160_init`](../../docs/core_catalog/bindings/crypto.lm2#L22444):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_init(input_ctx)
+  crypto.mbedtls\mbedtls_ripemd160_init(input_ctx)
   ```
 
   <details>
@@ -1591,7 +1591,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10183)
+- [`crypto.mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10183)
 
   Checkup routine
 
@@ -1600,7 +1600,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_ripemd160_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10183):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ripemd160_self_test(input_verbose)
   ```
 
   **C implementation:** [ripemd160.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-446)
@@ -1613,7 +1613,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22429)
+- [`crypto.mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22429)
 
   RIPEMD-160 context setup
 
@@ -1622,7 +1622,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_ripemd160_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22429):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_starts(input_ctx)
+  crypto.mbedtls\mbedtls_ripemd160_starts(input_ctx)
   ```
 
   **C implementation:** [ripemd160.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-51)
@@ -1635,7 +1635,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L17931)
+- [`crypto.mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L17931)
 
   RIPEMD-160 process buffer
 
@@ -1644,7 +1644,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`mbedtls_ripemd160_update`](../../docs/core_catalog/bindings/crypto.lm2#L17931):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_ripemd160_update(input_ctx input_input input_ilen)
   ```
 
   **C implementation:** [ripemd160.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fripemd160.c&lang=en#line-266)
@@ -1657,7 +1657,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20986)
+- [`crypto.psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20986)
 
   Check if PSA is capable of handling the specified hash algorithm.
 
@@ -1666,7 +1666,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_can_do_hash`](../../docs/core_catalog/bindings/crypto.lm2#L20986):**
 
   ```lm2
-  crypto\mbedtls\psa_can_do_hash(input_hash_alg)
+  crypto.mbedtls\psa_can_do_hash(input_hash_alg)
   ```
 
   <details>
@@ -1692,7 +1692,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22596)
+- [`crypto.psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22596)
 
   Abort a hash operation.
 
@@ -1708,7 +1708,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22596):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_abort(input_operation)
+  crypto.mbedtls\psa_hash_abort(input_operation)
   ```
 
   <details>
@@ -1738,7 +1738,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L13221)
+- [`crypto.psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L13221)
 
   Clone a hash operation.
 
@@ -1757,7 +1757,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_clone`](../../docs/core_catalog/bindings/crypto.lm2#L13221):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_clone(input_source_operation input_target_operation)
+  crypto.mbedtls\psa_hash_clone(input_source_operation input_target_operation)
   ```
 
   <details>
@@ -1784,7 +1784,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L11707)
+- [`crypto.psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L11707)
 
   Calculate the hash (digest) of a message and compare it with a reference value.
 
@@ -1807,7 +1807,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_compare`](../../docs/core_catalog/bindings/crypto.lm2#L11707):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
+  crypto.mbedtls\psa_hash_compare(input_alg input_input input_input_length input_hash input_hash_length)
   ```
 
   <details>
@@ -1828,7 +1828,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11735)
+- [`crypto.psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11735)
 
   Calculate the hash (digest) of a message.
 
@@ -1849,7 +1849,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11735):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
+  crypto.mbedtls\psa_hash_compute(input_alg input_input input_input_length input_hash input_hash_size input_hash_length)
   ```
 
   <details>
@@ -1873,7 +1873,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19161)
+- [`crypto.psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19161)
 
   Finish the calculation of the hash of a message.
 
@@ -1896,7 +1896,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19161):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
+  crypto.mbedtls\psa_hash_finish(input_operation input_hash input_hash_size input_hash_length)
   ```
 
   <details>
@@ -1930,14 +1930,14 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20805)
+- [`crypto.psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20805)
 
   Return an initial value for a hash operation object.
 
   **Call shape [`psa_hash_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20805):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_operation_init()
+  crypto.mbedtls\psa_hash_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-89) · [LMX adapter: crypto.lm2:20799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20799)
@@ -1950,7 +1950,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19136)
+- [`crypto.psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19136)
 
   Set up a multipart hash operation.
 
@@ -1971,7 +1971,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19136):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_setup(input_operation input_alg)
+  crypto.mbedtls\psa_hash_setup(input_operation input_alg)
   ```
 
   <details>
@@ -2016,7 +2016,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19115)
+- [`crypto.psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19115)
 
   Add a message fragment to a multipart hash operation.
 
@@ -2035,7 +2035,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_update`](../../docs/core_catalog/bindings/crypto.lm2#L19115):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_update(input_operation input_input input_input_length)
+  crypto.mbedtls\psa_hash_update(input_operation input_input input_input_length)
   ```
 
   <details>
@@ -2058,7 +2058,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19096)
+- [`crypto.psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19096)
 
   Finish the calculation of the hash of a message and compare it with an expected value.
 
@@ -2080,7 +2080,7 @@ Shared operations select an algorithm, accumulate input and obtain or compare th
   **Call shape [`psa_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L19096):**
 
   ```lm2
-  crypto\mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
+  crypto.mbedtls\psa_hash_verify(input_operation input_hash input_hash_length)
   ```
 
   <details>
@@ -2123,12 +2123,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 | `is224`, `is384`, `output`, `out` | Is224 selects SHA-224 instead of SHA-256, and is384 selects SHA-384 instead of SHA-512. Follow the function’s output-buffer contract: SHA-256 APIs declare 32 bytes, and SHA-512 APIs declare 64. |
 | `verbose` | A nonzero value enables detailed self-test output. |
 
-- [`crypto\crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4022)
+- [`crypto.crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4022)
 
   **Call shape [`crypto_hash_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L4022):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256(input_out input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha256(input_out input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha256_cp.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=en#line-246)
@@ -2141,12 +2141,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025)
+- [`crypto.crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025)
 
   **Call shape [`crypto_hash_sha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7025):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_bytes()
+  crypto.libsodium\crypto_hash_sha256_bytes()
   ```
 
   <a id="worked-capi_b69266aa468fc95e"></a>
@@ -2155,7 +2155,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   How much space does a hexadecimal display of `crypto_hash_sha256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_hash_sha256_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2170,12 +2170,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2875)
+- [`crypto.crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2875)
 
   **Call shape [`crypto_hash_sha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2875):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_final(input_state input_out)
+  crypto.libsodium\crypto_hash_sha256_final(input_state input_out)
   ```
 
   **C implementation:** [hash_sha256_cp.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=en#line-233)
@@ -2188,12 +2188,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8158)
+- [`crypto.crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8158)
 
   **Call shape [`crypto_hash_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8158):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_init(input_state)
+  crypto.libsodium\crypto_hash_sha256_init(input_state)
   ```
 
   **C implementation:** [hash_sha256_cp.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=en#line-177)
@@ -2206,12 +2206,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030)
+- [`crypto.crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030)
 
   **Call shape [`crypto_hash_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7030):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_statebytes()
+  crypto.libsodium\crypto_hash_sha256_statebytes()
   ```
 
   **C implementation:** [hash_sha256.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fhash_sha256.c&lang=en#line-10)
@@ -2224,12 +2224,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2863)
+- [`crypto.crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2863)
 
   **Call shape [`crypto_hash_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2863):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha256_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha256_cp.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha256%2Fcp%2Fhash_sha256_cp.c&lang=en#line-191)
@@ -2242,12 +2242,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L4043)
+- [`crypto.crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L4043)
 
   **Call shape [`crypto_hash_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L4043):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512(input_out input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha512(input_out input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha512_cp.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=en#line-274)
@@ -2260,12 +2260,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055)
+- [`crypto.crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055)
 
   **Call shape [`crypto_hash_sha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7055):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_bytes()
+  crypto.libsodium\crypto_hash_sha512_bytes()
   ```
 
   **C implementation:** [hash_sha512.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=en#line-4)
@@ -2278,12 +2278,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2955)
+- [`crypto.crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2955)
 
   **Call shape [`crypto_hash_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2955):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_final(input_state input_out)
+  crypto.libsodium\crypto_hash_sha512_final(input_state input_out)
   ```
 
   **C implementation:** [hash_sha512_cp.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=en#line-261)
@@ -2296,12 +2296,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8188)
+- [`crypto.crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8188)
 
   **Call shape [`crypto_hash_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8188):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_init(input_state)
+  crypto.libsodium\crypto_hash_sha512_init(input_state)
   ```
 
   **C implementation:** [hash_sha512_cp.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=en#line-196)
@@ -2314,12 +2314,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060)
+- [`crypto.crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060)
 
   **Call shape [`crypto_hash_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7060):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_statebytes()
+  crypto.libsodium\crypto_hash_sha512_statebytes()
   ```
 
   **C implementation:** [hash_sha512.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fhash_sha512.c&lang=en#line-10)
@@ -2332,12 +2332,12 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2943)
+- [`crypto.crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2943)
 
   **Call shape [`crypto_hash_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2943):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha512_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha512_cp.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha512%2Fcp%2Fhash_sha512_cp.c&lang=en#line-211)
@@ -2350,7 +2350,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L18504)
+- [`crypto.mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L18504)
 
   This function processes a single data block within the ongoing SHA-256 computation. This function is for internal use only.
 
@@ -2360,7 +2360,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_internal_sha256_process`](../../docs/core_catalog/bindings/crypto.lm2#L18504):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
+  crypto.mbedtls\mbedtls_internal_sha256_process(input_ctx input_data)
   ```
 
   **C implementation:** [sha256.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-632)
@@ -2373,7 +2373,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L18639)
+- [`crypto.mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L18639)
 
   This function processes a single data block within the ongoing SHA-512 computation. This function is for internal use only.
 
@@ -2383,7 +2383,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_internal_sha512_process`](../../docs/core_catalog/bindings/crypto.lm2#L18639):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
+  crypto.mbedtls\mbedtls_internal_sha512_process(input_ctx input_data)
   ```
 
   **C implementation:** [sha512.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-748)
@@ -2396,7 +2396,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10204)
+- [`crypto.mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10204)
 
   The SHA-224 checkup routine.
 
@@ -2406,7 +2406,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha224_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10204):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha224_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha224_self_test(input_verbose)
   ```
 
   **C implementation:** [sha256.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-975)
@@ -2419,7 +2419,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L10642)
+- [`crypto.mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L10642)
 
   This function calculates the SHA-224 or SHA-256 checksum of a buffer.
 
@@ -2449,7 +2449,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha256`](../../docs/core_catalog/bindings/crypto.lm2#L10642):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
+  crypto.mbedtls\mbedtls_sha256(input_input input_ilen input_output input_is224)
   ```
 
   <details>
@@ -2475,14 +2475,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18548)
+- [`crypto.mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18548)
 
   This function clones the state of a SHA-256 context.
 
   **Call shape [`mbedtls_sha256_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_sha256_clone(input_dst input_src)
   ```
 
   **C implementation:** [sha256.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-242)
@@ -2495,7 +2495,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18564)
+- [`crypto.mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18564)
 
   This function finishes the SHA-256 operation, and writes the result to the output buffer.
 
@@ -2505,7 +2505,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha256_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18564):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_sha256_finish(input_ctx input_output)
   ```
 
   <details>
@@ -2525,14 +2525,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L22511)
+- [`crypto.mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L22511)
 
   This function clears a SHA-256 context.
 
   **Call shape [`mbedtls_sha256_free`](../../docs/core_catalog/bindings/crypto.lm2#L22511):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_free(input_ctx)
+  crypto.mbedtls\mbedtls_sha256_free(input_ctx)
   ```
 
   **C implementation:** [sha256.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-233)
@@ -2545,14 +2545,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L22517)
+- [`crypto.mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L22517)
 
   This function initializes a SHA-256 context.
 
   **Call shape [`mbedtls_sha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L22517):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_init(input_ctx)
+  crypto.mbedtls\mbedtls_sha256_init(input_ctx)
   ```
 
   **C implementation:** [sha256.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-228)
@@ -2565,7 +2565,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10211)
+- [`crypto.mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10211)
 
   The SHA-256 checkup routine.
 
@@ -2575,7 +2575,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha256_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10211):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha256_self_test(input_verbose)
   ```
 
   **C implementation:** [sha256.c:968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha256.c&lang=en#line-968)
@@ -2588,7 +2588,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18536)
+- [`crypto.mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18536)
 
   This function starts a SHA-224 or SHA-256 checksum calculation.
 
@@ -2598,7 +2598,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha256_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18536):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
+  crypto.mbedtls\mbedtls_sha256_starts(input_ctx input_is224)
   ```
 
   <details>
@@ -2622,7 +2622,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L18522)
+- [`crypto.mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L18522)
 
   This function feeds an input buffer into an ongoing SHA-256 checksum calculation.
 
@@ -2632,7 +2632,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L18522):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_sha256_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -2652,7 +2652,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10218)
+- [`crypto.mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10218)
 
   The SHA-384 checkup routine.
 
@@ -2662,7 +2662,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha384_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10218):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha384_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha384_self_test(input_verbose)
   ```
 
   **C implementation:** [sha512.c:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-1105)
@@ -2675,7 +2675,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L10661)
+- [`crypto.mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L10661)
 
   This function calculates the SHA-512 or SHA-384 checksum of a buffer.
 
@@ -2685,7 +2685,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L10661):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
+  crypto.mbedtls\mbedtls_sha512(input_input input_ilen input_output input_is384)
   ```
 
   <details>
@@ -2720,14 +2720,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18683)
+- [`crypto.mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18683)
 
   This function clones the state of a SHA-512 context.
 
   **Call shape [`mbedtls_sha512_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18683):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_sha512_clone(input_dst input_src)
   ```
 
   **C implementation:** [sha512.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-238)
@@ -2740,7 +2740,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18699)
+- [`crypto.mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18699)
 
   This function finishes the SHA-512 operation, and writes the result to the output buffer.
 
@@ -2750,7 +2750,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha512_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18699):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_sha512_finish(input_ctx input_output)
   ```
 
   <details>
@@ -2770,14 +2770,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L22545)
+- [`crypto.mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L22545)
 
   This function clears a SHA-512 context.
 
   **Call shape [`mbedtls_sha512_free`](../../docs/core_catalog/bindings/crypto.lm2#L22545):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_free(input_ctx)
+  crypto.mbedtls\mbedtls_sha512_free(input_ctx)
   ```
 
   **C implementation:** [sha512.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-229)
@@ -2790,14 +2790,14 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L22551)
+- [`crypto.mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L22551)
 
   This function initializes a SHA-512 context.
 
   **Call shape [`mbedtls_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L22551):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_init(input_ctx)
+  crypto.mbedtls\mbedtls_sha512_init(input_ctx)
   ```
 
   **C implementation:** [sha512.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-224)
@@ -2810,7 +2810,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10232)
+- [`crypto.mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10232)
 
   The SHA-512 checkup routine.
 
@@ -2820,7 +2820,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha512_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha512_self_test(input_verbose)
   ```
 
   **C implementation:** [sha512.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha512.c&lang=en#line-1098)
@@ -2833,7 +2833,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18671)
+- [`crypto.mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18671)
 
   This function starts a SHA-384 or SHA-512 checksum calculation.
 
@@ -2843,7 +2843,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha512_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18671):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
+  crypto.mbedtls\mbedtls_sha512_starts(input_ctx input_is384)
   ```
 
   <details>
@@ -2867,7 +2867,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L18657)
+- [`crypto.mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L18657)
 
   This function feeds an input buffer into an ongoing SHA-512 checksum calculation.
 
@@ -2877,7 +2877,7 @@ SHA-256 and SHA-512 have separate state and output sizes; update accepts the nex
   **Call shape [`mbedtls_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L18657):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_sha512_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -2908,12 +2908,12 @@ This family includes operations on Keccak state and result-producing functions b
 | `output`, `olen`, `out` | The output buffer receives the selected hash size. Libsodium SHA3-256/512 writes 32/64 bytes; Mbed TLS takes capacity olen. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L4029)
+- [`crypto.crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L4029)
 
   **Call shape [`crypto_hash_sha3256`](../../docs/core_catalog/bindings/crypto.lm2#L4029):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha3256(input_out input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha3.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-153)
@@ -2926,12 +2926,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035)
+- [`crypto.crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035)
 
   **Call shape [`crypto_hash_sha3256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7035):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_bytes()
+  crypto.libsodium\crypto_hash_sha3256_bytes()
   ```
 
   <a id="worked-capi_1170f6d3d2021fea"></a>
@@ -2940,7 +2940,7 @@ This family includes operations on Keccak state and result-producing functions b
   How much space does a hexadecimal display of `crypto_hash_sha3256_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_hash_sha3256_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -2955,12 +2955,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2902)
+- [`crypto.crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2902)
 
   **Call shape [`crypto_hash_sha3256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2902):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_final(input_state input_out)
+  crypto.libsodium\crypto_hash_sha3256_final(input_state input_out)
   ```
 
   **C implementation:** [hash_sha3.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-147)
@@ -2973,12 +2973,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8168)
+- [`crypto.crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8168)
 
   **Call shape [`crypto_hash_sha3256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8168):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_init(input_state)
+  crypto.libsodium\crypto_hash_sha3256_init(input_state)
   ```
 
   **C implementation:** [hash_sha3.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-132)
@@ -2991,12 +2991,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040)
+- [`crypto.crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040)
 
   **Call shape [`crypto_hash_sha3256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7040):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_statebytes()
+  crypto.libsodium\crypto_hash_sha3256_statebytes()
   ```
 
   **C implementation:** [hash_sha3.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-126)
@@ -3009,12 +3009,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2890)
+- [`crypto.crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2890)
 
   **Call shape [`crypto_hash_sha3256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2890):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha3256_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha3.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-140)
@@ -3027,12 +3027,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L4036)
+- [`crypto.crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L4036)
 
   **Call shape [`crypto_hash_sha3512`](../../docs/core_catalog/bindings/crypto.lm2#L4036):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha3512(input_out input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha3.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-199)
@@ -3045,12 +3045,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045)
+- [`crypto.crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045)
 
   **Call shape [`crypto_hash_sha3512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7045):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_bytes()
+  crypto.libsodium\crypto_hash_sha3512_bytes()
   ```
 
   **C implementation:** [hash_sha3.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-166)
@@ -3063,12 +3063,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2929)
+- [`crypto.crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2929)
 
   **Call shape [`crypto_hash_sha3512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2929):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_final(input_state input_out)
+  crypto.libsodium\crypto_hash_sha3512_final(input_state input_out)
   ```
 
   **C implementation:** [hash_sha3.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-193)
@@ -3081,12 +3081,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8178)
+- [`crypto.crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8178)
 
   **Call shape [`crypto_hash_sha3512_init`](../../docs/core_catalog/bindings/crypto.lm2#L8178):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_init(input_state)
+  crypto.libsodium\crypto_hash_sha3512_init(input_state)
   ```
 
   **C implementation:** [hash_sha3.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-178)
@@ -3099,12 +3099,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050)
+- [`crypto.crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050)
 
   **Call shape [`crypto_hash_sha3512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7050):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_statebytes()
+  crypto.libsodium\crypto_hash_sha3512_statebytes()
   ```
 
   **C implementation:** [hash_sha3.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-172)
@@ -3117,12 +3117,12 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2917)
+- [`crypto.crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2917)
 
   **Call shape [`crypto_hash_sha3512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2917):**
 
   ```lm2
-  crypto\libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_hash_sha3512_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [hash_sha3.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_hash%2Fsha3%2Fhash_sha3.c&lang=en#line-186)
@@ -3135,7 +3135,7 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L11078)
+- [`crypto.mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L11078)
 
   This function calculates the SHA-3 checksum of a buffer.
 
@@ -3145,7 +3145,7 @@ This family includes operations on Keccak state and result-producing functions b
   **Call shape [`mbedtls_sha3`](../../docs/core_catalog/bindings/crypto.lm2#L11078):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
+  crypto.mbedtls\mbedtls_sha3(input_id input_input input_ilen input_output input_olen)
   ```
 
   <details>
@@ -3171,14 +3171,14 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18606)
+- [`crypto.mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18606)
 
   This function clones the state of a SHA-3 context.
 
   **Call shape [`mbedtls_sha3_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18606):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_sha3_clone(input_dst input_src)
   ```
 
   **C implementation:** [sha3.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-261)
@@ -3191,7 +3191,7 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18623)
+- [`crypto.mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18623)
 
   This function finishes the SHA-3 operation, and writes the result to the output buffer.
 
@@ -3201,7 +3201,7 @@ This family includes operations on Keccak state and result-producing functions b
   **Call shape [`mbedtls_sha3_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18623):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
+  crypto.mbedtls\mbedtls_sha3_finish(input_ctx input_output input_olen)
   ```
 
   **C implementation:** [sha3.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-342)
@@ -3214,14 +3214,14 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L22528)
+- [`crypto.mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L22528)
 
   This function clears a SHA-3 context.
 
   **Call shape [`mbedtls_sha3_free`](../../docs/core_catalog/bindings/crypto.lm2#L22528):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_free(input_ctx)
+  crypto.mbedtls\mbedtls_sha3_free(input_ctx)
   ```
 
   **C implementation:** [sha3.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-252)
@@ -3234,14 +3234,14 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L22534)
+- [`crypto.mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L22534)
 
   This function initializes a SHA-3 context.
 
   **Call shape [`mbedtls_sha3_init`](../../docs/core_catalog/bindings/crypto.lm2#L22534):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_init(input_ctx)
+  crypto.mbedtls\mbedtls_sha3_init(input_ctx)
   ```
 
   **C implementation:** [sha3.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-247)
@@ -3254,7 +3254,7 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10225)
+- [`crypto.mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10225)
 
   Checkup routine for the algorithms implemented by this module: SHA3-224, SHA3-256, SHA3-384, SHA3-512.
 
@@ -3263,7 +3263,7 @@ This family includes operations on Keccak state and result-producing functions b
   **Call shape [`mbedtls_sha3_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10225):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha3_self_test(input_verbose)
   ```
 
   **C implementation:** [sha3.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fsha3.c&lang=en#line-665)
@@ -3276,7 +3276,7 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18594)
+- [`crypto.mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18594)
 
   This function starts a SHA-3 checksum calculation.
 
@@ -3286,7 +3286,7 @@ This family includes operations on Keccak state and result-producing functions b
   **Call shape [`mbedtls_sha3_starts`](../../docs/core_catalog/bindings/crypto.lm2#L18594):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_starts(input_ctx input_id)
+  crypto.mbedtls\mbedtls_sha3_starts(input_ctx input_id)
   ```
 
   <details>
@@ -3306,7 +3306,7 @@ This family includes operations on Keccak state and result-producing functions b
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L18580)
+- [`crypto.mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L18580)
 
   This function feeds an input buffer into an ongoing SHA-3 checksum calculation.
 
@@ -3316,7 +3316,7 @@ This family includes operations on Keccak state and result-producing functions b
   **Call shape [`mbedtls_sha3_update`](../../docs/core_catalog/bindings/crypto.lm2#L18580):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_sha3_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -3346,12 +3346,12 @@ These functions compute a short result using a supplied key.
 | `k` | A 16-byte SipHash key; keygen fills it with a new value. |
 | `out` | SipHash-2-4 writes 8 bytes and SipHash-x-2-4 writes 16. Bytes/keybytes queries return the selected family’s sizes. |
 
-- [`crypto\crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L4140)
+- [`crypto.crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L4140)
 
   **Call shape [`crypto_shorthash`](../../docs/core_catalog/bindings/crypto.lm2#L4140):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_shorthash(input_out input_in input_inlen input_k)
   ```
 
   **C implementation:** [crypto_shorthash.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=en#line-24)
@@ -3364,12 +3364,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7787)
+- [`crypto.crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7787)
 
   **Call shape [`crypto_shorthash_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7787):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_bytes()
+  crypto.libsodium\crypto_shorthash_bytes()
   ```
 
   **C implementation:** [crypto_shorthash.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=en#line-6)
@@ -3382,12 +3382,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7792)
+- [`crypto.crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7792)
 
   **Call shape [`crypto_shorthash_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7792):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_keybytes()
+  crypto.libsodium\crypto_shorthash_keybytes()
   ```
 
   **C implementation:** [crypto_shorthash.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=en#line-12)
@@ -3400,12 +3400,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8606)
+- [`crypto.crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8606)
 
   **Call shape [`crypto_shorthash_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8606):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_keygen(input_k)
+  crypto.libsodium\crypto_shorthash_keygen(input_k)
   ```
 
   **C implementation:** [crypto_shorthash.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=en#line-31)
@@ -3418,12 +3418,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6383)
+- [`crypto.crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6383)
 
   **Call shape [`crypto_shorthash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6383):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_primitive()
+  crypto.libsodium\crypto_shorthash_primitive()
   ```
 
   **C implementation:** [crypto_shorthash.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fcrypto_shorthash.c&lang=en#line-18)
@@ -3436,12 +3436,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L4148)
+- [`crypto.crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L4148)
 
   **Call shape [`crypto_shorthash_siphash24`](../../docs/core_catalog/bindings/crypto.lm2#L4148):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_shorthash_siphash24(input_out input_in input_inlen input_k)
   ```
 
   **C implementation:** [shorthash_siphash24_ref.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphash24_ref.c&lang=en#line-6)
@@ -3454,14 +3454,14 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7798)
+- [`crypto.crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7798)
 
   -- 64-bit output --
 
   **Call shape [`crypto_shorthash_siphash24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7798):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphash24_bytes()
+  crypto.libsodium\crypto_shorthash_siphash24_bytes()
   ```
 
   <a id="worked-capi_22acf1124dc20a15"></a>
@@ -3471,7 +3471,7 @@ These functions compute a short result using a supplied key.
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_shorthash_siphash24_bytes()
+      bytes := crypto.libsodium\crypto_shorthash_siphash24_bytes()
       hexDigits := bytes * 2
   ```
 
@@ -3487,12 +3487,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7803)
+- [`crypto.crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7803)
 
   **Call shape [`crypto_shorthash_siphash24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7803):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphash24_keybytes()
+  crypto.libsodium\crypto_shorthash_siphash24_keybytes()
   ```
 
   **C implementation:** [shorthash_siphash24.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphash24.c&lang=en#line-9)
@@ -3505,12 +3505,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L4156)
+- [`crypto.crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L4156)
 
   **Call shape [`crypto_shorthash_siphashx24`](../../docs/core_catalog/bindings/crypto.lm2#L4156):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_shorthash_siphashx24(input_out input_in input_inlen input_k)
   ```
 
   **C implementation:** [shorthash_siphashx24_ref.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fref%2Fshorthash_siphashx24_ref.c&lang=en#line-6)
@@ -3523,14 +3523,14 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7809)
+- [`crypto.crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7809)
 
   -- 128-bit output --
 
   **Call shape [`crypto_shorthash_siphashx24_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7809):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphashx24_bytes()
+  crypto.libsodium\crypto_shorthash_siphashx24_bytes()
   ```
 
   **C implementation:** [shorthash_siphashx24.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=en#line-4)
@@ -3543,12 +3543,12 @@ These functions compute a short result using a supplied key.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7814)
+- [`crypto.crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7814)
 
   **Call shape [`crypto_shorthash_siphashx24_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7814):**
 
   ```lm2
-  crypto\libsodium\crypto_shorthash_siphashx24_keybytes()
+  crypto.libsodium\crypto_shorthash_siphashx24_keybytes()
   ```
 
   **C implementation:** [shorthash_siphashx24.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_shorthash%2Fsiphash24%2Fshorthash_siphashx24.c&lang=en#line-9)
@@ -3571,12 +3571,12 @@ The caller specifies the output length for functions supporting extendable outpu
 | `in`, `inlen` | Update adds inlen input bytes before switching to squeeze. |
 | `out`, `outlen` | Squeeze writes outlen bytes; later squeeze calls continue the same output stream. |
 
-- [`crypto\crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L5515)
+- [`crypto.crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L5515)
 
   **Call shape [`crypto_xof_shake128`](../../docs/core_catalog/bindings/crypto.lm2#L5515):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
+  crypto.libsodium\crypto_xof_shake128(input_out input_outlen input_in input_inlen)
   ```
 
   **C implementation:** [xof_shake128.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-24)
@@ -3589,12 +3589,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016)
+- [`crypto.crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016)
 
   **Call shape [`crypto_xof_shake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8016):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_blockbytes()
+  crypto.libsodium\crypto_xof_shake128_blockbytes()
   ```
 
   <a id="worked-capi_e644f993f2530e0d"></a>
@@ -3603,7 +3603,7 @@ The caller specifies the output length for functions supporting extendable outpu
   Compare the result of `crypto_xof_shake128_blockbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_xof_shake128_blockbytes()
+  measured :size_t crypto.libsodium\crypto_xof_shake128_blockbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3619,12 +3619,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8079)
+- [`crypto.crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8079)
 
   **Call shape [`crypto_xof_shake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8079):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_domain_standard()
+  crypto.libsodium\crypto_xof_shake128_domain_standard()
   ```
 
   **C implementation:** [xof_shake128.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-18)
@@ -3637,12 +3637,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8227)
+- [`crypto.crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8227)
 
   **Call shape [`crypto_xof_shake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8227):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_init(input_state)
+  crypto.libsodium\crypto_xof_shake128_init(input_state)
   ```
 
   **C implementation:** [xof_shake128.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-33)
@@ -3655,12 +3655,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3325)
+- [`crypto.crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3325)
 
   **Call shape [`crypto_xof_shake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3325):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
+  crypto.libsodium\crypto_xof_shake128_init_with_domain(input_state input_domain)
   ```
 
   **C implementation:** [xof_shake128.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-43)
@@ -3673,12 +3673,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3313)
+- [`crypto.crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3313)
 
   **Call shape [`crypto_xof_shake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3313):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
+  crypto.libsodium\crypto_xof_shake128_squeeze(input_state input_out input_outlen)
   ```
 
   **C implementation:** [xof_shake128.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-63)
@@ -3691,12 +3691,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8021)
+- [`crypto.crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8021)
 
   **Call shape [`crypto_xof_shake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8021):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_statebytes()
+  crypto.libsodium\crypto_xof_shake128_statebytes()
   ```
 
   **C implementation:** [xof_shake128.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-12)
@@ -3709,12 +3709,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3299)
+- [`crypto.crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3299)
 
   **Call shape [`crypto_xof_shake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3299):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_xof_shake128_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [xof_shake128.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake128%2Fxof_shake128.c&lang=en#line-53)
@@ -3727,14 +3727,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L5524)
+- [`crypto.crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L5524)
 
   One-shot API
 
   **Call shape [`crypto_xof_shake256`](../../docs/core_catalog/bindings/crypto.lm2#L5524):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
+  crypto.libsodium\crypto_xof_shake256(input_out input_outlen input_in input_inlen)
   ```
 
   **C implementation:** [xof_shake256.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-24)
@@ -3747,12 +3747,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8026)
+- [`crypto.crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8026)
 
   **Call shape [`crypto_xof_shake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8026):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_blockbytes()
+  crypto.libsodium\crypto_xof_shake256_blockbytes()
   ```
 
   **C implementation:** [xof_shake256.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-6)
@@ -3765,12 +3765,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8084)
+- [`crypto.crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8084)
 
   **Call shape [`crypto_xof_shake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8084):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_domain_standard()
+  crypto.libsodium\crypto_xof_shake256_domain_standard()
   ```
 
   **C implementation:** [xof_shake256.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-18)
@@ -3783,14 +3783,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8238)
+- [`crypto.crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8238)
 
   Streaming API with standard domain
 
   **Call shape [`crypto_xof_shake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8238):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_init(input_state)
+  crypto.libsodium\crypto_xof_shake256_init(input_state)
   ```
 
   **C implementation:** [xof_shake256.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-33)
@@ -3803,14 +3803,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3366)
+- [`crypto.crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3366)
 
   Streaming API with custom domain
 
   **Call shape [`crypto_xof_shake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3366):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
+  crypto.libsodium\crypto_xof_shake256_init_with_domain(input_state input_domain)
   ```
 
   **C implementation:** [xof_shake256.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-43)
@@ -3823,12 +3823,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3353)
+- [`crypto.crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3353)
 
   **Call shape [`crypto_xof_shake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3353):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
+  crypto.libsodium\crypto_xof_shake256_squeeze(input_state input_out input_outlen)
   ```
 
   **C implementation:** [xof_shake256.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-63)
@@ -3841,12 +3841,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8031)
+- [`crypto.crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8031)
 
   **Call shape [`crypto_xof_shake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8031):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_statebytes()
+  crypto.libsodium\crypto_xof_shake256_statebytes()
   ```
 
   **C implementation:** [xof_shake256.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-12)
@@ -3859,12 +3859,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3339)
+- [`crypto.crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3339)
 
   **Call shape [`crypto_xof_shake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3339):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_xof_shake256_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [xof_shake256.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fshake256%2Fxof_shake256.c&lang=en#line-53)
@@ -3877,14 +3877,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L5533)
+- [`crypto.crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L5533)
 
   One-shot API
 
   **Call shape [`crypto_xof_turboshake128`](../../docs/core_catalog/bindings/crypto.lm2#L5533):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
+  crypto.libsodium\crypto_xof_turboshake128(input_out input_outlen input_in input_inlen)
   ```
 
   **C implementation:** [xof_turboshake128.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-24)
@@ -3897,12 +3897,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8036)
+- [`crypto.crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8036)
 
   **Call shape [`crypto_xof_turboshake128_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8036):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_blockbytes()
+  crypto.libsodium\crypto_xof_turboshake128_blockbytes()
   ```
 
   **C implementation:** [xof_turboshake128.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-6)
@@ -3915,12 +3915,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8089)
+- [`crypto.crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8089)
 
   **Call shape [`crypto_xof_turboshake128_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8089):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_domain_standard()
+  crypto.libsodium\crypto_xof_turboshake128_domain_standard()
   ```
 
   **C implementation:** [xof_turboshake128.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-18)
@@ -3933,14 +3933,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8249)
+- [`crypto.crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8249)
 
   Streaming API with standard domain
 
   **Call shape [`crypto_xof_turboshake128_init`](../../docs/core_catalog/bindings/crypto.lm2#L8249):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_init(input_state)
+  crypto.libsodium\crypto_xof_turboshake128_init(input_state)
   ```
 
   **C implementation:** [xof_turboshake128.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-33)
@@ -3953,14 +3953,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3407)
+- [`crypto.crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3407)
 
   Streaming API with custom domain
 
   **Call shape [`crypto_xof_turboshake128_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3407):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
+  crypto.libsodium\crypto_xof_turboshake128_init_with_domain(input_state input_domain)
   ```
 
   **C implementation:** [xof_turboshake128.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-43)
@@ -3973,12 +3973,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3394)
+- [`crypto.crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3394)
 
   **Call shape [`crypto_xof_turboshake128_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3394):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
+  crypto.libsodium\crypto_xof_turboshake128_squeeze(input_state input_out input_outlen)
   ```
 
   **C implementation:** [xof_turboshake128.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-64)
@@ -3991,12 +3991,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8041)
+- [`crypto.crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8041)
 
   **Call shape [`crypto_xof_turboshake128_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8041):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_statebytes()
+  crypto.libsodium\crypto_xof_turboshake128_statebytes()
   ```
 
   **C implementation:** [xof_turboshake128.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-12)
@@ -4009,12 +4009,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3380)
+- [`crypto.crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3380)
 
   **Call shape [`crypto_xof_turboshake128_update`](../../docs/core_catalog/bindings/crypto.lm2#L3380):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_xof_turboshake128_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [xof_turboshake128.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake128%2Fxof_turboshake128.c&lang=en#line-54)
@@ -4027,14 +4027,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L5542)
+- [`crypto.crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L5542)
 
   One-shot API
 
   **Call shape [`crypto_xof_turboshake256`](../../docs/core_catalog/bindings/crypto.lm2#L5542):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
+  crypto.libsodium\crypto_xof_turboshake256(input_out input_outlen input_in input_inlen)
   ```
 
   **C implementation:** [xof_turboshake256.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-24)
@@ -4047,12 +4047,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8046)
+- [`crypto.crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8046)
 
   **Call shape [`crypto_xof_turboshake256_blockbytes`](../../docs/core_catalog/bindings/crypto.lm2#L8046):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_blockbytes()
+  crypto.libsodium\crypto_xof_turboshake256_blockbytes()
   ```
 
   **C implementation:** [xof_turboshake256.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-6)
@@ -4065,12 +4065,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8094)
+- [`crypto.crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8094)
 
   **Call shape [`crypto_xof_turboshake256_domain_standard`](../../docs/core_catalog/bindings/crypto.lm2#L8094):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_domain_standard()
+  crypto.libsodium\crypto_xof_turboshake256_domain_standard()
   ```
 
   **C implementation:** [xof_turboshake256.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-18)
@@ -4083,14 +4083,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8260)
+- [`crypto.crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8260)
 
   Streaming API with standard domain
 
   **Call shape [`crypto_xof_turboshake256_init`](../../docs/core_catalog/bindings/crypto.lm2#L8260):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_init(input_state)
+  crypto.libsodium\crypto_xof_turboshake256_init(input_state)
   ```
 
   **C implementation:** [xof_turboshake256.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-33)
@@ -4103,14 +4103,14 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3448)
+- [`crypto.crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3448)
 
   Streaming API with custom domain
 
   **Call shape [`crypto_xof_turboshake256_init_with_domain`](../../docs/core_catalog/bindings/crypto.lm2#L3448):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
+  crypto.libsodium\crypto_xof_turboshake256_init_with_domain(input_state input_domain)
   ```
 
   **C implementation:** [xof_turboshake256.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-43)
@@ -4123,12 +4123,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3435)
+- [`crypto.crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3435)
 
   **Call shape [`crypto_xof_turboshake256_squeeze`](../../docs/core_catalog/bindings/crypto.lm2#L3435):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
+  crypto.libsodium\crypto_xof_turboshake256_squeeze(input_state input_out input_outlen)
   ```
 
   **C implementation:** [xof_turboshake256.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-64)
@@ -4141,12 +4141,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8051)
+- [`crypto.crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8051)
 
   **Call shape [`crypto_xof_turboshake256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L8051):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_statebytes()
+  crypto.libsodium\crypto_xof_turboshake256_statebytes()
   ```
 
   **C implementation:** [xof_turboshake256.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-12)
@@ -4159,12 +4159,12 @@ The caller specifies the output length for functions supporting extendable outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3421)
+- [`crypto.crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3421)
 
   **Call shape [`crypto_xof_turboshake256_update`](../../docs/core_catalog/bindings/crypto.lm2#L3421):**
 
   ```lm2
-  crypto\libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_xof_turboshake256_update(input_state input_in input_inlen)
   ```
 
   **C implementation:** [xof_turboshake256.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_xof%2Fturboshake256%2Fxof_turboshake256.c&lang=en#line-54)
@@ -4187,7 +4187,7 @@ Each algorithm has its own state, chunk processing and final result.
 | `input`, `ilen`, `data` | Input/ilen specifies the next message bytes; internal_process takes one full block of the selected hash. |
 | `output`, `verbose` | Output receives the 16-byte MD5 result; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L16727)
+- [`crypto.mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L16727)
 
   MD5 process data block (internal use only)
 
@@ -4196,7 +4196,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_internal_md5_process`](../../docs/core_catalog/bindings/crypto.lm2#L16727):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
+  crypto.mbedtls\mbedtls_internal_md5_process(input_ctx input_data)
   ```
 
   <details>
@@ -4218,7 +4218,7 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L10677)
+- [`crypto.mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L10677)
 
   Output = MD5( input buffer )
 
@@ -4227,7 +4227,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_md5`](../../docs/core_catalog/bindings/crypto.lm2#L10677):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5(input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_md5(input_input input_ilen input_output)
   ```
 
   <details>
@@ -4251,14 +4251,14 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16755)
+- [`crypto.mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16755)
 
   Clone (the state of) an MD5 context
 
   **Call shape [`mbedtls_md5_clone`](../../docs/core_catalog/bindings/crypto.lm2#L16755):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_md5_clone(input_dst input_src)
   ```
 
   <details>
@@ -4280,7 +4280,7 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16769)
+- [`crypto.mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16769)
 
   MD5 final digest
 
@@ -4289,7 +4289,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_md5_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16769):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_md5_finish(input_ctx input_output)
   ```
 
   <details>
@@ -4311,14 +4311,14 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L22214)
+- [`crypto.mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L22214)
 
   Clear MD5 context
 
   **Call shape [`mbedtls_md5_free`](../../docs/core_catalog/bindings/crypto.lm2#L22214):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_free(input_ctx)
+  crypto.mbedtls\mbedtls_md5_free(input_ctx)
   ```
 
   <details>
@@ -4340,14 +4340,14 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L22220)
+- [`crypto.mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L22220)
 
   Initialize MD5 context
 
   **Call shape [`mbedtls_md5_init`](../../docs/core_catalog/bindings/crypto.lm2#L22220):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_init(input_ctx)
+  crypto.mbedtls\mbedtls_md5_init(input_ctx)
   ```
 
   <details>
@@ -4373,7 +4373,7 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10141)
+- [`crypto.mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10141)
 
   Checkup routine
 
@@ -4382,7 +4382,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_md5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10141):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_md5_self_test(input_verbose)
   ```
 
   <a id="worked-capi_dc4c752f7b206c5b"></a>
@@ -4393,7 +4393,7 @@ Each algorithm has its own state, chunk processing and final result.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_md5_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_md5_self_test(verbose)
       passed := status = 0
   ```
 
@@ -4418,7 +4418,7 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22205)
+- [`crypto.mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22205)
 
   MD5 context setup
 
@@ -4427,7 +4427,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_md5_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22205):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_starts(input_ctx)
+  crypto.mbedtls\mbedtls_md5_starts(input_ctx)
   ```
 
   <details>
@@ -4449,7 +4449,7 @@ Each algorithm has its own state, chunk processing and final result.
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L16743)
+- [`crypto.mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L16743)
 
   MD5 process buffer
 
@@ -4458,7 +4458,7 @@ Each algorithm has its own state, chunk processing and final result.
   **Call shape [`mbedtls_md5_update`](../../docs/core_catalog/bindings/crypto.lm2#L16743):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_md5_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -4490,7 +4490,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 | `input`, `ilen`, `data` | Input/ilen specifies the next message bytes; internal_process takes one full block of the selected hash. |
 | `output`, `verbose` | Output receives the 20-byte SHA-1 result; verbose enables detailed self-test output. |
 
-- [`crypto\mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18444)
+- [`crypto.mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18444)
 
   SHA-1 process data block (internal use only).
 
@@ -4500,7 +4500,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_internal_sha1_process`](../../docs/core_catalog/bindings/crypto.lm2#L18444):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
+  crypto.mbedtls\mbedtls_internal_sha1_process(input_ctx input_data)
   ```
 
   <details>
@@ -4522,7 +4522,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L10703)
+- [`crypto.mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L10703)
 
   This function calculates the SHA-1 checksum of a buffer.
 
@@ -4532,7 +4532,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_sha1`](../../docs/core_catalog/bindings/crypto.lm2#L10703):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1(input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_sha1(input_input input_ilen input_output)
   ```
 
   <details>
@@ -4562,14 +4562,14 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18473)
+- [`crypto.mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18473)
 
   This function clones the state of a SHA-1 context.
 
   **Call shape [`mbedtls_sha1_clone`](../../docs/core_catalog/bindings/crypto.lm2#L18473):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_clone(input_dst input_src)
+  crypto.mbedtls\mbedtls_sha1_clone(input_dst input_src)
   ```
 
   <details>
@@ -4591,7 +4591,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18488)
+- [`crypto.mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18488)
 
   This function finishes the SHA-1 operation, and writes the result to the output buffer.
 
@@ -4601,7 +4601,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_sha1_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18488):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_sha1_finish(input_ctx input_output)
   ```
 
   <details>
@@ -4625,14 +4625,14 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L22494)
+- [`crypto.mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L22494)
 
   This function clears a SHA-1 context.
 
   **Call shape [`mbedtls_sha1_free`](../../docs/core_catalog/bindings/crypto.lm2#L22494):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_free(input_ctx)
+  crypto.mbedtls\mbedtls_sha1_free(input_ctx)
   ```
 
   <details>
@@ -4654,14 +4654,14 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L22500)
+- [`crypto.mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L22500)
 
   This function initializes a SHA-1 context.
 
   **Call shape [`mbedtls_sha1_init`](../../docs/core_catalog/bindings/crypto.lm2#L22500):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_init(input_ctx)
+  crypto.mbedtls\mbedtls_sha1_init(input_ctx)
   ```
 
   <details>
@@ -4687,7 +4687,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10197)
+- [`crypto.mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10197)
 
   The SHA-1 checkup routine.
 
@@ -4697,7 +4697,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_sha1_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10197):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_sha1_self_test(input_verbose)
   ```
 
   <a id="worked-capi_bbefdb203fce0d67"></a>
@@ -4708,7 +4708,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_sha1_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_sha1_self_test(verbose)
       passed := status = 0
   ```
 
@@ -4735,7 +4735,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22484)
+- [`crypto.mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22484)
 
   This function starts a SHA-1 checksum calculation.
 
@@ -4745,7 +4745,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_sha1_starts`](../../docs/core_catalog/bindings/crypto.lm2#L22484):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_starts(input_ctx)
+  crypto.mbedtls\mbedtls_sha1_starts(input_ctx)
   ```
 
   <details>
@@ -4769,7 +4769,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18461)
+- [`crypto.mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18461)
 
   This function feeds an input buffer into an ongoing SHA-1 checksum calculation.
 
@@ -4779,7 +4779,7 @@ One-shot and streaming forms produce the result of the same selected algorithm.
   **Call shape [`mbedtls_sha1_update`](../../docs/core_catalog/bindings/crypto.lm2#L18461):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_sha1_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -4812,12 +4812,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 | `state` | Keccak-f[1600] state contains 25 64-bit words; permutation updates it in place. |
 | `bytes`, `offset`, `length` | Inject XORs input bytes into state, and extract reads bytes from it. Offset and length select a byte span in the state. |
 
-- [`crypto\crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2588)
+- [`crypto.crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2588)
 
   **Call shape [`crypto_core_keccak1600_extract_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2588):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
+  crypto.libsodium\crypto_core_keccak1600_extract_bytes(input_state input_bytes input_offset input_length)
   ```
 
   **C implementation:** [keccak1600.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=en#line-40)
@@ -4830,12 +4830,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L8138)
+- [`crypto.crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L8138)
 
   **Call shape [`crypto_core_keccak1600_init`](../../docs/core_catalog/bindings/crypto.lm2#L8138):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_init(input_state)
+  crypto.libsodium\crypto_core_keccak1600_init(input_state)
   ```
 
   **C implementation:** [keccak1600.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=en#line-26)
@@ -4848,12 +4848,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L8143)
+- [`crypto.crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L8143)
 
   **Call shape [`crypto_core_keccak1600_permute_12`](../../docs/core_catalog/bindings/crypto.lm2#L8143):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_permute_12(input_state)
+  crypto.libsodium\crypto_core_keccak1600_permute_12(input_state)
   ```
 
   **C implementation:** [keccak1600.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=en#line-54)
@@ -4866,12 +4866,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L8148)
+- [`crypto.crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L8148)
 
   **Call shape [`crypto_core_keccak1600_permute_24`](../../docs/core_catalog/bindings/crypto.lm2#L8148):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_permute_24(input_state)
+  crypto.libsodium\crypto_core_keccak1600_permute_24(input_state)
   ```
 
   **C implementation:** [keccak1600.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=en#line-48)
@@ -4884,12 +4884,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855)
+- [`crypto.crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855)
 
   **Call shape [`crypto_core_keccak1600_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6855):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_statebytes()
+  crypto.libsodium\crypto_core_keccak1600_statebytes()
   ```
 
   <a id="worked-capi_6146eb8bcf25c1c2"></a>
@@ -4899,7 +4899,7 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_core_keccak1600_statebytes()
+      bytes := crypto.libsodium\crypto_core_keccak1600_statebytes()
       hexDigits := bytes * 2
   ```
 
@@ -4915,12 +4915,12 @@ Operations initialize state, apply the permutation, and read or change its bytes
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2745)
+- [`crypto.crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2745)
 
   **Call shape [`crypto_core_keccak1600_xor_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L2745):**
 
   ```lm2
-  crypto\libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
+  crypto.libsodium\crypto_core_keccak1600_xor_bytes(input_state input_bytes input_offset input_length)
   ```
 
   **C implementation:** [keccak1600.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fkeccak1600%2Fkeccak1600.c&lang=en#line-32)

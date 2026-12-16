@@ -12,7 +12,7 @@ BlackLuminance:
     return: double
     run:
         sample :int 0
-        return: image\tiff\libtiff\LogL10toY(sample)
+        return: image.tiff\libtiff\LogL10toY(sample)
 ```
 
 Получим 0,0. Этот код учитывается отдельно от положительных уровней логарифмической шкалы.
@@ -66,7 +66,7 @@ extern int LogL10fromY ( double , int )
 **Форма вызова [`LogL10fromY`](../image.lm2#L77385):**
 
 ```lm2
-image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
+image.tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-888)
@@ -96,7 +96,7 @@ extern double LogL10toY ( int )
 **Пример LMX:**
 
 ```lm2
-image\tiff\libtiff\LogL10toY(0)
+image.tiff\libtiff\LogL10toY(0)
 ```
 
 Ожидаемый результат — `0.0`.
@@ -104,7 +104,7 @@ image\tiff\libtiff\LogL10toY(0)
 **Форма вызова [`LogL10toY`](../image.lm2#L77261):**
 
 ```lm2
-image\tiff\libtiff\LogL10toY(input_arg1)
+image.tiff\libtiff\LogL10toY(input_arg1)
 ```
 
 **Реализация C:** [tif_luv.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-878)
@@ -135,7 +135,7 @@ extern int LogL16fromY ( double , int )
 **Форма вызова [`LogL16fromY`](../image.lm2#L77391):**
 
 ```lm2
-image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
+image.tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-810)
@@ -165,7 +165,7 @@ extern double LogL16toY ( int )
 **Форма вызова [`LogL16toY`](../image.lm2#L77266):**
 
 ```lm2
-image\tiff\libtiff\LogL16toY(input_arg1)
+image.tiff\libtiff\LogL16toY(input_arg1)
 ```
 
 <a id="worked-capi_4fca2cdd7ed0edba"></a>
@@ -175,7 +175,7 @@ image\tiff\libtiff\LogL16toY(input_arg1)
 
 ```lm2
 double:
-    observed := image\tiff\libtiff\LogL16toY(inputInt1)
+    observed := image.tiff\libtiff\LogL16toY(inputInt1)
     difference := observed - reference
 ```
 
@@ -209,7 +209,7 @@ extern uint32_t LogLuv24fromXYZ ( float * , int )
 **Форма вызова [`LogLuv24fromXYZ`](../image.lm2#L78451):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1057)
@@ -238,7 +238,7 @@ extern void LogLuv24toXYZ ( uint32_t , float * )
 **Форма вызова [`LogLuv24toXYZ`](../image.lm2#L78558):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1027)
@@ -269,7 +269,7 @@ extern uint32_t LogLuv32fromXYZ ( float * , int )
 **Форма вызова [`LogLuv32fromXYZ`](../image.lm2#L78457):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1198)
@@ -298,7 +298,7 @@ extern void LogLuv32toXYZ ( uint32_t , float * )
 **Форма вызова [`LogLuv32toXYZ`](../image.lm2#L78564):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-1173)
@@ -330,7 +330,7 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 **Форма вызова [`TIFFAccessTagMethods`](../image.lm2#L78806):**
 
 ```lm2
-image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
+image.tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 ```
 
 **Реализация C:** [tif_extension.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-58)
@@ -364,7 +364,7 @@ extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float
 **Форма вызова [`TIFFCIELabToRGBInit`](../image.lm2#L77452):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_color.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-135)
@@ -400,7 +400,7 @@ extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t ,
 **Форма вызова [`TIFFCIELabToXYZ`](../image.lm2#L77471):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **Реализация C:** [tif_color.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-43)
@@ -436,7 +436,7 @@ extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , u
 **Форма вызова [`TIFFCheckTile`](../image.lm2#L78346):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 ```
 
 **Реализация C:** [tif_tile.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-109)
@@ -468,7 +468,7 @@ extern int TIFFCheckpointDirectory ( TIFF * )
 **Форма вызова [`TIFFCheckpointDirectory`](../image.lm2#L78681):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
+image.tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dirwrite.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-292)
@@ -498,7 +498,7 @@ extern void TIFFCleanup ( TIFF * tif )
 **Форма вызова [`TIFFCleanup`](../image.lm2#L78995):**
 
 ```lm2
-image\tiff\libtiff\TIFFCleanup(input_tif)
+image.tiff\libtiff\TIFFCleanup(input_tif)
 ```
 
 **Реализация C:** [tif_close.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=ru#line-44)
@@ -537,7 +537,7 @@ extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFRea
 **Форма вызова [`TIFFClientOpen`](../image.lm2#L77305):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
+image.tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
 ```
 
 **Реализация C:** [tif_open.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-289)
@@ -577,7 +577,7 @@ extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFF
 **Форма вызова [`TIFFClientOpenExt`](../image.lm2#L77333):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
+image.tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
 ```
 
 **Реализация C:** [tif_open.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-300)
@@ -609,7 +609,7 @@ extern thandle_t TIFFClientdata ( TIFF * )
 **Форма вызова [`TIFFClientdata`](../image.lm2#L78832):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientdata(input_arg1)
+image.tiff\libtiff\TIFFClientdata(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-835)
@@ -639,7 +639,7 @@ extern void TIFFClose ( TIFF * tif )
 **Форма вызова [`TIFFClose`](../image.lm2#L79001):**
 
 ```lm2
-image\tiff\libtiff\TIFFClose(input_tif)
+image.tiff\libtiff\TIFFClose(input_tif)
 ```
 
 <details>
@@ -681,7 +681,7 @@ extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 **Форма вызова [`TIFFComputeStrip`](../image.lm2#L78259):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_strip.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-35)
@@ -717,7 +717,7 @@ extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_
 **Форма вызова [`TIFFComputeTile`](../image.lm2#L78362):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 ```
 
 **Реализация C:** [tif_tile.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-35)
@@ -748,7 +748,7 @@ extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 **Форма вызова [`TIFFCreateCustomDirectory`](../image.lm2#L77825):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dir.c:1742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1742)
@@ -780,7 +780,7 @@ extern int TIFFCreateDirectory ( TIFF * )
 **Форма вызова [`TIFFCreateDirectory`](../image.lm2#L78687):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateDirectory(input_arg1)
 ```
 
 <details>
@@ -817,7 +817,7 @@ extern int TIFFCreateEXIFDirectory ( TIFF * )
 **Форма вызова [`TIFFCreateEXIFDirectory`](../image.lm2#L78692):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1767)
@@ -849,7 +849,7 @@ extern int TIFFCreateGPSDirectory ( TIFF * )
 **Форма вызова [`TIFFCreateGPSDirectory`](../image.lm2#L78698):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1777)
@@ -881,7 +881,7 @@ extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 **Форма вызова [`TIFFCurrentDirOffset`](../image.lm2#L78870):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
+image.tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2260)
@@ -913,7 +913,7 @@ extern tdir_t TIFFCurrentDirectory ( TIFF * )
 **Форма вызова [`TIFFCurrentDirectory`](../image.lm2#L78816):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
+image.tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-876)
@@ -945,7 +945,7 @@ extern uint32_t TIFFCurrentRow ( TIFF * )
 **Форма вызова [`TIFFCurrentRow`](../image.lm2#L78842):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentRow(input_arg1)
+image.tiff\libtiff\TIFFCurrentRow(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-871)
@@ -977,7 +977,7 @@ extern uint32_t TIFFCurrentStrip ( TIFF * )
 **Форма вызова [`TIFFCurrentStrip`](../image.lm2#L78848):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
+image.tiff\libtiff\TIFFCurrentStrip(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-881)
@@ -1009,7 +1009,7 @@ extern uint32_t TIFFCurrentTile ( TIFF * tif )
 **Форма вызова [`TIFFCurrentTile`](../image.lm2#L78941):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentTile(input_tif)
+image.tiff\libtiff\TIFFCurrentTile(input_tif)
 ```
 
 **Реализация C:** [tif_open.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-886)
@@ -1041,7 +1041,7 @@ extern int TIFFDataWidth ( TIFFDataType )
 **Форма вызова [`TIFFDataWidth`](../image.lm2#L77190):**
 
 ```lm2
-image\tiff\libtiff\TIFFDataWidth(input_arg1)
+image.tiff\libtiff\TIFFDataWidth(input_arg1)
 ```
 
 <a id="worked-capi_b8fc4b2cb6320a09"></a>
@@ -1051,7 +1051,7 @@ image\tiff\libtiff\TIFFDataWidth(input_arg1)
 
 ```lm2
 int:
-    measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+    measured := image.tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
     atLeast16 := measured >= 16
 ```
 
@@ -1094,7 +1094,7 @@ extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 **Форма вызова [`TIFFDefaultStripSize`](../image.lm2#L78005):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
+image.tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 ```
 
 **Реализация C:** [tif_strip.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-252)
@@ -1126,7 +1126,7 @@ extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 **Форма вызова [`TIFFDefaultTileSize`](../image.lm2#L77839):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_tile.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-260)
@@ -1158,7 +1158,7 @@ extern int TIFFDeferStrileArrayWriting ( TIFF * )
 **Форма вызова [`TIFFDeferStrileArrayWriting`](../image.lm2#L78707):**
 
 ```lm2
-image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+image.tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 ```
 
 <details>
@@ -1288,7 +1288,7 @@ extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 **Форма вызова [`TIFFFdOpen`](../image.lm2#L77404):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-210) · [tif_win32.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-209)
@@ -1321,7 +1321,7 @@ extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOption
 **Форма вызова [`TIFFFdOpenExt`](../image.lm2#L77419):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
+image.tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-215) · [tif_win32.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-214)
@@ -1351,7 +1351,7 @@ extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 **Форма вызова [`TIFFFieldDataType`](../image.lm2#L79038):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldDataType(input_arg1)
+image.tiff\libtiff\TIFFFieldDataType(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-959)
@@ -1381,7 +1381,7 @@ extern int TIFFFieldIsAnonymous ( const TIFFField * )
 **Форма вызова [`TIFFFieldIsAnonymous`](../image.lm2#L79056):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
+image.tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-967)
@@ -1411,7 +1411,7 @@ extern const char * TIFFFieldName ( const TIFFField * )
 **Форма вызова [`TIFFFieldName`](../image.lm2#L79047):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldName(input_arg1)
+image.tiff\libtiff\TIFFFieldName(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-957)
@@ -1441,7 +1441,7 @@ extern int TIFFFieldPassCount ( const TIFFField * )
 **Форма вызова [`TIFFFieldPassCount`](../image.lm2#L79061):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
+image.tiff\libtiff\TIFFFieldPassCount(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-961)
@@ -1471,7 +1471,7 @@ extern int TIFFFieldReadCount ( const TIFFField * )
 **Форма вызова [`TIFFFieldReadCount`](../image.lm2#L79066):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
+image.tiff\libtiff\TIFFFieldReadCount(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-963)
@@ -1503,7 +1503,7 @@ extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 **Форма вызова [`TIFFFieldSetGetCountSize`](../image.lm2#L79073):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
+image.tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-815)
@@ -1535,7 +1535,7 @@ extern int TIFFFieldSetGetSize ( const TIFFField * )
 **Форма вызова [`TIFFFieldSetGetSize`](../image.lm2#L79081):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
+image.tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-731)
@@ -1565,7 +1565,7 @@ extern uint32_t TIFFFieldTag ( const TIFFField * )
 **Форма вызова [`TIFFFieldTag`](../image.lm2#L79095):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldTag(input_arg1)
+image.tiff\libtiff\TIFFFieldTag(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-955)
@@ -1596,7 +1596,7 @@ extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 **Форма вызова [`TIFFFieldWithName`](../image.lm2#L77660):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dirinfo.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-944)
@@ -1627,7 +1627,7 @@ extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 **Форма вызова [`TIFFFieldWithTag`](../image.lm2#L77956):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dirinfo.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-933)
@@ -1657,7 +1657,7 @@ extern int TIFFFieldWriteCount ( const TIFFField * )
 **Форма вызова [`TIFFFieldWriteCount`](../image.lm2#L79086):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
+image.tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 ```
 
 **Реализация C:** [tif_dirinfo.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-965)
@@ -1689,7 +1689,7 @@ extern const char * TIFFFileName ( TIFF * )
 **Форма вызова [`TIFFFileName`](../image.lm2#L78669):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileName(input_arg1)
+image.tiff\libtiff\TIFFFileName(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-805)
@@ -1721,7 +1721,7 @@ extern int TIFFFileno ( TIFF * )
 **Форма вызова [`TIFFFileno`](../image.lm2#L78713):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileno(input_arg1)
+image.tiff\libtiff\TIFFFileno(input_arg1)
 ```
 
 <a id="worked-capi_8529c80af56ed092"></a>
@@ -1731,7 +1731,7 @@ image\tiff\libtiff\TIFFFileno(input_arg1)
 
 ```lm2
 int:
-    descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+    descriptor := image.tiff\libtiff\TIFFFileno(tiff)
     sameFileDescriptor := descriptor = original
 ```
 
@@ -1764,7 +1764,7 @@ extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 **Форма вызова [`TIFFFindCODEC`](../image.lm2#L79162):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindCODEC(input_arg1)
+image.tiff\libtiff\TIFFFindCODEC(input_arg1)
 ```
 
 **Реализация C:** [tif_compress.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-214)
@@ -1796,7 +1796,7 @@ extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 **Форма вызова [`TIFFFindField`](../image.lm2#L78061):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_dirinfo.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-881)
@@ -1828,7 +1828,7 @@ extern int TIFFFlush ( TIFF * tif )
 **Форма вызова [`TIFFFlush`](../image.lm2#L78889):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlush(input_tif)
+image.tiff\libtiff\TIFFFlush(input_tif)
 ```
 
 <a id="worked-capi_f6195af5dbe83e48"></a>
@@ -1837,7 +1837,7 @@ image\tiff\libtiff\TIFFFlush(input_tif)
 Сверим ответ `TIFFFlush` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image\tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1871,7 +1871,7 @@ extern int TIFFFlushData ( TIFF * tif )
 **Форма вызова [`TIFFFlushData`](../image.lm2#L78895):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlushData(input_tif)
+image.tiff\libtiff\TIFFFlushData(input_tif)
 ```
 
 <details>
@@ -1911,7 +1911,7 @@ extern int TIFFForceStrileArrayWriting ( TIFF * )
 **Форма вызова [`TIFFForceStrileArrayWriting`](../image.lm2#L78721):**
 
 ```lm2
-image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
+image.tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 ```
 
 <details>
@@ -1951,7 +1951,7 @@ extern void TIFFFreeDirectory ( TIFF * )
 **Форма вызова [`TIFFFreeDirectory`](../image.lm2#L78879):**
 
 ```lm2
-image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
+image.tiff\libtiff\TIFFFreeDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1659)
@@ -1981,7 +1981,7 @@ extern const unsigned char * TIFFGetBitRevTable ( int )
 **Форма вызова [`TIFFGetBitRevTable`](../image.lm2#L77252):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
+image.tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 ```
 
 **Реализация C:** [tif_swab.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-305)
@@ -2012,7 +2012,7 @@ extern void * TIFFGetClientInfo ( TIFF * , const char * )
 **Форма вызова [`TIFFGetClientInfo`](../image.lm2#L77649):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_extension.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-64)
@@ -2044,7 +2044,7 @@ extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 **Форма вызова [`TIFFGetCloseProc`](../image.lm2#L78603):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
+image.tiff\libtiff\TIFFGetCloseProc(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-934)
@@ -2074,7 +2074,7 @@ extern TIFFCodec * TIFFGetConfiguredCODECs ( void )
 **Форма вызова [`TIFFGetConfiguredCODECs`](../image.lm2#L78584):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetConfiguredCODECs()
+image.tiff\libtiff\TIFFGetConfiguredCODECs()
 ```
 
 **Реализация C:** [tif_compress.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-285)
@@ -2166,7 +2166,7 @@ extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 **Форма вызова [`TIFFGetMapFileProc`](../image.lm2#L78613):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
+image.tiff\libtiff\TIFFGetMapFileProc(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-944)
@@ -2196,7 +2196,7 @@ extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 **Форма вызова [`TIFFGetMaxCompressionRatio`](../image.lm2#L78950):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
+image.tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 ```
 
 **Реализация C:** [tif_compress.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-195)
@@ -2228,7 +2228,7 @@ extern int TIFFGetMode ( TIFF * )
 **Форма вызова [`TIFFGetMode`](../image.lm2#L78727):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMode(input_arg1)
+image.tiff\libtiff\TIFFGetMode(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-850)
@@ -2260,7 +2260,7 @@ extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 **Форма вызова [`TIFFGetReadProc`](../image.lm2#L78623):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetReadProc(input_arg1)
+image.tiff\libtiff\TIFFGetReadProc(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-919)
@@ -2292,7 +2292,7 @@ extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 **Форма вызова [`TIFFGetSeekProc`](../image.lm2#L78639):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
+image.tiff\libtiff\TIFFGetSeekProc(input_arg1)
 ```
 
 <a id="worked-capi_c19e78d8cd579d7f"></a>
@@ -2302,10 +2302,10 @@ image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
 
 ```lm2
 ReadTIFFGetSeekProc:
-    inputTIFF1 :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\TIFFSeekProc
+    inputTIFF1 :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\TIFFSeekProc
     run:
-        return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
+        return: image.tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
 ```
 
 При вызове `run` получим значение типа `TIFFSeekProc`. Его можно передать следующему методу с таким же типом входа.
@@ -2339,7 +2339,7 @@ extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 **Форма вызова [`TIFFGetSizeProc`](../image.lm2#L78649):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
+image.tiff\libtiff\TIFFGetSizeProc(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-939)
@@ -2372,7 +2372,7 @@ extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 **Форма вызова [`TIFFGetStrileByteCount`](../image.lm2#L78017):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
+image.tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 ```
 
 <a id="worked-capi_415a7315472816f7"></a>
@@ -2381,7 +2381,7 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 Сравним результат `TIFFGetStrileByteCount` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+measured :uint64_t image.tiff\libtiff\TIFFGetStrileByteCount(tif strile)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2418,7 +2418,7 @@ extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , i
 **Форма вызова [`TIFFGetStrileByteCountWithErr`](../image.lm2#L78203):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
+image.tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
 ```
 
 **Реализация C:** [tif_dirread.c:8531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-8531)
@@ -2451,7 +2451,7 @@ extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 **Форма вызова [`TIFFGetStrileOffset`](../image.lm2#L78024):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
+image.tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 ```
 
 <a id="worked-capi_7875a8ce1a075a56"></a>
@@ -2460,7 +2460,7 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 Сверим ответ `TIFFGetStrileOffset` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+observed :uint64_t image.tiff\libtiff\TIFFGetStrileOffset(tif strile)
 matches :int (observed = expected)
 ```
 
@@ -2497,7 +2497,7 @@ extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int 
 **Форма вызова [`TIFFGetStrileOffsetWithErr`](../image.lm2#L78211):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
+image.tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
 ```
 
 **Реализация C:** [tif_dirread.c:8514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-8514)
@@ -2529,7 +2529,7 @@ extern int TIFFGetTagListCount ( TIFF * )
 **Форма вызова [`TIFFGetTagListCount`](../image.lm2#L78733):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
+image.tiff\libtiff\TIFFGetTagListCount(input_arg1)
 ```
 
 <a id="worked-capi_1b9d32b0a518e2f2"></a>
@@ -2539,7 +2539,7 @@ image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
 
 ```lm2
 int:
-    measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+    measured := image.tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
     atLeast16 := measured >= 16
 ```
 
@@ -2582,7 +2582,7 @@ extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 **Форма вызова [`TIFFGetTagListEntry`](../image.lm2#L77691):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
+image.tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 ```
 
 **Реализация C:** [tif_extension.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-42)
@@ -2614,7 +2614,7 @@ extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 **Форма вызова [`TIFFGetUnmapFileProc`](../image.lm2#L78659):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
+image.tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-949)
@@ -2642,7 +2642,7 @@ extern const char * TIFFGetVersion ( void )
 **Форма вызова [`TIFFGetVersion`](../image.lm2#L78573):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetVersion()
+image.tiff\libtiff\TIFFGetVersion()
 ```
 
 <a id="worked-capi_e431c40c18f4fcd4"></a>
@@ -2651,7 +2651,7 @@ image\tiff\libtiff\TIFFGetVersion()
 Сохраним адрес, возвращённый `TIFFGetVersion`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char image\tiff\libtiff\TIFFGetVersion()
+const: address :@char image.tiff\libtiff\TIFFGetVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -2686,7 +2686,7 @@ extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 **Форма вызова [`TIFFGetWriteProc`](../image.lm2#L78629):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
+image.tiff\libtiff\TIFFGetWriteProc(input_arg1)
 ```
 
 <a id="worked-capi_d7db1f3e93a3fddb"></a>
@@ -2696,10 +2696,10 @@ image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
 
 ```lm2
 ReadTIFFGetWriteProc:
-    inputTIFF1 :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\TIFFReadWriteProc
+    inputTIFF1 :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\TIFFReadWriteProc
     run:
-        return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
+        return: image.tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
 ```
 
 При вызове `run` получим значение типа `TIFFReadWriteProc`. Его можно передать следующему методу с таким же типом входа.
@@ -2733,7 +2733,7 @@ extern int TIFFIsBigEndian ( TIFF * )
 **Форма вызова [`TIFFIsBigEndian`](../image.lm2#L78739):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
+image.tiff\libtiff\TIFFIsBigEndian(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-906)
@@ -2765,7 +2765,7 @@ extern int TIFFIsBigTIFF ( TIFF * )
 **Форма вызова [`TIFFIsBigTIFF`](../image.lm2#L78745):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
+image.tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-914)
@@ -2797,7 +2797,7 @@ extern int TIFFIsByteSwapped ( TIFF * )
 **Форма вызова [`TIFFIsByteSwapped`](../image.lm2#L78751):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
+image.tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-891)
@@ -2829,7 +2829,7 @@ extern int TIFFIsCODECConfigured ( uint16_t )
 **Форма вызова [`TIFFIsCODECConfigured`](../image.lm2#L79153):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
+image.tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 ```
 
 **Реализация C:** [tif_codec.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=ru#line-146)
@@ -2861,7 +2861,7 @@ extern int TIFFIsMSB2LSB ( TIFF * )
 **Форма вызова [`TIFFIsMSB2LSB`](../image.lm2#L78757):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
+image.tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-901)
@@ -2893,7 +2893,7 @@ extern int TIFFIsTiled ( TIFF * )
 **Форма вызова [`TIFFIsTiled`](../image.lm2#L78763):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsTiled(input_arg1)
+image.tiff\libtiff\TIFFIsTiled(input_arg1)
 ```
 
 <a id="worked-capi_79772dcd77b41f63"></a>
@@ -2902,7 +2902,7 @@ image\tiff\libtiff\TIFFIsTiled(input_arg1)
 Сохраним ответ `TIFFIsTiled` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
 if: flag
     matches += 1
 ```
@@ -2938,7 +2938,7 @@ extern int TIFFIsUpSampled ( TIFF * )
 **Форма вызова [`TIFFIsUpSampled`](../image.lm2#L78769):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
+image.tiff\libtiff\TIFFIsUpSampled(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-896)
@@ -2970,7 +2970,7 @@ extern int TIFFLastDirectory ( TIFF * )
 **Форма вызова [`TIFFLastDirectory`](../image.lm2#L78775):**
 
 ```lm2
-image\tiff\libtiff\TIFFLastDirectory(input_arg1)
+image.tiff\libtiff\TIFFLastDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2266)
@@ -3002,7 +3002,7 @@ extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 **Форма вызова [`TIFFMergeFieldInfo`](../image.lm2#L77625):**
 
 ```lm2
-image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_dirinfo.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=ru#line-1244)
@@ -3034,7 +3034,7 @@ extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 **Форма вызова [`TIFFNumberOfDirectories`](../image.lm2#L78822):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
+image.tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2069)
@@ -3066,7 +3066,7 @@ extern uint32_t TIFFNumberOfStrips ( TIFF * )
 **Форма вызова [`TIFFNumberOfStrips`](../image.lm2#L78854):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
+image.tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 ```
 
 **Реализация C:** [tif_strip.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-76)
@@ -3098,7 +3098,7 @@ extern uint32_t TIFFNumberOfTiles ( TIFF * )
 **Форма вызова [`TIFFNumberOfTiles`](../image.lm2#L78860):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
+image.tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 ```
 
 **Реализация C:** [tif_tile.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-146)
@@ -3131,7 +3131,7 @@ extern TIFF * TIFFOpen ( const char * , const char * )
 **Форма вызова [`TIFFOpen`](../image.lm2#L77242):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-233) · [tif_win32.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-246)
@@ -3163,7 +3163,7 @@ extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts
 **Форма вызова [`TIFFOpenExt`](../image.lm2#L77279):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
+image.tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-238) · [tif_win32.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-251)
@@ -3191,7 +3191,7 @@ extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 **Форма вызова [`TIFFOpenOptionsAlloc`](../image.lm2#L78592):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsAlloc()
+image.tiff\libtiff\TIFFOpenOptionsAlloc()
 ```
 
 **Реализация C:** [tif_open.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-80)
@@ -3219,7 +3219,7 @@ extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 **Форма вызова [`TIFFOpenOptionsFree`](../image.lm2#L79019):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
+image.tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 ```
 
 **Реализация C:** [tif_open.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-87)
@@ -3249,7 +3249,7 @@ extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFEr
 **Форма вызова [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L77484):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
+image.tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
 ```
 
 **Реализация C:** [tif_open.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-121)
@@ -3280,7 +3280,7 @@ extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tm
 **Форма вызова [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L77522):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
+image.tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
 ```
 
 **Реализация C:** [tif_open.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-106)
@@ -3311,7 +3311,7 @@ extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsiz
 **Форма вызова [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L77536):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
+image.tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
 ```
 
 **Реализация C:** [tif_open.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-94)
@@ -3342,7 +3342,7 @@ extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , in
 **Форма вызова [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L77508):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
+image.tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
 ```
 
 **Реализация C:** [tif_open.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-115)
@@ -3372,7 +3372,7 @@ extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFF
 **Форма вызова [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L77496):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
+image.tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
 ```
 
 **Реализация C:** [tif_open.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-129)
@@ -3405,7 +3405,7 @@ extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 **Форма вызова [`TIFFOpenW`](../image.lm2#L77346):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-279) · [tif_win32.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-302)
@@ -3437,7 +3437,7 @@ extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * 
 **Форма вызова [`TIFFOpenWExt`](../image.lm2#L77360):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
+image.tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 ```
 
 **Реализация C — варианты исходников:** [tif_unix.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=ru#line-283) · [tif_win32.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=ru#line-307)
@@ -3469,7 +3469,7 @@ extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 **Форма вызова [`TIFFPrintDirectory`](../image.lm2#L77721):**
 
 ```lm2
-image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_print.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=ru#line-248)
@@ -3502,7 +3502,7 @@ extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 **Форма вызова [`TIFFRGBAImageBegin`](../image.lm2#L77552):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [tif_getimage.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-311)
@@ -3530,7 +3530,7 @@ extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 **Форма вызова [`TIFFRGBAImageEnd`](../image.lm2#L79028):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
+image.tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 ```
 
 **Реализация C:** [tif_getimage.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-254)
@@ -3563,7 +3563,7 @@ extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t
 **Форма вызова [`TIFFRGBAImageGet`](../image.lm2#L77567):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [tif_getimage.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-590)
@@ -3594,7 +3594,7 @@ extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 **Форма вызова [`TIFFRGBAImageOK`](../image.lm2#L77611):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_getimage.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-84)
@@ -3624,7 +3624,7 @@ extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 **Форма вызова [`TIFFRasterScanlineSize`](../image.lm2#L78911):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
+image.tiff\libtiff\TIFFRasterScanlineSize(input_tif)
 ```
 
 <a id="worked-capi_3d3392e9d73b2725"></a>
@@ -3634,10 +3634,10 @@ image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
 
 ```lm2
 ReadTIFFRasterScanlineSize:
-    tif :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\tmsize_t
+    tif :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)
+        return: image.tiff\libtiff\TIFFRasterScanlineSize(tif)
 ```
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3671,7 +3671,7 @@ extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 **Форма вызова [`TIFFRasterScanlineSize64`](../image.lm2#L78957):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
+image.tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 ```
 
 **Реализация C:** [tif_strip.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-391)
@@ -3702,7 +3702,7 @@ extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 **Форма вызова [`TIFFRawStripSize`](../image.lm2#L78035):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
+image.tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 ```
 
 **Реализация C:** [tif_strip.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-202)
@@ -3735,7 +3735,7 @@ extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 **Форма вызова [`TIFFRawStripSize64`](../image.lm2#L78047):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
+image.tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 ```
 
 **Реализация C:** [tif_strip.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-187)
@@ -3769,7 +3769,7 @@ extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 **Форма вызова [`TIFFReadBufferSetup`](../image.lm2#L77751):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
+image.tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 ```
 
 **Реализация C:** [tif_read.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1486)
@@ -3803,7 +3803,7 @@ extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFiel
 **Форма вызова [`TIFFReadCustomDirectory`](../image.lm2#L77932):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
+image.tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
 ```
 
 **Реализация C:** [tif_dirread.c:5374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5374)
@@ -3835,7 +3835,7 @@ extern int TIFFReadDirectory ( TIFF * tif )
 **Форма вызова [`TIFFReadDirectory`](../image.lm2#L78902):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadDirectory(input_tif)
+image.tiff\libtiff\TIFFReadDirectory(input_tif)
 ```
 
 <a id="worked-capi_e9f0444ab9f7c29e"></a>
@@ -3844,7 +3844,7 @@ image\tiff\libtiff\TIFFReadDirectory(input_tif)
 Сверим ответ `TIFFReadDirectory` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := image\tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3879,7 +3879,7 @@ extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 **Форма вызова [`TIFFReadEXIFDirectory`](../image.lm2#L77898):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
+image.tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 ```
 
 **Реализация C:** [tif_dirread.c:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5560)
@@ -3914,7 +3914,7 @@ extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf 
 **Форма вызова [`TIFFReadEncodedStrip`](../image.lm2#L78078):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
+image.tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
 ```
 
 **Реализация C:** [tif_read.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-570)
@@ -3949,7 +3949,7 @@ extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , 
 **Форма вызова [`TIFFReadEncodedTile`](../image.lm2#L78128):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
+image.tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
 ```
 
 **Реализация C:** [tif_read.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1039)
@@ -3986,7 +3986,7 @@ extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf 
 **Форма вызова [`TIFFReadFromUserBuffer`](../image.lm2#L78188):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
+image.tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
 ```
 
 **Реализация C:** [tif_read.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1661)
@@ -4019,7 +4019,7 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 **Форма вызова [`TIFFReadGPSDirectory`](../image.lm2#L77905):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
+image.tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 ```
 
 **Реализация C:** [tif_dirread.c:5568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=ru#line-5568)
@@ -4055,7 +4055,7 @@ extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 **Форма вызова [`TIFFReadRGBAImage`](../image.lm2#L78294):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+image.tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **Реализация C:** [tif_getimage.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-659)
@@ -4092,7 +4092,7 @@ extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t *
 **Форма вызова [`TIFFReadRGBAImageOriented`](../image.lm2#L78329):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+image.tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **Реализация C:** [tif_getimage.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-634)
@@ -4126,7 +4126,7 @@ extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 **Форма вызова [`TIFFReadRGBAStrip`](../image.lm2#L78228):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_4c9231f42126911b"></a>
@@ -4136,7 +4136,7 @@ image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+    observed := image.tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
     matches := observed = expected
 ```
 
@@ -4172,7 +4172,7 @@ extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_e
 **Форма вызова [`TIFFReadRGBAStripExt`](../image.lm2#L78244):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
+image.tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
 ```
 
 **Реализация C:** [tif_getimage.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3432)
@@ -4207,7 +4207,7 @@ extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 **Форма вызова [`TIFFReadRGBATile`](../image.lm2#L78276):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **Реализация C:** [tif_getimage.c:3501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3501)
@@ -4241,7 +4241,7 @@ extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int
 **Форма вызова [`TIFFReadRGBATileExt`](../image.lm2#L78310):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
+image.tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
 ```
 
 **Реализация C:** [tif_getimage.c:3507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=ru#line-3507)
@@ -4276,7 +4276,7 @@ extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tm
 **Форма вызова [`TIFFReadRawStrip`](../image.lm2#L78087):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
+image.tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 ```
 
 <a id="worked-capi_0a2a4603f90c33ba"></a>
@@ -4286,13 +4286,13 @@ image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 
 ```lm2
 ReadTIFFReadRawStrip:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     strip :uint32_t
     buf :@
-    size :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    size :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
+        return: image.tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
 ```
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4329,7 +4329,7 @@ extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsi
 **Форма вызова [`TIFFReadRawTile`](../image.lm2#L78137):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
+image.tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 ```
 
 **Реализация C:** [tif_read.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1260)
@@ -4362,7 +4362,7 @@ extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t 
 **Форма вызова [`TIFFReadScanline`](../image.lm2#L77775):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
+image.tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 ```
 
 **Реализация C:** [tif_read.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-489)
@@ -4387,12 +4387,12 @@ TiffScanline:
         file :@Standard\File Standard\fopen("pixels.tif", "wb")
         Standard\assert(file != 0 && Standard\fwrite(@(TiffScanlineFixture\bytes[0]), 1, 124, file) = 124)
         Standard\assert(Standard\fclose(file) = 0)
-        tiffImage :@image\tiff\libtiff\TIFF image\tiff\TIFFOpen("pixels.tif", "r")
+        tiffImage :@image.tiff\libtiff\TIFF image.tiff\TIFFOpen("pixels.tif", "r")
         pixels :[2]uint8_t
-        Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
-        Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+        Standard\assert(tiffImage != 0 && image.tiff\TIFFScanlineSize(tiffImage) = 2)
+        Standard\assert(image.tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
         Standard\assert(pixels[0] = 0 && pixels[1] = 255)
-        image\tiff\TIFFClose(tiffImage)
+        image.tiff\TIFFClose(tiffImage)
         Standard\assert(Standard\remove("pixels.tif") = 0)
         Standard\puts("TIFF grayscale row: 0, 255")
         return: 0
@@ -4430,7 +4430,7 @@ extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y
 **Форма вызова [`TIFFReadTile`](../image.lm2#L77802):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 **Реализация C:** [tif_read.c:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=ru#line-1026)
@@ -4462,7 +4462,7 @@ extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod 
 **Форма вызова [`TIFFRegisterCODEC`](../image.lm2#L78547):**
 
 ```lm2
-image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_compress.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-228)
@@ -4491,7 +4491,7 @@ extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 **Форма вызова [`TIFFReverseBits`](../image.lm2#L78523):**
 
 ```lm2
-image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
+image.tiff\libtiff\TIFFReverseBits(input_cp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-310)
@@ -4523,7 +4523,7 @@ extern int TIFFRewriteDirectory ( TIFF * )
 **Форма вызова [`TIFFRewriteDirectory`](../image.lm2#L78783):**
 
 ```lm2
-image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
+image.tiff\libtiff\TIFFRewriteDirectory(input_arg1)
 ```
 
 **Реализация C:** [tif_dirwrite.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-482)
@@ -4553,7 +4553,7 @@ extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 **Форма вызова [`TIFFScanlineSize`](../image.lm2#L78916):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize(input_tif)
+image.tiff\libtiff\TIFFScanlineSize(input_tif)
 ```
 
 **Реализация C:** [tif_strip.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-377)
@@ -4585,7 +4585,7 @@ extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 **Форма вызова [`TIFFScanlineSize64`](../image.lm2#L78966):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize64(input_tif)
+image.tiff\libtiff\TIFFScanlineSize64(input_tif)
 ```
 
 **Реализация C:** [tif_strip.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-291)
@@ -4615,7 +4615,7 @@ extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 **Форма вызова [`TIFFSetClientInfo`](../image.lm2#L77734):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_extension.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=ru#line-78)
@@ -4648,7 +4648,7 @@ extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 **Форма вызова [`TIFFSetClientdata`](../image.lm2#L77885):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_open.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-840)
@@ -4681,7 +4681,7 @@ extern int TIFFSetDirectory ( TIFF * , tdir_t )
 **Форма вызова [`TIFFSetDirectory`](../image.lm2#L77864):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dir.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2094)
@@ -4711,7 +4711,7 @@ extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 **Форма вызова [`TIFFSetErrorHandler`](../image.lm2#L77215):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
+image.tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 ```
 
 **Реализация C:** [tif_error.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=ru#line-32)
@@ -4741,7 +4741,7 @@ extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 **Форма вызова [`TIFFSetErrorHandlerExt`](../image.lm2#L77200):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
+image.tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 ```
 
 **Реализация C:** [tif_error.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=ru#line-39)
@@ -4804,7 +4804,7 @@ extern const char * TIFFSetFileName ( TIFF * , const char * )
 **Форма вызова [`TIFFSetFileName`](../image.lm2#L77638):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_open.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-810)
@@ -4837,7 +4837,7 @@ extern int TIFFSetFileno ( TIFF * , int )
 **Форма вызова [`TIFFSetFileno`](../image.lm2#L77673):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_open.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-825)
@@ -4870,7 +4870,7 @@ extern int TIFFSetMode ( TIFF * , int )
 **Форма вызова [`TIFFSetMode`](../image.lm2#L77680):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_open.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=ru#line-855)
@@ -4903,7 +4903,7 @@ extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 **Форма вызова [`TIFFSetSubDirectory`](../image.lm2#L78415):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dir.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2190)
@@ -4933,7 +4933,7 @@ extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 **Форма вызова [`TIFFSetTagExtender`](../image.lm2#L77230):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
+image.tiff\libtiff\TIFFSetTagExtender(input_arg1)
 ```
 
 **Реализация C:** [tif_dir.c:1716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1716)
@@ -4963,7 +4963,7 @@ extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 **Форма вызова [`TIFFSetWarningHandler`](../image.lm2#L77220):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
+image.tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 ```
 
 **Реализация C:** [tif_warning.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=ru#line-32)
@@ -4993,7 +4993,7 @@ extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 **Форма вызова [`TIFFSetWarningHandlerExt`](../image.lm2#L77205):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
+image.tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 ```
 
 **Реализация C:** [tif_warning.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=ru#line-39)
@@ -5024,7 +5024,7 @@ extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 **Форма вызова [`TIFFSetWriteOffset`](../image.lm2#L77917):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
+image.tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
 ```
 
 **Реализация C:** [tif_write.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-1022)
@@ -5054,7 +5054,7 @@ extern int TIFFSetupStrips ( TIFF * )
 **Форма вызова [`TIFFSetupStrips`](../image.lm2#L78788):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetupStrips(input_arg1)
+image.tiff\libtiff\TIFFSetupStrips(input_arg1)
 ```
 
 **Реализация C:** [tif_write.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-587)
@@ -5084,7 +5084,7 @@ extern tmsize_t TIFFStripSize ( TIFF * tif )
 **Форма вызова [`TIFFStripSize`](../image.lm2#L78921):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize(input_tif)
+image.tiff\libtiff\TIFFStripSize(input_tif)
 ```
 
 **Реализация C:** [tif_strip.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-238)
@@ -5116,7 +5116,7 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 **Форма вызова [`TIFFStripSize64`](../image.lm2#L78972):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize64(input_tif)
+image.tiff\libtiff\TIFFStripSize64(input_tif)
 ```
 
 <details>
@@ -5152,7 +5152,7 @@ extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfDouble`](../image.lm2#L78439):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-222)
@@ -5181,7 +5181,7 @@ extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfFloat`](../image.lm2#L78479):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-180)
@@ -5210,7 +5210,7 @@ extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfLong`](../image.lm2#L78501):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-117)
@@ -5239,7 +5239,7 @@ extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfLong8`](../image.lm2#L78512):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-138)
@@ -5268,7 +5268,7 @@ extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfShort`](../image.lm2#L78490):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-81)
@@ -5297,7 +5297,7 @@ extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 **Форма вызова [`TIFFSwabArrayOfTriples`](../image.lm2#L78533):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 ```
 
 **Реализация C:** [tif_swab.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-99)
@@ -5325,7 +5325,7 @@ extern void TIFFSwabDouble ( double * )
 **Форма вызова [`TIFFSwabDouble`](../image.lm2#L79104):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabDouble(input_arg1)
+image.tiff\libtiff\TIFFSwabDouble(input_arg1)
 ```
 
 **Реализация C:** [tif_swab.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-201)
@@ -5353,7 +5353,7 @@ extern void TIFFSwabFloat ( float * )
 **Форма вызова [`TIFFSwabFloat`](../image.lm2#L79113):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabFloat(input_arg1)
+image.tiff\libtiff\TIFFSwabFloat(input_arg1)
 ```
 
 **Реализация C:** [tif_swab.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-165)
@@ -5381,7 +5381,7 @@ extern void TIFFSwabLong ( uint32_t * )
 **Форма вызова [`TIFFSwabLong`](../image.lm2#L79132):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong(input_arg1)
+image.tiff\libtiff\TIFFSwabLong(input_arg1)
 ```
 
 **Реализация C:** [tif_swab.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-45)
@@ -5409,7 +5409,7 @@ extern void TIFFSwabLong8 ( uint64_t * )
 **Форма вызова [`TIFFSwabLong8`](../image.lm2#L79141):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong8(input_arg1)
+image.tiff\libtiff\TIFFSwabLong8(input_arg1)
 ```
 
 **Реализация C:** [tif_swab.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=ru#line-60)
@@ -5439,7 +5439,7 @@ extern void TIFFSwabShort ( uint16_t * )
 **Форма вызова [`TIFFSwabShort`](../image.lm2#L79123):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabShort(input_arg1)
+image.tiff\libtiff\TIFFSwabShort(input_arg1)
 ```
 
 <details>
@@ -5476,7 +5476,7 @@ extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 **Форма вызова [`TIFFTileRowSize`](../image.lm2#L78926):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize(input_tif)
+image.tiff\libtiff\TIFFTileRowSize(input_tif)
 ```
 
 **Реализация C:** [tif_tile.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-215)
@@ -5508,7 +5508,7 @@ extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 **Форма вызова [`TIFFTileRowSize64`](../image.lm2#L78978):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize64(input_tif)
+image.tiff\libtiff\TIFFTileRowSize64(input_tif)
 ```
 
 **Реализация C:** [tif_tile.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-178)
@@ -5538,7 +5538,7 @@ extern tmsize_t TIFFTileSize ( TIFF * tif )
 **Форма вызова [`TIFFTileSize`](../image.lm2#L78931):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize(input_tif)
+image.tiff\libtiff\TIFFTileSize(input_tif)
 ```
 
 **Реализация C:** [tif_tile.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-246)
@@ -5570,7 +5570,7 @@ extern uint64_t TIFFTileSize64 ( TIFF * tif )
 **Форма вызова [`TIFFTileSize64`](../image.lm2#L78984):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize64(input_tif)
+image.tiff\libtiff\TIFFTileSize64(input_tif)
 ```
 
 <a id="worked-capi_1f5dab2d7c1602eb"></a>
@@ -5579,7 +5579,7 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 Сравним результат `TIFFTileSize64` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+measured :uint64_t image.tiff\libtiff\TIFFTileSize64(tif)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5610,7 +5610,7 @@ extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 **Форма вызова [`TIFFUnRegisterCODEC`](../image.lm2#L79010):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
+image.tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 ```
 
 **Реализация C:** [tif_compress.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=ru#line-256)
@@ -5643,7 +5643,7 @@ extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 **Форма вызова [`TIFFUnlinkDirectory`](../image.lm2#L77872):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dir.c:2274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-2274)
@@ -5676,7 +5676,7 @@ extern int TIFFUnsetField ( TIFF * , uint32_t )
 **Форма вызова [`TIFFUnsetField`](../image.lm2#L77945):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dir.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1181)
@@ -5710,7 +5710,7 @@ extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 **Форма вызова [`TIFFVGetField`](../image.lm2#L78393):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
+image.tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 ```
 
 **Реализация C:** [tif_dir.c:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1624)
@@ -5744,7 +5744,7 @@ extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 **Форма вызова [`TIFFVGetFieldDefaulted`](../image.lm2#L78401):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
+image.tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```
 
 <details>
@@ -5785,7 +5785,7 @@ extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 **Форма вызова [`TIFFVSetField`](../image.lm2#L78378):**
 
 ```lm2
-image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_dir.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=ru#line-1226)
@@ -5816,7 +5816,7 @@ extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 **Форма вызова [`TIFFVStripSize`](../image.lm2#L77967):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
+image.tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 ```
 
 **Реализация C:** [tif_strip.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-176)
@@ -5849,7 +5849,7 @@ extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 **Форма вызова [`TIFFVStripSize64`](../image.lm2#L77985):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
+image.tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 ```
 
 **Реализация C:** [tif_strip.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=ru#line-171)
@@ -5880,7 +5880,7 @@ extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 **Форма вызова [`TIFFVTileSize`](../image.lm2#L77973):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
+image.tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 ```
 
 **Реализация C:** [tif_tile.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-231)
@@ -5913,7 +5913,7 @@ extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 **Форма вызова [`TIFFVTileSize64`](../image.lm2#L77992):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
+image.tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 ```
 
 **Реализация C:** [tif_tile.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=ru#line-226)
@@ -6033,7 +6033,7 @@ extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 **Форма вызова [`TIFFWriteBufferSetup`](../image.lm2#L77759):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
+image.tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 ```
 
 **Реализация C:** [tif_write.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-713)
@@ -6067,7 +6067,7 @@ extern int TIFFWriteCheck ( TIFF * , int , const char * )
 **Форма вызова [`TIFFWriteCheck`](../image.lm2#L77707):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [tif_write.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-641)
@@ -6098,7 +6098,7 @@ extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 **Форма вызова [`TIFFWriteCustomDirectory`](../image.lm2#L77851):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_dirwrite.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=ru#line-303)
@@ -6130,7 +6130,7 @@ extern int TIFFWriteDirectory ( TIFF * )
 **Форма вызова [`TIFFWriteDirectory`](../image.lm2#L78795):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
+image.tiff\libtiff\TIFFWriteDirectory(input_arg1)
 ```
 
 <a id="worked-capi_a919531025ef3d06"></a>
@@ -6140,7 +6140,7 @@ image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+    observed := image.tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
     matches := observed = expected
 ```
 
@@ -6178,7 +6178,7 @@ extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * dat
 **Форма вызова [`TIFFWriteEncodedStrip`](../image.lm2#L78103):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
+image.tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
 ```
 
 <details>
@@ -6220,7 +6220,7 @@ extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data 
 **Форма вызова [`TIFFWriteEncodedTile`](../image.lm2#L78155):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
+image.tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
 ```
 
 <details>
@@ -6262,7 +6262,7 @@ extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , 
 **Форма вызова [`TIFFWriteRawStrip`](../image.lm2#L78112):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
+image.tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 ```
 
 <a id="worked-capi_dcf0dd20aa8c5a8c"></a>
@@ -6272,13 +6272,13 @@ image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 
 ```lm2
 ReadTIFFWriteRawStrip:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     strip :uint32_t
     data :@
-    cc :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    cc :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
+        return: image.tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
 ```
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -6322,7 +6322,7 @@ extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tm
 **Форма вызова [`TIFFWriteRawTile`](../image.lm2#L78165):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
+image.tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 ```
 
 <a id="worked-capi_9c328cc646a8e45b"></a>
@@ -6332,13 +6332,13 @@ image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 
 ```lm2
 ReadTIFFWriteRawTile:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     tile :uint32_t
     data :@
-    cc :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    cc :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
+        return: image.tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
 ```
 
 При вызове `run` получим значение типа `tmsize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -6380,7 +6380,7 @@ extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t
 **Форма вызова [`TIFFWriteScanline`](../image.lm2#L77783):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
+image.tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 ```
 
 **Реализация C:** [tif_write.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-47)
@@ -6417,7 +6417,7 @@ extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t 
 **Форма вызова [`TIFFWriteTile`](../image.lm2#L77813):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 **Реализация C:** [tif_write.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=ru#line-421)
@@ -6453,7 +6453,7 @@ extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t 
 **Форма вызова [`TIFFXYZToRGB`](../image.lm2#L77437):**
 
 ```lm2
-image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **Реализация C:** [tif_color.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-89)
@@ -6487,7 +6487,7 @@ extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
 **Форма вызова [`TIFFYCbCrToRGBInit`](../image.lm2#L77581):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -6532,7 +6532,7 @@ extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , u
 **Форма вызова [`TIFFYCbCrtoRGB`](../image.lm2#L77599):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **Реализация C:** [tif_color.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=ru#line-199)
@@ -6561,7 +6561,7 @@ extern void XYZtoRGB24 ( float * , uint8_t * )
 **Форма вызова [`XYZtoRGB24`](../image.lm2#L78468):**
 
 ```lm2
-image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
+image.tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [tif_luv.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=ru#line-858)
@@ -6593,7 +6593,7 @@ extern int uv_decode ( double * , double * , int )
 **Форма вызова [`uv_decode`](../image.lm2#L78428):**
 
 ```lm2
-image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_1487229d27c7dc59"></a>
@@ -6603,7 +6603,7 @@ image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+    observed := image.tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
     matches := observed = expected
 ```
 
@@ -6638,7 +6638,7 @@ extern int uv_encode ( double , double , int )
 **Форма вызова [`uv_encode`](../image.lm2#L77373):**
 
 ```lm2
-image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_1d060f56690b4b9b"></a>
@@ -6648,7 +6648,7 @@ image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+    observed := image.tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
     matches := observed = expected
 ```
 

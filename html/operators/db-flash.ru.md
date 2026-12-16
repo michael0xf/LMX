@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\flash`.
+Группа: `db.flash`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,7 +28,7 @@ FlashDB предоставляет поиск значения по ключу �
 | `db`, `key`, `itr`, `blob`, `kv` | База FlashDB, ключ или текущая запись итератора. Blob описывает данные и доступный буфер для значения переменной длины. |
 | `cb`, `cb_arg`, `from`, `to` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15630)
+- [`db.flash\fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15630)
 
   Считайте object BLOB-object в базе данных.
 
@@ -37,7 +37,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_blob_read`](../../docs/core_catalog/bindings/db.lm2#L15630):**
 
   ```lm2
-  db\flash\flashdb\fdb_blob_read(input_db input_blob)
+  db.flash\flashdb\fdb_blob_read(input_db input_blob)
   ```
 
   **Реализация C:** [fdb_utils.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_utils.c&lang=ru#line-237)
@@ -50,7 +50,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684)
+- [`db.flash\fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684)
 
   Получите значение KV по имени ключа.
 
@@ -59,7 +59,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_get`](../../docs/core_catalog/bindings/db.lm2#L15684):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get(input_db input_key)
+  db.flash\flashdb\fdb_kv_get(input_db input_key)
   ```
 
   <details>
@@ -81,7 +81,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749)
+- [`db.flash\fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749)
 
   Получите значение большого двоичного объекта KV по имени ключа.
 
@@ -90,7 +90,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_get_blob`](../../docs/core_catalog/bindings/db.lm2#L15749):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
+  db.flash\flashdb\fdb_kv_get_blob(input_db input_key input_blob)
   ```
 
   **Реализация C:** [fdb_kvdb.c:761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-761)
@@ -103,7 +103,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765)
+- [`db.flash\fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765)
 
   Получите object KV по имени ключа.
 
@@ -112,7 +112,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_get_obj`](../../docs/core_catalog/bindings/db.lm2#L15765):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
+  db.flash\flashdb\fdb_kv_get_obj(input_db input_key input_kv)
   ```
 
   **Реализация C:** [fdb_kvdb.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-715)
@@ -125,7 +125,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792)
+- [`db.flash\fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792)
 
   iterator базы данных KV.
 
@@ -134,7 +134,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_iterate`](../../docs/core_catalog/bindings/db.lm2#L15792):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_iterate(input_db input_itr)
+  db.flash\flashdb\fdb_kv_iterate(input_db input_itr)
   ```
 
   <a id="worked-capi_2ad149b4b16779bc"></a>
@@ -144,7 +144,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   ```lm2
   count :size_t 0
-  while: db\flash\flashdb\fdb_kv_iterate(store iterator)
+  while: db.flash\flashdb\fdb_kv_iterate(store iterator)
       count += 1
   ```
 
@@ -160,7 +160,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779)
+- [`db.flash\fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779)
 
   Инициализация базы данных KV.
 
@@ -169,7 +169,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_iterator_init`](../../docs/core_catalog/bindings/db.lm2#L15779):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
+  db.flash\flashdb\fdb_kv_iterator_init(input_db input_itr)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1924)
@@ -182,14 +182,14 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906)
+- [`db.flash\fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906)
 
   iterator TSDB для каждого TSL.
 
   **Форма вызова [`fdb_tsl_iter`](../../docs/core_catalog/bindings/db.lm2#L15906):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
+  db.flash\flashdb\fdb_tsl_iter(input_db input_cb input_cb_arg)
   ```
 
   **Реализация C:** [fdb_tsdb.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-556)
@@ -202,14 +202,14 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876)
+- [`db.flash\fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876)
 
   iterator TSDB для каждого TSL по timestamp.
 
   **Форма вызова [`fdb_tsl_iter_by_time`](../../docs/core_catalog/bindings/db.lm2#L15876):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
+  db.flash\flashdb\fdb_tsl_iter_by_time(input_db input_from input_to input_cb input_cb_arg)
   ```
 
   **Реализация C:** [fdb_tsdb.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-691)
@@ -222,14 +222,14 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914)
+- [`db.flash\fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914)
 
   iterator TSDB для каждого TSL.
 
   **Форма вызова [`fdb_tsl_iter_reverse`](../../docs/core_catalog/bindings/db.lm2#L15914):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
+  db.flash\flashdb\fdb_tsl_iter_reverse(input_db input_cb input_cb_arg)
   ```
 
   **Реализация C:** [fdb_tsdb.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-606)
@@ -253,7 +253,7 @@ FlashDB предоставляет поиск значения по ключу �
 | `value` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `lock`, `unlock`, `status` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15699)
+- [`db.flash\fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15699)
 
   Ключ-значение API как KV DB
 
@@ -262,7 +262,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_set`](../../docs/core_catalog/bindings/db.lm2#L15699):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set(input_db input_key input_value)
+  db.flash\flashdb\fdb_kv_set(input_db input_key input_value)
   ```
 
   <details>
@@ -297,27 +297,27 @@ FlashDB предоставляет поиск значения по ключу �
       return: int
       run:
           FlashdbNative\Database: database
-          defaults :db\flash\flashdb\struct_fdb_default_kv
+          defaults :db.flash\flashdb\struct_fdb_default_kv
           Standard\memset(@database, 0, sizeof(database))
           Standard\memset(@defaults, 0, sizeof(defaults))
           uint32_t:
               sectorSize := 4096
               maximumSize := 16384
           fileMode :native_bool true
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-          Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
-          Standard\assert(db\flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative\FDB_NO_ERR())
-          Standard\assert(db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+          Standard\assert(db.flash\fdb_kv_set(@database, "mode", "auto") = FlashdbNative\FDB_NO_ERR())
+          Standard\assert(db.flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
           Standard\memset(@database, 0, sizeof(database))
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
-          db\flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
-          Standard\assert(db\flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
-          const: value :@char db\flash\fdb_kv_get(@database, "mode")
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_SEC_SIZE(), @sectorSize)
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_MAX_SIZE(), @maximumSize)
+          db.flash\fdb_kvdb_control(@database, FlashdbNative\FDB_KVDB_CTRL_SET_FILE_MODE(), @fileMode)
+          Standard\assert(db.flash\fdb_kvdb_init(@database, "example", ".", @defaults, 0) = FlashdbNative\FDB_NO_ERR())
+          const: value :@char db.flash\fdb_kv_get(@database, "mode")
           Standard\assert(value != 0 && Standard\strcmp(value, "auto") = 0)
-          Standard\assert(db\flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db\flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
+          Standard\assert(db.flash\fdb_kvdb_check(@database) = FlashdbNative\FDB_NO_ERR() && db.flash\fdb_kvdb_deinit(@database) = FlashdbNative\FDB_NO_ERR())
           path :[32]char
           i :int 0
           while: i < 4
@@ -332,7 +332,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_flashdb_key.lm3&lang=ru&ref=main#line-1)
 
-- [`db\flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15734)
+- [`db.flash\fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15734)
 
   Установите большой двоичный объект KV. Если значение BLOB-объекта равно NULL, удалите его. Если не найдете его во флеше, то создайте.
 
@@ -341,7 +341,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_set_blob`](../../docs/core_catalog/bindings/db.lm2#L15734):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
+  db.flash\flashdb\fdb_kv_set_blob(input_db input_key input_blob)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1401)
@@ -354,7 +354,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544)
+- [`db.flash\fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544)
 
   восстановление всех KV по умолчанию.
 
@@ -363,7 +363,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_kv_set_default`](../../docs/core_catalog/bindings/db.lm2#L15544):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_set_default(input_db)
+  db.flash\flashdb\fdb_kv_set_default(input_db)
   ```
 
   <a id="worked-capi_628fca2eb651acab"></a>
@@ -372,7 +372,7 @@ FlashDB предоставляет поиск значения по ключу �
   После проверки настроек восстановим исходные значения в тестовой базе. Эта операция заменяет сохранённые записи.
 
   ```lm2
-  status :db\flash\flashdb\fdb_err_t db\flash\flashdb\fdb_kv_set_default(testStore)
+  status :db.flash\flashdb\fdb_err_t db.flash\flashdb\fdb_kv_set_default(testStore)
   restored :int (status = 0)
   ```
 
@@ -388,7 +388,7 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930)
+- [`db.flash\fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930)
 
   Установите статус TSL.
 
@@ -397,7 +397,7 @@ FlashDB предоставляет поиск значения по ключу �
   **Форма вызова [`fdb_tsl_set_status`](../../docs/core_catalog/bindings/db.lm2#L15930):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
+  db.flash\flashdb\fdb_tsl_set_status(input_db input_tsl input_status)
   ```
 
   **Реализация C:** [fdb_tsdb.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-838)
@@ -410,14 +410,14 @@ FlashDB предоставляет поиск значения по ключу �
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643)
+- [`db.flash\lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643)
 
   Устанавливается перед инициализацией; используйте собственные типизированные field, а не void
 
   **Форма вызова [`lmx_fdb_set_callbacks`](../../docs/core_catalog/bindings/db.lm2#L15643):**
 
   ```lm2
-  db\flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
+  db.flash\flashdb\lmx_fdb_set_callbacks(input_db input_lock input_unlock)
   ```
 
   **Реализация в заголовке:** [lmx_flashdb_callbacks.h:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fstorage_extra%2Fconfig%2Flmx_flashdb_callbacks.h&lang=ru#line-7) · [LMX adapter: db.lm2:15635](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=ru#line-15635)
@@ -441,7 +441,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 | `name`, `path`, `value_buf`, `buf_len`, `buf`, `size`, `default_kv`, `max_len` | Значение и его буфер, начальные пары key/value либо имя и путь хранилища. max_len ограничивает длину записи TSDB. |
 | `user_data`, `cmd`, `arg`, `get_time`, `status`, `from`, `to`, `timestamp` | Обработчики обхода, блокировки и времени с пользовательскими данными. from/to задают диапазон временных меток, status — состояние журнальной записи; cmd/arg передают управляющий запрос. |
 
-- [`db\flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15616)
+- [`db.flash\fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15616)
 
   капля API
 
@@ -450,7 +450,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_blob_make`](../../docs/core_catalog/bindings/db.lm2#L15616):**
 
   ```lm2
-  db\flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
+  db.flash\flashdb\fdb_blob_make(input_blob input_value_buf input_buf_len)
   ```
 
   <details>
@@ -470,7 +470,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974)
+- [`db.flash\fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974)
 
   fdb_utils.c
 
@@ -479,7 +479,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_calc_crc32`](../../docs/core_catalog/bindings/db.lm2#L15974):**
 
   ```lm2
-  db\flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
+  db.flash\flashdb\fdb_calc_crc32(input_crc input_buf input_size)
   ```
 
   <details>
@@ -499,7 +499,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671)
+- [`db.flash\fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671)
 
   Удалите KV.
 
@@ -508,7 +508,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_kv_del`](../../docs/core_catalog/bindings/db.lm2#L15671):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_del(input_db input_key)
+  db.flash\flashdb\fdb_kv_del(input_db input_key)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1337)
@@ -521,14 +521,14 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567)
+- [`db.flash\fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567)
 
   Распечатайте все KV.
 
   **Форма вызова [`fdb_kv_print`](../../docs/core_catalog/bindings/db.lm2#L15567):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_print(input_db)
+  db.flash\flashdb\fdb_kv_print(input_db)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1553)
@@ -541,7 +541,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657)
+- [`db.flash\fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657)
 
   Преобразуйте object KV в object blob.
 
@@ -550,7 +550,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_kv_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15657):**
 
   ```lm2
-  db\flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
+  db.flash\flashdb\fdb_kv_to_blob(input_kv input_blob)
   ```
 
   **Реализация C:** [fdb_kvdb.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-743)
@@ -563,7 +563,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551)
+- [`db.flash\fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551)
 
   Проверка целостности базы данных
 
@@ -572,7 +572,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_kvdb_check`](../../docs/core_catalog/bindings/db.lm2#L15551):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_check(input_db)
+  db.flash\flashdb\fdb_kvdb_check(input_db)
   ```
 
   **Реализация C:** [fdb_kvdb.c:2003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-2003)
@@ -585,14 +585,14 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806)
+- [`db.flash\fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806)
 
   Эта function получит или установит некоторые параметры базы данных.
 
   **Форма вызова [`fdb_kvdb_control`](../../docs/core_catalog/bindings/db.lm2#L15806):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
+  db.flash\flashdb\fdb_kvdb_control(input_db input_cmd input_arg)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1743)
@@ -605,7 +605,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558)
+- [`db.flash\fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558)
 
   Инициализация базы данных KV.
 
@@ -614,7 +614,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_kvdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15558):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_deinit(input_db)
+  db.flash\flashdb\fdb_kvdb_deinit(input_db)
   ```
 
   **Реализация C:** [fdb_kvdb.c:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_kvdb.c&lang=ru#line-1906)
@@ -627,7 +627,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718)
+- [`db.flash\fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718)
 
   База данных FlashDB API
 
@@ -636,7 +636,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_kvdb_init`](../../docs/core_catalog/bindings/db.lm2#L15718):**
 
   ```lm2
-  db\flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
+  db.flash\flashdb\fdb_kvdb_init(input_db input_name input_path input_default_kv input_user_data)
   ```
 
   <details>
@@ -656,14 +656,14 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944)
+- [`db.flash\fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944)
 
   Эта function получит или установит некоторые параметры базы данных.
 
   **Форма вызова [`fdb_tsdb_control`](../../docs/core_catalog/bindings/db.lm2#L15944):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
+  db.flash\flashdb\fdb_tsdb_control(input_db input_cmd input_arg)
   ```
 
   **Реализация C:** [fdb_tsdb.c:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-940)
@@ -676,7 +676,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579)
+- [`db.flash\fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579)
 
   Деинициализация базы данных временных рядов.
 
@@ -685,7 +685,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsdb_deinit`](../../docs/core_catalog/bindings/db.lm2#L15579):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_deinit(input_db)
+  db.flash\flashdb\fdb_tsdb_deinit(input_db)
   ```
 
   **Реализация C:** [fdb_tsdb.c:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-1114)
@@ -698,7 +698,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827)
+- [`db.flash\fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827)
 
   Инициализация базы данных временных рядов.
 
@@ -707,7 +707,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsdb_init`](../../docs/core_catalog/bindings/db.lm2#L15827):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
+  db.flash\flashdb\fdb_tsdb_init(input_db input_name input_path input_get_time input_max_len input_user_data)
   ```
 
   **Реализация C:** [fdb_tsdb.c:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-1020)
@@ -720,7 +720,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841)
+- [`db.flash\fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841)
 
   Журнал временных рядов API как TSDB
 
@@ -729,7 +729,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsl_append`](../../docs/core_catalog/bindings/db.lm2#L15841):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_append(input_db input_blob)
+  db.flash\flashdb\fdb_tsl_append(input_db input_blob)
   ```
 
   <details>
@@ -749,7 +749,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858)
+- [`db.flash\fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858)
 
   Добавьте новый журнал в TSDB с определенной отметкой времени.
 
@@ -758,7 +758,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsl_append_with_ts`](../../docs/core_catalog/bindings/db.lm2#L15858):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
+  db.flash\flashdb\fdb_tsl_append_with_ts(input_db input_blob input_timestamp)
   ```
 
   **Реализация C:** [fdb_tsdb.c:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-533)
@@ -771,14 +771,14 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600)
+- [`db.flash\fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600)
 
   Очистите все данные в TSDB.
 
   **Форма вызова [`fdb_tsl_clean`](../../docs/core_catalog/bindings/db.lm2#L15600):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_clean(input_db)
+  db.flash\flashdb\fdb_tsl_clean(input_db)
   ```
 
   <details>
@@ -798,7 +798,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591)
+- [`db.flash\fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591)
 
   Получите максимальное количество больших двоичных объектов, которые может содержать TSL, предполагая, что все большие двоичные объекты имеют номер max_len (или FDB_TSDB_FIXED_BLOB_SIZE, если определено).
 
@@ -807,7 +807,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsl_max_blob_count`](../../docs/core_catalog/bindings/db.lm2#L15591):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_max_blob_count(input_db)
+  db.flash\flashdb\fdb_tsl_max_blob_count(input_db)
   ```
 
   <a id="worked-capi_f546146fef060058"></a>
@@ -816,7 +816,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   Журнал получает одно измерение в минуту. Узнаем, хватит ли его ёмкости на сутки, если каждое измерение займёт максимально допустимое место.
 
   ```lm2
-  size_t: minutes := 1440, capacity := db\flash\flashdb\fdb_tsl_max_blob_count(logStore)
+  size_t: minutes := 1440, capacity := db.flash\flashdb\fdb_tsl_max_blob_count(logStore)
   fullDay :int (capacity >= minutes)
   ```
 
@@ -832,14 +832,14 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892)
+- [`db.flash\fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892)
 
   Запросите количество TSL по timestamp и статусу.
 
   **Форма вызова [`fdb_tsl_query_count`](../../docs/core_catalog/bindings/db.lm2#L15892):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
+  db.flash\flashdb\fdb_tsl_query_count(input_db input_from input_to input_status)
   ```
 
   **Реализация C:** [fdb_tsdb.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-790)
@@ -852,7 +852,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
 
   [По теме: Как key–value store находит и обновляет записи по key](../read.html?doc=html/reading/key-value.ru.md&lang=ru)
 
-- [`db\flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958)
+- [`db.flash\fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958)
 
   Преобразуйте object TSL в object blob.
 
@@ -861,7 +861,7 @@ KVDB хранит пары ключ–значение, TSDB — записи с
   **Форма вызова [`fdb_tsl_to_blob`](../../docs/core_catalog/bindings/db.lm2#L15958):**
 
   ```lm2
-  db\flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
+  db.flash\flashdb\fdb_tsl_to_blob(input_tsl input_blob)
   ```
 
   **Реализация C:** [fdb_tsdb.c:857](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fflashdb%2Fsrc%2Ffdb_tsdb.c&lang=ru#line-857)
@@ -886,7 +886,7 @@ RecordChecksum:
     run:
         initial :uint32_t 0
         count :size_t 9
-        return: db\flash\flashdb\fdb_calc_crc32(initial bytes count)
+        return: db.flash\flashdb\fdb_calc_crc32(initial bytes count)
 ```
 
 Получим `0xCBF43926`. Для сравнения после чтения важно взять те же девять байтов.

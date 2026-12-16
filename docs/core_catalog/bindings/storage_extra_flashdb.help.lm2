@@ -33,8 +33,8 @@ C99Help_storage_extra_flashdb:
     ---
     Fixture:
         entry :[]char "capi_53cb14645e095a52"
-        adapter :[]char "db\\flash\\fdb_calc_crc32"
-        call :[]char "db\\flash\\fdb_calc_crc32"
+        adapter :[]char "db.flash\\fdb_calc_crc32"
+        call :[]char "db.flash\\fdb_calc_crc32"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "crc"
@@ -55,7 +55,7 @@ C99Help_storage_extra_flashdb:
             size :size_t
             return: uint32_t
             run:
-                return: db\flash\fdb_calc_crc32(crc buf size)
+                return: db.flash\fdb_calc_crc32(crc buf size)
     ---
     Tests:
         file :[]char "storage_extra_flashdb.help.lm2"

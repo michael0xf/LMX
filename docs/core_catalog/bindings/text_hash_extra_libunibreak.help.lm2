@@ -33,8 +33,8 @@ C99Help_text_hash_extra_libunibreak:
     ---
     Fixture:
         entry :[]char "capi_2478e5bc67112c89"
-        adapter :[]char "text\\unicode\\is_line_breakable"
-        call :[]char "text\\unicode\\is_line_breakable"
+        adapter :[]char "text.unicode\\is_line_breakable"
+        call :[]char "text.unicode\\is_line_breakable"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "char1"
@@ -50,11 +50,11 @@ C99Help_text_hash_extra_libunibreak:
     ---
     Examples:
         usage:
-            text\unicode\libunibreak\utf32_t: char1 char2
+            text.unicode\libunibreak\utf32_t: char1 char2
             const: lang :@char
             return: int
             run:
-                return: text\unicode\is_line_breakable(char1 char2 lang)
+                return: text.unicode\is_line_breakable(char1 char2 lang)
     ---
     Tests:
         file :[]char "text_hash_extra_libunibreak.help.lm2"
@@ -64,11 +64,11 @@ C99Help_text_hash_extra_libunibreak:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Check that a line break is prohibited between the two ordinary Latin letters a and b."
         behavior:
-            text\unicode\libunibreak\utf32_t: char1 char2
+            text.unicode\libunibreak\utf32_t: char1 char2
             const: lang :@char
             return: int
             check:
-                text\unicode\libunibreak\utf32_t:
+                text.unicode\libunibreak\utf32_t:
                     input00_00 := char1
                     input00_01 := char2
                 const: input00_02 :@char lang

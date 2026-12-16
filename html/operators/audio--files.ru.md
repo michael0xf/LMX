@@ -30,14 +30,14 @@
 | `onRead`, `onSeek`, `onTell`, `pUserData`, `onChunk`, `pChunkUserData` | Callback чтения/позиционирования и обработки chunk с соответствующими пользовательскими данными. |
 | `flags`, `pAllocationCallbacks` | Режим открытия и функции управления выделяемой памятью. |
 
-- [`audio\drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213)
+- [`audio.drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213)
 
   function низкого уровня для преобразования выборок по закону A в выборки с плавающей запятой IEEE 32-bit.
 
   **Форма вызова [`drwav_alaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4213):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7689) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4204)
@@ -50,14 +50,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824)
+- [`audio.drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824)
 
   function низкого уровня для преобразования выборок A-law в подписанные 16-битные выборки PCM.
 
   **Форма вызова [`drwav_alaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3824):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7258) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3815)
@@ -70,14 +70,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905)
+- [`audio.drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905)
 
   function низкого уровня для преобразования выборок A-law в подписанные 32-битные выборки PCM.
 
   **Форма вызова [`drwav_alaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3905):**
 
   ```lm2
-  audio\dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_alaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8137) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3896)
@@ -90,12 +90,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
+- [`audio.drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323)
 
   **Форма вызова [`drwav_bytes_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4323):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_f32(input_data)
+  audio.dr_wav\drwav_bytes_to_f32(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8594) · [LMX adapter: audio.lm2:4318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4318)
@@ -108,12 +108,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268)
+- [`audio.drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268)
 
   **Форма вызова [`drwav_bytes_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L4268):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s16(input_data)
+  audio.dr_wav\drwav_bytes_to_s16(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8584) · [LMX adapter: audio.lm2:4263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4263)
@@ -126,12 +126,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277)
+- [`audio.drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277)
 
   **Форма вызова [`drwav_bytes_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L4277):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s32(input_data)
+  audio.dr_wav\drwav_bytes_to_s32(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8605) · [LMX adapter: audio.lm2:4272](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4272)
@@ -144,12 +144,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
+- [`audio.drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286)
 
   **Форма вызова [`drwav_bytes_to_s64`](../../docs/core_catalog/bindings/audio.lm2#L4286):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_s64(input_data)
+  audio.dr_wav\drwav_bytes_to_s64(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8617) · [LMX adapter: audio.lm2:4281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4281)
@@ -162,14 +162,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
+- [`audio.drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296)
 
   Преобразует byte из stream WAV в размерный type с собственным порядком byte.
 
   **Форма вызова [`drwav_bytes_to_u16`](../../docs/core_catalog/bindings/audio.lm2#L4296):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u16(input_data)
+  audio.dr_wav\drwav_bytes_to_u16(input_data)
   ```
 
   <a id="worked-capi_2a94760335a88863"></a>
@@ -179,10 +179,10 @@
 
   ```lm2
   ReadDrwavBytesToU16:
-      const: data :@audio\dr_wav\drwav_uint8
-      return: audio\dr_wav\drwav_uint16
+      const: data :@audio.dr_wav\drwav_uint8
+      return: audio.dr_wav\drwav_uint16
       run:
-          return: audio\dr_wav\drwav_bytes_to_u16(data)
+          return: audio.dr_wav\drwav_bytes_to_u16(data)
   ```
 
   При вызове `run` получим значение типа `drwav_uint16`. Его можно передать следующему методу с таким же типом входа.
@@ -197,12 +197,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
+- [`audio.drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305)
 
   **Форма вызова [`drwav_bytes_to_u32`](../../docs/core_catalog/bindings/audio.lm2#L4305):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u32(input_data)
+  audio.dr_wav\drwav_bytes_to_u32(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8589) · [LMX adapter: audio.lm2:4300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4300)
@@ -215,12 +215,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
+- [`audio.drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314)
 
   **Форма вызова [`drwav_bytes_to_u64`](../../docs/core_catalog/bindings/audio.lm2#L4314):**
 
   ```lm2
-  audio\dr_wav\drwav_bytes_to_u64(input_data)
+  audio.dr_wav\drwav_bytes_to_u64(input_data)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8610) · [LMX adapter: audio.lm2:4309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4309)
@@ -233,14 +233,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
+- [`audio.drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 16-bit PCM со знаком.
 
   **Форма вызова [`drwav_f32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3796):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7224) · [LMX adapter: audio.lm2:3787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3787)
@@ -253,14 +253,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877)
+- [`audio.drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 32-bit в выборки 32-bit PCM со знаком.
 
   **Форма вызова [`drwav_f32_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3877):**
 
   ```lm2
-  audio\dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f32_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8103) · [LMX adapter: audio.lm2:3868](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3868)
@@ -273,14 +273,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171)
+- [`audio.drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки с плавающей запятой IEEE 32-bit.
 
   **Форма вызова [`drwav_f64_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4171):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7676) · [LMX adapter: audio.lm2:4162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4162)
@@ -293,14 +293,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782)
+- [`audio.drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 16-bit PCM со знаком.
 
   **Форма вызова [`drwav_f64_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3782):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7241) · [LMX adapter: audio.lm2:3773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3773)
@@ -313,14 +313,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863)
+- [`audio.drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863)
 
   function низкого уровня для преобразования выборок с плавающей запятой IEEE 64-bit в выборки 32-bit PCM со знаком.
 
   **Форма вызова [`drwav_f64_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3863):**
 
   ```lm2
-  audio\dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_f64_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8120) · [LMX adapter: audio.lm2:3854](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3854)
@@ -333,12 +333,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
+- [`audio.drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258)
 
   **Форма вызова [`drwav_fmt_get_format`](../../docs/core_catalog/bindings/audio.lm2#L4258):**
 
   ```lm2
-  audio\dr_wav\drwav_fmt_get_format(input_pFMT)
+  audio.dr_wav\drwav_fmt_get_format(input_pFMT)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-3157) · [LMX adapter: audio.lm2:4252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4252)
@@ -351,14 +351,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
+- [`audio.drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204)
 
   Сравнивает четырехсимвольный код с целью проверки type фрагмента RIFF.
 
   **Форма вызова [`drwav_fourcc_equal`](../../docs/core_catalog/bindings/audio.lm2#L3204):**
 
   ```lm2
-  audio\dr_wav\drwav_fourcc_equal(input_a input_b)
+  audio.dr_wav\drwav_fourcc_equal(input_a input_b)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8635) · [LMX adapter: audio.lm2:3196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3196)
@@ -371,14 +371,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
+- [`audio.drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170)
 
   Освобождает данные, которые были выделены внутри dr_wav.
 
   **Форма вызова [`drwav_free`](../../docs/core_catalog/bindings/audio.lm2#L3170):**
 
   ```lm2
-  audio\dr_wav\drwav_free(input_p input_pAllocationCallbacks)
+  audio.dr_wav\drwav_free(input_p input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8570) · [LMX adapter: audio.lm2:3162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3162)
@@ -391,14 +391,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
+- [`audio.drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045)
 
   Получает текущую позицию чтения в frame PCM.
 
   **Форма вызова [`drwav_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4045):**
 
   ```lm2
-  audio\dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
+  audio.dr_wav\drwav_get_cursor_in_pcm_frames(input_pWav input_pCursor)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:6252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6252) · [LMX adapter: audio.lm2:4036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4036)
@@ -411,14 +411,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057)
+- [`audio.drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057)
 
   Получает длину файла.
 
   **Форма вызова [`drwav_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L4057):**
 
   ```lm2
-  audio\dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
+  audio.dr_wav\drwav_get_length_in_pcm_frames(input_pWav input_pLength)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:6269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-6269) · [LMX adapter: audio.lm2:4049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4049)
@@ -431,14 +431,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916)
+- [`audio.drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916)
 
   Сравнивает GUID с целью проверки type чанка Wave64.
 
   **Форма вызова [`drwav_guid_equal`](../../docs/core_catalog/bindings/audio.lm2#L2916):**
 
   ```lm2
-  audio\dr_wav\drwav_guid_equal(input_a input_b)
+  audio.dr_wav\drwav_guid_equal(input_a input_b)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8623) · [LMX adapter: audio.lm2:2909](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-2909)
@@ -451,14 +451,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
+- [`audio.drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579)
 
   Инициализирует предварительно выделенный object drwav для чтения.
 
   **Форма вызова [`drwav_init`](../../docs/core_catalog/bindings/audio.lm2#L3579):**
 
   ```lm2
-  audio\dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_pAllocationCallbacks)
   ```
 
   <details>
@@ -499,12 +499,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
+- [`audio.drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529)
 
   **Форма вызова [`drwav_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L3529):**
 
   ```lm2
-  audio\dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_ex(input_pWav input_onRead input_onSeek input_onTell input_onChunk input_pReadSeekTellUserData input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:4024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4024) · [LMX adapter: audio.lm2:3504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3504)
@@ -517,14 +517,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
+- [`audio.drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261)
 
   Помощник для инициализации волнового файла для чтения с помощью stdio.
 
   **Форма вызова [`drwav_init_file`](../../docs/core_catalog/bindings/audio.lm2#L3261):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   <details>
@@ -544,12 +544,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
+- [`audio.drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227)
 
   **Форма вызова [`drwav_init_file_ex`](../../docs/core_catalog/bindings/audio.lm2#L3227):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_ex(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5484) · [LMX adapter: audio.lm2:3209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3209)
@@ -562,12 +562,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
+- [`audio.drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407)
 
   **Форма вызова [`drwav_init_file_ex_w`](../../docs/core_catalog/bindings/audio.lm2#L3407):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_ex_w(input_pWav input_filename input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5501) · [LMX adapter: audio.lm2:3389](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3389)
@@ -580,12 +580,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
+- [`audio.drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440)
 
   **Форма вызова [`drwav_init_file_w`](../../docs/core_catalog/bindings/audio.lm2#L3440):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_w(input_pWav input_filename input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5496) · [LMX adapter: audio.lm2:3430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3430)
@@ -598,12 +598,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
+- [`audio.drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245)
 
   **Форма вызова [`drwav_init_file_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3245):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_with_metadata(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5513) · [LMX adapter: audio.lm2:3232](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3232)
@@ -616,12 +616,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
+- [`audio.drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425)
 
   **Форма вызова [`drwav_init_file_with_metadata_w`](../../docs/core_catalog/bindings/audio.lm2#L3425):**
 
   ```lm2
-  audio\dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_file_with_metadata_w(input_pWav input_filename input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5525) · [LMX adapter: audio.lm2:3412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3412)
@@ -634,14 +634,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
+- [`audio.drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384)
 
   Помощник для инициализации loader из заранее выделенного buffer memory.
 
   **Форма вызова [`drwav_init_memory`](../../docs/core_catalog/bindings/audio.lm2#L3384):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory(input_pWav input_data input_dataSize input_pAllocationCallbacks)
   ```
 
   <details>
@@ -663,12 +663,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
+- [`audio.drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346)
 
   **Форма вызова [`drwav_init_memory_ex`](../../docs/core_catalog/bindings/audio.lm2#L3346):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_ex(input_pWav input_data input_dataSize input_onChunk input_pChunkUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5764) · [LMX adapter: audio.lm2:3326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3326)
@@ -681,12 +681,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
+- [`audio.drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366)
 
   **Форма вызова [`drwav_init_memory_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3366):**
 
   ```lm2
-  audio\dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_memory_with_metadata(input_pWav input_data input_dataSize input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:5781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-5781) · [LMX adapter: audio.lm2:3351](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3351)
@@ -699,12 +699,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
+- [`audio.drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555)
 
   **Форма вызова [`drwav_init_with_metadata`](../../docs/core_catalog/bindings/audio.lm2#L3555):**
 
   ```lm2
-  audio\dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
+  audio.dr_wav\drwav_init_with_metadata(input_pWav input_onRead input_onSeek input_onTell input_pUserData input_flags input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-4033) · [LMX adapter: audio.lm2:3534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3534)
@@ -717,14 +717,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
+- [`audio.drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221)
 
   function низкого уровня для преобразования выборок U-law в выборки IEEE 32-bit с плавающей запятой.
 
   **Форма вызова [`drwav_mulaw_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4221):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7702) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4204)
@@ -737,14 +737,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832)
+- [`audio.drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832)
 
   function низкого уровня для преобразования выборок U-law в подписанные 16-битные выборки PCM.
 
   **Форма вызова [`drwav_mulaw_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3832):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7266) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3815)
@@ -757,14 +757,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913)
+- [`audio.drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913)
 
   function низкого уровня для преобразования выборок U-law в подписанные 32-битные выборки PCM.
 
   **Форма вызова [`drwav_mulaw_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3913):**
 
   ```lm2
-  audio\dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_mulaw_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8150) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3896)
@@ -777,14 +777,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
+- [`audio.drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185)
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
   **Форма вызова [`drwav_s16_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4185):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s16_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7638) · [LMX adapter: audio.lm2:4176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4176)
@@ -797,14 +797,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891)
+- [`audio.drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891)
 
   function низкого уровня для преобразования signed 16-битных выборок PCM в подписанные 32-битовые выборки PCM.
 
   **Форма вызова [`drwav_s16_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3891):**
 
   ```lm2
-  audio\dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s16_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8077) · [LMX adapter: audio.lm2:3882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3882)
@@ -817,14 +817,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230)
+- [`audio.drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы IEEE 32-bit с плавающей запятой.
 
   **Форма вызова [`drwav_s24_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4230):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7651) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4204)
@@ -837,14 +837,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841)
+- [`audio.drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 16-bit PCM со знаком.
 
   **Форма вызова [`drwav_s24_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3841):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7205) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3815)
@@ -857,14 +857,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922)
+- [`audio.drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922)
 
   function низкого уровня для преобразования упакованных образцов 24-bit PCM в собственном byte order в образцы 32-bit PCM со знаком.
 
   **Форма вызова [`drwav_s24_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3922):**
 
   ```lm2
-  audio\dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s24_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8090) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3896)
@@ -877,14 +877,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
+- [`audio.drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199)
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в IEEE 32-bit выборки с плавающей запятой.
 
   **Форма вызова [`drwav_s32_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4199):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s32_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7664) · [LMX adapter: audio.lm2:4190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4190)
@@ -897,14 +897,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810)
+- [`audio.drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810)
 
   function низкого уровня для преобразования signed 32-битных выборок PCM в подписанные 16-битовые выборки PCM.
 
   **Форма вызова [`drwav_s32_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3810):**
 
   ```lm2
-  audio\dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_s32_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7213) · [LMX adapter: audio.lm2:3801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3801)
@@ -917,14 +917,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593)
+- [`audio.drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593)
 
   Ищет заданный frame PCM.
 
   **Форма вызова [`drwav_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L3593):**
 
   ```lm2
-  audio\dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
+  audio.dr_wav\drwav_seek_to_pcm_frame(input_pWav input_targetFrameIndex)
   ```
 
   <details>
@@ -944,14 +944,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345)
+- [`audio.drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345)
 
   Возьмите на себя ответственность за object метаданных, которые были выделены с помощью одного из вызовов function init_with_metadata(). function init_with_metdata выполняют выделение одной heap для этих метаданных.
 
   **Форма вызова [`drwav_take_ownership_of_metadata`](../../docs/core_catalog/bindings/audio.lm2#L4345):**
 
   ```lm2
-  audio\dr_wav\drwav_take_ownership_of_metadata(input_pWav)
+  audio.dr_wav\drwav_take_ownership_of_metadata(input_pWav)
   ```
 
   <details>
@@ -973,14 +973,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
+- [`audio.drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238)
 
   function низкого уровня для преобразования unsigned выборок 8-bit PCM в выборки с плавающей запятой IEEE 32-bit.
 
   **Форма вызова [`drwav_u8_to_f32`](../../docs/core_catalog/bindings/audio.lm2#L4238):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_f32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7625) · [LMX adapter: audio.lm2:4204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4204)
@@ -993,14 +993,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849)
+- [`audio.drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849)
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 16-битовые выборки PCM.
 
   **Форма вызова [`drwav_u8_to_s16`](../../docs/core_catalog/bindings/audio.lm2#L3849):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_s16(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:7184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-7184) · [LMX adapter: audio.lm2:3815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3815)
@@ -1013,14 +1013,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930)
+- [`audio.drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930)
 
   function низкого уровня для преобразования unsigned 8-битных выборок PCM в signed 32-битовые выборки PCM.
 
   **Форма вызова [`drwav_u8_to_s32`](../../docs/core_catalog/bindings/audio.lm2#L3930):**
 
   ```lm2
-  audio\dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
+  audio.dr_wav\drwav_u8_to_s32(input_pOut input_pIn input_sampleCount)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:8064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-8064) · [LMX adapter: audio.lm2:3896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-3896)
@@ -1033,14 +1033,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
+- [`audio.drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334)
 
   Деинициализирует данный object drwav.
 
   **Форма вызова [`drwav_uninit`](../../docs/core_catalog/bindings/audio.lm2#L4334):**
 
   ```lm2
-  audio\dr_wav\drwav_uninit(input_pWav)
+  audio.dr_wav\drwav_uninit(input_pWav)
   ```
 
   <details>
@@ -1060,14 +1060,14 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
+- [`audio.drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357)
 
   flag для передачи в drwav_init_ex() и т. д.
 
   **Форма вызова [`drwav_version`](../../docs/core_catalog/bindings/audio.lm2#L4357):**
 
   ```lm2
-  audio\dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
+  audio.dr_wav\drwav_version(input_pMajor input_pMinor input_pRevision)
   ```
 
   **Реализация в заголовке:** [dr_wav.h:1492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-1492) · [LMX adapter: audio.lm2:4350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4350)
@@ -1080,12 +1080,12 @@
 
   [По теме: Как audio codecs и containers сохраняют и восстанавливают звук](../read.html?doc=html/reading/audio-formats.ru.md&lang=ru)
 
-- [`audio\drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
+- [`audio.drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247)
 
   **Форма вызова [`drwav_version_string`](../../docs/core_catalog/bindings/audio.lm2#L4247):**
 
   ```lm2
-  audio\dr_wav\drwav_version_string()
+  audio.dr_wav\drwav_version_string()
   ```
 
   **Реализация в заголовке:** [dr_wav.h:1507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_wav.h&lang=ru#line-1507) · [LMX adapter: audio.lm2:4242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-4242)
@@ -1105,10 +1105,10 @@
 
 ```lm2
 WaveSample:
-    const: bytes :@audio\dr_wav\drwav_uint8
-    return: audio\dr_wav\drwav_int16
+    const: bytes :@audio.dr_wav\drwav_uint8
+    return: audio.dr_wav\drwav_int16
     run:
-        return: audio\dr_wav\drwav_bytes_to_s16(bytes)
+        return: audio.dr_wav\drwav_bytes_to_s16(bytes)
 ```
 
 Получаем `0x1234`, то есть 4660. Тип результата сохраняет знак 16-разрядного отсчёта.
@@ -1129,12 +1129,12 @@ WaveSample:
 | `offset`, `origin`, `pCursor` | Смещение в байтах, точка отсчёта для seek и место для текущей позиции. |
 | `ppData`, `pSize`, `pInfo` | Результат чтения всего файла, его размер либо сведения о файле. |
 
-- [`audio\ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688)
+- [`audio.ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688)
 
   **Форма вызова [`ma_default_vfs_init`](../../docs/core_catalog/bindings/audio.lm2#L44688):**
 
   ```lm2
-  audio\miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
+  audio.miniaudio\ma_default_vfs_init(input_pVFS input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61959) · [LMX adapter: audio.lm2:44679](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44679)
@@ -1147,12 +1147,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377)
+- [`audio.ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377)
 
   **Форма вызова [`ma_vfs_close`](../../docs/core_catalog/bindings/audio.lm2#L49377):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_close(input_pVFS input_file)
+  audio.miniaudio\ma_vfs_close(input_pVFS input_file)
   ```
 
   <a id="worked-capi_deea74e2c4b8925c"></a>
@@ -1162,11 +1162,11 @@ WaveSample:
 
   ```lm2
   CloseTrack:
-      filesystem :@audio\miniaudio\ma_vfs
-      file :audio\miniaudio\ma_vfs_file
-      return: audio\miniaudio\ma_result
+      filesystem :@audio.miniaudio\ma_vfs
+      file :audio.miniaudio\ma_vfs_file
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_vfs_close(filesystem file)
+          return: audio.miniaudio\ma_vfs_close(filesystem file)
   ```
 
   Код 0 означает успех. Закрытый файл больше нельзя передавать на чтение.
@@ -1181,12 +1181,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447)
+- [`audio.ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447)
 
   **Форма вызова [`ma_vfs_info`](../../docs/core_catalog/bindings/audio.lm2#L49447):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
+  audio.miniaudio\ma_vfs_info(input_pVFS input_file input_pInfo)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61251) · [LMX adapter: audio.lm2:49437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49437)
@@ -1199,12 +1199,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225)
+- [`audio.ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225)
 
   **Форма вызова [`ma_vfs_open`](../../docs/core_catalog/bindings/audio.lm2#L49225):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
+  audio.miniaudio\ma_vfs_open(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61108) · [LMX adapter: audio.lm2:49212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49212)
@@ -1217,12 +1217,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307)
+- [`audio.ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307)
 
   **Форма вызова [`ma_vfs_open_and_read_file`](../../docs/core_catalog/bindings/audio.lm2#L49307):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
+  audio.miniaudio\ma_vfs_open_and_read_file(input_pVFS input_pFilePath input_ppData input_pSize input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:62116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-62116) · [LMX adapter: audio.lm2:49292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49292)
@@ -1235,12 +1235,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325)
+- [`audio.ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325)
 
   **Форма вызова [`ma_vfs_open_w`](../../docs/core_catalog/bindings/audio.lm2#L49325):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
+  audio.miniaudio\ma_vfs_open_w(input_pVFS input_pFilePath input_openMode input_pFile)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61129) · [LMX adapter: audio.lm2:49312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49312)
@@ -1253,12 +1253,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432)
+- [`audio.ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432)
 
   **Форма вызова [`ma_vfs_read`](../../docs/core_catalog/bindings/audio.lm2#L49432):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
+  audio.miniaudio\ma_vfs_read(input_pVFS input_file input_pDst input_sizeInBytes input_pBytesRead)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61165) · [LMX adapter: audio.lm2:49418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49418)
@@ -1271,12 +1271,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413)
+- [`audio.ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413)
 
   **Форма вызова [`ma_vfs_seek`](../../docs/core_catalog/bindings/audio.lm2#L49413):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
+  audio.miniaudio\ma_vfs_seek(input_pVFS input_file input_offset input_origin)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61215) · [LMX adapter: audio.lm2:49401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49401)
@@ -1289,12 +1289,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462)
+- [`audio.ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462)
 
   **Форма вызова [`ma_vfs_tell`](../../docs/core_catalog/bindings/audio.lm2#L49462):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
+  audio.miniaudio\ma_vfs_tell(input_pVFS input_file input_pCursor)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61230) · [LMX adapter: audio.lm2:49452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49452)
@@ -1307,12 +1307,12 @@ WaveSample:
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396)
+- [`audio.ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396)
 
   **Форма вызова [`ma_vfs_write`](../../docs/core_catalog/bindings/audio.lm2#L49396):**
 
   ```lm2
-  audio\miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
+  audio.miniaudio\ma_vfs_write(input_pVFS input_file input_pSrc input_sizeInBytes input_pBytesWritten)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:61196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-61196) · [LMX adapter: audio.lm2:49382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49382)

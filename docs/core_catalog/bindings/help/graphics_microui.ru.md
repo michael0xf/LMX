@@ -9,11 +9,11 @@
 
 ```lm2
 SkipRectangle:
-    context :@ui\microui\mu_Context
-    rectangle :ui\microui\mu_Rect
+    context :@ui.microui\mu_Context
+    rectangle :ui.microui\mu_Rect
     return: int
     run:
-        clipping :int ui\microui\mu_check_clip(context rectangle)
+        clipping :int ui.microui\mu_check_clip(context rectangle)
         return: clipping = 2
 ```
 
@@ -55,7 +55,7 @@ void mu_begin ( mu_Context * ctx )
 **Форма вызова [`mu_begin`](../ui.lm2#L641):**
 
 ```lm2
-ui\microui\mu_begin(input_ctx)
+ui.microui\mu_begin(input_ctx)
 ```
 
 **Реализация C:** [microui.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-138)
@@ -85,7 +85,7 @@ void mu_begin_panel_ex ( mu_Context * ctx , const char * name , int opt )
 **Форма вызова [`mu_begin_panel_ex`](../ui.lm2#L131):**
 
 ```lm2
-ui\microui\mu_begin_panel_ex(input_ctx input_name input_opt)
+ui.microui\mu_begin_panel_ex(input_ctx input_name input_opt)
 ```
 
 **Реализация C:** [microui.c:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1191)
@@ -116,7 +116,7 @@ int mu_begin_popup ( mu_Context * ctx , const char * name )
 **Форма вызова [`mu_begin_popup`](../ui.lm2#L55):**
 
 ```lm2
-ui\microui\mu_begin_popup(input_ctx input_name)
+ui.microui\mu_begin_popup(input_ctx input_name)
 ```
 
 **Реализация C:** [microui.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1179)
@@ -148,7 +148,7 @@ int mu_begin_treenode_ex ( mu_Context * ctx , const char * label , int opt )
 **Форма вызова [`mu_begin_treenode_ex`](../ui.lm2#L112):**
 
 ```lm2
-ui\microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
+ui.microui\mu_begin_treenode_ex(input_ctx input_label input_opt)
 ```
 
 **Реализация C:** [microui.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-972)
@@ -181,7 +181,7 @@ int mu_begin_window_ex ( mu_Context * ctx , const char * title , mu_Rect rect , 
 **Форма вызова [`mu_begin_window_ex`](../ui.lm2#L162):**
 
 ```lm2
-ui\microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
+ui.microui\mu_begin_window_ex(input_ctx input_title input_rect input_opt)
 ```
 
 **Реализация C:** [microui.c:1083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1083)
@@ -210,7 +210,7 @@ void mu_bring_to_front ( mu_Context * ctx , mu_Container * cnt )
 **Форма вызова [`mu_bring_to_front`](../ui.lm2#L520):**
 
 ```lm2
-ui\microui\mu_bring_to_front(input_ctx input_cnt)
+ui.microui\mu_bring_to_front(input_ctx input_cnt)
 ```
 
 **Реализация C:** [microui.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-337)
@@ -243,7 +243,7 @@ int mu_button_ex ( mu_Context * ctx , const char * label , int icon , int opt )
 **Форма вызова [`mu_button_ex`](../ui.lm2#L146):**
 
 ```lm2
-ui\microui\mu_button_ex(input_ctx input_label input_icon input_opt)
+ui.microui\mu_button_ex(input_ctx input_label input_icon input_opt)
 ```
 
 **Реализация C:** [microui.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-732)
@@ -274,7 +274,7 @@ int mu_check_clip ( mu_Context * ctx , mu_Rect r )
 **Форма вызова [`mu_check_clip`](../ui.lm2#L414):**
 
 ```lm2
-ui\microui\mu_check_clip(input_ctx input_r)
+ui.microui\mu_check_clip(input_ctx input_r)
 ```
 
 **Реализация C:** [microui.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-266)
@@ -306,7 +306,7 @@ int mu_checkbox ( mu_Context * ctx , const char * label , int * state )
 **Форма вызова [`mu_checkbox`](../ui.lm2#L192):**
 
 ```lm2
-ui\microui\mu_checkbox(input_ctx input_label input_state)
+ui.microui\mu_checkbox(input_ctx input_label input_state)
 ```
 
 **Реализация C:** [microui.c:750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-750)
@@ -339,7 +339,7 @@ mu_Color mu_color ( int r , int g , int b , int a )
 **Форма вызова [`mu_color`](../ui.lm2#L21):**
 
 ```lm2
-ui\microui\mu_color(input_r input_g input_b input_a)
+ui.microui\mu_color(input_r input_g input_b input_a)
 ```
 
 **Реализация C:** [microui.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-90)
@@ -369,7 +369,7 @@ void mu_draw_box ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 **Форма вызова [`mu_draw_box`](../ui.lm2#L467):**
 
 ```lm2
-ui\microui\mu_draw_box(input_ctx input_rect input_color)
+ui.microui\mu_draw_box(input_ctx input_rect input_color)
 ```
 
 **Реализация C:** [microui.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-477)
@@ -401,7 +401,7 @@ void mu_draw_control_frame ( mu_Context * ctx , mu_Id id , mu_Rect rect , int co
 **Форма вызова [`mu_draw_control_frame`](../ui.lm2#L402):**
 
 ```lm2
-ui\microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
+ui.microui\mu_draw_control_frame(input_ctx input_id input_rect input_colorid input_opt)
 ```
 
 **Реализация C:** [microui.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-643)
@@ -433,7 +433,7 @@ void mu_draw_control_text ( mu_Context * ctx , const char * str , mu_Rect rect ,
 **Форма вызова [`mu_draw_control_text`](../ui.lm2#L178):**
 
 ```lm2
-ui\microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
+ui.microui\mu_draw_control_text(input_ctx input_str input_rect input_colorid input_opt)
 ```
 
 **Реализация C:** [microui.c:652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-652)
@@ -464,7 +464,7 @@ void mu_draw_icon ( mu_Context * ctx , int id , mu_Rect rect , mu_Color color )
 **Форма вызова [`mu_draw_icon`](../ui.lm2#L341):**
 
 ```lm2
-ui\microui\mu_draw_icon(input_ctx input_id input_rect input_color)
+ui.microui\mu_draw_icon(input_ctx input_id input_rect input_color)
 ```
 
 **Реализация C:** [microui.c:507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-507)
@@ -494,7 +494,7 @@ void mu_draw_rect ( mu_Context * ctx , mu_Rect rect , mu_Color color )
 **Форма вызова [`mu_draw_rect`](../ui.lm2#L474):**
 
 ```lm2
-ui\microui\mu_draw_rect(input_ctx input_rect input_color)
+ui.microui\mu_draw_rect(input_ctx input_rect input_color)
 ```
 
 **Реализация C:** [microui.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-466)
@@ -527,7 +527,7 @@ void mu_draw_text ( mu_Context * ctx , mu_Font font , const char * str , int len
 **Форма вызова [`mu_draw_text`](../ui.lm2#L360):**
 
 ```lm2
-ui\microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
+ui.microui\mu_draw_text(input_ctx input_font input_str input_len input_pos input_color)
 ```
 
 **Реализация C:** [microui.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-485)
@@ -555,7 +555,7 @@ void mu_end ( mu_Context * ctx )
 **Форма вызова [`mu_end`](../ui.lm2#L646):**
 
 ```lm2
-ui\microui\mu_end(input_ctx)
+ui.microui\mu_end(input_ctx)
 ```
 
 **Реализация C:** [microui.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-156)
@@ -583,7 +583,7 @@ void mu_end_panel ( mu_Context * ctx )
 **Форма вызова [`mu_end_panel`](../ui.lm2#L651):**
 
 ```lm2
-ui\microui\mu_end_panel(input_ctx)
+ui.microui\mu_end_panel(input_ctx)
 ```
 
 **Реализация C:** [microui.c:1205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1205)
@@ -611,7 +611,7 @@ void mu_end_popup ( mu_Context * ctx )
 **Форма вызова [`mu_end_popup`](../ui.lm2#L656):**
 
 ```lm2
-ui\microui\mu_end_popup(input_ctx)
+ui.microui\mu_end_popup(input_ctx)
 ```
 
 **Реализация C:** [microui.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1186)
@@ -639,7 +639,7 @@ void mu_end_treenode ( mu_Context * ctx )
 **Форма вызова [`mu_end_treenode`](../ui.lm2#L661):**
 
 ```lm2
-ui\microui\mu_end_treenode(input_ctx)
+ui.microui\mu_end_treenode(input_ctx)
 ```
 
 **Реализация C:** [microui.c:982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-982)
@@ -667,7 +667,7 @@ void mu_end_window ( mu_Context * ctx )
 **Форма вызова [`mu_end_window`](../ui.lm2#L666):**
 
 ```lm2
-ui\microui\mu_end_window(input_ctx)
+ui.microui\mu_end_window(input_ctx)
 ```
 
 **Реализация C:** [microui.c:1162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1162)
@@ -697,7 +697,7 @@ mu_Rect mu_get_clip_rect ( mu_Context * ctx )
 **Форма вызова [`mu_get_clip_rect`](../ui.lm2#L619):**
 
 ```lm2
-ui\microui\mu_get_clip_rect(input_ctx)
+ui.microui\mu_get_clip_rect(input_ctx)
 ```
 
 <a id="worked-capi_461d2d4ceb40b242"></a>
@@ -707,10 +707,10 @@ ui\microui\mu_get_clip_rect(input_ctx)
 
 ```lm2
 ReadMuGetClipRect:
-    ctx :@ui\microui\mu_Context
-    return: ui\microui\mu_Rect
+    ctx :@ui.microui\mu_Context
+    return: ui.microui\mu_Rect
     run:
-        return: ui\microui\mu_get_clip_rect(ctx)
+        return: ui.microui\mu_get_clip_rect(ctx)
 ```
 
 При вызове `run` получим значение типа `mu_Rect`. Его можно передать следующему методу с таким же типом входа.
@@ -743,7 +743,7 @@ mu_Container * mu_get_container ( mu_Context * ctx , const char * name )
 **Форма вызова [`mu_get_container`](../ui.lm2#L66):**
 
 ```lm2
-ui\microui\mu_get_container(input_ctx input_name)
+ui.microui\mu_get_container(input_ctx input_name)
 ```
 
 **Реализация C:** [microui.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-331)
@@ -773,7 +773,7 @@ mu_Container * mu_get_current_container ( mu_Context * ctx )
 **Форма вызова [`mu_get_current_container`](../ui.lm2#L633):**
 
 ```lm2
-ui\microui\mu_get_current_container(input_ctx)
+ui.microui\mu_get_current_container(input_ctx)
 ```
 
 **Реализация C:** [microui.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-304)
@@ -805,7 +805,7 @@ mu_Id mu_get_id ( mu_Context * ctx , const void * data , int size )
 **Форма вызова [`mu_get_id`](../ui.lm2#L206):**
 
 ```lm2
-ui\microui\mu_get_id(input_ctx input_data input_size)
+ui.microui\mu_get_id(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [microui.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-230)
@@ -837,7 +837,7 @@ int mu_header_ex ( mu_Context * ctx , const char * label , int opt )
 **Форма вызова [`mu_header_ex`](../ui.lm2#L119):**
 
 ```lm2
-ui\microui\mu_header_ex(input_ctx input_label input_opt)
+ui.microui\mu_header_ex(input_ctx input_label input_opt)
 ```
 
 **Реализация C:** [microui.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-967)
@@ -865,7 +865,7 @@ void mu_init ( mu_Context * ctx )
 **Форма вызова [`mu_init`](../ui.lm2#L671):**
 
 ```lm2
-ui\microui\mu_init(input_ctx)
+ui.microui\mu_init(input_ctx)
 ```
 
 **Реализация C:** [microui.c:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-130)
@@ -887,13 +887,13 @@ include: "../bindings/extensions/graphics_microui.lm2"
 MoreSystemsMicrouiInput:
     return: int
     run:
-        context :ui\microui\mu_Context
-        ui\microui\mu_init(@context)
-        ui\microui\mu_input_text(@context "hel")
-        ui\microui\mu_input_text(@context "lo")
-        ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
-        ui\microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
-        ui\microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
+        context :ui.microui\mu_Context
+        ui.microui\mu_init(@context)
+        ui.microui\mu_input_text(@context "hel")
+        ui.microui\mu_input_text(@context "lo")
+        ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_SHIFT())
+        ui.microui\mu_input_keydown(@context MicrouiNative\MU_KEY_CTRL())
+        ui.microui\mu_input_keyup(@context MicrouiNative\MU_KEY_SHIFT())
         Standard\assert(Standard\strcmp(context\input_text "hello") = 0)
         Standard\assert(context\key_down = MicrouiNative\MU_KEY_CTRL())
         Standard\assert(context\key_pressed = (MicrouiNative\MU_KEY_SHIFT() | MicrouiNative\MU_KEY_CTRL()))
@@ -925,7 +925,7 @@ void mu_input_keydown ( mu_Context * ctx , int key )
 **Форма вызова [`mu_input_keydown`](../ui.lm2#L239):**
 
 ```lm2
-ui\microui\mu_input_keydown(input_ctx input_key)
+ui.microui\mu_input_keydown(input_ctx input_key)
 ```
 
 **Реализация C:** [microui.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-404)
@@ -954,7 +954,7 @@ void mu_input_keyup ( mu_Context * ctx , int key )
 **Форма вызова [`mu_input_keyup`](../ui.lm2#L245):**
 
 ```lm2
-ui\microui\mu_input_keyup(input_ctx input_key)
+ui.microui\mu_input_keyup(input_ctx input_key)
 ```
 
 **Реализация C:** [microui.c:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-410)
@@ -985,7 +985,7 @@ void mu_input_mousedown ( mu_Context * ctx , int x , int y , int btn )
 **Форма вызова [`mu_input_mousedown`](../ui.lm2#L318):**
 
 ```lm2
-ui\microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
+ui.microui\mu_input_mousedown(input_ctx input_x input_y input_btn)
 ```
 
 **Реализация C:** [microui.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-385)
@@ -1017,7 +1017,7 @@ void mu_input_mousemove ( mu_Context * ctx , int x , int y )
 **Форма вызова [`mu_input_mousemove`](../ui.lm2#L298):**
 
 ```lm2
-ui\microui\mu_input_mousemove(input_ctx input_x input_y)
+ui.microui\mu_input_mousemove(input_ctx input_x input_y)
 ```
 
 **Реализация C:** [microui.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-380)
@@ -1048,7 +1048,7 @@ void mu_input_mouseup ( mu_Context * ctx , int x , int y , int btn )
 **Форма вызова [`mu_input_mouseup`](../ui.lm2#L326):**
 
 ```lm2
-ui\microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
+ui.microui\mu_input_mouseup(input_ctx input_x input_y input_btn)
 ```
 
 **Реализация C:** [microui.c:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-392)
@@ -1078,7 +1078,7 @@ void mu_input_scroll ( mu_Context * ctx , int x , int y )
 **Форма вызова [`mu_input_scroll`](../ui.lm2#L305):**
 
 ```lm2
-ui\microui\mu_input_scroll(input_ctx input_x input_y)
+ui.microui\mu_input_scroll(input_ctx input_x input_y)
 ```
 
 **Реализация C:** [microui.c:398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-398)
@@ -1107,7 +1107,7 @@ void mu_input_text ( mu_Context * ctx , const char * text )
 **Форма вызова [`mu_input_text`](../ui.lm2#L86):**
 
 ```lm2
-ui\microui\mu_input_text(input_ctx input_text)
+ui.microui\mu_input_text(input_ctx input_text)
 ```
 
 **Реализация C:** [microui.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-415)
@@ -1136,7 +1136,7 @@ void mu_label ( mu_Context * ctx , const char * text )
 **Форма вызова [`mu_label`](../ui.lm2#L92):**
 
 ```lm2
-ui\microui\mu_label(input_ctx input_text)
+ui.microui\mu_label(input_ctx input_text)
 ```
 
 **Реализация C:** [microui.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-727)
@@ -1164,7 +1164,7 @@ void mu_layout_begin_column ( mu_Context * ctx )
 **Форма вызова [`mu_layout_begin_column`](../ui.lm2#L676):**
 
 ```lm2
-ui\microui\mu_layout_begin_column(input_ctx)
+ui.microui\mu_layout_begin_column(input_ctx)
 ```
 
 **Реализация C:** [microui.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-530)
@@ -1192,7 +1192,7 @@ void mu_layout_end_column ( mu_Context * ctx )
 **Форма вызова [`mu_layout_end_column`](../ui.lm2#L681):**
 
 ```lm2
-ui\microui\mu_layout_end_column(input_ctx)
+ui.microui\mu_layout_end_column(input_ctx)
 ```
 
 **Реализация C:** [microui.c:535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-535)
@@ -1221,7 +1221,7 @@ void mu_layout_height ( mu_Context * ctx , int height )
 **Форма вызова [`mu_layout_height`](../ui.lm2#L229):**
 
 ```lm2
-ui\microui\mu_layout_height(input_ctx input_height)
+ui.microui\mu_layout_height(input_ctx input_height)
 ```
 
 **Реализация C:** [microui.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-566)
@@ -1251,7 +1251,7 @@ mu_Rect mu_layout_next ( mu_Context * ctx )
 **Форма вызова [`mu_layout_next`](../ui.lm2#L624):**
 
 ```lm2
-ui\microui\mu_layout_next(input_ctx)
+ui.microui\mu_layout_next(input_ctx)
 ```
 
 **Реализация C:** [microui.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-578)
@@ -1282,7 +1282,7 @@ void mu_layout_row ( mu_Context * ctx , int items , const int * widths , int hei
 **Форма вызова [`mu_layout_row`](../ui.lm2#L270):**
 
 ```lm2
-ui\microui\mu_layout_row(input_ctx input_items input_widths input_height)
+ui.microui\mu_layout_row(input_ctx input_items input_widths input_height)
 ```
 
 **Реализация C:** [microui.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-548)
@@ -1312,7 +1312,7 @@ void mu_layout_set_next ( mu_Context * ctx , mu_Rect r , int relative )
 **Форма вызова [`mu_layout_set_next`](../ui.lm2#L454):**
 
 ```lm2
-ui\microui\mu_layout_set_next(input_ctx input_r input_relative)
+ui.microui\mu_layout_set_next(input_ctx input_r input_relative)
 ```
 
 **Реализация C:** [microui.c:571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-571)
@@ -1341,7 +1341,7 @@ void mu_layout_width ( mu_Context * ctx , int width )
 **Форма вызова [`mu_layout_width`](../ui.lm2#L255):**
 
 ```lm2
-ui\microui\mu_layout_width(input_ctx input_width)
+ui.microui\mu_layout_width(input_ctx input_width)
 ```
 
 **Реализация C:** [microui.c:561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-561)
@@ -1372,7 +1372,7 @@ int mu_mouse_over ( mu_Context * ctx , mu_Rect rect )
 **Форма вызова [`mu_mouse_over`](../ui.lm2#L425):**
 
 ```lm2
-ui\microui\mu_mouse_over(input_ctx input_rect)
+ui.microui\mu_mouse_over(input_ctx input_rect)
 ```
 
 **Реализация C:** [microui.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-672)
@@ -1403,7 +1403,7 @@ int mu_next_command ( mu_Context * ctx , mu_Command * * cmd )
 **Форма вызова [`mu_next_command`](../ui.lm2#L609):**
 
 ```lm2
-ui\microui\mu_next_command(input_ctx input_cmd)
+ui.microui\mu_next_command(input_ctx input_cmd)
 ```
 
 **Реализация C:** [microui.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-437)
@@ -1437,7 +1437,7 @@ int mu_number_ex ( mu_Context * ctx , mu_Real * value , mu_Real step , const cha
 **Форма вызова [`mu_number_ex`](../ui.lm2#L577):**
 
 ```lm2
-ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
+ui.microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
 ```
 
 <a id="worked-capi_583ebf2abbe13ba1"></a>
@@ -1446,8 +1446,8 @@ ui\microui\mu_number_ex(input_ctx input_value input_step input_fmt input_opt)
 Покажем числовое поле с шагом 0,5. Перерисовывать зависимый график нужно только при изменении значения.
 
 ```lm2
-step :ui\microui\mu_Real 0.5
-int: flags := ui\microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
+step :ui.microui\mu_Real 0.5
+int: flags := ui.microui\mu_number_ex(ctx amount step format options), redraw := flags = 4
 ```
 
 При изменении числа перетаскиванием функция устанавливает флаг `MU_RES_CHANGE` со значением 4. Тогда `redraw` равно 1.
@@ -1478,7 +1478,7 @@ void mu_open_popup ( mu_Context * ctx , const char * name )
 **Форма вызова [`mu_open_popup`](../ui.lm2#L76):**
 
 ```lm2
-ui\microui\mu_open_popup(input_ctx input_name)
+ui.microui\mu_open_popup(input_ctx input_name)
 ```
 
 **Реализация C:** [microui.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-1168)
@@ -1511,7 +1511,7 @@ int mu_pool_get ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 **Форма вызова [`mu_pool_get`](../ui.lm2#L549):**
 
 ```lm2
-ui\microui\mu_pool_get(input_ctx input_items input_len input_id)
+ui.microui\mu_pool_get(input_ctx input_items input_len input_id)
 ```
 
 **Реализация C:** [microui.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-361)
@@ -1546,7 +1546,7 @@ int mu_pool_init ( mu_Context * ctx , mu_PoolItem * items , int len , mu_Id id )
 **Форма вызова [`mu_pool_init`](../ui.lm2#L559):**
 
 ```lm2
-ui\microui\mu_pool_init(input_ctx input_items input_len input_id)
+ui.microui\mu_pool_init(input_ctx input_items input_len input_id)
 ```
 
 **Реализация C:** [microui.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-346)
@@ -1576,7 +1576,7 @@ void mu_pool_update ( mu_Context * ctx , mu_PoolItem * items , int idx )
 **Форма вызова [`mu_pool_update`](../ui.lm2#L533):**
 
 ```lm2
-ui\microui\mu_pool_update(input_ctx input_items input_idx)
+ui.microui\mu_pool_update(input_ctx input_items input_idx)
 ```
 
 **Реализация C:** [microui.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-371)
@@ -1604,7 +1604,7 @@ void mu_pop_clip_rect ( mu_Context * ctx )
 **Форма вызова [`mu_pop_clip_rect`](../ui.lm2#L686):**
 
 ```lm2
-ui\microui\mu_pop_clip_rect(input_ctx)
+ui.microui\mu_pop_clip_rect(input_ctx)
 ```
 
 **Реализация C:** [microui.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-255)
@@ -1632,7 +1632,7 @@ void mu_pop_id ( mu_Context * ctx )
 **Форма вызова [`mu_pop_id`](../ui.lm2#L691):**
 
 ```lm2
-ui\microui\mu_pop_id(input_ctx)
+ui.microui\mu_pop_id(input_ctx)
 ```
 
 **Реализация C:** [microui.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-244)
@@ -1661,7 +1661,7 @@ void mu_push_clip_rect ( mu_Context * ctx , mu_Rect rect )
 **Форма вызова [`mu_push_clip_rect`](../ui.lm2#L435):**
 
 ```lm2
-ui\microui\mu_push_clip_rect(input_ctx input_rect)
+ui.microui\mu_push_clip_rect(input_ctx input_rect)
 ```
 
 **Реализация C:** [microui.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-249)
@@ -1695,7 +1695,7 @@ mu_Command * mu_push_command ( mu_Context * ctx , int type , int size )
 **Форма вызова [`mu_push_command`](../ui.lm2#L285):**
 
 ```lm2
-ui\microui\mu_push_command(input_ctx input_type input_size)
+ui.microui\mu_push_command(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [microui.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-427)
@@ -1725,7 +1725,7 @@ void mu_push_id ( mu_Context * ctx , const void * data , int size )
 **Форма вызова [`mu_push_id`](../ui.lm2#L218):**
 
 ```lm2
-ui\microui\mu_push_id(input_ctx input_data input_size)
+ui.microui\mu_push_id(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [microui.c:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-239)
@@ -1758,7 +1758,7 @@ mu_Rect mu_rect ( int x , int y , int w , int h )
 **Форма вызова [`mu_rect`](../ui.lm2#L43):**
 
 ```lm2
-ui\microui\mu_rect(input_x input_y input_w input_h)
+ui.microui\mu_rect(input_x input_y input_w input_h)
 ```
 
 **Реализация C:** [microui.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-83)
@@ -1787,7 +1787,7 @@ void mu_set_clip ( mu_Context * ctx , mu_Rect rect )
 **Форма вызова [`mu_set_clip`](../ui.lm2#L441):**
 
 ```lm2
-ui\microui\mu_set_clip(input_ctx input_rect)
+ui.microui\mu_set_clip(input_ctx input_rect)
 ```
 
 **Реализация C:** [microui.c:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-459)
@@ -1816,7 +1816,7 @@ void mu_set_focus ( mu_Context * ctx , mu_Id id )
 **Форма вызова [`mu_set_focus`](../ui.lm2#L371):**
 
 ```lm2
-ui\microui\mu_set_focus(input_ctx input_id)
+ui.microui\mu_set_focus(input_ctx input_id)
 ```
 
 **Реализация C:** [microui.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-213)
@@ -1852,7 +1852,7 @@ int mu_slider_ex ( mu_Context * ctx , mu_Real * value , mu_Real low , mu_Real hi
 **Форма вызова [`mu_slider_ex`](../ui.lm2#L597):**
 
 ```lm2
-ui\microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
+ui.microui\mu_slider_ex(input_ctx input_value input_low input_high input_step input_fmt input_opt)
 ```
 
 **Реализация C:** [microui.c:852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-852)
@@ -1881,7 +1881,7 @@ void mu_text ( mu_Context * ctx , const char * text )
 **Форма вызова [`mu_text`](../ui.lm2#L98):**
 
 ```lm2
-ui\microui\mu_text(input_ctx input_text)
+ui.microui\mu_text(input_ctx input_text)
 ```
 
 <a id="worked-capi_e5782e156d4eac67"></a>
@@ -1891,7 +1891,7 @@ ui\microui\mu_text(input_ctx input_text)
 
 ```lm2
 if: hasItem
-    ui\microui\mu_text(ctx text)
+    ui.microui\mu_text(ctx text)
     calls += 1
 ```
 
@@ -1927,7 +1927,7 @@ int mu_textbox_ex ( mu_Context * ctx , char * buf , int bufsz , int opt )
 **Форма вызова [`mu_textbox_ex`](../ui.lm2#L489):**
 
 ```lm2
-ui\microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
+ui.microui\mu_textbox_ex(input_ctx input_buf input_bufsz input_opt)
 ```
 
 **Реализация C:** [microui.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-845)
@@ -1962,7 +1962,7 @@ int mu_textbox_raw ( mu_Context * ctx , char * buf , int bufsz , mu_Id id , mu_R
 **Форма вызова [`mu_textbox_raw`](../ui.lm2#L509):**
 
 ```lm2
-ui\microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input_opt)
+ui.microui\mu_textbox_raw(input_ctx input_buf input_bufsz input_id input_r input_opt)
 ```
 
 **Реализация C:** [microui.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-772)
@@ -1993,7 +1993,7 @@ void mu_update_control ( mu_Context * ctx , mu_Id id , mu_Rect rect , int opt )
 **Форма вызова [`mu_update_control`](../ui.lm2#L386):**
 
 ```lm2
-ui\microui\mu_update_control(input_ctx input_id input_rect input_opt)
+ui.microui\mu_update_control(input_ctx input_id input_rect input_opt)
 ```
 
 **Реализация C:** [microui.c:679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-679)
@@ -2024,7 +2024,7 @@ mu_Vec2 mu_vec2 ( int x , int y )
 **Форма вызова [`mu_vec2`](../ui.lm2#L31):**
 
 ```lm2
-ui\microui\mu_vec2(input_x input_y)
+ui.microui\mu_vec2(input_x input_y)
 ```
 
 **Реализация C:** [microui.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=ru#line-76)

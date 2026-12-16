@@ -31,7 +31,7 @@ Choose a salt and computation costs; verify a stored string representation using
 | `out`, `outlen`, `str` | Out receives outlen derived-key bytes. Str receives an encoded hash or supplies a stored hash to verify/needs_rehash. |
 | APR: `key`, `ivSize`, `type`, `mode`, `doPad`, `f`, `p` | Passphrase creates a key in pool p using crypto context f; type/mode/doPad select the cipher and padding. IvSize receives the required IV length. |
 
-- [`crypto\crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254)
+- [`crypto.crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254)
 
   Create a key from the given passphrase. By default, the PBKDF2 algorithm is used to generate the key from the passphrase. It is expected that the same pass phrase will generate the same key, regardless of the backend crypto platform used. The key is cleaned up when the context is cleaned, and may be reused with multiple encryption or decryption operations.
 
@@ -44,7 +44,7 @@ Choose a salt and computation costs; verify a stored string representation using
   **Call shape [`apr_crypto_passphrase`](../../docs/core_catalog/bindings/crypto.lm2#L254):**
 
   ```lm2
-  crypto\apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
+  crypto.apr_util\crypto_passphrase(input_key input_ivSize input_pass input_passLen input_salt input_saltLen input_type input_mode input_doPad input_iterations input_f input_p)
   ```
 
   <details>
@@ -66,14 +66,14 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`crypto\crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829)
+- [`crypto.crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829)
 
   With this function, do not forget to store all parameters, including the algorithm identifier in order to produce deterministic output. The crypto_pwhash_* definitions, including crypto_pwhash_ALG_DEFAULT, may change.
 
   **Call shape [`crypto_pwhash`](../../docs/core_catalog/bindings/crypto.lm2#L5829):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **C implementation:** [crypto_pwhash.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-129)
@@ -86,12 +86,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
+- [`crypto.crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416)
 
   **Call shape [`crypto_pwhash_alg_default`](../../docs/core_catalog/bindings/crypto.lm2#L6416):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_default()
+  crypto.libsodium\crypto_pwhash_alg_default()
   ```
 
   **C implementation:** [crypto_pwhash.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-21)
@@ -104,12 +104,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490)
+- [`crypto.crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490)
 
   **Call shape [`crypto_pwhash_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7490):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_bytes_max()
+  crypto.libsodium\crypto_pwhash_bytes_max()
   ```
 
   **C implementation:** [crypto_pwhash.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-33)
@@ -122,12 +122,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495)
+- [`crypto.crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495)
 
   **Call shape [`crypto_pwhash_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7495):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_bytes_min()
+  crypto.libsodium\crypto_pwhash_bytes_min()
   ```
 
   **C implementation:** [crypto_pwhash.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-27)
@@ -140,12 +140,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500)
+- [`crypto.crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500)
 
   **Call shape [`crypto_pwhash_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7500):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_memlimit_interactive()
   ```
 
   **C implementation:** [crypto_pwhash.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-99)
@@ -158,12 +158,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505)
+- [`crypto.crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505)
 
   **Call shape [`crypto_pwhash_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7505):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_max()
+  crypto.libsodium\crypto_pwhash_memlimit_max()
   ```
 
   **C implementation:** [crypto_pwhash.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-87)
@@ -176,12 +176,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510)
+- [`crypto.crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510)
 
   **Call shape [`crypto_pwhash_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7510):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_min()
+  crypto.libsodium\crypto_pwhash_memlimit_min()
   ```
 
   **C implementation:** [crypto_pwhash.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-81)
@@ -194,12 +194,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515)
+- [`crypto.crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515)
 
   **Call shape [`crypto_pwhash_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7515):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_memlimit_moderate()
   ```
 
   **C implementation:** [crypto_pwhash.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-111)
@@ -212,12 +212,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520)
+- [`crypto.crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520)
 
   **Call shape [`crypto_pwhash_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7520):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_memlimit_sensitive()
   ```
 
   **C implementation:** [crypto_pwhash.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-123)
@@ -230,12 +230,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525)
+- [`crypto.crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525)
 
   **Call shape [`crypto_pwhash_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7525):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_opslimit_interactive()
   ```
 
   **C implementation:** [crypto_pwhash.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-93)
@@ -248,12 +248,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530)
+- [`crypto.crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530)
 
   **Call shape [`crypto_pwhash_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7530):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_max()
+  crypto.libsodium\crypto_pwhash_opslimit_max()
   ```
 
   **C implementation:** [crypto_pwhash.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-75)
@@ -266,12 +266,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535)
+- [`crypto.crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535)
 
   **Call shape [`crypto_pwhash_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7535):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_min()
+  crypto.libsodium\crypto_pwhash_opslimit_min()
   ```
 
   **C implementation:** [crypto_pwhash.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-69)
@@ -284,12 +284,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540)
+- [`crypto.crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540)
 
   **Call shape [`crypto_pwhash_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7540):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_opslimit_moderate()
   ```
 
   **C implementation:** [crypto_pwhash.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-105)
@@ -302,12 +302,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545)
+- [`crypto.crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545)
 
   **Call shape [`crypto_pwhash_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7545):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_opslimit_sensitive()
   ```
 
   **C implementation:** [crypto_pwhash.c:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-117)
@@ -320,12 +320,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550)
+- [`crypto.crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550)
 
   **Call shape [`crypto_pwhash_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7550):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_passwd_max()
+  crypto.libsodium\crypto_pwhash_passwd_max()
   ```
 
   **C implementation:** [crypto_pwhash.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-45)
@@ -338,12 +338,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555)
+- [`crypto.crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555)
 
   **Call shape [`crypto_pwhash_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7555):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_passwd_min()
+  crypto.libsodium\crypto_pwhash_passwd_min()
   ```
 
   **C implementation:** [crypto_pwhash.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-39)
@@ -356,12 +356,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358)
+- [`crypto.crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358)
 
   **Call shape [`crypto_pwhash_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6358):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_primitive()
+  crypto.libsodium\crypto_pwhash_primitive()
   ```
 
   **C implementation:** [crypto_pwhash.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-210)
@@ -374,12 +374,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
+- [`crypto.crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560)
 
   **Call shape [`crypto_pwhash_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7560):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_saltbytes()
+  crypto.libsodium\crypto_pwhash_saltbytes()
   ```
 
   **C implementation:** [crypto_pwhash.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-51)
@@ -392,14 +392,14 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234)
+- [`crypto.crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234)
 
   The output string already includes all the required parameters, including the algorithm identifier. The string is all that has to be stored in order to verify a password.
 
   **Call shape [`crypto_pwhash_str`](../../docs/core_catalog/bindings/crypto.lm2#L2234):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **C implementation:** [crypto_pwhash.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-148)
@@ -412,12 +412,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214)
+- [`crypto.crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214)
 
   **Call shape [`crypto_pwhash_str_alg`](../../docs/core_catalog/bindings/crypto.lm2#L2214):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_str_alg(input_out input_passwd input_passwdlen input_opslimit input_memlimit input_alg)
   ```
 
   **C implementation:** [crypto_pwhash.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-157)
@@ -430,12 +430,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392)
+- [`crypto.crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392)
 
   **Call shape [`crypto_pwhash_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2392):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **C implementation:** [crypto_pwhash.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-193)
@@ -448,12 +448,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357)
+- [`crypto.crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357)
 
   **Call shape [`crypto_pwhash_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2357):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **C implementation:** [crypto_pwhash.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-175)
@@ -466,12 +466,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635)
+- [`crypto.crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635)
 
   **Call shape [`crypto_pwhash_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7635):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_strbytes()
+  crypto.libsodium\crypto_pwhash_strbytes()
   ```
 
   <a id="worked-capi_efefb980a5ccbc1a"></a>
@@ -480,7 +480,7 @@ Choose a salt and computation costs; verify a stored string representation using
   Compare the result of `crypto_pwhash_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -496,12 +496,12 @@ Choose a salt and computation costs; verify a stored string representation using
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368)
+- [`crypto.crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368)
 
   **Call shape [`crypto_pwhash_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6368):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_strprefix()
+  crypto.libsodium\crypto_pwhash_strprefix()
   ```
 
   **C implementation:** [crypto_pwhash.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-63)
@@ -525,12 +525,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 | Libsodium: `passwd`, `passwdlen`, `salt`, `opslimit`, `memlimit`, `alg` | The password has a byte length; opslimit and memlimit set computational cost and memory bytes. Alg selects the Argon2 variant. |
 | `hash`, `hash_size`, `out`, `outlen`, `str` | Hash/out receives a binary result of the specified length; str is used for an encoded password hash and verification. |
 
-- [`crypto\crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133)
+- [`crypto.crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133)
 
   **Call shape [`crypto_argon2`](../../docs/core_catalog/bindings/crypto.lm2#L26133):**
 
   ```lm2
-  crypto\monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
+  crypto.monocypher\crypto_argon2(input_hash input_hash_size input_work_area input_config input_inputs input_extras)
   ```
 
   **C implementation:** [monocypher.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-749)
@@ -543,12 +543,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
+- [`crypto.crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406)
 
   **Call shape [`crypto_pwhash_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6406):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_argon2i13()
+  crypto.libsodium\crypto_pwhash_alg_argon2i13()
   ```
 
   **C implementation:** [crypto_pwhash.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-9)
@@ -561,12 +561,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
+- [`crypto.crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411)
 
   **Call shape [`crypto_pwhash_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6411):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_alg_argon2id13()
+  crypto.libsodium\crypto_pwhash_alg_argon2id13()
   ```
 
   **C implementation:** [crypto_pwhash.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fcrypto_pwhash.c&lang=en#line-15)
@@ -579,12 +579,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841)
+- [`crypto.crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841)
 
   **Call shape [`crypto_pwhash_argon2i`](../../docs/core_catalog/bindings/crypto.lm2#L5841):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_argon2i(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **C implementation:** [pwhash_argon2i.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-140)
@@ -597,12 +597,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
+- [`crypto.crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421)
 
   **Call shape [`crypto_pwhash_argon2i_alg_argon2i13`](../../docs/core_catalog/bindings/crypto.lm2#L6421):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_alg_argon2i13()
+  crypto.libsodium\crypto_pwhash_argon2i_alg_argon2i13()
   ```
 
   **C implementation:** [pwhash_argon2i.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-22)
@@ -615,12 +615,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
+- [`crypto.crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330)
 
   **Call shape [`crypto_pwhash_argon2i_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7330):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_bytes_max()
+  crypto.libsodium\crypto_pwhash_argon2i_bytes_max()
   ```
 
   **C implementation:** [pwhash_argon2i.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-35)
@@ -633,12 +633,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
+- [`crypto.crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335)
 
   **Call shape [`crypto_pwhash_argon2i_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7335):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_bytes_min()
+  crypto.libsodium\crypto_pwhash_argon2i_bytes_min()
   ```
 
   **C implementation:** [pwhash_argon2i.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-28)
@@ -651,12 +651,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
+- [`crypto.crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7340):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_interactive()
   ```
 
   **C implementation:** [pwhash_argon2i.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-110)
@@ -669,12 +669,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
+- [`crypto.crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7345):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_max()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_max()
   ```
 
   **C implementation:** [pwhash_argon2i.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-97)
@@ -687,12 +687,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
+- [`crypto.crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7350):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_min()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_min()
   ```
 
   **C implementation:** [pwhash_argon2i.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-90)
@@ -705,12 +705,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
+- [`crypto.crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7355):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_moderate()
   ```
 
   **C implementation:** [pwhash_argon2i.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-122)
@@ -723,12 +723,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
+- [`crypto.crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360)
 
   **Call shape [`crypto_pwhash_argon2i_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7360):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2i_memlimit_sensitive()
   ```
 
   **C implementation:** [pwhash_argon2i.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-134)
@@ -741,12 +741,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
+- [`crypto.crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7365):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_interactive()
   ```
 
   **C implementation:** [pwhash_argon2i.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-104)
@@ -759,12 +759,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
+- [`crypto.crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7370):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_max()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_max()
   ```
 
   **C implementation:** [pwhash_argon2i.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-83)
@@ -777,12 +777,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
+- [`crypto.crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7375):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_min()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_min()
   ```
 
   **C implementation:** [pwhash_argon2i.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-76)
@@ -795,12 +795,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
+- [`crypto.crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7380):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_moderate()
   ```
 
   **C implementation:** [pwhash_argon2i.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-116)
@@ -813,12 +813,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
+- [`crypto.crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385)
 
   **Call shape [`crypto_pwhash_argon2i_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7385):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2i_opslimit_sensitive()
   ```
 
   **C implementation:** [pwhash_argon2i.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-128)
@@ -831,12 +831,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
+- [`crypto.crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390)
 
   **Call shape [`crypto_pwhash_argon2i_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7390):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_passwd_max()
+  crypto.libsodium\crypto_pwhash_argon2i_passwd_max()
   ```
 
   **C implementation:** [pwhash_argon2i.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-49)
@@ -849,12 +849,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
+- [`crypto.crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395)
 
   **Call shape [`crypto_pwhash_argon2i_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7395):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_passwd_min()
+  crypto.libsodium\crypto_pwhash_argon2i_passwd_min()
   ```
 
   **C implementation:** [pwhash_argon2i.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-42)
@@ -867,12 +867,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
+- [`crypto.crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400)
 
   **Call shape [`crypto_pwhash_argon2i_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7400):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_saltbytes()
+  crypto.libsodium\crypto_pwhash_argon2i_saltbytes()
   ```
 
   **C implementation:** [pwhash_argon2i.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-56)
@@ -885,12 +885,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252)
+- [`crypto.crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252)
 
   **Call shape [`crypto_pwhash_argon2i_str`](../../docs/core_catalog/bindings/crypto.lm2#L2252):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2i_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_argon2i.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-186)
@@ -903,12 +903,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371)
+- [`crypto.crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371)
 
   **Call shape [`crypto_pwhash_argon2i_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2371):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2i_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_argon2i.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-283)
@@ -921,12 +921,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336)
+- [`crypto.crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336)
 
   **Call shape [`crypto_pwhash_argon2i_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2336):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_argon2i_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **C implementation:** [pwhash_argon2i.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-217)
@@ -939,12 +939,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
+- [`crypto.crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405)
 
   **Call shape [`crypto_pwhash_argon2i_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7405):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  crypto.libsodium\crypto_pwhash_argon2i_strbytes()
   ```
 
   <a id="worked-capi_df799ca12c52ef72"></a>
@@ -953,7 +953,7 @@ Inputs include the password, salt, and memory and computation parameters of the 
   Compare the result of `crypto_pwhash_argon2i_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_argon2i_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_argon2i_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -969,12 +969,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348)
+- [`crypto.crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348)
 
   **Call shape [`crypto_pwhash_argon2i_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6348):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2i_strprefix()
+  crypto.libsodium\crypto_pwhash_argon2i_strprefix()
   ```
 
   **C implementation:** [pwhash_argon2i.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-70)
@@ -987,12 +987,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853)
+- [`crypto.crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853)
 
   **Call shape [`crypto_pwhash_argon2id`](../../docs/core_catalog/bindings/crypto.lm2#L5853):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
+  crypto.libsodium\crypto_pwhash_argon2id(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit input_alg)
   ```
 
   **C implementation:** [pwhash_argon2id.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-136)
@@ -1005,12 +1005,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
+- [`crypto.crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426)
 
   **Call shape [`crypto_pwhash_argon2id_alg_argon2id13`](../../docs/core_catalog/bindings/crypto.lm2#L6426):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_alg_argon2id13()
+  crypto.libsodium\crypto_pwhash_argon2id_alg_argon2id13()
   ```
 
   **C implementation:** [pwhash_argon2id.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-18)
@@ -1023,12 +1023,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
+- [`crypto.crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410)
 
   **Call shape [`crypto_pwhash_argon2id_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7410):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_bytes_max()
+  crypto.libsodium\crypto_pwhash_argon2id_bytes_max()
   ```
 
   **C implementation:** [pwhash_argon2id.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-31)
@@ -1041,12 +1041,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
+- [`crypto.crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415)
 
   **Call shape [`crypto_pwhash_argon2id_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7415):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_bytes_min()
+  crypto.libsodium\crypto_pwhash_argon2id_bytes_min()
   ```
 
   **C implementation:** [pwhash_argon2id.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-24)
@@ -1059,12 +1059,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
+- [`crypto.crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7420):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_interactive()
   ```
 
   **C implementation:** [pwhash_argon2id.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-106)
@@ -1077,12 +1077,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
+- [`crypto.crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7425):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_max()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_max()
   ```
 
   **C implementation:** [pwhash_argon2id.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-93)
@@ -1095,12 +1095,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
+- [`crypto.crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7430):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_min()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_min()
   ```
 
   **C implementation:** [pwhash_argon2id.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-86)
@@ -1113,12 +1113,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
+- [`crypto.crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7435):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_moderate()
   ```
 
   **C implementation:** [pwhash_argon2id.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-118)
@@ -1131,12 +1131,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
+- [`crypto.crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440)
 
   **Call shape [`crypto_pwhash_argon2id_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7440):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2id_memlimit_sensitive()
   ```
 
   **C implementation:** [pwhash_argon2id.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-130)
@@ -1149,12 +1149,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
+- [`crypto.crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7445):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_interactive()
   ```
 
   **C implementation:** [pwhash_argon2id.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-100)
@@ -1167,12 +1167,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
+- [`crypto.crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7450):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_max()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_max()
   ```
 
   **C implementation:** [pwhash_argon2id.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-79)
@@ -1185,12 +1185,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
+- [`crypto.crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7455):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_min()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_min()
   ```
 
   **C implementation:** [pwhash_argon2id.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-72)
@@ -1203,12 +1203,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
+- [`crypto.crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_moderate`](../../docs/core_catalog/bindings/crypto.lm2#L7460):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_moderate()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_moderate()
   ```
 
   **C implementation:** [pwhash_argon2id.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-112)
@@ -1221,12 +1221,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
+- [`crypto.crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465)
 
   **Call shape [`crypto_pwhash_argon2id_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7465):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_argon2id_opslimit_sensitive()
   ```
 
   **C implementation:** [pwhash_argon2id.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-124)
@@ -1239,12 +1239,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
+- [`crypto.crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470)
 
   **Call shape [`crypto_pwhash_argon2id_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7470):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_passwd_max()
+  crypto.libsodium\crypto_pwhash_argon2id_passwd_max()
   ```
 
   **C implementation:** [pwhash_argon2id.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-45)
@@ -1257,12 +1257,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475)
+- [`crypto.crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475)
 
   **Call shape [`crypto_pwhash_argon2id_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7475):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_passwd_min()
+  crypto.libsodium\crypto_pwhash_argon2id_passwd_min()
   ```
 
   **C implementation:** [pwhash_argon2id.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-38)
@@ -1275,12 +1275,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480)
+- [`crypto.crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480)
 
   **Call shape [`crypto_pwhash_argon2id_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7480):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_saltbytes()
+  crypto.libsodium\crypto_pwhash_argon2id_saltbytes()
   ```
 
   **C implementation:** [pwhash_argon2id.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-52)
@@ -1293,12 +1293,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270)
+- [`crypto.crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270)
 
   **Call shape [`crypto_pwhash_argon2id_str`](../../docs/core_catalog/bindings/crypto.lm2#L2270):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2id_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_argon2id.c:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-182)
@@ -1311,12 +1311,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378)
+- [`crypto.crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378)
 
   **Call shape [`crypto_pwhash_argon2id_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2378):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_argon2id_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_argon2i.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2i.c&lang=en#line-290)
@@ -1329,12 +1329,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343)
+- [`crypto.crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343)
 
   **Call shape [`crypto_pwhash_argon2id_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2343):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_argon2id_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **C implementation:** [pwhash_argon2id.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-213)
@@ -1347,12 +1347,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485)
+- [`crypto.crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485)
 
   **Call shape [`crypto_pwhash_argon2id_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7485):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_strbytes()
+  crypto.libsodium\crypto_pwhash_argon2id_strbytes()
   ```
 
   **C implementation:** [pwhash_argon2id.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-60)
@@ -1365,12 +1365,12 @@ Inputs include the password, salt, and memory and computation parameters of the 
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353)
+- [`crypto.crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353)
 
   **Call shape [`crypto_pwhash_argon2id_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6353):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_argon2id_strprefix()
+  crypto.libsodium\crypto_pwhash_argon2id_strprefix()
   ```
 
   **C implementation:** [pwhash_argon2id.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fargon2%2Fpwhash_argon2id.c&lang=en#line-66)
@@ -1395,12 +1395,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 | `output`, `output_length`, `attributes`, `expected`, `expected_length` | Output receives derived bytes; output_key creates a key using attributes. Verify compares derivation with expected bytes of the supplied length. |
 | `custom`, `custom_data`, `custom_data_length`, `params`, `params_data_length` | Additional production parameters for the derived key. The custom form reads `custom` and separate `custom_data` bytes; the ext form reads `params`, with `params_data_length` giving the byte length of `params->data`. |
 
-- [`crypto\crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
+- [`crypto.crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125)
 
   **Call shape [`crypto_kdf_blake2b_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7125):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_bytes_max()
+  crypto.libsodium\crypto_kdf_blake2b_bytes_max()
   ```
 
   **C implementation:** [kdf_blake2b.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=en#line-14)
@@ -1413,12 +1413,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
+- [`crypto.crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130)
 
   **Call shape [`crypto_kdf_blake2b_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7130):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_bytes_min()
+  crypto.libsodium\crypto_kdf_blake2b_bytes_min()
   ```
 
   **C implementation:** [kdf_blake2b.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=en#line-8)
@@ -1431,12 +1431,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
+- [`crypto.crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135)
 
   **Call shape [`crypto_kdf_blake2b_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7135):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_contextbytes()
+  crypto.libsodium\crypto_kdf_blake2b_contextbytes()
   ```
 
   **C implementation:** [kdf_blake2b.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=en#line-20)
@@ -1449,12 +1449,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633)
+- [`crypto.crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633)
 
   **Call shape [`crypto_kdf_blake2b_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5633):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+  crypto.libsodium\crypto_kdf_blake2b_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   **C implementation:** [kdf_blake2b.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=en#line-31)
@@ -1467,12 +1467,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
+- [`crypto.crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140)
 
   **Call shape [`crypto_kdf_blake2b_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7140):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_blake2b_keybytes()
+  crypto.libsodium\crypto_kdf_blake2b_keybytes()
   ```
 
   **C implementation:** [kdf_blake2b.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fblake2b%2Fkdf_blake2b.c&lang=en#line-26)
@@ -1485,12 +1485,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
+- [`crypto.crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145)
 
   **Call shape [`crypto_kdf_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7145):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_bytes_max()
+  crypto.libsodium\crypto_kdf_bytes_max()
   ```
 
   **C implementation:** [crypto_kdf.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-18)
@@ -1503,12 +1503,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
+- [`crypto.crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150)
 
   **Call shape [`crypto_kdf_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7150):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_bytes_min()
+  crypto.libsodium\crypto_kdf_bytes_min()
   ```
 
   **C implementation:** [crypto_kdf.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-12)
@@ -1521,12 +1521,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
+- [`crypto.crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155)
 
   **Call shape [`crypto_kdf_contextbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7155):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_contextbytes()
+  crypto.libsodium\crypto_kdf_contextbytes()
   ```
 
   **C implementation:** [crypto_kdf.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-24)
@@ -1539,12 +1539,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614)
+- [`crypto.crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614)
 
   **Call shape [`crypto_kdf_derive_from_key`](../../docs/core_catalog/bindings/crypto.lm2#L5614):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
+  crypto.libsodium\crypto_kdf_derive_from_key(input_subkey input_subkey_len input_subkey_id input_ctx input_key)
   ```
 
   **C implementation:** [crypto_kdf.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-36)
@@ -1557,12 +1557,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
+- [`crypto.crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200)
 
   **Call shape [`crypto_kdf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7200):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keybytes()
+  crypto.libsodium\crypto_kdf_keybytes()
   ```
 
   **C implementation:** [crypto_kdf.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-30)
@@ -1575,12 +1575,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527)
+- [`crypto.crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527)
 
   **Call shape [`crypto_kdf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8527):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_keygen(input_k)
+  crypto.libsodium\crypto_kdf_keygen(input_k)
   ```
 
   **C implementation:** [crypto_kdf.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-46)
@@ -1593,12 +1593,12 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328)
+- [`crypto.crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328)
 
   **Call shape [`crypto_kdf_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6328):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_primitive()
+  crypto.libsodium\crypto_kdf_primitive()
   ```
 
   **C implementation:** [crypto_kdf.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fcrypto_kdf.c&lang=en#line-6)
@@ -1611,7 +1611,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627)
+- [`crypto.psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627)
 
   Abort a key derivation operation.
 
@@ -1627,7 +1627,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22627):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_abort(input_operation)
+  crypto.mbedtls\psa_key_derivation_abort(input_operation)
   ```
 
   <details>
@@ -1655,7 +1655,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508)
+- [`crypto.psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508)
 
   Retrieve the current capacity of a key derivation operation.
 
@@ -1672,7 +1672,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_get_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L13508):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
+  crypto.mbedtls\psa_key_derivation_get_capacity(input_operation input_capacity)
   ```
 
   <a id="worked-capi_bac40cc3f1cab66d"></a>
@@ -1681,7 +1681,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   Call `psa_key_derivation_get_capacity` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_key_derivation_get_capacity(operation capacity)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_key_derivation_get_capacity(operation capacity)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1706,7 +1706,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358)
+- [`crypto.psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358)
 
   Provide an input for key derivation or key agreement.
 
@@ -1727,7 +1727,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_input_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19358):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
+  crypto.mbedtls\psa_key_derivation_input_bytes(input_operation input_step input_data input_data_length)
   ```
 
   <details>
@@ -1762,7 +1762,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438)
+- [`crypto.psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438)
 
   Provide a numeric input for key derivation or key agreement.
 
@@ -1783,7 +1783,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_input_integer`](../../docs/core_catalog/bindings/crypto.lm2#L19438):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
+  crypto.mbedtls\psa_key_derivation_input_integer(input_operation input_step input_value)
   ```
 
   <details>
@@ -1816,7 +1816,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416)
+- [`crypto.psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416)
 
   Provide an input for key derivation in the form of a key.
 
@@ -1842,7 +1842,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_input_key`](../../docs/core_catalog/bindings/crypto.lm2#L19416):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
+  crypto.mbedtls\psa_key_derivation_input_key(input_operation input_step input_key)
   ```
 
   <details>
@@ -1892,7 +1892,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391)
+- [`crypto.psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391)
 
   Perform a key agreement and use the shared secret as input to a key derivation.
 
@@ -1916,7 +1916,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_key_agreement`](../../docs/core_catalog/bindings/crypto.lm2#L19391):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
+  crypto.mbedtls\psa_key_derivation_key_agreement(input_operation input_step input_private_key input_peer_key input_peer_key_length)
   ```
 
   <details>
@@ -1955,14 +1955,14 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
+- [`crypto.psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823)
 
   Return an initial value for a key derivation operation object.
 
   **Call shape [`psa_key_derivation_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20823):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_operation_init()
+  crypto.mbedtls\psa_key_derivation_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-219) · [LMX adapter: crypto.lm2:20817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20817)
@@ -1975,7 +1975,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488)
+- [`crypto.psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488)
 
   Read some data from a key derivation operation.
 
@@ -2000,7 +2000,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_output_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19488):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
+  crypto.mbedtls\psa_key_derivation_output_bytes(input_operation input_output input_output_length)
   ```
 
   <details>
@@ -2035,7 +2035,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456)
+- [`crypto.psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456)
 
   Derive a key from an ongoing key derivation operation.
 
@@ -2079,7 +2079,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_output_key`](../../docs/core_catalog/bindings/crypto.lm2#L13456):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
+  crypto.mbedtls\psa_key_derivation_output_key(input_attributes input_operation input_key)
   ```
 
   <details>
@@ -2199,7 +2199,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383)
+- [`crypto.psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383)
 
   Derive a key from an ongoing key derivation operation with custom production parameters.
 
@@ -2243,7 +2243,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_output_key_custom`](../../docs/core_catalog/bindings/crypto.lm2#L13383):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
+  crypto.mbedtls\psa_key_derivation_output_key_custom(input_attributes input_operation input_custom input_custom_data input_custom_data_length input_key)
   ```
 
   <details>
@@ -2271,7 +2271,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423)
+- [`crypto.psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423)
 
   Derive a key from an ongoing key derivation operation with custom production parameters.
 
@@ -2315,7 +2315,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_output_key_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13423):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
+  crypto.mbedtls\psa_key_derivation_output_key_ext(input_attributes input_operation input_params input_params_data_length input_key)
   ```
 
   <details>
@@ -2341,7 +2341,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
+- [`crypto.psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507)
 
   Set the maximum capacity of a key derivation operation.
 
@@ -2359,7 +2359,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_set_capacity`](../../docs/core_catalog/bindings/crypto.lm2#L19507):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
+  crypto.mbedtls\psa_key_derivation_set_capacity(input_operation input_capacity)
   ```
 
   <details>
@@ -2384,7 +2384,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334)
+- [`crypto.psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334)
 
   Set up a key derivation operation.
 
@@ -2406,7 +2406,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19334):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_setup(input_operation input_alg)
+  crypto.mbedtls\psa_key_derivation_setup(input_operation input_alg)
   ```
 
   <details>
@@ -2460,7 +2460,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313)
+- [`crypto.psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313)
 
   Compare output data from a key derivation operation to an expected value.
 
@@ -2496,7 +2496,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_verify_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L19313):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
+  crypto.mbedtls\psa_key_derivation_verify_bytes(input_operation input_expected input_expected_length)
   ```
 
   <details>
@@ -2533,7 +2533,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466)
+- [`crypto.psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466)
 
   Compare output data from a key derivation operation to an expected value stored in a key object.
 
@@ -2570,7 +2570,7 @@ Deriving subkeys associates the source key with a context, identifier or additio
   **Call shape [`psa_key_derivation_verify_key`](../../docs/core_catalog/bindings/crypto.lm2#L19466):**
 
   ```lm2
-  crypto\mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
+  crypto.mbedtls\psa_key_derivation_verify_key(input_operation input_expected)
   ```
 
   <details>
@@ -2615,12 +2615,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 | `okm`, `okm_len`, `okm_size`, `out`, `out_len` | Output key material and requested length. Mbed TLS HKDF output does not exceed 255 × the hash size. |
 | `md`, `state` | Md selects the Mbed TLS hash; state holds incremental extract state. |
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
+- [`crypto.crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160)
 
   **Call shape [`crypto_kdf_hkdf_sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7160):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_max()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_max()
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-115)
@@ -2633,12 +2633,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
+- [`crypto.crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165)
 
   **Call shape [`crypto_kdf_hkdf_sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7165):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_bytes_min()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_bytes_min()
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-109)
@@ -2651,12 +2651,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480)
+- [`crypto.crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480)
 
   **Call shape [`crypto_kdf_hkdf_sha256_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5480):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-55)
@@ -2669,12 +2669,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976)
+- [`crypto.crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5976):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-35)
@@ -2687,12 +2687,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L2995):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_final(input_state input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-25)
@@ -2705,12 +2705,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L2982):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_init(input_state input_salt input_salt_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-11)
@@ -2723,12 +2723,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969)
+- [`crypto.crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969)
 
   **Call shape [`crypto_kdf_hkdf_sha256_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L2969):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-18)
@@ -2741,12 +2741,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
+- [`crypto.crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170)
 
   **Call shape [`crypto_kdf_hkdf_sha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7170):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
   ```
 
   <a id="worked-capi_9a9c67a15c857a86"></a>
@@ -2756,7 +2756,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_kdf_hkdf_sha256_keybytes()
+      bytes := crypto.libsodium\crypto_kdf_hkdf_sha256_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -2772,12 +2772,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537)
+- [`crypto.crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537)
 
   **Call shape [`crypto_kdf_hkdf_sha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8537):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha256_keygen(input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-49)
@@ -2790,12 +2790,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
+- [`crypto.crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175)
 
   **Call shape [`crypto_kdf_hkdf_sha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7175):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha256_statebytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha256_statebytes()
   ```
 
   **C implementation:** [kdf_hkdf_sha256.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha256.c&lang=en#line-120)
@@ -2808,12 +2808,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
+- [`crypto.crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180)
 
   **Call shape [`crypto_kdf_hkdf_sha512_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7180):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_max()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_max()
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-115)
@@ -2826,12 +2826,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
+- [`crypto.crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185)
 
   **Call shape [`crypto_kdf_hkdf_sha512_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7185):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_bytes_min()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_bytes_min()
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-109)
@@ -2844,12 +2844,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499)
+- [`crypto.crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499)
 
   **Call shape [`crypto_kdf_hkdf_sha512_expand`](../../docs/core_catalog/bindings/crypto.lm2#L5499):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_expand(input_out input_out_len input_ctx input_ctx_len input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-55)
@@ -2862,12 +2862,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995)
+- [`crypto.crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract`](../../docs/core_catalog/bindings/crypto.lm2#L5995):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract(input_prk input_salt input_salt_len input_ikm input_ikm_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-35)
@@ -2880,12 +2880,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract_final`](../../docs/core_catalog/bindings/crypto.lm2#L3035):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_final(input_state input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-25)
@@ -2898,12 +2898,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract_init`](../../docs/core_catalog/bindings/crypto.lm2#L3022):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_init(input_state input_salt input_salt_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-11)
@@ -2916,12 +2916,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
+- [`crypto.crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009)
 
   **Call shape [`crypto_kdf_hkdf_sha512_extract_update`](../../docs/core_catalog/bindings/crypto.lm2#L3009):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_extract_update(input_state input_ikm input_ikm_len)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-18)
@@ -2934,12 +2934,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
+- [`crypto.crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190)
 
   **Call shape [`crypto_kdf_hkdf_sha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7190):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keybytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_keybytes()
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-103)
@@ -2952,12 +2952,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547)
+- [`crypto.crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547)
 
   **Call shape [`crypto_kdf_hkdf_sha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8547):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
+  crypto.libsodium\crypto_kdf_hkdf_sha512_keygen(input_prk)
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-49)
@@ -2970,12 +2970,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
+- [`crypto.crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195)
 
   **Call shape [`crypto_kdf_hkdf_sha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7195):**
 
   ```lm2
-  crypto\libsodium\crypto_kdf_hkdf_sha512_statebytes()
+  crypto.libsodium\crypto_kdf_hkdf_sha512_statebytes()
   ```
 
   **C implementation:** [kdf_hkdf_sha512.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_kdf%2Fhkdf%2Fkdf_hkdf_sha512.c&lang=en#line-120)
@@ -2988,12 +2988,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076)
+- [`crypto.crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076)
 
   **Call shape [`crypto_sha512_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L26076):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
+  crypto.monocypher\crypto_sha512_hkdf(input_okm input_okm_size input_ikm input_ikm_size input_salt input_salt_size input_info input_info_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-399)
@@ -3006,12 +3006,12 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114)
+- [`crypto.crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114)
 
   **Call shape [`crypto_sha512_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L26114):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
+  crypto.monocypher\crypto_sha512_hkdf_expand(input_okm input_okm_size input_prk input_prk_size input_info input_info_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-366)
@@ -3024,7 +3024,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624)
+- [`crypto.mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624)
 
   This is the HMAC-based Extract-and-Expand Key Derivation Function (HKDF).
 
@@ -3036,7 +3036,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   **Call shape [`mbedtls_hkdf`](../../docs/core_catalog/bindings/crypto.lm2#L12624):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
+  crypto.mbedtls\mbedtls_hkdf(input_md input_salt input_salt_len input_ikm input_ikm_len input_info input_info_len input_okm input_okm_len)
   ```
 
   **C implementation:** [hkdf.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhkdf.c&lang=en#line-16)
@@ -3049,7 +3049,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699)
+- [`crypto.mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699)
 
   Expand the supplied `prk` into several additional pseudorandom keys, which is the output of the HKDF.
 
@@ -3061,7 +3061,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   **Call shape [`mbedtls_hkdf_expand`](../../docs/core_catalog/bindings/crypto.lm2#L12699):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
+  crypto.mbedtls\mbedtls_hkdf_expand(input_md input_prk input_prk_len input_info input_info_len input_okm input_okm_len)
   ```
 
   <details>
@@ -3085,7 +3085,7 @@ Extract obtains an intermediate key; expand produces the requested output length
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670)
+- [`crypto.mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670)
 
   Take the input keying material `ikm` and extract from it a fixed-length pseudorandom key `prk.`
 
@@ -3097,7 +3097,7 @@ Extract obtains an intermediate key; expand produces the requested output length
   **Call shape [`mbedtls_hkdf_extract`](../../docs/core_catalog/bindings/crypto.lm2#L12670):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
+  crypto.mbedtls\mbedtls_hkdf_extract(input_md input_salt input_salt_len input_ikm input_ikm_len input_prk)
   ```
 
   <details>
@@ -3131,12 +3131,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 | `N`, `r`, `p`, `opslimit`, `memlimit` | Low-level scrypt takes cost N, block size r and parallelization p; the high-level API takes opslimit and a byte memlimit. |
 | `out`, `outlen`, `buf`, `buflen`, `str` | Out/buf receives derived bytes; str holds an encoded password hash for verify/needs_rehash. |
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256`](../../docs/core_catalog/bindings/crypto.lm2#L5803):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256(input_out input_outlen input_passwd input_passwdlen input_salt input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-158)
@@ -3149,12 +3149,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7565):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_max()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-74)
@@ -3167,12 +3167,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_bytes_min`](../../docs/core_catalog/bindings/crypto.lm2#L7570):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_bytes_min()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-68)
@@ -3185,12 +3185,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_ll`](../../docs/core_catalog/bindings/crypto.lm2#L2545):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_ll(input_passwd input_passwdlen input_salt input_saltlen input_N input_r input_p input_buf input_buflen)
   ```
 
   **C implementation:** [crypto_scrypt-common.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fcrypto_scrypt-common.c&lang=en#line-244)
@@ -3203,12 +3203,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7575):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_interactive()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-140)
@@ -3221,12 +3221,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7580):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_max()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-128)
@@ -3239,12 +3239,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7585):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_min()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-122)
@@ -3257,12 +3257,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7590):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_memlimit_sensitive()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-152)
@@ -3275,12 +3275,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_interactive`](../../docs/core_catalog/bindings/crypto.lm2#L7595):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_interactive()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-134)
@@ -3293,12 +3293,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_max`](../../docs/core_catalog/bindings/crypto.lm2#L7600):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_max()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-116)
@@ -3311,12 +3311,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_min`](../../docs/core_catalog/bindings/crypto.lm2#L7605):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_min()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-110)
@@ -3329,12 +3329,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive`](../../docs/core_catalog/bindings/crypto.lm2#L7610):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_opslimit_sensitive()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-146)
@@ -3347,12 +3347,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_max`](../../docs/core_catalog/bindings/crypto.lm2#L7615):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_max()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-86)
@@ -3365,12 +3365,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_passwd_min`](../../docs/core_catalog/bindings/crypto.lm2#L7620):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_passwd_min()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-80)
@@ -3383,12 +3383,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_saltbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7625):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_saltbytes()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-92)
@@ -3401,12 +3401,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_str`](../../docs/core_catalog/bindings/crypto.lm2#L2288):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str(input_out input_passwd input_passwdlen input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-191)
@@ -3419,12 +3419,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_needs_rehash`](../../docs/core_catalog/bindings/crypto.lm2#L2385):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_needs_rehash(input_str input_opslimit input_memlimit)
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-275)
@@ -3437,12 +3437,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_str_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2350):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_str_verify(input_str input_passwd input_passwdlen)
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-245)
@@ -3455,12 +3455,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_strbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7630):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
   ```
 
   <a id="worked-capi_d24a59b115457b86"></a>
@@ -3469,7 +3469,7 @@ Memory and computation parameters determine the cost of deriving a key from a pa
   Compare the result of `crypto_pwhash_scryptsalsa208sha256_strbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
+  measured :size_t crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3485,12 +3485,12 @@ Memory and computation parameters determine the cost of deriving a key from a pa
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363)
+- [`crypto.crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363)
 
   **Call shape [`crypto_pwhash_scryptsalsa208sha256_strprefix`](../../docs/core_catalog/bindings/crypto.lm2#L6363):**
 
   ```lm2
-  crypto\libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
+  crypto.libsodium\crypto_pwhash_scryptsalsa208sha256_strprefix()
   ```
 
   **C implementation:** [pwhash_scryptsalsa208sha256.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_pwhash%2Fscryptsalsa208sha256%2Fpwhash_scryptsalsa208sha256.c&lang=en#line-104)
@@ -3516,7 +3516,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 | `password`, `peer_id_length`, `peer_len`, `user_len`, `input_length`, `output_size`, `output_length` | `set_password_key` uses `password` as a password-key ID. `peer_len`/`user_len` and `peer_id_length` receive identity lengths. `input_length` is step input size, `output_size` its output-buffer capacity, and `output_length` the bytes written. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260)
+- [`crypto.mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260)
 
   Check if an ECJPAKE context is ready for use.
 
@@ -3526,7 +3526,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_check`](../../docs/core_catalog/bindings/crypto.lm2#L21260):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_check(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_check(input_ctx)
   ```
 
   <details>
@@ -3546,7 +3546,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
+- [`crypto.mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731)
 
   Derive the shared secret (TLS: Pre-Master Secret).
 
@@ -3556,7 +3556,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_derive_secret`](../../docs/core_catalog/bindings/crypto.lm2#L15731):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_derive_secret(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecjpake.c:759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-759)
@@ -3569,14 +3569,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035)
+- [`crypto.mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035)
 
   This clears an ECJPAKE context and frees any embedded data structure.
 
   **Call shape [`mbedtls_ecjpake_free`](../../docs/core_catalog/bindings/crypto.lm2#L22035):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_free(input_ctx)
   ```
 
   <details>
@@ -3598,14 +3598,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041)
+- [`crypto.mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041)
 
   Initialize an ECJPAKE context.
 
   **Call shape [`mbedtls_ecjpake_init`](../../docs/core_catalog/bindings/crypto.lm2#L22041):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecjpake_init(input_ctx)
   ```
 
   <details>
@@ -3625,7 +3625,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654)
+- [`crypto.mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654)
 
   Read and process the first round message (TLS: contents of the Client/ServerHello extension, excluding extension type and length bytes).
 
@@ -3635,7 +3635,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_read_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
+  crypto.mbedtls\mbedtls_ecjpake_read_round_one(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -3655,7 +3655,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665)
+- [`crypto.mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665)
 
   Read and process the second round message (TLS: contents of the Client/ServerKeyExchange).
 
@@ -3665,7 +3665,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_read_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15665):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
+  crypto.mbedtls\mbedtls_ecjpake_read_round_two(input_ctx input_buf input_len)
   ```
 
   <details>
@@ -3685,7 +3685,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113)
+- [`crypto.mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113)
 
   Checkup routine
 
@@ -3694,7 +3694,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10113):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ecjpake_self_test(input_verbose)
   ```
 
   **C implementation — source variants:** [ecjpake.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-831) · [ecjpake.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-1053)
@@ -3707,7 +3707,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680)
+- [`crypto.mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680)
 
   Set the point format for future reads and writes.
 
@@ -3718,7 +3718,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_set_point_format`](../../docs/core_catalog/bindings/crypto.lm2#L15680):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
+  crypto.mbedtls\mbedtls_ecjpake_set_point_format(input_ctx input_point_format)
   ```
 
   **C implementation:** [ecjpake.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-126)
@@ -3731,7 +3731,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705)
+- [`crypto.mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705)
 
   Set up an ECJPAKE context for use.
 
@@ -3741,7 +3741,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L15705):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
+  crypto.mbedtls\mbedtls_ecjpake_setup(input_ctx input_role input_hash input_curve input_secret input_len)
   ```
 
   <details>
@@ -3764,7 +3764,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747)
+- [`crypto.mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747)
 
   Generate and write the first round message (TLS: contents of the Client/ServerHello extension, excluding extension type and length bytes).
 
@@ -3774,7 +3774,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_write_round_one`](../../docs/core_catalog/bindings/crypto.lm2#L15747):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_round_one(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecjpake.c:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-529)
@@ -3787,7 +3787,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763)
+- [`crypto.mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763)
 
   Generate and write the second round message (TLS: contents of the Client/ServerKeyExchange).
 
@@ -3797,7 +3797,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_write_round_two`](../../docs/core_catalog/bindings/crypto.lm2#L15763):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_round_two(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecjpake.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-652)
@@ -3810,7 +3810,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779)
+- [`crypto.mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779)
 
   Write the shared key material to be passed to a Key Derivation Function as described in RFC8236.
 
@@ -3820,7 +3820,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`mbedtls_ecjpake_write_shared_key`](../../docs/core_catalog/bindings/crypto.lm2#L15779):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecjpake_write_shared_key(input_ctx input_buf input_len input_olen input_f_rng input_p_rng)
   ```
 
   **C implementation:** [ecjpake.c:793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fecjpake.c&lang=en#line-793)
@@ -3833,7 +3833,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107)
+- [`crypto.psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107)
 
   Get the cipher suite from given inputs.
 
@@ -3845,7 +3845,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_cipher_suite`](../../docs/core_catalog/bindings/crypto.lm2#L13107):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
+  crypto.mbedtls\psa_crypto_driver_pake_get_cipher_suite(input_inputs input_cipher_suite)
   ```
 
   **C implementation:** [psa_crypto.c:8747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8747)
@@ -3858,7 +3858,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165)
+- [`crypto.psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165)
 
   Get the password from given inputs.
 
@@ -3870,7 +3870,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_password`](../../docs/core_catalog/bindings/crypto.lm2#L13165):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
+  crypto.mbedtls\psa_crypto_driver_pake_get_password(input_inputs input_buffer input_buffer_size input_buffer_length)
   ```
 
   **C implementation:** [psa_crypto.c:8667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8667)
@@ -3883,7 +3883,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121)
+- [`crypto.psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121)
 
   Get the length of the password in bytes from given inputs.
 
@@ -3895,7 +3895,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_password_len`](../../docs/core_catalog/bindings/crypto.lm2#L13121):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_password_len(input_inputs input_password_len)
   ```
 
   **C implementation:** [psa_crypto.c:8654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8654)
@@ -3908,7 +3908,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183)
+- [`crypto.psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183)
 
   Get the peer id from given inputs.
 
@@ -3922,7 +3922,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_peer`](../../docs/core_catalog/bindings/crypto.lm2#L13183):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
+  crypto.mbedtls\psa_crypto_driver_pake_get_peer(input_inputs input_peer_id input_peer_id_size input_peer_id_length)
   ```
 
   **C implementation:** [psa_crypto.c:8729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8729)
@@ -3935,7 +3935,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134)
+- [`crypto.psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134)
 
   Get the length of the peer id in bytes from given inputs.
 
@@ -3947,7 +3947,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_peer_len`](../../docs/core_catalog/bindings/crypto.lm2#L13134):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(input_inputs input_peer_len)
   ```
 
   <a id="worked-capi_5a1d0cfd383b2367"></a>
@@ -3956,7 +3956,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   Call `psa_crypto_driver_pake_get_peer_len` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_crypto_driver_pake_get_peer_len(inputs peer_len)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3972,7 +3972,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201)
+- [`crypto.psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201)
 
   Get the user id from given inputs.
 
@@ -3986,7 +3986,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_user`](../../docs/core_catalog/bindings/crypto.lm2#L13201):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_user(input_inputs input_user_id input_user_id_size input_user_id_len)
   ```
 
   **C implementation:** [psa_crypto.c:8698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8698)
@@ -3999,7 +3999,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147)
+- [`crypto.psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147)
 
   Get the length of the user id in bytes from given inputs.
 
@@ -4011,7 +4011,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_crypto_driver_pake_get_user_len`](../../docs/core_catalog/bindings/crypto.lm2#L13147):**
 
   ```lm2
-  crypto\mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
+  crypto.mbedtls\psa_crypto_driver_pake_get_user_len(input_inputs input_user_len)
   ```
 
   **C implementation:** [psa_crypto.c:8685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-8685)
@@ -4024,7 +4024,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666)
+- [`crypto.psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666)
 
   Abort a PAKE operation.
 
@@ -4040,7 +4040,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22666):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_abort(input_operation)
+  crypto.mbedtls\psa_pake_abort(input_operation)
   ```
 
   <details>
@@ -4069,14 +4069,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841)
+- [`crypto.psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841)
 
   Return an initial value for a PAKE cipher suite object.
 
   **Call shape [`psa_pake_cipher_suite_init`](../../docs/core_catalog/bindings/crypto.lm2#L20841):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cipher_suite_init()
+  crypto.mbedtls\psa_pake_cipher_suite_init()
   ```
 
   **Implementation in header:** [crypto_extra.h:2129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2129) · [LMX adapter: crypto.lm2:20835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20835)
@@ -4089,7 +4089,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630)
+- [`crypto.psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630)
 
   Retrieve the PAKE algorithm from a PAKE cipher suite.
 
@@ -4098,7 +4098,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_cs_get_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L21630):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_algorithm(input_cipher_suite)
   ```
 
   **Implementation in header:** [crypto_extra.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2068) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21623)
@@ -4111,7 +4111,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671)
+- [`crypto.psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671)
 
   Retrieve the PAKE primitive bit-size from a PAKE cipher suite.
 
@@ -4120,7 +4120,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_cs_get_bits`](../../docs/core_catalog/bindings/crypto.lm2#L21671):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_bits(input_cipher_suite)
   ```
 
   **Implementation in header:** [crypto_extra.h:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2107) · [LMX adapter: crypto.lm2:21664](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21664)
@@ -4133,7 +4133,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
+- [`crypto.psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649)
 
   Retrieve the PAKE family from a PAKE cipher suite.
 
@@ -4142,7 +4142,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_cs_get_family`](../../docs/core_catalog/bindings/crypto.lm2#L21649):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_family(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_family(input_cipher_suite)
   ```
 
   **Implementation in header:** [crypto_extra.h:2101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2101) · [LMX adapter: crypto.lm2:21642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21642)
@@ -4155,7 +4155,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638)
+- [`crypto.psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638)
 
   Retrieve the hash algorithm from a PAKE cipher suite.
 
@@ -4166,7 +4166,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_cs_get_hash`](../../docs/core_catalog/bindings/crypto.lm2#L21638):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_hash(input_cipher_suite)
   ```
 
   **Implementation in header:** [crypto_extra.h:2113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2113) · [LMX adapter: crypto.lm2:21623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21623)
@@ -4179,7 +4179,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660)
+- [`crypto.psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660)
 
   Retrieve the primitive from a PAKE cipher suite.
 
@@ -4188,7 +4188,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_cs_get_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L21660):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
+  crypto.mbedtls\psa_pake_cs_get_primitive(input_cipher_suite)
   ```
 
   **Implementation in header:** [crypto_extra.h:2085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2085) · [LMX adapter: crypto.lm2:21653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-21653)
@@ -4201,14 +4201,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630)
+- [`crypto.psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630)
 
   Declare the PAKE algorithm for the cipher suite.
 
   **Call shape [`psa_pake_cs_set_algorithm`](../../docs/core_catalog/bindings/crypto.lm2#L19630):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
+  crypto.mbedtls\psa_pake_cs_set_algorithm(input_cipher_suite input_algorithm)
   ```
 
   <details>
@@ -4233,14 +4233,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642)
+- [`crypto.psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642)
 
   Declare the hash algorithm for a PAKE cipher suite.
 
   **Call shape [`psa_pake_cs_set_hash`](../../docs/core_catalog/bindings/crypto.lm2#L19642):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
+  crypto.mbedtls\psa_pake_cs_set_hash(input_cipher_suite input_hash)
   ```
 
   <details>
@@ -4267,14 +4267,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655)
+- [`crypto.psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655)
 
   Declare the primitive for a PAKE cipher suite.
 
   **Call shape [`psa_pake_cs_set_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L19655):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
+  crypto.mbedtls\psa_pake_cs_set_primitive(input_cipher_suite input_primitive)
   ```
 
   <details>
@@ -4298,7 +4298,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852)
+- [`crypto.psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852)
 
   Get implicitly confirmed shared secret from a PAKE.
 
@@ -4330,7 +4330,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_get_implicit_key`](../../docs/core_catalog/bindings/crypto.lm2#L19852):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_get_implicit_key(input_operation input_output)
+  crypto.mbedtls\psa_pake_get_implicit_key(input_operation input_output)
   ```
 
   <details>
@@ -4374,7 +4374,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776)
+- [`crypto.psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776)
 
   Provide input for a step of a password-authenticated key exchange.
 
@@ -4401,7 +4401,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_input`](../../docs/core_catalog/bindings/crypto.lm2#L19776):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
+  crypto.mbedtls\psa_pake_input(input_operation input_step input_input input_input_length)
   ```
 
   <details>
@@ -4440,14 +4440,14 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850)
+- [`crypto.psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850)
 
   Return an initial value for a PAKE operation object.
 
   **Call shape [`psa_pake_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20850):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_operation_init()
+  crypto.mbedtls\psa_pake_operation_init()
   ```
 
   **Implementation in header:** [crypto_extra.h:2135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_extra.h&lang=en#line-2135) · [LMX adapter: crypto.lm2:20844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20844)
@@ -4460,7 +4460,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805)
+- [`crypto.psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805)
 
   Get output for a step of a password-authenticated key exchange.
 
@@ -4488,7 +4488,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_output`](../../docs/core_catalog/bindings/crypto.lm2#L19805):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_pake_output(input_operation input_step input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -4527,7 +4527,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728)
+- [`crypto.psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728)
 
   Set the password for a password-authenticated key exchange from key ID.
 
@@ -4557,7 +4557,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_set_password_key`](../../docs/core_catalog/bindings/crypto.lm2#L19728):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_password_key(input_operation input_password)
+  crypto.mbedtls\psa_pake_set_password_key(input_operation input_password)
   ```
 
   <details>
@@ -4581,7 +4581,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679)
+- [`crypto.psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679)
 
   Set the peer ID for a password-authenticated key exchange.
 
@@ -4603,7 +4603,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_set_peer`](../../docs/core_catalog/bindings/crypto.lm2#L19679):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
+  crypto.mbedtls\psa_pake_set_peer(input_operation input_peer_id input_peer_id_len)
   ```
 
   <details>
@@ -4637,7 +4637,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750)
+- [`crypto.psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750)
 
   Set the application role for a password-authenticated key exchange.
 
@@ -4658,7 +4658,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_set_role`](../../docs/core_catalog/bindings/crypto.lm2#L19750):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_role(input_operation input_role)
+  crypto.mbedtls\psa_pake_set_role(input_operation input_role)
   ```
 
   <details>
@@ -4685,7 +4685,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
+- [`crypto.psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701)
 
   Set the user ID for a password-authenticated key exchange.
 
@@ -4706,7 +4706,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_set_user`](../../docs/core_catalog/bindings/crypto.lm2#L19701):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
+  crypto.mbedtls\psa_pake_set_user(input_operation input_user_id input_user_id_len)
   ```
 
   <details>
@@ -4740,7 +4740,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828)
+- [`crypto.psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828)
 
   Set the session information for a password-authenticated key exchange.
 
@@ -4766,7 +4766,7 @@ PAKE state connects the password, peer roles and the sequence of input and outpu
   **Call shape [`psa_pake_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19828):**
 
   ```lm2
-  crypto\mbedtls\psa_pake_setup(input_operation input_cipher_suite)
+  crypto.mbedtls\psa_pake_setup(input_operation input_cipher_suite)
   ```
 
   <details>
@@ -4840,7 +4840,7 @@ These families derive key material according to the parameters of their format a
 | `oid`, `pbe_params`, `data`, `datalen`, `len`, `output`, `output_size`, `output_len` | PBE takes algorithm parameters and input bytes; output has an explicit capacity, and output_len receives the written length. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180)
+- [`crypto.mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180)
 
   Translate PKCS#12 PBE algorithm OID into md_type and cipher_type
 
@@ -4849,7 +4849,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_oid_get_pkcs12_pbe_alg`](../../docs/core_catalog/bindings/crypto.lm2#L12180):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
+  crypto.mbedtls\mbedtls_oid_get_pkcs12_pbe_alg(input_oid input_md_alg input_cipher_alg)
   ```
 
   **Macro-generated implementation:** [oid.c:912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-912) · [macro body: oid.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=en#line-95)
@@ -4862,7 +4862,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599)
+- [`crypto.mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599)
 
   The PKCS#12 derivation function uses a password and a salt to produce pseudo-random bits for a particular "purpose".
 
@@ -4871,7 +4871,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs12_derivation`](../../docs/core_catalog/bindings/crypto.lm2#L20599):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
+  crypto.mbedtls\mbedtls_pkcs12_derivation(input_data input_datalen input_pwd input_pwdlen input_salt input_saltlen input_mbedtls_md input_id input_iterations)
   ```
 
   <details>
@@ -4895,7 +4895,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
+- [`crypto.mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975)
 
   PKCS12 Password Based function (encryption / decryption) for cipher-based and mbedtls_md-based PBE's
 
@@ -4904,7 +4904,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs12_pbe`](../../docs/core_catalog/bindings/crypto.lm2#L13975):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
+  crypto.mbedtls\mbedtls_pkcs12_pbe(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output)
   ```
 
   <details>
@@ -4945,7 +4945,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945)
+- [`crypto.mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945)
 
   PKCS12 Password Based function (encryption / decryption) for cipher-based and mbedtls_md-based PBE's
 
@@ -4954,7 +4954,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs12_pbe_ext`](../../docs/core_catalog/bindings/crypto.lm2#L13945):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_pkcs12_pbe_ext(input_pbe_params input_mode input_cipher_type input_md_type input_pwd input_pwdlen input_data input_len input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -4985,7 +4985,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055)
+- [`crypto.mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055)
 
   PKCS#5 PBES2 function
 
@@ -4994,7 +4994,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs5_pbes2`](../../docs/core_catalog/bindings/crypto.lm2#L12055):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbes2(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output)
   ```
 
   <details>
@@ -5034,7 +5034,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086)
+- [`crypto.mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086)
 
   PKCS#5 PBES2 function
 
@@ -5043,7 +5043,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs5_pbes2_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12086):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_pkcs5_pbes2_ext(input_pbe_params input_mode input_pwd input_pwdlen input_data input_datalen input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -5073,7 +5073,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835)
+- [`crypto.mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835)
 
   PKCS#5 PBKDF2 using HMAC
 
@@ -5082,7 +5082,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs5_pbkdf2_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L16835):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac(input_ctx input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   <details>
@@ -5102,7 +5102,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933)
+- [`crypto.mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933)
 
   PKCS#5 PBKDF2 using HMAC without using the HMAC context
 
@@ -5111,7 +5111,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs5_pbkdf2_hmac_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10933):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
+  crypto.mbedtls\mbedtls_pkcs5_pbkdf2_hmac_ext(input_md_type input_password input_plen input_salt input_slen input_iteration_count input_key_length input_output)
   ```
 
   **C implementation:** [pkcs5.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkcs5.c&lang=en#line-369)
@@ -5124,7 +5124,7 @@ These families derive key material according to the parameters of their format a
 
   [Explore: Where keys come from and why security needs special randomness](../read.html?doc=html/reading/keys-randomness.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169)
+- [`crypto.mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169)
 
   Checkup routine
 
@@ -5133,7 +5133,7 @@ These families derive key material according to the parameters of their format a
   **Call shape [`mbedtls_pkcs5_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10169):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs5_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_pkcs5_self_test(input_verbose)
   ```
 
   <a id="worked-capi_b472d17fc095f685"></a>
@@ -5144,7 +5144,7 @@ These families derive key material according to the parameters of their format a
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_pkcs5_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_pkcs5_self_test(verbose)
       passed := status = 0
   ```
 

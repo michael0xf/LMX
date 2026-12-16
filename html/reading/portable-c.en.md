@@ -1,102 +1,6 @@
 <details>
-<summary>Related materials (374)</summary>
+<summary>Related materials (278)</summary>
 
-- [LMX adapter: document.lm2:22716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22716)
-- [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
-- [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
-- [LMX adapter: hash.lm2:551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-551)
-- [LMX adapter: hash.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-565)
-- [LMX adapter: os.lm2:11304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11304)
-- [LMX adapter: os.lm2:11504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11504)
-- [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
-- [LMX adapter: os.lm2:13002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13002)
-- [LMX adapter: os.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13032)
-- [LMX adapter: os.lm2:13166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13166)
-- [LMX adapter: os.lm2:13177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13177)
-- [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900)
-- [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
-- [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
-- [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
-- [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069)
-- [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
-- [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
-- [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
-- [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
-- [LMX adapter: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2126)
-- [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
-- [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
-- [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163)
-- [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
-- [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
-- [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
-- [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
-- [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
-- [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
-- [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
-- [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
-- [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
-- [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
-- [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
-- [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
-- [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
-- [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
-- [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
-- [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
-- [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
-- [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
-- [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
-- [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
-- [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
-- [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
-- [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595)
-- [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
-- [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
-- [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
-- [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
-- [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
-- [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
-- [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
-- [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753)
-- [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
-- [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
-- [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
-- [LMX adapter: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2788)
-- [LMX adapter: os.lm2:4633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4633)
-- [LMX adapter: os.lm2:4758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4758)
-- [LMX adapter: os.lm2:4769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4769)
-- [LMX adapter: os.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4784)
-- [LMX adapter: os.lm2:4940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4940)
-- [LMX adapter: os.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4971)
-- [LMX adapter: os.lm2:4996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4996)
-- [LMX adapter: os.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5069)
-- [LMX adapter: random.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-310)
-- [LMX adapter: random.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-323)
-- [LMX adapter: random.lm2:336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-336)
-- [LMX adapter: random.lm2:349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-349)
-- [LMX adapter: random.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-358)
-- [LMX adapter: random.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-372)
-- [LMX adapter: random.lm2:381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-381)
-- [LMX adapter: seq.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2340)
-- [LMX adapter: seq.lm2:2355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2355)
-- [LMX adapter: seq.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2367)
-- [LMX adapter: seq.lm2:2379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2379)
-- [LMX adapter: seq.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2391)
-- [LMX description: bundles\_extra\_gb.lmx:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-391)
-- [LMX description: bundles\_extra\_gb.lmx:424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-424)
-- [LMX description: bundles\_extra\_gb.lmx:492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-492)
-- [LMX description: bundles\_extra\_gb.lmx:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-562)
-- [LMX description: bundles\_extra\_gb.lmx:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-578)
-- [LMX description: bundles\_extra\_gb.lmx:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-579)
-- [LMX description: bundles\_extra\_gb.lmx:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-615)
-- [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
-- [LMX adapter: text.lm2:3265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3265)
-- [LMX adapter: text.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3482)
-- [LMX adapter: text.lm2:3498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3498)
-- [LMX adapter: text.lm2:9713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9713)
-- [LMX adapter: text.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9739)
-- [LMX adapter: text.lm2:9751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9751)
-- [LMX adapter: text.lm2:9765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9765)
-- [LMX adapter: text.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9787)
 - [C source: gb.h:1010 (gb: gb\_sync\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1010)
 - [C source: gb.h:1012 (gb: gb\_sync\_set\_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1012)
 - [C source: gb.h:1013 (gb: gb\_sync\_release)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1013)
@@ -466,12 +370,10 @@ A C string ends with a NUL byte: it marks the end of the text but also occupies 
 word points to the C string “orbit”: five ASCII bytes followed by a NUL byte.
 
 ```lmx
-text\ea_libc\lmx_ea_strlen(word)
+text.ea_libc\lmx_ea_strlen(word)
 ```
 
 The length is 5 although the buffer occupies at least 6 bytes. This operation does not count Unicode graphemes, the characters perceived by a reader.
-
-Example and operations: [text\\ea\_libc\\lmx\_ea\_strlen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1413).
 
 <a id="reading-figure-4"></a>
 
@@ -486,12 +388,10 @@ The terminator is stored but excluded from the five counted bytes.
 src points to the first four bytes ABCD; dst points one byte later in the same writable buffer ABCDE.
 
 ```lmx
-os\memory\ea_libc\lmx_ea_memmove(dst src 4)
+os.memory\ea_libc\lmx_ea_memmove(dst src 4)
 ```
 
 The five bytes become AABCD. memmove permits overlap; both regions must still stay inside live storage.
-
-Example and operations: [os\\memory\\ea\_libc\\lmx\_ea\_memmove](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4587).
 
 <a id="reading-figure-5"></a>
 
@@ -501,7 +401,7 @@ The original four bytes are copied; the result must not become AAAAA.
 
 ## An interface travels with its conditions
 
-C11 identifies a language and standard-library revision; APR, the Apache Portable Runtime, separately abstracts operating-system differences. Header-only means implementation is distributed in included headers, not that build rules disappear. None makes a pointer a self-checking array. An LMX adapter exposes familiar C operations, while lifetimes, valid lengths and the release function still come from each operation’s contract.
+C11 identifies a language and standard-library revision; APR, the Apache Portable Runtime, separately abstracts operating-system differences. Header-only means implementation is distributed in included headers, not that build rules disappear. None makes a pointer a self-checking array. LMX can call familiar C operations; lifetimes, valid lengths and the release function still come from each operation’s contract.
 
 <a id="reading-example-portable-c-prefix"></a>
 
@@ -510,12 +410,10 @@ C11 identifies a language and standard-library revision; APR, the Apache Portabl
 first and second are the C strings “orbit” and “orbital”. Compare only their first five bytes.
 
 ```lmx
-text\ea_libc\lmx_ea_strncmp(first second 5)
+text.ea_libc\lmx_ea_strncmp(first second 5)
 ```
 
 A result of 0 means the selected prefixes agree. The complete strings differ: the limit n is part of the question being asked.
-
-Example and operations: [text\\ea\_libc\\lmx\_ea\_strncmp](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-1511).
 
 <a id="reading-figure-6"></a>
 
@@ -2122,104 +2020,8 @@ Sources, translations and rights
 3. GNU C Library — String Length — [The strlen function returns the length of the…](https://sourceware.org/glibc/manual/latest/html_node/String-Length.html#:~:text=The%20strlen%20function%20returns%20the%20length%20of%20the%20string%20s%20in%20bytes.).
 
 <details>
-<summary>Related materials (374)</summary>
+<summary>Related materials (278)</summary>
 
-- [LMX adapter: document.lm2:22716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-22716)
-- [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-484)
-- [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-521)
-- [LMX adapter: hash.lm2:551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-551)
-- [LMX adapter: hash.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=en#line-565)
-- [LMX adapter: os.lm2:11304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11304)
-- [LMX adapter: os.lm2:11504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11504)
-- [LMX adapter: os.lm2:11513](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-11513)
-- [LMX adapter: os.lm2:13002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13002)
-- [LMX adapter: os.lm2:13032](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13032)
-- [LMX adapter: os.lm2:13166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13166)
-- [LMX adapter: os.lm2:13177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13177)
-- [LMX adapter: os.lm2:13900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-13900)
-- [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
-- [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
-- [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
-- [LMX adapter: os.lm2:2069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2069)
-- [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
-- [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
-- [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
-- [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
-- [LMX adapter: os.lm2:2126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2126)
-- [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
-- [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
-- [LMX adapter: os.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2163)
-- [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
-- [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
-- [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
-- [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
-- [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
-- [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
-- [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
-- [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
-- [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
-- [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
-- [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
-- [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
-- [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
-- [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
-- [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
-- [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
-- [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
-- [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
-- [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
-- [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
-- [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
-- [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
-- [LMX adapter: os.lm2:2595](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2595)
-- [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
-- [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
-- [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
-- [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
-- [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
-- [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
-- [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
-- [LMX adapter: os.lm2:2753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2753)
-- [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
-- [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
-- [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
-- [LMX adapter: os.lm2:2788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2788)
-- [LMX adapter: os.lm2:4633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4633)
-- [LMX adapter: os.lm2:4758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4758)
-- [LMX adapter: os.lm2:4769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4769)
-- [LMX adapter: os.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4784)
-- [LMX adapter: os.lm2:4940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4940)
-- [LMX adapter: os.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4971)
-- [LMX adapter: os.lm2:4996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-4996)
-- [LMX adapter: os.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-5069)
-- [LMX adapter: random.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-310)
-- [LMX adapter: random.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-323)
-- [LMX adapter: random.lm2:336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-336)
-- [LMX adapter: random.lm2:349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-349)
-- [LMX adapter: random.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-358)
-- [LMX adapter: random.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-372)
-- [LMX adapter: random.lm2:381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-381)
-- [LMX adapter: seq.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2340)
-- [LMX adapter: seq.lm2:2355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2355)
-- [LMX adapter: seq.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2367)
-- [LMX adapter: seq.lm2:2379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2379)
-- [LMX adapter: seq.lm2:2391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=en#line-2391)
-- [LMX description: bundles\_extra\_gb.lmx:391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-391)
-- [LMX description: bundles\_extra\_gb.lmx:424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-424)
-- [LMX description: bundles\_extra\_gb.lmx:492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-492)
-- [LMX description: bundles\_extra\_gb.lmx:562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-562)
-- [LMX description: bundles\_extra\_gb.lmx:578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-578)
-- [LMX description: bundles\_extra\_gb.lmx:579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-579)
-- [LMX description: bundles\_extra\_gb.lmx:615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fbundles_extra_gb.lmx&lang=en#line-615)
-- [LMX adapter: text.lm2:3248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3248)
-- [LMX adapter: text.lm2:3265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3265)
-- [LMX adapter: text.lm2:3482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3482)
-- [LMX adapter: text.lm2:3498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-3498)
-- [LMX adapter: text.lm2:9713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9713)
-- [LMX adapter: text.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9739)
-- [LMX adapter: text.lm2:9751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9751)
-- [LMX adapter: text.lm2:9765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9765)
-- [LMX adapter: text.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9787)
 - [C source: gb.h:1010 (gb: gb\_sync\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1010)
 - [C source: gb.h:1012 (gb: gb\_sync\_set\_target)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1012)
 - [C source: gb.h:1013 (gb: gb\_sync\_release)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1013)

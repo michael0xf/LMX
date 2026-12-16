@@ -6,7 +6,7 @@ Conversion and formatting — the decNumber and mpdecimal libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\decimal`.
+Group: `number.decimal`.
 
 Choose source and destination representations: text, an integer, an encoded decimal format or a value with configurable precision. Output-buffer size and rounding context belong to the selected conversion.
 
@@ -27,12 +27,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 | `arg1` | Context whose rounding mode or status is read/modified. |
 | `arg2` | New rounding mode, status flags or their text name, as specified by `Set*`. |
 
-- [`number\decimal\decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286)
+- [`number.decimal\decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286)
 
   **Call shape [`decContextGetRounding`](../../docs/core_catalog/bindings/number.lm2#L6286):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetRounding(input_arg1)
+  number.decimal\decnumber\decContextGetRounding(input_arg1)
   ```
 
   **C implementation:** [decContext.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-137)
@@ -45,12 +45,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295)
+- [`number.decimal\decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295)
 
   **Call shape [`decContextGetStatus`](../../docs/core_catalog/bindings/number.lm2#L6295):**
 
   ```lm2
-  number\decimal\decnumber\decContextGetStatus(input_arg1)
+  number.decimal\decnumber\decContextGetStatus(input_arg1)
   ```
 
   **C implementation:** [decContext.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-149)
@@ -63,12 +63,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187)
+- [`number.decimal\decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187)
 
   **Call shape [`decContextSetRounding`](../../docs/core_catalog/bindings/number.lm2#L4187):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decContext.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-195)
@@ -81,12 +81,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222)
+- [`number.decimal\decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222)
 
   **Call shape [`decContextSetStatus`](../../docs/core_catalog/bindings/number.lm2#L4222):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decContext.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-211)
@@ -99,12 +99,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169)
+- [`number.decimal\decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169)
 
   **Call shape [`decContextSetStatusFromString`](../../docs/core_catalog/bindings/number.lm2#L4169):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decContext.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-230)
@@ -117,12 +117,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175)
+- [`number.decimal\decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175)
 
   **Call shape [`decContextSetStatusFromStringQuiet`](../../docs/core_catalog/bindings/number.lm2#L4175):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decContext.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-281)
@@ -135,12 +135,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
+- [`number.decimal\decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230)
 
   **Call shape [`decContextSetStatusQuiet`](../../docs/core_catalog/bindings/number.lm2#L4230):**
 
   ```lm2
-  number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
+  number.decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decContext.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-327)
@@ -153,12 +153,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966)
+- [`number.decimal\decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966)
 
   **Call shape [`decContextStatusToString`](../../docs/core_catalog/bindings/number.lm2#L5966):**
 
   ```lm2
-  number\decimal\decnumber\decContextStatusToString(input_arg1)
+  number.decimal\decnumber\decContextStatusToString(input_arg1)
   ```
 
   **C implementation:** [decContext.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-339)
@@ -171,12 +171,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362)
+- [`number.decimal\decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362)
 
   **Call shape [`decContextTestEndian`](../../docs/core_catalog/bindings/number.lm2#L6362):**
 
   ```lm2
-  number\decimal\decnumber\decContextTestEndian(input_arg1)
+  number.decimal\decnumber\decContextTestEndian(input_arg1)
   ```
 
   <a id="worked-capi_ccd6f7c45cce979e"></a>
@@ -185,7 +185,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   Compare the result of `decContextTestEndian` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :int32_t number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+  observed :int32_t number.decimal\decnumber\decContextTestEndian(inputUint8T1)
   matches :int (observed = expected)
   ```
 
@@ -209,12 +209,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 | `arg1`, `arg2` | For `From*`, `arg1` is the destination number and `arg2` the source string/number. In `ToString`/`ToEngString`, `arg1` is the input number and `arg2` the output text buffer. |
 | `arg3`, `arg4` | Additional representation parameters: context/rounding or a digit array for BCD/packed forms, according to the exact adapter signature. |
 
-- [`number\decimal\decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986)
+- [`number.decimal\decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986)
 
   **Call shape [`decDoubleClassString`](../../docs/core_catalog/bindings/number.lm2#L5986):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleClassString(input_arg1)
+  number.decimal\decnumber\decDoubleClassString(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:1653 (decFloatClassString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
@@ -227,14 +227,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353)
+- [`number.decimal\decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353)
 
   Utilities and conversions, extractors, etc.)
 
   **Call shape [`decDoubleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L4353):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -247,12 +247,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305)
+- [`number.decimal\decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305)
 
   **Call shape [`decDoubleFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4305):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
@@ -265,12 +265,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323)
+- [`number.decimal\decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323)
 
   **Call shape [`decDoubleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L4323):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -283,12 +283,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333)
+- [`number.decimal\decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333)
 
   **Call shape [`decDoubleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L4333):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -301,12 +301,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278)
+- [`number.decimal\decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278)
 
   **Call shape [`decDoubleFromString`](../../docs/core_catalog/bindings/number.lm2#L4278):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -319,12 +319,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737)
+- [`number.decimal\decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737)
 
   **Call shape [`decDoubleFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L4737):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
@@ -337,12 +337,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711)
+- [`number.decimal\decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711)
 
   **Call shape [`decDoubleFromWider`](../../docs/core_catalog/bindings/number.lm2#L4711):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
@@ -355,12 +355,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790)
+- [`number.decimal\decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790)
 
   **Call shape [`decDoubleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3790):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -373,12 +373,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005)
+- [`number.decimal\decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005)
 
   **Call shape [`decDoubleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6005):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleGetExponent(input_arg1)
+  number.decimal\decnumber\decDoubleGetExponent(input_arg1)
   ```
 
   **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -391,12 +391,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293)
+- [`number.decimal\decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293)
 
   **Call shape [`decDoubleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4293):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -409,12 +409,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725)
+- [`number.decimal\decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725)
 
   **Call shape [`decDoubleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L4725):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -427,12 +427,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672)
+- [`number.decimal\decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672)
 
   **Call shape [`decDoubleShow`](../../docs/core_catalog/bindings/number.lm2#L3672):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -445,12 +445,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767)
+- [`number.decimal\decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767)
 
   **Call shape [`decDoubleToBCD`](../../docs/core_catalog/bindings/number.lm2#L3767):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -463,12 +463,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684)
+- [`number.decimal\decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684)
 
   **Call shape [`decDoubleToEngString`](../../docs/core_catalog/bindings/number.lm2#L3684):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -481,12 +481,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706)
+- [`number.decimal\decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706)
 
   **Call shape [`decDoubleToInt32`](../../docs/core_catalog/bindings/number.lm2#L3706):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
@@ -499,12 +499,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715)
+- [`number.decimal\decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715)
 
   **Call shape [`decDoubleToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3715):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
@@ -517,12 +517,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679)
+- [`number.decimal\decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679)
 
   **Call shape [`decDoubleToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L4679):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
@@ -535,12 +535,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697)
+- [`number.decimal\decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697)
 
   **Call shape [`decDoubleToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L4697):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
@@ -553,12 +553,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777)
+- [`number.decimal\decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777)
 
   **Call shape [`decDoubleToPacked`](../../docs/core_catalog/bindings/number.lm2#L3777):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -571,12 +571,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690)
+- [`number.decimal\decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690)
 
   **Call shape [`decDoubleToString`](../../docs/core_catalog/bindings/number.lm2#L3690):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -589,12 +589,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730)
+- [`number.decimal\decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730)
 
   **Call shape [`decDoubleToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3730):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
@@ -607,12 +607,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739)
+- [`number.decimal\decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739)
 
   **Call shape [`decDoubleToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3739):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
@@ -625,12 +625,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751)
+- [`number.decimal\decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751)
 
   **Call shape [`decDoubleToWider`](../../docs/core_catalog/bindings/number.lm2#L3751):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1714 (decFloatToWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
@@ -643,14 +643,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903)
+- [`number.decimal\decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903)
 
   decNumber conversions
 
   **Call shape [`decimal64FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5903):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal64.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-80)
@@ -663,14 +663,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887)
+- [`number.decimal\decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887)
 
   String conversions
 
   **Call shape [`decimal64FromString`](../../docs/core_catalog/bindings/number.lm2#L5887):**
 
   ```lm2
-  number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal64.c:439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-439)
@@ -683,12 +683,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139)
+- [`number.decimal\decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139)
 
   **Call shape [`decimal64ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4139):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal64.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-285)
@@ -701,12 +701,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157)
+- [`number.decimal\decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157)
 
   **Call shape [`decimal64ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4157):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_2a15a16da9f5038a"></a>
@@ -715,7 +715,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal64ToNumber` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -731,12 +731,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145)
+- [`number.decimal\decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145)
 
   **Call shape [`decimal64ToString`](../../docs/core_catalog/bindings/number.lm2#L4145):**
 
   ```lm2
-  number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal64.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-292)
@@ -761,12 +761,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 | `ctx` | Context defining decimal precision, rounding and exponent range. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632)
+- [`number.decimal\decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632)
 
   **Call shape [`decNumberClassToString`](../../docs/core_catalog/bindings/number.lm2#L3632):**
 
   ```lm2
-  number\decimal\decnumber\decNumberClassToString(input_arg1)
+  number.decimal\decnumber\decNumberClassToString(input_arg1)
   ```
 
   **C implementation:** [decNumber.c:3325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3325)
@@ -779,14 +779,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780)
+- [`number.decimal\decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780)
 
   Conversions
 
   **Call shape [`decNumberFromInt32`](../../docs/core_catalog/bindings/number.lm2#L4780):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-334)
@@ -799,12 +799,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753)
+- [`number.decimal\decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753)
 
   **Call shape [`decNumberFromString`](../../docs/core_catalog/bindings/number.lm2#L4753):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-478)
@@ -817,12 +817,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214)
+- [`number.decimal\decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214)
 
   **Call shape [`decNumberFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5214):**
 
   ```lm2
-  number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-347)
@@ -835,12 +835,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870)
+- [`number.decimal\decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870)
 
   **Call shape [`decNumberGetBCD`](../../docs/core_catalog/bindings/number.lm2#L3870):**
 
   ```lm2
-  number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3455)
@@ -853,12 +853,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767)
+- [`number.decimal\decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767)
 
   **Call shape [`decNumberSetBCD`](../../docs/core_catalog/bindings/number.lm2#L4767):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:3489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3489)
@@ -871,12 +871,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802)
+- [`number.decimal\decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802)
 
   **Call shape [`decNumberToEngString`](../../docs/core_catalog/bindings/number.lm2#L3802):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-453)
@@ -889,12 +889,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846)
+- [`number.decimal\decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846)
 
   **Call shape [`decNumberToInt32`](../../docs/core_catalog/bindings/number.lm2#L3846):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-369)
@@ -907,12 +907,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194)
+- [`number.decimal\decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194)
 
   **Call shape [`decNumberToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5194):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3176)
@@ -925,12 +925,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202)
+- [`number.decimal\decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202)
 
   **Call shape [`decNumberToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5202):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:3206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3206)
@@ -943,12 +943,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808)
+- [`number.decimal\decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808)
 
   **Call shape [`decNumberToString`](../../docs/core_catalog/bindings/number.lm2#L3808):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-448)
@@ -961,12 +961,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858)
+- [`number.decimal\decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858)
 
   **Call shape [`decNumberToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3858):**
 
   ```lm2
-  number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-405)
@@ -979,14 +979,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
+- [`number.decimal\decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932)
 
   Conversions
 
   **Call shape [`decPackedFromNumber`](../../docs/core_catalog/bindings/number.lm2#L5932):**
 
   ```lm2
-  number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decPacked.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-59)
@@ -999,12 +999,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649)
+- [`number.decimal\decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649)
 
   **Call shape [`decPackedToNumber`](../../docs/core_catalog/bindings/number.lm2#L3649):**
 
   ```lm2
-  number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decPacked.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-147)
@@ -1017,14 +1017,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661)
+- [`number.decimal\decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661)
 
   Private generic (utility) routine
 
   **Call shape [`decShowNum`](../../docs/core_catalog/bindings/number.lm2#L3661):**
 
   ```lm2
-  number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
+  number.decimal\decnumber\decShowNum(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1784)
@@ -1037,12 +1037,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708)
+- [`number.decimal\as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708)
 
   **Call shape [`mpd_as_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10708):**
 
   ```lm2
-  number\decimal\mpdecimal\as_uint128_triple(input_a)
+  number.decimal\mpdecimal\as_uint128_triple(input_a)
   ```
 
   **C implementation:** [mpdecimal.c:9140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-9140)
@@ -1055,14 +1055,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527)
+- [`number.decimal\digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527)
 
   coefficient size needed to store 'digits'
 
   **Call shape [`mpd_digits_to_size`](../../docs/core_catalog/bindings/number.lm2#L10527):**
 
   ```lm2
-  number\decimal\mpdecimal\digits_to_size(input_digits)
+  number.decimal\mpdecimal\digits_to_size(input_digits)
   ```
 
   <a id="worked-capi_d2ebf9001f6855f8"></a>
@@ -1072,10 +1072,10 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   ```lm2
   ReadDigitsToSize:
-      digits :number\decimal\mpdecimal\mpd_ssize_t
-      return: number\decimal\mpdecimal\mpd_ssize_t
+      digits :number.decimal\mpdecimal\mpd_ssize_t
+      return: number.decimal\mpdecimal\mpd_ssize_t
       run:
-          return: number\decimal\mpdecimal\digits_to_size(digits)
+          return: number.decimal\mpdecimal\digits_to_size(digits)
   ```
 
   Calling `run` yields a `mpd_ssize_t` value that another method of the same input type can receive.
@@ -1097,12 +1097,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416)
+- [`number.decimal\export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416)
 
   **Call shape [`mpd_export_u16`](../../docs/core_catalog/bindings/number.lm2#L10416):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
+  number.decimal\mpdecimal\export_u16(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-66)
@@ -1115,12 +1115,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461)
+- [`number.decimal\export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461)
 
   **Call shape [`mpd_export_u32`](../../docs/core_catalog/bindings/number.lm2#L10461):**
 
   ```lm2
-  number\decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
+  number.decimal\mpdecimal\export_u32(input_rdata input_rlen input_base input_src input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-77)
@@ -1133,14 +1133,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6973)
+- [`number.decimal\format`](../../docs/core_catalog/bindings/number.lm2#L6973)
 
   Signaling wrappers for the quiet functions in mpdecimal.c.
 
   **Call shape [`mpd_format`](../../docs/core_catalog/bindings/number.lm2#L6973):**
 
   ```lm2
-  number\decimal\mpdecimal\format(input_dec input_fmt input_ctx)
+  number.decimal\mpdecimal\format(input_dec input_fmt input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-38)
@@ -1153,14 +1153,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6873)
+- [`number.decimal\fprint`](../../docs/core_catalog/bindings/number.lm2#L6873)
 
   output to a file
 
   **Call shape [`mpd_fprint`](../../docs/core_catalog/bindings/number.lm2#L6873):**
 
   ```lm2
-  number\decimal\mpdecimal\fprint(input_file input_dec)
+  number.decimal\mpdecimal\fprint(input_file input_dec)
   ```
 
   <details>
@@ -1180,12 +1180,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117)
+- [`number.decimal\from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117)
 
   **Call shape [`mpd_from_uint128_triple`](../../docs/core_catalog/bindings/number.lm2#L10117):**
 
   ```lm2
-  number\decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
+  number.decimal\mpdecimal\from_uint128_triple(input_result input_triple input_status)
   ```
 
   **C implementation:** [mpdecimal.c:8916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8916)
@@ -1198,12 +1198,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101)
+- [`number.decimal\get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101)
 
   **Call shape [`mpd_get_i32`](../../docs/core_catalog/bindings/number.lm2#L7101):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i32(input_a input_ctx)
+  number.decimal\mpdecimal\get_i32(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-254)
@@ -1216,12 +1216,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114)
+- [`number.decimal\get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114)
 
   **Call shape [`mpd_get_i64`](../../docs/core_catalog/bindings/number.lm2#L7114):**
 
   ```lm2
-  number\decimal\mpdecimal\get_i64(input_a input_ctx)
+  number.decimal\mpdecimal\get_i64(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-266)
@@ -1234,14 +1234,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128)
+- [`number.decimal\get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128)
 
   convert mpd to signed integer
 
   **Call shape [`mpd_get_ssize`](../../docs/core_catalog/bindings/number.lm2#L7128):**
 
   ```lm2
-  number\decimal\mpdecimal\get_ssize(input_a input_ctx)
+  number.decimal\mpdecimal\get_ssize(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-243)
@@ -1254,12 +1254,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163)
+- [`number.decimal\get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163)
 
   **Call shape [`mpd_get_u32`](../../docs/core_catalog/bindings/number.lm2#L7163):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u32(input_a input_ctx)
+  number.decimal\mpdecimal\get_u32(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-300)
@@ -1272,12 +1272,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176)
+- [`number.decimal\get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176)
 
   **Call shape [`mpd_get_u64`](../../docs/core_catalog/bindings/number.lm2#L7176):**
 
   ```lm2
-  number\decimal\mpdecimal\get_u64(input_a input_ctx)
+  number.decimal\mpdecimal\get_u64(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-312)
@@ -1290,12 +1290,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150)
+- [`number.decimal\get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150)
 
   **Call shape [`mpd_get_uint`](../../docs/core_catalog/bindings/number.lm2#L7150):**
 
   ```lm2
-  number\decimal\mpdecimal\get_uint(input_a input_ctx)
+  number.decimal\mpdecimal\get_uint(input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-278)
@@ -1308,12 +1308,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633)
+- [`number.decimal\getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633)
 
   **Call shape [`mpd_getclamp`](../../docs/core_catalog/bindings/number.lm2#L10633):**
 
   ```lm2
-  number\decimal\mpdecimal\getclamp(input_ctx)
+  number.decimal\mpdecimal\getclamp(input_ctx)
   ```
 
   **C implementation:** [context.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-184)
@@ -1326,12 +1326,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10639)
+- [`number.decimal\getcr`](../../docs/core_catalog/bindings/number.lm2#L10639)
 
   **Call shape [`mpd_getcr`](../../docs/core_catalog/bindings/number.lm2#L10639):**
 
   ```lm2
-  number\decimal\mpdecimal\getcr(input_ctx)
+  number.decimal\mpdecimal\getcr(input_ctx)
   ```
 
   **C implementation:** [context.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-190)
@@ -1344,12 +1344,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10669)
+- [`number.decimal\getemax`](../../docs/core_catalog/bindings/number.lm2#L10669)
 
   **Call shape [`mpd_getemax`](../../docs/core_catalog/bindings/number.lm2#L10669):**
 
   ```lm2
-  number\decimal\mpdecimal\getemax(input_ctx)
+  number.decimal\mpdecimal\getemax(input_ctx)
   ```
 
   **C implementation:** [context.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-154)
@@ -1362,12 +1362,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10675)
+- [`number.decimal\getemin`](../../docs/core_catalog/bindings/number.lm2#L10675)
 
   **Call shape [`mpd_getemin`](../../docs/core_catalog/bindings/number.lm2#L10675):**
 
   ```lm2
-  number\decimal\mpdecimal\getemin(input_ctx)
+  number.decimal\mpdecimal\getemin(input_ctx)
   ```
 
   **C implementation:** [context.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-160)
@@ -1380,12 +1380,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10681)
+- [`number.decimal\getprec`](../../docs/core_catalog/bindings/number.lm2#L10681)
 
   **Call shape [`mpd_getprec`](../../docs/core_catalog/bindings/number.lm2#L10681):**
 
   ```lm2
-  number\decimal\mpdecimal\getprec(input_ctx)
+  number.decimal\mpdecimal\getprec(input_ctx)
   ```
 
   **C implementation:** [context.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-148)
@@ -1398,12 +1398,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10645)
+- [`number.decimal\getround`](../../docs/core_catalog/bindings/number.lm2#L10645)
 
   **Call shape [`mpd_getround`](../../docs/core_catalog/bindings/number.lm2#L10645):**
 
   ```lm2
-  number\decimal\mpdecimal\getround(input_ctx)
+  number.decimal\mpdecimal\getround(input_ctx)
   ```
 
   **C implementation:** [context.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-166)
@@ -1416,12 +1416,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691)
+- [`number.decimal\getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691)
 
   **Call shape [`mpd_getstatus`](../../docs/core_catalog/bindings/number.lm2#L10691):**
 
   ```lm2
-  number\decimal\mpdecimal\getstatus(input_ctx)
+  number.decimal\mpdecimal\getstatus(input_ctx)
   ```
 
   **C implementation:** [context.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-178)
@@ -1434,12 +1434,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697)
+- [`number.decimal\gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697)
 
   **Call shape [`mpd_gettraps`](../../docs/core_catalog/bindings/number.lm2#L10697):**
 
   ```lm2
-  number\decimal\mpdecimal\gettraps(input_ctx)
+  number.decimal\mpdecimal\gettraps(input_ctx)
   ```
 
   **C implementation:** [context.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-172)
@@ -1452,12 +1452,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523)
+- [`number.decimal\import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523)
 
   **Call shape [`mpd_import_u16`](../../docs/core_catalog/bindings/number.lm2#L7523):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
+  number.decimal\mpdecimal\import_u16(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-48)
@@ -1470,12 +1470,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570)
+- [`number.decimal\import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570)
 
   **Call shape [`mpd_import_u32`](../../docs/core_catalog/bindings/number.lm2#L7570):**
 
   ```lm2
-  number\decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
+  number.decimal\mpdecimal\import_u32(input_result input_srcdata input_srclen input_srcsign input_base input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-57)
@@ -1488,14 +1488,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921)
+- [`number.decimal\lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921)
 
   print conditions to buffer, in list form
 
   **Call shape [`mpd_lsnprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6921):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
+  number.decimal\mpdecimal\lsnprint_flags(input_dest input_nmemb input_flags input_flag_string)
   ```
 
   **C implementation:** [io.c:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1503)
@@ -1508,14 +1508,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937)
+- [`number.decimal\lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937)
 
   print signals to buffer, in list form
 
   **Call shape [`mpd_lsnprint_signals`](../../docs/core_catalog/bindings/number.lm2#L6937):**
 
   ```lm2
-  number\decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
+  number.decimal\mpdecimal\lsnprint_signals(input_dest input_nmemb input_flags input_signal_string)
   ```
 
   **C implementation:** [io.c:1539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1539)
@@ -1528,12 +1528,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423)
+- [`number.decimal\parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423)
 
   **Call shape [`mpd_parse_fmt_str`](../../docs/core_catalog/bindings/number.lm2#L7423):**
 
   ```lm2
-  number\decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
+  number.decimal\mpdecimal\parse_fmt_str(input_spec input_fmt input_caps)
   ```
 
   **C implementation:** [io.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-790)
@@ -1546,12 +1546,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10964)
+- [`number.decimal\print`](../../docs/core_catalog/bindings/number.lm2#L10964)
 
   **Call shape [`mpd_print`](../../docs/core_catalog/bindings/number.lm2#L10964):**
 
   ```lm2
-  number\decimal\mpdecimal\print(input_dec)
+  number.decimal\mpdecimal\print(input_dec)
   ```
 
   **C implementation:** [io.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1598)
@@ -1564,7 +1564,7 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440)
+- [`number.decimal\qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440)
 
   Convert an integer mpd_t to a multiprecision integer with base <= 2**16. The least significant word of the result is (*rdata)[0].
 
@@ -1574,7 +1574,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   **Call shape [`mpd_qexport_u16`](../../docs/core_catalog/bindings/number.lm2#L10440):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
+  number.decimal\mpdecimal\qexport_u16(input_rdata input_rlen input_base input_src input_status)
   ```
 
   <details>
@@ -1600,7 +1600,7 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485)
+- [`number.decimal\qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485)
 
   Convert an integer mpd_t to a multiprecision integer with base<=UINT32_MAX. The least significant word of the result is (*rdata)[0].
 
@@ -1610,7 +1610,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   **Call shape [`mpd_qexport_u32`](../../docs/core_catalog/bindings/number.lm2#L10485):**
 
   ```lm2
-  number\decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
+  number.decimal\mpdecimal\qexport_u32(input_rdata input_rlen input_base input_src input_status)
   ```
 
   <details>
@@ -1636,12 +1636,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6956)
+- [`number.decimal\qformat`](../../docs/core_catalog/bindings/number.lm2#L6956)
 
   **Call shape [`mpd_qformat`](../../docs/core_catalog/bindings/number.lm2#L6956):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
+  number.decimal\mpdecimal\qformat(input_dec input_fmt input_ctx input_status)
   ```
 
   **C implementation:** [io.c:1413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1413)
@@ -1654,14 +1654,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054)
+- [`number.decimal\qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054)
 
   Return the string representation of an mpd_t, formatted according to 'spec'. The format specification is assumed to be valid. Memory errors are indicated as usual. This function is quiet.
 
   **Call shape [`mpd_qformat_spec`](../../docs/core_catalog/bindings/number.lm2#L7054):**
 
   ```lm2
-  number\decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
+  number.decimal\mpdecimal\qformat_spec(input_dec input_spec input_ctx input_status)
   ```
 
   **C implementation:** [io.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1256)
@@ -1674,14 +1674,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191)
+- [`number.decimal\qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191)
 
   quietly get an int32_t from a decimal
 
   **Call shape [`mpd_qget_i32`](../../docs/core_catalog/bindings/number.lm2#L7191):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i32(input_dec input_status)
+  number.decimal\mpdecimal\qget_i32(input_dec input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:1557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1557) · [mpdecimal.c:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1605)
@@ -1694,14 +1694,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205)
+- [`number.decimal\qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205)
 
   quietly get an int64_t from a decimal
 
   **Call shape [`mpd_qget_i64`](../../docs/core_catalog/bindings/number.lm2#L7205):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_i64(input_dec input_status)
+  number.decimal\mpdecimal\qget_i64(input_dec input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:1531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1531) · [mpdecimal.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1587)
@@ -1714,14 +1714,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219)
+- [`number.decimal\qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219)
 
   quietly get a C integer type from an mpd_t
 
   **Call shape [`mpd_qget_ssize`](../../docs/core_catalog/bindings/number.lm2#L7219):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_ssize(input_dec input_status)
+  number.decimal\mpdecimal\qget_ssize(input_dec input_status)
   ```
 
   <details>
@@ -1741,14 +1741,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256)
+- [`number.decimal\qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256)
 
   quietly get a uint32_t from a decimal
 
   **Call shape [`mpd_qget_u32`](../../docs/core_catalog/bindings/number.lm2#L7256):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u32(input_dec input_status)
+  number.decimal\mpdecimal\qget_u32(input_dec input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:1538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1538) · [mpdecimal.c:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1598)
@@ -1761,14 +1761,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270)
+- [`number.decimal\qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270)
 
   quietly get a uint64_t from a decimal
 
   **Call shape [`mpd_qget_u64`](../../docs/core_catalog/bindings/number.lm2#L7270):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_u64(input_dec input_status)
+  number.decimal\mpdecimal\qget_u64(input_dec input_status)
   ```
 
   **C implementation — source variants:** [mpdecimal.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1524) · [mpdecimal.c:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1577)
@@ -1781,14 +1781,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242)
+- [`number.decimal\qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242)
 
   Sets Invalid_operation for: - specials - negative numbers (except negative zero) - non-integers - overflow
 
   **Call shape [`mpd_qget_uint`](../../docs/core_catalog/bindings/number.lm2#L7242):**
 
   ```lm2
-  number\decimal\mpdecimal\qget_uint(input_dec input_status)
+  number.decimal\mpdecimal\qget_uint(input_dec input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1398)
@@ -1801,14 +1801,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
+- [`number.decimal\qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502)
 
   Converts a multiprecision integer with base <= UINT16_MAX+1 to an mpd_t. The least significant word of the source is srcdata[0].
 
   **Call shape [`mpd_qimport_u16`](../../docs/core_catalog/bindings/number.lm2#L7502):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
+  number.decimal\mpdecimal\qimport_u16(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:8684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8684)
@@ -1821,14 +1821,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549)
+- [`number.decimal\qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549)
 
   Converts a multiprecision integer with base <= UINT32_MAX to an mpd_t. The least significant word of the source is srcdata[0].
 
   **Call shape [`mpd_qimport_u32`](../../docs/core_catalog/bindings/number.lm2#L7549):**
 
   ```lm2
-  number\decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
+  number.decimal\mpdecimal\qimport_u32(input_result input_srcdata input_srclen input_srcsign input_srcbase input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:8738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-8738)
@@ -1841,12 +1841,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793)
+- [`number.decimal\qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793)
 
   **Call shape [`mpd_qround_to_int`](../../docs/core_catalog/bindings/number.lm2#L8793):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qround_to_int(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7483)
@@ -1859,12 +1859,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805)
+- [`number.decimal\qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805)
 
   **Call shape [`mpd_qround_to_intx`](../../docs/core_catalog/bindings/number.lm2#L8805):**
 
   ```lm2
-  number\decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qround_to_intx(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:7476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7476)
@@ -1877,14 +1877,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589)
+- [`number.decimal\qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589)
 
   quietly set a decimal from an int32_t
 
   **Call shape [`mpd_qset_i32`](../../docs/core_catalog/bindings/number.lm2#L7589):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_i32(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1183)
@@ -1897,14 +1897,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646)
+- [`number.decimal\qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646)
 
   quietly set a decimal from an int64_t
 
   **Call shape [`mpd_qset_i64`](../../docs/core_catalog/bindings/number.lm2#L7646):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_i64(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1262)
@@ -1917,14 +1917,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700)
+- [`number.decimal\qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700)
 
   quietly set a decimal from an int64_t, use a maxcontext for conversion
 
   **Call shape [`mpd_qset_i64_exact`](../../docs/core_catalog/bindings/number.lm2#L7700):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
+  number.decimal\mpdecimal\qset_i64_exact(input_result input_a input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1274)
@@ -1937,14 +1937,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734)
+- [`number.decimal\qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734)
 
   quietly assign a C integer type to an mpd_t
 
   **Call shape [`mpd_qset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7734):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_ssize(input_result input_a input_ctx input_status)
   ```
 
   <details>
@@ -1964,14 +1964,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443)
+- [`number.decimal\qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443)
 
   assignment from a string
 
   **Call shape [`mpd_qset_string`](../../docs/core_catalog/bindings/number.lm2#L7443):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
+  number.decimal\mpdecimal\qset_string(input_dec input_s input_ctx input_status)
   ```
 
   <details>
@@ -1991,14 +1991,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476)
+- [`number.decimal\qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476)
 
   convert a character string to a decimal, use a maxcontext for conversion
 
   **Call shape [`mpd_qset_string_exact`](../../docs/core_catalog/bindings/number.lm2#L7476):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
+  number.decimal\mpdecimal\qset_string_exact(input_dec input_s input_status)
   ```
 
   **C implementation:** [io.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-330)
@@ -2011,14 +2011,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193)
+- [`number.decimal\qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193)
 
   quietly set a decimal from a uint32_t
 
   **Call shape [`mpd_qset_u32`](../../docs/core_catalog/bindings/number.lm2#L10193):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_u32(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1191)
@@ -2031,14 +2031,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267)
+- [`number.decimal\qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267)
 
   quietly set a decimal from a uint64_t
 
   **Call shape [`mpd_qset_u64`](../../docs/core_catalog/bindings/number.lm2#L10267):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_u64(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1295)
@@ -2051,14 +2051,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321)
+- [`number.decimal\qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321)
 
   quietly set a decimal from a uint64_t, use a maxcontext for conversion
 
   **Call shape [`mpd_qset_u64_exact`](../../docs/core_catalog/bindings/number.lm2#L10321):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
+  number.decimal\mpdecimal\qset_u64_exact(input_result input_a input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1307)
@@ -2071,14 +2071,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860)
+- [`number.decimal\qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860)
 
   quietly set a decimal from an mpd_uint_t
 
   **Call shape [`mpd_qset_uint`](../../docs/core_catalog/bindings/number.lm2#L7860):**
 
   ```lm2
-  number\decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qset_uint(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1174)
@@ -2091,12 +2091,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309)
+- [`number.decimal\qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309)
 
   **Call shape [`mpd_qsetclamp`](../../docs/core_catalog/bindings/number.lm2#L7309):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetclamp(input_ctx input_c)
+  number.decimal\mpdecimal\qsetclamp(input_ctx input_c)
   ```
 
   **C implementation:** [context.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-257)
@@ -2109,12 +2109,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316)
+- [`number.decimal\qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316)
 
   **Call shape [`mpd_qsetcr`](../../docs/core_catalog/bindings/number.lm2#L7316):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetcr(input_ctx input_c)
+  number.decimal\mpdecimal\qsetcr(input_ctx input_c)
   ```
 
   **C implementation:** [context.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-267)
@@ -2127,12 +2127,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341)
+- [`number.decimal\qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341)
 
   **Call shape [`mpd_qsetemax`](../../docs/core_catalog/bindings/number.lm2#L7341):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemax(input_ctx input_emax)
+  number.decimal\mpdecimal\qsetemax(input_ctx input_emax)
   ```
 
   **C implementation:** [context.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-207)
@@ -2145,12 +2145,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353)
+- [`number.decimal\qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353)
 
   **Call shape [`mpd_qsetemin`](../../docs/core_catalog/bindings/number.lm2#L7353):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetemin(input_ctx input_emin)
+  number.decimal\mpdecimal\qsetemin(input_ctx input_emin)
   ```
 
   **C implementation:** [context.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-217)
@@ -2163,12 +2163,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365)
+- [`number.decimal\qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365)
 
   **Call shape [`mpd_qsetprec`](../../docs/core_catalog/bindings/number.lm2#L7365):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetprec(input_ctx input_prec)
+  number.decimal\mpdecimal\qsetprec(input_ctx input_prec)
   ```
 
   **C implementation:** [context.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-197)
@@ -2181,12 +2181,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328)
+- [`number.decimal\qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328)
 
   **Call shape [`mpd_qsetround`](../../docs/core_catalog/bindings/number.lm2#L7328):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetround(input_ctx input_newround)
+  number.decimal\mpdecimal\qsetround(input_ctx input_newround)
   ```
 
   **C implementation:** [context.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-227)
@@ -2199,12 +2199,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389)
+- [`number.decimal\qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389)
 
   **Call shape [`mpd_qsetstatus`](../../docs/core_catalog/bindings/number.lm2#L7389):**
 
   ```lm2
-  number\decimal\mpdecimal\qsetstatus(input_ctx input_flags)
+  number.decimal\mpdecimal\qsetstatus(input_ctx input_flags)
   ```
 
   **C implementation:** [context.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-247)
@@ -2217,12 +2217,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396)
+- [`number.decimal\qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396)
 
   **Call shape [`mpd_qsettraps`](../../docs/core_catalog/bindings/number.lm2#L7396):**
 
   ```lm2
-  number\decimal\mpdecimal\qsettraps(input_ctx input_flags)
+  number.decimal\mpdecimal\qsettraps(input_ctx input_flags)
   ```
 
   **C implementation:** [context.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-237)
@@ -2235,14 +2235,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602)
+- [`number.decimal\qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602)
 
   quietly set a static decimal from an int32_t
 
   **Call shape [`mpd_qsset_i32`](../../docs/core_catalog/bindings/number.lm2#L7602):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_i32(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1131)
@@ -2255,14 +2255,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659)
+- [`number.decimal\qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659)
 
   quietly set a static decimal from an int64_t
 
   **Call shape [`mpd_qsset_i64`](../../docs/core_catalog/bindings/number.lm2#L7659):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_i64(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1148)
@@ -2275,14 +2275,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
+- [`number.decimal\qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747)
 
   quietly assign a C integer type to an mpd_t with a static coefficient
 
   **Call shape [`mpd_qsset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7747):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_ssize(input_result input_a input_ctx input_status)
   ```
 
   <details>
@@ -2302,14 +2302,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206)
+- [`number.decimal\qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206)
 
   quietly set a static decimal from a uint32_t
 
   **Call shape [`mpd_qsset_u32`](../../docs/core_catalog/bindings/number.lm2#L10206):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_u32(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1139)
@@ -2322,14 +2322,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280)
+- [`number.decimal\qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280)
 
   quietly set a static decimal from a uint64_t
 
   **Call shape [`mpd_qsset_u64`](../../docs/core_catalog/bindings/number.lm2#L10280):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_u64(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1156)
@@ -2342,14 +2342,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873)
+- [`number.decimal\qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873)
 
   quietly set a static decimal from an mpd_uint_t
 
   **Call shape [`mpd_qsset_uint`](../../docs/core_catalog/bindings/number.lm2#L7873):**
 
   ```lm2
-  number\decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qsset_uint(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1122)
@@ -2362,12 +2362,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806)
+- [`number.decimal\round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806)
 
   **Call shape [`mpd_round_to_int`](../../docs/core_catalog/bindings/number.lm2#L9806):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
+  number.decimal\mpdecimal\round_to_int(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-921)
@@ -2380,12 +2380,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816)
+- [`number.decimal\round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816)
 
   **Call shape [`mpd_round_to_intx`](../../docs/core_catalog/bindings/number.lm2#L9816):**
 
   ```lm2
-  number\decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
+  number.decimal\mpdecimal\round_to_intx(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-913)
@@ -2398,14 +2398,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054)
+- [`number.decimal\set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054)
 
   Set data to const
 
   **Call shape [`mpd_set_const_data`](../../docs/core_catalog/bindings/number.lm2#L11054):**
 
   ```lm2
-  number\decimal\mpdecimal\set_const_data(input_result)
+  number.decimal\mpdecimal\set_const_data(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-717)
@@ -2418,14 +2418,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061)
+- [`number.decimal\set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061)
 
   Set to dynamic
 
   **Call shape [`mpd_set_dynamic`](../../docs/core_catalog/bindings/number.lm2#L11061):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic(input_result)
+  number.decimal\mpdecimal\set_dynamic(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-680)
@@ -2438,14 +2438,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068)
+- [`number.decimal\set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068)
 
   Set data to dynamic
 
   **Call shape [`mpd_set_dynamic_data`](../../docs/core_catalog/bindings/number.lm2#L11068):**
 
   ```lm2
-  number\decimal\mpdecimal\set_dynamic_data(input_result)
+  number.decimal\mpdecimal\set_dynamic_data(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-694)
@@ -2458,14 +2458,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334)
+- [`number.decimal\set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334)
 
   Set flags, preserving memory attributes.
 
   **Call shape [`mpd_set_flags`](../../docs/core_catalog/bindings/number.lm2#L10334):**
 
   ```lm2
-  number\decimal\mpdecimal\set_flags(input_result input_flags)
+  number.decimal\mpdecimal\set_flags(input_result input_flags)
   ```
 
   **C implementation:** [mpdecimal.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-732)
@@ -2478,12 +2478,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617)
+- [`number.decimal\set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617)
 
   **Call shape [`mpd_set_i32`](../../docs/core_catalog/bindings/number.lm2#L7617):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_i32(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-197)
@@ -2496,12 +2496,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674)
+- [`number.decimal\set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674)
 
   **Call shape [`mpd_set_i64`](../../docs/core_catalog/bindings/number.lm2#L7674):**
 
   ```lm2
-  number\decimal\mpdecimal\set_i64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_i64(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-206)
@@ -2514,14 +2514,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075)
+- [`number.decimal\set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075)
 
   Set infinity
 
   **Call shape [`mpd_set_infinity`](../../docs/core_catalog/bindings/number.lm2#L11075):**
 
   ```lm2
-  number\decimal\mpdecimal\set_infinity(input_result)
+  number.decimal\mpdecimal\set_infinity(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-642)
@@ -2534,14 +2534,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082)
+- [`number.decimal\set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082)
 
   Set to negative
 
   **Call shape [`mpd_set_negative`](../../docs/core_catalog/bindings/number.lm2#L11082):**
 
   ```lm2
-  number\decimal\mpdecimal\set_negative(input_result)
+  number.decimal\mpdecimal\set_negative(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-666)
@@ -2554,14 +2554,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089)
+- [`number.decimal\set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089)
 
   Set to positive
 
   **Call shape [`mpd_set_positive`](../../docs/core_catalog/bindings/number.lm2#L11089):**
 
   ```lm2
-  number\decimal\mpdecimal\set_positive(input_result)
+  number.decimal\mpdecimal\set_positive(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-673)
@@ -2574,14 +2574,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096)
+- [`number.decimal\set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096)
 
   Set qNaN
 
   **Call shape [`mpd_set_qnan`](../../docs/core_catalog/bindings/number.lm2#L11096):**
 
   ```lm2
-  number\decimal\mpdecimal\set_qnan(input_result)
+  number.decimal\mpdecimal\set_qnan(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-650)
@@ -2594,14 +2594,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103)
+- [`number.decimal\set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103)
 
   Set data to shared
 
   **Call shape [`mpd_set_shared_data`](../../docs/core_catalog/bindings/number.lm2#L11103):**
 
   ```lm2
-  number\decimal\mpdecimal\set_shared_data(input_result)
+  number.decimal\mpdecimal\set_shared_data(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-709)
@@ -2614,14 +2614,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346)
+- [`number.decimal\set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346)
 
   Set sign
 
   **Call shape [`mpd_set_sign`](../../docs/core_catalog/bindings/number.lm2#L10346):**
 
   ```lm2
-  number\decimal\mpdecimal\set_sign(input_result input_sign)
+  number.decimal\mpdecimal\set_sign(input_result input_sign)
   ```
 
   **C implementation:** [mpdecimal.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-624)
@@ -2634,14 +2634,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110)
+- [`number.decimal\set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110)
 
   Set sNaN
 
   **Call shape [`mpd_set_snan`](../../docs/core_catalog/bindings/number.lm2#L11110):**
 
   ```lm2
-  number\decimal\mpdecimal\set_snan(input_result)
+  number.decimal\mpdecimal\set_snan(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-658)
@@ -2654,14 +2654,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763)
+- [`number.decimal\set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763)
 
   set mpd from signed integer
 
   **Call shape [`mpd_set_ssize`](../../docs/core_catalog/bindings/number.lm2#L7763):**
 
   ```lm2
-  number\decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_ssize(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-189)
@@ -2674,14 +2674,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11117)
+- [`number.decimal\set_static`](../../docs/core_catalog/bindings/number.lm2#L11117)
 
   Set to static
 
   **Call shape [`mpd_set_static`](../../docs/core_catalog/bindings/number.lm2#L11117):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static(input_result)
+  number.decimal\mpdecimal\set_static(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-687)
@@ -2694,14 +2694,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124)
+- [`number.decimal\set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124)
 
   Set data to static
 
   **Call shape [`mpd_set_static_data`](../../docs/core_catalog/bindings/number.lm2#L11124):**
 
   ```lm2
-  number\decimal\mpdecimal\set_static_data(input_result)
+  number.decimal\mpdecimal\set_static_data(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-701)
@@ -2714,12 +2714,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7459)
+- [`number.decimal\set_string`](../../docs/core_catalog/bindings/number.lm2#L7459)
 
   **Call shape [`mpd_set_string`](../../docs/core_catalog/bindings/number.lm2#L7459):**
 
   ```lm2
-  number\decimal\mpdecimal\set_string(input_result input_s input_ctx)
+  number.decimal\mpdecimal\set_string(input_result input_s input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-118)
@@ -2732,12 +2732,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221)
+- [`number.decimal\set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221)
 
   **Call shape [`mpd_set_u32`](../../docs/core_catalog/bindings/number.lm2#L10221):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_u32(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-224)
@@ -2750,12 +2750,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295)
+- [`number.decimal\set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295)
 
   **Call shape [`mpd_set_u64`](../../docs/core_catalog/bindings/number.lm2#L10295):**
 
   ```lm2
-  number\decimal\mpdecimal\set_u64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_u64(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-233)
@@ -2768,14 +2768,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889)
+- [`number.decimal\set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889)
 
   set mpd from unsigned integer
 
   **Call shape [`mpd_set_uint`](../../docs/core_catalog/bindings/number.lm2#L7889):**
 
   ```lm2
-  number\decimal\mpdecimal\set_uint(input_result input_a input_ctx)
+  number.decimal\mpdecimal\set_uint(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-216)
@@ -2788,14 +2788,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131)
+- [`number.decimal\setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131)
 
   set number of decimal digits in the coefficient
 
   **Call shape [`mpd_setdigits`](../../docs/core_catalog/bindings/number.lm2#L11131):**
 
   ```lm2
-  number\decimal\mpdecimal\setdigits(input_result)
+  number.decimal\mpdecimal\setdigits(input_result)
   ```
 
   <details>
@@ -2815,14 +2815,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10248)
+- [`number.decimal\seterror`](../../docs/core_catalog/bindings/number.lm2#L10248)
 
   set to NaN with error flags
 
   **Call shape [`mpd_seterror`](../../docs/core_catalog/bindings/number.lm2#L10248):**
 
   ```lm2
-  number\decimal\mpdecimal\seterror(input_result input_flags input_status)
+  number.decimal\mpdecimal\seterror(input_result input_flags input_status)
   ```
 
   <details>
@@ -2842,14 +2842,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548)
+- [`number.decimal\setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548)
 
   Set guaranteed minimum number of coefficient words. The function may be used once at program start. Setting MPD_MINALLOC to out-of-bounds values is a catastrophic error, so in that case the function exits rather than relying on the user to check a return value.
 
   **Call shape [`mpd_setminalloc`](../../docs/core_catalog/bindings/number.lm2#L10548):**
 
   ```lm2
-  number\decimal\mpdecimal\setminalloc(input_n)
+  number.decimal\mpdecimal\setminalloc(input_n)
   ```
 
   **C implementation:** [context.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-50)
@@ -2862,14 +2862,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360)
+- [`number.decimal\setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360)
 
   set a special with sign and type
 
   **Call shape [`mpd_setspecial`](../../docs/core_catalog/bindings/number.lm2#L10360):**
 
   ```lm2
-  number\decimal\mpdecimal\setspecial(input_result input_sign input_type)
+  number.decimal\mpdecimal\setspecial(input_result input_sign input_type)
   ```
 
   <details>
@@ -2889,14 +2889,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904)
+- [`number.decimal\snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904)
 
   print conditions to buffer, separated by spaces
 
   **Call shape [`mpd_snprint_flags`](../../docs/core_catalog/bindings/number.lm2#L6904):**
 
   ```lm2
-  number\decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
+  number.decimal\mpdecimal\snprint_flags(input_dest input_nmemb input_flags)
   ```
 
   **C implementation:** [io.c:1478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-1478)
@@ -2909,12 +2909,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627)
+- [`number.decimal\sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627)
 
   **Call shape [`mpd_sset_i32`](../../docs/core_catalog/bindings/number.lm2#L7627):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_i32(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-143)
@@ -2927,12 +2927,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684)
+- [`number.decimal\sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684)
 
   **Call shape [`mpd_sset_i64`](../../docs/core_catalog/bindings/number.lm2#L7684):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_i64(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-152)
@@ -2945,14 +2945,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774)
+- [`number.decimal\sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774)
 
   set static mpd from signed integer
 
   **Call shape [`mpd_sset_ssize`](../../docs/core_catalog/bindings/number.lm2#L7774):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_ssize(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-135)
@@ -2965,12 +2965,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231)
+- [`number.decimal\sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231)
 
   **Call shape [`mpd_sset_u32`](../../docs/core_catalog/bindings/number.lm2#L10231):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_u32(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-170)
@@ -2983,12 +2983,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305)
+- [`number.decimal\sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305)
 
   **Call shape [`mpd_sset_u64`](../../docs/core_catalog/bindings/number.lm2#L10305):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_u64(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-179)
@@ -3001,14 +3001,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900)
+- [`number.decimal\sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900)
 
   set static mpd from unsigned integer
 
   **Call shape [`mpd_sset_uint`](../../docs/core_catalog/bindings/number.lm2#L7900):**
 
   ```lm2
-  number\decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
+  number.decimal\mpdecimal\sset_uint(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-162)
@@ -3021,12 +3021,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986)
+- [`number.decimal\to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986)
 
   **Call shape [`mpd_to_eng`](../../docs/core_catalog/bindings/number.lm2#L6986):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng(input_dec input_fmt)
+  number.decimal\mpdecimal\to_eng(input_dec input_fmt)
   ```
 
   **C implementation:** [io.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-660)
@@ -3039,12 +3039,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387)
+- [`number.decimal\to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387)
 
   **Call shape [`mpd_to_eng_size`](../../docs/core_catalog/bindings/number.lm2#L10387):**
 
   ```lm2
-  number\decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
+  number.decimal\mpdecimal\to_eng_size(input_res input_dec input_fmt)
   ```
 
   **C implementation:** [io.c:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-680)
@@ -3057,14 +3057,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994)
+- [`number.decimal\to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994)
 
   output to a string
 
   **Call shape [`mpd_to_sci`](../../docs/core_catalog/bindings/number.lm2#L6994):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci(input_dec input_fmt)
+  number.decimal\mpdecimal\to_sci(input_dec input_fmt)
   ```
 
   **C implementation:** [io.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-649)
@@ -3077,12 +3077,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395)
+- [`number.decimal\to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395)
 
   **Call shape [`mpd_to_sci_size`](../../docs/core_catalog/bindings/number.lm2#L10395):**
 
   ```lm2
-  number\decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
+  number.decimal\mpdecimal\to_sci_size(input_res input_dec input_fmt)
   ```
 
   **C implementation:** [io.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fio.c&lang=en#line-671)
@@ -3103,12 +3103,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 | `arg1`, `arg2` | For `From*`, `arg1` is the destination number and `arg2` the source string/number. In `ToString`/`ToEngString`, `arg1` is the input number and `arg2` the output text buffer. |
 | `arg3`, `arg4` | Additional representation parameters: context/rounding or a digit array for BCD/packed forms, according to the exact adapter signature. |
 
-- [`number\decimal\decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110)
+- [`number.decimal\decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110)
 
   **Call shape [`decQuadClassString`](../../docs/core_catalog/bindings/number.lm2#L6110):**
 
   ```lm2
-  number\decimal\decnumber\decQuadClassString(input_arg1)
+  number.decimal\decnumber\decQuadClassString(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:1653 (decFloatClassString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
@@ -3121,14 +3121,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304)
+- [`number.decimal\decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304)
 
   Utilities and conversions, extractors, etc.)
 
   **Call shape [`decQuadFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5304):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -3141,12 +3141,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256)
+- [`number.decimal\decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256)
 
   **Call shape [`decQuadFromInt32`](../../docs/core_catalog/bindings/number.lm2#L5256):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
@@ -3159,12 +3159,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274)
+- [`number.decimal\decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274)
 
   **Call shape [`decQuadFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5274):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -3177,12 +3177,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284)
+- [`number.decimal\decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284)
 
   **Call shape [`decQuadFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5284):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -3195,12 +3195,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229)
+- [`number.decimal\decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229)
 
   **Call shape [`decQuadFromString`](../../docs/core_catalog/bindings/number.lm2#L5229):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -3213,12 +3213,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674)
+- [`number.decimal\decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674)
 
   **Call shape [`decQuadFromUInt32`](../../docs/core_catalog/bindings/number.lm2#L5674):**
 
   ```lm2
-  number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
@@ -3231,12 +3231,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987)
+- [`number.decimal\decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987)
 
   **Call shape [`decQuadGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L3987):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -3249,12 +3249,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129)
+- [`number.decimal\decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129)
 
   **Call shape [`decQuadGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6129):**
 
   ```lm2
-  number\decimal\decnumber\decQuadGetExponent(input_arg1)
+  number.decimal\decnumber\decQuadGetExponent(input_arg1)
   ```
 
   **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -3267,12 +3267,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244)
+- [`number.decimal\decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244)
 
   **Call shape [`decQuadSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5244):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -3285,12 +3285,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662)
+- [`number.decimal\decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662)
 
   **Call shape [`decQuadSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5662):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -3303,12 +3303,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881)
+- [`number.decimal\decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881)
 
   **Call shape [`decQuadShow`](../../docs/core_catalog/bindings/number.lm2#L3881):**
 
   ```lm2
-  number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadShow(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -3321,12 +3321,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964)
+- [`number.decimal\decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964)
 
   **Call shape [`decQuadToBCD`](../../docs/core_catalog/bindings/number.lm2#L3964):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -3339,12 +3339,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893)
+- [`number.decimal\decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893)
 
   **Call shape [`decQuadToEngString`](../../docs/core_catalog/bindings/number.lm2#L3893):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -3357,12 +3357,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915)
+- [`number.decimal\decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915)
 
   **Call shape [`decQuadToInt32`](../../docs/core_catalog/bindings/number.lm2#L3915):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
@@ -3375,12 +3375,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924)
+- [`number.decimal\decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924)
 
   **Call shape [`decQuadToInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3924):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
@@ -3393,12 +3393,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630)
+- [`number.decimal\decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630)
 
   **Call shape [`decQuadToIntegralExact`](../../docs/core_catalog/bindings/number.lm2#L5630):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
@@ -3411,12 +3411,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648)
+- [`number.decimal\decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648)
 
   **Call shape [`decQuadToIntegralValue`](../../docs/core_catalog/bindings/number.lm2#L5648):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
@@ -3429,12 +3429,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974)
+- [`number.decimal\decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974)
 
   **Call shape [`decQuadToPacked`](../../docs/core_catalog/bindings/number.lm2#L3974):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -3447,12 +3447,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899)
+- [`number.decimal\decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899)
 
   **Call shape [`decQuadToString`](../../docs/core_catalog/bindings/number.lm2#L3899):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -3465,12 +3465,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939)
+- [`number.decimal\decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939)
 
   **Call shape [`decQuadToUInt32`](../../docs/core_catalog/bindings/number.lm2#L3939):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
@@ -3483,12 +3483,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948)
+- [`number.decimal\decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948)
 
   **Call shape [`decQuadToUInt32Exact`](../../docs/core_catalog/bindings/number.lm2#L3948):**
 
   ```lm2
-  number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
@@ -3501,14 +3501,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813)
+- [`number.decimal\decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813)
 
   decNumber conversions
 
   **Call shape [`decimal128FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5813):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal128.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-74)
@@ -3521,14 +3521,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797)
+- [`number.decimal\decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797)
 
   String conversions
 
   **Call shape [`decimal128FromString`](../../docs/core_catalog/bindings/number.lm2#L5797):**
 
   ```lm2
-  number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal128.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-451)
@@ -3541,12 +3541,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079)
+- [`number.decimal\decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079)
 
   **Call shape [`decimal128ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4079):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal128.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-269)
@@ -3559,12 +3559,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097)
+- [`number.decimal\decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097)
 
   **Call shape [`decimal128ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4097):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_91a0d1217b142049"></a>
@@ -3573,7 +3573,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal128ToNumber` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -3589,12 +3589,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085)
+- [`number.decimal\decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085)
 
   **Call shape [`decimal128ToString`](../../docs/core_catalog/bindings/number.lm2#L4085):**
 
   ```lm2
-  number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal128.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-276)
@@ -3615,14 +3615,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 | `arg1`, `arg2` | For `From*`, `arg1` is the destination number and `arg2` the source string/number. In `ToString`/`ToEngString`, `arg1` is the input number and `arg2` the output text buffer. |
 | `arg3`, `arg4` | Additional representation parameters: context/rounding or a digit array for BCD/packed forms, according to the exact adapter signature. |
 
-- [`number\decimal\decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752)
+- [`number.decimal\decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752)
 
   Utilities (binary argument(s) or result, extractors, etc.)
 
   **Call shape [`decSingleFromBCD`](../../docs/core_catalog/bindings/number.lm2#L5752):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -3635,12 +3635,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722)
+- [`number.decimal\decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722)
 
   **Call shape [`decSingleFromPacked`](../../docs/core_catalog/bindings/number.lm2#L5722):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -3653,12 +3653,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732)
+- [`number.decimal\decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732)
 
   **Call shape [`decSingleFromPackedChecked`](../../docs/core_catalog/bindings/number.lm2#L5732):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -3671,12 +3671,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689)
+- [`number.decimal\decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689)
 
   **Call shape [`decSingleFromString`](../../docs/core_catalog/bindings/number.lm2#L5689):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:776 (decFloatFromString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -3689,12 +3689,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766)
+- [`number.decimal\decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766)
 
   **Call shape [`decSingleFromWider`](../../docs/core_catalog/bindings/number.lm2#L5766):**
 
   ```lm2
-  number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
@@ -3707,12 +3707,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067)
+- [`number.decimal\decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067)
 
   **Call shape [`decSingleGetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L4067):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -3725,12 +3725,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224)
+- [`number.decimal\decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224)
 
   **Call shape [`decSingleGetExponent`](../../docs/core_catalog/bindings/number.lm2#L6224):**
 
   ```lm2
-  number\decimal\decnumber\decSingleGetExponent(input_arg1)
+  number.decimal\decnumber\decSingleGetExponent(input_arg1)
   ```
 
   **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -3743,12 +3743,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704)
+- [`number.decimal\decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704)
 
   **Call shape [`decSingleSetCoefficient`](../../docs/core_catalog/bindings/number.lm2#L5704):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -3761,12 +3761,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780)
+- [`number.decimal\decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780)
 
   **Call shape [`decSingleSetExponent`](../../docs/core_catalog/bindings/number.lm2#L5780):**
 
   ```lm2
-  number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -3779,12 +3779,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998)
+- [`number.decimal\decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998)
 
   **Call shape [`decSingleShow`](../../docs/core_catalog/bindings/number.lm2#L3998):**
 
   ```lm2
-  number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleShow(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1156 (decFloatShow)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -3797,12 +3797,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044)
+- [`number.decimal\decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044)
 
   **Call shape [`decSingleToBCD`](../../docs/core_catalog/bindings/number.lm2#L4044):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -3815,12 +3815,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010)
+- [`number.decimal\decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010)
 
   **Call shape [`decSingleToEngString`](../../docs/core_catalog/bindings/number.lm2#L4010):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -3833,12 +3833,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054)
+- [`number.decimal\decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054)
 
   **Call shape [`decSingleToPacked`](../../docs/core_catalog/bindings/number.lm2#L4054):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -3851,12 +3851,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016)
+- [`number.decimal\decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016)
 
   **Call shape [`decSingleToString`](../../docs/core_catalog/bindings/number.lm2#L4016):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1500 (decFloatToString)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -3869,12 +3869,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028)
+- [`number.decimal\decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028)
 
   **Call shape [`decSingleToWider`](../../docs/core_catalog/bindings/number.lm2#L4028):**
 
   ```lm2
-  number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
+  number.decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decCommon.c:1714 (decFloatToWider)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
@@ -3887,14 +3887,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858)
+- [`number.decimal\decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858)
 
   decNumber conversions
 
   **Call shape [`decimal32FromNumber`](../../docs/core_catalog/bindings/number.lm2#L5858):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal32.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-74)
@@ -3907,14 +3907,14 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842)
+- [`number.decimal\decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842)
 
   String conversions
 
   **Call shape [`decimal32FromString`](../../docs/core_catalog/bindings/number.lm2#L5842):**
 
   ```lm2
-  number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decimal32.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-378)
@@ -3927,12 +3927,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109)
+- [`number.decimal\decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109)
 
   **Call shape [`decimal32ToEngString`](../../docs/core_catalog/bindings/number.lm2#L4109):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal32.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-240)
@@ -3945,12 +3945,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127)
+- [`number.decimal\decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127)
 
   **Call shape [`decimal32ToNumber`](../../docs/core_catalog/bindings/number.lm2#L4127):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_8efa091a8ee2e453"></a>
@@ -3959,7 +3959,7 @@ Choose source and destination representations: text, an integer, an encoded deci
   Save the address returned by `decimal32ToNumber` and check it before accessing the data.
 
   ```lm2
-  address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+  address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
   hasAddress :int (address != 0)
   ```
 
@@ -3975,12 +3975,12 @@ Choose source and destination representations: text, an integer, an encoded deci
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115)
+- [`number.decimal\decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115)
 
   **Call shape [`decimal32ToString`](../../docs/core_catalog/bindings/number.lm2#L4115):**
 
   ```lm2
-  number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
+  number.decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decimal32.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-247)

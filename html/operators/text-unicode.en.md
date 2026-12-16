@@ -6,7 +6,7 @@ Unicode text — the Apache APR-util, Embedded Artistry libc, gb, LibParserUtils
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `text\unicode`.
+Group: `text.unicode`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -34,12 +34,12 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 | `str`, `s`, `source`, `dest`, `codec`, `ucs4`, `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `sourcelen`, `destlen` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 
-- [`text\unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760)
+- [`text.unicode\utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760)
 
   **Call shape [`gb_utf8_decode`](../../docs/core_catalog/bindings/text.lm2#L9760):**
 
   ```lm2
-  text\unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
+  text.unicode\gb\utf8_decode(input_str input_str_len input_codepoint)
   ```
 
   **Implementation in header:** [gb.h:6894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6894) · [LMX adapter: text.lm2:9751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9751)
@@ -52,12 +52,12 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772)
+- [`text.unicode\utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772)
 
   **Call shape [`gb_utf8_encode_rune`](../../docs/core_catalog/bindings/text.lm2#L9772):**
 
   ```lm2
-  text\unicode\gb\utf8_encode_rune(input_buf input_r)
+  text.unicode\gb\utf8_encode_rune(input_buf input_r)
   ```
 
   **Implementation in header:** [gb.h:6967](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6967) · [LMX adapter: text.lm2:9765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9765)
@@ -70,14 +70,14 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723)
+- [`text.unicode\utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_utf8_to_ucs2`](../../docs/core_catalog/bindings/text.lm2#L9723):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
+  text.unicode\gb\utf8_to_ucs2(input_buffer input_len input_str)
   ```
 
   <details>
@@ -97,12 +97,12 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792)
+- [`text.unicode\utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792)
 
   **Call shape [`gb_utf8_to_ucs2_buf`](../../docs/core_catalog/bindings/text.lm2#L9792):**
 
   ```lm2
-  text\unicode\gb\utf8_to_ucs2_buf(input_str)
+  text.unicode\gb\utf8_to_ucs2_buf(input_str)
   ```
 
   **Implementation in header:** [gb.h:6849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6849) · [LMX adapter: text.lm2:9787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9787)
@@ -115,7 +115,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146)
+- [`text.unicode\parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146)
 
   Decode a chunk of data in a codec's charset into UCS-4
 
@@ -128,7 +128,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   **Call shape [`parserutils_charset_codec_decode`](../../docs/core_catalog/bindings/text.lm2#L10146):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
+  text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   **C implementation:** [codec.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-163)
@@ -141,7 +141,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158)
+- [`text.unicode\parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158)
 
   Encode a chunk of UCS-4 data into a codec's charset
 
@@ -152,7 +152,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   **Call shape [`parserutils_charset_codec_encode`](../../docs/core_catalog/bindings/text.lm2#L10158):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
+  text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
   ```
 
   **C implementation:** [codec.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-136)
@@ -165,7 +165,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966)
+- [`text.unicode\parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966)
 
   Convert a UTF-16 sequence into a single UCS-4 character
 
@@ -174,7 +174,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   **Call shape [`parserutils_charset_utf16_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9966):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
+  text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   **C implementation:** [utf16.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-27)
@@ -187,7 +187,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976)
+- [`text.unicode\parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976)
 
   Convert a UTF-8 multibyte sequence into a single UCS-4 character
 
@@ -196,7 +196,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   **Call shape [`parserutils_charset_utf8_to_ucs4`](../../docs/core_catalog/bindings/text.lm2#L9976):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
+  text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
   ```
 
   <details>
@@ -234,14 +234,14 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
           output :[4]uint8_t
           codepoint :uint32_t 0
           length :size_t 0
-          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(codepoint = 0x03bb && length = 2)
           cursor :@uint8_t @output[0]
           length := 4
-          Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+          Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
           Standard\assert(cursor = @output[2])
           Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-          Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+          Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
           Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
           return: 0
   ```
@@ -250,7 +250,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_parserutils_utf8.lm3&lang=en&ref=main#line-1)
 
-- [`text\unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076)
+- [`text.unicode\parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076)
 
   Iterate over a vector
 
@@ -259,7 +259,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   **Call shape [`parserutils_vector_iterate`](../../docs/core_catalog/bindings/text.lm2#L10076):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
+  text.unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
   ```
 
   <a id="worked-capi_0682add936719ca5"></a>
@@ -268,7 +268,7 @@ Decoding obtains a code point from bytes; encoding performs the reverse conversi
   Save the address returned by `parserutils_vector_iterate` and check it before accessing the data.
 
   ```lm2
-  const: address :@ text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+  const: address :@ text.unicode\libparserutils\parserutils_vector_iterate(vector ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -301,7 +301,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 | `codepoint` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `codepoint`, `str1`, `str2`, `maxlen` | Two wide strings with a comparison bound, or one wide character for case testing/conversion. |
 
-- [`text\unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116)
+- [`text.unicode\wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116)
 
   Compare two null-terminated wide strings, case-insensitively.
 
@@ -312,7 +312,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   **Call shape [`SDL_wcscasecmp`](../../docs/core_catalog/bindings/text.lm2#L11116):**
 
   ```lm2
-  text\unicode\sdl\wcscasecmp(input_str1 input_str2)
+  text.unicode\sdl\wcscasecmp(input_str1 input_str2)
   ```
 
   <a id="worked-capi_616a127f38ad2fd3"></a>
@@ -321,7 +321,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   Compare the wide command strings Open and OPEN ignoring case.
 
   ```lm2
-  int: order := text\unicode\sdl\wcscasecmp(typed command), recognized := order = 0
+  int: order := text.unicode\sdl\wcscasecmp(typed command), recognized := order = 0
   ```
 
   The strings compare equal and the command is recognized.
@@ -360,7 +360,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269)
+- [`text.unicode\wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269)
 
   Compare two wide strings, case-insensitively, up to a number of wchar_t.
 
@@ -371,7 +371,7 @@ Case-insensitive comparison and case conversion operate on wide characters and s
   **Call shape [`SDL_wcsncasecmp`](../../docs/core_catalog/bindings/text.lm2#L11269):**
 
   ```lm2
-  text\unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
+  text.unicode\sdl\wcsncasecmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -419,12 +419,12 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614)
+- [`text.unicode\lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614)
 
   **Call shape [`lmx_ea_iswlower`](../../docs/core_catalog/bindings/text.lm2#L9614):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswlower(input_codepoint)
   ```
 
   **C implementation:** [iswlower.c:3 (iswlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswlower.c&lang=en#line-3)
@@ -437,12 +437,12 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638)
+- [`text.unicode\lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638)
 
   **Call shape [`lmx_ea_iswupper`](../../docs/core_catalog/bindings/text.lm2#L9638):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswupper(input_codepoint)
   ```
 
   **C implementation:** [iswupper.c:3 (iswupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswupper.c&lang=en#line-3)
@@ -455,12 +455,12 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562)
+- [`text.unicode\lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562)
 
   **Call shape [`lmx_ea_towlower`](../../docs/core_catalog/bindings/text.lm2#L9562):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towlower(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_towlower(input_codepoint)
   ```
 
   **C implementation:** [towlower.c:4 (towlower)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowlower.c&lang=en#line-4)
@@ -473,12 +473,12 @@ Case-insensitive comparison and case conversion operate on wide characters and s
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568)
+- [`text.unicode\lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568)
 
   **Call shape [`lmx_ea_towupper`](../../docs/core_catalog/bindings/text.lm2#L9568):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_towupper(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_towupper(input_codepoint)
   ```
 
   **C implementation:** [towupper.c:4 (towupper)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Ftowupper.c&lang=en#line-4)
@@ -501,14 +501,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 | `s`, `codepoint`, `codec`, `source`, `ucs4`, `inchar`, `outchar` | Text, a code point or a codec context. Encoding/decoding converts between code points and bytes in the selected encoding. |
 | `len`, `off`, `codepoint`, `nextoff`, `lang`, `brks`, `prevoff`, `max` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 
-- [`text\unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452)
+- [`text.unicode\xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452)
 
   The purpose of apr_xlate_conv_char is to translate one character at a time. This needs to be written carefully so that it works with double-byte character sets.
 
   **Call shape [`apr_xlate_conv_char`](../../docs/core_catalog/bindings/text.lm2#L9452):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
+  text.unicode\apr_util\xlate_conv_char(input_convset input_inchar input_outchar)
   ```
 
   Source: [apr_xlate.h:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-125) · [LMX adapter: text.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9442) · [apr_xlate.h:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Finclude%2Fapr_xlate.h&lang=en#line-134) · [LMX adapter: text.lm2:9442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9442)
@@ -519,14 +519,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962)
+- [`text.unicode\init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
   **Call shape [`init_graphemebreak`](../../docs/core_catalog/bindings/text.lm2#L10962):**
 
   ```lm2
-  text\unicode\libunibreak\init_graphemebreak()
+  text.unicode\libunibreak\init_graphemebreak()
   ```
 
   **C implementation:** [graphemebreak.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-77)
@@ -539,12 +539,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584)
+- [`text.unicode\lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584)
 
   **Call shape [`lmx_ea_iswalpha`](../../docs/core_catalog/bindings/text.lm2#L9584):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswalpha(input_codepoint)
   ```
 
   **C implementation:** [iswalpha.c:7 (iswalpha)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswalpha.c&lang=en#line-7)
@@ -557,12 +557,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602)
+- [`text.unicode\lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602)
 
   **Call shape [`lmx_ea_iswdigit`](../../docs/core_catalog/bindings/text.lm2#L9602):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswdigit(input_codepoint)
   ```
 
   **C implementation:** [iswdigit.c:3 (iswdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswdigit.c&lang=en#line-3)
@@ -575,12 +575,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632)
+- [`text.unicode\lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632)
 
   **Call shape [`lmx_ea_iswspace`](../../docs/core_catalog/bindings/text.lm2#L9632):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswspace(input_codepoint)
   ```
 
   **C implementation:** [iswspace.c:8 (iswspace)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswspace.c&lang=en#line-8)
@@ -593,12 +593,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644)
+- [`text.unicode\lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644)
 
   **Call shape [`lmx_ea_iswxdigit`](../../docs/core_catalog/bindings/text.lm2#L9644):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswxdigit(input_codepoint)
   ```
 
   **C implementation:** [iswxdigit.c:3 (iswxdigit)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswxdigit.c&lang=en#line-3)
@@ -611,12 +611,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656)
+- [`text.unicode\lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656)
 
   **Call shape [`lmx_ea_wcswidth`](../../docs/core_catalog/bindings/text.lm2#L9656):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
+  text.unicode\ea_libc\lmx_ea_wcswidth(input_text input_count)
   ```
 
   **C implementation:** [wcswidth.c:3 (wcswidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcswidth.c&lang=en#line-3)
@@ -629,12 +629,12 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551)
+- [`text.unicode\lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551)
 
   **Call shape [`lmx_ea_wcwidth`](../../docs/core_catalog/bindings/text.lm2#L9551):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_wcwidth(input_codepoint)
   ```
 
   **C implementation:** [wcwidth.c:14 (wcwidth)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fwcwidth.c&lang=en#line-14)
@@ -647,7 +647,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853)
+- [`text.unicode\parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853)
 
   Create a charset codec
 
@@ -659,7 +659,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_codec_create`](../../docs/core_catalog/bindings/text.lm2#L9853):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
   ```
 
   **C implementation:** [codec.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-38)
@@ -672,7 +672,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448)
+- [`text.unicode\parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448)
 
   Destroy a charset codec
 
@@ -681,7 +681,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_codec_destroy`](../../docs/core_catalog/bindings/text.lm2#L10448):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
   ```
 
   **C implementation:** [codec.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-86)
@@ -694,7 +694,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455)
+- [`text.unicode\parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455)
 
   Reset a charset codec
 
@@ -703,7 +703,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_codec_reset`](../../docs/core_catalog/bindings/text.lm2#L10455):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
+  text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
   ```
 
   <details>
@@ -723,7 +723,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174)
+- [`text.unicode\parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174)
 
   Configure a charset codec
 
@@ -732,7 +732,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_codec_setopt`](../../docs/core_catalog/bindings/text.lm2#L10174):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
+  text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
   ```
 
   **C implementation:** [codec.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-107)
@@ -745,7 +745,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867)
+- [`text.unicode\parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867)
 
   Convert an encoding alias to a MIB enum value
 
@@ -754,7 +754,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_mibenum_from_name`](../../docs/core_catalog/bindings/text.lm2#L9867):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
+  text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
   ```
 
   <details>
@@ -774,7 +774,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551)
+- [`text.unicode\parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551)
 
   Determine if a MIB enum value represents a Unicode variant
 
@@ -783,7 +783,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_mibenum_is_unicode`](../../docs/core_catalog/bindings/text.lm2#L10551):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
+  text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
   ```
 
   <details>
@@ -803,7 +803,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540)
+- [`text.unicode\parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540)
 
   Convert a MIB enum value into an encoding alias
 
@@ -812,7 +812,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_mibenum_to_name`](../../docs/core_catalog/bindings/text.lm2#L10540):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
+  text.unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
   ```
 
   <a id="worked-capi_6840abf2d887854c"></a>
@@ -821,7 +821,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   Save the address returned by `parserutils_charset_mibenum_to_name` and check it before accessing the data.
 
   ```lm2
-  const: address :@char text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+  const: address :@char text.unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
   hasAddress :int (address != 0)
   ```
 
@@ -844,7 +844,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915)
+- [`text.unicode\parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915)
 
   Calculate the length (in bytes) of a UTF-16 character
 
@@ -853,7 +853,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9915):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
   ```
 
   **C implementation:** [utf16.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-133)
@@ -866,7 +866,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399)
+- [`text.unicode\parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399)
 
   Convert a single UCS-4 character into a UTF-16 sequence
 
@@ -875,7 +875,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10399):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   **C implementation:** [utf16.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-70)
@@ -888,7 +888,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939)
+- [`text.unicode\parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939)
 
   Calculate the length (in characters) of a bounded UTF-16 string
 
@@ -897,7 +897,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_length`](../../docs/core_catalog/bindings/text.lm2#L9939):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
+  text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
   ```
 
   **C implementation:** [utf16.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-102)
@@ -910,7 +910,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018)
+- [`text.unicode\parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018)
 
   Find next legal UTF-16 char in string
 
@@ -919,7 +919,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_next`](../../docs/core_catalog/bindings/text.lm2#L10018):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
   ```
 
   **C implementation:** [utf16.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-186)
@@ -932,7 +932,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028)
+- [`text.unicode\parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028)
 
   Find next legal UTF-16 char in string
 
@@ -941,7 +941,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10028):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   **C implementation:** [utf16.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-214)
@@ -954,7 +954,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992)
+- [`text.unicode\parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992)
 
   Find previous legal UTF-16 char in string
 
@@ -963,7 +963,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf16_prev`](../../docs/core_catalog/bindings/text.lm2#L9992):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
+  text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
   ```
 
   **C implementation:** [utf16.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-158)
@@ -976,7 +976,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923)
+- [`text.unicode\parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923)
 
   Calculate the length (in bytes) of a UTF-8 character
 
@@ -985,7 +985,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_char_byte_length`](../../docs/core_catalog/bindings/text.lm2#L9923):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
   ```
 
   **C implementation:** [utf8.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-107)
@@ -998,7 +998,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383)
+- [`text.unicode\parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383)
 
   Convert a single UCS-4 character into a UTF-8 multibyte sequence
 
@@ -1007,7 +1007,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_from_ucs4`](../../docs/core_catalog/bindings/text.lm2#L10383):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
   ```
 
   <details>
@@ -1028,7 +1028,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948)
+- [`text.unicode\parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948)
 
   Calculate the length (in characters) of a bounded UTF-8 string
 
@@ -1037,7 +1037,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_length`](../../docs/core_catalog/bindings/text.lm2#L9948):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
+  text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
   ```
 
   **C implementation:** [utf8.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-90)
@@ -1050,7 +1050,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038)
+- [`text.unicode\parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038)
 
   Find next legal UTF-8 char in string
 
@@ -1059,7 +1059,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_next`](../../docs/core_catalog/bindings/text.lm2#L10038):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
   ```
 
   **C implementation:** [utf8.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-146)
@@ -1072,7 +1072,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048)
+- [`text.unicode\parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048)
 
   Find next legal UTF-8 char in string
 
@@ -1081,7 +1081,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_next_paranoid`](../../docs/core_catalog/bindings/text.lm2#L10048):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
   ```
 
   **C implementation:** [utf8.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-166)
@@ -1094,7 +1094,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001)
+- [`text.unicode\parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001)
 
   Find previous legal UTF-8 char in string
 
@@ -1103,7 +1103,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_charset_utf8_prev`](../../docs/core_catalog/bindings/text.lm2#L10001):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
+  text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
   ```
 
   **C implementation:** [utf8.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-126)
@@ -1116,7 +1116,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192)
+- [`text.unicode\parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192)
 
   Change the document charset
 
@@ -1129,7 +1129,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_inputstream_change_charset`](../../docs/core_catalog/bindings/text.lm2#L10192):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
+  text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
   ```
 
   <details>
@@ -1149,7 +1149,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231)
+- [`text.unicode\parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231)
 
   Read the document charset
 
@@ -1158,7 +1158,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`parserutils_inputstream_read_charset`](../../docs/core_catalog/bindings/text.lm2#L10231):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
+  text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
   ```
 
   <details>
@@ -1178,14 +1178,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807)
+- [`text.unicode\set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807)
 
   Sets the grapheme breaking information for a UTF-16 input string.
 
   **Call shape [`set_graphemebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10807):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [graphemebreak.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-348)
@@ -1198,14 +1198,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845)
+- [`text.unicode\set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845)
 
   Sets the grapheme breaking information for a UTF-32 input string.
 
   **Call shape [`set_graphemebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10845):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [graphemebreak.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-369)
@@ -1218,14 +1218,14 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901)
+- [`text.unicode\set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901)
 
   Sets the grapheme breaking information for a UTF-8 input string.
 
   **Call shape [`set_graphemebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10901):**
 
   ```lm2
-  text\unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_graphemebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [graphemebreak.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fgraphemebreak.c&lang=en#line-327)
@@ -1253,8 +1253,8 @@ Code-point properties and grapheme, word and line boundaries answer different qu
       run:
           characters :[4]uint8_t ['a', 0xcc, 0x81, 'b']
           marks :[4]char
-          text\unicode\init_graphemebreak()
-          text\unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
+          text.unicode\init_graphemebreak()
+          text.unicode\set_graphemebreaks_utf8(@characters[0], 4, 0, @marks[0])
           Standard\assert(marks[0] = UnibreakNative\GRAPHEMEBREAK_NOBREAK() && marks[1] = UnibreakNative\GRAPHEMEBREAK_INSIDEACHAR())
           Standard\assert(marks[2] = UnibreakNative\GRAPHEMEBREAK_BREAK() && marks[3] = UnibreakNative\GRAPHEMEBREAK_BREAK())
           Standard\puts("4 UTF-8 bytes: 2 grapheme clusters")
@@ -1265,7 +1265,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_unibreak_graphemes.lm3&lang=en&ref=main#line-1)
 
-- [`text\unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753)
+- [`text.unicode\ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753)
 
   Gets the next Unicode character in a UTF-16 sequence. The index will be advanced to the next complete character, unless the end of string is reached in the middle of a UTF-16 surrogate pair.
 
@@ -1275,7 +1275,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`ub_get_next_char_utf16`](../../docs/core_catalog/bindings/text.lm2#L10753):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf16(input_sv input_len input_ip)
   ```
 
   **C implementation:** [unibreakdef.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-119)
@@ -1288,7 +1288,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762)
+- [`text.unicode\ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762)
 
   Gets the next Unicode character in a UTF-32 sequence. The index will be advanced to the next character.
 
@@ -1298,7 +1298,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`ub_get_next_char_utf32`](../../docs/core_catalog/bindings/text.lm2#L10762):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf32(input_sv input_len input_ip)
   ```
 
   **C implementation:** [unibreakdef.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.c&lang=en#line-161)
@@ -1311,7 +1311,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771)
+- [`text.unicode\ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771)
 
   Function Prototype
 
@@ -1321,7 +1321,7 @@ Code-point properties and grapheme, word and line boundaries answer different qu
   **Call shape [`ub_get_next_char_utf8`](../../docs/core_catalog/bindings/text.lm2#L10771):**
 
   ```lm2
-  text\unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
+  text.unicode\libunibreak\ub_get_next_char_utf8(input_sv input_len input_ip)
   ```
 
   <details>
@@ -1354,7 +1354,7 @@ CharsetNumber:
     return: uint16_t
     run:
         length :size_t 5
-        return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
+        return: text.unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
 The character set registry assigns 106 to UTF-8. Programs can compare identifiers across spelling variants.
@@ -1378,7 +1378,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `inbuf`, `outbuf`, `inbytesleft`, `cd`, `tocode`, `fromcode`, `outbytesleft`, `inbytes_left` | Input/output ranges and remaining byte counts. Iconv advances pointers and updates remaining lengths as it converts; cd retains state between chunks. |
 | `tocode`, `fromcode`, `convset`, `dst`, `codepoint` | Target/source encoding names or a converter set; dst receives an encoded code point in the corresponding helpers. |
 
-- [`text\unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181)
+- [`text.unicode\UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181)
 
   Convert a single Unicode codepoint to UTF-8.
 
@@ -1387,7 +1387,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_UCS4ToUTF8`](../../docs/core_catalog/bindings/text.lm2#L11181):**
 
   ```lm2
-  text\unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
+  text.unicode\sdl\UCS4ToUTF8(input_codepoint input_dst)
   ```
 
   <details>
@@ -1424,7 +1424,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11167)
+- [`text.unicode\iconv`](../../docs/core_catalog/bindings/text.lm2#L11167)
 
   This function converts text between encodings, reading from and writing to a buffer.
 
@@ -1433,7 +1433,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_iconv`](../../docs/core_catalog/bindings/text.lm2#L11167):**
 
   ```lm2
-  text\unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
+  text.unicode\sdl\iconv(input_cd input_inbuf input_inbytesleft input_outbuf input_outbytesleft)
   ```
 
   <details>
@@ -1476,7 +1476,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066)
+- [`text.unicode\iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066)
 
   This function frees a context used for character set conversion.
 
@@ -1485,7 +1485,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_iconv_close`](../../docs/core_catalog/bindings/text.lm2#L11066):**
 
   ```lm2
-  text\unicode\sdl\iconv_close(input_cd)
+  text.unicode\sdl\iconv_close(input_cd)
   ```
 
   <a id="worked-capi_994f5ea02e503ed1"></a>
@@ -1494,7 +1494,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Check whether `iconv_close` succeeded.
 
   ```lm2
-  int: status := text\unicode\sdl\iconv_close(cd), succeeded := status = 0
+  int: status := text.unicode\sdl\iconv_close(cd), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1522,7 +1522,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090)
+- [`text.unicode\iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090)
 
   This function allocates a context for the specified character set conversion.
 
@@ -1532,7 +1532,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_iconv_open`](../../docs/core_catalog/bindings/text.lm2#L11090):**
 
   ```lm2
-  text\unicode\sdl\iconv_open(input_tocode input_fromcode)
+  text.unicode\sdl\iconv_open(input_tocode input_fromcode)
   ```
 
   <details>
@@ -1558,7 +1558,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197)
+- [`text.unicode\iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197)
 
   Helper function to convert a string's encoding in one call.
 
@@ -1567,7 +1567,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_iconv_string`](../../docs/core_catalog/bindings/text.lm2#L11197):**
 
   ```lm2
-  text\unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
+  text.unicode\sdl\iconv_string(input_tocode input_fromcode input_inbuf input_inbytesleft)
   ```
 
   <details>
@@ -1602,14 +1602,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473)
+- [`text.unicode\xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473)
 
   Convert a buffer of text from one codepage to another.
 
   **Call shape [`apr_xlate_conv_buffer`](../../docs/core_catalog/bindings/text.lm2#L9473):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
+  text.unicode\apr_util\xlate_conv_buffer(input_convset input_inbuf input_inbytes_left input_outbuf input_outbytes_left)
   ```
 
   <details>
@@ -1638,14 +1638,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499)
+- [`text.unicode\xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499)
 
   Convert a single-byte character from one charset to another.
 
   **Call shape [`apr_xlate_conv_byte`](../../docs/core_catalog/bindings/text.lm2#L9499):**
 
   ```lm2
-  text\unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
+  text.unicode\apr_util\xlate_conv_byte(input_convset input_inchar)
   ```
 
   <details>
@@ -1674,7 +1674,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `brks`, `maxlen` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `pstr`, `wstr`, `pslen`, `start`, `dst_bytes`, `bytes`, `str_len`, `max_len` | Current string pointer/remainder, starting position or destination capacity. Names containing bytes explicitly count bytes; wstr supplies a wide string. |
 
-- [`text\unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211)
+- [`text.unicode\StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211)
 
   Decode a UTF-8 string in reverse, one Unicode codepoint at a time.
 
@@ -1683,7 +1683,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_StepBackUTF8`](../../docs/core_catalog/bindings/text.lm2#L11211):**
 
   ```lm2
-  text\unicode\sdl\StepBackUTF8(input_start input_pstr)
+  text.unicode\sdl\StepBackUTF8(input_start input_pstr)
   ```
 
   <details>
@@ -1723,7 +1723,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225)
+- [`text.unicode\StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225)
 
   Decode a UTF-8 string, one Unicode codepoint at a time.
 
@@ -1732,7 +1732,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_StepUTF8`](../../docs/core_catalog/bindings/text.lm2#L11225):**
 
   ```lm2
-  text\unicode\sdl\StepUTF8(input_pstr input_pslen)
+  text.unicode\sdl\StepUTF8(input_pstr input_pslen)
   ```
 
   <details>
@@ -1785,7 +1785,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\utf8strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf)
+- [`text.unicode\utf8strlcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_f71fbcd8b02164bf)
 
   Copy an UTF-8 string.
 
@@ -1823,7 +1823,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078)
+- [`text.unicode\utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078)
 
   Count the number of codepoints in a UTF-8 string.
 
@@ -1833,7 +1833,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_utf8strlen`](../../docs/core_catalog/bindings/text.lm2#L11078):**
 
   ```lm2
-  text\unicode\sdl\utf8strlen(input_str)
+  text.unicode\sdl\utf8strlen(input_str)
   ```
 
   <details>
@@ -1870,7 +1870,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239)
+- [`text.unicode\utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239)
 
   Count the number of codepoints in a UTF-8 string, up to n bytes.
 
@@ -1880,7 +1880,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_utf8strnlen`](../../docs/core_catalog/bindings/text.lm2#L11239):**
 
   ```lm2
-  text\unicode\sdl\utf8strnlen(input_str input_bytes)
+  text.unicode\sdl\utf8strnlen(input_str input_bytes)
   ```
 
   <details>
@@ -1921,7 +1921,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147)
+- [`text.unicode\wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147)
 
   This works exactly like wcslen() but doesn't require access to a C runtime.
 
@@ -1931,7 +1931,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcslen`](../../docs/core_catalog/bindings/text.lm2#L11147):**
 
   ```lm2
-  text\unicode\sdl\wcslen(input_wstr)
+  text.unicode\sdl\wcslen(input_wstr)
   ```
 
   <a id="worked-capi_f96eeef53aa2484b"></a>
@@ -1940,7 +1940,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Compare the result of `wcslen` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t text\unicode\sdl\wcslen(wstr)
+  measured :size_t text.unicode\sdl\wcslen(wstr)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1979,7 +1979,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311)
+- [`text.unicode\wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311)
 
   This works exactly like wcsnlen() but doesn't require access to a C runtime.
 
@@ -1989,7 +1989,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcsnlen`](../../docs/core_catalog/bindings/text.lm2#L11311):**
 
   ```lm2
-  text\unicode\sdl\wcsnlen(input_wstr input_maxlen)
+  text.unicode\sdl\wcsnlen(input_wstr input_maxlen)
   ```
 
   <details>
@@ -2027,12 +2027,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746)
+- [`text.unicode\utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746)
 
   **Call shape [`gb_utf8_codepoint_size`](../../docs/core_catalog/bindings/text.lm2#L9746):**
 
   ```lm2
-  text\unicode\gb\utf8_codepoint_size(input_str input_str_len)
+  text.unicode\gb\utf8_codepoint_size(input_str input_str_len)
   ```
 
   **Implementation in header:** [gb.h:6958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6958) · [LMX adapter: text.lm2:9739](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9739)
@@ -2045,14 +2045,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783)
+- [`text.unicode\utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_utf8_strlen`](../../docs/core_catalog/bindings/text.lm2#L9783):**
 
   ```lm2
-  text\unicode\gb\utf8_strlen(input_str)
+  text.unicode\gb\utf8_strlen(input_str)
   ```
 
   <details>
@@ -2074,12 +2074,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735)
+- [`text.unicode\utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735)
 
   **Call shape [`gb_utf8_strnlen`](../../docs/core_catalog/bindings/text.lm2#L9735):**
 
   ```lm2
-  text\unicode\gb\utf8_strnlen(input_str input_max_len)
+  text.unicode\gb\utf8_strnlen(input_str input_max_len)
   ```
 
   **Implementation in header:** [gb.h:6131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6131) · [LMX adapter: text.lm2:9728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-9728)
@@ -2092,14 +2092,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911)
+- [`text.unicode\set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911)
 
   Sets the line breaking information for a UTF-8 input string.
 
   **Call shape [`set_linebreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10911):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -2119,7 +2119,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884)
+- [`text.unicode\set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884)
 
   Sets the line breaking information for a UTF-8 input string.
 
@@ -2129,7 +2129,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`set_linebreaks_utf8_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10884):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf8_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -2149,14 +2149,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921)
+- [`text.unicode\set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921)
 
   Sets the word breaking information for a UTF-8 input string.
 
   **Call shape [`set_wordbreaks_utf8`](../../docs/core_catalog/bindings/text.lm2#L10921):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf8(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [wordbreak.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-477)
@@ -2175,7 +2175,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | --- | --- |
 | `buffer`, `stream`, `vector`, `len`, `data`, `offset`, `length`, `ptr` | A stream buffer/vector and appended data/length. Item_size sets element size and chunk_size allocation growth; enc/csdetect controls encoding detection. |
 
-- [`text\unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092)
+- [`text.unicode\parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092)
 
   Append data to a memory buffer
 
@@ -2184,7 +2184,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_append`](../../docs/core_catalog/bindings/text.lm2#L10092):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
+  text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
   ```
 
   **C implementation:** [buffer.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-120)
@@ -2197,7 +2197,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
+- [`text.unicode\parserutils_buffer_appendv`](../../docs/core_catalog/bindings/help/netsurf_extra_libparserutils.md#method-capi_1e156a884096905a)
 
   **Call form `parserutils_buffer_appendv`:** variadic arguments require a finite typed specialization
 
@@ -2211,7 +2211,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528)
+- [`text.unicode\parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528)
 
   Create a memory buffer
 
@@ -2222,7 +2222,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_create`](../../docs/core_catalog/bindings/text.lm2#L10528):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
   ```
 
   **C implementation:** [buffer.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-23)
@@ -2235,7 +2235,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423)
+- [`text.unicode\parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423)
 
   Destroy a memory buffer
 
@@ -2244,7 +2244,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_destroy`](../../docs/core_catalog/bindings/text.lm2#L10423):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
   ```
 
   **C implementation:** [buffer.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-55)
@@ -2257,7 +2257,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125)
+- [`text.unicode\parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125)
 
   Discard a section of a memory buffer
 
@@ -2266,7 +2266,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_discard`](../../docs/core_catalog/bindings/text.lm2#L10125):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
+  text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
   ```
 
   **C implementation:** [buffer.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-208)
@@ -2279,7 +2279,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430)
+- [`text.unicode\parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430)
 
   Extend the amount of space allocated for a memory buffer
 
@@ -2288,7 +2288,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_grow`](../../docs/core_catalog/bindings/text.lm2#L10430):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
   ```
 
   **C implementation:** [buffer.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-235)
@@ -2301,7 +2301,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110)
+- [`text.unicode\parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110)
 
   Insert data into a memory buffer
 
@@ -2310,7 +2310,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_buffer_insert`](../../docs/core_catalog/bindings/text.lm2#L10110):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
+  text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
   ```
 
   **C implementation:** [buffer.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-175)
@@ -2323,12 +2323,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436)
+- [`text.unicode\parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436)
 
   **Call shape [`parserutils_buffer_randomise`](../../docs/core_catalog/bindings/text.lm2#L10436):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
+  text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
   ```
 
   **C implementation:** [buffer.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-249)
@@ -2341,14 +2341,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243)
+- [`text.unicode\parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243)
 
   Advance the stream's current position
 
   **Call shape [`parserutils_inputstream_advance`](../../docs/core_catalog/bindings/text.lm2#L10243):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
+  text.unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
   ```
 
   **Implementation in header:** [inputstream.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10236)
@@ -2361,7 +2361,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208)
+- [`text.unicode\parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208)
 
   Append data to an input stream
 
@@ -2370,7 +2370,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_append`](../../docs/core_catalog/bindings/text.lm2#L10208):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
+  text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
   ```
 
   **C implementation:** [inputstream.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-169)
@@ -2383,7 +2383,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901)
+- [`text.unicode\parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901)
 
   Create an input stream
 
@@ -2399,7 +2399,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_create`](../../docs/core_catalog/bindings/text.lm2#L9901):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
+  text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
   ```
 
   **C implementation:** [inputstream.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-59)
@@ -2412,7 +2412,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467)
+- [`text.unicode\parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467)
 
   Destroy an input stream
 
@@ -2421,7 +2421,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_destroy`](../../docs/core_catalog/bindings/text.lm2#L10467):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
+  text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
   ```
 
   **C implementation:** [inputstream.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-144)
@@ -2434,7 +2434,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217)
+- [`text.unicode\parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217)
 
   Insert data into stream at current location
 
@@ -2443,7 +2443,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_insert`](../../docs/core_catalog/bindings/text.lm2#L10217):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
+  text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
   ```
 
   **C implementation:** [inputstream.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-195)
@@ -2456,7 +2456,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266)
+- [`text.unicode\parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266)
 
   Look at the character in the stream that starts at offset bytes from the cursor
 
@@ -2476,7 +2476,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_peek`](../../docs/core_catalog/bindings/text.lm2#L10266):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
+  text.unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
   ```
 
   **Implementation in header:** [inputstream.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248)
@@ -2489,7 +2489,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281)
+- [`text.unicode\parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281)
 
   Slow form of css_inputstream_peek.
 
@@ -2509,7 +2509,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_inputstream_peek_slow`](../../docs/core_catalog/bindings/text.lm2#L10281):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
+  text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
   ```
 
   <details>
@@ -2530,7 +2530,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323)
+- [`text.unicode\parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323)
 
   Append an item to the vector
 
@@ -2539,7 +2539,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_append`](../../docs/core_catalog/bindings/text.lm2#L10323):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
+  text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
   ```
 
   **C implementation:** [vector.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-87)
@@ -2552,7 +2552,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502)
+- [`text.unicode\parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502)
 
   Clear a vector
 
@@ -2561,7 +2561,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_clear`](../../docs/core_catalog/bindings/text.lm2#L10502):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_clear(input_vector)
+  text.unicode\libparserutils\parserutils_vector_clear(input_vector)
   ```
 
   **C implementation:** [vector.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-136)
@@ -2574,7 +2574,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367)
+- [`text.unicode\parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367)
 
   Create a vector
 
@@ -2585,7 +2585,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_create`](../../docs/core_catalog/bindings/text.lm2#L10367):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
+  text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
   ```
 
   **C implementation:** [vector.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-35)
@@ -2598,7 +2598,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509)
+- [`text.unicode\parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509)
 
   Destroy a vector instance
 
@@ -2607,7 +2607,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_destroy`](../../docs/core_catalog/bindings/text.lm2#L10509):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
+  text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
   ```
 
   **C implementation:** [vector.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-69)
@@ -2620,7 +2620,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337)
+- [`text.unicode\parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337)
 
   Acquire the length (in items) of the vector.
 
@@ -2629,7 +2629,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_get_length`](../../docs/core_catalog/bindings/text.lm2#L10337):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
+  text.unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
   ```
 
   <a id="worked-capi_8c0aae38811a975b"></a>
@@ -2639,11 +2639,11 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   ```lm2
   ReadParserutilsVectorGetLength:
-      vector :@text\unicode\libparserutils\parserutils_vector
+      vector :@text.unicode\libparserutils\parserutils_vector
       length :@size_t
-      return: text\unicode\libparserutils\parserutils_error
+      return: text.unicode\libparserutils\parserutils_error
       run:
-          return: text\unicode\libparserutils\parserutils_vector_get_length(vector length)
+          return: text.unicode\libparserutils\parserutils_vector_get_length(vector length)
   ```
 
   Calling `run` yields a `parserutils_error` value that another method of the same input type can receive.
@@ -2658,7 +2658,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062)
+- [`text.unicode\parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062)
 
   Peek at an item in a vector
 
@@ -2667,7 +2667,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_peek`](../../docs/core_catalog/bindings/text.lm2#L10062):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
+  text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
   ```
 
   **C implementation:** [vector.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-223)
@@ -2680,7 +2680,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516)
+- [`text.unicode\parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516)
 
   Remove the last item from a vector
 
@@ -2689,7 +2689,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_vector_remove_last`](../../docs/core_catalog/bindings/text.lm2#L10516):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
+  text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
   ```
 
   **C implementation:** [vector.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-155)
@@ -2710,7 +2710,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 | `len`, `lang`, `codepoint`, `brks`, `maxlen`, `count` | Text length/language for boundary detection; brks receives break classes. Off/nextoff/prevoff supplies UTF-8 traversal positions; codepoint is one character. |
 | `stack`, `maxlen`, `item`, `str1`, `str2`, `haystack`, `needle`, `wstr` | An element stack, wide strings for comparison/search or numeric parsing settings. Endp receives the number’s end; topage/frompage selects code pages. |
 
-- [`text\unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125)
+- [`text.unicode\wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125)
 
   Compare two null-terminated wide strings.
 
@@ -2721,7 +2721,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcscmp`](../../docs/core_catalog/bindings/text.lm2#L11125):**
 
   ```lm2
-  text\unicode\sdl\wcscmp(input_str1 input_str2)
+  text.unicode\sdl\wcscmp(input_str1 input_str2)
   ```
 
   <details>
@@ -2747,7 +2747,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136)
+- [`text.unicode\wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136)
 
   Allocate a copy of a wide string.
 
@@ -2756,7 +2756,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcsdup`](../../docs/core_catalog/bindings/text.lm2#L11136):**
 
   ```lm2
-  text\unicode\sdl\wcsdup(input_wstr)
+  text.unicode\sdl\wcsdup(input_wstr)
   ```
 
   <details>
@@ -2784,7 +2784,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcslcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd)
+- [`text.unicode\wcslcat`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b6bdd411022220bd)
 
   Concatenate wide strings.
 
@@ -2823,7 +2823,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcslcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842)
+- [`text.unicode\wcslcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5a93a0f7c9fda842)
 
   Copy a wide string.
 
@@ -2861,7 +2861,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279)
+- [`text.unicode\wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279)
 
   Compare two wide strings up to a number of wchar_t values.
 
@@ -2872,7 +2872,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcsncmp`](../../docs/core_catalog/bindings/text.lm2#L11279):**
 
   ```lm2
-  text\unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
+  text.unicode\sdl\wcsncmp(input_str1 input_str2 input_maxlen)
   ```
 
   <details>
@@ -2909,7 +2909,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254)
+- [`text.unicode\wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254)
 
   Search a wide string, up to n wide chars, for the first instance of a specific substring.
 
@@ -2919,7 +2919,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcsnstr`](../../docs/core_catalog/bindings/text.lm2#L11254):**
 
   ```lm2
-  text\unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
+  text.unicode\sdl\wcsnstr(input_haystack input_needle input_maxlen)
   ```
 
   <details>
@@ -2949,7 +2949,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103)
+- [`text.unicode\wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103)
 
   Search a wide string for the first instance of a specific substring.
 
@@ -2959,7 +2959,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcsstr`](../../docs/core_catalog/bindings/text.lm2#L11103):**
 
   ```lm2
-  text\unicode\sdl\wcsstr(input_haystack input_needle)
+  text.unicode\sdl\wcsstr(input_haystack input_needle)
   ```
 
   <details>
@@ -2987,7 +2987,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297)
+- [`text.unicode\wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297)
 
   Parse a `long` from a wide string.
 
@@ -2996,7 +2996,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`SDL_wcstol`](../../docs/core_catalog/bindings/text.lm2#L11297):**
 
   ```lm2
-  text\unicode\sdl\wcstol(input_str input_endp input_base)
+  text.unicode\sdl\wcstol(input_str input_endp input_base)
   ```
 
   <details>
@@ -3026,14 +3026,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`text\unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526)
+- [`text.unicode\xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526)
 
   Close a codepage translation handle.
 
   **Call shape [`apr_xlate_close`](../../docs/core_catalog/bindings/text.lm2#L9526):**
 
   ```lm2
-  text\unicode\apr_util\xlate_close(input_convset)
+  text.unicode\apr_util\xlate_close(input_convset)
   ```
 
   <details>
@@ -3054,14 +3054,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515)
+- [`text.unicode\xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515)
 
   Set up for converting text from one charset to another.
 
   **Call shape [`apr_xlate_open`](../../docs/core_catalog/bindings/text.lm2#L9515):**
 
   ```lm2
-  text\unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
+  text.unicode\apr_util\xlate_open(input_convset input_topage input_frompage input_pool)
   ```
 
   <details>
@@ -3095,14 +3095,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486)
+- [`text.unicode\xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486)
 
   Find out whether or not the specified conversion is single-byte-only.
 
   **Call shape [`apr_xlate_sb_get`](../../docs/core_catalog/bindings/text.lm2#L9486):**
 
   ```lm2
-  text\unicode\apr_util\xlate_sb_get(input_convset input_onoff)
+  text.unicode\apr_util\xlate_sb_get(input_convset input_onoff)
   ```
 
   <details>
@@ -3123,14 +3123,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968)
+- [`text.unicode\init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968)
 
   Does nothing. This is kept for binary compatibility.
 
   **Call shape [`init_linebreak`](../../docs/core_catalog/bindings/text.lm2#L10968):**
 
   ```lm2
-  text\unicode\libunibreak\init_linebreak()
+  text.unicode\libunibreak\init_linebreak()
   ```
 
   **C implementation:** [linebreak.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-548)
@@ -3143,14 +3143,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974)
+- [`text.unicode\init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974)
 
   Initializes the wordbreak internals. It currently does nothing, but it may in the future.
 
   **Call shape [`init_wordbreak`](../../docs/core_catalog/bindings/text.lm2#L10974):**
 
   ```lm2
-  text\unicode\libunibreak\init_wordbreak()
+  text.unicode\libunibreak\init_wordbreak()
   ```
 
   **C implementation:** [wordbreak.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-63)
@@ -3163,7 +3163,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953)
+- [`text.unicode\is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953)
 
   Tells whether a line break can occur between two Unicode characters. This is a wrapper function to expose a simple interface. Generally speaking, it is better to use #set_linebreaks_utf32 instead, since complicated cases involving combining marks, spaces, etc. cannot be correctly processed.
 
@@ -3173,7 +3173,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`is_line_breakable`](../../docs/core_catalog/bindings/text.lm2#L10953):**
 
   ```lm2
-  text\unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
+  text.unicode\libunibreak\is_line_breakable(input_char1 input_char2 input_lang)
   ```
 
   **C implementation:** [linebreak.c:1656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Flinebreak.c&lang=en#line-1656)
@@ -3186,12 +3186,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578)
+- [`text.unicode\lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578)
 
   **Call shape [`lmx_ea_iswalnum`](../../docs/core_catalog/bindings/text.lm2#L9578):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswalnum(input_codepoint)
   ```
 
   <a id="worked-capi_6eeefe0602ba068d"></a>
@@ -3200,9 +3200,9 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   Test whether the digit “7” is allowed in a field limited to letters and digits. Its code point is 55.
 
   ```lm2
-  point :text\unicode\ea_libc\lmx_ea_wint_t 55
+  point :text.unicode\ea_libc\lmx_ea_wint_t 55
   int:
-      classification := text\unicode\ea_libc\lmx_ea_iswalnum(point)
+      classification := text.unicode\ea_libc\lmx_ea_iswalnum(point)
       allowed := classification != 0
   ```
 
@@ -3218,12 +3218,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590)
+- [`text.unicode\lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590)
 
   **Call shape [`lmx_ea_iswblank`](../../docs/core_catalog/bindings/text.lm2#L9590):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswblank(input_codepoint)
   ```
 
   **C implementation:** [iswblank.c:4 (iswblank)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswblank.c&lang=en#line-4)
@@ -3236,12 +3236,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596)
+- [`text.unicode\lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596)
 
   **Call shape [`lmx_ea_iswcntrl`](../../docs/core_catalog/bindings/text.lm2#L9596):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswcntrl(input_codepoint)
   ```
 
   **C implementation:** [iswcntrl.c:3 (iswcntrl)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswcntrl.c&lang=en#line-3)
@@ -3254,12 +3254,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608)
+- [`text.unicode\lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608)
 
   **Call shape [`lmx_ea_iswgraph`](../../docs/core_catalog/bindings/text.lm2#L9608):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswgraph(input_codepoint)
   ```
 
   **C implementation:** [iswgraph.c:3 (iswgraph)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswgraph.c&lang=en#line-3)
@@ -3272,12 +3272,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620)
+- [`text.unicode\lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620)
 
   **Call shape [`lmx_ea_iswprint`](../../docs/core_catalog/bindings/text.lm2#L9620):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswprint(input_codepoint)
   ```
 
   **C implementation:** [iswprint.c:10 (iswprint)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswprint.c&lang=en#line-10)
@@ -3290,12 +3290,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626)
+- [`text.unicode\lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626)
 
   **Call shape [`lmx_ea_iswpunct`](../../docs/core_catalog/bindings/text.lm2#L9626):**
 
   ```lm2
-  text\unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
+  text.unicode\ea_libc\lmx_ea_iswpunct(input_codepoint)
   ```
 
   **C implementation:** [iswpunct.c:7 (iswpunct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fwchar%2Fiswpunct.c&lang=en#line-7)
@@ -3308,7 +3308,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`text\unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880)
+- [`text.unicode\parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880)
 
   Convert a string to a parserutils error value
 
@@ -3317,7 +3317,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_error_from_string`](../../docs/core_catalog/bindings/text.lm2#L9880):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
+  text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
   ```
 
   <details>
@@ -3337,7 +3337,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411)
+- [`text.unicode\parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411)
 
   Convert a parserutils error value to a string
 
@@ -3346,7 +3346,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_error_to_string`](../../docs/core_catalog/bindings/text.lm2#L10411):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_error_to_string(input_error)
+  text.unicode\libparserutils\parserutils_error_to_string(input_error)
   ```
 
   <details>
@@ -3366,7 +3366,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352)
+- [`text.unicode\parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352)
 
   Create a stack
 
@@ -3377,7 +3377,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_stack_create`](../../docs/core_catalog/bindings/text.lm2#L10352):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
+  text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
   ```
 
   **C implementation:** [stack.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-35)
@@ -3390,7 +3390,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479)
+- [`text.unicode\parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479)
 
   Destroy a stack instance
 
@@ -3399,7 +3399,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_stack_destroy`](../../docs/core_catalog/bindings/text.lm2#L10479):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
+  text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
   ```
 
   **C implementation:** [stack.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-69)
@@ -3412,7 +3412,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490)
+- [`text.unicode\parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490)
 
   Retrieve a pointer to the current item on the stack
 
@@ -3421,7 +3421,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_stack_get_current`](../../docs/core_catalog/bindings/text.lm2#L10490):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
+  text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
   ```
 
   **C implementation:** [stack.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-151)
@@ -3434,7 +3434,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309)
+- [`text.unicode\parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309)
 
   Pop an item off a stack
 
@@ -3443,7 +3443,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_stack_pop`](../../docs/core_catalog/bindings/text.lm2#L10309):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
+  text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
   ```
 
   **C implementation:** [stack.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-126)
@@ -3456,7 +3456,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295)
+- [`text.unicode\parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295)
 
   Push an item onto the stack
 
@@ -3465,7 +3465,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`parserutils_stack_push`](../../docs/core_catalog/bindings/text.lm2#L10295):**
 
   ```lm2
-  text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
+  text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
   ```
 
   **C implementation:** [stack.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-87)
@@ -3478,14 +3478,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817)
+- [`text.unicode\set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817)
 
   Sets the line breaking information for a UTF-16 input string.
 
   **Call shape [`set_linebreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10817):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3505,7 +3505,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790)
+- [`text.unicode\set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790)
 
   Sets the line breaking information for a UTF-16 input string.
 
@@ -3515,7 +3515,7 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
   **Call shape [`set_linebreaks_utf16_per_code_point`](../../docs/core_catalog/bindings/text.lm2#L10790):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf16_per_code_point(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3535,14 +3535,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855)
+- [`text.unicode\set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855)
 
   Sets the line breaking information for a UTF-32 input string.
 
   **Call shape [`set_linebreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10855):**
 
   ```lm2
-  text\unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_linebreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   <details>
@@ -3562,14 +3562,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827)
+- [`text.unicode\set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827)
 
   Sets the word breaking information for a UTF-16 input string.
 
   **Call shape [`set_wordbreaks_utf16`](../../docs/core_catalog/bindings/text.lm2#L10827):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf16(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [wordbreak.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-497)
@@ -3582,14 +3582,14 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865)
+- [`text.unicode\set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865)
 
   Sets the word breaking information for a UTF-32 input string.
 
   **Call shape [`set_wordbreaks_utf32`](../../docs/core_catalog/bindings/text.lm2#L10865):**
 
   ```lm2
-  text\unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
+  text.unicode\libunibreak\set_wordbreaks_utf32(input_s input_len input_lang input_brks)
   ```
 
   **C implementation:** [wordbreak.c:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Fwordbreak.c&lang=en#line-517)
@@ -3602,12 +3602,12 @@ UTF-8 traversal moves by code points while retaining byte positions. iconv conve
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`text\unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936)
+- [`text.unicode\ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936)
 
   **Call shape [`ub_bsearch`](../../docs/core_catalog/bindings/text.lm2#L10936):**
 
   ```lm2
-  text\unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
+  text.unicode\libunibreak\ub_bsearch(input_ch input_ptr input_count input_size)
   ```
 
   **Implementation in header:** [unibreakdef.h:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibunibreak%2Fsrc%2Funibreakdef.h&lang=en#line-65) · [LMX adapter: text.lm2:10926](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10926)
@@ -3630,9 +3630,9 @@ BetweenLetters:
     const: language :@char
     return: int
     run:
-        left :text\unicode\libunibreak\utf32_t 97
-        right :text\unicode\libunibreak\utf32_t 98
-        return: text\unicode\libunibreak\is_line_breakable(left right language)
+        left :text.unicode\libunibreak\utf32_t 97
+        right :text.unicode\libunibreak\utf32_t 98
+        return: text.unicode\libunibreak\is_line_breakable(left right language)
 ```
 
 Code 2 prohibits the break. Ordinary line layout keeps these letters together.

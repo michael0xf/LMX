@@ -6,7 +6,7 @@ Types and compound values — the netCDF library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid`, `typeidp` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Compound size, member index/type, byte offset and array-member shape. Def/insert receives this description; inq returns it through the corresponding result locations. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064)
+- [`document.netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064)
 
   Not implemented for a dispatch table.
 
@@ -35,7 +35,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-207)
@@ -48,7 +48,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143)
+- [`document.netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143)
 
   Not implemented for a dispatch table.
 
@@ -57,7 +57,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
+  document.netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
   ```
 
   **C implementation:** [dnotnc4.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-269)
@@ -70,7 +70,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838)
+- [`document.netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838)
 
   Not implemented for a dispatch table.
 
@@ -79,7 +79,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-288)
@@ -92,12 +92,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967)
+- [`document.netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967)
 
   **Call shape [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  document.netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [dnotnc4.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-246)
@@ -110,7 +110,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916)
+- [`document.netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916)
 
   Not implemented for a dispatch table.
 
@@ -119,7 +119,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [dnotnc4.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-225)
@@ -132,7 +132,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097)
+- [`document.netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097)
 
   Create a compound type.
 
@@ -173,7 +173,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
+  document.netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
   ```
 
   <details>
@@ -193,7 +193,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526)
+- [`document.netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526)
 
   Get the name, size, and number of fields in a compound type.
 
@@ -206,7 +206,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
+  document.netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
   ```
 
   **C implementation:** [dcompound.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-175)
@@ -219,7 +219,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168)
+- [`document.netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168)
 
   Given the xtype and the fieldid, get all info about it.
 
@@ -232,7 +232,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
+  document.netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
   ```
 
   **C implementation:** [dcompound.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-287)
@@ -245,7 +245,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188)
+- [`document.netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188)
 
   Given the xtype and the fieldid, get the sizes of dimensions for that field. User must have allocated storage for the dim_sizes.
 
@@ -258,7 +258,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
+  document.netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
   ```
 
   **C implementation:** [dcompound.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-443)
@@ -271,7 +271,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856)
+- [`document.netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856)
 
   Given the xtype and the name, get the fieldid.
 
@@ -284,7 +284,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
+  document.netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
   ```
 
   **C implementation:** [dcompound.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-475)
@@ -297,7 +297,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076)
+- [`document.netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076)
 
   Given the typeid and the fieldid, get the name.
 
@@ -310,7 +310,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
+  document.netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
   ```
 
   **C implementation:** [dcompound.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-321)
@@ -323,7 +323,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206)
+- [`document.netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206)
 
   Given the xtype and the fieldid, get the number of dimensions for that field (scalars are 0).
 
@@ -336,7 +336,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
   ```
 
   **C implementation:** [dcompound.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-413)
@@ -349,7 +349,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244)
+- [`document.netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244)
 
   Given the xtype and fieldid, get the offset.
 
@@ -362,7 +362,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
+  document.netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
   ```
 
   **C implementation:** [dcompound.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-353)
@@ -375,7 +375,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225)
+- [`document.netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225)
 
   Given the xtype and the fieldid, get the type of that field.
 
@@ -388,7 +388,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
+  document.netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
   ```
 
   **C implementation:** [dcompound.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-383)
@@ -401,7 +401,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345)
+- [`document.netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345)
 
   Get the name of a compound type.
 
@@ -414,7 +414,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
+  document.netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
   ```
 
   **C implementation:** [dcompound.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-203)
@@ -427,7 +427,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543)
+- [`document.netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543)
 
   Get the number of fields in this compound type.
 
@@ -440,7 +440,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
+  document.netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
   ```
 
   **C implementation:** [dcompound.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-249)
@@ -453,7 +453,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559)
+- [`document.netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559)
 
   Get the size of a compound type.
 
@@ -466,7 +466,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
+  document.netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
   ```
 
   <a id="worked-capi_0ca9c5eb5fd63b37"></a>
@@ -476,7 +476,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+      status := document.netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
       succeeded := status = 0
   ```
 
@@ -492,7 +492,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994)
+- [`document.netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994)
 
   Insert a named array into a compound type.
 
@@ -511,7 +511,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
+  document.netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
   ```
 
   **C implementation:** [dcompound.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-141)
@@ -524,7 +524,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938)
+- [`document.netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938)
 
   Insert a named field into a compound type.
 
@@ -542,7 +542,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
+  document.netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
   ```
 
   **C implementation:** [dcompound.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=en#line-99)
@@ -555,12 +555,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578)
+- [`document.netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578)
 
   **Call shape [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_abort_compound(input_tag)
+  document.netcdf\netcdf\ncaux_abort_compound(input_tag)
   ```
 
   **C implementation:** [daux.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-104)
@@ -573,14 +573,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656)
+- [`document.netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656)
 
   This code is a variant of the H5detect.c code from HDF5. Author: D. Heimbigner 10/7/2008
 
   **Call shape [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
+  document.netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
   ```
 
   **C implementation:** [daux.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-72)
@@ -593,12 +593,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342)
+- [`document.netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342)
 
   **Call shape [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
+  document.netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
   ```
 
   **C implementation:** [daux.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-166)
@@ -620,7 +620,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | An enum’s base integer type, member name/value or index. Queries separately return base-type size and member count. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874)
+- [`document.netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874)
 
   Not implemented for a dispatch table.
 
@@ -629,7 +629,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-343)
@@ -642,7 +642,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262)
+- [`document.netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262)
 
   Not implemented for a dispatch table.
 
@@ -651,7 +651,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-362)
@@ -664,7 +664,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096)
+- [`document.netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096)
 
   Not implemented for a dispatch table.
 
@@ -673,7 +673,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [dnotnc4.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-380)
@@ -686,7 +686,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799)
+- [`document.netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799)
 
   Not implemented for a dispatch table.
 
@@ -695,7 +695,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-398)
@@ -708,7 +708,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895)
+- [`document.netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895)
 
   Create an enum type. Provide a base type and a name. At the moment only ints are accepted as base types.
 
@@ -726,7 +726,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
+  document.netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
   ```
 
   **C implementation:** [denum.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-43)
@@ -739,7 +739,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368)
+- [`document.netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368)
 
   Get information about an enum type: its name, base type and the number of members defined.
 
@@ -752,7 +752,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
+  document.netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
   ```
 
   **C implementation:** [denum.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-107)
@@ -765,7 +765,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280)
+- [`document.netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280)
 
   If value is zero and there is no matching ident, then return _UNDEFINED
 
@@ -778,7 +778,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
+  document.netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
   ```
 
   **C implementation:** [denum.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-164)
@@ -791,7 +791,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116)
+- [`document.netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116)
 
   Get information about an enum member: a name and value. Name size will be <= NC_MAX_NAME.
 
@@ -804,7 +804,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
+  document.netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
   ```
 
   **C implementation:** [denum.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=en#line-140)
@@ -817,7 +817,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820)
+- [`document.netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820)
 
   Insert a named value into an enum type. The value must fit within the size of the enum type, the name size must be <= NC_MAX_NAME.
 
@@ -835,7 +835,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
+  document.netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
   ```
 
   <a id="worked-capi_a4d3e31cc08e79af"></a>
@@ -845,7 +845,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+      status := document.netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
       succeeded := status = 0
   ```
 
@@ -870,7 +870,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | An opaque datatype size or variable-length values. Vl/vlens supplies one value or an array; nelems is the array’s element count. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075)
+- [`document.netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075)
 
   Not implemented for a dispatch table.
 
@@ -879,7 +879,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-307)
@@ -892,7 +892,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752)
+- [`document.netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752)
 
   Not implemented for a dispatch table.
 
@@ -901,7 +901,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
   ```
 
   **C implementation:** [dnotnc4.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-325)
@@ -914,7 +914,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117)
+- [`document.netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117)
 
   Create an opaque type. Provide a size and a name.
 
@@ -932,7 +932,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
+  document.netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
   ```
 
   **C implementation:** [dopaque.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-33)
@@ -945,7 +945,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773)
+- [`document.netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773)
 
   Create a variable length type.
 
@@ -963,7 +963,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
+  document.netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
   ```
 
   **C implementation:** [dvlen.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-92)
@@ -976,7 +976,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683)
+- [`document.netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683)
 
   This function is a special case of "nc_free_vlens" where nelem == 1
 
@@ -985,7 +985,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlen(input_vl)
+  document.netcdf\netcdf\nc_free_vlen(input_vl)
   ```
 
   <a id="worked-capi_74a7071b00924fa1"></a>
@@ -994,7 +994,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_vlen` succeeded.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1009,7 +1009,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455)
+- [`document.netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455)
 
   When you read an array of VLEN typed instances, the library will allocate the storage space for the data in each VLEN in the array (but not the array itself). That VLEN data must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the VLEN instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
@@ -1018,7 +1018,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
+  document.netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
   <details>
@@ -1041,7 +1041,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412)
+- [`document.netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412)
 
   Get information about an opaque type.
 
@@ -1054,7 +1054,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
+  document.netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
   ```
 
   **C implementation:** [dopaque.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=en#line-61)
@@ -1067,7 +1067,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434)
+- [`document.netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434)
 
   Find out about a vlen.
 
@@ -1080,7 +1080,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
+  document.netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
   ```
 
   **C implementation:** [dvlen.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=en#line-120)
@@ -1101,7 +1101,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `xtypeid` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | An array and element count for deep copying/reclamation. Copyp receives a new buffer; the datatype identifies nested strings and variable-length values. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015)
+- [`document.netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015)
 
   Copy vector of arbitrary type instances. This recursively walks the top-level instances to copy any nested data such as vlen or strings or such.
 
@@ -1110,7 +1110,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
+  document.netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
   <details>
@@ -1135,14 +1135,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034)
+- [`document.netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034)
 
   **Result:** error code
 
   **Call shape [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
+  document.netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
   ```
 
   **C implementation:** [dinstance.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-229)
@@ -1155,7 +1155,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472)
+- [`document.netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472)
 
   When you read an array of string typed instances, the library will allocate the storage space for the strings in the array (but not the array itself). The strings must be freed eventually, so pass the pointer to the array plus the number of elements in the array to this function when you're done with the data, and it will free the all the string instances. The caller is still responsible for free'ing the array itself, if it was dynamically allocated.
 
@@ -1164,7 +1164,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_string(input_nelems input_data)
+  document.netcdf\netcdf\nc_free_string(input_nelems input_data)
   ```
 
   <a id="worked-capi_955e3e5d165f1f62"></a>
@@ -1173,7 +1173,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   Check whether `nc_free_string` succeeded.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -1203,7 +1203,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300)
+- [`document.netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300)
 
   Reclaim an array of instances of an arbitrary type. This function is intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This function recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
@@ -1212,7 +1212,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
+  document.netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   <details>
@@ -1240,14 +1240,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309)
+- [`document.netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309)
 
   **Result:** error code
 
   **Call shape [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
+  document.netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   **C implementation:** [dinstance.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=en#line-146)
@@ -1260,7 +1260,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
+- [`document.netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
 
   **Call form `ncaux_copy_data`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1272,7 +1272,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
+- [`document.netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
 
   **Call form `ncaux_copy_data_all`:** the retained catalogue marks this declaration as unimplemented in the pinned source/build
 
@@ -1284,7 +1284,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847)
+- [`document.netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847)
 
   Reclaim a vector of instances of arbitrary type. Intended for use with e.g. nc_get_vara or the input to e.g. nc_put_vara. This recursively walks the top-level instances to reclaim any nested data such as vlen or strings or such.
 
@@ -1293,7 +1293,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
+  document.netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
 
   <details>
@@ -1334,7 +1334,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857)
+- [`document.netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857)
 
   This function is just a wrapper around nc_reclaim_data_all.
 
@@ -1343,7 +1343,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
+  document.netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
   ```
 
   **C implementation:** [daux.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-918)
@@ -1365,7 +1365,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | The stored/transferred value’s type. Arguments ending in p return a type ID where the method creates or queries one. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Outputs for size, class, base type and alignment; typeids/ntypes returns the user-defined type list. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920)
+- [`document.netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920)
 
   Get the id of a type from the name.
 
@@ -1374,7 +1374,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-740)
@@ -1387,7 +1387,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781)
+- [`document.netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781)
 
   Not implemented for a dispatch table.
 
@@ -1396,7 +1396,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [dnotnc4.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-703)
@@ -1409,7 +1409,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458)
+- [`document.netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458)
 
   Not implemented for a dispatch table.
 
@@ -1418,7 +1418,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  document.netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **C implementation:** [dnotnc4.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=en#line-723)
@@ -1431,7 +1431,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394)
+- [`document.netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394)
 
   Get the name and size of a type.
 
@@ -1480,7 +1480,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
+  document.netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
   ```
 
   **C implementation:** [dfile.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=en#line-1758)
@@ -1493,7 +1493,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936)
+- [`document.netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936)
 
   Get the id of a type from the name, which might be a fully qualified name
 
@@ -1506,7 +1506,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
+  document.netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
   ```
 
   **C implementation:** [dtype.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-102)
@@ -1519,7 +1519,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819)
+- [`document.netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819)
 
   Find all user-defined types for a location. This finds all user-defined types in a group.
 
@@ -1529,7 +1529,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
+  document.netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
   ```
 
   **C implementation:** [dgroup.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=en#line-245)
@@ -1542,7 +1542,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506)
+- [`document.netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506)
 
   Find out about a user defined type.
 
@@ -1555,7 +1555,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
+  document.netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
   ```
 
   **C implementation:** [dtype.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=en#line-146)
@@ -1568,12 +1568,12 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479)
+- [`document.netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479)
 
   **Call shape [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
+  document.netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
   ```
 
   **C implementation:** [daux.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-927)
@@ -1586,14 +1586,14 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444)
+- [`document.netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444)
 
   Takes any type
 
   **Call shape [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
+  document.netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
   ```
 
   **C implementation:** [daux.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-938)
@@ -1606,7 +1606,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509)
+- [`document.netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509)
 
   This v2 function is used in the nc_test program.
 
@@ -1615,7 +1615,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
   **Call shape [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509):**
 
   ```lm2
-  document\netcdf\netcdf\nctypelen(input_datatype)
+  document.netcdf\netcdf\nctypelen(input_datatype)
   ```
 
   <a id="worked-capi_4df8717902fc9622"></a>
@@ -1625,7 +1625,7 @@ User-defined types describe compounds, enums, opaque data and variable-length va
 
   ```lm2
   int:
-      observed := document\netcdf\netcdf\nctypelen(datatype)
+      observed := document.netcdf\netcdf\nctypelen(datatype)
       matches := observed = expected
   ```
 

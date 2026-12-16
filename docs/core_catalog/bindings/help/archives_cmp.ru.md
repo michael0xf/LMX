@@ -11,7 +11,7 @@
 MessagePackRevision:
     return: uint32_t
     run:
-        return: document\binary\cmp\cmp_mp_version()
+        return: document.binary\cmp\cmp_mp_version()
 ```
 
 Функция возвращает 5. Это номер спецификации формата, у самой библиотеки своя нумерация выпусков.
@@ -60,7 +60,7 @@ void cmp_init ( cmp_ctx_t * ctx , void * buf , cmp_reader read , cmp_skipper ski
 **Форма вызова [`cmp_init`](../document.lm2#L1140):**
 
 ```lm2
-document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
+document.binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
 ```
 
 <details>
@@ -101,7 +101,7 @@ uint32_t cmp_mp_version ( void )
 **Форма вызова [`cmp_mp_version`](../document.lm2#L2291):**
 
 ```lm2
-document\binary\cmp\cmp_mp_version()
+document.binary\cmp\cmp_mp_version()
 ```
 
 **Реализация C:** [cmp.c:803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-803)
@@ -132,7 +132,7 @@ bool cmp_object_as_array ( const cmp_object_t * obj , uint32_t * size )
 **Форма вызова [`cmp_object_as_array`](../document.lm2#L2230):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_array(input_obj input_size)
+document.binary\cmp\cmp_object_as_array(input_obj input_size)
 ```
 
 **Реализация C:** [cmp.c:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3467)
@@ -163,7 +163,7 @@ bool cmp_object_as_bin ( const cmp_object_t * obj , uint32_t * size )
 **Форма вызова [`cmp_object_as_bin`](../document.lm2#L2236):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_bin(input_obj input_size)
+document.binary\cmp\cmp_object_as_bin(input_obj input_size)
 ```
 
 **Реализация C:** [cmp.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3455)
@@ -194,7 +194,7 @@ bool cmp_object_as_bool ( const cmp_object_t * obj , bool * b )
 **Форма вызова [`cmp_object_as_bool`](../document.lm2#L2193):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_bool(input_obj input_b)
+document.binary\cmp\cmp_object_as_bool(input_obj input_b)
 ```
 
 **Реализация C:** [cmp.c:3429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3429)
@@ -225,7 +225,7 @@ bool cmp_object_as_char ( const cmp_object_t * obj , int8_t * c )
 **Форма вызова [`cmp_object_as_char`](../document.lm2#L2167):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_char(input_obj input_c)
+document.binary\cmp\cmp_object_as_char(input_obj input_c)
 ```
 
 **Реализация C:** [cmp.c:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3223)
@@ -256,7 +256,7 @@ bool cmp_object_as_double ( const cmp_object_t * obj , double * d )
 **Форма вызова [`cmp_object_as_double`](../document.lm2#L2096):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_double(input_obj input_d)
+document.binary\cmp\cmp_object_as_double(input_obj input_d)
 ```
 
 **Реализация C:** [cmp.c:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3419)
@@ -288,7 +288,7 @@ bool cmp_object_as_ext ( const cmp_object_t * obj , int8_t * type , uint32_t * s
 **Форма вызова [`cmp_object_as_ext`](../document.lm2#L2181):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
+document.binary\cmp\cmp_object_as_ext(input_obj input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:3491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3491)
@@ -319,7 +319,7 @@ bool cmp_object_as_float ( const cmp_object_t * obj , float * f )
 **Форма вызова [`cmp_object_as_float`](../document.lm2#L2108):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_float(input_obj input_f)
+document.binary\cmp\cmp_object_as_float(input_obj input_f)
 ```
 
 **Реализация C:** [cmp.c:3410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3410)
@@ -350,7 +350,7 @@ bool cmp_object_as_int ( const cmp_object_t * obj , int32_t * i )
 **Форма вызова [`cmp_object_as_int`](../document.lm2#L2134):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_int(input_obj input_i)
+document.binary\cmp\cmp_object_as_int(input_obj input_i)
 ```
 
 **Реализация C:** [cmp.c:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3269)
@@ -381,7 +381,7 @@ bool cmp_object_as_long ( const cmp_object_t * obj , int64_t * d )
 **Форма вызова [`cmp_object_as_long`](../document.lm2#L2147):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_long(input_obj input_d)
+document.binary\cmp\cmp_object_as_long(input_obj input_d)
 ```
 
 **Реализация C:** [cmp.c:3301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3301)
@@ -412,7 +412,7 @@ bool cmp_object_as_map ( const cmp_object_t * obj , uint32_t * size )
 **Форма вызова [`cmp_object_as_map`](../document.lm2#L2242):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_map(input_obj input_size)
+document.binary\cmp\cmp_object_as_map(input_obj input_size)
 ```
 
 **Реализация C:** [cmp.c:3479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3479)
@@ -443,7 +443,7 @@ bool cmp_object_as_short ( const cmp_object_t * obj , int16_t * s )
 **Форма вызова [`cmp_object_as_short`](../document.lm2#L2121):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_short(input_obj input_s)
+document.binary\cmp\cmp_object_as_short(input_obj input_s)
 ```
 
 **Реализация C:** [cmp.c:3243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3243)
@@ -474,7 +474,7 @@ bool cmp_object_as_sinteger ( const cmp_object_t * obj , int64_t * d )
 **Форма вызова [`cmp_object_as_sinteger`](../document.lm2#L2154):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_sinteger(input_obj input_d)
+document.binary\cmp\cmp_object_as_sinteger(input_obj input_d)
 ```
 
 **Реализация C:** [cmp.c:3339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3339)
@@ -505,7 +505,7 @@ bool cmp_object_as_str ( const cmp_object_t * obj , uint32_t * size )
 **Форма вызова [`cmp_object_as_str`](../document.lm2#L2248):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_str(input_obj input_size)
+document.binary\cmp\cmp_object_as_str(input_obj input_size)
 ```
 
 **Реализация C:** [cmp.c:3442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3442)
@@ -536,7 +536,7 @@ bool cmp_object_as_uchar ( const cmp_object_t * obj , uint8_t * c )
 **Форма вызова [`cmp_object_as_uchar`](../document.lm2#L2281):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uchar(input_obj input_c)
+document.binary\cmp\cmp_object_as_uchar(input_obj input_c)
 ```
 
 **Реализация C:** [cmp.c:3343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3343)
@@ -567,7 +567,7 @@ bool cmp_object_as_uint ( const cmp_object_t * obj , uint32_t * i )
 **Форма вызова [`cmp_object_as_uint`](../document.lm2#L2219):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uint(input_obj input_i)
+document.binary\cmp\cmp_object_as_uint(input_obj input_i)
 ```
 
 **Реализация C:** [cmp.c:3368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3368)
@@ -598,7 +598,7 @@ bool cmp_object_as_uinteger ( const cmp_object_t * obj , uint64_t * u )
 **Форма вызова [`cmp_object_as_uinteger`](../document.lm2#L2261):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_uinteger(input_obj input_u)
+document.binary\cmp\cmp_object_as_uinteger(input_obj input_u)
 ```
 
 **Реализация C:** [cmp.c:3405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3405)
@@ -629,7 +629,7 @@ bool cmp_object_as_ulong ( const cmp_object_t * obj , uint64_t * u )
 **Форма вызова [`cmp_object_as_ulong`](../document.lm2#L2268):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ulong(input_obj input_u)
+document.binary\cmp\cmp_object_as_ulong(input_obj input_u)
 ```
 
 **Реализация C:** [cmp.c:3385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3385)
@@ -660,7 +660,7 @@ bool cmp_object_as_ushort ( const cmp_object_t * obj , uint16_t * s )
 **Форма вызова [`cmp_object_as_ushort`](../document.lm2#L2206):**
 
 ```lm2
-document\binary\cmp\cmp_object_as_ushort(input_obj input_s)
+document.binary\cmp\cmp_object_as_ushort(input_obj input_s)
 ```
 
 **Реализация C:** [cmp.c:3354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3354)
@@ -690,7 +690,7 @@ bool cmp_object_is_array ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_array`](../document.lm2#L2358):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_array(input_obj)
+document.binary\cmp\cmp_object_is_array(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3185)
@@ -720,7 +720,7 @@ bool cmp_object_is_bin ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_bin`](../document.lm2#L2363):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_bin(input_obj)
+document.binary\cmp\cmp_object_is_bin(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3174)
@@ -750,7 +750,7 @@ bool cmp_object_is_bool ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_bool`](../document.lm2#L2368):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_bool(input_obj)
+document.binary\cmp\cmp_object_is_bool(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3155)
@@ -780,7 +780,7 @@ bool cmp_object_is_char ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_char`](../document.lm2#L2373):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_char(input_obj)
+document.binary\cmp\cmp_object_is_char(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3033)
@@ -810,7 +810,7 @@ bool cmp_object_is_double ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_double`](../document.lm2#L2378):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_double(input_obj)
+document.binary\cmp\cmp_object_is_double(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3141)
@@ -840,7 +840,7 @@ bool cmp_object_is_ext ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_ext`](../document.lm2#L2383):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ext(input_obj)
+document.binary\cmp\cmp_object_is_ext(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3207)
@@ -870,7 +870,7 @@ bool cmp_object_is_float ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_float`](../document.lm2#L2388):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_float(input_obj)
+document.binary\cmp\cmp_object_is_float(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3134)
@@ -900,7 +900,7 @@ bool cmp_object_is_int ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_int`](../document.lm2#L2393):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_int(input_obj)
+document.binary\cmp\cmp_object_is_int(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3054](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3054)
@@ -943,7 +943,7 @@ bool is_signed = cmp_object_is_long(&object); /* true */
 **Форма вызова [`cmp_object_is_long`](../document.lm2#L2404):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_long(input_obj)
+document.binary\cmp\cmp_object_is_long(input_obj)
 ```
 
 <a id="worked-capi_46221a274e9be8e1"></a>
@@ -953,7 +953,7 @@ document\binary\cmp\cmp_object_is_long(input_obj)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\cmp\cmp_object_is_long(obj)
+flag :native_bool document.binary\cmp\cmp_object_is_long(obj)
 if: flag
     matches += 1
 ```
@@ -987,7 +987,7 @@ bool cmp_object_is_map ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_map`](../document.lm2#L2409):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_map(input_obj)
+document.binary\cmp\cmp_object_is_map(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3196)
@@ -1017,7 +1017,7 @@ bool cmp_object_is_nil ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_nil`](../document.lm2#L2414):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_nil(input_obj)
+document.binary\cmp\cmp_object_is_nil(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3148)
@@ -1047,7 +1047,7 @@ bool cmp_object_is_short ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_short`](../document.lm2#L2419):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_short(input_obj)
+document.binary\cmp\cmp_object_is_short(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3043)
@@ -1077,7 +1077,7 @@ bool cmp_object_is_sinteger ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_sinteger`](../document.lm2#L2424):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_sinteger(input_obj)
+document.binary\cmp\cmp_object_is_sinteger(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3079)
@@ -1107,7 +1107,7 @@ bool cmp_object_is_str ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_str`](../document.lm2#L2429):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_str(input_obj)
+document.binary\cmp\cmp_object_is_str(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3162)
@@ -1137,7 +1137,7 @@ bool cmp_object_is_uchar ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_uchar`](../document.lm2#L2434):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uchar(input_obj)
+document.binary\cmp\cmp_object_is_uchar(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3083)
@@ -1167,7 +1167,7 @@ bool cmp_object_is_uint ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_uint`](../document.lm2#L2439):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uint(input_obj)
+document.binary\cmp\cmp_object_is_uint(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3105)
@@ -1197,7 +1197,7 @@ bool cmp_object_is_uinteger ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_uinteger`](../document.lm2#L2444):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_uinteger(input_obj)
+document.binary\cmp\cmp_object_is_uinteger(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3130)
@@ -1227,7 +1227,7 @@ bool cmp_object_is_ulong ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_ulong`](../document.lm2#L2449):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ulong(input_obj)
+document.binary\cmp\cmp_object_is_ulong(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3117)
@@ -1257,7 +1257,7 @@ bool cmp_object_is_ushort ( const cmp_object_t * obj )
 **Форма вызова [`cmp_object_is_ushort`](../document.lm2#L2454):**
 
 ```lm2
-document\binary\cmp\cmp_object_is_ushort(input_obj)
+document.binary\cmp\cmp_object_is_ushort(input_obj)
 ```
 
 **Реализация C:** [cmp.c:3093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3093)
@@ -1290,7 +1290,7 @@ bool cmp_object_to_bin ( cmp_ctx_t * ctx , const cmp_object_t * obj , void * dat
 **Форма вызова [`cmp_object_to_bin`](../document.lm2#L1265):**
 
 ```lm2
-document\binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
+document.binary\cmp\cmp_object_to_bin(input_ctx input_obj input_data input_buf_size)
 ```
 
 **Реализация C:** [cmp.c:3536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3536)
@@ -1323,7 +1323,7 @@ bool cmp_object_to_str ( cmp_ctx_t * ctx , const cmp_object_t * obj , char * dat
 **Форма вызова [`cmp_object_to_str`](../document.lm2#L1282):**
 
 ```lm2
-document\binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
+document.binary\cmp\cmp_object_to_str(input_ctx input_obj input_data input_buf_size)
 ```
 
 **Реализация C:** [cmp.c:3509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-3509)
@@ -1356,7 +1356,7 @@ bool cmp_read_array ( cmp_ctx_t * ctx , uint32_t * size )
 **Форма вызова [`cmp_read_array`](../document.lm2#L1717):**
 
 ```lm2
-document\binary\cmp\cmp_read_array(input_ctx input_size)
+document.binary\cmp\cmp_read_array(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:2416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2416)
@@ -1390,7 +1390,7 @@ bool cmp_read_bin ( cmp_ctx_t * ctx , void * data , uint32_t * size )
 **Форма вызова [`cmp_read_bin`](../document.lm2#L1157):**
 
 ```lm2
-document\binary\cmp\cmp_read_bin(input_ctx input_data input_size)
+document.binary\cmp\cmp_read_bin(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2396)
@@ -1423,7 +1423,7 @@ bool cmp_read_bin_size ( cmp_ctx_t * ctx , uint32_t * size )
 **Форма вызова [`cmp_read_bin_size`](../document.lm2#L1725):**
 
 ```lm2
-document\binary\cmp\cmp_read_bin_size(input_ctx input_size)
+document.binary\cmp\cmp_read_bin_size(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:2378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2378)
@@ -1456,7 +1456,7 @@ bool cmp_read_bool ( cmp_ctx_t * ctx , bool * b )
 **Форма вызова [`cmp_read_bool`](../document.lm2#L1658):**
 
 ```lm2
-document\binary\cmp\cmp_read_bool(input_ctx input_b)
+document.binary\cmp\cmp_read_bool(input_ctx input_b)
 ```
 
 **Реализация C:** [cmp.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2298)
@@ -1489,7 +1489,7 @@ bool cmp_read_bool_as_u8 ( cmp_ctx_t * ctx , uint8_t * b )
 **Форма вызова [`cmp_read_bool_as_u8`](../document.lm2#L1793):**
 
 ```lm2
-document\binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
+document.binary\cmp\cmp_read_bool_as_u8(input_ctx input_b)
 ```
 
 **Реализация C:** [cmp.c:2317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2317)
@@ -1522,7 +1522,7 @@ bool cmp_read_char ( cmp_ctx_t * ctx , int8_t * c )
 **Форма вызова [`cmp_read_char`](../document.lm2#L1414):**
 
 ```lm2
-document\binary\cmp\cmp_read_char(input_ctx input_c)
+document.binary\cmp\cmp_read_char(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:1862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1862)
@@ -1555,7 +1555,7 @@ bool cmp_read_decimal ( cmp_ctx_t * ctx , double * d )
 **Форма вызова [`cmp_read_decimal`](../document.lm2#L1296):**
 
 ```lm2
-document\binary\cmp\cmp_read_decimal(input_ctx input_d)
+document.binary\cmp\cmp_read_decimal(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:2265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2265)
@@ -1586,7 +1586,7 @@ bool cmp_read_double ( cmp_ctx_t * ctx , double * d )
 **Форма вызова [`cmp_read_double`](../document.lm2#L1303):**
 
 ```lm2
-document\binary\cmp\cmp_read_double(input_ctx input_d)
+document.binary\cmp\cmp_read_double(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:2249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2249)
@@ -1621,7 +1621,7 @@ bool cmp_read_ext ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void * d
 **Форма вызова [`cmp_read_ext`](../document.lm2#L1601):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_read_ext(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:2690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2690)
@@ -1654,7 +1654,7 @@ bool cmp_read_ext16 ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size , void *
 **Форма вызова [`cmp_read_ext16`](../document.lm2#L1558):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_read_ext16(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:2627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2627)
@@ -1686,7 +1686,7 @@ bool cmp_read_ext16_marker ( cmp_ctx_t * ctx , int8_t * type , uint16_t * size )
 **Форма вызова [`cmp_read_ext16_marker`](../document.lm2#L1540):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_read_ext16_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:2610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2610)
@@ -1719,7 +1719,7 @@ bool cmp_read_ext32 ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size , void *
 **Форма вызова [`cmp_read_ext32`](../document.lm2#L1611):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_read_ext32(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2655)
@@ -1751,7 +1751,7 @@ bool cmp_read_ext32_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 **Форма вызова [`cmp_read_ext32_marker`](../document.lm2#L1573):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_read_ext32_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:2638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2638)
@@ -1784,7 +1784,7 @@ bool cmp_read_ext8 ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size , void * d
 **Форма вызова [`cmp_read_ext8`](../document.lm2#L1644):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_read_ext8(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:2599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2599)
@@ -1816,7 +1816,7 @@ bool cmp_read_ext8_marker ( cmp_ctx_t * ctx , int8_t * type , uint8_t * size )
 **Форма вызова [`cmp_read_ext8_marker`](../document.lm2#L1626):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_read_ext8_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2582)
@@ -1850,7 +1850,7 @@ bool cmp_read_ext_marker ( cmp_ctx_t * ctx , int8_t * type , uint32_t * size )
 **Форма вызова [`cmp_read_ext_marker`](../document.lm2#L1582):**
 
 ```lm2
-document\binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_read_ext_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:2666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2666)
@@ -1882,7 +1882,7 @@ bool cmp_read_fixext1 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 **Форма вызова [`cmp_read_fixext1`](../document.lm2#L1493):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
+document.binary\cmp\cmp_read_fixext1(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:2467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2467)
@@ -1914,7 +1914,7 @@ bool cmp_read_fixext16 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 **Форма вызова [`cmp_read_fixext16`](../document.lm2#L1501):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
+document.binary\cmp\cmp_read_fixext16(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2571)
@@ -1945,7 +1945,7 @@ bool cmp_read_fixext16_marker ( cmp_ctx_t * ctx , int8_t * type )
 **Форма вызова [`cmp_read_fixext16_marker`](../document.lm2#L1450):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
+document.binary\cmp\cmp_read_fixext16_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2556)
@@ -1976,7 +1976,7 @@ bool cmp_read_fixext1_marker ( cmp_ctx_t * ctx , int8_t * type )
 **Форма вызова [`cmp_read_fixext1_marker`](../document.lm2#L1457):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
+document.binary\cmp\cmp_read_fixext1_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:2452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2452)
@@ -2008,7 +2008,7 @@ bool cmp_read_fixext2 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 **Форма вызова [`cmp_read_fixext2`](../document.lm2#L1509):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
+document.binary\cmp\cmp_read_fixext2(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:2493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2493)
@@ -2039,7 +2039,7 @@ bool cmp_read_fixext2_marker ( cmp_ctx_t * ctx , int8_t * type )
 **Форма вызова [`cmp_read_fixext2_marker`](../document.lm2#L1464):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
+document.binary\cmp\cmp_read_fixext2_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2478)
@@ -2071,7 +2071,7 @@ bool cmp_read_fixext4 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 **Форма вызова [`cmp_read_fixext4`](../document.lm2#L1517):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
+document.binary\cmp\cmp_read_fixext4(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2519)
@@ -2102,7 +2102,7 @@ bool cmp_read_fixext4_marker ( cmp_ctx_t * ctx , int8_t * type )
 **Форма вызова [`cmp_read_fixext4_marker`](../document.lm2#L1471):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
+document.binary\cmp\cmp_read_fixext4_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:2504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2504)
@@ -2134,7 +2134,7 @@ bool cmp_read_fixext8 ( cmp_ctx_t * ctx , int8_t * type , void * data )
 **Форма вызова [`cmp_read_fixext8`](../document.lm2#L1525):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
+document.binary\cmp\cmp_read_fixext8(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2545)
@@ -2165,7 +2165,7 @@ bool cmp_read_fixext8_marker ( cmp_ctx_t * ctx , int8_t * type )
 **Форма вызова [`cmp_read_fixext8_marker`](../document.lm2#L1478):**
 
 ```lm2
-document\binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
+document.binary\cmp\cmp_read_fixext8_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:2530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2530)
@@ -2196,7 +2196,7 @@ bool cmp_read_float ( cmp_ctx_t * ctx , float * f )
 **Форма вызова [`cmp_read_float`](../document.lm2#L1316):**
 
 ```lm2
-document\binary\cmp\cmp_read_float(input_ctx input_f)
+document.binary\cmp\cmp_read_float(input_ctx input_f)
 ```
 
 **Реализация C:** [cmp.c:2233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2233)
@@ -2229,7 +2229,7 @@ bool cmp_read_int ( cmp_ctx_t * ctx , int32_t * i )
 **Форма вызова [`cmp_read_int`](../document.lm2#L1354):**
 
 ```lm2
-document\binary\cmp\cmp_read_int(input_ctx input_i)
+document.binary\cmp\cmp_read_int(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:1920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1920)
@@ -2262,7 +2262,7 @@ bool cmp_read_integer ( cmp_ctx_t * ctx , int64_t * d )
 **Форма вызова [`cmp_read_integer`](../document.lm2#L1377):**
 
 ```lm2
-document\binary\cmp\cmp_read_integer(input_ctx input_d)
+document.binary\cmp\cmp_read_integer(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:2002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2002)
@@ -2295,7 +2295,7 @@ bool cmp_read_long ( cmp_ctx_t * ctx , int64_t * d )
 **Форма вызова [`cmp_read_long`](../document.lm2#L1386):**
 
 ```lm2
-document\binary\cmp\cmp_read_long(input_ctx input_d)
+document.binary\cmp\cmp_read_long(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:1958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1958)
@@ -2328,7 +2328,7 @@ bool cmp_read_map ( cmp_ctx_t * ctx , uint32_t * size )
 **Форма вызова [`cmp_read_map`](../document.lm2#L1733):**
 
 ```lm2
-document\binary\cmp\cmp_read_map(input_ctx input_size)
+document.binary\cmp\cmp_read_map(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:2434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2434)
@@ -2359,7 +2359,7 @@ bool cmp_read_nfix ( cmp_ctx_t * ctx , int8_t * c )
 **Форма вызова [`cmp_read_nfix`](../document.lm2#L1422):**
 
 ```lm2
-document\binary\cmp\cmp_read_nfix(input_ctx input_c)
+document.binary\cmp\cmp_read_nfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1770)
@@ -2391,7 +2391,7 @@ bool cmp_read_nil ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_read_nil`](../document.lm2#L2320):**
 
 ```lm2
-document\binary\cmp\cmp_read_nil(input_ctx)
+document.binary\cmp\cmp_read_nil(input_ctx)
 ```
 
 **Реализация C:** [cmp.c:2285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2285)
@@ -2424,7 +2424,7 @@ bool cmp_read_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 **Форма вызова [`cmp_read_object`](../document.lm2#L1188):**
 
 ```lm2
-document\binary\cmp\cmp_read_object(input_ctx input_obj)
+document.binary\cmp\cmp_read_object(input_ctx input_obj)
 ```
 
 **Реализация C:** [cmp.c:2701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2701)
@@ -2455,7 +2455,7 @@ bool cmp_read_pfix ( cmp_ctx_t * ctx , uint8_t * c )
 **Форма вызова [`cmp_read_pfix`](../document.lm2#L1806):**
 
 ```lm2
-document\binary\cmp\cmp_read_pfix(input_ctx input_c)
+document.binary\cmp\cmp_read_pfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:1755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1755)
@@ -2486,7 +2486,7 @@ bool cmp_read_s16 ( cmp_ctx_t * ctx , int16_t * s )
 **Форма вызова [`cmp_read_s16`](../document.lm2#L1330):**
 
 ```lm2
-document\binary\cmp\cmp_read_s16(input_ctx input_s)
+document.binary\cmp\cmp_read_s16(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1817)
@@ -2517,7 +2517,7 @@ bool cmp_read_s32 ( cmp_ctx_t * ctx , int32_t * i )
 **Форма вызова [`cmp_read_s32`](../document.lm2#L1362):**
 
 ```lm2
-document\binary\cmp\cmp_read_s32(input_ctx input_i)
+document.binary\cmp\cmp_read_s32(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1832)
@@ -2548,7 +2548,7 @@ bool cmp_read_s64 ( cmp_ctx_t * ctx , int64_t * l )
 **Форма вызова [`cmp_read_s64`](../document.lm2#L1399):**
 
 ```lm2
-document\binary\cmp\cmp_read_s64(input_ctx input_l)
+document.binary\cmp\cmp_read_s64(input_ctx input_l)
 ```
 
 **Реализация C:** [cmp.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1847)
@@ -2579,7 +2579,7 @@ bool cmp_read_s8 ( cmp_ctx_t * ctx , int8_t * c )
 **Форма вызова [`cmp_read_s8`](../document.lm2#L1430):**
 
 ```lm2
-document\binary\cmp\cmp_read_s8(input_ctx input_c)
+document.binary\cmp\cmp_read_s8(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:1802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1802)
@@ -2610,7 +2610,7 @@ bool cmp_read_sfix ( cmp_ctx_t * ctx , int8_t * c )
 **Форма вызова [`cmp_read_sfix`](../document.lm2#L1438):**
 
 ```lm2
-document\binary\cmp\cmp_read_sfix(input_ctx input_c)
+document.binary\cmp\cmp_read_sfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:1785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1785)
@@ -2643,7 +2643,7 @@ bool cmp_read_short ( cmp_ctx_t * ctx , int16_t * s )
 **Форма вызова [`cmp_read_short`](../document.lm2#L1339):**
 
 ```lm2
-document\binary\cmp\cmp_read_short(input_ctx input_s)
+document.binary\cmp\cmp_read_short(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:1888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1888)
@@ -2677,7 +2677,7 @@ bool cmp_read_str ( cmp_ctx_t * ctx , char * data , uint32_t * size )
 **Форма вызова [`cmp_read_str`](../document.lm2#L1174):**
 
 ```lm2
-document\binary\cmp\cmp_read_str(input_ctx input_data input_size)
+document.binary\cmp\cmp_read_str(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:2355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2355)
@@ -2710,7 +2710,7 @@ bool cmp_read_str_size ( cmp_ctx_t * ctx , uint32_t * size )
 **Форма вызова [`cmp_read_str_size`](../document.lm2#L1741):**
 
 ```lm2
-document\binary\cmp\cmp_read_str_size(input_ctx input_size)
+document.binary\cmp\cmp_read_str_size(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:2336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2336)
@@ -2741,7 +2741,7 @@ bool cmp_read_u16 ( cmp_ctx_t * ctx , uint16_t * s )
 **Форма вызова [`cmp_read_u16`](../document.lm2#L1672):**
 
 ```lm2
-document\binary\cmp\cmp_read_u16(input_ctx input_s)
+document.binary\cmp\cmp_read_u16(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:2025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2025)
@@ -2772,7 +2772,7 @@ bool cmp_read_u32 ( cmp_ctx_t * ctx , uint32_t * i )
 **Форма вызова [`cmp_read_u32`](../document.lm2#L1695):**
 
 ```lm2
-document\binary\cmp\cmp_read_u32(input_ctx input_i)
+document.binary\cmp\cmp_read_u32(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2040)
@@ -2803,7 +2803,7 @@ bool cmp_read_u64 ( cmp_ctx_t * ctx , uint64_t * l )
 **Форма вызова [`cmp_read_u64`](../document.lm2#L1755):**
 
 ```lm2
-document\binary\cmp\cmp_read_u64(input_ctx input_l)
+document.binary\cmp\cmp_read_u64(input_ctx input_l)
 ```
 
 **Реализация C:** [cmp.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2055)
@@ -2834,7 +2834,7 @@ bool cmp_read_u8 ( cmp_ctx_t * ctx , uint8_t * c )
 **Форма вызова [`cmp_read_u8`](../document.lm2#L1814):**
 
 ```lm2
-document\binary\cmp\cmp_read_u8(input_ctx input_c)
+document.binary\cmp\cmp_read_u8(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:2010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2010)
@@ -2867,7 +2867,7 @@ bool cmp_read_uchar ( cmp_ctx_t * ctx , uint8_t * c )
 **Форма вызова [`cmp_read_uchar`](../document.lm2#L1823):**
 
 ```lm2
-document\binary\cmp\cmp_read_uchar(input_ctx input_c)
+document.binary\cmp\cmp_read_uchar(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:2070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2070)
@@ -2898,7 +2898,7 @@ bool cmp_read_ufix ( cmp_ctx_t * ctx , uint8_t * c )
 **Форма вызова [`cmp_read_ufix`](../document.lm2#L1831):**
 
 ```lm2
-document\binary\cmp\cmp_read_ufix(input_ctx input_c)
+document.binary\cmp\cmp_read_ufix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2006)
@@ -2931,7 +2931,7 @@ bool cmp_read_uint ( cmp_ctx_t * ctx , uint32_t * i )
 **Форма вызова [`cmp_read_uint`](../document.lm2#L1704):**
 
 ```lm2
-document\binary\cmp\cmp_read_uint(input_ctx input_i)
+document.binary\cmp\cmp_read_uint(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:2131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2131)
@@ -2964,7 +2964,7 @@ bool cmp_read_uinteger ( cmp_ctx_t * ctx , uint64_t * u )
 **Форма вызова [`cmp_read_uinteger`](../document.lm2#L1769):**
 
 ```lm2
-document\binary\cmp\cmp_read_uinteger(input_ctx input_u)
+document.binary\cmp\cmp_read_uinteger(input_ctx input_u)
 ```
 
 **Реализация C:** [cmp.c:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2228)
@@ -2997,7 +2997,7 @@ bool cmp_read_ulong ( cmp_ctx_t * ctx , uint64_t * u )
 **Форма вызова [`cmp_read_ulong`](../document.lm2#L1778):**
 
 ```lm2
-document\binary\cmp\cmp_read_ulong(input_ctx input_u)
+document.binary\cmp\cmp_read_ulong(input_ctx input_u)
 ```
 
 **Реализация C:** [cmp.c:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2175)
@@ -3030,7 +3030,7 @@ bool cmp_read_ushort ( cmp_ctx_t * ctx , uint16_t * s )
 **Форма вызова [`cmp_read_ushort`](../document.lm2#L1681):**
 
 ```lm2
-document\binary\cmp\cmp_read_ushort(input_ctx input_s)
+document.binary\cmp\cmp_read_ushort(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:2096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2096)
@@ -3063,7 +3063,7 @@ bool cmp_skip_object ( cmp_ctx_t * ctx , cmp_object_t * obj )
 **Форма вызова [`cmp_skip_object`](../document.lm2#L1198):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object(input_ctx input_obj)
+document.binary\cmp\cmp_skip_object(input_ctx input_obj)
 ```
 
 **Реализация C:** [cmp.c:2715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-2715)
@@ -3096,7 +3096,7 @@ bool cmp_skip_object_flat ( cmp_ctx_t * ctx , cmp_object_t * obj )
 **Форма вызова [`cmp_skip_object_flat`](../document.lm2#L1209):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
+document.binary\cmp\cmp_skip_object_flat(input_ctx input_obj)
 ```
 
 <details>
@@ -3137,7 +3137,7 @@ bool cmp_skip_object_limit ( cmp_ctx_t * ctx , cmp_object_t * obj , uint32_t lim
 **Форма вызова [`cmp_skip_object_limit`](../document.lm2#L1225):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
+document.binary\cmp\cmp_skip_object_limit(input_ctx input_obj input_limit)
 ```
 
 <details>
@@ -3188,7 +3188,7 @@ bool cmp_skip_object_no_limit ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_skip_object_no_limit`](../document.lm2#L2327):**
 
 ```lm2
-document\binary\cmp\cmp_skip_object_no_limit(input_ctx)
+document.binary\cmp\cmp_skip_object_no_limit(input_ctx)
 ```
 
 <details>
@@ -3227,7 +3227,7 @@ const char * cmp_strerror ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_strerror`](../document.lm2#L2309):**
 
 ```lm2
-document\binary\cmp\cmp_strerror(input_ctx)
+document.binary\cmp\cmp_strerror(input_ctx)
 ```
 
 **Реализация C:** [cmp.c:807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-807)
@@ -3257,7 +3257,7 @@ uint32_t cmp_version ( void )
 **Форма вызова [`cmp_version`](../document.lm2#L2297):**
 
 ```lm2
-document\binary\cmp\cmp_version()
+document.binary\cmp\cmp_version()
 ```
 
 **Реализация C:** [cmp.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-799)
@@ -3290,7 +3290,7 @@ bool cmp_write_array ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_array`](../document.lm2#L1905):**
 
 ```lm2
-document\binary\cmp\cmp_write_array(input_ctx input_size)
+document.binary\cmp\cmp_write_array(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1292)
@@ -3313,22 +3313,22 @@ CmpMessagepack:
     return: int
     run:
         file :@Standard\File Standard\tmpfile()
-        document\binary\cmp\cmp_ctx_t: writer reader
+        document.binary\cmp\cmp_ctx_t: writer reader
         uint32_t:
             count := 0
             capacity := 8
         number :int32_t 0
         text :[8]char
         Standard\assert(file != 0)
-        document\binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
-        Standard\assert(document\binary\cmp_write_array(@writer, 2))
-        Standard\assert(document\binary\cmp_write_integer(@writer, -7))
-        Standard\assert(document\binary\cmp_write_str(@writer, "ok", 2))
+        document.binary\cmp_init(@writer, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document.binary\cmp_write_array(@writer, 2))
+        Standard\assert(document.binary\cmp_write_integer(@writer, -7))
+        Standard\assert(document.binary\cmp_write_str(@writer, "ok", 2))
         Standard\rewind(file)
-        document\binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
-        Standard\assert(document\binary\cmp_read_array(@reader, @count) && count = 2)
-        Standard\assert(document\binary\cmp_read_int(@reader, @number) && number = -7)
-        Standard\assert(document\binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
+        document.binary\cmp_init(@reader, file, CmpNative\readerCallback(), CmpNative\skipCallback(), CmpNative\writerCallback())
+        Standard\assert(document.binary\cmp_read_array(@reader, @count) && count = 2)
+        Standard\assert(document.binary\cmp_read_int(@reader, @number) && number = -7)
+        Standard\assert(document.binary\cmp_read_str(@reader, @text[0], @capacity) && capacity = 2 && Standard\strcmp(@text[0], "ok") = 0)
         Standard\assert(Standard\fclose(file) = 0)
         Standard\puts("MessagePack: [-7, ok]")
         return: 0
@@ -3360,7 +3360,7 @@ bool cmp_write_array16 ( cmp_ctx_t * ctx , uint16_t size )
 **Форма вызова [`cmp_write_array16`](../document.lm2#L1856):**
 
 ```lm2
-document\binary\cmp\cmp_write_array16(input_ctx input_size)
+document.binary\cmp\cmp_write_array16(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1266)
@@ -3391,7 +3391,7 @@ bool cmp_write_array32 ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_array32`](../document.lm2#L1912):**
 
 ```lm2
-document\binary\cmp\cmp_write_array32(input_ctx input_size)
+document.binary\cmp\cmp_write_array32(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1279)
@@ -3425,7 +3425,7 @@ bool cmp_write_bin ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 **Форма вызова [`cmp_write_bin`](../document.lm2#L758):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_bin(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1249)
@@ -3457,7 +3457,7 @@ bool cmp_write_bin16 ( cmp_ctx_t * ctx , const void * data , uint16_t size )
 **Форма вызова [`cmp_write_bin16`](../document.lm2#L741):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_bin16(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1199)
@@ -3488,7 +3488,7 @@ bool cmp_write_bin16_marker ( cmp_ctx_t * ctx , uint16_t size )
 **Форма вызова [`cmp_write_bin16_marker`](../document.lm2#L1864):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_bin16_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1186)
@@ -3520,7 +3520,7 @@ bool cmp_write_bin32 ( cmp_ctx_t * ctx , const void * data , uint32_t size )
 **Форма вызова [`cmp_write_bin32`](../document.lm2#L767):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_bin32(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1226)
@@ -3551,7 +3551,7 @@ bool cmp_write_bin32_marker ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_bin32_marker`](../document.lm2#L1920):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_bin32_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1213)
@@ -3583,7 +3583,7 @@ bool cmp_write_bin8 ( cmp_ctx_t * ctx , const void * data , uint8_t size )
 **Форма вызова [`cmp_write_bin8`](../document.lm2#L783):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_bin8(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1172)
@@ -3614,7 +3614,7 @@ bool cmp_write_bin8_marker ( cmp_ctx_t * ctx , uint8_t size )
 **Форма вызова [`cmp_write_bin8_marker`](../document.lm2#L2054):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_bin8_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1161)
@@ -3647,7 +3647,7 @@ bool cmp_write_bin_marker ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_bin_marker`](../document.lm2#L1930):**
 
 ```lm2
-document\binary\cmp\cmp_write_bin_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_bin_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1240)
@@ -3680,7 +3680,7 @@ bool cmp_write_bool ( cmp_ctx_t * ctx , bool b )
 **Форма вызова [`cmp_write_bool`](../document.lm2#L1121):**
 
 ```lm2
-document\binary\cmp\cmp_write_bool(input_ctx input_b)
+document.binary\cmp\cmp_write_bool(input_ctx input_b)
 ```
 
 <a id="worked-capi_b784a2e284b05fc3"></a>
@@ -3690,7 +3690,7 @@ document\binary\cmp\cmp_write_bool(input_ctx input_b)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\cmp\cmp_write_bool(ctx b)
+flag :native_bool document.binary\cmp\cmp_write_bool(ctx b)
 if: flag
     matches += 1
 ```
@@ -3727,7 +3727,7 @@ bool cmp_write_decimal ( cmp_ctx_t * ctx , double d )
 **Форма вызова [`cmp_write_decimal`](../document.lm2#L797):**
 
 ```lm2
-document\binary\cmp\cmp_write_decimal(input_ctx input_d)
+document.binary\cmp\cmp_write_decimal(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-983)
@@ -3758,7 +3758,7 @@ bool cmp_write_double ( cmp_ctx_t * ctx , double d )
 **Форма вызова [`cmp_write_double`](../document.lm2#L804):**
 
 ```lm2
-document\binary\cmp\cmp_write_double(input_ctx input_d)
+document.binary\cmp\cmp_write_double(input_ctx input_d)
 ```
 
 **Реализация C:** [cmp.c:964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-964)
@@ -3793,7 +3793,7 @@ bool cmp_write_ext ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const void 
 **Форма вызова [`cmp_write_ext`](../document.lm2#L1063):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_write_ext(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:1558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1558)
@@ -3826,7 +3826,7 @@ bool cmp_write_ext16 ( cmp_ctx_t * ctx , int8_t type , uint16_t size , const voi
 **Форма вызова [`cmp_write_ext16`](../document.lm2#L1017):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_write_ext16(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1499)
@@ -3858,7 +3858,7 @@ bool cmp_write_ext16_marker ( cmp_ctx_t * ctx , int8_t type , uint16_t size )
 **Форма вызова [`cmp_write_ext16_marker`](../document.lm2#L999):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_write_ext16_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1481)
@@ -3891,7 +3891,7 @@ bool cmp_write_ext32 ( cmp_ctx_t * ctx , int8_t type , uint32_t size , const voi
 **Форма вызова [`cmp_write_ext32`](../document.lm2#L1073):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_write_ext32(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1528)
@@ -3923,7 +3923,7 @@ bool cmp_write_ext32_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 **Форма вызова [`cmp_write_ext32_marker`](../document.lm2#L1033):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_write_ext32_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1510)
@@ -3956,7 +3956,7 @@ bool cmp_write_ext8 ( cmp_ctx_t * ctx , int8_t type , uint8_t size , const void 
 **Форма вызова [`cmp_write_ext8`](../document.lm2#L1107):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
+document.binary\cmp\cmp_write_ext8(input_ctx input_type input_size input_data)
 ```
 
 **Реализация C:** [cmp.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1470)
@@ -3988,7 +3988,7 @@ bool cmp_write_ext8_marker ( cmp_ctx_t * ctx , int8_t type , uint8_t size )
 **Форма вызова [`cmp_write_ext8_marker`](../document.lm2#L1089):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_write_ext8_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1454)
@@ -4022,7 +4022,7 @@ bool cmp_write_ext_marker ( cmp_ctx_t * ctx , int8_t type , uint32_t size )
 **Форма вызова [`cmp_write_ext_marker`](../document.lm2#L1044):**
 
 ```lm2
-document\binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
+document.binary\cmp\cmp_write_ext_marker(input_ctx input_type input_size)
 ```
 
 **Реализация C:** [cmp.c:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1539)
@@ -4054,7 +4054,7 @@ bool cmp_write_false ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_write_false`](../document.lm2#L2334):**
 
 ```lm2
-document\binary\cmp\cmp_write_false(input_ctx)
+document.binary\cmp\cmp_write_false(input_ctx)
 ```
 
 **Реализация C:** [cmp.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1002)
@@ -4085,7 +4085,7 @@ bool cmp_write_fixarray ( cmp_ctx_t * ctx , uint8_t size )
 **Форма вызова [`cmp_write_fixarray`](../document.lm2#L2061):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixarray(input_ctx input_size)
+document.binary\cmp\cmp_write_fixarray(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1258)
@@ -4117,7 +4117,7 @@ bool cmp_write_fixext1 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 **Форма вызова [`cmp_write_fixext1`](../document.lm2#L951):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
+document.binary\cmp\cmp_write_fixext1(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:1355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1355)
@@ -4149,7 +4149,7 @@ bool cmp_write_fixext16 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 **Форма вызова [`cmp_write_fixext16`](../document.lm2#L959):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
+document.binary\cmp\cmp_write_fixext16(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:1443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1443)
@@ -4180,7 +4180,7 @@ bool cmp_write_fixext16_marker ( cmp_ctx_t * ctx , int8_t type )
 **Форма вызова [`cmp_write_fixext16_marker`](../document.lm2#L908):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
+document.binary\cmp\cmp_write_fixext16_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:1432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1432)
@@ -4211,7 +4211,7 @@ bool cmp_write_fixext1_marker ( cmp_ctx_t * ctx , int8_t type )
 **Форма вызова [`cmp_write_fixext1_marker`](../document.lm2#L915):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
+document.binary\cmp\cmp_write_fixext1_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:1344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1344)
@@ -4243,7 +4243,7 @@ bool cmp_write_fixext2 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 **Форма вызова [`cmp_write_fixext2`](../document.lm2#L967):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
+document.binary\cmp\cmp_write_fixext2(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:1377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1377)
@@ -4274,7 +4274,7 @@ bool cmp_write_fixext2_marker ( cmp_ctx_t * ctx , int8_t type )
 **Форма вызова [`cmp_write_fixext2_marker`](../document.lm2#L922):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
+document.binary\cmp\cmp_write_fixext2_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:1366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1366)
@@ -4306,7 +4306,7 @@ bool cmp_write_fixext4 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 **Форма вызова [`cmp_write_fixext4`](../document.lm2#L975):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
+document.binary\cmp\cmp_write_fixext4(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:1399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1399)
@@ -4337,7 +4337,7 @@ bool cmp_write_fixext4_marker ( cmp_ctx_t * ctx , int8_t type )
 **Форма вызова [`cmp_write_fixext4_marker`](../document.lm2#L929):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
+document.binary\cmp\cmp_write_fixext4_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1388)
@@ -4369,7 +4369,7 @@ bool cmp_write_fixext8 ( cmp_ctx_t * ctx , int8_t type , const void * data )
 **Форма вызова [`cmp_write_fixext8`](../document.lm2#L983):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
+document.binary\cmp\cmp_write_fixext8(input_ctx input_type input_data)
 ```
 
 **Реализация C:** [cmp.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1421)
@@ -4400,7 +4400,7 @@ bool cmp_write_fixext8_marker ( cmp_ctx_t * ctx , int8_t type )
 **Форма вызова [`cmp_write_fixext8_marker`](../document.lm2#L936):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
+document.binary\cmp\cmp_write_fixext8_marker(input_ctx input_type)
 ```
 
 **Реализация C:** [cmp.c:1410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1410)
@@ -4431,7 +4431,7 @@ bool cmp_write_fixmap ( cmp_ctx_t * ctx , uint8_t size )
 **Форма вызова [`cmp_write_fixmap`](../document.lm2#L2068):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixmap(input_ctx input_size)
+document.binary\cmp\cmp_write_fixmap(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1301)
@@ -4463,7 +4463,7 @@ bool cmp_write_fixstr ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 **Форма вызова [`cmp_write_fixstr`](../document.lm2#L716):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_fixstr(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1028)
@@ -4494,7 +4494,7 @@ bool cmp_write_fixstr_marker ( cmp_ctx_t * ctx , uint8_t size )
 **Форма вызова [`cmp_write_fixstr_marker`](../document.lm2#L2076):**
 
 ```lm2
-document\binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_fixstr_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1020)
@@ -4525,7 +4525,7 @@ bool cmp_write_float ( cmp_ctx_t * ctx , float f )
 **Форма вызова [`cmp_write_float`](../document.lm2#L817):**
 
 ```lm2
-document\binary\cmp\cmp_write_float(input_ctx input_f)
+document.binary\cmp\cmp_write_float(input_ctx input_f)
 ```
 
 **Реализация C:** [cmp.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-941)
@@ -4558,7 +4558,7 @@ bool cmp_write_integer ( cmp_ctx_t * ctx , int64_t d )
 **Форма вызова [`cmp_write_integer`](../document.lm2#L857):**
 
 ```lm2
-document\binary\cmp\cmp_write_integer(input_ctx input_d)
+document.binary\cmp\cmp_write_integer(input_ctx input_d)
 ```
 
 <a id="worked-capi_c92bc0c0b3b53402"></a>
@@ -4568,7 +4568,7 @@ document\binary\cmp\cmp_write_integer(input_ctx input_d)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\cmp\cmp_write_integer(ctx d)
+flag :native_bool document.binary\cmp\cmp_write_integer(ctx d)
 if: flag
     matches += 1
 ```
@@ -4605,7 +4605,7 @@ bool cmp_write_map ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_map`](../document.lm2#L1938):**
 
 ```lm2
-document\binary\cmp\cmp_write_map(input_ctx input_size)
+document.binary\cmp\cmp_write_map(input_ctx input_size)
 ```
 
 <a id="worked-capi_587d1535266d2638"></a>
@@ -4615,7 +4615,7 @@ document\binary\cmp\cmp_write_map(input_ctx input_size)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\cmp\cmp_write_map(ctx size)
+flag :native_bool document.binary\cmp\cmp_write_map(ctx size)
 if: flag
     matches += 1
 ```
@@ -4650,7 +4650,7 @@ bool cmp_write_map16 ( cmp_ctx_t * ctx , uint16_t size )
 **Форма вызова [`cmp_write_map16`](../document.lm2#L1871):**
 
 ```lm2
-document\binary\cmp\cmp_write_map16(input_ctx input_size)
+document.binary\cmp\cmp_write_map16(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1309)
@@ -4681,7 +4681,7 @@ bool cmp_write_map32 ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_map32`](../document.lm2#L1945):**
 
 ```lm2
-document\binary\cmp\cmp_write_map32(input_ctx input_size)
+document.binary\cmp\cmp_write_map32(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1322)
@@ -4712,7 +4712,7 @@ bool cmp_write_nfix ( cmp_ctx_t * ctx , int8_t c )
 **Форма вызова [`cmp_write_nfix`](../document.lm2#L882):**
 
 ```lm2
-document\binary\cmp\cmp_write_nfix(input_ctx input_c)
+document.binary\cmp\cmp_write_nfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-822)
@@ -4744,7 +4744,7 @@ bool cmp_write_nil ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_write_nil`](../document.lm2#L2341):**
 
 ```lm2
-document\binary\cmp\cmp_write_nil(input_ctx)
+document.binary\cmp\cmp_write_nil(input_ctx)
 ```
 
 <a id="worked-capi_8a6b8dfd0594c33f"></a>
@@ -4754,7 +4754,7 @@ document\binary\cmp\cmp_write_nil(input_ctx)
 
 ```lm2
 matches :int 0
-flag :native_bool document\binary\cmp\cmp_write_nil(ctx)
+flag :native_bool document.binary\cmp\cmp_write_nil(ctx)
 if: flag
     matches += 1
 ```
@@ -4791,7 +4791,7 @@ bool cmp_write_object ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 **Форма вызова [`cmp_write_object`](../document.lm2#L1239):**
 
 ```lm2
-document\binary\cmp\cmp_write_object(input_ctx input_obj)
+document.binary\cmp\cmp_write_object(input_ctx input_obj)
 ```
 
 **Реализация C:** [cmp.c:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1577)
@@ -4824,7 +4824,7 @@ bool cmp_write_object_v4 ( cmp_ctx_t * ctx , const cmp_object_t * obj )
 **Форма вызова [`cmp_write_object_v4`](../document.lm2#L1248):**
 
 ```lm2
-document\binary\cmp\cmp_write_object_v4(input_ctx input_obj)
+document.binary\cmp\cmp_write_object_v4(input_ctx input_obj)
 ```
 
 **Реализация C:** [cmp.c:1671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1671)
@@ -4855,7 +4855,7 @@ bool cmp_write_pfix ( cmp_ctx_t * ctx , uint8_t c )
 **Форма вызова [`cmp_write_pfix`](../document.lm2#L2027):**
 
 ```lm2
-document\binary\cmp\cmp_write_pfix(input_ctx input_c)
+document.binary\cmp\cmp_write_pfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-814)
@@ -4886,7 +4886,7 @@ bool cmp_write_s16 ( cmp_ctx_t * ctx , int16_t s )
 **Форма вызова [`cmp_write_s16`](../document.lm2#L830):**
 
 ```lm2
-document\binary\cmp\cmp_write_s16(input_ctx input_s)
+document.binary\cmp\cmp_write_s16(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-847)
@@ -4917,7 +4917,7 @@ bool cmp_write_s32 ( cmp_ctx_t * ctx , int32_t i )
 **Форма вызова [`cmp_write_s32`](../document.lm2#L843):**
 
 ```lm2
-document\binary\cmp\cmp_write_s32(input_ctx input_i)
+document.binary\cmp\cmp_write_s32(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-856)
@@ -4948,7 +4948,7 @@ bool cmp_write_s64 ( cmp_ctx_t * ctx , int64_t l )
 **Форма вызова [`cmp_write_s64`](../document.lm2#L869):**
 
 ```lm2
-document\binary\cmp\cmp_write_s64(input_ctx input_l)
+document.binary\cmp\cmp_write_s64(input_ctx input_l)
 ```
 
 **Реализация C:** [cmp.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-865)
@@ -4979,7 +4979,7 @@ bool cmp_write_s8 ( cmp_ctx_t * ctx , int8_t c )
 **Форма вызова [`cmp_write_s8`](../document.lm2#L889):**
 
 ```lm2
-document\binary\cmp\cmp_write_s8(input_ctx input_c)
+document.binary\cmp\cmp_write_s8(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-840)
@@ -5010,7 +5010,7 @@ bool cmp_write_sfix ( cmp_ctx_t * ctx , int8_t c )
 **Форма вызова [`cmp_write_sfix`](../document.lm2#L896):**
 
 ```lm2
-document\binary\cmp\cmp_write_sfix(input_ctx input_c)
+document.binary\cmp\cmp_write_sfix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-830)
@@ -5044,7 +5044,7 @@ bool cmp_write_str ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 **Форма вызова [`cmp_write_str`](../document.lm2#L679):**
 
 ```lm2
-document\binary\cmp\cmp_write_str(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_str(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1141)
@@ -5076,7 +5076,7 @@ bool cmp_write_str16 ( cmp_ctx_t * ctx , const char * data , uint16_t size )
 **Форма вызова [`cmp_write_str16`](../document.lm2#L661):**
 
 ```lm2
-document\binary\cmp\cmp_write_str16(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_str16(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1080)
@@ -5107,7 +5107,7 @@ bool cmp_write_str16_marker ( cmp_ctx_t * ctx , uint16_t size )
 **Форма вызова [`cmp_write_str16_marker`](../document.lm2#L1879):**
 
 ```lm2
-document\binary\cmp\cmp_write_str16_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_str16_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1067)
@@ -5139,7 +5139,7 @@ bool cmp_write_str32 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 **Форма вызова [`cmp_write_str32`](../document.lm2#L688):**
 
 ```lm2
-document\binary\cmp\cmp_write_str32(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_str32(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1107)
@@ -5170,7 +5170,7 @@ bool cmp_write_str32_marker ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_str32_marker`](../document.lm2#L1953):**
 
 ```lm2
-document\binary\cmp\cmp_write_str32_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_str32_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1094)
@@ -5202,7 +5202,7 @@ bool cmp_write_str8 ( cmp_ctx_t * ctx , const char * data , uint8_t size )
 **Форма вызова [`cmp_write_str8`](../document.lm2#L725):**
 
 ```lm2
-document\binary\cmp\cmp_write_str8(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_str8(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1053)
@@ -5233,7 +5233,7 @@ bool cmp_write_str8_marker ( cmp_ctx_t * ctx , uint8_t size )
 **Форма вызова [`cmp_write_str8_marker`](../document.lm2#L2084):**
 
 ```lm2
-document\binary\cmp\cmp_write_str8_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_str8_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1042)
@@ -5266,7 +5266,7 @@ bool cmp_write_str_marker ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_str_marker`](../document.lm2#L1963):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_marker(input_ctx input_size)
+document.binary\cmp\cmp_write_str_marker(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1121)
@@ -5299,7 +5299,7 @@ bool cmp_write_str_marker_v4 ( cmp_ctx_t * ctx , uint32_t size )
 **Форма вызова [`cmp_write_str_marker_v4`](../document.lm2#L1974):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
+document.binary\cmp\cmp_write_str_marker_v4(input_ctx input_size)
 ```
 
 **Реализация C:** [cmp.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1132)
@@ -5333,7 +5333,7 @@ bool cmp_write_str_v4 ( cmp_ctx_t * ctx , const char * data , uint32_t size )
 **Форма вызова [`cmp_write_str_v4`](../document.lm2#L700):**
 
 ```lm2
-document\binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
+document.binary\cmp\cmp_write_str_v4(input_ctx input_data input_size)
 ```
 
 **Реализация C:** [cmp.c:1152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1152)
@@ -5365,7 +5365,7 @@ bool cmp_write_true ( cmp_ctx_t * ctx )
 **Форма вызова [`cmp_write_true`](../document.lm2#L2348):**
 
 ```lm2
-document\binary\cmp\cmp_write_true(input_ctx)
+document.binary\cmp\cmp_write_true(input_ctx)
 ```
 
 **Реализация C:** [cmp.c:998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-998)
@@ -5396,7 +5396,7 @@ bool cmp_write_u16 ( cmp_ctx_t * ctx , uint16_t s )
 **Форма вызова [`cmp_write_u16`](../document.lm2#L1844):**
 
 ```lm2
-document\binary\cmp\cmp_write_u16(input_ctx input_s)
+document.binary\cmp\cmp_write_u16(input_ctx input_s)
 ```
 
 **Реализация C:** [cmp.c:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-900)
@@ -5427,7 +5427,7 @@ bool cmp_write_u32 ( cmp_ctx_t * ctx , uint32_t i )
 **Форма вызова [`cmp_write_u32`](../document.lm2#L1892):**
 
 ```lm2
-document\binary\cmp\cmp_write_u32(input_ctx input_i)
+document.binary\cmp\cmp_write_u32(input_ctx input_i)
 ```
 
 **Реализация C:** [cmp.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-909)
@@ -5458,7 +5458,7 @@ bool cmp_write_u64 ( cmp_ctx_t * ctx , uint64_t l )
 **Форма вызова [`cmp_write_u64`](../document.lm2#L1987):**
 
 ```lm2
-document\binary\cmp\cmp_write_u64(input_ctx input_l)
+document.binary\cmp\cmp_write_u64(input_ctx input_l)
 ```
 
 **Реализация C:** [cmp.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-918)
@@ -5489,7 +5489,7 @@ bool cmp_write_u8 ( cmp_ctx_t * ctx , uint8_t c )
 **Форма вызова [`cmp_write_u8`](../document.lm2#L2034):**
 
 ```lm2
-document\binary\cmp\cmp_write_u8(input_ctx input_c)
+document.binary\cmp\cmp_write_u8(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-893)
@@ -5522,7 +5522,7 @@ bool cmp_write_u8_as_bool ( cmp_ctx_t * ctx , uint8_t b )
 **Форма вызова [`cmp_write_u8_as_bool`](../document.lm2#L2015):**
 
 ```lm2
-document\binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
+document.binary\cmp\cmp_write_u8_as_bool(input_ctx input_b)
 ```
 
 **Реализация C:** [cmp.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-1013)
@@ -5553,7 +5553,7 @@ bool cmp_write_ufix ( cmp_ctx_t * ctx , uint8_t c )
 **Форма вызова [`cmp_write_ufix`](../document.lm2#L2041):**
 
 ```lm2
-document\binary\cmp\cmp_write_ufix(input_ctx input_c)
+document.binary\cmp\cmp_write_ufix(input_ctx input_c)
 ```
 
 **Реализация C:** [cmp.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-889)
@@ -5586,7 +5586,7 @@ bool cmp_write_uinteger ( cmp_ctx_t * ctx , uint64_t u )
 **Форма вызова [`cmp_write_uinteger`](../document.lm2#L2000):**
 
 ```lm2
-document\binary\cmp\cmp_write_uinteger(input_ctx input_u)
+document.binary\cmp\cmp_write_uinteger(input_ctx input_u)
 ```
 
 **Реализация C:** [cmp.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-927)

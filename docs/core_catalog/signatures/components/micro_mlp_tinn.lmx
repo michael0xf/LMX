@@ -3,21 +3,21 @@
 
 C99Signatures_micro_mlp_tinn:
     Facades:
-        xtbuild :: ml\tinn\case\int\nips_nhid_nops_to_Tinn
-        xtfree :: ml\tinn\case\Tinn_arguments\arg1_to_void
-        xtload :: ml\tinn\case\const_char_ptr\path_to_Tinn
-        xtpredict :: ml\tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
-        xtprint :: ml\tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
-        xtsave :: ml\tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
-        xttrain :: ml\tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
+        xtbuild :: ml.tinn\case\int\nips_nhid_nops_to_Tinn
+        xtfree :: ml.tinn\case\Tinn_arguments\arg1_to_void
+        xtload :: ml.tinn\case\const_char_ptr\path_to_Tinn
+        xtpredict :: ml.tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
+        xtprint :: ml.tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
+        xtsave :: ml.tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
+        xttrain :: ml.tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
     Native:
-        xtbuild :: ml\tinn\case\int\nips_nhid_nops_to_Tinn
-        xtfree :: ml\tinn\case\Tinn_arguments\arg1_to_void
-        xtload :: ml\tinn\case\const_char_ptr\path_to_Tinn
-        xtpredict :: ml\tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
-        xtprint :: ml\tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
-        xtsave :: ml\tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
-        xttrain :: ml\tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
+        xtbuild :: ml.tinn\case\int\nips_nhid_nops_to_Tinn
+        xtfree :: ml.tinn\case\Tinn_arguments\arg1_to_void
+        xtload :: ml.tinn\case\const_char_ptr\path_to_Tinn
+        xtpredict :: ml.tinn\case\mixed_Tinn_const_float_ptr\arg1_in_to_ref_float
+        xtprint :: ml.tinn\case\mixed_const_float_ptr_const_int\arr_size_to_void
+        xtsave :: ml.tinn\case\mixed_Tinn_const_char_ptr\arg1_path_to_void
+        xttrain :: ml.tinn\case\mixed_Tinn_const_float_ptr_const_float_ptr_float\arg1_in_tg_rate_to_float
 
 C99SignatureIndex_micro_mlp_tinn:
     format :[]char "lmx.named-c-contracts.v1"

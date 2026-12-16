@@ -1,0 +1,256 @@
+{
+  "format": "lmx-document-edit-check-1",
+  "operation": "check_docs_edit",
+  "result": "passed",
+  "execution": "completed",
+  "stale": false,
+  "revisionBefore": "2bce52e24c5ea1609d29af8ad25891dfa9fb0c824d1fab8cb043215718b1ef31",
+  "revisionAfter": "2bce52e24c5ea1609d29af8ad25891dfa9fb0c824d1fab8cb043215718b1ef31",
+  "reportId": "20261215-204340-40fd49b408cd",
+  "report": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/report.json",
+  "files": [
+    "provenance/grammar.json",
+    "provenance/semantics-book.md",
+    "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+    "html/introduction.ru.md",
+    "html/introduction.en.md"
+  ],
+  "byteFileCount": 5,
+  "budget": 2600,
+  "executesProgram": false,
+  "takesMachineLock": false,
+  "checks": [
+    {
+      "name": "check_docs",
+      "status": "pass",
+      "execution": "completed",
+      "exitCode": 0,
+      "durationSeconds": 24.249,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/check_docs.py"
+      ],
+      "log": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/check_docs.log",
+      "logSha256": "13466919daa9d06f1f42d71b25339219b6b82a4c69f281203d2ec96f0b6c5cdc",
+      "firstLines": [
+        "OK: 39 paired semantic chapters, 14 satisfies cases, both source snapshots; 33 paired grammar sections, 36 verbatim source excerpts, 615 imported files, links, exact semantic opening; line endings LF in the index for all 66635 tracked files (verbatim imports exempt)"
+      ],
+      "failureLocation": null,
+      "logTruncated": false
+    },
+    {
+      "name": "build_semantics",
+      "status": "pass",
+      "execution": "completed",
+      "exitCode": 0,
+      "durationSeconds": 1.102,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/build_semantics.py",
+        "--check"
+      ],
+      "log": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/build_semantics.log",
+      "logSha256": "15c84dcb7039e95ba248ed3d6edd017e944195e4789f3351ba4d1027edc557e1",
+      "firstLines": [
+        "Verified 39 paired semantic chapters, 14 satisfies cases and both verbatim source snapshots."
+      ],
+      "failureLocation": null,
+      "logTruncated": false
+    },
+    {
+      "name": "verify_documentation",
+      "status": "pass",
+      "execution": "completed",
+      "exitCode": 0,
+      "durationSeconds": 1.605,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "docs/spec/tools/verify_documentation.py",
+        "--report",
+        "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/verify-documentation.json"
+      ],
+      "log": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/verify_documentation.log",
+      "logSha256": "0b9c084df77b488055ece3a4675425f70d3ba6312183f9d7752ba6ac9ddf09f4",
+      "firstLines": [
+        "{\"status\": \"PASS\", \"checks\": {\"json_files\": 380, \"historical_or_inventory_reference_records\": 13, \"md_files\": 662, \"lmx_listings\": 2734, \"lm3_files\": 522, \"lmx_files\": 137, \"foreign_sources_compared\": 0, \"foreign_sources_reviewed_changes\": 0}, \"error_count\": 0}"
+      ],
+      "failureLocation": null,
+      "logTruncated": false
+    },
+    {
+      "name": "render-semantics",
+      "status": "pass",
+      "execution": "completed",
+      "exitCode": 0,
+      "durationSeconds": 1.102,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/lmx_dev/doc_render_worker.py",
+        ".",
+        "semantics",
+        "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/semantics-render.json"
+      ],
+      "log": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/render-semantics.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "firstLines": [],
+      "failureLocation": null,
+      "logTruncated": false,
+      "source": "provenance/semantics-book.md"
+    },
+    {
+      "name": "render-grammar",
+      "status": "pass",
+      "execution": "completed",
+      "exitCode": 0,
+      "durationSeconds": 0.101,
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+        "-B",
+        "tools/lmx_dev/doc_render_worker.py",
+        ".",
+        "grammar",
+        "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/grammar-render.json"
+      ],
+      "log": "build/lmx_dev/docs-checks/20261215-204340-40fd49b408cd/render-grammar.log",
+      "logSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "firstLines": [],
+      "failureLocation": null,
+      "logTruncated": false,
+      "source": "provenance/grammar.json"
+    },
+    {
+      "name": "manifest",
+      "status": "pass",
+      "entries": 2362,
+      "staleEntries": 0
+    },
+    {
+      "name": "catalogue",
+      "status": "pass",
+      "rules": 6,
+      "failedRules": 0,
+      "largerReplyBudgetRequired": 0
+    },
+    {
+      "name": "bytes",
+      "status": "pass",
+      "files": 5,
+      "findings": 0
+    }
+  ],
+  "items": [
+    {
+      "check": "catalogue",
+      "ruleId": "coding.from_c_scheme",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "from-c-scheme",
+      "status": "pass",
+      "line": 36,
+      "endLine": 51,
+      "sectionHash": "1c9245b64facc3851387d5b1df3bdcfb3d8c9c4cc904ec631dc6c49dfbc03f40",
+      "characters": 1304,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    },
+    {
+      "check": "catalogue",
+      "ruleId": "coding.groups",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "uniform-argument-groups",
+      "status": "pass",
+      "line": 66,
+      "endLine": 110,
+      "sectionHash": "1cf370cdbfd1abc536371d3d0d9e298119dc3579157608dc78a31ccc5c0eb03d",
+      "characters": 2236,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    },
+    {
+      "check": "catalogue",
+      "ruleId": "coding.nested",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "nested-subgroups",
+      "status": "pass",
+      "line": 111,
+      "endLine": 161,
+      "sectionHash": "6213ddaa221a12daf756b22671f245c7c3c0aa84be4bf7d0d9d2a959afa4aeb0",
+      "characters": 2526,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    },
+    {
+      "check": "catalogue",
+      "ruleId": "coding.replacements",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "carrier-replacements",
+      "status": "pass",
+      "line": 240,
+      "endLine": 254,
+      "sectionHash": "0db0faad5b8634f49be3dfb6cbece72cc411f4027dfcc71562d56c7e90505ec4",
+      "characters": 1258,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    },
+    {
+      "check": "catalogue",
+      "ruleId": "coding.form_gate",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "form-gate",
+      "status": "pass",
+      "line": 255,
+      "endLine": 270,
+      "sectionHash": "02c7e13931781dcbae86fc8bb1dcba3a19231be64298e9654bf7523f4ffbbca6",
+      "characters": 1517,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    },
+    {
+      "check": "catalogue",
+      "ruleId": "coding.first_build_forms",
+      "file": "docs/spec/L2_L3_CODING_INSTRUCTION.md",
+      "anchor": "first-build-forms",
+      "status": "pass",
+      "line": 271,
+      "endLine": 305,
+      "sectionHash": "723ddf39d6742b87272e10529330de6931446d1980f877bbc28826a7ad0fb526",
+      "characters": 2582,
+      "budget": 2600,
+      "budgetSource": "request",
+      "defaultReplyBudget": 2600,
+      "defaultReplyStatus": "found",
+      "truncated": false,
+      "continuation": null
+    }
+  ],
+  "offset": 0,
+  "totalItems": 6,
+  "truncated": false,
+  "nextOffset": null,
+  "continuation": null,
+  "verification_index": "Private index of proposed patch; ordinary index unchanged.",
+  "ordinary_index_unchanged": true
+}

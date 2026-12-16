@@ -31,15 +31,15 @@ C99Help_acoustic_liquid_dsp:
     ---
     Fixture:
         entry :[]char "capi_39a0f53f6dcd0327"
-        adapter :[]char "audio\\dsp\\liquid_libversion_number"
-        call :[]char "audio\\dsp\\liquid_libversion_number"
+        adapter :[]char "audio.dsp\\liquid_libversion_number"
+        call :[]char "audio.dsp\\liquid_libversion_number"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: audio\dsp\liquid_libversion_number()
+                return: audio.dsp\liquid_libversion_number()
     ---
     Tests:
         file :[]char "acoustic_liquid_dsp.help.lm2"

@@ -1,22 +1,6 @@
 <details>
-<summary>Related materials (68)</summary>
+<summary>Related materials (52)</summary>
 
-- [LMX adapter: crypto.lm2:25642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25642)
-- [LMX adapter: crypto.lm2:25655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25655)
-- [LMX adapter: crypto.lm2:25668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25668)
-- [LMX adapter: crypto.lm2:26188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26188)
-- [LMX adapter: crypto.lm2:26199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26199)
-- [LMX adapter: crypto.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26210)
-- [LMX adapter: crypto.lm2:26227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26227)
-- [LMX adapter: crypto.lm2:26238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26238)
-- [LMX adapter: crypto.lm2:26249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26249)
-- [LMX adapter: crypto.lm2:26261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26261)
-- [LMX adapter: crypto.lm2:26274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26274)
-- [LMX adapter: crypto.lm2:26286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26286)
-- [LMX adapter: crypto.lm2:26328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26328)
-- [LMX adapter: crypto.lm2:26339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26339)
-- [LMX adapter: crypto.lm2:26362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26362)
-- [LMX adapter: crypto.lm2:26408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26408)
 - [C source: monocypher.h:192 (monocypher: crypto\_x25519\_public\_key)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-192)
 - [C source: monocypher.h:194 (monocypher: crypto\_x25519)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-194)
 - [C source: monocypher.h:199 (monocypher: crypto\_x25519\_to\_eddsa)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-199)
@@ -160,12 +144,10 @@ A detached signature is a separate proof bound to exact bytes. Changing a newlin
 After sodium initialization, seed contains 32 cryptographically random bytes; public_key and secret_key are writable 32- and 64-byte buffers.
 
 ```lmx
-crypto\libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
+crypto.libsodium\crypto_sign_seed_keypair(public_key secret_key seed)
 ```
 
 The same seed reproduces the same keypair. Keep the seed secret; this operation does not add unpredictability to a poor seed.
-
-Example and operations: [crypto\\libsodium\\crypto\_sign\_seed\_keypair](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-4729).
 
 <a id="reading-figure-4"></a>
 
@@ -180,12 +162,10 @@ These sizes describe libsodium’s Ed25519 API, not every public-key algorithm.
 signature holds 64 bytes; signature_size points to a writable unsigned long long; message contains length bytes and secret_key is an Ed25519 secret key.
 
 ```lmx
-crypto\libsodium\crypto_sign_detached(signature signature_size message length secret_key)
+crypto.libsodium\crypto_sign_detached(signature signature_size message length secret_key)
 ```
 
 A detached signature is stored separately. After checking status, transmit the original message and signature; the message has not become encrypted.
-
-Example and operations: [crypto\\libsodium\\crypto\_sign\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-5289).
 
 <a id="reading-figure-5"></a>
 
@@ -204,12 +184,10 @@ Diffie–Hellman agrees on a shared secret; X25519 applies that idea using Curve
 signature, message and length were received together; an established trust rule already binds public_key to the expected author.
 
 ```lmx
-crypto\libsodium\crypto_sign_verify_detached(signature message length public_key)
+crypto.libsodium\crypto_sign_verify_detached(signature message length public_key)
 ```
 
 0 means the signature is valid for those bytes and that key. It does not establish that the message’s claims are true or that an unknown key is trustworthy.
-
-Example and operations: [crypto\\libsodium\\crypto\_sign\_verify\_detached](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-2520).
 
 <a id="reading-figure-6"></a>
 
@@ -605,24 +583,8 @@ Sources, translations and rights
 3. libsodium — Public-key signatures — [Appending a signature does not change the representation…](https://doc.libsodium.org/public-key_cryptography/public-key_signatures#:~:text=Appending%20a%20signature%20does%20not%20change%20the%20representation%20of%20the%20message%20itself.).
 
 <details>
-<summary>Related materials (68)</summary>
+<summary>Related materials (52)</summary>
 
-- [LMX adapter: crypto.lm2:25642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25642)
-- [LMX adapter: crypto.lm2:25655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25655)
-- [LMX adapter: crypto.lm2:25668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-25668)
-- [LMX adapter: crypto.lm2:26188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26188)
-- [LMX adapter: crypto.lm2:26199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26199)
-- [LMX adapter: crypto.lm2:26210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26210)
-- [LMX adapter: crypto.lm2:26227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26227)
-- [LMX adapter: crypto.lm2:26238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26238)
-- [LMX adapter: crypto.lm2:26249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26249)
-- [LMX adapter: crypto.lm2:26261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26261)
-- [LMX adapter: crypto.lm2:26274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26274)
-- [LMX adapter: crypto.lm2:26286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26286)
-- [LMX adapter: crypto.lm2:26328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26328)
-- [LMX adapter: crypto.lm2:26339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26339)
-- [LMX adapter: crypto.lm2:26362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26362)
-- [LMX adapter: crypto.lm2:26408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26408)
 - [C source: monocypher.h:192 (monocypher: crypto\_x25519\_public\_key)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-192)
 - [C source: monocypher.h:194 (monocypher: crypto\_x25519)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-194)
 - [C source: monocypher.h:199 (monocypher: crypto\_x25519\_to\_eddsa)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.h&lang=en#line-199)

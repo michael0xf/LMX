@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/systems_tinydir.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [os\path](../bindings/os.lm2#L6420).
+Адаптеры: [os.path](../bindings/os.lm2#L6420).
 
 Версия: `1.2.6`.
 Записей: **14**; кандидатов вызова: **8**; scalar prototypes: **0**.
 
-Пакеты: `os\path`.
+Пакеты: `os.path`.
 CMake: `LMX::tinydir`.
 
 | Категория | Записи |

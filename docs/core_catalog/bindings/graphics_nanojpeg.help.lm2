@@ -33,15 +33,15 @@ C99Help_graphics_nanojpeg:
     ---
     Fixture:
         entry :[]char "capi_ce856e10ad48ded1"
-        adapter :[]char "image\\njGetWidth"
-        call :[]char "image\\njGetWidth"
+        adapter :[]char "image.njGetWidth"
+        call :[]char "image.njGetWidth"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: image\njGetWidth()
+                return: image.njGetWidth()
     ---
     Tests:
         file :[]char "graphics_nanojpeg.help.lm2"

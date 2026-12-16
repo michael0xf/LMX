@@ -9,11 +9,11 @@ MoreSystemsMp3SilentFrame:
         frame[0] := 0xff
         frame[1] := 0xfb
         frame[2] := 0x90
-        decoder :audio\minimp3\mp3dec_t
-        info :audio\minimp3\mp3dec_frame_info_t
+        decoder :audio.minimp3\mp3dec_t
+        info :audio.minimp3\mp3dec_frame_info_t
         pcm :[2304]short
-        audio\minimp3\mp3dec_init(@decoder)
-        samples :int audio\minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
+        audio.minimp3\mp3dec_init(@decoder)
+        samples :int audio.minimp3\mp3dec_decode_frame(@decoder @frame[0] 417 @pcm[0] @info)
         Standard\assert(samples = 1152 && info\channels = 2 && info\hz = 44100)
         Standard\assert(info\frame_bytes = 417)
         i :int 0

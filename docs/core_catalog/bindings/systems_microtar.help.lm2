@@ -34,8 +34,8 @@ C99Help_systems_microtar:
     ---
     Fixture:
         entry :[]char "capi_77ed8f2eca2347c3"
-        adapter :[]char "archive\\mtar_read_header"
-        call :[]char "archive\\mtar_read_header"
+        adapter :[]char "archive.mtar_read_header"
+        call :[]char "archive.mtar_read_header"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "tar"
@@ -46,11 +46,11 @@ C99Help_systems_microtar:
     ---
     Examples:
         usage:
-            tar :@archive\microtar\mtar_t
-            h :@archive\microtar\mtar_header_t
+            tar :@archive.microtar\mtar_t
+            h :@archive.microtar\mtar_header_t
             return: int
             run:
-                return: archive\mtar_read_header(tar h)
+                return: archive.mtar_read_header(tar h)
     ---
     Tests:
         file :[]char "systems_microtar.help.lm2"
@@ -60,12 +60,12 @@ C99Help_systems_microtar:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Read an all-zero TAR header block and distinguish normal end-of-archive from a data header."
         behavior:
-            tar :@archive\microtar\mtar_t
-            h :@archive\microtar\mtar_header_t
+            tar :@archive.microtar\mtar_t
+            h :@archive.microtar\mtar_header_t
             return: int
             check:
-                input00_00 :@archive\microtar\mtar_t tar
-                input00_01 :@archive\microtar\mtar_header_t h
+                input00_00 :@archive.microtar\mtar_t tar
+                input00_01 :@archive.microtar\mtar_header_t h
                 actual00 :int C99Help_systems_microtar\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (-7)
                     return: 0

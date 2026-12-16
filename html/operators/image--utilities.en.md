@@ -35,14 +35,14 @@ Contexts hold decoder settings and working storage. The same source collection a
 | `reflect`, `peak_time`, `half_height`, `zero_wait` | Wave shape: reflection, peak position, value at the half-period endpoint and zero-level pause. |
 | `width`, `oversample`, `user_buffer` | Working-filter settings and application-supplied work storage. |
 
-- [`image\hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544)
+- [`image.hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544)
 
   see docs above for description
 
   **Call shape [`hexwave_change`](../../docs/core_catalog/bindings/image.lm2#L74544):**
 
   ```lm2
-  image\stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+  image.stb\hexwave_change(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
   <details>
@@ -65,14 +65,14 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554)
+- [`image.hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554)
 
   user_buffer: pass in same parameter as passed to hexwave_init
 
   **Call shape [`hexwave_create`](../../docs/core_catalog/bindings/image.lm2#L74554):**
 
   ```lm2
-  image\stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
+  image.stb\hexwave_create(input_hex input_reflect input_peak_time input_half_height input_zero_wait)
   ```
 
   **Implementation in header:** [stb_hexwave.h:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-297) · [LMX adapter: image.lm2:74532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74532)
@@ -85,14 +85,14 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467)
+- [`image.hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467)
 
   buffer should be NULL or must be 4*(width*(oversample+1)*2 +
 
   **Call shape [`hexwave_init`](../../docs/core_catalog/bindings/image.lm2#L74467):**
 
   ```lm2
-  image\stb\hexwave_init(input_width input_oversample input_user_buffer)
+  image.stb\hexwave_init(input_width input_oversample input_user_buffer)
   ```
 
   **Implementation in header:** [stb_hexwave.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_hexwave.h&lang=en#line-557) · [LMX adapter: image.lm2:74458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74458)
@@ -105,14 +105,14 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143)
+- [`image.hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143)
 
   width: size of BLEP, from 4..64, larger is slower & more memory but less aliasing oversample: 2+, number of subsample positions, larger uses more memory but less noise 16*width*(oversample+1) bytes, must stay allocated as long as library is used technically it only needs: 8*( width * (oversample + 1)) + 8*((width * oversample) + 1) bytes
 
   **Call shape [`hexwave_shutdown`](../../docs/core_catalog/bindings/image.lm2#L76143):**
 
   ```lm2
-  image\stb\hexwave_shutdown(input_user_buffer)
+  image.stb\hexwave_shutdown(input_user_buffer)
   ```
 
   <details>
@@ -132,14 +132,14 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925)
+- [`image.hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925)
 
   see docs
 
   **Call shape [`hexwave_generate_samples`](../../docs/core_catalog/bindings/image.lm2#L74925):**
 
   ```lm2
-  image\stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
+  image.stb\hexwave_generate_samples(input_output input_num_samples input_hex input_freq)
   ```
 
   <a id="worked-capi_16f4cf6b52e69e2f"></a>
@@ -149,7 +149,7 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   ```lm2
   if: hasItem
-      image\stb\hexwave_generate_samples(output num_samples hex freq)
+      image.stb\hexwave_generate_samples(output num_samples hex freq)
       calls += 1
   ```
 
@@ -174,12 +174,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 | --- | --- |
 | `value_to_be_divided`, `value_to_divide_by` | Dividend and divisor. floor/ceil/trunc suffixes select quotient rounding and the corresponding remainder. |
 
-- [`image\stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014)
+- [`image.stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014)
 
   **Call shape [`stb_div_eucl`](../../docs/core_catalog/bindings/image.lm2#L74014):**
 
   ```lm2
-  image\stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Implementation in header:** [stb_divide.h:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-115) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -192,12 +192,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020)
+- [`image.stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020)
 
   **Call shape [`stb_div_floor`](../../docs/core_catalog/bindings/image.lm2#L74020):**
 
   ```lm2
-  image\stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Implementation in header:** [stb_divide.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-106) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -210,12 +210,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026)
+- [`image.stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026)
 
   **Call shape [`stb_div_trunc`](../../docs/core_catalog/bindings/image.lm2#L74026):**
 
   ```lm2
-  image\stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_div_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Implementation in header:** [stb_divide.h:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-101) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -228,12 +228,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032)
+- [`image.stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032)
 
   **Call shape [`stb_mod_eucl`](../../docs/core_catalog/bindings/image.lm2#L74032):**
 
   ```lm2
-  image\stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_eucl(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   <a id="worked-capi_fb06337e95c622d7"></a>
@@ -243,7 +243,7 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   ```lm2
   int:
-      observed := image\stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
+      observed := image.stb\stb_mod_eucl(value_to_be_divided value_to_divide_by)
       matches := observed = expected
   ```
 
@@ -259,12 +259,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038)
+- [`image.stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038)
 
   **Call shape [`stb_mod_floor`](../../docs/core_catalog/bindings/image.lm2#L74038):**
 
   ```lm2
-  image\stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_floor(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Implementation in header:** [stb_divide.h:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-129) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -277,12 +277,12 @@ Contexts hold decoder settings and working storage. The same source collection a
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044)
+- [`image.stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044)
 
   **Call shape [`stb_mod_trunc`](../../docs/core_catalog/bindings/image.lm2#L74044):**
 
   ```lm2
-  image\stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
+  image.stb\stb_mod_trunc(input_value_to_be_divided input_value_to_divide_by)
   ```
 
   **Implementation in header:** [stb_divide.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_divide.h&lang=en#line-124) · [LMX adapter: image.lm2:74008](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74008)
@@ -307,7 +307,7 @@ PositiveRemainder:
         int:
             dividend := -7
             divisor := 3
-            quotient := image\stb\stb_div_eucl(dividend divisor)
+            quotient := image.stb\stb_div_eucl(dividend divisor)
         return: dividend - quotient * divisor
 ```
 
@@ -328,7 +328,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 | --- | --- |
 | `err` | Error code for spng_strerror. stbi_failure_reason takes no arguments and returns the decoder’s last failure description. |
 
-- [`image\spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694)
+- [`image.spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694)
 
   **Upstream usage excerpt:**
 
@@ -353,7 +353,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_strerror`](../../docs/core_catalog/bindings/image.lm2#L64694):**
 
   ```lm2
-  image\libspng\spng_strerror(input_err)
+  image.libspng\spng_strerror(input_err)
   ```
 
   <a id="worked-capi_62a2bb3ea6e3219e"></a>
@@ -362,7 +362,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   Save the address returned by `spng_strerror` and check it before accessing the data.
 
   ```lm2
-  const: address :@char image\libspng\spng_strerror(err)
+  const: address :@char image.libspng\spng_strerror(err)
   hasAddress :int (address != 0)
   ```
 
@@ -378,12 +378,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013)
+- [`image.stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013)
 
   **Call shape [`stbi_failure_reason`](../../docs/core_catalog/bindings/image.lm2#L76013):**
 
   ```lm2
-  image\stb\stbi_failure_reason()
+  image.stb\stbi_failure_reason()
   ```
 
   **Implementation in header:** [stb_image.h:1033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1033) · [LMX adapter: image.lm2:76002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76002)
@@ -408,7 +408,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 | `size`, `sz`, `nelem` | Requested allocation size or element count. |
 | `file`, `line` | Call-site information for allocation tracking. |
 
-- [`image\WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993)
+- [`image.WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993)
 
   Releases memory returned by the WebPDecode*() functions (from decode.h).
 
@@ -435,7 +435,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`WebPFree`](../../docs/core_catalog/bindings/image.lm2#L67993):**
 
   ```lm2
-  image\libwebp\WebPFree(input_ptr)
+  image.libwebp\WebPFree(input_ptr)
   ```
 
   <a id="worked-capi_3cb9e938104f69fa"></a>
@@ -445,7 +445,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   ```lm2
   if: releasePending
-      image\libwebp\WebPFree(ptr)
+      image.libwebp\WebPFree(ptr)
       releasePending := 0
   ```
 
@@ -461,7 +461,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394)
+- [`image.WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394)
 
   Allocates 'size' bytes of memory. Returns NULL upon error. Memory must be deallocated by calling WebPFree(). This function is made available by the core 'libwebp' library.
 
@@ -488,7 +488,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`WebPMalloc`](../../docs/core_catalog/bindings/image.lm2#L68394):**
 
   ```lm2
-  image\libwebp\WebPMalloc(input_size)
+  image.libwebp\WebPMalloc(input_size)
   ```
 
   <details>
@@ -508,14 +508,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337)
+- [`image.bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337)
 
   Finalise a BMP prior to destruction.
 
   **Call shape [`bmp_finalise`](../../docs/core_catalog/bindings/image.lm2#L64337):**
 
   ```lm2
-  image\libnsbmp\bmp_finalise(input_bmp)
+  image.libnsbmp\bmp_finalise(input_bmp)
   ```
 
   <details>
@@ -535,12 +535,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431)
+- [`image.cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431)
 
   **Call shape [`cp_free_indexed_png`](../../docs/core_catalog/bindings/image.lm2#L2431):**
 
   ```lm2
-  image\cute_png\cp_free_indexed_png(input_img)
+  image.cute_png\cp_free_indexed_png(input_img)
   ```
 
   **Implementation in header:** [cute_png.h:1544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1544) · [LMX adapter: image.lm2:2427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2427)
@@ -553,12 +553,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405)
+- [`image.cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405)
 
   **Call shape [`cp_free_png`](../../docs/core_catalog/bindings/image.lm2#L2405):**
 
   ```lm2
-  image\cute_png\cp_free_png(input_img)
+  image.cute_png\cp_free_png(input_img)
   ```
 
   **Implementation in header:** [cute_png.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1352) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
@@ -571,14 +571,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347)
+- [`image.ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347)
 
   Finalise an ICO prior to destruction.
 
   **Call shape [`ico_finalise`](../../docs/core_catalog/bindings/image.lm2#L64347):**
 
   ```lm2
-  image\libnsbmp\ico_finalise(input_ico)
+  image.libnsbmp\ico_finalise(input_ico)
   ```
 
   <details>
@@ -598,14 +598,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616)
+- [`image.lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616)
 
   destructs the LodePNGInfo and brings it to invalid state, requiring lodepng_info_init again before reusing it
 
   **Call shape [`lodepng_info_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69616):**
 
   ```lm2
-  image\lodepng\lodepng_info_cleanup(input_info)
+  image.lodepng\lodepng_info_cleanup(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3404)
@@ -618,7 +618,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632)
+- [`image.lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632)
 
   destructs the LodePNGState and brings it to invalid state, requiring lodepng_info_init again before reusing it
 
@@ -645,7 +645,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`lodepng_state_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69632):**
 
   ```lm2
-  image\lodepng\lodepng_state_cleanup(input_state)
+  image.lodepng\lodepng_state_cleanup(input_state)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:5656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5656)
@@ -658,14 +658,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njDone`](../../docs/core_catalog/bindings/image.lm2#L70079)
+- [`image.njDone`](../../docs/core_catalog/bindings/image.lm2#L70079)
 
   njDone: Uninitialize NanoJPEG. Resets NanoJPEG's internal state and frees all memory that has been allocated at run-time by NanoJPEG. It is still possible to decode another image after a njDone() call.
 
   **Call shape [`njDone`](../../docs/core_catalog/bindings/image.lm2#L70079):**
 
   ```lm2
-  image\nanojpeg\njDone()
+  image.nanojpeg\njDone()
   ```
 
   **C implementation:** [nanojpeg.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-873)
@@ -678,7 +678,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401)
+- [`image.spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401)
 
   **Upstream usage excerpt:**
 
@@ -703,7 +703,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_ctx_free`](../../docs/core_catalog/bindings/image.lm2#L65401):**
 
   ```lm2
-  image\libspng\spng_ctx_free(input_ctx)
+  image.libspng\spng_ctx_free(input_ctx)
   ```
 
   **C implementation:** [spng.c:4949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4949)
@@ -716,14 +716,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129)
+- [`image.stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129)
 
   Free return values of stb_include_xxx
 
   **Call shape [`stb_include_free`](../../docs/core_catalog/bindings/image.lm2#L76129):**
 
   ```lm2
-  image\stb\stb_include_free(input_p)
+  image.stb\stb_include_free(input_p)
   ```
 
   **Implementation in header:** [stb_include.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-108) · [LMX adapter: image.lm2:76124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76124)
@@ -736,12 +736,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998)
+- [`image.stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998)
 
   **Call shape [`stb_leakcheck_calloc`](../../docs/core_catalog/bindings/image.lm2#L75998):**
 
   ```lm2
-  image\stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
+  image.stb\stb_leakcheck_calloc(input_nelem input_sz input_file input_line)
   ```
 
   **Implementation in header:** [stb_leakcheck.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-53) · [LMX adapter: image.lm2:75988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75988)
@@ -754,12 +754,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052)
+- [`image.stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052)
 
   **Call shape [`stb_leakcheck_dumpmem`](../../docs/core_catalog/bindings/image.lm2#L76052):**
 
   ```lm2
-  image\stb\stb_leakcheck_dumpmem()
+  image.stb\stb_leakcheck_dumpmem()
   ```
 
   **Implementation in header:** [stb_leakcheck.h:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-128) · [LMX adapter: image.lm2:76048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76048)
@@ -772,12 +772,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061)
+- [`image.stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061)
 
   **Call shape [`stb_leakcheck_free`](../../docs/core_catalog/bindings/image.lm2#L76061):**
 
   ```lm2
-  image\stb\stb_leakcheck_free(input_ptr)
+  image.stb\stb_leakcheck_free(input_ptr)
   ```
 
   **Implementation in header:** [stb_leakcheck.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-62) · [LMX adapter: image.lm2:76057](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76057)
@@ -790,12 +790,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983)
+- [`image.stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983)
 
   **Call shape [`stb_leakcheck_malloc`](../../docs/core_catalog/bindings/image.lm2#L75983):**
 
   ```lm2
-  image\stb\stb_leakcheck_malloc(input_sz input_file input_line)
+  image.stb\stb_leakcheck_malloc(input_sz input_file input_line)
   ```
 
   **Implementation in header:** [stb_leakcheck.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-38) · [LMX adapter: image.lm2:75974](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75974)
@@ -808,12 +808,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846)
+- [`image.stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846)
 
   **Call shape [`stb_leakcheck_realloc`](../../docs/core_catalog/bindings/image.lm2#L74846):**
 
   ```lm2
-  image\stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
+  image.stb\stb_leakcheck_realloc(input_ptr input_sz input_file input_line)
   ```
 
   **Implementation in header:** [stb_leakcheck.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_leakcheck.h&lang=en#line-80) · [LMX adapter: image.lm2:74835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74835)
@@ -826,14 +826,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070)
+- [`image.stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070)
 
   free the loaded image -- this is just free()
 
   **Call shape [`stbi_image_free`](../../docs/core_catalog/bindings/image.lm2#L76070):**
 
   ```lm2
-  image\stb\stbi_image_free(input_retval_from_stbi_load)
+  image.stb\stbi_image_free(input_retval_from_stbi_load)
   ```
 
   **Implementation in header:** [stb_image.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1164) · [LMX adapter: image.lm2:76065](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76065)
@@ -860,7 +860,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 | `w`, `h`, `width`, `height`, `ihdr`, `plte`, `profile`, `profile_size`, `row_info`, `info` | Image dimensions and descriptions of its header, palette, profile and current row. |
 | `name`, `loc`, `offs`, `size`, `where` | Name, position and bounds of the element being queried or set. |
 
-- [`image\bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241)
+- [`image.bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241)
 
   Initialises bitmap ready for analysing the bitmap.
 
@@ -869,7 +869,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`bmp_create`](../../docs/core_catalog/bindings/image.lm2#L64241):**
 
   ```lm2
-  image\libnsbmp\bmp_create(input_bmp input_callbacks)
+  image.libnsbmp\bmp_create(input_bmp input_callbacks)
   ```
 
   <details>
@@ -889,7 +889,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286)
+- [`image.ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286)
 
   Initialises icon ready for analysing the icon
 
@@ -898,7 +898,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`ico_collection_create`](../../docs/core_catalog/bindings/image.lm2#L64286):**
 
   ```lm2
-  image\libnsbmp\ico_collection_create(input_ico input_callbacks)
+  image.libnsbmp\ico_collection_create(input_ico input_callbacks)
   ```
 
   <details>
@@ -918,14 +918,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598)
+- [`image.lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598)
 
   use this to clear the profile again after you filled it in
 
   **Call shape [`lodepng_clear_icc`](../../docs/core_catalog/bindings/image.lm2#L69598):**
 
   ```lm2
-  image\lodepng\lodepng_clear_icc(input_info)
+  image.lodepng\lodepng_clear_icc(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3326)
@@ -938,14 +938,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946)
+- [`image.lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946)
 
   Calculate CRC32 of buffer
 
   **Call shape [`lodepng_crc32`](../../docs/core_catalog/bindings/image.lm2#L68946):**
 
   ```lm2
-  image\lodepng\lodepng_crc32(input_buf input_len)
+  image.lodepng\lodepng_crc32(input_buf input_len)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2650)
@@ -958,14 +958,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622)
+- [`image.lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622)
 
   init, cleanup and copy functions to use with this struct
 
   **Call shape [`lodepng_info_init`](../../docs/core_catalog/bindings/image.lm2#L69622):**
 
   ```lm2
-  image\lodepng\lodepng_info_init(input_info)
+  image.lodepng\lodepng_info_init(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3357)
@@ -978,14 +978,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503)
+- [`image.lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503)
 
   Read the PNG header, but not the actual data. This returns only the information that is in the IHDR chunk of the PNG, such as width, height and color type. The information is placed in the info_png field of the LodePNGState.
 
   **Call shape [`lodepng_inspect`](../../docs/core_catalog/bindings/image.lm2#L69503):**
 
   ```lm2
-  image\lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
+  image.lodepng\lodepng_inspect(input_w input_h input_state input_in input_insize)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:4403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-4403)
@@ -998,14 +998,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058)
+- [`image.lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058)
 
   replaces if exists
 
   **Call shape [`lodepng_set_icc`](../../docs/core_catalog/bindings/image.lm2#L69058):**
 
   ```lm2
-  image\lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
+  image.lodepng\lodepng_set_icc(input_info input_name input_profile input_profile_size)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3298)
@@ -1018,7 +1018,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638)
+- [`image.lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638)
 
   init, cleanup and copy functions to use with this struct
 
@@ -1045,7 +1045,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`lodepng_state_init`](../../docs/core_catalog/bindings/image.lm2#L69638):**
 
   ```lm2
-  image\lodepng\lodepng_state_init(input_state)
+  image.lodepng\lodepng_state_init(input_state)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:5644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-5644)
@@ -1058,14 +1058,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037)
+- [`image.njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037)
 
   njGetHeight: Return the height (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetHeight() is undefined.
 
   **Call shape [`njGetHeight`](../../docs/core_catalog/bindings/image.lm2#L70037):**
 
   ```lm2
-  image\nanojpeg\njGetHeight()
+  image.nanojpeg\njGetHeight()
   ```
 
   <a id="worked-capi_37f50cffca86a3bb"></a>
@@ -1074,7 +1074,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   Compare the result of `njGetHeight` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image\nanojpeg\njGetHeight(), atLeast16 := measured >= 16
+  int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -1089,14 +1089,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070)
+- [`image.njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070)
 
   njGetImage: Returns the decoded image data. Returns a pointer to the most recently image. The memory layout it byte- oriented, top-down, without any padding between lines. Pixels of color images will be stored as three consecutive bytes for the red, green and blue channels. This data format is thus compatible with the PGM or PPM file formats and the OpenGL texture formats GL_LUMINANCE8 or GL_RGB8. If njDecode() failed, the result of njGetImage() is undefined.
 
   **Call shape [`njGetImage`](../../docs/core_catalog/bindings/image.lm2#L70070):**
 
   ```lm2
-  image\nanojpeg\njGetImage()
+  image.nanojpeg\njGetImage()
   ```
 
   **C implementation:** [nanojpeg.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-914)
@@ -1109,14 +1109,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051)
+- [`image.njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051)
 
   njGetWidth: Return the width (in pixels) of the most recently decoded image. If njDecode() failed, the result of njGetWidth() is undefined.
 
   **Call shape [`njGetWidth`](../../docs/core_catalog/bindings/image.lm2#L70051):**
 
   ```lm2
-  image\nanojpeg\njGetWidth()
+  image.nanojpeg\njGetWidth()
   ```
 
   **C implementation:** [nanojpeg.c:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-911)
@@ -1129,14 +1129,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njInit`](../../docs/core_catalog/bindings/image.lm2#L70086)
+- [`image.njInit`](../../docs/core_catalog/bindings/image.lm2#L70086)
 
   njInit: Initialize NanoJPEG. For safety reasons, this should be called at least one time before using using any of the other NanoJPEG functions.
 
   **Call shape [`njInit`](../../docs/core_catalog/bindings/image.lm2#L70086):**
 
   ```lm2
-  image\nanojpeg\njInit()
+  image.nanojpeg\njInit()
   ```
 
   **C implementation:** [nanojpeg.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-869)
@@ -1163,17 +1163,17 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   MoreSystemsJpegGray:
       return: int
       run:
-          image\nanojpeg\njInit()
-          Standard\assert(image\nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
-          Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
-          Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-          pixels :@uchar image\nanojpeg\njGetImage()
+          image.nanojpeg\njInit()
+          Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+          Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
+          Standard\assert(image.nanojpeg\njGetImageSize() = 64)
+          pixels :@uchar image.nanojpeg\njGetImage()
           Standard\assert(pixels != 0)
           i :int 0
           while: i < 64
               Standard\assert(pixels[i] = 128)
               i += 1
-          image\nanojpeg\njDone()
+          image.nanojpeg\njDone()
           Standard\puts("JPEG: 8x8 grey, all pixels = 128")
           return: 0
   ```
@@ -1182,7 +1182,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jpeg_gray.lm3&lang=en&ref=main#line-1)
 
-- [`image\spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703)
+- [`image.spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703)
 
   **Upstream usage excerpt:**
 
@@ -1207,7 +1207,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_ctx_new`](../../docs/core_catalog/bindings/image.lm2#L64703):**
 
   ```lm2
-  image\libspng\spng_ctx_new(input_flags)
+  image.libspng\spng_ctx_new(input_flags)
   ```
 
   **C implementation:** [spng.c:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4878)
@@ -1234,16 +1234,16 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   MoreSystemsSpngDecode:
       return: int
       run:
-          context :@image\libspng\spng_ctx image\libspng\spng_ctx_new(0)
+          context :@image.libspng\spng_ctx image.libspng\spng_ctx_new(0)
           Standard\assert(context != 0)
-          Standard\assert(image\libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
+          Standard\assert(image.libspng\spng_set_png_buffer(context @(SystemsFixtures\png[0]) length(SystemsFixtures\png)) = 0)
           size :size_t 0
-          Standard\assert(image\libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
+          Standard\assert(image.libspng\spng_decoded_image_size(context SpngNative\SPNG_FMT_RGBA8() @size) = 0 && size = 8)
           pixels :[8]uchar
           expected :[]uchar [255 0 0 255 0 255 0 128]
-          Standard\assert(image\libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
+          Standard\assert(image.libspng\spng_decode_image(context @pixels[0] 8 SpngNative\SPNG_FMT_RGBA8() 0) = 0)
           Standard\assert(Standard\memcmp(@pixels[0] @expected[0] 8) = 0)
-          image\libspng\spng_ctx_free(context)
+          image.libspng\spng_ctx_free(context)
           Standard\puts("libspng: 8 RGBA bytes decoded")
           return: 0
   ```
@@ -1252,12 +1252,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spng_decode.lm3&lang=en&ref=main#line-1)
 
-- [`image\spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369)
+- [`image.spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369)
 
   **Call shape [`spng_ctx_new2`](../../docs/core_catalog/bindings/image.lm2#L65369):**
 
   ```lm2
-  image\libspng\spng_ctx_new2(input_alloc input_flags)
+  image.libspng\spng_ctx_new2(input_alloc input_flags)
   ```
 
   **C implementation:** [spng.c:4891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4891)
@@ -1270,7 +1270,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056)
+- [`image.spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056)
 
   **Upstream usage excerpt:**
 
@@ -1295,7 +1295,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_get_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65056):**
 
   ```lm2
-  image\libspng\spng_get_ihdr(input_ctx input_ihdr)
+  image.libspng\spng_get_ihdr(input_ctx input_ihdr)
   ```
 
   **C implementation:** [spng.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5373)
@@ -1308,12 +1308,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295)
+- [`image.spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295)
 
   **Call shape [`spng_get_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65295):**
 
   ```lm2
-  image\libspng\spng_get_image_limits(input_ctx input_width input_height)
+  image.libspng\spng_get_image_limits(input_ctx input_width input_height)
   ```
 
   **C implementation:** [spng.c:5150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5150)
@@ -1326,14 +1326,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075)
+- [`image.spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075)
 
   Official extensions
 
   **Call shape [`spng_get_offs`](../../docs/core_catalog/bindings/image.lm2#L65075):**
 
   ```lm2
-  image\libspng\spng_get_offs(input_ctx input_offs)
+  image.libspng\spng_get_offs(input_ctx input_offs)
   ```
 
   **C implementation:** [spng.c:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5586)
@@ -1346,12 +1346,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802)
+- [`image.spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802)
 
   **Call shape [`spng_get_option`](../../docs/core_catalog/bindings/image.lm2#L64802):**
 
   ```lm2
-  image\libspng\spng_get_option(input_ctx input_option input_value)
+  image.libspng\spng_get_option(input_ctx input_option input_value)
   ```
 
   **C implementation:** [spng.c:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5285)
@@ -1364,7 +1364,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112)
+- [`image.spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112)
 
   **Upstream usage excerpt:**
 
@@ -1389,7 +1389,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_get_plte`](../../docs/core_catalog/bindings/image.lm2#L65112):**
 
   ```lm2
-  image\libspng\spng_get_plte(input_ctx input_plte)
+  image.libspng\spng_get_plte(input_ctx input_plte)
   ```
 
   **C implementation:** [spng.c:5385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5385)
@@ -1402,7 +1402,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907)
+- [`image.spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907)
 
   **Upstream usage excerpt:**
 
@@ -1427,7 +1427,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_get_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64907):**
 
   ```lm2
-  image\libspng\spng_get_png_buffer(input_ctx input_len input_error)
+  image.libspng\spng_get_png_buffer(input_ctx input_len input_error)
   ```
 
   **C implementation:** [spng.c:5113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5113)
@@ -1440,7 +1440,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131)
+- [`image.spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131)
 
   Encode/decode
 
@@ -1467,7 +1467,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_get_row_info`](../../docs/core_catalog/bindings/image.lm2#L65131):**
 
   ```lm2
-  image\libspng\spng_get_row_info(input_ctx input_row_info)
+  image.libspng\spng_get_row_info(input_ctx input_row_info)
   ```
 
   **C implementation:** [spng.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-4009)
@@ -1480,7 +1480,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815)
+- [`image.spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815)
 
   **Upstream usage excerpt:**
 
@@ -1505,7 +1505,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_set_crc_action`](../../docs/core_catalog/bindings/image.lm2#L64815):**
 
   ```lm2
-  image\libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
+  image.libspng\spng_set_crc_action(input_ctx input_critical input_ancillary)
   ```
 
   **C implementation:** [spng.c:5182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5182)
@@ -1518,7 +1518,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062)
+- [`image.spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062)
 
   **Upstream usage excerpt:**
 
@@ -1543,7 +1543,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_set_ihdr`](../../docs/core_catalog/bindings/image.lm2#L65062):**
 
   ```lm2
-  image\libspng\spng_set_ihdr(input_ctx input_ihdr)
+  image.libspng\spng_set_ihdr(input_ctx input_ihdr)
   ```
 
   **C implementation:** [spng.c:5604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5604)
@@ -1556,12 +1556,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345)
+- [`image.spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345)
 
   **Call shape [`spng_set_image_limits`](../../docs/core_catalog/bindings/image.lm2#L65345):**
 
   ```lm2
-  image\libspng\spng_set_image_limits(input_ctx input_width input_height)
+  image.libspng\spng_set_image_limits(input_ctx input_width input_height)
   ```
 
   **C implementation:** [spng.c:5138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5138)
@@ -1574,14 +1574,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082)
+- [`image.spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082)
 
   Official extensions
 
   **Call shape [`spng_set_offs`](../../docs/core_catalog/bindings/image.lm2#L65082):**
 
   ```lm2
-  image\libspng\spng_set_offs(input_ctx input_offs)
+  image.libspng\spng_set_offs(input_ctx input_offs)
   ```
 
   **C implementation:** [spng.c:6011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6011)
@@ -1594,7 +1594,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788)
+- [`image.spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788)
 
   **Upstream usage excerpt:**
 
@@ -1619,7 +1619,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_set_option`](../../docs/core_catalog/bindings/image.lm2#L64788):**
 
   ```lm2
-  image\libspng\spng_set_option(input_ctx input_option input_value)
+  image.libspng\spng_set_option(input_ctx input_option input_value)
   ```
 
   **C implementation:** [spng.c:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5198)
@@ -1632,12 +1632,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118)
+- [`image.spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118)
 
   **Call shape [`spng_set_plte`](../../docs/core_catalog/bindings/image.lm2#L65118):**
 
   ```lm2
-  image\libspng\spng_set_plte(input_ctx input_plte)
+  image.libspng\spng_set_plte(input_ctx input_plte)
   ```
 
   **C implementation:** [spng.c:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5621)
@@ -1650,12 +1650,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717)
+- [`image.spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717)
 
   **Call shape [`spng_set_png_buffer`](../../docs/core_catalog/bindings/image.lm2#L64717):**
 
   ```lm2
-  image\libspng\spng_set_png_buffer(input_ctx input_buf input_size)
+  image.libspng\spng_set_png_buffer(input_ctx input_buf input_size)
   ```
 
   **C implementation:** [spng.c:5048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5048)
@@ -1668,7 +1668,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841)
+- [`image.spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841)
 
   **Upstream usage excerpt:**
 
@@ -1693,7 +1693,7 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
   **Call shape [`spng_set_png_file`](../../docs/core_catalog/bindings/image.lm2#L64841):**
 
   ```lm2
-  image\libspng\spng_set_png_file(input_ctx input_file)
+  image.libspng\spng_set_png_file(input_ctx input_file)
   ```
 
   **C implementation:** [spng.c:5104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5104)
@@ -1706,12 +1706,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934)
+- [`image.spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934)
 
   **Call shape [`spng_set_png_stream`](../../docs/core_catalog/bindings/image.lm2#L64934):**
 
   ```lm2
-  image\libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
+  image.libspng\spng_set_png_stream(input_ctx input_rw_func input_user)
   ```
 
   **C implementation:** [spng.c:5068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5068)
@@ -1724,12 +1724,12 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378)
+- [`image.spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378)
 
   **Call shape [`spng_version_string`](../../docs/core_catalog/bindings/image.lm2#L65378):**
 
   ```lm2
-  image\libspng\spng_version_string()
+  image.libspng\spng_version_string()
   ```
 
   **C implementation:** [spng.c:6137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6137)
@@ -1742,14 +1742,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908)
+- [`image.stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908)
 
   this function returns non-zero if a token is parsed, or 0 if at EOF Output: - lexer->token is the token ID, which is unicode code point for a single-char token, < 0 for a multichar or eof or error - lexer->real_number is a double constant value for CLEX_floatlit, or CLEX_intlit if STB_C_LEX_INTEGERS_AS_DOUBLES - lexer->int_number is an integer constant for CLEX_intlit if !STB_C_LEX_INTEGERS_AS_DOUBLES, or character for CLEX_charlit - lexer->string is a 0-terminated string for CLEX_dqstring or CLEX_sqstring or CLEX_id - lexer->string_len is the byte length of lexer->string
 
   **Call shape [`stb_c_lexer_get_location`](../../docs/core_catalog/bindings/image.lm2#L74908):**
 
   ```lm2
-  image\stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
+  image.stb\stb_c_lexer_get_location(input_lexer input_where input_loc)
   ```
 
   **Implementation in header:** [stb_c_lexer.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-308) · [LMX adapter: image.lm2:74896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74896)
@@ -1762,14 +1762,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156)
+- [`image.stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156)
 
   this function initialize the 'lexer' structure Input: - input_stream points to the file to parse, loaded into memory - input_stream_end points to the end of the file, or NULL if you use 0-for-EOF - string_store is storage the lexer can use for storing parsed strings and identifiers - store_length is the length of that storage
 
   **Call shape [`stb_c_lexer_get_token`](../../docs/core_catalog/bindings/image.lm2#L76156):**
 
   ```lm2
-  image\stb\stb_c_lexer_get_token(input_lexer)
+  image.stb\stb_c_lexer_get_token(input_lexer)
   ```
 
   <details>
@@ -1792,14 +1792,14 @@ The quotient is −3. Subtracting −3 × 3 from −7 yields slot 2.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942)
+- [`image.stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942)
 
   API function
 
   **Call shape [`stb_c_lexer_init`](../../docs/core_catalog/bindings/image.lm2#L74942):**
 
   ```lm2
-  image\stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
+  image.stb\stb_c_lexer_init(input_lexer input_input_stream input_input_stream_end input_string_store input_store_length)
   ```
 
   **Implementation in header:** [stb_c_lexer.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_c_lexer.h&lang=en#line-298) · [LMX adapter: image.lm2:74930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74930)
@@ -1821,7 +1821,7 @@ After `njInit`, decode a 16 × 8 JPEG successfully. Find the horizontal boundary
 ImageCentre:
     return: int
     run:
-        width :int image\nanojpeg\njGetWidth()
+        width :int image.nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -1844,14 +1844,14 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 | `inject`, `path_to_includes`, `filename_for_line_directive` | Injected text, include-file directory and source name for line directives. |
 | `error` | Error-message buffer. |
 
-- [`image\stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075)
+- [`image.stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075)
 
   Load the file 'filename' and do include-processing on the string therein. note that 'filename' is opened directly; 'path_to_includes' is not used. To free the return value, pass it to stb_include_free()
 
   **Call shape [`stb_include_file`](../../docs/core_catalog/bindings/image.lm2#L74075):**
 
   ```lm2
-  image\stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
+  image.stb\stb_include_file(input_filename input_inject input_path_to_includes input_error)
   ```
 
   **Implementation in header:** [stb_include.h:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-361) · [LMX adapter: image.lm2:74064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74064)
@@ -1864,14 +1864,14 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091)
+- [`image.stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091)
 
   Do include-processing on the string 'str'. To free the return value, pass it to stb_include_free()
 
   **Call shape [`stb_include_string`](../../docs/core_catalog/bindings/image.lm2#L74091):**
 
   ```lm2
-  image\stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
+  image.stb\stb_include_string(input_str input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
 
   <a id="worked-capi_c5643ba4d958ca38"></a>
@@ -1880,7 +1880,7 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   Save the address returned by `stb_include_string` and check it before accessing the data.
 
   ```lm2
-  address :@char image\stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
+  address :@char image.stb\stb_include_string(str inject path_to_includes filename_for_line_directive givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -1896,14 +1896,14 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300)
+- [`image.stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300)
 
   Concatenate the strings 'strs' and do include-processing on the result. To free the return value, pass it to stb_include_free()
 
   **Call shape [`stb_include_strings`](../../docs/core_catalog/bindings/image.lm2#L74300):**
 
   ```lm2
-  image\stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
+  image.stb\stb_include_strings(input_strs input_count input_inject input_path_to_includes input_filename_for_line_directive input_error)
   ```
 
   **Implementation in header:** [stb_include.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_include.h&lang=en#line-342) · [LMX adapter: image.lm2:74285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74285)
@@ -1927,14 +1927,14 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 | `x`, `y`, `comp` | Output width, height and channel count when reading image information. |
 | `ico`, `width`, `height` | Icon container and desired dimensions for selecting an image. |
 
-- [`image\ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316)
+- [`image.ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316)
 
   Finds the closest BMP within an ICO collection
 
   **Call shape [`ico_find`](../../docs/core_catalog/bindings/image.lm2#L64316):**
 
   ```lm2
-  image\libnsbmp\ico_find(input_ico input_width input_height)
+  image.libnsbmp\ico_find(input_ico input_width input_height)
   ```
 
   <details>
@@ -1957,12 +1957,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314)
+- [`image.stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314)
 
   **Call shape [`stbi_info`](../../docs/core_catalog/bindings/image.lm2#L74314):**
 
   ```lm2
-  image\stb\stbi_info(input_filename input_x input_y input_comp)
+  image.stb\stbi_info(input_filename input_x input_y input_comp)
   ```
 
   **Implementation in header:** [stb_image.h:7449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7449) · [LMX adapter: image.lm2:74305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74305)
@@ -1975,12 +1975,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886)
+- [`image.stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886)
 
   **Call shape [`stbi_info2`](../../docs/core_catalog/bindings/image.lm2#L73886):**
 
   ```lm2
-  image\stb\stbi_info2(input_filename)
+  image.stb\stbi_info2(input_filename)
   ```
 
   **Implementation in header:** [stb_image.h:7470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7470) · [LMX adapter: image.lm2:73881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73881)
@@ -1993,12 +1993,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114)
+- [`image.stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114)
 
   **Call shape [`stbi_info2_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75114):**
 
   ```lm2
-  image\stb\stbi_info2_from_callbacks(input_clbk input_user)
+  image.stb\stbi_info2_from_callbacks(input_clbk input_user)
   ```
 
   **Implementation in header:** [stb_image.h:7542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7542) · [LMX adapter: image.lm2:75107](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75107)
@@ -2011,12 +2011,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094)
+- [`image.stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094)
 
   **Call shape [`stbi_info2_from_file`](../../docs/core_catalog/bindings/image.lm2#L76094):**
 
   ```lm2
-  image\stb\stbi_info2_from_file(input_f)
+  image.stb\stbi_info2_from_file(input_f)
   ```
 
   **Implementation in header:** [stb_image.h:7484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7484) · [LMX adapter: image.lm2:76089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76089)
@@ -2029,12 +2029,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211)
+- [`image.stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211)
 
   **Call shape [`stbi_info2_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75211):**
 
   ```lm2
-  image\stb\stbi_info2_from_memory(input_buffer input_len)
+  image.stb\stbi_info2_from_memory(input_buffer input_len)
   ```
 
   **Implementation in header:** [stb_image.h:7535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7535) · [LMX adapter: image.lm2:75204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75204)
@@ -2047,12 +2047,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130)
+- [`image.stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130)
 
   **Call shape [`stbi_info_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75130):**
 
   ```lm2
-  image\stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
+  image.stb\stbi_info_from_callbacks(input_clbk input_user input_x input_y input_comp)
   ```
 
   **Implementation in header:** [stb_image.h:7525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7525) · [LMX adapter: image.lm2:75119](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75119)
@@ -2065,12 +2065,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481)
+- [`image.stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481)
 
   **Call shape [`stbi_info_from_file`](../../docs/core_catalog/bindings/image.lm2#L74481):**
 
   ```lm2
-  image\stb\stbi_info_from_file(input_f input_x input_y input_comp)
+  image.stb\stbi_info_from_file(input_f input_x input_y input_comp)
   ```
 
   **Implementation in header:** [stb_image.h:7459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7459) · [LMX adapter: image.lm2:74472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74472)
@@ -2083,14 +2083,14 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228)
+- [`image.stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228)
 
   get image dimensions & components without fully decoding (old api)
 
   **Call shape [`stbi_info_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75228):**
 
   ```lm2
-  image\stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
+  image.stb\stbi_info_from_memory(input_buffer input_len input_x input_y input_comp)
   ```
 
   **Implementation in header:** [stb_image.h:7518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7518) · [LMX adapter: image.lm2:75216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75216)
@@ -2103,12 +2103,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872)
+- [`image.stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872)
 
   **Call shape [`stbi_is_16_bit`](../../docs/core_catalog/bindings/image.lm2#L73872):**
 
   ```lm2
-  image\stb\stbi_is_16_bit(input_filename)
+  image.stb\stbi_is_16_bit(input_filename)
   ```
 
   **Implementation in header:** [stb_image.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7495) · [LMX adapter: image.lm2:73867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73867)
@@ -2121,12 +2121,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097)
+- [`image.stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097)
 
   **Call shape [`stbi_is_16_bit_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75097):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
+  image.stb\stbi_is_16_bit_from_callbacks(input_clbk input_user)
   ```
 
   **Implementation in header:** [stb_image.h:7558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7558) · [LMX adapter: image.lm2:75090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75090)
@@ -2139,12 +2139,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080)
+- [`image.stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080)
 
   **Call shape [`stbi_is_16_bit_from_file`](../../docs/core_catalog/bindings/image.lm2#L76080):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_file(input_f)
+  image.stb\stbi_is_16_bit_from_file(input_f)
   ```
 
   **Implementation in header:** [stb_image.h:7505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7505) · [LMX adapter: image.lm2:76075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76075)
@@ -2157,12 +2157,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194)
+- [`image.stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194)
 
   **Call shape [`stbi_is_16_bit_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75194):**
 
   ```lm2
-  image\stb\stbi_is_16_bit_from_memory(input_buffer input_len)
+  image.stb\stbi_is_16_bit_from_memory(input_buffer input_len)
   ```
 
   **Implementation in header:** [stb_image.h:7549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-7549) · [LMX adapter: image.lm2:75187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75187)
@@ -2175,12 +2175,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877)
+- [`image.stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877)
 
   **Call shape [`stbi_is_hdr`](../../docs/core_catalog/bindings/image.lm2#L73877):**
 
   ```lm2
-  image\stb\stbi_is_hdr(input_filename)
+  image.stb\stbi_is_hdr(input_filename)
   ```
 
   <a id="worked-capi_5957a98128561320"></a>
@@ -2189,7 +2189,7 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
   Record the answer from `stbi_is_hdr` and count true results.
 
   ```lm2
-  int: matches := 0, flag := image\stb\stbi_is_hdr(filename)
+  int: matches := 0, flag := image.stb\stbi_is_hdr(filename)
   if: flag
       matches += 1
   ```
@@ -2206,12 +2206,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103)
+- [`image.stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103)
 
   **Call shape [`stbi_is_hdr_from_callbacks`](../../docs/core_catalog/bindings/image.lm2#L75103):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
+  image.stb\stbi_is_hdr_from_callbacks(input_clbk input_user)
   ```
 
   **Implementation in header:** [stb_image.h:1619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1619) · [LMX adapter: image.lm2:75090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75090)
@@ -2224,12 +2224,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085)
+- [`image.stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085)
 
   **Call shape [`stbi_is_hdr_from_file`](../../docs/core_catalog/bindings/image.lm2#L76085):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_file(input_f)
+  image.stb\stbi_is_hdr_from_file(input_f)
   ```
 
   **Implementation in header:** [stb_image.h:1603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1603) · [LMX adapter: image.lm2:76075](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76075)
@@ -2242,12 +2242,12 @@ The decoder reports a width of 16. The right half starts at zero-based column 8.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200)
+- [`image.stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200)
 
   **Call shape [`stbi_is_hdr_from_memory`](../../docs/core_catalog/bindings/image.lm2#L75200):**
 
   ```lm2
-  image\stb\stbi_is_hdr_from_memory(input_buffer input_len)
+  image.stb\stbi_is_hdr_from_memory(input_buffer input_len)
   ```
 
   **Implementation in header:** [stb_image.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1578) · [LMX adapter: image.lm2:75187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-75187)
@@ -2267,11 +2267,11 @@ An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for 
 
 ```lm2
 SelectIcon:
-    icons :@image\libnsbmp\ico_collection
-    return: @image\libnsbmp\bmp_image
+    icons :@image.libnsbmp\ico_collection
+    return: @image.libnsbmp\bmp_image
     run:
         uint16_t: width := 32, height := 32
-        return: image\libnsbmp\ico_find(icons width height)
+        return: image.libnsbmp\ico_find(icons width height)
 ```
 
 The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon.
@@ -2291,12 +2291,12 @@ The result points to the matching image in the collection. Keep the collection a
 | --- | --- |
 | `n` | Number used to form test_<n>. The result uses shared function storage and is replaced by the next call. |
 
-- [`image\strkey`](../../docs/core_catalog/bindings/image.lm2#L74004)
+- [`image.strkey`](../../docs/core_catalog/bindings/image.lm2#L74004)
 
   **Call shape [`strkey`](../../docs/core_catalog/bindings/image.lm2#L74004):**
 
   ```lm2
-  image\stb\strkey(input_n)
+  image.stb\strkey(input_n)
   ```
 
   <a id="worked-capi_106a58ff7d7712fd"></a>
@@ -2305,7 +2305,7 @@ The result points to the matching image in the collection. Keep the collection a
   Save the address returned by `strkey` and check it before accessing the data.
 
   ```lm2
-  address :@char image\stb\strkey(n)
+  address :@char image.stb\strkey(n)
   hasAddress :int (address != 0)
   ```
 

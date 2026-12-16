@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -43,14 +43,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `reader`, `node` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `comp`, `stream`, `pattern`, `namespaces`, `name`, `ns`, `dict`, `flags` | Текст/скомпилированный шаблон пути и окружение namespace; stream хранит стек текущего пути, name/ns/nodeType описывают очередной узел. |
 
-- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077)
+- [`document.xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077)
 
   Освободите memory, выделенную `comp`.
 
   **Форма вызова [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePattern(input_comp)
+  document.xml\libxml2\xmlFreePattern(input_comp)
   ```
 
   **Реализация C:** [pattern.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-222)
@@ -63,14 +63,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083)
+- [`document.xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083)
 
   Освободить memory, выделенную всеми элементами `comp`
 
   **Форма вызова [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePatternList(input_comp)
+  document.xml\libxml2\xmlFreePatternList(input_comp)
   ```
 
   **Реализация C:** [pattern.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-262)
@@ -83,14 +83,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218)
+- [`document.xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218)
 
   Освободите context stream
 
   **Форма вызова [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
+  document.xml\libxml2\xmlFreeStreamCtxt(input_stream)
   ```
 
   **Реализация C:** [pattern.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-1548)
@@ -103,7 +103,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707)
+- [`document.xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707)
 
   Составьте выкройку.
 
@@ -112,7 +112,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
+  document.xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
   <details>
@@ -132,7 +132,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036)
+- [`document.xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036)
 
   Проверьте, нужно ли рассматривать узор от корня.
 
@@ -141,7 +141,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternFromRoot(input_comp)
+  document.xml\libxml2\xmlPatternFromRoot(input_comp)
   ```
 
   **Реализация C:** [pattern.c:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2345)
@@ -154,7 +154,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068)
+- [`document.xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068)
 
   Получите context потоковой передачи для этого шаблона. Используйте #xmlFreeStreamCtxt, чтобы освободить context.
 
@@ -163,7 +163,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
+  document.xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
   ```
 
   **Реализация C:** [pattern.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2242)
@@ -176,7 +176,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043)
+- [`document.xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043)
 
   Проверьте, соответствует ли узел шаблону
 
@@ -185,7 +185,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMatch(input_comp input_node)
+  document.xml\libxml2\xmlPatternMatch(input_comp input_node)
   ```
 
   **Реализация C:** [pattern.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2218)
@@ -198,7 +198,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043)
+- [`document.xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043)
 
   Проверьте максимальную глубину, достижимую по шаблону
 
@@ -207,7 +207,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMaxDepth(input_comp)
+  document.xml\libxml2\xmlPatternMaxDepth(input_comp)
   ```
 
   <a id="worked-capi_39c96492762a0ae4"></a>
@@ -217,7 +217,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   ```lm2
   int:
-      measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+      measured := document.xml\libxml2\xmlPatternMaxDepth(comp)
       atLeast16 := measured >= 16
   ```
 
@@ -233,7 +233,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050)
+- [`document.xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050)
 
   Проверьте минимальную глубину, достижимую по шаблону, 0 означает / или . являются частью набора.
 
@@ -242,7 +242,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMinDepth(input_comp)
+  document.xml\libxml2\xmlPatternMinDepth(input_comp)
   ```
 
   **Реализация C:** [pattern.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2322)
@@ -255,7 +255,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057)
+- [`document.xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057)
 
   Проверьте, является ли шаблон потоковым, т. е. #xmlPatternGetStreamCtxt должен работать.
 
@@ -264,7 +264,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternStreamable(input_comp)
+  document.xml\libxml2\xmlPatternStreamable(input_comp)
   ```
 
   **Реализация C:** [pattern.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2278)
@@ -277,7 +277,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687)
+- [`document.xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687)
 
   Составьте выкройку.
 
@@ -286,7 +286,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687):**
 
   ```lm2
-  document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
+  document.xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
   ```
 
   **Реализация C:** [pattern.c:2203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2203)
@@ -299,7 +299,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201)
+- [`document.xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201)
 
   оттолкнуться на один уровень от stream.
 
@@ -308,7 +308,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPop(input_stream)
+  document.xml\libxml2\xmlStreamPop(input_stream)
   ```
 
   **Реализация C:** [pattern.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2001)
@@ -321,7 +321,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502)
+- [`document.xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В противном случае function будет действовать так, как если бы ей был присвоен элемент-узел.
 
@@ -330,7 +330,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
+  document.xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
   ```
 
   **Реализация C:** [pattern.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-1940)
@@ -343,7 +343,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511)
+- [`document.xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511)
 
   Вставьте новые данные атрибутов в stream.
 
@@ -352,7 +352,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
+  document.xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
   <details>
@@ -375,7 +375,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531)
+- [`document.xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531)
 
   Вставляйте новые данные в stream. примечание: если вызов #xmlPatterncompile указывает на словарь, то ожидается, что string name и ns будут взяты из словаря. И `name`, и `ns`, будучи NULL, означают /, то есть корень документа. Это также может действовать как сброс. В отличие от #xmlStreamPush, эта function может быть снабжена узлами type: элемент-, атрибут-, текст-, раздел-cdata-, комментарий- и узел-инструкции по обработке.
 
@@ -384,7 +384,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
+  document.xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
   ```
 
   **Реализация C:** [pattern.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-1963)
@@ -397,7 +397,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209)
+- [`document.xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209)
 
   Запросите, нужно ли дополнительно снабжать шаблон потоковой передачи текстовыми узлами, узлами разделов cdata, комментариями и инструкциями по обработке. Если результатом является 0, то необходимо отправить только узлы-элементы и узлы-атрибуты.
 
@@ -406,7 +406,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
+  document.xml\libxml2\xmlStreamWantsAnyNode(input_stream)
   ```
 
   **Реализация C:** [pattern.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=ru#line-2047)
@@ -419,7 +419,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801)
+- [`document.xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801)
 
   Это сообщает считывателю XML сохранять все узлы, соответствующие шаблону. Вызывающий также должен использовать #xmlTextReaderCurrentDoc, чтобы сохранить handle результирующего документа после завершения синтаксического анализа.
 
@@ -428,7 +428,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
+  document.xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
   ```
 
   **Реализация C:** [xmlreader.c:3851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=ru#line-3851)
@@ -447,7 +447,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `am`, `from`, `to`, `token`, `data`, `min`, `max`, `token2` | Автомат, исходное/целевое состояние и метка перехода. Min/max/counter ограничивают повторения; data передаётся обработчику перехода. |
 
-- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645)
+- [`document.xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645)
 
   Скомпилируйте автоматы в Reg Exp, готовый к выполнению. После этого автоматы должны быть свободны.
 
@@ -456,7 +456,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataCompile(input_am)
+  document.xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
   <details>
@@ -476,7 +476,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656)
+- [`document.xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656)
 
   Поиск начального состояния
 
@@ -485,7 +485,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataGetInitState(input_am)
+  document.xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
 
   <details>
@@ -505,7 +505,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624)
+- [`document.xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624)
 
   Проверяет, является ли автомат детерминированным.
 
@@ -514,7 +514,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
+  document.xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
   <details>
@@ -534,7 +534,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182)
+- [`document.xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход ALL из состояния `from` в целевое состояние. Этот переход является эпсилон-переходом, разрешенным только тогда, когда все переходы из узла `from` активированы.
 
@@ -543,7 +543,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
+  document.xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
 
   <details>
@@ -563,7 +563,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301)
+- [`document.xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`.
 
@@ -572,7 +572,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   <details>
@@ -592,7 +592,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242)
+- [`document.xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`
 
@@ -601,7 +601,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   <details>
@@ -621,7 +621,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153)
+- [`document.xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автомате, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, что увеличит предоставленный счетчик.
 
@@ -630,7 +630,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
+  document.xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
 
   <details>
@@ -650,7 +650,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105)
+- [`document.xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105)
 
   Создать новый счетчик
 
@@ -659,7 +659,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
+  document.xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
   ```
 
   <a id="worked-capi_8c58b7861cf116e2"></a>
@@ -669,11 +669,11 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   ```lm2
   ReadXmlAutomataNewCounter:
-      am :@document\xml\libxml2\xmlAutomata
+      am :@document.xml\libxml2\xmlAutomata
       int: min max
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlAutomataNewCounter(am min max)
+          return: document.xml\libxml2\xmlAutomataNewCounter(am min max)
   ```
 
   При вызове `run` получим значение типа `XML_DEPRECATED_int`. Его можно передать следующему методу с таким же типом входа.
@@ -695,7 +695,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164)
+- [`document.xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние, которое будет разрешено только в том случае, если счетчик находится в правильном диапазоне.
 
@@ -704,7 +704,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
+  document.xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
 
   <details>
@@ -724,7 +724,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135)
+- [`document.xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет эпсилон-переход из состояния `from` в целевое состояние.
 
@@ -733,7 +733,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
+  document.xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
   <details>
@@ -753,7 +753,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204)
+- [`document.xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое любым значением, кроме (`token`,`token2`) . Обратите внимание, что если `token2` не NULL, то (X, NULL) не будет соответствовать семантике XSD \#\#other
 
@@ -762,7 +762,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
+  document.xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   <details>
@@ -782,7 +782,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316)
+- [`document.xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316)
 
   Если `to` равен NULL, то это создает сначала новое целевое состояние в автоматах, а затем добавляет переход из `from` в целевое состояние, активируемое последовательным вводом значения `token` и номер которого находится между `min` и `max`, причем этот переход может быть только пересек один раз.
 
@@ -791,7 +791,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   <details>
@@ -811,7 +811,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258)
+- [`document.xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое последовательным вводом значений `token` и `token2` и номер которого находится между `min` и `max`, причем этот переход можно пересечь только один раз.
 
@@ -820,7 +820,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   <details>
@@ -840,7 +840,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663)
+- [`document.xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663)
 
   Создать новое отключенное состояние в автоматах
 
@@ -849,7 +849,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewState(input_am)
+  document.xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
   <details>
@@ -869,7 +869,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277)
+- [`document.xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277)
 
   Добавьте переход.
 
@@ -878,7 +878,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
+  document.xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
 
   <details>
@@ -900,7 +900,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217)
+- [`document.xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217)
 
   Если `to` равен NULL, это сначала создает новое целевое состояние в автоматах, а затем добавляет переход из состояния `from` в целевое состояние, активируемое значением `token`.
 
@@ -909,7 +909,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
+  document.xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   <details>
@@ -929,7 +929,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119)
+- [`document.xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119)
 
   Делает это состояние окончательным.
 
@@ -938,7 +938,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
+  document.xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
   <details>
@@ -958,14 +958,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634)
+- [`document.xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634)
 
   Освободите автомат
 
   **Форма вызова [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAutomata(input_am)
+  document.xml\libxml2\xmlFreeAutomata(input_am)
   ```
 
   <details>
@@ -985,7 +985,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488)
+- [`document.xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488)
 
   Здание API
 
@@ -994,7 +994,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488):**
 
   ```lm2
-  document\xml\libxml2\xmlNewAutomata()
+  document.xml\libxml2\xmlNewAutomata()
   ```
 
   <details>
@@ -1022,7 +1022,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | --- | --- |
 | `exec`, `regexp`, `comp`, `value`, `data`, `nbval`, `nbneg`, `values` | Скомпилированное regex, контекст выполнения и очередной token. Callback/data получают события, values/nbval возвращают допустимые следующие значения. |
 
-- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121)
+- [`document.xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121)
 
   Извлеките информацию об ошибке из выполнения регулярного выражения. parameter `string` будет обновлен с добавленным и непринятым значением. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
@@ -1031,7 +1031,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
+  document.xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
   <details>
@@ -1051,7 +1051,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097)
+- [`document.xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097)
 
   Извлеките информацию из выполнения регулярного выражения. parameter `values` должен указывать на array pointer string `nbval` при возврате. nbval будет содержать количество возможных string в этом состоянии, и array `values` будет обновлен с их учетом. Возвращенные строковые значения будут освобождены с помощью context `exec`, и их не нужно освобождать.
 
@@ -1060,7 +1060,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
+  document.xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
 
   <details>
@@ -1080,7 +1080,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059)
+- [`document.xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059)
 
   Нажмите один входной token в context выполнения.
 
@@ -1089,7 +1089,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
+  document.xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
   <details>
@@ -1109,7 +1109,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076)
+- [`document.xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076)
 
   Нажмите один входной token в context выполнения.
 
@@ -1118,7 +1118,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
+  document.xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
   <details>
@@ -1138,14 +1138,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126)
+- [`document.xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126)
 
   Освободите structure, связанные с context оценки регулярного выражения.
 
   **Форма вызова [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
+  document.xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
 
   <details>
@@ -1165,14 +1165,14 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147)
+- [`document.xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147)
 
   Освободите регулярное выражение.
 
   **Форма вызова [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
+  document.xml\libxml2\xmlRegFreeRegexp(input_regexp)
   ```
 
   **Реализация C:** [xmlregexp.c:5597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5597)
@@ -1185,7 +1185,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152)
+- [`document.xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152)
 
   Прогрессивный API
 
@@ -1194,7 +1194,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152):**
 
   ```lm2
-  document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
+  document.xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
   <details>
@@ -1216,7 +1216,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195)
+- [`document.xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195)
 
   POSIX похож на API
 
@@ -1225,7 +1225,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpCompile(input_regexp)
+  document.xml\libxml2\xmlRegexpCompile(input_regexp)
   ```
 
   <a id="worked-capi_cfa196f97efa8598"></a>
@@ -1234,7 +1234,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   Сохраним адрес, возвращённый `xmlRegexpCompile`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlRegexp document\xml\libxml2\xmlRegexpCompile(regexp)
+  address :@document.xml\libxml2\xmlRegexp document.xml\libxml2\xmlRegexpCompile(regexp)
   hasAddress :int (address != 0)
   ```
 
@@ -1259,7 +1259,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135)
+- [`document.xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135)
 
   Проверьте, соответствует ли регулярное выражение string.
 
@@ -1268,7 +1268,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpExec(input_comp input_value)
+  document.xml\libxml2\xmlRegexpExec(input_comp input_value)
   ```
 
   **Реализация C:** [xmlregexp.c:5536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5536)
@@ -1281,7 +1281,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138)
+- [`document.xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138)
 
   Проверьте, является ли регулярное выражение детерминированным.
 
@@ -1290,7 +1290,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
+  document.xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
 
   <details>
@@ -1312,12 +1312,12 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как regular expressions и parser раскрывают структуру текста](../read.html?doc=html/reading/patterns-parsing.ru.md&lang=ru)
 
-- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842)
+- [`document.xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842)
 
   **Форма вызова [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
+  document.xml\libxml2\xmlRegexpPrint(input_output input_regexp)
   ```
 
   **Реализация C:** [xmlregexp.c:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=ru#line-5471)
@@ -1337,7 +1337,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 | `ctx`, `doc` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `str`, `here`, `origin` | Текст выражения или скомпилированная форма и место результата. Node/here/origin задают узлы контекста XPath/XPointer. |
 
-- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721)
+- [`document.xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721)
 
   Оцените выражение XPointer.
 
@@ -1346,7 +1346,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
+  document.xml\libxml2\xmlXPtrEval(input_str input_ctx)
   ```
 
   <a id="worked-capi_25050b49d133e7b1"></a>
@@ -1355,7 +1355,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   Сохраним адрес, возвращённый `xmlXPtrEval`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\xml\libxml2\xmlXPathObject document\xml\libxml2\xmlXPtrEval(str ctx)
+  address :@document.xml\libxml2\xmlXPathObject document.xml\libxml2\xmlXPtrEval(str ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -1378,7 +1378,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732)
+- [`document.xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732)
 
   function.
 
@@ -1387,7 +1387,7 @@ Pattern сопоставляет шаблон с узлами XML, а автом
   **Форма вызова [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
+  document.xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
 
   <details>
@@ -1419,12 +1419,12 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctx`, `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `URL`, `contentType`, `filename`, `method`, `input`, `ilen`, `headers`, `redir` | Адрес, HTTP-метод, тело с длиной и заголовки. ContentType/redir принимают сведения ответа; dest/len предоставляют буфер чтения тела. |
 
-- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788)
+- [`document.xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788)
 
   **Форма вызова [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-186)
@@ -1437,12 +1437,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399)
+- [`document.xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399)
 
   **Форма вызова [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPCleanup()
+  document.xml\libxml2\xmlNanoHTTPCleanup()
   ```
 
   <details>
@@ -1462,12 +1462,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739)
+- [`document.xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739)
 
   **Форма вызова [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPClose(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-89)
@@ -1480,12 +1480,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723)
+- [`document.xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723)
 
   **Форма вызова [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
   ```
 
   <a id="worked-capi_60f7fa9c1e6274db"></a>
@@ -1496,9 +1496,9 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   ReadXmlNanoHTTPContentLength:
       ctx :@
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlNanoHTTPContentLength(ctx)
+          return: document.xml\libxml2\xmlNanoHTTPContentLength(ctx)
   ```
 
   При вызове `run` получим значение типа `XML_DEPRECATED_int`. Его можно передать следующему методу с таким же типом входа.
@@ -1513,12 +1513,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794)
+- [`document.xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794)
 
   **Форма вызова [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-219)
@@ -1531,12 +1531,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954)
+- [`document.xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954)
 
   **Форма вызова [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
+  document.xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
   ```
 
   **Реализация C:** [nanohttp.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-147)
@@ -1549,12 +1549,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404)
+- [`document.xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404)
 
   **Форма вызова [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPInit()
+  document.xml\libxml2\xmlNanoHTTPInit()
   ```
 
   <details>
@@ -1574,12 +1574,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857)
+- [`document.xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857)
 
   **Форма вызова [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
+  document.xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
   ```
 
   **Реализация C:** [nanohttp.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-128)
@@ -1592,12 +1592,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883)
+- [`document.xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883)
 
   **Форма вызова [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
+  document.xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
   ```
 
   **Реализация C:** [nanohttp.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-105)
@@ -1610,12 +1610,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800)
+- [`document.xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800)
 
   **Форма вызова [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-230)
@@ -1628,12 +1628,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264)
+- [`document.xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264)
 
   **Форма вызова [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
+  document.xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
   ```
 
   **Реализация C:** [nanohttp.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-48)
@@ -1646,12 +1646,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280)
+- [`document.xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280)
 
   **Форма вызова [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
+  document.xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
   ```
 
   **Реализация C:** [nanohttp.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-63)
@@ -1664,12 +1664,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896)
+- [`document.xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896)
 
   **Форма вызова [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
+  document.xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
   ```
 
   **Реализация C:** [nanohttp.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-79)
@@ -1682,12 +1682,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806)
+- [`document.xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806)
 
   **Форма вызова [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPRedir(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-208)
@@ -1700,12 +1700,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729)
+- [`document.xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729)
 
   **Форма вызова [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
   ```
 
   **Реализация C:** [nanohttp.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-175)
@@ -1718,12 +1718,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881)
+- [`document.xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881)
 
   **Форма вызова [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
+  document.xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
   ```
 
   **Реализация C:** [nanohttp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-162)
@@ -1736,12 +1736,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398)
+- [`document.xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398)
 
   **Форма вызова [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
+  document.xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
   ```
 
   **Реализация C:** [nanohttp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-36)
@@ -1764,7 +1764,7 @@ HTTP-помощники загружают внешний ресурс и пре
 | `ctxt` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `context`, `filename`, `buffer`, `len`, `path`, `matchFunc`, `openFunc`, `readFunc` | Ресурс ввода-вывода и callbacks его открытия, чтения/записи и закрытия. Буфер сопровождается длиной, context/ioctx связывает вызовы одного ресурса. |
 
-- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601)
+- [`document.xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601)
 
   если статистика недоступна на целевой машине,
 
@@ -1773,7 +1773,7 @@ HTTP-помощники загружают внешний ресурс и пре
   **Форма вызова [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckFilename(input_path)
+  document.xml\libxml2\xmlCheckFilename(input_path)
   ```
 
   <a id="worked-capi_bb182d0fdc95d7f7"></a>
@@ -1784,9 +1784,9 @@ HTTP-помощники загружают внешний ресурс и пре
   ```lm2
   ReadXmlCheckFilename:
       const: path :@char
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlCheckFilename(path)
+          return: document.xml\libxml2\xmlCheckFilename(path)
   ```
 
   При вызове `run` получим значение типа `XML_DEPRECATED_int`. Его можно передать следующему методу с таким же типом входа.
@@ -1808,12 +1808,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745)
+- [`document.xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745)
 
   **Форма вызова [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
+  document.xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
   ```
 
   **Реализация C:** [parserInternals.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-2415)
@@ -1826,14 +1826,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833)
+- [`document.xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833)
 
   проверьте скомпилированную версию библиотеки на соответствие включенной.
 
   **Форма вызова [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckVersion(input_version)
+  document.xml\libxml2\xmlCheckVersion(input_version)
   ```
 
   **Реализация C:** [parserInternals.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=ru#line-72)
@@ -1846,14 +1846,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603)
+- [`document.xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603)
 
   Интерфейсы ввода
 
   **Форма вызова [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupInputCallbacks()
+  document.xml\libxml2\xmlCleanupInputCallbacks()
   ```
 
   <details>
@@ -1873,14 +1873,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707)
+- [`document.xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707)
 
   **Результат:** 0 или -1 error code случай ошибки
 
   **Форма вызова [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707):**
 
   ```lm2
-  document\xml\libxml2\xmlFileClose(input_context)
+  document.xml\libxml2\xmlFileClose(input_context)
   ```
 
   <details>
@@ -1900,12 +1900,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440)
+- [`document.xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440)
 
   **Форма вызова [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440):**
 
   ```lm2
-  document\xml\libxml2\xmlFileMatch(input_filename)
+  document.xml\libxml2\xmlFileMatch(input_filename)
   ```
 
   **Реализация C:** [xmlIO.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-881)
@@ -1918,14 +1918,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469)
+- [`document.xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469)
 
   **Результат:** context IO или NULL в случае сбоя
 
   **Форма вызова [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469):**
 
   ```lm2
-  document\xml\libxml2\xmlFileOpen(input_filename)
+  document.xml\libxml2\xmlFileOpen(input_filename)
   ```
 
   <details>
@@ -1945,14 +1945,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911)
+- [`document.xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911)
 
   **Результат:** количество прочитанных byte или < 0 в случае сбоя
 
   **Форма вызова [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911):**
 
   ```lm2
-  document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
+  document.xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
 
   <details>
@@ -1972,12 +1972,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713)
+- [`document.xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713)
 
   **Форма вызова [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPClose(input_context)
+  document.xml\libxml2\xmlIOHTTPClose(input_context)
   ```
 
   **Реализация C:** [nanohttp.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-293)
@@ -1990,14 +1990,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446)
+- [`document.xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446)
 
   IGNORE
 
   **Форма вызова [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPMatch(input_filename)
+  document.xml\libxml2\xmlIOHTTPMatch(input_filename)
   ```
 
   **Реализация C:** [nanohttp.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-241)
@@ -2010,12 +2010,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474)
+- [`document.xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474)
 
   **Форма вызова [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpen(input_filename)
+  document.xml\libxml2\xmlIOHTTPOpen(input_filename)
   ```
 
   **Реализация C:** [nanohttp.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-252)
@@ -2028,12 +2028,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111)
+- [`document.xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111)
 
   **Форма вызова [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
+  document.xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
   ```
 
   **Реализация C:** [nanohttp.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-265)
@@ -2046,12 +2046,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921)
+- [`document.xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921)
 
   **Форма вызова [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
+  document.xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
   ```
 
   **Реализация C:** [nanohttp.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=ru#line-281)
@@ -2064,7 +2064,7 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461)
+- [`document.xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461)
 
   Очистите верхний callback ввода из stack ввода. это включает в себя встроенный ввод-вывод.
 
@@ -2073,7 +2073,7 @@ HTTP-помощники загружают внешний ресурс и пре
   **Форма вызова [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461):**
 
   ```lm2
-  document\xml\libxml2\xmlPopInputCallbacks()
+  document.xml\libxml2\xmlPopInputCallbacks()
   ```
 
   **Реализация C:** [xmlIO.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2834)
@@ -2086,14 +2086,14 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639)
+- [`document.xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639)
 
   Регистрирует скомпилированные обработчики ввода-вывода по умолчанию.
 
   **Форма вызова [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
+  document.xml\libxml2\xmlRegisterDefaultInputCallbacks()
   ```
 
   **Реализация C:** [xmlIO.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=ru#line-2823)
@@ -2106,12 +2106,12 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409)
+- [`document.xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409)
 
   **Форма вызова [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
+  document.xml\libxml2\xmlRegisterHTTPPostCallbacks()
   ```
 
   <details>
@@ -2131,7 +2131,7 @@ HTTP-помощники загружают внешний ресурс и пре
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166)
+- [`document.xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166)
 
   Зарегистрируйте новый набор callback ввода-вывода для обработки входных данных анализатора.
 
@@ -2140,7 +2140,7 @@ HTTP-помощники загружают внешний ресурс и пре
   **Форма вызова [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
+  document.xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
 
   <details>

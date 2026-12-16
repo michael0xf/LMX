@@ -23237,7 +23237,7 @@
           "path": "docs/core_catalog/GROUPED_ADAPTERS.ru.md",
           "line": 1,
           "note": "Current local adapter-layout guidance; native declarations and behavioral evidence are recorded separately. This document is not an upstream C source.",
-          "sha256": "3ce377727af41ddbaf22446d28f304b3f7eb8185f2adf3bb082932f7840b3687"
+          "sha256": "bcc1407643be2aeb3d87f0f35c1de362d145c165ce170fffcee8535ccba885d3"
         }
       ],
       "selected_candidate": {

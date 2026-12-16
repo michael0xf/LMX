@@ -6,7 +6,7 @@ XML documents — the Apache APR-util and libxml2 libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xml`.
+Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -43,14 +43,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | `reader`, `node` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `comp`, `stream`, `pattern`, `namespaces`, `name`, `ns`, `dict`, `flags` | Path-pattern text/compiled pattern and namespace environment; stream retains the current-path stack, and name/ns/nodeType describes the next node. |
 
-- [`document\xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077)
+- [`document.xml\xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077)
 
   Free up the memory allocated by `comp`
 
   **Call shape [`xmlFreePattern`](../../docs/core_catalog/bindings/document.lm2#L117077):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePattern(input_comp)
+  document.xml\libxml2\xmlFreePattern(input_comp)
   ```
 
   **C implementation:** [pattern.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-222)
@@ -63,14 +63,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083)
+- [`document.xml\xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083)
 
   Free up the memory allocated by all the elements of `comp`
 
   **Call shape [`xmlFreePatternList`](../../docs/core_catalog/bindings/document.lm2#L117083):**
 
   ```lm2
-  document\xml\libxml2\xmlFreePatternList(input_comp)
+  document.xml\libxml2\xmlFreePatternList(input_comp)
   ```
 
   **C implementation:** [pattern.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-262)
@@ -83,14 +83,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218)
+- [`document.xml\xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218)
 
   Free the stream context
 
   **Call shape [`xmlFreeStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117218):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
+  document.xml\libxml2\xmlFreeStreamCtxt(input_stream)
   ```
 
   **C implementation:** [pattern.c:1548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1548)
@@ -103,7 +103,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707)
+- [`document.xml\xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707)
 
   Compile a pattern.
 
@@ -112,7 +112,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternCompileSafe`](../../docs/core_catalog/bindings/document.lm2#L107707):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
+  document.xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
   ```
 
   <details>
@@ -132,7 +132,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036)
+- [`document.xml\xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036)
 
   Check if the pattern must be looked at from the root.
 
@@ -141,7 +141,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternFromRoot`](../../docs/core_catalog/bindings/document.lm2#L117036):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternFromRoot(input_comp)
+  document.xml\libxml2\xmlPatternFromRoot(input_comp)
   ```
 
   **C implementation:** [pattern.c:2345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2345)
@@ -154,7 +154,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068)
+- [`document.xml\xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068)
 
   Get a streaming context for that pattern Use #xmlFreeStreamCtxt to free the context.
 
@@ -163,7 +163,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternGetStreamCtxt`](../../docs/core_catalog/bindings/document.lm2#L117068):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
+  document.xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
   ```
 
   **C implementation:** [pattern.c:2242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2242)
@@ -176,7 +176,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043)
+- [`document.xml\xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043)
 
   Test whether the node matches the pattern
 
@@ -185,7 +185,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternMatch`](../../docs/core_catalog/bindings/document.lm2#L112043):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMatch(input_comp input_node)
+  document.xml\libxml2\xmlPatternMatch(input_comp input_node)
   ```
 
   **C implementation:** [pattern.c:2218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2218)
@@ -198,7 +198,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043)
+- [`document.xml\xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043)
 
   Check the maximum depth reachable by a pattern
 
@@ -208,7 +208,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternMaxDepth`](../../docs/core_catalog/bindings/document.lm2#L117043):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMaxDepth(input_comp)
+  document.xml\libxml2\xmlPatternMaxDepth(input_comp)
   ```
 
   <a id="worked-capi_39c96492762a0ae4"></a>
@@ -218,7 +218,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   ```lm2
   int:
-      measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+      measured := document.xml\libxml2\xmlPatternMaxDepth(comp)
       atLeast16 := measured >= 16
   ```
 
@@ -234,7 +234,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050)
+- [`document.xml\xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050)
 
   Check the minimum depth reachable by a pattern, 0 mean the / or . are part of the set.
 
@@ -243,7 +243,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternMinDepth`](../../docs/core_catalog/bindings/document.lm2#L117050):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternMinDepth(input_comp)
+  document.xml\libxml2\xmlPatternMinDepth(input_comp)
   ```
 
   **C implementation:** [pattern.c:2322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2322)
@@ -256,7 +256,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057)
+- [`document.xml\xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057)
 
   Check if the pattern is streamable i.e. #xmlPatternGetStreamCtxt should work.
 
@@ -265,7 +265,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatternStreamable`](../../docs/core_catalog/bindings/document.lm2#L117057):**
 
   ```lm2
-  document\xml\libxml2\xmlPatternStreamable(input_comp)
+  document.xml\libxml2\xmlPatternStreamable(input_comp)
   ```
 
   **C implementation:** [pattern.c:2278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2278)
@@ -278,7 +278,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687)
+- [`document.xml\xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687)
 
   Compile a pattern.
 
@@ -287,7 +287,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlPatterncompile`](../../docs/core_catalog/bindings/document.lm2#L107687):**
 
   ```lm2
-  document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
+  document.xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
   ```
 
   **C implementation:** [pattern.c:2203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2203)
@@ -300,7 +300,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201)
+- [`document.xml\xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201)
 
   push one level from the stream.
 
@@ -309,7 +309,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlStreamPop`](../../docs/core_catalog/bindings/document.lm2#L117201):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPop(input_stream)
+  document.xml\libxml2\xmlStreamPop(input_stream)
   ```
 
   **C implementation:** [pattern.c:2001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2001)
@@ -322,7 +322,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502)
+- [`document.xml\xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502)
 
   Push new data onto the stream. NOTE: if the call #xmlPatterncompile indicated a dictionary, then strings for name and ns will be expected to come from the dictionary. Both `name` and `ns` being NULL means the / i.e. the root of the document. This can also act as a reset. Otherwise the function will act as if it has been given an element-node.
 
@@ -332,7 +332,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlStreamPush`](../../docs/core_catalog/bindings/document.lm2#L112502):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
+  document.xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
   ```
 
   **C implementation:** [pattern.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1940)
@@ -345,7 +345,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511)
+- [`document.xml\xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511)
 
   Push new attribute data onto the stream.
 
@@ -355,7 +355,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlStreamPushAttr`](../../docs/core_catalog/bindings/document.lm2#L112511):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
+  document.xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
   ```
 
   <details>
@@ -381,7 +381,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531)
+- [`document.xml\xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531)
 
   Push new data onto the stream. NOTE: if the call #xmlPatterncompile indicated a dictionary, then strings for name and ns will be expected to come from the dictionary. Both `name` and `ns` being NULL means the / i.e. the root of the document. This can also act as a reset. Different from #xmlStreamPush this function can be fed with nodes of type: element-, attribute-, text-, cdata-section-, comment- and processing-instruction-node.
 
@@ -391,7 +391,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlStreamPushNode`](../../docs/core_catalog/bindings/document.lm2#L112531):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
+  document.xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
   ```
 
   **C implementation:** [pattern.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1963)
@@ -404,7 +404,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209)
+- [`document.xml\xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209)
 
   Query if the streaming pattern additionally needs to be fed with text-, cdata-section-, comment- and processing-instruction-nodes. If the result is 0 then only element-nodes and attribute-nodes need to be pushed.
 
@@ -414,7 +414,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlStreamWantsAnyNode`](../../docs/core_catalog/bindings/document.lm2#L117209):**
 
   ```lm2
-  document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
+  document.xml\libxml2\xmlStreamWantsAnyNode(input_stream)
   ```
 
   **C implementation:** [pattern.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2047)
@@ -427,7 +427,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801)
+- [`document.xml\xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801)
 
   This tells the XML Reader to preserve all nodes matched by the pattern. The caller must also use #xmlTextReaderCurrentDoc to keep an handle on the resulting document once parsing has finished
 
@@ -436,7 +436,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlTextReaderPreservePattern`](../../docs/core_catalog/bindings/document.lm2#L112801):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
+  document.xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
   ```
 
   **C implementation:** [xmlreader.c:3851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3851)
@@ -455,7 +455,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | --- | --- |
 | `am`, `from`, `to`, `token`, `data`, `min`, `max`, `token2` | An automaton, source/destination states and transition label. Min/max/counter bounds repetition; data is passed to the transition handler. |
 
-- [`document\xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645)
+- [`document.xml\xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645)
 
   Compile the automata into a Reg Exp ready for being executed. The automata should be free after this point.
 
@@ -464,7 +464,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataCompile`](../../docs/core_catalog/bindings/document.lm2#L115645):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataCompile(input_am)
+  document.xml\libxml2\xmlAutomataCompile(input_am)
   ```
 
   <details>
@@ -484,7 +484,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656)
+- [`document.xml\xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656)
 
   Initial state lookup
 
@@ -493,7 +493,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataGetInitState`](../../docs/core_catalog/bindings/document.lm2#L115656):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataGetInitState(input_am)
+  document.xml\libxml2\xmlAutomataGetInitState(input_am)
   ```
 
   <details>
@@ -513,7 +513,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624)
+- [`document.xml\xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624)
 
   Checks if an automata is determinist.
 
@@ -522,7 +522,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L115624):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
+  document.xml\libxml2\xmlAutomataIsDeterminist(input_am)
   ```
 
   <details>
@@ -542,7 +542,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182)
+- [`document.xml\xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a an ALL transition from the `from` state to the target state. That transition is an epsilon transition allowed only when all transitions from the `from` node have been activated.
 
@@ -551,7 +551,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewAllTrans`](../../docs/core_catalog/bindings/document.lm2#L108182):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
+  document.xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
   ```
 
   <details>
@@ -571,7 +571,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301)
+- [`document.xml\xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and whose number is between `min` and `max`
 
@@ -580,7 +580,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewCountTrans`](../../docs/core_catalog/bindings/document.lm2#L108301):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   <details>
@@ -600,7 +600,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242)
+- [`document.xml\xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and `token2` and whose number is between `min` and `max`
 
@@ -609,7 +609,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewCountTrans2`](../../docs/core_catalog/bindings/document.lm2#L108242):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   <details>
@@ -629,7 +629,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153)
+- [`document.xml\xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state which will increment the counter provided
 
@@ -638,7 +638,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewCountedTrans`](../../docs/core_catalog/bindings/document.lm2#L108153):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
+  document.xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
   ```
 
   <details>
@@ -658,7 +658,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105)
+- [`document.xml\xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105)
 
   Create a new counter
 
@@ -667,7 +667,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewCounter`](../../docs/core_catalog/bindings/document.lm2#L108105):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
+  document.xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
   ```
 
   <a id="worked-capi_8c58b7861cf116e2"></a>
@@ -677,11 +677,11 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   ```lm2
   ReadXmlAutomataNewCounter:
-      am :@document\xml\libxml2\xmlAutomata
+      am :@document.xml\libxml2\xmlAutomata
       int: min max
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlAutomataNewCounter(am min max)
+          return: document.xml\libxml2\xmlAutomataNewCounter(am min max)
   ```
 
   Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -703,7 +703,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164)
+- [`document.xml\xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state which will be allowed only if the counter is within the right range.
 
@@ -712,7 +712,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewCounterTrans`](../../docs/core_catalog/bindings/document.lm2#L108164):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
+  document.xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
   ```
 
   <details>
@@ -732,7 +732,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135)
+- [`document.xml\xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds an epsilon transition from the `from` state to the target state
 
@@ -741,7 +741,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewEpsilon`](../../docs/core_catalog/bindings/document.lm2#L108135):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
+  document.xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
   ```
 
   <details>
@@ -761,7 +761,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204)
+- [`document.xml\xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by any value except (`token`,`token2`) Note that if `token2` is not NULL, then (X, NULL) won't match to follow the semantic of XSD \#\#other
 
@@ -770,7 +770,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewNegTrans`](../../docs/core_catalog/bindings/document.lm2#L108204):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
+  document.xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   <details>
@@ -790,7 +790,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316)
+- [`document.xml\xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and whose number is between `min` and `max`, moreover that transition can only be crossed once.
 
@@ -799,7 +799,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewOnceTrans`](../../docs/core_catalog/bindings/document.lm2#L108316):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
   ```
 
   <details>
@@ -819,7 +819,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258)
+- [`document.xml\xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by a succession of input of value `token` and `token2` and whose number is between `min` and `max`, moreover that transition can only be crossed once.
 
@@ -828,7 +828,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewOnceTrans2`](../../docs/core_catalog/bindings/document.lm2#L108258):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+  document.xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
   ```
 
   <details>
@@ -848,7 +848,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663)
+- [`document.xml\xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663)
 
   Create a new disconnected state in the automata
 
@@ -857,7 +857,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewState`](../../docs/core_catalog/bindings/document.lm2#L115663):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewState(input_am)
+  document.xml\libxml2\xmlAutomataNewState(input_am)
   ```
 
   <details>
@@ -877,7 +877,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277)
+- [`document.xml\xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277)
 
   Add a transition.
 
@@ -886,7 +886,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewTransition`](../../docs/core_catalog/bindings/document.lm2#L108277):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
+  document.xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
   ```
 
   <details>
@@ -910,7 +910,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217)
+- [`document.xml\xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217)
 
   If `to` is NULL, this creates first a new target state in the automata and then adds a transition from the `from` state to the target state activated by the value of `token`
 
@@ -919,7 +919,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataNewTransition2`](../../docs/core_catalog/bindings/document.lm2#L108217):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
+  document.xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
   ```
 
   <details>
@@ -939,7 +939,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119)
+- [`document.xml\xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119)
 
   Makes that state a final state
 
@@ -948,7 +948,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlAutomataSetFinalState`](../../docs/core_catalog/bindings/document.lm2#L108119):**
 
   ```lm2
-  document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
+  document.xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
   ```
 
   <details>
@@ -968,14 +968,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634)
+- [`document.xml\xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634)
 
   Free an automata
 
   **Call shape [`xmlFreeAutomata`](../../docs/core_catalog/bindings/document.lm2#L115634):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAutomata(input_am)
+  document.xml\libxml2\xmlFreeAutomata(input_am)
   ```
 
   <details>
@@ -995,7 +995,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488)
+- [`document.xml\xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488)
 
   Building API
 
@@ -1004,7 +1004,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlNewAutomata`](../../docs/core_catalog/bindings/document.lm2#L114488):**
 
   ```lm2
-  document\xml\libxml2\xmlNewAutomata()
+  document.xml\libxml2\xmlNewAutomata()
   ```
 
   <details>
@@ -1032,7 +1032,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | --- | --- |
 | `exec`, `regexp`, `comp`, `value`, `data`, `nbval`, `nbneg`, `values` | A compiled regex, execution context and next token. Callback/data handles events, while values/nbval returns permissible next values. |
 
-- [`document\xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121)
+- [`document.xml\xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121)
 
   Extract error information from the regexp execution. The parameter `string` will be updated with the value pushed and not accepted, the parameter `values` must point to an array of `nbval` string pointers on return nbval will contain the number of possible strings in that state and the `values` array will be updated with them. The string values returned will be freed with the `exec` context and don't need to be deallocated.
 
@@ -1041,7 +1041,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegExecErrInfo`](../../docs/core_catalog/bindings/document.lm2#L112121):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
+  document.xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
   ```
 
   <details>
@@ -1061,7 +1061,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097)
+- [`document.xml\xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097)
 
   Extract information from the regexp execution. The parameter `values` must point to an array of `nbval` string pointers on return nbval will contain the number of possible strings in that state and the `values` array will be updated with them. The string values returned will be freed with the `exec` context and don't need to be deallocated.
 
@@ -1070,7 +1070,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegExecNextValues`](../../docs/core_catalog/bindings/document.lm2#L112097):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
+  document.xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
   ```
 
   <details>
@@ -1090,7 +1090,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059)
+- [`document.xml\xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059)
 
   Push one input token in the execution context
 
@@ -1100,7 +1100,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegExecPushString`](../../docs/core_catalog/bindings/document.lm2#L112059):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
+  document.xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
   ```
 
   <details>
@@ -1120,7 +1120,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076)
+- [`document.xml\xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076)
 
   Push one input token in the execution context
 
@@ -1130,7 +1130,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegExecPushString2`](../../docs/core_catalog/bindings/document.lm2#L112076):**
 
   ```lm2
-  document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
+  document.xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
   ```
 
   <details>
@@ -1150,14 +1150,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126)
+- [`document.xml\xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126)
 
   Free the structures associated to a regular expression evaluation context.
 
   **Call shape [`xmlRegFreeExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L117126):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
+  document.xml\libxml2\xmlRegFreeExecCtxt(input_exec)
   ```
 
   <details>
@@ -1177,14 +1177,14 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147)
+- [`document.xml\xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147)
 
   Free a regexp.
 
   **Call shape [`xmlRegFreeRegexp`](../../docs/core_catalog/bindings/document.lm2#L117147):**
 
   ```lm2
-  document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
+  document.xml\libxml2\xmlRegFreeRegexp(input_regexp)
   ```
 
   **C implementation:** [xmlregexp.c:5597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5597)
@@ -1197,7 +1197,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152)
+- [`document.xml\xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152)
 
   The progressive API
 
@@ -1206,7 +1206,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegNewExecCtxt`](../../docs/core_catalog/bindings/document.lm2#L112152):**
 
   ```lm2
-  document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
+  document.xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
   ```
 
   <details>
@@ -1228,7 +1228,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195)
+- [`document.xml\xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195)
 
   The POSIX like API
 
@@ -1237,7 +1237,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegexpCompile`](../../docs/core_catalog/bindings/document.lm2#L115195):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpCompile(input_regexp)
+  document.xml\libxml2\xmlRegexpCompile(input_regexp)
   ```
 
   <a id="worked-capi_cfa196f97efa8598"></a>
@@ -1246,7 +1246,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   Save the address returned by `xmlRegexpCompile` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlRegexp document\xml\libxml2\xmlRegexpCompile(regexp)
+  address :@document.xml\libxml2\xmlRegexp document.xml\libxml2\xmlRegexpCompile(regexp)
   hasAddress :int (address != 0)
   ```
 
@@ -1273,7 +1273,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135)
+- [`document.xml\xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135)
 
   Check if the regular expression matches a string.
 
@@ -1282,7 +1282,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegexpExec`](../../docs/core_catalog/bindings/document.lm2#L112135):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpExec(input_comp input_value)
+  document.xml\libxml2\xmlRegexpExec(input_comp input_value)
   ```
 
   **C implementation:** [xmlregexp.c:5536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5536)
@@ -1295,7 +1295,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138)
+- [`document.xml\xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138)
 
   Check if the regular expression is deterministic.
 
@@ -1305,7 +1305,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlRegexpIsDeterminist`](../../docs/core_catalog/bindings/document.lm2#L117138):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
+  document.xml\libxml2\xmlRegexpIsDeterminist(input_comp)
   ```
 
   <details>
@@ -1329,12 +1329,12 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How text patterns and parsers recognise structure](../read.html?doc=html/reading/patterns-parsing.en.md&lang=en)
 
-- [`document\xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842)
+- [`document.xml\xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842)
 
   **Call shape [`xmlRegexpPrint`](../../docs/core_catalog/bindings/document.lm2#L106842):**
 
   ```lm2
-  document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
+  document.xml\libxml2\xmlRegexpPrint(input_output input_regexp)
   ```
 
   **C implementation:** [xmlregexp.c:5471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5471)
@@ -1354,7 +1354,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 | `ctx`, `doc` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `str`, `here`, `origin` | Expression text/compiled form and result storage. Node/here/origin selects XPath/XPointer context nodes. |
 
-- [`document\xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721)
+- [`document.xml\xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721)
 
   Evaluate an XPointer expression.
 
@@ -1364,7 +1364,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlXPtrEval`](../../docs/core_catalog/bindings/document.lm2#L107721):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
+  document.xml\libxml2\xmlXPtrEval(input_str input_ctx)
   ```
 
   <a id="worked-capi_25050b49d133e7b1"></a>
@@ -1373,7 +1373,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   Save the address returned by `xmlXPtrEval` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\xmlXPathObject document\xml\libxml2\xmlXPtrEval(str ctx)
+  address :@document.xml\libxml2\xmlXPathObject document.xml\libxml2\xmlXPtrEval(str ctx)
   hasAddress :int (address != 0)
   ```
 
@@ -1397,7 +1397,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732)
+- [`document.xml\xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732)
 
   Functions.
 
@@ -1406,7 +1406,7 @@ Patterns match XML nodes, while automata describe state transitions. Compilation
   **Call shape [`xmlXPtrNewContext`](../../docs/core_catalog/bindings/document.lm2#L109732):**
 
   ```lm2
-  document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
+  document.xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
   ```
 
   <details>
@@ -1438,12 +1438,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 | `ctx`, `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `URL`, `contentType`, `filename`, `method`, `input`, `ilen`, `headers`, `redir` | Address, HTTP method, body/length and headers. ContentType/redir receives response metadata; dest/len supplies body-read storage. |
 
-- [`document\xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788)
+- [`document.xml\xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788)
 
   **Call shape [`xmlNanoHTTPAuthHeader`](../../docs/core_catalog/bindings/document.lm2#L114788):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-186)
@@ -1456,12 +1456,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399)
+- [`document.xml\xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399)
 
   **Call shape [`xmlNanoHTTPCleanup`](../../docs/core_catalog/bindings/document.lm2#L114399):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPCleanup()
+  document.xml\libxml2\xmlNanoHTTPCleanup()
   ```
 
   <details>
@@ -1481,12 +1481,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739)
+- [`document.xml\xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739)
 
   **Call shape [`xmlNanoHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114739):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPClose(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-89)
@@ -1499,12 +1499,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723)
+- [`document.xml\xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723)
 
   **Call shape [`xmlNanoHTTPContentLength`](../../docs/core_catalog/bindings/document.lm2#L114723):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
   ```
 
   <a id="worked-capi_60f7fa9c1e6274db"></a>
@@ -1515,9 +1515,9 @@ HTTP helpers fetch an external resource and expose response status, headers and 
   ```lm2
   ReadXmlNanoHTTPContentLength:
       ctx :@
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlNanoHTTPContentLength(ctx)
+          return: document.xml\libxml2\xmlNanoHTTPContentLength(ctx)
   ```
 
   Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -1532,12 +1532,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794)
+- [`document.xml\xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794)
 
   **Call shape [`xmlNanoHTTPEncoding`](../../docs/core_catalog/bindings/document.lm2#L114794):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-219)
@@ -1550,12 +1550,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954)
+- [`document.xml\xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954)
 
   **Call shape [`xmlNanoHTTPFetch`](../../docs/core_catalog/bindings/document.lm2#L105954):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
+  document.xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
   ```
 
   **C implementation:** [nanohttp.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-147)
@@ -1568,12 +1568,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404)
+- [`document.xml\xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404)
 
   **Call shape [`xmlNanoHTTPInit`](../../docs/core_catalog/bindings/document.lm2#L114404):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPInit()
+  document.xml\libxml2\xmlNanoHTTPInit()
   ```
 
   <details>
@@ -1593,12 +1593,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857)
+- [`document.xml\xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857)
 
   **Call shape [`xmlNanoHTTPMethod`](../../docs/core_catalog/bindings/document.lm2#L105857):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
+  document.xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
   ```
 
   **C implementation:** [nanohttp.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-128)
@@ -1611,12 +1611,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883)
+- [`document.xml\xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883)
 
   **Call shape [`xmlNanoHTTPMethodRedir`](../../docs/core_catalog/bindings/document.lm2#L105883):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
+  document.xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
   ```
 
   **C implementation:** [nanohttp.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-105)
@@ -1629,12 +1629,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800)
+- [`document.xml\xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800)
 
   **Call shape [`xmlNanoHTTPMimeType`](../../docs/core_catalog/bindings/document.lm2#L114800):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-230)
@@ -1647,12 +1647,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264)
+- [`document.xml\xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264)
 
   **Call shape [`xmlNanoHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L106264):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
+  document.xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
   ```
 
   **C implementation:** [nanohttp.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-48)
@@ -1665,12 +1665,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280)
+- [`document.xml\xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280)
 
   **Call shape [`xmlNanoHTTPOpenRedir`](../../docs/core_catalog/bindings/document.lm2#L106280):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
+  document.xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
   ```
 
   **C implementation:** [nanohttp.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-63)
@@ -1683,12 +1683,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896)
+- [`document.xml\xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896)
 
   **Call shape [`xmlNanoHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106896):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
+  document.xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
   ```
 
   **C implementation:** [nanohttp.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-79)
@@ -1701,12 +1701,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806)
+- [`document.xml\xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806)
 
   **Call shape [`xmlNanoHTTPRedir`](../../docs/core_catalog/bindings/document.lm2#L114806):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPRedir(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-208)
@@ -1719,12 +1719,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729)
+- [`document.xml\xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729)
 
   **Call shape [`xmlNanoHTTPReturnCode`](../../docs/core_catalog/bindings/document.lm2#L114729):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
+  document.xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
   ```
 
   **C implementation:** [nanohttp.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-175)
@@ -1737,12 +1737,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881)
+- [`document.xml\xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881)
 
   **Call shape [`xmlNanoHTTPSave`](../../docs/core_catalog/bindings/document.lm2#L106881):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
+  document.xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
   ```
 
   **C implementation:** [nanohttp.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-162)
@@ -1755,12 +1755,12 @@ HTTP helpers fetch an external resource and expose response status, headers and 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398)
+- [`document.xml\xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398)
 
   **Call shape [`xmlNanoHTTPScanProxy`](../../docs/core_catalog/bindings/document.lm2#L105398):**
 
   ```lm2
-  document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
+  document.xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
   ```
 
   **C implementation:** [nanohttp.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-36)
@@ -1783,7 +1783,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 | `ctxt` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `context`, `filename`, `buffer`, `len`, `path`, `matchFunc`, `openFunc`, `readFunc` | An I/O resource and callbacks to open, read/write and close it. A buffer has a length; context/ioctx links calls for the same resource. |
 
-- [`document\xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601)
+- [`document.xml\xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601)
 
   if stat is not available on the target machine,
 
@@ -1793,7 +1793,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   **Call shape [`xmlCheckFilename`](../../docs/core_catalog/bindings/document.lm2#L105601):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckFilename(input_path)
+  document.xml\libxml2\xmlCheckFilename(input_path)
   ```
 
   <a id="worked-capi_bb182d0fdc95d7f7"></a>
@@ -1804,9 +1804,9 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   ```lm2
   ReadXmlCheckFilename:
       const: path :@char
-      return: document\xml\libxml2\XML_DEPRECATED_int
+      return: document.xml\libxml2\XML_DEPRECATED_int
       run:
-          return: document\xml\libxml2\xmlCheckFilename(path)
+          return: document.xml\libxml2\xmlCheckFilename(path)
   ```
 
   Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -1828,12 +1828,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745)
+- [`document.xml\xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745)
 
   **Call shape [`xmlCheckHTTPInput`](../../docs/core_catalog/bindings/document.lm2#L111745):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
+  document.xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
   ```
 
   **C implementation:** [parserInternals.c:2415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2415)
@@ -1846,14 +1846,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833)
+- [`document.xml\xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833)
 
   check the compiled lib version against the include one.
 
   **Call shape [`xmlCheckVersion`](../../docs/core_catalog/bindings/document.lm2#L105833):**
 
   ```lm2
-  document\xml\libxml2\xmlCheckVersion(input_version)
+  document.xml\libxml2\xmlCheckVersion(input_version)
   ```
 
   **C implementation:** [parserInternals.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-72)
@@ -1866,14 +1866,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603)
+- [`document.xml\xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603)
 
   Interfaces for input
 
   **Call shape [`xmlCleanupInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114603):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupInputCallbacks()
+  document.xml\libxml2\xmlCleanupInputCallbacks()
   ```
 
   <details>
@@ -1894,14 +1894,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707)
+- [`document.xml\xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707)
 
   **Result:** 0 or -1 an error code case of error
 
   **Call shape [`xmlFileClose`](../../docs/core_catalog/bindings/document.lm2#L114707):**
 
   ```lm2
-  document\xml\libxml2\xmlFileClose(input_context)
+  document.xml\libxml2\xmlFileClose(input_context)
   ```
 
   <details>
@@ -1921,12 +1921,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440)
+- [`document.xml\xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440)
 
   **Call shape [`xmlFileMatch`](../../docs/core_catalog/bindings/document.lm2#L105440):**
 
   ```lm2
-  document\xml\libxml2\xmlFileMatch(input_filename)
+  document.xml\libxml2\xmlFileMatch(input_filename)
   ```
 
   **C implementation:** [xmlIO.c:881](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-881)
@@ -1939,14 +1939,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469)
+- [`document.xml\xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469)
 
   **Result:** an IO context or NULL in case or failure
 
   **Call shape [`xmlFileOpen`](../../docs/core_catalog/bindings/document.lm2#L105469):**
 
   ```lm2
-  document\xml\libxml2\xmlFileOpen(input_filename)
+  document.xml\libxml2\xmlFileOpen(input_filename)
   ```
 
   <details>
@@ -1966,14 +1966,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911)
+- [`document.xml\xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911)
 
   **Result:** the number of bytes read or < 0 in case of failure
 
   **Call shape [`xmlFileRead`](../../docs/core_catalog/bindings/document.lm2#L106911):**
 
   ```lm2
-  document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
+  document.xml\libxml2\xmlFileRead(input_context input_buffer input_len)
   ```
 
   <details>
@@ -1993,12 +1993,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713)
+- [`document.xml\xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713)
 
   **Call shape [`xmlIOHTTPClose`](../../docs/core_catalog/bindings/document.lm2#L114713):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPClose(input_context)
+  document.xml\libxml2\xmlIOHTTPClose(input_context)
   ```
 
   **C implementation:** [nanohttp.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-293)
@@ -2011,14 +2011,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446)
+- [`document.xml\xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446)
 
   IGNORE
 
   **Call shape [`xmlIOHTTPMatch`](../../docs/core_catalog/bindings/document.lm2#L105446):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPMatch(input_filename)
+  document.xml\libxml2\xmlIOHTTPMatch(input_filename)
   ```
 
   **C implementation:** [nanohttp.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-241)
@@ -2031,12 +2031,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474)
+- [`document.xml\xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474)
 
   **Call shape [`xmlIOHTTPOpen`](../../docs/core_catalog/bindings/document.lm2#L105474):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpen(input_filename)
+  document.xml\libxml2\xmlIOHTTPOpen(input_filename)
   ```
 
   **C implementation:** [nanohttp.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-252)
@@ -2049,12 +2049,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111)
+- [`document.xml\xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111)
 
   **Call shape [`xmlIOHTTPOpenW`](../../docs/core_catalog/bindings/document.lm2#L106111):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
+  document.xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
   ```
 
   **C implementation:** [nanohttp.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-265)
@@ -2067,12 +2067,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921)
+- [`document.xml\xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921)
 
   **Call shape [`xmlIOHTTPRead`](../../docs/core_catalog/bindings/document.lm2#L106921):**
 
   ```lm2
-  document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
+  document.xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
   ```
 
   **C implementation:** [nanohttp.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-281)
@@ -2085,7 +2085,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461)
+- [`document.xml\xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461)
 
   Clear the top input callback from the input stack. this includes the compiled-in I/O.
 
@@ -2094,7 +2094,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   **Call shape [`xmlPopInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114461):**
 
   ```lm2
-  document\xml\libxml2\xmlPopInputCallbacks()
+  document.xml\libxml2\xmlPopInputCallbacks()
   ```
 
   **C implementation:** [xmlIO.c:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2834)
@@ -2107,14 +2107,14 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639)
+- [`document.xml\xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639)
 
   Registers the default compiled-in I/O handlers.
 
   **Call shape [`xmlRegisterDefaultInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114639):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
+  document.xml\libxml2\xmlRegisterDefaultInputCallbacks()
   ```
 
   **C implementation:** [xmlIO.c:2823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2823)
@@ -2127,12 +2127,12 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409)
+- [`document.xml\xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409)
 
   **Call shape [`xmlRegisterHTTPPostCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114409):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
+  document.xml\libxml2\xmlRegisterHTTPPostCallbacks()
   ```
 
   <details>
@@ -2152,7 +2152,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166)
+- [`document.xml\xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166)
 
   Register a new set of I/O callback for handling parser input.
 
@@ -2161,7 +2161,7 @@ Input handlers connect a URI or file to byte reading. Open, read and close form 
   **Call shape [`xmlRegisterInputCallbacks`](../../docs/core_catalog/bindings/document.lm2#L114166):**
 
   ```lm2
-  document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
+  document.xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
   ```
 
   <details>

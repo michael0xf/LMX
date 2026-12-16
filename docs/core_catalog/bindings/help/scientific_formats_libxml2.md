@@ -9,10 +9,10 @@ Store `café` in UTF-8 followed by a zero byte. Use LibXML2 to measure the `xmlC
 
 ```lm2
 Utf8ByteCount:
-    const: text :@document\xml\libxml2\xmlChar
+    const: text :@document.xml\libxml2\xmlChar
     return: int
     run:
-        return: document\xml\libxml2\xmlStrlen(text)
+        return: document.xml\libxml2\xmlStrlen(text)
 ```
 
 Four letters take 5 bytes because é occupies two. The terminating zero is excluded.
@@ -83,7 +83,7 @@ XML_DEPRECATED XMLPUBFUN htmlStatus htmlAttrAllowed ( const htmlElemDesc * , con
 **Call shape [`htmlAttrAllowed`](../document.lm2#L62104):**
 
 ```lm2
-document\html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
+document.html\libxml2\htmlAttrAllowed(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [HTMLparser.c:5457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5457)
@@ -117,7 +117,7 @@ XML_DEPRECATED XMLPUBFUN int htmlAutoCloseTag ( xmlDoc * doc , const xmlChar * n
 **Call shape [`htmlAutoCloseTag`](../document.lm2#L62347):**
 
 ```lm2
-document\html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
+document.html\libxml2\htmlAutoCloseTag(input_doc input_name input_elem)
 ```
 
 <details>
@@ -157,7 +157,7 @@ XMLPUBFUN htmlParserCtxt * htmlCreateFileParserCtxt ( const char * filename , co
 **Call shape [`htmlCreateFileParserCtxt`](../document.lm2#L61866):**
 
 ```lm2
-document\html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
+document.html\libxml2\htmlCreateFileParserCtxt(input_filename input_encoding)
 ```
 
 <details>
@@ -202,7 +202,7 @@ XMLPUBFUN htmlParserCtxt * htmlCreateMemoryParserCtxt ( const char * buffer , in
 **Call shape [`htmlCreateMemoryParserCtxt`](../document.lm2#L61940):**
 
 ```lm2
-document\html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
+document.html\libxml2\htmlCreateMemoryParserCtxt(input_buffer input_size)
 ```
 
 <details>
@@ -247,7 +247,7 @@ failed.
 **Call shape [`htmlCreatePushParserCtxt`](../document.lm2#L62257):**
 
 ```lm2
-document\html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
+document.html\libxml2\htmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename input_enc)
 ```
 
 <details>
@@ -287,7 +287,7 @@ XMLPUBFUN xmlDoc * htmlCtxtParseDocument ( htmlParserCtxt * ctxt , xmlParserInpu
 **Call shape [`htmlCtxtParseDocument`](../document.lm2#L62235):**
 
 ```lm2
-document\html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
+document.html\libxml2\htmlCtxtParseDocument(input_ctxt input_input)
 ```
 
 <details>
@@ -330,7 +330,7 @@ XMLPUBFUN xmlDoc * htmlCtxtReadDoc ( xmlParserCtxt * ctxt , const xmlChar * cur 
 **Call shape [`htmlCtxtReadDoc`](../document.lm2#L62547):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
+document.html\libxml2\htmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
 ```
 
 <details>
@@ -373,7 +373,7 @@ XMLPUBFUN xmlDoc * htmlCtxtReadFd ( xmlParserCtxt * ctxt , int fd , const char *
 **Call shape [`htmlCtxtReadFd`](../document.lm2#L62528):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
+document.html\libxml2\htmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
 ```
 
 <details>
@@ -418,7 +418,7 @@ XMLPUBFUN xmlDoc * htmlCtxtReadFile ( xmlParserCtxt * ctxt , const char * filena
 **Call shape [`htmlCtxtReadFile`](../document.lm2#L62488):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
+document.html\libxml2\htmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
 ```
 
 <details>
@@ -463,7 +463,7 @@ XMLPUBFUN xmlDoc * htmlCtxtReadIO ( xmlParserCtxt * ctxt , xmlInputReadCallback 
 **Call shape [`htmlCtxtReadIO`](../document.lm2#L62570):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.html\libxml2\htmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 <details>
@@ -507,7 +507,7 @@ XMLPUBFUN xmlDoc * htmlCtxtReadMemory ( xmlParserCtxt * ctxt , const char * buff
 **Call shape [`htmlCtxtReadMemory`](../document.lm2#L62509):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
+document.html\libxml2\htmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
 ```
 
 <details>
@@ -544,7 +544,7 @@ XMLPUBFUN void htmlCtxtReset ( htmlParserCtxt * ctxt )
 **Call shape [`htmlCtxtReset`](../document.lm2#L62732):**
 
 ```lm2
-document\html\libxml2\htmlCtxtReset(input_ctxt)
+document.html\libxml2\htmlCtxtReset(input_ctxt)
 ```
 
 <details>
@@ -585,7 +585,7 @@ in case of error.
 **Call shape [`htmlCtxtSetOptions`](../document.lm2#L62200):**
 
 ```lm2
-document\html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
+document.html\libxml2\htmlCtxtSetOptions(input_ctxt input_options)
 ```
 
 <details>
@@ -628,7 +628,7 @@ in case of error.
 **Call shape [`htmlCtxtUseOptions`](../document.lm2#L62208):**
 
 ```lm2
-document\html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
+document.html\libxml2\htmlCtxtUseOptions(input_ctxt input_options)
 ```
 
 <details>
@@ -672,7 +672,7 @@ XML_DEPRECATED XMLPUBFUN void htmlDefaultSAXHandlerInit ( void )
 **Call shape [`htmlDefaultSAXHandlerInit`](../document.lm2#L62600):**
 
 ```lm2
-document\html\libxml2\htmlDefaultSAXHandlerInit()
+document.html\libxml2\htmlDefaultSAXHandlerInit()
 ```
 
 <details>
@@ -711,7 +711,7 @@ XMLPUBFUN void htmlDocContentDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc *
 **Call shape [`htmlDocContentDumpFormatOutput`](../document.lm2#L62437):**
 
 ```lm2
-document\html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
+document.html\libxml2\htmlDocContentDumpFormatOutput(input_buf input_cur input_encoding input_format)
 ```
 
 **C implementation:** [HTMLtree.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1159)
@@ -741,7 +741,7 @@ XMLPUBFUN void htmlDocContentDumpOutput ( xmlOutputBuffer * buf , xmlDoc * cur ,
 **Call shape [`htmlDocContentDumpOutput`](../document.lm2#L62421):**
 
 ```lm2
-document\html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
+document.html\libxml2\htmlDocContentDumpOutput(input_buf input_cur input_encoding)
 ```
 
 **C implementation:** [HTMLtree.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1175)
@@ -774,7 +774,7 @@ XMLPUBFUN int htmlDocDump ( FILE * f , xmlDoc * cur )
 **Call shape [`htmlDocDump`](../document.lm2#L62039):**
 
 ```lm2
-document\html\libxml2\htmlDocDump(input_f input_cur)
+document.html\libxml2\htmlDocDump(input_f input_cur)
 ```
 
 <details>
@@ -822,7 +822,7 @@ XMLPUBFUN void htmlDocDumpMemory ( xmlDoc * cur , xmlChar * * mem , int * size )
 **Call shape [`htmlDocDumpMemory`](../document.lm2#L62362):**
 
 ```lm2
-document\html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
+document.html\libxml2\htmlDocDumpMemory(input_cur input_mem input_size)
 ```
 
 **C implementation:** [HTMLtree.c:651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-651)
@@ -855,7 +855,7 @@ XMLPUBFUN void htmlDocDumpMemoryFormat ( xmlDoc * cur , xmlChar * * mem , int * 
 **Call shape [`htmlDocDumpMemoryFormat`](../document.lm2#L62379):**
 
 ```lm2
-document\html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
+document.html\libxml2\htmlDocDumpMemoryFormat(input_cur input_mem input_size input_format)
 ```
 
 <details>
@@ -896,7 +896,7 @@ XML_DEPRECATED XMLPUBFUN int htmlElementAllowedHere ( const htmlElemDesc * , con
 **Call shape [`htmlElementAllowedHere`](../document.lm2#L62086):**
 
 ```lm2
-document\html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
+document.html\libxml2\htmlElementAllowedHere(input_arg1 input_arg2)
 ```
 
 **C implementation:** [HTMLparser.c:5430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5430)
@@ -927,7 +927,7 @@ XML_DEPRECATED XMLPUBFUN htmlStatus htmlElementStatusHere ( const htmlElemDesc *
 **Call shape [`htmlElementStatusHere`](../document.lm2#L62629):**
 
 ```lm2
-document\html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
+document.html\libxml2\htmlElementStatusHere(input_arg1 input_arg2)
 ```
 
 **C implementation:** [HTMLparser.c:5443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5443)
@@ -966,7 +966,7 @@ The value of `outlen` after return is the number of octets consumed.
 **Call shape [`htmlEncodeEntities`](../document.lm2#L62299):**
 
 ```lm2
-document\html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
+document.html\libxml2\htmlEncodeEntities(input_out input_outlen input_in input_inlen input_quoteChar)
 ```
 
 <details>
@@ -1005,7 +1005,7 @@ XML_DEPRECATED XMLPUBFUN const htmlEntityDesc * htmlEntityLookup ( const xmlChar
 **Call shape [`htmlEntityLookup`](../document.lm2#L62679):**
 
 ```lm2
-document\html\libxml2\htmlEntityLookup(input_name)
+document.html\libxml2\htmlEntityLookup(input_name)
 ```
 
 <details>
@@ -1046,7 +1046,7 @@ XML_DEPRECATED XMLPUBFUN const htmlEntityDesc * htmlEntityValueLookup ( unsigned
 **Call shape [`htmlEntityValueLookup`](../document.lm2#L62762):**
 
 ```lm2
-document\html\libxml2\htmlEntityValueLookup(input_value)
+document.html\libxml2\htmlEntityValueLookup(input_value)
 ```
 
 <a id="worked-capi_2e79d9d41fda12bb"></a>
@@ -1055,7 +1055,7 @@ document\html\libxml2\htmlEntityValueLookup(input_value)
 Save the address returned by `htmlEntityValueLookup` and check it before accessing the data.
 
 ```lm2
-address :@document\html\libxml2\XML_DEPRECATED_const_htmlEntityDesc document\html\libxml2\htmlEntityValueLookup(givenValue)
+address :@document.html\libxml2\XML_DEPRECATED_const_htmlEntityDesc document.html\libxml2\htmlEntityValueLookup(givenValue)
 hasAddress :int (address != 0)
 ```
 
@@ -1097,7 +1097,7 @@ XMLPUBFUN void htmlFreeParserCtxt ( htmlParserCtxt * ctxt )
 **Call shape [`htmlFreeParserCtxt`](../document.lm2#L62738):**
 
 ```lm2
-document\html\libxml2\htmlFreeParserCtxt(input_ctxt)
+document.html\libxml2\htmlFreeParserCtxt(input_ctxt)
 ```
 
 **C implementation:** [HTMLparser.c:4583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4583)
@@ -1129,7 +1129,7 @@ XMLPUBFUN const xmlChar * htmlGetMetaEncoding ( xmlDoc * doc )
 **Call shape [`htmlGetMetaEncoding`](../document.lm2#L62750):**
 
 ```lm2
-document\html\libxml2\htmlGetMetaEncoding(input_doc)
+document.html\libxml2\htmlGetMetaEncoding(input_doc)
 ```
 
 <a id="worked-capi_988e44ca2edb0836"></a>
@@ -1138,7 +1138,7 @@ document\html\libxml2\htmlGetMetaEncoding(input_doc)
 Save the address returned by `htmlGetMetaEncoding` and check it before accessing the data.
 
 ```lm2
-const: address :@document\html\libxml2\xmlChar document\html\libxml2\htmlGetMetaEncoding(doc)
+const: address :@document.html\libxml2\xmlChar document.html\libxml2\htmlGetMetaEncoding(doc)
 hasAddress :int (address != 0)
 ```
 
@@ -1182,7 +1182,7 @@ XML_DEPRECATED XMLPUBFUN int htmlHandleOmittedElem ( int val )
 **Call shape [`htmlHandleOmittedElem`](../document.lm2#L61890):**
 
 ```lm2
-document\html\libxml2\htmlHandleOmittedElem(input_val)
+document.html\libxml2\htmlHandleOmittedElem(input_val)
 ```
 
 <details>
@@ -1219,7 +1219,7 @@ XML_DEPRECATED XMLPUBFUN void htmlInitAutoClose ( void )
 **Call shape [`htmlInitAutoClose`](../document.lm2#L62606):**
 
 ```lm2
-document\html\libxml2\htmlInitAutoClose()
+document.html\libxml2\htmlInitAutoClose()
 ```
 
 <details>
@@ -1259,7 +1259,7 @@ XML_DEPRECATED XMLPUBFUN int htmlIsAutoClosed ( xmlDoc * doc , xmlNode * elem )
 **Call shape [`htmlIsAutoClosed`](../document.lm2#L62394):**
 
 ```lm2
-document\html\libxml2\htmlIsAutoClosed(input_doc input_elem)
+document.html\libxml2\htmlIsAutoClosed(input_doc input_elem)
 ```
 
 <details>
@@ -1298,7 +1298,7 @@ XML_DEPRECATED XMLPUBFUN int htmlIsBooleanAttr ( const xmlChar * name )
 **Call shape [`htmlIsBooleanAttr`](../document.lm2#L62661):**
 
 ```lm2
-document\html\libxml2\htmlIsBooleanAttr(input_name)
+document.html\libxml2\htmlIsBooleanAttr(input_name)
 ```
 
 <details>
@@ -1337,7 +1337,7 @@ XML_DEPRECATED XMLPUBFUN int htmlIsScriptAttribute ( const xmlChar * name )
 **Call shape [`htmlIsScriptAttribute`](../document.lm2#L62668):**
 
 ```lm2
-document\html\libxml2\htmlIsScriptAttribute(input_name)
+document.html\libxml2\htmlIsScriptAttribute(input_name)
 ```
 
 <details>
@@ -1377,7 +1377,7 @@ XMLPUBFUN xmlDoc * htmlNewDoc ( const xmlChar * URI , const xmlChar * ExternalID
 **Call shape [`htmlNewDoc`](../document.lm2#L62642):**
 
 ```lm2
-document\html\libxml2\htmlNewDoc(input_URI input_ExternalID)
+document.html\libxml2\htmlNewDoc(input_URI input_ExternalID)
 ```
 
 **C implementation:** [HTMLparser.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-2279)
@@ -1410,7 +1410,7 @@ XMLPUBFUN xmlDoc * htmlNewDocNoDtD ( const xmlChar * URI , const xmlChar * Exter
 **Call shape [`htmlNewDocNoDtD`](../document.lm2#L62650):**
 
 ```lm2
-document\html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
+document.html\libxml2\htmlNewDocNoDtD(input_URI input_ExternalID)
 ```
 
 **C implementation:** [HTMLparser.c:2229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-2229)
@@ -1440,7 +1440,7 @@ XMLPUBFUN htmlParserCtxt * htmlNewParserCtxt ( void )
 **Call shape [`htmlNewParserCtxt`](../document.lm2#L62616):**
 
 ```lm2
-document\html\libxml2\htmlNewParserCtxt()
+document.html\libxml2\htmlNewParserCtxt()
 ```
 
 <details>
@@ -1487,7 +1487,7 @@ XMLPUBFUN htmlParserCtxt * htmlNewSAXParserCtxt ( const htmlSAXHandler * sax , v
 **Call shape [`htmlNewSAXParserCtxt`](../document.lm2#L62119):**
 
 ```lm2
-document\html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
+document.html\libxml2\htmlNewSAXParserCtxt(input_sax input_userData)
 ```
 
 <details>
@@ -1533,7 +1533,7 @@ XMLPUBFUN int htmlNodeDump ( xmlBuffer * buf , xmlDoc * doc , xmlNode * cur )
 **Call shape [`htmlNodeDump`](../document.lm2#L62315):**
 
 ```lm2
-document\html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
+document.html\libxml2\htmlNodeDump(input_buf input_doc input_cur)
 ```
 
 **C implementation:** [HTMLtree.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-511)
@@ -1565,7 +1565,7 @@ XMLPUBFUN void htmlNodeDumpFile ( FILE * out , xmlDoc * doc , xmlNode * cur )
 **Call shape [`htmlNodeDumpFile`](../document.lm2#L62054):**
 
 ```lm2
-document\html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
+document.html\libxml2\htmlNodeDumpFile(input_out input_doc input_cur)
 ```
 
 **C implementation:** [HTMLtree.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-583)
@@ -1599,7 +1599,7 @@ XMLPUBFUN int htmlNodeDumpFileFormat ( FILE * out , xmlDoc * doc , xmlNode * cur
 **Call shape [`htmlNodeDumpFileFormat`](../document.lm2#L62072):**
 
 ```lm2
-document\html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
+document.html\libxml2\htmlNodeDumpFileFormat(input_out input_doc input_cur input_encoding input_format)
 ```
 
 **C implementation:** [HTMLtree.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-548)
@@ -1631,7 +1631,7 @@ XMLPUBFUN void htmlNodeDumpFormatOutput ( xmlOutputBuffer * buf , xmlDoc * doc ,
 **Call shape [`htmlNodeDumpFormatOutput`](../document.lm2#L62471):**
 
 ```lm2
-document\html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
+document.html\libxml2\htmlNodeDumpFormatOutput(input_buf input_doc input_cur input_encoding input_format)
 ```
 
 **C implementation:** [HTMLtree.c:1128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1128)
@@ -1662,7 +1662,7 @@ XMLPUBFUN void htmlNodeDumpOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNo
 **Call shape [`htmlNodeDumpOutput`](../document.lm2#L62453):**
 
 ```lm2
-document\html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
+document.html\libxml2\htmlNodeDumpOutput(input_buf input_doc input_cur input_encoding)
 ```
 
 **C implementation:** [HTMLtree.c:1145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLtree.c&lang=en#line-1145)
@@ -1693,7 +1693,7 @@ XML_DEPRECATED XMLPUBFUN htmlStatus htmlNodeStatus ( xmlNode * , int )
 **Call shape [`htmlNodeStatus`](../document.lm2#L62407):**
 
 ```lm2
-document\html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
+document.html\libxml2\htmlNodeStatus(input_arg1 input_arg2)
 ```
 
 **C implementation:** [HTMLparser.c:5472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-5472)
@@ -1723,7 +1723,7 @@ XML_DEPRECATED XMLPUBFUN int htmlParseCharRef ( htmlParserCtxt * ctxt )
 **Call shape [`htmlParseCharRef`](../document.lm2#L62701):**
 
 ```lm2
-document\html\libxml2\htmlParseCharRef(input_ctxt)
+document.html\libxml2\htmlParseCharRef(input_ctxt)
 ```
 
 **C implementation:** [HTMLparser.c:3414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-3414)
@@ -1758,7 +1758,7 @@ XMLPUBFUN int htmlParseChunk ( htmlParserCtxt * ctxt , const char * chunk , int 
 **Call shape [`htmlParseChunk`](../document.lm2#L62186):**
 
 ```lm2
-document\html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
+document.html\libxml2\htmlParseChunk(input_ctxt input_chunk input_size input_terminate)
 ```
 
 <details>
@@ -1809,7 +1809,7 @@ XMLPUBFUN xmlDoc * htmlParseDoc ( const xmlChar * cur , const char * encoding )
 **Call shape [`htmlParseDoc`](../document.lm2#L62133):**
 
 ```lm2
-document\html\libxml2\htmlParseDoc(input_cur input_encoding)
+document.html\libxml2\htmlParseDoc(input_cur input_encoding)
 ```
 
 <details>
@@ -1850,7 +1850,7 @@ XMLPUBFUN int htmlParseDocument ( htmlParserCtxt * ctxt )
 **Call shape [`htmlParseDocument`](../document.lm2#L62723):**
 
 ```lm2
-document\html\libxml2\htmlParseDocument(input_ctxt)
+document.html\libxml2\htmlParseDocument(input_ctxt)
 ```
 
 **C implementation:** [HTMLparser.c:4397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-4397)
@@ -1882,7 +1882,7 @@ XML_DEPRECATED XMLPUBFUN void htmlParseElement ( htmlParserCtxt * ctxt )
 **Call shape [`htmlParseElement`](../document.lm2#L62711):**
 
 ```lm2
-document\html\libxml2\htmlParseElement(input_ctxt)
+document.html\libxml2\htmlParseElement(input_ctxt)
 ```
 
 <details>
@@ -1920,7 +1920,7 @@ XML_DEPRECATED XMLPUBFUN const htmlEntityDesc * htmlParseEntityRef ( htmlParserC
 **Call shape [`htmlParseEntityRef`](../document.lm2#L62221):**
 
 ```lm2
-document\html\libxml2\htmlParseEntityRef(input_ctxt input_str)
+document.html\libxml2\htmlParseEntityRef(input_ctxt input_str)
 ```
 
 **C implementation:** [HTMLparser.c:2858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FHTMLparser.c&lang=en#line-2858)
@@ -1953,7 +1953,7 @@ XMLPUBFUN xmlDoc * htmlParseFile ( const char * filename , const char * encoding
 **Call shape [`htmlParseFile`](../document.lm2#L61878):**
 
 ```lm2
-document\html\libxml2\htmlParseFile(input_filename input_encoding)
+document.html\libxml2\htmlParseFile(input_filename input_encoding)
 ```
 
 <a id="worked-capi_63fb2f2c9da20a24"></a>
@@ -1962,7 +1962,7 @@ document\html\libxml2\htmlParseFile(input_filename input_encoding)
 Save the address returned by `htmlParseFile` and check it before accessing the data.
 
 ```lm2
-address :@document\html\libxml2\xmlDoc document\html\libxml2\htmlParseFile(filename encoding)
+address :@document.html\libxml2\xmlDoc document.html\libxml2\htmlParseFile(filename encoding)
 hasAddress :int (address != 0)
 ```
 
@@ -2000,7 +2000,7 @@ XMLPUBFUN xmlDoc * htmlReadDoc ( const xmlChar * cur , const char * URL , const 
 **Call shape [`htmlReadDoc`](../document.lm2#L62150):**
 
 ```lm2
-document\html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
+document.html\libxml2\htmlReadDoc(input_cur input_URL input_encoding input_options)
 ```
 
 <details>
@@ -2042,7 +2042,7 @@ XMLPUBFUN xmlDoc * htmlReadFd ( int fd , const char * URL , const char * encodin
 **Call shape [`htmlReadFd`](../document.lm2#L62025):**
 
 ```lm2
-document\html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
+document.html\libxml2\htmlReadFd(input_fd input_URL input_encoding input_options)
 ```
 
 <details>
@@ -2086,7 +2086,7 @@ XMLPUBFUN xmlDoc * htmlReadFile ( const char * URL , const char * encoding , int
 **Call shape [`htmlReadFile`](../document.lm2#L61906):**
 
 ```lm2
-document\html\libxml2\htmlReadFile(input_URL input_encoding input_options)
+document.html\libxml2\htmlReadFile(input_URL input_encoding input_options)
 ```
 
 <details>
@@ -2130,7 +2130,7 @@ XMLPUBFUN xmlDoc * htmlReadIO ( xmlInputReadCallback ioread , xmlInputCloseCallb
 **Call shape [`htmlReadIO`](../document.lm2#L62591):**
 
 ```lm2
-document\html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.html\libxml2\htmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 <details>
@@ -2173,7 +2173,7 @@ XMLPUBFUN xmlDoc * htmlReadMemory ( const char * buffer , int size , const char 
 **Call shape [`htmlReadMemory`](../document.lm2#L61960):**
 
 ```lm2
-document\html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
+document.html\libxml2\htmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
 ```
 
 <details>
@@ -2216,7 +2216,7 @@ not well formed.
 **Call shape [`htmlSAXParseDoc`](../document.lm2#L62169):**
 
 ```lm2
-document\html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
+document.html\libxml2\htmlSAXParseDoc(input_cur input_encoding input_sax input_userData)
 ```
 
 <details>
@@ -2259,7 +2259,7 @@ not well formed.
 **Call shape [`htmlSAXParseFile`](../document.lm2#L61925):**
 
 ```lm2
-document\html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
+document.html\libxml2\htmlSAXParseFile(input_filename input_encoding input_sax input_userData)
 ```
 
 <details>
@@ -2299,7 +2299,7 @@ XMLPUBFUN int htmlSaveFile ( const char * filename , xmlDoc * cur )
 **Call shape [`htmlSaveFile`](../document.lm2#L61974):**
 
 ```lm2
-document\html\libxml2\htmlSaveFile(input_filename input_cur)
+document.html\libxml2\htmlSaveFile(input_filename input_cur)
 ```
 
 <a id="worked-capi_ed6778065df8e8b0"></a>
@@ -2309,7 +2309,7 @@ Compare the result of `htmlSaveFile` with a reference value `expected` of the sa
 
 ```lm2
 int:
-    observed := document\html\libxml2\htmlSaveFile(filename cur)
+    observed := document.html\libxml2\htmlSaveFile(filename cur)
     matches := observed = expected
 ```
 
@@ -2357,7 +2357,7 @@ XMLPUBFUN int htmlSaveFileEnc ( const char * filename , xmlDoc * cur , const cha
 **Call shape [`htmlSaveFileEnc`](../document.lm2#L61990):**
 
 ```lm2
-document\html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
+document.html\libxml2\htmlSaveFileEnc(input_filename input_cur input_encoding)
 ```
 
 <details>
@@ -2401,7 +2401,7 @@ XMLPUBFUN int htmlSaveFileFormat ( const char * filename , xmlDoc * cur , const 
 **Call shape [`htmlSaveFileFormat`](../document.lm2#L62008):**
 
 ```lm2
-document\html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
+document.html\libxml2\htmlSaveFileFormat(input_filename input_cur input_encoding input_format)
 ```
 
 <details>
@@ -2449,7 +2449,7 @@ arguments are invalid and -1 if memory allocation failed.
 **Call shape [`htmlSetMetaEncoding`](../document.lm2#L62330):**
 
 ```lm2
-document\html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
+document.html\libxml2\htmlSetMetaEncoding(input_doc input_encoding)
 ```
 
 <details>
@@ -2488,7 +2488,7 @@ XML_DEPRECATED XMLPUBFUN const htmlElemDesc * htmlTagLookup ( const xmlChar * ta
 **Call shape [`htmlTagLookup`](../document.lm2#L62690):**
 
 ```lm2
-document\html\libxml2\htmlTagLookup(input_tag)
+document.html\libxml2\htmlTagLookup(input_tag)
 ```
 
 <details>
@@ -2533,7 +2533,7 @@ The value of `outlen` after return is the number of octets consumed.
 **Call shape [`htmlUTF8ToHtml`](../document.lm2#L62277):**
 
 ```lm2
-document\html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
+document.html\libxml2\htmlUTF8ToHtml(input_out input_outlen input_in input_inlen)
 ```
 
 <details>
@@ -2570,7 +2570,7 @@ XML_DEPRECATED XMLPUBFUN xlinkNodeDetectFunc xlinkGetDefaultDetect ( void )
 **Call shape [`xlinkGetDefaultDetect`](../document.lm2#L114419):**
 
 ```lm2
-document\xml\libxml2\xlinkGetDefaultDetect()
+document.xml\libxml2\xlinkGetDefaultDetect()
 ```
 
 <a id="worked-capi_2276a243e749ca88"></a>
@@ -2580,9 +2580,9 @@ Collect the inputs of `xlinkGetDefaultDetect` in one method description.
 
 ```lm2
 ReadXlinkGetDefaultDetect:
-    return: document\xml\libxml2\XML_DEPRECATED_xlinkNodeDetectFunc
+    return: document.xml\libxml2\XML_DEPRECATED_xlinkNodeDetectFunc
     run:
-        return: document\xml\libxml2\xlinkGetDefaultDetect()
+        return: document.xml\libxml2\xlinkGetDefaultDetect()
 ```
 
 Calling `run` yields a `XML_DEPRECATED_xlinkNodeDetectFunc` value that another method of the same input type can receive.
@@ -2623,7 +2623,7 @@ XML_DEPRECATED XMLPUBFUN xlinkHandler * xlinkGetDefaultHandler ( void )
 **Call shape [`xlinkGetDefaultHandler`](../document.lm2#L114478):**
 
 ```lm2
-document\xml\libxml2\xlinkGetDefaultHandler()
+document.xml\libxml2\xlinkGetDefaultHandler()
 ```
 
 <details>
@@ -2666,7 +2666,7 @@ link detected.
 **Call shape [`xlinkIsLink`](../document.lm2#L109502):**
 
 ```lm2
-document\xml\libxml2\xlinkIsLink(input_doc input_node)
+document.xml\libxml2\xlinkIsLink(input_doc input_node)
 ```
 
 <details>
@@ -2711,7 +2711,7 @@ XML_DEPRECATED XMLPUBFUN void xlinkSetDefaultDetect ( xlinkNodeDetectFunc func )
 **Call shape [`xlinkSetDefaultDetect`](../document.lm2#L117877):**
 
 ```lm2
-document\xml\libxml2\xlinkSetDefaultDetect(input_func)
+document.xml\libxml2\xlinkSetDefaultDetect(input_func)
 ```
 
 <details>
@@ -2750,7 +2750,7 @@ XML_DEPRECATED XMLPUBFUN void xlinkSetDefaultHandler ( xlinkHandler * handler )
 **Call shape [`xlinkSetDefaultHandler`](../document.lm2#L115563):**
 
 ```lm2
-document\xml\libxml2\xlinkSetDefaultHandler(input_handler)
+document.xml\libxml2\xlinkSetDefaultHandler(input_handler)
 ```
 
 <details>
@@ -2792,7 +2792,7 @@ XML_DEPRECATED XMLPUBFUN int xmlACatalogAdd ( xmlCatalog * catal , const xmlChar
 **Call shape [`xmlACatalogAdd`](../document.lm2#L108783):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
+document.xml\libxml2\xmlACatalogAdd(input_catal input_type input_orig input_replace)
 ```
 
 <details>
@@ -2832,7 +2832,7 @@ XML_DEPRECATED XMLPUBFUN void xmlACatalogDump ( xmlCatalog * catal , FILE * out 
 **Call shape [`xmlACatalogDump`](../document.lm2#L108699):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogDump(input_catal input_out)
+document.xml\libxml2\xmlACatalogDump(input_catal input_out)
 ```
 
 <details>
@@ -2872,7 +2872,7 @@ XML_DEPRECATED XMLPUBFUN int xmlACatalogRemove ( xmlCatalog * catal , const xmlC
 **Call shape [`xmlACatalogRemove`](../document.lm2#L108752):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogRemove(input_catal input_value)
+document.xml\libxml2\xmlACatalogRemove(input_catal input_value)
 ```
 
 <details>
@@ -2914,7 +2914,7 @@ by the caller.
 **Call shape [`xmlACatalogResolve`](../document.lm2#L108767):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
+document.xml\libxml2\xmlACatalogResolve(input_catal input_pubID input_sysID)
 ```
 
 <details>
@@ -2955,7 +2955,7 @@ must be freed by the caller.
 **Call shape [`xmlACatalogResolvePublic`](../document.lm2#L108726):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
+document.xml\libxml2\xmlACatalogResolvePublic(input_catal input_pubID)
 ```
 
 <details>
@@ -2996,7 +2996,7 @@ must be freed by the caller.
 **Call shape [`xmlACatalogResolveSystem`](../document.lm2#L108739):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
+document.xml\libxml2\xmlACatalogResolveSystem(input_catal input_sysID)
 ```
 
 <details>
@@ -3037,7 +3037,7 @@ by the caller.
 **Call shape [`xmlACatalogResolveURI`](../document.lm2#L108713):**
 
 ```lm2
-document\xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
+document.xml\libxml2\xmlACatalogResolveURI(input_catal input_URI)
 ```
 
 <details>
@@ -3084,7 +3084,7 @@ XMLPUBFUN xmlAttribute * xmlAddAttributeDecl ( xmlValidCtxt * ctxt , xmlDtd * dt
 **Call shape [`xmlAddAttributeDecl`](../document.lm2#L113935):**
 
 ```lm2
-document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
+document.xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
 ```
 
 <details>
@@ -3125,7 +3125,7 @@ if arguments are invalid or a memory allocation failed.
 **Call shape [`xmlAddChild`](../document.lm2#L116338):**
 
 ```lm2
-document\xml\libxml2\xmlAddChild(input_parent input_cur)
+document.xml\libxml2\xmlAddChild(input_parent input_cur)
 ```
 
 <a id="worked-capi_e810c89c2d8f8eed"></a>
@@ -3134,7 +3134,7 @@ document\xml\libxml2\xmlAddChild(input_parent input_cur)
 Save the address returned by `xmlAddChild` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlAddChild(parent cur)
+address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlAddChild(parent cur)
 hasAddress :int (address != 0)
 ```
 
@@ -3212,7 +3212,7 @@ XMLPUBFUN xmlNode * xmlAddChildList ( xmlNode * parent , xmlNode * cur )
 **Call shape [`xmlAddChildList`](../document.lm2#L116346):**
 
 ```lm2
-document\xml\libxml2\xmlAddChildList(input_parent input_cur)
+document.xml\libxml2\xmlAddChildList(input_parent input_cur)
 ```
 
 <details>
@@ -3256,7 +3256,7 @@ XMLPUBFUN xmlEntity * xmlAddDocEntity ( xmlDoc * doc , const xmlChar * name , in
 **Call shape [`xmlAddDocEntity`](../document.lm2#L109259):**
 
 ```lm2
-document\xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
+document.xml\libxml2\xmlAddDocEntity(input_doc input_name input_type input_publicId input_systemId input_content)
 ```
 
 <details>
@@ -3300,7 +3300,7 @@ XMLPUBFUN xmlEntity * xmlAddDtdEntity ( xmlDoc * doc , const xmlChar * name , in
 **Call shape [`xmlAddDtdEntity`](../document.lm2#L109271):**
 
 ```lm2
-document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
+document.xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
 ```
 
 <details>
@@ -3343,7 +3343,7 @@ XMLPUBFUN xmlElement * xmlAddElementDecl ( xmlValidCtxt * ctxt , xmlDtd * dtd , 
 **Call shape [`xmlAddElementDecl`](../document.lm2#L113973):**
 
 ```lm2
-document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
+document.xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
 ```
 
 <details>
@@ -3383,7 +3383,7 @@ XML_DEPRECATED XMLPUBFUN int xmlAddEncodingAlias ( const char * name , const cha
 **Call shape [`xmlAddEncodingAlias`](../document.lm2#L105567):**
 
 ```lm2
-document\xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
+document.xml\libxml2\xmlAddEncodingAlias(input_name input_alias)
 ```
 
 <details>
@@ -3433,7 +3433,7 @@ XMLPUBFUN int xmlAddEntity ( xmlDoc * doc , int extSubset , const xmlChar * name
 **Call shape [`xmlAddEntity`](../document.lm2#L109113):**
 
 ```lm2
-document\xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
+document.xml\libxml2\xmlAddEntity(input_doc input_extSubset input_name input_type input_publicId input_systemId input_content input_out)
 ```
 
 <details>
@@ -3475,7 +3475,7 @@ XMLPUBFUN xmlID * xmlAddID ( xmlValidCtxt * ctxt , xmlDoc * doc , const xmlChar 
 **Call shape [`xmlAddID`](../document.lm2#L113723):**
 
 ```lm2
-document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
+document.xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
 ```
 
 **C implementation:** [valid.c:2273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2273)
@@ -3509,7 +3509,7 @@ allocation fails.
 **Call shape [`xmlAddIDSafe`](../document.lm2#L108090):**
 
 ```lm2
-document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
+document.xml\libxml2\xmlAddIDSafe(input_attr input_value)
 ```
 
 <details>
@@ -3552,7 +3552,7 @@ if arguments are invalid or a memory allocation failed.
 **Call shape [`xmlAddNextSibling`](../document.lm2#L116218):**
 
 ```lm2
-document\xml\libxml2\xmlAddNextSibling(input_cur input_elem)
+document.xml\libxml2\xmlAddNextSibling(input_cur input_elem)
 ```
 
 <details>
@@ -3601,7 +3601,7 @@ XMLPUBFUN xmlNotation * xmlAddNotationDecl ( xmlValidCtxt * ctxt , xmlDtd * dtd 
 **Call shape [`xmlAddNotationDecl`](../document.lm2#L113953):**
 
 ```lm2
-document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
+document.xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
 ```
 
 <details>
@@ -3642,7 +3642,7 @@ if arguments are invalid or a memory allocation failed.
 **Call shape [`xmlAddPrevSibling`](../document.lm2#L116227):**
 
 ```lm2
-document\xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
+document.xml\libxml2\xmlAddPrevSibling(input_cur input_elem)
 ```
 
 <details>
@@ -3690,7 +3690,7 @@ XML_DEPRECATED XMLPUBFUN xmlRef * xmlAddRef ( xmlValidCtxt * ctxt , xmlDoc * doc
 **Call shape [`xmlAddRef`](../document.lm2#L113706):**
 
 ```lm2
-document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
+document.xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
 ```
 
 <details>
@@ -3734,7 +3734,7 @@ if arguments are invalid or a memory allocation failed.
 **Call shape [`xmlAddSibling`](../document.lm2#L116236):**
 
 ```lm2
-document\xml\libxml2\xmlAddSibling(input_cur input_elem)
+document.xml\libxml2\xmlAddSibling(input_cur input_elem)
 ```
 
 <details>
@@ -3781,7 +3781,7 @@ XMLPUBFUN xmlOutputBuffer * xmlAllocOutputBuffer ( xmlCharEncodingHandler * enco
 **Call shape [`xmlAllocOutputBuffer`](../document.lm2#L115754):**
 
 ```lm2
-document\xml\libxml2\xmlAllocOutputBuffer(input_encoder)
+document.xml\libxml2\xmlAllocOutputBuffer(input_encoder)
 ```
 
 <details>
@@ -3820,7 +3820,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlAllocParserInputBuffer ( xmlCharEncoding enc
 **Call shape [`xmlAllocParserInputBuffer`](../document.lm2#L117945):**
 
 ```lm2
-document\xml\libxml2\xmlAllocParserInputBuffer(input_enc)
+document.xml\libxml2\xmlAllocParserInputBuffer(input_enc)
 ```
 
 <details>
@@ -3862,7 +3862,7 @@ XMLPUBFUN void xmlAttrSerializeTxtContent ( xmlBuffer * buf , xmlDoc * doc , xml
 **Call shape [`xmlAttrSerializeTxtContent`](../document.lm2#L108544):**
 
 ```lm2
-document\xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
+document.xml\libxml2\xmlAttrSerializeTxtContent(input_buf input_doc input_attr input_string)
 ```
 
 **C implementation:** [xmlsave.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2159)
@@ -3894,7 +3894,7 @@ XML_DEPRECATED XMLPUBFUN struct _xmlRegexp * xmlAutomataCompile ( xmlAutomata * 
 **Call shape [`xmlAutomataCompile`](../document.lm2#L115645):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataCompile(input_am)
+document.xml\libxml2\xmlAutomataCompile(input_am)
 ```
 
 <details>
@@ -3933,7 +3933,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataGetInitState ( xmlAutomat
 **Call shape [`xmlAutomataGetInitState`](../document.lm2#L115656):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataGetInitState(input_am)
+document.xml\libxml2\xmlAutomataGetInitState(input_am)
 ```
 
 <details>
@@ -3972,7 +3972,7 @@ XML_DEPRECATED XMLPUBFUN int xmlAutomataIsDeterminist ( xmlAutomata * am )
 **Call shape [`xmlAutomataIsDeterminist`](../document.lm2#L115624):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataIsDeterminist(input_am)
+document.xml\libxml2\xmlAutomataIsDeterminist(input_am)
 ```
 
 <details>
@@ -4014,7 +4014,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewAllTrans ( xmlAutomata
 **Call shape [`xmlAutomataNewAllTrans`](../document.lm2#L108182):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
+document.xml\libxml2\xmlAutomataNewAllTrans(input_am input_from input_to input_lax)
 ```
 
 <details>
@@ -4059,7 +4059,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewCountTrans ( xmlAutoma
 **Call shape [`xmlAutomataNewCountTrans`](../document.lm2#L108301):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
+document.xml\libxml2\xmlAutomataNewCountTrans(input_am input_from input_to input_token input_min input_max input_data)
 ```
 
 <details>
@@ -4105,7 +4105,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewCountTrans2 ( xmlAutom
 **Call shape [`xmlAutomataNewCountTrans2`](../document.lm2#L108242):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+document.xml\libxml2\xmlAutomataNewCountTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
 ```
 
 <details>
@@ -4147,7 +4147,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewCountedTrans ( xmlAuto
 **Call shape [`xmlAutomataNewCountedTrans`](../document.lm2#L108153):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
+document.xml\libxml2\xmlAutomataNewCountedTrans(input_am input_from input_to input_counter)
 ```
 
 <details>
@@ -4188,7 +4188,7 @@ XML_DEPRECATED XMLPUBFUN int xmlAutomataNewCounter ( xmlAutomata * am , int min 
 **Call shape [`xmlAutomataNewCounter`](../document.lm2#L108105):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
+document.xml\libxml2\xmlAutomataNewCounter(input_am input_min input_max)
 ```
 
 <a id="worked-capi_8c58b7861cf116e2"></a>
@@ -4198,11 +4198,11 @@ Collect the inputs of `xmlAutomataNewCounter` in one method description.
 
 ```lm2
 ReadXmlAutomataNewCounter:
-    am :@document\xml\libxml2\xmlAutomata
+    am :@document.xml\libxml2\xmlAutomata
     int: min max
-    return: document\xml\libxml2\XML_DEPRECATED_int
+    return: document.xml\libxml2\XML_DEPRECATED_int
     run:
-        return: document\xml\libxml2\xmlAutomataNewCounter(am min max)
+        return: document.xml\libxml2\xmlAutomataNewCounter(am min max)
 ```
 
 Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -4246,7 +4246,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewCounterTrans ( xmlAuto
 **Call shape [`xmlAutomataNewCounterTrans`](../document.lm2#L108164):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
+document.xml\libxml2\xmlAutomataNewCounterTrans(input_am input_from input_to input_counter)
 ```
 
 <details>
@@ -4287,7 +4287,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewEpsilon ( xmlAutomata 
 **Call shape [`xmlAutomataNewEpsilon`](../document.lm2#L108135):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
+document.xml\libxml2\xmlAutomataNewEpsilon(input_am input_from input_to)
 ```
 
 <details>
@@ -4331,7 +4331,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewNegTrans ( xmlAutomata
 **Call shape [`xmlAutomataNewNegTrans`](../document.lm2#L108204):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
+document.xml\libxml2\xmlAutomataNewNegTrans(input_am input_from input_to input_token input_token2 input_data)
 ```
 
 <details>
@@ -4376,7 +4376,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewOnceTrans ( xmlAutomat
 **Call shape [`xmlAutomataNewOnceTrans`](../document.lm2#L108316):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
+document.xml\libxml2\xmlAutomataNewOnceTrans(input_am input_from input_to input_token input_min input_max input_data)
 ```
 
 <details>
@@ -4422,7 +4422,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewOnceTrans2 ( xmlAutoma
 **Call shape [`xmlAutomataNewOnceTrans2`](../document.lm2#L108258):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
+document.xml\libxml2\xmlAutomataNewOnceTrans2(input_am input_from input_to input_token input_token2 input_min input_max input_data)
 ```
 
 <details>
@@ -4461,7 +4461,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewState ( xmlAutomata * 
 **Call shape [`xmlAutomataNewState`](../document.lm2#L115663):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewState(input_am)
+document.xml\libxml2\xmlAutomataNewState(input_am)
 ```
 
 <details>
@@ -4504,7 +4504,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewTransition ( xmlAutoma
 **Call shape [`xmlAutomataNewTransition`](../document.lm2#L108277):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
+document.xml\libxml2\xmlAutomataNewTransition(input_am input_from input_to input_token input_data)
 ```
 
 <details>
@@ -4552,7 +4552,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomataState * xmlAutomataNewTransition2 ( xmlAutom
 **Call shape [`xmlAutomataNewTransition2`](../document.lm2#L108217):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
+document.xml\libxml2\xmlAutomataNewTransition2(input_am input_from input_to input_token input_token2 input_data)
 ```
 
 <details>
@@ -4592,7 +4592,7 @@ XML_DEPRECATED XMLPUBFUN int xmlAutomataSetFinalState ( xmlAutomata * am , xmlAu
 **Call shape [`xmlAutomataSetFinalState`](../document.lm2#L108119):**
 
 ```lm2
-document\xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
+document.xml\libxml2\xmlAutomataSetFinalState(input_am input_state)
 ```
 
 <details>
@@ -4631,7 +4631,7 @@ XMLPUBFUN xmlChar * xmlBufContent ( const xmlBuf * buf )
 **Call shape [`xmlBufContent`](../document.lm2#L114918):**
 
 ```lm2
-document\xml\libxml2\xmlBufContent(input_buf)
+document.xml\libxml2\xmlBufContent(input_buf)
 ```
 
 <details>
@@ -4670,7 +4670,7 @@ XMLPUBFUN xmlChar * xmlBufEnd ( xmlBuf * buf )
 **Call shape [`xmlBufEnd`](../document.lm2#L115675):**
 
 ```lm2
-document\xml\libxml2\xmlBufEnd(input_buf)
+document.xml\libxml2\xmlBufEnd(input_buf)
 ```
 
 **C implementation:** [buf.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-377)
@@ -4703,7 +4703,7 @@ XMLPUBFUN int xmlBufGetNodeContent ( xmlBuf * buf , const xmlNode * cur )
 **Call shape [`xmlBufGetNodeContent`](../document.lm2#L108331):**
 
 ```lm2
-document\xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
+document.xml\libxml2\xmlBufGetNodeContent(input_buf input_cur)
 ```
 
 <details>
@@ -4747,7 +4747,7 @@ is returned or `buf` stores the error
 **Call shape [`xmlBufNodeDump`](../document.lm2#L108350):**
 
 ```lm2
-document\xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
+document.xml\libxml2\xmlBufNodeDump(input_buf input_doc input_cur input_level input_format)
 ```
 
 <details>
@@ -4791,7 +4791,7 @@ XMLPUBFUN size_t xmlBufShrink ( xmlBuf * buf , size_t len )
 **Call shape [`xmlBufShrink`](../document.lm2#L108364):**
 
 ```lm2
-document\xml\libxml2\xmlBufShrink(input_buf input_len)
+document.xml\libxml2\xmlBufShrink(input_buf input_len)
 ```
 
 <details>
@@ -4834,7 +4834,7 @@ XMLPUBFUN size_t xmlBufUse ( xmlBuf * buf )
 **Call shape [`xmlBufUse`](../document.lm2#L115686):**
 
 ```lm2
-document\xml\libxml2\xmlBufUse(input_buf)
+document.xml\libxml2\xmlBufUse(input_buf)
 ```
 
 **C implementation:** [buf.c:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-413)
@@ -4868,7 +4868,7 @@ XMLPUBFUN int xmlBufferAdd ( xmlBuffer * buf , const xmlChar * str , int len )
 **Call shape [`xmlBufferAdd`](../document.lm2#L108465):**
 
 ```lm2
-document\xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
+document.xml\libxml2\xmlBufferAdd(input_buf input_str input_len)
 ```
 
 <details>
@@ -4909,7 +4909,7 @@ XMLPUBFUN int xmlBufferAddHead ( xmlBuffer * buf , const xmlChar * str , int len
 **Call shape [`xmlBufferAddHead`](../document.lm2#L108474):**
 
 ```lm2
-document\xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
+document.xml\libxml2\xmlBufferAddHead(input_buf input_str input_len)
 ```
 
 <details>
@@ -4949,7 +4949,7 @@ XMLPUBFUN int xmlBufferCCat ( xmlBuffer * buf , const char * str )
 **Call shape [`xmlBufferCCat`](../document.lm2#L108378):**
 
 ```lm2
-document\xml\libxml2\xmlBufferCCat(input_buf input_str)
+document.xml\libxml2\xmlBufferCCat(input_buf input_str)
 ```
 
 **C implementation:** [buf.c:1090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1090)
@@ -4982,7 +4982,7 @@ XMLPUBFUN int xmlBufferCat ( xmlBuffer * buf , const xmlChar * str )
 **Call shape [`xmlBufferCat`](../document.lm2#L108431):**
 
 ```lm2
-document\xml\libxml2\xmlBufferCat(input_buf input_str)
+document.xml\libxml2\xmlBufferCat(input_buf input_str)
 ```
 
 **C implementation:** [buf.c:1078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1078)
@@ -5014,7 +5014,7 @@ XMLPUBFUN const xmlChar * xmlBufferContent ( const xmlBuffer * buf )
 **Call shape [`xmlBufferContent`](../document.lm2#L114941):**
 
 ```lm2
-document\xml\libxml2\xmlBufferContent(input_buf)
+document.xml\libxml2\xmlBufferContent(input_buf)
 ```
 
 **C implementation:** [buf.c:938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-938)
@@ -5044,7 +5044,7 @@ XMLPUBFUN xmlBuffer * xmlBufferCreate ( void )
 **Call shape [`xmlBufferCreate`](../document.lm2#L114518):**
 
 ```lm2
-document\xml\libxml2\xmlBufferCreate()
+document.xml\libxml2\xmlBufferCreate()
 ```
 
 <details>
@@ -5083,7 +5083,7 @@ XMLPUBFUN xmlBuffer * xmlBufferCreateSize ( size_t size )
 **Call shape [`xmlBufferCreateSize`](../document.lm2#L117813):**
 
 ```lm2
-document\xml\libxml2\xmlBufferCreateSize(input_size)
+document.xml\libxml2\xmlBufferCreateSize(input_size)
 ```
 
 <a id="worked-capi_35caf0a3dea541df"></a>
@@ -5092,7 +5092,7 @@ document\xml\libxml2\xmlBufferCreateSize(input_size)
 Save the address returned by `xmlBufferCreateSize` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlBuffer document\xml\libxml2\xmlBufferCreateSize(size)
+address :@document.xml\libxml2\xmlBuffer document.xml\libxml2\xmlBufferCreateSize(size)
 hasAddress :int (address != 0)
 ```
 
@@ -5128,7 +5128,7 @@ XMLPUBFUN xmlBuffer * xmlBufferCreateStatic ( void * mem , size_t size )
 **Call shape [`xmlBufferCreateStatic`](../document.lm2#L107265):**
 
 ```lm2
-document\xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
+document.xml\libxml2\xmlBufferCreateStatic(input_mem input_size)
 ```
 
 <details>
@@ -5169,7 +5169,7 @@ XMLPUBFUN xmlChar * xmlBufferDetach ( xmlBuffer * buf )
 **Call shape [`xmlBufferDetach`](../document.lm2#L115698):**
 
 ```lm2
-document\xml\libxml2\xmlBufferDetach(input_buf)
+document.xml\libxml2\xmlBufferDetach(input_buf)
 ```
 
 <details>
@@ -5212,7 +5212,7 @@ XMLPUBFUN int xmlBufferDump ( FILE * file , xmlBuffer * buf )
 **Call shape [`xmlBufferDump`](../document.lm2#L106691):**
 
 ```lm2
-document\xml\libxml2\xmlBufferDump(input_file input_buf)
+document.xml\libxml2\xmlBufferDump(input_file input_buf)
 ```
 
 **C implementation:** [buf.c:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-918)
@@ -5242,7 +5242,7 @@ XMLPUBFUN void xmlBufferEmpty ( xmlBuffer * buf )
 **Call shape [`xmlBufferEmpty`](../document.lm2#L115707):**
 
 ```lm2
-document\xml\libxml2\xmlBufferEmpty(input_buf)
+document.xml\libxml2\xmlBufferEmpty(input_buf)
 ```
 
 **C implementation:** [buf.c:808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-808)
@@ -5272,7 +5272,7 @@ XMLPUBFUN void xmlBufferFree ( xmlBuffer * buf )
 **Call shape [`xmlBufferFree`](../document.lm2#L115713):**
 
 ```lm2
-document\xml\libxml2\xmlBufferFree(input_buf)
+document.xml\libxml2\xmlBufferFree(input_buf)
 ```
 
 **C implementation:** [buf.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-790)
@@ -5305,7 +5305,7 @@ XML_DEPRECATED XMLPUBFUN int xmlBufferGrow ( xmlBuffer * buf , unsigned int len 
 **Call shape [`xmlBufferGrow`](../document.lm2#L108654):**
 
 ```lm2
-document\xml\libxml2\xmlBufferGrow(input_buf input_len)
+document.xml\libxml2\xmlBufferGrow(input_buf input_len)
 ```
 
 <details>
@@ -5344,7 +5344,7 @@ XMLPUBFUN int xmlBufferLength ( const xmlBuffer * buf )
 **Call shape [`xmlBufferLength`](../document.lm2#L114930):**
 
 ```lm2
-document\xml\libxml2\xmlBufferLength(input_buf)
+document.xml\libxml2\xmlBufferLength(input_buf)
 ```
 
 **C implementation:** [buf.c:953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-953)
@@ -5377,7 +5377,7 @@ XML_DEPRECATED XMLPUBFUN int xmlBufferResize ( xmlBuffer * buf , unsigned int si
 **Call shape [`xmlBufferResize`](../document.lm2#L108675):**
 
 ```lm2
-document\xml\libxml2\xmlBufferResize(input_buf input_size)
+document.xml\libxml2\xmlBufferResize(input_buf input_size)
 ```
 
 <details>
@@ -5413,7 +5413,7 @@ XMLPUBFUN void xmlBufferSetAllocationScheme ( xmlBuffer * buf , xmlBufferAllocat
 **Call shape [`xmlBufferSetAllocationScheme`](../document.lm2#L108686):**
 
 ```lm2
-document\xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
+document.xml\libxml2\xmlBufferSetAllocationScheme(input_buf input_scheme)
 ```
 
 **C implementation:** [buf.c:780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-780)
@@ -5446,7 +5446,7 @@ XML_DEPRECATED XMLPUBFUN int xmlBufferShrink ( xmlBuffer * buf , unsigned int le
 **Call shape [`xmlBufferShrink`](../document.lm2#L108662):**
 
 ```lm2
-document\xml\libxml2\xmlBufferShrink(input_buf input_len)
+document.xml\libxml2\xmlBufferShrink(input_buf input_len)
 ```
 
 <details>
@@ -5484,7 +5484,7 @@ XMLPUBFUN void xmlBufferWriteCHAR ( xmlBuffer * buf , const xmlChar * string )
 **Call shape [`xmlBufferWriteCHAR`](../document.lm2#L108442):**
 
 ```lm2
-document\xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
+document.xml\libxml2\xmlBufferWriteCHAR(input_buf input_string)
 ```
 
 **C implementation:** [buf.c:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-1101)
@@ -5515,7 +5515,7 @@ XMLPUBFUN void xmlBufferWriteChar ( xmlBuffer * buf , const char * string )
 **Call shape [`xmlBufferWriteChar`](../document.lm2#L108389):**
 
 ```lm2
-document\xml\libxml2\xmlBufferWriteChar(input_buf input_string)
+document.xml\libxml2\xmlBufferWriteChar(input_buf input_string)
 ```
 
 <details>
@@ -5553,7 +5553,7 @@ XMLPUBFUN void xmlBufferWriteQuotedString ( xmlBuffer * buf , const xmlChar * st
 **Call shape [`xmlBufferWriteQuotedString`](../document.lm2#L108449):**
 
 ```lm2
-document\xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
+document.xml\libxml2\xmlBufferWriteQuotedString(input_buf input_string)
 ```
 
 <details>
@@ -5598,7 +5598,7 @@ XMLPUBFUN xmlChar * xmlBuildQName ( const xmlChar * ncname , const xmlChar * pre
 **Call shape [`xmlBuildQName`](../document.lm2#L107639):**
 
 ```lm2
-document\xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
+document.xml\libxml2\xmlBuildQName(input_ncname input_prefix input_memory input_len)
 ```
 
 <details>
@@ -5641,7 +5641,7 @@ error.
 **Call shape [`xmlBuildRelativeURI`](../document.lm2#L114954):**
 
 ```lm2
-document\xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
+document.xml\libxml2\xmlBuildRelativeURI(input_URI input_base)
 ```
 
 **C implementation:** [uri.c:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2720)
@@ -5676,7 +5676,7 @@ code if URI or base are invalid.
 **Call shape [`xmlBuildRelativeURISafe`](../document.lm2#L107611):**
 
 ```lm2
-document\xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
+document.xml\libxml2\xmlBuildRelativeURISafe(input_URI input_base input_out)
 ```
 
 <details>
@@ -5729,7 +5729,7 @@ of error.
 **Call shape [`xmlBuildURI`](../document.lm2#L114963):**
 
 ```lm2
-document\xml\libxml2\xmlBuildURI(input_URI input_base)
+document.xml\libxml2\xmlBuildURI(input_URI input_base)
 ```
 
 <details>
@@ -5771,7 +5771,7 @@ code if URI or base are invalid.
 **Call shape [`xmlBuildURISafe`](../document.lm2#L107621):**
 
 ```lm2
-document\xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
+document.xml\libxml2\xmlBuildURISafe(input_URI input_base input_out)
 ```
 
 <details>
@@ -5813,7 +5813,7 @@ in case the index could not be computed.
 **Call shape [`xmlByteConsumed`](../document.lm2#L116533):**
 
 ```lm2
-document\xml\libxml2\xmlByteConsumed(input_ctxt)
+document.xml\libxml2\xmlByteConsumed(input_ctxt)
 ```
 
 <details>
@@ -5857,7 +5857,7 @@ XMLPUBFUN int xmlC14NDocDumpMemory ( xmlDoc * doc , xmlNodeSet * nodes , int mod
 **Call shape [`xmlC14NDocDumpMemory`](../document.lm2#L109596):**
 
 ```lm2
-document\xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
+document.xml\libxml2\xmlC14NDocDumpMemory(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_doc_txt_ptr)
 ```
 
 **C implementation:** [c14n.c:1949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1949)
@@ -5895,7 +5895,7 @@ XMLPUBFUN int xmlC14NDocSave ( xmlDoc * doc , xmlNodeSet * nodes , int mode , xm
 **Call shape [`xmlC14NDocSave`](../document.lm2#L109570):**
 
 ```lm2
-document\xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
+document.xml\libxml2\xmlC14NDocSave(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_filename input_compression)
 ```
 
 **C implementation:** [c14n.c:2017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-2017)
@@ -5932,7 +5932,7 @@ XMLPUBFUN int xmlC14NDocSaveTo ( xmlDoc * doc , xmlNodeSet * nodes , int mode , 
 **Call shape [`xmlC14NDocSaveTo`](../document.lm2#L109622):**
 
 ```lm2
-document\xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
+document.xml\libxml2\xmlC14NDocSaveTo(input_doc input_nodes input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
 ```
 
 <a id="worked-capi_dea37c9eaf9b2cb1"></a>
@@ -5942,7 +5942,7 @@ Compare the result of `xmlC14NDocSaveTo` with a reference value `expected` of th
 
 ```lm2
 int:
-    observed := document\xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
+    observed := document.xml\libxml2\xmlC14NDocSaveTo(doc nodes mode inclusive_ns_prefixes with_comments buf)
     matches := observed = expected
 ```
 
@@ -5983,7 +5983,7 @@ XMLPUBFUN int xmlC14NExecute ( xmlDoc * doc , xmlC14NIsVisibleCallback is_visibl
 **Call shape [`xmlC14NExecute`](../document.lm2#L109875):**
 
 ```lm2
-document\xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
+document.xml\libxml2\xmlC14NExecute(input_doc input_is_visible_callback input_user_data input_mode input_inclusive_ns_prefixes input_with_comments input_buf)
 ```
 
 **C implementation:** [c14n.c:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fc14n.c&lang=en#line-1817)
@@ -6015,7 +6015,7 @@ XMLPUBFUN xmlChar * xmlCanonicPath ( const xmlChar * path )
 **Call shape [`xmlCanonicPath`](../document.lm2#L115116):**
 
 ```lm2
-document\xml\libxml2\xmlCanonicPath(input_path)
+document.xml\libxml2\xmlCanonicPath(input_path)
 ```
 
 <details>
@@ -6065,7 +6065,7 @@ XMLPUBFUN int xmlCatalogAdd ( const xmlChar * type , const xmlChar * orig , cons
 **Call shape [`xmlCatalogAdd`](../document.lm2#L115327):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
+document.xml\libxml2\xmlCatalogAdd(input_type input_orig input_replace)
 ```
 
 **C implementation:** [catalog.c:3503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3503)
@@ -6098,7 +6098,7 @@ XMLPUBFUN void * xmlCatalogAddLocal ( void * catalogs , const xmlChar * URL )
 **Call shape [`xmlCatalogAddLocal`](../document.lm2#L106948):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
+document.xml\libxml2\xmlCatalogAddLocal(input_catalogs input_URL)
 ```
 
 **C implementation:** [catalog.c:3706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3706)
@@ -6126,7 +6126,7 @@ XMLPUBFUN void xmlCatalogCleanup ( void )
 **Call shape [`xmlCatalogCleanup`](../document.lm2#L114597):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogCleanup()
+document.xml\libxml2\xmlCatalogCleanup()
 ```
 
 **C implementation:** [catalog.c:3361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3361)
@@ -6156,7 +6156,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCatalogConvert ( void )
 **Call shape [`xmlCatalogConvert`](../document.lm2#L114307):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogConvert()
+document.xml\libxml2\xmlCatalogConvert()
 ```
 
 **C implementation:** [catalog.c:3557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3557)
@@ -6186,7 +6186,7 @@ XMLPUBFUN void xmlCatalogDump ( FILE * out )
 **Call shape [`xmlCatalogDump`](../document.lm2#L114893):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogDump(input_out)
+document.xml\libxml2\xmlCatalogDump(input_out)
 ```
 
 **C implementation:** [catalog.c:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3466)
@@ -6216,7 +6216,7 @@ XMLPUBFUN xmlDocPtr xmlCatalogDumpDoc ( void )
 **Call shape [`xmlCatalogDumpDoc`](../document.lm2#L114677):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogDumpDoc()
+document.xml\libxml2\xmlCatalogDumpDoc()
 ```
 
 **C implementation:** [catalog.c:3483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3483)
@@ -6246,7 +6246,7 @@ XMLPUBFUN void xmlCatalogFreeLocal ( void * catalogs )
 **Call shape [`xmlCatalogFreeLocal`](../document.lm2#L114697):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
+document.xml\libxml2\xmlCatalogFreeLocal(input_catalogs)
 ```
 
 <details>
@@ -6283,7 +6283,7 @@ XMLPUBFUN xmlCatalogAllow xmlCatalogGetDefaults ( void )
 **Call shape [`xmlCatalogGetDefaults`](../document.lm2#L114667):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogGetDefaults()
+document.xml\libxml2\xmlCatalogGetDefaults()
 ```
 
 <details>
@@ -6323,7 +6323,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlCatalogGetPublic ( const xmlChar * p
 **Call shape [`xmlCatalogGetPublic`](../document.lm2#L115161):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
+document.xml\libxml2\xmlCatalogGetPublic(input_pubID)
 ```
 
 <a id="worked-capi_5984e74a3143a625"></a>
@@ -6332,7 +6332,7 @@ document\xml\libxml2\xmlCatalogGetPublic(input_pubID)
 Save the address returned by `xmlCatalogGetPublic` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\XML_DEPRECATED_const_xmlChar document\xml\libxml2\xmlCatalogGetPublic(pubID)
+address :@document.xml\libxml2\XML_DEPRECATED_const_xmlChar document.xml\libxml2\xmlCatalogGetPublic(pubID)
 hasAddress :int (address != 0)
 ```
 
@@ -6374,7 +6374,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlCatalogGetSystem ( const xmlChar * s
 **Call shape [`xmlCatalogGetSystem`](../document.lm2#L115290):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogGetSystem(input_sysID)
+document.xml\libxml2\xmlCatalogGetSystem(input_sysID)
 ```
 
 <details>
@@ -6415,7 +6415,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCatalogIsEmpty ( xmlCatalog * catal )
 **Call shape [`xmlCatalogIsEmpty`](../document.lm2#L115725):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogIsEmpty(input_catal)
+document.xml\libxml2\xmlCatalogIsEmpty(input_catal)
 ```
 
 <details>
@@ -6457,7 +6457,7 @@ by the caller.
 **Call shape [`xmlCatalogLocalResolve`](../document.lm2#L107096):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
+document.xml\libxml2\xmlCatalogLocalResolve(input_catalogs input_pubID input_sysID)
 ```
 
 **C implementation:** [catalog.c:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3744)
@@ -6491,7 +6491,7 @@ by the caller.
 **Call shape [`xmlCatalogLocalResolveURI`](../document.lm2#L106935):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
+document.xml\libxml2\xmlCatalogLocalResolveURI(input_catalogs input_URI)
 ```
 
 **C implementation:** [catalog.c:3784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3784)
@@ -6523,7 +6523,7 @@ XMLPUBFUN int xmlCatalogRemove ( const xmlChar * value )
 **Call shape [`xmlCatalogRemove`](../document.lm2#L115380):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogRemove(input_value)
+document.xml\libxml2\xmlCatalogRemove(input_value)
 ```
 
 **C implementation:** [catalog.c:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3538)
@@ -6557,7 +6557,7 @@ by the caller.
 **Call shape [`xmlCatalogResolve`](../document.lm2#L115150):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
+document.xml\libxml2\xmlCatalogResolve(input_pubID input_sysID)
 ```
 
 **C implementation:** [catalog.c:3431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3431)
@@ -6590,7 +6590,7 @@ must be freed by the caller.
 **Call shape [`xmlCatalogResolvePublic`](../document.lm2#L115172):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogResolvePublic(input_pubID)
+document.xml\libxml2\xmlCatalogResolvePublic(input_pubID)
 ```
 
 **C implementation:** [catalog.c:3412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3412)
@@ -6623,7 +6623,7 @@ must be freed by the caller.
 **Call shape [`xmlCatalogResolveSystem`](../document.lm2#L115301):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogResolveSystem(input_sysID)
+document.xml\libxml2\xmlCatalogResolveSystem(input_sysID)
 ```
 
 **C implementation:** [catalog.c:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3394)
@@ -6656,7 +6656,7 @@ by the caller.
 **Call shape [`xmlCatalogResolveURI`](../document.lm2#L114974):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogResolveURI(input_URI)
+document.xml\libxml2\xmlCatalogResolveURI(input_URI)
 ```
 
 **C implementation:** [catalog.c:3449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3449)
@@ -6688,7 +6688,7 @@ XMLPUBFUN int xmlCatalogSetDebug ( int level )
 **Call shape [`xmlCatalogSetDebug`](../document.lm2#L105682):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogSetDebug(input_level)
+document.xml\libxml2\xmlCatalogSetDebug(input_level)
 ```
 
 <details>
@@ -6728,7 +6728,7 @@ XML_DEPRECATED XMLPUBFUN xmlCatalogPrefer xmlCatalogSetDefaultPrefer ( xmlCatalo
 **Call shape [`xmlCatalogSetDefaultPrefer`](../document.lm2#L117911):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
+document.xml\libxml2\xmlCatalogSetDefaultPrefer(input_prefer)
 ```
 
 <details>
@@ -6765,7 +6765,7 @@ XMLPUBFUN void xmlCatalogSetDefaults ( xmlCatalogAllow allow )
 **Call shape [`xmlCatalogSetDefaults`](../document.lm2#L117898):**
 
 ```lm2
-document\xml\libxml2\xmlCatalogSetDefaults(input_allow)
+document.xml\libxml2\xmlCatalogSetDefaults(input_allow)
 ```
 
 <details>
@@ -6805,7 +6805,7 @@ XMLPUBFUN int xmlCharEncCloseFunc ( xmlCharEncodingHandler * handler )
 **Call shape [`xmlCharEncCloseFunc`](../document.lm2#L115775):**
 
 ```lm2
-document\xml\libxml2\xmlCharEncCloseFunc(input_handler)
+document.xml\libxml2\xmlCharEncCloseFunc(input_handler)
 ```
 
 **C implementation:** [encoding.c:2192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-2192)
@@ -6839,7 +6839,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCharEncFirstLine ( xmlCharEncodingHandler * hand
 **Call shape [`xmlCharEncFirstLine`](../document.lm2#L108798):**
 
 ```lm2
-document\xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
+document.xml\libxml2\xmlCharEncFirstLine(input_handler input_out input_in)
 ```
 
 **C implementation:** [encoding.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1777)
@@ -6873,7 +6873,7 @@ XMLPUBFUN int xmlCharEncInFunc ( xmlCharEncodingHandler * handler , struct _xmlB
 **Call shape [`xmlCharEncInFunc`](../document.lm2#L108812):**
 
 ```lm2
-document\xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
+document.xml\libxml2\xmlCharEncInFunc(input_handler input_out input_in)
 ```
 
 **C implementation:** [encoding.c:1893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-1893)
@@ -6911,7 +6911,7 @@ XMLPUBFUN xmlParserErrors xmlCharEncNewCustomHandler ( const char * name , xmlCh
 **Call shape [`xmlCharEncNewCustomHandler`](../document.lm2#L106395):**
 
 ```lm2
-document\xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
+document.xml\libxml2\xmlCharEncNewCustomHandler(input_name input_input input_output input_ctxtDtor input_inputCtxt input_outputCtxt input_out)
 ```
 
 **C implementation:** [encoding.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-766)
@@ -6945,7 +6945,7 @@ XMLPUBFUN int xmlCharEncOutFunc ( xmlCharEncodingHandler * handler , struct _xml
 **Call shape [`xmlCharEncOutFunc`](../document.lm2#L108821):**
 
 ```lm2
-document\xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
+document.xml\libxml2\xmlCharEncOutFunc(input_handler input_out input_in)
 ```
 
 <details>
@@ -6989,7 +6989,7 @@ XMLPUBFUN int xmlCharInRange ( unsigned int val , const xmlChRangeGroup * group 
 **Call shape [`xmlCharInRange`](../document.lm2#L114080):**
 
 ```lm2
-document\xml\libxml2\xmlCharInRange(input_val input_group)
+document.xml\libxml2\xmlCharInRange(input_val input_group)
 ```
 
 <details>
@@ -7029,7 +7029,7 @@ XMLPUBFUN xmlChar * xmlCharStrdup ( const char * cur )
 **Call shape [`xmlCharStrdup`](../document.lm2#L105431):**
 
 ```lm2
-document\xml\libxml2\xmlCharStrdup(input_cur)
+document.xml\libxml2\xmlCharStrdup(input_cur)
 ```
 
 <a id="worked-capi_6308e3c5fe1dee6c"></a>
@@ -7038,7 +7038,7 @@ document\xml\libxml2\xmlCharStrdup(input_cur)
 Save the address returned by `xmlCharStrdup` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlChar document\xml\libxml2\xmlCharStrdup(cur)
+address :@document.xml\libxml2\xmlChar document.xml\libxml2\xmlCharStrdup(cur)
 hasAddress :int (address != 0)
 ```
 
@@ -7074,7 +7074,7 @@ XMLPUBFUN xmlChar * xmlCharStrndup ( const char * cur , int len )
 **Call shape [`xmlCharStrndup`](../document.lm2#L106073):**
 
 ```lm2
-document\xml\libxml2\xmlCharStrndup(input_cur input_len)
+document.xml\libxml2\xmlCharStrndup(input_cur input_len)
 ```
 
 **C implementation:** [xmlstring.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-89)
@@ -7107,7 +7107,7 @@ a directory, 1 otherwise.
 **Call shape [`xmlCheckFilename`](../document.lm2#L105601):**
 
 ```lm2
-document\xml\libxml2\xmlCheckFilename(input_path)
+document.xml\libxml2\xmlCheckFilename(input_path)
 ```
 
 <a id="worked-capi_bb182d0fdc95d7f7"></a>
@@ -7118,9 +7118,9 @@ Collect the inputs of `xmlCheckFilename` in one method description.
 ```lm2
 ReadXmlCheckFilename:
     const: path :@char
-    return: document\xml\libxml2\XML_DEPRECATED_int
+    return: document.xml\libxml2\XML_DEPRECATED_int
     run:
-        return: document\xml\libxml2\xmlCheckFilename(path)
+        return: document.xml\libxml2\xmlCheckFilename(path)
 ```
 
 Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -7160,7 +7160,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserInput * xmlCheckHTTPInput ( xmlParserCtxt * ct
 **Call shape [`xmlCheckHTTPInput`](../document.lm2#L111745):**
 
 ```lm2
-document\xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
+document.xml\libxml2\xmlCheckHTTPInput(input_ctxt input_ret)
 ```
 
 **C implementation:** [parserInternals.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2415)
@@ -7192,7 +7192,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCheckLanguageID ( const xmlChar * lang )
 **Call shape [`xmlCheckLanguageID`](../document.lm2#L115061):**
 
 ```lm2
-document\xml\libxml2\xmlCheckLanguageID(input_lang)
+document.xml\libxml2\xmlCheckLanguageID(input_lang)
 ```
 
 <details>
@@ -7282,7 +7282,7 @@ situation. Don't call any library functions in this case.
 **Call shape [`xmlCheckThreadLocalStorage`](../document.lm2#L114440):**
 
 ```lm2
-document\xml\libxml2\xmlCheckThreadLocalStorage()
+document.xml\libxml2\xmlCheckThreadLocalStorage()
 ```
 
 <details>
@@ -7326,7 +7326,7 @@ XMLPUBFUN int xmlCheckUTF8 ( const unsigned char * utf )
 **Call shape [`xmlCheckUTF8`](../document.lm2#L105659):**
 
 ```lm2
-document\xml\libxml2\xmlCheckUTF8(input_utf)
+document.xml\libxml2\xmlCheckUTF8(input_utf)
 ```
 
 **C implementation:** [xmlstring.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-881)
@@ -7356,7 +7356,7 @@ XMLPUBFUN void xmlCheckVersion ( int version )
 **Call shape [`xmlCheckVersion`](../document.lm2#L105833):**
 
 ```lm2
-document\xml\libxml2\xmlCheckVersion(input_version)
+document.xml\libxml2\xmlCheckVersion(input_version)
 ```
 
 **C implementation:** [parserInternals.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-72)
@@ -7389,7 +7389,7 @@ invalid.
 **Call shape [`xmlChildElementCount`](../document.lm2#L116357):**
 
 ```lm2
-document\xml\libxml2\xmlChildElementCount(input_parent)
+document.xml\libxml2\xmlChildElementCount(input_parent)
 ```
 
 <details>
@@ -7428,7 +7428,7 @@ XML_DEPRECATED XMLPUBFUN void xmlCleanupCharEncodingHandlers ( void )
 **Call shape [`xmlCleanupCharEncodingHandlers`](../document.lm2#L114338):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupCharEncodingHandlers()
+document.xml\libxml2\xmlCleanupCharEncodingHandlers()
 ```
 
 <details>
@@ -7468,7 +7468,7 @@ XML_DEPRECATED XMLPUBFUN void xmlCleanupEncodingAliases ( void )
 **Call shape [`xmlCleanupEncodingAliases`](../document.lm2#L114344):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupEncodingAliases()
+document.xml\libxml2\xmlCleanupEncodingAliases()
 ```
 
 <details>
@@ -7504,7 +7504,7 @@ XML_DEPRECATED XMLPUBFUN void xmlCleanupGlobals ( void )
 **Call shape [`xmlCleanupGlobals`](../document.lm2#L114349):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupGlobals()
+document.xml\libxml2\xmlCleanupGlobals()
 ```
 
 <details>
@@ -7542,7 +7542,7 @@ XMLPUBFUN void xmlCleanupInputCallbacks ( void )
 **Call shape [`xmlCleanupInputCallbacks`](../document.lm2#L114603):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupInputCallbacks()
+document.xml\libxml2\xmlCleanupInputCallbacks()
 ```
 
 <details>
@@ -7580,7 +7580,7 @@ XML_DEPRECATED XMLPUBFUN void xmlCleanupMemory ( void )
 **Call shape [`xmlCleanupMemory`](../document.lm2#L114355):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupMemory()
+document.xml\libxml2\xmlCleanupMemory()
 ```
 
 <details>
@@ -7618,7 +7618,7 @@ XMLPUBFUN void xmlCleanupOutputCallbacks ( void )
 **Call shape [`xmlCleanupOutputCallbacks`](../document.lm2#L114609):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupOutputCallbacks()
+document.xml\libxml2\xmlCleanupOutputCallbacks()
 ```
 
 <details>
@@ -7654,7 +7654,7 @@ XMLPUBFUN void xmlCleanupParser ( void )
 **Call shape [`xmlCleanupParser`](../document.lm2#L114615):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupParser()
+document.xml\libxml2\xmlCleanupParser()
 ```
 
 <details>
@@ -7709,7 +7709,7 @@ XML_DEPRECATED XMLPUBFUN void xmlCleanupThreads ( void )
 **Call shape [`xmlCleanupThreads`](../document.lm2#L114360):**
 
 ```lm2
-document\xml\libxml2\xmlCleanupThreads()
+document.xml\libxml2\xmlCleanupThreads()
 ```
 
 <details>
@@ -7751,7 +7751,7 @@ XML_DEPRECATED XMLPUBFUN void xmlClearNodeInfoSeq ( xmlParserNodeInfoSeq * seq )
 **Call shape [`xmlClearNodeInfoSeq`](../document.lm2#L117018):**
 
 ```lm2
-document\xml\libxml2\xmlClearNodeInfoSeq(input_seq)
+document.xml\libxml2\xmlClearNodeInfoSeq(input_seq)
 ```
 
 <details>
@@ -7790,7 +7790,7 @@ XML_DEPRECATED XMLPUBFUN void xmlClearParserCtxt ( xmlParserCtxt * ctxt )
 **Call shape [`xmlClearParserCtxt`](../document.lm2#L116543):**
 
 ```lm2
-document\xml\libxml2\xmlClearParserCtxt(input_ctxt)
+document.xml\libxml2\xmlClearParserCtxt(input_ctxt)
 ```
 
 <details>
@@ -7829,7 +7829,7 @@ XML_DEPRECATED XMLPUBFUN int xmlConvertSGMLCatalog ( xmlCatalog * catal )
 **Call shape [`xmlConvertSGMLCatalog`](../document.lm2#L115732):**
 
 ```lm2
-document\xml\libxml2\xmlConvertSGMLCatalog(input_catal)
+document.xml\libxml2\xmlConvertSGMLCatalog(input_catal)
 ```
 
 <details>
@@ -7868,7 +7868,7 @@ XML_DEPRECATED XMLPUBFUN xmlAttributeTable * xmlCopyAttributeTable ( xmlAttribut
 **Call shape [`xmlCopyAttributeTable`](../document.lm2#L115612):**
 
 ```lm2
-document\xml\libxml2\xmlCopyAttributeTable(input_table)
+document.xml\libxml2\xmlCopyAttributeTable(input_table)
 ```
 
 <details>
@@ -7907,7 +7907,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCopyChar ( int len , xmlChar * out , int val )
 **Call shape [`xmlCopyChar`](../document.lm2#L106590):**
 
 ```lm2
-document\xml\libxml2\xmlCopyChar(input_len input_out input_val)
+document.xml\libxml2\xmlCopyChar(input_len input_out input_val)
 ```
 
 **C implementation:** [parserInternals.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1129)
@@ -7940,7 +7940,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCopyCharMultiByte ( xmlChar * out , int val )
 **Call shape [`xmlCopyCharMultiByte`](../document.lm2#L108835):**
 
 ```lm2
-document\xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
+document.xml\libxml2\xmlCopyCharMultiByte(input_out input_val)
 ```
 
 <details>
@@ -7981,7 +7981,7 @@ failed.
 **Call shape [`xmlCopyDoc`](../document.lm2#L109072):**
 
 ```lm2
-document\xml\libxml2\xmlCopyDoc(input_doc input_recursive)
+document.xml\libxml2\xmlCopyDoc(input_doc input_recursive)
 ```
 
 **C implementation:** [tree.c:4318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4318)
@@ -8014,7 +8014,7 @@ XML_DEPRECATED XMLPUBFUN xmlElementContent * xmlCopyDocElementContent ( xmlDoc *
 **Call shape [`xmlCopyDocElementContent`](../document.lm2#L109476):**
 
 ```lm2
-document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
+document.xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
 ```
 
 <details>
@@ -8053,7 +8053,7 @@ XMLPUBFUN xmlDtd * xmlCopyDtd ( xmlDtd * dtd )
 **Call shape [`xmlCopyDtd`](../document.lm2#L115911):**
 
 ```lm2
-document\xml\libxml2\xmlCopyDtd(input_dtd)
+document.xml\libxml2\xmlCopyDtd(input_dtd)
 ```
 
 **C implementation:** [tree.c:4211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4211)
@@ -8085,7 +8085,7 @@ XML_DEPRECATED XMLPUBFUN xmlElementContent * xmlCopyElementContent ( xmlElementC
 **Call shape [`xmlCopyElementContent`](../document.lm2#L115923):**
 
 ```lm2
-document\xml\libxml2\xmlCopyElementContent(input_content)
+document.xml\libxml2\xmlCopyElementContent(input_content)
 ```
 
 <details>
@@ -8124,7 +8124,7 @@ XML_DEPRECATED XMLPUBFUN xmlElementTable * xmlCopyElementTable ( xmlElementTable
 **Call shape [`xmlCopyElementTable`](../document.lm2#L115956):**
 
 ```lm2
-document\xml\libxml2\xmlCopyElementTable(input_table)
+document.xml\libxml2\xmlCopyElementTable(input_table)
 ```
 
 <details>
@@ -8163,7 +8163,7 @@ XML_DEPRECATED XMLPUBFUN xmlEntitiesTable * xmlCopyEntitiesTable ( xmlEntitiesTa
 **Call shape [`xmlCopyEntitiesTable`](../document.lm2#L115978):**
 
 ```lm2
-document\xml\libxml2\xmlCopyEntitiesTable(input_table)
+document.xml\libxml2\xmlCopyEntitiesTable(input_table)
 ```
 
 <details>
@@ -8203,7 +8203,7 @@ of error.
 **Call shape [`xmlCopyEnumeration`](../document.lm2#L116000):**
 
 ```lm2
-document\xml\libxml2\xmlCopyEnumeration(input_cur)
+document.xml\libxml2\xmlCopyEnumeration(input_cur)
 ```
 
 <a id="worked-capi_924af4708d558290"></a>
@@ -8212,7 +8212,7 @@ document\xml\libxml2\xmlCopyEnumeration(input_cur)
 Save the address returned by `xmlCopyEnumeration` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration document\xml\libxml2\xmlCopyEnumeration(cur)
+address :@document.xml\libxml2\XML_DEPRECATED_xmlEnumeration document.xml\libxml2\xmlCopyEnumeration(cur)
 hasAddress :int (address != 0)
 ```
 
@@ -8255,7 +8255,7 @@ XMLPUBFUN int xmlCopyError ( const xmlError * from , xmlError * to )
 **Call shape [`xmlCopyError`](../document.lm2#L107922):**
 
 ```lm2
-document\xml\libxml2\xmlCopyError(input_from input_to)
+document.xml\libxml2\xmlCopyError(input_from input_to)
 ```
 
 **C implementation:** [error.c:990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-990)
@@ -8288,7 +8288,7 @@ failed.
 **Call shape [`xmlCopyNamespace`](../document.lm2#L116402):**
 
 ```lm2
-document\xml\libxml2\xmlCopyNamespace(input_cur)
+document.xml\libxml2\xmlCopyNamespace(input_cur)
 ```
 
 **C implementation:** [tree.c:3616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3616)
@@ -8321,7 +8321,7 @@ allocation failed.
 **Call shape [`xmlCopyNamespaceList`](../document.lm2#L116409):**
 
 ```lm2
-document\xml\libxml2\xmlCopyNamespaceList(input_cur)
+document.xml\libxml2\xmlCopyNamespaceList(input_cur)
 ```
 
 **C implementation:** [tree.c:3638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3638)
@@ -8354,7 +8354,7 @@ XMLPUBFUN xmlNode * xmlCopyNode ( xmlNode * node , int recursive )
 **Call shape [`xmlCopyNode`](../document.lm2#L110565):**
 
 ```lm2
-document\xml\libxml2\xmlCopyNode(input_node input_recursive)
+document.xml\libxml2\xmlCopyNode(input_node input_recursive)
 ```
 
 <details>
@@ -8402,7 +8402,7 @@ allocation failed.
 **Call shape [`xmlCopyNodeList`](../document.lm2#L116281):**
 
 ```lm2
-document\xml\libxml2\xmlCopyNodeList(input_node)
+document.xml\libxml2\xmlCopyNodeList(input_node)
 ```
 
 <details>
@@ -8441,7 +8441,7 @@ XML_DEPRECATED XMLPUBFUN xmlNotationTable * xmlCopyNotationTable ( xmlNotationTa
 **Call shape [`xmlCopyNotationTable`](../document.lm2#L116390):**
 
 ```lm2
-document\xml\libxml2\xmlCopyNotationTable(input_table)
+document.xml\libxml2\xmlCopyNotationTable(input_table)
 ```
 
 <details>
@@ -8482,7 +8482,7 @@ failed.
 **Call shape [`xmlCopyProp`](../document.lm2#L110763):**
 
 ```lm2
-document\xml\libxml2\xmlCopyProp(input_target input_cur)
+document.xml\libxml2\xmlCopyProp(input_target input_cur)
 ```
 
 **C implementation:** [tree.c:3792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3792)
@@ -8516,7 +8516,7 @@ allocation failed.
 **Call shape [`xmlCopyPropList`](../document.lm2#L110772):**
 
 ```lm2
-document\xml\libxml2\xmlCopyPropList(input_target input_cur)
+document.xml\libxml2\xmlCopyPropList(input_target input_cur)
 ```
 
 **C implementation:** [tree.c:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3807)
@@ -8553,7 +8553,7 @@ xmlParserErrors error code.
 **Call shape [`xmlCreateCharEncodingHandler`](../document.lm2#L106415):**
 
 ```lm2
-document\xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
+document.xml\libxml2\xmlCreateCharEncodingHandler(input_name input_flags input_impl input_implCtxt input_out)
 ```
 
 <details>
@@ -8605,7 +8605,7 @@ XMLPUBFUN xmlParserCtxt * xmlCreateDocParserCtxt ( const xmlChar * cur )
 **Call shape [`xmlCreateDocParserCtxt`](../document.lm2#L115050):**
 
 ```lm2
-document\xml\libxml2\xmlCreateDocParserCtxt(input_cur)
+document.xml\libxml2\xmlCreateDocParserCtxt(input_cur)
 ```
 
 **C implementation:** [parser.c:12934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12934)
@@ -8635,7 +8635,7 @@ XML_DEPRECATED XMLPUBFUN xmlEntitiesTable * xmlCreateEntitiesTable ( void )
 **Call shape [`xmlCreateEntitiesTable`](../document.lm2#L114498):**
 
 ```lm2
-document\xml\libxml2\xmlCreateEntitiesTable()
+document.xml\libxml2\xmlCreateEntitiesTable()
 ```
 
 <details>
@@ -8676,7 +8676,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserCtxt * xmlCreateEntityParserCtxt ( const xmlCh
 **Call shape [`xmlCreateEntityParserCtxt`](../document.lm2#L114988):**
 
 ```lm2
-document\xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
+document.xml\libxml2\xmlCreateEntityParserCtxt(input_URL input_ID input_base)
 ```
 
 <details>
@@ -8716,7 +8716,7 @@ of error.
 **Call shape [`xmlCreateEnumeration`](../document.lm2#L115084):**
 
 ```lm2
-document\xml\libxml2\xmlCreateEnumeration(input_name)
+document.xml\libxml2\xmlCreateEnumeration(input_name)
 ```
 
 <details>
@@ -8757,7 +8757,7 @@ XMLPUBFUN xmlParserCtxt * xmlCreateFileParserCtxt ( const char * filename )
 **Call shape [`xmlCreateFileParserCtxt`](../document.lm2#L105555):**
 
 ```lm2
-document\xml\libxml2\xmlCreateFileParserCtxt(input_filename)
+document.xml\libxml2\xmlCreateFileParserCtxt(input_filename)
 ```
 
 <details>
@@ -8805,7 +8805,7 @@ XMLPUBFUN xmlParserCtxt * xmlCreateIOParserCtxt ( xmlSAXHandler * sax , void * u
 **Call shape [`xmlCreateIOParserCtxt`](../document.lm2#L112374):**
 
 ```lm2
-document\xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
+document.xml\libxml2\xmlCreateIOParserCtxt(input_sax input_user_data input_ioread input_ioclose input_ioctx input_enc)
 ```
 
 <details>
@@ -8849,7 +8849,7 @@ arguments are invalid or a memory allocation failed.
 **Call shape [`xmlCreateIntSubset`](../document.lm2#L109329):**
 
 ```lm2
-document\xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
+document.xml\libxml2\xmlCreateIntSubset(input_doc input_name input_publicId input_systemId)
 ```
 
 <details>
@@ -8894,7 +8894,7 @@ XMLPUBFUN xmlParserCtxt * xmlCreateMemoryParserCtxt ( const char * buffer , int 
 **Call shape [`xmlCreateMemoryParserCtxt`](../document.lm2#L106060):**
 
 ```lm2
-document\xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
+document.xml\libxml2\xmlCreateMemoryParserCtxt(input_buffer input_size)
 ```
 
 **C implementation:** [parser.c:12737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-12737)
@@ -8931,7 +8931,7 @@ failed.
 **Call shape [`xmlCreatePushParserCtxt`](../document.lm2#L112352):**
 
 ```lm2
-document\xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
+document.xml\libxml2\xmlCreatePushParserCtxt(input_sax input_user_data input_chunk input_size input_filename)
 ```
 
 <details>
@@ -8977,7 +8977,7 @@ XMLPUBFUN xmlURI * xmlCreateURI ( void )
 **Call shape [`xmlCreateURI`](../document.lm2#L114579):**
 
 ```lm2
-document\xml\libxml2\xmlCreateURI()
+document.xml\libxml2\xmlCreateURI()
 ```
 
 **C implementation:** [uri.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1058)
@@ -9010,7 +9010,7 @@ XMLPUBFUN xmlParserCtxt * xmlCreateURLParserCtxt ( const char * filename , int o
 **Call shape [`xmlCreateURLParserCtxt`](../document.lm2#L106098):**
 
 ```lm2
-document\xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
+document.xml\libxml2\xmlCreateURLParserCtxt(input_filename input_options)
 ```
 
 <details>
@@ -9047,7 +9047,7 @@ XMLPUBFUN void xmlCtxtErrMemory ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtErrMemory`](../document.lm2#L116940):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtErrMemory(input_ctxt)
+document.xml\libxml2\xmlCtxtErrMemory(input_ctxt)
 ```
 
 <details>
@@ -9084,7 +9084,7 @@ XMLPUBFUN void * xmlCtxtGetCatalogs ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetCatalogs`](../document.lm2#L116718):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
+document.xml\libxml2\xmlCtxtGetCatalogs(input_ctxt)
 ```
 
 <details>
@@ -9122,7 +9122,7 @@ from the actual encoding.
 **Call shape [`xmlCtxtGetDeclaredEncoding`](../document.lm2#L116855):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
+document.xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
 ```
 
 <details>
@@ -9159,7 +9159,7 @@ XMLPUBFUN xmlDict * xmlCtxtGetDict ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetDict`](../document.lm2#L116871):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetDict(input_ctxt)
+document.xml\libxml2\xmlCtxtGetDict(input_ctxt)
 ```
 
 <details>
@@ -9201,7 +9201,7 @@ XMLPUBFUN int xmlCtxtGetDocTypeDecl ( xmlParserCtxt * ctxt , const xmlChar * * n
 **Call shape [`xmlCtxtGetDocTypeDecl`](../document.lm2#L111529):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
+document.xml\libxml2\xmlCtxtGetDocTypeDecl(input_ctxt input_name input_systemId input_publicId)
 ```
 
 <details>
@@ -9242,7 +9242,7 @@ context's document to NULL.
 **Call shape [`xmlCtxtGetDocument`](../document.lm2#L116882):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetDocument(input_ctxt)
+document.xml\libxml2\xmlCtxtGetDocument(input_ctxt)
 ```
 
 <details>
@@ -9286,7 +9286,7 @@ XMLPUBFUN int xmlCtxtGetInputPosition ( xmlParserCtxt * ctxt , int inputIndex , 
 **Call shape [`xmlCtxtGetInputPosition`](../document.lm2#L111275):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
+document.xml\libxml2\xmlCtxtGetInputPosition(input_ctxt input_inputIndex input_filname input_line input_col input_bytePos)
 ```
 
 <details>
@@ -9339,7 +9339,7 @@ XMLPUBFUN int xmlCtxtGetInputWindow ( xmlParserCtxt * ctxt , int inputIndex , co
 **Call shape [`xmlCtxtGetInputWindow`](../document.lm2#L111294):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
+document.xml\libxml2\xmlCtxtGetInputWindow(input_ctxt input_inputIndex input_startOut input_sizeInOut input_offsetOut)
 ```
 
 <details>
@@ -9386,7 +9386,7 @@ XMLPUBFUN const xmlError * xmlCtxtGetLastError ( void * ctx )
 **Call shape [`xmlCtxtGetLastError`](../document.lm2#L114833):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetLastError(input_ctx)
+document.xml\libxml2\xmlCtxtGetLastError(input_ctx)
 ```
 
 <details>
@@ -9428,7 +9428,7 @@ XMLPUBFUN xmlNode * xmlCtxtGetNode ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetNode`](../document.lm2#L116893):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetNode(input_ctxt)
+document.xml\libxml2\xmlCtxtGetNode(input_ctxt)
 ```
 
 <details>
@@ -9474,7 +9474,7 @@ XMLPUBFUN int xmlCtxtGetOptions ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetOptions`](../document.lm2#L116668):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetOptions(input_ctxt)
+document.xml\libxml2\xmlCtxtGetOptions(input_ctxt)
 ```
 
 <details>
@@ -9511,7 +9511,7 @@ XMLPUBFUN void * xmlCtxtGetPrivate ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetPrivate`](../document.lm2#L116724):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
+document.xml\libxml2\xmlCtxtGetPrivate(input_ctxt)
 ```
 
 <details>
@@ -9549,7 +9549,7 @@ be freed. Handlers can be updated.
 **Call shape [`xmlCtxtGetSaxHandler`](../document.lm2#L116921):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
+document.xml\libxml2\xmlCtxtGetSaxHandler(input_ctxt)
 ```
 
 <details>
@@ -9586,7 +9586,7 @@ XMLPUBFUN int xmlCtxtGetStandalone ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetStandalone`](../document.lm2#L116674):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
+document.xml\libxml2\xmlCtxtGetStandalone(input_ctxt)
 ```
 
 <details>
@@ -9625,7 +9625,7 @@ XMLPUBFUN xmlParserStatus xmlCtxtGetStatus ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetStatus`](../document.lm2#L116977):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetStatus(input_ctxt)
+document.xml\libxml2\xmlCtxtGetStatus(input_ctxt)
 ```
 
 <details>
@@ -9664,7 +9664,7 @@ XMLPUBFUN void * xmlCtxtGetUserData ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetUserData`](../document.lm2#L116731):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetUserData(input_ctxt)
+document.xml\libxml2\xmlCtxtGetUserData(input_ctxt)
 ```
 
 <details>
@@ -9704,7 +9704,7 @@ XMLPUBFUN xmlValidCtxt * xmlCtxtGetValidCtxt ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetValidCtxt`](../document.lm2#L116931):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
+document.xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
 ```
 
 <details>
@@ -9741,7 +9741,7 @@ XMLPUBFUN const xmlChar * xmlCtxtGetVersion ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtGetVersion`](../document.lm2#L116861):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtGetVersion(input_ctxt)
+document.xml\libxml2\xmlCtxtGetVersion(input_ctxt)
 ```
 
 <details>
@@ -9778,7 +9778,7 @@ XMLPUBFUN int xmlCtxtIsHtml ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtIsHtml`](../document.lm2#L116680):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtIsHtml(input_ctxt)
+document.xml\libxml2\xmlCtxtIsHtml(input_ctxt)
 ```
 
 <details>
@@ -9817,7 +9817,7 @@ XMLPUBFUN int xmlCtxtIsInSubset ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtIsInSubset`](../document.lm2#L116687):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
+document.xml\libxml2\xmlCtxtIsInSubset(input_ctxt)
 ```
 
 <details>
@@ -9864,7 +9864,7 @@ XMLPUBFUN int xmlCtxtIsStopped ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtIsStopped`](../document.lm2#L116694):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtIsStopped(input_ctxt)
+document.xml\libxml2\xmlCtxtIsStopped(input_ctxt)
 ```
 
 <details>
@@ -9909,7 +9909,7 @@ XMLPUBFUN xmlNode * xmlCtxtParseContent ( xmlParserCtxt * ctxt , xmlParserInput 
 **Call shape [`xmlCtxtParseContent`](../document.lm2#L111812):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
+document.xml\libxml2\xmlCtxtParseContent(input_ctxt input_input input_node input_hasTextDecl)
 ```
 
 <details>
@@ -9954,7 +9954,7 @@ XMLPUBFUN xmlDoc * xmlCtxtParseDocument ( xmlParserCtxt * ctxt , xmlParserInput 
 **Call shape [`xmlCtxtParseDocument`](../document.lm2#L111732):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
+document.xml\libxml2\xmlCtxtParseDocument(input_ctxt input_input)
 ```
 
 <details>
@@ -9997,7 +9997,7 @@ XMLPUBFUN xmlDtd * xmlCtxtParseDtd ( xmlParserCtxt * ctxt , xmlParserInput * inp
 **Call shape [`xmlCtxtParseDtd`](../document.lm2#L111778):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
+document.xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
 ```
 
 <details>
@@ -10039,7 +10039,7 @@ XMLPUBFUN xmlParserInput * xmlCtxtPopInput ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtPopInput`](../document.lm2#L116904):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtPopInput(input_ctxt)
+document.xml\libxml2\xmlCtxtPopInput(input_ctxt)
 ```
 
 **C implementation:** [parser.c:1996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-1996)
@@ -10072,7 +10072,7 @@ XMLPUBFUN int xmlCtxtPushInput ( xmlParserCtxt * ctxt , xmlParserInput * input )
 **Call shape [`xmlCtxtPushInput`](../document.lm2#L111719):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
+document.xml\libxml2\xmlCtxtPushInput(input_ctxt input_input)
 ```
 
 **C implementation:** [parser.c:1928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-1928)
@@ -10108,7 +10108,7 @@ XMLPUBFUN xmlDoc * xmlCtxtReadDoc ( xmlParserCtxt * ctxt , const xmlChar * cur ,
 **Call shape [`xmlCtxtReadDoc`](../document.lm2#L111366):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
+document.xml\libxml2\xmlCtxtReadDoc(input_ctxt input_cur input_URL input_encoding input_options)
 ```
 
 <details>
@@ -10152,7 +10152,7 @@ XMLPUBFUN xmlDoc * xmlCtxtReadFd ( xmlParserCtxt * ctxt , int fd , const char * 
 **Call shape [`xmlCtxtReadFd`](../document.lm2#L111254):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
+document.xml\libxml2\xmlCtxtReadFd(input_ctxt input_fd input_URL input_encoding input_options)
 ```
 
 <details>
@@ -10198,7 +10198,7 @@ XMLPUBFUN xmlDoc * xmlCtxtReadFile ( xmlParserCtxt * ctxt , const char * filenam
 **Call shape [`xmlCtxtReadFile`](../document.lm2#L111109):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
+document.xml\libxml2\xmlCtxtReadFile(input_ctxt input_filename input_encoding input_options)
 ```
 
 **C implementation:** [parser.c:13632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13632)
@@ -10236,7 +10236,7 @@ XMLPUBFUN xmlDoc * xmlCtxtReadIO ( xmlParserCtxt * ctxt , xmlInputReadCallback i
 **Call shape [`xmlCtxtReadIO`](../document.lm2#L111890):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.xml\libxml2\xmlCtxtReadIO(input_ctxt input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 <details>
@@ -10281,7 +10281,7 @@ XMLPUBFUN xmlDoc * xmlCtxtReadMemory ( xmlParserCtxt * ctxt , const char * buffe
 **Call shape [`xmlCtxtReadMemory`](../document.lm2#L111149):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
+document.xml\libxml2\xmlCtxtReadMemory(input_ctxt input_buffer input_size input_URL input_encoding input_options)
 ```
 
 <details>
@@ -10319,7 +10319,7 @@ XMLPUBFUN void xmlCtxtReset ( xmlParserCtxt * ctxt )
 **Call shape [`xmlCtxtReset`](../document.lm2#L116946):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtReset(input_ctxt)
+document.xml\libxml2\xmlCtxtReset(input_ctxt)
 ```
 
 **C implementation:** [parser.c:13035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13035)
@@ -10349,7 +10349,7 @@ XMLPUBFUN void xmlCtxtResetLastError ( void * ctx )
 **Call shape [`xmlCtxtResetLastError`](../document.lm2#L114842):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtResetLastError(input_ctx)
+document.xml\libxml2\xmlCtxtResetLastError(input_ctx)
 ```
 
 **C implementation:** [parserInternals.c:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-159)
@@ -10385,7 +10385,7 @@ XMLPUBFUN int xmlCtxtResetPush ( xmlParserCtxt * ctxt , const char * chunk , int
 **Call shape [`xmlCtxtResetPush`](../document.lm2#L111128):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
+document.xml\libxml2\xmlCtxtResetPush(input_ctxt input_chunk input_size input_filename input_encoding)
 ```
 
 **C implementation:** [parser.c:13142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-13142)
@@ -10416,7 +10416,7 @@ XMLPUBFUN void xmlCtxtSetCatalogs ( xmlParserCtxt * ctxt , void * catalogs )
 **Call shape [`xmlCtxtSetCatalogs`](../document.lm2#L111306):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
+document.xml\libxml2\xmlCtxtSetCatalogs(input_ctxt input_catalogs)
 ```
 
 <details>
@@ -10455,7 +10455,7 @@ XMLPUBFUN void xmlCtxtSetCharEncConvImpl ( xmlParserCtxt * ctxt , xmlCharEncConv
 **Call shape [`xmlCtxtSetCharEncConvImpl`](../document.lm2#L111852):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
+document.xml\libxml2\xmlCtxtSetCharEncConvImpl(input_ctxt input_impl input_vctxt)
 ```
 
 <details>
@@ -10496,7 +10496,7 @@ XMLPUBFUN void xmlCtxtSetDict ( xmlParserCtxt * ctxt , xmlDict * )
 **Call shape [`xmlCtxtSetDict`](../document.lm2#L111634):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
+document.xml\libxml2\xmlCtxtSetDict(input_ctxt input_arg2)
 ```
 
 <details>
@@ -10535,7 +10535,7 @@ XMLPUBFUN void xmlCtxtSetErrorHandler ( xmlParserCtxt * ctxt , xmlStructuredErro
 **Call shape [`xmlCtxtSetErrorHandler`](../document.lm2#L111919):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
+document.xml\libxml2\xmlCtxtSetErrorHandler(input_ctxt input_handler input_data)
 ```
 
 <details>
@@ -10587,7 +10587,7 @@ XMLPUBFUN void xmlCtxtSetMaxAmplification ( xmlParserCtxt * ctxt , unsigned maxA
 **Call shape [`xmlCtxtSetMaxAmplification`](../document.lm2#L111838):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
+document.xml\libxml2\xmlCtxtSetMaxAmplification(input_ctxt input_maxAmpl)
 ```
 
 <details>
@@ -10630,7 +10630,7 @@ in case of error.
 **Call shape [`xmlCtxtSetOptions`](../document.lm2#L111227):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
+document.xml\libxml2\xmlCtxtSetOptions(input_ctxt input_options)
 ```
 
 <details>
@@ -10670,7 +10670,7 @@ XMLPUBFUN void xmlCtxtSetPrivate ( xmlParserCtxt * ctxt , void * priv )
 **Call shape [`xmlCtxtSetPrivate`](../document.lm2#L111317):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
+document.xml\libxml2\xmlCtxtSetPrivate(input_ctxt input_priv)
 ```
 
 <details>
@@ -10709,7 +10709,7 @@ XMLPUBFUN void xmlCtxtSetResourceLoader ( xmlParserCtxt * ctxt , xmlResourceLoad
 **Call shape [`xmlCtxtSetResourceLoader`](../document.lm2#L111904):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
+document.xml\libxml2\xmlCtxtSetResourceLoader(input_ctxt input_loader input_vctxt)
 ```
 
 <details>
@@ -10752,7 +10752,7 @@ allocation failed.
 **Call shape [`xmlCtxtSetSaxHandler`](../document.lm2#L111499):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
+document.xml\libxml2\xmlCtxtSetSaxHandler(input_ctxt input_sax)
 ```
 
 <details>
@@ -10793,7 +10793,7 @@ in case of error.
 **Call shape [`xmlCtxtUseOptions`](../document.lm2#L111235):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
+document.xml\libxml2\xmlCtxtUseOptions(input_ctxt input_options)
 ```
 
 <details>
@@ -10845,7 +10845,7 @@ XMLPUBFUN int xmlCtxtValidateDocument ( xmlParserCtxt * ctxt , xmlDoc * doc )
 **Call shape [`xmlCtxtValidateDocument`](../document.lm2#L111648):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
+document.xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
 ```
 
 <details>
@@ -10891,7 +10891,7 @@ XMLPUBFUN int xmlCtxtValidateDtd ( xmlParserCtxt * ctxt , xmlDoc * doc , xmlDtd 
 **Call shape [`xmlCtxtValidateDtd`](../document.lm2#L111664):**
 
 ```lm2
-document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
+document.xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
 ```
 
 <details>
@@ -10933,7 +10933,7 @@ XML_DEPRECATED XMLPUBFUN int xmlCurrentChar ( xmlParserCtxt * ctxt , int * len )
 **Call shape [`xmlCurrentChar`](../document.lm2#L111513):**
 
 ```lm2
-document\xml\libxml2\xmlCurrentChar(input_ctxt input_len)
+document.xml\libxml2\xmlCurrentChar(input_ctxt input_len)
 ```
 
 <details>
@@ -10992,7 +10992,7 @@ XMLPUBFUN int xmlDOMWrapAdoptNode ( xmlDOMWrapCtxt * ctxt , xmlDoc * sourceDoc ,
 **Call shape [`xmlDOMWrapAdoptNode`](../document.lm2#L108951):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
+document.xml\libxml2\xmlDOMWrapAdoptNode(input_ctxt input_sourceDoc input_node input_destDoc input_destParent input_options)
 ```
 
 <details>
@@ -11048,7 +11048,7 @@ XMLPUBFUN int xmlDOMWrapCloneNode ( xmlDOMWrapCtxt * ctxt , xmlDoc * sourceDoc ,
 **Call shape [`xmlDOMWrapCloneNode`](../document.lm2#L108928):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
+document.xml\libxml2\xmlDOMWrapCloneNode(input_ctxt input_sourceDoc input_node input_clonedNode input_destDoc input_destParent input_deep input_options)
 ```
 
 **C implementation:** [tree.c:8154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-8154)
@@ -11078,7 +11078,7 @@ XMLPUBFUN void xmlDOMWrapFreeCtxt ( xmlDOMWrapCtxt * ctxt )
 **Call shape [`xmlDOMWrapFreeCtxt`](../document.lm2#L115785):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
+document.xml\libxml2\xmlDOMWrapFreeCtxt(input_ctxt)
 ```
 
 **C implementation:** [tree.c:6950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6950)
@@ -11108,7 +11108,7 @@ XMLPUBFUN xmlDOMWrapCtxt * xmlDOMWrapNewCtxt ( void )
 **Call shape [`xmlDOMWrapNewCtxt`](../document.lm2#L114528):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapNewCtxt()
+document.xml\libxml2\xmlDOMWrapNewCtxt()
 ```
 
 <details>
@@ -11147,7 +11147,7 @@ XMLPUBFUN int xmlDOMWrapReconcileNamespaces ( xmlDOMWrapCtxt * ctxt , xmlNode * 
 **Call shape [`xmlDOMWrapReconcileNamespaces`](../document.lm2#L108966):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
+document.xml\libxml2\xmlDOMWrapReconcileNamespaces(input_ctxt input_elem input_options)
 ```
 
 **C implementation:** [tree.c:7609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-7609)
@@ -11180,7 +11180,7 @@ XMLPUBFUN int xmlDOMWrapRemoveNode ( xmlDOMWrapCtxt * ctxt , xmlDoc * doc , xmlN
 **Call shape [`xmlDOMWrapRemoveNode`](../document.lm2#L108903):**
 
 ```lm2
-document\xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
+document.xml\libxml2\xmlDOMWrapRemoveNode(input_ctxt input_doc input_node input_options)
 ```
 
 **C implementation:** [tree.c:7095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-7095)
@@ -11213,7 +11213,7 @@ XMLPUBFUN int xmlDebugCheckDocument ( FILE * output , xmlDoc * doc )
 **Call shape [`xmlDebugCheckDocument`](../document.lm2#L106733):**
 
 ```lm2
-document\xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
+document.xml\libxml2\xmlDebugCheckDocument(input_output input_doc)
 ```
 
 <details>
@@ -11253,7 +11253,7 @@ XMLPUBFUN void xmlDebugDumpAttr ( FILE * output , xmlAttr * attr , int depth )
 **Call shape [`xmlDebugDumpAttr`](../document.lm2#L106669):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
+document.xml\libxml2\xmlDebugDumpAttr(input_output input_attr input_depth)
 ```
 
 **C implementation:** [debugXML.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1322)
@@ -11285,7 +11285,7 @@ XMLPUBFUN void xmlDebugDumpAttrList ( FILE * output , xmlAttr * attr , int depth
 **Call shape [`xmlDebugDumpAttrList`](../document.lm2#L106677):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
+document.xml\libxml2\xmlDebugDumpAttrList(input_output input_attr input_depth)
 ```
 
 **C implementation:** [debugXML.c:1360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1360)
@@ -11316,7 +11316,7 @@ XMLPUBFUN void xmlDebugDumpDTD ( FILE * output , xmlDtd * dtd )
 **Call shape [`xmlDebugDumpDTD`](../document.lm2#L106800):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
+document.xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
 ```
 
 **C implementation:** [debugXML.c:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1481)
@@ -11347,7 +11347,7 @@ XMLPUBFUN void xmlDebugDumpDocument ( FILE * output , xmlDoc * doc )
 **Call shape [`xmlDebugDumpDocument`](../document.lm2#L106744):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
+document.xml\libxml2\xmlDebugDumpDocument(input_output input_doc)
 ```
 
 **C implementation:** [debugXML.c:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1461)
@@ -11378,7 +11378,7 @@ XMLPUBFUN void xmlDebugDumpDocumentHead ( FILE * output , xmlDoc * doc )
 **Call shape [`xmlDebugDumpDocumentHead`](../document.lm2#L106751):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
+document.xml\libxml2\xmlDebugDumpDocumentHead(input_output input_doc)
 ```
 
 **C implementation:** [debugXML.c:1441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1441)
@@ -11409,7 +11409,7 @@ XMLPUBFUN void xmlDebugDumpEntities ( FILE * output , xmlDoc * doc )
 **Call shape [`xmlDebugDumpEntities`](../document.lm2#L106758):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
+document.xml\libxml2\xmlDebugDumpEntities(input_output input_doc)
 ```
 
 **C implementation:** [debugXML.c:1341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1341)
@@ -11441,7 +11441,7 @@ XMLPUBFUN void xmlDebugDumpNode ( FILE * output , xmlNode * node , int depth )
 **Call shape [`xmlDebugDumpNode`](../document.lm2#L106814):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
+document.xml\libxml2\xmlDebugDumpNode(input_output input_node input_depth)
 ```
 
 **C implementation:** [debugXML.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1400)
@@ -11473,7 +11473,7 @@ XMLPUBFUN void xmlDebugDumpNodeList ( FILE * output , xmlNode * node , int depth
 **Call shape [`xmlDebugDumpNodeList`](../document.lm2#L106822):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
+document.xml\libxml2\xmlDebugDumpNodeList(input_output input_node input_depth)
 ```
 
 **C implementation:** [debugXML.c:1421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1421)
@@ -11505,7 +11505,7 @@ XMLPUBFUN void xmlDebugDumpOneNode ( FILE * output , xmlNode * node , int depth 
 **Call shape [`xmlDebugDumpOneNode`](../document.lm2#L106830):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
+document.xml\libxml2\xmlDebugDumpOneNode(input_output input_node input_depth)
 ```
 
 **C implementation:** [debugXML.c:1380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1380)
@@ -11536,7 +11536,7 @@ XMLPUBFUN void xmlDebugDumpString ( FILE * output , const xmlChar * str )
 **Call shape [`xmlDebugDumpString`](../document.lm2#L106655):**
 
 ```lm2
-document\xml\libxml2\xmlDebugDumpString(input_output input_str)
+document.xml\libxml2\xmlDebugDumpString(input_output input_str)
 ```
 
 <details>
@@ -11573,7 +11573,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDefaultSAXHandlerInit ( void )
 **Call shape [`xmlDefaultSAXHandlerInit`](../document.lm2#L114366):**
 
 ```lm2
-document\xml\libxml2\xmlDefaultSAXHandlerInit()
+document.xml\libxml2\xmlDefaultSAXHandlerInit()
 ```
 
 <details>
@@ -11613,7 +11613,7 @@ XML_DEPRECATED XMLPUBFUN int xmlDelEncodingAlias ( const char * alias )
 **Call shape [`xmlDelEncodingAlias`](../document.lm2#L105409):**
 
 ```lm2
-document\xml\libxml2\xmlDelEncodingAlias(input_alias)
+document.xml\libxml2\xmlDelEncodingAlias(input_alias)
 ```
 
 <details>
@@ -11653,7 +11653,7 @@ XML_DEPRECATED XMLPUBFUN xmlDeregisterNodeFunc xmlDeregisterNodeDefault ( xmlDer
 **Call shape [`xmlDeregisterNodeDefault`](../document.lm2#L117957):**
 
 ```lm2
-document\xml\libxml2\xmlDeregisterNodeDefault(input_func)
+document.xml\libxml2\xmlDeregisterNodeDefault(input_func)
 ```
 
 <details>
@@ -11693,7 +11693,7 @@ XMLPUBFUN xmlCharEncoding xmlDetectCharEncoding ( const unsigned char * in , int
 **Call shape [`xmlDetectCharEncoding`](../document.lm2#L106496):**
 
 ```lm2
-document\xml\libxml2\xmlDetectCharEncoding(input_in input_len)
+document.xml\libxml2\xmlDetectCharEncoding(input_in input_len)
 ```
 
 <details>
@@ -11731,7 +11731,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDictCleanup ( void )
 **Call shape [`xmlDictCleanup`](../document.lm2#L114372):**
 
 ```lm2
-document\xml\libxml2\xmlDictCleanup()
+document.xml\libxml2\xmlDictCleanup()
 ```
 
 <details>
@@ -11771,7 +11771,7 @@ XMLPUBFUN xmlDict * xmlDictCreate ( void )
 **Call shape [`xmlDictCreate`](../document.lm2#L114538):**
 
 ```lm2
-document\xml\libxml2\xmlDictCreate()
+document.xml\libxml2\xmlDictCreate()
 ```
 
 <details>
@@ -11810,7 +11810,7 @@ XMLPUBFUN xmlDict * xmlDictCreateSub ( xmlDict * sub )
 **Call shape [`xmlDictCreateSub`](../document.lm2#L115836):**
 
 ```lm2
-document\xml\libxml2\xmlDictCreateSub(input_sub)
+document.xml\libxml2\xmlDictCreateSub(input_sub)
 ```
 
 **C implementation:** [dict.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-297)
@@ -11844,7 +11844,7 @@ XMLPUBFUN const xmlChar * xmlDictExists ( xmlDict * dict , const xmlChar * name 
 **Call shape [`xmlDictExists`](../document.lm2#L108996):**
 
 ```lm2
-document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
+document.xml\libxml2\xmlDictExists(input_dict input_name input_len)
 ```
 
 **C implementation:** [dict.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-869)
@@ -11874,7 +11874,7 @@ XMLPUBFUN void xmlDictFree ( xmlDict * dict )
 **Call shape [`xmlDictFree`](../document.lm2#L115824):**
 
 ```lm2
-document\xml\libxml2\xmlDictFree(input_dict)
+document.xml\libxml2\xmlDictFree(input_dict)
 ```
 
 **C implementation:** [dict.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-330)
@@ -11906,7 +11906,7 @@ XMLPUBFUN size_t xmlDictGetUsage ( xmlDict * dict )
 **Call shape [`xmlDictGetUsage`](../document.lm2#L115815):**
 
 ```lm2
-document\xml\libxml2\xmlDictGetUsage(input_dict)
+document.xml\libxml2\xmlDictGetUsage(input_dict)
 ```
 
 **C implementation:** [dict.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-430)
@@ -11941,7 +11941,7 @@ failed.
 **Call shape [`xmlDictLookup`](../document.lm2#L109005):**
 
 ```lm2
-document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
+document.xml\libxml2\xmlDictLookup(input_dict input_name input_len)
 ```
 
 <details>
@@ -11982,7 +11982,7 @@ XMLPUBFUN int xmlDictOwns ( xmlDict * dict , const xmlChar * str )
 **Call shape [`xmlDictOwns`](../document.lm2#L108980):**
 
 ```lm2
-document\xml\libxml2\xmlDictOwns(input_dict input_str)
+document.xml\libxml2\xmlDictOwns(input_dict input_str)
 ```
 
 **C implementation:** [dict.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-371)
@@ -12017,7 +12017,7 @@ failed.
 **Call shape [`xmlDictQLookup`](../document.lm2#L109020):**
 
 ```lm2
-document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
+document.xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
 ```
 
 **C implementation:** [dict.c:889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-889)
@@ -12049,7 +12049,7 @@ XMLPUBFUN int xmlDictReference ( xmlDict * dict )
 **Call shape [`xmlDictReference`](../document.lm2#L115797):**
 
 ```lm2
-document\xml\libxml2\xmlDictReference(input_dict)
+document.xml\libxml2\xmlDictReference(input_dict)
 ```
 
 **C implementation:** [dict.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-315)
@@ -12082,7 +12082,7 @@ XMLPUBFUN size_t xmlDictSetLimit ( xmlDict * dict , size_t limit )
 **Call shape [`xmlDictSetLimit`](../document.lm2#L109034):**
 
 ```lm2
-document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
+document.xml\libxml2\xmlDictSetLimit(input_dict input_limit)
 ```
 
 **C implementation:** [dict.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=en#line-412)
@@ -12115,7 +12115,7 @@ XMLPUBFUN int xmlDictSize ( xmlDict * dict )
 **Call shape [`xmlDictSize`](../document.lm2#L115804):**
 
 ```lm2
-document\xml\libxml2\xmlDictSize(input_dict)
+document.xml\libxml2\xmlDictSize(input_dict)
 ```
 
 <a id="worked-capi_dcda9fdfbccfeb9c"></a>
@@ -12124,7 +12124,7 @@ document\xml\libxml2\xmlDictSize(input_dict)
 Compare the result of `xmlDictSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := document\xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -12158,7 +12158,7 @@ int xmlDllMain ( void * hinstDLL , unsigned long fdwReason , void * lpvReserved 
 **Call shape [`xmlDllMain`](../document.lm2#L107308):**
 
 ```lm2
-document\xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
+document.xml\libxml2\xmlDllMain(input_hinstDLL input_fdwReason input_lpvReserved)
 ```
 
 Source: [threads.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Finclude%2Flibxml%2Fthreads.h&lang=en#line-70) · [LMX adapter: document.lm2:107299](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-107299)
@@ -12190,7 +12190,7 @@ XMLPUBFUN xmlNode * xmlDocCopyNode ( xmlNode * node , xmlDoc * doc , int recursi
 **Call shape [`xmlDocCopyNode`](../document.lm2#L110817):**
 
 ```lm2
-document\xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
+document.xml\libxml2\xmlDocCopyNode(input_node input_doc input_recursive)
 ```
 
 <details>
@@ -12237,7 +12237,7 @@ allocation failed.
 **Call shape [`xmlDocCopyNodeList`](../document.lm2#L109515):**
 
 ```lm2
-document\xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
+document.xml\libxml2\xmlDocCopyNodeList(input_doc input_node)
 ```
 
 **C implementation:** [tree.c:4185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4185)
@@ -12270,7 +12270,7 @@ XMLPUBFUN int xmlDocDump ( FILE * f , xmlDoc * cur )
 **Call shape [`xmlDocDump`](../document.lm2#L106719):**
 
 ```lm2
-document\xml\libxml2\xmlDocDump(input_f input_cur)
+document.xml\libxml2\xmlDocDump(input_f input_cur)
 ```
 
 <details>
@@ -12311,7 +12311,7 @@ XMLPUBFUN void xmlDocDumpFormatMemory ( xmlDoc * cur , xmlChar * * mem , int * s
 **Call shape [`xmlDocDumpFormatMemory`](../document.lm2#L109435):**
 
 ```lm2
-document\xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
+document.xml\libxml2\xmlDocDumpFormatMemory(input_cur input_mem input_size input_format)
 ```
 
 <details>
@@ -12353,7 +12353,7 @@ XMLPUBFUN void xmlDocDumpFormatMemoryEnc ( xmlDoc * out_doc , xmlChar * * doc_tx
 **Call shape [`xmlDocDumpFormatMemoryEnc`](../document.lm2#L109419):**
 
 ```lm2
-document\xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
+document.xml\libxml2\xmlDocDumpFormatMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding input_format)
 ```
 
 <details>
@@ -12400,7 +12400,7 @@ XMLPUBFUN void xmlDocDumpMemory ( xmlDoc * cur , xmlChar * * mem , int * size )
 **Call shape [`xmlDocDumpMemory`](../document.lm2#L109385):**
 
 ```lm2
-document\xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
+document.xml\libxml2\xmlDocDumpMemory(input_cur input_mem input_size)
 ```
 
 **C implementation:** [xmlsave.c:2470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2470)
@@ -12433,7 +12433,7 @@ XMLPUBFUN void xmlDocDumpMemoryEnc ( xmlDoc * out_doc , xmlChar * * doc_txt_ptr 
 **Call shape [`xmlDocDumpMemoryEnc`](../document.lm2#L109401):**
 
 ```lm2
-document\xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
+document.xml\libxml2\xmlDocDumpMemoryEnc(input_out_doc input_doc_txt_ptr input_doc_txt_len input_txt_encoding)
 ```
 
 **C implementation:** [xmlsave.c:2498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2498)
@@ -12467,7 +12467,7 @@ XMLPUBFUN int xmlDocFormatDump ( FILE * f , xmlDoc * cur , int format )
 **Call shape [`xmlDocFormatDump`](../document.lm2#L106774):**
 
 ```lm2
-document\xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
+document.xml\libxml2\xmlDocFormatDump(input_f input_cur input_format)
 ```
 
 <details>
@@ -12510,7 +12510,7 @@ XMLPUBFUN xmlNode * xmlDocGetRootElement ( const xmlDoc * doc )
 **Call shape [`xmlDocGetRootElement`](../document.lm2#L115453):**
 
 ```lm2
-document\xml\libxml2\xmlDocGetRootElement(input_doc)
+document.xml\libxml2\xmlDocGetRootElement(input_doc)
 ```
 
 <details>
@@ -12553,7 +12553,7 @@ didn't have a root element or a memory allocation failed.
 **Call shape [`xmlDocSetRootElement`](../document.lm2#L109529):**
 
 ```lm2
-document\xml\libxml2\xmlDocSetRootElement(input_doc input_root)
+document.xml\libxml2\xmlDocSetRootElement(input_doc input_root)
 ```
 
 <details>
@@ -12599,7 +12599,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpAttributeDecl ( xmlBuffer * buf , xmlAttrib
 **Call shape [`xmlDumpAttributeDecl`](../document.lm2#L108502):**
 
 ```lm2
-document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
+document.xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
 ```
 
 <details>
@@ -12639,7 +12639,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpAttributeTable ( xmlBuffer * buf , xmlAttri
 **Call shape [`xmlDumpAttributeTable`](../document.lm2#L108515):**
 
 ```lm2
-document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
+document.xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
 ```
 
 <details>
@@ -12679,7 +12679,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpElementDecl ( xmlBuffer * buf , xmlElement 
 **Call shape [`xmlDumpElementDecl`](../document.lm2#L108576):**
 
 ```lm2
-document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
+document.xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
 ```
 
 <details>
@@ -12719,7 +12719,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpElementTable ( xmlBuffer * buf , xmlElement
 **Call shape [`xmlDumpElementTable`](../document.lm2#L108589):**
 
 ```lm2
-document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
+document.xml\libxml2\xmlDumpElementTable(input_buf input_table)
 ```
 
 <details>
@@ -12759,7 +12759,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpEntitiesTable ( xmlBuffer * buf , xmlEntiti
 **Call shape [`xmlDumpEntitiesTable`](../document.lm2#L108602):**
 
 ```lm2
-document\xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
+document.xml\libxml2\xmlDumpEntitiesTable(input_buf input_table)
 ```
 
 <details>
@@ -12799,7 +12799,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpEntityDecl ( xmlBuffer * buf , xmlEntity * 
 **Call shape [`xmlDumpEntityDecl`](../document.lm2#L108615):**
 
 ```lm2
-document\xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
+document.xml\libxml2\xmlDumpEntityDecl(input_buf input_ent)
 ```
 
 <details>
@@ -12839,7 +12839,7 @@ XML_DEPRECATED XMLPUBFUN void xmlDumpNotationDecl ( xmlBuffer * buf , xmlNotatio
 **Call shape [`xmlDumpNotationDecl`](../document.lm2#L108628):**
 
 ```lm2
-document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
+document.xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
 ```
 
 <details>
@@ -12877,7 +12877,7 @@ XMLPUBFUN void xmlDumpNotationTable ( xmlBuffer * buf , xmlNotationTable * table
 **Call shape [`xmlDumpNotationTable`](../document.lm2#L108640):**
 
 ```lm2
-document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
+document.xml\libxml2\xmlDumpNotationTable(input_buf input_table)
 ```
 
 <details>
@@ -12919,7 +12919,7 @@ XMLPUBFUN void xmlElemDump ( FILE * f , xmlDoc * doc , xmlNode * cur )
 **Call shape [`xmlElemDump`](../document.lm2#L106788):**
 
 ```lm2
-document\xml\libxml2\xmlElemDump(input_f input_doc input_cur)
+document.xml\libxml2\xmlElemDump(input_f input_doc input_cur)
 ```
 
 <details>
@@ -12960,7 +12960,7 @@ XMLPUBFUN xmlChar * xmlEncodeEntitiesReentrant ( xmlDoc * doc , const xmlChar * 
 **Call shape [`xmlEncodeEntitiesReentrant`](../document.lm2#L109166):**
 
 ```lm2
-document\xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
+document.xml\libxml2\xmlEncodeEntitiesReentrant(input_doc input_input)
 ```
 
 <details>
@@ -13010,7 +13010,7 @@ XMLPUBFUN xmlChar * xmlEncodeSpecialChars ( const xmlDoc * doc , const xmlChar *
 **Call shape [`xmlEncodeSpecialChars`](../document.lm2#L107774):**
 
 ```lm2
-document\xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
+document.xml\libxml2\xmlEncodeSpecialChars(input_doc input_input)
 ```
 
 **C implementation:** [entities.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-548)
@@ -13040,7 +13040,7 @@ XML_DEPRECATED XMLPUBFUN int xmlFileClose ( void * context )
 **Call shape [`xmlFileClose`](../document.lm2#L114707):**
 
 ```lm2
-document\xml\libxml2\xmlFileClose(input_context)
+document.xml\libxml2\xmlFileClose(input_context)
 ```
 
 <details>
@@ -13077,7 +13077,7 @@ XML_DEPRECATED XMLPUBFUN int xmlFileMatch ( const char * filename )
 **Call shape [`xmlFileMatch`](../document.lm2#L105440):**
 
 ```lm2
-document\xml\libxml2\xmlFileMatch(input_filename)
+document.xml\libxml2\xmlFileMatch(input_filename)
 ```
 
 **C implementation:** [xmlIO.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-881)
@@ -13107,7 +13107,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlFileOpen ( const char * filename )
 **Call shape [`xmlFileOpen`](../document.lm2#L105469):**
 
 ```lm2
-document\xml\libxml2\xmlFileOpen(input_filename)
+document.xml\libxml2\xmlFileOpen(input_filename)
 ```
 
 <details>
@@ -13146,7 +13146,7 @@ XML_DEPRECATED XMLPUBFUN int xmlFileRead ( void * context , char * buffer , int 
 **Call shape [`xmlFileRead`](../document.lm2#L106911):**
 
 ```lm2
-document\xml\libxml2\xmlFileRead(input_context input_buffer input_len)
+document.xml\libxml2\xmlFileRead(input_context input_buffer input_len)
 ```
 
 <details>
@@ -13186,7 +13186,7 @@ occurred.
 **Call shape [`xmlFindCharEncodingHandler`](../document.lm2#L105578):**
 
 ```lm2
-document\xml\libxml2\xmlFindCharEncodingHandler(input_name)
+document.xml\libxml2\xmlFindCharEncodingHandler(input_name)
 ```
 
 <details>
@@ -13226,7 +13226,7 @@ XMLPUBFUN xmlNode * xmlFirstElementChild ( xmlNode * parent )
 **Call shape [`xmlFirstElementChild`](../document.lm2#L116318):**
 
 ```lm2
-document\xml\libxml2\xmlFirstElementChild(input_parent)
+document.xml\libxml2\xmlFirstElementChild(input_parent)
 ```
 
 <details>
@@ -13265,7 +13265,7 @@ XMLPUBFUN void xmlFormatError ( const xmlError * err , xmlGenericErrorFunc chann
 **Call shape [`xmlFormatError`](../document.lm2#L107936):**
 
 ```lm2
-document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
+document.xml\libxml2\xmlFormatError(input_err input_channel input_data)
 ```
 
 <details>
@@ -13307,7 +13307,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeAttributeTable ( xmlAttributeTable * table 
 **Call shape [`xmlFreeAttributeTable`](../document.lm2#L115601):**
 
 ```lm2
-document\xml\libxml2\xmlFreeAttributeTable(input_table)
+document.xml\libxml2\xmlFreeAttributeTable(input_table)
 ```
 
 <details>
@@ -13346,7 +13346,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeAutomata ( xmlAutomata * am )
 **Call shape [`xmlFreeAutomata`](../document.lm2#L115634):**
 
 ```lm2
-document\xml\libxml2\xmlFreeAutomata(input_am)
+document.xml\libxml2\xmlFreeAutomata(input_am)
 ```
 
 <details>
@@ -13385,7 +13385,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeCatalog ( xmlCatalog * catal )
 **Call shape [`xmlFreeCatalog`](../document.lm2#L115742):**
 
 ```lm2
-document\xml\libxml2\xmlFreeCatalog(input_catal)
+document.xml\libxml2\xmlFreeCatalog(input_catal)
 ```
 
 <details>
@@ -13422,7 +13422,7 @@ XMLPUBFUN void xmlFreeDoc ( xmlDoc * cur )
 **Call shape [`xmlFreeDoc`](../document.lm2#L115846):**
 
 ```lm2
-document\xml\libxml2\xmlFreeDoc(input_cur)
+document.xml\libxml2\xmlFreeDoc(input_cur)
 ```
 
 **C implementation:** [tree.c:923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-923)
@@ -13455,7 +13455,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeDocElementContent ( xmlDoc * doc , xmlEleme
 **Call shape [`xmlFreeDocElementContent`](../document.lm2#L109488):**
 
 ```lm2
-document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
+document.xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
 ```
 
 <details>
@@ -13492,7 +13492,7 @@ XMLPUBFUN void xmlFreeDtd ( xmlDtd * cur )
 **Call shape [`xmlFreeDtd`](../document.lm2#L115900):**
 
 ```lm2
-document\xml\libxml2\xmlFreeDtd(input_cur)
+document.xml\libxml2\xmlFreeDtd(input_cur)
 ```
 
 **C implementation:** [tree.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-820)
@@ -13524,7 +13524,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeElementContent ( xmlElementContent * cur )
 **Call shape [`xmlFreeElementContent`](../document.lm2#L115934):**
 
 ```lm2
-document\xml\libxml2\xmlFreeElementContent(input_cur)
+document.xml\libxml2\xmlFreeElementContent(input_cur)
 ```
 
 <details>
@@ -13563,7 +13563,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeElementTable ( xmlElementTable * table )
 **Call shape [`xmlFreeElementTable`](../document.lm2#L115945):**
 
 ```lm2
-document\xml\libxml2\xmlFreeElementTable(input_table)
+document.xml\libxml2\xmlFreeElementTable(input_table)
 ```
 
 <details>
@@ -13602,7 +13602,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeEntitiesTable ( xmlEntitiesTable * table )
 **Call shape [`xmlFreeEntitiesTable`](../document.lm2#L115967):**
 
 ```lm2
-document\xml\libxml2\xmlFreeEntitiesTable(input_table)
+document.xml\libxml2\xmlFreeEntitiesTable(input_table)
 ```
 
 <details>
@@ -13639,7 +13639,7 @@ XMLPUBFUN void xmlFreeEntity ( xmlEntity * entity )
 **Call shape [`xmlFreeEntity`](../document.lm2#L115988):**
 
 ```lm2
-document\xml\libxml2\xmlFreeEntity(input_entity)
+document.xml\libxml2\xmlFreeEntity(input_entity)
 ```
 
 **C implementation:** [entities.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-84)
@@ -13669,7 +13669,7 @@ XMLPUBFUN void xmlFreeEnumeration ( xmlEnumeration * cur )
 **Call shape [`xmlFreeEnumeration`](../document.lm2#L116009):**
 
 ```lm2
-document\xml\libxml2\xmlFreeEnumeration(input_cur)
+document.xml\libxml2\xmlFreeEnumeration(input_cur)
 ```
 
 <details>
@@ -13706,7 +13706,7 @@ XMLPUBFUN void xmlFreeIDTable ( xmlIDTable * table )
 **Call shape [`xmlFreeIDTable`](../document.lm2#L116041):**
 
 ```lm2
-document\xml\libxml2\xmlFreeIDTable(input_table)
+document.xml\libxml2\xmlFreeIDTable(input_table)
 ```
 
 **C implementation:** [valid.c:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2309)
@@ -13736,7 +13736,7 @@ XMLPUBFUN void xmlFreeInputStream ( xmlParserInput * input )
 **Call shape [`xmlFreeInputStream`](../document.lm2#L116997):**
 
 ```lm2
-document\xml\libxml2\xmlFreeInputStream(input_input)
+document.xml\libxml2\xmlFreeInputStream(input_input)
 ```
 
 **C implementation:** [parserInternals.c:1768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1768)
@@ -13766,7 +13766,7 @@ XMLPUBFUN void xmlFreeMutex ( xmlMutex * tok )
 **Call shape [`xmlFreeMutex`](../document.lm2#L116192):**
 
 ```lm2
-document\xml\libxml2\xmlFreeMutex(input_tok)
+document.xml\libxml2\xmlFreeMutex(input_tok)
 ```
 
 **C implementation:** [threads.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-108)
@@ -13796,7 +13796,7 @@ XMLPUBFUN void xmlFreeNode ( xmlNode * cur )
 **Call shape [`xmlFreeNode`](../document.lm2#L116245):**
 
 ```lm2
-document\xml\libxml2\xmlFreeNode(input_cur)
+document.xml\libxml2\xmlFreeNode(input_cur)
 ```
 
 <details>
@@ -13834,7 +13834,7 @@ XMLPUBFUN void xmlFreeNodeList ( xmlNode * cur )
 **Call shape [`xmlFreeNodeList`](../document.lm2#L116251):**
 
 ```lm2
-document\xml\libxml2\xmlFreeNodeList(input_cur)
+document.xml\libxml2\xmlFreeNodeList(input_cur)
 ```
 
 **C implementation:** [tree.c:3328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3328)
@@ -13866,7 +13866,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeNotationTable ( xmlNotationTable * table )
 **Call shape [`xmlFreeNotationTable`](../document.lm2#L116379):**
 
 ```lm2
-document\xml\libxml2\xmlFreeNotationTable(input_table)
+document.xml\libxml2\xmlFreeNotationTable(input_table)
 ```
 
 <details>
@@ -13903,7 +13903,7 @@ XMLPUBFUN void xmlFreeNs ( xmlNs * cur )
 **Call shape [`xmlFreeNs`](../document.lm2#L116418):**
 
 ```lm2
-document\xml\libxml2\xmlFreeNs(input_cur)
+document.xml\libxml2\xmlFreeNs(input_cur)
 ```
 
 **C implementation:** [tree.c:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-595)
@@ -13933,7 +13933,7 @@ XMLPUBFUN void xmlFreeNsList ( xmlNs * cur )
 **Call shape [`xmlFreeNsList`](../document.lm2#L116424):**
 
 ```lm2
-document\xml\libxml2\xmlFreeNsList(input_cur)
+document.xml\libxml2\xmlFreeNsList(input_cur)
 ```
 
 **C implementation:** [tree.c:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-610)
@@ -13963,7 +13963,7 @@ XMLPUBFUN void xmlFreeParserCtxt ( xmlParserCtxt * ctxt )
 **Call shape [`xmlFreeParserCtxt`](../document.lm2#L116952):**
 
 ```lm2
-document\xml\libxml2\xmlFreeParserCtxt(input_ctxt)
+document.xml\libxml2\xmlFreeParserCtxt(input_ctxt)
 ```
 
 **C implementation:** [parserInternals.c:2946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2946)
@@ -13993,7 +13993,7 @@ XMLPUBFUN void xmlFreeParserInputBuffer ( xmlParserInputBuffer * in )
 **Call shape [`xmlFreeParserInputBuffer`](../document.lm2#L117007):**
 
 ```lm2
-document\xml\libxml2\xmlFreeParserInputBuffer(input_in)
+document.xml\libxml2\xmlFreeParserInputBuffer(input_in)
 ```
 
 **C implementation:** [xmlIO.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1411)
@@ -14023,7 +14023,7 @@ XMLPUBFUN void xmlFreePattern ( xmlPattern * comp )
 **Call shape [`xmlFreePattern`](../document.lm2#L117077):**
 
 ```lm2
-document\xml\libxml2\xmlFreePattern(input_comp)
+document.xml\libxml2\xmlFreePattern(input_comp)
 ```
 
 **C implementation:** [pattern.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-222)
@@ -14053,7 +14053,7 @@ XMLPUBFUN void xmlFreePatternList ( xmlPattern * comp )
 **Call shape [`xmlFreePatternList`](../document.lm2#L117083):**
 
 ```lm2
-document\xml\libxml2\xmlFreePatternList(input_comp)
+document.xml\libxml2\xmlFreePatternList(input_comp)
 ```
 
 **C implementation:** [pattern.c:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-262)
@@ -14083,7 +14083,7 @@ XMLPUBFUN void xmlFreeProp ( xmlAttr * cur )
 **Call shape [`xmlFreeProp`](../document.lm2#L115584):**
 
 ```lm2
-document\xml\libxml2\xmlFreeProp(input_cur)
+document.xml\libxml2\xmlFreeProp(input_cur)
 ```
 
 **C implementation:** [tree.c:1684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1684)
@@ -14113,7 +14113,7 @@ XMLPUBFUN void xmlFreePropList ( xmlAttr * cur )
 **Call shape [`xmlFreePropList`](../document.lm2#L115590):**
 
 ```lm2
-document\xml\libxml2\xmlFreePropList(input_cur)
+document.xml\libxml2\xmlFreePropList(input_cur)
 ```
 
 **C implementation:** [tree.c:1668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1668)
@@ -14143,7 +14143,7 @@ XMLPUBFUN void xmlFreeRMutex ( xmlRMutex * tok )
 **Call shape [`xmlFreeRMutex`](../document.lm2#L117093):**
 
 ```lm2
-document\xml\libxml2\xmlFreeRMutex(input_tok)
+document.xml\libxml2\xmlFreeRMutex(input_tok)
 ```
 
 **C implementation:** [threads.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-219)
@@ -14175,7 +14175,7 @@ XML_DEPRECATED XMLPUBFUN void xmlFreeRefTable ( xmlRefTable * table )
 **Call shape [`xmlFreeRefTable`](../document.lm2#L117115):**
 
 ```lm2
-document\xml\libxml2\xmlFreeRefTable(input_table)
+document.xml\libxml2\xmlFreeRefTable(input_table)
 ```
 
 <details>
@@ -14213,7 +14213,7 @@ XMLPUBFUN void xmlFreeStreamCtxt ( xmlStreamCtxt * stream )
 **Call shape [`xmlFreeStreamCtxt`](../document.lm2#L117218):**
 
 ```lm2
-document\xml\libxml2\xmlFreeStreamCtxt(input_stream)
+document.xml\libxml2\xmlFreeStreamCtxt(input_stream)
 ```
 
 **C implementation:** [pattern.c:1548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1548)
@@ -14243,7 +14243,7 @@ XMLPUBFUN void xmlFreeTextReader ( xmlTextReader * reader )
 **Call shape [`xmlFreeTextReader`](../document.lm2#L117620):**
 
 ```lm2
-document\xml\libxml2\xmlFreeTextReader(input_reader)
+document.xml\libxml2\xmlFreeTextReader(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2125)
@@ -14273,7 +14273,7 @@ XMLPUBFUN void xmlFreeTextWriter ( xmlTextWriter * writer )
 **Call shape [`xmlFreeTextWriter`](../document.lm2#L117739):**
 
 ```lm2
-document\xml\libxml2\xmlFreeTextWriter(input_writer)
+document.xml\libxml2\xmlFreeTextWriter(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-447)
@@ -14303,7 +14303,7 @@ XMLPUBFUN void xmlFreeURI ( xmlURI * uri )
 **Call shape [`xmlFreeURI`](../document.lm2#L117760):**
 
 ```lm2
-document\xml\libxml2\xmlFreeURI(input_uri)
+document.xml\libxml2\xmlFreeURI(input_uri)
 ```
 
 **C implementation:** [uri.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1412)
@@ -14333,7 +14333,7 @@ XMLPUBFUN void xmlFreeValidCtxt ( xmlValidCtxt * )
 **Call shape [`xmlFreeValidCtxt`](../document.lm2#L117770):**
 
 ```lm2
-document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
+document.xml\libxml2\xmlFreeValidCtxt(input_arg1)
 ```
 
 **C implementation:** [valid.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-683)
@@ -14369,7 +14369,7 @@ XML_DEPRECATED XMLPUBFUN int xmlGcMemGet ( xmlFreeFunc * freeFunc , xmlMallocFun
 **Call shape [`xmlGcMemGet`](../document.lm2#L109985):**
 
 ```lm2
-document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+document.xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
 ```
 
 <details>
@@ -14412,7 +14412,7 @@ XML_DEPRECATED XMLPUBFUN int xmlGcMemSetup ( xmlFreeFunc freeFunc , xmlMallocFun
 **Call shape [`xmlGcMemSetup`](../document.lm2#L114129):**
 
 ```lm2
-document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+document.xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
 ```
 
 <details>
@@ -14452,7 +14452,7 @@ XML_DEPRECATED XMLPUBFUN xmlBufferAllocationScheme xmlGetBufferAllocationScheme 
 **Call shape [`xmlGetBufferAllocationScheme`](../document.lm2#L114429):**
 
 ```lm2
-document\xml\libxml2\xmlGetBufferAllocationScheme()
+document.xml\libxml2\xmlGetBufferAllocationScheme()
 ```
 
 <details>
@@ -14490,7 +14490,7 @@ occurred.
 **Call shape [`xmlGetCharEncodingHandler`](../document.lm2#L117934):**
 
 ```lm2
-document\xml\libxml2\xmlGetCharEncodingHandler(input_enc)
+document.xml\libxml2\xmlGetCharEncodingHandler(input_enc)
 ```
 
 <details>
@@ -14530,7 +14530,7 @@ XMLPUBFUN const char * xmlGetCharEncodingName ( xmlCharEncoding enc )
 **Call shape [`xmlGetCharEncodingName`](../document.lm2#L117924):**
 
 ```lm2
-document\xml\libxml2\xmlGetCharEncodingName(input_enc)
+document.xml\libxml2\xmlGetCharEncodingName(input_enc)
 ```
 
 **C implementation:** [encoding.c:663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-663)
@@ -14560,7 +14560,7 @@ XML_DEPRECATED XMLPUBFUN int xmlGetCompressMode ( void )
 **Call shape [`xmlGetCompressMode`](../document.lm2#L114314):**
 
 ```lm2
-document\xml\libxml2\xmlGetCompressMode()
+document.xml\libxml2\xmlGetCompressMode()
 ```
 
 <details>
@@ -14599,7 +14599,7 @@ XMLPUBFUN int xmlGetDocCompressMode ( const xmlDoc * doc )
 **Call shape [`xmlGetDocCompressMode`](../document.lm2#L115431):**
 
 ```lm2
-document\xml\libxml2\xmlGetDocCompressMode(input_doc)
+document.xml\libxml2\xmlGetDocCompressMode(input_doc)
 ```
 
 <details>
@@ -14639,7 +14639,7 @@ XMLPUBFUN xmlEntity * xmlGetDocEntity ( const xmlDoc * doc , const xmlChar * nam
 **Call shape [`xmlGetDocEntity`](../document.lm2#L107787):**
 
 ```lm2
-document\xml\libxml2\xmlGetDocEntity(input_doc input_name)
+document.xml\libxml2\xmlGetDocEntity(input_doc input_name)
 ```
 
 **C implementation:** [entities.c:476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-476)
@@ -14673,7 +14673,7 @@ XMLPUBFUN xmlAttribute * xmlGetDtdAttrDesc ( xmlDtd * dtd , const xmlChar * elem
 **Call shape [`xmlGetDtdAttrDesc`](../document.lm2#L109917):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
+document.xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
 ```
 
 **C implementation:** [valid.c:2919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2919)
@@ -14706,7 +14706,7 @@ XMLPUBFUN xmlElement * xmlGetDtdElementDesc ( xmlDtd * dtd , const xmlChar * nam
 **Call shape [`xmlGetDtdElementDesc`](../document.lm2#L109889):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
+document.xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
 ```
 
 <details>
@@ -14746,7 +14746,7 @@ XMLPUBFUN xmlEntity * xmlGetDtdEntity ( xmlDoc * doc , const xmlChar * name )
 **Call shape [`xmlGetDtdEntity`](../document.lm2#L109193):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
+document.xml\libxml2\xmlGetDtdEntity(input_doc input_name)
 ```
 
 **C implementation:** [entities.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-455)
@@ -14779,7 +14779,7 @@ XMLPUBFUN xmlNotation * xmlGetDtdNotationDesc ( xmlDtd * dtd , const xmlChar * n
 **Call shape [`xmlGetDtdNotationDesc`](../document.lm2#L109902):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
+document.xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
 ```
 
 **C implementation:** [valid.c:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2974)
@@ -14814,7 +14814,7 @@ XMLPUBFUN xmlAttribute * xmlGetDtdQAttrDesc ( xmlDtd * dtd , const xmlChar * ele
 **Call shape [`xmlGetDtdQAttrDesc`](../document.lm2#L109947):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
+document.xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
 ```
 
 **C implementation:** [valid.c:2954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2954)
@@ -14848,7 +14848,7 @@ XMLPUBFUN xmlElement * xmlGetDtdQElementDesc ( xmlDtd * dtd , const xmlChar * na
 **Call shape [`xmlGetDtdQElementDesc`](../document.lm2#L109931):**
 
 ```lm2
-document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
+document.xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
 ```
 
 **C implementation:** [valid.c:2897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2897)
@@ -14880,7 +14880,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlGetEncodingAlias ( const char * alias )
 **Call shape [`xmlGetEncodingAlias`](../document.lm2#L105420):**
 
 ```lm2
-document\xml\libxml2\xmlGetEncodingAlias(input_alias)
+document.xml\libxml2\xmlGetEncodingAlias(input_alias)
 ```
 
 <a id="worked-capi_9761a43d5524b898"></a>
@@ -14889,7 +14889,7 @@ document\xml\libxml2\xmlGetEncodingAlias(input_alias)
 Save the address returned by `xmlGetEncodingAlias` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\XML_DEPRECATED_const_char document\xml\libxml2\xmlGetEncodingAlias(alias)
+address :@document.xml\libxml2\XML_DEPRECATED_const_char document.xml\libxml2\xmlGetEncodingAlias(alias)
 hasAddress :int (address != 0)
 ```
 
@@ -14929,7 +14929,7 @@ XMLPUBFUN xmlExternalEntityLoader xmlGetExternalEntityLoader ( void )
 **Call shape [`xmlGetExternalEntityLoader`](../document.lm2#L114687):**
 
 ```lm2
-document\xml\libxml2\xmlGetExternalEntityLoader()
+document.xml\libxml2\xmlGetExternalEntityLoader()
 ```
 
 <details>
@@ -14969,7 +14969,7 @@ XMLPUBFUN xmlAttr * xmlGetID ( xmlDoc * doc , const xmlChar * ID )
 **Call shape [`xmlGetID`](../document.lm2#L109140):**
 
 ```lm2
-document\xml\libxml2\xmlGetID(input_doc input_ID)
+document.xml\libxml2\xmlGetID(input_doc input_ID)
 ```
 
 **C implementation:** [valid.c:2419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2419)
@@ -15001,7 +15001,7 @@ XMLPUBFUN xmlDtd * xmlGetIntSubset ( const xmlDoc * doc )
 **Call shape [`xmlGetIntSubset`](../document.lm2#L115442):**
 
 ```lm2
-document\xml\libxml2\xmlGetIntSubset(input_doc)
+document.xml\libxml2\xmlGetIntSubset(input_doc)
 ```
 
 **C implementation:** [tree.c:691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-691)
@@ -15033,7 +15033,7 @@ XMLPUBFUN xmlNode * xmlGetLastChild ( const xmlNode * parent )
 **Call shape [`xmlGetLastChild`](../document.lm2#L115536):**
 
 ```lm2
-document\xml\libxml2\xmlGetLastChild(input_parent)
+document.xml\libxml2\xmlGetLastChild(input_parent)
 ```
 
 **C implementation:** [tree.c:3141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-3141)
@@ -15063,7 +15063,7 @@ XMLPUBFUN const xmlError * xmlGetLastError ( void )
 **Call shape [`xmlGetLastError`](../document.lm2#L114508):**
 
 ```lm2
-document\xml\libxml2\xmlGetLastError()
+document.xml\libxml2\xmlGetLastError()
 ```
 
 <a id="worked-capi_d784b11b457f2f3d"></a>
@@ -15072,7 +15072,7 @@ document\xml\libxml2\xmlGetLastError()
 Save the address returned by `xmlGetLastError` and check it before accessing the data.
 
 ```lm2
-const: address :@document\xml\libxml2\xmlError document\xml\libxml2\xmlGetLastError()
+const: address :@document.xml\libxml2\xmlError document.xml\libxml2\xmlGetLastError()
 hasAddress :int (address != 0)
 ```
 
@@ -15114,7 +15114,7 @@ XMLPUBFUN long xmlGetLineNo ( const xmlNode * node )
 **Call shape [`xmlGetLineNo`](../document.lm2#L115514):**
 
 ```lm2
-document\xml\libxml2\xmlGetLineNo(input_node)
+document.xml\libxml2\xmlGetLineNo(input_node)
 ```
 
 <details>
@@ -15157,7 +15157,7 @@ failed.
 **Call shape [`xmlGetNoNsProp`](../document.lm2#L107964):**
 
 ```lm2
-document\xml\libxml2\xmlGetNoNsProp(input_node input_name)
+document.xml\libxml2\xmlGetNoNsProp(input_node input_name)
 ```
 
 <details>
@@ -15207,7 +15207,7 @@ the returned string
 **Call shape [`xmlGetNodePath`](../document.lm2#L115525):**
 
 ```lm2
-document\xml\libxml2\xmlGetNodePath(input_node)
+document.xml\libxml2\xmlGetNodePath(input_node)
 ```
 
 **C implementation:** [tree.c:4458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4458)
@@ -15242,7 +15242,7 @@ a memory allocation failed.
 **Call shape [`xmlGetNsList`](../document.lm2#L107859):**
 
 ```lm2
-document\xml\libxml2\xmlGetNsList(input_doc input_node)
+document.xml\libxml2\xmlGetNsList(input_doc input_node)
 ```
 
 <details>
@@ -15281,7 +15281,7 @@ XMLPUBFUN int xmlGetNsListSafe ( const xmlDoc * doc , const xmlNode * node , xml
 **Call shape [`xmlGetNsListSafe`](../document.lm2#L107889):**
 
 ```lm2
-document\xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
+document.xml\libxml2\xmlGetNsListSafe(input_doc input_node input_out)
 ```
 
 **C implementation:** [tree.c:5516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5516)
@@ -15316,7 +15316,7 @@ failed.
 **Call shape [`xmlGetNsProp`](../document.lm2#L108002):**
 
 ```lm2
-document\xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
+document.xml\libxml2\xmlGetNsProp(input_node input_name input_nameSpace)
 ```
 
 <details>
@@ -15366,7 +15366,7 @@ XMLPUBFUN xmlEntity * xmlGetParameterEntity ( xmlDoc * doc , const xmlChar * nam
 **Call shape [`xmlGetParameterEntity`](../document.lm2#L109201):**
 
 ```lm2
-document\xml\libxml2\xmlGetParameterEntity(input_doc input_name)
+document.xml\libxml2\xmlGetParameterEntity(input_doc input_name)
 ```
 
 **C implementation:** [entities.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-428)
@@ -15398,7 +15398,7 @@ XMLPUBFUN xmlEntity * xmlGetPredefinedEntity ( const xmlChar * name )
 **Call shape [`xmlGetPredefinedEntity`](../document.lm2#L115095):**
 
 ```lm2
-document\xml\libxml2\xmlGetPredefinedEntity(input_name)
+document.xml\libxml2\xmlGetPredefinedEntity(input_name)
 ```
 
 <a id="worked-capi_60f6e7f179fb840f"></a>
@@ -15407,7 +15407,7 @@ document\xml\libxml2\xmlGetPredefinedEntity(input_name)
 Save the address returned by `xmlGetPredefinedEntity` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlEntity document\xml\libxml2\xmlGetPredefinedEntity(name)
+address :@document.xml\libxml2\xmlEntity document.xml\libxml2\xmlGetPredefinedEntity(name)
 hasAddress :int (address != 0)
 ```
 
@@ -15444,7 +15444,7 @@ failed.
 **Call shape [`xmlGetProp`](../document.lm2#L107972):**
 
 ```lm2
-document\xml\libxml2\xmlGetProp(input_node input_name)
+document.xml\libxml2\xmlGetProp(input_node input_name)
 ```
 
 <details>
@@ -15494,7 +15494,7 @@ XML_DEPRECATED XMLPUBFUN xmlList * xmlGetRefs ( xmlDoc * doc , const xmlChar * I
 **Call shape [`xmlGetRefs`](../document.lm2#L109127):**
 
 ```lm2
-document\xml\libxml2\xmlGetRefs(input_doc input_ID)
+document.xml\libxml2\xmlGetRefs(input_doc input_ID)
 ```
 
 <details>
@@ -15536,7 +15536,7 @@ the actual number of bytes consumed (0 in case of error)
 **Call shape [`xmlGetUTF8Char`](../document.lm2#L106512):**
 
 ```lm2
-document\xml\libxml2\xmlGetUTF8Char(input_utf input_len)
+document.xml\libxml2\xmlGetUTF8Char(input_utf input_len)
 ```
 
 **C implementation:** [xmlstring.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-812)
@@ -15569,7 +15569,7 @@ feature is requested, non-zero otherwise.
 **Call shape [`xmlHasFeature`](../document.lm2#L117986):**
 
 ```lm2
-document\xml\libxml2\xmlHasFeature(input_feature)
+document.xml\libxml2\xmlHasFeature(input_feature)
 ```
 
 <a id="worked-capi_526e0055397c2431"></a>
@@ -15579,7 +15579,7 @@ Compare the result of `xmlHasFeature` with a reference value `expected` of the s
 
 ```lm2
 int:
-    observed := document\xml\libxml2\xmlHasFeature(feature)
+    observed := document.xml\libxml2\xmlHasFeature(feature)
     matches := observed = expected
 ```
 
@@ -15618,7 +15618,7 @@ making this function unreliable.
 **Call shape [`xmlHasNsProp`](../document.lm2#L107988):**
 
 ```lm2
-document\xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
+document.xml\libxml2\xmlHasNsProp(input_node input_name input_nameSpace)
 ```
 
 <details>
@@ -15664,7 +15664,7 @@ making this function unreliable.
 **Call shape [`xmlHasProp`](../document.lm2#L107951):**
 
 ```lm2
-document\xml\libxml2\xmlHasProp(input_node input_name)
+document.xml\libxml2\xmlHasProp(input_node input_name)
 ```
 
 <details>
@@ -15706,7 +15706,7 @@ XMLPUBFUN int xmlHashAdd ( xmlHashTable * hash , const xmlChar * name , void * u
 **Call shape [`xmlHashAdd`](../document.lm2#L110033):**
 
 ```lm2
-document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
+document.xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
 ```
 
 <details>
@@ -15753,7 +15753,7 @@ XMLPUBFUN int xmlHashAdd2 ( xmlHashTable * hash , const xmlChar * name , const x
 **Call shape [`xmlHashAdd2`](../document.lm2#L110109):**
 
 ```lm2
-document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
+document.xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
 ```
 
 <details>
@@ -15798,7 +15798,7 @@ XMLPUBFUN int xmlHashAdd3 ( xmlHashTable * hash , const xmlChar * name , const x
 **Call shape [`xmlHashAdd3`](../document.lm2#L110284):**
 
 ```lm2
-document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
+document.xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
 ```
 
 <details>
@@ -15841,7 +15841,7 @@ XMLPUBFUN int xmlHashAddEntry ( xmlHashTable * hash , const xmlChar * name , voi
 **Call shape [`xmlHashAddEntry`](../document.lm2#L110044):**
 
 ```lm2
-document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
+document.xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
 ```
 
 <details>
@@ -15884,7 +15884,7 @@ XMLPUBFUN int xmlHashAddEntry2 ( xmlHashTable * hash , const xmlChar * name , co
 **Call shape [`xmlHashAddEntry2`](../document.lm2#L110119):**
 
 ```lm2
-document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
+document.xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
 ```
 
 <details>
@@ -15927,7 +15927,7 @@ XMLPUBFUN int xmlHashAddEntry3 ( xmlHashTable * hash , const xmlChar * name , co
 **Call shape [`xmlHashAddEntry3`](../document.lm2#L110295):**
 
 ```lm2
-document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
+document.xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
 ```
 
 <details>
@@ -15965,7 +15965,7 @@ XMLPUBFUN xmlHashTable * xmlHashCopy ( xmlHashTable * hash , xmlHashCopier copy 
 **Call shape [`xmlHashCopy`](../document.lm2#L110341):**
 
 ```lm2
-document\xml\libxml2\xmlHashCopy(input_hash input_copy)
+document.xml\libxml2\xmlHashCopy(input_hash input_copy)
 ```
 
 <details>
@@ -16008,7 +16008,7 @@ XMLPUBFUN xmlHashTable * xmlHashCopySafe ( xmlHashTable * hash , xmlHashCopier c
 **Call shape [`xmlHashCopySafe`](../document.lm2#L110358):**
 
 ```lm2
-document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
+document.xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
 ```
 
 <details>
@@ -16047,7 +16047,7 @@ XMLPUBFUN xmlHashTable * xmlHashCreate ( int size )
 **Call shape [`xmlHashCreate`](../document.lm2#L105714):**
 
 ```lm2
-document\xml\libxml2\xmlHashCreate(input_size)
+document.xml\libxml2\xmlHashCreate(input_size)
 ```
 
 <details>
@@ -16088,7 +16088,7 @@ XMLPUBFUN xmlHashTable * xmlHashCreateDict ( int size , xmlDict * dict )
 **Call shape [`xmlHashCreateDict`](../document.lm2#L106605):**
 
 ```lm2
-document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
+document.xml\libxml2\xmlHashCreateDict(input_size input_dict)
 ```
 
 **C implementation:** [hash.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-205)
@@ -16117,7 +16117,7 @@ XMLPUBFUN void xmlHashDefaultDeallocator ( void * entry , const xmlChar * name )
 **Call shape [`xmlHashDefaultDeallocator`](../document.lm2#L107012):**
 
 ```lm2
-document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
+document.xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
 ```
 
 **C implementation:** [hash.c:592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-592)
@@ -16148,7 +16148,7 @@ XMLPUBFUN void xmlHashFree ( xmlHashTable * hash , xmlHashDeallocator dealloc )
 **Call shape [`xmlHashFree`](../document.lm2#L110370):**
 
 ```lm2
-document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
+document.xml\libxml2\xmlHashFree(input_hash input_dealloc)
 ```
 
 **C implementation:** [hash.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-224)
@@ -16181,7 +16181,7 @@ XMLPUBFUN void * xmlHashLookup ( xmlHashTable * hash , const xmlChar * name )
 **Call shape [`xmlHashLookup`](../document.lm2#L110017):**
 
 ```lm2
-document\xml\libxml2\xmlHashLookup(input_hash input_name)
+document.xml\libxml2\xmlHashLookup(input_hash input_name)
 ```
 
 <details>
@@ -16222,7 +16222,7 @@ XMLPUBFUN void * xmlHashLookup2 ( xmlHashTable * hash , const xmlChar * name , c
 **Call shape [`xmlHashLookup2`](../document.lm2#L110078):**
 
 ```lm2
-document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
+document.xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
 ```
 
 **C implementation:** [hash.c:824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-824)
@@ -16257,7 +16257,7 @@ XMLPUBFUN void * xmlHashLookup3 ( xmlHashTable * hash , const xmlChar * name , c
 **Call shape [`xmlHashLookup3`](../document.lm2#L110266):**
 
 ```lm2
-document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
+document.xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
 ```
 
 **C implementation:** [hash.c:870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-870)
@@ -16291,7 +16291,7 @@ XMLPUBFUN void * xmlHashQLookup ( xmlHashTable * hash , const xmlChar * prefix ,
 **Call shape [`xmlHashQLookup`](../document.lm2#L110092):**
 
 ```lm2
-document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
+document.xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
 ```
 
 **C implementation:** [hash.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-838)
@@ -16327,7 +16327,7 @@ XMLPUBFUN void * xmlHashQLookup2 ( xmlHashTable * hash , const xmlChar * prefix 
 **Call shape [`xmlHashQLookup2`](../document.lm2#L110155):**
 
 ```lm2
-document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
+document.xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
 ```
 
 **C implementation:** [hash.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-854)
@@ -16365,7 +16365,7 @@ XMLPUBFUN void * xmlHashQLookup3 ( xmlHashTable * hash , const xmlChar * prefix 
 **Call shape [`xmlHashQLookup3`](../document.lm2#L110211):**
 
 ```lm2
-document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
+document.xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
 ```
 
 **C implementation:** [hash.c:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-899)
@@ -16399,7 +16399,7 @@ XMLPUBFUN int xmlHashRemoveEntry ( xmlHashTable * hash , const xmlChar * name , 
 **Call shape [`xmlHashRemoveEntry`](../document.lm2#L110328):**
 
 ```lm2
-document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
+document.xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
 ```
 
 <details>
@@ -16442,7 +16442,7 @@ XMLPUBFUN int xmlHashRemoveEntry2 ( xmlHashTable * hash , const xmlChar * name ,
 **Call shape [`xmlHashRemoveEntry2`](../document.lm2#L110312):**
 
 ```lm2
-document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
+document.xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
 ```
 
 <details>
@@ -16485,7 +16485,7 @@ XMLPUBFUN int xmlHashRemoveEntry3 ( xmlHashTable * hash , const xmlChar * name ,
 **Call shape [`xmlHashRemoveEntry3`](../document.lm2#L110192):**
 
 ```lm2
-document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
+document.xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
 ```
 
 <details>
@@ -16524,7 +16524,7 @@ XMLPUBFUN void xmlHashScan ( xmlHashTable * hash , xmlHashScanner scan , void * 
 **Call shape [`xmlHashScan`](../document.lm2#L110398):**
 
 ```lm2
-document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
+document.xml\libxml2\xmlHashScan(input_hash input_scan input_data)
 ```
 
 **C implementation:** [hash.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-959)
@@ -16559,7 +16559,7 @@ XMLPUBFUN void xmlHashScan3 ( xmlHashTable * hash , const xmlChar * name , const
 **Call shape [`xmlHashScan3`](../document.lm2#L110230):**
 
 ```lm2
-document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
+document.xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
 ```
 
 **C implementation:** [hash.c:1028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1028)
@@ -16591,7 +16591,7 @@ XMLPUBFUN void xmlHashScanFull ( xmlHashTable * hash , xmlHashScannerFull scan ,
 **Call shape [`xmlHashScanFull`](../document.lm2#L110384):**
 
 ```lm2
-document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
+document.xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
 ```
 
 **C implementation:** [hash.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-974)
@@ -16626,7 +16626,7 @@ XMLPUBFUN void xmlHashScanFull3 ( xmlHashTable * hash , const xmlChar * name , c
 **Call shape [`xmlHashScanFull3`](../document.lm2#L110174):**
 
 ```lm2
-document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
+document.xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
 ```
 
 **C implementation:** [hash.c:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-1050)
@@ -16659,7 +16659,7 @@ XMLPUBFUN int xmlHashSize ( xmlHashTable * hash )
 **Call shape [`xmlHashSize`](../document.lm2#L116031):**
 
 ```lm2
-document\xml\libxml2\xmlHashSize(input_hash)
+document.xml\libxml2\xmlHashSize(input_hash)
 ```
 
 <a id="worked-capi_b9bfdc7ea780998a"></a>
@@ -16668,7 +16668,7 @@ document\xml\libxml2\xmlHashSize(input_hash)
 Compare the result of `xmlHashSize` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := document\xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -16705,7 +16705,7 @@ XMLPUBFUN int xmlHashUpdateEntry ( xmlHashTable * hash , const xmlChar * name , 
 **Call shape [`xmlHashUpdateEntry`](../document.lm2#L110063):**
 
 ```lm2
-document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
+document.xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
 ```
 
 **C implementation:** [hash.c:741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=en#line-741)
@@ -16741,7 +16741,7 @@ XMLPUBFUN int xmlHashUpdateEntry2 ( xmlHashTable * hash , const xmlChar * name ,
 **Call shape [`xmlHashUpdateEntry2`](../document.lm2#L110138):**
 
 ```lm2
-document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
+document.xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
 ```
 
 <details>
@@ -16785,7 +16785,7 @@ XMLPUBFUN int xmlHashUpdateEntry3 ( xmlHashTable * hash , const xmlChar * name ,
 **Call shape [`xmlHashUpdateEntry3`](../document.lm2#L110250):**
 
 ```lm2
-document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
+document.xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
 ```
 
 <details>
@@ -16822,7 +16822,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIOHTTPClose ( void * context )
 **Call shape [`xmlIOHTTPClose`](../document.lm2#L114713):**
 
 ```lm2
-document\xml\libxml2\xmlIOHTTPClose(input_context)
+document.xml\libxml2\xmlIOHTTPClose(input_context)
 ```
 
 **C implementation:** [nanohttp.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-293)
@@ -16854,7 +16854,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIOHTTPMatch ( const char * filename )
 **Call shape [`xmlIOHTTPMatch`](../document.lm2#L105446):**
 
 ```lm2
-document\xml\libxml2\xmlIOHTTPMatch(input_filename)
+document.xml\libxml2\xmlIOHTTPMatch(input_filename)
 ```
 
 **C implementation:** [nanohttp.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-241)
@@ -16884,7 +16884,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlIOHTTPOpen ( const char * filename )
 **Call shape [`xmlIOHTTPOpen`](../document.lm2#L105474):**
 
 ```lm2
-document\xml\libxml2\xmlIOHTTPOpen(input_filename)
+document.xml\libxml2\xmlIOHTTPOpen(input_filename)
 ```
 
 **C implementation:** [nanohttp.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-252)
@@ -16915,7 +16915,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlIOHTTPOpenW ( const char * post_uri , int com
 **Call shape [`xmlIOHTTPOpenW`](../document.lm2#L106111):**
 
 ```lm2
-document\xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
+document.xml\libxml2\xmlIOHTTPOpenW(input_post_uri input_compression)
 ```
 
 **C implementation:** [nanohttp.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-265)
@@ -16947,7 +16947,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIOHTTPRead ( void * context , char * buffer , in
 **Call shape [`xmlIOHTTPRead`](../document.lm2#L106921):**
 
 ```lm2
-document\xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
+document.xml\libxml2\xmlIOHTTPRead(input_context input_buffer input_len)
 ```
 
 **C implementation:** [nanohttp.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-281)
@@ -16982,7 +16982,7 @@ XMLPUBFUN xmlDtd * xmlIOParseDTD ( xmlSAXHandler * sax , xmlParserInputBuffer * 
 **Call shape [`xmlIOParseDTD`](../document.lm2#L112422):**
 
 ```lm2
-document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
+document.xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
 ```
 
 <details>
@@ -17019,7 +17019,7 @@ XML_DEPRECATED XMLPUBFUN void xmlInitCharEncodingHandlers ( void )
 **Call shape [`xmlInitCharEncodingHandlers`](../document.lm2#L114378):**
 
 ```lm2
-document\xml\libxml2\xmlInitCharEncodingHandlers()
+document.xml\libxml2\xmlInitCharEncodingHandlers()
 ```
 
 <details>
@@ -17054,7 +17054,7 @@ XML_DEPRECATED XMLPUBFUN void xmlInitGlobals ( void )
 **Call shape [`xmlInitGlobals`](../document.lm2#L114383):**
 
 ```lm2
-document\xml\libxml2\xmlInitGlobals()
+document.xml\libxml2\xmlInitGlobals()
 ```
 
 <details>
@@ -17091,7 +17091,7 @@ XML_DEPRECATED XMLPUBFUN int xmlInitMemory ( void )
 **Call shape [`xmlInitMemory`](../document.lm2#L114321):**
 
 ```lm2
-document\xml\libxml2\xmlInitMemory()
+document.xml\libxml2\xmlInitMemory()
 ```
 
 <details>
@@ -17130,7 +17130,7 @@ XML_DEPRECATED XMLPUBFUN void xmlInitNodeInfoSeq ( xmlParserNodeInfoSeq * seq )
 **Call shape [`xmlInitNodeInfoSeq`](../document.lm2#L117024):**
 
 ```lm2
-document\xml\libxml2\xmlInitNodeInfoSeq(input_seq)
+document.xml\libxml2\xmlInitNodeInfoSeq(input_seq)
 ```
 
 <details>
@@ -17165,7 +17165,7 @@ XMLPUBFUN void xmlInitParser ( void )
 **Call shape [`xmlInitParser`](../document.lm2#L114621):**
 
 ```lm2
-document\xml\libxml2\xmlInitParser()
+document.xml\libxml2\xmlInitParser()
 ```
 
 <details>
@@ -17211,7 +17211,7 @@ XMLPUBFUN int xmlInitParserCtxt ( xmlParserCtxt * ctxt )
 **Call shape [`xmlInitParserCtxt`](../document.lm2#L116701):**
 
 ```lm2
-document\xml\libxml2\xmlInitParserCtxt(input_ctxt)
+document.xml\libxml2\xmlInitParserCtxt(input_ctxt)
 ```
 
 <details>
@@ -17249,7 +17249,7 @@ XML_DEPRECATED XMLPUBFUN void xmlInitThreads ( void )
 **Call shape [`xmlInitThreads`](../document.lm2#L114389):**
 
 ```lm2
-document\xml\libxml2\xmlInitThreads()
+document.xml\libxml2\xmlInitThreads()
 ```
 
 <details>
@@ -17284,7 +17284,7 @@ XMLPUBFUN void xmlInitializeCatalog ( void )
 **Call shape [`xmlInitializeCatalog`](../document.lm2#L114627):**
 
 ```lm2
-document\xml\libxml2\xmlInitializeCatalog()
+document.xml\libxml2\xmlInitializeCatalog()
 ```
 
 <details>
@@ -17321,7 +17321,7 @@ XML_DEPRECATED XMLPUBFUN int xmlInitializeDict ( void )
 **Call shape [`xmlInitializeDict`](../document.lm2#L114328):**
 
 ```lm2
-document\xml\libxml2\xmlInitializeDict()
+document.xml\libxml2\xmlInitializeDict()
 ```
 
 <details>
@@ -17361,7 +17361,7 @@ XMLPUBFUN xmlParserErrors xmlInputSetEncodingHandler ( xmlParserInput * input , 
 **Call shape [`xmlInputSetEncodingHandler`](../document.lm2#L112015):**
 
 ```lm2
-document\xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
+document.xml\libxml2\xmlInputSetEncodingHandler(input_input input_handler)
 ```
 
 <details>
@@ -17398,7 +17398,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsBaseChar ( unsigned int ch )
 **Call shape [`xmlIsBaseChar`](../document.lm2#L117824):**
 
 ```lm2
-document\xml\libxml2\xmlIsBaseChar(input_ch)
+document.xml\libxml2\xmlIsBaseChar(input_ch)
 ```
 
 <details>
@@ -17435,7 +17435,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsBlank ( unsigned int ch )
 **Call shape [`xmlIsBlank`](../document.lm2#L117830):**
 
 ```lm2
-document\xml\libxml2\xmlIsBlank(input_ch)
+document.xml\libxml2\xmlIsBlank(input_ch)
 ```
 
 <details>
@@ -17474,7 +17474,7 @@ XMLPUBFUN int xmlIsBlankNode ( const xmlNode * node )
 **Call shape [`xmlIsBlankNode`](../document.lm2#L115496):**
 
 ```lm2
-document\xml\libxml2\xmlIsBlankNode(input_node)
+document.xml\libxml2\xmlIsBlankNode(input_node)
 ```
 
 **C implementation:** [tree.c:6635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6635)
@@ -17504,7 +17504,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsChar ( unsigned int ch )
 **Call shape [`xmlIsChar`](../document.lm2#L117836):**
 
 ```lm2
-document\xml\libxml2\xmlIsChar(input_ch)
+document.xml\libxml2\xmlIsChar(input_ch)
 ```
 
 <details>
@@ -17541,7 +17541,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsCombining ( unsigned int ch )
 **Call shape [`xmlIsCombining`](../document.lm2#L117842):**
 
 ```lm2
-document\xml\libxml2\xmlIsCombining(input_ch)
+document.xml\libxml2\xmlIsCombining(input_ch)
 ```
 
 <details>
@@ -17578,7 +17578,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsDigit ( unsigned int ch )
 **Call shape [`xmlIsDigit`](../document.lm2#L117848):**
 
 ```lm2
-document\xml\libxml2\xmlIsDigit(input_ch)
+document.xml\libxml2\xmlIsDigit(input_ch)
 ```
 
 <details>
@@ -17615,7 +17615,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsExtender ( unsigned int ch )
 **Call shape [`xmlIsExtender`](../document.lm2#L117854):**
 
 ```lm2
-document\xml\libxml2\xmlIsExtender(input_ch)
+document.xml\libxml2\xmlIsExtender(input_ch)
 ```
 
 <details>
@@ -17657,7 +17657,7 @@ allocation failed.
 **Call shape [`xmlIsID`](../document.lm2#L109717):**
 
 ```lm2
-document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
+document.xml\libxml2\xmlIsID(input_doc input_elem input_attr)
 ```
 
 **C implementation:** [valid.c:2326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2326)
@@ -17687,7 +17687,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsIdeographic ( unsigned int ch )
 **Call shape [`xmlIsIdeographic`](../document.lm2#L117860):**
 
 ```lm2
-document\xml\libxml2\xmlIsIdeographic(input_ch)
+document.xml\libxml2\xmlIsIdeographic(input_ch)
 ```
 
 <details>
@@ -17726,7 +17726,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsLetter ( int c )
 **Call shape [`xmlIsLetter`](../document.lm2#L105671):**
 
 ```lm2
-document\xml\libxml2\xmlIsLetter(input_c)
+document.xml\libxml2\xmlIsLetter(input_c)
 ```
 
 <details>
@@ -17771,7 +17771,7 @@ is available.
 **Call shape [`xmlIsMixedElement`](../document.lm2#L109180):**
 
 ```lm2
-document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
+document.xml\libxml2\xmlIsMixedElement(input_doc input_name)
 ```
 
 <details>
@@ -17808,7 +17808,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsPubidChar ( unsigned int ch )
 **Call shape [`xmlIsPubidChar`](../document.lm2#L117866):**
 
 ```lm2
-document\xml\libxml2\xmlIsPubidChar(input_ch)
+document.xml\libxml2\xmlIsPubidChar(input_ch)
 ```
 
 <details>
@@ -17849,7 +17849,7 @@ XML_DEPRECATED XMLPUBFUN int xmlIsRef ( xmlDoc * doc , xmlNode * elem , xmlAttr 
 **Call shape [`xmlIsRef`](../document.lm2#L109701):**
 
 ```lm2
-document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
+document.xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
 ```
 
 <details>
@@ -17890,7 +17890,7 @@ XMLPUBFUN int xmlIsXHTML ( const xmlChar * systemID , const xmlChar * publicID )
 **Call shape [`xmlIsXHTML`](../document.lm2#L115313):**
 
 ```lm2
-document\xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
+document.xml\libxml2\xmlIsXHTML(input_systemID input_publicID)
 ```
 
 <details>
@@ -17932,7 +17932,7 @@ XMLPUBFUN int xmlIsolat1ToUTF8 ( unsigned char * out , int * outlen , const unsi
 **Call shape [`xmlIsolat1ToUTF8`](../document.lm2#L108066):**
 
 ```lm2
-document\xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
+document.xml\libxml2\xmlIsolat1ToUTF8(input_out input_outlen input_in input_inlen)
 ```
 
 <details>
@@ -17972,7 +17972,7 @@ XMLPUBFUN int xmlKeepBlanksDefault ( int val )
 **Call shape [`xmlKeepBlanksDefault`](../document.lm2#L105790):**
 
 ```lm2
-document\xml\libxml2\xmlKeepBlanksDefault(input_val)
+document.xml\libxml2\xmlKeepBlanksDefault(input_val)
 ```
 
 <details>
@@ -18011,7 +18011,7 @@ XMLPUBFUN xmlNode * xmlLastElementChild ( xmlNode * parent )
 **Call shape [`xmlLastElementChild`](../document.lm2#L116325):**
 
 ```lm2
-document\xml\libxml2\xmlLastElementChild(input_parent)
+document.xml\libxml2\xmlLastElementChild(input_parent)
 ```
 
 <details>
@@ -18048,7 +18048,7 @@ XML_DEPRECATED XMLPUBFUN int xmlLineNumbersDefault ( int val )
 **Call shape [`xmlLineNumbersDefault`](../document.lm2#L105799):**
 
 ```lm2
-document\xml\libxml2\xmlLineNumbersDefault(input_val)
+document.xml\libxml2\xmlLineNumbersDefault(input_val)
 ```
 
 **C implementation:** [parserInternals.c:3700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-3700)
@@ -18080,7 +18080,7 @@ XMLPUBFUN void * xmlLinkGetData ( xmlLink * lk )
 **Call shape [`xmlLinkGetData`](../document.lm2#L116053):**
 
 ```lm2
-document\xml\libxml2\xmlLinkGetData(input_lk)
+document.xml\libxml2\xmlLinkGetData(input_lk)
 ```
 
 <details>
@@ -18120,7 +18120,7 @@ XMLPUBFUN int xmlListAppend ( xmlList * l , void * data )
 **Call shape [`xmlListAppend`](../document.lm2#L110412):**
 
 ```lm2
-document\xml\libxml2\xmlListAppend(input_l input_data)
+document.xml\libxml2\xmlListAppend(input_l input_data)
 ```
 
 **C implementation:** [list.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-278)
@@ -18150,7 +18150,7 @@ XMLPUBFUN void xmlListClear ( xmlList * l )
 **Call shape [`xmlListClear`](../document.lm2#L116121):**
 
 ```lm2
-document\xml\libxml2\xmlListClear(input_l)
+document.xml\libxml2\xmlListClear(input_l)
 ```
 
 **C implementation:** [list.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-384)
@@ -18183,7 +18183,7 @@ XMLPUBFUN int xmlListCopy ( xmlList * cur , xmlList * old )
 **Call shape [`xmlListCopy`](../document.lm2#L116066):**
 
 ```lm2
-document\xml\libxml2\xmlListCopy(input_cur input_old)
+document.xml\libxml2\xmlListCopy(input_cur input_old)
 ```
 
 **C implementation:** [list.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-694)
@@ -18216,7 +18216,7 @@ XMLPUBFUN xmlList * xmlListCreate ( xmlListDeallocator deallocator , xmlListData
 **Call shape [`xmlListCreate`](../document.lm2#L114240):**
 
 ```lm2
-document\xml\libxml2\xmlListCreate(input_deallocator input_compare)
+document.xml\libxml2\xmlListCreate(input_deallocator input_compare)
 ```
 
 <details>
@@ -18253,7 +18253,7 @@ XMLPUBFUN void xmlListDelete ( xmlList * l )
 **Call shape [`xmlListDelete`](../document.lm2#L116127):**
 
 ```lm2
-document\xml\libxml2\xmlListDelete(input_l)
+document.xml\libxml2\xmlListDelete(input_l)
 ```
 
 **C implementation:** [list.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-302)
@@ -18285,7 +18285,7 @@ XMLPUBFUN xmlList * xmlListDup ( xmlList * old )
 **Call shape [`xmlListDup`](../document.lm2#L116162):**
 
 ```lm2
-document\xml\libxml2\xmlListDup(input_old)
+document.xml\libxml2\xmlListDup(input_old)
 ```
 
 **C implementation:** [list.c:666](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-666)
@@ -18317,7 +18317,7 @@ XMLPUBFUN int xmlListEmpty ( xmlList * l )
 **Call shape [`xmlListEmpty`](../document.lm2#L116087):**
 
 ```lm2
-document\xml\libxml2\xmlListEmpty(input_l)
+document.xml\libxml2\xmlListEmpty(input_l)
 ```
 
 **C implementation:** [list.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-406)
@@ -18349,7 +18349,7 @@ XMLPUBFUN xmlLink * xmlListEnd ( xmlList * l )
 **Call shape [`xmlListEnd`](../document.lm2#L116105):**
 
 ```lm2
-document\xml\libxml2\xmlListEnd(input_l)
+document.xml\libxml2\xmlListEnd(input_l)
 ```
 
 **C implementation:** [list.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-434)
@@ -18381,7 +18381,7 @@ XMLPUBFUN xmlLink * xmlListFront ( xmlList * l )
 **Call shape [`xmlListFront`](../document.lm2#L116112):**
 
 ```lm2
-document\xml\libxml2\xmlListFront(input_l)
+document.xml\libxml2\xmlListFront(input_l)
 ```
 
 **C implementation:** [list.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-420)
@@ -18414,7 +18414,7 @@ XMLPUBFUN int xmlListInsert ( xmlList * l , void * data )
 **Call shape [`xmlListInsert`](../document.lm2#L110420):**
 
 ```lm2
-document\xml\libxml2\xmlListInsert(input_l input_data)
+document.xml\libxml2\xmlListInsert(input_l input_data)
 ```
 
 **C implementation:** [list.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-251)
@@ -18445,7 +18445,7 @@ XMLPUBFUN void xmlListMerge ( xmlList * l1 , xmlList * l2 )
 **Call shape [`xmlListMerge`](../document.lm2#L116076):**
 
 ```lm2
-document\xml\libxml2\xmlListMerge(input_l1 input_l2)
+document.xml\libxml2\xmlListMerge(input_l1 input_l2)
 ```
 
 **C implementation:** [list.c:653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-653)
@@ -18475,7 +18475,7 @@ XMLPUBFUN void xmlListPopBack ( xmlList * l )
 **Call shape [`xmlListPopBack`](../document.lm2#L116133):**
 
 ```lm2
-document\xml\libxml2\xmlListPopBack(input_l)
+document.xml\libxml2\xmlListPopBack(input_l)
 ```
 
 **C implementation:** [list.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-478)
@@ -18505,7 +18505,7 @@ XMLPUBFUN void xmlListPopFront ( xmlList * l )
 **Call shape [`xmlListPopFront`](../document.lm2#L116139):**
 
 ```lm2
-document\xml\libxml2\xmlListPopFront(input_l)
+document.xml\libxml2\xmlListPopFront(input_l)
 ```
 
 **C implementation:** [list.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-466)
@@ -18538,7 +18538,7 @@ XMLPUBFUN int xmlListPushBack ( xmlList * l , void * data )
 **Call shape [`xmlListPushBack`](../document.lm2#L110428):**
 
 ```lm2
-document\xml\libxml2\xmlListPushBack(input_l input_data)
+document.xml\libxml2\xmlListPushBack(input_l input_data)
 ```
 
 **C implementation:** [list.c:519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-519)
@@ -18571,7 +18571,7 @@ XMLPUBFUN int xmlListPushFront ( xmlList * l , void * data )
 **Call shape [`xmlListPushFront`](../document.lm2#L110436):**
 
 ```lm2
-document\xml\libxml2\xmlListPushFront(input_l input_data)
+document.xml\libxml2\xmlListPushFront(input_l input_data)
 ```
 
 **C implementation:** [list.c:492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-492)
@@ -18604,7 +18604,7 @@ XMLPUBFUN int xmlListRemoveAll ( xmlList * l , void * data )
 **Call shape [`xmlListRemoveAll`](../document.lm2#L110444):**
 
 ```lm2
-document\xml\libxml2\xmlListRemoveAll(input_l input_data)
+document.xml\libxml2\xmlListRemoveAll(input_l input_data)
 ```
 
 **C implementation:** [list.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-366)
@@ -18637,7 +18637,7 @@ XMLPUBFUN int xmlListRemoveFirst ( xmlList * l , void * data )
 **Call shape [`xmlListRemoveFirst`](../document.lm2#L110452):**
 
 ```lm2
-document\xml\libxml2\xmlListRemoveFirst(input_l input_data)
+document.xml\libxml2\xmlListRemoveFirst(input_l input_data)
 ```
 
 **C implementation:** [list.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-320)
@@ -18670,7 +18670,7 @@ XMLPUBFUN int xmlListRemoveLast ( xmlList * l , void * data )
 **Call shape [`xmlListRemoveLast`](../document.lm2#L110460):**
 
 ```lm2
-document\xml\libxml2\xmlListRemoveLast(input_l input_data)
+document.xml\libxml2\xmlListRemoveLast(input_l input_data)
 ```
 
 **C implementation:** [list.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-343)
@@ -18700,7 +18700,7 @@ XMLPUBFUN void xmlListReverse ( xmlList * l )
 **Call shape [`xmlListReverse`](../document.lm2#L116145):**
 
 ```lm2
-document\xml\libxml2\xmlListReverse(input_l)
+document.xml\libxml2\xmlListReverse(input_l)
 ```
 
 <details>
@@ -18740,7 +18740,7 @@ XMLPUBFUN void * xmlListReverseSearch ( xmlList * l , void * data )
 **Call shape [`xmlListReverseSearch`](../document.lm2#L110473):**
 
 ```lm2
-document\xml\libxml2\xmlListReverseSearch(input_l input_data)
+document.xml\libxml2\xmlListReverseSearch(input_l input_data)
 ```
 
 **C implementation:** [list.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-232)
@@ -18772,7 +18772,7 @@ XMLPUBFUN void xmlListReverseWalk ( xmlList * l , xmlListWalker walker , void * 
 **Call shape [`xmlListReverseWalk`](../document.lm2#L110495):**
 
 ```lm2
-document\xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
+document.xml\libxml2\xmlListReverseWalk(input_l input_walker input_user)
 ```
 
 **C implementation:** [list.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-634)
@@ -18805,7 +18805,7 @@ XMLPUBFUN void * xmlListSearch ( xmlList * l , void * data )
 **Call shape [`xmlListSearch`](../document.lm2#L110481):**
 
 ```lm2
-document\xml\libxml2\xmlListSearch(input_l input_data)
+document.xml\libxml2\xmlListSearch(input_l input_data)
 ```
 
 <details>
@@ -18844,7 +18844,7 @@ XMLPUBFUN int xmlListSize ( xmlList * l )
 **Call shape [`xmlListSize`](../document.lm2#L116094):**
 
 ```lm2
-document\xml\libxml2\xmlListSize(input_l)
+document.xml\libxml2\xmlListSize(input_l)
 ```
 
 **C implementation:** [list.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-448)
@@ -18874,7 +18874,7 @@ XMLPUBFUN void xmlListSort ( xmlList * l )
 **Call shape [`xmlListSort`](../document.lm2#L116151):**
 
 ```lm2
-document\xml\libxml2\xmlListSort(input_l)
+document.xml\libxml2\xmlListSort(input_l)
 ```
 
 **C implementation:** [list.c:582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-582)
@@ -18906,7 +18906,7 @@ XMLPUBFUN void xmlListWalk ( xmlList * l , xmlListWalker walker , void * user )
 **Call shape [`xmlListWalk`](../document.lm2#L110503):**
 
 ```lm2
-document\xml\libxml2\xmlListWalk(input_l input_walker input_user)
+document.xml\libxml2\xmlListWalk(input_l input_walker input_user)
 ```
 
 **C implementation:** [list.c:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Flist.c&lang=en#line-614)
@@ -18938,7 +18938,7 @@ XML_DEPRECATED XMLPUBFUN xmlCatalog * xmlLoadACatalog ( const char * filename )
 **Call shape [`xmlLoadACatalog`](../document.lm2#L105486):**
 
 ```lm2
-document\xml\libxml2\xmlLoadACatalog(input_filename)
+document.xml\libxml2\xmlLoadACatalog(input_filename)
 ```
 
 <details>
@@ -18977,7 +18977,7 @@ XMLPUBFUN int xmlLoadCatalog ( const char * filename )
 **Call shape [`xmlLoadCatalog`](../document.lm2#L105459):**
 
 ```lm2
-document\xml\libxml2\xmlLoadCatalog(input_filename)
+document.xml\libxml2\xmlLoadCatalog(input_filename)
 ```
 
 **C implementation:** [catalog.c:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3284)
@@ -19007,7 +19007,7 @@ XMLPUBFUN void xmlLoadCatalogs ( const char * paths )
 **Call shape [`xmlLoadCatalogs`](../document.lm2#L105611):**
 
 ```lm2
-document\xml\libxml2\xmlLoadCatalogs(input_paths)
+document.xml\libxml2\xmlLoadCatalogs(input_paths)
 ```
 
 **C implementation:** [catalog.c:3320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fcatalog.c&lang=en#line-3320)
@@ -19041,7 +19041,7 @@ XMLPUBFUN xmlParserInput * xmlLoadExternalEntity ( const char * URL , const char
 **Call shape [`xmlLoadExternalEntity`](../document.lm2#L105985):**
 
 ```lm2
-document\xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
+document.xml\libxml2\xmlLoadExternalEntity(input_URL input_ID input_ctxt)
 ```
 
 <details>
@@ -19098,7 +19098,7 @@ XML_DEPRECATED XMLPUBFUN xmlCatalog * xmlLoadSGMLSuperCatalog ( const char * fil
 **Call shape [`xmlLoadSGMLSuperCatalog`](../document.lm2#L105494):**
 
 ```lm2
-document\xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
+document.xml\libxml2\xmlLoadSGMLSuperCatalog(input_filename)
 ```
 
 <details>
@@ -19133,7 +19133,7 @@ XMLPUBFUN void xmlLockLibrary ( void )
 **Call shape [`xmlLockLibrary`](../document.lm2#L114633):**
 
 ```lm2
-document\xml\libxml2\xmlLockLibrary()
+document.xml\libxml2\xmlLockLibrary()
 ```
 
 **C implementation:** [threads.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-294)
@@ -19167,7 +19167,7 @@ xmlParserErrors error code.
 **Call shape [`xmlLookupCharEncodingHandler`](../document.lm2#L114108):**
 
 ```lm2
-document\xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
+document.xml\libxml2\xmlLookupCharEncodingHandler(input_enc input_out)
 ```
 
 <details>
@@ -19216,7 +19216,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlMallocAtomicLoc ( size_t size , const char * 
 **Call shape [`xmlMallocAtomicLoc`](../document.lm2#L114059):**
 
 ```lm2
-document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
+document.xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
 ```
 
 **C implementation:** [xmlmemory.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-82)
@@ -19248,7 +19248,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlMallocLoc ( size_t size , const char * file ,
 **Call shape [`xmlMallocLoc`](../document.lm2#L114066):**
 
 ```lm2
-document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
+document.xml\libxml2\xmlMallocLoc(input_size input_file input_line)
 ```
 
 **C implementation:** [xmlmemory.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-67)
@@ -19278,7 +19278,7 @@ XMLPUBFUN int xmlMemBlocks ( void )
 **Call shape [`xmlMemBlocks`](../document.lm2#L114447):**
 
 ```lm2
-document\xml\libxml2\xmlMemBlocks()
+document.xml\libxml2\xmlMemBlocks()
 ```
 
 **C implementation:** [xmlmemory.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-300)
@@ -19308,7 +19308,7 @@ XML_DEPRECATED XMLPUBFUN void xmlMemDisplay ( FILE * fp )
 **Call shape [`xmlMemDisplay`](../document.lm2#L114884):**
 
 ```lm2
-document\xml\libxml2\xmlMemDisplay(input_fp)
+document.xml\libxml2\xmlMemDisplay(input_fp)
 ```
 
 **C implementation:** [xmlmemory.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-324)
@@ -19339,7 +19339,7 @@ XML_DEPRECATED XMLPUBFUN void xmlMemDisplayLast ( FILE * fp , long nbBytes )
 **Call shape [`xmlMemDisplayLast`](../document.lm2#L106643):**
 
 ```lm2
-document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
+document.xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
 ```
 
 **C implementation:** [xmlmemory.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-315)
@@ -19369,7 +19369,7 @@ XMLPUBFUN void xmlMemFree ( void * ptr )
 **Call shape [`xmlMemFree`](../document.lm2#L114874):**
 
 ```lm2
-document\xml\libxml2\xmlMemFree(input_ptr)
+document.xml\libxml2\xmlMemFree(input_ptr)
 ```
 
 **C implementation:** [xmlmemory.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-185)
@@ -19404,7 +19404,7 @@ XMLPUBFUN int xmlMemGet ( xmlFreeFunc * freeFunc , xmlMallocFunc * mallocFunc , 
 **Call shape [`xmlMemGet`](../document.lm2#L110003):**
 
 ```lm2
-document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+document.xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
 ```
 
 **C implementation:** [xmlmemory.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-480)
@@ -19436,7 +19436,7 @@ XMLPUBFUN void * xmlMemMalloc ( size_t size ) LIBXML_ATTR_ALLOC_SIZE ( 1 )
 **Call shape [`xmlMemMalloc`](../document.lm2#L117802):**
 
 ```lm2
-document\xml\libxml2\xmlMemMalloc(input_size)
+document.xml\libxml2\xmlMemMalloc(input_size)
 ```
 
 **C implementation:** [xmlmemory.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-95)
@@ -19469,7 +19469,7 @@ XMLPUBFUN void * xmlMemRealloc ( void * ptr , size_t size )
 **Call shape [`xmlMemRealloc`](../document.lm2#L107278):**
 
 ```lm2
-document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
+document.xml\libxml2\xmlMemRealloc(input_ptr input_size)
 ```
 
 **C implementation:** [xmlmemory.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-142)
@@ -19504,7 +19504,7 @@ XMLPUBFUN int xmlMemSetup ( xmlFreeFunc freeFunc , xmlMallocFunc mallocFunc , xm
 **Call shape [`xmlMemSetup`](../document.lm2#L114148):**
 
 ```lm2
-document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+document.xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
 ```
 
 <details>
@@ -19546,7 +19546,7 @@ XML_DEPRECATED XMLPUBFUN void xmlMemShow ( FILE * fp , int nr )
 **Call shape [`xmlMemShow`](../document.lm2#L106631):**
 
 ```lm2
-document\xml\libxml2\xmlMemShow(input_fp input_nr)
+document.xml\libxml2\xmlMemShow(input_fp input_nr)
 ```
 
 **C implementation:** [xmlmemory.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-334)
@@ -19578,7 +19578,7 @@ XMLPUBFUN size_t xmlMemSize ( void * ptr )
 **Call shape [`xmlMemSize`](../document.lm2#L114865):**
 
 ```lm2
-document\xml\libxml2\xmlMemSize(input_ptr)
+document.xml\libxml2\xmlMemSize(input_ptr)
 ```
 
 <a id="worked-capi_537591d3550a8c0a"></a>
@@ -19587,7 +19587,7 @@ document\xml\libxml2\xmlMemSize(input_ptr)
 Compare the result of `xmlMemSize` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\xml\libxml2\xmlMemSize(ptr)
+measured :size_t document.xml\libxml2\xmlMemSize(ptr)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -19622,7 +19622,7 @@ XML_DEPRECATED XMLPUBFUN char * xmlMemStrdupLoc ( const char * str , const char 
 **Call shape [`xmlMemStrdupLoc`](../document.lm2#L105939):**
 
 ```lm2
-document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
+document.xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
 ```
 
 **C implementation:** [xmlmemory.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-222)
@@ -19652,7 +19652,7 @@ XMLPUBFUN int xmlMemUsed ( void )
 **Call shape [`xmlMemUsed`](../document.lm2#L114454):**
 
 ```lm2
-document\xml\libxml2\xmlMemUsed()
+document.xml\libxml2\xmlMemUsed()
 ```
 
 **C implementation:** [xmlmemory.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-289)
@@ -19680,7 +19680,7 @@ XML_DEPRECATED XMLPUBFUN void xmlMemoryDump ( void )
 **Call shape [`xmlMemoryDump`](../document.lm2#L114394):**
 
 ```lm2
-document\xml\libxml2\xmlMemoryDump()
+document.xml\libxml2\xmlMemoryDump()
 ```
 
 <details>
@@ -19719,7 +19719,7 @@ XMLPUBFUN char * xmlMemoryStrdup ( const char * str )
 **Call shape [`xmlMemoryStrdup`](../document.lm2#L105622):**
 
 ```lm2
-document\xml\libxml2\xmlMemoryStrdup(input_str)
+document.xml\libxml2\xmlMemoryStrdup(input_str)
 ```
 
 **C implementation:** [xmlmemory.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-235)
@@ -19752,7 +19752,7 @@ if the module could not be closed/unloaded.
 **Call shape [`xmlModuleClose`](../document.lm2#L116174):**
 
 ```lm2
-document\xml\libxml2\xmlModuleClose(input_module)
+document.xml\libxml2\xmlModuleClose(input_module)
 ```
 
 <details>
@@ -19791,7 +19791,7 @@ XML_DEPRECATED XMLPUBFUN int xmlModuleFree ( xmlModule * module )
 **Call shape [`xmlModuleFree`](../document.lm2#L116182):**
 
 ```lm2
-document\xml\libxml2\xmlModuleFree(input_module)
+document.xml\libxml2\xmlModuleFree(input_module)
 ```
 
 <details>
@@ -19829,7 +19829,7 @@ XML_DEPRECATED XMLPUBFUN xmlModule * xmlModuleOpen ( const char * filename , int
 **Call shape [`xmlModuleOpen`](../document.lm2#L106084):**
 
 ```lm2
-document\xml\libxml2\xmlModuleOpen(input_filename input_options)
+document.xml\libxml2\xmlModuleOpen(input_filename input_options)
 ```
 
 **C implementation:** [xmlmodule.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=en#line-60)
@@ -19863,7 +19863,7 @@ XML_DEPRECATED XMLPUBFUN int xmlModuleSymbol ( xmlModule * module , const char *
 **Call shape [`xmlModuleSymbol`](../document.lm2#L110519):**
 
 ```lm2
-document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
+document.xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
 ```
 
 <details>
@@ -19905,7 +19905,7 @@ XMLPUBFUN void xmlMutexLock ( xmlMutex * tok )
 **Call shape [`xmlMutexLock`](../document.lm2#L116198):**
 
 ```lm2
-document\xml\libxml2\xmlMutexLock(input_tok)
+document.xml\libxml2\xmlMutexLock(input_tok)
 ```
 
 **C implementation:** [threads.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-123)
@@ -19935,7 +19935,7 @@ XMLPUBFUN void xmlMutexUnlock ( xmlMutex * tok )
 **Call shape [`xmlMutexUnlock`](../document.lm2#L116204):**
 
 ```lm2
-document\xml\libxml2\xmlMutexUnlock(input_tok)
+document.xml\libxml2\xmlMutexUnlock(input_tok)
 ```
 
 **C implementation:** [threads.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-145)
@@ -19965,7 +19965,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlNanoHTTPAuthHeader ( void * ctx )
 **Call shape [`xmlNanoHTTPAuthHeader`](../document.lm2#L114788):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
+document.xml\libxml2\xmlNanoHTTPAuthHeader(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-186)
@@ -19993,7 +19993,7 @@ XML_DEPRECATED XMLPUBFUN void xmlNanoHTTPCleanup ( void )
 **Call shape [`xmlNanoHTTPCleanup`](../document.lm2#L114399):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPCleanup()
+document.xml\libxml2\xmlNanoHTTPCleanup()
 ```
 
 <details>
@@ -20030,7 +20030,7 @@ XML_DEPRECATED XMLPUBFUN void xmlNanoHTTPClose ( void * ctx )
 **Call shape [`xmlNanoHTTPClose`](../document.lm2#L114739):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPClose(input_ctx)
+document.xml\libxml2\xmlNanoHTTPClose(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-89)
@@ -20060,7 +20060,7 @@ XML_DEPRECATED XMLPUBFUN int xmlNanoHTTPContentLength ( void * ctx )
 **Call shape [`xmlNanoHTTPContentLength`](../document.lm2#L114723):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
+document.xml\libxml2\xmlNanoHTTPContentLength(input_ctx)
 ```
 
 <a id="worked-capi_60f7fa9c1e6274db"></a>
@@ -20071,9 +20071,9 @@ Collect the inputs of `xmlNanoHTTPContentLength` in one method description.
 ```lm2
 ReadXmlNanoHTTPContentLength:
     ctx :@
-    return: document\xml\libxml2\XML_DEPRECATED_int
+    return: document.xml\libxml2\XML_DEPRECATED_int
     run:
-        return: document\xml\libxml2\xmlNanoHTTPContentLength(ctx)
+        return: document.xml\libxml2\xmlNanoHTTPContentLength(ctx)
 ```
 
 Calling `run` yields a `XML_DEPRECATED_int` value that another method of the same input type can receive.
@@ -20105,7 +20105,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlNanoHTTPEncoding ( void * ctx )
 **Call shape [`xmlNanoHTTPEncoding`](../document.lm2#L114794):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
+document.xml\libxml2\xmlNanoHTTPEncoding(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-219)
@@ -20137,7 +20137,7 @@ XML_DEPRECATED XMLPUBFUN int xmlNanoHTTPFetch ( const char * URL , const char * 
 **Call shape [`xmlNanoHTTPFetch`](../document.lm2#L105954):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
+document.xml\libxml2\xmlNanoHTTPFetch(input_URL input_filename input_contentType)
 ```
 
 **C implementation:** [nanohttp.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-147)
@@ -20165,7 +20165,7 @@ XML_DEPRECATED XMLPUBFUN void xmlNanoHTTPInit ( void )
 **Call shape [`xmlNanoHTTPInit`](../document.lm2#L114404):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPInit()
+document.xml\libxml2\xmlNanoHTTPInit()
 ```
 
 <details>
@@ -20207,7 +20207,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlNanoHTTPMethod ( const char * URL , const cha
 **Call shape [`xmlNanoHTTPMethod`](../document.lm2#L105857):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
+document.xml\libxml2\xmlNanoHTTPMethod(input_URL input_method input_input input_contentType input_headers input_ilen)
 ```
 
 **C implementation:** [nanohttp.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-128)
@@ -20243,7 +20243,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlNanoHTTPMethodRedir ( const char * URL , cons
 **Call shape [`xmlNanoHTTPMethodRedir`](../document.lm2#L105883):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
+document.xml\libxml2\xmlNanoHTTPMethodRedir(input_URL input_method input_input input_contentType input_redir input_headers input_ilen)
 ```
 
 **C implementation:** [nanohttp.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-105)
@@ -20273,7 +20273,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlNanoHTTPMimeType ( void * ctx )
 **Call shape [`xmlNanoHTTPMimeType`](../document.lm2#L114800):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
+document.xml\libxml2\xmlNanoHTTPMimeType(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-230)
@@ -20304,7 +20304,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlNanoHTTPOpen ( const char * URL , char * * co
 **Call shape [`xmlNanoHTTPOpen`](../document.lm2#L106264):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
+document.xml\libxml2\xmlNanoHTTPOpen(input_URL input_contentType)
 ```
 
 **C implementation:** [nanohttp.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-48)
@@ -20336,7 +20336,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlNanoHTTPOpenRedir ( const char * URL , char *
 **Call shape [`xmlNanoHTTPOpenRedir`](../document.lm2#L106280):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
+document.xml\libxml2\xmlNanoHTTPOpenRedir(input_URL input_contentType input_redir)
 ```
 
 **C implementation:** [nanohttp.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-63)
@@ -20368,7 +20368,7 @@ XML_DEPRECATED XMLPUBFUN int xmlNanoHTTPRead ( void * ctx , void * dest , int le
 **Call shape [`xmlNanoHTTPRead`](../document.lm2#L106896):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
+document.xml\libxml2\xmlNanoHTTPRead(input_ctx input_dest input_len)
 ```
 
 **C implementation:** [nanohttp.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-79)
@@ -20398,7 +20398,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlNanoHTTPRedir ( void * ctx )
 **Call shape [`xmlNanoHTTPRedir`](../document.lm2#L114806):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPRedir(input_ctx)
+document.xml\libxml2\xmlNanoHTTPRedir(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-208)
@@ -20428,7 +20428,7 @@ XML_DEPRECATED XMLPUBFUN int xmlNanoHTTPReturnCode ( void * ctx )
 **Call shape [`xmlNanoHTTPReturnCode`](../document.lm2#L114729):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
+document.xml\libxml2\xmlNanoHTTPReturnCode(input_ctx)
 ```
 
 **C implementation:** [nanohttp.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-175)
@@ -20459,7 +20459,7 @@ XML_DEPRECATED XMLPUBFUN int xmlNanoHTTPSave ( void * ctxt , const char * filena
 **Call shape [`xmlNanoHTTPSave`](../document.lm2#L106881):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
+document.xml\libxml2\xmlNanoHTTPSave(input_ctxt input_filename)
 ```
 
 **C implementation:** [nanohttp.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-162)
@@ -20489,7 +20489,7 @@ XML_DEPRECATED XMLPUBFUN void xmlNanoHTTPScanProxy ( const char * URL )
 **Call shape [`xmlNanoHTTPScanProxy`](../document.lm2#L105398):**
 
 ```lm2
-document\xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
+document.xml\libxml2\xmlNanoHTTPScanProxy(input_URL)
 ```
 
 **C implementation:** [nanohttp.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fnanohttp.c&lang=en#line-36)
@@ -20519,7 +20519,7 @@ XML_DEPRECATED XMLPUBFUN xmlAutomata * xmlNewAutomata ( void )
 **Call shape [`xmlNewAutomata`](../document.lm2#L114488):**
 
 ```lm2
-document\xml\libxml2\xmlNewAutomata()
+document.xml\libxml2\xmlNewAutomata()
 ```
 
 <details>
@@ -20563,7 +20563,7 @@ allocation failed.
 **Call shape [`xmlNewCDataBlock`](../document.lm2#L109230):**
 
 ```lm2
-document\xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
+document.xml\libxml2\xmlNewCDataBlock(input_doc input_content input_len)
 ```
 
 **C implementation:** [tree.c:2380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2380)
@@ -20595,7 +20595,7 @@ XML_DEPRECATED XMLPUBFUN xmlCatalog * xmlNewCatalog ( int sgml )
 **Call shape [`xmlNewCatalog`](../document.lm2#L105703):**
 
 ```lm2
-document\xml\libxml2\xmlNewCatalog(input_sgml)
+document.xml\libxml2\xmlNewCatalog(input_sgml)
 ```
 
 <details>
@@ -20638,7 +20638,7 @@ XML_DEPRECATED XMLPUBFUN xmlCharEncodingHandler * xmlNewCharEncodingHandler ( co
 **Call shape [`xmlNewCharEncodingHandler`](../document.lm2#L106447):**
 
 ```lm2
-document\xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
+document.xml\libxml2\xmlNewCharEncodingHandler(input_name input_input input_output)
 ```
 
 <details>
@@ -20680,7 +20680,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewCharRef`](../document.lm2#L109214):**
 
 ```lm2
-document\xml\libxml2\xmlNewCharRef(input_doc input_name)
+document.xml\libxml2\xmlNewCharRef(input_doc input_name)
 ```
 
 <details>
@@ -20728,7 +20728,7 @@ are invalid or a memory allocation failed.
 **Call shape [`xmlNewChild`](../document.lm2#L110906):**
 
 ```lm2
-document\xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
+document.xml\libxml2\xmlNewChild(input_parent input_ns input_name input_content)
 ```
 
 <details>
@@ -20774,7 +20774,7 @@ allocation failed.
 **Call shape [`xmlNewComment`](../document.lm2#L114999):**
 
 ```lm2
-document\xml\libxml2\xmlNewComment(input_content)
+document.xml\libxml2\xmlNewComment(input_content)
 ```
 
 <details>
@@ -20813,7 +20813,7 @@ XMLPUBFUN xmlDoc * xmlNewDoc ( const xmlChar * version )
 **Call shape [`xmlNewDoc`](../document.lm2#L115419):**
 
 ```lm2
-document\xml\libxml2\xmlNewDoc(input_version)
+document.xml\libxml2\xmlNewDoc(input_version)
 ```
 
 **C implementation:** [tree.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-880)
@@ -20847,7 +20847,7 @@ allocation failed.
 **Call shape [`xmlNewDocComment`](../document.lm2#L109153):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocComment(input_doc input_content)
+document.xml\libxml2\xmlNewDocComment(input_doc input_content)
 ```
 
 **C implementation:** [tree.c:2415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2415)
@@ -20882,7 +20882,7 @@ error.
 **Call shape [`xmlNewDocElementContent`](../document.lm2#L109355):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
+document.xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
 ```
 
 <details>
@@ -20922,7 +20922,7 @@ allocation failed.
 **Call shape [`xmlNewDocFragment`](../document.lm2#L115868):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocFragment(input_doc)
+document.xml\libxml2\xmlNewDocFragment(input_doc)
 ```
 
 **C implementation:** [tree.c:2008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2008)
@@ -20958,7 +20958,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewDocNode`](../document.lm2#L109749):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
+document.xml\libxml2\xmlNewDocNode(input_doc input_ns input_name input_content)
 ```
 
 <details>
@@ -21015,7 +21015,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewDocNodeEatName`](../document.lm2#L109777):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
+document.xml\libxml2\xmlNewDocNodeEatName(input_doc input_ns input_name input_content)
 ```
 
 <details>
@@ -21059,7 +21059,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewDocPI`](../document.lm2#L109298):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
+document.xml\libxml2\xmlNewDocPI(input_doc input_name input_content)
 ```
 
 **C implementation:** [tree.c:1753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1753)
@@ -21094,7 +21094,7 @@ or a memory allocation failed.
 **Call shape [`xmlNewDocProp`](../document.lm2#L109312):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
+document.xml\libxml2\xmlNewDocProp(input_doc input_name input_value)
 ```
 
 <details>
@@ -21140,7 +21140,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewDocRawNode`](../document.lm2#L109759):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
+document.xml\libxml2\xmlNewDocRawNode(input_doc input_ns input_name input_content)
 ```
 
 <details>
@@ -21181,7 +21181,7 @@ allocation failed.
 **Call shape [`xmlNewDocText`](../document.lm2#L107763):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocText(input_doc input_content)
+document.xml\libxml2\xmlNewDocText(input_doc input_content)
 ```
 
 **C implementation:** [tree.c:2269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2269)
@@ -21216,7 +21216,7 @@ allocation failed.
 **Call shape [`xmlNewDocTextLen`](../document.lm2#L109239):**
 
 ```lm2
-document\xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
+document.xml\libxml2\xmlNewDocTextLen(input_doc input_content input_len)
 ```
 
 **C implementation:** [tree.c:2324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-2324)
@@ -21252,7 +21252,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewDtd`](../document.lm2#L109339):**
 
 ```lm2
-document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
+document.xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
 ```
 
 <details>
@@ -21297,7 +21297,7 @@ error.
 **Call shape [`xmlNewElementContent`](../document.lm2#L107749):**
 
 ```lm2
-document\xml\libxml2\xmlNewElementContent(input_name input_type)
+document.xml\libxml2\xmlNewElementContent(input_name input_type)
 ```
 
 <details>
@@ -21344,7 +21344,7 @@ XMLPUBFUN xmlEntity * xmlNewEntity ( xmlDoc * doc , const xmlChar * name , int t
 **Call shape [`xmlNewEntity`](../document.lm2#L109283):**
 
 ```lm2
-document\xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
+document.xml\libxml2\xmlNewEntity(input_doc input_name input_type input_publicId input_systemId input_content)
 ```
 
 <details>
@@ -21387,7 +21387,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserInput * xmlNewEntityInputStream ( xmlParserCtx
 **Call shape [`xmlNewEntityInputStream`](../document.lm2#L111678):**
 
 ```lm2
-document\xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
+document.xml\libxml2\xmlNewEntityInputStream(input_ctxt input_entity)
 ```
 
 <details>
@@ -21428,7 +21428,7 @@ XMLPUBFUN xmlParserInput * xmlNewIOInputStream ( xmlParserCtxt * ctxt , xmlParse
 **Call shape [`xmlNewIOInputStream`](../document.lm2#L111761):**
 
 ```lm2
-document\xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
+document.xml\libxml2\xmlNewIOInputStream(input_ctxt input_input input_enc)
 ```
 
 **C implementation:** [parserInternals.c:2193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2193)
@@ -21462,7 +21462,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputFromFd ( const char * url , int fd , xmlPa
 **Call shape [`xmlNewInputFromFd`](../document.lm2#L106250):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
+document.xml\libxml2\xmlNewInputFromFd(input_url input_fd input_flags)
 ```
 
 <details>
@@ -21511,7 +21511,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputFromFile ( xmlParserCtxt * ctxt , const ch
 **Call shape [`xmlNewInputFromFile`](../document.lm2#L111092):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
+document.xml\libxml2\xmlNewInputFromFile(input_ctxt input_filename)
 ```
 
 <details>
@@ -21555,7 +21555,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputFromIO ( const char * url , xmlInputReadCa
 **Call shape [`xmlNewInputFromIO`](../document.lm2#L106465):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
+document.xml\libxml2\xmlNewInputFromIO(input_url input_ioRead input_ioClose input_ioCtxt input_flags)
 ```
 
 **C implementation:** [parserInternals.c:2091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-2091)
@@ -21590,7 +21590,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputFromMemory ( const char * url , const void
 **Call shape [`xmlNewInputFromMemory`](../document.lm2#L106018):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
+document.xml\libxml2\xmlNewInputFromMemory(input_url input_mem input_size input_flags)
 ```
 
 <details>
@@ -21642,7 +21642,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputFromString ( const char * url , const char
 **Call shape [`xmlNewInputFromString`](../document.lm2#L106000):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
+document.xml\libxml2\xmlNewInputFromString(input_url input_str input_flags)
 ```
 
 <details>
@@ -21690,7 +21690,7 @@ XMLPUBFUN xmlParserErrors xmlNewInputFromUrl ( const char * url , xmlParserInput
 **Call shape [`xmlNewInputFromUrl`](../document.lm2#L106481):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
+document.xml\libxml2\xmlNewInputFromUrl(input_url input_flags input_out)
 ```
 
 <details>
@@ -21746,7 +21746,7 @@ XMLPUBFUN xmlParserInput * xmlNewInputStream ( xmlParserCtxt * ctxt )
 **Call shape [`xmlNewInputStream`](../document.lm2#L116911):**
 
 ```lm2
-document\xml\libxml2\xmlNewInputStream(input_ctxt)
+document.xml\libxml2\xmlNewInputStream(input_ctxt)
 ```
 
 <details>
@@ -21783,7 +21783,7 @@ XMLPUBFUN xmlMutex * xmlNewMutex ( void )
 **Call shape [`xmlNewMutex`](../document.lm2#L114548):**
 
 ```lm2
-document\xml\libxml2\xmlNewMutex()
+document.xml\libxml2\xmlNewMutex()
 ```
 
 **C implementation:** [threads.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-74)
@@ -21817,7 +21817,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewNode`](../document.lm2#L110948):**
 
 ```lm2
-document\xml\libxml2\xmlNewNode(input_ns input_name)
+document.xml\libxml2\xmlNewNode(input_ns input_name)
 ```
 
 <details>
@@ -21858,7 +21858,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewNodeEatName`](../document.lm2#L110962):**
 
 ```lm2
-document\xml\libxml2\xmlNewNodeEatName(input_ns input_name)
+document.xml\libxml2\xmlNewNodeEatName(input_ns input_name)
 ```
 
 <details>
@@ -21904,7 +21904,7 @@ the prefix is already in use or a memory allocation failed.
 **Call shape [`xmlNewNs`](../document.lm2#L110724):**
 
 ```lm2
-document\xml\libxml2\xmlNewNs(input_node input_href input_prefix)
+document.xml\libxml2\xmlNewNs(input_node input_href input_prefix)
 ```
 
 <details>
@@ -21950,7 +21950,7 @@ or a memory allocation failed.
 **Call shape [`xmlNewNsProp`](../document.lm2#L110880):**
 
 ```lm2
-document\xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
+document.xml\libxml2\xmlNewNsProp(input_node input_ns input_name input_value)
 ```
 
 <details>
@@ -21997,7 +21997,7 @@ or a memory allocation failed.
 **Call shape [`xmlNewNsPropEatName`](../document.lm2#L110934):**
 
 ```lm2
-document\xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
+document.xml\libxml2\xmlNewNsPropEatName(input_node input_ns input_name input_value)
 ```
 
 <details>
@@ -22040,7 +22040,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewPI`](../document.lm2#L115073):**
 
 ```lm2
-document\xml\libxml2\xmlNewPI(input_name input_content)
+document.xml\libxml2\xmlNewPI(input_name input_content)
 ```
 
 <details>
@@ -22077,7 +22077,7 @@ XMLPUBFUN xmlParserCtxt * xmlNewParserCtxt ( void )
 **Call shape [`xmlNewParserCtxt`](../document.lm2#L114558):**
 
 ```lm2
-document\xml\libxml2\xmlNewParserCtxt()
+document.xml\libxml2\xmlNewParserCtxt()
 ```
 
 <details>
@@ -22119,7 +22119,7 @@ or a memory allocation failed.
 **Call shape [`xmlNewProp`](../document.lm2#L110738):**
 
 ```lm2
-document\xml\libxml2\xmlNewProp(input_node input_name input_value)
+document.xml\libxml2\xmlNewProp(input_node input_name input_value)
 ```
 
 <details>
@@ -22160,7 +22160,7 @@ XMLPUBFUN xmlRMutex * xmlNewRMutex ( void )
 **Call shape [`xmlNewRMutex`](../document.lm2#L114569):**
 
 ```lm2
-document\xml\libxml2\xmlNewRMutex()
+document.xml\libxml2\xmlNewRMutex()
 ```
 
 **C implementation:** [threads.c:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-184)
@@ -22194,7 +22194,7 @@ invalid or a memory allocation failed.
 **Call shape [`xmlNewReference`](../document.lm2#L107800):**
 
 ```lm2
-document\xml\libxml2\xmlNewReference(input_doc input_name)
+document.xml\libxml2\xmlNewReference(input_doc input_name)
 ```
 
 <details>
@@ -22234,7 +22234,7 @@ XMLPUBFUN xmlParserCtxt * xmlNewSAXParserCtxt ( const xmlSAXHandler * sax , void
 **Call shape [`xmlNewSAXParserCtxt`](../document.lm2#L108034):**
 
 ```lm2
-document\xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
+document.xml\libxml2\xmlNewSAXParserCtxt(input_sax input_userData)
 ```
 
 <details>
@@ -22278,7 +22278,7 @@ XMLPUBFUN xmlParserInput * xmlNewStringInputStream ( xmlParserCtxt * ctxt , cons
 **Call shape [`xmlNewStringInputStream`](../document.lm2#L111331):**
 
 ```lm2
-document\xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
+document.xml\libxml2\xmlNewStringInputStream(input_ctxt input_buffer)
 ```
 
 <details>
@@ -22320,7 +22320,7 @@ allocation failed.
 **Call shape [`xmlNewText`](../document.lm2#L115006):**
 
 ```lm2
-document\xml\libxml2\xmlNewText(input_content)
+document.xml\libxml2\xmlNewText(input_content)
 ```
 
 <details>
@@ -22363,7 +22363,7 @@ are invalid or a memory allocation failed.
 **Call shape [`xmlNewTextChild`](../document.lm2#L110916):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
+document.xml\libxml2\xmlNewTextChild(input_parent input_ns input_name input_content)
 ```
 
 <details>
@@ -22408,7 +22408,7 @@ allocation failed.
 **Call shape [`xmlNewTextLen`](../document.lm2#L107438):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextLen(input_content input_len)
+document.xml\libxml2\xmlNewTextLen(input_content input_len)
 ```
 
 <a id="worked-capi_9ca2a367d122b4fb"></a>
@@ -22417,7 +22417,7 @@ document\xml\libxml2\xmlNewTextLen(input_content input_len)
 Save the address returned by `xmlNewTextLen` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlNode document\xml\libxml2\xmlNewTextLen(content len)
+address :@document.xml\libxml2\xmlNode document.xml\libxml2\xmlNewTextLen(content len)
 hasAddress :int (address != 0)
 ```
 
@@ -22460,7 +22460,7 @@ XMLPUBFUN xmlTextReader * xmlNewTextReader ( xmlParserInputBuffer * input , cons
 **Call shape [`xmlNewTextReader`](../document.lm2#L111933):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextReader(input_input input_URI)
+document.xml\libxml2\xmlNewTextReader(input_input input_URI)
 ```
 
 <details>
@@ -22499,7 +22499,7 @@ XMLPUBFUN xmlTextReader * xmlNewTextReaderFilename ( const char * URI )
 **Call shape [`xmlNewTextReaderFilename`](../document.lm2#L105388):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
+document.xml\libxml2\xmlNewTextReaderFilename(input_URI)
 ```
 
 <a id="worked-capi_d6b3f3e2af6285fa"></a>
@@ -22508,7 +22508,7 @@ document\xml\libxml2\xmlNewTextReaderFilename(input_URI)
 Save the address returned by `xmlNewTextReaderFilename` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlTextReader document\xml\libxml2\xmlNewTextReaderFilename(URI)
+address :@document.xml\libxml2\xmlTextReader document.xml\libxml2\xmlNewTextReaderFilename(URI)
 hasAddress :int (address != 0)
 ```
 
@@ -22543,7 +22543,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriter ( xmlOutputBuffer * out )
 **Call shape [`xmlNewTextWriter`](../document.lm2#L116465):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriter(input_out)
+document.xml\libxml2\xmlNewTextWriter(input_out)
 ```
 
 <details>
@@ -22585,7 +22585,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriterDoc ( xmlDoc * * doc , int compression
 **Call shape [`xmlNewTextWriterDoc`](../document.lm2#L108048):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
+document.xml\libxml2\xmlNewTextWriterDoc(input_doc input_compression)
 ```
 
 **C implementation:** [xmlwriter.c:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-337)
@@ -22618,7 +22618,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriterFilename ( const char * uri , int comp
 **Call shape [`xmlNewTextWriterFilename`](../document.lm2#L106137):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
+document.xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
 ```
 
 <a id="worked-capi_f300d6ea54c56519"></a>
@@ -22627,7 +22627,7 @@ document\xml\libxml2\xmlNewTextWriterFilename(input_uri input_compression)
 Save the address returned by `xmlNewTextWriterFilename` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlTextWriter document\xml\libxml2\xmlNewTextWriterFilename(uri compression)
+address :@document.xml\libxml2\xmlTextWriter document.xml\libxml2\xmlNewTextWriterFilename(uri compression)
 hasAddress :int (address != 0)
 ```
 
@@ -22661,7 +22661,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriterMemory ( xmlBuffer * buf , int compres
 **Call shape [`xmlNewTextWriterMemory`](../document.lm2#L108417):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
+document.xml\libxml2\xmlNewTextWriterMemory(input_buf input_compression)
 ```
 
 **C implementation:** [xmlwriter.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-259)
@@ -22692,7 +22692,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriterPushParser ( xmlParserCtxt * ctxt , in
 **Call shape [`xmlNewTextWriterPushParser`](../document.lm2#L111191):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
+document.xml\libxml2\xmlNewTextWriterPushParser(input_ctxt input_compression)
 ```
 
 **C implementation:** [xmlwriter.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-295)
@@ -22726,7 +22726,7 @@ XMLPUBFUN xmlTextWriter * xmlNewTextWriterTree ( xmlDoc * doc , xmlNode * node ,
 **Call shape [`xmlNewTextWriterTree`](../document.lm2#L109638):**
 
 ```lm2
-document\xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
+document.xml\libxml2\xmlNewTextWriterTree(input_doc input_node input_compression)
 ```
 
 **C implementation:** [xmlwriter.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-396)
@@ -22757,7 +22757,7 @@ allocation failed.
 **Call shape [`xmlNewValidCtxt`](../document.lm2#L114589):**
 
 ```lm2
-document\xml\libxml2\xmlNewValidCtxt()
+document.xml\libxml2\xmlNewValidCtxt()
 ```
 
 <details>
@@ -22796,7 +22796,7 @@ XML_DEPRECATED XMLPUBFUN void xmlNextChar ( xmlParserCtxt * ctxt )
 **Call shape [`xmlNextChar`](../document.lm2#L116549):**
 
 ```lm2
-document\xml\libxml2\xmlNextChar(input_ctxt)
+document.xml\libxml2\xmlNextChar(input_ctxt)
 ```
 
 <details>
@@ -22835,7 +22835,7 @@ XMLPUBFUN xmlNode * xmlNextElementSibling ( xmlNode * node )
 **Call shape [`xmlNextElementSibling`](../document.lm2#L116288):**
 
 ```lm2
-document\xml\libxml2\xmlNextElementSibling(input_node)
+document.xml\libxml2\xmlNextElementSibling(input_node)
 ```
 
 <details>
@@ -22876,7 +22876,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserInput * xmlNoNetExternalEntityLoader ( const c
 **Call shape [`xmlNoNetExternalEntityLoader`](../document.lm2#L105970):**
 
 ```lm2
-document\xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
+document.xml\libxml2\xmlNoNetExternalEntityLoader(input_URL input_ID input_ctxt)
 ```
 
 <details>
@@ -22916,7 +22916,7 @@ XMLPUBFUN int xmlNodeAddContent ( xmlNode * cur , const xmlChar * content )
 **Call shape [`xmlNodeAddContent`](../document.lm2#L110609):**
 
 ```lm2
-document\xml\libxml2\xmlNodeAddContent(input_cur input_content)
+document.xml\libxml2\xmlNodeAddContent(input_cur input_content)
 ```
 
 <details>
@@ -22961,7 +22961,7 @@ XMLPUBFUN int xmlNodeAddContentLen ( xmlNode * cur , const xmlChar * content , i
 **Call shape [`xmlNodeAddContentLen`](../document.lm2#L110683):**
 
 ```lm2
-document\xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
+document.xml\libxml2\xmlNodeAddContentLen(input_cur input_content input_len)
 ```
 
 <a id="worked-capi_c1a29d6c5171b1e0"></a>
@@ -22971,7 +22971,7 @@ Check whether `xmlNodeAddContentLen` succeeded.
 
 ```lm2
 int:
-    status := document\xml\libxml2\xmlNodeAddContentLen(cur content len)
+    status := document.xml\libxml2\xmlNodeAddContentLen(cur content len)
     succeeded := status = 0
 ```
 
@@ -23018,7 +23018,7 @@ XMLPUBFUN int xmlNodeBufGetContent ( xmlBuffer * buffer , const xmlNode * cur )
 **Call shape [`xmlNodeBufGetContent`](../document.lm2#L108489):**
 
 ```lm2
-document\xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
+document.xml\libxml2\xmlNodeBufGetContent(input_buffer input_cur)
 ```
 
 <details>
@@ -23061,7 +23061,7 @@ XMLPUBFUN int xmlNodeDump ( xmlBuffer * buf , xmlDoc * doc , xmlNode * cur , int
 **Call shape [`xmlNodeDump`](../document.lm2#L108563):**
 
 ```lm2
-document\xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
+document.xml\libxml2\xmlNodeDump(input_buf input_doc input_cur input_level input_format)
 ```
 
 <details>
@@ -23110,7 +23110,7 @@ XMLPUBFUN void xmlNodeDumpOutput ( xmlOutputBuffer * buf , xmlDoc * doc , xmlNod
 **Call shape [`xmlNodeDumpOutput`](../document.lm2#L111065):**
 
 ```lm2
-document\xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
+document.xml\libxml2\xmlNodeDumpOutput(input_buf input_doc input_cur input_level input_format input_encoding)
 ```
 
 <details>
@@ -23158,7 +23158,7 @@ memory allocation failed.
 **Call shape [`xmlNodeGetAttrValue`](../document.lm2#L108019):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
+document.xml\libxml2\xmlNodeGetAttrValue(input_node input_name input_nsUri input_out)
 ```
 
 <details>
@@ -23205,7 +23205,7 @@ It's up to the caller to free the memory with #xmlFree.
 **Call shape [`xmlNodeGetBase`](../document.lm2#L107845):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetBase(input_doc input_cur)
+document.xml\libxml2\xmlNodeGetBase(input_doc input_cur)
 ```
 
 **C implementation:** [tree.c:5091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5091)
@@ -23240,7 +23240,7 @@ memory allocation failed.
 **Call shape [`xmlNodeGetBaseSafe`](../document.lm2#L107908):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
+document.xml\libxml2\xmlNodeGetBaseSafe(input_doc input_cur input_baseOut)
 ```
 
 <details>
@@ -23280,7 +23280,7 @@ memory allocation failed.
 **Call shape [`xmlNodeGetContent`](../document.lm2#L115477):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetContent(input_cur)
+document.xml\libxml2\xmlNodeGetContent(input_cur)
 ```
 
 <details>
@@ -23322,7 +23322,7 @@ It's up to the caller to free the memory with #xmlFree.
 **Call shape [`xmlNodeGetLang`](../document.lm2#L115485):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetLang(input_cur)
+document.xml\libxml2\xmlNodeGetLang(input_cur)
 ```
 
 <details>
@@ -23362,7 +23362,7 @@ XMLPUBFUN int xmlNodeGetSpacePreserve ( const xmlNode * cur )
 **Call shape [`xmlNodeGetSpacePreserve`](../document.lm2#L115465):**
 
 ```lm2
-document\xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
+document.xml\libxml2\xmlNodeGetSpacePreserve(input_cur)
 ```
 
 <details>
@@ -23402,7 +23402,7 @@ XMLPUBFUN int xmlNodeIsText ( const xmlNode * node )
 **Call shape [`xmlNodeIsText`](../document.lm2#L115503):**
 
 ```lm2
-document\xml\libxml2\xmlNodeIsText(input_node)
+document.xml\libxml2\xmlNodeIsText(input_node)
 ```
 
 **C implementation:** [tree.c:6620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6620)
@@ -23434,7 +23434,7 @@ XMLPUBFUN xmlChar * xmlNodeListGetRawString ( const xmlDoc * doc , const xmlNode
 **Call shape [`xmlNodeListGetRawString`](../document.lm2#L107874):**
 
 ```lm2
-document\xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
+document.xml\libxml2\xmlNodeListGetRawString(input_doc input_list input_inLine)
 ```
 
 **C implementation:** [tree.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-1413)
@@ -23468,7 +23468,7 @@ XMLPUBFUN xmlChar * xmlNodeListGetString ( xmlDoc * doc , const xmlNode * list ,
 **Call shape [`xmlNodeListGetString`](../document.lm2#L109371):**
 
 ```lm2
-document\xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
+document.xml\libxml2\xmlNodeListGetString(input_doc input_list input_inLine)
 ```
 
 <details>
@@ -23514,7 +23514,7 @@ XMLPUBFUN int xmlNodeSetBase ( xmlNode * cur , const xmlChar * uri )
 **Call shape [`xmlNodeSetBase`](../document.lm2#L110654):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetBase(input_cur input_uri)
+document.xml\libxml2\xmlNodeSetBase(input_cur input_uri)
 ```
 
 **C implementation:** [tree.c:4921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4921)
@@ -23547,7 +23547,7 @@ XMLPUBFUN int xmlNodeSetContent ( xmlNode * cur , const xmlChar * content )
 **Call shape [`xmlNodeSetContent`](../document.lm2#L110617):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetContent(input_cur input_content)
+document.xml\libxml2\xmlNodeSetContent(input_cur input_content)
 ```
 
 <details>
@@ -23600,7 +23600,7 @@ XMLPUBFUN int xmlNodeSetContentLen ( xmlNode * cur , const xmlChar * content , i
 **Call shape [`xmlNodeSetContentLen`](../document.lm2#L110692):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
+document.xml\libxml2\xmlNodeSetContentLen(input_cur input_content input_len)
 ```
 
 **C implementation:** [tree.c:5400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5400)
@@ -23634,7 +23634,7 @@ memory allocation failed.
 **Call shape [`xmlNodeSetLang`](../document.lm2#L110630):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetLang(input_cur input_lang)
+document.xml\libxml2\xmlNodeSetLang(input_cur input_lang)
 ```
 
 **C implementation:** [tree.c:4742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4742)
@@ -23665,7 +23665,7 @@ XMLPUBFUN void xmlNodeSetName ( xmlNode * cur , const xmlChar * name )
 **Call shape [`xmlNodeSetName`](../document.lm2#L110641):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetName(input_cur input_name)
+document.xml\libxml2\xmlNodeSetName(input_cur input_name)
 ```
 
 **C implementation:** [tree.c:4874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4874)
@@ -23699,7 +23699,7 @@ memory allocation failed.
 **Call shape [`xmlNodeSetSpacePreserve`](../document.lm2#L110552):**
 
 ```lm2
-document\xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
+document.xml\libxml2\xmlNodeSetSpacePreserve(input_cur input_val)
 ```
 
 **C implementation:** [tree.c:4802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4802)
@@ -23731,7 +23731,7 @@ XMLPUBFUN int xmlNormalizeURIPath ( char * path )
 **Call shape [`xmlNormalizeURIPath`](../document.lm2#L114905):**
 
 ```lm2
-document\xml\libxml2\xmlNormalizeURIPath(input_path)
+document.xml\libxml2\xmlNormalizeURIPath(input_path)
 ```
 
 <details>
@@ -23768,7 +23768,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlNormalizeWindowsPath ( const xmlChar * pat
 **Call shape [`xmlNormalizeWindowsPath`](../document.lm2#L115105):**
 
 ```lm2
-document\xml\libxml2\xmlNormalizeWindowsPath(input_path)
+document.xml\libxml2\xmlNormalizeWindowsPath(input_path)
 ```
 
 <details>
@@ -23810,7 +23810,7 @@ xmlParserErrors error code.
 **Call shape [`xmlOpenCharEncodingHandler`](../document.lm2#L106209):**
 
 ```lm2
-document\xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
+document.xml\libxml2\xmlOpenCharEncodingHandler(input_name input_output input_out)
 ```
 
 <details>
@@ -23860,7 +23860,7 @@ code in case of error.
 **Call shape [`xmlOutputBufferClose`](../document.lm2#L116436):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferClose(input_out)
+document.xml\libxml2\xmlOutputBufferClose(input_out)
 ```
 
 **C implementation:** [xmlIO.c:1442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1442)
@@ -23893,7 +23893,7 @@ XMLPUBFUN xmlOutputBuffer * xmlOutputBufferCreateBuffer ( xmlBuffer * buffer , x
 **Call shape [`xmlOutputBufferCreateBuffer`](../document.lm2#L108529):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
+document.xml\libxml2\xmlOutputBufferCreateBuffer(input_buffer input_encoder)
 ```
 
 <details>
@@ -23933,7 +23933,7 @@ XMLPUBFUN xmlOutputBuffer * xmlOutputBufferCreateFd ( int fd , xmlCharEncodingHa
 **Call shape [`xmlOutputBufferCreateFd`](../document.lm2#L106576):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
+document.xml\libxml2\xmlOutputBufferCreateFd(input_fd input_encoder)
 ```
 
 <details>
@@ -23973,7 +23973,7 @@ XMLPUBFUN xmlOutputBuffer * xmlOutputBufferCreateFile ( FILE * file , xmlCharEnc
 **Call shape [`xmlOutputBufferCreateFile`](../document.lm2#L106705):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
+document.xml\libxml2\xmlOutputBufferCreateFile(input_file input_encoder)
 ```
 
 <details>
@@ -24012,7 +24012,7 @@ XMLPUBFUN xmlOutputBuffer * xmlOutputBufferCreateFilename ( const char * URI , x
 **Call shape [`xmlOutputBufferCreateFilename`](../document.lm2#L106308):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
+document.xml\libxml2\xmlOutputBufferCreateFilename(input_URI input_encoder input_compression)
 ```
 
 **C implementation:** [xmlIO.c:1726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-1726)
@@ -24044,7 +24044,7 @@ XMLPUBFUN xmlOutputBufferCreateFilenameFunc xmlOutputBufferCreateFilenameDefault
 **Call shape [`xmlOutputBufferCreateFilenameDefault`](../document.lm2#L117998):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
+document.xml\libxml2\xmlOutputBufferCreateFilenameDefault(input_func)
 ```
 
 **C implementation:** [xmlIO.c:2196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2196)
@@ -24079,7 +24079,7 @@ XMLPUBFUN xmlOutputBuffer * xmlOutputBufferCreateIO ( xmlOutputWriteCallback iow
 **Call shape [`xmlOutputBufferCreateIO`](../document.lm2#L114296):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
+document.xml\libxml2\xmlOutputBufferCreateIO(input_iowrite input_ioclose input_ioctx input_encoder)
 ```
 
 <details>
@@ -24118,7 +24118,7 @@ XMLPUBFUN int xmlOutputBufferFlush ( xmlOutputBuffer * out )
 **Call shape [`xmlOutputBufferFlush`](../document.lm2#L116443):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferFlush(input_out)
+document.xml\libxml2\xmlOutputBufferFlush(input_out)
 ```
 
 **C implementation:** [xmlIO.c:2647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2647)
@@ -24150,7 +24150,7 @@ XMLPUBFUN const xmlChar * xmlOutputBufferGetContent ( xmlOutputBuffer * out )
 **Call shape [`xmlOutputBufferGetContent`](../document.lm2#L116454):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferGetContent(input_out)
+document.xml\libxml2\xmlOutputBufferGetContent(input_out)
 ```
 
 <details>
@@ -24189,7 +24189,7 @@ XMLPUBFUN size_t xmlOutputBufferGetSize ( xmlOutputBuffer * out )
 **Call shape [`xmlOutputBufferGetSize`](../document.lm2#L116476):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferGetSize(input_out)
+document.xml\libxml2\xmlOutputBufferGetSize(input_out)
 ```
 
 <a id="worked-capi_b0acfb2bbc0c99d1"></a>
@@ -24198,7 +24198,7 @@ document\xml\libxml2\xmlOutputBufferGetSize(input_out)
 Compare the result of `xmlOutputBufferGetSize` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\xml\libxml2\xmlOutputBufferGetSize(givenOut)
+measured :size_t document.xml\libxml2\xmlOutputBufferGetSize(givenOut)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -24236,7 +24236,7 @@ in case of error.
 **Call shape [`xmlOutputBufferWrite`](../document.lm2#L110994):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
+document.xml\libxml2\xmlOutputBufferWrite(input_out input_len input_buf)
 ```
 
 **C implementation:** [xmlIO.c:2395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2395)
@@ -24271,7 +24271,7 @@ in case of error.
 **Call shape [`xmlOutputBufferWriteEscape`](../document.lm2#L111012):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
+document.xml\libxml2\xmlOutputBufferWriteEscape(input_out input_str input_escaping)
 ```
 
 **C implementation:** [xmlIO.c:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2500)
@@ -24305,7 +24305,7 @@ in case of error.
 **Call shape [`xmlOutputBufferWriteString`](../document.lm2#L110977):**
 
 ```lm2
-document\xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
+document.xml\libxml2\xmlOutputBufferWriteString(input_out input_str)
 ```
 
 **C implementation:** [xmlIO.c:2572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2572)
@@ -24338,7 +24338,7 @@ caller.
 **Call shape [`xmlParseAttValue`](../document.lm2#L116775):**
 
 ```lm2
-document\xml\libxml2\xmlParseAttValue(input_ctxt)
+document.xml\libxml2\xmlParseAttValue(input_ctxt)
 ```
 
 <details>
@@ -24407,7 +24407,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlParseAttribute ( xmlParserCtxt * ctx
 **Call shape [`xmlParseAttribute`](../document.lm2#L111569):**
 
 ```lm2
-document\xml\libxml2\xmlParseAttribute(input_ctxt input_value)
+document.xml\libxml2\xmlParseAttribute(input_ctxt input_value)
 ```
 
 <details>
@@ -24469,7 +24469,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseAttributeListDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseAttributeListDecl`](../document.lm2#L116555):**
 
 ```lm2
-document\xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
+document.xml\libxml2\xmlParseAttributeListDecl(input_ctxt)
 ```
 
 <details>
@@ -24513,7 +24513,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParseAttributeType ( xmlParserCtxt * ctxt , xmlE
 **Call shape [`xmlParseAttributeType`](../document.lm2#L111600):**
 
 ```lm2
-document\xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
+document.xml\libxml2\xmlParseAttributeType(input_ctxt input_tree)
 ```
 
 <details>
@@ -24594,7 +24594,7 @@ the parser error code otherwise
 **Call shape [`xmlParseBalancedChunkMemory`](../document.lm2#L109824):**
 
 ```lm2
-document\xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
+document.xml\libxml2\xmlParseBalancedChunkMemory(input_doc input_sax input_user_data input_depth input_string input_lst)
 ```
 
 <details>
@@ -24644,7 +24644,7 @@ otherwise.
 **Call shape [`xmlParseBalancedChunkMemoryRecover`](../document.lm2#L109848):**
 
 ```lm2
-document\xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
+document.xml\libxml2\xmlParseBalancedChunkMemoryRecover(input_doc input_sax input_user_data input_depth input_string input_lst input_recover)
 ```
 
 <details>
@@ -24694,7 +24694,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseCDSect ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseCDSect`](../document.lm2#L116561):**
 
 ```lm2
-document\xml\libxml2\xmlParseCDSect(input_ctxt)
+document.xml\libxml2\xmlParseCDSect(input_ctxt)
 ```
 
 <details>
@@ -24741,7 +24741,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlParseCatalogFile ( const char * filename )
 **Call shape [`xmlParseCatalogFile`](../document.lm2#L105505):**
 
 ```lm2
-document\xml\libxml2\xmlParseCatalogFile(input_filename)
+document.xml\libxml2\xmlParseCatalogFile(input_filename)
 ```
 
 <details>
@@ -24779,7 +24779,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseCharData ( xmlParserCtxt * ctxt , int cdat
 **Call shape [`xmlParseCharData`](../document.lm2#L111179):**
 
 ```lm2
-document\xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
+document.xml\libxml2\xmlParseCharData(input_ctxt input_cdata)
 ```
 
 **C implementation:** [parser.c:4765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-4765)
@@ -24812,7 +24812,7 @@ if not recognized.
 **Call shape [`xmlParseCharEncoding`](../document.lm2#L105590):**
 
 ```lm2
-document\xml\libxml2\xmlParseCharEncoding(input_name)
+document.xml\libxml2\xmlParseCharEncoding(input_name)
 ```
 
 **C implementation:** [encoding.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fencoding.c&lang=en#line-643)
@@ -24844,7 +24844,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParseCharRef ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseCharRef`](../document.lm2#L116488):**
 
 ```lm2
-document\xml\libxml2\xmlParseCharRef(input_ctxt)
+document.xml\libxml2\xmlParseCharRef(input_ctxt)
 ```
 
 <details>
@@ -24893,7 +24893,7 @@ XMLPUBFUN int xmlParseChunk ( xmlParserCtxt * ctxt , const char * chunk , int si
 **Call shape [`xmlParseChunk`](../document.lm2#L111166):**
 
 ```lm2
-document\xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
+document.xml\libxml2\xmlParseChunk(input_ctxt input_chunk input_size input_terminate)
 ```
 
 <details>
@@ -24947,7 +24947,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseComment ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseComment`](../document.lm2#L116567):**
 
 ```lm2
-document\xml\libxml2\xmlParseComment(input_ctxt)
+document.xml\libxml2\xmlParseComment(input_ctxt)
 ```
 
 <details>
@@ -24989,7 +24989,7 @@ XMLPUBFUN void xmlParseContent ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseContent`](../document.lm2#L116959):**
 
 ```lm2
-document\xml\libxml2\xmlParseContent(input_ctxt)
+document.xml\libxml2\xmlParseContent(input_ctxt)
 ```
 
 **C implementation:** [parser.c:9681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-9681)
@@ -25025,7 +25025,7 @@ the parser error code otherwise
 **Call shape [`xmlParseCtxtExternalEntity`](../document.lm2#L111437):**
 
 ```lm2
-document\xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
+document.xml\libxml2\xmlParseCtxtExternalEntity(input_ctx input_URL input_ID input_lst)
 ```
 
 <details>
@@ -25065,7 +25065,7 @@ XMLPUBFUN xmlDtd * xmlParseDTD ( const xmlChar * publicId , const xmlChar * syst
 **Call shape [`xmlParseDTD`](../document.lm2#L115184):**
 
 ```lm2
-document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
+document.xml\libxml2\xmlParseDTD(input_publicId input_systemId)
 ```
 
 **C implementation:** [parser.c:11693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11693)
@@ -25099,7 +25099,7 @@ or XML_ATTRIBUTE_FIXED.
 **Call shape [`xmlParseDefaultDecl`](../document.lm2#L111556):**
 
 ```lm2
-document\xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
+document.xml\libxml2\xmlParseDefaultDecl(input_ctxt input_value)
 ```
 
 <details>
@@ -25156,7 +25156,7 @@ XMLPUBFUN xmlDoc * xmlParseDoc ( const xmlChar * cur )
 **Call shape [`xmlParseDoc`](../document.lm2#L115039):**
 
 ```lm2
-document\xml\libxml2\xmlParseDoc(input_cur)
+document.xml\libxml2\xmlParseDoc(input_cur)
 ```
 
 <details>
@@ -25200,7 +25200,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseDocTypeDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseDocTypeDecl`](../document.lm2#L116573):**
 
 ```lm2
-document\xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
+document.xml\libxml2\xmlParseDocTypeDecl(input_ctxt)
 ```
 
 <details>
@@ -25246,7 +25246,7 @@ XMLPUBFUN int xmlParseDocument ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseDocument`](../document.lm2#L116708):**
 
 ```lm2
-document\xml\libxml2\xmlParseDocument(input_ctxt)
+document.xml\libxml2\xmlParseDocument(input_ctxt)
 ```
 
 <details>
@@ -25287,7 +25287,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseElement ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseElement`](../document.lm2#L116579):**
 
 ```lm2
-document\xml\libxml2\xmlParseElement(input_ctxt)
+document.xml\libxml2\xmlParseElement(input_ctxt)
 ```
 
 <details>
@@ -25334,7 +25334,7 @@ hierarchy.
 **Call shape [`xmlParseElementChildrenContentDecl`](../document.lm2#L111205):**
 
 ```lm2
-document\xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
+document.xml\libxml2\xmlParseElementChildrenContentDecl(input_ctxt input_inputchk)
 ```
 
 <details>
@@ -25394,7 +25394,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParseElementContentDecl ( xmlParserCtxt * ctxt ,
 **Call shape [`xmlParseElementContentDecl`](../document.lm2#L111485):**
 
 ```lm2
-document\xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
+document.xml\libxml2\xmlParseElementContentDecl(input_ctxt input_name input_result)
 ```
 
 <details>
@@ -25435,7 +25435,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParseElementDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseElementDecl`](../document.lm2#L116495):**
 
 ```lm2
-document\xml\libxml2\xmlParseElementDecl(input_ctxt)
+document.xml\libxml2\xmlParseElementDecl(input_ctxt)
 ```
 
 <details>
@@ -25480,7 +25480,7 @@ XML_DEPRECATED XMLPUBFUN xmlElementContent * xmlParseElementMixedContentDecl ( x
 **Call shape [`xmlParseElementMixedContentDecl`](../document.lm2#L111214):**
 
 ```lm2
-document\xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
+document.xml\libxml2\xmlParseElementMixedContentDecl(input_ctxt input_inputchk)
 ```
 
 <details>
@@ -25528,7 +25528,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseEncName ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseEncName`](../document.lm2#L116782):**
 
 ```lm2
-document\xml\libxml2\xmlParseEncName(input_ctxt)
+document.xml\libxml2\xmlParseEncName(input_ctxt)
 ```
 
 <details>
@@ -25569,7 +25569,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlParseEncodingDecl ( xmlParserCtxt * 
 **Call shape [`xmlParseEncodingDecl`](../document.lm2#L116742):**
 
 ```lm2
-document\xml\libxml2\xmlParseEncodingDecl(input_ctxt)
+document.xml\libxml2\xmlParseEncodingDecl(input_ctxt)
 ```
 
 <details>
@@ -25613,7 +25613,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseEndTag ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseEndTag`](../document.lm2#L116585):**
 
 ```lm2
-document\xml\libxml2\xmlParseEndTag(input_ctxt)
+document.xml\libxml2\xmlParseEndTag(input_ctxt)
 ```
 
 <details>
@@ -25658,7 +25658,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlParseEntity ( const char * filename )
 **Call shape [`xmlParseEntity`](../document.lm2#L105512):**
 
 ```lm2
-document\xml\libxml2\xmlParseEntity(input_filename)
+document.xml\libxml2\xmlParseEntity(input_filename)
 ```
 
 <details>
@@ -25704,7 +25704,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseEntityDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseEntityDecl`](../document.lm2#L116591):**
 
 ```lm2
-document\xml\libxml2\xmlParseEntityDecl(input_ctxt)
+document.xml\libxml2\xmlParseEntityDecl(input_ctxt)
 ```
 
 <details>
@@ -25756,7 +25756,7 @@ XML_DEPRECATED XMLPUBFUN xmlEntity * xmlParseEntityRef ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseEntityRef`](../document.lm2#L116827):**
 
 ```lm2
-document\xml\libxml2\xmlParseEntityRef(input_ctxt)
+document.xml\libxml2\xmlParseEntityRef(input_ctxt)
 ```
 
 <details>
@@ -25796,7 +25796,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseEntityValue ( xmlParserCtxt * ctxt , 
 **Call shape [`xmlParseEntityValue`](../document.lm2#L111543):**
 
 ```lm2
-document\xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
+document.xml\libxml2\xmlParseEntityValue(input_ctxt input_orig)
 ```
 
 <details>
@@ -25839,7 +25839,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParseEnumeratedType ( xmlParserCtxt * ctxt , xml
 **Call shape [`xmlParseEnumeratedType`](../document.lm2#L111608):**
 
 ```lm2
-document\xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
+document.xml\libxml2\xmlParseEnumeratedType(input_ctxt input_tree)
 ```
 
 <details>
@@ -25882,7 +25882,7 @@ XML_DEPRECATED XMLPUBFUN xmlEnumeration * xmlParseEnumerationType ( xmlParserCtx
 **Call shape [`xmlParseEnumerationType`](../document.lm2#L116838):**
 
 ```lm2
-document\xml\libxml2\xmlParseEnumerationType(input_ctxt)
+document.xml\libxml2\xmlParseEnumerationType(input_ctxt)
 ```
 
 <details>
@@ -25928,7 +25928,7 @@ as a result of the parsing.
 **Call shape [`xmlParseExtParsedEnt`](../document.lm2#L116503):**
 
 ```lm2
-document\xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
+document.xml\libxml2\xmlParseExtParsedEnt(input_ctxt)
 ```
 
 <details>
@@ -25976,7 +25976,7 @@ the parser error code otherwise
 **Call shape [`xmlParseExternalEntity`](../document.lm2#L109801):**
 
 ```lm2
-document\xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
+document.xml\libxml2\xmlParseExternalEntity(input_doc input_sax input_user_data input_depth input_URL input_ID input_lst)
 ```
 
 <details>
@@ -26024,7 +26024,7 @@ it is possible to return NULL and have publicID set.
 **Call shape [`xmlParseExternalID`](../document.lm2#L111586):**
 
 ```lm2
-document\xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
+document.xml\libxml2\xmlParseExternalID(input_ctxt input_publicId input_strict)
 ```
 
 <details>
@@ -26073,7 +26073,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseExternalSubset ( xmlParserCtxt * ctxt , co
 **Call shape [`xmlParseExternalSubset`](../document.lm2#L111419):**
 
 ```lm2
-document\xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
+document.xml\libxml2\xmlParseExternalSubset(input_ctxt input_publicId input_systemId)
 ```
 
 <details>
@@ -26118,7 +26118,7 @@ NULL otherwise.
 **Call shape [`xmlParseFile`](../document.lm2#L105544):**
 
 ```lm2
-document\xml\libxml2\xmlParseFile(input_filename)
+document.xml\libxml2\xmlParseFile(input_filename)
 ```
 
 <a id="worked-capi_a1d43ad08f523e3c"></a>
@@ -26127,7 +26127,7 @@ document\xml\libxml2\xmlParseFile(input_filename)
 Save the address returned by `xmlParseFile` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlDoc document\xml\libxml2\xmlParseFile(filename)
+address :@document.xml\libxml2\xmlDoc document.xml\libxml2\xmlParseFile(filename)
 hasAddress :int (address != 0)
 ```
 
@@ -26177,7 +26177,7 @@ error code otherwise
 **Call shape [`xmlParseInNodeContext`](../document.lm2#L110538):**
 
 ```lm2
-document\xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
+document.xml\libxml2\xmlParseInNodeContext(input_node input_data input_datalen input_options input_lst)
 ```
 
 <details>
@@ -26224,7 +26224,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseMarkupDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseMarkupDecl`](../document.lm2#L116597):**
 
 ```lm2
-document\xml\libxml2\xmlParseMarkupDecl(input_ctxt)
+document.xml\libxml2\xmlParseMarkupDecl(input_ctxt)
 ```
 
 <details>
@@ -26280,7 +26280,7 @@ XMLPUBFUN xmlDoc * xmlParseMemory ( const char * buffer , int size )
 **Call shape [`xmlParseMemory`](../document.lm2#L106046):**
 
 ```lm2
-document\xml\libxml2\xmlParseMemory(input_buffer input_size)
+document.xml\libxml2\xmlParseMemory(input_buffer input_size)
 ```
 
 <details>
@@ -26322,7 +26322,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseMisc ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseMisc`](../document.lm2#L116603):**
 
 ```lm2
-document\xml\libxml2\xmlParseMisc(input_ctxt)
+document.xml\libxml2\xmlParseMisc(input_ctxt)
 ```
 
 <details>
@@ -26363,7 +26363,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlParseName ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseName`](../document.lm2#L116749):**
 
 ```lm2
-document\xml\libxml2\xmlParseName(input_ctxt)
+document.xml\libxml2\xmlParseName(input_ctxt)
 ```
 
 <details>
@@ -26411,7 +26411,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseNmtoken ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseNmtoken`](../document.lm2#L116789):**
 
 ```lm2
-document\xml\libxml2\xmlParseNmtoken(input_ctxt)
+document.xml\libxml2\xmlParseNmtoken(input_ctxt)
 ```
 
 <details>
@@ -26454,7 +26454,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseNotationDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseNotationDecl`](../document.lm2#L116609):**
 
 ```lm2
-document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
+document.xml\libxml2\xmlParseNotationDecl(input_ctxt)
 ```
 
 <details>
@@ -26504,7 +26504,7 @@ XML_DEPRECATED XMLPUBFUN xmlEnumeration * xmlParseNotationType ( xmlParserCtxt *
 **Call shape [`xmlParseNotationType`](../document.lm2#L116845):**
 
 ```lm2
-document\xml\libxml2\xmlParseNotationType(input_ctxt)
+document.xml\libxml2\xmlParseNotationType(input_ctxt)
 ```
 
 <details>
@@ -26551,7 +26551,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParsePEReference ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParsePEReference`](../document.lm2#L116615):**
 
 ```lm2
-document\xml\libxml2\xmlParsePEReference(input_ctxt)
+document.xml\libxml2\xmlParsePEReference(input_ctxt)
 ```
 
 <details>
@@ -26590,7 +26590,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParsePI ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParsePI`](../document.lm2#L116621):**
 
 ```lm2
-document\xml\libxml2\xmlParsePI(input_ctxt)
+document.xml\libxml2\xmlParsePI(input_ctxt)
 ```
 
 <details>
@@ -26633,7 +26633,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlParsePITarget ( xmlParserCtxt * ctxt
 **Call shape [`xmlParsePITarget`](../document.lm2#L116756):**
 
 ```lm2
-document\xml\libxml2\xmlParsePITarget(input_ctxt)
+document.xml\libxml2\xmlParsePITarget(input_ctxt)
 ```
 
 <details>
@@ -26674,7 +26674,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParsePubidLiteral ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParsePubidLiteral`](../document.lm2#L116796):**
 
 ```lm2
-document\xml\libxml2\xmlParsePubidLiteral(input_ctxt)
+document.xml\libxml2\xmlParsePubidLiteral(input_ctxt)
 ```
 
 <details>
@@ -26715,7 +26715,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseReference ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseReference`](../document.lm2#L116629):**
 
 ```lm2
-document\xml\libxml2\xmlParseReference(input_ctxt)
+document.xml\libxml2\xmlParseReference(input_ctxt)
 ```
 
 <details>
@@ -26762,7 +26762,7 @@ but no value was specified for the standalone attribute).
 **Call shape [`xmlParseSDDecl`](../document.lm2#L116512):**
 
 ```lm2
-document\xml\libxml2\xmlParseSDDecl(input_ctxt)
+document.xml\libxml2\xmlParseSDDecl(input_ctxt)
 ```
 
 <details>
@@ -26818,7 +26818,7 @@ XML_DEPRECATED XMLPUBFUN const xmlChar * xmlParseStartTag ( xmlParserCtxt * ctxt
 **Call shape [`xmlParseStartTag`](../document.lm2#L116763):**
 
 ```lm2
-document\xml\libxml2\xmlParseStartTag(input_ctxt)
+document.xml\libxml2\xmlParseStartTag(input_ctxt)
 ```
 
 <details>
@@ -26875,7 +26875,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseSystemLiteral ( xmlParserCtxt * ctxt 
 **Call shape [`xmlParseSystemLiteral`](../document.lm2#L116803):**
 
 ```lm2
-document\xml\libxml2\xmlParseSystemLiteral(input_ctxt)
+document.xml\libxml2\xmlParseSystemLiteral(input_ctxt)
 ```
 
 <details>
@@ -26916,7 +26916,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseTextDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseTextDecl`](../document.lm2#L116635):**
 
 ```lm2
-document\xml\libxml2\xmlParseTextDecl(input_ctxt)
+document.xml\libxml2\xmlParseTextDecl(input_ctxt)
 ```
 
 <details>
@@ -26957,7 +26957,7 @@ XMLPUBFUN xmlURI * xmlParseURI ( const char * str )
 **Call shape [`xmlParseURI`](../document.lm2#L105633):**
 
 ```lm2
-document\xml\libxml2\xmlParseURI(input_str)
+document.xml\libxml2\xmlParseURI(input_str)
 ```
 
 <details>
@@ -26997,7 +26997,7 @@ XMLPUBFUN xmlURI * xmlParseURIRaw ( const char * str , int raw )
 **Call shape [`xmlParseURIRaw`](../document.lm2#L106124):**
 
 ```lm2
-document\xml\libxml2\xmlParseURIRaw(input_str input_raw)
+document.xml\libxml2\xmlParseURIRaw(input_str input_raw)
 ```
 
 <details>
@@ -27037,7 +27037,7 @@ XMLPUBFUN int xmlParseURIReference ( xmlURI * uri , const char * str )
 **Call shape [`xmlParseURIReference`](../document.lm2#L113613):**
 
 ```lm2
-document\xml\libxml2\xmlParseURIReference(input_uri input_str)
+document.xml\libxml2\xmlParseURIReference(input_uri input_str)
 ```
 
 <details>
@@ -27078,7 +27078,7 @@ or -1 if a memory allocation failed.
 **Call shape [`xmlParseURISafe`](../document.lm2#L106294):**
 
 ```lm2
-document\xml\libxml2\xmlParseURISafe(input_str input_uri)
+document.xml\libxml2\xmlParseURISafe(input_str input_uri)
 ```
 
 <details>
@@ -27119,7 +27119,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseVersionInfo ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseVersionInfo`](../document.lm2#L116810):**
 
 ```lm2
-document\xml\libxml2\xmlParseVersionInfo(input_ctxt)
+document.xml\libxml2\xmlParseVersionInfo(input_ctxt)
 ```
 
 <details>
@@ -27162,7 +27162,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlParseVersionNum ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseVersionNum`](../document.lm2#L116817):**
 
 ```lm2
-document\xml\libxml2\xmlParseVersionNum(input_ctxt)
+document.xml\libxml2\xmlParseVersionNum(input_ctxt)
 ```
 
 <a id="worked-capi_88f00d0f2121579f"></a>
@@ -27171,7 +27171,7 @@ document\xml\libxml2\xmlParseVersionNum(input_ctxt)
 Save the address returned by `xmlParseVersionNum` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\XML_DEPRECATED_xmlChar document\xml\libxml2\xmlParseVersionNum(ctxt)
+address :@document.xml\libxml2\XML_DEPRECATED_xmlChar document.xml\libxml2\xmlParseVersionNum(ctxt)
 hasAddress :int (address != 0)
 ```
 
@@ -27217,7 +27217,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParseXMLDecl ( xmlParserCtxt * ctxt )
 **Call shape [`xmlParseXMLDecl`](../document.lm2#L116641):**
 
 ```lm2
-document\xml\libxml2\xmlParseXMLDecl(input_ctxt)
+document.xml\libxml2\xmlParseXMLDecl(input_ctxt)
 ```
 
 <details>
@@ -27259,7 +27259,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParserAddNodeInfo ( xmlParserCtxt * ctxt , xmlP
 **Call shape [`xmlParserAddNodeInfo`](../document.lm2#L111825):**
 
 ```lm2
-document\xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
+document.xml\libxml2\xmlParserAddNodeInfo(input_ctxt input_info)
 ```
 
 <details>
@@ -27329,7 +27329,7 @@ XML_DEPRECATED XMLPUBFUN const xmlParserNodeInfo * xmlParserFindNodeInfo ( xmlPa
 **Call shape [`xmlParserFindNodeInfo`](../document.lm2#L111692):**
 
 ```lm2
-document\xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
+document.xml\libxml2\xmlParserFindNodeInfo(input_ctxt input_node)
 ```
 
 <details>
@@ -27371,7 +27371,7 @@ XML_DEPRECATED XMLPUBFUN unsigned long xmlParserFindNodeInfoIndex ( xmlParserNod
 **Call shape [`xmlParserFindNodeInfoIndex`](../document.lm2#L112029):**
 
 ```lm2
-document\xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
+document.xml\libxml2\xmlParserFindNodeInfoIndex(input_seq input_node)
 ```
 
 <details>
@@ -27410,7 +27410,7 @@ XMLPUBFUN char * xmlParserGetDirectory ( const char * filename )
 **Call shape [`xmlParserGetDirectory`](../document.lm2#L105532):**
 
 ```lm2
-document\xml\libxml2\xmlParserGetDirectory(input_filename)
+document.xml\libxml2\xmlParserGetDirectory(input_filename)
 ```
 
 **C implementation:** [xmlIO.c:2712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2712)
@@ -27442,7 +27442,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParserHandlePEReference ( xmlParserCtxt * ctxt 
 **Call shape [`xmlParserHandlePEReference`](../document.lm2#L116647):**
 
 ```lm2
-document\xml\libxml2\xmlParserHandlePEReference(input_ctxt)
+document.xml\libxml2\xmlParserHandlePEReference(input_ctxt)
 ```
 
 <details>
@@ -27508,7 +27508,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateFd ( int fd , xmlChar
 **Call shape [`xmlParserInputBufferCreateFd`](../document.lm2#L106619):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateFd(input_fd input_enc)
 ```
 
 <details>
@@ -27552,7 +27552,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateFile (
 **Call shape [`xmlParserInputBufferCreateFile`](../document.lm2#L106868):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateFile(input_file input_enc)
 ```
 
 <details>
@@ -27596,7 +27596,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateFilename ( const char
 **Call shape [`xmlParserInputBufferCreateFilename`](../document.lm2#L106431):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateFilename(input_URI input_enc)
 ```
 
 <details>
@@ -27638,7 +27638,7 @@ XMLPUBFUN xmlParserInputBufferCreateFilenameFunc xmlParserInputBufferCreateFilen
 **Call shape [`xmlParserInputBufferCreateFilenameDefault`](../document.lm2#L118021):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
+document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(input_func)
 ```
 
 <a id="worked-capi_029187799f4659ad"></a>
@@ -27648,10 +27648,10 @@ Collect the inputs of `xmlParserInputBufferCreateFilenameDefault` in one method 
 
 ```lm2
 ReadXmlParserInputBufferCreateFilenameDefault:
-    func :document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
-    return: document\xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+    func :document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
+    return: document.xml\libxml2\xmlParserInputBufferCreateFilenameFunc
     run:
-        return: document\xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
+        return: document.xml\libxml2\xmlParserInputBufferCreateFilenameDefault(func)
 ```
 
 Calling `run` yields a `xmlParserInputBufferCreateFilenameFunc` value that another method of the same input type can receive.
@@ -27695,7 +27695,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateIO ( xmlInputReadCall
 **Call shape [`xmlParserInputBufferCreateIO`](../document.lm2#L114226):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateIO(input_ioread input_ioclose input_ioctx input_enc)
 ```
 
 <details>
@@ -27740,7 +27740,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateMem ( const char * me
 **Call shape [`xmlParserInputBufferCreateMem`](../document.lm2#L106225):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateMem(input_mem input_size input_enc)
 ```
 
 <details>
@@ -27790,7 +27790,7 @@ XMLPUBFUN xmlParserInputBuffer * xmlParserInputBufferCreateStatic ( const char *
 **Call shape [`xmlParserInputBufferCreateStatic`](../document.lm2#L106234):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
+document.xml\libxml2\xmlParserInputBufferCreateStatic(input_mem input_size input_enc)
 ```
 
 <details>
@@ -27839,7 +27839,7 @@ in case of error.
 **Call shape [`xmlParserInputBufferGrow`](../document.lm2#L111948):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
+document.xml\libxml2\xmlParserInputBufferGrow(input_in input_len)
 ```
 
 <details>
@@ -27881,7 +27881,7 @@ in case of error.
 **Call shape [`xmlParserInputBufferPush`](../document.lm2#L111973):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
+document.xml\libxml2\xmlParserInputBufferPush(input_in input_len input_buf)
 ```
 
 <details>
@@ -27922,7 +27922,7 @@ in case of error.
 **Call shape [`xmlParserInputBufferRead`](../document.lm2#L111956):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputBufferRead(input_in input_len)
+document.xml\libxml2\xmlParserInputBufferRead(input_in input_len)
 ```
 
 <details>
@@ -27963,7 +27963,7 @@ end of this entity
 **Call shape [`xmlParserInputGrow`](../document.lm2#L112001):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputGrow(input_in input_len)
+document.xml\libxml2\xmlParserInputGrow(input_in input_len)
 ```
 
 <details>
@@ -28003,7 +28003,7 @@ XML_DEPRECATED XMLPUBFUN int xmlParserInputRead ( xmlParserInput * in , int len 
 **Call shape [`xmlParserInputRead`](../document.lm2#L111987):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputRead(input_in input_len)
+document.xml\libxml2\xmlParserInputRead(input_in input_len)
 ```
 
 **C implementation:** [parserInternals.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-605)
@@ -28035,7 +28035,7 @@ XML_DEPRECATED XMLPUBFUN void xmlParserInputShrink ( xmlParserInput * in )
 **Call shape [`xmlParserInputShrink`](../document.lm2#L116988):**
 
 ```lm2
-document\xml\libxml2\xmlParserInputShrink(input_in)
+document.xml\libxml2\xmlParserInputShrink(input_in)
 ```
 
 <details>
@@ -28072,7 +28072,7 @@ XMLPUBFUN void xmlParserPrintFileContext ( struct _xmlParserInput * input )
 **Call shape [`xmlParserPrintFileContext`](../document.lm2#L115546):**
 
 ```lm2
-document\xml\libxml2\xmlParserPrintFileContext(input_input)
+document.xml\libxml2\xmlParserPrintFileContext(input_input)
 ```
 
 <details>
@@ -28109,7 +28109,7 @@ XMLPUBFUN void xmlParserPrintFileInfo ( struct _xmlParserInput * input )
 **Call shape [`xmlParserPrintFileInfo`](../document.lm2#L115552):**
 
 ```lm2
-document\xml\libxml2\xmlParserPrintFileInfo(input_input)
+document.xml\libxml2\xmlParserPrintFileInfo(input_input)
 ```
 
 <details>
@@ -28235,7 +28235,7 @@ or the argument is NULL, the function returns NULL.
 **Call shape [`xmlPathToURI`](../document.lm2#L115125):**
 
 ```lm2
-document\xml\libxml2\xmlPathToURI(input_path)
+document.xml\libxml2\xmlPathToURI(input_path)
 ```
 
 **C implementation:** [uri.c:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-2780)
@@ -28271,7 +28271,7 @@ XMLPUBFUN int xmlPatternCompileSafe ( const xmlChar * pattern , xmlDict * dict ,
 **Call shape [`xmlPatternCompileSafe`](../document.lm2#L107707):**
 
 ```lm2
-document\xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
+document.xml\libxml2\xmlPatternCompileSafe(input_pattern input_dict input_flags input_namespaces input_patternOut)
 ```
 
 <details>
@@ -28310,7 +28310,7 @@ XMLPUBFUN int xmlPatternFromRoot ( xmlPattern * comp )
 **Call shape [`xmlPatternFromRoot`](../document.lm2#L117036):**
 
 ```lm2
-document\xml\libxml2\xmlPatternFromRoot(input_comp)
+document.xml\libxml2\xmlPatternFromRoot(input_comp)
 ```
 
 **C implementation:** [pattern.c:2345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2345)
@@ -28342,7 +28342,7 @@ XMLPUBFUN xmlStreamCtxt * xmlPatternGetStreamCtxt ( xmlPattern * comp )
 **Call shape [`xmlPatternGetStreamCtxt`](../document.lm2#L117068):**
 
 ```lm2
-document\xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
+document.xml\libxml2\xmlPatternGetStreamCtxt(input_comp)
 ```
 
 **C implementation:** [pattern.c:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2242)
@@ -28375,7 +28375,7 @@ XMLPUBFUN int xmlPatternMatch ( xmlPattern * comp , xmlNode * node )
 **Call shape [`xmlPatternMatch`](../document.lm2#L112043):**
 
 ```lm2
-document\xml\libxml2\xmlPatternMatch(input_comp input_node)
+document.xml\libxml2\xmlPatternMatch(input_comp input_node)
 ```
 
 **C implementation:** [pattern.c:2218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2218)
@@ -28408,7 +28408,7 @@ and -1 in case of error
 **Call shape [`xmlPatternMaxDepth`](../document.lm2#L117043):**
 
 ```lm2
-document\xml\libxml2\xmlPatternMaxDepth(input_comp)
+document.xml\libxml2\xmlPatternMaxDepth(input_comp)
 ```
 
 <a id="worked-capi_39c96492762a0ae4"></a>
@@ -28418,7 +28418,7 @@ Compare the result of `xmlPatternMaxDepth` with a threshold of 16, including the
 
 ```lm2
 int:
-    measured := document\xml\libxml2\xmlPatternMaxDepth(comp)
+    measured := document.xml\libxml2\xmlPatternMaxDepth(comp)
     atLeast16 := measured >= 16
 ```
 
@@ -28453,7 +28453,7 @@ XMLPUBFUN int xmlPatternMinDepth ( xmlPattern * comp )
 **Call shape [`xmlPatternMinDepth`](../document.lm2#L117050):**
 
 ```lm2
-document\xml\libxml2\xmlPatternMinDepth(input_comp)
+document.xml\libxml2\xmlPatternMinDepth(input_comp)
 ```
 
 **C implementation:** [pattern.c:2322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2322)
@@ -28485,7 +28485,7 @@ XMLPUBFUN int xmlPatternStreamable ( xmlPattern * comp )
 **Call shape [`xmlPatternStreamable`](../document.lm2#L117057):**
 
 ```lm2
-document\xml\libxml2\xmlPatternStreamable(input_comp)
+document.xml\libxml2\xmlPatternStreamable(input_comp)
 ```
 
 **C implementation:** [pattern.c:2278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2278)
@@ -28520,7 +28520,7 @@ XMLPUBFUN xmlPattern * xmlPatterncompile ( const xmlChar * pattern , xmlDict * d
 **Call shape [`xmlPatterncompile`](../document.lm2#L107687):**
 
 ```lm2
-document\xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
+document.xml\libxml2\xmlPatterncompile(input_pattern input_dict input_flags input_namespaces)
 ```
 
 **C implementation:** [pattern.c:2203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2203)
@@ -28552,7 +28552,7 @@ XML_DEPRECATED XMLPUBFUN int xmlPedanticParserDefault ( int val )
 **Call shape [`xmlPedanticParserDefault`](../document.lm2#L105806):**
 
 ```lm2
-document\xml\libxml2\xmlPedanticParserDefault(input_val)
+document.xml\libxml2\xmlPedanticParserDefault(input_val)
 ```
 
 <details>
@@ -28589,7 +28589,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar xmlPopInput ( xmlParserCtxt * ctxt )
 **Call shape [`xmlPopInput`](../document.lm2#L116657):**
 
 ```lm2
-document\xml\libxml2\xmlPopInput(input_ctxt)
+document.xml\libxml2\xmlPopInput(input_ctxt)
 ```
 
 <details>
@@ -28626,7 +28626,7 @@ XMLPUBFUN int xmlPopInputCallbacks ( void )
 **Call shape [`xmlPopInputCallbacks`](../document.lm2#L114461):**
 
 ```lm2
-document\xml\libxml2\xmlPopInputCallbacks()
+document.xml\libxml2\xmlPopInputCallbacks()
 ```
 
 **C implementation:** [xmlIO.c:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2834)
@@ -28656,7 +28656,7 @@ XMLPUBFUN int xmlPopOutputCallbacks ( void )
 **Call shape [`xmlPopOutputCallbacks`](../document.lm2#L114468):**
 
 ```lm2
-document\xml\libxml2\xmlPopOutputCallbacks()
+document.xml\libxml2\xmlPopOutputCallbacks()
 ```
 
 **C implementation:** [xmlIO.c:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2899)
@@ -28688,7 +28688,7 @@ XMLPUBFUN xmlNode * xmlPreviousElementSibling ( xmlNode * node )
 **Call shape [`xmlPreviousElementSibling`](../document.lm2#L116295):**
 
 ```lm2
-document\xml\libxml2\xmlPreviousElementSibling(input_node)
+document.xml\libxml2\xmlPreviousElementSibling(input_node)
 ```
 
 <details>
@@ -28726,7 +28726,7 @@ XMLPUBFUN void xmlPrintURI ( FILE * stream , xmlURI * uri )
 **Call shape [`xmlPrintURI`](../document.lm2#L106854):**
 
 ```lm2
-document\xml\libxml2\xmlPrintURI(input_stream input_uri)
+document.xml\libxml2\xmlPrintURI(input_stream input_uri)
 ```
 
 **C implementation:** [uri.c:1367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1367)
@@ -28759,7 +28759,7 @@ XML_DEPRECATED XMLPUBFUN int xmlPushInput ( xmlParserCtxt * ctxt , xmlParserInpu
 **Call shape [`xmlPushInput`](../document.lm2#L111706):**
 
 ```lm2
-document\xml\libxml2\xmlPushInput(input_ctxt input_input)
+document.xml\libxml2\xmlPushInput(input_ctxt input_input)
 ```
 
 <details>
@@ -28796,7 +28796,7 @@ XMLPUBFUN void xmlRMutexLock ( xmlRMutex * tok )
 **Call shape [`xmlRMutexLock`](../document.lm2#L117099):**
 
 ```lm2
-document\xml\libxml2\xmlRMutexLock(input_tok)
+document.xml\libxml2\xmlRMutexLock(input_tok)
 ```
 
 **C implementation:** [threads.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-233)
@@ -28824,7 +28824,7 @@ XMLPUBFUN void xmlRMutexUnlock ( xmlRMutex * tok )
 **Call shape [`xmlRMutexUnlock`](../document.lm2#L117104):**
 
 ```lm2
-document\xml\libxml2\xmlRMutexUnlock(input_tok)
+document.xml\libxml2\xmlRMutexUnlock(input_tok)
 ```
 
 **C implementation:** [threads.c:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-265)
@@ -28859,7 +28859,7 @@ XMLPUBFUN xmlDoc * xmlReadDoc ( const xmlChar * cur , const char * URL , const c
 **Call shape [`xmlReadDoc`](../document.lm2#L107407):**
 
 ```lm2
-document\xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
+document.xml\libxml2\xmlReadDoc(input_cur input_URL input_encoding input_options)
 ```
 
 <details>
@@ -28901,7 +28901,7 @@ XMLPUBFUN xmlDoc * xmlReadFd ( int fd , const char * URL , const char * encoding
 **Call shape [`xmlReadFd`](../document.lm2#L106529):**
 
 ```lm2
-document\xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
+document.xml\libxml2\xmlReadFd(input_fd input_URL input_encoding input_options)
 ```
 
 <details>
@@ -28945,7 +28945,7 @@ XMLPUBFUN xmlDoc * xmlReadFile ( const char * URL , const char * encoding , int 
 **Call shape [`xmlReadFile`](../document.lm2#L105898):**
 
 ```lm2
-document\xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
+document.xml\libxml2\xmlReadFile(input_URL input_encoding input_options)
 ```
 
 <details>
@@ -28993,7 +28993,7 @@ XMLPUBFUN xmlDoc * xmlReadIO ( xmlInputReadCallback ioread , xmlInputCloseCallba
 **Call shape [`xmlReadIO`](../document.lm2#L114187):**
 
 ```lm2
-document\xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.xml\libxml2\xmlReadIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 <details>
@@ -29036,7 +29036,7 @@ XMLPUBFUN xmlDoc * xmlReadMemory ( const char * buffer , int size , const char *
 **Call shape [`xmlReadMemory`](../document.lm2#L106156):**
 
 ```lm2
-document\xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
+document.xml\libxml2\xmlReadMemory(input_buffer input_size input_URL input_encoding input_options)
 ```
 
 <details>
@@ -29066,14 +29066,14 @@ LibxmlAttribute:
     return: int
     run:
         input :[]char "<sensor rate='42'/>\0"
-        xmlDocument :@document\xml\libxml2\xmlDoc document\xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
+        xmlDocument :@document.xml\libxml2\xmlDoc document.xml\xmlReadMemory(@input[0], (cast: (int) Standard\strlen(@input[0])), "sensor.xml", 0, LibxmlNative\XML_PARSE_NONET())
         Standard\assert(xmlDocument != 0)
-        root :@document\xml\libxml2\xmlNode document\xml\xmlDocGetRootElement(xmlDocument)
-        Standard\assert(root != 0 && document\xml\xmlStrEqual(root\name, (cast: (const: @(document\xml\libxml2\xmlChar)) "sensor")))
-        rate :@document\xml\libxml2\xmlChar document\xml\xmlGetProp(root, (cast: (const: @(document\xml\libxml2\xmlChar)) "rate"))
-        Standard\assert(rate != 0 && document\xml\xmlStrEqual(rate, (cast: (const: @(document\xml\libxml2\xmlChar)) "42")))
+        root :@document.xml\libxml2\xmlNode document.xml\xmlDocGetRootElement(xmlDocument)
+        Standard\assert(root != 0 && document.xml\xmlStrEqual(root\name, (cast: (const: @(document.xml\libxml2\xmlChar)) "sensor")))
+        rate :@document.xml\libxml2\xmlChar document.xml\xmlGetProp(root, (cast: (const: @(document.xml\libxml2\xmlChar)) "rate"))
+        Standard\assert(rate != 0 && document.xml\xmlStrEqual(rate, (cast: (const: @(document.xml\libxml2\xmlChar)) "42")))
         LibxmlNative\freeString(rate)
-        document\xml\xmlFreeDoc(xmlDocument)
+        document.xml\xmlFreeDoc(xmlDocument)
         Standard\puts("XML sensor rate: 42")
         return: 0
 ```
@@ -29108,7 +29108,7 @@ XMLPUBFUN xmlTextReader * xmlReaderForDoc ( const xmlChar * cur , const char * U
 **Call shape [`xmlReaderForDoc`](../document.lm2#L107424):**
 
 ```lm2
-document\xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderForDoc(input_cur input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:4995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4995)
@@ -29143,7 +29143,7 @@ XMLPUBFUN xmlTextReader * xmlReaderForFd ( int fd , const char * URL , const cha
 **Call shape [`xmlReaderForFd`](../document.lm2#L106546):**
 
 ```lm2
-document\xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderForFd(input_fd input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5080)
@@ -29177,7 +29177,7 @@ XMLPUBFUN xmlTextReader * xmlReaderForFile ( const char * filename , const char 
 **Call shape [`xmlReaderForFile`](../document.lm2#L105927):**
 
 ```lm2
-document\xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
+document.xml\libxml2\xmlReaderForFile(input_filename input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5018)
@@ -29214,7 +29214,7 @@ XMLPUBFUN xmlTextReader * xmlReaderForIO ( xmlInputReadCallback ioread , xmlInpu
 **Call shape [`xmlReaderForIO`](../document.lm2#L114208):**
 
 ```lm2
-document\xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderForIO(input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5132)
@@ -29250,7 +29250,7 @@ XMLPUBFUN xmlTextReader * xmlReaderForMemory ( const char * buffer , int size , 
 **Call shape [`xmlReaderForMemory`](../document.lm2#L106175):**
 
 ```lm2
-document\xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderForMemory(input_buffer input_size input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5044)
@@ -29286,7 +29286,7 @@ XMLPUBFUN int xmlReaderNewDoc ( xmlTextReader * reader , const xmlChar * cur , c
 **Call shape [`xmlReaderNewDoc`](../document.lm2#L112754):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderNewDoc(input_reader input_cur input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5217)
@@ -29322,7 +29322,7 @@ XMLPUBFUN int xmlReaderNewFd ( xmlTextReader * reader , int fd , const char * UR
 **Call shape [`xmlReaderNewFd`](../document.lm2#L112663):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderNewFd(input_reader input_fd input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5335)
@@ -29357,7 +29357,7 @@ XMLPUBFUN int xmlReaderNewFile ( xmlTextReader * reader , const char * filename 
 **Call shape [`xmlReaderNewFile`](../document.lm2#L112578):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
+document.xml\libxml2\xmlReaderNewFile(input_reader input_filename input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5245)
@@ -29395,7 +29395,7 @@ XMLPUBFUN int xmlReaderNewIO ( xmlTextReader * reader , xmlInputReadCallback ior
 **Call shape [`xmlReaderNewIO`](../document.lm2#L112950):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderNewIO(input_reader input_ioread input_ioclose input_ioctx input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5383](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5383)
@@ -29432,7 +29432,7 @@ XMLPUBFUN int xmlReaderNewMemory ( xmlTextReader * reader , const char * buffer 
 **Call shape [`xmlReaderNewMemory`](../document.lm2#L112600):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
+document.xml\libxml2\xmlReaderNewMemory(input_reader input_buffer input_size input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:5302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5302)
@@ -29465,7 +29465,7 @@ XMLPUBFUN int xmlReaderNewWalker ( xmlTextReader * reader , xmlDoc * doc )
 **Call shape [`xmlReaderNewWalker`](../document.lm2#L112815):**
 
 ```lm2
-document\xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
+document.xml\libxml2\xmlReaderNewWalker(input_reader input_doc)
 ```
 
 **C implementation:** [xmlreader.c:5171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-5171)
@@ -29497,7 +29497,7 @@ XMLPUBFUN xmlTextReader * xmlReaderWalker ( xmlDoc * doc )
 **Call shape [`xmlReaderWalker`](../document.lm2#L115879):**
 
 ```lm2
-document\xml\libxml2\xmlReaderWalker(input_doc)
+document.xml\libxml2\xmlReaderWalker(input_doc)
 ```
 
 <details>
@@ -29537,7 +29537,7 @@ XML_DEPRECATED XMLPUBFUN void * xmlReallocLoc ( void * ptr , size_t size , const
 **Call shape [`xmlReallocLoc`](../document.lm2#L107294):**
 
 ```lm2
-document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
+document.xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
 ```
 
 **C implementation:** [xmlmemory.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=en#line-128)
@@ -29570,7 +29570,7 @@ XMLPUBFUN int xmlReconciliateNs ( xmlDoc * doc , xmlNode * tree )
 **Call shape [`xmlReconciliateNs`](../document.lm2#L109542):**
 
 ```lm2
-document\xml\libxml2\xmlReconciliateNs(input_doc input_tree)
+document.xml\libxml2\xmlReconciliateNs(input_doc input_tree)
 ```
 
 <details>
@@ -29615,7 +29615,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlRecoverDoc ( const xmlChar * cur )
 **Call shape [`xmlRecoverDoc`](../document.lm2#L115017):**
 
 ```lm2
-document\xml\libxml2\xmlRecoverDoc(input_cur)
+document.xml\libxml2\xmlRecoverDoc(input_cur)
 ```
 
 <details>
@@ -29661,7 +29661,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlRecoverFile ( const char * filename )
 **Call shape [`xmlRecoverFile`](../document.lm2#L105521):**
 
 ```lm2
-document\xml\libxml2\xmlRecoverFile(input_filename)
+document.xml\libxml2\xmlRecoverFile(input_filename)
 ```
 
 <details>
@@ -29704,7 +29704,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlRecoverMemory ( const char * buffer , int s
 **Call shape [`xmlRecoverMemory`](../document.lm2#L106033):**
 
 ```lm2
-document\xml\libxml2\xmlRecoverMemory(input_buffer input_size)
+document.xml\libxml2\xmlRecoverMemory(input_buffer input_size)
 ```
 
 <details>
@@ -29751,7 +29751,7 @@ XML_DEPRECATED XMLPUBFUN int xmlRegExecErrInfo ( xmlRegExecCtxt * exec , const x
 **Call shape [`xmlRegExecErrInfo`](../document.lm2#L112121):**
 
 ```lm2
-document\xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
+document.xml\libxml2\xmlRegExecErrInfo(input_exec input_string input_nbval input_nbneg input_values input_terminal)
 ```
 
 <details>
@@ -29794,7 +29794,7 @@ XML_DEPRECATED XMLPUBFUN int xmlRegExecNextValues ( xmlRegExecCtxt * exec , int 
 **Call shape [`xmlRegExecNextValues`](../document.lm2#L112097):**
 
 ```lm2
-document\xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
+document.xml\libxml2\xmlRegExecNextValues(input_exec input_nbval input_nbneg input_values input_terminal)
 ```
 
 <details>
@@ -29836,7 +29836,7 @@ a negative value in case of error.
 **Call shape [`xmlRegExecPushString`](../document.lm2#L112059):**
 
 ```lm2
-document\xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
+document.xml\libxml2\xmlRegExecPushString(input_exec input_value input_data)
 ```
 
 <details>
@@ -29879,7 +29879,7 @@ a negative value in case of error.
 **Call shape [`xmlRegExecPushString2`](../document.lm2#L112076):**
 
 ```lm2
-document\xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
+document.xml\libxml2\xmlRegExecPushString2(input_exec input_value input_value2 input_data)
 ```
 
 <details>
@@ -29918,7 +29918,7 @@ XML_DEPRECATED XMLPUBFUN void xmlRegFreeExecCtxt ( xmlRegExecCtxt * exec )
 **Call shape [`xmlRegFreeExecCtxt`](../document.lm2#L117126):**
 
 ```lm2
-document\xml\libxml2\xmlRegFreeExecCtxt(input_exec)
+document.xml\libxml2\xmlRegFreeExecCtxt(input_exec)
 ```
 
 <details>
@@ -29955,7 +29955,7 @@ XMLPUBFUN void xmlRegFreeRegexp ( xmlRegexp * regexp )
 **Call shape [`xmlRegFreeRegexp`](../document.lm2#L117147):**
 
 ```lm2
-document\xml\libxml2\xmlRegFreeRegexp(input_regexp)
+document.xml\libxml2\xmlRegFreeRegexp(input_regexp)
 ```
 
 **C implementation:** [xmlregexp.c:5597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5597)
@@ -29989,7 +29989,7 @@ XML_DEPRECATED XMLPUBFUN xmlRegExecCtxt * xmlRegNewExecCtxt ( xmlRegexp * comp ,
 **Call shape [`xmlRegNewExecCtxt`](../document.lm2#L112152):**
 
 ```lm2
-document\xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
+document.xml\libxml2\xmlRegNewExecCtxt(input_comp input_callback input_data)
 ```
 
 <details>
@@ -30030,7 +30030,7 @@ XMLPUBFUN xmlRegexp * xmlRegexpCompile ( const xmlChar * regexp )
 **Call shape [`xmlRegexpCompile`](../document.lm2#L115195):**
 
 ```lm2
-document\xml\libxml2\xmlRegexpCompile(input_regexp)
+document.xml\libxml2\xmlRegexpCompile(input_regexp)
 ```
 
 <a id="worked-capi_cfa196f97efa8598"></a>
@@ -30039,7 +30039,7 @@ document\xml\libxml2\xmlRegexpCompile(input_regexp)
 Save the address returned by `xmlRegexpCompile` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlRegexp document\xml\libxml2\xmlRegexpCompile(regexp)
+address :@document.xml\libxml2\xmlRegexp document.xml\libxml2\xmlRegexpCompile(regexp)
 hasAddress :int (address != 0)
 ```
 
@@ -30086,7 +30086,7 @@ XMLPUBFUN int xmlRegexpExec ( xmlRegexp * comp , const xmlChar * value )
 **Call shape [`xmlRegexpExec`](../document.lm2#L112135):**
 
 ```lm2
-document\xml\libxml2\xmlRegexpExec(input_comp input_value)
+document.xml\libxml2\xmlRegexpExec(input_comp input_value)
 ```
 
 **C implementation:** [xmlregexp.c:5536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5536)
@@ -30119,7 +30119,7 @@ of error
 **Call shape [`xmlRegexpIsDeterminist`](../document.lm2#L117138):**
 
 ```lm2
-document\xml\libxml2\xmlRegexpIsDeterminist(input_comp)
+document.xml\libxml2\xmlRegexpIsDeterminist(input_comp)
 ```
 
 <details>
@@ -30161,7 +30161,7 @@ XML_DEPRECATED XMLPUBFUN void xmlRegexpPrint ( FILE * output , xmlRegexp * regex
 **Call shape [`xmlRegexpPrint`](../document.lm2#L106842):**
 
 ```lm2
-document\xml\libxml2\xmlRegexpPrint(input_output input_regexp)
+document.xml\libxml2\xmlRegexpPrint(input_output input_regexp)
 ```
 
 **C implementation:** [xmlregexp.c:5471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlregexp.c&lang=en#line-5471)
@@ -30193,7 +30193,7 @@ XML_DEPRECATED XMLPUBFUN void xmlRegisterCharEncodingHandler ( xmlCharEncodingHa
 **Call shape [`xmlRegisterCharEncodingHandler`](../document.lm2#L115764):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
+document.xml\libxml2\xmlRegisterCharEncodingHandler(input_handler)
 ```
 
 <details>
@@ -30229,7 +30229,7 @@ XMLPUBFUN void xmlRegisterDefaultInputCallbacks ( void )
 **Call shape [`xmlRegisterDefaultInputCallbacks`](../document.lm2#L114639):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterDefaultInputCallbacks()
+document.xml\libxml2\xmlRegisterDefaultInputCallbacks()
 ```
 
 **C implementation:** [xmlIO.c:2823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2823)
@@ -30257,7 +30257,7 @@ XMLPUBFUN void xmlRegisterDefaultOutputCallbacks ( void )
 **Call shape [`xmlRegisterDefaultOutputCallbacks`](../document.lm2#L114645):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterDefaultOutputCallbacks()
+document.xml\libxml2\xmlRegisterDefaultOutputCallbacks()
 ```
 
 **C implementation:** [xmlIO.c:2888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2888)
@@ -30285,7 +30285,7 @@ XML_DEPRECATED XMLPUBFUN void xmlRegisterHTTPPostCallbacks ( void )
 **Call shape [`xmlRegisterHTTPPostCallbacks`](../document.lm2#L114409):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterHTTPPostCallbacks()
+document.xml\libxml2\xmlRegisterHTTPPostCallbacks()
 ```
 
 <details>
@@ -30327,7 +30327,7 @@ XMLPUBFUN int xmlRegisterInputCallbacks ( xmlInputMatchCallback matchFunc , xmlI
 **Call shape [`xmlRegisterInputCallbacks`](../document.lm2#L114166):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
+document.xml\libxml2\xmlRegisterInputCallbacks(input_matchFunc input_openFunc input_readFunc input_closeFunc)
 ```
 
 <details>
@@ -30366,7 +30366,7 @@ XML_DEPRECATED XMLPUBFUN xmlRegisterNodeFunc xmlRegisterNodeDefault ( xmlRegiste
 **Call shape [`xmlRegisterNodeDefault`](../document.lm2#L118044):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterNodeDefault(input_func)
+document.xml\libxml2\xmlRegisterNodeDefault(input_func)
 ```
 
 <details>
@@ -30408,7 +30408,7 @@ XMLPUBFUN int xmlRegisterOutputCallbacks ( xmlOutputMatchCallback matchFunc , xm
 **Call shape [`xmlRegisterOutputCallbacks`](../document.lm2#L114258):**
 
 ```lm2
-document\xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
+document.xml\libxml2\xmlRegisterOutputCallbacks(input_matchFunc input_openFunc input_writeFunc input_closeFunc)
 ```
 
 **C implementation:** [xmlIO.c:2869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FxmlIO.c&lang=en#line-2869)
@@ -30438,7 +30438,7 @@ XML_DEPRECATED XMLPUBFUN void xmlRelaxNGCleanupTypes ( void )
 **Call shape [`xmlRelaxNGCleanupTypes`](../document.lm2#L101682):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGCleanupTypes()
+document.schema\libxml2\xmlRelaxNGCleanupTypes()
 ```
 
 <details>
@@ -30479,7 +30479,7 @@ XMLPUBFUN void xmlRelaxNGDump ( FILE * output , xmlRelaxNG * schema )
 **Call shape [`xmlRelaxNGDump`](../document.lm2#L100953):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGDump(input_output input_schema)
+document.schema\libxml2\xmlRelaxNGDump(input_output input_schema)
 ```
 
 **C implementation:** [relaxng.c:7703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7703)
@@ -30510,7 +30510,7 @@ XMLPUBFUN void xmlRelaxNGDumpTree ( FILE * output , xmlRelaxNG * schema )
 **Call shape [`xmlRelaxNGDumpTree`](../document.lm2#L100960):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
+document.schema\libxml2\xmlRelaxNGDumpTree(input_output input_schema)
 ```
 
 **C implementation:** [relaxng.c:7735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7735)
@@ -30540,7 +30540,7 @@ XMLPUBFUN void xmlRelaxNGFree ( xmlRelaxNG * schema )
 **Call shape [`xmlRelaxNGFree`](../document.lm2#L101828):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGFree(input_schema)
+document.schema\libxml2\xmlRelaxNGFree(input_schema)
 ```
 
 **C implementation:** [relaxng.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-751)
@@ -30570,7 +30570,7 @@ XMLPUBFUN void xmlRelaxNGFreeParserCtxt ( xmlRelaxNGParserCtxt * ctxt )
 **Call shape [`xmlRelaxNGFreeParserCtxt`](../document.lm2#L101850):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
+document.schema\libxml2\xmlRelaxNGFreeParserCtxt(input_ctxt)
 ```
 
 **C implementation:** [relaxng.c:6640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6640)
@@ -30600,7 +30600,7 @@ XMLPUBFUN void xmlRelaxNGFreeValidCtxt ( xmlRelaxNGValidCtxt * ctxt )
 **Call shape [`xmlRelaxNGFreeValidCtxt`](../document.lm2#L101860):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
+document.schema\libxml2\xmlRelaxNGFreeValidCtxt(input_ctxt)
 ```
 
 **C implementation:** [relaxng.c:10617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10617)
@@ -30635,7 +30635,7 @@ XMLPUBFUN int xmlRelaxNGGetParserErrors ( xmlRelaxNGParserCtxt * ctxt , xmlRelax
 **Call shape [`xmlRelaxNGGetParserErrors`](../document.lm2#L100990):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlRelaxNGGetParserErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 **C implementation:** [relaxng.c:7463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7463)
@@ -30670,7 +30670,7 @@ XMLPUBFUN int xmlRelaxNGGetValidErrors ( xmlRelaxNGValidCtxt * ctxt , xmlRelaxNG
 **Call shape [`xmlRelaxNGGetValidErrors`](../document.lm2#L101114):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlRelaxNGGetValidErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 **C implementation:** [relaxng.c:10704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10704)
@@ -30700,7 +30700,7 @@ XMLPUBFUN int xmlRelaxNGInitTypes ( void )
 **Call shape [`xmlRelaxNGInitTypes`](../document.lm2#L101698):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGInitTypes()
+document.schema\libxml2\xmlRelaxNGInitTypes()
 ```
 
 **C implementation:** [relaxng.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-2726)
@@ -30732,7 +30732,7 @@ XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewDocParserCtxt ( xmlDoc * doc )
 **Call shape [`xmlRelaxNGNewDocParserCtxt`](../document.lm2#L101783):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
+document.schema\libxml2\xmlRelaxNGNewDocParserCtxt(input_doc)
 ```
 
 <details>
@@ -30774,7 +30774,7 @@ XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewMemParserCtxt ( const char * buffe
 **Call shape [`xmlRelaxNGNewMemParserCtxt`](../document.lm2#L100915):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
+document.schema\libxml2\xmlRelaxNGNewMemParserCtxt(input_buffer input_size)
 ```
 
 **C implementation:** [relaxng.c:6581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-6581)
@@ -30806,7 +30806,7 @@ XMLPUBFUN xmlRelaxNGParserCtxt * xmlRelaxNGNewParserCtxt ( const char * URL )
 **Call shape [`xmlRelaxNGNewParserCtxt`](../document.lm2#L100879):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
+document.schema\libxml2\xmlRelaxNGNewParserCtxt(input_URL)
 ```
 
 <details>
@@ -30846,7 +30846,7 @@ XMLPUBFUN xmlRelaxNGValidCtxt * xmlRelaxNGNewValidCtxt ( xmlRelaxNG * schema )
 **Call shape [`xmlRelaxNGNewValidCtxt`](../document.lm2#L101819):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
+document.schema\libxml2\xmlRelaxNGNewValidCtxt(input_schema)
 ```
 
 **C implementation:** [relaxng.c:10587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10587)
@@ -30879,7 +30879,7 @@ NULL in case of error
 **Call shape [`xmlRelaxNGParse`](../document.lm2#L101841):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGParse(input_ctxt)
+document.schema\libxml2\xmlRelaxNGParse(input_ctxt)
 ```
 
 **C implementation:** [relaxng.c:7282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7282)
@@ -30912,7 +30912,7 @@ XMLPUBFUN void xmlRelaxNGSetParserErrors ( xmlRelaxNGParserCtxt * ctxt , xmlRela
 **Call shape [`xmlRelaxNGSetParserErrors`](../document.lm2#L101006):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlRelaxNGSetParserErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 <details>
@@ -30951,7 +30951,7 @@ XMLPUBFUN void xmlRelaxNGSetParserStructuredErrors ( xmlRelaxNGParserCtxt * ctxt
 **Call shape [`xmlRelaxNGSetParserStructuredErrors`](../document.lm2#L101034):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
+document.schema\libxml2\xmlRelaxNGSetParserStructuredErrors(input_ctxt input_serror input_ctx)
 ```
 
 **C implementation:** [relaxng.c:7486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7486)
@@ -30983,7 +30983,7 @@ XMLPUBFUN void xmlRelaxNGSetResourceLoader ( xmlRelaxNGParserCtxt * ctxt , xmlRe
 **Call shape [`xmlRelaxNGSetResourceLoader`](../document.lm2#L101020):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
+document.schema\libxml2\xmlRelaxNGSetResourceLoader(input_ctxt input_loader input_vctxt)
 ```
 
 **C implementation:** [relaxng.c:7506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-7506)
@@ -31016,7 +31016,7 @@ XMLPUBFUN void xmlRelaxNGSetValidErrors ( xmlRelaxNGValidCtxt * ctxt , xmlRelaxN
 **Call shape [`xmlRelaxNGSetValidErrors`](../document.lm2#L101130):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlRelaxNGSetValidErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 <details>
@@ -31057,7 +31057,7 @@ XMLPUBFUN void xmlRelaxNGSetValidStructuredErrors ( xmlRelaxNGValidCtxt * ctxt ,
 **Call shape [`xmlRelaxNGSetValidStructuredErrors`](../document.lm2#L101144):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+document.schema\libxml2\xmlRelaxNGSetValidStructuredErrors(input_ctxt input_serror input_ctx)
 ```
 
 **C implementation:** [relaxng.c:10683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10683)
@@ -31087,7 +31087,7 @@ XMLPUBFUN void xmlRelaxNGValidCtxtClearErrors ( xmlRelaxNGValidCtxt * ctxt )
 **Call shape [`xmlRelaxNGValidCtxtClearErrors`](../document.lm2#L101866):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
+document.schema\libxml2\xmlRelaxNGValidCtxtClearErrors(input_ctxt)
 ```
 
 <details>
@@ -31128,7 +31128,7 @@ number otherwise and -1 in case of internal or API error.
 **Call shape [`xmlRelaxNGValidateDoc`](../document.lm2#L101064):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
+document.schema\libxml2\xmlRelaxNGValidateDoc(input_ctxt input_doc)
 ```
 
 **C implementation:** [relaxng.c:10728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-10728)
@@ -31160,7 +31160,7 @@ XMLPUBFUN int xmlRelaxNGValidateFullElement ( xmlRelaxNGValidCtxt * ctxt , xmlDo
 **Call shape [`xmlRelaxNGValidateFullElement`](../document.lm2#L101079):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
+document.schema\libxml2\xmlRelaxNGValidateFullElement(input_ctxt input_doc input_elem)
 ```
 
 **C implementation:** [relaxng.c:8255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8255)
@@ -31192,7 +31192,7 @@ XMLPUBFUN int xmlRelaxNGValidatePopElement ( xmlRelaxNGValidCtxt * ctxt , xmlDoc
 **Call shape [`xmlRelaxNGValidatePopElement`](../document.lm2#L101087):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
+document.schema\libxml2\xmlRelaxNGValidatePopElement(input_ctxt input_doc input_elem)
 ```
 
 **C implementation:** [relaxng.c:8216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8216)
@@ -31224,7 +31224,7 @@ XMLPUBFUN int xmlRelaxNGValidatePushCData ( xmlRelaxNGValidCtxt * ctxt , const x
 **Call shape [`xmlRelaxNGValidatePushCData`](../document.lm2#L101049):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
+document.schema\libxml2\xmlRelaxNGValidatePushCData(input_ctxt input_data input_len)
 ```
 
 **C implementation:** [relaxng.c:8182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8182)
@@ -31258,7 +31258,7 @@ XMLPUBFUN int xmlRelaxNGValidatePushElement ( xmlRelaxNGValidCtxt * ctxt , xmlDo
 **Call shape [`xmlRelaxNGValidatePushElement`](../document.lm2#L101096):**
 
 ```lm2
-document\schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
+document.schema\libxml2\xmlRelaxNGValidatePushElement(input_ctxt input_doc input_elem)
 ```
 
 **C implementation:** [relaxng.c:8100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-8100)
@@ -31291,7 +31291,7 @@ XMLPUBFUN int xmlRelaxParserSetFlag ( xmlRelaxNGParserCtxt * ctxt , int flag )
 **Call shape [`xmlRelaxParserSetFlag`](../document.lm2#L112167):**
 
 ```lm2
-document\xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
+document.xml\libxml2\xmlRelaxParserSetFlag(input_ctxt input_flag)
 ```
 
 **C implementation:** [relaxng.c:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-1328)
@@ -31324,7 +31324,7 @@ XMLPUBFUN int xmlRelaxParserSetIncLImit ( xmlRelaxNGParserCtxt * ctxt , int limi
 **Call shape [`xmlRelaxParserSetIncLImit`](../document.lm2#L112181):**
 
 ```lm2
-document\xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
+document.xml\libxml2\xmlRelaxParserSetIncLImit(input_ctxt input_limit)
 ```
 
 **C implementation:** [relaxng.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Frelaxng.c&lang=en#line-1352)
@@ -31357,7 +31357,7 @@ XMLPUBFUN int xmlRemoveID ( xmlDoc * doc , xmlAttr * attr )
 **Call shape [`xmlRemoveID`](../document.lm2#L109462):**
 
 ```lm2
-document\xml\libxml2\xmlRemoveID(input_doc input_attr)
+document.xml\libxml2\xmlRemoveID(input_doc input_attr)
 ```
 
 **C implementation:** [valid.c:2394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2394)
@@ -31390,7 +31390,7 @@ arguments are invalid.
 **Call shape [`xmlRemoveProp`](../document.lm2#L115575):**
 
 ```lm2
-document\xml\libxml2\xmlRemoveProp(input_cur)
+document.xml\libxml2\xmlRemoveProp(input_cur)
 ```
 
 <details>
@@ -31434,7 +31434,7 @@ XML_DEPRECATED XMLPUBFUN int xmlRemoveRef ( xmlDoc * doc , xmlAttr * attr )
 **Call shape [`xmlRemoveRef`](../document.lm2#L109449):**
 
 ```lm2
-document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
+document.xml\libxml2\xmlRemoveRef(input_doc input_attr)
 ```
 
 <details>
@@ -31476,7 +31476,7 @@ allocation failed.
 **Call shape [`xmlReplaceNode`](../document.lm2#L116307):**
 
 ```lm2
-document\xml\libxml2\xmlReplaceNode(input_old input_cur)
+document.xml\libxml2\xmlReplaceNode(input_old input_cur)
 ```
 
 <details>
@@ -31518,7 +31518,7 @@ XMLPUBFUN void xmlResetError ( xmlError * err )
 **Call shape [`xmlResetError`](../document.lm2#L116019):**
 
 ```lm2
-document\xml\libxml2\xmlResetError(input_err)
+document.xml\libxml2\xmlResetError(input_err)
 ```
 
 **C implementation:** [error.c:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-950)
@@ -31546,7 +31546,7 @@ XMLPUBFUN void xmlResetLastError ( void )
 **Call shape [`xmlResetLastError`](../document.lm2#L114651):**
 
 ```lm2
-document\xml\libxml2\xmlResetLastError()
+document.xml\libxml2\xmlResetLastError()
 ```
 
 **C implementation:** [error.c:974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=en#line-974)
@@ -31582,7 +31582,7 @@ XMLPUBFUN void xmlSAX2AttributeDecl ( void * ctx , const xmlChar * elem , const 
 **Call shape [`xmlSAX2AttributeDecl`](../document.lm2#L107142):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
+document.xml\libxml2\xmlSAX2AttributeDecl(input_ctx input_elem input_fullname input_type input_def input_defaultValue input_tree)
 ```
 
 **C implementation:** [SAX2.c:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-614)
@@ -31614,7 +31614,7 @@ XMLPUBFUN void xmlSAX2CDataBlock ( void * ctx , const xmlChar * value , int len 
 **Call shape [`xmlSAX2CDataBlock`](../document.lm2#L107046):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
+document.xml\libxml2\xmlSAX2CDataBlock(input_ctx input_value input_len)
 ```
 
 **C implementation:** [SAX2.c:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2679)
@@ -31646,7 +31646,7 @@ XMLPUBFUN void xmlSAX2Characters ( void * ctx , const xmlChar * ch , int len )
 **Call shape [`xmlSAX2Characters`](../document.lm2#L107026):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
+document.xml\libxml2\xmlSAX2Characters(input_ctx input_ch input_len)
 ```
 
 **C implementation:** [SAX2.c:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2605)
@@ -31677,7 +31677,7 @@ XMLPUBFUN void xmlSAX2Comment ( void * ctx , const xmlChar * value )
 **Call shape [`xmlSAX2Comment`](../document.lm2#L107002):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2Comment(input_ctx input_value)
+document.xml\libxml2\xmlSAX2Comment(input_ctx input_value)
 ```
 
 **C implementation:** [SAX2.c:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2655)
@@ -31710,7 +31710,7 @@ XMLPUBFUN void xmlSAX2ElementDecl ( void * ctx , const xmlChar * name , int type
 **Call shape [`xmlSAX2ElementDecl`](../document.lm2#L107081):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
+document.xml\libxml2\xmlSAX2ElementDecl(input_ctx input_name input_type input_content)
 ```
 
 **C implementation:** [SAX2.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-675)
@@ -31740,7 +31740,7 @@ XMLPUBFUN void xmlSAX2EndDocument ( void * ctx )
 **Call shape [`xmlSAX2EndDocument`](../document.lm2#L114848):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2EndDocument(input_ctx)
+document.xml\libxml2\xmlSAX2EndDocument(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-842)
@@ -31771,7 +31771,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSAX2EndElement ( void * ctx , const xmlChar * n
 **Call shape [`xmlSAX2EndElement`](../document.lm2#L106959):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
+document.xml\libxml2\xmlSAX2EndElement(input_ctx input_name)
 ```
 
 **C implementation:** [SAX2.c:1747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-1747)
@@ -31802,7 +31802,7 @@ XMLPUBFUN void xmlSAX2EndElementNs ( void * ctx , const xmlChar * localname , co
 **Call shape [`xmlSAX2EndElementNs`](../document.lm2#L107155):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
+document.xml\libxml2\xmlSAX2EndElementNs(input_ctx input_localname input_prefix input_URI)
 ```
 
 **C implementation:** [SAX2.c:2417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2417)
@@ -31837,7 +31837,7 @@ XMLPUBFUN void xmlSAX2EntityDecl ( void * ctx , const xmlChar * name , int type 
 **Call shape [`xmlSAX2EntityDecl`](../document.lm2#L107065):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
+document.xml\libxml2\xmlSAX2EntityDecl(input_ctx input_name input_type input_publicId input_systemId input_content)
 ```
 
 **C implementation:** [SAX2.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-520)
@@ -31870,7 +31870,7 @@ XMLPUBFUN void xmlSAX2ExternalSubset ( void * ctx , const xmlChar * name , const
 **Call shape [`xmlSAX2ExternalSubset`](../document.lm2#L107168):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
+document.xml\libxml2\xmlSAX2ExternalSubset(input_ctx input_name input_publicId input_systemId)
 ```
 
 **C implementation:** [SAX2.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-272)
@@ -31902,7 +31902,7 @@ XMLPUBFUN int xmlSAX2GetColumnNumber ( void * ctx )
 **Call shape [`xmlSAX2GetColumnNumber`](../document.lm2#L114750):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
+document.xml\libxml2\xmlSAX2GetColumnNumber(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-182)
@@ -31935,7 +31935,7 @@ XMLPUBFUN xmlEntity * xmlSAX2GetEntity ( void * ctx , const xmlChar * name )
 **Call shape [`xmlSAX2GetEntity`](../document.lm2#L106972):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
+document.xml\libxml2\xmlSAX2GetEntity(input_ctx input_name)
 ```
 
 **C implementation:** [SAX2.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-453)
@@ -31967,7 +31967,7 @@ XMLPUBFUN int xmlSAX2GetLineNumber ( void * ctx )
 **Call shape [`xmlSAX2GetLineNumber`](../document.lm2#L114757):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
+document.xml\libxml2\xmlSAX2GetLineNumber(input_ctx)
 ```
 
 <a id="worked-capi_bce850cf11405c1f"></a>
@@ -31977,7 +31977,7 @@ Compare the result of `xmlSAX2GetLineNumber` with a threshold of 16, including t
 
 ```lm2
 int:
-    measured := document\xml\libxml2\xmlSAX2GetLineNumber(ctx)
+    measured := document.xml\libxml2\xmlSAX2GetLineNumber(ctx)
     atLeast16 := measured >= 16
 ```
 
@@ -32013,7 +32013,7 @@ XMLPUBFUN xmlEntity * xmlSAX2GetParameterEntity ( void * ctx , const xmlChar * n
 **Call shape [`xmlSAX2GetParameterEntity`](../document.lm2#L106980):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
+document.xml\libxml2\xmlSAX2GetParameterEntity(input_ctx input_name)
 ```
 
 **C implementation:** [SAX2.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-497)
@@ -32043,7 +32043,7 @@ XMLPUBFUN const xmlChar * xmlSAX2GetPublicId ( void * ctx )
 **Call shape [`xmlSAX2GetPublicId`](../document.lm2#L114815):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetPublicId(input_ctx)
+document.xml\libxml2\xmlSAX2GetPublicId(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-140)
@@ -32075,7 +32075,7 @@ XMLPUBFUN const xmlChar * xmlSAX2GetSystemId ( void * ctx )
 **Call shape [`xmlSAX2GetSystemId`](../document.lm2#L114822):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2GetSystemId(input_ctx)
+document.xml\libxml2\xmlSAX2GetSystemId(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-154)
@@ -32107,7 +32107,7 @@ XMLPUBFUN int xmlSAX2HasExternalSubset ( void * ctx )
 **Call shape [`xmlSAX2HasExternalSubset`](../document.lm2#L114764):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
+document.xml\libxml2\xmlSAX2HasExternalSubset(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-224)
@@ -32139,7 +32139,7 @@ XMLPUBFUN int xmlSAX2HasInternalSubset ( void * ctx )
 **Call shape [`xmlSAX2HasInternalSubset`](../document.lm2#L114771):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
+document.xml\libxml2\xmlSAX2HasInternalSubset(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-210)
@@ -32169,7 +32169,7 @@ XMLPUBFUN void xmlSAX2IgnorableWhitespace ( void * ctx , const xmlChar * ch , in
 **Call shape [`xmlSAX2IgnorableWhitespace`](../document.lm2#L107033):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
+document.xml\libxml2\xmlSAX2IgnorableWhitespace(input_ctx input_ch input_len)
 ```
 
 **C implementation:** [SAX2.c:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2619)
@@ -32200,7 +32200,7 @@ XMLPUBFUN void xmlSAX2InitDefaultSAXHandler ( xmlSAXHandler * hdlr , int warning
 **Call shape [`xmlSAX2InitDefaultSAXHandler`](../document.lm2#L112297):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
+document.xml\libxml2\xmlSAX2InitDefaultSAXHandler(input_hdlr input_warning)
 ```
 
 **C implementation:** [SAX2.c:2767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2767)
@@ -32230,7 +32230,7 @@ XMLPUBFUN void xmlSAX2InitHtmlDefaultSAXHandler ( xmlSAXHandler * hdlr )
 **Call shape [`xmlSAX2InitHtmlDefaultSAXHandler`](../document.lm2#L117157):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
+document.xml\libxml2\xmlSAX2InitHtmlDefaultSAXHandler(input_hdlr)
 ```
 
 **C implementation:** [SAX2.c:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2797)
@@ -32263,7 +32263,7 @@ XMLPUBFUN void xmlSAX2InternalSubset ( void * ctx , const xmlChar * name , const
 **Call shape [`xmlSAX2InternalSubset`](../document.lm2#L107177):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
+document.xml\libxml2\xmlSAX2InternalSubset(input_ctx input_name input_publicId input_systemId)
 ```
 
 **C implementation:** [SAX2.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-240)
@@ -32295,7 +32295,7 @@ XMLPUBFUN int xmlSAX2IsStandalone ( void * ctx )
 **Call shape [`xmlSAX2IsStandalone`](../document.lm2#L114778):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2IsStandalone(input_ctx)
+document.xml\libxml2\xmlSAX2IsStandalone(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-196)
@@ -32328,7 +32328,7 @@ XMLPUBFUN void xmlSAX2NotationDecl ( void * ctx , const xmlChar * name , const x
 **Call shape [`xmlSAX2NotationDecl`](../document.lm2#L107186):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
+document.xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
 ```
 
 **C implementation:** [SAX2.c:718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-718)
@@ -32360,7 +32360,7 @@ XMLPUBFUN void xmlSAX2ProcessingInstruction ( void * ctx , const xmlChar * targe
 **Call shape [`xmlSAX2ProcessingInstruction`](../document.lm2#L107122):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
+document.xml\libxml2\xmlSAX2ProcessingInstruction(input_ctx input_target input_data)
 ```
 
 **C implementation:** [SAX2.c:2631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2631)
@@ -32391,7 +32391,7 @@ XMLPUBFUN void xmlSAX2Reference ( void * ctx , const xmlChar * name )
 **Call shape [`xmlSAX2Reference`](../document.lm2#L106991):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2Reference(input_ctx input_name)
+document.xml\libxml2\xmlSAX2Reference(input_ctx input_name)
 ```
 
 **C implementation:** [SAX2.c:2447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2447)
@@ -32425,7 +32425,7 @@ XMLPUBFUN xmlParserInput * xmlSAX2ResolveEntity ( void * ctx , const xmlChar * p
 **Call shape [`xmlSAX2ResolveEntity`](../document.lm2#L107110):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
+document.xml\libxml2\xmlSAX2ResolveEntity(input_ctx input_publicId input_systemId)
 ```
 
 **C implementation:** [SAX2.c:394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-394)
@@ -32454,7 +32454,7 @@ XMLPUBFUN void xmlSAX2SetDocumentLocator ( void * ctx , xmlSAXLocator * loc )
 **Call shape [`xmlSAX2SetDocumentLocator`](../document.lm2#L107251):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
+document.xml\libxml2\xmlSAX2SetDocumentLocator(input_ctx input_loc)
 ```
 
 **C implementation:** [SAX2.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-782)
@@ -32484,7 +32484,7 @@ XMLPUBFUN void xmlSAX2StartDocument ( void * ctx )
 **Call shape [`xmlSAX2StartDocument`](../document.lm2#L114854):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2StartDocument(input_ctx)
+document.xml\libxml2\xmlSAX2StartDocument(input_ctx)
 ```
 
 **C implementation:** [SAX2.c:792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-792)
@@ -32518,7 +32518,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSAX2StartElement ( void * ctx , const xmlChar *
 **Call shape [`xmlSAX2StartElement`](../document.lm2#L107240):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
+document.xml\libxml2\xmlSAX2StartElement(input_ctx input_fullname input_atts)
 ```
 
 <details>
@@ -32565,7 +32565,7 @@ XMLPUBFUN void xmlSAX2StartElementNs ( void * ctx , const xmlChar * localname , 
 **Call shape [`xmlSAX2StartElementNs`](../document.lm2#L107210):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
+document.xml\libxml2\xmlSAX2StartElementNs(input_ctx input_localname input_prefix input_URI input_nb_namespaces input_namespaces input_nb_attributes input_nb_defaulted input_attributes)
 ```
 
 **C implementation:** [SAX2.c:2146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2146)
@@ -32599,7 +32599,7 @@ XMLPUBFUN void xmlSAX2UnparsedEntityDecl ( void * ctx , const xmlChar * name , c
 **Call shape [`xmlSAX2UnparsedEntityDecl`](../document.lm2#L107225):**
 
 ```lm2
-document\xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
+document.xml\libxml2\xmlSAX2UnparsedEntityDecl(input_ctx input_name input_publicId input_systemId input_notationName)
 ```
 
 **C implementation:** [SAX2.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-766)
@@ -32631,7 +32631,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSAXDefaultVersion ( int version )
 **Call shape [`xmlSAXDefaultVersion`](../document.lm2#L105824):**
 
 ```lm2
-document\xml\libxml2\xmlSAXDefaultVersion(input_version)
+document.xml\libxml2\xmlSAXDefaultVersion(input_version)
 ```
 
 <details>
@@ -32672,7 +32672,7 @@ XML_DEPRECATED XMLPUBFUN xmlDtd * xmlSAXParseDTD ( xmlSAXHandler * sax , const x
 **Call shape [`xmlSAXParseDTD`](../document.lm2#L112406):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
+document.xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
 ```
 
 <details>
@@ -32713,7 +32713,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseDoc ( xmlSAXHandler * sax , const x
 **Call shape [`xmlSAXParseDoc`](../document.lm2#L112391):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
+document.xml\libxml2\xmlSAXParseDoc(input_sax input_cur input_recovery)
 ```
 
 <details>
@@ -32756,7 +32756,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseEntity ( xmlSAXHandler * sax , cons
 **Call shape [`xmlSAXParseEntity`](../document.lm2#L112196):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
+document.xml\libxml2\xmlSAXParseEntity(input_sax input_filename)
 ```
 
 <details>
@@ -32804,7 +32804,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseFile ( xmlSAXHandler * sax , const 
 **Call shape [`xmlSAXParseFile`](../document.lm2#L112214):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
+document.xml\libxml2\xmlSAXParseFile(input_sax input_filename input_recovery)
 ```
 
 <details>
@@ -32849,7 +32849,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseFileWithData ( xmlSAXHandler * sax 
 **Call shape [`xmlSAXParseFileWithData`](../document.lm2#L112272):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
+document.xml\libxml2\xmlSAXParseFileWithData(input_sax input_filename input_recovery input_data)
 ```
 
 <details>
@@ -32897,7 +32897,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseMemory ( xmlSAXHandler * sax , cons
 **Call shape [`xmlSAXParseMemory`](../document.lm2#L112232):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
+document.xml\libxml2\xmlSAXParseMemory(input_sax input_buffer input_size input_recovery)
 ```
 
 <details>
@@ -32943,7 +32943,7 @@ XML_DEPRECATED XMLPUBFUN xmlDoc * xmlSAXParseMemoryWithData ( xmlSAXHandler * sa
 **Call shape [`xmlSAXParseMemoryWithData`](../document.lm2#L112252):**
 
 ```lm2
-document\xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
+document.xml\libxml2\xmlSAXParseMemoryWithData(input_sax input_buffer input_size input_recovery input_data)
 ```
 
 <details>
@@ -32990,7 +32990,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSAXUserParseFile ( xmlSAXHandler * sax , void * 
 **Call shape [`xmlSAXUserParseFile`](../document.lm2#L112314):**
 
 ```lm2
-document\xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
+document.xml\libxml2\xmlSAXUserParseFile(input_sax input_user_data input_filename)
 ```
 
 <details>
@@ -33035,7 +33035,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSAXUserParseMemory ( xmlSAXHandler * sax , void 
 **Call shape [`xmlSAXUserParseMemory`](../document.lm2#L112332):**
 
 ```lm2
-document\xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
+document.xml\libxml2\xmlSAXUserParseMemory(input_sax input_user_data input_buffer input_size)
 ```
 
 <details>
@@ -33078,7 +33078,7 @@ XMLPUBFUN int xmlSAXVersion ( xmlSAXHandler * hdlr , int version )
 **Call shape [`xmlSAXVersion`](../document.lm2#L112286):**
 
 ```lm2
-document\xml\libxml2\xmlSAXVersion(input_hdlr input_version)
+document.xml\libxml2\xmlSAXVersion(input_hdlr input_version)
 ```
 
 **C implementation:** [SAX2.c:2710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-2710)
@@ -33110,7 +33110,7 @@ XMLPUBFUN int xmlSaveClose ( xmlSaveCtxt * ctxt )
 **Call shape [`xmlSaveClose`](../document.lm2#L117170):**
 
 ```lm2
-document\xml\libxml2\xmlSaveClose(input_ctxt)
+document.xml\libxml2\xmlSaveClose(input_ctxt)
 ```
 
 **C implementation:** [xmlsave.c:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2053)
@@ -33143,7 +33143,7 @@ XMLPUBFUN long xmlSaveDoc ( xmlSaveCtxt * ctxt , xmlDoc * doc )
 **Call shape [`xmlSaveDoc`](../document.lm2#L112450):**
 
 ```lm2
-document\xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
+document.xml\libxml2\xmlSaveDoc(input_ctxt input_doc)
 ```
 
 <details>
@@ -33185,7 +33185,7 @@ XMLPUBFUN int xmlSaveFile ( const char * filename , xmlDoc * cur )
 **Call shape [`xmlSaveFile`](../document.lm2#L106322):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFile(input_filename input_cur)
+document.xml\libxml2\xmlSaveFile(input_filename input_cur)
 ```
 
 **C implementation:** [xmlsave.c:2676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2676)
@@ -33219,7 +33219,7 @@ XMLPUBFUN int xmlSaveFileEnc ( const char * filename , xmlDoc * cur , const char
 **Call shape [`xmlSaveFileEnc`](../document.lm2#L106338):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
+document.xml\libxml2\xmlSaveFileEnc(input_filename input_cur input_encoding)
 ```
 
 **C implementation:** [xmlsave.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2650)
@@ -33253,7 +33253,7 @@ XMLPUBFUN int xmlSaveFileTo ( xmlOutputBuffer * buf , xmlDoc * cur , const char 
 **Call shape [`xmlSaveFileTo`](../document.lm2#L111028):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
+document.xml\libxml2\xmlSaveFileTo(input_buf input_cur input_encoding)
 ```
 
 <details>
@@ -33292,7 +33292,7 @@ XMLPUBFUN xmlParserErrors xmlSaveFinish ( xmlSaveCtxt * ctxt )
 **Call shape [`xmlSaveFinish`](../document.lm2#L117189):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFinish(input_ctxt)
+document.xml\libxml2\xmlSaveFinish(input_ctxt)
 ```
 
 <details>
@@ -33331,7 +33331,7 @@ XMLPUBFUN int xmlSaveFlush ( xmlSaveCtxt * ctxt )
 **Call shape [`xmlSaveFlush`](../document.lm2#L117177):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFlush(input_ctxt)
+document.xml\libxml2\xmlSaveFlush(input_ctxt)
 ```
 
 **C implementation:** [xmlsave.c:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2038)
@@ -33365,7 +33365,7 @@ XMLPUBFUN int xmlSaveFormatFile ( const char * filename , xmlDoc * cur , int for
 **Call shape [`xmlSaveFormatFile`](../document.lm2#L106373):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
+document.xml\libxml2\xmlSaveFormatFile(input_filename input_cur input_format)
 ```
 
 **C implementation:** [xmlsave.c:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2663)
@@ -33400,7 +33400,7 @@ XMLPUBFUN int xmlSaveFormatFileEnc ( const char * filename , xmlDoc * cur , cons
 **Call shape [`xmlSaveFormatFileEnc`](../document.lm2#L106357):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
+document.xml\libxml2\xmlSaveFormatFileEnc(input_filename input_cur input_encoding input_format)
 ```
 
 <details>
@@ -33447,7 +33447,7 @@ XMLPUBFUN int xmlSaveFormatFileTo ( xmlOutputBuffer * buf , xmlDoc * cur , const
 **Call shape [`xmlSaveFormatFileTo`](../document.lm2#L111046):**
 
 ```lm2
-document\xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
+document.xml\libxml2\xmlSaveFormatFileTo(input_buf input_cur input_encoding input_format)
 ```
 
 <details>
@@ -33493,7 +33493,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSaveSetAttrEscape ( xmlSaveCtxt * ctxt , xmlChar
 **Call shape [`xmlSaveSetAttrEscape`](../document.lm2#L112476):**
 
 ```lm2
-document\xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
+document.xml\libxml2\xmlSaveSetAttrEscape(input_ctxt input_escape)
 ```
 
 **C implementation:** [xmlsave.c:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlsave.c&lang=en#line-2119)
@@ -33526,7 +33526,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSaveSetEscape ( xmlSaveCtxt * ctxt , xmlCharEnco
 **Call shape [`xmlSaveSetEscape`](../document.lm2#L112484):**
 
 ```lm2
-document\xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
+document.xml\libxml2\xmlSaveSetEscape(input_ctxt input_escape)
 ```
 
 <details>
@@ -33566,7 +33566,7 @@ XMLPUBFUN int xmlSaveSetIndentString ( xmlSaveCtxt * ctxt , const char * indent 
 **Call shape [`xmlSaveSetIndentString`](../document.lm2#L112436):**
 
 ```lm2
-document\xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
+document.xml\libxml2\xmlSaveSetIndentString(input_ctxt input_indent)
 ```
 
 <details>
@@ -33607,7 +33607,7 @@ XMLPUBFUN xmlSaveCtxt * xmlSaveToBuffer ( xmlBuffer * buffer , const char * enco
 **Call shape [`xmlSaveToBuffer`](../document.lm2#L108405):**
 
 ```lm2
-document\xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
+document.xml\libxml2\xmlSaveToBuffer(input_buffer input_encoding input_options)
 ```
 
 <details>
@@ -33652,7 +33652,7 @@ XMLPUBFUN xmlSaveCtxt * xmlSaveToFd ( int fd , const char * encoding , int optio
 **Call shape [`xmlSaveToFd`](../document.lm2#L106562):**
 
 ```lm2
-document\xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
+document.xml\libxml2\xmlSaveToFd(input_fd input_encoding input_options)
 ```
 
 <details>
@@ -33697,7 +33697,7 @@ XMLPUBFUN xmlSaveCtxt * xmlSaveToFilename ( const char * filename , const char *
 **Call shape [`xmlSaveToFilename`](../document.lm2#L105912):**
 
 ```lm2
-document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
+document.xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_options)
 ```
 
 <a id="worked-capi_a38d72ab1a75df72"></a>
@@ -33706,7 +33706,7 @@ document\xml\libxml2\xmlSaveToFilename(input_filename input_encoding input_optio
 Save the address returned by `xmlSaveToFilename` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlSaveCtxt document\xml\libxml2\xmlSaveToFilename(filename encoding options)
+address :@document.xml\libxml2\xmlSaveCtxt document.xml\libxml2\xmlSaveToFilename(filename encoding options)
 hasAddress :int (address != 0)
 ```
 
@@ -33756,7 +33756,7 @@ XMLPUBFUN xmlSaveCtxt * xmlSaveToIO ( xmlOutputWriteCallback iowrite , xmlOutput
 **Call shape [`xmlSaveToIO`](../document.lm2#L114278):**
 
 ```lm2
-document\xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
+document.xml\libxml2\xmlSaveToIO(input_iowrite input_ioclose input_ioctx input_encoding input_options)
 ```
 
 <details>
@@ -33800,7 +33800,7 @@ XMLPUBFUN long xmlSaveTree ( xmlSaveCtxt * ctxt , xmlNode * node )
 **Call shape [`xmlSaveTree`](../document.lm2#L112464):**
 
 ```lm2
-document\xml\libxml2\xmlSaveTree(input_ctxt input_node)
+document.xml\libxml2\xmlSaveTree(input_ctxt input_node)
 ```
 
 <details>
@@ -33839,7 +33839,7 @@ XMLPUBFUN xmlChar * xmlSaveUri ( xmlURI * uri )
 **Call shape [`xmlSaveUri`](../document.lm2#L117751):**
 
 ```lm2
-document\xml\libxml2\xmlSaveUri(input_uri)
+document.xml\libxml2\xmlSaveUri(input_uri)
 ```
 
 **C implementation:** [uri.c:1095](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1095)
@@ -33872,7 +33872,7 @@ XMLPUBFUN int xmlSchemaCheckFacet ( xmlSchemaFacet * facet , xmlSchemaType * typ
 **Call shape [`xmlSchemaCheckFacet`](../document.lm2#L101178):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
+document.schema\libxml2\xmlSchemaCheckFacet(input_facet input_typeDecl input_ctxt input_name)
 ```
 
 **C implementation:** [xmlschemas.c:18233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-18233)
@@ -33902,7 +33902,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSchemaCleanupTypes ( void )
 **Call shape [`xmlSchemaCleanupTypes`](../document.lm2#L101688):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCleanupTypes()
+document.schema\libxml2\xmlSchemaCleanupTypes()
 ```
 
 <details>
@@ -33944,7 +33944,7 @@ XMLPUBFUN xmlChar * xmlSchemaCollapseString ( const xmlChar * value )
 **Call shape [`xmlSchemaCollapseString`](../document.lm2#L101763):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCollapseString(input_value)
+document.schema\libxml2\xmlSchemaCollapseString(input_value)
 ```
 
 **C implementation:** [xmlschemastypes.c:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2242)
@@ -33978,7 +33978,7 @@ case of error
 **Call shape [`xmlSchemaCompareValues`](../document.lm2#L102054):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCompareValues(input_x input_y)
+document.schema\libxml2\xmlSchemaCompareValues(input_x input_y)
 ```
 
 **C implementation:** [xmlschemastypes.c:5102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5102)
@@ -34014,7 +34014,7 @@ case of error
 **Call shape [`xmlSchemaCompareValuesWhtsp`](../document.lm2#L101437):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
+document.schema\libxml2\xmlSchemaCompareValuesWhtsp(input_x input_xws input_y input_yws)
 ```
 
 **C implementation:** [xmlschemastypes.c:5136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5136)
@@ -34046,7 +34046,7 @@ XMLPUBFUN xmlSchemaVal * xmlSchemaCopyValue ( xmlSchemaVal * val )
 **Call shape [`xmlSchemaCopyValue`](../document.lm2#L102000):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaCopyValue(input_val)
+document.schema\libxml2\xmlSchemaCopyValue(input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:3820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3820)
@@ -34077,7 +34077,7 @@ XMLPUBFUN void xmlSchemaDump ( FILE * output , xmlSchema * schema )
 **Call shape [`xmlSchemaDump`](../document.lm2#L100972):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaDump(input_output input_schema)
+document.schema\libxml2\xmlSchemaDump(input_output input_schema)
 ```
 
 **C implementation:** [xmlschemas.c:4437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4437)
@@ -34107,7 +34107,7 @@ XMLPUBFUN void xmlSchemaFree ( xmlSchema * schema )
 **Call shape [`xmlSchemaFree`](../document.lm2#L101887):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFree(input_schema)
+document.schema\libxml2\xmlSchemaFree(input_schema)
 ```
 
 **C implementation:** [xmlschemas.c:4043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-4043)
@@ -34137,7 +34137,7 @@ XMLPUBFUN void xmlSchemaFreeFacet ( xmlSchemaFacet * facet )
 **Call shape [`xmlSchemaFreeFacet`](../document.lm2#L101908):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeFacet(input_facet)
+document.schema\libxml2\xmlSchemaFreeFacet(input_facet)
 ```
 
 **C implementation:** [xmlschemas.c:3883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3883)
@@ -34167,7 +34167,7 @@ XMLPUBFUN void xmlSchemaFreeParserCtxt ( xmlSchemaParserCtxt * ctxt )
 **Call shape [`xmlSchemaFreeParserCtxt`](../document.lm2#L101930):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
+document.schema\libxml2\xmlSchemaFreeParserCtxt(input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:12242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12242)
@@ -34197,7 +34197,7 @@ XMLPUBFUN void xmlSchemaFreeType ( xmlSchemaType * type )
 **Call shape [`xmlSchemaFreeType`](../document.lm2#L101965):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeType(input_type)
+document.schema\libxml2\xmlSchemaFreeType(input_type)
 ```
 
 **C implementation:** [xmlschemas.c:3902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3902)
@@ -34227,7 +34227,7 @@ XMLPUBFUN void xmlSchemaFreeValidCtxt ( xmlSchemaValidCtxt * ctxt )
 **Call shape [`xmlSchemaFreeValidCtxt`](../document.lm2#L102093):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
+document.schema\libxml2\xmlSchemaFreeValidCtxt(input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:27214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27214)
@@ -34257,7 +34257,7 @@ XMLPUBFUN void xmlSchemaFreeValue ( xmlSchemaVal * val )
 **Call shape [`xmlSchemaFreeValue`](../document.lm2#L102031):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeValue(input_val)
+document.schema\libxml2\xmlSchemaFreeValue(input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:1252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1252)
@@ -34287,7 +34287,7 @@ XMLPUBFUN void xmlSchemaFreeWildcard ( xmlSchemaWildcard * wildcard )
 **Call shape [`xmlSchemaFreeWildcard`](../document.lm2#L102103):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
+document.schema\libxml2\xmlSchemaFreeWildcard(input_wildcard)
 ```
 
 **C implementation:** [xmlschemas.c:3751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3751)
@@ -34320,7 +34320,7 @@ hierarchy of XML Schema Part 2: Datatypes, or NULL in case of an error.
 **Call shape [`xmlSchemaGetBuiltInListSimpleTypeItemType`](../document.lm2#L101956):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
+document.schema\libxml2\xmlSchemaGetBuiltInListSimpleTypeItemType(input_type)
 ```
 
 **C implementation:** [xmlschemastypes.c:1340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1340)
@@ -34352,7 +34352,7 @@ XMLPUBFUN xmlSchemaType * xmlSchemaGetBuiltInType ( xmlSchemaValType type )
 **Call shape [`xmlSchemaGetBuiltInType`](../document.lm2#L102159):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
+document.schema\libxml2\xmlSchemaGetBuiltInType(input_type)
 ```
 
 <a id="worked-capi_89e01b4a04e47617"></a>
@@ -34361,7 +34361,7 @@ document\schema\libxml2\xmlSchemaGetBuiltInType(input_type)
 Save the address returned by `xmlSchemaGetBuiltInType` and check it before accessing the data.
 
 ```lm2
-address :@document\schema\libxml2\xmlSchemaType document\schema\libxml2\xmlSchemaGetBuiltInType(givenType)
+address :@document.schema\libxml2\xmlSchemaType document.schema\libxml2\xmlSchemaGetBuiltInType(givenType)
 hasAddress :int (address != 0)
 ```
 
@@ -34398,7 +34398,7 @@ not supported yet and -1 in case of API errors.
 **Call shape [`xmlSchemaGetCanonValue`](../document.lm2#L101403):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
+document.schema\libxml2\xmlSchemaGetCanonValue(input_val input_retValue)
 ```
 
 <details>
@@ -34445,7 +34445,7 @@ not supported yet and -1 in case of API errors.
 **Call shape [`xmlSchemaGetCanonValueWhtsp`](../document.lm2#L101419):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
+document.schema\libxml2\xmlSchemaGetCanonValueWhtsp(input_val input_retValue input_ws)
 ```
 
 **C implementation:** [xmlschemastypes.c:6094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6094)
@@ -34477,7 +34477,7 @@ XMLPUBFUN unsigned long xmlSchemaGetFacetValueAsULong ( xmlSchemaFacet * facet )
 **Call shape [`xmlSchemaGetFacetValueAsULong`](../document.lm2#L101899):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
+document.schema\libxml2\xmlSchemaGetFacetValueAsULong(input_facet)
 ```
 
 **C implementation:** [xmlschemastypes.c:5226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5226)
@@ -34512,7 +34512,7 @@ XMLPUBFUN int xmlSchemaGetParserErrors ( xmlSchemaParserCtxt * ctxt , xmlSchemaV
 **Call shape [`xmlSchemaGetParserErrors`](../document.lm2#L101243):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlSchemaGetParserErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 **C implementation:** [xmlschemas.c:21033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21033)
@@ -34545,7 +34545,7 @@ XMLPUBFUN xmlSchemaType * xmlSchemaGetPredefinedType ( const xmlChar * name , co
 **Call shape [`xmlSchemaGetPredefinedType`](../document.lm2#L101728):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
+document.schema\libxml2\xmlSchemaGetPredefinedType(input_name input_ns)
 ```
 
 **C implementation:** [xmlschemastypes.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1324)
@@ -34577,7 +34577,7 @@ XMLPUBFUN xmlSchemaValType xmlSchemaGetValType ( xmlSchemaVal * val )
 **Call shape [`xmlSchemaGetValType`](../document.lm2#L102042):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetValType(input_val)
+document.schema\libxml2\xmlSchemaGetValType(input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:6141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-6141)
@@ -34612,7 +34612,7 @@ XMLPUBFUN int xmlSchemaGetValidErrors ( xmlSchemaValidCtxt * ctxt , xmlSchemaVal
 **Call shape [`xmlSchemaGetValidErrors`](../document.lm2#L101565):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlSchemaGetValidErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 **C implementation:** [xmlschemas.c:27365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27365)
@@ -34642,7 +34642,7 @@ XMLPUBFUN int xmlSchemaInitTypes ( void )
 **Call shape [`xmlSchemaInitTypes`](../document.lm2#L101705):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaInitTypes()
+document.schema\libxml2\xmlSchemaInitTypes()
 ```
 
 **C implementation:** [xmlschemastypes.c:538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-538)
@@ -34676,7 +34676,7 @@ XMLPUBFUN int xmlSchemaIsBuiltInTypeFacet ( xmlSchemaType * type , int facetType
 **Call shape [`xmlSchemaIsBuiltInTypeFacet`](../document.lm2#L101302):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
+document.schema\libxml2\xmlSchemaIsBuiltInTypeFacet(input_type input_facetType)
 ```
 
 **C implementation:** [xmlschemastypes.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-914)
@@ -34709,7 +34709,7 @@ of internal error.
 **Call shape [`xmlSchemaIsValid`](../document.lm2#L102066):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaIsValid(input_ctxt)
+document.schema\libxml2\xmlSchemaIsValid(input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:27303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27303)
@@ -34741,7 +34741,7 @@ XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewDocParserCtxt ( xmlDoc * doc )
 **Call shape [`xmlSchemaNewDocParserCtxt`](../document.lm2#L101795):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
+document.schema\libxml2\xmlSchemaNewDocParserCtxt(input_doc)
 ```
 
 **C implementation:** [xmlschemas.c:12219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12219)
@@ -34771,7 +34771,7 @@ XMLPUBFUN xmlSchemaFacet * xmlSchemaNewFacet ( void )
 **Call shape [`xmlSchemaNewFacet`](../document.lm2#L101715):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewFacet()
+document.schema\libxml2\xmlSchemaNewFacet()
 ```
 
 **C implementation:** [xmlschemas.c:3292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-3292)
@@ -34804,7 +34804,7 @@ XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewMemParserCtxt ( const char * buffer 
 **Call shape [`xmlSchemaNewMemParserCtxt`](../document.lm2#L100928):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
+document.schema\libxml2\xmlSchemaNewMemParserCtxt(input_buffer input_size)
 ```
 
 **C implementation:** [xmlschemas.c:12196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-12196)
@@ -34837,7 +34837,7 @@ XMLPUBFUN xmlSchemaVal * xmlSchemaNewNOTATIONValue ( const xmlChar * name , cons
 **Call shape [`xmlSchemaNewNOTATIONValue`](../document.lm2#L101740):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
+document.schema\libxml2\xmlSchemaNewNOTATIONValue(input_name input_ns)
 ```
 
 **C implementation:** [xmlschemastypes.c:1208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1208)
@@ -34869,7 +34869,7 @@ XMLPUBFUN xmlSchemaParserCtxt * xmlSchemaNewParserCtxt ( const char * URL )
 **Call shape [`xmlSchemaNewParserCtxt`](../document.lm2#L100890):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
+document.schema\libxml2\xmlSchemaNewParserCtxt(input_URL)
 ```
 
 <details>
@@ -34910,7 +34910,7 @@ XMLPUBFUN xmlSchemaVal * xmlSchemaNewQNameValue ( const xmlChar * namespaceName 
 **Call shape [`xmlSchemaNewQNameValue`](../document.lm2#L101752):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
+document.schema\libxml2\xmlSchemaNewQNameValue(input_namespaceName input_localName)
 ```
 
 **C implementation:** [xmlschemastypes.c:1232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1232)
@@ -34943,7 +34943,7 @@ XMLPUBFUN xmlSchemaVal * xmlSchemaNewStringValue ( xmlSchemaValType type , const
 **Call shape [`xmlSchemaNewStringValue`](../document.lm2#L101672):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
+document.schema\libxml2\xmlSchemaNewStringValue(input_type input_value)
 ```
 
 **C implementation:** [xmlschemastypes.c:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1182)
@@ -34975,7 +34975,7 @@ XMLPUBFUN xmlSchemaValidCtxt * xmlSchemaNewValidCtxt ( xmlSchema * schema )
 **Call shape [`xmlSchemaNewValidCtxt`](../document.lm2#L101878):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
+document.schema\libxml2\xmlSchemaNewValidCtxt(input_schema)
 ```
 
 **C implementation:** [xmlschemas.c:27040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27040)
@@ -35008,7 +35008,7 @@ NULL in case of error
 **Call shape [`xmlSchemaParse`](../document.lm2#L101921):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaParse(input_ctxt)
+document.schema\libxml2\xmlSchemaParse(input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:20865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-20865)
@@ -35043,7 +35043,7 @@ or NULL in case of errors.
 **Call shape [`xmlSchemaSAXPlug`](../document.lm2#L101495):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
+document.schema\libxml2\xmlSchemaSAXPlug(input_ctxt input_sax input_user_data)
 ```
 
 **C implementation:** [xmlschemas.c:28114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28114)
@@ -35075,7 +35075,7 @@ XMLPUBFUN int xmlSchemaSAXUnplug ( xmlSchemaSAXPlugStruct * plug )
 **Call shape [`xmlSchemaSAXUnplug`](../document.lm2#L101943):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSAXUnplug(input_plug)
+document.schema\libxml2\xmlSchemaSAXUnplug(input_plug)
 ```
 
 <a id="worked-capi_2f8220b82ed3aae4"></a>
@@ -35085,7 +35085,7 @@ Compare the result of `xmlSchemaSAXUnplug` with a reference value `expected` of 
 
 ```lm2
 int:
-    observed := document\schema\libxml2\xmlSchemaSAXUnplug(plug)
+    observed := document.schema\libxml2\xmlSchemaSAXUnplug(plug)
     matches := observed = expected
 ```
 
@@ -35121,7 +35121,7 @@ XMLPUBFUN void xmlSchemaSetParserErrors ( xmlSchemaParserCtxt * ctxt , xmlSchema
 **Call shape [`xmlSchemaSetParserErrors`](../document.lm2#L101273):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlSchemaSetParserErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 <details>
@@ -35160,7 +35160,7 @@ XMLPUBFUN void xmlSchemaSetParserStructuredErrors ( xmlSchemaParserCtxt * ctxt ,
 **Call shape [`xmlSchemaSetParserStructuredErrors`](../document.lm2#L101287):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
+document.schema\libxml2\xmlSchemaSetParserStructuredErrors(input_ctxt input_serror input_ctx)
 ```
 
 **C implementation:** [xmlschemas.c:21011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-21011)
@@ -35192,7 +35192,7 @@ XMLPUBFUN void xmlSchemaSetResourceLoader ( xmlSchemaParserCtxt * ctxt , xmlReso
 **Call shape [`xmlSchemaSetResourceLoader`](../document.lm2#L101257):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
+document.schema\libxml2\xmlSchemaSetResourceLoader(input_ctxt input_loader input_data)
 ```
 
 <details>
@@ -35232,7 +35232,7 @@ XMLPUBFUN void xmlSchemaSetValidErrors ( xmlSchemaValidCtxt * ctxt , xmlSchemaVa
 **Call shape [`xmlSchemaSetValidErrors`](../document.lm2#L101581):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
+document.schema\libxml2\xmlSchemaSetValidErrors(input_ctxt input_err input_warn input_ctx)
 ```
 
 <details>
@@ -35275,7 +35275,7 @@ API error.
 **Call shape [`xmlSchemaSetValidOptions`](../document.lm2#L101478):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
+document.schema\libxml2\xmlSchemaSetValidOptions(input_ctxt input_options)
 ```
 
 **C implementation:** [xmlschemas.c:27390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27390)
@@ -35307,7 +35307,7 @@ XMLPUBFUN void xmlSchemaSetValidStructuredErrors ( xmlSchemaValidCtxt * ctxt , x
 **Call shape [`xmlSchemaSetValidStructuredErrors`](../document.lm2#L101611):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+document.schema\libxml2\xmlSchemaSetValidStructuredErrors(input_ctxt input_serror input_ctx)
 ```
 
 **C implementation:** [xmlschemas.c:27342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27342)
@@ -35343,7 +35343,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValPredefTypeNode`](../document.lm2#L101338):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
+document.schema\libxml2\xmlSchemaValPredefTypeNode(input_type input_value input_val input_node)
 ```
 
 **C implementation:** [xmlschemastypes.c:3631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3631)
@@ -35379,7 +35379,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValPredefTypeNodeNoNorm`](../document.lm2#L101349):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
+document.schema\libxml2\xmlSchemaValPredefTypeNodeNoNorm(input_type input_value input_val input_node)
 ```
 
 **C implementation:** [xmlschemastypes.c:3650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3650)
@@ -35411,7 +35411,7 @@ XMLPUBFUN int xmlSchemaValidCtxtGetOptions ( xmlSchemaValidCtxt * ctxt )
 **Call shape [`xmlSchemaValidCtxtGetOptions`](../document.lm2#L102073):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
+document.schema\libxml2\xmlSchemaValidCtxtGetOptions(input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:27419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27419)
@@ -35444,7 +35444,7 @@ in case of error.
 **Call shape [`xmlSchemaValidCtxtGetParserCtxt`](../document.lm2#L102084):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
+document.schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
 ```
 
 <a id="worked-capi_f5e012e8fa0c6a46"></a>
@@ -35453,7 +35453,7 @@ document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(input_ctxt)
 Save the address returned by `xmlSchemaValidCtxtGetParserCtxt` and check it before accessing the data.
 
 ```lm2
-address :@document\schema\libxml2\xmlParserCtxt document\schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
+address :@document.schema\libxml2\xmlParserCtxt document.schema\libxml2\xmlSchemaValidCtxtGetParserCtxt(ctxt)
 hasAddress :int (address != 0)
 ```
 
@@ -35490,7 +35490,7 @@ number otherwise and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValidateDoc`](../document.lm2#L101510):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
+document.schema\libxml2\xmlSchemaValidateDoc(input_ctxt input_instance)
 ```
 
 **C implementation:** [xmlschemas.c:27743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27743)
@@ -35526,7 +35526,7 @@ number otherwise and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValidateFacet`](../document.lm2#L101368):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
+document.schema\libxml2\xmlSchemaValidateFacet(input_base input_facet input_value input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:5698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5698)
@@ -35564,7 +35564,7 @@ number otherwise and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValidateFacetWhtsp`](../document.lm2#L101225):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
+document.schema\libxml2\xmlSchemaValidateFacetWhtsp(input_facet input_fws input_valType input_value input_val input_ws)
 ```
 
 **C implementation:** [xmlschemastypes.c:5735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5735)
@@ -35596,7 +35596,7 @@ XMLPUBFUN int xmlSchemaValidateFile ( xmlSchemaValidCtxt * ctxt , const char * f
 **Call shape [`xmlSchemaValidateFile`](../document.lm2#L101464):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
+document.schema\libxml2\xmlSchemaValidateFile(input_ctxt input_filename input_options)
 ```
 
 **C implementation:** [xmlschemas.c:28456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28456)
@@ -35633,7 +35633,7 @@ otherwise and -1 in case of an internal or API error.
 **Call shape [`xmlSchemaValidateLengthFacet`](../document.lm2#L101389):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
+document.schema\libxml2\xmlSchemaValidateLengthFacet(input_type input_facet input_value input_val input_length)
 ```
 
 **C implementation:** [xmlschemastypes.c:5415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5415)
@@ -35671,7 +35671,7 @@ otherwise and -1 in case of an internal or API error.
 **Call shape [`xmlSchemaValidateLengthFacetWhtsp`](../document.lm2#L101201):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
+document.schema\libxml2\xmlSchemaValidateLengthFacetWhtsp(input_facet input_valType input_value input_val input_length input_ws)
 ```
 
 **C implementation:** [xmlschemastypes.c:5442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5442)
@@ -35707,7 +35707,7 @@ number otherwise and -1 in case of an internal error.
 **Call shape [`xmlSchemaValidateListSimpleTypeFacet`](../document.lm2#L101162):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
+document.schema\libxml2\xmlSchemaValidateListSimpleTypeFacet(input_facet input_value input_actualLen input_expectedLen)
 ```
 
 **C implementation:** [xmlschemastypes.c:5248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-5248)
@@ -35741,7 +35741,7 @@ code number otherwise and -1 in case of an internal or API error.
 **Call shape [`xmlSchemaValidateOneElement`](../document.lm2#L101525):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
+document.schema\libxml2\xmlSchemaValidateOneElement(input_ctxt input_elem)
 ```
 
 **C implementation:** [xmlschemas.c:27720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-27720)
@@ -35776,7 +35776,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValidatePredefinedType`](../document.lm2#L101319):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
+document.schema\libxml2\xmlSchemaValidatePredefinedType(input_type input_value input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:3667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-3667)
@@ -35807,7 +35807,7 @@ XMLPUBFUN void xmlSchemaValidateSetFilename ( xmlSchemaValidCtxt * vctxt , const
 **Call shape [`xmlSchemaValidateSetFilename`](../document.lm2#L101449):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
+document.schema\libxml2\xmlSchemaValidateSetFilename(input_vctxt input_filename)
 ```
 
 <a id="worked-capi_dc53c147eaa46319"></a>
@@ -35817,7 +35817,7 @@ Call `xmlSchemaValidateSetFilename` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    document\schema\libxml2\xmlSchemaValidateSetFilename(vctxt filename)
+    document.schema\libxml2\xmlSchemaValidateSetFilename(vctxt filename)
     settingsChanged := 0
 ```
 
@@ -35852,7 +35852,7 @@ XMLPUBFUN void xmlSchemaValidateSetLocator ( xmlSchemaValidCtxt * vctxt , xmlSch
 **Call shape [`xmlSchemaValidateSetLocator`](../document.lm2#L101597):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
+document.schema\libxml2\xmlSchemaValidateSetLocator(input_vctxt input_f input_ctxt)
 ```
 
 **C implementation:** [xmlschemas.c:28289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28289)
@@ -35889,7 +35889,7 @@ number otherwise and -1 in case of internal or API error.
 **Call shape [`xmlSchemaValidateStream`](../document.lm2#L101547):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
+document.schema\libxml2\xmlSchemaValidateStream(input_ctxt input_input input_enc input_sax input_user_data)
 ```
 
 **C implementation:** [xmlschemas.c:28391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemas.c&lang=en#line-28391)
@@ -35922,7 +35922,7 @@ XMLPUBFUN int xmlSchemaValueAppend ( xmlSchemaVal * prev , xmlSchemaVal * cur )
 **Call shape [`xmlSchemaValueAppend`](../document.lm2#L101989):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
+document.schema\libxml2\xmlSchemaValueAppend(input_prev input_cur)
 ```
 
 **C implementation:** [xmlschemastypes.c:1101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1101)
@@ -35954,7 +35954,7 @@ XMLPUBFUN int xmlSchemaValueGetAsBoolean ( xmlSchemaVal * val )
 **Call shape [`xmlSchemaValueGetAsBoolean`](../document.lm2#L102011):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
+document.schema\libxml2\xmlSchemaValueGetAsBoolean(input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1163)
@@ -35987,7 +35987,7 @@ API errors.
 **Call shape [`xmlSchemaValueGetAsString`](../document.lm2#L102022):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValueGetAsString(input_val)
+document.schema\libxml2\xmlSchemaValueGetAsString(input_val)
 ```
 
 **C implementation:** [xmlschemastypes.c:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1132)
@@ -36020,7 +36020,7 @@ API errors.
 **Call shape [`xmlSchemaValueGetNext`](../document.lm2#L101977):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaValueGetNext(input_cur)
+document.schema\libxml2\xmlSchemaValueGetNext(input_cur)
 ```
 
 **C implementation:** [xmlschemastypes.c:1117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-1117)
@@ -36052,7 +36052,7 @@ XMLPUBFUN xmlChar * xmlSchemaWhiteSpaceReplace ( const xmlChar * value )
 **Call shape [`xmlSchemaWhiteSpaceReplace`](../document.lm2#L101770):**
 
 ```lm2
-document\schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
+document.schema\libxml2\xmlSchemaWhiteSpaceReplace(input_value)
 ```
 
 **C implementation:** [xmlschemastypes.c:2209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlschemastypes.c&lang=en#line-2209)
@@ -36082,7 +36082,7 @@ XMLPUBFUN void xmlSchematronFree ( xmlSchematron * schema )
 **Call shape [`xmlSchematronFree`](../document.lm2#L102113):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronFree(input_schema)
+document.schema\libxml2\xmlSchematronFree(input_schema)
 ```
 
 **C implementation:** [schematron.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-609)
@@ -36112,7 +36112,7 @@ XMLPUBFUN void xmlSchematronFreeParserCtxt ( xmlSchematronParserCtxt * ctxt )
 **Call shape [`xmlSchematronFreeParserCtxt`](../document.lm2#L102137):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
+document.schema\libxml2\xmlSchematronFreeParserCtxt(input_ctxt)
 ```
 
 **C implementation:** [schematron.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-742)
@@ -36142,7 +36142,7 @@ XMLPUBFUN void xmlSchematronFreeValidCtxt ( xmlSchematronValidCtxt * ctxt )
 **Call shape [`xmlSchematronFreeValidCtxt`](../document.lm2#L102147):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
+document.schema\libxml2\xmlSchematronFreeValidCtxt(input_ctxt)
 ```
 
 **C implementation:** [schematron.c:1743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1743)
@@ -36174,7 +36174,7 @@ XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewDocParserCtxt ( xmlDoc * doc
 **Call shape [`xmlSchematronNewDocParserCtxt`](../document.lm2#L101807):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
+document.schema\libxml2\xmlSchematronNewDocParserCtxt(input_doc)
 ```
 
 **C implementation:** [schematron.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-707)
@@ -36207,7 +36207,7 @@ XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewMemParserCtxt ( const char *
 **Call shape [`xmlSchematronNewMemParserCtxt`](../document.lm2#L100941):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
+document.schema\libxml2\xmlSchematronNewMemParserCtxt(input_buffer input_size)
 ```
 
 **C implementation:** [schematron.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-672)
@@ -36239,7 +36239,7 @@ XMLPUBFUN xmlSchematronParserCtxt * xmlSchematronNewParserCtxt ( const char * UR
 **Call shape [`xmlSchematronNewParserCtxt`](../document.lm2#L100901):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
+document.schema\libxml2\xmlSchematronNewParserCtxt(input_URL)
 ```
 
 <details>
@@ -36280,7 +36280,7 @@ XMLPUBFUN xmlSchematronValidCtxt * xmlSchematronNewValidCtxt ( xmlSchematron * s
 **Call shape [`xmlSchematronNewValidCtxt`](../document.lm2#L101656):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
+document.schema\libxml2\xmlSchematronNewValidCtxt(input_schema input_options)
 ```
 
 <details>
@@ -36320,7 +36320,7 @@ NULL in case of error
 **Call shape [`xmlSchematronParse`](../document.lm2#L102128):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronParse(input_ctxt)
+document.schema\libxml2\xmlSchematronParse(input_ctxt)
 ```
 
 <details>
@@ -36360,7 +36360,7 @@ XMLPUBFUN void xmlSchematronSetValidStructuredErrors ( xmlSchematronValidCtxt * 
 **Call shape [`xmlSchematronSetValidStructuredErrors`](../document.lm2#L101639):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
+document.schema\libxml2\xmlSchematronSetValidStructuredErrors(input_ctxt input_serror input_ctx)
 ```
 
 <details>
@@ -36401,7 +36401,7 @@ and an error count otherwise.
 **Call shape [`xmlSchematronValidateDoc`](../document.lm2#L101625):**
 
 ```lm2
-document\schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
+document.schema\libxml2\xmlSchematronValidateDoc(input_ctxt input_instance)
 ```
 
 **C implementation:** [schematron.c:1921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fschematron.c&lang=en#line-1921)
@@ -36435,7 +36435,7 @@ XMLPUBFUN xmlNs * xmlSearchNs ( xmlDoc * doc , xmlNode * node , const xmlChar * 
 **Call shape [`xmlSearchNs`](../document.lm2#L109666):**
 
 ```lm2
-document\xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
+document.xml\libxml2\xmlSearchNs(input_doc input_node input_nameSpace)
 ```
 
 **C implementation:** [tree.c:5743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5743)
@@ -36467,7 +36467,7 @@ XMLPUBFUN xmlNs * xmlSearchNsByHref ( xmlDoc * doc , xmlNode * node , const xmlC
 **Call shape [`xmlSearchNsByHref`](../document.lm2#L109652):**
 
 ```lm2
-document\xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
+document.xml\libxml2\xmlSearchNsByHref(input_doc input_node input_href)
 ```
 
 **C implementation:** [tree.c:5892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5892)
@@ -36499,7 +36499,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSetBufferAllocationScheme ( xmlBufferAllocation
 **Call shape [`xmlSetBufferAllocationScheme`](../document.lm2#L117888):**
 
 ```lm2
-document\xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
+document.xml\libxml2\xmlSetBufferAllocationScheme(input_scheme)
 ```
 
 **C implementation:** [buf.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fbuf.c&lang=en#line-631)
@@ -36531,7 +36531,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSetCompressMode ( int mode )
 **Call shape [`xmlSetCompressMode`](../document.lm2#L105692):**
 
 ```lm2
-document\xml\libxml2\xmlSetCompressMode(input_mode)
+document.xml\libxml2\xmlSetCompressMode(input_mode)
 ```
 
 <details>
@@ -36571,7 +36571,7 @@ XMLPUBFUN void xmlSetDocCompressMode ( xmlDoc * doc , int mode )
 **Call shape [`xmlSetDocCompressMode`](../document.lm2#L109059):**
 
 ```lm2
-document\xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
+document.xml\libxml2\xmlSetDocCompressMode(input_doc input_mode)
 ```
 
 <details>
@@ -36608,7 +36608,7 @@ XMLPUBFUN void xmlSetExternalEntityLoader ( xmlExternalEntityLoader f )
 **Call shape [`xmlSetExternalEntityLoader`](../document.lm2#L117974):**
 
 ```lm2
-document\xml\libxml2\xmlSetExternalEntityLoader(input_f)
+document.xml\libxml2\xmlSetExternalEntityLoader(input_f)
 ```
 
 <details>
@@ -36650,7 +36650,7 @@ XMLPUBFUN void xmlSetGenericErrorFunc ( void * ctx , xmlGenericErrorFunc handler
 **Call shape [`xmlSetGenericErrorFunc`](../document.lm2#L107332):**
 
 ```lm2
-document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
+document.xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
 ```
 
 <details>
@@ -36716,7 +36716,7 @@ may be lost.
 **Call shape [`xmlSetListDoc`](../document.lm2#L110787):**
 
 ```lm2
-document\xml\libxml2\xmlSetListDoc(input_list input_doc)
+document.xml\libxml2\xmlSetListDoc(input_list input_doc)
 ```
 
 <details>
@@ -36754,7 +36754,7 @@ XMLPUBFUN void xmlSetNs ( xmlNode * node , xmlNs * ns )
 **Call shape [`xmlSetNs`](../document.lm2#L110847):**
 
 ```lm2
-document\xml\libxml2\xmlSetNs(input_node input_ns)
+document.xml\libxml2\xmlSetNs(input_node input_ns)
 ```
 
 **C implementation:** [tree.c:580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-580)
@@ -36789,7 +36789,7 @@ XMLPUBFUN xmlAttr * xmlSetNsProp ( xmlNode * node , xmlNs * ns , const xmlChar *
 **Call shape [`xmlSetNsProp`](../document.lm2#L110890):**
 
 ```lm2
-document\xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
+document.xml\libxml2\xmlSetNsProp(input_node input_ns input_name input_value)
 ```
 
 <details>
@@ -36830,7 +36830,7 @@ XMLPUBFUN xmlAttr * xmlSetProp ( xmlNode * node , const xmlChar * name , const x
 **Call shape [`xmlSetProp`](../document.lm2#L110747):**
 
 ```lm2
-document\xml\libxml2\xmlSetProp(input_node input_name input_value)
+document.xml\libxml2\xmlSetProp(input_node input_name input_value)
 ```
 
 <details>
@@ -36870,7 +36870,7 @@ XMLPUBFUN void xmlSetStructuredErrorFunc ( void * ctx , xmlStructuredErrorFunc h
 **Call shape [`xmlSetStructuredErrorFunc`](../document.lm2#L107356):**
 
 ```lm2
-document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
+document.xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
 ```
 
 <details>
@@ -36940,7 +36940,7 @@ may be lost.
 **Call shape [`xmlSetTreeDoc`](../document.lm2#L110801):**
 
 ```lm2
-document\xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
+document.xml\libxml2\xmlSetTreeDoc(input_tree input_doc)
 ```
 
 <details>
@@ -36987,7 +36987,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSetupParserForBuffer ( xmlParserCtxt * ctxt , c
 **Call shape [`xmlSetupParserForBuffer`](../document.lm2#L111347):**
 
 ```lm2
-document\xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
+document.xml\libxml2\xmlSetupParserForBuffer(input_ctxt input_buffer input_filename)
 ```
 
 <details>
@@ -37026,7 +37026,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSkipBlankChars ( xmlParserCtxt * ctxt )
 **Call shape [`xmlSkipBlankChars`](../document.lm2#L116519):**
 
 ```lm2
-document\xml\libxml2\xmlSkipBlankChars(input_ctxt)
+document.xml\libxml2\xmlSkipBlankChars(input_ctxt)
 ```
 
 <details>
@@ -37070,7 +37070,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSnprintfElementContent ( char * buf , int size 
 **Call shape [`xmlSnprintfElementContent`](../document.lm2#L107373):**
 
 ```lm2
-document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
+document.xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
 ```
 
 <details>
@@ -37112,7 +37112,7 @@ to get the Prefix if any.
 **Call shape [`xmlSplitQName`](../document.lm2#L111468):**
 
 ```lm2
-document\xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
+document.xml\libxml2\xmlSplitQName(input_ctxt input_name input_prefix)
 ```
 
 <details>
@@ -37156,7 +37156,7 @@ and the prefix must be freed by the caller.
 **Call shape [`xmlSplitQName2`](../document.lm2#L107669):**
 
 ```lm2
-document\xml\libxml2\xmlSplitQName2(input_name input_prefix)
+document.xml\libxml2\xmlSplitQName2(input_name input_prefix)
 ```
 
 <details>
@@ -37204,7 +37204,7 @@ to the start of the name without the prefix
 **Call shape [`xmlSplitQName3`](../document.lm2#L107654):**
 
 ```lm2
-document\xml\libxml2\xmlSplitQName3(input_name input_len)
+document.xml\libxml2\xmlSplitQName3(input_name input_len)
 ```
 
 **C implementation:** [tree.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-268)
@@ -37236,7 +37236,7 @@ XML_DEPRECATED XMLPUBFUN void xmlSprintfElementContent ( char * buf , xmlElement
 **Call shape [`xmlSprintfElementContent`](../document.lm2#L107390):**
 
 ```lm2
-document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
+document.xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
 ```
 
 **C implementation:** [valid.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-955)
@@ -37266,7 +37266,7 @@ XMLPUBFUN void xmlStopParser ( xmlParserCtxt * ctxt )
 **Call shape [`xmlStopParser`](../document.lm2#L116965):**
 
 ```lm2
-document\xml\libxml2\xmlStopParser(input_ctxt)
+document.xml\libxml2\xmlStopParser(input_ctxt)
 ```
 
 **C implementation:** [parser.c:11428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11428)
@@ -37299,7 +37299,7 @@ XMLPUBFUN int xmlStrEqual ( const xmlChar * str1 , const xmlChar * str2 )
 **Call shape [`xmlStrEqual`](../document.lm2#L115207):**
 
 ```lm2
-document\xml\libxml2\xmlStrEqual(input_str1 input_str2)
+document.xml\libxml2\xmlStrEqual(input_str1 input_str2)
 ```
 
 **C implementation:** [xmlstring.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-157)
@@ -37364,7 +37364,7 @@ XMLPUBFUN int xmlStrQEqual ( const xmlChar * pref , const xmlChar * name , const
 **Call shape [`xmlStrQEqual`](../document.lm2#L115138):**
 
 ```lm2
-document\xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
+document.xml\libxml2\xmlStrQEqual(input_pref input_name input_str)
 ```
 
 **C implementation:** [xmlstring.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-181)
@@ -37399,7 +37399,7 @@ XMLPUBFUN int xmlStrVPrintf ( xmlChar * buf , int len , const char * msg , va_li
 **Call shape [`xmlStrVPrintf`](../document.lm2#L108853):**
 
 ```lm2
-document\xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
+document.xml\libxml2\xmlStrVPrintf(input_buf input_len input_msg input_ap)
 ```
 
 **C implementation:** [xmlstring.c:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-549)
@@ -37432,7 +37432,7 @@ XMLPUBFUN int xmlStrcasecmp ( const xmlChar * str1 , const xmlChar * str2 )
 **Call shape [`xmlStrcasecmp`](../document.lm2#L115215):**
 
 ```lm2
-document\xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
+document.xml\libxml2\xmlStrcasecmp(input_str1 input_str2)
 ```
 
 **C implementation:** [xmlstring.c:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-266)
@@ -37465,7 +37465,7 @@ XMLPUBFUN const xmlChar * xmlStrcasestr ( const xmlChar * str , const xmlChar * 
 **Call shape [`xmlStrcasestr`](../document.lm2#L115271):**
 
 ```lm2
-document\xml\libxml2\xmlStrcasestr(input_str input_val)
+document.xml\libxml2\xmlStrcasestr(input_str input_val)
 ```
 
 **C implementation:** [xmlstring.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-356)
@@ -37499,7 +37499,7 @@ XMLPUBFUN xmlChar * xmlStrcat ( xmlChar * cur , const xmlChar * add )
 **Call shape [`xmlStrcat`](../document.lm2#L108869):**
 
 ```lm2
-document\xml\libxml2\xmlStrcat(input_cur input_add)
+document.xml\libxml2\xmlStrcat(input_cur input_add)
 ```
 
 **C implementation:** [xmlstring.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-502)
@@ -37532,7 +37532,7 @@ XMLPUBFUN const xmlChar * xmlStrchr ( const xmlChar * str , xmlChar val )
 **Call shape [`xmlStrchr`](../document.lm2#L107735):**
 
 ```lm2
-document\xml\libxml2\xmlStrchr(input_str input_val)
+document.xml\libxml2\xmlStrchr(input_str input_val)
 ```
 
 **C implementation:** [xmlstring.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-312)
@@ -37565,7 +37565,7 @@ XMLPUBFUN int xmlStrcmp ( const xmlChar * str1 , const xmlChar * str2 )
 **Call shape [`xmlStrcmp`](../document.lm2#L115223):**
 
 ```lm2
-document\xml\libxml2\xmlStrcmp(input_str1 input_str2)
+document.xml\libxml2\xmlStrcmp(input_str1 input_str2)
 ```
 
 **C implementation:** [xmlstring.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-132)
@@ -37597,7 +37597,7 @@ XMLPUBFUN xmlChar * xmlStrdup ( const xmlChar * cur )
 **Call shape [`xmlStrdup`](../document.lm2#L115028):**
 
 ```lm2
-document\xml\libxml2\xmlStrdup(input_cur)
+document.xml\libxml2\xmlStrdup(input_cur)
 ```
 
 <details>
@@ -37638,7 +37638,7 @@ XMLPUBFUN int xmlStreamPop ( xmlStreamCtxt * stream )
 **Call shape [`xmlStreamPop`](../document.lm2#L117201):**
 
 ```lm2
-document\xml\libxml2\xmlStreamPop(input_stream)
+document.xml\libxml2\xmlStreamPop(input_stream)
 ```
 
 **C implementation:** [pattern.c:2001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2001)
@@ -37673,7 +37673,7 @@ match and 0 otherwise.
 **Call shape [`xmlStreamPush`](../document.lm2#L112502):**
 
 ```lm2
-document\xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
+document.xml\libxml2\xmlStreamPush(input_stream input_name input_ns)
 ```
 
 **C implementation:** [pattern.c:1940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1940)
@@ -37708,7 +37708,7 @@ is a match and 0 otherwise.
 **Call shape [`xmlStreamPushAttr`](../document.lm2#L112511):**
 
 ```lm2
-document\xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
+document.xml\libxml2\xmlStreamPushAttr(input_stream input_name input_ns)
 ```
 
 <details>
@@ -37757,7 +37757,7 @@ match and 0 otherwise.
 **Call shape [`xmlStreamPushNode`](../document.lm2#L112531):**
 
 ```lm2
-document\xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
+document.xml\libxml2\xmlStreamPushNode(input_stream input_name input_ns input_nodeType)
 ```
 
 **C implementation:** [pattern.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-1963)
@@ -37790,7 +37790,7 @@ XMLPUBFUN int xmlStreamWantsAnyNode ( xmlStreamCtxt * stream )
 **Call shape [`xmlStreamWantsAnyNode`](../document.lm2#L117209):**
 
 ```lm2
-document\xml\libxml2\xmlStreamWantsAnyNode(input_stream)
+document.xml\libxml2\xmlStreamWantsAnyNode(input_stream)
 ```
 
 **C implementation:** [pattern.c:2047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fpattern.c&lang=en#line-2047)
@@ -37822,7 +37822,7 @@ XML_DEPRECATED XMLPUBFUN int xmlStringCurrentChar ( xmlParserCtxt * ctxt , const
 **Call shape [`xmlStringCurrentChar`](../document.lm2#L111452):**
 
 ```lm2
-document\xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
+document.xml\libxml2\xmlStringCurrentChar(input_ctxt input_cur input_len)
 ```
 
 **C implementation:** [parserInternals.c:1062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FparserInternals.c&lang=en#line-1062)
@@ -37857,7 +37857,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlStringDecodeEntities ( xmlParserCtxt * ctx
 **Call shape [`xmlStringDecodeEntities`](../document.lm2#L111405):**
 
 ```lm2
-document\xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
+document.xml\libxml2\xmlStringDecodeEntities(input_ctxt input_str input_what input_end input_end2 input_end3)
 ```
 
 **C implementation:** [parser.c:2823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2823)
@@ -37891,7 +37891,7 @@ or a memory allocation failed.
 **Call shape [`xmlStringGetNodeList`](../document.lm2#L107814):**
 
 ```lm2
-document\xml\libxml2\xmlStringGetNodeList(input_doc input_value)
+document.xml\libxml2\xmlStringGetNodeList(input_doc input_value)
 ```
 
 <details>
@@ -37938,7 +37938,7 @@ XML_DEPRECATED XMLPUBFUN xmlChar * xmlStringLenDecodeEntities ( xmlParserCtxt * 
 **Call shape [`xmlStringLenDecodeEntities`](../document.lm2#L111386):**
 
 ```lm2
-document\xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
+document.xml\libxml2\xmlStringLenDecodeEntities(input_ctxt input_str input_len input_what input_end input_end2 input_end3)
 ```
 
 **C implementation:** [parser.c:2797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-2797)
@@ -37973,7 +37973,7 @@ or a memory allocation failed.
 **Call shape [`xmlStringLenGetNodeList`](../document.lm2#L107830):**
 
 ```lm2
-document\xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
+document.xml\libxml2\xmlStringLenGetNodeList(input_doc input_value input_len)
 ```
 
 <details>
@@ -38012,7 +38012,7 @@ XMLPUBFUN int xmlStrlen ( const xmlChar * str )
 **Call shape [`xmlStrlen`](../document.lm2#L115247):**
 
 ```lm2
-document\xml\libxml2\xmlStrlen(input_str)
+document.xml\libxml2\xmlStrlen(input_str)
 ```
 
 **C implementation:** [xmlstring.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-405)
@@ -38046,7 +38046,7 @@ XMLPUBFUN int xmlStrncasecmp ( const xmlChar * str1 , const xmlChar * str2 , int
 **Call shape [`xmlStrncasecmp`](../document.lm2#L107572):**
 
 ```lm2
-document\xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
+document.xml\libxml2\xmlStrncasecmp(input_str1 input_str2 input_len)
 ```
 
 **C implementation:** [xmlstring.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-289)
@@ -38081,7 +38081,7 @@ not be freed.
 **Call shape [`xmlStrncat`](../document.lm2#L108886):**
 
 ```lm2
-document\xml\libxml2\xmlStrncat(input_cur input_add input_len)
+document.xml\libxml2\xmlStrncat(input_cur input_add input_len)
 ```
 
 **C implementation:** [xmlstring.c:423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-423)
@@ -38115,7 +38115,7 @@ XMLPUBFUN xmlChar * xmlStrncatNew ( const xmlChar * str1 , const xmlChar * str2 
 **Call shape [`xmlStrncatNew`](../document.lm2#L107596):**
 
 ```lm2
-document\xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
+document.xml\libxml2\xmlStrncatNew(input_str1 input_str2 input_len)
 ```
 
 **C implementation:** [xmlstring.c:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-465)
@@ -38149,7 +38149,7 @@ XMLPUBFUN int xmlStrncmp ( const xmlChar * str1 , const xmlChar * str2 , int len
 **Call shape [`xmlStrncmp`](../document.lm2#L107581):**
 
 ```lm2
-document\xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
+document.xml\libxml2\xmlStrncmp(input_str1 input_str2 input_len)
 ```
 
 **C implementation:** [xmlstring.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-206)
@@ -38182,7 +38182,7 @@ XMLPUBFUN xmlChar * xmlStrndup ( const xmlChar * cur , int len )
 **Call shape [`xmlStrndup`](../document.lm2#L107451):**
 
 ```lm2
-document\xml\libxml2\xmlStrndup(input_cur input_len)
+document.xml\libxml2\xmlStrndup(input_cur input_len)
 ```
 
 **C implementation:** [xmlstring.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-50)
@@ -38215,7 +38215,7 @@ XMLPUBFUN const xmlChar * xmlStrstr ( const xmlChar * str , const xmlChar * val 
 **Call shape [`xmlStrstr`](../document.lm2#L115279):**
 
 ```lm2
-document\xml\libxml2\xmlStrstr(input_str input_val)
+document.xml\libxml2\xmlStrstr(input_str input_val)
 ```
 
 **C implementation:** [xmlstring.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-330)
@@ -38249,7 +38249,7 @@ XMLPUBFUN xmlChar * xmlStrsub ( const xmlChar * str , int start , int len )
 **Call shape [`xmlStrsub`](../document.lm2#L107542):**
 
 ```lm2
-document\xml\libxml2\xmlStrsub(input_str input_start input_len)
+document.xml\libxml2\xmlStrsub(input_str input_start input_len)
 ```
 
 **C implementation:** [xmlstring.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-382)
@@ -38281,7 +38281,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSubstituteEntitiesDefault ( int val )
 **Call shape [`xmlSubstituteEntitiesDefault`](../document.lm2#L105813):**
 
 ```lm2
-document\xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
+document.xml\libxml2\xmlSubstituteEntitiesDefault(input_val)
 ```
 
 <details>
@@ -38321,7 +38321,7 @@ XMLPUBFUN int xmlSwitchEncoding ( xmlParserCtxt * ctxt , xmlCharEncoding enc )
 **Call shape [`xmlSwitchEncoding`](../document.lm2#L111866):**
 
 ```lm2
-document\xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
+document.xml\libxml2\xmlSwitchEncoding(input_ctxt input_enc)
 ```
 
 <details>
@@ -38362,7 +38362,7 @@ XMLPUBFUN int xmlSwitchEncodingName ( xmlParserCtxt * ctxt , const char * encodi
 **Call shape [`xmlSwitchEncodingName`](../document.lm2#L111079):**
 
 ```lm2
-document\xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
+document.xml\libxml2\xmlSwitchEncodingName(input_ctxt input_encoding)
 ```
 
 <details>
@@ -38406,7 +38406,7 @@ XML_DEPRECATED XMLPUBFUN int xmlSwitchInputEncoding ( xmlParserCtxt * ctxt , xml
 **Call shape [`xmlSwitchInputEncoding`](../document.lm2#L111794):**
 
 ```lm2
-document\xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
+document.xml\libxml2\xmlSwitchInputEncoding(input_ctxt input_input input_handler)
 ```
 
 <details>
@@ -38446,7 +38446,7 @@ XMLPUBFUN int xmlSwitchToEncoding ( xmlParserCtxt * ctxt , xmlCharEncodingHandle
 **Call shape [`xmlSwitchToEncoding`](../document.lm2#L111622):**
 
 ```lm2
-document\xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
+document.xml\libxml2\xmlSwitchToEncoding(input_ctxt input_handler)
 ```
 
 <details>
@@ -38488,7 +38488,7 @@ XMLPUBFUN int xmlTextConcat ( xmlNode * node , const xmlChar * content , int len
 **Call shape [`xmlTextConcat`](../document.lm2#L110707):**
 
 ```lm2
-document\xml\libxml2\xmlTextConcat(input_node input_content input_len)
+document.xml\libxml2\xmlTextConcat(input_node input_content input_len)
 ```
 
 <details>
@@ -38528,7 +38528,7 @@ XMLPUBFUN xmlNode * xmlTextMerge ( xmlNode * first , xmlNode * second )
 **Call shape [`xmlTextMerge`](../document.lm2#L116270):**
 
 ```lm2
-document\xml\libxml2\xmlTextMerge(input_first input_second)
+document.xml\libxml2\xmlTextMerge(input_first input_second)
 ```
 
 **C implementation:** [tree.c:5482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-5482)
@@ -38560,7 +38560,7 @@ XMLPUBFUN int xmlTextReaderAttributeCount ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderAttributeCount`](../document.lm2#L117230):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderAttributeCount(input_reader)
+document.xml\libxml2\xmlTextReaderAttributeCount(input_reader)
 ```
 
 <details>
@@ -38600,7 +38600,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderBaseUri`](../document.lm2#L117492):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderBaseUri(input_reader)
+document.xml\libxml2\xmlTextReaderBaseUri(input_reader)
 ```
 
 <details>
@@ -38640,7 +38640,7 @@ in case the index could not be computed.
 **Call shape [`xmlTextReaderByteConsumed`](../document.lm2#L117402):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderByteConsumed(input_reader)
+document.xml\libxml2\xmlTextReaderByteConsumed(input_reader)
 ```
 
 <details>
@@ -38687,7 +38687,7 @@ XMLPUBFUN int xmlTextReaderClose ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderClose`](../document.lm2#L117237):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderClose(input_reader)
+document.xml\libxml2\xmlTextReaderClose(input_reader)
 ```
 
 <details>
@@ -38728,7 +38728,7 @@ will be deallocated with the reader
 **Call shape [`xmlTextReaderConstBaseUri`](../document.lm2#L117413):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
+document.xml\libxml2\xmlTextReaderConstBaseUri(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3347)
@@ -38761,7 +38761,7 @@ case of error.  The string is deallocated with the reader.
 **Call shape [`xmlTextReaderConstEncoding`](../document.lm2#L117421):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstEncoding(input_reader)
+document.xml\libxml2\xmlTextReaderConstEncoding(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2856)
@@ -38794,7 +38794,7 @@ string will be deallocated with the reader.
 **Call shape [`xmlTextReaderConstLocalName`](../document.lm2#L117428):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstLocalName(input_reader)
+document.xml\libxml2\xmlTextReaderConstLocalName(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3051)
@@ -38827,7 +38827,7 @@ deallocated with the reader.
 **Call shape [`xmlTextReaderConstName`](../document.lm2#L117435):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstName(input_reader)
+document.xml\libxml2\xmlTextReaderConstName(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3151)
@@ -38860,7 +38860,7 @@ will be deallocated with the reader
 **Call shape [`xmlTextReaderConstNamespaceUri`](../document.lm2#L117442):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
+document.xml\libxml2\xmlTextReaderConstNamespaceUri(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3300)
@@ -38893,7 +38893,7 @@ with the reader.
 **Call shape [`xmlTextReaderConstPrefix`](../document.lm2#L117449):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstPrefix(input_reader)
+document.xml\libxml2\xmlTextReaderConstPrefix(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3244)
@@ -38927,7 +38927,7 @@ string will be deallocated with the reader.
 **Call shape [`xmlTextReaderConstString`](../document.lm2#L112734):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstString(input_reader input_str)
+document.xml\libxml2\xmlTextReaderConstString(input_reader input_str)
 ```
 
 **C implementation:** [xmlreader.c:3627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3627)
@@ -38960,7 +38960,7 @@ deallocated on the next Read() operation.
 **Call shape [`xmlTextReaderConstValue`](../document.lm2#L117456):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstValue(input_reader)
+document.xml\libxml2\xmlTextReaderConstValue(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3498)
@@ -38992,7 +38992,7 @@ XMLPUBFUN const xmlChar * xmlTextReaderConstXmlLang ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderConstXmlLang`](../document.lm2#L117463):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
+document.xml\libxml2\xmlTextReaderConstXmlLang(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3601)
@@ -39025,7 +39025,7 @@ in case of error.  The string is deallocated with the reader.
 **Call shape [`xmlTextReaderConstXmlVersion`](../document.lm2#L117471):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
+document.xml\libxml2\xmlTextReaderConstXmlVersion(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:4405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4405)
@@ -39057,7 +39057,7 @@ XMLPUBFUN xmlDoc * xmlTextReaderCurrentDoc ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderCurrentDoc`](../document.lm2#L117571):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
+document.xml\libxml2\xmlTextReaderCurrentDoc(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3897)
@@ -39089,7 +39089,7 @@ XMLPUBFUN xmlNode * xmlTextReaderCurrentNode ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderCurrentNode`](../document.lm2#L117583):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderCurrentNode(input_reader)
+document.xml\libxml2\xmlTextReaderCurrentNode(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3796)
@@ -39121,7 +39121,7 @@ XMLPUBFUN int xmlTextReaderDepth ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderDepth`](../document.lm2#L117244):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderDepth(input_reader)
+document.xml\libxml2\xmlTextReaderDepth(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3371)
@@ -39154,7 +39154,7 @@ or NULL in case of error.
 **Call shape [`xmlTextReaderExpand`](../document.lm2#L117591):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderExpand(input_reader)
+document.xml\libxml2\xmlTextReaderExpand(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1572)
@@ -39188,7 +39188,7 @@ in case of error. The string must be deallocated by the caller.
 **Call shape [`xmlTextReaderGetAttribute`](../document.lm2#L112706):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
+document.xml\libxml2\xmlTextReaderGetAttribute(input_reader input_name)
 ```
 
 **C implementation:** [xmlreader.c:2298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2298)
@@ -39222,7 +39222,7 @@ in case of error. The string must be deallocated by the caller.
 **Call shape [`xmlTextReaderGetAttributeNo`](../document.lm2#L112629):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
+document.xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
 ```
 
 <a id="worked-capi_a7e85d34830d023b"></a>
@@ -39231,7 +39231,7 @@ document\xml\libxml2\xmlTextReaderGetAttributeNo(input_reader input_no)
 Save the address returned by `xmlTextReaderGetAttributeNo` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlChar document\xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
+address :@document.xml\libxml2\xmlChar document.xml\libxml2\xmlTextReaderGetAttributeNo(reader no)
 hasAddress :int (address != 0)
 ```
 
@@ -39269,7 +39269,7 @@ in case of error. The string must be deallocated by the caller.
 **Call shape [`xmlTextReaderGetAttributeNs`](../document.lm2#L112784):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
+document.xml\libxml2\xmlTextReaderGetAttributeNs(input_reader input_localName input_namespaceURI)
 ```
 
 **C implementation:** [xmlreader.c:2382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2382)
@@ -39301,7 +39301,7 @@ XMLPUBFUN void xmlTextReaderGetErrorHandler ( xmlTextReader * reader , xmlTextRe
 **Call shape [`xmlTextReaderGetErrorHandler`](../document.lm2#L112914):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
+document.xml\libxml2\xmlTextReaderGetErrorHandler(input_reader input_f input_arg)
 ```
 
 **C implementation:** [xmlreader.c:4642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4642)
@@ -39331,7 +39331,7 @@ XMLPUBFUN const xmlError * xmlTextReaderGetLastError ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderGetLastError`](../document.lm2#L117481):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetLastError(input_reader)
+document.xml\libxml2\xmlTextReaderGetLastError(input_reader)
 ```
 
 <details>
@@ -39370,7 +39370,7 @@ XMLPUBFUN int xmlTextReaderGetParserColumnNumber ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderGetParserColumnNumber`](../document.lm2#L117251):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
+document.xml\libxml2\xmlTextReaderGetParserColumnNumber(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3778)
@@ -39402,7 +39402,7 @@ XMLPUBFUN int xmlTextReaderGetParserLineNumber ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderGetParserLineNumber`](../document.lm2#L117258):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
+document.xml\libxml2\xmlTextReaderGetParserLineNumber(input_reader)
 ```
 
 <a id="worked-capi_794e953ea96b69f6"></a>
@@ -39412,7 +39412,7 @@ Compare the result of `xmlTextReaderGetParserLineNumber` with a threshold of 16,
 
 ```lm2
 int:
-    measured := document\xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
+    measured := document.xml\libxml2\xmlTextReaderGetParserLineNumber(reader)
     atLeast16 := measured >= 16
 ```
 
@@ -39448,7 +39448,7 @@ XMLPUBFUN int xmlTextReaderGetParserProp ( xmlTextReader * reader , int prop )
 **Call shape [`xmlTextReaderGetParserProp`](../document.lm2#L112642):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
+document.xml\libxml2\xmlTextReaderGetParserProp(input_reader input_prop)
 ```
 
 **C implementation:** [xmlreader.c:3729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3729)
@@ -39481,7 +39481,7 @@ in case of error.
 **Call shape [`xmlTextReaderGetRemainder`](../document.lm2#L117611):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderGetRemainder(input_reader)
+document.xml\libxml2\xmlTextReaderGetRemainder(input_reader)
 ```
 
 <details>
@@ -39522,7 +39522,7 @@ XMLPUBFUN int xmlTextReaderHasAttributes ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderHasAttributes`](../document.lm2#L117265):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderHasAttributes(input_reader)
+document.xml\libxml2\xmlTextReaderHasAttributes(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3393)
@@ -39554,7 +39554,7 @@ XMLPUBFUN int xmlTextReaderHasValue ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderHasValue`](../document.lm2#L117272):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderHasValue(input_reader)
+document.xml\libxml2\xmlTextReaderHasValue(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3418)
@@ -39586,7 +39586,7 @@ XMLPUBFUN int xmlTextReaderIsDefault ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderIsDefault`](../document.lm2#L117279):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderIsDefault(input_reader)
+document.xml\libxml2\xmlTextReaderIsDefault(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3558)
@@ -39618,7 +39618,7 @@ XMLPUBFUN int xmlTextReaderIsEmptyElement ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderIsEmptyElement`](../document.lm2#L117286):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
+document.xml\libxml2\xmlTextReaderIsEmptyElement(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2994)
@@ -39652,7 +39652,7 @@ error.
 **Call shape [`xmlTextReaderIsNamespaceDecl`](../document.lm2#L117294):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
+document.xml\libxml2\xmlTextReaderIsNamespaceDecl(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:4380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4380)
@@ -39684,7 +39684,7 @@ XMLPUBFUN int xmlTextReaderIsValid ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderIsValid`](../document.lm2#L117301):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderIsValid(input_reader)
+document.xml\libxml2\xmlTextReaderIsValid(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:4679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4679)
@@ -39717,7 +39717,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderLocalName`](../document.lm2#L117499):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderLocalName(input_reader)
+document.xml\libxml2\xmlTextReaderLocalName(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3022)
@@ -39750,7 +39750,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderLocatorBaseURI`](../document.lm2#L118074):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
+document.xml\libxml2\xmlTextReaderLocatorBaseURI(input_locator)
 ```
 
 **C implementation:** [xmlreader.c:4493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4493)
@@ -39782,7 +39782,7 @@ XMLPUBFUN int xmlTextReaderLocatorLineNumber ( xmlTextReaderLocatorPtr locator )
 **Call shape [`xmlTextReaderLocatorLineNumber`](../document.lm2#L118063):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
+document.xml\libxml2\xmlTextReaderLocatorLineNumber(input_locator)
 ```
 
 **C implementation:** [xmlreader.c:4458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4458)
@@ -39816,7 +39816,7 @@ or NULL in case of error. The string must be deallocated by the caller.
 **Call shape [`xmlTextReaderLookupNamespace`](../document.lm2#L112721):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
+document.xml\libxml2\xmlTextReaderLookupNamespace(input_reader input_prefix)
 ```
 
 **C implementation:** [xmlreader.c:2481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2481)
@@ -39849,7 +39849,7 @@ XMLPUBFUN int xmlTextReaderMoveToAttribute ( xmlTextReader * reader , const xmlC
 **Call shape [`xmlTextReaderMoveToAttribute`](../document.lm2#L112692):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
+document.xml\libxml2\xmlTextReaderMoveToAttribute(input_reader input_name)
 ```
 
 **C implementation:** [xmlreader.c:2557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2557)
@@ -39882,7 +39882,7 @@ XMLPUBFUN int xmlTextReaderMoveToAttributeNo ( xmlTextReader * reader , int no )
 **Call shape [`xmlTextReaderMoveToAttributeNo`](../document.lm2#L112615):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
+document.xml\libxml2\xmlTextReaderMoveToAttributeNo(input_reader input_no)
 ```
 
 **C implementation:** [xmlreader.c:2510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2510)
@@ -39916,7 +39916,7 @@ XMLPUBFUN int xmlTextReaderMoveToAttributeNs ( xmlTextReader * reader , const xm
 **Call shape [`xmlTextReaderMoveToAttributeNs`](../document.lm2#L112769):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
+document.xml\libxml2\xmlTextReaderMoveToAttributeNs(input_reader input_localName input_namespaceURI)
 ```
 
 **C implementation:** [xmlreader.c:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2659)
@@ -39948,7 +39948,7 @@ XMLPUBFUN int xmlTextReaderMoveToElement ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderMoveToElement`](../document.lm2#L117308):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToElement(input_reader)
+document.xml\libxml2\xmlTextReaderMoveToElement(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2780)
@@ -39980,7 +39980,7 @@ XMLPUBFUN int xmlTextReaderMoveToFirstAttribute ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderMoveToFirstAttribute`](../document.lm2#L117315):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
+document.xml\libxml2\xmlTextReaderMoveToFirstAttribute(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2716)
@@ -40012,7 +40012,7 @@ XMLPUBFUN int xmlTextReaderMoveToNextAttribute ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderMoveToNextAttribute`](../document.lm2#L117322):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
+document.xml\libxml2\xmlTextReaderMoveToNextAttribute(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2743)
@@ -40045,7 +40045,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderName`](../document.lm2#L117506):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderName(input_reader)
+document.xml\libxml2\xmlTextReaderName(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3080)
@@ -40078,7 +40078,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderNamespaceUri`](../document.lm2#L117513):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
+document.xml\libxml2\xmlTextReaderNamespaceUri(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3274)
@@ -40111,7 +40111,7 @@ nodes to read, or -1 in case of error
 **Call shape [`xmlTextReaderNext`](../document.lm2#L117329):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderNext(input_reader)
+document.xml\libxml2\xmlTextReaderNext(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1593)
@@ -40144,7 +40144,7 @@ nodes to read, or -1 in case of error
 **Call shape [`xmlTextReaderNextSibling`](../document.lm2#L117337):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderNextSibling(input_reader)
+document.xml\libxml2\xmlTextReaderNextSibling(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1950)
@@ -40176,7 +40176,7 @@ XMLPUBFUN int xmlTextReaderNodeType ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderNodeType`](../document.lm2#L117345):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderNodeType(input_reader)
+document.xml\libxml2\xmlTextReaderNodeType(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2927)
@@ -40208,7 +40208,7 @@ XMLPUBFUN int xmlTextReaderNormalization ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderNormalization`](../document.lm2#L117354):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderNormalization(input_reader)
+document.xml\libxml2\xmlTextReaderNormalization(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3644)
@@ -40241,7 +40241,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderPrefix`](../document.lm2#L117520):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderPrefix(input_reader)
+document.xml\libxml2\xmlTextReaderPrefix(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3214)
@@ -40273,7 +40273,7 @@ XMLPUBFUN xmlNode * xmlTextReaderPreserve ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderPreserve`](../document.lm2#L117599):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderPreserve(input_reader)
+document.xml\libxml2\xmlTextReaderPreserve(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3814)
@@ -40307,7 +40307,7 @@ XMLPUBFUN int xmlTextReaderPreservePattern ( xmlTextReader * reader , const xmlC
 **Call shape [`xmlTextReaderPreservePattern`](../document.lm2#L112801):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
+document.xml\libxml2\xmlTextReaderPreservePattern(input_reader input_pattern input_namespaces)
 ```
 
 **C implementation:** [xmlreader.c:3851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3851)
@@ -40339,7 +40339,7 @@ XMLPUBFUN int xmlTextReaderQuoteChar ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderQuoteChar`](../document.lm2#L117361):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderQuoteChar(input_reader)
+document.xml\libxml2\xmlTextReaderQuoteChar(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3571)
@@ -40372,7 +40372,7 @@ nodes to read, or -1 in case of error
 **Call shape [`xmlTextReaderRead`](../document.lm2#L117368):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderRead(input_reader)
+document.xml\libxml2\xmlTextReaderRead(input_reader)
 ```
 
 <details>
@@ -40414,7 +40414,7 @@ in case of error.
 **Call shape [`xmlTextReaderReadAttributeValue`](../document.lm2#L117376):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
+document.xml\libxml2\xmlTextReaderReadAttributeValue(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-2803)
@@ -40448,7 +40448,7 @@ string must be deallocated by the caller.
 **Call shape [`xmlTextReaderReadInnerXml`](../document.lm2#L117528):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
+document.xml\libxml2\xmlTextReaderReadInnerXml(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1656)
@@ -40482,7 +40482,7 @@ by the caller.
 **Call shape [`xmlTextReaderReadOuterXml`](../document.lm2#L117536):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
+document.xml\libxml2\xmlTextReaderReadOuterXml(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1695)
@@ -40514,7 +40514,7 @@ XMLPUBFUN int xmlTextReaderReadState ( xmlTextReader * reader )
 **Call shape [`xmlTextReaderReadState`](../document.lm2#L117383):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderReadState(input_reader)
+document.xml\libxml2\xmlTextReaderReadState(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1557](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1557)
@@ -40549,7 +40549,7 @@ The string must be deallocated by the caller.
 **Call shape [`xmlTextReaderReadString`](../document.lm2#L117544):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderReadString(input_reader)
+document.xml\libxml2\xmlTextReaderReadString(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:1735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-1735)
@@ -40583,7 +40583,7 @@ XMLPUBFUN int xmlTextReaderRelaxNGSetSchema ( xmlTextReader * reader , xmlRelaxN
 **Call shape [`xmlTextReaderRelaxNGSetSchema`](../document.lm2#L112850):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
+document.xml\libxml2\xmlTextReaderRelaxNGSetSchema(input_reader input_schema)
 ```
 
 **C implementation:** [xmlreader.c:3923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3923)
@@ -40617,7 +40617,7 @@ XMLPUBFUN int xmlTextReaderRelaxNGValidate ( xmlTextReader * reader , const char
 **Call shape [`xmlTextReaderRelaxNGValidate`](../document.lm2#L112546):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
+document.xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
 ```
 
 **C implementation:** [xmlreader.c:4364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4364)
@@ -40652,7 +40652,7 @@ XMLPUBFUN int xmlTextReaderRelaxNGValidateCtxt ( xmlTextReader * reader , xmlRel
 **Call shape [`xmlTextReaderRelaxNGValidateCtxt`](../document.lm2#L112867):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
+document.xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
 ```
 
 **C implementation:** [xmlreader.c:4346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4346)
@@ -40686,7 +40686,7 @@ XMLPUBFUN int xmlTextReaderSchemaValidate ( xmlTextReader * reader , const char 
 **Call shape [`xmlTextReaderSchemaValidate`](../document.lm2#L112560):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
+document.xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
 ```
 
 **C implementation:** [xmlreader.c:4327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4327)
@@ -40721,7 +40721,7 @@ XMLPUBFUN int xmlTextReaderSchemaValidateCtxt ( xmlTextReader * reader , xmlSche
 **Call shape [`xmlTextReaderSchemaValidateCtxt`](../document.lm2#L112900):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
+document.xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
 ```
 
 **C implementation:** [xmlreader.c:4309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4309)
@@ -40753,7 +40753,7 @@ XMLPUBFUN void xmlTextReaderSetErrorHandler ( xmlTextReader * reader , xmlTextRe
 **Call shape [`xmlTextReaderSetErrorHandler`](../document.lm2#L112992):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
+document.xml\libxml2\xmlTextReaderSetErrorHandler(input_reader input_f input_arg)
 ```
 
 <details>
@@ -40793,7 +40793,7 @@ XMLPUBFUN void xmlTextReaderSetMaxAmplification ( xmlTextReader * reader , unsig
 **Call shape [`xmlTextReaderSetMaxAmplification`](../document.lm2#L112926):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
+document.xml\libxml2\xmlTextReaderSetMaxAmplification(input_reader input_maxAmpl)
 ```
 
 **C implementation:** [xmlreader.c:4902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4902)
@@ -40827,7 +40827,7 @@ XMLPUBFUN int xmlTextReaderSetParserProp ( xmlTextReader * reader , int prop , i
 **Call shape [`xmlTextReaderSetParserProp`](../document.lm2#L112678):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
+document.xml\libxml2\xmlTextReaderSetParserProp(input_reader input_prop input_value)
 ```
 
 <details>
@@ -40868,7 +40868,7 @@ XMLPUBFUN void xmlTextReaderSetResourceLoader ( xmlTextReader * reader , xmlReso
 **Call shape [`xmlTextReaderSetResourceLoader`](../document.lm2#L112964):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
+document.xml\libxml2\xmlTextReaderSetResourceLoader(input_reader input_loader input_data)
 ```
 
 <details>
@@ -40909,7 +40909,7 @@ XMLPUBFUN int xmlTextReaderSetSchema ( xmlTextReader * reader , xmlSchema * sche
 **Call shape [`xmlTextReaderSetSchema`](../document.lm2#L112883):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
+document.xml\libxml2\xmlTextReaderSetSchema(input_reader input_schema)
 ```
 
 **C implementation:** [xmlreader.c:4030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4030)
@@ -40941,7 +40941,7 @@ XMLPUBFUN void xmlTextReaderSetStructuredErrorHandler ( xmlTextReader * reader ,
 **Call shape [`xmlTextReaderSetStructuredErrorHandler`](../document.lm2#L112978):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
+document.xml\libxml2\xmlTextReaderSetStructuredErrorHandler(input_reader input_f input_arg)
 ```
 
 <details>
@@ -40986,7 +40986,7 @@ XMLPUBFUN int xmlTextReaderSetup ( xmlTextReader * reader , xmlParserInputBuffer
 **Call shape [`xmlTextReaderSetup`](../document.lm2#L112834):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
+document.xml\libxml2\xmlTextReaderSetup(input_reader input_input input_URL input_encoding input_options)
 ```
 
 **C implementation:** [xmlreader.c:4714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4714)
@@ -41020,7 +41020,7 @@ specify its standalone status or in case of error.
 **Call shape [`xmlTextReaderStandalone`](../document.lm2#L117391):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderStandalone(input_reader)
+document.xml\libxml2\xmlTextReaderStandalone(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:4431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4431)
@@ -41053,7 +41053,7 @@ with #xmlFree
 **Call shape [`xmlTextReaderValue`](../document.lm2#L117551):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderValue(input_reader)
+document.xml\libxml2\xmlTextReaderValue(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3451)
@@ -41086,7 +41086,7 @@ if non NULL it need to be freed by the caller.
 **Call shape [`xmlTextReaderXmlLang`](../document.lm2#L117558):**
 
 ```lm2
-document\xml\libxml2\xmlTextReaderXmlLang(input_reader)
+document.xml\libxml2\xmlTextReaderXmlLang(input_reader)
 ```
 
 **C implementation:** [xmlreader.c:3586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-3586)
@@ -41118,7 +41118,7 @@ XMLPUBFUN int xmlTextWriterClose ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterClose`](../document.lm2#L117632):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterClose(input_writer)
+document.xml\libxml2\xmlTextWriterClose(input_writer)
 ```
 
 <details>
@@ -41157,7 +41157,7 @@ XMLPUBFUN int xmlTextWriterEndAttribute ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndAttribute`](../document.lm2#L117639):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndAttribute(input_writer)
+document.xml\libxml2\xmlTextWriterEndAttribute(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:1854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1854)
@@ -41189,7 +41189,7 @@ XMLPUBFUN int xmlTextWriterEndCDATA ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndCDATA`](../document.lm2#L117646):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndCDATA(input_writer)
+document.xml\libxml2\xmlTextWriterEndCDATA(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2593)
@@ -41221,7 +41221,7 @@ XMLPUBFUN int xmlTextWriterEndComment ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndComment`](../document.lm2#L117653):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndComment(input_writer)
+document.xml\libxml2\xmlTextWriterEndComment(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-775)
@@ -41253,7 +41253,7 @@ XMLPUBFUN int xmlTextWriterEndDTD ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndDTD`](../document.lm2#L117660):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
+document.xml\libxml2\xmlTextWriterEndDTD(input_writer)
 ```
 
 <a id="worked-capi_6bfb57516dce31b2"></a>
@@ -41263,7 +41263,7 @@ Compare the result of `xmlTextWriterEndDTD` with a reference value `expected` of
 
 ```lm2
 int:
-    observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+    observed := document.xml\libxml2\xmlTextWriterEndDTD(writer)
     matches := observed = expected
 ```
 
@@ -41298,7 +41298,7 @@ XMLPUBFUN int xmlTextWriterEndDTDAttlist ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndDTDAttlist`](../document.lm2#L117667):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
+document.xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:3344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3344)
@@ -41330,7 +41330,7 @@ XMLPUBFUN int xmlTextWriterEndDTDElement ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndDTDElement`](../document.lm2#L117674):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
+document.xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:3117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3117)
@@ -41362,7 +41362,7 @@ XMLPUBFUN int xmlTextWriterEndDTDEntity ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndDTDEntity`](../document.lm2#L117681):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
+document.xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:3585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3585)
@@ -41394,7 +41394,7 @@ XMLPUBFUN int xmlTextWriterEndDocument ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndDocument`](../document.lm2#L117688):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndDocument(input_writer)
+document.xml\libxml2\xmlTextWriterEndDocument(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-605)
@@ -41426,7 +41426,7 @@ XMLPUBFUN int xmlTextWriterEndElement ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndElement`](../document.lm2#L117695):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndElement(input_writer)
+document.xml\libxml2\xmlTextWriterEndElement(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:1073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1073)
@@ -41458,7 +41458,7 @@ XMLPUBFUN int xmlTextWriterEndPI ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterEndPI`](../document.lm2#L117702):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterEndPI(input_writer)
+document.xml\libxml2\xmlTextWriterEndPI(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:2379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2379)
@@ -41490,7 +41490,7 @@ XMLPUBFUN int xmlTextWriterFlush ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterFlush`](../document.lm2#L117709):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterFlush(input_writer)
+document.xml\libxml2\xmlTextWriterFlush(input_writer)
 ```
 
 <details>
@@ -41529,7 +41529,7 @@ XMLPUBFUN int xmlTextWriterFullEndElement ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterFullEndElement`](../document.lm2#L117716):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterFullEndElement(input_writer)
+document.xml\libxml2\xmlTextWriterFullEndElement(input_writer)
 ```
 
 **C implementation:** [xmlwriter.c:1163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1163)
@@ -41562,7 +41562,7 @@ XMLPUBFUN int xmlTextWriterSetIndent ( xmlTextWriter * writer , int indent )
 **Call shape [`xmlTextWriterSetIndent`](../document.lm2#L113094):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
+document.xml\libxml2\xmlTextWriterSetIndent(input_writer input_indent)
 ```
 
 <details>
@@ -41602,7 +41602,7 @@ XMLPUBFUN int xmlTextWriterSetIndentString ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterSetIndentString`](../document.lm2#L113274):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
+document.xml\libxml2\xmlTextWriterSetIndentString(input_writer input_str)
 ```
 
 **C implementation:** [xmlwriter.c:4444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4444)
@@ -41635,7 +41635,7 @@ XMLPUBFUN int xmlTextWriterSetQuoteChar ( xmlTextWriter * writer , xmlChar quote
 **Call shape [`xmlTextWriterSetQuoteChar`](../document.lm2#L113599):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
+document.xml\libxml2\xmlTextWriterSetQuoteChar(input_writer input_quotechar)
 ```
 
 **C implementation:** [xmlwriter.c:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-4467)
@@ -41668,7 +41668,7 @@ XMLPUBFUN int xmlTextWriterStartAttribute ( xmlTextWriter * writer , const xmlCh
 **Call shape [`xmlTextWriterStartAttribute`](../document.lm2#L113237):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
+document.xml\libxml2\xmlTextWriterStartAttribute(input_writer input_name)
 ```
 
 <details>
@@ -41710,7 +41710,7 @@ XMLPUBFUN int xmlTextWriterStartAttributeNS ( xmlTextWriter * writer , const xml
 **Call shape [`xmlTextWriterStartAttributeNS`](../document.lm2#L113560):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
+document.xml\libxml2\xmlTextWriterStartAttributeNS(input_writer input_prefix input_name input_namespaceURI)
 ```
 
 **C implementation:** [xmlwriter.c:1758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1758)
@@ -41742,7 +41742,7 @@ XMLPUBFUN int xmlTextWriterStartCDATA ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterStartCDATA`](../document.lm2#L117723):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartCDATA(input_writer)
+document.xml\libxml2\xmlTextWriterStartCDATA(input_writer)
 ```
 
 <details>
@@ -41781,7 +41781,7 @@ XMLPUBFUN int xmlTextWriterStartComment ( xmlTextWriter * writer )
 **Call shape [`xmlTextWriterStartComment`](../document.lm2#L117730):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartComment(input_writer)
+document.xml\libxml2\xmlTextWriterStartComment(input_writer)
 ```
 
 <details>
@@ -41823,7 +41823,7 @@ XMLPUBFUN int xmlTextWriterStartDTD ( xmlTextWriter * writer , const xmlChar * n
 **Call shape [`xmlTextWriterStartDTD`](../document.lm2#L113535):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
+document.xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
 ```
 
 <details>
@@ -41863,7 +41863,7 @@ XMLPUBFUN int xmlTextWriterStartDTDAttlist ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterStartDTDAttlist`](../document.lm2#L113245):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
+document.xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
 ```
 
 <details>
@@ -41903,7 +41903,7 @@ XMLPUBFUN int xmlTextWriterStartDTDElement ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterStartDTDElement`](../document.lm2#L113253):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
+document.xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
 ```
 
 <details>
@@ -41944,7 +41944,7 @@ XMLPUBFUN int xmlTextWriterStartDTDEntity ( xmlTextWriter * writer , int pe , co
 **Call shape [`xmlTextWriterStartDTDEntity`](../document.lm2#L113110):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
+document.xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
 ```
 
 <details>
@@ -41986,7 +41986,7 @@ XMLPUBFUN int xmlTextWriterStartDocument ( xmlTextWriter * writer , const char *
 **Call shape [`xmlTextWriterStartDocument`](../document.lm2#L113008):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
+document.xml\libxml2\xmlTextWriterStartDocument(input_writer input_version input_encoding input_standalone)
 ```
 
 <details>
@@ -42026,7 +42026,7 @@ XMLPUBFUN int xmlTextWriterStartElement ( xmlTextWriter * writer , const xmlChar
 **Call shape [`xmlTextWriterStartElement`](../document.lm2#L113261):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
+document.xml\libxml2\xmlTextWriterStartElement(input_writer input_name)
 ```
 
 <details>
@@ -42068,7 +42068,7 @@ XMLPUBFUN int xmlTextWriterStartElementNS ( xmlTextWriter * writer , const xmlCh
 **Call shape [`xmlTextWriterStartElementNS`](../document.lm2#L113570):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
+document.xml\libxml2\xmlTextWriterStartElementNS(input_writer input_prefix input_name input_namespaceURI)
 ```
 
 **C implementation:** [xmlwriter.c:1009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1009)
@@ -42101,7 +42101,7 @@ XMLPUBFUN int xmlTextWriterStartPI ( xmlTextWriter * writer , const xmlChar * ta
 **Call shape [`xmlTextWriterStartPI`](../document.lm2#L113287):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
+document.xml\libxml2\xmlTextWriterStartPI(input_writer input_target)
 ```
 
 <details>
@@ -42142,7 +42142,7 @@ XMLPUBFUN int xmlTextWriterWriteAttribute ( xmlTextWriter * writer , const xmlCh
 **Call shape [`xmlTextWriterWriteAttribute`](../document.lm2#L113383):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
+document.xml\libxml2\xmlTextWriterWriteAttribute(input_writer input_name input_content)
 ```
 
 **C implementation:** [xmlwriter.c:1956](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1956)
@@ -42178,7 +42178,7 @@ XMLPUBFUN int xmlTextWriterWriteAttributeNS ( xmlTextWriter * writer , const xml
 **Call shape [`xmlTextWriterWriteAttributeNS`](../document.lm2#L113508):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
+document.xml\libxml2\xmlTextWriterWriteAttributeNS(input_writer input_prefix input_name input_namespaceURI input_content)
 ```
 
 **C implementation:** [xmlwriter.c:2055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2055)
@@ -42218,7 +42218,7 @@ of the buffer or not.
 **Call shape [`xmlTextWriterWriteBase64`](../document.lm2#L113027):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
+document.xml\libxml2\xmlTextWriterWriteBase64(input_writer input_data input_start input_len)
 ```
 
 **C implementation:** [xmlwriter.c:1562](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1562)
@@ -42253,7 +42253,7 @@ XMLPUBFUN int xmlTextWriterWriteBinHex ( xmlTextWriter * writer , const char * d
 **Call shape [`xmlTextWriterWriteBinHex`](../document.lm2#L113037):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
+document.xml\libxml2\xmlTextWriterWriteBinHex(input_writer input_data input_start input_len)
 ```
 
 **C implementation:** [xmlwriter.c:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1650)
@@ -42286,7 +42286,7 @@ XMLPUBFUN int xmlTextWriterWriteCDATA ( xmlTextWriter * writer , const xmlChar *
 **Call shape [`xmlTextWriterWriteCDATA`](../document.lm2#L113200):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
+document.xml\libxml2\xmlTextWriterWriteCDATA(input_writer input_content)
 ```
 
 **C implementation:** [xmlwriter.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2686)
@@ -42319,7 +42319,7 @@ XMLPUBFUN int xmlTextWriterWriteComment ( xmlTextWriter * writer , const xmlChar
 **Call shape [`xmlTextWriterWriteComment`](../document.lm2#L113208):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
+document.xml\libxml2\xmlTextWriterWriteComment(input_writer input_content)
 ```
 
 **C implementation:** [xmlwriter.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-884)
@@ -42355,7 +42355,7 @@ XMLPUBFUN int xmlTextWriterWriteDTD ( xmlTextWriter * writer , const xmlChar * n
 **Call shape [`xmlTextWriterWriteDTD`](../document.lm2#L113492):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
+document.xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
 ```
 
 **C implementation:** [xmlwriter.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2997)
@@ -42389,7 +42389,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDAttlist ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterWriteDTDAttlist`](../document.lm2#L113392):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
+document.xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
 ```
 
 **C implementation:** [xmlwriter.c:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3450)
@@ -42423,7 +42423,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDElement ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterWriteDTDElement`](../document.lm2#L113401):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
+document.xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
 ```
 
 **C implementation:** [xmlwriter.c:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3223)
@@ -42461,7 +42461,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDEntity ( xmlTextWriter * writer , int pe , co
 **Call shape [`xmlTextWriterWriteDTDEntity`](../document.lm2#L113167):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
+document.xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
 ```
 
 **C implementation:** [xmlwriter.c:3707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3707)
@@ -42498,7 +42498,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDExternalEntity ( xmlTextWriter * writer , int
 **Call shape [`xmlTextWriterWriteDTDExternalEntity`](../document.lm2#L113186):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
+document.xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
 ```
 
 **C implementation:** [xmlwriter.c:3780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3780)
@@ -42533,7 +42533,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDExternalEntityContents ( xmlTextWriter * writ
 **Call shape [`xmlTextWriterWriteDTDExternalEntityContents`](../document.lm2#L113585):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
+document.xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
 ```
 
 **C implementation:** [xmlwriter.c:3826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3826)
@@ -42568,7 +42568,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDInternalEntity ( xmlTextWriter * writer , int
 **Call shape [`xmlTextWriterWriteDTDInternalEntity`](../document.lm2#L113147):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
+document.xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
 ```
 
 **C implementation:** [xmlwriter.c:3738](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3738)
@@ -42603,7 +42603,7 @@ XMLPUBFUN int xmlTextWriterWriteDTDNotation ( xmlTextWriter * writer , const xml
 **Call shape [`xmlTextWriterWriteDTDNotation`](../document.lm2#L113545):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
+document.xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
 ```
 
 <details>
@@ -42644,7 +42644,7 @@ XMLPUBFUN int xmlTextWriterWriteElement ( xmlTextWriter * writer , const xmlChar
 **Call shape [`xmlTextWriterWriteElement`](../document.lm2#L113410):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
+document.xml\libxml2\xmlTextWriterWriteElement(input_writer input_name input_content)
 ```
 
 **C implementation:** [xmlwriter.c:2147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2147)
@@ -42680,7 +42680,7 @@ XMLPUBFUN int xmlTextWriterWriteElementNS ( xmlTextWriter * writer , const xmlCh
 **Call shape [`xmlTextWriterWriteElementNS`](../document.lm2#L113519):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
+document.xml\libxml2\xmlTextWriterWriteElementNS(input_writer input_prefix input_name input_namespaceURI input_content)
 ```
 
 **C implementation:** [xmlwriter.c:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2248)
@@ -43138,7 +43138,7 @@ XMLPUBFUN int xmlTextWriterWritePI ( xmlTextWriter * writer , const xmlChar * ta
 **Call shape [`xmlTextWriterWritePI`](../document.lm2#L113424):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
+document.xml\libxml2\xmlTextWriterWritePI(input_writer input_target input_content)
 ```
 
 **C implementation:** [xmlwriter.c:2484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2484)
@@ -43171,7 +43171,7 @@ XMLPUBFUN int xmlTextWriterWriteRaw ( xmlTextWriter * writer , const xmlChar * c
 **Call shape [`xmlTextWriterWriteRaw`](../document.lm2#L113216):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
+document.xml\libxml2\xmlTextWriterWriteRaw(input_writer input_content)
 ```
 
 **C implementation:** [xmlwriter.c:1350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1350)
@@ -43205,7 +43205,7 @@ XMLPUBFUN int xmlTextWriterWriteRawLen ( xmlTextWriter * writer , const xmlChar 
 **Call shape [`xmlTextWriterWriteRawLen`](../document.lm2#L113368):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
+document.xml\libxml2\xmlTextWriterWriteRawLen(input_writer input_content input_len)
 ```
 
 **C implementation:** [xmlwriter.c:1298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1298)
@@ -43238,7 +43238,7 @@ XMLPUBFUN int xmlTextWriterWriteString ( xmlTextWriter * writer , const xmlChar 
 **Call shape [`xmlTextWriterWriteString`](../document.lm2#L113224):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
+document.xml\libxml2\xmlTextWriterWriteString(input_writer input_content)
 ```
 
 **C implementation:** [xmlwriter.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1417)
@@ -43273,7 +43273,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatAttribute ( xmlTextWriter * writer , cons
 **Call shape [`xmlTextWriterWriteVFormatAttribute`](../document.lm2#L113305):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatAttribute(input_writer input_name input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:1927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1927)
@@ -43310,7 +43310,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatAttributeNS ( xmlTextWriter * writer , co
 **Call shape [`xmlTextWriterWriteVFormatAttributeNS`](../document.lm2#L113463):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatAttributeNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2021)
@@ -43344,7 +43344,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatCDATA ( xmlTextWriter * writer , const ch
 **Call shape [`xmlTextWriterWriteVFormatCDATA`](../document.lm2#L113053):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatCDATA(input_writer input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2659)
@@ -43378,7 +43378,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatComment ( xmlTextWriter * writer , const 
 **Call shape [`xmlTextWriterWriteVFormatComment`](../document.lm2#L113062):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatComment(input_writer input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:854](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-854)
@@ -43415,7 +43415,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatDTD ( xmlTextWriter * writer , const xmlC
 **Call shape [`xmlTextWriterWriteVFormatDTD`](../document.lm2#L113444):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2964)
@@ -43450,7 +43450,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatDTDAttlist ( xmlTextWriter * writer , con
 **Call shape [`xmlTextWriterWriteVFormatDTDAttlist`](../document.lm2#L113315):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:3421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3421)
@@ -43485,7 +43485,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatDTDElement ( xmlTextWriter * writer , con
 **Call shape [`xmlTextWriterWriteVFormatDTDElement`](../document.lm2#L113325):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:3194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3194)
@@ -43521,7 +43521,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatDTDInternalEntity ( xmlTextWriter * write
 **Call shape [`xmlTextWriterWriteVFormatDTDInternalEntity`](../document.lm2#L113130):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:3672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3672)
@@ -43556,7 +43556,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatElement ( xmlTextWriter * writer , const 
 **Call shape [`xmlTextWriterWriteVFormatElement`](../document.lm2#L113335):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatElement(input_writer input_name input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2118)
@@ -43593,7 +43593,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatElementNS ( xmlTextWriter * writer , cons
 **Call shape [`xmlTextWriterWriteVFormatElementNS`](../document.lm2#L113475):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatElementNS(input_writer input_prefix input_name input_namespaceURI input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2214)
@@ -43628,7 +43628,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatPI ( xmlTextWriter * writer , const xmlCh
 **Call shape [`xmlTextWriterWriteVFormatPI`](../document.lm2#L113352):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatPI(input_writer input_target input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2455)
@@ -43662,7 +43662,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatRaw ( xmlTextWriter * writer , const char
 **Call shape [`xmlTextWriterWriteVFormatRaw`](../document.lm2#L113071):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatRaw(input_writer input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:1269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1269)
@@ -43696,7 +43696,7 @@ XMLPUBFUN int xmlTextWriterWriteVFormatString ( xmlTextWriter * writer , const c
 **Call shape [`xmlTextWriterWriteVFormatString`](../document.lm2#L113080):**
 
 ```lm2
-document\xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
+document.xml\libxml2\xmlTextWriterWriteVFormatString(input_writer input_format input_argptr)
 ```
 
 **C implementation:** [xmlwriter.c:1390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-1390)
@@ -43728,7 +43728,7 @@ XML_DEPRECATED XMLPUBFUN xmlDeregisterNodeFunc xmlThrDefDeregisterNodeDefault ( 
 **Call shape [`xmlThrDefDeregisterNodeDefault`](../document.lm2#L117964):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
+document.xml\libxml2\xmlThrDefDeregisterNodeDefault(input_func)
 ```
 
 <details>
@@ -43767,7 +43767,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefDoValidityCheckingDefaultValue ( int v )
 **Call shape [`xmlThrDefDoValidityCheckingDefaultValue`](../document.lm2#L105725):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
 ```
 
 <details>
@@ -43806,7 +43806,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefGetWarningsDefaultValue ( int v )
 **Call shape [`xmlThrDefGetWarningsDefaultValue`](../document.lm2#L105732):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefGetWarningsDefaultValue(input_v)
 ```
 
 <details>
@@ -43845,7 +43845,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefIndentTreeOutput ( int v )
 **Call shape [`xmlThrDefIndentTreeOutput`](../document.lm2#L105739):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
+document.xml\libxml2\xmlThrDefIndentTreeOutput(input_v)
 ```
 
 <details>
@@ -43885,7 +43885,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefKeepBlanksDefaultValue ( int v )
 **Call shape [`xmlThrDefKeepBlanksDefaultValue`](../document.lm2#L105746):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefKeepBlanksDefaultValue(input_v)
 ```
 
 <details>
@@ -43923,7 +43923,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefLineNumbersDefaultValue ( int v )
 **Call shape [`xmlThrDefLineNumbersDefaultValue`](../document.lm2#L105751):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefLineNumbersDefaultValue(input_v)
 ```
 
 **C implementation:** [globals.c:1006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fglobals.c&lang=en#line-1006)
@@ -43955,7 +43955,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefLoadExtDtdDefaultValue ( int v )
 **Call shape [`xmlThrDefLoadExtDtdDefaultValue`](../document.lm2#L105758):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
 ```
 
 <details>
@@ -43994,7 +43994,7 @@ XML_DEPRECATED XMLPUBFUN xmlOutputBufferCreateFilenameFunc xmlThrDefOutputBuffer
 **Call shape [`xmlThrDefOutputBufferCreateFilenameDefault`](../document.lm2#L118009):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
+document.xml\libxml2\xmlThrDefOutputBufferCreateFilenameDefault(input_func)
 ```
 
 <details>
@@ -44034,7 +44034,7 @@ XML_DEPRECATED XMLPUBFUN xmlParserInputBufferCreateFilenameFunc xmlThrDefParserI
 **Call shape [`xmlThrDefParserInputBufferCreateFilenameDefault`](../document.lm2#L118032):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
+document.xml\libxml2\xmlThrDefParserInputBufferCreateFilenameDefault(input_func)
 ```
 
 <details>
@@ -44074,7 +44074,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefPedanticParserDefaultValue ( int v )
 **Call shape [`xmlThrDefPedanticParserDefaultValue`](../document.lm2#L105765):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefPedanticParserDefaultValue(input_v)
 ```
 
 <details>
@@ -44113,7 +44113,7 @@ XML_DEPRECATED XMLPUBFUN xmlRegisterNodeFunc xmlThrDefRegisterNodeDefault ( xmlR
 **Call shape [`xmlThrDefRegisterNodeDefault`](../document.lm2#L118051):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
+document.xml\libxml2\xmlThrDefRegisterNodeDefault(input_func)
 ```
 
 <details>
@@ -44152,7 +44152,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefSaveNoEmptyTags ( int v )
 **Call shape [`xmlThrDefSaveNoEmptyTags`](../document.lm2#L105772):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
+document.xml\libxml2\xmlThrDefSaveNoEmptyTags(input_v)
 ```
 
 <details>
@@ -44192,7 +44192,7 @@ XML_DEPRECATED XMLPUBFUN void xmlThrDefSetGenericErrorFunc ( void * ctx , xmlGen
 **Call shape [`xmlThrDefSetGenericErrorFunc`](../document.lm2#L107321):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
+document.xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
 ```
 
 <details>
@@ -44232,7 +44232,7 @@ XML_DEPRECATED XMLPUBFUN void xmlThrDefSetStructuredErrorFunc ( void * ctx , xml
 **Call shape [`xmlThrDefSetStructuredErrorFunc`](../document.lm2#L107345):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
+document.xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
 ```
 
 <details>
@@ -44271,7 +44271,7 @@ XML_DEPRECATED XMLPUBFUN int xmlThrDefSubstituteEntitiesDefaultValue ( int v )
 **Call shape [`xmlThrDefSubstituteEntitiesDefaultValue`](../document.lm2#L105779):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
+document.xml\libxml2\xmlThrDefSubstituteEntitiesDefaultValue(input_v)
 ```
 
 <details>
@@ -44310,7 +44310,7 @@ XML_DEPRECATED XMLPUBFUN const char * xmlThrDefTreeIndentString ( const char * v
 **Call shape [`xmlThrDefTreeIndentString`](../document.lm2#L105644):**
 
 ```lm2
-document\xml\libxml2\xmlThrDefTreeIndentString(input_v)
+document.xml\libxml2\xmlThrDefTreeIndentString(input_v)
 ```
 
 <details>
@@ -44349,7 +44349,7 @@ XMLPUBFUN xmlChar * xmlURIEscape ( const xmlChar * str )
 **Call shape [`xmlURIEscape`](../document.lm2#L115259):**
 
 ```lm2
-document\xml\libxml2\xmlURIEscape(input_str)
+document.xml\libxml2\xmlURIEscape(input_str)
 ```
 
 <details>
@@ -44392,7 +44392,7 @@ XMLPUBFUN xmlChar * xmlURIEscapeStr ( const xmlChar * str , const xmlChar * list
 **Call shape [`xmlURIEscapeStr`](../document.lm2#L115236):**
 
 ```lm2
-document\xml\libxml2\xmlURIEscapeStr(input_str input_list)
+document.xml\libxml2\xmlURIEscapeStr(input_str input_list)
 ```
 
 **C implementation:** [uri.c:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1637)
@@ -44427,7 +44427,7 @@ of error
 **Call shape [`xmlURIUnescapeString`](../document.lm2#L106193):**
 
 ```lm2
-document\xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
+document.xml\libxml2\xmlURIUnescapeString(input_str input_len input_target)
 ```
 
 **C implementation:** [uri.c:1580](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Furi.c&lang=en#line-1580)
@@ -44460,7 +44460,7 @@ XMLPUBFUN int xmlUTF8Charcmp ( const xmlChar * utf1 , const xmlChar * utf2 )
 **Call shape [`xmlUTF8Charcmp`](../document.lm2#L115339):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
+document.xml\libxml2\xmlUTF8Charcmp(input_utf1 input_utf2)
 ```
 
 **C implementation:** [xmlstring.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-752)
@@ -44492,7 +44492,7 @@ XMLPUBFUN int xmlUTF8Size ( const xmlChar * utf )
 **Call shape [`xmlUTF8Size`](../document.lm2#L115350):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Size(input_utf)
+document.xml\libxml2\xmlUTF8Size(input_utf)
 ```
 
 <a id="worked-capi_18d0684aa9520dc0"></a>
@@ -44501,7 +44501,7 @@ document\xml\libxml2\xmlUTF8Size(input_utf)
 Buffer `utf` starts with the Cyrillic letter “я” in UTF-8. Find the byte length of its first character.
 
 ```lm2
-int: bytes := document\xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
+int: bytes := document.xml\libxml2\xmlUTF8Size(utf), twoBytes := bytes = 2
 ```
 
 The letter “я” occupies two bytes. A result of −1 is an error and cannot be used as a length.
@@ -44535,7 +44535,7 @@ XMLPUBFUN int xmlUTF8Strlen ( const xmlChar * utf )
 **Call shape [`xmlUTF8Strlen`](../document.lm2#L115357):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strlen(input_utf)
+document.xml\libxml2\xmlUTF8Strlen(input_utf)
 ```
 
 **C implementation:** [xmlstring.c:770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-770)
@@ -44569,7 +44569,7 @@ or -1 if not found
 **Call shape [`xmlUTF8Strloc`](../document.lm2#L115369):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
+document.xml\libxml2\xmlUTF8Strloc(input_utf input_utfchar)
 ```
 
 **C implementation:** [xmlstring.c:1023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-1023)
@@ -44602,7 +44602,7 @@ XMLPUBFUN xmlChar * xmlUTF8Strndup ( const xmlChar * utf , int len )
 **Call shape [`xmlUTF8Strndup`](../document.lm2#L107477):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strndup(input_utf input_len)
+document.xml\libxml2\xmlUTF8Strndup(input_utf input_len)
 ```
 
 **C implementation:** [xmlstring.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-967)
@@ -44635,7 +44635,7 @@ XMLPUBFUN const xmlChar * xmlUTF8Strpos ( const xmlChar * utf , int pos )
 **Call shape [`xmlUTF8Strpos`](../document.lm2#L107490):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
+document.xml\libxml2\xmlUTF8Strpos(input_utf input_pos)
 ```
 
 **C implementation:** [xmlstring.c:991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-991)
@@ -44669,7 +44669,7 @@ the first 'len' characters of ARRAY
 **Call shape [`xmlUTF8Strsize`](../document.lm2#L107464):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strsize(input_utf input_len)
+document.xml\libxml2\xmlUTF8Strsize(input_utf input_len)
 ```
 
 **C implementation:** [xmlstring.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlstring.c&lang=en#line-933)
@@ -44705,7 +44705,7 @@ If len is too large, the result is truncated.
 **Call shape [`xmlUTF8Strsub`](../document.lm2#L107557):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
+document.xml\libxml2\xmlUTF8Strsub(input_utf input_start input_len)
 ```
 
 <details>
@@ -44749,7 +44749,7 @@ XMLPUBFUN int xmlUTF8ToIsolat1 ( unsigned char * out , int * outlen , const unsi
 **Call shape [`xmlUTF8ToIsolat1`](../document.lm2#L108076):**
 
 ```lm2
-document\xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
+document.xml\libxml2\xmlUTF8ToIsolat1(input_out input_outlen input_in input_inlen)
 ```
 
 <details>
@@ -44790,7 +44790,7 @@ XMLPUBFUN void xmlUnlinkNode ( xmlNode * cur )
 **Call shape [`xmlUnlinkNode`](../document.lm2#L116257):**
 
 ```lm2
-document\xml\libxml2\xmlUnlinkNode(input_cur)
+document.xml\libxml2\xmlUnlinkNode(input_cur)
 ```
 
 <details>
@@ -44826,7 +44826,7 @@ XMLPUBFUN void xmlUnlockLibrary ( void )
 **Call shape [`xmlUnlockLibrary`](../document.lm2#L114657):**
 
 ```lm2
-document\xml\libxml2\xmlUnlockLibrary()
+document.xml\libxml2\xmlUnlockLibrary()
 ```
 
 **C implementation:** [threads.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fthreads.c&lang=en#line-304)
@@ -44860,7 +44860,7 @@ XMLPUBFUN int xmlUnsetNsProp ( xmlNode * node , xmlNs * ns , const xmlChar * nam
 **Call shape [`xmlUnsetNsProp`](../document.lm2#L110863):**
 
 ```lm2
-document\xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
+document.xml\libxml2\xmlUnsetNsProp(input_node input_ns input_name)
 ```
 
 **C implementation:** [tree.c:6493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6493)
@@ -44893,7 +44893,7 @@ XMLPUBFUN int xmlUnsetProp ( xmlNode * node , const xmlChar * name )
 **Call shape [`xmlUnsetProp`](../document.lm2#L110667):**
 
 ```lm2
-document\xml\libxml2\xmlUnsetProp(input_node input_name)
+document.xml\libxml2\xmlUnsetProp(input_node input_name)
 ```
 
 **C implementation:** [tree.c:6473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-6473)
@@ -44926,7 +44926,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidBuildContentModel ( xmlValidCtxt * ctxt , x
 **Call shape [`xmlValidBuildContentModel`](../document.lm2#L113987):**
 
 ```lm2
-document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
+document.xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
 ```
 
 <details>
@@ -44973,7 +44973,7 @@ otherwise. The caller must free the returned value.
 **Call shape [`xmlValidCtxtNormalizeAttributeValue`](../document.lm2#L113874):**
 
 ```lm2
-document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
+document.xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
 ```
 
 <details>
@@ -45023,7 +45023,7 @@ XMLPUBFUN int xmlValidGetPotentialChildren ( xmlElementContent * ctree , const x
 **Call shape [`xmlValidGetPotentialChildren`](../document.lm2#L109965):**
 
 ```lm2
-document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
+document.xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
 ```
 
 **C implementation:** [valid.c:6406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6406)
@@ -45060,7 +45060,7 @@ receiving array and retry.
 **Call shape [`xmlValidGetValidElements`](../document.lm2#L110835):**
 
 ```lm2
-document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
+document.xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
 ```
 
 <details>
@@ -45116,7 +45116,7 @@ otherwise. The caller must free the returned value.
 **Call shape [`xmlValidNormalizeAttributeValue`](../document.lm2#L109684):**
 
 ```lm2
-document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
+document.xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
 ```
 
 <details>
@@ -45162,7 +45162,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateAttributeDecl ( xmlValidCtxt * ctxt , xm
 **Call shape [`xmlValidateAttributeDecl`](../document.lm2#L113740):**
 
 ```lm2
-document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
+document.xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
 ```
 
 <details>
@@ -45208,7 +45208,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateAttributeValue ( xmlAttributeType type ,
 **Call shape [`xmlValidateAttributeValue`](../document.lm2#L114094):**
 
 ```lm2
-document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
+document.xml\libxml2\xmlValidateAttributeValue(input_type input_value)
 ```
 
 <details>
@@ -45263,7 +45263,7 @@ XMLPUBFUN int xmlValidateDocument ( xmlValidCtxt * ctxt , xmlDoc * doc )
 **Call shape [`xmlValidateDocument`](../document.lm2#L113672):**
 
 ```lm2
-document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
+document.xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
 ```
 
 <details>
@@ -45308,7 +45308,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateDocumentFinal ( xmlValidCtxt * ctxt , xm
 **Call shape [`xmlValidateDocumentFinal`](../document.lm2#L113643):**
 
 ```lm2
-document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
+document.xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
 ```
 
 <details>
@@ -45353,7 +45353,7 @@ XMLPUBFUN int xmlValidateDtd ( xmlValidCtxt * ctxt , xmlDoc * doc , xmlDtd * dtd
 **Call shape [`xmlValidateDtd`](../document.lm2#L113756):**
 
 ```lm2
-document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
+document.xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
 ```
 
 <details>
@@ -45395,7 +45395,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateDtdFinal ( xmlValidCtxt * ctxt , xmlDoc 
 **Call shape [`xmlValidateDtdFinal`](../document.lm2#L113651):**
 
 ```lm2
-document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
+document.xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
 ```
 
 <details>
@@ -45443,7 +45443,7 @@ XMLPUBFUN int xmlValidateElement ( xmlValidCtxt * ctxt , xmlDoc * doc , xmlNode 
 **Call shape [`xmlValidateElement`](../document.lm2#L113805):**
 
 ```lm2
-document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
+document.xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
 ```
 
 **C implementation:** [valid.c:5809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5809)
@@ -45477,7 +45477,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateElementDecl ( xmlValidCtxt * ctxt , xmlD
 **Call shape [`xmlValidateElementDecl`](../document.lm2#L113773):**
 
 ```lm2
-document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
+document.xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
 ```
 
 <details>
@@ -45522,7 +45522,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlValidateNCName`](../document.lm2#L107503):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNCName(input_value input_space)
+document.xml\libxml2\xmlValidateNCName(input_value input_space)
 ```
 
 <details>
@@ -45563,7 +45563,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlValidateNMToken`](../document.lm2#L107511):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNMToken(input_value input_space)
+document.xml\libxml2\xmlValidateNMToken(input_value input_space)
 ```
 
 **C implementation:** [tree.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-468)
@@ -45597,7 +45597,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlValidateName`](../document.lm2#L107519):**
 
 ```lm2
-document\xml\libxml2\xmlValidateName(input_value input_space)
+document.xml\libxml2\xmlValidateName(input_value input_space)
 ```
 
 **C implementation:** [tree.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-433)
@@ -45629,7 +45629,7 @@ XMLPUBFUN int xmlValidateNameValue ( const xmlChar * value )
 **Call shape [`xmlValidateNameValue`](../document.lm2#L115387):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNameValue(input_value)
+document.xml\libxml2\xmlValidateNameValue(input_value)
 ```
 
 <a id="worked-capi_03844ef054e50807"></a>
@@ -45639,7 +45639,7 @@ Compare the result of `xmlValidateNameValue` with a reference value `expected` o
 
 ```lm2
 int:
-    observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+    observed := document.xml\libxml2\xmlValidateNameValue(givenValue)
     matches := observed = expected
 ```
 
@@ -45674,7 +45674,7 @@ XMLPUBFUN int xmlValidateNamesValue ( const xmlChar * value )
 **Call shape [`xmlValidateNamesValue`](../document.lm2#L115394):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNamesValue(input_value)
+document.xml\libxml2\xmlValidateNamesValue(input_value)
 ```
 
 **C implementation:** [valid.c:3157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3157)
@@ -45706,7 +45706,7 @@ XMLPUBFUN int xmlValidateNmtokenValue ( const xmlChar * value )
 **Call shape [`xmlValidateNmtokenValue`](../document.lm2#L115401):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNmtokenValue(input_value)
+document.xml\libxml2\xmlValidateNmtokenValue(input_value)
 ```
 
 <details>
@@ -45745,7 +45745,7 @@ XMLPUBFUN int xmlValidateNmtokensValue ( const xmlChar * value )
 **Call shape [`xmlValidateNmtokensValue`](../document.lm2#L115408):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNmtokensValue(input_value)
+document.xml\libxml2\xmlValidateNmtokensValue(input_value)
 ```
 
 <details>
@@ -45784,7 +45784,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateNotationDecl ( xmlValidCtxt * ctxt , xml
 **Call shape [`xmlValidateNotationDecl`](../document.lm2#L113909):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
+document.xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
 ```
 
 **C implementation:** [valid.c:3265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3265)
@@ -45818,7 +45818,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateNotationUse ( xmlValidCtxt * ctxt , xmlD
 **Call shape [`xmlValidateNotationUse`](../document.lm2#L113688):**
 
 ```lm2
-document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
+document.xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
 ```
 
 <details>
@@ -45861,7 +45861,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateOneAttribute ( xmlValidCtxt * ctxt , xml
 **Call shape [`xmlValidateOneAttribute`](../document.lm2#L113895):**
 
 ```lm2
-document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
+document.xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
 ```
 
 <details>
@@ -45913,7 +45913,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateOneElement ( xmlValidCtxt * ctxt , xmlDo
 **Call shape [`xmlValidateOneElement`](../document.lm2#L113790):**
 
 ```lm2
-document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
+document.xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
 ```
 
 <details>
@@ -45964,7 +45964,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateOneNamespace ( xmlValidCtxt * ctxt , xml
 **Call shape [`xmlValidateOneNamespace`](../document.lm2#L113854):**
 
 ```lm2
-document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
+document.xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
 ```
 
 <details>
@@ -46015,7 +46015,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidatePopElement ( xmlValidCtxt * ctxt , xmlDo
 **Call shape [`xmlValidatePopElement`](../document.lm2#L113821):**
 
 ```lm2
-document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
+document.xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
 ```
 
 **C implementation:** [valid.c:5390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5390)
@@ -46049,7 +46049,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidatePushCData ( xmlValidCtxt * ctxt , const 
 **Call shape [`xmlValidatePushCData`](../document.lm2#L113629):**
 
 ```lm2
-document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
+document.xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
 ```
 
 <details>
@@ -46091,7 +46091,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidatePushElement ( xmlValidCtxt * ctxt , xmlD
 **Call shape [`xmlValidatePushElement`](../document.lm2#L113831):**
 
 ```lm2
-document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
+document.xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
 ```
 
 <details>
@@ -46132,7 +46132,7 @@ and -1 in case of internal or API error.
 **Call shape [`xmlValidateQName`](../document.lm2#L107527):**
 
 ```lm2
-document\xml\libxml2\xmlValidateQName(input_value input_space)
+document.xml\libxml2\xmlValidateQName(input_value input_space)
 ```
 
 **C implementation:** [tree.c:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-390)
@@ -46165,7 +46165,7 @@ XML_DEPRECATED XMLPUBFUN int xmlValidateRoot ( xmlValidCtxt * ctxt , xmlDoc * do
 **Call shape [`xmlValidateRoot`](../document.lm2#L113659):**
 
 ```lm2
-document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
+document.xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
 ```
 
 <details>
@@ -46206,7 +46206,7 @@ XMLPUBFUN void xmlXIncludeFreeContext ( xmlXIncludeCtxt * ctxt )
 **Call shape [`xmlXIncludeFreeContext`](../document.lm2#L117790):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
+document.xml\libxml2\xmlXIncludeFreeContext(input_ctxt)
 ```
 
 **C implementation:** [xinclude.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-281)
@@ -46236,7 +46236,7 @@ XMLPUBFUN int xmlXIncludeGetLastError ( xmlXIncludeCtxt * ctxt )
 **Call shape [`xmlXIncludeGetLastError`](../document.lm2#L117781):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
+document.xml\libxml2\xmlXIncludeGetLastError(input_ctxt)
 ```
 
 <details>
@@ -46275,7 +46275,7 @@ XMLPUBFUN xmlXIncludeCtxt * xmlXIncludeNewContext ( xmlDoc * doc )
 **Call shape [`xmlXIncludeNewContext`](../document.lm2#L115890):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeNewContext(input_doc)
+document.xml\libxml2\xmlXIncludeNewContext(input_doc)
 ```
 
 <details>
@@ -46315,7 +46315,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcess`](../document.lm2#L115857):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcess(input_doc)
+document.xml\libxml2\xmlXIncludeProcess(input_doc)
 ```
 
 <details>
@@ -46356,7 +46356,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessFlags`](../document.lm2#L109048):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
+document.xml\libxml2\xmlXIncludeProcessFlags(input_doc input_flags)
 ```
 
 **C implementation:** [xinclude.c:2114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2114)
@@ -46391,7 +46391,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessFlagsData`](../document.lm2#L109089):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
+document.xml\libxml2\xmlXIncludeProcessFlagsData(input_doc input_flags input_data)
 ```
 
 **C implementation:** [xinclude.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2094)
@@ -46425,7 +46425,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessNode`](../document.lm2#L114016):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
+document.xml\libxml2\xmlXIncludeProcessNode(input_ctxt input_tree)
 ```
 
 **C implementation:** [xinclude.c:2180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2180)
@@ -46458,7 +46458,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessTree`](../document.lm2#L116368):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessTree(input_tree)
+document.xml\libxml2\xmlXIncludeProcessTree(input_tree)
 ```
 
 **C implementation:** [xinclude.c:2166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2166)
@@ -46492,7 +46492,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessTreeFlags`](../document.lm2#L110578):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
+document.xml\libxml2\xmlXIncludeProcessTreeFlags(input_tree input_flags)
 ```
 
 **C implementation:** [xinclude.c:2139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2139)
@@ -46527,7 +46527,7 @@ or the number of substitutions done.
 **Call shape [`xmlXIncludeProcessTreeFlagsData`](../document.lm2#L110595):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
+document.xml\libxml2\xmlXIncludeProcessTreeFlagsData(input_tree input_flags input_data)
 ```
 
 **C implementation:** [xinclude.c:2062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2062)
@@ -46559,7 +46559,7 @@ XMLPUBFUN void xmlXIncludeSetErrorHandler ( xmlXIncludeCtxt * ctxt , xmlStructur
 **Call shape [`xmlXIncludeSetErrorHandler`](../document.lm2#L114045):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
+document.xml\libxml2\xmlXIncludeSetErrorHandler(input_ctxt input_handler input_data)
 ```
 
 <details>
@@ -46599,7 +46599,7 @@ XMLPUBFUN int xmlXIncludeSetFlags ( xmlXIncludeCtxt * ctxt , int flags )
 **Call shape [`xmlXIncludeSetFlags`](../document.lm2#L114001):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
+document.xml\libxml2\xmlXIncludeSetFlags(input_ctxt input_flags)
 ```
 
 **C implementation:** [xinclude.c:2028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxinclude.c&lang=en#line-2028)
@@ -46631,7 +46631,7 @@ XMLPUBFUN void xmlXIncludeSetResourceLoader ( xmlXIncludeCtxt * ctxt , xmlResour
 **Call shape [`xmlXIncludeSetResourceLoader`](../document.lm2#L114030):**
 
 ```lm2
-document\xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
+document.xml\libxml2\xmlXIncludeSetResourceLoader(input_ctxt input_loader input_data)
 ```
 
 <details>
@@ -46668,7 +46668,7 @@ XMLPUBFUN void xmlXPathAddValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathAddValues`](../document.lm2#L123710):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathAddValues(input_ctxt)
+document.xpath\libxml2\xmlXPathAddValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:5991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5991)
@@ -46699,7 +46699,7 @@ XMLPUBFUN void xmlXPathBooleanFunction ( xmlXPathParserContext * ctxt , int narg
 **Call shape [`xmlXPathBooleanFunction`](../document.lm2#L122696):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathBooleanFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7863)
@@ -46731,7 +46731,7 @@ XMLPUBFUN double xmlXPathCastBooleanToNumber ( int val )
 **Call shape [`xmlXPathCastBooleanToNumber`](../document.lm2#L122155):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
+document.xpath\libxml2\xmlXPathCastBooleanToNumber(input_val)
 ```
 
 **C implementation:** [xpath.c:4507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4507)
@@ -46763,7 +46763,7 @@ XMLPUBFUN xmlChar * xmlXPathCastBooleanToString ( int val )
 **Call shape [`xmlXPathCastBooleanToString`](../document.lm2#L122166):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastBooleanToString(input_val)
+document.xpath\libxml2\xmlXPathCastBooleanToString(input_val)
 ```
 
 **C implementation:** [xpath.c:4354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4354)
@@ -46795,7 +46795,7 @@ XMLPUBFUN int xmlXPathCastNodeSetToBoolean ( xmlNodeSet * ns )
 **Call shape [`xmlXPathCastNodeSetToBoolean`](../document.lm2#L123399):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
+document.xpath\libxml2\xmlXPathCastNodeSetToBoolean(input_ns)
 ```
 
 **C implementation:** [xpath.c:4643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4643)
@@ -46827,7 +46827,7 @@ XMLPUBFUN double xmlXPathCastNodeSetToNumber ( xmlNodeSet * ns )
 **Call shape [`xmlXPathCastNodeSetToNumber`](../document.lm2#L123388):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
+document.xpath\libxml2\xmlXPathCastNodeSetToNumber(input_ns)
 ```
 
 **C implementation:** [xpath.c:4567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4567)
@@ -46859,7 +46859,7 @@ XMLPUBFUN xmlChar * xmlXPathCastNodeSetToString ( xmlNodeSet * ns )
 **Call shape [`xmlXPathCastNodeSetToString`](../document.lm2#L123410):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
+document.xpath\libxml2\xmlXPathCastNodeSetToString(input_ns)
 ```
 
 **C implementation:** [xpath.c:4414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4414)
@@ -46891,7 +46891,7 @@ XMLPUBFUN double xmlXPathCastNodeToNumber ( xmlNode * node )
 **Call shape [`xmlXPathCastNodeToNumber`](../document.lm2#L123247):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
+document.xpath\libxml2\xmlXPathCastNodeToNumber(input_node)
 ```
 
 <a id="worked-capi_a106e1bdb5922f71"></a>
@@ -46901,7 +46901,7 @@ Measure how far the result of `xmlXPathCastNodeToNumber` lies from `reference`.
 
 ```lm2
 double:
-    observed := document\xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
+    observed := document.xpath\libxml2\xmlXPathCastNodeToNumber(givenNode)
     difference := observed - reference
 ```
 
@@ -46936,7 +46936,7 @@ XMLPUBFUN xmlChar * xmlXPathCastNodeToString ( xmlNode * node )
 **Call shape [`xmlXPathCastNodeToString`](../document.lm2#L123258):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNodeToString(input_node)
+document.xpath\libxml2\xmlXPathCastNodeToString(input_node)
 ```
 
 **C implementation:** [xpath.c:4403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4403)
@@ -46968,7 +46968,7 @@ XMLPUBFUN int xmlXPathCastNumberToBoolean ( double val )
 **Call shape [`xmlXPathCastNumberToBoolean`](../document.lm2#L122107):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
+document.xpath\libxml2\xmlXPathCastNumberToBoolean(input_val)
 ```
 
 <details>
@@ -47007,7 +47007,7 @@ XMLPUBFUN xmlChar * xmlXPathCastNumberToString ( double val )
 **Call shape [`xmlXPathCastNumberToString`](../document.lm2#L122132):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
+document.xpath\libxml2\xmlXPathCastNumberToString(input_val)
 ```
 
 <a id="worked-capi_195a69b43767252b"></a>
@@ -47016,7 +47016,7 @@ document\xpath\libxml2\xmlXPathCastNumberToString(input_val)
 Save the address returned by `xmlXPathCastNumberToString` and check it before accessing the data.
 
 ```lm2
-address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathCastNumberToString(val)
+address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathCastNumberToString(val)
 hasAddress :int (address != 0)
 ```
 
@@ -47051,7 +47051,7 @@ XMLPUBFUN int xmlXPathCastStringToBoolean ( const xmlChar * val )
 **Call shape [`xmlXPathCastStringToBoolean`](../document.lm2#L123177):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
+document.xpath\libxml2\xmlXPathCastStringToBoolean(input_val)
 ```
 
 **C implementation:** [xpath.c:4630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4630)
@@ -47083,7 +47083,7 @@ XMLPUBFUN double xmlXPathCastStringToNumber ( const xmlChar * val )
 **Call shape [`xmlXPathCastStringToNumber`](../document.lm2#L123166):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastStringToNumber(input_val)
+document.xpath\libxml2\xmlXPathCastStringToNumber(input_val)
 ```
 
 **C implementation:** [xpath.c:4520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4520)
@@ -47115,7 +47115,7 @@ XMLPUBFUN int xmlXPathCastToBoolean ( xmlXPathObject * val )
 **Call shape [`xmlXPathCastToBoolean`](../document.lm2#L123583):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastToBoolean(input_val)
+document.xpath\libxml2\xmlXPathCastToBoolean(input_val)
 ```
 
 **C implementation:** [xpath.c:4656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4656)
@@ -47147,7 +47147,7 @@ XMLPUBFUN double xmlXPathCastToNumber ( xmlXPathObject * val )
 **Call shape [`xmlXPathCastToNumber`](../document.lm2#L123572):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastToNumber(input_val)
+document.xpath\libxml2\xmlXPathCastToNumber(input_val)
 ```
 
 **C implementation:** [xpath.c:4586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4586)
@@ -47180,7 +47180,7 @@ It's up to the caller to free the string memory with #xmlFree.
 **Call shape [`xmlXPathCastToString`](../document.lm2#L123595):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCastToString(input_val)
+document.xpath\libxml2\xmlXPathCastToString(input_val)
 ```
 
 **C implementation:** [xpath.c:4431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4431)
@@ -47211,7 +47211,7 @@ XMLPUBFUN void xmlXPathCeilingFunction ( xmlXPathParserContext * ctxt , int narg
 **Call shape [`xmlXPathCeilingFunction`](../document.lm2#L122704):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathCeilingFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:8079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8079)
@@ -47245,7 +47245,7 @@ it's the same node, -1 otherwise
 **Call shape [`xmlXPathCmpNodes`](../document.lm2#L123236):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
+document.xpath\libxml2\xmlXPathCmpNodes(input_node1 input_node2)
 ```
 
 **C implementation:** [xpath.c:2410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2410)
@@ -47279,7 +47279,7 @@ XMLPUBFUN int xmlXPathCompareValues ( xmlXPathParserContext * ctxt , int inf , i
 **Call shape [`xmlXPathCompareValues`](../document.lm2#L122928):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
+document.xpath\libxml2\xmlXPathCompareValues(input_ctxt input_inf input_strict)
 ```
 
 <details>
@@ -47327,7 +47327,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathCompile`](../document.lm2#L123155):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCompile(input_str)
+document.xpath\libxml2\xmlXPathCompile(input_str)
 ```
 
 <details>
@@ -47368,7 +47368,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathCompiledEval`](../document.lm2#L122402):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
+document.xpath\libxml2\xmlXPathCompiledEval(input_comp input_ctx)
 ```
 
 **C implementation:** [xpath.c:11969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11969)
@@ -47402,7 +47402,7 @@ XMLPUBFUN int xmlXPathCompiledEvalToBoolean ( xmlXPathCompExpr * comp , xmlXPath
 **Call shape [`xmlXPathCompiledEvalToBoolean`](../document.lm2#L122415):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
+document.xpath\libxml2\xmlXPathCompiledEvalToBoolean(input_comp input_ctxt)
 ```
 
 **C implementation:** [xpath.c:11987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11987)
@@ -47433,7 +47433,7 @@ XMLPUBFUN void xmlXPathConcatFunction ( xmlXPathParserContext * ctxt , int nargs
 **Call shape [`xmlXPathConcatFunction`](../document.lm2#L122712):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathConcatFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7388)
@@ -47464,7 +47464,7 @@ XMLPUBFUN void xmlXPathContainsFunction ( xmlXPathParserContext * ctxt , int nar
 **Call shape [`xmlXPathContainsFunction`](../document.lm2#L122720):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathContainsFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7434)
@@ -47499,7 +47499,7 @@ XMLPUBFUN int xmlXPathContextSetCache ( xmlXPathContext * ctxt , int active , in
 **Call shape [`xmlXPathContextSetCache`](../document.lm2#L122432):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
+document.xpath\libxml2\xmlXPathContextSetCache(input_ctxt input_active input_value input_options)
 ```
 
 <details>
@@ -47544,7 +47544,7 @@ is done directly on `val`)
 **Call shape [`xmlXPathConvertBoolean`](../document.lm2#L123540):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathConvertBoolean(input_val)
+document.xpath\libxml2\xmlXPathConvertBoolean(input_val)
 ```
 
 **C implementation:** [xpath.c:4695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4695)
@@ -47577,7 +47577,7 @@ is done directly on `val`)
 **Call shape [`xmlXPathConvertNumber`](../document.lm2#L123547):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathConvertNumber(input_val)
+document.xpath\libxml2\xmlXPathConvertNumber(input_val)
 ```
 
 **C implementation:** [xpath.c:4598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4598)
@@ -47610,7 +47610,7 @@ is done directly on `val`)
 **Call shape [`xmlXPathConvertString`](../document.lm2#L123554):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathConvertString(input_val)
+document.xpath\libxml2\xmlXPathConvertString(input_val)
 ```
 
 **C implementation:** [xpath.c:4469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4469)
@@ -47641,7 +47641,7 @@ XMLPUBFUN void xmlXPathCountFunction ( xmlXPathParserContext * ctxt , int nargs 
 **Call shape [`xmlXPathCountFunction`](../document.lm2#L122727):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathCountFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:6950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6950)
@@ -47675,7 +47675,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathCtxtCompile`](../document.lm2#L122486):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
+document.xpath\libxml2\xmlXPathCtxtCompile(input_ctxt input_str)
 ```
 
 **C implementation:** [xpath.c:11822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11822)
@@ -47707,7 +47707,7 @@ XMLPUBFUN void xmlXPathDebugDumpCompExpr ( FILE * output , xmlXPathCompExpr * co
 **Call shape [`xmlXPathDebugDumpCompExpr`](../document.lm2#L122191):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
+document.xpath\libxml2\xmlXPathDebugDumpCompExpr(input_output input_comp input_depth)
 ```
 
 **C implementation:** [xpath.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1474)
@@ -47739,7 +47739,7 @@ XMLPUBFUN void xmlXPathDebugDumpObject ( FILE * output , xmlXPathObject * cur , 
 **Call shape [`xmlXPathDebugDumpObject`](../document.lm2#L122205):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
+document.xpath\libxml2\xmlXPathDebugDumpObject(input_output input_cur input_depth)
 ```
 
 **C implementation:** [xpath.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1226)
@@ -47773,7 +47773,7 @@ nodes2 is empty
 **Call shape [`xmlXPathDifference`](../document.lm2#L123319):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathDifference(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3303)
@@ -47806,7 +47806,7 @@ it is empty
 **Call shape [`xmlXPathDistinct`](../document.lm2#L123300):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDistinct(input_nodes)
+document.xpath\libxml2\xmlXPathDistinct(input_nodes)
 ```
 
 **C implementation:** [xpath.c:3425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3425)
@@ -47839,7 +47839,7 @@ it is empty
 **Call shape [`xmlXPathDistinctSorted`](../document.lm2#L123307):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
+document.xpath\libxml2\xmlXPathDistinctSorted(input_nodes)
 ```
 
 **C implementation:** [xpath.c:3376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3376)
@@ -47867,7 +47867,7 @@ XMLPUBFUN void xmlXPathDivValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathDivValues`](../document.lm2#L123715):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathDivValues(input_ctxt)
+document.xpath\libxml2\xmlXPathDivValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:6058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6058)
@@ -47899,7 +47899,7 @@ XMLPUBFUN int xmlXPathEqualValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathEqualValues`](../document.lm2#L123628):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEqualValues(input_ctxt)
+document.xpath\libxml2\xmlXPathEqualValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:5702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5702)
@@ -47930,7 +47930,7 @@ XMLPUBFUN void xmlXPathErr ( xmlXPathParserContext * ctxt , int error )
 **Call shape [`xmlXPathErr`](../document.lm2#L122683):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathErr(input_ctxt input_error)
+document.xpath\libxml2\xmlXPathErr(input_ctxt input_error)
 ```
 
 **C implementation:** [xpath.c:777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-777)
@@ -47964,7 +47964,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathEval`](../document.lm2#L122219):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEval(input_str input_ctx)
+document.xpath\libxml2\xmlXPathEval(input_str input_ctx)
 ```
 
 **C implementation:** [xpath.c:12060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12060)
@@ -47996,7 +47996,7 @@ XML_DEPRECATED XMLPUBFUN void xmlXPathEvalExpr ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathEvalExpr`](../document.lm2#L123606):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
+document.xpath\libxml2\xmlXPathEvalExpr(input_ctxt)
 ```
 
 <details>
@@ -48037,7 +48037,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathEvalExpression`](../document.lm2#L122232):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
+document.xpath\libxml2\xmlXPathEvalExpression(input_str input_ctxt)
 ```
 
 **C implementation:** [xpath.c:12137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12137)
@@ -48070,7 +48070,7 @@ XMLPUBFUN int xmlXPathEvalPredicate ( xmlXPathContext * ctxt , xmlXPathObject * 
 **Call shape [`xmlXPathEvalPredicate`](../document.lm2#L122612):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
+document.xpath\libxml2\xmlXPathEvalPredicate(input_ctxt input_res)
 ```
 
 **C implementation:** [xpath.c:11589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11589)
@@ -48103,7 +48103,7 @@ XMLPUBFUN int xmlXPathEvaluatePredicateResult ( xmlXPathParserContext * ctxt , x
 **Call shape [`xmlXPathEvaluatePredicateResult`](../document.lm2#L123074):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
+document.xpath\libxml2\xmlXPathEvaluatePredicateResult(input_ctxt input_res)
 ```
 
 **C implementation:** [xpath.c:11625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-11625)
@@ -48134,7 +48134,7 @@ XMLPUBFUN void xmlXPathFalseFunction ( xmlXPathParserContext * ctxt , int nargs 
 **Call shape [`xmlXPathFalseFunction`](../document.lm2#L122734):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathFalseFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7916)
@@ -48165,7 +48165,7 @@ XMLPUBFUN void xmlXPathFloorFunction ( xmlXPathParserContext * ctxt , int nargs 
 **Call shape [`xmlXPathFloorFunction`](../document.lm2#L122742):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathFloorFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:8061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8061)
@@ -48195,7 +48195,7 @@ XMLPUBFUN void xmlXPathFreeCompExpr ( xmlXPathCompExpr * comp )
 **Call shape [`xmlXPathFreeCompExpr`](../document.lm2#L123479):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
+document.xpath\libxml2\xmlXPathFreeCompExpr(input_comp)
 ```
 
 **C implementation:** [xpath.c:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-970)
@@ -48225,7 +48225,7 @@ XMLPUBFUN void xmlXPathFreeContext ( xmlXPathContext * ctxt )
 **Call shape [`xmlXPathFreeContext`](../document.lm2#L123489):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeContext(input_ctxt)
+document.xpath\libxml2\xmlXPathFreeContext(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:4762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4762)
@@ -48255,7 +48255,7 @@ XMLPUBFUN void xmlXPathFreeNodeSet ( xmlNodeSet * obj )
 **Call shape [`xmlXPathFreeNodeSet`](../document.lm2#L123419):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
+document.xpath\libxml2\xmlXPathFreeNodeSet(input_obj)
 ```
 
 **C implementation:** [xpath.c:3101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3101)
@@ -48285,7 +48285,7 @@ XMLPUBFUN void xmlXPathFreeNodeSetList ( xmlXPathObject * obj )
 **Call shape [`xmlXPathFreeNodeSetList`](../document.lm2#L123523):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
+document.xpath\libxml2\xmlXPathFreeNodeSetList(input_obj)
 ```
 
 **C implementation:** [xpath.c:3288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3288)
@@ -48315,7 +48315,7 @@ XMLPUBFUN void xmlXPathFreeObject ( xmlXPathObject * obj )
 **Call shape [`xmlXPathFreeObject`](../document.lm2#L123529):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeObject(input_obj)
+document.xpath\libxml2\xmlXPathFreeObject(input_obj)
 ```
 
 **C implementation:** [xpath.c:4231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4231)
@@ -48345,7 +48345,7 @@ XMLPUBFUN void xmlXPathFreeParserContext ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathFreeParserContext`](../document.lm2#L123721):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
+document.xpath\libxml2\xmlXPathFreeParserContext(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:4879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4879)
@@ -48378,7 +48378,7 @@ XMLPUBFUN xmlXPathFunction xmlXPathFunctionLookup ( xmlXPathContext * ctxt , con
 **Call shape [`xmlXPathFunctionLookup`](../document.lm2#L122459):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
+document.xpath\libxml2\xmlXPathFunctionLookup(input_ctxt input_name)
 ```
 
 **C implementation:** [xpath.c:3743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3743)
@@ -48412,7 +48412,7 @@ XMLPUBFUN xmlXPathFunction xmlXPathFunctionLookupNS ( xmlXPathContext * ctxt , c
 **Call shape [`xmlXPathFunctionLookupNS`](../document.lm2#L122515):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
+document.xpath\libxml2\xmlXPathFunctionLookupNS(input_ctxt input_name input_ns_uri)
 ```
 
 **C implementation:** [xpath.c:3757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3757)
@@ -48446,7 +48446,7 @@ otherwise
 **Call shape [`xmlXPathHasSameNodes`](../document.lm2#L123377):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathHasSameNodes(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3443)
@@ -48477,7 +48477,7 @@ XMLPUBFUN void xmlXPathIdFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathIdFunction`](../document.lm2#L122752):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathIdFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -48514,7 +48514,7 @@ XML_DEPRECATED XMLPUBFUN void xmlXPathInit ( void )
 **Call shape [`xmlXPathInit`](../document.lm2#L123097):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathInit()
+document.xpath\libxml2\xmlXPathInit()
 ```
 
 <details>
@@ -48555,7 +48555,7 @@ node sets passed as arguments
 **Call shape [`xmlXPathIntersection`](../document.lm2#L123327):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathIntersection(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3341)
@@ -48587,7 +48587,7 @@ XMLPUBFUN int xmlXPathIsInf ( double val )
 **Call shape [`xmlXPathIsInf`](../document.lm2#L122114):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathIsInf(input_val)
+document.xpath\libxml2\xmlXPathIsInf(input_val)
 ```
 
 <a id="worked-capi_650358de62fd89d5"></a>
@@ -48596,7 +48596,7 @@ document\xpath\libxml2\xmlXPathIsInf(input_val)
 Record the answer from `xmlXPathIsInf` and count true results.
 
 ```lm2
-int: matches := 0, flag := document\xpath\libxml2\xmlXPathIsInf(val)
+int: matches := 0, flag := document.xpath\libxml2\xmlXPathIsInf(val)
 if: flag
     matches += 1
 ```
@@ -48632,7 +48632,7 @@ XMLPUBFUN int xmlXPathIsNaN ( double val )
 **Call shape [`xmlXPathIsNaN`](../document.lm2#L122121):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathIsNaN(input_val)
+document.xpath\libxml2\xmlXPathIsNaN(input_val)
 ```
 
 **C implementation:** [xpath.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-250)
@@ -48664,7 +48664,7 @@ XMLPUBFUN int xmlXPathIsNodeType ( const xmlChar * name )
 **Call shape [`xmlXPathIsNodeType`](../document.lm2#L123133):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathIsNodeType(input_name)
+document.xpath\libxml2\xmlXPathIsNodeType(input_name)
 ```
 
 <details>
@@ -48705,7 +48705,7 @@ XMLPUBFUN void xmlXPathLangFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathLangFunction`](../document.lm2#L122762):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathLangFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -48745,7 +48745,7 @@ XMLPUBFUN void xmlXPathLastFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathLastFunction`](../document.lm2#L122769):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathLastFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -48789,7 +48789,7 @@ an empty node-set if `nodes1` doesn't contain `nodes2`
 **Call shape [`xmlXPathLeading`](../document.lm2#L123337):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathLeading(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3548)
@@ -48824,7 +48824,7 @@ an empty node-set if `nodes1` doesn't contain `nodes2`
 **Call shape [`xmlXPathLeadingSorted`](../document.lm2#L123346):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathLeadingSorted(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3528)
@@ -48855,7 +48855,7 @@ XMLPUBFUN void xmlXPathLocalNameFunction ( xmlXPathParserContext * ctxt , int na
 **Call shape [`xmlXPathLocalNameFunction`](../document.lm2#L122779):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathLocalNameFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7108)
@@ -48885,7 +48885,7 @@ XMLPUBFUN void xmlXPathModValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathModValues`](../document.lm2#L123728):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathModValues(input_ctxt)
+document.xpath\libxml2\xmlXPathModValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:6080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6080)
@@ -48915,7 +48915,7 @@ XMLPUBFUN void xmlXPathMultValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathMultValues`](../document.lm2#L123735):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathMultValues(input_ctxt)
+document.xpath\libxml2\xmlXPathMultValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:6035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6035)
@@ -48946,7 +48946,7 @@ XMLPUBFUN void xmlXPathNamespaceURIFunction ( xmlXPathParserContext * ctxt , int
 **Call shape [`xmlXPathNamespaceURIFunction`](../document.lm2#L122788):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathNamespaceURIFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7164)
@@ -48978,7 +48978,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewBoolean ( int val )
 **Call shape [`xmlXPathNewBoolean`](../document.lm2#L122177):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewBoolean(input_val)
+document.xpath\libxml2\xmlXPathNewBoolean(input_val)
 ```
 
 **C implementation:** [xpath.c:4075](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4075)
@@ -49010,7 +49010,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewCString ( const char * val )
 **Call shape [`xmlXPathNewCString`](../document.lm2#L122095):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewCString(input_val)
+document.xpath\libxml2\xmlXPathNewCString(input_val)
 ```
 
 **C implementation:** [xpath.c:4142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4142)
@@ -49042,7 +49042,7 @@ XMLPUBFUN xmlXPathContext * xmlXPathNewContext ( xmlDoc * doc )
 **Call shape [`xmlXPathNewContext`](../document.lm2#L123223):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewContext(input_doc)
+document.xpath\libxml2\xmlXPathNewContext(input_doc)
 ```
 
 <details>
@@ -49081,7 +49081,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewFloat ( double val )
 **Call shape [`xmlXPathNewFloat`](../document.lm2#L122143):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewFloat(input_val)
+document.xpath\libxml2\xmlXPathNewFloat(input_val)
 ```
 
 **C implementation:** [xpath.c:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4056)
@@ -49113,7 +49113,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewNodeSet ( xmlNode * val )
 **Call shape [`xmlXPathNewNodeSet`](../document.lm2#L123280):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewNodeSet(input_val)
+document.xpath\libxml2\xmlXPathNewNodeSet(input_val)
 ```
 
 **C implementation:** [xpath.c:3191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3191)
@@ -49145,7 +49145,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewNodeSetList ( xmlNodeSet * val )
 **Call shape [`xmlXPathNewNodeSetList`](../document.lm2#L123452):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewNodeSetList(input_val)
+document.xpath\libxml2\xmlXPathNewNodeSetList(input_val)
 ```
 
 **C implementation:** [xpath.c:3236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3236)
@@ -49178,7 +49178,7 @@ XMLPUBFUN xmlXPathParserContext * xmlXPathNewParserContext ( const xmlChar * str
 **Call shape [`xmlXPathNewParserContext`](../document.lm2#L122245):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
+document.xpath\libxml2\xmlXPathNewParserContext(input_str input_ctxt)
 ```
 
 <details>
@@ -49217,7 +49217,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewString ( const xmlChar * val )
 **Call shape [`xmlXPathNewString`](../document.lm2#L123188):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewString(input_val)
+document.xpath\libxml2\xmlXPathNewString(input_val)
 ```
 
 **C implementation:** [xpath.c:4094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4094)
@@ -49249,7 +49249,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathNewValueTree ( xmlNode * val )
 **Call shape [`xmlXPathNewValueTree`](../document.lm2#L123287):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNewValueTree(input_val)
+document.xpath\libxml2\xmlXPathNewValueTree(input_val)
 ```
 
 **C implementation:** [xpath.c:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3217)
@@ -49282,7 +49282,7 @@ XMLPUBFUN xmlNode * xmlXPathNextAncestor ( xmlXPathParserContext * ctxt , xmlNod
 **Call shape [`xmlXPathNextAncestor`](../document.lm2#L122945):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextAncestor(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6425)
@@ -49315,7 +49315,7 @@ XMLPUBFUN xmlNode * xmlXPathNextAncestorOrSelf ( xmlXPathParserContext * ctxt , 
 **Call shape [`xmlXPathNextAncestorOrSelf`](../document.lm2#L122955):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextAncestorOrSelf(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6541)
@@ -49348,7 +49348,7 @@ XMLPUBFUN xmlNode * xmlXPathNextAttribute ( xmlXPathParserContext * ctxt , xmlNo
 **Call shape [`xmlXPathNextAttribute`](../document.lm2#L122963):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextAttribute(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6852)
@@ -49381,7 +49381,7 @@ XMLPUBFUN xmlNode * xmlXPathNextChild ( xmlXPathParserContext * ctxt , xmlNode *
 **Call shape [`xmlXPathNextChild`](../document.lm2#L122972):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextChild(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6154)
@@ -49414,7 +49414,7 @@ XMLPUBFUN xmlNode * xmlXPathNextDescendant ( xmlXPathParserContext * ctxt , xmlN
 **Call shape [`xmlXPathNextDescendant`](../document.lm2#L122981):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextDescendant(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6271)
@@ -49447,7 +49447,7 @@ XMLPUBFUN xmlNode * xmlXPathNextDescendantOrSelf ( xmlXPathParserContext * ctxt 
 **Call shape [`xmlXPathNextDescendantOrSelf`](../document.lm2#L122991):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextDescendantOrSelf(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6334)
@@ -49480,7 +49480,7 @@ XMLPUBFUN xmlNode * xmlXPathNextFollowing ( xmlXPathParserContext * ctxt , xmlNo
 **Call shape [`xmlXPathNextFollowing`](../document.lm2#L123001):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextFollowing(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6622)
@@ -49513,7 +49513,7 @@ XMLPUBFUN xmlNode * xmlXPathNextFollowingSibling ( xmlXPathParserContext * ctxt 
 **Call shape [`xmlXPathNextFollowingSibling`](../document.lm2#L123010):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextFollowingSibling(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6558)
@@ -49546,7 +49546,7 @@ XMLPUBFUN xmlNode * xmlXPathNextNamespace ( xmlXPathParserContext * ctxt , xmlNo
 **Call shape [`xmlXPathNextNamespace`](../document.lm2#L123020):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextNamespace(input_ctxt input_cur)
 ```
 
 <details>
@@ -49586,7 +49586,7 @@ XMLPUBFUN xmlNode * xmlXPathNextParent ( xmlXPathParserContext * ctxt , xmlNode 
 **Call shape [`xmlXPathNextParent`](../document.lm2#L123029):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextParent(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6357)
@@ -49619,7 +49619,7 @@ XMLPUBFUN xmlNode * xmlXPathNextPreceding ( xmlXPathParserContext * ctxt , xmlNo
 **Call shape [`xmlXPathNextPreceding`](../document.lm2#L123039):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextPreceding(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6705)
@@ -49652,7 +49652,7 @@ XMLPUBFUN xmlNode * xmlXPathNextPrecedingSibling ( xmlXPathParserContext * ctxt 
 **Call shape [`xmlXPathNextPrecedingSibling`](../document.lm2#L123049):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextPrecedingSibling(input_ctxt input_cur)
 ```
 
 **C implementation:** [xpath.c:6587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6587)
@@ -49685,7 +49685,7 @@ XMLPUBFUN xmlNode * xmlXPathNextSelf ( xmlXPathParserContext * ctxt , xmlNode * 
 **Call shape [`xmlXPathNextSelf`](../document.lm2#L123057):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
+document.xpath\libxml2\xmlXPathNextSelf(input_ctxt input_cur)
 ```
 
 <details>
@@ -49728,7 +49728,7 @@ the caller has to free the object.
 **Call shape [`xmlXPathNodeEval`](../document.lm2#L122374):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
+document.xpath\libxml2\xmlXPathNodeEval(input_node input_str input_ctx)
 ```
 
 **C implementation:** [xpath.c:12120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12120)
@@ -49763,7 +49763,7 @@ doesn't contain `node`
 **Call shape [`xmlXPathNodeLeading`](../document.lm2#L122313):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
+document.xpath\libxml2\xmlXPathNodeLeading(input_nodes input_node)
 ```
 
 **C implementation:** [xpath.c:3512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3512)
@@ -49798,7 +49798,7 @@ doesn't contain `node`
 **Call shape [`xmlXPathNodeLeadingSorted`](../document.lm2#L122322):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
+document.xpath\libxml2\xmlXPathNodeLeadingSorted(input_nodes input_node)
 ```
 
 **C implementation:** [xpath.c:3471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3471)
@@ -49831,7 +49831,7 @@ XMLPUBFUN int xmlXPathNodeSetAdd ( xmlNodeSet * cur , xmlNode * val )
 **Call shape [`xmlXPathNodeSetAdd`](../document.lm2#L122271):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
+document.xpath\libxml2\xmlXPathNodeSetAdd(input_cur input_val)
 ```
 
 **C implementation:** [xpath.c:2804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2804)
@@ -49865,7 +49865,7 @@ XMLPUBFUN int xmlXPathNodeSetAddNs ( xmlNodeSet * cur , xmlNode * node , xmlNs *
 **Call shape [`xmlXPathNodeSetAddNs`](../document.lm2#L122357):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
+document.xpath\libxml2\xmlXPathNodeSetAddNs(input_cur input_node input_ns)
 ```
 
 **C implementation:** [xpath.c:2761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2761)
@@ -49898,7 +49898,7 @@ XMLPUBFUN int xmlXPathNodeSetAddUnique ( xmlNodeSet * cur , xmlNode * val )
 **Call shape [`xmlXPathNodeSetAddUnique`](../document.lm2#L122279):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
+document.xpath\libxml2\xmlXPathNodeSetAddUnique(input_cur input_val)
 ```
 
 **C implementation:** [xpath.c:2845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2845)
@@ -49931,7 +49931,7 @@ XMLPUBFUN int xmlXPathNodeSetContains ( xmlNodeSet * cur , xmlNode * val )
 **Call shape [`xmlXPathNodeSetContains`](../document.lm2#L122287):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
+document.xpath\libxml2\xmlXPathNodeSetContains(input_cur input_val)
 ```
 
 <details>
@@ -49970,7 +49970,7 @@ XMLPUBFUN xmlNodeSet * xmlXPathNodeSetCreate ( xmlNode * val )
 **Call shape [`xmlXPathNodeSetCreate`](../document.lm2#L123269):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetCreate(input_val)
+document.xpath\libxml2\xmlXPathNodeSetCreate(input_val)
 ```
 
 **C implementation:** [xpath.c:2667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2667)
@@ -50001,7 +50001,7 @@ XMLPUBFUN void xmlXPathNodeSetDel ( xmlNodeSet * cur , xmlNode * val )
 **Call shape [`xmlXPathNodeSetDel`](../document.lm2#L122298):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
+document.xpath\libxml2\xmlXPathNodeSetDel(input_cur input_val)
 ```
 
 **C implementation:** [xpath.c:3052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3052)
@@ -50031,7 +50031,7 @@ XMLPUBFUN void xmlXPathNodeSetFreeNs ( xmlNs * ns )
 **Call shape [`xmlXPathNodeSetFreeNs`](../document.lm2#L123469):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
+document.xpath\libxml2\xmlXPathNodeSetFreeNs(input_ns)
 ```
 
 <details>
@@ -50073,7 +50073,7 @@ XMLPUBFUN xmlNodeSet * xmlXPathNodeSetMerge ( xmlNodeSet * val1 , xmlNodeSet * v
 **Call shape [`xmlXPathNodeSetMerge`](../document.lm2#L123441):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
+document.xpath\libxml2\xmlXPathNodeSetMerge(input_val1 input_val2)
 ```
 
 <details>
@@ -50111,7 +50111,7 @@ XMLPUBFUN void xmlXPathNodeSetRemove ( xmlNodeSet * cur , int val )
 **Call shape [`xmlXPathNodeSetRemove`](../document.lm2#L122257):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
+document.xpath\libxml2\xmlXPathNodeSetRemove(input_cur input_val)
 ```
 
 **C implementation:** [xpath.c:3083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3083)
@@ -50141,7 +50141,7 @@ XMLPUBFUN void xmlXPathNodeSetSort ( xmlNodeSet * set )
 **Call shape [`xmlXPathNodeSetSort`](../document.lm2#L123428):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeSetSort(input_set)
+document.xpath\libxml2\xmlXPathNodeSetSort(input_set)
 ```
 
 **C implementation:** [xpath.c:2552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2552)
@@ -50176,7 +50176,7 @@ doesn't contain `node`
 **Call shape [`xmlXPathNodeTrailing`](../document.lm2#L122332):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
+document.xpath\libxml2\xmlXPathNodeTrailing(input_nodes input_node)
 ```
 
 **C implementation:** [xpath.c:3612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3612)
@@ -50211,7 +50211,7 @@ doesn't contain `node`
 **Call shape [`xmlXPathNodeTrailingSorted`](../document.lm2#L122341):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
+document.xpath\libxml2\xmlXPathNodeTrailingSorted(input_nodes input_node)
 ```
 
 **C implementation:** [xpath.c:3570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3570)
@@ -50242,7 +50242,7 @@ XMLPUBFUN void xmlXPathNormalizeFunction ( xmlXPathParserContext * ctxt , int na
 **Call shape [`xmlXPathNormalizeFunction`](../document.lm2#L122798):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathNormalizeFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7697)
@@ -50274,7 +50274,7 @@ XMLPUBFUN int xmlXPathNotEqualValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathNotEqualValues`](../document.lm2#L123635):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
+document.xpath\libxml2\xmlXPathNotEqualValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:5775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5775)
@@ -50305,7 +50305,7 @@ XMLPUBFUN void xmlXPathNotFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathNotFunction`](../document.lm2#L122806):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathNotFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7888)
@@ -50338,7 +50338,7 @@ XMLPUBFUN const xmlChar * xmlXPathNsLookup ( xmlXPathContext * ctxt , const xmlC
 **Call shape [`xmlXPathNsLookup`](../document.lm2#L122473):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
+document.xpath\libxml2\xmlXPathNsLookup(input_ctxt input_prefix)
 ```
 
 **C implementation:** [xpath.c:4005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4005)
@@ -50369,7 +50369,7 @@ XMLPUBFUN void xmlXPathNumberFunction ( xmlXPathParserContext * ctxt , int nargs
 **Call shape [`xmlXPathNumberFunction`](../document.lm2#L122813):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathNumberFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7987)
@@ -50401,7 +50401,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathObjectCopy ( xmlXPathObject * val )
 **Call shape [`xmlXPathObjectCopy`](../document.lm2#L123561):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathObjectCopy(input_val)
+document.xpath\libxml2\xmlXPathObjectCopy(input_val)
 ```
 
 **C implementation:** [xpath.c:4183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4183)
@@ -50434,7 +50434,7 @@ of error.
 **Call shape [`xmlXPathOrderDocElems`](../document.lm2#L123212):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathOrderDocElems(input_doc)
+document.xpath\libxml2\xmlXPathOrderDocElems(input_doc)
 ```
 
 <details>
@@ -50477,7 +50477,7 @@ XMLPUBFUN xmlChar * xmlXPathParseNCName ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathParseNCName`](../document.lm2#L123664):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathParseNCName(input_ctxt)
+document.xpath\libxml2\xmlXPathParseNCName(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:8147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8147)
@@ -50509,7 +50509,7 @@ XMLPUBFUN xmlChar * xmlXPathParseName ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathParseName`](../document.lm2#L123671):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathParseName(input_ctxt)
+document.xpath\libxml2\xmlXPathParseName(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:8199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8199)
@@ -50543,7 +50543,7 @@ the boolean
 **Call shape [`xmlXPathPopBoolean`](../document.lm2#L123642):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
+document.xpath\libxml2\xmlXPathPopBoolean(input_ctxt)
 ```
 
 <details>
@@ -50583,7 +50583,7 @@ XMLPUBFUN void * xmlXPathPopExternal ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathPopExternal`](../document.lm2#L123653):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPopExternal(input_ctxt)
+document.xpath\libxml2\xmlXPathPopExternal(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2151)
@@ -50615,7 +50615,7 @@ XMLPUBFUN xmlNodeSet * xmlXPathPopNodeSet ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathPopNodeSet`](../document.lm2#L123689):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
+document.xpath\libxml2\xmlXPathPopNodeSet(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:2123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-2123)
@@ -50647,7 +50647,7 @@ XMLPUBFUN double xmlXPathPopNumber ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathPopNumber`](../document.lm2#L123617):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPopNumber(input_ctxt)
+document.xpath\libxml2\xmlXPathPopNumber(input_ctxt)
 ```
 
 <a id="worked-capi_52e00a71d1694920"></a>
@@ -50657,7 +50657,7 @@ Measure how far the result of `xmlXPathPopNumber` lies from `reference`.
 
 ```lm2
 double:
-    observed := document\xpath\libxml2\xmlXPathPopNumber(ctxt)
+    observed := document.xpath\libxml2\xmlXPathPopNumber(ctxt)
     difference := observed - reference
 ```
 
@@ -50692,7 +50692,7 @@ XMLPUBFUN xmlChar * xmlXPathPopString ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathPopString`](../document.lm2#L123678):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPopString(input_ctxt)
+document.xpath\libxml2\xmlXPathPopString(input_ctxt)
 ```
 
 <a id="worked-capi_81f9709d689c93e5"></a>
@@ -50701,7 +50701,7 @@ document\xpath\libxml2\xmlXPathPopString(input_ctxt)
 Save the address returned by `xmlXPathPopString` and check it before accessing the data.
 
 ```lm2
-address :@document\xpath\libxml2\xmlChar document\xpath\libxml2\xmlXPathPopString(ctxt)
+address :@document.xpath\libxml2\xmlChar document.xpath\libxml2\xmlXPathPopString(ctxt)
 hasAddress :int (address != 0)
 ```
 
@@ -50735,7 +50735,7 @@ XMLPUBFUN void xmlXPathPositionFunction ( xmlXPathParserContext * ctxt , int nar
 **Call shape [`xmlXPathPositionFunction`](../document.lm2#L122822):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathPositionFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:6932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6932)
@@ -50763,7 +50763,7 @@ XMLPUBFUN void xmlXPathRegisterAllFunctions ( xmlXPathContext * ctxt )
 **Call shape [`xmlXPathRegisterAllFunctions`](../document.lm2#L123495):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
+document.xpath\libxml2\xmlXPathRegisterAllFunctions(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:12149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12149)
@@ -50797,7 +50797,7 @@ XMLPUBFUN int xmlXPathRegisterFunc ( xmlXPathContext * ctxt , const xmlChar * na
 **Call shape [`xmlXPathRegisterFunc`](../document.lm2#L122595):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
+document.xpath\libxml2\xmlXPathRegisterFunc(input_ctxt input_name input_f)
 ```
 
 **C implementation:** [xpath.c:3674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3674)
@@ -50829,7 +50829,7 @@ XMLPUBFUN void xmlXPathRegisterFuncLookup ( xmlXPathContext * ctxt , xmlXPathFun
 **Call shape [`xmlXPathRegisterFuncLookup`](../document.lm2#L122641):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
+document.xpath\libxml2\xmlXPathRegisterFuncLookup(input_ctxt input_f input_funcCtxt)
 ```
 
 <details>
@@ -50871,7 +50871,7 @@ XMLPUBFUN int xmlXPathRegisterFuncNS ( xmlXPathContext * ctxt , const xmlChar * 
 **Call shape [`xmlXPathRegisterFuncNS`](../document.lm2#L122563):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
+document.xpath\libxml2\xmlXPathRegisterFuncNS(input_ctxt input_name input_ns_uri input_f)
 ```
 
 **C implementation:** [xpath.c:3689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3689)
@@ -50905,7 +50905,7 @@ XMLPUBFUN int xmlXPathRegisterNs ( xmlXPathContext * ctxt , const xmlChar * pref
 **Call shape [`xmlXPathRegisterNs`](../document.lm2#L122529):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
+document.xpath\libxml2\xmlXPathRegisterNs(input_ctxt input_prefix input_ns_uri)
 ```
 
 <details>
@@ -50947,7 +50947,7 @@ XMLPUBFUN int xmlXPathRegisterVariable ( xmlXPathContext * ctxt , const xmlChar 
 **Call shape [`xmlXPathRegisterVariable`](../document.lm2#L122579):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
+document.xpath\libxml2\xmlXPathRegisterVariable(input_ctxt input_name input_value)
 ```
 
 **C implementation:** [xpath.c:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3831)
@@ -50979,7 +50979,7 @@ XMLPUBFUN void xmlXPathRegisterVariableLookup ( xmlXPathContext * ctxt , xmlXPat
 **Call shape [`xmlXPathRegisterVariableLookup`](../document.lm2#L122655):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
+document.xpath\libxml2\xmlXPathRegisterVariableLookup(input_ctxt input_f input_data)
 ```
 
 <details>
@@ -51021,7 +51021,7 @@ XMLPUBFUN int xmlXPathRegisterVariableNS ( xmlXPathContext * ctxt , const xmlCha
 **Call shape [`xmlXPathRegisterVariableNS`](../document.lm2#L122546):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
+document.xpath\libxml2\xmlXPathRegisterVariableNS(input_ctxt input_name input_ns_uri input_value)
 ```
 
 **C implementation:** [xpath.c:3847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3847)
@@ -51051,7 +51051,7 @@ XMLPUBFUN void xmlXPathRegisteredFuncsCleanup ( xmlXPathContext * ctxt )
 **Call shape [`xmlXPathRegisteredFuncsCleanup`](../document.lm2#L123501):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
+document.xpath\libxml2\xmlXPathRegisteredFuncsCleanup(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3807)
@@ -51081,7 +51081,7 @@ XMLPUBFUN void xmlXPathRegisteredNsCleanup ( xmlXPathContext * ctxt )
 **Call shape [`xmlXPathRegisteredNsCleanup`](../document.lm2#L123507):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
+document.xpath\libxml2\xmlXPathRegisteredNsCleanup(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:4033](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4033)
@@ -51111,7 +51111,7 @@ XMLPUBFUN void xmlXPathRegisteredVariablesCleanup ( xmlXPathContext * ctxt )
 **Call shape [`xmlXPathRegisteredVariablesCleanup`](../document.lm2#L123513):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
+document.xpath\libxml2\xmlXPathRegisteredVariablesCleanup(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3942)
@@ -51141,7 +51141,7 @@ XMLPUBFUN void xmlXPathRoot ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathRoot`](../document.lm2#L123741):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRoot(input_ctxt)
+document.xpath\libxml2\xmlXPathRoot(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:6887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6887)
@@ -51172,7 +51172,7 @@ XMLPUBFUN void xmlXPathRoundFunction ( xmlXPathParserContext * ctxt , int nargs 
 **Call shape [`xmlXPathRoundFunction`](../document.lm2#L122831):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathRoundFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:8103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8103)
@@ -51205,7 +51205,7 @@ XMLPUBFUN int xmlXPathSetContextNode ( xmlNode * node , xmlXPathContext * ctx )
 **Call shape [`xmlXPathSetContextNode`](../document.lm2#L122388):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
+document.xpath\libxml2\xmlXPathSetContextNode(input_node input_ctx)
 ```
 
 **C implementation:** [xpath.c:12098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-12098)
@@ -51237,7 +51237,7 @@ XMLPUBFUN void xmlXPathSetErrorHandler ( xmlXPathContext * ctxt , xmlStructuredE
 **Call shape [`xmlXPathSetErrorHandler`](../document.lm2#L122627):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
+document.xpath\libxml2\xmlXPathSetErrorHandler(input_ctxt input_handler input_context)
 ```
 
 <details>
@@ -51275,7 +51275,7 @@ XMLPUBFUN void xmlXPathStartsWithFunction ( xmlXPathParserContext * ctxt , int n
 **Call shape [`xmlXPathStartsWithFunction`](../document.lm2#L122839):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathStartsWithFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7467)
@@ -51307,7 +51307,7 @@ XMLPUBFUN double xmlXPathStringEvalNumber ( const xmlChar * str )
 **Call shape [`xmlXPathStringEvalNumber`](../document.lm2#L123144):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathStringEvalNumber(input_str)
+document.xpath\libxml2\xmlXPathStringEvalNumber(input_str)
 ```
 
 <a id="worked-capi_e6d7391c12d93fb8"></a>
@@ -51317,7 +51317,7 @@ Measure how far the result of `xmlXPathStringEvalNumber` lies from `reference`.
 
 ```lm2
 double:
-    observed := document\xpath\libxml2\xmlXPathStringEvalNumber(str)
+    observed := document.xpath\libxml2\xmlXPathStringEvalNumber(str)
     difference := observed - reference
 ```
 
@@ -51366,7 +51366,7 @@ XMLPUBFUN void xmlXPathStringFunction ( xmlXPathParserContext * ctxt , int nargs
 **Call shape [`xmlXPathStringFunction`](../document.lm2#L122849):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathStringFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -51411,7 +51411,7 @@ XMLPUBFUN void xmlXPathStringLengthFunction ( xmlXPathParserContext * ctxt , int
 **Call shape [`xmlXPathStringLengthFunction`](../document.lm2#L122858):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathStringLengthFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7350)
@@ -51441,7 +51441,7 @@ XMLPUBFUN void xmlXPathSubValues ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathSubValues`](../document.lm2#L123748):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSubValues(input_ctxt)
+document.xpath\libxml2\xmlXPathSubValues(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:6013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-6013)
@@ -51472,7 +51472,7 @@ XMLPUBFUN void xmlXPathSubstringAfterFunction ( xmlXPathParserContext * ctxt , i
 **Call shape [`xmlXPathSubstringAfterFunction`](../document.lm2#L122868):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathSubstringAfterFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7652)
@@ -51503,7 +51503,7 @@ XMLPUBFUN void xmlXPathSubstringBeforeFunction ( xmlXPathParserContext * ctxt , 
 **Call shape [`xmlXPathSubstringBeforeFunction`](../document.lm2#L122878):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathSubstringBeforeFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7607)
@@ -51534,7 +51534,7 @@ XMLPUBFUN void xmlXPathSubstringFunction ( xmlXPathParserContext * ctxt , int na
 **Call shape [`xmlXPathSubstringFunction`](../document.lm2#L122888):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathSubstringFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -51576,7 +51576,7 @@ XMLPUBFUN void xmlXPathSumFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathSumFunction`](../document.lm2#L122896):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathSumFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:8029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-8029)
@@ -51611,7 +51611,7 @@ an empty node-set if `nodes1` doesn't contain `nodes2`
 **Call shape [`xmlXPathTrailing`](../document.lm2#L123356):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathTrailing(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3648)
@@ -51646,7 +51646,7 @@ an empty node-set if `nodes1` doesn't contain `nodes2`
 **Call shape [`xmlXPathTrailingSorted`](../document.lm2#L123365):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
+document.xpath\libxml2\xmlXPathTrailingSorted(input_nodes1 input_nodes2)
 ```
 
 **C implementation:** [xpath.c:3628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3628)
@@ -51677,7 +51677,7 @@ XMLPUBFUN void xmlXPathTranslateFunction ( xmlXPathParserContext * ctxt , int na
 **Call shape [`xmlXPathTranslateFunction`](../document.lm2#L122905):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathTranslateFunction(input_ctxt input_nargs)
 ```
 
 <details>
@@ -51719,7 +51719,7 @@ XMLPUBFUN void xmlXPathTrueFunction ( xmlXPathParserContext * ctxt , int nargs )
 **Call shape [`xmlXPathTrueFunction`](../document.lm2#L122912):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
+document.xpath\libxml2\xmlXPathTrueFunction(input_ctxt input_nargs)
 ```
 
 **C implementation:** [xpath.c:7903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-7903)
@@ -51749,7 +51749,7 @@ XMLPUBFUN void xmlXPathValueFlipSign ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathValueFlipSign`](../document.lm2#L123755):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
+document.xpath\libxml2\xmlXPathValueFlipSign(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:5976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-5976)
@@ -51781,7 +51781,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathValuePop ( xmlXPathParserContext * ctxt )
 **Call shape [`xmlXPathValuePop`](../document.lm2#L123700):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathValuePop(input_ctxt)
+document.xpath\libxml2\xmlXPathValuePop(input_ctxt)
 ```
 
 **C implementation:** [xpath.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-1978)
@@ -51814,7 +51814,7 @@ XMLPUBFUN int xmlXPathValuePush ( xmlXPathParserContext * ctxt , xmlXPathObject 
 **Call shape [`xmlXPathValuePush`](../document.lm2#L123088):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
+document.xpath\libxml2\xmlXPathValuePush(input_ctxt input_value)
 ```
 
 <details>
@@ -51854,7 +51854,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathVariableLookup ( xmlXPathContext * ctxt , con
 **Call shape [`xmlXPathVariableLookup`](../document.lm2#L122446):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
+document.xpath\libxml2\xmlXPathVariableLookup(input_ctxt input_name)
 ```
 
 **C implementation:** [xpath.c:3891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3891)
@@ -51888,7 +51888,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathVariableLookupNS ( xmlXPathContext * ctxt , c
 **Call shape [`xmlXPathVariableLookupNS`](../document.lm2#L122501):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
+document.xpath\libxml2\xmlXPathVariableLookupNS(input_ctxt input_name input_ns_uri)
 ```
 
 **C implementation:** [xpath.c:3915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-3915)
@@ -51920,7 +51920,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathWrapCString ( char * val )
 **Call shape [`xmlXPathWrapCString`](../document.lm2#L123121):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathWrapCString(input_val)
+document.xpath\libxml2\xmlXPathWrapCString(input_val)
 ```
 
 **C implementation:** [xpath.c:4153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4153)
@@ -51952,7 +51952,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathWrapExternal ( void * val )
 **Call shape [`xmlXPathWrapExternal`](../document.lm2#L123109):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathWrapExternal(input_val)
+document.xpath\libxml2\xmlXPathWrapExternal(input_val)
 ```
 
 **C implementation:** [xpath.c:4164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-4164)
@@ -51984,7 +51984,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathWrapNodeSet ( xmlNodeSet * val )
 **Call shape [`xmlXPathWrapNodeSet`](../document.lm2#L123459):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathWrapNodeSet(input_val)
+document.xpath\libxml2\xmlXPathWrapNodeSet(input_val)
 ```
 
 <details>
@@ -52023,7 +52023,7 @@ XMLPUBFUN xmlXPathObject * xmlXPathWrapString ( xmlChar * val )
 **Call shape [`xmlXPathWrapString`](../document.lm2#L123200):**
 
 ```lm2
-document\xpath\libxml2\xmlXPathWrapString(input_val)
+document.xpath\libxml2\xmlXPathWrapString(input_val)
 ```
 
 <details>
@@ -52063,7 +52063,7 @@ XMLPUBFUN void xmlXPatherror ( xmlXPathParserContext * ctxt , const char * file 
 **Call shape [`xmlXPatherror`](../document.lm2#L122671):**
 
 ```lm2
-document\xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
+document.xpath\libxml2\xmlXPatherror(input_ctxt input_file input_line input_no)
 ```
 
 **C implementation:** [xpath.c:790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxpath.c&lang=en#line-790)
@@ -52097,7 +52097,7 @@ in case of error.
 **Call shape [`xmlXPtrEval`](../document.lm2#L107721):**
 
 ```lm2
-document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
+document.xml\libxml2\xmlXPtrEval(input_str input_ctx)
 ```
 
 <a id="worked-capi_25050b49d133e7b1"></a>
@@ -52106,7 +52106,7 @@ document\xml\libxml2\xmlXPtrEval(input_str input_ctx)
 Save the address returned by `xmlXPtrEval` and check it before accessing the data.
 
 ```lm2
-address :@document\xml\libxml2\xmlXPathObject document\xml\libxml2\xmlXPtrEval(str ctx)
+address :@document.xml\libxml2\xmlXPathObject document.xml\libxml2\xmlXPtrEval(str ctx)
 hasAddress :int (address != 0)
 ```
 
@@ -52151,7 +52151,7 @@ XML_DEPRECATED XMLPUBFUN xmlXPathContext * xmlXPtrNewContext ( xmlDoc * doc , xm
 **Call shape [`xmlXPtrNewContext`](../document.lm2#L109732):**
 
 ```lm2
-document\xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
+document.xml\libxml2\xmlXPtrNewContext(input_doc input_here input_origin)
 ```
 
 <details>

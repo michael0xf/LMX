@@ -9,10 +9,10 @@ Create a two-dimensional HDF5 dataspace with extents 2 × 3 and pass its identif
 
 ```lm2
 DataPoints:
-    space :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hssize_t
+    space :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hssize_t
     run:
-        return: document\hdf5\hdf5\H5Sget_simple_extent_npoints(space)
+        return: document.hdf5\hdf5\H5Sget_simple_extent_npoints(space)
 ```
 
 There are 6 positions. Their number depends on the shape regardless of the type of data stored.
@@ -77,7 +77,7 @@ H5_DLL herr_t H5Aclose ( hid_t attr_id )
 **Call shape [`H5Aclose`](../document.lm2#L41457):**
 
 ```lm2
-document\hdf5\hdf5\H5Aclose(input_attr_id)
+document.hdf5\hdf5\H5Aclose(input_attr_id)
 ```
 
 <details>
@@ -134,7 +134,7 @@ H5_DLL herr_t H5Aclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Aclose_async`](../document.lm2#L44483):**
 
 ```lm2
-document\hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
+document.hdf5\hdf5\H5Aclose_async(input_app_file input_app_func input_app_line input_attr_id input_es_id)
 ```
 
 <details>
@@ -181,7 +181,7 @@ H5_DLL hid_t H5Acreate1 ( hid_t loc_id , const char * name , hid_t type_id , hid
 **Call shape [`H5Acreate1`](../document.lm2#L49170):**
 
 ```lm2
-document\hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
+document.hdf5\hdf5\H5Acreate1(input_loc_id input_name input_type_id input_space_id input_acpl_id)
 ```
 
 <details>
@@ -269,7 +269,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Acreate2`](../document.lm2#L49215):**
 
 ```lm2
-document\hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
+document.hdf5\hdf5\H5Acreate2(input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id)
 ```
 
 <details>
@@ -365,7 +365,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Acreate_async`](../document.lm2#L44045):**
 
 ```lm2
-document\hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
+document.hdf5\hdf5\H5Acreate_async(input_app_file input_app_func input_app_line input_loc_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_es_id)
 ```
 
 <details>
@@ -411,7 +411,7 @@ H5_DLL hid_t H5Acreate_by_name ( hid_t loc_id , const char * obj_name , const ch
 **Call shape [`H5Acreate_by_name`](../document.lm2#L48414):**
 
 ```lm2
-document\hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
+document.hdf5\hdf5\H5Acreate_by_name(input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id)
 ```
 
 <details>
@@ -509,7 +509,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Acreate_by_name_async`](../document.lm2#L43797):**
 
 ```lm2
-document\hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Acreate_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_lapl_id input_es_id)
 ```
 
 <details>
@@ -549,7 +549,7 @@ H5_DLL herr_t H5Adelete ( hid_t loc_id , const char * attr_name )
 **Call shape [`H5Adelete`](../document.lm2#L46918):**
 
 ```lm2
-document\hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
+document.hdf5\hdf5\H5Adelete(input_loc_id input_attr_name)
 ```
 
 <details>
@@ -616,7 +616,7 @@ H5_DLL herr_t H5Adelete_by_idx ( hid_t loc_id , const char * obj_name , H5_index
 **Call shape [`H5Adelete_by_idx`](../document.lm2#L47484):**
 
 ```lm2
-document\hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
+document.hdf5\hdf5\H5Adelete_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_lapl_id)
 ```
 
 <details>
@@ -701,7 +701,7 @@ H5_DLL herr_t H5Adelete_by_name ( hid_t loc_id , const char * obj_name , const c
 **Call shape [`H5Adelete_by_name`](../document.lm2#L48354):**
 
 ```lm2
-document\hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
+document.hdf5\hdf5\H5Adelete_by_name(input_loc_id input_obj_name input_attr_name input_lapl_id)
 ```
 
 <details>
@@ -767,7 +767,7 @@ Failure:	Negative
 **Call shape [`H5Aexists`](../document.lm2#L47049):**
 
 ```lm2
-document\hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
+document.hdf5\hdf5\H5Aexists(input_obj_id input_attr_name)
 ```
 
 <details>
@@ -818,7 +818,7 @@ H5_DLL herr_t H5Aexists_async ( const char * app_file , const char * app_func , 
 **Call shape [`H5Aexists_async`](../document.lm2#L44437):**
 
 ```lm2
-document\hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
+document.hdf5\hdf5\H5Aexists_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_exists input_es_id)
 ```
 
 **C implementation:** [H5A.c:2443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2443)
@@ -858,7 +858,7 @@ Failure:	Negative
 **Call shape [`H5Aexists_by_name`](../document.lm2#L48373):**
 
 ```lm2
-document\hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
+document.hdf5\hdf5\H5Aexists_by_name(input_obj_id input_obj_name input_attr_name input_lapl_id)
 ```
 
 <details>
@@ -919,7 +919,7 @@ H5_DLL herr_t H5Aexists_by_name_async ( const char * app_file , const char * app
 **Call shape [`H5Aexists_by_name_async`](../document.lm2#L43852):**
 
 ```lm2
-document\hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Aexists_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_exists input_lapl_id input_es_id)
 ```
 
 **C implementation:** [H5A.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-2556)
@@ -951,7 +951,7 @@ H5_DLL hid_t H5Aget_create_plist ( hid_t attr_id )
 **Call shape [`H5Aget_create_plist`](../document.lm2#L41430):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_create_plist(input_attr_id)
+document.hdf5\hdf5\H5Aget_create_plist(input_attr_id)
 ```
 
 <details>
@@ -997,7 +997,7 @@ H5_DLL herr_t H5Aget_info ( hid_t attr_id , H5A_info_t * ainfo )
 **Call shape [`H5Aget_info`](../document.lm2#L51955):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
+document.hdf5\hdf5\H5Aget_info(input_attr_id input_ainfo)
 ```
 
 <details>
@@ -1042,7 +1042,7 @@ H5_DLL herr_t H5Aget_info_by_idx ( hid_t loc_id , const char * obj_name , H5_ind
 **Call shape [`H5Aget_info_by_idx`](../document.lm2#L47535):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
+document.hdf5\hdf5\H5Aget_info_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_ainfo input_lapl_id)
 ```
 
 <details>
@@ -1093,7 +1093,7 @@ H5_DLL herr_t H5Aget_info_by_name ( hid_t loc_id , const char * obj_name , const
 **Call shape [`H5Aget_info_by_name`](../document.lm2#L48480):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
+document.hdf5\hdf5\H5Aget_info_by_name(input_loc_id input_obj_name input_attr_name input_ainfo input_lapl_id)
 ```
 
 <details>
@@ -1140,7 +1140,7 @@ value.
 **Call shape [`H5Aget_name`](../document.lm2#L55070):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
+document.hdf5\hdf5\H5Aget_name(input_attr_id input_buf_size input_buf)
 ```
 
 <details>
@@ -1189,7 +1189,7 @@ otherwise, returns a negative value.
 **Call shape [`H5Aget_name_by_idx`](../document.lm2#L47800):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
+document.hdf5\hdf5\H5Aget_name_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_name input_size input_lapl_id)
 ```
 
 <details>
@@ -1238,7 +1238,7 @@ H5_DLL int H5Aget_num_attrs ( hid_t loc_id )
 **Call shape [`H5Aget_num_attrs`](../document.lm2#L42119):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
+document.hdf5\hdf5\H5Aget_num_attrs(input_loc_id)
 ```
 
 **C implementation:** [H5Adeprec.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Adeprec.c&lang=en#line-312)
@@ -1270,7 +1270,7 @@ H5_DLL hid_t H5Aget_space ( hid_t attr_id )
 **Call shape [`H5Aget_space`](../document.lm2#L41438):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_space(input_attr_id)
+document.hdf5\hdf5\H5Aget_space(input_attr_id)
 ```
 
 <details>
@@ -1319,7 +1319,7 @@ Failure:	Zero
 **Call shape [`H5Aget_storage_size`](../document.lm2#L41469):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_storage_size(input_attr_id)
+document.hdf5\hdf5\H5Aget_storage_size(input_attr_id)
 ```
 
 <a id="worked-capi_5356d9e14626f9b1"></a>
@@ -1329,10 +1329,10 @@ Collect the inputs of `H5Aget_storage_size` in one method description.
 
 ```lm2
 ReadH5AgetStorageSize:
-    attr_id :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hsize_t
+    attr_id :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hsize_t
     run:
-        return: document\hdf5\hdf5\H5Aget_storage_size(attr_id)
+        return: document.hdf5\hdf5\H5Aget_storage_size(attr_id)
 ```
 
 Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
@@ -1374,7 +1374,7 @@ H5_DLL hid_t H5Aget_type ( hid_t attr_id )
 **Call shape [`H5Aget_type`](../document.lm2#L41446):**
 
 ```lm2
-document\hdf5\hdf5\H5Aget_type(input_attr_id)
+document.hdf5\hdf5\H5Aget_type(input_attr_id)
 ```
 
 <details>
@@ -1422,7 +1422,7 @@ H5_DLL herr_t H5Aiterate1 ( hid_t loc_id , unsigned * idx , H5A_operator1_t op ,
 **Call shape [`H5Aiterate1`](../document.lm2#L54643):**
 
 ```lm2
-document\hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
+document.hdf5\hdf5\H5Aiterate1(input_loc_id input_idx input_op input_op_data)
 ```
 
 <details>
@@ -1478,7 +1478,7 @@ indicating short-circuit success.
 **Call shape [`H5Aiterate2`](../document.lm2#L46704):**
 
 ```lm2
-document\hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
+document.hdf5\hdf5\H5Aiterate2(input_loc_id input_idx_type input_order input_idx input_op input_op_data)
 ```
 
 <details>
@@ -1555,7 +1555,7 @@ indicating short-circuit success.
 **Call shape [`H5Aiterate_by_name`](../document.lm2#L47865):**
 
 ```lm2
-document\hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Aiterate_by_name(input_loc_id input_obj_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -1623,7 +1623,7 @@ H5_DLL hid_t H5Aopen ( hid_t obj_id , const char * attr_name , hid_t aapl_id )
 **Call shape [`H5Aopen`](../document.lm2#L48984):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
+document.hdf5\hdf5\H5Aopen(input_obj_id input_attr_name input_aapl_id)
 ```
 
 <details>
@@ -1702,7 +1702,7 @@ H5_DLL hid_t H5Aopen_async ( const char * app_file , const char * app_func , uns
 **Call shape [`H5Aopen_async`](../document.lm2#L44306):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
+document.hdf5\hdf5\H5Aopen_async(input_app_file input_app_func input_app_line input_obj_id input_attr_name input_aapl_id input_es_id)
 ```
 
 <details>
@@ -1750,7 +1750,7 @@ H5_DLL hid_t H5Aopen_by_idx ( hid_t loc_id , const char * obj_name , H5_index_t 
 **Call shape [`H5Aopen_by_idx`](../document.lm2#L47508):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
+document.hdf5\hdf5\H5Aopen_by_idx(input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id)
 ```
 
 <details>
@@ -1841,7 +1841,7 @@ H5_DLL hid_t H5Aopen_by_idx_async ( const char * app_file , const char * app_fun
 **Call shape [`H5Aopen_by_idx_async`](../document.lm2#L43764):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Aopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_idx_type input_order input_n input_aapl_id input_lapl_id input_es_id)
 ```
 
 <details>
@@ -1887,7 +1887,7 @@ H5_DLL hid_t H5Aopen_by_name ( hid_t loc_id , const char * obj_name , const char
 **Call shape [`H5Aopen_by_name`](../document.lm2#L48392):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
+document.hdf5\hdf5\H5Aopen_by_name(input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id)
 ```
 
 <details>
@@ -1973,7 +1973,7 @@ H5_DLL hid_t H5Aopen_by_name_async ( const char * app_file , const char * app_fu
 **Call shape [`H5Aopen_by_name_async`](../document.lm2#L43826):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Aopen_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_attr_name input_aapl_id input_lapl_id input_es_id)
 ```
 
 <details>
@@ -2018,7 +2018,7 @@ H5_DLL hid_t H5Aopen_idx ( hid_t loc_id , unsigned idx )
 **Call shape [`H5Aopen_idx`](../document.lm2#L55441):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
+document.hdf5\hdf5\H5Aopen_idx(input_loc_id input_idx)
 ```
 
 <details>
@@ -2083,7 +2083,7 @@ H5_DLL hid_t H5Aopen_name ( hid_t loc_id , const char * name )
 **Call shape [`H5Aopen_name`](../document.lm2#L46951):**
 
 ```lm2
-document\hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
+document.hdf5\hdf5\H5Aopen_name(input_loc_id input_name)
 ```
 
 <details>
@@ -2147,7 +2147,7 @@ H5_DLL herr_t H5Aread ( hid_t attr_id , hid_t type_id , void * buf )
 **Call shape [`H5Aread`](../document.lm2#L50861):**
 
 ```lm2
-document\hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
+document.hdf5\hdf5\H5Aread(input_attr_id input_type_id input_buf)
 ```
 
 <details>
@@ -2202,7 +2202,7 @@ H5_DLL herr_t H5Aread_async ( const char * app_file , const char * app_func , un
 **Call shape [`H5Aread_async`](../document.lm2#L44855):**
 
 ```lm2
-document\hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
+document.hdf5\hdf5\H5Aread_async(input_app_file input_app_func input_app_line input_attr_id input_dtype_id input_buf input_es_id)
 ```
 
 **C implementation:** [H5A.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1052)
@@ -2241,7 +2241,7 @@ Failure:    Negative
 **Call shape [`H5Arename`](../document.lm2#L47971):**
 
 ```lm2
-document\hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
+document.hdf5\hdf5\H5Arename(input_loc_id input_old_name input_new_name)
 ```
 
 <details>
@@ -2294,7 +2294,7 @@ H5_DLL herr_t H5Arename_async ( const char * app_file , const char * app_func , 
 **Call shape [`H5Arename_async`](../document.lm2#L43879):**
 
 ```lm2
-document\hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
+document.hdf5\hdf5\H5Arename_async(input_app_file input_app_func input_app_line input_loc_id input_old_name input_new_name input_es_id)
 ```
 
 **C implementation:** [H5A.c:1696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1696)
@@ -2333,7 +2333,7 @@ Failure:    Negative
 **Call shape [`H5Arename_by_name`](../document.lm2#L48045):**
 
 ```lm2
-document\hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
+document.hdf5\hdf5\H5Arename_by_name(input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id)
 ```
 
 <details>
@@ -2389,7 +2389,7 @@ H5_DLL herr_t H5Arename_by_name_async ( const char * app_file , const char * app
 **Call shape [`H5Arename_by_name_async`](../document.lm2#L43908):**
 
 ```lm2
-document\hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Arename_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_obj_name input_old_attr_name input_new_attr_name input_lapl_id input_es_id)
 ```
 
 **C implementation:** [H5A.c:1810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-1810)
@@ -2423,7 +2423,7 @@ H5_DLL herr_t H5Awrite ( hid_t attr_id , hid_t type_id , const void * buf )
 **Call shape [`H5Awrite`](../document.lm2#L50569):**
 
 ```lm2
-document\hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
+document.hdf5\hdf5\H5Awrite(input_attr_id input_type_id input_buf)
 ```
 
 <details>
@@ -2495,7 +2495,7 @@ H5_DLL herr_t H5Awrite_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Awrite_async`](../document.lm2#L44773):**
 
 ```lm2
-document\hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
+document.hdf5\hdf5\H5Awrite_async(input_app_file input_app_func input_app_line input_attr_id input_type_id input_buf input_es_id)
 ```
 
 **C implementation:** [H5A.c:946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5A.c&lang=en#line-946)
@@ -2536,7 +2536,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5DOappend`](../document.lm2#L51154):**
 
 ```lm2
-document\hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
+document.hdf5\hdf5\H5DOappend(input_dset_id input_dxpl_id input_axis input_extension input_memtype input_buf)
 ```
 
 <details>
@@ -2605,7 +2605,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5DOread_chunk`](../document.lm2#L50914):**
 
 ```lm2
-document\hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+document.hdf5\hdf5\H5DOread_chunk(input_dset_id input_dxpl_id input_offset input_filters input_buf)
 ```
 
 <details>
@@ -2693,7 +2693,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5DOwrite_chunk`](../document.lm2#L51107):**
 
 ```lm2
-document\hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+document.hdf5\hdf5\H5DOwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
 ```
 
 <details>
@@ -2800,7 +2800,7 @@ If DID is a Dimension Scale (A Dimension Scale cannot have scales)
 **Call shape [`H5DSattach_scale`](../document.lm2#L51052):**
 
 ```lm2
-document\hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
+document.hdf5\hdf5\H5DSattach_scale(input_did input_dsid input_idx)
 ```
 
 <details>
@@ -2871,7 +2871,7 @@ If so, the detach operation only deletes one of the associations, for DID.
 **Call shape [`H5DSdetach_scale`](../document.lm2#L51066):**
 
 ```lm2
-document\hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
+document.hdf5\hdf5\H5DSdetach_scale(input_did input_dsid input_idx)
 ```
 
 <details>
@@ -2933,7 +2933,7 @@ Negative if fail.
 **Call shape [`H5DSget_label`](../document.lm2#L55855):**
 
 ```lm2
-document\hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
+document.hdf5\hdf5\H5DSget_label(input_did input_idx input_label input_size)
 ```
 
 <details>
@@ -2993,7 +2993,7 @@ Failure: FAIL
 **Call shape [`H5DSget_num_scales`](../document.lm2#L55350):**
 
 ```lm2
-document\hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
+document.hdf5\hdf5\H5DSget_num_scales(input_did input_idx)
 ```
 
 <a id="worked-capi_7c70ae63a6457ee4"></a>
@@ -3003,11 +3003,11 @@ Collect the inputs of `H5DSget_num_scales` in one method description.
 
 ```lm2
 ReadH5DSgetNumScales:
-    did :document\hdf5\hdf5\hid_t
+    did :document.hdf5\hdf5\hid_t
     idx :uint
-    return: document\hdf5\hdf5\H5HL_DLL_int
+    return: document.hdf5\hdf5\H5HL_DLL_int
     run:
-        return: document\hdf5\hdf5\H5DSget_num_scales(did idx)
+        return: document.hdf5\hdf5\H5DSget_num_scales(did idx)
 ```
 
 Calling `run` yields a `H5HL_DLL_int` value that another method of the same input type can receive.
@@ -3058,7 +3058,7 @@ size of name if found, zero if not found,  Failure: FAIL
 **Call shape [`H5DSget_scale_name`](../document.lm2#L52948):**
 
 ```lm2
-document\hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
+document.hdf5\hdf5\H5DSget_scale_name(input_did input_name input_size)
 ```
 
 <details>
@@ -3134,7 +3134,7 @@ If DID is a Dimension Scale (A Dimension Scale cannot have scales)
 **Call shape [`H5DSis_attached`](../document.lm2#L51083):**
 
 ```lm2
-document\hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
+document.hdf5\hdf5\H5DSis_attached(input_did input_dsid input_idx)
 ```
 
 <details>
@@ -3188,7 +3188,7 @@ H5HL_DLL htri_t H5DSis_scale ( hid_t did )
 **Call shape [`H5DSis_scale`](../document.lm2#L41585):**
 
 ```lm2
-document\hdf5\hdf5\H5DSis_scale(input_did)
+document.hdf5\hdf5\H5DSis_scale(input_did)
 ```
 
 <details>
@@ -3235,7 +3235,7 @@ non-zero, or zero if all scales were processed.
 **Call shape [`H5DSiterate_scales`](../document.lm2#L55878):**
 
 ```lm2
-document\hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
+document.hdf5\hdf5\H5DSiterate_scales(input_did input_dim input_idx input_visitor input_visitor_data)
 ```
 
 <details>
@@ -3338,7 +3338,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5DSset_label`](../document.lm2#L55759):**
 
 ```lm2
-document\hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
+document.hdf5\hdf5\H5DSset_label(input_did input_idx input_label)
 ```
 
 <details>
@@ -3388,7 +3388,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5DSset_scale`](../document.lm2#L46872):**
 
 ```lm2
-document\hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
+document.hdf5\hdf5\H5DSset_scale(input_dsid input_dimname)
 ```
 
 <details>
@@ -3453,7 +3453,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5DSwith_new_ref`](../document.lm2#L53765):**
 
 ```lm2
-document\hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
+document.hdf5\hdf5\H5DSwith_new_ref(input_obj_id input_with_new_ref)
 ```
 
 <details>
@@ -3509,7 +3509,7 @@ Non-negative on success, negative on failure
 **Call shape [`H5Dchunk_iter`](../document.lm2#L50471):**
 
 ```lm2
-document\hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
+document.hdf5\hdf5\H5Dchunk_iter(input_dset_id input_dxpl_id input_cb input_op_data)
 ```
 
 <details>
@@ -3572,7 +3572,7 @@ H5_DLL herr_t H5Dclose ( hid_t dset_id )
 **Call shape [`H5Dclose`](../document.lm2#L41656):**
 
 ```lm2
-document\hdf5\hdf5\H5Dclose(input_dset_id)
+document.hdf5\hdf5\H5Dclose(input_dset_id)
 ```
 
 <details>
@@ -3619,7 +3619,7 @@ H5_DLL herr_t H5Dclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Dclose_async`](../document.lm2#L44504):**
 
 ```lm2
-document\hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+document.hdf5\hdf5\H5Dclose_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
 ```
 
 <details>
@@ -3675,7 +3675,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dcreate1`](../document.lm2#L49194):**
 
 ```lm2
-document\hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
+document.hdf5\hdf5\H5Dcreate1(input_loc_id input_name input_type_id input_space_id input_dcpl_id)
 ```
 
 <details>
@@ -3789,7 +3789,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dcreate2`](../document.lm2#L49289):**
 
 ```lm2
-document\hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
+document.hdf5\hdf5\H5Dcreate2(input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id)
 ```
 
 <details>
@@ -3890,7 +3890,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dcreate_anon`](../document.lm2#L42141):**
 
 ```lm2
-document\hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
+document.hdf5\hdf5\H5Dcreate_anon(input_loc_id input_type_id input_space_id input_dcpl_id input_dapl_id)
 ```
 
 <details>
@@ -3973,7 +3973,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dcreate_async`](../document.lm2#L43969):**
 
 ```lm2
-document\hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
+document.hdf5\hdf5\H5Dcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_space_id input_lcpl_id input_dcpl_id input_dapl_id input_es_id)
 ```
 
 <details>
@@ -4014,7 +4014,7 @@ H5_DLL herr_t H5Ddebug ( hid_t dset_id )
 **Call shape [`H5Ddebug`](../document.lm2#L41663):**
 
 ```lm2
-document\hdf5\hdf5\H5Ddebug(input_dset_id)
+document.hdf5\hdf5\H5Ddebug(input_dset_id)
 ```
 
 <details>
@@ -4064,7 +4064,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Dextend`](../document.lm2#L50342):**
 
 ```lm2
-document\hdf5\hdf5\H5Dextend(input_dset_id input_size)
+document.hdf5\hdf5\H5Dextend(input_dset_id input_size)
 ```
 
 <details>
@@ -4136,7 +4136,7 @@ H5_DLL herr_t H5Dfill ( const void * fill , hid_t fill_type_id , void * buf , hi
 **Call shape [`H5Dfill`](../document.lm2#L45387):**
 
 ```lm2
-document\hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
+document.hdf5\hdf5\H5Dfill(input_fill input_fill_type_id input_buf input_buf_type_id input_space_id)
 ```
 
 <details>
@@ -4215,7 +4215,7 @@ H5_DLL herr_t H5Dflush ( hid_t dset_id )
 **Call shape [`H5Dflush`](../document.lm2#L41671):**
 
 ```lm2
-document\hdf5\hdf5\H5Dflush(input_dset_id)
+document.hdf5\hdf5\H5Dflush(input_dset_id)
 ```
 
 <details>
@@ -4256,7 +4256,7 @@ H5_DLL herr_t H5Dformat_convert ( hid_t dset_id )
 **Call shape [`H5Dformat_convert`](../document.lm2#L41679):**
 
 ```lm2
-document\hdf5\hdf5\H5Dformat_convert(input_dset_id)
+document.hdf5\hdf5\H5Dformat_convert(input_dset_id)
 ```
 
 <details>
@@ -4306,7 +4306,7 @@ H5_DLL herr_t H5Dgather ( hid_t src_space_id , const void * src_buf , hid_t type
 **Call shape [`H5Dgather`](../document.lm2#L50378):**
 
 ```lm2
-document\hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
+document.hdf5\hdf5\H5Dgather(input_src_space_id input_src_buf input_type_id input_dst_buf_size input_dst_buf input_op input_op_data)
 ```
 
 <details>
@@ -4386,7 +4386,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dget_access_plist`](../document.lm2#L41608):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_access_plist(input_dset_id)
+document.hdf5\hdf5\H5Dget_access_plist(input_dset_id)
 ```
 
 <details>
@@ -4441,7 +4441,7 @@ H5_DLL herr_t H5Dget_chunk_index_type ( hid_t did , H5D_chunk_index_t * idx_type
 **Call shape [`H5Dget_chunk_index_type`](../document.lm2#L51983):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
+document.hdf5\hdf5\H5Dget_chunk_index_type(input_did input_idx_type)
 ```
 
 **C implementation:** [H5D.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-2177)
@@ -4479,7 +4479,7 @@ H5_DLL herr_t H5Dget_chunk_info ( hid_t dset_id , hid_t fspace_id , hsize_t chk_
 **Call shape [`H5Dget_chunk_info`](../document.lm2#L50827):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
+document.hdf5\hdf5\H5Dget_chunk_info(input_dset_id input_fspace_id input_chk_idx input_offset input_filter_mask input_addr input_size)
 ```
 
 <details>
@@ -4543,7 +4543,7 @@ H5_DLL herr_t H5Dget_chunk_info_by_coord ( hid_t dset_id , const hsize_t * offse
 **Call shape [`H5Dget_chunk_info_by_coord`](../document.lm2#L53266):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
+document.hdf5\hdf5\H5Dget_chunk_info_by_coord(input_dset_id input_offset input_filter_mask input_addr input_size)
 ```
 
 <details>
@@ -4595,7 +4595,7 @@ H5_DLL herr_t H5Dget_chunk_storage_size ( hid_t dset_id , const hsize_t * offset
 **Call shape [`H5Dget_chunk_storage_size`](../document.lm2#L53244):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
+document.hdf5\hdf5\H5Dget_chunk_storage_size(input_dset_id input_offset input_chunk_bytes)
 ```
 
 <details>
@@ -4640,7 +4640,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dget_create_plist`](../document.lm2#L41616):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_create_plist(input_dset_id)
+document.hdf5\hdf5\H5Dget_create_plist(input_dset_id)
 ```
 
 <details>
@@ -4681,7 +4681,7 @@ H5_DLL herr_t H5Dget_num_chunks ( hid_t dset_id , hid_t fspace_id , hsize_t * nc
 **Call shape [`H5Dget_num_chunks`](../document.lm2#L50977):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
+document.hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks)
 ```
 
 <a id="worked-capi_b4f86ceac6ec246b"></a>
@@ -4690,7 +4690,7 @@ document\hdf5\hdf5\H5Dget_num_chunks(input_dset_id input_fspace_id input_nchunks
 Check the HDF5 status after `H5Dget_num_chunks`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dget_num_chunks(dset_id fspace_id nchunks)
 failed :int (status < 0)
 ```
 
@@ -4746,7 +4746,7 @@ Failure:    HADDR_UNDEF (can also be a valid return value!)
 **Call shape [`H5Dget_offset`](../document.lm2#L41644):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_offset(input_dset_id)
+document.hdf5\hdf5\H5Dget_offset(input_dset_id)
 ```
 
 <details>
@@ -4791,7 +4791,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dget_space`](../document.lm2#L41624):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_space(input_dset_id)
+document.hdf5\hdf5\H5Dget_space(input_dset_id)
 ```
 
 <details>
@@ -4840,7 +4840,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dget_space_async`](../document.lm2#L44525):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
+document.hdf5\hdf5\H5Dget_space_async(input_app_file input_app_func input_app_line input_dset_id input_es_id)
 ```
 
 <details>
@@ -4880,7 +4880,7 @@ H5_DLL herr_t H5Dget_space_status ( hid_t dset_id , H5D_space_status_t * allocat
 **Call shape [`H5Dget_space_status`](../document.lm2#L52078):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
+document.hdf5\hdf5\H5Dget_space_status(input_dset_id input_allocation)
 ```
 
 <details>
@@ -4940,7 +4940,7 @@ Failure:    Zero
 **Call shape [`H5Dget_storage_size`](../document.lm2#L41702):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_storage_size(input_dset_id)
+document.hdf5\hdf5\H5Dget_storage_size(input_dset_id)
 ```
 
 <a id="worked-capi_08a1add6458fb598"></a>
@@ -4950,10 +4950,10 @@ Collect the inputs of `H5Dget_storage_size` in one method description.
 
 ```lm2
 ReadH5DgetStorageSize:
-    dset_id :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hsize_t
+    dset_id :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hsize_t
     run:
-        return: document\hdf5\hdf5\H5Dget_storage_size(dset_id)
+        return: document.hdf5\hdf5\H5Dget_storage_size(dset_id)
 ```
 
 Calling `run` yields a `hsize_t` value that another method of the same input type can receive.
@@ -5020,7 +5020,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dget_type`](../document.lm2#L41632):**
 
 ```lm2
-document\hdf5\hdf5\H5Dget_type(input_dset_id)
+document.hdf5\hdf5\H5Dget_type(input_dset_id)
 ```
 
 <details>
@@ -5073,7 +5073,7 @@ negative value.
 **Call shape [`H5Diterate`](../document.lm2#L56970):**
 
 ```lm2
-document\hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
+document.hdf5\hdf5\H5Diterate(input_buf input_type_id input_space_id input_op input_operator_data)
 ```
 
 <details>
@@ -5179,7 +5179,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dopen1`](../document.lm2#L46964):**
 
 ```lm2
-document\hdf5\hdf5\H5Dopen1(input_loc_id input_name)
+document.hdf5\hdf5\H5Dopen1(input_loc_id input_name)
 ```
 
 <details>
@@ -5241,7 +5241,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dopen2`](../document.lm2#L48828):**
 
 ```lm2
-document\hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
+document.hdf5\hdf5\H5Dopen2(input_loc_id input_name input_dapl_id)
 ```
 
 <details>
@@ -5305,7 +5305,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Dopen_async`](../document.lm2#L44154):**
 
 ```lm2
-document\hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
+document.hdf5\hdf5\H5Dopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_dapl_id input_es_id)
 ```
 
 <details>
@@ -5349,7 +5349,7 @@ H5_DLL herr_t H5Dread ( hid_t dset_id , hid_t mem_type_id , hid_t mem_space_id ,
 **Call shape [`H5Dread`](../document.lm2#L50746):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+document.hdf5\hdf5\H5Dread(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
 ```
 
 <details>
@@ -5486,7 +5486,7 @@ H5_DLL herr_t H5Dread_async ( const char * app_file , const char * app_func , un
 **Call shape [`H5Dread_async`](../document.lm2#L44834):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+document.hdf5\hdf5\H5Dread_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
 ```
 
 **C implementation:** [H5D.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1067)
@@ -5524,7 +5524,7 @@ H5_DLL herr_t H5Dread_chunk1 ( hid_t dset_id , hid_t dxpl_id , const hsize_t * o
 **Call shape [`H5Dread_chunk1`](../document.lm2#L50935):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
+document.hdf5\hdf5\H5Dread_chunk1(input_dset_id input_dxpl_id input_offset input_filters input_buf)
 ```
 
 <details>
@@ -5607,7 +5607,7 @@ H5_DLL herr_t H5Dread_chunk2 ( hid_t dset_id , hid_t dxpl_id , const hsize_t * o
 **Call shape [`H5Dread_chunk2`](../document.lm2#L50959):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
+document.hdf5\hdf5\H5Dread_chunk2(input_dset_id input_dxpl_id input_offset input_filters input_buf input_buf_size)
 ```
 
 <details>
@@ -5688,7 +5688,7 @@ H5_DLL herr_t H5Dread_multi ( size_t count , hid_t dset_id [ ] , hid_t mem_type_
 **Call shape [`H5Dread_multi`](../document.lm2#L58067):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+document.hdf5\hdf5\H5Dread_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
 ```
 
 <details>
@@ -5751,7 +5751,7 @@ H5_DLL herr_t H5Dread_multi_async ( const char * app_file , const char * app_fun
 **Call shape [`H5Dread_multi_async`](../document.lm2#L45092):**
 
 ```lm2
-document\hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+document.hdf5\hdf5\H5Dread_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
 ```
 
 **C implementation:** [H5D.c:1139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5D.c&lang=en#line-1139)
@@ -5785,7 +5785,7 @@ H5_DLL herr_t H5Drefresh ( hid_t dset_id )
 **Call shape [`H5Drefresh`](../document.lm2#L41687):**
 
 ```lm2
-document\hdf5\hdf5\H5Drefresh(input_dset_id)
+document.hdf5\hdf5\H5Drefresh(input_dset_id)
 ```
 
 <details>
@@ -5828,7 +5828,7 @@ H5_DLL herr_t H5Dscatter ( H5D_scatter_func_t op , void * op_data , hid_t type_i
 **Call shape [`H5Dscatter`](../document.lm2#L43146):**
 
 ```lm2
-document\hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
+document.hdf5\hdf5\H5Dscatter(input_op input_op_data input_type_id input_dst_space_id input_dst_buf)
 ```
 
 <details>
@@ -5886,7 +5886,7 @@ Non-negative on success, negative on failure
 **Call shape [`H5Dset_extent`](../document.lm2#L50352):**
 
 ```lm2
-document\hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
+document.hdf5\hdf5\H5Dset_extent(input_dset_id input_size)
 ```
 
 <details>
@@ -5981,7 +5981,7 @@ H5_DLL herr_t H5Dset_extent_async ( const char * app_file , const char * app_fun
 **Call shape [`H5Dset_extent_async`](../document.lm2#L44462):**
 
 ```lm2
-document\hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
+document.hdf5\hdf5\H5Dset_extent_async(input_app_file input_app_func input_app_line input_dset_id input_size input_es_id)
 ```
 
 <details>
@@ -6023,7 +6023,7 @@ H5_DLL herr_t H5Dvlen_get_buf_size ( hid_t dset_id , hid_t type_id , hid_t space
 **Call shape [`H5Dvlen_get_buf_size`](../document.lm2#L50801):**
 
 ```lm2
-document\hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
+document.hdf5\hdf5\H5Dvlen_get_buf_size(input_dset_id input_type_id input_space_id input_size)
 ```
 
 <details>
@@ -6071,7 +6071,7 @@ Non-negative on success, negative on failure
 **Call shape [`H5Dvlen_reclaim`](../document.lm2#L50764):**
 
 ```lm2
-document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
+document.hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id input_buf)
 ```
 
 <a id="worked-capi_311b16c29a2c052b"></a>
@@ -6080,7 +6080,7 @@ document\hdf5\hdf5\H5Dvlen_reclaim(input_type_id input_space_id input_dxpl_id in
 Check the HDF5 status after `H5Dvlen_reclaim`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Dvlen_reclaim(type_id space_id dxpl_id buf)
 failed :int (status < 0)
 ```
 
@@ -6154,7 +6154,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Dwrite`](../document.lm2#L50725):**
 
 ```lm2
-document\hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+document.hdf5\hdf5\H5Dwrite(input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
 ```
 
 <details>
@@ -6333,25 +6333,25 @@ include: "../bindings/extensions/scientific_formats_hdf5.lm2"
 Hdf5Dataset:
     return: int
     run:
-        dimensions :[1]document\hdf5\hdf5\hsize_t [3]
+        dimensions :[1]document.hdf5\hdf5\hsize_t [3]
         [3]int:
             input := [2, 4, 8]
             output
-        file :document\hdf5\hdf5\hid_t document\hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        file :document.hdf5\hdf5\hid_t document.hdf5\H5Fcreate("samples.h5", Hdf5Native\H5F_ACC_TRUNC(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(file >= 0)
-        space :document\hdf5\hdf5\hid_t document\hdf5\H5Screate_simple(1, @dimensions[0], 0)
+        space :document.hdf5\hdf5\hid_t document.hdf5\H5Screate_simple(1, @dimensions[0], 0)
         Standard\assert(space >= 0)
-        dataset :document\hdf5\hdf5\hid_t document\hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
+        dataset :document.hdf5\hdf5\hid_t document.hdf5\H5Dcreate2(file, "samples", Hdf5Native\H5T_STD_I32LE(), space, Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(dataset >= 0)
-        Standard\assert(document\hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
-        Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Sclose(space) >= 0 && document\hdf5\H5Fclose(file) >= 0)
-        file := document\hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
+        Standard\assert(document.hdf5\H5Dwrite(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @input[0]) >= 0)
+        Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Sclose(space) >= 0 && document.hdf5\H5Fclose(file) >= 0)
+        file := document.hdf5\H5Fopen("samples.h5", Hdf5Native\H5F_ACC_RDONLY(), Hdf5Native\H5P_DEFAULT())
         Standard\assert(file >= 0)
-        dataset := document\hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
+        dataset := document.hdf5\H5Dopen2(file, "samples", Hdf5Native\H5P_DEFAULT())
         Standard\assert(dataset >= 0)
-        Standard\assert(document\hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
+        Standard\assert(document.hdf5\H5Dread(dataset, Hdf5Native\H5T_NATIVE_INT(), Hdf5Native\H5S_ALL(), Hdf5Native\H5S_ALL(), Hdf5Native\H5P_DEFAULT(), @output[0]) >= 0)
         Standard\assert(Standard\memcmp(@input[0], @output[0], 3 * sizeof(input[0])) = 0)
-        Standard\assert(document\hdf5\H5Dclose(dataset) >= 0 && document\hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
+        Standard\assert(document.hdf5\H5Dclose(dataset) >= 0 && document.hdf5\H5Fclose(file) >= 0 && Standard\remove("samples.h5") = 0)
         Standard\puts("HDF5 samples: 2, 4, 8")
         return: 0
 ```
@@ -6394,7 +6394,7 @@ H5_DLL herr_t H5Dwrite_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Dwrite_async`](../document.lm2#L44805):**
 
 ```lm2
-document\hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+document.hdf5\hdf5\H5Dwrite_async(input_app_file input_app_func input_app_line input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
 ```
 
 <details>
@@ -6442,7 +6442,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Dwrite_chunk`](../document.lm2#L51130):**
 
 ```lm2
-document\hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
+document.hdf5\hdf5\H5Dwrite_chunk(input_dset_id input_dxpl_id input_filters input_offset input_data_size input_buf)
 ```
 
 <details>
@@ -6545,7 +6545,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Dwrite_multi`](../document.lm2#L58043):**
 
 ```lm2
-document\hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
+document.hdf5\hdf5\H5Dwrite_multi(input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf)
 ```
 
 <details>
@@ -6619,7 +6619,7 @@ H5_DLL herr_t H5Dwrite_multi_async ( const char * app_file , const char * app_fu
 **Call shape [`H5Dwrite_multi_async`](../document.lm2#L45127):**
 
 ```lm2
-document\hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
+document.hdf5\hdf5\H5Dwrite_multi_async(input_app_file input_app_func input_app_line input_count input_dset_id input_mem_type_id input_mem_space_id input_file_space_id input_dxpl_id input_buf input_es_id)
 ```
 
 <details>
@@ -6661,7 +6661,7 @@ H5_DLL herr_t H5EScancel ( hid_t es_id , size_t * num_not_canceled , bool * err_
 **Call shape [`H5EScancel`](../document.lm2#L54154):**
 
 ```lm2
-document\hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
+document.hdf5\hdf5\H5EScancel(input_es_id input_num_not_canceled input_err_occurred)
 ```
 
 <details>
@@ -6702,7 +6702,7 @@ H5_DLL herr_t H5ESclose ( hid_t es_id )
 **Call shape [`H5ESclose`](../document.lm2#L41784):**
 
 ```lm2
-document\hdf5\hdf5\H5ESclose(input_es_id)
+document.hdf5\hdf5\H5ESclose(input_es_id)
 ```
 
 <details>
@@ -6746,7 +6746,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5EScreate`](../document.lm2#L58268):**
 
 ```lm2
-document\hdf5\hdf5\H5EScreate()
+document.hdf5\hdf5\H5EScreate()
 ```
 
 <details>
@@ -6790,7 +6790,7 @@ SUCCEED / FAIL
 **Call shape [`H5ESfree_err_info`](../document.lm2#L58018):**
 
 ```lm2
-document\hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
+document.hdf5\hdf5\H5ESfree_err_info(input_num_err_info input_err_info)
 ```
 
 <details>
@@ -6832,7 +6832,7 @@ H5_DLL herr_t H5ESget_count ( hid_t es_id , size_t * count )
 **Call shape [`H5ESget_count`](../document.lm2#L54059):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_count(input_es_id input_count)
+document.hdf5\hdf5\H5ESget_count(input_es_id input_count)
 ```
 
 <details>
@@ -6872,7 +6872,7 @@ H5_DLL herr_t H5ESget_err_count ( hid_t es_id , size_t * num_errs )
 **Call shape [`H5ESget_err_count`](../document.lm2#L54072):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
+document.hdf5\hdf5\H5ESget_err_count(input_es_id input_num_errs)
 ```
 
 <details>
@@ -6917,7 +6917,7 @@ H5_DLL herr_t H5ESget_err_info ( hid_t es_id , size_t num_err_info , H5ES_err_in
 **Call shape [`H5ESget_err_info`](../document.lm2#L54957):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
+document.hdf5\hdf5\H5ESget_err_info(input_es_id input_num_err_info input_err_info input_err_cleared)
 ```
 
 <details>
@@ -6961,7 +6961,7 @@ H5_DLL herr_t H5ESget_err_status ( hid_t es_id , bool * err_occurred )
 **Call shape [`H5ESget_err_status`](../document.lm2#L53689):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
+document.hdf5\hdf5\H5ESget_err_status(input_es_id input_err_occurred)
 ```
 
 <details>
@@ -7001,7 +7001,7 @@ H5_DLL herr_t H5ESget_op_counter ( hid_t es_id , uint64_t * counter )
 **Call shape [`H5ESget_op_counter`](../document.lm2#L54594):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
+document.hdf5\hdf5\H5ESget_op_counter(input_es_id input_counter)
 ```
 
 <details>
@@ -7047,7 +7047,7 @@ H5_DLL herr_t H5ESget_requests ( hid_t es_id , H5_iter_order_t order , hid_t * c
 **Call shape [`H5ESget_requests`](../document.lm2#L46782):**
 
 ```lm2
-document\hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
+document.hdf5\hdf5\H5ESget_requests(input_es_id input_order input_connector_ids input_requests input_array_len input_count)
 ```
 
 **C implementation:** [H5ES.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5ES.c&lang=en#line-235)
@@ -7083,7 +7083,7 @@ H5_DLL herr_t H5ESinsert_request ( hid_t es_id , hid_t connector_id , void * req
 **Call shape [`H5ESinsert_request`](../document.lm2#L50875):**
 
 ```lm2
-document\hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
+document.hdf5\hdf5\H5ESinsert_request(input_es_id input_connector_id input_request)
 ```
 
 <details>
@@ -7131,7 +7131,7 @@ SUCCEED / FAIL
 **Call shape [`H5ESregister_complete_func`](../document.lm2#L45556):**
 
 ```lm2
-document\hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
+document.hdf5\hdf5\H5ESregister_complete_func(input_es_id input_func input_ctx)
 ```
 
 <details>
@@ -7187,7 +7187,7 @@ SUCCEED / FAIL
 **Call shape [`H5ESregister_insert_func`](../document.lm2#L45573):**
 
 ```lm2
-document\hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
+document.hdf5\hdf5\H5ESregister_insert_func(input_es_id input_func input_ctx)
 ```
 
 <details>
@@ -7240,7 +7240,7 @@ H5_DLL herr_t H5ESwait ( hid_t es_id , uint64_t timeout , size_t * num_in_progre
 **Call shape [`H5ESwait`](../document.lm2#L55693):**
 
 ```lm2
-document\hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
+document.hdf5\hdf5\H5ESwait(input_es_id input_timeout input_num_in_progress input_err_occurred)
 ```
 
 <details>
@@ -7298,7 +7298,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Eappend_stack`](../document.lm2#L50845):**
 
 ```lm2
-document\hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
+document.hdf5\hdf5\H5Eappend_stack(input_dst_stack_id input_src_stack_id input_close_source_stack)
 ```
 
 <details>
@@ -7348,7 +7348,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Eauto_is_v2`](../document.lm2#L54344):**
 
 ```lm2
-document\hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
+document.hdf5\hdf5\H5Eauto_is_v2(input_err_stack input_is_stack)
 ```
 
 <details>
@@ -7398,7 +7398,7 @@ H5_DLL herr_t H5Eclear1 ( void )
 **Call shape [`H5Eclear1`](../document.lm2#L58225):**
 
 ```lm2
-document\hdf5\hdf5\H5Eclear1()
+document.hdf5\hdf5\H5Eclear1()
 ```
 
 <details>
@@ -7440,7 +7440,7 @@ H5_DLL herr_t H5Eclear2 ( hid_t err_stack )
 **Call shape [`H5Eclear2`](../document.lm2#L41761):**
 
 ```lm2
-document\hdf5\hdf5\H5Eclear2(input_err_stack)
+document.hdf5\hdf5\H5Eclear2(input_err_stack)
 ```
 
 <details>
@@ -7495,7 +7495,7 @@ SUCCEED/FAIL
 **Call shape [`H5Eclose_msg`](../document.lm2#L41736):**
 
 ```lm2
-document\hdf5\hdf5\H5Eclose_msg(input_err_id)
+document.hdf5\hdf5\H5Eclose_msg(input_err_id)
 ```
 
 <details>
@@ -7541,7 +7541,7 @@ H5_DLL herr_t H5Eclose_stack ( hid_t stack_id )
 **Call shape [`H5Eclose_stack`](../document.lm2#L42745):**
 
 ```lm2
-document\hdf5\hdf5\H5Eclose_stack(input_stack_id)
+document.hdf5\hdf5\H5Eclose_stack(input_stack_id)
 ```
 
 <details>
@@ -7587,7 +7587,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Ecreate_msg`](../document.lm2#L45632):**
 
 ```lm2
-document\hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
+document.hdf5\hdf5\H5Ecreate_msg(input_cls input_msg_type input_msg)
 ```
 
 <details>
@@ -7635,7 +7635,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Ecreate_stack`](../document.lm2#L58276):**
 
 ```lm2
-document\hdf5\hdf5\H5Ecreate_stack()
+document.hdf5\hdf5\H5Ecreate_stack()
 ```
 
 <details>
@@ -7675,7 +7675,7 @@ H5_DLL herr_t H5Eget_auto1 ( H5E_auto1_t * func , void * * client_data )
 **Call shape [`H5Eget_auto1`](../document.lm2#L56146):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
+document.hdf5\hdf5\H5Eget_auto1(input_func input_client_data)
 ```
 
 <details>
@@ -7740,7 +7740,7 @@ H5_DLL herr_t H5Eget_auto2 ( hid_t estack_id , H5E_auto2_t * func , void * * cli
 **Call shape [`H5Eget_auto2`](../document.lm2#L52110):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
+document.hdf5\hdf5\H5Eget_auto2(input_estack_id input_func input_client_data)
 ```
 
 <details>
@@ -7805,7 +7805,7 @@ H5_DLL ssize_t H5Eget_class_name ( hid_t class_id , char * name , size_t size )
 **Call shape [`H5Eget_class_name`](../document.lm2#L52901):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
+document.hdf5\hdf5\H5Eget_class_name(input_class_id input_name input_size)
 ```
 
 <details>
@@ -7849,7 +7849,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Eget_current_stack`](../document.lm2#L58284):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_current_stack()
+document.hdf5\hdf5\H5Eget_current_stack()
 ```
 
 <details>
@@ -7894,7 +7894,7 @@ Failure:    NULL
 **Call shape [`H5Eget_major`](../document.lm2#L41091):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_major(input_maj)
+document.hdf5\hdf5\H5Eget_major(input_maj)
 ```
 
 <details>
@@ -7949,7 +7949,7 @@ Failure:    NULL
 **Call shape [`H5Eget_minor`](../document.lm2#L41105):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_minor(input_min)
+document.hdf5\hdf5\H5Eget_minor(input_min)
 ```
 
 <details>
@@ -8005,7 +8005,7 @@ returns a negative value.
 **Call shape [`H5Eget_msg`](../document.lm2#L52131):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
+document.hdf5\hdf5\H5Eget_msg(input_msg_id input_type input_msg input_size)
 ```
 
 <details>
@@ -8047,7 +8047,7 @@ Failure:    -1
 **Call shape [`H5Eget_num`](../document.lm2#L41773):**
 
 ```lm2
-document\hdf5\hdf5\H5Eget_num(input_error_stack_id)
+document.hdf5\hdf5\H5Eget_num(input_error_stack_id)
 ```
 
 <a id="worked-capi_0c78f8eda4e94572"></a>
@@ -8057,10 +8057,10 @@ Collect the inputs of `H5Eget_num` in one method description.
 
 ```lm2
 ReadH5EgetNum:
-    error_stack_id :document\hdf5\hdf5\hid_t
+    error_stack_id :document.hdf5\hdf5\hid_t
     return: native_ssize_t
     run:
-        return: document\hdf5\hdf5\H5Eget_num(error_stack_id)
+        return: document.hdf5\hdf5\H5Eget_num(error_stack_id)
 ```
 
 Calling `run` yields a `native_ssize_t` value that another method of the same input type can receive.
@@ -8106,7 +8106,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Eis_paused`](../document.lm2#L53868):**
 
 ```lm2
-document\hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
+document.hdf5\hdf5\H5Eis_paused(input_stack_id input_is_paused)
 ```
 
 <details>
@@ -8161,7 +8161,7 @@ H5_DLL herr_t H5Epause_stack ( hid_t stack_id )
 **Call shape [`H5Epause_stack`](../document.lm2#L42753):**
 
 ```lm2
-document\hdf5\hdf5\H5Epause_stack(input_stack_id)
+document.hdf5\hdf5\H5Epause_stack(input_stack_id)
 ```
 
 <details>
@@ -8205,7 +8205,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Epop`](../document.lm2#L54814):**
 
 ```lm2
-document\hdf5\hdf5\H5Epop(input_err_stack input_count)
+document.hdf5\hdf5\H5Epop(input_err_stack input_count)
 ```
 
 <details>
@@ -8259,7 +8259,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Eprint1`](../document.lm2#L58346):**
 
 ```lm2
-document\hdf5\hdf5\H5Eprint1(input_stream)
+document.hdf5\hdf5\H5Eprint1(input_stream)
 ```
 
 <details>
@@ -8321,7 +8321,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Eprint2`](../document.lm2#L51872):**
 
 ```lm2
-document\hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
+document.hdf5\hdf5\H5Eprint2(input_err_stack input_stream)
 ```
 
 <details>
@@ -8388,7 +8388,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Epush1`](../document.lm2#L43497):**
 
 ```lm2
-document\hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
+document.hdf5\hdf5\H5Epush1(input_file input_func input_line input_maj input_min input_str)
 ```
 
 <details>
@@ -8499,7 +8499,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Eregister_class`](../document.lm2#L41287):**
 
 ```lm2
-document\hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
+document.hdf5\hdf5\H5Eregister_class(input_cls_name input_lib_name input_version)
 ```
 
 <details>
@@ -8545,7 +8545,7 @@ H5_DLL herr_t H5Eresume_stack ( hid_t stack_id )
 **Call shape [`H5Eresume_stack`](../document.lm2#L42761):**
 
 ```lm2
-document\hdf5\hdf5\H5Eresume_stack(input_stack_id)
+document.hdf5\hdf5\H5Eresume_stack(input_stack_id)
 ```
 
 <details>
@@ -8589,7 +8589,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Eset_auto1`](../document.lm2#L43163):**
 
 ```lm2
-document\hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
+document.hdf5\hdf5\H5Eset_auto1(input_func input_client_data)
 ```
 
 <details>
@@ -8664,7 +8664,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Eset_auto2`](../document.lm2#L45592):**
 
 ```lm2
-document\hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
+document.hdf5\hdf5\H5Eset_auto2(input_estack_id input_func input_client_data)
 ```
 
 <details>
@@ -8738,7 +8738,7 @@ H5_DLL herr_t H5Eset_current_stack ( hid_t err_stack_id )
 **Call shape [`H5Eset_current_stack`](../document.lm2#L41748):**
 
 ```lm2
-document\hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
+document.hdf5\hdf5\H5Eset_current_stack(input_err_stack_id)
 ```
 
 <details>
@@ -8782,7 +8782,7 @@ Non-negative value on success/Negative on failure
 **Call shape [`H5Eunregister_class`](../document.lm2#L41516):**
 
 ```lm2
-document\hdf5\hdf5\H5Eunregister_class(input_class_id)
+document.hdf5\hdf5\H5Eunregister_class(input_class_id)
 ```
 
 <details>
@@ -8832,7 +8832,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Ewalk1`](../document.lm2#L43181):**
 
 ```lm2
-document\hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
+document.hdf5\hdf5\H5Ewalk1(input_direction input_func input_client_data)
 ```
 
 <details>
@@ -8902,7 +8902,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Ewalk2`](../document.lm2#L45613):**
 
 ```lm2
-document\hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
+document.hdf5\hdf5\H5Ewalk2(input_err_stack input_direction input_func input_client_data)
 ```
 
 <details>
@@ -8971,7 +8971,7 @@ Failure:    The undefined address HADDR_UNDEF
 **Call shape [`H5FDalloc`](../document.lm2#L56279):**
 
 ```lm2
-document\hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
+document.hdf5\hdf5\H5FDalloc(input_file input_type input_dxpl_id input_size)
 ```
 
 <details>
@@ -9037,7 +9037,7 @@ H5_DLL herr_t H5FDclose ( H5FD_t * file )
 **Call shape [`H5FDclose`](../document.lm2#L58359):**
 
 ```lm2
-document\hdf5\hdf5\H5FDclose(input_file)
+document.hdf5\hdf5\H5FDclose(input_file)
 ```
 
 <details>
@@ -9091,7 +9091,7 @@ themselves are compared.
 **Call shape [`H5FDcmp`](../document.lm2#L58412):**
 
 ```lm2
-document\hdf5\hdf5\H5FDcmp(input_f1 input_f2)
+document.hdf5\hdf5\H5FDcmp(input_f1 input_f2)
 ```
 
 <details>
@@ -9138,7 +9138,7 @@ H5_DLL herr_t H5FDctl ( H5FD_t * file , uint64_t op_code , uint64_t flags , cons
 **Call shape [`H5FDctl`](../document.lm2#L56573):**
 
 ```lm2
-document\hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
+document.hdf5\hdf5\H5FDctl(input_file input_op_code input_flags input_input input_output)
 ```
 
 <details>
@@ -9189,7 +9189,7 @@ H5_DLL herr_t H5FDdelete ( const char * name , hid_t fapl_id )
 **Call shape [`H5FDdelete`](../document.lm2#L45188):**
 
 ```lm2
-document\hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
+document.hdf5\hdf5\H5FDdelete(input_name input_fapl_id)
 ```
 
 <details>
@@ -9229,7 +9229,7 @@ H5_DLL herr_t H5FDdriver_query ( hid_t driver_id , unsigned long * flags )
 **Call shape [`H5FDdriver_query`](../document.lm2#L54754):**
 
 ```lm2
-document\hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
+document.hdf5\hdf5\H5FDdriver_query(input_driver_id input_flags)
 ```
 
 <details>
@@ -9276,7 +9276,7 @@ H5_DLL herr_t H5FDflush ( H5FD_t * file , hid_t dxpl_id , bool closing )
 **Call shape [`H5FDflush`](../document.lm2#L56466):**
 
 ```lm2
-document\hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
+document.hdf5\hdf5\H5FDflush(input_file input_dxpl_id input_closing)
 ```
 
 <details>
@@ -9322,7 +9322,7 @@ H5_DLL herr_t H5FDfree ( H5FD_t * file , H5FD_mem_t type , hid_t dxpl_id , haddr
 **Call shape [`H5FDfree`](../document.lm2#L56212):**
 
 ```lm2
-document\hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
+document.hdf5\hdf5\H5FDfree(input_file input_type input_dxpl_id input_addr input_size)
 ```
 
 <details>
@@ -9370,7 +9370,7 @@ Failure:    HADDR_UNDEF
 **Call shape [`H5FDget_eoa`](../document.lm2#L56162):**
 
 ```lm2
-document\hdf5\hdf5\H5FDget_eoa(input_file input_type)
+document.hdf5\hdf5\H5FDget_eoa(input_file input_type)
 ```
 
 <details>
@@ -9415,7 +9415,7 @@ Failure:    HADDR_UNDEF
 **Call shape [`H5FDget_eof`](../document.lm2#L56172):**
 
 ```lm2
-document\hdf5\hdf5\H5FDget_eof(input_file input_type)
+document.hdf5\hdf5\H5FDget_eof(input_file input_type)
 ```
 
 <details>
@@ -9464,7 +9464,7 @@ H5_DLL herr_t H5FDget_vfd_handle ( H5FD_t * file , hid_t fapl , void * * file_ha
 **Call shape [`H5FDget_vfd_handle`](../document.lm2#L56490):**
 
 ```lm2
-document\hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
+document.hdf5\hdf5\H5FDget_vfd_handle(input_file input_fapl input_file_handle)
 ```
 
 **C implementation:** [H5FD.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2842)
@@ -9500,7 +9500,7 @@ H5_DLL htri_t H5FDis_driver_registered_by_name ( const char * driver_name )
 **Call shape [`H5FDis_driver_registered_by_name`](../document.lm2#L41300):**
 
 ```lm2
-document\hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
+document.hdf5\hdf5\H5FDis_driver_registered_by_name(input_driver_name)
 ```
 
 <details>
@@ -9544,7 +9544,7 @@ H5_DLL htri_t H5FDis_driver_registered_by_value ( H5FD_class_value_t driver_valu
 **Call shape [`H5FDis_driver_registered_by_value`](../document.lm2#L41119):**
 
 ```lm2
-document\hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
+document.hdf5\hdf5\H5FDis_driver_registered_by_value(input_driver_value)
 ```
 
 <details>
@@ -9587,7 +9587,7 @@ H5_DLL herr_t H5FDlock ( H5FD_t * file , bool rw )
 **Call shape [`H5FDlock`](../document.lm2#L56553):**
 
 ```lm2
-document\hdf5\hdf5\H5FDlock(input_file input_rw)
+document.hdf5\hdf5\H5FDlock(input_file input_rw)
 ```
 
 <details>
@@ -9628,7 +9628,7 @@ H5_DLL herr_t H5FDonion_get_revision_count ( const char * filename , hid_t fapl_
 **Call shape [`H5FDonion_get_revision_count`](../document.lm2#L45241):**
 
 ```lm2
-document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
+document.hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id input_revision_count)
 ```
 
 <a id="worked-capi_9c739aa2e1a64c96"></a>
@@ -9637,7 +9637,7 @@ document\hdf5\hdf5\H5FDonion_get_revision_count(input_filename input_fapl_id inp
 Check the HDF5 status after `H5FDonion_get_revision_count`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5FDonion_get_revision_count(filename fapl_id revision_count)
 failed :int (status < 0)
 ```
 
@@ -9686,7 +9686,7 @@ Failure:    NULL
 **Call shape [`H5FDopen`](../document.lm2#L45309):**
 
 ```lm2
-document\hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
+document.hdf5\hdf5\H5FDopen(input_name input_flags input_fapl_id input_maxaddr)
 ```
 
 <details>
@@ -9763,7 +9763,7 @@ H5_DLL herr_t H5FDquery ( const H5FD_t * f , unsigned long * flags )
 **Call shape [`H5FDquery`](../document.lm2#L57907):**
 
 ```lm2
-document\hdf5\hdf5\H5FDquery(input_f input_flags)
+document.hdf5\hdf5\H5FDquery(input_f input_flags)
 ```
 
 **C implementation:** [H5FD.c:1179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1179)
@@ -9798,7 +9798,7 @@ H5_DLL herr_t H5FDread ( H5FD_t * file , H5FD_mem_t type , hid_t dxpl_id , haddr
 **Call shape [`H5FDread`](../document.lm2#L56259):**
 
 ```lm2
-document\hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
+document.hdf5\hdf5\H5FDread(input_file input_type input_dxpl_id input_addr input_size input_buf)
 ```
 
 **C implementation:** [H5FD.c:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1618)
@@ -9846,7 +9846,7 @@ The contents of supplied buffers are undefined.
 **Call shape [`H5FDread_from_selection`](../document.lm2#L56402):**
 
 ```lm2
-document\hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDread_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
 ```
 
 <details>
@@ -9915,7 +9915,7 @@ H5_DLL herr_t H5FDread_selection ( H5FD_t * file , H5FD_mem_t type , hid_t dxpl_
 **Call shape [`H5FDread_selection`](../document.lm2#L56431):**
 
 ```lm2
-document\hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDread_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
 ```
 
 **C implementation:** [H5FD.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1884)
@@ -9951,7 +9951,7 @@ H5_DLL herr_t H5FDread_vector ( H5FD_t * file , hid_t dxpl_id , uint32_t count ,
 **Call shape [`H5FDread_vector`](../document.lm2#L56514):**
 
 ```lm2
-document\hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+document.hdf5\hdf5\H5FDread_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
 ```
 
 **C implementation:** [H5FD.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1717)
@@ -9989,7 +9989,7 @@ H5_DLL herr_t H5FDread_vector_from_selection ( H5FD_t * file , H5FD_mem_t type ,
 **Call shape [`H5FDread_vector_from_selection`](../document.lm2#L56449):**
 
 ```lm2
-document\hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDread_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
 ```
 
 **C implementation:** [H5FD.c:2080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-2080)
@@ -10027,7 +10027,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5FDregister`](../document.lm2#L58396):**
 
 ```lm2
-document\hdf5\hdf5\H5FDregister(input_cls)
+document.hdf5\hdf5\H5FDregister(input_cls)
 ```
 
 <details>
@@ -10074,7 +10074,7 @@ Failure:	Negative, no side effect
 **Call shape [`H5FDset_eoa`](../document.lm2#L56190):**
 
 ```lm2
-document\hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
+document.hdf5\hdf5\H5FDset_eoa(input_file input_type input_eoa)
 ```
 
 <details>
@@ -10162,7 +10162,7 @@ if (ret >= 0) {
 **Call shape [`H5FDsubfiling_get_file_mapping`](../document.lm2#L54031):**
 
 ```lm2
-document\hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
+document.hdf5\hdf5\H5FDsubfiling_get_file_mapping(input_file_id input_filenames input_len)
 ```
 
 <details>
@@ -10239,7 +10239,7 @@ H5_DLL herr_t H5FDtruncate ( H5FD_t * file , hid_t dxpl_id , bool closing )
 **Call shape [`H5FDtruncate`](../document.lm2#L56476):**
 
 ```lm2
-document\hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
+document.hdf5\hdf5\H5FDtruncate(input_file input_dxpl_id input_closing)
 ```
 
 <details>
@@ -10280,7 +10280,7 @@ H5_DLL herr_t H5FDunlock ( H5FD_t * file )
 **Call shape [`H5FDunlock`](../document.lm2#L58367):**
 
 ```lm2
-document\hdf5\hdf5\H5FDunlock(input_file)
+document.hdf5\hdf5\H5FDunlock(input_file)
 ```
 
 <details>
@@ -10321,7 +10321,7 @@ H5_DLL herr_t H5FDunregister ( hid_t driver_id )
 **Call shape [`H5FDunregister`](../document.lm2#L41596):**
 
 ```lm2
-document\hdf5\hdf5\H5FDunregister(input_driver_id)
+document.hdf5\hdf5\H5FDunregister(input_driver_id)
 ```
 
 <details>
@@ -10370,7 +10370,7 @@ H5_DLL herr_t H5FDwrite ( H5FD_t * file , H5FD_mem_t type , hid_t dxpl_id , hadd
 **Call shape [`H5FDwrite`](../document.lm2#L56237):**
 
 ```lm2
-document\hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
+document.hdf5\hdf5\H5FDwrite(input_file input_type input_dxpl_id input_addr input_size input_buf)
 ```
 
 <details>
@@ -10426,7 +10426,7 @@ One or more of the writes failed.
 **Call shape [`H5FDwrite_from_selection`](../document.lm2#L56313):**
 
 ```lm2
-document\hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDwrite_from_selection(input_file input_type input_dxpl_id input_count input_mem_space_ids input_file_space_ids input_offsets input_element_sizes input_bufs)
 ```
 
 <details>
@@ -10503,7 +10503,7 @@ One or more of the writes failed.
 **Call shape [`H5FDwrite_selection`](../document.lm2#L56345):**
 
 ```lm2
-document\hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDwrite_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
 ```
 
 <details>
@@ -10569,7 +10569,7 @@ H5_DLL herr_t H5FDwrite_vector ( H5FD_t * file , hid_t dxpl_id , uint32_t count 
 **Call shape [`H5FDwrite_vector`](../document.lm2#L56538):**
 
 ```lm2
-document\hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
+document.hdf5\hdf5\H5FDwrite_vector(input_file input_dxpl_id input_count input_types input_addrs input_sizes input_bufs)
 ```
 
 **C implementation:** [H5FD.c:1792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FD.c&lang=en#line-1792)
@@ -10615,7 +10615,7 @@ One or more of the writes failed.
 **Call shape [`H5FDwrite_vector_from_selection`](../document.lm2#L56367):**
 
 ```lm2
-document\hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
+document.hdf5\hdf5\H5FDwrite_vector_from_selection(input_file input_type input_dxpl_id input_count input_mem_spaces input_file_spaces input_offsets input_element_sizes input_bufs)
 ```
 
 <details>
@@ -10681,7 +10681,7 @@ Failure:    Negative
 **Call shape [`H5Fclear_elink_file_cache`](../document.lm2#L41865):**
 
 ```lm2
-document\hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
+document.hdf5\hdf5\H5Fclear_elink_file_cache(input_file_id)
 ```
 
 <details>
@@ -10724,7 +10724,7 @@ Failure:    Negative
 **Call shape [`H5Fclose`](../document.lm2#L41873):**
 
 ```lm2
-document\hdf5\hdf5\H5Fclose(input_file_id)
+document.hdf5\hdf5\H5Fclose(input_file_id)
 ```
 
 <details>
@@ -10814,7 +10814,7 @@ H5_DLL herr_t H5Fclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Fclose_async`](../document.lm2#L44545):**
 
 ```lm2
-document\hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+document.hdf5\hdf5\H5Fclose_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
 ```
 
 <details>
@@ -10862,7 +10862,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fcreate`](../document.lm2#L45330):**
 
 ```lm2
-document\hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
+document.hdf5\hdf5\H5Fcreate(input_filename input_flags input_fcpl_id input_fapl_id)
 ```
 
 <details>
@@ -10988,7 +10988,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fcreate_async`](../document.lm2#L43577):**
 
 ```lm2
-document\hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
+document.hdf5\hdf5\H5Fcreate_async(input_app_file input_app_func input_app_line input_filename input_flags input_fcpl_id input_fapl_id input_es_id)
 ```
 
 <details>
@@ -11034,7 +11034,7 @@ SUCCEED/FAIL
 **Call shape [`H5Fdelete`](../document.lm2#L45174):**
 
 ```lm2
-document\hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
+document.hdf5\hdf5\H5Fdelete(input_filename input_fapl_id)
 ```
 
 <details>
@@ -11106,7 +11106,7 @@ Failure:    Negative
 **Call shape [`H5Fflush`](../document.lm2#L45862):**
 
 ```lm2
-document\hdf5\hdf5\H5Fflush(input_object_id input_scope)
+document.hdf5\hdf5\H5Fflush(input_object_id input_scope)
 ```
 
 <details>
@@ -11176,7 +11176,7 @@ Failure:    Negative
 **Call shape [`H5Fflush_async`](../document.lm2#L43602):**
 
 ```lm2
-document\hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
+document.hdf5\hdf5\H5Fflush_async(input_app_file input_app_func input_app_line input_object_id input_scope input_es_id)
 ```
 
 <details>
@@ -11217,7 +11217,7 @@ Failure:    Negative
 **Call shape [`H5Fformat_convert`](../document.lm2#L41823):**
 
 ```lm2
-document\hdf5\hdf5\H5Fformat_convert(input_fid)
+document.hdf5\hdf5\H5Fformat_convert(input_fid)
 ```
 
 <details>
@@ -11266,7 +11266,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fget_access_plist`](../document.lm2#L41835):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_access_plist(input_file_id)
+document.hdf5\hdf5\H5Fget_access_plist(input_file_id)
 ```
 
 <details>
@@ -11316,7 +11316,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fget_create_plist`](../document.lm2#L41843):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_create_plist(input_file_id)
+document.hdf5\hdf5\H5Fget_create_plist(input_file_id)
 ```
 
 <details>
@@ -11358,7 +11358,7 @@ H5_DLL herr_t H5Fget_dset_no_attrs_hint ( hid_t file_id , bool * minimize )
 **Call shape [`H5Fget_dset_no_attrs_hint`](../document.lm2#L53735):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
+document.hdf5\hdf5\H5Fget_dset_no_attrs_hint(input_file_id input_minimize)
 ```
 
 <details>
@@ -11400,7 +11400,7 @@ H5_DLL herr_t H5Fget_eoa ( hid_t file_id , haddr_t * eoa )
 **Call shape [`H5Fget_eoa`](../document.lm2#L53342):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
+document.hdf5\hdf5\H5Fget_eoa(input_file_id input_eoa)
 ```
 
 <details>
@@ -11441,7 +11441,7 @@ H5_DLL ssize_t H5Fget_file_image ( hid_t file_id , void * buf_ptr , size_t buf_l
 **Call shape [`H5Fget_file_image`](../document.lm2#L52858):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
+document.hdf5\hdf5\H5Fget_file_image(input_file_id input_buf_ptr input_buf_len)
 ```
 
 <details>
@@ -11507,7 +11507,7 @@ H5_DLL herr_t H5Fget_fileno ( hid_t file_id , unsigned long * fileno )
 **Call shape [`H5Fget_fileno`](../document.lm2#L54768):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
+document.hdf5\hdf5\H5Fget_fileno(input_file_id input_fileno)
 ```
 
 <details>
@@ -11554,7 +11554,7 @@ H5_DLL herr_t H5Fget_filesize ( hid_t file_id , hsize_t * size )
 **Call shape [`H5Fget_filesize`](../document.lm2#L53456):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
+document.hdf5\hdf5\H5Fget_filesize(input_file_id input_size)
 ```
 
 <details>
@@ -11602,7 +11602,7 @@ free-space manager in the file; otherwise returns a negative value.
 **Call shape [`H5Fget_free_sections`](../document.lm2#L45846):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
+document.hdf5\hdf5\H5Fget_free_sections(input_file_id input_type input_nsects input_sect_info)
 ```
 
 <details>
@@ -11667,7 +11667,7 @@ Failure:    -1
 **Call shape [`H5Fget_freespace`](../document.lm2#L41929):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_freespace(input_file_id)
+document.hdf5\hdf5\H5Fget_freespace(input_file_id)
 ```
 
 <details>
@@ -11707,7 +11707,7 @@ H5_DLL herr_t H5Fget_info1 ( hid_t obj_id , H5F_info1_t * file_info )
 **Call shape [`H5Fget_info1`](../document.lm2#L52455):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
+document.hdf5\hdf5\H5Fget_info1(input_obj_id input_file_info)
 ```
 
 <details>
@@ -11771,7 +11771,7 @@ H5_DLL herr_t H5Fget_info2 ( hid_t obj_id , H5F_info2_t * file_info )
 **Call shape [`H5Fget_info2`](../document.lm2#L52471):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
+document.hdf5\hdf5\H5Fget_info2(input_obj_id input_file_info)
 ```
 
 <details>
@@ -11837,7 +11837,7 @@ H5_DLL herr_t H5Fget_intent ( hid_t file_id , unsigned * intent )
 **Call shape [`H5Fget_intent`](../document.lm2#L54374):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
+document.hdf5\hdf5\H5Fget_intent(input_file_id input_intent)
 ```
 
 <details>
@@ -11886,7 +11886,7 @@ H5_DLL herr_t H5Fget_mdc_config ( hid_t file_id , H5AC_cache_config_t * config_p
 **Call shape [`H5Fget_mdc_config`](../document.lm2#L51889):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
+document.hdf5\hdf5\H5Fget_mdc_config(input_file_id input_config_ptr)
 ```
 
 <details>
@@ -11929,7 +11929,7 @@ H5_DLL herr_t H5Fget_mdc_hit_rate ( hid_t file_id , double * hit_rate_ptr )
 **Call shape [`H5Fget_mdc_hit_rate`](../document.lm2#L53312):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
+document.hdf5\hdf5\H5Fget_mdc_hit_rate(input_file_id input_hit_rate_ptr)
 ```
 
 <details>
@@ -11977,7 +11977,7 @@ H5_DLL herr_t H5Fget_mdc_image_info ( hid_t file_id , haddr_t * image_addr , hsi
 **Call shape [`H5Fget_mdc_image_info`](../document.lm2#L53358):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
+document.hdf5\hdf5\H5Fget_mdc_image_info(input_file_id input_image_addr input_image_size)
 ```
 
 <details>
@@ -12031,7 +12031,7 @@ H5_DLL herr_t H5Fget_mdc_logging_status ( hid_t file_id , bool * is_enabled , bo
 **Call shape [`H5Fget_mdc_logging_status`](../document.lm2#L53924):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
+document.hdf5\hdf5\H5Fget_mdc_logging_status(input_file_id input_is_enabled input_is_currently_logging)
 ```
 
 <details>
@@ -12096,7 +12096,7 @@ H5_DLL herr_t H5Fget_mdc_size ( hid_t file_id , size_t * max_size_ptr , size_t *
 **Call shape [`H5Fget_mdc_size`](../document.lm2#L54286):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
+document.hdf5\hdf5\H5Fget_mdc_size(input_file_id input_max_size_ptr input_min_clean_size_ptr input_cur_size_ptr input_cur_num_entries_ptr)
 ```
 
 <details>
@@ -12145,7 +12145,7 @@ H5_DLL herr_t H5Fget_metadata_read_retry_info ( hid_t file_id , H5F_retry_info_t
 **Call shape [`H5Fget_metadata_read_retry_info`](../document.lm2#L52503):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
+document.hdf5\hdf5\H5Fget_metadata_read_retry_info(input_file_id input_info)
 ```
 
 <details>
@@ -12252,7 +12252,7 @@ H5_DLL herr_t H5Fget_mpi_atomicity ( hid_t file_id , bool * flag )
 **Call shape [`H5Fget_mpi_atomicity`](../document.lm2#L53719):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
+document.hdf5\hdf5\H5Fget_mpi_atomicity(input_file_id input_flag)
 ```
 
 <details>
@@ -12299,7 +12299,7 @@ a negative value.
 **Call shape [`H5Fget_name`](../document.lm2#L53028):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
+document.hdf5\hdf5\H5Fget_name(input_obj_id input_name input_size)
 ```
 
 <details>
@@ -12355,7 +12355,7 @@ Failure:    -1
 **Call shape [`H5Fget_obj_count`](../document.lm2#L55410):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
+document.hdf5\hdf5\H5Fget_obj_count(input_file_id input_types)
 ```
 
 <details>
@@ -12423,7 +12423,7 @@ otherwise returns a negative value.
 **Call shape [`H5Fget_obj_ids`](../document.lm2#L55999):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
+document.hdf5\hdf5\H5Fget_obj_ids(input_file_id input_types input_max_objs input_obj_id_list)
 ```
 
 <details>
@@ -12483,7 +12483,7 @@ H5_DLL herr_t H5Fget_page_buffering_stats ( hid_t file_id , unsigned accesses [ 
 **Call shape [`H5Fget_page_buffering_stats`](../document.lm2#L55741):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
+document.hdf5\hdf5\H5Fget_page_buffering_stats(input_file_id input_accesses input_hits input_misses input_evictions input_bypasses)
 ```
 
 <details>
@@ -12524,7 +12524,7 @@ H5_DLL herr_t H5Fget_vfd_handle ( hid_t file_id , hid_t fapl , void * * file_han
 **Call shape [`H5Fget_vfd_handle`](../document.lm2#L50993):**
 
 ```lm2
-document\hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
+document.hdf5\hdf5\H5Fget_vfd_handle(input_file_id input_fapl input_file_handle)
 ```
 
 <details>
@@ -12573,7 +12573,7 @@ Failure:    Negative
 **Call shape [`H5Fincrement_filesize`](../document.lm2#L51230):**
 
 ```lm2
-document\hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
+document.hdf5\hdf5\H5Fincrement_filesize(input_file_id input_increment)
 ```
 
 <details>
@@ -12623,7 +12623,7 @@ Failure:    -1 (includes file does not exist)
 **Call shape [`H5Fis_accessible`](../document.lm2#L45160):**
 
 ```lm2
-document\hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
+document.hdf5\hdf5\H5Fis_accessible(input_container_name input_fapl_id)
 ```
 
 <details>
@@ -12676,7 +12676,7 @@ true/false/FAIL
 **Call shape [`H5Fis_hdf5`](../document.lm2#L41311):**
 
 ```lm2
-document\hdf5\hdf5\H5Fis_hdf5(input_file_name)
+document.hdf5\hdf5\H5Fis_hdf5(input_file_name)
 ```
 
 <details>
@@ -12734,7 +12734,7 @@ SUCCEED/FAIL
 **Call shape [`H5Fmount`](../document.lm2#L49132):**
 
 ```lm2
-document\hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
+document.hdf5\hdf5\H5Fmount(input_loc_id input_name input_child input_plist)
 ```
 
 <details>
@@ -12794,7 +12794,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fopen`](../document.lm2#L45290):**
 
 ```lm2
-document\hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
+document.hdf5\hdf5\H5Fopen(input_filename input_flags input_fapl_id)
 ```
 
 <details>
@@ -12922,7 +12922,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Fopen_async`](../document.lm2#L43550):**
 
 ```lm2
-document\hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
+document.hdf5\hdf5\H5Fopen_async(input_app_file input_app_func input_app_line input_filename input_flags input_access_plist input_es_id)
 ```
 
 <details>
@@ -12969,7 +12969,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Freopen`](../document.lm2#L41853):**
 
 ```lm2
-document\hdf5\hdf5\H5Freopen(input_file_id)
+document.hdf5\hdf5\H5Freopen(input_file_id)
 ```
 
 <details>
@@ -13032,7 +13032,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Freopen_async`](../document.lm2#L44566):**
 
 ```lm2
-document\hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
+document.hdf5\hdf5\H5Freopen_async(input_app_file input_app_func input_app_line input_file_id input_es_id)
 ```
 
 <details>
@@ -13075,7 +13075,7 @@ Failure:    Negative
 **Call shape [`H5Freset_mdc_hit_rate_stats`](../document.lm2#L41882):**
 
 ```lm2
-document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
+document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
 ```
 
 <a id="worked-capi_32ea39a0d9208496"></a>
@@ -13084,7 +13084,7 @@ document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(input_file_id)
 Check the HDF5 status after `H5Freset_mdc_hit_rate_stats`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Freset_mdc_hit_rate_stats(file_id)
 failed :int (status < 0)
 ```
 
@@ -13152,7 +13152,7 @@ Failure:    Negative
 **Call shape [`H5Freset_page_buffering_stats`](../document.lm2#L41891):**
 
 ```lm2
-document\hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
+document.hdf5\hdf5\H5Freset_page_buffering_stats(input_file_id)
 ```
 
 <details>
@@ -13196,7 +13196,7 @@ Failure:    Negative
 **Call shape [`H5Fset_dset_no_attrs_hint`](../document.lm2#L51693):**
 
 ```lm2
-document\hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
+document.hdf5\hdf5\H5Fset_dset_no_attrs_hint(input_file_id input_minimize)
 ```
 
 <details>
@@ -13252,7 +13252,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Fset_latest_format`](../document.lm2#L51675):**
 
 ```lm2
-document\hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
+document.hdf5\hdf5\H5Fset_latest_format(input_file_id input_latest_format)
 ```
 
 <details>
@@ -13323,7 +13323,7 @@ Failure:    Negative
 **Call shape [`H5Fset_libver_bounds`](../document.lm2#L45807):**
 
 ```lm2
-document\hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
+document.hdf5\hdf5\H5Fset_libver_bounds(input_file_id input_low input_high)
 ```
 
 <details>
@@ -13381,7 +13381,7 @@ Failure:    Negative
 **Call shape [`H5Fset_mdc_config`](../document.lm2#L53077):**
 
 ```lm2
-document\hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
+document.hdf5\hdf5\H5Fset_mdc_config(input_file_id input_config_ptr)
 ```
 
 <details>
@@ -13433,7 +13433,7 @@ Failure:    Negative
 **Call shape [`H5Fset_mpi_atomicity`](../document.lm2#L51661):**
 
 ```lm2
-document\hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
+document.hdf5\hdf5\H5Fset_mpi_atomicity(input_file_id input_flag)
 ```
 
 <details>
@@ -13518,7 +13518,7 @@ Failure:    Negative
 **Call shape [`H5Fstart_mdc_logging`](../document.lm2#L41899):**
 
 ```lm2
-document\hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
+document.hdf5\hdf5\H5Fstart_mdc_logging(input_file_id)
 ```
 
 <details>
@@ -13560,7 +13560,7 @@ Failure:    Negative
 **Call shape [`H5Fstart_swmr_write`](../document.lm2#L41909):**
 
 ```lm2
-document\hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
+document.hdf5\hdf5\H5Fstart_swmr_write(input_file_id)
 ```
 
 <details>
@@ -13638,7 +13638,7 @@ Failure:    Negative
 **Call shape [`H5Fstop_mdc_logging`](../document.lm2#L41917):**
 
 ```lm2
-document\hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
+document.hdf5\hdf5\H5Fstop_mdc_logging(input_file_id)
 ```
 
 <details>
@@ -13684,7 +13684,7 @@ SUCCEED/FAIL
 **Call shape [`H5Funmount`](../document.lm2#L47024):**
 
 ```lm2
-document\hdf5\hdf5\H5Funmount(input_loc_id input_name)
+document.hdf5\hdf5\H5Funmount(input_loc_id input_name)
 ```
 
 <details>
@@ -13743,7 +13743,7 @@ H5_DLL herr_t H5Gclose ( hid_t group_id )
 **Call shape [`H5Gclose`](../document.lm2#L41954):**
 
 ```lm2
-document\hdf5\hdf5\H5Gclose(input_group_id)
+document.hdf5\hdf5\H5Gclose(input_group_id)
 ```
 
 <details>
@@ -13800,7 +13800,7 @@ H5_DLL herr_t H5Gclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Gclose_async`](../document.lm2#L44586):**
 
 ```lm2
-document\hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
+document.hdf5\hdf5\H5Gclose_async(input_app_file input_app_func input_app_line input_group_id input_es_id)
 ```
 
 <details>
@@ -13849,7 +13849,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Gcreate1`](../document.lm2#L50109):**
 
 ```lm2
-document\hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
+document.hdf5\hdf5\H5Gcreate1(input_loc_id input_name input_size_hint)
 ```
 
 <details>
@@ -13941,7 +13941,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gcreate2`](../document.lm2#L49153):**
 
 ```lm2
-document\hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
+document.hdf5\hdf5\H5Gcreate2(input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id)
 ```
 
 <details>
@@ -14027,7 +14027,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gcreate_anon`](../document.lm2#L42088):**
 
 ```lm2
-document\hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
+document.hdf5\hdf5\H5Gcreate_anon(input_loc_id input_gcpl_id input_gapl_id)
 ```
 
 <details>
@@ -14109,7 +14109,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gcreate_async`](../document.lm2#L44335):**
 
 ```lm2
-document\hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
+document.hdf5\hdf5\H5Gcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_es_id)
 ```
 
 <details>
@@ -14150,7 +14150,7 @@ H5_DLL herr_t H5Gflush ( hid_t group_id )
 **Call shape [`H5Gflush`](../document.lm2#L41962):**
 
 ```lm2
-document\hdf5\hdf5\H5Gflush(input_group_id)
+document.hdf5\hdf5\H5Gflush(input_group_id)
 ```
 
 <details>
@@ -14193,7 +14193,7 @@ terminator, if successful; the value returned may be larger than
 **Call shape [`H5Gget_comment`](../document.lm2#L50287):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
+document.hdf5\hdf5\H5Gget_comment(input_loc_id input_name input_bufsize input_buf)
 ```
 
 <details>
@@ -14259,7 +14259,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gget_create_plist`](../document.lm2#L41942):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_create_plist(input_group_id)
+document.hdf5\hdf5\H5Gget_create_plist(input_group_id)
 ```
 
 <details>
@@ -14299,7 +14299,7 @@ H5_DLL herr_t H5Gget_info ( hid_t loc_id , H5G_info_t * ginfo )
 **Call shape [`H5Gget_info`](../document.lm2#L52519):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
+document.hdf5\hdf5\H5Gget_info(input_loc_id input_ginfo)
 ```
 
 <details>
@@ -14348,7 +14348,7 @@ H5_DLL herr_t H5Gget_info_async ( const char * app_file , const char * app_func 
 **Call shape [`H5Gget_info_async`](../document.lm2#L44878):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
+document.hdf5\hdf5\H5Gget_info_async(input_app_file input_app_func input_app_line input_loc_id input_ginfo input_es_id)
 ```
 
 **C implementation:** [H5G.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-608)
@@ -14386,7 +14386,7 @@ H5_DLL herr_t H5Gget_info_by_idx ( hid_t loc_id , const char * group_name , H5_i
 **Call shape [`H5Gget_info_by_idx`](../document.lm2#L47561):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
+document.hdf5\hdf5\H5Gget_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id)
 ```
 
 <details>
@@ -14452,7 +14452,7 @@ H5_DLL herr_t H5Gget_info_by_idx_async ( const char * app_file , const char * ap
 **Call shape [`H5Gget_info_by_idx_async`](../document.lm2#L43731):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Gget_info_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_ginfo input_lapl_id input_es_id)
 ```
 
 **C implementation:** [H5G.c:823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-823)
@@ -14487,7 +14487,7 @@ H5_DLL herr_t H5Gget_info_by_name ( hid_t loc_id , const char * name , H5G_info_
 **Call shape [`H5Gget_info_by_name`](../document.lm2#L49651):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
+document.hdf5\hdf5\H5Gget_info_by_name(input_loc_id input_name input_ginfo input_lapl_id)
 ```
 
 <details>
@@ -14541,7 +14541,7 @@ H5_DLL herr_t H5Gget_info_by_name_async ( const char * app_file , const char * a
 **Call shape [`H5Gget_info_by_name_async`](../document.lm2#L44361):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Gget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_ginfo input_lapl_id input_es_id)
 ```
 
 **C implementation:** [H5G.c:714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5G.c&lang=en#line-714)
@@ -14576,7 +14576,7 @@ H5_DLL herr_t H5Gget_linkval ( hid_t loc_id , const char * name , size_t size , 
 **Call shape [`H5Gget_linkval`](../document.lm2#L50305):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
+document.hdf5\hdf5\H5Gget_linkval(input_loc_id input_name input_size input_buf)
 ```
 
 <details>
@@ -14636,7 +14636,7 @@ H5_DLL herr_t H5Gget_num_objs ( hid_t loc_id , hsize_t * num_objs )
 **Call shape [`H5Gget_num_objs`](../document.lm2#L53471):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
+document.hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
 ```
 
 <a id="worked-capi_f147a8cc077a493b"></a>
@@ -14645,7 +14645,7 @@ document\hdf5\hdf5\H5Gget_num_objs(input_loc_id input_num_objs)
 Check the HDF5 status after `H5Gget_num_objs`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Gget_num_objs(loc_id num_objs)
 failed :int (status < 0)
 ```
 
@@ -14701,7 +14701,7 @@ H5_DLL herr_t H5Gget_objinfo ( hid_t loc_id , const char * name , bool follow_li
 **Call shape [`H5Gget_objinfo`](../document.lm2#L49597):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
+document.hdf5\hdf5\H5Gget_objinfo(input_loc_id input_name input_follow_link input_statbuf)
 ```
 
 <details>
@@ -14780,7 +14780,7 @@ value.
 **Call shape [`H5Gget_objname_by_idx`](../document.lm2#L51470):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
+document.hdf5\hdf5\H5Gget_objname_by_idx(input_loc_id input_idx input_name input_size)
 ```
 
 <details>
@@ -14852,7 +14852,7 @@ Failure:	H5G_UNKNOWN
 **Call shape [`H5Gget_objtype_by_idx`](../document.lm2#L51246):**
 
 ```lm2
-document\hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
+document.hdf5\hdf5\H5Gget_objtype_by_idx(input_loc_id input_idx)
 ```
 
 <details>
@@ -14932,7 +14932,7 @@ of the operators.
 **Call shape [`H5Giterate`](../document.lm2#L50033):**
 
 ```lm2
-document\hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
+document.hdf5\hdf5\H5Giterate(input_loc_id input_name input_idx input_op input_op_data)
 ```
 
 <details>
@@ -15030,7 +15030,7 @@ H5_DLL herr_t H5Glink ( hid_t cur_loc_id , H5G_link_t type , const char * cur_na
 **Call shape [`H5Glink`](../document.lm2#L45880):**
 
 ```lm2
-document\hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
+document.hdf5\hdf5\H5Glink(input_cur_loc_id input_type input_cur_name input_new_name)
 ```
 
 <details>
@@ -15097,7 +15097,7 @@ H5_DLL herr_t H5Glink2 ( hid_t cur_loc_id , const char * cur_name , H5G_link_t t
 **Call shape [`H5Glink2`](../document.lm2#L47204):**
 
 ```lm2
-document\hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
+document.hdf5\hdf5\H5Glink2(input_cur_loc_id input_cur_name input_type input_new_loc_id input_new_name)
 ```
 
 <details>
@@ -15162,7 +15162,7 @@ H5_DLL herr_t H5Gmove ( hid_t src_loc_id , const char * src_name , const char * 
 **Call shape [`H5Gmove`](../document.lm2#L48005):**
 
 ```lm2
-document\hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
+document.hdf5\hdf5\H5Gmove(input_src_loc_id input_src_name input_dst_name)
 ```
 
 <details>
@@ -15219,7 +15219,7 @@ H5_DLL herr_t H5Gmove2 ( hid_t src_loc_id , const char * src_name , hid_t dst_lo
 **Call shape [`H5Gmove2`](../document.lm2#L49004):**
 
 ```lm2
-document\hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
+document.hdf5\hdf5\H5Gmove2(input_src_loc_id input_src_name input_dst_loc_id input_dst_name)
 ```
 
 <details>
@@ -15284,7 +15284,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Gopen1`](../document.lm2#L46975):**
 
 ```lm2
-document\hdf5\hdf5\H5Gopen1(input_loc_id input_name)
+document.hdf5\hdf5\H5Gopen1(input_loc_id input_name)
 ```
 
 <details>
@@ -15348,7 +15348,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gopen2`](../document.lm2#L48846):**
 
 ```lm2
-document\hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
+document.hdf5\hdf5\H5Gopen2(input_loc_id input_name input_gapl_id)
 ```
 
 <details>
@@ -15415,7 +15415,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Gopen_async`](../document.lm2#L44180):**
 
 ```lm2
-document\hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
+document.hdf5\hdf5\H5Gopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_gapl_id input_es_id)
 ```
 
 <details>
@@ -15456,7 +15456,7 @@ H5_DLL herr_t H5Grefresh ( hid_t group_id )
 **Call shape [`H5Grefresh`](../document.lm2#L41970):**
 
 ```lm2
-document\hdf5\hdf5\H5Grefresh(input_group_id)
+document.hdf5\hdf5\H5Grefresh(input_group_id)
 ```
 
 <details>
@@ -15501,7 +15501,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Gset_comment`](../document.lm2#L47955):**
 
 ```lm2
-document\hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
+document.hdf5\hdf5\H5Gset_comment(input_loc_id input_name input_comment)
 ```
 
 <details>
@@ -15571,7 +15571,7 @@ H5_DLL herr_t H5Gunlink ( hid_t loc_id , const char * name )
 **Call shape [`H5Gunlink`](../document.lm2#L47034):**
 
 ```lm2
-document\hdf5\hdf5\H5Gunlink(input_loc_id input_name)
+document.hdf5\hdf5\H5Gunlink(input_loc_id input_name)
 ```
 
 <details>
@@ -15653,7 +15653,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMget_image_info`](../image.lm2#L64030):**
 
 ```lm2
-image\hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
+image.hdf5\hdf5\H5IMget_image_info(input_loc_id input_dset_name input_width input_height input_planes input_interlace input_npals)
 ```
 
 <details>
@@ -15704,7 +15704,7 @@ Comments:
 **Call shape [`H5IMget_npalettes`](../image.lm2#L64048):**
 
 ```lm2
-image\hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
+image.hdf5\hdf5\H5IMget_npalettes(input_loc_id input_image_name input_npals)
 ```
 
 <details>
@@ -15756,7 +15756,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMget_palette`](../image.lm2#L63985):**
 
 ```lm2
-image\hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
+image.hdf5\hdf5\H5IMget_palette(input_loc_id input_image_name input_pal_number input_pal_data)
 ```
 
 <details>
@@ -15808,7 +15808,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMget_palette_info`](../image.lm2#L63965):**
 
 ```lm2
-image\hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
+image.hdf5\hdf5\H5IMget_palette_info(input_loc_id input_image_name input_pal_number input_pal_dims)
 ```
 
 <details>
@@ -15858,7 +15858,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMis_image`](../image.lm2#L63854):**
 
 ```lm2
-image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
+image.hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
 ```
 
 <a id="worked-capi_93f9ecfbec992cf9"></a>
@@ -15867,7 +15867,7 @@ image\hdf5\hdf5\H5IMis_image(input_loc_id input_dset_name)
 Check the HDF5 status after `H5IMis_image`.
 
 ```lm2
-status :image\hdf5\hdf5\H5HL_DLL_herr_t image\hdf5\hdf5\H5IMis_image(loc_id dset_name)
+status :image.hdf5\hdf5\H5HL_DLL_herr_t image.hdf5\hdf5\H5IMis_image(loc_id dset_name)
 failed :int (status < 0)
 ```
 
@@ -15920,7 +15920,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMis_palette`](../image.lm2#L63865):**
 
 ```lm2
-image\hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
+image.hdf5\hdf5\H5IMis_palette(input_loc_id input_dset_name)
 ```
 
 <details>
@@ -15975,7 +15975,7 @@ which contains an array of object reference pointers which refer to palettes in 
 **Call shape [`H5IMlink_palette`](../image.lm2#L63885):**
 
 ```lm2
-image\hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
+image.hdf5\hdf5\H5IMlink_palette(input_loc_id input_image_name input_pal_name)
 ```
 
 <details>
@@ -16033,7 +16033,7 @@ INTERLACE_PLANE [pixel components][height][width]
 **Call shape [`H5IMmake_image_24bit`](../image.lm2#L63922):**
 
 ```lm2
-image\hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
+image.hdf5\hdf5\H5IMmake_image_24bit(input_loc_id input_dset_name input_width input_height input_interlace input_buffer)
 ```
 
 <details>
@@ -16103,7 +16103,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMmake_image_8bit`](../image.lm2#L63944):**
 
 ```lm2
-image\hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
+image.hdf5\hdf5\H5IMmake_image_8bit(input_loc_id input_dset_name input_width input_height input_buffer)
 ```
 
 <details>
@@ -16155,7 +16155,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMmake_palette`](../image.lm2#L64006):**
 
 ```lm2
-image\hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
+image.hdf5\hdf5\H5IMmake_palette(input_loc_id input_pal_name input_pal_dims input_pal_data)
 ```
 
 <details>
@@ -16206,7 +16206,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMread_image`](../image.lm2#L64066):**
 
 ```lm2
-image\hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
+image.hdf5\hdf5\H5IMread_image(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -16257,7 +16257,7 @@ based on HDF5 Image and Palette Specification
 **Call shape [`H5IMunlink_palette`](../image.lm2#L63896):**
 
 ```lm2
-image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
+image.hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
 ```
 
 <a id="worked-capi_0a3a5a9b334a19e2"></a>
@@ -16266,7 +16266,7 @@ image\hdf5\hdf5\H5IMunlink_palette(input_loc_id input_image_name input_pal_name)
 Check the HDF5 status after `H5IMunlink_palette`.
 
 ```lm2
-status :image\hdf5\hdf5\H5HL_DLL_herr_t image\hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
+status :image.hdf5\hdf5\H5HL_DLL_herr_t image.hdf5\hdf5\H5IMunlink_palette(loc_id image_name pal_name)
 failed :int (status < 0)
 ```
 
@@ -16316,7 +16316,7 @@ SUCCEED/FAIL
 **Call shape [`H5Iclear_type`](../document.lm2#L43272):**
 
 ```lm2
-document\hdf5\hdf5\H5Iclear_type(input_type input_force)
+document.hdf5\hdf5\H5Iclear_type(input_type input_force)
 ```
 
 <details>
@@ -16374,7 +16374,7 @@ Failure:    -1
 **Call shape [`H5Idec_ref`](../document.lm2#L42030):**
 
 ```lm2
-document\hdf5\hdf5\H5Idec_ref(input_id)
+document.hdf5\hdf5\H5Idec_ref(input_id)
 ```
 
 <details>
@@ -16420,7 +16420,7 @@ Failure:    -1
 **Call shape [`H5Idec_type_ref`](../document.lm2#L41157):**
 
 ```lm2
-document\hdf5\hdf5\H5Idec_type_ref(input_type)
+document.hdf5\hdf5\H5Idec_type_ref(input_type)
 ```
 
 <details>
@@ -16486,7 +16486,7 @@ SUCCEED/FAIL
 **Call shape [`H5Idestroy_type`](../document.lm2#L41132):**
 
 ```lm2
-document\hdf5\hdf5\H5Idestroy_type(input_type)
+document.hdf5\hdf5\H5Idestroy_type(input_type)
 ```
 
 <details>
@@ -16546,7 +16546,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Iget_file_id`](../document.lm2#L41982):**
 
 ```lm2
-document\hdf5\hdf5\H5Iget_file_id(input_id)
+document.hdf5\hdf5\H5Iget_file_id(input_id)
 ```
 
 <details>
@@ -16588,7 +16588,7 @@ H5_DLL ssize_t H5Iget_name ( hid_t id , char * name , size_t size )
 **Call shape [`H5Iget_name`](../document.lm2#L52982):**
 
 ```lm2
-document\hdf5\hdf5\H5Iget_name(input_id input_name input_size)
+document.hdf5\hdf5\H5Iget_name(input_id input_name input_size)
 ```
 
 <details>
@@ -16649,7 +16649,7 @@ Failure:    -1
 **Call shape [`H5Iget_ref`](../document.lm2#L42038):**
 
 ```lm2
-document\hdf5\hdf5\H5Iget_ref(input_id)
+document.hdf5\hdf5\H5Iget_ref(input_id)
 ```
 
 <details>
@@ -16693,7 +16693,7 @@ Failure:    H5I_BADID
 **Call shape [`H5Iget_type`](../document.lm2#L42006):**
 
 ```lm2
-document\hdf5\hdf5\H5Iget_type(input_id)
+document.hdf5\hdf5\H5Iget_type(input_id)
 ```
 
 <details>
@@ -16754,7 +16754,7 @@ Failure:    -1
 **Call shape [`H5Iget_type_ref`](../document.lm2#L41166):**
 
 ```lm2
-document\hdf5\hdf5\H5Iget_type_ref(input_type)
+document.hdf5\hdf5\H5Iget_type_ref(input_type)
 ```
 
 <details>
@@ -16805,7 +16805,7 @@ Failure:    -1
 **Call shape [`H5Iinc_ref`](../document.lm2#L42046):**
 
 ```lm2
-document\hdf5\hdf5\H5Iinc_ref(input_id)
+document.hdf5\hdf5\H5Iinc_ref(input_id)
 ```
 
 <details>
@@ -16849,7 +16849,7 @@ Failure:    -1
 **Call shape [`H5Iinc_type_ref`](../document.lm2#L41175):**
 
 ```lm2
-document\hdf5\hdf5\H5Iinc_type_ref(input_type)
+document.hdf5\hdf5\H5Iinc_type_ref(input_type)
 ```
 
 <details>
@@ -16899,7 +16899,7 @@ H5_DLL htri_t H5Iis_valid ( hid_t id )
 **Call shape [`H5Iis_valid`](../document.lm2#L42018):**
 
 ```lm2
-document\hdf5\hdf5\H5Iis_valid(input_id)
+document.hdf5\hdf5\H5Iis_valid(input_id)
 ```
 
 <details>
@@ -16955,7 +16955,7 @@ The last value returned by op
 **Call shape [`H5Iiterate`](../document.lm2#L43200):**
 
 ```lm2
-document\hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
+document.hdf5\hdf5\H5Iiterate(input_type input_op input_op_data)
 ```
 
 <details>
@@ -17027,7 +17027,7 @@ SUCCEED/FAIL
 **Call shape [`H5Inmembers`](../document.lm2#L43286):**
 
 ```lm2
-document\hdf5\hdf5\H5Inmembers(input_type input_num_members)
+document.hdf5\hdf5\H5Inmembers(input_type input_num_members)
 ```
 
 <details>
@@ -17086,7 +17086,7 @@ Failure:    NULL
 **Call shape [`H5Iobject_verify`](../document.lm2#L45897):**
 
 ```lm2
-document\hdf5\hdf5\H5Iobject_verify(input_id input_type)
+document.hdf5\hdf5\H5Iobject_verify(input_id input_type)
 ```
 
 <details>
@@ -17144,7 +17144,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Iregister`](../document.lm2#L43236):**
 
 ```lm2
-document\hdf5\hdf5\H5Iregister(input_type input_object)
+document.hdf5\hdf5\H5Iregister(input_type input_object)
 ```
 
 <details>
@@ -17204,7 +17204,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Iregister_future`](../document.lm2#L43258):**
 
 ```lm2
-document\hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
+document.hdf5\hdf5\H5Iregister_future(input_type input_object input_realize_cb input_discard_cb)
 ```
 
 <details>
@@ -17303,7 +17303,7 @@ H5_DLL H5I_type_t H5Iregister_type1 ( size_t hash_size , unsigned reserved , H5I
 **Call shape [`H5Iregister_type1`](../document.lm2#L58101):**
 
 ```lm2
-document\hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
+document.hdf5\hdf5\H5Iregister_type1(input_hash_size input_reserved input_free_func)
 ```
 
 <details>
@@ -17365,7 +17365,7 @@ Failure:    H5I_BADID
 **Call shape [`H5Iregister_type2`](../document.lm2#L58170):**
 
 ```lm2
-document\hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
+document.hdf5\hdf5\H5Iregister_type2(input_reserved input_free_func)
 ```
 
 <details>
@@ -17436,7 +17436,7 @@ Failure:    NULL
 **Call shape [`H5Iremove_verify`](../document.lm2#L45909):**
 
 ```lm2
-document\hdf5\hdf5\H5Iremove_verify(input_id input_type)
+document.hdf5\hdf5\H5Iremove_verify(input_id input_type)
 ```
 
 <details>
@@ -17503,7 +17503,7 @@ Failure:    NULL
 **Call shape [`H5Isearch`](../document.lm2#L43221):**
 
 ```lm2
-document\hdf5\hdf5\H5Isearch(input_type input_func input_key)
+document.hdf5\hdf5\H5Isearch(input_type input_func input_key)
 ```
 
 <details>
@@ -17581,7 +17581,7 @@ true/false/FAIL
 **Call shape [`H5Itype_exists`](../document.lm2#L41143):**
 
 ```lm2
-document\hdf5\hdf5\H5Itype_exists(input_type)
+document.hdf5\hdf5\H5Itype_exists(input_type)
 ```
 
 <details>
@@ -17632,7 +17632,7 @@ Failure: negative value
 **Call shape [`H5LDget_dset_dims`](../document.lm2#L53406):**
 
 ```lm2
-document\hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
+document.hdf5\hdf5\H5LDget_dset_dims(input_did input_cur_dims)
 ```
 
 <details>
@@ -17694,7 +17694,7 @@ Failure: negative value
 **Call shape [`H5LDget_dset_elmts`](../document.lm2#L53226):**
 
 ```lm2
-document\hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
+document.hdf5\hdf5\H5LDget_dset_elmts(input_did input_prev_dims input_cur_dims input_fields input_buf)
 ```
 
 <details>
@@ -17790,7 +17790,7 @@ Failure: 0 (valid datatypes are never zero size)
 **Call shape [`H5LDget_dset_type_size`](../document.lm2#L46856):**
 
 ```lm2
-document\hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
+document.hdf5\hdf5\H5LDget_dset_type_size(input_did input_fields)
 ```
 
 <a id="worked-capi_9ba184745102a31f"></a>
@@ -17800,11 +17800,11 @@ Collect the inputs of `H5LDget_dset_type_size` in one method description.
 
 ```lm2
 ReadH5LDgetDsetTypeSize:
-    did :document\hdf5\hdf5\hid_t
+    did :document.hdf5\hdf5\hid_t
     const: fields :@char
-    return: document\hdf5\hdf5\H5HL_DLL_size_t
+    return: document.hdf5\hdf5\H5HL_DLL_size_t
     run:
-        return: document\hdf5\hdf5\H5LDget_dset_type_size(did fields)
+        return: document.hdf5\hdf5\H5LDget_dset_type_size(did fields)
 ```
 
 Calling `run` yields a `H5HL_DLL_size_t` value that another method of the same input type can receive.
@@ -17870,7 +17870,7 @@ Comments:
 **Call shape [`H5LTdtype_to_text`](../document.lm2#L52881):**
 
 ```lm2
-document\hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
+document.hdf5\hdf5\H5LTdtype_to_text(input_dtype input_str input_lang_type input_len)
 ```
 
 <details>
@@ -17931,7 +17931,7 @@ Error:          Negative
 **Call shape [`H5LTfind_attribute`](../document.lm2#L47001):**
 
 ```lm2
-document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
+document.hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
 ```
 
 <a id="worked-capi_49844accc28ae356"></a>
@@ -17940,7 +17940,7 @@ document\hdf5\hdf5\H5LTfind_attribute(input_loc_id input_name)
 Check the HDF5 status after `H5LTfind_attribute`.
 
 ```lm2
-status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5LTfind_attribute(loc_id name)
+status :document.hdf5\hdf5\H5HL_DLL_herr_t document.hdf5\hdf5\H5LTfind_attribute(loc_id name)
 failed :int (status < 0)
 ```
 
@@ -17996,7 +17996,7 @@ H5HL_DLL herr_t H5LTfind_dataset ( hid_t loc_id , const char * name )
 **Call shape [`H5LTfind_dataset`](../document.lm2#L47010):**
 
 ```lm2
-document\hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
+document.hdf5\hdf5\H5LTfind_dataset(input_loc_id input_name)
 ```
 
 <details>
@@ -18051,7 +18051,7 @@ Comments: Private function
 **Call shape [`H5LTget_attribute`](../document.lm2#L48435):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
+document.hdf5\hdf5\H5LTget_attribute(input_loc_id input_obj_name input_attr_name input_mem_type_id input_data)
 ```
 
 <details>
@@ -18102,7 +18102,7 @@ Comments:
 **Call shape [`H5LTget_attribute_char`](../document.lm2#L48500):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_char(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18153,7 +18153,7 @@ Comments:
 **Call shape [`H5LTget_attribute_double`](../document.lm2#L48533):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_double(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18204,7 +18204,7 @@ Comments:
 **Call shape [`H5LTget_attribute_float`](../document.lm2#L48553):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_float(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18255,7 +18255,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTget_attribute_info`](../document.lm2#L48577):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
+document.hdf5\hdf5\H5LTget_attribute_info(input_loc_id input_obj_name input_attr_name input_dims input_type_class input_type_size)
 ```
 
 <details>
@@ -18309,7 +18309,7 @@ Comments:
 **Call shape [`H5LTget_attribute_int`](../document.lm2#L48597):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_int(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18360,7 +18360,7 @@ Comments:
 **Call shape [`H5LTget_attribute_long`](../document.lm2#L48636):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_long(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18411,7 +18411,7 @@ Comments: This function was added to support INTEGER*8 Fortran types
 **Call shape [`H5LTget_attribute_long_long`](../document.lm2#L48655):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_long_long(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18460,7 +18460,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTget_attribute_ndims`](../document.lm2#L48616):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
+document.hdf5\hdf5\H5LTget_attribute_ndims(input_loc_id input_obj_name input_attr_name input_rank)
 ```
 
 <details>
@@ -18511,7 +18511,7 @@ Comments:
 **Call shape [`H5LTget_attribute_short`](../document.lm2#L48675):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_short(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18562,7 +18562,7 @@ Comments:
 **Call shape [`H5LTget_attribute_string`](../document.lm2#L48513):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_string(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18619,7 +18619,7 @@ Comments:
 **Call shape [`H5LTget_attribute_uchar`](../document.lm2#L48695):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_uchar(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18670,7 +18670,7 @@ Comments:
 **Call shape [`H5LTget_attribute_uint`](../document.lm2#L48715):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_uint(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18721,7 +18721,7 @@ Comments:
 **Call shape [`H5LTget_attribute_ullong`](../document.lm2#L48755):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_ullong(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18772,7 +18772,7 @@ Comments:
 **Call shape [`H5LTget_attribute_ulong`](../document.lm2#L48735):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_ulong(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18823,7 +18823,7 @@ Comments:
 **Call shape [`H5LTget_attribute_ushort`](../document.lm2#L48775):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
+document.hdf5\hdf5\H5LTget_attribute_ushort(input_loc_id input_obj_name input_attr_name input_data)
 ```
 
 <details>
@@ -18872,7 +18872,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTget_dataset_info`](../document.lm2#L49971):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
+document.hdf5\hdf5\H5LTget_dataset_info(input_loc_id input_dset_name input_dims input_type_class input_type_size)
 ```
 
 <details>
@@ -18920,7 +18920,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTget_dataset_ndims`](../document.lm2#L50007):**
 
 ```lm2
-document\hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
+document.hdf5\hdf5\H5LTget_dataset_ndims(input_loc_id input_dset_name input_rank)
 ```
 
 <details>
@@ -18973,7 +18973,7 @@ Comments:
 **Call shape [`H5LTmake_dataset`](../document.lm2#L49555):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset(input_loc_id input_dset_name input_rank input_dims input_type_id input_buffer)
 ```
 
 <details>
@@ -19033,7 +19033,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_char`](../document.lm2#L49421):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_char(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19087,7 +19087,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_double`](../document.lm2#L49443):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_double(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19145,7 +19145,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_float`](../document.lm2#L49465):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_float(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19203,7 +19203,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_int`](../document.lm2#L49487):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_int(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19261,7 +19261,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_long`](../document.lm2#L49509):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_long(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19316,7 +19316,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_short`](../document.lm2#L49531):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
+document.hdf5\hdf5\H5LTmake_dataset_short(input_loc_id input_dset_name input_rank input_dims input_buffer)
 ```
 
 <details>
@@ -19369,7 +19369,7 @@ Comments:
 **Call shape [`H5LTmake_dataset_string`](../document.lm2#L47937):**
 
 ```lm2
-document\hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
+document.hdf5\hdf5\H5LTmake_dataset_string(input_loc_id input_dset_name input_buf)
 ```
 
 <details>
@@ -19420,7 +19420,7 @@ File identifier, Failure: -1
 **Call shape [`H5LTopen_file_image`](../document.lm2#L57895):**
 
 ```lm2
-document\hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
+document.hdf5\hdf5\H5LTopen_file_image(input_buf_ptr input_buf_size input_flags)
 ```
 
 <details>
@@ -19524,7 +19524,7 @@ Upon error, returns a negative value.
 **Call shape [`H5LTpath_valid`](../document.lm2#L49577):**
 
 ```lm2
-document\hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
+document.hdf5\hdf5\H5LTpath_valid(input_loc_id input_path input_check_object_valid)
 ```
 
 <a id="worked-capi_bc10a94b9eb508c7"></a>
@@ -19534,12 +19534,12 @@ Collect the inputs of `H5LTpath_valid` in one method description.
 
 ```lm2
 ReadH5LTpathValid:
-    loc_id :document\hdf5\hdf5\hid_t
+    loc_id :document.hdf5\hdf5\hid_t
     const: path :@char
     check_object_valid :native_bool
-    return: document\hdf5\hdf5\H5HL_DLL_htri_t
+    return: document.hdf5\hdf5\H5HL_DLL_htri_t
     run:
-        return: document\hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)
+        return: document.hdf5\hdf5\H5LTpath_valid(loc_id path check_object_valid)
 ```
 
 Calling `run` yields a `H5HL_DLL_htri_t` value that another method of the same input type can receive.
@@ -19640,7 +19640,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset`](../document.lm2#L49377):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
+document.hdf5\hdf5\H5LTread_dataset(input_loc_id input_dset_name input_type_id input_buffer)
 ```
 
 <details>
@@ -19693,7 +19693,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_char`](../document.lm2#L49857):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_char(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19741,7 +19741,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_double`](../document.lm2#L49900):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_double(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19792,7 +19792,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_float`](../document.lm2#L49919):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_float(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19843,7 +19843,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_int`](../document.lm2#L49990):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_int(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19894,7 +19894,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_long`](../document.lm2#L50052):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_long(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19942,7 +19942,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_short`](../document.lm2#L50071):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
+document.hdf5\hdf5\H5LTread_dataset_short(input_loc_id input_dset_name input_buffer)
 ```
 
 <details>
@@ -19990,7 +19990,7 @@ Success: 0, Failure: -1
 **Call shape [`H5LTread_dataset_string`](../document.lm2#L49839):**
 
 ```lm2
-document\hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
+document.hdf5\hdf5\H5LTread_dataset_string(input_loc_id input_dset_name input_buf)
 ```
 
 <details>
@@ -20042,7 +20042,7 @@ Comments:
 **Call shape [`H5LTset_attribute_char`](../document.lm2#L48067):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_char(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20094,7 +20094,7 @@ Comments:
 **Call shape [`H5LTset_attribute_double`](../document.lm2#L48090):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_double(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20146,7 +20146,7 @@ Comments:
 **Call shape [`H5LTset_attribute_float`](../document.lm2#L48114):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_float(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20198,7 +20198,7 @@ Comments:
 **Call shape [`H5LTset_attribute_int`](../document.lm2#L48137):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_int(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20250,7 +20250,7 @@ Comments:
 **Call shape [`H5LTset_attribute_long`](../document.lm2#L48160):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20302,7 +20302,7 @@ Comments: This function was added to support attributes of type long long
 **Call shape [`H5LTset_attribute_long_long`](../document.lm2#L48182):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_long_long(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20357,7 +20357,7 @@ Comments:
 **Call shape [`H5LTset_attribute_short`](../document.lm2#L48205):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_short(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20408,7 +20408,7 @@ Comments: If the attribute already exists, it is overwritten
 **Call shape [`H5LTset_attribute_string`](../document.lm2#L48024):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
+document.hdf5\hdf5\H5LTset_attribute_string(input_loc_id input_obj_name input_attr_name input_attr_data)
 ```
 
 <details>
@@ -20461,7 +20461,7 @@ Comments:
 **Call shape [`H5LTset_attribute_uchar`](../document.lm2#L48228):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_uchar(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20513,7 +20513,7 @@ Comments:
 **Call shape [`H5LTset_attribute_uint`](../document.lm2#L48251):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_uint(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20565,7 +20565,7 @@ Comments:
 **Call shape [`H5LTset_attribute_ullong`](../document.lm2#L48295):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_ullong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20620,7 +20620,7 @@ Comments:
 **Call shape [`H5LTset_attribute_ulong`](../document.lm2#L48274):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_ulong(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20672,7 +20672,7 @@ Comments:
 **Call shape [`H5LTset_attribute_ushort`](../document.lm2#L48318):**
 
 ```lm2
-document\hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
+document.hdf5\hdf5\H5LTset_attribute_ushort(input_loc_id input_obj_name input_attr_name input_buffer input_size)
 ```
 
 <details>
@@ -20722,7 +20722,7 @@ Comments:
 **Call shape [`H5LTtext_to_dtype`](../document.lm2#L43449):**
 
 ```lm2
-document\hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
+document.hdf5\hdf5\H5LTtext_to_dtype(input_text input_lang_type)
 ```
 
 <details>
@@ -20777,7 +20777,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lcopy`](../document.lm2#L49096):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lcopy(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -20867,7 +20867,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lcreate_external`](../document.lm2#L43472):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lcreate_external(input_file_name input_obj_name input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -21039,7 +21039,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lcreate_hard`](../document.lm2#L49050):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lcreate_hard(input_cur_loc input_cur_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -21128,7 +21128,7 @@ H5_DLL herr_t H5Lcreate_hard_async ( const char * app_file , const char * app_fu
 **Call shape [`H5Lcreate_hard_async`](../document.lm2#L44098):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Lcreate_hard_async(input_app_file input_app_func input_app_line input_cur_loc_id input_cur_name input_new_loc_id input_new_name input_lcpl_id input_lapl_id input_es_id)
 ```
 
 <details>
@@ -21180,7 +21180,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lcreate_soft`](../document.lm2#L45209):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lcreate_soft(input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -21284,7 +21284,7 @@ H5_DLL herr_t H5Lcreate_soft_async ( const char * app_file , const char * app_fu
 **Call shape [`H5Lcreate_soft_async`](../document.lm2#L43527):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Lcreate_soft_async(input_app_file input_app_func input_app_line input_link_target input_link_loc_id input_link_name input_lcpl_id input_lapl_id input_es_id)
 ```
 
 <details>
@@ -21333,7 +21333,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lcreate_ud`](../document.lm2#L47229):**
 
 ```lm2
-document\hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lcreate_ud(input_link_loc_id input_link_name input_link_type input_udata input_udata_size input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -21418,7 +21418,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Ldelete`](../document.lm2#L48881):**
 
 ```lm2
-document\hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
+document.hdf5\hdf5\H5Ldelete(input_loc_id input_name input_lapl_id)
 ```
 
 <details>
@@ -21494,7 +21494,7 @@ H5_DLL herr_t H5Ldelete_async ( const char * app_file , const char * app_func , 
 **Call shape [`H5Ldelete_async`](../document.lm2#L44206):**
 
 ```lm2
-document\hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Ldelete_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
 ```
 
 <details>
@@ -21542,7 +21542,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Ldelete_by_idx`](../document.lm2#L47463):**
 
 ```lm2
-document\hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
+document.hdf5\hdf5\H5Ldelete_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
 ```
 
 <details>
@@ -21609,7 +21609,7 @@ H5_DLL herr_t H5Ldelete_by_idx_async ( const char * app_file , const char * app_
 **Call shape [`H5Ldelete_by_idx_async`](../document.lm2#L43667):**
 
 ```lm2
-document\hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Ldelete_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
 ```
 
 <details>
@@ -21654,7 +21654,7 @@ Success:    true/false/FAIL
 **Call shape [`H5Lexists`](../document.lm2#L48899):**
 
 ```lm2
-document\hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
+document.hdf5\hdf5\H5Lexists(input_loc_id input_name input_lapl_id)
 ```
 
 <details>
@@ -21775,7 +21775,7 @@ H5_DLL herr_t H5Lexists_async ( const char * app_file , const char * app_func , 
 **Call shape [`H5Lexists_async`](../document.lm2#L44413):**
 
 ```lm2
-document\hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Lexists_async(input_app_file input_app_func input_app_line input_loc_id input_name input_exists input_lapl_id input_es_id)
 ```
 
 <details>
@@ -21817,7 +21817,7 @@ H5_DLL herr_t H5Lget_info1 ( hid_t loc_id , const char * name , H5L_info1_t * li
 **Call shape [`H5Lget_info1`](../document.lm2#L49670):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
+document.hdf5\hdf5\H5Lget_info1(input_loc_id input_name input_linfo input_lapl_id)
 ```
 
 <details>
@@ -21918,7 +21918,7 @@ H5_DLL herr_t H5Lget_info2 ( hid_t loc_id , const char * name , H5L_info2_t * li
 **Call shape [`H5Lget_info2`](../document.lm2#L49689):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
+document.hdf5\hdf5\H5Lget_info2(input_loc_id input_name input_linfo input_lapl_id)
 ```
 
 <details>
@@ -22013,7 +22013,7 @@ H5_DLL herr_t H5Lget_info_by_idx1 ( hid_t loc_id , const char * group_name , H5_
 **Call shape [`H5Lget_info_by_idx1`](../document.lm2#L47586):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
+document.hdf5\hdf5\H5Lget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
 ```
 
 <details>
@@ -22094,7 +22094,7 @@ H5_DLL herr_t H5Lget_info_by_idx2 ( hid_t loc_id , const char * group_name , H5_
 **Call shape [`H5Lget_info_by_idx2`](../document.lm2#L47612):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
+document.hdf5\hdf5\H5Lget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_linfo input_lapl_id)
 ```
 
 <details>
@@ -22168,7 +22168,7 @@ negative value.
 **Call shape [`H5Lget_name_by_idx`](../document.lm2#L47773):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
+document.hdf5\hdf5\H5Lget_name_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_name input_size input_lapl_id)
 ```
 
 <details>
@@ -22232,7 +22232,7 @@ H5_DLL herr_t H5Lget_val ( hid_t loc_id , const char * name , void * buf , size_
 **Call shape [`H5Lget_val`](../document.lm2#L49820):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
+document.hdf5\hdf5\H5Lget_val(input_loc_id input_name input_buf input_size input_lapl_id)
 ```
 
 <details>
@@ -22310,7 +22310,7 @@ H5_DLL herr_t H5Lget_val_by_idx ( hid_t loc_id , const char * group_name , H5_in
 **Call shape [`H5Lget_val_by_idx`](../document.lm2#L47746):**
 
 ```lm2
-document\hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
+document.hdf5\hdf5\H5Lget_val_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_buf input_size input_lapl_id)
 ```
 
 <details>
@@ -22387,7 +22387,7 @@ FAIL on error (if the class is not a valid UD class ID)
 **Call shape [`H5Lis_registered`](../document.lm2#L41202):**
 
 ```lm2
-document\hdf5\hdf5\H5Lis_registered(input_id)
+document.hdf5\hdf5\H5Lis_registered(input_id)
 ```
 
 <details>
@@ -22454,7 +22454,7 @@ of the operators.
 **Call shape [`H5Literate1`](../document.lm2#L46733):**
 
 ```lm2
-document\hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
+document.hdf5\hdf5\H5Literate1(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
 ```
 
 <details>
@@ -22565,7 +22565,7 @@ of the operators.
 **Call shape [`H5Literate2`](../document.lm2#L46762):**
 
 ```lm2
-document\hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
+document.hdf5\hdf5\H5Literate2(input_grp_id input_idx_type input_order input_idx input_op input_op_data)
 ```
 
 <details>
@@ -22668,7 +22668,7 @@ of the operators.
 **Call shape [`H5Literate_async`](../document.lm2#L43634):**
 
 ```lm2
-document\hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
+document.hdf5\hdf5\H5Literate_async(input_app_file input_app_func input_app_line input_group_id input_idx_type input_order input_idx_p input_op input_op_data input_es_id)
 ```
 
 <details>
@@ -22728,7 +22728,7 @@ of the operators.
 **Call shape [`H5Literate_by_name1`](../document.lm2#L47897):**
 
 ```lm2
-document\hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Literate_by_name1(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -22844,7 +22844,7 @@ of the operators.
 **Call shape [`H5Literate_by_name2`](../document.lm2#L47834):**
 
 ```lm2
-document\hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Literate_by_name2(input_loc_id input_group_name input_idx_type input_order input_idx input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -22934,7 +22934,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lmove`](../document.lm2#L49112):**
 
 ```lm2
-document\hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Lmove(input_src_loc input_src_name input_dst_loc input_dst_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -23028,7 +23028,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lregister`](../document.lm2#L58426):**
 
 ```lm2
-document\hdf5\hdf5\H5Lregister(input_cls)
+document.hdf5\hdf5\H5Lregister(input_cls)
 ```
 
 <details>
@@ -23221,7 +23221,7 @@ Non-negative on success/ Negative on failure
 **Call shape [`H5Lunpack_elink_val`](../document.lm2#L45458):**
 
 ```lm2
-document\hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
+document.hdf5\hdf5\H5Lunpack_elink_val(input_ext_linkval input_link_size input_flags input_filename input_obj_path)
 ```
 
 <details>
@@ -23302,7 +23302,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Lunregister`](../document.lm2#L41189):**
 
 ```lm2
-document\hdf5\hdf5\H5Lunregister(input_id)
+document.hdf5\hdf5\H5Lunregister(input_id)
 ```
 
 <details>
@@ -23369,7 +23369,7 @@ of the operators.
 **Call shape [`H5Lvisit1`](../document.lm2#L46566):**
 
 ```lm2
-document\hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
+document.hdf5\hdf5\H5Lvisit1(input_grp_id input_idx_type input_order input_op input_op_data)
 ```
 
 <details>
@@ -23509,7 +23509,7 @@ of the operators.
 **Call shape [`H5Lvisit2`](../document.lm2#L46593):**
 
 ```lm2
-document\hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
+document.hdf5\hdf5\H5Lvisit2(input_grp_id input_idx_type input_order input_op input_op_data)
 ```
 
 <details>
@@ -23639,7 +23639,7 @@ of the operators.
 **Call shape [`H5Lvisit_by_name1`](../document.lm2#L47288):**
 
 ```lm2
-document\hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Lvisit_by_name1(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -23780,7 +23780,7 @@ of the operators.
 **Call shape [`H5Lvisit_by_name2`](../document.lm2#L47315):**
 
 ```lm2
-document\hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Lvisit_by_name2(input_loc_id input_group_name input_idx_type input_order input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -23899,7 +23899,7 @@ H5_DLL herr_t H5Mclose ( hid_t map_id )
 **Call shape [`H5Mclose`](../document.lm2#L42206):**
 
 ```lm2
-document\hdf5\hdf5\H5Mclose(input_map_id)
+document.hdf5\hdf5\H5Mclose(input_map_id)
 ```
 
 <details>
@@ -23946,7 +23946,7 @@ H5_DLL herr_t H5Mclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Mclose_async`](../document.lm2#L44606):**
 
 ```lm2
-document\hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
+document.hdf5\hdf5\H5Mclose_async(input_app_file input_app_func input_app_line input_map_id input_es_id)
 ```
 
 <details>
@@ -23997,7 +23997,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mcreate`](../document.lm2#L49263):**
 
 ```lm2
-document\hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
+document.hdf5\hdf5\H5Mcreate(input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id)
 ```
 
 <details>
@@ -24059,7 +24059,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mcreate_anon`](../document.lm2#L42106):**
 
 ```lm2
-document\hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
+document.hdf5\hdf5\H5Mcreate_anon(input_loc_id input_key_type_id input_val_type_id input_mcpl_id input_mapl_id)
 ```
 
 <details>
@@ -24120,7 +24120,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mcreate_async`](../document.lm2#L43939):**
 
 ```lm2
-document\hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
+document.hdf5\hdf5\H5Mcreate_async(input_app_file input_app_func input_app_line input_loc_id input_name input_key_type_id input_val_type_id input_lcpl_id input_mcpl_id input_mapl_id input_es_id)
 ```
 
 <details>
@@ -24166,7 +24166,7 @@ SUCCEED/FAIL
 **Call shape [`H5Mdelete`](../document.lm2#L50637):**
 
 ```lm2
-document\hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
+document.hdf5\hdf5\H5Mdelete(input_map_id input_key_mem_type_id input_key input_dxpl_id)
 ```
 
 <details>
@@ -24226,7 +24226,7 @@ SUCCEED/FAIL
 **Call shape [`H5Mexists`](../document.lm2#L50703):**
 
 ```lm2
-document\hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
+document.hdf5\hdf5\H5Mexists(input_map_id input_key_mem_type_id input_key input_exists input_dxpl_id)
 ```
 
 <details>
@@ -24286,7 +24286,7 @@ SUCCEED/FAIL
 **Call shape [`H5Mget`](../document.lm2#L50682):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+document.hdf5\hdf5\H5Mget(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
 ```
 
 <details>
@@ -24351,7 +24351,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mget_access_plist`](../document.lm2#L42171):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_access_plist(input_map_id)
+document.hdf5\hdf5\H5Mget_access_plist(input_map_id)
 ```
 
 <details>
@@ -24404,7 +24404,7 @@ H5_DLL herr_t H5Mget_async ( const char * app_file , const char * app_func , uns
 **Call shape [`H5Mget_async`](../document.lm2#L44716):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5Mget_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -24445,7 +24445,7 @@ H5_DLL herr_t H5Mget_count ( hid_t map_id , hsize_t * count , hid_t dxpl_id )
 **Call shape [`H5Mget_count`](../document.lm2#L53543):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
+document.hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
 ```
 
 <a id="worked-capi_53553a851c4a1597"></a>
@@ -24454,7 +24454,7 @@ document\hdf5\hdf5\H5Mget_count(input_map_id input_count input_dxpl_id)
 Check the HDF5 status after `H5Mget_count`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Mget_count(map_id count dxpl_id)
 failed :int (status < 0)
 ```
 
@@ -24502,7 +24502,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mget_create_plist`](../document.lm2#L42179):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_create_plist(input_map_id)
+document.hdf5\hdf5\H5Mget_create_plist(input_map_id)
 ```
 
 <details>
@@ -24547,7 +24547,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mget_key_type`](../document.lm2#L42187):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_key_type(input_map_id)
+document.hdf5\hdf5\H5Mget_key_type(input_map_id)
 ```
 
 <details>
@@ -24592,7 +24592,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mget_val_type`](../document.lm2#L42195):**
 
 ```lm2
-document\hdf5\hdf5\H5Mget_val_type(input_map_id)
+document.hdf5\hdf5\H5Mget_val_type(input_map_id)
 ```
 
 <details>
@@ -24640,7 +24640,7 @@ Last value returned by op
 **Call shape [`H5Miterate`](../document.lm2#L53569):**
 
 ```lm2
-document\hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
+document.hdf5\hdf5\H5Miterate(input_map_id input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id)
 ```
 
 <details>
@@ -24728,7 +24728,7 @@ Last value returned by op
 **Call shape [`H5Miterate_by_name`](../document.lm2#L49948):**
 
 ```lm2
-document\hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
+document.hdf5\hdf5\H5Miterate_by_name(input_loc_id input_map_name input_idx input_key_mem_type_id input_op input_op_data input_dxpl_id input_lapl_id)
 ```
 
 <details>
@@ -24813,7 +24813,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mopen`](../document.lm2#L48933):**
 
 ```lm2
-document\hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
+document.hdf5\hdf5\H5Mopen(input_loc_id input_name input_mapl_id)
 ```
 
 <details>
@@ -24871,7 +24871,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Mopen_async`](../document.lm2#L44258):**
 
 ```lm2
-document\hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
+document.hdf5\hdf5\H5Mopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_mapl_id input_es_id)
 ```
 
 <details>
@@ -24919,7 +24919,7 @@ SUCCEED/FAIL
 **Call shape [`H5Mput`](../document.lm2#L50659):**
 
 ```lm2
-document\hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
+document.hdf5\hdf5\H5Mput(input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id)
 ```
 
 <details>
@@ -24989,7 +24989,7 @@ H5_DLL herr_t H5Mput_async ( const char * app_file , const char * app_func , uns
 **Call shape [`H5Mput_async`](../document.lm2#L44746):**
 
 ```lm2
-document\hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5Mput_async(input_app_file input_app_func input_app_line input_map_id input_key_mem_type_id input_key input_val_mem_type_id input_value input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -25036,7 +25036,7 @@ Failure:    Negative
 **Call shape [`H5Oare_mdc_flushes_disabled`](../document.lm2#L53782):**
 
 ```lm2
-document\hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
+document.hdf5\hdf5\H5Oare_mdc_flushes_disabled(input_object_id input_are_disabled)
 ```
 
 <details>
@@ -25099,7 +25099,7 @@ H5_DLL herr_t H5Oclose ( hid_t object_id )
 **Call shape [`H5Oclose`](../document.lm2#L42254):**
 
 ```lm2
-document\hdf5\hdf5\H5Oclose(input_object_id)
+document.hdf5\hdf5\H5Oclose(input_object_id)
 ```
 
 <details>
@@ -25149,7 +25149,7 @@ H5_DLL herr_t H5Oclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Oclose_async`](../document.lm2#L44647):**
 
 ```lm2
-document\hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
+document.hdf5\hdf5\H5Oclose_async(input_app_file input_app_func input_app_line input_object_id input_es_id)
 ```
 
 <details>
@@ -25197,7 +25197,7 @@ SUCCEED/FAIL
 **Call shape [`H5Ocopy`](../document.lm2#L49072):**
 
 ```lm2
-document\hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
+document.hdf5\hdf5\H5Ocopy(input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id)
 ```
 
 <details>
@@ -25386,7 +25386,7 @@ H5_DLL herr_t H5Ocopy_async ( const char * app_file , const char * app_func , un
 **Call shape [`H5Ocopy_async`](../document.lm2#L44127):**
 
 ```lm2
-document\hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
+document.hdf5\hdf5\H5Ocopy_async(input_app_file input_app_func input_app_line input_src_loc_id input_src_name input_dst_loc_id input_dst_name input_ocpypl_id input_lcpl_id input_es_id)
 ```
 
 <details>
@@ -25428,7 +25428,7 @@ Failure:	Negative
 **Call shape [`H5Odecr_refcount`](../document.lm2#L42263):**
 
 ```lm2
-document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
+document.hdf5\hdf5\H5Odecr_refcount(input_object_id)
 ```
 
 <a id="worked-capi_cac2dd5d7b073388"></a>
@@ -25437,7 +25437,7 @@ document\hdf5\hdf5\H5Odecr_refcount(input_object_id)
 Check the HDF5 status after `H5Odecr_refcount`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Odecr_refcount(object_id)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Odecr_refcount(object_id)
 failed :int (status < 0)
 ```
 
@@ -25491,7 +25491,7 @@ Failure:    Negative
 **Call shape [`H5Odisable_mdc_flushes`](../document.lm2#L42274):**
 
 ```lm2
-document\hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
+document.hdf5\hdf5\H5Odisable_mdc_flushes(input_object_id)
 ```
 
 <details>
@@ -25563,7 +25563,7 @@ Failure:    Negative
 **Call shape [`H5Oenable_mdc_flushes`](../document.lm2#L42285):**
 
 ```lm2
-document\hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
+document.hdf5\hdf5\H5Oenable_mdc_flushes(input_object_id)
 ```
 
 <details>
@@ -25639,7 +25639,7 @@ Failure:    FAIL
 **Call shape [`H5Oexists_by_name`](../document.lm2#L48915):**
 
 ```lm2
-document\hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
+document.hdf5\hdf5\H5Oexists_by_name(input_loc_id input_name input_lapl_id)
 ```
 
 <details>
@@ -25750,7 +25750,7 @@ H5_DLL herr_t H5Oflush ( hid_t obj_id )
 **Call shape [`H5Oflush`](../document.lm2#L42231):**
 
 ```lm2
-document\hdf5\hdf5\H5Oflush(input_obj_id)
+document.hdf5\hdf5\H5Oflush(input_obj_id)
 ```
 
 <details>
@@ -25795,7 +25795,7 @@ H5_DLL herr_t H5Oflush_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Oflush_async`](../document.lm2#L44627):**
 
 ```lm2
-document\hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
+document.hdf5\hdf5\H5Oflush_async(input_app_file input_app_func input_app_line input_obj_id input_es_id)
 ```
 
 <details>
@@ -25839,7 +25839,7 @@ than `bufsize.` Otherwise returns a negative value.
 **Call shape [`H5Oget_comment`](../document.lm2#L53011):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
+document.hdf5\hdf5\H5Oget_comment(input_obj_id input_comment input_bufsize)
 ```
 
 <details>
@@ -25902,7 +25902,7 @@ Otherwise returns a negative value.
 **Call shape [`H5Oget_comment_by_name`](../document.lm2#L49881):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
+document.hdf5\hdf5\H5Oget_comment_by_name(input_loc_id input_name input_comment input_bufsize input_lapl_id)
 ```
 
 <details>
@@ -25969,7 +25969,7 @@ H5_DLL herr_t H5Oget_info1 ( hid_t loc_id , H5O_info1_t * oinfo )
 **Call shape [`H5Oget_info1`](../document.lm2#L52575):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
+document.hdf5\hdf5\H5Oget_info1(input_loc_id input_oinfo)
 ```
 
 <details>
@@ -26037,7 +26037,7 @@ H5_DLL herr_t H5Oget_info2 ( hid_t loc_id , H5O_info1_t * oinfo , unsigned field
 **Call shape [`H5Oget_info2`](../document.lm2#L52594):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
+document.hdf5\hdf5\H5Oget_info2(input_loc_id input_oinfo input_fields)
 ```
 
 <details>
@@ -26099,7 +26099,7 @@ H5_DLL herr_t H5Oget_info3 ( hid_t loc_id , H5O_info2_t * oinfo , unsigned field
 **Call shape [`H5Oget_info3`](../document.lm2#L52612):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
+document.hdf5\hdf5\H5Oget_info3(input_loc_id input_oinfo input_fields)
 ```
 
 <details>
@@ -26167,7 +26167,7 @@ H5_DLL herr_t H5Oget_info_by_idx1 ( hid_t loc_id , const char * group_name , H5_
 **Call shape [`H5Oget_info_by_idx1`](../document.lm2#L47637):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_idx1(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_lapl_id)
 ```
 
 <details>
@@ -26235,7 +26235,7 @@ H5_DLL herr_t H5Oget_info_by_idx2 ( hid_t loc_id , const char * group_name , H5_
 **Call shape [`H5Oget_info_by_idx2`](../document.lm2#L47664):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_idx2(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26306,7 +26306,7 @@ H5_DLL herr_t H5Oget_info_by_idx3 ( hid_t loc_id , const char * group_name , H5_
 **Call shape [`H5Oget_info_by_idx3`](../document.lm2#L47691):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_idx3(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26370,7 +26370,7 @@ H5_DLL herr_t H5Oget_info_by_name1 ( hid_t loc_id , const char * name , H5O_info
 **Call shape [`H5Oget_info_by_name1`](../document.lm2#L49710):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_name1(input_loc_id input_name input_oinfo input_lapl_id)
 ```
 
 <details>
@@ -26429,7 +26429,7 @@ H5_DLL herr_t H5Oget_info_by_name2 ( hid_t loc_id , const char * name , H5O_info
 **Call shape [`H5Oget_info_by_name2`](../document.lm2#L49733):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_name2(input_loc_id input_name input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26487,7 +26487,7 @@ H5_DLL herr_t H5Oget_info_by_name3 ( hid_t loc_id , const char * name , H5O_info
 **Call shape [`H5Oget_info_by_name3`](../document.lm2#L49756):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_info_by_name3(input_loc_id input_name input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26545,7 +26545,7 @@ H5_DLL herr_t H5Oget_info_by_name_async ( const char * app_file , const char * a
 **Call shape [`H5Oget_info_by_name_async`](../document.lm2#L44389):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Oget_info_by_name_async(input_app_file input_app_func input_app_line input_loc_id input_name input_oinfo input_fields input_lapl_id input_es_id)
 ```
 
 **C implementation:** [H5O.c:1175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5O.c&lang=en#line-1175)
@@ -26579,7 +26579,7 @@ H5_DLL herr_t H5Oget_native_info ( hid_t loc_id , H5O_native_info_t * oinfo , un
 **Call shape [`H5Oget_native_info`](../document.lm2#L52647):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
+document.hdf5\hdf5\H5Oget_native_info(input_loc_id input_oinfo input_fields)
 ```
 
 <details>
@@ -26635,7 +26635,7 @@ H5_DLL herr_t H5Oget_native_info_by_idx ( hid_t loc_id , const char * group_name
 **Call shape [`H5Oget_native_info_by_idx`](../document.lm2#L47718):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_native_info_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26691,7 +26691,7 @@ H5_DLL herr_t H5Oget_native_info_by_name ( hid_t loc_id , const char * name , H5
 **Call shape [`H5Oget_native_info_by_name`](../document.lm2#L49778):**
 
 ```lm2
-document\hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
+document.hdf5\hdf5\H5Oget_native_info_by_name(input_loc_id input_name input_oinfo input_fields input_lapl_id)
 ```
 
 <details>
@@ -26742,7 +26742,7 @@ Failure:	Negative
 **Call shape [`H5Oincr_refcount`](../document.lm2#L42294):**
 
 ```lm2
-document\hdf5\hdf5\H5Oincr_refcount(input_object_id)
+document.hdf5\hdf5\H5Oincr_refcount(input_object_id)
 ```
 
 <details>
@@ -26814,7 +26814,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Olink`](../document.lm2#L50553):**
 
 ```lm2
-document\hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
+document.hdf5\hdf5\H5Olink(input_obj_id input_new_loc_id input_new_name input_lcpl_id input_lapl_id)
 ```
 
 <details>
@@ -26902,7 +26902,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Oopen`](../document.lm2#L48864):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
+document.hdf5\hdf5\H5Oopen(input_loc_id input_name input_lapl_id)
 ```
 
 <details>
@@ -26988,7 +26988,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Oopen_async`](../document.lm2#L44232):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Oopen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_es_id)
 ```
 
 <details>
@@ -27033,7 +27033,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Oopen_by_addr`](../document.lm2#L50434):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
+document.hdf5\hdf5\H5Oopen_by_addr(input_loc_id input_addr)
 ```
 
 <details>
@@ -27139,7 +27139,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Oopen_by_idx`](../document.lm2#L47439):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
+document.hdf5\hdf5\H5Oopen_by_idx(input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id)
 ```
 
 <details>
@@ -27238,7 +27238,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Oopen_by_idx_async`](../document.lm2#L43699):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
+document.hdf5\hdf5\H5Oopen_by_idx_async(input_app_file input_app_func input_app_line input_loc_id input_group_name input_idx_type input_order input_n input_lapl_id input_es_id)
 ```
 
 <details>
@@ -27283,7 +27283,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Oopen_by_token`](../document.lm2#L45987):**
 
 ```lm2
-document\hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
+document.hdf5\hdf5\H5Oopen_by_token(input_loc_id input_token)
 ```
 
 <details>
@@ -27329,7 +27329,7 @@ H5_DLL herr_t H5Orefresh ( hid_t oid )
 **Call shape [`H5Orefresh`](../document.lm2#L42307):**
 
 ```lm2
-document\hdf5\hdf5\H5Orefresh(input_oid)
+document.hdf5\hdf5\H5Orefresh(input_oid)
 ```
 
 <details>
@@ -27374,7 +27374,7 @@ H5_DLL herr_t H5Orefresh_async ( const char * app_file , const char * app_func ,
 **Call shape [`H5Orefresh_async`](../document.lm2#L44668):**
 
 ```lm2
-document\hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
+document.hdf5\hdf5\H5Orefresh_async(input_app_file input_app_func input_app_line input_oid input_es_id)
 ```
 
 <details>
@@ -27418,7 +27418,7 @@ SUCCEED/FAIL
 **Call shape [`H5Oset_comment`](../document.lm2#L47064):**
 
 ```lm2
-document\hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
+document.hdf5\hdf5\H5Oset_comment(input_obj_id input_comment)
 ```
 
 <details>
@@ -27490,7 +27490,7 @@ SUCCEED/FAIL
 **Call shape [`H5Oset_comment_by_name`](../document.lm2#L48337):**
 
 ```lm2
-document\hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
+document.hdf5\hdf5\H5Oset_comment_by_name(input_loc_id input_name input_comment input_lapl_id)
 ```
 
 <details>
@@ -27577,7 +27577,7 @@ Failure:    Negative
 **Call shape [`H5Otoken_cmp`](../document.lm2#L53168):**
 
 ```lm2
-document\hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
+document.hdf5\hdf5\H5Otoken_cmp(input_loc_id input_token1 input_token2 input_cmp_value)
 ```
 
 <details>
@@ -27659,7 +27659,7 @@ Failure:    Negative
 **Call shape [`H5Otoken_from_str`](../document.lm2#L49798):**
 
 ```lm2
-document\hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
+document.hdf5\hdf5\H5Otoken_from_str(input_loc_id input_token_str input_token)
 ```
 
 <details>
@@ -27710,7 +27710,7 @@ Failure:    Negative
 **Call shape [`H5Otoken_to_str`](../document.lm2#L53188):**
 
 ```lm2
-document\hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
+document.hdf5\hdf5\H5Otoken_to_str(input_loc_id input_token input_token_str)
 ```
 
 <details>
@@ -27774,7 +27774,7 @@ of the operators.
 **Call shape [`H5Ovisit1`](../document.lm2#L46620):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
+document.hdf5\hdf5\H5Ovisit1(input_obj_id input_idx_type input_order input_op input_op_data)
 ```
 
 <details>
@@ -27910,7 +27910,7 @@ of the operators.
 **Call shape [`H5Ovisit2`](../document.lm2#L46649):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
+document.hdf5\hdf5\H5Ovisit2(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
 ```
 
 <details>
@@ -28050,7 +28050,7 @@ of the operators.
 **Call shape [`H5Ovisit3`](../document.lm2#L46678):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
+document.hdf5\hdf5\H5Ovisit3(input_obj_id input_idx_type input_order input_op input_op_data input_fields)
 ```
 
 <details>
@@ -28197,7 +28197,7 @@ of the operators.
 **Call shape [`H5Ovisit_by_name1`](../document.lm2#L47347):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
+document.hdf5\hdf5\H5Ovisit_by_name1(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_lapl_id)
 ```
 
 <details>
@@ -28357,7 +28357,7 @@ of the operators.
 **Call shape [`H5Ovisit_by_name2`](../document.lm2#L47381):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
+document.hdf5\hdf5\H5Ovisit_by_name2(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
 ```
 
 <details>
@@ -28519,7 +28519,7 @@ of the operators.
 **Call shape [`H5Ovisit_by_name3`](../document.lm2#L47415):**
 
 ```lm2
-document\hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
+document.hdf5\hdf5\H5Ovisit_by_name3(input_loc_id input_obj_name input_idx_type input_order input_op input_op_data input_fields input_lapl_id)
 ```
 
 <details>
@@ -28657,7 +28657,7 @@ Failure:   Negative
 **Call shape [`H5PLappend`](../document.lm2#L41350):**
 
 ```lm2
-document\hdf5\hdf5\H5PLappend(input_search_path)
+document.hdf5\hdf5\H5PLappend(input_search_path)
 ```
 
 <details>
@@ -28709,7 +28709,7 @@ Failure:    A negative value
 **Call shape [`H5PLget`](../document.lm2#L58189):**
 
 ```lm2
-document\hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
+document.hdf5\hdf5\H5PLget(input_index input_path_buf input_buf_size)
 ```
 
 <details>
@@ -28774,7 +28774,7 @@ H5_DLL herr_t H5PLget_loading_state ( unsigned int * plugin_control_mask )
 **Call shape [`H5PLget_loading_state`](../document.lm2#L58590):**
 
 ```lm2
-document\hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
+document.hdf5\hdf5\H5PLget_loading_state(input_plugin_control_mask)
 ```
 
 <details>
@@ -28812,7 +28812,7 @@ H5PLUGIN_DLL const void * H5PLget_plugin_info ( void )
 **Call shape [`H5PLget_plugin_info`](../document.lm2#L58292):**
 
 ```lm2
-document\hdf5\hdf5\H5PLget_plugin_info()
+document.hdf5\hdf5\H5PLget_plugin_info()
 ```
 
 Source: [H5PLextern.h:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-37) · [LMX adapter: document.lm2:58287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58287)
@@ -28840,7 +28840,7 @@ H5PLUGIN_DLL H5PL_type_t H5PLget_plugin_type ( void )
 **Call shape [`H5PLget_plugin_type`](../document.lm2#L58214):**
 
 ```lm2
-document\hdf5\hdf5\H5PLget_plugin_type()
+document.hdf5\hdf5\H5PLget_plugin_type()
 ```
 
 Source: [null_vfd_plugin.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Ftest%2Fnull_vfd_plugin.c&lang=en#line-153) · [H5PLextern.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5PLextern.h&lang=en#line-36) · [LMX adapter: document.lm2:58208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-58208)
@@ -28876,7 +28876,7 @@ Failure:   Negative
 **Call shape [`H5PLinsert`](../document.lm2#L45257):**
 
 ```lm2
-document\hdf5\hdf5\H5PLinsert(input_search_path input_index)
+document.hdf5\hdf5\H5PLinsert(input_search_path input_index)
 ```
 
 <details>
@@ -28926,7 +28926,7 @@ Failure:   Negative
 **Call shape [`H5PLprepend`](../document.lm2#L41358):**
 
 ```lm2
-document\hdf5\hdf5\H5PLprepend(input_search_path)
+document.hdf5\hdf5\H5PLprepend(input_search_path)
 ```
 
 <details>
@@ -28977,7 +28977,7 @@ Non-negative or success.
 **Call shape [`H5PLremove`](../document.lm2#L58603):**
 
 ```lm2
-document\hdf5\hdf5\H5PLremove(input_index)
+document.hdf5\hdf5\H5PLremove(input_index)
 ```
 
 <details>
@@ -29027,7 +29027,7 @@ Non-negative or success.
 **Call shape [`H5PLreplace`](../document.lm2#L45266):**
 
 ```lm2
-document\hdf5\hdf5\H5PLreplace(input_search_path input_index)
+document.hdf5\hdf5\H5PLreplace(input_search_path input_index)
 ```
 
 <details>
@@ -29077,7 +29077,7 @@ Failure:   Negative
 **Call shape [`H5PLset_loading_state`](../document.lm2#L58646):**
 
 ```lm2
-document\hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
+document.hdf5\hdf5\H5PLset_loading_state(input_plugin_control_mask)
 ```
 
 <details>
@@ -29158,7 +29158,7 @@ SUCCEED/FAIL
 **Call shape [`H5PLsize`](../document.lm2#L58574):**
 
 ```lm2
-document\hdf5\hdf5\H5PLsize(input_num_paths)
+document.hdf5\hdf5\H5PLsize(input_num_paths)
 ```
 
 <a id="worked-capi_8fefa2e716363228"></a>
@@ -29167,7 +29167,7 @@ document\hdf5\hdf5\H5PLsize(input_num_paths)
 Check the HDF5 status after `H5PLsize`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5PLsize(num_paths)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5PLsize(num_paths)
 failed :int (status < 0)
 ```
 
@@ -29220,7 +29220,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTappend`](../document.lm2#L54977):**
 
 ```lm2
-document\hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
+document.hdf5\hdf5\H5PTappend(input_table_id input_nrecords input_data)
 ```
 
 <details>
@@ -29265,7 +29265,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTclose`](../document.lm2#L42774):**
 
 ```lm2
-document\hdf5\hdf5\H5PTclose(input_table_id)
+document.hdf5\hdf5\H5PTclose(input_table_id)
 ```
 
 <details>
@@ -29316,7 +29316,7 @@ Success: table ID, Failure: FAIL
 **Call shape [`H5PTcreate`](../document.lm2#L49336):**
 
 ```lm2
-document\hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
+document.hdf5\hdf5\H5PTcreate(input_loc_id input_dset_name input_dtype_id input_chunk_size input_plist_id)
 ```
 
 <details>
@@ -29382,7 +29382,7 @@ H5HL_DLL hid_t H5PTcreate_fl ( hid_t loc_id , const char * dset_name , hid_t dty
 **Call shape [`H5PTcreate_fl`](../document.lm2#L49357):**
 
 ```lm2
-document\hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
+document.hdf5\hdf5\H5PTcreate_fl(input_loc_id input_dset_name input_dtype_id input_chunk_size input_compression)
 ```
 
 <details>
@@ -29432,7 +29432,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTcreate_index`](../document.lm2#L42785):**
 
 ```lm2
-document\hdf5\hdf5\H5PTcreate_index(input_table_id)
+document.hdf5\hdf5\H5PTcreate_index(input_table_id)
 ```
 
 <details>
@@ -29480,7 +29480,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTfree_vlen_buff`](../document.lm2#L55013):**
 
 ```lm2
-document\hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
+document.hdf5\hdf5\H5PTfree_vlen_buff(input_table_id input_bufflen input_buff)
 ```
 
 <details>
@@ -29529,7 +29529,7 @@ SUCCEED/FAIL
 **Call shape [`H5PTget_dataset`](../document.lm2#L42818):**
 
 ```lm2
-document\hdf5\hdf5\H5PTget_dataset(input_table_id)
+document.hdf5\hdf5\H5PTget_dataset(input_table_id)
 ```
 
 <details>
@@ -29574,7 +29574,7 @@ H5HL_DLL herr_t H5PTget_index ( hid_t table_id , hsize_t * pt_index )
 **Call shape [`H5PTget_index`](../document.lm2#L53527):**
 
 ```lm2
-document\hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
+document.hdf5\hdf5\H5PTget_index(input_table_id input_pt_index)
 ```
 
 <details>
@@ -29618,7 +29618,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTget_next`](../document.lm2#L55032):**
 
 ```lm2
-document\hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
+document.hdf5\hdf5\H5PTget_next(input_table_id input_nrecords input_data)
 ```
 
 <details>
@@ -29670,7 +29670,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTget_num_packets`](../document.lm2#L53513):**
 
 ```lm2
-document\hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
+document.hdf5\hdf5\H5PTget_num_packets(input_table_id input_nrecords)
 ```
 
 <details>
@@ -29715,7 +29715,7 @@ Success: datatype ID, Failure: H5I_INVALID_HID
 **Call shape [`H5PTget_type`](../document.lm2#L42828):**
 
 ```lm2
-document\hdf5\hdf5\H5PTget_type(input_table_id)
+document.hdf5\hdf5\H5PTget_type(input_table_id)
 ```
 
 <details>
@@ -29763,7 +29763,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTis_valid`](../document.lm2#L42794):**
 
 ```lm2
-document\hdf5\hdf5\H5PTis_valid(input_table_id)
+document.hdf5\hdf5\H5PTis_valid(input_table_id)
 ```
 
 <details>
@@ -29809,7 +29809,7 @@ True: 1, False: 0, Failure: FAIL
 **Call shape [`H5PTis_varlen`](../document.lm2#L42804):**
 
 ```lm2
-document\hdf5\hdf5\H5PTis_varlen(input_table_id)
+document.hdf5\hdf5\H5PTis_varlen(input_table_id)
 ```
 
 <a id="worked-capi_83aabe3eacfc255a"></a>
@@ -29818,7 +29818,7 @@ document\hdf5\hdf5\H5PTis_varlen(input_table_id)
 Check the HDF5 status after `H5PTis_varlen`.
 
 ```lm2
-status :document\hdf5\hdf5\H5HL_DLL_herr_t document\hdf5\hdf5\H5PTis_varlen(table_id)
+status :document.hdf5\hdf5\H5HL_DLL_herr_t document.hdf5\hdf5\H5PTis_varlen(table_id)
 failed :int (status < 0)
 ```
 
@@ -29872,7 +29872,7 @@ Success: table ID, Failure: Negative
 **Call shape [`H5PTopen`](../document.lm2#L46935):**
 
 ```lm2
-document\hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
+document.hdf5\hdf5\H5PTopen(input_loc_id input_dset_name)
 ```
 
 <details>
@@ -29921,7 +29921,7 @@ Success: SUCCEED, Failure: FAIL
 **Call shape [`H5PTread_packets`](../document.lm2#L51491):**
 
 ```lm2
-document\hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
+document.hdf5\hdf5\H5PTread_packets(input_table_id input_start input_nrecords input_data)
 ```
 
 <details>
@@ -29970,7 +29970,7 @@ H5HL_DLL herr_t H5PTset_index ( hid_t table_id , hsize_t pt_index )
 **Call shape [`H5PTset_index`](../document.lm2#L51291):**
 
 ```lm2
-document\hdf5\hdf5\H5PTset_index(input_table_id input_pt_index)
+document.hdf5\hdf5\H5PTset_index(input_table_id input_pt_index)
 ```
 
 **C implementation:** [H5PT.c:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fhl%2Fsrc%2FH5PT.c&lang=en#line-628)
@@ -30007,7 +30007,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Padd_merge_committed_dtype_path`](../document.lm2#L47139):**
 
 ```lm2
-document\hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
+document.hdf5\hdf5\H5Padd_merge_committed_dtype_path(input_plist_id input_path)
 ```
 
 <details>
@@ -30154,7 +30154,7 @@ Failure:    FAIL on error
 **Call shape [`H5Pall_filters_avail`](../document.lm2#L42480):**
 
 ```lm2
-document\hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
+document.hdf5\hdf5\H5Pall_filters_avail(input_plist_id)
 ```
 
 <details>
@@ -30199,7 +30199,7 @@ H5_DLL herr_t H5Pclose ( hid_t plist_id )
 **Call shape [`H5Pclose`](../document.lm2#L42427):**
 
 ```lm2
-document\hdf5\hdf5\H5Pclose(input_plist_id)
+document.hdf5\hdf5\H5Pclose(input_plist_id)
 ```
 
 <details>
@@ -30242,7 +30242,7 @@ H5_DLL herr_t H5Pclose_class ( hid_t plist_id )
 **Call shape [`H5Pclose_class`](../document.lm2#L42434):**
 
 ```lm2
-document\hdf5\hdf5\H5Pclose_class(input_plist_id)
+document.hdf5\hdf5\H5Pclose_class(input_plist_id)
 ```
 
 <details>
@@ -30289,7 +30289,7 @@ H5_DLL hid_t H5Pcopy ( hid_t plist_id )
 **Call shape [`H5Pcopy`](../document.lm2#L42346):**
 
 ```lm2
-document\hdf5\hdf5\H5Pcopy(input_plist_id)
+document.hdf5\hdf5\H5Pcopy(input_plist_id)
 ```
 
 <details>
@@ -30334,7 +30334,7 @@ H5_DLL herr_t H5Pcopy_prop ( hid_t dst_id , hid_t src_id , const char * name )
 **Call shape [`H5Pcopy_prop`](../document.lm2#L50505):**
 
 ```lm2
-document\hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
+document.hdf5\hdf5\H5Pcopy_prop(input_dst_id input_src_id input_name)
 ```
 
 <details>
@@ -30430,7 +30430,7 @@ H5_DLL hid_t H5Pcreate ( hid_t cls_id )
 **Call shape [`H5Pcreate`](../document.lm2#L41528):**
 
 ```lm2
-document\hdf5\hdf5\H5Pcreate(input_cls_id)
+document.hdf5\hdf5\H5Pcreate(input_cls_id)
 ```
 
 <details>
@@ -30499,7 +30499,7 @@ H5_DLL hid_t H5Pcreate_class ( hid_t parent , const char * name , H5P_cls_create
 **Call shape [`H5Pcreate_class`](../document.lm2#L47259):**
 
 ```lm2
-document\hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
+document.hdf5\hdf5\H5Pcreate_class(input_parent input_name input_create input_create_data input_copy input_copy_data input_close input_close_data)
 ```
 
 <details>
@@ -30576,7 +30576,7 @@ H5_DLL hid_t H5Pdecode ( const void * buf )
 **Call shape [`H5Pdecode`](../document.lm2#L41372):**
 
 ```lm2
-document\hdf5\hdf5\H5Pdecode(input_buf)
+document.hdf5\hdf5\H5Pdecode(input_buf)
 ```
 
 <details>
@@ -30650,7 +30650,7 @@ H5_DLL herr_t H5Pencode1 ( hid_t plist_id , void * buf , size_t * nalloc )
 **Call shape [`H5Pencode1`](../document.lm2#L52781):**
 
 ```lm2
-document\hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
+document.hdf5\hdf5\H5Pencode1(input_plist_id input_buf input_nalloc)
 ```
 
 <details>
@@ -30734,7 +30734,7 @@ H5_DLL herr_t H5Pencode2 ( hid_t plist_id , void * buf , size_t * nalloc , hid_t
 **Call shape [`H5Pencode2`](../document.lm2#L52822):**
 
 ```lm2
-document\hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
+document.hdf5\hdf5\H5Pencode2(input_plist_id input_buf input_nalloc input_fapl_id)
 ```
 
 <details>
@@ -30829,7 +30829,7 @@ H5_DLL htri_t H5Pequal ( hid_t id1 , hid_t id2 )
 **Call shape [`H5Pequal`](../document.lm2#L41994):**
 
 ```lm2
-document\hdf5\hdf5\H5Pequal(input_id1 input_id2)
+document.hdf5\hdf5\H5Pequal(input_id1 input_id2)
 ```
 
 <details>
@@ -30893,7 +30893,7 @@ H5_DLL htri_t H5Pexist ( hid_t plist_id , const char * name )
 **Call shape [`H5Pexist`](../document.lm2#L47122):**
 
 ```lm2
-document\hdf5\hdf5\H5Pexist(input_plist_id input_name)
+document.hdf5\hdf5\H5Pexist(input_plist_id input_name)
 ```
 
 <details>
@@ -30960,7 +30960,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pfill_value_defined`](../document.lm2#L52014):**
 
 ```lm2
-document\hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
+document.hdf5\hdf5\H5Pfill_value_defined(input_plist input_status)
 ```
 
 <details>
@@ -31023,7 +31023,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pfree_merge_committed_dtype_paths`](../document.lm2#L42443):**
 
 ```lm2
-document\hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
+document.hdf5\hdf5\H5Pfree_merge_committed_dtype_paths(input_plist_id)
 ```
 
 <details>
@@ -31105,7 +31105,7 @@ H5_DLL herr_t H5Pget ( hid_t plist_id , const char * name , void * value )
 **Call shape [`H5Pget`](../document.lm2#L49615):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
+document.hdf5\hdf5\H5Pget(input_plist_id input_name input_value)
 ```
 
 <details>
@@ -31154,7 +31154,7 @@ H5_DLL herr_t H5Pget_actual_selection_io_mode ( hid_t plist_id , uint32_t * actu
 **Call shape [`H5Pget_actual_selection_io_mode`](../document.lm2#L54531):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
+document.hdf5\hdf5\H5Pget_actual_selection_io_mode(input_plist_id input_actual_selection_io_mode)
 ```
 
 <details>
@@ -31225,7 +31225,7 @@ H5_DLL herr_t H5Pget_alignment ( hid_t fapl_id , hsize_t * threshold , hsize_t *
 **Call shape [`H5Pget_alignment`](../document.lm2#L53602):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
+document.hdf5\hdf5\H5Pget_alignment(input_fapl_id input_threshold input_alignment)
 ```
 
 <details>
@@ -31265,7 +31265,7 @@ H5_DLL herr_t H5Pget_all_coll_metadata_ops ( hid_t plist_id , bool * is_collecti
 **Call shape [`H5Pget_all_coll_metadata_ops`](../document.lm2#L53812):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
+document.hdf5\hdf5\H5Pget_all_coll_metadata_ops(input_plist_id input_is_collective)
 ```
 
 <details>
@@ -31307,7 +31307,7 @@ H5_DLL herr_t H5Pget_alloc_time ( hid_t plist_id , H5D_alloc_time_t * alloc_time
 **Call shape [`H5Pget_alloc_time`](../document.lm2#L51971):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
+document.hdf5\hdf5\H5Pget_alloc_time(input_plist_id input_alloc_time)
 ```
 
 <details>
@@ -31378,7 +31378,7 @@ H5_DLL herr_t H5Pget_append_flush ( hid_t dapl_id , unsigned dims , hsize_t boun
 **Call shape [`H5Pget_append_flush`](../document.lm2#L55817):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
+document.hdf5\hdf5\H5Pget_append_flush(input_dapl_id input_dims input_boundary input_func input_udata)
 ```
 
 <details>
@@ -31429,7 +31429,7 @@ H5_DLL herr_t H5Pget_attr_creation_order ( hid_t plist_id , unsigned * crt_order
 **Call shape [`H5Pget_attr_creation_order`](../document.lm2#L54445):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
+document.hdf5\hdf5\H5Pget_attr_creation_order(input_plist_id input_crt_order_flags)
 ```
 
 <details>
@@ -31493,7 +31493,7 @@ H5_DLL herr_t H5Pget_attr_phase_change ( hid_t plist_id , unsigned * max_compact
 **Call shape [`H5Pget_attr_phase_change`](../document.lm2#L54693):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
+document.hdf5\hdf5\H5Pget_attr_phase_change(input_plist_id input_max_compact input_min_dense)
 ```
 
 <details>
@@ -31548,7 +31548,7 @@ H5_DLL herr_t H5Pget_btree_ratios ( hid_t plist_id , double * left , double * mi
 **Call shape [`H5Pget_btree_ratios`](../document.lm2#L53328):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
+document.hdf5\hdf5\H5Pget_btree_ratios(input_plist_id input_left input_middle input_right)
 ```
 
 <details>
@@ -31593,7 +31593,7 @@ H5_DLL size_t H5Pget_buffer ( hid_t plist_id , void * * tconv , void * * bkg )
 **Call shape [`H5Pget_buffer`](../document.lm2#L53987):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
+document.hdf5\hdf5\H5Pget_buffer(input_plist_id input_tconv input_bkg)
 ```
 
 <details>
@@ -31639,7 +31639,7 @@ H5_DLL herr_t H5Pget_cache ( hid_t plist_id , int * mdc_nelmts , size_t * rdcc_n
 **Call shape [`H5Pget_cache`](../document.lm2#L53642):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+document.hdf5\hdf5\H5Pget_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
 ```
 
 <details>
@@ -31690,7 +31690,7 @@ H5_DLL herr_t H5Pget_char_encoding ( hid_t plist_id , H5T_cset_t * encoding )
 **Call shape [`H5Pget_char_encoding`](../document.lm2#L52679):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
+document.hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
 ```
 
 <a id="worked-capi_4479170c81290d30"></a>
@@ -31699,7 +31699,7 @@ document\hdf5\hdf5\H5Pget_char_encoding(input_plist_id input_encoding)
 Check the HDF5 status after `H5Pget_char_encoding`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_char_encoding(plist_id encoding)
 failed :int (status < 0)
 ```
 
@@ -31751,7 +31751,7 @@ otherwise returns a negative value.
 **Call shape [`H5Pget_chunk`](../document.lm2#L51561):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
+document.hdf5\hdf5\H5Pget_chunk(input_plist_id input_max_ndims input_dim)
 ```
 
 <details>
@@ -31793,7 +31793,7 @@ H5_DLL herr_t H5Pget_chunk_cache ( hid_t dapl_id , size_t * rdcc_nslots , size_t
 **Call shape [`H5Pget_chunk_cache`](../document.lm2#L54219):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+document.hdf5\hdf5\H5Pget_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
 ```
 
 <details>
@@ -31841,7 +31841,7 @@ H5_DLL herr_t H5Pget_chunk_opts ( hid_t plist_id , unsigned * opts )
 **Call shape [`H5Pget_chunk_opts`](../document.lm2#L54514):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
+document.hdf5\hdf5\H5Pget_chunk_opts(input_plist_id input_opts)
 ```
 
 <details>
@@ -31907,7 +31907,7 @@ H5_DLL hid_t H5Pget_class ( hid_t plist_id )
 **Call shape [`H5Pget_class`](../document.lm2#L42352):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_class(input_plist_id)
+document.hdf5\hdf5\H5Pget_class(input_plist_id)
 ```
 
 <details>
@@ -31967,7 +31967,7 @@ H5_DLL char * H5Pget_class_name ( hid_t pclass_id )
 **Call shape [`H5Pget_class_name`](../document.lm2#L42333):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_class_name(input_pclass_id)
+document.hdf5\hdf5\H5Pget_class_name(input_pclass_id)
 ```
 
 <details>
@@ -32010,7 +32010,7 @@ H5_DLL hid_t H5Pget_class_parent ( hid_t pclass_id )
 **Call shape [`H5Pget_class_parent`](../document.lm2#L42320):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
+document.hdf5\hdf5\H5Pget_class_parent(input_pclass_id)
 ```
 
 <details>
@@ -32054,7 +32054,7 @@ H5_DLL herr_t H5Pget_coll_metadata_write ( hid_t plist_id , bool * is_collective
 **Call shape [`H5Pget_coll_metadata_write`](../document.lm2#L53822):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
+document.hdf5\hdf5\H5Pget_coll_metadata_write(input_plist_id input_is_collective)
 ```
 
 <details>
@@ -32096,7 +32096,7 @@ H5_DLL herr_t H5Pget_copy_object ( hid_t plist_id , unsigned * copy_options )
 **Call shape [`H5Pget_copy_object`](../document.lm2#L54416):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
+document.hdf5\hdf5\H5Pget_copy_object(input_plist_id input_copy_options)
 ```
 
 <details>
@@ -32143,7 +32143,7 @@ H5_DLL herr_t H5Pget_core_write_tracking ( hid_t fapl_id , bool * is_enabled , s
 **Call shape [`H5Pget_core_write_tracking`](../document.lm2#L53940):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
+document.hdf5\hdf5\H5Pget_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
 ```
 
 <details>
@@ -32203,7 +32203,7 @@ H5_DLL herr_t H5Pget_create_intermediate_group ( hid_t plist_id , unsigned * crt
 **Call shape [`H5Pget_create_intermediate_group`](../document.lm2#L54431):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
+document.hdf5\hdf5\H5Pget_create_intermediate_group(input_plist_id input_crt_intmd)
 ```
 
 <details>
@@ -32254,7 +32254,7 @@ value.
 **Call shape [`H5Pget_data_transform`](../document.lm2#L53044):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
+document.hdf5\hdf5\H5Pget_data_transform(input_plist_id input_expression input_size)
 ```
 
 <details>
@@ -32315,7 +32315,7 @@ Failure:    Negative
 **Call shape [`H5Pget_driver`](../document.lm2#L42361):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_driver(input_plist_id)
+document.hdf5\hdf5\H5Pget_driver(input_plist_id)
 ```
 
 <details>
@@ -32378,7 +32378,7 @@ Negative on failure
 **Call shape [`H5Pget_driver_config_str`](../document.lm2#L52966):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
+document.hdf5\hdf5\H5Pget_driver_config_str(input_fapl_id input_config_buf input_buf_size)
 ```
 
 <details>
@@ -32446,7 +32446,7 @@ this case.
 **Call shape [`H5Pget_driver_info`](../document.lm2#L42414):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_driver_info(input_plist_id)
+document.hdf5\hdf5\H5Pget_driver_info(input_plist_id)
 ```
 
 <details>
@@ -32511,7 +32511,7 @@ H5_DLL herr_t H5Pget_dset_no_attrs_hint ( hid_t dcpl_id , bool * minimize )
 **Call shape [`H5Pget_dset_no_attrs_hint`](../document.lm2#L53659):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
+document.hdf5\hdf5\H5Pget_dset_no_attrs_hint(input_dcpl_id input_minimize)
 ```
 
 <details>
@@ -32551,7 +32551,7 @@ H5_DLL herr_t H5Pget_dxpl_mpio ( hid_t dxpl_id , H5FD_mpio_xfer_t * xfer_mode )
 **Call shape [`H5Pget_dxpl_mpio`](../document.lm2#L52300):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
+document.hdf5\hdf5\H5Pget_dxpl_mpio(input_dxpl_id input_xfer_mode)
 ```
 
 <details>
@@ -32600,7 +32600,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pget_edc_check`](../document.lm2#L42398):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_edc_check(input_plist_id)
+document.hdf5\hdf5\H5Pget_edc_check(input_plist_id)
 ```
 
 <details>
@@ -32652,7 +32652,7 @@ will be undefined.
 **Call shape [`H5Pget_efile_prefix`](../document.lm2#L52920):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
+document.hdf5\hdf5\H5Pget_efile_prefix(input_dapl_id input_prefix input_size)
 ```
 
 <details>
@@ -32706,7 +32706,7 @@ H5_DLL herr_t H5Pget_elink_acc_flags ( hid_t lapl_id , unsigned * flags )
 **Call shape [`H5Pget_elink_acc_flags`](../document.lm2#L54388):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
+document.hdf5\hdf5\H5Pget_elink_acc_flags(input_lapl_id input_flags)
 ```
 
 <details>
@@ -32768,7 +32768,7 @@ H5_DLL herr_t H5Pget_elink_cb ( hid_t lapl_id , H5L_elink_traverse_t * func , vo
 **Call shape [`H5Pget_elink_cb`](../document.lm2#L52536):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
+document.hdf5\hdf5\H5Pget_elink_cb(input_lapl_id input_func input_op_data)
 ```
 
 <details>
@@ -32830,7 +32830,7 @@ H5_DLL hid_t H5Pget_elink_fapl ( hid_t lapl_id )
 **Call shape [`H5Pget_elink_fapl`](../document.lm2#L42058):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
+document.hdf5\hdf5\H5Pget_elink_fapl(input_lapl_id)
 ```
 
 <details>
@@ -32871,7 +32871,7 @@ H5_DLL herr_t H5Pget_elink_file_cache_size ( hid_t plist_id , unsigned * efc_siz
 **Call shape [`H5Pget_elink_file_cache_size`](../document.lm2#L54468):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
+document.hdf5\hdf5\H5Pget_elink_file_cache_size(input_plist_id input_efc_size)
 ```
 
 <details>
@@ -32914,7 +32914,7 @@ returns a negative value.
 **Call shape [`H5Pget_elink_prefix`](../document.lm2#L53060):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
+document.hdf5\hdf5\H5Pget_elink_prefix(input_plist_id input_prefix input_size)
 ```
 
 <details>
@@ -32966,7 +32966,7 @@ H5_DLL herr_t H5Pget_est_link_info ( hid_t plist_id , unsigned * est_num_entries
 **Call shape [`H5Pget_est_link_info`](../document.lm2#L54661):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
+document.hdf5\hdf5\H5Pget_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
 ```
 
 <details>
@@ -33015,7 +33015,7 @@ H5_DLL herr_t H5Pget_evict_on_close ( hid_t fapl_id , bool * evict_on_close )
 **Call shape [`H5Pget_evict_on_close`](../document.lm2#L53705):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
+document.hdf5\hdf5\H5Pget_evict_on_close(input_fapl_id input_evict_on_close)
 ```
 
 <details>
@@ -33061,7 +33061,7 @@ H5_DLL herr_t H5Pget_external ( hid_t plist_id , unsigned idx , size_t name_size
 **Call shape [`H5Pget_external`](../document.lm2#L55979):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
+document.hdf5\hdf5\H5Pget_external(input_plist_id input_idx input_name_size input_name input_offset input_size)
 ```
 
 <details>
@@ -33116,7 +33116,7 @@ Failure:	Negative
 **Call shape [`H5Pget_external_count`](../document.lm2#L42492):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_external_count(input_plist_id)
+document.hdf5\hdf5\H5Pget_external_count(input_plist_id)
 ```
 
 <a id="worked-capi_1de738d357c04e3b"></a>
@@ -33126,7 +33126,7 @@ Compare the result of `H5Pget_external_count` with a threshold of 16, including 
 
 ```lm2
 int:
-    measured := document\hdf5\hdf5\H5Pget_external_count(plist_id)
+    measured := document.hdf5\hdf5\H5Pget_external_count(plist_id)
     atLeast16 := measured >= 16
 ```
 
@@ -33169,7 +33169,7 @@ H5_DLL herr_t H5Pget_family_offset ( hid_t fapl_id , hsize_t * offset )
 **Call shape [`H5Pget_family_offset`](../document.lm2#L53421):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
+document.hdf5\hdf5\H5Pget_family_offset(input_fapl_id input_offset)
 ```
 
 <details>
@@ -33210,7 +33210,7 @@ H5_DLL herr_t H5Pget_fapl_core ( hid_t fapl_id , size_t * increment , bool * bac
 **Call shape [`H5Pget_fapl_core`](../document.lm2#L54170):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
+document.hdf5\hdf5\H5Pget_fapl_core(input_fapl_id input_increment input_backing_store)
 ```
 
 <details>
@@ -33252,7 +33252,7 @@ H5_DLL herr_t H5Pget_fapl_direct ( hid_t fapl_id , size_t * boundary , size_t * 
 **Call shape [`H5Pget_fapl_direct`](../document.lm2#L54262):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
+document.hdf5\hdf5\H5Pget_fapl_direct(input_fapl_id input_boundary input_block_size input_cbuf_size)
 ```
 
 <details>
@@ -33296,7 +33296,7 @@ H5_DLL herr_t H5Pget_fapl_family ( hid_t fapl_id , hsize_t * memb_size , hid_t *
 **Call shape [`H5Pget_fapl_family`](../document.lm2#L53586):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
+document.hdf5\hdf5\H5Pget_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
 ```
 
 <details>
@@ -33336,7 +33336,7 @@ H5_DLL herr_t H5Pget_fapl_hdfs ( hid_t fapl_id , H5FD_hdfs_fapl_t * fa_out )
 **Call shape [`H5Pget_fapl_hdfs`](../document.lm2#L52175):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
+document.hdf5\hdf5\H5Pget_fapl_hdfs(input_fapl_id input_fa_out)
 ```
 
 <details>
@@ -33379,7 +33379,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pget_fapl_ioc`](../document.lm2#L52206):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
+document.hdf5\hdf5\H5Pget_fapl_ioc(input_fapl_id input_config_out)
 ```
 
 <details>
@@ -33428,7 +33428,7 @@ H5_DLL herr_t H5Pget_fapl_mirror ( hid_t fapl_id , H5FD_mirror_fapl_t * fa_out )
 **Call shape [`H5Pget_fapl_mirror`](../document.lm2#L52273):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
+document.hdf5\hdf5\H5Pget_fapl_mirror(input_fapl_id input_fa_out)
 ```
 
 <details>
@@ -33469,7 +33469,7 @@ H5_DLL herr_t H5Pget_fapl_mpio ( hid_t fapl_id , MPI_Comm * comm , MPI_Info * in
 **Call shape [`H5Pget_fapl_mpio`](../document.lm2#L52724):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
+document.hdf5\hdf5\H5Pget_fapl_mpio(input_fapl_id input_comm input_info)
 ```
 
 <details>
@@ -33522,7 +33522,7 @@ H5_DLL herr_t H5Pget_fapl_multi ( hid_t fapl_id , H5FD_mem_t * memb_map , hid_t 
 **Call shape [`H5Pget_fapl_multi`](../document.lm2#L52259):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
+document.hdf5\hdf5\H5Pget_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
 ```
 
 <details>
@@ -33566,7 +33566,7 @@ Failure: Negative value (FAIL).
 **Call shape [`H5Pget_fapl_onion`](../document.lm2#L52316):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
+document.hdf5\hdf5\H5Pget_fapl_onion(input_fapl_id input_fa_out)
 ```
 
 <details>
@@ -33610,7 +33610,7 @@ H5_DLL herr_t H5Pget_fapl_ros3 ( hid_t fapl_id , H5FD_ros3_fapl_t * fa_out )
 **Call shape [`H5Pget_fapl_ros3`](../document.lm2#L52329):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_ros3(input_fapl_id input_fa_out)
+document.hdf5\hdf5\H5Pget_fapl_ros3(input_fapl_id input_fa_out)
 ```
 
 **C implementation:** [H5FDros3.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5FDros3.c&lang=en#line-499)
@@ -33648,7 +33648,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pget_fapl_ros3_block_caching`](../document.lm2#L54244):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
+document.hdf5\hdf5\H5Pget_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
 ```
 
 <details>
@@ -33690,7 +33690,7 @@ H5_DLL herr_t H5Pget_fapl_ros3_endpoint ( hid_t fapl_id , size_t size , char * e
 **Call shape [`H5Pget_fapl_ros3_endpoint`](../document.lm2#L55084):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
+document.hdf5\hdf5\H5Pget_fapl_ros3_endpoint(input_fapl_id input_size input_endpoint)
 ```
 
 <details>
@@ -33729,7 +33729,7 @@ H5_DLL herr_t H5Pget_fapl_ros3_token ( hid_t fapl_id , size_t size , char * toke
 **Call shape [`H5Pget_fapl_ros3_token`](../document.lm2#L55098):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
+document.hdf5\hdf5\H5Pget_fapl_ros3_token(input_fapl_id input_size input_token)
 ```
 
 <details>
@@ -33769,7 +33769,7 @@ H5_DLL herr_t H5Pget_fapl_splitter ( hid_t fapl_id , H5FD_splitter_vfd_config_t 
 **Call shape [`H5Pget_fapl_splitter`](../document.lm2#L52343):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
+document.hdf5\hdf5\H5Pget_fapl_splitter(input_fapl_id input_config_ptr)
 ```
 
 <details>
@@ -33820,7 +33820,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pget_fapl_subfiling`](../document.lm2#L52369):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
+document.hdf5\hdf5\H5Pget_fapl_subfiling(input_fapl_id input_config_out)
 ```
 
 <details>
@@ -33882,7 +33882,7 @@ H5_DLL herr_t H5Pget_fclose_degree ( hid_t fapl_id , H5F_close_degree_t * degree
 **Call shape [`H5Pget_fclose_degree`](../document.lm2#L52386):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
+document.hdf5\hdf5\H5Pget_fclose_degree(input_fapl_id input_degree)
 ```
 
 <details>
@@ -33923,7 +33923,7 @@ H5_DLL herr_t H5Pget_file_image ( hid_t fapl_id , void * * buf_ptr_ptr , size_t 
 **Call shape [`H5Pget_file_image`](../document.lm2#L54011):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
+document.hdf5\hdf5\H5Pget_file_image(input_fapl_id input_buf_ptr_ptr input_buf_len_ptr)
 ```
 
 <details>
@@ -33982,7 +33982,7 @@ H5_DLL herr_t H5Pget_file_image_callbacks ( hid_t fapl_id , H5FD_file_image_call
 **Call shape [`H5Pget_file_image_callbacks`](../document.lm2#L52149):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
+document.hdf5\hdf5\H5Pget_file_image_callbacks(input_fapl_id input_callbacks_ptr)
 ```
 
 <details>
@@ -34037,7 +34037,7 @@ H5_DLL herr_t H5Pget_file_locking ( hid_t fapl_id , bool * use_file_locking , bo
 **Call shape [`H5Pget_file_locking`](../document.lm2#L53907):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
+document.hdf5\hdf5\H5Pget_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
 ```
 
 <details>
@@ -34078,7 +34078,7 @@ H5_DLL herr_t H5Pget_file_space ( hid_t plist_id , H5F_file_space_type_t * strat
 **Call shape [`H5Pget_file_space`](../document.lm2#L52402):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
+document.hdf5\hdf5\H5Pget_file_space(input_plist_id input_strategy input_threshold)
 ```
 
 <details>
@@ -34120,7 +34120,7 @@ H5_DLL herr_t H5Pget_file_space_page_size ( hid_t plist_id , hsize_t * fsp_size 
 **Call shape [`H5Pget_file_space_page_size`](../document.lm2#L53485):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
+document.hdf5\hdf5\H5Pget_file_space_page_size(input_plist_id input_fsp_size)
 ```
 
 <details>
@@ -34165,7 +34165,7 @@ H5_DLL herr_t H5Pget_file_space_strategy ( hid_t plist_id , H5F_fspace_strategy_
 **Call shape [`H5Pget_file_space_strategy`](../document.lm2#L52439):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
+document.hdf5\hdf5\H5Pget_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
 ```
 
 <details>
@@ -34212,7 +34212,7 @@ H5_DLL herr_t H5Pget_fill_time ( hid_t plist_id , H5D_fill_time_t * fill_time )
 **Call shape [`H5Pget_fill_time`](../document.lm2#L51998):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
+document.hdf5\hdf5\H5Pget_fill_time(input_plist_id input_fill_time)
 ```
 
 <details>
@@ -34277,7 +34277,7 @@ H5_DLL herr_t H5Pget_fill_value ( hid_t plist_id , hid_t type_id , void * value 
 **Call shape [`H5Pget_fill_value`](../document.lm2#L50892):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
+document.hdf5\hdf5\H5Pget_fill_value(input_plist_id input_type_id input_value)
 ```
 
 <details>
@@ -34335,7 +34335,7 @@ a negative value. See: #H5Z_filter_t
 **Call shape [`H5Pget_filter1`](../document.lm2#L55936):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
+document.hdf5\hdf5\H5Pget_filter1(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values input_namelen input_name)
 ```
 
 <details>
@@ -34421,7 +34421,7 @@ scale-offset algorithm
 **Call shape [`H5Pget_filter2`](../document.lm2#L55910):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
+document.hdf5\hdf5\H5Pget_filter2(input_plist_id input_idx input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
 ```
 
 <details>
@@ -34492,7 +34492,7 @@ a negative value.
 **Call shape [`H5Pget_filter_by_id1`](../document.lm2#L46508):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
+document.hdf5\hdf5\H5Pget_filter_by_id1(input_plist_id input_id input_flags input_cd_nelmts input_cd_values input_namelen input_name)
 ```
 
 <details>
@@ -34567,7 +34567,7 @@ H5_DLL herr_t H5Pget_filter_by_id2 ( hid_t plist_id , H5Z_filter_t filter_id , u
 **Call shape [`H5Pget_filter_by_id2`](../document.lm2#L46484):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
+document.hdf5\hdf5\H5Pget_filter_by_id2(input_plist_id input_filter_id input_flags input_cd_nelmts input_cd_values input_namelen input_name input_filter_config)
 ```
 
 <details>
@@ -34637,7 +34637,7 @@ H5_DLL herr_t H5Pget_gc_references ( hid_t fapl_id , unsigned * gc_ref )
 **Call shape [`H5Pget_gc_references`](../document.lm2#L54360):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
+document.hdf5\hdf5\H5Pget_gc_references(input_fapl_id input_gc_ref)
 ```
 
 <details>
@@ -34677,7 +34677,7 @@ H5_DLL herr_t H5Pget_hyper_vector_size ( hid_t fapl_id , size_t * size )
 **Call shape [`H5Pget_hyper_vector_size`](../document.lm2#L54086):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pget_hyper_vector_size(input_fapl_id input_size)
 ```
 
 <details>
@@ -34721,7 +34721,7 @@ H5_DLL herr_t H5Pget_io_threads ( hid_t plist_id , bool * io_threads_enabled )
 **Call shape [`H5Pget_io_threads`](../document.lm2#L53797):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
+document.hdf5\hdf5\H5Pget_io_threads(input_plist_id input_io_threads_enabled)
 ```
 
 <details>
@@ -34766,7 +34766,7 @@ H5_DLL herr_t H5Pget_istore_k ( hid_t plist_id , unsigned * ik )
 **Call shape [`H5Pget_istore_k`](../document.lm2#L54482):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
+document.hdf5\hdf5\H5Pget_istore_k(input_plist_id input_ik)
 ```
 
 <details>
@@ -34816,7 +34816,7 @@ Failure:	H5D_LAYOUT_ERROR (negative)
 **Call shape [`H5Pget_layout`](../document.lm2#L42384):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_layout(input_plist_id)
+document.hdf5\hdf5\H5Pget_layout(input_plist_id)
 ```
 
 <details>
@@ -34862,7 +34862,7 @@ H5_DLL herr_t H5Pget_libver_bounds ( hid_t plist_id , H5F_libver_t * low , H5F_l
 **Call shape [`H5Pget_libver_bounds`](../document.lm2#L52487):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
+document.hdf5\hdf5\H5Pget_libver_bounds(input_plist_id input_low input_high)
 ```
 
 <details>
@@ -34912,7 +34912,7 @@ H5_DLL herr_t H5Pget_link_creation_order ( hid_t plist_id , unsigned * crt_order
 **Call shape [`H5Pget_link_creation_order`](../document.lm2#L54454):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
+document.hdf5\hdf5\H5Pget_link_creation_order(input_plist_id input_crt_order_flags)
 ```
 
 <details>
@@ -34957,7 +34957,7 @@ H5_DLL herr_t H5Pget_link_phase_change ( hid_t plist_id , unsigned * max_compact
 **Call shape [`H5Pget_link_phase_change`](../document.lm2#L54703):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
+document.hdf5\hdf5\H5Pget_link_phase_change(input_plist_id input_max_compact input_min_dense)
 ```
 
 <details>
@@ -35019,7 +35019,7 @@ H5_DLL herr_t H5Pget_local_heap_size_hint ( hid_t plist_id , size_t * size_hint 
 **Call shape [`H5Pget_local_heap_size_hint`](../document.lm2#L54137):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
+document.hdf5\hdf5\H5Pget_local_heap_size_hint(input_plist_id input_size_hint)
 ```
 
 <details>
@@ -35060,7 +35060,7 @@ H5_DLL herr_t H5Pget_map_iterate_hints ( hid_t mapl_id , size_t * key_prefetch_s
 **Call shape [`H5Pget_map_iterate_hints`](../document.lm2#L54186):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
+document.hdf5\hdf5\H5Pget_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
 ```
 
 <details>
@@ -35101,7 +35101,7 @@ H5_DLL herr_t H5Pget_mcdt_search_cb ( hid_t plist_id , H5O_mcdt_search_cb_t * fu
 **Call shape [`H5Pget_mcdt_search_cb`](../document.lm2#L52629):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
+document.hdf5\hdf5\H5Pget_mcdt_search_cb(input_plist_id input_func input_op_data)
 ```
 
 <details>
@@ -35157,7 +35157,7 @@ H5_DLL herr_t H5Pget_mdc_config ( hid_t plist_id , H5AC_cache_config_t * config_
 **Call shape [`H5Pget_mdc_config`](../document.lm2#L51904):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
+document.hdf5\hdf5\H5Pget_mdc_config(input_plist_id input_config_ptr)
 ```
 
 <details>
@@ -35214,7 +35214,7 @@ H5_DLL herr_t H5Pget_mdc_image_config ( hid_t plist_id , H5AC_cache_image_config
 **Call shape [`H5Pget_mdc_image_config`](../document.lm2#L51930):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
+document.hdf5\hdf5\H5Pget_mdc_image_config(input_plist_id input_config_ptr)
 ```
 
 <details>
@@ -35261,7 +35261,7 @@ H5_DLL herr_t H5Pget_mdc_log_options ( hid_t plist_id , bool * is_enabled , char
 **Call shape [`H5Pget_mdc_log_options`](../document.lm2#L53891):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
+document.hdf5\hdf5\H5Pget_mdc_log_options(input_plist_id input_is_enabled input_location input_location_size input_start_on_access)
 ```
 
 <details>
@@ -35320,7 +35320,7 @@ H5_DLL herr_t H5Pget_meta_block_size ( hid_t fapl_id , hsize_t * size )
 **Call shape [`H5Pget_meta_block_size`](../document.lm2#L53435):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pget_meta_block_size(input_fapl_id input_size)
 ```
 
 <details>
@@ -35363,7 +35363,7 @@ H5_DLL herr_t H5Pget_metadata_read_attempts ( hid_t plist_id , unsigned * attemp
 **Call shape [`H5Pget_metadata_read_attempts`](../document.lm2#L54402):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
+document.hdf5\hdf5\H5Pget_metadata_read_attempts(input_plist_id input_attempts)
 ```
 
 <details>
@@ -35462,7 +35462,7 @@ H5_DLL herr_t H5Pget_modify_write_buf ( hid_t plist_id , bool * modify_write_buf
 **Call shape [`H5Pget_modify_write_buf`](../document.lm2#L53837):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
+document.hdf5\hdf5\H5Pget_modify_write_buf(input_plist_id input_modify_write_buf)
 ```
 
 <details>
@@ -35503,7 +35503,7 @@ H5_DLL herr_t H5Pget_mpi_params ( hid_t fapl_id , MPI_Comm * comm , MPI_Info * i
 **Call shape [`H5Pget_mpi_params`](../document.lm2#L52733):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
+document.hdf5\hdf5\H5Pget_mpi_params(input_fapl_id input_comm input_info)
 ```
 
 <details>
@@ -35543,7 +35543,7 @@ H5_DLL herr_t H5Pget_mpio_actual_chunk_opt_mode ( hid_t plist_id , H5D_mpio_actu
 **Call shape [`H5Pget_mpio_actual_chunk_opt_mode`](../document.lm2#L52032):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
+document.hdf5\hdf5\H5Pget_mpio_actual_chunk_opt_mode(input_plist_id input_actual_chunk_opt_mode)
 ```
 
 <details>
@@ -35592,7 +35592,7 @@ H5_DLL herr_t H5Pget_mpio_actual_io_mode ( hid_t plist_id , H5D_mpio_actual_io_m
 **Call shape [`H5Pget_mpio_actual_io_mode`](../document.lm2#L52049):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
+document.hdf5\hdf5\H5Pget_mpio_actual_io_mode(input_plist_id input_actual_io_mode)
 ```
 
 <details>
@@ -35651,7 +35651,7 @@ H5_DLL herr_t H5Pget_mpio_no_collective_cause ( hid_t plist_id , uint32_t * loca
 **Call shape [`H5Pget_mpio_no_collective_cause`](../document.lm2#L54568):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
+document.hdf5\hdf5\H5Pget_mpio_no_collective_cause(input_plist_id input_local_no_collective_cause input_global_no_collective_cause)
 ```
 
 <details>
@@ -35723,7 +35723,7 @@ H5_DLL herr_t H5Pget_multi_type ( hid_t fapl_id , H5FD_mem_t * type )
 **Call shape [`H5Pget_multi_type`](../document.lm2#L52236):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
+document.hdf5\hdf5\H5Pget_multi_type(input_fapl_id input_type)
 ```
 
 <details>
@@ -35773,7 +35773,7 @@ Failure:    Negative
 **Call shape [`H5Pget_nfilters`](../document.lm2#L42500):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_nfilters(input_plist_id)
+document.hdf5\hdf5\H5Pget_nfilters(input_plist_id)
 ```
 
 <details>
@@ -35819,7 +35819,7 @@ H5_DLL herr_t H5Pget_nlinks ( hid_t plist_id , size_t * nlinks )
 **Call shape [`H5Pget_nlinks`](../document.lm2#L54122):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
+document.hdf5\hdf5\H5Pget_nlinks(input_plist_id input_nlinks)
 ```
 
 <details>
@@ -35866,7 +35866,7 @@ H5_DLL herr_t H5Pget_no_selection_io_cause ( hid_t plist_id , uint32_t * no_sele
 **Call shape [`H5Pget_no_selection_io_cause`](../document.lm2#L54548):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
+document.hdf5\hdf5\H5Pget_no_selection_io_cause(input_plist_id input_no_selection_io_cause)
 ```
 
 <details>
@@ -35944,7 +35944,7 @@ H5_DLL herr_t H5Pget_nprops ( hid_t id , size_t * nprops )
 **Call shape [`H5Pget_nprops`](../document.lm2#L54107):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
+document.hdf5\hdf5\H5Pget_nprops(input_id input_nprops)
 ```
 
 <details>
@@ -35990,7 +35990,7 @@ H5_DLL herr_t H5Pget_obj_track_times ( hid_t plist_id , bool * track_times )
 **Call shape [`H5Pget_obj_track_times`](../document.lm2#L53852):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
+document.hdf5\hdf5\H5Pget_obj_track_times(input_plist_id input_track_times)
 ```
 
 <details>
@@ -36043,7 +36043,7 @@ H5_DLL herr_t H5Pget_object_flush_cb ( hid_t plist_id , H5F_flush_cb_t * func , 
 **Call shape [`H5Pget_object_flush_cb`](../document.lm2#L52420):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
+document.hdf5\hdf5\H5Pget_object_flush_cb(input_plist_id input_func input_udata)
 ```
 
 <details>
@@ -36092,7 +36092,7 @@ H5_DLL herr_t H5Pget_page_buffer_size ( hid_t plist_id , size_t * buf_size , uns
 **Call shape [`H5Pget_page_buffer_size`](../document.lm2#L54326):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
+document.hdf5\hdf5\H5Pget_page_buffer_size(input_plist_id input_buf_size input_min_meta_perc input_min_raw_perc)
 ```
 
 <details>
@@ -36137,7 +36137,7 @@ Failure:	Negative
 **Call shape [`H5Pget_preserve`](../document.lm2#L42508):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_preserve(input_plist_id)
+document.hdf5\hdf5\H5Pget_preserve(input_plist_id)
 ```
 
 <details>
@@ -36186,7 +36186,7 @@ H5_DLL herr_t H5Pget_relax_file_integrity_checks ( hid_t plist_id , uint64_t * f
 **Call shape [`H5Pget_relax_file_integrity_checks`](../document.lm2#L54623):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
+document.hdf5\hdf5\H5Pget_relax_file_integrity_checks(input_plist_id input_flags)
 ```
 
 <details>
@@ -36226,7 +36226,7 @@ H5_DLL herr_t H5Pget_selection_io ( hid_t plist_id , H5D_selection_io_mode_t * s
 **Call shape [`H5Pget_selection_io`](../document.lm2#L52063):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
+document.hdf5\hdf5\H5Pget_selection_io(input_plist_id input_selection_io_mode)
 ```
 
 <details>
@@ -36276,7 +36276,7 @@ H5_DLL herr_t H5Pget_shared_mesg_index ( hid_t plist_id , unsigned index_num , u
 **Call shape [`H5Pget_shared_mesg_index`](../document.lm2#L55954):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
+document.hdf5\hdf5\H5Pget_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
 ```
 
 <details>
@@ -36326,7 +36326,7 @@ H5_DLL herr_t H5Pget_shared_mesg_nindexes ( hid_t plist_id , unsigned * nindexes
 **Call shape [`H5Pget_shared_mesg_nindexes`](../document.lm2#L54497):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
+document.hdf5\hdf5\H5Pget_shared_mesg_nindexes(input_plist_id input_nindexes)
 ```
 
 <details>
@@ -36370,7 +36370,7 @@ H5_DLL herr_t H5Pget_shared_mesg_phase_change ( hid_t plist_id , unsigned * max_
 **Call shape [`H5Pget_shared_mesg_phase_change`](../document.lm2#L54721):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
+document.hdf5\hdf5\H5Pget_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
 ```
 
 <details>
@@ -36422,7 +36422,7 @@ H5_DLL herr_t H5Pget_sieve_buf_size ( hid_t fapl_id , size_t * size )
 **Call shape [`H5Pget_sieve_buf_size`](../document.lm2#L54094):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pget_sieve_buf_size(input_fapl_id input_size)
 ```
 
 <details>
@@ -36469,7 +36469,7 @@ H5_DLL herr_t H5Pget_size ( hid_t id , const char * name , size_t * size )
 **Call shape [`H5Pget_size`](../document.lm2#L50088):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
+document.hdf5\hdf5\H5Pget_size(input_id input_name input_size)
 ```
 
 <a id="worked-capi_5ef8c4fc68de0889"></a>
@@ -36478,7 +36478,7 @@ document\hdf5\hdf5\H5Pget_size(input_id input_name input_size)
 Check the HDF5 status after `H5Pget_size`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_size(id name size)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_size(id name size)
 failed :int (status < 0)
 ```
 
@@ -36524,7 +36524,7 @@ H5_DLL herr_t H5Pget_sizes ( hid_t plist_id , size_t * sizeof_addr , size_t * si
 **Call shape [`H5Pget_sizes`](../document.lm2#L54201):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
+document.hdf5\hdf5\H5Pget_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
 ```
 
 <details>
@@ -36564,7 +36564,7 @@ H5_DLL herr_t H5Pget_small_data_block_size ( hid_t fapl_id , hsize_t * size )
 **Call shape [`H5Pget_small_data_block_size`](../document.lm2#L53443):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
 ```
 
 <a id="worked-capi_7fe56921787dc521"></a>
@@ -36573,7 +36573,7 @@ document\hdf5\hdf5\H5Pget_small_data_block_size(input_fapl_id input_size)
 Check the HDF5 status after `H5Pget_small_data_block_size`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_small_data_block_size(fapl_id size)
 failed :int (status < 0)
 ```
 
@@ -36620,7 +36620,7 @@ H5_DLL herr_t H5Pget_sym_k ( hid_t plist_id , unsigned * ik , unsigned * lk )
 **Call shape [`H5Pget_sym_k`](../document.lm2#L54677):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
+document.hdf5\hdf5\H5Pget_sym_k(input_plist_id input_ik input_lk)
 ```
 
 <details>
@@ -36672,7 +36672,7 @@ H5_DLL herr_t H5Pget_type_conv_cb ( hid_t dxpl_id , H5T_conv_except_func_t * op 
 **Call shape [`H5Pget_type_conv_cb`](../document.lm2#L52664):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
+document.hdf5\hdf5\H5Pget_type_conv_cb(input_dxpl_id input_op input_operate_data)
 ```
 
 <details>
@@ -36720,7 +36720,7 @@ H5_DLL herr_t H5Pget_userblock ( hid_t plist_id , hsize_t * size )
 **Call shape [`H5Pget_userblock`](../document.lm2#L53498):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
+document.hdf5\hdf5\H5Pget_userblock(input_plist_id input_size)
 ```
 
 <details>
@@ -36763,7 +36763,7 @@ H5_DLL herr_t H5Pget_version ( hid_t plist_id , unsigned * boot , unsigned * fre
 **Call shape [`H5Pget_version`](../document.lm2#L54739):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
+document.hdf5\hdf5\H5Pget_version(input_plist_id input_boot input_freelist input_stab input_shhdr)
 ```
 
 <details>
@@ -36808,7 +36808,7 @@ H5_DLL herr_t H5Pget_virtual_count ( hid_t dcpl_id , size_t * count )
 **Call shape [`H5Pget_virtual_count`](../document.lm2#L54046):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
+document.hdf5\hdf5\H5Pget_virtual_count(input_dcpl_id input_count)
 ```
 
 <details>
@@ -36853,7 +36853,7 @@ otherwise returns a negative value.
 **Call shape [`H5Pget_virtual_dsetname`](../document.lm2#L55120):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
+document.hdf5\hdf5\H5Pget_virtual_dsetname(input_dcpl_id input_index input_name input_size)
 ```
 
 <details>
@@ -36904,7 +36904,7 @@ returns a negative value.
 **Call shape [`H5Pget_virtual_filename`](../document.lm2#L55134):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
+document.hdf5\hdf5\H5Pget_virtual_filename(input_dcpl_id input_index input_name input_size)
 ```
 
 <details>
@@ -36955,7 +36955,7 @@ returns a negative value.
 **Call shape [`H5Pget_virtual_prefix`](../document.lm2#L52930):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
+document.hdf5\hdf5\H5Pget_virtual_prefix(input_dapl_id input_prefix input_size)
 ```
 
 <details>
@@ -37009,7 +37009,7 @@ H5_DLL herr_t H5Pget_virtual_printf_gap ( hid_t dapl_id , hsize_t * gap_size )
 **Call shape [`H5Pget_virtual_printf_gap`](../document.lm2#L53390):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
+document.hdf5\hdf5\H5Pget_virtual_printf_gap(input_dapl_id input_gap_size)
 ```
 
 <details>
@@ -37056,7 +37056,7 @@ Success: Non-negative value (SUCCEED)
 **Call shape [`H5Pget_virtual_spatial_tree`](../document.lm2#L53676):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
+document.hdf5\hdf5\H5Pget_virtual_spatial_tree(input_dcpl_id input_use_tree)
 ```
 
 <details>
@@ -37127,7 +37127,7 @@ returns a negative value.
 **Call shape [`H5Pget_virtual_srcspace`](../document.lm2#L54786):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
+document.hdf5\hdf5\H5Pget_virtual_srcspace(input_dcpl_id input_index)
 ```
 
 <details>
@@ -37177,7 +37177,7 @@ H5_DLL herr_t H5Pget_virtual_view ( hid_t dapl_id , H5D_vds_view_t * view )
 **Call shape [`H5Pget_virtual_view`](../document.lm2#L52092):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
+document.hdf5\hdf5\H5Pget_virtual_view(input_dapl_id input_view)
 ```
 
 <details>
@@ -37229,7 +37229,7 @@ returns a negative value.
 **Call shape [`H5Pget_virtual_vspace`](../document.lm2#L54798):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
+document.hdf5\hdf5\H5Pget_virtual_vspace(input_dcpl_id input_index)
 ```
 
 <details>
@@ -37282,7 +37282,7 @@ H5_DLL herr_t H5Pget_vlen_mem_manager ( hid_t plist_id , H5MM_allocate_t * alloc
 **Call shape [`H5Pget_vlen_mem_manager`](../document.lm2#L52559):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
+document.hdf5\hdf5\H5Pget_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
 ```
 
 <details>
@@ -37327,7 +37327,7 @@ Failure:        Negative
 **Call shape [`H5Pget_vol_cap_flags`](../document.lm2#L54609):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
+document.hdf5\hdf5\H5Pget_vol_cap_flags(input_plist_id input_cap_flags)
 ```
 
 <details>
@@ -37393,7 +37393,7 @@ H5_DLL herr_t H5Pget_vol_id ( hid_t plist_id , hid_t * vol_id )
 **Call shape [`H5Pget_vol_id`](../document.lm2#L53373):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
+document.hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
 ```
 
 <a id="worked-capi_ca5e3244b7a679da"></a>
@@ -37402,7 +37402,7 @@ document\hdf5\hdf5\H5Pget_vol_id(input_plist_id input_vol_id)
 Check the HDF5 status after `H5Pget_vol_id`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pget_vol_id(plist_id vol_id)
 failed :int (status < 0)
 ```
 
@@ -37445,7 +37445,7 @@ H5_DLL herr_t H5Pget_vol_info ( hid_t plist_id , void * * vol_info )
 **Call shape [`H5Pget_vol_info`](../document.lm2#L53955):**
 
 ```lm2
-document\hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
+document.hdf5\hdf5\H5Pget_vol_info(input_plist_id input_vol_info)
 ```
 
 <details>
@@ -37492,7 +37492,7 @@ H5_DLL herr_t H5Pinsert1 ( hid_t plist_id , const char * name , size_t size , vo
 **Call shape [`H5Pinsert1`](../document.lm2#L50265):**
 
 ```lm2
-document\hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
+document.hdf5\hdf5\H5Pinsert1(input_plist_id input_name input_size input_value input_prp_set input_prp_get input_prp_delete input_prp_copy input_prp_close)
 ```
 
 <details>
@@ -37771,7 +37771,7 @@ H5_DLL herr_t H5Pinsert2 ( hid_t plist_id , const char * name , size_t size , vo
 **Call shape [`H5Pinsert2`](../document.lm2#L50231):**
 
 ```lm2
-document\hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
+document.hdf5\hdf5\H5Pinsert2(input_plist_id input_name input_size input_value input_set input_get input_prp_del input_copy input_compare input_close)
 ```
 
 <details>
@@ -38177,7 +38177,7 @@ H5_DLL htri_t H5Pisa_class ( hid_t plist_id , hid_t pclass_id )
 **Call shape [`H5Pisa_class`](../document.lm2#L42372):**
 
 ```lm2
-document\hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
+document.hdf5\hdf5\H5Pisa_class(input_plist_id input_pclass_id)
 ```
 
 <details>
@@ -38247,7 +38247,7 @@ On Failure, a negative value
 **Call shape [`H5Piterate`](../document.lm2#L53622):**
 
 ```lm2
-document\hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
+document.hdf5\hdf5\H5Piterate(input_id input_idx input_iter_func input_iter_data)
 ```
 
 <details>
@@ -38369,7 +38369,7 @@ H5_DLL herr_t H5Pmodify_filter ( hid_t plist_id , H5Z_filter_t filter , unsigned
 **Call shape [`H5Pmodify_filter`](../document.lm2#L46529):**
 
 ```lm2
-document\hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
+document.hdf5\hdf5\H5Pmodify_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
 ```
 
 <details>
@@ -38424,7 +38424,7 @@ H5_DLL herr_t H5Pregister1 ( hid_t cls_id , const char * name , size_t size , vo
 **Call shape [`H5Pregister1`](../document.lm2#L50159):**
 
 ```lm2
-document\hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
+document.hdf5\hdf5\H5Pregister1(input_cls_id input_name input_size input_def_value input_prp_create input_prp_set input_prp_get input_prp_del input_prp_copy input_prp_close)
 ```
 
 <details>
@@ -38624,7 +38624,7 @@ H5_DLL herr_t H5Pregister2 ( hid_t cls_id , const char * name , size_t size , vo
 **Call shape [`H5Pregister2`](../document.lm2#L50197):**
 
 ```lm2
-document\hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
+document.hdf5\hdf5\H5Pregister2(input_cls_id input_name input_size input_def_value input_create input_set input_get input_prp_del input_copy input_compare input_close)
 ```
 
 <details>
@@ -39069,7 +39069,7 @@ H5_DLL herr_t H5Premove ( hid_t plist_id , const char * name )
 **Call shape [`H5Premove`](../document.lm2#L47109):**
 
 ```lm2
-document\hdf5\hdf5\H5Premove(input_plist_id input_name)
+document.hdf5\hdf5\H5Premove(input_plist_id input_name)
 ```
 
 <details>
@@ -39141,7 +39141,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Premove_filter`](../document.lm2#L46458):**
 
 ```lm2
-document\hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
+document.hdf5\hdf5\H5Premove_filter(input_plist_id input_filter)
 ```
 
 <details>
@@ -39237,7 +39237,7 @@ H5_DLL herr_t H5Pset ( hid_t plist_id , const char * name , const void * value )
 **Call shape [`H5Pset`](../document.lm2#L48793):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
+document.hdf5\hdf5\H5Pset(input_plist_id input_name input_value)
 ```
 
 <details>
@@ -39321,7 +39321,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_alignment`](../document.lm2#L51412):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
+document.hdf5\hdf5\H5Pset_alignment(input_fapl_id input_threshold input_alignment)
 ```
 
 <details>
@@ -39393,7 +39393,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_all_coll_metadata_ops`](../document.lm2#L51726):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
+document.hdf5\hdf5\H5Pset_all_coll_metadata_ops(input_plist_id input_is_collective)
 ```
 
 <details>
@@ -39502,7 +39502,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_alloc_time`](../document.lm2#L45475):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
+document.hdf5\hdf5\H5Pset_alloc_time(input_plist_id input_alloc_time)
 ```
 
 <details>
@@ -39591,7 +39591,7 @@ H5_DLL herr_t H5Pset_append_flush ( hid_t dapl_id , unsigned ndims , const hsize
 **Call shape [`H5Pset_append_flush`](../document.lm2#L55797):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
+document.hdf5\hdf5\H5Pset_append_flush(input_dapl_id input_ndims input_boundary input_func input_udata)
 ```
 
 <details>
@@ -39688,7 +39688,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_attr_creation_order`](../document.lm2#L55505):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
+document.hdf5\hdf5\H5Pset_attr_creation_order(input_plist_id input_crt_order_flags)
 ```
 
 <details>
@@ -39768,7 +39768,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_attr_phase_change`](../document.lm2#L56050):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
+document.hdf5\hdf5\H5Pset_attr_phase_change(input_plist_id input_max_compact input_min_dense)
 ```
 
 <details>
@@ -39842,7 +39842,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_btree_ratios`](../document.lm2#L50415):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
+document.hdf5\hdf5\H5Pset_btree_ratios(input_plist_id input_left input_middle input_right)
 ```
 
 <details>
@@ -39912,7 +39912,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_buffer`](../document.lm2#L55053):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
+document.hdf5\hdf5\H5Pset_buffer(input_plist_id input_size input_tconv input_bkg)
 ```
 
 <details>
@@ -39987,7 +39987,7 @@ H5_DLL herr_t H5Pset_cache ( hid_t plist_id , int mdc_nelmts , size_t rdcc_nslot
 **Call shape [`H5Pset_cache`](../document.lm2#L51594):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+document.hdf5\hdf5\H5Pset_cache(input_plist_id input_mdc_nelmts input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
 ```
 
 <details>
@@ -40077,7 +40077,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_char_encoding`](../document.lm2#L46249):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
+document.hdf5\hdf5\H5Pset_char_encoding(input_plist_id input_encoding)
 ```
 
 <details>
@@ -40143,7 +40143,7 @@ H5_DLL herr_t H5Pset_chunk ( hid_t plist_id , int ndims , const hsize_t dim [ ] 
 **Call shape [`H5Pset_chunk`](../document.lm2#L51508):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
+document.hdf5\hdf5\H5Pset_chunk(input_plist_id input_ndims input_dim)
 ```
 
 <details>
@@ -40222,7 +40222,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_chunk_cache`](../document.lm2#L55207):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
+document.hdf5\hdf5\H5Pset_chunk_cache(input_dapl_id input_rdcc_nslots input_rdcc_nbytes input_rdcc_w0)
 ```
 
 <details>
@@ -40345,7 +40345,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_chunk_opts`](../document.lm2#L55592):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
+document.hdf5\hdf5\H5Pset_chunk_opts(input_plist_id input_opts)
 ```
 
 <details>
@@ -40409,7 +40409,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_coll_metadata_write`](../document.lm2#L51737):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
+document.hdf5\hdf5\H5Pset_coll_metadata_write(input_plist_id input_is_collective)
 ```
 
 <details>
@@ -40471,7 +40471,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_copy_object`](../document.lm2#L55475):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
+document.hdf5\hdf5\H5Pset_copy_object(input_plist_id input_copy_options)
 ```
 
 <details>
@@ -40606,7 +40606,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_core_write_tracking`](../document.lm2#L51840):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
+document.hdf5\hdf5\H5Pset_core_write_tracking(input_fapl_id input_is_enabled input_page_size)
 ```
 
 <details>
@@ -40691,7 +40691,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_create_intermediate_group`](../document.lm2#L55490):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
+document.hdf5\hdf5\H5Pset_create_intermediate_group(input_plist_id input_crt_intmd)
 ```
 
 <details>
@@ -40743,7 +40743,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_data_transform`](../document.lm2#L47093):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
+document.hdf5\hdf5\H5Pset_data_transform(input_plist_id input_expression)
 ```
 
 <details>
@@ -40812,7 +40812,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_dataset_io_hyperslab_selection`](../document.lm2#L55717):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
+document.hdf5\hdf5\H5Pset_dataset_io_hyperslab_selection(input_plist_id input_rank input_op input_start input_stride input_count input_block)
 ```
 
 <details>
@@ -40886,7 +40886,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_deflate`](../document.lm2#L55559):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
+document.hdf5\hdf5\H5Pset_deflate(input_plist_id input_level)
 ```
 
 <details>
@@ -40982,7 +40982,7 @@ Failure:    Negative
 **Call shape [`H5Pset_driver`](../document.lm2#L50585):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
+document.hdf5\hdf5\H5Pset_driver(input_plist_id input_driver_id input_driver_info)
 ```
 
 <details>
@@ -41047,7 +41047,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_driver_by_name`](../document.lm2#L47988):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
+document.hdf5\hdf5\H5Pset_driver_by_name(input_plist_id input_driver_name input_driver_config)
 ```
 
 <details>
@@ -41109,7 +41109,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_driver_by_value`](../document.lm2#L45651):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
+document.hdf5\hdf5\H5Pset_driver_by_value(input_plist_id input_driver_value input_driver_config)
 ```
 
 <details>
@@ -41171,7 +41171,7 @@ Success: Non-negative value (SUCCEED)
 **Call shape [`H5Pset_dset_no_attrs_hint`](../document.lm2#L51612):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
+document.hdf5\hdf5\H5Pset_dset_no_attrs_hint(input_dcpl_id input_minimize)
 ```
 
 <details>
@@ -41228,7 +41228,7 @@ Failure:    Negative
 **Call shape [`H5Pset_dxpl_mpio`](../document.lm2#L45719):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
+document.hdf5\hdf5\H5Pset_dxpl_mpio(input_dxpl_id input_xfer_mode)
 ```
 
 <details>
@@ -41290,7 +41290,7 @@ Failure:    Negative
 **Call shape [`H5Pset_dxpl_mpio_chunk_opt`](../document.lm2#L45685):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
+document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt(input_dxpl_id input_opt_mode)
 ```
 
 <details>
@@ -41369,7 +41369,7 @@ Failure:    Negative
 **Call shape [`H5Pset_dxpl_mpio_chunk_opt_num`](../document.lm2#L55364):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_per_proc)
+document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_per_proc)
 ```
 
 <a id="worked-capi_7b8052692efb06bc"></a>
@@ -41378,7 +41378,7 @@ document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(input_dxpl_id input_num_chunk_
 Check the HDF5 status after `H5Pset_dxpl_mpio_chunk_opt_num`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_num(dxpl_id num_chunk_per_proc)
 failed :int (status < 0)
 ```
 
@@ -41442,7 +41442,7 @@ Failure:    Negative
 **Call shape [`H5Pset_dxpl_mpio_chunk_opt_ratio`](../document.lm2#L55380):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
+document.hdf5\hdf5\H5Pset_dxpl_mpio_chunk_opt_ratio(input_dxpl_id input_percent_num_proc_per_chunk)
 ```
 
 <details>
@@ -41505,7 +41505,7 @@ Failure:    Negative
 **Call shape [`H5Pset_dxpl_mpio_collective_opt`](../document.lm2#L45703):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
+document.hdf5\hdf5\H5Pset_dxpl_mpio_collective_opt(input_dxpl_id input_opt_mode)
 ```
 
 <details>
@@ -41563,7 +41563,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_edc_check`](../document.lm2#L46407):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
+document.hdf5\hdf5\H5Pset_edc_check(input_plist_id input_check)
 ```
 
 <details>
@@ -41643,7 +41643,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_efile_prefix`](../document.lm2#L46828):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
+document.hdf5\hdf5\H5Pset_efile_prefix(input_dapl_id input_prefix)
 ```
 
 <details>
@@ -41748,7 +41748,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_elink_acc_flags`](../document.lm2#L55426):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
+document.hdf5\hdf5\H5Pset_elink_acc_flags(input_lapl_id input_flags)
 ```
 
 <details>
@@ -41828,7 +41828,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_elink_cb`](../document.lm2#L45927):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
+document.hdf5\hdf5\H5Pset_elink_cb(input_lapl_id input_func input_op_data)
 ```
 
 <details>
@@ -41927,7 +41927,7 @@ H5_DLL herr_t H5Pset_elink_fapl ( hid_t lapl_id , hid_t fapl_id )
 **Call shape [`H5Pset_elink_fapl`](../document.lm2#L42071):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
+document.hdf5\hdf5\H5Pset_elink_fapl(input_lapl_id input_fapl_id)
 ```
 
 <details>
@@ -41982,7 +41982,7 @@ status = H5Pset_elink_file_cache_size(fapl_id, 8);
 **Call shape [`H5Pset_elink_file_cache_size`](../document.lm2#L55529):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
+document.hdf5\hdf5\H5Pset_elink_file_cache_size(input_plist_id input_efc_size)
 ```
 
 <details>
@@ -42085,7 +42085,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_elink_prefix`](../document.lm2#L47154):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
+document.hdf5\hdf5\H5Pset_elink_prefix(input_plist_id input_prefix)
 ```
 
 <details>
@@ -42141,7 +42141,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_est_link_info`](../document.lm2#L56017):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
+document.hdf5\hdf5\H5Pset_est_link_info(input_plist_id input_est_num_entries input_est_name_len)
 ```
 
 <details>
@@ -42218,7 +42218,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_evict_on_close`](../document.lm2#L51644):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
+document.hdf5\hdf5\H5Pset_evict_on_close(input_fapl_id input_evict_on_close)
 ```
 
 <details>
@@ -42284,7 +42284,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_external`](../document.lm2#L47920):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
+document.hdf5\hdf5\H5Pset_external(input_plist_id input_name input_offset input_size)
 ```
 
 <details>
@@ -42371,7 +42371,7 @@ Failure:        Negative value.
 **Call shape [`H5Pset_family_offset`](../document.lm2#L51189):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
+document.hdf5\hdf5\H5Pset_family_offset(input_fapl_id input_offset)
 ```
 
 <details>
@@ -42433,7 +42433,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_core`](../document.lm2#L54994):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
+document.hdf5\hdf5\H5Pset_fapl_core(input_fapl_id input_increment input_backing_store)
 ```
 
 <details>
@@ -42512,7 +42512,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fapl_direct`](../document.lm2#L55272):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
+document.hdf5\hdf5\H5Pset_fapl_direct(input_fapl_id input_alignment input_block_size input_cbuf_size)
 ```
 
 <details>
@@ -42584,7 +42584,7 @@ Failure:    Negative
 **Call shape [`H5Pset_fapl_family`](../document.lm2#L51392):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
+document.hdf5\hdf5\H5Pset_fapl_family(input_fapl_id input_memb_size input_memb_fapl_id)
 ```
 
 <details>
@@ -42670,7 +42670,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_hdfs`](../document.lm2#L52188):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
+document.hdf5\hdf5\H5Pset_fapl_hdfs(input_fapl_id input_fa)
 ```
 
 <details>
@@ -42721,7 +42721,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_ioc`](../document.lm2#L52219):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
+document.hdf5\hdf5\H5Pset_fapl_ioc(input_fapl_id input_vfd_config)
 ```
 
 <details>
@@ -42788,7 +42788,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_log`](../document.lm2#L50325):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
+document.hdf5\hdf5\H5Pset_fapl_log(input_fapl_id input_logfile input_flags input_buf_size)
 ```
 
 <details>
@@ -43224,7 +43224,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_mirror`](../document.lm2#L52286):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
+document.hdf5\hdf5\H5Pset_fapl_mirror(input_fapl_id input_fa)
 ```
 
 <details>
@@ -43276,7 +43276,7 @@ Failure:    Negative
 **Call shape [`H5Pset_fapl_mpio`](../document.lm2#L46801):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
+document.hdf5\hdf5\H5Pset_fapl_mpio(input_fapl_id input_comm input_info)
 ```
 
 <details>
@@ -43406,7 +43406,7 @@ H5Pset_fapl_multi(fapl, memb_map, memb_fapl,
 **Call shape [`H5Pset_fapl_multi`](../document.lm2#L53101):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
+document.hdf5\hdf5\H5Pset_fapl_multi(input_fapl_id input_memb_map input_memb_fapl input_memb_name input_memb_addr input_relax)
 ```
 
 <details>
@@ -43596,7 +43596,7 @@ Failure: Negative value (FAIL).
 **Call shape [`H5Pset_fapl_onion`](../document.lm2#L53117):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
+document.hdf5\hdf5\H5Pset_fapl_onion(input_fapl_id input_fa)
 ```
 
 <details>
@@ -43647,7 +43647,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_ros3`](../document.lm2#L53131):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
+document.hdf5\hdf5\H5Pset_fapl_ros3(input_fapl_id input_fa)
 ```
 
 <details>
@@ -43699,7 +43699,7 @@ H5_DLL herr_t H5Pset_fapl_ros3_block_caching ( hid_t fapl_id , size_t block_size
 **Call shape [`H5Pset_fapl_ros3_block_caching`](../document.lm2#L55230):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
+document.hdf5\hdf5\H5Pset_fapl_ros3_block_caching(input_fapl_id input_block_size input_block_cache_size input_lock_superblock)
 ```
 
 <details>
@@ -43794,7 +43794,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fapl_ros3_endpoint`](../document.lm2#L46888):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
+document.hdf5\hdf5\H5Pset_fapl_ros3_endpoint(input_fapl_id input_endpoint)
 ```
 
 <details>
@@ -43852,7 +43852,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fapl_ros3_token`](../document.lm2#L46904):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
+document.hdf5\hdf5\H5Pset_fapl_ros3_token(input_fapl_id input_token)
 ```
 
 <details>
@@ -43903,7 +43903,7 @@ H5_DLL herr_t H5Pset_fapl_sec2 ( hid_t fapl_id )
 **Call shape [`H5Pset_fapl_sec2`](../document.lm2#L41795):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
+document.hdf5\hdf5\H5Pset_fapl_sec2(input_fapl_id)
 ```
 
 <details>
@@ -43974,7 +43974,7 @@ fid=H5Fcreate("PointA",H5F_ACC_TRUNC,H5P_DEFAULT,fapl);
 **Call shape [`H5Pset_fapl_split`](../document.lm2#L49026):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
+document.hdf5\hdf5\H5Pset_fapl_split(input_fapl input_meta_ext input_meta_plist_id input_raw_ext input_raw_plist_id)
 ```
 
 <details>
@@ -44053,7 +44053,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_splitter`](../document.lm2#L52351):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
+document.hdf5\hdf5\H5Pset_fapl_splitter(input_fapl_id input_config_ptr)
 ```
 
 <details>
@@ -44107,7 +44107,7 @@ H5_DLL herr_t H5Pset_fapl_stdio ( hid_t fapl_id )
 **Call shape [`H5Pset_fapl_stdio`](../document.lm2#L41803):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
+document.hdf5\hdf5\H5Pset_fapl_stdio(input_fapl_id)
 ```
 
 <details>
@@ -44153,7 +44153,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_fapl_subfiling`](../document.lm2#L53146):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
+document.hdf5\hdf5\H5Pset_fapl_subfiling(input_fapl_id input_vfd_config)
 ```
 
 <details>
@@ -44235,7 +44235,7 @@ H5_DLL herr_t H5Pset_fapl_windows ( hid_t fapl_id )
 **Call shape [`H5Pset_fapl_windows`](../document.lm2#L41811):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
+document.hdf5\hdf5\H5Pset_fapl_windows(input_fapl_id)
 ```
 
 <details>
@@ -44286,7 +44286,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fclose_degree`](../document.lm2#L45735):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
+document.hdf5\hdf5\H5Pset_fclose_degree(input_fapl_id input_degree)
 ```
 
 <details>
@@ -44380,7 +44380,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_file_image`](../document.lm2#L52840):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
+document.hdf5\hdf5\H5Pset_file_image(input_fapl_id input_buf_ptr input_buf_len)
 ```
 
 <details>
@@ -44461,7 +44461,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_file_image_callbacks`](../document.lm2#L52161):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
+document.hdf5\hdf5\H5Pset_file_image_callbacks(input_fapl_id input_callbacks_ptr)
 ```
 
 <details>
@@ -44654,7 +44654,7 @@ SUCCEED/FAIL
 **Call shape [`H5Pset_file_locking`](../document.lm2#L51820):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
+document.hdf5\hdf5\H5Pset_file_locking(input_fapl_id input_use_file_locking input_ignore_when_disabled)
 ```
 
 <details>
@@ -44719,7 +44719,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_file_space`](../document.lm2#L45753):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
+document.hdf5\hdf5\H5Pset_file_space(input_plist_id input_strategy input_threshold)
 ```
 
 <details>
@@ -44770,7 +44770,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_file_space_page_size`](../document.lm2#L51261):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
+document.hdf5\hdf5\H5Pset_file_space_page_size(input_plist_id input_fsp_size)
 ```
 
 <details>
@@ -44828,7 +44828,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_file_space_strategy`](../document.lm2#L45791):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
+document.hdf5\hdf5\H5Pset_file_space_strategy(input_plist_id input_strategy input_persist input_threshold)
 ```
 
 <details>
@@ -44892,7 +44892,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fill_time`](../document.lm2#L45491):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
+document.hdf5\hdf5\H5Pset_fill_time(input_plist_id input_fill_time)
 ```
 
 <details>
@@ -44966,7 +44966,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_fill_value`](../document.lm2#L50618):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
+document.hdf5\hdf5\H5Pset_fill_value(input_plist_id input_type_id input_value)
 ```
 
 <details>
@@ -45046,7 +45046,7 @@ H5_DLL herr_t H5Pset_filter ( hid_t plist_id , H5Z_filter_t filter , unsigned in
 **Call shape [`H5Pset_filter`](../document.lm2#L46541):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
+document.hdf5\hdf5\H5Pset_filter(input_plist_id input_filter input_flags input_cd_nelmts input_cd_values)
 ```
 
 <details>
@@ -45336,7 +45336,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_filter_callback`](../document.lm2#L46442):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
+document.hdf5\hdf5\H5Pset_filter_callback(input_plist_id input_func input_op_data)
 ```
 
 <details>
@@ -45397,7 +45397,7 @@ H5_DLL herr_t H5Pset_fletcher32 ( hid_t plist_id )
 **Call shape [`H5Pset_fletcher32`](../document.lm2#L42452):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
+document.hdf5\hdf5\H5Pset_fletcher32(input_plist_id)
 ```
 
 <details>
@@ -45447,7 +45447,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_gc_references`](../document.lm2#L55394):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
+document.hdf5\hdf5\H5Pset_gc_references(input_fapl_id input_gc_ref)
 ```
 
 <details>
@@ -45520,7 +45520,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_hyper_vector_size`](../document.lm2#L54878):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
+document.hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
 ```
 
 <a id="worked-capi_cef8a020540d0c95"></a>
@@ -45529,7 +45529,7 @@ document\hdf5\hdf5\H5Pset_hyper_vector_size(input_plist_id input_size)
 Check the HDF5 status after `H5Pset_hyper_vector_size`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_hyper_vector_size(plist_id size)
 failed :int (status < 0)
 ```
 
@@ -45603,7 +45603,7 @@ Failure:    Negative
 **Call shape [`H5Pset_io_threads`](../document.lm2#L51710):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
+document.hdf5\hdf5\H5Pset_io_threads(input_plist_id input_io_threads_enabled)
 ```
 
 <details>
@@ -45658,7 +45658,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_istore_k`](../document.lm2#L55544):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
+document.hdf5\hdf5\H5Pset_istore_k(input_plist_id input_ik)
 ```
 
 <details>
@@ -45721,7 +45721,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_layout`](../document.lm2#L45507):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
+document.hdf5\hdf5\H5Pset_layout(input_plist_id input_layout)
 ```
 
 <details>
@@ -45792,7 +45792,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_libver_bounds`](../document.lm2#L45824):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
+document.hdf5\hdf5\H5Pset_libver_bounds(input_plist_id input_low input_high)
 ```
 
 <details>
@@ -46122,7 +46122,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_link_creation_order`](../document.lm2#L55515):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
+document.hdf5\hdf5\H5Pset_link_creation_order(input_plist_id input_crt_order_flags)
 ```
 
 <details>
@@ -46212,7 +46212,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_link_phase_change`](../document.lm2#L56061):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
+document.hdf5\hdf5\H5Pset_link_phase_change(input_plist_id input_max_compact input_min_dense)
 ```
 
 <details>
@@ -46285,7 +46285,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_local_heap_size_hint`](../document.lm2#L54862):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
+document.hdf5\hdf5\H5Pset_local_heap_size_hint(input_plist_id input_size_hint)
 ```
 
 <details>
@@ -46382,7 +46382,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_map_iterate_hints`](../document.lm2#L55153):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
+document.hdf5\hdf5\H5Pset_map_iterate_hints(input_mapl_id input_key_prefetch_size input_key_alloc_size)
 ```
 
 <details>
@@ -46441,7 +46441,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_mcdt_search_cb`](../document.lm2#L45970):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
+document.hdf5\hdf5\H5Pset_mcdt_search_cb(input_plist_id input_func input_op_data)
 ```
 
 <details>
@@ -46558,7 +46558,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_mdc_config`](../document.lm2#L51915):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
+document.hdf5\hdf5\H5Pset_mdc_config(input_plist_id input_config_ptr)
 ```
 
 <details>
@@ -46618,7 +46618,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_mdc_image_config`](../document.lm2#L51940):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
+document.hdf5\hdf5\H5Pset_mdc_image_config(input_plist_id input_config_ptr)
 ```
 
 <details>
@@ -46701,7 +46701,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_mdc_log_options`](../document.lm2#L51804):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
+document.hdf5\hdf5\H5Pset_mdc_log_options(input_plist_id input_is_enabled input_location input_start_on_access)
 ```
 
 <details>
@@ -46772,7 +46772,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_meta_block_size`](../document.lm2#L51204):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pset_meta_block_size(input_fapl_id input_size)
 ```
 
 <details>
@@ -46851,7 +46851,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_metadata_read_attempts`](../document.lm2#L55460):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
+document.hdf5\hdf5\H5Pset_metadata_read_attempts(input_plist_id input_attempts)
 ```
 
 <details>
@@ -46938,7 +46938,7 @@ Failure:    Negative
 **Call shape [`H5Pset_modify_write_buf`](../document.lm2#L51753):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
+document.hdf5\hdf5\H5Pset_modify_write_buf(input_plist_id input_modify_write_buf)
 ```
 
 <details>
@@ -46997,7 +46997,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_mpi_params`](../document.lm2#L46811):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
+document.hdf5\hdf5\H5Pset_mpi_params(input_fapl_id input_comm input_info)
 ```
 
 <details>
@@ -47047,7 +47047,7 @@ Failure:        Negative value.
 **Call shape [`H5Pset_multi_type`](../document.lm2#L45669):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
+document.hdf5\hdf5\H5Pset_multi_type(input_fapl_id input_type)
 ```
 
 <details>
@@ -47121,7 +47121,7 @@ H5_DLL herr_t H5Pset_nbit ( hid_t plist_id )
 **Call shape [`H5Pset_nbit`](../document.lm2#L42460):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_nbit(input_plist_id)
+document.hdf5\hdf5\H5Pset_nbit(input_plist_id)
 ```
 
 <details>
@@ -47170,7 +47170,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_nlinks`](../document.lm2#L54845):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
+document.hdf5\hdf5\H5Pset_nlinks(input_plist_id input_nlinks)
 ```
 
 <details>
@@ -47235,7 +47235,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_obj_track_times`](../document.lm2#L51782):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
+document.hdf5\hdf5\H5Pset_obj_track_times(input_plist_id input_track_times)
 ```
 
 <details>
@@ -47316,7 +47316,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_object_flush_cb`](../document.lm2#L45770):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
+document.hdf5\hdf5\H5Pset_object_flush_cb(input_plist_id input_func input_udata)
 ```
 
 <details>
@@ -47384,7 +47384,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_page_buffer_size`](../document.lm2#L55333):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
+document.hdf5\hdf5\H5Pset_page_buffer_size(input_plist_id input_buf_size input_min_meta_per input_min_raw_per)
 ```
 
 <details>
@@ -47479,7 +47479,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_preserve`](../document.lm2#L51767):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
+document.hdf5\hdf5\H5Pset_preserve(input_plist_id input_status)
 ```
 
 <details>
@@ -47544,7 +47544,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_relax_file_integrity_checks`](../document.lm2#L55675):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
+document.hdf5\hdf5\H5Pset_relax_file_integrity_checks(input_plist_id input_flags)
 ```
 
 <details>
@@ -47625,7 +47625,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_scaleoffset`](../document.lm2#L46424):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
+document.hdf5\hdf5\H5Pset_scaleoffset(input_plist_id input_scale_type input_scale_factor)
 ```
 
 <details>
@@ -47780,7 +47780,7 @@ Failure:    Negative
 **Call shape [`H5Pset_selection_io`](../document.lm2#L45523):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
+document.hdf5\hdf5\H5Pset_selection_io(input_plist_id input_selection_io_mode)
 ```
 
 <details>
@@ -47858,7 +47858,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_shared_mesg_index`](../document.lm2#L56115):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
+document.hdf5\hdf5\H5Pset_shared_mesg_index(input_plist_id input_index_num input_mesg_type_flags input_min_mesg_size)
 ```
 
 <details>
@@ -47958,7 +47958,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_shared_mesg_nindexes`](../document.lm2#L55575):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
+document.hdf5\hdf5\H5Pset_shared_mesg_nindexes(input_plist_id input_nindexes)
 ```
 
 <details>
@@ -48027,7 +48027,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_shared_mesg_phase_change`](../document.lm2#L56080):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
+document.hdf5\hdf5\H5Pset_shared_mesg_phase_change(input_plist_id input_max_list input_min_btree)
 ```
 
 <details>
@@ -48093,7 +48093,7 @@ H5_DLL herr_t H5Pset_shuffle ( hid_t plist_id )
 **Call shape [`H5Pset_shuffle`](../document.lm2#L42468):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_shuffle(input_plist_id)
+document.hdf5\hdf5\H5Pset_shuffle(input_plist_id)
 ```
 
 <details>
@@ -48139,7 +48139,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_sieve_buf_size`](../document.lm2#L54829):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
 ```
 
 <a id="worked-capi_52d495e1e8af5945"></a>
@@ -48148,7 +48148,7 @@ document\hdf5\hdf5\H5Pset_sieve_buf_size(input_fapl_id input_size)
 Check the HDF5 status after `H5Pset_sieve_buf_size`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5Pset_sieve_buf_size(fapl_id size)
 failed :int (status < 0)
 ```
 
@@ -48229,7 +48229,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_sizes`](../document.lm2#L55171):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
+document.hdf5\hdf5\H5Pset_sizes(input_plist_id input_sizeof_addr input_sizeof_size)
 ```
 
 <details>
@@ -48280,7 +48280,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_small_data_block_size`](../document.lm2#L51215):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
+document.hdf5\hdf5\H5Pset_small_data_block_size(input_fapl_id input_size)
 ```
 
 <details>
@@ -48358,7 +48358,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_sym_k`](../document.lm2#L56032):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
+document.hdf5\hdf5\H5Pset_sym_k(input_plist_id input_ik input_lk)
 ```
 
 <details>
@@ -48443,7 +48443,7 @@ H5_DLL herr_t H5Pset_szip ( hid_t plist_id , unsigned options_mask , unsigned pi
 **Call shape [`H5Pset_szip`](../document.lm2#L56097):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
+document.hdf5\hdf5\H5Pset_szip(input_plist_id input_options_mask input_pixels_per_block)
 ```
 
 <details>
@@ -48492,7 +48492,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_type_conv_cb`](../document.lm2#L46233):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
+document.hdf5\hdf5\H5Pset_type_conv_cb(input_dxpl_id input_op input_operate_data)
 ```
 
 <details>
@@ -48554,7 +48554,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_userblock`](../document.lm2#L51276):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
+document.hdf5\hdf5\H5Pset_userblock(input_plist_id input_size)
 ```
 
 <details>
@@ -48607,7 +48607,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_virtual`](../document.lm2#L50531):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
+document.hdf5\hdf5\H5Pset_virtual(input_dcpl_id input_vspace_id input_src_file_name input_src_dset_name input_src_space_id)
 ```
 
 <details>
@@ -48771,7 +48771,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_virtual_prefix`](../document.lm2#L46838):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
+document.hdf5\hdf5\H5Pset_virtual_prefix(input_dapl_id input_prefix)
 ```
 
 <details>
@@ -48836,7 +48836,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_virtual_printf_gap`](../document.lm2#L51173):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
+document.hdf5\hdf5\H5Pset_virtual_printf_gap(input_dapl_id input_gap_size)
 ```
 
 <details>
@@ -48916,7 +48916,7 @@ Success: Non-negative value (SUCCEED)
 **Call shape [`H5Pset_virtual_spatial_tree`](../document.lm2#L51628):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
+document.hdf5\hdf5\H5Pset_virtual_spatial_tree(input_dcpl_id input_use_tree)
 ```
 
 <details>
@@ -48985,7 +48985,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_virtual_view`](../document.lm2#L45539):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
+document.hdf5\hdf5\H5Pset_virtual_view(input_dapl_id input_view)
 ```
 
 <details>
@@ -49060,7 +49060,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Pset_vlen_mem_manager`](../document.lm2#L45951):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
+document.hdf5\hdf5\H5Pset_vlen_mem_manager(input_plist_id input_alloc_func input_alloc_info input_free_func input_free_info)
 ```
 
 <details>
@@ -49144,7 +49144,7 @@ Failure:    Negative
 **Call shape [`H5Pset_vol`](../document.lm2#L50601):**
 
 ```lm2
-document\hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
+document.hdf5\hdf5\H5Pset_vol(input_plist_id input_new_vol_id input_new_vol_info)
 ```
 
 <details>
@@ -49190,7 +49190,7 @@ H5_DLL herr_t H5Punregister ( hid_t pclass_id , const char * name )
 **Call shape [`H5Punregister`](../document.lm2#L47078):**
 
 ```lm2
-document\hdf5\hdf5\H5Punregister(input_pclass_id input_name)
+document.hdf5\hdf5\H5Punregister(input_pclass_id input_name)
 ```
 
 <details>
@@ -49256,7 +49256,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5Rcopy`](../document.lm2#L57924):**
 
 ```lm2
-document\hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
+document.hdf5\hdf5\H5Rcopy(input_src_ref_ptr input_dst_ref_ptr)
 ```
 
 <details>
@@ -49312,7 +49312,7 @@ Non-negative on success / negative on failure
 **Call shape [`H5Rcreate`](../document.lm2#L56887):**
 
 ```lm2
-document\hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
+document.hdf5\hdf5\H5Rcreate(input_ref input_loc_id input_name input_ref_type input_space_id)
 ```
 
 <details>
@@ -49381,7 +49381,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5Rcreate_attr`](../document.lm2#L48458):**
 
 ```lm2
-document\hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
+document.hdf5\hdf5\H5Rcreate_attr(input_loc_id input_name input_attr_name input_oapl_id input_ref_ptr)
 ```
 
 <details>
@@ -49449,7 +49449,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5Rcreate_object`](../document.lm2#L49399):**
 
 ```lm2
-document\hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
+document.hdf5\hdf5\H5Rcreate_object(input_loc_id input_name input_oapl_id input_ref_ptr)
 ```
 
 <details>
@@ -49514,7 +49514,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5Rcreate_region`](../document.lm2#L49312):**
 
 ```lm2
-document\hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
+document.hdf5\hdf5\H5Rcreate_region(input_loc_id input_name input_space_id input_oapl_id input_ref_ptr)
 ```
 
 <details>
@@ -49584,7 +49584,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Rdereference1`](../document.lm2#L46058):**
 
 ```lm2
-document\hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
+document.hdf5\hdf5\H5Rdereference1(input_obj_id input_ref_type input_ref)
 ```
 
 <details>
@@ -49660,7 +49660,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Rdereference2`](../document.lm2#L50490):**
 
 ```lm2
-document\hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
+document.hdf5\hdf5\H5Rdereference2(input_obj_id input_oapl_id input_ref_type input_ref)
 ```
 
 <details>
@@ -49733,7 +49733,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5Rdestroy`](../document.lm2#L58382):**
 
 ```lm2
-document\hdf5\hdf5\H5Rdestroy(input_ref_ptr)
+document.hdf5\hdf5\H5Rdestroy(input_ref_ptr)
 ```
 
 <details>
@@ -49788,7 +49788,7 @@ true if equal, false if unequal, FAIL if error
 **Call shape [`H5Requal`](../document.lm2#L58442):**
 
 ```lm2
-document\hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
+document.hdf5\hdf5\H5Requal(input_ref1_ptr input_ref2_ptr)
 ```
 
 <details>
@@ -49837,7 +49837,7 @@ H5_DLL ssize_t H5Rget_attr_name ( const H5R_ref_t * ref_ptr , char * name , size
 **Call shape [`H5Rget_attr_name`](../document.lm2#L57941):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
+document.hdf5\hdf5\H5Rget_attr_name(input_ref_ptr input_name input_size)
 ```
 
 <details>
@@ -49880,7 +49880,7 @@ H5_DLL ssize_t H5Rget_file_name ( const H5R_ref_t * ref_ptr , char * name , size
 **Call shape [`H5Rget_file_name`](../document.lm2#L57952):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
+document.hdf5\hdf5\H5Rget_file_name(input_ref_ptr input_name input_size)
 ```
 
 <details>
@@ -49927,7 +49927,7 @@ negative value.
 **Call shape [`H5Rget_name`](../document.lm2#L46102):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
+document.hdf5\hdf5\H5Rget_name(input_loc_id input_ref_type input_ref input_name input_size)
 ```
 
 <details>
@@ -49991,7 +49991,7 @@ returns a negative value.
 **Call shape [`H5Rget_obj_name`](../document.lm2#L56658):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
+document.hdf5\hdf5\H5Rget_obj_name(input_ref_ptr input_rapl_id input_name input_size)
 ```
 
 <details>
@@ -50054,7 +50054,7 @@ Failure:    H5G_UNKNOWN
 **Call shape [`H5Rget_obj_type1`](../document.lm2#L46041):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
+document.hdf5\hdf5\H5Rget_obj_type1(input_id input_ref_type input_ref)
 ```
 
 <details>
@@ -50143,7 +50143,7 @@ H5_DLL herr_t H5Rget_obj_type2 ( hid_t id , H5R_type_t ref_type , const void * r
 **Call shape [`H5Rget_obj_type2`](../document.lm2#L46077):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
+document.hdf5\hdf5\H5Rget_obj_type2(input_id input_ref_type input_ref input_obj_type)
 ```
 
 <details>
@@ -50219,7 +50219,7 @@ H5_DLL herr_t H5Rget_obj_type3 ( H5R_ref_t * ref_ptr , hid_t rapl_id , H5O_type_
 **Call shape [`H5Rget_obj_type3`](../document.lm2#L56637):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
+document.hdf5\hdf5\H5Rget_obj_type3(input_ref_ptr input_rapl_id input_obj_type)
 ```
 
 <details>
@@ -50276,7 +50276,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Rget_region`](../document.lm2#L46023):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
+document.hdf5\hdf5\H5Rget_region(input_dataset input_ref_type input_ref)
 ```
 
 <details>
@@ -50336,7 +50336,7 @@ Reference type / H5R_BADTYPE on failure
 **Call shape [`H5Rget_type`](../document.lm2#L58455):**
 
 ```lm2
-document\hdf5\hdf5\H5Rget_type(input_ref_ptr)
+document.hdf5\hdf5\H5Rget_type(input_ref_ptr)
 ```
 
 <details>
@@ -50397,7 +50397,7 @@ Valid ID on success / H5I_INVALID_HID on failure
 **Call shape [`H5Ropen_attr`](../document.lm2#L56591):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
+document.hdf5\hdf5\H5Ropen_attr(input_ref_ptr input_rapl_id input_aapl_id)
 ```
 
 <details>
@@ -50461,7 +50461,7 @@ H5_DLL hid_t H5Ropen_attr_async ( const char * app_file , const char * app_func 
 **Call shape [`H5Ropen_attr_async`](../document.lm2#L45019):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
+document.hdf5\hdf5\H5Ropen_attr_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_aapl_id input_es_id)
 ```
 
 <details>
@@ -50506,7 +50506,7 @@ Valid ID on success / H5I_INVALID_HID on failure
 **Call shape [`H5Ropen_object`](../document.lm2#L56608):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
+document.hdf5\hdf5\H5Ropen_object(input_ref_ptr input_rapl_id input_oapl_id)
 ```
 
 <details>
@@ -50572,7 +50572,7 @@ H5_DLL hid_t H5Ropen_object_async ( const char * app_file , const char * app_fun
 **Call shape [`H5Ropen_object_async`](../document.lm2#L45043):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
+document.hdf5\hdf5\H5Ropen_object_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
 ```
 
 <details>
@@ -50617,7 +50617,7 @@ Valid ID on success / H5I_INVALID_HID on failure
 **Call shape [`H5Ropen_region`](../document.lm2#L56620):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
+document.hdf5\hdf5\H5Ropen_region(input_ref_ptr input_rapl_id input_oapl_id)
 ```
 
 <details>
@@ -50684,7 +50684,7 @@ H5_DLL hid_t H5Ropen_region_async ( const char * app_file , const char * app_fun
 **Call shape [`H5Ropen_region_async`](../document.lm2#L45060):**
 
 ```lm2
-document\hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
+document.hdf5\hdf5\H5Ropen_region_async(input_app_file input_app_func input_app_line input_ref_ptr input_rapl_id input_oapl_id input_es_id)
 ```
 
 <details>
@@ -50725,7 +50725,7 @@ H5_DLL herr_t H5Sclose ( hid_t space_id )
 **Call shape [`H5Sclose`](../document.lm2#L42591):**
 
 ```lm2
-document\hdf5\hdf5\H5Sclose(input_space_id)
+document.hdf5\hdf5\H5Sclose(input_space_id)
 ```
 
 <details>
@@ -50774,7 +50774,7 @@ H5_DLL hid_t H5Scombine_hyperslab ( hid_t space_id , H5S_seloper_t op , const hs
 **Call shape [`H5Scombine_hyperslab`](../document.lm2#L46124):**
 
 ```lm2
-document\hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+document.hdf5\hdf5\H5Scombine_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
 ```
 
 <details>
@@ -50848,7 +50848,7 @@ H5_DLL hid_t H5Scombine_select ( hid_t space1_id , H5S_seloper_t op , hid_t spac
 **Call shape [`H5Scombine_select`](../document.lm2#L46161):**
 
 ```lm2
-document\hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
+document.hdf5\hdf5\H5Scombine_select(input_space1_id input_op input_space2_id)
 ```
 
 <details>
@@ -50916,7 +50916,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Scopy`](../document.lm2#L42567):**
 
 ```lm2
-document\hdf5\hdf5\H5Scopy(input_space_id)
+document.hdf5\hdf5\H5Scopy(input_space_id)
 ```
 
 <details>
@@ -50960,7 +50960,7 @@ H5_DLL hid_t H5Screate ( H5S_class_t type )
 **Call shape [`H5Screate`](../document.lm2#L41215):**
 
 ```lm2
-document\hdf5\hdf5\H5Screate(input_type)
+document.hdf5\hdf5\H5Screate(input_type)
 ```
 
 <details>
@@ -51037,7 +51037,7 @@ H5_DLL hid_t H5Screate_simple ( int rank , const hsize_t dims [ ] , const hsize_
 **Call shape [`H5Screate_simple`](../document.lm2#L56130):**
 
 ```lm2
-document\hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
+document.hdf5\hdf5\H5Screate_simple(input_rank input_dims input_maxdims)
 ```
 
 <details>
@@ -51118,7 +51118,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Sdecode`](../document.lm2#L41383):**
 
 ```lm2
-document\hdf5\hdf5\H5Sdecode(input_buf)
+document.hdf5\hdf5\H5Sdecode(input_buf)
 ```
 
 <details>
@@ -51170,7 +51170,7 @@ Failure:	negative
 **Call shape [`H5Sencode1`](../document.lm2#L52753):**
 
 ```lm2
-document\hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
+document.hdf5\hdf5\H5Sencode1(input_obj_id input_buf input_nalloc)
 ```
 
 <details>
@@ -51243,7 +51243,7 @@ Failure:    Negative
 **Call shape [`H5Sencode2`](../document.lm2#L52803):**
 
 ```lm2
-document\hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
+document.hdf5\hdf5\H5Sencode2(input_obj_id input_buf input_nalloc input_fapl)
 ```
 
 <details>
@@ -51321,7 +51321,7 @@ H5_DLL herr_t H5Sextent_copy ( hid_t dst_id , hid_t src_id )
 **Call shape [`H5Sextent_copy`](../document.lm2#L41715):**
 
 ```lm2
-document\hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
+document.hdf5\hdf5\H5Sextent_copy(input_dst_id input_src_id)
 ```
 
 <details>
@@ -51370,7 +51370,7 @@ Failure:    FAIL
 **Call shape [`H5Sextent_equal`](../document.lm2#L42545):**
 
 ```lm2
-document\hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
+document.hdf5\hdf5\H5Sextent_equal(input_space1_id input_space2_id)
 ```
 
 <details>
@@ -51413,7 +51413,7 @@ H5_DLL htri_t H5Sget_regular_hyperslab ( hid_t spaceid , hsize_t start [ ] , hsi
 **Call shape [`H5Sget_regular_hyperslab`](../document.lm2#L51357):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
+document.hdf5\hdf5\H5Sget_regular_hyperslab(input_spaceid input_start input_stride input_count input_block)
 ```
 
 <details>
@@ -51468,7 +51468,7 @@ H5_DLL herr_t H5Sget_select_bounds ( hid_t spaceid , hsize_t start [ ] , hsize_t
 **Call shape [`H5Sget_select_bounds`](../document.lm2#L51339):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
+document.hdf5\hdf5\H5Sget_select_bounds(input_spaceid input_start input_end)
 ```
 
 <details>
@@ -51524,7 +51524,7 @@ H5_DLL hssize_t H5Sget_select_elem_npoints ( hid_t spaceid )
 **Call shape [`H5Sget_select_elem_npoints`](../document.lm2#L42674):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
+document.hdf5\hdf5\H5Sget_select_elem_npoints(input_spaceid)
 ```
 
 **C implementation:** [H5Spoint.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Spoint.c&lang=en#line-1001)
@@ -51559,7 +51559,7 @@ H5_DLL herr_t H5Sget_select_elem_pointlist ( hid_t spaceid , hsize_t startpoint 
 **Call shape [`H5Sget_select_elem_pointlist`](../document.lm2#L51450):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
+document.hdf5\hdf5\H5Sget_select_elem_pointlist(input_spaceid input_startpoint input_numpoints input_buf)
 ```
 
 <details>
@@ -51612,7 +51612,7 @@ H5_DLL herr_t H5Sget_select_hyper_blocklist ( hid_t spaceid , hsize_t startblock
 **Call shape [`H5Sget_select_hyper_blocklist`](../document.lm2#L51431):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
+document.hdf5\hdf5\H5Sget_select_hyper_blocklist(input_spaceid input_startblock input_numblocks input_buf)
 ```
 
 <details>
@@ -51660,7 +51660,7 @@ H5_DLL hssize_t H5Sget_select_hyper_nblocks ( hid_t spaceid )
 **Call shape [`H5Sget_select_hyper_nblocks`](../document.lm2#L42683):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
+document.hdf5\hdf5\H5Sget_select_hyper_nblocks(input_spaceid)
 ```
 
 **C implementation:** [H5Shyper.c:3503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Shyper.c&lang=en#line-3503)
@@ -51692,7 +51692,7 @@ H5_DLL hssize_t H5Sget_select_npoints ( hid_t spaceid )
 **Call shape [`H5Sget_select_npoints`](../document.lm2#L42689):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
+document.hdf5\hdf5\H5Sget_select_npoints(input_spaceid)
 ```
 
 <details>
@@ -51749,7 +51749,7 @@ H5_DLL H5S_sel_type H5Sget_select_type ( hid_t spaceid )
 **Call shape [`H5Sget_select_type`](../document.lm2#L42645):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_select_type(input_spaceid)
+document.hdf5\hdf5\H5Sget_select_type(input_spaceid)
 ```
 
 **C implementation:** [H5Sselect.c:1547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5Sselect.c&lang=en#line-1547)
@@ -51784,7 +51784,7 @@ otherwise returns a negative value.
 **Call shape [`H5Sget_simple_extent_dims`](../document.lm2#L51323):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
+document.hdf5\hdf5\H5Sget_simple_extent_dims(input_space_id input_dims input_maxdims)
 ```
 
 <details>
@@ -51833,7 +51833,7 @@ Failure:    Negative
 **Call shape [`H5Sget_simple_extent_ndims`](../document.lm2#L42632):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
+document.hdf5\hdf5\H5Sget_simple_extent_ndims(input_space_id)
 ```
 
 <details>
@@ -51880,7 +51880,7 @@ Failure:    Negative
 **Call shape [`H5Sget_simple_extent_npoints`](../document.lm2#L42610):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
+document.hdf5\hdf5\H5Sget_simple_extent_npoints(input_space_id)
 ```
 
 <details>
@@ -51928,7 +51928,7 @@ Failure:    N5S_NO_CLASS
 **Call shape [`H5Sget_simple_extent_type`](../document.lm2#L42579):**
 
 ```lm2
-document\hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
+document.hdf5\hdf5\H5Sget_simple_extent_type(input_space_id)
 ```
 
 <a id="worked-capi_27e0aa890a1b54c7"></a>
@@ -51938,10 +51938,10 @@ Collect the inputs of `H5Sget_simple_extent_type` in one method description.
 
 ```lm2
 ReadH5SgetSimpleExtentType:
-    space_id :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\H5S_class_t
+    space_id :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\H5S_class_t
     run:
-        return: document\hdf5\hdf5\H5Sget_simple_extent_type(space_id)
+        return: document.hdf5\hdf5\H5Sget_simple_extent_type(space_id)
 ```
 
 Calling `run` yields a `H5S_class_t` value that another method of the same input type can receive.
@@ -51987,7 +51987,7 @@ H5_DLL htri_t H5Sis_regular_hyperslab ( hid_t spaceid )
 **Call shape [`H5Sis_regular_hyperslab`](../document.lm2#L42699):**
 
 ```lm2
-document\hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
+document.hdf5\hdf5\H5Sis_regular_hyperslab(input_spaceid)
 ```
 
 <details>
@@ -52053,7 +52053,7 @@ H5_DLL htri_t H5Sis_simple ( hid_t space_id )
 **Call shape [`H5Sis_simple`](../document.lm2#L42620):**
 
 ```lm2
-document\hdf5\hdf5\H5Sis_simple(input_space_id)
+document.hdf5\hdf5\H5Sis_simple(input_space_id)
 ```
 
 <details>
@@ -52109,7 +52109,7 @@ H5_DLL herr_t H5Smodify_select ( hid_t space1_id , H5S_seloper_t op , hid_t spac
 **Call shape [`H5Smodify_select`](../document.lm2#L46178):**
 
 ```lm2
-document\hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
+document.hdf5\hdf5\H5Smodify_select(input_space1_id input_op input_space2_id)
 ```
 
 <details>
@@ -52175,7 +52175,7 @@ H5_DLL herr_t H5Soffset_simple ( hid_t space_id , const hssize_t * offset )
 **Call shape [`H5Soffset_simple`](../document.lm2#L53282):**
 
 ```lm2
-document\hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
+document.hdf5\hdf5\H5Soffset_simple(input_space_id input_offset)
 ```
 
 <details>
@@ -52241,7 +52241,7 @@ H5_DLL herr_t H5Ssel_iter_close ( hid_t sel_iter_id )
 **Call shape [`H5Ssel_iter_close`](../document.lm2#L42532):**
 
 ```lm2
-document\hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
+document.hdf5\hdf5\H5Ssel_iter_close(input_sel_iter_id)
 ```
 
 <details>
@@ -52301,7 +52301,7 @@ H5_DLL hid_t H5Ssel_iter_create ( hid_t spaceid , size_t elmt_size , unsigned fl
 **Call shape [`H5Ssel_iter_create`](../document.lm2#L55310):**
 
 ```lm2
-document\hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
+document.hdf5\hdf5\H5Ssel_iter_create(input_spaceid input_elmt_size input_flags)
 ```
 
 <details>
@@ -52366,7 +52366,7 @@ H5_DLL herr_t H5Ssel_iter_get_seq_list ( hid_t sel_iter_id , size_t maxseq , siz
 **Call shape [`H5Ssel_iter_get_seq_list`](../document.lm2#L55254):**
 
 ```lm2
-document\hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
+document.hdf5\hdf5\H5Ssel_iter_get_seq_list(input_sel_iter_id input_maxseq input_maxelmts input_nseq input_nelmts input_off input_len)
 ```
 
 <details>
@@ -52428,7 +52428,7 @@ H5_DLL herr_t H5Ssel_iter_reset ( hid_t sel_iter_id , hid_t space_id )
 **Call shape [`H5Ssel_iter_reset`](../document.lm2#L42521):**
 
 ```lm2
-document\hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
+document.hdf5\hdf5\H5Ssel_iter_reset(input_sel_iter_id input_space_id)
 ```
 
 <details>
@@ -52490,7 +52490,7 @@ H5_DLL herr_t H5Sselect_adjust ( hid_t spaceid , const hssize_t * offset )
 **Call shape [`H5Sselect_adjust`](../document.lm2#L53295):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
+document.hdf5\hdf5\H5Sselect_adjust(input_spaceid input_offset)
 ```
 
 <details>
@@ -52550,7 +52550,7 @@ H5_DLL herr_t H5Sselect_all ( hid_t spaceid )
 **Call shape [`H5Sselect_all`](../document.lm2#L42655):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_all(input_spaceid)
+document.hdf5\hdf5\H5Sselect_all(input_spaceid)
 ```
 
 <details>
@@ -52612,7 +52612,7 @@ H5_DLL herr_t H5Sselect_copy ( hid_t dst_id , hid_t src_id )
 **Call shape [`H5Sselect_copy`](../document.lm2#L41724):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
+document.hdf5\hdf5\H5Sselect_copy(input_dst_id input_src_id)
 ```
 
 <details>
@@ -52664,7 +52664,7 @@ H5_DLL herr_t H5Sselect_elements ( hid_t space_id , H5S_seloper_t op , size_t nu
 **Call shape [`H5Sselect_elements`](../document.lm2#L46199):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
+document.hdf5\hdf5\H5Sselect_elements(input_space_id input_op input_num_elem input_coord)
 ```
 
 <details>
@@ -52820,7 +52820,7 @@ H5_DLL herr_t H5Sselect_hyperslab ( hid_t space_id , H5S_seloper_t op , const hs
 **Call shape [`H5Sselect_hyperslab`](../document.lm2#L46143):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
+document.hdf5\hdf5\H5Sselect_hyperslab(input_space_id input_op input_start input_stride input_count input_block)
 ```
 
 <details>
@@ -52974,7 +52974,7 @@ H5_DLL htri_t H5Sselect_intersect_block ( hid_t space_id , const hsize_t * start
 **Call shape [`H5Sselect_intersect_block`](../document.lm2#L53204):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
+document.hdf5\hdf5\H5Sselect_intersect_block(input_space_id input_start input_end)
 ```
 
 <details>
@@ -53039,7 +53039,7 @@ H5_DLL herr_t H5Sselect_none ( hid_t spaceid )
 **Call shape [`H5Sselect_none`](../document.lm2#L42661):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_none(input_spaceid)
+document.hdf5\hdf5\H5Sselect_none(input_spaceid)
 ```
 
 <details>
@@ -53098,7 +53098,7 @@ H5_DLL hid_t H5Sselect_project_intersection ( hid_t src_space_id , hid_t dst_spa
 **Call shape [`H5Sselect_project_intersection`](../document.lm2#L42733):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
+document.hdf5\hdf5\H5Sselect_project_intersection(input_src_space_id input_dst_space_id input_src_intersect_space_id)
 ```
 
 <details>
@@ -53176,7 +53176,7 @@ H5_DLL htri_t H5Sselect_shape_same ( hid_t space1_id , hid_t space2_id )
 **Call shape [`H5Sselect_shape_same`](../document.lm2#L42555):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
+document.hdf5\hdf5\H5Sselect_shape_same(input_space1_id input_space2_id)
 ```
 
 <details>
@@ -53215,7 +53215,7 @@ H5_DLL htri_t H5Sselect_valid ( hid_t spaceid )
 **Call shape [`H5Sselect_valid`](../document.lm2#L42705):**
 
 ```lm2
-document\hdf5\hdf5\H5Sselect_valid(input_spaceid)
+document.hdf5\hdf5\H5Sselect_valid(input_spaceid)
 ```
 
 <details>
@@ -53277,7 +53277,7 @@ H5_DLL herr_t H5Sset_extent_none ( hid_t space_id )
 **Call shape [`H5Sset_extent_none`](../document.lm2#L42598):**
 
 ```lm2
-document\hdf5\hdf5\H5Sset_extent_none(input_space_id)
+document.hdf5\hdf5\H5Sset_extent_none(input_space_id)
 ```
 
 <details>
@@ -53334,7 +53334,7 @@ H5_DLL herr_t H5Sset_extent_simple ( hid_t space_id , int rank , const hsize_t d
 **Call shape [`H5Sset_extent_simple`](../document.lm2#L51525):**
 
 ```lm2
-document\hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
+document.hdf5\hdf5\H5Sset_extent_simple(input_space_id input_rank input_dims input_max)
 ```
 
 <details>
@@ -53394,7 +53394,7 @@ Comments:
 **Call shape [`H5TBAget_fill`](../document.lm2#L104306):**
 
 ```lm2
-document\table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
+document.table\hdf5\H5TBAget_fill(input_loc_id input_dset_name input_dset_id input_dst_buf)
 ```
 
 <details>
@@ -53446,7 +53446,7 @@ Comments:
 **Call shape [`H5TBAget_title`](../document.lm2#L104580):**
 
 ```lm2
-document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
+document.table\hdf5\H5TBAget_title(input_loc_id input_table_title)
 ```
 
 <a id="worked-capi_922e0df6f22b67f8"></a>
@@ -53455,7 +53455,7 @@ document\table\hdf5\H5TBAget_title(input_loc_id input_table_title)
 Check the HDF5 status after `H5TBAget_title`.
 
 ```lm2
-status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBAget_title(loc_id table_title)
+status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBAget_title(loc_id table_title)
 failed :int (status < 0)
 ```
 
@@ -53511,7 +53511,7 @@ Comments:
 **Call shape [`H5TBadd_records_from`](../document.lm2#L104413):**
 
 ```lm2
-document\table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
+document.table\hdf5\H5TBadd_records_from(input_loc_id input_dset_name1 input_start1 input_nrecords input_dset_name2 input_start2)
 ```
 
 <details>
@@ -53565,7 +53565,7 @@ Comments: Uses memory offsets
 **Call shape [`H5TBappend_records`](../document.lm2#L104520):**
 
 ```lm2
-document\table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBappend_records(input_loc_id input_dset_name input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -53621,7 +53621,7 @@ Comments:
 **Call shape [`H5TBcombine_tables`](../document.lm2#L104284):**
 
 ```lm2
-document\table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
+document.table\hdf5\H5TBcombine_tables(input_loc_id1 input_dset_name1 input_loc_id2 input_dset_name2 input_dset_name3)
 ```
 
 <details>
@@ -53671,7 +53671,7 @@ Comments:
 **Call shape [`H5TBdelete_field`](../document.lm2#L104178):**
 
 ```lm2
-document\table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
+document.table\hdf5\H5TBdelete_field(input_loc_id input_dset_name input_field_name)
 ```
 
 <details>
@@ -53724,7 +53724,7 @@ Success: 0, Failure: -1
 **Call shape [`H5TBdelete_record`](../document.lm2#L104389):**
 
 ```lm2
-document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
+document.table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start input_nrecords)
 ```
 
 <a id="worked-capi_14386abbf30561c6"></a>
@@ -53733,7 +53733,7 @@ document\table\hdf5\H5TBdelete_record(input_loc_id input_dset_name input_start i
 Check the HDF5 status after `H5TBdelete_record`.
 
 ```lm2
-status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
+status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBdelete_record(loc_id dset_name start nrecords)
 failed :int (status < 0)
 ```
 
@@ -53789,7 +53789,7 @@ Comments:
 **Call shape [`H5TBget_field_info`](../document.lm2#L104159):**
 
 ```lm2
-document\table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
+document.table\hdf5\H5TBget_field_info(input_loc_id input_dset_name input_field_names input_field_sizes input_field_offsets input_type_size)
 ```
 
 <details>
@@ -53840,7 +53840,7 @@ Comments:
 **Call shape [`H5TBget_table_info`](../document.lm2#L104539):**
 
 ```lm2
-document\table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
+document.table\hdf5\H5TBget_table_info(input_loc_id input_dset_name input_nfields input_nrecords)
 ```
 
 <details>
@@ -53894,7 +53894,7 @@ Comments:
 **Call shape [`H5TBinsert_field`](../document.lm2#L104204):**
 
 ```lm2
-document\table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
+document.table\hdf5\H5TBinsert_field(input_loc_id input_dset_name input_field_name input_field_type input_position input_fill_data input_buf)
 ```
 
 <details>
@@ -53953,7 +53953,7 @@ Comments: Uses memory offsets
 **Call shape [`H5TBinsert_record`](../document.lm2#L104467):**
 
 ```lm2
-document\table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBinsert_record(input_loc_id input_dset_name input_start input_nrecords input_dst_size input_dst_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54014,7 +54014,7 @@ Success: 0, Failure: -1
 **Call shape [`H5TBmake_table`](../document.lm2#L104132):**
 
 ```lm2
-document\table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
+document.table\hdf5\H5TBmake_table(input_table_title input_loc_id input_dset_name input_nfields input_nrecords input_type_size input_field_names input_field_offset input_field_types input_chunk_size input_fill_data input_compress input_buf)
 ```
 
 <details>
@@ -54077,7 +54077,7 @@ Comments:
 **Call shape [`H5TBread_fields_index`](../document.lm2#L104337):**
 
 ```lm2
-document\table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBread_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54137,7 +54137,7 @@ Comments:
 **Call shape [`H5TBread_fields_name`](../document.lm2#L104232):**
 
 ```lm2
-document\table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBread_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54196,7 +54196,7 @@ Comments:
 **Call shape [`H5TBread_records`](../document.lm2#L104493):**
 
 ```lm2
-document\table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBread_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_dst_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54253,7 +54253,7 @@ Comments:
 **Call shape [`H5TBread_table`](../document.lm2#L104564):**
 
 ```lm2
-document\table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
+document.table\hdf5\H5TBread_table(input_loc_id input_dset_name input_dst_size input_dst_offset input_dst_sizes input_dst_buf)
 ```
 
 <details>
@@ -54314,7 +54314,7 @@ Comments: Uses memory offsets
 **Call shape [`H5TBwrite_fields_index`](../document.lm2#L104369):**
 
 ```lm2
-document\table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBwrite_fields_index(input_loc_id input_dset_name input_nfields input_field_index input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54374,7 +54374,7 @@ Comments:
 **Call shape [`H5TBwrite_fields_name`](../document.lm2#L104261):**
 
 ```lm2
-document\table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBwrite_fields_name(input_loc_id input_dset_name input_field_names input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <details>
@@ -54433,7 +54433,7 @@ Comments: Uses memory offsets
 **Call shape [`H5TBwrite_records`](../document.lm2#L104441):**
 
 ```lm2
-document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
+document.table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start input_nrecords input_type_size input_field_offset input_dst_sizes input_buf)
 ```
 
 <a id="worked-capi_9075c7fb5f39c955"></a>
@@ -54442,7 +54442,7 @@ document\table\hdf5\H5TBwrite_records(input_loc_id input_dset_name input_start i
 Check the HDF5 status after `H5TBwrite_records`.
 
 ```lm2
-status :document\table\hdf5\H5HL_DLL_herr_t document\table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
+status :document.table\hdf5\H5HL_DLL_herr_t document.table\hdf5\H5TBwrite_records(loc_id dset_name start nrecords type_size field_offset dst_sizes buf)
 failed :int (status < 0)
 ```
 
@@ -54494,7 +54494,7 @@ H5_DLL herr_t H5TSmutex_acquire ( unsigned lock_count , bool * acquired )
 **Call shape [`H5TSmutex_acquire`](../document.lm2#L58204):**
 
 ```lm2
-document\hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
+document.hdf5\hdf5\H5TSmutex_acquire(input_lock_count input_acquired)
 ```
 
 <details>
@@ -54546,7 +54546,7 @@ June 24, 2019
 **Call shape [`H5TSmutex_get_attempt_count`](../document.lm2#L58537):**
 
 ```lm2
-document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
+document.hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
 ```
 
 <a id="worked-capi_1b56109f4d003fe2"></a>
@@ -54555,7 +54555,7 @@ document\hdf5\hdf5\H5TSmutex_get_attempt_count(input_count)
 Check the HDF5 status after `H5TSmutex_get_attempt_count`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5TSmutex_get_attempt_count(count)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5TSmutex_get_attempt_count(count)
 failed :int (status < 0)
 ```
 
@@ -54598,7 +54598,7 @@ H5_DLL herr_t H5TSmutex_release ( unsigned * lock_count )
 **Call shape [`H5TSmutex_release`](../document.lm2#L58549):**
 
 ```lm2
-document\hdf5\hdf5\H5TSmutex_release(input_lock_count)
+document.hdf5\hdf5\H5TSmutex_release(input_lock_count)
 ```
 
 <details>
@@ -54648,7 +54648,7 @@ Non-negative on success / Negative on failure
 **Call shape [`H5TSset_internal_threads`](../document.lm2#L58631):**
 
 ```lm2
-document\hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
+document.hdf5\hdf5\H5TSset_internal_threads(input_num_threads)
 ```
 
 <details>
@@ -54758,7 +54758,7 @@ H5_DLL hid_t H5Tarray_create1 ( hid_t base_id , int ndims , const hsize_t dim [ 
 **Call shape [`H5Tarray_create1`](../document.lm2#L51544):**
 
 ```lm2
-document\hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
+document.hdf5\hdf5\H5Tarray_create1(input_base_id input_ndims input_dim input_perm)
 ```
 
 <details>
@@ -54815,7 +54815,7 @@ H5_DLL hid_t H5Tarray_create2 ( hid_t base_id , unsigned ndims , const hsize_t d
 **Call shape [`H5Tarray_create2`](../document.lm2#L55776):**
 
 ```lm2
-document\hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
+document.hdf5\hdf5\H5Tarray_create2(input_base_id input_ndims input_dim)
 ```
 
 <details>
@@ -54862,7 +54862,7 @@ H5_DLL herr_t H5Tclose ( hid_t type_id )
 **Call shape [`H5Tclose`](../document.lm2#L42976):**
 
 ```lm2
-document\hdf5\hdf5\H5Tclose(input_type_id)
+document.hdf5\hdf5\H5Tclose(input_type_id)
 ```
 
 <details>
@@ -54907,7 +54907,7 @@ H5_DLL herr_t H5Tclose_async ( const char * app_file , const char * app_func , u
 **Call shape [`H5Tclose_async`](../document.lm2#L44686):**
 
 ```lm2
-document\hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
+document.hdf5\hdf5\H5Tclose_async(input_app_file input_app_func input_app_line input_type_id input_es_id)
 ```
 
 <details>
@@ -54952,7 +54952,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tcommit1`](../document.lm2#L48968):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
+document.hdf5\hdf5\H5Tcommit1(input_loc_id input_name input_type_id)
 ```
 
 <details>
@@ -55036,7 +55036,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tcommit2`](../document.lm2#L49238):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
+document.hdf5\hdf5\H5Tcommit2(input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id)
 ```
 
 <details>
@@ -55107,7 +55107,7 @@ H5_DLL herr_t H5Tcommit_anon ( hid_t loc_id , hid_t type_id , hid_t tcpl_id , hi
 **Call shape [`H5Tcommit_anon`](../document.lm2#L42159):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
+document.hdf5\hdf5\H5Tcommit_anon(input_loc_id input_type_id input_tcpl_id input_tapl_id)
 ```
 
 <details>
@@ -55177,7 +55177,7 @@ H5_DLL herr_t H5Tcommit_async ( const char * app_file , const char * app_func , 
 **Call shape [`H5Tcommit_async`](../document.lm2#L44070):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
+document.hdf5\hdf5\H5Tcommit_async(input_app_file input_app_func input_app_line input_loc_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_es_id)
 ```
 
 <details>
@@ -55218,7 +55218,7 @@ H5_DLL htri_t H5Tcommitted ( hid_t type_id )
 **Call shape [`H5Tcommitted`](../document.lm2#L43019):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcommitted(input_type_id)
+document.hdf5\hdf5\H5Tcommitted(input_type_id)
 ```
 
 <details>
@@ -55267,7 +55267,7 @@ FAIL:           failed.
 **Call shape [`H5Tcompiler_conv`](../document.lm2#L42718):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
+document.hdf5\hdf5\H5Tcompiler_conv(input_src_id input_dst_id)
 ```
 
 <details>
@@ -55312,7 +55312,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Tcomplex_create`](../document.lm2#L41503):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
+document.hdf5\hdf5\H5Tcomplex_create(input_base_type_id)
 ```
 
 <details>
@@ -55361,7 +55361,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tconvert`](../document.lm2#L51034):**
 
 ```lm2
-document\hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
+document.hdf5\hdf5\H5Tconvert(input_src_id input_dst_id input_nelmts input_buf input_background input_plist_id)
 ```
 
 <details>
@@ -55445,7 +55445,7 @@ which is a copy of the dataset's datatype.
 **Call shape [`H5Tcopy`](../document.lm2#L42867):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcopy(input_type_id)
+document.hdf5\hdf5\H5Tcopy(input_type_id)
 ```
 
 <details>
@@ -55498,7 +55498,7 @@ DATATYPE  CANTREGISTER    Can't register datatype ID.
 **Call shape [`H5Tcreate`](../document.lm2#L43303):**
 
 ```lm2
-document\hdf5\hdf5\H5Tcreate(input_type input_size)
+document.hdf5\hdf5\H5Tcreate(input_type input_size)
 ```
 
 <details>
@@ -55570,7 +55570,7 @@ Failure:    negative
 **Call shape [`H5Tdecode1`](../document.lm2#L41393):**
 
 ```lm2
-document\hdf5\hdf5\H5Tdecode1(input_buf)
+document.hdf5\hdf5\H5Tdecode1(input_buf)
 ```
 
 <details>
@@ -55634,7 +55634,7 @@ Failure:    negative
 **Call shape [`H5Tdecode2`](../document.lm2#L45435):**
 
 ```lm2
-document\hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
+document.hdf5\hdf5\H5Tdecode2(input_buf input_buf_size)
 ```
 
 <details>
@@ -55688,7 +55688,7 @@ true (1) or false (0) on success/Negative on failure
 **Call shape [`H5Tdetect_class`](../document.lm2#L46215):**
 
 ```lm2
-document\hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
+document.hdf5\hdf5\H5Tdetect_class(input_type_id input_cls)
 ```
 
 <details>
@@ -55748,7 +55748,7 @@ Failure:    negative
 **Call shape [`H5Tencode`](../document.lm2#L52765):**
 
 ```lm2
-document\hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
+document.hdf5\hdf5\H5Tencode(input_obj_id input_buf input_nalloc)
 ```
 
 <details>
@@ -55811,7 +55811,7 @@ Failure:	Negative
 **Call shape [`H5Tenum_create`](../document.lm2#L41482):**
 
 ```lm2
-document\hdf5\hdf5\H5Tenum_create(input_base_id)
+document.hdf5\hdf5\H5Tenum_create(input_base_id)
 ```
 
 <a id="worked-capi_9bc7c4fba3113347"></a>
@@ -55821,10 +55821,10 @@ Collect the inputs of `H5Tenum_create` in one method description.
 
 ```lm2
 ReadH5TenumCreate:
-    base_id :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hid_t
+    base_id :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hid_t
     run:
-        return: document\hdf5\hdf5\H5Tenum_create(base_id)
+        return: document.hdf5\hdf5\H5Tenum_create(base_id)
 ```
 
 Calling `run` yields a `hid_t` value that another method of the same input type can receive.
@@ -55884,7 +55884,7 @@ Failure:	negative
 **Call shape [`H5Tenum_insert`](../document.lm2#L48809):**
 
 ```lm2
-document\hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
+document.hdf5\hdf5\H5Tenum_insert(input_type input_name input_value)
 ```
 
 <details>
@@ -55950,7 +55950,7 @@ negative value
 **Call shape [`H5Tenum_nameof`](../document.lm2#L50397):**
 
 ```lm2
-document\hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
+document.hdf5\hdf5\H5Tenum_nameof(input_type input_value input_name input_size)
 ```
 
 <details>
@@ -55996,7 +55996,7 @@ H5_DLL herr_t H5Tenum_valueof ( hid_t type , const char * name , void * value )
 **Call shape [`H5Tenum_valueof`](../document.lm2#L49630):**
 
 ```lm2
-document\hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
+document.hdf5\hdf5\H5Tenum_valueof(input_type input_name input_value)
 ```
 
 <details>
@@ -56048,7 +56048,7 @@ Failure:    Negative
 **Call shape [`H5Tequal`](../document.lm2#L42853):**
 
 ```lm2
-document\hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
+document.hdf5\hdf5\H5Tequal(input_type1_id input_type2_id)
 ```
 
 <details>
@@ -56090,7 +56090,7 @@ Otherwise returns NULL.
 **Call shape [`H5Tfind`](../document.lm2#L51010):**
 
 ```lm2
-document\hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
+document.hdf5\hdf5\H5Tfind(input_src_id input_dst_id input_pcdata)
 ```
 
 **C implementation:** [H5T.c:3636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5T.c&lang=en#line-3636)
@@ -56126,7 +56126,7 @@ Non-negative on success, negative on failure
 **Call shape [`H5Tflush`](../document.lm2#L42984):**
 
 ```lm2
-document\hdf5\hdf5\H5Tflush(input_type_id)
+document.hdf5\hdf5\H5Tflush(input_type_id)
 ```
 
 <details>
@@ -56193,7 +56193,7 @@ if successful; otherwise, returns a negative value.
 **Call shape [`H5Tget_array_dims1`](../document.lm2#L51375):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
+document.hdf5\hdf5\H5Tget_array_dims1(input_type_id input_dims input_perm)
 ```
 
 <details>
@@ -56243,7 +56243,7 @@ if successful; otherwise returns a negative value.
 **Call shape [`H5Tget_array_dims2`](../document.lm2#L51307):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
+document.hdf5\hdf5\H5Tget_array_dims2(input_type_id input_dims)
 ```
 
 <details>
@@ -56285,7 +56285,7 @@ Failure:	Negative
 **Call shape [`H5Tget_array_ndims`](../document.lm2#L43040):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_array_ndims(input_type_id)
+document.hdf5\hdf5\H5Tget_array_ndims(input_type_id)
 ```
 
 <details>
@@ -56328,7 +56328,7 @@ Failure:    H5T_NO_CLASS (Negative)
 **Call shape [`H5Tget_class`](../document.lm2#L42888):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_class(input_type_id)
+document.hdf5\hdf5\H5Tget_class(input_type_id)
 ```
 
 <details>
@@ -56386,7 +56386,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Tget_create_plist`](../document.lm2#L42876):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_create_plist(input_type_id)
+document.hdf5\hdf5\H5Tget_create_plist(input_type_id)
 ```
 
 <details>
@@ -56432,7 +56432,7 @@ Failure:	H5T_CSET_ERROR (Negative)
 **Call shape [`H5Tget_cset`](../document.lm2#L42900):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_cset(input_type_id)
+document.hdf5\hdf5\H5Tget_cset(input_type_id)
 ```
 
 <details>
@@ -56479,7 +56479,7 @@ Failure:	0
 **Call shape [`H5Tget_ebias`](../document.lm2#L43067):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_ebias(input_type_id)
+document.hdf5\hdf5\H5Tget_ebias(input_type_id)
 ```
 
 <details>
@@ -56523,7 +56523,7 @@ H5_DLL herr_t H5Tget_fields ( hid_t type_id , size_t * spos , size_t * epos , si
 **Call shape [`H5Tget_fields`](../document.lm2#L54306):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+document.hdf5\hdf5\H5Tget_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
 ```
 
 <details>
@@ -56566,7 +56566,7 @@ Failure:	H5T_PAD_ERROR (Negative)
 **Call shape [`H5Tget_inpad`](../document.lm2#L42940):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_inpad(input_type_id)
+document.hdf5\hdf5\H5Tget_inpad(input_type_id)
 ```
 
 <details>
@@ -56621,7 +56621,7 @@ Failure: H5T_NO_CLASS
 **Call shape [`H5Tget_member_class`](../document.lm2#L55625):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
+document.hdf5\hdf5\H5Tget_member_class(input_type_id input_membno)
 ```
 
 <details>
@@ -56674,7 +56674,7 @@ Failure:        -1.
 **Call shape [`H5Tget_member_index`](../document.lm2#L47169):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
+document.hdf5\hdf5\H5Tget_member_index(input_type_id input_name)
 ```
 
 <details>
@@ -56735,7 +56735,7 @@ Failure:	NULL
 **Call shape [`H5Tget_member_name`](../document.lm2#L55641):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
+document.hdf5\hdf5\H5Tget_member_name(input_type_id input_membno)
 ```
 
 <details>
@@ -56802,7 +56802,7 @@ arguments.
 **Call shape [`H5Tget_member_offset`](../document.lm2#L55657):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
+document.hdf5\hdf5\H5Tget_member_offset(input_type_id input_membno)
 ```
 
 <details>
@@ -56862,7 +56862,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Tget_member_type`](../document.lm2#L55609):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
+document.hdf5\hdf5\H5Tget_member_type(input_type_id input_membno)
 ```
 
 <details>
@@ -56912,7 +56912,7 @@ H5_DLL herr_t H5Tget_member_value ( hid_t type_id , unsigned membno , void * val
 **Call shape [`H5Tget_member_value`](../document.lm2#L55833):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
+document.hdf5\hdf5\H5Tget_member_value(input_type_id input_membno input_value)
 ```
 
 <details>
@@ -56967,7 +56967,7 @@ Failure:        negative
 **Call shape [`H5Tget_native_type`](../document.lm2#L46278):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
+document.hdf5\hdf5\H5Tget_native_type(input_type_id input_direction)
 ```
 
 <details>
@@ -57110,7 +57110,7 @@ Errors:
 **Call shape [`H5Tget_nmembers`](../document.lm2#L43048):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_nmembers(input_type_id)
+document.hdf5\hdf5\H5Tget_nmembers(input_type_id)
 ```
 
 <details>
@@ -57154,7 +57154,7 @@ Failure:	H5T_NORM_ERROR (Negative)
 **Call shape [`H5Tget_norm`](../document.lm2#L42912):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_norm(input_type_id)
+document.hdf5\hdf5\H5Tget_norm(input_type_id)
 ```
 
 <details>
@@ -57206,7 +57206,7 @@ Failure:	Negative
 **Call shape [`H5Tget_offset`](../document.lm2#L43056):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_offset(input_type_id)
+document.hdf5\hdf5\H5Tget_offset(input_type_id)
 ```
 
 <details>
@@ -57266,7 +57266,7 @@ Failure:	H5T_ORDER_ERROR (Negative)
 **Call shape [`H5Tget_order`](../document.lm2#L42928):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_order(input_type_id)
+document.hdf5\hdf5\H5Tget_order(input_type_id)
 ```
 
 <details>
@@ -57312,7 +57312,7 @@ H5_DLL herr_t H5Tget_pad ( hid_t type_id , H5T_pad_t * lsb , H5T_pad_t * msb )
 **Call shape [`H5Tget_pad`](../document.lm2#L52695):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
+document.hdf5\hdf5\H5Tget_pad(input_type_id input_lsb input_msb)
 ```
 
 <details>
@@ -57356,7 +57356,7 @@ significant bit)
 **Call shape [`H5Tget_precision`](../document.lm2#L43075):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_precision(input_type_id)
+document.hdf5\hdf5\H5Tget_precision(input_type_id)
 ```
 
 <details>
@@ -57401,7 +57401,7 @@ Failure:    H5T_SGN_ERROR (Negative)
 **Call shape [`H5Tget_sign`](../document.lm2#L42952):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_sign(input_type_id)
+document.hdf5\hdf5\H5Tget_sign(input_type_id)
 ```
 
 <details>
@@ -57451,7 +57451,7 @@ Failure:    0 (valid datatypes are never zero size)
 **Call shape [`H5Tget_size`](../document.lm2#L43087):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_size(input_type_id)
+document.hdf5\hdf5\H5Tget_size(input_type_id)
 ```
 
 <a id="worked-capi_95c876bbc59e84bd"></a>
@@ -57460,7 +57460,7 @@ document\hdf5\hdf5\H5Tget_size(input_type_id)
 Compare the result of `H5Tget_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\hdf5\hdf5\H5Tget_size(type_id)
+measured :size_t document.hdf5\hdf5\H5Tget_size(type_id)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -57515,7 +57515,7 @@ Failure:	H5T_STR_ERROR (Negative)
 **Call shape [`H5Tget_strpad`](../document.lm2#L42964):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_strpad(input_type_id)
+document.hdf5\hdf5\H5Tget_strpad(input_type_id)
 ```
 
 <details>
@@ -57561,7 +57561,7 @@ Failure:    negative
 **Call shape [`H5Tget_super`](../document.lm2#L42840):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_super(input_type)
+document.hdf5\hdf5\H5Tget_super(input_type)
 ```
 
 <details>
@@ -57613,7 +57613,7 @@ the string. NULL is returned for errors.
 **Call shape [`H5Tget_tag`](../document.lm2#L43099):**
 
 ```lm2
-document\hdf5\hdf5\H5Tget_tag(input_type)
+document.hdf5\hdf5\H5Tget_tag(input_type)
 ```
 
 <details>
@@ -57673,7 +57673,7 @@ Errors:
 **Call shape [`H5Tinsert`](../document.lm2#L50129):**
 
 ```lm2
-document\hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
+document.hdf5\hdf5\H5Tinsert(input_parent_id input_name input_offset input_member_id)
 ```
 
 <details>
@@ -57732,7 +57732,7 @@ H5_DLL htri_t H5Tis_variable_str ( hid_t type_id )
 **Call shape [`H5Tis_variable_str`](../document.lm2#L43028):**
 
 ```lm2
-document\hdf5\hdf5\H5Tis_variable_str(input_type_id)
+document.hdf5\hdf5\H5Tis_variable_str(input_type_id)
 ```
 
 <details>
@@ -57784,7 +57784,7 @@ H5_DLL herr_t H5Tlock ( hid_t type_id )
 **Call shape [`H5Tlock`](../document.lm2#L42992):**
 
 ```lm2
-document\hdf5\hdf5\H5Tlock(input_type_id)
+document.hdf5\hdf5\H5Tlock(input_type_id)
 ```
 
 <details>
@@ -57836,7 +57836,7 @@ Failure:	H5I_INVALID_HID
 **Call shape [`H5Topen1`](../document.lm2#L46986):**
 
 ```lm2
-document\hdf5\hdf5\H5Topen1(input_loc_id input_name)
+document.hdf5\hdf5\H5Topen1(input_loc_id input_name)
 ```
 
 <details>
@@ -57897,7 +57897,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Topen2`](../document.lm2#L48952):**
 
 ```lm2
-document\hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
+document.hdf5\hdf5\H5Topen2(input_loc_id input_name input_tapl_id)
 ```
 
 <details>
@@ -57955,7 +57955,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Topen_async`](../document.lm2#L44280):**
 
 ```lm2
-document\hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
+document.hdf5\hdf5\H5Topen_async(input_app_file input_app_func input_app_line input_loc_id input_name input_tapl_id input_es_id)
 ```
 
 <details>
@@ -57996,7 +57996,7 @@ H5_DLL herr_t H5Tpack ( hid_t type_id )
 **Call shape [`H5Tpack`](../document.lm2#L43000):**
 
 ```lm2
-document\hdf5\hdf5\H5Tpack(input_type_id)
+document.hdf5\hdf5\H5Tpack(input_type_id)
 ```
 
 <details>
@@ -58043,7 +58043,7 @@ Non-negative on success, negative on failure
 **Call shape [`H5Treclaim`](../document.lm2#L50782):**
 
 ```lm2
-document\hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
+document.hdf5\hdf5\H5Treclaim(input_type_id input_space_id input_plist_id input_buf)
 ```
 
 <details>
@@ -58092,7 +58092,7 @@ H5_DLL herr_t H5Trefresh ( hid_t type_id )
 **Call shape [`H5Trefresh`](../document.lm2#L43008):**
 
 ```lm2
-document\hdf5\hdf5\H5Trefresh(input_type_id)
+document.hdf5\hdf5\H5Trefresh(input_type_id)
 ```
 
 <details>
@@ -58139,7 +58139,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tregister`](../document.lm2#L43327):**
 
 ```lm2
-document\hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
+document.hdf5\hdf5\H5Tregister(input_pers input_name input_src_id input_dst_id input_func)
 ```
 
 <details>
@@ -58217,7 +58217,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_cset`](../document.lm2#L46263):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
+document.hdf5\hdf5\H5Tset_cset(input_type_id input_cset)
 ```
 
 <details>
@@ -58284,7 +58284,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_ebias`](../document.lm2#L54892):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
+document.hdf5\hdf5\H5Tset_ebias(input_type_id input_ebias)
 ```
 
 <details>
@@ -58337,7 +58337,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_fields`](../document.lm2#L55293):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
+document.hdf5\hdf5\H5Tset_fields(input_type_id input_spos input_epos input_esize input_mpos input_msize)
 ```
 
 <details>
@@ -58406,7 +58406,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_inpad`](../document.lm2#L46328):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
+document.hdf5\hdf5\H5Tset_inpad(input_type_id input_pad)
 ```
 
 <details>
@@ -58458,7 +58458,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_norm`](../document.lm2#L46294):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
+document.hdf5\hdf5\H5Tset_norm(input_type_id input_norm)
 ```
 
 <details>
@@ -58517,7 +58517,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_offset`](../document.lm2#L54909):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
+document.hdf5\hdf5\H5Tset_offset(input_type_id input_offset)
 ```
 
 <details>
@@ -58596,7 +58596,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_order`](../document.lm2#L46311):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_order(input_type_id input_order)
+document.hdf5\hdf5\H5Tset_order(input_type_id input_order)
 ```
 
 <details>
@@ -58672,7 +58672,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_pad`](../document.lm2#L46344):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
+document.hdf5\hdf5\H5Tset_pad(input_type_id input_lsb input_msb)
 ```
 
 <details>
@@ -58721,7 +58721,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_precision`](../document.lm2#L54924):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
+document.hdf5\hdf5\H5Tset_precision(input_type_id input_prec)
 ```
 
 <details>
@@ -58797,7 +58797,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_sign`](../document.lm2#L46359):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
+document.hdf5\hdf5\H5Tset_sign(input_type_id input_sign)
 ```
 
 <details>
@@ -58846,7 +58846,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_size`](../document.lm2#L54938):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_size(input_type_id input_size)
+document.hdf5\hdf5\H5Tset_size(input_type_id input_size)
 ```
 
 <details>
@@ -58938,7 +58938,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_strpad`](../document.lm2#L46374):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
+document.hdf5\hdf5\H5Tset_strpad(input_type_id input_strpad)
 ```
 
 <details>
@@ -59015,7 +59015,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Tset_tag`](../document.lm2#L47183):**
 
 ```lm2
-document\hdf5\hdf5\H5Tset_tag(input_type input_tag)
+document.hdf5\hdf5\H5Tset_tag(input_type input_tag)
 ```
 
 <details>
@@ -59077,7 +59077,7 @@ Failure:    negative
 **Call shape [`H5Tunregister`](../document.lm2#L43341):**
 
 ```lm2
-document\hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
+document.hdf5\hdf5\H5Tunregister(input_pers input_name input_src_id input_dst_id input_func)
 ```
 
 <details>
@@ -59140,7 +59140,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5Tvlen_create`](../document.lm2#L41490):**
 
 ```lm2
-document\hdf5\hdf5\H5Tvlen_create(input_base_id)
+document.hdf5\hdf5\H5Tvlen_create(input_base_id)
 ```
 
 <details>
@@ -59181,7 +59181,7 @@ H5_DLL herr_t H5VLattr_close ( void * attr , hid_t connector_id , hid_t dxpl_id 
 **Call shape [`H5VLattr_close`](../document.lm2#L57025):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_close(input_attr input_connector_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1894)
@@ -59222,7 +59222,7 @@ H5_DLL void * H5VLattr_create ( void * obj , const H5VL_loc_params_t * loc_param
 **Call shape [`H5VLattr_create`](../document.lm2#L57564):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_create(input_obj input_loc_params input_connector_id input_attr_name input_type_id input_space_id input_acpl_id input_aapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1113)
@@ -59256,7 +59256,7 @@ H5_DLL herr_t H5VLattr_get ( void * obj , hid_t connector_id , H5VL_attr_get_arg
 **Call shape [`H5VLattr_get`](../document.lm2#L57099):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_get(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1530)
@@ -59292,7 +59292,7 @@ H5_DLL void * H5VLattr_open ( void * obj , const H5VL_loc_params_t * loc_params 
 **Call shape [`H5VLattr_open`](../document.lm2#L57609):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_open(input_obj input_loc_params input_connector_id input_name input_aapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1221)
@@ -59326,7 +59326,7 @@ H5_DLL herr_t H5VLattr_optional ( void * obj , hid_t connector_id , H5VL_optiona
 **Call shape [`H5VLattr_optional`](../document.lm2#L57291):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1745](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1745)
@@ -59367,7 +59367,7 @@ Failure:    Negative
 **Call shape [`H5VLattr_optional_op`](../document.lm2#L44902):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLattr_optional_op(input_app_file input_app_func input_app_line input_attr_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -59409,7 +59409,7 @@ H5_DLL herr_t H5VLattr_read ( void * attr , hid_t connector_id , hid_t dtype_id 
 **Call shape [`H5VLattr_read`](../document.lm2#L57010):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_read(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1324)
@@ -59444,7 +59444,7 @@ H5_DLL herr_t H5VLattr_specific ( void * obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLattr_specific`](../document.lm2#L57710):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1639)
@@ -59479,7 +59479,7 @@ H5_DLL herr_t H5VLattr_write ( void * attr , hid_t connector_id , hid_t dtype_id
 **Call shape [`H5VLattr_write`](../document.lm2#L56990):**
 
 ```lm2
-document\hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLattr_write(input_attr input_connector_id input_dtype_id input_buf input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:1427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-1427)
@@ -59514,7 +59514,7 @@ H5_DLL herr_t H5VLblob_get ( void * obj , hid_t connector_id , const void * blob
 **Call shape [`H5VLblob_get`](../document.lm2#L56908):**
 
 ```lm2
-document\hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
+document.hdf5\hdf5\H5VLblob_get(input_obj input_connector_id input_blob_id input_buf input_size input_ctx)
 ```
 
 **C implementation:** [H5VLcallback.c:7570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7570)
@@ -59551,7 +59551,7 @@ H5_DLL herr_t H5VLblob_optional ( void * obj , hid_t connector_id , void * blob_
 **Call shape [`H5VLblob_optional`](../document.lm2#L57410):**
 
 ```lm2
-document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
+document.hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id input_args)
 ```
 
 <a id="worked-capi_dda2e41447b4a1c3"></a>
@@ -59560,7 +59560,7 @@ document\hdf5\hdf5\H5VLblob_optional(input_obj input_connector_id input_blob_id 
 Check the HDF5 status after `H5VLblob_optional`.
 
 ```lm2
-status :document\hdf5\hdf5\herr_t document\hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
+status :document.hdf5\hdf5\herr_t document.hdf5\hdf5\H5VLblob_optional(obj connector_id blob_id givenArgs)
 failed :int (status < 0)
 ```
 
@@ -59609,7 +59609,7 @@ H5_DLL herr_t H5VLblob_put ( void * obj , hid_t connector_id , const void * buf 
 **Call shape [`H5VLblob_put`](../document.lm2#L56930):**
 
 ```lm2
-document\hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
+document.hdf5\hdf5\H5VLblob_put(input_obj input_connector_id input_buf input_size input_blob_id input_ctx)
 ```
 
 <details>
@@ -59656,7 +59656,7 @@ H5_DLL herr_t H5VLblob_specific ( void * obj , hid_t connector_id , void * blob_
 **Call shape [`H5VLblob_specific`](../document.lm2#L57391):**
 
 ```lm2
-document\hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
+document.hdf5\hdf5\H5VLblob_specific(input_obj input_connector_id input_blob_id input_args)
 ```
 
 <details>
@@ -59700,7 +59700,7 @@ Failure:    Negative
 **Call shape [`H5VLclose`](../document.lm2#L41541):**
 
 ```lm2
-document\hdf5\hdf5\H5VLclose(input_connector_id)
+document.hdf5\hdf5\H5VLclose(input_connector_id)
 ```
 
 <details>
@@ -59747,7 +59747,7 @@ H5_DLL herr_t H5VLclose_lib_context ( void * context )
 **Call shape [`H5VLclose_lib_context`](../document.lm2#L58306):**
 
 ```lm2
-document\hdf5\hdf5\H5VLclose_lib_context(input_context)
+document.hdf5\hdf5\H5VLclose_lib_context(input_context)
 ```
 
 <details>
@@ -59794,7 +59794,7 @@ Failure:    Negative, *cmp unset
 **Call shape [`H5VLcmp_connector_cls`](../document.lm2#L58004):**
 
 ```lm2
-document\hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
+document.hdf5\hdf5\H5VLcmp_connector_cls(input_cmp input_connector_id1 input_connector_id2)
 ```
 
 <details>
@@ -59848,7 +59848,7 @@ Failure:    Negative
 **Call shape [`H5VLcmp_connector_info`](../document.lm2#L57988):**
 
 ```lm2
-document\hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
+document.hdf5\hdf5\H5VLcmp_connector_info(input_cmp input_connector_id input_info1 input_info2)
 ```
 
 <details>
@@ -59894,7 +59894,7 @@ Failure:    Negative
 **Call shape [`H5VLconnector_info_to_str`](../document.lm2#L45404):**
 
 ```lm2
-document\hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
+document.hdf5\hdf5\H5VLconnector_info_to_str(input_info input_connector_id input_str)
 ```
 
 <details>
@@ -59933,7 +59933,7 @@ H5_DLL herr_t H5VLconnector_str_to_info ( const char * str , hid_t connector_id 
 **Call shape [`H5VLconnector_str_to_info`](../document.lm2#L45223):**
 
 ```lm2
-document\hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
+document.hdf5\hdf5\H5VLconnector_str_to_info(input_str input_connector_id input_info)
 ```
 
 **C implementation:** [H5VLcallback.c:739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-739)
@@ -59970,7 +59970,7 @@ Failure:    Negative
 **Call shape [`H5VLcopy_connector_info`](../document.lm2#L53972):**
 
 ```lm2
-document\hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
+document.hdf5\hdf5\H5VLcopy_connector_info(input_connector_id input_dst_vol_info input_src_vol_info)
 ```
 
 <details>
@@ -60013,7 +60013,7 @@ H5_DLL herr_t H5VLdataset_close ( void * dset , hid_t connector_id , hid_t dxpl_
 **Call shape [`H5VLdataset_close`](../document.lm2#L57039):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_close(input_dset input_connector_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2842)
@@ -60055,7 +60055,7 @@ H5_DLL void * H5VLdataset_create ( void * obj , const H5VL_loc_params_t * loc_pa
 **Call shape [`H5VLdataset_create`](../document.lm2#L57515):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_type_id input_space_id input_dcpl_id input_dapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2003)
@@ -60089,7 +60089,7 @@ H5_DLL herr_t H5VLdataset_get ( void * dset , hid_t connector_id , H5VL_dataset_
 **Call shape [`H5VLdataset_get`](../document.lm2#L57117):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_get(input_dset input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2478)
@@ -60125,7 +60125,7 @@ H5_DLL void * H5VLdataset_open ( void * obj , const H5VL_loc_params_t * loc_para
 **Call shape [`H5VLdataset_open`](../document.lm2#L57629):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_open(input_obj input_loc_params input_connector_id input_name input_dapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2111)
@@ -60159,7 +60159,7 @@ H5_DLL herr_t H5VLdataset_optional ( void * obj , hid_t connector_id , H5VL_opti
 **Call shape [`H5VLdataset_optional`](../document.lm2#L57301):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2687)
@@ -60200,7 +60200,7 @@ Failure:    Negative
 **Call shape [`H5VLdataset_optional_op`](../document.lm2#L44925):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLdataset_optional_op(input_app_file input_app_func input_app_line input_dset_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -60245,7 +60245,7 @@ H5_DLL herr_t H5VLdataset_read ( size_t count , void * dset [ ] , hid_t connecto
 **Call shape [`H5VLdataset_read`](../document.lm2#L58155):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+document.hdf5\hdf5\H5VLdataset_read(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2230)
@@ -60279,7 +60279,7 @@ H5_DLL herr_t H5VLdataset_specific ( void * obj , hid_t connector_id , H5VL_data
 **Call shape [`H5VLdataset_specific`](../document.lm2#L57135):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdataset_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2583)
@@ -60317,7 +60317,7 @@ H5_DLL herr_t H5VLdataset_write ( size_t count , void * dset [ ] , hid_t connect
 **Call shape [`H5VLdataset_write`](../document.lm2#L58128):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
+document.hdf5\hdf5\H5VLdataset_write(input_count input_dset input_connector_id input_mem_type_id input_mem_space_id input_file_space_id input_plist_id input_buf input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2361)
@@ -60350,7 +60350,7 @@ H5_DLL herr_t H5VLdatatype_close ( void * dt , hid_t connector_id , hid_t dxpl_i
 **Call shape [`H5VLdatatype_close`](../document.lm2#L57053):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_close(input_dt input_connector_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3564)
@@ -60391,7 +60391,7 @@ H5_DLL void * H5VLdatatype_commit ( void * obj , const H5VL_loc_params_t * loc_p
 **Call shape [`H5VLdatatype_commit`](../document.lm2#L57588):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_commit(input_obj input_loc_params input_connector_id input_name input_type_id input_lcpl_id input_tcpl_id input_tapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:2949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-2949)
@@ -60425,7 +60425,7 @@ H5_DLL herr_t H5VLdatatype_get ( void * dt , hid_t connector_id , H5VL_datatype_
 **Call shape [`H5VLdatatype_get`](../document.lm2#L57153):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_get(input_dt input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3162)
@@ -60461,7 +60461,7 @@ H5_DLL void * H5VLdatatype_open ( void * obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLdatatype_open`](../document.lm2#L57669):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_open(input_obj input_loc_params input_connector_id input_name input_tapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3057)
@@ -60495,7 +60495,7 @@ H5_DLL herr_t H5VLdatatype_optional ( void * obj , hid_t connector_id , H5VL_opt
 **Call shape [`H5VLdatatype_optional`](../document.lm2#L57311):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3415)
@@ -60536,7 +60536,7 @@ Failure:    Negative
 **Call shape [`H5VLdatatype_optional_op`](../document.lm2#L44994):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLdatatype_optional_op(input_app_file input_app_func input_app_line input_type_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -60577,7 +60577,7 @@ H5_DLL herr_t H5VLdatatype_specific ( void * obj , hid_t connector_id , H5VL_dat
 **Call shape [`H5VLdatatype_specific`](../document.lm2#L57171):**
 
 ```lm2
-document\hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLdatatype_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3267)
@@ -60610,7 +60610,7 @@ H5_DLL herr_t H5VLfile_close ( void * file , hid_t connector_id , hid_t dxpl_id 
 **Call shape [`H5VLfile_close`](../document.lm2#L57067):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_close(input_file input_connector_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4382)
@@ -60647,7 +60647,7 @@ H5_DLL void * H5VLfile_create ( const char * name , unsigned flags , hid_t fcpl_
 **Call shape [`H5VLfile_create`](../document.lm2#L45349):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_create(input_name input_flags input_fcpl_id input_fapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3664)
@@ -60681,7 +60681,7 @@ H5_DLL herr_t H5VLfile_get ( void * file , hid_t connector_id , H5VL_file_get_ar
 **Call shape [`H5VLfile_get`](../document.lm2#L57189):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_get(input_file input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3994)
@@ -60715,7 +60715,7 @@ H5_DLL void * H5VLfile_open ( const char * name , unsigned flags , hid_t fapl_id
 **Call shape [`H5VLfile_open`](../document.lm2#L45366):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_open(input_name input_flags input_fapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:3890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-3890)
@@ -60749,7 +60749,7 @@ H5_DLL herr_t H5VLfile_optional ( void * obj , hid_t connector_id , H5VL_optiona
 **Call shape [`H5VLfile_optional`](../document.lm2#L57321):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4233)
@@ -60790,7 +60790,7 @@ Failure:    Negative
 **Call shape [`H5VLfile_optional_op`](../document.lm2#L44948):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLfile_optional_op(input_app_file input_app_func input_app_line input_file_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -60831,7 +60831,7 @@ H5_DLL herr_t H5VLfile_specific ( void * obj , hid_t connector_id , H5VL_file_sp
 **Call shape [`H5VLfile_specific`](../document.lm2#L57207):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLfile_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4132)
@@ -60863,7 +60863,7 @@ H5_DLL herr_t H5VLfind_opt_operation ( H5VL_subclass_t subcls , const char * op_
 **Call shape [`H5VLfind_opt_operation`](../document.lm2#L43389):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
+document.hdf5\hdf5\H5VLfind_opt_operation(input_subcls input_op_name input_op_val)
 ```
 
 **C implementation:** [H5VL.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-981)
@@ -60899,7 +60899,7 @@ Failure:    Negative
 **Call shape [`H5VLfree_connector_info`](../document.lm2#L51855):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
+document.hdf5\hdf5\H5VLfree_connector_info(input_connector_id input_vol_info)
 ```
 
 <details>
@@ -60941,7 +60941,7 @@ Failure:    Negative
 **Call shape [`H5VLfree_lib_state`](../document.lm2#L58330):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfree_lib_state(input_state)
+document.hdf5\hdf5\H5VLfree_lib_state(input_state)
 ```
 
 <details>
@@ -60990,7 +60990,7 @@ Failure:    Negative
 **Call shape [`H5VLfree_wrap_ctx`](../document.lm2#L56809):**
 
 ```lm2
-document\hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
+document.hdf5\hdf5\H5VLfree_wrap_ctx(input_wrap_ctx input_connector_id)
 ```
 
 <details>
@@ -61028,7 +61028,7 @@ H5_DLL herr_t H5VLget_cap_flags ( hid_t connector_id , uint64_t * cap_flags )
 **Call shape [`H5VLget_cap_flags`](../document.lm2#L54580):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
+document.hdf5\hdf5\H5VLget_cap_flags(input_connector_id input_cap_flags)
 ```
 
 **C implementation:** [H5VLcallback.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-300)
@@ -61065,7 +61065,7 @@ H5I_INVALID_HID on error.
 **Call shape [`H5VLget_connector_id`](../document.lm2#L42218):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_connector_id(input_obj_id)
+document.hdf5\hdf5\H5VLget_connector_id(input_obj_id)
 ```
 
 <a id="worked-capi_b8519af9c2a2e174"></a>
@@ -61075,10 +61075,10 @@ Collect the inputs of `H5VLget_connector_id` in one method description.
 
 ```lm2
 ReadH5VLgetConnectorId:
-    obj_id :document\hdf5\hdf5\hid_t
-    return: document\hdf5\hdf5\hid_t
+    obj_id :document.hdf5\hdf5\hid_t
+    return: document.hdf5\hdf5\hid_t
     run:
-        return: document\hdf5\hdf5\H5VLget_connector_id(obj_id)
+        return: document.hdf5\hdf5\H5VLget_connector_id(obj_id)
 ```
 
 Calling `run` yields a `hid_t` value that another method of the same input type can receive.
@@ -61128,7 +61128,7 @@ name has not been registered.
 **Call shape [`H5VLget_connector_id_by_name`](../document.lm2#L41325):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
+document.hdf5\hdf5\H5VLget_connector_id_by_name(input_name)
 ```
 
 <details>
@@ -61181,7 +61181,7 @@ value has not been registered.
 **Call shape [`H5VLget_connector_id_by_value`](../document.lm2#L41230):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
+document.hdf5\hdf5\H5VLget_connector_id_by_value(input_connector_value)
 ```
 
 <details>
@@ -61236,7 +61236,7 @@ H5_DLL ssize_t H5VLget_connector_name ( hid_t id , char * name , size_t size )
 **Call shape [`H5VLget_connector_name`](../document.lm2#L52992):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
+document.hdf5\hdf5\H5VLget_connector_name(input_id input_name input_size)
 ```
 
 <details>
@@ -61283,7 +61283,7 @@ H5_DLL hid_t H5VLget_file_type ( void * file_obj , hid_t connector_id , hid_t dt
 **Call shape [`H5VLget_file_type`](../document.lm2#L56946):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
+document.hdf5\hdf5\H5VLget_file_type(input_file_obj input_connector_id input_dtype_id)
 ```
 
 <details>
@@ -61327,7 +61327,7 @@ Failure:    NULL
 **Call shape [`H5VLget_object`](../document.lm2#L56772):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
+document.hdf5\hdf5\H5VLget_object(input_obj input_connector_id)
 ```
 
 <details>
@@ -61368,7 +61368,7 @@ H5_DLL herr_t H5VLget_value ( hid_t connector_id , H5VL_class_value_t * conn_val
 **Call shape [`H5VLget_value`](../document.lm2#L52707):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
+document.hdf5\hdf5\H5VLget_value(input_connector_id input_conn_value)
 ```
 
 **C implementation:** [H5VLcallback.c:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-330)
@@ -61400,7 +61400,7 @@ H5_DLL herr_t H5VLget_wrap_ctx ( void * obj , hid_t connector_id , void * * wrap
 **Call shape [`H5VLget_wrap_ctx`](../document.lm2#L57445):**
 
 ```lm2
-document\hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
+document.hdf5\hdf5\H5VLget_wrap_ctx(input_obj input_connector_id input_wrap_ctx)
 ```
 
 **C implementation:** [H5VLcallback.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-812)
@@ -61433,7 +61433,7 @@ H5_DLL herr_t H5VLgroup_close ( void * grp , hid_t connector_id , hid_t dxpl_id 
 **Call shape [`H5VLgroup_close`](../document.lm2#L57081):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_close(input_grp input_connector_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5057)
@@ -61473,7 +61473,7 @@ H5_DLL void * H5VLgroup_create ( void * obj , const H5VL_loc_params_t * loc_para
 **Call shape [`H5VLgroup_create`](../document.lm2#L57539):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_create(input_obj input_loc_params input_connector_id input_name input_lcpl_id input_gcpl_id input_gapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4488)
@@ -61507,7 +61507,7 @@ H5_DLL herr_t H5VLgroup_get ( void * obj , hid_t connector_id , H5VL_group_get_a
 **Call shape [`H5VLgroup_get`](../document.lm2#L57225):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_get(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4698)
@@ -61543,7 +61543,7 @@ H5_DLL void * H5VLgroup_open ( void * obj , const H5VL_loc_params_t * loc_params
 **Call shape [`H5VLgroup_open`](../document.lm2#L57649):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_open(input_obj input_loc_params input_connector_id input_name input_gapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4595)
@@ -61577,7 +61577,7 @@ H5_DLL herr_t H5VLgroup_optional ( void * obj , hid_t connector_id , H5VL_option
 **Call shape [`H5VLgroup_optional`](../document.lm2#L57331):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_optional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4907)
@@ -61618,7 +61618,7 @@ Failure:    Negative
 **Call shape [`H5VLgroup_optional_op`](../document.lm2#L44971):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLgroup_optional_op(input_app_file input_app_func input_app_line input_group_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -61659,7 +61659,7 @@ H5_DLL herr_t H5VLgroup_specific ( void * obj , hid_t connector_id , H5VL_group_
 **Call shape [`H5VLgroup_specific`](../document.lm2#L57243):**
 
 ```lm2
-document\hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLgroup_specific(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:4801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-4801)
@@ -61695,7 +61695,7 @@ Failure:    Negative
 **Call shape [`H5VLinitialize`](../document.lm2#L41572):**
 
 ```lm2
-document\hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
+document.hdf5\hdf5\H5VLinitialize(input_connector_id input_vipl_id)
 ```
 
 <details>
@@ -61737,7 +61737,7 @@ H5_DLL herr_t H5VLintrospect_get_cap_flags ( const void * info , hid_t connector
 **Call shape [`H5VLintrospect_get_cap_flags`](../document.lm2#L45418):**
 
 ```lm2
-document\hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
+document.hdf5\hdf5\H5VLintrospect_get_cap_flags(input_info input_connector_id input_cap_flags)
 ```
 
 **C implementation:** [H5VLcallback.c:6575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6575)
@@ -61772,7 +61772,7 @@ H5_DLL herr_t H5VLintrospect_get_conn_cls ( void * obj , hid_t connector_id , H5
 **Call shape [`H5VLintrospect_get_conn_cls`](../document.lm2#L56827):**
 
 ```lm2
-document\hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
+document.hdf5\hdf5\H5VLintrospect_get_conn_cls(input_obj input_connector_id input_lvl input_conn_cls)
 ```
 
 **C implementation:** [H5VLcallback.c:6497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6497)
@@ -61806,7 +61806,7 @@ H5_DLL herr_t H5VLintrospect_opt_query ( void * obj , hid_t connector_id , H5VL_
 **Call shape [`H5VLintrospect_opt_query`](../document.lm2#L56864):**
 
 ```lm2
-document\hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
+document.hdf5\hdf5\H5VLintrospect_opt_query(input_obj input_connector_id input_subcls input_opt_type input_flags)
 ```
 
 **C implementation:** [H5VLcallback.c:6683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6683)
@@ -61844,7 +61844,7 @@ H5_DLL htri_t H5VLis_connector_registered_by_name ( const char * name )
 **Call shape [`H5VLis_connector_registered_by_name`](../document.lm2#L41338):**
 
 ```lm2
-document\hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
+document.hdf5\hdf5\H5VLis_connector_registered_by_name(input_name)
 ```
 
 <details>
@@ -61895,7 +61895,7 @@ H5_DLL htri_t H5VLis_connector_registered_by_value ( H5VL_class_value_t connecto
 **Call shape [`H5VLis_connector_registered_by_value`](../document.lm2#L41243):**
 
 ```lm2
-document\hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
+document.hdf5\hdf5\H5VLis_connector_registered_by_value(input_connector_value)
 ```
 
 <details>
@@ -61955,7 +61955,7 @@ H5_DLL herr_t H5VLlink_copy ( void * src_obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLlink_copy`](../document.lm2#L57845):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_copy(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5287)
@@ -61994,7 +61994,7 @@ H5_DLL herr_t H5VLlink_create ( H5VL_link_create_args_t * args , void * obj , co
 **Call shape [`H5VLlink_create`](../document.lm2#L56680):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_create(input_args input_obj input_loc_params input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5176)
@@ -62029,7 +62029,7 @@ H5_DLL herr_t H5VLlink_get ( void * obj , const H5VL_loc_params_t * loc_params ,
 **Call shape [`H5VLlink_get`](../document.lm2#L57730):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5509)
@@ -62067,7 +62067,7 @@ H5_DLL herr_t H5VLlink_move ( void * src_obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLlink_move`](../document.lm2#L57858):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_move(input_src_obj input_loc_params1 input_dst_obj input_loc_params2 input_connector_id input_lcpl_id input_lapl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5404)
@@ -62102,7 +62102,7 @@ H5_DLL herr_t H5VLlink_optional ( void * obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLlink_optional`](../document.lm2#L57811):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5723)
@@ -62145,7 +62145,7 @@ Failure:    Negative
 **Call shape [`H5VLlink_optional_op`](../document.lm2#L43997):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLlink_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -62187,7 +62187,7 @@ H5_DLL herr_t H5VLlink_specific ( void * obj , const H5VL_loc_params_t * loc_par
 **Call shape [`H5VLlink_specific`](../document.lm2#L57750):**
 
 ```lm2
-document\hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLlink_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5617)
@@ -62225,7 +62225,7 @@ SUCCEED/FAIL
 **Call shape [`H5VLnative_addr_to_token`](../document.lm2#L50451):**
 
 ```lm2
-document\hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
+document.hdf5\hdf5\H5VLnative_addr_to_token(input_loc_id input_addr input_token)
 ```
 
 <details>
@@ -62275,7 +62275,7 @@ SUCCEED/FAIL
 **Call shape [`H5VLnative_token_to_addr`](../document.lm2#L46003):**
 
 ```lm2
-document\hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
+document.hdf5\hdf5\H5VLnative_token_to_addr(input_loc_id input_token input_addr)
 ```
 
 <details>
@@ -62322,7 +62322,7 @@ Failure:    NULL
 **Call shape [`H5VLobject`](../document.lm2#L42243):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject(input_obj_id)
+document.hdf5\hdf5\H5VLobject(input_obj_id)
 ```
 
 <a id="worked-capi_d60bf58590b56047"></a>
@@ -62331,7 +62331,7 @@ document\hdf5\hdf5\H5VLobject(input_obj_id)
 Save the address returned by `H5VLobject` and check it before accessing the data.
 
 ```lm2
-address :@ document\hdf5\hdf5\H5VLobject(obj_id)
+address :@ document.hdf5\hdf5\H5VLobject(obj_id)
 hasAddress :int (address != 0)
 ```
 
@@ -62385,7 +62385,7 @@ H5_DLL herr_t H5VLobject_copy ( void * src_obj , const H5VL_loc_params_t * loc_p
 **Call shape [`H5VLobject_copy`](../document.lm2#L57489):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLobject_copy(input_src_obj input_loc_params1 input_src_name input_dst_obj input_loc_params2 input_dst_name input_connector_id input_ocpypl_id input_lcpl_id input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:6002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6002)
@@ -62420,7 +62420,7 @@ H5_DLL herr_t H5VLobject_get ( void * obj , const H5VL_loc_params_t * loc_params
 **Call shape [`H5VLobject_get`](../document.lm2#L57770):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLobject_get(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:6109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6109)
@@ -62457,7 +62457,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5VLobject_is_native`](../document.lm2#L53749):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
+document.hdf5\hdf5\H5VLobject_is_native(input_obj_id input_is_native)
 ```
 
 <details>
@@ -62504,7 +62504,7 @@ H5_DLL void * H5VLobject_open ( void * obj , const H5VL_loc_params_t * loc_param
 **Call shape [`H5VLobject_open`](../document.lm2#L57690):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLobject_open(input_obj input_loc_params input_connector_id input_opened_type input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:5888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-5888)
@@ -62539,7 +62539,7 @@ H5_DLL herr_t H5VLobject_optional ( void * obj , const H5VL_loc_params_t * loc_p
 **Call shape [`H5VLobject_optional`](../document.lm2#L57822):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLobject_optional(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:6323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6323)
@@ -62582,7 +62582,7 @@ Failure:    Negative
 **Call shape [`H5VLobject_optional_op`](../document.lm2#L44014):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
+document.hdf5\hdf5\H5VLobject_optional_op(input_app_file input_app_func input_app_line input_loc_id input_name input_lapl_id input_args input_dxpl_id input_es_id)
 ```
 
 <details>
@@ -62624,7 +62624,7 @@ H5_DLL herr_t H5VLobject_specific ( void * obj , const H5VL_loc_params_t * loc_p
 **Call shape [`H5VLobject_specific`](../document.lm2#L57790):**
 
 ```lm2
-document\hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLobject_specific(input_obj input_loc_params input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:6217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6217)
@@ -62657,7 +62657,7 @@ negative value if `*context` is unset.
 **Call shape [`H5VLopen_lib_context`](../document.lm2#L58497):**
 
 ```lm2
-document\hdf5\hdf5\H5VLopen_lib_context(input_context)
+document.hdf5\hdf5\H5VLopen_lib_context(input_context)
 ```
 
 <details>
@@ -62702,7 +62702,7 @@ H5_DLL herr_t H5VLoptional ( void * obj , hid_t connector_id , H5VL_optional_arg
 **Call shape [`H5VLoptional`](../document.lm2#L57342):**
 
 ```lm2
-document\hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
+document.hdf5\hdf5\H5VLoptional(input_obj input_connector_id input_args input_dxpl_id input_req)
 ```
 
 **C implementation:** [H5VLcallback.c:8223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-8223)
@@ -62735,7 +62735,7 @@ H5_DLL herr_t H5VLquery_optional ( hid_t obj_id , H5VL_subclass_t subcls , int o
 **Call shape [`H5VLquery_optional`](../document.lm2#L46391):**
 
 ```lm2
-document\hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
+document.hdf5\hdf5\H5VLquery_optional(input_obj_id input_subcls input_opt_type input_flags)
 ```
 
 <details>
@@ -62783,7 +62783,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5VLregister_connector`](../document.lm2#L57969):**
 
 ```lm2
-document\hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
+document.hdf5\hdf5\H5VLregister_connector(input_cls input_vipl_id)
 ```
 
 <details>
@@ -62856,7 +62856,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5VLregister_connector_by_name`](../document.lm2#L45145):**
 
 ```lm2
-document\hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
+document.hdf5\hdf5\H5VLregister_connector_by_name(input_connector_name input_vipl_id)
 ```
 
 <details>
@@ -62925,7 +62925,7 @@ Failure:    H5I_INVALID_HID
 **Call shape [`H5VLregister_connector_by_value`](../document.lm2#L43359):**
 
 ```lm2
-document\hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
+document.hdf5\hdf5\H5VLregister_connector_by_value(input_connector_value input_vipl_id)
 ```
 
 <details>
@@ -62996,7 +62996,7 @@ H5_DLL herr_t H5VLregister_opt_operation ( H5VL_subclass_t subcls , const char *
 **Call shape [`H5VLregister_opt_operation`](../document.lm2#L43397):**
 
 ```lm2
-document\hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
+document.hdf5\hdf5\H5VLregister_opt_operation(input_subcls input_op_name input_op_val)
 ```
 
 **C implementation:** [H5VL.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-943)
@@ -63028,7 +63028,7 @@ H5_DLL herr_t H5VLrequest_cancel ( void * req , hid_t connector_id , H5VL_reques
 **Call shape [`H5VLrequest_cancel`](../document.lm2#L57373):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
+document.hdf5\hdf5\H5VLrequest_cancel(input_req input_connector_id input_status)
 ```
 
 **C implementation:** [H5VLcallback.c:7009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-7009)
@@ -63064,7 +63064,7 @@ Failure:    Negative
 **Call shape [`H5VLrequest_free`](../document.lm2#L56795):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
+document.hdf5\hdf5\H5VLrequest_free(input_req input_connector_id)
 ```
 
 <details>
@@ -63109,7 +63109,7 @@ Failure:    Negative
 **Call shape [`H5VLrequest_notify`](../document.lm2#L56846):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
+document.hdf5\hdf5\H5VLrequest_notify(input_req input_connector_id input_cb input_ctx)
 ```
 
 <details>
@@ -63154,7 +63154,7 @@ Failure:    Negative
 **Call shape [`H5VLrequest_optional`](../document.lm2#L57261):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
+document.hdf5\hdf5\H5VLrequest_optional(input_req input_connector_id input_args)
 ```
 
 <details>
@@ -63198,7 +63198,7 @@ Failure:    Negative
 **Call shape [`H5VLrequest_optional_op`](../document.lm2#L57272):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
+document.hdf5\hdf5\H5VLrequest_optional_op(input_req input_connector_id input_args)
 ```
 
 <details>
@@ -63242,7 +63242,7 @@ Failure:    Negative
 **Call shape [`H5VLrequest_specific`](../document.lm2#L57359):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
+document.hdf5\hdf5\H5VLrequest_specific(input_req input_connector_id input_args)
 ```
 
 <details>
@@ -63284,7 +63284,7 @@ H5_DLL herr_t H5VLrequest_wait ( void * req , hid_t connector_id , uint64_t time
 **Call shape [`H5VLrequest_wait`](../document.lm2#L57462):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
+document.hdf5\hdf5\H5VLrequest_wait(input_req input_connector_id input_timeout input_status)
 ```
 
 **C implementation:** [H5VLcallback.c:6792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VLcallback.c&lang=en#line-6792)
@@ -63319,7 +63319,7 @@ Failure:    Negative
 **Call shape [`H5VLrestore_lib_state`](../document.lm2#L41417):**
 
 ```lm2
-document\hdf5\hdf5\H5VLrestore_lib_state(input_state)
+document.hdf5\hdf5\H5VLrestore_lib_state(input_state)
 ```
 
 <details>
@@ -63361,7 +63361,7 @@ H5_DLL herr_t H5VLretrieve_lib_state ( void * * state )
 **Call shape [`H5VLretrieve_lib_state`](../document.lm2#L58507):**
 
 ```lm2
-document\hdf5\hdf5\H5VLretrieve_lib_state(input_state)
+document.hdf5\hdf5\H5VLretrieve_lib_state(input_state)
 ```
 
 **C implementation:** [H5VL.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fhdf5%2Fsrc%2FH5VL.c&lang=en#line-752)
@@ -63396,7 +63396,7 @@ Failure:    Negative
 **Call shape [`H5VLterminate`](../document.lm2#L41549):**
 
 ```lm2
-document\hdf5\hdf5\H5VLterminate(input_connector_id)
+document.hdf5\hdf5\H5VLterminate(input_connector_id)
 ```
 
 <details>
@@ -63445,7 +63445,7 @@ Failure:    Negative
 **Call shape [`H5VLtoken_cmp`](../document.lm2#L57431):**
 
 ```lm2
-document\hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
+document.hdf5\hdf5\H5VLtoken_cmp(input_obj input_connector_id input_token1 input_token2 input_cmp_value)
 ```
 
 <details>
@@ -63496,7 +63496,7 @@ Failure:    Negative
 **Call shape [`H5VLtoken_from_str`](../document.lm2#L56717):**
 
 ```lm2
-document\hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
+document.hdf5\hdf5\H5VLtoken_from_str(input_obj input_obj_type input_connector_id input_token_str input_token)
 ```
 
 <details>
@@ -63542,7 +63542,7 @@ Failure:    Negative
 **Call shape [`H5VLtoken_to_str`](../document.lm2#L56757):**
 
 ```lm2
-document\hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
+document.hdf5\hdf5\H5VLtoken_to_str(input_obj input_obj_type input_connector_id input_token input_token_str)
 ```
 
 <details>
@@ -63586,7 +63586,7 @@ Failure:    Negative
 **Call shape [`H5VLunregister_connector`](../document.lm2#L41559):**
 
 ```lm2
-document\hdf5\hdf5\H5VLunregister_connector(input_connector_id)
+document.hdf5\hdf5\H5VLunregister_connector(input_connector_id)
 ```
 
 <details>
@@ -63643,7 +63643,7 @@ Failure:    Negative
 **Call shape [`H5VLunregister_opt_operation`](../document.lm2#L43375):**
 
 ```lm2
-document\hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
+document.hdf5\hdf5\H5VLunregister_opt_operation(input_subcls input_op_name)
 ```
 
 <details>
@@ -63686,7 +63686,7 @@ Failure:    NULL
 **Call shape [`H5VLunwrap_object`](../document.lm2#L56781):**
 
 ```lm2
-document\hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
+document.hdf5\hdf5\H5VLunwrap_object(input_obj input_connector_id)
 ```
 
 <details>
@@ -63731,7 +63731,7 @@ Failure:    NULL
 **Call shape [`H5VLwrap_object`](../document.lm2#L56736):**
 
 ```lm2
-document\hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
+document.hdf5\hdf5\H5VLwrap_object(input_obj input_obj_type input_connector_id input_wrap_ctx)
 ```
 
 <details>
@@ -63776,7 +63776,7 @@ Failure:    Negative (H5I_INVALID_HID)
 **Call shape [`H5VLwrap_register`](../document.lm2#L56696):**
 
 ```lm2
-document\hdf5\hdf5\H5VLwrap_register(input_obj input_type)
+document.hdf5\hdf5\H5VLwrap_register(input_obj input_type)
 ```
 
 <details>
@@ -63832,7 +63832,7 @@ Non-negative (true/false) on success/Negative on failure
 **Call shape [`H5Zfilter_avail`](../document.lm2#L41268):**
 
 ```lm2
-document\hdf5\hdf5\H5Zfilter_avail(input_id)
+document.hdf5\hdf5\H5Zfilter_avail(input_id)
 ```
 
 <details>
@@ -63883,7 +63883,7 @@ H5_DLL herr_t H5Zget_filter_info ( H5Z_filter_t filter , unsigned int * filter_c
 **Call shape [`H5Zget_filter_info`](../document.lm2#L43413):**
 
 ```lm2
-document\hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
+document.hdf5\hdf5\H5Zget_filter_info(input_filter input_filter_config_flags)
 ```
 
 <details>
@@ -63961,7 +63961,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5Zregister`](../document.lm2#L41405):**
 
 ```lm2
-document\hdf5\hdf5\H5Zregister(input_cls)
+document.hdf5\hdf5\H5Zregister(input_cls)
 ```
 
 <details>
@@ -64235,7 +64235,7 @@ Negative on failure
 **Call shape [`H5Zunregister`](../document.lm2#L41256):**
 
 ```lm2
-document\hdf5\hdf5\H5Zunregister(input_id)
+document.hdf5\hdf5\H5Zunregister(input_id)
 ```
 
 <details>
@@ -64305,7 +64305,7 @@ Failure:    NULL (but may also be NULL w/ size 0!)
 **Call shape [`H5allocate_memory`](../document.lm2#L58084):**
 
 ```lm2
-document\hdf5\hdf5\H5allocate_memory(input_size input_clear)
+document.hdf5\hdf5\H5allocate_memory(input_size input_clear)
 ```
 
 <details>
@@ -64411,7 +64411,7 @@ Non-negative on success/Negative on failure
 **Call shape [`H5atclose`](../document.lm2#L43430):**
 
 ```lm2
-document\hdf5\hdf5\H5atclose(input_func input_ctx)
+document.hdf5\hdf5\H5atclose(input_func input_ctx)
 ```
 
 <details>
@@ -64469,7 +64469,7 @@ H5_DLL herr_t H5check_version ( unsigned majnum , unsigned minnum , unsigned rel
 **Call shape [`H5check_version`](../document.lm2#L58618):**
 
 ```lm2
-document\hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
+document.hdf5\hdf5\H5check_version(input_majnum input_minnum input_relnum)
 ```
 
 <details>
@@ -64540,7 +64540,7 @@ H5_DLL herr_t H5close ( void )
 **Call shape [`H5close`](../document.lm2#L58233):**
 
 ```lm2
-document\hdf5\hdf5\H5close()
+document.hdf5\hdf5\H5close()
 ```
 
 <details>
@@ -64582,7 +64582,7 @@ once or if it is called too late.
 **Call shape [`H5dont_atexit`](../document.lm2#L58241):**
 
 ```lm2
-document\hdf5\hdf5\H5dont_atexit()
+document.hdf5\hdf5\H5dont_atexit()
 ```
 
 <details>
@@ -64633,7 +64633,7 @@ SUCCEED/FAIL
 **Call shape [`H5free_memory`](../document.lm2#L58318):**
 
 ```lm2
-document\hdf5\hdf5\H5free_memory(input_mem)
+document.hdf5\hdf5\H5free_memory(input_mem)
 ```
 
 <details>
@@ -64712,7 +64712,7 @@ Failure:    negative
 **Call shape [`H5garbage_collect`](../document.lm2#L58249):**
 
 ```lm2
-document\hdf5\hdf5\H5garbage_collect()
+document.hdf5\hdf5\H5garbage_collect()
 ```
 
 <details>
@@ -64760,7 +64760,7 @@ H5_DLL herr_t H5get_free_list_sizes ( size_t * reg_size , size_t * arr_size , si
 **Call shape [`H5get_free_list_sizes`](../document.lm2#L58524):**
 
 ```lm2
-document\hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
+document.hdf5\hdf5\H5get_free_list_sizes(input_reg_size input_arr_size input_blk_size input_fac_size)
 ```
 
 <details>
@@ -64801,7 +64801,7 @@ H5_DLL herr_t H5get_libversion ( unsigned * majnum , unsigned * minnum , unsigne
 **Call shape [`H5get_libversion`](../document.lm2#L58563):**
 
 ```lm2
-document\hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
+document.hdf5\hdf5\H5get_libversion(input_majnum input_minnum input_relnum)
 ```
 
 <details>
@@ -64840,7 +64840,7 @@ H5_DLL herr_t H5is_library_terminating ( bool * is_terminating )
 **Call shape [`H5is_library_terminating`](../document.lm2#L58470):**
 
 ```lm2
-document\hdf5\hdf5\H5is_library_terminating(input_is_terminating)
+document.hdf5\hdf5\H5is_library_terminating(input_is_terminating)
 ```
 
 <details>
@@ -64879,7 +64879,7 @@ H5_DLL herr_t H5is_library_threadsafe ( bool * is_ts )
 **Call shape [`H5is_library_threadsafe`](../document.lm2#L58483):**
 
 ```lm2
-document\hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
+document.hdf5\hdf5\H5is_library_threadsafe(input_is_ts)
 ```
 
 <details>
@@ -64918,7 +64918,7 @@ H5_DLL herr_t H5open ( void )
 **Call shape [`H5open`](../document.lm2#L58257):**
 
 ```lm2
-document\hdf5\hdf5\H5open()
+document.hdf5\hdf5\H5open()
 ```
 
 <details>
@@ -64969,7 +64969,7 @@ Failure:    NULL (the input buffer will be unchanged)
 **Call shape [`H5resize_memory`](../document.lm2#L57875):**
 
 ```lm2
-document\hdf5\hdf5\H5resize_memory(input_mem input_size)
+document.hdf5\hdf5\H5resize_memory(input_mem input_size)
 ```
 
 <a id="worked-capi_c6bb82898f4ec092"></a>
@@ -64978,7 +64978,7 @@ document\hdf5\hdf5\H5resize_memory(input_mem input_size)
 Save the address returned by `H5resize_memory` and check it before accessing the data.
 
 ```lm2
-address :@ document\hdf5\hdf5\H5resize_memory(mem size)
+address :@ document.hdf5\hdf5\H5resize_memory(mem size)
 hasAddress :int (address != 0)
 ```
 
@@ -65108,7 +65108,7 @@ Failure:    negative
 **Call shape [`H5set_free_list_limits`](../document.lm2#L43124):**
 
 ```lm2
-document\hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
+document.hdf5\hdf5\H5set_free_list_limits(input_reg_global_lim input_reg_list_lim input_arr_global_lim input_arr_list_lim input_blk_global_lim input_blk_list_lim)
 ```
 
 <details>

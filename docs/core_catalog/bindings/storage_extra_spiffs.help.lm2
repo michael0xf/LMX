@@ -37,8 +37,8 @@ C99Help_storage_extra_spiffs:
     ---
     Fixture:
         entry :[]char "capi_5066c634cb8c45e1"
-        adapter :[]char "fs\\SPIFFS_read"
-        call :[]char "fs\\SPIFFS_read"
+        adapter :[]char "fs.SPIFFS_read"
+        call :[]char "fs.SPIFFS_read"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "fs"
@@ -55,17 +55,17 @@ C99Help_storage_extra_spiffs:
             valueNotation :[]char "3"
     ---
     Contracts:
-        ObserveBuf :: (input0 :@fs\spiffs\spiffs; input1 :fs\spiffs\spiffs_file; input2 :@; fs\spiffs\s32_t: input3 nativeResult; return: []uint8_t)
+        ObserveBuf :: (input0 :@fs.spiffs\spiffs; input1 :fs.spiffs\spiffs_file; input2 :@; fs.spiffs\s32_t: input3 nativeResult; return: []uint8_t)
     ---
     Examples:
         usage:
-            fs :@fs\spiffs\spiffs
-            fh :fs\spiffs\spiffs_file
+            fs :@fs.spiffs\spiffs
+            fh :fs.spiffs\spiffs_file
             buf :@
-            len :fs\spiffs\s32_t
-            return: fs\spiffs\s32_t
+            len :fs.spiffs\s32_t
+            return: fs.spiffs\s32_t
             run:
-                return: fs\SPIFFS_read(fs fh buf len)
+                return: fs.SPIFFS_read(fs fh buf len)
     ---
     Tests:
         file :[]char "storage_extra_spiffs.help.lm2"
@@ -80,19 +80,19 @@ C99Help_storage_extra_spiffs:
             resultType :[]char "[]uint8_t"
             expected :[]char "[76, 77, 88]"
         behavior:
-            fs :@fs\spiffs\spiffs
-            fh :fs\spiffs\spiffs_file
+            fs :@fs.spiffs\spiffs
+            fh :fs.spiffs\spiffs_file
             buf :@
-            len :fs\spiffs\s32_t
+            len :fs.spiffs\s32_t
             observeBuf :@C99Help_storage_extra_spiffs\Contracts\ObserveBuf
             return: int
             check:
                 throws: copy(@(observeBuf\throws))
                 savedBuf :@C99Help_storage_extra_spiffs\Contracts\ObserveBuf observeBuf
-                input00_00 :@fs\spiffs\spiffs fs
-                input00_01 :fs\spiffs\spiffs_file fh
+                input00_00 :@fs.spiffs\spiffs fs
+                input00_01 :fs.spiffs\spiffs_file fh
                 input00_02 :@ buf
-                fs\spiffs\s32_t:
+                fs.spiffs\s32_t:
                     input00_03 := len
                     actual00 := C99Help_storage_extra_spiffs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (3)

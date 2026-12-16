@@ -13,7 +13,7 @@ GridPoints:
     run:
         int:
             level := 3
-            nodes := math\integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
+            nodes := math.integrate\sparse_grid_hw\lmx_sparse_cce_order(level)
         return: nodes * nodes
 ```
 
@@ -57,7 +57,7 @@ void lmx_sparse_cc ( int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_cc`](../math.lm2#L3898):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_cc(input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:202 (cc)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-202)
@@ -87,7 +87,7 @@ int lmx_sparse_cce_order ( int l )
 **Пример LMX:**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
+math.integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
 ```
 
 Ожидаемый результат — `5`.
@@ -95,7 +95,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_cce_order(3)
 **Форма вызова [`lmx_sparse_cce_order`](../math.lm2#L3771):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_cce_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:10 (cce_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-10)
@@ -125,7 +125,7 @@ int lmx_sparse_ccl_order ( int l )
 **Форма вызова [`lmx_sparse_ccl_order`](../math.lm2#L3776):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 ```
 
 <a id="worked-capi_0bb0caf1568caef1"></a>
@@ -135,7 +135,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(input_l)
 
 ```lm2
 int:
-    observed := math\integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
+    observed := math.integrate\sparse_grid_hw\lmx_sparse_ccl_order(l)
     matches := observed = expected
 ```
 
@@ -168,7 +168,7 @@ int lmx_sparse_ccs_order ( int l )
 **Форма вызова [`lmx_sparse_ccs_order`](../math.lm2#L3781):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_ccs_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:110 (ccs_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-110)
@@ -198,7 +198,7 @@ double lmx_sparse_fn_integral ( int d )
 **Форма вызова [`lmx_sparse_fn_integral`](../math.lm2#L3722):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
+math.integrate\sparse_grid_hw\lmx_sparse_fn_integral(input_d)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:321 (fn_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-321)
@@ -230,7 +230,7 @@ double * lmx_sparse_fn_value ( int d , int n , double x [ ] )
 **Форма вызова [`lmx_sparse_fn_value`](../math.lm2#L4116):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
+math.integrate\sparse_grid_hw\lmx_sparse_fn_value(input_d input_n input_x)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:359 (fn_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-359)
@@ -260,7 +260,7 @@ double lmx_sparse_fu_integral ( int d )
 **Форма вызова [`lmx_sparse_fu_integral`](../math.lm2#L3727):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
+math.integrate\sparse_grid_hw\lmx_sparse_fu_integral(input_d)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:407 (fu_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-407)
@@ -292,7 +292,7 @@ double * lmx_sparse_fu_value ( int d , int n , double x [ ] )
 **Форма вызова [`lmx_sparse_fu_value`](../math.lm2#L4123):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
+math.integrate\sparse_grid_hw\lmx_sparse_fu_value(input_d input_n input_x)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:449 (fu_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-449)
@@ -324,7 +324,7 @@ int * lmx_sparse_get_seq ( int d , int norm , int seq_num )
 **Форма вызова [`lmx_sparse_get_seq`](../math.lm2#L3713):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
+math.integrate\sparse_grid_hw\lmx_sparse_get_seq(input_d input_norm input_seq_num)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:503 (get_seq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-503)
@@ -354,7 +354,7 @@ void lmx_sparse_gqn ( int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_gqn`](../math.lm2#L3905):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_gqn(input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:639 (gqn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-639)
@@ -384,7 +384,7 @@ int lmx_sparse_gqn2_order ( int l )
 **Форма вызова [`lmx_sparse_gqn2_order`](../math.lm2#L3786):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_gqn2_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1163 (gqn2_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1163)
@@ -414,7 +414,7 @@ int lmx_sparse_gqn_order ( int l )
 **Форма вызова [`lmx_sparse_gqn_order`](../math.lm2#L3791):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_gqn_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1106 (gqn_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1106)
@@ -444,7 +444,7 @@ void lmx_sparse_gqu ( int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_gqu`](../math.lm2#L3912):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_gqu(input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1226 (gqu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1226)
@@ -469,14 +469,14 @@ GaussianQuadrature:
         double:
             value := 0
             mass := 0
-        math\integrate\lmx_sparse_gqu(3 @x[0] @w[0])
+        math.integrate\lmx_sparse_gqu(3 @x[0] @w[0])
         i :int 0
         while: i < 3
             value := value + w[i] * x[i] * x[i] * x[i] * x[i]
             mass := mass + w[i]
             i := i + 1
-        Standard\assert(math\fabs(mass - 1.0) < 1e-14)
-        Standard\assert(math\fabs(value - 0.2) < 1e-14)
+        Standard\assert(math.fabs(mass - 1.0) < 1e-14)
+        Standard\assert(math.fabs(value - 0.2) < 1e-14)
         Standard\puts("integral x^4 on [0,1] = 0.2; weight sum = 1")
         return: 0
 ```
@@ -506,7 +506,7 @@ int lmx_sparse_gqu_order ( int l )
 **Форма вызова [`lmx_sparse_gqu_order`](../math.lm2#L3796):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_gqu_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1692 (gqu_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1692)
@@ -537,7 +537,7 @@ int lmx_sparse_i4_choose ( int n , int k )
 **Форма вызова [`lmx_sparse_i4_choose`](../math.lm2#L3826):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_choose(input_n input_k)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1749 (i4_choose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1749)
@@ -567,7 +567,7 @@ int lmx_sparse_i4_factorial2 ( int n )
 **Форма вызова [`lmx_sparse_i4_factorial2`](../math.lm2#L3816):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_factorial2(input_n)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1826 (i4_factorial2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1826)
@@ -598,7 +598,7 @@ int lmx_sparse_i4_max ( int i1 , int i2 )
 **Форма вызова [`lmx_sparse_i4_max`](../math.lm2#L3746):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_max(input_i1 input_i2)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1883 (i4_max)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1883)
@@ -629,7 +629,7 @@ int lmx_sparse_i4_min ( int i1 , int i2 )
 **Форма вызова [`lmx_sparse_i4_min`](../math.lm2#L3752):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_min(input_i1 input_i2)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1926 (i4_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1926)
@@ -659,7 +659,7 @@ int lmx_sparse_i4_mop ( int i )
 **Форма вызова [`lmx_sparse_i4_mop`](../math.lm2#L3736):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_mop(input_i)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:1969 (i4_mop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-1969)
@@ -690,7 +690,7 @@ int lmx_sparse_i4_power ( int i , int j )
 **Форма вызова [`lmx_sparse_i4_power`](../math.lm2#L3762):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
+math.integrate\sparse_grid_hw\lmx_sparse_i4_power(input_i input_j)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2017 (i4_power)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2017)
@@ -721,7 +721,7 @@ void lmx_sparse_i4mat_print ( int m , int n , int a [ ] , char * title )
 **Форма вызова [`lmx_sparse_i4mat_print`](../math.lm2#L4269):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_i4mat_print(input_m input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2097 (i4mat_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2097)
@@ -756,7 +756,7 @@ void lmx_sparse_i4mat_print_some ( int m , int n , int a [ ] , int ilo , int jlo
 **Форма вызова [`lmx_sparse_i4mat_print_some`](../math.lm2#L4255):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_i4mat_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2138 (i4mat_print_some)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2138)
@@ -787,7 +787,7 @@ int * lmx_sparse_i4vec_cum0_new ( int n , int a [ ] )
 **Форма вызова [`lmx_sparse_i4vec_cum0_new`](../math.lm2#L4062):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
+math.integrate\sparse_grid_hw\lmx_sparse_i4vec_cum0_new(input_n input_a)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2245 (i4vec_cum0_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2245)
@@ -817,7 +817,7 @@ void lmx_sparse_i4vec_print ( int n , int a [ ] , char * title )
 **Форма вызова [`lmx_sparse_i4vec_print`](../math.lm2#L4096):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_i4vec_print(input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2309 (i4vec_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2309)
@@ -848,7 +848,7 @@ int lmx_sparse_i4vec_product ( int n , int a [ ] )
 **Форма вызова [`lmx_sparse_i4vec_product`](../math.lm2#L4045):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
+math.integrate\sparse_grid_hw\lmx_sparse_i4vec_product(input_n input_a)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2356 (i4vec_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2356)
@@ -879,7 +879,7 @@ int lmx_sparse_i4vec_sum ( int n , int a [ ] )
 **Форма вызова [`lmx_sparse_i4vec_sum`](../math.lm2#L4051):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
+math.integrate\sparse_grid_hw\lmx_sparse_i4vec_sum(input_n input_a)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2414 (i4vec_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2414)
@@ -909,7 +909,7 @@ void lmx_sparse_i4vec_transpose_print ( int n , int a [ ] , char * title )
 **Форма вызова [`lmx_sparse_i4vec_transpose_print`](../math.lm2#L4103):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_i4vec_transpose_print(input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2472 (i4vec_transpose_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2472)
@@ -939,7 +939,7 @@ void lmx_sparse_kpn ( int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_kpn`](../math.lm2#L3919):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_kpn(input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2546 (kpn)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2546)
@@ -969,7 +969,7 @@ int lmx_sparse_kpn_order ( int l )
 **Форма вызова [`lmx_sparse_kpn_order`](../math.lm2#L3801):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_kpn_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2786 (kpn_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2786)
@@ -999,7 +999,7 @@ void lmx_sparse_kpu ( int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_kpu`](../math.lm2#L3926):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_kpu(input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:2874 (kpu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-2874)
@@ -1029,7 +1029,7 @@ int lmx_sparse_kpu_order ( int l )
 **Форма вызова [`lmx_sparse_kpu_order`](../math.lm2#L3806):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
+math.integrate\sparse_grid_hw\lmx_sparse_kpu_order(input_l)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3233 (kpu_order)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3233)
@@ -1060,7 +1060,7 @@ int lmx_sparse_num_seq ( int n , int k )
 **Форма вызова [`lmx_sparse_num_seq`](../math.lm2#L3832):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
+math.integrate\sparse_grid_hw\lmx_sparse_num_seq(input_n input_k)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3310 (num_seq)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3310)
@@ -1095,7 +1095,7 @@ void lmx_sparse_nwspgr ( void rule ( int n , double x [ ] , double w [ ] ) , int
 **Форма вызова [`lmx_sparse_nwspgr`](../math.lm2#L4365):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
+math.integrate\sparse_grid_hw\lmx_sparse_nwspgr(input_rule input_rule_order input_dim input_k input_r_size input_s_size input_nodes input_weights)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3386 (nwspgr)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3386)
@@ -1127,7 +1127,7 @@ int lmx_sparse_nwspgr_size ( int rule_order ( int l ) , int dim , int k )
 **Форма вызова [`lmx_sparse_nwspgr_size`](../math.lm2#L4343):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
+math.integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim input_k)
 ```
 
 <a id="worked-capi_40334215c1498655"></a>
@@ -1137,7 +1137,7 @@ math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(input_rule_order input_dim 
 
 ```lm2
 int:
-    measured := math\integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
+    measured := math.integrate\sparse_grid_hw\lmx_sparse_nwspgr_size(rule_order dim k)
     atLeast16 := measured >= 16
 ```
 
@@ -1172,7 +1172,7 @@ void lmx_sparse_quad_rule_print ( int m , int n , double x [ ] , double w [ ] , 
 **Форма вызова [`lmx_sparse_quad_rule_print`](../math.lm2#L4166):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_quad_rule_print(input_m input_n input_x input_w input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3823 (quad_rule_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3823)
@@ -1202,7 +1202,7 @@ double lmx_sparse_r8_uniform_01 ( int * seed )
 **Форма вызова [`lmx_sparse_r8_uniform_01`](../math.lm2#L4375):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
+math.integrate\sparse_grid_hw\lmx_sparse_r8_uniform_01(input_seed)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3884 (r8_uniform_01)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3884)
@@ -1233,7 +1233,7 @@ int * lmx_sparse_r8cvv_offset ( int m , int nr [ ] )
 **Форма вызова [`lmx_sparse_r8cvv_offset`](../math.lm2#L4034):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
+math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_offset(input_m input_nr)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:3977 (r8cvv_offset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-3977)
@@ -1265,7 +1265,7 @@ void lmx_sparse_r8cvv_print ( int mn , double a [ ] , int m , int roff [ ] , cha
 **Форма вызова [`lmx_sparse_r8cvv_print`](../math.lm2#L4002):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_print(input_mn input_a input_m input_roff input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4027 (r8cvv_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4027)
@@ -1299,7 +1299,7 @@ double * lmx_sparse_r8cvv_rget_new ( int mn , double a [ ] , int m , int roff [ 
 **Форма вызова [`lmx_sparse_r8cvv_rget_new`](../math.lm2#L3966):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
+math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_rget_new(input_mn input_a input_m input_roff input_i)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4103 (r8cvv_rget_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4103)
@@ -1332,7 +1332,7 @@ void lmx_sparse_r8cvv_rset ( int mn , double a [ ] , int m , int roff [ ] , int 
 **Форма вызова [`lmx_sparse_r8cvv_rset`](../math.lm2#L3985):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
+math.integrate\sparse_grid_hw\lmx_sparse_r8cvv_rset(input_mn input_a input_m input_roff input_i input_ai)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4164 (r8cvv_rset)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4164)
@@ -1364,7 +1364,7 @@ double * lmx_sparse_r8mat_normal_01_new ( int m , int n , int * seed )
 **Форма вызова [`lmx_sparse_r8mat_normal_01_new`](../math.lm2#L4282):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
+math.integrate\sparse_grid_hw\lmx_sparse_r8mat_normal_01_new(input_m input_n input_seed)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4225 (r8mat_normal_01_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4225)
@@ -1395,7 +1395,7 @@ void lmx_sparse_r8mat_transpose_print ( int m , int n , double a [ ] , char * ti
 **Форма вызова [`lmx_sparse_r8mat_transpose_print`](../math.lm2#L4232):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print(input_m input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4284 (r8mat_transpose_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4284)
@@ -1430,7 +1430,7 @@ void lmx_sparse_r8mat_transpose_print_some ( int m , int n , double a [ ] , int 
 **Форма вызова [`lmx_sparse_r8mat_transpose_print_some`](../math.lm2#L4218):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_r8mat_transpose_print_some(input_m input_n input_a input_ilo input_jlo input_ihi input_jhi input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4324 (r8mat_transpose_print_some)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4324)
@@ -1462,7 +1462,7 @@ double * lmx_sparse_r8mat_uniform_01_new ( int m , int n , int * seed )
 **Форма вызова [`lmx_sparse_r8mat_uniform_01_new`](../math.lm2#L4289):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
+math.integrate\sparse_grid_hw\lmx_sparse_r8mat_uniform_01_new(input_m input_n input_seed)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4422 (r8mat_uniform_01_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4422)
@@ -1492,7 +1492,7 @@ void lmx_sparse_r8vec_copy ( int n , double a1 [ ] , double a2 [ ] )
 **Форма вызова [`lmx_sparse_r8vec_copy`](../math.lm2#L3887):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_copy(input_n input_a1 input_a2)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4513 (r8vec_copy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4513)
@@ -1525,7 +1525,7 @@ void lmx_sparse_r8vec_direct_product ( int factor_index , int factor_order , dou
 **Форма вызова [`lmx_sparse_r8vec_direct_product`](../math.lm2#L4199):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_x)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4556 (r8vec_direct_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4556)
@@ -1558,7 +1558,7 @@ void lmx_sparse_r8vec_direct_product2 ( int factor_index , int factor_order , do
 **Форма вызова [`lmx_sparse_r8vec_direct_product2`](../math.lm2#L4183):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_direct_product2(input_factor_index input_factor_order input_factor_value input_factor_num input_point_num input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4729 (r8vec_direct_product2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4729)
@@ -1590,7 +1590,7 @@ double lmx_sparse_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 **Форма вызова [`lmx_sparse_r8vec_dot_product`](../math.lm2#L3876):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_dot_product(input_n input_a1 input_a2)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4900 (r8vec_dot_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4900)
@@ -1621,7 +1621,7 @@ double * lmx_sparse_r8vec_normal_01_new ( int n , int * seed )
 **Форма вызова [`lmx_sparse_r8vec_normal_01_new`](../math.lm2#L4303):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_normal_01_new(input_n input_seed)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:4943 (r8vec_normal_01_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-4943)
@@ -1651,7 +1651,7 @@ void lmx_sparse_r8vec_print ( int n , double a [ ] , char * title )
 **Форма вызова [`lmx_sparse_r8vec_print`](../math.lm2#L4015):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_print(input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5141 (r8vec_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5141)
@@ -1682,7 +1682,7 @@ double lmx_sparse_r8vec_sum ( int n , double a [ ] )
 **Форма вызова [`lmx_sparse_r8vec_sum`](../math.lm2#L3863):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_sum(input_n input_a)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5188 (r8vec_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5188)
@@ -1712,7 +1712,7 @@ void lmx_sparse_r8vec_transpose_print ( int n , double a [ ] , char * title )
 **Форма вызова [`lmx_sparse_r8vec_transpose_print`](../math.lm2#L4022):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_transpose_print(input_n input_a input_title)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5236 (r8vec_transpose_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5236)
@@ -1743,7 +1743,7 @@ double * lmx_sparse_r8vec_uniform_01_new ( int n , int * seed )
 **Форма вызова [`lmx_sparse_r8vec_uniform_01_new`](../math.lm2#L4309):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
+math.integrate\sparse_grid_hw\lmx_sparse_r8vec_uniform_01_new(input_n input_seed)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5308 (r8vec_uniform_01_new)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5308)
@@ -1777,7 +1777,7 @@ void lmx_sparse_rule_adjust ( double a , double b , double c , double d , int n 
 **Форма вызова [`lmx_sparse_rule_adjust`](../math.lm2#L3851):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_rule_adjust(input_a input_b input_c input_d input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5413 (rule_adjust)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5413)
@@ -1808,7 +1808,7 @@ void lmx_sparse_rule_sort ( int m , int n , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_sparse_rule_sort`](../math.lm2#L4151):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
+math.integrate\sparse_grid_hw\lmx_sparse_rule_sort(input_m input_n input_x input_w)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5482 (rule_sort)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5482)
@@ -1840,7 +1840,7 @@ void lmx_sparse_sort_heap_external ( int n , int * indx , int * i , int * j , in
 **Форма вызова [`lmx_sparse_sort_heap_external`](../math.lm2#L4327):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
+math.integrate\sparse_grid_hw\lmx_sparse_sort_heap_external(input_n input_indx input_i input_j input_isgn)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5597 (sort_heap_external)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5597)
@@ -1873,7 +1873,7 @@ int lmx_sparse_symmetric_sparse_size ( int nr , int dim , double nodes [ ] , dou
 **Форма вызова [`lmx_sparse_symmetric_sparse_size`](../math.lm2#L4138):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
+math.integrate\sparse_grid_hw\lmx_sparse_symmetric_sparse_size(input_nr input_dim input_nodes input_x0)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5791 (symmetric_sparse_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5791)
@@ -1908,7 +1908,7 @@ void lmx_sparse_tensor_product ( int d , int order1d [ ] , int n1d , double x1d 
 **Форма вызова [`lmx_sparse_tensor_product`](../math.lm2#L4083):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
+math.integrate\sparse_grid_hw\lmx_sparse_tensor_product(input_d input_order1d input_n1d input_x1d input_w1d input_n input_xnd input_wnd)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5862 (tensor_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5862)
@@ -1944,7 +1944,7 @@ void lmx_sparse_tensor_product_cell ( int nc , double xc [ ] , double wc [ ] , i
 **Форма вызова [`lmx_sparse_tensor_product_cell`](../math.lm2#L3948):**
 
 ```lm2
-math\integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
+math.integrate\sparse_grid_hw\lmx_sparse_tensor_product_cell(input_nc input_xc input_wc input_dim input_nr input_roff input_np input_xp input_wp)
 ```
 
 **Реализация C:** [sparse_grid_hw.c:5950 (tensor_product_cell)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsparse_grid_hw%2Fsparse_grid_hw.c&lang=ru#line-5950)

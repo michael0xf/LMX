@@ -11,8 +11,8 @@ Size a UTF-8 string containing one euro sign, Unicode code point `U+20AC`.
 EuroSignStorage:
     return: size_t
     run:
-        codePoint :text\utf8\utf8_int32_t 0x20AC
-        bytes :size_t text\utf8\utf8codepointsize(codePoint)
+        codePoint :text.utf8\utf8_int32_t 0x20AC
+        bytes :size_t text.utf8\utf8codepointsize(codePoint)
         return: bytes + 1
 ```
 
@@ -61,7 +61,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8casecmp ( const utf8_int8_t * sr
 **Call shape [`utf8casecmp`](../text.lm2#L11737):**
 
 ```lm2
-text\utf8\utf8casecmp(input_src1 input_src2)
+text.utf8\utf8casecmp(input_src1 input_src2)
 ```
 
 **Implementation in header:** [utf8.h:322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-322) · [LMX adapter: text.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11730)
@@ -94,7 +94,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8casestr ( const utf8_i
 **Call shape [`utf8casestr`](../text.lm2#L11719):**
 
 ```lm2
-text\utf8\utf8casestr(input_haystack input_needle)
+text.utf8\utf8casestr(input_haystack input_needle)
 ```
 
 **Implementation in header:** [utf8.h:997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-997) · [LMX adapter: text.lm2:11712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11712)
@@ -127,7 +127,7 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cat ( utf8_int8_t * utf8_restrict dst ,
 **Call shape [`utf8cat`](../text.lm2#L11672):**
 
 ```lm2
-text\utf8\utf8cat(input_dst input_src)
+text.utf8\utf8cat(input_dst input_src)
 ```
 
 **Implementation in header:** [utf8.h:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-352) · [LMX adapter: text.lm2:11663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11663)
@@ -161,7 +161,7 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8catcodepoint ( utf8_int8_t * str , utf8
 **Call shape [`utf8catcodepoint`](../text.lm2#L11658):**
 
 ```lm2
-text\utf8\utf8catcodepoint(input_str input_chr input_n)
+text.utf8\utf8catcodepoint(input_str input_chr input_n)
 ```
 
 **Implementation in header:** [utf8.h:1265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1265) · [LMX adapter: text.lm2:11646](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11646)
@@ -194,7 +194,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8chr ( const utf8_int8_
 **Call shape [`utf8chr`](../text.lm2#L11609):**
 
 ```lm2
-text\utf8\utf8chr(input_src input_chr)
+text.utf8\utf8chr(input_src input_chr)
 ```
 
 **Implementation in header:** [utf8.h:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-371) · [LMX adapter: text.lm2:11601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11601)
@@ -227,7 +227,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8cmp ( const utf8_int8_t * src1 ,
 **Call shape [`utf8cmp`](../text.lm2#L11744):**
 
 ```lm2
-text\utf8\utf8cmp(input_src1 input_src2)
+text.utf8\utf8cmp(input_src1 input_src2)
 ```
 
 **Implementation in header:** [utf8.h:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-412) · [LMX adapter: text.lm2:11730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11730)
@@ -260,7 +260,7 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8codepoint ( const utf8_int8_t * 
 **Call shape [`utf8codepoint`](../text.lm2#L11485):**
 
 ```lm2
-text\utf8\utf8codepoint(input_str input_out_codepoint)
+text.utf8\utf8codepoint(input_str input_out_codepoint)
 ```
 
 **Implementation in header:** [utf8.h:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1212) · [LMX adapter: text.lm2:11475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11475)
@@ -282,14 +282,14 @@ Utf8Walk:
     return: int
     run:
         cursorBytes :[]char "AΩ🙂\0"
-        cursor :@text\utf8\utf8_int8_t @cursorBytes[0]
-        codepoint :text\utf8\utf8_int32_t 0
-        Standard\assert(text\utf8valid(cursor) = 0)
-        cursor := text\utf8codepoint(cursor, @codepoint)
+        cursor :@text.utf8\utf8_int8_t @cursorBytes[0]
+        codepoint :text.utf8\utf8_int32_t 0
+        Standard\assert(text.utf8valid(cursor) = 0)
+        cursor := text.utf8codepoint(cursor, @codepoint)
         Standard\assert(codepoint = 0x41)
-        cursor := text\utf8codepoint(cursor, @codepoint)
+        cursor := text.utf8codepoint(cursor, @codepoint)
         Standard\assert(codepoint = 0x3A9)
-        cursor := text\utf8codepoint(cursor, @codepoint)
+        cursor := text.utf8codepoint(cursor, @codepoint)
         Standard\assert(codepoint = 0x1F642 && cursor[0] = 0)
         Standard\puts("U+0041 U+03A9 U+1F642")
         return: 0
@@ -322,7 +322,7 @@ utf8_constexpr14 utf8_nonnull size_t utf8codepointcalcsize ( const utf8_int8_t *
 **Call shape [`utf8codepointcalcsize`](../text.lm2#L11811):**
 
 ```lm2
-text\utf8\utf8codepointcalcsize(input_str)
+text.utf8\utf8codepointcalcsize(input_str)
 ```
 
 **Implementation in header:** [utf8.h:1237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1237) · [LMX adapter: text.lm2:11805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11805)
@@ -354,7 +354,7 @@ utf8_constexpr14 size_t utf8codepointsize ( utf8_int32_t chr )
 **Call shape [`utf8codepointsize`](../text.lm2#L11860):**
 
 ```lm2
-text\utf8\utf8codepointsize(input_chr)
+text.utf8\utf8codepointsize(input_chr)
 ```
 
 **Implementation in header:** [utf8.h:1253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1253) · [LMX adapter: text.lm2:11854](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11854)
@@ -412,7 +412,7 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8cpy ( utf8_int8_t * utf8_restrict dst ,
 **Call shape [`utf8cpy`](../text.lm2#L11679):**
 
 ```lm2
-text\utf8\utf8cpy(input_dst input_src)
+text.utf8\utf8cpy(input_dst input_src)
 ```
 
 **Implementation in header:** [utf8.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-432) · [LMX adapter: text.lm2:11663](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11663)
@@ -445,7 +445,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8cspn ( const utf8_int8_t * sr
 **Call shape [`utf8cspn`](../text.lm2#L11768):**
 
 ```lm2
-text\utf8\utf8cspn(input_src input_reject)
+text.utf8\utf8cspn(input_src input_reject)
 ```
 
 **Implementation in header:** [utf8.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-448) · [LMX adapter: text.lm2:11760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11760)
@@ -477,7 +477,7 @@ utf8_weak utf8_int8_t * utf8dup ( const utf8_int8_t * src )
 **Call shape [`utf8dup`](../text.lm2#L11779):**
 
 ```lm2
-text\utf8\utf8dup(input_src)
+text.utf8\utf8dup(input_src)
 ```
 
 **Implementation in header:** [utf8.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-499) · [LMX adapter: text.lm2:11772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11772)
@@ -511,7 +511,7 @@ utf8_weak utf8_int8_t * utf8dup_ex ( const utf8_int8_t * src , utf8_int8_t * ( *
 **Call shape [`utf8dup_ex`](../text.lm2#L11626):**
 
 ```lm2
-text\utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
+text.utf8\utf8dup_ex(input_src input_alloc_func_ptr input_user_data)
 ```
 
 **Implementation in header:** [utf8.h:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-503) · [LMX adapter: text.lm2:11614](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11614)
@@ -567,7 +567,7 @@ utf8_constexpr14 int utf8islower ( utf8_int32_t chr )
 **Call shape [`utf8islower`](../text.lm2#L11844):**
 
 ```lm2
-text\utf8\utf8islower(input_chr)
+text.utf8\utf8islower(input_chr)
 ```
 
 **Implementation in header:** [utf8.h:1309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1309) · [LMX adapter: text.lm2:11838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11838)
@@ -599,7 +599,7 @@ utf8_constexpr14 int utf8isupper ( utf8_int32_t chr )
 **Call shape [`utf8isupper`](../text.lm2#L11850):**
 
 ```lm2
-text\utf8\utf8isupper(input_chr)
+text.utf8\utf8isupper(input_chr)
 ```
 
 **Implementation in header:** [utf8.h:1313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1313) · [LMX adapter: text.lm2:11838](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11838)
@@ -631,7 +631,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8len ( const utf8_int8_t * str
 **Call shape [`utf8len`](../text.lm2#L11821):**
 
 ```lm2
-text\utf8\utf8len(input_str)
+text.utf8\utf8len(input_str)
 ```
 
 **Implementation in header:** [utf8.h:542](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-542) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
@@ -653,11 +653,11 @@ Utf8Lengths:
     return: int
     run:
         inputBytes :[]char "Привет, LMX!\0"
-        const: input :@text\utf8\utf8_int8_t @inputBytes[0]
-        Standard\assert(text\utf8valid(input) = 0)
+        const: input :@text.utf8\utf8_int8_t @inputBytes[0]
+        Standard\assert(text.utf8valid(input) = 0)
         size_t:
-            characters := text\utf8len(input)
-            bytes := text\utf8size_lazy(input)
+            characters := text.utf8len(input)
+            bytes := text.utf8size_lazy(input)
         Standard\assert(characters = 12 && bytes = 18)
         Standard\assert(characters = 12 && bytes = 18)
         Standard\puts("code points: 12, bytes: 18")
@@ -691,7 +691,7 @@ utf8_nonnull utf8_weak void utf8lwr ( utf8_int8_t * utf8_restrict str )
 **Call shape [`utf8lwr`](../text.lm2#L11888):**
 
 ```lm2
-text\utf8\utf8lwr(input_str)
+text.utf8\utf8lwr(input_str)
 ```
 
 **Implementation in header:** [utf8.h:1317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1317) · [LMX adapter: text.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11881)
@@ -715,11 +715,11 @@ Utf8Case:
         []char:
             upperWord := "ПРИВЕТ\0"
             lowerWord := "привет\0"
-        lower :@text\utf8\utf8_int8_t text\utf8dup(@upperWord[0])
+        lower :@text.utf8\utf8_int8_t text.utf8dup(@upperWord[0])
         Standard\assert(lower != 0)
-        Standard\assert(text\utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
-        text\utf8lwr(lower)
-        Standard\assert(text\utf8cmp(lower, @lowerWord[0]) = 0)
+        Standard\assert(text.utf8casecmp(@upperWord[0], @lowerWord[0]) = 0)
+        text.utf8lwr(lower)
+        Standard\assert(text.utf8cmp(lower, @lowerWord[0]) = 0)
         Standard\puts(lower)
         Standard\free(lower)
         return: 0
@@ -752,7 +752,7 @@ utf8_constexpr14 utf8_int32_t utf8lwrcodepoint ( utf8_int32_t cp )
 **Call shape [`utf8lwrcodepoint`](../text.lm2#L11870):**
 
 ```lm2
-text\utf8\utf8lwrcodepoint(input_cp)
+text.utf8\utf8lwrcodepoint(input_cp)
 ```
 
 **Implementation in header:** [utf8.h:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1351) · [LMX adapter: text.lm2:11864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11864)
@@ -785,7 +785,7 @@ utf8_nonnull utf8_weak int utf8makevalid ( utf8_int8_t * str , const utf8_int32_
 **Call shape [`utf8makevalid`](../text.lm2#L11641):**
 
 ```lm2
-text\utf8\utf8makevalid(input_str input_replacement)
+text.utf8\utf8makevalid(input_str input_replacement)
 ```
 
 **Implementation in header:** [utf8.h:1146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1146) · [LMX adapter: text.lm2:11631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11631)
@@ -819,7 +819,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncasecmp ( const utf8_int8_t * s
 **Call shape [`utf8ncasecmp`](../text.lm2#L11522):**
 
 ```lm2
-text\utf8\utf8ncasecmp(input_src1 input_src2 input_n)
+text.utf8\utf8ncasecmp(input_src1 input_src2 input_n)
 ```
 
 **Implementation in header:** [utf8.h:576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-576) · [LMX adapter: text.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11512)
@@ -853,7 +853,7 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncat ( utf8_int8_t * utf8_restrict dst 
 **Call shape [`utf8ncat`](../text.lm2#L11696):**
 
 ```lm2
-text\utf8\utf8ncat(input_dst input_src input_n)
+text.utf8\utf8ncat(input_dst input_src input_n)
 ```
 
 **Implementation in header:** [utf8.h:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-650) · [LMX adapter: text.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11684)
@@ -887,7 +887,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure int utf8ncmp ( const utf8_int8_t * src1 
 **Call shape [`utf8ncmp`](../text.lm2#L11531):**
 
 ```lm2
-text\utf8\utf8ncmp(input_src1 input_src2 input_n)
+text.utf8\utf8ncmp(input_src1 input_src2 input_n)
 ```
 
 **Implementation in header:** [utf8.h:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-671) · [LMX adapter: text.lm2:11512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11512)
@@ -921,7 +921,7 @@ utf8_nonnull utf8_weak utf8_int8_t * utf8ncpy ( utf8_int8_t * utf8_restrict dst 
 **Call shape [`utf8ncpy`](../text.lm2#L11707):**
 
 ```lm2
-text\utf8\utf8ncpy(input_dst input_src input_n)
+text.utf8\utf8ncpy(input_dst input_src input_n)
 ```
 
 **Implementation in header:** [utf8.h:688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-688) · [LMX adapter: text.lm2:11684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11684)
@@ -954,7 +954,7 @@ utf8_weak utf8_int8_t * utf8ndup ( const utf8_int8_t * src , size_t n )
 **Call shape [`utf8ndup`](../text.lm2#L11545):**
 
 ```lm2
-text\utf8\utf8ndup(input_src input_n)
+text.utf8\utf8ndup(input_src input_n)
 ```
 
 <details>
@@ -996,7 +996,7 @@ utf8_weak utf8_int8_t * utf8ndup_ex ( const utf8_int8_t * src , size_t n , utf8_
 **Call shape [`utf8ndup_ex`](../text.lm2#L11596):**
 
 ```lm2
-text\utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
+text.utf8\utf8ndup_ex(input_src input_n input_alloc_func_ptr input_user_data)
 ```
 
 <details>
@@ -1036,7 +1036,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nlen ( const utf8_int8_t * st
 **Call shape [`utf8nlen`](../text.lm2#L11569):**
 
 ```lm2
-text\utf8\utf8nlen(input_str input_n)
+text.utf8\utf8nlen(input_str input_n)
 ```
 
 **Implementation in header:** [utf8.h:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-546) · [LMX adapter: text.lm2:11561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11561)
@@ -1069,7 +1069,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8nsize_lazy ( const utf8_int8_
 **Call shape [`utf8nsize_lazy`](../text.lm2#L11577):**
 
 ```lm2
-text\utf8\utf8nsize_lazy(input_str input_n)
+text.utf8\utf8nsize_lazy(input_str input_n)
 ```
 
 **Implementation in header:** [utf8.h:900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-900) · [LMX adapter: text.lm2:11561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11561)
@@ -1102,7 +1102,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8nvalid ( const utf8_in
 **Call shape [`utf8nvalid`](../text.lm2#L11557):**
 
 ```lm2
-text\utf8\utf8nvalid(input_str input_n)
+text.utf8\utf8nvalid(input_str input_n)
 ```
 
 **Implementation in header:** [utf8.h:1047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1047) · [LMX adapter: text.lm2:11549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11549)
@@ -1135,7 +1135,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8pbrk ( const utf8_int8
 **Call shape [`utf8pbrk`](../text.lm2#L11791):**
 
 ```lm2
-text\utf8\utf8pbrk(input_str input_accept)
+text.utf8\utf8pbrk(input_str input_accept)
 ```
 
 **Implementation in header:** [utf8.h:844](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-844) · [LMX adapter: text.lm2:11783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11783)
@@ -1168,7 +1168,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8rchr ( const utf8_int8
 **Call shape [`utf8rchr`](../text.lm2#L11507):**
 
 ```lm2
-text\utf8\utf8rchr(input_src input_chr)
+text.utf8\utf8rchr(input_src input_chr)
 ```
 
 **Implementation in header:** [utf8.h:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-772) · [LMX adapter: text.lm2:11499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11499)
@@ -1201,7 +1201,7 @@ utf8_constexpr14 utf8_nonnull utf8_int8_t * utf8rcodepoint ( const utf8_int8_t *
 **Call shape [`utf8rcodepoint`](../text.lm2#L11494):**
 
 ```lm2
-text\utf8\utf8rcodepoint(input_str input_out_codepoint)
+text.utf8\utf8rcodepoint(input_str input_out_codepoint)
 ```
 
 **Implementation in header:** [utf8.h:1678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1678) · [LMX adapter: text.lm2:11475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11475)
@@ -1233,7 +1233,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size ( const utf8_int8_t * st
 **Call shape [`utf8size`](../text.lm2#L11827):**
 
 ```lm2
-text\utf8\utf8size(input_str)
+text.utf8\utf8size(input_str)
 ```
 
 <a id="worked-capi_c88f69cfeff3c4d1"></a>
@@ -1243,10 +1243,10 @@ Collect the inputs of `utf8size` in one method description.
 
 ```lm2
 ReadUtf8size:
-    const: str :@text\utf8\utf8_int8_t
-    return: text\utf8\utf8_nonnull_utf8_pure_size_t
+    const: str :@text.utf8\utf8_int8_t
+    return: text.utf8\utf8_nonnull_utf8_pure_size_t
     run:
-        return: text\utf8\utf8size(str)
+        return: text.utf8\utf8size(str)
 ```
 
 Calling `run` yields a `utf8_nonnull_utf8_pure_size_t` value that another method of the same input type can receive.
@@ -1280,7 +1280,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8size_lazy ( const utf8_int8_t
 **Call shape [`utf8size_lazy`](../text.lm2#L11833):**
 
 ```lm2
-text\utf8\utf8size_lazy(input_str)
+text.utf8\utf8size_lazy(input_str)
 ```
 
 **Implementation in header:** [utf8.h:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-896) · [LMX adapter: text.lm2:11815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11815)
@@ -1313,7 +1313,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure size_t utf8spn ( const utf8_int8_t * src
 **Call shape [`utf8spn`](../text.lm2#L11756):**
 
 ```lm2
-text\utf8\utf8spn(input_src input_accept)
+text.utf8\utf8spn(input_src input_accept)
 ```
 
 **Implementation in header:** [utf8.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-908) · [LMX adapter: text.lm2:11748](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11748)
@@ -1346,7 +1346,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8str ( const utf8_int8_
 **Call shape [`utf8str`](../text.lm2#L11726):**
 
 ```lm2
-text\utf8\utf8str(input_haystack input_needle)
+text.utf8\utf8str(input_haystack input_needle)
 ```
 
 **Implementation in header:** [utf8.h:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-962) · [LMX adapter: text.lm2:11712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11712)
@@ -1378,7 +1378,7 @@ utf8_nonnull utf8_weak void utf8upr ( utf8_int8_t * utf8_restrict str )
 **Call shape [`utf8upr`](../text.lm2#L11895):**
 
 ```lm2
-text\utf8\utf8upr(input_str)
+text.utf8\utf8upr(input_str)
 ```
 
 **Implementation in header:** [utf8.h:1334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1334) · [LMX adapter: text.lm2:11881](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11881)
@@ -1410,7 +1410,7 @@ utf8_constexpr14 utf8_int32_t utf8uprcodepoint ( utf8_int32_t cp )
 **Call shape [`utf8uprcodepoint`](../text.lm2#L11876):**
 
 ```lm2
-text\utf8\utf8uprcodepoint(input_cp)
+text.utf8\utf8uprcodepoint(input_cp)
 ```
 
 **Implementation in header:** [utf8.h:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1514) · [LMX adapter: text.lm2:11864](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11864)
@@ -1442,7 +1442,7 @@ utf8_constexpr14 utf8_nonnull utf8_pure utf8_int8_t * utf8valid ( const utf8_int
 **Call shape [`utf8valid`](../text.lm2#L11801):**
 
 ```lm2
-text\utf8\utf8valid(input_str)
+text.utf8\utf8valid(input_str)
 ```
 
 **Implementation in header:** [utf8.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futf8%2Futf8.h&lang=en#line-1043) · [LMX adapter: text.lm2:11795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-11795)

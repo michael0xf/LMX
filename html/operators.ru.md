@@ -80,15 +80,15 @@
 
 ### [Регулярные выражения](operators/text-regex.ru.md)
 
-`text\regex` · Именованных операций: 241.
+`text.regex` · Именованных операций: 241.
 
 ### [Поиск в тексте](operators/text-search.ru.md)
 
-`text\search` · Именованных операций: 18.
+`text.search` · Именованных операций: 18.
 
 ### [Текст Unicode](operators/text-unicode.ru.md)
 
-`text\unicode` · Именованных операций: 125.
+`text.unicode` · Именованных операций: 125.
 
 <a id="theme-math"></a>
 ## Математика, числа и вычисления
@@ -103,11 +103,11 @@
 
 ### [Пересечения и столкновения](operators/geo-collision.ru.md)
 
-`geo\collision` · Именованных операций: 119.
+`geo.collision` · Именованных операций: 119.
 
 ### [Разбиение геометрических фигур](operators/geo-tessellation.ru.md)
 
-`geo\tessellation` · Именованных операций: 11.
+`geo.tessellation` · Именованных операций: 11.
 
 ### [Математические операторы](operators/math.ru.md)
 
@@ -168,19 +168,19 @@
 
 ### [Векторные представления](operators/ml-embedding.ru.md)
 
-`ml\embedding` · Именованных операций: 2.
+`ml.embedding` · Именованных операций: 2.
 
 ### [Вычисления нейронных сетей](operators/ml-nnabla.ru.md)
 
-`ml\nnabla` · Именованных операций: 213.
+`ml.nnabla` · Именованных операций: 213.
 
 ### [Целые произвольной точности](operators/number-bigint.ru.md)
 
-`number\bigint` · Именованных операций: 284.
+`number.bigint` · Именованных операций: 284.
 
 ### [Десятичная арифметика](operators/number-decimal.ru.md)
 
-`number\decimal` · Именованных операций: 618.
+`number.decimal` · Именованных операций: 618.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -191,15 +191,15 @@
 
 ### [Арифметика с фиксированной точкой](operators/number-fixed.ru.md)
 
-`number\fixed` · Именованных операций: 48.
+`number.fixed` · Именованных операций: 48.
 
 ### [Числа с плавающей точкой](operators/number-float.ru.md)
 
-`number\float` · Именованных операций: 232.
+`number.float` · Именованных операций: 232.
 
 ### [Вещественная арифметика](operators/number-real.ru.md)
 
-`number\real` · Именованных операций: 206.
+`number.real` · Именованных операций: 206.
 
 ### [Орбиты](operators/orbit.ru.md)
 
@@ -235,7 +235,7 @@
 
 ### [Документные базы данных](operators/db-document.ru.md)
 
-`db\document` · Именованных операций: 936.
+`db.document` · Именованных операций: 936.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -249,15 +249,15 @@
 
 ### [Базы данных во flash-памяти](operators/db-flash.ru.md)
 
-`db\flash` · Именованных операций: 32.
+`db.flash` · Именованных операций: 32.
 
 ### [Работа с Redis](operators/db-redis.ru.md)
 
-`db\redis` · Именованных операций: 305.
+`db.redis` · Именованных операций: 305.
 
 ### [Базы данных SQL](operators/db-sql.ru.md)
 
-`db\sql` · Именованных операций: 592.
+`db.sql` · Именованных операций: 592.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -268,11 +268,11 @@
 
 ### [Векторный поиск в SQL](operators/db-sql-vector.ru.md)
 
-`db\sql\vector` · Именованных операций: 3.
+`db.sql\vector` · Именованных операций: 3.
 
 ### [Бинарные форматы данных](operators/document-binary.ru.md)
 
-`document\binary` · Именованных операций: 1170.
+`document.binary` · Именованных операций: 1170.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -285,15 +285,15 @@
 
 ### [Документы BSON](operators/document-bson.ru.md)
 
-`document\bson` · Именованных операций: 322.
+`document.bson` · Именованных операций: 322.
 
 ### [Конфигурационные форматы](operators/document-config.ru.md)
 
-`document\config` · Именованных операций: 96.
+`document.config` · Именованных операций: 96.
 
 ### [Иерархические научные данные](operators/document-hdf5.ru.md)
 
-`document\hdf5` · Именованных операций: 1016.
+`document.hdf5` · Именованных операций: 1016.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -305,23 +305,23 @@
 
 ### [Данные JSON](operators/document-json.ru.md)
 
-`document\json` · Именованных операций: 214.
+`document.json` · Именованных операций: 214.
 
 ### [Картографические данные](operators/document-map.ru.md)
 
-`document\map` · Именованных операций: 9.
+`document.map` · Именованных операций: 9.
 
 ### [Разметка документов](operators/document-markup.ru.md)
 
-`document\markup` · Именованных операций: 123.
+`document.markup` · Именованных операций: 123.
 
 ### [Файлы матриц](operators/document-matrix.ru.md)
 
-`document\matrix` · Именованных операций: 65.
+`document.matrix` · Именованных операций: 65.
 
 ### [Многомерные научные данные](operators/document-netcdf.ru.md)
 
-`document\netcdf` · Именованных операций: 1407.
+`document.netcdf` · Именованных операций: 1407.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -337,23 +337,23 @@
 
 ### [Документы PDF](operators/document-pdf.ru.md)
 
-`document\pdf` · Именованных операций: 247.
+`document.pdf` · Именованных операций: 247.
 
 ### [Схемы данных](operators/document-schema.ru.md)
 
-`document\schema` · Именованных операций: 99.
+`document.schema` · Именованных операций: 99.
 
 ### [Электронные таблицы](operators/document-sheet.ru.md)
 
-`document\sheet` · Именованных операций: 67.
+`document.sheet` · Именованных операций: 67.
 
 ### [Табличные данные](operators/document-table.ru.md)
 
-`document\table` · Именованных операций: 19.
+`document.table` · Именованных операций: 19.
 
 ### [Документы XML](operators/document-xml.ru.md)
 
-`document\xml` · Именованных операций: 1073.
+`document.xml` · Именованных операций: 1073.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -368,7 +368,7 @@
 
 ### [Запросы XPath](operators/document-xpath.ru.md)
 
-`document\xpath` · Именованных операций: 158.
+`document.xpath` · Именованных операций: 158.
 
 ### [Хеширование](operators/hash.ru.md)
 
@@ -397,7 +397,7 @@
 
 ### [Обработка сигналов](operators/audio-dsp.ru.md)
 
-`audio\dsp` · Именованных операций: 2390.
+`audio.dsp` · Именованных операций: 2390.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -418,15 +418,15 @@
 
 ### [Передача данных через звук](operators/audio-modem.ru.md)
 
-`audio\modem` · Именованных операций: 82.
+`audio.modem` · Именованных операций: 82.
 
 ### [Стили CSS](operators/document-css.ru.md)
 
-`document\css` · Именованных операций: 162.
+`document.css` · Именованных операций: 162.
 
 ### [Дерево документа DOM](operators/document-dom.ru.md)
 
-`document\dom` · Именованных операций: 790.
+`document.dom` · Именованных операций: 790.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -438,7 +438,7 @@
 
 ### [Документы HTML](operators/document-html.ru.md)
 
-`document\html` · Именованных операций: 70.
+`document.html` · Именованных операций: 70.
 
 ### [Изображения](operators/image.ru.md)
 
@@ -456,19 +456,19 @@
 
 ### [Штрихкоды](operators/image-barcode.ru.md)
 
-`image\barcode` · Именованных операций: 81.
+`image.barcode` · Именованных операций: 81.
 
 ### [Захват изображений](operators/image-capture.ru.md)
 
-`image\capture` · Именованных операций: 15.
+`image.capture` · Именованных операций: 15.
 
 ### [QR-коды](operators/image-code.ru.md)
 
-`image\code` · Именованных операций: 24.
+`image.code` · Именованных операций: 24.
 
 ### [Графика и GPU](operators/image-gpu.ru.md)
 
-`image\gpu` · Именованных операций: 4018.
+`image.gpu` · Именованных операций: 4018.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -496,27 +496,27 @@
 
 ### [Изображения в HDF5](operators/image-hdf5.ru.md)
 
-`image\hdf5` · Именованных операций: 12.
+`image.hdf5` · Именованных операций: 12.
 
 ### [Графические сцены](operators/image-scene.ru.md)
 
-`image\scene` · Именованных операций: 42.
+`image.scene` · Именованных операций: 42.
 
 ### [Спрайты](operators/image-sprite.ru.md)
 
-`image\sprite` · Именованных операций: 16.
+`image.sprite` · Именованных операций: 16.
 
 ### [Векторные изображения SVG](operators/image-svg.ru.md)
 
-`image\svg` · Именованных операций: 3.
+`image.svg` · Именованных операций: 3.
 
 ### [Изображения TIFF](operators/image-tiff.ru.md)
 
-`image\tiff` · Именованных операций: 194.
+`image.tiff` · Именованных операций: 194.
 
 ### [Шрифты](operators/text-font.ru.md)
 
-`text\font` · Именованных операций: 64.
+`text.font` · Именованных операций: 64.
 
 ### [Пользовательский интерфейс](operators/ui.ru.md)
 
@@ -532,7 +532,7 @@
 
 ### [Окна](operators/ui-window.ru.md)
 
-`ui\window` · Именованных операций: 114.
+`ui.window` · Именованных операций: 114.
 
 ### [Видео](operators/video.ru.md)
 
@@ -562,7 +562,7 @@
 
 ### [Сертификаты](operators/crypto-certificate.ru.md)
 
-`crypto\certificate` · Именованных операций: 77.
+`crypto.certificate` · Именованных операций: 77.
 
 ### [Сетевые операции](operators/net.ru.md)
 
@@ -581,19 +581,19 @@
 
 ### [Обмен данными по CAN](operators/net-can.ru.md)
 
-`net\can` · Именованных операций: 26.
+`net.can` · Именованных операций: 26.
 
 ### [Обнаружение сетевых служб](operators/net-discovery.ru.md)
 
-`net\discovery` · Именованных операций: 44.
+`net.discovery` · Именованных операций: 44.
 
 ### [Разрешение имён DNS](operators/net-dns.ru.md)
 
-`net\dns` · Именованных операций: 139.
+`net.dns` · Именованных операций: 139.
 
 ### [Сетевые события](operators/net-event.ru.md)
 
-`net\event` · Именованных операций: 479.
+`net.event` · Именованных операций: 479.
 
 | Раздел | Операций |
 | --- | ---: |
@@ -604,38 +604,38 @@
 
 ### [Запросы HTTP](operators/net-http.ru.md)
 
-`net\http` · Именованных операций: 38.
+`net.http` · Именованных операций: 38.
 
 ### [Обмен данными Modbus](operators/net-modbus.ru.md)
 
-`net\modbus` · Именованных операций: 29.
+`net.modbus` · Именованных операций: 29.
 
 ### [Сообщения MQTT](operators/net-mqtt.ru.md)
 
-`net\mqtt` · Именованных операций: 108.
+`net.mqtt` · Именованных операций: 108.
 
 ### [Защищённые соединения SSH](operators/net-ssh.ru.md)
 
-`net\ssh` · Именованных операций: 138.
+`net.ssh` · Именованных операций: 138.
 
 ### [Защищённые соединения TLS](operators/net-tls.ru.md)
 
-`net\tls` · Именованных операций: 160.
+`net.tls` · Именованных операций: 160.
 
 <a id="theme-system"></a>
 ## Система, устройства и инструменты
 
 ### [Коды коррекции ошибок](operators/code-channel.ru.md)
 
-`code\channel` · Именованных операций: 42.
+`code.channel` · Именованных операций: 42.
 
 ### [Генерация машинного кода](operators/code-jit.ru.md)
 
-`code\jit` · Именованных операций: 96.
+`code.jit` · Именованных операций: 96.
 
 ### [Проверки программ](operators/code-test.ru.md)
 
-`code\test` · Именованных операций: 75.
+`code.test` · Именованных операций: 75.
 
 ### [Управление и регулирование](operators/control.ru.md)
 
@@ -653,11 +653,11 @@
 
 ### [Устройства](operators/io-device.ru.md)
 
-`io\device` · Именованных операций: 23.
+`io.device` · Именованных операций: 23.
 
 ### [Устройства ввода](operators/io-input.ru.md)
 
-`io\input` · Именованных операций: 235.
+`io.input` · Именованных операций: 235.
 
 ### [Операционная система](operators/os.ru.md)
 
@@ -665,21 +665,21 @@
 
 ### [Память](operators/os-memory.ru.md)
 
-`os\memory` · Именованных операций: 158.
+`os.memory` · Именованных операций: 158.
 
 ### [Пути файловой системы](operators/os-path.ru.md)
 
-`os\path` · Именованных операций: 42.
+`os.path` · Именованных операций: 42.
 
 ### [Потоки и синхронизация](operators/os-thread.ru.md)
 
-`os\thread` · Именованных операций: 327.
+`os.thread` · Именованных операций: 327.
 
 [Структурная синхронизация L2](operators/os-thread.ru.md#base-synchronized)
 
 ### [Время](operators/os-time.ru.md)
 
-`os\time` · Именованных операций: 35.
+`os.time` · Именованных операций: 35.
 
 ### [Датчики](operators/sensor.ru.md)
 
@@ -687,7 +687,7 @@
 
 ### [Терминал](operators/ui-terminal.ru.md)
 
-`ui\terminal` · Именованных операций: 156.
+`ui.terminal` · Именованных операций: 156.
 
 <a id="c-adapter-use"></a>
 <a id="adapter-use"></a>

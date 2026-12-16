@@ -9,10 +9,10 @@
 
 ```lm2
 EntryFitsBuffer:
-    archiveFile :@archive\kuba_zip\struct_zip_t
+    archiveFile :@archive.kuba_zip\struct_zip_t
     return: int
     run:
-        size :ulonglong archive\kuba_zip\zip_entry_size(archiveFile)
+        size :ulonglong archive.kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -74,7 +74,7 @@ for (i = file_start; i < argc; i++) {
 **Форма вызова [`zip_close`](../archive.lm2#L838):**
 
 ```lm2
-archive\kuba_zip\zip_close(input_zip)
+archive.kuba_zip\zip_close(input_zip)
 ```
 
 **Реализация C:** [zip.c:1685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1685)
@@ -108,7 +108,7 @@ extern ZIP_EXPORT int zip_create ( const char * zipname , const char * filenames
 **Форма вызова [`zip_create`](../archive.lm2#L305):**
 
 ```lm2
-archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
+archive.kuba_zip\zip_create(input_zipname input_filenames input_len)
 ```
 
 **Реализация C:** [zip.c:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3333)
@@ -138,7 +138,7 @@ extern ZIP_EXPORT void zip_cstream_close ( struct zip_t * zip )
 **Форма вызова [`zip_cstream_close`](../archive.lm2#L844):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_close(input_zip)
+archive.kuba_zip\zip_cstream_close(input_zip)
 ```
 
 **Реализация C:** [zip.c:3327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3327)
@@ -172,7 +172,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_open ( FILE * stream , int level , 
 **Форма вызова [`zip_cstream_open`](../archive.lm2#L499):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
+archive.kuba_zip\zip_cstream_open(input_stream input_level input_mode)
 ```
 
 **Реализация C:** [zip.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3232)
@@ -207,7 +207,7 @@ extern ZIP_EXPORT struct zip_t * zip_cstream_openwitherror ( FILE * stream , int
 **Форма вызова [`zip_cstream_openwitherror`](../archive.lm2#L519):**
 
 ```lm2
-archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
+archive.kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
 ```
 
 **Реализация C:** [zip.c:3237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3237)
@@ -241,7 +241,7 @@ extern ZIP_EXPORT ssize_t zip_entries_delete ( struct zip_t * zip , char * const
 **Форма вызова [`zip_entries_delete`](../archive.lm2#L535):**
 
 ```lm2
-archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
+archive.kuba_zip\zip_entries_delete(input_zip input_entries input_len)
 ```
 
 <a id="worked-capi_58c22a1bf46c20dd"></a>
@@ -251,12 +251,12 @@ archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
 
 ```lm2
 ReadZipEntriesDelete:
-    zip :@archive\kuba_zip\struct_zip_t
+    zip :@archive.kuba_zip\struct_zip_t
     const: entries :@[]@char
     len :size_t
     return: native_ssize_t
     run:
-        return: archive\kuba_zip\zip_entries_delete(zip entries len)
+        return: archive.kuba_zip\zip_entries_delete(zip entries len)
 ```
 
 При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -292,7 +292,7 @@ extern ZIP_EXPORT ssize_t zip_entries_deletebyindex ( struct zip_t * zip , size_
 **Форма вызова [`zip_entries_deletebyindex`](../archive.lm2#L681):**
 
 ```lm2
-archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
+archive.kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
 ```
 
 **Реализация C:** [zip.c:2996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2996)
@@ -344,7 +344,7 @@ static int list_archive(struct zip_t *zip, char *const *entries, int nentries) {
 **Форма вызова [`zip_entries_total`](../archive.lm2#L771):**
 
 ```lm2
-archive\kuba_zip\zip_entries_total(input_zip)
+archive.kuba_zip\zip_entries_total(input_zip)
 ```
 
 **Реализация C:** [zip.c:2947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2947)
@@ -396,7 +396,7 @@ extern ZIP_EXPORT int zip_entry_close ( struct zip_t * zip )
 **Форма вызова [`zip_entry_close`](../archive.lm2#L739):**
 
 ```lm2
-archive\kuba_zip\zip_entry_close(input_zip)
+archive.kuba_zip\zip_entry_close(input_zip)
 ```
 
 <a id="worked-capi_a9d9a36d16d6e7df"></a>
@@ -405,7 +405,7 @@ archive\kuba_zip\zip_entry_close(input_zip)
 Проверим, успешно ли завершился вызов `zip_entry_close`.
 
 ```lm2
-int: status := archive\kuba_zip\zip_entry_close(zip), succeeded := status = 0
+int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
 ```
 
 При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -459,7 +459,7 @@ printf(" %11s", sbuf);
 **Форма вызова [`zip_entry_comp_size`](../archive.lm2#L800):**
 
 ```lm2
-archive\kuba_zip\zip_entry_comp_size(input_zip)
+archive.kuba_zip\zip_entry_comp_size(input_zip)
 ```
 
 <a id="worked-capi_00c60ebb8e58b467"></a>
@@ -468,7 +468,7 @@ archive\kuba_zip\zip_entry_comp_size(input_zip)
 Сравним результат `zip_entry_comp_size` с порогом 16, включая саму границу.
 
 ```lm2
-measured :ulonglong archive\kuba_zip\zip_entry_comp_size(zip)
+measured :ulonglong archive.kuba_zip\zip_entry_comp_size(zip)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -523,7 +523,7 @@ printf(" %08x", crc);
 **Форма вызова [`zip_entry_crc32`](../archive.lm2#L789):**
 
 ```lm2
-archive\kuba_zip\zip_entry_crc32(input_zip)
+archive.kuba_zip\zip_entry_crc32(input_zip)
 ```
 
 **Реализация C:** [zip.c:2393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2393)
@@ -555,7 +555,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_dir_offset ( struct zip_t * zip )
 **Форма вызова [`zip_entry_dir_offset`](../archive.lm2#L807):**
 
 ```lm2
-archive\kuba_zip\zip_entry_dir_offset(input_zip)
+archive.kuba_zip\zip_entry_dir_offset(input_zip)
 ```
 
 **Реализация C:** [zip.c:2397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2397)
@@ -589,7 +589,7 @@ extern ZIP_EXPORT int zip_entry_extract ( struct zip_t * zip , size_t ( * on_ext
 **Форма вызова [`zip_entry_extract`](../archive.lm2#L716):**
 
 ```lm2
-archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
+archive.kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
 ```
 
 **Реализация C:** [zip.c:2906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2906)
@@ -642,7 +642,7 @@ unsigned long long sz = zip_entry_size(zip);
 **Форма вызова [`zip_entry_fread`](../archive.lm2#L570):**
 
 ```lm2
-archive\kuba_zip\zip_entry_fread(input_zip input_filename)
+archive.kuba_zip\zip_entry_fread(input_zip input_filename)
 ```
 
 **Реализация C:** [zip.c:2837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2837)
@@ -695,7 +695,7 @@ zip_entry_close(zip);
 **Форма вызова [`zip_entry_fwrite`](../archive.lm2#L578):**
 
 ```lm2
-archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
+archive.kuba_zip\zip_entry_fwrite(input_zip input_filename)
 ```
 
 **Реализация C:** [zip.c:2461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2461)
@@ -727,7 +727,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_header_offset ( struct zip_t * zi
 **Форма вызова [`zip_entry_header_offset`](../archive.lm2#L814):**
 
 ```lm2
-archive\kuba_zip\zip_entry_header_offset(input_zip)
+archive.kuba_zip\zip_entry_header_offset(input_zip)
 ```
 
 **Реализация C:** [zip.c:2401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2401)
@@ -759,7 +759,7 @@ extern ZIP_EXPORT ssize_t zip_entry_index ( struct zip_t * zip )
 **Форма вызова [`zip_entry_index`](../archive.lm2#L778):**
 
 ```lm2
-archive\kuba_zip\zip_entry_index(input_zip)
+archive.kuba_zip\zip_entry_index(input_zip)
 ```
 
 **Реализация C:** [zip.c:2334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2334)
@@ -811,7 +811,7 @@ printf("  %s%s\n", name, isdir ? "/" : "");
 **Форма вызова [`zip_entry_isdir`](../archive.lm2#L746):**
 
 ```lm2
-archive\kuba_zip\zip_entry_isdir(input_zip)
+archive.kuba_zip\zip_entry_isdir(input_zip)
 ```
 
 **Реализация C:** [zip.c:2343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2343)
@@ -843,7 +843,7 @@ extern ZIP_EXPORT int zip_entry_issymlink ( struct zip_t * zip )
 **Форма вызова [`zip_entry_issymlink`](../archive.lm2#L753):**
 
 ```lm2
-archive\kuba_zip\zip_entry_issymlink(input_zip)
+archive.kuba_zip\zip_entry_issymlink(input_zip)
 ```
 
 **Реализация C:** [zip.c:2366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2366)
@@ -895,7 +895,7 @@ for (i = 0; i < total; i++) {
 **Форма вызова [`zip_entry_name`](../archive.lm2#L728):**
 
 ```lm2
-archive\kuba_zip\zip_entry_name(input_zip)
+archive.kuba_zip\zip_entry_name(input_zip)
 ```
 
 <details>
@@ -939,7 +939,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocread ( struct zip_t * zip , void * bu
 **Форма вызова [`zip_entry_noallocread`](../archive.lm2#L611):**
 
 ```lm2
-archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
+archive.kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
 ```
 
 <details>
@@ -984,7 +984,7 @@ extern ZIP_EXPORT ssize_t zip_entry_noallocreadwithoffset ( struct zip_t * zip ,
 **Форма вызова [`zip_entry_noallocreadwithoffset`](../archive.lm2#L699):**
 
 ```lm2
-archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
+archive.kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
 ```
 
 <details>
@@ -1045,7 +1045,7 @@ for (i = file_start; i < argc; i++) {
 **Форма вызова [`zip_entry_open`](../archive.lm2#L549):**
 
 ```lm2
-archive\kuba_zip\zip_entry_open(input_zip input_entryname)
+archive.kuba_zip\zip_entry_open(input_zip input_entryname)
 ```
 
 <details>
@@ -1105,7 +1105,7 @@ for (i = 0; i < total; i++) {
 **Форма вызова [`zip_entry_openbyindex`](../archive.lm2#L665):**
 
 ```lm2
-archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
+archive.kuba_zip\zip_entry_openbyindex(input_zip input_index)
 ```
 
 <details>
@@ -1145,7 +1145,7 @@ extern ZIP_EXPORT int zip_entry_opencasesensitive ( struct zip_t * zip , const c
 **Форма вызова [`zip_entry_opencasesensitive`](../archive.lm2#L557):**
 
 ```lm2
-archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
+archive.kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
 ```
 
 <details>
@@ -1207,7 +1207,7 @@ if (password) {
 **Форма вызова [`zip_entry_read`](../archive.lm2#L628):**
 
 ```lm2
-archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
+archive.kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
 ```
 
 <details>
@@ -1269,7 +1269,7 @@ size_human(comp, sbuf, sizeof(sbuf));
 **Форма вызова [`zip_entry_size`](../archive.lm2#L822):**
 
 ```lm2
-archive\kuba_zip\zip_entry_size(input_zip)
+archive.kuba_zip\zip_entry_size(input_zip)
 ```
 
 **Реализация C:** [zip.c:2381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2381)
@@ -1301,7 +1301,7 @@ extern ZIP_EXPORT unsigned long long zip_entry_uncomp_size ( struct zip_t * zip 
 **Форма вызова [`zip_entry_uncomp_size`](../archive.lm2#L829):**
 
 ```lm2
-archive\kuba_zip\zip_entry_uncomp_size(input_zip)
+archive.kuba_zip\zip_entry_uncomp_size(input_zip)
 ```
 
 **Реализация C:** [zip.c:2385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2385)
@@ -1335,7 +1335,7 @@ extern ZIP_EXPORT int zip_entry_write ( struct zip_t * zip , const void * buf , 
 **Форма вызова [`zip_entry_write`](../archive.lm2#L594):**
 
 ```lm2
-archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
+archive.kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
 ```
 
 **Реализация C:** [zip.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2407)
@@ -1356,20 +1356,20 @@ include: "../bindings/standard.lm2"
 KubaZipEntry:
     return: int
     run:
-        zipArchive :@archive\kuba_zip\struct_zip_t archive\zip_open("notes.zip", 6, 'w')
+        zipArchive :@archive.kuba_zip\struct_zip_t archive.zip_open("notes.zip", 6, 'w')
         text :[6]char
         Standard\memset(@text[0], 0, 6)
         Standard\assert(zipArchive != 0)
-        Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-        Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
-        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-        archive\zip_close(zipArchive)
-        zipArchive := archive\zip_open("notes.zip", 0, 'r')
-        Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-        Standard\assert(archive\zip_entry_size(zipArchive) = 5)
-        Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
-        Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-        archive\zip_close(zipArchive)
+        Standard\assert(archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive.zip_entry_write(zipArchive, "hello", 5) = 0)
+        Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+        archive.zip_close(zipArchive)
+        zipArchive := archive.zip_open("notes.zip", 0, 'r')
+        Standard\assert(zipArchive != 0 && archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+        Standard\assert(archive.zip_entry_size(zipArchive) = 5)
+        Standard\assert(archive.zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+        Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+        archive.zip_close(zipArchive)
         Standard\assert(Standard\remove("notes.zip") = 0)
         Standard\puts("ZIP notes.txt: hello")
         return: 0
@@ -1405,7 +1405,7 @@ extern ZIP_EXPORT int zip_extract ( const char * zipname , const char * dir , in
 **Форма вызова [`zip_extract`](../archive.lm2#L322):**
 
 ```lm2
-archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
+archive.kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
 ```
 
 <details>
@@ -1445,7 +1445,7 @@ extern ZIP_EXPORT int zip_is64 ( struct zip_t * zip )
 **Форма вызова [`zip_is64`](../archive.lm2#L760):**
 
 ```lm2
-archive\kuba_zip\zip_is64(input_zip)
+archive.kuba_zip\zip_is64(input_zip)
 ```
 
 **Реализация C:** [zip.c:1708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1708)
@@ -1478,7 +1478,7 @@ extern ZIP_EXPORT int zip_offset ( struct zip_t * zip , uint64_t * offset )
 **Форма вызова [`zip_offset`](../archive.lm2#L651):**
 
 ```lm2
-archive\kuba_zip\zip_offset(input_zip input_offset)
+archive.kuba_zip\zip_offset(input_zip input_offset)
 ```
 
 **Реализация C:** [zip.c:1717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1717)
@@ -1532,7 +1532,7 @@ printf("Archive:  %s\n", archive);
 **Форма вызова [`zip_open`](../archive.lm2#L339):**
 
 ```lm2
-archive\kuba_zip\zip_open(input_zipname input_level input_mode)
+archive.kuba_zip\zip_open(input_zipname input_level input_mode)
 ```
 
 **Реализация C:** [zip.c:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1482)
@@ -1587,7 +1587,7 @@ if (!zip) {
 **Форма вызова [`zip_open_with_password`](../archive.lm2#L358):**
 
 ```lm2
-archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
+archive.kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
 ```
 
 **Реализация C:** [zip.c:1587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1587)
@@ -1643,7 +1643,7 @@ if (!zip) {
 **Форма вызова [`zip_open_with_password_and_error`](../archive.lm2#L379):**
 
 ```lm2
-archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
+archive.kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
 ```
 
 **Реализация C:** [zip.c:1594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1594)
@@ -1698,7 +1698,7 @@ if (!zip) {
 **Форма вызова [`zip_openwitherror`](../archive.lm2#L398):**
 
 ```lm2
-archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
+archive.kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
 ```
 
 **Реализация C:** [zip.c:1487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1487)
@@ -1728,7 +1728,7 @@ extern ZIP_EXPORT void zip_stream_close ( struct zip_t * zip )
 **Форма вызова [`zip_stream_close`](../archive.lm2#L850):**
 
 ```lm2
-archive\kuba_zip\zip_stream_close(input_zip)
+archive.kuba_zip\zip_stream_close(input_zip)
 ```
 
 **Реализация C:** [zip.c:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3207)
@@ -1762,7 +1762,7 @@ extern ZIP_EXPORT ssize_t zip_stream_copy ( struct zip_t * zip , void * * buf , 
 **Форма вызова [`zip_stream_copy`](../archive.lm2#L637):**
 
 ```lm2
-archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
+archive.kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
 ```
 
 **Реализация C:** [zip.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3176)
@@ -1798,7 +1798,7 @@ extern ZIP_EXPORT int zip_stream_extract ( const char * stream , size_t size , c
 **Форма вызова [`zip_stream_extract`](../archive.lm2#L418):**
 
 ```lm2
-archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
+archive.kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
 ```
 
 <details>
@@ -1841,7 +1841,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open ( const char * stream , size_t 
 **Форма вызова [`zip_stream_open`](../archive.lm2#L438):**
 
 ```lm2
-archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
+archive.kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
 ```
 
 **Реализация C:** [zip.c:3059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3059)
@@ -1877,7 +1877,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_open_with_password ( const char * st
 **Форма вызова [`zip_stream_open_with_password`](../archive.lm2#L458):**
 
 ```lm2
-archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
+archive.kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
 ```
 
 **Реализация C:** [zip.c:3065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3065)
@@ -1913,7 +1913,7 @@ extern ZIP_EXPORT struct zip_t * zip_stream_openwitherror ( const char * stream 
 **Форма вызова [`zip_stream_openwitherror`](../archive.lm2#L480):**
 
 ```lm2
-archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
+archive.kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
 ```
 
 **Реализация C:** [zip.c:3077](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3077)
@@ -1965,7 +1965,7 @@ for (i = file_start; i < argc; i++) {
 **Форма вызова [`zip_strerror`](../archive.lm2#L289):**
 
 ```lm2
-archive\kuba_zip\zip_strerror(input_errnum)
+archive.kuba_zip\zip_strerror(input_errnum)
 ```
 
 **Реализация C:** [zip.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-355)

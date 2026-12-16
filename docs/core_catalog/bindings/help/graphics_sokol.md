@@ -11,7 +11,7 @@ Initialize the Sokol argument parser with two options, `alpha=1` and `beta=2`, a
 OptionCount:
     return: int
     run:
-        return: image\gpu\sokol\sargs_num_args()
+        return: image.gpu\sokol\sargs_num_args()
 ```
 
 The count is 2. The program name is excluded.
@@ -74,7 +74,7 @@ sg_backend lmx_sokol_compiled_backend ( void )
 **Call shape [`lmx_sokol_compiled_backend`](../image.lm2#L56029):**
 
 ```lm2
-image\gpu\sokol\lmx_sokol_compiled_backend()
+image.gpu\sokol\lmx_sokol_compiled_backend()
 ```
 
 **C implementation:** [sokol_renderer.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fgraphics%2Fsrc%2Fsokol_renderer.c&lang=en#line-9)
@@ -104,7 +104,7 @@ SOKOL_APP_API_DECL sapp_swapchain sapp_acquire_swapchain ( void )
 **Call shape [`sapp_acquire_swapchain`](../image.lm2#L55954):**
 
 ```lm2
-image\gpu\sokol\sapp_acquire_swapchain()
+image.gpu\sokol\sapp_acquire_swapchain()
 ```
 
 **Implementation in header:** [sokol_app.h:15066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15066) · [LMX adapter: image.lm2:55948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55948)
@@ -134,7 +134,7 @@ SOKOL_APP_API_DECL const void * sapp_android_get_native_activity ( void )
 **Call shape [`sapp_android_get_native_activity`](../image.lm2#L55603):**
 
 ```lm2
-image\gpu\sokol\sapp_android_get_native_activity()
+image.gpu\sokol\sapp_android_get_native_activity()
 ```
 
 **Implementation in header:** [sokol_app.h:15221](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15221) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -164,7 +164,7 @@ SOKOL_APP_API_DECL const void * sapp_android_get_native_window ( void )
 **Call shape [`sapp_android_get_native_window`](../image.lm2#L55609):**
 
 ```lm2
-image\gpu\sokol\sapp_android_get_native_window()
+image.gpu\sokol\sapp_android_get_native_window()
 ```
 
 **Implementation in header:** [sokol_app.h:15231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15231) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -197,7 +197,7 @@ SOKOL_APP_API_DECL sapp_mouse_cursor sapp_bind_mouse_cursor_image ( sapp_mouse_c
 **Call shape [`sapp_bind_mouse_cursor_image`](../image.lm2#L55122):**
 
 ```lm2
-image\gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
+image.gpu\sokol\sapp_bind_mouse_cursor_image(input_cursor input_desc)
 ```
 
 **Implementation in header:** [sokol_app.h:14823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14823) · [LMX adapter: image.lm2:55114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55114)
@@ -225,7 +225,7 @@ SOKOL_APP_API_DECL void sapp_cancel_quit ( void )
 **Call shape [`sapp_cancel_quit`](../image.lm2#L56191):**
 
 ```lm2
-image\gpu\sokol\sapp_cancel_quit()
+image.gpu\sokol\sapp_cancel_quit()
 ```
 
 **Implementation in header:** [sokol_app.h:14882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14882) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -255,7 +255,7 @@ SOKOL_APP_API_DECL sapp_pixel_format sapp_color_format ( void )
 **Call shape [`sapp_color_format`](../image.lm2#L55939):**
 
 ```lm2
-image\gpu\sokol\sapp_color_format()
+image.gpu\sokol\sapp_color_format()
 ```
 
 **Implementation in header:** [sokol_app.h:14632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14632) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
@@ -283,7 +283,7 @@ SOKOL_APP_API_DECL void sapp_consume_event ( void )
 **Call shape [`sapp_consume_event`](../image.lm2#L56197):**
 
 ```lm2
-image\gpu\sokol\sapp_consume_event()
+image.gpu\sokol\sapp_consume_event()
 ```
 
 **Implementation in header:** [sokol_app.h:14890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14890) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -313,7 +313,7 @@ SOKOL_APP_API_DECL const void * sapp_d3d11_get_swap_chain ( void )
 **Call shape [`sapp_d3d11_get_swap_chain`](../image.lm2#L55615):**
 
 ```lm2
-image\gpu\sokol\sapp_d3d11_get_swap_chain()
+image.gpu\sokol\sapp_d3d11_get_swap_chain()
 ```
 
 **Implementation in header:** [sokol_app.h:15161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15161) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -343,7 +343,7 @@ SOKOL_APP_API_DECL sapp_pixel_format sapp_depth_format ( void )
 **Call shape [`sapp_depth_format`](../image.lm2#L55945):**
 
 ```lm2
-image\gpu\sokol\sapp_depth_format()
+image.gpu\sokol\sapp_depth_format()
 ```
 
 **Implementation in header:** [sokol_app.h:14701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14701) · [LMX adapter: image.lm2:55933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55933)
@@ -373,7 +373,7 @@ SOKOL_APP_API_DECL float sapp_dpi_scale ( void )
 **Call shape [`sapp_dpi_scale`](../image.lm2#L55747):**
 
 ```lm2
-image\gpu\sokol\sapp_dpi_scale()
+image.gpu\sokol\sapp_dpi_scale()
 ```
 
 **Implementation in header:** [sokol_app.h:14713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14713) · [LMX adapter: image.lm2:55741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55741)
@@ -403,7 +403,7 @@ SOKOL_APP_API_DECL const void * sapp_egl_get_context ( void )
 **Call shape [`sapp_egl_get_context`](../image.lm2#L55621):**
 
 ```lm2
-image\gpu\sokol\sapp_egl_get_context()
+image.gpu\sokol\sapp_egl_get_context()
 ```
 
 **Implementation in header:** [sokol_app.h:14728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14728) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -433,7 +433,7 @@ SOKOL_APP_API_DECL const void * sapp_egl_get_display ( void )
 **Call shape [`sapp_egl_get_display`](../image.lm2#L55627):**
 
 ```lm2
-image\gpu\sokol\sapp_egl_get_display()
+image.gpu\sokol\sapp_egl_get_display()
 ```
 
 **Implementation in header:** [sokol_app.h:14717](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14717) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -463,7 +463,7 @@ SOKOL_APP_API_DECL uint64_t sapp_frame_count ( void )
 **Call shape [`sapp_frame_count`](../image.lm2#L56178):**
 
 ```lm2
-image\gpu\sokol\sapp_frame_count()
+image.gpu\sokol\sapp_frame_count()
 ```
 
 **Implementation in header:** [sokol_app.h:14591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14591) · [LMX adapter: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56172)
@@ -493,7 +493,7 @@ SOKOL_APP_API_DECL double sapp_frame_duration ( void )
 **Call shape [`sapp_frame_duration`](../image.lm2#L55732):**
 
 ```lm2
-image\gpu\sokol\sapp_frame_duration()
+image.gpu\sokol\sapp_frame_duration()
 ```
 
 <a id="worked-capi_a6411ebad487be8d"></a>
@@ -502,7 +502,7 @@ image\gpu\sokol\sapp_frame_duration()
 Convert average frame duration from seconds to milliseconds.
 
 ```lm2
-double: seconds := image\gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
+double: seconds := image.gpu\sokol\sapp_frame_duration(), milliseconds := seconds * 1000.0
 ```
 
 At 60 frames per second each frame takes about 16.67 ms.
@@ -534,7 +534,7 @@ SOKOL_APP_API_DECL double sapp_frame_duration_unfiltered ( void )
 **Call shape [`sapp_frame_duration_unfiltered`](../image.lm2#L55738):**
 
 ```lm2
-image\gpu\sokol\sapp_frame_duration_unfiltered()
+image.gpu\sokol\sapp_frame_duration_unfiltered()
 ```
 
 **Implementation in header:** [sokol_app.h:14612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14612) · [LMX adapter: image.lm2:55726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55726)
@@ -564,7 +564,7 @@ SOKOL_APP_API_DECL const char * sapp_get_clipboard_string ( void )
 **Call shape [`sapp_get_clipboard_string`](../image.lm2#L55594):**
 
 ```lm2
-image\gpu\sokol\sapp_get_clipboard_string()
+image.gpu\sokol\sapp_get_clipboard_string()
 ```
 
 **Implementation in header:** [sokol_app.h:14914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14914) · [LMX adapter: image.lm2:55588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55588)
@@ -596,7 +596,7 @@ SOKOL_APP_API_DECL const char * sapp_get_dropped_file_path ( int index )
 **Call shape [`sapp_get_dropped_file_path`](../image.lm2#L54604):**
 
 ```lm2
-image\gpu\sokol\sapp_get_dropped_file_path(input_index)
+image.gpu\sokol\sapp_get_dropped_file_path(input_index)
 ```
 
 **Implementation in header:** [sokol_app.h:14979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14979) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54598)
@@ -626,7 +626,7 @@ SOKOL_APP_API_DECL sapp_environment sapp_get_environment ( void )
 **Call shape [`sapp_get_environment`](../image.lm2#L55921):**
 
 ```lm2
-image\gpu\sokol\sapp_get_environment()
+image.gpu\sokol\sapp_get_environment()
 ```
 
 **Implementation in header:** [sokol_app.h:15040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15040) · [LMX adapter: image.lm2:55915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55915)
@@ -656,7 +656,7 @@ SOKOL_APP_API_DECL sapp_mouse_cursor sapp_get_mouse_cursor ( void )
 **Call shape [`sapp_get_mouse_cursor`](../image.lm2#L55930):**
 
 ```lm2
-image\gpu\sokol\sapp_get_mouse_cursor()
+image.gpu\sokol\sapp_get_mouse_cursor()
 ```
 
 **Implementation in header:** [sokol_app.h:14819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14819) · [LMX adapter: image.lm2:55924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55924)
@@ -686,7 +686,7 @@ SOKOL_APP_API_DECL int sapp_get_num_dropped_files ( void )
 **Call shape [`sapp_get_num_dropped_files`](../image.lm2#L55768):**
 
 ```lm2
-image\gpu\sokol\sapp_get_num_dropped_files()
+image.gpu\sokol\sapp_get_num_dropped_files()
 ```
 
 **Implementation in header:** [sokol_app.h:14972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14972) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -716,7 +716,7 @@ SOKOL_APP_API_DECL int sapp_gl_get_major_version ( void )
 **Call shape [`sapp_gl_get_major_version`](../image.lm2#L55774):**
 
 ```lm2
-image\gpu\sokol\sapp_gl_get_major_version()
+image.gpu\sokol\sapp_gl_get_major_version()
 ```
 
 **Implementation in header:** [sokol_app.h:15179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15179) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -746,7 +746,7 @@ SOKOL_APP_API_DECL int sapp_gl_get_minor_version ( void )
 **Call shape [`sapp_gl_get_minor_version`](../image.lm2#L55780):**
 
 ```lm2
-image\gpu\sokol\sapp_gl_get_minor_version()
+image.gpu\sokol\sapp_gl_get_minor_version()
 ```
 
 **Implementation in header:** [sokol_app.h:15188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15188) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -776,7 +776,7 @@ SOKOL_APP_API_DECL bool sapp_gl_is_gles ( void )
 **Call shape [`sapp_gl_is_gles`](../image.lm2#L55836):**
 
 ```lm2
-image\gpu\sokol\sapp_gl_is_gles()
+image.gpu\sokol\sapp_gl_is_gles()
 ```
 
 <a id="worked-capi_e07b2847eda459da"></a>
@@ -786,7 +786,7 @@ Record the answer from `sapp_gl_is_gles` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sapp_gl_is_gles()
+flag :native_bool image.gpu\sokol\sapp_gl_is_gles()
 if: flag
     matches += 1
 ```
@@ -820,7 +820,7 @@ SOKOL_APP_API_DECL int sapp_height ( void )
 **Call shape [`sapp_height`](../image.lm2#L55786):**
 
 ```lm2
-image\gpu\sokol\sapp_height()
+image.gpu\sokol\sapp_height()
 ```
 
 **Implementation in header:** [sokol_app.h:14624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14624) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -850,7 +850,7 @@ SOKOL_APP_API_DECL float sapp_heightf ( void )
 **Call shape [`sapp_heightf`](../image.lm2#L55753):**
 
 ```lm2
-image\gpu\sokol\sapp_heightf()
+image.gpu\sokol\sapp_heightf()
 ```
 
 <a id="worked-capi_92c9b5f64733519e"></a>
@@ -859,7 +859,7 @@ image\gpu\sokol\sapp_heightf()
 Divide the screen horizontally between two players.
 
 ```lm2
-float: height := image\gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
+float: height := image.gpu\sokol\sapp_heightf(), halfHeight := height / 2.0
 ```
 
 At 1080 pixels high, each view gets 540 pixels.
@@ -891,7 +891,7 @@ SOKOL_APP_API_DECL bool sapp_high_dpi ( void )
 **Call shape [`sapp_high_dpi`](../image.lm2#L55842):**
 
 ```lm2
-image\gpu\sokol\sapp_high_dpi()
+image.gpu\sokol\sapp_high_dpi()
 ```
 
 **Implementation in header:** [sokol_app.h:14709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14709) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -921,7 +921,7 @@ SOKOL_APP_API_DECL void sapp_html5_ask_leave_site ( bool ask )
 **Call shape [`sapp_html5_ask_leave_site`](../image.lm2#L55560):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_ask_leave_site(input_ask)
+image.gpu\sokol\sapp_html5_ask_leave_site(input_ask)
 ```
 
 **Implementation in header:** [sokol_app.h:15239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15239) · [LMX adapter: image.lm2:55555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55555)
@@ -951,7 +951,7 @@ SOKOL_APP_API_DECL void sapp_html5_fetch_dropped_file ( const sapp_html5_fetch_r
 **Call shape [`sapp_html5_fetch_dropped_file`](../image.lm2#L56449):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
+image.gpu\sokol\sapp_html5_fetch_dropped_file(input_request)
 ```
 
 **Implementation in header:** [sokol_app.h:15004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15004) · [LMX adapter: image.lm2:56443](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56443)
@@ -983,7 +983,7 @@ SOKOL_APP_API_DECL uint32_t sapp_html5_get_dropped_file_size ( int index )
 **Call shape [`sapp_html5_get_dropped_file_size`](../image.lm2#L54626):**
 
 ```lm2
-image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
+image.gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 ```
 
 <a id="worked-capi_083771a9cc950cc0"></a>
@@ -992,7 +992,7 @@ image\gpu\sokol\sapp_html5_get_dropped_file_size(input_index)
 Compare the result of `sapp_html5_get_dropped_file_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint32_t image\gpu\sokol\sapp_html5_get_dropped_file_size(index)
+measured :uint32_t image.gpu\sokol\sapp_html5_get_dropped_file_size(index)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -1025,7 +1025,7 @@ SOKOL_APP_API_DECL const void * sapp_ios_get_window ( void )
 **Call shape [`sapp_ios_get_window`](../image.lm2#L55633):**
 
 ```lm2
-image\gpu\sokol\sapp_ios_get_window()
+image.gpu\sokol\sapp_ios_get_window()
 ```
 
 **Implementation in header:** [sokol_app.h:15151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15151) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -1055,7 +1055,7 @@ SOKOL_APP_API_DECL bool sapp_is_fullscreen ( void )
 **Call shape [`sapp_is_fullscreen`](../image.lm2#L55848):**
 
 ```lm2
-image\gpu\sokol\sapp_is_fullscreen()
+image.gpu\sokol\sapp_is_fullscreen()
 ```
 
 **Implementation in header:** [sokol_app.h:14753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14753) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -1085,7 +1085,7 @@ SOKOL_APP_API_DECL bool sapp_isvalid ( void )
 **Call shape [`sapp_isvalid`](../image.lm2#L55854):**
 
 ```lm2
-image\gpu\sokol\sapp_isvalid()
+image.gpu\sokol\sapp_isvalid()
 ```
 
 **Implementation in header:** [sokol_app.h:14579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14579) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -1115,7 +1115,7 @@ SOKOL_APP_API_DECL bool sapp_keyboard_shown ( void )
 **Call shape [`sapp_keyboard_shown`](../image.lm2#L55860):**
 
 ```lm2
-image\gpu\sokol\sapp_keyboard_shown()
+image.gpu\sokol\sapp_keyboard_shown()
 ```
 
 **Implementation in header:** [sokol_app.h:14749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14749) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -1145,7 +1145,7 @@ SOKOL_APP_API_DECL void sapp_lock_mouse ( bool lock )
 **Call shape [`sapp_lock_mouse`](../image.lm2#L55569):**
 
 ```lm2
-image\gpu\sokol\sapp_lock_mouse(input_lock)
+image.gpu\sokol\sapp_lock_mouse(input_lock)
 ```
 
 **Implementation in header:** [sokol_app.h:14794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14794) · [LMX adapter: image.lm2:55564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55564)
@@ -1175,7 +1175,7 @@ SOKOL_APP_API_DECL const void * sapp_macos_get_window ( void )
 **Call shape [`sapp_macos_get_window`](../image.lm2#L55639):**
 
 ```lm2
-image\gpu\sokol\sapp_macos_get_window()
+image.gpu\sokol\sapp_macos_get_window()
 ```
 
 **Implementation in header:** [sokol_app.h:15141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15141) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -1205,7 +1205,7 @@ SOKOL_APP_API_DECL bool sapp_mouse_locked ( void )
 **Call shape [`sapp_mouse_locked`](../image.lm2#L55866):**
 
 ```lm2
-image\gpu\sokol\sapp_mouse_locked()
+image.gpu\sokol\sapp_mouse_locked()
 ```
 
 **Implementation in header:** [sokol_app.h:14808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14808) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -1235,7 +1235,7 @@ SOKOL_APP_API_DECL bool sapp_mouse_shown ( void )
 **Call shape [`sapp_mouse_shown`](../image.lm2#L55872):**
 
 ```lm2
-image\gpu\sokol\sapp_mouse_shown()
+image.gpu\sokol\sapp_mouse_shown()
 ```
 
 **Implementation in header:** [sokol_app.h:14790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14790) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -1265,7 +1265,7 @@ SOKOL_APP_API_DECL sapp_desc sapp_query_desc ( void )
 **Call shape [`sapp_query_desc`](../image.lm2#L55912):**
 
 ```lm2
-image\gpu\sokol\sapp_query_desc()
+image.gpu\sokol\sapp_query_desc()
 ```
 
 **Implementation in header:** [sokol_app.h:14587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14587) · [LMX adapter: image.lm2:55906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55906)
@@ -1293,7 +1293,7 @@ SOKOL_APP_API_DECL void sapp_quit ( void )
 **Call shape [`sapp_quit`](../image.lm2#L56203):**
 
 ```lm2
-image\gpu\sokol\sapp_quit()
+image.gpu\sokol\sapp_quit()
 ```
 
 **Implementation in header:** [sokol_app.h:14886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14886) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -1321,7 +1321,7 @@ SOKOL_APP_API_DECL void sapp_request_quit ( void )
 **Call shape [`sapp_request_quit`](../image.lm2#L56209):**
 
 ```lm2
-image\gpu\sokol\sapp_request_quit()
+image.gpu\sokol\sapp_request_quit()
 ```
 
 **Implementation in header:** [sokol_app.h:14878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14878) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -1351,7 +1351,7 @@ SOKOL_APP_API_DECL void sapp_run ( const sapp_desc * desc )
 **Call shape [`sapp_run`](../image.lm2#L56438):**
 
 ```lm2
-image\gpu\sokol\sapp_run(input_desc)
+image.gpu\sokol\sapp_run(input_desc)
 ```
 
 **Implementation in header — source variants:** [sokol_app.h:14548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14548) · [LMX adapter: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56433) · [sokol_app.h:14574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14574) · [LMX adapter: image.lm2:56433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56433)
@@ -1381,7 +1381,7 @@ SOKOL_APP_API_DECL int sapp_sample_count ( void )
 **Call shape [`sapp_sample_count`](../image.lm2#L55792):**
 
 ```lm2
-image\gpu\sokol\sapp_sample_count()
+image.gpu\sokol\sapp_sample_count()
 ```
 
 **Implementation in header:** [sokol_app.h:14705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14705) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -1411,7 +1411,7 @@ SOKOL_APP_API_DECL void sapp_set_clipboard_string ( const char * str )
 **Call shape [`sapp_set_clipboard_string`](../image.lm2#L54121):**
 
 ```lm2
-image\gpu\sokol\sapp_set_clipboard_string(input_str)
+image.gpu\sokol\sapp_set_clipboard_string(input_str)
 ```
 
 **Implementation in header:** [sokol_app.h:14895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14895) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
@@ -1441,7 +1441,7 @@ SOKOL_APP_API_DECL void sapp_set_icon ( const sapp_icon_desc * icon_desc )
 **Call shape [`sapp_set_icon`](../image.lm2#L56459):**
 
 ```lm2
-image\gpu\sokol\sapp_set_icon(input_icon_desc)
+image.gpu\sokol\sapp_set_icon(input_icon_desc)
 ```
 
 **Implementation in header:** [sokol_app.h:14944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14944) · [LMX adapter: image.lm2:56454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56454)
@@ -1471,7 +1471,7 @@ SOKOL_APP_API_DECL void sapp_set_mouse_cursor ( sapp_mouse_cursor cursor )
 **Call shape [`sapp_set_mouse_cursor`](../image.lm2#L56894):**
 
 ```lm2
-image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
+image.gpu\sokol\sapp_set_mouse_cursor(input_cursor)
 ```
 
 **Implementation in header:** [sokol_app.h:14812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14812) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56889)
@@ -1501,7 +1501,7 @@ SOKOL_APP_API_DECL void sapp_set_window_title ( const char * str )
 **Call shape [`sapp_set_window_title`](../image.lm2#L54127):**
 
 ```lm2
-image\gpu\sokol\sapp_set_window_title(input_str)
+image.gpu\sokol\sapp_set_window_title(input_str)
 ```
 
 **Implementation in header:** [sokol_app.h:14932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14932) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
@@ -1531,7 +1531,7 @@ SOKOL_APP_API_DECL void sapp_show_keyboard ( bool show )
 **Call shape [`sapp_show_keyboard`](../image.lm2#L55578):**
 
 ```lm2
-image\gpu\sokol\sapp_show_keyboard(input_show)
+image.gpu\sokol\sapp_show_keyboard(input_show)
 ```
 
 **Implementation in header:** [sokol_app.h:14739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14739) · [LMX adapter: image.lm2:55573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55573)
@@ -1561,7 +1561,7 @@ SOKOL_APP_API_DECL void sapp_show_mouse ( bool show )
 **Call shape [`sapp_show_mouse`](../image.lm2#L55584):**
 
 ```lm2
-image\gpu\sokol\sapp_show_mouse(input_show)
+image.gpu\sokol\sapp_show_mouse(input_show)
 ```
 
 <a id="worked-capi_84398679bc19841f"></a>
@@ -1571,7 +1571,7 @@ Count calls to `sapp_show_mouse` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sapp_show_mouse(show)
+    image.gpu\sokol\sapp_show_mouse(show)
     calls += 1
 ```
 
@@ -1602,7 +1602,7 @@ SOKOL_APP_API_DECL void sapp_toggle_fullscreen ( void )
 **Call shape [`sapp_toggle_fullscreen`](../image.lm2#L56215):**
 
 ```lm2
-image\gpu\sokol\sapp_toggle_fullscreen()
+image.gpu\sokol\sapp_toggle_fullscreen()
 ```
 
 **Implementation in header:** [sokol_app.h:14757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14757) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -1632,7 +1632,7 @@ SOKOL_APP_API_DECL void sapp_unbind_mouse_cursor_image ( sapp_mouse_cursor curso
 **Call shape [`sapp_unbind_mouse_cursor_image`](../image.lm2#L56900):**
 
 ```lm2
-image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
+image.gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
 ```
 
 **Implementation in header:** [sokol_app.h:14856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14856) · [LMX adapter: image.lm2:56889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56889)
@@ -1662,7 +1662,7 @@ SOKOL_APP_API_DECL void * sapp_userdata ( void )
 **Call shape [`sapp_userdata`](../image.lm2#L55903):**
 
 ```lm2
-image\gpu\sokol\sapp_userdata()
+image.gpu\sokol\sapp_userdata()
 ```
 
 **Implementation in header:** [sokol_app.h:14583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14583) · [LMX adapter: image.lm2:55897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55897)
@@ -1692,7 +1692,7 @@ SOKOL_APP_API_DECL int sapp_width ( void )
 **Call shape [`sapp_width`](../image.lm2#L55798):**
 
 ```lm2
-image\gpu\sokol\sapp_width()
+image.gpu\sokol\sapp_width()
 ```
 
 **Implementation in header:** [sokol_app.h:14616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14616) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -1722,7 +1722,7 @@ SOKOL_APP_API_DECL float sapp_widthf ( void )
 **Call shape [`sapp_widthf`](../image.lm2#L55759):**
 
 ```lm2
-image\gpu\sokol\sapp_widthf()
+image.gpu\sokol\sapp_widthf()
 ```
 
 <a id="worked-capi_f96bdd372983d3d9"></a>
@@ -1731,7 +1731,7 @@ image\gpu\sokol\sapp_widthf()
 Measure how far the result of `sapp_widthf` lies from `reference`.
 
 ```lm2
-float: observed := image\gpu\sokol\sapp_widthf(), difference := observed - reference
+float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
 ```
 
 The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1763,7 +1763,7 @@ SOKOL_APP_API_DECL const void * sapp_win32_get_hwnd ( void )
 **Call shape [`sapp_win32_get_hwnd`](../image.lm2#L55645):**
 
 ```lm2
-image\gpu\sokol\sapp_win32_get_hwnd()
+image.gpu\sokol\sapp_win32_get_hwnd()
 ```
 
 <a id="worked-capi_25d842952495a37f"></a>
@@ -1772,7 +1772,7 @@ image\gpu\sokol\sapp_win32_get_hwnd()
 Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
 
 ```lm2
-const: address :@ image\gpu\sokol\sapp_win32_get_hwnd()
+const: address :@ image.gpu\sokol\sapp_win32_get_hwnd()
 hasAddress :int (address != 0)
 ```
 
@@ -1805,7 +1805,7 @@ SOKOL_APP_API_DECL const void * sapp_x11_get_display ( void )
 **Call shape [`sapp_x11_get_display`](../image.lm2#L55651):**
 
 ```lm2
-image\gpu\sokol\sapp_x11_get_display()
+image.gpu\sokol\sapp_x11_get_display()
 ```
 
 **Implementation in header:** [sokol_app.h:15213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15213) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -1835,7 +1835,7 @@ SOKOL_APP_API_DECL const void * sapp_x11_get_window ( void )
 **Call shape [`sapp_x11_get_window`](../image.lm2#L55657):**
 
 ```lm2
-image\gpu\sokol\sapp_x11_get_window()
+image.gpu\sokol\sapp_x11_get_window()
 ```
 
 <a id="worked-capi_e2b0c3a3732168e4"></a>
@@ -1844,7 +1844,7 @@ image\gpu\sokol\sapp_x11_get_window()
 Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
 
 ```lm2
-const: address :@ image\gpu\sokol\sapp_x11_get_window()
+const: address :@ image.gpu\sokol\sapp_x11_get_window()
 hasAddress :int (address != 0)
 ```
 
@@ -1879,7 +1879,7 @@ SOKOL_ARGS_API_DECL bool sargs_boolean ( const char * key )
 **Call shape [`sargs_boolean`](../image.lm2#L54087):**
 
 ```lm2
-image\gpu\sokol\sargs_boolean(input_key)
+image.gpu\sokol\sargs_boolean(input_key)
 ```
 
 **Implementation in header:** [sokol_args.h:842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-842) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54081)
@@ -1912,7 +1912,7 @@ SOKOL_ARGS_API_DECL bool sargs_equals ( const char * key , const char * val )
 **Call shape [`sargs_equals`](../image.lm2#L54104):**
 
 ```lm2
-image\gpu\sokol\sargs_equals(input_key input_val)
+image.gpu\sokol\sargs_equals(input_key input_val)
 ```
 
 **Implementation in header:** [sokol_args.h:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-837) · [LMX adapter: image.lm2:54097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54097)
@@ -1944,7 +1944,7 @@ SOKOL_ARGS_API_DECL bool sargs_exists ( const char * key )
 **Call shape [`sargs_exists`](../image.lm2#L54093):**
 
 ```lm2
-image\gpu\sokol\sargs_exists(input_key)
+image.gpu\sokol\sargs_exists(input_key)
 ```
 
 **Implementation in header:** [sokol_args.h:811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-811) · [LMX adapter: image.lm2:54081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54081)
@@ -1976,7 +1976,7 @@ SOKOL_ARGS_API_DECL int sargs_find ( const char * key )
 **Call shape [`sargs_find`](../image.lm2#L54077):**
 
 ```lm2
-image\gpu\sokol\sargs_find(input_key)
+image.gpu\sokol\sargs_find(input_key)
 ```
 
 **Implementation in header:** [sokol_args.h:776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-776) · [LMX adapter: image.lm2:54071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54071)
@@ -2006,7 +2006,7 @@ SOKOL_ARGS_API_DECL bool sargs_isvalid ( void )
 **Call shape [`sargs_isvalid`](../image.lm2#L55878):**
 
 ```lm2
-image\gpu\sokol\sargs_isvalid()
+image.gpu\sokol\sargs_isvalid()
 ```
 
 <a id="worked-capi_222b6bf6e6ff7fc2"></a>
@@ -2016,7 +2016,7 @@ Record the answer from `sargs_isvalid` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sargs_isvalid()
+flag :native_bool image.gpu\sokol\sargs_isvalid()
 if: flag
     matches += 1
 ```
@@ -2052,7 +2052,7 @@ SOKOL_ARGS_API_DECL const char * sargs_key_at ( int index )
 **Call shape [`sargs_key_at`](../image.lm2#L54610):**
 
 ```lm2
-image\gpu\sokol\sargs_key_at(input_index)
+image.gpu\sokol\sargs_key_at(input_index)
 ```
 
 **Implementation in header:** [sokol_args.h:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-791) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54598)
@@ -2082,7 +2082,7 @@ SOKOL_ARGS_API_DECL int sargs_num_args ( void )
 **Call shape [`sargs_num_args`](../image.lm2#L55804):**
 
 ```lm2
-image\gpu\sokol\sargs_num_args()
+image.gpu\sokol\sargs_num_args()
 ```
 
 **Implementation in header:** [sokol_args.h:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-786) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -2112,7 +2112,7 @@ SOKOL_ARGS_API_DECL void sargs_setup ( const sargs_desc * desc )
 **Call shape [`sargs_setup`](../image.lm2#L56469):**
 
 ```lm2
-image\gpu\sokol\sargs_setup(input_desc)
+image.gpu\sokol\sargs_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_args.h:737](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-737) · [LMX adapter: image.lm2:56464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56464)
@@ -2143,13 +2143,13 @@ MoreSystemsSokolArguments:
         Standard\memset(@config 0 sizeof(config))
         config\argc := 3
         config\argv := @args[0]
-        image\gpu\sokol\sargs_setup(@config)
-        Standard\assert(image\gpu\sokol\sargs_isvalid())
-        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value("width") "640") = 0)
-        Standard\assert(image\gpu\sokol\sargs_boolean("vsync"))
-        Standard\assert(Standard\strcmp(image\gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
-        Standard\assert(image\gpu\sokol\sargs_exists("title") = 0)
-        image\gpu\sokol\sargs_shutdown()
+        image.gpu\sokol\sargs_setup(@config)
+        Standard\assert(image.gpu\sokol\sargs_isvalid())
+        Standard\assert(Standard\strcmp(image.gpu\sokol\sargs_value("width") "640") = 0)
+        Standard\assert(image.gpu\sokol\sargs_boolean("vsync"))
+        Standard\assert(Standard\strcmp(image.gpu\sokol\sargs_value_def("title" "Preview") "Preview") = 0)
+        Standard\assert(image.gpu\sokol\sargs_exists("title") = 0)
+        image.gpu\sokol\sargs_shutdown()
         Standard\puts("Sokol args: width=640; vsync=true; title=Preview")
         return: 0
 ```
@@ -2177,7 +2177,7 @@ SOKOL_ARGS_API_DECL void sargs_shutdown ( void )
 **Call shape [`sargs_shutdown`](../image.lm2#L56221):**
 
 ```lm2
-image\gpu\sokol\sargs_shutdown()
+image.gpu\sokol\sargs_shutdown()
 ```
 
 **Implementation in header:** [sokol_args.h:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-759) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -2209,7 +2209,7 @@ SOKOL_ARGS_API_DECL const char * sargs_value ( const char * key )
 **Call shape [`sargs_value`](../image.lm2#L54056):**
 
 ```lm2
-image\gpu\sokol\sargs_value(input_key)
+image.gpu\sokol\sargs_value(input_key)
 ```
 
 **Implementation in header:** [sokol_args.h:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-816) · [LMX adapter: image.lm2:54050](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54050)
@@ -2241,7 +2241,7 @@ SOKOL_ARGS_API_DECL const char * sargs_value_at ( int index )
 **Call shape [`sargs_value_at`](../image.lm2#L54616):**
 
 ```lm2
-image\gpu\sokol\sargs_value_at(input_index)
+image.gpu\sokol\sargs_value_at(input_index)
 ```
 
 **Implementation in header:** [sokol_args.h:801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-801) · [LMX adapter: image.lm2:54598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54598)
@@ -2274,7 +2274,7 @@ SOKOL_ARGS_API_DECL const char * sargs_value_def ( const char * key , const char
 **Call shape [`sargs_value_def`](../image.lm2#L54067):**
 
 ```lm2
-image\gpu\sokol\sargs_value_def(input_key input_def)
+image.gpu\sokol\sargs_value_def(input_key input_def)
 ```
 
 **Implementation in header:** [sokol_args.h:821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_args.h&lang=en#line-821) · [LMX adapter: image.lm2:54060](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54060)
@@ -2305,7 +2305,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_bindings ( scb_cmdbuf cb , const sg_binding
 **Call shape [`scb_apply_bindings`](../image.lm2#L55247):**
 
 ```lm2
-image\gpu\sokol\scb_apply_bindings(input_cb input_bindings)
+image.gpu\sokol\scb_apply_bindings(input_cb input_bindings)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1373) · [LMX adapter: image.lm2:55240](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55240)
@@ -2336,7 +2336,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_pipeline ( scb_cmdbuf cb , sg_pipeline pip 
 **Call shape [`scb_apply_pipeline`](../image.lm2#L55281):**
 
 ```lm2
-image\gpu\sokol\scb_apply_pipeline(input_cb input_pip)
+image.gpu\sokol\scb_apply_pipeline(input_cb input_pip)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1363) · [LMX adapter: image.lm2:55274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55274)
@@ -2371,7 +2371,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rect ( scb_cmdbuf cb , int x , int 
 **Call shape [`scb_apply_scissor_rect`](../image.lm2#L55210):**
 
 ```lm2
-image\gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\scb_apply_scissor_rect(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1342) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55198)
@@ -2406,7 +2406,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_scissor_rectf ( scb_cmdbuf cb , float x , f
 **Call shape [`scb_apply_scissor_rectf`](../image.lm2#L55139):**
 
 ```lm2
-image\gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\scb_apply_scissor_rectf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1352) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55127)
@@ -2438,7 +2438,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_uniforms ( scb_cmdbuf cb , int ub_slot , co
 **Call shape [`scb_apply_uniforms`](../image.lm2#L55235):**
 
 ```lm2
-image\gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
+image.gpu\sokol\scb_apply_uniforms(input_cb input_ub_slot input_data)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1384) · [LMX adapter: image.lm2:55226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55226)
@@ -2473,7 +2473,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_viewport ( scb_cmdbuf cb , int x , int y , 
 **Call shape [`scb_apply_viewport`](../image.lm2#L55221):**
 
 ```lm2
-image\gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\scb_apply_viewport(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1321) · [LMX adapter: image.lm2:55198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55198)
@@ -2508,7 +2508,7 @@ SOKOL_CMDBUF_API_DECL void scb_apply_viewportf ( scb_cmdbuf cb , float x , float
 **Call shape [`scb_apply_viewportf`](../image.lm2#L55150):**
 
 ```lm2
-image\gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\scb_apply_viewportf(input_cb input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1331) · [LMX adapter: image.lm2:55127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55127)
@@ -2538,7 +2538,7 @@ SOKOL_CMDBUF_API_DECL void scb_destroy_cmdbuf ( scb_cmdbuf cb )
 **Call shape [`scb_destroy_cmdbuf`](../image.lm2#L56930):**
 
 ```lm2
-image\gpu\sokol\scb_destroy_cmdbuf(input_cb)
+image.gpu\sokol\scb_destroy_cmdbuf(input_cb)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1284) · [LMX adapter: image.lm2:56925](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56925)
@@ -2571,7 +2571,7 @@ SOKOL_CMDBUF_API_DECL void scb_dispatch ( scb_cmdbuf cb , int num_groups_x , int
 **Call shape [`scb_dispatch`](../image.lm2#L55177):**
 
 ```lm2
-image\gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
+image.gpu\sokol\scb_dispatch(input_cb input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1425) · [LMX adapter: image.lm2:55168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55168)
@@ -2603,7 +2603,7 @@ SOKOL_CMDBUF_API_DECL void scb_dispatch_indirect ( scb_cmdbuf cb , sg_buffer buf
 **Call shape [`scb_dispatch_indirect`](../image.lm2#L55261):**
 
 ```lm2
-image\gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
+image.gpu\sokol\scb_dispatch_indirect(input_cb input_buf input_offset)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1435) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55252)
@@ -2636,7 +2636,7 @@ SOKOL_CMDBUF_API_DECL void scb_draw ( scb_cmdbuf cb , int base_element , int num
 **Call shape [`scb_draw`](../image.lm2#L55164):**
 
 ```lm2
-image\gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
+image.gpu\sokol\scb_draw(input_cb input_base_element input_num_elements input_num_instances)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1395) · [LMX adapter: image.lm2:55155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55155)
@@ -2671,7 +2671,7 @@ SOKOL_CMDBUF_API_DECL void scb_draw_ex ( scb_cmdbuf cb , int base_element , int 
 **Call shape [`scb_draw_ex`](../image.lm2#L55193):**
 
 ```lm2
-image\gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
+image.gpu\sokol\scb_draw_ex(input_cb input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1405) · [LMX adapter: image.lm2:55182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55182)
@@ -2703,7 +2703,7 @@ SOKOL_CMDBUF_API_DECL void scb_draw_indirect ( scb_cmdbuf cb , sg_buffer buf , i
 **Call shape [`scb_draw_indirect`](../image.lm2#L55269):**
 
 ```lm2
-image\gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
+image.gpu\sokol\scb_draw_indirect(input_cb input_buf input_offset)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1415) · [LMX adapter: image.lm2:55252](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55252)
@@ -2735,7 +2735,7 @@ SOKOL_CMDBUF_API_DECL scb_cmdbuf scb_make_cmdbuf ( const scb_cmdbuf_desc * desc 
 **Call shape [`scb_make_cmdbuf`](../image.lm2#L56480):**
 
 ```lm2
-image\gpu\sokol\scb_make_cmdbuf(input_desc)
+image.gpu\sokol\scb_make_cmdbuf(input_desc)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1270) · [LMX adapter: image.lm2:56474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56474)
@@ -2767,7 +2767,7 @@ SOKOL_CMDBUF_API_DECL scb_cmdbuf_info scb_query_cmdbuf_info ( scb_cmdbuf cb )
 **Call shape [`scb_query_cmdbuf_info`](../image.lm2#L56911):**
 
 ```lm2
-image\gpu\sokol\scb_query_cmdbuf_info(input_cb)
+image.gpu\sokol\scb_query_cmdbuf_info(input_cb)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1305) · [LMX adapter: image.lm2:56905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56905)
@@ -2799,7 +2799,7 @@ SOKOL_CMDBUF_API_DECL scb_resource_state scb_query_cmdbuf_state ( scb_cmdbuf cb 
 **Call shape [`scb_query_cmdbuf_state`](../image.lm2#L56921):**
 
 ```lm2
-image\gpu\sokol\scb_query_cmdbuf_state(input_cb)
+image.gpu\sokol\scb_query_cmdbuf_state(input_cb)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1299) · [LMX adapter: image.lm2:56915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56915)
@@ -2829,7 +2829,7 @@ SOKOL_CMDBUF_API_DECL void scb_reset ( scb_cmdbuf cb )
 **Call shape [`scb_reset`](../image.lm2#L56936):**
 
 ```lm2
-image\gpu\sokol\scb_reset(input_cb)
+image.gpu\sokol\scb_reset(input_cb)
 ```
 
 <a id="worked-capi_f70805c15cb5d53d"></a>
@@ -2839,7 +2839,7 @@ Call `scb_reset` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    image\gpu\sokol\scb_reset(cb)
+    image.gpu\sokol\scb_reset(cb)
     settingsChanged := 0
 ```
 
@@ -2872,7 +2872,7 @@ SOKOL_CMDBUF_API_DECL void scb_setup ( const scb_desc * desc )
 **Call shape [`scb_setup`](../image.lm2#L56490):**
 
 ```lm2
-image\gpu\sokol\scb_setup(input_desc)
+image.gpu\sokol\scb_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1254) · [LMX adapter: image.lm2:56485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56485)
@@ -2900,7 +2900,7 @@ SOKOL_CMDBUF_API_DECL void scb_shutdown ( void )
 **Call shape [`scb_shutdown`](../image.lm2#L56227):**
 
 ```lm2
-image\gpu\sokol\scb_shutdown()
+image.gpu\sokol\scb_shutdown()
 ```
 
 **Implementation in header:** [sokol_cmdbuf.h:1263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_cmdbuf.h&lang=en#line-1263) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -2930,7 +2930,7 @@ SOKOL_CMDBUF_API_DECL void scb_submit ( scb_cmdbuf cb )
 **Call shape [`scb_submit`](../image.lm2#L56942):**
 
 ```lm2
-image\gpu\sokol\scb_submit(input_cb)
+image.gpu\sokol\scb_submit(input_cb)
 ```
 
 <a id="worked-capi_9473501d55c3ffb2"></a>
@@ -2940,7 +2940,7 @@ Count calls to `scb_submit` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\scb_submit(cb)
+    image.gpu\sokol\scb_submit(cb)
     calls += 1
 ```
 
@@ -2974,7 +2974,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_canvas ( float w , float h )
 **Call shape [`sdtx_canvas`](../image.lm2#L54365):**
 
 ```lm2
-image\gpu\sokol\sdtx_canvas(input_w input_h)
+image.gpu\sokol\sdtx_canvas(input_w input_h)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4522) · [LMX adapter: image.lm2:54359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54359)
@@ -3002,7 +3002,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color1i ( uint32_t rgba )
 **Call shape [`sdtx_color1i`](../image.lm2#L57781):**
 
 ```lm2
-image\gpu\sokol\sdtx_color1i(input_rgba)
+image.gpu\sokol\sdtx_color1i(input_rgba)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4649) · [LMX adapter: image.lm2:57777](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57777)
@@ -3034,7 +3034,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3b ( uint8_t r , uint8_t g , uint8_t b )
 **Call shape [`sdtx_color3b`](../image.lm2#L57862):**
 
 ```lm2
-image\gpu\sokol\sdtx_color3b(input_r input_g input_b)
+image.gpu\sokol\sdtx_color3b(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4617) · [LMX adapter: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57855)
@@ -3064,7 +3064,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color3f ( float r , float g , float b )
 **Call shape [`sdtx_color3f`](../image.lm2#L54297):**
 
 ```lm2
-image\gpu\sokol\sdtx_color3f(input_r input_g input_b)
+image.gpu\sokol\sdtx_color3f(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4625) · [LMX adapter: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54291)
@@ -3095,7 +3095,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4b ( uint8_t r , uint8_t g , uint8_t b ,
 **Call shape [`sdtx_color4b`](../image.lm2#L57912):**
 
 ```lm2
-image\gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
+image.gpu\sokol\sdtx_color4b(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4633) · [LMX adapter: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57905)
@@ -3126,7 +3126,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_color4f ( float r , float g , float b , float
 **Call shape [`sdtx_color4f`](../image.lm2#L54328):**
 
 ```lm2
-image\gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
+image.gpu\sokol\sdtx_color4f(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4641) · [LMX adapter: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54321)
@@ -3154,7 +3154,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw ( sdtx_context ctx )
 **Call shape [`sdtx_context_draw`](../image.lm2#L56951):**
 
 ```lm2
-image\gpu\sokol\sdtx_context_draw(input_ctx)
+image.gpu\sokol\sdtx_context_draw(input_ctx)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4731) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56947)
@@ -3183,7 +3183,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_context_draw_layer ( sdtx_context ctx , int l
 **Call shape [`sdtx_context_draw_layer`](../image.lm2#L55292):**
 
 ```lm2
-image\gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
+image.gpu\sokol\sdtx_context_draw_layer(input_ctx input_layer_id)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4747) · [LMX adapter: image.lm2:55286](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55286)
@@ -3209,7 +3209,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_crlf ( void )
 **Call shape [`sdtx_crlf`](../image.lm2#L56232):**
 
 ```lm2
-image\gpu\sokol\sdtx_crlf()
+image.gpu\sokol\sdtx_crlf()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4608) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -3237,7 +3237,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_default_context ( void )
 **Call shape [`sdtx_default_context`](../image.lm2#L55962):**
 
 ```lm2
-image\gpu\sokol\sdtx_default_context()
+image.gpu\sokol\sdtx_default_context()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4501) · [LMX adapter: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55957)
@@ -3265,7 +3265,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_destroy_context ( sdtx_context ctx )
 **Call shape [`sdtx_destroy_context`](../image.lm2#L56956):**
 
 ```lm2
-image\gpu\sokol\sdtx_destroy_context(input_ctx)
+image.gpu\sokol\sdtx_destroy_context(input_ctx)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4473) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56947)
@@ -3293,7 +3293,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw ( void )
 **Call shape [`sdtx_draw`](../image.lm2#L56238):**
 
 ```lm2
-image\gpu\sokol\sdtx_draw()
+image.gpu\sokol\sdtx_draw()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4723) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -3321,7 +3321,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_draw_layer ( int layer_id )
 **Call shape [`sdtx_draw_layer`](../image.lm2#L54634):**
 
 ```lm2
-image\gpu\sokol\sdtx_draw_layer(input_layer_id)
+image.gpu\sokol\sdtx_draw_layer(input_layer_id)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4739) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
@@ -3351,7 +3351,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_font ( int font_index )
 **Call shape [`sdtx_font`](../image.lm2#L54594):**
 
 ```lm2
-image\gpu\sokol\sdtx_font(input_font_index)
+image.gpu\sokol\sdtx_font(input_font_index)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4513) · [LMX adapter: image.lm2:54589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54589)
@@ -3379,7 +3379,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_c64 ( void )
 **Call shape [`sdtx_font_c64`](../image.lm2#L55975):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_c64()
+image.gpu\sokol\sdtx_font_c64()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4451) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3407,7 +3407,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_cpc ( void )
 **Call shape [`sdtx_font_cpc`](../image.lm2#L55980):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_cpc()
+image.gpu\sokol\sdtx_font_cpc()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4446) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3437,7 +3437,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc853 ( void )
 **Call shape [`sdtx_font_kc853`](../image.lm2#L55986):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_kc853()
+image.gpu\sokol\sdtx_font_kc853()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4431) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3465,7 +3465,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_kc854 ( void )
 **Call shape [`sdtx_font_kc854`](../image.lm2#L55991):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_kc854()
+image.gpu\sokol\sdtx_font_kc854()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4436) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3493,7 +3493,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_oric ( void )
 **Call shape [`sdtx_font_oric`](../image.lm2#L55996):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_oric()
+image.gpu\sokol\sdtx_font_oric()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4456) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3521,7 +3521,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_font_desc_t sdtx_font_z1013 ( void )
 **Call shape [`sdtx_font_z1013`](../image.lm2#L56001):**
 
 ```lm2
-image\gpu\sokol\sdtx_font_z1013()
+image.gpu\sokol\sdtx_font_z1013()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4441) · [LMX adapter: image.lm2:55970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55970)
@@ -3551,7 +3551,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_range sdtx_get_cleared_fmt_buffer ( void )
 **Call shape [`sdtx_get_cleared_fmt_buffer`](../image.lm2#L56010):**
 
 ```lm2
-image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
+image.gpu\sokol\sdtx_get_cleared_fmt_buffer()
 ```
 
 <a id="worked-capi_f5daf4dc9ed8cedf"></a>
@@ -3561,9 +3561,9 @@ Collect the inputs of `sdtx_get_cleared_fmt_buffer` in one method description.
 
 ```lm2
 ReadSdtxGetClearedFmtBuffer:
-    return: image\gpu\sokol\sdtx_range
+    return: image.gpu\sokol\sdtx_range
     run:
-        return: image\gpu\sokol\sdtx_get_cleared_fmt_buffer()
+        return: image.gpu\sokol\sdtx_get_cleared_fmt_buffer()
 ```
 
 Calling `run` yields a `sdtx_range` value that another method of the same input type can receive.
@@ -3593,7 +3593,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_get_context ( void )
 **Call shape [`sdtx_get_context`](../image.lm2#L55967):**
 
 ```lm2
-image\gpu\sokol\sdtx_get_context()
+image.gpu\sokol\sdtx_get_context()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4496) · [LMX adapter: image.lm2:55957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55957)
@@ -3621,7 +3621,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_home ( void )
 **Call shape [`sdtx_home`](../image.lm2#L56244):**
 
 ```lm2
-image\gpu\sokol\sdtx_home()
+image.gpu\sokol\sdtx_home()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4549) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -3651,7 +3651,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_layer ( int layer_id )
 **Call shape [`sdtx_layer`](../image.lm2#L54640):**
 
 ```lm2
-image\gpu\sokol\sdtx_layer(input_layer_id)
+image.gpu\sokol\sdtx_layer(input_layer_id)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4505) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
@@ -3683,7 +3683,7 @@ SOKOL_DEBUGTEXT_API_DECL sdtx_context sdtx_make_context ( const sdtx_context_des
 **Call shape [`sdtx_make_context`](../image.lm2#L56502):**
 
 ```lm2
-image\gpu\sokol\sdtx_make_context(input_desc)
+image.gpu\sokol\sdtx_make_context(input_desc)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4461) · [LMX adapter: image.lm2:56495](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56495)
@@ -3712,7 +3712,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move ( float dx , float dy )
 **Call shape [`sdtx_move`](../image.lm2#L54201):**
 
 ```lm2
-image\gpu\sokol\sdtx_move(input_dx input_dy)
+image.gpu\sokol\sdtx_move(input_dx input_dy)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4583) · [LMX adapter: image.lm2:54196](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54196)
@@ -3740,7 +3740,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_x ( float dx )
 **Call shape [`sdtx_move_x`](../image.lm2#L54209):**
 
 ```lm2
-image\gpu\sokol\sdtx_move_x(input_dx)
+image.gpu\sokol\sdtx_move_x(input_dx)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4592) · [LMX adapter: image.lm2:54205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54205)
@@ -3768,7 +3768,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_move_y ( float dy )
 **Call shape [`sdtx_move_y`](../image.lm2#L54217):**
 
 ```lm2
-image\gpu\sokol\sdtx_move_y(input_dy)
+image.gpu\sokol\sdtx_move_y(input_dy)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4600) · [LMX adapter: image.lm2:54213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54213)
@@ -3799,7 +3799,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_origin ( float x , float y )
 **Call shape [`sdtx_origin`](../image.lm2#L54383):**
 
 ```lm2
-image\gpu\sokol\sdtx_origin(input_x input_y)
+image.gpu\sokol\sdtx_origin(input_x input_y)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4540) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54377)
@@ -3828,7 +3828,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos ( float x , float y )
 **Call shape [`sdtx_pos`](../image.lm2#L54389):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos(input_x input_y)
+image.gpu\sokol\sdtx_pos(input_x input_y)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4558](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4558) · [LMX adapter: image.lm2:54377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54377)
@@ -3856,7 +3856,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_x ( float x )
 **Call shape [`sdtx_pos_x`](../image.lm2#L54373):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos_x(input_x)
+image.gpu\sokol\sdtx_pos_x(input_x)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4567) · [LMX adapter: image.lm2:54369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54369)
@@ -3884,7 +3884,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_pos_y ( float y )
 **Call shape [`sdtx_pos_y`](../image.lm2#L54562):**
 
 ```lm2
-image\gpu\sokol\sdtx_pos_y(input_y)
+image.gpu\sokol\sdtx_pos_y(input_y)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4575) · [LMX adapter: image.lm2:54558](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54558)
@@ -3943,7 +3943,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putc ( char c )
 **Call shape [`sdtx_putc`](../image.lm2#L54045):**
 
 ```lm2
-image\gpu\sokol\sdtx_putc(input_c)
+image.gpu\sokol\sdtx_putc(input_c)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4657) · [LMX adapter: image.lm2:54040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54040)
@@ -3972,7 +3972,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_putr ( const char * str , int len )
 **Call shape [`sdtx_putr`](../image.lm2#L54671):**
 
 ```lm2
-image\gpu\sokol\sdtx_putr(input_str input_len)
+image.gpu\sokol\sdtx_putr(input_str input_len)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4676) · [LMX adapter: image.lm2:54665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54665)
@@ -4000,7 +4000,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_puts ( const char * str )
 **Call shape [`sdtx_puts`](../image.lm2#L54132):**
 
 ```lm2
-image\gpu\sokol\sdtx_puts(input_str)
+image.gpu\sokol\sdtx_puts(input_str)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4665) · [LMX adapter: image.lm2:54116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
@@ -4028,7 +4028,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_set_context ( sdtx_context ctx )
 **Call shape [`sdtx_set_context`](../image.lm2#L56961):**
 
 ```lm2
-image\gpu\sokol\sdtx_set_context(input_ctx)
+image.gpu\sokol\sdtx_set_context(input_ctx)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4485) · [LMX adapter: image.lm2:56947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56947)
@@ -4058,7 +4058,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_setup ( const sdtx_desc_t * desc )
 **Call shape [`sdtx_setup`](../image.lm2#L56512):**
 
 ```lm2
-image\gpu\sokol\sdtx_setup(input_desc)
+image.gpu\sokol\sdtx_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4408) · [LMX adapter: image.lm2:56507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56507)
@@ -4084,7 +4084,7 @@ SOKOL_DEBUGTEXT_API_DECL void sdtx_shutdown ( void )
 **Call shape [`sdtx_shutdown`](../image.lm2#L56249):**
 
 ```lm2
-image\gpu\sokol\sdtx_shutdown()
+image.gpu\sokol\sdtx_shutdown()
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4420) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -4115,7 +4115,7 @@ SOKOL_DEBUGTEXT_API_DECL int sdtx_vprintf ( const char * fmt , va_list args )
 **Call shape [`sdtx_vprintf`](../image.lm2#L54705):**
 
 ```lm2
-image\gpu\sokol\sdtx_vprintf(input_fmt input_args)
+image.gpu\sokol\sdtx_vprintf(input_fmt input_args)
 ```
 
 **Implementation in header:** [sokol_debugtext.h:4690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_debugtext.h&lang=en#line-4690) · [LMX adapter: image.lm2:54698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54698)
@@ -4145,7 +4145,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_destroy_framebuffer ( sfb_framebuffer fb )
 **Call shape [`sfb_destroy_framebuffer`](../image.lm2#L57001):**
 
 ```lm2
-image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
+image.gpu\sokol\sfb_destroy_framebuffer(input_fb)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5539) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56996)
@@ -4177,7 +4177,7 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer sfb_make_framebuffer ( const sfb_fram
 **Call shape [`sfb_make_framebuffer`](../image.lm2#L56533):**
 
 ```lm2
-image\gpu\sokol\sfb_make_framebuffer(input_desc)
+image.gpu\sokol\sfb_make_framebuffer(input_desc)
 ```
 
 <a id="worked-capi_4bb429fb25b09e58"></a>
@@ -4187,10 +4187,10 @@ Collect the inputs of `sfb_make_framebuffer` in one method description.
 
 ```lm2
 ReadSfbMakeFramebuffer:
-    const: desc :@image\gpu\sokol\sfb_framebuffer_desc
-    return: image\gpu\sokol\sfb_framebuffer
+    const: desc :@image.gpu\sokol\sfb_framebuffer_desc
+    return: image.gpu\sokol\sfb_framebuffer
     run:
-        return: image\gpu\sokol\sfb_make_framebuffer(desc)
+        return: image.gpu\sokol\sfb_make_framebuffer(desc)
 ```
 
 Calling `run` yields a `sfb_framebuffer` value that another method of the same input type can receive.
@@ -4224,7 +4224,7 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_desc sfb_query_framebuffer_desc ( sfb
 **Call shape [`sfb_query_framebuffer_desc`](../image.lm2#L56972):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_desc(input_fb)
+image.gpu\sokol\sfb_query_framebuffer_desc(input_fb)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5594) · [LMX adapter: image.lm2:56966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56966)
@@ -4256,7 +4256,7 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_framebuffer_info sfb_query_framebuffer_info ( sfb
 **Call shape [`sfb_query_framebuffer_info`](../image.lm2#L56982):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_info(input_fb)
+image.gpu\sokol\sfb_query_framebuffer_info(input_fb)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5560) · [LMX adapter: image.lm2:56976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56976)
@@ -4288,7 +4288,7 @@ SOKOL_FRAMEBUFFER_API_DECL sfb_resource_state sfb_query_framebuffer_state ( sfb_
 **Call shape [`sfb_query_framebuffer_state`](../image.lm2#L56992):**
 
 ```lm2
-image\gpu\sokol\sfb_query_framebuffer_state(input_fb)
+image.gpu\sokol\sfb_query_framebuffer_state(input_fb)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5554) · [LMX adapter: image.lm2:56986](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56986)
@@ -4318,7 +4318,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_render ( sfb_framebuffer fb )
 **Call shape [`sfb_render`](../image.lm2#L57007):**
 
 ```lm2
-image\gpu\sokol\sfb_render(input_fb)
+image.gpu\sokol\sfb_render(input_fb)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5708) · [LMX adapter: image.lm2:56996](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56996)
@@ -4349,7 +4349,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_render_ex ( sfb_framebuffer fb , const sfb_r
 **Call shape [`sfb_render_ex`](../image.lm2#L55305):**
 
 ```lm2
-image\gpu\sokol\sfb_render_ex(input_fb input_desc)
+image.gpu\sokol\sfb_render_ex(input_fb input_desc)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5714) · [LMX adapter: image.lm2:55297](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55297)
@@ -4382,7 +4382,7 @@ SOKOL_FRAMEBUFFER_API_DECL bool sfb_resize ( sfb_framebuffer fb , const sfb_resi
 **Call shape [`sfb_resize`](../image.lm2#L55318):**
 
 ```lm2
-image\gpu\sokol\sfb_resize(input_fb input_desc)
+image.gpu\sokol\sfb_resize(input_fb input_desc)
 ```
 
 <a id="worked-capi_52e8da7ad0fd667e"></a>
@@ -4392,7 +4392,7 @@ Record the answer from `sfb_resize` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sfb_resize(fb desc)
+flag :native_bool image.gpu\sokol\sfb_resize(fb desc)
 if: flag
     matches += 1
 ```
@@ -4426,7 +4426,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_setup ( const sfb_desc * desc )
 **Call shape [`sfb_setup`](../image.lm2#L56522):**
 
 ```lm2
-image\gpu\sokol\sfb_setup(input_desc)
+image.gpu\sokol\sfb_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5506) · [LMX adapter: image.lm2:56517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56517)
@@ -4454,7 +4454,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_shutdown ( void )
 **Call shape [`sfb_shutdown`](../image.lm2#L56255):**
 
 ```lm2
-image\gpu\sokol\sfb_shutdown()
+image.gpu\sokol\sfb_shutdown()
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5517) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -4485,7 +4485,7 @@ SOKOL_FRAMEBUFFER_API_DECL void sfb_update ( sfb_framebuffer fb , const sfb_upda
 **Call shape [`sfb_update`](../image.lm2#L55330):**
 
 ```lm2
-image\gpu\sokol\sfb_update(input_fb input_desc)
+image.gpu\sokol\sfb_update(input_fb input_desc)
 ```
 
 **Implementation in header:** [sokol_framebuffer.h:5648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5648) · [LMX adapter: image.lm2:55323](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55323)
@@ -4516,7 +4516,7 @@ SOKOL_FETCH_API_DECL void sfetch_bind_buffer ( sfetch_handle_t h , sfetch_range_
 **Call shape [`sfetch_bind_buffer`](../image.lm2#L55343):**
 
 ```lm2
-image\gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
+image.gpu\sokol\sfetch_bind_buffer(input_h input_buffer)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2748) · [LMX adapter: image.lm2:55335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55335)
@@ -4546,7 +4546,7 @@ SOKOL_FETCH_API_DECL void sfetch_cancel ( sfetch_handle_t h )
 **Call shape [`sfetch_cancel`](../image.lm2#L57038):**
 
 ```lm2
-image\gpu\sokol\sfetch_cancel(input_h)
+image.gpu\sokol\sfetch_cancel(input_h)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2795) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57033)
@@ -4576,7 +4576,7 @@ SOKOL_FETCH_API_DECL void sfetch_continue ( sfetch_handle_t h )
 **Call shape [`sfetch_continue`](../image.lm2#L57044):**
 
 ```lm2
-image\gpu\sokol\sfetch_continue(input_h)
+image.gpu\sokol\sfetch_continue(input_h)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2785) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57033)
@@ -4606,7 +4606,7 @@ SOKOL_FETCH_API_DECL sfetch_desc_t sfetch_desc ( void )
 **Call shape [`sfetch_desc`](../image.lm2#L56019):**
 
 ```lm2
-image\gpu\sokol\sfetch_desc()
+image.gpu\sokol\sfetch_desc()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2679) · [LMX adapter: image.lm2:56013](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56013)
@@ -4634,7 +4634,7 @@ SOKOL_FETCH_API_DECL void sfetch_dowork ( void )
 **Call shape [`sfetch_dowork`](../image.lm2#L56261):**
 
 ```lm2
-image\gpu\sokol\sfetch_dowork()
+image.gpu\sokol\sfetch_dowork()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2729) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -4666,7 +4666,7 @@ SOKOL_FETCH_API_DECL bool sfetch_handle_valid ( sfetch_handle_t h )
 **Call shape [`sfetch_handle_valid`](../image.lm2#L57018):**
 
 ```lm2
-image\gpu\sokol\sfetch_handle_valid(input_h)
+image.gpu\sokol\sfetch_handle_valid(input_h)
 ```
 
 <a id="worked-capi_a423a31cacd78c04"></a>
@@ -4676,7 +4676,7 @@ Record the answer from `sfetch_handle_valid` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sfetch_handle_valid(h)
+flag :native_bool image.gpu\sokol\sfetch_handle_valid(h)
 if: flag
     matches += 1
 ```
@@ -4710,7 +4710,7 @@ SOKOL_FETCH_API_DECL int sfetch_max_path ( void )
 **Call shape [`sfetch_max_path`](../image.lm2#L55810):**
 
 ```lm2
-image\gpu\sokol\sfetch_max_path()
+image.gpu\sokol\sfetch_max_path()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2689) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -4740,7 +4740,7 @@ SOKOL_FETCH_API_DECL int sfetch_max_userdata_bytes ( void )
 **Call shape [`sfetch_max_userdata_bytes`](../image.lm2#L55816):**
 
 ```lm2
-image\gpu\sokol\sfetch_max_userdata_bytes()
+image.gpu\sokol\sfetch_max_userdata_bytes()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2685) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -4770,7 +4770,7 @@ SOKOL_FETCH_API_DECL void sfetch_pause ( sfetch_handle_t h )
 **Call shape [`sfetch_pause`](../image.lm2#L57050):**
 
 ```lm2
-image\gpu\sokol\sfetch_pause(input_h)
+image.gpu\sokol\sfetch_pause(input_h)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2775) · [LMX adapter: image.lm2:57033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57033)
@@ -4802,7 +4802,7 @@ SOKOL_FETCH_API_DECL sfetch_handle_t sfetch_send ( const sfetch_request_t * requ
 **Call shape [`sfetch_send`](../image.lm2#L56555):**
 
 ```lm2
-image\gpu\sokol\sfetch_send(input_request)
+image.gpu\sokol\sfetch_send(input_request)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2703) · [LMX adapter: image.lm2:56549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56549)
@@ -4832,7 +4832,7 @@ SOKOL_FETCH_API_DECL void sfetch_setup ( const sfetch_desc_t * desc )
 **Call shape [`sfetch_setup`](../image.lm2#L56544):**
 
 ```lm2
-image\gpu\sokol\sfetch_setup(input_desc)
+image.gpu\sokol\sfetch_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2630) · [LMX adapter: image.lm2:56538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56538)
@@ -4860,7 +4860,7 @@ SOKOL_FETCH_API_DECL void sfetch_shutdown ( void )
 **Call shape [`sfetch_shutdown`](../image.lm2#L56267):**
 
 ```lm2
-image\gpu\sokol\sfetch_shutdown()
+image.gpu\sokol\sfetch_shutdown()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2658) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -4892,7 +4892,7 @@ SOKOL_FETCH_API_DECL void * sfetch_unbind_buffer ( sfetch_handle_t h )
 **Call shape [`sfetch_unbind_buffer`](../image.lm2#L57029):**
 
 ```lm2
-image\gpu\sokol\sfetch_unbind_buffer(input_h)
+image.gpu\sokol\sfetch_unbind_buffer(input_h)
 ```
 
 **Implementation in header:** [sokol_fetch.h:2760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2760) · [LMX adapter: image.lm2:57022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57022)
@@ -4922,7 +4922,7 @@ SOKOL_FETCH_API_DECL bool sfetch_valid ( void )
 **Call shape [`sfetch_valid`](../image.lm2#L55884):**
 
 ```lm2
-image\gpu\sokol\sfetch_valid()
+image.gpu\sokol\sfetch_valid()
 ```
 
 **Implementation in header:** [sokol_fetch.h:2674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_fetch.h&lang=en#line-2674) · [LMX adapter: image.lm2:55830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55830)
@@ -4952,7 +4952,7 @@ SOKOL_GFX_API_DECL bool sg_add_commit_listener ( sg_commit_listener listener )
 **Call shape [`sg_add_commit_listener`](../image.lm2#L57178):**
 
 ```lm2
-image\gpu\sokol\sg_add_commit_listener(input_listener)
+image.gpu\sokol\sg_add_commit_listener(input_listener)
 ```
 
 <a id="worked-capi_b1cea3acbd560b9f"></a>
@@ -4962,7 +4962,7 @@ Record the answer from `sg_add_commit_listener` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sg_add_commit_listener(listener)
+flag :native_bool image.gpu\sokol\sg_add_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -4996,7 +4996,7 @@ SOKOL_GFX_API_DECL sg_buffer sg_alloc_buffer ( void )
 **Call shape [`sg_alloc_buffer`](../image.lm2#L56043):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_buffer()
+image.gpu\sokol\sg_alloc_buffer()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28915) · [LMX adapter: image.lm2:56037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56037)
@@ -5024,7 +5024,7 @@ SOKOL_GFX_API_DECL sg_image sg_alloc_image ( void )
 **Call shape [`sg_alloc_image`](../image.lm2#L56076):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_image()
+image.gpu\sokol\sg_alloc_image()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28922) · [LMX adapter: image.lm2:56071](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56071)
@@ -5052,7 +5052,7 @@ SOKOL_GFX_API_DECL sg_pipeline sg_alloc_pipeline ( void )
 **Call shape [`sg_alloc_pipeline`](../image.lm2#L56100):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_pipeline()
+image.gpu\sokol\sg_alloc_pipeline()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28943) · [LMX adapter: image.lm2:56095](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56095)
@@ -5080,7 +5080,7 @@ SOKOL_GFX_API_DECL sg_sampler sg_alloc_sampler ( void )
 **Call shape [`sg_alloc_sampler`](../image.lm2#L56108):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_sampler()
+image.gpu\sokol\sg_alloc_sampler()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28929) · [LMX adapter: image.lm2:56103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56103)
@@ -5108,7 +5108,7 @@ SOKOL_GFX_API_DECL sg_shader sg_alloc_shader ( void )
 **Call shape [`sg_alloc_shader`](../image.lm2#L56116):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_shader()
+image.gpu\sokol\sg_alloc_shader()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28936) · [LMX adapter: image.lm2:56111](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56111)
@@ -5136,7 +5136,7 @@ SOKOL_GFX_API_DECL sg_view sg_alloc_view ( void )
 **Call shape [`sg_alloc_view`](../image.lm2#L56140):**
 
 ```lm2
-image\gpu\sokol\sg_alloc_view()
+image.gpu\sokol\sg_alloc_view()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28950) · [LMX adapter: image.lm2:56135](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56135)
@@ -5164,7 +5164,7 @@ SOKOL_GFX_API_DECL void sg_apply_bindings ( const sg_bindings * bindings )
 **Call shape [`sg_apply_bindings`](../image.lm2#L56564):**
 
 ```lm2
-image\gpu\sokol\sg_apply_bindings(input_bindings)
+image.gpu\sokol\sg_apply_bindings(input_bindings)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29628) · [LMX adapter: image.lm2:56560](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56560)
@@ -5192,7 +5192,7 @@ SOKOL_GFX_API_DECL void sg_apply_pipeline ( sg_pipeline pip )
 **Call shape [`sg_apply_pipeline`](../image.lm2#L57401):**
 
 ```lm2
-image\gpu\sokol\sg_apply_pipeline(input_pip)
+image.gpu\sokol\sg_apply_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29604) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -5224,7 +5224,7 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rect ( int x , int y , int width , int 
 **Call shape [`sg_apply_scissor_rect`](../image.lm2#L54981):**
 
 ```lm2
-image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29585) · [LMX adapter: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54972)
@@ -5256,7 +5256,7 @@ SOKOL_GFX_API_DECL void sg_apply_scissor_rectf ( float x , float y , float width
 **Call shape [`sg_apply_scissor_rectf`](../image.lm2#L54791):**
 
 ```lm2
-image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29600) · [LMX adapter: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54782)
@@ -5285,7 +5285,7 @@ SOKOL_GFX_API_DECL void sg_apply_uniforms ( int ub_slot , const sg_range * data 
 **Call shape [`sg_apply_uniforms`](../image.lm2#L55016):**
 
 ```lm2
-image\gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
+image.gpu\sokol\sg_apply_uniforms(input_ub_slot input_data)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29711) · [LMX adapter: image.lm2:55010](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55010)
@@ -5317,7 +5317,7 @@ SOKOL_GFX_API_DECL void sg_apply_viewport ( int x , int y , int width , int heig
 **Call shape [`sg_apply_viewport`](../image.lm2#L54990):**
 
 ```lm2
-image\gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\sg_apply_viewport(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29566) · [LMX adapter: image.lm2:54972](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54972)
@@ -5349,7 +5349,7 @@ SOKOL_GFX_API_DECL void sg_apply_viewportf ( float x , float y , float width , f
 **Call shape [`sg_apply_viewportf`](../image.lm2#L54800):**
 
 ```lm2
-image\gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
+image.gpu\sokol\sg_apply_viewportf(input_x input_y input_width input_height input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29581) · [LMX adapter: image.lm2:54782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54782)
@@ -5379,7 +5379,7 @@ SOKOL_GFX_API_DECL void sg_begin_pass ( const sg_pass * pass )
 **Call shape [`sg_begin_pass`](../image.lm2#L56655):**
 
 ```lm2
-image\gpu\sokol\sg_begin_pass(input_pass)
+image.gpu\sokol\sg_begin_pass(input_pass)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29521) · [LMX adapter: image.lm2:56650](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56650)
@@ -5411,7 +5411,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp ( const sg_color * color_a , const s
 **Call shape [`sg_color_lerp`](../image.lm2#L55041):**
 
 ```lm2
-image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
+image.gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
 ```
 
 **Implementation in header:** [sokol_color.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1114) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55033)
@@ -5443,7 +5443,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_lerp_precise ( const sg_color * color_a ,
 **Call shape [`sg_color_lerp_precise`](../image.lm2#L55048):**
 
 ```lm2
-image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
+image.gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
 ```
 
 **Implementation in header:** [sokol_color.h:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1126) · [LMX adapter: image.lm2:55033](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55033)
@@ -5474,7 +5474,7 @@ SOKOL_COLOR_API_DECL sg_color sg_color_multiply ( const sg_color * color , float
 **Call shape [`sg_color_multiply`](../image.lm2#L55028):**
 
 ```lm2
-image\gpu\sokol\sg_color_multiply(input_color input_scale)
+image.gpu\sokol\sg_color_multiply(input_color input_scale)
 ```
 
 **Implementation in header:** [sokol_color.h:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1138) · [LMX adapter: image.lm2:55021](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55021)
@@ -5500,7 +5500,7 @@ SOKOL_GFX_API_DECL void sg_commit ( void )
 **Call shape [`sg_commit`](../image.lm2#L56272):**
 
 ```lm2
-image\gpu\sokol\sg_commit()
+image.gpu\sokol\sg_commit()
 ```
 
 **Implementation in header:** [sokol_gfx.h:29857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29857) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -5528,7 +5528,7 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_buffer ( const sg_copy_buffer_to_buffe
 **Call shape [`sg_copy_buffer_to_buffer`](../image.lm2#L56595):**
 
 ```lm2
-image\gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
+image.gpu\sokol\sg_copy_buffer_to_buffer(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30002) · [LMX adapter: image.lm2:56590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56590)
@@ -5556,7 +5556,7 @@ SOKOL_GFX_API_DECL void sg_copy_buffer_to_image ( const sg_copy_buffer_to_image_
 **Call shape [`sg_copy_buffer_to_image`](../image.lm2#L56605):**
 
 ```lm2
-image\gpu\sokol\sg_copy_buffer_to_image(input_desc)
+image.gpu\sokol\sg_copy_buffer_to_image(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30031) · [LMX adapter: image.lm2:56600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56600)
@@ -5584,7 +5584,7 @@ SOKOL_GFX_API_DECL void sg_copy_image_to_image ( const sg_copy_image_to_image_de
 **Call shape [`sg_copy_image_to_image`](../image.lm2#L56615):**
 
 ```lm2
-image\gpu\sokol\sg_copy_image_to_image(input_desc)
+image.gpu\sokol\sg_copy_image_to_image(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30067) · [LMX adapter: image.lm2:56610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56610)
@@ -5614,7 +5614,7 @@ SOKOL_GFX_API_DECL const void * sg_d3d11_device ( void )
 **Call shape [`sg_d3d11_device`](../image.lm2#L55663):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_device()
+image.gpu\sokol\sg_d3d11_device()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30548) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -5644,7 +5644,7 @@ SOKOL_GFX_API_DECL const void * sg_d3d11_device_context ( void )
 **Call shape [`sg_d3d11_device_context`](../image.lm2#L55669):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_device_context()
+image.gpu\sokol\sg_d3d11_device_context()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30556) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -5676,7 +5676,7 @@ SOKOL_GFX_API_DECL sg_d3d11_buffer_info sg_d3d11_query_buffer_info ( sg_buffer b
 **Call shape [`sg_d3d11_query_buffer_info`](../image.lm2#L57090):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
+image.gpu\sokol\sg_d3d11_query_buffer_info(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30564) · [LMX adapter: image.lm2:57084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57084)
@@ -5708,7 +5708,7 @@ SOKOL_GFX_API_DECL sg_d3d11_image_info sg_d3d11_query_image_info ( sg_image img 
 **Call shape [`sg_d3d11_query_image_info`](../image.lm2#L57223):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_image_info(input_img)
+image.gpu\sokol\sg_d3d11_query_image_info(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30578) · [LMX adapter: image.lm2:57217](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57217)
@@ -5740,7 +5740,7 @@ SOKOL_GFX_API_DECL sg_d3d11_pipeline_info sg_d3d11_query_pipeline_info ( sg_pipe
 **Call shape [`sg_d3d11_query_pipeline_info`](../image.lm2#L57346):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
+image.gpu\sokol\sg_d3d11_query_pipeline_info(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30626) · [LMX adapter: image.lm2:57340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57340)
@@ -5772,7 +5772,7 @@ SOKOL_GFX_API_DECL sg_d3d11_sampler_info sg_d3d11_query_sampler_info ( sg_sample
 **Call shape [`sg_d3d11_query_sampler_info`](../image.lm2#L57442):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
+image.gpu\sokol\sg_d3d11_query_sampler_info(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30594) · [LMX adapter: image.lm2:57436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57436)
@@ -5804,7 +5804,7 @@ SOKOL_GFX_API_DECL sg_d3d11_shader_info sg_d3d11_query_shader_info ( sg_shader s
 **Call shape [`sg_d3d11_query_shader_info`](../image.lm2#L57533):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_shader_info(input_shd)
+image.gpu\sokol\sg_d3d11_query_shader_info(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30608) · [LMX adapter: image.lm2:57527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57527)
@@ -5836,7 +5836,7 @@ SOKOL_GFX_API_DECL sg_d3d11_view_info sg_d3d11_query_view_info ( sg_view view )
 **Call shape [`sg_d3d11_query_view_info`](../image.lm2#L57633):**
 
 ```lm2
-image\gpu\sokol\sg_d3d11_query_view_info(input_view)
+image.gpu\sokol\sg_d3d11_query_view_info(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30643) · [LMX adapter: image.lm2:57627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57627)
@@ -5864,7 +5864,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_buffer ( sg_buffer buf )
 **Call shape [`sg_dealloc_buffer`](../image.lm2#L57148):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_buffer(input_buf)
+image.gpu\sokol\sg_dealloc_buffer(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28957) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
@@ -5892,7 +5892,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_image ( sg_image img )
 **Call shape [`sg_dealloc_image`](../image.lm2#L57315):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_image(input_img)
+image.gpu\sokol\sg_dealloc_image(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28970) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -5920,7 +5920,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_pipeline ( sg_pipeline pip )
 **Call shape [`sg_dealloc_pipeline`](../image.lm2#L57406):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_pipeline(input_pip)
+image.gpu\sokol\sg_dealloc_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29009) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -5948,7 +5948,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_sampler ( sg_sampler smp )
 **Call shape [`sg_dealloc_sampler`](../image.lm2#L57507):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_sampler(input_smp)
+image.gpu\sokol\sg_dealloc_sampler(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28983) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -5976,7 +5976,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_shader ( sg_shader shd )
 **Call shape [`sg_dealloc_shader`](../image.lm2#L57598):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_shader(input_shd)
+image.gpu\sokol\sg_dealloc_shader(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28996) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
@@ -6004,7 +6004,7 @@ SOKOL_GFX_API_DECL void sg_dealloc_view ( sg_view view )
 **Call shape [`sg_dealloc_view`](../image.lm2#L57706):**
 
 ```lm2
-image\gpu\sokol\sg_dealloc_view(input_view)
+image.gpu\sokol\sg_dealloc_view(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29022) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57702)
@@ -6032,7 +6032,7 @@ SOKOL_GFX_API_DECL void sg_destroy_buffer ( sg_buffer buf )
 **Call shape [`sg_destroy_buffer`](../image.lm2#L57153):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_buffer(input_buf)
+image.gpu\sokol\sg_destroy_buffer(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29425) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
@@ -6060,7 +6060,7 @@ SOKOL_GFX_API_DECL void sg_destroy_image ( sg_image img )
 **Call shape [`sg_destroy_image`](../image.lm2#L57320):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_image(input_img)
+image.gpu\sokol\sg_destroy_image(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29441) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -6088,7 +6088,7 @@ SOKOL_GFX_API_DECL void sg_destroy_pipeline ( sg_pipeline pip )
 **Call shape [`sg_destroy_pipeline`](../image.lm2#L57411):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_pipeline(input_pip)
+image.gpu\sokol\sg_destroy_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29489) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -6116,7 +6116,7 @@ SOKOL_GFX_API_DECL void sg_destroy_sampler ( sg_sampler smp )
 **Call shape [`sg_destroy_sampler`](../image.lm2#L57512):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_sampler(input_smp)
+image.gpu\sokol\sg_destroy_sampler(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29457) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -6144,7 +6144,7 @@ SOKOL_GFX_API_DECL void sg_destroy_shader ( sg_shader shd )
 **Call shape [`sg_destroy_shader`](../image.lm2#L57603):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_shader(input_shd)
+image.gpu\sokol\sg_destroy_shader(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29473) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
@@ -6172,7 +6172,7 @@ SOKOL_GFX_API_DECL void sg_destroy_view ( sg_view view )
 **Call shape [`sg_destroy_view`](../image.lm2#L57711):**
 
 ```lm2
-image\gpu\sokol\sg_destroy_view(input_view)
+image.gpu\sokol\sg_destroy_view(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29505) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57702)
@@ -6198,7 +6198,7 @@ SOKOL_GFX_API_DECL void sg_disable_stats ( void )
 **Call shape [`sg_disable_stats`](../image.lm2#L56277):**
 
 ```lm2
-image\gpu\sokol\sg_disable_stats()
+image.gpu\sokol\sg_disable_stats()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30134) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6228,7 +6228,7 @@ SOKOL_GFX_API_DECL void sg_dispatch ( int num_groups_x , int num_groups_y , int 
 **Call shape [`sg_dispatch`](../image.lm2#L54660):**
 
 ```lm2
-image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
+image.gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29798) · [LMX adapter: image.lm2:54654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54654)
@@ -6257,7 +6257,7 @@ SOKOL_GFX_API_DECL void sg_dispatch_indirect ( sg_buffer buf , int offset )
 **Call shape [`sg_dispatch_indirect`](../image.lm2#L55354):**
 
 ```lm2
-image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
+image.gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
 ```
 
 <a id="worked-capi_a79e48141c6eb60e"></a>
@@ -6267,7 +6267,7 @@ Count calls to `sg_dispatch_indirect` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sg_dispatch_indirect(buf offset)
+    image.gpu\sokol\sg_dispatch_indirect(buf offset)
     calls += 1
 ```
 
@@ -6300,7 +6300,7 @@ SOKOL_GFX_API_DECL void sg_draw ( int base_element , int num_elements , int num_
 **Call shape [`sg_draw`](../image.lm2#L54585):**
 
 ```lm2
-image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
+image.gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29742) · [LMX adapter: image.lm2:54579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54579)
@@ -6332,7 +6332,7 @@ SOKOL_GFX_API_DECL void sg_draw_ex ( int base_element , int num_elements , int n
 **Call shape [`sg_draw_ex`](../image.lm2#L54575):**
 
 ```lm2
-image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
+image.gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29757) · [LMX adapter: image.lm2:54567](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54567)
@@ -6361,7 +6361,7 @@ SOKOL_GFX_API_DECL void sg_draw_indirect ( sg_buffer buf , int offset )
 **Call shape [`sg_draw_indirect`](../image.lm2#L55360):**
 
 ```lm2
-image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
+image.gpu\sokol\sg_draw_indirect(input_buf input_offset)
 ```
 
 <a id="worked-capi_9224b9376933d079"></a>
@@ -6371,7 +6371,7 @@ Count calls to `sg_draw_indirect` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sg_draw_indirect(buf offset)
+    image.gpu\sokol\sg_draw_indirect(buf offset)
     calls += 1
 ```
 
@@ -6402,7 +6402,7 @@ SOKOL_GFX_API_DECL void sg_enable_stats ( void )
 **Call shape [`sg_enable_stats`](../image.lm2#L56283):**
 
 ```lm2
-image\gpu\sokol\sg_enable_stats()
+image.gpu\sokol\sg_enable_stats()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30129) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6428,7 +6428,7 @@ SOKOL_GFX_API_DECL void sg_end_pass ( void )
 **Call shape [`sg_end_pass`](../image.lm2#L56288):**
 
 ```lm2
-image\gpu\sokol\sg_end_pass()
+image.gpu\sokol\sg_end_pass()
 ```
 
 **Implementation in header:** [sokol_gfx.h:29843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29843) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -6456,7 +6456,7 @@ SOKOL_GFX_API_DECL void sg_fail_buffer ( sg_buffer buf )
 **Call shape [`sg_fail_buffer`](../image.lm2#L57158):**
 
 ```lm2
-image\gpu\sokol\sg_fail_buffer(input_buf)
+image.gpu\sokol\sg_fail_buffer(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29215) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
@@ -6484,7 +6484,7 @@ SOKOL_GFX_API_DECL void sg_fail_image ( sg_image img )
 **Call shape [`sg_fail_image`](../image.lm2#L57325):**
 
 ```lm2
-image\gpu\sokol\sg_fail_image(input_img)
+image.gpu\sokol\sg_fail_image(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29228) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -6512,7 +6512,7 @@ SOKOL_GFX_API_DECL void sg_fail_pipeline ( sg_pipeline pip )
 **Call shape [`sg_fail_pipeline`](../image.lm2#L57416):**
 
 ```lm2
-image\gpu\sokol\sg_fail_pipeline(input_pip)
+image.gpu\sokol\sg_fail_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29267) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -6540,7 +6540,7 @@ SOKOL_GFX_API_DECL void sg_fail_sampler ( sg_sampler smp )
 **Call shape [`sg_fail_sampler`](../image.lm2#L57517):**
 
 ```lm2
-image\gpu\sokol\sg_fail_sampler(input_smp)
+image.gpu\sokol\sg_fail_sampler(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29241) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -6568,7 +6568,7 @@ SOKOL_GFX_API_DECL void sg_fail_shader ( sg_shader shd )
 **Call shape [`sg_fail_shader`](../image.lm2#L57608):**
 
 ```lm2
-image\gpu\sokol\sg_fail_shader(input_shd)
+image.gpu\sokol\sg_fail_shader(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29254) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
@@ -6596,7 +6596,7 @@ SOKOL_GFX_API_DECL void sg_fail_view ( sg_view view )
 **Call shape [`sg_fail_view`](../image.lm2#L57716):**
 
 ```lm2
-image\gpu\sokol\sg_fail_view(input_view)
+image.gpu\sokol\sg_fail_view(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29280) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57702)
@@ -6628,7 +6628,7 @@ SOKOL_GFX_API_DECL sg_gl_buffer_info sg_gl_query_buffer_info ( sg_buffer buf )
 **Call shape [`sg_gl_query_buffer_info`](../image.lm2#L57100):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_buffer_info(input_buf)
+image.gpu\sokol\sg_gl_query_buffer_info(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30937) · [LMX adapter: image.lm2:57094](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57094)
@@ -6660,7 +6660,7 @@ SOKOL_GFX_API_DECL sg_gl_image_info sg_gl_query_image_info ( sg_image img )
 **Call shape [`sg_gl_query_image_info`](../image.lm2#L57233):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_image_info(input_img)
+image.gpu\sokol\sg_gl_query_image_info(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30954) · [LMX adapter: image.lm2:57227](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57227)
@@ -6692,7 +6692,7 @@ SOKOL_GFX_API_DECL sg_gl_sampler_info sg_gl_query_sampler_info ( sg_sampler smp 
 **Call shape [`sg_gl_query_sampler_info`](../image.lm2#L57452):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_sampler_info(input_smp)
+image.gpu\sokol\sg_gl_query_sampler_info(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30972) · [LMX adapter: image.lm2:57446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57446)
@@ -6724,7 +6724,7 @@ SOKOL_GFX_API_DECL sg_gl_shader_info sg_gl_query_shader_info ( sg_shader shd )
 **Call shape [`sg_gl_query_shader_info`](../image.lm2#L57543):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_shader_info(input_shd)
+image.gpu\sokol\sg_gl_query_shader_info(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30986) · [LMX adapter: image.lm2:57537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57537)
@@ -6756,7 +6756,7 @@ SOKOL_GFX_API_DECL sg_gl_view_info sg_gl_query_view_info ( sg_view view )
 **Call shape [`sg_gl_query_view_info`](../image.lm2#L57643):**
 
 ```lm2
-image\gpu\sokol\sg_gl_query_view_info(input_view)
+image.gpu\sokol\sg_gl_query_view_info(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:31000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-31000) · [LMX adapter: image.lm2:57637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57637)
@@ -6785,7 +6785,7 @@ SOKOL_GFX_API_DECL void sg_init_buffer ( sg_buffer buf , const sg_buffer_desc * 
 **Call shape [`sg_init_buffer`](../image.lm2#L55371):**
 
 ```lm2
-image\gpu\sokol\sg_init_buffer(input_buf input_desc)
+image.gpu\sokol\sg_init_buffer(input_buf input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29035) · [LMX adapter: image.lm2:55365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55365)
@@ -6814,7 +6814,7 @@ SOKOL_GFX_API_DECL void sg_init_image ( sg_image img , const sg_image_desc * des
 **Call shape [`sg_init_image`](../image.lm2#L55382):**
 
 ```lm2
-image\gpu\sokol\sg_init_image(input_img input_desc)
+image.gpu\sokol\sg_init_image(input_img input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29051) · [LMX adapter: image.lm2:55376](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55376)
@@ -6843,7 +6843,7 @@ SOKOL_GFX_API_DECL void sg_init_pipeline ( sg_pipeline pip , const sg_pipeline_d
 **Call shape [`sg_init_pipeline`](../image.lm2#L55393):**
 
 ```lm2
-image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
+image.gpu\sokol\sg_init_pipeline(input_pip input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29099) · [LMX adapter: image.lm2:55387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55387)
@@ -6872,7 +6872,7 @@ SOKOL_GFX_API_DECL void sg_init_sampler ( sg_sampler smg , const sg_sampler_desc
 **Call shape [`sg_init_sampler`](../image.lm2#L55431):**
 
 ```lm2
-image\gpu\sokol\sg_init_sampler(input_smg input_desc)
+image.gpu\sokol\sg_init_sampler(input_smg input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29067) · [LMX adapter: image.lm2:55425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55425)
@@ -6901,7 +6901,7 @@ SOKOL_GFX_API_DECL void sg_init_shader ( sg_shader shd , const sg_shader_desc * 
 **Call shape [`sg_init_shader`](../image.lm2#L55442):**
 
 ```lm2
-image\gpu\sokol\sg_init_shader(input_shd input_desc)
+image.gpu\sokol\sg_init_shader(input_shd input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29083) · [LMX adapter: image.lm2:55436](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55436)
@@ -6930,7 +6930,7 @@ SOKOL_GFX_API_DECL void sg_init_view ( sg_view view , const sg_view_desc * desc 
 **Call shape [`sg_init_view`](../image.lm2#L55453):**
 
 ```lm2
-image\gpu\sokol\sg_init_view(input_view input_desc)
+image.gpu\sokol\sg_init_view(input_view input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29115) · [LMX adapter: image.lm2:55447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55447)
@@ -6960,7 +6960,7 @@ SOKOL_GFX_API_DECL sg_trace_hooks sg_install_trace_hooks ( const sg_trace_hooks 
 **Call shape [`sg_install_trace_hooks`](../image.lm2#L56732):**
 
 ```lm2
-image\gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
+image.gpu\sokol\sg_install_trace_hooks(input_trace_hooks)
 ```
 
 <a id="worked-capi_fc707a7d40365aa3"></a>
@@ -6970,10 +6970,10 @@ Collect the inputs of `sg_install_trace_hooks` in one method description.
 
 ```lm2
 ReadSgInstallTraceHooks:
-    const: trace_hooks :@image\gpu\sokol\sg_trace_hooks
-    return: image\gpu\sokol\sg_trace_hooks
+    const: trace_hooks :@image.gpu\sokol\sg_trace_hooks
+    return: image.gpu\sokol\sg_trace_hooks
     run:
-        return: image\gpu\sokol\sg_install_trace_hooks(trace_hooks)
+        return: image.gpu\sokol\sg_install_trace_hooks(trace_hooks)
 ```
 
 Calling `run` yields a `sg_trace_hooks` value that another method of the same input type can receive.
@@ -7003,7 +7003,7 @@ SOKOL_GFX_API_DECL bool sg_isvalid ( void )
 **Call shape [`sg_isvalid`](../image.lm2#L55889):**
 
 ```lm2
-image\gpu\sokol\sg_isvalid()
+image.gpu\sokol\sg_isvalid()
 ```
 
 <a id="worked-capi_5ba9f62d7d2ec7ef"></a>
@@ -7013,7 +7013,7 @@ Record the answer from `sg_isvalid` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sg_isvalid()
+flag :native_bool image.gpu\sokol\sg_isvalid()
 if: flag
     matches += 1
 ```
@@ -7049,7 +7049,7 @@ SOKOL_GFX_API_DECL sg_buffer sg_make_buffer ( const sg_buffer_desc * desc )
 **Call shape [`sg_make_buffer`](../image.lm2#L56575):**
 
 ```lm2
-image\gpu\sokol\sg_make_buffer(input_desc)
+image.gpu\sokol\sg_make_buffer(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29335) · [LMX adapter: image.lm2:56569](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56569)
@@ -7082,7 +7082,7 @@ inline sg_color sg_make_color ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 **Call shape [`sg_make_color`](../image.lm2#L57881):**
 
 ```lm2
-image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
+image.gpu\sokol\sg_make_color(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_color.h:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1043) · [LMX adapter: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57873)
@@ -7112,7 +7112,7 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_1i ( uint32_t rgba )
 **Call shape [`sg_make_color_1i`](../image.lm2#L57773):**
 
 ```lm2
-image\gpu\sokol\sg_make_color_1i(input_rgba)
+image.gpu\sokol\sg_make_color_1i(input_rgba)
 ```
 
 <a id="worked-capi_847faeaf4c70010c"></a>
@@ -7123,9 +7123,9 @@ Collect the inputs of `sg_make_color_1i` in one method description.
 ```lm2
 ReadSgMakeColor1i:
     rgba :uint32_t
-    return: image\gpu\sokol\sg_color
+    return: image.gpu\sokol\sg_color
     run:
-        return: image\gpu\sokol\sg_make_color_1i(rgba)
+        return: image.gpu\sokol\sg_make_color_1i(rgba)
 ```
 
 Calling `run` yields a `sg_color` value that another method of the same input type can receive.
@@ -7160,7 +7160,7 @@ SOKOL_COLOR_API_DECL sg_color sg_make_color_4b ( uint8_t r , uint8_t g , uint8_t
 **Call shape [`sg_make_color_4b`](../image.lm2#L57889):**
 
 ```lm2
-image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
+image.gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_color.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1096) · [LMX adapter: image.lm2:57873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57873)
@@ -7190,7 +7190,7 @@ SOKOL_GFX_API_DECL sg_image sg_make_image ( const sg_image_desc * desc )
 **Call shape [`sg_make_image`](../image.lm2#L56636):**
 
 ```lm2
-image\gpu\sokol\sg_make_image(input_desc)
+image.gpu\sokol\sg_make_image(input_desc)
 ```
 
 <a id="worked-capi_cce7d56c35ad349b"></a>
@@ -7200,10 +7200,10 @@ Collect the inputs of `sg_make_image` in one method description.
 
 ```lm2
 ReadSgMakeImage:
-    const: desc :@image\gpu\sokol\sg_image_desc
-    return: image\gpu\sokol\sg_image
+    const: desc :@image.gpu\sokol\sg_image_desc
+    return: image.gpu\sokol\sg_image
     run:
-        return: image\gpu\sokol\sg_make_image(desc)
+        return: image.gpu\sokol\sg_make_image(desc)
 ```
 
 Calling `run` yields a `sg_image` value that another method of the same input type can receive.
@@ -7235,7 +7235,7 @@ SOKOL_GFX_API_DECL sg_pipeline sg_make_pipeline ( const sg_pipeline_desc * desc 
 **Call shape [`sg_make_pipeline`](../image.lm2#L56665):**
 
 ```lm2
-image\gpu\sokol\sg_make_pipeline(input_desc)
+image.gpu\sokol\sg_make_pipeline(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29395) · [LMX adapter: image.lm2:56660](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56660)
@@ -7265,7 +7265,7 @@ SOKOL_GFX_API_DECL sg_sampler sg_make_sampler ( const sg_sampler_desc * desc )
 **Call shape [`sg_make_sampler`](../image.lm2#L56694):**
 
 ```lm2
-image\gpu\sokol\sg_make_sampler(input_desc)
+image.gpu\sokol\sg_make_sampler(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29365) · [LMX adapter: image.lm2:56689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56689)
@@ -7295,7 +7295,7 @@ SOKOL_GFX_API_DECL sg_shader sg_make_shader ( const sg_shader_desc * desc )
 **Call shape [`sg_make_shader`](../image.lm2#L56713):**
 
 ```lm2
-image\gpu\sokol\sg_make_shader(input_desc)
+image.gpu\sokol\sg_make_shader(input_desc)
 ```
 
 <a id="worked-capi_85ba67e1db2b469a"></a>
@@ -7305,10 +7305,10 @@ Collect the inputs of `sg_make_shader` in one method description.
 
 ```lm2
 ReadSgMakeShader:
-    const: desc :@image\gpu\sokol\sg_shader_desc
-    return: image\gpu\sokol\sg_shader
+    const: desc :@image.gpu\sokol\sg_shader_desc
+    return: image.gpu\sokol\sg_shader
     run:
-        return: image\gpu\sokol\sg_make_shader(desc)
+        return: image.gpu\sokol\sg_make_shader(desc)
 ```
 
 Calling `run` yields a `sg_shader` value that another method of the same input type can receive.
@@ -7340,7 +7340,7 @@ SOKOL_GFX_API_DECL sg_view sg_make_view ( const sg_view_desc * desc )
 **Call shape [`sg_make_view`](../image.lm2#L56742):**
 
 ```lm2
-image\gpu\sokol\sg_make_view(input_desc)
+image.gpu\sokol\sg_make_view(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29410) · [LMX adapter: image.lm2:56737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56737)
@@ -7370,7 +7370,7 @@ SOKOL_GFX_API_DECL const void * sg_mtl_command_queue ( void )
 **Call shape [`sg_mtl_command_queue`](../image.lm2#L55675):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_command_queue()
+image.gpu\sokol\sg_mtl_command_queue()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30696) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -7400,7 +7400,7 @@ SOKOL_GFX_API_DECL const void * sg_mtl_compute_command_encoder ( void )
 **Call shape [`sg_mtl_compute_command_encoder`](../image.lm2#L55681):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_compute_command_encoder()
+image.gpu\sokol\sg_mtl_compute_command_encoder()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30684) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -7430,7 +7430,7 @@ SOKOL_GFX_API_DECL const void * sg_mtl_device ( void )
 **Call shape [`sg_mtl_device`](../image.lm2#L55687):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_device()
+image.gpu\sokol\sg_mtl_device()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30660) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -7462,7 +7462,7 @@ SOKOL_GFX_API_DECL sg_mtl_buffer_info sg_mtl_query_buffer_info ( sg_buffer buf )
 **Call shape [`sg_mtl_query_buffer_info`](../image.lm2#L57110):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_buffer_info(input_buf)
+image.gpu\sokol\sg_mtl_query_buffer_info(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30708](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30708) · [LMX adapter: image.lm2:57104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57104)
@@ -7494,7 +7494,7 @@ SOKOL_GFX_API_DECL sg_mtl_image_info sg_mtl_query_image_info ( sg_image img )
 **Call shape [`sg_mtl_query_image_info`](../image.lm2#L57279):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_image_info(input_img)
+image.gpu\sokol\sg_mtl_query_image_info(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30727) · [LMX adapter: image.lm2:57273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57273)
@@ -7526,7 +7526,7 @@ SOKOL_GFX_API_DECL sg_mtl_pipeline_info sg_mtl_query_pipeline_info ( sg_pipeline
 **Call shape [`sg_mtl_query_pipeline_info`](../image.lm2#L57356):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
+image.gpu\sokol\sg_mtl_query_pipeline_info(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30791) · [LMX adapter: image.lm2:57350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57350)
@@ -7558,7 +7558,7 @@ SOKOL_GFX_API_DECL sg_mtl_sampler_info sg_mtl_query_sampler_info ( sg_sampler sm
 **Call shape [`sg_mtl_query_sampler_info`](../image.lm2#L57462):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_sampler_info(input_smp)
+image.gpu\sokol\sg_mtl_query_sampler_info(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30746) · [LMX adapter: image.lm2:57456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57456)
@@ -7590,7 +7590,7 @@ SOKOL_GFX_API_DECL sg_mtl_shader_info sg_mtl_query_shader_info ( sg_shader shd )
 **Call shape [`sg_mtl_query_shader_info`](../image.lm2#L57553):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_query_shader_info(input_shd)
+image.gpu\sokol\sg_mtl_query_shader_info(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30762) · [LMX adapter: image.lm2:57547](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57547)
@@ -7620,7 +7620,7 @@ SOKOL_GFX_API_DECL const void * sg_mtl_render_command_encoder ( void )
 **Call shape [`sg_mtl_render_command_encoder`](../image.lm2#L55693):**
 
 ```lm2
-image\gpu\sokol\sg_mtl_render_command_encoder()
+image.gpu\sokol\sg_mtl_render_command_encoder()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30672) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -7646,7 +7646,7 @@ SOKOL_GFX_API_DECL void sg_pop_debug_group ( void )
 **Call shape [`sg_pop_debug_group`](../image.lm2#L56293):**
 
 ```lm2
-image\gpu\sokol\sg_pop_debug_group()
+image.gpu\sokol\sg_pop_debug_group()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30113) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -7674,7 +7674,7 @@ SOKOL_GFX_API_DECL void sg_push_debug_group ( const char * name )
 **Call shape [`sg_push_debug_group`](../image.lm2#L54112):**
 
 ```lm2
-image\gpu\sokol\sg_push_debug_group(input_name)
+image.gpu\sokol\sg_push_debug_group(input_name)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30106) · [LMX adapter: image.lm2:54108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54108)
@@ -7702,7 +7702,7 @@ SOKOL_GFX_API_DECL sg_backend sg_query_backend ( void )
 **Call shape [`sg_query_backend`](../image.lm2#L56034):**
 
 ```lm2
-image\gpu\sokol\sg_query_backend()
+image.gpu\sokol\sg_query_backend()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28827) · [LMX adapter: image.lm2:56022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56022)
@@ -7734,7 +7734,7 @@ SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_defaults ( const sg_buffer_des
 **Call shape [`sg_query_buffer_defaults`](../image.lm2#L56585):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_defaults(input_desc)
+image.gpu\sokol\sg_query_buffer_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30518) · [LMX adapter: image.lm2:56579](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56579)
@@ -7766,7 +7766,7 @@ SOKOL_GFX_API_DECL sg_buffer_desc sg_query_buffer_desc ( sg_buffer buf )
 **Call shape [`sg_query_buffer_desc`](../image.lm2#L57061):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_desc(input_buf)
+image.gpu\sokol\sg_query_buffer_desc(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30229) · [LMX adapter: image.lm2:57055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57055)
@@ -7798,7 +7798,7 @@ SOKOL_GFX_API_DECL sg_buffer_info sg_query_buffer_info ( sg_buffer buf )
 **Call shape [`sg_query_buffer_info`](../image.lm2#L57071):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_info(input_buf)
+image.gpu\sokol\sg_query_buffer_info(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30143) · [LMX adapter: image.lm2:57065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57065)
@@ -7830,7 +7830,7 @@ SOKOL_GFX_API_DECL size_t sg_query_buffer_size ( sg_buffer buf )
 **Call shape [`sg_query_buffer_size`](../image.lm2#L57140):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_size(input_buf)
+image.gpu\sokol\sg_query_buffer_size(input_buf)
 ```
 
 <a id="worked-capi_5c8f02a8b41b6479"></a>
@@ -7839,7 +7839,7 @@ image\gpu\sokol\sg_query_buffer_size(input_buf)
 Compare the result of `sg_query_buffer_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t image\gpu\sokol\sg_query_buffer_size(buf)
+measured :size_t image.gpu\sokol\sg_query_buffer_size(buf)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -7874,7 +7874,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_buffer_state ( sg_buffer buf )
 **Call shape [`sg_query_buffer_state`](../image.lm2#L57120):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_state(input_buf)
+image.gpu\sokol\sg_query_buffer_state(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29293) · [LMX adapter: image.lm2:57114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57114)
@@ -7904,7 +7904,7 @@ SOKOL_GFX_API_DECL sg_buffer_usage sg_query_buffer_usage ( sg_buffer buf )
 **Call shape [`sg_query_buffer_usage`](../image.lm2#L57080):**
 
 ```lm2
-image\gpu\sokol\sg_query_buffer_usage(input_buf)
+image.gpu\sokol\sg_query_buffer_usage(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30249) · [LMX adapter: image.lm2:57075](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57075)
@@ -7934,7 +7934,7 @@ SOKOL_GFX_API_DECL sg_desc sg_query_desc ( void )
 **Call shape [`sg_query_desc`](../image.lm2#L56052):**
 
 ```lm2
-image\gpu\sokol\sg_query_desc()
+image.gpu\sokol\sg_query_desc()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28822) · [LMX adapter: image.lm2:56046](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56046)
@@ -7962,7 +7962,7 @@ SOKOL_GFX_API_DECL sg_features sg_query_features ( void )
 **Call shape [`sg_query_features`](../image.lm2#L56068):**
 
 ```lm2
-image\gpu\sokol\sg_query_features()
+image.gpu\sokol\sg_query_features()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28832) · [LMX adapter: image.lm2:56063](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56063)
@@ -7992,7 +7992,7 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_defaults ( const sg_image_desc *
 **Call shape [`sg_query_image_defaults`](../image.lm2#L56645):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_defaults(input_desc)
+image.gpu\sokol\sg_query_image_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30523) · [LMX adapter: image.lm2:56640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56640)
@@ -8022,7 +8022,7 @@ SOKOL_GFX_API_DECL sg_image_desc sg_query_image_desc ( sg_image img )
 **Call shape [`sg_query_image_desc`](../image.lm2#L57242):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_desc(input_img)
+image.gpu\sokol\sg_query_image_desc(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30259) · [LMX adapter: image.lm2:57237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57237)
@@ -8052,7 +8052,7 @@ SOKOL_GFX_API_DECL int sg_query_image_height ( sg_image img )
 **Call shape [`sg_query_image_height`](../image.lm2#L57193):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_height(input_img)
+image.gpu\sokol\sg_query_image_height(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30294) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57188)
@@ -8082,7 +8082,7 @@ SOKOL_GFX_API_DECL sg_image_info sg_query_image_info ( sg_image img )
 **Call shape [`sg_query_image_info`](../image.lm2#L57251):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_info(input_img)
+image.gpu\sokol\sg_query_image_info(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30162) · [LMX adapter: image.lm2:57246](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57246)
@@ -8112,7 +8112,7 @@ SOKOL_GFX_API_DECL int sg_query_image_num_mipmaps ( sg_image img )
 **Call shape [`sg_query_image_num_mipmaps`](../image.lm2#L57198):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_num_mipmaps(input_img)
+image.gpu\sokol\sg_query_image_num_mipmaps(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30312) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57188)
@@ -8142,7 +8142,7 @@ SOKOL_GFX_API_DECL int sg_query_image_num_slices ( sg_image img )
 **Call shape [`sg_query_image_num_slices`](../image.lm2#L57203):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_num_slices(input_img)
+image.gpu\sokol\sg_query_image_num_slices(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30303) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57188)
@@ -8172,7 +8172,7 @@ SOKOL_GFX_API_DECL sg_pixel_format sg_query_image_pixelformat ( sg_image img )
 **Call shape [`sg_query_image_pixelformat`](../image.lm2#L57288):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_pixelformat(input_img)
+image.gpu\sokol\sg_query_image_pixelformat(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30321) · [LMX adapter: image.lm2:57283](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57283)
@@ -8202,7 +8202,7 @@ SOKOL_GFX_API_DECL int sg_query_image_sample_count ( sg_image img )
 **Call shape [`sg_query_image_sample_count`](../image.lm2#L57208):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_sample_count(input_img)
+image.gpu\sokol\sg_query_image_sample_count(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30340) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57188)
@@ -8232,7 +8232,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_image_state ( sg_image img )
 **Call shape [`sg_query_image_state`](../image.lm2#L57297):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_state(input_img)
+image.gpu\sokol\sg_query_image_state(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29300) · [LMX adapter: image.lm2:57292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57292)
@@ -8262,7 +8262,7 @@ SOKOL_GFX_API_DECL sg_image_type sg_query_image_type ( sg_image img )
 **Call shape [`sg_query_image_type`](../image.lm2#L57260):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_type(input_img)
+image.gpu\sokol\sg_query_image_type(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30276) · [LMX adapter: image.lm2:57255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57255)
@@ -8292,7 +8292,7 @@ SOKOL_GFX_API_DECL sg_image_usage sg_query_image_usage ( sg_image img )
 **Call shape [`sg_query_image_usage`](../image.lm2#L57269):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_usage(input_img)
+image.gpu\sokol\sg_query_image_usage(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30330) · [LMX adapter: image.lm2:57264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57264)
@@ -8322,7 +8322,7 @@ SOKOL_GFX_API_DECL int sg_query_image_width ( sg_image img )
 **Call shape [`sg_query_image_width`](../image.lm2#L57213):**
 
 ```lm2
-image\gpu\sokol\sg_query_image_width(input_img)
+image.gpu\sokol\sg_query_image_width(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30285) · [LMX adapter: image.lm2:57188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57188)
@@ -8350,7 +8350,7 @@ SOKOL_GFX_API_DECL sg_limits sg_query_limits ( void )
 **Call shape [`sg_query_limits`](../image.lm2#L56084):**
 
 ```lm2
-image\gpu\sokol\sg_query_limits()
+image.gpu\sokol\sg_query_limits()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28837) · [LMX adapter: image.lm2:56079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56079)
@@ -8378,7 +8378,7 @@ SOKOL_GFX_API_DECL sg_pass_state sg_query_pass_state ( void )
 **Call shape [`sg_query_pass_state`](../image.lm2#L56092):**
 
 ```lm2
-image\gpu\sokol\sg_query_pass_state()
+image.gpu\sokol\sg_query_pass_state()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28879) · [LMX adapter: image.lm2:56087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56087)
@@ -8408,7 +8408,7 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_defaults ( const sg_pipeli
 **Call shape [`sg_query_pipeline_defaults`](../image.lm2#L56674):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_defaults(input_desc)
+image.gpu\sokol\sg_query_pipeline_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30538) · [LMX adapter: image.lm2:56669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56669)
@@ -8438,7 +8438,7 @@ SOKOL_GFX_API_DECL sg_pipeline_desc sg_query_pipeline_desc ( sg_pipeline pip )
 **Call shape [`sg_query_pipeline_desc`](../image.lm2#L57365):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_desc(input_pip)
+image.gpu\sokol\sg_query_pipeline_desc(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30449) · [LMX adapter: image.lm2:57360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57360)
@@ -8468,7 +8468,7 @@ SOKOL_GFX_API_DECL sg_pipeline_info sg_query_pipeline_info ( sg_pipeline pip )
 **Call shape [`sg_query_pipeline_info`](../image.lm2#L57374):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_info(input_pip)
+image.gpu\sokol\sg_query_pipeline_info(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30205) · [LMX adapter: image.lm2:57369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57369)
@@ -8498,7 +8498,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_pipeline_state ( sg_pipeline pip )
 **Call shape [`sg_query_pipeline_state`](../image.lm2#L57383):**
 
 ```lm2
-image\gpu\sokol\sg_query_pipeline_state(input_pip)
+image.gpu\sokol\sg_query_pipeline_state(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29321) · [LMX adapter: image.lm2:57378](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57378)
@@ -8528,7 +8528,7 @@ SOKOL_GFX_API_DECL sg_pixelformat_info sg_query_pixelformat ( sg_pixel_format fm
 **Call shape [`sg_query_pixelformat`](../image.lm2#L57431):**
 
 ```lm2
-image\gpu\sokol\sg_query_pixelformat(input_fmt)
+image.gpu\sokol\sg_query_pixelformat(input_fmt)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28842) · [LMX adapter: image.lm2:57426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57426)
@@ -8560,7 +8560,7 @@ SOKOL_GFX_API_DECL int sg_query_row_pitch ( sg_pixel_format fmt , int width , in
 **Call shape [`sg_query_row_pitch`](../image.lm2#L55406):**
 
 ```lm2
-image\gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
+image.gpu\sokol\sg_query_row_pitch(input_fmt input_width input_row_align_bytes)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28863) · [LMX adapter: image.lm2:55398](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55398)
@@ -8590,7 +8590,7 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_defaults ( const sg_sampler_
 **Call shape [`sg_query_sampler_defaults`](../image.lm2#L56703):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_defaults(input_desc)
+image.gpu\sokol\sg_query_sampler_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30528) · [LMX adapter: image.lm2:56698](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56698)
@@ -8620,7 +8620,7 @@ SOKOL_GFX_API_DECL sg_sampler_desc sg_query_sampler_desc ( sg_sampler smp )
 **Call shape [`sg_query_sampler_desc`](../image.lm2#L57480):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_desc(input_smp)
+image.gpu\sokol\sg_query_sampler_desc(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30381) · [LMX adapter: image.lm2:57475](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57475)
@@ -8650,7 +8650,7 @@ SOKOL_GFX_API_DECL sg_sampler_info sg_query_sampler_info ( sg_sampler smp )
 **Call shape [`sg_query_sampler_info`](../image.lm2#L57489):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_info(input_smp)
+image.gpu\sokol\sg_query_sampler_info(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30181) · [LMX adapter: image.lm2:57484](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57484)
@@ -8680,7 +8680,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_sampler_state ( sg_sampler smp )
 **Call shape [`sg_query_sampler_state`](../image.lm2#L57471):**
 
 ```lm2
-image\gpu\sokol\sg_query_sampler_state(input_smp)
+image.gpu\sokol\sg_query_sampler_state(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29307) · [LMX adapter: image.lm2:57466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57466)
@@ -8710,7 +8710,7 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_defaults ( const sg_shader_des
 **Call shape [`sg_query_shader_defaults`](../image.lm2#L56722):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_defaults(input_desc)
+image.gpu\sokol\sg_query_shader_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30533) · [LMX adapter: image.lm2:56717](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56717)
@@ -8740,7 +8740,7 @@ SOKOL_GFX_API_DECL sg_shader_desc sg_query_shader_desc ( sg_shader shd )
 **Call shape [`sg_query_shader_desc`](../image.lm2#L57571):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_desc(input_shd)
+image.gpu\sokol\sg_query_shader_desc(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30401) · [LMX adapter: image.lm2:57566](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57566)
@@ -8770,7 +8770,7 @@ SOKOL_GFX_API_DECL sg_shader_info sg_query_shader_info ( sg_shader shd )
 **Call shape [`sg_query_shader_info`](../image.lm2#L57580):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_info(input_shd)
+image.gpu\sokol\sg_query_shader_info(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30193) · [LMX adapter: image.lm2:57575](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57575)
@@ -8800,7 +8800,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_shader_state ( sg_shader shd )
 **Call shape [`sg_query_shader_state`](../image.lm2#L57562):**
 
 ```lm2
-image\gpu\sokol\sg_query_shader_state(input_shd)
+image.gpu\sokol\sg_query_shader_state(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29314) · [LMX adapter: image.lm2:57557](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57557)
@@ -8828,7 +8828,7 @@ SOKOL_GFX_API_DECL sg_stats sg_query_stats ( void )
 **Call shape [`sg_query_stats`](../image.lm2#L56124):**
 
 ```lm2
-image\gpu\sokol\sg_query_stats()
+image.gpu\sokol\sg_query_stats()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28890) · [LMX adapter: image.lm2:56119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56119)
@@ -8861,7 +8861,7 @@ SOKOL_GFX_API_DECL int sg_query_surface_pitch ( sg_pixel_format fmt , int width 
 **Call shape [`sg_query_surface_pitch`](../image.lm2#L55420):**
 
 ```lm2
-image\gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
+image.gpu\sokol\sg_query_surface_pitch(input_fmt input_width input_height input_row_align_bytes)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28871) · [LMX adapter: image.lm2:55411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55411)
@@ -8891,7 +8891,7 @@ SOKOL_GFX_API_DECL sg_buffer sg_query_view_buffer ( sg_view view )
 **Call shape [`sg_query_view_buffer`](../image.lm2#L57623):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_buffer(input_view)
+image.gpu\sokol\sg_query_view_buffer(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30371) · [LMX adapter: image.lm2:57618](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57618)
@@ -8921,7 +8921,7 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_defaults ( const sg_view_desc * de
 **Call shape [`sg_query_view_defaults`](../image.lm2#L56751):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_defaults(input_desc)
+image.gpu\sokol\sg_query_view_defaults(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30543) · [LMX adapter: image.lm2:56746](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56746)
@@ -8951,7 +8951,7 @@ SOKOL_GFX_API_DECL sg_view_desc sg_query_view_desc ( sg_view view )
 **Call shape [`sg_query_view_desc`](../image.lm2#L57670):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_desc(input_view)
+image.gpu\sokol\sg_query_view_desc(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30474) · [LMX adapter: image.lm2:57665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57665)
@@ -8981,7 +8981,7 @@ SOKOL_GFX_API_DECL sg_image sg_query_view_image ( sg_view view )
 **Call shape [`sg_query_view_image`](../image.lm2#L57652):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_image(input_view)
+image.gpu\sokol\sg_query_view_image(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30360) · [LMX adapter: image.lm2:57647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57647)
@@ -9011,7 +9011,7 @@ SOKOL_GFX_API_DECL sg_view_info sg_query_view_info ( sg_view view )
 **Call shape [`sg_query_view_info`](../image.lm2#L57679):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_info(input_view)
+image.gpu\sokol\sg_query_view_info(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30217) · [LMX adapter: image.lm2:57674](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57674)
@@ -9041,7 +9041,7 @@ SOKOL_GFX_API_DECL sg_resource_state sg_query_view_state ( sg_view view )
 **Call shape [`sg_query_view_state`](../image.lm2#L57661):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_state(input_view)
+image.gpu\sokol\sg_query_view_state(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29328) · [LMX adapter: image.lm2:57656](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57656)
@@ -9071,7 +9071,7 @@ SOKOL_GFX_API_DECL sg_view_type sg_query_view_type ( sg_view view )
 **Call shape [`sg_query_view_type`](../image.lm2#L57688):**
 
 ```lm2
-image\gpu\sokol\sg_query_view_type(input_view)
+image.gpu\sokol\sg_query_view_type(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30349) · [LMX adapter: image.lm2:57683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57683)
@@ -9101,7 +9101,7 @@ SOKOL_GFX_API_DECL bool sg_remove_commit_listener ( sg_commit_listener listener 
 **Call shape [`sg_remove_commit_listener`](../image.lm2#L57183):**
 
 ```lm2
-image\gpu\sokol\sg_remove_commit_listener(input_listener)
+image.gpu\sokol\sg_remove_commit_listener(input_listener)
 ```
 
 <a id="worked-capi_31aaf36b0a60203d"></a>
@@ -9111,7 +9111,7 @@ Record the answer from `sg_remove_commit_listener` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sg_remove_commit_listener(listener)
+flag :native_bool image.gpu\sokol\sg_remove_commit_listener(listener)
 if: flag
     matches += 1
 ```
@@ -9141,7 +9141,7 @@ SOKOL_GFX_API_DECL void sg_reset_state_cache ( void )
 **Call shape [`sg_reset_state_cache`](../image.lm2#L56298):**
 
 ```lm2
-image\gpu\sokol\sg_reset_state_cache()
+image.gpu\sokol\sg_reset_state_cache()
 ```
 
 **Implementation in header:** [sokol_gfx.h:29868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29868) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -9169,7 +9169,7 @@ SOKOL_GFX_API_DECL void sg_seal_buffer ( sg_buffer buf )
 **Call shape [`sg_seal_buffer`](../image.lm2#L57163):**
 
 ```lm2
-image\gpu\sokol\sg_seal_buffer(input_buf)
+image.gpu\sokol\sg_seal_buffer(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29972) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
@@ -9197,7 +9197,7 @@ SOKOL_GFX_API_DECL void sg_seal_image ( sg_image img )
 **Call shape [`sg_seal_image`](../image.lm2#L57330):**
 
 ```lm2
-image\gpu\sokol\sg_seal_image(input_img)
+image.gpu\sokol\sg_seal_image(input_img)
 ```
 
 <a id="worked-capi_1f2fd7aa907fe1c5"></a>
@@ -9207,7 +9207,7 @@ Count calls to `sg_seal_image` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sg_seal_image(img)
+    image.gpu\sokol\sg_seal_image(img)
     calls += 1
 ```
 
@@ -9240,7 +9240,7 @@ SOKOL_GFX_API_DECL void sg_setup ( const sg_desc * desc )
 **Call shape [`sg_setup`](../image.lm2#L56626):**
 
 ```lm2
-image\gpu\sokol\sg_setup(input_desc)
+image.gpu\sokol\sg_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:28793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28793) · [LMX adapter: image.lm2:56620](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56620)
@@ -9266,7 +9266,7 @@ SOKOL_GFX_API_DECL void sg_shutdown ( void )
 **Call shape [`sg_shutdown`](../image.lm2#L56303):**
 
 ```lm2
-image\gpu\sokol\sg_shutdown()
+image.gpu\sokol\sg_shutdown()
 ```
 
 **Implementation in header:** [sokol_gfx.h:28809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28809) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -9294,7 +9294,7 @@ SOKOL_GFX_API_DECL bool sg_stats_enabled ( void )
 **Call shape [`sg_stats_enabled`](../image.lm2#L55894):**
 
 ```lm2
-image\gpu\sokol\sg_stats_enabled()
+image.gpu\sokol\sg_stats_enabled()
 ```
 
 <a id="worked-capi_51fd64087da44d49"></a>
@@ -9304,7 +9304,7 @@ Record the answer from `sg_stats_enabled` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool image\gpu\sokol\sg_stats_enabled()
+flag :native_bool image.gpu\sokol\sg_stats_enabled()
 if: flag
     matches += 1
 ```
@@ -9336,7 +9336,7 @@ SOKOL_GFX_API_DECL void sg_uninit_buffer ( sg_buffer buf )
 **Call shape [`sg_uninit_buffer`](../image.lm2#L57168):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_buffer(input_buf)
+image.gpu\sokol\sg_uninit_buffer(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29131) · [LMX adapter: image.lm2:57144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57144)
@@ -9364,7 +9364,7 @@ SOKOL_GFX_API_DECL void sg_uninit_image ( sg_image img )
 **Call shape [`sg_uninit_image`](../image.lm2#L57335):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_image(input_img)
+image.gpu\sokol\sg_uninit_image(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29145) · [LMX adapter: image.lm2:57311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57311)
@@ -9392,7 +9392,7 @@ SOKOL_GFX_API_DECL void sg_uninit_pipeline ( sg_pipeline pip )
 **Call shape [`sg_uninit_pipeline`](../image.lm2#L57421):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_pipeline(input_pip)
+image.gpu\sokol\sg_uninit_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29187) · [LMX adapter: image.lm2:57397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -9420,7 +9420,7 @@ SOKOL_GFX_API_DECL void sg_uninit_sampler ( sg_sampler smp )
 **Call shape [`sg_uninit_sampler`](../image.lm2#L57522):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_sampler(input_smp)
+image.gpu\sokol\sg_uninit_sampler(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29159) · [LMX adapter: image.lm2:57503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57503)
@@ -9448,7 +9448,7 @@ SOKOL_GFX_API_DECL void sg_uninit_shader ( sg_shader shd )
 **Call shape [`sg_uninit_shader`](../image.lm2#L57613):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_shader(input_shd)
+image.gpu\sokol\sg_uninit_shader(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29173) · [LMX adapter: image.lm2:57594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57594)
@@ -9476,7 +9476,7 @@ SOKOL_GFX_API_DECL void sg_uninit_view ( sg_view view )
 **Call shape [`sg_uninit_view`](../image.lm2#L57721):**
 
 ```lm2
-image\gpu\sokol\sg_uninit_view(input_view)
+image.gpu\sokol\sg_uninit_view(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29201) · [LMX adapter: image.lm2:57702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57702)
@@ -9506,7 +9506,7 @@ SOKOL_GFX_API_DECL const void * sg_wgpu_command_encoder ( void )
 **Call shape [`sg_wgpu_command_encoder`](../image.lm2#L55699):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_command_encoder()
+image.gpu\sokol\sg_wgpu_command_encoder()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30826) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -9536,7 +9536,7 @@ SOKOL_GFX_API_DECL const void * sg_wgpu_compute_pass_encoder ( void )
 **Call shape [`sg_wgpu_compute_pass_encoder`](../image.lm2#L55705):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_compute_pass_encoder()
+image.gpu\sokol\sg_wgpu_compute_pass_encoder()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30842) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -9566,7 +9566,7 @@ SOKOL_GFX_API_DECL const void * sg_wgpu_device ( void )
 **Call shape [`sg_wgpu_device`](../image.lm2#L55711):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_device()
+image.gpu\sokol\sg_wgpu_device()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30810) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -9598,7 +9598,7 @@ SOKOL_GFX_API_DECL sg_wgpu_buffer_info sg_wgpu_query_buffer_info ( sg_buffer buf
 **Call shape [`sg_wgpu_query_buffer_info`](../image.lm2#L57130):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
+image.gpu\sokol\sg_wgpu_query_buffer_info(input_buf)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30850) · [LMX adapter: image.lm2:57124](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57124)
@@ -9630,7 +9630,7 @@ SOKOL_GFX_API_DECL sg_wgpu_image_info sg_wgpu_query_image_info ( sg_image img )
 **Call shape [`sg_wgpu_query_image_info`](../image.lm2#L57307):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_image_info(input_img)
+image.gpu\sokol\sg_wgpu_query_image_info(input_img)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30864) · [LMX adapter: image.lm2:57301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57301)
@@ -9662,7 +9662,7 @@ SOKOL_GFX_API_DECL sg_wgpu_pipeline_info sg_wgpu_query_pipeline_info ( sg_pipeli
 **Call shape [`sg_wgpu_query_pipeline_info`](../image.lm2#L57393):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
+image.gpu\sokol\sg_wgpu_query_pipeline_info(input_pip)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30908) · [LMX adapter: image.lm2:57387](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57387)
@@ -9694,7 +9694,7 @@ SOKOL_GFX_API_DECL sg_wgpu_sampler_info sg_wgpu_query_sampler_info ( sg_sampler 
 **Call shape [`sg_wgpu_query_sampler_info`](../image.lm2#L57499):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
+image.gpu\sokol\sg_wgpu_query_sampler_info(input_smp)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30878) · [LMX adapter: image.lm2:57493](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57493)
@@ -9726,7 +9726,7 @@ SOKOL_GFX_API_DECL sg_wgpu_shader_info sg_wgpu_query_shader_info ( sg_shader shd
 **Call shape [`sg_wgpu_query_shader_info`](../image.lm2#L57590):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_shader_info(input_shd)
+image.gpu\sokol\sg_wgpu_query_shader_info(input_shd)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30892) · [LMX adapter: image.lm2:57584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57584)
@@ -9758,7 +9758,7 @@ SOKOL_GFX_API_DECL sg_wgpu_view_info sg_wgpu_query_view_info ( sg_view view )
 **Call shape [`sg_wgpu_query_view_info`](../image.lm2#L57698):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_query_view_info(input_view)
+image.gpu\sokol\sg_wgpu_query_view_info(input_view)
 ```
 
 **Implementation in header:** [sokol_gfx.h:30923](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30923) · [LMX adapter: image.lm2:57692](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57692)
@@ -9788,7 +9788,7 @@ SOKOL_GFX_API_DECL const void * sg_wgpu_queue ( void )
 **Call shape [`sg_wgpu_queue`](../image.lm2#L55717):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_queue()
+image.gpu\sokol\sg_wgpu_queue()
 ```
 
 <a id="worked-capi_c0bac260a452ffbb"></a>
@@ -9797,7 +9797,7 @@ image\gpu\sokol\sg_wgpu_queue()
 Save the address returned by `sg_wgpu_queue` and check it before accessing the data.
 
 ```lm2
-const: address :@ image\gpu\sokol\sg_wgpu_queue()
+const: address :@ image.gpu\sokol\sg_wgpu_queue()
 hasAddress :int (address != 0)
 ```
 
@@ -9830,7 +9830,7 @@ SOKOL_GFX_API_DECL const void * sg_wgpu_render_pass_encoder ( void )
 **Call shape [`sg_wgpu_render_pass_encoder`](../image.lm2#L55723):**
 
 ```lm2
-image\gpu\sokol\sg_wgpu_render_pass_encoder()
+image.gpu\sokol\sg_wgpu_render_pass_encoder()
 ```
 
 **Implementation in header:** [sokol_gfx.h:30834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30834) · [LMX adapter: image.lm2:55597](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -9860,7 +9860,7 @@ SOKOL_GFX_API_DECL void sg_write_buffer_transient ( const sg_write_buffer_desc *
 **Call shape [`sg_write_buffer_transient`](../image.lm2#L56762):**
 
 ```lm2
-image\gpu\sokol\sg_write_buffer_transient(input_desc)
+image.gpu\sokol\sg_write_buffer_transient(input_desc)
 ```
 
 <a id="worked-capi_e4308525245de0b6"></a>
@@ -9870,7 +9870,7 @@ Count calls to `sg_write_buffer_transient` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sg_write_buffer_transient(desc)
+    image.gpu\sokol\sg_write_buffer_transient(desc)
     calls += 1
 ```
 
@@ -9901,7 +9901,7 @@ SOKOL_GFX_API_DECL void sg_write_buffer_unsealed ( const sg_write_buffer_desc * 
 **Call shape [`sg_write_buffer_unsealed`](../image.lm2#L56768):**
 
 ```lm2
-image\gpu\sokol\sg_write_buffer_unsealed(input_desc)
+image.gpu\sokol\sg_write_buffer_unsealed(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29932) · [LMX adapter: image.lm2:56756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56756)
@@ -9929,7 +9929,7 @@ SOKOL_GFX_API_DECL void sg_write_image_transient ( const sg_write_image_desc * d
 **Call shape [`sg_write_image_transient`](../image.lm2#L56777):**
 
 ```lm2
-image\gpu\sokol\sg_write_image_transient(input_desc)
+image.gpu\sokol\sg_write_image_transient(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29903) · [LMX adapter: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56773)
@@ -9957,7 +9957,7 @@ SOKOL_GFX_API_DECL void sg_write_image_unsealed ( const sg_write_image_desc * de
 **Call shape [`sg_write_image_unsealed`](../image.lm2#L56782):**
 
 ```lm2
-image\gpu\sokol\sg_write_image_unsealed(input_desc)
+image.gpu\sokol\sg_write_image_unsealed(input_desc)
 ```
 
 **Implementation in header:** [sokol_gfx.h:29952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29952) · [LMX adapter: image.lm2:56773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56773)
@@ -9983,7 +9983,7 @@ SOKOL_GL_API_DECL void sgl_begin_line_strip ( void )
 **Call shape [`sgl_begin_line_strip`](../image.lm2#L56308):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_line_strip()
+image.gpu\sokol\sgl_begin_line_strip()
 ```
 
 **Implementation in header:** [sokol_gl.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4006) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10009,7 +10009,7 @@ SOKOL_GL_API_DECL void sgl_begin_lines ( void )
 **Call shape [`sgl_begin_lines`](../image.lm2#L56313):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_lines()
+image.gpu\sokol\sgl_begin_lines()
 ```
 
 **Implementation in header:** [sokol_gl.h:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3996) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10037,7 +10037,7 @@ SOKOL_GL_API_DECL void sgl_begin_points ( void )
 **Call shape [`sgl_begin_points`](../image.lm2#L56319):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_points()
+image.gpu\sokol\sgl_begin_points()
 ```
 
 **Implementation in header:** [sokol_gl.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3986) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10063,7 +10063,7 @@ SOKOL_GL_API_DECL void sgl_begin_quads ( void )
 **Call shape [`sgl_begin_quads`](../image.lm2#L56324):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_quads()
+image.gpu\sokol\sgl_begin_quads()
 ```
 
 **Implementation in header:** [sokol_gl.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4036) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10089,7 +10089,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangle_strip ( void )
 **Call shape [`sgl_begin_triangle_strip`](../image.lm2#L56329):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_triangle_strip()
+image.gpu\sokol\sgl_begin_triangle_strip()
 ```
 
 **Implementation in header:** [sokol_gl.h:4026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4026) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10115,7 +10115,7 @@ SOKOL_GL_API_DECL void sgl_begin_triangles ( void )
 **Call shape [`sgl_begin_triangles`](../image.lm2#L56334):**
 
 ```lm2
-image\gpu\sokol\sgl_begin_triangles()
+image.gpu\sokol\sgl_begin_triangles()
 ```
 
 **Implementation in header:** [sokol_gl.h:4016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4016) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10143,7 +10143,7 @@ SOKOL_GL_API_DECL void sgl_c1i ( uint32_t rgba )
 **Call shape [`sgl_c1i`](../image.lm2#L57786):**
 
 ```lm2
-image\gpu\sokol\sgl_c1i(input_rgba)
+image.gpu\sokol\sgl_c1i(input_rgba)
 ```
 
 <a id="worked-capi_f47f52aeae8533b4"></a>
@@ -10153,7 +10153,7 @@ Count calls to `sgl_c1i` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sgl_c1i(rgba)
+    image.gpu\sokol\sgl_c1i(rgba)
     calls += 1
 ```
 
@@ -10186,7 +10186,7 @@ SOKOL_GL_API_DECL void sgl_c3b ( uint8_t r , uint8_t g , uint8_t b )
 **Call shape [`sgl_c3b`](../image.lm2#L57869):**
 
 ```lm2
-image\gpu\sokol\sgl_c3b(input_r input_g input_b)
+image.gpu\sokol\sgl_c3b(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4139) · [LMX adapter: image.lm2:57855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57855)
@@ -10216,7 +10216,7 @@ SOKOL_GL_API_DECL void sgl_c3f ( float r , float g , float b )
 **Call shape [`sgl_c3f`](../image.lm2#L54304):**
 
 ```lm2
-image\gpu\sokol\sgl_c3f(input_r input_g input_b)
+image.gpu\sokol\sgl_c3f(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4125) · [LMX adapter: image.lm2:54291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54291)
@@ -10247,7 +10247,7 @@ SOKOL_GL_API_DECL void sgl_c4b ( uint8_t r , uint8_t g , uint8_t b , uint8_t a )
 **Call shape [`sgl_c4b`](../image.lm2#L57920):**
 
 ```lm2
-image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
+image.gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4146) · [LMX adapter: image.lm2:57905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57905)
@@ -10278,7 +10278,7 @@ SOKOL_GL_API_DECL void sgl_c4f ( float r , float g , float b , float a )
 **Call shape [`sgl_c4f`](../image.lm2#L54336):**
 
 ```lm2
-image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
+image.gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4132) · [LMX adapter: image.lm2:54321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54321)
@@ -10306,7 +10306,7 @@ SOKOL_GL_API_DECL void sgl_context_draw ( sgl_context ctx )
 **Call shape [`sgl_context_draw`](../image.lm2#L57739):**
 
 ```lm2
-image\gpu\sokol\sgl_context_draw(input_ctx)
+image.gpu\sokol\sgl_context_draw(input_ctx)
 ```
 
 **Implementation in header:** [sokol_gl.h:4526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4526) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57735)
@@ -10335,7 +10335,7 @@ SOKOL_GL_API_DECL void sgl_context_draw_layer ( sgl_context ctx , int layer_id )
 **Call shape [`sgl_context_draw_layer`](../image.lm2#L55475):**
 
 ```lm2
-image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
+image.gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
 ```
 
 **Implementation in header:** [sokol_gl.h:4534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4534) · [LMX adapter: image.lm2:55469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55469)
@@ -10365,7 +10365,7 @@ SOKOL_GL_API_DECL sgl_error_t sgl_context_error ( sgl_context ctx )
 **Call shape [`sgl_context_error`](../image.lm2#L57731):**
 
 ```lm2
-image\gpu\sokol\sgl_context_error(input_ctx)
+image.gpu\sokol\sgl_context_error(input_ctx)
 ```
 
 **Implementation in header:** [sokol_gl.h:3719](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3719) · [LMX adapter: image.lm2:57726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57726)
@@ -10396,7 +10396,7 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_context_make_pipeline ( sgl_context ctx , con
 **Call shape [`sgl_context_make_pipeline`](../image.lm2#L55487):**
 
 ```lm2
-image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
+image.gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
 ```
 
 **Implementation in header:** [sokol_gl.h:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3806) · [LMX adapter: image.lm2:55480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55480)
@@ -10424,7 +10424,7 @@ SOKOL_GL_API_DECL sgl_context sgl_default_context ( void )
 **Call shape [`sgl_default_context`](../image.lm2#L56148):**
 
 ```lm2
-image\gpu\sokol\sgl_default_context()
+image.gpu\sokol\sgl_default_context()
 ```
 
 **Implementation in header:** [sokol_gl.h:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3772) · [LMX adapter: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56143)
@@ -10452,7 +10452,7 @@ SOKOL_GL_API_DECL void sgl_defaults ( void )
 **Call shape [`sgl_defaults`](../image.lm2#L56340):**
 
 ```lm2
-image\gpu\sokol\sgl_defaults()
+image.gpu\sokol\sgl_defaults()
 ```
 
 **Implementation in header:** [sokol_gl.h:3870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3870) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10482,7 +10482,7 @@ SOKOL_GL_API_DECL float sgl_deg ( float rad )
 **Call shape [`sgl_deg`](../image.lm2#L54276):**
 
 ```lm2
-image\gpu\sokol\sgl_deg(input_rad)
+image.gpu\sokol\sgl_deg(input_rad)
 ```
 
 <a id="worked-capi_1b1e43f67d853d6d"></a>
@@ -10491,7 +10491,7 @@ image\gpu\sokol\sgl_deg(input_rad)
 Convert a camera’s half-turn to degrees.
 
 ```lm2
-float: radians := 3.14159265, degrees := image\gpu\sokol\sgl_deg(radians)
+float: radians := 3.14159265, degrees := image.gpu\sokol\sgl_deg(radians)
 ```
 
 A half-turn gives 180°.
@@ -10521,7 +10521,7 @@ SOKOL_GL_API_DECL void sgl_destroy_context ( sgl_context ctx )
 **Call shape [`sgl_destroy_context`](../image.lm2#L57744):**
 
 ```lm2
-image\gpu\sokol\sgl_destroy_context(input_ctx)
+image.gpu\sokol\sgl_destroy_context(input_ctx)
 ```
 
 **Implementation in header:** [sokol_gl.h:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3744) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57735)
@@ -10549,7 +10549,7 @@ SOKOL_GL_API_DECL void sgl_destroy_pipeline ( sgl_pipeline pip )
 **Call shape [`sgl_destroy_pipeline`](../image.lm2#L57758):**
 
 ```lm2
-image\gpu\sokol\sgl_destroy_pipeline(input_pip)
+image.gpu\sokol\sgl_destroy_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gl.h:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3816) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
@@ -10575,7 +10575,7 @@ SOKOL_GL_API_DECL void sgl_disable_texture ( void )
 **Call shape [`sgl_disable_texture`](../image.lm2#L56345):**
 
 ```lm2
-image\gpu\sokol\sgl_disable_texture()
+image.gpu\sokol\sgl_disable_texture()
 ```
 
 **Implementation in header:** [sokol_gl.h:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3957) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10603,7 +10603,7 @@ SOKOL_GL_API_DECL void sgl_draw ( void )
 **Call shape [`sgl_draw`](../image.lm2#L56351):**
 
 ```lm2
-image\gpu\sokol\sgl_draw()
+image.gpu\sokol\sgl_draw()
 ```
 
 **Implementation in header:** [sokol_gl.h:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4510) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10631,7 +10631,7 @@ SOKOL_GL_API_DECL void sgl_draw_layer ( int layer_id )
 **Call shape [`sgl_draw_layer`](../image.lm2#L54645):**
 
 ```lm2
-image\gpu\sokol\sgl_draw_layer(input_layer_id)
+image.gpu\sokol\sgl_draw_layer(input_layer_id)
 ```
 
 **Implementation in header:** [sokol_gl.h:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4518) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
@@ -10657,7 +10657,7 @@ SOKOL_GL_API_DECL void sgl_enable_texture ( void )
 **Call shape [`sgl_enable_texture`](../image.lm2#L56356):**
 
 ```lm2
-image\gpu\sokol\sgl_enable_texture()
+image.gpu\sokol\sgl_enable_texture()
 ```
 
 **Implementation in header:** [sokol_gl.h:3947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3947) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10683,7 +10683,7 @@ SOKOL_GL_API_DECL void sgl_end ( void )
 **Call shape [`sgl_end`](../image.lm2#L56361):**
 
 ```lm2
-image\gpu\sokol\sgl_end()
+image.gpu\sokol\sgl_end()
 ```
 
 **Implementation in header:** [sokol_gl.h:4046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4046) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10711,7 +10711,7 @@ SOKOL_GL_API_DECL sgl_error_t sgl_error ( void )
 **Call shape [`sgl_error`](../image.lm2#L56161):**
 
 ```lm2
-image\gpu\sokol\sgl_error()
+image.gpu\sokol\sgl_error()
 ```
 
 **Implementation in header:** [sokol_gl.h:3707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3707) · [LMX adapter: image.lm2:56156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56156)
@@ -10744,7 +10744,7 @@ SOKOL_GL_API_DECL void sgl_frustum ( float l , float r , float b , float t , flo
 **Call shape [`sgl_frustum`](../image.lm2#L54257):**
 
 ```lm2
-image\gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
+image.gpu\sokol\sgl_frustum(input_l input_r input_b input_t input_n input_f)
 ```
 
 **Implementation in header:** [sokol_gl.h:4435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4435) · [LMX adapter: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54248)
@@ -10772,7 +10772,7 @@ SOKOL_GL_API_DECL sgl_context sgl_get_context ( void )
 **Call shape [`sgl_get_context`](../image.lm2#L56153):**
 
 ```lm2
-image\gpu\sokol\sgl_get_context()
+image.gpu\sokol\sgl_get_context()
 ```
 
 **Implementation in header:** [sokol_gl.h:3767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3767) · [LMX adapter: image.lm2:56143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56143)
@@ -10800,7 +10800,7 @@ SOKOL_GL_API_DECL void sgl_layer ( int layer_id )
 **Call shape [`sgl_layer`](../image.lm2#L54650):**
 
 ```lm2
-image\gpu\sokol\sgl_layer(input_layer_id)
+image.gpu\sokol\sgl_layer(input_layer_id)
 ```
 
 **Implementation in header:** [sokol_gl.h:3891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3891) · [LMX adapter: image.lm2:54630](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
@@ -10828,7 +10828,7 @@ SOKOL_GL_API_DECL void sgl_load_default_pipeline ( void )
 **Call shape [`sgl_load_default_pipeline`](../image.lm2#L56367):**
 
 ```lm2
-image\gpu\sokol\sgl_load_default_pipeline()
+image.gpu\sokol\sgl_load_default_pipeline()
 ```
 
 **Implementation in header:** [sokol_gl.h:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3831) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10854,7 +10854,7 @@ SOKOL_GL_API_DECL void sgl_load_identity ( void )
 **Call shape [`sgl_load_identity`](../image.lm2#L56372):**
 
 ```lm2
-image\gpu\sokol\sgl_load_identity()
+image.gpu\sokol\sgl_load_identity()
 ```
 
 **Implementation in header:** [sokol_gl.h:4352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4352) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -10882,7 +10882,7 @@ SOKOL_GL_API_DECL void sgl_load_matrix ( const float m [ 16 ] )
 **Call shape [`sgl_load_matrix`](../image.lm2#L54156):**
 
 ```lm2
-image\gpu\sokol\sgl_load_matrix(input_m)
+image.gpu\sokol\sgl_load_matrix(input_m)
 ```
 
 **Implementation in header:** [sokol_gl.h:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4362) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54152)
@@ -10910,7 +10910,7 @@ SOKOL_GL_API_DECL void sgl_load_pipeline ( sgl_pipeline pip )
 **Call shape [`sgl_load_pipeline`](../image.lm2#L57763):**
 
 ```lm2
-image\gpu\sokol\sgl_load_pipeline(input_pip)
+image.gpu\sokol\sgl_load_pipeline(input_pip)
 ```
 
 **Implementation in header:** [sokol_gl.h:3821](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3821) · [LMX adapter: image.lm2:57754](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
@@ -10938,7 +10938,7 @@ SOKOL_GL_API_DECL void sgl_load_transpose_matrix ( const float m [ 16 ] )
 **Call shape [`sgl_load_transpose_matrix`](../image.lm2#L54161):**
 
 ```lm2
-image\gpu\sokol\sgl_load_transpose_matrix(input_m)
+image.gpu\sokol\sgl_load_transpose_matrix(input_m)
 ```
 
 **Implementation in header:** [sokol_gl.h:4372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4372) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54152)
@@ -10974,7 +10974,7 @@ SOKOL_GL_API_DECL void sgl_lookat ( float eye_x , float eye_y , float eye_z , fl
 **Call shape [`sgl_lookat`](../image.lm2#L54233):**
 
 ```lm2
-image\gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
+image.gpu\sokol\sgl_lookat(input_eye_x input_eye_y input_eye_z input_center_x input_center_y input_center_z input_up_x input_up_y input_up_z)
 ```
 
 **Implementation in header:** [sokol_gl.h:4465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4465) · [LMX adapter: image.lm2:54221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54221)
@@ -11006,7 +11006,7 @@ SOKOL_GL_API_DECL sgl_context sgl_make_context ( const sgl_context_desc_t * desc
 **Call shape [`sgl_make_context`](../image.lm2#L56794):**
 
 ```lm2
-image\gpu\sokol\sgl_make_context(input_desc)
+image.gpu\sokol\sgl_make_context(input_desc)
 ```
 
 <a id="worked-capi_2424232952d893dd"></a>
@@ -11016,10 +11016,10 @@ Collect the inputs of `sgl_make_context` in one method description.
 
 ```lm2
 ReadSglMakeContext:
-    const: desc :@image\gpu\sokol\sgl_context_desc_t
-    return: image\gpu\sokol\sgl_context
+    const: desc :@image.gpu\sokol\sgl_context_desc_t
+    return: image.gpu\sokol\sgl_context
     run:
-        return: image\gpu\sokol\sgl_make_context(desc)
+        return: image.gpu\sokol\sgl_make_context(desc)
 ```
 
 Calling `run` yields a `sgl_context` value that another method of the same input type can receive.
@@ -11053,7 +11053,7 @@ SOKOL_GL_API_DECL sgl_pipeline sgl_make_pipeline ( const sg_pipeline_desc * desc
 **Call shape [`sgl_make_pipeline`](../image.lm2#L56684):**
 
 ```lm2
-image\gpu\sokol\sgl_make_pipeline(input_desc)
+image.gpu\sokol\sgl_make_pipeline(input_desc)
 ```
 
 <a id="worked-capi_4e0c25d81ab4eef2"></a>
@@ -11063,10 +11063,10 @@ Collect the inputs of `sgl_make_pipeline` in one method description.
 
 ```lm2
 ReadSglMakePipeline:
-    const: desc :@image\gpu\sokol\sg_pipeline_desc
-    return: image\gpu\sokol\sgl_pipeline
+    const: desc :@image.gpu\sokol\sg_pipeline_desc
+    return: image.gpu\sokol\sgl_pipeline
     run:
-        return: image\gpu\sokol\sgl_make_pipeline(desc)
+        return: image.gpu\sokol\sgl_make_pipeline(desc)
 ```
 
 Calling `run` yields a `sgl_pipeline` value that another method of the same input type can receive.
@@ -11096,7 +11096,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_modelview ( void )
 **Call shape [`sgl_matrix_mode_modelview`](../image.lm2#L56378):**
 
 ```lm2
-image\gpu\sokol\sgl_matrix_mode_modelview()
+image.gpu\sokol\sgl_matrix_mode_modelview()
 ```
 
 **Implementation in header:** [sokol_gl.h:4328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4328) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11122,7 +11122,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_projection ( void )
 **Call shape [`sgl_matrix_mode_projection`](../image.lm2#L56383):**
 
 ```lm2
-image\gpu\sokol\sgl_matrix_mode_projection()
+image.gpu\sokol\sgl_matrix_mode_projection()
 ```
 
 **Implementation in header:** [sokol_gl.h:4336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4336) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11148,7 +11148,7 @@ SOKOL_GL_API_DECL void sgl_matrix_mode_texture ( void )
 **Call shape [`sgl_matrix_mode_texture`](../image.lm2#L56388):**
 
 ```lm2
-image\gpu\sokol\sgl_matrix_mode_texture()
+image.gpu\sokol\sgl_matrix_mode_texture()
 ```
 
 <a id="worked-capi_fe1209c2f68adfdf"></a>
@@ -11158,7 +11158,7 @@ Call `sgl_matrix_mode_texture` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    image\gpu\sokol\sgl_matrix_mode_texture()
+    image.gpu\sokol\sgl_matrix_mode_texture()
     settingsChanged := 0
 ```
 
@@ -11189,7 +11189,7 @@ SOKOL_GL_API_DECL void sgl_mult_matrix ( const float m [ 16 ] )
 **Call shape [`sgl_mult_matrix`](../image.lm2#L54166):**
 
 ```lm2
-image\gpu\sokol\sgl_mult_matrix(input_m)
+image.gpu\sokol\sgl_mult_matrix(input_m)
 ```
 
 **Implementation in header:** [sokol_gl.h:4382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4382) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54152)
@@ -11217,7 +11217,7 @@ SOKOL_GL_API_DECL void sgl_mult_transpose_matrix ( const float m [ 16 ] )
 **Call shape [`sgl_mult_transpose_matrix`](../image.lm2#L54171):**
 
 ```lm2
-image\gpu\sokol\sgl_mult_transpose_matrix(input_m)
+image.gpu\sokol\sgl_mult_transpose_matrix(input_m)
 ```
 
 **Implementation in header:** [sokol_gl.h:4393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4393) · [LMX adapter: image.lm2:54152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54152)
@@ -11245,7 +11245,7 @@ SOKOL_GL_API_DECL int sgl_num_commands ( void )
 **Call shape [`sgl_num_commands`](../image.lm2#L55821):**
 
 ```lm2
-image\gpu\sokol\sgl_num_commands()
+image.gpu\sokol\sgl_num_commands()
 ```
 
 **Implementation in header:** [sokol_gl.h:3786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3786) · [LMX adapter: image.lm2:55762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -11275,7 +11275,7 @@ SOKOL_GL_API_DECL int sgl_num_vertices ( void )
 **Call shape [`sgl_num_vertices`](../image.lm2#L55827):**
 
 ```lm2
-image\gpu\sokol\sgl_num_vertices()
+image.gpu\sokol\sgl_num_vertices()
 ```
 
 <a id="worked-capi_1f329286b6de9c34"></a>
@@ -11284,7 +11284,7 @@ image\gpu\sokol\sgl_num_vertices()
 Compare the result of `sgl_num_vertices` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := image\gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
+int: measured := image.gpu\sokol\sgl_num_vertices(), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -11319,7 +11319,7 @@ SOKOL_GL_API_DECL void sgl_ortho ( float l , float r , float b , float t , float
 **Call shape [`sgl_ortho`](../image.lm2#L54267):**
 
 ```lm2
-image\gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
+image.gpu\sokol\sgl_ortho(input_l input_r input_b input_t input_n input_f)
 ```
 
 **Implementation in header:** [sokol_gl.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4445) · [LMX adapter: image.lm2:54248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54248)
@@ -11350,7 +11350,7 @@ SOKOL_GL_API_DECL void sgl_perspective ( float fov_y , float aspect , float z_ne
 **Call shape [`sgl_perspective`](../image.lm2#L54244):**
 
 ```lm2
-image\gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
+image.gpu\sokol\sgl_perspective(input_fov_y input_aspect input_z_near input_z_far)
 ```
 
 **Implementation in header:** [sokol_gl.h:4455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4455) · [LMX adapter: image.lm2:54237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54237)
@@ -11378,7 +11378,7 @@ SOKOL_GL_API_DECL void sgl_point_size ( float s )
 **Call shape [`sgl_point_size`](../image.lm2#L54344):**
 
 ```lm2
-image\gpu\sokol\sgl_point_size(input_s)
+image.gpu\sokol\sgl_point_size(input_s)
 ```
 
 <a id="worked-capi_ef167be65ddc6c34"></a>
@@ -11388,7 +11388,7 @@ Count calls to `sgl_point_size` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sgl_point_size(s)
+    image.gpu\sokol\sgl_point_size(s)
     calls += 1
 ```
 
@@ -11417,7 +11417,7 @@ SOKOL_GL_API_DECL void sgl_pop_matrix ( void )
 **Call shape [`sgl_pop_matrix`](../image.lm2#L56393):**
 
 ```lm2
-image\gpu\sokol\sgl_pop_matrix()
+image.gpu\sokol\sgl_pop_matrix()
 ```
 
 **Implementation in header:** [sokol_gl.h:4494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4494) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11443,7 +11443,7 @@ SOKOL_GL_API_DECL void sgl_pop_pipeline ( void )
 **Call shape [`sgl_pop_pipeline`](../image.lm2#L56398):**
 
 ```lm2
-image\gpu\sokol\sgl_pop_pipeline()
+image.gpu\sokol\sgl_pop_pipeline()
 ```
 
 **Implementation in header:** [sokol_gl.h:3856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3856) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11469,7 +11469,7 @@ SOKOL_GL_API_DECL void sgl_push_matrix ( void )
 **Call shape [`sgl_push_matrix`](../image.lm2#L56403):**
 
 ```lm2
-image\gpu\sokol\sgl_push_matrix()
+image.gpu\sokol\sgl_push_matrix()
 ```
 
 **Implementation in header:** [sokol_gl.h:4475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4475) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11495,7 +11495,7 @@ SOKOL_GL_API_DECL void sgl_push_pipeline ( void )
 **Call shape [`sgl_push_pipeline`](../image.lm2#L56408):**
 
 ```lm2
-image\gpu\sokol\sgl_push_pipeline()
+image.gpu\sokol\sgl_push_pipeline()
 ```
 
 **Implementation in header:** [sokol_gl.h:3841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3841) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11525,7 +11525,7 @@ SOKOL_GL_API_DECL float sgl_rad ( float deg )
 **Call shape [`sgl_rad`](../image.lm2#L54192):**
 
 ```lm2
-image\gpu\sokol\sgl_rad(input_deg)
+image.gpu\sokol\sgl_rad(input_deg)
 ```
 
 **Implementation in header:** [sokol_gl.h:3731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3731) · [LMX adapter: image.lm2:54187](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54187)
@@ -11556,7 +11556,7 @@ SOKOL_GL_API_DECL void sgl_rotate ( float angle_rad , float x , float y , float 
 **Call shape [`sgl_rotate`](../image.lm2#L54183):**
 
 ```lm2
-image\gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
+image.gpu\sokol\sgl_rotate(input_angle_rad input_x input_y input_z)
 ```
 
 **Implementation in header:** [sokol_gl.h:4405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4405) · [LMX adapter: image.lm2:54176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54176)
@@ -11586,7 +11586,7 @@ SOKOL_GL_API_DECL void sgl_scale ( float x , float y , float z )
 **Call shape [`sgl_scale`](../image.lm2#L54470):**
 
 ```lm2
-image\gpu\sokol\sgl_scale(input_x input_y input_z)
+image.gpu\sokol\sgl_scale(input_x input_y input_z)
 ```
 
 **Implementation in header:** [sokol_gl.h:4415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4415) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54464)
@@ -11618,7 +11618,7 @@ SOKOL_GL_API_DECL void sgl_scissor_rect ( int x , int y , int w , int h , bool o
 **Call shape [`sgl_scissor_rect`](../image.lm2#L54959):**
 
 ```lm2
-image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
+image.gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gl.h:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3924) · [LMX adapter: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54950)
@@ -11650,7 +11650,7 @@ SOKOL_GL_API_DECL void sgl_scissor_rectf ( float x , float y , float w , float h
 **Call shape [`sgl_scissor_rectf`](../image.lm2#L54769):**
 
 ```lm2
-image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
+image.gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gl.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3943) · [LMX adapter: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54760)
@@ -11678,7 +11678,7 @@ SOKOL_GL_API_DECL void sgl_set_context ( sgl_context ctx )
 **Call shape [`sgl_set_context`](../image.lm2#L57749):**
 
 ```lm2
-image\gpu\sokol\sgl_set_context(input_ctx)
+image.gpu\sokol\sgl_set_context(input_ctx)
 ```
 
 **Implementation in header:** [sokol_gl.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3756) · [LMX adapter: image.lm2:57735](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57735)
@@ -11708,7 +11708,7 @@ SOKOL_GL_API_DECL void sgl_setup ( const sgl_desc_t * desc )
 **Call shape [`sgl_setup`](../image.lm2#L56804):**
 
 ```lm2
-image\gpu\sokol\sgl_setup(input_desc)
+image.gpu\sokol\sgl_setup(input_desc)
 ```
 
 **Implementation in header:** [sokol_gl.h:3676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3676) · [LMX adapter: image.lm2:56799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56799)
@@ -11734,7 +11734,7 @@ SOKOL_GL_API_DECL void sgl_shutdown ( void )
 **Call shape [`sgl_shutdown`](../image.lm2#L56413):**
 
 ```lm2
-image\gpu\sokol\sgl_shutdown()
+image.gpu\sokol\sgl_shutdown()
 ```
 
 **Implementation in header:** [sokol_gl.h:3690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3690) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -11765,7 +11765,7 @@ SOKOL_GL_API_DECL void sgl_t2f ( float u , float v )
 **Call shape [`sgl_t2f`](../image.lm2#L54355):**
 
 ```lm2
-image\gpu\sokol\sgl_t2f(input_u input_v)
+image.gpu\sokol\sgl_t2f(input_u input_v)
 ```
 
 <a id="worked-capi_73998d482e47d47d"></a>
@@ -11775,7 +11775,7 @@ Count calls to `sgl_t2f` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sgl_t2f(u v)
+    image.gpu\sokol\sgl_t2f(u v)
     calls += 1
 ```
 
@@ -11807,7 +11807,7 @@ SOKOL_GL_API_DECL void sgl_texture ( sg_view tex_view , sg_sampler smp )
 **Call shape [`sgl_texture`](../image.lm2#L55464):**
 
 ```lm2
-image\gpu\sokol\sgl_texture(input_tex_view input_smp)
+image.gpu\sokol\sgl_texture(input_tex_view input_smp)
 ```
 
 <a id="worked-capi_63736a25f4896659"></a>
@@ -11817,7 +11817,7 @@ Count calls to `sgl_texture` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sgl_texture(tex_view smp)
+    image.gpu\sokol\sgl_texture(tex_view smp)
     calls += 1
 ```
 
@@ -11850,7 +11850,7 @@ SOKOL_GL_API_DECL void sgl_translate ( float x , float y , float z )
 **Call shape [`sgl_translate`](../image.lm2#L54477):**
 
 ```lm2
-image\gpu\sokol\sgl_translate(input_x input_y input_z)
+image.gpu\sokol\sgl_translate(input_x input_y input_z)
 ```
 
 **Implementation in header:** [sokol_gl.h:4425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4425) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54464)
@@ -11879,7 +11879,7 @@ SOKOL_GL_API_DECL void sgl_v2f ( float x , float y )
 **Call shape [`sgl_v2f`](../image.lm2#L54395):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f(input_x input_y)
+image.gpu\sokol\sgl_v2f(input_x input_y)
 ```
 
 <a id="worked-capi_ee0973f9dfade5ca"></a>
@@ -11889,7 +11889,7 @@ Count calls to `sgl_v2f` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\gpu\sokol\sgl_v2f(x y)
+    image.gpu\sokol\sgl_v2f(x y)
     calls += 1
 ```
 
@@ -11922,7 +11922,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c1i ( float x , float y , uint32_t rgba )
 **Call shape [`sgl_v2f_c1i`](../image.lm2#L54903):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
+image.gpu\sokol\sgl_v2f_c1i(input_x input_y input_rgba)
 ```
 
 **Implementation in header:** [sokol_gl.h:4216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4216) · [LMX adapter: image.lm2:54896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54896)
@@ -11954,7 +11954,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c3b ( float x , float y , uint8_t r , uint8_t g ,
 **Call shape [`sgl_v2f_c3b`](../image.lm2#L54917):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
+image.gpu\sokol\sgl_v2f_c3b(input_x input_y input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4195) · [LMX adapter: image.lm2:54908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54908)
@@ -11986,7 +11986,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c3f ( float x , float y , float r , float g , flo
 **Call shape [`sgl_v2f_c3f`](../image.lm2#L54407):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
+image.gpu\sokol\sgl_v2f_c3f(input_x input_y input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4188) · [LMX adapter: image.lm2:54399](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54399)
@@ -12019,7 +12019,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c4b ( float x , float y , uint8_t r , uint8_t g ,
 **Call shape [`sgl_v2f_c4b`](../image.lm2#L54932):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v2f_c4b(input_x input_y input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4209) · [LMX adapter: image.lm2:54922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54922)
@@ -12052,7 +12052,7 @@ SOKOL_GL_API_DECL void sgl_v2f_c4f ( float x , float y , float r , float g , flo
 **Call shape [`sgl_v2f_c4f`](../image.lm2#L54420):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v2f_c4f(input_x input_y input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4202) · [LMX adapter: image.lm2:54411](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54411)
@@ -12083,7 +12083,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f ( float x , float y , float u , float v )
 **Call shape [`sgl_v2f_t2f`](../image.lm2#L54431):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
+image.gpu\sokol\sgl_v2f_t2f(input_x input_y input_u input_v)
 ```
 
 **Implementation in header:** [sokol_gl.h:4174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4174) · [LMX adapter: image.lm2:54424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54424)
@@ -12115,7 +12115,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c1i ( float x , float y , float u , float v ,
 **Call shape [`sgl_v2f_t2f_c1i`](../image.lm2#L54814):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
+image.gpu\sokol\sgl_v2f_t2f_c1i(input_x input_y input_u input_v input_rgba)
 ```
 
 **Implementation in header:** [sokol_gl.h:4286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4286) · [LMX adapter: image.lm2:54805](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54805)
@@ -12149,7 +12149,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3b ( float x , float y , float u , float v ,
 **Call shape [`sgl_v2f_t2f_c3b`](../image.lm2#L54830):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
+image.gpu\sokol\sgl_v2f_t2f_c3b(input_x input_y input_u input_v input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4265) · [LMX adapter: image.lm2:54819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54819)
@@ -12183,7 +12183,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c3f ( float x , float y , float u , float v ,
 **Call shape [`sgl_v2f_t2f_c3f`](../image.lm2#L54445):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
+image.gpu\sokol\sgl_v2f_t2f_c3f(input_x input_y input_u input_v input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4258) · [LMX adapter: image.lm2:54435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54435)
@@ -12218,7 +12218,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4b ( float x , float y , float u , float v ,
 **Call shape [`sgl_v2f_t2f_c4b`](../image.lm2#L54847):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v2f_t2f_c4b(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4279) · [LMX adapter: image.lm2:54835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54835)
@@ -12253,7 +12253,7 @@ SOKOL_GL_API_DECL void sgl_v2f_t2f_c4f ( float x , float y , float u , float v ,
 **Call shape [`sgl_v2f_t2f_c4f`](../image.lm2#L54460):**
 
 ```lm2
-image\gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v2f_t2f_c4f(input_x input_y input_u input_v input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4272) · [LMX adapter: image.lm2:54449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54449)
@@ -12283,7 +12283,7 @@ SOKOL_GL_API_DECL void sgl_v3f ( float x , float y , float z )
 **Call shape [`sgl_v3f`](../image.lm2#L54484):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f(input_x input_y input_z)
+image.gpu\sokol\sgl_v3f(input_x input_y input_z)
 ```
 
 **Implementation in header:** [sokol_gl.h:4167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4167) · [LMX adapter: image.lm2:54464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54464)
@@ -12314,7 +12314,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c1i ( float x , float y , float z , uint32_t rgba
 **Call shape [`sgl_v3f_c1i`](../image.lm2#L54860):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
+image.gpu\sokol\sgl_v3f_c1i(input_x input_y input_z input_rgba)
 ```
 
 **Implementation in header:** [sokol_gl.h:4251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4251) · [LMX adapter: image.lm2:54852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54852)
@@ -12347,7 +12347,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c3b ( float x , float y , float z , uint8_t r , u
 **Call shape [`sgl_v3f_c3b`](../image.lm2#L54875):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
+image.gpu\sokol\sgl_v3f_c3b(input_x input_y input_z input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4230) · [LMX adapter: image.lm2:54865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54865)
@@ -12380,7 +12380,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c3f ( float x , float y , float z , float r , flo
 **Call shape [`sgl_v3f_c3f`](../image.lm2#L54497):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
+image.gpu\sokol\sgl_v3f_c3f(input_x input_y input_z input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4223) · [LMX adapter: image.lm2:54488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54488)
@@ -12414,7 +12414,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c4b ( float x , float y , float z , uint8_t r , u
 **Call shape [`sgl_v3f_c4b`](../image.lm2#L54891):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v3f_c4b(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4244) · [LMX adapter: image.lm2:54880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54880)
@@ -12448,7 +12448,7 @@ SOKOL_GL_API_DECL void sgl_v3f_c4f ( float x , float y , float z , float r , flo
 **Call shape [`sgl_v3f_c4f`](../image.lm2#L54511):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v3f_c4f(input_x input_y input_z input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4237) · [LMX adapter: image.lm2:54501](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54501)
@@ -12480,7 +12480,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f ( float x , float y , float z , float u , flo
 **Call shape [`sgl_v3f_t2f`](../image.lm2#L54523):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
+image.gpu\sokol\sgl_v3f_t2f(input_x input_y input_z input_u input_v)
 ```
 
 **Implementation in header:** [sokol_gl.h:4181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4181) · [LMX adapter: image.lm2:54515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54515)
@@ -12513,7 +12513,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c1i ( float x , float y , float z , float u ,
 **Call shape [`sgl_v3f_t2f_c1i`](../image.lm2#L54720):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
+image.gpu\sokol\sgl_v3f_t2f_c1i(input_x input_y input_z input_u input_v input_rgba)
 ```
 
 **Implementation in header:** [sokol_gl.h:4321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4321) · [LMX adapter: image.lm2:54710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54710)
@@ -12548,7 +12548,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3b ( float x , float y , float z , float u ,
 **Call shape [`sgl_v3f_t2f_c3b`](../image.lm2#L54737):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
+image.gpu\sokol\sgl_v3f_t2f_c3b(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4300) · [LMX adapter: image.lm2:54725](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54725)
@@ -12583,7 +12583,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c3f ( float x , float y , float z , float u ,
 **Call shape [`sgl_v3f_t2f_c3f`](../image.lm2#L54538):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
+image.gpu\sokol\sgl_v3f_t2f_c3f(input_x input_y input_z input_u input_v input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_gl.h:4293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4293) · [LMX adapter: image.lm2:54527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54527)
@@ -12619,7 +12619,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4b ( float x , float y , float z , float u ,
 **Call shape [`sgl_v3f_t2f_c4b`](../image.lm2#L54755):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v3f_t2f_c4b(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4314) · [LMX adapter: image.lm2:54742](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54742)
@@ -12655,7 +12655,7 @@ SOKOL_GL_API_DECL void sgl_v3f_t2f_c4f ( float x , float y , float z , float u ,
 **Call shape [`sgl_v3f_t2f_c4f`](../image.lm2#L54554):**
 
 ```lm2
-image\gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
+image.gpu\sokol\sgl_v3f_t2f_c4f(input_x input_y input_z input_u input_v input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_gl.h:4307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4307) · [LMX adapter: image.lm2:54542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54542)
@@ -12687,7 +12687,7 @@ SOKOL_GL_API_DECL void sgl_viewport ( int x , int y , int w , int h , bool origi
 **Call shape [`sgl_viewport`](../image.lm2#L54968):**
 
 ```lm2
-image\gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
+image.gpu\sokol\sgl_viewport(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gl.h:3901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3901) · [LMX adapter: image.lm2:54950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54950)
@@ -12719,7 +12719,7 @@ SOKOL_GL_API_DECL void sgl_viewportf ( float x , float y , float w , float h , b
 **Call shape [`sgl_viewportf`](../image.lm2#L54778):**
 
 ```lm2
-image\gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
+image.gpu\sokol\sgl_viewportf(input_x input_y input_w input_h input_origin_top_left)
 ```
 
 **Implementation in header:** [sokol_gl.h:3920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3920) · [LMX adapter: image.lm2:54760](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54760)
@@ -12747,7 +12747,7 @@ SOKOL_GLUE_API_DECL sg_environment sglue_environment ( void )
 **Call shape [`sglue_environment`](../image.lm2#L56060):**
 
 ```lm2
-image\gpu\sokol\sglue_environment()
+image.gpu\sokol\sglue_environment()
 ```
 
 **Implementation in header:** [sokol_glue.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-159) · [LMX adapter: image.lm2:56055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56055)
@@ -12775,7 +12775,7 @@ SOKOL_GLUE_API_DECL sg_swapchain sglue_swapchain ( void )
 **Call shape [`sglue_swapchain`](../image.lm2#L56132):**
 
 ```lm2
-image\gpu\sokol\sglue_swapchain()
+image.gpu\sokol\sglue_swapchain()
 ```
 
 **Implementation in header:** [sokol_glue.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-178) · [LMX adapter: image.lm2:56127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56127)
@@ -12809,7 +12809,7 @@ SOKOL_LETTERBOX_API_DECL slbx_viewport slbx_letterbox ( int width , int height ,
 **Call shape [`slbx_letterbox`](../image.lm2#L55005):**
 
 ```lm2
-image\gpu\sokol\slbx_letterbox(input_width input_height input_desc)
+image.gpu\sokol\slbx_letterbox(input_width input_height input_desc)
 ```
 
 **Implementation in header:** [sokol_letterbox.h:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_letterbox.h&lang=en#line-198) · [LMX adapter: image.lm2:54995](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54995)
@@ -12845,7 +12845,7 @@ SOKOL_LOG_API_DECL void slog_func ( const char * tag , uint32_t log_level , uint
 **Call shape [`slog_func`](../image.lm2#L54693):**
 
 ```lm2
-image\gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
+image.gpu\sokol\slog_func(input_tag input_log_level input_log_item input_message input_line_nr input_filename input_user_data)
 ```
 
 <details>
@@ -12887,7 +12887,7 @@ SOKOL_MEMTRACK_API_DECL void * smemtrack_alloc ( size_t size , void * user_data 
 **Call shape [`smemtrack_alloc`](../image.lm2#L55499):**
 
 ```lm2
-image\gpu\sokol\smemtrack_alloc(input_size input_user_data)
+image.gpu\sokol\smemtrack_alloc(input_size input_user_data)
 ```
 
 **Implementation in header:** [sokol_memtrack.h:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-136) · [LMX adapter: image.lm2:55492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55492)
@@ -12916,7 +12916,7 @@ SOKOL_MEMTRACK_API_DECL void smemtrack_free ( void * ptr , void * user_data )
 **Call shape [`smemtrack_free`](../image.lm2#L56428):**
 
 ```lm2
-image\gpu\sokol\smemtrack_free(input_ptr input_user_data)
+image.gpu\sokol\smemtrack_free(input_ptr input_user_data)
 ```
 
 **Implementation in header:** [sokol_memtrack.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_memtrack.h&lang=en#line-152) · [LMX adapter: image.lm2:56423](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56423)
@@ -12944,7 +12944,7 @@ SOKOL_MEMTRACK_API_DECL smemtrack_info_t smemtrack_info ( void )
 **Call shape [`smemtrack_info`](../image.lm2#L56169):**
 
 ```lm2
-image\gpu\sokol\smemtrack_info()
+image.gpu\sokol\smemtrack_info()
 ```
 
 <a id="worked-capi_10e912279224607b"></a>
@@ -12954,9 +12954,9 @@ Collect the inputs of `smemtrack_info` in one method description.
 
 ```lm2
 ReadSmemtrackInfo:
-    return: image\gpu\sokol\smemtrack_info_t
+    return: image.gpu\sokol\smemtrack_info_t
     run:
-        return: image\gpu\sokol\smemtrack_info()
+        return: image.gpu\sokol\smemtrack_info()
 ```
 
 Calling `run` yields a `smemtrack_info_t` value that another method of the same input type can receive.
@@ -12991,7 +12991,7 @@ extern sapp_desc sokol_main ( int argc , char * argv [ ] )
 **Call shape [`sokol_main`](../image.lm2#L54945):**
 
 ```lm2
-image\gpu\sokol\sokol_main(input_argc input_argv)
+image.gpu\sokol\sokol_main(input_argc input_argv)
 ```
 
 <a id="worked-capi_88f4db49a709e7eb"></a>
@@ -13003,9 +13003,9 @@ Collect the inputs of `sokol_main` in one method description.
 ReadSokolMain:
     argc :int
     argv :@[]@char
-    return: image\gpu\sokol\sapp_desc
+    return: image.gpu\sokol\sapp_desc
     run:
-        return: image\gpu\sokol\sokol_main(argc argv)
+        return: image.gpu\sokol\sokol_main(argc argv)
 ```
 
 Calling `run` yields a `sapp_desc` value that another method of the same input type can receive.
@@ -13038,7 +13038,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_box_sizes ( uint32_t tiles , size_t v
 **Call shape [`sshape_box_sizes`](../image.lm2#L55511):**
 
 ```lm2
-image\gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
+image.gpu\sokol\sshape_box_sizes(input_tiles input_vertex_size)
 ```
 
 **Implementation in header:** [sokol_shape.h:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-961) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55504)
@@ -13067,7 +13067,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_box ( sshape_state_t * state , const ssha
 **Call shape [`sshape_build_box`](../image.lm2#L55060):**
 
 ```lm2
-image\gpu\sokol\sshape_build_box(input_state input_params)
+image.gpu\sokol\sshape_build_box(input_state input_params)
 ```
 
 **Implementation in header:** [sokol_shape.h:1068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1068) · [LMX adapter: image.lm2:55053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55053)
@@ -13096,7 +13096,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_cylinder ( sshape_state_t * state , const
 **Call shape [`sshape_build_cylinder`](../image.lm2#L55072):**
 
 ```lm2
-image\gpu\sokol\sshape_build_cylinder(input_state input_params)
+image.gpu\sokol\sshape_build_cylinder(input_state input_params)
 ```
 
 **Implementation in header:** [sokol_shape.h:1297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1297) · [LMX adapter: image.lm2:55065](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55065)
@@ -13127,7 +13127,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_plane ( sshape_state_t * state , const ss
 **Call shape [`sshape_build_plane`](../image.lm2#L55085):**
 
 ```lm2
-image\gpu\sokol\sshape_build_plane(input_state input_params)
+image.gpu\sokol\sshape_build_plane(input_state input_params)
 ```
 
 **Implementation in header:** [sokol_shape.h:1021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1021) · [LMX adapter: image.lm2:55077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55077)
@@ -13156,7 +13156,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_sphere ( sshape_state_t * state , const s
 **Call shape [`sshape_build_sphere`](../image.lm2#L55097):**
 
 ```lm2
-image\gpu\sokol\sshape_build_sphere(input_state input_params)
+image.gpu\sokol\sshape_build_sphere(input_state input_params)
 ```
 
 **Implementation in header:** [sokol_shape.h:1182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1182) · [LMX adapter: image.lm2:55090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55090)
@@ -13185,7 +13185,7 @@ SOKOL_SHAPE_API_DECL void sshape_build_torus ( sshape_state_t * state , const ss
 **Call shape [`sshape_build_torus`](../image.lm2#L55109):**
 
 ```lm2
-image\gpu\sokol\sshape_build_torus(input_state input_params)
+image.gpu\sokol\sshape_build_torus(input_state input_params)
 ```
 
 **Implementation in header:** [sokol_shape.h:1388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1388) · [LMX adapter: image.lm2:55102](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55102)
@@ -13217,7 +13217,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3b ( uint8_t r , uint8_t g , uint8_t 
 **Call shape [`sshape_color_3b`](../image.lm2#L57851):**
 
 ```lm2
-image\gpu\sokol\sshape_color_3b(input_r input_g input_b)
+image.gpu\sokol\sshape_color_3b(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_shape.h:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-925) · [LMX adapter: image.lm2:57844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57844)
@@ -13249,7 +13249,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_3f ( float r , float g , float b )
 **Call shape [`sshape_color_3f`](../image.lm2#L54287):**
 
 ```lm2
-image\gpu\sokol\sshape_color_3f(input_r input_g input_b)
+image.gpu\sokol\sshape_color_3f(input_r input_g input_b)
 ```
 
 **Implementation in header:** [sokol_shape.h:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-917) · [LMX adapter: image.lm2:54280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54280)
@@ -13282,7 +13282,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_4b ( uint8_t r , uint8_t g , uint8_t 
 **Call shape [`sshape_color_4b`](../image.lm2#L57901):**
 
 ```lm2
-image\gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
+image.gpu\sokol\sshape_color_4b(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_shape.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-921) · [LMX adapter: image.lm2:57893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57893)
@@ -13317,7 +13317,7 @@ SOKOL_SHAPE_API_DECL uint32_t sshape_color_4f ( float r , float g , float b , fl
 **Call shape [`sshape_color_4f`](../image.lm2#L54317):**
 
 ```lm2
-image\gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
+image.gpu\sokol\sshape_color_4f(input_r input_g input_b input_a)
 ```
 
 **Implementation in header:** [sokol_shape.h:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-913) · [LMX adapter: image.lm2:54308](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54308)
@@ -13347,7 +13347,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_color_vertex_attr_state ( const
 **Call shape [`sshape_color_vertex_attr_state`](../image.lm2#L56840):**
 
 ```lm2
-image\gpu\sokol\sshape_color_vertex_attr_state(input_state)
+image.gpu\sokol\sshape_color_vertex_attr_state(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1520) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56835)
@@ -13379,7 +13379,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_cylinder_sizes ( uint32_t slices , ui
 **Call shape [`sshape_cylinder_sizes`](../image.lm2#L55543):**
 
 ```lm2
-image\gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
+image.gpu\sokol\sshape_cylinder_sizes(input_slices input_stacks input_vertex_size)
 ```
 
 **Implementation in header:** [sokol_shape.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-983) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55535)
@@ -13411,7 +13411,7 @@ SOKOL_SHAPE_API_DECL sshape_element_range_t sshape_element_range ( const sshape_
 **Call shape [`sshape_element_range`](../image.lm2#L56874):**
 
 ```lm2
-image\gpu\sokol\sshape_element_range(input_state)
+image.gpu\sokol\sshape_element_range(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1472) · [LMX adapter: image.lm2:56868](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56868)
@@ -13441,7 +13441,7 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_index_buffer_desc ( const sshape_stat
 **Call shape [`sshape_index_buffer_desc`](../image.lm2#L56826):**
 
 ```lm2
-image\gpu\sokol\sshape_index_buffer_desc(input_state)
+image.gpu\sokol\sshape_index_buffer_desc(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1461) · [LMX adapter: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56821)
@@ -13473,7 +13473,7 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4 ( const float m [ 16 ] )
 **Call shape [`sshape_mat4`](../image.lm2#L54143):**
 
 ```lm2
-image\gpu\sokol\sshape_mat4(input_m)
+image.gpu\sokol\sshape_mat4(input_m)
 ```
 
 **Implementation in header:** [sokol_shape.h:929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-929) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54137)
@@ -13503,7 +13503,7 @@ SOKOL_SHAPE_API_DECL sshape_mat4_t sshape_mat4_transpose ( const float m [ 16 ] 
 **Call shape [`sshape_mat4_transpose`](../image.lm2#L54148):**
 
 ```lm2
-image\gpu\sokol\sshape_mat4_transpose(input_m)
+image.gpu\sokol\sshape_mat4_transpose(input_m)
 ```
 
 **Implementation in header:** [sokol_shape.h:935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-935) · [LMX adapter: image.lm2:54137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54137)
@@ -13533,7 +13533,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_normal_vertex_attr_state ( cons
 **Call shape [`sshape_normal_vertex_attr_state`](../image.lm2#L56845):**
 
 ```lm2
-image\gpu\sokol\sshape_normal_vertex_attr_state(input_state)
+image.gpu\sokol\sshape_normal_vertex_attr_state(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1500) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56835)
@@ -13566,7 +13566,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_plane_sizes ( uint32_t tiles , size_t
 **Call shape [`sshape_plane_sizes`](../image.lm2#L55518):**
 
 ```lm2
-image\gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
+image.gpu\sokol\sshape_plane_sizes(input_tiles input_vertex_size)
 ```
 
 **Implementation in header:** [sokol_shape.h:950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-950) · [LMX adapter: image.lm2:55504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55504)
@@ -13596,7 +13596,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_position_vertex_attr_state ( co
 **Call shape [`sshape_position_vertex_attr_state`](../image.lm2#L56850):**
 
 ```lm2
-image\gpu\sokol\sshape_position_vertex_attr_state(input_state)
+image.gpu\sokol\sshape_position_vertex_attr_state(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1492) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56835)
@@ -13628,7 +13628,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_sphere_sizes ( uint32_t slices , uint
 **Call shape [`sshape_sphere_sizes`](../image.lm2#L55550):**
 
 ```lm2
-image\gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
+image.gpu\sokol\sshape_sphere_sizes(input_slices input_stacks input_vertex_size)
 ```
 
 **Implementation in header:** [sokol_shape.h:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-972) · [LMX adapter: image.lm2:55535](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55535)
@@ -13658,7 +13658,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_attr_state sshape_texcoord_vertex_attr_state ( co
 **Call shape [`sshape_texcoord_vertex_attr_state`](../image.lm2#L56855):**
 
 ```lm2
-image\gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
+image.gpu\sokol\sshape_texcoord_vertex_attr_state(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1510) · [LMX adapter: image.lm2:56835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56835)
@@ -13690,7 +13690,7 @@ SOKOL_SHAPE_API_DECL sshape_sizes_t sshape_torus_sizes ( uint32_t sides , uint32
 **Call shape [`sshape_torus_sizes`](../image.lm2#L55531):**
 
 ```lm2
-image\gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
+image.gpu\sokol\sshape_torus_sizes(input_sides input_rings input_vertex_size)
 ```
 
 **Implementation in header:** [sokol_shape.h:994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-994) · [LMX adapter: image.lm2:55523](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55523)
@@ -13720,7 +13720,7 @@ SOKOL_SHAPE_API_DECL sg_buffer_desc sshape_vertex_buffer_desc ( const sshape_sta
 **Call shape [`sshape_vertex_buffer_desc`](../image.lm2#L56831):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_buffer_desc(input_state)
+image.gpu\sokol\sshape_vertex_buffer_desc(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1450) · [LMX adapter: image.lm2:56821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56821)
@@ -13750,7 +13750,7 @@ SOKOL_SHAPE_API_DECL sg_vertex_buffer_layout_state sshape_vertex_buffer_layout_s
 **Call shape [`sshape_vertex_buffer_layout_state`](../image.lm2#L56864):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
+image.gpu\sokol\sshape_vertex_buffer_layout_state(input_state)
 ```
 
 **Implementation in header:** [sokol_shape.h:1485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_shape.h&lang=en#line-1485) · [LMX adapter: image.lm2:56859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56859)
@@ -13782,7 +13782,7 @@ SOKOL_SHAPE_API_DECL size_t sshape_vertex_size ( const sshape_optional_component
 **Call shape [`sshape_vertex_size`](../image.lm2#L56816):**
 
 ```lm2
-image\gpu\sokol\sshape_vertex_size(input_components)
+image.gpu\sokol\sshape_vertex_size(input_components)
 ```
 
 <a id="worked-capi_a85b158b48f1748e"></a>
@@ -13791,7 +13791,7 @@ image\gpu\sokol\sshape_vertex_size(input_components)
 Compare the result of `sshape_vertex_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t image\gpu\sokol\sshape_vertex_size(components)
+measured :size_t image.gpu\sokol\sshape_vertex_size(components)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -13825,7 +13825,7 @@ SOKOL_TIME_API_DECL uint64_t stm_diff ( uint64_t new_ticks , uint64_t old_ticks 
 **Call shape [`stm_diff`](../image.lm2#L57806):**
 
 ```lm2
-image\gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
+image.gpu\sokol\stm_diff(input_new_ticks input_old_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-250) · [LMX adapter: image.lm2:57800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57800)
@@ -13855,7 +13855,7 @@ SOKOL_TIME_API_DECL uint64_t stm_laptime ( uint64_t * last_time )
 **Call shape [`stm_laptime`](../image.lm2#L56884):**
 
 ```lm2
-image\gpu\sokol\stm_laptime(input_last_time)
+image.gpu\sokol\stm_laptime(input_last_time)
 ```
 
 **Implementation in header:** [sokol_time.h:263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-263) · [LMX adapter: image.lm2:56879](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56879)
@@ -13885,7 +13885,7 @@ SOKOL_TIME_API_DECL double stm_ms ( uint64_t ticks )
 **Call shape [`stm_ms`](../image.lm2#L57824):**
 
 ```lm2
-image\gpu\sokol\stm_ms(input_ticks)
+image.gpu\sokol\stm_ms(input_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-307) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57819)
@@ -13913,7 +13913,7 @@ SOKOL_TIME_API_DECL uint64_t stm_now ( void )
 **Call shape [`stm_now`](../image.lm2#L56183):**
 
 ```lm2
-image\gpu\sokol\stm_now()
+image.gpu\sokol\stm_now()
 ```
 
 **Implementation in header:** [sokol_time.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-229) · [LMX adapter: image.lm2:56172](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56172)
@@ -13943,7 +13943,7 @@ SOKOL_TIME_API_DECL double stm_ns ( uint64_t ticks )
 **Call shape [`stm_ns`](../image.lm2#L57829):**
 
 ```lm2
-image\gpu\sokol\stm_ns(input_ticks)
+image.gpu\sokol\stm_ns(input_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-315) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57819)
@@ -13973,7 +13973,7 @@ SOKOL_TIME_API_DECL uint64_t stm_round_to_common_refresh_rate ( uint64_t frame_t
 **Call shape [`stm_round_to_common_refresh_rate`](../image.lm2#L57796):**
 
 ```lm2
-image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
+image.gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 ```
 
 <a id="worked-capi_9f09852af8c33a50"></a>
@@ -13982,7 +13982,7 @@ image\gpu\sokol\stm_round_to_common_refresh_rate(input_frame_ticks)
 Compare the result of `stm_round_to_common_refresh_rate` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint64_t image\gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
+measured :uint64_t image.gpu\sokol\stm_round_to_common_refresh_rate(frame_ticks)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14015,7 +14015,7 @@ SOKOL_TIME_API_DECL double stm_sec ( uint64_t ticks )
 **Call shape [`stm_sec`](../image.lm2#L57834):**
 
 ```lm2
-image\gpu\sokol\stm_sec(input_ticks)
+image.gpu\sokol\stm_sec(input_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-303) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57819)
@@ -14041,7 +14041,7 @@ SOKOL_TIME_API_DECL void stm_setup ( void )
 **Call shape [`stm_setup`](../image.lm2#L56418):**
 
 ```lm2
-image\gpu\sokol\stm_setup()
+image.gpu\sokol\stm_setup()
 ```
 
 **Implementation in header:** [sokol_time.h:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-211) · [LMX adapter: image.lm2:56186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -14071,7 +14071,7 @@ SOKOL_TIME_API_DECL uint64_t stm_since ( uint64_t start_ticks )
 **Call shape [`stm_since`](../image.lm2#L57815):**
 
 ```lm2
-image\gpu\sokol\stm_since(input_start_ticks)
+image.gpu\sokol\stm_since(input_start_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-259) · [LMX adapter: image.lm2:57810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57810)
@@ -14101,7 +14101,7 @@ SOKOL_TIME_API_DECL double stm_us ( uint64_t ticks )
 **Call shape [`stm_us`](../image.lm2#L57839):**
 
 ```lm2
-image\gpu\sokol\stm_us(input_ticks)
+image.gpu\sokol\stm_us(input_ticks)
 ```
 
 **Implementation in header:** [sokol_time.h:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_time.h&lang=en#line-311) · [LMX adapter: image.lm2:57819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57819)

@@ -30,12 +30,12 @@ AEAD одновременно шифрует сообщение и провер�
 | `ad`, `adlen` | Дополнительные аутентифицируемые данные аутентифицируются и передаются при decrypt без изменения. |
 | `mac`, `mlen_p`, `clen_p`, `maclen_p` | `mac` — 32 байта. Combined-форма добавляет их к шифротексту, detached записывает отдельно в `mac`. Выходные указатели сообщают записанные длины. |
 
-- [`crypto\crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439)
+- [`crypto.crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439)
 
   **Пример LMX:**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_abytes()
+  crypto.libsodium\crypto_aead_aegis128l_abytes()
   ```
 
   Ожидаемый результат — `32`.
@@ -43,7 +43,7 @@ AEAD одновременно шифрует сообщение и провер�
   **Форма вызова [`crypto_aead_aegis128l_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6439):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_abytes()
+  crypto.libsodium\crypto_aead_aegis128l_abytes()
   ```
 
   **Реализация C:** [aead_aegis128l.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-43)
@@ -56,12 +56,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386)
+- [`crypto.crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386)
 
   **Форма вызова [`crypto_aead_aegis128l_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5386):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis128l.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-84)
@@ -74,12 +74,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873)
+- [`crypto.crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873)
 
   **Форма вызова [`crypto_aead_aegis128l_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4873):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis128l.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-128)
@@ -92,12 +92,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
+- [`crypto.crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131)
 
   **Форма вызова [`crypto_aead_aegis128l_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5131):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis128l.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-61)
@@ -110,12 +110,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
+- [`crypto.crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983)
 
   **Форма вызова [`crypto_aead_aegis128l_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4983):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis128l_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis128l.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-107)
@@ -128,12 +128,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444)
+- [`crypto.crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444)
 
   **Форма вызова [`crypto_aead_aegis128l_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6444):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_keybytes()
+  crypto.libsodium\crypto_aead_aegis128l_keybytes()
   ```
 
   <a id="worked-capi_2154608646f83f89"></a>
@@ -142,7 +142,7 @@ AEAD одновременно шифрует сообщение и провер�
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis128l_keybytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_aead_aegis128l_keybytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -157,12 +157,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374)
+- [`crypto.crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374)
 
   **Форма вызова [`crypto_aead_aegis128l_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8374):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_keygen(input_k)
+  crypto.libsodium\crypto_aead_aegis128l_keygen(input_k)
   ```
 
   **Реализация C:** [aead_aegis128l.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-55)
@@ -175,12 +175,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449)
+- [`crypto.crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449)
 
   **Форма вызова [`crypto_aead_aegis128l_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6449):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_messagebytes_max()
+  crypto.libsodium\crypto_aead_aegis128l_messagebytes_max()
   ```
 
   **Реализация C:** [aead_aegis128l.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-49)
@@ -193,12 +193,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454)
+- [`crypto.crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454)
 
   **Форма вызова [`crypto_aead_aegis128l_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6454):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_npubbytes()
+  crypto.libsodium\crypto_aead_aegis128l_npubbytes()
   ```
 
   **Реализация C:** [aead_aegis128l.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-37)
@@ -211,12 +211,12 @@ AEAD одновременно шифрует сообщение и провер�
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459)
+- [`crypto.crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459)
 
   **Форма вызова [`crypto_aead_aegis128l_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6459):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis128l_nsecbytes()
+  crypto.libsodium\crypto_aead_aegis128l_nsecbytes()
   ```
 
   **Реализация C:** [aead_aegis128l.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis128l%2Faead_aegis128l.c&lang=ru#line-31)
@@ -238,7 +238,7 @@ AEAD одновременно шифрует сообщение и провер�
 TaggedSize:
     return: size_t
     run:
-        tagLength :size_t crypto\libsodium\crypto_aead_aegis128l_abytes()
+        tagLength :size_t crypto.libsodium\crypto_aead_aegis128l_abytes()
         return: tagLength + 100
 ```
 
@@ -261,12 +261,12 @@ TaggedSize:
 | `ad`, `adlen` | Дополнительные аутентифицируемые данные аутентифицируются и передаются при decrypt без изменения. |
 | `mac`, `mlen_p`, `clen_p`, `maclen_p` | `mac` — 32 байта. Combined-форма добавляет их к шифротексту, detached записывает отдельно в `mac`. Выходные указатели сообщают записанные длины. |
 
-- [`crypto\crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464)
+- [`crypto.crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464)
 
   **Форма вызова [`crypto_aead_aegis256_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6464):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_abytes()
+  crypto.libsodium\crypto_aead_aegis256_abytes()
   ```
 
   <a id="worked-capi_dc13ee77f628a020"></a>
@@ -275,7 +275,7 @@ TaggedSize:
   Сколько знаков займёт шестнадцатеричная запись блока из `crypto_aead_aegis256_abytes()` байтов?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_aead_aegis256_abytes(), hexDigits := bytes * 2
   ```
 
   Один байт даёт два знака. Например, для 32 байтов понадобится 64 позиции.
@@ -290,12 +290,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401)
+- [`crypto.crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401)
 
   **Форма вызова [`crypto_aead_aegis256_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5401):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis256.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-84)
@@ -308,12 +308,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889)
+- [`crypto.crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889)
 
   **Форма вызова [`crypto_aead_aegis256_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4889):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis256.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-128)
@@ -326,12 +326,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147)
+- [`crypto.crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147)
 
   **Форма вызова [`crypto_aead_aegis256_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5147):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis256.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-61)
@@ -344,12 +344,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002)
+- [`crypto.crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002)
 
   **Форма вызова [`crypto_aead_aegis256_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5002):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aegis256_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_aegis256.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-107)
@@ -362,12 +362,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
+- [`crypto.crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469)
 
   **Форма вызова [`crypto_aead_aegis256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6469):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_keybytes()
+  crypto.libsodium\crypto_aead_aegis256_keybytes()
   ```
 
   **Реализация C:** [aead_aegis256.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-25)
@@ -380,12 +380,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384)
+- [`crypto.crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384)
 
   **Форма вызова [`crypto_aead_aegis256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8384):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_keygen(input_k)
+  crypto.libsodium\crypto_aead_aegis256_keygen(input_k)
   ```
 
   **Реализация C:** [aead_aegis256.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-55)
@@ -398,12 +398,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474)
+- [`crypto.crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474)
 
   **Форма вызова [`crypto_aead_aegis256_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6474):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_messagebytes_max()
+  crypto.libsodium\crypto_aead_aegis256_messagebytes_max()
   ```
 
   **Реализация C:** [aead_aegis256.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-49)
@@ -416,12 +416,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479)
+- [`crypto.crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479)
 
   **Форма вызова [`crypto_aead_aegis256_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6479):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_npubbytes()
+  crypto.libsodium\crypto_aead_aegis256_npubbytes()
   ```
 
   **Реализация C:** [aead_aegis256.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-37)
@@ -434,12 +434,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
+- [`crypto.crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484)
 
   **Форма вызова [`crypto_aead_aegis256_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6484):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aegis256_nsecbytes()
+  crypto.libsodium\crypto_aead_aegis256_nsecbytes()
   ```
 
   **Реализация C:** [aead_aegis256.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faegis256%2Faead_aegis256.c&lang=ru#line-31)
@@ -467,12 +467,12 @@ TaggedSize:
 | `input_len`, `input_length` | Число входных байтов очередного вызова CCM/GCM update. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489)
+- [`crypto.crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489)
 
   **Форма вызова [`crypto_aead_aes256gcm_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6489):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_abytes()
+  crypto.libsodium\crypto_aead_aes256gcm_abytes()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-27)
@@ -485,14 +485,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601)
+- [`crypto.crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601)
 
   -- Интерфейс предварительных вычислений --
 
   **Форма вызова [`crypto_aead_aes256gcm_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L2601):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_beforenm(input_ctx_ input_k)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-100) · [aead_aes256gcm_aesni.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-720) · [aead_aes256gcm_armcrypto.c:772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-772)
@@ -505,12 +505,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416)
+- [`crypto.crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416)
 
   **Форма вызова [`crypto_aead_aes256gcm_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5416):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-90) · [aead_aes256gcm_aesni.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-989) · [aead_aes256gcm_armcrypto.c:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1041)
@@ -523,12 +523,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
+- [`crypto.crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359)
 
   **Форма вызова [`crypto_aead_aes256gcm_decrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5359):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_afternm(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_ctx_)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-141) · [aead_aes256gcm_aesni.c:943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-943) · [aead_aes256gcm_armcrypto.c:995](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-995)
@@ -541,12 +541,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
+- [`crypto.crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905)
 
   **Форма вызова [`crypto_aead_aes256gcm_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4905):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-79) · [aead_aes256gcm_aesni.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-966) · [aead_aes256gcm_armcrypto.c:1018](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1018)
@@ -559,12 +559,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790)
+- [`crypto.crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790)
 
   **Форма вызова [`crypto_aead_aes256gcm_decrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4790):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_decrypt_detached_afternm(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_ctx_)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-130) · [aead_aes256gcm_aesni.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-898) · [aead_aes256gcm_armcrypto.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-950)
@@ -577,12 +577,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163)
+- [`crypto.crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163)
 
   **Форма вызова [`crypto_aead_aes256gcm_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5163):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-69) · [aead_aes256gcm_aesni.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-779) · [aead_aes256gcm_armcrypto.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-831)
@@ -595,12 +595,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236)
+- [`crypto.crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236)
 
   **Форма вызова [`crypto_aead_aes256gcm_encrypt_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5236):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_afternm(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-119) · [aead_aes256gcm_aesni.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-819) · [aead_aes256gcm_armcrypto.c:871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-871)
@@ -613,12 +613,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
+- [`crypto.crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021)
 
   **Форма вызова [`crypto_aead_aes256gcm_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5021):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-58) · [aead_aes256gcm_aesni.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-797) · [aead_aes256gcm_armcrypto.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-849)
@@ -631,12 +631,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104)
+- [`crypto.crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104)
 
   **Форма вызова [`crypto_aead_aes256gcm_encrypt_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L5104):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
+  crypto.libsodium\crypto_aead_aes256gcm_encrypt_detached_afternm(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_ctx_)
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-107) · [aead_aes256gcm_aesni.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-737) · [aead_aes256gcm_armcrypto.c:789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-789)
@@ -649,12 +649,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
+- [`crypto.crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401)
 
   **Форма вызова [`crypto_aead_aes256gcm_is_available`](../../docs/core_catalog/bindings/crypto.lm2#L6401):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_is_available()
+  crypto.libsodium\crypto_aead_aes256gcm_is_available()
   ```
 
   **Реализация C — варианты исходников:** [aead_aes256gcm.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-152) · [aead_aes256gcm_aesni.c:1011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faesni%2Faead_aes256gcm_aesni.c&lang=ru#line-1011) · [aead_aes256gcm_armcrypto.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Farmcrypto%2Faead_aes256gcm_armcrypto.c&lang=ru#line-1063)
@@ -667,12 +667,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494)
+- [`crypto.crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494)
 
   **Форма вызова [`crypto_aead_aes256gcm_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6494):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_keybytes()
+  crypto.libsodium\crypto_aead_aes256gcm_keybytes()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-9)
@@ -685,12 +685,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394)
+- [`crypto.crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394)
 
   **Форма вызова [`crypto_aead_aes256gcm_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8394):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_keygen(input_k)
+  crypto.libsodium\crypto_aead_aes256gcm_keygen(input_k)
   ```
 
   **Реализация C:** [aead_aes256gcm.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-45)
@@ -703,12 +703,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499)
+- [`crypto.crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499)
 
   **Форма вызова [`crypto_aead_aes256gcm_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6499):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_messagebytes_max()
+  crypto.libsodium\crypto_aead_aes256gcm_messagebytes_max()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-39)
@@ -721,12 +721,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504)
+- [`crypto.crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504)
 
   **Форма вызова [`crypto_aead_aes256gcm_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6504):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_npubbytes()
+  crypto.libsodium\crypto_aead_aes256gcm_npubbytes()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-21)
@@ -739,12 +739,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509)
+- [`crypto.crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509)
 
   **Форма вызова [`crypto_aead_aes256gcm_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6509):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_nsecbytes()
+  crypto.libsodium\crypto_aead_aes256gcm_nsecbytes()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-15)
@@ -757,12 +757,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514)
+- [`crypto.crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514)
 
   **Форма вызова [`crypto_aead_aes256gcm_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6514):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_aes256gcm_statebytes()
+  crypto.libsodium\crypto_aead_aes256gcm_statebytes()
   ```
 
   **Реализация C:** [aead_aes256gcm.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Faes256gcm%2Faead_aes256gcm.c&lang=ru#line-33)
@@ -775,7 +775,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239)
+- [`crypto.mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239)
 
   Эта function выполняет расшифровку buffer с аутентификацией CCM.
 
@@ -786,7 +786,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14239):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   **Реализация C:** [ccm.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-633)
@@ -799,7 +799,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299)
+- [`crypto.mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299)
 
   Эта function шифрует buffer с помощью CCM.
 
@@ -809,7 +809,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14299):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -832,7 +832,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
+- [`crypto.mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201)
 
   Эта function завершает операцию CCM и генерирует тег аутентификации.
 
@@ -842,7 +842,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14201):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_finish(input_ctx input_tag input_tag_len)
   ```
 
   <details>
@@ -866,14 +866,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813)
+- [`crypto.mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813)
 
   Эта function освобождает и очищает указанный context CCM и базовый подконтекст шифрования.
 
   **Форма вызова [`mbedtls_ccm_free`](../../docs/core_catalog/bindings/crypto.lm2#L21813):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_free(input_ctx)
+  crypto.mbedtls\mbedtls_ccm_free(input_ctx)
   ```
 
   <details>
@@ -893,14 +893,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820)
+- [`crypto.mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820)
 
   Эта function инициализирует указанный context CCM, чтобы сделать ссылки действительными и подготовить context для mbedtls_ccm_setkey() или mbedtls_ccm_free().
 
   **Форма вызова [`mbedtls_ccm_init`](../../docs/core_catalog/bindings/crypto.lm2#L21820):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_init(input_ctx)
+  crypto.mbedtls\mbedtls_ccm_init(input_ctx)
   ```
 
   <details>
@@ -920,7 +920,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
+- [`crypto.mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071)
 
   Процедура проверки CCM.
 
@@ -930,7 +930,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10071):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_ccm_self_test(input_verbose)
   ```
 
   <a id="worked-capi_9f830c39cb741946"></a>
@@ -941,7 +941,7 @@ TaggedSize:
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_ccm_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_ccm_self_test(verbose)
       passed := status = 0
   ```
 
@@ -957,7 +957,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341)
+- [`crypto.mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341)
 
   Эта function объявляет длину сообщения и дополнительные данные для операции шифрования или дешифрования CCM.
 
@@ -967,7 +967,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L14341):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_set_lengths(input_ctx input_total_ad_len input_plaintext_len input_tag_len)
   ```
 
   <details>
@@ -991,7 +991,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182)
+- [`crypto.mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182)
 
   Эта function инициализирует context CCM, заданный в parameter ctx, и устанавливает cryptographic key.
 
@@ -1001,7 +1001,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14182):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
+  crypto.mbedtls\mbedtls_ccm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   **Реализация C:** [ccm.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fccm.c&lang=ru#line-52)
@@ -1014,7 +1014,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263)
+- [`crypto.mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263)
 
   Эта function выполняет расшифровку buffer с аутентификацией CCM*.
 
@@ -1025,7 +1025,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_star_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14263):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_star_auth_decrypt(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -1047,7 +1047,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322)
+- [`crypto.mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322)
 
   Эта function шифрует buffer с помощью CCM*.
 
@@ -1057,7 +1057,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_star_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14322):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_ccm_star_encrypt_and_tag(input_ctx input_length input_iv input_iv_len input_ad input_ad_len input_input input_output input_tag input_tag_len)
   ```
 
   <details>
@@ -1085,7 +1085,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164)
+- [`crypto.mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164)
 
   Эта function запускает операцию шифрования или дешифрования CCM.
 
@@ -1095,7 +1095,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14164):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_ccm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   <details>
@@ -1119,7 +1119,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143)
+- [`crypto.mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143)
 
   Эта function передает input buffer в текущую операцию шифрования или дешифрования CCM.
 
@@ -1129,7 +1129,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_update`](../../docs/core_catalog/bindings/crypto.lm2#L14143):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
+  crypto.mbedtls\mbedtls_ccm_update(input_ctx input_input input_input_len input_output input_output_size input_output_len)
   ```
 
   <details>
@@ -1166,7 +1166,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116)
+- [`crypto.mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116)
 
   Эта function передает input buffer в качестве связанных данных (аутентифицированных, но не зашифрованных данных) в операции шифрования или дешифрования CCM.
 
@@ -1176,7 +1176,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_ccm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L14116):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
+  crypto.mbedtls\mbedtls_ccm_update_ad(input_ctx input_ad input_ad_len)
   ```
 
   <details>
@@ -1202,7 +1202,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487)
+- [`crypto.mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487)
 
   Эта function выполняет расшифровку buffer с аутентификацией GCM.
 
@@ -1213,7 +1213,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L16487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
+  crypto.mbedtls\mbedtls_gcm_auth_decrypt(input_ctx input_length input_iv input_iv_len input_add input_add_len input_tag input_tag_len input_input input_output)
   ```
 
   <details>
@@ -1233,7 +1233,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402)
+- [`crypto.mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402)
 
   Эта function выполняет шифрование или дешифрование buffer GCM.
 
@@ -1243,7 +1243,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_crypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L16402):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
+  crypto.mbedtls\mbedtls_gcm_crypt_and_tag(input_ctx input_mode input_length input_iv input_iv_len input_add input_add_len input_input input_output input_tag_len input_tag)
   ```
 
   <details>
@@ -1265,7 +1265,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450)
+- [`crypto.mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450)
 
   Эта function завершает операцию GCM и генерирует тег аутентификации.
 
@@ -1276,7 +1276,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16450):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
+  crypto.mbedtls\mbedtls_gcm_finish(input_ctx input_output input_output_size input_output_length input_tag input_tag_len)
   ```
 
   <details>
@@ -1296,14 +1296,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138)
+- [`crypto.mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138)
 
   Эта function очищает context GCM и базовый подконтекст шифрования.
 
   **Форма вызова [`mbedtls_gcm_free`](../../docs/core_catalog/bindings/crypto.lm2#L22138):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_free(input_ctx)
+  crypto.mbedtls\mbedtls_gcm_free(input_ctx)
   ```
 
   **Реализация C:** [gcm.c:770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-770)
@@ -1316,14 +1316,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145)
+- [`crypto.mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145)
 
   Эта function инициализирует указанный context GCM, чтобы сделать ссылки действительными, и подготавливает context для mbedtls_gcm_setkey() или mbedtls_gcm_free().
 
   **Форма вызова [`mbedtls_gcm_init`](../../docs/core_catalog/bindings/crypto.lm2#L22145):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_init(input_ctx)
+  crypto.mbedtls\mbedtls_gcm_init(input_ctx)
   ```
 
   <details>
@@ -1345,7 +1345,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127)
+- [`crypto.mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127)
 
   Процедура проверки GCM.
 
@@ -1355,7 +1355,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10127):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_gcm_self_test(input_verbose)
   ```
 
   **Реализация C:** [gcm.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-1017)
@@ -1368,7 +1368,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421)
+- [`crypto.mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421)
 
   Эта function связывает context GCM с алгоритмом шифрования и ключом.
 
@@ -1378,7 +1378,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L16421):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
+  crypto.mbedtls\mbedtls_gcm_setkey(input_ctx input_cipher input_key input_keybits)
   ```
 
   **Реализация C:** [gcm.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-162)
@@ -1391,7 +1391,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359)
+- [`crypto.mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359)
 
   Эта function запускает операцию шифрования или дешифрования GCM.
 
@@ -1400,7 +1400,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16359):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
+  crypto.mbedtls\mbedtls_gcm_starts(input_ctx input_mode input_iv input_iv_len)
   ```
 
   **Реализация C:** [gcm.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fgcm.c&lang=ru#line-377)
@@ -1413,7 +1413,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340)
+- [`crypto.mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340)
 
   Эта function передает input buffer в текущую операцию шифрования или дешифрования GCM.
 
@@ -1424,7 +1424,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_update`](../../docs/core_catalog/bindings/crypto.lm2#L16340):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\mbedtls_gcm_update(input_ctx input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -1455,7 +1455,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313)
+- [`crypto.mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313)
 
   Эта function передает input buffer в качестве связанных данных (аутентифицированных, но не зашифрованных данных) в операции шифрования или дешифрования GCM.
 
@@ -1464,7 +1464,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_gcm_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L16313):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
+  crypto.mbedtls\mbedtls_gcm_update_ad(input_ctx input_add input_add_len)
   ```
 
   <details>
@@ -1507,12 +1507,12 @@ TaggedSize:
 | `ctx`, `mode` | Mbed TLS context проходит setkey → starts → update_aad → update → finish. При decrypt результат используют после проверки `tag`. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519)
+- [`crypto.crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6519):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_abytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_abytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-387)
@@ -1525,12 +1525,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431)
+- [`crypto.crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5431):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-218)
@@ -1543,12 +1543,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921)
+- [`crypto.crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4921):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-167)
@@ -1561,12 +1561,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179)
+- [`crypto.crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5179):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-61)
@@ -1579,12 +1579,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
+- [`crypto.crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5040):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-21)
@@ -1597,12 +1597,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6524):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_abytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-351)
@@ -1615,12 +1615,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5446):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-303)
@@ -1633,12 +1633,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4937):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-248)
@@ -1651,12 +1651,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5195):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-136)
@@ -1669,12 +1669,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5059):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-92)
@@ -1687,14 +1687,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530)
 
   -- Конструкция IETF ChaCha20-Poly1305 с одноразовым номером 96 и внутренним счетчиком 32 --
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6530):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keybytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-333)
@@ -1707,12 +1707,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8414):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_keygen(input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-363)
@@ -1725,12 +1725,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6535):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_messagebytes_max()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-357)
@@ -1743,12 +1743,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6540):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_npubbytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-339)
@@ -1761,12 +1761,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545)
+- [`crypto.crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6545):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_ietf_nsecbytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-345)
@@ -1779,14 +1779,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551)
+- [`crypto.crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551)
 
   -- Оригинальная конструкция ChaCha20-Poly1305 с одноразовым номером 64 и внутренним счетчиком 64 --
 
   **Форма вызова [`crypto_aead_chacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6551):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
   ```
 
   <a id="worked-capi_aba3d3ddede0c026"></a>
@@ -1796,7 +1796,7 @@ TaggedSize:
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_aead_chacha20poly1305_keybytes()
+      bytes := crypto.libsodium\crypto_aead_chacha20poly1305_keybytes()
       hexDigits := bytes * 2
   ```
 
@@ -1812,12 +1812,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404)
+- [`crypto.crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8404):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_aead_chacha20poly1305_keygen(input_k)
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-399)
@@ -1830,12 +1830,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556)
+- [`crypto.crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6556):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_aead_chacha20poly1305_messagebytes_max()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-393)
@@ -1848,12 +1848,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561)
+- [`crypto.crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6561):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_npubbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_npubbytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-375)
@@ -1866,12 +1866,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566)
+- [`crypto.crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566)
 
   **Форма вызова [`crypto_aead_chacha20poly1305_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6566):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_chacha20poly1305_nsecbytes()
+  crypto.libsodium\crypto_aead_chacha20poly1305_nsecbytes()
   ```
 
   **Реализация C:** [aead_chacha20poly1305.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fchacha20poly1305%2Faead_chacha20poly1305.c&lang=ru#line-381)
@@ -1884,12 +1884,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L6571):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_abytes()
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-248)
@@ -1902,12 +1902,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5461):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt(input_m input_mlen_p input_nsec input_c input_clen input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-200)
@@ -1920,12 +1920,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_decrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4953):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_decrypt_detached(input_m input_nsec input_c input_clen input_mac input_ad input_adlen input_npub input_k)
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-176)
@@ -1938,12 +1938,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L5211):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt(input_c input_clen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-148)
@@ -1956,12 +1956,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_encrypt_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5078):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_encrypt_detached(input_c input_mac input_maclen_p input_m input_mlen input_ad input_adlen input_nsec input_npub input_k)
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-122)
@@ -1974,12 +1974,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6576):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keybytes()
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-230)
@@ -1992,12 +1992,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8424):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_keygen(input_k)
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-260)
@@ -2010,12 +2010,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6581):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_messagebytes_max()
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-254)
@@ -2028,12 +2028,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_npubbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6586):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_npubbytes()
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-236)
@@ -2046,12 +2046,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591)
+- [`crypto.crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591)
 
   **Форма вызова [`crypto_aead_xchacha20poly1305_ietf_nsecbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6591):**
 
   ```lm2
-  crypto\libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
+  crypto.libsodium\crypto_aead_xchacha20poly1305_ietf_nsecbytes()
   ```
 
   **Реализация C:** [aead_xchacha20poly1305.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_aead%2Fxchacha20poly1305%2Faead_xchacha20poly1305.c&lang=ru#line-242)
@@ -2064,12 +2064,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847)
+- [`crypto.crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4847):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-19)
@@ -2082,12 +2082,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359)
+- [`crypto.crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4359):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-75)
@@ -2100,12 +2100,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
+- [`crypto.crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7705):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_keybytes()
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-159)
@@ -2118,12 +2118,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
+- [`crypto.crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7710):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_macbytes()
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-171)
@@ -2136,12 +2136,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
+- [`crypto.crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7715):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_messagebytes_max()
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-177)
@@ -2154,12 +2154,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
+- [`crypto.crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7720):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_noncebytes()
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-165)
@@ -2172,12 +2172,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965)
+- [`crypto.crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3965):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-89)
@@ -2190,12 +2190,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542)
+- [`crypto.crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542)
 
   **Форма вызова [`crypto_secretbox_xchacha20poly1305_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4542):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xchacha20poly1305_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xchacha20poly1305.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxchacha20poly1305%2Fsecretbox_xchacha20poly1305.c&lang=ru#line-144)
@@ -2208,12 +2208,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371)
+- [`crypto.crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4371):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-8)
@@ -2226,14 +2226,14 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726)
 
   -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7726):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_boxzerobytes()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-70)
@@ -2246,12 +2246,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7731):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keybytes()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-52)
@@ -2264,12 +2264,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8587):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_keygen(input_k)
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-88)
@@ -2282,12 +2282,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7736):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_macbytes()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-76)
@@ -2300,12 +2300,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7741):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_messagebytes_max()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-82)
@@ -2318,12 +2318,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7746):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_noncebytes()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-58)
@@ -2336,12 +2336,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_open`](../../docs/core_catalog/bindings/crypto.lm2#L4554):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_open(input_m input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-27)
@@ -2354,12 +2354,12 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
+- [`crypto.crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751)
 
   **Форма вызова [`crypto_secretbox_xsalsa20poly1305_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7751):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
+  crypto.libsodium\crypto_secretbox_xsalsa20poly1305_zerobytes()
   ```
 
   **Реализация C:** [secretbox_xsalsa20poly1305.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fxsalsa20poly1305%2Fsecretbox_xsalsa20poly1305.c&lang=ru#line-64)
@@ -2372,7 +2372,7 @@ TaggedSize:
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479)
+- [`crypto.mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479)
 
   Эта function выполняет полную расшифровку с аутентификацией ChaCha20-Poly1305 с использованием ранее установленного ключа.
 
@@ -2384,7 +2384,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_auth_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L14479):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
+  crypto.mbedtls\mbedtls_chachapoly_auth_decrypt(input_ctx input_length input_nonce input_aad input_aad_len input_tag input_input input_output)
   ```
 
   <details>
@@ -2406,7 +2406,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511)
+- [`crypto.mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511)
 
   Эта function выполняет полное шифрование с аутентификацией ChaCha20-Poly1305 с использованием ранее установленного ключа.
 
@@ -2417,7 +2417,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_encrypt_and_tag`](../../docs/core_catalog/bindings/crypto.lm2#L14511):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
+  crypto.mbedtls\mbedtls_chachapoly_encrypt_and_tag(input_ctx input_length input_nonce input_aad input_aad_len input_input input_output input_tag)
   ```
 
   <details>
@@ -2441,7 +2441,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548)
+- [`crypto.mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548)
 
   Эта function завершила операцию ChaCha20-Poly1305 и сгенерировала MAC (тег аутентификации).
 
@@ -2452,7 +2452,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
+  crypto.mbedtls\mbedtls_chachapoly_finish(input_ctx input_mac)
   ```
 
   <details>
@@ -2472,14 +2472,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848)
+- [`crypto.mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848)
 
   Эта function освобождает и очищает указанный context ChaCha20-Poly1305.
 
   **Форма вызова [`mbedtls_chachapoly_free`](../../docs/core_catalog/bindings/crypto.lm2#L21848):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_free(input_ctx)
+  crypto.mbedtls\mbedtls_chachapoly_free(input_ctx)
   ```
 
   **Реализация C:** [chachapoly.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-82)
@@ -2492,14 +2492,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
+- [`crypto.mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854)
 
   Эта function инициализирует указанный context ChaCha20-Poly1305.
 
   **Форма вызова [`mbedtls_chachapoly_init`](../../docs/core_catalog/bindings/crypto.lm2#L21854):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_init(input_ctx)
+  crypto.mbedtls\mbedtls_chachapoly_init(input_ctx)
   ```
 
   <details>
@@ -2537,7 +2537,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085)
+- [`crypto.mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085)
 
   Процедура проверки ChaCha20-Poly1305.
 
@@ -2547,7 +2547,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10085):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_chachapoly_self_test(input_verbose)
   ```
 
   **Реализация C:** [chachapoly.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-436)
@@ -2560,7 +2560,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428)
+- [`crypto.mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428)
 
   Эта function устанавливает симметричный cryptographic key ChaCha20-Poly1305.
 
@@ -2570,7 +2570,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_setkey`](../../docs/core_catalog/bindings/crypto.lm2#L14428):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
+  crypto.mbedtls\mbedtls_chachapoly_setkey(input_ctx input_key)
   ```
 
   **Реализация C:** [chachapoly.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fchachapoly.c&lang=ru#line-96)
@@ -2583,7 +2583,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413)
+- [`crypto.mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413)
 
   Эта function запускает операцию шифрования или дешифрования ChaCha20-Poly1305.
 
@@ -2593,7 +2593,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14413):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
+  crypto.mbedtls\mbedtls_chachapoly_starts(input_ctx input_nonce input_mode)
   ```
 
   <details>
@@ -2618,7 +2618,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
+- [`crypto.mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533)
 
   Таким образом, function передает данные для шифрования или дешифрования в текущую операцию ChaCha20-Poly1305.
 
@@ -2630,7 +2630,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_update`](../../docs/core_catalog/bindings/crypto.lm2#L14533):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
+  crypto.mbedtls\mbedtls_chachapoly_update(input_ctx input_len input_input input_output)
   ```
 
   <details>
@@ -2654,7 +2654,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447)
+- [`crypto.mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447)
 
   Эта function передает дополнительные данные для аутентификации в текущую операцию ChaCha20-Poly1305.
 
@@ -2665,7 +2665,7 @@ TaggedSize:
   **Форма вызова [`mbedtls_chachapoly_update_aad`](../../docs/core_catalog/bindings/crypto.lm2#L14447):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
+  crypto.mbedtls\mbedtls_chachapoly_update_aad(input_ctx input_aad input_aad_len)
   ```
 
   <details>
@@ -2709,12 +2709,12 @@ TaggedSize:
 | `tag`, `tag_size`, `tag_length`, `m`, `mlen`, `c`, `clen`, `n`, `k` | PSA finish/verify передаёт `tag` отдельно. Libsodium secretbox использует `plaintext` `m`, `ciphertext` `c`, `nonce` `n` и `key` `k`; размеры определяются его size-функциями. |
 | `ad_length`, `plaintext_length`, `ciphertext_length`, `input_length`, `output_length`, `nonce_size` | `set_lengths` получает полные длины дополнительных данных и сообщения. `input_length` — длина очередной порции; выходные указатели `*_length` получают фактически записанное число байтов. При однопроходном вызове длина входа передаётся значением, длина выхода — указателем. `nonce_size` — ёмкость буфера генерируемого nonce. |
 
-- [`crypto\crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721)
+- [`crypto.crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721)
 
   **Форма вызова [`crypto_aead_init_djb`](../../docs/core_catalog/bindings/crypto.lm2#L25721):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_djb(input_ctx input_key input_nonce)
   ```
 
   **Реализация C:** [monocypher.c:2915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2915)
@@ -2727,12 +2727,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733)
+- [`crypto.crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733)
 
   **Форма вызова [`crypto_aead_init_ietf`](../../docs/core_catalog/bindings/crypto.lm2#L25733):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_ietf(input_ctx input_key input_nonce)
   ```
 
   **Реализация C:** [monocypher.c:2923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2923)
@@ -2745,12 +2745,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709)
+- [`crypto.crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709)
 
   **Форма вызова [`crypto_aead_init_x`](../../docs/core_catalog/bindings/crypto.lm2#L25709):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
+  crypto.monocypher\crypto_aead_init_x(input_ctx input_key input_nonce)
   ```
 
   **Реализация C:** [monocypher.c:2907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2907)
@@ -2763,12 +2763,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156)
+- [`crypto.crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156)
 
   **Форма вызова [`crypto_aead_lock`](../../docs/core_catalog/bindings/crypto.lm2#L26156):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
+  crypto.monocypher\crypto_aead_lock(input_cipher_text input_mac input_key input_nonce input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   **Реализация C:** [monocypher.c:2963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2963)
@@ -2781,12 +2781,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756)
+- [`crypto.crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756)
 
   **Форма вызова [`crypto_aead_read`](../../docs/core_catalog/bindings/crypto.lm2#L25756):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
+  crypto.monocypher\crypto_aead_read(input_ctx input_plain_text input_mac input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   **Реализация C:** [monocypher.c:2944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2944)
@@ -2799,12 +2799,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959)
+- [`crypto.crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959)
 
   **Форма вызова [`crypto_aead_unlock`](../../docs/core_catalog/bindings/crypto.lm2#L25959):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
+  crypto.monocypher\crypto_aead_unlock(input_plain_text input_mac input_key input_nonce input_ad input_ad_size input_cipher_text input_text_size)
   ```
 
   **Реализация C:** [monocypher.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2974)
@@ -2844,19 +2844,19 @@ TaggedSize:
           while: i < 24
               nonce[i] := 80 + i
               i += 1
-          crypto\crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
-          ok :int (crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
+          crypto.crypto_aead_lock(@ciphertext[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @message[0] 14)
+          ok :int (crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0)
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @message[0] 14) = 0
           ciphertext[0] ^= 1
-          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
           ciphertext[0] ^= 1
           header[0] ^= 1
-          if: crypto\crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
+          if: crypto.crypto_aead_unlock(@restored[0] @tag[0] @key[0] @nonce[0] @header[0] 4 @ciphertext[0] 14) = 0
               ok := 0
-          crypto\crypto_wipe(@key[0] 32)
-          crypto\crypto_wipe(@restored[0] 14)
+          crypto.crypto_wipe(@key[0] 32)
+          crypto.crypto_wipe(@restored[0] 14)
           if: ok = 0
               return: 1
           Standard\puts("monocypher-authenticated-message: ok")
@@ -2867,12 +2867,12 @@ TaggedSize:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-authenticated-message.lm3&lang=ru&ref=main#line-1)
 
-- [`crypto\crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778)
+- [`crypto.crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778)
 
   **Форма вызова [`crypto_aead_write`](../../docs/core_catalog/bindings/crypto.lm2#L25778):**
 
   ```lm2
-  crypto\monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
+  crypto.monocypher\crypto_aead_write(input_ctx input_cipher_text input_mac input_ad input_ad_size input_plain_text input_text_size)
   ```
 
   **Реализация C:** [monocypher.c:2931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-2931)
@@ -2885,12 +2885,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339)
+- [`crypto.crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339)
 
   **Форма вызова [`crypto_secretbox`](../../docs/core_catalog/bindings/crypto.lm2#L4339):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox.c:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-48)
@@ -2903,12 +2903,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
+- [`crypto.crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680)
 
   **Форма вызова [`crypto_secretbox_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7680):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_boxzerobytes()
+  crypto.libsodium\crypto_secretbox_boxzerobytes()
   ```
 
   **Реализация C:** [crypto_secretbox.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-24)
@@ -2921,12 +2921,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834)
+- [`crypto.crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834)
 
   **Форма вызова [`crypto_secretbox_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4834):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_detached(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox_easy.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-17)
@@ -2939,12 +2939,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348)
+- [`crypto.crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348)
 
   **Форма вызова [`crypto_secretbox_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4348):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_secretbox_easy(input_c input_m input_mlen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox_easy.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-71)
@@ -2957,12 +2957,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
+- [`crypto.crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685)
 
   **Форма вызова [`crypto_secretbox_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7685):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_keybytes()
+  crypto.libsodium\crypto_secretbox_keybytes()
   ```
 
   **Реализация C:** [crypto_secretbox.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-6)
@@ -2975,12 +2975,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577)
+- [`crypto.crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577)
 
   **Форма вызова [`crypto_secretbox_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8577):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_keygen(input_k)
+  crypto.libsodium\crypto_secretbox_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_secretbox.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-64)
@@ -2993,12 +2993,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
+- [`crypto.crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690)
 
   **Форма вызова [`crypto_secretbox_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7690):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_macbytes()
+  crypto.libsodium\crypto_secretbox_macbytes()
   ```
 
   **Реализация C:** [crypto_secretbox.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-30)
@@ -3011,12 +3011,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
+- [`crypto.crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695)
 
   **Форма вызова [`crypto_secretbox_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7695):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_messagebytes_max()
+  crypto.libsodium\crypto_secretbox_messagebytes_max()
   ```
 
   **Реализация C:** [crypto_secretbox.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-36)
@@ -3029,12 +3029,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
+- [`crypto.crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700)
 
   **Форма вызова [`crypto_secretbox_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7700):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_noncebytes()
+  crypto.libsodium\crypto_secretbox_noncebytes()
   ```
 
   **Реализация C:** [crypto_secretbox.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-12)
@@ -3047,12 +3047,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
+- [`crypto.crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520)
 
   **Форма вызова [`crypto_secretbox_open`](../../docs/core_catalog/bindings/crypto.lm2#L4520):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open(input_m input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-56)
@@ -3065,12 +3065,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952)
+- [`crypto.crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952)
 
   **Форма вызова [`crypto_secretbox_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L3952):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open_detached(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox_easy.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-83)
@@ -3083,12 +3083,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
+- [`crypto.crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530)
 
   **Форма вызова [`crypto_secretbox_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4530):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_secretbox_open_easy(input_m input_c input_clen input_n input_k)
   ```
 
   **Реализация C:** [crypto_secretbox_easy.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox_easy.c&lang=ru#line-138)
@@ -3101,12 +3101,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378)
+- [`crypto.crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378)
 
   **Форма вызова [`crypto_secretbox_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6378):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_primitive()
+  crypto.libsodium\crypto_secretbox_primitive()
   ```
 
   **Реализация C:** [crypto_secretbox.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-42)
@@ -3119,14 +3119,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757)
+- [`crypto.crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757)
 
   -- Интерфейс совместимости с NaCl ; Требует заполнения -
 
   **Форма вызова [`crypto_secretbox_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L7757):**
 
   ```lm2
-  crypto\libsodium\crypto_secretbox_zerobytes()
+  crypto.libsodium\crypto_secretbox_zerobytes()
   ```
 
   **Реализация C:** [crypto_secretbox.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretbox%2Fcrypto_secretbox.c&lang=ru#line-18)
@@ -3139,7 +3139,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
+- [`crypto.psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566)
 
   Прервите операцию AEAD.
 
@@ -3173,7 +3173,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22566):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_abort(input_operation)
+  crypto.mbedtls\psa_aead_abort(input_operation)
   ```
 
   <details>
@@ -3199,7 +3199,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189)
+- [`crypto.psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189)
 
   Обработать аутентифицированную операцию дешифрования.
 
@@ -3221,7 +3221,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11189):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
+  crypto.mbedtls\psa_aead_decrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_ciphertext input_ciphertext_length input_plaintext input_plaintext_size input_plaintext_length)
   ```
 
   <details>
@@ -3247,7 +3247,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
+- [`crypto.psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801)
 
   Установите ключ для многочастной операции расшифровки с аутентификацией.
 
@@ -3267,7 +3267,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_decrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18801):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_aead_decrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3307,7 +3307,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232)
+- [`crypto.psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232)
 
   Обработать операцию шифрования с проверкой подлинности.
 
@@ -3328,7 +3328,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11232):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
+  crypto.mbedtls\psa_aead_encrypt(input_key input_alg input_nonce input_nonce_length input_additional_data input_additional_data_length input_plaintext input_plaintext_length input_ciphertext input_ciphertext_size input_ciphertext_length)
   ```
 
   <details>
@@ -3354,7 +3354,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819)
+- [`crypto.psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819)
 
   Установите ключ для операции многочастного шифрования с проверкой подлинности.
 
@@ -3394,7 +3394,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_encrypt_setup`](../../docs/core_catalog/bindings/crypto.lm2#L18819):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_aead_encrypt_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3434,7 +3434,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913)
+- [`crypto.psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913)
 
   Завершите шифрование сообщения с помощью операции AEAD.
 
@@ -3474,7 +3474,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_finish`](../../docs/core_catalog/bindings/crypto.lm2#L18913):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
+  crypto.mbedtls\psa_aead_finish(input_operation input_ciphertext input_ciphertext_size input_ciphertext_length input_tag input_tag_size input_tag_length)
   ```
 
   <details>
@@ -3516,7 +3516,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842)
+- [`crypto.psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842)
 
   Создайте случайный одноразовый номер для операции шифрования с аутентификацией.
 
@@ -3533,7 +3533,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_generate_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18842):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
+  crypto.mbedtls\psa_aead_generate_nonce(input_operation input_nonce input_nonce_size input_nonce_length)
   ```
 
   <details>
@@ -3559,14 +3559,14 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787)
+- [`crypto.psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787)
 
   Возвращает начальное значение для object операции AEAD.
 
   **Форма вызова [`psa_aead_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20787):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_operation_init()
+  crypto.mbedtls\psa_aead_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-192) · [LMX adapter: crypto.lm2:20781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20781)
@@ -3579,7 +3579,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933)
+- [`crypto.psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933)
 
   Объявите длину сообщения и дополнительные данные для AEAD.
 
@@ -3595,7 +3595,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_set_lengths`](../../docs/core_catalog/bindings/crypto.lm2#L18933):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
+  crypto.mbedtls\psa_aead_set_lengths(input_operation input_ad_length input_plaintext_length)
   ```
 
   <a id="worked-capi_1f24662b2c8e3974"></a>
@@ -3604,7 +3604,7 @@ TaggedSize:
   Вызовем `psa_aead_set_lengths` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :crypto\mbedtls\psa_status_t crypto\mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
+  observed :crypto.mbedtls\psa_status_t crypto.mbedtls\psa_aead_set_lengths(operation ad_length plaintext_length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3638,7 +3638,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742)
+- [`crypto.psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742)
 
   Установите nonce для операции шифрования или дешифрования с проверкой подлинности.
 
@@ -3675,7 +3675,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_set_nonce`](../../docs/core_catalog/bindings/crypto.lm2#L18742):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
+  crypto.mbedtls\psa_aead_set_nonce(input_operation input_nonce input_nonce_length)
   ```
 
   <details>
@@ -3703,7 +3703,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776)
+- [`crypto.psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776)
 
   Зашифруйте или дешифруйте фрагмент сообщения в активной операции AEAD.
 
@@ -3743,7 +3743,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_update`](../../docs/core_catalog/bindings/crypto.lm2#L18776):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_aead_update(input_operation input_input input_input_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -3780,7 +3780,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722)
+- [`crypto.psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722)
 
   Передайте дополнительные данные в активную операцию AEAD.
 
@@ -3817,7 +3817,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_update_ad`](../../docs/core_catalog/bindings/crypto.lm2#L18722):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
+  crypto.mbedtls\psa_aead_update_ad(input_operation input_input input_input_length)
   ```
 
   <details>
@@ -3849,7 +3849,7 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877)
+- [`crypto.psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877)
 
   Завершите аутентификацию и расшифровку сообщения с помощью операции AEAD.
 
@@ -3870,7 +3870,7 @@ TaggedSize:
   **Форма вызова [`psa_aead_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18877):**
 
   ```lm2
-  crypto\mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
+  crypto.mbedtls\psa_aead_verify(input_operation input_plaintext input_plaintext_size input_plaintext_length input_tag input_tag_length)
   ```
 
   <details>
@@ -3922,12 +3922,12 @@ TaggedSize:
 | `ad`, `adlen` | Дополнительные аутентифицируемые данные аутентифицируются для отдельного сообщения; pull получает те же байты. |
 | `tag`, `tag_p` | Это тег типа сообщения: MESSAGE, PUSH, REKEY или FINAL. Push получает `tag`, pull записывает его в `tag_p`; MAC обрабатывается внутри ciphertext. |
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762)
+- [`crypto.crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_abytes`](../../docs/core_catalog/bindings/crypto.lm2#L7762):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
   ```
 
   <a id="worked-capi_129ebac4408885bd"></a>
@@ -3937,7 +3937,7 @@ TaggedSize:
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_secretstream_xchacha20poly1305_abytes()
+      bytes := crypto.libsodium\crypto_secretstream_xchacha20poly1305_abytes()
       hexDigits := bytes * 2
   ```
 
@@ -3953,12 +3953,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767)
+- [`crypto.crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_headerbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7767):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_headerbytes()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-277)
@@ -3971,12 +3971,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134)
+- [`crypto.crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_init_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3134):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_pull(input_state input_header input_k)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-68)
@@ -3989,12 +3989,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199)
+- [`crypto.crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_init_push`](../../docs/core_catalog/bindings/crypto.lm2#L3199):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_init_push(input_state input_header input_k)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-43)
@@ -4007,12 +4007,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772)
+- [`crypto.crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7772):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_keybytes()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-283)
@@ -4025,12 +4025,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597)
+- [`crypto.crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8597):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_keygen(input_k)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-36)
@@ -4043,12 +4043,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777)
+- [`crypto.crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7777):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_messagebytes_max()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-289)
@@ -4061,12 +4061,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159)
+- [`crypto.crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_pull`](../../docs/core_catalog/bindings/crypto.lm2#L3159):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_pull(input_state input_m input_mlen_p input_tag_p input_c input_clen input_ad input_adlen)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-180)
@@ -4079,12 +4079,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183)
+- [`crypto.crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_push`](../../docs/core_catalog/bindings/crypto.lm2#L3183):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_push(input_state input_c input_clen_p input_m input_mlen input_ad input_adlen input_tag)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-111)
@@ -4097,12 +4097,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197)
+- [`crypto.crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8197):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_rekey(input_state)
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-83)
@@ -4115,12 +4115,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782)
+- [`crypto.crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7782):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_statebytes()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-265)
@@ -4133,12 +4133,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_final`](../../docs/core_catalog/bindings/crypto.lm2#L8059):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_final()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-313)
@@ -4151,12 +4151,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_message`](../../docs/core_catalog/bindings/crypto.lm2#L8064):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_message()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-295)
@@ -4169,12 +4169,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_push`](../../docs/core_catalog/bindings/crypto.lm2#L8069):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_push()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-301)
@@ -4187,12 +4187,12 @@ TaggedSize:
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074)
+- [`crypto.crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074)
 
   **Форма вызова [`crypto_secretstream_xchacha20poly1305_tag_rekey`](../../docs/core_catalog/bindings/crypto.lm2#L8074):**
 
   ```lm2
-  crypto\libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
+  crypto.libsodium\crypto_secretstream_xchacha20poly1305_tag_rekey()
   ```
 
   **Реализация C:** [secretstream_xchacha20poly1305.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_secretstream%2Fxchacha20poly1305%2Fsecretstream_xchacha20poly1305.c&lang=ru#line-307)

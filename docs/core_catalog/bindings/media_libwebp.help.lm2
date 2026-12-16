@@ -32,15 +32,15 @@ C99Help_media_libwebp:
     ---
     Fixture:
         entry :[]char "capi_b4fa37c89c11a23d"
-        adapter :[]char "image\\WebPGetDecoderVersion"
-        call :[]char "image\\WebPGetDecoderVersion"
+        adapter :[]char "image.WebPGetDecoderVersion"
+        call :[]char "image.WebPGetDecoderVersion"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: image\WebPGetDecoderVersion()
+                return: image.WebPGetDecoderVersion()
     ---
     Tests:
         file :[]char "media_libwebp.help.lm2"

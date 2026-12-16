@@ -37,8 +37,8 @@ C99Help_storage_extra_fatfs:
     ---
     Fixture:
         entry :[]char "capi_59fbb6e1ff4223b9"
-        adapter :[]char "fs\\f_read"
-        call :[]char "fs\\f_read"
+        adapter :[]char "fs.f_read"
+        call :[]char "fs.f_read"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "fp"
@@ -55,18 +55,18 @@ C99Help_storage_extra_fatfs:
             meaning :[]char "A writable native UINT output slot for the byte count."
     ---
     Contracts:
-        ObserveBr :: (input0 :@fs\fatfs\FIL; input1 :@; input2 :fs\fatfs\UINT; input3 :@fs\fatfs\UINT; nativeResult :fs\fatfs\FRESULT; return: uint)
-        ObserveBuff03 :: (input0 :@fs\fatfs\FIL; input1 :@; input2 :fs\fatfs\UINT; input3 :@fs\fatfs\UINT; nativeResult :fs\fatfs\FRESULT; return: []uint8_t)
+        ObserveBr :: (input0 :@fs.fatfs\FIL; input1 :@; input2 :fs.fatfs\UINT; input3 :@fs.fatfs\UINT; nativeResult :fs.fatfs\FRESULT; return: uint)
+        ObserveBuff03 :: (input0 :@fs.fatfs\FIL; input1 :@; input2 :fs.fatfs\UINT; input3 :@fs.fatfs\UINT; nativeResult :fs.fatfs\FRESULT; return: []uint8_t)
     ---
     Examples:
         usage:
-            fp :@fs\fatfs\FIL
+            fp :@fs.fatfs\FIL
             buff :@
-            btr :fs\fatfs\UINT
-            br :@fs\fatfs\UINT
-            return: fs\fatfs\FRESULT
+            btr :fs.fatfs\UINT
+            br :@fs.fatfs\UINT
+            return: fs.fatfs\FRESULT
             run:
-                return: fs\f_read(fp buff btr br)
+                return: fs.f_read(fp buff btr br)
     ---
     Tests:
         file :[]char "storage_extra_fatfs.help.lm2"
@@ -86,10 +86,10 @@ C99Help_storage_extra_fatfs:
             resultType :[]char "[]uint8_t"
             expected :[]char "[76, 77, 88]"
         behavior:
-            fp :@fs\fatfs\FIL
+            fp :@fs.fatfs\FIL
             buff :@
-            btr :fs\fatfs\UINT
-            br :@fs\fatfs\UINT
+            btr :fs.fatfs\UINT
+            br :@fs.fatfs\UINT
             observeBr :@C99Help_storage_extra_fatfs\Contracts\ObserveBr
             observeBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03
             return: int
@@ -97,11 +97,11 @@ C99Help_storage_extra_fatfs:
                 throws: copy(@(observeBr\throws)) copy(@(observeBuff03\throws))
                 savedBr :@C99Help_storage_extra_fatfs\Contracts\ObserveBr observeBr
                 savedBuff03 :@C99Help_storage_extra_fatfs\Contracts\ObserveBuff03 observeBuff03
-                input00_00 :@fs\fatfs\FIL fp
+                input00_00 :@fs.fatfs\FIL fp
                 input00_01 :@ buff
-                input00_02 :fs\fatfs\UINT btr
-                input00_03 :@fs\fatfs\UINT br
-                actual00 :fs\fatfs\FRESULT C99Help_storage_extra_fatfs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
+                input00_02 :fs.fatfs\UINT btr
+                input00_03 :@fs.fatfs\UINT br
+                actual00 :fs.fatfs\FRESULT C99Help_storage_extra_fatfs\Examples\usage\run(input00_00 input00_01 input00_02 input00_03)
                 if: actual00 != (0)
                     return: 0
                 observed0Br :uint savedBr(input00_00 input00_01 input00_02 input00_03 actual00)

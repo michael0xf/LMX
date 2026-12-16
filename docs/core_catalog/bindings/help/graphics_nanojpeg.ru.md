@@ -11,7 +11,7 @@
 ImageCentre:
     return: int
     run:
-        width :int image\nanojpeg\njGetWidth()
+        width :int image.nanojpeg\njGetWidth()
         return: width / 2
 ```
 
@@ -58,7 +58,7 @@ nj_result_t njDecode ( const void * jpeg , const int size )
 **Форма вызова [`njDecode`](../image.lm2#L70026):**
 
 ```lm2
-image\nanojpeg\njDecode(input_jpeg input_size)
+image.nanojpeg\njDecode(input_jpeg input_size)
 ```
 
 **Реализация C:** [nanojpeg.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-881)
@@ -86,7 +86,7 @@ void njDone ( void )
 **Форма вызова [`njDone`](../image.lm2#L70079):**
 
 ```lm2
-image\nanojpeg\njDone()
+image.nanojpeg\njDone()
 ```
 
 **Реализация C:** [nanojpeg.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-873)
@@ -116,7 +116,7 @@ int njGetHeight ( void )
 **Форма вызова [`njGetHeight`](../image.lm2#L70037):**
 
 ```lm2
-image\nanojpeg\njGetHeight()
+image.nanojpeg\njGetHeight()
 ```
 
 <a id="worked-capi_37f50cffca86a3bb"></a>
@@ -125,7 +125,7 @@ image\nanojpeg\njGetHeight()
 Сравним результат `njGetHeight` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := image\nanojpeg\njGetHeight(), atLeast16 := measured >= 16
+int: measured := image.nanojpeg\njGetHeight(), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -157,7 +157,7 @@ unsigned char * njGetImage ( void )
 **Форма вызова [`njGetImage`](../image.lm2#L70070):**
 
 ```lm2
-image\nanojpeg\njGetImage()
+image.nanojpeg\njGetImage()
 ```
 
 **Реализация C:** [nanojpeg.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-914)
@@ -187,7 +187,7 @@ int njGetImageSize ( void )
 **Форма вызова [`njGetImageSize`](../image.lm2#L70044):**
 
 ```lm2
-image\nanojpeg\njGetImageSize()
+image.nanojpeg\njGetImageSize()
 ```
 
 **Реализация C:** [nanojpeg.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-915)
@@ -217,7 +217,7 @@ int njGetWidth ( void )
 **Форма вызова [`njGetWidth`](../image.lm2#L70051):**
 
 ```lm2
-image\nanojpeg\njGetWidth()
+image.nanojpeg\njGetWidth()
 ```
 
 **Реализация C:** [nanojpeg.c:911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-911)
@@ -245,7 +245,7 @@ void njInit ( void )
 **Форма вызова [`njInit`](../image.lm2#L70086):**
 
 ```lm2
-image\nanojpeg\njInit()
+image.nanojpeg\njInit()
 ```
 
 **Реализация C:** [nanojpeg.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-869)
@@ -268,17 +268,17 @@ include: "fixtures/more_systems_media.lm3"
 MoreSystemsJpegGray:
     return: int
     run:
-        image\nanojpeg\njInit()
-        Standard\assert(image\nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
-        Standard\assert(image\nanojpeg\njGetWidth() = 8 && image\nanojpeg\njGetHeight() = 8 && image\nanojpeg\njIsColor() = 0)
-        Standard\assert(image\nanojpeg\njGetImageSize() = 64)
-        pixels :@uchar image\nanojpeg\njGetImage()
+        image.nanojpeg\njInit()
+        Standard\assert(image.nanojpeg\njDecode(@(SystemsFixtures\jpeg[0]) length(SystemsFixtures\jpeg)) = NanojpegNative\NJ_OK())
+        Standard\assert(image.nanojpeg\njGetWidth() = 8 && image.nanojpeg\njGetHeight() = 8 && image.nanojpeg\njIsColor() = 0)
+        Standard\assert(image.nanojpeg\njGetImageSize() = 64)
+        pixels :@uchar image.nanojpeg\njGetImage()
         Standard\assert(pixels != 0)
         i :int 0
         while: i < 64
             Standard\assert(pixels[i] = 128)
             i += 1
-        image\nanojpeg\njDone()
+        image.nanojpeg\njDone()
         Standard\puts("JPEG: 8x8 grey, all pixels = 128")
         return: 0
 ```
@@ -308,7 +308,7 @@ int njIsColor ( void )
 **Форма вызова [`njIsColor`](../image.lm2#L70058):**
 
 ```lm2
-image\nanojpeg\njIsColor()
+image.nanojpeg\njIsColor()
 ```
 
 **Реализация C:** [nanojpeg.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=ru#line-913)

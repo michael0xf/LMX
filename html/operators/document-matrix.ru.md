@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\matrix`.
+Группа: `document.matrix`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@
 | `matvar`, `mat`, `index`, `name`, `fields`, `field_name`, `field_index`, `fieldname` | MAT-файл, его переменная или выбранный cell/struct-элемент. Поле выбирают по имени/индексу, ячейку — по индексу. |
 | `start`, `stride`, `edge`, `data`, `rank`, `dims`, `opt`, `compress` | Форма массива и выборка: start/stride/edge задают начало, шаг и число элементов по осям. Class_type/data_type описывают класс и представление значения, compress — режим записи. |
 
-- [`document\matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089)
+- [`document.matrix\Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089)
 
   Добавляет field в structure
 
@@ -36,7 +36,7 @@
   **Форма вызова [`Mat_VarAddStructField`](../../docs/core_catalog/bindings/document.lm2#L69089):**
 
   ```lm2
-  document\matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
+  document.matrix\matio\Mat_VarAddStructField(input_matvar input_fieldname)
   ```
 
   <details>
@@ -58,14 +58,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
+- [`document.matrix\Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159)
 
   MAT переменные function
 
   **Форма вызова [`Mat_VarCalloc`](../../docs/core_catalog/bindings/document.lm2#L69159):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCalloc()
+  document.matrix\matio\Mat_VarCalloc()
   ```
 
   <details>
@@ -85,7 +85,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
+- [`document.matrix\Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601)
 
   Создает переменную MAT с заданным именем и (необязательно) данными.
 
@@ -107,7 +107,7 @@
   **Форма вызова [`Mat_VarCreate`](../../docs/core_catalog/bindings/document.lm2#L68601):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
+  document.matrix\matio\Mat_VarCreate(input_name input_class_type input_data_type input_rank input_dims input_data input_opt)
   ```
 
   <details>
@@ -136,7 +136,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
+- [`document.matrix\Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
@@ -145,7 +145,7 @@
   **Форма вызова [`Mat_VarCreateStruct`](../../docs/core_catalog/bindings/document.lm2#L68654):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
+  document.matrix\matio\Mat_VarCreateStruct(input_name input_rank input_dims input_fields input_nfields)
   ```
 
   **Реализация C:** [matvar_struct.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-91)
@@ -158,7 +158,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
+- [`document.matrix\Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634)
 
   Создает переменную structure MATLAB с заданным именем и field.
 
@@ -167,7 +167,7 @@
   **Форма вызова [`Mat_VarCreateStruct2`](../../docs/core_catalog/bindings/document.lm2#L68634):**
 
   ```lm2
-  document\matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
+  document.matrix\matio\Mat_VarCreateStruct2(input_name input_rank input_dims input_fields)
   ```
 
   **Реализация C:** [matvar_struct.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmatvar_struct.c&lang=ru#line-107)
@@ -180,7 +180,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
+- [`document.matrix\Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924)
 
   Удаляет переменную из файла
 
@@ -189,7 +189,7 @@
   **Форма вызова [`Mat_VarDelete`](../../docs/core_catalog/bindings/document.lm2#L68924):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDelete(input_mat input_name)
+  document.matrix\matio\Mat_VarDelete(input_mat input_name)
   ```
 
   **Реализация C:** [mat.c:1597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-1597)
@@ -202,7 +202,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
+- [`document.matrix\Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819)
 
   Дублирует structure matvar_t.
 
@@ -211,7 +211,7 @@
   **Форма вызова [`Mat_VarDuplicate`](../../docs/core_catalog/bindings/document.lm2#L68819):**
 
   ```lm2
-  document\matrix\matio\Mat_VarDuplicate(input_in input_opt)
+  document.matrix\matio\Mat_VarDuplicate(input_in input_opt)
   ```
 
   <details>
@@ -231,14 +231,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
+- [`document.matrix\Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306)
 
   Освобождает всю выделенную memory, связанную со structure.
 
   **Форма вызова [`Mat_VarFree`](../../docs/core_catalog/bindings/document.lm2#L69306):**
 
   ```lm2
-  document\matrix\matio\Mat_VarFree(input_matvar)
+  document.matrix\matio\Mat_VarFree(input_matvar)
   ```
 
   <details>
@@ -258,7 +258,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
+- [`document.matrix\Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832)
 
   Возвращает pointer на array ячеек по определенному index.
 
@@ -267,7 +267,7 @@
   **Форма вызова [`Mat_VarGetCell`](../../docs/core_catalog/bindings/document.lm2#L68832):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCell(input_matvar input_index)
+  document.matrix\matio\Mat_VarGetCell(input_matvar input_index)
   ```
 
   <details>
@@ -288,7 +288,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
+- [`document.matrix\Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784)
 
   Индексирует array ячеек
 
@@ -297,7 +297,7 @@
   **Форма вызова [`Mat_VarGetCells`](../../docs/core_catalog/bindings/document.lm2#L68784):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarGetCells(input_matvar input_start input_stride input_edge)
   ```
 
   <details>
@@ -320,7 +320,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
+- [`document.matrix\Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860)
 
   Индексирует array ячеек
 
@@ -329,7 +329,7 @@
   **Форма вызова [`Mat_VarGetCellsLinear`](../../docs/core_catalog/bindings/document.lm2#L68860):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarGetCellsLinear(input_matvar input_start input_stride input_edge)
   ```
 
   <details>
@@ -351,7 +351,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
+- [`document.matrix\Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245)
 
   Возвращает имя class MCOS для непрозрачной/объектной переменной.
 
@@ -360,7 +360,7 @@
   **Форма вызова [`Mat_VarGetClassName`](../../docs/core_catalog/bindings/document.lm2#L69245):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetClassName(input_matvar)
+  document.matrix\matio\Mat_VarGetClassName(input_matvar)
   ```
 
   **Реализация C:** [mat.c:2649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fmat.c&lang=ru#line-2649)
@@ -373,7 +373,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
+- [`document.matrix\Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223)
 
   Возвращает количество field в структурной переменной
 
@@ -382,7 +382,7 @@
   **Форма вызова [`Mat_VarGetNumberOfFields`](../../docs/core_catalog/bindings/document.lm2#L69223):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
+  document.matrix\matio\Mat_VarGetNumberOfFields(input_matvar)
   ```
 
   <details>
@@ -402,7 +402,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
+- [`document.matrix\Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212)
 
   Вычисляет размер переменной Matlab в byte
 
@@ -411,7 +411,7 @@
   **Форма вызова [`Mat_VarGetSize`](../../docs/core_catalog/bindings/document.lm2#L69212):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetSize(input_matvar)
+  document.matrix\matio\Mat_VarGetSize(input_matvar)
   ```
 
   <a id="worked-capi_566426dd470ad09a"></a>
@@ -421,10 +421,10 @@
 
   ```lm2
   ReadMatVarGetSize:
-      const: matvar :@document\matrix\matio\matvar_t
-      return: document\matrix\matio\EXTERN_size_t
+      const: matvar :@document.matrix\matio\matvar_t
+      return: document.matrix\matio\EXTERN_size_t
       run:
-          return: document\matrix\matio\Mat_VarGetSize(matvar)
+          return: document.matrix\matio\Mat_VarGetSize(matvar)
   ```
 
   При вызове `run` получим значение типа `EXTERN_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -439,7 +439,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
+- [`document.matrix\Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895)
 
   Находит field structure
 
@@ -448,7 +448,7 @@
   **Форма вызова [`Mat_VarGetStructField`](../../docs/core_catalog/bindings/document.lm2#L68895):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
+  document.matrix\matio\Mat_VarGetStructField(input_matvar input_name_or_index input_opt input_index)
   ```
 
   <details>
@@ -468,7 +468,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
+- [`document.matrix\Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910)
 
   Находит field structure по index field
 
@@ -477,7 +477,7 @@
   **Форма вызова [`Mat_VarGetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L68910):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
+  document.matrix\matio\Mat_VarGetStructFieldByIndex(input_matvar input_field_index input_index)
   ```
 
   <details>
@@ -497,7 +497,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
+- [`document.matrix\Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768)
 
   Находит field structure по имени field
 
@@ -506,7 +506,7 @@
   **Форма вызова [`Mat_VarGetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L68768):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
+  document.matrix\matio\Mat_VarGetStructFieldByName(input_matvar input_field_name input_index)
   ```
 
   <details>
@@ -526,7 +526,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
+- [`document.matrix\Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234)
 
   Возвращает имена полей структурной переменной
 
@@ -535,7 +535,7 @@
   **Форма вызова [`Mat_VarGetStructFieldnames`](../../docs/core_catalog/bindings/document.lm2#L69234):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
+  document.matrix\matio\Mat_VarGetStructFieldnames(input_matvar)
   ```
 
   <details>
@@ -555,7 +555,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
+- [`document.matrix\Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802)
 
   Индексирует structure
 
@@ -564,7 +564,7 @@
   **Форма вызова [`Mat_VarGetStructs`](../../docs/core_catalog/bindings/document.lm2#L68802):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
+  document.matrix\matio\Mat_VarGetStructs(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   <details>
@@ -586,7 +586,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
+- [`document.matrix\Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877)
 
   Индексирует structure
 
@@ -595,7 +595,7 @@
   **Форма вызова [`Mat_VarGetStructsLinear`](../../docs/core_catalog/bindings/document.lm2#L68877):**
 
   ```lm2
-  document\matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
+  document.matrix\matio\Mat_VarGetStructsLinear(input_matvar input_start input_stride input_edge input_copy_fields)
   ```
 
   <details>
@@ -616,14 +616,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
+- [`document.matrix\Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844)
 
   Печатает переменную информацию
 
   **Форма вызова [`Mat_VarPrint`](../../docs/core_catalog/bindings/document.lm2#L68844):**
 
   ```lm2
-  document\matrix\matio\Mat_VarPrint(input_matvar input_printdata)
+  document.matrix\matio\Mat_VarPrint(input_matvar input_printdata)
   ```
 
   <details>
@@ -643,7 +643,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
+- [`document.matrix\Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937)
 
   Считывает переменную с заданным именем из файла MAT.
 
@@ -652,7 +652,7 @@
   **Форма вызова [`Mat_VarRead`](../../docs/core_catalog/bindings/document.lm2#L68937):**
 
   ```lm2
-  document\matrix\matio\Mat_VarRead(input_mat input_name)
+  document.matrix\matio\Mat_VarRead(input_mat input_name)
   ```
 
   <details>
@@ -672,7 +672,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
+- [`document.matrix\Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041)
 
   Считывает переменные данные MAT из файла.
 
@@ -681,7 +681,7 @@
   **Форма вызова [`Mat_VarReadData`](../../docs/core_catalog/bindings/document.lm2#L69041):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarReadData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -701,7 +701,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
+- [`document.matrix\Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985)
 
   Считывает все данные для переменной Matlab.
 
@@ -710,7 +710,7 @@
   **Форма вызова [`Mat_VarReadDataAll`](../../docs/core_catalog/bindings/document.lm2#L68985):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
+  document.matrix\matio\Mat_VarReadDataAll(input_mat input_matvar)
   ```
 
   <details>
@@ -730,7 +730,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
+- [`document.matrix\Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061)
 
   Считывает подмножество переменной MAT, используя индексацию 1-D.
 
@@ -739,7 +739,7 @@
   **Форма вызова [`Mat_VarReadDataLinear`](../../docs/core_catalog/bindings/document.lm2#L69061):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarReadDataLinear(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -759,7 +759,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
+- [`document.matrix\Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945)
 
   Считывает информацию о переменной с заданным именем из файла MAT.
 
@@ -768,7 +768,7 @@
   **Форма вызова [`Mat_VarReadInfo`](../../docs/core_catalog/bindings/document.lm2#L68945):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadInfo(input_mat input_name)
+  document.matrix\matio\Mat_VarReadInfo(input_mat input_name)
   ```
 
   <details>
@@ -788,7 +788,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
+- [`document.matrix\Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288)
 
   Считывает следующую переменную в файле MAT.
 
@@ -797,7 +797,7 @@
   **Форма вызова [`Mat_VarReadNext`](../../docs/core_catalog/bindings/document.lm2#L69288):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNext(input_mat)
+  document.matrix\matio\Mat_VarReadNext(input_mat)
   ```
 
   <details>
@@ -817,7 +817,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
+- [`document.matrix\Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295)
 
   Считывает информацию о следующей переменной в файле MAT.
 
@@ -826,7 +826,7 @@
   **Форма вызова [`Mat_VarReadNextInfo`](../../docs/core_catalog/bindings/document.lm2#L69295):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfo(input_mat)
+  document.matrix\matio\Mat_VarReadNextInfo(input_mat)
   ```
 
   <details>
@@ -846,7 +846,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
+- [`document.matrix\Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961)
 
   Считывает информацию следующей переменной в отфильтрованном файле MAT.
 
@@ -855,7 +855,7 @@
   **Форма вызова [`Mat_VarReadNextInfoPredicate`](../../docs/core_catalog/bindings/document.lm2#L68961):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
+  document.matrix\matio\Mat_VarReadNextInfoPredicate(input_mat input_pred input_user_data)
   ```
 
   <details>
@@ -877,7 +877,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
+- [`document.matrix\Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971)
 
   Считывает следующую переменную в отфильтрованном файле MAT.
 
@@ -886,7 +886,7 @@
   **Форма вызова [`Mat_VarReadNextPredicate`](../../docs/core_catalog/bindings/document.lm2#L68971):**
 
   ```lm2
-  document\matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
+  document.matrix\matio\Mat_VarReadNextPredicate(input_mat input_pred input_user_data)
   ```
 
   <details>
@@ -907,7 +907,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
+- [`document.matrix\Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123)
 
   Устанавливает элемент array ячеек по определенному index
 
@@ -916,7 +916,7 @@
   **Форма вызова [`Mat_VarSetCell`](../../docs/core_catalog/bindings/document.lm2#L69123):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
+  document.matrix\matio\Mat_VarSetCell(input_matvar input_index input_cell)
   ```
 
   <details>
@@ -936,7 +936,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
+- [`document.matrix\Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140)
 
   Устанавливает field structure в заданную переменную
 
@@ -945,7 +945,7 @@
   **Форма вызова [`Mat_VarSetStructFieldByIndex`](../../docs/core_catalog/bindings/document.lm2#L69140):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
+  document.matrix\matio\Mat_VarSetStructFieldByIndex(input_matvar input_field_index input_index input_field)
   ```
 
   <details>
@@ -965,7 +965,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
+- [`document.matrix\Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107)
 
   Устанавливает field structure в заданную переменную
 
@@ -974,7 +974,7 @@
   **Форма вызова [`Mat_VarSetStructFieldByName`](../../docs/core_catalog/bindings/document.lm2#L69107):**
 
   ```lm2
-  document\matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
+  document.matrix\matio\Mat_VarSetStructFieldByName(input_matvar input_field_name input_index input_field)
   ```
 
   <details>
@@ -994,7 +994,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
+- [`document.matrix\Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002)
 
   Записывает заданную переменную MAT в файл MAT.
 
@@ -1003,7 +1003,7 @@
   **Форма вызова [`Mat_VarWrite`](../../docs/core_catalog/bindings/document.lm2#L69002):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
+  document.matrix\matio\Mat_VarWrite(input_mat input_matvar input_compress)
   ```
 
   <details>
@@ -1039,19 +1039,19 @@
       run:
           dimensions :[2]size_t [2, 2]
           values :[4]double [1, 2, 3, 4]
-          file :@document\matrix\matio\mat_t document\matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
+          file :@document.matrix\matio\mat_t document.matrix\Mat_CreateVer("matrix.mat", "Example matrix", MatioNative\MAT_FT_MAT5())
           Standard\assert(file != 0)
-          variable :@document\matrix\matio\matvar_t document\matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
-          Standard\assert(variable != 0 && document\matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
-          document\matrix\Mat_VarFree(variable)
-          Standard\assert(document\matrix\Mat_Close(file) = 0)
-          file := document\matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
+          variable :@document.matrix\matio\matvar_t document.matrix\Mat_VarCreate("samples", MatioNative\MAT_C_DOUBLE(), MatioNative\MAT_T_DOUBLE(), 2, @dimensions[0], @values[0], 0)
+          Standard\assert(variable != 0 && document.matrix\Mat_VarWrite(file, variable, MatioNative\MAT_COMPRESSION_NONE()) = 0)
+          document.matrix\Mat_VarFree(variable)
+          Standard\assert(document.matrix\Mat_Close(file) = 0)
+          file := document.matrix\Mat_Open("matrix.mat", MatioNative\MAT_ACC_RDONLY())
           Standard\assert(file != 0)
-          variable := document\matrix\Mat_VarRead(file, "samples")
+          variable := document.matrix\Mat_VarRead(file, "samples")
           Standard\assert(variable != 0 && variable\rank = 2 && variable\dims[0] = 2 && variable\dims[1] = 2)
           Standard\assert(variable\class_type = MatioNative\MAT_C_DOUBLE() && Standard\memcmp(variable\data, @values[0], 4 * sizeof(values[0])) = 0)
-          document\matrix\Mat_VarFree(variable)
-          Standard\assert(document\matrix\Mat_Close(file) = 0)
+          document.matrix\Mat_VarFree(variable)
+          Standard\assert(document.matrix\Mat_Close(file) = 0)
           Standard\assert(Standard\remove("matrix.mat") = 0)
           Standard\puts("MAT samples: 2 x 2 matrix restored")
           return: 0
@@ -1061,7 +1061,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_matio_matrix.lm3&lang=ru&ref=main#line-1)
 
-- [`document\matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021)
+- [`document.matrix\Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021)
 
   Записывает/добавляет данную переменную MAT в файл версии 7.3 MAT .
 
@@ -1070,7 +1070,7 @@
   **Форма вызова [`Mat_VarWriteAppend`](../../docs/core_catalog/bindings/document.lm2#L69021):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
+  document.matrix\matio\Mat_VarWriteAppend(input_mat input_matvar input_compress input_dim)
   ```
 
   <details>
@@ -1090,7 +1090,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
+- [`document.matrix\Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752)
 
   Записывает данные в переменную MAT.
 
@@ -1099,7 +1099,7 @@
   **Форма вызова [`Mat_VarWriteData`](../../docs/core_catalog/bindings/document.lm2#L68752):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
+  document.matrix\matio\Mat_VarWriteData(input_mat input_matvar input_data input_start input_stride input_edge)
   ```
 
   <details>
@@ -1122,7 +1122,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
+- [`document.matrix\Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732)
 
   Записывает заданную переменную MAT в файл MAT.
 
@@ -1131,7 +1131,7 @@
   **Форма вызова [`Mat_VarWriteInfo`](../../docs/core_catalog/bindings/document.lm2#L68732):**
 
   ```lm2
-  document\matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
+  document.matrix\matio\Mat_VarWriteInfo(input_mat input_matvar)
   ```
 
   <details>
@@ -1167,7 +1167,7 @@ MAT-файл открывают, читают или записывают пер
 | `rank`, `dims`, `index`, `matname`, `subs`, `mode`, `hdr_str`, `mat_file_ver` | Путь и режим файла, заголовок и версия MAT. Rank/dims/index/subs преобразуют линейную и многомерную индексацию; major/minor/release получают версию библиотеки. |
 | `format`, `varargs`, `level`, `prog_name`, `helpstr`, `log_func`, `verb`, `s` | Формат и значения диагностического сообщения, уровень вывода и имя программы. Log_func задаёт пользовательский обработчик сообщений MATIO. |
 
-- [`document\matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669)
+- [`document.matrix\Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669)
 
   Другие function
 
@@ -1176,7 +1176,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_CalcSingleSubscript`](../../docs/core_catalog/bindings/document.lm2#L68669):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
+  document.matrix\matio\Mat_CalcSingleSubscript(input_rank input_dims input_subs)
   ```
 
   <details>
@@ -1199,7 +1199,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
+- [`document.matrix\Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702)
 
   Вычислить один индекс из набора значений индекса
 
@@ -1208,7 +1208,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_CalcSingleSubscript2`](../../docs/core_catalog/bindings/document.lm2#L68702):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
+  document.matrix\matio\Mat_CalcSingleSubscript2(input_rank input_dims input_subs input_index)
   ```
 
   <details>
@@ -1229,7 +1229,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
+- [`document.matrix\Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
@@ -1238,7 +1238,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_CalcSubscripts`](../../docs/core_catalog/bindings/document.lm2#L68685):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
+  document.matrix\matio\Mat_CalcSubscripts(input_rank input_dims input_index)
   ```
 
   <details>
@@ -1259,7 +1259,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
+- [`document.matrix\Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718)
 
   Вычислить набор значений индекса из одного (линейного) индекса
 
@@ -1268,7 +1268,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_CalcSubscripts2`](../../docs/core_catalog/bindings/document.lm2#L68718):**
 
   ```lm2
-  document\matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
+  document.matrix\matio\Mat_CalcSubscripts2(input_rank input_dims input_index)
   ```
 
   <details>
@@ -1289,7 +1289,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
+- [`document.matrix\Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270)
 
   Закрывает открытый файл Matlab MAT.
 
@@ -1298,7 +1298,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_Close`](../../docs/core_catalog/bindings/document.lm2#L69270):**
 
   ```lm2
-  document\matrix\matio\Mat_Close(input_mat)
+  document.matrix\matio\Mat_Close(input_mat)
   ```
 
   <details>
@@ -1318,7 +1318,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
+- [`document.matrix\Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572)
 
   Создайте новый файл Matlab MAT.
 
@@ -1327,7 +1327,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_CreateVer`](../../docs/core_catalog/bindings/document.lm2#L68572):**
 
   ```lm2
-  document\matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
+  document.matrix\matio\Mat_CreateVer(input_matname input_hdr_str input_mat_file_ver)
   ```
 
   <details>
@@ -1350,7 +1350,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
+- [`document.matrix\Mat_Critical`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_764572380f522dcf)
 
   **Форма вызова `Mat_Critical`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1364,7 +1364,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
+- [`document.matrix\Mat_DebugMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_92577a2fdaafba24)
 
   **Форма вызова `Mat_DebugMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1378,7 +1378,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
+- [`document.matrix\Mat_Error`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_726c9349a840d28c)
 
   **Форма вызова `Mat_Error`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1392,7 +1392,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
+- [`document.matrix\Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075)
 
   Получает список переменных файла MAT.
 
@@ -1401,7 +1401,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_GetDir`](../../docs/core_catalog/bindings/document.lm2#L69075):**
 
   ```lm2
-  document\matrix\matio\Mat_GetDir(input_mat input_n)
+  document.matrix\matio\Mat_GetDir(input_mat input_n)
   ```
 
   <details>
@@ -1421,7 +1421,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
+- [`document.matrix\Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171)
 
   Получает режим доступа к файлу данного файла MAT.
 
@@ -1430,7 +1430,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_GetFileAccessMode`](../../docs/core_catalog/bindings/document.lm2#L69171):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFileAccessMode(input_mat)
+  document.matrix\matio\Mat_GetFileAccessMode(input_mat)
   ```
 
   <details>
@@ -1450,7 +1450,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
+- [`document.matrix\Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193)
 
   Получает имя для данного файла MAT.
 
@@ -1459,7 +1459,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_GetFilename`](../../docs/core_catalog/bindings/document.lm2#L69193):**
 
   ```lm2
-  document\matrix\matio\Mat_GetFilename(input_mat)
+  document.matrix\matio\Mat_GetFilename(input_mat)
   ```
 
   <details>
@@ -1479,7 +1479,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
+- [`document.matrix\Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200)
 
   Получает заголовок для данного файла MAT.
 
@@ -1488,7 +1488,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_GetHeader`](../../docs/core_catalog/bindings/document.lm2#L69200):**
 
   ```lm2
-  document\matrix\matio\Mat_GetHeader(input_mat)
+  document.matrix\matio\Mat_GetHeader(input_mat)
   ```
 
   <details>
@@ -1508,14 +1508,14 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
+- [`document.matrix\Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258)
 
   Библиотечная function
 
   **Форма вызова [`Mat_GetLibraryVersion`](../../docs/core_catalog/bindings/document.lm2#L69258):**
 
   ```lm2
-  document\matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
+  document.matrix\matio\Mat_GetLibraryVersion(input_major input_minor input_release)
   ```
 
   <details>
@@ -1537,7 +1537,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
+- [`document.matrix\Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182)
 
   Получает версию данного файла MAT.
 
@@ -1546,7 +1546,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_GetVersion`](../../docs/core_catalog/bindings/document.lm2#L69182):**
 
   ```lm2
-  document\matrix\matio\Mat_GetVersion(input_mat)
+  document.matrix\matio\Mat_GetVersion(input_mat)
   ```
 
   <details>
@@ -1566,7 +1566,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
+- [`document.matrix\Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497)
 
   Выводит вспомогательную строку на стандартный вывод и завершает работу со статусом EXIT_SUCCESS (обычно 0).
 
@@ -1580,7 +1580,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_Help`](../../docs/core_catalog/bindings/document.lm2#L68497):**
 
   ```lm2
-  document\matrix\matio\Mat_Help(input_helpstr)
+  document.matrix\matio\Mat_Help(input_helpstr)
   ```
 
   <details>
@@ -1600,14 +1600,14 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
+- [`document.matrix\Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150)
 
   Закрывает систему журналирования
 
   **Форма вызова [`Mat_LogClose`](../../docs/core_catalog/bindings/document.lm2#L69150):**
 
   ```lm2
-  document\matrix\matio\Mat_LogClose()
+  document.matrix\matio\Mat_LogClose()
   ```
 
   **Реализация C:** [io.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-434)
@@ -1620,7 +1620,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
+- [`document.matrix\Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486)
 
   Инициализирует систему журналирования
 
@@ -1629,7 +1629,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_LogInit`](../../docs/core_catalog/bindings/document.lm2#L68486):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInit(input_prog_name)
+  document.matrix\matio\Mat_LogInit(input_prog_name)
   ```
 
   **Реализация C:** [io.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-450)
@@ -1642,7 +1642,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
+- [`document.matrix\Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556)
 
   Инициализирует систему журналирования
 
@@ -1651,7 +1651,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_LogInitFunc`](../../docs/core_catalog/bindings/document.lm2#L68556):**
 
   ```lm2
-  document\matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
+  document.matrix\matio\Mat_LogInitFunc(input_prog_name input_log_func)
   ```
 
   **Реализация C:** [io.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmatio%2Fsrc%2Fio.c&lang=ru#line-471)
@@ -1664,7 +1664,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
+- [`document.matrix\Mat_Message`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_34106572540ce0cb)
 
   **Форма вызова `Mat_Message`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1678,7 +1678,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
+- [`document.matrix\Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616)
 
   Открывает существующий файл Matlab MAT.
 
@@ -1687,7 +1687,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_Open`](../../docs/core_catalog/bindings/document.lm2#L68616):**
 
   ```lm2
-  document\matrix\matio\Mat_Open(input_matname input_mode)
+  document.matrix\matio\Mat_Open(input_matname input_mode)
   ```
 
   <details>
@@ -1707,7 +1707,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
+- [`document.matrix\Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277)
 
   Перематывает файл Matlab MAT к первой переменной.
 
@@ -1716,7 +1716,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_Rewind`](../../docs/core_catalog/bindings/document.lm2#L69277):**
 
   ```lm2
-  document\matrix\matio\Mat_Rewind(input_mat)
+  document.matrix\matio\Mat_Rewind(input_mat)
   ```
 
   <details>
@@ -1736,14 +1736,14 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
+- [`document.matrix\Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531)
 
   Установить parameter отладки
 
   **Форма вызова [`Mat_SetDebug`](../../docs/core_catalog/bindings/document.lm2#L68531):**
 
   ```lm2
-  document\matrix\matio\Mat_SetDebug(input_d)
+  document.matrix\matio\Mat_SetDebug(input_d)
   ```
 
   <details>
@@ -1763,14 +1763,14 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
+- [`document.matrix\Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542)
 
   io.c
 
   **Форма вызова [`Mat_SetVerbose`](../../docs/core_catalog/bindings/document.lm2#L68542):**
 
   ```lm2
-  document\matrix\matio\Mat_SetVerbose(input_verb input_s)
+  document.matrix\matio\Mat_SetVerbose(input_verb input_s)
   ```
 
   <details>
@@ -1792,7 +1792,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
+- [`document.matrix\Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509)
 
   Вычислить размер datatype MAT
 
@@ -1801,7 +1801,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_SizeOf`](../../docs/core_catalog/bindings/document.lm2#L68509):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOf(input_data_type)
+  document.matrix\matio\Mat_SizeOf(input_data_type)
   ```
 
   <a id="worked-capi_3ded817195ca9354"></a>
@@ -1811,10 +1811,10 @@ MAT-файл открывают, читают или записывают пер
 
   ```lm2
   ReadMatSizeOf:
-      data_type :document\matrix\matio\enum_matio_types
-      return: document\matrix\matio\EXTERN_size_t
+      data_type :document.matrix\matio\enum_matio_types
+      return: document.matrix\matio\EXTERN_size_t
       run:
-          return: document\matrix\matio\Mat_SizeOf(data_type)
+          return: document.matrix\matio\Mat_SizeOf(data_type)
   ```
 
   При вызове `run` получим значение типа `EXTERN_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1829,7 +1829,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
+- [`document.matrix\Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521)
 
   Возвращает размер class Matlab.
 
@@ -1838,7 +1838,7 @@ MAT-файл открывают, читают или записывают пер
   **Форма вызова [`Mat_SizeOfClass`](../../docs/core_catalog/bindings/document.lm2#L68521):**
 
   ```lm2
-  document\matrix\matio\Mat_SizeOfClass(input_class_type)
+  document.matrix\matio\Mat_SizeOfClass(input_class_type)
   ```
 
   <details>
@@ -1858,7 +1858,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
+- [`document.matrix\Mat_VerbMessage`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_48e5e6df4d812756)
 
   **Форма вызова `Mat_VerbMessage`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1872,7 +1872,7 @@ MAT-файл открывают, читают или записывают пер
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
+- [`document.matrix\Mat_Warning`](../../docs/core_catalog/bindings/help/knowledge_extra_matio.md#method-capi_73704d8df1bc3a3e)
 
   **Форма вызова `Mat_Warning`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -1895,10 +1895,10 @@ MAT-файл открывают, читают или записывают пер
 LastMatrixOffset:
     const: dimensions :@int
     const: indices :@int
-    return: document\matrix\matio\EXTERN_int
+    return: document.matrix\matio\EXTERN_int
     run:
         rank :int 2
-        return: document\matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
+        return: document.matrix\matio\Mat_CalcSingleSubscript(rank dimensions indices)
 ```
 
 Линейный отсчёт начинается с нуля. Для шестой ячейки смещение равно 5.

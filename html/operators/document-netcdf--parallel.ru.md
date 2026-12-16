@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Режим создания/открытия и место для идентификатора файла; память с размером задаёт источник in-memory. Параллельное открытие получает MPI comm и info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Режим заполнения и его прежнее значение; параметры enddef резервируют место заголовка/данных и выравнивают размещение переменных и записей. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111)
+- [`document.netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111)
 
   Создайте файл и включите параллельный ввод-вывод.
 
@@ -76,7 +76,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -109,7 +109,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162)
+- [`document.netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162)
 
   Создайте файл netCDF для параллельного доступа из Fortran API.
 
@@ -125,7 +125,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -145,7 +145,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137)
+- [`document.netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137)
 
   Откройте файл и включите параллельный ввод-вывод.
 
@@ -179,7 +179,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -210,7 +210,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183)
+- [`document.netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183)
 
   Это то же самое, что и nc_open_par(), но принимает данные связи/информации MPI как integer.
 
@@ -223,7 +223,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   **Реализация C:** [dparallel.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=ru#line-261)
@@ -236,14 +236,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932)
+- [`document.netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **Реализация C:** [file.c:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1772)
@@ -256,14 +256,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772)
+- [`document.netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_abort(input_ncid)
   ```
 
   **Реализация C:** [file.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1907)
@@ -276,14 +276,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778)
+- [`document.netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
   ```
 
   **Реализация C:** [file.c:2530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2530)
@@ -296,14 +296,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790)
+- [`document.netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_close(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_close(input_ncid)
   ```
 
   **Реализация C:** [file.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1704)
@@ -316,14 +316,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848)
+- [`document.netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848)
 
   Начать работу с файлами
 
   **Форма вызова [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
+  document.netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
 
   <details>
@@ -343,14 +343,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878)
+- [`document.netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878)
 
   ничего не делает для освобождения ресурсов. Пользователям рекомендуется вызвать ncmpi_close() перед вызовом этой function.
 
   **Форма вызова [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
+  document.netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
   ```
 
   **Реализация C:** [ncmpio_file_misc.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fncmpio%2Fncmpio_file_misc.c&lang=ru#line-459)
@@ -363,14 +363,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796)
+- [`document.netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
   ```
 
   **Реализация C:** [file.c:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2550)
@@ -383,14 +383,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802)
+- [`document.netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_enddef(input_ncid)
   ```
 
   **Реализация C:** [file.c:1740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1740)
@@ -403,14 +403,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809)
+- [`document.netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
   **Форма вызова [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_flush(input_ncid)
   ```
 
   **Реализация C:** [file.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1891)
@@ -423,12 +423,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293)
+- [`document.netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293)
 
   **Форма вызова [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
+  document.netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
   ```
 
   **Реализация C:** [file.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2658)
@@ -441,12 +441,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865)
+- [`document.netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865)
 
   **Форма вызова [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
+  document.netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
   ```
 
   **Реализация C:** [file.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1203)
@@ -459,14 +459,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815)
+- [`document.netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815)
 
   Это коллективная подпрограмма.
 
   **Форма вызова [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_redef(input_ncid)
   ```
 
   **Реализация C:** [file.c:1843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1843)
@@ -479,12 +479,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632)
+- [`document.netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632)
 
   **Форма вызова [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **Реализация C:** [file.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1941)
@@ -497,14 +497,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822)
+- [`document.netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822)
 
   Эта API является коллективной подпрограммой и должна вызываться в режиме данных, независимо от того, находится ли она в коллективном или независимом режиме данных.
 
   **Форма вызова [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_sync(input_ncid)
   ```
 
   **Реализация C:** [file.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1873)
@@ -517,14 +517,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829)
+- [`document.netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829)
 
   этот API является коллективным, но может вызываться в режиме независимых данных. Примечание. numrecs (количество record) всегда синхронизируется в memory и файле в режиме коллективных данных.
 
   **Форма вызова [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
   ```
 
   <a id="worked-capi_80af339b8f766ce5"></a>
@@ -533,7 +533,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   Проверим, успешно ли завершился вызов `ncmpi_sync_numrecs`.
 
   ```lm2
-  int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
+  int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -555,14 +555,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `ncid` | Идентификатор файла/группы и, при работе с данными, переменной. Суффиксы in/out различают источник и назначение копирования. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Массивы запросов и результатов с их числом. Wait/cancel обрабатывает каждый запрос; буферные запросы возвращают размер, занятый объём или число ожидающих операций. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784)
+- [`document.netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
   ```
 
   **Реализация C:** [file.c:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2775)
@@ -575,12 +575,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163)
+- [`document.netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163)
 
   **Форма вызова [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
+  document.netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
   ```
 
   **Реализация C:** [file.c:2848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2848)
@@ -593,12 +593,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974)
+- [`document.netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974)
 
   **Форма вызова [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
+  document.netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
   ```
 
   <a id="worked-capi_3567e85cd8e1f8b2"></a>
@@ -608,7 +608,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+      status := document.netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
       succeeded := status = 0
   ```
 
@@ -624,12 +624,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039)
+- [`document.netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039)
 
   **Форма вызова [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
+  document.netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
   ```
 
   **Реализация C:** [file.c:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2714)
@@ -642,12 +642,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151)
+- [`document.netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151)
 
   **Форма вызова [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
+  document.netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
   ```
 
   **Реализация C:** [file.c:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2693)
@@ -660,14 +660,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296)
+- [`document.netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296)
 
   Запуск function неблокирующего доступа к данным
 
   **Форма вызова [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
+  document.netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   **Реализация C:** [file.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2800)
@@ -680,12 +680,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306)
+- [`document.netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306)
 
   **Форма вызова [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
+  document.netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   **Реализация C:** [file.c:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2824)
@@ -704,7 +704,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | Текст описания фильтра или provenance и места для разобранных ID, параметров либо пар key/value. Счётчики возвращаются отдельно от массивов. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564)
+- [`document.netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564)
 
   Разобрать string спецификации фильтра в NC_FILTER_SPEC*. Обратите внимание, что это отличается от обычного случая тем, что function вызывается один раз, чтобы получить как количество parameter, так и сами parameter (отсюда и unsigned parameter int**).
 
@@ -713,7 +713,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
+  document.netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
   ```
 
   **Реализация C:** [daux.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-435)
@@ -726,7 +726,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543)
+- [`document.netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543)
 
   Разберите string parameter фильтра на последовательность целых чисел без знака.
 
@@ -735,7 +735,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
+  document.netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
   ```
 
   **Реализация C:** [daux.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-518)
@@ -748,12 +748,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498)
+- [`document.netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498)
 
   **Форма вызова [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
+  document.netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
   ```
 
   **Реализация C:** [daux.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-564)
@@ -766,7 +766,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512)
+- [`document.netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512)
 
   Предоставьте анализатор атрибута _NCProperties.
 
@@ -775,7 +775,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
   **Форма вызова [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
+  document.netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
   ```
 
   <a id="worked-capi_efdddc69cc41b8fd"></a>
@@ -785,7 +785,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   ```lm2
   int:
-      observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+      observed := document.netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
       matches := observed = expected
   ```
 
@@ -816,14 +816,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 | `filename` | Имя объекта/атрибута или путь к файлу. При inq имя используется для поиска либо заполняется результатом, как указано в сигнатуре метода. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | Места для сведений о файле/переменной: количества измерений, переменных и атрибутов, формат, тип и список измерений. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953)
+- [`document.netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953)
 
   устарел
 
   **Форма вызова [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
+  document.netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
 
   <details>
@@ -843,14 +843,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235)
+- [`document.netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
   **Форма вызова [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
+  document.netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
   ```
 
   **Реализация C:** [file.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2229)
@@ -863,14 +863,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283)
+- [`document.netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283)
 
   возвращает значение, подходящее для flag создания. Вернет одно или несколько из следующих значений, объединенных OR: NC_64BIT_OFFSET, NC_CLOBBER.
 
   **Форма вызова [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
   ```
 
   **Реализация C:** [file.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2633)
@@ -883,12 +883,12 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890)
+- [`document.netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890)
 
   **Форма вызова [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
   ```
 
   **Реализация C:** [file.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2026)
@@ -901,14 +901,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961)
+- [`document.netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
+  document.netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
   ```
 
   **Реализация C:** [file.c:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2503)
@@ -921,14 +921,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116)
+- [`document.netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
   ```
 
   **Реализация C:** [file.c:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-1974)
@@ -941,14 +941,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012)
+- [`document.netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
   ```
 
   **Реализация C:** [file.c:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2483)
@@ -961,14 +961,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987)
+- [`document.netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
+  document.netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
   ```
 
   **Реализация C:** [file.c:2423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2423)
@@ -981,14 +981,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020)
+- [`document.netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
   ```
 
   **Реализация C:** [file.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2403)
@@ -1001,14 +1001,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245)
+- [`document.netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245)
 
   Начать function запроса
 
   **Форма вызова [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_libvers()
+  document.netcdf\pnetcdf\ncmpi_inq_libvers()
   ```
 
   <details>
@@ -1028,14 +1028,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254)
+- [`document.netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254)
 
   Это независимая подпрограмма. пройтись по дереву malloc и распечатать еще не освобожденные остатки malloc
 
   **Форма вызова [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_list()
   ```
 
   **Реализация C:** [mem_alloc.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fcommon%2Fmem_alloc.c&lang=ru#line-428)
@@ -1048,14 +1048,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265)
+- [`document.netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265)
 
   Это независимая подпрограмма. получите максимальный водяной знак, когда-либо исследованный malloc (aggregated amount)
 
   **Форма вызова [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
   ```
 
   **Реализация C:** [mem_alloc.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fcommon%2Fmem_alloc.c&lang=ru#line-409)
@@ -1068,14 +1068,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271)
+- [`document.netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271)
 
   Это независимая подпрограмма. сообщить текущий совокупный размер, выделенный malloc, который еще не освобожден
 
   **Форма вызова [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
   ```
 
   <a id="worked-capi_16d20a5122f15260"></a>
@@ -1085,7 +1085,7 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+      status := document.netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
       succeeded := status = 0
   ```
 
@@ -1101,14 +1101,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140)
+- [`document.netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
   **Форма вызова [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
   ```
 
   **Реализация C:** [file.c:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2264)
@@ -1121,14 +1121,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128)
+- [`document.netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
   **Форма вызова [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
+  document.netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
   ```
 
   **Реализация C:** [file.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2248)
@@ -1141,14 +1141,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177)
+- [`document.netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
   **Форма вызова [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
   ```
 
   **Реализация C:** [file.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2256)
@@ -1161,14 +1161,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027)
+- [`document.netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
   ```
 
   **Реализация C:** [file.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2463)
@@ -1181,14 +1181,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000)
+- [`document.netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
+  document.netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
   ```
 
   **Реализация C:** [file.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2443)
@@ -1201,14 +1201,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219)
+- [`document.netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219)
 
   Это независимая подпрограмма.
 
   **Форма вызова [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
+  document.netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
   ```
 
   **Реализация C:** [file.c:2385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2385)
@@ -1221,14 +1221,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104)
+- [`document.netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
   **Форма вызова [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
+  document.netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
   ```
 
   **Реализация C:** [file.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2194)
@@ -1241,14 +1241,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055)
+- [`document.netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055)
 
   Эта function устанавливает format создаваемого файла по умолчанию. Допустимые format: NC_FORMAT_CLASSIC, NC_FORMAT_CDF2,  и NC_FORMAT_CDF5. Этот API не является коллективным, поскольку нет возможности проверить его на коммуникаторе MPI. Его следует вызывать всеми процессами MPI, которые намереваются создать файл позже. Проверку согласованности необходимо будет выполнить в других API.
 
   **Форма вызова [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
+  document.netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
   ```
 
   **Реализация C:** [file.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=ru#line-2594)
@@ -1261,14 +1261,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747)
+- [`document.netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747)
 
   распечатайте имя error code NC
 
   **Форма вызова [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
+  document.netcdf\pnetcdf\ncmpi_strerrno(input_err)
   ```
 
   **Реализация C:** [error_codes.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ferror_codes.c&lang=ru#line-585)
@@ -1281,14 +1281,14 @@ PnetCDF связывает файл с MPI-коммуникатором. Кол�
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753)
+- [`document.netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753)
 
   Начать прототипы
 
   **Форма вызова [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerror(input_err)
+  document.netcdf\pnetcdf\ncmpi_strerror(input_err)
   ```
 
   **Реализация C:** [error_codes.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ferror_codes.c&lang=ru#line-74)

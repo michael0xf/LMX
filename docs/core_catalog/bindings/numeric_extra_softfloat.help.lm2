@@ -33,8 +33,8 @@ C99Help_numeric_extra_softfloat:
     ---
     Fixture:
         entry :[]char "capi_fd52152f1afd7d6e"
-        adapter :[]char "number\\float\\f32_eq"
-        call :[]char "number\\float\\f32_eq"
+        adapter :[]char "number.float\\f32_eq"
+        call :[]char "number.float\\f32_eq"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "arg1"
@@ -45,10 +45,10 @@ C99Help_numeric_extra_softfloat:
     ---
     Examples:
         usage:
-            number\float\softfloat\float32_t: arg1 arg2
+            number.float\softfloat\float32_t: arg1 arg2
             return: native_bool
             run:
-                return: number\float\f32_eq(arg1 arg2)
+                return: number.float\f32_eq(arg1 arg2)
     ---
     Tests:
         file :[]char "numeric_extra_softfloat.help.lm2"
@@ -58,10 +58,10 @@ C99Help_numeric_extra_softfloat:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare binary32 +0 and -0; IEEE equality treats the two zeros as equal."
         behavior:
-            number\float\softfloat\float32_t: arg1 arg2
+            number.float\softfloat\float32_t: arg1 arg2
             return: int
             check:
-                number\float\softfloat\float32_t:
+                number.float\softfloat\float32_t:
                     input00_00 := arg1
                     input00_01 := arg2
                 actual00 :native_bool C99Help_numeric_extra_softfloat\Examples\usage\run(input00_00 input00_01)

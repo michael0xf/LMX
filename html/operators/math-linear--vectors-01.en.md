@@ -32,14 +32,14 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta`, `angle`, `axis` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\cross`](../../docs/core_catalog/bindings/math.lm2#L25842)
+- [`math.linear\cross`](../../docs/core_catalog/bindings/math.lm2#L25842)
 
   vec3 cross product
 
   **Call shape [`glm_cross`](../../docs/core_catalog/bindings/math.lm2#L25842):**
 
   ```lm2
-  math\linear\cglm\cross(input_a input_b input_d)
+  math.linear\cglm\cross(input_a input_b input_d)
   ```
 
   <details>
@@ -59,7 +59,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\dot`](../../docs/core_catalog/bindings/math.lm2#L25743)
+- [`math.linear\dot`](../../docs/core_catalog/bindings/math.lm2#L25743)
 
   vec3 dot product
 
@@ -68,7 +68,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_dot`](../../docs/core_catalog/bindings/math.lm2#L25743):**
 
   ```lm2
-  math\linear\cglm\dot(input_a input_b)
+  math.linear\cglm\dot(input_a input_b)
   ```
 
   <details>
@@ -88,14 +88,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L26254)
+- [`math.linear\normalize`](../../docs/core_catalog/bindings/math.lm2#L26254)
 
   normalize vec3 and store result in same vec
 
   **Call shape [`glm_normalize`](../../docs/core_catalog/bindings/math.lm2#L26254):**
 
   ```lm2
-  math\linear\cglm\normalize(input_v)
+  math.linear\cglm\normalize(input_v)
   ```
 
   <details>
@@ -115,14 +115,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999)
+- [`math.linear\normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999)
 
   normalize vec3 to dest
 
   **Call shape [`glm_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L25999):**
 
   ```lm2
-  math\linear\cglm\normalize_to(input_v input_dest)
+  math.linear\cglm\normalize_to(input_v input_dest)
   ```
 
   <details>
@@ -142,7 +142,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931)
+- [`math.linear\perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931)
 
   Classic perlin noise
 
@@ -151,7 +151,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_perlin_vec3`](../../docs/core_catalog/bindings/math.lm2#L25931):**
 
   ```lm2
-  math\linear\cglm\perlin_vec3(input_point)
+  math.linear\cglm\perlin_vec3(input_point)
   ```
 
   **Implementation in header:** [noise.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fnoise.h&lang=en#line-508) · [LMX adapter: math.lm2:25919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25919)
@@ -164,14 +164,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L22901)
+- [`math.linear\vec3`](../../docs/core_catalog/bindings/math.lm2#L22901)
 
   init vec3 using vec4
 
   **Call shape [`glm_vec3`](../../docs/core_catalog/bindings/math.lm2#L22901):**
 
   ```lm2
-  math\linear\cglm\vec3(input_v4 input_dest)
+  math.linear\cglm\vec3(input_v4 input_dest)
   ```
 
   **Implementation in header:** [vec3.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-144) · [LMX adapter: math.lm2:22887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22887)
@@ -184,14 +184,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006)
+- [`math.linear\vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006)
 
   absolute value of each vector item
 
   **Call shape [`glm_vec3_abs`](../../docs/core_catalog/bindings/math.lm2#L26006):**
 
   ```lm2
-  math\linear\cglm\vec3_abs(input_v input_dest)
+  math.linear\cglm\vec3_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-239) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -204,14 +204,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545)
+- [`math.linear\vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545)
 
   add a vector to b vector store result in dest
 
   **Call shape [`glm_vec3_add`](../../docs/core_catalog/bindings/math.lm2#L25545):**
 
   ```lm2
-  math\linear\cglm\vec3_add(input_a input_b input_dest)
+  math.linear\cglm\vec3_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-283) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -224,14 +224,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553)
+- [`math.linear\vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553)
 
   add two vectors and add result to sum
 
   **Call shape [`glm_vec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L25553):**
 
   ```lm2
-  math\linear\cglm\vec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -251,14 +251,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618)
+- [`math.linear\vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618)
 
   add scalar to v vector store result in dest (d = v + s)
 
   **Call shape [`glm_vec3_adds`](../../docs/core_catalog/bindings/math.lm2#L20618):**
 
   ```lm2
-  math\linear\cglm\vec3_adds(input_v input_s input_dest)
+  math.linear\cglm\vec3_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-298) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -271,14 +271,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561)
+- [`math.linear\vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561)
 
   add two vectors and sub result to dest
 
   **Call shape [`glm_vec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L25561):**
 
   ```lm2
-  math\linear\cglm\vec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -298,7 +298,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775)
+- [`math.linear\vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775)
 
   angle between two vector
 
@@ -307,7 +307,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_angle`](../../docs/core_catalog/bindings/math.lm2#L25775):**
 
   ```lm2
-  math\linear\cglm\vec3_angle(input_a input_b)
+  math.linear\cglm\vec3_angle(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-727) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25735)
@@ -320,7 +320,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225)
+- [`math.linear\vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225)
 
   converts vec3 to Apple's simd type simd_float3
 
@@ -329,7 +329,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_applesimd`](../../docs/core_catalog/bindings/math.lm2#L26225):**
 
   ```lm2
-  math\linear\cglm\vec3_applesimd(input_v)
+  math.linear\cglm\vec3_applesimd(input_v)
   ```
 
   **Implementation in header:** [applesimd.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=en#line-91) · [LMX adapter: math.lm2:26218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26218)
@@ -342,14 +342,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986)
+- [`math.linear\vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986)
 
   fill a vector with specified value
 
   **Call shape [`glm_vec3_broadcast`](../../docs/core_catalog/bindings/math.lm2#L13986):**
 
   ```lm2
-  math\linear\cglm\vec3_broadcast(input_val input_d)
+  math.linear\cglm\vec3_broadcast(input_val input_d)
   ```
 
   **Implementation in header:** [vec3-ext.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-51) · [LMX adapter: math.lm2:13973](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13973)
@@ -362,14 +362,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569)
+- [`math.linear\vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569)
 
   find center point of two vector
 
   **Call shape [`glm_vec3_center`](../../docs/core_catalog/bindings/math.lm2#L25569):**
 
   ```lm2
-  math\linear\cglm\vec3_center(input_a input_b input_dest)
+  math.linear\cglm\vec3_center(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-854) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -382,14 +382,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487)
+- [`math.linear\vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487)
 
   clamp vector's individual members between min and max values
 
   **Call shape [`glm_vec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L20487):**
 
   ```lm2
-  math\linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\vec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [vec3.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-941) · [LMX adapter: math.lm2:20472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20472)
@@ -402,14 +402,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713)
+- [`math.linear\vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_vec3_copy`](../../docs/core_catalog/bindings/math.lm2#L25713):**
 
   ```lm2
-  math\linear\cglm\vec3_copy(input_a input_dest)
+  math.linear\cglm\vec3_copy(input_a input_dest)
   ```
 
   **Implementation in header:** [vec3.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-158) · [LMX adapter: math.lm2:25701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25701)
@@ -422,14 +422,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577)
+- [`math.linear\vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577)
 
   cross product of two vector (RH)
 
   **Call shape [`glm_vec3_cross`](../../docs/core_catalog/bindings/math.lm2#L25577):**
 
   ```lm2
-  math\linear\cglm\vec3_cross(input_a input_b input_dest)
+  math.linear\cglm\vec3_cross(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-694) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -442,14 +442,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585)
+- [`math.linear\vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585)
 
   cross product of two vector (RH) and normalize the result
 
   **Call shape [`glm_vec3_crossn`](../../docs/core_catalog/bindings/math.lm2#L25585):**
 
   ```lm2
-  math\linear\cglm\vec3_crossn(input_a input_b input_dest)
+  math.linear\cglm\vec3_crossn(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-712) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -462,7 +462,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783)
+- [`math.linear\vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783)
 
   distance between two vectors
 
@@ -471,7 +471,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_distance`](../../docs/core_catalog/bindings/math.lm2#L25783):**
 
   ```lm2
-  math\linear\cglm\vec3_distance(input_a input_b)
+  math.linear\cglm\vec3_distance(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-883) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25735)
@@ -484,7 +484,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791)
+- [`math.linear\vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791)
 
   squared distance between two vectors
 
@@ -493,7 +493,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L25791):**
 
   ```lm2
-  math\linear\cglm\vec3_distance2(input_a input_b)
+  math.linear\cglm\vec3_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-868) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25735)
@@ -506,14 +506,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593)
+- [`math.linear\vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593)
 
   div vector with another component-wise division: d = a / b
 
   **Call shape [`glm_vec3_div`](../../docs/core_catalog/bindings/math.lm2#L25593):**
 
   ```lm2
-  math\linear\cglm\vec3_div(input_a input_b input_dest)
+  math.linear\cglm\vec3_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-394) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -526,14 +526,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626)
+- [`math.linear\vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626)
 
   div vector with scalar: d = v / s
 
   **Call shape [`glm_vec3_divs`](../../docs/core_catalog/bindings/math.lm2#L20626):**
 
   ```lm2
-  math\linear\cglm\vec3_divs(input_v input_s input_dest)
+  math.linear\cglm\vec3_divs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3.h:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-409) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -546,7 +546,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799)
+- [`math.linear\vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799)
 
   vec3 dot product
 
@@ -555,7 +555,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_dot`](../../docs/core_catalog/bindings/math.lm2#L25799):**
 
   ```lm2
-  math\linear\cglm\vec3_dot(input_a input_b)
+  math.linear\cglm\vec3_dot(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-196) · [LMX adapter: math.lm2:25735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25735)
@@ -568,14 +568,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426)
+- [`math.linear\vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426)
 
   check if vector is equal to value (without epsilon)
 
   **Call shape [`glm_vec3_eq`](../../docs/core_catalog/bindings/math.lm2#L20426):**
 
   ```lm2
-  math\linear\cglm\vec3_eq(input_v input_val)
+  math.linear\cglm\vec3_eq(input_v input_val)
   ```
 
   **Implementation in header:** [vec3-ext.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-75) · [LMX adapter: math.lm2:20418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20418)
@@ -588,14 +588,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083)
+- [`math.linear\vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083)
 
   check if vector members are equal (without epsilon)
 
   **Call shape [`glm_vec3_eq_all`](../../docs/core_catalog/bindings/math.lm2#L26083):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_all(input_v)
+  math.linear\cglm\vec3_eq_all(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-100) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26077)
@@ -608,14 +608,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433)
+- [`math.linear\vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433)
 
   check if vector is equal to value (with epsilon)
 
   **Call shape [`glm_vec3_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L20433):**
 
   ```lm2
-  math\linear\cglm\vec3_eq_eps(input_v input_val)
+  math.linear\cglm\vec3_eq_eps(input_v input_val)
   ```
 
   **Implementation in header:** [vec3-ext.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-87) · [LMX adapter: math.lm2:20418](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20418)
@@ -628,14 +628,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724)
+- [`math.linear\vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724)
 
   check if vector is equal to another (without epsilon)
 
   **Call shape [`glm_vec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L25724):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv(input_a input_b)
+  math.linear\cglm\vec3_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [vec3-ext.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-112) · [LMX adapter: math.lm2:25717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25717)
@@ -648,14 +648,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731)
+- [`math.linear\vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731)
 
   check if vector is equal to another (with epsilon)
 
   **Call shape [`glm_vec3_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L25731):**
 
   ```lm2
-  math\linear\cglm\vec3_eqv_eps(input_a input_b)
+  math.linear\cglm\vec3_eqv_eps(input_a input_b)
   ```
 
   **Implementation in header:** [vec3-ext.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-126) · [LMX adapter: math.lm2:25717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25717)
@@ -668,14 +668,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915)
+- [`math.linear\vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915)
 
   a vector pointing in the same direction as another
 
   **Call shape [`glm_vec3_faceforward`](../../docs/core_catalog/bindings/math.lm2#L25915):**
 
   ```lm2
-  math\linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
+  math.linear\cglm\vec3_faceforward(input_n input_v input_nref input_dest)
   ```
 
   <details>
@@ -695,14 +695,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467)
+- [`math.linear\vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467)
 
   fill a vector with specified value
 
   **Call shape [`glm_vec3_fill`](../../docs/core_catalog/bindings/math.lm2#L20467):**
 
   ```lm2
-  math\linear\cglm\vec3_fill(input_v input_val)
+  math.linear\cglm\vec3_fill(input_v input_val)
   ```
 
   **Implementation in header:** [vec3-ext.h:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-63) · [LMX adapter: math.lm2:20454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20454)
@@ -715,14 +715,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013)
+- [`math.linear\vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013)
 
   floor of each vector item
 
   **Call shape [`glm_vec3_floor`](../../docs/core_catalog/bindings/math.lm2#L26013):**
 
   ```lm2
-  math\linear\cglm\vec3_floor(input_v input_dest)
+  math.linear\cglm\vec3_floor(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-267) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -735,14 +735,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020)
+- [`math.linear\vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020)
 
   fractional part of each vector item
 
   **Call shape [`glm_vec3_fract`](../../docs/core_catalog/bindings/math.lm2#L26020):**
 
   ```lm2
-  math\linear\cglm\vec3_fract(input_v input_dest)
+  math.linear\cglm\vec3_fract(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-253) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -755,7 +755,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147)
+- [`math.linear\vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147)
 
   vector reduction by summation
 
@@ -764,7 +764,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_hadd`](../../docs/core_catalog/bindings/math.lm2#L26147):**
 
   ```lm2
-  math\linear\cglm\vec3_hadd(input_v)
+  math.linear\cglm\vec3_hadd(input_v)
   ```
 
   <a id="worked-capi_c7d59a88860f5568"></a>
@@ -773,7 +773,7 @@ Vector components, arithmetic, norms, directions and products.
   Measure how far the result of `vec3_hadd` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\vec3_hadd(v), difference := observed - reference
+  float: observed := math.linear\cglm\vec3_hadd(v), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -795,14 +795,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089)
+- [`math.linear\vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089)
 
   check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec3_isinf`](../../docs/core_catalog/bindings/math.lm2#L26089):**
 
   ```lm2
-  math\linear\cglm\vec3_isinf(input_v)
+  math.linear\cglm\vec3_isinf(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-195) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26077)
@@ -815,14 +815,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095)
+- [`math.linear\vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095)
 
   check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec3_isnan`](../../docs/core_catalog/bindings/math.lm2#L26095):**
 
   ```lm2
-  math\linear\cglm\vec3_isnan(input_v)
+  math.linear\cglm\vec3_isnan(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-178) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26077)
@@ -835,14 +835,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101)
+- [`math.linear\vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101)
 
   check if all items are valid number you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec3_isvalid`](../../docs/core_catalog/bindings/math.lm2#L26101):**
 
   ```lm2
-  math\linear\cglm\vec3_isvalid(input_v)
+  math.linear\cglm\vec3_isvalid(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-212) · [LMX adapter: math.lm2:26077](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26077)
@@ -855,14 +855,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093)
+- [`math.linear\vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093)
 
   linear interpolation between two vectors
 
   **Call shape [`glm_vec3_lerp`](../../docs/core_catalog/bindings/math.lm2#L21093):**
 
   ```lm2
-  math\linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_lerp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -882,14 +882,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102)
+- [`math.linear\vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102)
 
   linear interpolation between two vectors (clamped)
 
   **Call shape [`glm_vec3_lerpc`](../../docs/core_catalog/bindings/math.lm2#L21102):**
 
   ```lm2
-  math\linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_lerpc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -909,14 +909,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998)
+- [`math.linear\vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998)
 
   Create three dimensional vector from pointer
 
   **Call shape [`glm_vec3_make`](../../docs/core_catalog/bindings/math.lm2#L12998):**
 
   ```lm2
-  math\linear\cglm\vec3_make(input_src input_dest)
+  math.linear\cglm\vec3_make(input_src input_dest)
   ```
 
   **Implementation in header:** [vec3.h:1189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1189) · [LMX adapter: math.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12985)
@@ -929,14 +929,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153)
+- [`math.linear\vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153)
 
   max value of vector
 
   **Call shape [`glm_vec3_max`](../../docs/core_catalog/bindings/math.lm2#L26153):**
 
   ```lm2
-  math\linear\cglm\vec3_max(input_v)
+  math.linear\cglm\vec3_max(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-139) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26105)
@@ -949,14 +949,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601)
+- [`math.linear\vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601)
 
   add max of two vectors to result/dest
 
   **Call shape [`glm_vec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L25601):**
 
   ```lm2
-  math\linear\cglm\vec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -976,14 +976,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609)
+- [`math.linear\vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609)
 
   sub max of two vectors to result/dest
 
   **Call shape [`glm_vec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L25609):**
 
   ```lm2
-  math\linear\cglm\vec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1003,14 +1003,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617)
+- [`math.linear\vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617)
 
   max values of vectors
 
   **Call shape [`glm_vec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L25617):**
 
   ```lm2
-  math\linear\cglm\vec3_maxv(input_a input_b input_dest)
+  math.linear\cglm\vec3_maxv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-896) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -1023,14 +1023,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159)
+- [`math.linear\vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159)
 
   min value of vector
 
   **Call shape [`glm_vec3_min`](../../docs/core_catalog/bindings/math.lm2#L26159):**
 
   ```lm2
-  math\linear\cglm\vec3_min(input_v)
+  math.linear\cglm\vec3_min(input_v)
   ```
 
   **Implementation in header:** [vec3-ext.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-158) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26105)
@@ -1043,14 +1043,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625)
+- [`math.linear\vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625)
 
   add min of two vectors to result/dest
 
   **Call shape [`glm_vec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L25625):**
 
   ```lm2
-  math\linear\cglm\vec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -1070,14 +1070,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633)
+- [`math.linear\vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633)
 
   sub min of two vectors to result/dest
 
   **Call shape [`glm_vec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L25633):**
 
   ```lm2
-  math\linear\cglm\vec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1097,14 +1097,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641)
+- [`math.linear\vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641)
 
   min values of vectors
 
   **Call shape [`glm_vec3_minv`](../../docs/core_catalog/bindings/math.lm2#L25641):**
 
   ```lm2
-  math\linear\cglm\vec3_minv(input_a input_b input_dest)
+  math.linear\cglm\vec3_minv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-911) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -1117,14 +1117,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111)
+- [`math.linear\vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111)
 
   linear interpolation between two vectors
 
   **Call shape [`glm_vec3_mix`](../../docs/core_catalog/bindings/math.lm2#L21111):**
 
   ```lm2
-  math\linear\cglm\vec3_mix(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_mix(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1144,14 +1144,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120)
+- [`math.linear\vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120)
 
   linear interpolation between two vectors (clamped)
 
   **Call shape [`glm_vec3_mixc`](../../docs/core_catalog/bindings/math.lm2#L21120):**
 
   ```lm2
-  math\linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_mixc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1171,14 +1171,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634)
+- [`math.linear\vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634)
 
   mod of each vector item, result is written to dest (dest = v % s)
 
   **Call shape [`glm_vec3_mods`](../../docs/core_catalog/bindings/math.lm2#L20634):**
 
   ```lm2
-  math\linear\cglm\vec3_mods(input_v input_s input_dest)
+  math.linear\cglm\vec3_mods(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-282) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -1191,14 +1191,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649)
+- [`math.linear\vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649)
 
   multiply two vectors (component-wise multiplication)
 
   **Call shape [`glm_vec3_mul`](../../docs/core_catalog/bindings/math.lm2#L25649):**
 
   ```lm2
-  math\linear\cglm\vec3_mul(input_a input_b input_dest)
+  math.linear\cglm\vec3_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-343) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -1211,14 +1211,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657)
+- [`math.linear\vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657)
 
   mul two vectors and add result to dest
 
   **Call shape [`glm_vec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L25657):**
 
   ```lm2
-  math\linear\cglm\vec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\vec3_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -1238,14 +1238,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522)
+- [`math.linear\vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522)
 
   mul vector with scalar and add result to sum
 
   **Call shape [`glm_vec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L20522):**
 
   ```lm2
-  math\linear\cglm\vec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\vec3_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -1265,14 +1265,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665)
+- [`math.linear\vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665)
 
   mul two vectors and sub result to dest
 
   **Call shape [`glm_vec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L25665):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -1292,14 +1292,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530)
+- [`math.linear\vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530)
 
   mul vector with scalar and sub result to dest
 
   **Call shape [`glm_vec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L20530):**
 
   ```lm2
-  math\linear\cglm\vec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\vec3_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -1319,14 +1319,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260)
+- [`math.linear\vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260)
 
   negate vector components
 
   **Call shape [`glm_vec3_negate`](../../docs/core_catalog/bindings/math.lm2#L26260):**
 
   ```lm2
-  math\linear\cglm\vec3_negate(input_v)
+  math.linear\cglm\vec3_negate(input_v)
   ```
 
   **Implementation in header:** [vec3.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-640) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26229)
@@ -1339,14 +1339,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027)
+- [`math.linear\vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027)
 
   negate vector components and store result in dest
 
   **Call shape [`glm_vec3_negate_to`](../../docs/core_catalog/bindings/math.lm2#L26027):**
 
   ```lm2
-  math\linear\cglm\vec3_negate_to(input_v input_dest)
+  math.linear\cglm\vec3_negate_to(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3.h:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-627) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -1359,7 +1359,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166)
+- [`math.linear\vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166)
 
   euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space
 
@@ -1368,7 +1368,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_norm`](../../docs/core_catalog/bindings/math.lm2#L26166):**
 
   ```lm2
-  math\linear\cglm\vec3_norm(input_v)
+  math.linear\cglm\vec3_norm(input_v)
   ```
 
   **Implementation in header:** [vec3.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-227) · [LMX adapter: math.lm2:26105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26105)
@@ -1381,7 +1381,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173)
+- [`math.linear\vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173)
 
   norm * norm (magnitude) of vec
 
@@ -1390,7 +1390,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L26173):**
 
   ```lm2
-  math\linear\cglm\vec3_norm2(input_v)
+  math.linear\cglm\vec3_norm2(input_v)
   ```
 
   <details>
@@ -1412,7 +1412,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181)
+- [`math.linear\vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181)
 
   infinity norm of vec3 Also known as Maximum norm. Infinity Norm is the largest magnitude among each element of a vector. It is calculated as the maximum of the absolute values of the vector components.
 
@@ -1421,7 +1421,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_norm_inf`](../../docs/core_catalog/bindings/math.lm2#L26181):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_inf(input_v)
+  math.linear\cglm\vec3_norm_inf(input_v)
   ```
 
   <details>
@@ -1442,7 +1442,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190)
+- [`math.linear\vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190)
 
   L1 norm of vec3 Also known as Manhattan Distance or Taxicab norm. L1 Norm is the sum of the magnitudes of the vectors in a space. It is calculated as the sum of the absolute values of the vector components. In this norm, all the components of the vector are weighted equally.
 
@@ -1451,7 +1451,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_norm_one`](../../docs/core_catalog/bindings/math.lm2#L26190):**
 
   ```lm2
-  math\linear\cglm\vec3_norm_one(input_v)
+  math.linear\cglm\vec3_norm_one(input_v)
   ```
 
   <details>
@@ -1472,14 +1472,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266)
+- [`math.linear\vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266)
 
   normalize vec3 and store result in same vec
 
   **Call shape [`glm_vec3_normalize`](../../docs/core_catalog/bindings/math.lm2#L26266):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize(input_v)
+  math.linear\cglm\vec3_normalize(input_v)
   ```
 
   **Implementation in header:** [vec3.h:651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-651) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26229)
@@ -1492,14 +1492,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034)
+- [`math.linear\vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034)
 
   normalize vec3 to dest
 
   **Call shape [`glm_vec3_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L26034):**
 
   ```lm2
-  math\linear\cglm\vec3_normalize_to(input_v input_dest)
+  math.linear\cglm\vec3_normalize_to(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3.h:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-672) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -1512,14 +1512,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272)
+- [`math.linear\vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272)
 
   make vector one
 
   **Call shape [`glm_vec3_one`](../../docs/core_catalog/bindings/math.lm2#L26272):**
 
   ```lm2
-  math\linear\cglm\vec3_one(input_v)
+  math.linear\cglm\vec3_one(input_v)
   ```
 
   **Implementation in header:** [vec3.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-182) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26229)
@@ -1532,14 +1532,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041)
+- [`math.linear\vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041)
 
   possible orthogonal/perpendicular vector
 
   **Call shape [`glm_vec3_ortho`](../../docs/core_catalog/bindings/math.lm2#L26041):**
 
   ```lm2
-  math\linear\cglm\vec3_ortho(input_v input_dest)
+  math.linear\cglm\vec3_ortho(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3.h:925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-925) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -1552,12 +1552,12 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413)
+- [`math.linear\vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413)
 
   **Call shape [`glm_vec3_print`](../../docs/core_catalog/bindings/math.lm2#L20413):**
 
   ```lm2
-  math\linear\cglm\vec3_print(input_vec input_ostream)
+  math.linear\cglm\vec3_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-287) · [LMX adapter: math.lm2:20401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20401)
@@ -1570,14 +1570,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673)
+- [`math.linear\vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673)
 
   project a vector onto b vector
 
   **Call shape [`glm_vec3_proj`](../../docs/core_catalog/bindings/math.lm2#L25673):**
 
   ```lm2
-  math\linear\cglm\vec3_proj(input_a input_b input_dest)
+  math.linear\cglm\vec3_proj(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-839) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -1590,14 +1590,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073)
+- [`math.linear\vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073)
 
   reflection vector using an incident ray and a surface normal
 
   **Call shape [`glm_vec3_reflect`](../../docs/core_catalog/bindings/math.lm2#L26073):**
 
   ```lm2
-  math\linear\cglm\vec3_reflect(input_v input_n input_dest)
+  math.linear\cglm\vec3_reflect(input_v input_n input_dest)
   ```
 
   **Implementation in header:** [vec3.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1226) · [LMX adapter: math.lm2:26059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26059)
@@ -1610,7 +1610,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176)
+- [`math.linear\vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176)
 
   computes refraction vector for an incident vector and a surface normal.
 
@@ -1619,7 +1619,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec3_refract`](../../docs/core_catalog/bindings/math.lm2#L21176):**
 
   ```lm2
-  math\linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\vec3_refract(input_v input_n input_eta input_dest)
   ```
 
   <details>
@@ -1641,14 +1641,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570)
+- [`math.linear\vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570)
 
   rotate vec3 around axis by angle using Rodrigues' rotation formula
 
   **Call shape [`glm_vec3_rotate`](../../docs/core_catalog/bindings/math.lm2#L20570):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate(input_v input_angle input_axis)
+  math.linear\cglm\vec3_rotate(input_v input_angle input_axis)
   ```
 
   **Implementation in header:** [vec3.h:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-751) · [LMX adapter: math.lm2:20554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20554)
@@ -1661,14 +1661,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094)
+- [`math.linear\vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094)
 
   apply rotation matrix to vector
 
   **Call shape [`glm_vec3_rotate_m3`](../../docs/core_catalog/bindings/math.lm2#L16094):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
+  math.linear\cglm\vec3_rotate_m3(input_m input_v input_dest)
   ```
 
   **Implementation in header:** [vec3.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-812) · [LMX adapter: math.lm2:16064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-16064)
@@ -1681,14 +1681,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992)
+- [`math.linear\vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992)
 
   apply rotation matrix to vector
 
   **Call shape [`glm_vec3_rotate_m4`](../../docs/core_catalog/bindings/math.lm2#L17992):**
 
   ```lm2
-  math\linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
+  math.linear\cglm\vec3_rotate_m4(input_m input_v input_dest)
   ```
 
   <details>
@@ -1712,14 +1712,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642)
+- [`math.linear\vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642)
 
   multiply/scale vec3 vector with scalar: result = v * s
 
   **Call shape [`glm_vec3_scale`](../../docs/core_catalog/bindings/math.lm2#L20642):**
 
   ```lm2
-  math\linear\cglm\vec3_scale(input_v input_s input_dest)
+  math.linear\cglm\vec3_scale(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3.h:358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-358) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -1732,14 +1732,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650)
+- [`math.linear\vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650)
 
   make vec3 vector scale as specified: result = unit(v) * s
 
   **Call shape [`glm_vec3_scale_as`](../../docs/core_catalog/bindings/math.lm2#L20650):**
 
   ```lm2
-  math\linear\cglm\vec3_scale_as(input_v input_s input_dest)
+  math.linear\cglm\vec3_scale_as(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-373) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -1752,14 +1752,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048)
+- [`math.linear\vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048)
 
   get sign of 32 bit float as +1, -1, 0
 
   **Call shape [`glm_vec3_sign`](../../docs/core_catalog/bindings/math.lm2#L26048):**
 
   ```lm2
-  math\linear\cglm\vec3_sign(input_v input_dest)
+  math.linear\cglm\vec3_sign(input_v input_dest)
   ```
 
   <details>
@@ -1779,14 +1779,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129)
+- [`math.linear\vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129)
 
   smooth Hermite interpolation between two vectors
 
   **Call shape [`glm_vec3_smoothinterp`](../../docs/core_catalog/bindings/math.lm2#L21129):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_smoothinterp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1806,14 +1806,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138)
+- [`math.linear\vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138)
 
   smooth Hermite interpolation between two vectors (clamped)
 
   **Call shape [`glm_vec3_smoothinterpc`](../../docs/core_catalog/bindings/math.lm2#L21138):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
+  math.linear\cglm\vec3_smoothinterpc(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -1833,14 +1833,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877)
+- [`math.linear\vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877)
 
   threshold function with a smooth transition
 
   **Call shape [`glm_vec3_smoothstep`](../../docs/core_catalog/bindings/math.lm2#L25877):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\vec3_smoothstep(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **Implementation in header:** [vec3.h:1058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1058) · [LMX adapter: math.lm2:25861](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25861)
@@ -1853,14 +1853,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589)
+- [`math.linear\vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589)
 
   threshold function with a smooth transition (unidimensional)
 
   **Call shape [`glm_vec3_smoothstep_uni`](../../docs/core_catalog/bindings/math.lm2#L13589):**
 
   ```lm2
-  math\linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
+  math.linear\cglm\vec3_smoothstep_uni(input_edge0 input_edge1 input_x input_dest)
   ```
 
   **Implementation in header:** [vec3.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1042) · [LMX adapter: math.lm2:13572](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13572)
@@ -1873,14 +1873,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055)
+- [`math.linear\vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055)
 
   square root of each vector item
 
   **Call shape [`glm_vec3_sqrt`](../../docs/core_catalog/bindings/math.lm2#L26055):**
 
   ```lm2
-  math\linear\cglm\vec3_sqrt(input_v input_dest)
+  math.linear\cglm\vec3_sqrt(input_v input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-341) · [LMX adapter: math.lm2:25945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25945)
@@ -1893,14 +1893,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895)
+- [`math.linear\vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895)
 
   threshold function
 
   **Call shape [`glm_vec3_step`](../../docs/core_catalog/bindings/math.lm2#L25895):**
 
   ```lm2
-  math\linear\cglm\vec3_step(input_edge input_x input_dest)
+  math.linear\cglm\vec3_step(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec3.h:1026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1026) · [LMX adapter: math.lm2:25881](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25881)
@@ -1913,14 +1913,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550)
+- [`math.linear\vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550)
 
   threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0
 
   **Call shape [`glm_vec3_stepr`](../../docs/core_catalog/bindings/math.lm2#L20550):**
 
   ```lm2
-  math\linear\cglm\vec3_stepr(input_edge input_x input_dest)
+  math.linear\cglm\vec3_stepr(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-314) · [LMX adapter: math.lm2:20534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20534)
@@ -1933,14 +1933,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006)
+- [`math.linear\vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006)
 
   threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0
 
   **Call shape [`glm_vec3_steps`](../../docs/core_catalog/bindings/math.lm2#L14006):**
 
   ```lm2
-  math\linear\cglm\vec3_steps(input_edge input_x input_dest)
+  math.linear\cglm\vec3_steps(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec3-ext.h:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3-ext.h&lang=en#line-298) · [LMX adapter: math.lm2:13991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13991)
@@ -1953,14 +1953,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681)
+- [`math.linear\vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681)
 
   subtract b vector from a vector store result in dest
 
   **Call shape [`glm_vec3_sub`](../../docs/core_catalog/bindings/math.lm2#L25681):**
 
   ```lm2
-  math\linear\cglm\vec3_sub(input_a input_b input_dest)
+  math.linear\cglm\vec3_sub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-313) · [LMX adapter: math.lm2:25405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25405)
@@ -1973,14 +1973,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689)
+- [`math.linear\vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689)
 
   sub two vectors and add result to dest
 
   **Call shape [`glm_vec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L25689):**
 
   ```lm2
-  math\linear\cglm\vec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\vec3_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2000,14 +2000,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658)
+- [`math.linear\vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658)
 
   subtract scalar from v vector store result in dest (d = v - s)
 
   **Call shape [`glm_vec3_subs`](../../docs/core_catalog/bindings/math.lm2#L20658):**
 
   ```lm2
-  math\linear\cglm\vec3_subs(input_v input_s input_dest)
+  math.linear\cglm\vec3_subs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec3.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-328) · [LMX adapter: math.lm2:20574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20574)
@@ -2020,14 +2020,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697)
+- [`math.linear\vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697)
 
   sub two vectors and sub result to dest
 
   **Call shape [`glm_vec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L25697):**
 
   ```lm2
-  math\linear\cglm\vec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\vec3_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2047,14 +2047,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831)
+- [`math.linear\vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831)
 
   swap two vectors
 
   **Call shape [`glm_vec3_swap`](../../docs/core_catalog/bindings/math.lm2#L25831):**
 
   ```lm2
-  math\linear\cglm\vec3_swap(input_a input_b)
+  math.linear\cglm\vec3_swap(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-1270) · [LMX adapter: math.lm2:25819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-25819)
@@ -2067,14 +2067,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727)
+- [`math.linear\vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727)
 
   swizzle vector components
 
   **Call shape [`glm_vec3_swizzle`](../../docs/core_catalog/bindings/math.lm2#L20727):**
 
   ```lm2
-  math\linear\cglm\vec3_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\vec3_swizzle(input_v input_mask input_dest)
   ```
 
   <details>
@@ -2094,14 +2094,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278)
+- [`math.linear\vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278)
 
   make vector zero
 
   **Call shape [`glm_vec3_zero`](../../docs/core_catalog/bindings/math.lm2#L26278):**
 
   ```lm2
-  math\linear\cglm\vec3_zero(input_v)
+  math.linear\cglm\vec3_zero(input_v)
   ```
 
   **Implementation in header:** [vec3.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec3.h&lang=en#line-171) · [LMX adapter: math.lm2:26229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-26229)
@@ -2123,14 +2123,14 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133)
+- [`math.linear\ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133)
 
   init ivec2 using vec3 or vec4
 
   **Call shape [`glm_ivec2`](../../docs/core_catalog/bindings/math.lm2#L14133):**
 
   ```lm2
-  math\linear\cglm\ivec2(input_v input_dest)
+  math.linear\cglm\ivec2(input_v input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-78) · [LMX adapter: math.lm2:14120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14120)
@@ -2143,14 +2143,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261)
+- [`math.linear\ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261)
 
   absolute value of v
 
   **Call shape [`glm_ivec2_abs`](../../docs/core_catalog/bindings/math.lm2#L10261):**
 
   ```lm2
-  math\linear\cglm\ivec2_abs(input_v input_dest)
+  math.linear\cglm\ivec2_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-654) · [LMX adapter: math.lm2:10249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10249)
@@ -2163,14 +2163,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016)
+- [`math.linear\ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016)
 
   add vector [a] to vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec2_add`](../../docs/core_catalog/bindings/math.lm2#L10016):**
 
   ```lm2
-  math\linear\cglm\ivec2_add(input_a input_b input_dest)
+  math.linear\cglm\ivec2_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-157) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2183,14 +2183,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024)
+- [`math.linear\ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024)
 
   add vector [a] with vector [b] and add result to vector [dest]
 
   **Call shape [`glm_ivec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L10024):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2210,14 +2210,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277)
+- [`math.linear\ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277)
 
   add scalar [s] onto vector [a] and add result to vector [dest]
 
   **Call shape [`glm_ivec2_addadds`](../../docs/core_catalog/bindings/math.lm2#L14277):**
 
   ```lm2
-  math\linear\cglm\ivec2_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2237,14 +2237,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358)
+- [`math.linear\ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358)
 
   add scalar s to vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec2_adds`](../../docs/core_catalog/bindings/math.lm2#L14358):**
 
   ```lm2
-  math\linear\cglm\ivec2_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec2_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-171) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14321)
@@ -2257,14 +2257,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032)
+- [`math.linear\ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032)
 
   add vector [a] to vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L10032):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2284,14 +2284,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285)
+- [`math.linear\ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285)
 
   add scalar [s] to vector [a] and subtract the result from [dest]
 
   **Call shape [`glm_ivec2_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14285):**
 
   ```lm2
-  math\linear\cglm\ivec2_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -2311,14 +2311,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221)
+- [`math.linear\ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221)
 
   clamp each member of [v] between minVal and maxVal (inclusive)
 
   **Call shape [`glm_ivec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L14221):**
 
   ```lm2
-  math\linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec2_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec2.h:634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-634) · [LMX adapter: math.lm2:14206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14206)
@@ -2331,14 +2331,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160)
+- [`math.linear\ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_ivec2_copy`](../../docs/core_catalog/bindings/math.lm2#L10160):**
 
   ```lm2
-  math\linear\cglm\ivec2_copy(input_a input_dest)
+  math.linear\cglm\ivec2_copy(input_a input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-91) · [LMX adapter: math.lm2:10148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10148)
@@ -2351,7 +2351,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219)
+- [`math.linear\ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219)
 
   ivec2 cross product
 
@@ -2360,7 +2360,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec2_cross`](../../docs/core_catalog/bindings/math.lm2#L10219):**
 
   ```lm2
-  math\linear\cglm\ivec2_cross(input_a input_b)
+  math.linear\cglm\ivec2_cross(input_a input_b)
   ```
 
   <details>
@@ -2380,7 +2380,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189)
+- [`math.linear\ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189)
 
   distance between two vectors
 
@@ -2389,7 +2389,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec2_distance`](../../docs/core_catalog/bindings/math.lm2#L10189):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance(input_a input_b)
+  math.linear\cglm\ivec2_distance(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-555) · [LMX adapter: math.lm2:10175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10175)
@@ -2402,7 +2402,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227)
+- [`math.linear\ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227)
 
   squared distance between two vectors
 
@@ -2411,7 +2411,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L10227):**
 
   ```lm2
-  math\linear\cglm\ivec2_distance2(input_a input_b)
+  math.linear\cglm\ivec2_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-539) · [LMX adapter: math.lm2:10193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10193)
@@ -2424,14 +2424,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040)
+- [`math.linear\ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040)
 
   div vector with another component-wise division: d = a / b
 
   **Call shape [`glm_ivec2_div`](../../docs/core_catalog/bindings/math.lm2#L10040):**
 
   ```lm2
-  math\linear\cglm\ivec2_div(input_a input_b input_dest)
+  math.linear\cglm\ivec2_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-241) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2444,14 +2444,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366)
+- [`math.linear\ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366)
 
   div vector with scalar: d = v / s
 
   **Call shape [`glm_ivec2_divs`](../../docs/core_catalog/bindings/math.lm2#L14366):**
 
   ```lm2
-  math\linear\cglm\ivec2_divs(input_v input_s input_dest)
+  math.linear\cglm\ivec2_divs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-255) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14321)
@@ -2464,7 +2464,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235)
+- [`math.linear\ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235)
 
   ivec2 dot product
 
@@ -2473,7 +2473,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec2_dot`](../../docs/core_catalog/bindings/math.lm2#L10235):**
 
   ```lm2
-  math\linear\cglm\ivec2_dot(input_a input_b)
+  math.linear\cglm\ivec2_dot(input_a input_b)
   ```
 
   <a id="worked-capi_bbd7383ce32b8f69"></a>
@@ -2482,7 +2482,7 @@ Vector components, arithmetic, norms, directions and products.
   Test whether the nonzero grid vectors (2, 1) and (−1, 2) are perpendicular.
 
   ```lm2
-  int: product := math\linear\cglm\ivec2_dot(first second), perpendicular := product = 0
+  int: product := math.linear\cglm\ivec2_dot(first second), perpendicular := product = 0
   ```
 
   Their dot product is −2 + 2 = 0. They form a right angle.
@@ -2497,14 +2497,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173)
+- [`math.linear\ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173)
 
   check if vector is equal to value
 
   **Call shape [`glm_ivec2_eq`](../../docs/core_catalog/bindings/math.lm2#L14173):**
 
   ```lm2
-  math\linear\cglm\ivec2_eq(input_v input_val)
+  math.linear\cglm\ivec2_eq(input_v input_val)
   ```
 
   **Implementation in header:** [ivec2.h:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-580) · [LMX adapter: math.lm2:14165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14165)
@@ -2517,14 +2517,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171)
+- [`math.linear\ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171)
 
   check if vector is equal to another
 
   **Call shape [`glm_ivec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L10171):**
 
   ```lm2
-  math\linear\cglm\ivec2_eqv(input_a input_b)
+  math.linear\cglm\ivec2_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec2.h:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-592) · [LMX adapter: math.lm2:10164](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10164)
@@ -2537,14 +2537,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201)
+- [`math.linear\ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201)
 
   fill a vector with specified value
 
   **Call shape [`glm_ivec2_fill`](../../docs/core_catalog/bindings/math.lm2#L14201):**
 
   ```lm2
-  math\linear\cglm\ivec2_fill(input_v input_val)
+  math.linear\cglm\ivec2_fill(input_v input_val)
   ```
 
   **Implementation in header:** [ivec2.h:568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-568) · [LMX adapter: math.lm2:14188](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14188)
@@ -2557,14 +2557,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048)
+- [`math.linear\ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048)
 
   add maximum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10048):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2584,14 +2584,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056)
+- [`math.linear\ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056)
 
   subtract maximum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10056):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2611,14 +2611,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064)
+- [`math.linear\ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064)
 
   set each member of dest to greater of vector a and b
 
   **Call shape [`glm_ivec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L10064):**
 
   ```lm2
-  math\linear\cglm\ivec2_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec2_maxv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-606) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2631,14 +2631,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072)
+- [`math.linear\ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072)
 
   add minimum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L10072):**
 
   ```lm2
-  math\linear\cglm\ivec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2658,14 +2658,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080)
+- [`math.linear\ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080)
 
   subtract minimum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L10080):**
 
   ```lm2
-  math\linear\cglm\ivec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2685,14 +2685,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088)
+- [`math.linear\ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088)
 
   set each member of dest to lesser of vector a and b
 
   **Call shape [`glm_ivec2_minv`](../../docs/core_catalog/bindings/math.lm2#L10088):**
 
   ```lm2
-  math\linear\cglm\ivec2_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec2_minv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-620) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2705,14 +2705,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096)
+- [`math.linear\ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096)
 
   mod vector with another component-wise modulo: d = a % b
 
   **Call shape [`glm_ivec2_mod`](../../docs/core_catalog/bindings/math.lm2#L10096):**
 
   ```lm2
-  math\linear\cglm\ivec2_mod(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mod(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-269) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2725,14 +2725,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104)
+- [`math.linear\ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104)
 
   multiply vector [a] with vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec2_mul`](../../docs/core_catalog/bindings/math.lm2#L10104):**
 
   ```lm2
-  math\linear\cglm\ivec2_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-213) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2745,14 +2745,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112)
+- [`math.linear\ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112)
 
   multiply vector [a] with vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L10112):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2772,14 +2772,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293)
+- [`math.linear\ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293)
 
   multiply vector [a] with scalar [s] and add result to [dest]
 
   **Call shape [`glm_ivec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L14293):**
 
   ```lm2
-  math\linear\cglm\ivec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2799,14 +2799,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120)
+- [`math.linear\ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120)
 
   multiply vector [a] and vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10120):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -2826,14 +2826,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301)
+- [`math.linear\ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301)
 
   multiply vector [a] with scalar [s] and subtract the result from [dest]
 
   **Call shape [`glm_ivec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14301):**
 
   ```lm2
-  math\linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -2853,14 +2853,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280)
+- [`math.linear\ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280)
 
   set all members of [v] to one
 
   **Call shape [`glm_ivec2_one`](../../docs/core_catalog/bindings/math.lm2#L10280):**
 
   ```lm2
-  math\linear\cglm\ivec2_one(input_v)
+  math.linear\cglm\ivec2_one(input_v)
   ```
 
   **Implementation in header:** [ivec2.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-114) · [LMX adapter: math.lm2:10265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10265)
@@ -2873,12 +2873,12 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160)
+- [`math.linear\ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160)
 
   **Call shape [`glm_ivec2_print`](../../docs/core_catalog/bindings/math.lm2#L14160):**
 
   ```lm2
-  math\linear\cglm\ivec2_print(input_vec input_ostream)
+  math.linear\cglm\ivec2_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-349) · [LMX adapter: math.lm2:14154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14154)
@@ -2891,14 +2891,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374)
+- [`math.linear\ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374)
 
   multiply vector [a] with scalar s and store result in [dest]
 
   **Call shape [`glm_ivec2_scale`](../../docs/core_catalog/bindings/math.lm2#L14374):**
 
   ```lm2
-  math\linear\cglm\ivec2_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec2_scale(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-227) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14321)
@@ -2911,14 +2911,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128)
+- [`math.linear\ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128)
 
   subtract vector [b] from vector [a] and store result in [dest]
 
   **Call shape [`glm_ivec2_sub`](../../docs/core_catalog/bindings/math.lm2#L10128):**
 
   ```lm2
-  math\linear\cglm\ivec2_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_sub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-185) · [LMX adapter: math.lm2:9890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9890)
@@ -2931,14 +2931,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136)
+- [`math.linear\ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136)
 
   subtract vector [a] from vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L10136):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec2_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -2958,14 +2958,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309)
+- [`math.linear\ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309)
 
   subtract scalar [s] from vector [a] and add result to [dest]
 
   **Call shape [`glm_ivec2_subadds`](../../docs/core_catalog/bindings/math.lm2#L14309):**
 
   ```lm2
-  math\linear\cglm\ivec2_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec2_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -2985,14 +2985,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382)
+- [`math.linear\ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382)
 
   subtract scalar s from vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec2_subs`](../../docs/core_catalog/bindings/math.lm2#L14382):**
 
   ```lm2
-  math\linear\cglm\ivec2_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec2_subs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec2.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-199) · [LMX adapter: math.lm2:14321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14321)
@@ -3005,14 +3005,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144)
+- [`math.linear\ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144)
 
   subtract vector [a] from vector [b] and subtract result from [dest]
 
   **Call shape [`glm_ivec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L10144):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec2_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3032,14 +3032,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317)
+- [`math.linear\ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317)
 
   subtract scalar [s] from vector [a] and subtract result from [dest]
 
   **Call shape [`glm_ivec2_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14317):**
 
   ```lm2
-  math\linear\cglm\ivec2_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec2_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3059,14 +3059,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286)
+- [`math.linear\ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286)
 
   set all members of [v] to zero
 
   **Call shape [`glm_ivec2_zero`](../../docs/core_catalog/bindings/math.lm2#L10286):**
 
   ```lm2
-  math\linear\cglm\ivec2_zero(input_v)
+  math.linear\cglm\ivec2_zero(input_v)
   ```
 
   **Implementation in header:** [ivec2.h:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec2.h&lang=en#line-103) · [LMX adapter: math.lm2:10265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10265)
@@ -3088,14 +3088,14 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176)
+- [`math.linear\ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176)
 
   init ivec3 using ivec4
 
   **Call shape [`glm_ivec3`](../../docs/core_catalog/bindings/math.lm2#L15176):**
 
   ```lm2
-  math\linear\cglm\ivec3(input_v4 input_dest)
+  math.linear\cglm\ivec3(input_v4 input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-79) · [LMX adapter: math.lm2:15163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15163)
@@ -3108,14 +3108,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844)
+- [`math.linear\ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844)
 
   absolute value of v
 
   **Call shape [`glm_ivec3_abs`](../../docs/core_catalog/bindings/math.lm2#L10844):**
 
   ```lm2
-  math\linear\cglm\ivec3_abs(input_v input_dest)
+  math.linear\cglm\ivec3_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-707) · [LMX adapter: math.lm2:10832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10832)
@@ -3128,14 +3128,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613)
+- [`math.linear\ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613)
 
   add vector [a] to vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec3_add`](../../docs/core_catalog/bindings/math.lm2#L10613):**
 
   ```lm2
-  math\linear\cglm\ivec3_add(input_a input_b input_dest)
+  math.linear\cglm\ivec3_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-175) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3148,14 +3148,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621)
+- [`math.linear\ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621)
 
   add vector [a] with vector [b] and add result to vector [dest]
 
   **Call shape [`glm_ivec3_addadd`](../../docs/core_catalog/bindings/math.lm2#L10621):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3175,14 +3175,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676)
+- [`math.linear\ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676)
 
   add scalar [s] onto vector [a] and add result to vector [dest]
 
   **Call shape [`glm_ivec3_addadds`](../../docs/core_catalog/bindings/math.lm2#L14676):**
 
   ```lm2
-  math\linear\cglm\ivec3_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3202,14 +3202,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757)
+- [`math.linear\ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757)
 
   add scalar s to vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec3_adds`](../../docs/core_catalog/bindings/math.lm2#L14757):**
 
   ```lm2
-  math\linear\cglm\ivec3_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec3_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-190) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14720)
@@ -3222,14 +3222,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629)
+- [`math.linear\ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629)
 
   add vector [a] to vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec3_addsub`](../../docs/core_catalog/bindings/math.lm2#L10629):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3249,14 +3249,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684)
+- [`math.linear\ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684)
 
   add scalar [s] to vector [a] and subtract the result from [dest]
 
   **Call shape [`glm_ivec3_addsubs`](../../docs/core_catalog/bindings/math.lm2#L14684):**
 
   ```lm2
-  math\linear\cglm\ivec3_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3276,14 +3276,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620)
+- [`math.linear\ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620)
 
   clamp each member of [v] between minVal and maxVal (inclusive)
 
   **Call shape [`glm_ivec3_clamp`](../../docs/core_catalog/bindings/math.lm2#L14620):**
 
   ```lm2
-  math\linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec3_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec3.h:682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-682) · [LMX adapter: math.lm2:14605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14605)
@@ -3296,14 +3296,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757)
+- [`math.linear\ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_ivec3_copy`](../../docs/core_catalog/bindings/math.lm2#L10757):**
 
   ```lm2
-  math\linear\cglm\ivec3_copy(input_a input_dest)
+  math.linear\cglm\ivec3_copy(input_a input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-93) · [LMX adapter: math.lm2:10745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10745)
@@ -3316,7 +3316,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786)
+- [`math.linear\ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786)
 
   distance between two vectors
 
@@ -3325,7 +3325,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec3_distance`](../../docs/core_catalog/bindings/math.lm2#L10786):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance(input_a input_b)
+  math.linear\cglm\ivec3_distance(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-601) · [LMX adapter: math.lm2:10772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10772)
@@ -3338,7 +3338,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810)
+- [`math.linear\ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810)
 
   squared distance between two vectors
 
@@ -3347,7 +3347,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec3_distance2`](../../docs/core_catalog/bindings/math.lm2#L10810):**
 
   ```lm2
-  math\linear\cglm\ivec3_distance2(input_a input_b)
+  math.linear\cglm\ivec3_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-584) · [LMX adapter: math.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10790)
@@ -3360,14 +3360,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637)
+- [`math.linear\ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637)
 
   div vector with another component-wise division: d = a / b
 
   **Call shape [`glm_ivec3_div`](../../docs/core_catalog/bindings/math.lm2#L10637):**
 
   ```lm2
-  math\linear\cglm\ivec3_div(input_a input_b input_dest)
+  math.linear\cglm\ivec3_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-265) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3380,14 +3380,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765)
+- [`math.linear\ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765)
 
   div vector with scalar: d = v / s
 
   **Call shape [`glm_ivec3_divs`](../../docs/core_catalog/bindings/math.lm2#L14765):**
 
   ```lm2
-  math\linear\cglm\ivec3_divs(input_v input_s input_dest)
+  math.linear\cglm\ivec3_divs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-280) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14720)
@@ -3400,7 +3400,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818)
+- [`math.linear\ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818)
 
   ivec3 dot product
 
@@ -3409,7 +3409,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec3_dot`](../../docs/core_catalog/bindings/math.lm2#L10818):**
 
   ```lm2
-  math\linear\cglm\ivec3_dot(input_a input_b)
+  math.linear\cglm\ivec3_dot(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-131) · [LMX adapter: math.lm2:10790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10790)
@@ -3422,14 +3422,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572)
+- [`math.linear\ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572)
 
   check if vector is equal to value
 
   **Call shape [`glm_ivec3_eq`](../../docs/core_catalog/bindings/math.lm2#L14572):**
 
   ```lm2
-  math\linear\cglm\ivec3_eq(input_v input_val)
+  math.linear\cglm\ivec3_eq(input_v input_val)
   ```
 
   **Implementation in header:** [ivec3.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-625) · [LMX adapter: math.lm2:14564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14564)
@@ -3442,14 +3442,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768)
+- [`math.linear\ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768)
 
   check if vector is equal to another
 
   **Call shape [`glm_ivec3_eqv`](../../docs/core_catalog/bindings/math.lm2#L10768):**
 
   ```lm2
-  math\linear\cglm\ivec3_eqv(input_a input_b)
+  math.linear\cglm\ivec3_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [ivec3.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-637) · [LMX adapter: math.lm2:10761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10761)
@@ -3462,14 +3462,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600)
+- [`math.linear\ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600)
 
   fill a vector with specified value
 
   **Call shape [`glm_ivec3_fill`](../../docs/core_catalog/bindings/math.lm2#L14600):**
 
   ```lm2
-  math\linear\cglm\ivec3_fill(input_v input_val)
+  math.linear\cglm\ivec3_fill(input_v input_val)
   ```
 
   **Implementation in header:** [ivec3.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-613) · [LMX adapter: math.lm2:14587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14587)
@@ -3482,14 +3482,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645)
+- [`math.linear\ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645)
 
   add maximum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec3_maxadd`](../../docs/core_catalog/bindings/math.lm2#L10645):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3509,14 +3509,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653)
+- [`math.linear\ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653)
 
   subtract maximum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec3_maxsub`](../../docs/core_catalog/bindings/math.lm2#L10653):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3536,14 +3536,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661)
+- [`math.linear\ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661)
 
   set each member of dest to greater of vector a and b
 
   **Call shape [`glm_ivec3_maxv`](../../docs/core_catalog/bindings/math.lm2#L10661):**
 
   ```lm2
-  math\linear\cglm\ivec3_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec3_maxv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-652) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3556,14 +3556,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669)
+- [`math.linear\ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669)
 
   add minimum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec3_minadd`](../../docs/core_catalog/bindings/math.lm2#L10669):**
 
   ```lm2
-  math\linear\cglm\ivec3_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3583,14 +3583,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677)
+- [`math.linear\ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677)
 
   subtract minimum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec3_minsub`](../../docs/core_catalog/bindings/math.lm2#L10677):**
 
   ```lm2
-  math\linear\cglm\ivec3_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3610,14 +3610,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685)
+- [`math.linear\ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685)
 
   set each member of dest to lesser of vector a and b
 
   **Call shape [`glm_ivec3_minv`](../../docs/core_catalog/bindings/math.lm2#L10685):**
 
   ```lm2
-  math\linear\cglm\ivec3_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec3_minv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:667](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-667) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3630,14 +3630,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693)
+- [`math.linear\ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693)
 
   Element-wise modulo operation on ivec3 vectors: dest = a % b
 
   **Call shape [`glm_ivec3_mod`](../../docs/core_catalog/bindings/math.lm2#L10693):**
 
   ```lm2
-  math\linear\cglm\ivec3_mod(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mod(input_a input_b input_dest)
   ```
 
   <details>
@@ -3657,14 +3657,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701)
+- [`math.linear\ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701)
 
   multiply vector [a] with vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec3_mul`](../../docs/core_catalog/bindings/math.lm2#L10701):**
 
   ```lm2
-  math\linear\cglm\ivec3_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-235) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3677,14 +3677,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709)
+- [`math.linear\ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709)
 
   multiply vector [a] with vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec3_muladd`](../../docs/core_catalog/bindings/math.lm2#L10709):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3704,14 +3704,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692)
+- [`math.linear\ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692)
 
   multiply vector [a] with scalar [s] and add result to [dest]
 
   **Call shape [`glm_ivec3_muladds`](../../docs/core_catalog/bindings/math.lm2#L14692):**
 
   ```lm2
-  math\linear\cglm\ivec3_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3731,14 +3731,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717)
+- [`math.linear\ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717)
 
   multiply vector [a] and vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec3_mulsub`](../../docs/core_catalog/bindings/math.lm2#L10717):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -3758,14 +3758,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700)
+- [`math.linear\ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700)
 
   multiply vector [a] with scalar [s] and subtract the result from [dest]
 
   **Call shape [`glm_ivec3_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L14700):**
 
   ```lm2
-  math\linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -3785,7 +3785,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865)
+- [`math.linear\ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865)
 
   euclidean norm (magnitude), also called L2 norm this will give magnitude of vector in euclidean space
 
@@ -3794,7 +3794,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec3_norm`](../../docs/core_catalog/bindings/math.lm2#L10865):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm(input_v)
+  math.linear\cglm\ivec3_norm(input_v)
   ```
 
   <a id="worked-capi_7b8a3b71460854ec"></a>
@@ -3803,7 +3803,7 @@ Vector components, arithmetic, norms, directions and products.
   Compare the result of `ivec3_norm` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := math\linear\cglm\ivec3_norm(v), matches := observed = expected
+  int: observed := math.linear\cglm\ivec3_norm(v), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3818,7 +3818,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872)
+- [`math.linear\ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872)
 
   norm * norm (magnitude) of vec
 
@@ -3827,7 +3827,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec3_norm2`](../../docs/core_catalog/bindings/math.lm2#L10872):**
 
   ```lm2
-  math\linear\cglm\ivec3_norm2(input_v)
+  math.linear\cglm\ivec3_norm2(input_v)
   ```
 
   <details>
@@ -3849,14 +3849,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891)
+- [`math.linear\ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891)
 
   set all members of [v] to one
 
   **Call shape [`glm_ivec3_one`](../../docs/core_catalog/bindings/math.lm2#L10891):**
 
   ```lm2
-  math\linear\cglm\ivec3_one(input_v)
+  math.linear\cglm\ivec3_one(input_v)
   ```
 
   **Implementation in header:** [ivec3.h:117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-117) · [LMX adapter: math.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10876)
@@ -3869,12 +3869,12 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559)
+- [`math.linear\ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559)
 
   **Call shape [`glm_ivec3_print`](../../docs/core_catalog/bindings/math.lm2#L14559):**
 
   ```lm2
-  math\linear\cglm\ivec3_print(input_vec input_ostream)
+  math.linear\cglm\ivec3_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-309) · [LMX adapter: math.lm2:14553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14553)
@@ -3887,14 +3887,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773)
+- [`math.linear\ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773)
 
   multiply vector [a] with scalar s and store result in [dest]
 
   **Call shape [`glm_ivec3_scale`](../../docs/core_catalog/bindings/math.lm2#L14773):**
 
   ```lm2
-  math\linear\cglm\ivec3_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec3_scale(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-250) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14720)
@@ -3907,14 +3907,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725)
+- [`math.linear\ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725)
 
   subtract vector [b] from vector [a] and store result in [dest]
 
   **Call shape [`glm_ivec3_sub`](../../docs/core_catalog/bindings/math.lm2#L10725):**
 
   ```lm2
-  math\linear\cglm\ivec3_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_sub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-205) · [LMX adapter: math.lm2:10487](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10487)
@@ -3927,14 +3927,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733)
+- [`math.linear\ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733)
 
   subtract vector [a] from vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec3_subadd`](../../docs/core_catalog/bindings/math.lm2#L10733):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec3_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -3954,14 +3954,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708)
+- [`math.linear\ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708)
 
   subtract scalar [s] from vector [a] and add result to [dest]
 
   **Call shape [`glm_ivec3_subadds`](../../docs/core_catalog/bindings/math.lm2#L14708):**
 
   ```lm2
-  math\linear\cglm\ivec3_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec3_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -3981,14 +3981,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781)
+- [`math.linear\ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781)
 
   subtract scalar s from vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec3_subs`](../../docs/core_catalog/bindings/math.lm2#L14781):**
 
   ```lm2
-  math\linear\cglm\ivec3_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec3_subs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec3.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-220) · [LMX adapter: math.lm2:14720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14720)
@@ -4001,14 +4001,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741)
+- [`math.linear\ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741)
 
   subtract vector [a] from vector [b] and subtract result from [dest]
 
   **Call shape [`glm_ivec3_subsub`](../../docs/core_catalog/bindings/math.lm2#L10741):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec3_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4028,14 +4028,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716)
+- [`math.linear\ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716)
 
   subtract scalar [s] from vector [a] and subtract result from [dest]
 
   **Call shape [`glm_ivec3_subsubs`](../../docs/core_catalog/bindings/math.lm2#L14716):**
 
   ```lm2
-  math\linear\cglm\ivec3_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec3_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4055,14 +4055,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897)
+- [`math.linear\ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897)
 
   set all members of [v] to zero
 
   **Call shape [`glm_ivec3_zero`](../../docs/core_catalog/bindings/math.lm2#L10897):**
 
   ```lm2
-  math\linear\cglm\ivec3_zero(input_v)
+  math.linear\cglm\ivec3_zero(input_v)
   ```
 
   **Implementation in header:** [ivec3.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec3.h&lang=en#line-106) · [LMX adapter: math.lm2:10876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-10876)
@@ -4084,14 +4084,14 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802)
+- [`math.linear\ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802)
 
   init ivec4 using ivec3
 
   **Call shape [`glm_ivec4`](../../docs/core_catalog/bindings/math.lm2#L14802):**
 
   ```lm2
-  math\linear\cglm\ivec4(input_v3 input_last input_dest)
+  math.linear\cglm\ivec4(input_v3 input_last input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-71) · [LMX adapter: math.lm2:14786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14786)
@@ -4104,14 +4104,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397)
+- [`math.linear\ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397)
 
   absolute value of v
 
   **Call shape [`glm_ivec4_abs`](../../docs/core_catalog/bindings/math.lm2#L11397):**
 
   ```lm2
-  math\linear\cglm\ivec4_abs(input_v input_dest)
+  math.linear\cglm\ivec4_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-601) · [LMX adapter: math.lm2:11385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11385)
@@ -4124,14 +4124,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217)
+- [`math.linear\ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217)
 
   add vector [a] to vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec4_add`](../../docs/core_catalog/bindings/math.lm2#L11217):**
 
   ```lm2
-  math\linear\cglm\ivec4_add(input_a input_b input_dest)
+  math.linear\cglm\ivec4_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-124) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11105)
@@ -4144,14 +4144,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225)
+- [`math.linear\ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225)
 
   add vector [a] with vector [b] and add result to vector [dest]
 
   **Call shape [`glm_ivec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L11225):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4171,14 +4171,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068)
+- [`math.linear\ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068)
 
   add scalar [s] onto vector [a] and add result to vector [dest]
 
   **Call shape [`glm_ivec4_addadds`](../../docs/core_catalog/bindings/math.lm2#L15068):**
 
   ```lm2
-  math\linear\cglm\ivec4_addadds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_addadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4198,14 +4198,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142)
+- [`math.linear\ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142)
 
   add scalar s to vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec4_adds`](../../docs/core_catalog/bindings/math.lm2#L15142):**
 
   ```lm2
-  math\linear\cglm\ivec4_adds(input_v input_s input_dest)
+  math.linear\cglm\ivec4_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-140) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15112)
@@ -4218,14 +4218,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233)
+- [`math.linear\ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233)
 
   add vector [a] to vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L11233):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4245,14 +4245,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076)
+- [`math.linear\ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076)
 
   add scalar [s] to vector [a] and subtract the result from [dest]
 
   **Call shape [`glm_ivec4_addsubs`](../../docs/core_catalog/bindings/math.lm2#L15076):**
 
   ```lm2
-  math\linear\cglm\ivec4_addsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_addsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4272,14 +4272,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012)
+- [`math.linear\ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012)
 
   clamp each member of [v] between minVal and maxVal (inclusive)
 
   **Call shape [`glm_ivec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L15012):**
 
   ```lm2
-  math\linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\ivec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [ivec4.h:571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-571) · [LMX adapter: math.lm2:14997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14997)
@@ -4292,14 +4292,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345)
+- [`math.linear\ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_ivec4_copy`](../../docs/core_catalog/bindings/math.lm2#L11345):**
 
   ```lm2
-  math\linear\cglm\ivec4_copy(input_a input_dest)
+  math.linear\cglm\ivec4_copy(input_a input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-86) · [LMX adapter: math.lm2:11333](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11333)
@@ -4312,7 +4312,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363)
+- [`math.linear\ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363)
 
   distance between two vectors
 
@@ -4321,7 +4321,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec4_distance`](../../docs/core_catalog/bindings/math.lm2#L11363):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance(input_a input_b)
+  math.linear\cglm\ivec4_distance(input_a input_b)
   ```
 
   <a id="worked-capi_f9eb8dcdc35706b4"></a>
@@ -4331,7 +4331,7 @@ Vector components, arithmetic, norms, directions and products.
 
   ```lm2
   float:
-      observed := math\linear\cglm\ivec4_distance(a b)
+      observed := math.linear\cglm\ivec4_distance(a b)
       difference := observed - reference
   ```
 
@@ -4347,7 +4347,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381)
+- [`math.linear\ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381)
 
   squared distance between two vectors
 
@@ -4356,7 +4356,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_ivec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L11381):**
 
   ```lm2
-  math\linear\cglm\ivec4_distance2(input_a input_b)
+  math.linear\cglm\ivec4_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [ivec4.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-508) · [LMX adapter: math.lm2:11367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11367)
@@ -4369,14 +4369,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241)
+- [`math.linear\ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241)
 
   add maximum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec4_maxadd`](../../docs/core_catalog/bindings/math.lm2#L11241):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4396,14 +4396,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249)
+- [`math.linear\ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249)
 
   subtract maximum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec4_maxsub`](../../docs/core_catalog/bindings/math.lm2#L11249):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4423,14 +4423,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257)
+- [`math.linear\ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257)
 
   set each member of dest to greater of vector a and b
 
   **Call shape [`glm_ivec4_maxv`](../../docs/core_catalog/bindings/math.lm2#L11257):**
 
   ```lm2
-  math\linear\cglm\ivec4_maxv(input_a input_b input_dest)
+  math.linear\cglm\ivec4_maxv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-539) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11105)
@@ -4443,14 +4443,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265)
+- [`math.linear\ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265)
 
   add minimum of vector [a] and vector [b] to vector [dest]
 
   **Call shape [`glm_ivec4_minadd`](../../docs/core_catalog/bindings/math.lm2#L11265):**
 
   ```lm2
-  math\linear\cglm\ivec4_minadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4470,14 +4470,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273)
+- [`math.linear\ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273)
 
   subtract minimum of vector [a] and vector [b] from vector [dest]
 
   **Call shape [`glm_ivec4_minsub`](../../docs/core_catalog/bindings/math.lm2#L11273):**
 
   ```lm2
-  math\linear\cglm\ivec4_minsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4497,14 +4497,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281)
+- [`math.linear\ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281)
 
   set each member of dest to lesser of vector a and b
 
   **Call shape [`glm_ivec4_minv`](../../docs/core_catalog/bindings/math.lm2#L11281):**
 
   ```lm2
-  math\linear\cglm\ivec4_minv(input_a input_b input_dest)
+  math.linear\cglm\ivec4_minv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-555) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11105)
@@ -4517,14 +4517,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289)
+- [`math.linear\ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289)
 
   multiply vector [a] with vector [b] and store result in [dest]
 
   **Call shape [`glm_ivec4_mul`](../../docs/core_catalog/bindings/math.lm2#L11289):**
 
   ```lm2
-  math\linear\cglm\ivec4_mul(input_a input_b input_dest)
+  math.linear\cglm\ivec4_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-188) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11105)
@@ -4537,14 +4537,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297)
+- [`math.linear\ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297)
 
   multiply vector [a] with vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec4_muladd`](../../docs/core_catalog/bindings/math.lm2#L11297):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4564,14 +4564,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084)
+- [`math.linear\ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084)
 
   multiply vector [a] with scalar [s] and add result to [dest]
 
   **Call shape [`glm_ivec4_muladds`](../../docs/core_catalog/bindings/math.lm2#L15084):**
 
   ```lm2
-  math\linear\cglm\ivec4_muladds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4591,14 +4591,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305)
+- [`math.linear\ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305)
 
   multiply vector [a] and vector [b] and subtract the result from [dest]
 
   **Call shape [`glm_ivec4_mulsub`](../../docs/core_catalog/bindings/math.lm2#L11305):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4618,14 +4618,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092)
+- [`math.linear\ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092)
 
   multiply vector [a] with scalar [s] and subtract the result from [dest]
 
   **Call shape [`glm_ivec4_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L15092):**
 
   ```lm2
-  math\linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4645,14 +4645,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416)
+- [`math.linear\ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416)
 
   set all members of [v] to one
 
   **Call shape [`glm_ivec4_one`](../../docs/core_catalog/bindings/math.lm2#L11416):**
 
   ```lm2
-  math\linear\cglm\ivec4_one(input_v)
+  math.linear\cglm\ivec4_one(input_v)
   ```
 
   **Implementation in header:** [ivec4.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-111) · [LMX adapter: math.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11401)
@@ -4665,12 +4665,12 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992)
+- [`math.linear\ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992)
 
   **Call shape [`glm_ivec4_print`](../../docs/core_catalog/bindings/math.lm2#L14992):**
 
   ```lm2
-  math\linear\cglm\ivec4_print(input_vec input_ostream)
+  math.linear\cglm\ivec4_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-269) · [LMX adapter: math.lm2:14986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14986)
@@ -4683,14 +4683,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150)
+- [`math.linear\ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150)
 
   multiply vector [a] with scalar s and store result in [dest]
 
   **Call shape [`glm_ivec4_scale`](../../docs/core_catalog/bindings/math.lm2#L15150):**
 
   ```lm2
-  math\linear\cglm\ivec4_scale(input_v input_s input_dest)
+  math.linear\cglm\ivec4_scale(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-204) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15112)
@@ -4703,14 +4703,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313)
+- [`math.linear\ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313)
 
   subtract vector [b] from vector [a] and store result in [dest]
 
   **Call shape [`glm_ivec4_sub`](../../docs/core_catalog/bindings/math.lm2#L11313):**
 
   ```lm2
-  math\linear\cglm\ivec4_sub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_sub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-156) · [LMX adapter: math.lm2:11105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11105)
@@ -4723,14 +4723,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321)
+- [`math.linear\ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321)
 
   subtract vector [a] from vector [b] and add result to [dest]
 
   **Call shape [`glm_ivec4_subadd`](../../docs/core_catalog/bindings/math.lm2#L11321):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadd(input_a input_b input_dest)
+  math.linear\cglm\ivec4_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4750,14 +4750,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100)
+- [`math.linear\ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100)
 
   subtract scalar [s] from vector [a] and add result to [dest]
 
   **Call shape [`glm_ivec4_subadds`](../../docs/core_catalog/bindings/math.lm2#L15100):**
 
   ```lm2
-  math\linear\cglm\ivec4_subadds(input_a input_s input_dest)
+  math.linear\cglm\ivec4_subadds(input_a input_s input_dest)
   ```
 
   <details>
@@ -4777,14 +4777,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158)
+- [`math.linear\ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158)
 
   subtract scalar s from vector [v] and store result in [dest]
 
   **Call shape [`glm_ivec4_subs`](../../docs/core_catalog/bindings/math.lm2#L15158):**
 
   ```lm2
-  math\linear\cglm\ivec4_subs(input_v input_s input_dest)
+  math.linear\cglm\ivec4_subs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [ivec4.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-172) · [LMX adapter: math.lm2:15112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-15112)
@@ -4797,14 +4797,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329)
+- [`math.linear\ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329)
 
   subtract vector [a] from vector [b] and subtract result from [dest]
 
   **Call shape [`glm_ivec4_subsub`](../../docs/core_catalog/bindings/math.lm2#L11329):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsub(input_a input_b input_dest)
+  math.linear\cglm\ivec4_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -4824,14 +4824,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
+- [`math.linear\ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108)
 
   subtract scalar [s] from vector [a] and subtract result from [dest]
 
   **Call shape [`glm_ivec4_subsubs`](../../docs/core_catalog/bindings/math.lm2#L15108):**
 
   ```lm2
-  math\linear\cglm\ivec4_subsubs(input_a input_s input_dest)
+  math.linear\cglm\ivec4_subsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -4851,14 +4851,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422)
+- [`math.linear\ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422)
 
   set all members of [v] to zero
 
   **Call shape [`glm_ivec4_zero`](../../docs/core_catalog/bindings/math.lm2#L11422):**
 
   ```lm2
-  math\linear\cglm\ivec4_zero(input_v)
+  math.linear\cglm\ivec4_zero(input_v)
   ```
 
   **Implementation in header:** [ivec4.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fivec4.h&lang=en#line-100) · [LMX adapter: math.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-11401)
@@ -4883,7 +4883,7 @@ Vector components, arithmetic, norms, directions and products.
 | `n`, `eta`, `angle` | For reflection, `n` is the normal; for refraction, `eta` is the refractive-index ratio. `angle` is in radians and `axis` specifies the rotation axis. |
 | `mask` | `pack`/`unpack` converts `len` vectors between array and structure representations into `dst`; `mask` selects components for `swizzle`. |
 
-- [`math\linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667)
+- [`math.linear\perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667)
 
   Classic perlin noise
 
@@ -4892,7 +4892,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_perlin_vec2`](../../docs/core_catalog/bindings/math.lm2#L24667):**
 
   ```lm2
-  math\linear\cglm\perlin_vec2(input_point)
+  math.linear\cglm\perlin_vec2(input_point)
   ```
 
   **Implementation in header:** [noise.h:635](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fnoise.h&lang=en#line-635) · [LMX adapter: math.lm2:24655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24655)
@@ -4905,14 +4905,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L13934)
+- [`math.linear\vec2`](../../docs/core_catalog/bindings/math.lm2#L13934)
 
   init vec2 using another vector
 
   **Call shape [`glm_vec2`](../../docs/core_catalog/bindings/math.lm2#L13934):**
 
   ```lm2
-  math\linear\cglm\vec2(input_v input_dest)
+  math.linear\cglm\vec2(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-86) · [LMX adapter: math.lm2:13921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13921)
@@ -4925,14 +4925,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707)
+- [`math.linear\vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707)
 
   absolute value of v
 
   **Call shape [`glm_vec2_abs`](../../docs/core_catalog/bindings/math.lm2#L24707):**
 
   ```lm2
-  math\linear\cglm\vec2_abs(input_v input_dest)
+  math.linear\cglm\vec2_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-203) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -4945,14 +4945,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356)
+- [`math.linear\vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356)
 
   add a vector to b vector store result in dest
 
   **Call shape [`glm_vec2_add`](../../docs/core_catalog/bindings/math.lm2#L24356):**
 
   ```lm2
-  math\linear\cglm\vec2_add(input_a input_b input_dest)
+  math.linear\cglm\vec2_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-196) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -4965,14 +4965,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364)
+- [`math.linear\vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364)
 
   add two vectors and add result to sum
 
   **Call shape [`glm_vec2_addadd`](../../docs/core_catalog/bindings/math.lm2#L24364):**
 
   ```lm2
-  math\linear\cglm\vec2_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -4992,14 +4992,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629)
+- [`math.linear\vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629)
 
   add scalar to v vector store result in dest (d = v + s)
 
   **Call shape [`glm_vec2_adds`](../../docs/core_catalog/bindings/math.lm2#L19629):**
 
   ```lm2
-  math\linear\cglm\vec2_adds(input_v input_s input_dest)
+  math.linear\cglm\vec2_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-210) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -5012,14 +5012,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372)
+- [`math.linear\vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372)
 
   add two vectors and sub result to dest
 
   **Call shape [`glm_vec2_addsub`](../../docs/core_catalog/bindings/math.lm2#L24372):**
 
   ```lm2
-  math\linear\cglm\vec2_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5039,14 +5039,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380)
+- [`math.linear\vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380)
 
   find center point of two vector
 
   **Call shape [`glm_vec2_center`](../../docs/core_catalog/bindings/math.lm2#L24380):**
 
   ```lm2
-  math\linear\cglm\vec2_center(input_a input_b input_dest)
+  math.linear\cglm\vec2_center(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-612) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5059,14 +5059,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498)
+- [`math.linear\vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498)
 
   clamp vector's individual members between min and max values
 
   **Call shape [`glm_vec2_clamp`](../../docs/core_catalog/bindings/math.lm2#L19498):**
 
   ```lm2
-  math\linear\cglm\vec2_clamp(input_v input_minval input_maxval)
+  math.linear\cglm\vec2_clamp(input_v input_minval input_maxval)
   ```
 
   **Implementation in header:** [vec2.h:680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-680) · [LMX adapter: math.lm2:19483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19483)
@@ -5079,14 +5079,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522)
+- [`math.linear\vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522)
 
   treat the vector as a complex number and conjugate it as such.
 
   **Call shape [`glm_vec2_complex_conjugate`](../../docs/core_catalog/bindings/math.lm2#L24522):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_conjugate(input_a input_dest)
+  math.linear\cglm\vec2_complex_conjugate(input_a input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-334) · [LMX adapter: math.lm2:24504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24504)
@@ -5099,14 +5099,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388)
+- [`math.linear\vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388)
 
   treat vectors as complex numbers and divide them as such.
 
   **Call shape [`glm_vec2_complex_div`](../../docs/core_catalog/bindings/math.lm2#L24388):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_div(input_a input_b input_dest)
+  math.linear\cglm\vec2_complex_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-317) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5119,14 +5119,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396)
+- [`math.linear\vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396)
 
   treat vectors as complex numbers and multiply them as such.
 
   **Call shape [`glm_vec2_complex_mul`](../../docs/core_catalog/bindings/math.lm2#L24396):**
 
   ```lm2
-  math\linear\cglm\vec2_complex_mul(input_a input_b input_dest)
+  math.linear\cglm\vec2_complex_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-270) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5139,14 +5139,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529)
+- [`math.linear\vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_vec2_copy`](../../docs/core_catalog/bindings/math.lm2#L24529):**
 
   ```lm2
-  math\linear\cglm\vec2_copy(input_a input_dest)
+  math.linear\cglm\vec2_copy(input_a input_dest)
   ```
 
   **Implementation in header:** [vec2.h:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-99) · [LMX adapter: math.lm2:24504](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24504)
@@ -5159,7 +5159,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583)
+- [`math.linear\vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583)
 
   vec2 cross product
 
@@ -5168,7 +5168,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_cross`](../../docs/core_catalog/bindings/math.lm2#L24583):**
 
   ```lm2
-  math\linear\cglm\vec2_cross(input_a input_b)
+  math.linear\cglm\vec2_cross(input_a input_b)
   ```
 
   <details>
@@ -5188,7 +5188,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591)
+- [`math.linear\vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591)
 
   distance between two vectors
 
@@ -5197,7 +5197,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_distance`](../../docs/core_catalog/bindings/math.lm2#L24591):**
 
   ```lm2
-  math\linear\cglm\vec2_distance(input_a input_b)
+  math.linear\cglm\vec2_distance(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-639) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24551)
@@ -5210,7 +5210,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599)
+- [`math.linear\vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599)
 
   squared distance between two vectors
 
@@ -5219,7 +5219,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_distance2`](../../docs/core_catalog/bindings/math.lm2#L24599):**
 
   ```lm2
-  math\linear\cglm\vec2_distance2(input_a input_b)
+  math.linear\cglm\vec2_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-626) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24551)
@@ -5232,14 +5232,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404)
+- [`math.linear\vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404)
 
   div vector with another component-wise division: d = a / b
 
   **Call shape [`glm_vec2_div`](../../docs/core_catalog/bindings/math.lm2#L24404):**
 
   ```lm2
-  math\linear\cglm\vec2_div(input_a input_b input_dest)
+  math.linear\cglm\vec2_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-301) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5252,14 +5252,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637)
+- [`math.linear\vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637)
 
   div vector with scalar: d = v / s
 
   **Call shape [`glm_vec2_divs`](../../docs/core_catalog/bindings/math.lm2#L19637):**
 
   ```lm2
-  math\linear\cglm\vec2_divs(input_v input_s input_dest)
+  math.linear\cglm\vec2_divs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-315) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -5272,7 +5272,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607)
+- [`math.linear\vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607)
 
   vec2 dot product
 
@@ -5281,7 +5281,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_dot`](../../docs/core_catalog/bindings/math.lm2#L24607):**
 
   ```lm2
-  math\linear\cglm\vec2_dot(input_a input_b)
+  math.linear\cglm\vec2_dot(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-136) · [LMX adapter: math.lm2:24551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24551)
@@ -5294,14 +5294,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443)
+- [`math.linear\vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443)
 
   check if vector is equal to value (without epsilon)
 
   **Call shape [`glm_vec2_eq`](../../docs/core_catalog/bindings/math.lm2#L19443):**
 
   ```lm2
-  math\linear\cglm\vec2_eq(input_v input_val)
+  math.linear\cglm\vec2_eq(input_v input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-60) · [LMX adapter: math.lm2:19435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19435)
@@ -5314,14 +5314,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777)
+- [`math.linear\vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777)
 
   check if vector members are equal (without epsilon)
 
   **Call shape [`glm_vec2_eq_all`](../../docs/core_catalog/bindings/math.lm2#L24777):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_all(input_v)
+  math.linear\cglm\vec2_eq_all(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-84) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24771)
@@ -5334,14 +5334,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450)
+- [`math.linear\vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450)
 
   check if vector is equal to value (with epsilon)
 
   **Call shape [`glm_vec2_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L19450):**
 
   ```lm2
-  math\linear\cglm\vec2_eq_eps(input_v input_val)
+  math.linear\cglm\vec2_eq_eps(input_v input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-72) · [LMX adapter: math.lm2:19435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19435)
@@ -5354,14 +5354,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540)
+- [`math.linear\vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540)
 
   check if vector is equal to another (without epsilon)
 
   **Call shape [`glm_vec2_eqv`](../../docs/core_catalog/bindings/math.lm2#L24540):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv(input_a input_b)
+  math.linear\cglm\vec2_eqv(input_a input_b)
   ```
 
   **Implementation in header:** [vec2-ext.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-96) · [LMX adapter: math.lm2:24533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24533)
@@ -5374,14 +5374,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547)
+- [`math.linear\vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547)
 
   check if vector is equal to another (with epsilon)
 
   **Call shape [`glm_vec2_eqv_eps`](../../docs/core_catalog/bindings/math.lm2#L24547):**
 
   ```lm2
-  math\linear\cglm\vec2_eqv_eps(input_a input_b)
+  math.linear\cglm\vec2_eqv_eps(input_a input_b)
   ```
 
   **Implementation in header:** [vec2-ext.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-108) · [LMX adapter: math.lm2:24533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24533)
@@ -5394,14 +5394,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478)
+- [`math.linear\vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478)
 
   fill a vector with specified value
 
   **Call shape [`glm_vec2_fill`](../../docs/core_catalog/bindings/math.lm2#L19478):**
 
   ```lm2
-  math\linear\cglm\vec2_fill(input_v input_val)
+  math.linear\cglm\vec2_fill(input_v input_val)
   ```
 
   **Implementation in header:** [vec2-ext.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-48) · [LMX adapter: math.lm2:19465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19465)
@@ -5414,14 +5414,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714)
+- [`math.linear\vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714)
 
   floor of each vector item
 
   **Call shape [`glm_vec2_floor`](../../docs/core_catalog/bindings/math.lm2#L24714):**
 
   ```lm2
-  math\linear\cglm\vec2_floor(input_v input_dest)
+  math.linear\cglm\vec2_floor(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-229) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -5434,14 +5434,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721)
+- [`math.linear\vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721)
 
   fractional part of each vector item
 
   **Call shape [`glm_vec2_fract`](../../docs/core_catalog/bindings/math.lm2#L24721):**
 
   ```lm2
-  math\linear\cglm\vec2_fract(input_v input_dest)
+  math.linear\cglm\vec2_fract(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-216) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -5454,14 +5454,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783)
+- [`math.linear\vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783)
 
   check if one of items is INFINITY you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec2_isinf`](../../docs/core_catalog/bindings/math.lm2#L24783):**
 
   ```lm2
-  math\linear\cglm\vec2_isinf(input_v)
+  math.linear\cglm\vec2_isinf(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-160) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24771)
@@ -5474,14 +5474,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789)
+- [`math.linear\vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789)
 
   check if one of items is NaN (not a number) you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec2_isnan`](../../docs/core_catalog/bindings/math.lm2#L24789):**
 
   ```lm2
-  math\linear\cglm\vec2_isnan(input_v)
+  math.linear\cglm\vec2_isnan(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-143) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24771)
@@ -5494,14 +5494,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795)
+- [`math.linear\vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795)
 
   check if all items are valid number you should only use this in DEBUG mode or very critical asserts
 
   **Call shape [`glm_vec2_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24795):**
 
   ```lm2
-  math\linear\cglm\vec2_isvalid(input_v)
+  math.linear\cglm\vec2_isvalid(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-177) · [LMX adapter: math.lm2:24771](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24771)
@@ -5514,14 +5514,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736)
+- [`math.linear\vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736)
 
   linear interpolation between two vector
 
   **Call shape [`glm_vec2_lerp`](../../docs/core_catalog/bindings/math.lm2#L19736):**
 
   ```lm2
-  math\linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
+  math.linear\cglm\vec2_lerp(input_from input_to input_t input_dest)
   ```
 
   <details>
@@ -5541,14 +5541,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980)
+- [`math.linear\vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980)
 
   Create two dimensional vector from pointer
 
   **Call shape [`glm_vec2_make`](../../docs/core_catalog/bindings/math.lm2#L12980):**
 
   ```lm2
-  math\linear\cglm\vec2_make(input_src input_dest)
+  math.linear\cglm\vec2_make(input_src input_dest)
   ```
 
   **Implementation in header:** [vec2.h:747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-747) · [LMX adapter: math.lm2:12967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12967)
@@ -5561,14 +5561,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815)
+- [`math.linear\vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815)
 
   max value of vector
 
   **Call shape [`glm_vec2_max`](../../docs/core_catalog/bindings/math.lm2#L24815):**
 
   ```lm2
-  math\linear\cglm\vec2_max(input_v)
+  math.linear\cglm\vec2_max(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-120) · [LMX adapter: math.lm2:24799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24799)
@@ -5581,14 +5581,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412)
+- [`math.linear\vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412)
 
   add max of two vectors to result/dest
 
   **Call shape [`glm_vec2_maxadd`](../../docs/core_catalog/bindings/math.lm2#L24412):**
 
   ```lm2
-  math\linear\cglm\vec2_maxadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5608,14 +5608,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420)
+- [`math.linear\vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420)
 
   sub max of two vectors to result/dest
 
   **Call shape [`glm_vec2_maxsub`](../../docs/core_catalog/bindings/math.lm2#L24420):**
 
   ```lm2
-  math\linear\cglm\vec2_maxsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5635,14 +5635,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428)
+- [`math.linear\vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428)
 
   max values of vectors
 
   **Call shape [`glm_vec2_maxv`](../../docs/core_catalog/bindings/math.lm2#L24428):**
 
   ```lm2
-  math\linear\cglm\vec2_maxv(input_a input_b input_dest)
+  math.linear\cglm\vec2_maxv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-652) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5655,14 +5655,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821)
+- [`math.linear\vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821)
 
   min value of vector
 
   **Call shape [`glm_vec2_min`](../../docs/core_catalog/bindings/math.lm2#L24821):**
 
   ```lm2
-  math\linear\cglm\vec2_min(input_v)
+  math.linear\cglm\vec2_min(input_v)
   ```
 
   **Implementation in header:** [vec2-ext.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-131) · [LMX adapter: math.lm2:24799](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24799)
@@ -5675,14 +5675,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436)
+- [`math.linear\vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436)
 
   add min of two vectors to result/dest
 
   **Call shape [`glm_vec2_minadd`](../../docs/core_catalog/bindings/math.lm2#L24436):**
 
   ```lm2
-  math\linear\cglm\vec2_minadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_minadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5702,14 +5702,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444)
+- [`math.linear\vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444)
 
   sub min of two vectors to result/dest
 
   **Call shape [`glm_vec2_minsub`](../../docs/core_catalog/bindings/math.lm2#L24444):**
 
   ```lm2
-  math\linear\cglm\vec2_minsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_minsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5729,14 +5729,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452)
+- [`math.linear\vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452)
 
   min values of vectors
 
   **Call shape [`glm_vec2_minv`](../../docs/core_catalog/bindings/math.lm2#L24452):**
 
   ```lm2
-  math\linear\cglm\vec2_minv(input_a input_b input_dest)
+  math.linear\cglm\vec2_minv(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-666) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5749,14 +5749,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645)
+- [`math.linear\vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645)
 
   mod of each vector item, result is written to dest (dest = v % s)
 
   **Call shape [`glm_vec2_mods`](../../docs/core_catalog/bindings/math.lm2#L19645):**
 
   ```lm2
-  math\linear\cglm\vec2_mods(input_v input_s input_dest)
+  math.linear\cglm\vec2_mods(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-243) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -5769,14 +5769,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460)
+- [`math.linear\vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460)
 
   multiply two vectors (component-wise multiplication)
 
   **Call shape [`glm_vec2_mul`](../../docs/core_catalog/bindings/math.lm2#L24460):**
 
   ```lm2
-  math\linear\cglm\vec2_mul(input_a input_b input_dest)
+  math.linear\cglm\vec2_mul(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-252) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -5789,14 +5789,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468)
+- [`math.linear\vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468)
 
   mul two vectors and add result to dest
 
   **Call shape [`glm_vec2_muladd`](../../docs/core_catalog/bindings/math.lm2#L24468):**
 
   ```lm2
-  math\linear\cglm\vec2_muladd(input_a input_b input_dest)
+  math.linear\cglm\vec2_muladd(input_a input_b input_dest)
   ```
 
   <details>
@@ -5816,14 +5816,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526)
+- [`math.linear\vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526)
 
   mul vector with scalar and add result to sum
 
   **Call shape [`glm_vec2_muladds`](../../docs/core_catalog/bindings/math.lm2#L19526):**
 
   ```lm2
-  math\linear\cglm\vec2_muladds(input_a input_s input_dest)
+  math.linear\cglm\vec2_muladds(input_a input_s input_dest)
   ```
 
   <details>
@@ -5843,14 +5843,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476)
+- [`math.linear\vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476)
 
   mul two vectors and sub result to dest
 
   **Call shape [`glm_vec2_mulsub`](../../docs/core_catalog/bindings/math.lm2#L24476):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_mulsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -5870,14 +5870,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534)
+- [`math.linear\vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534)
 
   mul vector with scalar and sub result to sum
 
   **Call shape [`glm_vec2_mulsubs`](../../docs/core_catalog/bindings/math.lm2#L19534):**
 
   ```lm2
-  math\linear\cglm\vec2_mulsubs(input_a input_s input_dest)
+  math.linear\cglm\vec2_mulsubs(input_a input_s input_dest)
   ```
 
   <details>
@@ -5897,14 +5897,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857)
+- [`math.linear\vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857)
 
   negate vector components
 
   **Call shape [`glm_vec2_negate`](../../docs/core_catalog/bindings/math.lm2#L24857):**
 
   ```lm2
-  math\linear\cglm\vec2_negate(input_v)
+  math.linear\cglm\vec2_negate(input_v)
   ```
 
   **Implementation in header:** [vec2.h:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-532) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24832)
@@ -5917,14 +5917,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728)
+- [`math.linear\vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728)
 
   negate vector components and store result in dest
 
   **Call shape [`glm_vec2_negate_to`](../../docs/core_catalog/bindings/math.lm2#L24728):**
 
   ```lm2
-  math\linear\cglm\vec2_negate_to(input_v input_dest)
+  math.linear\cglm\vec2_negate_to(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2.h:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-520) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -5937,7 +5937,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886)
+- [`math.linear\vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886)
 
   norm (magnitude) of vec2
 
@@ -5946,7 +5946,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_norm`](../../docs/core_catalog/bindings/math.lm2#L24886):**
 
   ```lm2
-  math\linear\cglm\vec2_norm(input_vec)
+  math.linear\cglm\vec2_norm(input_vec)
   ```
 
   <a id="worked-capi_a028f3301369c1d8"></a>
@@ -5955,7 +5955,7 @@ Vector components, arithmetic, norms, directions and products.
   The pointer moves six pixels across and eight down. Check a five-pixel drag threshold.
 
   ```lm2
-  pixels :float math\linear\cglm\vec2_norm(delta)
+  pixels :float math.linear\cglm\vec2_norm(delta)
   dragging :int (pixels >= 5.0)
   ```
 
@@ -5971,7 +5971,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828)
+- [`math.linear\vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828)
 
   norm * norm (magnitude) of vec
 
@@ -5980,7 +5980,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_norm2`](../../docs/core_catalog/bindings/math.lm2#L24828):**
 
   ```lm2
-  math\linear\cglm\vec2_norm2(input_v)
+  math.linear\cglm\vec2_norm2(input_v)
   ```
 
   <details>
@@ -6002,14 +6002,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863)
+- [`math.linear\vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863)
 
   normalize vector and store result in same vec
 
   **Call shape [`glm_vec2_normalize`](../../docs/core_catalog/bindings/math.lm2#L24863):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize(input_v)
+  math.linear\cglm\vec2_normalize(input_v)
   ```
 
   **Implementation in header:** [vec2.h:543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-543) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24832)
@@ -6022,14 +6022,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735)
+- [`math.linear\vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735)
 
   normalize vector to dest
 
   **Call shape [`glm_vec2_normalize_to`](../../docs/core_catalog/bindings/math.lm2#L24735):**
 
   ```lm2
-  math\linear\cglm\vec2_normalize_to(input_v input_dest)
+  math.linear\cglm\vec2_normalize_to(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-564) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -6042,14 +6042,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869)
+- [`math.linear\vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869)
 
   make vector one
 
   **Call shape [`glm_vec2_one`](../../docs/core_catalog/bindings/math.lm2#L24869):**
 
   ```lm2
-  math\linear\cglm\vec2_one(input_v)
+  math.linear\cglm\vec2_one(input_v)
   ```
 
   **Implementation in header:** [vec2.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-122) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24832)
@@ -6062,12 +6062,12 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430)
+- [`math.linear\vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430)
 
   **Call shape [`glm_vec2_print`](../../docs/core_catalog/bindings/math.lm2#L19430):**
 
   ```lm2
-  math\linear\cglm\vec2_print(input_vec input_ostream)
+  math.linear\cglm\vec2_print(input_vec input_ostream)
   ```
 
   **Implementation in header:** [io.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=en#line-327) · [LMX adapter: math.lm2:19424](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19424)
@@ -6080,14 +6080,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767)
+- [`math.linear\vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767)
 
   reflection vector using an incident ray and a surface normal
 
   **Call shape [`glm_vec2_reflect`](../../docs/core_catalog/bindings/math.lm2#L24767):**
 
   ```lm2
-  math\linear\cglm\vec2_reflect(input_v input_n input_dest)
+  math.linear\cglm\vec2_reflect(input_v input_n input_dest)
   ```
 
   **Implementation in header:** [vec2.h:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-760) · [LMX adapter: math.lm2:24753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24753)
@@ -6100,7 +6100,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752)
+- [`math.linear\vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752)
 
   computes refraction vector for an incident vector and a surface normal.
 
@@ -6109,7 +6109,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec2_refract`](../../docs/core_catalog/bindings/math.lm2#L19752):**
 
   ```lm2
-  math\linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
+  math.linear\cglm\vec2_refract(input_v input_n input_eta input_dest)
   ```
 
   <details>
@@ -6131,14 +6131,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574)
+- [`math.linear\vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574)
 
   rotate vec2 around origin by angle (CCW: counterclockwise)
 
   **Call shape [`glm_vec2_rotate`](../../docs/core_catalog/bindings/math.lm2#L19574):**
 
   ```lm2
-  math\linear\cglm\vec2_rotate(input_v input_angle input_dest)
+  math.linear\cglm\vec2_rotate(input_v input_angle input_dest)
   ```
 
   <details>
@@ -6160,14 +6160,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653)
+- [`math.linear\vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653)
 
   multiply/scale vector with scalar: result = v * s
 
   **Call shape [`glm_vec2_scale`](../../docs/core_catalog/bindings/math.lm2#L19653):**
 
   ```lm2
-  math\linear\cglm\vec2_scale(input_v input_s input_dest)
+  math.linear\cglm\vec2_scale(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-266) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -6180,14 +6180,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661)
+- [`math.linear\vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661)
 
   scale as vector specified: result = unit(v) * s
 
   **Call shape [`glm_vec2_scale_as`](../../docs/core_catalog/bindings/math.lm2#L19661):**
 
   ```lm2
-  math\linear\cglm\vec2_scale_as(input_v input_s input_dest)
+  math.linear\cglm\vec2_scale_as(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-280) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -6200,14 +6200,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742)
+- [`math.linear\vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742)
 
   get sign of 32 bit float as +1, -1, 0
 
   **Call shape [`glm_vec2_sign`](../../docs/core_catalog/bindings/math.lm2#L24742):**
 
   ```lm2
-  math\linear\cglm\vec2_sign(input_v input_dest)
+  math.linear\cglm\vec2_sign(input_v input_dest)
   ```
 
   <details>
@@ -6227,14 +6227,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749)
+- [`math.linear\vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749)
 
   square root of each vector item
 
   **Call shape [`glm_vec2_sqrt`](../../docs/core_catalog/bindings/math.lm2#L24749):**
 
   ```lm2
-  math\linear\cglm\vec2_sqrt(input_v input_dest)
+  math.linear\cglm\vec2_sqrt(input_v input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-256) · [LMX adapter: math.lm2:24671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24671)
@@ -6247,14 +6247,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651)
+- [`math.linear\vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651)
 
   threshold function
 
   **Call shape [`glm_vec2_step`](../../docs/core_catalog/bindings/math.lm2#L24651):**
 
   ```lm2
-  math\linear\cglm\vec2_step(input_edge input_x input_dest)
+  math.linear\cglm\vec2_step(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec2.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-734) · [LMX adapter: math.lm2:24637](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24637)
@@ -6267,14 +6267,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554)
+- [`math.linear\vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554)
 
   threshold a value with *vector* as the threshold condition is: (x < edge[i]) ? 0.0 : 1.0
 
   **Call shape [`glm_vec2_stepr`](../../docs/core_catalog/bindings/math.lm2#L19554):**
 
   ```lm2
-  math\linear\cglm\vec2_stepr(input_edge input_x input_dest)
+  math.linear\cglm\vec2_stepr(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-303) · [LMX adapter: math.lm2:19538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19538)
@@ -6287,14 +6287,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954)
+- [`math.linear\vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954)
 
   threshold each vector item with scalar condition is: (x[i] < edge) ? 0.0 : 1.0
 
   **Call shape [`glm_vec2_steps`](../../docs/core_catalog/bindings/math.lm2#L13954):**
 
   ```lm2
-  math\linear\cglm\vec2_steps(input_edge input_x input_dest)
+  math.linear\cglm\vec2_steps(input_edge input_x input_dest)
   ```
 
   **Implementation in header:** [vec2-ext.h:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2-ext.h&lang=en#line-288) · [LMX adapter: math.lm2:13939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-13939)
@@ -6307,14 +6307,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484)
+- [`math.linear\vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484)
 
   subtract b vector from a vector store result in dest
 
   **Call shape [`glm_vec2_sub`](../../docs/core_catalog/bindings/math.lm2#L24484):**
 
   ```lm2
-  math\linear\cglm\vec2_sub(input_a input_b input_dest)
+  math.linear\cglm\vec2_sub(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec2.h:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-224) · [LMX adapter: math.lm2:24216](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24216)
@@ -6327,14 +6327,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492)
+- [`math.linear\vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492)
 
   sub two vectors and add result to dest
 
   **Call shape [`glm_vec2_subadd`](../../docs/core_catalog/bindings/math.lm2#L24492):**
 
   ```lm2
-  math\linear\cglm\vec2_subadd(input_a input_b input_dest)
+  math.linear\cglm\vec2_subadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -6354,14 +6354,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669)
+- [`math.linear\vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669)
 
   subtract scalar from v vector store result in dest (d = v - s)
 
   **Call shape [`glm_vec2_subs`](../../docs/core_catalog/bindings/math.lm2#L19669):**
 
   ```lm2
-  math\linear\cglm\vec2_subs(input_v input_s input_dest)
+  math.linear\cglm\vec2_subs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec2.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-238) · [LMX adapter: math.lm2:19578](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19578)
@@ -6374,14 +6374,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500)
+- [`math.linear\vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500)
 
   sub two vectors and sub result to dest
 
   **Call shape [`glm_vec2_subsub`](../../docs/core_catalog/bindings/math.lm2#L24500):**
 
   ```lm2
-  math\linear\cglm\vec2_subsub(input_a input_b input_dest)
+  math.linear\cglm\vec2_subsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -6401,14 +6401,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633)
+- [`math.linear\vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633)
 
   swap two vectors
 
   **Call shape [`glm_vec2_swap`](../../docs/core_catalog/bindings/math.lm2#L24633):**
 
   ```lm2
-  math\linear\cglm\vec2_swap(input_a input_b)
+  math.linear\cglm\vec2_swap(input_a input_b)
   ```
 
   **Implementation in header:** [vec2.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-804) · [LMX adapter: math.lm2:24621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24621)
@@ -6421,14 +6421,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690)
+- [`math.linear\vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690)
 
   swizzle vector components
 
   **Call shape [`glm_vec2_swizzle`](../../docs/core_catalog/bindings/math.lm2#L19690):**
 
   ```lm2
-  math\linear\cglm\vec2_swizzle(input_v input_mask input_dest)
+  math.linear\cglm\vec2_swizzle(input_v input_mask input_dest)
   ```
 
   **Implementation in header:** [vec2.h:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-694) · [LMX adapter: math.lm2:19674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-19674)
@@ -6441,14 +6441,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875)
+- [`math.linear\vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875)
 
   make vector zero
 
   **Call shape [`glm_vec2_zero`](../../docs/core_catalog/bindings/math.lm2#L24875):**
 
   ```lm2
-  math\linear\cglm\vec2_zero(input_v)
+  math.linear\cglm\vec2_zero(input_v)
   ```
 
   **Implementation in header:** [vec2.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec2.h&lang=en#line-111) · [LMX adapter: math.lm2:24832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-24832)
@@ -6470,7 +6470,7 @@ Vector components, arithmetic, norms, directions and products.
 | `dest` | The resulting vector is written here; accumulating forms such as `addadd` and `muladd` also use its previous value. `glms_*` returns its vector structure by value. |
 | `s`, `val`, `minVal`, `maxVal` | Scalar arithmetic or fill value; `minVal`/`maxVal` (or `minval`/`maxval`) bound each component. |
 
-- [`math\linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625)
+- [`math.linear\perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625)
 
   Classic perlin noise
 
@@ -6479,7 +6479,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_perlin_vec4`](../../docs/core_catalog/bindings/math.lm2#L27625):**
 
   ```lm2
-  math\linear\cglm\perlin_vec4(input_point)
+  math.linear\cglm\perlin_vec4(input_point)
   ```
 
   <a id="worked-capi_35a2e3dae8c83f74"></a>
@@ -6488,7 +6488,7 @@ Vector components, arithmetic, norms, directions and products.
   Measure how far the result of `perlin_vec4` lies from `reference`.
 
   ```lm2
-  float: observed := math\linear\cglm\perlin_vec4(point), difference := observed - reference
+  float: observed := math.linear\cglm\perlin_vec4(point), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -6503,14 +6503,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609)
+- [`math.linear\plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609)
 
   normalizes a plane
 
   **Call shape [`glm_plane_normalize`](../../docs/core_catalog/bindings/math.lm2#L27609):**
 
   ```lm2
-  math\linear\cglm\plane_normalize(input_plane)
+  math.linear\cglm\plane_normalize(input_plane)
   ```
 
   **Implementation in header:** [plane.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fplane.h&lang=en#line-33) · [LMX adapter: math.lm2:27599](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27599)
@@ -6523,14 +6523,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L20680)
+- [`math.linear\vec4`](../../docs/core_catalog/bindings/math.lm2#L20680)
 
   init vec4 using vec3
 
   **Call shape [`glm_vec4`](../../docs/core_catalog/bindings/math.lm2#L20680):**
 
   ```lm2
-  math\linear\cglm\vec4(input_v3 input_last input_dest)
+  math.linear\cglm\vec4(input_v3 input_last input_dest)
   ```
 
   **Implementation in header:** [vec4.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-121) · [LMX adapter: math.lm2:20663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-20663)
@@ -6543,14 +6543,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744)
+- [`math.linear\vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744)
 
   absolute value of each vector item
 
   **Call shape [`glm_vec4_abs`](../../docs/core_catalog/bindings/math.lm2#L27744):**
 
   ```lm2
-  math\linear\cglm\vec4_abs(input_v input_dest)
+  math.linear\cglm\vec4_abs(input_v input_dest)
   ```
 
   **Implementation in header:** [vec4-ext.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-267) · [LMX adapter: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27684)
@@ -6563,14 +6563,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323)
+- [`math.linear\vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323)
 
   add b vector to a vector store result in dest
 
   **Call shape [`glm_vec4_add`](../../docs/core_catalog/bindings/math.lm2#L27323):**
 
   ```lm2
-  math\linear\cglm\vec4_add(input_a input_b input_dest)
+  math.linear\cglm\vec4_add(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec4.h:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-344) · [LMX adapter: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27211)
@@ -6583,14 +6583,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331)
+- [`math.linear\vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331)
 
   add two vectors and add result to sum
 
   **Call shape [`glm_vec4_addadd`](../../docs/core_catalog/bindings/math.lm2#L27331):**
 
   ```lm2
-  math\linear\cglm\vec4_addadd(input_a input_b input_dest)
+  math.linear\cglm\vec4_addadd(input_a input_b input_dest)
   ```
 
   <details>
@@ -6610,14 +6610,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744)
+- [`math.linear\vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744)
 
   add scalar to v vector store result in dest (d = v + vec(s))
 
   **Call shape [`glm_vec4_adds`](../../docs/core_catalog/bindings/math.lm2#L22744):**
 
   ```lm2
-  math\linear\cglm\vec4_adds(input_v input_s input_dest)
+  math.linear\cglm\vec4_adds(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec4.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-368) · [LMX adapter: math.lm2:22693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22693)
@@ -6630,14 +6630,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339)
+- [`math.linear\vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339)
 
   add two vectors and sub result to dest
 
   **Call shape [`glm_vec4_addsub`](../../docs/core_catalog/bindings/math.lm2#L27339):**
 
   ```lm2
-  math\linear\cglm\vec4_addsub(input_a input_b input_dest)
+  math.linear\cglm\vec4_addsub(input_a input_b input_dest)
   ```
 
   <details>
@@ -6657,7 +6657,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970)
+- [`math.linear\vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970)
 
   converts vec4 to Apple's simd type simd_float4
 
@@ -6666,7 +6666,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec4_applesimd`](../../docs/core_catalog/bindings/math.lm2#L27970):**
 
   ```lm2
-  math\linear\cglm\vec4_applesimd(input_v)
+  math.linear\cglm\vec4_applesimd(input_v)
   ```
 
   **Implementation in header:** [applesimd.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fapplesimd.h&lang=en#line-81) · [LMX adapter: math.lm2:27963](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27963)
@@ -6679,14 +6679,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081)
+- [`math.linear\vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081)
 
   fill a vector with specified value
 
   **Call shape [`glm_vec4_broadcast`](../../docs/core_catalog/bindings/math.lm2#L14081):**
 
   ```lm2
-  math\linear\cglm\vec4_broadcast(input_val input_d)
+  math.linear\cglm\vec4_broadcast(input_val input_d)
   ```
 
   **Implementation in header:** [vec4-ext.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-51) · [LMX adapter: math.lm2:14068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14068)
@@ -6699,14 +6699,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633)
+- [`math.linear\vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633)
 
   clamp vector's individual members between min and max values
 
   **Call shape [`glm_vec4_clamp`](../../docs/core_catalog/bindings/math.lm2#L22633):**
 
   ```lm2
-  math\linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
+  math.linear\cglm\vec4_clamp(input_v input_minVal input_maxVal)
   ```
 
   **Implementation in header:** [vec4.h:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1063) · [LMX adapter: math.lm2:22618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22618)
@@ -6719,14 +6719,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751)
+- [`math.linear\vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751)
 
   copy all members of [a] to [dest]
 
   **Call shape [`glm_vec4_copy`](../../docs/core_catalog/bindings/math.lm2#L27751):**
 
   ```lm2
-  math\linear\cglm\vec4_copy(input_v input_dest)
+  math.linear\cglm\vec4_copy(input_v input_dest)
   ```
 
   **Implementation in header:** [vec4.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-150) · [LMX adapter: math.lm2:27684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27684)
@@ -6739,14 +6739,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860)
+- [`math.linear\vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860)
 
   copy first 3 members of [a] to [dest]
 
   **Call shape [`glm_vec4_copy3`](../../docs/core_catalog/bindings/math.lm2#L22860):**
 
   ```lm2
-  math\linear\cglm\vec4_copy3(input_a input_dest)
+  math.linear\cglm\vec4_copy3(input_a input_dest)
   ```
 
   **Implementation in header:** [vec4.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-136) · [LMX adapter: math.lm2:22853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22853)
@@ -6759,14 +6759,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064)
+- [`math.linear\vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064)
 
   helper to fill vec4 as [S^3, S^2, S, 1]
 
   **Call shape [`glm_vec4_cubic`](../../docs/core_catalog/bindings/math.lm2#L14064):**
 
   ```lm2
-  math\linear\cglm\vec4_cubic(input_s input_dest)
+  math.linear\cglm\vec4_cubic(input_s input_dest)
   ```
 
   **Implementation in header:** [vec4.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-1247) · [LMX adapter: math.lm2:14051](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-14051)
@@ -6779,7 +6779,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491)
+- [`math.linear\vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491)
 
   distance between two vectors
 
@@ -6788,7 +6788,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec4_distance`](../../docs/core_catalog/bindings/math.lm2#L27491):**
 
   ```lm2
-  math\linear\cglm\vec4_distance(input_a input_b)
+  math.linear\cglm\vec4_distance(input_a input_b)
   ```
 
   **Implementation in header:** [vec4.h:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-975) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27465)
@@ -6801,7 +6801,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499)
+- [`math.linear\vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499)
 
   squared distance between two vectors
 
@@ -6810,7 +6810,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec4_distance2`](../../docs/core_catalog/bindings/math.lm2#L27499):**
 
   ```lm2
-  math\linear\cglm\vec4_distance2(input_a input_b)
+  math.linear\cglm\vec4_distance2(input_a input_b)
   ```
 
   **Implementation in header:** [vec4.h:999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-999) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27465)
@@ -6823,14 +6823,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347)
+- [`math.linear\vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347)
 
   div vector with another component-wise division: d = a / b
 
   **Call shape [`glm_vec4_div`](../../docs/core_catalog/bindings/math.lm2#L27347):**
 
   ```lm2
-  math\linear\cglm\vec4_div(input_a input_b input_dest)
+  math.linear\cglm\vec4_div(input_a input_b input_dest)
   ```
 
   **Implementation in header:** [vec4.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-509) · [LMX adapter: math.lm2:27211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27211)
@@ -6843,14 +6843,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752)
+- [`math.linear\vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752)
 
   div vec4 vector with scalar: d = v / s
 
   **Call shape [`glm_vec4_divs`](../../docs/core_catalog/bindings/math.lm2#L22752):**
 
   ```lm2
-  math\linear\cglm\vec4_divs(input_v input_s input_dest)
+  math.linear\cglm\vec4_divs(input_v input_s input_dest)
   ```
 
   **Implementation in header:** [vec4.h:529](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-529) · [LMX adapter: math.lm2:22693](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22693)
@@ -6863,7 +6863,7 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507)
+- [`math.linear\vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507)
 
   vec4 dot product
 
@@ -6872,7 +6872,7 @@ Vector components, arithmetic, norms, directions and products.
   **Call shape [`glm_vec4_dot`](../../docs/core_catalog/bindings/math.lm2#L27507):**
 
   ```lm2
-  math\linear\cglm\vec4_dot(input_a input_b)
+  math.linear\cglm\vec4_dot(input_a input_b)
   ```
 
   **Implementation in header:** [vec4.h:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4.h&lang=en#line-241) · [LMX adapter: math.lm2:27465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27465)
@@ -6885,14 +6885,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572)
+- [`math.linear\vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572)
 
   check if vector is equal to value (without epsilon)
 
   **Call shape [`glm_vec4_eq`](../../docs/core_catalog/bindings/math.lm2#L22572):**
 
   ```lm2
-  math\linear\cglm\vec4_eq(input_v input_val)
+  math.linear\cglm\vec4_eq(input_v input_val)
   ```
 
   **Implementation in header:** [vec4-ext.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-87) · [LMX adapter: math.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22564)
@@ -6905,14 +6905,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828)
+- [`math.linear\vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828)
 
   check if vector members are equal (without epsilon)
 
   **Call shape [`glm_vec4_eq_all`](../../docs/core_catalog/bindings/math.lm2#L27828):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_all(input_v)
+  math.linear\cglm\vec4_eq_all(input_v)
   ```
 
   **Implementation in header:** [vec4-ext.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-116) · [LMX adapter: math.lm2:27822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-27822)
@@ -6925,14 +6925,14 @@ Vector components, arithmetic, norms, directions and products.
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579)
+- [`math.linear\vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579)
 
   check if vector is equal to value (with epsilon)
 
   **Call shape [`glm_vec4_eq_eps`](../../docs/core_catalog/bindings/math.lm2#L22579):**
 
   ```lm2
-  math\linear\cglm\vec4_eq_eps(input_v input_val)
+  math.linear\cglm\vec4_eq_eps(input_v input_val)
   ```
 
   **Implementation in header:** [vec4-ext.h:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fvec4-ext.h&lang=en#line-102) · [LMX adapter: math.lm2:22564](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-22564)

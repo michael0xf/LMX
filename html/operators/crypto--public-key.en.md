@@ -30,12 +30,12 @@ Peer keys and a nonce define the message context; open verifies and decrypts the
 
 Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses a zero prefix according to ZEROBYTES/BOXZEROBYTES; easy and detached take a message without that prefix.
 
-- [`crypto\crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4177)
+- [`crypto.crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4177)
 
   **Call shape [`crypto_box`](../../docs/core_catalog/bindings/crypto.lm2#L4177):**
 
   ```lm2
-  crypto\libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-101)
@@ -48,12 +48,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4296)
+- [`crypto.crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4296)
 
   **Call shape [`crypto_box_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4296):**
 
   ```lm2
-  crypto\libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_box.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-85)
@@ -66,12 +66,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3704)
+- [`crypto.crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3704)
 
   **Call shape [`crypto_box_beforenm`](../../docs/core_catalog/bindings/crypto.lm2#L3704):**
 
   ```lm2
-  crypto\libsodium\crypto_box_beforenm(input_k input_pk input_sk)
+  crypto.libsodium\crypto_box_beforenm(input_k input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-78)
@@ -84,14 +84,14 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6652)
+- [`crypto.crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6652)
 
   -- Precomputation interface --
 
   **Call shape [`crypto_box_beforenmbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6652):**
 
   ```lm2
-  crypto\libsodium\crypto_box_beforenmbytes()
+  crypto.libsodium\crypto_box_beforenmbytes()
   ```
 
   **C implementation:** [crypto_box.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-23)
@@ -104,12 +104,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6657)
+- [`crypto.crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6657)
 
   **Call shape [`crypto_box_boxzerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6657):**
 
   ```lm2
-  crypto\libsodium\crypto_box_boxzerobytes()
+  crypto.libsodium\crypto_box_boxzerobytes()
   ```
 
   **C implementation:** [crypto_box.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-41)
@@ -122,12 +122,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4766)
+- [`crypto.crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4766)
 
   **Call shape [`crypto_box_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4766):**
 
   ```lm2
-  crypto\libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_detached(input_c input_mac input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box_easy.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-21)
@@ -140,12 +140,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4823)
+- [`crypto.crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4823)
 
   **Call shape [`crypto_box_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4823):**
 
   ```lm2
-  crypto\libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_detached_afternm(input_c input_mac input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_box_easy.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-13)
@@ -158,12 +158,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4216)
+- [`crypto.crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4216)
 
   **Call shape [`crypto_box_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4216):**
 
   ```lm2
-  crypto\libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_easy(input_c input_m input_mlen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box_easy.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-52)
@@ -176,12 +176,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4329)
+- [`crypto.crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4329)
 
   **Call shape [`crypto_box_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4329):**
 
   ```lm2
-  crypto\libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
+  crypto.libsodium\crypto_box_easy_afternm(input_c input_m input_mlen input_n input_k)
   ```
 
   **C implementation:** [crypto_box_easy.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-40)
@@ -194,12 +194,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8303)
+- [`crypto.crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8303)
 
   **Call shape [`crypto_box_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8303):**
 
   ```lm2
-  crypto\libsodium\crypto_box_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_box_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-72)
@@ -212,12 +212,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6748)
+- [`crypto.crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6748)
 
   **Call shape [`crypto_box_macbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6748):**
 
   ```lm2
-  crypto\libsodium\crypto_box_macbytes()
+  crypto.libsodium\crypto_box_macbytes()
   ```
 
   **C implementation:** [crypto_box.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-47)
@@ -230,12 +230,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6753)
+- [`crypto.crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6753)
 
   **Call shape [`crypto_box_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L6753):**
 
   ```lm2
-  crypto\libsodium\crypto_box_messagebytes_max()
+  crypto.libsodium\crypto_box_messagebytes_max()
   ```
 
   **C implementation:** [crypto_box.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-53)
@@ -248,12 +248,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6758)
+- [`crypto.crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6758)
 
   **Call shape [`crypto_box_noncebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6758):**
 
   ```lm2
-  crypto\libsodium\crypto_box_noncebytes()
+  crypto.libsodium\crypto_box_noncebytes()
   ```
 
   **C implementation:** [crypto_box.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-29)
@@ -266,12 +266,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
+- [`crypto.crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4264)
 
   **Call shape [`crypto_box_open`](../../docs/core_catalog/bindings/crypto.lm2#L4264):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_open(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-109)
@@ -284,12 +284,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4499)
+- [`crypto.crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4499)
 
   **Call shape [`crypto_box_open_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4499):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_box_open_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_box.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-93)
@@ -302,12 +302,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4001)
+- [`crypto.crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4001)
 
   **Call shape [`crypto_box_open_detached`](../../docs/core_catalog/bindings/crypto.lm2#L4001):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_open_detached(input_m input_c input_mac input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box_easy.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-74)
@@ -320,12 +320,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3941)
+- [`crypto.crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3941)
 
   **Call shape [`crypto_box_open_detached_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L3941):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
+  crypto.libsodium\crypto_box_open_detached_afternm(input_m input_c input_mac input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_box_easy.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-64)
@@ -338,12 +338,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4277)
+- [`crypto.crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4277)
 
   **Call shape [`crypto_box_open_easy`](../../docs/core_catalog/bindings/crypto.lm2#L4277):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
+  crypto.libsodium\crypto_box_open_easy(input_m input_c input_clen input_n input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box_easy.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-105)
@@ -356,12 +356,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4510)
+- [`crypto.crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4510)
 
   **Call shape [`crypto_box_open_easy_afternm`](../../docs/core_catalog/bindings/crypto.lm2#L4510):**
 
   ```lm2
-  crypto\libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
+  crypto.libsodium\crypto_box_open_easy_afternm(input_m input_c input_clen input_n input_k)
   ```
 
   **C implementation:** [crypto_box_easy.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_easy.c&lang=en#line-92)
@@ -374,12 +374,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6313)
+- [`crypto.crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6313)
 
   **Call shape [`crypto_box_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6313):**
 
   ```lm2
-  crypto\libsodium\crypto_box_primitive()
+  crypto.libsodium\crypto_box_primitive()
   ```
 
   **C implementation:** [crypto_box.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-59)
@@ -392,12 +392,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6763)
+- [`crypto.crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6763)
 
   **Call shape [`crypto_box_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6763):**
 
   ```lm2
-  crypto\libsodium\crypto_box_publickeybytes()
+  crypto.libsodium\crypto_box_publickeybytes()
   ```
 
   **C implementation:** [crypto_box.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-11)
@@ -410,12 +410,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4067)
+- [`crypto.crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4067)
 
   **Call shape [`crypto_box_seal`](../../docs/core_catalog/bindings/crypto.lm2#L4067):**
 
   ```lm2
-  crypto\libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
+  crypto.libsodium\crypto_box_seal(input_c input_m input_mlen input_pk)
   ```
 
   **C implementation:** [crypto_box_seal.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=en#line-25)
@@ -428,12 +428,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4579)
+- [`crypto.crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4579)
 
   **Call shape [`crypto_box_seal_open`](../../docs/core_catalog/bindings/crypto.lm2#L4579):**
 
   ```lm2
-  crypto\libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
+  crypto.libsodium\crypto_box_seal_open(input_m input_c input_clen input_pk input_sk)
   ```
 
   **C implementation:** [crypto_box_seal.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box_seal.c&lang=en#line-49)
@@ -446,14 +446,14 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6769)
+- [`crypto.crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6769)
 
   -- Ephemeral SK interface --
 
   **Call shape [`crypto_box_sealbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6769):**
 
   ```lm2
-  crypto\libsodium\crypto_box_sealbytes()
+  crypto.libsodium\crypto_box_sealbytes()
   ```
 
   <a id="worked-capi_39d9f51ab3f8ce99"></a>
@@ -462,7 +462,7 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
   Compare the result of `crypto_box_sealbytes` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t crypto\libsodium\crypto_box_sealbytes()
+  measured :size_t crypto.libsodium\crypto_box_sealbytes()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -478,12 +478,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6774)
+- [`crypto.crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6774)
 
   **Call shape [`crypto_box_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6774):**
 
   ```lm2
-  crypto\libsodium\crypto_box_secretkeybytes()
+  crypto.libsodium\crypto_box_secretkeybytes()
   ```
 
   **C implementation:** [crypto_box.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-17)
@@ -496,12 +496,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4708)
+- [`crypto.crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4708)
 
   **Call shape [`crypto_box_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4708):**
 
   ```lm2
-  crypto\libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_box_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [crypto_box.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-65)
@@ -514,12 +514,12 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6779)
+- [`crypto.crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6779)
 
   **Call shape [`crypto_box_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6779):**
 
   ```lm2
-  crypto\libsodium\crypto_box_seedbytes()
+  crypto.libsodium\crypto_box_seedbytes()
   ```
 
   **C implementation:** [crypto_box.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-5)
@@ -532,14 +532,14 @@ Key/nonce/MAC buffers use their family’s sizes. Low-level padded box/open uses
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6785)
+- [`crypto.crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6785)
 
   -- NaCl compatibility interface ; Requires padding --
 
   **Call shape [`crypto_box_zerobytes`](../../docs/core_catalog/bindings/crypto.lm2#L6785):**
 
   ```lm2
-  crypto\libsodium\crypto_box_zerobytes()
+  crypto.libsodium\crypto_box_zerobytes()
   ```
 
   **C implementation:** [crypto_box.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_box%2Fcrypto_box.c&lang=en#line-35)
@@ -566,7 +566,7 @@ A context combines a key, its format and supported encryption and verification o
 | `p`, `end`, `start`, `items`, `pkcs7`, `buflen` | ASN.1 parsing advances `*p` toward `end`; public-key writing moves backward from `*p`, bounded by `start`. `items` receives key debug fields. `pkcs7` is a SignedData object and `buflen` its DER input length. |
 | `input_length`, `output_size`, `output_length`, `salt`, `salt_length` | PSA takes `input_length` bytes and `output_size` bytes of capacity, then writes the output size to `output_length`. For RSA-OAEP, `salt` is the optional label of `salt_length` bytes; PKCS#1 v1.5 does not use it. |
 
-- [`crypto\mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12855)
+- [`crypto.mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12855)
 
   Tell if a context can do the operation given by type
 
@@ -579,7 +579,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L12855):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_can_do(input_ctx input_type)
+  crypto.mbedtls\mbedtls_pk_can_do(input_ctx input_type)
   ```
 
   <details>
@@ -599,7 +599,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12876)
+- [`crypto.mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12876)
 
   Tell if context can do the operation given by PSA algorithm
 
@@ -612,7 +612,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_can_do_ext`](../../docs/core_catalog/bindings/crypto.lm2#L12876):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
+  crypto.mbedtls\mbedtls_pk_can_do_ext(input_ctx input_alg input_usage)
   ```
 
   <details>
@@ -637,7 +637,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L12922)
+- [`crypto.mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L12922)
 
   Check if a public-private pair of keys matches.
 
@@ -650,7 +650,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_check_pair`](../../docs/core_catalog/bindings/crypto.lm2#L12922):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_check_pair(input_pub input_prv input_f_rng input_p_rng)
   ```
 
   **C implementation:** [pk.c:1513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1513)
@@ -663,7 +663,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11530)
+- [`crypto.mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11530)
 
   Create a PK context starting from a key stored in PSA. This key: - must be exportable and - must be an RSA or EC key pair or public key (FFDH is not supported in PK).
 
@@ -674,7 +674,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_copy_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11530):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
+  crypto.mbedtls\mbedtls_pk_copy_from_psa(input_key_id input_pk)
   ```
 
   <details>
@@ -712,7 +712,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11538)
+- [`crypto.mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11538)
 
   Create a PK context for the public key of a PSA key.
 
@@ -723,7 +723,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_copy_public_from_psa`](../../docs/core_catalog/bindings/crypto.lm2#L11538):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
+  crypto.mbedtls\mbedtls_pk_copy_public_from_psa(input_key_id input_pk)
   ```
 
   <details>
@@ -761,7 +761,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L12958)
+- [`crypto.mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L12958)
 
   Export debug information
 
@@ -770,7 +770,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_debug`](../../docs/core_catalog/bindings/crypto.lm2#L12958):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_debug(input_ctx input_items)
+  crypto.mbedtls\mbedtls_pk_debug(input_ctx input_items)
   ```
 
   **C implementation:** [pk.c:1564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-1564)
@@ -783,7 +783,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17613)
+- [`crypto.mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17613)
 
   Decrypt message (including padding if relevant).
 
@@ -792,7 +792,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17613):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_decrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
   <details>
@@ -819,7 +819,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L9978)
+- [`crypto.mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L9978)
 
   Quick access to an EC context inside a PK context.
 
@@ -828,7 +828,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_ec`](../../docs/core_catalog/bindings/crypto.lm2#L9978):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_ec(input_pk)
+  crypto.mbedtls\mbedtls_pk_ec(input_pk)
   ```
 
   <details>
@@ -852,7 +852,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17627)
+- [`crypto.mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17627)
 
   Encrypt message (including padding if relevant).
 
@@ -861,7 +861,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L17627):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_encrypt(input_ctx input_input input_ilen input_output input_olen input_osize input_f_rng input_p_rng)
   ```
 
   <details>
@@ -886,14 +886,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L22328)
+- [`crypto.mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L22328)
 
   Free the components of a #mbedtls_pk_context.
 
   **Call shape [`mbedtls_pk_free`](../../docs/core_catalog/bindings/crypto.lm2#L22328):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_free(input_ctx)
+  crypto.mbedtls\mbedtls_pk_free(input_ctx)
   ```
 
   <details>
@@ -918,7 +918,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21436)
+- [`crypto.mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21436)
 
   Get the size in bits of the underlying key
 
@@ -927,7 +927,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21436):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_get_bitlen(input_ctx)
+  crypto.mbedtls\mbedtls_pk_get_bitlen(input_ctx)
   ```
 
   <details>
@@ -947,7 +947,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21443)
+- [`crypto.mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21443)
 
   Get the length in bytes of the underlying key
 
@@ -956,7 +956,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21443):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_get_len(input_ctx)
+  crypto.mbedtls\mbedtls_pk_get_len(input_ctx)
   ```
 
   <a id="worked-capi_0c98c202987af0aa"></a>
@@ -965,7 +965,7 @@ A context combines a key, its format and supported encryption and verification o
   Compare the result of `mbedtls_pk_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t crypto\mbedtls\mbedtls_pk_get_len(ctx)
+  observed :size_t crypto.mbedtls\mbedtls_pk_get_len(ctx)
   matches :int (observed = expected)
   ```
 
@@ -981,7 +981,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21414)
+- [`crypto.mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21414)
 
   Access the type name
 
@@ -990,7 +990,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_get_name`](../../docs/core_catalog/bindings/crypto.lm2#L21414):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_get_name(input_ctx)
+  crypto.mbedtls\mbedtls_pk_get_name(input_ctx)
   ```
 
   <details>
@@ -1010,7 +1010,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12903)
+- [`crypto.mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12903)
 
   Determine valid PSA attributes that can be used to import a key into PSA.
 
@@ -1022,7 +1022,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_get_psa_attributes`](../../docs/core_catalog/bindings/crypto.lm2#L12903):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
+  crypto.mbedtls\mbedtls_pk_get_psa_attributes(input_pk input_usage input_attributes)
   ```
 
   <details>
@@ -1115,7 +1115,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21425)
+- [`crypto.mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21425)
 
   Get the key type
 
@@ -1125,7 +1125,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_get_type`](../../docs/core_catalog/bindings/crypto.lm2#L21425):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_get_type(input_ctx)
+  crypto.mbedtls\mbedtls_pk_get_type(input_ctx)
   ```
 
   <details>
@@ -1145,7 +1145,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12944)
+- [`crypto.mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12944)
 
   Import a key into the PSA key store.
 
@@ -1157,7 +1157,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_import_into_psa`](../../docs/core_catalog/bindings/crypto.lm2#L12944):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
+  crypto.mbedtls\mbedtls_pk_import_into_psa(input_pk input_attributes input_key_id)
   ```
 
   <details>
@@ -1196,7 +1196,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10351)
+- [`crypto.mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10351)
 
   Return information associated with the given PK type
 
@@ -1205,7 +1205,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_info_from_type`](../../docs/core_catalog/bindings/crypto.lm2#L10351):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_info_from_type(input_pk_type)
+  crypto.mbedtls\mbedtls_pk_info_from_type(input_pk_type)
   ```
 
   <details>
@@ -1225,14 +1225,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L22334)
+- [`crypto.mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L22334)
 
   Initialize a #mbedtls_pk_context (as NONE).
 
   **Call shape [`mbedtls_pk_init`](../../docs/core_catalog/bindings/crypto.lm2#L22334):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_init(input_ctx)
+  crypto.mbedtls\mbedtls_pk_init(input_ctx)
   ```
 
   <details>
@@ -1252,7 +1252,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L17587)
+- [`crypto.mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L17587)
 
   Parse a private key in PEM or DER format
 
@@ -1261,7 +1261,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_parse_key`](../../docs/core_catalog/bindings/crypto.lm2#L17587):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_parse_key(input_ctx input_key input_keylen input_pwd input_pwdlen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1289,7 +1289,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17525)
+- [`crypto.mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17525)
 
   Load and parse a private key
 
@@ -1298,7 +1298,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_parse_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17525):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_parse_keyfile(input_ctx input_path input_password input_f_rng input_p_rng)
   ```
 
   <details>
@@ -1326,7 +1326,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17559)
+- [`crypto.mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17559)
 
   Parse a public key in PEM or DER format
 
@@ -1335,7 +1335,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_parse_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L17559):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
+  crypto.mbedtls\mbedtls_pk_parse_public_key(input_ctx input_key input_keylen)
   ```
 
   <details>
@@ -1368,7 +1368,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17504)
+- [`crypto.mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17504)
 
   Load and parse a public key
 
@@ -1377,7 +1377,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_parse_public_keyfile`](../../docs/core_catalog/bindings/crypto.lm2#L17504):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
+  crypto.mbedtls\mbedtls_pk_parse_public_keyfile(input_ctx input_path)
   ```
 
   <details>
@@ -1402,7 +1402,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20381)
+- [`crypto.mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20381)
 
   Parse a SubjectPublicKeyInfo DER structure
 
@@ -1411,7 +1411,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_parse_subpubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20381):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
+  crypto.mbedtls\mbedtls_pk_parse_subpubkey(input_p input_end input_pk)
   ```
 
   <details>
@@ -1433,14 +1433,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22345)
+- [`crypto.mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22345)
 
   Free the components of a restart context
 
   **Call shape [`mbedtls_pk_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22345):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_restart_free(input_ctx)
+  crypto.mbedtls\mbedtls_pk_restart_free(input_ctx)
   ```
 
   **C implementation:** [pk.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-118)
@@ -1453,14 +1453,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22351)
+- [`crypto.mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22351)
 
   Initialize a restart context
 
   **Call shape [`mbedtls_pk_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22351):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_restart_init(input_ctx)
+  crypto.mbedtls\mbedtls_pk_restart_init(input_ctx)
   ```
 
   **C implementation:** [pk.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpk.c&lang=en#line-109)
@@ -1473,7 +1473,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17775)
+- [`crypto.mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17775)
 
   Initialize a PK context with the information given and allocates the type-specific PK subcontext.
 
@@ -1484,7 +1484,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_setup`](../../docs/core_catalog/bindings/crypto.lm2#L17775):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_setup(input_ctx input_info)
+  crypto.mbedtls\mbedtls_pk_setup(input_ctx input_info)
   ```
 
   <details>
@@ -1508,7 +1508,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L17541)
+- [`crypto.mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L17541)
 
   Initialize a PK context to wrap a PSA key.
 
@@ -1522,7 +1522,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_setup_opaque`](../../docs/core_catalog/bindings/crypto.lm2#L17541):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
+  crypto.mbedtls\mbedtls_pk_setup_opaque(input_ctx input_key)
   ```
 
   <details>
@@ -1565,7 +1565,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17677)
+- [`crypto.mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17677)
 
   Verify signature (including padding if relevant).
 
@@ -1577,7 +1577,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17677):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
+  crypto.mbedtls\mbedtls_pk_verify(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
 
   <details>
@@ -1609,7 +1609,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10977)
+- [`crypto.mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10977)
 
   Verify signature, with options. (Includes verification of the padding depending on type.)
 
@@ -1623,7 +1623,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L10977):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
+  crypto.mbedtls\mbedtls_pk_verify_ext(input_type input_options input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len)
   ```
 
   <details>
@@ -1654,7 +1654,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17652)
+- [`crypto.mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17652)
 
   Restartable version of `mbedtls_pk_verify`()
 
@@ -1665,7 +1665,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17652):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
+  crypto.mbedtls\mbedtls_pk_verify_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_len input_rs_ctx)
   ```
 
   <details>
@@ -1691,7 +1691,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L12975)
+- [`crypto.mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L12975)
 
   Write a private key to a PKCS#1 or SEC1 DER structure
 
@@ -1701,7 +1701,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_write_key_der`](../../docs/core_catalog/bindings/crypto.lm2#L12975):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
+  crypto.mbedtls\mbedtls_pk_write_key_der(input_ctx input_buf input_size)
   ```
 
   <details>
@@ -1723,7 +1723,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L12984)
+- [`crypto.mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L12984)
 
   Write a private key to a PKCS#1 or SEC1 PEM string
 
@@ -1732,7 +1732,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_write_key_pem`](../../docs/core_catalog/bindings/crypto.lm2#L12984):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
+  crypto.mbedtls\mbedtls_pk_write_key_pem(input_ctx input_buf input_size)
   ```
 
   **C implementation:** [pkwrite.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=en#line-581)
@@ -1745,7 +1745,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20521)
+- [`crypto.mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20521)
 
   Write a subjectPublicKey to ASN.1 data
 
@@ -1754,7 +1754,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_write_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L20521):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
+  crypto.mbedtls\mbedtls_pk_write_pubkey(input_p input_start input_key)
   ```
 
   <details>
@@ -1780,7 +1780,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L12994)
+- [`crypto.mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L12994)
 
   Write a public key to a SubjectPublicKeyInfo DER structure
 
@@ -1790,7 +1790,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_write_pubkey_der`](../../docs/core_catalog/bindings/crypto.lm2#L12994):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
+  crypto.mbedtls\mbedtls_pk_write_pubkey_der(input_ctx input_buf input_size)
   ```
 
   <details>
@@ -1812,7 +1812,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L13003)
+- [`crypto.mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L13003)
 
   Write a public key to a PEM string
 
@@ -1821,7 +1821,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pk_write_pubkey_pem`](../../docs/core_catalog/bindings/crypto.lm2#L13003):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
+  crypto.mbedtls\mbedtls_pk_write_pubkey_pem(input_ctx input_buf input_size)
   ```
 
   **C implementation:** [pkwrite.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpkwrite.c&lang=en#line-554)
@@ -1834,14 +1834,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L22362)
+- [`crypto.mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L22362)
 
   Unallocate all PKCS #7 data and zeroize the memory. It doesn't free `pkcs7` itself. This should be done by the caller.
 
   **Call shape [`mbedtls_pkcs7_free`](../../docs/core_catalog/bindings/crypto.lm2#L22362):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_free(input_pkcs7)
+  crypto.mbedtls\mbedtls_pkcs7_free(input_pkcs7)
   ```
 
   <details>
@@ -1861,14 +1861,14 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L22368)
+- [`crypto.mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L22368)
 
   Initialize mbedtls_pkcs7 structure.
 
   **Call shape [`mbedtls_pkcs7_init`](../../docs/core_catalog/bindings/crypto.lm2#L22368):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_init(input_pkcs7)
+  crypto.mbedtls\mbedtls_pkcs7_init(input_pkcs7)
   ```
 
   <details>
@@ -1888,7 +1888,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L17792)
+- [`crypto.mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L17792)
 
   Parse a single DER formatted PKCS #7 detached signature.
 
@@ -1898,7 +1898,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`mbedtls_pkcs7_parse_der`](../../docs/core_catalog/bindings/crypto.lm2#L17792):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
+  crypto.mbedtls\mbedtls_pkcs7_parse_der(input_pkcs7 input_buf input_buflen)
   ```
 
   <details>
@@ -1922,7 +1922,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11118)
+- [`crypto.psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11118)
 
   Decrypt a short message with a private key.
 
@@ -1952,7 +1952,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`psa_asymmetric_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11118):**
 
   ```lm2
-  crypto\mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_asymmetric_decrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
   ```
 
   <details>
@@ -1980,7 +1980,7 @@ A context combines a key, its format and supported encryption and verification o
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11145)
+- [`crypto.psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11145)
 
   Encrypt a short message with a public key.
 
@@ -2009,7 +2009,7 @@ A context combines a key, its format and supported encryption and verification o
   **Call shape [`psa_asymmetric_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L11145):**
 
   ```lm2
-  crypto\mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
+  crypto.mbedtls\psa_asymmetric_encrypt(input_key input_alg input_input input_input_length input_salt input_salt_length input_output input_output_size input_output_length)
   ```
 
   **C implementation:** [psa_crypto.c:3456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpsa_crypto.c&lang=en#line-3456)
@@ -2037,7 +2037,7 @@ The context stores key components and selected parameters; operations use that p
 | `N_len`, `P_len`, `Q_len`, `D_len`, `E_len`, `ilen`, `md_alg`, `pk` | `N_len`…`E_len` are raw-import input lengths or raw-export capacities. `ilen` is the encrypted message length in bytes; `md_alg` selects the verified hash algorithm. `pk` is the generic key container from which an RSA context is obtained. |
 | `verbose` | A nonzero value enables self-test result output. |
 
-- [`crypto\mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L9990)
+- [`crypto.mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L9990)
 
   Quick access to an RSA context inside a PK context.
 
@@ -2046,7 +2046,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_pk_rsa`](../../docs/core_catalog/bindings/crypto.lm2#L9990):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_rsa(input_pk)
+  crypto.mbedtls\mbedtls_pk_rsa(input_pk)
   ```
 
   <details>
@@ -2069,7 +2069,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L17760)
+- [`crypto.mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L17760)
 
   Initialize an RSA-alt context
 
@@ -2079,7 +2079,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_pk_setup_rsa_alt`](../../docs/core_catalog/bindings/crypto.lm2#L17760):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
+  crypto.mbedtls\mbedtls_pk_setup_rsa_alt(input_ctx input_key input_decrypt_func input_sign_func input_key_len_func)
   ```
 
   <details>
@@ -2099,7 +2099,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L21455)
+- [`crypto.mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L21455)
 
   This function checks if a context contains an RSA private key and perform basic consistency checks.
 
@@ -2109,7 +2109,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_check_privkey`](../../docs/core_catalog/bindings/crypto.lm2#L21455):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_check_privkey(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_check_privkey(input_ctx)
   ```
 
   <details>
@@ -2156,7 +2156,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L21506)
+- [`crypto.mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L21506)
 
   This function checks a public-private RSA key pair.
 
@@ -2166,7 +2166,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_check_pub_priv`](../../docs/core_catalog/bindings/crypto.lm2#L21506):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
+  crypto.mbedtls\mbedtls_rsa_check_pub_priv(input_pub input_prv)
   ```
 
   <details>
@@ -2188,7 +2188,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21462)
+- [`crypto.mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21462)
 
   This function checks if a context contains at least an RSA public key.
 
@@ -2198,7 +2198,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_check_pubkey`](../../docs/core_catalog/bindings/crypto.lm2#L21462):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_check_pubkey(input_ctx)
   ```
 
   <details>
@@ -2222,7 +2222,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22456)
+- [`crypto.mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22456)
 
   This function completes an RSA context from a set of imported core parameters.
 
@@ -2233,7 +2233,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22456):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_complete(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_complete(input_ctx)
   ```
 
   <details>
@@ -2272,7 +2272,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18141)
+- [`crypto.mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18141)
 
   This function copies the components of an RSA context.
 
@@ -2282,7 +2282,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_copy`](../../docs/core_catalog/bindings/crypto.lm2#L18141):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_copy(input_dst input_src)
+  crypto.mbedtls\mbedtls_rsa_copy(input_dst input_src)
   ```
 
   <details>
@@ -2302,7 +2302,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L13026)
+- [`crypto.mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L13026)
 
   This function exports the core parameters of an RSA key.
 
@@ -2315,7 +2315,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_export`](../../docs/core_catalog/bindings/crypto.lm2#L13026):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
+  crypto.mbedtls\mbedtls_rsa_export(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
   <details>
@@ -2351,7 +2351,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L13042)
+- [`crypto.mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L13042)
 
   This function exports CRT parameters of a private RSA key.
 
@@ -2361,7 +2361,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_export_crt`](../../docs/core_catalog/bindings/crypto.lm2#L13042):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
+  crypto.mbedtls\mbedtls_rsa_export_crt(input_ctx input_DP input_DQ input_QP)
   ```
 
   <details>
@@ -2388,7 +2388,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L13079)
+- [`crypto.mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L13079)
 
   This function exports core parameters of an RSA key in raw big-endian binary format.
 
@@ -2401,7 +2401,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_export_raw`](../../docs/core_catalog/bindings/crypto.lm2#L13079):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
+  crypto.mbedtls\mbedtls_rsa_export_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
   <details>
@@ -2439,14 +2439,14 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22466)
+- [`crypto.mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22466)
 
   This function frees the components of an RSA key.
 
   **Call shape [`mbedtls_rsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22466):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_free(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_free(input_ctx)
   ```
 
   <details>
@@ -2466,7 +2466,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L18429)
+- [`crypto.mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L18429)
 
   This function generates an RSA keypair.
 
@@ -2476,7 +2476,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_gen_key`](../../docs/core_catalog/bindings/crypto.lm2#L18429):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
+  crypto.mbedtls\mbedtls_rsa_gen_key(input_ctx input_f_rng input_p_rng input_nbits input_exponent)
   ```
 
   <details>
@@ -2497,7 +2497,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21487)
+- [`crypto.mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21487)
 
   This function retrieves the length of the RSA modulus in bits.
 
@@ -2506,7 +2506,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_get_bitlen`](../../docs/core_catalog/bindings/crypto.lm2#L21487):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_get_bitlen(input_ctx)
   ```
 
   <details>
@@ -2526,7 +2526,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21494)
+- [`crypto.mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21494)
 
   This function retrieves the length of RSA modulus in Bytes.
 
@@ -2535,7 +2535,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_get_len`](../../docs/core_catalog/bindings/crypto.lm2#L21494):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_get_len(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_get_len(input_ctx)
   ```
 
   <a id="worked-capi_9276a00f80261aff"></a>
@@ -2544,7 +2544,7 @@ The context stores key components and selected parameters; operations use that p
   Compare the result of `mbedtls_rsa_get_len` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :size_t crypto\mbedtls\mbedtls_rsa_get_len(ctx)
+  observed :size_t crypto.mbedtls\mbedtls_rsa_get_len(ctx)
   matches :int (observed = expected)
   ```
 
@@ -2567,7 +2567,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L21469)
+- [`crypto.mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L21469)
 
   This function retrieves hash identifier of mbedtls_md_type_t type.
 
@@ -2576,7 +2576,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_get_md_alg`](../../docs/core_catalog/bindings/crypto.lm2#L21469):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_get_md_alg(input_ctx)
   ```
 
   <details>
@@ -2596,7 +2596,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21476)
+- [`crypto.mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21476)
 
   This function retrieves padding mode of initialized RSA context.
 
@@ -2605,7 +2605,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_get_padding_mode`](../../docs/core_catalog/bindings/crypto.lm2#L21476):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_get_padding_mode(input_ctx)
   ```
 
   <details>
@@ -2625,7 +2625,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L18127)
+- [`crypto.mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L18127)
 
   This function imports a set of core parameters into an RSA context.
 
@@ -2635,7 +2635,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_import`](../../docs/core_catalog/bindings/crypto.lm2#L18127):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
+  crypto.mbedtls\mbedtls_rsa_import(input_ctx input_N input_P input_Q input_D input_E)
   ```
 
   <details>
@@ -2668,7 +2668,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L18007)
+- [`crypto.mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L18007)
 
   This function imports core RSA parameters, in raw big-endian binary format, into an RSA context.
 
@@ -2678,7 +2678,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_import_raw`](../../docs/core_catalog/bindings/crypto.lm2#L18007):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
+  crypto.mbedtls\mbedtls_rsa_import_raw(input_ctx input_N input_N_len input_P input_P_len input_Q input_Q_len input_D input_D_len input_E input_E_len)
   ```
 
   <details>
@@ -2711,14 +2711,14 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22472)
+- [`crypto.mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22472)
 
   This function initializes an RSA context.
 
   **Call shape [`mbedtls_rsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22472):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_init(input_ctx)
+  crypto.mbedtls\mbedtls_rsa_init(input_ctx)
   ```
 
   <details>
@@ -2743,7 +2743,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18353)
+- [`crypto.mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18353)
 
   This function performs an RSA operation, then removes the message padding.
 
@@ -2753,7 +2753,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_pkcs1_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18353):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
+  crypto.mbedtls\mbedtls_rsa_pkcs1_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
 
   <details>
@@ -2789,7 +2789,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18393)
+- [`crypto.mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18393)
 
   This function adds the message padding, then performs an RSA operation.
 
@@ -2799,7 +2799,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_pkcs1_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18393):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
+  crypto.mbedtls\mbedtls_rsa_pkcs1_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
   ```
 
   <details>
@@ -2822,7 +2822,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18079)
+- [`crypto.mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18079)
 
   This function performs a public RSA operation and checks the message digest.
 
@@ -2832,7 +2832,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_pkcs1_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18079):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_pkcs1_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -2860,7 +2860,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L18223)
+- [`crypto.mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L18223)
 
   This function performs an RSA private key operation.
 
@@ -2870,7 +2870,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_private`](../../docs/core_catalog/bindings/crypto.lm2#L18223):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
+  crypto.mbedtls\mbedtls_rsa_private(input_ctx input_f_rng input_p_rng input_input input_output)
   ```
 
   <details>
@@ -2899,7 +2899,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L17975)
+- [`crypto.mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L17975)
 
   This function performs an RSA public key operation.
 
@@ -2909,7 +2909,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_public`](../../docs/core_catalog/bindings/crypto.lm2#L17975):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
+  crypto.mbedtls\mbedtls_rsa_public(input_ctx input_input input_output)
   ```
 
   <details>
@@ -2934,7 +2934,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18172)
+- [`crypto.mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18172)
 
   This function performs a PKCS#1 v2.1 OAEP decryption operation (RSAES-OAEP-DECRYPT).
 
@@ -2944,7 +2944,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsaes_oaep_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18172):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
+  crypto.mbedtls\mbedtls_rsa_rsaes_oaep_decrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_olen input_input input_output input_output_max_len)
   ```
 
   <details>
@@ -2972,7 +2972,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18201)
+- [`crypto.mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18201)
 
   This function performs a PKCS#1 v2.1 OAEP encryption operation (RSAES-OAEP-ENCRYPT).
 
@@ -2982,7 +2982,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsaes_oaep_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18201):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
+  crypto.mbedtls\mbedtls_rsa_rsaes_oaep_encrypt(input_ctx input_f_rng input_p_rng input_label input_label_len input_ilen input_input input_output)
   ```
 
   <details>
@@ -3003,7 +3003,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18369)
+- [`crypto.mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18369)
 
   This function performs a PKCS#1 v1.5 decryption operation (RSAES-PKCS1-v1_5-DECRYPT).
 
@@ -3013,7 +3013,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsaes_pkcs1_v15_decrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18369):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
+  crypto.mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_decrypt(input_ctx input_f_rng input_p_rng input_olen input_input input_output input_output_max_len)
   ```
 
   <details>
@@ -3049,7 +3049,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18408)
+- [`crypto.mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18408)
 
   This function performs a PKCS#1 v1.5 encryption operation (RSAES-PKCS1-v1_5-ENCRYPT).
 
@@ -3059,7 +3059,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsaes_pkcs1_v15_encrypt`](../../docs/core_catalog/bindings/crypto.lm2#L18408):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
+  crypto.mbedtls\mbedtls_rsa_rsaes_pkcs1_v15_encrypt(input_ctx input_f_rng input_p_rng input_ilen input_input input_output)
   ```
 
   **C implementation:** [rsa.c:1888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-1888)
@@ -3072,7 +3072,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18094)
+- [`crypto.mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18094)
 
   This function performs a PKCS#1 v1.5 verification operation (RSASSA-PKCS1-v1_5-VERIFY).
 
@@ -3082,7 +3082,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsassa_pkcs1_v15_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18094):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -3102,7 +3102,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18109)
+- [`crypto.mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18109)
 
   This function performs a PKCS#1 v2.1 PSS verification operation (RSASSA-PSS-VERIFY).
 
@@ -3112,7 +3112,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsassa_pss_verify`](../../docs/core_catalog/bindings/crypto.lm2#L18109):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_verify(input_ctx input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -3142,7 +3142,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18056)
+- [`crypto.mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18056)
 
   This function performs a PKCS#1 v2.1 PSS verification operation (RSASSA-PSS-VERIFY).
 
@@ -3152,7 +3152,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_rsassa_pss_verify_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18056):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_verify_ext(input_ctx input_md_alg input_hashlen input_hash input_mgf1_hash_id input_expected_salt_len input_sig)
   ```
 
   <details>
@@ -3178,7 +3178,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10190)
+- [`crypto.mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10190)
 
   The RSA checkup routine.
 
@@ -3188,7 +3188,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10190):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_rsa_self_test(input_verbose)
   ```
 
   <details>
@@ -3208,7 +3208,7 @@ The context stores key components and selected parameters; operations use that p
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L18025)
+- [`crypto.mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L18025)
 
   This function sets padding for an already initialized RSA context.
 
@@ -3218,7 +3218,7 @@ The context stores key components and selected parameters; operations use that p
   **Call shape [`mbedtls_rsa_set_padding`](../../docs/core_catalog/bindings/crypto.lm2#L18025):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
+  crypto.mbedtls\mbedtls_rsa_set_padding(input_ctx input_padding input_hash_id)
   ```
 
   <details>

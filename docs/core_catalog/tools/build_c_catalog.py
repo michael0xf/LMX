@@ -19,6 +19,7 @@ import re
 import sys
 from pathlib import Path
 from lmx_declarations import metadata_text, metadata_inspection_text
+from package_notation import package_path
 
 
 CATALOG_PATH = Path("bindings/source/catalog")
@@ -744,11 +745,11 @@ def projections(out, components, extra_summary=None):
         component_summary.append(item)
         sources = sorted({(row["package"], row["adapter_file"], row["library_line"])
                           for row in grouped.values() if row["component"] == c.cid})
-        source_links = " · ".join("[" + package + "](../" + path + "#L" + str(line) + ")" for package, path, line in sources)
+        source_links = " · ".join("[" + package_path(package) + "](../" + path + "#L" + str(line) + ")" for package, path, line in sources)
         md = ["# " + c.cid, "", "[Исходные декларации](../bindings/source/catalog/" + c.ci + ".lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)", "", "Адаптеры: " + (source_links or "точный интерфейс и причины недоступности перечислены в справке компонента") + ".", "",
               "Версия: `" + str(c.info.get("version") or c.info.get("commit") or "см. SOURCES.json") + "`.",
               "Записей: **" + str(len(es)) + "**; кандидатов вызова: **" + str(item["callables"]) + "**; scalar prototypes: **" + str(item["direct_scalar"]) + "**.", "",
-              "Пакеты: " + ", ".join("`" + p + "`" for p in item["packages"]) + ".",
+              "Пакеты: " + ", ".join("`" + package_path(p) + "`" for p in item["packages"]) + ".",
               "CMake: " + ", ".join("`" + t + "`" for t in c.info.get("targets", [])) + ".", "",
               "| Категория | Записи |", "|---|---:|"]
         md += ["| " + k + " | " + str(v) + " |" for k, v in sorted(counts.items())]
@@ -801,10 +802,10 @@ def projections(out, components, extra_summary=None):
     write(out / "publication.lmx", metadata_text("\n".join(pub) + "\n"))
     md = ["# Пакеты C API", "", "Первичный план: [package_plan.lmx](package_plan.lmx). [Компактный формат](CATALOG_FORMAT.ru.md). Полные объявления и каждый вариант сохранены в LMX; большие JSON/C-проекции создаются по запросу.", "",
           "| Пакет | Кандидаты функций | Все записи |", "|---|---:|---:|"]
-    md += [f"| `{p}` | {v['callables']} | {v['entries']} |" for p, v in sorted(packages.items())]
+    md += [f"| `{package_path(p)}` | {v['callables']} | {v['entries']} |" for p, v in sorted(packages.items())]
     md += ["", "## Компоненты", "", "| Компонент | Кандидаты | Записи |", "|---|---:|---:|"]
     md += [f"| [{c['component']}](reference/{ident(c['component'])}.md) | {c['callables']} | {c['entries']} |" for c in component_summary]
-    md += ["", "Реализации разделены библиотечными группами: например, `math\\sdl\\sqrt` и `math\\cephes\\sqrt`. Общие имена, включая `math\\sqrt`, являются настоящими типизированными ссылками на выбранные тела. Выбор при совпадении имён закреплён в [bindings/defaults.lmx](bindings/defaults.lmx). Имена групп — обычные данные; одна группа разделяет полностью одинаковые объявления входов и результата."]
+    md += ["", "Реализации разделены библиотечными группами: например, `math.sdl\\sqrt` и `math.cephes\\sqrt`. Общие имена, включая `math.sqrt`, являются настоящими типизированными ссылками на выбранные тела. Пакет импортируется как `import: math.*`; точка отделяет пакет, последующие поля выбираются через `\\`. Выбор при совпадении имён закреплён в [bindings/defaults.lmx](bindings/defaults.lmx). Имена групп — обычные данные; одна группа разделяет полностью одинаковые объявления входов и результата."]
     write(out / "PACKAGES.ru.md", "\n".join(md) + "\n")
     return summary
 
@@ -846,7 +847,7 @@ FORMAT_RU = r'''# Компактный C-каталог в обычных LMX-с
 
 ## Методы и C-переход
 
-В [bindings/](bindings/) каждый верхний пакет записан одним `.lm2`. Библиотеки имеют отдельные группы, например `math\sdl` и `math\cephes`. Полностью совпадающие объявления входов и результата разделяют один DATA; у каждого метода своё CODE-тело. Имена вроде `double`, `x` и `xy` — обычные имена данных.
+В [bindings/](bindings/) каждый верхний пакет записан одним `.lm2`. Библиотеки имеют отдельные группы, например `math.sdl` и `math.cephes`. Первая граница поля пакета — одна точка, следующие шаги — `\`: `math.cephes\sqrt`. Пакет импортируют как `import: math.*`. Полностью совпадающие объявления входов и результата разделяют один DATA; у каждого метода своё CODE-тело. Имена вроде `double`, `x` и `xy` — обычные имена данных.
 
 Каждое поддержанное тело вызывает конкретное `c.<имя>` с аргументами своего DATA и возвращает результат исходного C-типа. Нативные объявления компонента в `bindings/native/` сохраняют выбранные заголовки, точные типы и условия профиля. Указатели, значения структур и callback-типы остаются различимыми. Описание владения, размеров, выходов и ошибок находится в справке метода; дополнительные преобразования пишутся обычными методами LMX.
 
@@ -875,7 +876,7 @@ python3 tools/build_c_catalog.py --catalog-root . --regenerate-projections
 
 Если native composition уже проверена, импорт или регенерация проекций принимает явный `--native-verification ../c99_archive/VERIFICATION_2026-11-26.json` из этой директории. Число компонентов должно совпасть; проверенные `catalog.combined_*` consumers, статус CTest, ссылка и SHA-256 отчёта записываются в `whole_collection_link`. Без такого входа поле остаётся `NOT_RUN`. Даже с этим свидетельством `lmx_runtime` и отдельный `native_whole_archive_link` остаются `NOT_RUN`: проверка выбранных consumers не запускает язык и не включает принудительно каждый объект каждого архива.
 
-Размещение определяет [план пакетов](package_plan.lmx). Реальные библиотечные и общие ссылки находятся в `.lm2`, точные пути и строки — в производном `bindings/index.json.gz`. [bindings/defaults.lmx](bindings/defaults.lmx) закрепляет выбор реализации при совпадении коротких имён. Остальные реализации сохраняют библиотечные пути; `math\sqrt` и `math\cephes\sqrt` могут указывать на разные тела.
+Размещение определяет [план пакетов](package_plan.lmx). Реальные библиотечные и общие ссылки находятся в `.lm2`, точные пути и строки — в производном `bindings/index.json.gz`. [bindings/defaults.lmx](bindings/defaults.lmx) закрепляет выбор реализации при совпадении коротких имён. Остальные реализации сохраняют библиотечные пути; `math.sqrt` и `math.cephes\sqrt` могут указывать на разные тела.
 '''
 
 

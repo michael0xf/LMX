@@ -1,88 +1,6 @@
 <details>
-<summary>Связанные материалы (279)</summary>
+<summary>Связанные материалы (197)</summary>
 
-- [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
-- [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
-- [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
-- [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
-- [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
-- [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
-- [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
-- [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
-- [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
-- [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
-- [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
-- [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
-- [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
-- [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
-- [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
-- [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
-- [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
-- [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
-- [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
-- [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
-- [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
-- [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
-- [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
-- [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
-- [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
-- [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
-- [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
-- [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
-- [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
-- [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
-- [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
-- [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
-- [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
-- [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
-- [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
-- [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
-- [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
-- [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
-- [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
-- [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
-- [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
-- [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
-- [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
-- [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
-- [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
-- [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
-- [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
-- [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
-- [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
-- [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
-- [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
-- [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
-- [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
-- [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
-- [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
-- [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
-- [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
-- [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
-- [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
-- [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
-- [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
-- [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
-- [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
-- [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
-- [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
-- [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
-- [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
-- [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
-- [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
-- [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
-- [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
-- [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
-- [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
-- [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
-- [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
-- [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
-- [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
-- [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
-- [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
-- [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
-- [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
-- [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
 - [Исходник C: sljitLir.h:1230 (sljit: sljit\_emit\_op0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230)
 - [Исходник C: sljitLir.h:1319 (sljit: sljit\_emit\_op1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1319)
 - [Исходник C: sljitLir.h:1400 (sljit: sljit\_emit\_op2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400)
@@ -359,12 +277,10 @@ Bytecode — компактные инструкции виртуальной м
 compiler — уже созданный SLJIT compiler, которому переданы инструкции будущей функции.
 
 ```lmx
-code\jit\sljit\sljit_get_compiler_error(compiler)
+code.jit\sljit\sljit_get_compiler_error(compiler)
 ```
 
 Возвращаемый код сообщает ошибку генератора. Это ещё не результат выполнения созданной функции и не доказательство правильности её алгоритма.
-
-Пример и операции: [code\\jit\\sljit\\sljit\_get\_compiler\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2008).
 
 <a id="reading-figure-4"></a>
 
@@ -379,12 +295,10 @@ code\jit\sljit\sljit_get_compiler_error(compiler)
 Для compiler уже успешно выполнен этап генерации machine code — инструкций выбранного processor.
 
 ```lmx
-code\jit\sljit\sljit_get_generated_code_size(compiler)
+code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 
 Результат — размер сгенерированного кода в bytes. Он отличается от размера входного bytecode и от объёма всех временных структур compiler.
-
-Пример и операции: [code\\jit\\sljit\\sljit\_get\_generated\_code\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2032).
 
 <a id="reading-figure-5"></a>
 
@@ -403,12 +317,10 @@ Executable file хранит код вместе с информацией дл�
 compiler больше не нужен для генерации. Ранее полученный executable code учитывается как отдельный ресурс.
 
 ```lmx
-code\jit\sljit\sljit_free_compiler(compiler)
+code.jit\sljit\sljit_free_compiler(compiler)
 ```
 
 Вызов освобождает compiler. У выпущенного code buffer свой lifetime и соответствующая операция освобождения: освобождение workspace не заменяет её.
-
-Пример и операции: [code\\jit\\sljit\\sljit\_free\_compiler](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1933).
 
 <a id="reading-figure-6"></a>
 
@@ -640,90 +552,8 @@ free_compiler завершает жизнь workspace; код учитывает
 3. SLJIT — Purpose — перевод [SLJIT — низкоуровневый JIT compiler, независимый от платформы…](https://github.com/zherczeg/sljit#purpose).
 
 <details>
-<summary>Связанные материалы (279)</summary>
+<summary>Связанные материалы (197)</summary>
 
-- [LMX adapter: code.lm2:1011](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1011)
-- [LMX adapter: code.lm2:1025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1025)
-- [LMX adapter: code.lm2:1042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1042)
-- [LMX adapter: code.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1059)
-- [LMX adapter: code.lm2:1074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1074)
-- [LMX adapter: code.lm2:1094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1094)
-- [LMX adapter: code.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1115)
-- [LMX adapter: code.lm2:1135](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1135)
-- [LMX adapter: code.lm2:1152](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1152)
-- [LMX adapter: code.lm2:1168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1168)
-- [LMX adapter: code.lm2:1201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1201)
-- [LMX adapter: code.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1218)
-- [LMX adapter: code.lm2:1237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1237)
-- [LMX adapter: code.lm2:1257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1257)
-- [LMX adapter: code.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1283)
-- [LMX adapter: code.lm2:1311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1311)
-- [LMX adapter: code.lm2:1327](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1327)
-- [LMX adapter: code.lm2:1354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1354)
-- [LMX adapter: code.lm2:1371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1371)
-- [LMX adapter: code.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1391)
-- [LMX adapter: code.lm2:1412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1412)
-- [LMX adapter: code.lm2:1428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1428)
-- [LMX adapter: code.lm2:1443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1443)
-- [LMX adapter: code.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1468)
-- [LMX adapter: code.lm2:1485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1485)
-- [LMX adapter: code.lm2:1505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1505)
-- [LMX adapter: code.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1537)
-- [LMX adapter: code.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1556)
-- [LMX adapter: code.lm2:1593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1593)
-- [LMX adapter: code.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1618)
-- [LMX adapter: code.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1655)
-- [LMX adapter: code.lm2:1682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1682)
-- [LMX adapter: code.lm2:1700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1700)
-- [LMX adapter: code.lm2:1718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1718)
-- [LMX adapter: code.lm2:1736](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1736)
-- [LMX adapter: code.lm2:1749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1749)
-- [LMX adapter: code.lm2:1762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1762)
-- [LMX adapter: code.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1774)
-- [LMX adapter: code.lm2:1792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1792)
-- [LMX adapter: code.lm2:1809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1809)
-- [LMX adapter: code.lm2:1824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1824)
-- [LMX adapter: code.lm2:1839](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1839)
-- [LMX adapter: code.lm2:1852](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1852)
-- [LMX adapter: code.lm2:1867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1867)
-- [LMX adapter: code.lm2:1878](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1878)
-- [LMX adapter: code.lm2:1890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1890)
-- [LMX adapter: code.lm2:1902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1902)
-- [LMX adapter: code.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1914)
-- [LMX adapter: code.lm2:1927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1927)
-- [LMX adapter: code.lm2:1945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1945)
-- [LMX adapter: code.lm2:1960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1960)
-- [LMX adapter: code.lm2:1970](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1970)
-- [LMX adapter: code.lm2:1979](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1979)
-- [LMX adapter: code.lm2:1988](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-1988)
-- [LMX adapter: code.lm2:2000](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2000)
-- [LMX adapter: code.lm2:2012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2012)
-- [LMX adapter: code.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2025)
-- [LMX adapter: code.lm2:2037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2037)
-- [LMX adapter: code.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2047)
-- [LMX adapter: code.lm2:2058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2058)
-- [LMX adapter: code.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2067)
-- [LMX adapter: code.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2089)
-- [LMX adapter: code.lm2:2098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2098)
-- [LMX adapter: code.lm2:2116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2116)
-- [LMX adapter: code.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2125)
-- [LMX adapter: code.lm2:2137](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2137)
-- [LMX adapter: code.lm2:2154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2154)
-- [LMX adapter: code.lm2:2163](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2163)
-- [LMX adapter: code.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-2175)
-- [LMX adapter: code.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-810)
-- [LMX adapter: code.lm2:829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-829)
-- [LMX adapter: code.lm2:847](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-847)
-- [LMX adapter: code.lm2:859](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-859)
-- [LMX adapter: code.lm2:872](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-872)
-- [LMX adapter: code.lm2:888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-888)
-- [LMX adapter: code.lm2:902](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-902)
-- [LMX adapter: code.lm2:915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-915)
-- [LMX adapter: code.lm2:930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-930)
-- [LMX adapter: code.lm2:944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-944)
-- [LMX adapter: code.lm2:960](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-960)
-- [LMX adapter: code.lm2:977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-977)
-- [LMX adapter: code.lm2:996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=ru#line-996)
 - [Исходник C: sljitLir.h:1230 (sljit: sljit\_emit\_op0)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1230)
 - [Исходник C: sljitLir.h:1319 (sljit: sljit\_emit\_op1)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1319)
 - [Исходник C: sljitLir.h:1400 (sljit: sljit\_emit\_op2)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=ru#line-1400)

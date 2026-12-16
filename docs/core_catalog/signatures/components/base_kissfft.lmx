@@ -3,39 +3,39 @@
 
 C99Signatures_base_kissfft:
     Facades:
-        kfc_cleanup :: math\transform\kissfft\case\none\empty_to_void
-        kfc_fft :: math\transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
-        kfc_ifft :: math\transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
-        kiss_fft :: math\transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
-        kiss_fft_alloc :: math\transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
-        kiss_fft_cleanup :: math\transform\kissfft\case\none\empty_to_void
-        kiss_fft_next_fast_size :: math\transform\kissfft\case\int\n
-        kiss_fft_stride :: math\transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
-        kiss_fftnd :: math\transform\kissfft\case\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
-        kiss_fftnd_alloc :: math\transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
-        kiss_fftndr :: math\transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
-        kiss_fftndr_alloc :: math\transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
-        kiss_fftndri :: math\transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
-        kiss_fftr :: math\transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
-        kiss_fftr_alloc :: math\transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
-        kiss_fftri :: math\transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kfc_cleanup :: math.transform\kissfft\case\none\empty_to_void
+        kfc_fft :: math.transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kfc_ifft :: math.transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kiss_fft :: math.transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fft_alloc :: math.transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
+        kiss_fft_cleanup :: math.transform\kissfft\case\none\empty_to_void
+        kiss_fft_next_fast_size :: math.transform\kissfft\case\int\n
+        kiss_fft_stride :: math.transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
+        kiss_fftnd :: math.transform\kissfft\case\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fftnd_alloc :: math.transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
+        kiss_fftndr :: math.transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftndr_alloc :: math.transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
+        kiss_fftndri :: math.transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kiss_fftr :: math.transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftr_alloc :: math.transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
+        kiss_fftri :: math.transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
     Native:
-        kfc_cleanup :: math\transform\kissfft\case\none\empty_to_void
-        kfc_fft :: math\transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
-        kfc_ifft :: math\transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
-        kiss_fft :: math\transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
-        kiss_fft_alloc :: math\transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
-        kiss_fft_cleanup :: math\transform\kissfft\case\none\empty_to_void
-        kiss_fft_next_fast_size :: math\transform\kissfft\case\int\n
-        kiss_fft_stride :: math\transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
-        kiss_fftnd :: math\transform\kissfft\case\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
-        kiss_fftnd_alloc :: math\transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
-        kiss_fftndr :: math\transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
-        kiss_fftndr_alloc :: math\transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
-        kiss_fftndri :: math\transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
-        kiss_fftr :: math\transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
-        kiss_fftr_alloc :: math\transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
-        kiss_fftri :: math\transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kfc_cleanup :: math.transform\kissfft\case\none\empty_to_void
+        kfc_fft :: math.transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kfc_ifft :: math.transform\kissfft\case\mixed_int_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\nfft_fin_fout_to_void
+        kiss_fft :: math.transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fft_alloc :: math.transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fft_cfg
+        kiss_fft_cleanup :: math.transform\kissfft\case\none\empty_to_void
+        kiss_fft_next_fast_size :: math.transform\kissfft\case\int\n
+        kiss_fft_stride :: math.transform\kissfft\case\mixed_kiss_fft_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx_int\cfg_fin_fout_fin_stride_to_void
+        kiss_fftnd :: math.transform\kissfft\case\mixed_kiss_fftnd_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_cpx\cfg_fin_fout_to_void
+        kiss_fftnd_alloc :: math.transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftnd_cfg
+        kiss_fftndr :: math.transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftndr_alloc :: math.transform\kissfft\case\mixed_const_int_ptr_int_int_ref__ref_size_t\dims_ndims_inverse_fft_mem_lenmem_to_kiss_fftndr_cfg
+        kiss_fftndri :: math.transform\kissfft\case\mixed_kiss_fftndr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
+        kiss_fftr :: math.transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_scalar_ref_kiss_fft_cpx\cfg_timedata_freqdata_to_void
+        kiss_fftr_alloc :: math.transform\kissfft\case\mixed_int_int_ref__ref_size_t\nfft_inverse_fft_mem_lenmem_to_kiss_fftr_cfg
+        kiss_fftri :: math.transform\kissfft\case\mixed_kiss_fftr_cfg_ref_const_kiss_fft_cpx_ref_kiss_fft_scalar\cfg_freqdata_timedata_to_void
 
 C99SignatureIndex_base_kissfft:
     format :[]char "lmx.named-c-contracts.v1"

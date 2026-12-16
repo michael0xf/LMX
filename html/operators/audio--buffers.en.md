@@ -30,14 +30,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 | `ppFramesOut`, `pFrameCount`, `pFramesOut`, `pCursor`, `pLength`, `pAvailableFrames` | `map` returns a buffer region and its available length; position/length properties are also in PCM frames. |
 | `pConfig`, `pAllocationCallbacks` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_paged_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46802)
+- [`audio.ma_paged_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46802)
 
   Returns MA_AT_END if no more pages available.
 
   **Call shape [`ma_paged_audio_buffer_read_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46802):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
+  audio.miniaudio\ma_paged_audio_buffer_read_pcm_frames(input_pPagedAudioBuffer input_pFramesOut input_frameCount input_pFramesRead)
   ```
 
   **Implementation in header:** [miniaudio.h:60977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60977) · [LMX adapter: audio.lm2:46787](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46787)
@@ -50,14 +50,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_alloc_and_init`](../../docs/core_catalog/bindings/audio.lm2#L41398)
+- [`audio.ma_audio_buffer_alloc_and_init`](../../docs/core_catalog/bindings/audio.lm2#L41398)
 
   Always copies the data. Doesn't make sense to use this otherwise. Use ma_audio_buffer_uninit_and_free() to uninit.
 
   **Call shape [`ma_audio_buffer_alloc_and_init`](../../docs/core_catalog/bindings/audio.lm2#L41398):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_alloc_and_init(input_pConfig input_ppAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60570) · [LMX adapter: audio.lm2:41387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41387)
@@ -70,12 +70,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49762)
+- [`audio.ma_audio_buffer_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49762)
 
   **Call shape [`ma_audio_buffer_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49762):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_at_end(input_pAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60673) · [LMX adapter: audio.lm2:49756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49756)
@@ -88,12 +88,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40556)
+- [`audio.ma_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40556)
 
   **Call shape [`ma_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L40556):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
+  audio.miniaudio\ma_audio_buffer_config_init(input_format input_channels input_sizeInFrames input_pData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:60470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60470) · [LMX adapter: audio.lm2:40542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40542)
@@ -106,12 +106,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41411)
+- [`audio.ma_audio_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41411)
 
   **Call shape [`ma_audio_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41411):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
+  audio.miniaudio\ma_audio_buffer_get_available_frames(input_pAudioBuffer input_pAvailableFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60700) · [LMX adapter: audio.lm2:41403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41403)
@@ -124,12 +124,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41423)
+- [`audio.ma_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41423)
 
   **Call shape [`ma_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41423):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
+  audio.miniaudio\ma_audio_buffer_get_cursor_in_pcm_frames(input_pAudioBuffer input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:60682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60682) · [LMX adapter: audio.lm2:41415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41415)
@@ -142,12 +142,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41435)
+- [`audio.ma_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41435)
 
   **Call shape [`ma_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41435):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
+  audio.miniaudio\ma_audio_buffer_get_length_in_pcm_frames(input_pAudioBuffer input_pLength)
   ```
 
   <a id="worked-capi_b126f52c94bace0f"></a>
@@ -157,11 +157,11 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   BufferFrames:
-      const: sound :@audio\miniaudio\ma_audio_buffer
-      frames :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      const: sound :@audio.miniaudio\ma_audio_buffer
+      frames :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)
+          return: audio.miniaudio\ma_audio_buffer_get_length_in_pcm_frames(sound frames)
   ```
 
   On status 0 the length field contains 480 frames.
@@ -176,12 +176,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L41374)
+- [`audio.ma_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L41374)
 
   **Call shape [`ma_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L41374):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_init(input_pConfig input_pAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60560) · [LMX adapter: audio.lm2:41365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41365)
@@ -194,12 +194,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L41382)
+- [`audio.ma_audio_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L41382)
 
   **Call shape [`ma_audio_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L41382):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_init_copy(input_pConfig input_pAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60565) · [LMX adapter: audio.lm2:41365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41365)
@@ -212,12 +212,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_map`](../../docs/core_catalog/bindings/audio.lm2#L43979)
+- [`audio.ma_audio_buffer_map`](../../docs/core_catalog/bindings/audio.lm2#L43979)
 
   **Call shape [`ma_audio_buffer_map`](../../docs/core_catalog/bindings/audio.lm2#L43979):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
+  audio.miniaudio\ma_audio_buffer_map(input_pAudioBuffer input_ppFramesOut input_pFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:60647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60647) · [LMX adapter: audio.lm2:43968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43968)
@@ -230,12 +230,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49773)
+- [`audio.ma_audio_buffer_ref_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49773)
 
   **Call shape [`ma_audio_buffer_ref_at_end`](../../docs/core_catalog/bindings/audio.lm2#L49773):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
+  audio.miniaudio\ma_audio_buffer_ref_at_end(input_pAudioBufferRef)
   ```
 
   **Implementation in header:** [miniaudio.h:60403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60403) · [LMX adapter: audio.lm2:49767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49767)
@@ -248,12 +248,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41448)
+- [`audio.ma_audio_buffer_ref_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41448)
 
   **Call shape [`ma_audio_buffer_ref_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L41448):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
+  audio.miniaudio\ma_audio_buffer_ref_get_available_frames(input_pAudioBufferRef input_pAvailableFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60446) · [LMX adapter: audio.lm2:41440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41440)
@@ -266,12 +266,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41460)
+- [`audio.ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41460)
 
   **Call shape [`ma_audio_buffer_ref_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41460):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
+  audio.miniaudio\ma_audio_buffer_ref_get_cursor_in_pcm_frames(input_pAudioBufferRef input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:60412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60412) · [LMX adapter: audio.lm2:41452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41452)
@@ -284,12 +284,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41472)
+- [`audio.ma_audio_buffer_ref_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41472)
 
   **Call shape [`ma_audio_buffer_ref_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41472):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
+  audio.miniaudio\ma_audio_buffer_ref_get_length_in_pcm_frames(input_pAudioBufferRef input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:60429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60429) · [LMX adapter: audio.lm2:41464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41464)
@@ -302,12 +302,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_init`](../../docs/core_catalog/bindings/audio.lm2#L40131)
+- [`audio.ma_audio_buffer_ref_init`](../../docs/core_catalog/bindings/audio.lm2#L40131)
 
   **Call shape [`ma_audio_buffer_ref_init`](../../docs/core_catalog/bindings/audio.lm2#L40131):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
+  audio.miniaudio\ma_audio_buffer_ref_init(input_format input_channels input_pData input_sizeInFrames input_pAudioBufferRef)
   ```
 
   **Implementation in header:** [miniaudio.h:60243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60243) · [LMX adapter: audio.lm2:40117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40117)
@@ -335,16 +335,16 @@ A data source exposes PCM through a common read and seek interface. An audio buf
       run:
           samples :[]short [10 20 30 40]
           output :[6]short
-          buffer :audio\miniaudio\ma_audio_buffer_ref
-          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
-          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
+          buffer :audio.miniaudio\ma_audio_buffer_ref
+          Standard\assert(audio.miniaudio\ma_audio_buffer_ref_init(MiniaudioNative\ma_format_s16() 1 @samples[0] 4 @buffer) = MiniaudioNative\MA_SUCCESS())
+          Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 6 MiniaudioNative\MA_TRUE()) = 6)
           i :int 0
           while: i < 6
               Standard\assert(output[i] = samples[i % 4])
               i += 1
-          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
-          Standard\assert(audio\miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
-          audio\miniaudio\ma_audio_buffer_ref_uninit(@buffer)
+          Standard\assert(audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(@buffer 3) = MiniaudioNative\MA_SUCCESS())
+          Standard\assert(audio.miniaudio\ma_audio_buffer_ref_read_pcm_frames(@buffer @output[0] 2 MiniaudioNative\MA_FALSE()) = 1 && output[0] = 40)
+          audio.miniaudio\ma_audio_buffer_ref_uninit(@buffer)
           Standard\puts("looped PCM = 10, 20, 30, 40, 10, 20")
           return: 0
   ```
@@ -353,12 +353,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_audio_buffer_loop.lm3&lang=en&ref=main#line-1)
 
-- [`audio\ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L43995)
+- [`audio.ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L43995)
 
   **Call shape [`ma_audio_buffer_ref_map`](../../docs/core_catalog/bindings/audio.lm2#L43995):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
+  audio.miniaudio\ma_audio_buffer_ref_map(input_pAudioBufferRef input_ppFramesOut input_pFrameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:60352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60352) · [LMX adapter: audio.lm2:43984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43984)
@@ -371,12 +371,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43944)
+- [`audio.ma_audio_buffer_ref_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43944)
 
   **Call shape [`ma_audio_buffer_ref_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43944):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
+  audio.miniaudio\ma_audio_buffer_ref_seek_to_pcm_frame(input_pAudioBufferRef input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:60337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60337) · [LMX adapter: audio.lm2:43936](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43936)
@@ -389,12 +389,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_set_data`](../../docs/core_catalog/bindings/audio.lm2#L43918)
+- [`audio.ma_audio_buffer_ref_set_data`](../../docs/core_catalog/bindings/audio.lm2#L43918)
 
   **Call shape [`ma_audio_buffer_ref_set_data`](../../docs/core_catalog/bindings/audio.lm2#L43918):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
+  audio.miniaudio\ma_audio_buffer_ref_set_data(input_pAudioBufferRef input_pData input_sizeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60281) · [LMX adapter: audio.lm2:43908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43908)
@@ -407,12 +407,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50945)
+- [`audio.ma_audio_buffer_ref_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50945)
 
   **Call shape [`ma_audio_buffer_ref_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50945):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
+  audio.miniaudio\ma_audio_buffer_ref_uninit(input_pAudioBufferRef)
   ```
 
   **Implementation in header:** [miniaudio.h:60272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60272) · [LMX adapter: audio.lm2:50940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50940)
@@ -425,14 +425,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_ref_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43932)
+- [`audio.ma_audio_buffer_ref_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43932)
 
   Returns MA_AT_END if the end has been reached. This should be considered successful.
 
   **Call shape [`ma_audio_buffer_ref_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43932):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
+  audio.miniaudio\ma_audio_buffer_ref_unmap(input_pAudioBufferRef input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:60381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60381) · [LMX adapter: audio.lm2:43923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43923)
@@ -445,12 +445,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43884)
+- [`audio.ma_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43884)
 
   **Call shape [`ma_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L43884):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
+  audio.miniaudio\ma_audio_buffer_seek_to_pcm_frame(input_pAudioBuffer input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:60638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60638) · [LMX adapter: audio.lm2:43876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43876)
@@ -463,12 +463,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50929)
+- [`audio.ma_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50929)
 
   **Call shape [`ma_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50929):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_uninit(input_pAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60619) · [LMX adapter: audio.lm2:50924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50924)
@@ -481,12 +481,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_uninit_and_free`](../../docs/core_catalog/bindings/audio.lm2#L50935)
+- [`audio.ma_audio_buffer_uninit_and_free`](../../docs/core_catalog/bindings/audio.lm2#L50935)
 
   **Call shape [`ma_audio_buffer_uninit_and_free`](../../docs/core_catalog/bindings/audio.lm2#L50935):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
+  audio.miniaudio\ma_audio_buffer_uninit_and_free(input_pAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60624) · [LMX adapter: audio.lm2:50924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50924)
@@ -499,14 +499,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_audio_buffer_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43872)
+- [`audio.ma_audio_buffer_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43872)
 
   Returns MA_AT_END if the end has been reached. This should be considered successful.
 
   **Call shape [`ma_audio_buffer_unmap`](../../docs/core_catalog/bindings/audio.lm2#L43872):**
 
   ```lm2
-  audio\miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
+  audio.miniaudio\ma_audio_buffer_unmap(input_pAudioBuffer input_frameCount)
   ```
 
   **Implementation in header:** [miniaudio.h:60664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60664) · [LMX adapter: audio.lm2:43863](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43863)
@@ -519,12 +519,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51459)
+- [`audio.ma_paged_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51459)
 
   **Call shape [`ma_paged_audio_buffer_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51459):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_config_init(input_pData)
+  audio.miniaudio\ma_paged_audio_buffer_config_init(input_pData)
   ```
 
   **Implementation in header:** [miniaudio.h:60878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60878) · [LMX adapter: audio.lm2:51453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51453)
@@ -537,12 +537,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_allocate_and_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46690)
+- [`audio.ma_paged_audio_buffer_data_allocate_and_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46690)
 
   **Call shape [`ma_paged_audio_buffer_data_allocate_and_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46690):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
+  audio.miniaudio\ma_paged_audio_buffer_data_allocate_and_append_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:60864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60864) · [LMX adapter: audio.lm2:46676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46676)
@@ -555,12 +555,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_allocate_page`](../../docs/core_catalog/bindings/audio.lm2#L46712)
+- [`audio.ma_paged_audio_buffer_data_allocate_page`](../../docs/core_catalog/bindings/audio.lm2#L46712)
 
   **Call shape [`ma_paged_audio_buffer_data_allocate_page`](../../docs/core_catalog/bindings/audio.lm2#L46712):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
+  audio.miniaudio\ma_paged_audio_buffer_data_allocate_page(input_pData input_pageSizeInFrames input_pInitialData input_pAllocationCallbacks input_ppPage)
   ```
 
   **Implementation in header:** [miniaudio.h:60792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60792) · [LMX adapter: audio.lm2:46695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46695)
@@ -573,12 +573,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46739)
+- [`audio.ma_paged_audio_buffer_data_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46739)
 
   **Call shape [`ma_paged_audio_buffer_data_append_page`](../../docs/core_catalog/bindings/audio.lm2#L46739):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
+  audio.miniaudio\ma_paged_audio_buffer_data_append_page(input_pData input_pPage)
   ```
 
   **Implementation in header:** [miniaudio.h:60841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60841) · [LMX adapter: audio.lm2:46730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46730)
@@ -591,12 +591,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_free_page`](../../docs/core_catalog/bindings/audio.lm2#L46756)
+- [`audio.ma_paged_audio_buffer_data_free_page`](../../docs/core_catalog/bindings/audio.lm2#L46756)
 
   **Call shape [`ma_paged_audio_buffer_data_free_page`](../../docs/core_catalog/bindings/audio.lm2#L46756):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
+  audio.miniaudio\ma_paged_audio_buffer_data_free_page(input_pData input_pPage input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:60829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60829) · [LMX adapter: audio.lm2:46744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46744)
@@ -609,12 +609,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_get_head`](../../docs/core_catalog/bindings/audio.lm2#L51469)
+- [`audio.ma_paged_audio_buffer_data_get_head`](../../docs/core_catalog/bindings/audio.lm2#L51469)
 
   **Call shape [`ma_paged_audio_buffer_data_get_head`](../../docs/core_catalog/bindings/audio.lm2#L51469):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
+  audio.miniaudio\ma_paged_audio_buffer_data_get_head(input_pData)
   ```
 
   **Implementation in header:** [miniaudio.h:60752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60752) · [LMX adapter: audio.lm2:51463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51463)
@@ -627,12 +627,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46769)
+- [`audio.ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46769)
 
   **Call shape [`ma_paged_audio_buffer_data_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46769):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
+  audio.miniaudio\ma_paged_audio_buffer_data_get_length_in_pcm_frames(input_pData input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:60770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60770) · [LMX adapter: audio.lm2:46761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46761)
@@ -645,12 +645,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_get_tail`](../../docs/core_catalog/bindings/audio.lm2#L51475)
+- [`audio.ma_paged_audio_buffer_data_get_tail`](../../docs/core_catalog/bindings/audio.lm2#L51475)
 
   **Call shape [`ma_paged_audio_buffer_data_get_tail`](../../docs/core_catalog/bindings/audio.lm2#L51475):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
+  audio.miniaudio\ma_paged_audio_buffer_data_get_tail(input_pData)
   ```
 
   **Implementation in header:** [miniaudio.h:60761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60761) · [LMX adapter: audio.lm2:51463](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51463)
@@ -663,12 +663,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_init`](../../docs/core_catalog/bindings/audio.lm2#L40611)
+- [`audio.ma_paged_audio_buffer_data_init`](../../docs/core_catalog/bindings/audio.lm2#L40611)
 
   **Call shape [`ma_paged_audio_buffer_data_init`](../../docs/core_catalog/bindings/audio.lm2#L40611):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
+  audio.miniaudio\ma_paged_audio_buffer_data_init(input_format input_channels input_pData)
   ```
 
   **Implementation in header:** [miniaudio.h:60719](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60719) · [LMX adapter: audio.lm2:40601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40601)
@@ -681,12 +681,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_data_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46725)
+- [`audio.ma_paged_audio_buffer_data_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46725)
 
   **Call shape [`ma_paged_audio_buffer_data_uninit`](../../docs/core_catalog/bindings/audio.lm2#L46725):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
+  audio.miniaudio\ma_paged_audio_buffer_data_uninit(input_pData input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:60734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60734) · [LMX adapter: audio.lm2:46717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46717)
@@ -699,12 +699,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46815)
+- [`audio.ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46815)
 
   **Call shape [`ma_paged_audio_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46815):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
+  audio.miniaudio\ma_paged_audio_buffer_get_cursor_in_pcm_frames(input_pPagedAudioBuffer input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:61079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61079) · [LMX adapter: audio.lm2:46807](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46807)
@@ -717,12 +717,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46827)
+- [`audio.ma_paged_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46827)
 
   **Call shape [`ma_paged_audio_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L46827):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
+  audio.miniaudio\ma_paged_audio_buffer_get_length_in_pcm_frames(input_pPagedAudioBuffer input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:61096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61096) · [LMX adapter: audio.lm2:46819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46819)
@@ -735,12 +735,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L43167)
+- [`audio.ma_paged_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L43167)
 
   **Call shape [`ma_paged_audio_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L43167):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
+  audio.miniaudio\ma_paged_audio_buffer_init(input_pConfig input_pPagedAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60932) · [LMX adapter: audio.lm2:43158](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43158)
@@ -753,12 +753,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46782)
+- [`audio.ma_paged_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46782)
 
   **Call shape [`ma_paged_audio_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L46782):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
+  audio.miniaudio\ma_paged_audio_buffer_seek_to_pcm_frame(input_pPagedAudioBuffer input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:61031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-61031) · [LMX adapter: audio.lm2:46774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46774)
@@ -771,12 +771,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_paged_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51448)
+- [`audio.ma_paged_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51448)
 
   **Call shape [`ma_paged_audio_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51448):**
 
   ```lm2
-  audio\miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
+  audio.miniaudio\ma_paged_audio_buffer_uninit(input_pPagedAudioBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:60968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60968) · [LMX adapter: audio.lm2:51443](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51443)
@@ -794,12 +794,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
 **Arguments:** `audio` — Loaded cute_sound audio data whose storage is released by this call.
 
-- [`audio\cs_free_audio_source`](../../docs/core_catalog/bindings/audio.lm2#L1327)
+- [`audio.cs_free_audio_source`](../../docs/core_catalog/bindings/audio.lm2#L1327)
 
   **Call shape [`cs_free_audio_source`](../../docs/core_catalog/bindings/audio.lm2#L1327):**
 
   ```lm2
-  audio\cute_sound\cs_free_audio_source(input_audio)
+  audio.cute_sound\cs_free_audio_source(input_audio)
   ```
 
   <a id="worked-capi_03bdf989d069450c"></a>
@@ -809,7 +809,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   if: ownsSource
-      audio\cute_sound\cs_free_audio_source(soundSource)
+      audio.cute_sound\cs_free_audio_source(soundSource)
       ownsSource := 0
   ```
 
@@ -834,14 +834,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 | `bufferSizeInMilliseconds`, `bufferSizeInFrames` | Buffer size in milliseconds or PCM frames. |
 | `pDescriptor`, `performanceProfile` | Device descriptor and latency/performance profile used to select buffer size. |
 
-- [`audio\ma_calculate_buffer_size_in_frames_from_descriptor`](../../docs/core_catalog/bindings/audio.lm2#L42014)
+- [`audio.ma_calculate_buffer_size_in_frames_from_descriptor`](../../docs/core_catalog/bindings/audio.lm2#L42014)
 
   Calculates an appropriate buffer size from a descriptor, native sample rate and performance profile.
 
   **Call shape [`ma_calculate_buffer_size_in_frames_from_descriptor`](../../docs/core_catalog/bindings/audio.lm2#L42014):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
+  audio.miniaudio\ma_calculate_buffer_size_in_frames_from_descriptor(input_pDescriptor input_nativeSampleRate input_performanceProfile)
   ```
 
   <details>
@@ -901,14 +901,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_calculate_buffer_size_in_frames_from_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L39709)
+- [`audio.ma_calculate_buffer_size_in_frames_from_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L39709)
 
   Calculates a buffer size in frames from the specified number of milliseconds and sample rate.
 
   **Call shape [`ma_calculate_buffer_size_in_frames_from_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L39709):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
+  audio.miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(input_bufferSizeInMilliseconds input_sampleRate)
   ```
 
   <a id="worked-capi_68d72b8975512aff"></a>
@@ -918,11 +918,11 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   TenMilliseconds:
-      return: audio\miniaudio\ma_uint32
+      return: audio.miniaudio\ma_uint32
       run:
-          duration :audio\miniaudio\ma_uint32 10
-          rate :audio\miniaudio\ma_uint32 48000
-          return: audio\miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
+          duration :audio.miniaudio\ma_uint32 10
+          rate :audio.miniaudio\ma_uint32 48000
+          return: audio.miniaudio\ma_calculate_buffer_size_in_frames_from_milliseconds(duration rate)
   ```
 
   The result is 480 frames, or 960 samples in stereo.
@@ -937,14 +937,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_calculate_buffer_size_in_milliseconds_from_frames`](../../docs/core_catalog/bindings/audio.lm2#L39697)
+- [`audio.ma_calculate_buffer_size_in_milliseconds_from_frames`](../../docs/core_catalog/bindings/audio.lm2#L39697)
 
   Calculates a buffer size in milliseconds (rounded up) from the specified number of frames and sample rate.
 
   **Call shape [`ma_calculate_buffer_size_in_milliseconds_from_frames`](../../docs/core_catalog/bindings/audio.lm2#L39697):**
 
   ```lm2
-  audio\miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
+  audio.miniaudio\ma_calculate_buffer_size_in_milliseconds_from_frames(input_bufferSizeInFrames input_sampleRate)
   ```
 
   **Implementation in header:** [miniaudio.h:44763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-44763) · [LMX adapter: audio.lm2:39690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-39690)
@@ -968,12 +968,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 | `pFormat`, `pChannels`, `pSampleRate`, `pChannelMap`, `channelMapCap` | PCM-format outputs; sample rate is Hz and map capacity counts channels. |
 | `pConfig`, `pAllocationCallbacks` | `pConfig` provides settings. `pAllocationCallbacks` controls allocation; preallocated-heap variants first query the size through `pHeapSizeInBytes`. |
 
-- [`audio\ma_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49657)
+- [`audio.ma_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49657)
 
   **Call shape [`ma_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49657):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_config_init()
+  audio.miniaudio\ma_data_source_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:59327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59327) · [LMX adapter: audio.lm2:49652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49652)
@@ -986,12 +986,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_current`](../../docs/core_catalog/bindings/audio.lm2#L49854)
+- [`audio.ma_data_source_get_current`](../../docs/core_catalog/bindings/audio.lm2#L49854)
 
   **Call shape [`ma_data_source_get_current`](../../docs/core_catalog/bindings/audio.lm2#L49854):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_current(input_pDataSource)
+  audio.miniaudio\ma_data_source_get_current(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:60121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60121) · [LMX adapter: audio.lm2:49848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49848)
@@ -1004,12 +1004,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44564)
+- [`audio.ma_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44564)
 
   **Call shape [`ma_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44564):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
+  audio.miniaudio\ma_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:59805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59805) · [LMX adapter: audio.lm2:44556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44556)
@@ -1022,12 +1022,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44519)
+- [`audio.ma_data_source_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44519)
 
   **Call shape [`ma_data_source_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44519):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
+  audio.miniaudio\ma_data_source_get_cursor_in_seconds(input_pDataSource input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:59879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59879) · [LMX adapter: audio.lm2:44511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44511)
@@ -1040,12 +1040,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44551)
+- [`audio.ma_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44551)
 
   **Call shape [`ma_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L44551):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:59753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59753) · [LMX adapter: audio.lm2:44536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44536)
@@ -1058,14 +1058,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44577)
+- [`audio.ma_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44577)
 
   Returns MA_NOT_IMPLEMENTED if the length is unknown or cannot be determined. Decoders can return this.
 
   **Call shape [`ma_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44577):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
+  audio.miniaudio\ma_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
   ```
 
   <a id="worked-capi_e9c35cc6c8729b00"></a>
@@ -1075,11 +1075,11 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   TrackLength:
-      source :@audio\miniaudio\ma_data_source
-      frames :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      source :@audio.miniaudio\ma_data_source
+      frames :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)
+          return: audio.miniaudio\ma_data_source_get_length_in_pcm_frames(source frames)
   ```
 
   Success yields 88,200 frames. A live stream can have unknown length, so check the return code first.
@@ -1094,12 +1094,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44531)
+- [`audio.ma_data_source_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44531)
 
   **Call shape [`ma_data_source_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44531):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
+  audio.miniaudio\ma_data_source_get_length_in_seconds(input_pDataSource input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:59907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59907) · [LMX adapter: audio.lm2:44523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44523)
@@ -1112,12 +1112,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41964)
+- [`audio.ma_data_source_get_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41964)
 
   **Call shape [`ma_data_source_get_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41964):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
+  audio.miniaudio\ma_data_source_get_loop_point_in_pcm_frames(input_pDataSource input_pLoopBegInFrames input_pLoopEndInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60084) · [LMX adapter: audio.lm2:41955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41955)
@@ -1130,12 +1130,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_next`](../../docs/core_catalog/bindings/audio.lm2#L49860)
+- [`audio.ma_data_source_get_next`](../../docs/core_catalog/bindings/audio.lm2#L49860)
 
   **Call shape [`ma_data_source_get_next`](../../docs/core_catalog/bindings/audio.lm2#L49860):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_next(input_pDataSource)
+  audio.miniaudio\ma_data_source_get_next(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:60145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60145) · [LMX adapter: audio.lm2:49848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49848)
@@ -1148,12 +1148,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L49844)
+- [`audio.ma_data_source_get_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L49844)
 
   **Call shape [`ma_data_source_get_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L49844):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_next_callback(input_pDataSource)
+  audio.miniaudio\ma_data_source_get_next_callback(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:60169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60169) · [LMX adapter: audio.lm2:49838](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49838)
@@ -1166,12 +1166,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_get_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41977)
+- [`audio.ma_data_source_get_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41977)
 
   **Call shape [`ma_data_source_get_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L41977):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
+  audio.miniaudio\ma_data_source_get_range_in_pcm_frames(input_pDataSource input_pRangeBegInFrames input_pRangeEndInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60033) · [LMX adapter: audio.lm2:41968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41968)
@@ -1184,12 +1184,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L41950)
+- [`audio.ma_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L41950)
 
   **Call shape [`ma_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L41950):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
+  audio.miniaudio\ma_data_source_init(input_pConfig input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:59337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59337) · [LMX adapter: audio.lm2:41941](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-41941)
@@ -1202,12 +1202,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L49834)
+- [`audio.ma_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L49834)
 
   **Call shape [`ma_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L49834):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_is_looping(input_pDataSource)
+  audio.miniaudio\ma_data_source_is_looping(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:59955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59955) · [LMX adapter: audio.lm2:49828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49828)
@@ -1220,7 +1220,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51035)
+- [`audio.ma_data_source_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51035)
 
   **Upstream usage excerpt:**
 
@@ -1245,7 +1245,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   **Call shape [`ma_data_source_node_config_init`](../../docs/core_catalog/bindings/audio.lm2#L51035):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_config_init(input_pDataSource)
+  audio.miniaudio\ma_data_source_node_config_init(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:75698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75698) · [LMX adapter: audio.lm2:51029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51029)
@@ -1258,7 +1258,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46237)
+- [`audio.ma_data_source_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46237)
 
   **Upstream usage excerpt:**
 
@@ -1283,7 +1283,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   **Call shape [`ma_data_source_node_init`](../../docs/core_catalog/bindings/audio.lm2#L46237):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
+  audio.miniaudio\ma_data_source_node_init(input_pNodeGraph input_pConfig input_pAllocationCallbacks input_pDataSourceNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75752](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75752) · [LMX adapter: audio.lm2:46222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-46222)
@@ -1296,12 +1296,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_node_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L51055)
+- [`audio.ma_data_source_node_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L51055)
 
   **Call shape [`ma_data_source_node_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L51055):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
+  audio.miniaudio\ma_data_source_node_is_looping(input_pDataSourceNode)
   ```
 
   **Implementation in header:** [miniaudio.h:75820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75820) · [LMX adapter: audio.lm2:51049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51049)
@@ -1314,12 +1314,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_node_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44473)
+- [`audio.ma_data_source_node_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44473)
 
   **Call shape [`ma_data_source_node_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44473):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
+  audio.miniaudio\ma_data_source_node_set_looping(input_pDataSourceNode input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:75811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75811) · [LMX adapter: audio.lm2:44465](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44465)
@@ -1332,7 +1332,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44486)
+- [`audio.ma_data_source_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44486)
 
   **Upstream usage excerpt:**
 
@@ -1357,7 +1357,7 @@ A data source exposes PCM through a common read and seek interface. An audio buf
   **Call shape [`ma_data_source_node_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44486):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
+  audio.miniaudio\ma_data_source_node_uninit(input_pDataSourceNode input_pAllocationCallbacks)
   ```
 
   **Implementation in header:** [miniaudio.h:75806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-75806) · [LMX adapter: audio.lm2:44478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44478)
@@ -1370,14 +1370,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_seek_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44460)
+- [`audio.ma_data_source_seek_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44460)
 
   Can only seek forward. Equivalent to ma_data_source_read_pcm_frames(pDataSource, NULL, frameCount, &framesRead);
 
   **Call shape [`ma_data_source_seek_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44460):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
+  audio.miniaudio\ma_data_source_seek_pcm_frames(input_pDataSource input_frameCount input_pFramesSeeked)
   ```
 
   **Implementation in header:** [miniaudio.h:59680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59680) · [LMX adapter: audio.lm2:44448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44448)
@@ -1390,14 +1390,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_seek_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44375)
+- [`audio.ma_data_source_seek_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44375)
 
   Can only seek forward. Abstraction to ma_data_source_seek_pcm_frames()
 
   **Call shape [`ma_data_source_seek_seconds`](../../docs/core_catalog/bindings/audio.lm2#L44375):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
+  audio.miniaudio\ma_data_source_seek_seconds(input_pDataSource input_secondCount input_pSecondsSeeked)
   ```
 
   **Implementation in header:** [miniaudio.h:59706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59706) · [LMX adapter: audio.lm2:44364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44364)
@@ -1410,12 +1410,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44414)
+- [`audio.ma_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44414)
 
   **Call shape [`ma_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L44414):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
+  audio.miniaudio\ma_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:59685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59685) · [LMX adapter: audio.lm2:44406](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44406)
@@ -1428,14 +1428,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L44359)
+- [`audio.ma_data_source_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L44359)
 
   Abstraction to ma_data_source_seek_to_pcm_frame()
 
   **Call shape [`ma_data_source_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L44359):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
+  audio.miniaudio\ma_data_source_seek_to_second(input_pDataSource input_seekPointInSeconds)
   ```
 
   **Implementation in header:** [miniaudio.h:59732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59732) · [LMX adapter: audio.lm2:44350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44350)
@@ -1448,12 +1448,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_current`](../../docs/core_catalog/bindings/audio.lm2#L51013)
+- [`audio.ma_data_source_set_current`](../../docs/core_catalog/bindings/audio.lm2#L51013)
 
   **Call shape [`ma_data_source_set_current`](../../docs/core_catalog/bindings/audio.lm2#L51013):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
+  audio.miniaudio\ma_data_source_set_current(input_pDataSource input_pCurrentDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:60108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60108) · [LMX adapter: audio.lm2:51005](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51005)
@@ -1466,12 +1466,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44429)
+- [`audio.ma_data_source_set_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44429)
 
   **Call shape [`ma_data_source_set_loop_point_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44429):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
+  audio.miniaudio\ma_data_source_set_loop_point_in_pcm_frames(input_pDataSource input_loopBegInFrames input_loopEndInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:60057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60057) · [LMX adapter: audio.lm2:44419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44419)
@@ -1484,12 +1484,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44388)
+- [`audio.ma_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44388)
 
   **Call shape [`ma_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L44388):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
+  audio.miniaudio\ma_data_source_set_looping(input_pDataSource input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:59935](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59935) · [LMX adapter: audio.lm2:44380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44380)
@@ -1502,12 +1502,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_next`](../../docs/core_catalog/bindings/audio.lm2#L51025)
+- [`audio.ma_data_source_set_next`](../../docs/core_catalog/bindings/audio.lm2#L51025)
 
   **Call shape [`ma_data_source_set_next`](../../docs/core_catalog/bindings/audio.lm2#L51025):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
+  audio.miniaudio\ma_data_source_set_next(input_pDataSource input_pNextDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:60132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60132) · [LMX adapter: audio.lm2:51017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51017)
@@ -1520,12 +1520,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L44401)
+- [`audio.ma_data_source_set_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L44401)
 
   **Call shape [`ma_data_source_set_next_callback`](../../docs/core_catalog/bindings/audio.lm2#L44401):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
+  audio.miniaudio\ma_data_source_set_next_callback(input_pDataSource input_onGetNext)
   ```
 
   **Implementation in header:** [miniaudio.h:60156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-60156) · [LMX adapter: audio.lm2:44393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44393)
@@ -1538,12 +1538,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_set_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44443)
+- [`audio.ma_data_source_set_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44443)
 
   **Call shape [`ma_data_source_set_range_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L44443):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
+  audio.miniaudio\ma_data_source_set_range_in_pcm_frames(input_pDataSource input_rangeBegInFrames input_rangeEndInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:59966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59966) · [LMX adapter: audio.lm2:44433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44433)
@@ -1556,12 +1556,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51044)
+- [`audio.ma_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51044)
 
   **Call shape [`ma_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51044):**
 
   ```lm2
-  audio\miniaudio\ma_data_source_uninit(input_pDataSource)
+  audio.miniaudio\ma_data_source_uninit(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:59367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59367) · [LMX adapter: audio.lm2:51039](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51039)
@@ -1587,12 +1587,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 | `pOptionalPreallocatedBuffer`, `pAllocationCallbacks` | Preallocated storage or callbacks used to allocate it. |
 | `sampleRate` | Sample format, channel count and sample rate in Hz; In/Out variants specify the two sides of a conversion. |
 
-- [`audio\ma_duplex_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40478)
+- [`audio.ma_duplex_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40478)
 
   **Call shape [`ma_duplex_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L40478):**
 
   ```lm2
-  audio\miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
+  audio.miniaudio\ma_duplex_rb_init(input_captureFormat input_captureChannels input_sampleRate input_captureInternalSampleRate input_captureInternalPeriodSizeInFrames input_pAllocationCallbacks input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59091) · [LMX adapter: audio.lm2:40462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-40462)
@@ -1605,12 +1605,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_duplex_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51125)
+- [`audio.ma_duplex_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51125)
 
   **Call shape [`ma_duplex_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51125):**
 
   ```lm2
-  audio\miniaudio\ma_duplex_rb_uninit(input_pRB)
+  audio.miniaudio\ma_duplex_rb_uninit(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:59112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-59112) · [LMX adapter: audio.lm2:51120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51120)
@@ -1623,12 +1623,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L47115)
+- [`audio.ma_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L47115)
 
   **Call shape [`ma_rb_acquire_read`](../../docs/core_catalog/bindings/audio.lm2#L47115):**
 
   ```lm2
-  audio\miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
+  audio.miniaudio\ma_rb_acquire_read(input_pRB input_pSizeInBytes input_ppBufferOut)
   ```
 
   **Implementation in header:** [miniaudio.h:58415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58415) · [LMX adapter: audio.lm2:47104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47104)
@@ -1641,12 +1641,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L47124)
+- [`audio.ma_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L47124)
 
   **Call shape [`ma_rb_acquire_write`](../../docs/core_catalog/bindings/audio.lm2#L47124):**
 
   ```lm2
-  audio\miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
+  audio.miniaudio\ma_rb_acquire_write(input_pRB input_pSizeInBytes input_ppBufferOut)
   ```
 
   **Implementation in header:** [miniaudio.h:58491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58491) · [LMX adapter: audio.lm2:47104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47104)
@@ -1659,12 +1659,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51563)
+- [`audio.ma_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51563)
 
   **Call shape [`ma_rb_available_read`](../../docs/core_catalog/bindings/audio.lm2#L51563):**
 
   ```lm2
-  audio\miniaudio\ma_rb_available_read(input_pRB)
+  audio.miniaudio\ma_rb_available_read(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58687) · [LMX adapter: audio.lm2:51557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51557)
@@ -1677,12 +1677,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51569)
+- [`audio.ma_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51569)
 
   **Call shape [`ma_rb_available_write`](../../docs/core_catalog/bindings/audio.lm2#L51569):**
 
   ```lm2
-  audio\miniaudio\ma_rb_available_write(input_pRB)
+  audio.miniaudio\ma_rb_available_write(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58703) · [LMX adapter: audio.lm2:51557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51557)
@@ -1695,12 +1695,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L47156)
+- [`audio.ma_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L47156)
 
   **Call shape [`ma_rb_commit_read`](../../docs/core_catalog/bindings/audio.lm2#L47156):**
 
   ```lm2
-  audio\miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
+  audio.miniaudio\ma_rb_commit_read(input_pRB input_sizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:58458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58458) · [LMX adapter: audio.lm2:47148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47148)
@@ -1713,12 +1713,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L47163)
+- [`audio.ma_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L47163)
 
   **Call shape [`ma_rb_commit_write`](../../docs/core_catalog/bindings/audio.lm2#L47163):**
 
   ```lm2
-  audio\miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
+  audio.miniaudio\ma_rb_commit_write(input_pRB input_sizeInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:58540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58540) · [LMX adapter: audio.lm2:47148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47148)
@@ -1731,12 +1731,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L47175)
+- [`audio.ma_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L47175)
 
   **Call shape [`ma_rb_get_subbuffer_offset`](../../docs/core_catalog/bindings/audio.lm2#L47175):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
+  audio.miniaudio\ma_rb_get_subbuffer_offset(input_pRB input_subbufferIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:58734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58734) · [LMX adapter: audio.lm2:47167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47167)
@@ -1749,12 +1749,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L47190)
+- [`audio.ma_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L47190)
 
   **Call shape [`ma_rb_get_subbuffer_ptr`](../../docs/core_catalog/bindings/audio.lm2#L47190):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
+  audio.miniaudio\ma_rb_get_subbuffer_ptr(input_pRB input_subbufferIndex input_pBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:58743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58743) · [LMX adapter: audio.lm2:47180](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47180)
@@ -1767,12 +1767,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51579)
+- [`audio.ma_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51579)
 
   **Call shape [`ma_rb_get_subbuffer_size`](../../docs/core_catalog/bindings/audio.lm2#L51579):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_size(input_pRB)
+  audio.miniaudio\ma_rb_get_subbuffer_size(input_pRB)
   ```
 
   <a id="worked-capi_9644b098f1389f3a"></a>
@@ -1782,10 +1782,10 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   RingCapacity:
-      ring :@audio\miniaudio\ma_rb
+      ring :@audio.miniaudio\ma_rb
       return: size_t
       run:
-          blockBytes :size_t audio\miniaudio\ma_rb_get_subbuffer_size(ring)
+          blockBytes :size_t audio.miniaudio\ma_rb_get_subbuffer_size(ring)
           return: blockBytes * 4
   ```
 
@@ -1801,12 +1801,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51585)
+- [`audio.ma_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51585)
 
   **Call shape [`ma_rb_get_subbuffer_stride`](../../docs/core_catalog/bindings/audio.lm2#L51585):**
 
   ```lm2
-  audio\miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
+  audio.miniaudio\ma_rb_get_subbuffer_stride(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58721) · [LMX adapter: audio.lm2:51573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51573)
@@ -1819,12 +1819,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L49564)
+- [`audio.ma_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L49564)
 
   **Call shape [`ma_rb_init`](../../docs/core_catalog/bindings/audio.lm2#L49564):**
 
   ```lm2
-  audio\miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+  audio.miniaudio\ma_rb_init(input_bufferSizeInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58389) · [LMX adapter: audio.lm2:49550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49550)
@@ -1837,12 +1837,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L49622)
+- [`audio.ma_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L49622)
 
   **Call shape [`ma_rb_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L49622):**
 
   ```lm2
-  audio\miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
+  audio.miniaudio\ma_rb_init_ex(input_subbufferSizeInBytes input_subbufferCount input_subbufferStrideInBytes input_pOptionalPreallocatedBuffer input_pAllocationCallbacks input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58336) · [LMX adapter: audio.lm2:49606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49606)
@@ -1855,14 +1855,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51553)
+- [`audio.ma_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51553)
 
   Returns the distance between the write pointer and the read pointer. Should never be negative for a correct program. Will return the number of bytes that can be read before the read pointer hits the write pointer.
 
   **Call shape [`ma_rb_pointer_distance`](../../docs/core_catalog/bindings/audio.lm2#L51553):**
 
   ```lm2
-  audio\miniaudio\ma_rb_pointer_distance(input_pRB)
+  audio.miniaudio\ma_rb_pointer_distance(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58661) · [LMX adapter: audio.lm2:51545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51545)
@@ -1875,12 +1875,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51594)
+- [`audio.ma_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51594)
 
   **Call shape [`ma_rb_reset`](../../docs/core_catalog/bindings/audio.lm2#L51594):**
 
   ```lm2
-  audio\miniaudio\ma_rb_reset(input_pRB)
+  audio.miniaudio\ma_rb_reset(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58405) · [LMX adapter: audio.lm2:51589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51589)
@@ -1893,12 +1893,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L47137)
+- [`audio.ma_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L47137)
 
   **Call shape [`ma_rb_seek_read`](../../docs/core_catalog/bindings/audio.lm2#L47137):**
 
   ```lm2
-  audio\miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
+  audio.miniaudio\ma_rb_seek_read(input_pRB input_offsetInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:58573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58573) · [LMX adapter: audio.lm2:47129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47129)
@@ -1911,12 +1911,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L47144)
+- [`audio.ma_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L47144)
 
   **Call shape [`ma_rb_seek_write`](../../docs/core_catalog/bindings/audio.lm2#L47144):**
 
   ```lm2
-  audio\miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
+  audio.miniaudio\ma_rb_seek_write(input_pRB input_offsetInBytes)
   ```
 
   **Implementation in header:** [miniaudio.h:58617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58617) · [LMX adapter: audio.lm2:47129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47129)
@@ -1929,12 +1929,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51600)
+- [`audio.ma_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51600)
 
   **Call shape [`ma_rb_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51600):**
 
   ```lm2
-  audio\miniaudio\ma_rb_uninit(input_pRB)
+  audio.miniaudio\ma_rb_uninit(input_pRB)
   ```
 
   **Implementation in header:** [miniaudio.h:58394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-58394) · [LMX adapter: audio.lm2:51589](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51589)
@@ -1959,12 +1959,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 | `pFormat`, `pChannels`, `pSampleRate`, `pChannelMap`, `channelMapCap` | Destinations for format, channels and sample rate in Hz; channel-map capacity is `channelMapCap`. |
 | `isLooping` | Enables source looping at the end. |
 
-- [`audio\ma_resource_manager_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49697)
+- [`audio.ma_resource_manager_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49697)
 
   **Call shape [`ma_resource_manager_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49697):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_config_init()
+  audio.miniaudio\ma_resource_manager_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:70185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70185) · [LMX adapter: audio.lm2:49692](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49692)
@@ -1977,12 +1977,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47647)
+- [`audio.ma_resource_manager_data_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47647)
 
   **Call shape [`ma_resource_manager_data_buffer_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47647):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
+  audio.miniaudio\ma_resource_manager_data_buffer_get_available_frames(input_pDataBuffer input_pAvailableFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:71890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71890) · [LMX adapter: audio.lm2:47639](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47639)
@@ -1995,12 +1995,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47659)
+- [`audio.ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47659)
 
   **Call shape [`ma_resource_manager_data_buffer_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47659):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
+  audio.miniaudio\ma_resource_manager_data_buffer_get_cursor_in_pcm_frames(input_pDataBuffer input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:71815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71815) · [LMX adapter: audio.lm2:47651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47651)
@@ -2013,12 +2013,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47634)
+- [`audio.ma_resource_manager_data_buffer_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47634)
 
   **Call shape [`ma_resource_manager_data_buffer_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47634):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_resource_manager_data_buffer_get_data_format(input_pDataBuffer input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:71772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71772) · [LMX adapter: audio.lm2:47619](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47619)
@@ -2031,12 +2031,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47671)
+- [`audio.ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47671)
 
   **Call shape [`ma_resource_manager_data_buffer_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47671):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
+  audio.miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(input_pDataBuffer input_pLength)
   ```
 
   <a id="worked-capi_486b62bd6e9dc70e"></a>
@@ -2046,11 +2046,11 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   ```lm2
   ClipLength:
-      clip :@audio\miniaudio\ma_resource_manager_data_buffer
-      frames :@audio\miniaudio\ma_uint64
-      return: audio\miniaudio\ma_result
+      clip :@audio.miniaudio\ma_resource_manager_data_buffer
+      frames :@audio.miniaudio\ma_uint64
+      return: audio.miniaudio\ma_result
       run:
-          return: audio\miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(clip frames)
+          return: audio.miniaudio\ma_resource_manager_data_buffer_get_length_in_pcm_frames(clip frames)
   ```
 
   Status 0 means the output is ready. It contains 24,000 frames.
@@ -2065,12 +2065,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L47414)
+- [`audio.ma_resource_manager_data_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L47414)
 
   **Call shape [`ma_resource_manager_data_buffer_init`](../../docs/core_catalog/bindings/audio.lm2#L47414):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71513) · [LMX adapter: audio.lm2:47396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47396)
@@ -2083,12 +2083,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47909)
+- [`audio.ma_resource_manager_data_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47909)
 
   **Call shape [`ma_resource_manager_data_buffer_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47909):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_init_copy(input_pResourceManager input_pExistingDataBuffer input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71537) · [LMX adapter: audio.lm2:47896](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47896)
@@ -2101,14 +2101,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47987)
+- [`audio.ma_resource_manager_data_buffer_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47987)
 
   Data Buffers.
 
   **Call shape [`ma_resource_manager_data_buffer_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47987):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_init_ex(input_pResourceManager input_pConfig input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71508) · [LMX adapter: audio.lm2:47972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47972)
@@ -2121,12 +2121,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47569)
+- [`audio.ma_resource_manager_data_buffer_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47569)
 
   **Call shape [`ma_resource_manager_data_buffer_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47569):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71525) · [LMX adapter: audio.lm2:47551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47551)
@@ -2139,12 +2139,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50276)
+- [`audio.ma_resource_manager_data_buffer_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50276)
 
   **Call shape [`ma_resource_manager_data_buffer_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50276):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_is_looping(input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71885) · [LMX adapter: audio.lm2:50270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50270)
@@ -2157,12 +2157,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_result`](../../docs/core_catalog/bindings/audio.lm2#L50286)
+- [`audio.ma_resource_manager_data_buffer_result`](../../docs/core_catalog/bindings/audio.lm2#L50286)
 
   **Call shape [`ma_resource_manager_data_buffer_result`](../../docs/core_catalog/bindings/audio.lm2#L50286):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_result(input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71871) · [LMX adapter: audio.lm2:50280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50280)
@@ -2175,12 +2175,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47595)
+- [`audio.ma_resource_manager_data_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47595)
 
   **Call shape [`ma_resource_manager_data_buffer_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47595):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
+  audio.miniaudio\ma_resource_manager_data_buffer_seek_to_pcm_frame(input_pDataBuffer input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:71747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71747) · [LMX adapter: audio.lm2:47587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47587)
@@ -2193,12 +2193,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47582)
+- [`audio.ma_resource_manager_data_buffer_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47582)
 
   **Call shape [`ma_resource_manager_data_buffer_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47582):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
+  audio.miniaudio\ma_resource_manager_data_buffer_set_looping(input_pDataBuffer input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:71880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71880) · [LMX adapter: audio.lm2:47574](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47574)
@@ -2211,12 +2211,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51666)
+- [`audio.ma_resource_manager_data_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51666)
 
   **Call shape [`ma_resource_manager_data_buffer_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51666):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
+  audio.miniaudio\ma_resource_manager_data_buffer_uninit(input_pDataBuffer)
   ```
 
   **Implementation in header:** [miniaudio.h:71569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71569) · [LMX adapter: audio.lm2:51660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51660)
@@ -2229,12 +2229,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49705)
+- [`audio.ma_resource_manager_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49705)
 
   **Call shape [`ma_resource_manager_data_source_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49705):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_config_init()
+  audio.miniaudio\ma_resource_manager_data_source_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:70425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70425) · [LMX adapter: audio.lm2:49700](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49700)
@@ -2247,12 +2247,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47749)
+- [`audio.ma_resource_manager_data_source_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47749)
 
   **Call shape [`ma_resource_manager_data_source_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47749):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
+  audio.miniaudio\ma_resource_manager_data_source_get_available_frames(input_pDataSource input_pAvailableFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:73003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73003) · [LMX adapter: audio.lm2:47741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47741)
@@ -2265,12 +2265,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47761)
+- [`audio.ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47761)
 
   **Call shape [`ma_resource_manager_data_source_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47761):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
+  audio.miniaudio\ma_resource_manager_data_source_get_cursor_in_pcm_frames(input_pDataSource input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:72938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72938) · [LMX adapter: audio.lm2:47753](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47753)
@@ -2283,12 +2283,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47736)
+- [`audio.ma_resource_manager_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47736)
 
   **Call shape [`ma_resource_manager_data_source_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47736):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_resource_manager_data_source_get_data_format(input_pDataSource input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:72925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72925) · [LMX adapter: audio.lm2:47721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47721)
@@ -2301,12 +2301,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47773)
+- [`audio.ma_resource_manager_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47773)
 
   **Call shape [`ma_resource_manager_data_source_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47773):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
+  audio.miniaudio\ma_resource_manager_data_source_get_length_in_pcm_frames(input_pDataSource input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:72951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72951) · [LMX adapter: audio.lm2:47765](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47765)
@@ -2319,12 +2319,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L47368)
+- [`audio.ma_resource_manager_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L47368)
 
   **Call shape [`ma_resource_manager_data_source_init`](../../docs/core_catalog/bindings/audio.lm2#L47368):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_init(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72805) · [LMX adapter: audio.lm2:47350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47350)
@@ -2337,12 +2337,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47967)
+- [`audio.ma_resource_manager_data_source_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47967)
 
   **Call shape [`ma_resource_manager_data_source_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L47967):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_init_copy(input_pResourceManager input_pExistingDataSource input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72829](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72829) · [LMX adapter: audio.lm2:47954](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47954)
@@ -2355,14 +2355,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47949)
+- [`audio.ma_resource_manager_data_source_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47949)
 
   Data Sources.
 
   **Call shape [`ma_resource_manager_data_source_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47949):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_init_ex(input_pResourceManager input_pConfig input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72788) · [LMX adapter: audio.lm2:47934](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47934)
@@ -2375,12 +2375,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47523)
+- [`audio.ma_resource_manager_data_source_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47523)
 
   **Call shape [`ma_resource_manager_data_source_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47523):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_init_w(input_pResourceManager input_pName input_flags input_pNotifications input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72817](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72817) · [LMX adapter: audio.lm2:47505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47505)
@@ -2393,12 +2393,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50297)
+- [`audio.ma_resource_manager_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50297)
 
   **Call shape [`ma_resource_manager_data_source_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50297):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_is_looping(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72990) · [LMX adapter: audio.lm2:50291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50291)
@@ -2411,12 +2411,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_result`](../../docs/core_catalog/bindings/audio.lm2#L50307)
+- [`audio.ma_resource_manager_data_source_result`](../../docs/core_catalog/bindings/audio.lm2#L50307)
 
   **Call shape [`ma_resource_manager_data_source_result`](../../docs/core_catalog/bindings/audio.lm2#L50307):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_result(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72964) · [LMX adapter: audio.lm2:50301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50301)
@@ -2429,12 +2429,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47697)
+- [`audio.ma_resource_manager_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47697)
 
   **Call shape [`ma_resource_manager_data_source_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47697):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
+  audio.miniaudio\ma_resource_manager_data_source_seek_to_pcm_frame(input_pDataSource input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:72886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72886) · [LMX adapter: audio.lm2:47689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47689)
@@ -2447,12 +2447,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47684)
+- [`audio.ma_resource_manager_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47684)
 
   **Call shape [`ma_resource_manager_data_source_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47684):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
+  audio.miniaudio\ma_resource_manager_data_source_set_looping(input_pDataSource input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:72977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72977) · [LMX adapter: audio.lm2:47676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47676)
@@ -2465,12 +2465,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51677)
+- [`audio.ma_resource_manager_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51677)
 
   **Call shape [`ma_resource_manager_data_source_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51677):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
+  audio.miniaudio\ma_resource_manager_data_source_uninit(input_pDataSource)
   ```
 
   **Implementation in header:** [miniaudio.h:72854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72854) · [LMX adapter: audio.lm2:51671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51671)
@@ -2483,12 +2483,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47851)
+- [`audio.ma_resource_manager_data_stream_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47851)
 
   **Call shape [`ma_resource_manager_data_stream_get_available_frames`](../../docs/core_catalog/bindings/audio.lm2#L47851):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
+  audio.miniaudio\ma_resource_manager_data_stream_get_available_frames(input_pDataStream input_pAvailableFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:72730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72730) · [LMX adapter: audio.lm2:47843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47843)
@@ -2501,12 +2501,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47863)
+- [`audio.ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47863)
 
   **Call shape [`ma_resource_manager_data_stream_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47863):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
+  audio.miniaudio\ma_resource_manager_data_stream_get_cursor_in_pcm_frames(input_pDataStream input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:72640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72640) · [LMX adapter: audio.lm2:47855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47855)
@@ -2519,12 +2519,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47838)
+- [`audio.ma_resource_manager_data_stream_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47838)
 
   **Call shape [`ma_resource_manager_data_stream_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L47838):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_resource_manager_data_stream_get_data_format(input_pDataStream input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:72604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72604) · [LMX adapter: audio.lm2:47823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47823)
@@ -2537,12 +2537,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47875)
+- [`audio.ma_resource_manager_data_stream_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47875)
 
   **Call shape [`ma_resource_manager_data_stream_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L47875):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
+  audio.miniaudio\ma_resource_manager_data_stream_get_length_in_pcm_frames(input_pDataStream input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:72672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72672) · [LMX adapter: audio.lm2:47867](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47867)
@@ -2555,12 +2555,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_init`](../../docs/core_catalog/bindings/audio.lm2#L47391)
+- [`audio.ma_resource_manager_data_stream_init`](../../docs/core_catalog/bindings/audio.lm2#L47391)
 
   **Call shape [`ma_resource_manager_data_stream_init`](../../docs/core_catalog/bindings/audio.lm2#L47391):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_init(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72239) · [LMX adapter: audio.lm2:47373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47373)
@@ -2573,14 +2573,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47929)
+- [`audio.ma_resource_manager_data_stream_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47929)
 
   Data Streams.
 
   **Call shape [`ma_resource_manager_data_stream_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L47929):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_init_ex(input_pResourceManager input_pConfig input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72102) · [LMX adapter: audio.lm2:47914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47914)
@@ -2593,12 +2593,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47546)
+- [`audio.ma_resource_manager_data_stream_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47546)
 
   **Call shape [`ma_resource_manager_data_stream_init_w`](../../docs/core_catalog/bindings/audio.lm2#L47546):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_init_w(input_pResourceManager input_pFilePath input_flags input_pNotifications input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72251) · [LMX adapter: audio.lm2:47528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47528)
@@ -2611,12 +2611,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50319)
+- [`audio.ma_resource_manager_data_stream_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50319)
 
   **Call shape [`ma_resource_manager_data_stream_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50319):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_is_looping(input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72721) · [LMX adapter: audio.lm2:50312](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50312)
@@ -2629,12 +2629,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_result`](../../docs/core_catalog/bindings/audio.lm2#L50330)
+- [`audio.ma_resource_manager_data_stream_result`](../../docs/core_catalog/bindings/audio.lm2#L50330)
 
   **Call shape [`ma_resource_manager_data_stream_result`](../../docs/core_catalog/bindings/audio.lm2#L50330):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_result(input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72707) · [LMX adapter: audio.lm2:50323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50323)
@@ -2647,12 +2647,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47799)
+- [`audio.ma_resource_manager_data_stream_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47799)
 
   **Call shape [`ma_resource_manager_data_stream_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L47799):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
+  audio.miniaudio\ma_resource_manager_data_stream_seek_to_pcm_frame(input_pDataStream input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:72548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72548) · [LMX adapter: audio.lm2:47791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47791)
@@ -2665,12 +2665,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47786)
+- [`audio.ma_resource_manager_data_stream_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47786)
 
   **Call shape [`ma_resource_manager_data_stream_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L47786):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
+  audio.miniaudio\ma_resource_manager_data_stream_set_looping(input_pDataStream input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:72716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72716) · [LMX adapter: audio.lm2:47778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47778)
@@ -2683,12 +2683,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_data_stream_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51688)
+- [`audio.ma_resource_manager_data_stream_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51688)
 
   **Call shape [`ma_resource_manager_data_stream_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51688):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
+  audio.miniaudio\ma_resource_manager_data_stream_uninit(input_pDataStream)
   ```
 
   **Implementation in header:** [miniaudio.h:72263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72263) · [LMX adapter: audio.lm2:51682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51682)
@@ -2701,12 +2701,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51645)
+- [`audio.ma_resource_manager_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51645)
 
   **Call shape [`ma_resource_manager_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51645):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_get_log(input_pResourceManager)
+  audio.miniaudio\ma_resource_manager_get_log(input_pResourceManager)
   ```
 
   **Implementation in header:** [miniaudio.h:70414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70414) · [LMX adapter: audio.lm2:51638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51638)
@@ -2719,14 +2719,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_init`](../../docs/core_catalog/bindings/audio.lm2#L43373)
+- [`audio.ma_resource_manager_init`](../../docs/core_catalog/bindings/audio.lm2#L43373)
 
   Init.
 
   **Call shape [`ma_resource_manager_init`](../../docs/core_catalog/bindings/audio.lm2#L43373):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
+  audio.miniaudio\ma_resource_manager_init(input_pConfig input_pResourceManager)
   ```
 
   **Implementation in header:** [miniaudio.h:70211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70211) · [LMX adapter: audio.lm2:43361](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43361)
@@ -2739,12 +2739,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_next_job`](../../docs/core_catalog/bindings/audio.lm2#L48002)
+- [`audio.ma_resource_manager_next_job`](../../docs/core_catalog/bindings/audio.lm2#L48002)
 
   **Call shape [`ma_resource_manager_next_job`](../../docs/core_catalog/bindings/audio.lm2#L48002):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
+  audio.miniaudio\ma_resource_manager_next_job(input_pResourceManager input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:73038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73038) · [LMX adapter: audio.lm2:47992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47992)
@@ -2757,12 +2757,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_pipeline_notifications_init`](../../docs/core_catalog/bindings/audio.lm2#L49713)
+- [`audio.ma_resource_manager_pipeline_notifications_init`](../../docs/core_catalog/bindings/audio.lm2#L49713)
 
   **Call shape [`ma_resource_manager_pipeline_notifications_init`](../../docs/core_catalog/bindings/audio.lm2#L49713):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_pipeline_notifications_init()
+  audio.miniaudio\ma_resource_manager_pipeline_notifications_init()
   ```
 
   **Implementation in header:** [miniaudio.h:69537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-69537) · [LMX adapter: audio.lm2:49708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49708)
@@ -2775,14 +2775,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_post_job`](../../docs/core_catalog/bindings/audio.lm2#L47891)
+- [`audio.ma_resource_manager_post_job`](../../docs/core_catalog/bindings/audio.lm2#L47891)
 
   Job management.
 
   **Call shape [`ma_resource_manager_post_job`](../../docs/core_catalog/bindings/audio.lm2#L47891):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
+  audio.miniaudio\ma_resource_manager_post_job(input_pResourceManager input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:73023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73023) · [LMX adapter: audio.lm2:47880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47880)
@@ -2795,14 +2795,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_post_job_quit`](../../docs/core_catalog/bindings/audio.lm2#L51625)
+- [`audio.ma_resource_manager_post_job_quit`](../../docs/core_catalog/bindings/audio.lm2#L51625)
 
   Helper for posting a quit job.
 
   **Call shape [`ma_resource_manager_post_job_quit`](../../docs/core_catalog/bindings/audio.lm2#L51625):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
+  audio.miniaudio\ma_resource_manager_post_job_quit(input_pResourceManager)
   ```
 
   **Implementation in header:** [miniaudio.h:73032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73032) · [LMX adapter: audio.lm2:51617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51617)
@@ -2815,14 +2815,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_process_job`](../../docs/core_catalog/bindings/audio.lm2#L48012)
+- [`audio.ma_resource_manager_process_job`](../../docs/core_catalog/bindings/audio.lm2#L48012)
 
   DEPRECATED. Use ma_job_process(). Will be removed in version 0.12.
 
   **Call shape [`ma_resource_manager_process_job`](../../docs/core_catalog/bindings/audio.lm2#L48012):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
+  audio.miniaudio\ma_resource_manager_process_job(input_pResourceManager input_pJob)
   ```
 
   **Implementation in header:** [miniaudio.h:73652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73652) · [LMX adapter: audio.lm2:47992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47992)
@@ -2835,14 +2835,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_process_next_job`](../../docs/core_catalog/bindings/audio.lm2#L51634)
+- [`audio.ma_resource_manager_process_next_job`](../../docs/core_catalog/bindings/audio.lm2#L51634)
 
   Returns MA_CANCELLED if a MA_JOB_TYPE_QUIT job is found. In non-blocking mode, returns MA_NO_DATA_AVAILABLE if no jobs are available.
 
   **Call shape [`ma_resource_manager_process_next_job`](../../docs/core_catalog/bindings/audio.lm2#L51634):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
+  audio.miniaudio\ma_resource_manager_process_next_job(input_pResourceManager)
   ```
 
   **Implementation in header:** [miniaudio.h:73661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-73661) · [LMX adapter: audio.lm2:51617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51617)
@@ -2855,14 +2855,14 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_file`](../../docs/core_catalog/bindings/audio.lm2#L47345)
+- [`audio.ma_resource_manager_register_file`](../../docs/core_catalog/bindings/audio.lm2#L47345)
 
   Registration.
 
   **Call shape [`ma_resource_manager_register_file`](../../docs/core_catalog/bindings/audio.lm2#L47345):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
+  audio.miniaudio\ma_resource_manager_register_file(input_pResourceManager input_pFilePath input_flags)
   ```
 
   **Implementation in header:** [miniaudio.h:71945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71945) · [LMX adapter: audio.lm2:47332](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47332)
@@ -2875,12 +2875,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_register_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47500)
+- [`audio.ma_resource_manager_register_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47500)
 
   **Call shape [`ma_resource_manager_register_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47500):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
+  audio.miniaudio\ma_resource_manager_register_file_w(input_pResourceManager input_pFilePath input_flags)
   ```
 
   **Implementation in header:** [miniaudio.h:71950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-71950) · [LMX adapter: audio.lm2:47488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47488)
@@ -2893,12 +2893,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51655)
+- [`audio.ma_resource_manager_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51655)
 
   **Call shape [`ma_resource_manager_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51655):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_uninit(input_pResourceManager)
+  audio.miniaudio\ma_resource_manager_uninit(input_pResourceManager)
   ```
 
   **Implementation in header:** [miniaudio.h:70359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-70359) · [LMX adapter: audio.lm2:51649](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51649)
@@ -2911,12 +2911,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_unregister_data`](../../docs/core_catalog/bindings/audio.lm2#L47283)
+- [`audio.ma_resource_manager_unregister_data`](../../docs/core_catalog/bindings/audio.lm2#L47283)
 
   **Call shape [`ma_resource_manager_unregister_data`](../../docs/core_catalog/bindings/audio.lm2#L47283):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
+  audio.miniaudio\ma_resource_manager_unregister_data(input_pResourceManager input_pName)
   ```
 
   **Implementation in header:** [miniaudio.h:72016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72016) · [LMX adapter: audio.lm2:47274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47274)
@@ -2929,12 +2929,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_unregister_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47441)
+- [`audio.ma_resource_manager_unregister_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47441)
 
   **Call shape [`ma_resource_manager_unregister_data_w`](../../docs/core_catalog/bindings/audio.lm2#L47441):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
+  audio.miniaudio\ma_resource_manager_unregister_data_w(input_pResourceManager input_pName)
   ```
 
   **Implementation in header:** [miniaudio.h:72021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72021) · [LMX adapter: audio.lm2:47432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47432)
@@ -2947,12 +2947,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_unregister_file`](../../docs/core_catalog/bindings/audio.lm2#L47270)
+- [`audio.ma_resource_manager_unregister_file`](../../docs/core_catalog/bindings/audio.lm2#L47270)
 
   **Call shape [`ma_resource_manager_unregister_file`](../../docs/core_catalog/bindings/audio.lm2#L47270):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
+  audio.miniaudio\ma_resource_manager_unregister_file(input_pResourceManager input_pFilePath)
   ```
 
   **Implementation in header:** [miniaudio.h:72006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72006) · [LMX adapter: audio.lm2:47261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47261)
@@ -2965,12 +2965,12 @@ A data source exposes PCM through a common read and seek interface. An audio buf
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_resource_manager_unregister_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47428)
+- [`audio.ma_resource_manager_unregister_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47428)
 
   **Call shape [`ma_resource_manager_unregister_file_w`](../../docs/core_catalog/bindings/audio.lm2#L47428):**
 
   ```lm2
-  audio\miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
+  audio.miniaudio\ma_resource_manager_unregister_file_w(input_pResourceManager input_pFilePath)
   ```
 
   **Implementation in header:** [miniaudio.h:72011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-72011) · [LMX adapter: audio.lm2:47419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-47419)

@@ -43,7 +43,7 @@ Red:
 | `colors`, `firstcolor`, `ncolors` | Color array, first modified index and number of colors to write. |
 | `r`, `g`, `b`, `a` | A color or its components. Separate channels and packed colors use the representation specified by the method signature. |
 
-- [`image\CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903)
+- [`image.CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903)
 
   Create a palette structure with the specified number of color entries.
 
@@ -54,7 +54,7 @@ Red:
   **Call shape [`SDL_CreatePalette`](../../docs/core_catalog/bindings/image.lm2#L71903):**
 
   ```lm2
-  image\sdl\CreatePalette(input_ncolors)
+  image.sdl\CreatePalette(input_ncolors)
   ```
 
   <details>
@@ -82,7 +82,7 @@ Red:
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116)
+- [`image.CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116)
 
   Create a palette and associate it with a surface.
 
@@ -93,7 +93,7 @@ Red:
   **Call shape [`SDL_CreateSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73116):**
 
   ```lm2
-  image\sdl\CreateSurfacePalette(input_surface)
+  image.sdl\CreateSurfacePalette(input_surface)
   ```
 
   <details>
@@ -132,14 +132,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026)
+- [`image.DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026)
 
   Free a palette created with SDL_CreatePalette().
 
   **Call shape [`SDL_DestroyPalette`](../../docs/core_catalog/bindings/image.lm2#L73026):**
 
   ```lm2
-  image\sdl\DestroyPalette(input_palette)
+  image.sdl\DestroyPalette(input_palette)
   ```
 
   <details>
@@ -164,7 +164,7 @@ Red:
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123)
+- [`image.GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123)
 
   Get the palette used by a surface.
 
@@ -174,7 +174,7 @@ Red:
   **Call shape [`SDL_GetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L73123):**
 
   ```lm2
-  image\sdl\GetSurfacePalette(input_surface)
+  image.sdl\GetSurfacePalette(input_surface)
   ```
 
   <details>
@@ -198,7 +198,7 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146)
+- [`image.SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146)
 
   Set a range of colors in a palette.
 
@@ -208,7 +208,7 @@ Red:
   **Call shape [`SDL_SetPaletteColors`](../../docs/core_catalog/bindings/image.lm2#L72146):**
 
   ```lm2
-  image\sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
+  image.sdl\SetPaletteColors(input_palette input_colors input_firstcolor input_ncolors)
   ```
 
   <details>
@@ -231,7 +231,7 @@ Red:
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537)
+- [`image.SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537)
 
   Set the palette used by a surface.
 
@@ -241,7 +241,7 @@ Red:
   **Call shape [`SDL_SetSurfacePalette`](../../docs/core_catalog/bindings/image.lm2#L72537):**
 
   ```lm2
-  image\sdl\SetSurfacePalette(input_surface input_palette)
+  image.sdl\SetSurfacePalette(input_surface input_palette)
   ```
 
   <a id="worked-capi_eaf1c6c6cb2a0346"></a>
@@ -251,7 +251,7 @@ Red:
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\SetSurfacePalette(surface palette)
+  flag :native_bool image.sdl\SetSurfacePalette(surface palette)
   if: flag
       matches += 1
   ```
@@ -286,14 +286,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423)
+- [`image.cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423)
 
   converts paletted image into a standard RGBA image call free on cp_image_t::pix when done
 
   **Call shape [`cp_depallete_indexed_image`](../../docs/core_catalog/bindings/image.lm2#L2423):**
 
   ```lm2
-  image\cute_png\cp_depallete_indexed_image(input_img)
+  image.cute_png\cp_depallete_indexed_image(input_img)
   ```
 
   **Implementation in header:** [cute_png.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1551) · [LMX adapter: image.lm2:2417](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2417)
@@ -306,14 +306,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672)
+- [`image.lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672)
 
   only returns true if there is a palette and there is a value in the palette with alpha < 255. Loops through the palette to check this.
 
   **Call shape [`lodepng_has_palette_alpha`](../../docs/core_catalog/bindings/image.lm2#L69672):**
 
   ```lm2
-  image\lodepng\lodepng_has_palette_alpha(input_info)
+  image.lodepng\lodepng_has_palette_alpha(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3071](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3071)
@@ -326,14 +326,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690)
+- [`image.lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690)
 
   has it got a palette? (only colortype 3)
 
   **Call shape [`lodepng_is_palette_type`](../../docs/core_catalog/bindings/image.lm2#L69690):**
 
   ```lm2
-  image\lodepng\lodepng_is_palette_type(input_info)
+  image.lodepng\lodepng_is_palette_type(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3067)
@@ -346,14 +346,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992)
+- [`image.lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992)
 
   add 1 color to the palette
 
   **Call shape [`lodepng_palette_add`](../../docs/core_catalog/bindings/image.lm2#L68992):**
 
   ```lm2
-  image\lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
+  image.lodepng\lodepng_palette_add(input_info input_r input_g input_b input_a)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3033)
@@ -366,12 +366,12 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537)
+- [`image.lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537)
 
   **Call shape [`lodepng_palette_clear`](../../docs/core_catalog/bindings/image.lm2#L69537):**
 
   ```lm2
-  image\lodepng\lodepng_palette_clear(input_info)
+  image.lodepng\lodepng_palette_clear(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3027)
@@ -396,7 +396,7 @@ Red:
 | `info`, `color`, `source`, `dest` | Color-mode description; source/dest select the source and destination descriptions when copying. |
 | `w`, `h` | Width and height in pixels. A conversion specifies its input and output dimensions separately. |
 
-- [`image\GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922)
+- [`image.GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922)
 
   Convert one of the enumerated pixel formats to a bpp value and RGBA masks.
 
@@ -406,7 +406,7 @@ Red:
   **Call shape [`SDL_GetMasksForPixelFormat`](../../docs/core_catalog/bindings/image.lm2#L71922):**
 
   ```lm2
-  image\sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
+  image.sdl\GetMasksForPixelFormat(input_format input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   <details>
@@ -430,7 +430,7 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864)
+- [`image.GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864)
 
   Create an SDL_PixelFormatDetails structure corresponding to a pixel format.
 
@@ -440,7 +440,7 @@ Red:
   **Call shape [`SDL_GetPixelFormatDetails`](../../docs/core_catalog/bindings/image.lm2#L71864):**
 
   ```lm2
-  image\sdl\GetPixelFormatDetails(input_format)
+  image.sdl\GetPixelFormatDetails(input_format)
   ```
 
   <details>
@@ -466,7 +466,7 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977)
+- [`image.GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977)
 
   Convert a bpp value and RGBA masks to an enumerated pixel format.
 
@@ -476,7 +476,7 @@ Red:
   **Call shape [`SDL_GetPixelFormatForMasks`](../../docs/core_catalog/bindings/image.lm2#L71977):**
 
   ```lm2
-  image\sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
+  image.sdl\GetPixelFormatForMasks(input_bpp input_Rmask input_Gmask input_Bmask input_Amask)
   ```
 
   <details>
@@ -503,7 +503,7 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852)
+- [`image.GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852)
 
   Get the human readable name of a pixel format.
 
@@ -513,7 +513,7 @@ Red:
   **Call shape [`SDL_GetPixelFormatName`](../../docs/core_catalog/bindings/image.lm2#L71852):**
 
   ```lm2
-  image\sdl\GetPixelFormatName(input_format)
+  image.sdl\GetPixelFormatName(input_format)
   ```
 
   <a id="worked-capi_008137ac04619b58"></a>
@@ -525,8 +525,8 @@ Red:
   PixelLabel:
       return: const: @char
       run:
-          format :image\sdl\SDL_PixelFormat 0x17101803
-          return: image\sdl\GetPixelFormatName(format)
+          format :image.sdl\SDL_PixelFormat 0x17101803
+          return: image.sdl\GetPixelFormatName(format)
   ```
 
   The result is SDL_PIXELFORMAT_RGB24. This format has no alpha channel.
@@ -550,12 +550,12 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526)
+- [`image.lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526)
 
   **Call shape [`lodepng_color_mode_cleanup`](../../docs/core_catalog/bindings/image.lm2#L69526):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_cleanup(input_info)
+  image.lodepng\lodepng_color_mode_cleanup(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2979)
@@ -568,14 +568,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976)
+- [`image.lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976)
 
   return value is error code (0 means no error)
 
   **Call shape [`lodepng_color_mode_copy`](../../docs/core_catalog/bindings/image.lm2#L68976):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_copy(input_dest input_source)
+  image.lodepng\lodepng_color_mode_copy(input_dest input_source)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2983)
@@ -588,14 +588,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532)
+- [`image.lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532)
 
   init, cleanup and copy functions to use with this struct
 
   **Call shape [`lodepng_color_mode_init`](../../docs/core_catalog/bindings/image.lm2#L69532):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_init(input_info)
+  image.lodepng\lodepng_color_mode_init(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2952)
@@ -608,14 +608,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849)
+- [`image.lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849)
 
   Makes a temporary LodePNGColorMode that does not need cleanup (no palette)
 
   **Call shape [`lodepng_color_mode_make`](../../docs/core_catalog/bindings/image.lm2#L68849):**
 
   ```lm2
-  image\lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
+  image.lodepng\lodepng_color_mode_make(input_colortype input_bitdepth)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2994)
@@ -628,14 +628,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658)
+- [`image.lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658)
 
   get the total amount of bits per pixel, based on colortype and bitdepth in the struct
 
   **Call shape [`lodepng_get_bpp`](../../docs/core_catalog/bindings/image.lm2#L69658):**
 
   ```lm2
-  image\lodepng\lodepng_get_bpp(input_info)
+  image.lodepng\lodepng_get_bpp(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3051)
@@ -648,14 +648,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665)
+- [`image.lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665)
 
   get the amount of color channels used, based on colortype in the struct. If a palette is used, it counts as 1 channel.
 
   **Call shape [`lodepng_get_channels`](../../docs/core_catalog/bindings/image.lm2#L69665):**
 
   ```lm2
-  image\lodepng\lodepng_get_channels(input_info)
+  image.lodepng\lodepng_get_channels(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3055)
@@ -668,14 +668,14 @@ Red:
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517)
+- [`image.lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517)
 
   Returns the byte size of a raw image buffer with given width, height and color mode
 
   **Call shape [`lodepng_get_raw_size`](../../docs/core_catalog/bindings/image.lm2#L69517):**
 
   ```lm2
-  image\lodepng\lodepng_get_raw_size(input_w input_h input_color)
+  image.lodepng\lodepng_get_raw_size(input_w input_h input_color)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3091)
@@ -695,10 +695,10 @@ Set up RGBA colour mode with 8 bits for each of the four colour and opacity chan
 
 ```lm2
 PixelBits:
-    const: colorMode :@image\lodepng\LodePNGColorMode
+    const: colorMode :@image.lodepng\LodePNGColorMode
     return: uint
     run:
-        return: image\lodepng\lodepng_get_bpp(colorMode)
+        return: image.lodepng\lodepng_get_bpp(colorMode)
 ```
 
 A pixel requires 32 bits, or four bytes before compression.
@@ -728,7 +728,7 @@ A pixel requires 32 bits, or four bytes before compression.
 | `rawSize`, `r_ptr`, `g_ptr`, `b_ptr`, `y_ptr`, `u_ptr`, `v_ptr`, `rgb_stride`, `rgb_step`, `y_stride`, `u_stride`, `v_stride`, `bufferlen` | Input and output storage. RGB/YUV planes are separate; stride is row spacing and rgb_step is spacing between consecutive samples of one channel. |
 | `pixelvalue`, `palette`, `gamma`, `linear`, `flag_true_if_should_convert` | Packed pixel and palette for component extraction, or conversion coefficients and an enable flag. |
 
-- [`image\ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051)
+- [`image.ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051)
 
   Copy a block of pixels of one format to another format.
 
@@ -738,7 +738,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_ConvertPixels`](../../docs/core_catalog/bindings/image.lm2#L72051):**
 
   ```lm2
-  image\sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
+  image.sdl\ConvertPixels(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch)
   ```
 
   <details>
@@ -764,7 +764,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026)
+- [`image.ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026)
 
   Copy a block of pixels of one format and colorspace to another format and colorspace.
 
@@ -774,7 +774,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_ConvertPixelsAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72026):**
 
   ```lm2
-  image\sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
+  image.sdl\ConvertPixelsAndColorspace(input_width input_height input_src_format input_src_colorspace input_src_properties input_src input_src_pitch input_dst_format input_dst_colorspace input_dst_properties input_dst input_dst_pitch)
   ```
 
   <details>
@@ -800,7 +800,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203)
+- [`image.ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203)
 
   Copy an existing surface to a new surface of the specified format.
 
@@ -810,7 +810,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_ConvertSurface`](../../docs/core_catalog/bindings/image.lm2#L72203):**
 
   ```lm2
-  image\sdl\ConvertSurface(input_surface input_format)
+  image.sdl\ConvertSurface(input_surface input_format)
   ```
 
   <details>
@@ -847,7 +847,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224)
+- [`image.ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224)
 
   Copy an existing surface to a new surface of the specified format and colorspace.
 
@@ -857,7 +857,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_ConvertSurfaceAndColorspace`](../../docs/core_catalog/bindings/image.lm2#L72224):**
 
   ```lm2
-  image\sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
+  image.sdl\ConvertSurfaceAndColorspace(input_surface input_format input_palette input_colorspace input_props)
   ```
 
   <details>
@@ -890,14 +890,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959)
+- [`image.GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959)
 
   Get RGB values from a pixel in the specified format.
 
   **Call shape [`SDL_GetRGB`](../../docs/core_catalog/bindings/image.lm2#L71959):**
 
   ```lm2
-  image\sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
+  image.sdl\GetRGB(input_pixelvalue input_format input_palette input_r input_g input_b)
   ```
 
   <details>
@@ -930,14 +930,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941)
+- [`image.GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941)
 
   Get RGBA values from a pixel in the specified format.
 
   **Call shape [`SDL_GetRGBA`](../../docs/core_catalog/bindings/image.lm2#L71941):**
 
   ```lm2
-  image\sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
+  image.sdl\GetRGBA(input_pixelvalue input_format input_palette input_r input_g input_b input_a)
   ```
 
   <details>
@@ -973,7 +973,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579)
+- [`image.GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579)
 
   Get the additional alpha value used in blit operations.
 
@@ -983,7 +983,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_GetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72579):**
 
   ```lm2
-  image\sdl\GetSurfaceAlphaMod(input_surface input_alpha)
+  image.sdl\GetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   <details>
@@ -1008,7 +1008,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912)
+- [`image.MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912)
 
   Map an RGB triple to an opaque pixel value for a given pixel format.
 
@@ -1017,7 +1017,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_MapRGB`](../../docs/core_catalog/bindings/image.lm2#L72912):**
 
   ```lm2
-  image\sdl\MapRGB(input_format input_palette input_r input_g input_b)
+  image.sdl\MapRGB(input_format input_palette input_r input_g input_b)
   ```
 
   <details>
@@ -1062,7 +1062,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931)
+- [`image.MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931)
 
   Map an RGBA quadruple to a pixel value for a given pixel format.
 
@@ -1071,7 +1071,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_MapRGBA`](../../docs/core_catalog/bindings/image.lm2#L72931):**
 
   ```lm2
-  image\sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
+  image.sdl\MapRGBA(input_format input_palette input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1116,7 +1116,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254)
+- [`image.MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254)
 
   Map an RGB triple to an opaque pixel value for a surface.
 
@@ -1125,7 +1125,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_MapSurfaceRGB`](../../docs/core_catalog/bindings/image.lm2#L72254):**
 
   ```lm2
-  image\sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
+  image.sdl\MapSurfaceRGB(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1165,7 +1165,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286)
+- [`image.MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286)
 
   Map an RGBA quadruple to a pixel value for a surface.
 
@@ -1174,7 +1174,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_MapSurfaceRGBA`](../../docs/core_catalog/bindings/image.lm2#L72286):**
 
   ```lm2
-  image\sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
+  image.sdl\MapSurfaceRGBA(input_surface input_r input_g input_b input_a)
   ```
 
   <details>
@@ -1214,7 +1214,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079)
+- [`image.PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079)
 
   Premultiply the alpha on a block of pixels.
 
@@ -1224,7 +1224,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_PremultiplyAlpha`](../../docs/core_catalog/bindings/image.lm2#L72079):**
 
   ```lm2
-  image\sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
+  image.sdl\PremultiplyAlpha(input_width input_height input_src_format input_src input_src_pitch input_dst_format input_dst input_dst_pitch input_linear)
   ```
 
   <details>
@@ -1250,7 +1250,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468)
+- [`image.PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468)
 
   Premultiply the alpha in a surface.
 
@@ -1260,7 +1260,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_PremultiplySurfaceAlpha`](../../docs/core_catalog/bindings/image.lm2#L72468):**
 
   ```lm2
-  image\sdl\PremultiplySurfaceAlpha(input_surface input_linear)
+  image.sdl\PremultiplySurfaceAlpha(input_surface input_linear)
   ```
 
   <details>
@@ -1285,7 +1285,7 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238)
+- [`image.SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238)
 
   Set an additional alpha value used in blit operations.
 
@@ -1295,7 +1295,7 @@ A pixel requires 32 bits, or four bytes before compression.
   **Call shape [`SDL_SetSurfaceAlphaMod`](../../docs/core_catalog/bindings/image.lm2#L72238):**
 
   ```lm2
-  image\sdl\SetSurfaceAlphaMod(input_surface input_alpha)
+  image.sdl\SetSurfaceAlphaMod(input_surface input_alpha)
   ```
 
   <details>
@@ -1326,14 +1326,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373)
+- [`image.SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373)
 
   Fills in 'matrix' for the given YUVColorSpace.
 
   **Call shape [`SharpYuvComputeConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L67373):**
 
   ```lm2
-  image\libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
+  image.libwebp\SharpYuvComputeConversionMatrix(input_yuv_color_space input_matrix)
   ```
 
   **C implementation:** [sharpyuv_csp.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv_csp.c&lang=en#line-22)
@@ -1346,14 +1346,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734)
+- [`image.SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734)
 
   Converts RGB to YUV420 using a downsampling algorithm that minimizes artefacts caused by chroma subsampling.
 
   **Call shape [`SharpYuvConvert`](../../docs/core_catalog/bindings/image.lm2#L66734):**
 
   ```lm2
-  image\libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
+  image.libwebp\SharpYuvConvert(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_yuv_matrix)
   ```
 
   <details>
@@ -1375,12 +1375,12 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770)
+- [`image.SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770)
 
   **Call shape [`SharpYuvConvertWithOptions`](../../docs/core_catalog/bindings/image.lm2#L66770):**
 
   ```lm2
-  image\libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
+  image.libwebp\SharpYuvConvertWithOptions(input_r_ptr input_g_ptr input_b_ptr input_rgb_step input_rgb_stride input_rgb_bit_depth input_y_ptr input_y_stride input_u_ptr input_u_stride input_v_ptr input_v_stride input_yuv_bit_depth input_width input_height input_options)
   ```
 
   **C implementation:** [sharpyuv.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-510)
@@ -1393,14 +1393,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187)
+- [`image.SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187)
 
   Returns a pointer to a matrix for one of the predefined colorspaces.
 
   **Call shape [`SharpYuvGetConversionMatrix`](../../docs/core_catalog/bindings/image.lm2#L66187):**
 
   ```lm2
-  image\libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
+  image.libwebp\SharpYuvGetConversionMatrix(input_matrix_type)
   ```
 
   <a id="worked-capi_5306b2a0a522c21d"></a>
@@ -1409,7 +1409,7 @@ A pixel requires 32 bits, or four bytes before compression.
   Save the address returned by `SharpYuvGetConversionMatrix` and check it before accessing the data.
 
   ```lm2
-  const: address :@image\libwebp\SharpYuvConversionMatrix image\libwebp\SharpYuvGetConversionMatrix(matrix_type)
+  const: address :@image.libwebp\SharpYuvConversionMatrix image.libwebp\SharpYuvGetConversionMatrix(matrix_type)
   hasAddress :int (address != 0)
   ```
 
@@ -1425,14 +1425,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947)
+- [`image.SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947)
 
   Returns the library's version number, packed in hexadecimal. See SHARPYUV_VERSION.
 
   **Call shape [`SharpYuvGetVersion`](../../docs/core_catalog/bindings/image.lm2#L67947):**
 
   ```lm2
-  image\libwebp\SharpYuvGetVersion()
+  image.libwebp\SharpYuvGetVersion()
   ```
 
   **C implementation:** [sharpyuv.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-29)
@@ -1445,14 +1445,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389)
+- [`image.SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389)
 
   Should always be called, to initialize a fresh SharpYuvOptions structure before modification. SharpYuvOptionsInit() must have succeeded before using the 'options' object.
 
   **Call shape [`SharpYuvOptionsInit`](../../docs/core_catalog/bindings/image.lm2#L67389):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
+  image.libwebp\SharpYuvOptionsInit(input_yuv_matrix input_options)
   ```
 
   **Implementation in header:** [sharpyuv.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.h&lang=en#line-163) · [LMX adapter: image.lm2:67378](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-67378)
@@ -1465,14 +1465,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405)
+- [`image.SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405)
 
   Internal, version-checked, entry point
 
   **Call shape [`SharpYuvOptionsInitInternal`](../../docs/core_catalog/bindings/image.lm2#L67405):**
 
   ```lm2
-  image\libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
+  image.libwebp\SharpYuvOptionsInitInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sharpyuv.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsharpyuv%2Fsharpyuv.c&lang=en#line-495)
@@ -1485,14 +1485,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412)
+- [`image.cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412)
 
   Pre-process the pixels to transform the image data to a premultiplied alpha format. Resource: http://www.essentialmath.com/GDC2015/VanVerth_Jim_DoingMathwRGB.pdf
 
   **Call shape [`cp_premultiply`](../../docs/core_catalog/bindings/image.lm2#L2412):**
 
   ```lm2
-  image\cute_png\cp_premultiply(input_img)
+  image.cute_png\cp_premultiply(input_img)
   ```
 
   **Implementation in header:** [cute_png.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_png.h&lang=en#line-1654) · [LMX adapter: image.lm2:2396](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-2396)
@@ -1505,14 +1505,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652)
+- [`image.lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652)
 
   Check if the given color info indicates the possibility of having non-opaque pixels in the PNG image. Returns true if the image can have translucent or invisible pixels (it still be opaque if it doesn't use such pixels). Returns false if the image can only have opaque pixels. In detail, it returns true only if it's a color type with alpha, or has a palette with non-opaque values, or if "key_defined" is true.
 
   **Call shape [`lodepng_can_have_alpha`](../../docs/core_catalog/bindings/image.lm2#L69652):**
 
   ```lm2
-  image\lodepng\lodepng_can_have_alpha(input_info)
+  image.lodepng\lodepng_can_have_alpha(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3079)
@@ -1525,14 +1525,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452)
+- [`image.lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452)
 
   Converts raw buffer from one color type to another color type, based on LodePNGColorMode structs to describe the input and output color type.
 
   **Call shape [`lodepng_convert`](../../docs/core_catalog/bindings/image.lm2#L69452):**
 
   ```lm2
-  image\lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
+  image.lodepng\lodepng_convert(input_out input_in input_mode_out input_mode_in input_w input_h)
   ```
 
   <details>
@@ -1552,14 +1552,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678)
+- [`image.lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678)
 
   has it got an alpha channel? (only colortype 2 or 6)
 
   **Call shape [`lodepng_is_alpha_type`](../../docs/core_catalog/bindings/image.lm2#L69678):**
 
   ```lm2
-  image\lodepng\lodepng_is_alpha_type(input_info)
+  image.lodepng\lodepng_is_alpha_type(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3063)
@@ -1572,14 +1572,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923)
+- [`image.stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923)
 
   indicate whether we should process iphone images back to canonical format, or just pass them through "as-is"
 
   **Call shape [`stbi_convert_iphone_png_to_rgb`](../../docs/core_catalog/bindings/image.lm2#L73923):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
+  image.stb\stbi_convert_iphone_png_to_rgb(input_flag_true_if_should_convert)
   ```
 
   **Implementation in header:** [stb_image.h:5082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5082) · [LMX adapter: image.lm2:73918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73918)
@@ -1592,12 +1592,12 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884)
+- [`image.stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884)
 
   **Call shape [`stbi_convert_wchar_to_utf8`](../../docs/core_catalog/bindings/image.lm2#L74884):**
 
   ```lm2
-  image\stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
+  image.stb\stbi_convert_wchar_to_utf8(input_buffer input_bufferlen input_input)
   ```
 
   **Implementation in header:** [stb_image.h:1389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1389) · [LMX adapter: image.lm2:74875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-74875)
@@ -1610,12 +1610,12 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895)
+- [`image.stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895)
 
   **Call shape [`stbi_hdr_to_ldr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73895):**
 
   ```lm2
-  image\stb\stbi_hdr_to_ldr_gamma(input_gamma)
+  image.stb\stbi_hdr_to_ldr_gamma(input_gamma)
   ```
 
   **Implementation in header:** [stb_image.h:1644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1644) · [LMX adapter: image.lm2:73891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73891)
@@ -1628,12 +1628,12 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900)
+- [`image.stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900)
 
   **Call shape [`stbi_ldr_to_hdr_gamma`](../../docs/core_catalog/bindings/image.lm2#L73900):**
 
   ```lm2
-  image\stb\stbi_ldr_to_hdr_gamma(input_gamma)
+  image.stb\stbi_ldr_to_hdr_gamma(input_gamma)
   ```
 
   **Implementation in header:** [stb_image.h:1638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-1638) · [LMX adapter: image.lm2:73891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73891)
@@ -1646,14 +1646,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029)
+- [`image.stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029)
 
   Returns the (currently GLSL-only) fragment shader. You can override the lighting and fogging calculations by appending data to the end of these; see the #define documentation for more information.
 
   **Call shape [`stbvox_get_fragment_shader_alpha_only`](../../docs/core_catalog/bindings/image.lm2#L76029):**
 
   ```lm2
-  image\stb\stbvox_get_fragment_shader_alpha_only()
+  image.stb\stbvox_get_fragment_shader_alpha_only()
   ```
 
   **Implementation in header:** [stb_voxel_render.h:1981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_voxel_render.h&lang=en#line-1981) · [LMX adapter: image.lm2:76016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-76016)
@@ -1666,14 +1666,14 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`image\tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793)
+- [`image.tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793)
 
   Returns a raw data buffer containing 32-bit RGBA data buffer. Must be freed.
 
   **Call shape [`tpng_get_rgba`](../../docs/core_catalog/bindings/image.lm2#L79793):**
 
   ```lm2
-  image\tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
+  image.tpng\tpng_get_rgba(input_rawData input_rawSize input_w input_h)
   ```
 
   **C implementation:** [tpng.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftpng%2Ftpng.c&lang=en#line-262)
@@ -1703,7 +1703,7 @@ A pixel requires 32 bits, or four bytes before compression.
               width := 0
               height := 0
           expected :[]uchar [255 0 0 255 0 255 0 128]
-          rgba :@uchar image\tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
+          rgba :@uchar image.tpng\tpng_get_rgba(@(SystemsFixtures\png[0]) length(SystemsFixtures\png) @width @height)
           Standard\assert(rgba != 0 && width = 2 && height = 1)
           Standard\assert(Standard\memcmp(rgba @expected[0] 8) = 0)
           Standard\free(rgba)
@@ -1715,12 +1715,12 @@ A pixel requires 32 bits, or four bytes before compression.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tpng_rgba.lm3&lang=en&ref=main#line-1)
 
-- [`image\stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928)
+- [`image.stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928)
 
   **Call shape [`stbi_convert_iphone_png_to_rgb_thread`](../../docs/core_catalog/bindings/image.lm2#L73928):**
 
   ```lm2
-  image\stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
+  image.stb\stbi_convert_iphone_png_to_rgb_thread(input_flag_true_if_should_convert)
   ```
 
   **Implementation in header:** [stb_image.h:5100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstb%2Fstb_image.h&lang=en#line-5100) · [LMX adapter: image.lm2:73918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73918)
@@ -1745,7 +1745,7 @@ TryPng:
     return: @uint8_t
     run:
         size :uint32_t 8
-        return: image\tpng\tpng_get_rgba(signature size width height)
+        return: image.tpng\tpng_get_rgba(signature size width height)
 ```
 
 The decoder returns a null pointer and clears both dimensions. Sizes from an earlier image cannot leak into the result.
@@ -1768,7 +1768,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 | `key`, `enabled` | Color key and its enable flag: pixels of that color are skipped during blitting. |
 | `colorspace` | Surface color-space identifier. |
 
-- [`image\GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565)
+- [`image.GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565)
 
   Get the color key (transparent pixel) for a surface.
 
@@ -1778,7 +1778,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_GetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72565):**
 
   ```lm2
-  image\sdl\GetSurfaceColorKey(input_surface input_key)
+  image.sdl\GetSurfaceColorKey(input_surface input_key)
   ```
 
   <details>
@@ -1808,7 +1808,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595)
+- [`image.GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595)
 
   Get the additional color value multiplied into blit operations.
 
@@ -1818,7 +1818,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_GetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72595):**
 
   ```lm2
-  image\sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
+  image.sdl\GetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1844,7 +1844,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061)
+- [`image.GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061)
 
   Get the colorspace used by a surface.
 
@@ -1854,7 +1854,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_GetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L73061):**
 
   ```lm2
-  image\sdl\GetSurfaceColorspace(input_surface)
+  image.sdl\GetSurfaceColorspace(input_surface)
   ```
 
   <details>
@@ -1883,7 +1883,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484)
+- [`image.SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484)
 
   Set the color key (transparent pixel) in a surface.
 
@@ -1893,7 +1893,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_SetSurfaceColorKey`](../../docs/core_catalog/bindings/image.lm2#L72484):**
 
   ```lm2
-  image\sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
+  image.sdl\SetSurfaceColorKey(input_surface input_enabled input_key)
   ```
 
   <details>
@@ -1927,7 +1927,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269)
+- [`image.SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269)
 
   Set an additional color value multiplied into blit operations.
 
@@ -1937,7 +1937,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_SetSurfaceColorMod`](../../docs/core_catalog/bindings/image.lm2#L72269):**
 
   ```lm2
-  image\sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
+  image.sdl\SetSurfaceColorMod(input_surface input_r input_g input_b)
   ```
 
   <details>
@@ -1969,7 +1969,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174)
+- [`image.SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174)
 
   Set the colorspace used by a surface.
 
@@ -1979,7 +1979,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_SetSurfaceColorspace`](../../docs/core_catalog/bindings/image.lm2#L72174):**
 
   ```lm2
-  image\sdl\SetSurfaceColorspace(input_surface input_colorspace)
+  image.sdl\SetSurfaceColorspace(input_surface input_colorspace)
   ```
 
   <details>
@@ -2007,7 +2007,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097)
+- [`image.SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097)
 
   Returns whether the surface has a color key.
 
@@ -2016,7 +2016,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`SDL_SurfaceHasColorKey`](../../docs/core_catalog/bindings/image.lm2#L73097):**
 
   ```lm2
-  image\sdl\SurfaceHasColorKey(input_surface)
+  image.sdl\SurfaceHasColorKey(input_surface)
   ```
 
   <a id="worked-capi_3ca8508bb4e2012a"></a>
@@ -2026,7 +2026,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   ```lm2
   matches :int 0
-  flag :native_bool image\sdl\SurfaceHasColorKey(surface)
+  flag :native_bool image.sdl\SurfaceHasColorKey(surface)
   if: flag
       matches += 1
   ```
@@ -2068,12 +2068,12 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 | `info`, `mode_in` | Color-mode description used to read pixels or test a color type. |
 | `stats` | Mutable color statistics accumulated while analyzing the image. |
 
-- [`image\lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546)
+- [`image.lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546)
 
   **Call shape [`lodepng_color_stats_init`](../../docs/core_catalog/bindings/image.lm2#L69546):**
 
   ```lm2
-  image\lodepng\lodepng_color_stats_init(input_stats)
+  image.lodepng\lodepng_color_stats_init(input_stats)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:4015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-4015)
@@ -2086,14 +2086,14 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011)
+- [`image.lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011)
 
   Get a LodePNGColorStats of the image. The stats must already have been inited. Returns error code (e.g. alloc fail) or 0 if ok.
 
   **Call shape [`lodepng_compute_color_stats`](../../docs/core_catalog/bindings/image.lm2#L69011):**
 
   ```lm2
-  image\lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
+  image.lodepng\lodepng_compute_color_stats(input_stats input_image input_w input_h input_mode_in)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:4050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-4050)
@@ -2106,14 +2106,14 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058)
+- [`image.njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058)
 
   njIsColor: Return 1 if the most recently decoded image is a color image (RGB) or 0 if it is a grayscale image. If njDecode() failed, the result of njGetWidth() is undefined.
 
   **Call shape [`njIsColor`](../../docs/core_catalog/bindings/image.lm2#L70058):**
 
   ```lm2
-  image\nanojpeg\njIsColor()
+  image.nanojpeg\njIsColor()
   ```
 
   **C implementation:** [nanojpeg.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanojpeg%2Fnanojpeg.c&lang=en#line-913)
@@ -2126,14 +2126,14 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684)
+- [`image.lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684)
 
   is it a grayscale type? (only colortype 0 or 4)
 
   **Call shape [`lodepng_is_greyscale_type`](../../docs/core_catalog/bindings/image.lm2#L69684):**
 
   ```lm2
-  image\lodepng\lodepng_is_greyscale_type(input_info)
+  image.lodepng\lodepng_is_greyscale_type(input_info)
   ```
 
   <a id="worked-capi_d1be6f62220fd214"></a>
@@ -2143,7 +2143,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   ```lm2
   matches :int 0
-  flag :uint image\lodepng\lodepng_is_greyscale_type(info)
+  flag :uint image.lodepng\lodepng_is_greyscale_type(info)
   if: flag
       matches += 1
   ```
@@ -2170,7 +2170,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 | `c1` | Address of the packed color to modify; blending writes its result here. |
 | `c2` | Overlay color including its alpha. |
 
-- [`image\olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507)
+- [`image.olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507)
 
   TODO: custom pixel formats Maybe we can store pixel format info in Olivec_Canvas
 
@@ -2196,7 +2196,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
   **Call shape [`olivec_blend_color`](../../docs/core_catalog/bindings/image.lm2#L70507):**
 
   ```lm2
-  image\olive\olivec_blend_color(input_c1 input_c2)
+  image.olive\olivec_blend_color(input_c1 input_c2)
   ```
 
   <a id="worked-capi_b8fc14b5872f4673"></a>
@@ -2206,7 +2206,7 @@ The decoder returns a null pointer and clears both dimensions. Sizes from an ear
 
   ```lm2
   if: hasItem
-      image\olive\olivec_blend_color(c1 c2)
+      image.olive\olivec_blend_color(c1 c2)
       calls += 1
   ```
 

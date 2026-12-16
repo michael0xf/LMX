@@ -11,7 +11,7 @@
 MatchesModelVersion:
     return: int
     run:
-        const: version :int ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+        const: version :int ml.nnabla\nnabla_c_runtime\rt_nnb_version()
         return: version = 3
 ```
 
@@ -63,7 +63,7 @@ rt_function_error_t allocate_abs_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_abs_local_context`](../ml.lm2#L2210):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_abs_local_context(input_f)
 ```
 
 <details>
@@ -102,7 +102,7 @@ rt_function_error_t allocate_add2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_add2_local_context`](../ml.lm2#L2216):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_add2_local_context(input_f)
 ```
 
 <details>
@@ -141,7 +141,7 @@ rt_function_error_t allocate_add_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_add_scalar_local_context`](../ml.lm2#L2222):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_add_scalar_local_context(input_f)
 ```
 
 <details>
@@ -180,7 +180,7 @@ rt_function_error_t allocate_affine_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_affine_local_context`](../ml.lm2#L2228):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_affine_local_context(input_f)
 ```
 
 <details>
@@ -219,7 +219,7 @@ rt_function_error_t allocate_average_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_average_pooling_local_context`](../ml.lm2#L2234):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_average_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [average_pooling.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-22)
@@ -251,7 +251,7 @@ rt_function_error_t allocate_batch_matmul_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_batch_matmul_local_context`](../ml.lm2#L2240):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_batch_matmul_local_context(input_f)
 ```
 
 <details>
@@ -290,7 +290,7 @@ rt_function_error_t allocate_batch_normalization_local_context ( rt_function_t *
 **Форма вызова [`allocate_batch_normalization_local_context`](../ml.lm2#L2246):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_batch_normalization_local_context(input_f)
 ```
 
 <details>
@@ -329,7 +329,7 @@ rt_function_error_t allocate_binary_connect_affine_local_context ( rt_function_t
 **Форма вызова [`allocate_binary_connect_affine_local_context`](../ml.lm2#L2252):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_connect_affine_local_context(input_f)
 ```
 
 <details>
@@ -368,7 +368,7 @@ rt_function_error_t allocate_binary_connect_convolution_local_context ( rt_funct
 **Форма вызова [`allocate_binary_connect_convolution_local_context`](../ml.lm2#L2258):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_connect_convolution_local_context(input_f)
 ```
 
 **Реализация C:** [binary_connect_convolution.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-29)
@@ -400,7 +400,7 @@ rt_function_error_t allocate_binary_sigmoid_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_binary_sigmoid_local_context`](../ml.lm2#L2264):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_sigmoid_local_context(input_f)
 ```
 
 <details>
@@ -443,7 +443,7 @@ rt_function_error_t allocate_binary_tanh_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_binary_tanh_local_context`](../ml.lm2#L2270):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_tanh_local_context(input_f)
 ```
 
 <details>
@@ -482,7 +482,7 @@ rt_function_error_t allocate_binary_weight_affine_local_context ( rt_function_t 
 **Форма вызова [`allocate_binary_weight_affine_local_context`](../ml.lm2#L2276):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_weight_affine_local_context(input_f)
 ```
 
 <details>
@@ -521,7 +521,7 @@ rt_function_error_t allocate_binary_weight_convolution_local_context ( rt_functi
 **Форма вызова [`allocate_binary_weight_convolution_local_context`](../ml.lm2#L2282):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_binary_weight_convolution_local_context(input_f)
 ```
 
 **Реализация C:** [binary_weight_convolution.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-29)
@@ -553,7 +553,7 @@ rt_function_error_t allocate_celu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_celu_local_context`](../ml.lm2#L2288):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_celu_local_context(input_f)
 ```
 
 <details>
@@ -592,7 +592,7 @@ rt_function_error_t allocate_concatenate_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_concatenate_local_context`](../ml.lm2#L2294):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_concatenate_local_context(input_f)
 ```
 
 <details>
@@ -631,7 +631,7 @@ rt_function_error_t allocate_convolution_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_convolution_local_context`](../ml.lm2#L2300):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_convolution_local_context(input_f)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/convolution.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-35) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-35)
@@ -663,7 +663,7 @@ rt_function_error_t allocate_crelu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_crelu_local_context`](../ml.lm2#L2306):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_crelu_local_context(input_f)
 ```
 
 <details>
@@ -702,7 +702,7 @@ rt_function_error_t allocate_deconvolution_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_deconvolution_local_context`](../ml.lm2#L2312):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_deconvolution_local_context(input_f)
 ```
 
 <details>
@@ -741,7 +741,7 @@ rt_function_error_t allocate_depthwise_convolution_local_context ( rt_function_t
 **Форма вызова [`allocate_depthwise_convolution_local_context`](../ml.lm2#L2318):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_depthwise_convolution_local_context(input_f)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-27) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-25)
@@ -773,7 +773,7 @@ rt_function_error_t allocate_div2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_div2_local_context`](../ml.lm2#L2324):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_div2_local_context(input_f)
 ```
 
 <details>
@@ -812,7 +812,7 @@ rt_function_error_t allocate_dropout_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_dropout_local_context`](../ml.lm2#L2330):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_dropout_local_context(input_f)
 ```
 
 <details>
@@ -851,7 +851,7 @@ rt_function_error_t allocate_elu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_elu_local_context`](../ml.lm2#L2336):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_elu_local_context(input_f)
 ```
 
 **Реализация C:** [elu.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=ru#line-26)
@@ -883,7 +883,7 @@ rt_function_error_t allocate_exp_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_exp_local_context`](../ml.lm2#L2342):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_exp_local_context(input_f)
 ```
 
 <details>
@@ -922,7 +922,7 @@ rt_function_error_t allocate_flip_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_flip_local_context`](../ml.lm2#L2348):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_flip_local_context(input_f)
 ```
 
 <details>
@@ -961,7 +961,7 @@ rt_function_error_t allocate_identity_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_identity_local_context`](../ml.lm2#L2354):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_identity_local_context(input_f)
 ```
 
 <details>
@@ -1000,7 +1000,7 @@ rt_function_error_t allocate_leaky_relu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_leaky_relu_local_context`](../ml.lm2#L2360):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_leaky_relu_local_context(input_f)
 ```
 
 <details>
@@ -1039,7 +1039,7 @@ rt_function_error_t allocate_log_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_log_local_context`](../ml.lm2#L2366):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_log_local_context(input_f)
 ```
 
 <details>
@@ -1078,7 +1078,7 @@ rt_function_error_t allocate_matrix_diag_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_matrix_diag_local_context`](../ml.lm2#L2372):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_local_context(input_f)
 ```
 
 <details>
@@ -1117,7 +1117,7 @@ rt_function_error_t allocate_matrix_diag_part_local_context ( rt_function_t * f 
 **Форма вызова [`allocate_matrix_diag_part_local_context`](../ml.lm2#L2378):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_matrix_diag_part_local_context(input_f)
 ```
 
 <details>
@@ -1156,7 +1156,7 @@ rt_function_error_t allocate_max_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_max_pooling_local_context`](../ml.lm2#L2384):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_max_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [max_pooling.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-25)
@@ -1188,7 +1188,7 @@ rt_function_error_t allocate_maximum2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_maximum2_local_context`](../ml.lm2#L2390):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_maximum2_local_context(input_f)
 ```
 
 <details>
@@ -1227,7 +1227,7 @@ rt_function_error_t allocate_maximum_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_maximum_scalar_local_context`](../ml.lm2#L2396):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_maximum_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1266,7 +1266,7 @@ rt_function_error_t allocate_mean_subtraction_local_context ( rt_function_t * f 
 **Форма вызова [`allocate_mean_subtraction_local_context`](../ml.lm2#L2402):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_mean_subtraction_local_context(input_f)
 ```
 
 <details>
@@ -1305,7 +1305,7 @@ rt_function_error_t allocate_minimum2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_minimum2_local_context`](../ml.lm2#L2408):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_minimum2_local_context(input_f)
 ```
 
 <details>
@@ -1344,7 +1344,7 @@ rt_function_error_t allocate_minimum_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_minimum_scalar_local_context`](../ml.lm2#L2414):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_minimum_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1383,7 +1383,7 @@ rt_function_error_t allocate_mul2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_mul2_local_context`](../ml.lm2#L2420):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_mul2_local_context(input_f)
 ```
 
 <details>
@@ -1422,7 +1422,7 @@ rt_function_error_t allocate_mul_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_mul_scalar_local_context`](../ml.lm2#L2426):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_mul_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1461,7 +1461,7 @@ rt_function_error_t allocate_pad_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_pad_local_context`](../ml.lm2#L2432):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_pad_local_context(input_f)
 ```
 
 <details>
@@ -1500,7 +1500,7 @@ rt_function_error_t allocate_pow2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_pow2_local_context`](../ml.lm2#L2438):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_pow2_local_context(input_f)
 ```
 
 <details>
@@ -1539,7 +1539,7 @@ rt_function_error_t allocate_pow_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_pow_scalar_local_context`](../ml.lm2#L2444):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_pow_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1578,7 +1578,7 @@ rt_function_error_t allocate_prelu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_prelu_local_context`](../ml.lm2#L2450):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_prelu_local_context(input_f)
 ```
 
 <details>
@@ -1617,7 +1617,7 @@ rt_function_error_t allocate_r_div_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_r_div_scalar_local_context`](../ml.lm2#L2456):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_r_div_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1656,7 +1656,7 @@ rt_function_error_t allocate_r_pow_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_r_pow_scalar_local_context`](../ml.lm2#L2462):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_r_pow_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1695,7 +1695,7 @@ rt_function_error_t allocate_r_sub_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_r_sub_scalar_local_context`](../ml.lm2#L2468):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_r_sub_scalar_local_context(input_f)
 ```
 
 <details>
@@ -1734,7 +1734,7 @@ rt_function_error_t allocate_relu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_relu_local_context`](../ml.lm2#L2474):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_relu_local_context(input_f)
 ```
 
 <details>
@@ -1773,7 +1773,7 @@ rt_function_error_t allocate_reshape_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_reshape_local_context`](../ml.lm2#L2480):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_reshape_local_context(input_f)
 ```
 
 <details>
@@ -1812,7 +1812,7 @@ rt_function_error_t allocate_round_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_round_local_context`](../ml.lm2#L2486):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_round_local_context(input_f)
 ```
 
 <details>
@@ -1851,7 +1851,7 @@ rt_function_error_t allocate_selu_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_selu_local_context`](../ml.lm2#L2492):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_selu_local_context(input_f)
 ```
 
 **Реализация C:** [selu.c:26](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-26)
@@ -1883,7 +1883,7 @@ rt_function_error_t allocate_shift_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_shift_local_context`](../ml.lm2#L2498):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_shift_local_context(input_f)
 ```
 
 <details>
@@ -1922,7 +1922,7 @@ rt_function_error_t allocate_sigmoid_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_sigmoid_local_context`](../ml.lm2#L2504):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_sigmoid_local_context(input_f)
 ```
 
 <details>
@@ -1965,7 +1965,7 @@ rt_function_error_t allocate_sign_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_sign_local_context`](../ml.lm2#L2510):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_sign_local_context(input_f)
 ```
 
 <details>
@@ -2004,7 +2004,7 @@ rt_function_error_t allocate_slice_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_slice_local_context`](../ml.lm2#L2516):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_slice_local_context(input_f)
 ```
 
 <details>
@@ -2043,7 +2043,7 @@ rt_function_error_t allocate_softmax_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_softmax_local_context`](../ml.lm2#L2522):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_softmax_local_context(input_f)
 ```
 
 **Реализация C:** [softmax.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=ru#line-35)
@@ -2075,7 +2075,7 @@ rt_function_error_t allocate_split_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_split_local_context`](../ml.lm2#L2528):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_split_local_context(input_f)
 ```
 
 <details>
@@ -2114,7 +2114,7 @@ rt_function_error_t allocate_stack_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_stack_local_context`](../ml.lm2#L2534):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_stack_local_context(input_f)
 ```
 
 <details>
@@ -2153,7 +2153,7 @@ rt_function_error_t allocate_sub2_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_sub2_local_context`](../ml.lm2#L2540):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_sub2_local_context(input_f)
 ```
 
 <details>
@@ -2192,7 +2192,7 @@ rt_function_error_t allocate_sum_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_sum_local_context`](../ml.lm2#L2546):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_sum_local_context(input_f)
 ```
 
 <details>
@@ -2231,7 +2231,7 @@ rt_function_error_t allocate_sum_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_sum_pooling_local_context`](../ml.lm2#L2552):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_sum_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [sum_pooling.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-24)
@@ -2263,7 +2263,7 @@ rt_function_error_t allocate_swish_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_swish_local_context`](../ml.lm2#L2558):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_swish_local_context(input_f)
 ```
 
 <details>
@@ -2302,7 +2302,7 @@ rt_function_error_t allocate_tanh_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_tanh_local_context`](../ml.lm2#L2564):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_tanh_local_context(input_f)
 ```
 
 <details>
@@ -2341,7 +2341,7 @@ rt_function_error_t allocate_transpose_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_transpose_local_context`](../ml.lm2#L2570):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_transpose_local_context(input_f)
 ```
 
 <details>
@@ -2380,7 +2380,7 @@ rt_function_error_t allocate_unpooling_local_context ( rt_function_t * f )
 **Форма вызова [`allocate_unpooling_local_context`](../ml.lm2#L2576):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\allocate_unpooling_local_context(input_f)
 ```
 
 **Реализация C:** [unpooling.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-39)
@@ -2412,7 +2412,7 @@ rt_function_error_t exec_abs ( rt_function_t * f )
 **Форма вызова [`exec_abs`](../ml.lm2#L2582):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
+ml.nnabla\nnabla_c_runtime\exec_abs(input_f)
 ```
 
 <a id="worked-capi_7086e769364ea4bd"></a>
@@ -2421,7 +2421,7 @@ ml\nnabla\nnabla_c_runtime\exec_abs(input_f)
 Вызовем `exec_abs` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_abs(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_abs(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2456,7 +2456,7 @@ rt_function_error_t exec_add2 ( rt_function_t * f )
 **Форма вызова [`exec_add2`](../ml.lm2#L2588):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_add2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_add2(input_f)
 ```
 
 **Реализация C:** [add2.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-80)
@@ -2488,7 +2488,7 @@ rt_function_error_t exec_add_scalar ( rt_function_t * f )
 **Форма вызова [`exec_add_scalar`](../ml.lm2#L2594):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_add_scalar(input_f)
 ```
 
 **Реализация C:** [add_scalar.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-69)
@@ -2520,7 +2520,7 @@ rt_function_error_t exec_affine ( rt_function_t * f )
 **Форма вызова [`exec_affine`](../ml.lm2#L2600):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_affine(input_f)
+ml.nnabla\nnabla_c_runtime\exec_affine(input_f)
 ```
 
 **Реализация C:** [affine.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-119)
@@ -2552,7 +2552,7 @@ rt_function_error_t exec_average_pooling ( rt_function_t * f )
 **Форма вызова [`exec_average_pooling`](../ml.lm2#L2606):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
+ml.nnabla\nnabla_c_runtime\exec_average_pooling(input_f)
 ```
 
 **Реализация C:** [average_pooling.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-41)
@@ -2584,7 +2584,7 @@ rt_function_error_t exec_batch_matmul ( rt_function_t * f )
 **Форма вызова [`exec_batch_matmul`](../ml.lm2#L2612):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
+ml.nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 ```
 
 <a id="worked-capi_1af3c3f7fbccb42f"></a>
@@ -2593,7 +2593,7 @@ ml\nnabla\nnabla_c_runtime\exec_batch_matmul(input_f)
 Вызовем `exec_batch_matmul` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_matmul(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_matmul(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2628,7 +2628,7 @@ rt_function_error_t exec_batch_normalization ( rt_function_t * f )
 **Форма вызова [`exec_batch_normalization`](../ml.lm2#L2618):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
+ml.nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 ```
 
 <a id="worked-capi_1c38ae42c07e6d5a"></a>
@@ -2637,7 +2637,7 @@ ml\nnabla\nnabla_c_runtime\exec_batch_normalization(input_f)
 Вызовем `exec_batch_normalization` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_batch_normalization(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_batch_normalization(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2672,7 +2672,7 @@ rt_function_error_t exec_binary_connect_affine ( rt_function_t * f )
 **Форма вызова [`exec_binary_connect_affine`](../ml.lm2#L2624):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_connect_affine(input_f)
 ```
 
 **Реализация C:** [binary_connect_affine.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-101)
@@ -2704,7 +2704,7 @@ rt_function_error_t exec_binary_connect_convolution ( rt_function_t * f )
 **Форма вызова [`exec_binary_connect_convolution`](../ml.lm2#L2630):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_connect_convolution(input_f)
 ```
 
 **Реализация C:** [binary_connect_convolution.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-58)
@@ -2736,7 +2736,7 @@ rt_function_error_t exec_binary_sigmoid ( rt_function_t * f )
 **Форма вызова [`exec_binary_sigmoid`](../ml.lm2#L2636):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_sigmoid(input_f)
 ```
 
 **Реализация C:** [binary_sigmoid.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-76)
@@ -2768,7 +2768,7 @@ rt_function_error_t exec_binary_tanh ( rt_function_t * f )
 **Форма вызова [`exec_binary_tanh`](../ml.lm2#L2642):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_tanh(input_f)
 ```
 
 **Реализация C:** [binary_tanh.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-76)
@@ -2800,7 +2800,7 @@ rt_function_error_t exec_binary_weight_affine ( rt_function_t * f )
 **Форма вызова [`exec_binary_weight_affine`](../ml.lm2#L2648):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_weight_affine(input_f)
 ```
 
 **Реализация C:** [binary_weight_affine.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-103)
@@ -2832,7 +2832,7 @@ rt_function_error_t exec_binary_weight_convolution ( rt_function_t * f )
 **Форма вызова [`exec_binary_weight_convolution`](../ml.lm2#L2654):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
+ml.nnabla\nnabla_c_runtime\exec_binary_weight_convolution(input_f)
 ```
 
 **Реализация C:** [binary_weight_convolution.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-58)
@@ -2864,7 +2864,7 @@ rt_function_error_t exec_celu ( rt_function_t * f )
 **Форма вызова [`exec_celu`](../ml.lm2#L2660):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_celu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_celu(input_f)
 ```
 
 <details>
@@ -2903,7 +2903,7 @@ rt_function_error_t exec_concatenate ( rt_function_t * f )
 **Форма вызова [`exec_concatenate`](../ml.lm2#L2666):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_concatenate(input_f)
+ml.nnabla\nnabla_c_runtime\exec_concatenate(input_f)
 ```
 
 **Реализация C:** [concatenate.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-96)
@@ -2935,7 +2935,7 @@ rt_function_error_t exec_convolution ( rt_function_t * f )
 **Форма вызова [`exec_convolution`](../ml.lm2#L2672):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_convolution(input_f)
+ml.nnabla\nnabla_c_runtime\exec_convolution(input_f)
 ```
 
 **Реализация C:** [convolution_float.c:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution_float.c&lang=ru#line-143)
@@ -2967,7 +2967,7 @@ rt_function_error_t exec_crelu ( rt_function_t * f )
 **Форма вызова [`exec_crelu`](../ml.lm2#L2678):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_crelu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_crelu(input_f)
 ```
 
 <details>
@@ -3006,7 +3006,7 @@ rt_function_error_t exec_deconvolution ( rt_function_t * f )
 **Форма вызова [`exec_deconvolution`](../ml.lm2#L2684):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
+ml.nnabla\nnabla_c_runtime\exec_deconvolution(input_f)
 ```
 
 **Реализация C:** [deconvolution.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-133)
@@ -3038,7 +3038,7 @@ rt_function_error_t exec_depthwise_convolution ( rt_function_t * f )
 **Форма вызова [`exec_depthwise_convolution`](../ml.lm2#L2690):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
+ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 ```
 
 <a id="worked-capi_f4615defc46f9b8a"></a>
@@ -3047,7 +3047,7 @@ ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(input_f)
 Вызовем `exec_depthwise_convolution` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_depthwise_convolution(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3082,7 +3082,7 @@ rt_function_error_t exec_div2 ( rt_function_t * f )
 **Форма вызова [`exec_div2`](../ml.lm2#L2696):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_div2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_div2(input_f)
 ```
 
 **Реализация C:** [div2.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-78)
@@ -3114,7 +3114,7 @@ rt_function_error_t exec_dropout ( rt_function_t * f )
 **Форма вызова [`exec_dropout`](../ml.lm2#L2702):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_dropout(input_f)
+ml.nnabla\nnabla_c_runtime\exec_dropout(input_f)
 ```
 
 **Реализация C:** [dropout.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-76)
@@ -3146,7 +3146,7 @@ rt_function_error_t exec_elu ( rt_function_t * f )
 **Форма вызова [`exec_elu`](../ml.lm2#L2708):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_elu(input_f)
 ```
 
 <a id="worked-capi_553420b88ae17257"></a>
@@ -3155,7 +3155,7 @@ ml\nnabla\nnabla_c_runtime\exec_elu(input_f)
 Вызовем `exec_elu` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_elu(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_elu(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3190,7 +3190,7 @@ rt_function_error_t exec_exp ( rt_function_t * f )
 **Форма вызова [`exec_exp`](../ml.lm2#L2714):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_exp(input_f)
+ml.nnabla\nnabla_c_runtime\exec_exp(input_f)
 ```
 
 **Реализация C:** [exp.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-81)
@@ -3222,7 +3222,7 @@ rt_function_error_t exec_flip ( rt_function_t * f )
 **Форма вызова [`exec_flip`](../ml.lm2#L2720):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_flip(input_f)
+ml.nnabla\nnabla_c_runtime\exec_flip(input_f)
 ```
 
 **Реализация C:** [flip.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fflip.c&lang=ru#line-83)
@@ -3254,7 +3254,7 @@ rt_function_error_t exec_identity ( rt_function_t * f )
 **Форма вызова [`exec_identity`](../ml.lm2#L2726):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_identity(input_f)
+ml.nnabla\nnabla_c_runtime\exec_identity(input_f)
 ```
 
 **Реализация C:** [identity.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-75)
@@ -3286,7 +3286,7 @@ rt_function_error_t exec_leaky_relu ( rt_function_t * f )
 **Форма вызова [`exec_leaky_relu`](../ml.lm2#L2732):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_leaky_relu(input_f)
 ```
 
 **Реализация C:** [leakyrelu.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-62)
@@ -3318,7 +3318,7 @@ rt_function_error_t exec_log ( rt_function_t * f )
 **Форма вызова [`exec_log`](../ml.lm2#L2738):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_log(input_f)
+ml.nnabla\nnabla_c_runtime\exec_log(input_f)
 ```
 
 **Реализация C:** [log.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-80)
@@ -3350,7 +3350,7 @@ rt_function_error_t exec_matrix_diag ( rt_function_t * f )
 **Форма вызова [`exec_matrix_diag`](../ml.lm2#L2744):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
+ml.nnabla\nnabla_c_runtime\exec_matrix_diag(input_f)
 ```
 
 **Реализация C:** [matrix_diag.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-82)
@@ -3382,7 +3382,7 @@ rt_function_error_t exec_matrix_diag_part ( rt_function_t * f )
 **Форма вызова [`exec_matrix_diag_part`](../ml.lm2#L2750):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
+ml.nnabla\nnabla_c_runtime\exec_matrix_diag_part(input_f)
 ```
 
 **Реализация C:** [matrix_diag_part.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-82)
@@ -3414,7 +3414,7 @@ rt_function_error_t exec_max_pooling ( rt_function_t * f )
 **Форма вызова [`exec_max_pooling`](../ml.lm2#L2756):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
+ml.nnabla\nnabla_c_runtime\exec_max_pooling(input_f)
 ```
 
 **Реализация C:** [max_pooling.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-43)
@@ -3446,7 +3446,7 @@ rt_function_error_t exec_maximum2 ( rt_function_t * f )
 **Форма вызова [`exec_maximum2`](../ml.lm2#L2762):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_maximum2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_maximum2(input_f)
 ```
 
 **Реализация C:** [maximum2.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-58)
@@ -3478,7 +3478,7 @@ rt_function_error_t exec_maximum_scalar ( rt_function_t * f )
 **Форма вызова [`exec_maximum_scalar`](../ml.lm2#L2768):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_maximum_scalar(input_f)
 ```
 
 **Реализация C:** [maximum_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-56)
@@ -3510,7 +3510,7 @@ rt_function_error_t exec_mean_subtraction ( rt_function_t * f )
 **Форма вызова [`exec_mean_subtraction`](../ml.lm2#L2774):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
+ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 ```
 
 <a id="worked-capi_b63a70e5b2148838"></a>
@@ -3519,7 +3519,7 @@ ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(input_f)
 Вызовем `exec_mean_subtraction` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_mean_subtraction(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3561,7 +3561,7 @@ rt_function_error_t exec_minimum2 ( rt_function_t * f )
 **Форма вызова [`exec_minimum2`](../ml.lm2#L2780):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_minimum2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_minimum2(input_f)
 ```
 
 **Реализация C:** [minimum2.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-58)
@@ -3593,7 +3593,7 @@ rt_function_error_t exec_minimum_scalar ( rt_function_t * f )
 **Форма вызова [`exec_minimum_scalar`](../ml.lm2#L2786):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_minimum_scalar(input_f)
 ```
 
 **Реализация C:** [minimum_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-56)
@@ -3625,7 +3625,7 @@ rt_function_error_t exec_mul2 ( rt_function_t * f )
 **Форма вызова [`exec_mul2`](../ml.lm2#L2792):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mul2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_mul2(input_f)
 ```
 
 **Реализация C:** [mul2.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-79)
@@ -3657,7 +3657,7 @@ rt_function_error_t exec_mul_scalar ( rt_function_t * f )
 **Форма вызова [`exec_mul_scalar`](../ml.lm2#L2798):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_mul_scalar(input_f)
 ```
 
 **Реализация C:** [mul_scalar.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-74)
@@ -3689,7 +3689,7 @@ rt_function_error_t exec_pad ( rt_function_t * f )
 **Форма вызова [`exec_pad`](../ml.lm2#L2804):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
+ml.nnabla\nnabla_c_runtime\exec_pad(input_f)
 ```
 
 <a id="worked-capi_4d1bf3072e26bec3"></a>
@@ -3698,7 +3698,7 @@ ml\nnabla\nnabla_c_runtime\exec_pad(input_f)
 Вызовем `exec_pad` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_pad(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_pad(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3733,7 +3733,7 @@ rt_function_error_t exec_pow2 ( rt_function_t * f )
 **Форма вызова [`exec_pow2`](../ml.lm2#L2810):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pow2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_pow2(input_f)
 ```
 
 **Реализация C:** [pow2.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-58)
@@ -3765,7 +3765,7 @@ rt_function_error_t exec_pow_scalar ( rt_function_t * f )
 **Форма вызова [`exec_pow_scalar`](../ml.lm2#L2816):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_pow_scalar(input_f)
 ```
 
 **Реализация C:** [pow_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-56)
@@ -3797,7 +3797,7 @@ rt_function_error_t exec_prelu ( rt_function_t * f )
 **Форма вызова [`exec_prelu`](../ml.lm2#L2822):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_prelu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_prelu(input_f)
 ```
 
 **Реализация C:** [prelu.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-86)
@@ -3829,7 +3829,7 @@ rt_function_error_t exec_r_div_scalar ( rt_function_t * f )
 **Форма вызова [`exec_r_div_scalar`](../ml.lm2#L2828):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_r_div_scalar(input_f)
 ```
 
 **Реализация C:** [r_div_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-56)
@@ -3861,7 +3861,7 @@ rt_function_error_t exec_r_pow_scalar ( rt_function_t * f )
 **Форма вызова [`exec_r_pow_scalar`](../ml.lm2#L2834):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_r_pow_scalar(input_f)
 ```
 
 **Реализация C:** [r_pow_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-56)
@@ -3893,7 +3893,7 @@ rt_function_error_t exec_r_sub_scalar ( rt_function_t * f )
 **Форма вызова [`exec_r_sub_scalar`](../ml.lm2#L2840):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
+ml.nnabla\nnabla_c_runtime\exec_r_sub_scalar(input_f)
 ```
 
 **Реализация C:** [r_sub_scalar.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-56)
@@ -3925,7 +3925,7 @@ rt_function_error_t exec_relu ( rt_function_t * f )
 **Форма вызова [`exec_relu`](../ml.lm2#L2846):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_relu(input_f)
 ```
 
 <a id="worked-capi_042a9c4f38cc5ef9"></a>
@@ -3934,7 +3934,7 @@ ml\nnabla\nnabla_c_runtime\exec_relu(input_f)
 Вызовем `exec_relu` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_relu(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_relu(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3979,7 +3979,7 @@ ReluTensor:
             inputs := [@input]
             outputs := [@output]
         NnablaNative\ReluContext: local
-        operation :ml\nnabla\nnabla_c_runtime\rt_function_t
+        operation :ml.nnabla\nnabla_c_runtime\rt_function_t
         Standard\memset(@local 0 sizeof(local))
         Standard\memset(@operation 0 sizeof(operation))
         operation\num_of_inputs := 1
@@ -3987,13 +3987,13 @@ ReluTensor:
         operation\num_of_outputs := 1
         operation\outputs := @outputs[0]
         operation\local_context := @local
-        Standard\assert(ml\nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
-        Standard\assert(ml\nnabla\exec_relu(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\allocate_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\exec_relu(@operation) = NnablaNative\success())
         i :int 0
         while: i < 4
             Standard\assert(result[i] = expected[i])
             i := i + 1
-        Standard\assert(ml\nnabla\free_relu_local_context(@operation) = NnablaNative\success())
+        Standard\assert(ml.nnabla\free_relu_local_context(@operation) = NnablaNative\success())
         Standard\puts("NNabla ReLU = [0, 0, 3, 0]")
         return: 0
 ```
@@ -4025,7 +4025,7 @@ rt_function_error_t exec_reshape ( rt_function_t * f )
 **Форма вызова [`exec_reshape`](../ml.lm2#L2852):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_reshape(input_f)
+ml.nnabla\nnabla_c_runtime\exec_reshape(input_f)
 ```
 
 **Реализация C:** [reshape.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-89)
@@ -4057,7 +4057,7 @@ rt_function_error_t exec_round ( rt_function_t * f )
 **Форма вызова [`exec_round`](../ml.lm2#L2858):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_round(input_f)
+ml.nnabla\nnabla_c_runtime\exec_round(input_f)
 ```
 
 **Реализация C:** [round.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-80)
@@ -4089,7 +4089,7 @@ rt_function_error_t exec_selu ( rt_function_t * f )
 **Форма вызова [`exec_selu`](../ml.lm2#L2864):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_selu(input_f)
+ml.nnabla\nnabla_c_runtime\exec_selu(input_f)
 ```
 
 **Реализация C:** [selu.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-45)
@@ -4121,7 +4121,7 @@ rt_function_error_t exec_shift ( rt_function_t * f )
 **Форма вызова [`exec_shift`](../ml.lm2#L2870):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_shift(input_f)
+ml.nnabla\nnabla_c_runtime\exec_shift(input_f)
 ```
 
 **Реализация C:** [shift.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-118)
@@ -4153,7 +4153,7 @@ rt_function_error_t exec_sigmoid ( rt_function_t * f )
 **Форма вызова [`exec_sigmoid`](../ml.lm2#L2876):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
+ml.nnabla\nnabla_c_runtime\exec_sigmoid(input_f)
 ```
 
 **Реализация C:** [sigmoid.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-83)
@@ -4185,7 +4185,7 @@ rt_function_error_t exec_sign ( rt_function_t * f )
 **Форма вызова [`exec_sign`](../ml.lm2#L2882):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sign(input_f)
+ml.nnabla\nnabla_c_runtime\exec_sign(input_f)
 ```
 
 **Реализация C:** [sign.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-45)
@@ -4217,7 +4217,7 @@ rt_function_error_t exec_slice ( rt_function_t * f )
 **Форма вызова [`exec_slice`](../ml.lm2#L2888):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
+ml.nnabla\nnabla_c_runtime\exec_slice(input_f)
 ```
 
 <a id="worked-capi_8b99bffc782babe6"></a>
@@ -4226,7 +4226,7 @@ ml\nnabla\nnabla_c_runtime\exec_slice(input_f)
 Вызовем `exec_slice` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_slice(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_slice(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4261,7 +4261,7 @@ rt_function_error_t exec_softmax ( rt_function_t * f )
 **Форма вызова [`exec_softmax`](../ml.lm2#L2894):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
+ml.nnabla\nnabla_c_runtime\exec_softmax(input_f)
 ```
 
 <a id="worked-capi_37a9350ce8f5a4e4"></a>
@@ -4270,7 +4270,7 @@ ml\nnabla\nnabla_c_runtime\exec_softmax(input_f)
 Вызовем `exec_softmax` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_softmax(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_softmax(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4305,7 +4305,7 @@ rt_function_error_t exec_split ( rt_function_t * f )
 **Форма вызова [`exec_split`](../ml.lm2#L2900):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_split(input_f)
+ml.nnabla\nnabla_c_runtime\exec_split(input_f)
 ```
 
 **Реализация C:** [split.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-81)
@@ -4337,7 +4337,7 @@ rt_function_error_t exec_stack ( rt_function_t * f )
 **Форма вызова [`exec_stack`](../ml.lm2#L2906):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_stack(input_f)
+ml.nnabla\nnabla_c_runtime\exec_stack(input_f)
 ```
 
 **Реализация C:** [stack.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-78)
@@ -4369,7 +4369,7 @@ rt_function_error_t exec_sub2 ( rt_function_t * f )
 **Форма вызова [`exec_sub2`](../ml.lm2#L2912):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sub2(input_f)
+ml.nnabla\nnabla_c_runtime\exec_sub2(input_f)
 ```
 
 **Реализация C:** [sub2.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-79)
@@ -4401,7 +4401,7 @@ rt_function_error_t exec_sum ( rt_function_t * f )
 **Форма вызова [`exec_sum`](../ml.lm2#L2918):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
+ml.nnabla\nnabla_c_runtime\exec_sum(input_f)
 ```
 
 <a id="worked-capi_a05a946e247687a2"></a>
@@ -4410,7 +4410,7 @@ ml\nnabla\nnabla_c_runtime\exec_sum(input_f)
 Вызовем `exec_sum` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\exec_sum(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\exec_sum(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4445,7 +4445,7 @@ rt_function_error_t exec_sum_pooling ( rt_function_t * f )
 **Форма вызова [`exec_sum_pooling`](../ml.lm2#L2924):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
+ml.nnabla\nnabla_c_runtime\exec_sum_pooling(input_f)
 ```
 
 **Реализация C:** [sum_pooling.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-42)
@@ -4477,7 +4477,7 @@ rt_function_error_t exec_swish ( rt_function_t * f )
 **Форма вызова [`exec_swish`](../ml.lm2#L2930):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_swish(input_f)
+ml.nnabla\nnabla_c_runtime\exec_swish(input_f)
 ```
 
 **Реализация C:** [swish.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-82)
@@ -4509,7 +4509,7 @@ rt_function_error_t exec_tanh ( rt_function_t * f )
 **Форма вызова [`exec_tanh`](../ml.lm2#L2936):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_tanh(input_f)
+ml.nnabla\nnabla_c_runtime\exec_tanh(input_f)
 ```
 
 **Реализация C:** [tanh.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-77)
@@ -4541,7 +4541,7 @@ rt_function_error_t exec_transpose ( rt_function_t * f )
 **Форма вызова [`exec_transpose`](../ml.lm2#L2942):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_transpose(input_f)
+ml.nnabla\nnabla_c_runtime\exec_transpose(input_f)
 ```
 
 **Реализация C:** [transpose.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-105)
@@ -4573,7 +4573,7 @@ rt_function_error_t exec_unpooling ( rt_function_t * f )
 **Форма вызова [`exec_unpooling`](../ml.lm2#L2948):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\exec_unpooling(input_f)
+ml.nnabla\nnabla_c_runtime\exec_unpooling(input_f)
 ```
 
 **Реализация C:** [unpooling.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-190)
@@ -4605,7 +4605,7 @@ rt_function_error_t free_abs_local_context ( rt_function_t * f )
 **Форма вызова [`free_abs_local_context`](../ml.lm2#L2954):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_abs_local_context(input_f)
 ```
 
 **Реализация C:** [abs.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fabs.c&lang=ru#line-77)
@@ -4637,7 +4637,7 @@ rt_function_error_t free_add2_local_context ( rt_function_t * f )
 **Форма вызова [`free_add2_local_context`](../ml.lm2#L2960):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_add2_local_context(input_f)
 ```
 
 **Реализация C:** [add2.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd2.c&lang=ru#line-75)
@@ -4669,7 +4669,7 @@ rt_function_error_t free_add_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_add_scalar_local_context`](../ml.lm2#L2966):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_add_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [add_scalar.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fadd_scalar.c&lang=ru#line-64)
@@ -4701,7 +4701,7 @@ rt_function_error_t free_affine_local_context ( rt_function_t * f )
 **Форма вызова [`free_affine_local_context`](../ml.lm2#L2972):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_affine_local_context(input_f)
 ```
 
 **Реализация C:** [affine.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faffine%2Faffine.c&lang=ru#line-114)
@@ -4733,7 +4733,7 @@ rt_function_error_t free_average_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`free_average_pooling_local_context`](../ml.lm2#L2978):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_average_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [average_pooling.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Faverage_pooling.c&lang=ru#line-34)
@@ -4765,7 +4765,7 @@ rt_function_error_t free_batch_matmul_local_context ( rt_function_t * f )
 **Форма вызова [`free_batch_matmul_local_context`](../ml.lm2#L2984):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_batch_matmul_local_context(input_f)
 ```
 
 **Реализация C:** [batch_matmul.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fbatch_matmul.c&lang=ru#line-110)
@@ -4797,7 +4797,7 @@ rt_function_error_t free_batch_normalization_local_context ( rt_function_t * f )
 **Форма вызова [`free_batch_normalization_local_context`](../ml.lm2#L2990):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_batch_normalization_local_context(input_f)
 ```
 
 **Реализация C:** [batch_normalization.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fbatch_normalization.c&lang=ru#line-94)
@@ -4829,7 +4829,7 @@ rt_function_error_t free_binary_connect_affine_local_context ( rt_function_t * f
 **Форма вызова [`free_binary_connect_affine_local_context`](../ml.lm2#L2996):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_connect_affine_local_context(input_f)
 ```
 
 **Реализация C:** [binary_connect_affine.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_connect_affine.c&lang=ru#line-95)
@@ -4861,7 +4861,7 @@ rt_function_error_t free_binary_connect_convolution_local_context ( rt_function_
 **Форма вызова [`free_binary_connect_convolution_local_context`](../ml.lm2#L3002):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_connect_convolution_local_context(input_f)
 ```
 
 **Реализация C:** [binary_connect_convolution.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_connect_convolution.c&lang=ru#line-53)
@@ -4893,7 +4893,7 @@ rt_function_error_t free_binary_sigmoid_local_context ( rt_function_t * f )
 **Форма вызова [`free_binary_sigmoid_local_context`](../ml.lm2#L3008):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_sigmoid_local_context(input_f)
 ```
 
 **Реализация C:** [binary_sigmoid.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_sigmoid.c&lang=ru#line-71)
@@ -4925,7 +4925,7 @@ rt_function_error_t free_binary_tanh_local_context ( rt_function_t * f )
 **Форма вызова [`free_binary_tanh_local_context`](../ml.lm2#L3014):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_tanh_local_context(input_f)
 ```
 
 **Реализация C:** [binary_tanh.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_tanh.c&lang=ru#line-71)
@@ -4957,7 +4957,7 @@ rt_function_error_t free_binary_weight_affine_local_context ( rt_function_t * f 
 **Форма вызова [`free_binary_weight_affine_local_context`](../ml.lm2#L3020):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_weight_affine_local_context(input_f)
 ```
 
 **Реализация C:** [binary_weight_affine.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fquantization%2Fbinary_weight_affine.c&lang=ru#line-97)
@@ -4989,7 +4989,7 @@ rt_function_error_t free_binary_weight_convolution_local_context ( rt_function_t
 **Форма вызова [`free_binary_weight_convolution_local_context`](../ml.lm2#L3026):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_binary_weight_convolution_local_context(input_f)
 ```
 
 **Реализация C:** [binary_weight_convolution.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fbinary_weight_convolution.c&lang=ru#line-53)
@@ -5021,7 +5021,7 @@ rt_function_error_t free_celu_local_context ( rt_function_t * f )
 **Форма вызова [`free_celu_local_context`](../ml.lm2#L3032):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_celu_local_context(input_f)
 ```
 
 **Реализация C:** [celu.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcelu.c&lang=ru#line-79)
@@ -5053,7 +5053,7 @@ rt_function_error_t free_concatenate_local_context ( rt_function_t * f )
 **Форма вызова [`free_concatenate_local_context`](../ml.lm2#L3038):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_concatenate_local_context(input_f)
 ```
 
 **Реализация C:** [concatenate.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fconcatenate.c&lang=ru#line-83)
@@ -5085,7 +5085,7 @@ rt_function_error_t free_convolution_local_context ( rt_function_t * f )
 **Форма вызова [`free_convolution_local_context`](../ml.lm2#L3044):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_convolution_local_context(input_f)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/convolution.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-52) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/convolution.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fconvolution.c&lang=ru#line-99)
@@ -5117,7 +5117,7 @@ rt_function_error_t free_crelu_local_context ( rt_function_t * f )
 **Форма вызова [`free_crelu_local_context`](../ml.lm2#L3050):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_crelu_local_context(input_f)
 ```
 
 **Реализация C:** [crelu.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fcrelu.c&lang=ru#line-80)
@@ -5149,7 +5149,7 @@ rt_function_error_t free_deconvolution_local_context ( rt_function_t * f )
 **Форма вызова [`free_deconvolution_local_context`](../ml.lm2#L3056):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_deconvolution_local_context(input_f)
 ```
 
 **Реализация C:** [deconvolution.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fdeconvolution.c&lang=ru#line-119)
@@ -5181,7 +5181,7 @@ rt_function_error_t free_depthwise_convolution_local_context ( rt_function_t * f
 **Форма вызова [`free_depthwise_convolution_local_context`](../ml.lm2#L3062):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_depthwise_convolution_local_context(input_f)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/functions/implements/neural_network/convolution/depthwise_convolution.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-71) · [nnabla_c_runtime/src/functions/implements/neural_network/convolution/depthwise_convolution.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fconvolution%2Fdepthwise_convolution.c&lang=ru#line-203)
@@ -5213,7 +5213,7 @@ rt_function_error_t free_div2_local_context ( rt_function_t * f )
 **Форма вызова [`free_div2_local_context`](../ml.lm2#L3068):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_div2_local_context(input_f)
 ```
 
 **Реализация C:** [div2.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fdiv2.c&lang=ru#line-73)
@@ -5245,7 +5245,7 @@ rt_function_error_t free_dropout_local_context ( rt_function_t * f )
 **Форма вызова [`free_dropout_local_context`](../ml.lm2#L3074):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_dropout_local_context(input_f)
 ```
 
 **Реализация C:** [dropout.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fstochasticity%2Fdropout.c&lang=ru#line-71)
@@ -5277,7 +5277,7 @@ rt_function_error_t free_elu_local_context ( rt_function_t * f )
 **Форма вызова [`free_elu_local_context`](../ml.lm2#L3080):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_elu_local_context(input_f)
 ```
 
 **Реализация C:** [elu.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Felu.c&lang=ru#line-40)
@@ -5309,7 +5309,7 @@ rt_function_error_t free_exp_local_context ( rt_function_t * f )
 **Форма вызова [`free_exp_local_context`](../ml.lm2#L3086):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_exp_local_context(input_f)
 ```
 
 **Реализация C:** [exp.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fexp.c&lang=ru#line-76)
@@ -5341,7 +5341,7 @@ rt_function_error_t free_flip_local_context ( rt_function_t * f )
 **Форма вызова [`free_flip_local_context`](../ml.lm2#L3092):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 ```
 
 <a id="worked-capi_b4aaf2256969bab9"></a>
@@ -5350,7 +5350,7 @@ ml\nnabla\nnabla_c_runtime\free_flip_local_context(input_f)
 Вызовем `free_flip_local_context` один раз и сравним код с ожидаемым для этого случая.
 
 ```lm2
-observed :ml\nnabla\nnabla_c_runtime\rt_function_error_t ml\nnabla\nnabla_c_runtime\free_flip_local_context(f)
+observed :ml.nnabla\nnabla_c_runtime\rt_function_error_t ml.nnabla\nnabla_c_runtime\free_flip_local_context(f)
 matched :int (observed = expectedStatus)
 ```
 
@@ -5385,7 +5385,7 @@ rt_function_error_t free_identity_local_context ( rt_function_t * f )
 **Форма вызова [`free_identity_local_context`](../ml.lm2#L3098):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_identity_local_context(input_f)
 ```
 
 **Реализация C:** [identity.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fidentity.c&lang=ru#line-70)
@@ -5417,7 +5417,7 @@ rt_function_error_t free_leaky_relu_local_context ( rt_function_t * f )
 **Форма вызова [`free_leaky_relu_local_context`](../ml.lm2#L3104):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_leaky_relu_local_context(input_f)
 ```
 
 **Реализация C:** [leakyrelu.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fleakyrelu.c&lang=ru#line-57)
@@ -5449,7 +5449,7 @@ rt_function_error_t free_log_local_context ( rt_function_t * f )
 **Форма вызова [`free_log_local_context`](../ml.lm2#L3110):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_log_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_log_local_context(input_f)
 ```
 
 **Реализация C:** [log.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Flog.c&lang=ru#line-75)
@@ -5481,7 +5481,7 @@ rt_function_error_t free_matrix_diag_local_context ( rt_function_t * f )
 **Форма вызова [`free_matrix_diag_local_context`](../ml.lm2#L3116):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_matrix_diag_local_context(input_f)
 ```
 
 **Реализация C:** [matrix_diag.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag.c&lang=ru#line-77)
@@ -5513,7 +5513,7 @@ rt_function_error_t free_matrix_diag_part_local_context ( rt_function_t * f )
 **Форма вызова [`free_matrix_diag_part_local_context`](../ml.lm2#L3122):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_matrix_diag_part_local_context(input_f)
 ```
 
 **Реализация C:** [matrix_diag_part.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fmatrix_diag_part.c&lang=ru#line-77)
@@ -5545,7 +5545,7 @@ rt_function_error_t free_max_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`free_max_pooling_local_context`](../ml.lm2#L3128):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_max_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [max_pooling.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fmax_pooling.c&lang=ru#line-36)
@@ -5577,7 +5577,7 @@ rt_function_error_t free_maximum2_local_context ( rt_function_t * f )
 **Форма вызова [`free_maximum2_local_context`](../ml.lm2#L3134):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_maximum2_local_context(input_f)
 ```
 
 **Реализация C:** [maximum2.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum2.c&lang=ru#line-53)
@@ -5609,7 +5609,7 @@ rt_function_error_t free_maximum_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_maximum_scalar_local_context`](../ml.lm2#L3140):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_maximum_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [maximum_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fmaximum_scalar.c&lang=ru#line-51)
@@ -5641,7 +5641,7 @@ rt_function_error_t free_mean_subtraction_local_context ( rt_function_t * f )
 **Форма вызова [`free_mean_subtraction_local_context`](../ml.lm2#L3146):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_mean_subtraction_local_context(input_f)
 ```
 
 **Реализация C:** [mean_subtraction.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fnormalization%2Fmean_subtraction.c&lang=ru#line-53)
@@ -5673,7 +5673,7 @@ rt_function_error_t free_minimum2_local_context ( rt_function_t * f )
 **Форма вызова [`free_minimum2_local_context`](../ml.lm2#L3152):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_minimum2_local_context(input_f)
 ```
 
 **Реализация C:** [minimum2.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum2.c&lang=ru#line-53)
@@ -5705,7 +5705,7 @@ rt_function_error_t free_minimum_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_minimum_scalar_local_context`](../ml.lm2#L3158):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_minimum_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [minimum_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fminimum_scalar.c&lang=ru#line-51)
@@ -5737,7 +5737,7 @@ rt_function_error_t free_mul2_local_context ( rt_function_t * f )
 **Форма вызова [`free_mul2_local_context`](../ml.lm2#L3164):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_mul2_local_context(input_f)
 ```
 
 **Реализация C:** [mul2.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul2.c&lang=ru#line-74)
@@ -5769,7 +5769,7 @@ rt_function_error_t free_mul_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_mul_scalar_local_context`](../ml.lm2#L3170):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_mul_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [mul_scalar.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fmul_scalar.c&lang=ru#line-69)
@@ -5801,7 +5801,7 @@ rt_function_error_t free_pad_local_context ( rt_function_t * f )
 **Форма вызова [`free_pad_local_context`](../ml.lm2#L3176):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_pad_local_context(input_f)
 ```
 
 **Реализация C:** [pad.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fpad.c&lang=ru#line-90)
@@ -5833,7 +5833,7 @@ rt_function_error_t free_pow2_local_context ( rt_function_t * f )
 **Форма вызова [`free_pow2_local_context`](../ml.lm2#L3182):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_pow2_local_context(input_f)
 ```
 
 **Реализация C:** [pow2.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow2.c&lang=ru#line-53)
@@ -5865,7 +5865,7 @@ rt_function_error_t free_pow_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_pow_scalar_local_context`](../ml.lm2#L3188):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_pow_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [pow_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fpow_scalar.c&lang=ru#line-51)
@@ -5897,7 +5897,7 @@ rt_function_error_t free_prelu_local_context ( rt_function_t * f )
 **Форма вызова [`free_prelu_local_context`](../ml.lm2#L3194):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_prelu_local_context(input_f)
 ```
 
 **Реализация C:** [prelu.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fprelu.c&lang=ru#line-76)
@@ -5929,7 +5929,7 @@ rt_function_error_t free_r_div_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_r_div_scalar_local_context`](../ml.lm2#L3200):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_r_div_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [r_div_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_div_scalar.c&lang=ru#line-51)
@@ -5961,7 +5961,7 @@ rt_function_error_t free_r_pow_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_r_pow_scalar_local_context`](../ml.lm2#L3206):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_r_pow_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [r_pow_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_pow_scalar.c&lang=ru#line-51)
@@ -5993,7 +5993,7 @@ rt_function_error_t free_r_sub_scalar_local_context ( rt_function_t * f )
 **Форма вызова [`free_r_sub_scalar_local_context`](../ml.lm2#L3212):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_r_sub_scalar_local_context(input_f)
 ```
 
 **Реализация C:** [r_sub_scalar.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fr_sub_scalar.c&lang=ru#line-51)
@@ -6025,7 +6025,7 @@ rt_function_error_t free_relu_local_context ( rt_function_t * f )
 **Форма вызова [`free_relu_local_context`](../ml.lm2#L3218):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_relu_local_context(input_f)
 ```
 
 **Реализация C:** [relu.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Frelu.c&lang=ru#line-90)
@@ -6057,7 +6057,7 @@ rt_function_error_t free_reshape_local_context ( rt_function_t * f )
 **Форма вызова [`free_reshape_local_context`](../ml.lm2#L3224):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_reshape_local_context(input_f)
 ```
 
 **Реализация C:** [reshape.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Freshape.c&lang=ru#line-83)
@@ -6089,7 +6089,7 @@ rt_function_error_t free_round_local_context ( rt_function_t * f )
 **Форма вызова [`free_round_local_context`](../ml.lm2#L3230):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_round_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_round_local_context(input_f)
 ```
 
 **Реализация C:** [round.c:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fmath%2Fround.c&lang=ru#line-75)
@@ -6121,7 +6121,7 @@ rt_function_error_t free_selu_local_context ( rt_function_t * f )
 **Форма вызова [`free_selu_local_context`](../ml.lm2#L3236):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_selu_local_context(input_f)
 ```
 
 **Реализация C:** [selu.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fselu.c&lang=ru#line-40)
@@ -6153,7 +6153,7 @@ rt_function_error_t free_shift_local_context ( rt_function_t * f )
 **Форма вызова [`free_shift_local_context`](../ml.lm2#L3242):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_shift_local_context(input_f)
 ```
 
 **Реализация C:** [shift.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fshift.c&lang=ru#line-102)
@@ -6185,7 +6185,7 @@ rt_function_error_t free_sigmoid_local_context ( rt_function_t * f )
 **Форма вызова [`free_sigmoid_local_context`](../ml.lm2#L3248):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_sigmoid_local_context(input_f)
 ```
 
 **Реализация C:** [sigmoid.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsigmoid.c&lang=ru#line-78)
@@ -6217,7 +6217,7 @@ rt_function_error_t free_sign_local_context ( rt_function_t * f )
 **Форма вызова [`free_sign_local_context`](../ml.lm2#L3254):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_sign_local_context(input_f)
 ```
 
 **Реализация C:** [sign.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Flogical%2Fsign.c&lang=ru#line-40)
@@ -6249,7 +6249,7 @@ rt_function_error_t free_slice_local_context ( rt_function_t * f )
 **Форма вызова [`free_slice_local_context`](../ml.lm2#L3260):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_slice_local_context(input_f)
 ```
 
 **Реализация C:** [slice.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fslice.c&lang=ru#line-94)
@@ -6281,7 +6281,7 @@ rt_function_error_t free_softmax_local_context ( rt_function_t * f )
 **Форма вызова [`free_softmax_local_context`](../ml.lm2#L3266):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_softmax_local_context(input_f)
 ```
 
 **Реализация C:** [softmax.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fsoftmax.c&lang=ru#line-73)
@@ -6313,7 +6313,7 @@ rt_function_error_t free_split_local_context ( rt_function_t * f )
 **Форма вызова [`free_split_local_context`](../ml.lm2#L3272):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_split_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_split_local_context(input_f)
 ```
 
 **Реализация C:** [split.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fsplit.c&lang=ru#line-73)
@@ -6345,7 +6345,7 @@ rt_function_error_t free_stack_local_context ( rt_function_t * f )
 **Форма вызова [`free_stack_local_context`](../ml.lm2#L3278):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_stack_local_context(input_f)
 ```
 
 **Реализация C:** [stack.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Fstack.c&lang=ru#line-70)
@@ -6377,7 +6377,7 @@ rt_function_error_t free_sub2_local_context ( rt_function_t * f )
 **Форма вызова [`free_sub2_local_context`](../ml.lm2#L3284):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_sub2_local_context(input_f)
 ```
 
 **Реализация C:** [sub2.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farithmetic%2Fsub2.c&lang=ru#line-74)
@@ -6409,7 +6409,7 @@ rt_function_error_t free_sum_local_context ( rt_function_t * f )
 **Форма вызова [`free_sum_local_context`](../ml.lm2#L3290):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_sum_local_context(input_f)
 ```
 
 **Реализация C:** [sum.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Freduction%2Fsum.c&lang=ru#line-76)
@@ -6441,7 +6441,7 @@ rt_function_error_t free_sum_pooling_local_context ( rt_function_t * f )
 **Форма вызова [`free_sum_pooling_local_context`](../ml.lm2#L3296):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_sum_pooling_local_context(input_f)
 ```
 
 **Реализация C:** [sum_pooling.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Fsum_pooling.c&lang=ru#line-35)
@@ -6473,7 +6473,7 @@ rt_function_error_t free_swish_local_context ( rt_function_t * f )
 **Форма вызова [`free_swish_local_context`](../ml.lm2#L3302):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_swish_local_context(input_f)
 ```
 
 **Реализация C:** [swish.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Fswish.c&lang=ru#line-77)
@@ -6505,7 +6505,7 @@ rt_function_error_t free_tanh_local_context ( rt_function_t * f )
 **Форма вызова [`free_tanh_local_context`](../ml.lm2#L3308):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_tanh_local_context(input_f)
 ```
 
 **Реализация C:** [tanh.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Factivation%2Ftanh.c&lang=ru#line-72)
@@ -6537,7 +6537,7 @@ rt_function_error_t free_transpose_local_context ( rt_function_t * f )
 **Форма вызова [`free_transpose_local_context`](../ml.lm2#L3314):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_transpose_local_context(input_f)
 ```
 
 **Реализация C:** [transpose.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Farray%2Ftranspose.c&lang=ru#line-92)
@@ -6569,7 +6569,7 @@ rt_function_error_t free_unpooling_local_context ( rt_function_t * f )
 **Форма вызова [`free_unpooling_local_context`](../ml.lm2#L3320):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
+ml.nnabla\nnabla_c_runtime\free_unpooling_local_context(input_f)
 ```
 
 **Реализация C:** [unpooling.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Ffunctions%2Fimplements%2Fneural_network%2Funpooling.c&lang=ru#line-87)
@@ -6601,7 +6601,7 @@ int lmx_nnabla_initialize_nnb ( rt_context_pointer context , void * data , size_
 **Форма вызова [`lmx_nnabla_initialize_nnb`](../ml.lm2#L2027):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
+ml.nnabla\nnabla_c_runtime\lmx_nnabla_initialize_nnb(input_context input_data input_size)
 ```
 
 **Реализация C:** [nnb_checked.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=ru#line-126)
@@ -6632,7 +6632,7 @@ int lmx_nnabla_validate_nnb ( const void * data , size_t size )
 **Форма вызова [`lmx_nnabla_validate_nnb`](../ml.lm2#L1996):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
+ml.nnabla\nnabla_c_runtime\lmx_nnabla_validate_nnb(input_data input_size)
 ```
 
 **Реализация C:** [nnb_checked.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fsrc%2Fnnb_checked.c&lang=ru#line-65)
@@ -6666,7 +6666,7 @@ rt_return_value_t rt_add_callback ( rt_context_pointer context , nn_function_typ
 **Форма вызова [`rt_add_callback`](../ml.lm2#L2012):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
+ml.nnabla\nnabla_c_runtime\rt_add_callback(input_context input_type input_allocate_local_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-44) · [nnabla_c_runtime/src/runtime/runtime.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-74)
@@ -6698,7 +6698,7 @@ rt_return_value_t rt_allocate_context ( rt_context_pointer * context )
 **Форма вызова [`rt_allocate_context`](../ml.lm2#L2192):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
+ml.nnabla\nnabla_c_runtime\rt_allocate_context(input_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-30) · [nnabla_c_runtime/src/runtime/runtime.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-30)
@@ -6728,7 +6728,7 @@ const char * const rt_c_runtime_version ( void )
 **Форма вызова [`rt_c_runtime_version`](../ml.lm2#L2158):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_c_runtime_version()
+ml.nnabla\nnabla_c_runtime\rt_c_runtime_version()
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-237) · [nnabla_c_runtime/src/runtime/runtime.c:399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-399)
@@ -6760,7 +6760,7 @@ rt_return_value_t rt_forward ( rt_context_pointer context )
 **Форма вызова [`rt_forward`](../ml.lm2#L3350):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_forward(input_context)
+ml.nnabla\nnabla_c_runtime\rt_forward(input_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-226) · [nnabla_c_runtime/src/runtime/runtime.c:373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-373)
@@ -6792,7 +6792,7 @@ rt_return_value_t rt_free_context ( rt_context_pointer * context )
 **Форма вызова [`rt_free_context`](../ml.lm2#L2199):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_free_context(input_context)
+ml.nnabla\nnabla_c_runtime\rt_free_context(input_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-161) · [nnabla_c_runtime/src/runtime/runtime.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-248)
@@ -6825,7 +6825,7 @@ rt_return_value_t rt_initialize_context ( rt_context_pointer context , nn_networ
 **Форма вызова [`rt_initialize_context`](../ml.lm2#L2042):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
+ml.nnabla\nnabla_c_runtime\rt_initialize_context(input_context input_network)
 ```
 
 <details>
@@ -6886,7 +6886,7 @@ void * rt_input_buffer ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_input_buffer`](../ml.lm2#L2093):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_input_buffer(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-215) · [nnabla_c_runtime/src/runtime/runtime.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-318)
@@ -6919,7 +6919,7 @@ int rt_input_dimension ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_input_dimension`](../ml.lm2#L2056):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_input_dimension(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-211) · [nnabla_c_runtime/src/runtime/runtime.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-307)
@@ -6953,7 +6953,7 @@ int rt_input_shape ( rt_context_pointer context , size_t index , size_t shape_in
 **Форма вызова [`rt_input_shape`](../ml.lm2#L2139):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
+ml.nnabla\nnabla_c_runtime\rt_input_shape(input_context input_index input_shape_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-213) · [nnabla_c_runtime/src/runtime/runtime.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-312)
@@ -6986,7 +6986,7 @@ int rt_input_size ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_input_size`](../ml.lm2#L2064):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 ```
 
 <a id="worked-capi_8687f6f531099ef7"></a>
@@ -6996,7 +6996,7 @@ ml\nnabla\nnabla_c_runtime\rt_input_size(input_context input_index)
 
 ```lm2
 int:
-    measured := ml\nnabla\nnabla_c_runtime\rt_input_size(context index)
+    measured := ml.nnabla\nnabla_c_runtime\rt_input_size(context index)
     atLeast16 := measured >= 16
 ```
 
@@ -7032,7 +7032,7 @@ nn_variable_t * rt_input_variable ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_input_variable`](../ml.lm2#L2115):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_input_variable(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:224](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-224) · [nnabla_c_runtime/src/runtime/runtime.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-357)
@@ -7062,7 +7062,7 @@ const char * const rt_nnabla_version ( void )
 **Форма вызова [`rt_nnabla_version`](../ml.lm2#L2164):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_nnabla_version()
+ml.nnabla\nnabla_c_runtime\rt_nnabla_version()
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-236) · [nnabla_c_runtime/src/runtime/runtime.c:397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-397)
@@ -7092,7 +7092,7 @@ const char * const rt_nnb_revision ( void )
 **Форма вызова [`rt_nnb_revision`](../ml.lm2#L2170):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_nnb_revision()
+ml.nnabla\nnabla_c_runtime\rt_nnb_revision()
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-242) · [nnabla_c_runtime/src/runtime/runtime.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-403)
@@ -7122,7 +7122,7 @@ const int rt_nnb_version ( void )
 **Пример LMX:**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+ml.nnabla\nnabla_c_runtime\rt_nnb_version()
 ```
 
 Ожидаемый результат — `3`.
@@ -7130,7 +7130,7 @@ ml\nnabla\nnabla_c_runtime\rt_nnb_version()
 **Форма вызова [`rt_nnb_version`](../ml.lm2#L2179):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_nnb_version()
+ml.nnabla\nnabla_c_runtime\rt_nnb_version()
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-238) · [nnabla_c_runtime/src/runtime/runtime.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-401)
@@ -7162,7 +7162,7 @@ int rt_num_of_input ( rt_context_pointer context )
 **Форма вызова [`rt_num_of_input`](../ml.lm2#L3332):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
+ml.nnabla\nnabla_c_runtime\rt_num_of_input(input_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-207) · [nnabla_c_runtime/src/runtime/runtime.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-289)
@@ -7194,7 +7194,7 @@ int rt_num_of_output ( rt_context_pointer context )
 **Форма вызова [`rt_num_of_output`](../ml.lm2#L3339):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
+ml.nnabla\nnabla_c_runtime\rt_num_of_output(input_context)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-208) · [nnabla_c_runtime/src/runtime/runtime.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-323)
@@ -7227,7 +7227,7 @@ void * rt_output_buffer ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_output_buffer`](../ml.lm2#L2101):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_output_buffer(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-216) · [nnabla_c_runtime/src/runtime/runtime.c:352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-352)
@@ -7260,7 +7260,7 @@ int rt_output_dimension ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_output_dimension`](../ml.lm2#L2072):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_output_dimension(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-212) · [nnabla_c_runtime/src/runtime/runtime.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-341)
@@ -7294,7 +7294,7 @@ int rt_output_shape ( rt_context_pointer context , size_t index , size_t shape_i
 **Форма вызова [`rt_output_shape`](../ml.lm2#L2148):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
+ml.nnabla\nnabla_c_runtime\rt_output_shape(input_context input_index input_shape_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-214) · [nnabla_c_runtime/src/runtime/runtime.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-346)
@@ -7327,7 +7327,7 @@ int rt_output_size ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_output_size`](../ml.lm2#L2080):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_output_size(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-210) · [nnabla_c_runtime/src/runtime/runtime.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-327)
@@ -7360,7 +7360,7 @@ nn_variable_t * rt_output_variable ( rt_context_pointer context , size_t index )
 **Форма вызова [`rt_output_variable`](../ml.lm2#L2124):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
+ml.nnabla\nnabla_c_runtime\rt_output_variable(input_context input_index)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-225) · [nnabla_c_runtime/src/runtime/runtime.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-365)
@@ -7390,7 +7390,7 @@ void rt_set_free ( void ( * user_free ) ( void * ptr ) )
 **Форма вызова [`rt_set_free`](../ml.lm2#L1953):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
+ml.nnabla\nnabla_c_runtime\rt_set_free(input_user_free)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-42) · [nnabla_c_runtime/src/runtime/runtime.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-66)
@@ -7420,7 +7420,7 @@ void rt_set_malloc ( void * ( * user_malloc ) ( size_t size ) )
 **Форма вызова [`rt_set_malloc`](../ml.lm2#L1963):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
+ml.nnabla\nnabla_c_runtime\rt_set_malloc(input_user_malloc)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-41) · [nnabla_c_runtime/src/runtime/runtime.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-58)
@@ -7450,7 +7450,7 @@ void rt_set_variable_free ( void ( * user_free ) ( void * ptr ) )
 **Форма вызова [`rt_set_variable_free`](../ml.lm2#L1973):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
+ml.nnabla\nnabla_c_runtime\rt_set_variable_free(input_user_free)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-40) · [nnabla_c_runtime/src/runtime/runtime.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-50)
@@ -7480,7 +7480,7 @@ void rt_set_variable_malloc ( void * ( * user_malloc ) ( size_t size ) )
 **Форма вызова [`rt_set_variable_malloc`](../ml.lm2#L1983):**
 
 ```lm2
-ml\nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
+ml.nnabla\nnabla_c_runtime\rt_set_variable_malloc(input_user_malloc)
 ```
 
 **Реализация C — варианты исходников:** [compat/src/runtime/runtime.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnnabla_c_runtime%2Fcompat%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-39) · [nnabla_c_runtime/src/runtime/runtime.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnabla_c_runtime%2Fsrc%2Fruntime%2Fruntime.c&lang=ru#line-42)

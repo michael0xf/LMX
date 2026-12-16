@@ -9,10 +9,10 @@ Supply the contour (0, 0), (1, 0), (0, 1). Use `tessTesselate` to make three-ver
 
 ```lm2
 TriangleCount:
-    mesh :@geo\tessellation\libtess2\TESStesselator
+    mesh :@geo.tessellation\libtess2\TESStesselator
     return: int
     run:
-        return: geo\tessellation\libtess2\tessGetElementCount(mesh)
+        return: geo.tessellation\libtess2\tessGetElementCount(mesh)
 ```
 
 The contour is already triangular. Three vertices produce one element.
@@ -59,7 +59,7 @@ void tessAddContour ( TESStesselator * tess , int size , const void * pointer , 
 **Call shape [`tessAddContour`](../geo.lm2#L5354):**
 
 ```lm2
-geo\tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
+geo.tessellation\libtess2\tessAddContour(input_tess input_size input_pointer input_stride input_count)
 ```
 
 **C implementation:** [tess.c:927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-927)
@@ -89,7 +89,7 @@ void tessDeleteTess ( TESStesselator * tess )
 **Call shape [`tessDeleteTess`](../geo.lm2#L5475):**
 
 ```lm2
-geo\tessellation\libtess2\tessDeleteTess(input_tess)
+geo.tessellation\libtess2\tessDeleteTess(input_tess)
 ```
 
 **C implementation:** [tess.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-665)
@@ -121,7 +121,7 @@ int tessGetElementCount ( TESStesselator * tess )
 **Call shape [`tessGetElementCount`](../geo.lm2#L5428):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElementCount(input_tess)
+geo.tessellation\libtess2\tessGetElementCount(input_tess)
 ```
 
 **C implementation:** [tess.c:1119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1119)
@@ -153,7 +153,7 @@ const TESSindex * tessGetElements ( TESStesselator * tess )
 **Call shape [`tessGetElements`](../geo.lm2#L5446):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetElements(input_tess)
+geo.tessellation\libtess2\tessGetElements(input_tess)
 ```
 
 **C implementation:** [tess.c:1124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1124)
@@ -185,7 +185,7 @@ TESSstatus tessGetStatus ( TESStesselator * tess )
 **Call shape [`tessGetStatus`](../geo.lm2#L5417):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetStatus(input_tess)
+geo.tessellation\libtess2\tessGetStatus(input_tess)
 ```
 
 **C implementation:** [tess.c:1129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1129)
@@ -217,7 +217,7 @@ int tessGetVertexCount ( TESStesselator * tess )
 **Call shape [`tessGetVertexCount`](../geo.lm2#L5435):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexCount(input_tess)
+geo.tessellation\libtess2\tessGetVertexCount(input_tess)
 ```
 
 <a id="worked-capi_26428dc780dcabde"></a>
@@ -227,7 +227,7 @@ Compare the result of `tessGetVertexCount` with a threshold of 16, including the
 
 ```lm2
 int:
-    measured := geo\tessellation\libtess2\tessGetVertexCount(tess)
+    measured := geo.tessellation\libtess2\tessGetVertexCount(tess)
     atLeast16 := measured >= 16
 ```
 
@@ -262,7 +262,7 @@ const TESSindex * tessGetVertexIndices ( TESStesselator * tess )
 **Call shape [`tessGetVertexIndices`](../geo.lm2#L5455):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertexIndices(input_tess)
+geo.tessellation\libtess2\tessGetVertexIndices(input_tess)
 ```
 
 **C implementation:** [tess.c:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1114)
@@ -294,7 +294,7 @@ const TESSreal * tessGetVertices ( TESStesselator * tess )
 **Call shape [`tessGetVertices`](../geo.lm2#L5466):**
 
 ```lm2
-geo\tessellation\libtess2\tessGetVertices(input_tess)
+geo.tessellation\libtess2\tessGetVertices(input_tess)
 ```
 
 **C implementation:** [tess.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1109)
@@ -326,7 +326,7 @@ TESStesselator * tessNewTess ( TESSalloc * alloc )
 **Call shape [`tessNewTess`](../geo.lm2#L5403):**
 
 ```lm2
-geo\tessellation\libtess2\tessNewTess(input_alloc)
+geo.tessellation\libtess2\tessNewTess(input_alloc)
 ```
 
 <details>
@@ -368,7 +368,7 @@ void tessSetOption ( TESStesselator * tess , int option , int value )
 **Call shape [`tessSetOption`](../geo.lm2#L5369):**
 
 ```lm2
-geo\tessellation\libtess2\tessSetOption(input_tess input_option input_value)
+geo.tessellation\libtess2\tessSetOption(input_tess input_option input_value)
 ```
 
 **C implementation:** [tess.c:999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-999)
@@ -406,7 +406,7 @@ specific failure status)
 **Call shape [`tessTesselate`](../geo.lm2#L5391):**
 
 ```lm2
-geo\tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
+geo.tessellation\libtess2\tessTesselate(input_tess input_windingRule input_elementType input_polySize input_vertexSize input_normal)
 ```
 
 **C implementation:** [tess.c:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtess2%2FSource%2Ftess.c&lang=en#line-1013)
@@ -429,14 +429,14 @@ SquareTriangulation:
     return: int
     run:
         contour :[8]float [0, 0, 2, 0, 2, 2, 0, 2]
-        tess :@geo\tessellation\libtess2\TESStesselator geo\tessellation\tessNewTess(0)
+        tess :@geo.tessellation\libtess2\TESStesselator geo.tessellation\tessNewTess(0)
         Standard\assert(tess != 0)
-        geo\tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
-        Standard\assert(geo\tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
-        count :int geo\tessellation\tessGetElementCount(tess)
+        geo.tessellation\tessAddContour(tess 2 @contour[0] 2 * sizeof(float) 4)
+        Standard\assert(geo.tessellation\tessTesselate(tess LibTess2Native\oddWinding() LibTess2Native\polygonElements() 3 2 0))
+        count :int geo.tessellation\tessGetElementCount(tess)
         Standard\assert(count = 2)
-        const: vertices :@float geo\tessellation\tessGetVertices(tess)
-        const: indices :@int geo\tessellation\tessGetElements(tess)
+        const: vertices :@float geo.tessellation\tessGetVertices(tess)
+        const: indices :@int geo.tessellation\tessGetElements(tess)
         area :double 0
         i :int 0
         while: i < count
@@ -450,10 +450,10 @@ SquareTriangulation:
                 uy := vertices[2 * b + 1] - vertices[2 * a + 1]
                 vx := vertices[2 * third] - vertices[2 * a]
                 vy := vertices[2 * third + 1] - vertices[2 * a + 1]
-            area := area + 0.5 * math\fabs(ux * vy - uy * vx)
+            area := area + 0.5 * math.fabs(ux * vy - uy * vx)
             i := i + 1
-        Standard\assert(math\fabs(area - 4) < 1e-6)
-        geo\tessellation\tessDeleteTess(tess)
+        Standard\assert(math.fabs(area - 4) < 1e-6)
+        geo.tessellation\tessDeleteTess(tess)
         Standard\puts("square triangulation = 2 triangles; total area = 4")
         return: 0
 ```

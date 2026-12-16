@@ -15,7 +15,7 @@ HasRequiredJansson:
             major := 2
             minor := 15
             patch := 1
-            order := document\json\jansson\jansson_version_cmp(major minor patch)
+            order := document.json\jansson\jansson_version_cmp(major minor patch)
         return: order >= 0
 ```
 
@@ -62,7 +62,7 @@ int jansson_version_cmp ( int major , int minor , int micro )
 **LMX example:**
 
 ```lm2
-document\json\jansson\jansson_version_cmp(2 15 1)
+document.json\jansson\jansson_version_cmp(2 15 1)
 ```
 
 Expected result — `0`.
@@ -70,7 +70,7 @@ Expected result — `0`.
 **Call shape [`jansson_version_cmp`](../document.lm2#L64203):**
 
 ```lm2
-document\json\jansson\jansson_version_cmp(input_major input_minor input_micro)
+document.json\jansson\jansson_version_cmp(input_major input_minor input_micro)
 ```
 
 **C implementation:** [version.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-16)
@@ -100,7 +100,7 @@ const char * jansson_version_str ( void )
 **Call shape [`jansson_version_str`](../document.lm2#L64812):**
 
 ```lm2
-document\json\jansson\jansson_version_str()
+document.json\jansson\jansson_version_str()
 ```
 
 **C implementation:** [version.c:14](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fversion.c&lang=en#line-14)
@@ -130,7 +130,7 @@ json_t * json_array ( void )
 **Call shape [`json_array`](../document.lm2#L64821):**
 
 ```lm2
-document\json\jansson\array()
+document.json\jansson\array()
 ```
 
 **C implementation:** [value.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-433)
@@ -161,7 +161,7 @@ static JSON_INLINE int json_array_append ( json_t * array , json_t * value )
 **Call shape [`json_array_append`](../document.lm2#L64996):**
 
 ```lm2
-document\json\jansson\array_append(input_array input_value)
+document.json\jansson\array_append(input_array input_value)
 ```
 
 **Implementation in header:** [jansson.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-303) · [LMX adapter: document.lm2:64990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64990)
@@ -192,7 +192,7 @@ int json_array_append_new ( json_t * array , json_t * value )
 **Call shape [`json_array_append_new`](../document.lm2#L65002):**
 
 ```lm2
-document\json\jansson\array_append_new(input_array input_value)
+document.json\jansson\array_append_new(input_array input_value)
 ```
 
 **C implementation:** [value.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-533)
@@ -222,7 +222,7 @@ int json_array_clear ( json_t * array )
 **Call shape [`json_array_clear`](../document.lm2#L64986):**
 
 ```lm2
-document\json\jansson\array_clear(input_array)
+document.json\jansson\array_clear(input_array)
 ```
 
 **C implementation:** [value.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-607)
@@ -253,7 +253,7 @@ int json_array_extend ( json_t * array , json_t * other )
 **Call shape [`json_array_extend`](../document.lm2#L64977):**
 
 ```lm2
-document\json\jansson\array_extend(input_array input_other)
+document.json\jansson\array_extend(input_array input_other)
 ```
 
 **C implementation:** [value.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-622)
@@ -284,7 +284,7 @@ json_t * json_array_get ( const json_t * array , size_t index ) JANSSON_ATTRS ( 
 **Call shape [`json_array_get`](../document.lm2#L64472):**
 
 ```lm2
-document\json\jansson\array_get(input_array input_index)
+document.json\jansson\array_get(input_array input_index)
 ```
 
 **C implementation:** [value.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-468)
@@ -316,7 +316,7 @@ static JSON_INLINE int json_array_insert ( json_t * array , size_t ind , json_t 
 **Call shape [`json_array_insert`](../document.lm2#L64775):**
 
 ```lm2
-document\json\jansson\array_insert(input_array input_ind input_value)
+document.json\jansson\array_insert(input_array input_ind input_value)
 ```
 
 **Implementation in header:** [jansson.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-307) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
@@ -348,7 +348,7 @@ int json_array_insert_new ( json_t * array , size_t index , json_t * value )
 **Call shape [`json_array_insert_new`](../document.lm2#L64795):**
 
 ```lm2
-document\json\jansson\array_insert_new(input_array input_index input_value)
+document.json\jansson\array_insert_new(input_array input_index input_value)
 ```
 
 **C implementation:** [value.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-556)
@@ -379,7 +379,7 @@ int json_array_remove ( json_t * array , size_t index )
 **Call shape [`json_array_remove`](../document.lm2#L64761):**
 
 ```lm2
-document\json\jansson\array_remove(input_array input_index)
+document.json\jansson\array_remove(input_array input_index)
 ```
 
 **C implementation:** [value.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-586)
@@ -411,7 +411,7 @@ static JSON_INLINE int json_array_set ( json_t * array , size_t ind , json_t * v
 **Call shape [`json_array_set`](../document.lm2#L64782):**
 
 ```lm2
-document\json\jansson\array_set(input_array input_ind input_value)
+document.json\jansson\array_set(input_array input_ind input_value)
 ```
 
 **Implementation in header:** [jansson.h:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-299) · [LMX adapter: document.lm2:64766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64766)
@@ -443,7 +443,7 @@ int json_array_set_new ( json_t * array , size_t index , json_t * value )
 **Call shape [`json_array_set_new`](../document.lm2#L64802):**
 
 ```lm2
-document\json\jansson\array_set_new(input_array input_index input_value)
+document.json\jansson\array_set_new(input_array input_index input_value)
 ```
 
 **C implementation:** [value.c:480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-480)
@@ -473,7 +473,7 @@ size_t json_array_size ( const json_t * array )
 **Call shape [`json_array_size`](../document.lm2#L64891):**
 
 ```lm2
-document\json\jansson\array_size(input_array)
+document.json\jansson\array_size(input_array)
 ```
 
 <a id="worked-capi_304891d655ed20f0"></a>
@@ -482,7 +482,7 @@ document\json\jansson\array_size(input_array)
 Compare the result of `array_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\json\jansson\array_size(array)
+measured :size_t document.json\jansson\array_size(array)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -517,7 +517,7 @@ json_t * json_copy ( json_t * value ) JANSSON_ATTRS ( ( warn_unused_result ) )
 **Call shape [`json_copy`](../document.lm2#L65099):**
 
 ```lm2
-document\json\jansson\copy(input_value)
+document.json\jansson\copy(input_value)
 ```
 
 <details>
@@ -552,7 +552,7 @@ static JSON_INLINE void json_decref ( json_t * json )
 **Call shape [`json_decref`](../document.lm2#L65019):**
 
 ```lm2
-document\json\jansson\decref(input_json)
+document.json\jansson\decref(input_json)
 ```
 
 **Implementation in header:** [jansson.h:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-131) · [LMX adapter: document.lm2:65015](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65015)
@@ -580,7 +580,7 @@ static JSON_INLINE void json_decrefp ( json_t * * json )
 **Call shape [`json_decrefp`](../document.lm2#L65108):**
 
 ```lm2
-document\json\jansson\decrefp(input_json)
+document.json\jansson\decrefp(input_json)
 ```
 
 **Implementation in header:** [jansson.h:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-137) · [LMX adapter: document.lm2:65104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65104)
@@ -610,7 +610,7 @@ json_t * json_deep_copy ( const json_t * value ) JANSSON_ATTRS ( ( warn_unused_r
 **Call shape [`json_deep_copy`](../document.lm2#L64966):**
 
 ```lm2
-document\json\jansson\deep_copy(input_value)
+document.json\jansson\deep_copy(input_value)
 ```
 
 **C implementation:** [value.c:1082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-1082)
@@ -635,19 +635,19 @@ JanssonDeepCopy:
             settingsJson := "{\"settings\":{\"retries\":3}}\0"
             settingsKey := "settings\0"
             retriesKey := "retries\0"
-        original :@document\json\jansson\json_t document\json\loads(@settingsJson[0], 0, 0)
+        original :@document.json\jansson\json_t document.json\loads(@settingsJson[0], 0, 0)
         Standard\assert(original != 0)
-        copy :@document\json\jansson\json_t document\json\deep_copy(original)
+        copy :@document.json\jansson\json_t document.json\deep_copy(original)
         Standard\assert(copy != 0)
-        settings :@document\json\jansson\json_t document\json\object_get(copy, @settingsKey[0])
+        settings :@document.json\jansson\json_t document.json\object_get(copy, @settingsKey[0])
         Standard\assert(settings != 0)
-        replacement :@document\json\jansson\json_t document\json\integer(7)
+        replacement :@document.json\jansson\json_t document.json\integer(7)
         Standard\assert(replacement != 0)
-        Standard\assert(document\json\object_set_new(settings, @retriesKey[0], replacement) = 0)
-        Standard\assert(document\json\integer_value(document\json\object_get(document\json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
-        Standard\assert(document\json\integer_value(document\json\object_get(settings, @retriesKey[0])) = 7)
-        document\json\decref(copy)
-        document\json\decref(original)
+        Standard\assert(document.json\object_set_new(settings, @retriesKey[0], replacement) = 0)
+        Standard\assert(document.json\integer_value(document.json\object_get(document.json\object_get(original, @settingsKey[0]), @retriesKey[0])) = 3)
+        Standard\assert(document.json\integer_value(document.json\object_get(settings, @retriesKey[0])) = 7)
+        document.json\decref(copy)
+        document.json\decref(original)
         Standard\puts("retries: original 3, copy 7")
         return: 0
 ```
@@ -677,7 +677,7 @@ void json_delete ( json_t * json )
 **Call shape [`json_delete`](../document.lm2#L65025):**
 
 ```lm2
-document\json\jansson\delete(input_json)
+document.json\jansson\delete(input_json)
 ```
 
 <details>
@@ -717,7 +717,7 @@ int json_dump_callback ( const json_t * json , json_dump_callback_t callback , v
 **Call shape [`json_dump_callback`](../document.lm2#L64431):**
 
 ```lm2
-document\json\jansson\dump_callback(input_json input_callback input_data input_flags)
+document.json\jansson\dump_callback(input_json input_callback input_data input_flags)
 ```
 
 **C implementation:** [dump.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-483)
@@ -749,7 +749,7 @@ int json_dump_file ( const json_t * json , const char * path , size_t flags )
 **Call shape [`json_dump_file`](../document.lm2#L64387):**
 
 ```lm2
-document\json\jansson\dump_file(input_json input_path input_flags)
+document.json\jansson\dump_file(input_json input_path input_flags)
 ```
 
 **C implementation:** [dump.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-468)
@@ -782,7 +782,7 @@ size_t json_dumpb ( const json_t * json , char * buffer , size_t size , size_t f
 **Call shape [`json_dumpb`](../document.lm2#L64460):**
 
 ```lm2
-document\json\jansson\dumpb(input_json input_buffer input_size input_flags)
+document.json\jansson\dumpb(input_json input_buffer input_size input_flags)
 ```
 
 **C implementation:** [dump.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-451)
@@ -814,7 +814,7 @@ int json_dumpf ( const json_t * json , FILE * output , size_t flags )
 **Call shape [`json_dumpf`](../document.lm2#L64445):**
 
 ```lm2
-document\json\jansson\dumpf(input_json input_output input_flags)
+document.json\jansson\dumpf(input_json input_output input_flags)
 ```
 
 **C implementation:** [dump.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-460)
@@ -846,7 +846,7 @@ int json_dumpfd ( const json_t * json , int output , size_t flags )
 **Call shape [`json_dumpfd`](../document.lm2#L64414):**
 
 ```lm2
-document\json\jansson\dumpfd(input_json input_output input_flags)
+document.json\jansson\dumpfd(input_json input_output input_flags)
 ```
 
 **C implementation:** [dump.c:464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-464)
@@ -877,7 +877,7 @@ char * json_dumps ( const json_t * json , size_t flags ) JANSSON_ATTRS ( ( warn_
 **Call shape [`json_dumps`](../document.lm2#L64483):**
 
 ```lm2
-document\json\jansson\dumps(input_json input_flags)
+document.json\jansson\dumps(input_json input_flags)
 ```
 
 **C implementation:** [dump.c:428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fdump.c&lang=en#line-428)
@@ -910,7 +910,7 @@ int json_equal ( const json_t * value1 , const json_t * value2 )
 **Call shape [`json_equal`](../document.lm2#L64957):**
 
 ```lm2
-document\json\jansson\equal(input_value1 input_value2)
+document.json\jansson\equal(input_value1 input_value2)
 ```
 
 <details>
@@ -947,7 +947,7 @@ static JSON_INLINE enum json_error_code json_error_code ( const json_error_t * e
 **Call shape [`json_error_code`](../document.lm2#L64881):**
 
 ```lm2
-document\json\jansson\error_code(input_e)
+document.json\jansson\error_code(input_e)
 ```
 
 **Implementation in header:** [jansson.h:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-181) · [LMX adapter: document.lm2:64876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64876)
@@ -975,7 +975,7 @@ json_t * json_false ( void )
 **Call shape [`json_false`](../document.lm2#L64826):**
 
 ```lm2
-document\json\jansson\false()
+document.json\jansson\false()
 ```
 
 **C implementation:** [value.c:981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-981)
@@ -1004,7 +1004,7 @@ void json_get_alloc_funcs ( json_malloc_t * malloc_fn , json_free_t * free_fn )
 **Call shape [`json_get_alloc_funcs`](../document.lm2#L64512):**
 
 ```lm2
-document\json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
+document.json\jansson\get_alloc_funcs(input_malloc_fn input_free_fn)
 ```
 
 **C implementation:** [memory.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-89)
@@ -1034,7 +1034,7 @@ void json_get_alloc_funcs2 ( json_malloc_t * malloc_fn , json_realloc_t * reallo
 **Call shape [`json_get_alloc_funcs2`](../document.lm2#L64525):**
 
 ```lm2
-document\json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+document.json\jansson\get_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 **C implementation:** [memory.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-95)
@@ -1064,7 +1064,7 @@ static JSON_INLINE json_t * json_incref ( json_t * json )
 **Call shape [`json_incref`](../document.lm2#L65011):**
 
 ```lm2
-document\json\jansson\incref(input_json)
+document.json\jansson\incref(input_json)
 ```
 
 **Implementation in header:** [jansson.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-122) · [LMX adapter: document.lm2:65006](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65006)
@@ -1096,7 +1096,7 @@ json_t * json_integer ( json_int_t value )
 **Call shape [`json_integer`](../document.lm2#L64214):**
 
 ```lm2
-document\json\jansson\integer(input_value)
+document.json\jansson\integer(input_value)
 ```
 
 **C implementation:** [value.c:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-884)
@@ -1127,7 +1127,7 @@ int json_integer_set ( json_t * integer , json_int_t value )
 **Call shape [`json_integer_set`](../document.lm2#L64698):**
 
 ```lm2
-document\json\jansson\integer_set(input_integer input_value)
+document.json\jansson\integer_set(input_integer input_value)
 ```
 
 **C implementation:** [value.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-901)
@@ -1157,7 +1157,7 @@ json_int_t json_integer_value ( const json_t * integer )
 **Call shape [`json_integer_value`](../document.lm2#L64900):**
 
 ```lm2
-document\json\jansson\integer_value(input_integer)
+document.json\jansson\integer_value(input_integer)
 ```
 
 **C implementation:** [value.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-894)
@@ -1190,7 +1190,7 @@ json_t * json_load_callback ( json_load_callback_t callback , void * data , size
 **Call shape [`json_load_callback`](../document.lm2#L64322):**
 
 ```lm2
-document\json\jansson\load_callback(input_callback input_data input_flags input_error)
+document.json\jansson\load_callback(input_callback input_data input_flags input_error)
 ```
 
 **C implementation:** [load.c:1081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1081)
@@ -1222,7 +1222,7 @@ json_t * json_load_file ( const char * path , size_t flags , json_error_t * erro
 **Call shape [`json_load_file`](../document.lm2#L64261):**
 
 ```lm2
-document\json\jansson\load_file(input_path input_flags input_error)
+document.json\jansson\load_file(input_path input_flags input_error)
 ```
 
 **C implementation:** [load.c:1031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1031)
@@ -1255,7 +1255,7 @@ json_t * json_loadb ( const char * buffer , size_t buflen , size_t flags , json_
 **Call shape [`json_loadb`](../document.lm2#L64277):**
 
 ```lm2
-document\json\jansson\loadb(input_buffer input_buflen input_flags input_error)
+document.json\jansson\loadb(input_buffer input_buflen input_flags input_error)
 ```
 
 **C implementation:** [load.c:943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-943)
@@ -1287,7 +1287,7 @@ json_t * json_loadf ( FILE * input , size_t flags , json_error_t * error ) JANSS
 **Call shape [`json_loadf`](../document.lm2#L64361):**
 
 ```lm2
-document\json\jansson\loadf(input_input input_flags input_error)
+document.json\jansson\loadf(input_input input_flags input_error)
 ```
 
 **C implementation:** [load.c:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-968)
@@ -1319,7 +1319,7 @@ json_t * json_loadfd ( int input , size_t flags , json_error_t * error ) JANSSON
 **Call shape [`json_loadfd`](../document.lm2#L64304):**
 
 ```lm2
-document\json\jansson\loadfd(input_input input_flags input_error)
+document.json\jansson\loadfd(input_input input_flags input_error)
 ```
 
 **C implementation:** [load.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-1003)
@@ -1351,7 +1351,7 @@ json_t * json_loads ( const char * input , size_t flags , json_error_t * error )
 **Call shape [`json_loads`](../document.lm2#L64247):**
 
 ```lm2
-document\json\jansson\loads(input_input input_flags input_error)
+document.json\jansson\loads(input_input input_flags input_error)
 ```
 
 **C implementation:** [load.c:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fload.c&lang=en#line-902)
@@ -1378,16 +1378,16 @@ JanssonStrictDecode:
             validJson := "{\"name\":\"\\u03b1\",\"count\":42}\0"
             nameKey := "name\0"
             countKey := "count\0"
-        invalid :@document\json\jansson\json_t document\json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        invalid :@document.json\jansson\json_t document.json\loads(@duplicateKeysJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(invalid = 0)
-        root :@document\json\jansson\json_t document\json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
+        root :@document.json\jansson\json_t document.json\loads(@validJson[0], JanssonNative\JSON_REJECT_DUPLICATES(), 0)
         Standard\assert(root != 0)
-        const: name :@char document\json\string_value(document\json\object_get(root, @nameKey[0]))
+        const: name :@char document.json\string_value(document.json\object_get(root, @nameKey[0]))
         Standard\assert(name != 0 && Standard\strcmp(name, "α") = 0)
-        Standard\assert(document\json\integer_value(document\json\object_get(root, @countKey[0])) = 42)
+        Standard\assert(document.json\integer_value(document.json\object_get(root, @countKey[0])) = 42)
         Standard\assert(Standard\strcmp(name "α") = 0)
         Standard\puts("decoded name: α")
-        document\json\decref(root)
+        document.json\decref(root)
         return: 0
 ```
 
@@ -1414,7 +1414,7 @@ json_t * json_null ( void )
 **Call shape [`json_null`](../document.lm2#L64831):**
 
 ```lm2
-document\json\jansson\null()
+document.json\jansson\null()
 ```
 
 **C implementation:** [value.c:986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-986)
@@ -1446,7 +1446,7 @@ double json_number_value ( const json_t * json )
 **Call shape [`json_number_value`](../document.lm2#L64910):**
 
 ```lm2
-document\json\jansson\number_value(input_json)
+document.json\jansson\number_value(input_json)
 ```
 
 **C implementation:** [value.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-965)
@@ -1476,7 +1476,7 @@ json_t * json_object ( void )
 **Call shape [`json_object`](../document.lm2#L64837):**
 
 ```lm2
-document\json\jansson\object()
+document.json\jansson\object()
 ```
 
 **C implementation:** [value.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-65)
@@ -1506,7 +1506,7 @@ int json_object_clear ( json_t * object )
 **Call shape [`json_object_clear`](../document.lm2#L65080):**
 
 ```lm2
-document\json\jansson\object_clear(input_object)
+document.json\jansson\object_clear(input_object)
 ```
 
 **C implementation:** [value.c:181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-181)
@@ -1537,7 +1537,7 @@ int json_object_del ( json_t * object , const char * key )
 **Call shape [`json_object_del`](../document.lm2#L64537):**
 
 ```lm2
-document\json\jansson\object_del(input_object input_key)
+document.json\jansson\object_del(input_object input_key)
 ```
 
 **C implementation:** [value.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-164)
@@ -1569,7 +1569,7 @@ int json_object_deln ( json_t * object , const char * key , size_t key_len )
 **Call shape [`json_object_deln`](../document.lm2#L64614):**
 
 ```lm2
-document\json\jansson\object_deln(input_object input_key input_key_len)
+document.json\jansson\object_deln(input_object input_key input_key_len)
 ```
 
 **C implementation:** [value.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-171)
@@ -1600,7 +1600,7 @@ json_t * json_object_get ( const json_t * object , const char * key ) JANSSON_AT
 **Call shape [`json_object_get`](../document.lm2#L64373):**
 
 ```lm2
-document\json\jansson\object_get(input_object input_key)
+document.json\jansson\object_get(input_object input_key)
 ```
 
 **C implementation:** [value.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-100)
@@ -1632,7 +1632,7 @@ json_t * json_object_getn ( const json_t * object , const char * key , size_t ke
 **Call shape [`json_object_getn`](../document.lm2#L64400):**
 
 ```lm2
-document\json\jansson\object_getn(input_object input_key input_key_len)
+document.json\jansson\object_getn(input_object input_key input_key_len)
 ```
 
 **C implementation:** [value.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-107)
@@ -1662,7 +1662,7 @@ void * json_object_iter ( json_t * object )
 **Call shape [`json_object_iter`](../document.lm2#L65089):**
 
 ```lm2
-document\json\jansson\object_iter(input_object)
+document.json\jansson\object_iter(input_object)
 ```
 
 **C implementation:** [value.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-288)
@@ -1693,7 +1693,7 @@ void * json_object_iter_at ( json_t * object , const char * key )
 **Call shape [`json_object_iter_at`](../document.lm2#L64548):**
 
 ```lm2
-document\json\jansson\object_iter_at(input_object input_key)
+document.json\jansson\object_iter_at(input_object input_key)
 ```
 
 **C implementation:** [value.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-298)
@@ -1723,7 +1723,7 @@ const char * json_object_iter_key ( void * iter )
 **Call shape [`json_object_iter_key`](../document.lm2#L64853):**
 
 ```lm2
-document\json\jansson\object_iter_key(input_iter)
+document.json\jansson\object_iter_key(input_iter)
 ```
 
 **C implementation:** [value.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-318)
@@ -1753,7 +1753,7 @@ size_t json_object_iter_key_len ( void * iter )
 **Call shape [`json_object_iter_key_len`](../document.lm2#L64871):**
 
 ```lm2
-document\json\jansson\object_iter_key_len(input_iter)
+document.json\jansson\object_iter_key_len(input_iter)
 ```
 
 **C implementation:** [value.c:325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-325)
@@ -1784,7 +1784,7 @@ void * json_object_iter_next ( json_t * object , void * iter )
 **Call shape [`json_object_iter_next`](../document.lm2#L64710):**
 
 ```lm2
-document\json\jansson\object_iter_next(input_object input_iter)
+document.json\jansson\object_iter_next(input_object input_iter)
 ```
 
 **C implementation:** [value.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-308)
@@ -1816,7 +1816,7 @@ static JSON_INLINE int json_object_iter_set ( json_t * object , void * iter , js
 **Call shape [`json_object_iter_set`](../document.lm2#L64724):**
 
 ```lm2
-document\json\jansson\object_iter_set(input_object input_iter input_value)
+document.json\jansson\object_iter_set(input_object input_iter input_value)
 ```
 
 **Implementation in header:** [jansson.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-267) · [LMX adapter: document.lm2:64715](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64715)
@@ -1848,7 +1848,7 @@ int json_object_iter_set_new ( json_t * object , void * iter , json_t * value )
 **Call shape [`json_object_iter_set_new`](../document.lm2#L64731):**
 
 ```lm2
-document\json\jansson\object_iter_set_new(input_object input_iter input_value)
+document.json\jansson\object_iter_set_new(input_object input_iter input_value)
 ```
 
 **C implementation:** [value.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-339)
@@ -1878,7 +1878,7 @@ json_t * json_object_iter_value ( void * iter )
 **Call shape [`json_object_iter_value`](../document.lm2#L64862):**
 
 ```lm2
-document\json\jansson\object_iter_value(input_iter)
+document.json\jansson\object_iter_value(input_iter)
 ```
 
 **C implementation:** [value.c:332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-332)
@@ -1908,7 +1908,7 @@ void * json_object_key_to_iter ( const char * key )
 **Call shape [`json_object_key_to_iter`](../document.lm2#L64166):**
 
 ```lm2
-document\json\jansson\object_key_to_iter(input_key)
+document.json\jansson\object_key_to_iter(input_key)
 ```
 
 **C implementation:** [value.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-349)
@@ -1938,7 +1938,7 @@ void json_object_seed ( size_t seed )
 **Call shape [`json_object_seed`](../document.lm2#L65118):**
 
 ```lm2
-document\json\jansson\object_seed(input_seed)
+document.json\jansson\object_seed(input_seed)
 ```
 
 <a id="worked-capi_907532dff4e6022c"></a>
@@ -1948,7 +1948,7 @@ Count calls to `object_seed` while processing the next item.
 
 ```lm2
 if: hasItem
-    document\json\jansson\object_seed(seed)
+    document.json\jansson\object_seed(seed)
     calls += 1
 ```
 
@@ -1990,7 +1990,7 @@ static JSON_INLINE int json_object_set ( json_t * object , const char * key , js
 **Call shape [`json_object_set`](../document.lm2#L64579):**
 
 ```lm2
-document\json\jansson\object_set(input_object input_key input_value)
+document.json\jansson\object_set(input_object input_key input_value)
 ```
 
 **Implementation in header:** [jansson.h:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-248) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
@@ -2022,7 +2022,7 @@ int json_object_set_new ( json_t * object , const char * key , json_t * value )
 **Call shape [`json_object_set_new`](../document.lm2#L64586):**
 
 ```lm2
-document\json\jansson\object_set_new(input_object input_key input_value)
+document.json\jansson\object_set_new(input_object input_key input_value)
 ```
 
 **C implementation:** [value.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-146)
@@ -2054,7 +2054,7 @@ int json_object_set_new_nocheck ( json_t * object , const char * key , json_t * 
 **Call shape [`json_object_set_new_nocheck`](../document.lm2#L64593):**
 
 ```lm2
-document\json\jansson\object_set_new_nocheck(input_object input_key input_value)
+document.json\jansson\object_set_new_nocheck(input_object input_key input_value)
 ```
 
 **C implementation:** [value.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-117)
@@ -2086,7 +2086,7 @@ static JSON_INLINE int json_object_set_nocheck ( json_t * object , const char * 
 **Call shape [`json_object_set_nocheck`](../document.lm2#L64600):**
 
 ```lm2
-document\json\jansson\object_set_nocheck(input_object input_key input_value)
+document.json\jansson\object_set_nocheck(input_object input_key input_value)
 ```
 
 **Implementation in header:** [jansson.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-257) · [LMX adapter: document.lm2:64570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64570)
@@ -2119,7 +2119,7 @@ static JSON_INLINE int json_object_setn ( json_t * object , const char * key , s
 **Call shape [`json_object_setn`](../document.lm2#L64650):**
 
 ```lm2
-document\json\jansson\object_setn(input_object input_key input_key_len input_value)
+document.json\jansson\object_setn(input_object input_key input_key_len input_value)
 ```
 
 **Implementation in header:** [jansson.h:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-252) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
@@ -2152,7 +2152,7 @@ int json_object_setn_new ( json_t * object , const char * key , size_t key_len ,
 **Call shape [`json_object_setn_new`](../document.lm2#L64658):**
 
 ```lm2
-document\json\jansson\object_setn_new(input_object input_key input_key_len input_value)
+document.json\jansson\object_setn_new(input_object input_key input_key_len input_value)
 ```
 
 **C implementation:** [value.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-155)
@@ -2185,7 +2185,7 @@ int json_object_setn_new_nocheck ( json_t * object , const char * key , size_t k
 **Call shape [`json_object_setn_new_nocheck`](../document.lm2#L64666):**
 
 ```lm2
-document\json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
+document.json\jansson\object_setn_new_nocheck(input_object input_key input_key_len input_value)
 ```
 
 **C implementation:** [value.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-125)
@@ -2218,7 +2218,7 @@ static JSON_INLINE int json_object_setn_nocheck ( json_t * object , const char *
 **Call shape [`json_object_setn_nocheck`](../document.lm2#L64674):**
 
 ```lm2
-document\json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
+document.json\jansson\object_setn_nocheck(input_object input_key input_key_len input_value)
 ```
 
 **Implementation in header:** [jansson.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-262) · [LMX adapter: document.lm2:64639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-64639)
@@ -2248,7 +2248,7 @@ size_t json_object_size ( const json_t * object )
 **Call shape [`json_object_size`](../document.lm2#L64919):**
 
 ```lm2
-document\json\jansson\object_size(input_object)
+document.json\jansson\object_size(input_object)
 ```
 
 <a id="worked-capi_7a1ab211076e92c9"></a>
@@ -2257,7 +2257,7 @@ document\json\jansson\object_size(input_object)
 Compare the result of `object_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\json\jansson\object_size(object)
+measured :size_t document.json\jansson\object_size(object)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2291,7 +2291,7 @@ int json_object_update ( json_t * object , json_t * other )
 **Call shape [`json_object_update`](../document.lm2#L65035):**
 
 ```lm2
-document\json\jansson\object_update(input_object input_other)
+document.json\jansson\object_update(input_object input_other)
 ```
 
 **C implementation:** [value.c:193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-193)
@@ -2322,7 +2322,7 @@ int json_object_update_existing ( json_t * object , json_t * other )
 **Call shape [`json_object_update_existing`](../document.lm2#L65041):**
 
 ```lm2
-document\json\jansson\object_update_existing(input_object input_other)
+document.json\jansson\object_update_existing(input_object input_other)
 ```
 
 **C implementation:** [value.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-209)
@@ -2353,7 +2353,7 @@ static JSON_INLINE int json_object_update_existing_new ( json_t * object , json_
 **Call shape [`json_object_update_existing_new`](../document.lm2#L65047):**
 
 ```lm2
-document\json\jansson\object_update_existing_new(input_object input_other)
+document.json\jansson\object_update_existing_new(input_object input_other)
 ```
 
 **Implementation in header:** [jansson.h:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-277) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -2384,7 +2384,7 @@ int json_object_update_missing ( json_t * object , json_t * other )
 **Call shape [`json_object_update_missing`](../document.lm2#L65053):**
 
 ```lm2
-document\json\jansson\object_update_missing(input_object input_other)
+document.json\jansson\object_update_missing(input_object input_other)
 ```
 
 **C implementation:** [value.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-225)
@@ -2415,7 +2415,7 @@ static JSON_INLINE int json_object_update_missing_new ( json_t * object , json_t
 **Call shape [`json_object_update_missing_new`](../document.lm2#L65059):**
 
 ```lm2
-document\json\jansson\object_update_missing_new(input_object input_other)
+document.json\jansson\object_update_missing_new(input_object input_other)
 ```
 
 **Implementation in header:** [jansson.h:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-283) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -2446,7 +2446,7 @@ static JSON_INLINE int json_object_update_new ( json_t * object , json_t * other
 **Call shape [`json_object_update_new`](../document.lm2#L65065):**
 
 ```lm2
-document\json\jansson\object_update_new(input_object input_other)
+document.json\jansson\object_update_new(input_object input_other)
 ```
 
 **Implementation in header:** [jansson.h:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fjansson.h&lang=en#line-271) · [LMX adapter: document.lm2:65029](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-65029)
@@ -2477,7 +2477,7 @@ int json_object_update_recursive ( json_t * object , json_t * other )
 **Call shape [`json_object_update_recursive`](../document.lm2#L65071):**
 
 ```lm2
-document\json\jansson\object_update_recursive(input_object input_other)
+document.json\jansson\object_update_recursive(input_object input_other)
 ```
 
 **C implementation:** [value.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-276)
@@ -2571,7 +2571,7 @@ json_t * json_real ( double value )
 **Call shape [`json_real`](../document.lm2#L64191):**
 
 ```lm2
-document\json\jansson\real(input_value)
+document.json\jansson\real(input_value)
 ```
 
 **C implementation:** [value.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-922)
@@ -2602,7 +2602,7 @@ int json_real_set ( json_t * real , double value )
 **Call shape [`json_real_set`](../document.lm2#L64686):**
 
 ```lm2
-document\json\jansson\real_set(input_real input_value)
+document.json\jansson\real_set(input_real input_value)
 ```
 
 **C implementation:** [value.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-944)
@@ -2632,7 +2632,7 @@ double json_real_value ( const json_t * real )
 **Call shape [`json_real_value`](../document.lm2#L64928):**
 
 ```lm2
-document\json\jansson\real_value(input_real)
+document.json\jansson\real_value(input_real)
 ```
 
 **C implementation:** [value.c:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-937)
@@ -2661,7 +2661,7 @@ void json_set_alloc_funcs ( json_malloc_t malloc_fn , json_free_t free_fn )
 **Call shape [`json_set_alloc_funcs`](../document.lm2#L64333):**
 
 ```lm2
-document\json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
+document.json\jansson\set_alloc_funcs(input_malloc_fn input_free_fn)
 ```
 
 **C implementation:** [memory.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-76)
@@ -2691,7 +2691,7 @@ void json_set_alloc_funcs2 ( json_malloc_t malloc_fn , json_realloc_t realloc_fn
 **Call shape [`json_set_alloc_funcs2`](../document.lm2#L64346):**
 
 ```lm2
-document\json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
+document.json\jansson\set_alloc_funcs2(input_malloc_fn input_realloc_fn input_free_fn)
 ```
 
 **C implementation:** [memory.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fmemory.c&lang=en#line-82)
@@ -2752,7 +2752,7 @@ json_t * json_string ( const char * value )
 **Call shape [`json_string`](../document.lm2#L64175):**
 
 ```lm2
-document\json\jansson\string(input_value)
+document.json\jansson\string(input_value)
 ```
 
 **C implementation:** [value.c:751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-751)
@@ -2782,7 +2782,7 @@ size_t json_string_length ( const json_t * string )
 **Call shape [`json_string_length`](../document.lm2#L64946):**
 
 ```lm2
-document\json\jansson\string_length(input_string)
+document.json\jansson\string_length(input_string)
 ```
 
 **C implementation:** [value.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-772)
@@ -2812,7 +2812,7 @@ json_t * json_string_nocheck ( const char * value )
 **Call shape [`json_string_nocheck`](../document.lm2#L64180):**
 
 ```lm2
-document\json\jansson\string_nocheck(input_value)
+document.json\jansson\string_nocheck(input_value)
 ```
 
 **C implementation:** [value.c:735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-735)
@@ -2843,7 +2843,7 @@ int json_string_set ( json_t * string , const char * value )
 **Call shape [`json_string_set`](../document.lm2#L64559):**
 
 ```lm2
-document\json\jansson\string_set(input_string input_value)
+document.json\jansson\string_set(input_string input_value)
 ```
 
 **C implementation:** [value.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-805)
@@ -2874,7 +2874,7 @@ int json_string_set_nocheck ( json_t * string , const char * value )
 **Call shape [`json_string_set_nocheck`](../document.lm2#L64565):**
 
 ```lm2
-document\json\jansson\string_set_nocheck(input_string input_value)
+document.json\jansson\string_set_nocheck(input_string input_value)
 ```
 
 **C implementation:** [value.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-779)
@@ -2906,7 +2906,7 @@ int json_string_setn ( json_t * string , const char * value , size_t len )
 **Call shape [`json_string_setn`](../document.lm2#L64627):**
 
 ```lm2
-document\json\jansson\string_setn(input_string input_value input_len)
+document.json\jansson\string_setn(input_string input_value input_len)
 ```
 
 **C implementation:** [value.c:812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-812)
@@ -2938,7 +2938,7 @@ int json_string_setn_nocheck ( json_t * string , const char * value , size_t len
 **Call shape [`json_string_setn_nocheck`](../document.lm2#L64634):**
 
 ```lm2
-document\json\jansson\string_setn_nocheck(input_string input_value input_len)
+document.json\jansson\string_setn_nocheck(input_string input_value input_len)
 ```
 
 **C implementation:** [value.c:786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-786)
@@ -2968,7 +2968,7 @@ const char * json_string_value ( const json_t * string )
 **Call shape [`json_string_value`](../document.lm2#L64937):**
 
 ```lm2
-document\json\jansson\string_value(input_string)
+document.json\jansson\string_value(input_string)
 ```
 
 **C implementation:** [value.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-765)
@@ -2999,7 +2999,7 @@ json_t * json_stringn ( const char * value , size_t len )
 **Call shape [`json_stringn`](../document.lm2#L64226):**
 
 ```lm2
-document\json\jansson\stringn(input_value input_len)
+document.json\jansson\stringn(input_value input_len)
 ```
 
 **C implementation:** [value.c:758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-758)
@@ -3030,7 +3030,7 @@ json_t * json_stringn_nocheck ( const char * value , size_t len )
 **Call shape [`json_stringn_nocheck`](../document.lm2#L64232):**
 
 ```lm2
-document\json\jansson\stringn_nocheck(input_value input_len)
+document.json\jansson\stringn_nocheck(input_value input_len)
 ```
 
 **C implementation:** [value.c:742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-742)
@@ -3060,7 +3060,7 @@ json_t * json_true ( void )
 **Call shape [`json_true`](../document.lm2#L64843):**
 
 ```lm2
-document\json\jansson\true()
+document.json\jansson\true()
 ```
 
 **C implementation:** [value.c:976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-976)
@@ -3155,7 +3155,7 @@ json_t * json_vpack_ex ( json_error_t * error , size_t flags , const char * fmt 
 **Call shape [`json_vpack_ex`](../document.lm2#L64501):**
 
 ```lm2
-document\json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
+document.json\jansson\vpack_ex(input_error input_flags input_fmt input_ap)
 ```
 
 **C implementation:** [pack_unpack.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-839)
@@ -3186,7 +3186,7 @@ json_t * json_vsprintf ( const char * fmt , va_list ap ) JANSSON_ATTRS ( ( warn_
 **Call shape [`json_vsprintf`](../document.lm2#L64289):**
 
 ```lm2
-document\json\jansson\vsprintf(input_fmt input_ap)
+document.json\jansson\vsprintf(input_fmt input_ap)
 ```
 
 **C implementation:** [value.c:839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fvalue.c&lang=en#line-839)
@@ -3220,7 +3220,7 @@ int json_vunpack_ex ( json_t * root , json_error_t * error , size_t flags , cons
 **Call shape [`json_vunpack_ex`](../document.lm2#L64749):**
 
 ```lm2
-document\json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
+document.json\jansson\vunpack_ex(input_root input_error input_flags input_fmt input_ap)
 ```
 
 **C implementation:** [pack_unpack.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjansson%2Fsrc%2Fpack_unpack.c&lang=en#line-896)

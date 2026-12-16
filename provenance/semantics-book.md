@@ -240,7 +240,7 @@ Half:
 <a id="system-receivers"></a>
 ### Вспомогательные методы sys
 
-Методы служебного семейства `sys.*` используют точку после основы: `sys.check(@S)`. Последующие переходы сохраняют обратную косую черту, например `sys.c\layout`. Само семейство записывается `sys.*`. Обычное пользовательское имя «sys» не получает служебного смысла без этой формы.
+У всех пакетов ядра первое поле отделяется одной точкой: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Последующие переходы внутри пакета сохраняют обратную косую черту, например `sys.c\layout`. Импорт пакета записывается `import: math.*`; для пакета без продолжения используют `math.*`, `sys.*` и аналогично для остальных пакетов. Обычная пользовательская структура с таким же именем сохраняет свои пути: `net\layers` обозначает поле локальной структуры `net`. Запись с одной точкой между основой и первым полем допускается для любой основы-идентификатора: `library.member`, `library.member\child`, `import: library.*`. Перечень известных пакетов не ограничивает лексический разбор; существование и роль имени устанавливаются при разрешении ссылки.
 
 | Задача | Методы и описание |
 | --- | --- |
@@ -434,7 +434,7 @@ Array assignment `destination := source` copies elements from `source` storage t
 <a id="system-receivers"></a>
 ### Auxiliary sys methods
 
-Methods of the service family `sys.*` use a dot after the base, as in `sys.check(@S)`. Later path steps retain backslashes, for example `sys.c\layout`. The family itself is written `sys.*`. The ordinary user name “sys” has no service meaning without that form.
+Every kernel package separates its first field with one dot: `sys.check(@S)`, `math.cephes\sqrt`, `crypto.monocypher\crypto_aead_lock`. Later steps within the package retain backslashes, for example `sys.c\layout`. Import a package with `import: math.*`; use `math.*`, `sys.*`, and likewise for other packages without a continuation. An ordinary user Structure with the same name retains its own paths: `net\layers` selects a field of the local Structure `net`. One dot between an initial identifier and its first member is accepted for any identifier root: `library.member`, `library.member\child`, `import: library.*`. The known-package inventory does not restrict lexical parsing; name resolution determines whether the name exists and what it denotes.
 
 | Task | Methods and description |
 | --- | --- |

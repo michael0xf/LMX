@@ -32,8 +32,8 @@ C99Help_netsurf_extra_libparserutils:
     ---
     Fixture:
         entry :[]char "capi_3cad491b1a01facf"
-        adapter :[]char "text\\unicode\\parserutils_charset_mibenum_from_name"
-        call :[]char "text\\unicode\\parserutils_charset_mibenum_from_name"
+        adapter :[]char "text.unicode\\parserutils_charset_mibenum_from_name"
+        call :[]char "text.unicode\\parserutils_charset_mibenum_from_name"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "alias"
@@ -49,7 +49,7 @@ C99Help_netsurf_extra_libparserutils:
             len :size_t
             return: uint16_t
             run:
-                return: text\unicode\parserutils_charset_mibenum_from_name(alias len)
+                return: text.unicode\parserutils_charset_mibenum_from_name(alias len)
     ---
     Tests:
         file :[]char "netsurf_extra_libparserutils.help.lm2"

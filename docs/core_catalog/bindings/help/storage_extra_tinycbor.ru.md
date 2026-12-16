@@ -9,11 +9,11 @@
 
 ```lm2
 EncodedBytes:
-    const: encoder :@document\binary\tinycbor\CborEncoder
+    const: encoder :@document.binary\tinycbor\CborEncoder
     const: buffer :@uint8_t
     return: size_t
     run:
-        return: document\binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
+        return: document.binary\tinycbor\cbor_encoder_get_buffer_size(encoder buffer)
 ```
 
 Длина равна 2. Первый байт CBOR указывает способ записи, второй содержит число 24.
@@ -57,10 +57,10 @@ CBOR_INLINE_API CborError cbor_encode_boolean ( CborEncoder * encoder , bool val
 **Форма вызова [`cbor_encode_boolean`](../document.lm2#L15590):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_boolean(input_encoder input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-255) · [Адаптер LMX: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15583)
+**Реализация в заголовке:** [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-255) · [LMX adapter: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15583)
 
 Источник: [cbor.h:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-255) · [LMX adapter: document.lm2:15583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15583)
 
@@ -91,7 +91,7 @@ CBOR_API CborError cbor_encode_byte_string ( CborEncoder * encoder , const uint8
 **Форма вызова [`cbor_encode_byte_string`](../document.lm2#L15522):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
+document.binary\tinycbor\cbor_encode_byte_string(input_encoder input_string input_length)
 ```
 
 <details>
@@ -129,10 +129,10 @@ CBOR_INLINE_API CborError cbor_encode_double ( CborEncoder * encoder , double va
 **Форма вызова [`cbor_encode_double`](../document.lm2#L15547):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_double(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_double(input_encoder input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-267) · [Адаптер LMX: document.lm2:15540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15540)
+**Реализация в заголовке:** [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-267) · [LMX adapter: document.lm2:15540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15540)
 
 Источник: [cbor.h:267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-267) · [LMX adapter: document.lm2:15540](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15540)
 
@@ -160,10 +160,10 @@ CBOR_INLINE_API CborError cbor_encode_float ( CborEncoder * encoder , float valu
 **Форма вызова [`cbor_encode_float`](../document.lm2#L15559):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_float(input_encoder input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-265) · [Адаптер LMX: document.lm2:15552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15552)
+**Реализация в заголовке:** [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-265) · [LMX adapter: document.lm2:15552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15552)
 
 Источник: [cbor.h:265](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-265) · [LMX adapter: document.lm2:15552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15552)
 
@@ -191,7 +191,7 @@ CBOR_API CborError cbor_encode_float_as_half_float ( CborEncoder * encoder , flo
 **Форма вызова [`cbor_encode_float_as_half_float`](../document.lm2#L15565):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_float_as_half_float(input_encoder input_value)
 ```
 
 **Реализация C:** [cborencoder_float.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder_float.c&lang=ru#line-32)
@@ -225,7 +225,7 @@ CBOR_API CborError cbor_encode_floating_point ( CborEncoder * encoder , CborType
 **Форма вызова [`cbor_encode_floating_point`](../document.lm2#L15461):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
+document.binary\tinycbor\cbor_encode_floating_point(input_encoder input_fpType input_value)
 ```
 
 <details>
@@ -265,10 +265,10 @@ CBOR_INLINE_API CborError cbor_encode_half_float ( CborEncoder * encoder , const
 **Форма вызова [`cbor_encode_half_float`](../document.lm2#L15535):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_half_float(input_encoder input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-262) · [Адаптер LMX: document.lm2:15527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15527)
+**Реализация в заголовке:** [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-262) · [LMX adapter: document.lm2:15527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15527)
 
 Источник: [cbor.h:262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-262) · [LMX adapter: document.lm2:15527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15527)
 
@@ -298,7 +298,7 @@ CBOR_API CborError cbor_encode_int ( CborEncoder * encoder , int64_t value )
 **Форма вызова [`cbor_encode_int`](../document.lm2#L15578):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_int(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_int(input_encoder input_value)
 ```
 
 <details>
@@ -338,7 +338,7 @@ CBOR_API CborError cbor_encode_negative_int ( CborEncoder * encoder , uint64_t a
 **Форма вызова [`cbor_encode_negative_int`](../document.lm2#L15676):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
+document.binary\tinycbor\cbor_encode_negative_int(input_encoder input_absolute_value)
 ```
 
 <details>
@@ -377,10 +377,10 @@ CBOR_INLINE_API CborError cbor_encode_null ( CborEncoder * encoder )
 **Форма вызова [`cbor_encode_null`](../document.lm2#L16146):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_null(input_encoder)
+document.binary\tinycbor\cbor_encode_null(input_encoder)
 ```
 
-**Реализация в заголовке:** [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-257) · [Адаптер LMX: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
+**Реализация в заголовке:** [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-257) · [LMX adapter: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
 
 Источник: [cbor.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-257) · [LMX adapter: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
 
@@ -411,7 +411,7 @@ CBOR_API CborError cbor_encode_raw ( CborEncoder * encoder , const uint8_t * raw
 **Форма вызова [`cbor_encode_raw`](../document.lm2#L15507):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
+document.binary\tinycbor\cbor_encode_raw(input_encoder input_raw input_length)
 ```
 
 <details>
@@ -451,7 +451,7 @@ CBOR_API CborError cbor_encode_simple_value ( CborEncoder * encoder , uint8_t va
 **Форма вызова [`cbor_encode_simple_value`](../document.lm2#L15701):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_simple_value(input_encoder input_value)
 ```
 
 <details>
@@ -491,7 +491,7 @@ CBOR_API CborError cbor_encode_tag ( CborEncoder * encoder , CborTag tag )
 **Форма вызова [`cbor_encode_tag`](../document.lm2#L15443):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
+document.binary\tinycbor\cbor_encode_tag(input_encoder input_tag)
 ```
 
 <details>
@@ -532,7 +532,7 @@ CBOR_API CborError cbor_encode_text_string ( CborEncoder * encoder , const char 
 **Форма вызова [`cbor_encode_text_string`](../document.lm2#L15489):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
+document.binary\tinycbor\cbor_encode_text_string(input_encoder input_string input_length)
 ```
 
 <details>
@@ -570,10 +570,10 @@ CBOR_INLINE_API CborError cbor_encode_text_stringz ( CborEncoder * encoder , con
 **Форма вызова [`cbor_encode_text_stringz`](../document.lm2#L15473):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
+document.binary\tinycbor\cbor_encode_text_stringz(input_encoder input_string)
 ```
 
-**Реализация в заголовке:** [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-249) · [Адаптер LMX: document.lm2:15466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15466)
+**Реализация в заголовке:** [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-249) · [LMX adapter: document.lm2:15466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15466)
 
 Источник: [cbor.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-249) · [LMX adapter: document.lm2:15466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15466)
 
@@ -603,7 +603,7 @@ CBOR_API CborError cbor_encode_uint ( CborEncoder * encoder , uint64_t value )
 **Форма вызова [`cbor_encode_uint`](../document.lm2#L15688):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_uint(input_encoder input_value)
+document.binary\tinycbor\cbor_encode_uint(input_encoder input_value)
 ```
 
 <details>
@@ -640,10 +640,10 @@ CBOR_INLINE_API CborError cbor_encode_undefined ( CborEncoder * encoder )
 **Форма вызова [`cbor_encode_undefined`](../document.lm2#L16151):**
 
 ```lm2
-document\binary\tinycbor\cbor_encode_undefined(input_encoder)
+document.binary\tinycbor\cbor_encode_undefined(input_encoder)
 ```
 
-**Реализация в заголовке:** [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-259) · [Адаптер LMX: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
+**Реализация в заголовке:** [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-259) · [LMX adapter: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
 
 Источник: [cbor.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-259) · [LMX adapter: document.lm2:16141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16141)
 
@@ -673,7 +673,7 @@ CBOR_API CborError cbor_encoder_close_container ( CborEncoder * parentEncoder , 
 **Форма вызова [`cbor_encoder_close_container`](../document.lm2#L15638):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
+document.binary\tinycbor\cbor_encoder_close_container(input_parentEncoder input_containerEncoder)
 ```
 
 <details>
@@ -713,7 +713,7 @@ CBOR_API CborError cbor_encoder_close_container_checked ( CborEncoder * parentEn
 **Форма вызова [`cbor_encoder_close_container_checked`](../document.lm2#L15644):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
+document.binary\tinycbor\cbor_encoder_close_container_checked(input_parentEncoder input_containerEncoder)
 ```
 
 <details>
@@ -760,7 +760,7 @@ CBOR_API CborError cbor_encoder_create_array ( CborEncoder * parentEncoder , Cbo
 **Форма вызова [`cbor_encoder_create_array`](../document.lm2#L15607):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
+document.binary\tinycbor\cbor_encoder_create_array(input_parentEncoder input_arrayEncoder input_length)
 ```
 
 <details>
@@ -792,23 +792,23 @@ TinycborArray:
     return: int
     run:
         bytes :[32]uint8_t
-        document\binary\tinycbor\CborEncoder: encoder array
-        parser :document\binary\tinycbor\CborParser
-        document\binary\tinycbor\CborValue: root item
+        document.binary\tinycbor\CborEncoder: encoder array
+        parser :document.binary\tinycbor\CborParser
+        document.binary\tinycbor\CborValue: root item
         int: first second
-        document\binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
-        Standard\assert(document\binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
-        Standard\assert(document\binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document\binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
-        Standard\assert(document\binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
-        length :size_t document\binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
+        document.binary\cbor_encoder_init(@encoder, @bytes[0], 32, 0)
+        Standard\assert(document.binary\cbor_encoder_create_array(@encoder, @array, 2) = TinyCborNative\CborNoError())
+        Standard\assert(document.binary\cbor_encode_int(@array, 7) = TinyCborNative\CborNoError() && document.binary\cbor_encode_int(@array, -2) = TinyCborNative\CborNoError())
+        Standard\assert(document.binary\cbor_encoder_close_container_checked(@encoder, @array) = TinyCborNative\CborNoError())
+        length :size_t document.binary\cbor_encoder_get_buffer_size(@encoder, @bytes[0])
         Standard\assert(length = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-        Standard\assert(document\binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
-        Standard\assert(document\binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
-        Standard\assert(document\binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
-        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
-        Standard\assert(document\binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
-        Standard\assert(document\binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@item))
-        Standard\assert(document\binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document\binary\cbor_value_at_end(@root))
+        Standard\assert(document.binary\cbor_parser_init(@bytes[0], length, 0, @parser, @root) = TinyCborNative\CborNoError())
+        Standard\assert(document.binary\cbor_value_enter_container(@root, @item) = TinyCborNative\CborNoError())
+        Standard\assert(document.binary\cbor_value_get_int(@item, @first) = TinyCborNative\CborNoError() && first = 7)
+        Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative\CborNoError())
+        Standard\assert(document.binary\cbor_value_get_int(@item, @second) = TinyCborNative\CborNoError() && second = -2)
+        Standard\assert(document.binary\cbor_value_advance(@item) = TinyCborNative\CborNoError() && document.binary\cbor_value_at_end(@item))
+        Standard\assert(document.binary\cbor_value_leave_container(@root, @item) = TinyCborNative\CborNoError() && document.binary\cbor_value_at_end(@root))
         Standard\puts("TinyCBOR array: 7, -2; 3 bytes")
         return: 0
 ```
@@ -842,7 +842,7 @@ CBOR_API CborError cbor_encoder_create_map ( CborEncoder * parentEncoder , CborE
 **Форма вызова [`cbor_encoder_create_map`](../document.lm2#L15623):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
+document.binary\tinycbor\cbor_encoder_create_map(input_parentEncoder input_mapEncoder input_length)
 ```
 
 <details>
@@ -885,10 +885,10 @@ CBOR_INLINE_API size_t cbor_encoder_get_buffer_size ( const CborEncoder * encode
 **Форма вызова [`cbor_encoder_get_buffer_size`](../document.lm2#L15770):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
+document.binary\tinycbor\cbor_encoder_get_buffer_size(input_encoder input_buffer)
 ```
 
-**Реализация в заголовке:** [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280) · [Адаптер LMX: document.lm2:15763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15763)
+**Реализация в заголовке:** [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280) · [LMX adapter: document.lm2:15763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15763)
 
 Источник: [cbor.h:280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-280) · [LMX adapter: document.lm2:15763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15763)
 
@@ -915,7 +915,7 @@ CBOR_INLINE_API size_t cbor_encoder_get_extra_bytes_needed ( const CborEncoder *
 **Форма вызова [`cbor_encoder_get_extra_bytes_needed`](../document.lm2#L16209):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
+document.binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 ```
 
 <a id="worked-capi_a902960495df5f9d"></a>
@@ -924,13 +924,13 @@ document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(input_encoder)
 Сравним результат `cbor_encoder_get_extra_bytes_needed` с порогом 16, включая саму границу.
 
 ```lm2
-measured :size_t document\binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
+measured :size_t document.binary\tinycbor\cbor_encoder_get_extra_bytes_needed(encoder)
 atLeast16 :int (measured >= 16)
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-285) · [Адаптер LMX: document.lm2:16204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16204)
+**Реализация в заголовке:** [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-285) · [LMX adapter: document.lm2:16204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16204)
 
 Источник: [cbor.h:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-285) · [LMX adapter: document.lm2:16204](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16204)
 
@@ -960,7 +960,7 @@ CBOR_API void cbor_encoder_init ( CborEncoder * encoder , uint8_t * buffer , siz
 **Форма вызова [`cbor_encoder_init`](../document.lm2#L15661):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
+document.binary\tinycbor\cbor_encoder_init(input_encoder input_buffer input_size input_flags)
 ```
 
 **Реализация C:** [cborencoder.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-195)
@@ -990,7 +990,7 @@ CBOR_API void cbor_encoder_init_writer ( CborEncoder * encoder , CborEncoderWrit
 **Форма вызова [`cbor_encoder_init_writer`](../document.lm2#L15430):**
 
 ```lm2
-document\binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
+document.binary\tinycbor\cbor_encoder_init_writer(input_encoder input_writer input_arg3)
 ```
 
 **Реализация C:** [cborencoder.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborencoder.c&lang=ru#line-203)
@@ -1020,7 +1020,7 @@ CBOR_API const char * cbor_error_string ( CborError error )
 **Форма вызова [`cbor_error_string`](../document.lm2#L15376):**
 
 ```lm2
-document\binary\tinycbor\cbor_error_string(input_error)
+document.binary\tinycbor\cbor_error_string(input_error)
 ```
 
 **Реализация C:** [cborerrorstrings.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborerrorstrings.c&lang=ru#line-80)
@@ -1056,7 +1056,7 @@ CBOR_API CborError cbor_parser_init ( const uint8_t * buffer , size_t size , uin
 **Форма вызова [`cbor_parser_init`](../document.lm2#L15416):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
+document.binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
 ```
 
 <details>
@@ -1096,7 +1096,7 @@ CBOR_API CborError cbor_parser_init_reader ( const struct CborParserOperations *
 **Форма вызова [`cbor_parser_init_reader`](../document.lm2#L16136):**
 
 ```lm2
-document\binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
+document.binary\tinycbor\cbor_parser_init_reader(input_ops input_parser input_it input_token)
 ```
 
 **Реализация C:** [cborparser.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborparser.c&lang=ru#line-348)
@@ -1128,7 +1128,7 @@ CBOR_API CborError cbor_value_advance ( CborValue * it )
 **Форма вызова [`cbor_value_advance`](../document.lm2#L16165):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance(input_it)
+document.binary\tinycbor\cbor_value_advance(input_it)
 ```
 
 <details>
@@ -1169,7 +1169,7 @@ CBOR_API CborError cbor_value_advance_fixed ( CborValue * it )
 **Форма вызова [`cbor_value_advance_fixed`](../document.lm2#L16172):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_advance_fixed(input_it)
+document.binary\tinycbor\cbor_value_advance_fixed(input_it)
 ```
 
 <details>
@@ -1210,10 +1210,10 @@ CBOR_INLINE_API bool cbor_value_at_end ( const CborValue * it )
 **Форма вызова [`cbor_value_at_end`](../document.lm2#L16240):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_at_end(input_it)
+document.binary\tinycbor\cbor_value_at_end(input_it)
 ```
 
-**Реализация в заголовке:** [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-360) · [Адаптер LMX: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
+**Реализация в заголовке:** [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-360) · [LMX adapter: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
 
 Источник: [cbor.h:360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-360) · [LMX adapter: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
 
@@ -1240,10 +1240,10 @@ CBOR_INLINE_API CborError cbor_value_begin_string_iteration ( CborValue * value 
 **Форма вызова [`cbor_value_begin_string_iteration`](../document.lm2#L16194):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_begin_string_iteration(input_value)
+document.binary\tinycbor\cbor_value_begin_string_iteration(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-533) · [Адаптер LMX: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
+**Реализация в заголовке:** [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-533) · [LMX adapter: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
 
 Источник: [cbor.h:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-533) · [LMX adapter: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
 
@@ -1273,7 +1273,7 @@ CBOR_API CborError cbor_value_calculate_string_length ( const CborValue * value 
 **Форма вызова [`cbor_value_calculate_string_length`](../document.lm2#L16038):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
+document.binary\tinycbor\cbor_value_calculate_string_length(input_value input_length)
 ```
 
 <details>
@@ -1317,10 +1317,10 @@ CBOR_INLINE_API CborError cbor_value_copy_byte_string ( const CborValue * value 
 **Форма вызова [`cbor_value_copy_byte_string`](../document.lm2#L16103):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
+document.binary\tinycbor\cbor_value_copy_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-499) · [Адаптер LMX: document.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16091)
+**Реализация в заголовке:** [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-499) · [LMX adapter: document.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16091)
 
 Источник: [cbor.h:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-499) · [LMX adapter: document.lm2:16091](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16091)
 
@@ -1350,10 +1350,10 @@ CBOR_INLINE_API CborError cbor_value_copy_text_string ( const CborValue * value 
 **Форма вызова [`cbor_value_copy_text_string`](../document.lm2#L15892):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
+document.binary\tinycbor\cbor_value_copy_text_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-493) · [Адаптер LMX: document.lm2:15880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15880)
+**Реализация в заголовке:** [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-493) · [LMX adapter: document.lm2:15880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15880)
 
 Источник: [cbor.h:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-493) · [LMX adapter: document.lm2:15880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15880)
 
@@ -1383,10 +1383,10 @@ CBOR_INLINE_API CborError cbor_value_dup_byte_string ( const CborValue * value ,
 **Форма вызова [`cbor_value_dup_byte_string`](../document.lm2#L16012):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
+document.binary\tinycbor\cbor_value_dup_byte_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-512) · [Адаптер LMX: document.lm2:16001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16001)
+**Реализация в заголовке:** [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-512) · [LMX adapter: document.lm2:16001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16001)
 
 Источник: [cbor.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-512) · [LMX adapter: document.lm2:16001](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16001)
 
@@ -1416,10 +1416,10 @@ CBOR_INLINE_API CborError cbor_value_dup_text_string ( const CborValue * value ,
 **Форма вызова [`cbor_value_dup_text_string`](../document.lm2#L15996):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
+document.binary\tinycbor\cbor_value_dup_text_string(input_value input_buffer input_buflen input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-506) · [Адаптер LMX: document.lm2:15985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15985)
+**Реализация в заголовке:** [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-506) · [LMX adapter: document.lm2:15985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15985)
 
 Источник: [cbor.h:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-506) · [LMX adapter: document.lm2:15985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15985)
 
@@ -1449,7 +1449,7 @@ CBOR_API CborError cbor_value_enter_container ( const CborValue * it , CborValue
 **Форма вызова [`cbor_value_enter_container`](../document.lm2#L15875):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
+document.binary\tinycbor\cbor_value_enter_container(input_it input_recursed)
 ```
 
 <details>
@@ -1488,10 +1488,10 @@ CBOR_INLINE_API CborError cbor_value_finish_string_iteration ( CborValue * value
 **Форма вызова [`cbor_value_finish_string_iteration`](../document.lm2#L16199):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_finish_string_iteration(input_value)
+document.binary\tinycbor\cbor_value_finish_string_iteration(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-541) · [Адаптер LMX: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
+**Реализация в заголовке:** [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-541) · [LMX adapter: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
 
 Источник: [cbor.h:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-541) · [LMX adapter: document.lm2:16189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16189)
 
@@ -1519,10 +1519,10 @@ CBOR_INLINE_API CborError cbor_value_get_array_length ( const CborValue * value 
 **Форма вызова [`cbor_value_get_array_length`](../document.lm2#L16044):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_array_length(input_value input_length)
+document.binary\tinycbor\cbor_value_get_array_length(input_value input_length)
 ```
 
-**Реализация в заголовке:** [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-570) · [Адаптер LMX: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
+**Реализация в заголовке:** [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-570) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
 Источник: [cbor.h:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-570) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
@@ -1550,10 +1550,10 @@ CBOR_INLINE_API CborError cbor_value_get_boolean ( const CborValue * value , boo
 **Форма вызова [`cbor_value_get_boolean`](../document.lm2#L15980):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_boolean(input_value input_result)
+document.binary\tinycbor\cbor_value_get_boolean(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-393) · [Адаптер LMX: document.lm2:15973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15973)
+**Реализация в заголовке:** [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-393) · [LMX adapter: document.lm2:15973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15973)
 
 Источник: [cbor.h:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-393) · [LMX adapter: document.lm2:15973](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15973)
 
@@ -1583,10 +1583,10 @@ CBOR_INLINE_API CborError cbor_value_get_byte_string_chunk ( const CborValue * v
 **Форма вызова [`cbor_value_get_byte_string_chunk`](../document.lm2#L15836):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
+document.binary\tinycbor\cbor_value_get_byte_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-555) · [Адаптер LMX: document.lm2:15824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15824)
+**Реализация в заголовке:** [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-555) · [LMX adapter: document.lm2:15824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15824)
 
 Источник: [cbor.h:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-555) · [LMX adapter: document.lm2:15824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15824)
 
@@ -1614,10 +1614,10 @@ CBOR_INLINE_API CborError cbor_value_get_double ( const CborValue * value , doub
 **Форма вызова [`cbor_value_get_double`](../document.lm2#L15904):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_double(input_value input_result)
+document.binary\tinycbor\cbor_value_get_double(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-626) · [Адаптер LMX: document.lm2:15897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15897)
+**Реализация в заголовке:** [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-626) · [LMX adapter: document.lm2:15897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15897)
 
 Источник: [cbor.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-626) · [LMX adapter: document.lm2:15897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15897)
 
@@ -1645,10 +1645,10 @@ CBOR_INLINE_API CborError cbor_value_get_float ( const CborValue * value , float
 **Форма вызова [`cbor_value_get_float`](../document.lm2#L15916):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_float(input_value input_result)
+document.binary\tinycbor\cbor_value_get_float(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-614) · [Адаптер LMX: document.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15909)
+**Реализация в заголовке:** [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-614) · [LMX adapter: document.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15909)
 
 Источник: [cbor.h:614](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-614) · [LMX adapter: document.lm2:15909](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15909)
 
@@ -1676,10 +1676,10 @@ CBOR_INLINE_API CborError cbor_value_get_half_float ( const CborValue * value , 
 **Форма вызова [`cbor_value_get_half_float`](../document.lm2#L15848):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float(input_value input_result)
+document.binary\tinycbor\cbor_value_get_half_float(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-602) · [Адаптер LMX: document.lm2:15841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15841)
+**Реализация в заголовке:** [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-602) · [LMX adapter: document.lm2:15841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15841)
 
 Источник: [cbor.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-602) · [LMX adapter: document.lm2:15841](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15841)
 
@@ -1709,7 +1709,7 @@ CBOR_API CborError cbor_value_get_half_float_as_float ( const CborValue * value 
 **Форма вызова [`cbor_value_get_half_float_as_float`](../document.lm2#L15926):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
+document.binary\tinycbor\cbor_value_get_half_float_as_float(input_value input_result)
 ```
 
 <details>
@@ -1747,10 +1747,10 @@ CBOR_INLINE_API CborError cbor_value_get_int ( const CborValue * value , int * r
 **Форма вызова [`cbor_value_get_int`](../document.lm2#L15938):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int(input_value input_result)
+document.binary\tinycbor\cbor_value_get_int(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-441) · [Адаптер LMX: document.lm2:15931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15931)
+**Реализация в заголовке:** [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-441) · [LMX adapter: document.lm2:15931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15931)
 
 Источник: [cbor.h:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-441) · [LMX adapter: document.lm2:15931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15931)
 
@@ -1778,10 +1778,10 @@ CBOR_INLINE_API CborError cbor_value_get_int64 ( const CborValue * value , int64
 **Форма вызова [`cbor_value_get_int64`](../document.lm2#L15959):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64(input_value input_result)
+document.binary\tinycbor\cbor_value_get_int64(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-432) · [Адаптер LMX: document.lm2:15952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15952)
+**Реализация в заголовке:** [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-432) · [LMX adapter: document.lm2:15952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15952)
 
 Источник: [cbor.h:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-432) · [LMX adapter: document.lm2:15952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15952)
 
@@ -1811,7 +1811,7 @@ CBOR_API CborError cbor_value_get_int64_checked ( const CborValue * value , int6
 **Форма вызова [`cbor_value_get_int64_checked`](../document.lm2#L15968):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
+document.binary\tinycbor\cbor_value_get_int64_checked(input_value input_result)
 ```
 
 <details>
@@ -1853,7 +1853,7 @@ CBOR_API CborError cbor_value_get_int_checked ( const CborValue * value , int * 
 **Форма вызова [`cbor_value_get_int_checked`](../document.lm2#L15947):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
+document.binary\tinycbor\cbor_value_get_int_checked(input_value input_result)
 ```
 
 <details>
@@ -1894,10 +1894,10 @@ CBOR_INLINE_API CborError cbor_value_get_map_length ( const CborValue * value , 
 **Форма вызова [`cbor_value_get_map_length`](../document.lm2#L16050):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_map_length(input_value input_length)
+document.binary\tinycbor\cbor_value_get_map_length(input_value input_length)
 ```
 
-**Реализация в заголовке:** [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-583) · [Адаптер LMX: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
+**Реализация в заголовке:** [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-583) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
 Источник: [cbor.h:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-583) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
@@ -1924,10 +1924,10 @@ CBOR_INLINE_API const uint8_t * cbor_value_get_next_byte ( const CborValue * it 
 **Форма вызова [`cbor_value_get_next_byte`](../document.lm2#L16231):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_next_byte(input_it)
+document.binary\tinycbor\cbor_value_get_next_byte(input_it)
 ```
 
-**Реализация в заголовке:** [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-362) · [Адаптер LMX: document.lm2:16226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16226)
+**Реализация в заголовке:** [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-362) · [LMX adapter: document.lm2:16226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16226)
 
 Источник: [cbor.h:362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-362) · [LMX adapter: document.lm2:16226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16226)
 
@@ -1955,10 +1955,10 @@ CBOR_INLINE_API CborError cbor_value_get_raw_integer ( const CborValue * value ,
 **Форма вызова [`cbor_value_get_raw_integer`](../document.lm2#L16068):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
+document.binary\tinycbor\cbor_value_get_raw_integer(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-418) · [Адаптер LMX: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
+**Реализация в заголовке:** [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-418) · [LMX adapter: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
 
 Источник: [cbor.h:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-418) · [LMX adapter: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
 
@@ -1986,10 +1986,10 @@ CBOR_INLINE_API CborError cbor_value_get_simple_type ( const CborValue * value ,
 **Форма вызова [`cbor_value_get_simple_type`](../document.lm2#L16086):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
+document.binary\tinycbor\cbor_value_get_simple_type(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-403) · [Адаптер LMX: document.lm2:16079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16079)
+**Реализация в заголовке:** [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-403) · [LMX adapter: document.lm2:16079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16079)
 
 Источник: [cbor.h:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-403) · [LMX adapter: document.lm2:16079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16079)
 
@@ -2017,10 +2017,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_chunk_size ( const CborValue * v
 **Форма вызова [`cbor_value_get_string_chunk_size`](../document.lm2#L16024):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
+document.binary\tinycbor\cbor_value_get_string_chunk_size(input_value input_len)
 ```
 
-**Реализация в заголовке:** [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-520) · [Адаптер LMX: document.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16017)
+**Реализация в заголовке:** [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-520) · [LMX adapter: document.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16017)
 
 Источник: [cbor.h:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-520) · [LMX adapter: document.lm2:16017](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16017)
 
@@ -2048,10 +2048,10 @@ CBOR_INLINE_API CborError cbor_value_get_string_length ( const CborValue * value
 **Форма вызова [`cbor_value_get_string_length`](../document.lm2#L16056):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_string_length(input_value input_length)
+document.binary\tinycbor\cbor_value_get_string_length(input_value input_length)
 ```
 
-**Реализация в заголовке:** [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-473) · [Адаптер LMX: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
+**Реализация в заголовке:** [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-473) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
 Источник: [cbor.h:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-473) · [LMX adapter: document.lm2:16028](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16028)
 
@@ -2079,10 +2079,10 @@ CBOR_INLINE_API CborError cbor_value_get_tag ( const CborValue * value , CborTag
 **Форма вызова [`cbor_value_get_tag`](../document.lm2#L15860):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_tag(input_value input_result)
+document.binary\tinycbor\cbor_value_get_tag(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-459) · [Адаптер LMX: document.lm2:15853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15853)
+**Реализация в заголовке:** [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-459) · [LMX adapter: document.lm2:15853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15853)
 
 Источник: [cbor.h:459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-459) · [LMX adapter: document.lm2:15853](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15853)
 
@@ -2112,10 +2112,10 @@ CBOR_INLINE_API CborError cbor_value_get_text_string_chunk ( const CborValue * v
 **Форма вызова [`cbor_value_get_text_string_chunk`](../document.lm2#L15786):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
+document.binary\tinycbor\cbor_value_get_text_string_chunk(input_value input_bufferptr input_len input_next)
 ```
 
-**Реализация в заголовке:** [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-549) · [Адаптер LMX: document.lm2:15775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15775)
+**Реализация в заголовке:** [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-549) · [LMX adapter: document.lm2:15775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15775)
 
 Источник: [cbor.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-549) · [LMX adapter: document.lm2:15775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15775)
 
@@ -2142,10 +2142,10 @@ CBOR_INLINE_API CborType cbor_value_get_type ( const CborValue * value )
 **Форма вызова [`cbor_value_get_type`](../document.lm2#L16254):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_type(input_value)
+document.binary\tinycbor\cbor_value_get_type(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-381) · [Адаптер LMX: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16249)
+**Реализация в заголовке:** [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-381) · [LMX adapter: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16249)
 
 Источник: [cbor.h:381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-381) · [LMX adapter: document.lm2:16249](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16249)
 
@@ -2173,10 +2173,10 @@ CBOR_INLINE_API CborError cbor_value_get_uint64 ( const CborValue * value , uint
 **Форма вызова [`cbor_value_get_uint64`](../document.lm2#L16074):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_get_uint64(input_value input_result)
+document.binary\tinycbor\cbor_value_get_uint64(input_value input_result)
 ```
 
-**Реализация в заголовке:** [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-425) · [Адаптер LMX: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
+**Реализация в заголовке:** [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-425) · [LMX adapter: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
 
 Источник: [cbor.h:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-425) · [LMX adapter: document.lm2:16061](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16061)
 
@@ -2205,10 +2205,10 @@ CBOR_INLINE_API bool cbor_value_is_array ( const CborValue * value )
 **Форма вызова [`cbor_value_is_array`](../document.lm2#L16264):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_array(input_value)
+document.binary\tinycbor\cbor_value_is_array(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-565) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-565) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-564) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-565) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2237,10 +2237,10 @@ CBOR_INLINE_API bool cbor_value_is_boolean ( const CborValue * value )
 **Форма вызова [`cbor_value_is_boolean`](../document.lm2#L16270):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_boolean(input_value)
+document.binary\tinycbor\cbor_value_is_boolean(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-391) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-391) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-390) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-391) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2269,10 +2269,10 @@ CBOR_INLINE_API bool cbor_value_is_byte_string ( const CborValue * value )
 **Форма вызова [`cbor_value_is_byte_string`](../document.lm2#L16276):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_byte_string(input_value)
+document.binary\tinycbor\cbor_value_is_byte_string(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-468) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-468) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-467) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-468) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2299,10 +2299,10 @@ CBOR_INLINE_API bool cbor_value_is_container ( const CborValue * it )
 **Форма вызова [`cbor_value_is_container`](../document.lm2#L16245):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_container(input_it)
+document.binary\tinycbor\cbor_value_is_container(input_it)
 ```
 
-**Реализация в заголовке:** [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-367) · [Адаптер LMX: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
+**Реализация в заголовке:** [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-367) · [LMX adapter: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
 
 Источник: [cbor.h:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-367) · [LMX adapter: document.lm2:16235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16235)
 
@@ -2329,10 +2329,10 @@ CBOR_INLINE_API bool cbor_value_is_double ( const CborValue * value )
 **Форма вызова [`cbor_value_is_double`](../document.lm2#L16281):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_double(input_value)
+document.binary\tinycbor\cbor_value_is_double(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-624) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-624) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-624) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2359,10 +2359,10 @@ CBOR_INLINE_API bool cbor_value_is_float ( const CborValue * value )
 **Форма вызова [`cbor_value_is_float`](../document.lm2#L16286):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_float(input_value)
+document.binary\tinycbor\cbor_value_is_float(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-612) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-612) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-612) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2391,10 +2391,10 @@ CBOR_INLINE_API bool cbor_value_is_half_float ( const CborValue * value )
 **Форма вызова [`cbor_value_is_half_float`](../document.lm2#L16292):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_half_float(input_value)
+document.binary\tinycbor\cbor_value_is_half_float(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-599) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-599) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-598) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-599) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2423,10 +2423,10 @@ CBOR_INLINE_API bool cbor_value_is_integer ( const CborValue * value )
 **Форма вызова [`cbor_value_is_integer`](../document.lm2#L16298):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_integer(input_value)
+document.binary\tinycbor\cbor_value_is_integer(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-411) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-411) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-410) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-411) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2453,10 +2453,10 @@ CBOR_INLINE_API bool cbor_value_is_length_known ( const CborValue * value )
 **Форма вызова [`cbor_value_is_length_known`](../document.lm2#L16303):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_length_known(input_value)
+document.binary\tinycbor\cbor_value_is_length_known(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-453) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-453) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-453) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2483,10 +2483,10 @@ CBOR_INLINE_API bool cbor_value_is_map ( const CborValue * value )
 **Форма вызова [`cbor_value_is_map`](../document.lm2#L16308):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_map(input_value)
+document.binary\tinycbor\cbor_value_is_map(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-567) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-567) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-567) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2513,10 +2513,10 @@ CBOR_INLINE_API bool cbor_value_is_negative_integer ( const CborValue * value )
 **Форма вызова [`cbor_value_is_negative_integer`](../document.lm2#L16313):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_negative_integer(input_value)
+document.binary\tinycbor\cbor_value_is_negative_integer(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-415) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-415) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-415) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2545,10 +2545,10 @@ CBOR_INLINE_API bool cbor_value_is_null ( const CborValue * value )
 **Форма вызова [`cbor_value_is_null`](../document.lm2#L16319):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_null(input_value)
+document.binary\tinycbor\cbor_value_is_null(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-385) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-385) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-384) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-385) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2577,10 +2577,10 @@ CBOR_INLINE_API bool cbor_value_is_simple_type ( const CborValue * value )
 **Форма вызова [`cbor_value_is_simple_type`](../document.lm2#L16325):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_simple_type(input_value)
+document.binary\tinycbor\cbor_value_is_simple_type(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-401) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-401) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-400) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-401) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2609,10 +2609,10 @@ CBOR_INLINE_API bool cbor_value_is_tag ( const CborValue * value )
 **Форма вызова [`cbor_value_is_tag`](../document.lm2#L16331):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_tag(input_value)
+document.binary\tinycbor\cbor_value_is_tag(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-457) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-457) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-456) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258) · [cbor.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-457) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2639,10 +2639,10 @@ CBOR_INLINE_API bool cbor_value_is_text_string ( const CborValue * value )
 **Форма вызова [`cbor_value_is_text_string`](../document.lm2#L16336):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_text_string(input_value)
+document.binary\tinycbor\cbor_value_is_text_string(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-470) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-470) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-470) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2669,10 +2669,10 @@ CBOR_INLINE_API bool cbor_value_is_undefined ( const CborValue * value )
 **Форма вызова [`cbor_value_is_undefined`](../document.lm2#L16341):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_undefined(input_value)
+document.binary\tinycbor\cbor_value_is_undefined(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-387) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-387) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-387) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2699,10 +2699,10 @@ CBOR_INLINE_API bool cbor_value_is_unsigned_integer ( const CborValue * value )
 **Форма вызова [`cbor_value_is_unsigned_integer`](../document.lm2#L16346):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
+document.binary\tinycbor\cbor_value_is_unsigned_integer(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-413) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-413) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-413) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2729,10 +2729,10 @@ CBOR_INLINE_API bool cbor_value_is_valid ( const CborValue * value )
 **Форма вызова [`cbor_value_is_valid`](../document.lm2#L16351):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_is_valid(input_value)
+document.binary\tinycbor\cbor_value_is_valid(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-379) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-379) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-379) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2762,7 +2762,7 @@ CBOR_API CborError cbor_value_leave_container ( CborValue * it , const CborValue
 **Форма вызова [`cbor_value_leave_container`](../document.lm2#L15717):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
+document.binary\tinycbor\cbor_value_leave_container(input_it input_recursed)
 ```
 
 <details>
@@ -2805,7 +2805,7 @@ CBOR_API CborError cbor_value_map_find_value ( const CborValue * map , const cha
 **Форма вызова [`cbor_value_map_find_value`](../document.lm2#L15803):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
+document.binary\tinycbor\cbor_value_map_find_value(input_map input_string input_element)
 ```
 
 <details>
@@ -2848,7 +2848,7 @@ CBOR_API CborError cbor_value_reparse ( CborValue * it )
 **Форма вызова [`cbor_value_reparse`](../document.lm2#L16178):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_reparse(input_it)
+document.binary\tinycbor\cbor_value_reparse(input_it)
 ```
 
 <details>
@@ -2896,7 +2896,7 @@ CBOR_API CborError cbor_value_skip_tag ( CborValue * it )
 **Форма вызова [`cbor_value_skip_tag`](../document.lm2#L16185):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_skip_tag(input_it)
+document.binary\tinycbor\cbor_value_skip_tag(input_it)
 ```
 
 <details>
@@ -2935,10 +2935,10 @@ CBOR_INLINE_API bool cbor_value_string_iteration_at_end ( const CborValue * valu
 **Форма вызова [`cbor_value_string_iteration_at_end`](../document.lm2#L16356):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
+document.binary\tinycbor\cbor_value_string_iteration_at_end(input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-526) · [Адаптер LMX: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
+**Реализация в заголовке:** [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-526) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
 Источник: [cbor.h:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-526) · [LMX adapter: document.lm2:16258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-16258)
 
@@ -2969,7 +2969,7 @@ CBOR_API CborError cbor_value_text_string_equals ( const CborValue * value , con
 **Форма вызова [`cbor_value_text_string_equals`](../document.lm2#L15819):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
+document.binary\tinycbor\cbor_value_text_string_equals(input_value input_string input_result)
 ```
 
 <details>
@@ -3013,10 +3013,10 @@ CBOR_INLINE_API CborError cbor_value_to_pretty ( FILE * out , const CborValue * 
 **Форма вызова [`cbor_value_to_pretty`](../document.lm2#L15758):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty(input_out input_value)
+document.binary\tinycbor\cbor_value_to_pretty(input_out input_value)
 ```
 
-**Реализация в заголовке:** [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-712) · [Адаптер LMX: document.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15751)
+**Реализация в заголовке:** [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-712) · [LMX adapter: document.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15751)
 
 Источник: [cbor.h:712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcbor.h&lang=ru#line-712) · [LMX adapter: document.lm2:15751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-15751)
 
@@ -3046,7 +3046,7 @@ CBOR_API CborError cbor_value_to_pretty_advance ( FILE * out , CborValue * value
 **Форма вызова [`cbor_value_to_pretty_advance`](../document.lm2#L15731):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
+document.binary\tinycbor\cbor_value_to_pretty_advance(input_out input_value)
 ```
 
 <details>
@@ -3090,7 +3090,7 @@ CBOR_API CborError cbor_value_to_pretty_advance_flags ( FILE * out , CborValue *
 **Форма вызова [`cbor_value_to_pretty_advance_flags`](../document.lm2#L15746):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
+document.binary\tinycbor\cbor_value_to_pretty_advance_flags(input_out input_value input_flags)
 ```
 
 <details>
@@ -3139,7 +3139,7 @@ CBOR_API CborError cbor_value_to_pretty_stream ( CborStreamFunction streamFuncti
 **Форма вызова [`cbor_value_to_pretty_stream`](../document.lm2#L15396):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
+document.binary\tinycbor\cbor_value_to_pretty_stream(input_streamFunction input_token input_value input_flags)
 ```
 
 <details>
@@ -3186,7 +3186,7 @@ CBOR_API CborError cbor_value_validate ( const CborValue * it , uint32_t flags )
 **Форма вызова [`cbor_value_validate`](../document.lm2#L16118):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate(input_it input_flags)
+document.binary\tinycbor\cbor_value_validate(input_it input_flags)
 ```
 
 <details>
@@ -3229,7 +3229,7 @@ CBOR_API CborError cbor_value_validate_basic ( const CborValue * it )
 **Форма вызова [`cbor_value_validate_basic`](../document.lm2#L16222):**
 
 ```lm2
-document\binary\tinycbor\cbor_value_validate_basic(input_it)
+document.binary\tinycbor\cbor_value_validate_basic(input_it)
 ```
 
 <details>

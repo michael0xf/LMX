@@ -35,12 +35,12 @@
 | `comment`, `extrafield_local`, `size_extrafield_local`, `extrafield_global`, `size_extrafield_global`, `pComment`, `comment_size` | Комментарий и дополнительные поля ZIP. Каждое поле передаётся вместе с собственной длиной. |
 | `pCallback`, `pOpaque`, `read_callback`, `callback_opaque`, `on_extract`, `arg` | Обработчик чтения или извлечения и данные, которые архивный API передаст этому обработчику. |
 
-- [`archive\mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108)
+- [`archive.mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108)
 
   **Форма вызова [`mtar_find`](../../docs/core_catalog/bindings/archive.lm2#L8108):**
 
   ```lm2
-  archive\microtar\mtar_find(input_tar input_name input_h)
+  archive.microtar\mtar_find(input_tar input_name input_h)
   ```
 
   **Реализация C:** [microtar.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-244)
@@ -53,12 +53,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206)
+- [`archive.mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206)
 
   **Форма вызова [`mtar_next`](../../docs/core_catalog/bindings/archive.lm2#L8206):**
 
   ```lm2
-  archive\microtar\mtar_next(input_tar)
+  archive.microtar\mtar_next(input_tar)
   ```
 
   **Реализация C:** [microtar.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-230)
@@ -71,12 +71,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150)
+- [`archive.mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150)
 
   **Форма вызова [`mtar_read_data`](../../docs/core_catalog/bindings/archive.lm2#L8150):**
 
   ```lm2
-  archive\microtar\mtar_read_data(input_tar input_ptr input_size)
+  archive.microtar\mtar_read_data(input_tar input_ptr input_size)
   ```
 
   **Реализация C:** [microtar.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-290)
@@ -89,12 +89,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174)
+- [`archive.mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174)
 
   **Форма вызова [`mtar_read_header`](../../docs/core_catalog/bindings/archive.lm2#L8174):**
 
   ```lm2
-  archive\microtar\mtar_read_header(input_tar input_h)
+  archive.microtar\mtar_read_header(input_tar input_h)
   ```
 
   **Реализация C:** [microtar.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-270)
@@ -107,12 +107,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136)
+- [`archive.mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136)
 
   **Форма вызова [`mtar_write_data`](../../docs/core_catalog/bindings/archive.lm2#L8136):**
 
   ```lm2
-  archive\microtar\mtar_write_data(input_tar input_data input_size)
+  archive.microtar\mtar_write_data(input_tar input_data input_size)
   ```
 
   **Реализация C:** [microtar.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-357)
@@ -125,12 +125,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081)
+- [`archive.mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081)
 
   **Форма вызова [`mtar_write_dir_header`](../../docs/core_catalog/bindings/archive.lm2#L8081):**
 
   ```lm2
-  archive\microtar\mtar_write_dir_header(input_tar input_name)
+  archive.microtar\mtar_write_dir_header(input_tar input_name)
   ```
 
   **Реализация C:** [microtar.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-345)
@@ -143,12 +143,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122)
+- [`archive.mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122)
 
   **Форма вызова [`mtar_write_file_header`](../../docs/core_catalog/bindings/archive.lm2#L8122):**
 
   ```lm2
-  archive\microtar\mtar_write_file_header(input_tar input_name input_size)
+  archive.microtar\mtar_write_file_header(input_tar input_name input_size)
   ```
 
   **Реализация C:** [microtar.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-332)
@@ -161,12 +161,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162)
+- [`archive.mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162)
 
   **Форма вызова [`mtar_write_header`](../../docs/core_catalog/bindings/archive.lm2#L8162):**
 
   ```lm2
-  archive\microtar\mtar_write_header(input_tar input_h)
+  archive.microtar\mtar_write_header(input_tar input_h)
   ```
 
   **Реализация C:** [microtar.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-323)
@@ -179,12 +179,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055)
+- [`archive.mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055)
 
   **Форма вызова [`mz_zip_reader_extract_file_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9055):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_reader_extract_file_iter_new(input_pZip input_pFilename input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2099)
@@ -197,12 +197,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027)
+- [`archive.mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9027):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_callback(input_pZip input_pFilename input_pCallback input_pOpaque input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1962)
@@ -215,12 +215,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137)
+- [`archive.mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9137):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_cfile(input_pZip input_pArchive_filename input_pFile input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2333)
@@ -233,12 +233,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844)
+- [`archive.mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_file`](../../docs/core_catalog/bindings/archive.lm2#L8844):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_file(input_pZip input_pArchive_filename input_pDst_filename input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2311)
@@ -251,12 +251,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233)
+- [`archive.mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9233):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_heap(input_pZip input_pFilename input_pSize input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1750](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1750)
@@ -269,12 +269,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192)
+- [`archive.mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9192):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
+  archive.miniz\mz_zip_reader_extract_file_to_mem(input_pZip input_pFilename input_pBuf input_buf_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1709)
@@ -287,12 +287,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216)
+- [`archive.mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216)
 
   **Форма вызова [`mz_zip_reader_extract_file_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9216):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+  archive.miniz\mz_zip_reader_extract_file_to_mem_no_alloc(input_pZip input_pFilename input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   **Реализация C:** [miniz_zip.c:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1696)
@@ -305,12 +305,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114)
+- [`archive.mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114)
 
   **Форма вызова [`mz_zip_reader_extract_iter_free`](../../docs/core_catalog/bindings/archive.lm2#L10114):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_free(input_pState)
+  archive.miniz\mz_zip_reader_extract_iter_free(input_pState)
   ```
 
   **Реализация C:** [miniz_zip.c:2228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2228)
@@ -323,14 +323,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419)
+- [`archive.mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419)
 
   Итерационное извлечение файла
 
   **Форма вызова [`mz_zip_reader_extract_iter_new`](../../docs/core_catalog/bindings/archive.lm2#L9419):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
+  archive.miniz\mz_zip_reader_extract_iter_new(input_pZip input_file_index input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1971)
@@ -343,12 +343,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654)
+- [`archive.mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654)
 
   **Форма вызова [`mz_zip_reader_extract_iter_read`](../../docs/core_catalog/bindings/archive.lm2#L9654):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
+  archive.miniz\mz_zip_reader_extract_iter_read(input_pState input_pvBuf input_buf_size)
   ```
 
   **Реализация C:** [miniz_zip.c:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2111)
@@ -361,14 +361,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389)
+- [`archive.mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389)
 
   Извлекает архивный файл, используя callback для вывода данных файла.
 
   **Форма вызова [`mz_zip_reader_extract_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L9389):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
+  archive.miniz\mz_zip_reader_extract_to_callback(input_pZip input_file_index input_pCallback input_pOpaque input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1762)
@@ -381,14 +381,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437)
+- [`archive.mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437)
 
   Извлекает архивный файл, начиная с текущей позиции в целевом stream FILE.
 
   **Форма вызова [`mz_zip_reader_extract_to_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9437):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
+  archive.miniz\mz_zip_reader_extract_to_cfile(input_pZip input_file_index input_File input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2320)
@@ -401,14 +401,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368)
+- [`archive.mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368)
 
   Эта function извлекает только файлы, а не record каталога архива.
 
   **Форма вызова [`mz_zip_reader_extract_to_file`](../../docs/core_catalog/bindings/archive.lm2#L9368):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
+  archive.miniz\mz_zip_reader_extract_to_file(input_pZip input_file_index input_pDst_filename input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2277)
@@ -421,14 +421,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534)
+- [`archive.mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534)
 
   Возвращает NULL и устанавливает последнюю ошибку в случае сбоя.
 
   **Форма вызова [`mz_zip_reader_extract_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L9534):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
+  archive.miniz\mz_zip_reader_extract_to_heap(input_pZip input_file_index input_pSize input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1714)
@@ -441,14 +441,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457)
+- [`archive.mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457)
 
   Извлекает архивный файл в buffer memory.
 
   **Форма вызова [`mz_zip_reader_extract_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L9457):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
+  archive.miniz\mz_zip_reader_extract_to_mem(input_pZip input_file_index input_pBuf input_buf_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1704)
@@ -461,14 +461,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482)
+- [`archive.mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482)
 
   В stack должно быть как минимум достаточно места для хранения состояния инфлятора (~34 КБ или около того).
 
   **Форма вызова [`mz_zip_reader_extract_to_mem_no_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9482):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
+  archive.miniz\mz_zip_reader_extract_to_mem_no_alloc(input_pZip input_file_index input_pBuf input_buf_size input_flags input_pUser_read_buf input_user_read_buf_size)
   ```
 
   **Реализация C:** [miniz_zip.c:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1691)
@@ -481,14 +481,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173)
+- [`archive.mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173)
 
   Аналогично mz_zip_writer_add_file(), за исключением того, что данные файла считываются из указанного stream FILE.
 
   **Форма вызова [`mz_zip_writer_add_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9173):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_cfile(input_pZip input_pArchive_name input_pSrc_file input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **Реализация C:** [miniz_zip.c:3925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3925)
@@ -501,14 +501,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828)
+- [`archive.mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828)
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
   **Форма вызова [`mz_zip_writer_add_file`](../../docs/core_catalog/bindings/archive.lm2#L8828):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
+  archive.miniz\mz_zip_writer_add_file(input_pZip input_pArchive_name input_pSrc_filename input_pComment input_comment_size input_level_and_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:3932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3932)
@@ -521,14 +521,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596)
+- [`archive.mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596)
 
   Эта function полностью клонирует сжатые данные исходного файла (без повторного сжатия), а также его полное имя файла, дополнительные данные (она может добавлять или изменять field дополнительных данных локального заголовка zip64) и необязательный descriptor, следующий за сжатыми данными.
 
   **Форма вызова [`mz_zip_writer_add_from_zip_reader`](../../docs/core_catalog/bindings/archive.lm2#L9596):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
+  archive.miniz\mz_zip_writer_add_from_zip_reader(input_pZip input_pSource_zip input_src_file_index)
   ```
 
   <details>
@@ -548,14 +548,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968)
+- [`archive.mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968)
 
   level_and_flags — уровень сжатия (0-10, см. MZ_BEST_SPEED, MZ_BEST_COMPRESSION, etc.) логически OR с нулевым или более mz_zip_flags или просто установленным на MZ_DEFAULT_COMPRESSION.
 
   **Форма вызова [`mz_zip_writer_add_mem`](../../docs/core_catalog/bindings/archive.lm2#L8968):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
+  archive.miniz\mz_zip_writer_add_mem(input_pZip input_pArchive_name input_pBuf input_buf_size input_level_and_flags)
   ```
 
   <details>
@@ -591,34 +591,34 @@
               payload := "mode=offline"
               entryName := "config.txt\0"
               missingName := "missing.txt\0"
-          archive\miniz\mz_zip_archive: writer reader
+          archive.miniz\mz_zip_archive: writer reader
           Standard\memset(@writer 0 sizeof(writer))
           Standard\memset(@reader 0 sizeof(reader))
           zipData :@ 0
           zipSize :size_t 0
-          if: archive\mz_zip_writer_init_heap(@writer 0 0) = 0
+          if: archive.mz_zip_writer_init_heap(@writer 0 0) = 0
               return: 1
-          ok :int archive\mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
+          ok :int archive.mz_zip_writer_add_mem(@writer @entryName[0] @payload[0] 12 9)
           if: ok != 0
-              ok := archive\mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
-          closed :int archive\mz_zip_writer_end(@writer)
+              ok := archive.mz_zip_writer_finalize_heap_archive(@writer @zipData @zipSize)
+          closed :int archive.mz_zip_writer_end(@writer)
           if: ok = 0 || closed = 0
-              archive\mz_free(zipData)
+              archive.mz_free(zipData)
               return: 1
-          if: archive\mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
-              archive\mz_free(zipData)
+          if: archive.mz_zip_reader_init_mem(@reader zipData zipSize 0) = 0
+              archive.mz_free(zipData)
               return: 1
-          index :int archive\mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
+          index :int archive.mz_zip_reader_locate_file(@reader @entryName[0] 0 0)
           restored :[12]char
           ok := index >= 0
           if: ok != 0
-              ok := archive\mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
+              ok := archive.mz_zip_reader_extract_to_mem(@reader index @restored[0] 12 0)
           if: ok != 0
               ok := Standard\memcmp(@restored[0] @payload[0] 12) = 0
-          if: archive\mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
+          if: archive.mz_zip_reader_locate_file(@reader @missingName[0] 0 0) >= 0
               ok := 0
-          closed := archive\mz_zip_reader_end(@reader)
-          archive\mz_free(zipData)
+          closed := archive.mz_zip_reader_end(@reader)
+          archive.mz_free(zipData)
           if: ok = 0 || closed = 0
               return: 1
           Standard\puts("miniz-memory-zip: ok")
@@ -629,14 +629,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fminiz-memory-zip.lm3&lang=ru&ref=main#line-1)
 
-- [`archive\mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906)
+- [`archive.mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906)
 
   uncomp_size/uncomp_crc32 ar используется только в том случае, если указан flag MZ_ZIP_FLAG_COMPRESSED_DATA.
 
   **Форма вызова [`mz_zip_writer_add_mem_ex`](../../docs/core_catalog/bindings/archive.lm2#L8906):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
+  archive.miniz\mz_zip_writer_add_mem_ex(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32)
   ```
 
   **Реализация C:** [miniz_zip.c:3260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3260)
@@ -649,12 +649,12 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946)
+- [`archive.mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946)
 
   **Форма вызова [`mz_zip_writer_add_mem_ex_v2`](../../docs/core_catalog/bindings/archive.lm2#L8946):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_mem_ex_v2(input_pZip input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_uncomp_size input_uncomp_crc32 input_last_modified input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **Реализация C:** [miniz_zip.c:3266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3266)
@@ -667,14 +667,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007)
+- [`archive.mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007)
 
   Данные файла передаются через callback чтения. Пользователь mz_zip_writer_add_(c)file для непосредственного добавления файла.
 
   **Форма вызова [`mz_zip_writer_add_read_buf_callback`](../../docs/core_catalog/bindings/archive.lm2#L9007):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
+  archive.miniz\mz_zip_writer_add_read_buf_callback(input_pZip input_pArchive_name input_read_callback input_callback_opaque input_max_size input_pFile_time input_pComment input_comment_size input_level_and_flags input_user_extra_data_local input_user_extra_data_local_len input_user_extra_data_central input_user_extra_data_central_len)
   ```
 
   **Реализация C:** [miniz_zip.c:3552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3552)
@@ -687,14 +687,14 @@
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550)
+- [`archive.unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550)
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
 
   **Форма вызова [`unzCloseCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11550):**
 
   ```lm2
-  archive\minizip\unzCloseCurrentFile(input_file)
+  archive.minizip\unzCloseCurrentFile(input_file)
   ```
 
   <details>
@@ -718,14 +718,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569)
+- [`archive.unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569)
 
   для чтения содержимого текущего zip-файла вы можете открыть его, прочитать из него данные и закрыть (вы можете закрыть его перед чтением всего файла)
 
   **Форма вызова [`unzOpenCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11569):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile(input_file)
+  archive.minizip\unzOpenCurrentFile(input_file)
   ```
 
   **Реализация C:** [unzip.c:1510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1510)
@@ -738,14 +738,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968)
+- [`archive.unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968)
 
   Открыть для чтения данных текущий файл в zip-архиве. пароль — это зашифрованный пароль. Если ошибок нет, return value — UNZ_OK.
 
   **Форма вызова [`unzOpenCurrentFile2`](../../docs/core_catalog/bindings/archive.lm2#L10968):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
+  archive.minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
   ```
 
   **Реализация C:** [unzip.c:1518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1518)
@@ -758,14 +758,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988)
+- [`archive.unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988)
 
   То же, что и unzOpenCurrentFile, но открыть файл для чтения в необработанном виде (не распаковать). Если method raw==1 получит method сжатия, *level получит уровень сжатия.
 
   **Форма вызова [`unzOpenCurrentFile3`](../../docs/core_catalog/bindings/archive.lm2#L10988):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
+  archive.minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
   ```
 
   <details>
@@ -790,14 +790,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904)
+- [`archive.unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904)
 
   Открыть для чтения данных текущий файл в zip-архиве. Если ошибок нет, return value — UNZ_OK.
 
   **Форма вызова [`unzOpenCurrentFilePassword`](../../docs/core_catalog/bindings/archive.lm2#L10904):**
 
   ```lm2
-  archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
+  archive.minizip\unzOpenCurrentFilePassword(input_file input_password)
   ```
 
   **Реализация C:** [unzip.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1514)
@@ -810,14 +810,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139)
+- [`archive.unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139)
 
   Закройте файл в zip-архиве, открытый с помощью unzOpenCurrentFile. Верните UNZ_CRCERROR, если весь файл был прочитан, но CRC не подходит.
 
   **Форма вызова [`unzReadCurrentFile`](../../docs/core_catalog/bindings/archive.lm2#L11139):**
 
   ```lm2
-  archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
+  archive.minizip\unzReadCurrentFile(input_file input_buf input_len)
   ```
 
   <details>
@@ -840,12 +840,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419)
+- [`archive.zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419)
 
   **Форма вызова [`zipOpenNewFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11419):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
+  archive.minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
   ```
 
   **Реализация C:** [zip.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1578)
@@ -871,19 +871,19 @@
   MinizipEntry:
       return: int
       run:
-          writer :archive\minizip\zipFile archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+          writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
           text :[3]char
           Standard\memset(@text[0], 0, 3)
           Standard\assert(writer != 0)
-          Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
-          Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
-          Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-          reader :archive\minizip\unzFile archive\unzOpen("value.zip")
+          Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+          Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+          Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative\ZIP_OK())
+          reader :archive.minizip\unzFile archive.unzOpen("value.zip")
           Standard\assert(reader != 0)
-          Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
-          Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
-          Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
-          Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+          Standard\assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+          Standard\assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
+          Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive.unzClose(reader) = MinizipNative\UNZ_OK())
           Standard\assert(Standard\remove("value.zip") = 0)
           Standard\puts("MiniZip value.txt: 42; checksum valid")
           return: 0
@@ -893,14 +893,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_minizip_entry.lm3&lang=ru&ref=main#line-1)
 
-- [`archive\zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320)
+- [`archive.zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320)
 
   Откройте файл в ZIP для записи. zipfi содержат дополнительную информацию, если extrafield_local!=NULL и size_extrafield_local>0, extrafield_local содержит данные дополнительных полей для локального заголовка, если extrafield_global!=NULL и size_extrafield_global>0, extrafield_global содержит данные дополнительных полей для глобального заголовка size_extrafield_local и size_extrafield_global ограничены 65535 по format или меньше, в зависимости от наличия подполей Zip64 - size_extrafield_local необходимо оставить место для 20-байтового подполя Zip64, если zip64 истинно, и size_extrafield_global необходимо оставить место для байтового подполя 12 - 28 Zip64 на случай, если offset или длина превышает 2^32-1 if comment != NULL, комментарий содержит method string комментария, содержащий method сжатия (0 для хранилища, Уровень Z_DEFLATED для дефляции) содержит уровень сжатия (может быть Z_DEFAULT_COMPRESSION).
 
   **Форма вызова [`zipOpenNewFileInZip2`](../../docs/core_catalog/bindings/archive.lm2#L11320):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
+  archive.minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
   ```
 
   <details>
@@ -922,12 +922,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288)
+- [`archive.zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288)
 
   **Форма вызова [`zipOpenNewFileInZip2_64`](../../docs/core_catalog/bindings/archive.lm2#L11288):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
+  archive.minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
   ```
 
   **Реализация C:** [zip.c:1554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1554)
@@ -940,14 +940,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219)
+- [`archive.zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219)
 
   То же, что и zipOpenNewFileInZip, за исключением того, что если raw=1, мы записываем необработанный файл.
 
   **Форма вызова [`zipOpenNewFileInZip3`](../../docs/core_catalog/bindings/archive.lm2#L11219):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
+  archive.minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
   ```
 
   **Реализация C:** [zip.c:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1514)
@@ -960,12 +960,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
+- [`archive.zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459)
 
   **Форма вызова [`zipOpenNewFileInZip3_64`](../../docs/core_catalog/bindings/archive.lm2#L11459):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
+  archive.minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
   ```
 
   **Реализация C:** [zip.c:1528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1528)
@@ -978,14 +978,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258)
+- [`archive.zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258)
 
   То же, что zipOpenNewFileInZip2, за исключением windowBits,memLevel,,strategy: см. стратегию parameter в deflateInit2.
 
   **Форма вызова [`zipOpenNewFileInZip4`](../../docs/core_catalog/bindings/archive.lm2#L11258):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
+  archive.minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
   ```
 
   **Реализация C:** [zip.c:1499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1499)
@@ -998,14 +998,14 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392)
+- [`archive.zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392)
 
   Примечание. При записи RAW расширенную информацию ZIP64 в extrafield_local и extrafield_global необходимо удалить перед вызовом этой function, это можно сделать с помощью zipRemoveExtraInfoBlock.
 
   **Форма вызова [`zipOpenNewFileInZip4_64`](../../docs/core_catalog/bindings/archive.lm2#L11392):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
+  archive.minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
   ```
 
   <details>
@@ -1025,12 +1025,12 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348)
+- [`archive.zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348)
 
   **Форма вызова [`zipOpenNewFileInZip64`](../../docs/core_catalog/bindings/archive.lm2#L11348):**
 
   ```lm2
-  archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
+  archive.minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
   ```
 
   **Реализация C:** [zip.c:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1566)
@@ -1043,7 +1043,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739)
+- [`archive.zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739)
 
   Закрывает запись zip, очищает buffer и освобождает ресурсы.
 
@@ -1072,7 +1072,7 @@
   **Форма вызова [`zip_entry_close`](../../docs/core_catalog/bindings/archive.lm2#L739):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_close(input_zip)
+  archive.kuba_zip\zip_entry_close(input_zip)
   ```
 
   <a id="worked-capi_a9d9a36d16d6e7df"></a>
@@ -1081,7 +1081,7 @@
   Проверим, успешно ли завершился вызов `zip_entry_close`.
 
   ```lm2
-  int: status := archive\kuba_zip\zip_entry_close(zip), succeeded := status = 0
+  int: status := archive.kuba_zip\zip_entry_close(zip), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1096,7 +1096,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716)
+- [`archive.zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716)
 
   Извлекает текущую запись zip с помощью callback (on_extract).
 
@@ -1105,7 +1105,7 @@
   **Форма вызова [`zip_entry_extract`](../../docs/core_catalog/bindings/archive.lm2#L716):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
+  archive.kuba_zip\zip_entry_extract(input_zip input_on_extract input_arg)
   ```
 
   **Реализация C:** [zip.c:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2906)
@@ -1118,7 +1118,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570)
+- [`archive.zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570)
 
   Извлекает текущую запись zip в выходной файл.
 
@@ -1147,7 +1147,7 @@
   **Форма вызова [`zip_entry_fread`](../../docs/core_catalog/bindings/archive.lm2#L570):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_fread(input_zip input_filename)
+  archive.kuba_zip\zip_entry_fread(input_zip input_filename)
   ```
 
   **Реализация C:** [zip.c:2837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2837)
@@ -1160,7 +1160,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578)
+- [`archive.zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578)
 
   Сжимает файл для текущей записи zip.
 
@@ -1189,7 +1189,7 @@
   **Форма вызова [`zip_entry_fwrite`](../../docs/core_catalog/bindings/archive.lm2#L578):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_fwrite(input_zip input_filename)
+  archive.kuba_zip\zip_entry_fwrite(input_zip input_filename)
   ```
 
   **Реализация C:** [zip.c:2461](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2461)
@@ -1202,7 +1202,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611)
+- [`archive.zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611)
 
   Извлекает текущую запись zip в buffer memory, не выделяя memory.
 
@@ -1212,7 +1212,7 @@
   **Форма вызова [`zip_entry_noallocread`](../../docs/core_catalog/bindings/archive.lm2#L611):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_noallocread(input_zip input_buf input_bufsize)
   ```
 
   <details>
@@ -1234,7 +1234,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699)
+- [`archive.zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699)
 
   Извлекает часть текущей записи zip в buffer memory, не выделяя memory для buffer.
 
@@ -1244,7 +1244,7 @@
   **Форма вызова [`zip_entry_noallocreadwithoffset`](../../docs/core_catalog/bindings/archive.lm2#L699):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
+  archive.kuba_zip\zip_entry_noallocreadwithoffset(input_zip input_offset input_size input_buf)
   ```
 
   <details>
@@ -1265,7 +1265,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549)
+- [`archive.zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549)
 
   Открывает запись по имени в zip-архиве.
 
@@ -1294,7 +1294,7 @@
   **Форма вызова [`zip_entry_open`](../../docs/core_catalog/bindings/archive.lm2#L549):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_open(input_zip input_entryname)
+  archive.kuba_zip\zip_entry_open(input_zip input_entryname)
   ```
 
   <details>
@@ -1314,7 +1314,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665)
+- [`archive.zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665)
 
   Открывает новую запись по index в zip-архиве.
 
@@ -1343,7 +1343,7 @@
   **Форма вызова [`zip_entry_openbyindex`](../../docs/core_catalog/bindings/archive.lm2#L665):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_openbyindex(input_zip input_index)
+  archive.kuba_zip\zip_entry_openbyindex(input_zip input_index)
   ```
 
   <details>
@@ -1363,7 +1363,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557)
+- [`archive.zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557)
 
   Открывает запись по имени в zip-архиве.
 
@@ -1372,7 +1372,7 @@
   **Форма вызова [`zip_entry_opencasesensitive`](../../docs/core_catalog/bindings/archive.lm2#L557):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
+  archive.kuba_zip\zip_entry_opencasesensitive(input_zip input_entryname)
   ```
 
   <details>
@@ -1392,7 +1392,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628)
+- [`archive.zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628)
 
   Извлекает текущую запись zip в output buffer.
 
@@ -1422,7 +1422,7 @@
   **Форма вызова [`zip_entry_read`](../../docs/core_catalog/bindings/archive.lm2#L628):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_read(input_zip input_buf input_bufsize)
   ```
 
   <details>
@@ -1445,7 +1445,7 @@
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594)
+- [`archive.zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594)
 
   Сжимает input buffer для текущей записи zip.
 
@@ -1454,7 +1454,7 @@
   **Форма вызова [`zip_entry_write`](../../docs/core_catalog/bindings/archive.lm2#L594):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_entry_write(input_zip input_buf input_bufsize)
   ```
 
   **Реализация C:** [zip.c:2407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2407)
@@ -1479,20 +1479,20 @@
   KubaZipEntry:
       return: int
       run:
-          zipArchive :@archive\kuba_zip\struct_zip_t archive\zip_open("notes.zip", 6, 'w')
+          zipArchive :@archive.kuba_zip\struct_zip_t archive.zip_open("notes.zip", 6, 'w')
           text :[6]char
           Standard\memset(@text[0], 0, 6)
           Standard\assert(zipArchive != 0)
-          Standard\assert(archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-          Standard\assert(archive\zip_entry_write(zipArchive, "hello", 5) = 0)
-          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-          archive\zip_close(zipArchive)
-          zipArchive := archive\zip_open("notes.zip", 0, 'r')
-          Standard\assert(zipArchive != 0 && archive\zip_entry_open(zipArchive, "notes.txt") = 0)
-          Standard\assert(archive\zip_entry_size(zipArchive) = 5)
-          Standard\assert(archive\zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
-          Standard\assert(archive\zip_entry_close(zipArchive) = 0)
-          archive\zip_close(zipArchive)
+          Standard\assert(archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive.zip_entry_write(zipArchive, "hello", 5) = 0)
+          Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+          archive.zip_close(zipArchive)
+          zipArchive := archive.zip_open("notes.zip", 0, 'r')
+          Standard\assert(zipArchive != 0 && archive.zip_entry_open(zipArchive, "notes.txt") = 0)
+          Standard\assert(archive.zip_entry_size(zipArchive) = 5)
+          Standard\assert(archive.zip_entry_noallocread(zipArchive, @text[0], 5) = 5 && Standard\strcmp(@text[0], "hello") = 0)
+          Standard\assert(archive.zip_entry_close(zipArchive) = 0)
+          archive.zip_close(zipArchive)
           Standard\assert(Standard\remove("notes.zip") = 0)
           Standard\puts("ZIP notes.txt: hello")
           return: 0
@@ -1509,11 +1509,11 @@
 
 ```lm2
 EndOfArchive:
-    archiveFile :@archive\microtar\mtar_t
-    header :@archive\microtar\mtar_header_t
+    archiveFile :@archive.microtar\mtar_t
+    header :@archive.microtar\mtar_header_t
     return: int
     run:
-        return: archive\microtar\mtar_read_header(archiveFile header)
+        return: archive.microtar\mtar_read_header(archiveFile header)
 ```
 
 Код −7 обозначает нормальный конец архива. Обрабатывать содержимое `header` как описание файла в этом случае не нужно.
@@ -1534,14 +1534,14 @@ EndOfArchive:
 | `szFileName`, `pfile_info`, `pglobal_info`, `fileNameBufferSize`, `szComment`, `commentBufferSize`, `pStat` | Заголовок и метаданные записи или архива. В get-операциях передают место для результата; размер текстового буфера ограничивает запись имени или комментария. |
 | `file_pos`, `pos`, `folderIndex`, `offset`, `indexInFolder` | Сохранённая позиция или индекс в структуре архива. Эти значения используют для возврата к записи и адресации её содержимого. |
 
-- [`archive\SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399)
+- [`archive.SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399)
 
   если dest == NULL, return value указывает требуемый размер buffer в битовых символах 16, включая символ, завершающийся нулем. если dest != NULL, return value определяет количество битовых символов 16, записываемых в dest, включая символ, заканчивающийся нулем.
 
   **Форма вызова [`SzArEx_GetFileNameUtf16`](../../docs/core_catalog/bindings/archive.lm2#L6399):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
+  archive.lzma_sdk\SzArEx_GetFileNameUtf16(input_p input_fileIndex input_dest)
   ```
 
   **Реализация C:** [7zArcIn.c:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1680)
@@ -1554,7 +1554,7 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
+- [`archive.SzArEx_GetFolderFullPackSize`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_891e9f66a39807ee)
 
   **Форма вызова `SzArEx_GetFolderFullPackSize`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1566,7 +1566,7 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
+- [`archive.SzArEx_GetFolderStreamPos`](../../docs/core_catalog/bindings/help/archives_lzma_sdk.md#method-capi_402528a16b0f02bc)
 
   **Форма вызова `SzArEx_GetFolderStreamPos`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1578,12 +1578,12 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032)
+- [`archive.mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032)
 
   **Форма вызова [`mz_zip_get_archive_file_start_offset`](../../docs/core_catalog/bindings/archive.lm2#L10032):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_file_start_offset(input_pZip)
+  archive.miniz\mz_zip_get_archive_file_start_offset(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4828](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4828)
@@ -1596,14 +1596,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516)
+- [`archive.mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516)
 
   Возвращает подробную информацию о записи архивного файла.
 
   **Форма вызова [`mz_zip_reader_file_stat`](../../docs/core_catalog/bindings/archive.lm2#L9516):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
+  archive.miniz\mz_zip_reader_file_stat(input_pZip input_file_index input_pStat)
   ```
 
   **Реализация C:** [miniz_zip.c:4871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4871)
@@ -1616,14 +1616,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500)
+- [`archive.mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500)
 
   Возвращает количество byte, записанных в pFilename, или, если filename_buf_size равно 0, эта function возвращает количество byte, необходимое для полного сохранения имени файла.
 
   **Форма вызова [`mz_zip_reader_get_filename`](../../docs/core_catalog/bindings/archive.lm2#L9500):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
+  archive.miniz\mz_zip_reader_get_filename(input_pZip input_file_index input_pFilename input_filename_buf_size)
   ```
 
   **Реализация C:** [miniz_zip.c:4850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4850)
@@ -1636,14 +1636,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023)
+- [`archive.mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023)
 
   Возвращает общее количество файлов в архиве.
 
   **Форма вызова [`mz_zip_reader_get_num_files`](../../docs/core_catalog/bindings/archive.lm2#L10023):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_get_num_files(input_pZip)
+  archive.miniz\mz_zip_reader_get_num_files(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4816)
@@ -1656,14 +1656,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263)
+- [`archive.mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263)
 
   MZ_TRUE, если запись архивного файла является записью каталога.
 
   **Форма вызова [`mz_zip_reader_is_file_a_directory`](../../docs/core_catalog/bindings/archive.lm2#L9263):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_a_directory(input_pZip input_file_index)
   ```
 
   **Реализация C:** [miniz_zip.c:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1250)
@@ -1676,14 +1676,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270)
+- [`archive.mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270)
 
   MZ_TRUE, если файл зашифрован/надежно зашифрован.
 
   **Форма вызова [`mz_zip_reader_is_file_encrypted`](../../docs/core_catalog/bindings/archive.lm2#L9270):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_encrypted(input_pZip input_file_index)
   ```
 
   **Реализация C:** [miniz_zip.c:1200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1200)
@@ -1696,14 +1696,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278)
+- [`archive.mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278)
 
   MZ_TRUE, если method сжатия поддерживается, файл не зашифрован и не является сжатым файлом исправления.
 
   **Форма вызова [`mz_zip_reader_is_file_supported`](../../docs/core_catalog/bindings/archive.lm2#L9278):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
+  archive.miniz\mz_zip_reader_is_file_supported(input_pZip input_file_index)
   ```
 
   **Реализация C:** [miniz_zip.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1214)
@@ -1716,14 +1716,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291)
+- [`archive.mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291)
 
   Проверяет весь архив, вызывая mz_zip_validate_file() для каждого файла.
 
   **Форма вызова [`mz_zip_validate_archive`](../../docs/core_catalog/bindings/archive.lm2#L9291):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_archive(input_pZip input_flags)
+  archive.miniz\mz_zip_validate_archive(input_pZip input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2566)
@@ -1736,14 +1736,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405)
+- [`archive.mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405)
 
   Он также проверяет, что каждый файл может быть успешно распакован, если не указан MZ_ZIP_FLAG_VALIDATE_HEADERS_ONLY.
 
   **Форма вызова [`mz_zip_validate_file`](../../docs/core_catalog/bindings/archive.lm2#L9405):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
+  archive.miniz\mz_zip_validate_file(input_pZip input_file_index input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2351)
@@ -1756,12 +1756,12 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411)
+- [`archive.mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411)
 
   **Форма вызова [`mz_zip_validate_file_archive`](../../docs/core_catalog/bindings/archive.lm2#L8411):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
+  archive.miniz\mz_zip_validate_file_archive(input_pFilename input_flags input_pErr)
   ```
 
   **Реализация C:** [miniz_zip.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2658)
@@ -1774,14 +1774,14 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487)
+- [`archive.mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487)
 
   Разные утилиты/помощники, действительны для чтения или записи ZIP.
 
   **Форма вызова [`mz_zip_validate_mem_archive`](../../docs/core_catalog/bindings/archive.lm2#L8487):**
 
   ```lm2
-  archive\miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
+  archive.miniz\mz_zip_validate_mem_archive(input_pMem input_size input_flags input_pErr)
   ```
 
   **Реализация C:** [miniz_zip.c:2616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2616)
@@ -1794,12 +1794,12 @@ EndOfArchive:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055)
+- [`archive.unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055)
 
   **Форма вызова [`unzGetCurrentFileInfo`](../../docs/core_catalog/bindings/archive.lm2#L11055):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+  archive.minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   **Реализация C:** [unzip.c:1019](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1019)
@@ -1812,14 +1812,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030)
+- [`archive.unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
   **Форма вызова [`unzGetCurrentFileInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11030):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+  archive.minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
   ```
 
   **Реализация C:** [unzip.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1008)
@@ -1832,12 +1832,12 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068)
+- [`archive.unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068)
 
   **Форма вызова [`unzGetFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11068):**
 
   ```lm2
-  archive\minizip\unzGetFilePos(input_file input_file_pos)
+  archive.minizip\unzGetFilePos(input_file input_file_pos)
   ```
 
   **Реализация C:** [unzip.c:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1201)
@@ -1850,14 +1850,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003)
+- [`archive.unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003)
 
   typedef struct unz_file_pos_s { ZPOS64_T pos_in_zip_directory; // offset в файле ZPOS64_T num_of_file; // # файла } unz_file_pos;
 
   **Форма вызова [`unzGetFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L11003):**
 
   ```lm2
-  archive\minizip\unzGetFilePos64(input_file input_file_pos)
+  archive.minizip\unzGetFilePos64(input_file input_file_pos)
   ```
 
   **Реализация C:** [unzip.c:1186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1186)
@@ -1870,14 +1870,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089)
+- [`archive.unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089)
 
   Закройте ZipFile, открытый с помощью unzOpen. Если внутри .Zip есть файлы, открытые с помощью unzOpenCurrentFile (см. ниже), эти файлы необходимо закрыть с помощью unzCloseCurrentFile перед вызовом unzClose. верните UNZ_OK, если проблем нет.
 
   **Форма вызова [`unzGetGlobalInfo`](../../docs/core_catalog/bindings/archive.lm2#L11089):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
+  archive.minizip\unzGetGlobalInfo(input_file input_pglobal_info)
   ```
 
   **Реализация C:** [unzip.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-696)
@@ -1890,14 +1890,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103)
+- [`archive.unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
   **Форма вызова [`unzGetGlobalInfo64`](../../docs/core_catalog/bindings/archive.lm2#L11103):**
 
   ```lm2
-  archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
+  archive.minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
   ```
 
   **Реализация C:** [unzip.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-687)
@@ -1910,12 +1910,12 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584)
+- [`archive.unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584)
 
   **Форма вызова [`unzGetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11584):**
 
   ```lm2
-  archive\minizip\unzGetOffset(input_file)
+  archive.minizip\unzGetOffset(input_file)
   ```
 
   **Реализация C:** [unzip.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1954)
@@ -1928,14 +1928,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526)
+- [`archive.unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526)
 
   Получить текущее offset файла
 
   **Форма вызова [`unzGetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L11526):**
 
   ```lm2
-  archive\minizip\unzGetOffset64(input_file)
+  archive.minizip\unzGetOffset64(input_file)
   ```
 
   <details>
@@ -1955,12 +1955,12 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074)
+- [`archive.unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074)
 
   **Форма вызова [`unzGoToFilePos`](../../docs/core_catalog/bindings/archive.lm2#L11074):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos(input_file input_file_pos)
+  archive.minizip\unzGoToFilePos(input_file input_file_pos)
   ```
 
   **Реализация C:** [unzip.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1233)
@@ -1973,12 +1973,12 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951)
+- [`archive.unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951)
 
   **Форма вызова [`unzGoToFilePos64`](../../docs/core_catalog/bindings/archive.lm2#L10951):**
 
   ```lm2
-  archive\minizip\unzGoToFilePos64(input_file input_file_pos)
+  archive.minizip\unzGoToFilePos64(input_file input_file_pos)
   ```
 
   **Реализация C:** [unzip.c:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1212)
@@ -1991,14 +1991,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556)
+- [`archive.unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556)
 
   Пакет распаковки позволяет просматривать каталог zip-файла.
 
   **Форма вызова [`unzGoToFirstFile`](../../docs/core_catalog/bindings/archive.lm2#L11556):**
 
   ```lm2
-  archive\minizip\unzGoToFirstFile(input_file)
+  archive.minizip\unzGoToFirstFile(input_file)
   ```
 
   <details>
@@ -2019,14 +2019,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562)
+- [`archive.unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562)
 
   Установите текущий файл zip-файла в качестве первого файла. верните UNZ_OK, если проблем нет.
 
   **Форма вызова [`unzGoToNextFile`](../../docs/core_catalog/bindings/archive.lm2#L11562):**
 
   ```lm2
-  archive\minizip\unzGoToNextFile(input_file)
+  archive.minizip\unzGoToNextFile(input_file)
   ```
 
   <details>
@@ -2047,7 +2047,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923)
+- [`archive.unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923)
 
   Установите текущий файл zip-файла на следующий файл. верните UNZ_OK, если проблем нет, верните UNZ_END_OF_LIST_OF_FILE, если фактический файл был самым последним.
 
@@ -2057,7 +2057,7 @@ EndOfArchive:
   **Форма вызова [`unzLocateFile`](../../docs/core_catalog/bindings/archive.lm2#L10923):**
 
   ```lm2
-  archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
+  archive.minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
   ```
 
   <details>
@@ -2078,12 +2078,12 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115)
+- [`archive.unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115)
 
   **Форма вызова [`unzSetOffset`](../../docs/core_catalog/bindings/archive.lm2#L11115):**
 
   ```lm2
-  archive\minizip\unzSetOffset(input_file input_pos)
+  archive.minizip\unzSetOffset(input_file input_pos)
   ```
 
   **Реализация C:** [unzip.c:1980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1980)
@@ -2096,14 +2096,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891)
+- [`archive.unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891)
 
   Установить текущее offset файла
 
   **Форма вызова [`unzSetOffset64`](../../docs/core_catalog/bindings/archive.lm2#L10891):**
 
   ```lm2
-  archive\minizip\unzSetOffset64(input_file input_pos)
+  archive.minizip\unzSetOffset64(input_file input_pos)
   ```
 
   **Реализация C:** [unzip.c:1963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1963)
@@ -2116,14 +2116,14 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685)
+- [`archive.unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685)
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
   **Форма вызова [`unzStringFileNameCompare`](../../docs/core_catalog/bindings/archive.lm2#L10685):**
 
   ```lm2
-  archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
+  archive.minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
   ```
 
   **Реализация C:** [unzip.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-301)
@@ -2136,7 +2136,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800)
+- [`archive.zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800)
 
   Возвращает сжатый размер текущей записи zip.
 
@@ -2165,7 +2165,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_comp_size`](../../docs/core_catalog/bindings/archive.lm2#L800):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_comp_size(input_zip)
+  archive.kuba_zip\zip_entry_comp_size(input_zip)
   ```
 
   <a id="worked-capi_00c60ebb8e58b467"></a>
@@ -2174,7 +2174,7 @@ EndOfArchive:
   Сравним результат `zip_entry_comp_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :ulonglong archive\kuba_zip\zip_entry_comp_size(zip)
+  measured :ulonglong archive.kuba_zip\zip_entry_comp_size(zip)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2190,7 +2190,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807)
+- [`archive.zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807)
 
   Возвращает offset в byte текущей записи zip в центральном каталоге архива.
 
@@ -2199,7 +2199,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_dir_offset`](../../docs/core_catalog/bindings/archive.lm2#L807):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_dir_offset(input_zip)
+  archive.kuba_zip\zip_entry_dir_offset(input_zip)
   ```
 
   **Реализация C:** [zip.c:2397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2397)
@@ -2212,7 +2212,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814)
+- [`archive.zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814)
 
   Возвращает offset локального файла заголовка текущей записи zip в byte.
 
@@ -2221,7 +2221,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_header_offset`](../../docs/core_catalog/bindings/archive.lm2#L814):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_header_offset(input_zip)
+  archive.kuba_zip\zip_entry_header_offset(input_zip)
   ```
 
   **Реализация C:** [zip.c:2401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2401)
@@ -2234,7 +2234,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778)
+- [`archive.zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778)
 
   Возвращает index текущей записи zip.
 
@@ -2243,7 +2243,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_index`](../../docs/core_catalog/bindings/archive.lm2#L778):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_index(input_zip)
+  archive.kuba_zip\zip_entry_index(input_zip)
   ```
 
   **Реализация C:** [zip.c:2334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2334)
@@ -2256,7 +2256,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746)
+- [`archive.zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746)
 
   Определяет, является ли текущая запись zip записью каталога.
 
@@ -2285,7 +2285,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_isdir`](../../docs/core_catalog/bindings/archive.lm2#L746):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_isdir(input_zip)
+  archive.kuba_zip\zip_entry_isdir(input_zip)
   ```
 
   **Реализация C:** [zip.c:2343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2343)
@@ -2298,7 +2298,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753)
+- [`archive.zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753)
 
   Определяет, является ли текущая запись zip символической ссылкой.
 
@@ -2307,7 +2307,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_issymlink`](../../docs/core_catalog/bindings/archive.lm2#L753):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_issymlink(input_zip)
+  archive.kuba_zip\zip_entry_issymlink(input_zip)
   ```
 
   **Реализация C:** [zip.c:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2366)
@@ -2320,7 +2320,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728)
+- [`archive.zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728)
 
   Возвращает локальное имя текущей записи zip.
 
@@ -2349,7 +2349,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_name`](../../docs/core_catalog/bindings/archive.lm2#L728):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_name(input_zip)
+  archive.kuba_zip\zip_entry_name(input_zip)
   ```
 
   <details>
@@ -2371,7 +2371,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822)
+- [`archive.zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822)
 
   Возвращает несжатый размер текущей записи zip. Псевдоним zip_entry_uncomp_size (для обратной совместимости).
 
@@ -2400,7 +2400,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_size`](../../docs/core_catalog/bindings/archive.lm2#L822):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_size(input_zip)
+  archive.kuba_zip\zip_entry_size(input_zip)
   ```
 
   **Реализация C:** [zip.c:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2381)
@@ -2413,7 +2413,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829)
+- [`archive.zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829)
 
   Возвращает несжатый размер текущей записи zip.
 
@@ -2422,7 +2422,7 @@ EndOfArchive:
   **Форма вызова [`zip_entry_uncomp_size`](../../docs/core_catalog/bindings/archive.lm2#L829):**
 
   ```lm2
-  archive\kuba_zip\zip_entry_uncomp_size(input_zip)
+  archive.kuba_zip\zip_entry_uncomp_size(input_zip)
   ```
 
   **Реализация C:** [zip.c:2385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2385)
@@ -2435,7 +2435,7 @@ EndOfArchive:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651)
+- [`archive.zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651)
 
   Возвращает offset в stream, где находится zip-заголовок.
 
@@ -2444,7 +2444,7 @@ EndOfArchive:
   **Форма вызова [`zip_offset`](../../docs/core_catalog/bindings/archive.lm2#L651):**
 
   ```lm2
-  archive\kuba_zip\zip_offset(input_zip input_offset)
+  archive.kuba_zip\zip_offset(input_zip input_offset)
   ```
 
   **Реализация C:** [zip.c:1717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1717)
@@ -2470,7 +2470,7 @@ SameEntryName:
     run:
         int:
             mode := 2
-            order := archive\minizip\unzStringFileNameCompare(first second mode)
+            order := archive.minizip\unzStringFileNameCompare(first second mode)
         return: order = 0
 ```
 
@@ -2489,10 +2489,10 @@ SameEntryName:
 
 ```lm2
 EntryFitsBuffer:
-    archiveFile :@archive\kuba_zip\struct_zip_t
+    archiveFile :@archive.kuba_zip\struct_zip_t
     return: int
     run:
-        size :ulonglong archive\kuba_zip\zip_entry_size(archiveFile)
+        size :ulonglong archive.kuba_zip\zip_entry_size(archiveFile)
         return: size <= 4
 ```
 
@@ -2514,14 +2514,14 @@ EntryFitsBuffer:
 | `szComment`, `uSizeBuf`, `buf`, `len` | Место для комментария или дополнительного поля и допустимая длина записи. |
 | `level`, `mode`, `stream`, `zipname`, `password`, `size` | Параметры потока ZIP: источник, режим открытия, уровень сжатия и пароль; size задаёт длину источника в памяти. |
 
-- [`archive\gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170)
+- [`archive.gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170)
 
   То же, что и gzclose(), но gzclose_r() используется только при чтении, а gzclose_w() — только при записи или добавлении. Преимущество использования их вместо gzclose() заключается в том, что они позволяют избежать связывания кода сжатия или распаковки zlib, который не используется только при чтении или только записи соответственно. Если используется gzclose(), то код сжатия и распаковки будет включен в приложение при связывании со статической библиотекой zlib.
 
   **Форма вызова [`gzerror`](../../docs/core_catalog/bindings/archive.lm2#L12170):**
 
   ```lm2
-  archive\zlib\gzerror(input_file input_errnum)
+  archive.zlib\gzerror(input_file input_errnum)
   ```
 
   <details>
@@ -2541,12 +2541,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069)
+- [`archive.mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069)
 
   **Форма вызова [`mtar_strerror`](../../docs/core_catalog/bindings/archive.lm2#L8069):**
 
   ```lm2
-  archive\microtar\mtar_strerror(input_err)
+  archive.microtar\mtar_strerror(input_err)
   ```
 
   **Реализация C:** [microtar.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-140)
@@ -2559,12 +2559,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046)
+- [`archive.mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046)
 
   **Форма вызова [`mz_zip_clear_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10046):**
 
   ```lm2
-  archive\miniz\mz_zip_clear_last_error(input_pZip)
+  archive.miniz\mz_zip_clear_last_error(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4704)
@@ -2577,12 +2577,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037)
+- [`archive.mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037)
 
   **Форма вызова [`mz_zip_get_archive_size`](../../docs/core_catalog/bindings/archive.lm2#L10037):**
 
   ```lm2
-  archive\miniz\mz_zip_get_archive_size(input_pZip)
+  archive.miniz\mz_zip_get_archive_size(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4821)
@@ -2595,14 +2595,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094)
+- [`archive.mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094)
 
   Текущий максимальный поддерживаемый размер: <= MZ_UINT32_MAX.
 
   **Форма вызова [`mz_zip_get_central_dir_size`](../../docs/core_catalog/bindings/archive.lm2#L10094):**
 
   ```lm2
-  archive\miniz\mz_zip_get_central_dir_size(input_pZip)
+  archive.miniz\mz_zip_get_central_dir_size(input_pZip)
   ```
 
   <a id="worked-capi_677316e56f9910b4"></a>
@@ -2611,7 +2611,7 @@ EntryFitsBuffer:
   Сравним результат `mz_zip_get_central_dir_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t archive\miniz\mz_zip_get_central_dir_size(pZip)
+  measured :size_t archive.miniz\mz_zip_get_central_dir_size(pZip)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2627,12 +2627,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084)
+- [`archive.mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084)
 
   **Форма вызова [`mz_zip_get_cfile`](../../docs/core_catalog/bindings/archive.lm2#L10084):**
 
   ```lm2
-  archive\miniz\mz_zip_get_cfile(input_pZip)
+  archive.miniz\mz_zip_get_cfile(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4835)
@@ -2645,12 +2645,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926)
+- [`archive.mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926)
 
   **Форма вызова [`mz_zip_get_error_string`](../../docs/core_catalog/bindings/archive.lm2#L9926):**
 
   ```lm2
-  archive\miniz\mz_zip_get_error_string(input_mz_err)
+  archive.miniz\mz_zip_get_error_string(input_mz_err)
   ```
 
   **Реализация C:** [miniz_zip.c:4722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4722)
@@ -2663,12 +2663,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051)
+- [`archive.mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051)
 
   **Форма вызова [`mz_zip_get_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10051):**
 
   ```lm2
-  archive\miniz\mz_zip_get_last_error(input_pZip)
+  archive.miniz\mz_zip_get_last_error(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4709)
@@ -2681,14 +2681,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066)
+- [`archive.mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066)
 
   ------------------- Разные утилиты
 
   **Форма вызова [`mz_zip_get_mode`](../../docs/core_catalog/bindings/archive.lm2#L10066):**
 
   ```lm2
-  archive\miniz\mz_zip_get_mode(input_pZip)
+  archive.miniz\mz_zip_get_mode(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4673)
@@ -2701,12 +2701,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075)
+- [`archive.mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075)
 
   **Форма вызова [`mz_zip_get_type`](../../docs/core_catalog/bindings/archive.lm2#L10075):**
 
   ```lm2
-  archive\miniz\mz_zip_get_type(input_pZip)
+  archive.miniz\mz_zip_get_type(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4678)
@@ -2719,14 +2719,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993)
+- [`archive.mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993)
 
   Файл считается zip64, если он содержит маркер конца центрального каталога zip64 или если он содержит какие-либо field расширенной информации о файле zip64 в центральном каталоге.
 
   **Форма вызова [`mz_zip_is_zip64`](../../docs/core_catalog/bindings/archive.lm2#L9993):**
 
   ```lm2
-  archive\miniz\mz_zip_is_zip64(input_pZip)
+  archive.miniz\mz_zip_is_zip64(input_pZip)
   ```
 
   <details>
@@ -2746,12 +2746,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056)
+- [`archive.mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056)
 
   **Форма вызова [`mz_zip_peek_last_error`](../../docs/core_catalog/bindings/archive.lm2#L10056):**
 
   ```lm2
-  archive\miniz\mz_zip_peek_last_error(input_pZip)
+  archive.miniz\mz_zip_peek_last_error(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4696)
@@ -2764,14 +2764,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547)
+- [`archive.mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547)
 
   Обратите внимание, что функция m_last_error не является thread-safe.
 
   **Форма вызова [`mz_zip_set_last_error`](../../docs/core_catalog/bindings/archive.lm2#L9547):**
 
   ```lm2
-  archive\miniz\mz_zip_set_last_error(input_pZip input_err_num)
+  archive.miniz\mz_zip_set_last_error(input_pZip input_err_num)
   ```
 
   **Реализация C:** [miniz_zip.c:4683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4683)
@@ -2784,14 +2784,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520)
+- [`archive.unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520)
 
   Дополнение для GDAL : START
 
   **Форма вызова [`unzGetCurrentFileZStreamPos64`](../../docs/core_catalog/bindings/archive.lm2#L11520):**
 
   ```lm2
-  archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
+  archive.minizip\unzGetCurrentFileZStreamPos64(input_file)
   ```
 
   **Реализация C:** [unzip.c:1524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1524)
@@ -2804,14 +2804,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939)
+- [`archive.unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939)
 
   Запишите информацию о ZipFile в structure *pglobal_info. Никакой подготовки конструкции не требуется, верните UNZ_OK, если проблем нет.
 
   **Форма вызова [`unzGetGlobalComment`](../../docs/core_catalog/bindings/archive.lm2#L10939):**
 
   ```lm2
-  archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
+  archive.minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
   ```
 
   <details>
@@ -2833,14 +2833,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130)
+- [`archive.unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130)
 
   вернуть 1, если был достигнут конец файла, 0 в другом месте
 
   **Форма вызова [`unzGetLocalExtrafield`](../../docs/core_catalog/bindings/archive.lm2#L11130):**
 
   ```lm2
-  archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
+  archive.minizip\unzGetLocalExtrafield(input_file input_buf input_len)
   ```
 
   <details>
@@ -2865,14 +2865,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575)
+- [`archive.unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575)
 
   Укажите текущую позицию в несжатых данных
 
   **Форма вызова [`unzeof`](../../docs/core_catalog/bindings/archive.lm2#L11575):**
 
   ```lm2
-  archive\minizip\unzeof(input_file)
+  archive.minizip\unzeof(input_file)
   ```
 
   <details>
@@ -2892,14 +2892,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595)
+- [`archive.unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595)
 
   Чтение byte из текущего файла (открытого unzOpenCurrentFile), buf содержит buffer, куда необходимо скопировать данные, размером len.
 
   **Форма вызова [`unztell`](../../docs/core_catalog/bindings/archive.lm2#L11595):**
 
   ```lm2
-  archive\minizip\unztell(input_file)
+  archive.minizip\unztell(input_file)
   ```
 
   <details>
@@ -2921,12 +2921,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531)
+- [`archive.unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531)
 
   **Форма вызова [`unztell64`](../../docs/core_catalog/bindings/archive.lm2#L11531):**
 
   ```lm2
-  archive\minizip\unztell64(input_file)
+  archive.minizip\unztell64(input_file)
   ```
 
   **Реализация C:** [unzip.c:1770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-1770)
@@ -2939,7 +2939,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519)
+- [`archive.zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519)
 
   Открывает zip-архив из существующего stream FILE с уровнем сжатия, используя заданный режим. function дополнительно возвращает @param errnum — stream не будет закрыт при вызове zip_close.
 
@@ -2948,7 +2948,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_cstream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L519):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
+  archive.kuba_zip\zip_cstream_openwitherror(input_stream input_level input_mode input_errnum)
   ```
 
   **Реализация C:** [zip.c:3237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3237)
@@ -2961,7 +2961,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771)
+- [`archive.zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771)
 
   Возвращает количество всех записей (файлов и каталогов) в zip-архиве.
 
@@ -2990,7 +2990,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_entries_total`](../../docs/core_catalog/bindings/archive.lm2#L771):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_total(input_zip)
+  archive.kuba_zip\zip_entries_total(input_zip)
   ```
 
   **Реализация C:** [zip.c:2947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2947)
@@ -3003,7 +3003,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760)
+- [`archive.zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760)
 
   Определяет, имеет ли архив конец заголовков центрального каталога в формате zip64.
 
@@ -3012,7 +3012,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_is64`](../../docs/core_catalog/bindings/archive.lm2#L760):**
 
   ```lm2
-  archive\kuba_zip\zip_is64(input_zip)
+  archive.kuba_zip\zip_is64(input_zip)
   ```
 
   **Реализация C:** [zip.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1708)
@@ -3025,7 +3025,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379)
+- [`archive.zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379)
 
   Открывает zip-архив с паролем, дополнительно возвращая error code.
 
@@ -3054,7 +3054,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_open_with_password_and_error`](../../docs/core_catalog/bindings/archive.lm2#L379):**
 
   ```lm2
-  archive\kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
+  archive.kuba_zip\zip_open_with_password_and_error(input_zipname input_level input_mode input_password input_errnum)
   ```
 
   **Реализация C:** [zip.c:1594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1594)
@@ -3067,7 +3067,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398)
+- [`archive.zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398)
 
   Открывает zip-архив с заданным уровнем сжатия в заданном режиме. function дополнительно возвращает @param errnum —
 
@@ -3096,7 +3096,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L398):**
 
   ```lm2
-  archive\kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
+  archive.kuba_zip\zip_openwitherror(input_zipname input_level input_mode input_errnum)
   ```
 
   **Реализация C:** [zip.c:1487](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1487)
@@ -3109,7 +3109,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480)
+- [`archive.zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480)
 
   Открывает stream zip-архива в memory. function дополнительно возвращает @param errnum —
 
@@ -3118,7 +3118,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_stream_openwitherror`](../../docs/core_catalog/bindings/archive.lm2#L480):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
+  archive.kuba_zip\zip_stream_openwitherror(input_stream input_size input_level input_mode input_errnum)
   ```
 
   **Реализация C:** [zip.c:3077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3077)
@@ -3131,7 +3131,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289)
+- [`archive.zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289)
 
   Ищет string сообщения об ошибке, соответствующую номеру ошибки.
 
@@ -3160,7 +3160,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_strerror`](../../docs/core_catalog/bindings/archive.lm2#L289):**
 
   ```lm2
-  archive\kuba_zip\zip_strerror(input_errnum)
+  archive.kuba_zip\zip_strerror(input_errnum)
   ```
 
   **Реализация C:** [zip.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-355)
@@ -3185,14 +3185,14 @@ EntryFitsBuffer:
 | `outBuffer`, `outBufferSize`, `offset`, `outSizeProcessed`, `blockIndex` | В SzArEx_Extract буфер и его размер сохраняют распакованный блок; offset и outSizeProcessed выделяют данные нужного файла внутри него. blockIndex позволяет повторно использовать уже распакованный блок. |
 | `entries`, `len`, `dir` | Список удаляемых записей и его длина либо каталог и имя назначения при извлечении. |
 
-- [`archive\SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381)
+- [`archive.SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381)
 
   SzArEx_Extract извлекает файл из архива
 
   **Форма вызова [`SzArEx_Extract`](../../docs/core_catalog/bindings/archive.lm2#L6381):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
+  archive.lzma_sdk\SzArEx_Extract(input_db input_inStream input_fileIndex input_blockIndex input_outBuffer input_outBufferSize input_offset input_outSizeProcessed input_allocMain input_allocTemp)
   ```
 
   <details>
@@ -3223,14 +3223,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353)
+- [`archive.mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353)
 
   TODO: Возможно, добавить возможность оставить существующий центральный каталог на месте на случай, если дополнение закроется? Затем мы могли бы обрезать файл (чтобы старый центральный каталог был в конце), если что-то пойдет не так.
 
   **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place`](../../docs/core_catalog/bindings/archive.lm2#L8353):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
+  archive.miniz\mz_zip_add_mem_to_archive_file_in_place(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:4525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4525)
@@ -3243,12 +3243,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378)
+- [`archive.mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378)
 
   **Форма вызова [`mz_zip_add_mem_to_archive_file_in_place_v2`](../../docs/core_catalog/bindings/archive.lm2#L8378):**
 
   ```lm2
-  archive\miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
+  archive.miniz\mz_zip_add_mem_to_archive_file_in_place_v2(input_pZip_filename input_pArchive_name input_pBuf input_buf_size input_pComment input_comment_size input_level_and_flags input_pErr)
   ```
 
   **Реализация C:** [miniz_zip.c:4530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4530)
@@ -3261,14 +3261,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396)
+- [`archive.mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396)
 
   Возвращает NULL в случае ошибки.
 
   **Форма вызова [`mz_zip_extract_archive_file_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8396):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
+  archive.miniz\mz_zip_extract_archive_file_to_heap(input_pZip_filename input_pArchive_name input_pSize input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:4662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4662)
@@ -3281,12 +3281,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328)
+- [`archive.mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328)
 
   **Форма вызова [`mz_zip_extract_archive_file_to_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L8328):**
 
   ```lm2
-  archive\miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
+  archive.miniz\mz_zip_extract_archive_file_to_heap_v2(input_pZip_filename input_pArchive_name input_pComment input_pSize input_flags input_pErr)
   ```
 
   **Реализация C:** [miniz_zip.c:4623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4623)
@@ -3299,7 +3299,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535)
+- [`archive.zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535)
 
   Удаляет записи zip-архива.
 
@@ -3308,7 +3308,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_entries_delete`](../../docs/core_catalog/bindings/archive.lm2#L535):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_delete(input_zip input_entries input_len)
+  archive.kuba_zip\zip_entries_delete(input_zip input_entries input_len)
   ```
 
   <a id="worked-capi_58c22a1bf46c20dd"></a>
@@ -3318,12 +3318,12 @@ EntryFitsBuffer:
 
   ```lm2
   ReadZipEntriesDelete:
-      zip :@archive\kuba_zip\struct_zip_t
+      zip :@archive.kuba_zip\struct_zip_t
       const: entries :@[]@char
       len :size_t
       return: native_ssize_t
       run:
-          return: archive\kuba_zip\zip_entries_delete(zip entries len)
+          return: archive.kuba_zip\zip_entries_delete(zip entries len)
   ```
 
   При вызове `run` получим значение типа `native_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -3338,7 +3338,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681)
+- [`archive.zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681)
 
   Удаляет записи zip-архива.
 
@@ -3347,7 +3347,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_entries_deletebyindex`](../../docs/core_catalog/bindings/archive.lm2#L681):**
 
   ```lm2
-  archive\kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
+  archive.kuba_zip\zip_entries_deletebyindex(input_zip input_entries input_len)
   ```
 
   **Реализация C:** [zip.c:2996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-2996)
@@ -3360,7 +3360,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322)
+- [`archive.zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322)
 
   Извлекает файл zip-архива в каталог.
 
@@ -3369,7 +3369,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_extract`](../../docs/core_catalog/bindings/archive.lm2#L322):**
 
   ```lm2
-  archive\kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
+  archive.kuba_zip\zip_extract(input_zipname input_dir input_on_extract_entry input_arg)
   ```
 
   <details>
@@ -3390,7 +3390,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418)
+- [`archive.zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418)
 
   Извлекает stream zip-архива в каталог.
 
@@ -3399,7 +3399,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_stream_extract`](../../docs/core_catalog/bindings/archive.lm2#L418):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
+  archive.kuba_zip\zip_stream_extract(input_stream input_size input_dir input_on_extract input_arg)
   ```
 
   <details>
@@ -3431,12 +3431,12 @@ EntryFitsBuffer:
 | `size_to_reserve_at_beginning`, `initial_allocation_size`, `file_start_ofs`, `file_ofs`, `ppBuf`, `pSize` | Резерв памяти и смещения задают размещение архива. При завершении heap-архива ppBuf и pSize получают готовый буфер и его размер. |
 | `p`, `pzlib_filefunc_def`, `alloc`, `allocMain`, `allocTemp` | Состояние архивного API и выбранные аллокаторы или файловые callbacks. Освобождение использует тот же комплект функций, что и создание. |
 
-- [`archive\SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747)
+- [`archive.SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747)
 
   **Форма вызова [`SzArEx_Free`](../../docs/core_catalog/bindings/archive.lm2#L5747):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Free(input_p input_alloc)
+  archive.lzma_sdk\SzArEx_Free(input_p input_alloc)
   ```
 
   Источник: [7z.h:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-136) · [LMX adapter: archive.lm2:5741](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5741)
@@ -3447,12 +3447,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262)
+- [`archive.SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262)
 
   **Форма вызова [`SzArEx_Init`](../../docs/core_catalog/bindings/archive.lm2#L7262):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Init(input_p)
+  archive.lzma_sdk\SzArEx_Init(input_p)
   ```
 
   Источник: [7z.h:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7z.h&lang=ru#line-135) · [LMX adapter: archive.lm2:7258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7258)
@@ -3463,14 +3463,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736)
+- [`archive.SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736)
 
   SzArEx_Open Ошибки: SZ_ERROR_NO_ARCHIVE SZ_ERROR_ARCHIVE SZ_ERROR_UNSUPPORTED SZ_ERROR_MEM SZ_ERROR_CRC SZ_ERROR_INPUT_EOF SZ_ERROR_FAIL
 
   **Форма вызова [`SzArEx_Open`](../../docs/core_catalog/bindings/archive.lm2#L5736):**
 
   ```lm2
-  archive\lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
+  archive.lzma_sdk\SzArEx_Open(input_p input_inStream input_allocMain input_allocTemp)
   ```
 
   **Реализация C:** [7zArcIn.c:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-1593)
@@ -3483,12 +3483,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196)
+- [`archive.mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196)
 
   **Форма вызова [`mtar_close`](../../docs/core_catalog/bindings/archive.lm2#L8196):**
 
   ```lm2
-  archive\microtar\mtar_close(input_tar)
+  archive.microtar\mtar_close(input_tar)
   ```
 
   **Реализация C:** [microtar.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-211)
@@ -3501,12 +3501,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201)
+- [`archive.mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201)
 
   **Форма вызова [`mtar_finalize`](../../docs/core_catalog/bindings/archive.lm2#L8201):**
 
   ```lm2
-  archive\microtar\mtar_finalize(input_tar)
+  archive.microtar\mtar_finalize(input_tar)
   ```
 
   **Реализация C:** [microtar.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-373)
@@ -3519,12 +3519,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094)
+- [`archive.mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094)
 
   **Форма вызова [`mtar_open`](../../docs/core_catalog/bindings/archive.lm2#L8094):**
 
   ```lm2
-  archive\microtar\mtar_open(input_tar input_filename input_mode)
+  archive.microtar\mtar_open(input_tar input_filename input_mode)
   ```
 
   **Реализация C:** [microtar.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-177)
@@ -3550,22 +3550,22 @@ EntryFitsBuffer:
   MoreSystemsTarMember:
       return: int
       run:
-          tar :archive\microtar\mtar_t
-          header :archive\microtar\mtar_header_t
+          tar :archive.microtar\mtar_t
+          header :archive.microtar\mtar_header_t
           text :[]char "milk, bread"
           restored :[12]char
           Standard\memset(@restored[0] 0 12)
-          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
-          Standard\assert(archive\microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "w") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_file_header(@tar "notes.txt" 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_write_data(@tar @text[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_finalize(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_open(@tar "notes.tar" "r") = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_find(@tar "notes.txt" @header) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(header\size = 11)
-          Standard\assert(archive\microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_read_data(@tar @restored[0] 11) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(Standard\strcmp(@restored[0] @text[0]) = 0)
-          Standard\assert(archive\microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
+          Standard\assert(archive.microtar\mtar_close(@tar) = MicrotarNative\MTAR_ESUCCESS())
           Standard\assert(Standard\remove("notes.tar") = 0)
           Standard\puts("TAR: notes.txt contains 11 bytes")
           return: 0
@@ -3575,12 +3575,12 @@ EntryFitsBuffer:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tar_member.lm3&lang=ru&ref=main#line-1)
 
-- [`archive\mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211)
+- [`archive.mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211)
 
   **Форма вызова [`mtar_rewind`](../../docs/core_catalog/bindings/archive.lm2#L8211):**
 
   ```lm2
-  archive\microtar\mtar_rewind(input_tar)
+  archive.microtar\mtar_rewind(input_tar)
   ```
 
   **Реализация C:** [microtar.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-223)
@@ -3593,12 +3593,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186)
+- [`archive.mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186)
 
   **Форма вызова [`mtar_seek`](../../docs/core_catalog/bindings/archive.lm2#L8186):**
 
   ```lm2
-  archive\microtar\mtar_seek(input_tar input_pos)
+  archive.microtar\mtar_seek(input_tar input_pos)
   ```
 
   **Реализация C:** [microtar.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicrotar%2Fsrc%2Fmicrotar.c&lang=ru#line-216)
@@ -3611,14 +3611,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986)
+- [`archive.mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986)
 
   Универсальная завершающая function — вызывает либо mz_zip_reader_end(), либо mz_zip_writer_end().
 
   **Форма вызова [`mz_zip_end`](../../docs/core_catalog/bindings/archive.lm2#L9986):**
 
   ```lm2
-  archive\miniz\mz_zip_end(input_pZip)
+  archive.miniz\mz_zip_end(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4876)
@@ -3631,14 +3631,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350)
+- [`archive.mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350)
 
   Считывает n byte необработанных архивных данных, начиная со offset файла file_ofs до pBuf.
 
   **Форма вызова [`mz_zip_read_archive_data`](../../docs/core_catalog/bindings/archive.lm2#L9350):**
 
   ```lm2
-  archive\miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
+  archive.miniz\mz_zip_read_archive_data(input_pZip input_file_ofs input_pBuf input_n)
   ```
 
   **Реализация C:** [miniz_zip.c:4842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4842)
@@ -3651,14 +3651,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000)
+- [`archive.mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000)
 
   Завершает чтение архива, освобождает все выделения и закрывает входной файл архива, если использовался mz_zip_reader_init_file().
 
   **Форма вызова [`mz_zip_reader_end`](../../docs/core_catalog/bindings/archive.lm2#L10000):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_end(input_pZip)
+  archive.miniz\mz_zip_reader_end(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1012)
@@ -3671,14 +3671,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333)
+- [`archive.mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333)
 
   Эти function читают и проверяют центральный каталог архива.
 
   **Форма вызова [`mz_zip_reader_init`](../../docs/core_catalog/bindings/archive.lm2#L9333):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init(input_pZip input_size input_flags)
+  archive.miniz\mz_zip_reader_init(input_pZip input_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1016)
@@ -3691,14 +3691,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580)
+- [`archive.mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580)
 
   FILE не будет закрыт при вызове mz_zip_reader_end().
 
   **Форма вызова [`mz_zip_reader_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9580):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
+  archive.miniz\mz_zip_reader_init_cfile(input_pZip input_pFile input_archive_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1151)
@@ -3711,14 +3711,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072)
+- [`archive.mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072)
 
   actual_archive_size — это истинный общий размер архива, который может быть меньше фактического размера файла на диске. Если ноль, весь файл рассматривается как архив.
 
   **Форма вызова [`mz_zip_reader_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9072):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_reader_init_file(input_pZip input_pFilename input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1092)
@@ -3731,12 +3731,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120)
+- [`archive.mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120)
 
   **Форма вызова [`mz_zip_reader_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9120):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
+  archive.miniz\mz_zip_reader_init_file_v2(input_pZip input_pFilename input_flags input_file_start_ofs input_archive_size)
   ```
 
   **Реализация C:** [miniz_zip.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1097)
@@ -3749,12 +3749,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250)
+- [`archive.mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250)
 
   **Форма вызова [`mz_zip_reader_init_mem`](../../docs/core_catalog/bindings/archive.lm2#L9250):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
+  archive.miniz\mz_zip_reader_init_mem(input_pZip input_pMem input_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1044)
@@ -3767,14 +3767,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859)
+- [`archive.mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859)
 
   Возвращает -1, если файл не найден.
 
   **Форма вызова [`mz_zip_reader_locate_file`](../../docs/core_catalog/bindings/archive.lm2#L8859):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
+  archive.miniz\mz_zip_reader_locate_file(input_pZip input_pName input_pComment input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:1470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1470)
@@ -3787,12 +3787,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876)
+- [`archive.mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876)
 
   **Форма вызова [`mz_zip_reader_locate_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L8876):**
 
   ```lm2
-  archive\miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
+  archive.miniz\mz_zip_reader_locate_file_v2(input_pZip input_pName input_pComment input_flags input_file_index)
   ```
 
   **Реализация C:** [miniz_zip.c:1479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-1479)
@@ -3805,14 +3805,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007)
+- [`archive.mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007)
 
   Обратите внимание, что для того, чтобы архив был действительным, он *должен* быть финализирован перед завершением (эта function не сделает это за вас).
 
   **Форма вызова [`mz_zip_writer_end`](../../docs/core_catalog/bindings/archive.lm2#L10007):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_end(input_pZip)
+  archive.miniz\mz_zip_writer_end(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4519)
@@ -3825,14 +3825,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013)
+- [`archive.mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013)
 
   Архив должен быть финализирован вручную путем вызова этой function, чтобы он был действительным.
 
   **Форма вызова [`mz_zip_writer_finalize_archive`](../../docs/core_catalog/bindings/archive.lm2#L10013):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_archive(input_pZip)
+  archive.miniz\mz_zip_writer_finalize_archive(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:4406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4406)
@@ -3845,14 +3845,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611)
+- [`archive.mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611)
 
   Блок heap будет выделен с использованием callback alloc/realloc mz_zip_archive.
 
   **Форма вызова [`mz_zip_writer_finalize_heap_archive`](../../docs/core_catalog/bindings/archive.lm2#L9611):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
+  archive.miniz\mz_zip_writer_finalize_heap_archive(input_pZip input_ppBuf input_pSize)
   ```
 
   **Реализация C:** [miniz_zip.c:4494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-4494)
@@ -3865,14 +3865,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304)
+- [`archive.mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304)
 
   Вывод является потоковым, т. е. file_ofs в mz_file_write_func всегда увеличивается только на n.
 
   **Форма вызова [`mz_zip_writer_init`](../../docs/core_catalog/bindings/archive.lm2#L9304):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init(input_pZip input_existing_size)
+  archive.miniz\mz_zip_writer_init(input_pZip input_existing_size)
   ```
 
   **Реализация C:** [miniz_zip.c:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2859)
@@ -3885,12 +3885,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561)
+- [`archive.mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561)
 
   **Форма вызова [`mz_zip_writer_init_cfile`](../../docs/core_catalog/bindings/archive.lm2#L9561):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
+  archive.miniz\mz_zip_writer_init_cfile(input_pZip input_pFile input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2966)
@@ -3903,12 +3903,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086)
+- [`archive.mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086)
 
   **Форма вызова [`mz_zip_writer_init_file`](../../docs/core_catalog/bindings/archive.lm2#L9086):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
+  archive.miniz\mz_zip_writer_init_file(input_pZip input_pFilename input_size_to_reserve_at_beginning)
   ```
 
   **Реализация C:** [miniz_zip.c:2914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2914)
@@ -3921,12 +3921,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102)
+- [`archive.mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102)
 
   **Форма вызова [`mz_zip_writer_init_file_v2`](../../docs/core_catalog/bindings/archive.lm2#L9102):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
+  archive.miniz\mz_zip_writer_init_file_v2(input_pZip input_pFilename input_size_to_reserve_at_beginning input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2919)
@@ -3939,14 +3939,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804)
+- [`archive.mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804)
 
   архив завершен, центральный каталог файла будет удален.
 
   **Форма вызова [`mz_zip_writer_init_from_reader`](../../docs/core_catalog/bindings/archive.lm2#L8804):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
+  archive.miniz\mz_zip_writer_init_from_reader(input_pZip input_pFilename)
   ```
 
   **Реализация C:** [miniz_zip.c:3075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-3075)
@@ -3959,12 +3959,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041)
+- [`archive.mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041)
 
   **Форма вызова [`mz_zip_writer_init_from_reader_v2`](../../docs/core_catalog/bindings/archive.lm2#L9041):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
+  archive.miniz\mz_zip_writer_init_from_reader_v2(input_pZip input_pFilename input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2987)
@@ -3977,12 +3977,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624)
+- [`archive.mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624)
 
   **Форма вызова [`mz_zip_writer_init_heap`](../../docs/core_catalog/bindings/archive.lm2#L9624):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
+  archive.miniz\mz_zip_writer_init_heap(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size)
   ```
 
   **Реализация C:** [miniz_zip.c:2892](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2892)
@@ -3995,12 +3995,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639)
+- [`archive.mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639)
 
   **Форма вызова [`mz_zip_writer_init_heap_v2`](../../docs/core_catalog/bindings/archive.lm2#L9639):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
+  archive.miniz\mz_zip_writer_init_heap_v2(input_pZip input_size_to_reserve_at_beginning input_initial_allocation_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2864)
@@ -4013,12 +4013,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318)
+- [`archive.mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318)
 
   **Форма вызова [`mz_zip_writer_init_v2`](../../docs/core_catalog/bindings/archive.lm2#L9318):**
 
   ```lm2
-  archive\miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
+  archive.miniz\mz_zip_writer_init_v2(input_pZip input_existing_size input_flags)
   ```
 
   **Реализация C:** [miniz_zip.c:2810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-2810)
@@ -4031,14 +4031,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103)
+- [`archive.mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103)
 
   Важно: это необходимо сделать перед передачей структуры в любую function mz_zip.
 
   **Форма вызова [`mz_zip_zero_struct`](../../docs/core_catalog/bindings/archive.lm2#L10103):**
 
   ```lm2
-  archive\miniz\mz_zip_zero_struct(input_pZip)
+  archive.miniz\mz_zip_zero_struct(input_pZip)
   ```
 
   **Реализация C:** [miniz_zip.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_zip.c&lang=ru#line-959)
@@ -4051,14 +4051,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542)
+- [`archive.unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542)
 
   Откройте Zip-файл, например unz64Open, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
   **Форма вызова [`unzClose`](../../docs/core_catalog/bindings/archive.lm2#L11542):**
 
   ```lm2
-  archive\minizip\unzClose(input_file)
+  archive.minizip\unzClose(input_file)
   ```
 
   <a id="worked-capi_e62997b436c6391e"></a>
@@ -4067,7 +4067,7 @@ EntryFitsBuffer:
   Сверим ответ `unzClose` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive\minizip\unzClose(file), matches := observed = expected
+  int: observed := archive.minizip\unzClose(file), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4091,14 +4091,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641)
+- [`archive.unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641)
 
   Сравните два имени файла (fileName1,fileName2). Если iCaseSensitivity = 1, comparison чувствителен к регистру (например, strcmp) Если iCaseSensitivity = 2, comparison не чувствителен к регистру (например, strcmpi или strcasecmp) Если iCaseSensitivity = 0, чувствительность к регистру используется по умолчанию в вашей операционной системе (например, 1 в Unix, 2 в Windows)
 
   **Форма вызова [`unzOpen`](../../docs/core_catalog/bindings/archive.lm2#L10641):**
 
   ```lm2
-  archive\minizip\unzOpen(input_path)
+  archive.minizip\unzOpen(input_path)
   ```
 
   **Реализация C:** [unzip.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-655)
@@ -4111,14 +4111,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734)
+- [`archive.unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734)
 
   Откройте ZIP-файл. путь содержит полное имя пути (например, на компьютере Windows XP "c:\\zlib\\zlib113.zip" или на компьютере Unix "zlib/zlib113.zip".
 
   **Форма вызова [`unzOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10734):**
 
   ```lm2
-  archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
+  archive.minizip\unzOpen2(input_path input_pzlib_filefunc_def)
   ```
 
   <details>
@@ -4138,14 +4138,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803)
+- [`archive.unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803)
 
   Откройте zip-файл, например unzOpen, но предоставьте набор файлов низкого уровня API для чтения/записи zip-файла (см. ioapi.h).
 
   **Форма вызова [`unzOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10803):**
 
   ```lm2
-  archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
+  archive.minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
   ```
 
   **Реализация C:** [unzip.c:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-640)
@@ -4158,12 +4158,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652)
+- [`archive.unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652)
 
   **Форма вызова [`unzOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10652):**
 
   ```lm2
-  archive\minizip\unzOpen64(input_path)
+  archive.minizip\unzOpen64(input_path)
   ```
 
   **Реализация C:** [unzip.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=ru#line-659)
@@ -4176,14 +4176,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668)
+- [`archive.unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668)
 
   Восстановить файл ZIP (отсутствует центральный каталог)
 
   **Форма вызова [`unzRepair`](../../docs/core_catalog/bindings/archive.lm2#L10668):**
 
   ```lm2
-  archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
+  archive.minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
   ```
 
   **Реализация C:** [mztools.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=ru#line-33)
@@ -4196,7 +4196,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838)
+- [`archive.zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838)
 
   Закрывает zip-архив, освобождает ресурсы — всегда финализируйте.
 
@@ -4223,7 +4223,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_close`](../../docs/core_catalog/bindings/archive.lm2#L838):**
 
   ```lm2
-  archive\kuba_zip\zip_close(input_zip)
+  archive.kuba_zip\zip_close(input_zip)
   ```
 
   **Реализация C:** [zip.c:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1685)
@@ -4236,7 +4236,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305)
+- [`archive.zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305)
 
   Создает новый архив и помещает файлы в один zip-архив.
 
@@ -4245,7 +4245,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_create`](../../docs/core_catalog/bindings/archive.lm2#L305):**
 
   ```lm2
-  archive\kuba_zip\zip_create(input_zipname input_filenames input_len)
+  archive.kuba_zip\zip_create(input_zipname input_filenames input_len)
   ```
 
   **Реализация C:** [zip.c:3333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3333)
@@ -4258,14 +4258,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844)
+- [`archive.zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844)
 
   Закрывает zip-архив, освобождает ресурсы — всегда финализируйте. Эта function является псевдонимом function zip_close.
 
   **Форма вызова [`zip_cstream_close`](../../docs/core_catalog/bindings/archive.lm2#L844):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_close(input_zip)
+  archive.kuba_zip\zip_cstream_close(input_zip)
   ```
 
   **Реализация C:** [zip.c:3327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3327)
@@ -4278,7 +4278,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499)
+- [`archive.zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499)
 
   Открывает zip-архив из существующего stream FILE с уровнем сжатия, используя заданный режим. stream не закроется при вызове zip_close.
 
@@ -4287,7 +4287,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_cstream_open`](../../docs/core_catalog/bindings/archive.lm2#L499):**
 
   ```lm2
-  archive\kuba_zip\zip_cstream_open(input_stream input_level input_mode)
+  archive.kuba_zip\zip_cstream_open(input_stream input_level input_mode)
   ```
 
   **Реализация C:** [zip.c:3232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3232)
@@ -4300,7 +4300,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339)
+- [`archive.zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339)
 
   Открывает zip-архив с заданным уровнем сжатия в заданном режиме.
 
@@ -4329,7 +4329,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_open`](../../docs/core_catalog/bindings/archive.lm2#L339):**
 
   ```lm2
-  archive\kuba_zip\zip_open(input_zipname input_level input_mode)
+  archive.kuba_zip\zip_open(input_zipname input_level input_mode)
   ```
 
   **Реализация C:** [zip.c:1482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1482)
@@ -4342,7 +4342,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358)
+- [`archive.zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358)
 
   Открывает zip-архив с паролем для шифрования/дешифрования с использованием традиционного шифрования PKWARE.
 
@@ -4371,7 +4371,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L358):**
 
   ```lm2
-  archive\kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
+  archive.kuba_zip\zip_open_with_password(input_zipname input_level input_mode input_password)
   ```
 
   **Реализация C:** [zip.c:1587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-1587)
@@ -4384,14 +4384,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850)
+- [`archive.zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850)
 
   Закрытие zip-архива освобождает ресурсы.
 
   **Форма вызова [`zip_stream_close`](../../docs/core_catalog/bindings/archive.lm2#L850):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_close(input_zip)
+  archive.kuba_zip\zip_stream_close(input_zip)
   ```
 
   **Реализация C:** [zip.c:3207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3207)
@@ -4404,7 +4404,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637)
+- [`archive.zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637)
 
   Скопируйте output buffer stream zip-архива.
 
@@ -4413,7 +4413,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_stream_copy`](../../docs/core_catalog/bindings/archive.lm2#L637):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
+  archive.kuba_zip\zip_stream_copy(input_zip input_buf input_bufsize)
   ```
 
   **Реализация C:** [zip.c:3176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3176)
@@ -4426,7 +4426,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438)
+- [`archive.zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438)
 
   Открывает stream zip-архива в memory.
 
@@ -4435,7 +4435,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_stream_open`](../../docs/core_catalog/bindings/archive.lm2#L438):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
+  archive.kuba_zip\zip_stream_open(input_stream input_size input_level input_mode)
   ```
 
   **Реализация C:** [zip.c:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3059)
@@ -4448,7 +4448,7 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458)
+- [`archive.zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458)
 
   Открывает stream zip-архива в memory с паролем.
 
@@ -4457,7 +4457,7 @@ EntryFitsBuffer:
   **Форма вызова [`zip_stream_open_with_password`](../../docs/core_catalog/bindings/archive.lm2#L458):**
 
   ```lm2
-  archive\kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
+  archive.kuba_zip\zip_stream_open_with_password(input_stream input_size input_level input_mode input_password)
   ```
 
   **Реализация C:** [zip.c:3065](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkuba_zip%2Fsrc%2Fzip.c&lang=ru#line-3065)
@@ -4479,12 +4479,12 @@ EntryFitsBuffer:
 | `file`, `p`, `stream` | Состояние файла, потока или поиска совпадений. Передают объект, подготовленный соответствующим open/init, и сохраняют его между последовательными операциями. |
 | `name`, `path`, `mode`, `pos`, `origin`, `offset`, `processedSize`, `flush` | Имя и режим открытия выбирают файл; позиция вместе с origin задаёт перемещение. processedSize сообщает число переданных байтов, flush управляет завершением буферизованной записи. |
 
-- [`archive\FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866)
+- [`archive.FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866)
 
   **Форма вызова [`FileInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6866):**
 
   ```lm2
-  archive\lzma_sdk\FileInStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileInStream_CreateVTable(input_p)
   ```
 
   **Реализация C:** [7zFile.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-423)
@@ -4497,12 +4497,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876)
+- [`archive.FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876)
 
   **Форма вызова [`FileOutStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6876):**
 
   ```lm2
-  archive\lzma_sdk\FileOutStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileOutStream_CreateVTable(input_p)
   ```
 
   **Реализация C:** [7zFile.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-440)
@@ -4515,12 +4515,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886)
+- [`archive.FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886)
 
   **Форма вызова [`FileSeqInStream_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L6886):**
 
   ```lm2
-  archive\lzma_sdk\FileSeqInStream_CreateVTable(input_p)
+  archive.lzma_sdk\FileSeqInStream_CreateVTable(input_p)
   ```
 
   **Реализация C:** [7zFile.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-399)
@@ -4533,12 +4533,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272)
+- [`archive.File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272)
 
   **Форма вызова [`File_Close`](../../docs/core_catalog/bindings/archive.lm2#L7272):**
 
   ```lm2
-  archive\lzma_sdk\File_Close(input_p)
+  archive.lzma_sdk\File_Close(input_p)
   ```
 
   **Реализация C:** [7zFile.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-115)
@@ -4551,14 +4551,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284)
+- [`archive.File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284)
 
   function ReadFile и WriteFile в Windows имеют BUG: если вы читаете или записываете 64 МБ или более (вероятно, min_failure_size = 64 МБ - 32 КБ + 1) из/в сетевой файл, он возвращает ERROR_NO_SYSTEM_RESOURCES (недостаточно системных ресурсов для завершения запрошенной службы). Вероятно в какой-то версии Windows проблемы с другими размерами: для 32 MB (, возможно, и для 16 MB). , а сообщение может быть "Network connection was lost".
 
   **Форма вызова [`File_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7284):**
 
   ```lm2
-  archive\lzma_sdk\File_Construct(input_p)
+  archive.lzma_sdk\File_Construct(input_p)
   ```
 
   **Реализация C:** [7zFile.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-40)
@@ -4571,12 +4571,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806)
+- [`archive.File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806)
 
   **Форма вызова [`File_GetLength`](../../docs/core_catalog/bindings/archive.lm2#L5806):**
 
   ```lm2
-  archive\lzma_sdk\File_GetLength(input_p input_length)
+  archive.lzma_sdk\File_GetLength(input_p input_length)
   ```
 
   <a id="worked-capi_1c281f14de85fefe"></a>
@@ -4586,11 +4586,11 @@ EntryFitsBuffer:
 
   ```lm2
   ReadFileGetLength:
-      p :@archive\lzma_sdk\CSzFile
-      length :@archive\lzma_sdk\UInt64
-      return: archive\lzma_sdk\WRes
+      p :@archive.lzma_sdk\CSzFile
+      length :@archive.lzma_sdk\UInt64
+      return: archive.lzma_sdk\WRes
       run:
-          return: archive\lzma_sdk\File_GetLength(p length)
+          return: archive.lzma_sdk\File_GetLength(p length)
   ```
 
   При вызове `run` получим значение типа `WRes`. Его можно передать следующему методу с таким же типом входа.
@@ -4605,14 +4605,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821)
+- [`archive.File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821)
 
   читает max(*size, оставшийся размер файла) byte
 
   **Форма вызова [`File_Read`](../../docs/core_catalog/bindings/archive.lm2#L5821):**
 
   ```lm2
-  archive\lzma_sdk\File_Read(input_p input_data input_size)
+  archive.lzma_sdk\File_Read(input_p input_data input_size)
   ```
 
   **Реализация C:** [7zFile.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-155)
@@ -4625,12 +4625,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794)
+- [`archive.File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794)
 
   **Форма вызова [`File_Seek`](../../docs/core_catalog/bindings/archive.lm2#L5794):**
 
   ```lm2
-  archive\lzma_sdk\File_Seek(input_p input_pos input_origin)
+  archive.lzma_sdk\File_Seek(input_p input_pos input_origin)
   ```
 
   **Реализация C:** [7zFile.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-283)
@@ -4643,14 +4643,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780)
+- [`archive.File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780)
 
   записывает *размер в byte
 
   **Форма вызова [`File_Write`](../../docs/core_catalog/bindings/archive.lm2#L5780):**
 
   ```lm2
-  archive\lzma_sdk\File_Write(input_p input_data input_size)
+  archive.lzma_sdk\File_Write(input_p input_data input_size)
   ```
 
   **Реализация C:** [7zFile.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-221)
@@ -4663,12 +4663,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759)
+- [`archive.InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759)
 
   **Форма вызова [`InFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5759):**
 
   ```lm2
-  archive\lzma_sdk\InFile_Open(input_p input_name)
+  archive.lzma_sdk\InFile_Open(input_p input_name)
   ```
 
   **Реализация C:** [7zFile.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-86)
@@ -4681,12 +4681,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833)
+- [`archive.InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833)
 
   **Форма вызова [`InFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5833):**
 
   ```lm2
-  archive\lzma_sdk\InFile_OpenW(input_p input_name)
+  archive.lzma_sdk\InFile_OpenW(input_p input_name)
   ```
 
   **Реализация C:** [7zFile.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-111)
@@ -4699,12 +4699,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558)
+- [`archive.LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558)
 
   **Форма вызова [`LookInStream_LookRead`](../../docs/core_catalog/bindings/archive.lm2#L4558):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
+  archive.lzma_sdk\LookInStream_LookRead(input_stream input_buf input_size)
   ```
 
   **Реализация C:** [7zStream.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-67)
@@ -4717,12 +4717,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572)
+- [`archive.LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572)
 
   **Форма вызова [`LookInStream_Read`](../../docs/core_catalog/bindings/archive.lm2#L4572):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
+  archive.lzma_sdk\LookInStream_Read(input_stream input_buf input_size)
   ```
 
   **Реализация C:** [7zStream.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-91)
@@ -4735,14 +4735,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589)
+- [`archive.LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589)
 
   читает через ILookInStream::Read
 
   **Форма вызова [`LookInStream_Read2`](../../docs/core_catalog/bindings/archive.lm2#L4589):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
+  archive.lzma_sdk\LookInStream_Read2(input_stream input_buf input_size input_errorType)
   ```
 
   **Реализация C:** [7zStream.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-77)
@@ -4755,12 +4755,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543)
+- [`archive.LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543)
 
   **Форма вызова [`LookInStream_SeekTo`](../../docs/core_catalog/bindings/archive.lm2#L4543):**
 
   ```lm2
-  archive\lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
+  archive.lzma_sdk\LookInStream_SeekTo(input_stream input_offset)
   ```
 
   **Реализация C:** [7zStream.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-61)
@@ -4773,12 +4773,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765)
+- [`archive.OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765)
 
   **Форма вызова [`OutFile_Open`](../../docs/core_catalog/bindings/archive.lm2#L5765):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_Open(input_p input_name)
+  archive.lzma_sdk\OutFile_Open(input_p input_name)
   ```
 
   **Реализация C:** [7zFile.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-88)
@@ -4791,12 +4791,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839)
+- [`archive.OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839)
 
   **Форма вызова [`OutFile_OpenW`](../../docs/core_catalog/bindings/archive.lm2#L5839):**
 
   ```lm2
-  archive\lzma_sdk\OutFile_OpenW(input_p input_name)
+  archive.lzma_sdk\OutFile_OpenW(input_p input_name)
   ```
 
   **Реализация C:** [7zFile.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zFile.c&lang=ru#line-112)
@@ -4809,14 +4809,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603)
+- [`archive.SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603)
 
   SRes SeqInStream_Read (stream ISeqInStreamPtr, void *buf, размер size_t); SRes SeqInStream_Read2 (stream ISeqInStreamPtr, void *buf, размер size_t, SRes errorType);
 
   **Форма вызова [`SeqInStream_ReadByte`](../../docs/core_catalog/bindings/archive.lm2#L4603):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
+  archive.lzma_sdk\SeqInStream_ReadByte(input_stream input_buf)
   ```
 
   <details>
@@ -4853,14 +4853,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619)
+- [`archive.SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619)
 
   попробуйте прочитать столько, сколько доступно в stream и ограничено (*processedSize)
 
   **Форма вызова [`SeqInStream_ReadMax`](../../docs/core_catalog/bindings/archive.lm2#L4619):**
 
   ```lm2
-  archive\lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
+  archive.lzma_sdk\SeqInStream_ReadMax(input_stream input_buf input_processedSize)
   ```
 
   <details>
@@ -4880,14 +4880,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034)
+- [`archive.gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034)
 
   Возвращает сообщение об ошибке для последней ошибки, произошедшей в файле. Если errnum не NULL, *errnum задается как номер ошибки zlib. Если ошибка произошла в файловой системе, а не в библиотеке сжатия, для *errnum устанавливается значение Z_ERRNO, и приложение может обратиться к errno, чтобы получить точный error code. Об ошибке сообщает gzerror() сразу после ее обнаружения, что может произойти до того, как будут возвращены все данные, прочитанные до ошибки.
 
   **Форма вызова [`gzclearerr`](../../docs/core_catalog/bindings/archive.lm2#L12034):**
 
   ```lm2
-  archive\zlib\gzclearerr(input_file)
+  archive.zlib\gzclearerr(input_file)
   ```
 
   <details>
@@ -4911,14 +4911,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974)
+- [`archive.gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974)
 
   Возвращайте true (1), если файл копируется непосредственно во время чтения, или false (0), если файл представляет собой распаковываемый stream gzip.
 
   **Форма вызова [`gzclose`](../../docs/core_catalog/bindings/archive.lm2#L11974):**
 
   ```lm2
-  archive\zlib\gzclose(input_file)
+  archive.zlib\gzclose(input_file)
   ```
 
   <details>
@@ -4946,14 +4946,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982)
+- [`archive.gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982)
 
   Очистите весь ожидающий вывод для файла, при необходимости закройте файл и освободите состояние (де) сжатия. Обратите внимание, что после закрытия файла вы не можете вызвать gzerror с файлом, поскольку его structure были освобождены. gzclose не должен вызываться более одного раза для одного и того же файла, так же как free не должен вызываться более одного раза в одном и том же месте.
 
   **Форма вызова [`gzclose_r`](../../docs/core_catalog/bindings/archive.lm2#L11982):**
 
   ```lm2
-  archive\zlib\gzclose_r(input_file)
+  archive.zlib\gzclose_r(input_file)
   ```
 
   <details>
@@ -4975,14 +4975,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988)
+- [`archive.gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzclose_w`](../../docs/core_catalog/bindings/archive.lm2#L11988):**
 
   ```lm2
-  archive\zlib\gzclose_w(input_file)
+  archive.zlib\gzclose_w(input_file)
   ```
 
   **Реализация C:** [gzwrite.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzwrite.c&lang=ru#line-702)
@@ -4995,14 +4995,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003)
+- [`archive.gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003)
 
   ZEXTERN z_off_t ZEXPORT gzoffset (файл gzFile);
 
   **Форма вызова [`gzeof`](../../docs/core_catalog/bindings/archive.lm2#L12003):**
 
   ```lm2
-  archive\zlib\gzeof(input_file)
+  archive.zlib\gzeof(input_file)
   ```
 
   <details>
@@ -5024,14 +5024,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121)
+- [`archive.gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121)
 
   Нажмите c обратно в stream, чтобы файл был прочитан как первый символ при следующем чтении. Всегда разрешен хотя бы один символ возврата. gzungetc() возвращает введенный символ или -1 в случае ошибки. gzungetc() завершится ошибкой, если c равен -1, и может завершиться ошибкой, если символ был отправлен, но еще не прочитан. Если gzungetc используется сразу после gzopen или gzdopen, допускается, по крайней мере, размер output buffer для передаваемых символов. (См. gzbuffer выше.) Вставленный символ будет отброшен, если положение stream будет изменено с помощью gzseek() или gzrewind().
 
   **Форма вызова [`gzflush`](../../docs/core_catalog/bindings/archive.lm2#L12121):**
 
   ```lm2
-  archive\zlib\gzflush(input_file input_flush)
+  archive.zlib\gzflush(input_file input_flush)
   ```
 
   <details>
@@ -5054,14 +5054,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010)
+- [`archive.gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010)
 
   Сожмите и запишите c, преобразованный в unsigned char, в файл. gzputc возвращает записанное значение или -1 в случае ошибки.
 
   **Форма вызова [`gzgetc`](../../docs/core_catalog/bindings/archive.lm2#L12010):**
 
   ```lm2
-  archive\zlib\gzgetc(input_file)
+  archive.zlib\gzgetc(input_file)
   ```
 
   <details>
@@ -5081,14 +5081,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016)
+- [`archive.gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016)
 
   обратная совместимость
 
   **Форма вызова [`gzgetc_`](../../docs/core_catalog/bindings/archive.lm2#L12016):**
 
   ```lm2
-  archive\zlib\gzgetc_(input_file)
+  archive.zlib\gzgetc_(input_file)
   ```
 
   **Реализация C:** [gzread.c:546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzread.c&lang=ru#line-546)
@@ -5101,14 +5101,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921)
+- [`archive.gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzopen`](../../docs/core_catalog/bindings/archive.lm2#L11921):**
 
   ```lm2
-  archive\zlib\gzopen(input_arg1 input_arg2)
+  archive.zlib\gzopen(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [gzlib.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-293)
@@ -5121,14 +5121,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930)
+- [`archive.gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930)
 
   предоставить function offset bit 64, если определен _LARGEFILE64_SOURCE, и/или изменить обычные function на bit 64, если _FILE_OFFSET_BITS равно 64 (если оба значения верны, приложение получает function *64, а обычные function изменяются на 64 bit) — если они установлены в системах без поддержки больших файлов, _LFS64_LARGEFILE также должно быть истинным, за исключением родной Windows, где всегда доступны offset bit 64.
 
   **Форма вызова [`gzopen64`](../../docs/core_catalog/bindings/archive.lm2#L11930):**
 
   ```lm2
-  archive\zlib\gzopen64(input_arg1 input_arg2)
+  archive.zlib\gzopen64(input_arg1 input_arg2)
   ```
 
   <details>
@@ -5148,14 +5148,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058)
+- [`archive.gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzopen_w`](../../docs/core_catalog/bindings/archive.lm2#L12058):**
 
   ```lm2
-  archive\zlib\gzopen_w(input_path input_mode)
+  archive.zlib\gzopen_w(input_path input_mode)
   ```
 
   **Реализация C:** [gzlib.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-321)
@@ -5168,7 +5168,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
+- [`archive.gzprintf`](../../docs/core_catalog/bindings/help/base_zlib.md#method-capi_5b87b4f410281082)
 
   Сжимайте и записывайте элементы данных размером size из buf в файл, дублируя интерфейс fwrite() stdio, с type запроса и возврата size_t. Если библиотека определяет size_t, то z_size_t идентичен size_t. Если нет, то z_size_t — это integer type без знака, который может содержать pointer.
 
@@ -5193,14 +5193,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105)
+- [`archive.gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105)
 
   Чтение и распаковка byte из файла в buf до тех пор, пока не будут прочитаны символы len-1, или пока символ новой string не будет прочитан и передан в buf, или пока не встретится условие конца файла. Если читаются какие-либо символы или если len равен единице, string завершается нулевым символом. Если символы не считываются из-за конца файла или len меньше единицы, то buffer остается нетронутым.
 
   **Форма вызова [`gzputc`](../../docs/core_catalog/bindings/archive.lm2#L12105):**
 
   ```lm2
-  archive\zlib\gzputc(input_file input_c)
+  archive.zlib\gzputc(input_file input_c)
   ```
 
   <details>
@@ -5224,14 +5224,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074)
+- [`archive.gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074)
 
   Преобразование, форматирование, сжатие и запись argument (...) в файл под управлением строкового format, как в fprintf. gzprintf возвращает количество фактически записанных несжатых byte или отрицательный error code zlib в случае ошибки. Количество записываемых несжатых byte ограничено 8191 или на единицу меньше размера buffer, заданного gzbuffer(). Вызывающий абонент должен убедиться, что этот предел не превышен. Если оно превышено, то gzprintf() вернет ошибку (0), в которой ничего не будет записано.
 
   **Форма вызова [`gzputs`](../../docs/core_catalog/bindings/archive.lm2#L12074):**
 
   ```lm2
-  archive\zlib\gzputs(input_file input_s)
+  archive.zlib\gzputs(input_file input_s)
   ```
 
   <details>
@@ -5255,14 +5255,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202)
+- [`archive.gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202)
 
   Динамически обновляйте уровень сжатия и стратегию для файла. Значение этих parameter см. в описании deflateInit2. Ранее предоставленные данные сбрасываются перед применением изменений parameter.
 
   **Форма вызова [`gzread`](../../docs/core_catalog/bindings/archive.lm2#L12202):**
 
   ```lm2
-  archive\zlib\gzread(input_file input_buf input_len)
+  archive.zlib\gzread(input_file input_buf input_len)
   ```
 
   <details>
@@ -5284,14 +5284,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250)
+- [`archive.gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzseek`](../../docs/core_catalog/bindings/archive.lm2#L12250):**
 
   ```lm2
-  archive\zlib\gzseek(input_arg1 input_arg2 input_arg3)
+  archive.zlib\gzseek(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [gzlib.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-442)
@@ -5304,14 +5304,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235)
+- [`archive.gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235)
 
   -- см. zlib.h --
 
   **Форма вызова [`gzseek64`](../../docs/core_catalog/bindings/archive.lm2#L12235):**
 
   ```lm2
-  archive\zlib\gzseek64(input_arg1 input_arg2 input_arg3)
+  archive.zlib\gzseek64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [gzlib.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-372)
@@ -5324,14 +5324,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963)
+- [`archive.gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963)
 
   -- см. zlib.h --
 
   **Форма вызова [`gztell`](../../docs/core_catalog/bindings/archive.lm2#L11963):**
 
   ```lm2
-  archive\zlib\gztell(input_arg1)
+  archive.zlib\gztell(input_arg1)
   ```
 
   **Реализация C:** [gzlib.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-465)
@@ -5344,14 +5344,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947)
+- [`archive.gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947)
 
   -- см. zlib.h --
 
   **Форма вызова [`gztell64`](../../docs/core_catalog/bindings/archive.lm2#L11947):**
 
   ```lm2
-  archive\zlib\gztell64(input_arg1)
+  archive.zlib\gztell64(input_arg1)
   ```
 
   **Реализация C:** [gzlib.c:450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fgzlib.c&lang=ru#line-450)
@@ -5364,14 +5364,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220)
+- [`archive.gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220)
 
   Считайте и распакуйте элементы размером до нескольких элементов из файла в buf, в противном случае действуйте так же, как это делает gzread(). Это дублирует интерфейс stdio fread() с type запроса и возврата size_t. Если библиотека определяет size_t, то z_size_t идентичен size_t. Если нет, то z_size_t — это integer type без знака, который может содержать pointer.
 
   **Форма вызова [`gzwrite`](../../docs/core_catalog/bindings/archive.lm2#L12220):**
 
   ```lm2
-  archive\zlib\gzwrite(input_file input_buf input_len)
+  archive.zlib\gzwrite(input_file input_buf input_len)
   ```
 
   <details>
@@ -5395,14 +5395,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475)
+- [`archive.zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475)
 
   То же, что zipOpenNewFileInZip4, за исключением versionMadeBy: значение для версии, созданной по field flag: значение для field flag (будет добавлена информация об уровне сжатия)
 
   **Форма вызова [`zipWriteInFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11475):**
 
   ```lm2
-  archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
+  archive.minizip\zipWriteInFileInZip(input_file input_buf input_len)
   ```
 
   **Реализация C:** [zip.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1628)
@@ -5425,12 +5425,12 @@ EntryFitsBuffer:
 | `distances`, `num`, `lim`, `lookahead`, `offset`, `origin` | Для match-finder distances принимает найденные длины и расстояния, num задаёт число пропускаемых позиций. В seek-операциях offset и origin задают новую позицию потока. |
 | `pImage`, `w`, `h`, `num_chans`, `pLen_out`, `flip` | Для PNG-помощника задают пиксели, ширину, высоту, число каналов и направление строк; pLen_out принимает длину полученного изображения. |
 
-- [`archive\Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527)
+- [`archive.Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527)
 
   **Форма вызова [`Bt3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5527):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
+  archive.lzma_sdk\Bt3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Источник: [LzFind.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-150) · [LMX adapter: archive.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5519)
@@ -5441,12 +5441,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478)
+- [`archive.Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478)
 
   **Форма вызова [`Bt3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5478):**
 
   ```lm2
-  archive\lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
+  archive.lzma_sdk\Bt3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Источник: [LzFind.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-153) · [LMX adapter: archive.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5472)
@@ -5457,12 +5457,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162)
+- [`archive.Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162)
 
   **Форма вызова [`Buf_Create`](../../docs/core_catalog/bindings/archive.lm2#L5162):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Create(input_p input_size input_alloc)
+  archive.lzma_sdk\Buf_Create(input_p input_size input_alloc)
   ```
 
   **Реализация C:** [7zBuf.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-14)
@@ -5475,12 +5475,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148)
+- [`archive.Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148)
 
   **Форма вызова [`Buf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5148):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Free(input_p input_alloc)
+  archive.lzma_sdk\Buf_Free(input_p input_alloc)
   ```
 
   **Реализация C:** [7zBuf.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-31)
@@ -5493,14 +5493,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788)
+- [`archive.Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788)
 
   7zBuf.c — Байтовый buffer 2017-04-03 : Игорь Павлов: Общественное достояние
 
   **Форма вызова [`Buf_Init`](../../docs/core_catalog/bindings/archive.lm2#L6788):**
 
   ```lm2
-  archive\lzma_sdk\Buf_Init(input_p)
+  archive.lzma_sdk\Buf_Init(input_p)
   ```
 
   **Реализация C:** [7zBuf.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf.c&lang=ru#line-8)
@@ -5513,14 +5513,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826)
+- [`archive.DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826)
 
   7zBuf2.c -- Байтовый buffer 2017-04-03 : Игорь Павлов : Общественное достояние
 
   **Форма вызова [`DynBuf_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6826):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Construct(input_p)
+  archive.lzma_sdk\DynBuf_Construct(input_p)
   ```
 
   **Реализация C:** [7zBuf2.c:10](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-10)
@@ -5533,12 +5533,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173)
+- [`archive.DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173)
 
   **Форма вызова [`DynBuf_Free`](../../docs/core_catalog/bindings/archive.lm2#L5173):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Free(input_p input_alloc)
+  archive.lzma_sdk\DynBuf_Free(input_p input_alloc)
   ```
 
   **Реализация C:** [7zBuf2.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-46)
@@ -5551,12 +5551,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831)
+- [`archive.DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831)
 
   **Форма вызова [`DynBuf_SeekToBeg`](../../docs/core_catalog/bindings/archive.lm2#L6831):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_SeekToBeg(input_p)
+  archive.lzma_sdk\DynBuf_SeekToBeg(input_p)
   ```
 
   **Реализация C:** [7zBuf2.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-17)
@@ -5569,12 +5569,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189)
+- [`archive.DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189)
 
   **Форма вызова [`DynBuf_Write`](../../docs/core_catalog/bindings/archive.lm2#L5189):**
 
   ```lm2
-  archive\lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
+  archive.lzma_sdk\DynBuf_Write(input_p input_buf input_size input_alloc)
   ```
 
   **Реализация C:** [7zBuf2.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zBuf2.c&lang=ru#line-22)
@@ -5587,12 +5587,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534)
+- [`archive.Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534)
 
   **Форма вызова [`Hc3Zip_MatchFinder_GetMatches`](../../docs/core_catalog/bindings/archive.lm2#L5534):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
+  archive.lzma_sdk\Hc3Zip_MatchFinder_GetMatches(input_p input_distances)
   ```
 
   Источник: [LzFind.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-151) · [LMX adapter: archive.lm2:5519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5519)
@@ -5603,12 +5603,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484)
+- [`archive.Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484)
 
   **Форма вызова [`Hc3Zip_MatchFinder_Skip`](../../docs/core_catalog/bindings/archive.lm2#L5484):**
 
   ```lm2
-  archive\lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
+  archive.lzma_sdk\Hc3Zip_MatchFinder_Skip(input_p input_num)
   ```
 
   Источник: [LzFind.h:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzFind.h&lang=ru#line-154) · [LMX adapter: archive.lm2:5472](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5472)
@@ -5619,7 +5619,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900)
+- [`archive.LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900)
 
   Считайте содержимое lz4file в buffer. `lz4f` должен использовать LZ4_readOpen для установки первым. `buf` читает buffer данных. `size` Размер buffer чтения данных.
 
@@ -5630,7 +5630,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_read`](../../docs/core_catalog/bindings/archive.lm2#L1900):**
 
   ```lm2
-  archive\lz4\LZ4F_read(input_lz4fRead input_buf input_size)
+  archive.lz4\LZ4F_read(input_lz4fRead input_buf input_size)
   ```
 
   **Реализация C:** [lz4file.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-292)
@@ -5643,14 +5643,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778)
+- [`archive.LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778)
 
   Закройте handle lz4file. `lz4f` должен использовать LZ4_readOpen для установки первым.
 
   **Форма вызова [`LZ4F_readClose`](../../docs/core_catalog/bindings/archive.lm2#L2778):**
 
   ```lm2
-  archive\lz4\LZ4F_readClose(input_lz4fRead)
+  archive.lz4\LZ4F_readClose(input_lz4fRead)
   ```
 
   **Реализация C:** [lz4file.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-448)
@@ -5663,7 +5663,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515)
+- [`archive.LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515)
 
   Открывает файл LZ4 для чтения. Обратите внимание, что handle FILE* `fp` должен быть открыт в двоичном режиме.
 
@@ -5673,7 +5673,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_readOpen`](../../docs/core_catalog/bindings/archive.lm2#L2515):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen(input_lz4fRead input_fp)
+  archive.lz4\LZ4F_readOpen(input_lz4fRead input_fp)
   ```
 
   <details>
@@ -5693,14 +5693,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532)
+- [`archive.LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532)
 
   v1.11.0+ То же, что и LZ4F_readOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context распаковки, вплоть до LZ4F_readClose().
 
   **Форма вызова [`LZ4F_readOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2532):**
 
   ```lm2
-  archive\lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
+  archive.lz4\LZ4F_readOpen_advanced(input_lz4fRead input_fp input_customMem)
   ```
 
   **Реализация C:** [lz4file.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-180)
@@ -5713,7 +5713,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881)
+- [`archive.LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881)
 
   v1.11.0+ Перемещает позицию чтения в декодированных данных, например fseek(). : SEEK_SET (с начала) или SEEK_CUR (с текущей позиции).
 
@@ -5723,7 +5723,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_seek`](../../docs/core_catalog/bindings/archive.lm2#L1881):**
 
   ```lm2
-  archive\lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
+  archive.lz4\LZ4F_seek(input_lz4fRead input_offset input_origin)
   ```
 
   <details>
@@ -5743,7 +5743,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889)
+- [`archive.LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889)
 
   v1.11.0+
 
@@ -5752,7 +5752,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_tell`](../../docs/core_catalog/bindings/archive.lm2#L2889):**
 
   ```lm2
-  archive\lz4\LZ4F_tell(input_lz4fRead)
+  archive.lz4\LZ4F_tell(input_lz4fRead)
   ```
 
   <a id="worked-capi_c34335bc4eeab175"></a>
@@ -5761,7 +5761,7 @@ EntryFitsBuffer:
   Сверим ответ `LZ4F_tell` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :ulonglong archive\lz4\LZ4F_tell(lz4fRead)
+  observed :ulonglong archive.lz4\LZ4F_tell(lz4fRead)
   matches :int (observed = expected)
   ```
 
@@ -5777,14 +5777,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201)
+- [`archive.LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201)
 
   buffer записи в lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым. `buf` buffer записи данных. `size` Размер buffer данных записи.
 
   **Форма вызова [`LZ4F_write`](../../docs/core_catalog/bindings/archive.lm2#L2201):**
 
   ```lm2
-  archive\lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
+  archive.lz4\LZ4F_write(input_lz4fWrite input_buf input_size)
   ```
 
   **Реализация C:** [lz4file.c:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-558)
@@ -5797,7 +5797,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833)
+- [`archive.LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833)
 
   Закройте handle lz4file. `lz4f` должен использовать LZ4F_writeOpen для установки первым.
 
@@ -5807,7 +5807,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_writeClose`](../../docs/core_catalog/bindings/archive.lm2#L2833):**
 
   ```lm2
-  archive\lz4\LZ4F_writeClose(input_lz4fWrite)
+  archive.lz4\LZ4F_writeClose(input_lz4fWrite)
   ```
 
   **Реализация C:** [lz4file.c:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-593)
@@ -5820,7 +5820,7 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551)
+- [`archive.LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551)
 
   Открывает файл LZ4 для записи. Обратите внимание, что handle FILE* `fp` должен быть открыт в двоичном режиме записи.
 
@@ -5830,7 +5830,7 @@ EntryFitsBuffer:
   **Форма вызова [`LZ4F_writeOpen`](../../docs/core_catalog/bindings/archive.lm2#L2551):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
+  archive.lz4\LZ4F_writeOpen(input_lz4fWrite input_fp input_prefsPtr)
   ```
 
   <details>
@@ -5850,14 +5850,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571)
+- [`archive.LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571)
 
   v1.11.0+ То же, что и LZ4F_writeOpen(), со всеми выделениями, выполняемыми @customMem : handle, его buffer и context сжатия, вплоть до LZ4F_writeClose().
 
   **Форма вызова [`LZ4F_writeOpen_advanced`](../../docs/core_catalog/bindings/archive.lm2#L2571):**
 
   ```lm2
-  archive\lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
+  archive.lz4\LZ4F_writeOpen_advanced(input_lz4fWrite input_fp input_prefsPtr input_customMem)
   ```
 
   **Реализация C:** [lz4file.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4file.c&lang=ru#line-497)
@@ -5870,12 +5870,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201)
+- [`archive.LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201)
 
   **Форма вызова [`LookToRead2_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L5201):**
 
   ```lm2
-  archive\lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
+  archive.lzma_sdk\LookToRead2_CreateVTable(input_p input_lookahead)
   ```
 
   **Реализация C:** [7zStream.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-167)
@@ -5888,14 +5888,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622)
+- [`archive.Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622)
 
   void Ppmd7z_EncodeSymbol(CPpmd7 *p, int symbol);
 
   **Форма вызова [`Ppmd7z_EncodeSymbols`](../../docs/core_catalog/bindings/archive.lm2#L5622):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
+  archive.lzma_sdk\Ppmd7z_EncodeSymbols(input_p input_buf input_lim)
   ```
 
   Источник: [Ppmd7.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-176) · [LMX adapter: archive.lm2:5614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5614) · [Ppmd7.h:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-177) · [LMX adapter: archive.lm2:5614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5614)
@@ -5906,12 +5906,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177)
+- [`archive.Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177)
 
   **Форма вызова [`Ppmd7z_Flush_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7177):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
+  archive.lzma_sdk\Ppmd7z_Flush_RangeEnc(input_p)
   ```
 
   Источник: [Ppmd7.h:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-175) · [LMX adapter: archive.lm2:7151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7151)
@@ -5922,12 +5922,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182)
+- [`archive.Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182)
 
   **Форма вызова [`Ppmd7z_Init_RangeEnc`](../../docs/core_catalog/bindings/archive.lm2#L7182):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
+  archive.lzma_sdk\Ppmd7z_Init_RangeEnc(input_p)
   ```
 
   Источник: [Ppmd7.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-174) · [LMX adapter: archive.lm2:7151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7151)
@@ -5938,12 +5938,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210)
+- [`archive.SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210)
 
   **Форма вызова [`SecToLook_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7210):**
 
   ```lm2
-  archive\lzma_sdk\SecToLook_CreateVTable(input_p)
+  archive.lzma_sdk\SecToLook_CreateVTable(input_p)
   ```
 
   **Реализация C:** [7zStream.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-185)
@@ -5956,12 +5956,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219)
+- [`archive.SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219)
 
   **Форма вызова [`SecToRead_CreateVTable`](../../docs/core_catalog/bindings/archive.lm2#L7219):**
 
   ```lm2
-  archive\lzma_sdk\SecToRead_CreateVTable(input_p)
+  archive.lzma_sdk\SecToRead_CreateVTable(input_p)
   ```
 
   **Реализация C:** [7zStream.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zStream.c&lang=ru#line-196)
@@ -5974,14 +5974,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677)
+- [`archive.SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677)
 
   7zAlloc.h -- function распределения 2023-03-04 : Игорь Павлов : Общественное достояние
 
   **Форма вызова [`SzAlloc`](../../docs/core_catalog/bindings/archive.lm2#L4677):**
 
   ```lm2
-  archive\lzma_sdk\SzAlloc(input_p input_size)
+  archive.lzma_sdk\SzAlloc(input_p input_size)
   ```
 
   **Реализация C:** [7zAlloc.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-38)
@@ -5994,12 +5994,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665)
+- [`archive.SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665)
 
   **Форма вызова [`SzAllocTemp`](../../docs/core_catalog/bindings/archive.lm2#L4665):**
 
   ```lm2
-  archive\lzma_sdk\SzAllocTemp(input_p input_size)
+  archive.lzma_sdk\SzAllocTemp(input_p input_size)
   ```
 
   **Реализация C:** [7zAlloc.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-59)
@@ -6012,12 +6012,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647)
+- [`archive.SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647)
 
   **Форма вызова [`SzFree`](../../docs/core_catalog/bindings/archive.lm2#L4647):**
 
   ```lm2
-  archive\lzma_sdk\SzFree(input_p input_address)
+  archive.lzma_sdk\SzFree(input_p input_address)
   ```
 
   **Реализация C:** [7zAlloc.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-49)
@@ -6030,12 +6030,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653)
+- [`archive.SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653)
 
   **Форма вызова [`SzFreeTemp`](../../docs/core_catalog/bindings/archive.lm2#L4653):**
 
   ```lm2
-  archive\lzma_sdk\SzFreeTemp(input_p input_address)
+  archive.lzma_sdk\SzFreeTemp(input_p input_address)
   ```
 
   **Реализация C:** [7zAlloc.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zAlloc.c&lang=ru#line-75)
@@ -6048,12 +6048,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851)
+- [`archive.SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851)
 
   **Форма вызова [`SzGetNextFolderItem`](../../docs/core_catalog/bindings/archive.lm2#L5851):**
 
   ```lm2
-  archive\lzma_sdk\SzGetNextFolderItem(input_f input_sd)
+  archive.lzma_sdk\SzGetNextFolderItem(input_f input_sd)
   ```
 
   **Реализация C:** [7zArcIn.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-424)
@@ -6066,12 +6066,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499)
+- [`archive.fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499)
 
   **Форма вызова [`fill_fopen64_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11499):**
 
   ```lm2
-  archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
+  archive.minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
   ```
 
   **Реализация C:** [ioapi.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-222)
@@ -6084,12 +6084,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509)
+- [`archive.fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509)
 
   **Форма вызова [`fill_fopen_filefunc`](../../docs/core_catalog/bindings/archive.lm2#L11509):**
 
   ```lm2
-  archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
+  archive.minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
   ```
 
   **Реализация C:** [ioapi.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-211)
@@ -6102,12 +6102,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878)
+- [`archive.fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878)
 
   **Форма вызова [`fill_zlib_filefunc64_32_def_from_filefunc32`](../../docs/core_catalog/bindings/archive.lm2#L10878):**
 
   ```lm2
-  archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
+  archive.minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
   ```
 
   **Реализация C:** [ioapi.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=ru#line-66)
@@ -6120,14 +6120,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308)
+- [`archive.tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308)
 
   стратегия может быть либо MZ_DEFAULT_STRATEGY, MZ_FILTERED, MZ_HUFFMAN_ONLY, MZ_RLE, , либо MZ_FIXED.
 
   **Форма вызова [`tdefl_create_comp_flags_from_zip_params`](../../docs/core_catalog/bindings/archive.lm2#L8308):**
 
   ```lm2
-  archive\miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
+  archive.miniz\tdefl_create_comp_flags_from_zip_params(input_level input_window_bits input_strategy)
   ```
 
   <details>
@@ -6147,12 +6147,12 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427)
+- [`archive.tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427)
 
   **Форма вызова [`tdefl_write_image_to_png_file_in_memory`](../../docs/core_catalog/bindings/archive.lm2#L8427):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
+  archive.miniz\tdefl_write_image_to_png_file_in_memory(input_pImage input_w input_h input_num_chans input_pLen_out)
   ```
 
   **Реализация C:** [miniz_tdef.c:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tdef.c&lang=ru#line-1573)
@@ -6165,14 +6165,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449)
+- [`archive.tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449)
 
   Вызывающий должен mz_free() вернуть блок heap (который обычно больше *pLen_out), когда он больше не нужен.
 
   **Форма вызова [`tdefl_write_image_to_png_file_in_memory_ex`](../../docs/core_catalog/bindings/archive.lm2#L8449):**
 
   ```lm2
-  archive\miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
+  archive.miniz\tdefl_write_image_to_png_file_in_memory_ex(input_pImage input_w input_h input_num_chans input_pLen_out input_level input_flip)
   ```
 
   <details>
@@ -6192,14 +6192,14 @@ EntryFitsBuffer:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181)
+- [`archive.zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181)
 
   Верните 0, если имя еще не находится в центральном каталоге, 1, если оно есть, -1, если центральный каталог недействителен, -2, если недостаточно memory, или ZIP_PARAMERROR, если файл NULL.
 
   **Форма вызова [`zipAlreadyThere`](../../docs/core_catalog/bindings/archive.lm2#L11181):**
 
   ```lm2
-  archive\minizip\zipAlreadyThere(input_file input_name)
+  archive.minizip\zipAlreadyThere(input_file input_name)
   ```
 
   **Реализация C:** [zip.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-470)
@@ -6212,14 +6212,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168)
+- [`archive.zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168)
 
   Закройте текущий файл в zip-файле, для файла, открытого с parameter raw=1 в zipOpenNewFileInZip2 uncompressed_size  и crc32 являются значениями для несжатого размера.
 
   **Форма вызова [`zipClose`](../../docs/core_catalog/bindings/archive.lm2#L11168):**
 
   ```lm2
-  archive\minizip\zipClose(input_file input_global_comment)
+  archive.minizip\zipClose(input_file input_global_comment)
   ```
 
   **Реализация C:** [zip.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2107)
@@ -6232,14 +6232,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606)
+- [`archive.zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606)
 
   Записать данные в zip-файл
 
   **Форма вызова [`zipCloseFileInZip`](../../docs/core_catalog/bindings/archive.lm2#L11606):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZip(input_file)
+  archive.minizip\zipCloseFileInZip(input_file)
   ```
 
   **Реализация C:** [zip.c:1979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1979)
@@ -6252,14 +6252,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489)
+- [`archive.zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489)
 
   Закройте текущий файл в zip-файле
 
   **Форма вызова [`zipCloseFileInZipRaw`](../../docs/core_catalog/bindings/archive.lm2#L11489):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
+  archive.minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
   ```
 
   **Реализация C:** [zip.c:1729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1729)
@@ -6272,12 +6272,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154)
+- [`archive.zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154)
 
   **Форма вызова [`zipCloseFileInZipRaw64`](../../docs/core_catalog/bindings/archive.lm2#L11154):**
 
   ```lm2
-  archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
+  archive.minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
   ```
 
   **Реализация C:** [zip.c:1733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1733)
@@ -6290,12 +6290,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698)
+- [`archive.zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698)
 
   **Форма вызова [`zipOpen`](../../docs/core_catalog/bindings/archive.lm2#L10698):**
 
   ```lm2
-  archive\minizip\zipOpen(input_pathname input_append)
+  archive.minizip\zipOpen(input_pathname input_append)
   ```
 
   **Реализация C:** [zip.c:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1131)
@@ -6308,14 +6308,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719)
+- [`archive.zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719)
 
   Примечание. В zip-файле нет function удаления. Если вы хотите удалить файл в zip-файл, вы должны открыть zip-файл и создать другой. Конечно, вы можете использовать чтение и запись RAW, чтобы скопировать файл, который вы не хотели удалять.
 
   **Форма вызова [`zipOpen2`](../../docs/core_catalog/bindings/archive.lm2#L10719):**
 
   ```lm2
-  archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+  archive.minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   **Реализация C:** [zip.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1104)
@@ -6328,12 +6328,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788)
+- [`archive.zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788)
 
   **Форма вызова [`zipOpen2_64`](../../docs/core_catalog/bindings/archive.lm2#L10788):**
 
   ```lm2
-  archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+  archive.minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
   ```
 
   **Реализация C:** [zip.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1115)
@@ -6346,12 +6346,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768)
+- [`archive.zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768)
 
   **Форма вызова [`zipOpen3`](../../docs/core_catalog/bindings/archive.lm2#L10768):**
 
   ```lm2
-  archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
+  archive.minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
   ```
 
   **Реализация C:** [zip.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1030)
@@ -6364,12 +6364,12 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748)
+- [`archive.zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748)
 
   **Форма вызова [`zipOpen64`](../../docs/core_catalog/bindings/archive.lm2#L10748):**
 
   ```lm2
-  archive\minizip\zipOpen64(input_pathname input_append)
+  archive.minizip\zipOpen64(input_pathname input_append)
   ```
 
   **Реализация C:** [zip.c:1135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-1135)
@@ -6382,14 +6382,14 @@ EntryFitsBuffer:
 
   [По теме: Как archive объединяет файлы и возвращает их при extraction](../read.html?doc=html/reading/archives.ru.md&lang=ru)
 
-- [`archive\zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818)
+- [`archive.zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818)
 
   Закройте zip-файл
 
   **Форма вызова [`zipRemoveExtraInfoBlock`](../../docs/core_catalog/bindings/archive.lm2#L10818):**
 
   ```lm2
-  archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
+  archive.minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
   ```
 
   **Реализация C:** [zip.c:2177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=ru#line-2177)

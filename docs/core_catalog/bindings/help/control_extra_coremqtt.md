@@ -9,10 +9,10 @@ A new MQTT session starts with packet identifier 1. Request an identifier for an
 
 ```lm2
 PacketNumber:
-    session :@net\mqtt\coremqtt\MQTTContext_t
+    session :@net.mqtt\coremqtt\MQTTContext_t
     return: uint16_t
     run:
-        return: net\mqtt\coremqtt\MQTT_GetPacketId(session)
+        return: net.mqtt\coremqtt\MQTT_GetPacketId(session)
 ```
 
 The method returns 1 and advances the session counter. The next call on the same session gives 2.
@@ -62,7 +62,7 @@ MQTTStatus_t MQTTPropAdd_AuthData ( MQTTPropBuilder_t * pPropertyBuilder , const
 **Call shape [`MQTTPropAdd_AuthData`](../net.lm2#L27592):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
 ```
 
 <a id="worked-capi_9590823e0c0b715a"></a>
@@ -71,7 +71,7 @@ net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData inp
 Call `MQTTPropAdd_AuthData` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
 matched :int (observed = expectedStatus)
 ```
 
@@ -109,7 +109,7 @@ MQTTStatus_t MQTTPropAdd_AuthMethod ( MQTTPropBuilder_t * pPropertyBuilder , con
 **Call shape [`MQTTPropAdd_AuthMethod`](../net.lm2#L27609):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-913)
@@ -144,7 +144,7 @@ MQTTStatus_t MQTTPropAdd_ContentType ( MQTTPropBuilder_t * pPropertyBuilder , co
 **Call shape [`MQTTPropAdd_ContentType`](../net.lm2#L27626):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1126)
@@ -179,7 +179,7 @@ MQTTStatus_t MQTTPropAdd_CorrelationData ( MQTTPropBuilder_t * pPropertyBuilder 
 **Call shape [`MQTTPropAdd_CorrelationData`](../net.lm2#L27678):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1098)
@@ -213,7 +213,7 @@ MQTTStatus_t MQTTPropAdd_MaxPacketSize ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_MaxPacketSize`](../net.lm2#L27819):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
 ```
 
 <a id="worked-capi_8ff26d4df14604b6"></a>
@@ -222,7 +222,7 @@ net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPack
 Call `MQTTPropAdd_MaxPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
 matched :int (observed = expectedStatus)
 ```
 
@@ -259,7 +259,7 @@ MQTTStatus_t MQTTPropAdd_MessageExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_MessageExpiry`](../net.lm2#L27834):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1004)
@@ -293,7 +293,7 @@ MQTTStatus_t MQTTPropAdd_PayloadFormat ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_PayloadFormat`](../net.lm2#L27695):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-989)
@@ -328,7 +328,7 @@ MQTTStatus_t MQTTPropAdd_ReasonString ( MQTTPropBuilder_t * pPropertyBuilder , c
 **Call shape [`MQTTPropAdd_ReasonString`](../net.lm2#L27643):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1154)
@@ -362,7 +362,7 @@ MQTTStatus_t MQTTPropAdd_ReceiveMax ( MQTTPropBuilder_t * pPropertyBuilder , uin
 **Call shape [`MQTTPropAdd_ReceiveMax`](../net.lm2#L27773):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-819)
@@ -396,7 +396,7 @@ MQTTStatus_t MQTTPropAdd_RequestProbInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 **Call shape [`MQTTPropAdd_RequestProbInfo`](../net.lm2#L27710):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-898)
@@ -430,7 +430,7 @@ MQTTStatus_t MQTTPropAdd_RequestRespInfo ( MQTTPropBuilder_t * pPropertyBuilder 
 **Call shape [`MQTTPropAdd_RequestRespInfo`](../net.lm2#L27725):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-883)
@@ -465,7 +465,7 @@ MQTTStatus_t MQTTPropAdd_ResponseTopic ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_ResponseTopic`](../net.lm2#L27660):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1055)
@@ -499,7 +499,7 @@ MQTTStatus_t MQTTPropAdd_SessionExpiry ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_SessionExpiry`](../net.lm2#L27849):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-805)
@@ -533,7 +533,7 @@ MQTTStatus_t MQTTPropAdd_SubscriptionId ( MQTTPropBuilder_t * pPropertyBuilder ,
 **Call shape [`MQTTPropAdd_SubscriptionId`](../net.lm2#L27865):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-615)
@@ -567,7 +567,7 @@ MQTTStatus_t MQTTPropAdd_TopicAlias ( MQTTPropBuilder_t * pPropertyBuilder , uin
 **Call shape [`MQTTPropAdd_TopicAlias`](../net.lm2#L27803):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1030)
@@ -601,7 +601,7 @@ MQTTStatus_t MQTTPropAdd_TopicAliasMax ( MQTTPropBuilder_t * pPropertyBuilder , 
 **Call shape [`MQTTPropAdd_TopicAliasMax`](../net.lm2#L27788):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-869)
@@ -635,7 +635,7 @@ MQTTStatus_t MQTTPropAdd_UserProp ( MQTTPropBuilder_t * pPropertyBuilder , const
 **Call shape [`MQTTPropAdd_UserProp`](../net.lm2#L27741):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-694)
@@ -669,7 +669,7 @@ MQTTStatus_t MQTTPropAdd_WillDelayInterval ( MQTTPropBuilder_t * pPropertyBuilde
 **Call shape [`MQTTPropAdd_WillDelayInterval`](../net.lm2#L27880):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
+net.mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
 ```
 
 **C implementation:** [core_mqtt_prop_serializer.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1017)
@@ -704,7 +704,7 @@ MQTTStatus_t MQTTPropGet_AssignedClientId ( const MQTTPropBuilder_t * pPropertyB
 **Call shape [`MQTTPropGet_AssignedClientId`](../net.lm2#L28296):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
+net.mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-668)
@@ -739,7 +739,7 @@ MQTTStatus_t MQTTPropGet_AuthData ( const MQTTPropBuilder_t * pPropertyBuilder ,
 **Call shape [`MQTTPropGet_AuthData`](../net.lm2#L28262):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
+net.mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-763)
@@ -774,7 +774,7 @@ MQTTStatus_t MQTTPropGet_AuthMethod ( const MQTTPropBuilder_t * pPropertyBuilder
 **Call shape [`MQTTPropGet_AuthMethod`](../net.lm2#L28279):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
+net.mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-753)
@@ -809,7 +809,7 @@ MQTTStatus_t MQTTPropGet_ContentType ( const MQTTPropBuilder_t * pPropertyBuilde
 **Call shape [`MQTTPropGet_ContentType`](../net.lm2#L28313):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
+net.mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-872)
@@ -844,7 +844,7 @@ MQTTStatus_t MQTTPropGet_CorrelationData ( const MQTTPropBuilder_t * pPropertyBu
 **Call shape [`MQTTPropGet_CorrelationData`](../net.lm2#L28330):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
+net.mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-810)
@@ -878,7 +878,7 @@ MQTTStatus_t MQTTPropGet_MaxPacketSize ( const MQTTPropBuilder_t * pPropertyBuil
 **Call shape [`MQTTPropGet_MaxPacketSize`](../net.lm2#L28491):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
+net.mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-659)
@@ -912,7 +912,7 @@ MQTTStatus_t MQTTPropGet_MaxQos ( const MQTTPropBuilder_t * pPropertyBuilder , s
 **Call shape [`MQTTPropGet_MaxQos`](../net.lm2#L28552):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
+net.mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-641)
@@ -946,7 +946,7 @@ MQTTStatus_t MQTTPropGet_MessageExpiryInterval ( const MQTTPropBuilder_t * pProp
 **Call shape [`MQTTPropGet_MessageExpiryInterval`](../net.lm2#L28506):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
+net.mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-782)
@@ -980,7 +980,7 @@ MQTTStatus_t MQTTPropGet_PayloadFormatIndicator ( const MQTTPropBuilder_t * pPro
 **Call shape [`MQTTPropGet_PayloadFormatIndicator`](../net.lm2#L28567):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
+net.mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-773)
@@ -1015,7 +1015,7 @@ MQTTStatus_t MQTTPropGet_ReasonString ( const MQTTPropBuilder_t * pPropertyBuild
 **Call shape [`MQTTPropGet_ReasonString`](../net.lm2#L28347):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
+net.mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-687)
@@ -1049,7 +1049,7 @@ MQTTStatus_t MQTTPropGet_ReceiveMax ( const MQTTPropBuilder_t * pPropertyBuilder
 **Call shape [`MQTTPropGet_ReceiveMax`](../net.lm2#L28430):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
+net.mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-632)
@@ -1084,7 +1084,7 @@ MQTTStatus_t MQTTPropGet_ResponseInfo ( const MQTTPropBuilder_t * pPropertyBuild
 **Call shape [`MQTTPropGet_ResponseInfo`](../net.lm2#L28364):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
+net.mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-733)
@@ -1119,7 +1119,7 @@ MQTTStatus_t MQTTPropGet_ResponseTopic ( const MQTTPropBuilder_t * pPropertyBuil
 **Call shape [`MQTTPropGet_ResponseTopic`](../net.lm2#L28381):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
+net.mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-800)
@@ -1153,7 +1153,7 @@ MQTTStatus_t MQTTPropGet_RetainAvailable ( const MQTTPropBuilder_t * pPropertyBu
 **Call shape [`MQTTPropGet_RetainAvailable`](../net.lm2#L28582):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
+net.mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-650)
@@ -1187,7 +1187,7 @@ MQTTStatus_t MQTTPropGet_ServerKeepAlive ( const MQTTPropBuilder_t * pPropertyBu
 **Call shape [`MQTTPropGet_ServerKeepAlive`](../net.lm2#L28445):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
+net.mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-724)
@@ -1222,7 +1222,7 @@ MQTTStatus_t MQTTPropGet_ServerRef ( const MQTTPropBuilder_t * pPropertyBuilder 
 **Call shape [`MQTTPropGet_ServerRef`](../net.lm2#L28398):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
+net.mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:743](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-743)
@@ -1256,7 +1256,7 @@ MQTTStatus_t MQTTPropGet_SessionExpiry ( const MQTTPropBuilder_t * pPropertyBuil
 **Call shape [`MQTTPropGet_SessionExpiry`](../net.lm2#L28521):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
+net.mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-623)
@@ -1290,7 +1290,7 @@ MQTTStatus_t MQTTPropGet_SharedSubAvailable ( const MQTTPropBuilder_t * pPropert
 **Call shape [`MQTTPropGet_SharedSubAvailable`](../net.lm2#L28597):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
+net.mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:715](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-715)
@@ -1324,7 +1324,7 @@ MQTTStatus_t MQTTPropGet_SubsIdAvailable ( const MQTTPropBuilder_t * pPropertyBu
 **Call shape [`MQTTPropGet_SubsIdAvailable`](../net.lm2#L28612):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
+net.mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-706)
@@ -1358,7 +1358,7 @@ MQTTStatus_t MQTTPropGet_SubscriptionId ( const MQTTPropBuilder_t * pPropertyBui
 **Call shape [`MQTTPropGet_SubscriptionId`](../net.lm2#L28536):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
+net.mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-820)
@@ -1392,7 +1392,7 @@ MQTTStatus_t MQTTPropGet_TopicAlias ( const MQTTPropBuilder_t * pPropertyBuilder
 **Call shape [`MQTTPropGet_TopicAlias`](../net.lm2#L28475):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
+net.mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-791)
@@ -1426,7 +1426,7 @@ MQTTStatus_t MQTTPropGet_TopicAliasMax ( const MQTTPropBuilder_t * pPropertyBuil
 **Call shape [`MQTTPropGet_TopicAliasMax`](../net.lm2#L28460):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
+net.mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-678)
@@ -1460,7 +1460,7 @@ MQTTStatus_t MQTTPropGet_UserProp ( const MQTTPropBuilder_t * pPropertyBuilder ,
 **Call shape [`MQTTPropGet_UserProp`](../net.lm2#L28414):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
+net.mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-566)
@@ -1494,7 +1494,7 @@ MQTTStatus_t MQTTPropGet_WildcardId ( const MQTTPropBuilder_t * pPropertyBuilder
 **Call shape [`MQTTPropGet_WildcardId`](../net.lm2#L28627):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
+net.mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
 ```
 
 **C implementation:** [core_mqtt_prop_deserializer.c:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-697)
@@ -1528,7 +1528,7 @@ MQTTStatus_t MQTTPropertyBuilder_Init ( MQTTPropBuilder_t * pPropertyBuilder , u
 **Call shape [`MQTTPropertyBuilder_Init`](../net.lm2#L27756):**
 
 ```lm2
-net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
+net.mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
 ```
 
 <a id="worked-capi_496dc9102fa575a2"></a>
@@ -1537,7 +1537,7 @@ net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer i
 Call `MQTTPropertyBuilder_Init` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1574,7 +1574,7 @@ MQTTPublishState_t MQTT_CalculateStateAck ( MQTTPubAckType_t packetType , MQTTSt
 **Call shape [`MQTT_CalculateStateAck`](../net.lm2#L27333):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
+net.mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
 ```
 
 **C implementation:** [core_mqtt_state.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-654)
@@ -1607,7 +1607,7 @@ MQTTPublishState_t MQTT_CalculateStatePublish ( MQTTStateOperation_t opType , MQ
 **Call shape [`MQTT_CalculateStatePublish`](../net.lm2#L27346):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
+net.mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
 ```
 
 **C implementation:** [core_mqtt_state.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-851)
@@ -1640,7 +1640,7 @@ MQTTStatus_t MQTT_CancelCallback ( const MQTTContext_t * pContext , uint16_t pac
 **Call shape [`MQTT_CancelCallback`](../net.lm2#L27960):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
+net.mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
 ```
 
 <a id="worked-capi_199a2d89cd1ea87e"></a>
@@ -1649,7 +1649,7 @@ net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
 Call `MQTT_CancelCallback` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1684,7 +1684,7 @@ MQTTStatus_t MQTT_CheckConnectStatus ( const MQTTContext_t * pContext )
 **Call shape [`MQTT_CheckConnectStatus`](../net.lm2#L28970):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
+net.mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
 ```
 
 <a id="worked-capi_df2fdfdc9ff9f04e"></a>
@@ -1693,7 +1693,7 @@ net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
 Call `MQTT_CheckConnectStatus` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1734,7 +1734,7 @@ MQTTStatus_t MQTT_Connect ( MQTTContext_t * pContext , const MQTTConnectInfo_t *
 **Call shape [`MQTT_Connect`](../net.lm2#L27488):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
+net.mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt.c:4426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4426)
@@ -1770,7 +1770,7 @@ MQTTStatus_t MQTT_DeserializeAck ( const MQTTPacketInfo_t * pIncomingPacket , ui
 **Call shape [`MQTT_DeserializeAck`](../net.lm2#L28139):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
+net.mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4747)
@@ -1805,7 +1805,7 @@ MQTTStatus_t MQTT_DeserializeConnAck ( const MQTTPacketInfo_t * pIncomingPacket 
 **Call shape [`MQTT_DeserializeConnAck`](../net.lm2#L28063):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
+net.mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4677](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4677)
@@ -1840,7 +1840,7 @@ MQTTStatus_t MQTT_DeserializeDisconnect ( const MQTTPacketInfo_t * pPacket , uin
 **Call shape [`MQTT_DeserializeDisconnect`](../net.lm2#L28156):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
+net.mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5952)
@@ -1877,7 +1877,7 @@ MQTTStatus_t MQTT_DeserializePublish ( const MQTTPacketInfo_t * pIncomingPacket 
 **Call shape [`MQTT_DeserializePublish`](../net.lm2#L28117):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
+net.mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4625)
@@ -1911,7 +1911,7 @@ MQTTStatus_t MQTT_Disconnect ( MQTTContext_t * pContext , const MQTTPropBuilder_
 **Call shape [`MQTT_Disconnect`](../net.lm2#L27504):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
+net.mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
 ```
 
 **C implementation:** [core_mqtt.c:5060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5060)
@@ -1946,7 +1946,7 @@ MQTTStatus_t MQTT_GetAckPacketSize ( uint32_t * pRemainingLength , uint32_t * pP
 **Call shape [`MQTT_GetAckPacketSize`](../net.lm2#L28858):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
+net.mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5808)
@@ -1979,7 +1979,7 @@ MQTTStatus_t MQTT_GetBytesInMQTTVec ( const MQTTVec_t * pVec , size_t * pOutput 
 **Call shape [`MQTT_GetBytesInMQTTVec`](../net.lm2#L28842):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
+net.mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
 ```
 
 **C implementation:** [core_mqtt.c:5551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5551)
@@ -2016,7 +2016,7 @@ MQTTStatus_t MQTT_GetConnectPacketSize ( const MQTTConnectInfo_t * pConnectInfo 
 **Call shape [`MQTT_GetConnectPacketSize`](../net.lm2#L27899):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
+net.mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3124)
@@ -2052,7 +2052,7 @@ MQTTStatus_t MQTT_GetDisconnectPacketSize ( const MQTTPropBuilder_t * pDisconnec
 **Call shape [`MQTT_GetDisconnectPacketSize`](../net.lm2#L28647):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
+net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
 ```
 
 <a id="worked-capi_1c3e6a9551739f29"></a>
@@ -2061,7 +2061,7 @@ net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input
 Call `MQTT_GetDisconnectPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2098,7 +2098,7 @@ MQTTStatus_t MQTT_GetIncomingPacketTypeAndLength ( TransportRecv_t readFunc , Ne
 **Call shape [`MQTT_GetIncomingPacketTypeAndLength`](../net.lm2#L27362):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
+net.mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4859)
@@ -2134,7 +2134,7 @@ or the property type is not recognized.
 **Call shape [`MQTT_GetNextPropertyType`](../net.lm2#L28173):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
+net.mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
 ```
 
 <details>
@@ -2181,7 +2181,7 @@ uint16_t MQTT_GetPacketId ( MQTTContext_t * pContext )
 **Call shape [`MQTT_GetPacketId`](../net.lm2#L28959):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
+net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
 ```
 
 **C implementation:** [core_mqtt.c:5193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5193)
@@ -2222,7 +2222,7 @@ printf( "Received packet: %s\n", packetName ); // Prints "Received packet: PUBLI
 **Call shape [`MQTT_GetPacketTypeString`](../net.lm2#L29031):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
+net.mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
 ```
 
 <details>
@@ -2268,7 +2268,7 @@ MQTTStatus_t MQTT_GetPingreqPacketSize ( uint32_t * pPacketSize )
 **Call shape [`MQTT_GetPingreqPacketSize`](../net.lm2#L29018):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
+net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
 ```
 
 <a id="worked-capi_f145150c079a04d4"></a>
@@ -2277,7 +2277,7 @@ net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
 Call `MQTT_GetPingreqPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2316,7 +2316,7 @@ MQTTStatus_t MQTT_GetPublishPacketSize ( const MQTTPublishInfo_t * pPublishInfo 
 **Call shape [`MQTT_GetPublishPacketSize`](../net.lm2#L28665):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+net.mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
 ```
 
 <a id="worked-capi_61316868c9086e7e"></a>
@@ -2325,7 +2325,7 @@ net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishPro
 Call `MQTT_GetPublishPacketSize` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2362,7 +2362,7 @@ MQTTStatus_t MQTT_GetSubAckStatusCodes ( const MQTTPacketInfo_t * pSubackPacket 
 **Call shape [`MQTT_GetSubAckStatusCodes`](../net.lm2#L28080):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
+net.mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
 ```
 
 **C implementation:** [core_mqtt.c:5301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5301)
@@ -2399,7 +2399,7 @@ MQTTStatus_t MQTT_GetSubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscrip
 **Call shape [`MQTT_GetSubscribePacketSize`](../net.lm2#L28807):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+net.mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3537)
@@ -2433,7 +2433,7 @@ MQTTStatus_t MQTT_GetUnsubAckStatusCodes ( const MQTTPacketInfo_t * pUnsubackPac
 **Call shape [`MQTT_GetUnsubAckStatusCodes`](../net.lm2#L28096):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
+net.mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
 ```
 
 **C implementation:** [core_mqtt.c:5392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5392)
@@ -2470,7 +2470,7 @@ MQTTStatus_t MQTT_GetUnsubscribePacketSize ( const MQTTSubscribeInfo_t * pSubscr
 **Call shape [`MQTT_GetUnsubscribePacketSize`](../net.lm2#L28827):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+net.mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3728](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3728)
@@ -2506,7 +2506,7 @@ MQTTStatus_t MQTT_Init ( MQTTContext_t * pContext , const TransportInterface_t *
 **Call shape [`MQTT_Init`](../net.lm2#L27574):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
+net.mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
 ```
 
 **C implementation:** [core_mqtt.c:4179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4179)
@@ -2538,7 +2538,7 @@ MQTTStatus_t MQTT_InitConnect ( MQTTConnectionProperties_t * pConnectProperties 
 **Call shape [`MQTT_InitConnect`](../net.lm2#L28926):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
+net.mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
 ```
 
 <a id="worked-capi_113d7732d9142bd0"></a>
@@ -2547,7 +2547,7 @@ net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
 Call `MQTT_InitConnect` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2585,7 +2585,7 @@ MQTTStatus_t MQTT_InitRetransmits ( MQTTContext_t * pContext , MQTTStorePacketFo
 **Call shape [`MQTT_InitRetransmits`](../net.lm2#L27434):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
+net.mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
 ```
 
 **C implementation:** [core_mqtt.c:4313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4313)
@@ -2623,7 +2623,7 @@ MQTTStatus_t MQTT_InitStatefulQoS ( MQTTContext_t * pContext , MQTTPubAckInfo_t 
 **Call shape [`MQTT_InitStatefulQoS`](../net.lm2#L27462):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
+net.mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
 ```
 
 **C implementation:** [core_mqtt.c:4242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4242)
@@ -2685,7 +2685,7 @@ if( match )
 **Call shape [`MQTT_MatchTopic`](../net.lm2#L27387):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
+net.mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
 ```
 
 <details>
@@ -2723,10 +2723,10 @@ MoreSystemsMqttTopicFilter:
     return: int
     run:
         matches :native_bool 0
-        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-        Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+        Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
         Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
         return: 0
 ```
@@ -2758,7 +2758,7 @@ MQTTStatus_t MQTT_Ping ( MQTTContext_t * pContext )
 **Call shape [`MQTT_Ping`](../net.lm2#L28937):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Ping(input_pContext)
+net.mqtt\coremqtt\MQTT_Ping(input_pContext)
 ```
 
 **C implementation:** [core_mqtt.c:4904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4904)
@@ -2792,7 +2792,7 @@ MQTTStatus_t MQTT_ProcessIncomingPacketTypeAndLength ( const uint8_t * pBuffer ,
 **Call shape [`MQTT_ProcessIncomingPacketTypeAndLength`](../net.lm2#L27402):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
+net.mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4953)
@@ -2824,7 +2824,7 @@ MQTTStatus_t MQTT_ProcessLoop ( MQTTContext_t * pContext )
 **Call shape [`MQTT_ProcessLoop`](../net.lm2#L28943):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
+net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
 ```
 
 **C implementation:** [core_mqtt.c:5140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5140)
@@ -2859,7 +2859,7 @@ MQTTStatus_t MQTT_Publish ( MQTTContext_t * pContext , const MQTTPublishInfo_t *
 **Call shape [`MQTT_Publish`](../net.lm2#L27521):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt.c:4731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4731)
@@ -2892,7 +2892,7 @@ uint16_t MQTT_PublishToResend ( const MQTTContext_t * pMqttContext , MQTTStateCu
 **Call shape [`MQTT_PublishToResend`](../net.lm2#L27932):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
+net.mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
 ```
 
 **C implementation:** [core_mqtt_state.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1120)
@@ -2926,7 +2926,7 @@ uint16_t MQTT_PubrelToResend ( const MQTTContext_t * pMqttContext , MQTTStateCur
 **Call shape [`MQTT_PubrelToResend`](../net.lm2#L27947):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
+net.mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
 ```
 
 **C implementation:** [core_mqtt_state.c:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1084)
@@ -2958,7 +2958,7 @@ MQTTStatus_t MQTT_ReceiveLoop ( MQTTContext_t * pContext )
 **Call shape [`MQTT_ReceiveLoop`](../net.lm2#L28949):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
+net.mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
 ```
 
 **C implementation:** [core_mqtt.c:5167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5167)
@@ -2991,7 +2991,7 @@ MQTTStatus_t MQTT_RemoveStateRecord ( const MQTTContext_t * pMqttContext , uint1
 **Call shape [`MQTT_RemoveStateRecord`](../net.lm2#L27972):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
+net.mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
 ```
 
 **C implementation:** [core_mqtt_state.c:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-954)
@@ -3025,7 +3025,7 @@ MQTTStatus_t MQTT_ReserveState ( const MQTTContext_t * pMqttContext , uint16_t p
 **Call shape [`MQTT_ReserveState`](../net.lm2#L28006):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
+net.mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
 ```
 
 **C implementation:** [core_mqtt_state.c:822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-822)
@@ -3061,7 +3061,7 @@ MQTTStatus_t MQTT_SerializeAck ( const MQTTFixedBuffer_t * pFixedBuffer , uint8_
 **Call shape [`MQTT_SerializeAck`](../net.lm2#L28044):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
+net.mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4295)
@@ -3098,7 +3098,7 @@ MQTTStatus_t MQTT_SerializeConnect ( const MQTTConnectInfo_t * pConnectInfo , co
 **Call shape [`MQTT_SerializeConnect`](../net.lm2#L27919):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3455)
@@ -3133,7 +3133,7 @@ MQTTStatus_t MQTT_SerializeDisconnect ( const MQTTPropBuilder_t * pDisconnectPro
 **Call shape [`MQTT_SerializeDisconnect`](../net.lm2#L28210):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4476)
@@ -3164,7 +3164,7 @@ void MQTT_SerializeMQTTVec ( uint8_t * pAllocatedMem , const MQTTVec_t * pVec )
 **Call shape [`MQTT_SerializeMQTTVec`](../net.lm2#L28885):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
+net.mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
 ```
 
 **C implementation:** [core_mqtt.c:5587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5587)
@@ -3196,7 +3196,7 @@ MQTTStatus_t MQTT_SerializePingreq ( const MQTTFixedBuffer_t * pFixedBuffer )
 **Call shape [`MQTT_SerializePingreq`](../net.lm2#L28981):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4582)
@@ -3232,7 +3232,7 @@ MQTTStatus_t MQTT_SerializePublish ( const MQTTPublishInfo_t * pPublishInfo , co
 **Call shape [`MQTT_SerializePublish`](../net.lm2#L28707):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3981)
@@ -3269,7 +3269,7 @@ MQTTStatus_t MQTT_SerializePublishHeader ( const MQTTPublishInfo_t * pPublishInf
 **Call shape [`MQTT_SerializePublishHeader`](../net.lm2#L28687):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
+net.mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4086)
@@ -3304,7 +3304,7 @@ MQTTStatus_t MQTT_SerializePublishHeaderWithoutTopic ( const MQTTPublishInfo_t *
 **Call shape [`MQTT_SerializePublishHeaderWithoutTopic`](../net.lm2#L28724):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
+net.mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-916)
@@ -3341,7 +3341,7 @@ MQTTStatus_t MQTT_SerializeSubscribe ( const MQTTSubscribeInfo_t * pSubscription
 **Call shape [`MQTT_SerializeSubscribe`](../net.lm2#L28764):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3604)
@@ -3378,7 +3378,7 @@ MQTTStatus_t MQTT_SerializeUnsubscribe ( const MQTTSubscribeInfo_t * pSubscripti
 **Call shape [`MQTT_SerializeUnsubscribe`](../net.lm2#L28786):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+net.mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:3852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3852)
@@ -3461,7 +3461,7 @@ while( currentIndex < propertyBuilder.currentIndex )
 **Call shape [`MQTT_SkipNextProperty`](../net.lm2#L28244):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
+net.mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
 ```
 
 <details>
@@ -3508,7 +3508,7 @@ const char * MQTT_State_strerror ( MQTTPublishState_t state )
 **Call shape [`MQTT_State_strerror`](../net.lm2#L27307):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_State_strerror(input_state)
+net.mqtt\coremqtt\MQTT_State_strerror(input_state)
 ```
 
 **C implementation:** [core_mqtt_state.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1150)
@@ -3540,7 +3540,7 @@ const char * MQTT_Status_strerror ( MQTTStatus_t status )
 **Call shape [`MQTT_Status_strerror`](../net.lm2#L27318):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
+net.mqtt\coremqtt\MQTT_Status_strerror(input_status)
 ```
 
 **C implementation:** [core_mqtt.c:5467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5467)
@@ -3576,7 +3576,7 @@ MQTTStatus_t MQTT_Subscribe ( MQTTContext_t * pContext , const MQTTSubscribeInfo
 **Call shape [`MQTT_Subscribe`](../net.lm2#L27540):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt.c:4659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4659)
@@ -3612,7 +3612,7 @@ MQTTStatus_t MQTT_Unsubscribe ( MQTTContext_t * pContext , const MQTTSubscribeIn
 **Call shape [`MQTT_Unsubscribe`](../net.lm2#L27550):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt.c:4993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4993)
@@ -3645,7 +3645,7 @@ MQTTStatus_t MQTT_UpdateDuplicatePublishFlag ( uint8_t * pHeader , bool set )
 **Call shape [`MQTT_UpdateDuplicatePublishFlag`](../net.lm2#L28871):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
+net.mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:4924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4924)
@@ -3681,7 +3681,7 @@ MQTTStatus_t MQTT_UpdateStateAck ( const MQTTContext_t * pMqttContext , uint16_t
 **Call shape [`MQTT_UpdateStateAck`](../net.lm2#L27991):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
+net.mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
 ```
 
 **C implementation:** [core_mqtt_state.c:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1002)
@@ -3717,7 +3717,7 @@ MQTTStatus_t MQTT_UpdateStatePublish ( const MQTTContext_t * pMqttContext , uint
 **Call shape [`MQTT_UpdateStatePublish`](../net.lm2#L28025):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
+net.mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
 ```
 
 **C implementation:** [core_mqtt_state.c:880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-880)
@@ -3751,7 +3751,7 @@ MQTTStatus_t MQTT_ValidateConnectProperties ( const MQTTPropBuilder_t * pPropert
 **Call shape [`MQTT_ValidateConnectProperties`](../net.lm2#L28227):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
+net.mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5434)
@@ -3784,7 +3784,7 @@ MQTTStatus_t MQTT_ValidateDisconnectProperties ( uint32_t connectSessionExpiry ,
 **Call shape [`MQTT_ValidateDisconnectProperties`](../net.lm2#L28915):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5877)
@@ -3816,7 +3816,7 @@ MQTTStatus_t MQTT_ValidatePublishAckProperties ( const MQTTPropBuilder_t * pProp
 **Call shape [`MQTT_ValidatePublishAckProperties`](../net.lm2#L28993):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
 ```
 
 <a id="worked-capi_d0381a9f9e922e05"></a>
@@ -3825,7 +3825,7 @@ net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
 Call `MQTT_ValidatePublishAckProperties` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
 matched :int (observed = expectedStatus)
 ```
 
@@ -3864,7 +3864,7 @@ MQTTStatus_t MQTT_ValidatePublishParams ( const MQTTPublishInfo_t * pPublishInfo
 **Call shape [`MQTT_ValidatePublishParams`](../net.lm2#L28742):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
+net.mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5687)
@@ -3898,7 +3898,7 @@ MQTTStatus_t MQTT_ValidatePublishProperties ( uint16_t serverTopicAliasMax , con
 **Call shape [`MQTT_ValidatePublishProperties`](../net.lm2#L28900):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
+net.mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5586)
@@ -3931,7 +3931,7 @@ MQTTStatus_t MQTT_ValidateSubscribeProperties ( bool isSubscriptionIdAvailable ,
 **Call shape [`MQTT_ValidateSubscribeProperties`](../net.lm2#L27415):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
+net.mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5489)
@@ -3963,7 +3963,7 @@ MQTTStatus_t MQTT_ValidateUnsubscribeProperties ( const MQTTPropBuilder_t * pPro
 **Call shape [`MQTT_ValidateUnsubscribeProperties`](../net.lm2#L29000):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
 ```
 
 <a id="worked-capi_3e23495357a397c9"></a>
@@ -3972,7 +3972,7 @@ net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
 Call `MQTT_ValidateUnsubscribeProperties` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
 matched :int (observed = expectedStatus)
 ```
 
@@ -4007,7 +4007,7 @@ MQTTStatus_t MQTT_ValidateWillProperties ( const MQTTPropBuilder_t * pPropertyBu
 **Call shape [`MQTT_ValidateWillProperties`](../net.lm2#L29007):**
 
 ```lm2
-net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
+net.mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
 ```
 
 **C implementation:** [core_mqtt_serializer.c:5081](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5081)
@@ -4064,7 +4064,7 @@ if(status == MQTTSuccess)
 **Call shape [`updateContextWithConnectProps`](../net.lm2#L28190):**
 
 ```lm2
-net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
+net.mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
 ```
 
 <details>

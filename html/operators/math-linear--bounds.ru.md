@@ -28,14 +28,14 @@
 | `a_stride`, `b_stride` | Шаг между элементами в единицах `fix16_t`. |
 | `dest`, `tmp`, `size` | Для `fa16_unalias`: назначение, временный буфер и размер копируемого участка в байтах. |
 
-- [`math\linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416)
+- [`math.linear\fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416)
 
   Вычисляет скалярное произведение двух векторов размера n. Если происходит переполнение, возвращается fix16_overflow.
 
   **Форма вызова [`fa16_dot`](../../docs/core_catalog/bindings/math.lm2#L32416):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
+  math.linear\libfixmatrix\fa16_dot(input_a input_a_stride input_b input_b_stride input_n)
   ```
 
   **Реализация C — варианты исходников:** [fixarray.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-8) · [fixarray.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-40)
@@ -48,14 +48,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431)
+- [`math.linear\fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431)
 
   Вычисляет норму вектора размера n.
 
   **Форма вызова [`fa16_norm`](../../docs/core_catalog/bindings/math.lm2#L32431):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
+  math.linear\libfixmatrix\fa16_norm(input_a input_a_stride input_n)
   ```
 
   <a id="worked-capi_c894517d45a4f507"></a>
@@ -65,11 +65,11 @@
 
   ```lm2
   ReadFa16Norm:
-      const: a :@math\linear\libfixmatrix\fix16_t
+      const: a :@math.linear\libfixmatrix\fix16_t
       uint_fast8_t: a_stride n
-      return: math\linear\libfixmatrix\fix16_t
+      return: math.linear\libfixmatrix\fix16_t
       run:
-          return: math\linear\libfixmatrix\fa16_norm(a a_stride n)
+          return: math.linear\libfixmatrix\fa16_norm(a a_stride n)
   ```
 
   При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -91,14 +91,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396)
+- [`math.linear\fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396)
 
   argument function Unalias используют временное storage, если это необходимо (на самом деле это не связано с array, но является общим для fixquat/fixvector/fixmatrix)
 
   **Форма вызова [`fa16_unalias`](../../docs/core_catalog/bindings/math.lm2#L32396):**
 
   ```lm2
-  math\linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
+  math.linear\libfixmatrix\fa16_unalias(input_dest input_a input_b input_tmp input_size)
   ```
 
   **Реализация C:** [fixarray.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixarray.c&lang=ru#line-199)
@@ -121,14 +121,14 @@
 | `point`, `m` | Проверяемая точка либо матрица преобразования границ. |
 | `dest` | Место для полученных двух углов; `glms_*` возвращает структуру значением. |
 
-- [`math\linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117)
+- [`math.linear\aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117)
 
   проверьте, пересекаются ли два AABB
 
   **Форма вызова [`glm_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24117):**
 
   ```lm2
-  math\linear\cglm\aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\aabb2d_aabb(input_aabb input_other)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-216) · [LMX adapter: math.lm2:24110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24110)
@@ -141,14 +141,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337)
+- [`math.linear\aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337)
 
   вычисляет центральную точку AABB
 
   **Форма вызова [`glm_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19337):**
 
   ```lm2
-  math\linear\cglm\aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\aabb2d_center(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-204) · [LMX adapter: math.lm2:19330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19330)
@@ -161,14 +161,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392)
+- [`math.linear\aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392)
 
   проверьте, пересекается ли AABB с окружностью
 
   **Форма вызова [`glm_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19392):**
 
   ```lm2
-  math\linear\cglm\aabb2d_circle(input_aabb input_c)
+  math.linear\cglm\aabb2d_circle(input_aabb input_c)
   ```
 
   <details>
@@ -188,14 +188,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124)
+- [`math.linear\aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124)
 
   проверьте, содержит ли AABB другой AABB
 
   **Форма вызова [`glm_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24124):**
 
   ```lm2
-  math\linear\cglm\aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\aabb2d_contains(input_aabb input_other)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-265) · [LMX adapter: math.lm2:24110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24110)
@@ -208,14 +208,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100)
+- [`math.linear\aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100)
 
   скопировать все member [aabb] в [dest]
 
   **Форма вызова [`glm_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24100):**
 
   ```lm2
-  math\linear\cglm\aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\aabb2d_copy(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-38) · [LMX adapter: math.lm2:24094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24094)
@@ -228,14 +228,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083)
+- [`math.linear\aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083)
 
   обрезает ограничивающий aabb другим.
 
   **Форма вызова [`glm_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24083):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   <details>
@@ -255,14 +255,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064)
+- [`math.linear\aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064)
 
   обрезает ограничивающий aabb другим.
 
   **Форма вызова [`glm_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24064):**
 
   ```lm2
-  math\linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   <details>
@@ -282,14 +282,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160)
+- [`math.linear\aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160)
 
   расстояние между мин и макс
 
   **Форма вызова [`glm_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24160):**
 
   ```lm2
-  math\linear\cglm\aabb2d_diag(input_aabb)
+  math.linear\cglm\aabb2d_diag(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-169) · [LMX adapter: math.lm2:24154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24154)
@@ -302,14 +302,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194)
+- [`math.linear\aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194)
 
   сделать недействительными минимальное и максимальное значения AABB
 
   **Форма вызова [`glm_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24194):**
 
   ```lm2
-  math\linear\cglm\aabb2d_invalidate(input_aabb)
+  math.linear\cglm\aabb2d_invalidate(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-145) · [LMX adapter: math.lm2:24189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24189)
@@ -322,14 +322,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150)
+- [`math.linear\aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150)
 
   проверьте, действителен ли AABB или нет
 
   **Форма вызова [`glm_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24150):**
 
   ```lm2
-  math\linear\cglm\aabb2d_isvalid(input_aabb)
+  math.linear\cglm\aabb2d_isvalid(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-157) · [LMX adapter: math.lm2:24144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24144)
@@ -342,14 +342,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045)
+- [`math.linear\aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045)
 
   объединяет два AABB, ограничивающие aabb, и создает новый
 
   **Форма вызова [`glm_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24045):**
 
   ```lm2
-  math\linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   <details>
@@ -369,14 +369,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368)
+- [`math.linear\aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368)
 
   проверьте, находится ли точка внутри AABB
 
   **Форма вызова [`glm_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19368):**
 
   ```lm2
-  math\linear\cglm\aabb2d_point(input_aabb input_point)
+  math.linear\cglm\aabb2d_point(input_aabb input_point)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-252) · [LMX adapter: math.lm2:19360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19360)
@@ -389,14 +389,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166)
+- [`math.linear\aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166)
 
   радиус сферы, окружающей AABB
 
   **Форма вызова [`glm_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24166):**
 
   ```lm2
-  math\linear\cglm\aabb2d_radius(input_aabb)
+  math.linear\cglm\aabb2d_radius(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-192) · [LMX adapter: math.lm2:24154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24154)
@@ -409,14 +409,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344)
+- [`math.linear\aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344)
 
   размер аабба
 
   **Форма вызова [`glm_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19344):**
 
   ```lm2
-  math\linear\cglm\aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\aabb2d_sizev(input_aabb input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-181) · [LMX adapter: math.lm2:19330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19330)
@@ -429,14 +429,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318)
+- [`math.linear\aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318)
 
   применить преобразование к границе по оси aabb
 
   **Форма вызова [`glm_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19318):**
 
   ```lm2
-  math\linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-52) · [LMX adapter: math.lm2:19309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-19309)
@@ -449,14 +449,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200)
+- [`math.linear\aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200)
 
   сделать [aabb] нулевым
 
   **Форма вызова [`glm_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24200):**
 
   ```lm2
-  math\linear\cglm\aabb2d_zero(input_aabb)
+  math.linear\cglm\aabb2d_zero(input_aabb)
   ```
 
   **Реализация в заголовке:** [aabb2d.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Faabb2d.h&lang=ru#line-25) · [LMX adapter: math.lm2:24189](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-24189)
@@ -469,14 +469,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318)
+- [`math.linear\aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318)
 
   проверьте, пересекаются ли два AABB
 
   **Форма вызова [`glm_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25318):**
 
   ```lm2
-  math\linear\cglm\aabb_aabb(input_box input_other)
+  math.linear\cglm\aabb_aabb(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-219) · [LMX adapter: math.lm2:25311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25311)
@@ -489,14 +489,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303)
+- [`math.linear\aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303)
 
   вычисляет центральную точку AABB
 
   **Форма вызова [`glm_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20303):**
 
   ```lm2
-  math\linear\cglm\aabb_center(input_box input_dest)
+  math.linear\cglm\aabb_center(input_box input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-207) · [LMX adapter: math.lm2:20296](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20296)
@@ -509,14 +509,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325)
+- [`math.linear\aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325)
 
   проверьте, содержит ли AABB другой AABB
 
   **Форма вызова [`glm_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25325):**
 
   ```lm2
-  math\linear\cglm\aabb_contains(input_box input_other)
+  math.linear\cglm\aabb_contains(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-275) · [LMX adapter: math.lm2:25311](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25311)
@@ -529,14 +529,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300)
+- [`math.linear\aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300)
 
   обрезает ограничивающую рамку другой.
 
   **Форма вызова [`glm_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25300):**
 
   ```lm2
-  math\linear\cglm\aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\aabb_crop(input_box input_cropBox input_dest)
   ```
 
   <details>
@@ -556,14 +556,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281)
+- [`math.linear\aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281)
 
   обрезает ограничивающую рамку другой.
 
   **Форма вызова [`glm_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25281):**
 
   ```lm2
-  math\linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   <details>
@@ -583,14 +583,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395)
+- [`math.linear\aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395)
 
   сделать недействительными минимальное и максимальное значения AABB
 
   **Форма вызова [`glm_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25395):**
 
   ```lm2
-  math\linear\cglm\aabb_invalidate(input_box)
+  math.linear\cglm\aabb_invalidate(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-160) · [LMX adapter: math.lm2:25390](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25390)
@@ -603,14 +603,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351)
+- [`math.linear\aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351)
 
   проверьте, действителен ли AABB или нет
 
   **Форма вызова [`glm_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25351):**
 
   ```lm2
-  math\linear\cglm\aabb_isvalid(input_box)
+  math.linear\cglm\aabb_isvalid(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-172) · [LMX adapter: math.lm2:25345](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25345)
@@ -623,14 +623,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262)
+- [`math.linear\aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262)
 
   объединяет две ограничивающие рамки AABB и создает новую
 
   **Форма вызова [`glm_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25262):**
 
   ```lm2
-  math\linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   <details>
@@ -650,14 +650,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321)
+- [`math.linear\aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321)
 
   проверьте, находится ли точка внутри AABB
 
   **Форма вызова [`glm_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20321):**
 
   ```lm2
-  math\linear\cglm\aabb_point(input_box input_point)
+  math.linear\cglm\aabb_point(input_box input_point)
   ```
 
   **Реализация в заголовке:** [box.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-261) · [LMX adapter: math.lm2:20313](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20313)
@@ -670,12 +670,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032)
+- [`math.linear\aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032)
 
   **Форма вызова [`glm_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L20032):**
 
   ```lm2
-  math\linear\cglm\aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-390) · [LMX adapter: math.lm2:20024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20024)
@@ -688,14 +688,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361)
+- [`math.linear\aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361)
 
   радиус сферы, окружающей AABB
 
   **Форма вызова [`glm_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25361):**
 
   ```lm2
-  math\linear\cglm\aabb_radius(input_box)
+  math.linear\cglm\aabb_radius(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-195) · [LMX adapter: math.lm2:25355](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-25355)
@@ -708,14 +708,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367)
+- [`math.linear\aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367)
 
   расстояние между мин и макс
 
   **Форма вызова [`glm_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25367):**
 
   ```lm2
-  math\linear\cglm\aabb_size(input_box)
+  math.linear\cglm\aabb_size(input_box)
   ```
 
   <a id="worked-capi_2991a9ea85b46c5e"></a>
@@ -724,7 +724,7 @@
   Коробка box имеет размеры 3 × 4 × 12. Найдём радиус сферы с центром в середине коробки, проходящей через её вершины.
 
   ```lm2
-  float: diagonal := math\linear\cglm\aabb_size(box), radius := diagonal / 2.0
+  float: diagonal := math.linear\cglm\aabb_size(box), radius := diagonal / 2.0
   ```
 
   Диагональ равна 13, радиус равен 6,5.
@@ -739,14 +739,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369)
+- [`math.linear\aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369)
 
   проверьте, пересекается ли AABB со сферой
 
   **Форма вызова [`glm_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20369):**
 
   ```lm2
-  math\linear\cglm\aabb_sphere(input_box input_s)
+  math.linear\cglm\aabb_sphere(input_box input_s)
   ```
 
   <details>
@@ -768,14 +768,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284)
+- [`math.linear\aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glm_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20284):**
 
   ```lm2
-  math\linear\cglm\aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fbox.h&lang=ru#line-25) · [LMX adapter: math.lm2:20275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-20275)
@@ -788,12 +788,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134)
+- [`math.linear\glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134)
 
   **Форма вызова [`glmc_aabb2d_aabb`](../../docs/core_catalog/bindings/math.lm2#L24134):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_aabb(input_aabb input_other)
   ```
 
   **Реализация C:** [aabb2d.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-88)
@@ -806,12 +806,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350)
+- [`math.linear\glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350)
 
   **Форма вызова [`glmc_aabb2d_center`](../../docs/core_catalog/bindings/math.lm2#L19350):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_center(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-82)
@@ -824,12 +824,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403)
+- [`math.linear\glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403)
 
   **Форма вызова [`glmc_aabb2d_circle`](../../docs/core_catalog/bindings/math.lm2#L19403):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
+  math.linear\cglm\glmc_aabb2d_circle(input_aabb input_s)
   ```
 
   **Реализация C:** [aabb2d.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-106)
@@ -842,12 +842,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140)
+- [`math.linear\glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140)
 
   **Форма вызова [`glmc_aabb2d_contains`](../../docs/core_catalog/bindings/math.lm2#L24140):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
+  math.linear\cglm\glmc_aabb2d_contains(input_aabb input_other)
   ```
 
   **Реализация C:** [aabb2d.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-100)
@@ -860,12 +860,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106)
+- [`math.linear\glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106)
 
   **Форма вызова [`glmc_aabb2d_copy`](../../docs/core_catalog/bindings/math.lm2#L24106):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_copy(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-19)
@@ -878,12 +878,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090)
+- [`math.linear\glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090)
 
   **Форма вызова [`glmc_aabb2d_crop`](../../docs/core_catalog/bindings/math.lm2#L24090):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop(input_aabb input_cropAabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-37)
@@ -896,12 +896,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072)
+- [`math.linear\glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072)
 
   **Форма вызова [`glmc_aabb2d_crop_until`](../../docs/core_catalog/bindings/math.lm2#L24072):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
+  math.linear\cglm\glmc_aabb2d_crop_until(input_aabb input_cropAabb input_clampAabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-43)
@@ -914,12 +914,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171)
+- [`math.linear\glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171)
 
   **Форма вызова [`glmc_aabb2d_diag`](../../docs/core_catalog/bindings/math.lm2#L24171):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_diag(input_aabb)
+  math.linear\cglm\glmc_aabb2d_diag(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-64)
@@ -932,12 +932,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205)
+- [`math.linear\glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205)
 
   **Форма вызова [`glmc_aabb2d_invalidate`](../../docs/core_catalog/bindings/math.lm2#L24205):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_invalidate(input_aabb)
+  math.linear\cglm\glmc_aabb2d_invalidate(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-52)
@@ -950,12 +950,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185)
+- [`math.linear\glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185)
 
   **Форма вызова [`glmc_aabb2d_isvalid`](../../docs/core_catalog/bindings/math.lm2#L24185):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_isvalid(input_aabb)
+  math.linear\cglm\glmc_aabb2d_isvalid(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-58)
@@ -968,12 +968,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052)
+- [`math.linear\glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052)
 
   **Форма вызова [`glmc_aabb2d_merge`](../../docs/core_catalog/bindings/math.lm2#L24052):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
+  math.linear\cglm\glmc_aabb2d_merge(input_aabb1 input_aabb2 input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-31)
@@ -986,12 +986,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379)
+- [`math.linear\glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379)
 
   **Форма вызова [`glmc_aabb2d_point`](../../docs/core_catalog/bindings/math.lm2#L19379):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_point(input_aabb input_point)
+  math.linear\cglm\glmc_aabb2d_point(input_aabb input_point)
   ```
 
   **Реализация C:** [aabb2d.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-94)
@@ -1004,12 +1004,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176)
+- [`math.linear\glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176)
 
   **Форма вызова [`glmc_aabb2d_radius`](../../docs/core_catalog/bindings/math.lm2#L24176):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_radius(input_aabb)
+  math.linear\cglm\glmc_aabb2d_radius(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-76)
@@ -1022,12 +1022,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356)
+- [`math.linear\glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356)
 
   **Форма вызова [`glmc_aabb2d_sizev`](../../docs/core_catalog/bindings/math.lm2#L19356):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
+  math.linear\cglm\glmc_aabb2d_sizev(input_aabb input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-70)
@@ -1040,12 +1040,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325)
+- [`math.linear\glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325)
 
   **Форма вызова [`glmc_aabb2d_transform`](../../docs/core_catalog/bindings/math.lm2#L19325):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
+  math.linear\cglm\glmc_aabb2d_transform(input_aabb input_m input_dest)
   ```
 
   **Реализация C:** [aabb2d.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-25)
@@ -1058,14 +1058,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211)
+- [`math.linear\glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211)
 
   устарел! используйте _diag
 
   **Форма вызова [`glmc_aabb2d_zero`](../../docs/core_catalog/bindings/math.lm2#L24211):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb2d_zero(input_aabb)
+  math.linear\cglm\glmc_aabb2d_zero(input_aabb)
   ```
 
   **Реализация C:** [aabb2d.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Faabb2d.c&lang=ru#line-13)
@@ -1078,12 +1078,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335)
+- [`math.linear\glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335)
 
   **Форма вызова [`glmc_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L25335):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_aabb(input_box input_other)
+  math.linear\cglm\glmc_aabb_aabb(input_box input_other)
   ```
 
   **Реализация C:** [box.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-76)
@@ -1096,12 +1096,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309)
+- [`math.linear\glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309)
 
   **Форма вызова [`glmc_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L20309):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_center(input_box input_dest)
+  math.linear\cglm\glmc_aabb_center(input_box input_dest)
   ```
 
   **Реализация C:** [box.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-70)
@@ -1114,12 +1114,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341)
+- [`math.linear\glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341)
 
   **Форма вызова [`glmc_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L25341):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_contains(input_box input_other)
+  math.linear\cglm\glmc_aabb_contains(input_box input_other)
   ```
 
   **Реализация C:** [box.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-88)
@@ -1132,12 +1132,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307)
+- [`math.linear\glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307)
 
   **Форма вызова [`glmc_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L25307):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glmc_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **Реализация C:** [box.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-25)
@@ -1150,12 +1150,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289)
+- [`math.linear\glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289)
 
   **Форма вызова [`glmc_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L25289):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glmc_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **Реализация C:** [box.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-31)
@@ -1168,12 +1168,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400)
+- [`math.linear\glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400)
 
   **Форма вызова [`glmc_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L25400):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_invalidate(input_box)
+  math.linear\cglm\glmc_aabb_invalidate(input_box)
   ```
 
   **Реализация C:** [box.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-46)
@@ -1186,12 +1186,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386)
+- [`math.linear\glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386)
 
   **Форма вызова [`glmc_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L25386):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_isvalid(input_box)
+  math.linear\cglm\glmc_aabb_isvalid(input_box)
   ```
 
   **Реализация C:** [box.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-52)
@@ -1204,12 +1204,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269)
+- [`math.linear\glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269)
 
   **Форма вызова [`glmc_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L25269):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glmc_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **Реализация C:** [box.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-19)
@@ -1222,12 +1222,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332)
+- [`math.linear\glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332)
 
   **Форма вызова [`glmc_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L20332):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_point(input_box input_point)
+  math.linear\cglm\glmc_aabb_point(input_box input_point)
   ```
 
   **Реализация C:** [box.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-82)
@@ -1240,12 +1240,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372)
+- [`math.linear\glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372)
 
   **Форма вызова [`glmc_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L25372):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_radius(input_box)
+  math.linear\cglm\glmc_aabb_radius(input_box)
   ```
 
   **Реализация C:** [box.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-64)
@@ -1258,12 +1258,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377)
+- [`math.linear\glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377)
 
   **Форма вызова [`glmc_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L25377):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_size(input_box)
+  math.linear\cglm\glmc_aabb_size(input_box)
   ```
 
   **Реализация C:** [box.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-58)
@@ -1276,12 +1276,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380)
+- [`math.linear\glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380)
 
   **Форма вызова [`glmc_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L20380):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_sphere(input_box input_s)
+  math.linear\cglm\glmc_aabb_sphere(input_box input_s)
   ```
 
   **Реализация C:** [box.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-94)
@@ -1294,12 +1294,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291)
+- [`math.linear\glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291)
 
   **Форма вызова [`glmc_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L20291):**
 
   ```lm2
-  math\linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glmc_aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация C:** [box.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fbox.c&lang=ru#line-13)
@@ -1312,14 +1312,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011)
+- [`math.linear\glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glms_aabb2d_`](../../docs/core_catalog/bindings/math.lm2#L24011):**
 
   ```lm2
-  math\linear\cglm\glms_aabb2d_(input_arg1)
+  math.linear\cglm\glms_aabb2d_(input_arg1)
   ```
 
   <details>
@@ -1350,14 +1350,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019)
+- [`math.linear\glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019)
 
   применить преобразование к ограничивающей рамке, выровненной по оси
 
   **Форма вызова [`glms_aabb_`](../../docs/core_catalog/bindings/math.lm2#L24019):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_(input_arg1)
+  math.linear\cglm\glms_aabb_(input_arg1)
   ```
 
   <details>
@@ -1388,12 +1388,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112)
+- [`math.linear\glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112)
 
   **Форма вызова [`glms_aabb_aabb`](../../docs/core_catalog/bindings/math.lm2#L27112):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_aabb(input_box input_other)
+  math.linear\cglm\glms_aabb_aabb(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-200) · [LMX adapter: math.lm2:27106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27106)
@@ -1406,12 +1406,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197)
+- [`math.linear\glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197)
 
   **Форма вызова [`glms_aabb_center`](../../docs/core_catalog/bindings/math.lm2#L27197):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_center(input_box)
+  math.linear\cglm\glms_aabb_center(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-188) · [LMX adapter: math.lm2:27191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27191)
@@ -1424,12 +1424,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119)
+- [`math.linear\glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119)
 
   **Форма вызова [`glms_aabb_contains`](../../docs/core_catalog/bindings/math.lm2#L27119):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_contains(input_box input_other)
+  math.linear\cglm\glms_aabb_contains(input_box input_other)
   ```
 
   **Реализация в заголовке:** [box.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-250) · [LMX adapter: math.lm2:27106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27106)
@@ -1442,12 +1442,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102)
+- [`math.linear\glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102)
 
   **Форма вызова [`glms_aabb_crop`](../../docs/core_catalog/bindings/math.lm2#L27102):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
+  math.linear\cglm\glms_aabb_crop(input_box input_cropBox input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-75) · [LMX adapter: math.lm2:27095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27095)
@@ -1460,12 +1460,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091)
+- [`math.linear\glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091)
 
   **Форма вызова [`glms_aabb_crop_until`](../../docs/core_catalog/bindings/math.lm2#L27091):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
+  math.linear\cglm\glms_aabb_crop_until(input_box input_cropBox input_clampBox input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-100) · [LMX adapter: math.lm2:27083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27083)
@@ -1478,12 +1478,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206)
+- [`math.linear\glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206)
 
   **Форма вызова [`glms_aabb_invalidate`](../../docs/core_catalog/bindings/math.lm2#L27206):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_invalidate(input_box)
+  math.linear\cglm\glms_aabb_invalidate(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-140) · [LMX adapter: math.lm2:27201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27201)
@@ -1496,12 +1496,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128)
+- [`math.linear\glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128)
 
   **Форма вызова [`glms_aabb_isvalid`](../../docs/core_catalog/bindings/math.lm2#L27128):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_isvalid(input_box)
+  math.linear\cglm\glms_aabb_isvalid(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-152) · [LMX adapter: math.lm2:27123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27123)
@@ -1514,12 +1514,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079)
+- [`math.linear\glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079)
 
   **Форма вызова [`glms_aabb_merge`](../../docs/core_catalog/bindings/math.lm2#L27079):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
+  math.linear\cglm\glms_aabb_merge(input_box1 input_box2 input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-51) · [LMX adapter: math.lm2:27073](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27073)
@@ -1532,12 +1532,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962)
+- [`math.linear\glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962)
 
   **Форма вызова [`glms_aabb_point`](../../docs/core_catalog/bindings/math.lm2#L21962):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_point(input_box input_point)
+  math.linear\cglm\glms_aabb_point(input_box input_point)
   ```
 
   **Реализация в заголовке:** [box.h:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-235) · [LMX adapter: math.lm2:21955](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21955)
@@ -1550,12 +1550,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840)
+- [`math.linear\glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840)
 
   **Форма вызова [`glms_aabb_print`](../../docs/core_catalog/bindings/math.lm2#L21840):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
+  math.linear\cglm\glms_aabb_print(input_bbox input_tag input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fio.h&lang=ru#line-98) · [LMX adapter: math.lm2:21832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21832)
@@ -1568,12 +1568,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138)
+- [`math.linear\glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138)
 
   **Форма вызова [`glms_aabb_radius`](../../docs/core_catalog/bindings/math.lm2#L27138):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_radius(input_box)
+  math.linear\cglm\glms_aabb_radius(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-176) · [LMX adapter: math.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27132)
@@ -1586,12 +1586,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144)
+- [`math.linear\glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144)
 
   **Форма вызова [`glms_aabb_size`](../../docs/core_catalog/bindings/math.lm2#L27144):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_size(input_box)
+  math.linear\cglm\glms_aabb_size(input_box)
   ```
 
   **Реализация в заголовке:** [box.h:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-165) · [LMX adapter: math.lm2:27132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27132)
@@ -1604,12 +1604,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974)
+- [`math.linear\glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974)
 
   **Форма вызова [`glms_aabb_sphere`](../../docs/core_catalog/bindings/math.lm2#L21974):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_sphere(input_box input_s)
+  math.linear\cglm\glms_aabb_sphere(input_box input_s)
   ```
 
   **Реализация в заголовке:** [box.h:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-220) · [LMX adapter: math.lm2:21967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21967)
@@ -1622,12 +1622,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950)
+- [`math.linear\glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950)
 
   **Форма вызова [`glms_aabb_transform`](../../docs/core_catalog/bindings/math.lm2#L21950):**
 
   ```lm2
-  math\linear\cglm\glms_aabb_transform(input_box input_m input_dest)
+  math.linear\cglm\glms_aabb_transform(input_box input_m input_dest)
   ```
 
   **Реализация в заголовке:** [box.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fbox.h&lang=ru#line-30) · [LMX adapter: math.lm2:21939](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21939)
@@ -1650,14 +1650,14 @@
 | `t`, `point` | `ray_at` вычисляет `point = orig + t × dir`; `t` — параметр вдоль луча. |
 | `d` | Выходной параметр пересечения луча с треугольником. При единичном направлении он равен расстоянию. |
 
-- [`math\linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160)
+- [`math.linear\ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160)
 
   укажите точку с помощью t на 𝐏(𝑡)=𝐀+𝑡𝐛
 
   **Форма вызова [`glm_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21160):**
 
   ```lm2
-  math\linear\cglm\ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\ray_at(input_orig input_dir input_t input_point)
   ```
 
   **Реализация в заголовке:** [ray.h:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=ru#line-168) · [LMX adapter: math.lm2:21142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21142)
@@ -1670,7 +1670,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519)
+- [`math.linear\ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519)
 
   Алгоритм пересечения луч-треугольника Мёллера – Трамбора
 
@@ -1679,7 +1679,7 @@
   **Форма вызова [`glm_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21519):**
 
   ```lm2
-  math\linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация в заголовке:** [ray.h:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fray.h&lang=ru#line-42) · [LMX adapter: math.lm2:21506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-21506)
@@ -1692,12 +1692,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151)
+- [`math.linear\glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151)
 
   **Форма вызова [`glmc_ray_at`](../../docs/core_catalog/bindings/math.lm2#L21151):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
+  math.linear\cglm\glmc_ray_at(input_orig input_dir input_t input_point)
   ```
 
   **Реализация C:** [ray.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-27)
@@ -1710,12 +1710,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534)
+- [`math.linear\glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534)
 
   **Форма вызова [`glmc_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L21534):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glmc_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация C:** [ray.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-6)
@@ -1728,7 +1728,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033)
+- [`math.linear\glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033)
 
   Алгоритм пересечения луч-треугольника Мёллера – Трамбора
 
@@ -1737,7 +1737,7 @@
   **Форма вызова [`glms_ray_`](../../docs/core_catalog/bindings/math.lm2#L24033):**
 
   ```lm2
-  math\linear\cglm\glms_ray_(input_arg1)
+  math.linear\cglm\glms_ray_(input_arg1)
   ```
 
   <a id="worked-capi_a7e6b3d48f352a9b"></a>
@@ -1747,7 +1747,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool math\linear\cglm\glms_ray_(inputTriangle1)
+  flag :native_bool math.linear\cglm\glms_ray_(inputTriangle1)
   if: flag
       matches += 1
   ```
@@ -1764,12 +1764,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389)
+- [`math.linear\glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389)
 
   **Форма вызова [`glms_ray_at`](../../docs/core_catalog/bindings/math.lm2#L22389):**
 
   ```lm2
-  math\linear\cglm\glms_ray_at(input_orig input_dir input_t)
+  math.linear\cglm\glms_ray_at(input_orig input_dir input_t)
   ```
 
   **Реализация в заголовке:** [ray.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-80) · [LMX adapter: math.lm2:22381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22381)
@@ -1782,12 +1782,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430)
+- [`math.linear\glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430)
 
   **Форма вызова [`glms_ray_triangle`](../../docs/core_catalog/bindings/math.lm2#L22430):**
 
   ```lm2
-  math\linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
+  math.linear\cglm\glms_ray_triangle(input_origin input_direction input_v0 input_v1 input_v2 input_d)
   ```
 
   **Реализация в заголовке:** [ray.h:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-31) · [LMX adapter: math.lm2:22413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22413)
@@ -1810,7 +1810,7 @@
 | `t1`, `t2` | Выходные параметры ближнего и дальнего пересечения луча со сферой. |
 | `m`, `dest` | Матрица преобразования и назначение для результирующей сферы. |
 
-- [`math\linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574)
+- [`math.linear\ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574)
 
   пересечение лучевой сферы
 
@@ -1819,7 +1819,7 @@
   **Форма вызова [`glm_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21574):**
 
   ```lm2
-  math\linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   <details>
@@ -1844,14 +1844,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643)
+- [`math.linear\sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643)
 
   объединяет две сферы и создает новую
 
   **Форма вызова [`glm_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27643):**
 
   ```lm2
-  math\linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   <details>
@@ -1871,14 +1871,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872)
+- [`math.linear\sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872)
 
   проверить, пересекается ли сфера с точкой
 
   **Форма вызова [`glm_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22872):**
 
   ```lm2
-  math\linear\cglm\sphere_point(input_s input_point)
+  math.linear\cglm\sphere_point(input_s input_point)
   ```
 
   **Реализация в заголовке:** [sphere.h:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-93) · [LMX adapter: math.lm2:22864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22864)
@@ -1891,7 +1891,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680)
+- [`math.linear\sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680)
 
   помощник для получения радиуса сферы
 
@@ -1900,7 +1900,7 @@
   **Форма вызова [`glm_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27680):**
 
   ```lm2
-  math\linear\cglm\sphere_radii(input_s)
+  math.linear\cglm\sphere_radii(input_s)
   ```
 
   **Реализация в заголовке:** [sphere.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-30) · [LMX adapter: math.lm2:27668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27668)
@@ -1913,14 +1913,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654)
+- [`math.linear\sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654)
 
   проверить, пересекаются ли две сферы
 
   **Форма вызова [`glm_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27654):**
 
   ```lm2
-  math\linear\cglm\sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация в заголовке:** [sphere.h:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-81) · [LMX adapter: math.lm2:27647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-27647)
@@ -1933,14 +1933,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848)
+- [`math.linear\sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848)
 
   применить преобразование к сфере, это просто оболочка для glm_mat4_mulv3
 
   **Форма вызова [`glm_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22848):**
 
   ```lm2
-  math\linear\cglm\sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\sphere_transform(input_s input_m input_dest)
   ```
 
   **Реализация в заголовке:** [sphere.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fsphere.h&lang=ru#line-43) · [LMX adapter: math.lm2:22832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22832)
@@ -1953,12 +1953,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589)
+- [`math.linear\glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589)
 
   **Форма вызова [`glmc_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L21589):**
 
   ```lm2
-  math\linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glmc_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **Реализация C:** [ray.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fray.c&lang=ru#line-17)
@@ -1971,12 +1971,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635)
+- [`math.linear\glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635)
 
   **Форма вызова [`glmc_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L27635):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
+  math.linear\cglm\glmc_sphere_merge(input_s1 input_s2 input_dest)
   ```
 
   **Реализация C:** [sphere.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-25)
@@ -1989,12 +1989,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883)
+- [`math.linear\glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883)
 
   **Форма вызова [`glmc_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L22883):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_point(input_s input_point)
+  math.linear\cglm\glmc_sphere_point(input_s input_point)
   ```
 
   <a id="worked-capi_5be135cb6187089f"></a>
@@ -2004,7 +2004,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool math\linear\cglm\glmc_sphere_point(s point)
+  flag :native_bool math.linear\cglm\glmc_sphere_point(s point)
   if: flag
       matches += 1
   ```
@@ -2021,12 +2021,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673)
+- [`math.linear\glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673)
 
   **Форма вызова [`glmc_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L27673):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_radii(input_s)
+  math.linear\cglm\glmc_sphere_radii(input_s)
   ```
 
   **Реализация C:** [sphere.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-13)
@@ -2039,12 +2039,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664)
+- [`math.linear\glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664)
 
   **Форма вызова [`glmc_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L27664):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glmc_sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация C:** [sphere.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-31)
@@ -2057,12 +2057,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840)
+- [`math.linear\glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840)
 
   **Форма вызова [`glmc_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L22840):**
 
   ```lm2
-  math\linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
+  math.linear\cglm\glmc_sphere_transform(input_s input_m input_dest)
   ```
 
   **Реализация C:** [sphere.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Fsrc%2Fsphere.c&lang=ru#line-19)
@@ -2075,12 +2075,12 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451)
+- [`math.linear\glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451)
 
   **Форма вызова [`glms_ray_sphere`](../../docs/core_catalog/bindings/math.lm2#L22451):**
 
   ```lm2
-  math\linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
+  math.linear\cglm\glms_ray_sphere(input_origin input_dir input_s input_t1 input_t2)
   ```
 
   **Реализация в заголовке:** [ray.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fray.h&lang=ru#line-62) · [LMX adapter: math.lm2:22435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-22435)
@@ -2093,14 +2093,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248)
+- [`math.linear\glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248)
 
   объединяет две сферы и создает новую
 
   **Форма вызова [`glms_sphere_merge`](../../docs/core_catalog/bindings/math.lm2#L28248):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_merge(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_merge(input_s1 input_s2)
   ```
 
   <details>
@@ -2120,14 +2120,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281)
+- [`math.linear\glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281)
 
   проверить, пересекается ли сфера с точкой
 
   **Форма вызова [`glms_sphere_point`](../../docs/core_catalog/bindings/math.lm2#L23281):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_point(input_s input_point)
+  math.linear\cglm\glms_sphere_point(input_s input_point)
   ```
 
   **Реализация в заголовке:** [sphere.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-89) · [LMX adapter: math.lm2:23273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23273)
@@ -2140,7 +2140,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270)
+- [`math.linear\glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270)
 
   помощник для получения радиуса сферы
 
@@ -2149,7 +2149,7 @@
   **Форма вызова [`glms_sphere_radii`](../../docs/core_catalog/bindings/math.lm2#L28270):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_radii(input_s)
+  math.linear\cglm\glms_sphere_radii(input_s)
   ```
 
   **Реализация в заголовке:** [sphere.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-32) · [LMX adapter: math.lm2:28263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28263)
@@ -2162,14 +2162,14 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259)
+- [`math.linear\glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259)
 
   проверить, пересекаются ли две сферы
 
   **Форма вызова [`glms_sphere_sphere`](../../docs/core_catalog/bindings/math.lm2#L28259):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_sphere(input_s1 input_s2)
+  math.linear\cglm\glms_sphere_sphere(input_s1 input_s2)
   ```
 
   **Реализация в заголовке:** [sphere.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-77) · [LMX adapter: math.lm2:28252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-28252)
@@ -2182,7 +2182,7 @@
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254)
+- [`math.linear\glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254)
 
   применить преобразование к сфере, это просто оболочка для glm_mat4_mulv3
 
@@ -2191,7 +2191,7 @@
   **Форма вызова [`glms_sphere_transform`](../../docs/core_catalog/bindings/math.lm2#L23254):**
 
   ```lm2
-  math\linear\cglm\glms_sphere_transform(input_s input_m)
+  math.linear\cglm\glms_sphere_transform(input_s input_m)
   ```
 
   **Реализация в заголовке:** [sphere.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fsphere.h&lang=ru#line-45) · [LMX adapter: math.lm2:23245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23245)

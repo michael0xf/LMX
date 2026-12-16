@@ -6,7 +6,7 @@ Program testing — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `code\test`.
+Group: `code.test`.
 
 An assertion compares an observed value with an expectation and records a mismatch. Choose the comparison for the data: numbers, strings, memory and arrays need different checks; a runner combines checks into a test run.
 
@@ -29,7 +29,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 | `assertCondition` | Zero means failure; a nonzero value means success. |
 | `assertDescription`, `varargs` | Message text or format string and extra values. `AssertPass` records success without a condition. |
 
-- [`code\test\SDLTest_Assert`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a163052d2ec9dc)
+- [`code.test\SDLTest_Assert`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_d8a163052d2ec9dc)
 
   Assert that logs and break execution flow on failures.
 
@@ -45,7 +45,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c360ed11dedcd)
+- [`code.test\SDLTest_AssertCheck`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_8d3c360ed11dedcd)
 
   Assert for test cases that logs but does not break execution flow on failures. Updates assertion counters.
 
@@ -63,7 +63,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_878c41950e712463)
+- [`code.test\SDLTest_AssertPass`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_878c41950e712463)
 
   Explicitly pass without checking an assertion condition. Updates assertion counter.
 
@@ -79,7 +79,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487)
+- [`code.test\SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487)
 
   Converts the current assert summary state to a test result.
 
@@ -88,7 +88,7 @@ Assertions distinguish data types, precision and expected relationships; failure
   **Call shape [`SDLTest_AssertSummaryToTestResult`](../../docs/core_catalog/bindings/code.lm2#L3487):**
 
   ```lm2
-  code\test\sdl\SDLTest_AssertSummaryToTestResult()
+  code.test\sdl\SDLTest_AssertSummaryToTestResult()
   ```
 
   <a id="worked-capi_032d2e792e125afa"></a>
@@ -98,7 +98,7 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   ```lm2
   int:
-      observed := code\test\sdl\SDLTest_AssertSummaryToTestResult()
+      observed := code.test\sdl\SDLTest_AssertSummaryToTestResult()
       matches := observed = expected
   ```
 
@@ -121,14 +121,14 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525)
+- [`code.test\SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525)
 
   Logs summary of all assertions (total, pass, fail) since last reset as INFO or ERROR.
 
   **Call shape [`SDLTest_LogAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3525):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogAssertSummary()
+  code.test\sdl\SDLTest_LogAssertSummary()
   ```
 
   <details>
@@ -149,14 +149,14 @@ Assertions distinguish data types, precision and expected relationships; failure
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537)
+- [`code.test\SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537)
 
   Resets the assert summary counters to zero.
 
   **Call shape [`SDLTest_ResetAssertSummary`](../../docs/core_catalog/bindings/code.lm2#L3537):**
 
   ```lm2
-  code\test\sdl\SDLTest_ResetAssertSummary()
+  code.test\sdl\SDLTest_ResetAssertSummary()
   ```
 
   **C implementation:** [SDL_test_assert.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_assert.c&lang=en#line-120)
@@ -185,14 +185,14 @@ Supporting methods display results and information in a test application.
 | `c`, `s`, `text`, `len` | Character or text to draw; `len` bounds the input byte count. |
 | `fmt`, `varargs` | Format string and substituted values. |
 
-- [`code\test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513)
+- [`code.test\SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513)
 
   Cleanup textures used by font drawing functions.
 
   **Call shape [`SDLTest_CleanupTextDrawing`](../../docs/core_catalog/bindings/code.lm2#L3513):**
 
   ```lm2
-  code\test\sdl\SDLTest_CleanupTextDrawing()
+  code.test\sdl\SDLTest_CleanupTextDrawing()
   ```
 
   **C implementation:** [SDL_test_font.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-157)
@@ -205,14 +205,14 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310)
+- [`code.test\SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310)
 
   Draws various window information (position, size, etc.) to the renderer.
 
   **Call shape [`SDLTest_CommonDrawWindowInfo`](../../docs/core_catalog/bindings/code.lm2#L3310):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
+  code.test\sdl\SDLTest_CommonDrawWindowInfo(input_renderer input_window input_usedHeight)
   ```
 
   **C implementation:** [SDL_test_common.c:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-2792)
@@ -225,7 +225,7 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279)
+- [`code.test\SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279)
 
   Draw a string in the currently set font.
 
@@ -234,7 +234,7 @@ Supporting methods display results and information in a test application.
   **Call shape [`SDLTest_DrawCharacter`](../../docs/core_catalog/bindings/code.lm2#L3279):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
+  code.test\sdl\SDLTest_DrawCharacter(input_renderer input_x input_y input_c)
   ```
 
   **C implementation:** [SDL_test_font.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_font.c&lang=en#line-27)
@@ -247,7 +247,7 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296)
+- [`code.test\SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296)
 
   Draw a UTF-8 string in the currently set font.
 
@@ -256,7 +256,7 @@ Supporting methods display results and information in a test application.
   **Call shape [`SDLTest_DrawString`](../../docs/core_catalog/bindings/code.lm2#L3296):**
 
   ```lm2
-  code\test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
+  code.test\sdl\SDLTest_DrawString(input_renderer input_x input_y input_s)
   ```
 
   <a id="worked-capi_052cd529e09f7567"></a>
@@ -266,7 +266,7 @@ Supporting methods display results and information in a test application.
 
   ```lm2
   matches :int 0
-  flag :native_bool code\test\sdl\SDLTest_DrawString(renderer x y s)
+  flag :native_bool code.test\sdl\SDLTest_DrawString(renderer x y s)
   if: flag
       matches += 1
   ```
@@ -290,7 +290,7 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_534eff25bb3d12b2)
+- [`code.test\SDLTest_TextWindowAddText`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_534eff25bb3d12b2)
 
   Add text to a multi-line text output window
 
@@ -319,14 +319,14 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250)
+- [`code.test\SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250)
 
   Add text to a multi-line text output window
 
   **Call shape [`SDLTest_TextWindowAddTextWithLength`](../../docs/core_catalog/bindings/code.lm2#L3250):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
+  code.test\sdl\SDLTest_TextWindowAddTextWithLength(input_textwin input_text input_len)
   ```
 
   <details>
@@ -350,14 +350,14 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640)
+- [`code.test\SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640)
 
   Clear the text in a multi-line text output window
 
   **Call shape [`SDLTest_TextWindowClear`](../../docs/core_catalog/bindings/code.lm2#L3640):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowClear(input_textwin)
+  code.test\sdl\SDLTest_TextWindowClear(input_textwin)
   ```
 
   <details>
@@ -377,7 +377,7 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889)
+- [`code.test\SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889)
 
   Create a multi-line text output window
 
@@ -386,7 +386,7 @@ Supporting methods display results and information in a test application.
   **Call shape [`SDLTest_TextWindowCreate`](../../docs/core_catalog/bindings/code.lm2#L2889):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
+  code.test\sdl\SDLTest_TextWindowCreate(input_x input_y input_w input_h)
   ```
 
   <details>
@@ -406,14 +406,14 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646)
+- [`code.test\SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646)
 
   Free the storage associated with a multi-line text output window
 
   **Call shape [`SDLTest_TextWindowDestroy`](../../docs/core_catalog/bindings/code.lm2#L3646):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDestroy(input_textwin)
+  code.test\sdl\SDLTest_TextWindowDestroy(input_textwin)
   ```
 
   <details>
@@ -433,14 +433,14 @@ Supporting methods display results and information in a test application.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262)
+- [`code.test\SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262)
 
   Display a multi-line text output window
 
   **Call shape [`SDLTest_TextWindowDisplay`](../../docs/core_catalog/bindings/code.lm2#L3262):**
 
   ```lm2
-  code\test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
+  code.test\sdl\SDLTest_TextWindowDisplay(input_textwin input_renderer)
   ```
 
   <details>
@@ -475,7 +475,7 @@ A runner defines the start, execution and completion of a set of checks.
 | `crcContext`, `mdContext`, `inBuf`, `inLen`, `crc32` | CRC32/MD5 state, an `inLen`-byte input chunk and CRC32 output. `Md5Final` writes the digest field of its context. |
 | `fmt`, `varargs`, `priority`, `prefix`, `buffer`, `size`, `length` | Log format/values, message priority, prefix and input buffer. `LogEscapedString` reads `size` bytes; `GenerateRunSeed` takes requested `length`. |
 
-- [`code\test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127)
+- [`code.test\SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127)
 
   Process one common argument.
 
@@ -484,7 +484,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CommonArg`](../../docs/core_catalog/bindings/code.lm2#L3127):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonArg(input_state input_index)
+  code.test\sdl\SDLTest_CommonArg(input_state input_index)
   ```
 
   **C implementation:** [SDL_test_common.c:784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-784)
@@ -497,7 +497,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366)
+- [`code.test\SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366)
 
   Parse command line parameters and create common state.
 
@@ -506,7 +506,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CommonCreateState`](../../docs/core_catalog/bindings/code.lm2#L3366):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
+  code.test\sdl\SDLTest_CommonCreateState(input_argv input_flags)
   ```
 
   **C implementation:** [SDL_test_common.c:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-701)
@@ -519,7 +519,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143)
+- [`code.test\SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143)
 
   Easy argument handling when test app doesn't need any custom args.
 
@@ -528,7 +528,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CommonDefaultArgs`](../../docs/core_catalog/bindings/code.lm2#L3143):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
+  code.test\sdl\SDLTest_CommonDefaultArgs(input_state input_argc input_argv)
   ```
 
   **C implementation:** [SDL_test_common.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-826)
@@ -541,14 +541,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564)
+- [`code.test\SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564)
 
   Free the common state object.
 
   **Call shape [`SDLTest_CommonDestroyState`](../../docs/core_catalog/bindings/code.lm2#L3564):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonDestroyState(input_state)
+  code.test\sdl\SDLTest_CommonDestroyState(input_state)
   ```
 
   <details>
@@ -568,14 +568,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157)
+- [`code.test\SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157)
 
   Common event handler for test windows if you use a standard SDL_main.
 
   **Call shape [`SDLTest_CommonEvent`](../../docs/core_catalog/bindings/code.lm2#L3157):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
+  code.test\sdl\SDLTest_CommonEvent(input_state input_event input_done)
   ```
 
   **C implementation:** [SDL_test_common.c:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-2749)
@@ -588,7 +588,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171)
+- [`code.test\SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171)
 
   Common event handler for test windows if you use SDL_AppEvent.
 
@@ -597,7 +597,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CommonEventMainCallbacks`](../../docs/core_catalog/bindings/code.lm2#L3171):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
+  code.test\sdl\SDLTest_CommonEventMainCallbacks(input_state input_event)
   ```
 
   <details>
@@ -617,7 +617,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555)
+- [`code.test\SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555)
 
   Open test window.
 
@@ -626,7 +626,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CommonInit`](../../docs/core_catalog/bindings/code.lm2#L3555):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonInit(input_state)
+  code.test\sdl\SDLTest_CommonInit(input_state)
   ```
 
   **C implementation:** [SDL_test_common.c:1224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-1224)
@@ -639,14 +639,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113)
+- [`code.test\SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113)
 
   Logs command line usage info.
 
   **Call shape [`SDLTest_CommonLogUsage`](../../docs/core_catalog/bindings/code.lm2#L3113):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
+  code.test\sdl\SDLTest_CommonLogUsage(input_state input_argv0 input_options)
   ```
 
   <details>
@@ -669,14 +669,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570)
+- [`code.test\SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570)
 
   Close test window.
 
   **Call shape [`SDLTest_CommonQuit`](../../docs/core_catalog/bindings/code.lm2#L3570):**
 
   ```lm2
-  code\test\sdl\SDLTest_CommonQuit(input_state)
+  code.test\sdl\SDLTest_CommonQuit(input_state)
   ```
 
   **C implementation:** [SDL_test_common.c:2756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_common.c&lang=en#line-2756)
@@ -689,7 +689,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083)
+- [`code.test\SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083)
 
   Compares 2 memory blocks for equality
 
@@ -698,7 +698,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CompareMemory`](../../docs/core_catalog/bindings/code.lm2#L3083):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
+  code.test\sdl\SDLTest_CompareMemory(input_actual input_size_actual input_reference input_size_reference)
   ```
 
   <details>
@@ -718,7 +718,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327)
+- [`code.test\SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327)
 
   Compares a surface and with reference image data for equality
 
@@ -727,7 +727,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CompareSurfaces`](../../docs/core_catalog/bindings/code.lm2#L3327):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
+  code.test\sdl\SDLTest_CompareSurfaces(input_surface input_referenceSurface input_allowable_error)
   ```
 
   <details>
@@ -747,12 +747,12 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336)
+- [`code.test\SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336)
 
   **Call shape [`SDLTest_CompareSurfacesIgnoreTransparentPixels`](../../docs/core_catalog/bindings/code.lm2#L3336):**
 
   ```lm2
-  code\test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
+  code.test\sdl\SDLTest_CompareSurfacesIgnoreTransparentPixels(input_surface input_referenceSurface input_allowable_error)
   ```
 
   **C implementation:** [SDL_test_compare.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_compare.c&lang=en#line-142)
@@ -765,7 +765,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211)
+- [`code.test\SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211)
 
   calculate a crc32 from a data block
 
@@ -775,7 +775,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_Crc32Calc`](../../docs/core_catalog/bindings/code.lm2#L3211):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
+  code.test\sdl\SDLTest_Crc32Calc(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   <details>
@@ -795,14 +795,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220)
+- [`code.test\SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220)
 
   Include memory block in crc
 
   **Call shape [`SDLTest_Crc32CalcBuffer`](../../docs/core_catalog/bindings/code.lm2#L3220):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcBuffer(input_crcContext input_inBuf input_inLen input_crc32)
   ```
 
   **C implementation:** [SDL_test_crc32.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=en#line-123)
@@ -815,14 +815,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185)
+- [`code.test\SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185)
 
   Finish crc calculation
 
   **Call shape [`SDLTest_Crc32CalcEnd`](../../docs/core_catalog/bindings/code.lm2#L3185):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcEnd(input_crcContext input_crc32)
   ```
 
   **C implementation:** [SDL_test_crc32.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_crc32.c&lang=en#line-105)
@@ -835,14 +835,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193)
+- [`code.test\SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193)
 
   Same routine broken down into three steps
 
   **Call shape [`SDLTest_Crc32CalcStart`](../../docs/core_catalog/bindings/code.lm2#L3193):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
+  code.test\sdl\SDLTest_Crc32CalcStart(input_crcContext input_crc32)
   ```
 
   <details>
@@ -862,7 +862,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582)
+- [`code.test\SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582)
 
   clean up CRC context
 
@@ -872,7 +872,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_Crc32Done`](../../docs/core_catalog/bindings/code.lm2#L3582):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Done(input_crcContext)
+  code.test\sdl\SDLTest_Crc32Done(input_crcContext)
   ```
 
   <a id="worked-capi_b7e4be03eb413e17"></a>
@@ -882,7 +882,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   ```lm2
   matches :int 0
-  flag :native_bool code\test\sdl\SDLTest_Crc32Done(crcContext)
+  flag :native_bool code.test\sdl\SDLTest_Crc32Done(crcContext)
   if: flag
       matches += 1
   ```
@@ -899,7 +899,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589)
+- [`code.test\SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589)
 
   Initialize the CRC context
 
@@ -909,7 +909,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_Crc32Init`](../../docs/core_catalog/bindings/code.lm2#L3589):**
 
   ```lm2
-  code\test\sdl\SDLTest_Crc32Init(input_crcContext)
+  code.test\sdl\SDLTest_Crc32Init(input_crcContext)
   ```
 
   <details>
@@ -932,7 +932,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098)
+- [`code.test\SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098)
 
   Create a new test suite runner, that will execute the given test suites. It will register the harness cli arguments to the common SDL state.
 
@@ -941,7 +941,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_CreateTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3098):**
 
   ```lm2
-  code\test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
+  code.test\sdl\SDLTest_CreateTestSuiteRunner(input_state input_testSuites)
   ```
 
   **C implementation:** [SDL_test_harness.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=en#line-821)
@@ -954,14 +954,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630)
+- [`code.test\SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630)
 
   Destroy a test suite runner. It will unregister the harness cli arguments to the common SDL state.
 
   **Call shape [`SDLTest_DestroyTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3630):**
 
   ```lm2
-  code\test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
+  code.test\sdl\SDLTest_DestroyTestSuiteRunner(input_runner)
   ```
 
   **C implementation:** [SDL_test_harness.c:856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=en#line-856)
@@ -974,7 +974,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621)
+- [`code.test\SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621)
 
   Execute a test suite, using the configured run seed, execution key, filter, etc.
 
@@ -985,7 +985,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_ExecuteTestSuiteRunner`](../../docs/core_catalog/bindings/code.lm2#L3621):**
 
   ```lm2
-  code\test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
+  code.test\sdl\SDLTest_ExecuteTestSuiteRunner(input_runner)
   ```
 
   <details>
@@ -1008,7 +1008,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352)
+- [`code.test\SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352)
 
   Generates a random run seed string for the harness. The generated seed will contain alphanumeric characters (0-9A-Z).
 
@@ -1017,7 +1017,7 @@ A runner defines the start, execution and completion of a set of checks.
   **Call shape [`SDLTest_GenerateRunSeed`](../../docs/core_catalog/bindings/code.lm2#L3352):**
 
   ```lm2
-  code\test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
+  code.test\sdl\SDLTest_GenerateRunSeed(input_buffer input_length)
   ```
 
   **C implementation:** [SDL_test_harness.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_harness.c&lang=en#line-68)
@@ -1030,7 +1030,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87075ec1a955b8e4)
+- [`code.test\SDLTest_Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_87075ec1a955b8e4)
 
   Prints given message with a timestamp in the TEST category and INFO priority.
 
@@ -1046,14 +1046,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519)
+- [`code.test\SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519)
 
   Print a log of any outstanding allocations
 
   **Call shape [`SDLTest_LogAllocations`](../../docs/core_catalog/bindings/code.lm2#L3519):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogAllocations()
+  code.test\sdl\SDLTest_LogAllocations()
   ```
 
   <details>
@@ -1073,7 +1073,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b0fb5171c651842)
+- [`code.test\SDLTest_LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_3b0fb5171c651842)
 
   Prints given message with a timestamp in the TEST category and the ERROR priority.
 
@@ -1089,14 +1089,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065)
+- [`code.test\SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065)
 
   Prints given prefix and buffer. Non-printible characters in the raw data are substituted by printible alternatives.
 
   **Call shape [`SDLTest_LogEscapedString`](../../docs/core_catalog/bindings/code.lm2#L3065):**
 
   ```lm2
-  code\test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
+  code.test\sdl\SDLTest_LogEscapedString(input_prefix input_buffer input_size)
   ```
 
   **C implementation:** [SDL_test_log.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_log.c&lang=en#line-139)
@@ -1109,7 +1109,7 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0125dc42f7663f47)
+- [`code.test\SDLTest_LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_0125dc42f7663f47)
 
   Prints given message with a timestamp in the TEST category and given priority.
 
@@ -1125,14 +1125,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601)
+- [`code.test\SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601)
 
   complete digest computation
 
   **Call shape [`SDLTest_Md5Final`](../../docs/core_catalog/bindings/code.lm2#L3601):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Final(input_mdContext)
+  code.test\sdl\SDLTest_Md5Final(input_mdContext)
   ```
 
   <details>
@@ -1153,14 +1153,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608)
+- [`code.test\SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608)
 
   initialize the context
 
   **Call shape [`SDLTest_Md5Init`](../../docs/core_catalog/bindings/code.lm2#L3608):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Init(input_mdContext)
+  code.test\sdl\SDLTest_Md5Init(input_mdContext)
   ```
 
   <details>
@@ -1181,14 +1181,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236)
+- [`code.test\SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236)
 
   update digest from variable length data
 
   **Call shape [`SDLTest_Md5Update`](../../docs/core_catalog/bindings/code.lm2#L3236):**
 
   ```lm2
-  code\test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
+  code.test\sdl\SDLTest_Md5Update(input_mdContext input_inBuf input_inLen)
   ```
 
   <details>
@@ -1210,14 +1210,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656)
+- [`code.test\SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656)
 
   Print the details of an event.
 
   **Call shape [`SDLTest_PrintEvent`](../../docs/core_catalog/bindings/code.lm2#L3656):**
 
   ```lm2
-  code\test\sdl\SDLTest_PrintEvent(input_event)
+  code.test\sdl\SDLTest_PrintEvent(input_event)
   ```
 
   <details>
@@ -1237,14 +1237,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531)
+- [`code.test\SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531)
 
   Fill allocations with random data
 
   **Call shape [`SDLTest_RandFillAllocations`](../../docs/core_catalog/bindings/code.lm2#L3531):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandFillAllocations()
+  code.test\sdl\SDLTest_RandFillAllocations()
   ```
 
   <details>
@@ -1264,14 +1264,14 @@ A runner defines the start, execution and completion of a set of checks.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543)
+- [`code.test\SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543)
 
   Start tracking SDL memory allocations
 
   **Call shape [`SDLTest_TrackAllocations`](../../docs/core_catalog/bindings/code.lm2#L3543):**
 
   ```lm2
-  code\test\sdl\SDLTest_TrackAllocations()
+  code.test\sdl\SDLTest_TrackAllocations()
   ```
 
   <details>
@@ -1301,14 +1301,14 @@ Generators prepare assertion values and exercise different input cases.
 | `size`, `maxLength` | Exact or maximum generated ASCII-string length. |
 | `min`, `max`, `boundary1`, `boundary2`, `validDomain` | Numeric bounds. `validDomain` selects boundary values inside the interval or adjacent values outside it. |
 
-- [`code\test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874)
+- [`code.test\SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874)
 
   Initializes the fuzzer for a test
 
   **Call shape [`SDLTest_FuzzerInit`](../../docs/core_catalog/bindings/code.lm2#L2874):**
 
   ```lm2
-  code\test\sdl\SDLTest_FuzzerInit(input_execKey)
+  code.test\sdl\SDLTest_FuzzerInit(input_execKey)
   ```
 
   <details>
@@ -1328,7 +1328,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494)
+- [`code.test\SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494)
 
   Get the invocation count for the fuzzer since last ...FuzzerInit.
 
@@ -1337,7 +1337,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_GetFuzzerInvocationCount`](../../docs/core_catalog/bindings/code.lm2#L3494):**
 
   ```lm2
-  code\test\sdl\SDLTest_GetFuzzerInvocationCount()
+  code.test\sdl\SDLTest_GetFuzzerInvocationCount()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-52)
@@ -1350,7 +1350,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505)
+- [`code.test\SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505)
 
   Generates random null-terminated string. The minimum length for the string is 1 character, maximum length for the string is 255 characters and it can contain ASCII characters from 32 to 126.
 
@@ -1359,7 +1359,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomAsciiString`](../../docs/core_catalog/bindings/code.lm2#L3505):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiString()
+  code.test\sdl\SDLTest_RandomAsciiString()
   ```
 
   <details>
@@ -1379,7 +1379,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914)
+- [`code.test\SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914)
 
   Generates random null-terminated string. The length for the string is defined by the size parameter. String can contain ASCII characters from 32 to 126.
 
@@ -1388,7 +1388,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomAsciiStringOfSize`](../../docs/core_catalog/bindings/code.lm2#L2914):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
+  code.test\sdl\SDLTest_RandomAsciiStringOfSize(input_size)
   ```
 
   <a id="worked-capi_95221ea3ce7337ef"></a>
@@ -1397,7 +1397,7 @@ Generators prepare assertion values and exercise different input cases.
   Save the address returned by `SDLTest_RandomAsciiStringOfSize` and check it before accessing the data.
 
   ```lm2
-  address :@char code\test\sdl\SDLTest_RandomAsciiStringOfSize(size)
+  address :@char code.test\sdl\SDLTest_RandomAsciiStringOfSize(size)
   hasAddress :int (address != 0)
   ```
 
@@ -1420,7 +1420,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902)
+- [`code.test\SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902)
 
   Generates random null-terminated string. The maximum length for the string is defined by the maxLength parameter. String can contain ASCII characters from 32 to 126.
 
@@ -1429,7 +1429,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomAsciiStringWithMaximumLength`](../../docs/core_catalog/bindings/code.lm2#L2902):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
+  code.test\sdl\SDLTest_RandomAsciiStringWithMaximumLength(input_maxLength)
   ```
 
   <details>
@@ -1449,14 +1449,14 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456)
+- [`code.test\SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456)
 
   **Result:** a random double.
 
   **Call shape [`SDLTest_RandomDouble`](../../docs/core_catalog/bindings/code.lm2#L3456):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomDouble()
+  code.test\sdl\SDLTest_RandomDouble()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-434)
@@ -1469,14 +1469,14 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471)
+- [`code.test\SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471)
 
   **Result:** a random float.
 
   **Call shape [`SDLTest_RandomFloat`](../../docs/core_catalog/bindings/code.lm2#L3471):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomFloat()
+  code.test\sdl\SDLTest_RandomFloat()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-414)
@@ -1489,7 +1489,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864)
+- [`code.test\SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864)
 
   Returns integer in range [min, max] (inclusive). Min and max values can be negative values. If Max in smaller than min, then the values are swapped. Min and max are the same value, that value will be returned.
 
@@ -1498,7 +1498,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomIntegerInRange`](../../docs/core_catalog/bindings/code.lm2#L2864):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
+  code.test\sdl\SDLTest_RandomIntegerInRange(input_min input_max)
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-131)
@@ -1511,7 +1511,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377)
+- [`code.test\SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377)
 
   Returns a random Sint16
 
@@ -1520,7 +1520,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint16`](../../docs/core_catalog/bindings/code.lm2#L3377):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16()
+  code.test\sdl\SDLTest_RandomSint16()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-78)
@@ -1533,7 +1533,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931)
+- [`code.test\SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931)
 
   Returns a random boundary value for Sint16 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1542,7 +1542,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2931):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1566,7 +1566,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387)
+- [`code.test\SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387)
 
   Returns a random integer
 
@@ -1575,7 +1575,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint32`](../../docs/core_catalog/bindings/code.lm2#L3387):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32()
+  code.test\sdl\SDLTest_RandomSint32()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-92)
@@ -1588,7 +1588,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948)
+- [`code.test\SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948)
 
   Returns a random boundary value for Sint32 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1597,7 +1597,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2948):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1621,7 +1621,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397)
+- [`code.test\SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397)
 
   Returns random Sint64.
 
@@ -1630,7 +1630,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint64`](../../docs/core_catalog/bindings/code.lm2#L3397):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64()
+  code.test\sdl\SDLTest_RandomSint64()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-115)
@@ -1643,7 +1643,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965)
+- [`code.test\SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965)
 
   Returns a random boundary value for Sint64 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1652,7 +1652,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2965):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1676,7 +1676,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407)
+- [`code.test\SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407)
 
   Returns a random Sint8
 
@@ -1685,7 +1685,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint8`](../../docs/core_catalog/bindings/code.lm2#L3407):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8()
+  code.test\sdl\SDLTest_RandomSint8()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-64)
@@ -1698,7 +1698,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982)
+- [`code.test\SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982)
 
   Returns a random boundary value for Sint8 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1707,7 +1707,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomSint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2982):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomSint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1731,7 +1731,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417)
+- [`code.test\SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417)
 
   Returns a random Uint16
 
@@ -1740,7 +1740,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint16`](../../docs/core_catalog/bindings/code.lm2#L3417):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16()
+  code.test\sdl\SDLTest_RandomUint16()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-71)
@@ -1753,7 +1753,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999)
+- [`code.test\SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999)
 
   Returns a random boundary value for Uint16 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1762,7 +1762,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint16BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L2999):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint16BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1786,7 +1786,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427)
+- [`code.test\SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427)
 
   Returns a random positive integer
 
@@ -1795,7 +1795,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint32`](../../docs/core_catalog/bindings/code.lm2#L3427):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32()
+  code.test\sdl\SDLTest_RandomUint32()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-85)
@@ -1808,7 +1808,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016)
+- [`code.test\SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016)
 
   Returns a random boundary value for Uint32 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1817,7 +1817,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint32BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3016):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint32BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1841,7 +1841,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437)
+- [`code.test\SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437)
 
   Returns random Uint64.
 
@@ -1850,7 +1850,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint64`](../../docs/core_catalog/bindings/code.lm2#L3437):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64()
+  code.test\sdl\SDLTest_RandomUint64()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-99)
@@ -1863,7 +1863,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033)
+- [`code.test\SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033)
 
   Returns a random boundary value for Uint64 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1872,7 +1872,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint64BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3033):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint64BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1896,7 +1896,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447)
+- [`code.test\SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447)
 
   Returns a random Uint8
 
@@ -1905,7 +1905,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint8`](../../docs/core_catalog/bindings/code.lm2#L3447):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8()
+  code.test\sdl\SDLTest_RandomUint8()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-57)
@@ -1918,7 +1918,7 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050)
+- [`code.test\SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050)
 
   Returns a random boundary value for Uint8 within the given boundaries. Boundaries are inclusive, see the usage examples below. If validDomain is true, the function will only return valid boundaries, otherwise non-valid boundaries are also possible. If boundary1 > boundary2, the values are swapped
 
@@ -1927,7 +1927,7 @@ Generators prepare assertion values and exercise different input cases.
   **Call shape [`SDLTest_RandomUint8BoundaryValue`](../../docs/core_catalog/bindings/code.lm2#L3050):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
+  code.test\sdl\SDLTest_RandomUint8BoundaryValue(input_boundary1 input_boundary2 input_validDomain)
   ```
 
   <details>
@@ -1951,14 +1951,14 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462)
+- [`code.test\SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462)
 
   **Result:** a random double in range [0.0 - 1.0]
 
   **Call shape [`SDLTest_RandomUnitDouble`](../../docs/core_catalog/bindings/code.lm2#L3462):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUnitDouble()
+  code.test\sdl\SDLTest_RandomUnitDouble()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-429)
@@ -1971,14 +1971,14 @@ Generators prepare assertion values and exercise different input cases.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`code\test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477)
+- [`code.test\SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477)
 
   **Result:** a random float in range [0.0 - 1.0]
 
   **Call shape [`SDLTest_RandomUnitFloat`](../../docs/core_catalog/bindings/code.lm2#L3477):**
 
   ```lm2
-  code\test\sdl\SDLTest_RandomUnitFloat()
+  code.test\sdl\SDLTest_RandomUnitFloat()
   ```
 
   **C implementation:** [SDL_test_fuzzer.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2Ftest%2FSDL_test_fuzzer.c&lang=en#line-409)

@@ -9,10 +9,10 @@ Validate IPv4 mask `255.255.255.255`. All 32 bits are set.
 
 ```lm2
 SingleAddressMask:
-    return: net\lwip\u8_t
+    return: net.lwip\u8_t
     run:
-        mask :net\lwip\u32_t 0xFFFFFFFF
-        return: net\lwip\ip4_addr_netmask_valid(mask)
+        mask :net.lwip\u32_t 0xFFFFFFFF
+        return: net.lwip\ip4_addr_netmask_valid(mask)
 ```
 
 The result 1 indicates a valid mask. No address bits are left free, so it selects a single address.
@@ -67,7 +67,7 @@ err_t acd_add ( struct netif * netif , struct acd * acd , acd_conflict_callback_
 **Call shape [`acd_add`](../net.lm2#L21000):**
 
 ```lm2
-net\lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
+net.lwip\acd_add(input_netif input_acd input_acd_conflict_callback)
 ```
 
 **C implementation:** [acd.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-118)
@@ -98,7 +98,7 @@ void acd_arp_reply ( struct netif * netif , struct etharp_hdr * hdr )
 **Call shape [`acd_arp_reply`](../net.lm2#L21059):**
 
 ```lm2
-net\lwip\acd_arp_reply(input_netif input_hdr)
+net.lwip\acd_arp_reply(input_netif input_hdr)
 ```
 
 **C implementation:** [acd.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-376)
@@ -128,7 +128,7 @@ void acd_netif_ip_addr_changed ( struct netif * netif , const ip_addr_t * old_ad
 **Call shape [`acd_netif_ip_addr_changed`](../net.lm2#L20957):**
 
 ```lm2
-net\lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
+net.lwip\acd_netif_ip_addr_changed(input_netif input_old_addr input_new_addr)
 ```
 
 **C implementation:** [acd.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-525)
@@ -156,7 +156,7 @@ void acd_network_changed_link_down ( struct netif * netif )
 **Call shape [`acd_network_changed_link_down`](../net.lm2#L23816):**
 
 ```lm2
-net\lwip\acd_network_changed_link_down(input_netif)
+net.lwip\acd_network_changed_link_down(input_netif)
 ```
 
 **C implementation:** [acd.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-227)
@@ -185,7 +185,7 @@ void acd_remove ( struct netif * netif , struct acd * acd )
 **Call shape [`acd_remove`](../net.lm2#L20986):**
 
 ```lm2
-net\lwip\acd_remove(input_netif input_acd)
+net.lwip\acd_remove(input_netif input_acd)
 ```
 
 **C implementation:** [acd.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-152)
@@ -217,7 +217,7 @@ err_t acd_start ( struct netif * netif , struct acd * acd , ip4_addr_t ipaddr )
 **Call shape [`acd_start`](../net.lm2#L21014):**
 
 ```lm2
-net\lwip\acd_start(input_netif input_acd input_ipaddr)
+net.lwip\acd_start(input_netif input_acd input_ipaddr)
 ```
 
 **C implementation:** [acd.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-182)
@@ -247,7 +247,7 @@ err_t acd_stop ( struct acd * acd )
 **Call shape [`acd_stop`](../net.lm2#L23544):**
 
 ```lm2
-net\lwip\acd_stop(input_acd)
+net.lwip\acd_stop(input_acd)
 ```
 
 **C implementation:** [acd.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-210)
@@ -275,7 +275,7 @@ void acd_tmr ( void )
 **Call shape [`acd_tmr`](../net.lm2#L23120):**
 
 ```lm2
-net\lwip\acd_tmr()
+net.lwip\acd_tmr()
 ```
 
 **C implementation:** [acd.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Facd.c&lang=en#line-240)
@@ -303,7 +303,7 @@ void altcp_abort ( struct altcp_pcb * conn )
 **Call shape [`altcp_abort`](../net.lm2#L23622):**
 
 ```lm2
-net\lwip\altcp_abort(input_conn)
+net.lwip\altcp_abort(input_conn)
 ```
 
 **C implementation:** [altcp.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-342)
@@ -332,7 +332,7 @@ void altcp_accept ( struct altcp_pcb * conn , altcp_accept_fn accept )
 **Call shape [`altcp_accept`](../net.lm2#L19991):**
 
 ```lm2
-net\lwip\altcp_accept(input_conn input_accept)
+net.lwip\altcp_accept(input_conn input_accept)
 ```
 
 **C implementation:** [altcp.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-225)
@@ -361,7 +361,7 @@ void altcp_arg ( struct altcp_pcb * conn , void * arg )
 **Call shape [`altcp_arg`](../net.lm2#L20117):**
 
 ```lm2
-net\lwip\altcp_arg(input_conn input_arg)
+net.lwip\altcp_arg(input_conn input_arg)
 ```
 
 **C implementation:** [altcp.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-213)
@@ -393,7 +393,7 @@ err_t altcp_bind ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t po
 **Call shape [`altcp_bind`](../net.lm2#L20131):**
 
 ```lm2
-net\lwip\altcp_bind(input_conn input_ipaddr input_port)
+net.lwip\altcp_bind(input_conn input_ipaddr input_port)
 ```
 
 **C implementation:** [altcp.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-303)
@@ -423,7 +423,7 @@ err_t altcp_close ( struct altcp_pcb * conn )
 **Call shape [`altcp_close`](../net.lm2#L23572):**
 
 ```lm2
-net\lwip\altcp_close(input_conn)
+net.lwip\altcp_close(input_conn)
 ```
 
 **C implementation:** [altcp.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-354)
@@ -456,7 +456,7 @@ err_t altcp_connect ( struct altcp_pcb * conn , const ip_addr_t * ipaddr , u16_t
 **Call shape [`altcp_connect`](../net.lm2#L20147):**
 
 ```lm2
-net\lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
+net.lwip\altcp_connect(input_conn input_ipaddr input_port input_connected)
 ```
 
 **C implementation:** [altcp.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-316)
@@ -486,7 +486,7 @@ enum tcp_state altcp_dbg_get_tcp_state ( struct altcp_pcb * conn )
 **Call shape [`altcp_dbg_get_tcp_state`](../net.lm2#L23563):**
 
 ```lm2
-net\lwip\altcp_dbg_get_tcp_state(input_conn)
+net.lwip\altcp_dbg_get_tcp_state(input_conn)
 ```
 
 **C implementation:** [altcp.c:524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-524)
@@ -515,7 +515,7 @@ void altcp_err ( struct altcp_pcb * conn , altcp_err_fn err )
 **Call shape [`altcp_err`](../net.lm2#L20002):**
 
 ```lm2
-net\lwip\altcp_err(input_conn input_err)
+net.lwip\altcp_err(input_conn input_err)
 ```
 
 **C implementation:** [altcp.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-277)
@@ -546,7 +546,7 @@ ip_addr_t * altcp_get_ip ( struct altcp_pcb * conn , int local )
 **Call shape [`altcp_get_ip`](../net.lm2#L20066):**
 
 ```lm2
-net\lwip\altcp_get_ip(input_conn input_local)
+net.lwip\altcp_get_ip(input_conn input_local)
 ```
 
 **C implementation:** [altcp.c:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-487)
@@ -577,7 +577,7 @@ u16_t altcp_get_port ( struct altcp_pcb * conn , int local )
 **Call shape [`altcp_get_port`](../net.lm2#L20077):**
 
 ```lm2
-net\lwip\altcp_get_port(input_conn input_local)
+net.lwip\altcp_get_port(input_conn input_local)
 ```
 
 **C implementation:** [altcp.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-496)
@@ -610,7 +610,7 @@ err_t altcp_get_tcp_addrinfo ( struct altcp_pcb * conn , int local , ip_addr_t *
 **Call shape [`altcp_get_tcp_addrinfo`](../net.lm2#L20106):**
 
 ```lm2
-net\lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
+net.lwip\altcp_get_tcp_addrinfo(input_conn input_local input_addr input_port)
 ```
 
 **C implementation:** [altcp.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-478)
@@ -638,7 +638,7 @@ void altcp_keepalive_disable ( struct altcp_pcb * conn )
 **Call shape [`altcp_keepalive_disable`](../net.lm2#L23627):**
 
 ```lm2
-net\lwip\altcp_keepalive_disable(input_conn)
+net.lwip\altcp_keepalive_disable(input_conn)
 ```
 
 **C implementation:** [altcp.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-506)
@@ -669,7 +669,7 @@ void altcp_keepalive_enable ( struct altcp_pcb * conn , u32_t idle , u32_t intvl
 **Call shape [`altcp_keepalive_enable`](../net.lm2#L20195):**
 
 ```lm2
-net\lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
+net.lwip\altcp_keepalive_enable(input_conn input_idle input_intvl input_count)
 ```
 
 **C implementation:** [altcp.c:514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-514)
@@ -703,7 +703,7 @@ struct altcp_pcb * altcp_listen_with_backlog_and_err ( struct altcp_pcb * conn ,
 **Call shape [`altcp_listen_with_backlog_and_err`](../net.lm2#L20221):**
 
 ```lm2
-net\lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
+net.lwip\altcp_listen_with_backlog_and_err(input_conn input_backlog input_err)
 ```
 
 **C implementation:** [altcp.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-329)
@@ -733,7 +733,7 @@ u16_t altcp_mss ( struct altcp_pcb * conn )
 **Call shape [`altcp_mss`](../net.lm2#L23604):**
 
 ```lm2
-net\lwip\altcp_mss(input_conn)
+net.lwip\altcp_mss(input_conn)
 ```
 
 **C implementation:** [altcp.c:406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-406)
@@ -761,7 +761,7 @@ void altcp_nagle_disable ( struct altcp_pcb * conn )
 **Call shape [`altcp_nagle_disable`](../net.lm2#L23632):**
 
 ```lm2
-net\lwip\altcp_nagle_disable(input_conn)
+net.lwip\altcp_nagle_disable(input_conn)
 ```
 
 **C implementation:** [altcp.c:441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-441)
@@ -791,7 +791,7 @@ int altcp_nagle_disabled ( struct altcp_pcb * conn )
 **Call shape [`altcp_nagle_disabled`](../net.lm2#L23586):**
 
 ```lm2
-net\lwip\altcp_nagle_disabled(input_conn)
+net.lwip\altcp_nagle_disabled(input_conn)
 ```
 
 **C implementation:** [altcp.c:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-457)
@@ -819,7 +819,7 @@ void altcp_nagle_enable ( struct altcp_pcb * conn )
 **Call shape [`altcp_nagle_enable`](../net.lm2#L23637):**
 
 ```lm2
-net\lwip\altcp_nagle_enable(input_conn)
+net.lwip\altcp_nagle_enable(input_conn)
 ```
 
 **C implementation:** [altcp.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-449)
@@ -849,7 +849,7 @@ struct altcp_pcb * altcp_new ( altcp_allocator_t * allocator )
 **Call shape [`altcp_new`](../net.lm2#L23339):**
 
 ```lm2
-net\lwip\altcp_new(input_allocator)
+net.lwip\altcp_new(input_allocator)
 ```
 
 **C implementation:** [altcp.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-174)
@@ -879,7 +879,7 @@ struct altcp_pcb * altcp_new_ip6 ( altcp_allocator_t * allocator )
 **Call shape [`altcp_new_ip6`](../net.lm2#L23344):**
 
 ```lm2
-net\lwip\altcp_new_ip6(input_allocator)
+net.lwip\altcp_new_ip6(input_allocator)
 ```
 
 **C implementation:** [altcp.c:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-164)
@@ -910,7 +910,7 @@ struct altcp_pcb * altcp_new_ip_type ( altcp_allocator_t * allocator , u8_t ip_t
 **Call shape [`altcp_new_ip_type`](../net.lm2#L19666):**
 
 ```lm2
-net\lwip\altcp_new_ip_type(input_allocator input_ip_type)
+net.lwip\altcp_new_ip_type(input_allocator input_ip_type)
 ```
 
 **C implementation:** [altcp.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-189)
@@ -940,7 +940,7 @@ err_t altcp_output ( struct altcp_pcb * conn )
 **Call shape [`altcp_output`](../net.lm2#L23577):**
 
 ```lm2
-net\lwip\altcp_output(input_conn)
+net.lwip\altcp_output(input_conn)
 ```
 
 **C implementation:** [altcp.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-393)
@@ -970,7 +970,7 @@ void altcp_poll ( struct altcp_pcb * conn , altcp_poll_fn poll , u8_t interval )
 **Call shape [`altcp_poll`](../net.lm2#L20015):**
 
 ```lm2
-net\lwip\altcp_poll(input_conn input_poll input_interval)
+net.lwip\altcp_poll(input_conn input_poll input_interval)
 ```
 
 **C implementation:** [altcp.c:261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-261)
@@ -999,7 +999,7 @@ void altcp_recv ( struct altcp_pcb * conn , altcp_recv_fn recv )
 **Call shape [`altcp_recv`](../net.lm2#L20026):**
 
 ```lm2
-net\lwip\altcp_recv(input_conn input_recv)
+net.lwip\altcp_recv(input_conn input_recv)
 ```
 
 **C implementation:** [altcp.c:237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-237)
@@ -1028,7 +1028,7 @@ void altcp_recved ( struct altcp_pcb * conn , u16_t len )
 **Call shape [`altcp_recved`](../net.lm2#L20182):**
 
 ```lm2
-net\lwip\altcp_recved(input_conn input_len)
+net.lwip\altcp_recved(input_conn input_len)
 ```
 
 **C implementation:** [altcp.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-291)
@@ -1057,7 +1057,7 @@ void altcp_sent ( struct altcp_pcb * conn , altcp_sent_fn sent )
 **Call shape [`altcp_sent`](../net.lm2#L20037):**
 
 ```lm2
-net\lwip\altcp_sent(input_conn input_sent)
+net.lwip\altcp_sent(input_conn input_sent)
 ```
 
 **C implementation:** [altcp.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-249)
@@ -1086,7 +1086,7 @@ void altcp_setprio ( struct altcp_pcb * conn , u8_t prio )
 **Call shape [`altcp_setprio`](../net.lm2#L20206):**
 
 ```lm2
-net\lwip\altcp_setprio(input_conn input_prio)
+net.lwip\altcp_setprio(input_conn input_prio)
 ```
 
 **C implementation:** [altcp.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-470)
@@ -1118,7 +1118,7 @@ err_t altcp_shutdown ( struct altcp_pcb * conn , int shut_rx , int shut_tx )
 **Call shape [`altcp_shutdown`](../net.lm2#L20090):**
 
 ```lm2
-net\lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
+net.lwip\altcp_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 **C implementation:** [altcp.c:367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-367)
@@ -1148,7 +1148,7 @@ u16_t altcp_sndbuf ( struct altcp_pcb * conn )
 **Call shape [`altcp_sndbuf`](../net.lm2#L23609):**
 
 ```lm2
-net\lwip\altcp_sndbuf(input_conn)
+net.lwip\altcp_sndbuf(input_conn)
 ```
 
 **C implementation:** [altcp.c:419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-419)
@@ -1178,7 +1178,7 @@ u16_t altcp_sndqueuelen ( struct altcp_pcb * conn )
 **Call shape [`altcp_sndqueuelen`](../net.lm2#L23614):**
 
 ```lm2
-net\lwip\altcp_sndqueuelen(input_conn)
+net.lwip\altcp_sndqueuelen(input_conn)
 ```
 
 <a id="worked-capi_bad06242905a6e43"></a>
@@ -1188,10 +1188,10 @@ Collect the inputs of `altcp_sndqueuelen` in one method description.
 
 ```lm2
 ReadAltcpSndqueuelen:
-    conn :@net\lwip\struct_altcp_pcb
-    return: net\lwip\u16_t
+    conn :@net.lwip\struct_altcp_pcb
+    return: net.lwip\u16_t
     run:
-        return: net\lwip\altcp_sndqueuelen(conn)
+        return: net.lwip\altcp_sndqueuelen(conn)
 ```
 
 Calling `run` yields a `u16_t` value that another method of the same input type can receive.
@@ -1226,7 +1226,7 @@ struct altcp_pcb * altcp_tcp_alloc ( void * arg , u8_t ip_type )
 **Call shape [`altcp_tcp_alloc`](../net.lm2#L19646):**
 
 ```lm2
-net\lwip\altcp_tcp_alloc(input_arg input_ip_type)
+net.lwip\altcp_tcp_alloc(input_arg input_ip_type)
 ```
 
 <details>
@@ -1263,7 +1263,7 @@ struct altcp_pcb * altcp_tcp_new_ip_type ( u8_t ip_type )
 **Call shape [`altcp_tcp_new_ip_type`](../net.lm2#L24397):**
 
 ```lm2
-net\lwip\altcp_tcp_new_ip_type(input_ip_type)
+net.lwip\altcp_tcp_new_ip_type(input_ip_type)
 ```
 
 **C implementation:** [altcp_tcp.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-195)
@@ -1293,7 +1293,7 @@ struct altcp_pcb * altcp_tcp_wrap ( struct tcp_pcb * tpcb )
 **Call shape [`altcp_tcp_wrap`](../net.lm2#L24127):**
 
 ```lm2
-net\lwip\altcp_tcp_wrap(input_tpcb)
+net.lwip\altcp_tcp_wrap(input_tpcb)
 ```
 
 **C implementation:** [altcp_tcp.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_tcp.c&lang=en#line-225)
@@ -1326,7 +1326,7 @@ struct altcp_pcb * altcp_tls_alloc ( void * arg , u8_t ip_type )
 **Call shape [`altcp_tls_alloc`](../net.lm2#L19653):**
 
 ```lm2
-net\lwip\altcp_tls_alloc(input_arg input_ip_type)
+net.lwip\altcp_tls_alloc(input_arg input_ip_type)
 ```
 
 <details>
@@ -1370,7 +1370,7 @@ err_t altcp_tls_config_server_add_privkey_cert ( struct altcp_tls_config * confi
 **Call shape [`altcp_tls_config_server_add_privkey_cert`](../net.lm2#L20258):**
 
 ```lm2
-net\lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+net.lwip\altcp_tls_config_server_add_privkey_cert(input_config input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Source: [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239) · [altcp_tls.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-78) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239) · [altcp_tls.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-75) · [LMX adapter: net.lm2:20239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20239)
@@ -1399,7 +1399,7 @@ int altcp_tls_configure_alpn_protocols ( struct altcp_tls_config * conf , const 
 **Call shape [`altcp_tls_configure_alpn_protocols`](../net.lm2#L20234):**
 
 ```lm2
-net\lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
+net.lwip\altcp_tls_configure_alpn_protocols(input_conf input_protos)
 ```
 
 Source: [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226) · [altcp_tls.h:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-111) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226) · [altcp_tls.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-104) · [LMX adapter: net.lm2:20226](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20226)
@@ -1427,7 +1427,7 @@ void * altcp_tls_context ( struct altcp_pcb * conn )
 **Call shape [`altcp_tls_context`](../net.lm2#L23595):**
 
 ```lm2
-net\lwip\altcp_tls_context(input_conn)
+net.lwip\altcp_tls_context(input_conn)
 ```
 
 Source: [altcp_tls.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-147) · [LMX adapter: net.lm2:23590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590) · [altcp_tls.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-151) · [LMX adapter: net.lm2:23590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23590)
@@ -1456,7 +1456,7 @@ struct altcp_tls_config * altcp_tls_create_config_client ( const u8_t * cert , s
 **Call shape [`altcp_tls_create_config_client`](../net.lm2#L19921):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client(input_cert input_cert_len)
+net.lwip\altcp_tls_create_config_client(input_cert input_cert_len)
 ```
 
 Source: [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913) · [altcp_tls.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-95) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913) · [altcp_tls.h:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-92) · [LMX adapter: net.lm2:19913](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19913)
@@ -1491,7 +1491,7 @@ struct altcp_tls_config * altcp_tls_create_config_client_2wayauth ( const u8_t *
 **Call shape [`altcp_tls_create_config_client_2wayauth`](../net.lm2#L19947):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+net.lwip\altcp_tls_create_config_client_2wayauth(input_ca input_ca_len input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Source: [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926) · [altcp_tls.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-100) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926) · [altcp_tls.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-97) · [LMX adapter: net.lm2:19926](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19926)
@@ -1519,7 +1519,7 @@ struct altcp_tls_config * altcp_tls_create_config_server ( u8_t cert_count )
 **Call shape [`altcp_tls_create_config_server`](../net.lm2#L24368):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server(input_cert_count)
+net.lwip\altcp_tls_create_config_server(input_cert_count)
 ```
 
 Source: [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363) · [altcp_tls.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-73) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363) · [altcp_tls.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-70) · [LMX adapter: net.lm2:24363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24363)
@@ -1554,7 +1554,7 @@ struct altcp_tls_config * altcp_tls_create_config_server_privkey_cert ( const u8
 **Call shape [`altcp_tls_create_config_server_privkey_cert`](../net.lm2#L19969):**
 
 ```lm2
-net\lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
+net.lwip\altcp_tls_create_config_server_privkey_cert(input_privkey input_privkey_len input_privkey_pass input_privkey_pass_len input_cert input_cert_len)
 ```
 
 Source: [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952) · [altcp_tls.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-88) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952) · [altcp_tls.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-83) · [LMX adapter: net.lm2:19952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19952)
@@ -1580,7 +1580,7 @@ void altcp_tls_free_config ( struct altcp_tls_config * conf )
 **Call shape [`altcp_tls_free_config`](../net.lm2#L23647):**
 
 ```lm2
-net\lwip\altcp_tls_free_config(input_conf)
+net.lwip\altcp_tls_free_config(input_conf)
 ```
 
 Source: [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642) · [altcp_tls.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-116) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642) · [altcp_tls.h:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-113) · [LMX adapter: net.lm2:23642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23642)
@@ -1604,7 +1604,7 @@ void altcp_tls_free_entropy ( void )
 **Call shape [`altcp_tls_free_entropy`](../net.lm2#L23125):**
 
 ```lm2
-net\lwip\altcp_tls_free_entropy()
+net.lwip\altcp_tls_free_entropy()
 ```
 
 Source: [altcp_tls.h:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-118) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115) · [altcp_tls.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-127) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -1630,7 +1630,7 @@ void altcp_tls_free_session ( struct altcp_tls_session * dest )
 **Call shape [`altcp_tls_free_session`](../net.lm2#L23657):**
 
 ```lm2
-net\lwip\altcp_tls_free_session(input_dest)
+net.lwip\altcp_tls_free_session(input_dest)
 ```
 
 Source: [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-188) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-184) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
@@ -1659,7 +1659,7 @@ err_t altcp_tls_get_session ( struct altcp_pcb * conn , struct altcp_tls_session
 **Call shape [`altcp_tls_get_session`](../net.lm2#L20160):**
 
 ```lm2
-net\lwip\altcp_tls_get_session(input_conn input_dest)
+net.lwip\altcp_tls_get_session(input_conn input_dest)
 ```
 
 Source: [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152) · [altcp_tls.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-175) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152) · [altcp_tls.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-170) · [LMX adapter: net.lm2:20152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20152)
@@ -1685,7 +1685,7 @@ void altcp_tls_init_session ( struct altcp_tls_session * dest )
 **Call shape [`altcp_tls_init_session`](../net.lm2#L23663):**
 
 ```lm2
-net\lwip\altcp_tls_init_session(input_dest)
+net.lwip\altcp_tls_init_session(input_dest)
 ```
 
 Source: [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-168) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652) · [altcp_tls.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-164) · [LMX adapter: net.lm2:23652](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23652)
@@ -1716,7 +1716,7 @@ struct altcp_pcb * altcp_tls_new ( struct altcp_tls_config * config , u8_t ip_ty
 **Call shape [`altcp_tls_new`](../net.lm2#L20286):**
 
 ```lm2
-net\lwip\altcp_tls_new(input_config input_ip_type)
+net.lwip\altcp_tls_new(input_config input_ip_type)
 ```
 
 **C implementation:** [altcp_alloc.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp_alloc.c&lang=en#line-61)
@@ -1747,7 +1747,7 @@ err_t altcp_tls_set_session ( struct altcp_pcb * conn , struct altcp_tls_session
 **Call shape [`altcp_tls_set_session`](../net.lm2#L20171):**
 
 ```lm2
-net\lwip\altcp_tls_set_session(input_conn input_from)
+net.lwip\altcp_tls_set_session(input_conn input_from)
 ```
 
 Source: [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164) · [altcp_tls.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-182) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164) · [altcp_tls.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-177) · [LMX adapter: net.lm2:20164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20164)
@@ -1776,7 +1776,7 @@ struct altcp_pcb * altcp_tls_wrap ( struct altcp_tls_config * config , struct al
 **Call shape [`altcp_tls_wrap`](../net.lm2#L20272):**
 
 ```lm2
-net\lwip\altcp_tls_wrap(input_config input_inner_pcb)
+net.lwip\altcp_tls_wrap(input_config input_inner_pcb)
 ```
 
 Source: [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263) · [altcp_tls.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-132) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263) · [altcp_tls.h:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Faltcp_tls.h&lang=en#line-129) · [LMX adapter: net.lm2:20263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20263)
@@ -1807,7 +1807,7 @@ err_t altcp_write ( struct altcp_pcb * conn , const void * dataptr , u16_t len ,
 **Call shape [`altcp_write`](../net.lm2#L20054):**
 
 ```lm2
-net\lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
+net.lwip\altcp_write(input_conn input_dataptr input_len input_apiflags)
 ```
 
 **C implementation:** [altcp.c:380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Faltcp.c&lang=en#line-380)
@@ -1840,7 +1840,7 @@ u8_t autoip_accept_packet ( struct netif * netif , const ip4_addr_t * addr )
 **Call shape [`autoip_accept_packet`](../net.lm2#L20688):**
 
 ```lm2
-net\lwip\autoip_accept_packet(input_netif input_addr)
+net.lwip\autoip_accept_packet(input_netif input_addr)
 ```
 
 **C implementation:** [autoip.c:372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-372)
@@ -1870,7 +1870,7 @@ void autoip_network_changed_link_down ( struct netif * netif )
 **Call shape [`autoip_network_changed_link_down`](../net.lm2#L23822):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_down(input_netif)
+net.lwip\autoip_network_changed_link_down(input_netif)
 ```
 
 <details>
@@ -1909,7 +1909,7 @@ void autoip_network_changed_link_up ( struct netif * netif )
 **Call shape [`autoip_network_changed_link_up`](../net.lm2#L23828):**
 
 ```lm2
-net\lwip\autoip_network_changed_link_up(input_netif)
+net.lwip\autoip_network_changed_link_up(input_netif)
 ```
 
 <details>
@@ -1945,7 +1945,7 @@ void autoip_remove_struct ( struct netif * netif )
 **Call shape [`autoip_remove_struct`](../net.lm2#L23833):**
 
 ```lm2
-net\lwip\autoip_remove_struct(input_netif)
+net.lwip\autoip_remove_struct(input_netif)
 ```
 
 **C implementation:** [autoip.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-119)
@@ -1974,7 +1974,7 @@ void autoip_set_struct ( struct netif * netif , struct autoip * autoip )
 **Call shape [`autoip_set_struct`](../net.lm2#L21025):**
 
 ```lm2
-net\lwip\autoip_set_struct(input_netif input_autoip)
+net.lwip\autoip_set_struct(input_netif input_autoip)
 ```
 
 **C implementation:** [autoip.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-98)
@@ -2004,7 +2004,7 @@ err_t autoip_start ( struct netif * netif )
 **Call shape [`autoip_start`](../net.lm2#L23748):**
 
 ```lm2
-net\lwip\autoip_start(input_netif)
+net.lwip\autoip_start(input_netif)
 ```
 
 **C implementation:** [autoip.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-244)
@@ -2034,7 +2034,7 @@ err_t autoip_stop ( struct netif * netif )
 **Call shape [`autoip_stop`](../net.lm2#L23753):**
 
 ```lm2
-net\lwip\autoip_stop(input_netif)
+net.lwip\autoip_stop(input_netif)
 ```
 
 **C implementation:** [autoip.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-341)
@@ -2067,7 +2067,7 @@ u8_t autoip_supplied_address ( struct netif * netif )
 **Call shape [`autoip_supplied_address`](../net.lm2#L23808):**
 
 ```lm2
-net\lwip\autoip_supplied_address(input_netif)
+net.lwip\autoip_supplied_address(input_netif)
 ```
 
 **C implementation:** [autoip.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fautoip.c&lang=en#line-363)
@@ -2097,7 +2097,7 @@ void dhcp6_cleanup ( struct netif * netif )
 **Call shape [`dhcp6_cleanup`](../net.lm2#L23839):**
 
 ```lm2
-net\lwip\dhcp6_cleanup(input_netif)
+net.lwip\dhcp6_cleanup(input_netif)
 ```
 
 **C implementation:** [dhcp6.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-206)
@@ -2125,7 +2125,7 @@ void dhcp6_disable ( struct netif * netif )
 **Call shape [`dhcp6_disable`](../net.lm2#L23844):**
 
 ```lm2
-net\lwip\dhcp6_disable(input_netif)
+net.lwip\dhcp6_disable(input_netif)
 ```
 
 **C implementation:** [dhcp6.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-346)
@@ -2155,7 +2155,7 @@ err_t dhcp6_enable_stateful ( struct netif * netif )
 **Call shape [`dhcp6_enable_stateful`](../net.lm2#L23758):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateful(input_netif)
+net.lwip\dhcp6_enable_stateful(input_netif)
 ```
 
 **C implementation:** [dhcp6.c:299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-299)
@@ -2185,7 +2185,7 @@ err_t dhcp6_enable_stateless ( struct netif * netif )
 **Call shape [`dhcp6_enable_stateless`](../net.lm2#L23763):**
 
 ```lm2
-net\lwip\dhcp6_enable_stateless(input_netif)
+net.lwip\dhcp6_enable_stateless(input_netif)
 ```
 
 **C implementation:** [dhcp6.c:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-316)
@@ -2217,7 +2217,7 @@ void dhcp6_nd6_ra_trigger ( struct netif * netif , u8_t managed_addr_config , u8
 **Call shape [`dhcp6_nd6_ra_trigger`](../net.lm2#L21212):**
 
 ```lm2
-net\lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
+net.lwip\dhcp6_nd6_ra_trigger(input_netif input_managed_addr_config input_other_config)
 ```
 
 **C implementation:** [dhcp6.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-586)
@@ -2248,7 +2248,7 @@ extern void dhcp6_set_ntp_servers ( u8_t num_ntp_servers , const ip_addr_t * ntp
 **Call shape [`dhcp6_set_ntp_servers`](../net.lm2#L22965):**
 
 ```lm2
-net\lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+net.lwip\dhcp6_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Source: [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957) · [dhcp6.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-93) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957) · [dhcp6.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp6.h&lang=en#line-90) · [LMX adapter: net.lm2:22957](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22957)
@@ -2275,7 +2275,7 @@ void dhcp6_set_struct ( struct netif * netif , struct dhcp6 * dhcp6 )
 **Call shape [`dhcp6_set_struct`](../net.lm2#L21047):**
 
 ```lm2
-net\lwip\dhcp6_set_struct(input_netif input_dhcp6)
+net.lwip\dhcp6_set_struct(input_netif input_dhcp6)
 ```
 
 **C implementation:** [dhcp6.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fdhcp6.c&lang=en#line-185)
@@ -2303,7 +2303,7 @@ void dhcp6_tmr ( void )
 **Call shape [`dhcp6_tmr`](../net.lm2#L23131):**
 
 ```lm2
-net\lwip\dhcp6_tmr()
+net.lwip\dhcp6_tmr()
 ```
 
 <details>
@@ -2341,7 +2341,7 @@ void dhcp_cleanup ( struct netif * netif )
 **Call shape [`dhcp_cleanup`](../net.lm2#L23850):**
 
 ```lm2
-net\lwip\dhcp_cleanup(input_netif)
+net.lwip\dhcp_cleanup(input_netif)
 ```
 
 **C implementation:** [dhcp.c:778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-778)
@@ -2369,7 +2369,7 @@ void dhcp_coarse_tmr ( void )
 **Call shape [`dhcp_coarse_tmr`](../net.lm2#L23137):**
 
 ```lm2
-net\lwip\dhcp_coarse_tmr()
+net.lwip\dhcp_coarse_tmr()
 ```
 
 <details>
@@ -2405,7 +2405,7 @@ void dhcp_fine_tmr ( void )
 **Call shape [`dhcp_fine_tmr`](../net.lm2#L23143):**
 
 ```lm2
-net\lwip\dhcp_fine_tmr()
+net.lwip\dhcp_fine_tmr()
 ```
 
 <details>
@@ -2444,7 +2444,7 @@ void dhcp_inform ( struct netif * netif )
 **Call shape [`dhcp_inform`](../net.lm2#L23855):**
 
 ```lm2
-net\lwip\dhcp_inform(input_netif)
+net.lwip\dhcp_inform(input_netif)
 ```
 
 **C implementation:** [dhcp.c:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-895)
@@ -2474,7 +2474,7 @@ void dhcp_network_changed_link_up ( struct netif * netif )
 **Call shape [`dhcp_network_changed_link_up`](../net.lm2#L23861):**
 
 ```lm2
-net\lwip\dhcp_network_changed_link_up(input_netif)
+net.lwip\dhcp_network_changed_link_up(input_netif)
 ```
 
 <details>
@@ -2512,7 +2512,7 @@ err_t dhcp_release ( struct netif * netif )
 **Call shape [`dhcp_release`](../net.lm2#L23768):**
 
 ```lm2
-net\lwip\dhcp_release(input_netif)
+net.lwip\dhcp_release(input_netif)
 ```
 
 **C implementation:** [dhcp.c:1401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1401)
@@ -2540,7 +2540,7 @@ void dhcp_release_and_stop ( struct netif * netif )
 **Call shape [`dhcp_release_and_stop`](../net.lm2#L23866):**
 
 ```lm2
-net\lwip\dhcp_release_and_stop(input_netif)
+net.lwip\dhcp_release_and_stop(input_netif)
 ```
 
 **C implementation:** [dhcp.c:1326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1326)
@@ -2570,7 +2570,7 @@ err_t dhcp_renew ( struct netif * netif )
 **Call shape [`dhcp_renew`](../net.lm2#L23773):**
 
 ```lm2
-net\lwip\dhcp_renew(input_netif)
+net.lwip\dhcp_renew(input_netif)
 ```
 
 **C implementation:** [dhcp.c:1158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1158)
@@ -2601,7 +2601,7 @@ extern void dhcp_set_ntp_servers ( u8_t num_ntp_servers , const ip4_addr_t * ntp
 **Call shape [`dhcp_set_ntp_servers`](../net.lm2#L22952):**
 
 ```lm2
-net\lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
+net.lwip\dhcp_set_ntp_servers(input_num_ntp_servers input_ntp_server_addrs)
 ```
 
 Source: [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944) · [dhcp.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-144) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944) · [dhcp.h:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fdhcp.h&lang=en#line-141) · [LMX adapter: net.lm2:22944](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22944)
@@ -2628,7 +2628,7 @@ void dhcp_set_struct ( struct netif * netif , struct dhcp * dhcp )
 **Call shape [`dhcp_set_struct`](../net.lm2#L21036):**
 
 ```lm2
-net\lwip\dhcp_set_struct(input_netif input_dhcp)
+net.lwip\dhcp_set_struct(input_netif input_dhcp)
 ```
 
 **C implementation:** [dhcp.c:757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-757)
@@ -2660,7 +2660,7 @@ err_t dhcp_start ( struct netif * netif )
 **Call shape [`dhcp_start`](../net.lm2#L23779):**
 
 ```lm2
-net\lwip\dhcp_start(input_netif)
+net.lwip\dhcp_start(input_netif)
 ```
 
 <a id="worked-capi_6894b861e4d9b024"></a>
@@ -2669,7 +2669,7 @@ net\lwip\dhcp_start(input_netif)
 Call `dhcp_start` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\lwip\err_t net\lwip\dhcp_start(netif)
+observed :net.lwip\err_t net.lwip\dhcp_start(netif)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2700,7 +2700,7 @@ void dhcp_stop ( struct netif * netif )
 **Call shape [`dhcp_stop`](../net.lm2#L23871):**
 
 ```lm2
-net\lwip\dhcp_stop(input_netif)
+net.lwip\dhcp_stop(input_netif)
 ```
 
 **C implementation:** [dhcp.c:1413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-1413)
@@ -2733,7 +2733,7 @@ u8_t dhcp_supplied_address ( const struct netif * netif )
 **Call shape [`dhcp_supplied_address`](../net.lm2#L23513):**
 
 ```lm2
-net\lwip\dhcp_supplied_address(input_netif)
+net.lwip\dhcp_supplied_address(input_netif)
 ```
 
 **C implementation:** [dhcp.c:2000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fdhcp.c&lang=en#line-2000)
@@ -2766,7 +2766,7 @@ err_t dns_gethostbyname ( const char * hostname , ip_addr_t * addr , dns_found_c
 **Call shape [`dns_gethostbyname`](../net.lm2#L19029):**
 
 ```lm2
-net\lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
+net.lwip\dns_gethostbyname(input_hostname input_addr input_found input_callback_arg)
 ```
 
 **C implementation:** [dns.c:1549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1549)
@@ -2800,7 +2800,7 @@ err_t dns_gethostbyname_addrtype ( const char * hostname , ip_addr_t * addr , dn
 **Call shape [`dns_gethostbyname_addrtype`](../net.lm2#L19051):**
 
 ```lm2
-net\lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
+net.lwip\dns_gethostbyname_addrtype(input_hostname input_addr input_found input_callback_arg input_dns_addrtype)
 ```
 
 **C implementation:** [dns.c:1570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-1570)
@@ -2831,7 +2831,7 @@ server has not been configured.
 **Call shape [`dns_getserver`](../net.lm2#L24407):**
 
 ```lm2
-net\lwip\dns_getserver(input_numdns)
+net.lwip\dns_getserver(input_numdns)
 ```
 
 <a id="worked-capi_4e688b14f5cd2869"></a>
@@ -2840,7 +2840,7 @@ net\lwip\dns_getserver(input_numdns)
 Save the address returned by `dns_getserver` and check it before accessing the data.
 
 ```lm2
-const: address :@net\lwip\ip_addr_t net\lwip\dns_getserver(numdns)
+const: address :@net.lwip\ip_addr_t net.lwip\dns_getserver(numdns)
 hasAddress :int (address != 0)
 ```
 
@@ -2871,7 +2871,7 @@ void dns_init ( void )
 **Call shape [`dns_init`](../net.lm2#L23149):**
 
 ```lm2
-net\lwip\dns_init()
+net.lwip\dns_init()
 ```
 
 **C implementation:** [dns.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-315)
@@ -2902,7 +2902,7 @@ err_t dns_local_addhost ( const char * hostname , const ip_addr_t * addr )
 **Call shape [`dns_local_addhost`](../net.lm2#L18943):**
 
 ```lm2
-net\lwip\dns_local_addhost(input_hostname input_addr)
+net.lwip\dns_local_addhost(input_hostname input_addr)
 ```
 
 **C implementation:** [dns.c:577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-577)
@@ -2933,7 +2933,7 @@ size_t dns_local_iterate ( dns_found_callback iterator_fn , void * iterator_arg 
 **Call shape [`dns_local_iterate`](../net.lm2#L19156):**
 
 ```lm2
-net\lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
+net.lwip\dns_local_iterate(input_iterator_fn input_iterator_arg)
 ```
 
 **C implementation:** [dns.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-440)
@@ -2965,7 +2965,7 @@ err_t dns_local_lookup ( const char * hostname , ip_addr_t * addr , u8_t dns_add
 **Call shape [`dns_local_lookup`](../net.lm2#L19068):**
 
 ```lm2
-net\lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
+net.lwip\dns_local_lookup(input_hostname input_addr input_dns_addrtype)
 ```
 
 **C implementation:** [dns.c:477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-477)
@@ -2996,7 +2996,7 @@ int dns_local_removehost ( const char * hostname , const ip_addr_t * addr )
 **Call shape [`dns_local_removehost`](../net.lm2#L18955):**
 
 ```lm2
-net\lwip\dns_local_removehost(input_hostname input_addr)
+net.lwip\dns_local_removehost(input_hostname input_addr)
 ```
 
 **C implementation:** [dns.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-541)
@@ -3025,7 +3025,7 @@ void dns_setserver ( u8_t numdns , const ip_addr_t * dnsserver )
 **Call shape [`dns_setserver`](../net.lm2#L22975):**
 
 ```lm2
-net\lwip\dns_setserver(input_numdns input_dnsserver)
+net.lwip\dns_setserver(input_numdns input_dnsserver)
 ```
 
 **C implementation:** [dns.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-361)
@@ -3053,7 +3053,7 @@ void dns_tmr ( void )
 **Call shape [`dns_tmr`](../net.lm2#L23156):**
 
 ```lm2
-net\lwip\dns_tmr()
+net.lwip\dns_tmr()
 ```
 
 **C implementation:** [dns.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdns.c&lang=en#line-395)
@@ -3083,7 +3083,7 @@ int err_to_errno ( err_t err )
 **Call shape [`err_to_errno`](../net.lm2#L18777):**
 
 ```lm2
-net\lwip\err_to_errno(input_err)
+net.lwip\err_to_errno(input_err)
 ```
 
 Source: [err.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-110) · [LMX adapter: net.lm2:18772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18772)
@@ -3116,7 +3116,7 @@ any other err_t on failure
 **Call shape [`etharp_acd_announce`](../net.lm2#L20731):**
 
 ```lm2
-net\lwip\etharp_acd_announce(input_netif input_ipaddr)
+net.lwip\etharp_acd_announce(input_netif input_ipaddr)
 ```
 
 **C implementation:** [etharp.c:1243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1243)
@@ -3151,7 +3151,7 @@ any other err_t on failure
 **Call shape [`etharp_acd_probe`](../net.lm2#L20740):**
 
 ```lm2
-net\lwip\etharp_acd_probe(input_netif input_ipaddr)
+net.lwip\etharp_acd_probe(input_netif input_ipaddr)
 ```
 
 **C implementation:** [etharp.c:1225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1225)
@@ -3184,7 +3184,7 @@ err_t etharp_add_static_entry ( const ip4_addr_t * ipaddr , struct eth_addr * et
 **Call shape [`etharp_add_static_entry`](../net.lm2#L19723):**
 
 ```lm2
-net\lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
+net.lwip\etharp_add_static_entry(input_ipaddr input_ethaddr)
 ```
 
 **C implementation:** [etharp.c:504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-504)
@@ -3214,7 +3214,7 @@ void etharp_cleanup_netif ( struct netif * netif )
 **Call shape [`etharp_cleanup_netif`](../net.lm2#L23879):**
 
 ```lm2
-net\lwip\etharp_cleanup_netif(input_netif)
+net.lwip\etharp_cleanup_netif(input_netif)
 ```
 
 <details>
@@ -3256,7 +3256,7 @@ ssize_t etharp_find_addr ( struct netif * netif , const ip4_addr_t * ipaddr , st
 **Call shape [`etharp_find_addr`](../net.lm2#L20852):**
 
 ```lm2
-net\lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
+net.lwip\etharp_find_addr(input_netif input_ipaddr input_eth_ret input_ip_ret)
 ```
 
 <details>
@@ -3298,7 +3298,7 @@ int etharp_get_entry ( size_t i , ip4_addr_t * * ipaddr , struct netif * * netif
 **Call shape [`etharp_get_entry`](../net.lm2#L22791):**
 
 ```lm2
-net\lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
+net.lwip\etharp_get_entry(input_i input_ipaddr input_netif input_eth_ret)
 ```
 
 **C implementation:** [etharp.c:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-613)
@@ -3329,7 +3329,7 @@ void etharp_input ( struct pbuf * p , struct netif * netif )
 **Call shape [`etharp_input`](../net.lm2#L21692):**
 
 ```lm2
-net\lwip\etharp_input(input_p input_netif)
+net.lwip\etharp_input(input_p input_netif)
 ```
 
 <details>
@@ -3374,7 +3374,7 @@ or the return type of either etharp_query() or ethernet_output().
 **Call shape [`etharp_output`](../net.lm2#L21089):**
 
 ```lm2
-net\lwip\etharp_output(input_netif input_q input_ipaddr)
+net.lwip\etharp_output(input_netif input_q input_ipaddr)
 ```
 
 <details>
@@ -3425,7 +3425,7 @@ to query for address or queue the packet.
 **Call shape [`etharp_query`](../net.lm2#L20872):**
 
 ```lm2
-net\lwip\etharp_query(input_netif input_ipaddr input_q)
+net.lwip\etharp_query(input_netif input_ipaddr input_q)
 ```
 
 <details>
@@ -3479,7 +3479,7 @@ ERR_ARG: entry wasn't a static entry but a dynamic one
 **Call shape [`etharp_remove_static_entry`](../net.lm2#L23398):**
 
 ```lm2
-net\lwip\etharp_remove_static_entry(input_ipaddr)
+net.lwip\etharp_remove_static_entry(input_ipaddr)
 ```
 
 **C implementation:** [etharp.c:530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-530)
@@ -3514,7 +3514,7 @@ any other err_t on failure
 **Call shape [`etharp_request`](../net.lm2#L20749):**
 
 ```lm2
-net\lwip\etharp_request(input_netif input_ipaddr)
+net.lwip\etharp_request(input_netif input_ipaddr)
 ```
 
 **C implementation:** [etharp.c:1207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fetharp.c&lang=en#line-1207)
@@ -3542,7 +3542,7 @@ void etharp_tmr ( void )
 **Call shape [`etharp_tmr`](../net.lm2#L23162):**
 
 ```lm2
-net\lwip\etharp_tmr()
+net.lwip\etharp_tmr()
 ```
 
 <details>
@@ -3584,7 +3584,7 @@ err_t ethip6_output ( struct netif * netif , struct pbuf * q , const ip6_addr_t 
 **Call shape [`ethip6_output`](../net.lm2#L21105):**
 
 ```lm2
-net\lwip\ethip6_output(input_netif input_q input_ip6addr)
+net.lwip\ethip6_output(input_netif input_q input_ip6addr)
 ```
 
 <details>
@@ -3659,7 +3659,7 @@ void icmp6_dest_unreach ( struct pbuf * p , enum icmp6_dur_code c )
 **Call shape [`icmp6_dest_unreach`](../net.lm2#L21256):**
 
 ```lm2
-net\lwip\icmp6_dest_unreach(input_p input_c)
+net.lwip\icmp6_dest_unreach(input_p input_c)
 ```
 
 <details>
@@ -3698,7 +3698,7 @@ void icmp6_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`icmp6_input`](../net.lm2#L21652):**
 
 ```lm2
-net\lwip\icmp6_input(input_p input_inp)
+net.lwip\icmp6_input(input_p input_inp)
 ```
 
 <details>
@@ -3737,7 +3737,7 @@ void icmp6_packet_too_big ( struct pbuf * p , u32_t mtu )
 **Call shape [`icmp6_packet_too_big`](../net.lm2#L21905):**
 
 ```lm2
-net\lwip\icmp6_packet_too_big(input_p input_mtu)
+net.lwip\icmp6_packet_too_big(input_p input_mtu)
 ```
 
 <details>
@@ -3777,7 +3777,7 @@ void icmp6_param_problem ( struct pbuf * p , enum icmp6_pp_code c , const void *
 **Call shape [`icmp6_param_problem`](../net.lm2#L21271):**
 
 ```lm2
-net\lwip\icmp6_param_problem(input_p input_c input_pointer)
+net.lwip\icmp6_param_problem(input_p input_c input_pointer)
 ```
 
 <details>
@@ -3817,7 +3817,7 @@ void icmp6_time_exceeded ( struct pbuf * p , enum icmp6_te_code c )
 **Call shape [`icmp6_time_exceeded`](../net.lm2#L21284):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded(input_p input_c)
+net.lwip\icmp6_time_exceeded(input_p input_c)
 ```
 
 <details>
@@ -3858,7 +3858,7 @@ void icmp6_time_exceeded_with_addrs ( struct pbuf * p , enum icmp6_te_code c , c
 **Call shape [`icmp6_time_exceeded_with_addrs`](../net.lm2#L21300):**
 
 ```lm2
-net\lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
+net.lwip\icmp6_time_exceeded_with_addrs(input_p input_c input_src_addr input_dest_addr)
 ```
 
 <details>
@@ -3898,7 +3898,7 @@ void icmp_dest_unreach ( struct pbuf * p , enum icmp_dur_type t )
 **Call shape [`icmp_dest_unreach`](../net.lm2#L21314):**
 
 ```lm2
-net\lwip\icmp_dest_unreach(input_p input_t)
+net.lwip\icmp_dest_unreach(input_p input_t)
 ```
 
 **C implementation:** [icmp.c:309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-309)
@@ -3929,7 +3929,7 @@ void icmp_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`icmp_input`](../net.lm2#L21659):**
 
 ```lm2
-net\lwip\icmp_input(input_p input_inp)
+net.lwip\icmp_input(input_p input_inp)
 ```
 
 <details>
@@ -3968,7 +3968,7 @@ void icmp_time_exceeded ( struct pbuf * p , enum icmp_te_type t )
 **Call shape [`icmp_time_exceeded`](../net.lm2#L21327):**
 
 ```lm2
-net\lwip\icmp_time_exceeded(input_p input_t)
+net.lwip\icmp_time_exceeded(input_p input_t)
 ```
 
 **C implementation:** [icmp.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Ficmp.c&lang=en#line-324)
@@ -3996,7 +3996,7 @@ void igmp_init ( void )
 **Call shape [`igmp_init`](../net.lm2#L23168):**
 
 ```lm2
-net\lwip\igmp_init()
+net.lwip\igmp_init()
 ```
 
 <details>
@@ -4035,7 +4035,7 @@ void igmp_input ( struct pbuf * p , struct netif * inp , const ip4_addr_t * dest
 **Call shape [`igmp_input`](../net.lm2#L21720):**
 
 ```lm2
-net\lwip\igmp_input(input_p input_inp input_dest)
+net.lwip\igmp_input(input_p input_inp input_dest)
 ```
 
 **C implementation:** [igmp.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-323)
@@ -4066,7 +4066,7 @@ err_t igmp_joingroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr 
 **Call shape [`igmp_joingroup`](../net.lm2#L23380):**
 
 ```lm2
-net\lwip\igmp_joingroup(input_ifaddr input_groupaddr)
+net.lwip\igmp_joingroup(input_ifaddr input_groupaddr)
 ```
 
 **C implementation:** [igmp.c:449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-449)
@@ -4097,7 +4097,7 @@ err_t igmp_joingroup_netif ( struct netif * netif , const ip4_addr_t * groupaddr
 **Call shape [`igmp_joingroup_netif`](../net.lm2#L20700):**
 
 ```lm2
-net\lwip\igmp_joingroup_netif(input_netif input_groupaddr)
+net.lwip\igmp_joingroup_netif(input_netif input_groupaddr)
 ```
 
 **C implementation:** [igmp.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-485)
@@ -4128,7 +4128,7 @@ err_t igmp_leavegroup ( const ip4_addr_t * ifaddr , const ip4_addr_t * groupaddr
 **Call shape [`igmp_leavegroup`](../net.lm2#L23387):**
 
 ```lm2
-net\lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
+net.lwip\igmp_leavegroup(input_ifaddr input_groupaddr)
 ```
 
 **C implementation:** [igmp.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-546)
@@ -4159,7 +4159,7 @@ err_t igmp_leavegroup_netif ( struct netif * netif , const ip4_addr_t * groupadd
 **Call shape [`igmp_leavegroup_netif`](../net.lm2#L20707):**
 
 ```lm2
-net\lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
+net.lwip\igmp_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 **C implementation:** [igmp.c:581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-581)
@@ -4193,7 +4193,7 @@ NULL if the group wasn't found.
 **Call shape [`igmp_lookfor_group`](../net.lm2#L20676):**
 
 ```lm2
-net\lwip\igmp_lookfor_group(input_ifp input_addr)
+net.lwip\igmp_lookfor_group(input_ifp input_addr)
 ```
 
 <a id="worked-capi_54f1c6edf2a1cf79"></a>
@@ -4202,7 +4202,7 @@ net\lwip\igmp_lookfor_group(input_ifp input_addr)
 Save the address returned by `igmp_lookfor_group` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_igmp_group net\lwip\igmp_lookfor_group(ifp addr)
+address :@net.lwip\struct_igmp_group net.lwip\igmp_lookfor_group(ifp addr)
 hasAddress :int (address != 0)
 ```
 
@@ -4235,7 +4235,7 @@ void igmp_report_groups ( struct netif * netif )
 **Call shape [`igmp_report_groups`](../net.lm2#L23885):**
 
 ```lm2
-net\lwip\igmp_report_groups(input_netif)
+net.lwip\igmp_report_groups(input_netif)
 ```
 
 **C implementation:** [igmp.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-192)
@@ -4267,7 +4267,7 @@ err_t igmp_start ( struct netif * netif )
 **Call shape [`igmp_start`](../net.lm2#L23785):**
 
 ```lm2
-net\lwip\igmp_start(input_netif)
+net.lwip\igmp_start(input_netif)
 ```
 
 **C implementation:** [igmp.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-128)
@@ -4299,7 +4299,7 @@ err_t igmp_stop ( struct netif * netif )
 **Call shape [`igmp_stop`](../net.lm2#L23791):**
 
 ```lm2
-net\lwip\igmp_stop(input_netif)
+net.lwip\igmp_stop(input_netif)
 ```
 
 **C implementation:** [igmp.c:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-160)
@@ -4327,7 +4327,7 @@ void igmp_tmr ( void )
 **Call shape [`igmp_tmr`](../net.lm2#L23175):**
 
 ```lm2
-net\lwip\igmp_tmr()
+net.lwip\igmp_tmr()
 ```
 
 **C implementation:** [igmp.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Figmp.c&lang=en#line-641)
@@ -4360,7 +4360,7 @@ u16_t inet_chksum ( const void * dataptr , u16_t len )
 **Call shape [`inet_chksum`](../net.lm2#L19143):**
 
 ```lm2
-net\lwip\inet_chksum(input_dataptr input_len)
+net.lwip\inet_chksum(input_dataptr input_len)
 ```
 
 <details>
@@ -4400,7 +4400,7 @@ u16_t inet_chksum_pbuf ( struct pbuf * p )
 **Call shape [`inet_chksum_pbuf`](../net.lm2#L24028):**
 
 ```lm2
-net\lwip\inet_chksum_pbuf(input_p)
+net.lwip\inet_chksum_pbuf(input_p)
 ```
 
 **C implementation:** [inet_chksum.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-568)
@@ -4436,7 +4436,7 @@ u16_t inet_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , cons
 **Call shape [`inet_chksum_pseudo`](../net.lm2#L21924):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+net.lwip\inet_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 <details>
@@ -4481,7 +4481,7 @@ u16_t inet_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_le
 **Call shape [`inet_chksum_pseudo_partial`](../net.lm2#L21983):**
 
 ```lm2
-net\lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+net.lwip\inet_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 <details>
@@ -4522,7 +4522,7 @@ u8_t ip4_addr_isbroadcast_u32 ( u32_t addr , const struct netif * netif )
 **Call shape [`ip4_addr_isbroadcast_u32`](../net.lm2#L22875):**
 
 ```lm2
-net\lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
+net.lwip\ip4_addr_isbroadcast_u32(input_addr input_netif)
 ```
 
 <details>
@@ -4561,7 +4561,7 @@ u8_t ip4_addr_netmask_valid ( u32_t netmask )
 **Call shape [`ip4_addr_netmask_valid`](../net.lm2#L24347):**
 
 ```lm2
-net\lwip\ip4_addr_netmask_valid(input_netmask)
+net.lwip\ip4_addr_netmask_valid(input_netmask)
 ```
 
 **C implementation:** [ip4_addr.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-93)
@@ -4591,7 +4591,7 @@ void ip4_debug_print ( struct pbuf * p )
 **Call shape [`ip4_debug_print`](../net.lm2#L24048):**
 
 ```lm2
-net\lwip\ip4_debug_print(input_p)
+net.lwip\ip4_debug_print(input_p)
 ```
 
 **C implementation:** [ip4.c:1137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1137)
@@ -4625,7 +4625,7 @@ err_t ip4_frag ( struct pbuf * p , struct netif * netif , const ip4_addr_t * des
 **Call shape [`ip4_frag`](../net.lm2#L21735):**
 
 ```lm2
-net\lwip\ip4_frag(input_p input_netif input_dest)
+net.lwip\ip4_frag(input_p input_netif input_dest)
 ```
 
 <details>
@@ -4667,7 +4667,7 @@ processed, but currently always returns ERR_OK)
 **Call shape [`ip4_input`](../net.lm2#L21612):**
 
 ```lm2
-net\lwip\ip4_input(input_p input_inp)
+net.lwip\ip4_input(input_p input_inp)
 ```
 
 <details>
@@ -4712,7 +4712,7 @@ see ip_output_if() for more return values
 **Call shape [`ip4_output`](../net.lm2#L21463):**
 
 ```lm2
-net\lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
+net.lwip\ip4_output(input_p input_src input_dest input_ttl input_tos input_proto)
 ```
 
 **C implementation:** [ip4.c:1072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1072)
@@ -4751,7 +4751,7 @@ see ip_output_if() for more return values
 **Call shape [`ip4_output_hinted`](../net.lm2#L21441):**
 
 ```lm2
-net\lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
+net.lwip\ip4_output_hinted(input_p input_src input_dest input_ttl input_tos input_proto input_netif_hint)
 ```
 
 **C implementation:** [ip4.c:1109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-1109)
@@ -4791,7 +4791,7 @@ returns errors returned by netif->output
 **Call shape [`ip4_output_if`](../net.lm2#L21367):**
 
 ```lm2
-net\lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
+net.lwip\ip4_output_if(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 <details>
@@ -4839,7 +4839,7 @@ err_t ip4_output_if_opt ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 **Call shape [`ip4_output_if_opt`](../net.lm2#L21403):**
 
 ```lm2
-net\lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
+net.lwip\ip4_output_if_opt(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 <details>
@@ -4887,7 +4887,7 @@ err_t ip4_output_if_opt_src ( struct pbuf * p , const ip4_addr_t * src , const i
 **Call shape [`ip4_output_if_opt_src`](../net.lm2#L21417):**
 
 ```lm2
-net\lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
+net.lwip\ip4_output_if_opt_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif input_ip_options input_optlen)
 ```
 
 **C implementation:** [ip4.c:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-874)
@@ -4925,7 +4925,7 @@ err_t ip4_output_if_src ( struct pbuf * p , const ip4_addr_t * src , const ip4_a
 **Call shape [`ip4_output_if_src`](../net.lm2#L21379):**
 
 ```lm2
-net\lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
+net.lwip\ip4_output_if_src(input_p input_src input_dest input_ttl input_tos input_proto input_netif)
 ```
 
 **C implementation:** [ip4.c:861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-861)
@@ -4957,7 +4957,7 @@ struct pbuf * ip4_reass ( struct pbuf * p )
 **Call shape [`ip4_reass`](../net.lm2#L23993):**
 
 ```lm2
-net\lwip\ip4_reass(input_p)
+net.lwip\ip4_reass(input_p)
 ```
 
 <a id="worked-capi_469e5363547d7fd6"></a>
@@ -4966,7 +4966,7 @@ net\lwip\ip4_reass(input_p)
 Save the address returned by `ip4_reass` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_pbuf net\lwip\ip4_reass(p)
+address :@net.lwip\struct_pbuf net.lwip\ip4_reass(p)
 hasAddress :int (address != 0)
 ```
 
@@ -5001,7 +5001,7 @@ struct netif * ip4_route ( const ip4_addr_t * dest )
 **Call shape [`ip4_route`](../net.lm2#L23369):**
 
 ```lm2
-net\lwip\ip4_route(input_dest)
+net.lwip\ip4_route(input_dest)
 ```
 
 <a id="worked-capi_16d7d9553fafaa51"></a>
@@ -5010,7 +5010,7 @@ net\lwip\ip4_route(input_dest)
 Save the address returned by `ip4_route` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_netif net\lwip\ip4_route(dest)
+address :@net.lwip\struct_netif net.lwip\ip4_route(dest)
 hasAddress :int (address != 0)
 ```
 
@@ -5046,7 +5046,7 @@ struct netif * ip4_route_src ( const ip4_addr_t * src , const ip4_addr_t * dest 
 **Call shape [`ip4_route_src`](../net.lm2#L23410):**
 
 ```lm2
-net\lwip\ip4_route_src(input_src input_dest)
+net.lwip\ip4_route_src(input_src input_dest)
 ```
 
 **C implementation:** [ip4.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-129)
@@ -5074,7 +5074,7 @@ void ip4_set_default_multicast_netif ( struct netif * default_multicast_netif )
 **Call shape [`ip4_set_default_multicast_netif`](../net.lm2#L23739):**
 
 ```lm2
-net\lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
+net.lwip\ip4_set_default_multicast_netif(input_default_multicast_netif)
 ```
 
 **C implementation:** [ip4.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4.c&lang=en#line-117)
@@ -5107,7 +5107,7 @@ int ip4addr_aton ( const char * cp , ip4_addr_t * addr )
 **Call shape [`ip4addr_aton`](../net.lm2#L18971):**
 
 ```lm2
-net\lwip\ip4addr_aton(input_cp input_addr)
+net.lwip\ip4addr_aton(input_cp input_addr)
 ```
 
 **C implementation:** [ip4_addr.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-145)
@@ -5128,14 +5128,14 @@ include: "../bindings/standard.lm2"
 MoreSystemsLwipIpv4Text:
     return: int
     run:
-        net\lwip\ip4_addr_t: address mask
+        net.lwip\ip4_addr_t: address mask
         text :[16]char
-        Standard\assert(net\lwip\ip4addr_aton("192.0.2.25" @address))
-        Standard\assert(net\lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
+        Standard\assert(net.lwip\ip4addr_aton("192.0.2.25" @address))
+        Standard\assert(net.lwip\ip4addr_ntoa_r(@address @text[0] 16) = @text[0])
         Standard\assert(Standard\strcmp(@text[0] "192.0.2.25") = 0)
-        Standard\assert(net\lwip\ip4addr_aton("255.255.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr))
-        Standard\assert(net\lwip\ip4addr_aton("255.0.255.0" @mask) && net\lwip\ip4_addr_netmask_valid(mask\addr) = 0)
-        Standard\assert(net\lwip\ip4addr_aton("300.0.0.1" @address) = 0)
+        Standard\assert(net.lwip\ip4addr_aton("255.255.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr))
+        Standard\assert(net.lwip\ip4addr_aton("255.0.255.0" @mask) && net.lwip\ip4_addr_netmask_valid(mask\addr) = 0)
+        Standard\assert(net.lwip\ip4addr_aton("300.0.0.1" @address) = 0)
         Standard\puts("IPv4 preserved; /24 mask valid; broken mask rejected")
         return: 0
 ```
@@ -5168,7 +5168,7 @@ representation of addr
 **Call shape [`ip4addr_ntoa`](../net.lm2#L23356):**
 
 ```lm2
-net\lwip\ip4addr_ntoa(input_addr)
+net.lwip\ip4addr_ntoa(input_addr)
 ```
 
 <a id="worked-capi_02c15d2561ad512e"></a>
@@ -5177,7 +5177,7 @@ net\lwip\ip4addr_ntoa(input_addr)
 Save the address returned by `ip4addr_ntoa` and check it before accessing the data.
 
 ```lm2
-address :@char net\lwip\ip4addr_ntoa(addr)
+address :@char net.lwip\ip4addr_ntoa(addr)
 hasAddress :int (address != 0)
 ```
 
@@ -5223,7 +5223,7 @@ representation of addr or NULL if buf was too small
 **Call shape [`ip4addr_ntoa_r`](../net.lm2#L19708):**
 
 ```lm2
-net\lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
+net.lwip\ip4addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 **C implementation:** [ip4_addr.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv4%2Fip4_addr.c&lang=en#line-285)
@@ -5259,7 +5259,7 @@ u16_t ip6_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const
 **Call shape [`ip6_chksum_pseudo`](../net.lm2#L21944):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+net.lwip\ip6_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 **C implementation:** [inet_chksum.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-343)
@@ -5296,7 +5296,7 @@ u16_t ip6_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len
 **Call shape [`ip6_chksum_pseudo_partial`](../net.lm2#L22004):**
 
 ```lm2
-net\lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+net.lwip\ip6_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 **C implementation:** [inet_chksum.c:491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-491)
@@ -5326,7 +5326,7 @@ void ip6_debug_print ( struct pbuf * p )
 **Call shape [`ip6_debug_print`](../net.lm2#L24054):**
 
 ```lm2
-net\lwip\ip6_debug_print(input_p)
+net.lwip\ip6_debug_print(input_p)
 ```
 
 **C implementation:** [ip6.c:1454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1454)
@@ -5360,7 +5360,7 @@ err_t ip6_frag ( struct pbuf * p , struct netif * netif , const ip6_addr_t * des
 **Call shape [`ip6_frag`](../net.lm2#L21751):**
 
 ```lm2
-net\lwip\ip6_frag(input_p input_netif input_dest)
+net.lwip\ip6_frag(input_p input_netif input_dest)
 ```
 
 <details>
@@ -5402,7 +5402,7 @@ processed, but currently always returns ERR_OK)
 **Call shape [`ip6_input`](../net.lm2#L21623):**
 
 ```lm2
-net\lwip\ip6_input(input_p input_inp)
+net.lwip\ip6_input(input_p input_inp)
 ```
 
 <details>
@@ -5443,7 +5443,7 @@ err_t ip6_options_add_hbh_ra ( struct pbuf * p , u8_t nexth , u8_t value )
 **Call shape [`ip6_options_add_hbh_ra`](../net.lm2#L22039):**
 
 ```lm2
-net\lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
+net.lwip\ip6_options_add_hbh_ra(input_p input_nexth input_value)
 ```
 
 <details>
@@ -5488,7 +5488,7 @@ see ip_output_if() for more return values
 **Call shape [`ip6_output`](../net.lm2#L21549):**
 
 ```lm2
-net\lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
+net.lwip\ip6_output(input_p input_src input_dest input_hl input_tc input_nexth)
 ```
 
 **C implementation:** [ip6.c:1292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1292)
@@ -5527,7 +5527,7 @@ see ip_output_if() for more return values
 **Call shape [`ip6_output_hinted`](../net.lm2#L21487):**
 
 ```lm2
-net\lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
+net.lwip\ip6_output_hinted(input_p input_src input_dest input_hl input_tc input_nexth input_netif_hint)
 ```
 
 **C implementation:** [ip6.c:1351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1351)
@@ -5567,7 +5567,7 @@ returns errors returned by netif->output_ip6
 **Call shape [`ip6_output_if`](../net.lm2#L21515):**
 
 ```lm2
-net\lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
+net.lwip\ip6_output_if(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 **C implementation:** [ip6.c:1150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1150)
@@ -5605,7 +5605,7 @@ err_t ip6_output_if_src ( struct pbuf * p , const ip6_addr_t * src , const ip6_a
 **Call shape [`ip6_output_if_src`](../net.lm2#L21527):**
 
 ```lm2
-net\lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
+net.lwip\ip6_output_if_src(input_p input_src input_dest input_hl input_tc input_nexth input_netif)
 ```
 
 **C implementation:** [ip6.c:1174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-1174)
@@ -5638,7 +5638,7 @@ IPv6 Header if reassembly is complete
 **Call shape [`ip6_reass`](../net.lm2#L24000):**
 
 ```lm2
-net\lwip\ip6_reass(input_p)
+net.lwip\ip6_reass(input_p)
 ```
 
 **C implementation:** [ip6_frag.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-274)
@@ -5664,7 +5664,7 @@ void ip6_reass_tmr ( void )
 **Call shape [`ip6_reass_tmr`](../net.lm2#L23180):**
 
 ```lm2
-net\lwip\ip6_reass_tmr()
+net.lwip\ip6_reass_tmr()
 ```
 
 **C implementation:** [ip6_frag.c:113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_frag.c&lang=en#line-113)
@@ -5697,7 +5697,7 @@ struct netif * ip6_route ( const ip6_addr_t * src , const ip6_addr_t * dest )
 **Call shape [`ip6_route`](../net.lm2#L23460):**
 
 ```lm2
-net\lwip\ip6_route(input_src input_dest)
+net.lwip\ip6_route(input_src input_dest)
 ```
 
 <details>
@@ -5736,7 +5736,7 @@ source address is found
 **Call shape [`ip6_select_source_address`](../net.lm2#L20898):**
 
 ```lm2
-net\lwip\ip6_select_source_address(input_netif input_dest)
+net.lwip\ip6_select_source_address(input_netif input_dest)
 ```
 
 **C implementation:** [ip6.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6.c&lang=en#line-283)
@@ -5769,7 +5769,7 @@ int ip6addr_aton ( const char * cp , ip6_addr_t * addr )
 **Call shape [`ip6addr_aton`](../net.lm2#L18986):**
 
 ```lm2
-net\lwip\ip6addr_aton(input_cp input_addr)
+net.lwip\ip6addr_aton(input_cp input_addr)
 ```
 
 **C implementation:** [ip6_addr.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-72)
@@ -5802,7 +5802,7 @@ representation of addr
 **Call shape [`ip6addr_ntoa`](../net.lm2#L23422):**
 
 ```lm2
-net\lwip\ip6addr_ntoa(input_addr)
+net.lwip\ip6addr_ntoa(input_addr)
 ```
 
 <a id="worked-capi_fbb2e1839d1607d5"></a>
@@ -5811,7 +5811,7 @@ net\lwip\ip6addr_ntoa(input_addr)
 Save the address returned by `ip6addr_ntoa` and check it before accessing the data.
 
 ```lm2
-address :@char net\lwip\ip6addr_ntoa(addr)
+address :@char net.lwip\ip6addr_ntoa(addr)
 hasAddress :int (address != 0)
 ```
 
@@ -5857,7 +5857,7 @@ representation of addr or NULL if buf was too small
 **Call shape [`ip6addr_ntoa_r`](../net.lm2#L19753):**
 
 ```lm2
-net\lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
+net.lwip\ip6addr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 **C implementation:** [ip6_addr.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fip6_addr.c&lang=en#line-234)
@@ -5893,7 +5893,7 @@ u16_t ip_chksum_pseudo ( struct pbuf * p , u8_t proto , u16_t proto_len , const 
 **Call shape [`ip_chksum_pseudo`](../net.lm2#L21963):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
+net.lwip\ip_chksum_pseudo(input_p input_proto input_proto_len input_src input_dest)
 ```
 
 <details>
@@ -5938,7 +5938,7 @@ u16_t ip_chksum_pseudo_partial ( struct pbuf * p , u8_t proto , u16_t proto_len 
 **Call shape [`ip_chksum_pseudo_partial`](../net.lm2#L22024):**
 
 ```lm2
-net\lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
+net.lwip\ip_chksum_pseudo_partial(input_p input_proto input_proto_len input_chksum_len input_src input_dest)
 ```
 
 <details>
@@ -5976,7 +5976,7 @@ err_t ip_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`ip_input`](../net.lm2#L21629):**
 
 ```lm2
-net\lwip\ip_input(input_p input_inp)
+net.lwip\ip_input(input_p input_inp)
 ```
 
 **C implementation:** [ip.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-154)
@@ -6002,7 +6002,7 @@ void ip_reass_init ( void )
 **Call shape [`ip_reass_init`](../net.lm2#L23185):**
 
 ```lm2
-net\lwip\ip_reass_init()
+net.lwip\ip_reass_init()
 ```
 
 Source: [ip4_frag.h:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fip4_frag.h&lang=en#line-70) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -6028,7 +6028,7 @@ void ip_reass_tmr ( void )
 **Call shape [`ip_reass_tmr`](../net.lm2#L23191):**
 
 ```lm2
-net\lwip\ip_reass_tmr()
+net.lwip\ip_reass_tmr()
 ```
 
 <details>
@@ -6067,7 +6067,7 @@ u32_t ipaddr_addr ( const char * cp )
 **Call shape [`ipaddr_addr`](../net.lm2#L18697):**
 
 ```lm2
-net\lwip\ipaddr_addr(input_cp)
+net.lwip\ipaddr_addr(input_cp)
 ```
 
 <details>
@@ -6106,7 +6106,7 @@ int ipaddr_aton ( const char * cp , ip_addr_t * addr )
 **Call shape [`ipaddr_aton`](../net.lm2#L18999):**
 
 ```lm2
-net\lwip\ipaddr_aton(input_cp input_addr)
+net.lwip\ipaddr_aton(input_cp input_addr)
 ```
 
 **C implementation:** [ip.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-123)
@@ -6137,7 +6137,7 @@ representation of addr
 **Call shape [`ipaddr_ntoa`](../net.lm2#L23491):**
 
 ```lm2
-net\lwip\ipaddr_ntoa(input_addr)
+net.lwip\ipaddr_ntoa(input_addr)
 ```
 
 **C implementation:** [ip.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-79)
@@ -6170,7 +6170,7 @@ representation of addr or NULL if buf was too small
 **Call shape [`ipaddr_ntoa_r`](../net.lm2#L19782):**
 
 ```lm2
-net\lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
+net.lwip\ipaddr_ntoa_r(input_addr input_buf input_buflen)
 ```
 
 **C implementation:** [ip.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fip.c&lang=en#line-101)
@@ -6202,7 +6202,7 @@ int lwip_accept ( int s , struct sockaddr * addr , socklen_t * addrlen )
 **Call shape [`lwip_accept`](../net.lm2#L19457):**
 
 ```lm2
-net\lwip\lwip_accept(input_s input_addr input_addrlen)
+net.lwip\lwip_accept(input_s input_addr input_addrlen)
 ```
 
 Source: [sockets.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-595) · [LMX adapter: net.lm2:19448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19448)
@@ -6232,7 +6232,7 @@ int lwip_bind ( int s , const struct sockaddr * name , socklen_t namelen )
 **Call shape [`lwip_bind`](../net.lm2#L19404):**
 
 ```lm2
-net\lwip\lwip_bind(input_s input_name input_namelen)
+net.lwip\lwip_bind(input_s input_name input_namelen)
 ```
 
 Source: [sockets.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-596) · [LMX adapter: net.lm2:19395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
@@ -6264,7 +6264,7 @@ u16_t lwip_chksum_copy ( void * dst , const void * src , u16_t len )
 **Call shape [`lwip_chksum_copy`](../net.lm2#L19582):**
 
 ```lm2
-net\lwip\lwip_chksum_copy(input_dst input_src input_len)
+net.lwip\lwip_chksum_copy(input_dst input_src input_len)
 ```
 
 **C implementation:** [inet_chksum.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finet_chksum.c&lang=en#line-603)
@@ -6294,7 +6294,7 @@ int lwip_close ( int s )
 **Call shape [`lwip_close`](../net.lm2#L18798):**
 
 ```lm2
-net\lwip\lwip_close(input_s)
+net.lwip\lwip_close(input_s)
 ```
 
 Source: [sockets.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-602) · [LMX adapter: net.lm2:18793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18793)
@@ -6324,7 +6324,7 @@ int lwip_connect ( int s , const struct sockaddr * name , socklen_t namelen )
 **Call shape [`lwip_connect`](../net.lm2#L19411):**
 
 ```lm2
-net\lwip\lwip_connect(input_s input_name input_namelen)
+net.lwip\lwip_connect(input_s input_name input_namelen)
 ```
 
 Source: [sockets.h:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-603) · [LMX adapter: net.lm2:19395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
@@ -6352,7 +6352,7 @@ void lwip_cyclic_timer ( void * arg )
 **Call shape [`lwip_cyclic_timer`](../net.lm2#L23312):**
 
 ```lm2
-net\lwip\lwip_cyclic_timer(input_arg)
+net.lwip\lwip_cyclic_timer(input_arg)
 ```
 
 **C implementation:** [timeouts.c:232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-232)
@@ -6384,7 +6384,7 @@ int lwip_fcntl ( int s , int cmd , int val )
 **Call shape [`lwip_fcntl`](../net.lm2#L18819):**
 
 ```lm2
-net\lwip\lwip_fcntl(input_s input_cmd input_val)
+net.lwip\lwip_fcntl(input_s input_cmd input_val)
 ```
 
 Source: [sockets.h:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-626) · [LMX adapter: net.lm2:18812](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18812)
@@ -6410,7 +6410,7 @@ void lwip_freeaddrinfo ( struct addrinfo * ai )
 **Call shape [`lwip_freeaddrinfo`](../net.lm2#L23553):**
 
 ```lm2
-net\lwip\lwip_freeaddrinfo(input_ai)
+net.lwip\lwip_freeaddrinfo(input_ai)
 ```
 
 Source: [netdb.h:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-125) · [LMX adapter: net.lm2:23549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23549)
@@ -6438,7 +6438,7 @@ u32_t lwip_fuzz_rand ( void )
 **Call shape [`lwip_fuzz_rand`](../net.lm2#L23087):**
 
 ```lm2
-net\lwip\lwip_fuzz_rand()
+net.lwip\lwip_fuzz_rand()
 ```
 
 Source: [arch.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-385) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081) · [arch.h:390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-390) · [LMX adapter: net.lm2:23081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081)
@@ -6469,7 +6469,7 @@ int lwip_getaddrinfo ( const char * nodename , const char * servname , const str
 **Call shape [`lwip_getaddrinfo`](../net.lm2#L18878):**
 
 ```lm2
-net\lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
+net.lwip\lwip_getaddrinfo(input_nodename input_servname input_hints input_res)
 ```
 
 Source: [netdb.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-126) · [LMX adapter: net.lm2:18867](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18867)
@@ -6497,7 +6497,7 @@ struct hostent * lwip_gethostbyname ( const char * name )
 **Call shape [`lwip_gethostbyname`](../net.lm2#L18715):**
 
 ```lm2
-net\lwip\lwip_gethostbyname(input_name)
+net.lwip\lwip_gethostbyname(input_name)
 ```
 
 Source: [netdb.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-122) · [LMX adapter: net.lm2:18710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18710)
@@ -6530,7 +6530,7 @@ int lwip_gethostbyname_r ( const char * name , struct hostent * ret , char * buf
 **Call shape [`lwip_gethostbyname_r`](../net.lm2#L19101):**
 
 ```lm2
-net\lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
+net.lwip\lwip_gethostbyname_r(input_name input_ret input_buf input_buflen input_result input_h_errnop)
 ```
 
 Source: [netdb.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetdb.h&lang=en#line-123) · [LMX adapter: net.lm2:19086](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19086)
@@ -6560,7 +6560,7 @@ int lwip_getpeername ( int s , struct sockaddr * name , socklen_t * namelen )
 **Call shape [`lwip_getpeername`](../net.lm2#L19470):**
 
 ```lm2
-net\lwip\lwip_getpeername(input_s input_name input_namelen)
+net.lwip\lwip_getpeername(input_s input_name input_namelen)
 ```
 
 Source: [sockets.h:598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-598) · [LMX adapter: net.lm2:19461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
@@ -6590,7 +6590,7 @@ int lwip_getsockname ( int s , struct sockaddr * name , socklen_t * namelen )
 **Call shape [`lwip_getsockname`](../net.lm2#L19477):**
 
 ```lm2
-net\lwip\lwip_getsockname(input_s input_name input_namelen)
+net.lwip\lwip_getsockname(input_s input_name input_namelen)
 ```
 
 Source: [sockets.h:599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-599) · [LMX adapter: net.lm2:19461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
@@ -6622,7 +6622,7 @@ int lwip_getsockopt ( int s , int level , int optname , void * optval , socklen_
 **Call shape [`lwip_getsockopt`](../net.lm2#L19284):**
 
 ```lm2
-net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
+net.lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Source: [sockets.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-600) · [LMX adapter: net.lm2:19273](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19273)
@@ -6652,7 +6652,7 @@ u32_t lwip_htonl ( u32_t x )
 **Call shape [`lwip_htonl`](../net.lm2#L24358):**
 
 ```lm2
-net\lwip\lwip_htonl(input_x)
+net.lwip\lwip_htonl(input_x)
 ```
 
 <a id="worked-capi_d95e7e07688ff430"></a>
@@ -6662,10 +6662,10 @@ Collect the inputs of `lwip_htonl` in one method description.
 
 ```lm2
 ReadLwipHtonl:
-    x :net\lwip\u32_t
-    return: net\lwip\u32_t
+    x :net.lwip\u32_t
+    return: net.lwip\u32_t
     run:
-        return: net\lwip\lwip_htonl(x)
+        return: net.lwip\lwip_htonl(x)
 ```
 
 Calling `run` yields a `u32_t` value that another method of the same input type can receive.
@@ -6699,7 +6699,7 @@ u16_t lwip_htons ( u16_t x )
 **Call shape [`lwip_htons`](../net.lm2#L24326):**
 
 ```lm2
-net\lwip\lwip_htons(input_x)
+net.lwip\lwip_htons(input_x)
 ```
 
 **C implementation:** [def.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-76)
@@ -6730,7 +6730,7 @@ char * lwip_if_indextoname ( unsigned int ifindex , char * ifname )
 **Call shape [`lwip_if_indextoname`](../net.lm2#L23016):**
 
 ```lm2
-net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
+net.lwip\lwip_if_indextoname(input_ifindex input_ifname)
 ```
 
 Source: [if_api.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-56) · [LMX adapter: net.lm2:23009](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23009)
@@ -6758,7 +6758,7 @@ unsigned int lwip_if_nametoindex ( const char * ifname )
 **Call shape [`lwip_if_nametoindex`](../net.lm2#L18706):**
 
 ```lm2
-net\lwip\lwip_if_nametoindex(input_ifname)
+net.lwip\lwip_if_nametoindex(input_ifname)
 ```
 
 Source: [if_api.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-57) · [LMX adapter: net.lm2:18701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18701)
@@ -6789,7 +6789,7 @@ const char * lwip_inet_ntop ( int af , const void * src , char * dst , socklen_t
 **Call shape [`lwip_inet_ntop`](../net.lm2#L19200):**
 
 ```lm2
-net\lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
+net.lwip\lwip_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 Source: [sockets.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-627) · [LMX adapter: net.lm2:19189](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19189)
@@ -6819,7 +6819,7 @@ int lwip_inet_pton ( int af , const char * src , void * dst )
 **Call shape [`lwip_inet_pton`](../net.lm2#L19184):**
 
 ```lm2
-net\lwip\lwip_inet_pton(input_af input_src input_dst)
+net.lwip\lwip_inet_pton(input_af input_src input_dst)
 ```
 
 Source: [sockets.h:628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-628) · [LMX adapter: net.lm2:19175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19175)
@@ -6845,7 +6845,7 @@ void lwip_init ( void )
 **Call shape [`lwip_init`](../net.lm2#L23197):**
 
 ```lm2
-net\lwip\lwip_init()
+net.lwip\lwip_init()
 ```
 
 **C implementation:** [init.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finit.c&lang=en#line-342)
@@ -6877,7 +6877,7 @@ int lwip_ioctl ( int s , long cmd , void * argp )
 **Call shape [`lwip_ioctl`](../net.lm2#L19298):**
 
 ```lm2
-net\lwip\lwip_ioctl(input_s input_cmd input_argp)
+net.lwip\lwip_ioctl(input_s input_cmd input_argp)
 ```
 
 Source: [sockets.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-625) · [LMX adapter: net.lm2:19289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19289)
@@ -6907,7 +6907,7 @@ void lwip_itoa ( char * result , size_t bufsize , int number )
 **Call shape [`lwip_itoa`](../net.lm2#L19680):**
 
 ```lm2
-net\lwip\lwip_itoa(input_result input_bufsize input_number)
+net.lwip\lwip_itoa(input_result input_bufsize input_number)
 ```
 
 **C implementation:** [def.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-222)
@@ -6938,7 +6938,7 @@ int lwip_listen ( int s , int backlog )
 **Call shape [`lwip_listen`](../net.lm2#L18808):**
 
 ```lm2
-net\lwip\lwip_listen(input_s input_backlog)
+net.lwip\lwip_listen(input_s input_backlog)
 ```
 
 Source: [sockets.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-604) · [LMX adapter: net.lm2:18802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18802)
@@ -6970,7 +6970,7 @@ int lwip_memcmp_consttime ( const void * s1 , const void * s2 , size_t len )
 **Call shape [`lwip_memcmp_consttime`](../net.lm2#L19129):**
 
 ```lm2
-net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
+net.lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
 ```
 
 **C implementation:** [def.c:274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-274)
@@ -7002,7 +7002,7 @@ int lwip_poll ( struct pollfd * fds , nfds_t nfds , int timeout )
 **Call shape [`lwip_poll`](../net.lm2#L22053):**
 
 ```lm2
-net\lwip\lwip_poll(input_fds input_nfds input_timeout)
+net.lwip\lwip_poll(input_fds input_nfds input_timeout)
 ```
 
 Source: [sockets.h:623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-623) · [LMX adapter: net.lm2:22044](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22044)
@@ -7032,7 +7032,7 @@ ssize_t lwip_read ( int s , void * mem , size_t len )
 **Call shape [`lwip_read`](../net.lm2#L19313):**
 
 ```lm2
-net\lwip\lwip_read(input_s input_mem input_len)
+net.lwip\lwip_read(input_s input_mem input_len)
 ```
 
 Source: [sockets.h:606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-606) · [LMX adapter: net.lm2:19303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19303)
@@ -7062,7 +7062,7 @@ ssize_t lwip_readv ( int s , const struct iovec * iov , int iovcnt )
 **Call shape [`lwip_readv`](../net.lm2#L19367):**
 
 ```lm2
-net\lwip\lwip_readv(input_s input_iov input_iovcnt)
+net.lwip\lwip_readv(input_s input_iov input_iovcnt)
 ```
 
 Source: [sockets.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-607) · [LMX adapter: net.lm2:19358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
@@ -7093,7 +7093,7 @@ ssize_t lwip_recv ( int s , void * mem , size_t len , int flags )
 **Call shape [`lwip_recv`](../net.lm2#L19331):**
 
 ```lm2
-net\lwip\lwip_recv(input_s input_mem input_len input_flags)
+net.lwip\lwip_recv(input_s input_mem input_len input_flags)
 ```
 
 Source: [sockets.h:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-605) · [LMX adapter: net.lm2:19318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19318)
@@ -7126,7 +7126,7 @@ ssize_t lwip_recvfrom ( int s , void * mem , size_t len , int flags , struct soc
 **Call shape [`lwip_recvfrom`](../net.lm2#L19353):**
 
 ```lm2
-net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
+net.lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
 ```
 
 Source: [sockets.h:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-608) · [LMX adapter: net.lm2:19336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19336)
@@ -7156,7 +7156,7 @@ ssize_t lwip_recvmsg ( int s , struct msghdr * message , int flags )
 **Call shape [`lwip_recvmsg`](../net.lm2#L19443):**
 
 ```lm2
-net\lwip\lwip_recvmsg(input_s input_message input_flags)
+net.lwip\lwip_recvmsg(input_s input_message input_flags)
 ```
 
 Source: [sockets.h:610](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-610) · [LMX adapter: net.lm2:19432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19432)
@@ -7188,7 +7188,7 @@ int lwip_select ( int maxfdp1 , fd_set * readset , fd_set * writeset , fd_set * 
 **Call shape [`lwip_select`](../net.lm2#L19427):**
 
 ```lm2
-net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
+net.lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
 ```
 
 Source: [sockets.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-619) · [LMX adapter: net.lm2:19416](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19416)
@@ -7219,7 +7219,7 @@ ssize_t lwip_send ( int s , const void * dataptr , size_t size , int flags )
 **Call shape [`lwip_send`](../net.lm2#L19231):**
 
 ```lm2
-net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
+net.lwip\lwip_send(input_s input_dataptr input_size input_flags)
 ```
 
 Source: [sockets.h:611](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-611) · [LMX adapter: net.lm2:19219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19219)
@@ -7249,7 +7249,7 @@ ssize_t lwip_sendmsg ( int s , const struct msghdr * message , int flags )
 **Call shape [`lwip_sendmsg`](../net.lm2#L19390):**
 
 ```lm2
-net\lwip\lwip_sendmsg(input_s input_message input_flags)
+net.lwip\lwip_sendmsg(input_s input_message input_flags)
 ```
 
 Source: [sockets.h:612](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-612) · [LMX adapter: net.lm2:19379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19379)
@@ -7282,7 +7282,7 @@ ssize_t lwip_sendto ( int s , const void * dataptr , size_t size , int flags , c
 **Call shape [`lwip_sendto`](../net.lm2#L19252):**
 
 ```lm2
-net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
+net.lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
 ```
 
 Source: [sockets.h:613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-613) · [LMX adapter: net.lm2:19236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19236)
@@ -7314,7 +7314,7 @@ int lwip_setsockopt ( int s , int level , int optname , const void * optval , so
 **Call shape [`lwip_setsockopt`](../net.lm2#L19268):**
 
 ```lm2
-net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
+net.lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
 ```
 
 Source: [sockets.h:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-601) · [LMX adapter: net.lm2:19257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19257)
@@ -7343,7 +7343,7 @@ int lwip_shutdown ( int s , int how )
 **Call shape [`lwip_shutdown`](../net.lm2#L18829):**
 
 ```lm2
-net\lwip\lwip_shutdown(input_s input_how)
+net.lwip\lwip_shutdown(input_s input_how)
 ```
 
 Source: [sockets.h:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-597) · [LMX adapter: net.lm2:18823](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18823)
@@ -7373,7 +7373,7 @@ int lwip_socket ( int domain , int type , int protocol )
 **Call shape [`lwip_socket`](../net.lm2#L18789):**
 
 ```lm2
-net\lwip\lwip_socket(input_domain input_type input_protocol)
+net.lwip\lwip_socket(input_domain input_type input_protocol)
 ```
 
 Source: [sockets.h:615](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-615) · [LMX adapter: net.lm2:18782](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18782)
@@ -7399,7 +7399,7 @@ void lwip_socket_thread_cleanup ( void )
 **Call shape [`lwip_socket_thread_cleanup`](../net.lm2#L23203):**
 
 ```lm2
-net\lwip\lwip_socket_thread_cleanup()
+net.lwip\lwip_socket_thread_cleanup()
 ```
 
 Source: [sockets.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-549) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -7425,7 +7425,7 @@ void lwip_socket_thread_init ( void )
 **Call shape [`lwip_socket_thread_init`](../net.lm2#L23209):**
 
 ```lm2
-net\lwip\lwip_socket_thread_init()
+net.lwip\lwip_socket_thread_init()
 ```
 
 Source: [sockets.h:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-548) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -7453,7 +7453,7 @@ extern const char * lwip_strerr ( err_t err )
 **Call shape [`lwip_strerr`](../net.lm2#L18768):**
 
 ```lm2
-net\lwip\lwip_strerr(input_err)
+net.lwip\lwip_strerr(input_err)
 ```
 
 Source: [err.h:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-104) · [LMX adapter: net.lm2:18763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18763)
@@ -7484,7 +7484,7 @@ int lwip_stricmp ( const char * str1 , const char * str2 )
 **Call shape [`lwip_stricmp`](../net.lm2#L18747):**
 
 ```lm2
-net\lwip\lwip_stricmp(input_str1 input_str2)
+net.lwip\lwip_stricmp(input_str1 input_str2)
 ```
 
 <a id="worked-capi_94ca03ca4947524c"></a>
@@ -7493,7 +7493,7 @@ net\lwip\lwip_stricmp(input_str1 input_str2)
 Compare the host names Example.ORG and example.org ignoring ASCII case.
 
 ```lm2
-int: order := net\lwip\lwip_stricmp(host canonical), sameHost := order = 0
+int: order := net.lwip\lwip_stricmp(host canonical), sameHost := order = 0
 ```
 
 Both names identify the same host.
@@ -7529,7 +7529,7 @@ int lwip_strnicmp ( const char * str1 , const char * str2 , size_t len )
 **Call shape [`lwip_strnicmp`](../net.lm2#L18913):**
 
 ```lm2
-net\lwip\lwip_strnicmp(input_str1 input_str2 input_len)
+net.lwip\lwip_strnicmp(input_str1 input_str2 input_len)
 ```
 
 **C implementation:** [def.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-186)
@@ -7563,7 +7563,7 @@ char * lwip_strnistr ( const char * buffer , const char * token , size_t n )
 **Call shape [`lwip_strnistr`](../net.lm2#L18892):**
 
 ```lm2
-net\lwip\lwip_strnistr(input_buffer input_token input_n)
+net.lwip\lwip_strnistr(input_buffer input_token input_n)
 ```
 
 **C implementation:** [def.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-128)
@@ -7597,7 +7597,7 @@ char * lwip_strnstr ( const char * buffer , const char * token , size_t n )
 **Call shape [`lwip_strnstr`](../net.lm2#L18900):**
 
 ```lm2
-net\lwip\lwip_strnstr(input_buffer input_token input_n)
+net.lwip\lwip_strnstr(input_buffer input_token input_n)
 ```
 
 **C implementation:** [def.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-105)
@@ -7632,7 +7632,7 @@ err_t lwip_tcp_event ( void * arg , struct tcp_pcb * pcb , enum lwip_event , str
 **Call shape [`lwip_tcp_event`](../net.lm2#L19614):**
 
 ```lm2
-net\lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
+net.lwip\lwip_tcp_event(input_arg input_pcb input_arg3 input_p input_size input_err)
 ```
 
 Source: [tcp.h:402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcp.h&lang=en#line-402) · [LMX adapter: net.lm2:19599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19599)
@@ -7662,7 +7662,7 @@ ssize_t lwip_write ( int s , const void * dataptr , size_t size )
 **Call shape [`lwip_write`](../net.lm2#L19214):**
 
 ```lm2
-net\lwip\lwip_write(input_s input_dataptr input_size)
+net.lwip\lwip_write(input_s input_dataptr input_size)
 ```
 
 Source: [sockets.h:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-616) · [LMX adapter: net.lm2:19205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19205)
@@ -7692,7 +7692,7 @@ ssize_t lwip_writev ( int s , const struct iovec * iov , int iovcnt )
 **Call shape [`lwip_writev`](../net.lm2#L19374):**
 
 ```lm2
-net\lwip\lwip_writev(input_s input_iov input_iovcnt)
+net.lwip\lwip_writev(input_s input_iov input_iovcnt)
 ```
 
 Source: [sockets.h:617](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-617) · [LMX adapter: net.lm2:19358](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
@@ -7723,7 +7723,7 @@ void * mem_calloc ( mem_size_t count , mem_size_t size )
 **Call shape [`mem_calloc`](../net.lm2#L18843):**
 
 ```lm2
-net\lwip\mem_calloc(input_count input_size)
+net.lwip\mem_calloc(input_count input_size)
 ```
 
 <a id="worked-capi_c6d6a60caddff84e"></a>
@@ -7732,7 +7732,7 @@ net\lwip\mem_calloc(input_count input_size)
 Save the address returned by `mem_calloc` and check it before accessing the data.
 
 ```lm2
-address :@ net\lwip\mem_calloc(count size)
+address :@ net.lwip\mem_calloc(count size)
 hasAddress :int (address != 0)
 ```
 
@@ -7770,7 +7770,7 @@ void mem_free ( void * mem )
 **Call shape [`mem_free`](../net.lm2#L23329):**
 
 ```lm2
-net\lwip\mem_free(input_mem)
+net.lwip\mem_free(input_mem)
 ```
 
 **C implementation — source variants:** [mem.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-215) · [mem.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-295) · [mem.c:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-604)
@@ -7800,7 +7800,7 @@ err_t mem_free_callback ( void * m )
 **Call shape [`mem_free_callback`](../net.lm2#L23321):**
 
 ```lm2
-net\lwip\mem_free_callback(input_m)
+net.lwip\mem_free_callback(input_m)
 ```
 
 Source: [tcpip.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-97) · [LMX adapter: net.lm2:23316](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23316)
@@ -7824,7 +7824,7 @@ void mem_init ( void )
 **Call shape [`mem_init`](../net.lm2#L23214):**
 
 ```lm2
-net\lwip\mem_init()
+net.lwip\mem_init()
 ```
 
 **C implementation — source variants:** [mem.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-161) · [mem.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-503)
@@ -7854,7 +7854,7 @@ void * mem_malloc ( mem_size_t size )
 **Call shape [`mem_malloc`](../net.lm2#L18852):**
 
 ```lm2
-net\lwip\mem_malloc(input_size)
+net.lwip\mem_malloc(input_size)
 ```
 
 **C implementation — source variants:** [mem.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-194) · [mem.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-238) · [mem.c:818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-818)
@@ -7885,7 +7885,7 @@ void * mem_trim ( void * mem , mem_size_t size )
 **Call shape [`mem_trim`](../net.lm2#L19594):**
 
 ```lm2
-net\lwip\mem_trim(input_mem input_size)
+net.lwip\mem_trim(input_mem input_size)
 ```
 
 **C implementation — source variants:** [mem.c:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-170) · [mem.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-686)
@@ -7916,7 +7916,7 @@ void memp_free ( memp_t type , void * mem )
 **Call shape [`memp_free`](../net.lm2#L19503):**
 
 ```lm2
-net\lwip\memp_free(input_type input_mem)
+net.lwip\memp_free(input_type input_mem)
 ```
 
 **C implementation:** [memp.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-420)
@@ -7944,7 +7944,7 @@ void memp_init ( void )
 **Call shape [`memp_init`](../net.lm2#L23220):**
 
 ```lm2
-net\lwip\memp_init()
+net.lwip\memp_init()
 ```
 
 <details>
@@ -7981,7 +7981,7 @@ void * memp_malloc ( memp_t type )
 **Call shape [`memp_malloc`](../net.lm2#L18862):**
 
 ```lm2
-net\lwip\memp_malloc(input_type)
+net.lwip\memp_malloc(input_type)
 ```
 
 Source: [memp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-147) · [LMX adapter: net.lm2:18857](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18857)
@@ -8011,7 +8011,7 @@ void * memp_malloc_fn ( memp_t type , const char * file , const int line )
 **Call shape [`memp_malloc_fn`](../net.lm2#L19491):**
 
 ```lm2
-net\lwip\memp_malloc_fn(input_type input_file input_line)
+net.lwip\memp_malloc_fn(input_type input_file input_line)
 ```
 
 **C implementation:** [memp.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-339)
@@ -8042,7 +8042,7 @@ void mib2_add_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 **Call shape [`mib2_add_arp_entry`](../net.lm2#L20969):**
 
 ```lm2
-net\lwip\mib2_add_arp_entry(input_ni input_ip)
+net.lwip\mib2_add_arp_entry(input_ni input_ip)
 ```
 
 Source: [snmp.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-150) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962) · [snmp.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-151) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
@@ -8070,7 +8070,7 @@ void mib2_add_ip4 ( struct netif * ni )
 **Call shape [`mib2_add_ip4`](../net.lm2#L23950):**
 
 ```lm2
-net\lwip\mib2_add_ip4(input_ni)
+net.lwip\mib2_add_ip4(input_ni)
 ```
 
 Source: [snmp.h:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-158) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-160) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -8097,7 +8097,7 @@ void mib2_add_route_ip4 ( u8_t dflt , struct netif * ni )
 **Call shape [`mib2_add_route_ip4`](../net.lm2#L22986):**
 
 ```lm2
-net\lwip\mib2_add_route_ip4(input_dflt input_ni)
+net.lwip\mib2_add_route_ip4(input_dflt input_ni)
 ```
 
 Source: [snmp.h:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-162) · [LMX adapter: net.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
@@ -8125,7 +8125,7 @@ void mib2_netif_added ( struct netif * ni )
 **Call shape [`mib2_netif_added`](../net.lm2#L23956):**
 
 ```lm2
-net\lwip\mib2_netif_added(input_ni)
+net.lwip\mib2_netif_added(input_ni)
 ```
 
 Source: [snmp.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-145) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945) · [snmp.h:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-146) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -8151,7 +8151,7 @@ void mib2_netif_removed ( struct netif * ni )
 **Call shape [`mib2_netif_removed`](../net.lm2#L23961):**
 
 ```lm2
-net\lwip\mib2_netif_removed(input_ni)
+net.lwip\mib2_netif_removed(input_ni)
 ```
 
 Source: [snmp.h:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-147) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -8178,7 +8178,7 @@ void mib2_remove_arp_entry ( struct netif * ni , ip4_addr_t * ip )
 **Call shape [`mib2_remove_arp_entry`](../net.lm2#L20975):**
 
 ```lm2
-net\lwip\mib2_remove_arp_entry(input_ni input_ip)
+net.lwip\mib2_remove_arp_entry(input_ni input_ip)
 ```
 
 Source: [snmp.h:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-152) · [LMX adapter: net.lm2:20962](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20962)
@@ -8204,7 +8204,7 @@ void mib2_remove_ip4 ( struct netif * ni )
 **Call shape [`mib2_remove_ip4`](../net.lm2#L23966):**
 
 ```lm2
-net\lwip\mib2_remove_ip4(input_ni)
+net.lwip\mib2_remove_ip4(input_ni)
 ```
 
 Source: [snmp.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-161) · [LMX adapter: net.lm2:23945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23945)
@@ -8231,7 +8231,7 @@ void mib2_remove_route_ip4 ( u8_t dflt , struct netif * ni )
 **Call shape [`mib2_remove_route_ip4`](../net.lm2#L22992):**
 
 ```lm2
-net\lwip\mib2_remove_route_ip4(input_dflt input_ni)
+net.lwip\mib2_remove_route_ip4(input_dflt input_ni)
 ```
 
 Source: [snmp.h:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-163) · [LMX adapter: net.lm2:22980](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22980)
@@ -8259,7 +8259,7 @@ void mib2_udp_bind ( struct udp_pcb * pcb )
 **Call shape [`mib2_udp_bind`](../net.lm2#L24173):**
 
 ```lm2
-net\lwip\mib2_udp_bind(input_pcb)
+net.lwip\mib2_udp_bind(input_pcb)
 ```
 
 Source: [snmp.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-166) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168) · [snmp.h:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-168) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
@@ -8285,7 +8285,7 @@ void mib2_udp_unbind ( struct udp_pcb * pcb )
 **Call shape [`mib2_udp_unbind`](../net.lm2#L24178):**
 
 ```lm2
-net\lwip\mib2_udp_unbind(input_pcb)
+net.lwip\mib2_udp_unbind(input_pcb)
 ```
 
 Source: [snmp.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsnmp.h&lang=en#line-169) · [LMX adapter: net.lm2:24168](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24168)
@@ -8314,7 +8314,7 @@ void mld6_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`mld6_input`](../net.lm2#L21666):**
 
 ```lm2
-net\lwip\mld6_input(input_p input_inp)
+net.lwip\mld6_input(input_p input_inp)
 ```
 
 **C implementation:** [mld6.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-227)
@@ -8345,7 +8345,7 @@ err_t mld6_joingroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupaddr
 **Call shape [`mld6_joingroup`](../net.lm2#L23472):**
 
 ```lm2
-net\lwip\mld6_joingroup(input_srcaddr input_groupaddr)
+net.lwip\mld6_joingroup(input_srcaddr input_groupaddr)
 ```
 
 **C implementation:** [mld6.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-315)
@@ -8376,7 +8376,7 @@ err_t mld6_joingroup_netif ( struct netif * netif , const ip6_addr_t * groupaddr
 **Call shape [`mld6_joingroup_netif`](../net.lm2#L20910):**
 
 ```lm2
-net\lwip\mld6_joingroup_netif(input_netif input_groupaddr)
+net.lwip\mld6_joingroup_netif(input_netif input_groupaddr)
 ```
 
 **C implementation:** [mld6.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-347)
@@ -8407,7 +8407,7 @@ err_t mld6_leavegroup ( const ip6_addr_t * srcaddr , const ip6_addr_t * groupadd
 **Call shape [`mld6_leavegroup`](../net.lm2#L23480):**
 
 ```lm2
-net\lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
+net.lwip\mld6_leavegroup(input_srcaddr input_groupaddr)
 ```
 
 **C implementation:** [mld6.c:404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-404)
@@ -8438,7 +8438,7 @@ err_t mld6_leavegroup_netif ( struct netif * netif , const ip6_addr_t * groupadd
 **Call shape [`mld6_leavegroup_netif`](../net.lm2#L20917):**
 
 ```lm2
-net\lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
+net.lwip\mld6_leavegroup_netif(input_netif input_groupaddr)
 ```
 
 **C implementation:** [mld6.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-437)
@@ -8472,7 +8472,7 @@ NULL if the group wasn't found.
 **Call shape [`mld6_lookfor_group`](../net.lm2#L20886):**
 
 ```lm2
-net\lwip\mld6_lookfor_group(input_ifp input_addr)
+net.lwip\mld6_lookfor_group(input_ifp input_addr)
 ```
 
 **C implementation:** [mld6.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-144)
@@ -8502,7 +8502,7 @@ void mld6_report_groups ( struct netif * netif )
 **Call shape [`mld6_report_groups`](../net.lm2#L23891):**
 
 ```lm2
-net\lwip\mld6_report_groups(input_netif)
+net.lwip\mld6_report_groups(input_netif)
 ```
 
 **C implementation:** [mld6.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-125)
@@ -8534,7 +8534,7 @@ err_t mld6_stop ( struct netif * netif )
 **Call shape [`mld6_stop`](../net.lm2#L23797):**
 
 ```lm2
-net\lwip\mld6_stop(input_netif)
+net.lwip\mld6_stop(input_netif)
 ```
 
 **C implementation:** [mld6.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fmld6.c&lang=en#line-96)
@@ -8562,7 +8562,7 @@ void mld6_tmr ( void )
 **Call shape [`mld6_tmr`](../net.lm2#L23226):**
 
 ```lm2
-net\lwip\mld6_tmr()
+net.lwip\mld6_tmr()
 ```
 
 <details>
@@ -8601,7 +8601,7 @@ void nd6_adjust_mld_membership ( struct netif * netif , s8_t addr_idx , u8_t new
 **Call shape [`nd6_adjust_mld_membership`](../net.lm2#L21173):**
 
 ```lm2
-net\lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
+net.lwip\nd6_adjust_mld_membership(input_netif input_addr_idx input_new_state)
 ```
 
 **C implementation:** [nd6.c:2455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2455)
@@ -8631,7 +8631,7 @@ void nd6_cleanup_netif ( struct netif * netif )
 **Call shape [`nd6_cleanup_netif`](../net.lm2#L23897):**
 
 ```lm2
-net\lwip\nd6_cleanup_netif(input_netif)
+net.lwip\nd6_cleanup_netif(input_netif)
 ```
 
 **C implementation:** [nd6.c:2418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2418)
@@ -8659,7 +8659,7 @@ void nd6_clear_destination_cache ( void )
 **Call shape [`nd6_clear_destination_cache`](../net.lm2#L23232):**
 
 ```lm2
-net\lwip\nd6_clear_destination_cache()
+net.lwip\nd6_clear_destination_cache()
 ```
 
 <details>
@@ -8699,7 +8699,7 @@ struct netif * nd6_find_route ( const ip6_addr_t * ip6addr )
 **Call shape [`nd6_find_route`](../net.lm2#L23434):**
 
 ```lm2
-net\lwip\nd6_find_route(input_ip6addr)
+net.lwip\nd6_find_route(input_ip6addr)
 ```
 
 <a id="worked-capi_b1a9f029ea1ca89b"></a>
@@ -8708,7 +8708,7 @@ net\lwip\nd6_find_route(input_ip6addr)
 Save the address returned by `nd6_find_route` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_netif net\lwip\nd6_find_route(ip6addr)
+address :@net.lwip\struct_netif net.lwip\nd6_find_route(ip6addr)
 hasAddress :int (address != 0)
 ```
 
@@ -8752,7 +8752,7 @@ u16_t nd6_get_destination_mtu ( const ip6_addr_t * ip6addr , struct netif * neti
 **Call shape [`nd6_get_destination_mtu`](../net.lm2#L19767):**
 
 ```lm2
-net\lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
+net.lwip\nd6_get_destination_mtu(input_ip6addr input_netif)
 ```
 
 **C implementation:** [nd6.c:2340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2340)
@@ -8788,7 +8788,7 @@ or ERR_MEM if low memory conditions prohibit sending the packet at all.
 **Call shape [`nd6_get_next_hop_addr_or_queue`](../net.lm2#L21128):**
 
 ```lm2
-net\lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
+net.lwip\nd6_get_next_hop_addr_or_queue(input_netif input_q input_ip6addr input_hwaddrp)
 ```
 
 <details>
@@ -8830,7 +8830,7 @@ void nd6_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`nd6_input`](../net.lm2#L21673):**
 
 ```lm2
-net\lwip\nd6_input(input_p input_inp)
+net.lwip\nd6_input(input_p input_inp)
 ```
 
 **C implementation:** [nd6.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-342)
@@ -8860,7 +8860,7 @@ void nd6_reachability_hint ( const ip6_addr_t * ip6addr )
 **Call shape [`nd6_reachability_hint`](../net.lm2#L23445):**
 
 ```lm2
-net\lwip\nd6_reachability_hint(input_ip6addr)
+net.lwip\nd6_reachability_hint(input_ip6addr)
 ```
 
 **C implementation:** [nd6.c:2372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2372)
@@ -8890,7 +8890,7 @@ void nd6_restart_netif ( struct netif * netif )
 **Call shape [`nd6_restart_netif`](../net.lm2#L23903):**
 
 ```lm2
-net\lwip\nd6_restart_netif(input_netif)
+net.lwip\nd6_restart_netif(input_netif)
 ```
 
 **C implementation:** [nd6.c:2482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fipv6%2Fnd6.c&lang=en#line-2482)
@@ -8918,7 +8918,7 @@ void nd6_tmr ( void )
 **Call shape [`nd6_tmr`](../net.lm2#L23238):**
 
 ```lm2
-net\lwip\nd6_tmr()
+net.lwip\nd6_tmr()
 ```
 
 <details>
@@ -8961,7 +8961,7 @@ void * netbuf_alloc ( struct netbuf * buf , u16_t size )
 **Call shape [`netbuf_alloc`](../net.lm2#L20326):**
 
 ```lm2
-net\lwip\netbuf_alloc(input_buf input_size)
+net.lwip\netbuf_alloc(input_buf input_size)
 ```
 
 Source: [netbuf.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-76) · [LMX adapter: net.lm2:20319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20319)
@@ -8988,7 +8988,7 @@ void netbuf_chain ( struct netbuf * head , struct netbuf * tail )
 **Call shape [`netbuf_chain`](../net.lm2#L23700):**
 
 ```lm2
-net\lwip\netbuf_chain(input_head input_tail)
+net.lwip\netbuf_chain(input_head input_tail)
 ```
 
 Source: [netbuf.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-80) · [LMX adapter: net.lm2:23695](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695)
@@ -9018,7 +9018,7 @@ err_t netbuf_data ( struct netbuf * buf , void * * dataptr , u16_t * len )
 **Call shape [`netbuf_data`](../net.lm2#L20314):**
 
 ```lm2
-net\lwip\netbuf_data(input_buf input_dataptr input_len)
+net.lwip\netbuf_data(input_buf input_dataptr input_len)
 ```
 
 Source: [netbuf.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-82) · [LMX adapter: net.lm2:20305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20305)
@@ -9044,7 +9044,7 @@ void netbuf_delete ( struct netbuf * buf )
 **Call shape [`netbuf_delete`](../net.lm2#L23681):**
 
 ```lm2
-net\lwip\netbuf_delete(input_buf)
+net.lwip\netbuf_delete(input_buf)
 ```
 
 Source: [netbuf.h:75](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-75) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -9070,7 +9070,7 @@ void netbuf_first ( struct netbuf * buf )
 **Call shape [`netbuf_first`](../net.lm2#L23686):**
 
 ```lm2
-net\lwip\netbuf_first(input_buf)
+net.lwip\netbuf_first(input_buf)
 ```
 
 Source: [netbuf.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-85) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -9096,7 +9096,7 @@ void netbuf_free ( struct netbuf * buf )
 **Call shape [`netbuf_free`](../net.lm2#L23691):**
 
 ```lm2
-net\lwip\netbuf_free(input_buf)
+net.lwip\netbuf_free(input_buf)
 ```
 
 Source: [netbuf.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-77) · [LMX adapter: net.lm2:23677](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -9124,7 +9124,7 @@ struct netbuf * netbuf_new ( void )
 **Call shape [`netbuf_new`](../net.lm2#L23042):**
 
 ```lm2
-net\lwip\netbuf_new()
+net.lwip\netbuf_new()
 ```
 
 Source: [netbuf.h:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-73) · [LMX adapter: net.lm2:23036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036) · [netbuf.h:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-74) · [LMX adapter: net.lm2:23036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036)
@@ -9152,7 +9152,7 @@ s8_t netbuf_next ( struct netbuf * buf )
 **Call shape [`netbuf_next`](../net.lm2#L23673):**
 
 ```lm2
-net\lwip\netbuf_next(input_buf)
+net.lwip\netbuf_next(input_buf)
 ```
 
 Source: [netbuf.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-84) · [LMX adapter: net.lm2:23668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23668)
@@ -9182,7 +9182,7 @@ err_t netbuf_ref ( struct netbuf * buf , const void * dataptr , u16_t size )
 **Call shape [`netbuf_ref`](../net.lm2#L20300):**
 
 ```lm2
-net\lwip\netbuf_ref(input_buf input_dataptr input_size)
+net.lwip\netbuf_ref(input_buf input_dataptr input_size)
 ```
 
 Source: [netbuf.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-78) · [LMX adapter: net.lm2:20291](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20291)
@@ -9211,7 +9211,7 @@ err_t netconn_accept ( struct netconn * conn , struct netconn * * new_conn )
 **Call shape [`netconn_accept`](../net.lm2#L20459):**
 
 ```lm2
-net\lwip\netconn_accept(input_conn input_new_conn)
+net.lwip\netconn_accept(input_conn input_new_conn)
 ```
 
 Source: [api.h:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-331) · [LMX adapter: net.lm2:20452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452) · [api.h:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-333) · [LMX adapter: net.lm2:20452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452)
@@ -9241,7 +9241,7 @@ err_t netconn_bind ( struct netconn * conn , const ip_addr_t * addr , u16_t port
 **Call shape [`netconn_bind`](../net.lm2#L20374):**
 
 ```lm2
-net\lwip\netconn_bind(input_conn input_addr input_port)
+net.lwip\netconn_bind(input_conn input_addr input_port)
 ```
 
 Source: [api.h:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-323) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365) · [api.h:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-326) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
@@ -9270,7 +9270,7 @@ err_t netconn_bind_if ( struct netconn * conn , u8_t if_idx )
 **Call shape [`netconn_bind_if`](../net.lm2#L20568):**
 
 ```lm2
-net\lwip\netconn_bind_if(input_conn input_if_idx)
+net.lwip\netconn_bind_if(input_conn input_if_idx)
 ```
 
 Source: [api.h:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-327) · [LMX adapter: net.lm2:20561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20561)
@@ -9298,7 +9298,7 @@ err_t netconn_close ( struct netconn * conn )
 **Call shape [`netconn_close`](../net.lm2#L23710):**
 
 ```lm2
-net\lwip\netconn_close(input_conn)
+net.lwip\netconn_close(input_conn)
 ```
 
 Source: [api.h:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-350) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -9328,7 +9328,7 @@ err_t netconn_connect ( struct netconn * conn , const ip_addr_t * addr , u16_t p
 **Call shape [`netconn_connect`](../net.lm2#L20381):**
 
 ```lm2
-net\lwip\netconn_connect(input_conn input_addr input_port)
+net.lwip\netconn_connect(input_conn input_addr input_port)
 ```
 
 Source: [api.h:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-328) · [LMX adapter: net.lm2:20365](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
@@ -9356,7 +9356,7 @@ err_t netconn_delete ( struct netconn * conn )
 **Call shape [`netconn_delete`](../net.lm2#L23715):**
 
 ```lm2
-net\lwip\netconn_delete(input_conn)
+net.lwip\netconn_delete(input_conn)
 ```
 
 Source: [api.h:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-315) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -9384,7 +9384,7 @@ err_t netconn_disconnect ( struct netconn * conn )
 **Call shape [`netconn_disconnect`](../net.lm2#L23720):**
 
 ```lm2
-net\lwip\netconn_disconnect(input_conn)
+net.lwip\netconn_disconnect(input_conn)
 ```
 
 Source: [api.h:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-329) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -9412,7 +9412,7 @@ err_t netconn_err ( struct netconn * conn )
 **Call shape [`netconn_err`](../net.lm2#L23725):**
 
 ```lm2
-net\lwip\netconn_err(input_conn)
+net.lwip\netconn_err(input_conn)
 ```
 
 Source: [api.h:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-369) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -9445,7 +9445,7 @@ err_t netconn_getaddr ( struct netconn * conn , ip_addr_t * addr , u16_t * port 
 **Call shape [`netconn_getaddr`](../net.lm2#L20414):**
 
 ```lm2
-net\lwip\netconn_getaddr(input_conn input_addr input_port input_local)
+net.lwip\netconn_getaddr(input_conn input_addr input_port input_local)
 ```
 
 Source: [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402) · [api.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-319) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402) · [api.h:316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-316) · [LMX adapter: net.lm2:20402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20402)
@@ -9474,7 +9474,7 @@ err_t netconn_gethostbyname ( const char * name , ip_addr_t * addr )
 **Call shape [`netconn_gethostbyname`](../net.lm2#L19010):**
 
 ```lm2
-net\lwip\netconn_gethostbyname(input_name input_addr)
+net.lwip\netconn_gethostbyname(input_name input_addr)
 ```
 
 Source: [api.h:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-364) · [LMX adapter: net.lm2:19003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19003)
@@ -9504,7 +9504,7 @@ err_t netconn_gethostbyname_addrtype ( const char * name , ip_addr_t * addr , u8
 **Call shape [`netconn_gethostbyname_addrtype`](../net.lm2#L19081):**
 
 ```lm2
-net\lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
+net.lwip\netconn_gethostbyname_addrtype(input_name input_addr input_dns_addrtype)
 ```
 
 Source: [api.h:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-361) · [LMX adapter: net.lm2:19072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19072)
@@ -9535,7 +9535,7 @@ err_t netconn_join_leave_group ( struct netconn * conn , const ip_addr_t * multi
 **Call shape [`netconn_join_leave_group`](../net.lm2#L20360):**
 
 ```lm2
-net\lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
+net.lwip\netconn_join_leave_group(input_conn input_multiaddr input_netif_addr input_join_or_leave)
 ```
 
 Source: [api.h:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-354) · [LMX adapter: net.lm2:20350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20350)
@@ -9566,7 +9566,7 @@ err_t netconn_join_leave_group_netif ( struct netconn * conn , const ip_addr_t *
 **Call shape [`netconn_join_leave_group_netif`](../net.lm2#L20397):**
 
 ```lm2
-net\lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
+net.lwip\netconn_join_leave_group_netif(input_conn input_multiaddr input_if_idx input_join_or_leave)
 ```
 
 Source: [api.h:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-356) · [LMX adapter: net.lm2:20386](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20386)
@@ -9595,7 +9595,7 @@ err_t netconn_listen_with_backlog ( struct netconn * conn , u8_t backlog )
 **Call shape [`netconn_listen_with_backlog`](../net.lm2#L20557):**
 
 ```lm2
-net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
+net.lwip\netconn_listen_with_backlog(input_conn input_backlog)
 ```
 
 Source: [api.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-330) · [LMX adapter: net.lm2:20550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20550)
@@ -9625,7 +9625,7 @@ struct netconn * netconn_new_with_proto_and_callback ( enum netconn_type t , u8_
 **Call shape [`netconn_new_with_proto_and_callback`](../net.lm2#L19170):**
 
 ```lm2
-net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
+net.lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
 ```
 
 Source: [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161) · [api.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-312) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161) · [api.h:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:19161](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161)
@@ -9653,7 +9653,7 @@ err_t netconn_prepare_delete ( struct netconn * conn )
 **Call shape [`netconn_prepare_delete`](../net.lm2#L23730):**
 
 ```lm2
-net\lwip\netconn_prepare_delete(input_conn)
+net.lwip\netconn_prepare_delete(input_conn)
 ```
 
 Source: [api.h:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-314) · [LMX adapter: net.lm2:23705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -9682,7 +9682,7 @@ err_t netconn_recv ( struct netconn * conn , struct netbuf * * new_buf )
 **Call shape [`netconn_recv`](../net.lm2#L20426):**
 
 ```lm2
-net\lwip\netconn_recv(input_conn input_new_buf)
+net.lwip\netconn_recv(input_conn input_new_buf)
 ```
 
 Source: [api.h:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-334) · [LMX adapter: net.lm2:20419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
@@ -9711,7 +9711,7 @@ err_t netconn_recv_tcp_pbuf ( struct netconn * conn , struct pbuf * * new_buf )
 **Call shape [`netconn_recv_tcp_pbuf`](../net.lm2#L20471):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
+net.lwip\netconn_recv_tcp_pbuf(input_conn input_new_buf)
 ```
 
 Source: [api.h:337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-337) · [LMX adapter: net.lm2:20464](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20464)
@@ -9741,7 +9741,7 @@ err_t netconn_recv_tcp_pbuf_flags ( struct netconn * conn , struct pbuf * * new_
 **Call shape [`netconn_recv_tcp_pbuf_flags`](../net.lm2#L20486):**
 
 ```lm2
-net\lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
+net.lwip\netconn_recv_tcp_pbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Source: [api.h:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-338) · [LMX adapter: net.lm2:20476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20476)
@@ -9770,7 +9770,7 @@ err_t netconn_recv_udp_raw_netbuf ( struct netconn * conn , struct netbuf * * ne
 **Call shape [`netconn_recv_udp_raw_netbuf`](../net.lm2#L20432):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
+net.lwip\netconn_recv_udp_raw_netbuf(input_conn input_new_buf)
 ```
 
 Source: [api.h:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-335) · [LMX adapter: net.lm2:20419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
@@ -9800,7 +9800,7 @@ err_t netconn_recv_udp_raw_netbuf_flags ( struct netconn * conn , struct netbuf 
 **Call shape [`netconn_recv_udp_raw_netbuf_flags`](../net.lm2#L20447):**
 
 ```lm2
-net\lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
+net.lwip\netconn_recv_udp_raw_netbuf_flags(input_conn input_new_buf input_apiflags)
 ```
 
 Source: [api.h:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-336) · [LMX adapter: net.lm2:20437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20437)
@@ -9829,7 +9829,7 @@ err_t netconn_send ( struct netconn * conn , struct netbuf * buf )
 **Call shape [`netconn_send`](../net.lm2#L20498):**
 
 ```lm2
-net\lwip\netconn_send(input_conn input_buf)
+net.lwip\netconn_send(input_conn input_buf)
 ```
 
 Source: [api.h:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-342) · [LMX adapter: net.lm2:20491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20491)
@@ -9860,7 +9860,7 @@ err_t netconn_sendto ( struct netconn * conn , struct netbuf * buf , const ip_ad
 **Call shape [`netconn_sendto`](../net.lm2#L20514):**
 
 ```lm2
-net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
+net.lwip\netconn_sendto(input_conn input_buf input_addr input_port)
 ```
 
 Source: [api.h:340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-340) · [LMX adapter: net.lm2:20503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20503)
@@ -9890,7 +9890,7 @@ err_t netconn_shutdown ( struct netconn * conn , u8_t shut_rx , u8_t shut_tx )
 **Call shape [`netconn_shutdown`](../net.lm2#L20581):**
 
 ```lm2
-net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
+net.lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
 ```
 
 Source: [api.h:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-351) · [LMX adapter: net.lm2:20573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20573)
@@ -9919,7 +9919,7 @@ err_t netconn_tcp_recvd ( struct netconn * conn , size_t len )
 **Call shape [`netconn_tcp_recvd`](../net.lm2#L20545):**
 
 ```lm2
-net\lwip\netconn_tcp_recvd(input_conn input_len)
+net.lwip\netconn_tcp_recvd(input_conn input_len)
 ```
 
 Source: [api.h:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-339) · [LMX adapter: net.lm2:20538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20538)
@@ -9943,7 +9943,7 @@ void netconn_thread_cleanup ( void )
 **Call shape [`netconn_thread_cleanup`](../net.lm2#L23243):**
 
 ```lm2
-net\lwip\netconn_thread_cleanup()
+net.lwip\netconn_thread_cleanup()
 ```
 
 Source: [api.h:422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-422) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -9967,7 +9967,7 @@ void netconn_thread_init ( void )
 **Call shape [`netconn_thread_init`](../net.lm2#L23248):**
 
 ```lm2
-net\lwip\netconn_thread_init()
+net.lwip\netconn_thread_init()
 ```
 
 Source: [api.h:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-421) · [LMX adapter: net.lm2:23115](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -9999,7 +9999,7 @@ err_t netconn_write_partly ( struct netconn * conn , const void * dataptr , size
 **Call shape [`netconn_write_partly`](../net.lm2#L20345):**
 
 ```lm2
-net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
+net.lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
 ```
 
 Source: [api.h:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-343) · [LMX adapter: net.lm2:20331](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20331)
@@ -10031,7 +10031,7 @@ err_t netconn_write_vectors_partly ( struct netconn * conn , struct netvector * 
 **Call shape [`netconn_write_vectors_partly`](../net.lm2#L20533):**
 
 ```lm2
-net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
+net.lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
 ```
 
 Source: [api.h:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-345) · [LMX adapter: net.lm2:20519](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20519)
@@ -10065,7 +10065,7 @@ struct netif * netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 **Call shape [`netif_add`](../net.lm2#L20789):**
 
 ```lm2
-net\lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+net.lwip\netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 **C implementation:** [netif.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-287)
@@ -10094,7 +10094,7 @@ void netif_add_ext_callback ( netif_ext_callback_t * callback , netif_ext_callba
 **Call shape [`netif_add_ext_callback`](../net.lm2#L19980):**
 
 ```lm2
-net\lwip\netif_add_ext_callback(input_callback input_fn)
+net.lwip\netif_add_ext_callback(input_callback input_fn)
 ```
 
 **C implementation:** [netif.c:1797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1797)
@@ -10126,7 +10126,7 @@ err_t netif_add_ip6_address ( struct netif * netif , const ip6_addr_t * ip6addr 
 **Call shape [`netif_add_ip6_address`](../net.lm2#L20945):**
 
 ```lm2
-net\lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
+net.lwip\netif_add_ip6_address(input_netif input_ip6addr input_chosen_idx)
 ```
 
 **C implementation:** [netif.c:1621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1621)
@@ -10159,7 +10159,7 @@ struct netif * netif_add_noaddr ( struct netif * netif , void * state , netif_in
 **Call shape [`netif_add_noaddr`](../net.lm2#L20662):**
 
 ```lm2
-net\lwip\netif_add_noaddr(input_netif input_state input_init input_input)
+net.lwip\netif_add_noaddr(input_netif input_state input_init input_input)
 ```
 
 **C implementation:** [netif.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-250)
@@ -10187,7 +10187,7 @@ u8_t netif_alloc_client_data_id ( void )
 **Call shape [`netif_alloc_client_data_id`](../net.lm2#L23106):**
 
 ```lm2
-net\lwip\netif_alloc_client_data_id()
+net.lwip\netif_alloc_client_data_id()
 ```
 
 **C implementation:** [netif.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1343)
@@ -10216,7 +10216,7 @@ void netif_create_ip6_linklocal_address ( struct netif * netif , u8_t from_mac_4
 **Call shape [`netif_create_ip6_linklocal_address`](../net.lm2#L21197):**
 
 ```lm2
-net\lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
+net.lwip\netif_create_ip6_linklocal_address(input_netif input_from_mac_48bit)
 ```
 
 **C implementation:** [netif.c:1553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1553)
@@ -10248,7 +10248,7 @@ struct netif * netif_find ( const char * name )
 **Call shape [`netif_find`](../net.lm2#L18727):**
 
 ```lm2
-net\lwip\netif_find(input_name)
+net.lwip\netif_find(input_name)
 ```
 
 **C implementation:** [netif.c:1757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1757)
@@ -10278,7 +10278,7 @@ struct netif * netif_get_by_index ( u8_t idx )
 **Call shape [`netif_get_by_index`](../net.lm2#L24388):**
 
 ```lm2
-net\lwip\netif_get_by_index(input_idx)
+net.lwip\netif_get_by_index(input_idx)
 ```
 
 **C implementation:** [netif.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1732)
@@ -10312,7 +10312,7 @@ s8_t netif_get_ip6_addr_match ( struct netif * netif , const ip6_addr_t * ip6add
 **Call shape [`netif_get_ip6_addr_match`](../net.lm2#L20931):**
 
 ```lm2
-net\lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
+net.lwip\netif_get_ip6_addr_match(input_netif input_ip6addr)
 ```
 
 <details>
@@ -10349,7 +10349,7 @@ struct netif * netif_get_loopif ( void )
 **Call shape [`netif_get_loopif`](../net.lm2#L23050):**
 
 ```lm2
-net\lwip\netif_get_loopif()
+net.lwip\netif_get_loopif()
 ```
 
 **C implementation:** [netif.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-147)
@@ -10380,7 +10380,7 @@ char * netif_index_to_name ( u8_t idx , char * name )
 **Call shape [`netif_index_to_name`](../net.lm2#L22928):**
 
 ```lm2
-net\lwip\netif_index_to_name(input_idx input_name)
+net.lwip\netif_index_to_name(input_idx input_name)
 ```
 
 **C implementation:** [netif.c:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1712)
@@ -10406,7 +10406,7 @@ void netif_init ( void )
 **Call shape [`netif_init`](../net.lm2#L23253):**
 
 ```lm2
-net\lwip\netif_init()
+net.lwip\netif_init()
 ```
 
 **C implementation:** [netif.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-188)
@@ -10437,7 +10437,7 @@ err_t netif_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`netif_input`](../net.lm2#L21635):**
 
 ```lm2
-net\lwip\netif_input(input_p input_inp)
+net.lwip\netif_input(input_p input_inp)
 ```
 
 **C implementation:** [netif.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-228)
@@ -10469,7 +10469,7 @@ void netif_invoke_ext_callback ( struct netif * netif , netif_nsc_reason_t reaso
 **Call shape [`netif_invoke_ext_callback`](../net.lm2#L20595):**
 
 ```lm2
-net\lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
+net.lwip\netif_invoke_ext_callback(input_netif input_reason input_args)
 ```
 
 **C implementation:** [netif.c:1847](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1847)
@@ -10499,7 +10499,7 @@ void netif_ip6_addr_set ( struct netif * netif , s8_t addr_idx , const ip6_addr_
 **Call shape [`netif_ip6_addr_set`](../net.lm2#L21141):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
+net.lwip\netif_ip6_addr_set(input_netif input_addr_idx input_addr6)
 ```
 
 <details>
@@ -10541,7 +10541,7 @@ void netif_ip6_addr_set_parts ( struct netif * netif , s8_t addr_idx , u32_t i0 
 **Call shape [`netif_ip6_addr_set_parts`](../net.lm2#L21158):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
+net.lwip\netif_ip6_addr_set_parts(input_netif input_addr_idx input_i0 input_i1 input_i2 input_i3)
 ```
 
 **C implementation:** [netif.c:1392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1392)
@@ -10571,7 +10571,7 @@ void netif_ip6_addr_set_state ( struct netif * netif , s8_t addr_idx , u8_t stat
 **Call shape [`netif_ip6_addr_set_state`](../net.lm2#L21185):**
 
 ```lm2
-net\lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
+net.lwip\netif_ip6_addr_set_state(input_netif input_addr_idx input_state)
 ```
 
 **C implementation:** [netif.c:1449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1449)
@@ -10603,7 +10603,7 @@ ERR_MEM if the pbuf used to copy the packet couldn't be allocated
 **Call shape [`netif_loop_output`](../net.lm2#L21072):**
 
 ```lm2
-net\lwip\netif_loop_output(input_netif input_p)
+net.lwip\netif_loop_output(input_netif input_p)
 ```
 
 **C implementation:** [netif.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1123)
@@ -10633,7 +10633,7 @@ u8_t netif_name_to_index ( const char * name )
 **Call shape [`netif_name_to_index`](../net.lm2#L18736):**
 
 ```lm2
-net\lwip\netif_name_to_index(input_name)
+net.lwip\netif_name_to_index(input_name)
 ```
 
 **C implementation:** [netif.c:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1693)
@@ -10663,7 +10663,7 @@ void netif_poll ( struct netif * netif )
 **Call shape [`netif_poll`](../net.lm2#L23911):**
 
 ```lm2
-net\lwip\netif_poll(input_netif)
+net.lwip\netif_poll(input_netif)
 ```
 
 **C implementation:** [netif.c:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1254)
@@ -10691,7 +10691,7 @@ void netif_poll_all ( void )
 **Call shape [`netif_poll_all`](../net.lm2#L23259):**
 
 ```lm2
-net\lwip\netif_poll_all()
+net.lwip\netif_poll_all()
 ```
 
 **C implementation:** [netif.c:1324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1324)
@@ -10719,7 +10719,7 @@ void netif_remove ( struct netif * netif )
 **Call shape [`netif_remove`](../net.lm2#L23916):**
 
 ```lm2
-net\lwip\netif_remove(input_netif)
+net.lwip\netif_remove(input_netif)
 ```
 
 **C implementation:** [netif.c:766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-766)
@@ -10747,7 +10747,7 @@ void netif_remove_ext_callback ( netif_ext_callback_t * callback )
 **Call shape [`netif_remove_ext_callback`](../net.lm2#L23534):**
 
 ```lm2
-net\lwip\netif_remove_ext_callback(input_callback)
+net.lwip\netif_remove_ext_callback(input_callback)
 ```
 
 **C implementation:** [netif.c:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1814)
@@ -10778,7 +10778,7 @@ void netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr , const i
 **Call shape [`netif_set_addr`](../net.lm2#L20834):**
 
 ```lm2
-net\lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+net.lwip\netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 **C implementation:** [netif.c:681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-681)
@@ -10806,7 +10806,7 @@ void netif_set_default ( struct netif * netif )
 **Call shape [`netif_set_default`](../net.lm2#L23921):**
 
 ```lm2
-net\lwip\netif_set_default(input_netif)
+net.lwip\netif_set_default(input_netif)
 ```
 
 **C implementation:** [netif.c:851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-851)
@@ -10834,7 +10834,7 @@ void netif_set_down ( struct netif * netif )
 **Call shape [`netif_set_down`](../net.lm2#L23926):**
 
 ```lm2
-net\lwip\netif_set_down(input_netif)
+net.lwip\netif_set_down(input_netif)
 ```
 
 **C implementation:** [netif.c:951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-951)
@@ -10863,7 +10863,7 @@ void netif_set_gw ( struct netif * netif , const ip4_addr_t * gw )
 **Call shape [`netif_set_gw`](../net.lm2#L20717):**
 
 ```lm2
-net\lwip\netif_set_gw(input_netif input_gw)
+net.lwip\netif_set_gw(input_netif input_gw)
 ```
 
 <details>
@@ -10899,7 +10899,7 @@ void netif_set_ipaddr ( struct netif * netif , const ip4_addr_t * ipaddr )
 **Call shape [`netif_set_ipaddr`](../net.lm2#L20759):**
 
 ```lm2
-net\lwip\netif_set_ipaddr(input_netif input_ipaddr)
+net.lwip\netif_set_ipaddr(input_netif input_ipaddr)
 ```
 
 <details>
@@ -10938,7 +10938,7 @@ void netif_set_link_callback ( struct netif * netif , netif_status_callback_fn l
 **Call shape [`netif_set_link_callback`](../net.lm2#L20608):**
 
 ```lm2
-net\lwip\netif_set_link_callback(input_netif input_link_callback)
+net.lwip\netif_set_link_callback(input_netif input_link_callback)
 ```
 
 **C implementation:** [netif.c:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1096)
@@ -10966,7 +10966,7 @@ void netif_set_link_down ( struct netif * netif )
 **Call shape [`netif_set_link_down`](../net.lm2#L23931):**
 
 ```lm2
-net\lwip\netif_set_link_down(input_netif)
+net.lwip\netif_set_link_down(input_netif)
 ```
 
 **C implementation:** [netif.c:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1058)
@@ -10994,7 +10994,7 @@ void netif_set_link_up ( struct netif * netif )
 **Call shape [`netif_set_link_up`](../net.lm2#L23936):**
 
 ```lm2
-net\lwip\netif_set_link_up(input_netif)
+net.lwip\netif_set_link_up(input_netif)
 ```
 
 **C implementation:** [netif.c:1020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1020)
@@ -11023,7 +11023,7 @@ void netif_set_netmask ( struct netif * netif , const ip4_addr_t * netmask )
 **Call shape [`netif_set_netmask`](../net.lm2#L20769):**
 
 ```lm2
-net\lwip\netif_set_netmask(input_netif input_netmask)
+net.lwip\netif_set_netmask(input_netif input_netmask)
 ```
 
 <details>
@@ -11060,7 +11060,7 @@ void netif_set_remove_callback ( struct netif * netif , netif_status_callback_fn
 **Call shape [`netif_set_remove_callback`](../net.lm2#L20619):**
 
 ```lm2
-net\lwip\netif_set_remove_callback(input_netif input_remove_callback)
+net.lwip\netif_set_remove_callback(input_netif input_remove_callback)
 ```
 
 **C implementation:** [netif.c:1005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-1005)
@@ -11089,7 +11089,7 @@ void netif_set_status_callback ( struct netif * netif , netif_status_callback_fn
 **Call shape [`netif_set_status_callback`](../net.lm2#L20630):**
 
 ```lm2
-net\lwip\netif_set_status_callback(input_netif input_status_callback)
+net.lwip\netif_set_status_callback(input_netif input_status_callback)
 ```
 
 **C implementation:** [netif.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-989)
@@ -11117,7 +11117,7 @@ void netif_set_up ( struct netif * netif )
 **Call shape [`netif_set_up`](../net.lm2#L23941):**
 
 ```lm2
-net\lwip\netif_set_up(input_netif)
+net.lwip\netif_set_up(input_netif)
 ```
 
 **C implementation:** [netif.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fnetif.c&lang=en#line-873)
@@ -11149,7 +11149,7 @@ err_t netifapi_arp_add ( const ip4_addr_t * ipaddr , struct eth_addr * ethaddr ,
 **Call shape [`netifapi_arp_add`](../net.lm2#L19737):**
 
 ```lm2
-net\lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
+net.lwip\netifapi_arp_add(input_ipaddr input_ethaddr input_type)
 ```
 
 Source: [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728) · [netifapi.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-66) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728) · [netifapi.h:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-65) · [LMX adapter: net.lm2:19728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19728)
@@ -11178,7 +11178,7 @@ err_t netifapi_arp_remove ( const ip4_addr_t * ipaddr , enum netifapi_arp_entry 
 **Call shape [`netifapi_arp_remove`](../net.lm2#L19692):**
 
 ```lm2
-net\lwip\netifapi_arp_remove(input_ipaddr input_type)
+net.lwip\netifapi_arp_remove(input_ipaddr input_type)
 ```
 
 Source: [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685) · [netifapi.h:68](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-68) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685) · [netifapi.h:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-67) · [LMX adapter: net.lm2:19685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19685)
@@ -11212,7 +11212,7 @@ err_t netifapi_netif_add ( struct netif * netif , const ip4_addr_t * ipaddr , co
 **Call shape [`netifapi_netif_add`](../net.lm2#L20808):**
 
 ```lm2
-net\lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
+net.lwip\netifapi_netif_add(input_netif input_ipaddr input_netmask input_gw input_state input_init input_input)
 ```
 
 Source: [netifapi.h:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-71) · [LMX adapter: net.lm2:20793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20793)
@@ -11242,7 +11242,7 @@ err_t netifapi_netif_common ( struct netif * netif , netifapi_void_fn voidfunc ,
 **Call shape [`netifapi_netif_common`](../net.lm2#L20646):**
 
 ```lm2
-net\lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
+net.lwip\netifapi_netif_common(input_netif input_voidfunc input_errtfunc)
 ```
 
 Source: [netifapi.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-82) · [LMX adapter: net.lm2:20635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20635)
@@ -11271,7 +11271,7 @@ err_t netifapi_netif_index_to_name ( u8_t index , char * name )
 **Call shape [`netifapi_netif_index_to_name`](../net.lm2#L22939):**
 
 ```lm2
-net\lwip\netifapi_netif_index_to_name(input_index input_name)
+net.lwip\netifapi_netif_index_to_name(input_index input_name)
 ```
 
 Source: [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932) · [netifapi.h:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-88) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932) · [netifapi.h:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-87) · [LMX adapter: net.lm2:22932](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22932)
@@ -11300,7 +11300,7 @@ err_t netifapi_netif_name_to_index ( const char * name , u8_t * index )
 **Call shape [`netifapi_netif_name_to_index`](../net.lm2#L19113):**
 
 ```lm2
-net\lwip\netifapi_netif_name_to_index(input_name input_index)
+net.lwip\netifapi_netif_name_to_index(input_name input_index)
 ```
 
 Source: [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106) · [netifapi.h:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-86) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106) · [netifapi.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-85) · [LMX adapter: net.lm2:19106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19106)
@@ -11331,7 +11331,7 @@ err_t netifapi_netif_set_addr ( struct netif * netif , const ip4_addr_t * ipaddr
 **Call shape [`netifapi_netif_set_addr`](../net.lm2#L20822):**
 
 ```lm2
-net\lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
+net.lwip\netifapi_netif_set_addr(input_netif input_ipaddr input_netmask input_gw)
 ```
 
 Source: [netifapi.h:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetifapi.h&lang=en#line-78) · [LMX adapter: net.lm2:20813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20813)
@@ -11362,7 +11362,7 @@ u8_t pbuf_add_header ( struct pbuf * p , size_t header_size_increment )
 **Call shape [`pbuf_add_header`](../net.lm2#L21795):**
 
 ```lm2
-net\lwip\pbuf_add_header(input_p input_header_size_increment)
+net.lwip\pbuf_add_header(input_p input_header_size_increment)
 ```
 
 <details>
@@ -11405,7 +11405,7 @@ u8_t pbuf_add_header_force ( struct pbuf * p , size_t header_size_increment )
 **Call shape [`pbuf_add_header_force`](../net.lm2#L21803):**
 
 ```lm2
-net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
+net.lwip\pbuf_add_header_force(input_p input_header_size_increment)
 ```
 
 **C implementation:** [pbuf.c:566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-566)
@@ -11440,7 +11440,7 @@ is the first pbuf of a pbuf chain.
 **Call shape [`pbuf_alloc`](../net.lm2#L19542):**
 
 ```lm2
-net\lwip\pbuf_alloc(input_l input_length input_type)
+net.lwip\pbuf_alloc(input_l input_length input_type)
 ```
 
 **C implementation:** [pbuf.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-226)
@@ -11472,7 +11472,7 @@ struct pbuf * pbuf_alloc_reference ( void * payload , u16_t length , pbuf_type t
 **Call shape [`pbuf_alloc_reference`](../net.lm2#L19633):**
 
 ```lm2
-net\lwip\pbuf_alloc_reference(input_payload input_length input_type)
+net.lwip\pbuf_alloc_reference(input_payload input_length input_type)
 ```
 
 **C implementation:** [pbuf.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-329)
@@ -11507,7 +11507,7 @@ struct pbuf * pbuf_alloced_custom ( pbuf_layer l , u16_t length , pbuf_type type
 **Call shape [`pbuf_alloced_custom`](../net.lm2#L19566):**
 
 ```lm2
-net\lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
+net.lwip\pbuf_alloced_custom(input_l input_length input_type input_p input_payload_mem input_payload_mem_len)
 ```
 
 **C implementation:** [pbuf.c:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-365)
@@ -11536,7 +11536,7 @@ void pbuf_cat ( struct pbuf * head , struct pbuf * tail )
 **Call shape [`pbuf_cat`](../net.lm2#L23976):**
 
 ```lm2
-net\lwip\pbuf_cat(input_head input_tail)
+net.lwip\pbuf_cat(input_head input_tail)
 ```
 
 **C implementation:** [pbuf.c:857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-857)
@@ -11565,7 +11565,7 @@ void pbuf_chain ( struct pbuf * head , struct pbuf * tail )
 **Call shape [`pbuf_chain`](../net.lm2#L23982):**
 
 ```lm2
-net\lwip\pbuf_chain(input_head input_tail)
+net.lwip\pbuf_chain(input_head input_tail)
 ```
 
 <details>
@@ -11609,7 +11609,7 @@ u16_t pbuf_clen ( const struct pbuf * p )
 **Call shape [`pbuf_clen`](../net.lm2#L23525):**
 
 ```lm2
-net\lwip\pbuf_clen(input_p)
+net.lwip\pbuf_clen(input_p)
 ```
 
 **C implementation:** [pbuf.c:813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-813)
@@ -11641,7 +11641,7 @@ struct pbuf * pbuf_clone ( pbuf_layer l , pbuf_type type , struct pbuf * p )
 **Call shape [`pbuf_clone`](../net.lm2#L19518):**
 
 ```lm2
-net\lwip\pbuf_clone(input_l input_type input_p)
+net.lwip\pbuf_clone(input_l input_type input_p)
 ```
 
 **C implementation:** [pbuf.c:1346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1346)
@@ -11673,7 +11673,7 @@ or the old pbuf if allocation fails
 **Call shape [`pbuf_coalesce`](../net.lm2#L21340):**
 
 ```lm2
-net\lwip\pbuf_coalesce(input_p input_layer)
+net.lwip\pbuf_coalesce(input_p input_layer)
 ```
 
 **C implementation:** [pbuf.c:1318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1318)
@@ -11707,7 +11707,7 @@ ERR_VAL if any of the pbufs are part of a queue
 **Call shape [`pbuf_copy`](../net.lm2#L21563):**
 
 ```lm2
-net\lwip\pbuf_copy(input_p_to input_p_from)
+net.lwip\pbuf_copy(input_p_to input_p_from)
 ```
 
 **C implementation:** [pbuf.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-962)
@@ -11740,7 +11740,7 @@ u16_t pbuf_copy_partial ( const struct pbuf * p , void * dataptr , u16_t len , u
 **Call shape [`pbuf_copy_partial`](../net.lm2#L19853):**
 
 ```lm2
-net\lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
+net.lwip\pbuf_copy_partial(input_p input_dataptr input_len input_offset)
 ```
 
 **C implementation:** [pbuf.c:1061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1061)
@@ -11776,7 +11776,7 @@ ERR_VAL if any of the pbufs are part of a queue
 **Call shape [`pbuf_copy_partial_pbuf`](../net.lm2#L21580):**
 
 ```lm2
-net\lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
+net.lwip\pbuf_copy_partial_pbuf(input_p_to input_p_from input_copy_len input_offset)
 ```
 
 **C implementation:** [pbuf.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-989)
@@ -11808,7 +11808,7 @@ struct pbuf * pbuf_dechain ( struct pbuf * p )
 **Call shape [`pbuf_dechain`](../net.lm2#L24007):**
 
 ```lm2
-net\lwip\pbuf_dechain(input_p)
+net.lwip\pbuf_dechain(input_p)
 ```
 
 <details>
@@ -11854,7 +11854,7 @@ within the (first) pbuf (no pbuf queues!)
 **Call shape [`pbuf_fill_chksum`](../net.lm2#L21864):**
 
 ```lm2
-net\lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
+net.lwip\pbuf_fill_chksum(input_p input_start_offset input_dataptr input_len input_chksum)
 ```
 
 **C implementation:** [pbuf.c:1374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1374)
@@ -11887,7 +11887,7 @@ from the head of the chain.
 **Call shape [`pbuf_free`](../net.lm2#L24039):**
 
 ```lm2
-net\lwip\pbuf_free(input_p)
+net.lwip\pbuf_free(input_p)
 ```
 
 <details>
@@ -11936,7 +11936,7 @@ err_t pbuf_free_callback ( struct pbuf * p )
 **Call shape [`pbuf_free_callback`](../net.lm2#L24017):**
 
 ```lm2
-net\lwip\pbuf_free_callback(input_p)
+net.lwip\pbuf_free_callback(input_p)
 ```
 
 Source: [tcpip.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-95) · [LMX adapter: net.lm2:24011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011) · [tcpip.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-96) · [LMX adapter: net.lm2:24011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24011)
@@ -11967,7 +11967,7 @@ struct pbuf * pbuf_free_header ( struct pbuf * q , u16_t size )
 **Call shape [`pbuf_free_header`](../net.lm2#L21844):**
 
 ```lm2
-net\lwip\pbuf_free_header(input_q input_size)
+net.lwip\pbuf_free_header(input_q input_size)
 ```
 
 **C implementation:** [pbuf.c:676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-676)
@@ -11995,7 +11995,7 @@ void pbuf_free_ooseq ( void )
 **Call shape [`pbuf_free_ooseq`](../net.lm2#L23266):**
 
 ```lm2
-net\lwip\pbuf_free_ooseq()
+net.lwip\pbuf_free_ooseq()
 ```
 
 <details>
@@ -12034,7 +12034,7 @@ u8_t pbuf_get_at ( const struct pbuf * p , u16_t offset )
 **Call shape [`pbuf_get_at`](../net.lm2#L19878):**
 
 ```lm2
-net\lwip\pbuf_get_at(input_p input_offset)
+net.lwip\pbuf_get_at(input_p input_offset)
 ```
 
 **C implementation:** [pbuf.c:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1411)
@@ -12070,7 +12070,7 @@ void * pbuf_get_contiguous ( const struct pbuf * p , void * buffer , size_t bufs
 **Call shape [`pbuf_get_contiguous`](../net.lm2#L19836):**
 
 ```lm2
-net\lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
+net.lwip\pbuf_get_contiguous(input_p input_buffer input_bufsize input_len input_offset)
 ```
 
 **C implementation:** [pbuf.c:1111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1111)
@@ -12103,7 +12103,7 @@ u8_t pbuf_header ( struct pbuf * p , s16_t header_size )
 **Call shape [`pbuf_header`](../net.lm2#L21769):**
 
 ```lm2
-net\lwip\pbuf_header(input_p input_header_size)
+net.lwip\pbuf_header(input_p input_header_size)
 ```
 
 <details>
@@ -12146,7 +12146,7 @@ u8_t pbuf_header_force ( struct pbuf * p , s16_t header_size )
 **Call shape [`pbuf_header_force`](../net.lm2#L21778):**
 
 ```lm2
-net\lwip\pbuf_header_force(input_p input_header_size)
+net.lwip\pbuf_header_force(input_p input_header_size)
 ```
 
 **C implementation:** [pbuf.c:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-661)
@@ -12180,7 +12180,7 @@ u16_t pbuf_memcmp ( const struct pbuf * p , u16_t offset , const void * s2 , u16
 **Call shape [`pbuf_memcmp`](../net.lm2#L19895):**
 
 ```lm2
-net\lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
+net.lwip\pbuf_memcmp(input_p input_offset input_s2 input_n)
 ```
 
 **C implementation:** [pbuf.c:1474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1474)
@@ -12213,7 +12213,7 @@ u16_t pbuf_memfind ( const struct pbuf * p , const void * mem , u16_t mem_len , 
 **Call shape [`pbuf_memfind`](../net.lm2#L19815):**
 
 ```lm2
-net\lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
+net.lwip\pbuf_memfind(input_p input_mem input_mem_len input_start_offset)
 ```
 
 **C implementation:** [pbuf.c:1516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1516)
@@ -12243,7 +12243,7 @@ void pbuf_put_at ( struct pbuf * p , u16_t offset , u8_t data )
 **Call shape [`pbuf_put_at`](../net.lm2#L21892):**
 
 ```lm2
-net\lwip\pbuf_put_at(input_p input_offset input_data)
+net.lwip\pbuf_put_at(input_p input_offset input_data)
 ```
 
 **C implementation:** [pbuf.c:1451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1451)
@@ -12272,7 +12272,7 @@ void pbuf_realloc ( struct pbuf * p , u16_t size )
 **Call shape [`pbuf_realloc`](../net.lm2#L21830):**
 
 ```lm2
-net\lwip\pbuf_realloc(input_p input_size)
+net.lwip\pbuf_realloc(input_p input_size)
 ```
 
 <details>
@@ -12310,7 +12310,7 @@ void pbuf_ref ( struct pbuf * p )
 **Call shape [`pbuf_ref`](../net.lm2#L24059):**
 
 ```lm2
-net\lwip\pbuf_ref(input_p)
+net.lwip\pbuf_ref(input_p)
 ```
 
 **C implementation:** [pbuf.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-833)
@@ -12343,7 +12343,7 @@ u8_t pbuf_remove_header ( struct pbuf * p , size_t header_size )
 **Call shape [`pbuf_remove_header`](../net.lm2#L21817):**
 
 ```lm2
-net\lwip\pbuf_remove_header(input_p input_header_size)
+net.lwip\pbuf_remove_header(input_p input_header_size)
 ```
 
 <details>
@@ -12385,7 +12385,7 @@ struct pbuf * pbuf_skip ( struct pbuf * in , u16_t in_offset , u16_t * out_offse
 **Call shape [`pbuf_skip`](../net.lm2#L21879):**
 
 ```lm2
-net\lwip\pbuf_skip(input_in input_in_offset input_out_offset)
+net.lwip\pbuf_skip(input_in input_in_offset input_out_offset)
 ```
 
 **C implementation:** [pbuf.c:1218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1218)
@@ -12416,7 +12416,7 @@ void pbuf_split_64k ( struct pbuf * p , struct pbuf * * rest )
 **Call shape [`pbuf_split_64k`](../net.lm2#L21595):**
 
 ```lm2
-net\lwip\pbuf_split_64k(input_p input_rest)
+net.lwip\pbuf_split_64k(input_p input_rest)
 ```
 
 **C implementation:** [pbuf.c:1153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1153)
@@ -12449,7 +12449,7 @@ u16_t pbuf_strstr ( const struct pbuf * p , const char * substr )
 **Call shape [`pbuf_strstr`](../net.lm2#L19798):**
 
 ```lm2
-net\lwip\pbuf_strstr(input_p input_substr)
+net.lwip\pbuf_strstr(input_p input_substr)
 ```
 
 **C implementation:** [pbuf.c:1543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1543)
@@ -12481,7 +12481,7 @@ err_t pbuf_take ( struct pbuf * buf , const void * dataptr , u16_t len )
 **Call shape [`pbuf_take`](../net.lm2#L21227):**
 
 ```lm2
-net\lwip\pbuf_take(input_buf input_dataptr input_len)
+net.lwip\pbuf_take(input_buf input_dataptr input_len)
 ```
 
 **C implementation:** [pbuf.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1236)
@@ -12514,7 +12514,7 @@ err_t pbuf_take_at ( struct pbuf * buf , const void * dataptr , u16_t len , u16_
 **Call shape [`pbuf_take_at`](../net.lm2#L21243):**
 
 ```lm2
-net\lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
+net.lwip\pbuf_take_at(input_buf input_dataptr input_len input_offset)
 ```
 
 **C implementation:** [pbuf.c:1280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1280)
@@ -12545,7 +12545,7 @@ int pbuf_try_get_at ( const struct pbuf * p , u16_t offset )
 **Call shape [`pbuf_try_get_at`](../net.lm2#L19866):**
 
 ```lm2
-net\lwip\pbuf_try_get_at(input_p input_offset)
+net.lwip\pbuf_try_get_at(input_p input_offset)
 ```
 
 **C implementation:** [pbuf.c:1429](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-1429)
@@ -12579,7 +12579,7 @@ another RAW PCB.
 **Call shape [`raw_bind`](../net.lm2#L22080):**
 
 ```lm2
-net\lwip\raw_bind(input_pcb input_ipaddr)
+net.lwip\raw_bind(input_pcb input_ipaddr)
 ```
 
 <details>
@@ -12615,7 +12615,7 @@ void raw_bind_netif ( struct raw_pcb * pcb , const struct netif * netif )
 **Call shape [`raw_bind_netif`](../net.lm2#L22098):**
 
 ```lm2
-net\lwip\raw_bind_netif(input_pcb input_netif)
+net.lwip\raw_bind_netif(input_pcb input_netif)
 ```
 
 <details>
@@ -12653,7 +12653,7 @@ err_t raw_connect ( struct raw_pcb * pcb , const ip_addr_t * ipaddr )
 **Call shape [`raw_connect`](../net.lm2#L22087):**
 
 ```lm2
-net\lwip\raw_connect(input_pcb input_ipaddr)
+net.lwip\raw_connect(input_pcb input_ipaddr)
 ```
 
 <details>
@@ -12688,7 +12688,7 @@ void raw_disconnect ( struct raw_pcb * pcb )
 **Call shape [`raw_disconnect`](../net.lm2#L24068):**
 
 ```lm2
-net\lwip\raw_disconnect(input_pcb)
+net.lwip\raw_disconnect(input_pcb)
 ```
 
 **C implementation:** [raw.c:304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-304)
@@ -12720,7 +12720,7 @@ struct raw_pcb * raw_new ( u8_t proto )
 **Call shape [`raw_new`](../net.lm2#L24417):**
 
 ```lm2
-net\lwip\raw_new(input_proto)
+net.lwip\raw_new(input_proto)
 ```
 
 <details>
@@ -12758,7 +12758,7 @@ struct raw_pcb * raw_new_ip_type ( u8_t type , u8_t proto )
 **Call shape [`raw_new_ip_type`](../net.lm2#L24428):**
 
 ```lm2
-net\lwip\raw_new_ip_type(input_type input_proto)
+net.lwip\raw_new_ip_type(input_type input_proto)
 ```
 
 <details>
@@ -12795,7 +12795,7 @@ void raw_recv ( struct raw_pcb * pcb , raw_recv_fn recv , void * recv_arg )
 **Call shape [`raw_recv`](../net.lm2#L22066):**
 
 ```lm2
-net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
+net.lwip\raw_recv(input_pcb input_recv input_recv_arg)
 ```
 
 **C implementation:** [raw.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-334)
@@ -12823,7 +12823,7 @@ void raw_remove ( struct raw_pcb * pcb )
 **Call shape [`raw_remove`](../net.lm2#L24074):**
 
 ```lm2
-net\lwip\raw_remove(input_pcb)
+net.lwip\raw_remove(input_pcb)
 ```
 
 <details>
@@ -12861,7 +12861,7 @@ err_t raw_send ( struct raw_pcb * pcb , struct pbuf * p )
 **Call shape [`raw_send`](../net.lm2#L22110):**
 
 ```lm2
-net\lwip\raw_send(input_pcb input_p)
+net.lwip\raw_send(input_pcb input_p)
 ```
 
 **C implementation:** [raw.c:547](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-547)
@@ -12893,7 +12893,7 @@ err_t raw_sendto ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr_t * ip
 **Call shape [`raw_sendto`](../net.lm2#L22124):**
 
 ```lm2
-net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
+net.lwip\raw_sendto(input_pcb input_p input_ipaddr)
 ```
 
 **C implementation:** [raw.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-354)
@@ -12927,7 +12927,7 @@ err_t raw_sendto_if_src ( struct raw_pcb * pcb , struct pbuf * p , const ip_addr
 **Call shape [`raw_sendto_if_src`](../net.lm2#L22142):**
 
 ```lm2
-net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
+net.lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
 ```
 
 **C implementation:** [raw.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-421)
@@ -12959,7 +12959,7 @@ sio_fd_t sio_open ( u8_t devnum )
 **Call shape [`sio_open`](../net.lm2#L24379):**
 
 ```lm2
-net\lwip\sio_open(input_devnum)
+net.lwip\sio_open(input_devnum)
 ```
 
 <a id="worked-capi_66b15e08bfe085c8"></a>
@@ -12969,10 +12969,10 @@ Collect the inputs of `sio_open` in one method description.
 
 ```lm2
 ReadSioOpen:
-    devnum :net\lwip\u8_t
-    return: net\lwip\sio_fd_t
+    devnum :net.lwip\u8_t
+    return: net.lwip\sio_fd_t
     run:
-        return: net\lwip\sio_open(devnum)
+        return: net.lwip\sio_open(devnum)
 ```
 
 Calling `run` yields a `sio_fd_t` value that another method of the same input type can receive.
@@ -13008,7 +13008,7 @@ u32_t sio_read ( sio_fd_t fd , u8_t * data , u32_t len )
 **Call shape [`sio_read`](../net.lm2#L22763):**
 
 ```lm2
-net\lwip\sio_read(input_fd input_data input_len)
+net.lwip\sio_read(input_fd input_data input_len)
 ```
 
 <details>
@@ -13046,7 +13046,7 @@ void sio_read_abort ( sio_fd_t fd )
 **Call shape [`sio_read_abort`](../net.lm2#L24304):**
 
 ```lm2
-net\lwip\sio_read_abort(input_fd)
+net.lwip\sio_read_abort(input_fd)
 ```
 
 **C implementation — source variants:** [netif/sio.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-320) · [win32/sio.c:298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-298)
@@ -13078,7 +13078,7 @@ u8_t sio_recv ( sio_fd_t fd )
 **Call shape [`sio_recv`](../net.lm2#L24295):**
 
 ```lm2
-net\lwip\sio_recv(input_fd)
+net.lwip\sio_recv(input_fd)
 ```
 
 <a id="worked-capi_979622454bff387d"></a>
@@ -13088,10 +13088,10 @@ Collect the inputs of `sio_recv` in one method description.
 
 ```lm2
 ReadSioRecv:
-    fd :net\lwip\sio_fd_t
-    return: net\lwip\u8_t
+    fd :net.lwip\sio_fd_t
+    return: net.lwip\u8_t
     run:
-        return: net\lwip\sio_recv(fd)
+        return: net.lwip\sio_recv(fd)
 ```
 
 Calling `run` yields a `u8_t` value that another method of the same input type can receive.
@@ -13131,7 +13131,7 @@ void sio_send ( u8_t c , sio_fd_t fd )
 **Call shape [`sio_send`](../net.lm2#L23004):**
 
 ```lm2
-net\lwip\sio_send(input_c input_fd)
+net.lwip\sio_send(input_c input_fd)
 ```
 
 <details>
@@ -13172,7 +13172,7 @@ u32_t sio_tryread ( sio_fd_t fd , u8_t * data , u32_t len )
 **Call shape [`sio_tryread`](../net.lm2#L22773):**
 
 ```lm2
-net\lwip\sio_tryread(input_fd input_data input_len)
+net.lwip\sio_tryread(input_fd input_data input_len)
 ```
 
 **C implementation:** [sio.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-259)
@@ -13206,7 +13206,7 @@ u32_t sio_write ( sio_fd_t fd , const u8_t * data , u32_t len )
 **Call shape [`sio_write`](../net.lm2#L22747):**
 
 ```lm2
-net\lwip\sio_write(input_fd input_data input_len)
+net.lwip\sio_write(input_fd input_data input_len)
 ```
 
 <details>
@@ -13241,7 +13241,7 @@ void stats_display ( void )
 **Call shape [`stats_display`](../net.lm2#L23272):**
 
 ```lm2
-net\lwip\stats_display()
+net.lwip\stats_display()
 ```
 
 **C implementation:** [stats.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-147)
@@ -13270,7 +13270,7 @@ void stats_display_igmp ( struct stats_igmp * igmp , const char * name )
 **Call shape [`stats_display_igmp`](../net.lm2#L22153):**
 
 ```lm2
-net\lwip\stats_display_igmp(input_igmp input_name)
+net.lwip\stats_display_igmp(input_igmp input_name)
 ```
 
 **C implementation:** [stats.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-83)
@@ -13299,7 +13299,7 @@ void stats_display_mem ( struct stats_mem * mem , const char * name )
 **Call shape [`stats_display_mem`](../net.lm2#L22164):**
 
 ```lm2
-net\lwip\stats_display_mem(input_mem input_name)
+net.lwip\stats_display_mem(input_mem input_name)
 ```
 
 **C implementation:** [stats.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-105)
@@ -13328,7 +13328,7 @@ void stats_display_memp ( struct stats_mem * mem , int index )
 **Call shape [`stats_display_memp`](../net.lm2#L22175):**
 
 ```lm2
-net\lwip\stats_display_memp(input_mem input_index)
+net.lwip\stats_display_memp(input_mem input_index)
 ```
 
 **C implementation:** [stats.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-116)
@@ -13357,7 +13357,7 @@ void stats_display_proto ( struct stats_proto * proto , const char * name )
 **Call shape [`stats_display_proto`](../net.lm2#L22186):**
 
 ```lm2
-net\lwip\stats_display_proto(input_proto input_name)
+net.lwip\stats_display_proto(input_proto input_name)
 ```
 
 **C implementation:** [stats.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-64)
@@ -13385,7 +13385,7 @@ void stats_display_sys ( struct stats_sys * sys )
 **Call shape [`stats_display_sys`](../net.lm2#L24083):**
 
 ```lm2
-net\lwip\stats_display_sys(input_sys)
+net.lwip\stats_display_sys(input_sys)
 ```
 
 **C implementation:** [stats.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-131)
@@ -13413,7 +13413,7 @@ void stats_init ( void )
 **Call shape [`stats_init`](../net.lm2#L23278):**
 
 ```lm2
-net\lwip\stats_init()
+net.lwip\stats_init()
 ```
 
 **C implementation:** [stats.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-53)
@@ -13445,7 +13445,7 @@ u32_t sys_arch_mbox_fetch ( sys_mbox_t * mbox , void * * msg , u32_t timeout )
 **Call shape [`sys_arch_mbox_fetch`](../net.lm2#L22704):**
 
 ```lm2
-net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
+net.lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-385) · [port/sys_arch.c:415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-415) · [win32/sys_arch.c:632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-632)
@@ -13477,7 +13477,7 @@ or SYS_MBOX_EMPTY if the mailbox is empty
 **Call shape [`sys_arch_mbox_tryfetch`](../net.lm2#L22689):**
 
 ```lm2
-net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
+net.lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-418) · [port/sys_arch.c:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-382) · [win32/sys_arch.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-672)
@@ -13507,7 +13507,7 @@ sys_prot_t sys_arch_protect ( void )
 **Call shape [`sys_arch_protect`](../net.lm2#L23078):**
 
 ```lm2
-net\lwip\sys_arch_protect()
+net.lwip\sys_arch_protect()
 ```
 
 <details>
@@ -13557,7 +13557,7 @@ u32_t sys_arch_sem_wait ( sys_sem_t * sem , u32_t timeout )
 **Call shape [`sys_arch_sem_wait`](../net.lm2#L22718):**
 
 ```lm2
-net\lwip\sys_arch_sem_wait(input_sem input_timeout)
+net.lwip\sys_arch_sem_wait(input_sem input_timeout)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-283) · [port/sys_arch.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-554) · [win32/sys_arch.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-288)
@@ -13587,7 +13587,7 @@ void sys_arch_unprotect ( sys_prot_t pval )
 **Call shape [`sys_arch_unprotect`](../net.lm2#L24314):**
 
 ```lm2
-net\lwip\sys_arch_unprotect(input_pval)
+net.lwip\sys_arch_unprotect(input_pval)
 ```
 
 <details>
@@ -13625,7 +13625,7 @@ u32_t sys_check_timeouts ( void )
 **Call shape [`sys_check_timeouts`](../net.lm2#L23092):**
 
 ```lm2
-net\lwip\sys_check_timeouts()
+net.lwip\sys_check_timeouts()
 ```
 
 **C implementation:** [timeouts.c:355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-355)
@@ -13651,7 +13651,7 @@ void sys_init ( void )
 **Call shape [`sys_init`](../net.lm2#L23283):**
 
 ```lm2
-net\lwip\sys_init()
+net.lwip\sys_init()
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-109) · [port/sys_arch.c:762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-762) · [win32/sys_arch.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-223)
@@ -13705,7 +13705,7 @@ void sys_mbox_free ( sys_mbox_t * mbox )
 **Call shape [`sys_mbox_free`](../net.lm2#L24207):**
 
 ```lm2
-net\lwip\sys_mbox_free(input_mbox)
+net.lwip\sys_mbox_free(input_mbox)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-440) · [port/sys_arch.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-285) · [win32/sys_arch.c:548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-548)
@@ -13736,7 +13736,7 @@ err_t sys_mbox_new ( sys_mbox_t * mbox , int size )
 **Call shape [`sys_mbox_new`](../net.lm2#L22648):**
 
 ```lm2
-net\lwip\sys_mbox_new(input_mbox input_size)
+net.lwip\sys_mbox_new(input_mbox input_size)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-321) · [port/sys_arch.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-264) · [win32/sys_arch.c:526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-526)
@@ -13765,7 +13765,7 @@ void sys_mbox_post ( sys_mbox_t * mbox , void * msg )
 **Call shape [`sys_mbox_post`](../net.lm2#L22676):**
 
 ```lm2
-net\lwip\sys_mbox_post(input_mbox input_msg)
+net.lwip\sys_mbox_post(input_mbox input_msg)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-336) · [port/sys_arch.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-345) · [win32/sys_arch.c:565](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-565)
@@ -13793,7 +13793,7 @@ void sys_mbox_set_invalid ( sys_mbox_t * mbox )
 **Call shape [`sys_mbox_set_invalid`](../net.lm2#L24212):**
 
 ```lm2
-net\lwip\sys_mbox_set_invalid(input_mbox)
+net.lwip\sys_mbox_set_invalid(input_mbox)
 ```
 
 Source: [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-389) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:24203](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203)
@@ -13822,7 +13822,7 @@ err_t sys_mbox_trypost ( sys_mbox_t * mbox , void * msg )
 **Call shape [`sys_mbox_trypost`](../net.lm2#L22660):**
 
 ```lm2
-net\lwip\sys_mbox_trypost(input_mbox input_msg)
+net.lwip\sys_mbox_trypost(input_mbox input_msg)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-347) · [port/sys_arch.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-302) · [win32/sys_arch.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-591)
@@ -13853,7 +13853,7 @@ err_t sys_mbox_trypost_fromisr ( sys_mbox_t * mbox , void * msg )
 **Call shape [`sys_mbox_trypost_fromisr`](../net.lm2#L22666):**
 
 ```lm2
-net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
+net.lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-364) · [port/sys_arch.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-339) · [win32/sys_arch.c:626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-626)
@@ -13883,7 +13883,7 @@ int sys_mbox_valid ( sys_mbox_t * mbox )
 **Call shape [`sys_mbox_valid`](../net.lm2#L24199):**
 
 ```lm2
-net\lwip\sys_mbox_valid(input_mbox)
+net.lwip\sys_mbox_valid(input_mbox)
 ```
 
 <a id="worked-capi_0d88fc9c0d0eaf71"></a>
@@ -13892,7 +13892,7 @@ net\lwip\sys_mbox_valid(input_mbox)
 Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net\lwip\sys_mbox_valid(mbox), matches := observed = expected
+int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -13922,7 +13922,7 @@ void sys_msleep ( u32_t ms )
 **Call shape [`sys_msleep`](../net.lm2#L24336):**
 
 ```lm2
-net\lwip\sys_msleep(input_ms)
+net.lwip\sys_msleep(input_ms)
 ```
 
 **C implementation:** [sys.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fsys.c&lang=en#line-135)
@@ -13950,7 +13950,7 @@ void sys_mutex_free ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_free`](../net.lm2#L24241):**
 
 ```lm2
-net\lwip\sys_mutex_free(input_mutex)
+net.lwip\sys_mutex_free(input_mutex)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-236) · [port/sys_arch.c:664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-664) · [win32/sys_arch.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-356)
@@ -13978,7 +13978,7 @@ void sys_mutex_lock ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_lock`](../net.lm2#L24246):**
 
 ```lm2
-net\lwip\sys_mutex_lock(input_mutex)
+net.lwip\sys_mutex_lock(input_mutex)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-214) · [port/sys_arch.c:648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-648) · [win32/sys_arch.c:371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-371)
@@ -14010,7 +14010,7 @@ err_t sys_mutex_new ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_new`](../net.lm2#L24224):**
 
 ```lm2
-net\lwip\sys_mutex_new(input_mutex)
+net.lwip\sys_mutex_new(input_mutex)
 ```
 
 <a id="worked-capi_99239eb2c34ee346"></a>
@@ -14019,7 +14019,7 @@ net\lwip\sys_mutex_new(input_mutex)
 Call `sys_mutex_new` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\lwip\err_t net\lwip\sys_mutex_new(mutex)
+observed :net.lwip\err_t net.lwip\sys_mutex_new(mutex)
 matched :int (observed = expectedStatus)
 ```
 
@@ -14050,7 +14050,7 @@ void sys_mutex_set_invalid ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_set_invalid`](../net.lm2#L24251):**
 
 ```lm2
-net\lwip\sys_mutex_set_invalid(input_mutex)
+net.lwip\sys_mutex_set_invalid(input_mutex)
 ```
 
 Source: [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-174) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:24237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
@@ -14076,7 +14076,7 @@ void sys_mutex_unlock ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_unlock`](../net.lm2#L24256):**
 
 ```lm2
-net\lwip\sys_mutex_unlock(input_mutex)
+net.lwip\sys_mutex_unlock(input_mutex)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-225) · [port/sys_arch.c:656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-656) · [win32/sys_arch.c:384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-384)
@@ -14106,7 +14106,7 @@ int sys_mutex_valid ( sys_mutex_t * mutex )
 **Call shape [`sys_mutex_valid`](../net.lm2#L24233):**
 
 ```lm2
-net\lwip\sys_mutex_valid(input_mutex)
+net.lwip\sys_mutex_valid(input_mutex)
 ```
 
 Source: [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228) · [sys.h:164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-164) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228) · [sys.h:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:24228](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228)
@@ -14158,7 +14158,7 @@ void sys_restart_timeouts ( void )
 **Call shape [`sys_restart_timeouts`](../net.lm2#L23290):**
 
 ```lm2
-net\lwip\sys_restart_timeouts()
+net.lwip\sys_restart_timeouts()
 ```
 
 **C implementation:** [timeouts.c:409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-409)
@@ -14186,7 +14186,7 @@ void sys_sem_free ( sys_sem_t * sem )
 **Call shape [`sys_sem_free`](../net.lm2#L24274):**
 
 ```lm2
-net\lwip\sys_sem_free(input_sem)
+net.lwip\sys_sem_free(input_sem)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-310) · [port/sys_arch.c:616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-616) · [win32/sys_arch.c:272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-272)
@@ -14217,7 +14217,7 @@ err_t sys_sem_new ( sys_sem_t * sem , u8_t count )
 **Call shape [`sys_sem_new`](../net.lm2#L22731):**
 
 ```lm2
-net\lwip\sys_sem_new(input_sem input_count)
+net.lwip\sys_sem_new(input_sem input_count)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-249) · [port/sys_arch.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-484) · [win32/sys_arch.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-240)
@@ -14245,7 +14245,7 @@ void sys_sem_set_invalid ( sys_sem_t * sem )
 **Call shape [`sys_sem_set_invalid`](../net.lm2#L24279):**
 
 ```lm2
-net\lwip\sys_sem_set_invalid(input_sem)
+net.lwip\sys_sem_set_invalid(input_sem)
 ```
 
 Source: [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-246) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:24270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270)
@@ -14271,7 +14271,7 @@ void sys_sem_signal ( sys_sem_t * sem )
 **Call shape [`sys_sem_signal`](../net.lm2#L24284):**
 
 ```lm2
-net\lwip\sys_sem_signal(input_sem)
+net.lwip\sys_sem_signal(input_sem)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-270) · [port/sys_arch.c:589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-589) · [win32/sys_arch.c:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-319)
@@ -14301,7 +14301,7 @@ int sys_sem_valid ( sys_sem_t * sem )
 **Call shape [`sys_sem_valid`](../net.lm2#L24266):**
 
 ```lm2
-net\lwip\sys_sem_valid(input_sem)
+net.lwip\sys_sem_valid(input_sem)
 ```
 
 Source: [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261) · [sys.h:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-236) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261) · [sys.h:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:24261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261)
@@ -14333,7 +14333,7 @@ sys_thread_t sys_thread_new ( const char * name , lwip_thread_fn thread , void *
 **Call shape [`sys_thread_new`](../net.lm2#L18930):**
 
 ```lm2
-net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
+net.lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
 ```
 
 **C implementation — source variants:** [freertos/sys_arch.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-462) · [port/sys_arch.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-191) · [win32/sys_arch.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-448)
@@ -14363,7 +14363,7 @@ void sys_timeout ( u32_t msecs , sys_timeout_handler handler , void * arg )
 **Call shape [`sys_timeout`](../net.lm2#L22901):**
 
 ```lm2
-net\lwip\sys_timeout(input_msecs input_handler input_arg)
+net.lwip\sys_timeout(input_msecs input_handler input_arg)
 ```
 
 **C implementation:** [timeouts.c:290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-290)
@@ -14394,7 +14394,7 @@ void sys_timeout_debug ( u32_t msecs , sys_timeout_handler handler , void * arg 
 **Call shape [`sys_timeout_debug`](../net.lm2#L22916):**
 
 ```lm2
-net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
+net.lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
 ```
 
 Source: [timeouts.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-106) · [LMX adapter: net.lm2:22906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22906)
@@ -14420,7 +14420,7 @@ struct sys_timeo * * sys_timeouts_get_next_timeout ( void )
 **Call shape [`sys_timeouts_get_next_timeout`](../net.lm2#L23033):**
 
 ```lm2
-net\lwip\sys_timeouts_get_next_timeout()
+net.lwip\sys_timeouts_get_next_timeout()
 ```
 
 **C implementation:** [timeouts.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-128)
@@ -14448,7 +14448,7 @@ void sys_timeouts_init ( void )
 **Call shape [`sys_timeouts_init`](../net.lm2#L23296):**
 
 ```lm2
-net\lwip\sys_timeouts_init()
+net.lwip\sys_timeouts_init()
 ```
 
 **C implementation:** [timeouts.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-264)
@@ -14478,7 +14478,7 @@ u32_t sys_timeouts_sleeptime ( void )
 **Call shape [`sys_timeouts_sleeptime`](../net.lm2#L23098):**
 
 ```lm2
-net\lwip\sys_timeouts_sleeptime()
+net.lwip\sys_timeouts_sleeptime()
 ```
 
 **C implementation:** [timeouts.c:431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-431)
@@ -14509,7 +14509,7 @@ void sys_untimeout ( sys_timeout_handler handler , void * arg )
 **Call shape [`sys_untimeout`](../net.lm2#L22815):**
 
 ```lm2
-net\lwip\sys_untimeout(input_handler input_arg)
+net.lwip\sys_untimeout(input_handler input_arg)
 ```
 
 **C implementation:** [timeouts.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-317)
@@ -14537,7 +14537,7 @@ void tcp_abort ( struct tcp_pcb * pcb )
 **Call shape [`tcp_abort`](../net.lm2#L24108):**
 
 ```lm2
-net\lwip\tcp_abort(input_pcb)
+net.lwip\tcp_abort(input_pcb)
 ```
 
 **C implementation:** [tcp.c:638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-638)
@@ -14566,7 +14566,7 @@ void tcp_accept ( struct tcp_pcb * pcb , tcp_accept_fn accept )
 **Call shape [`tcp_accept`](../net.lm2#L22304):**
 
 ```lm2
-net\lwip\tcp_accept(input_pcb input_accept)
+net.lwip\tcp_accept(input_pcb input_accept)
 ```
 
 **C implementation:** [tcp.c:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2086)
@@ -14595,7 +14595,7 @@ void tcp_arg ( struct tcp_pcb * pcb , void * arg )
 **Call shape [`tcp_arg`](../net.lm2#L22246):**
 
 ```lm2
-net\lwip\tcp_arg(input_pcb input_arg)
+net.lwip\tcp_arg(input_pcb input_arg)
 ```
 
 **C implementation:** [tcp.c:1997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1997)
@@ -14623,7 +14623,7 @@ void tcp_backlog_accepted ( struct tcp_pcb * pcb )
 **Call shape [`tcp_backlog_accepted`](../net.lm2#L24113):**
 
 ```lm2
-net\lwip\tcp_backlog_accepted(input_pcb)
+net.lwip\tcp_backlog_accepted(input_pcb)
 ```
 
 **C implementation:** [tcp.c:317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-317)
@@ -14651,7 +14651,7 @@ void tcp_backlog_delayed ( struct tcp_pcb * pcb )
 **Call shape [`tcp_backlog_delayed`](../net.lm2#L24118):**
 
 ```lm2
-net\lwip\tcp_backlog_delayed(input_pcb)
+net.lwip\tcp_backlog_delayed(input_pcb)
 ```
 
 **C implementation:** [tcp.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-294)
@@ -14685,7 +14685,7 @@ ERR_OK if bound
 **Call shape [`tcp_bind`](../net.lm2#L22262):**
 
 ```lm2
-net\lwip\tcp_bind(input_pcb input_ipaddr input_port)
+net.lwip\tcp_bind(input_pcb input_ipaddr input_port)
 ```
 
 **C implementation:** [tcp.c:662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-662)
@@ -14714,7 +14714,7 @@ void tcp_bind_netif ( struct tcp_pcb * pcb , const struct netif * netif )
 **Call shape [`tcp_bind_netif`](../net.lm2#L22292):**
 
 ```lm2
-net\lwip\tcp_bind_netif(input_pcb input_netif)
+net.lwip\tcp_bind_netif(input_pcb input_netif)
 ```
 
 **C implementation:** [tcp.c:764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-764)
@@ -14745,7 +14745,7 @@ another err_t if closing failed and pcb is not freed
 **Call shape [`tcp_close`](../net.lm2#L24094):**
 
 ```lm2
-net\lwip\tcp_close(input_pcb)
+net.lwip\tcp_close(input_pcb)
 ```
 
 **C implementation:** [tcp.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-484)
@@ -14780,7 +14780,7 @@ other err_t values if connect request couldn't be sent
 **Call shape [`tcp_connect`](../net.lm2#L22281):**
 
 ```lm2
-net\lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
+net.lwip\tcp_connect(input_pcb input_ipaddr input_port input_connected)
 ```
 
 **C implementation:** [tcp.c:1071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1071)
@@ -14812,7 +14812,7 @@ const char * tcp_debug_state_str ( enum tcp_state s )
 **Call shape [`tcp_debug_state_str`](../net.lm2#L18758):**
 
 ```lm2
-net\lwip\tcp_debug_state_str(input_s)
+net.lwip\tcp_debug_state_str(input_s)
 ```
 
 **C implementation:** [tcp.c:2364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2364)
@@ -14841,7 +14841,7 @@ void tcp_err ( struct tcp_pcb * pcb , tcp_err_fn err )
 **Call shape [`tcp_err`](../net.lm2#L22315):**
 
 ```lm2
-net\lwip\tcp_err(input_pcb input_err)
+net.lwip\tcp_err(input_pcb input_err)
 ```
 
 **C implementation:** [tcp.c:2066](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2066)
@@ -14871,7 +14871,7 @@ u8_t tcp_ext_arg_alloc_id ( void )
 **Call shape [`tcp_ext_arg_alloc_id`](../net.lm2#L23112):**
 
 ```lm2
-net\lwip\tcp_ext_arg_alloc_id()
+net.lwip\tcp_ext_arg_alloc_id()
 ```
 
 **C implementation:** [tcp.c:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2581)
@@ -14902,7 +14902,7 @@ void * tcp_ext_arg_get ( const struct tcp_pcb * pcb , u8_t id )
 **Call shape [`tcp_ext_arg_get`](../net.lm2#L19908):**
 
 ```lm2
-net\lwip\tcp_ext_arg_get(input_pcb input_id)
+net.lwip\tcp_ext_arg_get(input_pcb input_id)
 ```
 
 **C implementation:** [tcp.c:2641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2641)
@@ -14932,7 +14932,7 @@ void tcp_ext_arg_set ( struct tcp_pcb * pcb , u8_t id , void * arg )
 **Call shape [`tcp_ext_arg_set`](../net.lm2#L22411):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
+net.lwip\tcp_ext_arg_set(input_pcb input_id input_arg)
 ```
 
 **C implementation:** [tcp.c:2623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2623)
@@ -14962,7 +14962,7 @@ void tcp_ext_arg_set_callbacks ( struct tcp_pcb * pcb , u8_t id , const struct t
 **Call shape [`tcp_ext_arg_set_callbacks`](../net.lm2#L22398):**
 
 ```lm2
-net\lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
+net.lwip\tcp_ext_arg_set_callbacks(input_pcb input_id input_callbacks)
 ```
 
 **C implementation:** [tcp.c:2604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2604)
@@ -14993,7 +14993,7 @@ struct tcp_pcb * tcp_listen_with_backlog ( struct tcp_pcb * pcb , u8_t backlog )
 **Call shape [`tcp_listen_with_backlog`](../net.lm2#L22374):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog(input_pcb input_backlog)
+net.lwip\tcp_listen_with_backlog(input_pcb input_backlog)
 ```
 
 <details>
@@ -15034,7 +15034,7 @@ struct tcp_pcb * tcp_listen_with_backlog_and_err ( struct tcp_pcb * pcb , u8_t b
 **Call shape [`tcp_listen_with_backlog_and_err`](../net.lm2#L22426):**
 
 ```lm2
-net\lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
+net.lwip\tcp_listen_with_backlog_and_err(input_pcb input_backlog input_err)
 ```
 
 <details>
@@ -15073,7 +15073,7 @@ struct tcp_pcb * tcp_new ( void )
 **Call shape [`tcp_new`](../net.lm2#L23060):**
 
 ```lm2
-net\lwip\tcp_new()
+net.lwip\tcp_new()
 ```
 
 <a id="worked-capi_ed342546807edecb"></a>
@@ -15082,7 +15082,7 @@ net\lwip\tcp_new()
 Save the address returned by `tcp_new` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_tcp_pcb net\lwip\tcp_new()
+address :@net.lwip\struct_tcp_pcb net.lwip\tcp_new()
 hasAddress :int (address != 0)
 ```
 
@@ -15115,7 +15115,7 @@ struct tcp_pcb * tcp_new_ip_type ( u8_t type )
 **Call shape [`tcp_new_ip_type`](../net.lm2#L24439):**
 
 ```lm2
-net\lwip\tcp_new_ip_type(input_type)
+net.lwip\tcp_new_ip_type(input_type)
 ```
 
 **C implementation:** [tcp.c:1971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1971)
@@ -15146,7 +15146,7 @@ another err_t on error
 **Call shape [`tcp_output`](../net.lm2#L24100):**
 
 ```lm2
-net\lwip\tcp_output(input_pcb)
+net.lwip\tcp_output(input_pcb)
 ```
 
 <a id="worked-capi_d34d9d4475a2cdf1"></a>
@@ -15155,7 +15155,7 @@ net\lwip\tcp_output(input_pcb)
 Call `tcp_output` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\lwip\err_t net\lwip\tcp_output(pcb)
+observed :net.lwip\err_t net.lwip\tcp_output(pcb)
 matched :int (observed = expectedStatus)
 ```
 
@@ -15188,7 +15188,7 @@ void tcp_poll ( struct tcp_pcb * pcb , tcp_poll_fn poll , u8_t interval )
 **Call shape [`tcp_poll`](../net.lm2#L22328):**
 
 ```lm2
-net\lwip\tcp_poll(input_pcb input_poll input_interval)
+net.lwip\tcp_poll(input_pcb input_poll input_interval)
 ```
 
 **C implementation:** [tcp.c:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2115)
@@ -15217,7 +15217,7 @@ void tcp_recv ( struct tcp_pcb * pcb , tcp_recv_fn recv )
 **Call shape [`tcp_recv`](../net.lm2#L22339):**
 
 ```lm2
-net\lwip\tcp_recv(input_pcb input_recv)
+net.lwip\tcp_recv(input_pcb input_recv)
 ```
 
 **C implementation:** [tcp.c:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2020)
@@ -15246,7 +15246,7 @@ void tcp_recved ( struct tcp_pcb * pcb , u16_t len )
 **Call shape [`tcp_recved`](../net.lm2#L22361):**
 
 ```lm2
-net\lwip\tcp_recved(input_pcb input_len)
+net.lwip\tcp_recved(input_pcb input_len)
 ```
 
 **C implementation:** [tcp.c:972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-972)
@@ -15275,7 +15275,7 @@ void tcp_sent ( struct tcp_pcb * pcb , tcp_sent_fn sent )
 **Call shape [`tcp_sent`](../net.lm2#L22350):**
 
 ```lm2
-net\lwip\tcp_sent(input_pcb input_sent)
+net.lwip\tcp_sent(input_pcb input_sent)
 ```
 
 **C implementation:** [tcp.c:2040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2040)
@@ -15304,7 +15304,7 @@ void tcp_setprio ( struct tcp_pcb * pcb , u8_t prio )
 **Call shape [`tcp_setprio`](../net.lm2#L22384):**
 
 ```lm2
-net\lwip\tcp_setprio(input_pcb input_prio)
+net.lwip\tcp_setprio(input_pcb input_prio)
 ```
 
 **C implementation:** [tcp.c:1648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-1648)
@@ -15337,7 +15337,7 @@ another err_t on error.
 **Call shape [`tcp_shutdown`](../net.lm2#L22219):**
 
 ```lm2
-net\lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
+net.lwip\tcp_shutdown(input_pcb input_shut_rx input_shut_tx)
 ```
 
 **C implementation:** [tcp.c:515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-515)
@@ -15370,7 +15370,7 @@ err_t tcp_tcp_get_tcp_addrinfo ( struct tcp_pcb * pcb , int local , ip_addr_t * 
 **Call shape [`tcp_tcp_get_tcp_addrinfo`](../net.lm2#L22235):**
 
 ```lm2
-net\lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
+net.lwip\tcp_tcp_get_tcp_addrinfo(input_pcb input_local input_addr input_port)
 ```
 
 **C implementation:** [tcp.c:2370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp.c&lang=en#line-2370)
@@ -15403,7 +15403,7 @@ err_t tcp_write ( struct tcp_pcb * pcb , const void * dataptr , u16_t len , u8_t
 **Call shape [`tcp_write`](../net.lm2#L22205):**
 
 ```lm2
-net\lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
+net.lwip\tcp_write(input_pcb input_dataptr input_len input_apiflags)
 ```
 
 **C implementation:** [tcp_out.c:393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftcp_out.c&lang=en#line-393)
@@ -15434,7 +15434,7 @@ err_t tcpip_callback ( tcpip_callback_fn function , void * ctx )
 **Call shape [`tcpip_callback`](../net.lm2#L22827):**
 
 ```lm2
-net\lwip\tcpip_callback(input_function input_ctx)
+net.lwip\tcpip_callback(input_function input_ctx)
 ```
 
 Source: [tcpip.h:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-83) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -15463,7 +15463,7 @@ err_t tcpip_callback_wait ( tcpip_callback_fn function , void * ctx )
 **Call shape [`tcpip_callback_wait`](../net.lm2#L22833):**
 
 ```lm2
-net\lwip\tcpip_callback_wait(input_function input_ctx)
+net.lwip\tcpip_callback_wait(input_function input_ctx)
 ```
 
 Source: [tcpip.h:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-84) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -15489,7 +15489,7 @@ void tcpip_callbackmsg_delete ( struct tcpip_callback_msg * msg )
 **Call shape [`tcpip_callbackmsg_delete`](../net.lm2#L24153):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_delete(input_msg)
+net.lwip\tcpip_callbackmsg_delete(input_msg)
 ```
 
 Source: [tcpip.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-91) · [LMX adapter: net.lm2:24148](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24148)
@@ -15518,7 +15518,7 @@ struct tcpip_callback_msg * tcpip_callbackmsg_new ( tcpip_callback_fn function ,
 **Call shape [`tcpip_callbackmsg_new`](../net.lm2#L22850):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_new(input_function input_ctx)
+net.lwip\tcpip_callbackmsg_new(input_function input_ctx)
 ```
 
 Source: [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843) · [tcpip.h:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-90) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843) · [tcpip.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-85) · [LMX adapter: net.lm2:22843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22843)
@@ -15546,7 +15546,7 @@ err_t tcpip_callbackmsg_trycallback ( struct tcpip_callback_msg * msg )
 **Call shape [`tcpip_callbackmsg_trycallback`](../net.lm2#L24138):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback(input_msg)
+net.lwip\tcpip_callbackmsg_trycallback(input_msg)
 ```
 
 <a id="worked-capi_b1664999002c8d07"></a>
@@ -15555,7 +15555,7 @@ net\lwip\tcpip_callbackmsg_trycallback(input_msg)
 Call `tcpip_callbackmsg_trycallback` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\lwip\err_t net\lwip\tcpip_callbackmsg_trycallback(msg)
+observed :net.lwip\err_t net.lwip\tcpip_callbackmsg_trycallback(msg)
 matched :int (observed = expectedStatus)
 ```
 
@@ -15586,7 +15586,7 @@ err_t tcpip_callbackmsg_trycallback_fromisr ( struct tcpip_callback_msg * msg )
 **Call shape [`tcpip_callbackmsg_trycallback_fromisr`](../net.lm2#L24144):**
 
 ```lm2
-net\lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
+net.lwip\tcpip_callbackmsg_trycallback_fromisr(input_msg)
 ```
 
 Source: [tcpip.h:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-93) · [LMX adapter: net.lm2:24132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24132)
@@ -15613,7 +15613,7 @@ void tcpip_init ( tcpip_init_done_fn tcpip_init_done , void * arg )
 **Call shape [`tcpip_init`](../net.lm2#L22861):**
 
 ```lm2
-net\lwip\tcpip_init(input_tcpip_init_done input_arg)
+net.lwip\tcpip_init(input_tcpip_init_done input_arg)
 ```
 
 Source: [tcpip.h:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-77) · [LMX adapter: net.lm2:22855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22855)
@@ -15643,7 +15643,7 @@ err_t tcpip_inpkt ( struct pbuf * p , struct netif * inp , netif_input_fn input_
 **Call shape [`tcpip_inpkt`](../net.lm2#L21706):**
 
 ```lm2
-net\lwip\tcpip_inpkt(input_p input_inp input_input_fn)
+net.lwip\tcpip_inpkt(input_p input_inp input_input_fn)
 ```
 
 Source: [tcpip.h:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-79) · [LMX adapter: net.lm2:21697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21697)
@@ -15672,7 +15672,7 @@ err_t tcpip_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`tcpip_input`](../net.lm2#L21641):**
 
 ```lm2
-net\lwip\tcpip_input(input_p input_inp)
+net.lwip\tcpip_input(input_p input_inp)
 ```
 
 Source: [tcpip.h:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-80) · [LMX adapter: net.lm2:21600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-21600)
@@ -15698,7 +15698,7 @@ int tcpip_thread_poll_one ( void )
 **Call shape [`tcpip_thread_poll_one`](../net.lm2#L23025):**
 
 ```lm2
-net\lwip\tcpip_thread_poll_one()
+net.lwip\tcpip_thread_poll_one()
 ```
 
 Source: [tcpip.h:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-105) · [LMX adapter: net.lm2:23020](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23020)
@@ -15728,7 +15728,7 @@ err_t tcpip_timeout ( u32_t msecs , sys_timeout_handler h , void * arg )
 **Call shape [`tcpip_timeout`](../net.lm2#L22889):**
 
 ```lm2
-net\lwip\tcpip_timeout(input_msecs input_h input_arg)
+net.lwip\tcpip_timeout(input_msecs input_h input_arg)
 ```
 
 Source: [tcpip.h:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-100) · [LMX adapter: net.lm2:22880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22880)
@@ -15757,7 +15757,7 @@ err_t tcpip_try_callback ( tcpip_callback_fn function , void * ctx )
 **Call shape [`tcpip_try_callback`](../net.lm2#L22839):**
 
 ```lm2
-net\lwip\tcpip_try_callback(input_function input_ctx)
+net.lwip\tcpip_try_callback(input_function input_ctx)
 ```
 
 Source: [tcpip.h:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-82) · [LMX adapter: net.lm2:22820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22820)
@@ -15786,7 +15786,7 @@ err_t tcpip_untimeout ( sys_timeout_handler h , void * arg )
 **Call shape [`tcpip_untimeout`](../net.lm2#L22803):**
 
 ```lm2
-net\lwip\tcpip_untimeout(input_h input_arg)
+net.lwip\tcpip_untimeout(input_h input_arg)
 ```
 
 Source: [tcpip.h:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-101) · [LMX adapter: net.lm2:22796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22796)
@@ -15819,7 +15819,7 @@ another UDP PCB.
 **Call shape [`udp_bind`](../net.lm2#L22444):**
 
 ```lm2
-net\lwip\udp_bind(input_pcb input_ipaddr input_port)
+net.lwip\udp_bind(input_pcb input_ipaddr input_port)
 ```
 
 <details>
@@ -15855,7 +15855,7 @@ void udp_bind_netif ( struct udp_pcb * pcb , const struct netif * netif )
 **Call shape [`udp_bind_netif`](../net.lm2#L22464):**
 
 ```lm2
-net\lwip\udp_bind_netif(input_pcb input_netif)
+net.lwip\udp_bind_netif(input_pcb input_netif)
 ```
 
 <details>
@@ -15898,7 +15898,7 @@ The udp pcb is bound to a random local port if not already bound.
 **Call shape [`udp_connect`](../net.lm2#L22453):**
 
 ```lm2
-net\lwip\udp_connect(input_pcb input_ipaddr input_port)
+net.lwip\udp_connect(input_pcb input_ipaddr input_port)
 ```
 
 <details>
@@ -15935,7 +15935,7 @@ void udp_debug_print ( struct udp_hdr * udphdr )
 **Call shape [`udp_debug_print`](../net.lm2#L24163):**
 
 ```lm2
-net\lwip\udp_debug_print(input_udphdr)
+net.lwip\udp_debug_print(input_udphdr)
 ```
 
 <a id="worked-capi_2bf2071efba9a608"></a>
@@ -15945,7 +15945,7 @@ Count calls to `udp_debug_print` while processing the next item.
 
 ```lm2
 if: hasItem
-    net\lwip\udp_debug_print(udphdr)
+    net.lwip\udp_debug_print(udphdr)
     calls += 1
 ```
 
@@ -15976,7 +15976,7 @@ void udp_disconnect ( struct udp_pcb * pcb )
 **Call shape [`udp_disconnect`](../net.lm2#L24183):**
 
 ```lm2
-net\lwip\udp_disconnect(input_pcb)
+net.lwip\udp_disconnect(input_pcb)
 ```
 
 **C implementation:** [udp.c:1133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1133)
@@ -16004,7 +16004,7 @@ void udp_init ( void )
 **Call shape [`udp_init`](../net.lm2#L23302):**
 
 ```lm2
-net\lwip\udp_init()
+net.lwip\udp_init()
 ```
 
 **C implementation:** [udp.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-87)
@@ -16035,7 +16035,7 @@ void udp_input ( struct pbuf * p , struct netif * inp )
 **Call shape [`udp_input`](../net.lm2#L21680):**
 
 ```lm2
-net\lwip\udp_input(input_p input_inp)
+net.lwip\udp_input(input_p input_inp)
 ```
 
 <details>
@@ -16078,7 +16078,7 @@ void udp_netif_ip_addr_changed ( const ip_addr_t * old_addr , const ip_addr_t * 
 **Call shape [`udp_netif_ip_addr_changed`](../net.lm2#L23501):**
 
 ```lm2
-net\lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
+net.lwip\udp_netif_ip_addr_changed(input_old_addr input_new_addr)
 ```
 
 **C implementation:** [udp.c:1288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1288)
@@ -16108,7 +16108,7 @@ struct udp_pcb * udp_new ( void )
 **Call shape [`udp_new`](../net.lm2#L23069):**
 
 ```lm2
-net\lwip\udp_new()
+net.lwip\udp_new()
 ```
 
 <a id="worked-capi_2e8dccff359f2ffa"></a>
@@ -16117,7 +16117,7 @@ net\lwip\udp_new()
 Save the address returned by `udp_new` and check it before accessing the data.
 
 ```lm2
-address :@net\lwip\struct_udp_pcb net\lwip\udp_new()
+address :@net.lwip\struct_udp_pcb net.lwip\udp_new()
 hasAddress :int (address != 0)
 ```
 
@@ -16151,7 +16151,7 @@ could not be allocated.
 **Call shape [`udp_new_ip_type`](../net.lm2#L24450):**
 
 ```lm2
-net\lwip\udp_new_ip_type(input_type)
+net.lwip\udp_new_ip_type(input_type)
 ```
 
 <details>
@@ -16188,7 +16188,7 @@ void udp_recv ( struct udp_pcb * pcb , udp_recv_fn recv , void * recv_arg )
 **Call shape [`udp_recv`](../net.lm2#L22635):**
 
 ```lm2
-net\lwip\udp_recv(input_pcb input_recv input_recv_arg)
+net.lwip\udp_recv(input_pcb input_recv input_recv_arg)
 ```
 
 **C implementation:** [udp.c:1165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-1165)
@@ -16216,7 +16216,7 @@ void udp_remove ( struct udp_pcb * pcb )
 **Call shape [`udp_remove`](../net.lm2#L24189):**
 
 ```lm2
-net\lwip\udp_remove(input_pcb)
+net.lwip\udp_remove(input_pcb)
 ```
 
 <details>
@@ -16259,7 +16259,7 @@ err_t udp_send ( struct udp_pcb * pcb , struct pbuf * p )
 **Call shape [`udp_send`](../net.lm2#L22480):**
 
 ```lm2
-net\lwip\udp_send(input_pcb input_p)
+net.lwip\udp_send(input_pcb input_p)
 ```
 
 <details>
@@ -16299,7 +16299,7 @@ err_t udp_send_chksum ( struct udp_pcb * pcb , struct pbuf * p , u8_t have_chksu
 **Call shape [`udp_send_chksum`](../net.lm2#L22622):**
 
 ```lm2
-net\lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
+net.lwip\udp_send_chksum(input_pcb input_p input_have_chksum input_chksum)
 ```
 
 **C implementation:** [udp.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-488)
@@ -16332,7 +16332,7 @@ err_t udp_sendto ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t * ds
 **Call shape [`udp_sendto`](../net.lm2#L22498):**
 
 ```lm2
-net\lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
+net.lwip\udp_sendto(input_pcb input_p input_dst_ip input_dst_port)
 ```
 
 <details>
@@ -16374,7 +16374,7 @@ err_t udp_sendto_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 **Call shape [`udp_sendto_chksum`](../net.lm2#L22606):**
 
 ```lm2
-net\lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
+net.lwip\udp_sendto_chksum(input_pcb input_p input_dst_ip input_dst_port input_have_chksum input_chksum)
 ```
 
 **C implementation:** [udp.c:533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-533)
@@ -16408,7 +16408,7 @@ err_t udp_sendto_if ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr_t *
 **Call shape [`udp_sendto_if`](../net.lm2#L22586):**
 
 ```lm2
-net\lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
+net.lwip\udp_sendto_if(input_pcb input_p input_dst_ip input_dst_port input_netif)
 ```
 
 <details>
@@ -16453,7 +16453,7 @@ err_t udp_sendto_if_chksum ( struct udp_pcb * pcb , struct pbuf * p , const ip_a
 **Call shape [`udp_sendto_if_chksum`](../net.lm2#L22521):**
 
 ```lm2
-net\lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
+net.lwip\udp_sendto_if_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum)
 ```
 
 **C implementation:** [udp.c:636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-636)
@@ -16488,7 +16488,7 @@ err_t udp_sendto_if_src ( struct udp_pcb * pcb , struct pbuf * p , const ip_addr
 **Call shape [`udp_sendto_if_src`](../net.lm2#L22566):**
 
 ```lm2
-net\lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
+net.lwip\udp_sendto_if_src(input_pcb input_p input_dst_ip input_dst_port input_netif input_src_ip)
 ```
 
 **C implementation:** [udp.c:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-702)
@@ -16527,7 +16527,7 @@ err_t udp_sendto_if_src_chksum ( struct udp_pcb * pcb , struct pbuf * p , const 
 **Call shape [`udp_sendto_if_src_chksum`](../net.lm2#L22546):**
 
 ```lm2
-net\lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
+net.lwip\udp_sendto_if_src_chksum(input_pcb input_p input_dst_ip input_dst_port input_netif input_have_chksum input_chksum input_src_ip)
 ```
 
 **C implementation:** [udp.c:711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fudp.c&lang=en#line-711)

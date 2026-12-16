@@ -9,10 +9,10 @@ After parsing a receiver message, the field `reading` holds integer 25 and scale
 
 ```lm2
 ReadDecimal:
-    const: reading :@geo\minmea\struct_minmea_float
+    const: reading :@geo.minmea\struct_minmea_float
     return: float
     run:
-        return: geo\minmea\minmea_tofloat(reading)
+        return: geo.minmea\minmea_tofloat(reading)
 ```
 
 Dividing by the scale gives 2.5. The source field determines the unit.
@@ -58,7 +58,7 @@ bool minmea_check ( const char * sentence , bool strict )
 **Call shape [`minmea_check`](../geo.lm2#L3714):**
 
 ```lm2
-geo\minmea\minmea_check(input_sentence input_strict)
+geo.minmea\minmea_check(input_sentence input_strict)
 ```
 
 <a id="worked-capi_ffe28c23608dfadc"></a>
@@ -68,7 +68,7 @@ Record the answer from `minmea_check` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool geo\minmea\minmea_check(sentence strict)
+flag :native_bool geo.minmea\minmea_check(sentence strict)
 if: flag
     matches += 1
 ```
@@ -104,7 +104,7 @@ uint8_t minmea_checksum ( const char * sentence )
 **Call shape [`minmea_checksum`](../geo.lm2#L3660):**
 
 ```lm2
-geo\minmea\minmea_checksum(input_sentence)
+geo.minmea\minmea_checksum(input_sentence)
 ```
 
 **C implementation:** [minmea.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-29)
@@ -138,7 +138,7 @@ int minmea_getdatetime ( struct tm * tm , const struct minmea_date * date , cons
 **Call shape [`minmea_getdatetime`](../geo.lm2#L3885):**
 
 ```lm2
-geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
+geo.minmea\minmea_getdatetime(input_tm input_date input_time_)
 ```
 
 **C implementation:** [minmea.c:643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-643)
@@ -172,7 +172,7 @@ int minmea_gettime ( struct timespec * ts , const struct minmea_date * date , co
 **Call shape [`minmea_gettime`](../geo.lm2#L3870):**
 
 ```lm2
-geo\minmea\minmea_gettime(input_ts input_date input_time_)
+geo.minmea\minmea_gettime(input_ts input_date input_time_)
 ```
 
 **C implementation:** [minmea.c:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-665)
@@ -204,7 +204,7 @@ static inline bool minmea_isfield ( char c )
 **Call shape [`minmea_isfield`](../geo.lm2#L3648):**
 
 ```lm2
-geo\minmea\minmea_isfield(input_c)
+geo.minmea\minmea_isfield(input_c)
 ```
 
 **Implementation in header:** [minmea.h:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-310) Â· [LMX adapter: geo.lm2:3642](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
@@ -237,7 +237,7 @@ bool minmea_parse_gbs ( struct minmea_sentence_gbs * frame , const char * senten
 **Call shape [`minmea_parse_gbs`](../geo.lm2#L3743):**
 
 ```lm2
-geo\minmea\minmea_parse_gbs(input_frame input_sentence)
+geo.minmea\minmea_parse_gbs(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-395)
@@ -288,7 +288,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_gga`](../geo.lm2#L3757):**
 
 ```lm2
-geo\minmea\minmea_parse_gga(input_frame input_sentence)
+geo.minmea\minmea_parse_gga(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-445)
@@ -319,7 +319,7 @@ bool minmea_parse_gll ( struct minmea_sentence_gll * frame , const char * senten
 **Call shape [`minmea_parse_gll`](../geo.lm2#L3771):**
 
 ```lm2
-geo\minmea\minmea_parse_gll(input_frame input_sentence)
+geo.minmea\minmea_parse_gll(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-502)
@@ -350,7 +350,7 @@ bool minmea_parse_gsa ( struct minmea_sentence_gsa * frame , const char * senten
 **Call shape [`minmea_parse_gsa`](../geo.lm2#L3785):**
 
 ```lm2
-geo\minmea\minmea_parse_gsa(input_frame input_sentence)
+geo.minmea\minmea_parse_gsa(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-472)
@@ -401,7 +401,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_gst`](../geo.lm2#L3799):**
 
 ```lm2
-geo\minmea\minmea_parse_gst(input_frame input_sentence)
+geo.minmea\minmea_parse_gst(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-525)
@@ -452,7 +452,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_gsv`](../geo.lm2#L3813):**
 
 ```lm2
-geo\minmea\minmea_parse_gsv(input_frame input_sentence)
+geo.minmea\minmea_parse_gsv(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-545)
@@ -503,7 +503,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_rmc`](../geo.lm2#L3827):**
 
 ```lm2
-geo\minmea\minmea_parse_rmc(input_frame input_sentence)
+geo.minmea\minmea_parse_rmc(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-416)
@@ -526,11 +526,11 @@ GpsPosition:
     return: int
     run:
         const: sentence :@char "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
-        fix :geo\minmea\struct_minmea_sentence_rmc
-        Standard\assert(geo\minmea_check(sentence 1))
-        Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-        Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-        Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+        fix :geo.minmea\struct_minmea_sentence_rmc
+        Standard\assert(geo.minmea_check(sentence 1))
+        Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+        Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+        Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
         Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
         Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
         return: 0
@@ -582,7 +582,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_vtg`](../geo.lm2#L3841):**
 
 ```lm2
-geo\minmea\minmea_parse_vtg(input_frame input_sentence)
+geo.minmea\minmea_parse_vtg(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-583)
@@ -633,7 +633,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_parse_zda`](../geo.lm2#L3855):**
 
 ```lm2
-geo\minmea\minmea_parse_zda(input_frame input_sentence)
+geo.minmea\minmea_parse_zda(input_frame input_sentence)
 ```
 
 **C implementation:** [minmea.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-619)
@@ -686,7 +686,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_rescale`](../geo.lm2#L3728):**
 
 ```lm2
-geo\minmea\minmea_rescale(input_f input_new_scale)
+geo.minmea\minmea_rescale(input_f input_new_scale)
 ```
 
 **Implementation in header:** [minmea.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-266) Â· [LMX adapter: geo.lm2:3719](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
@@ -750,7 +750,7 @@ const char * minmea_sentence ( enum minmea_sentence_id id )
 **Call shape [`minmea_sentence`](../geo.lm2#L3671):**
 
 ```lm2
-geo\minmea\minmea_sentence(input_id)
+geo.minmea\minmea_sentence(input_id)
 ```
 
 **C implementation:** [minmea.c:370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-370)
@@ -803,7 +803,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_sentence_id`](../geo.lm2#L3700):**
 
 ```lm2
-geo\minmea\minmea_sentence_id(input_sentence input_strict)
+geo.minmea\minmea_sentence_id(input_sentence input_strict)
 ```
 
 **C implementation:** [minmea.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-377)
@@ -836,7 +836,7 @@ bool minmea_talker_id ( char talker [ 3 ] , const char * sentence )
 **Call shape [`minmea_talker_id`](../geo.lm2#L3685):**
 
 ```lm2
-geo\minmea\minmea_talker_id(input_talker input_sentence)
+geo.minmea\minmea_talker_id(input_talker input_sentence)
 ```
 
 **C implementation:** [minmea.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=en#line-339)
@@ -888,7 +888,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_tocoord`](../geo.lm2#L3897):**
 
 ```lm2
-geo\minmea\minmea_tocoord(input_f)
+geo.minmea\minmea_tocoord(input_f)
 ```
 
 **Implementation in header:** [minmea.h:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-293) Â· [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
@@ -940,7 +940,7 @@ Supply NMEA text on standard input. No GPS receiver is needed. Example license â
 **Call shape [`minmea_tofloat`](../geo.lm2#L3903):**
 
 ```lm2
-geo\minmea\minmea_tofloat(input_f)
+geo.minmea\minmea_tofloat(input_f)
 ```
 
 **Implementation in header:** [minmea.h:282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=en#line-282) Â· [LMX adapter: geo.lm2:3890](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)

@@ -6,7 +6,7 @@ Barcodes — the libdmtx library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\barcode`.
+Group: `image.barcode`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `scale`, `sizeIdx`, `symbolFormat`, `bReaderProgramming`, `headerBytes`, `style` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771)
+- [`image.barcode\dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771)
 
   dmtxdecode.c
 
@@ -43,7 +43,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxDecodeCreate`](../../docs/core_catalog/bindings/image.lm2#L771):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
+  image.barcode\libdmtx\dmtxDecodeCreate(input_img input_scale)
   ```
 
   <details>
@@ -63,12 +63,12 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668)
+- [`image.barcode\dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668)
 
   **Call shape [`dmtxDecodeCreateDiagnostic`](../../docs/core_catalog/bindings/image.lm2#L668):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
+  image.barcode\libdmtx\dmtxDecodeCreateDiagnostic(input_dec input_totalBytes input_headerBytes input_style)
   ```
 
   **C implementation:** [dmtxdecode.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-492)
@@ -81,7 +81,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521)
+- [`image.barcode\dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521)
 
   Set decoding behavior property
 
@@ -90,7 +90,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxDecodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L521):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
+  image.barcode\libdmtx\dmtxDecodeSetProp(input_dec input_prop input_value)
   ```
 
   **C implementation:** [dmtxdecode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-96)
@@ -103,7 +103,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057)
+- [`image.barcode\dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057)
 
   dmtxencode.c
 
@@ -112,7 +112,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxEncodeCreate`](../../docs/core_catalog/bindings/image.lm2#L1057):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeCreate()
+  image.barcode\libdmtx\dmtxEncodeCreate()
   ```
 
   <details>
@@ -132,12 +132,12 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729)
+- [`image.barcode\dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729)
 
   **Call shape [`dmtxEncodeDataMatrix`](../../docs/core_catalog/bindings/image.lm2#L729):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
+  image.barcode\libdmtx\dmtxEncodeDataMatrix(input_enc input_n input_s input_bReaderProgramming)
   ```
 
   Source: [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-718) · [dmtx.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.h&lang=en#line-564) · [LMX adapter: image.lm2:718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-718)
@@ -162,20 +162,20 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
       return: int
       run:
           input :[]char "box-42\0"
-          encoder :@image\barcode\libdmtx\DmtxEncode image\barcode\dmtxEncodeCreate()
+          encoder :@image.barcode\libdmtx\DmtxEncode image.barcode\dmtxEncodeCreate()
           Standard\assert(encoder != 0)
-          Standard\assert(image\barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
-          decoder :@image\barcode\libdmtx\DmtxDecode image\barcode\dmtxDecodeCreate(encoder\image, 1)
+          Standard\assert(image.barcode\dmtxEncodeDataMatrix(encoder, 6, (cast: (@uchar) @input[0]), DmtxNative\DmtxFalse()) = DmtxNative\DmtxPass())
+          decoder :@image.barcode\libdmtx\DmtxDecode image.barcode\dmtxDecodeCreate(encoder\image, 1)
           Standard\assert(decoder != 0)
-          limit :image\barcode\libdmtx\DmtxTime image\barcode\dmtxTimeAdd(image\barcode\dmtxTimeNow(), 2000)
-          region :@image\barcode\libdmtx\DmtxRegion image\barcode\dmtxRegionFindNext(decoder, @limit)
+          limit :image.barcode\libdmtx\DmtxTime image.barcode\dmtxTimeAdd(image.barcode\dmtxTimeNow(), 2000)
+          region :@image.barcode\libdmtx\DmtxRegion image.barcode\dmtxRegionFindNext(decoder, @limit)
           Standard\assert(region != 0)
-          message :@image\barcode\libdmtx\DmtxMessage image\barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
+          message :@image.barcode\libdmtx\DmtxMessage image.barcode\dmtxDecodeMatrixRegion(decoder, region, DmtxNative\DmtxUndefined())
           Standard\assert(message != 0 && message\outputIdx = 6 && Standard\memcmp(message\output, @input[0], 6) = 0)
-          Standard\assert(image\barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
-          Standard\assert(image\barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxMessageDestroy(@message) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxRegionDestroy(@region) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxDecodeDestroy(@decoder) = DmtxNative\DmtxPass())
+          Standard\assert(image.barcode\dmtxEncodeDestroy(@encoder) = DmtxNative\DmtxPass())
           Standard\puts("Data Matrix: box-42")
           return: 0
   ```
@@ -184,7 +184,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_dmtx_roundtrip.lm3&lang=en&ref=main#line-1)
 
-- [`image\barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713)
+- [`image.barcode\dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713)
 
   Convert message into Data Mosaic image
 
@@ -193,7 +193,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxEncodeDataMosaic`](../../docs/core_catalog/bindings/image.lm2#L713):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
+  image.barcode\libdmtx\dmtxEncodeDataMosaic(input_enc input_n input_s)
   ```
 
   <details>
@@ -220,7 +220,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159)
+- [`image.barcode\dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159)
 
   Deinitialize encode struct
 
@@ -229,7 +229,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxEncodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1159):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeDestroy(input_enc)
+  image.barcode\libdmtx\dmtxEncodeDestroy(input_enc)
   ```
 
   **C implementation:** [dmtxencode.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-67)
@@ -242,7 +242,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682)
+- [`image.barcode\dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682)
 
   Get encoding behavior property
 
@@ -251,7 +251,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxEncodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L682):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
+  image.barcode\libdmtx\dmtxEncodeGetProp(input_enc input_prop)
   ```
 
   <a id="worked-capi_95e595b61076b3d5"></a>
@@ -261,7 +261,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxEncodeGetProp(enc prop)
+      observed := image.barcode\libdmtx\dmtxEncodeGetProp(enc prop)
       matches := observed = expected
   ```
 
@@ -277,7 +277,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697)
+- [`image.barcode\dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697)
 
   Set encoding behavior property
 
@@ -286,7 +286,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxEncodeSetProp`](../../docs/core_catalog/bindings/image.lm2#L697):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
+  image.barcode\libdmtx\dmtxEncodeSetProp(input_enc input_prop input_value)
   ```
 
   **C implementation:** [dmtxencode.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxencode.c&lang=en#line-96)
@@ -299,7 +299,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029)
+- [`image.barcode\dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029)
 
   dmtximage.c
 
@@ -308,7 +308,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxImageCreate`](../../docs/core_catalog/bindings/image.lm2#L1029):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
+  image.barcode\libdmtx\dmtxImageCreate(input_pxl input_width input_height input_pack)
   ```
 
   <details>
@@ -328,7 +328,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812)
+- [`image.barcode\dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812)
 
   Returns pixel offset for image
 
@@ -337,7 +337,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxImageGetByteOffset`](../../docs/core_catalog/bindings/image.lm2#L812):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
+  image.barcode\libdmtx\dmtxImageGetByteOffset(input_img input_x input_y)
   ```
 
   **C implementation:** [dmtximage.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-255)
@@ -350,12 +350,12 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784)
+- [`image.barcode\dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784)
 
   **Call shape [`dmtxImageSetChannel`](../../docs/core_catalog/bindings/image.lm2#L784):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
+  image.barcode\libdmtx\dmtxImageSetChannel(input_img input_channelStart input_bitsPerChannel)
   ```
 
   **C implementation:** [dmtximage.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-168)
@@ -368,12 +368,12 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843)
+- [`image.barcode\dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843)
 
   **Call shape [`dmtxImageSetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L843):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxImageSetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   **C implementation:** [dmtximage.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-319)
@@ -386,7 +386,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798)
+- [`image.barcode\dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798)
 
   Set image property
 
@@ -395,7 +395,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxImageSetProp`](../../docs/core_catalog/bindings/image.lm2#L798):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
+  image.barcode\libdmtx\dmtxImageSetProp(input_img input_prop input_value)
   ```
 
   **C implementation:** [dmtximage.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-190)
@@ -408,7 +408,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281)
+- [`image.barcode\dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281)
 
   dmtxmessage.c
 
@@ -417,7 +417,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxMessageCreate`](../../docs/core_catalog/bindings/image.lm2#L281):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
+  image.barcode\libdmtx\dmtxMessageCreate(input_sizeIdx input_symbolFormat)
   ```
 
   <details>
@@ -437,7 +437,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099)
+- [`image.barcode\dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099)
 
   dmtxregion.c
 
@@ -446,7 +446,7 @@ Data Matrix encoding starts with an encoder context and input bytes. Options con
   **Call shape [`dmtxRegionCreate`](../../docs/core_catalog/bindings/image.lm2#L1099):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionCreate(input_reg)
+  image.barcode\libdmtx\dmtxRegionCreate(input_reg)
   ```
 
   <details>
@@ -479,7 +479,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `sizeIdx`, `fix` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147)
+- [`image.barcode\dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147)
 
   Deinitialize decode struct
 
@@ -488,7 +488,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodeDestroy`](../../docs/core_catalog/bindings/image.lm2#L1147):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeDestroy(input_dec)
+  image.barcode\libdmtx\dmtxDecodeDestroy(input_dec)
   ```
 
   **C implementation:** [dmtxdecode.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-73)
@@ -501,7 +501,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549)
+- [`image.barcode\dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549)
 
   Returns xxx
 
@@ -510,7 +510,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodeGetCache`](../../docs/core_catalog/bindings/image.lm2#L549):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
+  image.barcode\libdmtx\dmtxDecodeGetCache(input_dec input_x input_y)
   ```
 
   **C implementation:** [dmtxdecode.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-205)
@@ -523,12 +523,12 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565)
+- [`image.barcode\dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565)
 
   **Call shape [`dmtxDecodeGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L565):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxDecodeGetPixelValue(input_dec input_x input_y input_channel input_value)
   ```
 
   **C implementation:** [dmtxdecode.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-228)
@@ -541,7 +541,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506)
+- [`image.barcode\dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506)
 
   Get decoding behavior property
 
@@ -550,7 +550,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodeGetProp`](../../docs/core_catalog/bindings/image.lm2#L506):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
+  image.barcode\libdmtx\dmtxDecodeGetProp(input_dec input_prop)
   ```
 
   <a id="worked-capi_13f85e5700306751"></a>
@@ -560,7 +560,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxDecodeGetProp(dec prop)
+      observed := image.barcode\libdmtx\dmtxDecodeGetProp(dec prop)
       matches := observed = expected
   ```
 
@@ -576,7 +576,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611)
+- [`image.barcode\dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611)
 
   Convert fitted Data Matrix region into a decoded message
 
@@ -585,7 +585,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodeMatrixRegion`](../../docs/core_catalog/bindings/image.lm2#L611):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
+  image.barcode\libdmtx\dmtxDecodeMatrixRegion(input_dec input_reg input_fix)
   ```
 
   **C implementation:** [dmtxdecode.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-331)
@@ -598,7 +598,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621)
+- [`image.barcode\dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621)
 
   Convert fitted Data Mosaic region into a decoded message
 
@@ -607,7 +607,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodeMosaicRegion`](../../docs/core_catalog/bindings/image.lm2#L621):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
+  image.barcode\libdmtx\dmtxDecodeMosaicRegion(input_dec input_reg input_fix)
   ```
 
   **C implementation:** [dmtxdecode.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxdecode.c&lang=en#line-428)
@@ -620,7 +620,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415)
+- [`image.barcode\dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415)
 
   Ripped out a part of dmtxDecodeMatrixRegion function to this one to parse own array
 
@@ -629,7 +629,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxDecodePopulatedArray`](../../docs/core_catalog/bindings/image.lm2#L415):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
+  image.barcode\libdmtx\dmtxDecodePopulatedArray(input_sizeIdx input_msg input_fix)
   ```
 
   <details>
@@ -651,7 +651,7 @@ Recognition locates a code region in the image, determines its geometry and deco
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535)
+- [`image.barcode\dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535)
 
   Scan individual pixel for presence of barcode edge
 
@@ -660,7 +660,7 @@ Recognition locates a code region in the image, determines its geometry and deco
   **Call shape [`dmtxRegionScanPixel`](../../docs/core_catalog/bindings/image.lm2#L535):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
+  image.barcode\libdmtx\dmtxRegionScanPixel(input_dec input_x input_y)
   ```
 
   **C implementation:** [dmtxregion.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-147)
@@ -685,7 +685,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 | `sizeIdx`, `attribute`, `blockIdx` | Symbol-size index, requested attribute and data-block index. |
 | `mapping`, `row`, `col`, `rows`, `cols` | Symbol-module map, module coordinates and map dimensions. |
 
-- [`image\barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269)
+- [`image.barcode\dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269)
 
   Retrieve data size for a specific symbol size and block number
 
@@ -694,7 +694,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
   **Call shape [`dmtxGetBlockDataSize`](../../docs/core_catalog/bindings/image.lm2#L269):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
+  image.barcode\libdmtx\dmtxGetBlockDataSize(input_sizeIdx input_blockIdx)
   ```
 
   <a id="worked-capi_1ae0e69ff7a5d2c0"></a>
@@ -704,7 +704,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   ```lm2
   int:
-      measured := image\barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
+      measured := image.barcode\libdmtx\dmtxGetBlockDataSize(sizeIdx blockIdx)
       atLeast16 := measured >= 16
   ```
 
@@ -720,7 +720,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245)
+- [`image.barcode\dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245)
 
   Retrieve property based on symbol size
 
@@ -729,7 +729,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
   **Call shape [`dmtxGetSymbolAttribute`](../../docs/core_catalog/bindings/image.lm2#L245):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
+  image.barcode\libdmtx\dmtxGetSymbolAttribute(input_attribute input_sizeIdx)
   ```
 
   **C implementation:** [dmtxsymbol.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-47)
@@ -742,14 +742,14 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874)
+- [`image.barcode\dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874)
 
   dmtxsymbol.c
 
   **Call shape [`dmtxSymbolModuleStatus`](../../docs/core_catalog/bindings/image.lm2#L874):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
+  image.barcode\libdmtx\dmtxSymbolModuleStatus(input_mapping input_sizeIdx input_row input_col)
   ```
 
   <details>
@@ -774,7 +774,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257)
+- [`image.barcode\getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257)
 
   Retrieve symbol index from rows and columns
 
@@ -783,7 +783,7 @@ A message holds decoded bytes; a region describes the detected symbol’s positi
   **Call shape [`getSizeIdxFromSymbolDimension`](../../docs/core_catalog/bindings/image.lm2#L257):**
 
   ```lm2
-  image\barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
+  image.barcode\libdmtx\getSizeIdxFromSymbolDimension(input_rows input_cols)
   ```
 
   **C implementation:** [dmtxsymbol.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxsymbol.c&lang=en#line-26)
@@ -812,12 +812,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 | `vOut` | Destination vector for an arithmetic result. |
 | `s` | Scalar vector multiplier. |
 
-- [`image\barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988)
+- [`image.barcode\dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988)
 
   **Call shape [`dmtxVector2Add`](../../docs/core_catalog/bindings/image.lm2#L988):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Add(input_vOut input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-35)
@@ -830,14 +830,14 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955)
+- [`image.barcode\dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955)
 
   dmtxvector2.c
 
   **Call shape [`dmtxVector2AddTo`](../../docs/core_catalog/bindings/image.lm2#L955):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2AddTo(input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-22)
@@ -850,12 +850,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120)
+- [`image.barcode\dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120)
 
   **Call shape [`dmtxVector2Cross`](../../docs/core_catalog/bindings/image.lm2#L1120):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Cross(input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-97)
@@ -868,12 +868,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126)
+- [`image.barcode\dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126)
 
   **Call shape [`dmtxVector2Dot`](../../docs/core_catalog/bindings/image.lm2#L1126):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Dot(input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-126)
@@ -886,12 +886,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135)
+- [`image.barcode\dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135)
 
   **Call shape [`dmtxVector2Mag`](../../docs/core_catalog/bindings/image.lm2#L1135):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Mag(input_v)
+  image.barcode\libdmtx\dmtxVector2Mag(input_v)
   ```
 
   **C implementation:** [dmtxvector2.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-136)
@@ -904,12 +904,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109)
+- [`image.barcode\dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109)
 
   **Call shape [`dmtxVector2Norm`](../../docs/core_catalog/bindings/image.lm2#L1109):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Norm(input_v)
+  image.barcode\libdmtx\dmtxVector2Norm(input_v)
   ```
 
   <a id="worked-capi_9dba7c51be2d0216"></a>
@@ -918,7 +918,7 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
   The vector edge along a barcode has components 3 and 4. Normalize it to unit length.
 
   ```lm2
-  original :double image\barcode\libdmtx\dmtxVector2Norm(edge)
+  original :double image.barcode\libdmtx\dmtxVector2Norm(edge)
   usable :int (original > 0.0)
   ```
 
@@ -934,12 +934,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975)
+- [`image.barcode\dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975)
 
   **Call shape [`dmtxVector2Scale`](../../docs/core_catalog/bindings/image.lm2#L975):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
+  image.barcode\libdmtx\dmtxVector2Scale(input_vOut input_v input_s)
   ```
 
   **C implementation:** [dmtxvector2.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-85)
@@ -952,12 +952,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900)
+- [`image.barcode\dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900)
 
   **Call shape [`dmtxVector2ScaleBy`](../../docs/core_catalog/bindings/image.lm2#L900):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
+  image.barcode\libdmtx\dmtxVector2ScaleBy(input_v input_s)
   ```
 
   **C implementation:** [dmtxvector2.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-72)
@@ -970,12 +970,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995)
+- [`image.barcode\dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995)
 
   **Call shape [`dmtxVector2Sub`](../../docs/core_catalog/bindings/image.lm2#L995):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2Sub(input_vOut input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-60)
@@ -988,12 +988,12 @@ An image is described by pixel storage, dimensions and channel layout. Geometry 
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961)
+- [`image.barcode\dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961)
 
   **Call shape [`dmtxVector2SubFrom`](../../docs/core_catalog/bindings/image.lm2#L961):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
+  image.barcode\libdmtx\dmtxVector2SubFrom(input_v1 input_v2)
   ```
 
   **C implementation:** [dmtxvector2.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-47)
@@ -1013,10 +1013,10 @@ The end of an image edge lies 3 pixels to the right and 4 below its start. Store
 
 ```lm2
 EdgeLength:
-    const: edge :@image\barcode\libdmtx\DmtxVector2
+    const: edge :@image.barcode\libdmtx\DmtxVector2
     return: double
     run:
-        return: image\barcode\libdmtx\dmtxVector2Mag(edge)
+        return: image.barcode\libdmtx\dmtxVector2Mag(edge)
 ```
 
 The edge is 5 pixels long. The magnitude combines both directions of motion.
@@ -1039,7 +1039,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `angle` | Rotation angle in radians. |
 | `tx`, `ty`, `sx`, `sy`, `shx`, `shy`, `b0`, `b1`, `sz` | Translation, scale, shear and perspective-transform coefficients. |
 
-- [`image\barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182)
+- [`image.barcode\dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182)
 
   dmtxmatrix3.c
 
@@ -1048,7 +1048,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Copy`](../../docs/core_catalog/bindings/image.lm2#L182):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3Copy(input_m0 input_m1)
   ```
 
   <details>
@@ -1068,7 +1068,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213)
+- [`image.barcode\dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213)
 
   Generate identity transformation matrix
 
@@ -1090,7 +1090,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Identity`](../../docs/core_catalog/bindings/image.lm2#L213):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Identity(input_m)
+  image.barcode\libdmtx\dmtxMatrix3Identity(input_m)
   ```
 
   **C implementation:** [dmtxmatrix3.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-49)
@@ -1103,7 +1103,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352)
+- [`image.barcode\dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352)
 
   Generate side line skew transformation
 
@@ -1112,7 +1112,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3LineSkewSide`](../../docs/core_catalog/bindings/image.lm2#L352):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewSide(input_m input_b0 input_b1 input_sz)
   ```
 
   **C implementation:** [dmtxmatrix3.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-232)
@@ -1125,7 +1125,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362)
+- [`image.barcode\dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362)
 
   Generate side line skew transformation (inverse)
 
@@ -1134,7 +1134,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3LineSkewSideInv`](../../docs/core_catalog/bindings/image.lm2#L362):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewSideInv(input_m input_b0 input_b1 input_sz)
   ```
 
   **C implementation:** [dmtxmatrix3.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-251)
@@ -1147,7 +1147,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374)
+- [`image.barcode\dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374)
 
   Generate top line skew transformation
 
@@ -1173,7 +1173,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3LineSkewTop`](../../docs/core_catalog/bindings/image.lm2#L374):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewTop(input_m input_b0 input_b1 input_sz)
   ```
 
   **C implementation:** [dmtxmatrix3.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-194)
@@ -1186,7 +1186,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384)
+- [`image.barcode\dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384)
 
   Generate top line skew transformation (inverse)
 
@@ -1195,7 +1195,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3LineSkewTopInv`](../../docs/core_catalog/bindings/image.lm2#L384):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
+  image.barcode\libdmtx\dmtxMatrix3LineSkewTopInv(input_m input_b0 input_b1 input_sz)
   ```
 
   **C implementation:** [dmtxmatrix3.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-213)
@@ -1208,7 +1208,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202)
+- [`image.barcode\dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202)
 
   Multiply two matrices to create a third
 
@@ -1217,7 +1217,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Multiply`](../../docs/core_catalog/bindings/image.lm2#L202):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3Multiply(input_mOut input_m0 input_m1)
   ```
 
   **C implementation:** [dmtxmatrix3.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-269)
@@ -1230,7 +1230,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190)
+- [`image.barcode\dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190)
 
   Multiply two matrices in place
 
@@ -1239,7 +1239,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3MultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L190):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
+  image.barcode\libdmtx\dmtxMatrix3MultiplyBy(input_m0 input_m1)
   ```
 
   **C implementation:** [dmtxmatrix3.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-292)
@@ -1252,7 +1252,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220)
+- [`image.barcode\dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220)
 
   Print matrix contents to STDOUT
 
@@ -1261,7 +1261,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Print`](../../docs/core_catalog/bindings/image.lm2#L220):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Print(input_m)
+  image.barcode\libdmtx\dmtxMatrix3Print(input_m)
   ```
 
   <a id="worked-capi_a127f70923637aac"></a>
@@ -1271,7 +1271,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   if: hasItem
-      image\barcode\libdmtx\dmtxMatrix3Print(m)
+      image.barcode\libdmtx\dmtxMatrix3Print(m)
       calls += 1
   ```
 
@@ -1287,7 +1287,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295)
+- [`image.barcode\dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295)
 
   Generate rotate transformation
 
@@ -1308,7 +1308,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Rotate`](../../docs/core_catalog/bindings/image.lm2#L295):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
+  image.barcode\libdmtx\dmtxMatrix3Rotate(input_m input_angle)
   ```
 
   **C implementation:** [dmtxmatrix3.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-105)
@@ -1321,7 +1321,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323)
+- [`image.barcode\dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323)
 
   Generate scale transformation matrix
 
@@ -1343,7 +1343,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Scale`](../../docs/core_catalog/bindings/image.lm2#L323):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
+  image.barcode\libdmtx\dmtxMatrix3Scale(input_m input_sx input_sy)
   ```
 
   **C implementation:** [dmtxmatrix3.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-141)
@@ -1356,7 +1356,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309)
+- [`image.barcode\dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309)
 
   Generate shear transformation matrix
 
@@ -1369,7 +1369,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Shear`](../../docs/core_catalog/bindings/image.lm2#L309):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
+  image.barcode\libdmtx\dmtxMatrix3Shear(input_m input_shx input_shy)
   ```
 
   **C implementation:** [dmtxmatrix3.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-160)
@@ -1382,7 +1382,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337)
+- [`image.barcode\dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337)
 
   Generate translate transformation matrix
 
@@ -1404,7 +1404,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3Translate`](../../docs/core_catalog/bindings/image.lm2#L337):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
+  image.barcode\libdmtx\dmtxMatrix3Translate(input_m input_tx input_ty)
   ```
 
   **C implementation:** [dmtxmatrix3.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-78)
@@ -1417,7 +1417,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915)
+- [`image.barcode\dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915)
 
   Multiply vector and matrix
 
@@ -1426,7 +1426,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3VMultiply`](../../docs/core_catalog/bindings/image.lm2#L915):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
+  image.barcode\libdmtx\dmtxMatrix3VMultiply(input_vOut input_vIn input_m)
   ```
 
   **C implementation:** [dmtxmatrix3.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-308)
@@ -1439,7 +1439,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888)
+- [`image.barcode\dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888)
 
   Multiply vector and matrix in place
 
@@ -1448,7 +1448,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMatrix3VMultiplyBy`](../../docs/core_catalog/bindings/image.lm2#L888):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
+  image.barcode\libdmtx\dmtxMatrix3VMultiplyBy(input_v input_m)
   ```
 
   **C implementation:** [dmtxmatrix3.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmatrix3.c&lang=en#line-332)
@@ -1471,7 +1471,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `t`, `msec` | Base time and milliseconds to add. |
 | `timeout` | Search deadline. |
 
-- [`image\barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398)
+- [`image.barcode\dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398)
 
   Add milliseconds to time t
 
@@ -1480,7 +1480,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxTimeAdd`](../../docs/core_catalog/bindings/image.lm2#L398):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
+  image.barcode\libdmtx\dmtxTimeAdd(input_t input_msec)
   ```
 
   **C implementation:** [dmtxtime.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-109)
@@ -1493,7 +1493,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232)
+- [`image.barcode\dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232)
 
   Determine whether the received timeout has been exceeded
 
@@ -1502,7 +1502,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxTimeExceeded`](../../docs/core_catalog/bindings/image.lm2#L232):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeExceeded(input_timeout)
+  image.barcode\libdmtx\dmtxTimeExceeded(input_timeout)
   ```
 
   <a id="worked-capi_349fde8f40c73756"></a>
@@ -1512,7 +1512,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxTimeExceeded(timeout)
+      observed := image.barcode\libdmtx\dmtxTimeExceeded(timeout)
       matches := observed = expected
   ```
 
@@ -1528,14 +1528,14 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047)
+- [`image.barcode\dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047)
 
   dmtxtime.c
 
   **Call shape [`dmtxTimeNow`](../../docs/core_catalog/bindings/image.lm2#L1047):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxTimeNow()
+  image.barcode\libdmtx\dmtxTimeNow()
   ```
 
   **C implementation — source variants:** [dmtxtime.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-30) · [dmtxtime.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-56) · [dmtxtime.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxtime.c&lang=en#line-85)
@@ -1559,7 +1559,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `x`, `y`, `channel` | Pixel coordinates and selected color channel. |
 | `prop`, `value`, `margin` | Selected property/value, code margins/scale, symbol format and decoding options. sizeIdx selects a symbol size from the library table. |
 
-- [`image\barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744)
+- [`image.barcode\dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744)
 
   Test whether image contains a coordinate expressed in floating points
 
@@ -1568,7 +1568,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxImageContainsFloat`](../../docs/core_catalog/bindings/image.lm2#L744):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
+  image.barcode\libdmtx\dmtxImageContainsFloat(input_img input_x input_y)
   ```
 
   **C implementation:** [dmtximage.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-387)
@@ -1581,7 +1581,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828)
+- [`image.barcode\dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828)
 
   Test whether image contains a coordinate expressed in integers
 
@@ -1590,7 +1590,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxImageContainsInt`](../../docs/core_catalog/bindings/image.lm2#L828):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
+  image.barcode\libdmtx\dmtxImageContainsInt(input_img input_margin input_x input_y)
   ```
 
   **C implementation:** [dmtximage.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-368)
@@ -1603,7 +1603,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171)
+- [`image.barcode\dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171)
 
   Free libdmtx image memory
 
@@ -1612,7 +1612,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxImageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1171):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageDestroy(input_img)
+  image.barcode\libdmtx\dmtxImageDestroy(input_img)
   ```
 
   **C implementation:** [dmtximage.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-151)
@@ -1625,12 +1625,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859)
+- [`image.barcode\dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859)
 
   **Call shape [`dmtxImageGetPixelValue`](../../docs/core_catalog/bindings/image.lm2#L859):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
+  image.barcode\libdmtx\dmtxImageGetPixelValue(input_img input_x input_y input_channel input_value)
   ```
 
   **C implementation:** [dmtximage.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtximage.c&lang=en#line-274)
@@ -1643,7 +1643,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758)
+- [`image.barcode\dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758)
 
   Get image width
 
@@ -1652,7 +1652,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxImageGetProp`](../../docs/core_catalog/bindings/image.lm2#L758):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
+  image.barcode\libdmtx\dmtxImageGetProp(input_img input_prop)
   ```
 
   <a id="worked-capi_dbf5a3fce9eee00e"></a>
@@ -1662,7 +1662,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   int:
-      observed := image\barcode\libdmtx\dmtxImageGetProp(img prop)
+      observed := image.barcode\libdmtx\dmtxImageGetProp(img prop)
       matches := observed = expected
   ```
 
@@ -1689,14 +1689,14 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `length`, `value` | Used byte count and byte to append. |
 | `passFail`, `prefix` | Success-status output and diagnostic-print prefix. |
 
-- [`image\barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492)
+- [`image.barcode\dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492)
 
   dmtxbytelist.c
 
   **Call shape [`dmtxByteListBuild`](../../docs/core_catalog/bindings/image.lm2#L492):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
+  image.barcode\libdmtx\dmtxByteListBuild(input_storage input_capacity)
   ```
 
   **C implementation:** [dmtxbytelist.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-21)
@@ -1709,12 +1709,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087)
+- [`image.barcode\dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087)
 
   **Call shape [`dmtxByteListClear`](../../docs/core_catalog/bindings/image.lm2#L1087):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListClear(input_list)
+  image.barcode\libdmtx\dmtxByteListClear(input_list)
   ```
 
   **C implementation:** [dmtxbytelist.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-56)
@@ -1727,12 +1727,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479)
+- [`image.barcode\dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479)
 
   **Call shape [`dmtxByteListCopy`](../../docs/core_catalog/bindings/image.lm2#L479):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
+  image.barcode\libdmtx\dmtxByteListCopy(input_dst input_src input_passFail)
   ```
 
   **C implementation:** [dmtxbytelist.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-77)
@@ -1745,12 +1745,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079)
+- [`image.barcode\dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079)
 
   **Call shape [`dmtxByteListHasCapacity`](../../docs/core_catalog/bindings/image.lm2#L1079):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListHasCapacity(input_list)
+  image.barcode\libdmtx\dmtxByteListHasCapacity(input_list)
   ```
 
   <a id="worked-capi_be0ed761f58da80f"></a>
@@ -1760,10 +1760,10 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   ReadDmtxByteListHasCapacity:
-      list :@image\barcode\libdmtx\DmtxByteList
-      return: image\barcode\libdmtx\DmtxBoolean
+      list :@image.barcode\libdmtx\DmtxByteList
+      return: image.barcode\libdmtx\DmtxBoolean
       run:
-          return: image\barcode\libdmtx\dmtxByteListHasCapacity(list)
+          return: image.barcode\libdmtx\dmtxByteListHasCapacity(list)
   ```
 
   Calling `run` yields a `DmtxBoolean` value that another method of the same input type can receive.
@@ -1778,12 +1778,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443)
+- [`image.barcode\dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443)
 
   **Call shape [`dmtxByteListInit`](../../docs/core_catalog/bindings/image.lm2#L443):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
+  image.barcode\libdmtx\dmtxByteListInit(input_list input_length input_value input_passFail)
   ```
 
   **C implementation:** [dmtxbytelist.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-37)
@@ -1796,12 +1796,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455)
+- [`image.barcode\dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455)
 
   **Call shape [`dmtxByteListPop`](../../docs/core_catalog/bindings/image.lm2#L455):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
+  image.barcode\libdmtx\dmtxByteListPop(input_list input_passFail)
   ```
 
   **C implementation:** [dmtxbytelist.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-119)
@@ -1814,12 +1814,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466)
+- [`image.barcode\dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466)
 
   **Call shape [`dmtxByteListPrint`](../../docs/core_catalog/bindings/image.lm2#L466):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
+  image.barcode\libdmtx\dmtxByteListPrint(input_list input_prefix)
   ```
 
   **C implementation:** [dmtxbytelist.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-131)
@@ -1832,12 +1832,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428)
+- [`image.barcode\dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428)
 
   **Call shape [`dmtxByteListPush`](../../docs/core_catalog/bindings/image.lm2#L428):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
+  image.barcode\libdmtx\dmtxByteListPush(input_list input_value input_passFail)
   ```
 
   **C implementation:** [dmtxbytelist.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxbytelist.c&lang=en#line-101)
@@ -1861,12 +1861,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `q`, `point` | Point used for distance measurement, or output point on the ray. |
 | `t` | Position parameter along the ray. |
 
-- [`image\barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007)
+- [`image.barcode\dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007)
 
   **Call shape [`dmtxDistanceAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L1007):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
+  image.barcode\libdmtx\dmtxDistanceAlongRay2(input_r input_q)
   ```
 
   **C implementation:** [dmtxvector2.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-161)
@@ -1879,12 +1879,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013)
+- [`image.barcode\dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013)
 
   **Call shape [`dmtxDistanceFromRay2`](../../docs/core_catalog/bindings/image.lm2#L1013):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
+  image.barcode\libdmtx\dmtxDistanceFromRay2(input_r input_q)
   ```
 
   <a id="worked-capi_9bf6be919f125d2d"></a>
@@ -1894,7 +1894,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   double:
-      observed := image\barcode\libdmtx\dmtxDistanceFromRay2(r q)
+      observed := image.barcode\libdmtx\dmtxDistanceFromRay2(r q)
       difference := observed - reference
   ```
 
@@ -1910,12 +1910,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929)
+- [`image.barcode\dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929)
 
   **Call shape [`dmtxPointAlongRay2`](../../docs/core_catalog/bindings/image.lm2#L929):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
+  image.barcode\libdmtx\dmtxPointAlongRay2(input_point input_r input_t)
   ```
 
   **C implementation:** [dmtxvector2.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-200)
@@ -1928,12 +1928,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942)
+- [`image.barcode\dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942)
 
   **Call shape [`dmtxRay2Intersect`](../../docs/core_catalog/bindings/image.lm2#L942):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
+  image.barcode\libdmtx\dmtxRay2Intersect(input_point input_p0 input_p1)
   ```
 
   **C implementation:** [dmtxvector2.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxvector2.c&lang=en#line-180)
@@ -1957,7 +1957,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | `p00`, `p01`, `p10`, `p11` | Region corners used to update its geometry. |
 | `timeout`, `constraint` | Time limit or deterministic search-work limit. |
 
-- [`image\barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195)
+- [`image.barcode\dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195)
 
   Destroy region struct
 
@@ -1966,7 +1966,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxRegionDestroy`](../../docs/core_catalog/bindings/image.lm2#L1195):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionDestroy(input_reg)
+  image.barcode\libdmtx\dmtxRegionDestroy(input_reg)
   ```
 
   <a id="worked-capi_447baded7695bb22"></a>
@@ -1976,10 +1976,10 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   ```lm2
   ReadDmtxRegionDestroy:
-      reg :@@image\barcode\libdmtx\DmtxRegion
-      return: image\barcode\libdmtx\DmtxPassFail
+      reg :@@image.barcode\libdmtx\DmtxRegion
+      return: image.barcode\libdmtx\DmtxPassFail
       run:
-          return: image\barcode\libdmtx\dmtxRegionDestroy(reg)
+          return: image.barcode\libdmtx\dmtxRegionDestroy(reg)
   ```
 
   Calling `run` yields a `DmtxPassFail` value that another method of the same input type can receive.
@@ -1994,7 +1994,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652)
+- [`image.barcode\dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652)
 
   Find next barcode region
 
@@ -2003,7 +2003,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxRegionFindNext`](../../docs/core_catalog/bindings/image.lm2#L652):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
+  image.barcode\libdmtx\dmtxRegionFindNext(input_dec input_timeout)
   ```
 
   **C implementation:** [dmtxregion.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-64)
@@ -2016,7 +2016,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638)
+- [`image.barcode\dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638)
 
   Find next barcode region
 
@@ -2025,7 +2025,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxRegionFindNextDeterministic`](../../docs/core_catalog/bindings/image.lm2#L638):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
+  image.barcode\libdmtx\dmtxRegionFindNextDeterministic(input_dec input_constraint)
   ```
 
   **C implementation:** [dmtxregion.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-94)
@@ -2038,12 +2038,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594)
+- [`image.barcode\dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594)
 
   **Call shape [`dmtxRegionUpdateCorners`](../../docs/core_catalog/bindings/image.lm2#L594):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
+  image.barcode\libdmtx\dmtxRegionUpdateCorners(input_dec input_reg input_p00 input_p10 input_p11 input_p01)
   ```
 
   **C implementation:** [dmtxregion.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-427)
@@ -2056,12 +2056,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577)
+- [`image.barcode\dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577)
 
   **Call shape [`dmtxRegionUpdateXfrms`](../../docs/core_catalog/bindings/image.lm2#L577):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
+  image.barcode\libdmtx\dmtxRegionUpdateXfrms(input_dec input_reg)
   ```
 
   **C implementation:** [dmtxregion.c:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxregion.c&lang=en#line-530)
@@ -2083,12 +2083,12 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 | --- | --- |
 | `msg` | Data Matrix message to release or inspect for reader-programming data. The version query takes no arguments. |
 
-- [`image\barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038)
+- [`image.barcode\dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038)
 
   **Call shape [`dmtxHasReaderProgramming`](../../docs/core_catalog/bindings/image.lm2#L1038):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxHasReaderProgramming()
+  image.barcode\libdmtx\dmtxHasReaderProgramming()
   ```
 
   **C implementation:** [dmtx.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtx.c&lang=en#line-95)
@@ -2101,7 +2101,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183)
+- [`image.barcode\dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183)
 
   Free memory previously allocated for message
 
@@ -2110,7 +2110,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   **Call shape [`dmtxMessageDestroy`](../../docs/core_catalog/bindings/image.lm2#L1183):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxMessageDestroy(input_msg)
+  image.barcode\libdmtx\dmtxMessageDestroy(input_msg)
   ```
 
   **C implementation:** [dmtxmessage.c:81](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdmtx%2Fdmtxmessage.c&lang=en#line-81)
@@ -2123,14 +2123,14 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
 
   [Explore: How a square barcode stores a message in light and dark cells](../read.html?doc=html/reading/barcodes.en.md&lang=en)
 
-- [`image\barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069)
+- [`image.barcode\dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069)
 
   Use #include to merge the individual .c source files into a single combined file during preprocessing. This allows the project to be organized in files of like-functionality while still keeping a clean namespace. Specifically, internal functions can be static without losing the ability to access them "externally" from the other source files in this list.
 
   **Call shape [`dmtxVersion`](../../docs/core_catalog/bindings/image.lm2#L1069):**
 
   ```lm2
-  image\barcode\libdmtx\dmtxVersion()
+  image.barcode\libdmtx\dmtxVersion()
   ```
 
   <a id="worked-capi_55b1ffb777e83f32"></a>
@@ -2139,7 +2139,7 @@ The edge is 5 pixels long. The magnitude combines both directions of motion.
   Save the address returned by `dmtxVersion` and check it before accessing the data.
 
   ```lm2
-  address :@char image\barcode\libdmtx\dmtxVersion()
+  address :@char image.barcode\libdmtx\dmtxVersion()
   hasAddress :int (address != 0)
   ```
 

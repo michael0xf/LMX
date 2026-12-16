@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\config`.
+Группа: `document.config`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -33,12 +33,12 @@ INI передаёт найденные пары обработчику. TOML в
 | `handler`, `user`, `data`, `file`, `string`, `filename`, `handler_func`, `input` | Источник текста с длиной, файл или callback чтения. INI handler получает section/key/value и переданное user-состояние. |
 | `errbuf`, `errbufsz`, `err`, `encoding` | Буфер диагностического текста и его ёмкость либо объект ошибки; encoding выбирает кодировку YAML-входа. |
 
-- [`document\config\ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L22711)
+- [`document.config\ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L22711)
 
   **Форма вызова [`gb_ini_error_string`](../../docs/core_catalog/bindings/document.lm2#L22711):**
 
   ```lm2
-  document\config\gb\ini_error_string(input_err)
+  document.config\gb\ini_error_string(input_err)
   ```
 
   **Реализация в заголовке:** [gb_ini.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=ru#line-245) · [LMX adapter: document.lm2:22706](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22706)
@@ -51,12 +51,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22725)
+- [`document.config\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22725)
 
   **Форма вызова [`gb_ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22725):**
 
   ```lm2
-  document\config\gb\ini_parse(input_filename input_handler_func input_data)
+  document.config\gb\ini_parse(input_filename input_handler_func input_data)
   ```
 
   **Реализация в заголовке:** [gb_ini.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=ru#line-333) · [LMX adapter: document.lm2:22716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22716)
@@ -69,12 +69,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`document\config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22739)
+- [`document.config\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22739)
 
   **Форма вызова [`gb_ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22739):**
 
   ```lm2
-  document\config\gb\ini_parse_file(input_file input_handler_func input_data)
+  document.config\gb\ini_parse_file(input_file input_handler_func input_data)
   ```
 
   **Реализация в заголовке:** [gb_ini.h:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb_ini.h&lang=ru#line-347) · [LMX adapter: document.lm2:22730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-22730)
@@ -87,14 +87,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`document\config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22785)
+- [`document.config\inih\ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22785)
 
   Разобрать файл в стиле INI. Может содержать [разделы], пары имя=значение (пробелы удалены) и комментарии, начинающиеся с ';' (точка с запятой). Раздел имеет вид "", если пара имя=значение анализируется перед любым заголовком раздела. Пары имя:значение также поддерживаются в качестве уступки configparser Python.
 
   **Форма вызова [`ini_parse`](../../docs/core_catalog/bindings/document.lm2#L22785):**
 
   ```lm2
-  document\config\inih\ini_parse(input_filename input_handler input_user)
+  document.config\inih\ini_parse(input_filename input_handler input_user)
   ```
 
   <details>
@@ -118,14 +118,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22856)
+- [`document.config\inih\ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22856)
 
   То же, что ini_parse(), но вместо имени файла принимает FILE*. Это не закрывает файл после его завершения — это должен сделать вызывающий объект.
 
   **Форма вызова [`ini_parse_file`](../../docs/core_catalog/bindings/document.lm2#L22856):**
 
   ```lm2
-  document\config\inih\ini_parse_file(input_file input_handler input_user)
+  document.config\inih\ini_parse_file(input_file input_handler input_user)
   ```
 
   <details>
@@ -145,14 +145,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22839)
+- [`document.config\ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22839)
 
   То же, что ini_parse(), но вместо имени файла принимает function pointer ini_reader. Используется для реализации пользовательского или строкового ввода-вывода (см. также ini_parse_string).
 
   **Форма вызова [`ini_parse_stream`](../../docs/core_catalog/bindings/document.lm2#L22839):**
 
   ```lm2
-  document\config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
+  document.config\inih\ini_parse_stream(input_reader input_stream input_handler input_user)
   ```
 
   <details>
@@ -172,14 +172,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22801)
+- [`document.config\ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22801)
 
   То же, что ini_parse(), но вместо файла принимает string с нулевым завершением и данными INI. Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory.
 
   **Форма вызова [`ini_parse_string`](../../docs/core_catalog/bindings/document.lm2#L22801):**
 
   ```lm2
-  document\config\inih\ini_parse_string(input_string input_handler input_user)
+  document.config\inih\ini_parse_string(input_string input_handler input_user)
   ```
 
   <details>
@@ -214,9 +214,9 @@ INI передаёт найденные пары обработчику. TOML в
       run:
           InihNative\Settings: settings
           Standard\memset(@settings, 0, sizeof(settings))
-          Standard\assert(document\config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
+          Standard\assert(document.config\ini_parse_string("[sensor]\nname=north\nrate=42\n", InihNative\settingsCallback(), @settings) = 0)
           Standard\assert(settings\rate = 42 && Standard\strcmp(@(settings\name[0]), "north") = 0 && settings\fields = 2)
-          Standard\assert(document\config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
+          Standard\assert(document.config\ini_parse_string("[sensor]\ninvalid\n", InihNative\settingsCallback(), @settings) = 2)
           Standard\puts("INI sensor north: rate 42; invalid line 2")
           return: 0
   ```
@@ -225,14 +225,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_ini_settings.lm3&lang=ru&ref=main#line-1)
 
-- [`document\config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22820)
+- [`document.config\ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22820)
 
   То же, что ini_parse_string(), но принимает string и ее длину, исключая strlen(). Полезно для анализа данных INI из сетевого socket или тех, которые уже находятся в memory, или для взаимодействия с C++ std::string_view.
 
   **Форма вызова [`ini_parse_string_length`](../../docs/core_catalog/bindings/document.lm2#L22820):**
 
   ```lm2
-  document\config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
+  document.config\inih\ini_parse_string_length(input_string input_length input_handler input_user)
   ```
 
   <a id="worked-capi_9e33c6ee265ffd85"></a>
@@ -242,7 +242,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   ```lm2
   int:
-      status := document\config\inih\ini_parse_string_length(source byteCount handler context)
+      status := document.config\inih\ini_parse_string_length(source byteCount handler context)
       errorLine := 0
   if: status > 0
       errorLine := status
@@ -267,14 +267,14 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23777)
+- [`document.config\toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23777)
 
   Разберите string, содержащую полную конфигурацию. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
   **Форма вызова [`toml_parse`](../../docs/core_catalog/bindings/document.lm2#L23777):**
 
   ```lm2
-  document\config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
+  document.config\tomlc99\toml_parse(input_conf input_errbuf input_errbufsz)
   ```
 
   **Реализация C:** [toml.c:1402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1402)
@@ -287,7 +287,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23762)
+- [`document.config\toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23762)
 
   Разобрать файл. Вернуть таблицу в случае успеха или 0 в противном случае. Вызывающий должен после использования toml_free(возвращаемое значение).
 
@@ -314,7 +314,7 @@ INI передаёт найденные пары обработчику. TOML в
   **Форма вызова [`toml_parse_file`](../../docs/core_catalog/bindings/document.lm2#L23762):**
 
   ```lm2
-  document\config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
+  document.config\tomlc99\toml_parse_file(input_fp input_errbuf input_errbufsz)
   ```
 
   **Реализация C:** [toml.c:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1480)
@@ -327,7 +327,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23441)
+- [`document.config\yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23441)
 
   **Фрагмент исходного примера:**
 
@@ -352,7 +352,7 @@ INI передаёт найденные пары обработчику. TOML в
   **Форма вызова [`yaml_parser_delete`](../../docs/core_catalog/bindings/document.lm2#L23441):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_delete(input_parser)
+  document.config\libyaml\yaml_parser_delete(input_parser)
   ```
 
   **Реализация C:** [api.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-220)
@@ -365,7 +365,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23433)
+- [`document.config\yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23433)
 
   **Фрагмент исходного примера:**
 
@@ -390,7 +390,7 @@ INI передаёт найденные пары обработчику. TOML в
   **Форма вызова [`yaml_parser_initialize`](../../docs/core_catalog/bindings/document.lm2#L23433):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_initialize(input_parser)
+  document.config\libyaml\yaml_parser_initialize(input_parser)
   ```
 
   **Реализация C:** [api.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-177)
@@ -403,12 +403,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23268)
+- [`document.config\yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23268)
 
   **Форма вызова [`yaml_parser_load`](../../docs/core_catalog/bindings/document.lm2#L23268):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_load(input_parser input_document)
+  document.config\libyaml\yaml_parser_load(input_parser input_document)
   ```
 
   **Реализация C:** [loader.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Floader.c&lang=ru#line-87)
@@ -435,22 +435,22 @@ INI передаёт найденные пары обработчику. TOML в
       return: int
       run:
           input :[]char "- red\n- blue\n\0"
-          parser :document\config\libyaml\yaml_parser_t
-          yamlDocument :document\config\libyaml\yaml_document_t
-          Standard\assert(document\config\yaml_parser_initialize(@parser))
-          document\config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
-          Standard\assert(document\config\yaml_parser_load(@parser, @yamlDocument))
-          root :@document\config\libyaml\yaml_node_t document\config\yaml_document_get_root_node(@yamlDocument)
+          parser :document.config\libyaml\yaml_parser_t
+          yamlDocument :document.config\libyaml\yaml_document_t
+          Standard\assert(document.config\yaml_parser_initialize(@parser))
+          document.config\yaml_parser_set_input_string(@parser, (cast: (const: @uchar) @input[0]), 13)
+          Standard\assert(document.config\yaml_parser_load(@parser, @yamlDocument))
+          root :@document.config\libyaml\yaml_node_t document.config\yaml_document_get_root_node(@yamlDocument)
           Standard\assert(root != 0 && root\type = YamlNative\YAML_SEQUENCE_NODE())
           Standard\assert(YamlNative\sequenceLength(root) = 2)
-          @document\config\libyaml\yaml_node_t:
-              first := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
-              second := document\config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
+          @document.config\libyaml\yaml_node_t:
+              first := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[0])
+              second := document.config\yaml_document_get_node(@yamlDocument, root\data\sequence\items\start[1])
           Standard\assert(first\type = YamlNative\YAML_SCALAR_NODE() && second\type = YamlNative\YAML_SCALAR_NODE())
           Standard\assert(Standard\strcmp((cast: (const: @char) first\data\scalar\value), "red") = 0)
           Standard\assert(Standard\strcmp((cast: (const: @char) second\data\scalar\value), "blue") = 0)
-          document\config\yaml_document_delete(@yamlDocument)
-          document\config\yaml_parser_delete(@parser)
+          document.config\yaml_document_delete(@yamlDocument)
+          document.config\yaml_parser_delete(@parser)
           Standard\puts("YAML colors: red, blue")
           return: 0
   ```
@@ -459,7 +459,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_yaml_sequence.lm3&lang=ru&ref=main#line-1)
 
-- [`document\config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23280)
+- [`document.config\yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23280)
 
   **Фрагмент исходного примера:**
 
@@ -484,7 +484,7 @@ INI передаёт найденные пары обработчику. TOML в
   **Форма вызова [`yaml_parser_parse`](../../docs/core_catalog/bindings/document.lm2#L23280):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_parse(input_parser input_event)
+  document.config\libyaml\yaml_parser_parse(input_parser input_event)
   ```
 
   **Реализация C:** [parser.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-189)
@@ -497,12 +497,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23305)
+- [`document.config\yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23305)
 
   **Форма вызова [`yaml_parser_scan`](../../docs/core_catalog/bindings/document.lm2#L23305):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_scan(input_parser input_token)
+  document.config\libyaml\yaml_parser_scan(input_parser input_token)
   ```
 
   **Реализация C:** [scanner.c:749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fscanner.c&lang=ru#line-749)
@@ -515,12 +515,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23316)
+- [`document.config\yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23316)
 
   **Форма вызова [`yaml_parser_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23316):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
+  document.config\libyaml\yaml_parser_set_encoding(input_parser input_encoding)
   ```
 
   **Реализация C:** [api.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-342)
@@ -533,12 +533,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23293)
+- [`document.config\yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23293)
 
   **Форма вызова [`yaml_parser_set_input`](../../docs/core_catalog/bindings/document.lm2#L23293):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
+  document.config\libyaml\yaml_parser_set_input(input_parser input_handler input_data)
   ```
 
   **Реализация C:** [api.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-326)
@@ -551,7 +551,7 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23256)
+- [`document.config\yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23256)
 
   **Фрагмент исходного примера:**
 
@@ -576,7 +576,7 @@ INI передаёт найденные пары обработчику. TOML в
   **Форма вызова [`yaml_parser_set_input_file`](../../docs/core_catalog/bindings/document.lm2#L23256):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_set_input_file(input_parser input_file)
+  document.config\libyaml\yaml_parser_set_input_file(input_parser input_file)
   ```
 
   **Реализация C:** [api.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-309)
@@ -589,12 +589,12 @@ INI передаёт найденные пары обработчику. TOML в
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23245)
+- [`document.config\yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23245)
 
   **Форма вызова [`yaml_parser_set_input_string`](../../docs/core_catalog/bindings/document.lm2#L23245):**
 
   ```lm2
-  document\config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
+  document.config\libyaml\yaml_parser_set_input_string(input_parser input_input input_size)
   ```
 
   **Реализация C:** [api.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-289)
@@ -615,11 +615,11 @@ INI передаёт найденные пары обработчику. TOML в
 ```lm2
 ErrorLine:
     const: text :@char
-    handler :document\config\inih\ini_handler
+    handler :document.config\inih\ini_handler
     context :@
     return: int
     run:
-        return: document\config\inih\ini_parse_string(text handler context)
+        return: document.config\inih\ini_parse_string(text handler context)
 ```
 
 У второго заголовка отсутствует закрывающая скобка. Разборщик вернёт 2, номер первой ошибочной строки.
@@ -640,7 +640,7 @@ TOML различает поиск по ключу таблицы и по инд
 | `arr`, `document`, `event`, `tab` | Парсер, emitter, документ или узел конфигурации. TOML arr/tab принадлежат разобранному документу; события и токены YAML имеют собственные операции освобождения. |
 | `idx`, `key`, `index`, `anchor` | Имя ключа, индекс массива или идентификатор узла YAML. Mapping связывает ключ и значение, sequence получает очередной item; anchor/tag задают метаданные YAML. |
 
-- [`document\config\toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23790)
+- [`document.config\toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23790)
 
   ... получить array или таблицу по index.
 
@@ -667,7 +667,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_array_at`](../../docs/core_catalog/bindings/document.lm2#L23790):**
 
   ```lm2
-  document\config\tomlc99\toml_array_at(input_arr input_idx)
+  document.config\tomlc99\toml_array_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:1956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1956)
@@ -680,14 +680,14 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L24040)
+- [`document.config\toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L24040)
 
   Для type array 'v'alue верните type значений i:int, d:double, b:bool, s:string, t:time, D:date, T:timestamp, 'm'ixed 0, если неизвестно.
 
   **Форма вызова [`toml_array_type`](../../docs/core_catalog/bindings/document.lm2#L24040):**
 
   ```lm2
-  document\config\tomlc99\toml_array_type(input_arr)
+  document.config\tomlc99\toml_array_type(input_arr)
   ```
 
   **Реализация C:** [toml.c:1930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1930)
@@ -700,7 +700,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23812)
+- [`document.config\toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23812)
 
   **Фрагмент исходного примера:**
 
@@ -725,7 +725,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_bool_at`](../../docs/core_catalog/bindings/document.lm2#L23812):**
 
   ```lm2
-  document\config\tomlc99\toml_bool_at(input_arr input_idx)
+  document.config\tomlc99\toml_bool_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:2272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2272)
@@ -738,7 +738,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23818)
+- [`document.config\toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23818)
 
   **Фрагмент исходного примера:**
 
@@ -763,7 +763,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_double_at`](../../docs/core_catalog/bindings/document.lm2#L23818):**
 
   ```lm2
-  document\config\tomlc99\toml_double_at(input_arr input_idx)
+  document.config\tomlc99\toml_double_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:2286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2286)
@@ -776,7 +776,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23824)
+- [`document.config\toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23824)
 
   **Фрагмент исходного примера:**
 
@@ -801,7 +801,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_int_at`](../../docs/core_catalog/bindings/document.lm2#L23824):**
 
   ```lm2
-  document\config\tomlc99\toml_int_at(input_arr input_idx)
+  document.config\tomlc99\toml_int_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:2279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2279)
@@ -814,14 +814,14 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23897)
+- [`document.config\toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23897)
 
   ... возвращает 1, если ключ существует на вкладке, 0 в противном случае.
 
   **Форма вызова [`toml_key_exists`](../../docs/core_catalog/bindings/document.lm2#L23897):**
 
   ```lm2
-  document\config\tomlc99\toml_key_exists(input_tab input_key)
+  document.config\tomlc99\toml_key_exists(input_tab input_key)
   ```
 
   **Реализация C:** [toml.c:1880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1880)
@@ -834,7 +834,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23848)
+- [`document.config\toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23848)
 
   **Фрагмент исходного примера:**
 
@@ -859,7 +859,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_raw_at`](../../docs/core_catalog/bindings/document.lm2#L23848):**
 
   ```lm2
-  document\config\tomlc99\toml_raw_at(input_arr input_idx)
+  document.config\tomlc99\toml_raw_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1924)
@@ -893,23 +893,23 @@ TOML различает поиск по ключу таблицы и по инд
               error := Standard\malloc(200)
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+          root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
-          weights :@document\config\tomlc99\toml_array_t document\config\toml_array_in(root, @weightsKey[0])
+          weights :@document.config\tomlc99\toml_array_t document.config\toml_array_in(root, @weightsKey[0])
           Standard\assert(weights != 0)
-          count :int document\config\toml_array_nelem(weights)
+          count :int document.config\toml_array_nelem(weights)
           int64_t:
               total := 0
               value := 0
           i :int 0
           while: i < count
-              Standard\assert(document\config\toml_rtoi(document\config\toml_raw_at(weights, i), @value) = 0)
+              Standard\assert(document.config\toml_rtoi(document.config\toml_raw_at(weights, i), @value) = 0)
               total := total + value
               i := i + 1
           Standard\assert(count = 3 && total = 16)
           Standard\assert(count = 3 && total = 16)
           Standard\puts("weights: 3, total: 16")
-          document\config\toml_free(root)
+          document.config\toml_free(root)
           Standard\free(error)
           Standard\free(configuration)
           return: 0
@@ -919,7 +919,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_array.lm3&lang=ru&ref=main#line-1)
 
-- [`document\config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23831)
+- [`document.config\toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23831)
 
   ... получить значения с помощью index.
 
@@ -946,7 +946,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_string_at`](../../docs/core_catalog/bindings/document.lm2#L23831):**
 
   ```lm2
-  document\config\tomlc99\toml_string_at(input_arr input_idx)
+  document.config\tomlc99\toml_string_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:2265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2265)
@@ -959,7 +959,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23801)
+- [`document.config\toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23801)
 
   **Фрагмент исходного примера:**
 
@@ -984,7 +984,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_table_at`](../../docs/core_catalog/bindings/document.lm2#L23801):**
 
   ```lm2
-  document\config\tomlc99\toml_table_at(input_arr input_idx)
+  document.config\tomlc99\toml_table_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1960)
@@ -997,7 +997,7 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23837)
+- [`document.config\toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23837)
 
   **Фрагмент исходного примера:**
 
@@ -1022,7 +1022,7 @@ TOML различает поиск по ключу таблицы и по инд
   **Форма вызова [`toml_timestamp_at`](../../docs/core_catalog/bindings/document.lm2#L23837):**
 
   ```lm2
-  document\config\tomlc99\toml_timestamp_at(input_arr input_idx)
+  document.config\tomlc99\toml_timestamp_at(input_arr input_idx)
   ```
 
   **Реализация C:** [toml.c:2293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2293)
@@ -1035,12 +1035,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23149)
+- [`document.config\yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23149)
 
   **Форма вызова [`yaml_alias_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23149):**
 
   ```lm2
-  document\config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
+  document.config\libyaml\yaml_alias_event_initialize(input_event input_anchor)
   ```
 
   **Реализация C:** [api.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-797)
@@ -1053,12 +1053,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22909)
+- [`document.config\yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22909)
 
   **Форма вызова [`yaml_document_get_node`](../../docs/core_catalog/bindings/document.lm2#L22909):**
 
   ```lm2
-  document\config\libyaml\yaml_document_get_node(input_document input_index)
+  document.config\libyaml\yaml_document_get_node(input_document input_index)
   ```
 
   **Реализация C:** [api.c:1165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1165)
@@ -1071,12 +1071,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23354)
+- [`document.config\yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23354)
 
   **Форма вызова [`yaml_document_get_root_node`](../../docs/core_catalog/bindings/document.lm2#L23354):**
 
   ```lm2
-  document\config\libyaml\yaml_document_get_root_node(input_document)
+  document.config\libyaml\yaml_document_get_root_node(input_document)
   ```
 
   **Реализация C:** [api.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1180)
@@ -1089,12 +1089,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23333)
+- [`document.config\yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23333)
 
   **Форма вызова [`yaml_get_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L23333):**
 
   ```lm2
-  document\config\libyaml\yaml_get_max_nest_level()
+  document.config\libyaml\yaml_get_max_nest_level()
   ```
 
   **Реализация C:** [parser.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-172)
@@ -1107,12 +1107,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23344)
+- [`document.config\yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23344)
 
   **Форма вызова [`yaml_get_version`](../../docs/core_catalog/bindings/document.lm2#L23344):**
 
   ```lm2
-  document\config\libyaml\yaml_get_version(input_major input_minor input_patch)
+  document.config\libyaml\yaml_get_version(input_major input_minor input_patch)
   ```
 
   **Реализация C:** [api.c:19](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-19)
@@ -1125,12 +1125,12 @@ TOML различает поиск по ключу таблицы и по инд
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23325)
+- [`document.config\yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23325)
 
   **Форма вызова [`yaml_get_version_string`](../../docs/core_catalog/bindings/document.lm2#L23325):**
 
   ```lm2
-  document\config\libyaml\yaml_get_version_string()
+  document.config\libyaml\yaml_get_version_string()
   ```
 
   <a id="worked-capi_fe32af449fdb6bfb"></a>
@@ -1139,7 +1139,7 @@ TOML различает поиск по ключу таблицы и по инд
   Сохраним адрес, возвращённый `yaml_get_version_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\config\libyaml\yaml_get_version_string()
+  const: address :@char document.config\libyaml\yaml_get_version_string()
   hasAddress :int (address != 0)
   ```
 
@@ -1164,7 +1164,7 @@ TOML различает поиск по ключу таблицы и по инд
 DepthWithinLimit:
     return: int
     run:
-        limit :int document\config\libyaml\yaml_get_max_nest_level()
+        limit :int document.config\libyaml\yaml_get_max_nest_level()
         return: limit >= 20
 ```
 
@@ -1187,12 +1187,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 | `value`, `length`, `output`, `size`, `size_written`, `file`, `handler`, `data` | Scalar-значение с длиной и назначение вывода. Для вывода в память output/size задают буфер, size_written получает число записанных байтов. |
 | `style`, `canonical`, `encoding`, `indent`, `width`, `line_break`, `unicode` | Стиль YAML, отступы, ширина, переводы строк и признаки неявных тегов/границ. Эти параметры меняют запись документа, сохраняя заданные значения узлов. |
 
-- [`document\config\toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L23718)
+- [`document.config\toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L23718)
 
   **Форма вызова [`toml_set_memutil`](../../docs/core_catalog/bindings/document.lm2#L23718):**
 
   ```lm2
-  document\config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
+  document.config\tomlc99\toml_set_memutil(input_xxmalloc input_xxfree)
   ```
 
   **Реализация C:** [toml.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-41)
@@ -1205,12 +1205,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22967)
+- [`document.config\yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22967)
 
   **Форма вызова [`yaml_document_add_mapping`](../../docs/core_catalog/bindings/document.lm2#L22967):**
 
   ```lm2
-  document\config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
+  document.config\libyaml\yaml_document_add_mapping(input_document input_tag input_style)
   ```
 
   **Реализация C:** [api.c:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1290)
@@ -1223,12 +1223,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22953)
+- [`document.config\yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22953)
 
   **Форма вызова [`yaml_document_add_scalar`](../../docs/core_catalog/bindings/document.lm2#L22953):**
 
   ```lm2
-  document\config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
+  document.config\libyaml\yaml_document_add_scalar(input_document input_tag input_value input_length input_style)
   ```
 
   **Реализация C:** [api.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1195)
@@ -1241,12 +1241,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22981)
+- [`document.config\yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22981)
 
   **Форма вызова [`yaml_document_add_sequence`](../../docs/core_catalog/bindings/document.lm2#L22981):**
 
   ```lm2
-  document\config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
+  document.config\libyaml\yaml_document_add_sequence(input_document input_tag input_style)
   ```
 
   **Реализация C:** [api.c:1245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1245)
@@ -1259,12 +1259,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23362)
+- [`document.config\yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23362)
 
   **Форма вызова [`yaml_document_delete`](../../docs/core_catalog/bindings/document.lm2#L23362):**
 
   ```lm2
-  document\config\libyaml\yaml_document_delete(input_document)
+  document.config\libyaml\yaml_document_delete(input_document)
   ```
 
   **Реализация C:** [api.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1123)
@@ -1277,7 +1277,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23395)
+- [`document.config\yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23395)
 
   **Фрагмент исходного примера:**
 
@@ -1302,7 +1302,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_delete`](../../docs/core_catalog/bindings/document.lm2#L23395):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_delete(input_emitter)
+  document.config\libyaml\yaml_emitter_delete(input_emitter)
   ```
 
   **Реализация C:** [api.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-392)
@@ -1315,12 +1315,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23078)
+- [`document.config\yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23078)
 
   **Форма вызова [`yaml_emitter_dump`](../../docs/core_catalog/bindings/document.lm2#L23078):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_dump(input_emitter input_document)
+  document.config\libyaml\yaml_emitter_dump(input_emitter input_document)
   ```
 
   **Реализация C:** [dumper.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-112)
@@ -1333,12 +1333,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23114)
+- [`document.config\yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23114)
 
   **Форма вызова [`yaml_emitter_set_break`](../../docs/core_catalog/bindings/document.lm2#L23114):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
+  document.config\libyaml\yaml_emitter_set_break(input_emitter input_line_break)
   ```
 
   **Реализация C:** [api.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-572)
@@ -1351,7 +1351,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L23010)
+- [`document.config\yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L23010)
 
   **Фрагмент исходного примера:**
 
@@ -1376,7 +1376,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_set_canonical`](../../docs/core_catalog/bindings/document.lm2#L23010):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
+  document.config\libyaml\yaml_emitter_set_canonical(input_emitter input_canonical)
   ```
 
   **Реализация C:** [api.c:524](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-524)
@@ -1389,12 +1389,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23125)
+- [`document.config\yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23125)
 
   **Форма вызова [`yaml_emitter_set_encoding`](../../docs/core_catalog/bindings/document.lm2#L23125):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
+  document.config\libyaml\yaml_emitter_set_encoding(input_emitter input_encoding)
   ```
 
   **Реализация C:** [api.c:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-511)
@@ -1407,12 +1407,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L23020)
+- [`document.config\yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L23020)
 
   **Форма вызова [`yaml_emitter_set_indent`](../../docs/core_catalog/bindings/document.lm2#L23020):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
+  document.config\libyaml\yaml_emitter_set_indent(input_emitter input_indent)
   ```
 
   **Реализация C:** [api.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-536)
@@ -1425,12 +1425,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23103)
+- [`document.config\yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23103)
 
   **Форма вызова [`yaml_emitter_set_output`](../../docs/core_catalog/bindings/document.lm2#L23103):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
+  document.config\libyaml\yaml_emitter_set_output(input_emitter input_handler input_data)
   ```
 
   **Реализация C:** [api.c:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-495)
@@ -1443,7 +1443,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L23051)
+- [`document.config\yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L23051)
 
   **Фрагмент исходного примера:**
 
@@ -1468,7 +1468,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_set_output_file`](../../docs/core_catalog/bindings/document.lm2#L23051):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
+  document.config\libyaml\yaml_emitter_set_output_file(input_emitter input_file)
   ```
 
   **Реализация C:** [api.c:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-478)
@@ -1481,12 +1481,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23066)
+- [`document.config\yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23066)
 
   **Форма вызова [`yaml_emitter_set_output_string`](../../docs/core_catalog/bindings/document.lm2#L23066):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
+  document.config\libyaml\yaml_emitter_set_output_string(input_emitter input_output input_size input_size_written)
   ```
 
   **Реализация C:** [api.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-457)
@@ -1499,7 +1499,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L23030)
+- [`document.config\yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L23030)
 
   **Фрагмент исходного примера:**
 
@@ -1524,7 +1524,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_set_unicode`](../../docs/core_catalog/bindings/document.lm2#L23030):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
+  document.config\libyaml\yaml_emitter_set_unicode(input_emitter input_unicode)
   ```
 
   **Реализация C:** [api.c:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-560)
@@ -1537,12 +1537,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L23040)
+- [`document.config\yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L23040)
 
   **Форма вызова [`yaml_emitter_set_width`](../../docs/core_catalog/bindings/document.lm2#L23040):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_set_width(input_emitter input_width)
+  document.config\libyaml\yaml_emitter_set_width(input_emitter input_width)
   ```
 
   <a id="worked-capi_f3e7d40768469049"></a>
@@ -1552,7 +1552,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   ```lm2
   if: settingsChanged
-      document\config\libyaml\yaml_emitter_set_width(emitter width)
+      document.config\libyaml\yaml_emitter_set_width(emitter width)
       settingsChanged := 0
   ```
 
@@ -1568,12 +1568,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23423)
+- [`document.config\yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23423)
 
   **Форма вызова [`yaml_event_delete`](../../docs/core_catalog/bindings/document.lm2#L23423):**
 
   ```lm2
-  document\config\libyaml\yaml_event_delete(input_event)
+  document.config\libyaml\yaml_event_delete(input_event)
   ```
 
   **Реализация C:** [api.c:985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-985)
@@ -1586,12 +1586,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22897)
+- [`document.config\yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22897)
 
   **Форма вызова [`yaml_set_max_nest_level`](../../docs/core_catalog/bindings/document.lm2#L22897):**
 
   ```lm2
-  document\config\libyaml\yaml_set_max_nest_level(input_max)
+  document.config\libyaml\yaml_set_max_nest_level(input_max)
   ```
 
   **Реализация C:** [parser.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fparser.c&lang=ru#line-179)
@@ -1604,12 +1604,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23450)
+- [`document.config\yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23450)
 
   **Форма вызова [`yaml_token_delete`](../../docs/core_catalog/bindings/document.lm2#L23450):**
 
   ```lm2
-  document\config\libyaml\yaml_token_delete(input_token)
+  document.config\libyaml\yaml_token_delete(input_token)
   ```
 
   **Реализация C:** [api.c:584](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-584)
@@ -1634,7 +1634,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 | `value`, `length` | Scalar-значение с длиной и назначение вывода. Для вывода в память output/size задают буфер, size_written получает число записанных байтов. |
 | `implicit`, `style`, `encoding`, `plain_implicit`, `quoted_implicit`, `start_implicit`, `end_implicit` | Стиль YAML, отступы, ширина, переводы строк и признаки неявных тегов/границ. Эти параметры меняют запись документа, сохраняя заданные значения узлов. |
 
-- [`document\config\toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23909)
+- [`document.config\toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23909)
 
   .. получить array или таблицу с помощью ключа.
 
@@ -1661,7 +1661,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_array_in`](../../docs/core_catalog/bindings/document.lm2#L23909):**
 
   ```lm2
-  document\config\tomlc99\toml_array_in(input_tab input_key)
+  document.config\tomlc99\toml_array_in(input_tab input_key)
   ```
 
   **Реализация C:** [toml.c:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1906)
@@ -1674,14 +1674,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24050)
+- [`document.config\toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24050)
 
   Вернуть ключ array
 
   **Форма вызова [`toml_array_key`](../../docs/core_catalog/bindings/document.lm2#L24050):**
 
   ```lm2
-  document\config\tomlc99\toml_array_key(input_arr)
+  document.config\tomlc99\toml_array_key(input_arr)
   ```
 
   <a id="worked-capi_9f74ed88731bde31"></a>
@@ -1690,7 +1690,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   Сохраним адрес, возвращённый `toml_array_key`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\config\tomlc99\toml_array_key(arr)
+  const: address :@char document.config\tomlc99\toml_array_key(arr)
   hasAddress :int (address != 0)
   ```
 
@@ -1706,7 +1706,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L24033)
+- [`document.config\toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L24033)
 
   Возвращает тип array: 't'able, 'a'rray, 'v'alue, 'm'ixed.
 
@@ -1733,7 +1733,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_array_kind`](../../docs/core_catalog/bindings/document.lm2#L24033):**
 
   ```lm2
-  document\config\tomlc99\toml_array_kind(input_arr)
+  document.config\tomlc99\toml_array_kind(input_arr)
   ```
 
   **Реализация C:** [toml.c:1928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1928)
@@ -1746,7 +1746,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24060)
+- [`document.config\toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24060)
 
   ... получить размер array.
 
@@ -1773,7 +1773,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_array_nelem`](../../docs/core_catalog/bindings/document.lm2#L24060):**
 
   ```lm2
-  document\config\tomlc99\toml_array_nelem(input_arr)
+  document.config\tomlc99\toml_array_nelem(input_arr)
   ```
 
   **Реализация C:** [toml.c:1940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1940)
@@ -1786,7 +1786,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23860)
+- [`document.config\toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23860)
 
   **Фрагмент исходного примера:**
 
@@ -1811,7 +1811,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_bool_in`](../../docs/core_catalog/bindings/document.lm2#L23860):**
 
   ```lm2
-  document\config\tomlc99\toml_bool_in(input_arr input_key)
+  document.config\tomlc99\toml_bool_in(input_arr input_key)
   ```
 
   **Реализация C:** [toml.c:2333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2333)
@@ -1824,7 +1824,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23866)
+- [`document.config\toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23866)
 
   **Фрагмент исходного примера:**
 
@@ -1849,7 +1849,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_double_in`](../../docs/core_catalog/bindings/document.lm2#L23866):**
 
   ```lm2
-  document\config\tomlc99\toml_double_in(input_arr input_key)
+  document.config\tomlc99\toml_double_in(input_arr input_key)
   ```
 
   **Реализация C:** [toml.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2347)
@@ -1862,7 +1862,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L24104)
+- [`document.config\toml_free`](../../docs/core_catalog/bindings/document.lm2#L24104)
 
   Освободите таблицу, возвращенную function toml_parse() или toml_parse_file(). После вызова этой function любые handle, к которым осуществляется прямой или косвенный доступ через эту вкладку, перестают быть действительными.
 
@@ -1889,7 +1889,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_free`](../../docs/core_catalog/bindings/document.lm2#L24104):**
 
   ```lm2
-  document\config\tomlc99\toml_free(input_tab)
+  document.config\tomlc99\toml_free(input_tab)
   ```
 
   **Реализация C:** [toml.c:1583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1583)
@@ -1902,7 +1902,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23872)
+- [`document.config\toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23872)
 
   **Фрагмент исходного примера:**
 
@@ -1927,7 +1927,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_int_in`](../../docs/core_catalog/bindings/document.lm2#L23872):**
 
   ```lm2
-  document\config\tomlc99\toml_int_in(input_arr input_key)
+  document.config\tomlc99\toml_int_in(input_arr input_key)
   ```
 
   **Реализация C:** [toml.c:2340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2340)
@@ -1940,7 +1940,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23944)
+- [`document.config\toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23944)
 
   ... получить ключ в таблице keyidx. Верните 0, если оно выходит за пределы диапазона.
 
@@ -1967,7 +1967,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_key_in`](../../docs/core_catalog/bindings/document.lm2#L23944):**
 
   ```lm2
-  document\config\tomlc99\toml_key_in(input_tab input_keyidx)
+  document.config\tomlc99\toml_key_in(input_tab input_keyidx)
   ```
 
   **Реализация C:** [toml.c:1865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1865)
@@ -1980,7 +1980,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23931)
+- [`document.config\toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23931)
 
   **Фрагмент исходного примера:**
 
@@ -2005,7 +2005,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_raw_in`](../../docs/core_catalog/bindings/document.lm2#L23931):**
 
   ```lm2
-  document\config\tomlc99\toml_raw_in(input_tab input_key)
+  document.config\tomlc99\toml_raw_in(input_tab input_key)
   ```
 
   **Реализация C:** [toml.c:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1897)
@@ -2018,7 +2018,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23985)
+- [`document.config\toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23985)
 
   Необработанное значение в boolean значение
 
@@ -2045,7 +2045,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_rtob`](../../docs/core_catalog/bindings/document.lm2#L23985):**
 
   ```lm2
-  document\config\tomlc99\toml_rtob(input_s input_ret)
+  document.config\tomlc99\toml_rtob(input_s input_ret)
   ```
 
   **Реализация C:** [toml.c:2055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2055)
@@ -2058,12 +2058,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23956)
+- [`document.config\toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23956)
 
   **Форма вызова [`toml_rtod`](../../docs/core_catalog/bindings/document.lm2#L23956):**
 
   ```lm2
-  document\config\tomlc99\toml_rtod(input_s input_ret)
+  document.config\tomlc99\toml_rtod(input_s input_ret)
   ```
 
   **Реализация C:** [toml.c:2205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2205)
@@ -2076,7 +2076,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23972)
+- [`document.config\toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23972)
 
   **Фрагмент исходного примера:**
 
@@ -2101,7 +2101,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_rtod_ex`](../../docs/core_catalog/bindings/document.lm2#L23972):**
 
   ```lm2
-  document\config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
+  document.config\tomlc99\toml_rtod_ex(input_s input_ret input_buf input_buflen)
   ```
 
   **Реализация C:** [toml.c:2146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2146)
@@ -2114,7 +2114,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23998)
+- [`document.config\toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23998)
 
   Необработанное значение до integer
 
@@ -2141,7 +2141,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_rtoi`](../../docs/core_catalog/bindings/document.lm2#L23998):**
 
   ```lm2
-  document\config\tomlc99\toml_rtoi(input_s input_ret)
+  document.config\tomlc99\toml_rtoi(input_s input_ret)
   ```
 
   **Реализация C:** [toml.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2073)
@@ -2154,7 +2154,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L24010)
+- [`document.config\toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L24010)
 
   **Фрагмент исходного примера:**
 
@@ -2179,7 +2179,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_rtos`](../../docs/core_catalog/bindings/document.lm2#L24010):**
 
   ```lm2
-  document\config\tomlc99\toml_rtos(input_s input_ret)
+  document.config\tomlc99\toml_rtos(input_s input_ret)
   ```
 
   **Реализация C:** [toml.c:2210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2210)
@@ -2214,11 +2214,11 @@ YAML-документ строят из scalar, sequence и mapping, затем 
               title := 0
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+          root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
-          Standard\assert(document\config\toml_rtos(document\config\toml_raw_in(root, @titleKey[0]), @title) = 0)
+          Standard\assert(document.config\toml_rtos(document.config\toml_raw_in(root, @titleKey[0]), @title) = 0)
           Standard\assert(title != 0)
-          document\config\toml_free(root)
+          document.config\toml_free(root)
           Standard\free(error)
           Standard\free(configuration)
           Standard\assert(Standard\strcmp(title, "Line\nTwo") = 0)
@@ -2232,7 +2232,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_owned_string.lm3&lang=ru&ref=main#line-1)
 
-- [`document\config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L24022)
+- [`document.config\toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L24022)
 
   **Фрагмент исходного примера:**
 
@@ -2257,7 +2257,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_rtots`](../../docs/core_catalog/bindings/document.lm2#L24022):**
 
   ```lm2
-  document\config\tomlc99\toml_rtots(input_s input_ret)
+  document.config\tomlc99\toml_rtots(input_s input_ret)
   ```
 
   **Реализация C:** [toml.c:1966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1966)
@@ -2270,7 +2270,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23879)
+- [`document.config\toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23879)
 
   ... получить значения с помощью ключа.
 
@@ -2297,7 +2297,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_string_in`](../../docs/core_catalog/bindings/document.lm2#L23879):**
 
   ```lm2
-  document\config\tomlc99\toml_string_in(input_arr input_key)
+  document.config\tomlc99\toml_string_in(input_arr input_key)
   ```
 
   **Реализация C:** [toml.c:2323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2323)
@@ -2310,7 +2310,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23920)
+- [`document.config\toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23920)
 
   **Фрагмент исходного примера:**
 
@@ -2335,7 +2335,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_table_in`](../../docs/core_catalog/bindings/document.lm2#L23920):**
 
   ```lm2
-  document\config\tomlc99\toml_table_in(input_tab input_key)
+  document.config\tomlc99\toml_table_in(input_tab input_key)
   ```
 
   **Реализация C:** [toml.c:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1915)
@@ -2371,18 +2371,18 @@ YAML-документ строят из scalar, sequence и mapping, затем 
               error := Standard\malloc(200)
           Standard\assert(configuration != 0 && error != 0)
           Standard\strcpy(configuration, source)
-          root :@document\config\tomlc99\toml_table_t document\config\toml_parse(configuration, error, 200)
+          root :@document.config\tomlc99\toml_table_t document.config\toml_parse(configuration, error, 200)
           Standard\assert(root != 0)
-          server :@document\config\tomlc99\toml_table_t document\config\toml_table_in(root, @sectionName[0])
+          server :@document.config\tomlc99\toml_table_t document.config\toml_table_in(root, @sectionName[0])
           Standard\assert(server != 0)
           port :int64_t 0
           enabled :int 0
-          Standard\assert(document\config\toml_rtoi(document\config\toml_raw_in(server, @portKey[0]), @port) = 0)
-          Standard\assert(document\config\toml_rtob(document\config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
+          Standard\assert(document.config\toml_rtoi(document.config\toml_raw_in(server, @portKey[0]), @port) = 0)
+          Standard\assert(document.config\toml_rtob(document.config\toml_raw_in(server, @enabledKey[0]), @enabled) = 0)
           Standard\assert(port = 8080 && enabled = 1)
           Standard\assert(port = 8080 && enabled = 1)
           Standard\puts("server port: 8080, enabled: 1")
-          document\config\toml_free(root)
+          document.config\toml_free(root)
           Standard\free(error)
           Standard\free(configuration)
           return: 0
@@ -2392,14 +2392,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_toml_server.lm3&lang=ru&ref=main#line-1)
 
-- [`document\config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24071)
+- [`document.config\toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24071)
 
   Вернуть ключ таблицы
 
   **Форма вызова [`toml_table_key`](../../docs/core_catalog/bindings/document.lm2#L24071):**
 
   ```lm2
-  document\config\tomlc99\toml_table_key(input_tab)
+  document.config\tomlc99\toml_table_key(input_tab)
   ```
 
   **Реализация C:** [toml.c:1952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1952)
@@ -2412,14 +2412,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24081)
+- [`document.config\toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24081)
 
   Возвращает количество array в таблице
 
   **Форма вызова [`toml_table_narr`](../../docs/core_catalog/bindings/document.lm2#L24081):**
 
   ```lm2
-  document\config\tomlc99\toml_table_narr(input_tab)
+  document.config\tomlc99\toml_table_narr(input_tab)
   ```
 
   **Реализация C:** [toml.c:1948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1948)
@@ -2432,14 +2432,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24087)
+- [`document.config\toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24087)
 
   Вернуть количество значений ключа в таблице
 
   **Форма вызова [`toml_table_nkval`](../../docs/core_catalog/bindings/document.lm2#L24087):**
 
   ```lm2
-  document\config\tomlc99\toml_table_nkval(input_tab)
+  document.config\tomlc99\toml_table_nkval(input_tab)
   ```
 
   **Реализация C:** [toml.c:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1946)
@@ -2452,14 +2452,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24093)
+- [`document.config\toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24093)
 
   Возвращает количество подтаблиц в таблице
 
   **Форма вызова [`toml_table_ntab`](../../docs/core_catalog/bindings/document.lm2#L24093):**
 
   ```lm2
-  document\config\tomlc99\toml_table_ntab(input_tab)
+  document.config\tomlc99\toml_table_ntab(input_tab)
   ```
 
   **Реализация C:** [toml.c:1950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-1950)
@@ -2472,7 +2472,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23885)
+- [`document.config\toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23885)
 
   **Фрагмент исходного примера:**
 
@@ -2497,7 +2497,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`toml_timestamp_in`](../../docs/core_catalog/bindings/document.lm2#L23885):**
 
   ```lm2
-  document\config\tomlc99\toml_timestamp_in(input_arr input_key)
+  document.config\tomlc99\toml_timestamp_in(input_arr input_key)
   ```
 
   **Реализация C:** [toml.c:2354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-2354)
@@ -2510,14 +2510,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23747)
+- [`document.config\toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23747)
 
   Преобразуйте код UCS char  в код utf8 и верните его в buf. Возвращает #byte, использованных в buf для кодирования char или -1 в случае ошибки.
 
   **Форма вызова [`toml_ucs_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L23747):**
 
   ```lm2
-  document\config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
+  document.config\tomlc99\toml_ucs_to_utf8(input_code input_buf)
   ```
 
   **Реализация C:** [toml.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-198)
@@ -2530,14 +2530,14 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23733)
+- [`document.config\toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23733)
 
   Преобразуйте char в utf8 в UCS и сохраните его в *ret. Возвращает количество использованных byte или -1 в случае сбоя.
 
   **Форма вызова [`toml_utf8_to_ucs`](../../docs/core_catalog/bindings/document.lm2#L23733):**
 
   ```lm2
-  document\config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
+  document.config\tomlc99\toml_utf8_to_ucs(input_orig input_len input_ret)
   ```
 
   **Реализация C:** [toml.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftomlc99%2Ftoml.c&lang=ru#line-97)
@@ -2550,12 +2550,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22936)
+- [`document.config\yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22936)
 
   **Форма вызова [`yaml_document_append_mapping_pair`](../../docs/core_catalog/bindings/document.lm2#L22936):**
 
   ```lm2
-  document\config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
+  document.config\libyaml\yaml_document_append_mapping_pair(input_document input_mapping input_key input_value)
   ```
 
   **Реализация C:** [api.c:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1363)
@@ -2568,12 +2568,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22922)
+- [`document.config\yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22922)
 
   **Форма вызова [`yaml_document_append_sequence_item`](../../docs/core_catalog/bindings/document.lm2#L22922):**
 
   ```lm2
-  document\config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
+  document.config\libyaml\yaml_document_append_sequence_item(input_document input_sequence input_item)
   ```
 
   **Реализация C:** [api.c:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1335)
@@ -2586,12 +2586,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23137)
+- [`document.config\yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23137)
 
   **Форма вызова [`yaml_document_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23137):**
 
   ```lm2
-  document\config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
+  document.config\libyaml\yaml_document_end_event_initialize(input_event input_implicit)
   ```
 
   **Реализация C:** [api.c:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-781)
@@ -2604,12 +2604,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22999)
+- [`document.config\yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22999)
 
   **Форма вызова [`yaml_document_initialize`](../../docs/core_catalog/bindings/document.lm2#L22999):**
 
   ```lm2
-  document\config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
+  document.config\libyaml\yaml_document_initialize(input_document input_version_directive input_tag_directives_start input_tag_directives_end input_start_implicit input_end_implicit)
   ```
 
   **Реализация C:** [api.c:1036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-1036)
@@ -2622,12 +2622,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23220)
+- [`document.config\yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23220)
 
   **Форма вызова [`yaml_document_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23220):**
 
   ```lm2
-  document\config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
+  document.config\libyaml\yaml_document_start_event_initialize(input_event input_version_directive input_tag_directives_start input_tag_directives_end input_implicit)
   ```
 
   **Реализация C:** [api.c:702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-702)
@@ -2640,12 +2640,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23372)
+- [`document.config\yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23372)
 
   **Форма вызова [`yaml_emitter_close`](../../docs/core_catalog/bindings/document.lm2#L23372):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_close(input_emitter)
+  document.config\libyaml\yaml_emitter_close(input_emitter)
   ```
 
   **Реализация C:** [dumper.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-86)
@@ -2658,7 +2658,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23090)
+- [`document.config\yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23090)
 
   **Фрагмент исходного примера:**
 
@@ -2683,7 +2683,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_emit`](../../docs/core_catalog/bindings/document.lm2#L23090):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_emit(input_emitter input_event)
+  document.config\libyaml\yaml_emitter_emit(input_emitter input_event)
   ```
 
   **Реализация C:** [emitter.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Femitter.c&lang=ru#line-281)
@@ -2696,12 +2696,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23377)
+- [`document.config\yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23377)
 
   **Форма вызова [`yaml_emitter_flush`](../../docs/core_catalog/bindings/document.lm2#L23377):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_flush(input_emitter)
+  document.config\libyaml\yaml_emitter_flush(input_emitter)
   ```
 
   **Реализация C:** [writer.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fwriter.c&lang=ru#line-32)
@@ -2714,7 +2714,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23382)
+- [`document.config\yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23382)
 
   **Фрагмент исходного примера:**
 
@@ -2739,7 +2739,7 @@ YAML-документ строят из scalar, sequence и mapping, затем 
   **Форма вызова [`yaml_emitter_initialize`](../../docs/core_catalog/bindings/document.lm2#L23382):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_initialize(input_emitter)
+  document.config\libyaml\yaml_emitter_initialize(input_emitter)
   ```
 
   **Реализация C:** [api.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-355)
@@ -2752,12 +2752,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23387)
+- [`document.config\yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23387)
 
   **Форма вызова [`yaml_emitter_open`](../../docs/core_catalog/bindings/document.lm2#L23387):**
 
   ```lm2
-  document\config\libyaml\yaml_emitter_open(input_emitter)
+  document.config\libyaml\yaml_emitter_open(input_emitter)
   ```
 
   **Реализация C:** [dumper.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fdumper.c&lang=ru#line-62)
@@ -2770,12 +2770,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23405)
+- [`document.config\yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23405)
 
   **Форма вызова [`yaml_mapping_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23405):**
 
   ```lm2
-  document\config\libyaml\yaml_mapping_end_event_initialize(input_event)
+  document.config\libyaml\yaml_mapping_end_event_initialize(input_event)
   ```
 
   **Реализация C:** [api.c:969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-969)
@@ -2788,12 +2788,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23183)
+- [`document.config\yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23183)
 
   **Форма вызова [`yaml_mapping_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23183):**
 
   ```lm2
-  document\config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
+  document.config\libyaml\yaml_mapping_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
   ```
 
   **Реализация C:** [api.c:930](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-930)
@@ -2806,12 +2806,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23203)
+- [`document.config\yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23203)
 
   **Форма вызова [`yaml_scalar_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23203):**
 
   ```lm2
-  document\config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
+  document.config\libyaml\yaml_scalar_event_initialize(input_event input_anchor input_tag input_value input_length input_plain_implicit input_quoted_implicit input_style)
   ```
 
   **Реализация C:** [api.c:821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-821)
@@ -2824,12 +2824,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23410)
+- [`document.config\yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23410)
 
   **Форма вызова [`yaml_sequence_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23410):**
 
   ```lm2
-  document\config\libyaml\yaml_sequence_end_event_initialize(input_event)
+  document.config\libyaml\yaml_sequence_end_event_initialize(input_event)
   ```
 
   **Реализация C:** [api.c:914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-914)
@@ -2842,12 +2842,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23166)
+- [`document.config\yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23166)
 
   **Форма вызова [`yaml_sequence_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23166):**
 
   ```lm2
-  document\config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
+  document.config\libyaml\yaml_sequence_start_event_initialize(input_event input_anchor input_tag input_implicit input_style)
   ```
 
   **Реализация C:** [api.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-875)
@@ -2860,12 +2860,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23415)
+- [`document.config\yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23415)
 
   **Форма вызова [`yaml_stream_end_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23415):**
 
   ```lm2
-  document\config\libyaml\yaml_stream_end_event_initialize(input_event)
+  document.config\libyaml\yaml_stream_end_event_initialize(input_event)
   ```
 
   **Реализация C:** [api.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-686)
@@ -2878,12 +2878,12 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
   [По теме: Как INI, TOML и YAML задают configuration](../read.html?doc=html/reading/configuration.ru.md&lang=ru)
 
-- [`document\config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23232)
+- [`document.config\yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23232)
 
   **Форма вызова [`yaml_stream_start_event_initialize`](../../docs/core_catalog/bindings/document.lm2#L23232):**
 
   ```lm2
-  document\config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
+  document.config\libyaml\yaml_stream_start_event_initialize(input_event input_encoding)
   ```
 
   **Реализация C:** [api.c:669](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibyaml%2Fsrc%2Fapi.c&lang=ru#line-669)
@@ -2903,10 +2903,10 @@ YAML-документ строят из scalar, sequence и mapping, затем 
 
 ```lm2
 ValuesCount:
-    const: values :@document\config\tomlc99\toml_array_t
+    const: values :@document.config\tomlc99\toml_array_t
     return: int
     run:
-        return: document\config\tomlc99\toml_array_nelem(values)
+        return: document.config\tomlc99\toml_array_nelem(values)
 ```
 
 Длина массива равна 3, поэтому доступны индексы 0, 1 и 2. После работы с массивом освободите таблицу через `toml_free`.

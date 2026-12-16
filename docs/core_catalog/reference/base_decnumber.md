@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_decnumber.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [number\decimal](../bindings/number.lm2#L3613).
+Адаптеры: [number.decimal](../bindings/number.lm2#L3613).
 
 Версия: `3.68`.
 Записей: **351**; кандидатов вызова: **280**; scalar prototypes: **0**.
 
-Пакеты: `number\decimal`.
+Пакеты: `number.decimal`.
 CMake: `LMX::decnumber`.
 
 | Категория | Записи |

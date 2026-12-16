@@ -9,10 +9,10 @@ Parse JSON `[1,2,3]` and verify that the result is an array. Find the zero-based
 
 ```lm2
 LastItemIndex:
-    const: items :@document\json\cjson\cJSON
+    const: items :@document.json\cjson\cJSON
     return: int
     run:
-        length :int document\json\cjson\GetArraySize(items)
+        length :int document.json\cjson\GetArraySize(items)
         return: length - 1
 ```
 
@@ -63,7 +63,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_AddPatchToArray ( cJSON * const array , const c
 **Call shape [`cJSONUtils_AddPatchToArray`](../document.lm2#L63443):**
 
 ```lm2
-document\json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
+document.json\cjson\cJSONUtils_AddPatchToArray(input_array input_operation input_path input_value)
 ```
 
 **C implementation:** [cJSON_Utils.c:1136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1136)
@@ -96,7 +96,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatches ( cJSON * const object , const cJSO
 **Call shape [`cJSONUtils_ApplyPatches`](../document.lm2#L63326):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
+document.json\cjson\cJSONUtils_ApplyPatches(input_object input_patches)
 ```
 
 **C implementation:** [cJSON_Utils.c:1038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1038)
@@ -127,7 +127,7 @@ CJSON_PUBLIC ( int ) cJSONUtils_ApplyPatchesCaseSensitive ( cJSON * const object
 **Call shape [`cJSONUtils_ApplyPatchesCaseSensitive`](../document.lm2#L63332):**
 
 ```lm2
-document\json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
+document.json\cjson\cJSONUtils_ApplyPatchesCaseSensitive(input_object input_patches)
 ```
 
 **C implementation:** [cJSON_Utils.c:1067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1067)
@@ -153,19 +153,19 @@ JsonPatch:
             changesJson := "[{\"op\":\"replace\",\"path\":\"/priority\",\"value\":3},{\"op\":\"add\",\"path\":\"/tags/-\",\"value\":\"review\"}]\0"
             priorityKey := "priority\0"
             tagsKey := "tags\0"
-        @document\json\cjson\cJSON:
-            root := document\json\Parse(@taskJson[0])
-            patch := document\json\Parse(@changesJson[0])
+        @document.json\cjson\cJSON:
+            root := document.json\Parse(@taskJson[0])
+            patch := document.json\Parse(@changesJson[0])
         Standard\assert(root != 0 && patch != 0)
-        Standard\assert(document\json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
-        Standard\assert(document\json\GetNumberValue(document\json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
-        Standard\assert(document\json\GetArraySize(document\json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
-        encoded :@char document\json\PrintUnformatted(root)
+        Standard\assert(document.json\cJSONUtils_ApplyPatchesCaseSensitive(root, patch) = 0)
+        Standard\assert(document.json\GetNumberValue(document.json\GetObjectItemCaseSensitive(root, @priorityKey[0])) = 3)
+        Standard\assert(document.json\GetArraySize(document.json\GetObjectItemCaseSensitive(root, @tagsKey[0])) = 2)
+        encoded :@char document.json\PrintUnformatted(root)
         Standard\assert(encoded != 0)
         Standard\puts(encoded)
-        document\json\free(encoded)
-        document\json\Delete(patch)
-        document\json\Delete(root)
+        document.json\free(encoded)
+        document.json\Delete(patch)
+        document.json\Delete(root)
         return: 0
 ```
 
@@ -197,7 +197,7 @@ CJSON_PUBLIC ( char * ) cJSONUtils_FindPointerFromObjectTo ( const cJSON * const
 **Call shape [`cJSONUtils_FindPointerFromObjectTo`](../document.lm2#L63255):**
 
 ```lm2
-document\json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
+document.json\cjson\cJSONUtils_FindPointerFromObjectTo(input_object input_target)
 ```
 
 **C implementation:** [cJSON_Utils.c:198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-198)
@@ -230,7 +230,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatch ( cJSON * const from , cJ
 **Call shape [`cJSONUtils_GenerateMergePatch`](../document.lm2#L63136):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
+document.json\cjson\cJSONUtils_GenerateMergePatch(input_from input_to)
 ```
 
 **C implementation:** [cJSON_Utils.c:1473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1473)
@@ -261,7 +261,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GenerateMergePatchCaseSensitive ( cJSON * co
 **Call shape [`cJSONUtils_GenerateMergePatchCaseSensitive`](../document.lm2#L63142):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
+document.json\cjson\cJSONUtils_GenerateMergePatchCaseSensitive(input_from input_to)
 ```
 
 **C implementation:** [cJSON_Utils.c:1478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1478)
@@ -294,7 +294,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatches ( cJSON * const from , cJSON
 **Call shape [`cJSONUtils_GeneratePatches`](../document.lm2#L63149):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
+document.json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 ```
 
 <a id="worked-capi_da0dc2df211ea13d"></a>
@@ -303,7 +303,7 @@ document\json\cjson\cJSONUtils_GeneratePatches(input_from input_to)
 Save the address returned by `cJSONUtils_GeneratePatches` and check it before accessing the data.
 
 ```lm2
-address :@document\json\cjson\cJSON document\json\cjson\cJSONUtils_GeneratePatches(from to)
+address :@document.json\cjson\cJSON document.json\cjson\cJSONUtils_GeneratePatches(from to)
 hasAddress :int (address != 0)
 ```
 
@@ -337,7 +337,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GeneratePatchesCaseSensitive ( cJSON * const
 **Call shape [`cJSONUtils_GeneratePatchesCaseSensitive`](../document.lm2#L63155):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
+document.json\cjson\cJSONUtils_GeneratePatchesCaseSensitive(input_from input_to)
 ```
 
 **C implementation:** [cJSON_Utils.c:1296](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1296)
@@ -370,7 +370,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointer ( cJSON * const object , const ch
 **Call shape [`cJSONUtils_GetPointer`](../document.lm2#L63345):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
+document.json\cjson\cJSONUtils_GetPointer(input_object input_pointer)
 ```
 
 **C implementation:** [cJSON_Utils.c:348](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-348)
@@ -401,7 +401,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_GetPointerCaseSensitive ( cJSON * const obje
 **Call shape [`cJSONUtils_GetPointerCaseSensitive`](../document.lm2#L63351):**
 
 ```lm2
-document\json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
+document.json\cjson\cJSONUtils_GetPointerCaseSensitive(input_object input_pointer)
 ```
 
 **C implementation:** [cJSON_Utils.c:353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-353)
@@ -434,7 +434,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatch ( cJSON * target , const cJSON * 
 **Call shape [`cJSONUtils_MergePatch`](../document.lm2#L63615):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatch(input_target input_patch)
+document.json\cjson\cJSONUtils_MergePatch(input_target input_patch)
 ```
 
 **C implementation:** [cJSON_Utils.c:1381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1381)
@@ -465,7 +465,7 @@ CJSON_PUBLIC ( cJSON * ) cJSONUtils_MergePatchCaseSensitive ( cJSON * target , c
 **Call shape [`cJSONUtils_MergePatchCaseSensitive`](../document.lm2#L63621):**
 
 ```lm2
-document\json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
+document.json\cjson\cJSONUtils_MergePatchCaseSensitive(input_target input_patch)
 ```
 
 **C implementation:** [cJSON_Utils.c:1386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1386)
@@ -495,7 +495,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObject ( cJSON * const object )
 **Call shape [`cJSONUtils_SortObject`](../document.lm2#L63164):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObject(input_object)
+document.json\cjson\cJSONUtils_SortObject(input_object)
 ```
 
 **C implementation:** [cJSON_Utils.c:1311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1311)
@@ -523,7 +523,7 @@ CJSON_PUBLIC ( void ) cJSONUtils_SortObjectCaseSensitive ( cJSON * const object 
 **Call shape [`cJSONUtils_SortObjectCaseSensitive`](../document.lm2#L63169):**
 
 ```lm2
-document\json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
+document.json\cjson\cJSONUtils_SortObjectCaseSensitive(input_object)
 ```
 
 **C implementation:** [cJSON_Utils.c:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON_Utils.c&lang=en#line-1316)
@@ -554,7 +554,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddArrayToObject ( cJSON * const object , const c
 **Call shape [`cJSON_AddArrayToObject`](../document.lm2#L63363):**
 
 ```lm2
-document\json\cjson\AddArrayToObject(input_object input_name)
+document.json\cjson\AddArrayToObject(input_object input_name)
 ```
 
 **C implementation:** [cJSON.c:2231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2231)
@@ -586,7 +586,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddBoolToObject ( cJSON * const object , const ch
 **Call shape [`cJSON_AddBoolToObject`](../document.lm2#L63403):**
 
 ```lm2
-document\json\cjson\AddBoolToObject(input_object input_name input_boolean)
+document.json\cjson\AddBoolToObject(input_object input_name input_boolean)
 ```
 
 **C implementation:** [cJSON.c:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2171)
@@ -637,7 +637,7 @@ Example license — MIT.
 **Call shape [`cJSON_AddFalseToObject`](../document.lm2#L63369):**
 
 ```lm2
-document\json\cjson\AddFalseToObject(input_object input_name)
+document.json\cjson\AddFalseToObject(input_object input_name)
 ```
 
 **C implementation:** [cJSON.c:2159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2159)
@@ -670,7 +670,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToArray ( cJSON * array , cJSO
 **Call shape [`cJSON_AddItemReferenceToArray`](../document.lm2#L63915):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToArray(input_array input_item)
+document.json\cjson\AddItemReferenceToArray(input_array input_item)
 ```
 
 **C implementation:** [cJSON.c:2115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2115)
@@ -702,7 +702,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemReferenceToObject ( cJSON * object , co
 **Call shape [`cJSON_AddItemReferenceToObject`](../document.lm2#L63681):**
 
 ```lm2
-document\json\cjson\AddItemReferenceToObject(input_object input_string input_item)
+document.json\cjson\AddItemReferenceToObject(input_object input_string input_item)
 ```
 
 **C implementation:** [cJSON.c:2125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2125)
@@ -755,7 +755,7 @@ Example license — MIT.
 **Call shape [`cJSON_AddItemToArray`](../document.lm2#L63922):**
 
 ```lm2
-document\json\cjson\AddItemToArray(input_array input_item)
+document.json\cjson\AddItemToArray(input_array input_item)
 ```
 
 **C implementation:** [cJSON.c:2046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2046)
@@ -807,7 +807,7 @@ Example license — MIT.
 **Call shape [`cJSON_AddItemToObject`](../document.lm2#L63688):**
 
 ```lm2
-document\json\cjson\AddItemToObject(input_object input_string input_item)
+document.json\cjson\AddItemToObject(input_object input_string input_item)
 ```
 
 **C implementation:** [cJSON.c:2104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2104)
@@ -841,7 +841,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_AddItemToObjectCS ( cJSON * object , const cha
 **Call shape [`cJSON_AddItemToObjectCS`](../document.lm2#L63698):**
 
 ```lm2
-document\json\cjson\AddItemToObjectCS(input_object input_string input_item)
+document.json\cjson\AddItemToObjectCS(input_object input_string input_item)
 ```
 
 **C implementation:** [cJSON.c:2110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2110)
@@ -874,7 +874,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddNullToObject ( cJSON * const object , const ch
 **Call shape [`cJSON_AddNullToObject`](../document.lm2#L63377):**
 
 ```lm2
-document\json\cjson\AddNullToObject(input_object input_name)
+document.json\cjson\AddNullToObject(input_object input_name)
 ```
 
 **C implementation:** [cJSON.c:2135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2135)
@@ -926,7 +926,7 @@ Example license — MIT.
 **Call shape [`cJSON_AddNumberToObject`](../document.lm2#L63457):**
 
 ```lm2
-document\json\cjson\AddNumberToObject(input_object input_name input_number)
+document.json\cjson\AddNumberToObject(input_object input_name input_number)
 ```
 
 <a id="worked-capi_baa5a20a052977bd"></a>
@@ -935,7 +935,7 @@ document\json\cjson\AddNumberToObject(input_object input_name input_number)
 Save the address returned by `AddNumberToObject` and check it before accessing the data.
 
 ```lm2
-address :@document\json\cjson\cJSON document\json\cjson\AddNumberToObject(object name number)
+address :@document.json\cjson\cJSON document.json\cjson\AddNumberToObject(object name number)
 hasAddress :int (address != 0)
 ```
 
@@ -969,7 +969,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddObjectToObject ( cJSON * const object , const 
 **Call shape [`cJSON_AddObjectToObject`](../document.lm2#L63383):**
 
 ```lm2
-document\json\cjson\AddObjectToObject(input_object input_name)
+document.json\cjson\AddObjectToObject(input_object input_name)
 ```
 
 **C implementation:** [cJSON.c:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2219)
@@ -1001,7 +1001,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddRawToObject ( cJSON * const object , const cha
 **Call shape [`cJSON_AddRawToObject`](../document.lm2#L63416):**
 
 ```lm2
-document\json\cjson\AddRawToObject(input_object input_name input_raw)
+document.json\cjson\AddRawToObject(input_object input_name input_raw)
 ```
 
 **C implementation:** [cJSON.c:2207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2207)
@@ -1053,7 +1053,7 @@ Example license — MIT.
 **Call shape [`cJSON_AddStringToObject`](../document.lm2#L63428):**
 
 ```lm2
-document\json\cjson\AddStringToObject(input_object input_name input_string)
+document.json\cjson\AddStringToObject(input_object input_name input_string)
 ```
 
 **C implementation:** [cJSON.c:2195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2195)
@@ -1084,7 +1084,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_AddTrueToObject ( cJSON * const object , const ch
 **Call shape [`cJSON_AddTrueToObject`](../document.lm2#L63389):**
 
 ```lm2
-document\json\cjson\AddTrueToObject(input_object input_name)
+document.json\cjson\AddTrueToObject(input_object input_name)
 ```
 
 **C implementation:** [cJSON.c:2147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2147)
@@ -1118,7 +1118,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_Compare ( const cJSON * const a , const cJSON 
 **Call shape [`cJSON_Compare`](../document.lm2#L63472):**
 
 ```lm2
-document\json\cjson\Compare(input_a input_b input_case_sensitive)
+document.json\cjson\Compare(input_a input_b input_case_sensitive)
 ```
 
 **C implementation:** [cJSON.c:3057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3057)
@@ -1166,7 +1166,7 @@ Example license — MIT.
 **Call shape [`cJSON_CreateArray`](../document.lm2#L63872):**
 
 ```lm2
-document\json\cjson\CreateArray()
+document.json\cjson\CreateArray()
 ```
 
 **C implementation:** [cJSON.c:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2583)
@@ -1196,7 +1196,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateArrayReference ( const cJSON * child )
 **Call shape [`cJSON_CreateArrayReference`](../document.lm2#L63973):**
 
 ```lm2
-document\json\cjson\CreateArrayReference(input_child)
+document.json\cjson\CreateArrayReference(input_child)
 ```
 
 **C implementation:** [cJSON.c:2556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2556)
@@ -1226,7 +1226,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateBool ( cJSON_bool boolean )
 **Call shape [`cJSON_CreateBool`](../document.lm2#L63124):**
 
 ```lm2
-document\json\cjson\CreateBool(input_boolean)
+document.json\cjson\CreateBool(input_boolean)
 ```
 
 **C implementation:** [cJSON.c:2479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2479)
@@ -1257,7 +1257,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateDoubleArray ( const double * numbers , int 
 **Call shape [`cJSON_CreateDoubleArray`](../document.lm2#L63563):**
 
 ```lm2
-document\json\cjson\CreateDoubleArray(input_numbers input_count)
+document.json\cjson\CreateDoubleArray(input_numbers input_count)
 ```
 
 **C implementation:** [cJSON.c:2686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2686)
@@ -1285,7 +1285,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFalse ( void )
 **Call shape [`cJSON_CreateFalse`](../document.lm2#L63877):**
 
 ```lm2
-document\json\cjson\CreateFalse()
+document.json\cjson\CreateFalse()
 ```
 
 **C implementation:** [cJSON.c:2468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2468)
@@ -1316,7 +1316,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateFloatArray ( const float * numbers , int co
 **Call shape [`cJSON_CreateFloatArray`](../document.lm2#L63575):**
 
 ```lm2
-document\json\cjson\CreateFloatArray(input_numbers input_count)
+document.json\cjson\CreateFloatArray(input_numbers input_count)
 ```
 
 **C implementation:** [cJSON.c:2646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2646)
@@ -1369,7 +1369,7 @@ Example license — MIT.
 **Call shape [`cJSON_CreateIntArray`](../document.lm2#L63589):**
 
 ```lm2
-document\json\cjson\CreateIntArray(input_numbers input_count)
+document.json\cjson\CreateIntArray(input_numbers input_count)
 ```
 
 **C implementation:** [cJSON.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2606)
@@ -1399,7 +1399,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNull ( void )
 **Call shape [`cJSON_CreateNull`](../document.lm2#L63883):**
 
 ```lm2
-document\json\cjson\CreateNull()
+document.json\cjson\CreateNull()
 ```
 
 **C implementation:** [cJSON.c:2446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2446)
@@ -1429,7 +1429,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateNumber ( double num )
 **Call shape [`cJSON_CreateNumber`](../document.lm2#L63301):**
 
 ```lm2
-document\json\cjson\CreateNumber(input_num)
+document.json\cjson\CreateNumber(input_num)
 ```
 
 **C implementation:** [cJSON.c:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2490)
@@ -1477,7 +1477,7 @@ Example license — MIT.
 **Call shape [`cJSON_CreateObject`](../document.lm2#L63888):**
 
 ```lm2
-document\json\cjson\CreateObject()
+document.json\cjson\CreateObject()
 ```
 
 **C implementation:** [cJSON.c:2594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2594)
@@ -1509,7 +1509,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateObjectReference ( const cJSON * child )
 **Call shape [`cJSON_CreateObjectReference`](../document.lm2#L63979):**
 
 ```lm2
-document\json\cjson\CreateObjectReference(input_child)
+document.json\cjson\CreateObjectReference(input_child)
 ```
 
 **C implementation:** [cJSON.c:2545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2545)
@@ -1541,7 +1541,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateRaw ( const char * raw )
 **Call shape [`cJSON_CreateRaw`](../document.lm2#L63266):**
 
 ```lm2
-document\json\cjson\CreateRaw(input_raw)
+document.json\cjson\CreateRaw(input_raw)
 ```
 
 **C implementation:** [cJSON.c:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2566)
@@ -1591,7 +1591,7 @@ Example license — MIT.
 **Call shape [`cJSON_CreateString`](../document.lm2#L63275):**
 
 ```lm2
-document\json\cjson\CreateString(input_string)
+document.json\cjson\CreateString(input_string)
 ```
 
 **C implementation:** [cJSON.c:2516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2516)
@@ -1642,7 +1642,7 @@ Example license — MIT.
 **Call shape [`cJSON_CreateStringArray`](../document.lm2#L63521):**
 
 ```lm2
-document\json\cjson\CreateStringArray(input_strings input_count)
+document.json\cjson\CreateStringArray(input_strings input_count)
 ```
 
 **C implementation:** [cJSON.c:2726](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2726)
@@ -1674,7 +1674,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateStringReference ( const char * string )
 **Call shape [`cJSON_CreateStringReference`](../document.lm2#L63281):**
 
 ```lm2
-document\json\cjson\CreateStringReference(input_string)
+document.json\cjson\CreateStringReference(input_string)
 ```
 
 **C implementation:** [cJSON.c:2533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2533)
@@ -1702,7 +1702,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_CreateTrue ( void )
 **Call shape [`cJSON_CreateTrue`](../document.lm2#L63893):**
 
 ```lm2
-document\json\cjson\CreateTrue()
+document.json\cjson\CreateTrue()
 ```
 
 **C implementation:** [cJSON.c:2457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2457)
@@ -1752,7 +1752,7 @@ Example license — MIT.
 **Call shape [`cJSON_Delete`](../document.lm2#L63931):**
 
 ```lm2
-document\json\cjson\Delete(input_item)
+document.json\cjson\Delete(input_item)
 ```
 
 **C implementation:** [cJSON.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-253)
@@ -1781,7 +1781,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromArray ( cJSON * array , int which )
 **Call shape [`cJSON_DeleteItemFromArray`](../document.lm2#L63753):**
 
 ```lm2
-document\json\cjson\DeleteItemFromArray(input_array input_which)
+document.json\cjson\DeleteItemFromArray(input_array input_which)
 ```
 
 **C implementation:** [cJSON.c:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2289)
@@ -1810,7 +1810,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObject ( cJSON * object , const char *
 **Call shape [`cJSON_DeleteItemFromObject`](../document.lm2#L63649):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObject(input_object input_string)
+document.json\cjson\DeleteItemFromObject(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:2308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2308)
@@ -1839,7 +1839,7 @@ CJSON_PUBLIC ( void ) cJSON_DeleteItemFromObjectCaseSensitive ( cJSON * object ,
 **Call shape [`cJSON_DeleteItemFromObjectCaseSensitive`](../document.lm2#L63655):**
 
 ```lm2
-document\json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
+document.json\cjson\DeleteItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:2313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2313)
@@ -1870,7 +1870,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromArray ( cJSON * array , int which )
 **Call shape [`cJSON_DetachItemFromArray`](../document.lm2#L63743):**
 
 ```lm2
-document\json\cjson\DetachItemFromArray(input_array input_which)
+document.json\cjson\DetachItemFromArray(input_array input_which)
 ```
 
 **C implementation:** [cJSON.c:2279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2279)
@@ -1901,7 +1901,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObject ( cJSON * object , const cha
 **Call shape [`cJSON_DetachItemFromObject`](../document.lm2#L63633):**
 
 ```lm2
-document\json\cjson\DetachItemFromObject(input_object input_string)
+document.json\cjson\DetachItemFromObject(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:2294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2294)
@@ -1932,7 +1932,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemFromObjectCaseSensitive ( cJSON * objec
 **Call shape [`cJSON_DetachItemFromObjectCaseSensitive`](../document.lm2#L63639):**
 
 ```lm2
-document\json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
+document.json\cjson\DetachItemFromObjectCaseSensitive(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:2301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2301)
@@ -1965,7 +1965,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_DetachItemViaPointer ( cJSON * parent , cJSON * c
 **Call shape [`cJSON_DetachItemViaPointer`](../document.lm2#L63602):**
 
 ```lm2
-document\json\cjson\DetachItemViaPointer(input_parent input_item)
+document.json\cjson\DetachItemViaPointer(input_parent input_item)
 ```
 
 **C implementation:** [cJSON.c:2243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2243)
@@ -1998,7 +1998,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Duplicate ( const cJSON * item , cJSON_bool recur
 **Call shape [`cJSON_Duplicate`](../document.lm2#L63806):**
 
 ```lm2
-document\json\cjson\Duplicate(input_item input_recurse)
+document.json\cjson\Duplicate(input_item input_recurse)
 ```
 
 **C implementation:** [cJSON.c:2769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2769)
@@ -2031,7 +2031,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetArrayItem ( const cJSON * array , int index )
 **Call shape [`cJSON_GetArrayItem`](../document.lm2#L63831):**
 
 ```lm2
-document\json\cjson\GetArrayItem(input_array input_index)
+document.json\cjson\GetArrayItem(input_array input_index)
 ```
 
 **C implementation:** [cJSON.c:1926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1926)
@@ -2055,18 +2055,18 @@ JsonArrayTotal:
         []char:
             pricesJson := "{\"prices\":[12,18,7]}\0"
             pricesKey := "prices\0"
-        root :@document\json\cjson\cJSON document\json\Parse(@pricesJson[0])
+        root :@document.json\cjson\cJSON document.json\Parse(@pricesJson[0])
         Standard\assert(root != 0)
-        prices :@document\json\cjson\cJSON document\json\GetObjectItemCaseSensitive(root, @pricesKey[0])
-        Standard\assert(document\json\IsArray(prices))
-        count :int document\json\GetArraySize(prices)
+        prices :@document.json\cjson\cJSON document.json\GetObjectItemCaseSensitive(root, @pricesKey[0])
+        Standard\assert(document.json\IsArray(prices))
+        count :int document.json\GetArraySize(prices)
         total :double 0
         i :int 0
         while: i < count
-            total := total + document\json\GetNumberValue(document\json\GetArrayItem(prices, i))
+            total := total + document.json\GetNumberValue(document.json\GetArrayItem(prices, i))
             i := i + 1
         Standard\assert(count = 3 && total = 37)
-        document\json\Delete(root)
+        document.json\Delete(root)
         Standard\assert(count = 3 && total = 37)
         Standard\puts("prices: 3, total: 37")
         return: 0
@@ -2099,7 +2099,7 @@ CJSON_PUBLIC ( int ) cJSON_GetArraySize ( const cJSON * array )
 **Call shape [`cJSON_GetArraySize`](../document.lm2#L63964):**
 
 ```lm2
-document\json\cjson\GetArraySize(input_array)
+document.json\cjson\GetArraySize(input_array)
 ```
 
 **C implementation:** [cJSON.c:1884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1884)
@@ -2129,7 +2129,7 @@ CJSON_PUBLIC ( const char * ) cJSON_GetErrorPtr ( void )
 **Call shape [`cJSON_GetErrorPtr`](../document.lm2#L63858):**
 
 ```lm2
-document\json\cjson\GetErrorPtr()
+document.json\cjson\GetErrorPtr()
 ```
 
 **C implementation:** [cJSON.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-94)
@@ -2159,7 +2159,7 @@ CJSON_PUBLIC ( double ) cJSON_GetNumberValue ( const cJSON * const item )
 **Call shape [`cJSON_GetNumberValue`](../document.lm2#L63234):**
 
 ```lm2
-document\json\cjson\GetNumberValue(input_item)
+document.json\cjson\GetNumberValue(input_item)
 ```
 
 <a id="worked-capi_298964f847a81abd"></a>
@@ -2168,7 +2168,7 @@ document\json\cjson\GetNumberValue(input_item)
 The number node item stores a unit price of 12.5. Find the cost of three items.
 
 ```lm2
-double: unitPrice := document\json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
+double: unitPrice := document.json\cjson\GetNumberValue(item), total := 3.0 * unitPrice
 ```
 
 The total is 37.5. Check the node type first because other types yield NaN.
@@ -2203,7 +2203,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItem ( const cJSON * const object , cons
 **Call shape [`cJSON_GetObjectItem`](../document.lm2#L63485):**
 
 ```lm2
-document\json\cjson\GetObjectItem(input_object input_string)
+document.json\cjson\GetObjectItem(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:1968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1968)
@@ -2234,7 +2234,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_GetObjectItemCaseSensitive ( const cJSON * const 
 **Call shape [`cJSON_GetObjectItemCaseSensitive`](../document.lm2#L63491):**
 
 ```lm2
-document\json\cjson\GetObjectItemCaseSensitive(input_object input_string)
+document.json\cjson\GetObjectItemCaseSensitive(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:1973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1973)
@@ -2266,7 +2266,7 @@ CJSON_PUBLIC ( char * ) cJSON_GetStringValue ( const cJSON * const item )
 **Call shape [`cJSON_GetStringValue`](../document.lm2#L63244):**
 
 ```lm2
-document\json\cjson\GetStringValue(input_item)
+document.json\cjson\GetStringValue(input_item)
 ```
 
 **C implementation:** [cJSON.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-99)
@@ -2297,7 +2297,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_HasObjectItem ( const cJSON * object , const c
 **Call shape [`cJSON_HasObjectItem`](../document.lm2#L63818):**
 
 ```lm2
-document\json\cjson\HasObjectItem(input_object input_string)
+document.json\cjson\HasObjectItem(input_object input_string)
 ```
 
 **C implementation:** [cJSON.c:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1978)
@@ -2327,7 +2327,7 @@ CJSON_PUBLIC ( void ) cJSON_InitHooks ( cJSON_Hooks * hooks )
 **Call shape [`cJSON_InitHooks`](../document.lm2#L63941):**
 
 ```lm2
-document\json\cjson\InitHooks(input_hooks)
+document.json\cjson\InitHooks(input_hooks)
 ```
 
 **C implementation:** [cJSON.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-209)
@@ -2361,7 +2361,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_InsertItemInArray ( cJSON * array , int which 
 **Call shape [`cJSON_InsertItemInArray`](../document.lm2#L63768):**
 
 ```lm2
-document\json\cjson\InsertItemInArray(input_array input_which input_newitem)
+document.json\cjson\InsertItemInArray(input_array input_which input_newitem)
 ```
 
 **C implementation:** [cJSON.c:2319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2319)
@@ -2391,7 +2391,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsArray ( const cJSON * const item )
 **Call shape [`cJSON_IsArray`](../document.lm2#L63179):**
 
 ```lm2
-document\json\cjson\IsArray(input_item)
+document.json\cjson\IsArray(input_item)
 ```
 
 **C implementation:** [cJSON.c:3027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3027)
@@ -2421,7 +2421,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsBool ( const cJSON * const item )
 **Call shape [`cJSON_IsBool`](../document.lm2#L63184):**
 
 ```lm2
-document\json\cjson\IsBool(input_item)
+document.json\cjson\IsBool(input_item)
 ```
 
 **C implementation:** [cJSON.c:2988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2988)
@@ -2451,7 +2451,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsFalse ( const cJSON * const item )
 **Call shape [`cJSON_IsFalse`](../document.lm2#L63189):**
 
 ```lm2
-document\json\cjson\IsFalse(input_item)
+document.json\cjson\IsFalse(input_item)
 ```
 
 **C implementation:** [cJSON.c:2967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2967)
@@ -2483,7 +2483,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsInvalid ( const cJSON * const item )
 **Call shape [`cJSON_IsInvalid`](../document.lm2#L63195):**
 
 ```lm2
-document\json\cjson\IsInvalid(input_item)
+document.json\cjson\IsInvalid(input_item)
 ```
 
 **C implementation:** [cJSON.c:2957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2957)
@@ -2513,7 +2513,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNull ( const cJSON * const item )
 **Call shape [`cJSON_IsNull`](../document.lm2#L63200):**
 
 ```lm2
-document\json\cjson\IsNull(input_item)
+document.json\cjson\IsNull(input_item)
 ```
 
 **C implementation:** [cJSON.c:2997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2997)
@@ -2543,7 +2543,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsNumber ( const cJSON * const item )
 **Call shape [`cJSON_IsNumber`](../document.lm2#L63205):**
 
 ```lm2
-document\json\cjson\IsNumber(input_item)
+document.json\cjson\IsNumber(input_item)
 ```
 
 **C implementation:** [cJSON.c:3007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3007)
@@ -2573,7 +2573,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsObject ( const cJSON * const item )
 **Call shape [`cJSON_IsObject`](../document.lm2#L63210):**
 
 ```lm2
-document\json\cjson\IsObject(input_item)
+document.json\cjson\IsObject(input_item)
 ```
 
 **C implementation:** [cJSON.c:3037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3037)
@@ -2603,7 +2603,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsRaw ( const cJSON * const item )
 **Call shape [`cJSON_IsRaw`](../document.lm2#L63215):**
 
 ```lm2
-document\json\cjson\IsRaw(input_item)
+document.json\cjson\IsRaw(input_item)
 ```
 
 **C implementation:** [cJSON.c:3047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3047)
@@ -2633,7 +2633,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsString ( const cJSON * const item )
 **Call shape [`cJSON_IsString`](../document.lm2#L63220):**
 
 ```lm2
-document\json\cjson\IsString(input_item)
+document.json\cjson\IsString(input_item)
 ```
 
 **C implementation:** [cJSON.c:3017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3017)
@@ -2663,7 +2663,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_IsTrue ( const cJSON * const item )
 **Call shape [`cJSON_IsTrue`](../document.lm2#L63225):**
 
 ```lm2
-document\json\cjson\IsTrue(input_item)
+document.json\cjson\IsTrue(input_item)
 ```
 
 **C implementation:** [cJSON.c:2977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2977)
@@ -2693,7 +2693,7 @@ CJSON_PUBLIC ( void ) cJSON_Minify ( char * json )
 **Call shape [`cJSON_Minify`](../document.lm2#L63953):**
 
 ```lm2
-document\json\cjson\Minify(input_json)
+document.json\cjson\Minify(input_json)
 ```
 
 **C implementation:** [cJSON.c:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2909)
@@ -2725,7 +2725,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_Parse ( const char * value )
 **Call shape [`cJSON_Parse`](../document.lm2#L63291):**
 
 ```lm2
-document\json\cjson\Parse(input_value)
+document.json\cjson\Parse(input_value)
 ```
 
 **C implementation:** [cJSON.c:1222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1222)
@@ -2756,7 +2756,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLength ( const char * value , size_t buf
 **Call shape [`cJSON_ParseWithLength`](../document.lm2#L63533):**
 
 ```lm2
-document\json\cjson\ParseWithLength(input_value input_buffer_length)
+document.json\cjson\ParseWithLength(input_value input_buffer_length)
 ```
 
 <a id="worked-capi_38d234b288ea6b0c"></a>
@@ -2765,7 +2765,7 @@ document\json\cjson\ParseWithLength(input_value input_buffer_length)
 Save the address returned by `ParseWithLength` and check it before accessing the data.
 
 ```lm2
-address :@document\json\cjson\cJSON document\json\cjson\ParseWithLength(givenValue buffer_length)
+address :@document.json\cjson\cJSON document.json\cjson\ParseWithLength(givenValue buffer_length)
 hasAddress :int (address != 0)
 ```
 
@@ -2801,7 +2801,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithLengthOpts ( const char * value , size_t
 **Call shape [`cJSON_ParseWithLengthOpts`](../document.lm2#L63551):**
 
 ```lm2
-document\json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
+document.json\cjson\ParseWithLengthOpts(input_value input_buffer_length input_return_parse_end input_require_null_terminated)
 ```
 
 **C implementation:** [cJSON.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1142)
@@ -2835,7 +2835,7 @@ CJSON_PUBLIC ( cJSON * ) cJSON_ParseWithOpts ( const char * value , const char *
 **Call shape [`cJSON_ParseWithOpts`](../document.lm2#L63509):**
 
 ```lm2
-document\json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
+document.json\cjson\ParseWithOpts(input_value input_return_parse_end input_require_null_terminated)
 ```
 
 **C implementation:** [cJSON.c:1126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1126)
@@ -2887,7 +2887,7 @@ Example license — MIT.
 **Call shape [`cJSON_Print`](../document.lm2#L63989):**
 
 ```lm2
-document\json\cjson\Print(input_item)
+document.json\cjson\Print(input_item)
 ```
 
 <a id="worked-capi_daa1ad85f1c3d335"></a>
@@ -2896,7 +2896,7 @@ document\json\cjson\Print(input_item)
 Save the address returned by `Print` and check it before accessing the data.
 
 ```lm2
-address :@char document\json\cjson\Print(item)
+address :@char document.json\cjson\Print(item)
 hasAddress :int (address != 0)
 ```
 
@@ -2933,7 +2933,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintBuffered ( const cJSON * item , int prebuffer
 **Call shape [`cJSON_PrintBuffered`](../document.lm2#L63847):**
 
 ```lm2
-document\json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
+document.json\cjson\PrintBuffered(input_item input_prebuffer input_fmt)
 ```
 
 **C implementation:** [cJSON.c:1312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1312)
@@ -2988,7 +2988,7 @@ Example license — MIT.
 **Call shape [`cJSON_PrintPreallocated`](../document.lm2#L63793):**
 
 ```lm2
-document\json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
+document.json\cjson\PrintPreallocated(input_item input_buffer input_length input_format)
 ```
 
 **C implementation:** [cJSON.c:1343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1343)
@@ -3020,7 +3020,7 @@ CJSON_PUBLIC ( char * ) cJSON_PrintUnformatted ( const cJSON * item )
 **Call shape [`cJSON_PrintUnformatted`](../document.lm2#L63995):**
 
 ```lm2
-document\json\cjson\PrintUnformatted(input_item)
+document.json\cjson\PrintUnformatted(input_item)
 ```
 
 **C implementation:** [cJSON.c:1307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-1307)
@@ -3045,19 +3045,19 @@ JsonBuildRoundtrip:
             nameKey := "name\0"
             personName := "Ada \"L.\"\0"
             tasksKey := "tasks\0"
-        root :@document\json\cjson\cJSON document\json\CreateObject()
+        root :@document.json\cjson\cJSON document.json\CreateObject()
         Standard\assert(root != 0)
-        Standard\assert(document\json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
-        Standard\assert(document\json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
-        encoded :@char document\json\PrintUnformatted(root)
+        Standard\assert(document.json\AddStringToObject(root, @nameKey[0], @personName[0]) != 0)
+        Standard\assert(document.json\AddNumberToObject(root, @tasksKey[0], 3) != 0)
+        encoded :@char document.json\PrintUnformatted(root)
         Standard\assert(encoded != 0)
         Standard\assert(Standard\strcmp(encoded, "{\"name\":\"Ada \\\"L.\\\"\",\"tasks\":3}") = 0)
-        restored :@document\json\cjson\cJSON document\json\Parse(encoded)
-        Standard\assert(restored != 0 && document\json\Compare(root, restored, 1))
+        restored :@document.json\cjson\cJSON document.json\Parse(encoded)
+        Standard\assert(restored != 0 && document.json\Compare(root, restored, 1))
         Standard\puts(encoded)
-        document\json\Delete(restored)
-        document\json\free(encoded)
-        document\json\Delete(root)
+        document.json\Delete(restored)
+        document.json\free(encoded)
+        document.json\Delete(root)
         return: 0
 ```
 
@@ -3088,7 +3088,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInArray ( cJSON * array , int which
 **Call shape [`cJSON_ReplaceItemInArray`](../document.lm2#L63775):**
 
 ```lm2
-document\json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
+document.json\cjson\ReplaceItemInArray(input_array input_which input_newitem)
 ```
 
 **C implementation:** [cJSON.c:2402](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2402)
@@ -3120,7 +3120,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObject ( cJSON * object , const c
 **Call shape [`cJSON_ReplaceItemInObject`](../document.lm2#L63711):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
+document.json\cjson\ReplaceItemInObject(input_object input_string input_newitem)
 ```
 
 **C implementation:** [cJSON.c:2435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2435)
@@ -3152,7 +3152,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemInObjectCaseSensitive ( cJSON * obj
 **Call shape [`cJSON_ReplaceItemInObjectCaseSensitive`](../document.lm2#L63718):**
 
 ```lm2
-document\json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
+document.json\cjson\ReplaceItemInObjectCaseSensitive(input_object input_string input_newitem)
 ```
 
 **C implementation:** [cJSON.c:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2440)
@@ -3184,7 +3184,7 @@ CJSON_PUBLIC ( cJSON_bool ) cJSON_ReplaceItemViaPointer ( cJSON * const parent ,
 **Call shape [`cJSON_ReplaceItemViaPointer`](../document.lm2#L63314):**
 
 ```lm2
-document\json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
+document.json\cjson\ReplaceItemViaPointer(input_parent input_item input_replacement)
 ```
 
 **C implementation:** [cJSON.c:2353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-2353)
@@ -3217,7 +3217,7 @@ CJSON_PUBLIC ( double ) cJSON_SetNumberHelper ( cJSON * object , double number )
 **Call shape [`cJSON_SetNumberHelper`](../document.lm2#L63731):**
 
 ```lm2
-document\json\cjson\SetNumberHelper(input_object input_number)
+document.json\cjson\SetNumberHelper(input_object input_number)
 ```
 
 **C implementation:** [cJSON.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-411)
@@ -3250,7 +3250,7 @@ CJSON_PUBLIC ( char * ) cJSON_SetValuestring ( cJSON * object , const char * val
 **Call shape [`cJSON_SetValuestring`](../document.lm2#L63667):**
 
 ```lm2
-document\json\cjson\SetValuestring(input_object input_valuestring)
+document.json\cjson\SetValuestring(input_object input_valuestring)
 ```
 
 **C implementation:** [cJSON.c:430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-430)
@@ -3299,7 +3299,7 @@ Example license — MIT.
 **Call shape [`cJSON_Version`](../document.lm2#L63864):**
 
 ```lm2
-document\json\cjson\Version()
+document.json\cjson\Version()
 ```
 
 <a id="worked-capi_f06f233d0a8ebb48"></a>
@@ -3308,7 +3308,7 @@ document\json\cjson\Version()
 Save the address returned by `Version` and check it before accessing the data.
 
 ```lm2
-const: address :@char document\json\cjson\Version()
+const: address :@char document.json\cjson\Version()
 hasAddress :int (address != 0)
 ```
 
@@ -3339,7 +3339,7 @@ CJSON_PUBLIC ( void ) cJSON_free ( void * object )
 **Call shape [`cJSON_free`](../document.lm2#L63902):**
 
 ```lm2
-document\json\cjson\free(input_object)
+document.json\cjson\free(input_object)
 ```
 
 **C implementation:** [cJSON.c:3187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3187)
@@ -3371,7 +3371,7 @@ CJSON_PUBLIC ( void * ) cJSON_malloc ( size_t size )
 **Call shape [`cJSON_malloc`](../document.lm2#L64006):**
 
 ```lm2
-document\json\cjson\malloc(input_size)
+document.json\cjson\malloc(input_size)
 ```
 
 **C implementation:** [cJSON.c:3182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcjson%2FcJSON.c&lang=en#line-3182)

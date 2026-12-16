@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\netcdf`.
+Группа: `document.netcdf`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,7 +26,7 @@
 | `xtype`, `xtypeid`, `typeidp` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `fieldid`, `sizep`, `nfieldsp`, `field_typeid`, `field_typeidp`, `offset`, `offsetp`, `dim_sizes` | Размер compound, номер/тип поля, его байтовое смещение и форма array-поля. Def/insert получает описание, inq возвращает его через соответствующие места. |
 
-- [`document\netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064)
+- [`document.netcdf\NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064)
 
   Не реализовано для таблицы отправки.
 
@@ -35,7 +35,7 @@
   **Форма вызова [`NC_NOTNC4_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77064):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_compound(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-207)
@@ -48,7 +48,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143)
+- [`document.netcdf\NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143)
 
   Не реализовано для таблицы отправки.
 
@@ -57,7 +57,7 @@
   **Форма вызова [`NC_NOTNC4_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76143):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
+  document.netcdf\netcdf\NC_NOTNC4_inq_compound_field(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8)
   ```
 
   **Реализация C:** [dnotnc4.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-269)
@@ -70,7 +70,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838)
+- [`document.netcdf\NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838)
 
   Не реализовано для таблицы отправки.
 
@@ -79,7 +79,7 @@
   **Форма вызова [`NC_NOTNC4_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75838):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_compound_fieldindex(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-288)
@@ -92,12 +92,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967)
+- [`document.netcdf\NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967)
 
   **Форма вызова [`NC_NOTNC4_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75967):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  document.netcdf\netcdf\NC_NOTNC4_insert_array_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [dnotnc4.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-246)
@@ -110,7 +110,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916)
+- [`document.netcdf\NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916)
 
   Не реализовано для таблицы отправки.
 
@@ -119,7 +119,7 @@
   **Форма вызова [`NC_NOTNC4_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75916):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_insert_compound(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [dnotnc4.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-225)
@@ -132,7 +132,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097)
+- [`document.netcdf\nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097)
 
   Создайте составной type.
 
@@ -173,7 +173,7 @@
   **Форма вызова [`nc_def_compound`](../../docs/core_catalog/bindings/document.lm2#L77097):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
+  document.netcdf\netcdf\nc_def_compound(input_ncid input_size input_name input_typeidp)
   ```
 
   <details>
@@ -193,7 +193,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526)
+- [`document.netcdf\nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526)
 
   Получите имя, размер и количество field в составном type.
 
@@ -206,7 +206,7 @@
   **Форма вызова [`nc_inq_compound`](../../docs/core_catalog/bindings/document.lm2#L76526):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
+  document.netcdf\netcdf\nc_inq_compound(input_ncid input_xtype input_name input_sizep input_nfieldsp)
   ```
 
   **Реализация C:** [dcompound.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-175)
@@ -219,7 +219,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168)
+- [`document.netcdf\nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168)
 
   Учитывая xtype и fieldid, получите всю информацию об этом.
 
@@ -232,7 +232,7 @@
   **Форма вызова [`nc_inq_compound_field`](../../docs/core_catalog/bindings/document.lm2#L76168):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
+  document.netcdf\netcdf\nc_inq_compound_field(input_ncid input_xtype input_fieldid input_name input_offsetp input_field_typeidp input_ndimsp input_dim_sizesp)
   ```
 
   **Реализация C:** [dcompound.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-287)
@@ -245,7 +245,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188)
+- [`document.netcdf\nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188)
 
   Учитывая xtype и fieldid, получите размеры измерений для этого field. Пользователь должен выделить storage для dim_sizes.
 
@@ -258,7 +258,7 @@
   **Форма вызова [`nc_inq_compound_fielddim_sizes`](../../docs/core_catalog/bindings/document.lm2#L76188):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
+  document.netcdf\netcdf\nc_inq_compound_fielddim_sizes(input_ncid input_xtype input_fieldid input_dim_sizes)
   ```
 
   **Реализация C:** [dcompound.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-443)
@@ -271,7 +271,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856)
+- [`document.netcdf\nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856)
 
   Учитывая xtype и имя, получите fieldid.
 
@@ -284,7 +284,7 @@
   **Форма вызова [`nc_inq_compound_fieldindex`](../../docs/core_catalog/bindings/document.lm2#L75856):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
+  document.netcdf\netcdf\nc_inq_compound_fieldindex(input_ncid input_xtype input_name input_fieldidp)
   ```
 
   **Реализация C:** [dcompound.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-475)
@@ -297,7 +297,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076)
+- [`document.netcdf\nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076)
 
   Учитывая typeid и fieldid, получите имя.
 
@@ -310,7 +310,7 @@
   **Форма вызова [`nc_inq_compound_fieldname`](../../docs/core_catalog/bindings/document.lm2#L76076):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
+  document.netcdf\netcdf\nc_inq_compound_fieldname(input_ncid input_xtype input_fieldid input_name)
   ```
 
   **Реализация C:** [dcompound.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-321)
@@ -323,7 +323,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206)
+- [`document.netcdf\nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206)
 
   Учитывая xtype и fieldid, получите количество измерений для этого field (скаляры — 0).
 
@@ -336,7 +336,7 @@
   **Форма вызова [`nc_inq_compound_fieldndims`](../../docs/core_catalog/bindings/document.lm2#L76206):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
+  document.netcdf\netcdf\nc_inq_compound_fieldndims(input_ncid input_xtype input_fieldid input_ndimsp)
   ```
 
   **Реализация C:** [dcompound.c:413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-413)
@@ -349,7 +349,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244)
+- [`document.netcdf\nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244)
 
   Учитывая xtype и fieldid, получите offset.
 
@@ -362,7 +362,7 @@
   **Форма вызова [`nc_inq_compound_fieldoffset`](../../docs/core_catalog/bindings/document.lm2#L76244):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
+  document.netcdf\netcdf\nc_inq_compound_fieldoffset(input_ncid input_xtype input_fieldid input_offsetp)
   ```
 
   **Реализация C:** [dcompound.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-353)
@@ -375,7 +375,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225)
+- [`document.netcdf\nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225)
 
   Учитывая xtype и fieldid, получите type этого field.
 
@@ -388,7 +388,7 @@
   **Форма вызова [`nc_inq_compound_fieldtype`](../../docs/core_catalog/bindings/document.lm2#L76225):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
+  document.netcdf\netcdf\nc_inq_compound_fieldtype(input_ncid input_xtype input_fieldid input_field_typeidp)
   ```
 
   **Реализация C:** [dcompound.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-383)
@@ -401,7 +401,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345)
+- [`document.netcdf\nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345)
 
   Получить имя составного type.
 
@@ -414,7 +414,7 @@
   **Форма вызова [`nc_inq_compound_name`](../../docs/core_catalog/bindings/document.lm2#L76345):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
+  document.netcdf\netcdf\nc_inq_compound_name(input_ncid input_xtype input_name)
   ```
 
   **Реализация C:** [dcompound.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-203)
@@ -427,7 +427,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543)
+- [`document.netcdf\nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543)
 
   Получите количество field в этом составном type.
 
@@ -440,7 +440,7 @@
   **Форма вызова [`nc_inq_compound_nfields`](../../docs/core_catalog/bindings/document.lm2#L76543):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
+  document.netcdf\netcdf\nc_inq_compound_nfields(input_ncid input_xtype input_nfieldsp)
   ```
 
   **Реализация C:** [dcompound.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-249)
@@ -453,7 +453,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559)
+- [`document.netcdf\nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559)
 
   Получите размер составного type.
 
@@ -466,7 +466,7 @@
   **Форма вызова [`nc_inq_compound_size`](../../docs/core_catalog/bindings/document.lm2#L76559):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
+  document.netcdf\netcdf\nc_inq_compound_size(input_ncid input_xtype input_sizep)
   ```
 
   <a id="worked-capi_0ca9c5eb5fd63b37"></a>
@@ -476,7 +476,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
+      status := document.netcdf\netcdf\nc_inq_compound_size(ncid xtype sizep)
       succeeded := status = 0
   ```
 
@@ -492,7 +492,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994)
+- [`document.netcdf\nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994)
 
   Вставьте именованный array в составной type.
 
@@ -511,7 +511,7 @@
   **Форма вызова [`nc_insert_array_compound`](../../docs/core_catalog/bindings/document.lm2#L75994):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
+  document.netcdf\netcdf\nc_insert_array_compound(input_ncid input_xtype input_name input_offset input_field_typeid input_ndims input_dim_sizes)
   ```
 
   **Реализация C:** [dcompound.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-141)
@@ -524,7 +524,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938)
+- [`document.netcdf\nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938)
 
   Вставьте именованное field в составной type.
 
@@ -542,7 +542,7 @@
   **Форма вызова [`nc_insert_compound`](../../docs/core_catalog/bindings/document.lm2#L75938):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
+  document.netcdf\netcdf\nc_insert_compound(input_ncid input_xtype input_name input_offset input_field_typeid)
   ```
 
   **Реализация C:** [dcompound.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdcompound.c&lang=ru#line-99)
@@ -555,12 +555,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578)
+- [`document.netcdf\ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578)
 
   **Форма вызова [`ncaux_abort_compound`](../../docs/core_catalog/bindings/document.lm2#L77578):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_abort_compound(input_tag)
+  document.netcdf\netcdf\ncaux_abort_compound(input_tag)
   ```
 
   **Реализация C:** [daux.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-104)
@@ -573,14 +573,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656)
+- [`document.netcdf\ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656)
 
   Этот код является вариантом кода H5detect.c из HDF5. Автор: Д. Хаймбигнер 10/7/2008
 
   **Форма вызова [`ncaux_begin_compound`](../../docs/core_catalog/bindings/document.lm2#L70656):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
+  document.netcdf\netcdf\ncaux_begin_compound(input_ncid input_name input_alignmode input_tag)
   ```
 
   **Реализация C:** [daux.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-72)
@@ -593,12 +593,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342)
+- [`document.netcdf\ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342)
 
   **Форма вызова [`ncaux_end_compound`](../../docs/core_catalog/bindings/document.lm2#L77342):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
+  document.netcdf\netcdf\ncaux_end_compound(input_tag input_xtypeid)
   ```
 
   **Реализация C:** [daux.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-166)
@@ -620,7 +620,7 @@
 | `xtype`, `typeidp`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `value`, `base_typeid`, `base_nc_typep`, `base_sizep`, `num_membersp`, `identifier`, `idx` | Базовый целочисленный тип enum, имя и значение элемента либо его индекс. Запросы отдельно возвращают размер базового типа и число элементов. |
 
-- [`document\netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874)
+- [`document.netcdf\NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874)
 
   Не реализовано для таблицы отправки.
 
@@ -629,7 +629,7 @@
   **Форма вызова [`NC_NOTNC4_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75874):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-343)
@@ -642,7 +642,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262)
+- [`document.netcdf\NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262)
 
   Не реализовано для таблицы отправки.
 
@@ -651,7 +651,7 @@
   **Форма вызова [`NC_NOTNC4_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76262):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_inq_enum_ident(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-362)
@@ -664,7 +664,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096)
+- [`document.netcdf\NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096)
 
   Не реализовано для таблицы отправки.
 
@@ -673,7 +673,7 @@
   **Форма вызова [`NC_NOTNC4_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76096):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  document.netcdf\netcdf\NC_NOTNC4_inq_enum_member(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [dnotnc4.c:380](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-380)
@@ -686,7 +686,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799)
+- [`document.netcdf\NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799)
 
   Не реализовано для таблицы отправки.
 
@@ -695,7 +695,7 @@
   **Форма вызова [`NC_NOTNC4_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75799):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_insert_enum(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-398)
@@ -708,7 +708,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895)
+- [`document.netcdf\nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895)
 
   Создайте type перечисления. Укажите базовый type и имя. На данный момент в качестве базовых type принимаются только целые числа.
 
@@ -726,7 +726,7 @@
   **Форма вызова [`nc_def_enum`](../../docs/core_catalog/bindings/document.lm2#L75895):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
+  document.netcdf\netcdf\nc_def_enum(input_ncid input_base_typeid input_name input_typeidp)
   ```
 
   **Реализация C:** [denum.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-43)
@@ -739,7 +739,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368)
+- [`document.netcdf\nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368)
 
   Получите информацию о type перечисления: его имя, базовый type и количество определенных member.
 
@@ -752,7 +752,7 @@
   **Форма вызова [`nc_inq_enum`](../../docs/core_catalog/bindings/document.lm2#L76368):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
+  document.netcdf\netcdf\nc_inq_enum(input_ncid input_xtype input_name input_base_nc_typep input_base_sizep input_num_membersp)
   ```
 
   **Реализация C:** [denum.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-107)
@@ -765,7 +765,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280)
+- [`document.netcdf\nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280)
 
   Если значение равно нулю и соответствующий идентификатор отсутствует, верните _UNDEFINED.
 
@@ -778,7 +778,7 @@
   **Форма вызова [`nc_inq_enum_ident`](../../docs/core_catalog/bindings/document.lm2#L76280):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
+  document.netcdf\netcdf\nc_inq_enum_ident(input_ncid input_xtype input_value input_identifier)
   ```
 
   **Реализация C:** [denum.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-164)
@@ -791,7 +791,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116)
+- [`document.netcdf\nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116)
 
   Получите информацию об member перечисления: имя и значение. Размер имени будет <= NC_MAX_NAME.
 
@@ -804,7 +804,7 @@
   **Форма вызова [`nc_inq_enum_member`](../../docs/core_catalog/bindings/document.lm2#L76116):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
+  document.netcdf\netcdf\nc_inq_enum_member(input_ncid input_xtype input_idx input_name input_value)
   ```
 
   **Реализация C:** [denum.c:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdenum.c&lang=ru#line-140)
@@ -817,7 +817,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820)
+- [`document.netcdf\nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820)
 
   Вставьте именованное значение в type перечисления. Значение должно соответствовать размеру type перечисления, размер имени должен быть <= NC_MAX_NAME.
 
@@ -835,7 +835,7 @@
   **Форма вызова [`nc_insert_enum`](../../docs/core_catalog/bindings/document.lm2#L75820):**
 
   ```lm2
-  document\netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
+  document.netcdf\netcdf\nc_insert_enum(input_ncid input_xtype input_name input_value)
   ```
 
   <a id="worked-capi_a4d3e31cc08e79af"></a>
@@ -845,7 +845,7 @@
 
   ```lm2
   int:
-      status := document\netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
+      status := document.netcdf\netcdf\nc_insert_enum(ncid xtype name givenValue)
       succeeded := status = 0
   ```
 
@@ -870,7 +870,7 @@
 | `xtype`, `xtypep`, `base_typeid`, `base_nc_typep` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `sizep`, `vl`, `vlens`, `nelems`, `datum_sizep` | Размер opaque-типа или значения переменной длины. Vl/vlens задаёт одно значение или массив таких значений; nelems — число элементов массива. |
 
-- [`document\netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075)
+- [`document.netcdf\NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075)
 
   Не реализовано для таблицы отправки.
 
@@ -879,7 +879,7 @@
   **Форма вызова [`NC_NOTNC4_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77075):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_opaque(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-307)
@@ -892,7 +892,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752)
+- [`document.netcdf\NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752)
 
   Не реализовано для таблицы отправки.
 
@@ -901,7 +901,7 @@
   **Форма вызова [`NC_NOTNC4_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70752):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
+  document.netcdf\netcdf\NC_NOTNC4_def_vlen(input_arg1 input_arg2 input_base_typeid input_arg4)
   ```
 
   **Реализация C:** [dnotnc4.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-325)
@@ -914,7 +914,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117)
+- [`document.netcdf\nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117)
 
   Создайте непрозрачный type. Укажите размер и имя.
 
@@ -932,7 +932,7 @@
   **Форма вызова [`nc_def_opaque`](../../docs/core_catalog/bindings/document.lm2#L77117):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
+  document.netcdf\netcdf\nc_def_opaque(input_ncid input_size input_name input_xtypep)
   ```
 
   **Реализация C:** [dopaque.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-33)
@@ -945,7 +945,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773)
+- [`document.netcdf\nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773)
 
   Создайте type переменной длины.
 
@@ -963,7 +963,7 @@
   **Форма вызова [`nc_def_vlen`](../../docs/core_catalog/bindings/document.lm2#L70773):**
 
   ```lm2
-  document\netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
+  document.netcdf\netcdf\nc_def_vlen(input_ncid input_name input_base_typeid input_xtypep)
   ```
 
   **Реализация C:** [dvlen.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-92)
@@ -976,7 +976,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683)
+- [`document.netcdf\nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683)
 
   Эта function является частным случаем "nc_free_vlens", где nelem == 1.
 
@@ -985,7 +985,7 @@
   **Форма вызова [`nc_free_vlen`](../../docs/core_catalog/bindings/document.lm2#L77683):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlen(input_vl)
+  document.netcdf\netcdf\nc_free_vlen(input_vl)
   ```
 
   <a id="worked-capi_74a7071b00924fa1"></a>
@@ -994,7 +994,7 @@
   Проверим, успешно ли завершился вызов `nc_free_vlen`.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_free_vlen(vl), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1009,7 +1009,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455)
+- [`document.netcdf\nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455)
 
   Когда вы читаете array instance типа VLEN, библиотека выделяет место для хранения данных в каждом VLEN в array (но не в самом array). Эти данные VLEN в конечном итоге должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance VLEN. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
@@ -1018,7 +1018,7 @@
   **Форма вызова [`nc_free_vlens`](../../docs/core_catalog/bindings/document.lm2#L77455):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
+  document.netcdf\netcdf\nc_free_vlens(input_nelems input_vlens)
   ```
 
   <details>
@@ -1038,7 +1038,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412)
+- [`document.netcdf\nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412)
 
   Получите информацию о непрозрачном type.
 
@@ -1051,7 +1051,7 @@
   **Форма вызова [`nc_inq_opaque`](../../docs/core_catalog/bindings/document.lm2#L76412):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
+  document.netcdf\netcdf\nc_inq_opaque(input_ncid input_xtype input_name input_sizep)
   ```
 
   **Реализация C:** [dopaque.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdopaque.c&lang=ru#line-61)
@@ -1064,7 +1064,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434)
+- [`document.netcdf\nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434)
 
   Узнайте о влене.
 
@@ -1077,7 +1077,7 @@
   **Форма вызова [`nc_inq_vlen`](../../docs/core_catalog/bindings/document.lm2#L76434):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
+  document.netcdf\netcdf\nc_inq_vlen(input_ncid input_xtype input_name input_datum_sizep input_base_nc_typep)
   ```
 
   **Реализация C:** [dvlen.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdvlen.c&lang=ru#line-120)
@@ -1098,7 +1098,7 @@
 | `xtype`, `xtypeid` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `memory`, `count`, `nelems`, `copy`, `copyp`, `data` | Массив значений с числом элементов для глубокого копирования/освобождения. Copyp получает новый буфер; тип позволяет обработать вложенные строки и variable-length значения. |
 
-- [`document\netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015)
+- [`document.netcdf\nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015)
 
   Копировать вектор instance произвольного type. Это рекурсивно обходит instance верхнего уровня для копирования любых вложенных данных, таких как vlen, string и т. д.
 
@@ -1107,7 +1107,7 @@
   **Форма вызова [`nc_copy_data`](../../docs/core_catalog/bindings/document.lm2#L76015):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
+  document.netcdf\netcdf\nc_copy_data(input_ncid input_xtypeid input_memory input_count input_copy)
   ```
 
   <details>
@@ -1130,14 +1130,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034)
+- [`document.netcdf\nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034)
 
   **Результат:** error code
 
   **Форма вызова [`nc_copy_data_all`](../../docs/core_catalog/bindings/document.lm2#L76034):**
 
   ```lm2
-  document\netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
+  document.netcdf\netcdf\nc_copy_data_all(input_ncid input_xtypeid input_memory input_count input_copyp)
   ```
 
   **Реализация C:** [dinstance.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-229)
@@ -1150,7 +1150,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472)
+- [`document.netcdf\nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472)
 
   Когда вы читаете array instance строкового типа, библиотека выделяет место для хранения string в array (но не для самого array). В конечном итоге string должны быть освобождены, поэтому передайте pointer на array плюс количество элементов в array в эту function, когда вы закончите с данными, и она освободит все instance string. Вызывающий объект по-прежнему несет ответственность за освобождение самого array, если он был выделен динамически.
 
@@ -1159,7 +1159,7 @@
   **Форма вызова [`nc_free_string`](../../docs/core_catalog/bindings/document.lm2#L77472):**
 
   ```lm2
-  document\netcdf\netcdf\nc_free_string(input_nelems input_data)
+  document.netcdf\netcdf\nc_free_string(input_nelems input_data)
   ```
 
   <a id="worked-capi_955e3e5d165f1f62"></a>
@@ -1168,7 +1168,7 @@
   Проверим, успешно ли завершился вызов `nc_free_string`.
 
   ```lm2
-  int: status := document\netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
+  int: status := document.netcdf\netcdf\nc_free_string(nelems data), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -1194,7 +1194,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300)
+- [`document.netcdf\nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300)
 
   Восстановить array instance произвольного type. Эта function предназначена для использования, например. nc_get_vara или вход, например. nc_put_vara. Эта function рекурсивно обходит instance верхнего уровня, чтобы восстановить любые вложенные данные, такие как vlen, string и т. д.
 
@@ -1203,7 +1203,7 @@
   **Форма вызова [`nc_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L76300):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
+  document.netcdf\netcdf\nc_reclaim_data(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   <details>
@@ -1227,14 +1227,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309)
+- [`document.netcdf\nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309)
 
   **Результат:** error code
 
   **Форма вызова [`nc_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L76309):**
 
   ```lm2
-  document\netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
+  document.netcdf\netcdf\nc_reclaim_data_all(input_ncid input_xtypeid input_memory input_nelems)
   ```
 
   **Реализация C:** [dinstance.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdinstance.c&lang=ru#line-146)
@@ -1247,7 +1247,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
+- [`document.netcdf\ncaux_copy_data`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_ecfbcbfadedf9650)
 
   **Форма вызова `ncaux_copy_data`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1259,7 +1259,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
+- [`document.netcdf\ncaux_copy_data_all`](../../docs/core_catalog/bindings/help/scientific_formats_netcdf.md#method-capi_fddf07b7e34051e8)
 
   **Форма вызова `ncaux_copy_data_all`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -1271,7 +1271,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847)
+- [`document.netcdf\ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847)
 
   Восстановить вектор instance произвольного type. Предназначен для использования, напр. nc_get_vara или вход, например. nc_put_vara. Это рекурсивно обходит instance верхнего уровня, чтобы вернуть любые вложенные данные, такие как vlen, string и т. д.
 
@@ -1280,7 +1280,7 @@
   **Форма вызова [`ncaux_reclaim_data`](../../docs/core_catalog/bindings/document.lm2#L74847):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
+  document.netcdf\netcdf\ncaux_reclaim_data(input_ncid input_xtype input_memory input_count)
   ```
 
   <details>
@@ -1315,7 +1315,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857)
+- [`document.netcdf\ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857)
 
   Эта function является просто оберткой nc_reclaim_data_all.
 
@@ -1324,7 +1324,7 @@
   **Форма вызова [`ncaux_reclaim_data_all`](../../docs/core_catalog/bindings/document.lm2#L74857):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
+  document.netcdf\netcdf\ncaux_reclaim_data_all(input_ncid input_xtype input_memory input_count)
   ```
 
   **Реализация C:** [daux.c:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-918)
@@ -1346,7 +1346,7 @@
 | `xtype`, `typeidp`, `base_nc_typep`, `datatype` | Тип хранимого или передаваемого значения. Аргументы с окончанием p возвращают идентификатор типа там, где метод его создаёт/запрашивает. |
 | `size`, `nfieldsp`, `classp`, `ntypes`, `typeids`, `basetypep`, `alignp`, `datatype` | Места для размера, класса, базового типа и выравнивания; typeids/ntypes возвращают перечень пользовательских типов. |
 
-- [`document\netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920)
+- [`document.netcdf\NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920)
 
   Получите идентификатор type из имени.
 
@@ -1355,7 +1355,7 @@
   **Форма вызова [`NC_NOTNC4_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70920):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_typeid(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-740)
@@ -1368,7 +1368,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781)
+- [`document.netcdf\NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781)
 
   Не реализовано для таблицы отправки.
 
@@ -1377,7 +1377,7 @@
   **Форма вызова [`NC_NOTNC4_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76781):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
+  document.netcdf\netcdf\NC_NOTNC4_inq_typeids(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [dnotnc4.c:703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-703)
@@ -1390,7 +1390,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458)
+- [`document.netcdf\NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458)
 
   Не реализовано для таблицы отправки.
 
@@ -1399,7 +1399,7 @@
   **Форма вызова [`NC_NOTNC4_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76458):**
 
   ```lm2
-  document\netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+  document.netcdf\netcdf\NC_NOTNC4_inq_user_type(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
   ```
 
   **Реализация C:** [dnotnc4.c:723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdnotnc4.c&lang=ru#line-723)
@@ -1412,7 +1412,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394)
+- [`document.netcdf\nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394)
 
   Получите имя и размер type.
 
@@ -1459,7 +1459,7 @@
   **Форма вызова [`nc_inq_type`](../../docs/core_catalog/bindings/document.lm2#L76394):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
+  document.netcdf\netcdf\nc_inq_type(input_ncid input_xtype input_name input_size)
   ```
 
   **Реализация C:** [dfile.c:1758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdfile.c&lang=ru#line-1758)
@@ -1472,7 +1472,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936)
+- [`document.netcdf\nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936)
 
   Получите идентификатор type по имени, которое может быть полным именем.
 
@@ -1485,7 +1485,7 @@
   **Форма вызова [`nc_inq_typeid`](../../docs/core_catalog/bindings/document.lm2#L70936):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
+  document.netcdf\netcdf\nc_inq_typeid(input_ncid input_name input_typeidp)
   ```
 
   **Реализация C:** [dtype.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-102)
@@ -1498,7 +1498,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819)
+- [`document.netcdf\nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819)
 
   Найдите все определяемые пользователем type для местоположения. При этом будут найдены все определяемые пользователем type в группе.
 
@@ -1508,7 +1508,7 @@
   **Форма вызова [`nc_inq_typeids`](../../docs/core_catalog/bindings/document.lm2#L76819):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
+  document.netcdf\netcdf\nc_inq_typeids(input_ncid input_ntypes input_typeids)
   ```
 
   **Реализация C:** [dgroup.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdgroup.c&lang=ru#line-245)
@@ -1521,7 +1521,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506)
+- [`document.netcdf\nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506)
 
   Узнайте о type, определяемом пользователем.
 
@@ -1534,7 +1534,7 @@
   **Форма вызова [`nc_inq_user_type`](../../docs/core_catalog/bindings/document.lm2#L76506):**
 
   ```lm2
-  document\netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
+  document.netcdf\netcdf\nc_inq_user_type(input_ncid input_xtype input_name input_size input_base_nc_typep input_nfieldsp input_classp)
   ```
 
   **Реализация C:** [dtype.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdtype.c&lang=ru#line-146)
@@ -1547,12 +1547,12 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479)
+- [`document.netcdf\ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479)
 
   **Форма вызова [`ncaux_inq_any_type`](../../docs/core_catalog/bindings/document.lm2#L76479):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
+  document.netcdf\netcdf\ncaux_inq_any_type(input_ncid input_typeid input_name input_size input_basetypep input_nfieldsp input_classp)
   ```
 
   **Реализация C:** [daux.c:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-927)
@@ -1565,14 +1565,14 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444)
+- [`document.netcdf\ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444)
 
   Берет любой type
 
   **Форма вызова [`ncaux_type_alignment`](../../docs/core_catalog/bindings/document.lm2#L75444):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
+  document.netcdf\netcdf\ncaux_type_alignment(input_xtype input_ncid input_alignp)
   ```
 
   **Реализация C:** [daux.c:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=ru#line-938)
@@ -1585,7 +1585,7 @@
 
   [По теме: Как HDF5 и NetCDF хранят datasets вместе с metadata](../read.html?doc=html/reading/scientific-arrays.ru.md&lang=ru)
 
-- [`document\netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509)
+- [`document.netcdf\nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509)
 
   Эта function v2 используется в программе nc_test.
 
@@ -1594,7 +1594,7 @@
   **Форма вызова [`nctypelen`](../../docs/core_catalog/bindings/document.lm2#L77509):**
 
   ```lm2
-  document\netcdf\netcdf\nctypelen(input_datatype)
+  document.netcdf\netcdf\nctypelen(input_datatype)
   ```
 
   <a id="worked-capi_4df8717902fc9622"></a>
@@ -1604,7 +1604,7 @@
 
   ```lm2
   int:
-      observed := document\netcdf\netcdf\nctypelen(datatype)
+      observed := document.netcdf\netcdf\nctypelen(datatype)
       matches := observed = expected
   ```
 

@@ -9,13 +9,13 @@
 
 ```lm2
 ReadJpegHeader:
-    decoder :@image\tjpgdec\JDEC
-    readBytes :image\tjpgdec\jd_prepare_infunc_callback
+    decoder :@image.tjpgdec\JDEC
+    readBytes :image.tjpgdec\jd_prepare_infunc_callback
     @: pool source
-    return: image\tjpgdec\JRESULT
+    return: image.tjpgdec\JRESULT
     run:
         capacity :size_t 4096
-        return: image\tjpgdec\jd_prepare(decoder readBytes pool capacity source)
+        return: image.tjpgdec\jd_prepare(decoder readBytes pool capacity source)
 ```
 
 До конца потока не найдено начало JPEG. Код `JDR_INP` (2) показывает, что продолжать декодирование нельзя.
@@ -54,7 +54,7 @@ JRESULT jd_decomp ( JDEC * jd , int ( * outfunc ) ( JDEC * , void * , JRECT * ) 
 **Форма вызова [`jd_decomp`](../image.lm2#L79732):**
 
 ```lm2
-image\tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
+image.tjpgdec\jd_decomp(input_jd input_outfunc input_scale)
 ```
 
 **Реализация C:** [tjpgd.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-1118)
@@ -90,7 +90,7 @@ JRESULT jd_prepare ( JDEC * jd , size_t ( * infunc ) ( JDEC * , uint8_t * , size
 **Форма вызова [`jd_prepare`](../image.lm2#L79751):**
 
 ```lm2
-image\tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
+image.tjpgdec\jd_prepare(input_jd input_infunc input_pool input_sz_pool input_dev)
 ```
 
 **Реализация C:** [tjpgd.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftjpgdec%2Fsrc%2Ftjpgd.c&lang=ru#line-962)
@@ -112,14 +112,14 @@ include: "../bindings/extensions/graphics_tjpgdec.lm2"
 MoreSystemsJpegBlocks:
     return: int
     run:
-        decoder :image\tjpgdec\JDEC
+        decoder :image.tjpgdec\JDEC
         workspace :[4096]uchar
         TjpgNative\Transfer: io
         io\offset := 0
         io\pixels := 0
-        Standard\assert(image\tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
+        Standard\assert(image.tjpgdec\jd_prepare(@decoder TjpgNative\inputCallback() @workspace[0] 4096 @io) = TjpgNative\JDR_OK())
         Standard\assert(decoder\width = 8 && decoder\height = 8)
-        Standard\assert(image\tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
+        Standard\assert(image.tjpgdec\jd_decomp(@decoder TjpgNative\outputCallback() 0) = TjpgNative\JDR_OK())
         Standard\assert(io\pixels = 64)
         Standard\puts("TJpgDec: 64 RGB pixels received")
         return: 0

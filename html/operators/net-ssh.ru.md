@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\ssh`.
+Группа: `net.ssh`.
 
 Установите SSH-сеанс, проверьте ключ удалённой стороны и выполните аутентификацию пользователя. Затем открывайте каналы команд или передачи данных; SFTP предоставляет отдельный набор файловых операций поверх сеанса.
 
@@ -37,14 +37,14 @@
 | `cbtype`, `callback`, `errcode`, `errmsg` | cbtype выбирает назначение callback. Set_last_error записывает в сеанс код errcode и текст errmsg. |
 | `want_reply`, `interval`, `timeout` | want_reply требует ответ на keepalive; interval — секунды между проверками. Set_timeout принимает миллисекунды и 0 отключает тайм-аут. Set_read_timeout принимает секунды; значение ≤ 0 выбирает 60 секунд. |
 
-- [`net\ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541)
+- [`net.ssh\keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541)
 
   libssh2_keepalive_config()
 
   **Форма вызова [`libssh2_keepalive_config`](../../docs/core_catalog/bindings/net.lm2#L30541):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
+  net.ssh\libssh2\keepalive_config(input_session input_want_reply input_interval)
   ```
 
   <details>
@@ -68,14 +68,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175)
+- [`net.ssh\session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175)
 
   libssh2_session_banner_set Установите локальный баннер, который будет использоваться при подтверждении связи с сервером.
 
   **Форма вызова [`libssh2_session_banner_set`](../../docs/core_catalog/bindings/net.lm2#L30175):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_set(input_session input_banner)
+  net.ssh\libssh2\session_banner_set(input_session input_banner)
   ```
 
   <a id="worked-capi_d49326b6895bfa61"></a>
@@ -85,7 +85,7 @@
 
   ```lm2
   int:
-      observed := net\ssh\libssh2\session_banner_set(session banner)
+      observed := net.ssh\libssh2\session_banner_set(session banner)
       matches := observed = expected
   ```
 
@@ -101,7 +101,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
+- [`net.ssh\session_callback_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_d434939f4decbffd)
 
   'приведение type': от pointer function к pointer данных
 
@@ -117,14 +117,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527)
+- [`net.ssh\session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527)
 
   libssh2_session_callback_set2
 
   **Форма вызова [`libssh2_session_callback_set2`](../../docs/core_catalog/bindings/net.lm2#L30527):**
 
   ```lm2
-  net\ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
+  net.ssh\libssh2\session_callback_set2(input_session input_cbtype input_callback)
   ```
 
   <details>
@@ -144,7 +144,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414)
+- [`net.ssh\session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414)
 
   libssh2_session_set_blocking
 
@@ -171,7 +171,7 @@
   **Форма вызова [`libssh2_session_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L30414):**
 
   ```lm2
-  net\ssh\libssh2\session_set_blocking(input_session input_blocking)
+  net.ssh\libssh2\session_set_blocking(input_session input_blocking)
   ```
 
   <details>
@@ -191,14 +191,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453)
+- [`net.ssh\session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453)
 
   libssh2_session_set_last_error
 
   **Форма вызова [`libssh2_session_set_last_error`](../../docs/core_catalog/bindings/net.lm2#L30453):**
 
   ```lm2
-  net\ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
+  net.ssh\libssh2\session_set_last_error(input_session input_errcode input_errmsg)
   ```
 
   <details>
@@ -220,14 +220,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567)
+- [`net.ssh\session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567)
 
   libssh2_session_set_read_timeout
 
   **Форма вызова [`libssh2_session_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L30567):**
 
   ```lm2
-  net\ssh\libssh2\session_set_read_timeout(input_session input_timeout)
+  net.ssh\libssh2\session_set_read_timeout(input_session input_timeout)
   ```
 
   <details>
@@ -247,14 +247,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574)
+- [`net.ssh\session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574)
 
   libssh2_session_set_timeout
 
   **Форма вызова [`libssh2_session_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L30574):**
 
   ```lm2
-  net\ssh\libssh2\session_set_timeout(input_session input_timeout)
+  net.ssh\libssh2\session_set_timeout(input_session input_timeout)
   ```
 
   <details>
@@ -285,14 +285,14 @@
 | `errmsg`, `errmsg_len`, `want_buf` | Last_error возвращает текст и его байтовую длину; want_buf выбирает выделенную копию вместо внутреннего указателя. Копию освобождают libssh2_free. |
 | `method_type`, `prefs`, `algs` | method_type выбирает категорию алгоритма. prefs задаёт список предпочтений, methods возвращает согласованный алгоритм, supported_algs — массив доступных имён через algs. |
 
-- [`net\ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613)
+- [`net.ssh\keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613)
 
   libssh2_keepalive_send()
 
   **Форма вызова [`libssh2_keepalive_send`](../../docs/core_catalog/bindings/net.lm2#L30613):**
 
   ```lm2
-  net\ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
+  net.ssh\libssh2\keepalive_send(input_session input_seconds_to_next)
   ```
 
   <details>
@@ -312,14 +312,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245)
+- [`net.ssh\session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245)
 
   libssh2_session_abstract Получить pointer на абстрактное свойство.
 
   **Форма вызова [`libssh2_session_abstract`](../../docs/core_catalog/bindings/net.lm2#L31245):**
 
   ```lm2
-  net\ssh\libssh2\session_abstract(input_session)
+  net.ssh\libssh2\session_abstract(input_session)
   ```
 
   **Реализация C:** [session.c:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1327)
@@ -332,14 +332,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483)
+- [`net.ssh\session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483)
 
   libssh2_session_disconnect_ex
 
   **Форма вызова [`libssh2_session_disconnect_ex`](../../docs/core_catalog/bindings/net.lm2#L30483):**
 
   ```lm2
-  net\ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
+  net.ssh\libssh2\session_disconnect_ex(input_session input_reason input_description input_lang)
   ```
 
   **Реализация C:** [session.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsession.c&lang=ru#line-1244)
@@ -352,14 +352,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512)
+- [`net.ssh\session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512)
 
   libssh2_session_flag
 
   **Форма вызова [`libssh2_session_flag`](../../docs/core_catalog/bindings/net.lm2#L30512):**
 
   ```lm2
-  net\ssh\libssh2\session_flag(input_session input_flag input_value)
+  net.ssh\libssh2\session_flag(input_session input_flag input_value)
   ```
 
   <details>
@@ -381,7 +381,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555)
+- [`net.ssh\session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555)
 
   libssh2_session_handshake
 
@@ -410,7 +410,7 @@
   **Форма вызова [`libssh2_session_handshake`](../../docs/core_catalog/bindings/net.lm2#L30555):**
 
   ```lm2
-  net\ssh\libssh2\session_handshake(input_session input_sock)
+  net.ssh\libssh2\session_handshake(input_session input_sock)
   ```
 
   <a id="worked-capi_0f77e79cdd32c328"></a>
@@ -419,7 +419,7 @@
   Проверим, успешно ли завершился вызов `session_handshake`.
 
   ```lm2
-  int: status := net\ssh\libssh2\session_handshake(session sock), succeeded := status = 0
+  int: status := net.ssh\libssh2\session_handshake(session sock), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -434,7 +434,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172)
+- [`net.ssh\session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172)
 
   libssh2_session_last_errno
 
@@ -461,7 +461,7 @@
   **Форма вызова [`libssh2_session_last_errno`](../../docs/core_catalog/bindings/net.lm2#L31172):**
 
   ```lm2
-  net\ssh\libssh2\session_last_errno(input_session)
+  net.ssh\libssh2\session_last_errno(input_session)
   ```
 
   <details>
@@ -481,7 +481,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643)
+- [`net.ssh\session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643)
 
   libssh2_session_last_error
 
@@ -508,7 +508,7 @@
   **Форма вызова [`libssh2_session_last_error`](../../docs/core_catalog/bindings/net.lm2#L30643):**
 
   ```lm2
-  net\ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
+  net.ssh\libssh2\session_last_error(input_session input_errmsg input_errmsg_len input_want_buf)
   ```
 
   <details>
@@ -528,14 +528,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467)
+- [`net.ssh\session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467)
 
   libssh2_session_method_pref Установить предпочтительный method
 
   **Форма вызова [`libssh2_session_method_pref`](../../docs/core_catalog/bindings/net.lm2#L30467):**
 
   ```lm2
-  net\ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
+  net.ssh\libssh2\session_method_pref(input_session input_method_type input_prefs)
   ```
 
   **Реализация C:** [kex.c:4192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fkex.c&lang=ru#line-4192)
@@ -548,14 +548,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438)
+- [`net.ssh\session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438)
 
   libssh2_session_methods
 
   **Форма вызова [`libssh2_session_methods`](../../docs/core_catalog/bindings/net.lm2#L30438):**
 
   ```lm2
-  net\ssh\libssh2\session_methods(input_session input_method_type)
+  net.ssh\libssh2\session_methods(input_session input_method_type)
   ```
 
   <details>
@@ -577,7 +577,7 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
+- [`net.ssh\session_startup`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_2e7e2cc2bee2615a)
 
   libssh2_session_startup
 
@@ -602,14 +602,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498)
+- [`net.ssh\session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498)
 
   libssh2_session_supported_algs()
 
   **Форма вызова [`libssh2_session_supported_algs`](../../docs/core_catalog/bindings/net.lm2#L30498):**
 
   ```lm2
-  net\ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
+  net.ssh\libssh2\session_supported_algs(input_session input_method_type input_algs)
   ```
 
   <details>
@@ -639,14 +639,14 @@
 
 `session` — существующий сеанс; запрос возвращает его banner, режим блокировки или тайм-аут. Get_timeout возвращает миллисекунды, get_read_timeout — секунды.
 
-- [`net\ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144)
+- [`net.ssh\session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144)
 
   libssh2_session_banner_get Получить удаленный баннер (string сервера ID)
 
   **Форма вызова [`libssh2_session_banner_get`](../../docs/core_catalog/bindings/net.lm2#L31144):**
 
   ```lm2
-  net\ssh\libssh2\session_banner_get(input_session)
+  net.ssh\libssh2\session_banner_get(input_session)
   ```
 
   <a id="worked-capi_6e6338cbe1ee54d4"></a>
@@ -655,7 +655,7 @@
   Сохраним адрес, возвращённый `session_banner_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\session_banner_get(session)
+  const: address :@char net.ssh\libssh2\session_banner_get(session)
   hasAddress :int (address != 0)
   ```
 
@@ -671,14 +671,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166)
+- [`net.ssh\session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166)
 
   libssh2_session_get_blocking
 
   **Форма вызова [`libssh2_session_get_blocking`](../../docs/core_catalog/bindings/net.lm2#L31166):**
 
   ```lm2
-  net\ssh\libssh2\session_get_blocking(input_session)
+  net.ssh\libssh2\session_get_blocking(input_session)
   ```
 
   <details>
@@ -698,14 +698,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189)
+- [`net.ssh\session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189)
 
   libssh2_session_get_read_timeout
 
   **Форма вызова [`libssh2_session_get_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L31189):**
 
   ```lm2
-  net\ssh\libssh2\session_get_read_timeout(input_session)
+  net.ssh\libssh2\session_get_read_timeout(input_session)
   ```
 
   <details>
@@ -725,14 +725,14 @@
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195)
+- [`net.ssh\session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195)
 
   libssh2_session_get_timeout
 
   **Форма вызова [`libssh2_session_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L31195):**
 
   ```lm2
-  net\ssh\libssh2\session_get_timeout(input_session)
+  net.ssh\libssh2\session_get_timeout(input_session)
   ```
 
   <details>
@@ -759,10 +759,10 @@
 
 ```lm2
 IsNonblocking:
-    session :@net\ssh\libssh2\LIBSSH2_SESSION
+    session :@net.ssh\libssh2\LIBSSH2_SESSION
     return: int
     run:
-        blocking :int net\ssh\libssh2\session_get_blocking(session)
+        blocking :int net.ssh\libssh2\session_get_blocking(session)
         return: blocking = 0
 ```
 
@@ -780,7 +780,7 @@ IsNonblocking:
 
 `session` — освобождаемый сеанс SSH; освобождение завершает его время жизни после успешного возврата.
 
-- [`net\ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31160)
+- [`net.ssh\session_free`](../../docs/core_catalog/bindings/net.lm2#L31160)
 
   libssh2_session_free
 
@@ -807,7 +807,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_session_free`](../../docs/core_catalog/bindings/net.lm2#L31160):**
 
   ```lm2
-  net\ssh\libssh2\session_free(input_session)
+  net.ssh\libssh2\session_free(input_session)
   ```
 
   <a id="worked-capi_b648ae195fcbd073"></a>
@@ -816,7 +816,7 @@ IsNonblocking:
   Сверим ответ `session_free` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\ssh\libssh2\session_free(session), matches := observed = expected
+  int: observed := net.ssh\libssh2\session_free(session), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -842,14 +842,14 @@ IsNonblocking:
 
 Сеанс хранит состояние обмена с сервером. При создании сеанса можно выбрать, как библиотека будет выделять память. Для этого передайте функции выделения `my_alloc`, освобождения `my_free` и изменения размера блока `my_realloc`. В `abstract` можно указать данные приложения, нужные этим функциям. Нулевые указатели на функции выбирают стандартное управление памятью.
 
-- [`net\ssh\libssh2\session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74)
+- [`net.ssh\libssh2\session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74)
 
   Создаёт сеанс SSH. Можно передать согласованный набор функций выделения, освобождения и изменения размера памяти и их общий контекст.
 
   **Форма вызова [`session_init_ex`](../../docs/core_catalog/bindings/typed/net.lm2#L74):**
 
   ```lm2
-  net\ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
+  net.ssh\libssh2\session_init_ex(input_my_alloc input_my_free input_my_realloc input_abstract)
   ```
 
   <a id="worked-capi_1db83bfcf9a7d16e"></a>
@@ -858,7 +858,7 @@ IsNonblocking:
   После инициализации libssh2 создадим сеанс SSH со стандартным распределителем памяти. Для этого передадим три нулевых указателя на функции и пустой контекст.
 
   ```lm2
-  session :@net\ssh\libssh2\LIBSSH2_SESSION net\ssh\libssh2\session_init_ex(0 0 0 0)
+  session :@net.ssh\libssh2\LIBSSH2_SESSION net.ssh\libssh2\session_init_ex(0 0 0 0)
   created :int (session != 0)
   ```
 
@@ -892,14 +892,14 @@ IsNonblocking:
 | `filename`, `line`, `len`, `type`, `known`, `buffer`, `buflen`, `outlen`, `comment`, `commentlen` | Readfile/writeline читает или пишет записи формата type; line/comment имеют байтовые длины. Writeline форматирует known в buffer ёмкостью buflen и сообщает outlen. У session_hostkey len/type — выходы длины и типа ключа. |
 | `name`, `name_len`, `blob`, `blob_len`, `attrs`, `num_attrs`, `overwrite`, `num_keys`, `pkey_list`, `banner` | Управление открытыми ключами получает имя, двоичные данные и num_attrs атрибутов; overwrite разрешает замену. List_fetch возвращает num_keys записей через pkey_list. Userauth_banner возвращает приветствие через banner. |
 
-- [`net\ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016)
+- [`net.ssh\agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016)
 
   libssh2_agent_connect()
 
   **Форма вызова [`libssh2_agent_connect`](../../docs/core_catalog/bindings/net.lm2#L31016):**
 
   ```lm2
-  net\ssh\libssh2\agent_connect(input_agent)
+  net.ssh\libssh2\agent_connect(input_agent)
   ```
 
   <details>
@@ -927,14 +927,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022)
+- [`net.ssh\agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022)
 
   libssh2_agent_disconnect()
 
   **Форма вызова [`libssh2_agent_disconnect`](../../docs/core_catalog/bindings/net.lm2#L31022):**
 
   ```lm2
-  net\ssh\libssh2\agent_disconnect(input_agent)
+  net.ssh\libssh2\agent_disconnect(input_agent)
   ```
 
   <details>
@@ -962,14 +962,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028)
+- [`net.ssh\agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028)
 
   libssh2_agent_list_identities()
 
   **Форма вызова [`libssh2_agent_list_identities`](../../docs/core_catalog/bindings/net.lm2#L31028):**
 
   ```lm2
-  net\ssh\libssh2\agent_list_identities(input_agent)
+  net.ssh\libssh2\agent_list_identities(input_agent)
   ```
 
   <details>
@@ -997,14 +997,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621)
+- [`net.ssh\agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621)
 
   libssh2_agent_sign()
 
   **Форма вызова [`libssh2_agent_sign`](../../docs/core_catalog/bindings/net.lm2#L29621):**
 
   ```lm2
-  net\ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
+  net.ssh\libssh2\agent_sign(input_agent input_identity input_sig input_s_len input_data input_d_len input_method input_method_len)
   ```
 
   <details>
@@ -1032,14 +1032,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580)
+- [`net.ssh\agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580)
 
   libssh2_agent_userauth()
 
   **Форма вызова [`libssh2_agent_userauth`](../../docs/core_catalog/bindings/net.lm2#L29580):**
 
   ```lm2
-  net\ssh\libssh2\agent_userauth(input_agent input_username input_identity)
+  net.ssh\libssh2\agent_userauth(input_agent input_username input_identity)
   ```
 
   <details>
@@ -1067,14 +1067,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072)
+- [`net.ssh\channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072)
 
   libssh2_channel_request_auth_agent
 
   **Форма вызова [`libssh2_channel_request_auth_agent`](../../docs/core_catalog/bindings/net.lm2#L31072):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_auth_agent(input_channel)
+  net.ssh\libssh2\channel_request_auth_agent(input_channel)
   ```
 
   <details>
@@ -1094,7 +1094,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426)
+- [`net.ssh\hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426)
 
   libssh2_hostkey_hash
 
@@ -1121,7 +1121,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_hostkey_hash`](../../docs/core_catalog/bindings/net.lm2#L30426):**
 
   ```lm2
-  net\ssh\libssh2\hostkey_hash(input_session input_hash_type)
+  net.ssh\libssh2\hostkey_hash(input_session input_hash_type)
   ```
 
   <details>
@@ -1141,14 +1141,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926)
+- [`net.ssh\knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926)
 
   libssh2_knownhost_add
 
   **Форма вызова [`libssh2_knownhost_add`](../../docs/core_catalog/bindings/net.lm2#L29926):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
+  net.ssh\libssh2\knownhost_add(input_hosts input_host input_salt input_key input_keylen input_typemask input_store)
   ```
 
   <details>
@@ -1179,14 +1179,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905)
+- [`net.ssh\knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905)
 
   libssh2_knownhost_addc()
 
   **Форма вызова [`libssh2_knownhost_addc`](../../docs/core_catalog/bindings/net.lm2#L29905):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
+  net.ssh\libssh2\knownhost_addc(input_hosts input_host input_salt input_key input_keylen input_comment input_commentlen input_typemask input_store)
   ```
 
   <details>
@@ -1237,7 +1237,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949)
+- [`net.ssh\knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949)
 
   libssh2_knownhost_check()
 
@@ -1251,7 +1251,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_check`](../../docs/core_catalog/bindings/net.lm2#L29949):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
+  net.ssh\libssh2\knownhost_check(input_hosts input_host input_key input_keylen input_typemask input_knownhost)
   ```
 
   <details>
@@ -1288,7 +1288,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999)
+- [`net.ssh\knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999)
 
   эта function идентична приведенной выше, но также принимает argument порта, который позволяет libssh2 лучше проверять
 
@@ -1320,7 +1320,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_checkp`](../../docs/core_catalog/bindings/net.lm2#L29999):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
+  net.ssh\libssh2\knownhost_checkp(input_hosts input_host input_port input_key input_keylen input_typemask input_knownhost)
   ```
 
   <details>
@@ -1350,14 +1350,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047)
+- [`net.ssh\knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047)
 
   libssh2_knownhost_del()
 
   **Форма вызова [`libssh2_knownhost_del`](../../docs/core_catalog/bindings/net.lm2#L30047):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_del(input_hosts input_entry)
+  net.ssh\libssh2\knownhost_del(input_hosts input_entry)
   ```
 
   <details>
@@ -1381,7 +1381,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964)
+- [`net.ssh\knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964)
 
   libssh2_knownhost_readfile()
 
@@ -1408,7 +1408,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_readfile`](../../docs/core_catalog/bindings/net.lm2#L29964):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
+  net.ssh\libssh2\knownhost_readfile(input_hosts input_filename input_type)
   ```
 
   <details>
@@ -1438,14 +1438,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016)
+- [`net.ssh\knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016)
 
   libssh2_knownhost_readline()
 
   **Форма вызова [`libssh2_knownhost_readline`](../../docs/core_catalog/bindings/net.lm2#L30016):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
+  net.ssh\libssh2\knownhost_readline(input_hosts input_line input_len input_type)
   ```
 
   <details>
@@ -1491,7 +1491,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972)
+- [`net.ssh\knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972)
 
   libssh2_knownhost_writefile()
 
@@ -1518,7 +1518,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_writefile`](../../docs/core_catalog/bindings/net.lm2#L29972):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
+  net.ssh\libssh2\knownhost_writefile(input_hosts input_filename input_type)
   ```
 
   <details>
@@ -1544,14 +1544,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069)
+- [`net.ssh\knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069)
 
   libssh2_knownhost_writeline()
 
   **Форма вызова [`libssh2_knownhost_writeline`](../../docs/core_catalog/bindings/net.lm2#L30069):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
+  net.ssh\libssh2\knownhost_writeline(input_hosts input_known input_buffer input_buflen input_outlen input_type)
   ```
 
   <details>
@@ -1575,14 +1575,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112)
+- [`net.ssh\publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112)
 
   libssh2_publickey_add_ex
 
   **Форма вызова [`libssh2_publickey_add_ex`](../../docs/core_catalog/bindings/net.lm2#L30112):**
 
   ```lm2
-  net\ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
+  net.ssh\libssh2\publickey_add_ex(input_pkey input_name input_name_len input_blob input_blob_len input_overwrite input_num_attrs input_attrs)
   ```
 
   <details>
@@ -1602,14 +1602,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162)
+- [`net.ssh\publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162)
 
   libssh2_publickey_list_fetch Получить список поддерживаемых public key с сервера.
 
   **Форма вызова [`libssh2_publickey_list_fetch`](../../docs/core_catalog/bindings/net.lm2#L30162):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
+  net.ssh\libssh2\publickey_list_fetch(input_pkey input_num_keys input_pkey_list)
   ```
 
   **Реализация C:** [publickey.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-822)
@@ -1622,14 +1622,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133)
+- [`net.ssh\publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133)
 
   libssh2_publickey_remove_ex Удалите существующий открытый ключ, чтобы с его помощью больше нельзя было выполнять аутентификацию.
 
   **Форма вызова [`libssh2_publickey_remove_ex`](../../docs/core_catalog/bindings/net.lm2#L30133):**
 
   ```lm2
-  net\ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
+  net.ssh\libssh2\publickey_remove_ex(input_pkey input_name input_name_len input_blob input_blob_len)
   ```
 
   **Реализация C:** [publickey.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-737)
@@ -1642,7 +1642,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697)
+- [`net.ssh\session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697)
 
   libssh2_session_hostkey
 
@@ -1669,7 +1669,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_session_hostkey`](../../docs/core_catalog/bindings/net.lm2#L30697):**
 
   ```lm2
-  net\ssh\libssh2\session_hostkey(input_session input_len input_type)
+  net.ssh\libssh2\session_hostkey(input_session input_len input_type)
   ```
 
   <details>
@@ -1689,7 +1689,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179)
+- [`net.ssh\userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179)
 
   libssh2_userauth_authenticated
 
@@ -1698,7 +1698,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_userauth_authenticated`](../../docs/core_catalog/bindings/net.lm2#L31179):**
 
   ```lm2
-  net\ssh\libssh2\userauth_authenticated(input_session)
+  net.ssh\libssh2\userauth_authenticated(input_session)
   ```
 
   <a id="worked-capi_dcbe8b7dab6343f5"></a>
@@ -1708,7 +1708,7 @@ IsNonblocking:
 
   ```lm2
   int:
-      observed := net\ssh\libssh2\userauth_authenticated(session)
+      observed := net.ssh\libssh2\userauth_authenticated(session)
       matches := observed = expected
   ```
 
@@ -1724,14 +1724,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626)
+- [`net.ssh\userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626)
 
   libssh2_userauth_banner
 
   **Форма вызова [`libssh2_userauth_banner`](../../docs/core_catalog/bindings/net.lm2#L30626):**
 
   ```lm2
-  net\ssh\libssh2\userauth_banner(input_session input_banner)
+  net.ssh\libssh2\userauth_banner(input_session input_banner)
   ```
 
   <details>
@@ -1752,14 +1752,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369)
+- [`net.ssh\userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369)
 
   libssh2_userauth_hostbased_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
   **Форма вызова [`libssh2_userauth_hostbased_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30369):**
 
   ```lm2
-  net\ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
+  net.ssh\libssh2\userauth_hostbased_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase input_hostname input_hostname_len input_local_username input_local_username_len)
   ```
 
   **Реализация C:** [userauth.c:1239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-1239)
@@ -1772,7 +1772,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
+- [`net.ssh\userauth_keyboard_interactive_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_5c25bd71c5fa0b69)
 
   response_callback снабжен заполненным array подсказок библиотеки, но клиент должен выделить и заполнить отдельные ответы. array ответов уже выделен. Данные ответов будут освобождены libssh2 после возврата callback, но до последующего вызова callback.
 
@@ -1797,7 +1797,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324)
+- [`net.ssh\userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324)
 
   Пользовательская аутентификация API
 
@@ -1824,7 +1824,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_userauth_list`](../../docs/core_catalog/bindings/net.lm2#L30324):**
 
   ```lm2
-  net\ssh\libssh2\userauth_list(input_session input_username input_username_len)
+  net.ssh\libssh2\userauth_list(input_session input_username input_username_len)
   ```
 
   <details>
@@ -1846,7 +1846,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
+- [`net.ssh\userauth_password_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6d47999b1b28d253)
 
   libssh2_userauth_password_ex
 
@@ -1869,7 +1869,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
+- [`net.ssh\userauth_publickey`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_80c74a563918c3b1)
 
   libssh2_userauth_publickey_ex Аутентификация с использованием внешней callback.
 
@@ -1885,14 +1885,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343)
+- [`net.ssh\userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343)
 
   libssh2_userauth_publickey_fromfile_ex Аутентификация с использованием пары ключей, найденной в названных файлах.
 
   **Форма вызова [`libssh2_userauth_publickey_fromfile_ex`](../../docs/core_catalog/bindings/net.lm2#L30343):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
+  net.ssh\libssh2\userauth_publickey_fromfile_ex(input_session input_username input_username_len input_publickey input_privatekey input_passphrase)
   ```
 
   **Реализация C:** [userauth.c:2047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2047)
@@ -1905,14 +1905,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309)
+- [`net.ssh\userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309)
 
   libssh2_userauth_publickey_frommemory Аутентификация с использованием пары ключей из memory.
 
   **Форма вызова [`libssh2_userauth_publickey_frommemory`](../../docs/core_catalog/bindings/net.lm2#L30309):**
 
   ```lm2
-  net\ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
+  net.ssh\libssh2\userauth_publickey_frommemory(input_session input_username input_username_len input_publickeyfiledata input_publickeyfiledata_len input_privatekeyfiledata input_privatekeyfiledata_len input_passphrase)
   ```
 
   **Реализация C:** [userauth.c:2017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-2017)
@@ -1925,7 +1925,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
+- [`net.ssh\userauth_publickey_sk`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_440751f915e4f005)
 
   libssh2_userauth_publickey_sk
 
@@ -1957,14 +1957,14 @@ IsNonblocking:
 | `agent`, `hosts` | Объект агента либо набор известных узлов, освобождаемый соответствующей free-функцией. |
 | `pkey`, `pkey_list` | List_free освобождает список pkey_list, полученный у подсистемы pkey; shutdown завершает саму подсистему. |
 
-- [`net\ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037)
+- [`net.ssh\agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037)
 
   libssh2_agent_free()
 
   **Форма вызова [`libssh2_agent_free`](../../docs/core_catalog/bindings/net.lm2#L31037):**
 
   ```lm2
-  net\ssh\libssh2\agent_free(input_agent)
+  net.ssh\libssh2\agent_free(input_agent)
   ```
 
   <details>
@@ -1988,7 +1988,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100)
+- [`net.ssh\knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100)
 
   libssh2_knownhost_free()
 
@@ -2015,7 +2015,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_free`](../../docs/core_catalog/bindings/net.lm2#L31100):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_free(input_hosts)
+  net.ssh\libssh2\knownhost_free(input_hosts)
   ```
 
   <details>
@@ -2039,14 +2039,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146)
+- [`net.ssh\publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146)
 
   libssh2_publickey_list_free Освободить ранее полученный список public key.
 
   **Форма вызова [`libssh2_publickey_list_free`](../../docs/core_catalog/bindings/net.lm2#L30146):**
 
   ```lm2
-  net\ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
+  net.ssh\libssh2\publickey_list_free(input_pkey input_pkey_list)
   ```
 
   **Реализация C:** [publickey.c:1222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fpublickey.c&lang=ru#line-1222)
@@ -2059,14 +2059,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133)
+- [`net.ssh\publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133)
 
   libssh2_publickey_shutdown Завершите работу подсистемы открытых ключей.
 
   **Форма вызова [`libssh2_publickey_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31133):**
 
   ```lm2
-  net\ssh\libssh2\publickey_shutdown(input_pkey)
+  net.ssh\libssh2\publickey_shutdown(input_pkey)
   ```
 
   <a id="worked-capi_4a312f4dbe0b3300"></a>
@@ -2075,7 +2075,7 @@ IsNonblocking:
   Сверим ответ `publickey_shutdown` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
+  int: observed := net.ssh\libssh2\publickey_shutdown(pkey), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2099,7 +2099,7 @@ IsNonblocking:
 | `agent`, `hosts` | Объект агента или набор известных узлов, записи которого обходятся; get_identity_path возвращает путь сокета агента. |
 | `prev`, `store` | prev — предыдущая запись, NULL начинает обход; store получает следующую запись. |
 
-- [`net\ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596)
+- [`net.ssh\agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596)
 
   libssh2_agent_get_identity()
 
@@ -2109,7 +2109,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_agent_get_identity`](../../docs/core_catalog/bindings/net.lm2#L29596):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
+  net.ssh\libssh2\agent_get_identity(input_agent input_store input_prev)
   ```
 
   <details>
@@ -2133,14 +2133,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006)
+- [`net.ssh\agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006)
 
   libssh2_agent_get_identity_path()
 
   **Форма вызова [`libssh2_agent_get_identity_path`](../../docs/core_catalog/bindings/net.lm2#L31006):**
 
   ```lm2
-  net\ssh\libssh2\agent_get_identity_path(input_agent)
+  net.ssh\libssh2\agent_get_identity_path(input_agent)
   ```
 
   <a id="worked-capi_6278d81e00628fa5"></a>
@@ -2149,7 +2149,7 @@ IsNonblocking:
   Сохраним адрес, возвращённый `agent_get_identity_path`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\agent_get_identity_path(agent)
+  const: address :@char net.ssh\libssh2\agent_get_identity_path(agent)
   hasAddress :int (address != 0)
   ```
 
@@ -2176,7 +2176,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033)
+- [`net.ssh\knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033)
 
   libssh2_knownhost_get()
 
@@ -2186,7 +2186,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_get`](../../docs/core_catalog/bindings/net.lm2#L30033):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
+  net.ssh\libssh2\knownhost_get(input_hosts input_store input_prev)
   ```
 
   <details>
@@ -2216,14 +2216,14 @@ IsNonblocking:
 
 `session` — сеанс, к которому привязывается новый объект агента, набора известных узлов или подсистемы открытых ключей.
 
-- [`net\ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205)
+- [`net.ssh\agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205)
 
   libssh2_agent_init()
 
   **Форма вызова [`libssh2_agent_init`](../../docs/core_catalog/bindings/net.lm2#L31205):**
 
   ```lm2
-  net\ssh\libssh2\agent_init(input_session)
+  net.ssh\libssh2\agent_init(input_session)
   ```
 
   <a id="worked-capi_227f387c01fc0796"></a>
@@ -2232,7 +2232,7 @@ IsNonblocking:
   Сохраним адрес, возвращённый `agent_init`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_AGENT net\ssh\libssh2\agent_init(session)
+  address :@net.ssh\libssh2\LIBSSH2_AGENT net.ssh\libssh2\agent_init(session)
   hasAddress :int (address != 0)
   ```
 
@@ -2259,7 +2259,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215)
+- [`net.ssh\knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215)
 
   libssh2_knownhost_init()
 
@@ -2286,7 +2286,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_knownhost_init`](../../docs/core_catalog/bindings/net.lm2#L31215):**
 
   ```lm2
-  net\ssh\libssh2\knownhost_init(input_session)
+  net.ssh\libssh2\knownhost_init(input_session)
   ```
 
   <details>
@@ -2310,14 +2310,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225)
+- [`net.ssh\publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225)
 
   Подсистема открытых ключей
 
   **Форма вызова [`libssh2_publickey_init`](../../docs/core_catalog/bindings/net.lm2#L31225):**
 
   ```lm2
-  net\ssh\libssh2\publickey_init(input_session)
+  net.ssh\libssh2\publickey_init(input_session)
   ```
 
   <details>
@@ -2345,14 +2345,14 @@ IsNonblocking:
 
 `agent` — объект агента; `path` задаёт путь его сокета для последующего подключения.
 
-- [`net\ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565)
+- [`net.ssh\agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565)
 
   libssh2_agent_set_identity_path()
 
   **Форма вызова [`libssh2_agent_set_identity_path`](../../docs/core_catalog/bindings/net.lm2#L29565):**
 
   ```lm2
-  net\ssh\libssh2\agent_set_identity_path(input_agent input_path)
+  net.ssh\libssh2\agent_set_identity_path(input_agent input_path)
   ```
 
   <a id="worked-capi_ac1ee00684dbfb77"></a>
@@ -2362,7 +2362,7 @@ IsNonblocking:
 
   ```lm2
   if: settingsChanged
-      net\ssh\libssh2\agent_set_identity_path(agent path)
+      net.ssh\libssh2\agent_set_identity_path(agent path)
       settingsChanged := 0
   ```
 
@@ -2400,7 +2400,7 @@ IsNonblocking:
 
 `channel` — канал: close начинает закрытие, wait_closed ожидает его завершения, free освобождает объект канала.
 
-- [`net\ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048)
+- [`net.ssh\channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048)
 
   libssh2_channel_close
 
@@ -2427,7 +2427,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_channel_close`](../../docs/core_catalog/bindings/net.lm2#L31048):**
 
   ```lm2
-  net\ssh\libssh2\channel_close(input_channel)
+  net.ssh\libssh2\channel_close(input_channel)
   ```
 
   <details>
@@ -2447,7 +2447,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060)
+- [`net.ssh\channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060)
 
   libssh2_channel_free
 
@@ -2474,7 +2474,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_channel_free`](../../docs/core_catalog/bindings/net.lm2#L31060):**
 
   ```lm2
-  net\ssh\libssh2\channel_free(input_channel)
+  net.ssh\libssh2\channel_free(input_channel)
   ```
 
   <a id="worked-capi_f1699f30b1988a24"></a>
@@ -2483,7 +2483,7 @@ IsNonblocking:
   Сверим ответ `channel_free` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\ssh\libssh2\channel_free(channel), matches := observed = expected
+  int: observed := net.ssh\libssh2\channel_free(channel), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2507,14 +2507,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084)
+- [`net.ssh\channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084)
 
   libssh2_channel_wait_closed
 
   **Форма вызова [`libssh2_channel_wait_closed`](../../docs/core_catalog/bindings/net.lm2#L31084):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_closed(input_channel)
+  net.ssh\libssh2\channel_wait_closed(input_channel)
   ```
 
   <details>
@@ -2548,14 +2548,14 @@ IsNonblocking:
 | `term`, `term_len`, `modes`, `modes_len`, `width`, `height`, `width_px`, `height_px` | PTY получает имя терминала и закодированные режимы с байтовыми длинами; width/height — столбцы/строки, width_px/height_px — пиксели. |
 | `signame`, `signame_len`, `single_connection`, `auth_proto`, `auth_cookie`, `screen_number` | signame задаёт отправляемый сигнал. Для X11 single_connection ограничивает число соединений, auth_proto/auth_cookie задают аутентификацию, screen_number выбирает экран. |
 
-- [`net\ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191)
+- [`net.ssh\channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191)
 
   libssh2_channel_direct_streamlocal_ex
 
   **Форма вызова [`libssh2_channel_direct_streamlocal_ex`](../../docs/core_catalog/bindings/net.lm2#L30191):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
+  net.ssh\libssh2\channel_direct_streamlocal_ex(input_session input_socket_path input_shost input_sport)
   ```
 
   <details>
@@ -2575,14 +2575,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210)
+- [`net.ssh\channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210)
 
   libssh2_channel_direct_tcpip_ex
 
   **Форма вызова [`libssh2_channel_direct_tcpip_ex`](../../docs/core_catalog/bindings/net.lm2#L30210):**
 
   ```lm2
-  net\ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
+  net.ssh\libssh2\channel_direct_tcpip_ex(input_session input_host input_port input_shost input_sport)
   ```
 
   <details>
@@ -2602,14 +2602,14 @@ IsNonblocking:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054)
+- [`net.ssh\channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054)
 
   libssh2_channel_eof
 
   **Форма вызова [`libssh2_channel_eof`](../../docs/core_catalog/bindings/net.lm2#L31054):**
 
   ```lm2
-  net\ssh\libssh2\channel_eof(input_channel)
+  net.ssh\libssh2\channel_eof(input_channel)
   ```
 
   <a id="worked-capi_4bbed693c5d12453"></a>
@@ -2618,7 +2618,7 @@ IsNonblocking:
   Сверим ответ `channel_eof` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\ssh\libssh2\channel_eof(channel), matches := observed = expected
+  int: observed := net.ssh\libssh2\channel_eof(channel), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2640,14 +2640,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744)
+- [`net.ssh\channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744)
 
   libssh2_channel_flush_ex
 
   **Форма вызова [`libssh2_channel_flush_ex`](../../docs/core_catalog/bindings/net.lm2#L29744):**
 
   ```lm2
-  net\ssh\libssh2\channel_flush_ex(input_channel input_streamid)
+  net.ssh\libssh2\channel_flush_ex(input_channel input_streamid)
   ```
 
   <details>
@@ -2667,14 +2667,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121)
+- [`net.ssh\channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121)
 
   libssh2_channel_forward_accept
 
   **Форма вызова [`libssh2_channel_forward_accept`](../../docs/core_catalog/bindings/net.lm2#L31121):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_accept(input_listener)
+  net.ssh\libssh2\channel_forward_accept(input_listener)
   ```
 
   <details>
@@ -2694,14 +2694,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111)
+- [`net.ssh\channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111)
 
   libssh2_channel_forward_cancel
 
   **Форма вызова [`libssh2_channel_forward_cancel`](../../docs/core_catalog/bindings/net.lm2#L31111):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_cancel(input_listener)
+  net.ssh\libssh2\channel_forward_cancel(input_listener)
   ```
 
   <details>
@@ -2723,14 +2723,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249)
+- [`net.ssh\channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249)
 
   libssh2_channel_forward_listen_ex
 
   **Форма вызова [`libssh2_channel_forward_listen_ex`](../../docs/core_catalog/bindings/net.lm2#L30249):**
 
   ```lm2
-  net\ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
+  net.ssh\libssh2\channel_forward_listen_ex(input_session input_host input_port input_bound_port input_queue_maxsize)
   ```
 
   <details>
@@ -2750,7 +2750,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
+- [`net.ssh\channel_handle_extended_data`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_a327227147429239)
 
   libssh2_channel_handle_extended_data (устарело, не используйте!)
 
@@ -2776,14 +2776,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732)
+- [`net.ssh\channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732)
 
   libssh2_channel_handle_extended_data2
 
   **Форма вызова [`libssh2_channel_handle_extended_data2`](../../docs/core_catalog/bindings/net.lm2#L29732):**
 
   ```lm2
-  net\ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
+  net.ssh\libssh2\channel_handle_extended_data2(input_channel input_ignore_mode)
   ```
 
   **Реализация C:** [channel.c:2028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2028)
@@ -2796,14 +2796,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390)
+- [`net.ssh\channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390)
 
   Возвращается любой function, которая блокируется во время операции чтения/записи.
 
   **Форма вызова [`libssh2_channel_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30390):**
 
   ```lm2
-  net\ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
+  net.ssh\libssh2\channel_open_ex(input_session input_channel_type input_channel_type_len input_window_size input_packet_size input_message input_message_len)
   ```
 
   <details>
@@ -2825,14 +2825,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654)
+- [`net.ssh\channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654)
 
   libssh2_channel_process_startup
 
   **Форма вызова [`libssh2_channel_process_startup`](../../docs/core_catalog/bindings/net.lm2#L29654):**
 
   ```lm2
-  net\ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
+  net.ssh\libssh2\channel_process_startup(input_channel input_request input_request_len input_message input_message_len)
   ```
 
   <details>
@@ -2852,14 +2852,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811)
+- [`net.ssh\channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811)
 
   libssh2_channel_read_ex
 
   **Форма вызова [`libssh2_channel_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29811):**
 
   ```lm2
-  net\ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
+  net.ssh\libssh2\channel_read_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   <details>
@@ -2884,7 +2884,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
+- [`net.ssh\channel_receive_window_adjust`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_6aca0076577e2710)
 
   libssh2_channel_receive_window_adjust (устарело, не используйте!)
 
@@ -2910,14 +2910,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880)
+- [`net.ssh\channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880)
 
   libssh2_channel_receive_window_adjust2
 
   **Форма вызова [`libssh2_channel_receive_window_adjust2`](../../docs/core_catalog/bindings/net.lm2#L29880):**
 
   ```lm2
-  net\ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
+  net.ssh\libssh2\channel_receive_window_adjust2(input_channel input_adjustment input_force input_storewindow)
   ```
 
   <details>
@@ -2941,14 +2941,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696)
+- [`net.ssh\channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696)
 
   libssh2_channel_request_pty_ex Да... Запросить PTY
 
   **Форма вызова [`libssh2_channel_request_pty_ex`](../../docs/core_catalog/bindings/net.lm2#L29696):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
+  net.ssh\libssh2\channel_request_pty_ex(input_channel input_term input_term_len input_modes input_modes_len input_width input_height input_width_px input_height_px)
   ```
 
   **Реализация C:** [channel.c:1272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1272)
@@ -2961,14 +2961,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078)
+- [`net.ssh\channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078)
 
   libssh2_channel_send_eof
 
   **Форма вызова [`libssh2_channel_send_eof`](../../docs/core_catalog/bindings/net.lm2#L31078):**
 
   ```lm2
-  net\ssh\libssh2\channel_send_eof(input_channel)
+  net.ssh\libssh2\channel_send_eof(input_channel)
   ```
 
   <details>
@@ -2988,12 +2988,12 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635)
+- [`net.ssh\channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635)
 
   **Форма вызова [`libssh2_channel_signal_ex`](../../docs/core_catalog/bindings/net.lm2#L29635):**
 
   ```lm2
-  net\ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
+  net.ssh\libssh2\channel_signal_ex(input_channel input_signame input_signame_len)
   ```
 
   **Реализация C:** [channel.c:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-3063)
@@ -3006,14 +3006,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090)
+- [`net.ssh\channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090)
 
   libssh2_channel_wait_eof
 
   **Форма вызова [`libssh2_channel_wait_eof`](../../docs/core_catalog/bindings/net.lm2#L31090):**
 
   ```lm2
-  net\ssh\libssh2\channel_wait_eof(input_channel)
+  net.ssh\libssh2\channel_wait_eof(input_channel)
   ```
 
   <details>
@@ -3033,12 +3033,12 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862)
+- [`net.ssh\channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862)
 
   **Форма вызова [`libssh2_channel_window_read_ex`](../../docs/core_catalog/bindings/net.lm2#L29862):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
+  net.ssh\libssh2\channel_window_read_ex(input_channel input_read_avail input_window_size_initial)
   ```
 
   **Реализация C:** [channel.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-2922)
@@ -3051,14 +3051,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848)
+- [`net.ssh\channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848)
 
   libssh2_channel_window_write_ex
 
   **Форма вызова [`libssh2_channel_window_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29848):**
 
   ```lm2
-  net\ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
+  net.ssh\libssh2\channel_window_write_ex(input_channel input_window_size_initial)
   ```
 
   <details>
@@ -3078,14 +3078,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779)
+- [`net.ssh\channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779)
 
   libssh2_channel_write_ex
 
   **Форма вызова [`libssh2_channel_write_ex`](../../docs/core_catalog/bindings/net.lm2#L29779):**
 
   ```lm2
-  net\ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
+  net.ssh\libssh2\channel_write_ex(input_channel input_stream_id input_buf input_buflen)
   ```
 
   <details>
@@ -3105,14 +3105,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762)
+- [`net.ssh\channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762)
 
   libssh2_channel_x11_req_ex Переадресация запроса X11
 
   **Форма вызова [`libssh2_channel_x11_req_ex`](../../docs/core_catalog/bindings/net.lm2#L29762):**
 
   ```lm2
-  net\ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
+  net.ssh\libssh2\channel_x11_req_ex(input_channel input_single_connection input_auth_proto input_auth_cookie input_screen_number)
   ```
 
   **Реализация C:** [channel.c:1504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1504)
@@ -3125,14 +3125,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720)
+- [`net.ssh\poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720)
 
   libssh2_poll_channel_read
 
   **Форма вызова [`libssh2_poll_channel_read`](../../docs/core_catalog/bindings/net.lm2#L29720):**
 
   ```lm2
-  net\ssh\libssh2\poll_channel_read(input_channel input_extended)
+  net.ssh\libssh2\poll_channel_read(input_channel input_extended)
   ```
 
   <details>
@@ -3162,7 +3162,7 @@ IsNonblocking:
 | `exitsignal`, `exitsignal_len`, `errmsg`, `errmsg_len`, `langtag`, `langtag_len` | Выходы получают сигнал завершения, описание ошибки и язык с отдельными байтовыми длинами. |
 | `width`, `height`, `width_px`, `height_px` | Request_pty_size меняет размер терминала: столбцы/строки и дополнительный размер в пикселях. |
 
-- [`net\ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834)
+- [`net.ssh\channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834)
 
   libssh2_channel_get_exit_signal
 
@@ -3189,7 +3189,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_channel_get_exit_signal`](../../docs/core_catalog/bindings/net.lm2#L29834):**
 
   ```lm2
-  net\ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
+  net.ssh\libssh2\channel_get_exit_signal(input_channel input_exitsignal input_exitsignal_len input_errmsg input_errmsg_len input_langtag input_langtag_len)
   ```
 
   <details>
@@ -3210,7 +3210,7 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066)
+- [`net.ssh\channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066)
 
   libssh2_channel_get_exit_status
 
@@ -3237,7 +3237,7 @@ IsNonblocking:
   **Форма вызова [`libssh2_channel_get_exit_status`](../../docs/core_catalog/bindings/net.lm2#L31066):**
 
   ```lm2
-  net\ssh\libssh2\channel_get_exit_status(input_channel)
+  net.ssh\libssh2\channel_get_exit_status(input_channel)
   ```
 
   <details>
@@ -3257,12 +3257,12 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794)
+- [`net.ssh\channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794)
 
   **Форма вызова [`libssh2_channel_request_pty_size_ex`](../../docs/core_catalog/bindings/net.lm2#L29794):**
 
   ```lm2
-  net\ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
+  net.ssh\libssh2\channel_request_pty_size_ex(input_channel input_width input_height input_width_px input_height_px)
   ```
 
   **Реализация C:** [channel.c:1348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fchannel.c&lang=ru#line-1348)
@@ -3275,14 +3275,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266)
+- [`net.ssh\sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266)
 
   libssh2_sftp_get_channel Верните канал sftp, тогда вызывающий абонент сможет управлять поведением канала.
 
   **Форма вызова [`libssh2_sftp_get_channel`](../../docs/core_catalog/bindings/net.lm2#L31266):**
 
   ```lm2
-  net\ssh\libssh2\sftp_get_channel(input_sftp)
+  net.ssh\libssh2\sftp_get_channel(input_sftp)
   ```
 
   <a id="worked-capi_1f9eb3e647267e4f"></a>
@@ -3291,7 +3291,7 @@ IsNonblocking:
   Сохраним адрес, возвращённый `sftp_get_channel`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_CHANNEL net\ssh\libssh2\sftp_get_channel(sftp)
+  address :@net.ssh\libssh2\LIBSSH2_CHANNEL net.ssh\libssh2\sftp_get_channel(sftp)
   hasAddress :int (address != 0)
   ```
 
@@ -3316,14 +3316,14 @@ IsNonblocking:
 | `channel`, `blocking` | Канал и флаг блокирующего режима; режим связан с содержащим канал сеансом. |
 | `varname`, `varname_len`, `value`, `value_len` | Имя и значение переменной окружения удалённого процесса, каждое со своей байтовой длиной. |
 
-- [`net\ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708)
+- [`net.ssh\channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708)
 
   libssh2_channel_set_blocking
 
   **Форма вызова [`libssh2_channel_set_blocking`](../../docs/core_catalog/bindings/net.lm2#L29708):**
 
   ```lm2
-  net\ssh\libssh2\channel_set_blocking(input_channel input_blocking)
+  net.ssh\libssh2\channel_set_blocking(input_channel input_blocking)
   ```
 
   <a id="worked-capi_076f159eff9774af"></a>
@@ -3333,7 +3333,7 @@ IsNonblocking:
 
   ```lm2
   if: settingsChanged
-      net\ssh\libssh2\channel_set_blocking(channel blocking)
+      net.ssh\libssh2\channel_set_blocking(channel blocking)
       settingsChanged := 0
   ```
 
@@ -3356,14 +3356,14 @@ IsNonblocking:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672)
+- [`net.ssh\channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672)
 
   libssh2_channel_setenv_ex
 
   **Форма вызова [`libssh2_channel_setenv_ex`](../../docs/core_catalog/bindings/net.lm2#L29672):**
 
   ```lm2
-  net\ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
+  net.ssh\libssh2\channel_setenv_ex(input_channel input_varname input_varname_len input_value input_value_len)
   ```
 
   <details>
@@ -3401,7 +3401,7 @@ SFTP и SCP задают файловый обмен с собственными
 | `buffer`, `buffer_maxlen`, `count`, `longentry`, `longentry_maxlen`, `offset` | Read/readdir заполняет buffer ёмкостью buffer_maxlen, write читает count байтов. Readdir может вернуть длинную запись в longentry. Seek задаёт абсолютное смещение offset в байтах. |
 | `target`, `target_len`, `link_type` | link_type выбирает создание ссылки, чтение ссылки или разрешение пути; target — входной путь для создания либо выходной буфер ёмкостью target_len для чтения. |
 
-- [`net\ssh\scp_recv`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b)
+- [`net.ssh\scp_recv`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_f28f18025ebd8d5b)
 
   libssh2_scp_recv
 
@@ -3426,14 +3426,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284)
+- [`net.ssh\scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284)
 
   Используйте libssh2_scp_recv2() для поддержки больших (> 2 ГБ) файлов в Windows.
 
   **Форма вызова [`libssh2_scp_recv2`](../../docs/core_catalog/bindings/net.lm2#L30284):**
 
   ```lm2
-  net\ssh\libssh2\scp_recv2(input_session input_path input_sb)
+  net.ssh\libssh2\scp_recv2(input_session input_path input_sb)
   ```
 
   <details>
@@ -3455,14 +3455,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230)
+- [`net.ssh\scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230)
 
   libssh2_scp_send64
 
   **Форма вызова [`libssh2_scp_send64`](../../docs/core_catalog/bindings/net.lm2#L30230):**
 
   ```lm2
-  net\ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
+  net.ssh\libssh2\scp_send64(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   <details>
@@ -3482,14 +3482,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269)
+- [`net.ssh\scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269)
 
   libssh2_scp_send_ex
 
   **Форма вызова [`libssh2_scp_send_ex`](../../docs/core_catalog/bindings/net.lm2#L30269):**
 
   ```lm2
-  net\ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
+  net.ssh\libssh2\scp_send_ex(input_session input_path input_mode input_size input_mtime input_atime)
   ```
 
   <details>
@@ -3509,7 +3509,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154)
+- [`net.ssh\session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154)
 
   libssh2_session_block_directions
 
@@ -3536,7 +3536,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_session_block_directions`](../../docs/core_catalog/bindings/net.lm2#L31154):**
 
   ```lm2
-  net\ssh\libssh2\session_block_directions(input_session)
+  net.ssh\libssh2\session_block_directions(input_session)
   ```
 
   <details>
@@ -3556,14 +3556,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740)
+- [`net.ssh\sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740)
 
   libssh2_sftp_fstat_ex Получить или установить статистику файла
 
   **Форма вызова [`libssh2_sftp_fstat_ex`](../../docs/core_catalog/bindings/net.lm2#L30740):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
+  net.ssh\libssh2\sftp_fstat_ex(input_handle input_attrs input_setstat)
   ```
 
   **Реализация C:** [sftp.c:2527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2527)
@@ -3576,14 +3576,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755)
+- [`net.ssh\sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755)
 
   libssh2_sftp_fstatvfs Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка fstatvfs@openssh.com на сервере)
 
   **Форма вызова [`libssh2_sftp_fstatvfs`](../../docs/core_catalog/bindings/net.lm2#L30755):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fstatvfs(input_handle input_st)
+  net.ssh\libssh2\sftp_fstatvfs(input_handle input_st)
   ```
 
   **Реализация C:** [sftp.c:3277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3277)
@@ -3596,14 +3596,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293)
+- [`net.ssh\sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293)
 
   libssh2_sftp_fsync Зафиксировать данные handle на диске.
 
   **Форма вызова [`libssh2_sftp_fsync`](../../docs/core_catalog/bindings/net.lm2#L31293):**
 
   ```lm2
-  net\ssh\libssh2\sftp_fsync(input_handle)
+  net.ssh\libssh2\sftp_fsync(input_handle)
   ```
 
   **Реализация C:** [sftp.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2403)
@@ -3616,7 +3616,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276)
+- [`net.ssh\sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276)
 
   libssh2_sftp_last_error Возвращает последний error code, о котором сообщил SFTP.
 
@@ -3643,7 +3643,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_sftp_last_error`](../../docs/core_catalog/bindings/net.lm2#L31276):**
 
   ```lm2
-  net\ssh\libssh2\sftp_last_error(input_sftp)
+  net.ssh\libssh2\sftp_last_error(input_sftp)
   ```
 
   **Реализация C:** [sftp.c:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3956)
@@ -3656,14 +3656,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934)
+- [`net.ssh\sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934)
 
   libssh2_sftp_mkdir_ex Создайте каталог SFTP.
 
   **Форма вызова [`libssh2_sftp_mkdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30934):**
 
   ```lm2
-  net\ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
+  net.ssh\libssh2\sftp_mkdir_ex(input_sftp input_path input_path_len input_mode)
   ```
 
   **Реализация C:** [sftp.c:3532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3532)
@@ -3676,14 +3676,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978)
+- [`net.ssh\sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978)
 
   Операции с файлами/каталогами
 
   **Форма вызова [`libssh2_sftp_open_ex`](../../docs/core_catalog/bindings/net.lm2#L30978):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
+  net.ssh\libssh2\sftp_open_ex(input_sftp input_filename input_filename_len input_flags input_mode input_open_type)
   ```
 
   <details>
@@ -3703,14 +3703,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846)
+- [`net.ssh\sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846)
 
   libssh2_sftp_open_ex_r
 
   **Форма вызова [`libssh2_sftp_open_ex_r`](../../docs/core_catalog/bindings/net.lm2#L30846):**
 
   ```lm2
-  net\ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
+  net.ssh\libssh2\sftp_open_ex_r(input_sftp input_filename input_filename_len input_flags input_mode input_open_type input_attrs)
   ```
 
   **Реализация C:** [sftp.c:1382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1382)
@@ -3723,14 +3723,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802)
+- [`net.ssh\sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802)
 
   libssh2_sftp_posix_rename_ex Переименуйте файл на удаленном сервере, используя расширение posix-rename@openssh.com.
 
   **Форма вызова [`libssh2_sftp_posix_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30802):**
 
   ```lm2
-  net\ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
+  net.ssh\libssh2\sftp_posix_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len)
   ```
 
   **Реализация C:** [sftp.c:3137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3137)
@@ -3743,7 +3743,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770)
+- [`net.ssh\sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770)
 
   libssh2_sftp_read Чтение из file handle SFTP.
 
@@ -3770,7 +3770,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_sftp_read`](../../docs/core_catalog/bindings/net.lm2#L30770):**
 
   ```lm2
-  net\ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
+  net.ssh\libssh2\sftp_read(input_handle input_buffer input_buffer_maxlen)
   ```
 
   **Реализация C:** [sftp.c:1797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-1797)
@@ -3783,7 +3783,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
+- [`net.ssh\sftp_readdir_ex`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_57278a8942ada1d9)
 
   **Форма вызова `libssh2_sftp_readdir_ex`:** Типы исходного объявления определены; тело native adapter и допуск к вызову для этого сохранённого контракта ещё не сформированы.
 
@@ -3797,14 +3797,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897)
+- [`net.ssh\sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897)
 
   Разные операции
 
   **Форма вызова [`libssh2_sftp_rename_ex`](../../docs/core_catalog/bindings/net.lm2#L30897):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
+  net.ssh\libssh2\sftp_rename_ex(input_sftp input_source_filename input_srouce_filename_len input_dest_filename input_dest_filename_len input_flags)
   ```
 
   <details>
@@ -3824,14 +3824,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875)
+- [`net.ssh\sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875)
 
   libssh2_sftp_rmdir_ex Удалить каталог
 
   **Форма вызова [`libssh2_sftp_rmdir_ex`](../../docs/core_catalog/bindings/net.lm2#L30875):**
 
   ```lm2
-  net\ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
+  net.ssh\libssh2\sftp_rmdir_ex(input_sftp input_path input_path_len)
   ```
 
   **Реализация C:** [sftp.c:3636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3636)
@@ -3844,14 +3844,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782)
+- [`net.ssh\sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782)
 
   libssh2_sftp_seek Установить pointer чтения/записи в произвольную позицию в файле.
 
   **Форма вызова [`libssh2_sftp_seek`](../../docs/core_catalog/bindings/net.lm2#L30782):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek(input_handle input_offset)
+  net.ssh\libssh2\sftp_seek(input_handle input_offset)
   ```
 
   **Реализация C:** [sftp.c:2569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2569)
@@ -3864,14 +3864,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724)
+- [`net.ssh\sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724)
 
   libssh2_sftp_seek64 Установить pointer чтения/записи в произвольную позицию в файле.
 
   **Форма вызова [`libssh2_sftp_seek64`](../../docs/core_catalog/bindings/net.lm2#L30724):**
 
   ```lm2
-  net\ssh\libssh2\sftp_seek64(input_handle input_offset)
+  net.ssh\libssh2\sftp_seek64(input_handle input_offset)
   ```
 
   **Реализация C:** [sftp.c:2543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2543)
@@ -3884,14 +3884,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917)
+- [`net.ssh\sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917)
 
   libssh2_sftp_stat_ex Статус файла или символической ссылки
 
   **Форма вызова [`libssh2_sftp_stat_ex`](../../docs/core_catalog/bindings/net.lm2#L30917):**
 
   ```lm2
-  net\ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
+  net.ssh\libssh2\sftp_stat_ex(input_sftp input_path input_path_len input_stat_type input_attrs)
   ```
 
   **Реализация C:** [sftp.c:3777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3777)
@@ -3904,14 +3904,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821)
+- [`net.ssh\sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821)
 
   libssh2_sftp_statvfs_ex Получить пространство файловой системы и использование индексного дескриптора (требуется поддержка statvfs@openssh.com на сервере)
 
   **Форма вызова [`libssh2_sftp_statvfs`](../../docs/core_catalog/bindings/net.lm2#L30821):**
 
   ```lm2
-  net\ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
+  net.ssh\libssh2\sftp_statvfs(input_sftp input_path input_path_len input_st)
   ```
 
   **Реализация C:** [sftp.c:3412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3412)
@@ -3924,14 +3924,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956)
+- [`net.ssh\sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956)
 
   libssh2_sftp_symlink_ex Чтение или установка символической ссылки
 
   **Форма вызова [`libssh2_sftp_symlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30956):**
 
   ```lm2
-  net\ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
+  net.ssh\libssh2\sftp_symlink_ex(input_sftp input_path input_path_len input_target input_target_len input_link_type)
   ```
 
   **Реализация C:** [sftp.c:3939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-3939)
@@ -3944,14 +3944,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313)
+- [`net.ssh\sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313)
 
   libssh2_sftp_tell Возвращает текущее offset pointer чтения/записи.
 
   **Форма вызова [`libssh2_sftp_tell`](../../docs/core_catalog/bindings/net.lm2#L31313):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell(input_handle)
+  net.ssh\libssh2\sftp_tell(input_handle)
   ```
 
   <a id="worked-capi_94d3e65703ee3026"></a>
@@ -3960,7 +3960,7 @@ SFTP и SCP задают файловый обмен с собственными
   Сверим ответ `sftp_tell` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t net\ssh\libssh2\sftp_tell(handle)
+  observed :size_t net.ssh\libssh2\sftp_tell(handle)
   matches :int (observed = expected)
   ```
 
@@ -3976,14 +3976,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303)
+- [`net.ssh\sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303)
 
   libssh2_sftp_tell64 Возвращает текущее offset pointer чтения/записи.
 
   **Форма вызова [`libssh2_sftp_tell64`](../../docs/core_catalog/bindings/net.lm2#L31303):**
 
   ```lm2
-  net\ssh\libssh2\sftp_tell64(input_handle)
+  net.ssh\libssh2\sftp_tell64(input_handle)
   ```
 
   **Реализация C:** [sftp.c:2593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2593)
@@ -3996,14 +3996,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861)
+- [`net.ssh\sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861)
 
   libssh2_sftp_unlink_ex Удалить файл с удаленного сервера
 
   **Форма вызова [`libssh2_sftp_unlink_ex`](../../docs/core_catalog/bindings/net.lm2#L30861):**
 
   ```lm2
-  net\ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
+  net.ssh\libssh2\sftp_unlink_ex(input_sftp input_filename input_filename_len)
   ```
 
   **Реализация C:** [sftp.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2868)
@@ -4016,14 +4016,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712)
+- [`net.ssh\sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712)
 
   libssh2_sftp_write Запись данных в file handle.
 
   **Форма вызова [`libssh2_sftp_write`](../../docs/core_catalog/bindings/net.lm2#L30712):**
 
   ```lm2
-  net\ssh\libssh2\sftp_write(input_handle input_buffer input_count)
+  net.ssh\libssh2\sftp_write(input_handle input_buffer input_count)
   ```
 
   **Реализация C:** [sftp.c:2298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fsftp.c&lang=ru#line-2298)
@@ -4042,14 +4042,14 @@ SFTP и SCP задают файловый обмен с собственными
 
 `handle` — закрываемый файл/каталог; `sftp` — завершаемая подсистема передачи файлов.
 
-- [`net\ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287)
+- [`net.ssh\sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287)
 
   libssh2_sftp_close_handle
 
   **Форма вызова [`libssh2_sftp_close_handle`](../../docs/core_catalog/bindings/net.lm2#L31287):**
 
   ```lm2
-  net\ssh\libssh2\sftp_close_handle(input_handle)
+  net.ssh\libssh2\sftp_close_handle(input_handle)
   ```
 
   <details>
@@ -4069,7 +4069,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256)
+- [`net.ssh\sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256)
 
   libssh2_sftp_shutdown Отключает подсистему SFTP.
 
@@ -4096,7 +4096,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_sftp_shutdown`](../../docs/core_catalog/bindings/net.lm2#L31256):**
 
   ```lm2
-  net\ssh\libssh2\sftp_shutdown(input_sftp)
+  net.ssh\libssh2\sftp_shutdown(input_sftp)
   ```
 
   <a id="worked-capi_366f8f706ec4ad61"></a>
@@ -4105,7 +4105,7 @@ SFTP и SCP задают файловый обмен с собственными
   Сверим ответ `sftp_shutdown` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := net\ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
+  int: observed := net.ssh\libssh2\sftp_shutdown(sftp), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -4126,7 +4126,7 @@ SFTP и SCP задают файловый обмен с собственными
 
 `session` — установленный SSH-сеанс, внутри которого создаётся подсистема SFTP.
 
-- [`net\ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235)
+- [`net.ssh\sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235)
 
   SFTP API
 
@@ -4153,7 +4153,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_sftp_init`](../../docs/core_catalog/bindings/net.lm2#L31235):**
 
   ```lm2
-  net\ssh\libssh2\sftp_init(input_session)
+  net.ssh\libssh2\sftp_init(input_session)
   ```
 
   <a id="worked-capi_dcb0478dd26d6763"></a>
@@ -4162,7 +4162,7 @@ SFTP и SCP задают файловый обмен с собственными
   Сохраним адрес, возвращённый `sftp_init`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@net\ssh\libssh2\LIBSSH2_SFTP net\ssh\libssh2\sftp_init(session)
+  address :@net.ssh\libssh2\LIBSSH2_SFTP net.ssh\libssh2\sftp_init(session)
   hasAddress :int (address != 0)
   ```
 
@@ -4198,7 +4198,7 @@ SFTP и SCP задают файловый обмен с собственными
 | `data`, `data_len`, `sig`, `sig_len`, `abstract` | Подпись security key читает data_len байтов data, использует состояние abstract и возвращает подпись и её длину через sig/sig_len. |
 | `bitmask`, `context`, `callback` | bitmask выбирает категории трассировки; callback получает сообщения и пользовательский context. |
 
-- [`net\ssh\banner_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e)
+- [`net.ssh\banner_set`](../../docs/core_catalog/bindings/help/systems_libssh2.md#method-capi_cdf0133956abeb3e)
 
   libssh2_banner_set Установить локальный баннер. устаревший VERSION
 
@@ -4214,14 +4214,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662)
+- [`net.ssh\base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662)
 
   устарел
 
   **Форма вызова [`libssh2_base64_decode`](../../docs/core_catalog/bindings/net.lm2#L30662):**
 
   ```lm2
-  net\ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
+  net.ssh\libssh2\base64_decode(input_session input_dest input_dest_len input_src input_src_len)
   ```
 
   <details>
@@ -4243,12 +4243,12 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`net\ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987)
+- [`net.ssh\crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987)
 
   **Форма вызова [`libssh2_crypto_engine`](../../docs/core_catalog/bindings/net.lm2#L30987):**
 
   ```lm2
-  net\ssh\libssh2\crypto_engine()
+  net.ssh\libssh2\crypto_engine()
   ```
 
   **Реализация C:** [version.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fversion.c&lang=ru#line-51)
@@ -4261,7 +4261,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L30995)
+- [`net.ssh\exit`](../../docs/core_catalog/bindings/net.lm2#L30995)
 
   libssh2_exit()
 
@@ -4288,7 +4288,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_exit`](../../docs/core_catalog/bindings/net.lm2#L30995):**
 
   ```lm2
-  net\ssh\libssh2\exit()
+  net.ssh\libssh2\exit()
   ```
 
   <details>
@@ -4308,14 +4308,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30586)
+- [`net.ssh\free`](../../docs/core_catalog/bindings/net.lm2#L30586)
 
   libssh2_free()
 
   **Форма вызова [`libssh2_free`](../../docs/core_catalog/bindings/net.lm2#L30586):**
 
   ```lm2
-  net\ssh\libssh2\free(input_session input_ptr)
+  net.ssh\libssh2\free(input_session input_ptr)
   ```
 
   <details>
@@ -4337,7 +4337,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29544)
+- [`net.ssh\init`](../../docs/core_catalog/bindings/net.lm2#L29544)
 
   libssh2_init()
 
@@ -4364,7 +4364,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_init`](../../docs/core_catalog/bindings/net.lm2#L29544):**
 
   ```lm2
-  net\ssh\libssh2\init(input_flags)
+  net.ssh\libssh2\init(input_flags)
   ```
 
   <details>
@@ -4406,18 +4406,18 @@ SFTP и SCP задают файловый обмен с собственными
           []char:
               key := "AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
               line := "example.test ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIAECAwQFBgcICQoLDA0ODxAREhMUFRYXGBkaGxwdHh8g"
-          Standard\assert(net\ssh\libssh2\init(0) = 0)
-          session :@net\ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
+          Standard\assert(net.ssh\libssh2\init(0) = 0)
+          session :@net.ssh\libssh2\LIBSSH2_SESSION SshNative\createSession()
           Standard\assert(session != 0)
-          hosts :@net\ssh\libssh2\LIBSSH2_KNOWNHOSTS net\ssh\libssh2\knownhost_init(session)
+          hosts :@net.ssh\libssh2\LIBSSH2_KNOWNHOSTS net.ssh\libssh2\knownhost_init(session)
           Standard\assert(hosts != 0)
-          Standard\assert(net\ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
+          Standard\assert(net.ssh\libssh2\knownhost_readline(hosts @line[0] Standard\strlen(@line[0]) SshNative\LIBSSH2_KNOWNHOST_FILE_OPENSSH()) = 0)
           flags :int (SshNative\LIBSSH2_KNOWNHOST_TYPE_PLAIN() | SshNative\LIBSSH2_KNOWNHOST_KEYENC_BASE64() | SshNative\LIBSSH2_KNOWNHOST_KEY_ED25519())
-          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
-          Standard\assert(net\ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
-          net\ssh\libssh2\knownhost_free(hosts)
-          Standard\assert(net\ssh\libssh2\session_free(session) = 0)
-          net\ssh\libssh2\exit()
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "example.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_MATCH())
+          Standard\assert(net.ssh\libssh2\knownhost_check(hosts "other.test" @key[0] Standard\strlen(@key[0]) flags 0) = SshNative\LIBSSH2_KNOWNHOST_CHECK_NOTFOUND())
+          net.ssh\libssh2\knownhost_free(hosts)
+          Standard\assert(net.ssh\libssh2\session_free(session) = 0)
+          net.ssh\libssh2\exit()
           Standard\puts("known_hosts: example.test matches; other.test absent")
           return: 0
   ```
@@ -4426,14 +4426,14 @@ SFTP и SCP задают файловый обмен с собственными
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_ssh_known_host.lm3&lang=ru&ref=main#line-1)
 
-- [`net\ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30085)
+- [`net.ssh\poll`](../../docs/core_catalog/bindings/net.lm2#L30085)
 
   libssh2_poll
 
   **Форма вызова [`libssh2_poll`](../../docs/core_catalog/bindings/net.lm2#L30085):**
 
   ```lm2
-  net\ssh\libssh2\poll(input_fds input_nfds input_timeout)
+  net.ssh\libssh2\poll(input_fds input_nfds input_timeout)
   ```
 
   <details>
@@ -4453,12 +4453,12 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682)
+- [`net.ssh\sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682)
 
   **Форма вызова [`libssh2_sign_sk`](../../docs/core_catalog/bindings/net.lm2#L30682):**
 
   ```lm2
-  net\ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
+  net.ssh\libssh2\sign_sk(input_session input_sig input_sig_len input_data input_data_len input_abstract)
   ```
 
   **Реализация C:** [userauth.c:903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fuserauth.c&lang=ru#line-903)
@@ -4471,7 +4471,7 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30403)
+- [`net.ssh\trace`](../../docs/core_catalog/bindings/net.lm2#L30403)
 
   примечание примечание примечание libssh2_trace() не имеет function в сборках, которые не построены с включенной отладкой
 
@@ -4498,7 +4498,7 @@ SFTP и SCP задают файловый обмен с собственными
   **Форма вызова [`libssh2_trace`](../../docs/core_catalog/bindings/net.lm2#L30403):**
 
   ```lm2
-  net\ssh\libssh2\trace(input_session input_bitmask)
+  net.ssh\libssh2\trace(input_session input_bitmask)
   ```
 
   **Реализация C — варианты исходников:** [misc.c:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-521) · [misc.c:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-603)
@@ -4511,12 +4511,12 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600)
+- [`net.ssh\trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600)
 
   **Форма вызова [`libssh2_trace_sethandler`](../../docs/core_catalog/bindings/net.lm2#L30600):**
 
   ```lm2
-  net\ssh\libssh2\trace_sethandler(input_session input_context input_callback)
+  net.ssh\libssh2\trace_sethandler(input_session input_context input_callback)
   ```
 
   **Реализация C — варианты исходников:** [misc.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-528) · [misc.c:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibssh2%2Fsrc%2Fmisc.c&lang=ru#line-611)
@@ -4529,12 +4529,12 @@ SFTP и SCP задают файловый обмен с собственными
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29553)
+- [`net.ssh\version`](../../docs/core_catalog/bindings/net.lm2#L29553)
 
   **Форма вызова [`libssh2_version`](../../docs/core_catalog/bindings/net.lm2#L29553):**
 
   ```lm2
-  net\ssh\libssh2\version(input_req_version_num)
+  net.ssh\libssh2\version(input_req_version_num)
   ```
 
   <a id="worked-capi_9de08b4af9d25c94"></a>
@@ -4543,7 +4543,7 @@ SFTP и SCP задают файловый обмен с собственными
   Сохраним адрес, возвращённый `version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\ssh\libssh2\version(req_version_num)
+  const: address :@char net.ssh\libssh2\version(req_version_num)
   hasAddress :int (address != 0)
   ```
 

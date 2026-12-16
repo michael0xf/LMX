@@ -10,11 +10,11 @@
 ```lm2
 MissingFileHandlers:
     const: filename :@char
-    const: handlers :@image\scene\fast_obj\fastObjCallbacks
+    const: handlers :@image.scene\fast_obj\fastObjCallbacks
     context :@
-    return: @image\scene\fast_obj\fastObjMesh
+    return: @image.scene\fast_obj\fastObjMesh
     run:
-        return: image\scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
+        return: image.scene\fast_obj\fast_obj_read_with_callbacks(filename handlers context)
 ```
 
 Загрузчик возвращает пустой указатель ещё до открытия файла. Для чтения модели нужна таблица функций.
@@ -55,10 +55,10 @@ void fast_obj_destroy ( fastObjMesh * mesh )
 **Форма вызова [`fast_obj_destroy`](../image.lm2#L71599):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_destroy(input_mesh)
+image.scene\fast_obj\fast_obj_destroy(input_mesh)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [Адаптер LMX: image.lm2:71595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
+**Реализация в заголовке:** [fast_obj.h:1378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1378) · [LMX adapter: image.lm2:71595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
 
 Источник: [fast_obj.h:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-177) · [LMX adapter: image.lm2:71595](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71595)
 
@@ -85,7 +85,7 @@ fastObjMesh * fast_obj_read ( const char * path )
 **Форма вызова [`fast_obj_read`](../image.lm2#L71575):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read(input_path)
+image.scene\fast_obj\fast_obj_read(input_path)
 ```
 
 <a id="worked-capi_41fe1c6e5be4d9fe"></a>
@@ -94,13 +94,13 @@ image\scene\fast_obj\fast_obj_read(input_path)
 Сохраним адрес, возвращённый `fast_obj_read`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj\fast_obj_read(path)
+address :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj\fast_obj_read(path)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411) · [Адаптер LMX: image.lm2:71570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71570)
+**Реализация в заголовке:** [fast_obj.h:1411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1411) · [LMX adapter: image.lm2:71570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71570)
 
 Источник: [fast_obj.h:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-175) · [LMX adapter: image.lm2:71570](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71570)
 
@@ -123,11 +123,11 @@ FastObjTriangle:
         Standard\assert(file != 0)
         Standard\assert(Standard\fwrite(@obj[0], 1, Standard\strlen(@obj[0]), file) = Standard\strlen(@obj[0]))
         Standard\assert(Standard\fclose(file) = 0)
-        mesh :@image\scene\fast_obj\fastObjMesh image\scene\fast_obj_read("triangle.obj")
+        mesh :@image.scene\fast_obj\fastObjMesh image.scene\fast_obj_read("triangle.obj")
         Standard\assert(mesh != 0 && mesh\face_count = 1 && mesh\face_vertices[0] = 3)
         Standard\assert(mesh\indices[0]\p = 1 && mesh\indices[1]\p = 2 && mesh\indices[2]\p = 3)
         Standard\assert(mesh\positions[6] = 2 && mesh\positions[10] = 3)
-        image\scene\fast_obj_destroy(mesh)
+        image.scene\fast_obj_destroy(mesh)
         Standard\assert(Standard\remove("triangle.obj") = 0)
         Standard\puts("triangle: 3 vertices, 1 face")
         return: 0
@@ -160,10 +160,10 @@ fastObjMesh * fast_obj_read_with_callbacks ( const char * path , const fastObjCa
 **Форма вызова [`fast_obj_read_with_callbacks`](../image.lm2#L71590):**
 
 ```lm2
-image\scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
+image.scene\fast_obj\fast_obj_read_with_callbacks(input_path input_callbacks input_user_data)
 ```
 
-**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [Адаптер LMX: image.lm2:71580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
+**Реализация в заголовке:** [fast_obj.h:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-1423) · [LMX adapter: image.lm2:71580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
 
 Источник: [fast_obj.h:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffast_obj%2Ffast_obj.h&lang=ru#line-176) · [LMX adapter: image.lm2:71580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-71580)
 

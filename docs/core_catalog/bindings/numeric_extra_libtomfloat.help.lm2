@@ -34,8 +34,8 @@ C99Help_numeric_extra_libtomfloat:
     ---
     Fixture:
         entry :[]char "capi_48095c3c0ba9665c"
-        adapter :[]char "number\\real\\mpf_cmp"
-        call :[]char "number\\real\\mpf_cmp"
+        adapter :[]char "number.real\\mpf_cmp"
+        call :[]char "number.real\\mpf_cmp"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "a"
@@ -46,10 +46,10 @@ C99Help_numeric_extra_libtomfloat:
     ---
     Examples:
         usage:
-            @number\real\libtomfloat\mp_float: a b
+            @number.real\libtomfloat\mp_float: a b
             return: int
             run:
-                return: number\real\mpf_cmp(a b)
+                return: number.real\mpf_cmp(a b)
     ---
     Tests:
         file :[]char "numeric_extra_libtomfloat.help.lm2"
@@ -59,10 +59,10 @@ C99Help_numeric_extra_libtomfloat:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Compare normalized finite mp_float values 1 and 2 at the same precision."
         behavior:
-            @number\real\libtomfloat\mp_float: a b
+            @number.real\libtomfloat\mp_float: a b
             return: int
             check:
-                @number\real\libtomfloat\mp_float:
+                @number.real\libtomfloat\mp_float:
                     input00_00 := a
                     input00_01 := b
                 actual00 :int C99Help_numeric_extra_libtomfloat\Examples\usage\run(input00_00 input00_01)

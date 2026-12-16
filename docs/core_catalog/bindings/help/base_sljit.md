@@ -9,10 +9,10 @@ Create an SLJIT compiler and check that its pointer is valid. Read its error cod
 
 ```lm2
 ReadyToCompile:
-    compiler :@code\jit\sljit\struct_sljit_compiler
+    compiler :@code.jit\sljit\struct_sljit_compiler
     return: int
     run:
-        status :code\jit\sljit\sljit_s32 code\jit\sljit\sljit_get_compiler_error(compiler)
+        status :code.jit\sljit\sljit_s32 code.jit\sljit\sljit_get_compiler_error(compiler)
         return: status = 0
 ```
 
@@ -61,7 +61,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_alloc_memory ( struct sljit_compiler * com
 **Call shape [`sljit_alloc_memory`](../code.lm2#L926):**
 
 ```lm2
-code\jit\sljit\sljit_alloc_memory(input_compiler input_size)
+code.jit\sljit\sljit_alloc_memory(input_compiler input_size)
 ```
 
 <details>
@@ -102,7 +102,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_stack * SLJIT_FUNC sljit_allocate_stack ( 
 **Call shape [`sljit_allocate_stack`](../code.lm2#L1819):**
 
 ```lm2
-code\jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
+code.jit\sljit\sljit_allocate_stack(input_start_size input_max_size input_allocator_data)
 ```
 
 <details>
@@ -143,7 +143,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_cmp_info ( sljit_s32 type )
 **Call shape [`sljit_cmp_info`](../code.lm2#L2183):**
 
 ```lm2
-code\jit\sljit\sljit_cmp_info(input_type)
+code.jit\sljit\sljit_cmp_info(input_type)
 ```
 
 <details>
@@ -198,7 +198,7 @@ static SLJIT_INLINE void * sljit_compiler_get_allocator_data ( struct sljit_comp
 **Call shape [`sljit_compiler_get_allocator_data`](../code.lm2#L1951):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
+code.jit\sljit\sljit_compiler_get_allocator_data(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-702) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
@@ -228,7 +228,7 @@ static SLJIT_INLINE void * sljit_compiler_get_user_data ( struct sljit_compiler 
 **Call shape [`sljit_compiler_get_user_data`](../code.lm2#L1956):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_get_user_data(input_compiler)
+code.jit\sljit\sljit_compiler_get_user_data(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-705) · [LMX adapter: code.lm2:1945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1945)
@@ -259,7 +259,7 @@ static SLJIT_INLINE void sljit_compiler_set_user_data ( struct sljit_compiler * 
 **Call shape [`sljit_compiler_set_user_data`](../code.lm2#L854):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
+code.jit\sljit\sljit_compiler_set_user_data(input_compiler input_user_data)
 ```
 
 **Implementation in header:** [sljitLir.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-704) · [LMX adapter: code.lm2:847](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-847)
@@ -292,7 +292,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_compiler_verbose ( struct sljit_compiler * c
 **Call shape [`sljit_compiler_verbose`](../code.lm2#L867):**
 
 ```lm2
-code\jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
+code.jit\sljit\sljit_compiler_verbose(input_compiler input_verbose)
 ```
 
 **C implementation:** [sljitLir.c:1168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-1168)
@@ -324,7 +324,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_create_compiler ( void * 
 **Call shape [`sljit_create_compiler`](../code.lm2#L1898):**
 
 ```lm2
-code\jit\sljit\sljit_create_compiler(input_allocator_data)
+code.jit\sljit\sljit_create_compiler(input_allocator_data)
 ```
 
 <details>
@@ -353,17 +353,17 @@ include: "../bindings/extensions/base_sljit.lm2"
 MoreSystemsSljitSum:
     return: int
     run:
-        compiler :@code\jit\sljit\struct_sljit_compiler code\jit\sljit\sljit_create_compiler(0)
+        compiler :@code.jit\sljit\struct_sljit_compiler code.jit\sljit\sljit_create_compiler(0)
         Standard\assert(compiler != 0)
-        Standard\assert(code\jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
-        Standard\assert(code\jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
-        Standard\assert(code\jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
-        machineCode :@ code\jit\sljit\sljit_generate_code(compiler 0 0)
+        Standard\assert(code.jit\sljit\sljit_emit_enter(compiler 0 SljitNative\MORE_SYSTEMS_SUM_SIGNATURE() 1 2 0) = SljitNative\SLJIT_SUCCESS())
+        Standard\assert(code.jit\sljit\sljit_emit_op2(compiler SljitNative\SLJIT_ADD() SljitNative\SLJIT_R0() 0 SljitNative\SLJIT_S0() 0 SljitNative\SLJIT_S1() 0) = SljitNative\SLJIT_SUCCESS())
+        Standard\assert(code.jit\sljit\sljit_emit_return(compiler SljitNative\SLJIT_MOV() SljitNative\SLJIT_R0() 0) = SljitNative\SLJIT_SUCCESS())
+        machineCode :@ code.jit\sljit\sljit_generate_code(compiler 0 0)
         Standard\assert(machineCode != 0)
-        code\jit\sljit\sljit_free_compiler(compiler)
+        code.jit\sljit\sljit_free_compiler(compiler)
         Standard\assert(SljitNative\callSum(machineCode 20 22) = 42)
         Standard\assert(SljitNative\callSum(machineCode, -3, 4) = 1)
-        code\jit\sljit\sljit_free_code(machineCode 0)
+        code.jit\sljit\sljit_free_code(machineCode 0)
         Standard\puts("JIT sums: 20 + 22 = 42; -3 + 4 = 1")
         return: 0
 ```
@@ -398,7 +398,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_compiler * sljit_deserialize_compiler ( sl
 **Call shape [`sljit_deserialize_compiler`](../code.lm2#L842):**
 
 ```lm2
-code\jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
+code.jit\sljit\sljit_deserialize_compiler(input_buffer input_size input_options input_allocator_data)
 ```
 
 <details>
@@ -457,7 +457,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_aligned_label ( struct 
 **Call shape [`sljit_emit_aligned_label`](../code.lm2#L991):**
 
 ```lm2
-code\jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
+code.jit\sljit\sljit_emit_aligned_label(input_compiler input_alignment input_buffers)
 ```
 
 <details>
@@ -541,7 +541,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_load ( struct sljit_compile
 **Call shape [`sljit_emit_atomic_load`](../code.lm2#L1055):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
+code.jit\sljit\sljit_emit_atomic_load(input_compiler input_op input_dst_reg input_mem_reg)
 ```
 
 <details>
@@ -613,7 +613,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_atomic_store ( struct sljit_compil
 **Call shape [`sljit_emit_atomic_store`](../code.lm2#L1148):**
 
 ```lm2
-code\jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
+code.jit\sljit\sljit_emit_atomic_store(input_compiler input_op input_src_reg input_mem_reg input_temp_reg)
 ```
 
 <details>
@@ -680,7 +680,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_call ( struct sljit_comp
 **Call shape [`sljit_emit_call`](../code.lm2#L1037):**
 
 ```lm2
-code\jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
+code.jit\sljit\sljit_emit_call(input_compiler input_type input_arg_types)
 ```
 
 <details>
@@ -740,7 +740,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_cmp ( struct sljit_compi
 **Call shape [`sljit_emit_cmp`](../code.lm2#L1574):**
 
 ```lm2
-code\jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_cmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -783,7 +783,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_const * sljit_emit_const ( struct sljit_co
 **Call shape [`sljit_emit_const`](../code.lm2#L1695):**
 
 ```lm2
-code\jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
+code.jit\sljit\sljit_emit_const(input_compiler input_op input_dst input_dstw input_init_value)
 ```
 
 <details>
@@ -847,7 +847,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_enter ( struct sljit_compiler * co
 **Call shape [`sljit_emit_enter`](../code.lm2#L1181):**
 
 ```lm2
-code\jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
+code.jit\sljit\sljit_emit_enter(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 <details>
@@ -899,7 +899,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_fcmp ( struct sljit_comp
 **Call shape [`sljit_emit_fcmp`](../code.lm2#L1588):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_fcmp(input_compiler input_type input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -943,7 +943,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fcopy ( struct sljit_compiler * co
 **Call shape [`sljit_emit_fcopy`](../code.lm2#L1069):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
+code.jit\sljit\sljit_emit_fcopy(input_compiler input_op input_freg input_reg)
 ```
 
 <a id="worked-capi_57c4dfc0095f6ae5"></a>
@@ -953,13 +953,13 @@ Collect the inputs of `sljit_emit_fcopy` in one method description.
 
 ```lm2
 ReadSljitEmitFcopy:
-    compiler :@code\jit\sljit\struct_sljit_compiler
-    op :code\jit\sljit\sljit_s32
-    freg :code\jit\sljit\sljit_s32
-    reg :code\jit\sljit\sljit_s32
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    compiler :@code.jit\sljit\struct_sljit_compiler
+    op :code.jit\sljit\sljit_s32
+    freg :code.jit\sljit\sljit_s32
+    reg :code.jit\sljit\sljit_s32
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
-        return: code\jit\sljit\sljit_emit_fcopy(compiler op freg reg)
+        return: code.jit\sljit\sljit_emit_fcopy(compiler op freg reg)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
@@ -1024,7 +1024,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem ( struct sljit_compiler * com
 **Call shape [`sljit_emit_fmem`](../code.lm2#L1269):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
+code.jit\sljit\sljit_emit_fmem(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 <details>
@@ -1084,7 +1084,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fmem_update ( struct sljit_compile
 **Call shape [`sljit_emit_fmem_update`](../code.lm2#L1279):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
+code.jit\sljit\sljit_emit_fmem_update(input_compiler input_type input_freg input_mem input_memw)
 ```
 
 <details>
@@ -1134,7 +1134,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop1 ( struct sljit_compiler * com
 **Call shape [`sljit_emit_fop1`](../code.lm2#L1520):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
+code.jit\sljit\sljit_emit_fop1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 <details>
@@ -1187,7 +1187,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2 ( struct sljit_compiler * com
 **Call shape [`sljit_emit_fop2`](../code.lm2#L1637):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_fop2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -1239,7 +1239,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fop2r ( struct sljit_compiler * co
 **Call shape [`sljit_emit_fop2r`](../code.lm2#L1090):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_fop2r(input_compiler input_op input_dst_freg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 **C implementation — source variants:** [sljitLir.c:3552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3552) · [sljitNativeLOONGARCH_64.c:2650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeLOONGARCH_64.c&lang=en#line-2650) · [sljitNativeS390X.c:3590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeS390X.c&lang=en#line-3590) · [sljitNativeX86_common.c:3525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitNativeX86_common.c&lang=en#line-3525)
@@ -1276,7 +1276,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fselect ( struct sljit_compiler * 
 **Call shape [`sljit_emit_fselect`](../code.lm2#L1387):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
+code.jit\sljit\sljit_emit_fselect(input_compiler input_type input_dst_freg input_src1 input_src1w input_src2_freg)
 ```
 
 <details>
@@ -1340,7 +1340,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset32 ( struct sljit_compiler * c
 **Call shape [`sljit_emit_fset32`](../code.lm2#L1006):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
+code.jit\sljit\sljit_emit_fset32(input_compiler input_freg input_value)
 ```
 
 <details>
@@ -1387,7 +1387,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_fset64 ( struct sljit_compiler * c
 **Call shape [`sljit_emit_fset64`](../code.lm2#L1020):**
 
 ```lm2
-code\jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
+code.jit\sljit\sljit_emit_fset64(input_compiler input_freg input_value)
 ```
 
 <details>
@@ -1441,7 +1441,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_icall ( struct sljit_compiler * co
 **Call shape [`sljit_emit_icall`](../code.lm2#L1253):**
 
 ```lm2
-code\jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
+code.jit\sljit\sljit_emit_icall(input_compiler input_type input_arg_types input_src input_srcw)
 ```
 
 <details>
@@ -1499,7 +1499,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_ijump ( struct sljit_compiler * co
 **Call shape [`sljit_emit_ijump`](../code.lm2#L1480):**
 
 ```lm2
-code\jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
+code.jit\sljit\sljit_emit_ijump(input_compiler input_type input_src input_srcw)
 ```
 
 <details>
@@ -1553,7 +1553,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_jump ( struct sljit_comp
 **Call shape [`sljit_emit_jump`](../code.lm2#L939):**
 
 ```lm2
-code\jit\sljit\sljit_emit_jump(input_compiler input_type)
+code.jit\sljit\sljit_emit_jump(input_compiler input_type)
 ```
 
 <details>
@@ -1606,7 +1606,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_label * sljit_emit_label ( struct sljit_co
 **Call shape [`sljit_emit_label`](../code.lm2#L1966):**
 
 ```lm2
-code\jit\sljit\sljit_emit_label(input_compiler)
+code.jit\sljit\sljit_emit_label(input_compiler)
 ```
 
 <a id="worked-capi_d88ccb833f6ff19b"></a>
@@ -1615,7 +1615,7 @@ code\jit\sljit\sljit_emit_label(input_compiler)
 Save the address returned by `sljit_emit_label` and check it before accessing the data.
 
 ```lm2
-address :@code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label code\jit\sljit\sljit_emit_label(compiler)
+address :@code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_struct_sljit_label code.jit\sljit\sljit_emit_label(compiler)
 hasAddress :int (address != 0)
 ```
 
@@ -1668,7 +1668,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem ( struct sljit_compiler * comp
 **Call shape [`sljit_emit_mem`](../code.lm2#L1295):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
+code.jit\sljit\sljit_emit_mem(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 <details>
@@ -1751,7 +1751,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_mem_update ( struct sljit_compiler
 **Call shape [`sljit_emit_mem_update`](../code.lm2#L1307):**
 
 ```lm2
-code\jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
+code.jit\sljit\sljit_emit_mem_update(input_compiler input_type input_reg input_mem input_memw)
 ```
 
 <details>
@@ -1805,7 +1805,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op0 ( struct sljit_compiler * comp
 **Call shape [`sljit_emit_op0`](../code.lm2#L911):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op0(input_compiler input_op)
+code.jit\sljit\sljit_emit_op0(input_compiler input_op)
 ```
 
 <a id="worked-capi_3d0c4359f8810532"></a>
@@ -1815,11 +1815,11 @@ Collect the inputs of `sljit_emit_op0` in one method description.
 
 ```lm2
 ReadSljitEmitOp0:
-    compiler :@code\jit\sljit\struct_sljit_compiler
-    op :code\jit\sljit\sljit_s32
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    compiler :@code.jit\sljit\struct_sljit_compiler
+    op :code.jit\sljit\sljit_s32
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
-        return: code\jit\sljit\sljit_emit_op0(compiler op)
+        return: code.jit\sljit\sljit_emit_op0(compiler op)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
@@ -1872,7 +1872,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op1 ( struct sljit_compiler * comp
 **Call shape [`sljit_emit_op1`](../code.lm2#L1533):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
+code.jit\sljit\sljit_emit_op1(input_compiler input_op input_dst input_dstw input_src input_srcw)
 ```
 
 <details>
@@ -1936,7 +1936,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2 ( struct sljit_compiler * comp
 **Call shape [`sljit_emit_op2`](../code.lm2#L1651):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_op2(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -1990,7 +1990,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2_shift ( struct sljit_compiler 
 **Call shape [`sljit_emit_op2_shift`](../code.lm2#L1613):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
+code.jit\sljit\sljit_emit_op2_shift(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w input_shift_arg)
 ```
 
 <details>
@@ -2052,7 +2052,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op2cmpz ( struct sljit_c
 **Call shape [`sljit_emit_op2cmpz`](../code.lm2#L1677):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_op2cmpz(input_compiler input_op input_dst input_dstw input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -2104,7 +2104,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2r ( struct sljit_compiler * com
 **Call shape [`sljit_emit_op2r`](../code.lm2#L1110):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_op2r(input_compiler input_op input_dst_reg input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -2155,7 +2155,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op2u ( struct sljit_compiler * com
 **Call shape [`sljit_emit_op2u`](../code.lm2#L1552):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
+code.jit\sljit\sljit_emit_op2u(input_compiler input_op input_src1 input_src1w input_src2 input_src2w)
 ```
 
 <details>
@@ -2204,7 +2204,7 @@ SLJIT_API_FUNC_ATTRIBUTE struct sljit_jump * sljit_emit_op_addr ( struct sljit_c
 **Call shape [`sljit_emit_op_addr`](../code.lm2#L1439):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
+code.jit\sljit\sljit_emit_op_addr(input_compiler input_op input_dst input_dstw)
 ```
 
 <details>
@@ -2252,7 +2252,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_custom ( struct sljit_compiler 
 **Call shape [`sljit_emit_op_custom`](../code.lm2#L883):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
+code.jit\sljit\sljit_emit_op_custom(input_compiler input_instruction input_size)
 ```
 
 <details>
@@ -2312,7 +2312,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_dst ( struct sljit_compiler * c
 **Call shape [`sljit_emit_op_dst`](../code.lm2#L1424):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
+code.jit\sljit\sljit_emit_op_dst(input_compiler input_op input_dst input_dstw)
 ```
 
 <details>
@@ -2362,7 +2362,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_flags ( struct sljit_compiler *
 **Call shape [`sljit_emit_op_flags`](../code.lm2#L1500):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
+code.jit\sljit\sljit_emit_op_flags(input_compiler input_op input_dst input_dstw input_type)
 ```
 
 <details>
@@ -2424,7 +2424,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_op_src ( struct sljit_compiler * c
 **Call shape [`sljit_emit_op_src`](../code.lm2#L1456):**
 
 ```lm2
-code\jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
+code.jit\sljit\sljit_emit_op_src(input_compiler input_op input_src input_srcw)
 ```
 
 <details>
@@ -2482,7 +2482,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return ( struct sljit_compiler * c
 **Call shape [`sljit_emit_return`](../code.lm2#L1464):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
+code.jit\sljit\sljit_emit_return(input_compiler input_op input_src input_srcw)
 ```
 
 **C implementation:** [sljitLir.c:3533](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3533)
@@ -2516,7 +2516,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_to ( struct sljit_compiler 
 **Call shape [`sljit_emit_return_to`](../code.lm2#L1713):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
+code.jit\sljit\sljit_emit_return_to(input_compiler input_src input_srcw)
 ```
 
 <details>
@@ -2563,7 +2563,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_return_void ( struct sljit_compile
 **Call shape [`sljit_emit_return_void`](../code.lm2#L1923):**
 
 ```lm2
-code\jit\sljit\sljit_emit_return_void(input_compiler)
+code.jit\sljit\sljit_emit_return_void(input_compiler)
 ```
 
 <details>
@@ -2615,7 +2615,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_select ( struct sljit_compiler * c
 **Call shape [`sljit_emit_select`](../code.lm2#L1407):**
 
 ```lm2
-code\jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
+code.jit\sljit\sljit_emit_select(input_compiler input_type input_dst_reg input_src1 input_src1w input_src2_reg)
 ```
 
 <details>
@@ -2703,7 +2703,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_shift_into ( struct sljit_compiler
 **Call shape [`sljit_emit_shift_into`](../code.lm2#L1130):**
 
 ```lm2
-code\jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
+code.jit\sljit\sljit_emit_shift_into(input_compiler input_op input_dst_reg input_src1_reg input_src2_reg input_src3 input_src3w)
 ```
 
 <details>
@@ -2753,7 +2753,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_extend ( struct sljit_compile
 **Call shape [`sljit_emit_simd_extend`](../code.lm2#L1340):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
+code.jit\sljit\sljit_emit_simd_extend(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 <details>
@@ -2820,7 +2820,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_mov ( struct sljit_compi
 **Call shape [`sljit_emit_simd_lane_mov`](../code.lm2#L1232):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
+code.jit\sljit\sljit_emit_simd_lane_mov(input_compiler input_type input_vreg input_lane_index input_srcdst input_srcdstw)
 ```
 
 <details>
@@ -2895,7 +2895,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_lane_replicate ( struct sljit
 **Call shape [`sljit_emit_simd_lane_replicate`](../code.lm2#L1163):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
+code.jit\sljit\sljit_emit_simd_lane_replicate(input_compiler input_type input_vreg input_src input_src_lane_index)
 ```
 
 <details>
@@ -2960,7 +2960,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_mov ( struct sljit_compiler *
 **Call shape [`sljit_emit_simd_mov`](../code.lm2#L1366):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
+code.jit\sljit\sljit_emit_simd_mov(input_compiler input_type input_vreg input_srcdst input_srcdstw)
 ```
 
 <a id="worked-capi_fe406532e63186fd"></a>
@@ -2970,14 +2970,14 @@ Collect the inputs of `sljit_emit_simd_mov` in one method description.
 
 ```lm2
 ReadSljitEmitSimdMov:
-    compiler :@code\jit\sljit\struct_sljit_compiler
-    givenType :code\jit\sljit\sljit_s32
-    vreg :code\jit\sljit\sljit_s32
-    srcdst :code\jit\sljit\sljit_s32
-    srcdstw :code\jit\sljit\sljit_sw
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    compiler :@code.jit\sljit\struct_sljit_compiler
+    givenType :code.jit\sljit\sljit_s32
+    vreg :code.jit\sljit\sljit_s32
+    srcdst :code.jit\sljit\sljit_s32
+    srcdstw :code.jit\sljit\sljit_sw
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
-        return: code\jit\sljit\sljit_emit_simd_mov(compiler givenType vreg srcdst srcdstw)
+        return: code.jit\sljit\sljit_emit_simd_mov(compiler givenType vreg srcdst srcdstw)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
@@ -3049,7 +3049,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_op2 ( struct sljit_compiler *
 **Call shape [`sljit_emit_simd_op2`](../code.lm2#L1214):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
+code.jit\sljit\sljit_emit_simd_op2(input_compiler input_type input_dst_vreg input_src1_vreg input_src2 input_src2w)
 ```
 
 <details>
@@ -3115,7 +3115,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_replicate ( struct sljit_comp
 **Call shape [`sljit_emit_simd_replicate`](../code.lm2#L1350):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
+code.jit\sljit\sljit_emit_simd_replicate(input_compiler input_type input_vreg input_src input_srcw)
 ```
 
 <details>
@@ -3183,7 +3183,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_emit_simd_sign ( struct sljit_compiler 
 **Call shape [`sljit_emit_simd_sign`](../code.lm2#L1323):**
 
 ```lm2
-code\jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
+code.jit\sljit\sljit_emit_simd_sign(input_compiler input_type input_vreg input_dst input_dstw)
 ```
 
 <details>
@@ -3244,7 +3244,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_code ( void * code , void * exec_alloca
 **Call shape [`sljit_free_code`](../code.lm2#L1909):**
 
 ```lm2
-code\jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
+code.jit\sljit\sljit_free_code(input_code input_exec_allocator_data)
 ```
 
 **C implementation:** [sljitLir.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-624)
@@ -3276,7 +3276,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_compiler ( struct sljit_compiler * comp
 **Call shape [`sljit_free_compiler`](../code.lm2#L1933):**
 
 ```lm2
-code\jit\sljit\sljit_free_compiler(input_compiler)
+code.jit\sljit\sljit_free_compiler(input_compiler)
 ```
 
 **C implementation:** [sljitLir.c:591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-591)
@@ -3307,7 +3307,7 @@ SLJIT_API_FUNC_ATTRIBUTE void SLJIT_FUNC sljit_free_stack ( struct sljit_stack *
 **Call shape [`sljit_free_stack`](../code.lm2#L1769):**
 
 ```lm2
-code\jit\sljit\sljit_free_stack(input_stack input_allocator_data)
+code.jit\sljit\sljit_free_stack(input_stack input_allocator_data)
 ```
 
 **C implementation — source variants:** [sljitUtils.c:220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-220) · [sljitUtils.c:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-245) · [sljitUtils.c:255](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitUtils.c&lang=en#line-255)
@@ -3337,7 +3337,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_free_unused_memory_exec ( void )
 **Call shape [`sljit_free_unused_memory_exec`](../code.lm2#L1875):**
 
 ```lm2
-code\jit\sljit\sljit_free_unused_memory_exec()
+code.jit\sljit\sljit_free_unused_memory_exec()
 ```
 
 **C implementation — source variants:** [sljitExecAllocatorCore.c:297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitExecAllocatorCore.c&lang=en#line-297) · [sljitWXExecAllocatorPosix.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorPosix.c&lang=en#line-141) · [sljitWXExecAllocatorWindows.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2Fallocator_src%2FsljitWXExecAllocatorWindows.c&lang=en#line-99)
@@ -3371,7 +3371,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_generate_code ( struct sljit_compiler * co
 **Call shape [`sljit_generate_code`](../code.lm2#L955):**
 
 ```lm2
-code\jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
+code.jit\sljit\sljit_generate_code(input_compiler input_options input_exec_allocator_data)
 ```
 
 <details>
@@ -3426,7 +3426,7 @@ static SLJIT_INLINE sljit_s32 sljit_get_compiler_error ( struct sljit_compiler *
 **Call shape [`sljit_get_compiler_error`](../code.lm2#L2008):**
 
 ```lm2
-code\jit\sljit\sljit_get_compiler_error(input_compiler)
+code.jit\sljit\sljit_get_compiler_error(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-680) · [LMX adapter: code.lm2:2000](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2000)
@@ -3456,7 +3456,7 @@ static SLJIT_INLINE sljit_uw sljit_get_const_addr ( struct sljit_const * const_ 
 **Call shape [`sljit_get_const_addr`](../code.lm2#L2053):**
 
 ```lm2
-code\jit\sljit\sljit_get_const_addr(input_const_)
+code.jit\sljit\sljit_get_const_addr(input_const_)
 ```
 
 **Implementation in header:** [sljitLir.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2488) · [LMX adapter: code.lm2:2047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2047)
@@ -3488,7 +3488,7 @@ static SLJIT_INLINE sljit_sw sljit_get_executable_offset ( struct sljit_compiler
 **Call shape [`sljit_get_executable_offset`](../code.lm2#L2021):**
 
 ```lm2
-code\jit\sljit\sljit_get_executable_offset(input_compiler)
+code.jit\sljit\sljit_get_executable_offset(input_compiler)
 ```
 
 <details>
@@ -3525,7 +3525,7 @@ static SLJIT_INLINE struct sljit_const * sljit_get_first_const ( struct sljit_co
 **Call shape [`sljit_get_first_const`](../code.lm2#L1975):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_const(input_compiler)
+code.jit\sljit\sljit_get_first_const(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:2579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2579) · [LMX adapter: code.lm2:1970](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1970)
@@ -3555,7 +3555,7 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_first_jump ( struct sljit_comp
 **Call shape [`sljit_get_first_jump`](../code.lm2#L1984):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_jump(input_compiler)
+code.jit\sljit\sljit_get_first_jump(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2578) · [LMX adapter: code.lm2:1979](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1979)
@@ -3587,7 +3587,7 @@ static SLJIT_INLINE struct sljit_label * sljit_get_first_label ( struct sljit_co
 **Call shape [`sljit_get_first_label`](../code.lm2#L1996):**
 
 ```lm2
-code\jit\sljit\sljit_get_first_label(input_compiler)
+code.jit\sljit\sljit_get_first_label(input_compiler)
 ```
 
 **Implementation in header:** [sljitLir.h:2577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2577) · [LMX adapter: code.lm2:1988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-1988)
@@ -3619,7 +3619,7 @@ static SLJIT_INLINE sljit_uw sljit_get_generated_code_size ( struct sljit_compil
 **Call shape [`sljit_get_generated_code_size`](../code.lm2#L2032):**
 
 ```lm2
-code\jit\sljit\sljit_get_generated_code_size(input_compiler)
+code.jit\sljit\sljit_get_generated_code_size(input_compiler)
 ```
 
 <a id="worked-capi_406080f344b99a1e"></a>
@@ -3629,10 +3629,10 @@ Collect the inputs of `sljit_get_generated_code_size` in one method description.
 
 ```lm2
 ReadSljitGetGeneratedCodeSize:
-    compiler :@code\jit\sljit\struct_sljit_compiler
-    return: code\jit\sljit\sljit_uw
+    compiler :@code.jit\sljit\struct_sljit_compiler
+    return: code.jit\sljit\sljit_uw
     run:
-        return: code\jit\sljit\sljit_get_generated_code_size(compiler)
+        return: code.jit\sljit\sljit_get_generated_code_size(compiler)
 ```
 
 Calling `run` yields a `sljit_uw` value that another method of the same input type can receive.
@@ -3673,7 +3673,7 @@ static SLJIT_INLINE sljit_uw sljit_get_jump_addr ( struct sljit_jump * jump )
 **Call shape [`sljit_get_jump_addr`](../code.lm2#L2106):**
 
 ```lm2
-code\jit\sljit\sljit_get_jump_addr(input_jump)
+code.jit\sljit\sljit_get_jump_addr(input_jump)
 ```
 
 **Implementation in header:** [sljitLir.h:2487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2487) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
@@ -3703,7 +3703,7 @@ static SLJIT_INLINE sljit_uw sljit_get_label_abs_addr ( struct sljit_label * lab
 **Call shape [`sljit_get_label_abs_addr`](../code.lm2#L2142):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_abs_addr(input_label)
+code.jit\sljit\sljit_get_label_abs_addr(input_label)
 ```
 
 **Implementation in header — source variants:** [sljitLir.h:2478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2478) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137) · [sljitLir.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2480) · [LMX adapter: code.lm2:2137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2137)
@@ -3735,7 +3735,7 @@ static SLJIT_INLINE sljit_uw sljit_get_label_addr ( struct sljit_label * label )
 **Call shape [`sljit_get_label_addr`](../code.lm2#L2149):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_addr(input_label)
+code.jit\sljit\sljit_get_label_addr(input_label)
 ```
 
 <details>
@@ -3776,7 +3776,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw sljit_get_label_index ( struct sljit_label * l
 **Call shape [`sljit_get_label_index`](../code.lm2#L2133):**
 
 ```lm2
-code\jit\sljit\sljit_get_label_index(input_label)
+code.jit\sljit\sljit_get_label_index(input_label)
 ```
 
 <details>
@@ -3820,7 +3820,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_local_base ( struct sljit_compiler 
 **Call shape [`sljit_get_local_base`](../code.lm2#L1731):**
 
 ```lm2
-code\jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
+code.jit\sljit\sljit_get_local_base(input_compiler input_dst input_dstw input_offset)
 ```
 
 <details>
@@ -3860,7 +3860,7 @@ static SLJIT_INLINE struct sljit_const * sljit_get_next_const ( struct sljit_con
 **Call shape [`sljit_get_next_const`](../code.lm2#L2043):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_const(input_const_)
+code.jit\sljit\sljit_get_next_const(input_const_)
 ```
 
 **Implementation in header:** [sljitLir.h:2583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2583) · [LMX adapter: code.lm2:2037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2037)
@@ -3890,7 +3890,7 @@ static SLJIT_INLINE struct sljit_jump * sljit_get_next_jump ( struct sljit_jump 
 **Call shape [`sljit_get_next_jump`](../code.lm2#L2063):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_jump(input_jump)
+code.jit\sljit\sljit_get_next_jump(input_jump)
 ```
 
 **Implementation in header:** [sljitLir.h:2582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2582) · [LMX adapter: code.lm2:2058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2058)
@@ -3920,7 +3920,7 @@ static SLJIT_INLINE struct sljit_label * sljit_get_next_label ( struct sljit_lab
 **Call shape [`sljit_get_next_label`](../code.lm2#L2121):**
 
 ```lm2
-code\jit\sljit\sljit_get_next_label(input_label)
+code.jit\sljit\sljit_get_next_label(input_label)
 ```
 
 **Implementation in header:** [sljitLir.h:2581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2581) · [LMX adapter: code.lm2:2116](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2116)
@@ -3950,7 +3950,7 @@ SLJIT_API_FUNC_ATTRIBUTE const char * sljit_get_platform_name ( void )
 **Call shape [`sljit_get_platform_name`](../code.lm2#L1885):**
 
 ```lm2
-code\jit\sljit\sljit_get_platform_name()
+code.jit\sljit\sljit_get_platform_name()
 ```
 
 <details>
@@ -3997,7 +3997,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_get_register_index ( sljit_s32 type , s
 **Call shape [`sljit_get_register_index`](../code.lm2#L2171):**
 
 ```lm2
-code\jit\sljit\sljit_get_register_index(input_type input_reg)
+code.jit\sljit\sljit_get_register_index(input_type input_reg)
 ```
 
 <details>
@@ -4058,7 +4058,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_has_cpu_feature ( sljit_s32 feature_typ
 **Call shape [`sljit_has_cpu_feature`](../code.lm2#L2159):**
 
 ```lm2
-code\jit\sljit\sljit_has_cpu_feature(input_feature_type)
+code.jit\sljit\sljit_has_cpu_feature(input_feature_type)
 ```
 
 <a id="worked-capi_fa5718aae5b7d38b"></a>
@@ -4068,10 +4068,10 @@ Collect the inputs of `sljit_has_cpu_feature` in one method description.
 
 ```lm2
 ReadSljitHasCpuFeature:
-    feature_type :code\jit\sljit\sljit_s32
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    feature_type :code.jit\sljit\sljit_s32
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
-        return: code\jit\sljit\sljit_has_cpu_feature(feature_type)
+        return: code.jit\sljit\sljit_has_cpu_feature(feature_type)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
@@ -4117,7 +4117,7 @@ static SLJIT_INLINE struct sljit_label * sljit_jump_get_label ( struct sljit_jum
 **Call shape [`sljit_jump_get_label`](../code.lm2#L2094):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_label(input_jump)
+code.jit\sljit\sljit_jump_get_label(input_jump)
 ```
 
 **Implementation in header:** [sljitLir.h:2601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2601) · [LMX adapter: code.lm2:2089](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2089)
@@ -4147,7 +4147,7 @@ static SLJIT_INLINE sljit_uw sljit_jump_get_target ( struct sljit_jump * jump )
 **Call shape [`sljit_jump_get_target`](../code.lm2#L2111):**
 
 ```lm2
-code\jit\sljit\sljit_jump_get_target(input_jump)
+code.jit\sljit\sljit_jump_get_target(input_jump)
 ```
 
 **Implementation in header:** [sljitLir.h:2603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.h&lang=en#line-2603) · [LMX adapter: code.lm2:2098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcode.lm2&lang=en#line-2098)
@@ -4179,7 +4179,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_label ( struct sljit_jump * ju
 **Call shape [`sljit_jump_has_label`](../code.lm2#L2075):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_label(input_jump)
+code.jit\sljit\sljit_jump_has_label(input_jump)
 ```
 
 **C implementation:** [sljitSerialize.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-35)
@@ -4209,7 +4209,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_has_target ( struct sljit_jump * j
 **Call shape [`sljit_jump_has_target`](../code.lm2#L2080):**
 
 ```lm2
-code\jit\sljit\sljit_jump_has_target(input_jump)
+code.jit\sljit\sljit_jump_has_target(input_jump)
 ```
 
 **C implementation:** [sljitSerialize.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitSerialize.c&lang=en#line-40)
@@ -4239,7 +4239,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_jump_is_mov_addr ( struct sljit_jump * 
 **Call shape [`sljit_jump_is_mov_addr`](../code.lm2#L2085):**
 
 ```lm2
-code\jit\sljit\sljit_jump_is_mov_addr(input_jump)
+code.jit\sljit\sljit_jump_is_mov_addr(input_jump)
 ```
 
 <a id="worked-capi_2d956b71920baa4d"></a>
@@ -4249,10 +4249,10 @@ Collect the inputs of `sljit_jump_is_mov_addr` in one method description.
 
 ```lm2
 ReadSljitJumpIsMovAddr:
-    jump :@code\jit\sljit\struct_sljit_jump
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
+    jump :@code.jit\sljit\struct_sljit_jump
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_s32
     run:
-        return: code\jit\sljit\sljit_jump_is_mov_addr(jump)
+        return: code.jit\sljit\sljit_jump_is_mov_addr(jump)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_s32` value that another method of the same input type can receive.
@@ -4286,7 +4286,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_read_only_buffer_end_writing ( sljit_uw addr
 **Call shape [`sljit_read_only_buffer_end_writing`](../code.lm2#L1848):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
+code.jit\sljit\sljit_read_only_buffer_end_writing(input_addr input_size input_executable_offset)
 ```
 
 **C implementation:** [sljitLir.c:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3918)
@@ -4320,7 +4320,7 @@ SLJIT_API_FUNC_ATTRIBUTE void * sljit_read_only_buffer_start_writing ( sljit_uw 
 **Call shape [`sljit_read_only_buffer_start_writing`](../code.lm2#L1863):**
 
 ```lm2
-code\jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
+code.jit\sljit\sljit_read_only_buffer_start_writing(input_addr input_size input_executable_offset)
 ```
 
 **C implementation:** [sljitLir.c:3909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-3909)
@@ -4354,7 +4354,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_uw * sljit_serialize_compiler ( struct sljit_comp
 **Call shape [`sljit_serialize_compiler`](../code.lm2#L972):**
 
 ```lm2
-code\jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
+code.jit\sljit\sljit_serialize_compiler(input_compiler input_options input_size)
 ```
 
 <details>
@@ -4406,7 +4406,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_compiler_memory_error ( struct sljit_com
 **Call shape [`sljit_set_compiler_memory_error`](../code.lm2#L1941):**
 
 ```lm2
-code\jit\sljit\sljit_set_compiler_memory_error(input_compiler)
+code.jit\sljit\sljit_set_compiler_memory_error(input_compiler)
 ```
 
 **C implementation:** [sljitLir.c:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-618)
@@ -4441,7 +4441,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_const ( sljit_uw addr , sljit_s32 op , s
 **Call shape [`sljit_set_const`](../code.lm2#L1804):**
 
 ```lm2
-code\jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
+code.jit\sljit\sljit_set_const(input_addr input_op input_new_constant input_executable_offset)
 ```
 
 <details>
@@ -4492,7 +4492,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_s32 sljit_set_context ( struct sljit_compiler * c
 **Call shape [`sljit_set_context`](../code.lm2#L1196):**
 
 ```lm2
-code\jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
+code.jit\sljit\sljit_set_context(input_compiler input_options input_arg_types input_scratches input_saveds input_local_size)
 ```
 
 <details>
@@ -4551,7 +4551,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_current_flags ( struct sljit_compiler * 
 **Call shape [`sljit_set_current_flags`](../code.lm2#L898):**
 
 ```lm2
-code\jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
+code.jit\sljit\sljit_set_current_flags(input_compiler input_current_flags)
 ```
 
 <details>
@@ -4594,7 +4594,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_function_context ( void * * func_ptr , s
 **Call shape [`sljit_set_function_context`](../code.lm2#L824):**
 
 ```lm2
-code\jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
+code.jit\sljit\sljit_set_function_context(input_func_ptr input_context input_addr input_func)
 ```
 
 <details>
@@ -4635,7 +4635,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_jump_addr ( sljit_uw addr , sljit_uw new
 **Call shape [`sljit_set_jump_addr`](../code.lm2#L1835):**
 
 ```lm2
-code\jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
+code.jit\sljit\sljit_set_jump_addr(input_addr input_new_target input_executable_offset)
 ```
 
 <details>
@@ -4685,7 +4685,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_label ( struct sljit_jump * jump , struc
 **Call shape [`sljit_set_label`](../code.lm2#L1744):**
 
 ```lm2
-code\jit\sljit\sljit_set_label(input_jump input_label)
+code.jit\sljit\sljit_set_label(input_jump input_label)
 ```
 
 **C implementation:** [sljitLir.c:631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-631)
@@ -4718,7 +4718,7 @@ SLJIT_API_FUNC_ATTRIBUTE void sljit_set_target ( struct sljit_jump * jump , slji
 **Call shape [`sljit_set_target`](../code.lm2#L1757):**
 
 ```lm2
-code\jit\sljit\sljit_set_target(input_jump input_target)
+code.jit\sljit\sljit_set_target(input_jump input_target)
 ```
 
 **C implementation:** [sljitLir.c:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsljit%2Fsljit_src%2FsljitLir.c&lang=en#line-639)
@@ -4752,7 +4752,7 @@ SLJIT_API_FUNC_ATTRIBUTE sljit_u8 * SLJIT_FUNC sljit_stack_resize ( struct sljit
 **Call shape [`sljit_stack_resize`](../code.lm2#L1787):**
 
 ```lm2
-code\jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
+code.jit\sljit\sljit_stack_resize(input_stack input_new_start input_extra_allocation)
 ```
 
 <a id="worked-capi_118ab28167165076"></a>
@@ -4762,12 +4762,12 @@ Collect the inputs of `sljit_stack_resize` in one method description.
 
 ```lm2
 ReadSljitStackResize:
-    stack :@code\jit\sljit\struct_sljit_stack
-    new_start :@code\jit\sljit\sljit_u8
-    extra_allocation :code\jit\sljit\sljit_uw
-    return: code\jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC
+    stack :@code.jit\sljit\struct_sljit_stack
+    new_start :@code.jit\sljit\sljit_u8
+    extra_allocation :code.jit\sljit\sljit_uw
+    return: code.jit\sljit\SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC
     run:
-        return: code\jit\sljit\sljit_stack_resize(stack new_start extra_allocation)
+        return: code.jit\sljit\sljit_stack_resize(stack new_start extra_allocation)
 ```
 
 Calling `run` yields a `SLJIT_API_FUNC_ATTRIBUTE_sljit_u8_ptr_SLJIT_FUNC` value that another method of the same input type can receive.

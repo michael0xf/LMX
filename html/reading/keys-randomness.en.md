@@ -1,8 +1,6 @@
 <details>
-<summary>Related materials (16)</summary>
+<summary>Related materials (14)</summary>
 
-- [LMX adapter: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26058)
-- [LMX adapter: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26100)
 - [C source: monocypher-ed25519.h:106 (monocypher: crypto\_sha512\_hkdf\_expand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=en#line-106)
 - [C source: monocypher-ed25519.h:109 (monocypher: crypto\_sha512\_hkdf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=en#line-109)
 - [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array)
@@ -104,12 +102,10 @@ A uniform distribution gives every permitted outcome the same probability. If th
 After successful sodium initialization, key is a writable 32-byte native buffer.
 
 ```lmx
-random\libsodium\randombytes_buf(key 32)
+random.libsodium\randombytes_buf(key 32)
 ```
 
 The library fills the buffer with unpredictable bytes. This operation does not require a homemade seed based on time or a process identifier.
-
-Example and operations: [random\\libsodium\\randombytes\_buf](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-496).
 
 <a id="reading-figure-4"></a>
 
@@ -124,12 +120,11 @@ A binary key has an explicit length and may include zero bytes.
 A uniformly distributed index is needed for a six-element array.
 
 ```lmx
-random\libsodium\randombytes_uniform(6)
+index :uint32_t random.libsodium\randombytes_uniform(6)
+face :uint32_t (index + 1)
 ```
 
-Possible values are 0, 1, 2, 3, 4 and 5; 6 is excluded. For a conventional die, the application then adds 1.
-
-Example and operations: [random\\libsodium\\randombytes\_uniform](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=en#line-473).
+index can be 0, 1, 2, 3, 4 or 5; 6 is excluded. Adding one gives face from 1 through 6 for an ordinary die.
 
 <a id="reading-figure-5"></a>
 
@@ -148,12 +143,10 @@ HKDF derives keys from sufficiently strong key material; context labels separate
 key is the same writable 32-byte buffer; this copy is no longer needed.
 
 ```lmx
-crypto\libsodium\memzero(key 32)
+crypto.libsodium\memzero(key 32)
 ```
 
 The specified region is cleared. Temporary copies and logs do not disappear because of this call; avoid unnecessary copies of secret material.
-
-Example and operations: [crypto\\libsodium\\memzero](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-6236).
 
 <a id="reading-figure-6"></a>
 
@@ -294,10 +287,8 @@ Sources, translations and rights
 3. libsodium — Generating random data — [The randombytes\_uniform() function returns an unpredictable value between…](https://doc.libsodium.org/generating_random_data#:~:text=The%20randombytes_uniform%28%29%20function%20returns%20an%20unpredictable%20value%20between%200%20and%20upper_bound%20%28excluded%29.).
 
 <details>
-<summary>Related materials (16)</summary>
+<summary>Related materials (14)</summary>
 
-- [LMX adapter: crypto.lm2:26058](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26058)
-- [LMX adapter: crypto.lm2:26100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-26100)
 - [C source: monocypher-ed25519.h:106 (monocypher: crypto\_sha512\_hkdf\_expand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=en#line-106)
 - [C source: monocypher-ed25519.h:109 (monocypher: crypto\_sha512\_hkdf)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.h&lang=en#line-109)
 - [DevDocs: Array declaration (related C representation)](https://devdocs.io/c/language/array)

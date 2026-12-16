@@ -16,8 +16,8 @@
 
 ## Связанные группы
 
-- [Устройства](io-device.ru.md) — `io\device`.
-- [Устройства ввода](io-input.ru.md) — `io\input`.
+- [Устройства](io-device.ru.md) — `io.device`.
+- [Устройства ввода](io-input.ru.md) — `io.input`.
 
 ## Содержание
 
@@ -38,7 +38,7 @@
 | `value` | Выход для одного числа. Суффикс U/S задаёт знак, число — разрядность, BE/LE — порядок байтов входа. |
 | `queue`, `userdata` | Queue получает результат асинхронной операции вместе с userdata; выходной буфер сохраняют до завершения операции. |
 
-- [`io\ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
+- [`io.ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484)
 
   Запустите асинхронное чтение.
 
@@ -47,7 +47,7 @@
   **Форма вызова [`SDL_ReadAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4484):**
 
   ```lm2
-  io\sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
+  io.sdl\ReadAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   <details>
@@ -80,7 +80,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
+- [`io.ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901)
 
   Чтение из источника данных.
 
@@ -89,7 +89,7 @@
   **Форма вызова [`SDL_ReadIO`](../../docs/core_catalog/bindings/io.lm2#L4901):**
 
   ```lm2
-  io\sdl\ReadIO(input_context input_ptr input_size)
+  io.sdl\ReadIO(input_context input_ptr input_size)
   ```
 
   <details>
@@ -120,7 +120,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
+- [`io.ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -129,7 +129,7 @@
   **Форма вызова [`SDL_ReadS16BE`](../../docs/core_catalog/bindings/io.lm2#L4738):**
 
   ```lm2
-  io\sdl\ReadS16BE(input_src input_value)
+  io.sdl\ReadS16BE(input_src input_value)
   ```
 
   <details>
@@ -155,7 +155,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
+- [`io.ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -164,7 +164,7 @@
   **Форма вызова [`SDL_ReadS16LE`](../../docs/core_catalog/bindings/io.lm2#L4746):**
 
   ```lm2
-  io\sdl\ReadS16LE(input_src input_value)
+  io.sdl\ReadS16LE(input_src input_value)
   ```
 
   <details>
@@ -190,7 +190,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
+- [`io.ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -199,7 +199,7 @@
   **Форма вызова [`SDL_ReadS32BE`](../../docs/core_catalog/bindings/io.lm2#L4760):**
 
   ```lm2
-  io\sdl\ReadS32BE(input_src input_value)
+  io.sdl\ReadS32BE(input_src input_value)
   ```
 
   <details>
@@ -225,7 +225,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
+- [`io.ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -234,7 +234,7 @@
   **Форма вызова [`SDL_ReadS32LE`](../../docs/core_catalog/bindings/io.lm2#L4768):**
 
   ```lm2
-  io\sdl\ReadS32LE(input_src input_value)
+  io.sdl\ReadS32LE(input_src input_value)
   ```
 
   <details>
@@ -260,7 +260,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
+- [`io.ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -269,7 +269,7 @@
   **Форма вызова [`SDL_ReadS64BE`](../../docs/core_catalog/bindings/io.lm2#L4782):**
 
   ```lm2
-  io\sdl\ReadS64BE(input_src input_value)
+  io.sdl\ReadS64BE(input_src input_value)
   ```
 
   <details>
@@ -295,7 +295,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
+- [`io.ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -304,7 +304,7 @@
   **Форма вызова [`SDL_ReadS64LE`](../../docs/core_catalog/bindings/io.lm2#L4790):**
 
   ```lm2
-  io\sdl\ReadS64LE(input_src input_value)
+  io.sdl\ReadS64LE(input_src input_value)
   ```
 
   <details>
@@ -330,7 +330,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
+- [`io.ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804)
 
   Используйте эту function для чтения подписанного byte из SDL_IOStream.
 
@@ -339,7 +339,7 @@
   **Форма вызова [`SDL_ReadS8`](../../docs/core_catalog/bindings/io.lm2#L4804):**
 
   ```lm2
-  io\sdl\ReadS8(input_src input_value)
+  io.sdl\ReadS8(input_src input_value)
   ```
 
   <a id="worked-capi_88633d986700ea3c"></a>
@@ -349,7 +349,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\ReadS8(src givenValue)
+  flag :native_bool io.sdl\ReadS8(src givenValue)
   if: flag
       matches += 1
   ```
@@ -377,7 +377,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
+- [`io.ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -386,7 +386,7 @@
   **Форма вызова [`SDL_ReadU16BE`](../../docs/core_catalog/bindings/io.lm2#L4818):**
 
   ```lm2
-  io\sdl\ReadU16BE(input_src input_value)
+  io.sdl\ReadU16BE(input_src input_value)
   ```
 
   <details>
@@ -412,7 +412,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
+- [`io.ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826)
 
   Используйте эту function для чтения 16 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -421,7 +421,7 @@
   **Форма вызова [`SDL_ReadU16LE`](../../docs/core_catalog/bindings/io.lm2#L4826):**
 
   ```lm2
-  io\sdl\ReadU16LE(input_src input_value)
+  io.sdl\ReadU16LE(input_src input_value)
   ```
 
   <details>
@@ -447,7 +447,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
+- [`io.ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -456,7 +456,7 @@
   **Форма вызова [`SDL_ReadU32BE`](../../docs/core_catalog/bindings/io.lm2#L4840):**
 
   ```lm2
-  io\sdl\ReadU32BE(input_src input_value)
+  io.sdl\ReadU32BE(input_src input_value)
   ```
 
   <details>
@@ -482,7 +482,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
+- [`io.ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848)
 
   Используйте эту function для чтения 32 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -491,7 +491,7 @@
   **Форма вызова [`SDL_ReadU32LE`](../../docs/core_catalog/bindings/io.lm2#L4848):**
 
   ```lm2
-  io\sdl\ReadU32LE(input_src input_value)
+  io.sdl\ReadU32LE(input_src input_value)
   ```
 
   <details>
@@ -517,7 +517,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
+- [`io.ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -526,7 +526,7 @@
   **Форма вызова [`SDL_ReadU64BE`](../../docs/core_catalog/bindings/io.lm2#L4862):**
 
   ```lm2
-  io\sdl\ReadU64BE(input_src input_value)
+  io.sdl\ReadU64BE(input_src input_value)
   ```
 
   <details>
@@ -552,7 +552,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
+- [`io.ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870)
 
   Используйте эту function для чтения 64 bit данных с прямым порядком байтов из SDL_IOStream и возврата в собственном format.
 
@@ -561,7 +561,7 @@
   **Форма вызова [`SDL_ReadU64LE`](../../docs/core_catalog/bindings/io.lm2#L4870):**
 
   ```lm2
-  io\sdl\ReadU64LE(input_src input_value)
+  io.sdl\ReadU64LE(input_src input_value)
   ```
 
   <details>
@@ -587,7 +587,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
+- [`io.ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884)
 
   Используйте эту function для чтения byte из SDL_IOStream.
 
@@ -596,7 +596,7 @@
   **Форма вызова [`SDL_ReadU8`](../../docs/core_catalog/bindings/io.lm2#L4884):**
 
   ```lm2
-  io\sdl\ReadU8(input_src input_value)
+  io.sdl\ReadU8(input_src input_value)
   ```
 
   <details>
@@ -634,7 +634,7 @@
 | `value` | Записываемое число передаётся значением; U/S, разрядность и BE/LE в имени выбирают его двоичное представление. |
 | `queue`, `userdata` | Queue получает результат и userdata. Буфер ptr сохраняют до завершения асинхронной записи. |
 
-- [`io\FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
+- [`io.FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057)
 
   Очистите все буферизованные данные в stream.
 
@@ -643,7 +643,7 @@
   **Форма вызова [`SDL_FlushIO`](../../docs/core_catalog/bindings/io.lm2#L5057):**
 
   ```lm2
-  io\sdl\FlushIO(input_context)
+  io.sdl\FlushIO(input_context)
   ```
 
   <a id="worked-capi_4ab739bef53a8ca6"></a>
@@ -653,7 +653,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\FlushIO(context)
+  flag :native_bool io.sdl\FlushIO(context)
   if: flag
       matches += 1
   ```
@@ -685,7 +685,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
+- [`io.WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496)
 
   Запустите асинхронную запись.
 
@@ -694,7 +694,7 @@
   **Форма вызова [`SDL_WriteAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4496):**
 
   ```lm2
-  io\sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
+  io.sdl\WriteAsyncIO(input_asyncio input_ptr input_offset input_size input_queue input_userdata)
   ```
 
   <details>
@@ -727,7 +727,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
+- [`io.WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690)
 
   Запись в stream данных SDL_IOStream.
 
@@ -736,7 +736,7 @@
   **Форма вызова [`SDL_WriteIO`](../../docs/core_catalog/bindings/io.lm2#L4690):**
 
   ```lm2
-  io\sdl\WriteIO(input_context input_ptr input_size)
+  io.sdl\WriteIO(input_context input_ptr input_size)
   ```
 
   <details>
@@ -772,7 +772,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
+- [`io.WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -781,7 +781,7 @@
   **Форма вызова [`SDL_WriteS16BE`](../../docs/core_catalog/bindings/io.lm2#L4510):**
 
   ```lm2
-  io\sdl\WriteS16BE(input_dst input_value)
+  io.sdl\WriteS16BE(input_dst input_value)
   ```
 
   <details>
@@ -805,7 +805,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
+- [`io.WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -814,7 +814,7 @@
   **Форма вызова [`SDL_WriteS16LE`](../../docs/core_catalog/bindings/io.lm2#L4518):**
 
   ```lm2
-  io\sdl\WriteS16LE(input_dst input_value)
+  io.sdl\WriteS16LE(input_dst input_value)
   ```
 
   <details>
@@ -838,7 +838,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
+- [`io.WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -847,7 +847,7 @@
   **Форма вызова [`SDL_WriteS32BE`](../../docs/core_catalog/bindings/io.lm2#L4532):**
 
   ```lm2
-  io\sdl\WriteS32BE(input_dst input_value)
+  io.sdl\WriteS32BE(input_dst input_value)
   ```
 
   <details>
@@ -871,7 +871,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
+- [`io.WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -880,7 +880,7 @@
   **Форма вызова [`SDL_WriteS32LE`](../../docs/core_catalog/bindings/io.lm2#L4540):**
 
   ```lm2
-  io\sdl\WriteS32LE(input_dst input_value)
+  io.sdl\WriteS32LE(input_dst input_value)
   ```
 
   <details>
@@ -904,7 +904,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
+- [`io.WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -913,7 +913,7 @@
   **Форма вызова [`SDL_WriteS64BE`](../../docs/core_catalog/bindings/io.lm2#L4554):**
 
   ```lm2
-  io\sdl\WriteS64BE(input_dst input_value)
+  io.sdl\WriteS64BE(input_dst input_value)
   ```
 
   <details>
@@ -937,7 +937,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
+- [`io.WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -946,7 +946,7 @@
   **Форма вызова [`SDL_WriteS64LE`](../../docs/core_catalog/bindings/io.lm2#L4562):**
 
   ```lm2
-  io\sdl\WriteS64LE(input_dst input_value)
+  io.sdl\WriteS64LE(input_dst input_value)
   ```
 
   <details>
@@ -970,7 +970,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
+- [`io.WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593)
 
   Используйте эту function для записи подписанного byte в SDL_IOStream.
 
@@ -979,7 +979,7 @@
   **Форма вызова [`SDL_WriteS8`](../../docs/core_catalog/bindings/io.lm2#L4593):**
 
   ```lm2
-  io\sdl\WriteS8(input_dst input_value)
+  io.sdl\WriteS8(input_dst input_value)
   ```
 
   <details>
@@ -1001,7 +1001,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
+- [`io.WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1010,7 +1010,7 @@
   **Форма вызова [`SDL_WriteU16BE`](../../docs/core_catalog/bindings/io.lm2#L4607):**
 
   ```lm2
-  io\sdl\WriteU16BE(input_dst input_value)
+  io.sdl\WriteU16BE(input_dst input_value)
   ```
 
   <details>
@@ -1034,7 +1034,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
+- [`io.WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615)
 
   Используйте эту function для записи bit 16 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1043,7 +1043,7 @@
   **Форма вызова [`SDL_WriteU16LE`](../../docs/core_catalog/bindings/io.lm2#L4615):**
 
   ```lm2
-  io\sdl\WriteU16LE(input_dst input_value)
+  io.sdl\WriteU16LE(input_dst input_value)
   ```
 
   <details>
@@ -1067,7 +1067,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
+- [`io.WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1076,7 +1076,7 @@
   **Форма вызова [`SDL_WriteU32BE`](../../docs/core_catalog/bindings/io.lm2#L4629):**
 
   ```lm2
-  io\sdl\WriteU32BE(input_dst input_value)
+  io.sdl\WriteU32BE(input_dst input_value)
   ```
 
   <details>
@@ -1100,7 +1100,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
+- [`io.WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637)
 
   Используйте эту function для записи bit 32 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1109,7 +1109,7 @@
   **Форма вызова [`SDL_WriteU32LE`](../../docs/core_catalog/bindings/io.lm2#L4637):**
 
   ```lm2
-  io\sdl\WriteU32LE(input_dst input_value)
+  io.sdl\WriteU32LE(input_dst input_value)
   ```
 
   <details>
@@ -1133,7 +1133,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
+- [`io.WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1142,7 +1142,7 @@
   **Форма вызова [`SDL_WriteU64BE`](../../docs/core_catalog/bindings/io.lm2#L4651):**
 
   ```lm2
-  io\sdl\WriteU64BE(input_dst input_value)
+  io.sdl\WriteU64BE(input_dst input_value)
   ```
 
   <details>
@@ -1166,7 +1166,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
+- [`io.WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659)
 
   Используйте эту function для записи bit 64 в собственном format в SDL_IOStream как данные с прямым порядком байтов.
 
@@ -1175,7 +1175,7 @@
   **Форма вызова [`SDL_WriteU64LE`](../../docs/core_catalog/bindings/io.lm2#L4659):**
 
   ```lm2
-  io\sdl\WriteU64LE(input_dst input_value)
+  io.sdl\WriteU64LE(input_dst input_value)
   ```
 
   <details>
@@ -1199,7 +1199,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
+- [`io.WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673)
 
   Используйте эту function для записи byte в SDL_IOStream.
 
@@ -1208,7 +1208,7 @@
   **Форма вызова [`SDL_WriteU8`](../../docs/core_catalog/bindings/io.lm2#L4673):**
 
   ```lm2
-  io\sdl\WriteU8(input_dst input_value)
+  io.sdl\WriteU8(input_dst input_value)
   ```
 
   <details>
@@ -1242,7 +1242,7 @@
 | `offset`, `whence` | SeekIO перемещает позицию на offset байтов относительно начала, текущей позиции или конца, выбранных whence. |
 | `flush`, `queue` | CloseAsyncIO отправляет результат закрытия в queue; flush включает сброс данных на постоянное хранение перед закрытием. |
 
-- [`io\CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
+- [`io.CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463)
 
   Закройте и освободите все выделенные ресурсы для object асинхронного ввода-вывода.
 
@@ -1251,7 +1251,7 @@
   **Форма вызова [`SDL_CloseAsyncIO`](../../docs/core_catalog/bindings/io.lm2#L4463):**
 
   ```lm2
-  io\sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
+  io.sdl\CloseAsyncIO(input_asyncio input_flush input_queue input_userdata)
   ```
 
   <details>
@@ -1287,7 +1287,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
+- [`io.CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050)
 
   Закройте и освободите выделенную structure SDL_IOStream.
 
@@ -1296,7 +1296,7 @@
   **Форма вызова [`SDL_CloseIO`](../../docs/core_catalog/bindings/io.lm2#L5050):**
 
   ```lm2
-  io\sdl\CloseIO(input_context)
+  io.sdl\CloseIO(input_context)
   ```
 
   <details>
@@ -1326,7 +1326,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
+- [`io.GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_AsyncIO.
 
@@ -1335,7 +1335,7 @@
   **Форма вызова [`SDL_GetAsyncIOSize`](../../docs/core_catalog/bindings/io.lm2#L4981):**
 
   ```lm2
-  io\sdl\GetAsyncIOSize(input_asyncio)
+  io.sdl\GetAsyncIOSize(input_asyncio)
   ```
 
   <details>
@@ -1359,7 +1359,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
+- [`io.GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032)
 
   Используйте эту function, чтобы получить размер stream данных в SDL_IOStream.
 
@@ -1368,7 +1368,7 @@
   **Форма вызова [`SDL_GetIOSize`](../../docs/core_catalog/bindings/io.lm2#L5032):**
 
   ```lm2
-  io\sdl\GetIOSize(input_context)
+  io.sdl\GetIOSize(input_context)
   ```
 
   <a id="worked-capi_f9582f3383d9db7d"></a>
@@ -1378,10 +1378,10 @@
 
   ```lm2
   HasHeader:
-      stream :@io\sdl\SDL_IOStream
+      stream :@io.sdl\SDL_IOStream
       return: int
       run:
-          bytes :io\sdl\Sint64 io\sdl\GetIOSize(stream)
+          bytes :io.sdl\Sint64 io.sdl\GetIOSize(stream)
           return: bytes >= 12
   ```
 
@@ -1406,7 +1406,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
+- [`io.OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947)
 
   Создайте собственный SDL_IOStream.
 
@@ -1415,7 +1415,7 @@
   **Форма вызова [`SDL_OpenIO`](../../docs/core_catalog/bindings/io.lm2#L4947):**
 
   ```lm2
-  io\sdl\OpenIO(input_iface input_userdata)
+  io.sdl\OpenIO(input_iface input_userdata)
   ```
 
   <details>
@@ -1447,7 +1447,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
+- [`io.SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579)
 
   Поиск в stream данных SDL_IOStream.
 
@@ -1456,7 +1456,7 @@
   **Форма вызова [`SDL_SeekIO`](../../docs/core_catalog/bindings/io.lm2#L4579):**
 
   ```lm2
-  io\sdl\SeekIO(input_context input_offset input_whence)
+  io.sdl\SeekIO(input_context input_offset input_whence)
   ```
 
   <details>
@@ -1490,7 +1490,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
+- [`io.TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039)
 
   Определите текущее offset чтения/записи в stream данных SDL_IOStream.
 
@@ -1499,7 +1499,7 @@
   **Форма вызова [`SDL_TellIO`](../../docs/core_catalog/bindings/io.lm2#L5039):**
 
   ```lm2
-  io\sdl\TellIO(input_context)
+  io.sdl\TellIO(input_context)
   ```
 
   <details>
@@ -1543,7 +1543,7 @@
 | `datasize`, `data` | В SaveFile data и datasize задают входные байты и их число. В LoadFile datasize — выходной указатель, получающий длину нового буфера. |
 | `queue`, `userdata`, `outcome`, `timeoutMS` | Очередь получает асинхронные операции; outcome принимает результат ожидания, включая userdata. TimeoutMS задаёт миллисекунды; -1 — ожидание без предела. SignalAsyncIOQueue прерывает ожидание. |
 
-- [`io\AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
+- [`io.AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342)
 
   Используйте эту function для создания нового object SDL_AsyncIO для чтения и/или записи в указанный файл.
 
@@ -1552,7 +1552,7 @@
   **Форма вызова [`SDL_AsyncIOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4342):**
 
   ```lm2
-  io\sdl\AsyncIOFromFile(input_file input_mode)
+  io.sdl\AsyncIOFromFile(input_file input_mode)
   ```
 
   <details>
@@ -1592,7 +1592,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
+- [`io.IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415)
 
   Используйте эту function, чтобы подготовить buffer постоянной memory для использования с SDL_IOStream.
 
@@ -1601,7 +1601,7 @@
   **Форма вызова [`SDL_IOFromConstMem`](../../docs/core_catalog/bindings/io.lm2#L4415):**
 
   ```lm2
-  io\sdl\IOFromConstMem(input_mem input_size)
+  io.sdl\IOFromConstMem(input_mem input_size)
   ```
 
   <details>
@@ -1646,7 +1646,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
+- [`io.IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968)
 
   Используйте эту function для создания SDL_IOStream, поддерживаемого динамически выделяемой memory.
 
@@ -1655,7 +1655,7 @@
   **Форма вызова [`SDL_IOFromDynamicMem`](../../docs/core_catalog/bindings/io.lm2#L4968):**
 
   ```lm2
-  io\sdl\IOFromDynamicMem()
+  io.sdl\IOFromDynamicMem()
   ```
 
   <details>
@@ -1688,7 +1688,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
+- [`io.IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355)
 
   Используйте эту function для создания новой structure SDL_IOStream для чтения и/или записи в указанный файл.
 
@@ -1697,7 +1697,7 @@
   **Форма вызова [`SDL_IOFromFile`](../../docs/core_catalog/bindings/io.lm2#L4355):**
 
   ```lm2
-  io\sdl\IOFromFile(input_file input_mode)
+  io.sdl\IOFromFile(input_file input_mode)
   ```
 
   <details>
@@ -1759,7 +1759,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
+- [`io.IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931)
 
   Используйте эту function, чтобы подготовить buffer memory read-write для использования с SDL_IOStream.
 
@@ -1768,7 +1768,7 @@
   **Форма вызова [`SDL_IOFromMem`](../../docs/core_catalog/bindings/io.lm2#L4931):**
 
   ```lm2
-  io\sdl\IOFromMem(input_mem input_size)
+  io.sdl\IOFromMem(input_mem input_size)
   ```
 
   <details>
@@ -1813,7 +1813,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
+- [`io.IOprintf`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_5abb5d2c85545e9f)
 
   Печать в stream данных SDL_IOStream.
 
@@ -1847,7 +1847,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
+- [`io.IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724)
 
   Печать в stream данных SDL_IOStream.
 
@@ -1856,7 +1856,7 @@
   **Форма вызова [`SDL_IOvprintf`](../../docs/core_catalog/bindings/io.lm2#L4724):**
 
   ```lm2
-  io\sdl\IOvprintf(input_context input_fmt input_ap)
+  io.sdl\IOvprintf(input_context input_fmt input_ap)
   ```
 
   <details>
@@ -1883,7 +1883,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
+- [`io.LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401)
 
   Загрузите все данные из пути к файлу.
 
@@ -1892,7 +1892,7 @@
   **Форма вызова [`SDL_LoadFile`](../../docs/core_catalog/bindings/io.lm2#L4401):**
 
   ```lm2
-  io\sdl\LoadFile(input_file input_datasize)
+  io.sdl\LoadFile(input_file input_datasize)
   ```
 
   <details>
@@ -1921,7 +1921,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
+- [`io.LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387)
 
   Загрузите все данные из пути к файлу асинхронно.
 
@@ -1930,7 +1930,7 @@
   **Форма вызова [`SDL_LoadFileAsync`](../../docs/core_catalog/bindings/io.lm2#L4387):**
 
   ```lm2
-  io\sdl\LoadFileAsync(input_file input_queue input_userdata)
+  io.sdl\LoadFileAsync(input_file input_queue input_userdata)
   ```
 
   <details>
@@ -1962,7 +1962,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
+- [`io.LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917)
 
   Загрузите все данные из stream данных SDL.
 
@@ -1971,7 +1971,7 @@
   **Форма вызова [`SDL_LoadFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4917):**
 
   ```lm2
-  io\sdl\LoadFile_IO(input_src input_datasize input_closeio)
+  io.sdl\LoadFile_IO(input_src input_datasize input_closeio)
   ```
 
   <details>
@@ -2002,7 +2002,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
+- [`io.SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371)
 
   Сохраните все данные в путь к файлу.
 
@@ -2011,7 +2011,7 @@
   **Форма вызова [`SDL_SaveFile`](../../docs/core_catalog/bindings/io.lm2#L4371):**
 
   ```lm2
-  io\sdl\SaveFile(input_file input_data input_datasize)
+  io.sdl\SaveFile(input_file input_data input_datasize)
   ```
 
   <a id="worked-capi_e68a64e18b96cb39"></a>
@@ -2021,7 +2021,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\SaveFile(file data datasize)
+  flag :native_bool io.sdl\SaveFile(file data datasize)
   if: flag
       matches += 1
   ```
@@ -2050,7 +2050,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
+- [`io.SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708)
 
   Сохраните все данные в stream данных SDL.
 
@@ -2059,7 +2059,7 @@
   **Форма вызова [`SDL_SaveFile_IO`](../../docs/core_catalog/bindings/io.lm2#L4708):**
 
   ```lm2
-  io\sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
+  io.sdl\SaveFile_IO(input_src input_data input_datasize input_closeio)
   ```
 
   <details>
@@ -2084,14 +2084,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
+- [`io.SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997)
 
   Разбудите все thread, которые блокируются в SDL_WaitAsyncIOResult().
 
   **Форма вызова [`SDL_SignalAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4997):**
 
   ```lm2
-  io\sdl\SignalAsyncIOQueue(input_queue)
+  io.sdl\SignalAsyncIOQueue(input_queue)
   ```
 
   <details>
@@ -2119,7 +2119,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
+- [`io.WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445)
 
   Блокировать до тех пор, пока в queue задач асинхронного ввода-вывода не появится завершенная задача.
 
@@ -2128,7 +2128,7 @@
   **Форма вызова [`SDL_WaitAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4445):**
 
   ```lm2
-  io\sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
+  io.sdl\WaitAsyncIOResult(input_queue input_outcome input_timeoutMS)
   ```
 
   <details>
@@ -2172,7 +2172,7 @@
 
 Без аргументов. Создаёт очередь AsyncIO для отправки операций и получения их результатов.
 
-- [`io\CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
+- [`io.CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958)
 
   Создайте queue задач для отслеживания нескольких операций ввода-вывода.
 
@@ -2181,7 +2181,7 @@
   **Форма вызова [`SDL_CreateAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4958):**
 
   ```lm2
-  io\sdl\CreateAsyncIOQueue()
+  io.sdl\CreateAsyncIOQueue()
   ```
 
   <a id="worked-capi_dbc4643890281145"></a>
@@ -2190,7 +2190,7 @@
   Сохраним адрес, возвращённый `CreateAsyncIOQueue`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@io\sdl\SDL_AsyncIOQueue io\sdl\CreateAsyncIOQueue()
+  address :@io.sdl\SDL_AsyncIOQueue io.sdl\CreateAsyncIOQueue()
   hasAddress :int (address != 0)
   ```
 
@@ -2227,14 +2227,14 @@
 
 Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyncIOQueue освобождает её.
 
-- [`io\DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
+- [`io.DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991)
 
   Уничтожьте ранее созданную queue задач асинхронного ввода-вывода.
 
   **Форма вызова [`SDL_DestroyAsyncIOQueue`](../../docs/core_catalog/bindings/io.lm2#L4991):**
 
   ```lm2
-  io\sdl\DestroyAsyncIOQueue(input_queue)
+  io.sdl\DestroyAsyncIOQueue(input_queue)
   ```
 
   <a id="worked-capi_48f81222c30eb0b6"></a>
@@ -2244,7 +2244,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   ```lm2
   if: releasePending
-      io\sdl\DestroyAsyncIOQueue(queue)
+      io.sdl\DestroyAsyncIOQueue(queue)
       releasePending := 0
   ```
 
@@ -2286,7 +2286,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 | `context` | IOStream, у которого запрашиваются свойства или состояние последней операции. |
 | `queue`, `outcome` | GetAsyncIOResult без ожидания извлекает готовый результат из queue и записывает его в outcome; результат bool сообщает, получен ли он. |
 
-- [`io\GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
+- [`io.GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429)
 
   Запросите queue задач асинхронного ввода-вывода на наличие завершенных задач.
 
@@ -2295,7 +2295,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   **Форма вызова [`SDL_GetAsyncIOResult`](../../docs/core_catalog/bindings/io.lm2#L4429):**
 
   ```lm2
-  io\sdl\GetAsyncIOResult(input_queue input_outcome)
+  io.sdl\GetAsyncIOResult(input_queue input_outcome)
   ```
 
   <a id="worked-capi_518a57dd33e01ea1"></a>
@@ -2305,7 +2305,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   ```lm2
   matches :int 0
-  flag :native_bool io\sdl\GetAsyncIOResult(queue outcome)
+  flag :native_bool io.sdl\GetAsyncIOResult(queue outcome)
   if: flag
       matches += 1
   ```
@@ -2339,7 +2339,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
+- [`io.GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020)
 
   Получите свойства, связанные с SDL_IOStream.
 
@@ -2348,7 +2348,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   **Форма вызова [`SDL_GetIOProperties`](../../docs/core_catalog/bindings/io.lm2#L5020):**
 
   ```lm2
-  io\sdl\GetIOProperties(input_context)
+  io.sdl\GetIOProperties(input_context)
   ```
 
   <details>
@@ -2370,7 +2370,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`io\GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
+- [`io.GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009)
 
   Запросите статус stream SDL_IOStream.
 
@@ -2379,7 +2379,7 @@ Queue — очередь, созданная SDL_CreateAsyncIOQueue; DestroyAsyn
   **Форма вызова [`SDL_GetIOStatus`](../../docs/core_catalog/bindings/io.lm2#L5009):**
 
   ```lm2
-  io\sdl\GetIOStatus(input_context)
+  io.sdl\GetIOStatus(input_context)
   ```
 
   <details>

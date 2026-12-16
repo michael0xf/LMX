@@ -19,7 +19,7 @@ selected function’s reference.
 
 The `.lm2` extension selects L2. A common type such as `size_t` is used
 directly. A type defined by a library includes the library path when used
-outside that library, as in `archive\zlib\uLong`. See the
+outside that library, as in `archive.zlib\uLong`. See the
 [type registry](../types/README.en.md#type-registry).
 
 ## Brief and fixture

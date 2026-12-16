@@ -9,11 +9,11 @@ An ICO collection contains images at 16 × 16 and 32 × 32. Select the icon for 
 
 ```lm2
 SelectIcon:
-    icons :@image\libnsbmp\ico_collection
-    return: @image\libnsbmp\bmp_image
+    icons :@image.libnsbmp\ico_collection
+    return: @image.libnsbmp\bmp_image
     run:
         uint16_t: width := 32, height := 32
-        return: image\libnsbmp\ico_find(icons width height)
+        return: image.libnsbmp\ico_find(icons width height)
 ```
 
 The result points to the matching image in the collection. Keep the collection and source bytes alive while using the icon.
@@ -60,7 +60,7 @@ bmp_result bmp_analyse ( bmp_image * bmp , size_t size , uint8_t * data )
 **Call shape [`bmp_analyse`](../image.lm2#L64257):**
 
 ```lm2
-image\libnsbmp\bmp_analyse(input_bmp input_size input_data)
+image.libnsbmp\bmp_analyse(input_bmp input_size input_data)
 ```
 
 <a id="worked-capi_8759baff11e227d5"></a>
@@ -70,12 +70,12 @@ Collect the inputs of `bmp_analyse` in one method description.
 
 ```lm2
 ReadBmpAnalyse:
-    bmp :@image\libnsbmp\bmp_image
+    bmp :@image.libnsbmp\bmp_image
     size :size_t
     data :@uint8_t
-    return: image\libnsbmp\bmp_result
+    return: image.libnsbmp\bmp_result
     run:
-        return: image\libnsbmp\bmp_analyse(bmp size data)
+        return: image.libnsbmp\bmp_analyse(bmp size data)
 ```
 
 Calling `run` yields a `bmp_result` value that another method of the same input type can receive.
@@ -123,7 +123,7 @@ bmp_result bmp_create ( bmp_image * bmp , bmp_bitmap_callback_vt * callbacks )
 **Call shape [`bmp_create`](../image.lm2#L64241):**
 
 ```lm2
-image\libnsbmp\bmp_create(input_bmp input_callbacks)
+image.libnsbmp\bmp_create(input_bmp input_callbacks)
 ```
 
 <details>
@@ -162,7 +162,7 @@ bmp_result bmp_decode ( bmp_image * bmp )
 **Call shape [`bmp_decode`](../image.lm2#L64328):**
 
 ```lm2
-image\libnsbmp\bmp_decode(input_bmp)
+image.libnsbmp\bmp_decode(input_bmp)
 ```
 
 <details>
@@ -196,15 +196,15 @@ include: "fixtures/more_data_nsbmp_pixel.lm3"
 NsbmpPixel:
     return: int
     run:
-        callbacks :image\libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
-        bitmapImage :image\libnsbmp\bmp_image
-        Standard\assert(image\bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
-        Standard\assert(image\bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
+        callbacks :image.libnsbmp\bmp_bitmap_callback_vt NsBmpNative\bitmapCallbacks()
+        bitmapImage :image.libnsbmp\bmp_image
+        Standard\assert(image.bmp_create(@bitmapImage, @callbacks) = NsBmpNative\BMP_OK())
+        Standard\assert(image.bmp_analyse(@bitmapImage, 58, @(BmpPixelFixture\bytes[0])) = NsBmpNative\BMP_OK())
         Standard\assert(bitmapImage\width = 1 && bitmapImage\height = 1)
-        Standard\assert(image\bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
+        Standard\assert(image.bmp_decode(@bitmapImage) = NsBmpNative\BMP_OK())
         pixel :@uint8_t NsBmpNative\pixelBuffer(bitmapImage\bitmap)
         Standard\assert(pixel[0] = 255 && pixel[1] = 0 && pixel[2] = 0 && pixel[3] = 255)
-        image\bmp_finalise(@bitmapImage)
+        image.bmp_finalise(@bitmapImage)
         Standard\puts("BMP 1 x 1: RGBA 255, 0, 0, 255")
         return: 0
 ```
@@ -237,7 +237,7 @@ bmp_result bmp_decode_trans ( bmp_image * bmp , uint32_t transparent_colour )
 **Call shape [`bmp_decode_trans`](../image.lm2#L64272):**
 
 ```lm2
-image\libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
+image.libnsbmp\bmp_decode_trans(input_bmp input_transparent_colour)
 ```
 
 <details>
@@ -283,7 +283,7 @@ void bmp_finalise ( bmp_image * bmp )
 **Call shape [`bmp_finalise`](../image.lm2#L64337):**
 
 ```lm2
-image\libnsbmp\bmp_finalise(input_bmp)
+image.libnsbmp\bmp_finalise(input_bmp)
 ```
 
 <details>
@@ -324,7 +324,7 @@ bmp_result ico_analyse ( ico_collection * ico , size_t size , uint8_t * data )
 **Call shape [`ico_analyse`](../image.lm2#L64302):**
 
 ```lm2
-image\libnsbmp\ico_analyse(input_ico input_size input_data)
+image.libnsbmp\ico_analyse(input_ico input_size input_data)
 ```
 
 <details>
@@ -369,7 +369,7 @@ bmp_result ico_collection_create ( ico_collection * ico , bmp_bitmap_callback_vt
 **Call shape [`ico_collection_create`](../image.lm2#L64286):**
 
 ```lm2
-image\libnsbmp\ico_collection_create(input_ico input_callbacks)
+image.libnsbmp\ico_collection_create(input_ico input_callbacks)
 ```
 
 <details>
@@ -406,7 +406,7 @@ void ico_finalise ( ico_collection * ico )
 **Call shape [`ico_finalise`](../image.lm2#L64347):**
 
 ```lm2
-image\libnsbmp\ico_finalise(input_ico)
+image.libnsbmp\ico_finalise(input_ico)
 ```
 
 <details>
@@ -447,7 +447,7 @@ bmp_image * ico_find ( ico_collection * ico , uint16_t width , uint16_t height )
 **Call shape [`ico_find`](../image.lm2#L64316):**
 
 ```lm2
-image\libnsbmp\ico_find(input_ico input_width input_height)
+image.libnsbmp\ico_find(input_ico input_width input_height)
 ```
 
 <details>

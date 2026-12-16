@@ -32,8 +32,8 @@ C99Help_documents_cgltf:
     ---
     Fixture:
         entry :[]char "capi_0e4d6da9bdb099c2"
-        adapter :[]char "image\\scene\\cgltf_num_components"
-        call :[]char "image\\scene\\cgltf_num_components"
+        adapter :[]char "image.scene\\cgltf_num_components"
+        call :[]char "image.scene\\cgltf_num_components"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "type"
@@ -41,10 +41,10 @@ C99Help_documents_cgltf:
     ---
     Examples:
         usage:
-            type :image\scene\cgltf\cgltf_type
-            return: image\scene\cgltf\cgltf_size
+            type :image.scene\cgltf\cgltf_type
+            return: image.scene\cgltf\cgltf_size
             run:
-                return: image\scene\cgltf_num_components(type)
+                return: image.scene\cgltf_num_components(type)
     ---
     Tests:
         file :[]char "documents_cgltf.help.lm2"
@@ -54,11 +54,11 @@ C99Help_documents_cgltf:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Read the number of scalar components in a vec3 accessor type."
         behavior:
-            type :image\scene\cgltf\cgltf_type
+            type :image.scene\cgltf\cgltf_type
             return: int
             check:
-                input00_00 :image\scene\cgltf\cgltf_type type
-                actual00 :image\scene\cgltf\cgltf_size C99Help_documents_cgltf\Examples\usage\run(input00_00)
+                input00_00 :image.scene\cgltf\cgltf_type type
+                actual00 :image.scene\cgltf\cgltf_size C99Help_documents_cgltf\Examples\usage\run(input00_00)
                 if: actual00 != (3)
                     return: 0
                 return: 1

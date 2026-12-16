@@ -6,7 +6,7 @@ Decoding and reading — the MPack and Nanopb libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\binary`.
+Group: `document.binary`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_count`, `count`, `min_count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `substream` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374)
+- [`document.binary\mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374)
 
   Reads the start of a map, returning its element count.
 
   **Call shape [`mpack_expect_map`](../../docs/core_catalog/bindings/document.lm2#L6374):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map(input_reader)
+  document.binary\mpack\mpack_expect_map(input_reader)
   ```
 
   <details>
@@ -72,14 +72,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617)
+- [`document.binary\mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617)
 
   Reads the start of a map of the exact size given.
 
   **Call shape [`mpack_expect_map_match`](../../docs/core_catalog/bindings/document.lm2#L4617):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_match(input_reader input_count)
+  document.binary\mpack\mpack_expect_map_match(input_reader input_count)
   ```
 
   <details>
@@ -108,14 +108,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644)
+- [`document.binary\mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644)
 
   Reads the start of a map with a number of elements at most `max_count`, returning its element count.
 
   **Call shape [`mpack_expect_map_max`](../../docs/core_catalog/bindings/document.lm2#L4644):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max(input_reader input_max_count)
+  document.binary\mpack\mpack_expect_map_max(input_reader input_max_count)
   ```
 
   <details>
@@ -146,7 +146,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707)
+- [`document.binary\mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707)
 
   Reads a nil node or the start of a map with a number of elements at most max_count, returning whether a map was read and placing its number of key/value pairs in count.
 
@@ -156,7 +156,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`mpack_expect_map_max_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4707):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
+  document.binary\mpack\mpack_expect_map_max_or_nil(input_reader input_max_count input_count)
   ```
 
   <details>
@@ -185,7 +185,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373)
+- [`document.binary\mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373)
 
   Reads a nil node or the start of a map, returning whether a map was read and placing its number of key/value pairs in count.
 
@@ -195,7 +195,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`mpack_expect_map_or_nil`](../../docs/core_catalog/bindings/document.lm2#L4373):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
+  document.binary\mpack\mpack_expect_map_or_nil(input_reader input_count)
   ```
 
   <a id="worked-capi_e6daeed1dae0a129"></a>
@@ -205,7 +205,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\mpack\mpack_expect_map_or_nil(reader count)
+  flag :native_bool document.binary\mpack\mpack_expect_map_or_nil(reader count)
   if: flag
       matches += 1
   ```
@@ -246,14 +246,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729)
+- [`document.binary\mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729)
 
   Reads the start of a map with a number of elements in the given range, returning its element count.
 
   **Call shape [`mpack_expect_map_range`](../../docs/core_catalog/bindings/document.lm2#L4729):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
+  document.binary\mpack\mpack_expect_map_range(input_reader input_min_count input_max_count)
   ```
 
   <details>
@@ -284,12 +284,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How keys, hash tables and hashes help find values](../read.html?doc=html/reading/maps-hashes.en.md&lang=en)
 
-- [`document\binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344)
+- [`document.binary\pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344)
 
   **Call shape [`pb_close_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8344):**
 
   ```lm2
-  document\binary\nanopb\pb_close_string_substream(input_stream input_substream)
+  document.binary\nanopb\pb_close_string_substream(input_stream input_substream)
   ```
 
   **C implementation:** [pb_decode.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-386)
@@ -311,14 +311,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `max_value`, `min_value`, `count` | Value/element-count bounds, allowed numeric conversions and requirements for a CBOR semantic tag. |
 | `dest`, `data`, `buffer`, `size`, `data_size`, `buffer_size` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 
-- [`document\binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213)
+- [`document.binary\mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213)
 
   Reads a signed int.
 
   **Call shape [`mpack_expect_int`](../../docs/core_catalog/bindings/document.lm2#L6213):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int(input_reader)
+  document.binary\mpack\mpack_expect_int(input_reader)
   ```
 
   <details>
@@ -341,14 +341,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899)
+- [`document.binary\mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899)
 
   Reads a signed integer, ensuring that it exactly matches the given value.
 
   **Call shape [`mpack_expect_int_match`](../../docs/core_catalog/bindings/document.lm2#L3899):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_match(input_reader input_value)
+  document.binary\mpack\mpack_expect_int_match(input_reader input_value)
   ```
 
   <details>
@@ -369,14 +369,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821)
+- [`document.binary\mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821)
 
   Reads an int, ensuring that it is at least zero and at most `max_value.`
 
   **Call shape [`mpack_expect_int_max`](../../docs/core_catalog/bindings/document.lm2#L3821):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_int_max(input_reader input_max_value)
   ```
 
   <details>
@@ -399,14 +399,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954)
+- [`document.binary\mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954)
 
   Reads a signed integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_int_range`](../../docs/core_catalog/bindings/document.lm2#L3954):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_int_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -429,14 +429,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075)
+- [`document.binary\mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075)
 
   Expects an unsigned integer map key between 0 and count-1, marking it as found in the given bool array and returning it.
 
   **Call shape [`mpack_expect_key_uint`](../../docs/core_catalog/bindings/document.lm2#L4075):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
+  document.binary\mpack\mpack_expect_key_uint(input_reader input_found input_count)
   ```
 
   <details>
@@ -470,14 +470,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402)
+- [`document.binary\mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402)
 
   Reads a double as a raw uint64_t. The underlying value must be a double, not a float or an integer.
 
   **Call shape [`mpack_expect_raw_double`](../../docs/core_catalog/bindings/document.lm2#L6402):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_double(input_reader)
+  document.binary\mpack\mpack_expect_raw_double(input_reader)
   ```
 
   <details>
@@ -497,14 +497,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380)
+- [`document.binary\mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380)
 
   Reads a float as a raw uint32_t. The underlying value must be a float, not a double or an integer.
 
   **Call shape [`mpack_expect_raw_float`](../../docs/core_catalog/bindings/document.lm2#L6380):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_raw_float(input_reader)
+  document.binary\mpack\mpack_expect_raw_float(input_reader)
   ```
 
   <details>
@@ -524,14 +524,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352)
+- [`document.binary\mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352)
 
   Reads a 16-bit unsigned integer.
 
   **Call shape [`mpack_expect_u16`](../../docs/core_catalog/bindings/document.lm2#L6352):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16(input_reader)
+  document.binary\mpack\mpack_expect_u16(input_reader)
   ```
 
   <details>
@@ -554,14 +554,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577)
+- [`document.binary\mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577)
 
   Reads a 16-bit unsigned integer, ensuring that it is at most `max_value.`
 
   **Call shape [`mpack_expect_u16_max`](../../docs/core_catalog/bindings/document.lm2#L4577):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u16_max(input_reader input_max_value)
   ```
 
   <details>
@@ -584,14 +584,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591)
+- [`document.binary\mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591)
 
   Reads a 16-bit unsigned integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_u16_range`](../../docs/core_catalog/bindings/document.lm2#L4591):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u16_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -614,14 +614,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392)
+- [`document.binary\mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392)
 
   Reads a 32-bit unsigned integer.
 
   **Call shape [`mpack_expect_u32`](../../docs/core_catalog/bindings/document.lm2#L6392):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32(input_reader)
+  document.binary\mpack\mpack_expect_u32(input_reader)
   ```
 
   <details>
@@ -644,14 +644,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656)
+- [`document.binary\mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656)
 
   Reads a 32-bit unsigned integer, ensuring that it is at most `max_value.`
 
   **Call shape [`mpack_expect_u32_max`](../../docs/core_catalog/bindings/document.lm2#L4656):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u32_max(input_reader input_max_value)
   ```
 
   <details>
@@ -674,14 +674,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742)
+- [`document.binary\mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742)
 
   Reads a 32-bit unsigned integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_u32_range`](../../docs/core_catalog/bindings/document.lm2#L4742):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u32_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -704,14 +704,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408)
+- [`document.binary\mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408)
 
   Reads a 64-bit unsigned integer.
 
   **Call shape [`mpack_expect_u64`](../../docs/core_catalog/bindings/document.lm2#L6408):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64(input_reader)
+  document.binary\mpack\mpack_expect_u64(input_reader)
   ```
 
   <details>
@@ -734,14 +734,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755)
+- [`document.binary\mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755)
 
   Reads a 64-bit unsigned integer, ensuring that it is at most `max_value.`
 
   **Call shape [`mpack_expect_u64_max`](../../docs/core_catalog/bindings/document.lm2#L4755):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u64_max(input_reader input_max_value)
   ```
 
   <details>
@@ -764,14 +764,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780)
+- [`document.binary\mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780)
 
   Reads a 64-bit unsigned integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_u64_range`](../../docs/core_catalog/bindings/document.lm2#L4780):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u64_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -794,14 +794,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418)
+- [`document.binary\mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418)
 
   Reads an 8-bit unsigned integer.
 
   **Call shape [`mpack_expect_u8`](../../docs/core_catalog/bindings/document.lm2#L6418):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8(input_reader)
+  document.binary\mpack\mpack_expect_u8(input_reader)
   ```
 
   <details>
@@ -826,14 +826,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793)
+- [`document.binary\mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793)
 
   Reads an 8-bit unsigned integer, ensuring that it is at most `max_value.`
 
   **Call shape [`mpack_expect_u8_max`](../../docs/core_catalog/bindings/document.lm2#L4793):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_u8_max(input_reader input_max_value)
   ```
 
   <details>
@@ -856,14 +856,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807)
+- [`document.binary\mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807)
 
   Reads an 8-bit unsigned integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_u8_range`](../../docs/core_catalog/bindings/document.lm2#L4807):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_u8_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -886,14 +886,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342)
+- [`document.binary\mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342)
 
   Reads an unsigned int.
 
   **Call shape [`mpack_expect_uint`](../../docs/core_catalog/bindings/document.lm2#L6342):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint(input_reader)
+  document.binary\mpack\mpack_expect_uint(input_reader)
   ```
 
   <details>
@@ -916,14 +916,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766)
+- [`document.binary\mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766)
 
   Reads an unsigned integer, ensuring that it exactly matches the given value.
 
   **Call shape [`mpack_expect_uint_match`](../../docs/core_catalog/bindings/document.lm2#L4766):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_match(input_reader input_value)
+  document.binary\mpack\mpack_expect_uint_match(input_reader input_value)
   ```
 
   <details>
@@ -946,14 +946,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564)
+- [`document.binary\mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564)
 
   Reads an unsigned integer, ensuring that it is at most `max_value.`
 
   **Call shape [`mpack_expect_uint_max`](../../docs/core_catalog/bindings/document.lm2#L4564):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
+  document.binary\mpack\mpack_expect_uint_max(input_reader input_max_value)
   ```
 
   <details>
@@ -976,14 +976,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821)
+- [`document.binary\mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821)
 
   Reads an unsigned integer, ensuring that it falls within the given range.
 
   **Call shape [`mpack_expect_uint_range`](../../docs/core_catalog/bindings/document.lm2#L4821):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
+  document.binary\mpack\mpack_expect_uint_range(input_reader input_min_value input_max_value)
   ```
 
   <details>
@@ -1006,12 +1006,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791)
+- [`document.binary\mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791)
 
   **Call shape [`mpack_load_double`](../../docs/core_catalog/bindings/document.lm2#L2791):**
 
   ```lm2
-  document\binary\mpack\mpack_load_double(input_p)
+  document.binary\mpack\mpack_load_double(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-961) · [LMX adapter: document.lm2:2786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2786)
@@ -1024,12 +1024,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800)
+- [`document.binary\mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800)
 
   **Call shape [`mpack_load_float`](../../docs/core_catalog/bindings/document.lm2#L2800):**
 
   ```lm2
-  document\binary\mpack\mpack_load_float(input_p)
+  document.binary\mpack\mpack_load_float(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-948) · [LMX adapter: document.lm2:2795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2795)
@@ -1042,12 +1042,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845)
+- [`document.binary\mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845)
 
   **Call shape [`mpack_load_u16`](../../docs/core_catalog/bindings/document.lm2#L2845):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u16(input_p)
+  document.binary\mpack\mpack_load_u16(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-851) · [LMX adapter: document.lm2:2840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2840)
@@ -1060,12 +1060,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854)
+- [`document.binary\mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854)
 
   **Call shape [`mpack_load_u32`](../../docs/core_catalog/bindings/document.lm2#L2854):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u32(input_p)
+  document.binary\mpack\mpack_load_u32(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-862) · [LMX adapter: document.lm2:2849](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2849)
@@ -1078,12 +1078,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863)
+- [`document.binary\mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863)
 
   **Call shape [`mpack_load_u64`](../../docs/core_catalog/bindings/document.lm2#L2863):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u64(input_p)
+  document.binary\mpack\mpack_load_u64(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-875) · [LMX adapter: document.lm2:2858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2858)
@@ -1096,14 +1096,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874)
+- [`document.binary\mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874)
 
   Helpers to perform unaligned network-endian loads and stores at arbitrary addresses. Byte-swapping builtins are used if they are available and if they improve performance.
 
   **Call shape [`mpack_load_u8`](../../docs/core_catalog/bindings/document.lm2#L2874):**
 
   ```lm2
-  document\binary\mpack\mpack_load_u8(input_p)
+  document.binary\mpack\mpack_load_u8(input_p)
   ```
 
   <details>
@@ -1124,14 +1124,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960)
+- [`document.binary\mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960)
 
   Deprecated.
 
   **Call shape [`mpack_print`](../../docs/core_catalog/bindings/document.lm2#L2960):**
 
   ```lm2
-  document\binary\mpack\mpack_print(input_data input_len)
+  document.binary\mpack\mpack_print(input_data input_len)
   ```
 
   <details>
@@ -1151,14 +1151,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041)
+- [`document.binary\mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041)
 
   Converts a blob of MessagePack to a pseudo-JSON string for debugging purposes, placing the result in the given buffer with a null-terminator.
 
   **Call shape [`mpack_print_data_to_buffer`](../../docs/core_catalog/bindings/document.lm2#L3041):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
+  document.binary\mpack\mpack_print_data_to_buffer(input_data input_data_size input_buffer input_buffer_size)
   ```
 
   <details>
@@ -1182,14 +1182,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010)
+- [`document.binary\mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010)
 
   Converts a node to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
   **Call shape [`mpack_print_data_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3010):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
+  document.binary\mpack\mpack_print_data_to_callback(input_data input_size input_callback input_context)
   ```
 
   <details>
@@ -1212,14 +1212,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024)
+- [`document.binary\mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to the given file.
 
   **Call shape [`mpack_print_data_to_file`](../../docs/core_catalog/bindings/document.lm2#L3024):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
+  document.binary\mpack\mpack_print_data_to_file(input_data input_len input_file)
   ```
 
   **C implementation:** [mpack-reader.c:1252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1252)
@@ -1232,14 +1232,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967)
+- [`document.binary\mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967)
 
   Converts a blob of MessagePack to pseudo-JSON for debugging purposes and pretty-prints it to stdout.
 
   **Call shape [`mpack_print_data_to_stdout`](../../docs/core_catalog/bindings/document.lm2#L2967):**
 
   ```lm2
-  document\binary\mpack\mpack_print_data_to_stdout(input_data input_len)
+  document.binary\mpack\mpack_print_data_to_stdout(input_data input_len)
   ```
 
   **Implementation in header:** [mpack-reader.h:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-863) · [LMX adapter: document.lm2:2953](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2953)
@@ -1252,14 +1252,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474)
+- [`document.binary\mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474)
 
   Converts the MessagePack contained in the given `FILE*` to pseudo-JSON for debugging purposes, calling the given callback as many times as is necessary to output the character data.
 
   **Call shape [`mpack_print_stdfile_to_callback`](../../docs/core_catalog/bindings/document.lm2#L3474):**
 
   ```lm2
-  document\binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
+  document.binary\mpack\mpack_print_stdfile_to_callback(input_file input_callback input_context)
   ```
 
   **C implementation:** [mpack-reader.c:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-1269)
@@ -1272,14 +1272,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035)
+- [`document.binary\pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035)
 
   Decode a bool value in varint format.
 
   **Call shape [`pb_decode_bool`](../../docs/core_catalog/bindings/document.lm2#L8035):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_bool(input_stream input_dest)
+  document.binary\nanopb\pb_decode_bool(input_stream input_dest)
   ```
 
   <a id="worked-capi_d09f8c7bad46bb3c"></a>
@@ -1289,7 +1289,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_decode_bool(stream dest)
+  flag :native_bool document.binary\nanopb\pb_decode_bool(stream dest)
   if: flag
       matches += 1
   ```
@@ -1313,14 +1313,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007)
+- [`document.binary\pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007)
 
   Decode a double value into float variable.
 
   **Call shape [`pb_decode_double_as_float`](../../docs/core_catalog/bindings/document.lm2#L8007):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
+  document.binary\nanopb\pb_decode_double_as_float(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:1767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1767)
@@ -1333,14 +1333,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`document\binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021)
+- [`document.binary\pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021)
 
   Decode an integer in the zig-zagged svarint format. This works for sint32 and sint64.
 
   **Call shape [`pb_decode_svarint`](../../docs/core_catalog/bindings/document.lm2#L8021):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_svarint(input_stream input_dest)
+  document.binary\nanopb\pb_decode_svarint(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1460)
@@ -1353,14 +1353,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113)
+- [`document.binary\pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113)
 
   Decode an integer in the varint format. This works for enum, int32, int64, uint32 and uint64 field types.
 
   **Call shape [`pb_decode_varint`](../../docs/core_catalog/bindings/document.lm2#L8113):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint(input_stream input_dest)
+  document.binary\nanopb\pb_decode_varint(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-246)
@@ -1373,14 +1373,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099)
+- [`document.binary\pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099)
 
   Decode an integer in the varint format. This works for enum, int32, and uint32 field types.
 
   **Call shape [`pb_decode_varint32`](../../docs/core_catalog/bindings/document.lm2#L8099):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_varint32(input_stream input_dest)
+  document.binary\nanopb\pb_decode_varint32(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-240)
@@ -1402,14 +1402,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `maxsize`, `byte_count`, `buffer_size`, `size`, `bufsize`, `length` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `substream`, `wire_type`, `eof` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710)
+- [`document.binary\mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710)
 
   Expects a string map key matching one of the strings in the given key list, marking it as found in the given bool array and returning its index.
 
   **Call shape [`mpack_expect_key_cstr`](../../docs/core_catalog/bindings/document.lm2#L3710):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
+  document.binary\mpack\mpack_expect_key_cstr(input_reader input_keys input_found input_count)
   ```
 
   <details>
@@ -1444,14 +1444,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470)
+- [`document.binary\mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470)
 
   Reads a nil, raising `mpack_error_type` if the value is not nil.
 
   **Call shape [`mpack_expect_nil`](../../docs/core_catalog/bindings/document.lm2#L6470):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_nil(input_reader)
+  document.binary\mpack\mpack_expect_nil(input_reader)
   ```
 
   <details>
@@ -1471,14 +1471,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386)
+- [`document.binary\mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386)
 
   Reads the start of a string, returning its size in bytes.
 
   **Call shape [`mpack_expect_str`](../../docs/core_catalog/bindings/document.lm2#L6386):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str(input_reader)
+  document.binary\mpack\mpack_expect_str(input_reader)
   ```
 
   <details>
@@ -1506,14 +1506,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118)
+- [`document.binary\mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118)
 
   Reads a string of at most the given size, writing it into the given buffer and returning its size in bytes.
 
   **Call shape [`mpack_expect_str_buf`](../../docs/core_catalog/bindings/document.lm2#L4118):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
+  document.binary\mpack\mpack_expect_str_buf(input_reader input_buf input_bufsize)
   ```
 
   <details>
@@ -1536,14 +1536,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625)
+- [`document.binary\mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625)
 
   Reads the start of a string, raising an error if its length is not exactly the given number of bytes (not including any null-terminator.)
 
   **Call shape [`mpack_expect_str_length`](../../docs/core_catalog/bindings/document.lm2#L4625):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_length(input_reader input_count)
+  document.binary\mpack\mpack_expect_str_length(input_reader input_count)
   ```
 
   <details>
@@ -1568,14 +1568,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778)
+- [`document.binary\mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778)
 
   Reads a string, ensuring it exactly matches the given string.
 
   **Call shape [`mpack_expect_str_match`](../../docs/core_catalog/bindings/document.lm2#L3778):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
+  document.binary\mpack\mpack_expect_str_match(input_reader input_str input_length)
   ```
 
   <details>
@@ -1596,14 +1596,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678)
+- [`document.binary\mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678)
 
   Reads the start of a string, raising an error if its length is not at most the given number of bytes (not including any null-terminator.)
 
   **Call shape [`mpack_expect_str_max`](../../docs/core_catalog/bindings/document.lm2#L4678):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_str_max(input_reader input_maxsize)
   ```
 
   <details>
@@ -1628,14 +1628,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047)
+- [`document.binary\mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047)
 
   Reads a MessagePack object header (an MPack tag), expecting it to exactly match the given tag.
 
   **Call shape [`mpack_expect_tag`](../../docs/core_catalog/bindings/document.lm2#L4047):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_tag(input_reader input_tag)
+  document.binary\mpack\mpack_expect_tag(input_reader input_tag)
   ```
 
   <details>
@@ -1666,14 +1666,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165)
+- [`document.binary\mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165)
 
   Reads a string into the given buffer, ensures it is a valid UTF-8 string without NUL characters, and adds a null-terminator at the end.
 
   **Call shape [`mpack_expect_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4165):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
+  document.binary\mpack\mpack_expect_utf8_cstr(input_reader input_buf input_size)
   ```
 
   <details>
@@ -1698,14 +1698,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488)
+- [`document.binary\mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488)
 
   Reads a string with the given total maximum size (including space for a null-terminator), allocates storage for it, ensures it is valid UTF-8 with no null-bytes, and adds a null-terminator at the end. You assume ownership of the returned pointer if reading succeeds.
 
   **Call shape [`mpack_expect_utf8_cstr_alloc`](../../docs/core_catalog/bindings/document.lm2#L4488):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
+  document.binary\mpack\mpack_expect_utf8_cstr_alloc(input_reader input_maxsize)
   ```
 
   <details>
@@ -1739,14 +1739,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296)
+- [`document.binary\mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296)
 
   Parses the next MessagePack object header (an MPack tag) without advancing the reader.
 
   **Call shape [`mpack_peek_tag`](../../docs/core_catalog/bindings/document.lm2#L6296):**
 
   ```lm2
-  document\binary\mpack\mpack_peek_tag(input_reader)
+  document.binary\mpack\mpack_peek_tag(input_reader)
   ```
 
   <details>
@@ -1775,14 +1775,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191)
+- [`document.binary\mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191)
 
   Reads bytes from a string, binary blob or extension object, copying them into the given buffer.
 
   **Call shape [`mpack_read_bytes`](../../docs/core_catalog/bindings/document.lm2#L4191):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_bytes(input_reader input_p input_count)
   ```
 
   <details>
@@ -1810,14 +1810,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451)
+- [`document.binary\mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451)
 
   Reads bytes from a string, binary blob or extension object, allocating storage for them and returning the allocated pointer.
 
   **Call shape [`mpack_read_bytes_alloc`](../../docs/core_catalog/bindings/document.lm2#L4451):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
+  document.binary\mpack\mpack_read_bytes_alloc(input_reader input_count)
   ```
 
   <a id="worked-capi_a1ec6f051041eb91"></a>
@@ -1826,7 +1826,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   Save the address returned by `mpack_read_bytes_alloc` and check it before accessing the data.
 
   ```lm2
-  address :@char document\binary\mpack\mpack_read_bytes_alloc(reader count)
+  address :@char document.binary\mpack\mpack_read_bytes_alloc(reader count)
   hasAddress :int (address != 0)
   ```
 
@@ -1852,14 +1852,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516)
+- [`document.binary\mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516)
 
   This can optionally add a null-terminator, but it does not check whether the data contains null bytes. This must be done separately in a cstring read function (possibly as part of a UTF-8 check.)
 
   **Call shape [`mpack_read_bytes_alloc_impl`](../../docs/core_catalog/bindings/document.lm2#L4516):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
+  document.binary\mpack\mpack_read_bytes_alloc_impl(input_reader input_count input_null_terminated)
   ```
 
   **C implementation:** [mpack-reader.c:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-508)
@@ -1872,14 +1872,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387)
+- [`document.binary\mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387)
 
   Reads bytes from a string, binary blob or extension object in-place in the buffer. This can be used to avoid copying the data.
 
   **Call shape [`mpack_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4387):**
 
   ```lm2
-  document\binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
+  document.binary\mpack\mpack_read_bytes_inplace(input_reader input_count)
   ```
 
   <details>
@@ -1923,14 +1923,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225)
+- [`document.binary\mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225)
 
   Reads bytes from a string, ensures that the string contains no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
   **Call shape [`mpack_read_cstr`](../../docs/core_catalog/bindings/document.lm2#L4225):**
 
   ```lm2
-  document\binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
+  document.binary\mpack\mpack_read_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   <details>
@@ -1970,14 +1970,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208)
+- [`document.binary\mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208)
 
   Reads count bytes into p. Used when there are not enough bytes left in the buffer to satisfy a read.
 
   **Call shape [`mpack_read_native_straddle`](../../docs/core_catalog/bindings/document.lm2#L4208):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_native_straddle(input_reader input_p input_count)
   ```
 
   **C implementation:** [mpack-reader.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-294)
@@ -1990,14 +1990,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302)
+- [`document.binary\mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302)
 
   Reads a MessagePack object header (an MPack tag.)
 
   **Call shape [`mpack_read_tag`](../../docs/core_catalog/bindings/document.lm2#L6302):**
 
   ```lm2
-  document\binary\mpack\mpack_read_tag(input_reader)
+  document.binary\mpack\mpack_read_tag(input_reader)
   ```
 
   <details>
@@ -2034,14 +2034,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236)
+- [`document.binary\mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236)
 
   Reads bytes from a string, ensures that the string is valid UTF-8 with no NUL bytes, copies the bytes into the given buffer and adds a null-terminator.
 
   **Call shape [`mpack_read_utf8_cstr`](../../docs/core_catalog/bindings/document.lm2#L4236):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
+  document.binary\mpack\mpack_read_utf8_cstr(input_reader input_buf input_buffer_size input_byte_count)
   ```
 
   <details>
@@ -2084,14 +2084,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332)
+- [`document.binary\mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332)
 
   Returns the custom context for reader callbacks.
 
   **Call shape [`mpack_reader_context`](../../docs/core_catalog/bindings/document.lm2#L6332):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_context(input_reader)
+  document.binary\mpack\mpack_reader_context(input_reader)
   ```
 
   <details>
@@ -2113,14 +2113,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270)
+- [`document.binary\mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270)
 
   Cleans up the MPack reader, ensuring that all compound elements have been completely read. Returns the final error state of the reader.
 
   **Call shape [`mpack_reader_destroy`](../../docs/core_catalog/bindings/document.lm2#L6270):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_destroy(input_reader)
+  document.binary\mpack\mpack_reader_destroy(input_reader)
   ```
 
   <details>
@@ -2147,12 +2147,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431)
+- [`document.binary\mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431)
 
   **Call shape [`mpack_reader_ensure_straddle`](../../docs/core_catalog/bindings/document.lm2#L4431):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
+  document.binary\mpack\mpack_reader_ensure_straddle(input_reader input_count)
   ```
 
   Source: [mpack-reader.h:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-898) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
@@ -2163,14 +2163,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087)
+- [`document.binary\mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087)
 
   Sets the custom pointer to pass to the reader callbacks, such as fill or teardown.
 
   **Call shape [`mpack_reader_set_context`](../../docs/core_catalog/bindings/document.lm2#L4087):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_context(input_reader input_context)
+  document.binary\mpack\mpack_reader_set_context(input_reader input_context)
   ```
 
   <details>
@@ -2190,12 +2190,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406)
+- [`document.binary\mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406)
 
   **Call shape [`mpack_reader_track_bytes`](../../docs/core_catalog/bindings/document.lm2#L4406):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_bytes(input_reader input_count)
+  document.binary\mpack\mpack_reader_track_bytes(input_reader input_count)
   ```
 
   **Implementation in header:** [mpack-reader.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-944) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
@@ -2208,12 +2208,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412)
+- [`document.binary\mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412)
 
   **Call shape [`mpack_reader_track_str_bytes_all`](../../docs/core_catalog/bindings/document.lm2#L4412):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
+  document.binary\mpack\mpack_reader_track_str_bytes_all(input_reader input_count)
   ```
 
   **Implementation in header:** [mpack-reader.h:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-949) · [LMX adapter: document.lm2:4399](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4399)
@@ -2226,14 +2226,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438)
+- [`document.binary\mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438)
 
   Returns true if it's a good idea to read the given number of bytes in-place.
 
   **Call shape [`mpack_should_read_bytes_inplace`](../../docs/core_catalog/bindings/document.lm2#L4438):**
 
   ```lm2
-  document\binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
+  document.binary\mpack\mpack_should_read_bytes_inplace(input_reader input_count)
   ```
 
   <details>
@@ -2261,14 +2261,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463)
+- [`document.binary\mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463)
 
   Skips bytes from the underlying stream. This is used only to skip the contents of a string, binary blob or extension object.
 
   **Call shape [`mpack_skip_bytes`](../../docs/core_catalog/bindings/document.lm2#L4463):**
 
   ```lm2
-  document\binary\mpack\mpack_skip_bytes(input_reader input_count)
+  document.binary\mpack\mpack_skip_bytes(input_reader input_count)
   ```
 
   **C implementation:** [mpack-reader.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-395)
@@ -2281,14 +2281,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085)
+- [`document.binary\pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085)
 
   Decode the tag for the next field in the stream. Gives the wire type and field tag. At end of the message, returns false and sets eof to true.
 
   **Call shape [`pb_decode_tag`](../../docs/core_catalog/bindings/document.lm2#L8085):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
+  document.binary\nanopb\pb_decode_tag(input_stream input_wire_type input_tag input_eof)
   ```
 
   **C implementation:** [pb_decode.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-294)
@@ -2301,14 +2301,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811)
+- [`document.binary\pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811)
 
   Create an input stream for reading from a memory buffer.
 
   **Call shape [`pb_istream_from_buffer`](../../docs/core_catalog/bindings/document.lm2#L7811):**
 
   ```lm2
-  document\binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
+  document.binary\nanopb\pb_istream_from_buffer(input_buf input_msglen)
   ```
 
   <details>
@@ -2332,14 +2332,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352)
+- [`document.binary\pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352)
 
   Make a limited-length substream for reading a PB_WT_STRING field.
 
   **Call shape [`pb_make_string_substream`](../../docs/core_catalog/bindings/document.lm2#L8352):**
 
   ```lm2
-  document\binary\nanopb\pb_make_string_substream(input_stream input_substream)
+  document.binary\nanopb\pb_make_string_substream(input_stream input_substream)
   ```
 
   <details>
@@ -2369,14 +2369,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 | `buf`, `dest`, `data`, `size`, `buffer`, `bufsize`, `byte_count` | Storage for decoded bytes and its capacity. Byte/string operations count bytes; array/map count describes elements or pairs as defined by the format. |
 | `fields`, `dest_struct`, `error`, `wire_type`, `fill`, `skip`, `teardown`, `error_fn` | Nanopb takes a field descriptor and destination object; substream bounds a nested field, and wire_type selects its decoding. Callbacks supply bytes and report errors. |
 
-- [`document\binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312)
+- [`document.binary\mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312)
 
   Reads a timestamp.
 
   **Call shape [`mpack_expect_timestamp`](../../docs/core_catalog/bindings/document.lm2#L6312):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp(input_reader)
+  document.binary\mpack\mpack_expect_timestamp(input_reader)
   ```
 
   <details>
@@ -2396,14 +2396,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249)
+- [`document.binary\mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249)
 
   Reads a timestamp in seconds, truncating the nanoseconds (if any).
 
   **Call shape [`mpack_expect_timestamp_truncate`](../../docs/core_catalog/bindings/document.lm2#L6249):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_timestamp_truncate(input_reader)
+  document.binary\mpack\mpack_expect_timestamp_truncate(input_reader)
   ```
 
   <details>
@@ -2423,14 +2423,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476)
+- [`document.binary\mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476)
 
   Reads a boolean, raising `mpack_error_type` if its value is not `true.`
 
   **Call shape [`mpack_expect_true`](../../docs/core_catalog/bindings/document.lm2#L6476):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_true(input_reader)
+  document.binary\mpack\mpack_expect_true(input_reader)
   ```
 
   **C implementation:** [mpack-expect.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-expect.c&lang=en#line-334)
@@ -2443,14 +2443,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126)
+- [`document.binary\mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126)
 
   Reads a string into the given buffer, ensuring it is a valid UTF-8 string and returning its size in bytes.
 
   **Call shape [`mpack_expect_utf8`](../../docs/core_catalog/bindings/document.lm2#L4126):**
 
   ```lm2
-  document\binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
+  document.binary\mpack\mpack_expect_utf8(input_reader input_buf input_bufsize)
   ```
 
   <details>
@@ -2479,12 +2479,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809)
+- [`document.binary\mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809)
 
   **Call shape [`mpack_load_i16`](../../docs/core_catalog/bindings/document.lm2#L2809):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i16(input_p)
+  document.binary\mpack\mpack_load_i16(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-939) · [LMX adapter: document.lm2:2804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2804)
@@ -2497,12 +2497,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818)
+- [`document.binary\mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818)
 
   **Call shape [`mpack_load_i32`](../../docs/core_catalog/bindings/document.lm2#L2818):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i32(input_p)
+  document.binary\mpack\mpack_load_i32(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-940) · [LMX adapter: document.lm2:2813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2813)
@@ -2515,12 +2515,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827)
+- [`document.binary\mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827)
 
   **Call shape [`mpack_load_i64`](../../docs/core_catalog/bindings/document.lm2#L2827):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i64(input_p)
+  document.binary\mpack\mpack_load_i64(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-941) · [LMX adapter: document.lm2:2822](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2822)
@@ -2533,12 +2533,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836)
+- [`document.binary\mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836)
 
   **Call shape [`mpack_load_i8`](../../docs/core_catalog/bindings/document.lm2#L2836):**
 
   ```lm2
-  document\binary\mpack\mpack_load_i8(input_p)
+  document.binary\mpack\mpack_load_i8(input_p)
   ```
 
   **Implementation in header:** [mpack-common.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.h&lang=en#line-938) · [LMX adapter: document.lm2:2831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-2831)
@@ -2551,14 +2551,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200)
+- [`document.binary\mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200)
 
   Reads count bytes into p, deferring to mpack_read_native_straddle() if more bytes are needed than are available in the buffer.
 
   **Call shape [`mpack_read_native`](../../docs/core_catalog/bindings/document.lm2#L4200):**
 
   ```lm2
-  document\binary\mpack\mpack_read_native(input_reader input_p input_count)
+  document.binary\mpack\mpack_read_native(input_reader input_p input_count)
   ```
 
   **Implementation in header:** [mpack-reader.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-918) · [LMX adapter: document.lm2:4182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4182)
@@ -2571,14 +2571,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500)
+- [`document.binary\mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500)
 
   Reads a timestamp contained in an ext object of the given size, closing the ext type.
 
   **Call shape [`mpack_read_timestamp`](../../docs/core_catalog/bindings/document.lm2#L4500):**
 
   ```lm2
-  document\binary\mpack\mpack_read_timestamp(input_reader input_size)
+  document.binary\mpack\mpack_read_timestamp(input_reader input_size)
   ```
 
   <details>
@@ -2608,14 +2608,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178)
+- [`document.binary\mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178)
 
   Reads bytes from a string, ensures that the string is valid UTF-8, and copies the bytes into the given buffer.
 
   **Call shape [`mpack_read_utf8`](../../docs/core_catalog/bindings/document.lm2#L4178):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
+  document.binary\mpack\mpack_read_utf8(input_reader input_p input_byte_count)
   ```
 
   <details>
@@ -2652,14 +2652,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395)
+- [`document.binary\mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395)
 
   Reads bytes from a string in-place in the buffer and ensures they are valid UTF-8. This can be used to avoid copying the data.
 
   **Call shape [`mpack_read_utf8_inplace`](../../docs/core_catalog/bindings/document.lm2#L4395):**
 
   ```lm2
-  document\binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
+  document.binary\mpack\mpack_read_utf8_inplace(input_reader input_count)
   ```
 
   <details>
@@ -2707,14 +2707,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`document\binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425)
+- [`document.binary\mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425)
 
   Ensures there are at least `count` bytes left in the data, raising an error and returning false if more data cannot be made available.
 
   **Call shape [`mpack_reader_ensure`](../../docs/core_catalog/bindings/document.lm2#L4425):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_ensure(input_reader input_count)
+  document.binary\mpack\mpack_reader_ensure(input_reader input_count)
   ```
 
   **Implementation in header:** [mpack-reader.h:905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-905) · [LMX adapter: document.lm2:4416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-4416)
@@ -2727,14 +2727,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276)
+- [`document.binary\mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276)
 
   Queries the error state of the MPack reader.
 
   **Call shape [`mpack_reader_error`](../../docs/core_catalog/bindings/document.lm2#L6276):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_error(input_reader)
+  document.binary\mpack\mpack_reader_error(input_reader)
   ```
 
   <details>
@@ -2755,14 +2755,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979)
+- [`document.binary\mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979)
 
   Places the reader in the given error state, calling the error callback if one is set.
 
   **Call shape [`mpack_reader_flag_error`](../../docs/core_catalog/bindings/document.lm2#L3979):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_flag_error(input_reader input_error)
   ```
 
   <details>
@@ -2786,14 +2786,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968)
+- [`document.binary\mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968)
 
   Places the reader in the given error state if the given error is not mpack_ok, returning the resulting error state of the reader.
 
   **Call shape [`mpack_reader_flag_if_error`](../../docs/core_catalog/bindings/document.lm2#L3968):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_flag_if_error(input_reader input_error)
   ```
 
   <details>
@@ -2817,14 +2817,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251)
+- [`document.binary\mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251)
 
   Initializes an MPack reader with the given buffer. The reader does not assume ownership of the buffer, but the buffer must be writeable if a fill function will be used to refill it.
 
   **Call shape [`mpack_reader_init`](../../docs/core_catalog/bindings/document.lm2#L4251):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
+  document.binary\mpack\mpack_reader_init(input_reader input_buffer input_size input_count)
   ```
 
   **C implementation:** [mpack-reader.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-32)
@@ -2837,14 +2837,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765)
+- [`document.binary\mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765)
 
   Initializes an MPack reader to parse a pre-loaded contiguous chunk of data. The reader does not assume ownership of the data.
 
   **Call shape [`mpack_reader_init_data`](../../docs/core_catalog/bindings/document.lm2#L3765):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
+  document.binary\mpack\mpack_reader_init_data(input_reader input_data input_count)
   ```
 
   **C implementation:** [mpack-reader.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-57)
@@ -2857,14 +2857,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987)
+- [`document.binary\mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987)
 
   Initializes an MPack reader directly into an error state. Use this if you are writing a wrapper to mpack_reader_init() which can fail its setup.
 
   **Call shape [`mpack_reader_init_error`](../../docs/core_catalog/bindings/document.lm2#L3987):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_error(input_reader input_error)
+  document.binary\mpack\mpack_reader_init_error(input_reader input_error)
   ```
 
   **C implementation:** [mpack-reader.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.c&lang=en#line-49)
@@ -2877,14 +2877,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685)
+- [`document.binary\mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685)
 
   Deprecated.
 
   **Call shape [`mpack_reader_init_file`](../../docs/core_catalog/bindings/document.lm2#L3685):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_file(input_reader input_filename)
+  document.binary\mpack\mpack_reader_init_file(input_reader input_filename)
   ```
 
   <details>
@@ -2904,14 +2904,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692)
+- [`document.binary\mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692)
 
   Initializes an MPack reader that reads from a file.
 
   **Call shape [`mpack_reader_init_filename`](../../docs/core_catalog/bindings/document.lm2#L3692):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_filename(input_reader input_filename)
+  document.binary\mpack\mpack_reader_init_filename(input_reader input_filename)
   ```
 
   <details>
@@ -2931,14 +2931,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103)
+- [`document.binary\mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103)
 
   Initializes an MPack reader that reads from a libc FILE. This can be used to read from stdin, or from a file opened separately.
 
   **Call shape [`mpack_reader_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L4103):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
+  document.binary\mpack\mpack_reader_init_stdfile(input_reader input_stdfile input_close_when_done)
   ```
 
   <details>
@@ -2960,7 +2960,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750)
+- [`document.binary\mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750)
 
   Returns bytes left in the reader's buffer.
 
@@ -2969,7 +2969,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
   **Call shape [`mpack_reader_remaining`](../../docs/core_catalog/bindings/document.lm2#L3750):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_remaining(input_reader input_data)
+  document.binary\mpack\mpack_reader_remaining(input_reader input_data)
   ```
 
   <details>
@@ -2998,14 +2998,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999)
+- [`document.binary\mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999)
 
   Sets the error function to call when an error is flagged on the reader.
 
   **Call shape [`mpack_reader_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L3999):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
+  document.binary\mpack\mpack_reader_set_error_handler(input_reader input_error_fn)
   ```
 
   <details>
@@ -3031,14 +3031,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011)
+- [`document.binary\mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011)
 
   Sets the fill function to refill the data buffer when it runs out of data.
 
   **Call shape [`mpack_reader_set_fill`](../../docs/core_catalog/bindings/document.lm2#L4011):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_fill(input_reader input_fill)
+  document.binary\mpack\mpack_reader_set_fill(input_reader input_fill)
   ```
 
   <details>
@@ -3067,14 +3067,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023)
+- [`document.binary\mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023)
 
   Sets the skip function to discard bytes from the source stream.
 
   **Call shape [`mpack_reader_set_skip`](../../docs/core_catalog/bindings/document.lm2#L4023):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_skip(input_reader input_skip)
+  document.binary\mpack\mpack_reader_set_skip(input_reader input_skip)
   ```
 
   <details>
@@ -3102,14 +3102,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035)
+- [`document.binary\mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035)
 
   Sets the teardown function to call when the reader is destroyed.
 
   **Call shape [`mpack_reader_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L4035):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
+  document.binary\mpack\mpack_reader_set_teardown(input_reader input_teardown)
   ```
 
   <details>
@@ -3130,12 +3130,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281)
+- [`document.binary\mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281)
 
   **Call shape [`mpack_reader_track_element`](../../docs/core_catalog/bindings/document.lm2#L6281):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_element(input_reader)
+  document.binary\mpack\mpack_reader_track_element(input_reader)
   ```
 
   **Implementation in header:** [mpack-reader.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-936) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
@@ -3148,12 +3148,12 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286)
+- [`document.binary\mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286)
 
   **Call shape [`mpack_reader_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L6286):**
 
   ```lm2
-  document\binary\mpack\mpack_reader_track_peek_element(input_reader)
+  document.binary\mpack\mpack_reader_track_peek_element(input_reader)
   ```
 
   **Implementation in header:** [mpack-reader.h:940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-reader.h&lang=en#line-940) · [LMX adapter: document.lm2:6263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-6263)
@@ -3166,14 +3166,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972)
+- [`document.binary\pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972)
 
   Decode a single protocol buffers message from input stream into a C structure. Returns true on success, false on any failure. The actual struct pointed to by dest must match the description in fields. Callback fields of the destination structure must be initialized by caller. All other fields will be initialized by this function.
 
   **Call shape [`pb_decode`](../../docs/core_catalog/bindings/document.lm2#L7972):**
 
   ```lm2
-  document\binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
+  document.binary\nanopb\pb_decode(input_stream input_fields input_dest_struct)
   ```
 
   <details>
@@ -3201,14 +3201,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993)
+- [`document.binary\pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993)
 
   Extended version of pb_decode, with several options to control the decoding process:
 
   **Call shape [`pb_decode_ex`](../../docs/core_catalog/bindings/document.lm2#L7993):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
+  document.binary\nanopb\pb_decode_ex(input_stream input_fields input_dest_struct input_flags)
   ```
 
   <details>
@@ -3246,14 +3246,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944)
+- [`document.binary\pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944)
 
   Decode a fixed32, sfixed32 or float value. You need to pass a pointer to a 4-byte wide C variable.
 
   **Call shape [`pb_decode_fixed32`](../../docs/core_catalog/bindings/document.lm2#L7944):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed32(input_stream input_dest)
+  document.binary\nanopb\pb_decode_fixed32(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:1474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1474)
@@ -3266,14 +3266,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952)
+- [`document.binary\pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952)
 
   Decode a fixed64, sfixed64 or double value. You need to pass a pointer to a 8-byte wide C variable.
 
   **Call shape [`pb_decode_fixed64`](../../docs/core_catalog/bindings/document.lm2#L7952):**
 
   ```lm2
-  document\binary\nanopb\pb_decode_fixed64(input_stream input_dest)
+  document.binary\nanopb\pb_decode_fixed64(input_stream input_dest)
   ```
 
   **C implementation:** [pb_decode.c:1497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1497)
@@ -3286,14 +3286,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052)
+- [`document.binary\pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052)
 
   Function to read from a pb_istream_t. You can use this if you need to read some custom header data, or to read data in field callbacks.
 
   **Call shape [`pb_read`](../../docs/core_catalog/bindings/document.lm2#L8052):**
 
   ```lm2
-  document\binary\nanopb\pb_read(input_stream input_buf input_count)
+  document.binary\nanopb\pb_read(input_stream input_buf input_count)
   ```
 
   **C implementation:** [pb_decode.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-82)
@@ -3306,14 +3306,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826)
+- [`document.binary\pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826)
 
   Release any allocated pointer fields. If you use dynamic allocation, you should call this for any successfully decoded message when you are done with it. If pb_decode() returns with an error, the message is already released.
 
   **Call shape [`pb_release`](../../docs/core_catalog/bindings/document.lm2#L7826):**
 
   ```lm2
-  document\binary\nanopb\pb_release(input_fields input_dest_struct)
+  document.binary\nanopb\pb_release(input_fields input_dest_struct)
   ```
 
   **C implementation — source variants:** [pb_decode.c:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1424) · [pb_decode.c:1440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_decode.c&lang=en#line-1440)
@@ -3326,14 +3326,14 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   [Explore: How compact binary messages carry records and arrays](../read.html?doc=html/reading/binary-messages.en.md&lang=en)
 
-- [`document\binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930)
+- [`document.binary\pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930)
 
   Skip the field payload data, given the wire type.
 
   **Call shape [`pb_skip_field`](../../docs/core_catalog/bindings/document.lm2#L7930):**
 
   ```lm2
-  document\binary\nanopb\pb_skip_field(input_stream input_wire_type)
+  document.binary\nanopb\pb_skip_field(input_stream input_wire_type)
   ```
 
   <a id="worked-capi_ce05218773a74065"></a>
@@ -3343,7 +3343,7 @@ Decoding advances through input bytes and checks the expected type. MPack expect
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_skip_field(stream wire_type)
+  flag :native_bool document.binary\nanopb\pb_skip_field(stream wire_type)
   if: flag
       matches += 1
   ```

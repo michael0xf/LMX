@@ -36,8 +36,8 @@ C99Help_micro_mlp_tinn:
     ---
     Fixture:
         entry :[]char "capi_4fb2d4d5251fa733"
-        adapter :[]char "ml\\xttrain"
-        call :[]char "ml\\xttrain"
+        adapter :[]char "ml.xttrain"
+        call :[]char "ml.xttrain"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "arg1"
@@ -54,16 +54,16 @@ C99Help_micro_mlp_tinn:
             valueNotation :[]char "0.0"
     ---
     Contracts:
-        ObservePrediction :: (input0 :ml\tinn\Tinn; const: @float: input1 input2; float: input3 nativeResult; return: float)
+        ObservePrediction :: (input0 :ml.tinn\Tinn; const: @float: input1 input2; float: input3 nativeResult; return: float)
     ---
     Examples:
         usage:
-            arg1 :ml\tinn\Tinn
+            arg1 :ml.tinn\Tinn
             const: @float: in tg
             rate :float
             return: float
             run:
-                return: ml\xttrain(arg1 in tg rate)
+                return: ml.xttrain(arg1 in tg rate)
     ---
     Tests:
         file :[]char "micro_mlp_tinn.help.lm2"
@@ -78,7 +78,7 @@ C99Help_micro_mlp_tinn:
             resultType :[]char "float"
             expected :[]char "0.5"
         behavior:
-            arg1 :ml\tinn\Tinn
+            arg1 :ml.tinn\Tinn
             const: @float: in tg
             rate :float
             observePrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction
@@ -86,7 +86,7 @@ C99Help_micro_mlp_tinn:
             check:
                 throws: copy(@(observePrediction\throws))
                 savedPrediction :@C99Help_micro_mlp_tinn\Contracts\ObservePrediction observePrediction
-                input00_00 :ml\tinn\Tinn arg1
+                input00_00 :ml.tinn\Tinn arg1
                 const: @float:
                     input00_01 := in
                     input00_02 := tg

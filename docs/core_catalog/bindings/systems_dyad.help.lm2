@@ -34,8 +34,8 @@ C99Help_systems_dyad:
     ---
     Fixture:
         entry :[]char "capi_5d416440fd4f8901"
-        adapter :[]char "net\\dyad_getBytesSent"
-        call :[]char "net\\dyad_getBytesSent"
+        adapter :[]char "net.dyad_getBytesSent"
+        call :[]char "net.dyad_getBytesSent"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "stream"
@@ -43,10 +43,10 @@ C99Help_systems_dyad:
     ---
     Examples:
         usage:
-            stream :@net\dyad\dyad_Stream
+            stream :@net.dyad\dyad_Stream
             return: int
             run:
-                return: net\dyad_getBytesSent(stream)
+                return: net.dyad_getBytesSent(stream)
     ---
     Tests:
         file :[]char "systems_dyad.help.lm2"
@@ -56,10 +56,10 @@ C99Help_systems_dyad:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Read the sent-byte counter from a newly allocated stream before any connection or write."
         behavior:
-            stream :@net\dyad\dyad_Stream
+            stream :@net.dyad\dyad_Stream
             return: int
             check:
-                input00_00 :@net\dyad\dyad_Stream stream
+                input00_00 :@net.dyad\dyad_Stream stream
                 actual00 :int C99Help_systems_dyad\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0

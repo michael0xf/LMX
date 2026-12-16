@@ -79,7 +79,7 @@ Note On and Note Off fall between the boundaries of one audio block. The voice i
 SystemsFixtures contains MIDI with one note.
 
 ```lmx
-first :@audio\TinySoundFont\tml_message audio\TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
+first :@audio.TinySoundFont\tml_message audio.TinySoundFont\tml_load_memory(@(SystemsFixtures\midi[0]) length(SystemsFixtures\midi))
 Standard\assert(first != 0 && first\type = TinySoundFontNative\TML_NOTE_ON() && first\time = 0)
 Standard\assert(first\data\bytes\first\key = 60 && first\data\bytes\second\velocity = 100)
 Standard\assert(first\next != 0 && first\next\type = TinySoundFontNative\TML_NOTE_OFF() && first\next\time = 500)
@@ -88,7 +88,7 @@ Standard\assert(first\next\data\bytes\first\key = 60 && first\next\next = 0)
 
 Key 60 has events at zero and 500 ms; no waveform is stored here.
 
-Example and operations: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-9) · [audio\\TinySoundFont\\tml\_load\_memory](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-127).
+Full example: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -114,14 +114,14 @@ The MIDI example turns key 60 on at velocity 100 and turns it off 500 ms later. 
 first is a loaded MIDI list; counters and output times are declared.
 
 ```lmx
-Standard\assert(audio\TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
+Standard\assert(audio.TinySoundFont\tml_get_info(first @channels @programs @notes @start @duration) = 1)
 Standard\assert(channels = 1 && notes = 1 && start = 0 && duration = 500)
-audio\TinySoundFont\tml_free(first)
+audio.TinySoundFont\tml_free(first)
 ```
 
 One channel, one note and 500 ms describe the score, not audio samples.
 
-Example and operations: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-21) · [audio\\TinySoundFont\\tml\_get\_info](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-199) · [audio\\TinySoundFont\\tml\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-652).
+Full example: [more\_systems\_midi\_note\_duration.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_midi_note_duration.lm3&lang=en#line-21).
 
 <a id="reading-figure-5"></a>
 
@@ -140,14 +140,12 @@ An envelope describes amplitude over time and may include a release stage after 
 font is a loaded tsf configured for mono 44,100 Hz output; preset zero exists.
 
 ```lmx
-audio\tsf_note_on(font 0 60 1.0)
+audio.tsf_note_on(font 0 60 1.0)
 samples :[22050]short
-audio\tsf_render_short(font @samples[0] 22050 0)
+audio.tsf_render_short(font @samples[0] 22050 0)
 ```
 
 22,050 mono frames store half a second; the caller owns the font lifecycle.
-
-Example and operations: [audio.lm2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-486) · [audio\\tsf\_render\_short](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-597).
 
 <a id="reading-figure-6"></a>
 

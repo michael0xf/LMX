@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\event`.
+Группа: `net.event`.
 
 Регистрация связывает источник события, условие готовности и callback. Один цикл может обслуживать много источников; остановка цикла завершает ожидание, а удаление события снимает конкретную регистрацию.
 
@@ -28,14 +28,14 @@
 | `pollcb`, `pollset`, `size`, `p`, `flags`, `method`, `descriptor` | Create возвращает pollcb/pollset ёмкостью size элементов, используя pool p. Flags/method выбирает возможности и backend; descriptor задаёт добавляемый или удаляемый дескриптор. |
 | `timeout`, `func`, `baton`, `num`, `descriptors` | Timeout — ожидание в микросекундах. Pollcb вызывает func с baton для готовых дескрипторов; pollset_poll возвращает их массив через descriptors и количество через num. |
 
-- [`net\event\poll`](../../docs/core_catalog/bindings/net.lm2#L9664)
+- [`net.event\poll`](../../docs/core_catalog/bindings/net.lm2#L9664)
 
   Опрос descriptor в structure опроса. Число сигнализированных descriptor возвращается в третьем argument. Это блокирующий вызов, и он не вернется до тех пор, пока не будет сигнализирован descriptor или не истечет timeout. field rtnevents в array apr_pollfd_t будет заполнено только в том случае, если return value равно APR_SUCCESS.
 
   **Форма вызова [`apr_poll`](../../docs/core_catalog/bindings/net.lm2#L9664):**
 
   ```lm2
-  net\event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
+  net.event\apr\poll(input_aprset input_numsock input_nsds input_timeout)
   ```
 
   **Реализация C — варианты исходников:** [os2/poll.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpoll.c&lang=ru#line-21) · [unix/poll.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpoll.c&lang=ru#line-71) · [select.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fselect.c&lang=ru#line-32)
@@ -48,14 +48,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807)
+- [`net.event\poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807)
 
   Верните печатное представление method опроса по умолчанию (APR_POLLSET_DEFAULT).
 
   **Форма вызова [`apr_poll_method_defname`](../../docs/core_catalog/bindings/net.lm2#L9807):**
 
   ```lm2
-  net\event\apr\poll_method_defname()
+  net.event\apr\poll_method_defname()
   ```
 
   **Реализация C — варианты исходников:** [os2/pollset.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=ru#line-311) · [unix/pollset.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=ru#line-191)
@@ -68,14 +68,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633)
+- [`net.event\pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633)
 
   Добавьте descriptor socket или файла в pollcb. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data всякий раз, когда этот descriptor сигнализируется в apr_pollcb_poll(). В отличие от apr_pollset API, , descriptor не копируется, и пользователи должны сохранить memory, используемую descriptor, так как из apr_pollcb_poll им будет возвращен тот же pointer.
 
   **Форма вызова [`apr_pollcb_add`](../../docs/core_catalog/bindings/net.lm2#L9633):**
 
   ```lm2
-  net\event\apr\pollcb_add(input_pollcb input_descriptor)
+  net.event\apr\pollcb_add(input_pollcb input_descriptor)
   ```
 
   <details>
@@ -97,14 +97,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732)
+- [`net.event\pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732)
 
   Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова [`apr_pollcb_create`](../../docs/core_catalog/bindings/net.lm2#L9732):**
 
   ```lm2
-  net\event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
+  net.event\apr\pollcb_create(input_pollcb input_size input_p input_flags)
   ```
 
   **Реализация C:** [pollcb.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=ru#line-183)
@@ -117,14 +117,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754)
+- [`net.event\pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754)
 
   Настройка object pollcb Если flags содержит APR_POLLSET_WAKEABLE, тогда создается pollcb с дополнительным внутренним object канала, используемым для вызова apr_pollcb_wakeup(). Фактический размер pollcb в этом случае равен `size` + 1. Pollcb и поддерживается только на некоторых платформах; вызов apr_pollcb_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова [`apr_pollcb_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9754):**
 
   ```lm2
-  net\event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
+  net.event\apr\pollcb_create_ex(input_pollcb input_size input_p input_flags input_method)
   ```
 
   **Реализация C:** [pollcb.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=ru#line-90)
@@ -137,14 +137,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829)
+- [`net.event\pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829)
 
   Верните печатное представление method pollcb.
 
   **Форма вызова [`apr_pollcb_method_name`](../../docs/core_catalog/bindings/net.lm2#L9829):**
 
   ```lm2
-  net\event\apr\pollcb_method_name(input_pollcb)
+  net.event\apr\pollcb_method_name(input_pollcb)
   ```
 
   **Реализация C:** [pollcb.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=ru#line-221)
@@ -157,14 +157,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617)
+- [`net.event\pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617)
 
   Блокировка активности descriptor(ов) в pollcb. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одном или нескольких вызовах callback, в зависимости от реализации. APR_EINTR будет возвращен, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE и apr_pollcb_wakeup() был вызван во время ожидания активности.
 
   **Форма вызова [`apr_pollcb_poll`](../../docs/core_catalog/bindings/net.lm2#L9617):**
 
   ```lm2
-  net\event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
+  net.event\apr\pollcb_poll(input_pollcb input_timeout input_func input_baton)
   ```
 
   **Реализация C:** [pollcb.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=ru#line-205)
@@ -177,14 +177,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642)
+- [`net.event\pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642)
 
   Удалить descriptor из pollcb. Если descriptor не найден, возвращается APR_NOTFOUND. apr_pollcb_remove() нельзя использовать для удаления подмножества запрошенных событий для descriptor. field reqevents в parameter apr_pollfd_t должно содержать то же значение при удалении, что и при добавлении.
 
   **Форма вызова [`apr_pollcb_remove`](../../docs/core_catalog/bindings/net.lm2#L9642):**
 
   ```lm2
-  net\event\apr\pollcb_remove(input_pollcb input_descriptor)
+  net.event\apr\pollcb_remove(input_pollcb input_descriptor)
   ```
 
   **Реализация C:** [pollcb.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollcb.c&lang=ru#line-198)
@@ -197,14 +197,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819)
+- [`net.event\pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819)
 
   Прервите заблокированный вызов apr_pollcb_poll(). Если pollcb не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
   **Форма вызова [`apr_pollcb_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9819):**
 
   ```lm2
-  net\event\apr\pollcb_wakeup(input_pollcb)
+  net.event\apr\pollcb_wakeup(input_pollcb)
   ```
 
   <a id="worked-capi_8693b60fab130aa4"></a>
@@ -213,7 +213,7 @@
   Вызовем `pollcb_wakeup` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\event\apr\apr_status_t net\event\apr\pollcb_wakeup(pollcb)
+  observed :net.event\apr\apr_status_t net.event\apr\pollcb_wakeup(pollcb)
   matched :int (observed = expectedStatus)
   ```
 
@@ -229,14 +229,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702)
+- [`net.event\pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702)
 
   Добавьте descriptor socket или файла в набор опросов. Если вы установили client_data в descriptor, это значение будет возвращаться в field client_data каждый раз, когда этот descriptor сигнализируется в apr_pollset_poll().
 
   **Форма вызова [`apr_pollset_add`](../../docs/core_catalog/bindings/net.lm2#L9702):**
 
   ```lm2
-  net\event\apr\pollset_add(input_pollset input_descriptor)
+  net.event\apr\pollset_add(input_pollset input_descriptor)
   ```
 
   <details>
@@ -262,14 +262,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774)
+- [`net.event\pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774)
 
   Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова [`apr_pollset_create`](../../docs/core_catalog/bindings/net.lm2#L9774):**
 
   ```lm2
-  net\event\apr\pollset_create(input_pollset input_size input_p input_flags)
+  net.event\apr\pollset_create(input_pollset input_size input_p input_flags)
   ```
 
   <details>
@@ -293,14 +293,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797)
+- [`net.event\pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797)
 
   Настройка object набора опросов. Если flags содержит APR_POLLSET_THREADSAFE, то создается набор опросов, в котором можно безопасно выполнять одновременные вызовы apr_pollset_add(), apr_pollset_remove()  и apr_pollset_poll() из отдельных thread. Эта функция поддерживается только на некоторых платформах; вызов apr_pollset_create_ex() завершится с ошибкой APR_ENOTIMPL на платформах, где он не поддерживается.
 
   **Форма вызова [`apr_pollset_create_ex`](../../docs/core_catalog/bindings/net.lm2#L9797):**
 
   ```lm2
-  net\event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
+  net.event\apr\pollset_create_ex(input_pollset input_size input_p input_flags input_method)
   ```
 
   <details>
@@ -324,14 +324,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840)
+- [`net.event\pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840)
 
   Уничтожить object опроса
 
   **Форма вызова [`apr_pollset_destroy`](../../docs/core_catalog/bindings/net.lm2#L9840):**
 
   ```lm2
-  net\event\apr\pollset_destroy(input_pollset)
+  net.event\apr\pollset_destroy(input_pollset)
   ```
 
   **Реализация C — варианты исходников:** [os2/pollset.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=ru#line-108) · [unix/pollset.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=ru#line-211)
@@ -344,14 +344,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`net\event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857)
+- [`net.event\pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857)
 
   Возвращает печатное представление method опроса.
 
   **Форма вызова [`apr_pollset_method_name`](../../docs/core_catalog/bindings/net.lm2#L9857):**
 
   ```lm2
-  net\event\apr\pollset_method_name(input_pollset)
+  net.event\apr\pollset_method_name(input_pollset)
   ```
 
   **Реализация C — варианты исходников:** [os2/pollset.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=ru#line-318) · [unix/pollset.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=ru#line-186)
@@ -364,14 +364,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686)
+- [`net.event\pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686)
 
   Блокировка активности descriptor(ов) в наборе опросов APR_EINTR будет возвращена, если набор опросов был создан с помощью APR_POLLSET_WAKEABLE, apr_pollset_wakeup() , был вызван во время ожидания активности, и во время пробуждающего вызова не было никаких сигнальных descriptor. О нескольких сигнализированных условиях для одного и того же descriptor можно сообщить в одной или нескольких возвращаемых structure apr_pollfd_t, в зависимости от реализации.
 
   **Форма вызова [`apr_pollset_poll`](../../docs/core_catalog/bindings/net.lm2#L9686):**
 
   ```lm2
-  net\event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
+  net.event\apr\pollset_poll(input_pollset input_timeout input_num input_descriptors)
   ```
 
   **Реализация C — варианты исходников:** [os2/pollset.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=ru#line-206) · [unix/pollset.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=ru#line-241)
@@ -384,14 +384,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712)
+- [`net.event\pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712)
 
   Удаление descriptor из набора опросов. Если descriptor не найден, возвращается APR_NOTFOUND. Если набор опросов был создан с помощью APR_POLLSET_THREADSAFE и thread T1 заблокирован при вызове apr_pollset_poll() для этого же набора опросов, который модифицируется с помощью apr_pollset_remove() в thread T2, текущий выполняющийся вызов apr_pollset_poll() в T1 либо: (1) автоматически исключит вновь добавленный descriptor из набора descriptor, которые он просматривает, либо (2) немедленно вернется с APR_EINTR.
 
   **Форма вызова [`apr_pollset_remove`](../../docs/core_catalog/bindings/net.lm2#L9712):**
 
   ```lm2
-  net\event\apr\pollset_remove(input_pollset input_descriptor)
+  net.event\apr\pollset_remove(input_pollset input_descriptor)
   ```
 
   <details>
@@ -413,14 +413,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`net\event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847)
+- [`net.event\pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847)
 
   Прервите заблокированный вызов apr_pollset_poll(). Если набор опросов не был создан с помощью APR_POLLSET_WAKEABLE, return value — APR_EINIT.
 
   **Форма вызова [`apr_pollset_wakeup`](../../docs/core_catalog/bindings/net.lm2#L9847):**
 
   ```lm2
-  net\event\apr\pollset_wakeup(input_pollset)
+  net.event\apr\pollset_wakeup(input_pollset)
   ```
 
   **Реализация C — варианты исходников:** [os2/pollset.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Fos2%2Fpollset.c&lang=ru#line-299) · [unix/pollset.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fpoll%2Funix%2Fpollset.c&lang=ru#line-221)
@@ -445,14 +445,14 @@
 | `cfg`, `method`, `feature`, `flag`, `cpus`, `max_interval`, `max_callbacks`, `min_priority` | Cfg хранит настройки цикла. Method исключает backend, feature требует возможности, flag включает режим, cpus задаёт подсказку числа CPU. Max_interval/max_callbacks ограничивает пакет обработки для приоритетов начиная с min_priority. |
 | `which`, `malloc_fn`, `realloc_fn`, `free_fn` | Which выбирает категории debug logging; callbacks malloc_fn/realloc_fn/free_fn задают управление памятью libevent. |
 
-- [`net\event\active`](../../docs/core_catalog/bindings/net.lm2#L13120)
+- [`net.event\active`](../../docs/core_catalog/bindings/net.lm2#L13120)
 
   Сделайте событие активным.
 
   **Форма вызова [`event_active`](../../docs/core_catalog/bindings/net.lm2#L13120):**
 
   ```lm2
-  net\event\libevent\active(input_ev input_res input_ncalls)
+  net.event\libevent\active(input_ev input_res input_ncalls)
   ```
 
   <details>
@@ -474,7 +474,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\add`](../../docs/core_catalog/bindings/net.lm2#L13134)
+- [`net.event\add`](../../docs/core_catalog/bindings/net.lm2#L13134)
 
   Добавьте событие в набор ожидающих событий.
 
@@ -483,7 +483,7 @@
   **Форма вызова [`event_add`](../../docs/core_catalog/bindings/net.lm2#L13134):**
 
   ```lm2
-  net\event\libevent\add(input_ev input_timeout)
+  net.event\libevent\add(input_ev input_timeout)
   ```
 
   <details>
@@ -507,7 +507,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\assign`](../../docs/core_catalog/bindings/net.lm2#L13156)
+- [`net.event\assign`](../../docs/core_catalog/bindings/net.lm2#L13156)
 
   Подготовьте новую, уже выделенную structure событий для добавления.
 
@@ -516,7 +516,7 @@
   **Форма вызова [`event_assign`](../../docs/core_catalog/bindings/net.lm2#L13156):**
 
   ```lm2
-  net\event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.event\libevent\assign(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   <details>
@@ -548,7 +548,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007)
+- [`net.event\config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007)
 
   Вводит method события, которого следует избегать в конфигурации.
 
@@ -557,7 +557,7 @@
   **Форма вызова [`event_config_avoid_method`](../../docs/core_catalog/bindings/net.lm2#L13007):**
 
   ```lm2
-  net\event\libevent\config_avoid_method(input_cfg input_method)
+  net.event\libevent\config_avoid_method(input_cfg input_method)
   ```
 
   <details>
@@ -577,14 +577,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_free`](../../docs/core_catalog/bindings/net.lm2#L15352)
+- [`net.event\config_free`](../../docs/core_catalog/bindings/net.lm2#L15352)
 
   Освобождает всю memory, связанную с object конфигурации события.
 
   **Форма вызова [`event_config_free`](../../docs/core_catalog/bindings/net.lm2#L15352):**
 
   ```lm2
-  net\event\libevent\config_free(input_cfg)
+  net.event\libevent\config_free(input_cfg)
   ```
 
   **Реализация C:** [event.c:1160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1160)
@@ -597,7 +597,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_new`](../../docs/core_catalog/bindings/net.lm2#L14321)
+- [`net.event\config_new`](../../docs/core_catalog/bindings/net.lm2#L14321)
 
   Выделяет новый object конфигурации событий.
 
@@ -606,7 +606,7 @@
   **Форма вызова [`event_config_new`](../../docs/core_catalog/bindings/net.lm2#L14321):**
 
   ```lm2
-  net\event\libevent\config_new()
+  net.event\libevent\config_new()
   ```
 
   <details>
@@ -628,7 +628,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036)
+- [`net.event\config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036)
 
   Вводит обязательную функцию method события, необходимую приложению.
 
@@ -637,7 +637,7 @@
   **Форма вызова [`event_config_require_features`](../../docs/core_catalog/bindings/net.lm2#L13036):**
 
   ```lm2
-  net\event\libevent\config_require_features(input_cfg input_feature)
+  net.event\libevent\config_require_features(input_cfg input_feature)
   ```
 
   <details>
@@ -662,14 +662,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050)
+- [`net.event\config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050)
 
   Устанавливает один или несколько flag для настройки того, какие части конечного event_base будут инициализированы и как они будут работать.
 
   **Форма вызова [`event_config_set_flag`](../../docs/core_catalog/bindings/net.lm2#L13050):**
 
   ```lm2
-  net\event\libevent\config_set_flag(input_cfg input_flag)
+  net.event\libevent\config_set_flag(input_cfg input_flag)
   ```
 
   <details>
@@ -689,7 +689,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074)
+- [`net.event\config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074)
 
   Запишите интервал и/или количество callback, после которых база событий должна проверить наличие новых событий. По умолчанию база событий будет запускать столько событий, сколько активировано с наивысшим активированным приоритетом, прежде чем проверять наличие новых событий. Если вы настроите его, установив max_interval, он будет проверять время после каждого callback и не позволит пройти более max_interval перед проверкой новых событий. Если вы настроите его, установив для max_callbacks значение >= 0, перед проверкой новых событий он будет выполнять не более callback max_callbacks.
 
@@ -698,7 +698,7 @@
   **Форма вызова [`event_config_set_max_dispatch_interval`](../../docs/core_catalog/bindings/net.lm2#L13074):**
 
   ```lm2
-  net\event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
+  net.event\libevent\config_set_max_dispatch_interval(input_cfg input_max_interval input_max_callbacks input_min_priority)
   ```
 
   <details>
@@ -718,7 +718,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022)
+- [`net.event\config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022)
 
   Записывает подсказку о количестве процессоров в системе. Это используется для настройки thread pool и т. д. для достижения оптимальной производительности. В Libevent 2.0 он есть только в Windows и только тогда, когда используется IOCP.
 
@@ -727,7 +727,7 @@
   **Форма вызова [`event_config_set_num_cpus_hint`](../../docs/core_catalog/bindings/net.lm2#L13022):**
 
   ```lm2
-  net\event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
+  net.event\libevent\config_set_num_cpus_hint(input_cfg input_cpus)
   ```
 
   **Реализация C:** [event.c:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1208)
@@ -740,14 +740,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187)
+- [`net.event\debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187)
 
   Когда режим отладки включен, сообщает Libevent, что событие больше не следует считать назначенным. Когда режим отладки не включен, ничего не делает.
 
   **Форма вызова [`event_debug_unassign`](../../docs/core_catalog/bindings/net.lm2#L15187):**
 
   ```lm2
-  net\event\libevent\debug_unassign(input_arg1)
+  net.event\libevent\debug_unassign(input_arg1)
   ```
 
   <details>
@@ -769,7 +769,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\del`](../../docs/core_catalog/bindings/net.lm2#L15177)
+- [`net.event\del`](../../docs/core_catalog/bindings/net.lm2#L15177)
 
   Удалить событие из набора отслеживаемых событий.
 
@@ -778,7 +778,7 @@
   **Форма вызова [`event_del`](../../docs/core_catalog/bindings/net.lm2#L15177):**
 
   ```lm2
-  net\event\libevent\del(input_arg1)
+  net.event\libevent\del(input_arg1)
   ```
 
   <details>
@@ -800,14 +800,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\del_block`](../../docs/core_catalog/bindings/net.lm2#L15204)
+- [`net.event\del_block`](../../docs/core_catalog/bindings/net.lm2#L15204)
 
   Аналогично event_del(), но всегда блокируется, пока callback события выполняется в другом thread, даже если событие было создано с flag EV_FINALIZE.
 
   **Форма вызова [`event_del_block`](../../docs/core_catalog/bindings/net.lm2#L15204):**
 
   ```lm2
-  net\event\libevent\del_block(input_ev)
+  net.event\libevent\del_block(input_ev)
   ```
 
   **Реализация C:** [event.c:2807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2807)
@@ -820,14 +820,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211)
+- [`net.event\del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211)
 
   Как event_del(), но никогда не блокируется, пока callback события выполняется в другом thread, даже если событие было создано без flag EV_FINALIZE.
 
   **Форма вызова [`event_del_noblock`](../../docs/core_catalog/bindings/net.lm2#L15211):**
 
   ```lm2
-  net\event\libevent\del_noblock(input_ev)
+  net.event\libevent\del_noblock(input_ev)
   ```
 
   **Реализация C:** [event.c:2813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2813)
@@ -840,14 +840,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205)
+- [`net.event\dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205)
 
   Цикл обработки событий.
 
   **Форма вызова [`event_dispatch`](../../docs/core_catalog/bindings/net.lm2#L14205):**
 
   ```lm2
-  net\event\libevent\dispatch()
+  net.event\libevent\dispatch()
   ```
 
   <details>
@@ -873,14 +873,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034)
+- [`net.event\enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034)
 
   Включите журналы отладки и отправьте их обработчику журналов по умолчанию.
 
   **Форма вызова [`event_enable_debug_logging`](../../docs/core_catalog/bindings/net.lm2#L10034):**
 
   ```lm2
-  net\event\libevent\enable_debug_logging(input_which)
+  net.event\libevent\enable_debug_logging(input_which)
   ```
 
   <details>
@@ -902,14 +902,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360)
+- [`net.event\enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360)
 
   Включите в Libevent некоторые относительно дорогостоящие проверки отладки, которые обычно отключаются. Как правило, эти проверки приводят к тому, что код, который в противном случае загадочным образом вышел бы из строя, раньше терпит неудачу с ошибкой утверждения. Обратите внимание, что этот method необходимо вызывать до создания каких-либо событий или event_bases.
 
   **Форма вызова [`event_enable_debug_mode`](../../docs/core_catalog/bindings/net.lm2#L14360):**
 
   ```lm2
-  net\event\libevent\enable_debug_mode()
+  net.event\libevent\enable_debug_mode()
   ```
 
   <details>
@@ -934,12 +934,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\finalize`](../../docs/core_catalog/bindings/net.lm2#L14152)
+- [`net.event\finalize`](../../docs/core_catalog/bindings/net.lm2#L14152)
 
   **Форма вызова [`event_finalize`](../../docs/core_catalog/bindings/net.lm2#L14152):**
 
   ```lm2
-  net\event\libevent\finalize(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [event.c:2291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2291)
@@ -952,14 +952,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\free`](../../docs/core_catalog/bindings/net.lm2#L15193)
+- [`net.event\free`](../../docs/core_catalog/bindings/net.lm2#L15193)
 
   Освободить событие структуры, * возвращенное функцией event_new().
 
   **Форма вызова [`event_free`](../../docs/core_catalog/bindings/net.lm2#L15193):**
 
   ```lm2
-  net\event\libevent\free(input_arg1)
+  net.event\libevent\free(input_arg1)
   ```
 
   <details>
@@ -979,12 +979,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159)
+- [`net.event\free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159)
 
   **Форма вызова [`event_free_finalize`](../../docs/core_catalog/bindings/net.lm2#L14159):**
 
   ```lm2
-  net\event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\free_finalize(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [event.c:2297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2297)
@@ -997,14 +997,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767)
+- [`net.event\get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767)
 
   Извлеките _all_ argument, данных для создания данного события. event_base копируется в *base_out, fd копируется в *fd_out и так далее.
 
   **Форма вызова [`event_get_assignment`](../../docs/core_catalog/bindings/net.lm2#L10767):**
 
   ```lm2
-  net\event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
+  net.event\libevent\get_assignment(input_event input_base_out input_fd_out input_events_out input_callback_out input_arg_out)
   ```
 
   <details>
@@ -1024,14 +1024,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_base`](../../docs/core_catalog/bindings/net.lm2#L14512)
+- [`net.event\get_base`](../../docs/core_catalog/bindings/net.lm2#L14512)
 
   Получите event_base, связанный с событием.
 
   **Форма вызова [`event_get_base`](../../docs/core_catalog/bindings/net.lm2#L14512):**
 
   ```lm2
-  net\event\libevent\get_base(input_ev)
+  net.event\libevent\get_base(input_ev)
   ```
 
   **Реализация C:** [event.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2463)
@@ -1044,14 +1044,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465)
+- [`net.event\get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465)
 
   Верните callback, назначенный событию.
 
   **Форма вызова [`event_get_callback`](../../docs/core_catalog/bindings/net.lm2#L14465):**
 
   ```lm2
-  net\event\libevent\get_callback(input_ev)
+  net.event\libevent\get_callback(input_ev)
   ```
 
   **Реализация C:** [event.c:2477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2477)
@@ -1064,14 +1064,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502)
+- [`net.event\get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502)
 
   Верните argument callback, назначенный событию.
 
   **Форма вызова [`event_get_callback_arg`](../../docs/core_catalog/bindings/net.lm2#L14502):**
 
   ```lm2
-  net\event\libevent\get_callback_arg(input_ev)
+  net.event\libevent\get_callback_arg(input_ev)
   ```
 
   **Реализация C:** [event.c:2484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2484)
@@ -1084,14 +1084,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_events`](../../docs/core_catalog/bindings/net.lm2#L14522)
+- [`net.event\get_events`](../../docs/core_catalog/bindings/net.lm2#L14522)
 
   Возвращает события (EV_READ, EV_WRITE, etc), назначенные событию.
 
   **Форма вызова [`event_get_events`](../../docs/core_catalog/bindings/net.lm2#L14522):**
 
   ```lm2
-  net\event\libevent\get_events(input_ev)
+  net.event\libevent\get_events(input_ev)
   ```
 
   **Реализация C:** [event.c:2470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2470)
@@ -1104,14 +1104,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475)
+- [`net.event\get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475)
 
   Получите socket или сигнал, назначенный событию, или -1, если у события нет socket.
 
   **Форма вызова [`event_get_fd`](../../docs/core_catalog/bindings/net.lm2#L14475):**
 
   ```lm2
-  net\event\libevent\get_fd(input_ev)
+  net.event\libevent\get_fd(input_ev)
   ```
 
   **Реализация C:** [event.c:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2456)
@@ -1124,14 +1124,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_method`](../../docs/core_catalog/bindings/net.lm2#L14169)
+- [`net.event\get_method`](../../docs/core_catalog/bindings/net.lm2#L14169)
 
   Получите механизм уведомления о событиях ядра, используемый Libevent.
 
   **Форма вызова [`event_get_method`](../../docs/core_catalog/bindings/net.lm2#L14169):**
 
   ```lm2
-  net\event\libevent\get_method()
+  net.event\libevent\get_method()
   ```
 
   <details>
@@ -1155,14 +1155,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485)
+- [`net.event\get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485)
 
   Возвращает приоритет события.
 
   **Форма вызова [`event_get_priority`](../../docs/core_catalog/bindings/net.lm2#L14485):**
 
   ```lm2
-  net\event\libevent\get_priority(input_ev)
+  net.event\libevent\get_priority(input_ev)
   ```
 
   <details>
@@ -1182,14 +1182,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350)
+- [`net.event\get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350)
 
   Возвращает размер события структуры, с которым была скомпилирована библиотека Libevent.
 
   **Форма вызова [`event_get_struct_event_size`](../../docs/core_catalog/bindings/net.lm2#L14350):**
 
   ```lm2
-  net\event\libevent\get_struct_event_size()
+  net.event\libevent\get_struct_event_size()
   ```
 
   <details>
@@ -1212,7 +1212,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187)
+- [`net.event\get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187)
 
   Получает все механизмы уведомления о событиях, поддерживаемые Libevent.
 
@@ -1222,7 +1222,7 @@
   **Форма вызова [`event_get_supported_methods`](../../docs/core_catalog/bindings/net.lm2#L14187):**
 
   ```lm2
-  net\event\libevent\get_supported_methods()
+  net.event\libevent\get_supported_methods()
   ```
 
   <details>
@@ -1242,7 +1242,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_version`](../../docs/core_catalog/bindings/net.lm2#L14176)
+- [`net.event\get_version`](../../docs/core_catalog/bindings/net.lm2#L14176)
 
   Получите версию Libevent.
 
@@ -1251,7 +1251,7 @@
   **Форма вызова [`event_get_version`](../../docs/core_catalog/bindings/net.lm2#L14176):**
 
   ```lm2
-  net\event\libevent\get_version()
+  net.event\libevent\get_version()
   ```
 
   <a id="worked-capi_282483f696452efa"></a>
@@ -1260,7 +1260,7 @@
   Сохраним адрес, возвращённый `get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\event\libevent\get_version()
+  const: address :@char net.event\libevent\get_version()
   hasAddress :int (address != 0)
   ```
 
@@ -1285,14 +1285,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196)
+- [`net.event\get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196)
 
   Возвращает числовое представление версии Либевента.
 
   **Форма вызова [`event_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L14196):**
 
   ```lm2
-  net\event\libevent\get_version_number()
+  net.event\libevent\get_version_number()
   ```
 
   <details>
@@ -1314,14 +1314,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\init`](../../docs/core_catalog/bindings/net.lm2#L14311)
+- [`net.event\init`](../../docs/core_catalog/bindings/net.lm2#L14311)
 
   Инициализируйте событие API.
 
   **Форма вызова [`event_init`](../../docs/core_catalog/bindings/net.lm2#L14311):**
 
   ```lm2
-  net\event\libevent\init()
+  net.event\libevent\init()
   ```
 
   <details>
@@ -1346,7 +1346,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\initialized`](../../docs/core_catalog/bindings/net.lm2#L14492)
+- [`net.event\initialized`](../../docs/core_catalog/bindings/net.lm2#L14492)
 
   Проверьте, может ли быть инициализирована structure событий.
 
@@ -1355,7 +1355,7 @@
   **Форма вызова [`event_initialized`](../../docs/core_catalog/bindings/net.lm2#L14492):**
 
   ```lm2
-  net\event\libevent\initialized(input_ev)
+  net.event\libevent\initialized(input_ev)
   ```
 
   <details>
@@ -1377,14 +1377,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\loop`](../../docs/core_catalog/bindings/net.lm2#L10175)
+- [`net.event\loop`](../../docs/core_catalog/bindings/net.lm2#L10175)
 
   Обрабатывать события.
 
   **Форма вызова [`event_loop`](../../docs/core_catalog/bindings/net.lm2#L10175):**
 
   ```lm2
-  net\event\libevent\loop(input_arg1)
+  net.event\libevent\loop(input_arg1)
   ```
 
   <details>
@@ -1410,14 +1410,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266)
+- [`net.event\loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266)
 
   Немедленно прервите активную функцию event_loop().
 
   **Форма вызова [`event_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L14266):**
 
   ```lm2
-  net\event\libevent\loopbreak()
+  net.event\libevent\loopbreak()
   ```
 
   <details>
@@ -1441,14 +1441,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696)
+- [`net.event\loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696)
 
   Выйдите из event loop по истечении указанного времени.
 
   **Форма вызова [`event_loopexit`](../../docs/core_catalog/bindings/net.lm2#L14696):**
 
   ```lm2
-  net\event\libevent\loopexit(input_arg1)
+  net.event\libevent\loopexit(input_arg1)
   ```
 
   <details>
@@ -1472,7 +1472,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\new`](../../docs/core_catalog/bindings/net.lm2#L12724)
+- [`net.event\new`](../../docs/core_catalog/bindings/net.lm2#L12724)
 
   Выделите и назначьте новую structure событий, готовую к добавлению.
 
@@ -1481,7 +1481,7 @@
   **Форма вызова [`event_new`](../../docs/core_catalog/bindings/net.lm2#L12724):**
 
   ```lm2
-  net\event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\new(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1516,14 +1516,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\once`](../../docs/core_catalog/bindings/net.lm2#L10520)
+- [`net.event\once`](../../docs/core_catalog/bindings/net.lm2#L10520)
 
   Запланируйте одноразовое событие.
 
   **Форма вызова [`event_once`](../../docs/core_catalog/bindings/net.lm2#L10520):**
 
   ```lm2
-  net\event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1547,7 +1547,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\pending`](../../docs/core_catalog/bindings/net.lm2#L10785)
+- [`net.event\pending`](../../docs/core_catalog/bindings/net.lm2#L10785)
 
   Проверяет, ожидается ли определенное событие или запланировано.
 
@@ -1556,7 +1556,7 @@
   **Форма вызова [`event_pending`](../../docs/core_catalog/bindings/net.lm2#L10785):**
 
   ```lm2
-  net\event\libevent\pending(input_ev input_events input_tv)
+  net.event\libevent\pending(input_ev input_events input_tv)
   ```
 
   **Реализация C:** [event.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-2389)
@@ -1569,14 +1569,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181)
+- [`net.event\priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181)
 
   Установите количество различных приоритетов событий.
 
   **Форма вызова [`event_priority_init`](../../docs/core_catalog/bindings/net.lm2#L10181):**
 
   ```lm2
-  net\event\libevent\priority_init(input_arg1)
+  net.event\libevent\priority_init(input_arg1)
   ```
 
   <details>
@@ -1598,7 +1598,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106)
+- [`net.event\priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106)
 
   Назначьте приоритет событию.
 
@@ -1607,7 +1607,7 @@
   **Форма вызова [`event_priority_set`](../../docs/core_catalog/bindings/net.lm2#L13106):**
 
   ```lm2
-  net\event\libevent\priority_set(input_arg1 input_arg2)
+  net.event\libevent\priority_set(input_arg1 input_arg2)
   ```
 
   <details>
@@ -1629,7 +1629,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\reinit`](../../docs/core_catalog/bindings/net.lm2#L15298)
+- [`net.event\reinit`](../../docs/core_catalog/bindings/net.lm2#L15298)
 
   Повторная инициализация базы событий после разветвления
 
@@ -1638,7 +1638,7 @@
   **Форма вызова [`event_reinit`](../../docs/core_catalog/bindings/net.lm2#L15298):**
 
   ```lm2
-  net\event\libevent\reinit(input_base)
+  net.event\libevent\reinit(input_base)
   ```
 
   <details>
@@ -1662,7 +1662,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276)
+- [`net.event\self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276)
 
   Возвращает значение, используемое для указания того, что само событие должно использоваться в качестве argument callback.
 
@@ -1671,7 +1671,7 @@
   **Форма вызова [`event_self_cbarg`](../../docs/core_catalog/bindings/net.lm2#L14276):**
 
   ```lm2
-  net\event\libevent\self_cbarg()
+  net.event\libevent\self_cbarg()
   ```
 
   <details>
@@ -1699,14 +1699,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\set`](../../docs/core_catalog/bindings/net.lm2#L13092)
+- [`net.event\set`](../../docs/core_catalog/bindings/net.lm2#L13092)
 
   Подготовьте structure события для добавления.
 
   **Форма вызова [`event_set`](../../docs/core_catalog/bindings/net.lm2#L13092):**
 
   ```lm2
-  net\event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.event\libevent\set(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -1727,14 +1727,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079)
+- [`net.event\set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079)
 
   Переопределить поведение Libevent в случае фатальной внутренней ошибки.
 
   **Форма вызова [`event_set_fatal_callback`](../../docs/core_catalog/bindings/net.lm2#L10079):**
 
   ```lm2
-  net\event\libevent\set_fatal_callback(input_cb)
+  net.event\libevent\set_fatal_callback(input_cb)
   ```
 
   <details>
@@ -1756,14 +1756,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091)
+- [`net.event\set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091)
 
   Перенаправить сообщения журнала Libevent.
 
   **Форма вызова [`event_set_log_callback`](../../docs/core_catalog/bindings/net.lm2#L10091):**
 
   ```lm2
-  net\event\libevent\set_log_callback(input_cb)
+  net.event\libevent\set_log_callback(input_cb)
   ```
 
   **Реализация C:** [log.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Flog.c&lang=ru#line-213)
@@ -1776,14 +1776,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449)
+- [`net.event\set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449)
 
   Переопределить function, которые Libevent использует для управления memory.
 
   **Форма вызова [`event_set_mem_functions`](../../docs/core_catalog/bindings/net.lm2#L10449):**
 
   ```lm2
-  net\event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
+  net.event\libevent\set_mem_functions(input_malloc_fn input_realloc_fn input_free_fn)
   ```
 
   <details>
@@ -1808,14 +1808,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392)
+- [`net.event\libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392)
 
   Освободите все глобально распределенные ресурсы, выделенные Libevent.
 
   **Форма вызова [`libevent_global_shutdown`](../../docs/core_catalog/bindings/net.lm2#L14392):**
 
   ```lm2
-  net\event\libevent\libevent_global_shutdown()
+  net.event\libevent\libevent_global_shutdown()
   ```
 
   <details>
@@ -1849,14 +1849,14 @@
 | `fd`, `events`, `callback`, `arg`, `fn` | Fd/events выбирает событие готовности, callback получает его с arg. Foreach_event вызывает fn для зарегистрированных событий с тем же arg. |
 | `flags`, `tv`, `npriorities`, `type`, `clear`, `output` | Flags выбирает режим loop; tv задаёт задержку once/loopexit либо получает cached time. Npriorities задаёт число приоритетов. Type выбирает считаемые события, clear сбрасывает максимум; output — поток отчёта dump_events. |
 
-- [`net\event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682)
+- [`net.event\base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682)
 
   Активирует все ожидающие события для данного fd и mask событий.
 
   **Форма вызова [`event_base_active_by_fd`](../../docs/core_catalog/bindings/net.lm2#L12682):**
 
   ```lm2
-  net\event\libevent\base_active_by_fd(input_base input_fd input_events)
+  net.event\libevent\base_active_by_fd(input_base input_fd input_events)
   ```
 
   <details>
@@ -1876,7 +1876,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230)
+- [`net.event\base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230)
 
   Цикл диспетчеризации событий
 
@@ -1885,7 +1885,7 @@
   **Форма вызова [`event_base_dispatch`](../../docs/core_catalog/bindings/net.lm2#L15230):**
 
   ```lm2
-  net\event\libevent\base_dispatch(input_arg1)
+  net.event\libevent\base_dispatch(input_arg1)
   ```
 
   <details>
@@ -1907,14 +1907,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799)
+- [`net.event\base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799)
 
   Записывает удобочитаемое описание всех вставленных и/или активных событий в предоставленный stream stdio.
 
   **Форма вызова [`event_base_dump_events`](../../docs/core_catalog/bindings/net.lm2#L12799):**
 
   ```lm2
-  net\event\libevent\base_dump_events(input_arg1 input_arg2)
+  net.event\libevent\base_dump_events(input_arg1 input_arg2)
   ```
 
   <details>
@@ -1934,7 +1934,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610)
+- [`net.event\base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610)
 
   Перебирайте все добавленные или активные события в event loop и вызывайте заданный callback для каждого из них.
 
@@ -1943,7 +1943,7 @@
   **Форма вызова [`event_base_foreach_event`](../../docs/core_catalog/bindings/net.lm2#L12610):**
 
   ```lm2
-  net\event\libevent\base_foreach_event(input_base input_fn input_arg)
+  net.event\libevent\base_foreach_event(input_base input_fn input_arg)
   ```
 
   <details>
@@ -1969,14 +1969,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_free`](../../docs/core_catalog/bindings/net.lm2#L15267)
+- [`net.event\base_free`](../../docs/core_catalog/bindings/net.lm2#L15267)
 
   Освободите всю memory, связанную с event_base, и освободите базу.
 
   **Форма вызова [`event_base_free`](../../docs/core_catalog/bindings/net.lm2#L15267):**
 
   ```lm2
-  net\event\libevent\base_free(input_arg1)
+  net.event\libevent\base_free(input_arg1)
   ```
 
   <details>
@@ -1998,14 +1998,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273)
+- [`net.event\base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273)
 
   Как event_base_free, но не запускать финализаторы.
 
   **Форма вызова [`event_base_free_nofinalize`](../../docs/core_catalog/bindings/net.lm2#L15273):**
 
   ```lm2
-  net\event\libevent\base_free_nofinalize(input_arg1)
+  net.event\libevent\base_free_nofinalize(input_arg1)
   ```
 
   **Реализация C:** [event.c:949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-949)
@@ -2018,14 +2018,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545)
+- [`net.event\base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545)
 
   Возвращает bitmask функций, реализованных базой событий. Это будет побитовое OR одного или нескольких значений event_method_feature.
 
   **Форма вызова [`event_base_get_features`](../../docs/core_catalog/bindings/net.lm2#L14545):**
 
   ```lm2
-  net\event\libevent\base_get_features(input_base)
+  net.event\libevent\base_get_features(input_base)
   ```
 
   <details>
@@ -2045,7 +2045,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993)
+- [`net.event\base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993)
 
   Получите максимальное количество событий в заданном event_base, как указано в flag.
 
@@ -2054,7 +2054,7 @@
   **Форма вызова [`event_base_get_max_events`](../../docs/core_catalog/bindings/net.lm2#L12993):**
 
   ```lm2
-  net\event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
+  net.event\libevent\base_get_max_events(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [event.c:1315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1315)
@@ -2067,7 +2067,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534)
+- [`net.event\base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534)
 
   Получите механизм уведомления о событиях ядра, используемый Libevent.
 
@@ -2076,7 +2076,7 @@
   **Форма вызова [`event_base_get_method`](../../docs/core_catalog/bindings/net.lm2#L14534):**
 
   ```lm2
-  net\event\libevent\base_get_method(input_arg1)
+  net.event\libevent\base_get_method(input_arg1)
   ```
 
   **Реализация C:** [event.c:1835](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent.c&lang=ru#line-1835)
@@ -2089,7 +2089,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342)
+- [`net.event\base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342)
 
   Получите количество различных приоритетов событий.
 
@@ -2098,7 +2098,7 @@
   **Форма вызова [`event_base_get_npriorities`](../../docs/core_catalog/bindings/net.lm2#L15342):**
 
   ```lm2
-  net\event\libevent\base_get_npriorities(input_eb)
+  net.event\libevent\base_get_npriorities(input_eb)
   ```
 
   <details>
@@ -2118,7 +2118,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977)
+- [`net.event\base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977)
 
   Получает количество событий в event_base, указанное в flag.
 
@@ -2127,7 +2127,7 @@
   **Форма вызова [`event_base_get_num_events`](../../docs/core_catalog/bindings/net.lm2#L12977):**
 
   ```lm2
-  net\event\libevent\base_get_num_events(input_arg1 input_arg2)
+  net.event\libevent\base_get_num_events(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_f39065169f2b00fa"></a>
@@ -2137,7 +2137,7 @@
 
   ```lm2
   int:
-      measured := net\event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
+      measured := net.event\libevent\base_get_num_events(inputStructEventBase1 inputUint2)
       atLeast16 := measured >= 16
   ```
 
@@ -2162,14 +2162,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308)
+- [`net.event\base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308)
 
   Если вызывается из callback для события, возвращает это событие.
 
   **Форма вызова [`event_base_get_running_event`](../../docs/core_catalog/bindings/net.lm2#L15308):**
 
   ```lm2
-  net\event\libevent\base_get_running_event(input_base)
+  net.event\libevent\base_get_running_event(input_base)
   ```
 
   <details>
@@ -2189,14 +2189,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963)
+- [`net.event\base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963)
 
   Устанавливает 'tv' в текущее время (возвращенное функцией gettimeofday()), просматривая кэшированное значение в 'base', если это возможно, и вызывая gettimeofday() или clock_gettime() в зависимости от ситуации, если кэшированного времени нет.
 
   **Форма вызова [`event_base_gettimeofday_cached`](../../docs/core_catalog/bindings/net.lm2#L12963):**
 
   ```lm2
-  net\event\libevent\base_gettimeofday_cached(input_base input_tv)
+  net.event\libevent\base_gettimeofday_cached(input_base input_tv)
   ```
 
   <details>
@@ -2218,7 +2218,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237)
+- [`net.event\base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237)
 
   Проверяет, было ли указание event_base_loopbreak() немедленно прервать event loop.
 
@@ -2227,7 +2227,7 @@
   **Форма вызова [`event_base_got_break`](../../docs/core_catalog/bindings/net.lm2#L15237):**
 
   ```lm2
-  net\event\libevent\base_got_break(input_arg1)
+  net.event\libevent\base_got_break(input_arg1)
   ```
 
   <details>
@@ -2250,7 +2250,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244)
+- [`net.event\base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244)
 
   Проверяет, получил ли event loop команду event_base_loopexit() на выход.
 
@@ -2259,7 +2259,7 @@
   **Форма вызова [`event_base_got_exit`](../../docs/core_catalog/bindings/net.lm2#L15244):**
 
   ```lm2
-  net\event\libevent\base_got_exit(input_arg1)
+  net.event\libevent\base_got_exit(input_arg1)
   ```
 
   <details>
@@ -2282,7 +2282,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738)
+- [`net.event\base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738)
 
   Подождите, пока события станут активными, и запустите их callback.
 
@@ -2291,7 +2291,7 @@
   **Форма вызова [`event_base_loop`](../../docs/core_catalog/bindings/net.lm2#L12738):**
 
   ```lm2
-  net\event\libevent\base_loop(input_arg1 input_arg2)
+  net.event\libevent\base_loop(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2316,7 +2316,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251)
+- [`net.event\base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251)
 
   Немедленно прервите активную функцию event_base_loop().
 
@@ -2325,7 +2325,7 @@
   **Форма вызова [`event_base_loopbreak`](../../docs/core_catalog/bindings/net.lm2#L15251):**
 
   ```lm2
-  net\event\libevent\base_loopbreak(input_arg1)
+  net.event\libevent\base_loopbreak(input_arg1)
   ```
 
   <details>
@@ -2350,7 +2350,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258)
+- [`net.event\base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258)
 
   Прикажите активному event_base_loop() немедленно выполнить поиск новых событий.
 
@@ -2359,7 +2359,7 @@
   **Форма вызова [`event_base_loopcontinue`](../../docs/core_catalog/bindings/net.lm2#L15258):**
 
   ```lm2
-  net\event\libevent\base_loopcontinue(input_arg1)
+  net.event\libevent\base_loopcontinue(input_arg1)
   ```
 
   <details>
@@ -2386,7 +2386,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832)
+- [`net.event\base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832)
 
   Выйти из event loop через указанное время
 
@@ -2395,7 +2395,7 @@
   **Форма вызова [`event_base_loopexit`](../../docs/core_catalog/bindings/net.lm2#L12832):**
 
   ```lm2
-  net\event\libevent\base_loopexit(input_arg1 input_arg2)
+  net.event\libevent\base_loopexit(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2419,7 +2419,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_new`](../../docs/core_catalog/bindings/net.lm2#L14305)
+- [`net.event\base_new`](../../docs/core_catalog/bindings/net.lm2#L14305)
 
   Создайте и верните новый event_base для использования с остальной частью Libevent.
 
@@ -2428,7 +2428,7 @@
   **Форма вызова [`event_base_new`](../../docs/core_catalog/bindings/net.lm2#L14305):**
 
   ```lm2
-  net\event\libevent\base_new()
+  net.event\libevent\base_new()
   ```
 
   <details>
@@ -2448,7 +2448,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559)
+- [`net.event\base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559)
 
   Инициализируйте событие API.
 
@@ -2457,7 +2457,7 @@
   **Форма вызова [`event_base_new_with_config`](../../docs/core_catalog/bindings/net.lm2#L14559):**
 
   ```lm2
-  net\event\libevent\base_new_with_config(input_arg1)
+  net.event\libevent\base_new_with_config(input_arg1)
   ```
 
   <details>
@@ -2479,7 +2479,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_once`](../../docs/core_catalog/bindings/net.lm2#L12704)
+- [`net.event\base_once`](../../docs/core_catalog/bindings/net.lm2#L12704)
 
   Запланируйте разовое мероприятие
 
@@ -2488,7 +2488,7 @@
   **Форма вызова [`event_base_once`](../../docs/core_catalog/bindings/net.lm2#L12704):**
 
   ```lm2
-  net\event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.event\libevent\base_once(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   <details>
@@ -2510,7 +2510,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746)
+- [`net.event\base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746)
 
   Установите количество различных приоритетов событий
 
@@ -2519,7 +2519,7 @@
   **Форма вызова [`event_base_priority_init`](../../docs/core_catalog/bindings/net.lm2#L12746):**
 
   ```lm2
-  net\event\libevent\base_priority_init(input_arg1 input_arg2)
+  net.event\libevent\base_priority_init(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2546,7 +2546,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_set`](../../docs/core_catalog/bindings/net.lm2#L12937)
+- [`net.event\base_set`](../../docs/core_catalog/bindings/net.lm2#L12937)
 
   Свяжите другую базу событий с событием.
 
@@ -2555,7 +2555,7 @@
   **Форма вызова [`event_base_set`](../../docs/core_catalog/bindings/net.lm2#L12937):**
 
   ```lm2
-  net\event\libevent\base_set(input_arg1 input_arg2)
+  net.event\libevent\base_set(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2575,7 +2575,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284)
+- [`net.event\base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284)
 
   Обновите cached_tv в 'base' до текущего времени.
 
@@ -2584,7 +2584,7 @@
   **Форма вызова [`event_base_update_cache_time`](../../docs/core_catalog/bindings/net.lm2#L15284):**
 
   ```lm2
-  net\event\libevent\base_update_cache_time(input_base)
+  net.event\libevent\base_update_cache_time(input_base)
   ```
 
   <details>
@@ -2618,12 +2618,12 @@
 | `str1`, `str2`, `n`, `s`, `endptr` | Strcasecmp/strncasecmp сравнивает строки без учёта ASCII-регистра, n ограничивает длину. Strtoll читает число из s и возвращает позицию окончания через endptr; base у него задаёт систему счисления. |
 | `date`, `datelen`, `tm`, `err`, `buflen`, `format`, `varargs`, `ap` | Date получает RFC1123-текст времени tm в пределах datelen байтов. Snprintf/vsnprintf форматирует текст в buf ёмкостью buflen; format и аргументы задают содержимое. Err — код ошибки resolver. |
 
-- [`net\event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003)
+- [`net.event\evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003)
 
   **Форма вызова [`evtag_consume`](../../docs/core_catalog/bindings/net.lm2#L15003):**
 
   ```lm2
-  net\event\libevent\evtag_consume(input_evbuf)
+  net.event\libevent\evtag_consume(input_evbuf)
   ```
 
   **Реализация C:** [event_tagging.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-459)
@@ -2636,14 +2636,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494)
+- [`net.event\evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494)
 
   Закодируйте integer и сохраните его в evbuffer.
 
   **Форма вызова [`evtag_encode_int`](../../docs/core_catalog/bindings/net.lm2#L11494):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int(input_evbuf input_number)
+  net.event\libevent\evtag_encode_int(input_evbuf input_number)
   ```
 
   <details>
@@ -2663,12 +2663,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680)
+- [`net.event\evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680)
 
   **Форма вызова [`evtag_encode_int64`](../../docs/core_catalog/bindings/net.lm2#L11680):**
 
   ```lm2
-  net\event\libevent\evtag_encode_int64(input_evbuf input_number)
+  net.event\libevent\evtag_encode_int64(input_evbuf input_number)
   ```
 
   **Реализация C:** [event_tagging.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-165)
@@ -2681,14 +2681,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373)
+- [`net.event\evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373)
 
   Маршалинг тегированных данных. Мы предполагаем, что все теги вставляются в их числовом порядке, так что неизвестные теги всегда будут выше известных, и мы можем просто игнорировать конец buffer событий.
 
   **Форма вызова [`evtag_init`](../../docs/core_catalog/bindings/net.lm2#L14373):**
 
   ```lm2
-  net\event\libevent\evtag_init()
+  net.event\libevent\evtag_init()
   ```
 
   **Реализация C:** [event_tagging.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-106)
@@ -2701,14 +2701,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523)
+- [`net.event\evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523)
 
   Маршалируйте datatype, общий format следующий:
 
   **Форма вызова [`evtag_marshal`](../../docs/core_catalog/bindings/net.lm2#L11523):**
 
   ```lm2
-  net\event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
+  net.event\libevent\evtag_marshal(input_evbuf input_tag input_data input_len)
   ```
 
   <details>
@@ -2728,14 +2728,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536)
+- [`net.event\evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536)
 
   Маршалинг для целых чисел
 
   **Форма вызова [`evtag_marshal_int`](../../docs/core_catalog/bindings/net.lm2#L11536):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
+  net.event\libevent\evtag_marshal_int(input_evbuf input_tag input_integer)
   ```
 
   **Реализация C:** [event_tagging.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-282)
@@ -2748,12 +2748,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549)
+- [`net.event\evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549)
 
   **Форма вызова [`evtag_marshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11549):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
+  net.event\libevent\evtag_marshal_int64(input_evbuf input_tag input_integer)
   ```
 
   **Реализация C:** [event_tagging.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-293)
@@ -2766,12 +2766,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507)
+- [`net.event\evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507)
 
   **Форма вызова [`evtag_marshal_string`](../../docs/core_catalog/bindings/net.lm2#L11507):**
 
   ```lm2
-  net\event\libevent\evtag_marshal_string(input_buf input_tag input_string)
+  net.event\libevent\evtag_marshal_string(input_buf input_tag input_string)
   ```
 
   **Реализация C:** [event_tagging.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-305)
@@ -2784,12 +2784,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907)
+- [`net.event\evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907)
 
   **Форма вызова [`evtag_payload_length`](../../docs/core_catalog/bindings/net.lm2#L11907):**
 
   ```lm2
-  net\event\libevent\evtag_payload_length(input_evbuf input_plength)
+  net.event\libevent\evtag_payload_length(input_evbuf input_plength)
   ```
 
   **Реализация C:** [event_tagging.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-425)
@@ -2802,12 +2802,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924)
+- [`net.event\evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924)
 
   **Форма вызова [`evtag_peek`](../../docs/core_catalog/bindings/net.lm2#L11924):**
 
   ```lm2
-  net\event\libevent\evtag_peek(input_evbuf input_ptag)
+  net.event\libevent\evtag_peek(input_evbuf input_ptag)
   ```
 
   **Реализация C:** [event_tagging.c:401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-401)
@@ -2820,12 +2820,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913)
+- [`net.event\evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913)
 
   **Форма вызова [`evtag_peek_length`](../../docs/core_catalog/bindings/net.lm2#L11913):**
 
   ```lm2
-  net\event\libevent\evtag_peek_length(input_evbuf input_plength)
+  net.event\libevent\evtag_peek_length(input_evbuf input_plength)
   ```
 
   **Реализация C:** [event_tagging.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-407)
@@ -2838,14 +2838,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947)
+- [`net.event\evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947)
 
   Считывает datatype из buffer событий.
 
   **Форма вызова [`evtag_unmarshal`](../../docs/core_catalog/bindings/net.lm2#L11947):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
+  net.event\libevent\evtag_unmarshal(input_src input_ptag input_dst)
   ```
 
   **Реализация C:** [event_tagging.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-472)
@@ -2858,14 +2858,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566)
+- [`net.event\evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566)
 
   Демаршалирование тега фиксированной длины
 
   **Форма вызова [`evtag_unmarshal_fixed`](../../docs/core_catalog/bindings/net.lm2#L11566):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
+  net.event\libevent\evtag_unmarshal_fixed(input_src input_need_tag input_data input_len)
   ```
 
   **Реализация C:** [event_tagging.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-544)
@@ -2878,7 +2878,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932)
+- [`net.event\evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932)
 
   Демаршалирует заголовок и возвращает длину payload.
 
@@ -2887,7 +2887,7 @@
   **Форма вызова [`evtag_unmarshal_header`](../../docs/core_catalog/bindings/net.lm2#L11932):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
+  net.event\libevent\evtag_unmarshal_header(input_evbuf input_ptag)
   ```
 
   <details>
@@ -2909,14 +2909,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581)
+- [`net.event\evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581)
 
   Маршалинг для целых чисел
 
   **Форма вызова [`evtag_unmarshal_int`](../../docs/core_catalog/bindings/net.lm2#L11581):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
+  net.event\libevent\evtag_unmarshal_int(input_evbuf input_need_tag input_pinteger)
   ```
 
   **Реализация C:** [event_tagging.c:490](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-490)
@@ -2929,12 +2929,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595)
+- [`net.event\evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595)
 
   **Форма вызова [`evtag_unmarshal_int64`](../../docs/core_catalog/bindings/net.lm2#L11595):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
+  net.event\libevent\evtag_unmarshal_int64(input_evbuf input_need_tag input_pinteger)
   ```
 
   **Реализация C:** [event_tagging.c:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-516)
@@ -2947,12 +2947,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609)
+- [`net.event\evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609)
 
   **Форма вызова [`evtag_unmarshal_string`](../../docs/core_catalog/bindings/net.lm2#L11609):**
 
   ```lm2
-  net\event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
+  net.event\libevent\evtag_unmarshal_string(input_evbuf input_need_tag input_pstring)
   ```
 
   **Реализация C:** [event_tagging.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevent_tagging.c&lang=ru#line-563)
@@ -2965,14 +2965,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380)
+- [`net.event\evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380)
 
   Включите отладочные оболочки вокруг текущих callback lock. Если Libevent совершает одну из нескольких распространенных ошибок lock, завершите работу с ошибкой утверждения.
 
   **Форма вызова [`evthread_enable_lock_debugging`](../../docs/core_catalog/bindings/net.lm2#L14380):**
 
   ```lm2
-  net\event\libevent\evthread_enable_lock_debugging()
+  net.event\libevent\evthread_enable_lock_debugging()
   ```
 
   <details>
@@ -2992,14 +2992,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386)
+- [`net.event\evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386)
 
   Старая версия (с ошибкой): она устарела; вместо этого используйте evthread_enable_log_debugging.
 
   **Форма вызова [`evthread_enable_lock_debuging`](../../docs/core_catalog/bindings/net.lm2#L14386):**
 
   ```lm2
-  net\event\libevent\evthread_enable_lock_debuging()
+  net.event\libevent\evthread_enable_lock_debuging()
   ```
 
   <details>
@@ -3019,7 +3019,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291)
+- [`net.event\evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291)
 
   Убедитесь, что безопасно сообщить базе событий о необходимости пробуждения из другого thread или обработчика сигналов.
 
@@ -3028,7 +3028,7 @@
   **Форма вызова [`evthread_make_base_notifiable`](../../docs/core_catalog/bindings/net.lm2#L15291):**
 
   ```lm2
-  net\event\libevent\evthread_make_base_notifiable(input_base)
+  net.event\libevent\evthread_make_base_notifiable(input_base)
   ```
 
   <a id="worked-capi_8fbd39dd6cbf1134"></a>
@@ -3038,7 +3038,7 @@
 
   ```lm2
   int:
-      status := net\event\libevent\evthread_make_base_notifiable(base)
+      status := net.event\libevent\evthread_make_base_notifiable(base)
       succeeded := status = 0
   ```
 
@@ -3061,14 +3061,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671)
+- [`net.event\evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671)
 
   Устанавливает группу function, которые Libevent должен использовать для условных переменных. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_condition_callbacks.
 
   **Форма вызова [`evthread_set_condition_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14671):**
 
   ```lm2
-  net\event\libevent\evthread_set_condition_callbacks(input_arg1)
+  net.event\libevent\evthread_set_condition_callbacks(input_arg1)
   ```
 
   <details>
@@ -3088,14 +3088,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102)
+- [`net.event\evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102)
 
   Устанавливает function для определения идентификатора thread.
 
   **Форма вызова [`evthread_set_id_callback`](../../docs/core_catalog/bindings/net.lm2#L10102):**
 
   ```lm2
-  net\event\libevent\evthread_set_id_callback(input_id_fn)
+  net.event\libevent\evthread_set_id_callback(input_id_fn)
   ```
 
   **Реализация C:** [evthread.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread.c&lang=ru#line-72)
@@ -3108,14 +3108,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684)
+- [`net.event\evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684)
 
   Устанавливает группу function, которые Libevent должен использовать для блокировки. Полную информацию о требуемом callback API см. в документации для отдельных member evthread_lock_callbacks.
 
   **Форма вызова [`evthread_set_lock_callbacks`](../../docs/core_catalog/bindings/net.lm2#L14684):**
 
   ```lm2
-  net\event\libevent\evthread_set_lock_callbacks(input_arg1)
+  net.event\libevent\evthread_set_lock_callbacks(input_arg1)
   ```
 
   <details>
@@ -3135,7 +3135,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246)
+- [`net.event\evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246)
 
   Настраивает Libevent для использования с function блокировки Pthreads и thread ID. Недоступно, если Libevent не предназначен для использования с pthreads. Требуются библиотеки для связи с Libevent_pthreads, а также с Libevent.
 
@@ -3144,7 +3144,7 @@
   **Форма вызова [`evthread_use_pthreads`](../../docs/core_catalog/bindings/net.lm2#L14246):**
 
   ```lm2
-  net\event\libevent\evthread_use_pthreads()
+  net.event\libevent\evthread_use_pthreads()
   ```
 
   **Реализация C:** [evthread_pthread.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_pthread.c&lang=ru#line-164)
@@ -3157,7 +3157,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254)
+- [`net.event\evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254)
 
   Настраивает Libevent для использования со встроенными function блокировки и thread Windows ID. Недоступно, если Libevent не создан для Windows.
 
@@ -3166,7 +3166,7 @@
   **Форма вызова [`evthread_use_windows_threads`](../../docs/core_catalog/bindings/net.lm2#L14254):**
 
   ```lm2
-  net\event\libevent\evthread_use_windows_threads()
+  net.event\libevent\evthread_use_windows_threads()
   ```
 
   **Реализация C:** [evthread_win32.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevthread_win32.c&lang=ru#line-300)
@@ -3179,14 +3179,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986)
+- [`net.event\evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986)
 
   Как strcasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
   **Форма вызова [`evutil_ascii_strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L9986):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
+  net.event\libevent\evutil_ascii_strcasecmp(input_str1 input_str2)
   ```
 
   **Реализация C:** [evutil.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2394)
@@ -3199,14 +3199,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265)
+- [`net.event\evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265)
 
   Как и strncasecmp, но всегда сравнивает символы в независимом от локали ASCII. Это полезно, если вы обрабатываете данные в протоколах на основе ASCII.
 
   **Форма вызова [`evutil_ascii_strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L10265):**
 
   ```lm2
-  net\event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
+  net.event\libevent\evutil_ascii_strncasecmp(input_str1 input_str2 input_n)
   ```
 
   **Реализация C:** [evutil.c:2408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2408)
@@ -3219,14 +3219,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728)
+- [`net.event\evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728)
 
   Отформатируйте string даты, используя format RFC 1123  (используется в HTTP). Если `tm` равен NULL, будет использоваться текущее системное время. Будет возвращено количество записанных символов. Следует проверить, меньше ли return value, чем `datelen`, чтобы проверить, усечен ли результат или нет.
 
   **Форма вызова [`evutil_date_rfc1123`](../../docs/core_catalog/bindings/net.lm2#L10728):**
 
   ```lm2
-  net\event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
+  net.event\libevent\evutil_date_rfc1123(input_date input_datelen input_tm)
   ```
 
   **Реализация C:** [evutil_time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-184)
@@ -3239,12 +3239,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197)
+- [`net.event\evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197)
 
   **Форма вызова [`evutil_gai_strerror`](../../docs/core_catalog/bindings/net.lm2#L10197):**
 
   ```lm2
-  net\event\libevent\evutil_gai_strerror(input_err)
+  net.event\libevent\evutil_gai_strerror(input_err)
   ```
 
   **Реализация C:** [evutil.c:1640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1640)
@@ -3257,7 +3257,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
+- [`net.event\evutil_snprintf`](../../docs/core_catalog/bindings/help/network_extra_libevent.md#method-capi_ea967dcaf7a05d6e)
 
   Замена snprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
@@ -3273,14 +3273,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368)
+- [`net.event\evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368)
 
   Анализируйте битовое значение 64 из string. argument такие же, как и для стртола.
 
   **Форма вызова [`evutil_strtoll`](../../docs/core_catalog/bindings/net.lm2#L10368):**
 
   ```lm2
-  net\event\libevent\evutil_strtoll(input_s input_endptr input_base)
+  net.event\libevent\evutil_strtoll(input_s input_endptr input_base)
   ```
 
   **Реализация C:** [evutil.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-465)
@@ -3293,14 +3293,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746)
+- [`net.event\evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746)
 
   Замена vsnprintf для обеспечения согласованного поведения на платформах, для которых return value snprintf не соответствует C99.
 
   **Форма вызова [`evutil_vsnprintf`](../../docs/core_catalog/bindings/net.lm2#L10746):**
 
   ```lm2
-  net\event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
+  net.event\libevent\evutil_vsnprintf(input_buf input_buflen input_format input_ap)
   ```
 
   **Реализация C:** [evutil.c:1870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1870)
@@ -3322,14 +3322,14 @@
 | `timer`, `flags` | Timer — объект монотонных часов; flags выбирает требуемый способ получения времени. |
 | `tv`, `tz` | Gettimeofday записывает текущее время в tv; tz передаётся как NULL. |
 
-- [`net\event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091)
+- [`net.event\evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091)
 
   Настройте структуру evutil_monotonic_timer; flag могут включать EV_MONOT_PRECISE и EV_MONOT_FALLBACK.
 
   **Форма вызова [`evutil_configure_monotonic_time`](../../docs/core_catalog/bindings/net.lm2#L14091):**
 
   ```lm2
-  net\event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
+  net.event\libevent\evutil_configure_monotonic_time(input_timer input_flags)
   ```
 
   <a id="worked-capi_bce747e11186a060"></a>
@@ -3339,7 +3339,7 @@
 
   ```lm2
   int:
-      observed := net\event\libevent\evutil_configure_monotonic_time(timer flags)
+      observed := net.event\libevent\evutil_configure_monotonic_time(timer flags)
       matches := observed = expected
   ```
 
@@ -3362,12 +3362,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120)
+- [`net.event\evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120)
 
   **Форма вызова [`evutil_gettimeofday`](../../docs/core_catalog/bindings/net.lm2#L14120):**
 
   ```lm2
-  net\event\libevent\evutil_gettimeofday(input_tv input_tz)
+  net.event\libevent\evutil_gettimeofday(input_tv input_tz)
   ```
 
   **Реализация C:** [evutil_time.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil_time.c&lang=ru#line-72)
@@ -3389,14 +3389,14 @@
 | `af`, `src`, `dst`, `len`, `indexp` | Ntop читает двоичный src и пишет текст в dst ёмкостью len байтов. Pton делает обратное; af выбирает IPv4/IPv6. Pton_scope дополнительно возвращает индекс интерфейса через indexp. |
 | `str`, `out`, `outlen`, `sa1`, `sa2`, `include_port` | Parse_sockaddr_port читает str и заполняет out; outlen передаёт ёмкость и возвращает размер адреса. Compare сравнивает sa1/sa2, учитывая порт при include_port. |
 
-- [`net\event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583)
+- [`net.event\evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583)
 
   Замена inet_ntop для платформ, на которых он отсутствует.
 
   **Форма вызова [`evutil_inet_ntop`](../../docs/core_catalog/bindings/net.lm2#L10583):**
 
   ```lm2
-  net\event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
+  net.event\libevent\evutil_inet_ntop(input_af input_src input_dst input_len)
   ```
 
   **Реализация C:** [evutil.c:1897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1897)
@@ -3409,14 +3409,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549)
+- [`net.event\evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549)
 
   Замена inet_pton для платформ, на которых он отсутствует.
 
   **Форма вызова [`evutil_inet_pton`](../../docs/core_catalog/bindings/net.lm2#L10549):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton(input_af input_src input_dst)
+  net.event\libevent\evutil_inet_pton(input_af input_src input_dst)
   ```
 
   **Реализация C:** [evutil.c:2029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2029)
@@ -3429,14 +3429,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566)
+- [`net.event\evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566)
 
   Вариант inet_pton, который также анализирует области IPv6. Публичный для модульных тестов. Нет причин звонить сюда напрямую.
 
   **Форма вызова [`evutil_inet_pton_scope`](../../docs/core_catalog/bindings/net.lm2#L10566):**
 
   ```lm2
-  net\event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
+  net.event\libevent\evutil_inet_pton_scope(input_af input_src input_dst input_indexp)
   ```
 
   **Реализация C:** [evutil.c:1993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-1993)
@@ -3449,7 +3449,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409)
+- [`net.event\evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409)
 
   Анализируйте адрес IPv4 или IPv6 с необязательным портом из string.
 
@@ -3458,7 +3458,7 @@
   **Форма вызова [`evutil_parse_sockaddr_port`](../../docs/core_catalog/bindings/net.lm2#L10409):**
 
   ```lm2
-  net\event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
+  net.event\libevent\evutil_parse_sockaddr_port(input_str input_out input_outlen)
   ```
 
   <a id="worked-capi_581fac0b0e0521b3"></a>
@@ -3468,7 +3468,7 @@
 
   ```lm2
   int:
-      status := net\event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
+      status := net.event\libevent\evutil_parse_sockaddr_port(str givenOut outlen)
       succeeded := status = 0
   ```
 
@@ -3498,14 +3498,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851)
+- [`net.event\evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851)
 
   Сравните два sockaddr; верните 0, если они равны, или меньше 0, если sa1 предшествует sa2, или больше 0, если sa1 следует за sa2. Если include_port соответствует истине, учитывайте не только address, но и порт. Реализовано только для address AF_INET и AF_INET6. Не гарантируется, что порядок будет оставаться одинаковым в разных версиях Libevent.
 
   **Форма вызова [`evutil_sockaddr_cmp`](../../docs/core_catalog/bindings/net.lm2#L10851):**
 
   ```lm2
-  net\event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
+  net.event\libevent\evutil_sockaddr_cmp(input_sa1 input_sa2 input_include_port)
   ```
 
   **Реализация C:** [evutil.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fevutil.c&lang=ru#line-2277)
@@ -3524,14 +3524,14 @@
 
 `dat`, `datlen`, `buf`, `n`, `fname` — Add_bytes подмешивает datlen входных байтов dat. Get_bytes заполняет buf n случайными байтами. Fname задаёт файл источника случайности.
 
-- [`net\event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421)
+- [`net.event\evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421)
 
   Заполните генератор случайных чисел дополнительными случайными byte.
 
   **Форма вызова [`evutil_secure_rng_add_bytes`](../../docs/core_catalog/bindings/net.lm2#L10421):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
+  net.event\libevent\evutil_secure_rng_add_bytes(input_dat input_datlen)
   ```
 
   <details>
@@ -3553,14 +3553,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711)
+- [`net.event\evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711)
 
   Сгенерируйте n byte защищенных псевдослучайных данных и сохраните их в buf.
 
   **Форма вызова [`evutil_secure_rng_get_bytes`](../../docs/core_catalog/bindings/net.lm2#L10711):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
+  net.event\libevent\evutil_secure_rng_get_bytes(input_buf input_n)
   ```
 
   <a id="worked-capi_7ea7fc027bff4e9c"></a>
@@ -3570,7 +3570,7 @@
 
   ```lm2
   if: hasItem
-      net\event\libevent\evutil_secure_rng_get_bytes(buf n)
+      net.event\libevent\evutil_secure_rng_get_bytes(buf n)
       calls += 1
   ```
 
@@ -3593,14 +3593,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260)
+- [`net.event\evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260)
 
   При необходимости заполните безопасный генератор случайных чисел и верните 0 в случае успеха или -1 в случае неудачи.
 
   **Форма вызова [`evutil_secure_rng_init`](../../docs/core_catalog/bindings/net.lm2#L14260):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_init()
+  net.event\libevent\evutil_secure_rng_init()
   ```
 
   <details>
@@ -3622,14 +3622,14 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415)
+- [`net.event\evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415)
 
   Задайте имя файла, которое будет использоваться вместо /dev/urandom для заполнения безопасного PRNG. Возвращает 0 в случае успеха и -1 в случае неудачи.
 
   **Форма вызова [`evutil_secure_rng_set_urandom_device_file`](../../docs/core_catalog/bindings/net.lm2#L14415):**
 
   ```lm2
-  net\event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
+  net.event\libevent\evutil_secure_rng_set_urandom_device_file(input_fname)
   ```
 
   <details>

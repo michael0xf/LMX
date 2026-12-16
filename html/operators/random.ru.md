@@ -61,14 +61,14 @@ HighestBitExample:
 | `initstate`, `seed` | Начальные данные состояния; одинаковые seed и параметры потока воспроизводят последовательность. |
 | `initseq`, `seq` | Идентификатор потока PCG для форм с выбором потока. |
 
-- [`random\srand`](../../docs/core_catalog/bindings/random.lm2#L3115)
+- [`random.srand`](../../docs/core_catalog/bindings/random.lm2#L3115)
 
   Заполняет генератор псевдослучайных чисел.
 
   **Форма вызова [`SDL_srand`](../../docs/core_catalog/bindings/random.lm2#L3115):**
 
   ```lm2
-  random\sdl\srand(input_seed)
+  random.sdl\srand(input_seed)
   ```
 
   <a id="worked-capi_67a88708949a8190"></a>
@@ -78,7 +78,7 @@ HighestBitExample:
 
   ```lm2
   if: hasItem
-      random\sdl\srand(seed)
+      random.sdl\srand(seed)
       calls += 1
   ```
 
@@ -109,14 +109,14 @@ HighestBitExample:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L386)
+- [`random.gb\random_init`](../../docs/core_catalog/bindings/random.lm2#L386)
 
   Генерируется из многочисленных источников для создания приличного псевдослучайного начального числа.
 
   **Форма вызова [`gb_random_init`](../../docs/core_catalog/bindings/random.lm2#L386):**
 
   ```lm2
-  random\gb\random_init(input_r)
+  random.gb\random_init(input_r)
   ```
 
   **Реализация в заголовке:** [gb.h:8851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8851) · [LMX adapter: random.lm2:381](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-381)
@@ -129,12 +129,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L297)
+- [`random.lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L297)
 
   **Форма вызова [`lmx_ea_srand`](../../docs/core_catalog/bindings/random.lm2#L297):**
 
   ```lm2
-  random\ea_libc\lmx_ea_srand(input_seed)
+  random.ea_libc\lmx_ea_srand(input_seed)
   ```
 
   **Реализация C:** [rand.c:90 (srand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-90)
@@ -147,14 +147,14 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3439)
+- [`random.lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3439)
 
   Семена перед первым использованием; SplitMix64 расширяет любое начальное значение 64 до допустимого состояния.
 
   **Форма вызова [`lmx_rng_seed`](../../docs/core_catalog/bindings/random.lm2#L3439):**
 
   ```lm2
-  random\xoshiro\lmx_rng_seed(input_rng input_seed)
+  random.xoshiro\lmx_rng_seed(input_rng input_seed)
   ```
 
   **Реализация C:** [scientific_rng.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-228)
@@ -167,12 +167,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2530)
+- [`random.pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2530)
 
   **Форма вызова [`pcg32_srandom`](../../docs/core_catalog/bindings/random.lm2#L2530):**
 
   ```lm2
-  random\pcg_c\pcg32_srandom(input_seed input_seq)
+  random.pcg_c\pcg32_srandom(input_seed input_seq)
   ```
 
   **Реализация C:** [pcg-global-32.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Fsrc%2Fpcg-global-32.c&lang=ru#line-45)
@@ -185,12 +185,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1756)
+- [`random.pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1756)
 
   **Форма вызова [`pcg64_srandom`](../../docs/core_catalog/bindings/random.lm2#L1756):**
 
   ```lm2
-  random\pcg_c\pcg64_srandom(input_seed input_seq)
+  random.pcg_c\pcg64_srandom(input_seed input_seq)
   ```
 
   Источник: [pcg_variants.h:2502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2502) · [LMX adapter: random.lm2:1751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1751)
@@ -201,12 +201,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L838)
+- [`random.pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L838)
 
   **Форма вызова [`pcg_mcg_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L838):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_mcg_128_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-812) · [LMX adapter: random.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-832)
@@ -219,12 +219,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L978)
+- [`random.pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L978)
 
   **Форма вызова [`pcg_mcg_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L978):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_mcg_16_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-710) · [LMX adapter: random.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-972)
@@ -237,12 +237,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
+- [`random.pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1160)
 
   **Форма вызова [`pcg_mcg_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1160):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_mcg_32_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-743) · [LMX adapter: random.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1154)
@@ -255,12 +255,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1312)
+- [`random.pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1312)
 
   **Форма вызова [`pcg_mcg_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1312):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_mcg_64_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-776) · [LMX adapter: random.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1306)
@@ -273,12 +273,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1368)
+- [`random.pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1368)
 
   **Форма вызова [`pcg_mcg_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1368):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_mcg_8_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-678) · [LMX adapter: random.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1362)
@@ -291,12 +291,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L844)
+- [`random.pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L844)
 
   **Форма вызова [`pcg_oneseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L844):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_oneseq_128_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-801) · [LMX adapter: random.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-832)
@@ -309,12 +309,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L984)
+- [`random.pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L984)
 
   **Форма вызова [`pcg_oneseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L984):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_oneseq_16_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-701) · [LMX adapter: random.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-972)
@@ -327,12 +327,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1166)
+- [`random.pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1166)
 
   **Форма вызова [`pcg_oneseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1166):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_oneseq_32_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-734) · [LMX adapter: random.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1154)
@@ -345,12 +345,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1318)
+- [`random.pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1318)
 
   **Форма вызова [`pcg_oneseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1318):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_oneseq_64_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-767) · [LMX adapter: random.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1306)
@@ -363,14 +363,14 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1376)
+- [`random.pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1376)
 
   function для заполнения состояния RNG, по одной версии для каждого размера и каждого стиля. В отличие от пошаговых function, эти function могут и должны вызывать обычные пользователи.
 
   **Форма вызова [`pcg_oneseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1376):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_oneseq_8_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-670) · [LMX adapter: random.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1362)
@@ -383,12 +383,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1422)
+- [`random.pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1422)
 
   **Форма вызова [`pcg_setseq_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1422):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
+  random.pcg_c\pcg_setseq_128_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:830](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-830) · [LMX adapter: random.lm2:1415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1415)
@@ -401,12 +401,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1486)
+- [`random.pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1486)
 
   **Форма вызова [`pcg_setseq_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1486):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
+  random.pcg_c\pcg_setseq_16_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-724) · [LMX adapter: random.lm2:1479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1479)
@@ -419,12 +419,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
+- [`random.pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1568)
 
   **Форма вызова [`pcg_setseq_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1568):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
+  random.pcg_c\pcg_setseq_32_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-757) · [LMX adapter: random.lm2:1561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1561)
@@ -437,12 +437,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1638)
+- [`random.pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1638)
 
   **Форма вызова [`pcg_setseq_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1638):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
+  random.pcg_c\pcg_setseq_64_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-790) · [LMX adapter: random.lm2:1631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1631)
@@ -455,12 +455,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1672)
+- [`random.pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1672)
 
   **Форма вызова [`pcg_setseq_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1672):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
+  random.pcg_c\pcg_setseq_8_srandom_r(input_rng input_initstate input_initseq)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-691) · [LMX adapter: random.lm2:1665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1665)
@@ -473,12 +473,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L850)
+- [`random.pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L850)
 
   **Форма вызова [`pcg_unique_128_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L850):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_unique_128_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-819) · [LMX adapter: random.lm2:832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-832)
@@ -491,12 +491,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L990)
+- [`random.pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L990)
 
   **Форма вызова [`pcg_unique_16_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L990):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_unique_16_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-715) · [LMX adapter: random.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-972)
@@ -509,12 +509,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1172)
+- [`random.pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1172)
 
   **Форма вызова [`pcg_unique_32_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1172):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_unique_32_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-748) · [LMX adapter: random.lm2:1154](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1154)
@@ -527,12 +527,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1324)
+- [`random.pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1324)
 
   **Форма вызова [`pcg_unique_64_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1324):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_unique_64_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-781) · [LMX adapter: random.lm2:1306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1306)
@@ -545,12 +545,12 @@ HighestBitExample:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1382)
+- [`random.pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1382)
 
   **Форма вызова [`pcg_unique_8_srandom_r`](../../docs/core_catalog/bindings/random.lm2#L1382):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
+  random.pcg_c\pcg_unique_8_srandom_r(input_rng input_initstate)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-683) · [LMX adapter: random.lm2:1362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1362)
@@ -576,7 +576,7 @@ HighestBitExample:
 | `n` | В `SDL_rand`/`SDL_rand_r` верхняя исключённая граница: результат от 0 до n−1. |
 | `uuid`, `buffer`, `uuid_str` | UUID для генерации/разбора, выходной текстовый буфер или исходная строка UUID. |
 
-- [`random\rand`](../../docs/core_catalog/bindings/random.lm2#L3105)
+- [`random.rand`](../../docs/core_catalog/bindings/random.lm2#L3105)
 
   Сгенерируйте псевдослучайное число меньше n для положительного n
 
@@ -585,7 +585,7 @@ HighestBitExample:
   **Форма вызова [`SDL_rand`](../../docs/core_catalog/bindings/random.lm2#L3105):**
 
   ```lm2
-  random\sdl\rand(input_n)
+  random.sdl\rand(input_n)
   ```
 
   <details>
@@ -620,7 +620,7 @@ HighestBitExample:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3140)
+- [`random.rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3140)
 
   Сгенерируйте псевдослучайные bit 32.
 
@@ -629,7 +629,7 @@ HighestBitExample:
   **Форма вызова [`SDL_rand_bits`](../../docs/core_catalog/bindings/random.lm2#L3140):**
 
   ```lm2
-  random\sdl\rand_bits()
+  random.sdl\rand_bits()
   ```
 
   <details>
@@ -659,7 +659,7 @@ HighestBitExample:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3162)
+- [`random.rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3162)
 
   Сгенерируйте псевдослучайные bit 32.
 
@@ -668,7 +668,7 @@ HighestBitExample:
   **Форма вызова [`SDL_rand_bits_r`](../../docs/core_catalog/bindings/random.lm2#L3162):**
 
   ```lm2
-  random\sdl\rand_bits_r(input_state)
+  random.sdl\rand_bits_r(input_state)
   ```
 
   <details>
@@ -697,7 +697,7 @@ HighestBitExample:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\rand_r`](../../docs/core_catalog/bindings/random.lm2#L3129)
+- [`random.rand_r`](../../docs/core_catalog/bindings/random.lm2#L3129)
 
   Сгенерируйте псевдослучайное число меньше n для положительного n
 
@@ -706,7 +706,7 @@ HighestBitExample:
   **Форма вызова [`SDL_rand_r`](../../docs/core_catalog/bindings/random.lm2#L3129):**
 
   ```lm2
-  random\sdl\rand_r(input_state input_n)
+  random.sdl\rand_r(input_state input_n)
   ```
 
   <details>
@@ -740,14 +740,14 @@ HighestBitExample:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\uuid_format`](../../docs/core_catalog/bindings/random.lm2#L251)
+- [`random.uuid_format`](../../docs/core_catalog/bindings/random.lm2#L251)
 
   Отформатируйте UUID в string, следуя стандартному format.
 
   **Форма вызова [`apr_uuid_format`](../../docs/core_catalog/bindings/random.lm2#L251):**
 
   ```lm2
-  random\apr_util\uuid_format(input_buffer input_uuid)
+  random.apr_util\uuid_format(input_buffer input_uuid)
   ```
 
   **Реализация C:** [uuid.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=ru#line-25)
@@ -760,14 +760,14 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\uuid_get`](../../docs/core_catalog/bindings/random.lm2#L261)
+- [`random.uuid_get`](../../docs/core_catalog/bindings/random.lm2#L261)
 
   Создайте и верните (новый) UUID.
 
   **Форма вызова [`apr_uuid_get`](../../docs/core_catalog/bindings/random.lm2#L261):**
 
   ```lm2
-  random\apr_util\uuid_get(input_uuid)
+  random.apr_util\uuid_get(input_uuid)
   ```
 
   **Реализация C:** [getuuid.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fgetuuid.c&lang=ru#line-175)
@@ -780,14 +780,14 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L238)
+- [`random.uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L238)
 
   Разобрать string стандартного format в UUID.
 
   **Форма вызова [`apr_uuid_parse`](../../docs/core_catalog/bindings/random.lm2#L238):**
 
   ```lm2
-  random\apr_util\uuid_parse(input_uuid input_uuid_str)
+  random.apr_util\uuid_parse(input_uuid input_uuid_str)
   ```
 
   **Реализация C:** [uuid.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fuuid.c&lang=ru#line-94)
@@ -800,12 +800,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L354)
+- [`random.random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L354)
 
   **Форма вызова [`gb_random_gen_isize`](../../docs/core_catalog/bindings/random.lm2#L354):**
 
   ```lm2
-  random\gb\random_gen_isize(input_r)
+  random.gb\random_gen_isize(input_r)
   ```
 
   <a id="worked-capi_bb1d9da401702747"></a>
@@ -815,10 +815,10 @@ HighestBitExample:
 
   ```lm2
   ReadRandomGenIsize:
-      r :@random\gb\gbRandom
-      return: random\gb\isize
+      r :@random.gb\gbRandom
+      return: random.gb\isize
       run:
-          return: random\gb\random_gen_isize(r)
+          return: random.gb\random_gen_isize(r)
   ```
 
   При вызове `run` получим значение типа `isize`. Его можно передать следующему методу с таким же типом входа.
@@ -833,12 +833,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L363)
+- [`random.random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L363)
 
   **Форма вызова [`gb_random_gen_u32`](../../docs/core_catalog/bindings/random.lm2#L363):**
 
   ```lm2
-  random\gb\random_gen_u32(input_r)
+  random.gb\random_gen_u32(input_r)
   ```
 
   **Реализация в заголовке:** [gb.h:8875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8875) · [LMX adapter: random.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-358)
@@ -851,12 +851,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L368)
+- [`random.random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L368)
 
   **Форма вызова [`gb_random_gen_u32_unique`](../../docs/core_catalog/bindings/random.lm2#L368):**
 
   ```lm2
-  random\gb\random_gen_u32_unique(input_r)
+  random.gb\random_gen_u32_unique(input_r)
   ```
 
   **Реализация в заголовке:** [gb.h:8890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8890) · [LMX adapter: random.lm2:358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-358)
@@ -869,12 +869,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L377)
+- [`random.random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L377)
 
   **Форма вызова [`gb_random_gen_u64`](../../docs/core_catalog/bindings/random.lm2#L377):**
 
   ```lm2
-  random\gb\random_gen_u64(input_r)
+  random.gb\random_gen_u64(input_r)
   ```
 
   **Реализация в заголовке:** [gb.h:8901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8901) · [LMX adapter: random.lm2:372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-372)
@@ -887,12 +887,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L278)
+- [`random.lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L278)
 
   **Форма вызова [`lmx_ea_rand`](../../docs/core_catalog/bindings/random.lm2#L278):**
 
   ```lm2
-  random\ea_libc\lmx_ea_rand()
+  random.ea_libc\lmx_ea_rand()
   ```
 
   **Реализация C:** [rand.c:85 (rand)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-85)
@@ -905,12 +905,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L288)
+- [`random.lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L288)
 
   **Форма вызова [`lmx_ea_rand_r`](../../docs/core_catalog/bindings/random.lm2#L288):**
 
   ```lm2
-  random\ea_libc\lmx_ea_rand_r(input_state)
+  random.ea_libc\lmx_ea_rand_r(input_state)
   ```
 
   **Реализация C:** [rand.c:76 (rand_r)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Frand.c&lang=ru#line-76)
@@ -923,12 +923,12 @@ HighestBitExample:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3483)
+- [`random.lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3483)
 
   **Форма вызова [`lmx_rng_next`](../../docs/core_catalog/bindings/random.lm2#L3483):**
 
   ```lm2
-  random\xoshiro\lmx_rng_next(input_rng)
+  random.xoshiro\lmx_rng_next(input_rng)
   ```
 
   **Реализация C:** [scientific_rng.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-38)
@@ -948,10 +948,10 @@ HighestBitExample:
 
 ```lm2
 FirstDraw:
-    generator :@random\xoshiro\lmx_rng
+    generator :@random.xoshiro\lmx_rng
     return: uint64_t
     run:
-        return: random\xoshiro\lmx_rng_next(generator)
+        return: random.xoshiro\lmx_rng_next(generator)
 ```
 
 Получим 11520. Вызов меняет состояние, поэтому для повторения последовательности нужно заново установить все четыре слова.
@@ -967,12 +967,12 @@ FirstDraw:
 
 Аргументов нет: `pcg32_random` и `pcg64_random` возвращают следующее 32- или 64-битное число общего генератора и продвигают его состояние.
 
-- [`random\pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1730)
+- [`random.pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1730)
 
   **Форма вызова [`pcg32_random`](../../docs/core_catalog/bindings/random.lm2#L1730):**
 
   ```lm2
-  random\pcg_c\pcg32_random()
+  random.pcg_c\pcg32_random()
   ```
 
   <a id="worked-capi_6cacf3f78955b313"></a>
@@ -981,7 +981,7 @@ FirstDraw:
   Сверим ответ `pcg32_random` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint32_t random\pcg_c\pcg32_random()
+  observed :uint32_t random.pcg_c\pcg32_random()
   matches :int (observed = expected)
   ```
 
@@ -997,12 +997,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1738)
+- [`random.pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1738)
 
   **Форма вызова [`pcg64_random`](../../docs/core_catalog/bindings/random.lm2#L1738):**
 
   ```lm2
-  random\pcg_c\pcg64_random()
+  random.pcg_c\pcg64_random()
   ```
 
   Источник: [pcg_variants.h:2500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2500) · [LMX adapter: random.lm2:1733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1733)
@@ -1018,12 +1018,12 @@ FirstDraw:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1840)
+- [`random.pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1840)
 
   **Форма вызова [`pcg_mcg_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1840):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
+  random.pcg_c\pcg_mcg_128_rxs_m_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2061) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1036,12 +1036,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1845)
+- [`random.pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1845)
 
   **Форма вызова [`pcg_mcg_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1845):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_mcg_128_xsh_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1472) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1054,12 +1054,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
+- [`random.pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1850)
 
   **Форма вызова [`pcg_mcg_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1850):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
+  random.pcg_c\pcg_mcg_128_xsh_rs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1161) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1072,12 +1072,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1855)
+- [`random.pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1855)
 
   **Форма вызова [`pcg_mcg_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1855):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_mcg_128_xsl_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2225) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1090,12 +1090,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1937)
+- [`random.pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1937)
 
   **Форма вызова [`pcg_mcg_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1937):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
+  random.pcg_c\pcg_mcg_16_rxs_m_8_random_r(input_rng)
   ```
 
   <a id="worked-capi_4a0d30f716c037cc"></a>
@@ -1104,7 +1104,7 @@ FirstDraw:
   Сверим ответ `pcg_mcg_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
+  observed :uint8_t random.pcg_c\pcg_mcg_16_rxs_m_8_random_r(rng)
   matches :int (observed = expected)
   ```
 
@@ -1120,12 +1120,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1942)
+- [`random.pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1942)
 
   **Форма вызова [`pcg_mcg_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1942):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
+  random.pcg_c\pcg_mcg_16_xsh_rr_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1417) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -1138,12 +1138,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1947)
+- [`random.pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1947)
 
   **Форма вызова [`pcg_mcg_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1947):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
+  random.pcg_c\pcg_mcg_16_xsh_rs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1106) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -1156,12 +1156,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2008)
+- [`random.pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2008)
 
   **Форма вызова [`pcg_mcg_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2008):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
+  random.pcg_c\pcg_mcg_32_rxs_m_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2024) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1174,12 +1174,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2013)
+- [`random.pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2013)
 
   **Форма вызова [`pcg_mcg_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2013):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
+  random.pcg_c\pcg_mcg_32_xsh_rr_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1435) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1192,12 +1192,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
+- [`random.pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2018)
 
   **Форма вызова [`pcg_mcg_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2018):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
+  random.pcg_c\pcg_mcg_32_xsh_rs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1124) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1210,12 +1210,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2090)
+- [`random.pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2090)
 
   **Форма вызова [`pcg_mcg_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2090):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
+  random.pcg_c\pcg_mcg_64_rxs_m_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2042) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1228,12 +1228,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2095)
+- [`random.pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2095)
 
   **Форма вызова [`pcg_mcg_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2095):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_mcg_64_xsh_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1453) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1246,12 +1246,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
+- [`random.pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2100)
 
   **Форма вызова [`pcg_mcg_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2100):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
+  random.pcg_c\pcg_mcg_64_xsh_rs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1142) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1264,12 +1264,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2105)
+- [`random.pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2105)
 
   **Форма вызова [`pcg_mcg_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2105):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_mcg_64_xsl_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2206) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1287,12 +1287,12 @@ FirstDraw:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
+- [`random.pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1860)
 
   **Форма вызова [`pcg_oneseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1860):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1831) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1305,12 +1305,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1816)
+- [`random.pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1816)
 
   **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1816):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1572) · [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
@@ -1323,12 +1323,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1865)
+- [`random.pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1865)
 
   **Форма вызова [`pcg_oneseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1865):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1238) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1341,12 +1341,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1870)
+- [`random.pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1870)
 
   **Форма вызова [`pcg_oneseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1870):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:927](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-927) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1359,12 +1359,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875)
+- [`random.pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875)
 
   **Форма вызова [`pcg_oneseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1875):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2102) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -1377,12 +1377,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1821)
+- [`random.pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1821)
 
   **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1821):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2267) · [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
@@ -1395,14 +1395,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1953)
+- [`random.pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1953)
 
   function генерации для RXS M
 
   **Форма вызова [`pcg_oneseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1953):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   <a id="worked-capi_501cd816b56f49a3"></a>
@@ -1411,7 +1411,7 @@ FirstDraw:
   Сверим ответ `pcg_oneseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
+  observed :uint8_t random.pcg_c\pcg_oneseq_16_rxs_m_8_random_r(rng)
   matches :int (observed = expected)
   ```
 
@@ -1427,12 +1427,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1923)
+- [`random.pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1923)
 
   **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1923):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1514) · [LMX adapter: random.lm2:1918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1918)
@@ -1445,14 +1445,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1959)
+- [`random.pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1959)
 
   function генерации для XSH RR
 
   **Форма вызова [`pcg_oneseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1959):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1183) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -1465,14 +1465,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1965)
+- [`random.pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1965)
 
   function генерации для XSH RS
 
   **Форма вызова [`pcg_oneseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1965):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-872) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -1485,12 +1485,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2023)
+- [`random.pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2023)
 
   **Форма вызова [`pcg_oneseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2023):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1794) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1503,12 +1503,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2057)
+- [`random.pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2057)
 
   **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2057):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1533) · [LMX adapter: random.lm2:2052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2052)
@@ -1521,12 +1521,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2028)
+- [`random.pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2028)
 
   **Форма вызова [`pcg_oneseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2028):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1201) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1539,12 +1539,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2033)
+- [`random.pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2033)
 
   **Форма вызова [`pcg_oneseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2033):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-890) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -1557,12 +1557,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
+- [`random.pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2110)
 
   **Форма вызова [`pcg_oneseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2110):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1812) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1575,12 +1575,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155)
+- [`random.pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155)
 
   **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2155):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1552) · [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
@@ -1593,12 +1593,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2115)
+- [`random.pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2115)
 
   **Форма вызова [`pcg_oneseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2115):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1219) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1611,12 +1611,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2120)
+- [`random.pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2120)
 
   **Форма вызова [`pcg_oneseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2120):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-908) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1629,14 +1629,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2126)
+- [`random.pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2126)
 
   function генерации для XSL RR ( определены только для type "large")
 
   **Форма вызова [`pcg_oneseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2126):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2083) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -1649,14 +1649,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161)
+- [`random.pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161)
 
   function генерации для XSL RR RR ( определены только для type "large")
 
   **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2161):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2247) · [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
@@ -1669,14 +1669,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201)
+- [`random.pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201)
 
   function генерации для RXS M XS (нет версий MCG, поскольку они не имеют смысла, если вы хотите использовать все состояние)
 
   **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2201):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
+  random.pcg_c\pcg_oneseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1496) · [LMX adapter: random.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2194)
@@ -1694,12 +1694,12 @@ FirstDraw:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2245)
+- [`random.pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2245)
 
   **Форма вызова [`pcg_setseq_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2245):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_rxs_m_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1985) · [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
@@ -1712,12 +1712,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2231)
+- [`random.pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2231)
 
   **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2231):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1753) · [LMX adapter: random.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2226)
@@ -1730,12 +1730,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2250)
+- [`random.pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2250)
 
   **Форма вызова [`pcg_setseq_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2250):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_xsh_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1396) · [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
@@ -1748,12 +1748,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2255)
+- [`random.pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2255)
 
   **Форма вызова [`pcg_setseq_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2255):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_xsh_rs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1085) · [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
@@ -1766,12 +1766,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2260)
+- [`random.pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2260)
 
   **Форма вызова [`pcg_setseq_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2260):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_xsl_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2185) · [LMX adapter: random.lm2:2240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2240)
@@ -1784,12 +1784,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
+- [`random.pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236)
 
   **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L2236):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
+  random.pcg_c\pcg_setseq_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2351) · [LMX adapter: random.lm2:2226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2226)
@@ -1802,12 +1802,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2287)
+- [`random.pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2287)
 
   **Форма вызова [`pcg_setseq_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2287):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
+  random.pcg_c\pcg_setseq_16_rxs_m_8_random_r(input_rng)
   ```
 
   <a id="worked-capi_db8d67e833c630e5"></a>
@@ -1816,7 +1816,7 @@ FirstDraw:
   Сверим ответ `pcg_setseq_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
+  observed :uint8_t random.pcg_c\pcg_setseq_16_rxs_m_8_random_r(rng)
   matches :int (observed = expected)
   ```
 
@@ -1832,12 +1832,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2278)
+- [`random.pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2278)
 
   **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2278):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
+  random.pcg_c\pcg_setseq_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1692) · [LMX adapter: random.lm2:2273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2273)
@@ -1850,12 +1850,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2292)
+- [`random.pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2292)
 
   **Форма вызова [`pcg_setseq_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2292):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
+  random.pcg_c\pcg_setseq_16_xsh_rr_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1335) · [LMX adapter: random.lm2:2282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2282)
@@ -1868,12 +1868,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2297)
+- [`random.pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2297)
 
   **Форма вызова [`pcg_setseq_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2297):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
+  random.pcg_c\pcg_setseq_16_xsh_rs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1024) · [LMX adapter: random.lm2:2282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2282)
@@ -1886,12 +1886,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2315)
+- [`random.pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2315)
 
   **Форма вызова [`pcg_setseq_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2315):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
+  random.pcg_c\pcg_setseq_32_rxs_m_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1945](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1945) · [LMX adapter: random.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2310)
@@ -1904,12 +1904,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2334)
+- [`random.pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2334)
 
   **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2334):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
+  random.pcg_c\pcg_setseq_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1712) · [LMX adapter: random.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2329)
@@ -1922,12 +1922,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2320)
+- [`random.pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2320)
 
   **Форма вызова [`pcg_setseq_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2320):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
+  random.pcg_c\pcg_setseq_32_xsh_rr_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1355) · [LMX adapter: random.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2310)
@@ -1940,12 +1940,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2325)
+- [`random.pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2325)
 
   **Форма вызова [`pcg_setseq_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2325):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
+  random.pcg_c\pcg_setseq_32_xsh_rs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1044) · [LMX adapter: random.lm2:2310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2310)
@@ -1958,12 +1958,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2352)
+- [`random.pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2352)
 
   **Форма вызова [`pcg_setseq_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2352):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_rxs_m_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1964) · [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
@@ -1976,12 +1976,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2376)
+- [`random.pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2376)
 
   **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2376):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1732) · [LMX adapter: random.lm2:2371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2371)
@@ -1994,12 +1994,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2357)
+- [`random.pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2357)
 
   **Форма вызова [`pcg_setseq_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2357):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_xsh_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1375) · [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
@@ -2024,14 +2024,14 @@ FirstDraw:
   PcgRepeatableSequence:
       return: int
       run:
-          random\pcg_c\struct_pcg_state_setseq_64: first second
+          random.pcg_c\struct_pcg_state_setseq_64: first second
           sequence :[6]uint32_t
-          random\pcg_setseq_64_srandom_r(@first 42 54)
-          random\pcg_setseq_64_srandom_r(@second 42 54)
+          random.pcg_setseq_64_srandom_r(@first 42 54)
+          random.pcg_setseq_64_srandom_r(@second 42 54)
           i :int 0
           while: i < 6
-              sequence[i] := random\pcg_setseq_64_xsh_rr_32_random_r(@first)
-              Standard\assert(sequence[i] = random\pcg_setseq_64_xsh_rr_32_random_r(@second))
+              sequence[i] := random.pcg_setseq_64_xsh_rr_32_random_r(@first)
+              Standard\assert(sequence[i] = random.pcg_setseq_64_xsh_rr_32_random_r(@second))
               i := i + 1
           Standard\assert(sequence[0] = 2707161783)
           Standard\assert(sequence[1] = 2068313097)
@@ -2043,12 +2043,12 @@ FirstDraw:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-repeatable-sequence.lm3&lang=ru&ref=main#line-1)
 
-- [`random\pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2362)
+- [`random.pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2362)
 
   **Форма вызова [`pcg_setseq_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2362):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_xsh_rs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1064) · [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
@@ -2061,12 +2061,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2367)
+- [`random.pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2367)
 
   **Форма вызова [`pcg_setseq_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2367):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_xsl_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2164) · [LMX adapter: random.lm2:2347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2347)
@@ -2079,12 +2079,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2381)
+- [`random.pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2381)
 
   **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2381):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_setseq_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2330) · [LMX adapter: random.lm2:2371](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2371)
@@ -2097,12 +2097,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2399)
+- [`random.pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2399)
 
   **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L2399):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
+  random.pcg_c\pcg_setseq_8_rxs_m_xs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1672) · [LMX adapter: random.lm2:2394](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2394)
@@ -2120,12 +2120,12 @@ FirstDraw:
 
 **Аргументы:** `rng` — Состояние выбранного варианта PCG; вызов возвращает очередное число и обновляет состояние. Разрядности состояния/результата указаны в имени метода.
 
-- [`random\pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880)
+- [`random.pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880)
 
   **Форма вызова [`pcg_unique_128_rxs_m_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1880):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_rxs_m_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1906) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -2138,12 +2138,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1826)
+- [`random.pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1826)
 
   **Форма вызова [`pcg_unique_128_rxs_m_xs_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1826):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_rxs_m_xs_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1651) · [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
@@ -2156,12 +2156,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885)
+- [`random.pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885)
 
   **Форма вызова [`pcg_unique_128_xsh_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1885):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_xsh_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1314) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -2174,12 +2174,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
+- [`random.pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890)
 
   **Форма вызова [`pcg_unique_128_xsh_rs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1890):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_xsh_rs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1003) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -2192,12 +2192,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895)
+- [`random.pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895)
 
   **Форма вызова [`pcg_unique_128_xsl_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L1895):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_xsl_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2142) · [LMX adapter: random.lm2:1835](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1835)
@@ -2210,12 +2210,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1831)
+- [`random.pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1831)
 
   **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_random_r`](../../docs/core_catalog/bindings/random.lm2#L1831):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
+  random.pcg_c\pcg_unique_128_xsl_rr_rr_128_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2308) · [LMX adapter: random.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1811)
@@ -2228,12 +2228,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1970)
+- [`random.pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1970)
 
   **Форма вызова [`pcg_unique_16_rxs_m_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1970):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
+  random.pcg_c\pcg_unique_16_rxs_m_8_random_r(input_rng)
   ```
 
   <a id="worked-capi_0fb0e028e13e6874"></a>
@@ -2242,7 +2242,7 @@ FirstDraw:
   Сверим ответ `pcg_unique_16_rxs_m_8_random_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
+  observed :uint8_t random.pcg_c\pcg_unique_16_rxs_m_8_random_r(rng)
   matches :int (observed = expected)
   ```
 
@@ -2258,12 +2258,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1928)
+- [`random.pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1928)
 
   **Форма вызова [`pcg_unique_16_rxs_m_xs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L1928):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
+  random.pcg_c\pcg_unique_16_rxs_m_xs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1593) · [LMX adapter: random.lm2:1918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1918)
@@ -2276,12 +2276,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1975)
+- [`random.pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1975)
 
   **Форма вызова [`pcg_unique_16_xsh_rr_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1975):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
+  random.pcg_c\pcg_unique_16_xsh_rr_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1259) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -2294,12 +2294,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
+- [`random.pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1980)
 
   **Форма вызова [`pcg_unique_16_xsh_rs_8_random_r`](../../docs/core_catalog/bindings/random.lm2#L1980):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
+  random.pcg_c\pcg_unique_16_xsh_rs_8_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:948](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-948) · [LMX adapter: random.lm2:1932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1932)
@@ -2312,12 +2312,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2038)
+- [`random.pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2038)
 
   **Форма вызова [`pcg_unique_32_rxs_m_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2038):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
+  random.pcg_c\pcg_unique_32_rxs_m_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1869) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -2330,12 +2330,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2062)
+- [`random.pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2062)
 
   **Форма вызова [`pcg_unique_32_rxs_m_xs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2062):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
+  random.pcg_c\pcg_unique_32_rxs_m_xs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1612) · [LMX adapter: random.lm2:2052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2052)
@@ -2348,12 +2348,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043)
+- [`random.pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043)
 
   **Форма вызова [`pcg_unique_32_xsh_rr_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2043):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
+  random.pcg_c\pcg_unique_32_xsh_rr_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1277) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -2366,12 +2366,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048)
+- [`random.pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048)
 
   **Форма вызова [`pcg_unique_32_xsh_rs_16_random_r`](../../docs/core_catalog/bindings/random.lm2#L2048):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
+  random.pcg_c\pcg_unique_32_xsh_rs_16_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-966) · [LMX adapter: random.lm2:2003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2003)
@@ -2384,12 +2384,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2131)
+- [`random.pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2131)
 
   **Форма вызова [`pcg_unique_64_rxs_m_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2131):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_rxs_m_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1887) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -2402,12 +2402,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
+- [`random.pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166)
 
   **Форма вызова [`pcg_unique_64_rxs_m_xs_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2166):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_rxs_m_xs_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1631](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1631) · [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
@@ -2420,12 +2420,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2136)
+- [`random.pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2136)
 
   **Форма вызова [`pcg_unique_64_xsh_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2136):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_xsh_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1295) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -2438,12 +2438,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2141)
+- [`random.pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2141)
 
   **Форма вызова [`pcg_unique_64_xsh_rs_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2141):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_xsh_rs_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-984) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -2456,12 +2456,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2146)
+- [`random.pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2146)
 
   **Форма вызова [`pcg_unique_64_xsl_rr_32_random_r`](../../docs/core_catalog/bindings/random.lm2#L2146):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_xsl_rr_32_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2123) · [LMX adapter: random.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2085)
@@ -2474,12 +2474,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171)
+- [`random.pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171)
 
   **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_random_r`](../../docs/core_catalog/bindings/random.lm2#L2171):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
+  random.pcg_c\pcg_unique_64_xsl_rr_rr_64_random_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2288) · [LMX adapter: random.lm2:2150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2150)
@@ -2506,7 +2506,7 @@ FirstDraw:
 | `r`, `rng`, `state` | Изменяемое состояние генератора; формы без аргумента используют общее состояние. |
 | `lower_inc`, `higher_inc` | Нижняя и верхняя границы `gb_random_range_*`. Формы uniform/SDL_randf возвращают число в [0, 1). |
 
-- [`random\randf`](../../docs/core_catalog/bindings/random.lm2#L3150)
+- [`random.randf`](../../docs/core_catalog/bindings/random.lm2#L3150)
 
   Сгенерируйте однородное псевдослучайное число с плавающей запятой меньше 1.0.
 
@@ -2515,7 +2515,7 @@ FirstDraw:
   **Форма вызова [`SDL_randf`](../../docs/core_catalog/bindings/random.lm2#L3150):**
 
   ```lm2
-  random\sdl\randf()
+  random.sdl\randf()
   ```
 
   <a id="worked-capi_fa146755d939bb57"></a>
@@ -2524,7 +2524,7 @@ FirstDraw:
   Измерим отклонение результата `randf` от опорного значения `reference`.
 
   ```lm2
-  float: observed := random\sdl\randf(), difference := observed - reference
+  float: observed := random.sdl\randf(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2555,7 +2555,7 @@ FirstDraw:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\randf_r`](../../docs/core_catalog/bindings/random.lm2#L3173)
+- [`random.randf_r`](../../docs/core_catalog/bindings/random.lm2#L3173)
 
   Сгенерируйте однородное псевдослучайное число с плавающей запятой меньше 1.0.
 
@@ -2564,7 +2564,7 @@ FirstDraw:
   **Форма вызова [`SDL_randf_r`](../../docs/core_catalog/bindings/random.lm2#L3173):**
 
   ```lm2
-  random\sdl\randf_r(input_state)
+  random.sdl\randf_r(input_state)
   ```
 
   <details>
@@ -2594,14 +2594,14 @@ FirstDraw:
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`random\c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3466)
+- [`random.c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3466)
 
   Включено по умолчанию в полной математической цели. При этом используются текущие разрешающие реализации, выбранные вместо GPL Cubature.
 
   **Форма вызова [`c99_gsl_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3466):**
 
   ```lm2
-  random\xoshiro\c99_gsl_rng_uniform(input_rng)
+  random.xoshiro\c99_gsl_rng_uniform(input_rng)
   ```
 
   **Реализация в заголовке:** [c99_gsl.h:34](../read.html?doc=third_party%2Flmx_c99_compact%2Finclude%2Fc99_gsl.h&lang=ru#line-34) · [LMX adapter: random.lm2:3458](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-3458)
@@ -2614,12 +2614,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L318)
+- [`random.random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L318)
 
   **Форма вызова [`gb_random_range_f64`](../../docs/core_catalog/bindings/random.lm2#L318):**
 
   ```lm2
-  random\gb\random_range_f64(input_r input_lower_inc input_higher_inc)
+  random.gb\random_range_f64(input_r input_lower_inc input_higher_inc)
   ```
 
   **Реализация в заголовке:** [gb.h:8959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8959) · [LMX adapter: random.lm2:310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-310)
@@ -2632,12 +2632,12 @@ FirstDraw:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L331)
+- [`random.random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L331)
 
   **Форма вызова [`gb_random_range_i64`](../../docs/core_catalog/bindings/random.lm2#L331):**
 
   ```lm2
-  random\gb\random_range_i64(input_r input_lower_inc input_higher_inc)
+  random.gb\random_range_i64(input_r input_lower_inc input_higher_inc)
   ```
 
   **Реализация в заголовке:** [gb.h:8914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8914) · [LMX adapter: random.lm2:323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-323)
@@ -2650,12 +2650,12 @@ FirstDraw:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L344)
+- [`random.random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L344)
 
   **Форма вызова [`gb_random_range_isize`](../../docs/core_catalog/bindings/random.lm2#L344):**
 
   ```lm2
-  random\gb\random_range_isize(input_r input_lower_inc input_higher_inc)
+  random.gb\random_range_isize(input_r input_lower_inc input_higher_inc)
   ```
 
   **Реализация в заголовке:** [gb.h:8923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-8923) · [LMX adapter: random.lm2:336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-336)
@@ -2668,14 +2668,14 @@ FirstDraw:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3473)
+- [`random.lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3473)
 
   Равномерный двоичный double в [0, 1),  с использованием старших bit 53.
 
   **Форма вызова [`lmx_rng_uniform`](../../docs/core_catalog/bindings/random.lm2#L3473):**
 
   ```lm2
-  random\xoshiro\lmx_rng_uniform(input_rng)
+  random.xoshiro\lmx_rng_uniform(input_rng)
   ```
 
   **Реализация C:** [scientific_rng.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-232)
@@ -2700,15 +2700,15 @@ FirstDraw:
   RepeatableUniform:
       return: int
       run:
-          random\xoshiro\lmx_rng: a b
-          random\lmx_rng_seed(@a 2026)
-          random\lmx_rng_seed(@b 2026)
+          random.xoshiro\lmx_rng: a b
+          random.lmx_rng_seed(@a 2026)
+          random.lmx_rng_seed(@b 2026)
           first :double 0
           i :int 0
           while: i < 8
               double:
-                  x := random\lmx_rng_uniform(@a)
-                  y := random\lmx_rng_uniform(@b)
+                  x := random.lmx_rng_uniform(@a)
+                  y := random.lmx_rng_uniform(@b)
               Standard\assert(x = y && x >= 0 && x < 1)
               if: i = 0
                   first := x
@@ -2727,12 +2727,12 @@ FirstDraw:
 
 **Аргументы:** `bound` — Положительная верхняя граница: результат принадлежит [0, bound). Используется общее состояние PCG.
 
-- [`random\pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2462)
+- [`random.pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2462)
 
   **Форма вызова [`pcg32_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2462):**
 
   ```lm2
-  random\pcg_c\pcg32_boundedrand(input_bound)
+  random.pcg_c\pcg32_boundedrand(input_bound)
   ```
 
   <a id="worked-capi_e504df620dea81e7"></a>
@@ -2741,7 +2741,7 @@ FirstDraw:
   Получим номер грани игрального кубика.
 
   ```lm2
-  uint32_t: sides := 6, face := random\pcg_c\pcg32_boundedrand(sides) + 1
+  uint32_t: sides := 6, face := random.pcg_c\pcg32_boundedrand(sides) + 1
   ```
 
   Вызов даёт число от 0 до 5. После прибавления единицы доступны грани 1–6.
@@ -2756,12 +2756,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2513)
+- [`random.pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2513)
 
   **Форма вызова [`pcg64_boundedrand`](../../docs/core_catalog/bindings/random.lm2#L2513):**
 
   ```lm2
-  random\pcg_c\pcg64_boundedrand(input_bound)
+  random.pcg_c\pcg64_boundedrand(input_bound)
   ```
 
   Источник: [pcg_variants.h:2501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2501) · [LMX adapter: random.lm2:2508](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2508)
@@ -2780,12 +2780,12 @@ FirstDraw:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L862)
+- [`random.pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L862)
 
   **Форма вызова [`pcg_mcg_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L862):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2069) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -2798,12 +2798,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L868)
+- [`random.pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L868)
 
   **Форма вызова [`pcg_mcg_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L868):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1480) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -2816,12 +2816,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L874)
+- [`random.pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L874)
 
   **Форма вызова [`pcg_mcg_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L874):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1169) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -2834,12 +2834,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L880)
+- [`random.pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L880)
 
   **Форма вызова [`pcg_mcg_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L880):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2233) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -2852,12 +2852,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1002)
+- [`random.pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1002)
 
   **Форма вызова [`pcg_mcg_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1002):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   <a id="worked-capi_384b5e895951fe18"></a>
@@ -2866,7 +2866,7 @@ FirstDraw:
   Сверим ответ `pcg_mcg_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
+  observed :uint8_t random.pcg_c\pcg_mcg_16_rxs_m_8_boundedrand_r(rng bound)
   matches :int (observed = expected)
   ```
 
@@ -2882,12 +2882,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1008)
+- [`random.pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1008)
 
   **Форма вызова [`pcg_mcg_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1008):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1424) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -2900,12 +2900,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1014)
+- [`random.pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1014)
 
   **Форма вызова [`pcg_mcg_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1014):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1113) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -2918,12 +2918,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
+- [`random.pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1062)
 
   **Форма вызова [`pcg_mcg_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1062):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2031) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -2936,12 +2936,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1068)
+- [`random.pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1068)
 
   **Форма вызова [`pcg_mcg_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1068):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1442) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -2954,12 +2954,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1074)
+- [`random.pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1074)
 
   **Форма вызова [`pcg_mcg_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1074):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1131) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -2972,12 +2972,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1184)
+- [`random.pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1184)
 
   **Форма вызова [`pcg_mcg_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1184):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2049) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -2990,12 +2990,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1190)
+- [`random.pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1190)
 
   **Форма вызова [`pcg_mcg_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1190):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1460) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3008,12 +3008,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1196)
+- [`random.pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1196)
 
   **Форма вызова [`pcg_mcg_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1196):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1149) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3026,12 +3026,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1202)
+- [`random.pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1202)
 
   **Форма вызова [`pcg_mcg_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1202):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_mcg_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2213) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3052,12 +3052,12 @@ FirstDraw:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L886)
+- [`random.pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L886)
 
   **Форма вызова [`pcg_oneseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L886):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1839) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3070,12 +3070,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L788)
+- [`random.pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L788)
 
   **Форма вызова [`pcg_oneseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L788):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1581) · [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
@@ -3088,12 +3088,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L892)
+- [`random.pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L892)
 
   **Форма вызова [`pcg_oneseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L892):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1247) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3106,12 +3106,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L898)
+- [`random.pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L898)
 
   **Форма вызова [`pcg_oneseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L898):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-936) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3124,12 +3124,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L904)
+- [`random.pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L904)
 
   **Форма вызова [`pcg_oneseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L904):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2111) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3142,12 +3142,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L794)
+- [`random.pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L794)
 
   **Форма вызова [`pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L794):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2276) · [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
@@ -3160,12 +3160,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
+- [`random.pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1020)
 
   **Форма вызова [`pcg_oneseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1020):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   <a id="worked-capi_97bfb1fd1d0e92c1"></a>
@@ -3174,7 +3174,7 @@ FirstDraw:
   Сверим ответ `pcg_oneseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
+  observed :uint8_t random.pcg_c\pcg_oneseq_16_rxs_m_8_boundedrand_r(rng bound)
   matches :int (observed = expected)
   ```
 
@@ -3190,12 +3190,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L940)
+- [`random.pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L940)
 
   **Форма вызова [`pcg_oneseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L940):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1522](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1522) · [LMX adapter: random.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-933)
@@ -3208,12 +3208,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1026)
+- [`random.pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1026)
 
   **Форма вызова [`pcg_oneseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1026):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1190) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -3226,12 +3226,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1032)
+- [`random.pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1032)
 
   **Форма вызова [`pcg_oneseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1032):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-879) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -3244,12 +3244,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1080)
+- [`random.pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1080)
 
   **Форма вызова [`pcg_oneseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1080):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1801) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -3262,12 +3262,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1122)
+- [`random.pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1122)
 
   **Форма вызова [`pcg_oneseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1122):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1541) · [LMX adapter: random.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1115)
@@ -3280,12 +3280,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1086)
+- [`random.pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1086)
 
   **Форма вызова [`pcg_oneseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1086):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1208) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -3298,12 +3298,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1092)
+- [`random.pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1092)
 
   **Форма вызова [`pcg_oneseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1092):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-897) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -3316,12 +3316,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1208)
+- [`random.pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1208)
 
   **Форма вызова [`pcg_oneseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1208):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1819) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3334,12 +3334,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1262)
+- [`random.pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1262)
 
   **Форма вызова [`pcg_oneseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1262):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1560) · [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
@@ -3352,12 +3352,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1214)
+- [`random.pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1214)
 
   **Форма вызова [`pcg_oneseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1214):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1226) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3370,12 +3370,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1220)
+- [`random.pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1220)
 
   **Форма вызова [`pcg_oneseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1220):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-915) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3388,12 +3388,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1226)
+- [`random.pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1226)
 
   **Форма вызова [`pcg_oneseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1226):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2090) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -3406,12 +3406,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1268)
+- [`random.pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1268)
 
   **Форма вызова [`pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1268):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2255) · [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
@@ -3424,12 +3424,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1336)
+- [`random.pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1336)
 
   **Форма вызова [`pcg_oneseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1336):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_oneseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1503) · [LMX adapter: random.lm2:1329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1329)
@@ -3450,12 +3450,12 @@ FirstDraw:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1434)
+- [`random.pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1434)
 
   **Форма вызова [`pcg_setseq_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1434):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1994) · [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
@@ -3468,12 +3468,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1394)
+- [`random.pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1394)
 
   **Форма вызова [`pcg_setseq_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1394):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1762) · [LMX adapter: random.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1387)
@@ -3486,12 +3486,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1440)
+- [`random.pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1440)
 
   **Форма вызова [`pcg_setseq_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1440):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1405) · [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
@@ -3504,12 +3504,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1446)
+- [`random.pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1446)
 
   **Форма вызова [`pcg_setseq_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1446):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1094](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1094) · [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
@@ -3522,12 +3522,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1452)
+- [`random.pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1452)
 
   **Форма вызова [`pcg_setseq_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1452):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2194) · [LMX adapter: random.lm2:1427](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1427)
@@ -3540,12 +3540,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1400)
+- [`random.pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1400)
 
   **Форма вызова [`pcg_setseq_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1400):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2360) · [LMX adapter: random.lm2:1387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1387)
@@ -3558,12 +3558,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1498)
+- [`random.pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1498)
 
   **Форма вызова [`pcg_setseq_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1498):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   <a id="worked-capi_0f74905c382ddc8b"></a>
@@ -3572,7 +3572,7 @@ FirstDraw:
   Сверим ответ `pcg_setseq_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
+  observed :uint8_t random.pcg_c\pcg_setseq_16_rxs_m_8_boundedrand_r(rng bound)
   matches :int (observed = expected)
   ```
 
@@ -3588,12 +3588,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1464)
+- [`random.pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1464)
 
   **Форма вызова [`pcg_setseq_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1464):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1700) · [LMX adapter: random.lm2:1457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1457)
@@ -3606,12 +3606,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1504)
+- [`random.pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1504)
 
   **Форма вызова [`pcg_setseq_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1504):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1343) · [LMX adapter: random.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1491)
@@ -3624,12 +3624,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1510)
+- [`random.pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1510)
 
   **Форма вызова [`pcg_setseq_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1510):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1032) · [LMX adapter: random.lm2:1491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1491)
@@ -3642,12 +3642,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
+- [`random.pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522)
 
   **Форма вызова [`pcg_setseq_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1522):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1953) · [LMX adapter: random.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1515)
@@ -3660,12 +3660,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546)
+- [`random.pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546)
 
   **Форма вызова [`pcg_setseq_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1546):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1720) · [LMX adapter: random.lm2:1539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1539)
@@ -3678,12 +3678,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
+- [`random.pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528)
 
   **Форма вызова [`pcg_setseq_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1528):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1363) · [LMX adapter: random.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1515)
@@ -3696,12 +3696,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1534)
+- [`random.pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1534)
 
   **Форма вызова [`pcg_setseq_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1534):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1052) · [LMX adapter: random.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1515)
@@ -3714,12 +3714,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
+- [`random.pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580)
 
   **Форма вызова [`pcg_setseq_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1580):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1972) · [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
@@ -3732,12 +3732,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
+- [`random.pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610)
 
   **Форма вызова [`pcg_setseq_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1610):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1740) · [LMX adapter: random.lm2:1603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1603)
@@ -3750,12 +3750,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
+- [`random.pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586)
 
   **Форма вызова [`pcg_setseq_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1586):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1383) · [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
@@ -3780,12 +3780,12 @@ FirstDraw:
   PcgSixSidedDie:
       return: int
       run:
-          generator :random\pcg_c\struct_pcg_state_setseq_64
+          generator :random.pcg_c\struct_pcg_state_setseq_64
           expected :[6]uint32_t [4, 4, 3, 2, 2, 5]
-          random\pcg_setseq_64_srandom_r(@generator 42 54)
+          random.pcg_setseq_64_srandom_r(@generator 42 54)
           i :int 0
           while: i < 6
-              face :uint32_t (1 + random\pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
+              face :uint32_t (1 + random.pcg_setseq_64_xsh_rr_32_boundedrand_r(@generator 6))
               Standard\assert(face >= 1)
               Standard\assert(face <= 6)
               Standard\assert(face = expected[i])
@@ -3798,12 +3798,12 @@ FirstDraw:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fpcg-six-sided-die.lm3&lang=ru&ref=main#line-1)
 
-- [`random\pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
+- [`random.pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592)
 
   **Форма вызова [`pcg_setseq_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1592):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1072) · [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
@@ -3816,12 +3816,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
+- [`random.pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598)
 
   **Форма вызова [`pcg_setseq_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1598):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2172) · [LMX adapter: random.lm2:1573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1573)
@@ -3834,12 +3834,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
+- [`random.pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616)
 
   **Форма вызова [`pcg_setseq_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1616):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2338) · [LMX adapter: random.lm2:1603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1603)
@@ -3852,12 +3852,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1650)
+- [`random.pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1650)
 
   **Форма вызова [`pcg_setseq_8_rxs_m_xs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1650):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_setseq_8_rxs_m_xs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1680) · [LMX adapter: random.lm2:1643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1643)
@@ -3878,12 +3878,12 @@ FirstDraw:
 | `rng` | Изменяемое состояние выбранного генератора PCG. |
 | `bound` | Положительная верхняя исключённая граница результата [0, bound). |
 
-- [`random\pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L910)
+- [`random.pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L910)
 
   **Форма вызова [`pcg_unique_128_rxs_m_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L910):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_rxs_m_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1914) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3896,12 +3896,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L800)
+- [`random.pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L800)
 
   **Форма вызова [`pcg_unique_128_rxs_m_xs_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L800):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_rxs_m_xs_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1660) · [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
@@ -3914,12 +3914,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L916)
+- [`random.pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L916)
 
   **Форма вызова [`pcg_unique_128_xsh_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L916):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_xsh_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1323) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3932,12 +3932,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L922)
+- [`random.pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L922)
 
   **Форма вызова [`pcg_unique_128_xsh_rs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L922):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_xsh_rs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1012) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3950,12 +3950,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L928)
+- [`random.pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L928)
 
   **Форма вызова [`pcg_unique_128_xsl_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L928):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_xsl_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2151) · [LMX adapter: random.lm2:855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-855)
@@ -3968,12 +3968,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L806)
+- [`random.pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L806)
 
   **Форма вызова [`pcg_unique_128_xsl_rr_rr_128_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L806):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_128_xsl_rr_rr_128_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2317) · [LMX adapter: random.lm2:781](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-781)
@@ -3986,12 +3986,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1038)
+- [`random.pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1038)
 
   **Форма вызова [`pcg_unique_16_rxs_m_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1038):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(input_rng input_bound)
   ```
 
   <a id="worked-capi_1e5d955c16e22d2a"></a>
@@ -4000,7 +4000,7 @@ FirstDraw:
   Сверим ответ `pcg_unique_16_rxs_m_8_boundedrand_r` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
+  observed :uint8_t random.pcg_c\pcg_unique_16_rxs_m_8_boundedrand_r(rng bound)
   matches :int (observed = expected)
   ```
 
@@ -4016,12 +4016,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L946)
+- [`random.pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L946)
 
   **Форма вызова [`pcg_unique_16_rxs_m_xs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L946):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_16_rxs_m_xs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1601) · [LMX adapter: random.lm2:933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-933)
@@ -4034,12 +4034,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
+- [`random.pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1044)
 
   **Форма вызова [`pcg_unique_16_xsh_rr_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1044):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_16_xsh_rr_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1266) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -4052,12 +4052,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1050)
+- [`random.pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1050)
 
   **Форма вызова [`pcg_unique_16_xsh_rs_8_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1050):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_16_xsh_rs_8_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-955) · [LMX adapter: random.lm2:995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-995)
@@ -4070,12 +4070,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1098)
+- [`random.pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1098)
 
   **Форма вызова [`pcg_unique_32_rxs_m_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1098):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_32_rxs_m_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1876) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -4088,12 +4088,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1128)
+- [`random.pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1128)
 
   **Форма вызова [`pcg_unique_32_rxs_m_xs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1128):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_32_rxs_m_xs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1620) · [LMX adapter: random.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1115)
@@ -4106,12 +4106,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
+- [`random.pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1104)
 
   **Форма вызова [`pcg_unique_32_xsh_rr_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1104):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_32_xsh_rr_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1284) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -4124,12 +4124,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1110)
+- [`random.pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1110)
 
   **Форма вызова [`pcg_unique_32_xsh_rs_16_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1110):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_32_xsh_rs_16_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-973) · [LMX adapter: random.lm2:1055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1055)
@@ -4142,12 +4142,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1232)
+- [`random.pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1232)
 
   **Форма вызова [`pcg_unique_64_rxs_m_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1232):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_rxs_m_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1894) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -4160,12 +4160,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1274)
+- [`random.pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1274)
 
   **Форма вызова [`pcg_unique_64_rxs_m_xs_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1274):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_rxs_m_xs_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1639) · [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
@@ -4178,12 +4178,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1238)
+- [`random.pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1238)
 
   **Форма вызова [`pcg_unique_64_xsh_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1238):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_xsh_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-1302) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -4196,12 +4196,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1244)
+- [`random.pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1244)
 
   **Форма вызова [`pcg_unique_64_xsh_rs_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1244):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_xsh_rs_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-991) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -4214,12 +4214,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1250)
+- [`random.pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1250)
 
   **Форма вызова [`pcg_unique_64_xsl_rr_32_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1250):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_xsl_rr_32_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2130) · [LMX adapter: random.lm2:1177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1177)
@@ -4232,12 +4232,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1280)
+- [`random.pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1280)
 
   **Форма вызова [`pcg_unique_64_xsl_rr_rr_64_boundedrand_r`](../../docs/core_catalog/bindings/random.lm2#L1280):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
+  random.pcg_c\pcg_unique_64_xsl_rr_rr_64_boundedrand_r(input_rng input_bound)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:2296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2296) · [LMX adapter: random.lm2:1255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1255)
@@ -4260,12 +4260,12 @@ FirstDraw:
 | `cur_mult`, `cur_plus` | Множитель и прибавляемая константа линейного перехода состояния. |
 | `jump` | Полином перехода xoshiro для выбора далёкого участка последовательности. |
 
-- [`random\lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3492)
+- [`random.lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3492)
 
   **Форма вызова [`lmx_rng_jump`](../../docs/core_catalog/bindings/random.lm2#L3492):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump(input_rng)
+  random.xoshiro\lmx_rng_jump(input_rng)
   ```
 
   **Реализация C:** [scientific_rng.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-61)
@@ -4278,12 +4278,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3453)
+- [`random.lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3453)
 
   **Форма вызова [`lmx_rng_jump_ce`](../../docs/core_catalog/bindings/random.lm2#L3453):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
+  random.xoshiro\lmx_rng_jump_ce(input_rng input_c input_e)
   ```
 
   **Реализация C:** [scientific_rng.c:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-164)
@@ -4296,12 +4296,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3426)
+- [`random.lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3426)
 
   **Форма вызова [`lmx_rng_jump_n`](../../docs/core_catalog/bindings/random.lm2#L3426):**
 
   ```lm2
-  random\xoshiro\lmx_rng_jump_n(input_rng input_jump)
+  random.xoshiro\lmx_rng_jump_n(input_rng input_jump)
   ```
 
   **Реализация C:** [scientific_rng.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-176)
@@ -4314,12 +4314,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3498)
+- [`random.lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3498)
 
   **Форма вызова [`lmx_rng_long_jump`](../../docs/core_catalog/bindings/random.lm2#L3498):**
 
   ```lm2
-  random\xoshiro\lmx_rng_long_jump(input_rng)
+  random.xoshiro\lmx_rng_long_jump(input_rng)
   ```
 
   **Реализация C:** [scientific_rng.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fscientific_rng.c&lang=ru#line-93)
@@ -4332,12 +4332,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2521)
+- [`random.pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2521)
 
   **Форма вызова [`pcg32_advance`](../../docs/core_catalog/bindings/random.lm2#L2521):**
 
   ```lm2
-  random\pcg_c\pcg32_advance(input_delta)
+  random.pcg_c\pcg32_advance(input_delta)
   ```
 
   <a id="worked-capi_a81c2d614052124c"></a>
@@ -4347,7 +4347,7 @@ FirstDraw:
 
   ```lm2
   if: hasItem
-      random\pcg_c\pcg32_advance(delta)
+      random.pcg_c\pcg32_advance(delta)
       calls += 1
   ```
 
@@ -4363,12 +4363,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1747)
+- [`random.pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1747)
 
   **Форма вызова [`pcg64_advance`](../../docs/core_catalog/bindings/random.lm2#L1747):**
 
   ```lm2
-  random\pcg_c\pcg64_advance(input_delta)
+  random.pcg_c\pcg64_advance(input_delta)
   ```
 
   Источник: [pcg_variants.h:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-2503) · [LMX adapter: random.lm2:1743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1743)
@@ -4379,12 +4379,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1782)
+- [`random.pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1782)
 
   **Форма вызова [`pcg_advance_lcg_128`](../../docs/core_catalog/bindings/random.lm2#L1782):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
+  random.pcg_c\pcg_advance_lcg_128(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   Источник: [pcg_variants.h:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-400) · [LMX adapter: random.lm2:1774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1774)
@@ -4395,14 +4395,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2430)
+- [`random.pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2430)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
   **Форма вызова [`pcg_advance_lcg_16`](../../docs/core_catalog/bindings/random.lm2#L2430):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
+  random.pcg_c\pcg_advance_lcg_16(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   <details>
@@ -4424,14 +4424,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2484)
+- [`random.pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2484)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
   **Форма вызова [`pcg_advance_lcg_32`](../../docs/core_catalog/bindings/random.lm2#L2484):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
+  random.pcg_c\pcg_advance_lcg_32(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   <details>
@@ -4453,14 +4453,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2558)
+- [`random.pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2558)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
   **Форма вызова [`pcg_advance_lcg_64`](../../docs/core_catalog/bindings/random.lm2#L2558):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
+  random.pcg_c\pcg_advance_lcg_64(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   <details>
@@ -4482,14 +4482,14 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2607)
+- [`random.pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2607)
 
   Многоступенчатые function продвижения (переход вперед, возврат назад)
 
   **Форма вызова [`pcg_advance_lcg_8`](../../docs/core_catalog/bindings/random.lm2#L2607):**
 
   ```lm2
-  random\pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
+  random.pcg_c\pcg_advance_lcg_8(input_state input_delta input_cur_mult input_cur_plus)
   ```
 
   <details>
@@ -4513,12 +4513,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L816)
+- [`random.pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L816)
 
   **Форма вызова [`pcg_mcg_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L816):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_mcg_128_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-625) · [LMX adapter: random.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-810)
@@ -4531,12 +4531,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L956)
+- [`random.pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L956)
 
   **Форма вызова [`pcg_mcg_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L956):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_mcg_16_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-473) · [LMX adapter: random.lm2:950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-950)
@@ -4549,12 +4549,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1138)
+- [`random.pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1138)
 
   **Форма вызова [`pcg_mcg_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1138):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_mcg_32_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-521) · [LMX adapter: random.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1132)
@@ -4567,12 +4567,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1290)
+- [`random.pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1290)
 
   **Форма вызова [`pcg_mcg_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1290):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_mcg_64_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-569) · [LMX adapter: random.lm2:1284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1284)
@@ -4585,12 +4585,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1346)
+- [`random.pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1346)
 
   **Форма вызова [`pcg_mcg_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1346):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_mcg_8_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-426) · [LMX adapter: random.lm2:1340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1340)
@@ -4603,12 +4603,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L822)
+- [`random.pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L822)
 
   **Форма вызова [`pcg_oneseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L822):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_oneseq_128_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-609) · [LMX adapter: random.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-810)
@@ -4621,12 +4621,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L962)
+- [`random.pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L962)
 
   **Форма вызова [`pcg_oneseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L962):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_oneseq_16_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-462) · [LMX adapter: random.lm2:950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-950)
@@ -4639,12 +4639,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1144)
+- [`random.pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1144)
 
   **Форма вызова [`pcg_oneseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1144):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_oneseq_32_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-510) · [LMX adapter: random.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1132)
@@ -4657,12 +4657,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1296)
+- [`random.pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1296)
 
   **Форма вызова [`pcg_oneseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1296):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_oneseq_64_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-558) · [LMX adapter: random.lm2:1284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1284)
@@ -4675,12 +4675,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1352)
+- [`random.pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1352)
 
   **Форма вызова [`pcg_oneseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1352):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_oneseq_8_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-415) · [LMX adapter: random.lm2:1340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1340)
@@ -4693,12 +4693,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1410)
+- [`random.pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1410)
 
   **Форма вызова [`pcg_setseq_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1410):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_setseq_128_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:657](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-657) · [LMX adapter: random.lm2:1404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1404)
@@ -4711,12 +4711,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1474)
+- [`random.pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1474)
 
   **Форма вызова [`pcg_setseq_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1474):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_setseq_16_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-497) · [LMX adapter: random.lm2:1468](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1468)
@@ -4729,12 +4729,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1556)
+- [`random.pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1556)
 
   **Форма вызова [`pcg_setseq_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1556):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_setseq_32_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-545) · [LMX adapter: random.lm2:1550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1550)
@@ -4747,12 +4747,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1626)
+- [`random.pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1626)
 
   **Форма вызова [`pcg_setseq_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1626):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_setseq_64_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-593) · [LMX adapter: random.lm2:1620](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1620)
@@ -4765,12 +4765,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1660)
+- [`random.pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1660)
 
   **Форма вызова [`pcg_setseq_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1660):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_setseq_8_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-449) · [LMX adapter: random.lm2:1654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1654)
@@ -4783,12 +4783,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L828)
+- [`random.pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L828)
 
   **Форма вызова [`pcg_unique_128_advance_r`](../../docs/core_catalog/bindings/random.lm2#L828):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_unique_128_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-641) · [LMX adapter: random.lm2:810](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-810)
@@ -4801,12 +4801,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L968)
+- [`random.pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L968)
 
   **Форма вызова [`pcg_unique_16_advance_r`](../../docs/core_catalog/bindings/random.lm2#L968):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_unique_16_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-485) · [LMX adapter: random.lm2:950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-950)
@@ -4819,12 +4819,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1150)
+- [`random.pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1150)
 
   **Форма вызова [`pcg_unique_32_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1150):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_unique_32_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-533) · [LMX adapter: random.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1132)
@@ -4837,12 +4837,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1302)
+- [`random.pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1302)
 
   **Форма вызова [`pcg_unique_64_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1302):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_unique_64_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-581) · [LMX adapter: random.lm2:1284](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1284)
@@ -4855,12 +4855,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1358)
+- [`random.pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1358)
 
   **Форма вызова [`pcg_unique_8_advance_r`](../../docs/core_catalog/bindings/random.lm2#L1358):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
+  random.pcg_c\pcg_unique_8_advance_r(input_rng input_delta)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-438) · [LMX adapter: random.lm2:1340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1340)
@@ -4885,12 +4885,12 @@ FirstDraw:
 | `n`, `table` | Число точек и таблица результата размерности dim×n. |
 | `i1`, `i2`, `b`, `c` | Целые аргументы вспомогательных битовых/арифметических операций. |
 
-- [`random\lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3251)
+- [`random.lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3251)
 
   **Пример LMX:**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_bit_hi1(1024)
+  random.sobol\lmx_sobol_i4_bit_hi1(1024)
   ```
 
   Ожидаемый результат — `11`.
@@ -4898,7 +4898,7 @@ FirstDraw:
   **Форма вызова [`lmx_sobol_i4_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3251):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_bit_hi1(input_n)
+  random.sobol\lmx_sobol_i4_bit_hi1(input_n)
   ```
 
   **Реализация C:** [sobol_c99.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-36)
@@ -4911,12 +4911,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3256)
+- [`random.lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3256)
 
   **Форма вызова [`lmx_sobol_i4_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3256):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_bit_lo0(input_n)
+  random.sobol\lmx_sobol_i4_bit_lo0(input_n)
   ```
 
   **Реализация C:** [sobol_c99.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-105)
@@ -4929,12 +4929,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3328)
+- [`random.lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3328)
 
   **Форма вызова [`lmx_sobol_i4_sobol`](../../docs/core_catalog/bindings/random.lm2#L3328):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
+  random.sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
   ```
 
   **Реализация C:** [sobol_c99.c:28523](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28523)
@@ -4964,7 +4964,7 @@ FirstDraw:
           expected :[8]float [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
           i :int 0
           while: i < 4
-              random\lmx_sobol_i4_sobol(2 @seed @point[0])
+              random.lmx_sobol_i4_sobol(2 @seed @point[0])
               Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
               i := i + 1
           Standard\assert(seed = 4)
@@ -4976,12 +4976,12 @@ FirstDraw:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_sobol_square_samples.lm3&lang=ru&ref=main#line-1)
 
-- [`random\lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3241)
+- [`random.lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3241)
 
   **Форма вызова [`lmx_sobol_i4_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3241):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
+  random.sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
   ```
 
   <a id="worked-capi_eaecd999e5c8238f"></a>
@@ -4990,7 +4990,7 @@ FirstDraw:
   Сохраним адрес, возвращённый `lmx_sobol_i4_sobol_generate`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@float random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+  address :@float random.sobol\lmx_sobol_i4_sobol_generate(m n skip)
   hasAddress :int (address != 0)
   ```
 
@@ -5006,12 +5006,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3314)
+- [`random.lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3314)
 
   **Форма вызова [`lmx_sobol_i4_uniform`](../../docs/core_catalog/bindings/random.lm2#L3314):**
 
   ```lm2
-  random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
+  random.sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
   ```
 
   **Реализация C:** [sobol_c99.c:13893](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-13893)
@@ -5024,12 +5024,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3282)
+- [`random.lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3282)
 
   **Форма вызова [`lmx_sobol_i8_bit_hi1`](../../docs/core_catalog/bindings/random.lm2#L3282):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_hi1(input_n)
+  random.sobol\lmx_sobol_i8_bit_hi1(input_n)
   ```
 
   **Реализация C:** [sobol_c99.c:13991](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-13991)
@@ -5042,12 +5042,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3287)
+- [`random.lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3287)
 
   **Форма вызова [`lmx_sobol_i8_bit_lo0`](../../docs/core_catalog/bindings/random.lm2#L3287):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_bit_lo0(input_n)
+  random.sobol\lmx_sobol_i8_bit_lo0(input_n)
   ```
 
   **Реализация C:** [sobol_c99.c:14060](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-14060)
@@ -5060,12 +5060,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3267)
+- [`random.lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3267)
 
   **Форма вызова [`lmx_sobol_i8_max`](../../docs/core_catalog/bindings/random.lm2#L3267):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
+  random.sobol\lmx_sobol_i8_max(input_i1 input_i2)
   ```
 
   **Реализация C:** [sobol_c99.c:27858](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-27858)
@@ -5078,12 +5078,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3273)
+- [`random.lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3273)
 
   **Форма вызова [`lmx_sobol_i8_min`](../../docs/core_catalog/bindings/random.lm2#L3273):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
+  random.sobol\lmx_sobol_i8_min(input_i1 input_i2)
   ```
 
   **Реализация C:** [sobol_c99.c:27897](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-27897)
@@ -5096,12 +5096,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3342)
+- [`random.lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3342)
 
   **Форма вызова [`lmx_sobol_i8_sobol`](../../docs/core_catalog/bindings/random.lm2#L3342):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
+  random.sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
   ```
 
   **Реализация C:** [sobol_c99.c:28530](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28530)
@@ -5114,12 +5114,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3230)
+- [`random.lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3230)
 
   **Форма вызова [`lmx_sobol_i8_sobol_generate`](../../docs/core_catalog/bindings/random.lm2#L3230):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
+  random.sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
   ```
 
   **Реализация C:** [sobol_c99.c:28546](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28546)
@@ -5132,12 +5132,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357)
+- [`random.lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357)
 
   **Форма вызова [`lmx_sobol_i8_uniform`](../../docs/core_catalog/bindings/random.lm2#L3357):**
 
   ```lm2
-  random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
+  random.sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
   ```
 
   **Реализация C:** [sobol_c99.c:27936](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-27936)
@@ -5150,12 +5150,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3209)
+- [`random.lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3209)
 
   **Форма вызова [`lmx_sobol_r4_nint`](../../docs/core_catalog/bindings/random.lm2#L3209):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_nint(input_x)
+  random.sobol\lmx_sobol_r4_nint(input_x)
   ```
 
   **Реализация C:** [sobol_c99.c:28034](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28034)
@@ -5168,12 +5168,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3378)
+- [`random.lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3378)
 
   **Форма вызова [`lmx_sobol_r4_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3378):**
 
   ```lm2
-  random\sobol\lmx_sobol_r4_uniform_01(input_seed)
+  random.sobol\lmx_sobol_r4_uniform_01(input_seed)
   ```
 
   **Реализация C:** [sobol_c99.c:28089](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28089)
@@ -5186,12 +5186,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3199)
+- [`random.lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3199)
 
   **Форма вызова [`lmx_sobol_r8_nint`](../../docs/core_catalog/bindings/random.lm2#L3199):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_nint(input_x)
+  random.sobol\lmx_sobol_r8_nint(input_x)
   ```
 
   **Реализация C:** [sobol_c99.c:28190](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28190)
@@ -5204,12 +5204,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3368)
+- [`random.lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3368)
 
   **Форма вызова [`lmx_sobol_r8_uniform_01`](../../docs/core_catalog/bindings/random.lm2#L3368):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8_uniform_01(input_seed)
+  random.sobol\lmx_sobol_r8_uniform_01(input_seed)
   ```
 
   **Реализация C:** [sobol_c99.c:28245](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28245)
@@ -5222,12 +5222,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3301)
+- [`random.lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3301)
 
   **Форма вызова [`lmx_sobol_r8mat_write`](../../docs/core_catalog/bindings/random.lm2#L3301):**
 
   ```lm2
-  random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
+  random.sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
   ```
 
   **Реализация C:** [sobol_c99.c:28346](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28346)
@@ -5240,12 +5240,12 @@ FirstDraw:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3219)
+- [`random.lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3219)
 
   **Форма вызова [`lmx_sobol_tau_sobol`](../../docs/core_catalog/bindings/random.lm2#L3219):**
 
   ```lm2
-  random\sobol\lmx_sobol_tau_sobol(input_dim_num)
+  random.sobol\lmx_sobol_tau_sobol(input_dim_num)
   ```
 
   **Реализация C:** [sobol_c99.c:28398](../read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=ru#line-28398)
@@ -5268,7 +5268,7 @@ BitWidth:
     return: int
     run:
         number :int 1024
-        return: random\sobol\lmx_sobol_i4_bit_hi1(number)
+        return: random.sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
 1024 равно двум в десятой степени, поэтому старшая единица находится на позиции 11. Для нуля функция возвращает 0.
@@ -5289,14 +5289,14 @@ BitWidth:
 | `f_source`, `p_source`, `threshold` | Callback источника энтропии, его данные и минимальное требуемое число байтов. |
 | `path` | Файл для сохранения/обновления seed генератора. |
 
-- [`random\crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L136)
+- [`random.crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L136)
 
   Выделите и инициализируйте context SHA-256 .
 
   **Форма вызова [`apr_crypto_sha256_new`](../../docs/core_catalog/bindings/random.lm2#L136):**
 
   ```lm2
-  random\apr\crypto_sha256_new(input_p)
+  random.apr\crypto_sha256_new(input_p)
   ```
 
   **Реализация C:** [sha2_glue.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fsha2_glue.c&lang=ru#line-38)
@@ -5309,14 +5309,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L86)
+- [`random.random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L86)
 
   Смешайте пулы случайностей.
 
   **Форма вызова [`apr_random_add_entropy`](../../docs/core_catalog/bindings/random.lm2#L86):**
 
   ```lm2
-  random\apr\random_add_entropy(input_g input_entropy_ input_bytes)
+  random.apr\random_add_entropy(input_g input_entropy_ input_bytes)
   ```
 
   **Реализация C:** [apr_random.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-226)
@@ -5329,14 +5329,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L159)
+- [`random.random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L159)
 
   Смешайте пулы случайностей после разветвления. Вызовите это в дочернем элементе после разветвления, чтобы смешать пулы случайности. Обратите внимание, что, как правило, плохая идея разветвлять процесс с настоящим PRNG — лучше иметь PRNG снаружи и получать случайность оттуда. Однако, если вам действительно необходимо это сделать, вам следует передать всю свою энтропию всем PRNG — не волнуйтесь, они не будут давать одинаковый результат. Обратите внимание, что apr_proc_fork() вызывает это за вас, поэтому только странные приложения могут вызывать его сами.
 
   **Форма вызова [`apr_random_after_fork`](../../docs/core_catalog/bindings/random.lm2#L159):**
 
   ```lm2
-  random\apr\random_after_fork(input_proc)
+  random.apr\random_after_fork(input_proc)
   ```
 
   **Реализация C:** [apr_random.c:175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-175)
@@ -5349,14 +5349,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_barrier`](../../docs/core_catalog/bindings/random.lm2#L169)
+- [`random.random_barrier`](../../docs/core_catalog/bindings/random.lm2#L169)
 
   Гарантирует, что E bit условной энтропии смешиваются с PRNG перед извлечением дальнейшей случайности.
 
   **Форма вызова [`apr_random_barrier`](../../docs/core_catalog/bindings/random.lm2#L169):**
 
   ```lm2
-  random\apr\random_barrier(input_g)
+  random.apr\random_barrier(input_g)
   ```
 
   **Реализация C:** [apr_random.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-308)
@@ -5369,14 +5369,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_init`](../../docs/core_catalog/bindings/random.lm2#L125)
+- [`random.random_init`](../../docs/core_catalog/bindings/random.lm2#L125)
 
   Инициализируйте состояние PRNG.
 
   **Форма вызова [`apr_random_init`](../../docs/core_catalog/bindings/random.lm2#L125):**
 
   ```lm2
-  random\apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
+  random.apr\random_init(input_g input_p input_pool_hash input_key_hash input_prng_hash)
   ```
 
   **Реализация C:** [apr_random.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-106)
@@ -5389,14 +5389,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L101)
+- [`random.random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L101)
 
   Генерировать криптографически небезопасные случайные byte.
 
   **Форма вызова [`apr_random_insecure_bytes`](../../docs/core_catalog/bindings/random.lm2#L101):**
 
   ```lm2
-  random\apr\random_insecure_bytes(input_g input_random input_bytes)
+  random.apr\random_insecure_bytes(input_g input_random input_bytes)
   ```
 
   **Реализация C:** [apr_random.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-298)
@@ -5409,14 +5409,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L179)
+- [`random.random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L179)
 
   Верните APR_SUCCESS, если PRNG заполнен достаточным количеством данных, и APR_ENOTENOUGHENTROPY в противном случае.
 
   **Форма вызова [`apr_random_insecure_ready`](../../docs/core_catalog/bindings/random.lm2#L179):**
 
   ```lm2
-  random\apr\random_insecure_ready(input_r)
+  random.apr\random_insecure_ready(input_r)
   ```
 
   **Реализация C:** [apr_random.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-321)
@@ -5429,14 +5429,14 @@ BitWidth:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`random\random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L109)
+- [`random.random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L109)
 
   Генерируйте криптографически безопасные случайные byte.
 
   **Форма вызова [`apr_random_secure_bytes`](../../docs/core_catalog/bindings/random.lm2#L109):**
 
   ```lm2
-  random\apr\random_secure_bytes(input_g input_random input_bytes)
+  random.apr\random_secure_bytes(input_g input_random input_bytes)
   ```
 
   **Реализация C:** [apr_random.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-288)
@@ -5449,14 +5449,14 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L185)
+- [`random.random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L185)
 
   Верните APR_SUCCESS, если криптографический PRNG заполнен достаточным количеством данных, в противном случае — APR_ENOTENOUGHENTROPY.
 
   **Форма вызова [`apr_random_secure_ready`](../../docs/core_catalog/bindings/random.lm2#L185):**
 
   ```lm2
-  random\apr\random_secure_ready(input_r)
+  random.apr\random_secure_ready(input_r)
   ```
 
   **Реализация C:** [apr_random.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-314)
@@ -5469,14 +5469,14 @@ BitWidth:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`random\random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L146)
+- [`random.random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L146)
 
   Выделите и инициализируйте (apr_crypto_sha256_new) новое состояние PRNG.
 
   **Форма вызова [`apr_random_standard_new`](../../docs/core_catalog/bindings/random.lm2#L146):**
 
   ```lm2
-  random\apr\random_standard_new(input_p)
+  random.apr\random_standard_new(input_p)
   ```
 
   **Реализация C:** [apr_random.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Frandom%2Funix%2Fapr_random.c&lang=ru#line-188)
@@ -5489,7 +5489,7 @@ BitWidth:
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L690)
+- [`random.mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L690)
 
   Добавляет источник энтропии в опрос (thread-safe, если включен MBEDTLS_THREADING_C)
 
@@ -5498,7 +5498,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_add_source`](../../docs/core_catalog/bindings/random.lm2#L690):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
+  random.mbedtls\mbedtls_entropy_add_source(input_ctx input_f_source input_p_source input_threshold input_strong)
   ```
 
   **Реализация C:** [entropy.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-86)
@@ -5511,7 +5511,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L718)
+- [`random.mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L718)
 
   Освободите данные в context
 
@@ -5535,7 +5535,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_free`](../../docs/core_catalog/bindings/random.lm2#L718):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_free(input_ctx)
+  random.mbedtls\mbedtls_entropy_free(input_ctx)
   ```
 
   **Реализация C:** [entropy.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-62)
@@ -5548,7 +5548,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L629)
+- [`random.mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L629)
 
   Извлечение энтропии из аккумулятора (максимальная длина: MBEDTLS_ENTROPY_BLOCK_SIZE) (thread-safe, если MBEDTLS_THREADING_C включен)
 
@@ -5557,7 +5557,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_func`](../../docs/core_catalog/bindings/random.lm2#L629):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_func(input_data input_output input_len)
+  random.mbedtls\mbedtls_entropy_func(input_data input_output input_len)
   ```
 
   **Реализация C:** [entropy.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-270)
@@ -5570,7 +5570,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L702)
+- [`random.mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L702)
 
   Запустить дополнительный опрос сбора данных для аккумулятора (thread-safe, если включен MBEDTLS_THREADING_C)
 
@@ -5579,7 +5579,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_gather`](../../docs/core_catalog/bindings/random.lm2#L702):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_gather(input_ctx)
+  random.mbedtls\mbedtls_entropy_gather(input_ctx)
   ```
 
   <details>
@@ -5599,7 +5599,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L724)
+- [`random.mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L724)
 
   Инициализируйте context
 
@@ -5626,7 +5626,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_init`](../../docs/core_catalog/bindings/random.lm2#L724):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_init(input_ctx)
+  random.mbedtls\mbedtls_entropy_init(input_ctx)
   ```
 
   **Реализация C:** [entropy.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-27)
@@ -5639,7 +5639,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L605)
+- [`random.mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L605)
 
   План осмотра
 
@@ -5648,7 +5648,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_self_test`](../../docs/core_catalog/bindings/random.lm2#L605):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_self_test(input_verbose)
+  random.mbedtls\mbedtls_entropy_self_test(input_verbose)
   ```
 
   <details>
@@ -5670,7 +5670,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L612)
+- [`random.mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L612)
 
   План осмотра
 
@@ -5679,7 +5679,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_source_self_test`](../../docs/core_catalog/bindings/random.lm2#L612):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_source_self_test(input_verbose)
+  random.mbedtls\mbedtls_entropy_source_self_test(input_verbose)
   ```
 
   <details>
@@ -5706,7 +5706,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L668)
+- [`random.mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L668)
 
   Добавьте данные в аккумулятор вручную (thread-safe, если включен MBEDTLS_THREADING_C)
 
@@ -5715,7 +5715,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_update_manual`](../../docs/core_catalog/bindings/random.lm2#L668):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
+  random.mbedtls\mbedtls_entropy_update_manual(input_ctx input_data input_len)
   ```
 
   **Реализация C:** [entropy.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-173)
@@ -5728,7 +5728,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L709)
+- [`random.mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L709)
 
   Запустите обновление начального файла в NV, используя текущий пул энтропии.
 
@@ -5737,7 +5737,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_update_nv_seed`](../../docs/core_catalog/bindings/random.lm2#L709):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
+  random.mbedtls\mbedtls_entropy_update_nv_seed(input_ctx)
   ```
 
   **Реализация C:** [entropy.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-383)
@@ -5750,7 +5750,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L644)
+- [`random.mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L644)
 
   Прочитайте и обновите исходный файл. К этому instance добавляется начальное значение. Из исходного файла считывается не более MBEDTLS_ENTROPY_MAX_SEED_SIZE byte. Остальное игнорируется.
 
@@ -5759,7 +5759,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_update_seed_file`](../../docs/core_catalog/bindings/random.lm2#L644):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
+  random.mbedtls\mbedtls_entropy_update_seed_file(input_ctx input_path)
   ```
 
   **Реализация C:** [entropy.c:442](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-442)
@@ -5772,7 +5772,7 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L652)
+- [`random.mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L652)
 
   Написать исходный файл
 
@@ -5781,7 +5781,7 @@ BitWidth:
   **Форма вызова [`mbedtls_entropy_write_seed_file`](../../docs/core_catalog/bindings/random.lm2#L652):**
 
   ```lm2
-  random\mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
+  random.mbedtls\mbedtls_entropy_write_seed_file(input_ctx input_path)
   ```
 
   **Реализация C:** [entropy.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fentropy.c&lang=ru#line-406)
@@ -5794,14 +5794,14 @@ BitWidth:
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`random\randombytes`](../../docs/core_catalog/bindings/random.lm2#L485)
+- [`random.randombytes`](../../docs/core_catalog/bindings/random.lm2#L485)
 
   -- Интерфейс совместимости с NaCl --
 
   **Форма вызова [`randombytes`](../../docs/core_catalog/bindings/random.lm2#L485):**
 
   ```lm2
-  random\libsodium\randombytes(input_buf input_buf_len)
+  random.libsodium\randombytes(input_buf input_buf_len)
   ```
 
   **Реализация C:** [randombytes.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-194)
@@ -5814,12 +5814,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L496)
+- [`random.randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L496)
 
   **Форма вызова [`randombytes_buf`](../../docs/core_catalog/bindings/random.lm2#L496):**
 
   ```lm2
-  random\libsodium\randombytes_buf(input_buf input_size)
+  random.libsodium\randombytes_buf(input_buf input_size)
   ```
 
   **Реализация C:** [randombytes.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-151)
@@ -5832,12 +5832,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L510)
+- [`random.randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L510)
 
   **Форма вызова [`randombytes_buf_deterministic`](../../docs/core_catalog/bindings/random.lm2#L510):**
 
   ```lm2
-  random\libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
+  random.libsodium\randombytes_buf_deterministic(input_buf input_size input_seed)
   ```
 
   **Реализация C:** [randombytes.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-160)
@@ -5850,12 +5850,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L527)
+- [`random.randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L527)
 
   **Форма вызова [`randombytes_close`](../../docs/core_catalog/bindings/random.lm2#L527):**
 
   ```lm2
-  random\libsodium\randombytes_close()
+  random.libsodium\randombytes_close()
   ```
 
   **Реализация C:** [randombytes.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-185)
@@ -5868,12 +5868,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L519)
+- [`random.randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L519)
 
   **Форма вызова [`randombytes_implementation_name`](../../docs/core_catalog/bindings/random.lm2#L519):**
 
   ```lm2
-  random\libsodium\randombytes_implementation_name()
+  random.libsodium\randombytes_implementation_name()
   ```
 
   **Реализация C:** [randombytes.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-105)
@@ -5886,12 +5886,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L543)
+- [`random.randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L543)
 
   **Форма вызова [`randombytes_random`](../../docs/core_catalog/bindings/random.lm2#L543):**
 
   ```lm2
-  random\libsodium\randombytes_random()
+  random.libsodium\randombytes_random()
   ```
 
   **Реализация C:** [randombytes.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-112)
@@ -5904,12 +5904,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L535)
+- [`random.randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L535)
 
   **Форма вызова [`randombytes_seedbytes`](../../docs/core_catalog/bindings/random.lm2#L535):**
 
   ```lm2
-  random\libsodium\randombytes_seedbytes()
+  random.libsodium\randombytes_seedbytes()
   ```
 
   **Реализация C:** [randombytes.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-179)
@@ -5922,12 +5922,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L561)
+- [`random.randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L561)
 
   **Форма вызова [`randombytes_set_implementation`](../../docs/core_catalog/bindings/random.lm2#L561):**
 
   ```lm2
-  random\libsodium\randombytes_set_implementation(input_impl)
+  random.libsodium\randombytes_set_implementation(input_impl)
   ```
 
   **Реализация C:** [randombytes.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-98)
@@ -5940,12 +5940,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L550)
+- [`random.randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L550)
 
   **Форма вызова [`randombytes_stir`](../../docs/core_catalog/bindings/random.lm2#L550):**
 
   ```lm2
-  random\libsodium\randombytes_stir()
+  random.libsodium\randombytes_stir()
   ```
 
   **Реализация C:** [randombytes.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Frandombytes%2Frandombytes.c&lang=ru#line-119)
@@ -5958,12 +5958,12 @@ BitWidth:
 
   [По теме: Как CSPRNG и KDF готовят keys и зачем нужны nonce и salt](../read.html?doc=html/reading/keys-randomness.ru.md&lang=ru)
 
-- [`random\randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L473)
+- [`random.randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L473)
 
   **Форма вызова [`randombytes_uniform`](../../docs/core_catalog/bindings/random.lm2#L473):**
 
   ```lm2
-  random\libsodium\randombytes_uniform(input_upper_bound)
+  random.libsodium\randombytes_uniform(input_upper_bound)
   ```
 
   <a id="worked-capi_3e4b0ab1000ae1ad"></a>
@@ -5974,7 +5974,7 @@ BitWidth:
   ```lm2
   uint32_t:
       seats := 12
-      index := random\libsodium\randombytes_uniform(seats)
+      index := random.libsodium\randombytes_uniform(seats)
       seat := index + 1
   ```
 
@@ -6001,12 +6001,12 @@ BitWidth:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1903)
+- [`random.pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1903)
 
   **Форма вызова [`pcg_mcg_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1903):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_128_step_r(input_rng)
+  random.pcg_c\pcg_mcg_128_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-618) · [LMX adapter: random.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1899)
@@ -6019,12 +6019,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1988)
+- [`random.pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1988)
 
   **Форма вызова [`pcg_mcg_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1988):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_16_step_r(input_rng)
+  random.pcg_c\pcg_mcg_16_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-468) · [LMX adapter: random.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1984)
@@ -6037,12 +6037,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2070)
+- [`random.pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2070)
 
   **Форма вызова [`pcg_mcg_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2070):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_32_step_r(input_rng)
+  random.pcg_c\pcg_mcg_32_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-516) · [LMX adapter: random.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2066)
@@ -6055,12 +6055,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2179)
+- [`random.pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2179)
 
   **Форма вызова [`pcg_mcg_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2179):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_64_step_r(input_rng)
+  random.pcg_c\pcg_mcg_64_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-564) · [LMX adapter: random.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2175)
@@ -6073,12 +6073,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2209)
+- [`random.pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2209)
 
   **Форма вызова [`pcg_mcg_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2209):**
 
   ```lm2
-  random\pcg_c\pcg_mcg_8_step_r(input_rng)
+  random.pcg_c\pcg_mcg_8_step_r(input_rng)
   ```
 
   <a id="worked-capi_f45dd730f271d06a"></a>
@@ -6088,7 +6088,7 @@ BitWidth:
 
   ```lm2
   if: hasItem
-      random\pcg_c\pcg_mcg_8_step_r(rng)
+      random.pcg_c\pcg_mcg_8_step_r(rng)
       calls += 1
   ```
 
@@ -6109,12 +6109,12 @@ BitWidth:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
+- [`random.pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1908)
 
   **Форма вызова [`pcg_oneseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1908):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_128_step_r(input_rng)
+  random.pcg_c\pcg_oneseq_128_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-601) · [LMX adapter: random.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1899)
@@ -6127,12 +6127,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1993)
+- [`random.pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1993)
 
   **Форма вызова [`pcg_oneseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1993):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_16_step_r(input_rng)
+  random.pcg_c\pcg_oneseq_16_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-456) · [LMX adapter: random.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1984)
@@ -6145,12 +6145,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2075)
+- [`random.pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2075)
 
   **Форма вызова [`pcg_oneseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2075):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_32_step_r(input_rng)
+  random.pcg_c\pcg_oneseq_32_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-504) · [LMX adapter: random.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2066)
@@ -6163,12 +6163,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2184)
+- [`random.pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2184)
 
   **Форма вызова [`pcg_oneseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2184):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_64_step_r(input_rng)
+  random.pcg_c\pcg_oneseq_64_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-552) · [LMX adapter: random.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2175)
@@ -6181,14 +6181,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2216)
+- [`random.pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2216)
 
   function для развития базового LCG, по одной версии для каждого размера и каждого стиля. Эти function считаются получастными. Редко есть веская причина позвонить им напрямую.
 
   **Форма вызова [`pcg_oneseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2216):**
 
   ```lm2
-  random\pcg_c\pcg_oneseq_8_step_r(input_rng)
+  random.pcg_c\pcg_oneseq_8_step_r(input_rng)
   ```
 
   <a id="worked-capi_6f62801bec8a7cc0"></a>
@@ -6198,7 +6198,7 @@ BitWidth:
 
   ```lm2
   if: hasItem
-      random\pcg_c\pcg_oneseq_8_step_r(rng)
+      random.pcg_c\pcg_oneseq_8_step_r(rng)
       calls += 1
   ```
 
@@ -6222,12 +6222,12 @@ BitWidth:
 | `state` | Числовое состояние, преобразуемое output-функцией PCG; оно передаётся значением. |
 | `value`, `rot` | Битовое слово и число позиций циклического вращения. |
 
-- [`random\pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1791)
+- [`random.pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1791)
 
   **Форма вызова [`pcg_output_rxs_m_128_64`](../../docs/core_catalog/bindings/random.lm2#L1791):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_128_64(input_state)
+  random.pcg_c\pcg_output_rxs_m_128_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-225) · [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
@@ -6240,14 +6240,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2440)
+- [`random.pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2440)
 
   RXS М
 
   **Форма вызова [`pcg_output_rxs_m_16_8`](../../docs/core_catalog/bindings/random.lm2#L2440):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_16_8(input_state)
+  random.pcg_c\pcg_output_rxs_m_16_8(input_state)
   ```
 
   <a id="worked-capi_91cf6ca547688e22"></a>
@@ -6256,7 +6256,7 @@ BitWidth:
   Сверим ответ `pcg_output_rxs_m_16_8` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t random\pcg_c\pcg_output_rxs_m_16_8(state)
+  observed :uint8_t random.pcg_c\pcg_output_rxs_m_16_8(state)
   matches :int (observed = expected)
   ```
 
@@ -6272,12 +6272,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2493)
+- [`random.pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2493)
 
   **Форма вызова [`pcg_output_rxs_m_32_16`](../../docs/core_catalog/bindings/random.lm2#L2493):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_32_16(input_state)
+  random.pcg_c\pcg_output_rxs_m_32_16(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-213) · [LMX adapter: random.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2488)
@@ -6290,12 +6290,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2567)
+- [`random.pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2567)
 
   **Форма вызова [`pcg_output_rxs_m_64_32`](../../docs/core_catalog/bindings/random.lm2#L2567):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_64_32(input_state)
+  random.pcg_c\pcg_output_rxs_m_64_32(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-218) · [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
@@ -6308,12 +6308,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1765)
+- [`random.pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1765)
 
   **Форма вызова [`pcg_output_rxs_m_xs_128_128`](../../docs/core_catalog/bindings/random.lm2#L1765):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
+  random.pcg_c\pcg_output_rxs_m_xs_128_128(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-196) · [LMX adapter: random.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1760)
@@ -6326,12 +6326,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2417)
+- [`random.pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2417)
 
   **Форма вызова [`pcg_output_rxs_m_xs_16_16`](../../docs/core_catalog/bindings/random.lm2#L2417):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
+  random.pcg_c\pcg_output_rxs_m_xs_16_16(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-176) · [LMX adapter: random.lm2:2412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2412)
@@ -6344,12 +6344,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2471)
+- [`random.pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2471)
 
   **Форма вызова [`pcg_output_rxs_m_xs_32_32`](../../docs/core_catalog/bindings/random.lm2#L2471):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
+  random.pcg_c\pcg_output_rxs_m_xs_32_32(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-182) · [LMX adapter: random.lm2:2466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2466)
@@ -6362,12 +6362,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2539)
+- [`random.pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2539)
 
   **Форма вызова [`pcg_output_rxs_m_xs_64_64`](../../docs/core_catalog/bindings/random.lm2#L2539):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
+  random.pcg_c\pcg_output_rxs_m_xs_64_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-188) · [LMX adapter: random.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2534)
@@ -6380,14 +6380,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2594)
+- [`random.pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2594)
 
   RXS М XS
 
   **Форма вызова [`pcg_output_rxs_m_xs_8_8`](../../docs/core_catalog/bindings/random.lm2#L2594):**
 
   ```lm2
-  random\pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
+  random.pcg_c\pcg_output_rxs_m_xs_8_8(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-170) · [LMX adapter: random.lm2:2588](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2588)
@@ -6400,12 +6400,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1796)
+- [`random.pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1796)
 
   **Форма вызова [`pcg_output_xsh_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1796):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_128_64(input_state)
+  random.pcg_c\pcg_output_xsh_rr_128_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-162) · [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
@@ -6418,14 +6418,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2446)
+- [`random.pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2446)
 
   XSH RR
 
   **Форма вызова [`pcg_output_xsh_rr_16_8`](../../docs/core_catalog/bindings/random.lm2#L2446):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_16_8(input_state)
+  random.pcg_c\pcg_output_xsh_rr_16_8(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-146) · [LMX adapter: random.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2434)
@@ -6438,12 +6438,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2498)
+- [`random.pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2498)
 
   **Форма вызова [`pcg_output_xsh_rr_32_16`](../../docs/core_catalog/bindings/random.lm2#L2498):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_32_16(input_state)
+  random.pcg_c\pcg_output_xsh_rr_32_16(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-151) · [LMX adapter: random.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2488)
@@ -6456,12 +6456,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2572)
+- [`random.pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2572)
 
   **Форма вызова [`pcg_output_xsh_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2572):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rr_64_32(input_state)
+  random.pcg_c\pcg_output_xsh_rr_64_32(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-156) · [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
@@ -6474,12 +6474,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1801)
+- [`random.pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1801)
 
   **Форма вызова [`pcg_output_xsh_rs_128_64`](../../docs/core_catalog/bindings/random.lm2#L1801):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_128_64(input_state)
+  random.pcg_c\pcg_output_xsh_rs_128_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-138) · [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
@@ -6492,14 +6492,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2452)
+- [`random.pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2452)
 
   XSH RS
 
   **Форма вызова [`pcg_output_xsh_rs_16_8`](../../docs/core_catalog/bindings/random.lm2#L2452):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_16_8(input_state)
+  random.pcg_c\pcg_output_xsh_rs_16_8(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-121) · [LMX adapter: random.lm2:2434](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2434)
@@ -6512,12 +6512,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2503)
+- [`random.pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2503)
 
   **Форма вызова [`pcg_output_xsh_rs_32_16`](../../docs/core_catalog/bindings/random.lm2#L2503):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_32_16(input_state)
+  random.pcg_c\pcg_output_xsh_rs_32_16(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-126) · [LMX adapter: random.lm2:2488](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2488)
@@ -6530,12 +6530,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2577)
+- [`random.pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2577)
 
   **Форма вызова [`pcg_output_xsh_rs_64_32`](../../docs/core_catalog/bindings/random.lm2#L2577):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsh_rs_64_32(input_state)
+  random.pcg_c\pcg_output_xsh_rs_64_32(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-131) · [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
@@ -6548,12 +6548,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1806)
+- [`random.pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1806)
 
   **Форма вызова [`pcg_output_xsl_rr_128_64`](../../docs/core_catalog/bindings/random.lm2#L1806):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_128_64(input_state)
+  random.pcg_c\pcg_output_xsl_rr_128_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-243) · [LMX adapter: random.lm2:1786](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1786)
@@ -6566,14 +6566,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2583)
+- [`random.pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2583)
 
   XSL RR (определен только для >= bit 64)
 
   **Форма вызова [`pcg_output_xsl_rr_64_32`](../../docs/core_catalog/bindings/random.lm2#L2583):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_64_32(input_state)
+  random.pcg_c\pcg_output_xsl_rr_64_32(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-236) · [LMX adapter: random.lm2:2562](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2562)
@@ -6586,12 +6586,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1770)
+- [`random.pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1770)
 
   **Форма вызова [`pcg_output_xsl_rr_rr_128_128`](../../docs/core_catalog/bindings/random.lm2#L1770):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
+  random.pcg_c\pcg_output_xsl_rr_rr_128_128(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-264) · [LMX adapter: random.lm2:1760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1760)
@@ -6604,14 +6604,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2545)
+- [`random.pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2545)
 
   XSL RR RR (определен только для >= bit 64)
 
   **Форма вызова [`pcg_output_xsl_rr_rr_64_64`](../../docs/core_catalog/bindings/random.lm2#L2545):**
 
   ```lm2
-  random\pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
+  random.pcg_c\pcg_output_xsl_rr_rr_64_64(input_state)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-252) · [LMX adapter: random.lm2:2534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2534)
@@ -6624,12 +6624,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L776)
+- [`random.pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L776)
 
   **Форма вызова [`pcg_rotr_128`](../../docs/core_catalog/bindings/random.lm2#L776):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_128(input_value input_rot)
+  random.pcg_c\pcg_rotr_128(input_value input_rot)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-109) · [LMX adapter: random.lm2:769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-769)
@@ -6642,12 +6642,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1684)
+- [`random.pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1684)
 
   **Форма вызова [`pcg_rotr_16`](../../docs/core_catalog/bindings/random.lm2#L1684):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_16(input_value input_rot)
+  random.pcg_c\pcg_rotr_16(input_value input_rot)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-76) · [LMX adapter: random.lm2:1677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1677)
@@ -6660,12 +6660,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1696)
+- [`random.pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1696)
 
   **Форма вызова [`pcg_rotr_32`](../../docs/core_catalog/bindings/random.lm2#L1696):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_32(input_value input_rot)
+  random.pcg_c\pcg_rotr_32(input_value input_rot)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-86) · [LMX adapter: random.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1689)
@@ -6678,12 +6678,12 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1708)
+- [`random.pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1708)
 
   **Форма вызова [`pcg_rotr_64`](../../docs/core_catalog/bindings/random.lm2#L1708):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_64(input_value input_rot)
+  random.pcg_c\pcg_rotr_64(input_value input_rot)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-96) · [LMX adapter: random.lm2:1701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1701)
@@ -6696,14 +6696,14 @@ BitWidth:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1721)
+- [`random.pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1721)
 
   Поворот вспомогательных function.
 
   **Форма вызова [`pcg_rotr_8`](../../docs/core_catalog/bindings/random.lm2#L1721):**
 
   ```lm2
-  random\pcg_c\pcg_rotr_8(input_value input_rot)
+  random.pcg_c\pcg_rotr_8(input_value input_rot)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-62) · [LMX adapter: random.lm2:1713](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1713)
@@ -6726,7 +6726,7 @@ OutputWord:
     return: uint32_t
     run:
         state :uint32_t 42
-        return: random\pcg_c\pcg_output_rxs_m_xs_32_32(state)
+        return: random.pcg_c\pcg_output_rxs_m_xs_32_32(state)
 ```
 
 Получим 2522215345. Чтобы получить следующее число последовательности, нужно отдельно продвинуть состояние.
@@ -6743,12 +6743,12 @@ OutputWord:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2268)
+- [`random.pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2268)
 
   **Форма вызова [`pcg_setseq_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L2268):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_128_step_r(input_rng)
+  random.pcg_c\pcg_setseq_128_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-650) · [LMX adapter: random.lm2:2264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2264)
@@ -6761,12 +6761,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2305)
+- [`random.pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2305)
 
   **Форма вызова [`pcg_setseq_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L2305):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_16_step_r(input_rng)
+  random.pcg_c\pcg_setseq_16_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-492) · [LMX adapter: random.lm2:2301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2301)
@@ -6779,12 +6779,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
+- [`random.pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2342)
 
   **Форма вызова [`pcg_setseq_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2342):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_32_step_r(input_rng)
+  random.pcg_c\pcg_setseq_32_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-540) · [LMX adapter: random.lm2:2338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2338)
@@ -6797,12 +6797,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2389)
+- [`random.pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2389)
 
   **Форма вызова [`pcg_setseq_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2389):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_64_step_r(input_rng)
+  random.pcg_c\pcg_setseq_64_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-588) · [LMX adapter: random.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2385)
@@ -6815,12 +6815,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2407)
+- [`random.pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2407)
 
   **Форма вызова [`pcg_setseq_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2407):**
 
   ```lm2
-  random\pcg_c\pcg_setseq_8_step_r(input_rng)
+  random.pcg_c\pcg_setseq_8_step_r(input_rng)
   ```
 
   <a id="worked-capi_ef957a575cb0001c"></a>
@@ -6830,7 +6830,7 @@ OutputWord:
 
   ```lm2
   if: settingsChanged
-      random\pcg_c\pcg_setseq_8_step_r(rng)
+      random.pcg_c\pcg_setseq_8_step_r(rng)
       settingsChanged := 0
   ```
 
@@ -6851,12 +6851,12 @@ OutputWord:
 
 **Аргументы:** `rng` — Состояние PCG; `_step_r` выполняет один переход состояния без выдачи случайного результата.
 
-- [`random\pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1913)
+- [`random.pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1913)
 
   **Форма вызова [`pcg_unique_128_step_r`](../../docs/core_catalog/bindings/random.lm2#L1913):**
 
   ```lm2
-  random\pcg_c\pcg_unique_128_step_r(input_rng)
+  random.pcg_c\pcg_unique_128_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-633) · [LMX adapter: random.lm2:1899](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1899)
@@ -6869,12 +6869,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1998)
+- [`random.pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1998)
 
   **Форма вызова [`pcg_unique_16_step_r`](../../docs/core_catalog/bindings/random.lm2#L1998):**
 
   ```lm2
-  random\pcg_c\pcg_unique_16_step_r(input_rng)
+  random.pcg_c\pcg_unique_16_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-479) · [LMX adapter: random.lm2:1984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-1984)
@@ -6887,12 +6887,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2080)
+- [`random.pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2080)
 
   **Форма вызова [`pcg_unique_32_step_r`](../../docs/core_catalog/bindings/random.lm2#L2080):**
 
   ```lm2
-  random\pcg_c\pcg_unique_32_step_r(input_rng)
+  random.pcg_c\pcg_unique_32_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:527](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-527) · [LMX adapter: random.lm2:2066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2066)
@@ -6905,12 +6905,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2189)
+- [`random.pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2189)
 
   **Форма вызова [`pcg_unique_64_step_r`](../../docs/core_catalog/bindings/random.lm2#L2189):**
 
   ```lm2
-  random\pcg_c\pcg_unique_64_step_r(input_rng)
+  random.pcg_c\pcg_unique_64_step_r(input_rng)
   ```
 
   **Реализация в заголовке:** [pcg_variants.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpcg-c%2Finclude%2Fpcg_variants.h&lang=ru#line-575) · [LMX adapter: random.lm2:2175](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Frandom.lm2&lang=ru#line-2175)
@@ -6923,12 +6923,12 @@ OutputWord:
 
   [По теме: Как PRNG и low-discrepancy sequences исследуют множество вариантов](../read.html?doc=html/reading/random-sampling.ru.md&lang=ru)
 
-- [`random\pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2221)
+- [`random.pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2221)
 
   **Форма вызова [`pcg_unique_8_step_r`](../../docs/core_catalog/bindings/random.lm2#L2221):**
 
   ```lm2
-  random\pcg_c\pcg_unique_8_step_r(input_rng)
+  random.pcg_c\pcg_unique_8_step_r(input_rng)
   ```
 
   <a id="worked-capi_582a1125e29160ce"></a>
@@ -6938,7 +6938,7 @@ OutputWord:
 
   ```lm2
   if: hasItem
-      random\pcg_c\pcg_unique_8_step_r(rng)
+      random.pcg_c\pcg_unique_8_step_r(rng)
       calls += 1
   ```
 

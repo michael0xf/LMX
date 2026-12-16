@@ -35,8 +35,8 @@ C99Help_base_libtommath:
     ---
     Fixture:
         entry :[]char "capi_b86a2b9115a978ef"
-        adapter :[]char "number\\bigint\\prime_rabin_miller_trials"
-        call :[]char "number\\bigint\\prime_rabin_miller_trials"
+        adapter :[]char "number.bigint\\prime_rabin_miller_trials"
+        call :[]char "number.bigint\\prime_rabin_miller_trials"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -44,7 +44,7 @@ C99Help_base_libtommath:
             size :int 2048
             return: int
             run:
-                return: number\bigint\prime_rabin_miller_trials(size)
+                return: number.bigint\prime_rabin_miller_trials(size)
     ---
     Tests:
         file :[]char "base_libtommath.help.lm2"

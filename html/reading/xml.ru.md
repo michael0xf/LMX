@@ -104,12 +104,10 @@ XPath описывает выбор узлов по структуре и усл
 root — разобранный XML element `<sky><moon name="Io"/></sky>`; child_name — C string moon.
 
 ```lmx
-document\markup\ezxml\ezxml_child(root child_name)
+document.markup\ezxml\ezxml_child(root child_name)
 ```
 
 Lookup возвращает первый подходящий child или null. Это один шаг по дереву, а не исполнение XPath expression.
-
-Пример и операции: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67649).
 
 <a id="reading-figure-4"></a>
 
@@ -124,12 +122,10 @@ Child lookup выбирает прямого child, а не произвольн
 moon — ненулевой child из предыдущего шага; attribute_name — C string name.
 
 ```lmx
-document\markup\ezxml\ezxml_attr(moon attribute_name)
+document.markup\ezxml\ezxml_attr(moon attribute_name)
 ```
 
 Возвращённая строка содержит Io. Это borrowed view, доступ к данным дерева; её нельзя сохранять после уничтожения соответствующего XML document.
-
-Пример и операции: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67637).
 
 <a id="reading-figure-5"></a>
 
@@ -148,12 +144,10 @@ XML Schema и RELAX NG описывают допустимую структур�
 root — handle, возвращённый parser; проверка ошибок выполняется до использования содержимого дерева.
 
 ```lmx
-document\markup\ezxml\ezxml_error(root)
+document.markup\ezxml\ezxml_error(root)
 ```
 
 Diagnostic объясняет проблему разбора. Пустая diagnostic string означает отсутствие parser error, но не подтверждает schema или бизнес-правила.
-
-Пример и операции: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-67593).
 
 <a id="reading-figure-6"></a>
 

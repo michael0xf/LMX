@@ -6,7 +6,7 @@ MQTT messaging — the coreMQTT library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\mqtt`.
+Group: `net.mqtt`.
 
 MQTT sends messages through a broker using named topics. Connect, subscribe, publish and service the network loop. QoS and packet identifiers determine delivery acknowledgements.
 
@@ -40,14 +40,14 @@ The following methods operate on the selected family’s state and data.
 | `remainingLength`, `pFixedBuffer`, `pReasonCode`, `pSessionPresent` | remainingLength is the calculated Remaining Length field; pFixedBuffer is serialization output. pReasonCode supplies the disconnect reason, while pSessionPresent receives the resumed-session flag from CONNACK. |
 | `pOptionalMqttPacketType`, `isRequestProblemInfoSet`, `pPacketMaxSizeValue` | The optional packet type enables checking whether an added property is allowed. ValidateConnectProperties returns Request Problem Information presence through isRequestProblemInfoSet and Maximum Packet Size through pPacketMaxSizeValue. |
 
-- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849)
+- [`net.mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849)
 
   @[declare_mqttpropadd_sessionexpiry]
 
   **Call shape [`MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-805)
@@ -60,14 +60,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880)
+- [`net.mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880)
 
   @[declare_mqttpropadd_willdelayinterval]
 
   **Call shape [`MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1017)
@@ -80,14 +80,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970)
+- [`net.mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970)
 
   @[declare_mqtt_checkconnectstatus]
 
   **Call shape [`MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
+  net.mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
   ```
 
   <a id="worked-capi_df2fdfdc9ff9f04e"></a>
@@ -96,7 +96,7 @@ The following methods operate on the selected family’s state and data.
   Call `MQTT_CheckConnectStatus` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
   matched :int (observed = expectedStatus)
   ```
 
@@ -112,14 +112,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488)
+- [`net.mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488)
 
   @[declare_mqtt_connect]
 
   **Call shape [`MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt.c:4426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4426)
@@ -132,14 +132,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156)
+- [`net.mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156)
 
   @[declare_mqtt_deserializedisconnect]
 
   **Call shape [`MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
+  net.mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5952)
@@ -152,14 +152,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504)
+- [`net.mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504)
 
   @[declare_mqtt_disconnect]
 
   **Call shape [`MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
   ```
 
   **C implementation:** [core_mqtt.c:5060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5060)
@@ -172,14 +172,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943)
+- [`net.mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943)
 
   @[declare_mqtt_processloop]
 
   **Call shape [`MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
+  net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
   ```
 
   **C implementation:** [core_mqtt.c:5140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5140)
@@ -192,14 +192,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949)
+- [`net.mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949)
 
   @[declare_mqtt_receiveloop]
 
   **Call shape [`MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
+  net.mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
   ```
 
   **C implementation:** [core_mqtt.c:5167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5167)
@@ -212,14 +212,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919)
+- [`net.mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919)
 
   @[declare_mqtt_serializeconnect]
 
   **Call shape [`MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3455)
@@ -232,14 +232,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210)
+- [`net.mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210)
 
   @[declare_mqtt_serializedisconnect]
 
   **Call shape [`MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4476)
@@ -252,14 +252,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227)
+- [`net.mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227)
 
   @[declare_mqtt_validateconnectproperties]
 
   **Call shape [`MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
+  net.mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5434)
@@ -272,14 +272,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915)
+- [`net.mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915)
 
   @[declare_mqtt_validatedisconnectproperties]
 
   **Call shape [`MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5877)
@@ -292,14 +292,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007)
+- [`net.mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007)
 
   @[declare_mqtt_validatewillproperties]
 
   **Call shape [`MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5081)
@@ -312,7 +312,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190)
+- [`net.mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190)
 
   Updates the MQTT context with connect properties from the property builder.
 
@@ -345,7 +345,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190):**
 
   ```lm2
-  net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
+  net.mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
   ```
 
   <details>
@@ -377,14 +377,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pConnectInfo`, `pWillInfo`, `pConnectProperties`, `pWillProperties`, `pDisconnectProperties`, `pReasonCode` | Connection, will, or disconnect inputs and their properties determine the corresponding packet size. |
 | `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Outputs receive Remaining Length and total packet size; maxPacketSize supplies the allowed maximum. All sizes are bytes. |
 
-- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521)
+- [`net.mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521)
 
   @[declare_mqttpropget_sessionexpiry]
 
   **Call shape [`MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
+  net.mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-623)
@@ -397,14 +397,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899)
+- [`net.mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899)
 
   @[declare_mqtt_getconnectpacketsize]
 
   **Call shape [`MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
+  net.mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3124)
@@ -417,14 +417,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647)
+- [`net.mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647)
 
   @[declare_mqtt_getdisconnectpacketsize]
 
   **Call shape [`MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
   ```
 
   <a id="worked-capi_1c3e6a9551739f29"></a>
@@ -433,7 +433,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetDisconnectPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
   matched :int (observed = expectedStatus)
   ```
 
@@ -455,14 +455,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `pConnectProperties` is a mutable MQTTConnectionProperties_t; MQTT_InitConnect sets its initial values.
 
-- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926)
+- [`net.mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926)
 
   @[declare_mqtt_initconnect]
 
   **Call shape [`MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
   ```
 
   <a id="worked-capi_113d7732d9142bd0"></a>
@@ -471,7 +471,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `MQTT_InitConnect` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
   matched :int (observed = expectedStatus)
   ```
 
@@ -498,14 +498,14 @@ Set the client identifier, credentials and TLS settings before connecting.
 | `authData`, `authDataLength`, `authMethod`, `authMethodLength` | Authentication data and method name are supplied with separate byte lengths. |
 | `pAuthData`, `pAuthDataLen`, `pAuthMethod`, `pAuthMethodLen` | Output pointers and lengths receive the authentication data and method name from the property; text is returned together with its length. |
 
-- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592)
+- [`net.mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592)
 
   @[declare_mqttpropadd_authdata]
 
   **Call shape [`MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
   ```
 
   <a id="worked-capi_9590823e0c0b715a"></a>
@@ -514,7 +514,7 @@ Set the client identifier, credentials and TLS settings before connecting.
   Call `MQTTPropAdd_AuthData` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
   matched :int (observed = expectedStatus)
   ```
 
@@ -530,14 +530,14 @@ Set the client identifier, credentials and TLS settings before connecting.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609)
+- [`net.mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609)
 
   @[declare_mqttpropadd_authmethod]
 
   **Call shape [`MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-913)
@@ -550,14 +550,14 @@ Set the client identifier, credentials and TLS settings before connecting.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262)
+- [`net.mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262)
 
   @[declare_mqttpropget_authdata]
 
   **Call shape [`MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
+  net.mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-763)
@@ -570,14 +570,14 @@ Set the client identifier, credentials and TLS settings before connecting.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279)
+- [`net.mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279)
 
   @[declare_mqttpropget_authmethod]
 
   **Call shape [`MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
+  net.mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-753)
@@ -602,14 +602,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 | `subscriptionId`, `pSubscriptionId`, `currentIndex`, `isSubscriptionIdAvailable` | subscriptionId is added to the properties; Get returns it through pSubscriptionId and advances currentIndex. isSubscriptionIdAvailable states whether the server supports these identifiers. |
 | `pRemainingLength`, `pPacketSize`, `remainingLength`, `maxPacketSize`, `pFixedBuffer` | Get calculates Remaining Length and total byte size under maxPacketSize; Serialize takes the calculated remainingLength and writes the packet to pFixedBuffer. |
 
-- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865)
+- [`net.mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865)
 
   @[declare_mqttpropadd_subscriptionid]
 
   **Call shape [`MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-615)
@@ -622,14 +622,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536)
+- [`net.mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536)
 
   @[declare_mqttpropget_subscriptionid]
 
   **Call shape [`MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
+  net.mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-820)
@@ -642,14 +642,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807)
+- [`net.mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807)
 
   @[declare_mqtt_getsubscribepacketsize]
 
   **Call shape [`MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3537)
@@ -662,14 +662,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827)
+- [`net.mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827)
 
   @[declare_mqtt_getunsubscribepacketsize]
 
   **Call shape [`MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3728)
@@ -682,14 +682,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764)
+- [`net.mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764)
 
   @[declare_mqtt_serializesubscribe]
 
   **Call shape [`MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3604)
@@ -702,14 +702,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786)
+- [`net.mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786)
 
   @[declare_mqtt_serializeunsubscribe]
 
   **Call shape [`MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3852)
@@ -722,14 +722,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540)
+- [`net.mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540)
 
   @[declare_mqtt_subscribe]
 
   **Call shape [`MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt.c:4659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4659)
@@ -742,14 +742,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550)
+- [`net.mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550)
 
   @[declare_mqtt_unsubscribe]
 
   **Call shape [`MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt.c:4993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4993)
@@ -762,14 +762,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415)
+- [`net.mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415)
 
   @[declare_mqtt_validatesubscribeproperties]
 
   **Call shape [`MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5489)
@@ -782,14 +782,14 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000)
+- [`net.mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000)
 
   @[declare_mqtt_validateunsubscribeproperties]
 
   **Call shape [`MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
   ```
 
   <a id="worked-capi_3e23495357a397c9"></a>
@@ -798,7 +798,7 @@ A subscription associates a topic filter with message delivery; unsubscribe remo
   Call `MQTT_ValidateUnsubscribeProperties` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
   matched :int (observed = expectedStatus)
   ```
 
@@ -832,14 +832,14 @@ The following methods operate on the selected family’s state and data.
 | `opType`, `qos`, `pCursor`, `pNewState` | opType and qos select a state transition; pNewState receives the new state. pCursor holds the position while enumerating publications to resend. |
 | `remainingLength`, `pFixedBuffer`, `pBuffer`, `pHeaderSize`, `headerSize`, `pHeader`, `set` | Serialization writes to pFixedBuffer/pBuffer using calculated Remaining Length; pHeaderSize/headerSize returns the header byte length. pHeader is a mutable header and set enables or clears DUP. |
 
-- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834)
+- [`net.mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834)
 
   @[declare_mqttpropadd_messageexpiry]
 
   **Call shape [`MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1004)
@@ -852,14 +852,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695)
+- [`net.mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695)
 
   @[declare_mqttpropadd_payloadformat]
 
   **Call shape [`MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-989)
@@ -872,14 +872,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660)
+- [`net.mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660)
 
   @[declare_mqttpropadd_responsetopic]
 
   **Call shape [`MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1055)
@@ -892,14 +892,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803)
+- [`net.mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803)
 
   @[declare_mqttpropadd_topicalias]
 
   **Call shape [`MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1030)
@@ -912,14 +912,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788)
+- [`net.mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788)
 
   @[declare_mqttpropadd_topicaliasmax]
 
   **Call shape [`MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-869)
@@ -932,14 +932,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346)
+- [`net.mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
+  net.mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
   ```
 
   **C implementation:** [core_mqtt_state.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-851)
@@ -952,14 +952,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117)
+- [`net.mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117)
 
   @[declare_mqtt_deserializepublish]
 
   **Call shape [`MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
+  net.mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4625)
@@ -972,7 +972,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387)
+- [`net.mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387)
 
   A utility function that determines whether the passed topic filter and topic name match according to the MQTT 5.0 protocol specification.
 
@@ -1007,7 +1007,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
+  net.mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
   ```
 
   <details>
@@ -1049,10 +1049,10 @@ The following methods operate on the selected family’s state and data.
       return: int
       run:
           matches :native_bool 0
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
           Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
           return: 0
   ```
@@ -1061,14 +1061,14 @@ The following methods operate on the selected family’s state and data.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=en&ref=main#line-1)
 
-- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521)
+- [`net.mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521)
 
   @[declare_mqtt_publish]
 
   **Call shape [`MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
   ```
 
   **C implementation:** [core_mqtt.c:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4731)
@@ -1081,14 +1081,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932)
+- [`net.mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932)
 
   @[declare_mqtt_publishtoresend]
 
   **Call shape [`MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
+  net.mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
   ```
 
   **C implementation:** [core_mqtt_state.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1120)
@@ -1101,14 +1101,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707)
+- [`net.mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707)
 
   @[declare_mqtt_serializepublish]
 
   **Call shape [`MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-3981)
@@ -1121,14 +1121,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687)
+- [`net.mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687)
 
   @[declare_mqtt_serializepublishheader]
 
   **Call shape [`MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
+  net.mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4086)
@@ -1141,14 +1141,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724)
+- [`net.mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724)
 
   @[declare_mqtt_serializepublishheaderwithouttopic]
 
   **Call shape [`MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
+  net.mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-916)
@@ -1161,14 +1161,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871)
+- [`net.mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871)
 
   @[declare_mqtt_updateduplicatepublishflag]
 
   **Call shape [`MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
+  net.mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4924)
@@ -1181,14 +1181,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025)
+- [`net.mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
+  net.mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
   ```
 
   **C implementation:** [core_mqtt_state.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-880)
@@ -1201,14 +1201,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993)
+- [`net.mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993)
 
   @[declare_mqtt_validatepublishackproperties]
 
   **Call shape [`MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
   ```
 
   <a id="worked-capi_d0381a9f9e922e05"></a>
@@ -1217,7 +1217,7 @@ The following methods operate on the selected family’s state and data.
   Call `MQTT_ValidatePublishAckProperties` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1233,14 +1233,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742)
+- [`net.mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742)
 
   @[declare_mqtt_validatepublishparams]
 
   **Call shape [`MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5687)
@@ -1253,14 +1253,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900)
+- [`net.mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900)
 
   @[declare_mqtt_validatepublishproperties]
 
   **Call shape [`MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
+  net.mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5586)
@@ -1283,14 +1283,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pMessageExpiry`, `pPayloadFormat`, `pResponseTopic`, `pResponseTopicLength`, `pTopicAlias`, `pTopicAliasMax` | Outputs receive message lifetime in seconds, format indicator, response topic with byte length, topic alias, or its maximum value. |
 | `pPublishInfo`, `pPublishProperties`, `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Publication information and properties are size-calculation inputs; pointers receive Remaining Length and total size. maxPacketSize is the byte limit. |
 
-- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506)
+- [`net.mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506)
 
   @[declare_mqttpropget_messageexpiryinterval]
 
   **Call shape [`MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
+  net.mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-782)
@@ -1303,14 +1303,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567)
+- [`net.mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567)
 
   @[declare_mqttpropget_payloadformatindicator]
 
   **Call shape [`MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
+  net.mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-773)
@@ -1323,14 +1323,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381)
+- [`net.mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381)
 
   @[declare_mqttpropget_responsetopic]
 
   **Call shape [`MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
+  net.mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-800)
@@ -1343,14 +1343,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475)
+- [`net.mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475)
 
   @[declare_mqttpropget_topicalias]
 
   **Call shape [`MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
+  net.mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-791)
@@ -1363,14 +1363,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460)
+- [`net.mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460)
 
   @[declare_mqttpropget_topicaliasmax]
 
   **Call shape [`MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
+  net.mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-678)
@@ -1383,14 +1383,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665)
+- [`net.mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665)
 
   @[declare_mqtt_getpublishpacketsize]
 
   **Call shape [`MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   <a id="worked-capi_61316868c9086e7e"></a>
@@ -1399,7 +1399,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetPublishPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1434,14 +1434,14 @@ The following methods operate on the selected family’s state and data.
 | `pBuffer`, `pIndex`, `pFixedBuffer`, `pAllocatedMem`, `pVec` | ProcessIncomingPacketTypeAndLength reads pBuffer up to the pIndex boundary and fills pIncomingPacket. Serialization writes pFixedBuffer; SerializeMQTTVec concatenates pVec spans into preallocated pAllocatedMem. |
 | `state`, `status` | Publication state or status code whose textual description is returned. |
 
-- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626)
+- [`net.mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626)
 
   @[declare_mqttpropadd_contenttype]
 
   **Call shape [`MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1126)
@@ -1454,14 +1454,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678)
+- [`net.mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678)
 
   @[declare_mqttpropadd_correlationdata]
 
   **Call shape [`MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1098)
@@ -1474,14 +1474,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819)
+- [`net.mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819)
 
   @[declare_mqttpropadd_maxpacketsize]
 
   **Call shape [`MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
   ```
 
   <a id="worked-capi_8ff26d4df14604b6"></a>
@@ -1490,7 +1490,7 @@ The following methods operate on the selected family’s state and data.
   Call `MQTTPropAdd_MaxPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1506,14 +1506,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643)
+- [`net.mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643)
 
   @[declare_mqttpropadd_reasonstring]
 
   **Call shape [`MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-1154)
@@ -1526,14 +1526,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773)
+- [`net.mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773)
 
   @[declare_mqttpropadd_receivemax]
 
   **Call shape [`MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-819)
@@ -1546,14 +1546,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710)
+- [`net.mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710)
 
   @[declare_mqttpropadd_requestprobinfo]
 
   **Call shape [`MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-898)
@@ -1566,14 +1566,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725)
+- [`net.mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725)
 
   @[declare_mqttpropadd_requestrespinfo]
 
   **Call shape [`MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-883)
@@ -1586,14 +1586,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741)
+- [`net.mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741)
 
   @[declare_mqttpropadd_userprop]
 
   **Call shape [`MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
   ```
 
   **C implementation:** [core_mqtt_prop_serializer.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=en#line-694)
@@ -1606,14 +1606,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333)
+- [`net.mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
+  net.mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
   ```
 
   **C implementation:** [core_mqtt_state.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-654)
@@ -1626,14 +1626,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139)
+- [`net.mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139)
 
   @[declare_mqtt_deserializeack]
 
   **Call shape [`MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4747)
@@ -1646,14 +1646,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063)
+- [`net.mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063)
 
   @[declare_mqtt_deserializeconnack]
 
   **Call shape [`MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4677)
@@ -1666,14 +1666,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937)
+- [`net.mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937)
 
   @[declare_mqtt_ping]
 
   **Call shape [`MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Ping(input_pContext)
+  net.mqtt\coremqtt\MQTT_Ping(input_pContext)
   ```
 
   **C implementation:** [core_mqtt.c:4904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4904)
@@ -1686,14 +1686,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402)
+- [`net.mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402)
 
   @[declare_mqtt_processincomingpackettypeandlength]
 
   **Call shape [`MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
+  net.mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4953)
@@ -1706,14 +1706,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947)
+- [`net.mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
+  net.mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
   ```
 
   **C implementation:** [core_mqtt_state.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1084)
@@ -1726,14 +1726,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972)
+- [`net.mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
+  net.mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
   ```
 
   **C implementation:** [core_mqtt_state.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-954)
@@ -1746,14 +1746,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006)
+- [`net.mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
+  net.mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
   ```
 
   **C implementation:** [core_mqtt_state.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-822)
@@ -1766,14 +1766,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044)
+- [`net.mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044)
 
   @[declare_mqtt_serializeack]
 
   **Call shape [`MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4295)
@@ -1786,14 +1786,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885)
+- [`net.mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885)
 
   @[declare_mqtt_serializemqttvec]
 
   **Call shape [`MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
+  net.mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
   ```
 
   **C implementation:** [core_mqtt.c:5587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5587)
@@ -1806,14 +1806,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981)
+- [`net.mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981)
 
   @[declare_mqtt_serializepingreq]
 
   **Call shape [`MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4582)
@@ -1826,7 +1826,7 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244)
+- [`net.mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244)
 
   Skip the next property in the property builder without extracting its value.
 
@@ -1885,7 +1885,7 @@ The following methods operate on the selected family’s state and data.
   **Call shape [`MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
+  net.mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
   ```
 
   <details>
@@ -1913,14 +1913,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307)
+- [`net.mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_State_strerror(input_state)
+  net.mqtt\coremqtt\MQTT_State_strerror(input_state)
   ```
 
   **C implementation:** [core_mqtt_state.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1150)
@@ -1933,14 +1933,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318)
+- [`net.mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318)
 
   @[declare_mqtt_status_strerror]
 
   **Call shape [`MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
+  net.mqtt\coremqtt\MQTT_Status_strerror(input_status)
   ```
 
   **C implementation:** [core_mqtt.c:5467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5467)
@@ -1953,14 +1953,14 @@ The following methods operate on the selected family’s state and data.
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991)
+- [`net.mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991)
 
   DOXYGEN_IGNORE Doxygen should ignore this definition, this function is private.
 
   **Call shape [`MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
+  net.mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
   ```
 
   **C implementation:** [core_mqtt_state.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=en#line-1002)
@@ -1986,14 +1986,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 | `pVec`, `pOutput`, `readFunc`, `pNetworkContext`, `pIncomingPacket` | pOutput receives the total byte length of pVec spans. readFunc reads the transport with pNetworkContext and fills pIncomingPacket type and length. |
 | `pContext`, `packetType`, `pSubackPacket`, `pUnsubackPacket`, `pPayloadStart`, `pPayloadSize` | pContext supplies the next packet ID; packetType selects a textual name. SUBACK/UNSUBACK parsing returns reason-code storage through pPayloadStart and its length through pPayloadSize. |
 
-- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296)
+- [`net.mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296)
 
   @[declare_mqttpropget_assignedclientid]
 
   **Call shape [`MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
+  net.mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-668)
@@ -2006,14 +2006,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313)
+- [`net.mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313)
 
   @[declare_mqttpropget_contenttype]
 
   **Call shape [`MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
+  net.mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-872)
@@ -2026,14 +2026,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330)
+- [`net.mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330)
 
   @[declare_mqttpropget_correlationdata]
 
   **Call shape [`MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
+  net.mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-810)
@@ -2046,14 +2046,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491)
+- [`net.mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491)
 
   @[declare_mqttpropget_maxpacketsize]
 
   **Call shape [`MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
+  net.mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-659)
@@ -2066,14 +2066,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552)
+- [`net.mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552)
 
   @[declare_mqttpropget_maxqos]
 
   **Call shape [`MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
+  net.mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-641)
@@ -2086,14 +2086,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347)
+- [`net.mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347)
 
   @[declare_mqttpropget_reasonstring]
 
   **Call shape [`MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
+  net.mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-687)
@@ -2106,14 +2106,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430)
+- [`net.mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430)
 
   @[declare_mqttpropget_receivemax]
 
   **Call shape [`MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
+  net.mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-632)
@@ -2126,14 +2126,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364)
+- [`net.mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364)
 
   @[declare_mqttpropget_responseinfo]
 
   **Call shape [`MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
+  net.mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-733)
@@ -2146,14 +2146,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582)
+- [`net.mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582)
 
   @[declare_mqttpropget_retainavailable]
 
   **Call shape [`MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-650)
@@ -2166,14 +2166,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445)
+- [`net.mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445)
 
   @[declare_mqttpropget_serverkeepalive]
 
   **Call shape [`MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
+  net.mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-724)
@@ -2186,14 +2186,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398)
+- [`net.mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398)
 
   @[declare_mqttpropget_serverref]
 
   **Call shape [`MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
+  net.mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-743)
@@ -2206,14 +2206,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597)
+- [`net.mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597)
 
   @[declare_mqttpropget_sharedsubavailable]
 
   **Call shape [`MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-715)
@@ -2226,14 +2226,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612)
+- [`net.mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612)
 
   @[declare_mqttpropget_subsidavailable]
 
   **Call shape [`MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-706)
@@ -2246,14 +2246,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414)
+- [`net.mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414)
 
   @[declare_mqttpropget_userprop]
 
   **Call shape [`MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
+  net.mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-566)
@@ -2266,14 +2266,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627)
+- [`net.mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627)
 
   @[declare_mqttpropget_wildcardid]
 
   **Call shape [`MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
   ```
 
   **C implementation:** [core_mqtt_prop_deserializer.c:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=en#line-697)
@@ -2286,14 +2286,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858)
+- [`net.mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858)
 
   @[declare_mqtt_getackpacketsize]
 
   **Call shape [`MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
+  net.mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:5808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-5808)
@@ -2306,14 +2306,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842)
+- [`net.mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842)
 
   @[declare_mqtt_getbytesinmqttvec]
 
   **Call shape [`MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
+  net.mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
   ```
 
   **C implementation:** [core_mqtt.c:5551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5551)
@@ -2326,14 +2326,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362)
+- [`net.mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362)
 
   @[declare_mqtt_getincomingpackettypeandlength]
 
   **Call shape [`MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
+  net.mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
   ```
 
   **C implementation:** [core_mqtt_serializer.c:4859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=en#line-4859)
@@ -2346,7 +2346,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173)
+- [`net.mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173)
 
   Get the property type at the current index in the property builder.
 
@@ -2357,7 +2357,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
+  net.mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
   ```
 
   <details>
@@ -2385,14 +2385,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959)
+- [`net.mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959)
 
   @[declare_mqtt_getpacketid]
 
   **Call shape [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
+  net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
   ```
 
   **C implementation:** [core_mqtt.c:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5193)
@@ -2405,7 +2405,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031)
+- [`net.mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031)
 
   Get a human-readable string representation of an MQTT packet type.
 
@@ -2423,7 +2423,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   **Call shape [`MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
+  net.mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
   ```
 
   <details>
@@ -2450,14 +2450,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018)
+- [`net.mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018)
 
   @[declare_mqtt_getpingreqpacketsize]
 
   **Call shape [`MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
+  net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
   ```
 
   <a id="worked-capi_f145150c079a04d4"></a>
@@ -2466,7 +2466,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Call `MQTT_GetPingreqPacketSize` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2482,14 +2482,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080)
+- [`net.mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080)
 
   @[declare_mqtt_getsubackstatuscodes]
 
   **Call shape [`MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
+  net.mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   **C implementation:** [core_mqtt.c:5301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5301)
@@ -2502,14 +2502,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096)
+- [`net.mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096)
 
   @[declare_mqtt_getunsubackstatuscodes]
 
   **Call shape [`MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
+  net.mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   **C implementation:** [core_mqtt.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-5392)
@@ -2529,10 +2529,10 @@ A new MQTT session starts with packet identifier 1. Request an identifier for an
 
 ```lm2
 PacketNumber:
-    session :@net\mqtt\coremqtt\MQTTContext_t
+    session :@net.mqtt\coremqtt\MQTTContext_t
     return: uint16_t
     run:
-        return: net\mqtt\coremqtt\MQTT_GetPacketId(session)
+        return: net.mqtt\coremqtt\MQTT_GetPacketId(session)
 ```
 
 The method returns 1 and advances the session counter. The next call on the same session gives 2.
@@ -2554,14 +2554,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `storeFunction`, `retrieveFunction`, `clearFunction` | Callbacks store, retrieve, and remove packets pending retransmission. |
 | `pOutgoingPublishRecords`, `outgoingPublishCount`, `pIncomingPublishRecords`, `incomingPublishCount`, `pAckPropsBuf`, `ackPropsBufLength` | QoS record arrays and their element capacities track outgoing/incoming publications; pAckPropsBuf is ACK-property storage with ackPropsBufLength-byte capacity. |
 
-- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756)
+- [`net.mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756)
 
   @[declare_mqttpropertybuilder_init]
 
   **Call shape [`MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
+  net.mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
   ```
 
   <a id="worked-capi_496dc9102fa575a2"></a>
@@ -2570,7 +2570,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `MQTTPropertyBuilder_Init` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2586,14 +2586,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574)
+- [`net.mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574)
 
   @[declare_mqtt_init]
 
   **Call shape [`MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
+  net.mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
   ```
 
   **C implementation:** [core_mqtt.c:4179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4179)
@@ -2606,14 +2606,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434)
+- [`net.mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434)
 
   @[declare_mqtt_initretransmits]
 
   **Call shape [`MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
+  net.mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
   ```
 
   **C implementation:** [core_mqtt.c:4313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4313)
@@ -2626,14 +2626,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How publish-subscribe messaging connects devices through topics](../read.html?doc=html/reading/mqtt.en.md&lang=en)
 
-- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462)
+- [`net.mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462)
 
   @[declare_mqtt_initstatefulqos]
 
   **Call shape [`MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
+  net.mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
   ```
 
   **C implementation:** [core_mqtt.c:4242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=en#line-4242)
@@ -2652,14 +2652,14 @@ Settings control subsequent work; a callback connects an event to an application
 
 `pContext` and `packetId` identify a QoS > 0 publication awaiting acknowledgement. CancelCallback removes its pending callback; it does not cancel an already transmitted publication.
 
-- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960)
+- [`net.mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960)
 
   @[declare_mqtt_cancelcallback]
 
   **Call shape [`MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
+  net.mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
   ```
 
   <a id="worked-capi_199a2d89cd1ea87e"></a>
@@ -2668,7 +2668,7 @@ Settings control subsequent work; a callback connects an event to an application
   Call `MQTT_CancelCallback` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
   matched :int (observed = expectedStatus)
   ```
 

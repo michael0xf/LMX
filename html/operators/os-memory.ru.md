@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `os\memory`.
+Группа: `os.memory`.
 
 Размер запрашиваемой памяти и её выравнивание задаются до выделения. Возвращённый блок используют в пределах выделенного диапазона и освобождают тем же механизмом, который его создал. Пулы и отображения добавляют свои правила времени жизни.
 
@@ -42,7 +42,7 @@
 
 SDL_GetNumAllocations вызывается без аргументов и возвращает число ещё не освобождённых выделений SDL.
 
-- [`os\memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5451)
+- [`os.memory\GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5451)
 
   Получите количество невыполненных (неосвобожденных) выделений.
 
@@ -51,7 +51,7 @@ SDL_GetNumAllocations вызывается без аргументов и воз
   **Форма вызова [`SDL_GetNumAllocations`](../../docs/core_catalog/bindings/os.lm2#L5451):**
 
   ```lm2
-  os\memory\sdl\GetNumAllocations()
+  os.memory\sdl\GetNumAllocations()
   ```
 
   <a id="worked-capi_900cb5182f3b5292"></a>
@@ -60,7 +60,7 @@ SDL_GetNumAllocations вызывается без аргументов и воз
   Сравним результат `GetNumAllocations` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := os\memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
+  int: measured := os.memory\sdl\GetNumAllocations(), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -84,14 +84,14 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4026)
+- [`os.memory\mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4026)
 
   Удалить mmap'ed.
 
   **Форма вызова [`apr_mmap_delete`](../../docs/core_catalog/bindings/os.lm2#L4026):**
 
   ```lm2
-  os\memory\apr\mmap_delete(input_mm)
+  os.memory\apr\mmap_delete(input_mm)
   ```
 
   **Реализация C — варианты исходников:** [unix/mmap.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-167) · [win32/mmap.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-156)
@@ -104,14 +104,14 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4114)
+- [`os.memory\shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4114)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу.
 
   **Форма вызова [`apr_shm_delete`](../../docs/core_catalog/bindings/os.lm2#L4114):**
 
   ```lm2
-  os\memory\apr\shm_delete(input_m)
+  os.memory\apr\shm_delete(input_m)
   ```
 
   <details>
@@ -145,7 +145,7 @@ SDL_GetNumAllocations вызывается без аргументов и воз
 
 Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвращают служебные расходы в байтах на блок и на пул соответственно.
 
-- [`os\memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5480)
+- [`os.memory\aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5480)
 
   Выделение memory в соответствии с определенным alignment.
 
@@ -154,7 +154,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`SDL_aligned_alloc`](../../docs/core_catalog/bindings/os.lm2#L5480):**
 
   ```lm2
-  os\memory\sdl\aligned_alloc(input_alignment input_size)
+  os.memory\sdl\aligned_alloc(input_alignment input_size)
   ```
 
   <a id="worked-capi_e7412534ed4ce2e3"></a>
@@ -163,7 +163,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   Сохраним адрес, возвращённый `aligned_alloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@os\memory\sdl\SDL_MALLOC_void os\memory\sdl\aligned_alloc(alignment size)
+  address :@os.memory\sdl\SDL_MALLOC_void os.memory\sdl\aligned_alloc(alignment size)
   hasAddress :int (address != 0)
   ```
 
@@ -197,14 +197,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5461)
+- [`os.memory\aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5461)
 
   Свободная memory, выделенная SDL_aligned_alloc().
 
   **Форма вызова [`SDL_aligned_free`](../../docs/core_catalog/bindings/os.lm2#L5461):**
 
   ```lm2
-  os\memory\sdl\aligned_free(input_mem)
+  os.memory\sdl\aligned_free(input_mem)
   ```
 
   <details>
@@ -232,7 +232,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3444)
+- [`os.memory\allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3444)
 
   Получите истинный размер, который будет выделен для данного размера (включая заголовок и alignment).
 
@@ -241,7 +241,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_allocator_align`](../../docs/core_catalog/bindings/os.lm2#L3444):**
 
   ```lm2
-  os\memory\apr\allocator_align(input_allocator input_size)
+  os.memory\apr\allocator_align(input_allocator input_size)
   ```
 
   **Реализация C:** [apr_pools.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-281)
@@ -254,14 +254,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4753)
+- [`os.memory\alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4753)
 
   Это достойное alignment по умолчанию?
 
   **Форма вызова [`gb_alloc_align`](../../docs/core_catalog/bindings/os.lm2#L4753):**
 
   ```lm2
-  os\memory\gb\alloc_align(input_a input_size input_alignment)
+  os.memory\gb\alloc_align(input_a input_size input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:4031](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4031) · [LMX adapter: os.lm2:4744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4744)
@@ -274,12 +274,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4727)
+- [`os.memory\alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4727)
 
   **Форма вызова [`gb_alloc_copy_align`](../../docs/core_catalog/bindings/os.lm2#L4727):**
 
   ```lm2
-  os\memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
+  os.memory\gb\alloc_copy_align(input_a input_src input_size input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:4041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4041) · [LMX adapter: os.lm2:4717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4717)
@@ -292,12 +292,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5033)
+- [`os.memory\pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5033)
 
   **Форма вызова [`gb_pool_init_align`](../../docs/core_catalog/bindings/os.lm2#L5033):**
 
   ```lm2
-  os\memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
+  os.memory\gb\pool_init_align(input_pool input_backing input_num_blocks input_block_size input_block_align)
   ```
 
   **Реализация в заголовке:** [gb.h:5438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5438) · [LMX adapter: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
@@ -310,12 +310,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5630)
+- [`os.memory\tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5630)
 
   **Форма вызова [`tlsf_alloc_overhead`](../../docs/core_catalog/bindings/os.lm2#L5630):**
 
   ```lm2
-  os\memory\tlsf\tlsf_alloc_overhead()
+  os.memory\tlsf\tlsf_alloc_overhead()
   ```
 
   **Реализация C:** [tlsf.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-975)
@@ -328,14 +328,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5647)
+- [`os.memory\tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5647)
 
   * Накладные расходы structure TLSF в данном блоке memory, передаваемые на * tlsf_add_pool, равные накладным расходам свободного блока и * дозорного блока.
 
   **Форма вызова [`tlsf_pool_overhead`](../../docs/core_catalog/bindings/os.lm2#L5647):**
 
   ```lm2
-  os\memory\tlsf\tlsf_pool_overhead()
+  os.memory\tlsf\tlsf_pool_overhead()
   ```
 
   **Реализация C:** [tlsf.c:970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-970)
@@ -362,7 +362,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `a`, `str`, `len` | Str — входная строка. Alloc_str копирует её до NUL; alloc_str_len задаёт длину len в байтах и записывает NUL в result[len]. Поставляемая реализация читает из str len + 1 байт: этот диапазон должен быть доступен. |
 | `data`, `header`, `size` | Служебный заголовок gb относится к участку data. Allocation_header находит его перед data; fill записывает size в header и заполняет маркерами промежуток до data. Эти операции предназначены для блоков соответствующего формата gb. |
 
-- [`os\memory\calloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0457dbc035b5e93)
+- [`os.memory\calloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_c0457dbc035b5e93)
 
   Выделите array, инициализированный нулем.
 
@@ -399,7 +399,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5491)
+- [`os.memory\malloc`](../../docs/core_catalog/bindings/os.lm2#L5491)
 
   Выделить неинициализированную memory.
 
@@ -408,7 +408,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`SDL_malloc`](../../docs/core_catalog/bindings/os.lm2#L5491):**
 
   ```lm2
-  os\memory\sdl\malloc(input_size)
+  os.memory\sdl\malloc(input_size)
   ```
 
   <a id="worked-capi_6b7924152eee87ab"></a>
@@ -417,7 +417,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   Сохраним адрес, возвращённый `malloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@os\memory\sdl\SDL_MALLOC_void os\memory\sdl\malloc(size)
+  address :@os.memory\sdl\SDL_MALLOC_void os.memory\sdl\malloc(size)
   hasAddress :int (address != 0)
   ```
 
@@ -453,7 +453,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\realloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08b6082efee87b15)
+- [`os.memory\realloc`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_08b6082efee87b15)
 
   Измените размер выделенной memory.
 
@@ -497,7 +497,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3519)
+- [`os.memory\palloc`](../../docs/core_catalog/bindings/os.lm2#L3519)
 
   Выделить блок memory из пула
 
@@ -506,7 +506,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_palloc`](../../docs/core_catalog/bindings/os.lm2#L3519):**
 
   ```lm2
-  os\memory\apr\palloc(input_p input_size)
+  os.memory\apr\palloc(input_p input_size)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-810) · [apr_pools.c:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2898)
@@ -519,7 +519,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3543)
+- [`os.memory\palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3543)
 
   Отладочная версия apr_palloc
 
@@ -528,7 +528,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_palloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3543):**
 
   ```lm2
-  os\memory\apr\palloc_debug(input_p input_size input_file_line)
+  os.memory\apr\palloc_debug(input_p input_size input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1793) · [apr_pools.c:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2844)
@@ -541,7 +541,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3527)
+- [`os.memory\pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3527)
 
   Выделите блок memory из пула и установите для всей memory значение 0.
 
@@ -550,7 +550,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pcalloc`](../../docs/core_catalog/bindings/os.lm2#L3527):**
 
   ```lm2
-  os\memory\apr\pcalloc(input_p input_size)
+  os.memory\apr\pcalloc(input_p input_size)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-904) · [apr_pools.c:2906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2906)
@@ -563,7 +563,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3552)
+- [`os.memory\pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3552)
 
   Отладочная версия apr_pcalloc
 
@@ -572,7 +572,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pcalloc_debug`](../../docs/core_catalog/bindings/os.lm2#L3552):**
 
   ```lm2
-  os\memory\apr\pcalloc_debug(input_p input_size input_file_line)
+  os.memory\apr\pcalloc_debug(input_p input_size input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1809) · [apr_pools.c:2850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2850)
@@ -585,14 +585,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4405)
+- [`os.memory\rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4405)
 
   Выделите memory из блока перемещаемой memory и инициализируйте ее нулем.
 
   **Форма вызова [`apr_rmm_calloc`](../../docs/core_catalog/bindings/os.lm2#L4405):**
 
   ```lm2
-  os\memory\apr_util\rmm_calloc(input_rmm input_reqsize)
+  os.memory\apr_util\rmm_calloc(input_rmm input_reqsize)
   ```
 
   **Реализация C:** [apr_rmm.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-330)
@@ -605,14 +605,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4412)
+- [`os.memory\rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4412)
 
   Выделить memory из блока перемещаемой memory.
 
   **Форма вызова [`apr_rmm_malloc`](../../docs/core_catalog/bindings/os.lm2#L4412):**
 
   ```lm2
-  os\memory\apr_util\rmm_malloc(input_rmm input_reqsize)
+  os.memory\apr_util\rmm_malloc(input_rmm input_reqsize)
   ```
 
   **Реализация C:** [apr_rmm.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-307)
@@ -625,14 +625,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4440)
+- [`os.memory\rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4440)
 
   Перераспределить memory из блока перемещаемой memory.
 
   **Форма вызова [`apr_rmm_realloc`](../../docs/core_catalog/bindings/os.lm2#L4440):**
 
   ```lm2
-  os\memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
+  os.memory\apr_util\rmm_realloc(input_rmm input_entity input_reqsize)
   ```
 
   **Реализация C:** [apr_rmm.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-354)
@@ -645,12 +645,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4739)
+- [`os.memory\alloc`](../../docs/core_catalog/bindings/os.lm2#L4739)
 
   **Форма вызова [`gb_alloc`](../../docs/core_catalog/bindings/os.lm2#L4739):**
 
   ```lm2
-  os\memory\gb\alloc(input_a input_size)
+  os.memory\gb\alloc(input_a input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:4032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4032) · [LMX adapter: os.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4732)
@@ -663,14 +663,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4712)
+- [`os.memory\alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4712)
 
   Для gb_resize необходимо ли использовать old_size или только new_size?
 
   **Форма вызова [`gb_alloc_copy`](../../docs/core_catalog/bindings/os.lm2#L4712):**
 
   ```lm2
-  os\memory\gb\alloc_copy(input_a input_src input_size)
+  os.memory\gb\alloc_copy(input_a input_src input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:4038](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4038) · [LMX adapter: os.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4702)
@@ -683,12 +683,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4683)
+- [`os.memory\alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4683)
 
   **Форма вызова [`gb_alloc_str`](../../docs/core_catalog/bindings/os.lm2#L4683):**
 
   ```lm2
-  os\memory\gb\alloc_str(input_a input_str)
+  os.memory\gb\alloc_str(input_a input_str)
   ```
 
   **Реализация в заголовке:** [gb.h:4045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4045) · [LMX adapter: os.lm2:4676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4676)
@@ -701,12 +701,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4697)
+- [`os.memory\alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4697)
 
   **Форма вызова [`gb_alloc_str_len`](../../docs/core_catalog/bindings/os.lm2#L4697):**
 
   ```lm2
-  os\memory\gb\alloc_str_len(input_a input_str input_len)
+  os.memory\gb\alloc_str_len(input_a input_str input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:4049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4049) · [LMX adapter: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
@@ -719,12 +719,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5054)
+- [`os.memory\allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5054)
 
   **Форма вызова [`gb_allocation_header`](../../docs/core_catalog/bindings/os.lm2#L5054):**
 
   ```lm2
-  os\memory\gb\allocation_header(input_data)
+  os.memory\gb\allocation_header(input_data)
   ```
 
   **Реализация в заголовке:** [gb.h:5530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5530) · [LMX adapter: os.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5049)
@@ -737,12 +737,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4922)
+- [`os.memory\allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4922)
 
   **Форма вызова [`gb_allocation_header_fill`](../../docs/core_catalog/bindings/os.lm2#L4922):**
 
   ```lm2
-  os\memory\gb\allocation_header_fill(input_header input_data input_size)
+  os.memory\gb\allocation_header_fill(input_header input_data input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5538) · [LMX adapter: os.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4914)
@@ -755,12 +755,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4612)
+- [`os.memory\lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4612)
 
   **Форма вызова [`lmx_ea_calloc`](../../docs/core_catalog/bindings/os.lm2#L4612):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_calloc(input_count input_size)
+  os.memory\ea_libc\lmx_ea_calloc(input_count input_size)
   ```
 
   **Реализация C:** [calloc.c:11 (calloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstdlib%2Fcalloc.c&lang=ru#line-11)
@@ -785,14 +785,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 | `arena` | Gb_arena_free освобождает память арены через сохранённое backing-средство, если оно задано; внешняя память арены не получает такого владельца автоматически. |
 | `fl`, `start`, `size` | Gb_free_list_init инициализирует свободный список fl на внешней памяти start длиной size байтов. |
 
-- [`os\memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5467)
+- [`os.memory\sdl\free`](../../docs/core_catalog/bindings/os.lm2#L5467)
 
   Освободить выделенную memory.
 
   **Форма вызова [`SDL_free`](../../docs/core_catalog/bindings/os.lm2#L5467):**
 
   ```lm2
-  os\memory\sdl\free(input_mem)
+  os.memory\sdl\free(input_mem)
   ```
 
   <a id="worked-capi_55a93018638c32ca"></a>
@@ -802,7 +802,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   ```lm2
   if: releasePending
-      os\memory\sdl\free(mem)
+      os.memory\sdl\free(mem)
       releasePending := 0
   ```
 
@@ -835,14 +835,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4379)
+- [`os.memory\rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4379)
 
   Бесплатное распределение возвращается apr_rmm_malloc или apr_rmm_calloc.
 
   **Форма вызова [`apr_rmm_free`](../../docs/core_catalog/bindings/os.lm2#L4379):**
 
   ```lm2
-  os\memory\apr_util\rmm_free(input_rmm input_entity)
+  os.memory\apr_util\rmm_free(input_rmm input_entity)
   ```
 
   **Реализация C:** [apr_rmm.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-386)
@@ -855,12 +855,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5078)
+- [`os.memory\arena_free`](../../docs/core_catalog/bindings/os.lm2#L5078)
 
   **Форма вызова [`gb_arena_free`](../../docs/core_catalog/bindings/os.lm2#L5078):**
 
   ```lm2
-  os\memory\gb\arena_free(input_arena)
+  os.memory\gb\arena_free(input_arena)
   ```
 
   **Реализация в заголовке:** [gb.h:5328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5328) · [LMX adapter: os.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5069)
@@ -873,12 +873,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\free`](../../docs/core_catalog/bindings/os.lm2#L4764)
+- [`os.memory\free`](../../docs/core_catalog/bindings/os.lm2#L4764)
 
   **Форма вызова [`gb_free`](../../docs/core_catalog/bindings/os.lm2#L4764):**
 
   ```lm2
-  os\memory\gb\free(input_a input_ptr)
+  os.memory\gb\free(input_a input_ptr)
   ```
 
   **Реализация в заголовке:** [gb.h:4033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4033) · [LMX adapter: os.lm2:4758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4758)
@@ -891,12 +891,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4637)
+- [`os.memory\free_all`](../../docs/core_catalog/bindings/os.lm2#L4637)
 
   **Форма вызова [`gb_free_all`](../../docs/core_catalog/bindings/os.lm2#L4637):**
 
   ```lm2
-  os\memory\gb\free_all(input_a)
+  os.memory\gb\free_all(input_a)
   ```
 
   **Реализация в заголовке:** [gb.h:4034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4034) · [LMX adapter: os.lm2:4633](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4633)
@@ -909,12 +909,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5004)
+- [`os.memory\free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5004)
 
   **Форма вызова [`gb_free_list_init`](../../docs/core_catalog/bindings/os.lm2#L5004):**
 
   ```lm2
-  os\memory\gb\free_list_init(input_fl input_start input_size)
+  os.memory\gb\free_list_init(input_fl input_start input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5553) · [LMX adapter: os.lm2:4996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4996)
@@ -950,14 +950,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Методы initialize/terminate/cleanup_for_exec APR и gb_heap_allocator вызываются без аргументов. Очистка пула может вызывать зарегистрированные обработчики.
 
-- [`os\memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3456)
+- [`os.memory\allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3456)
 
   Выделить блок памяти из allocator
 
   **Форма вызова [`apr_allocator_alloc`](../../docs/core_catalog/bindings/os.lm2#L3456):**
 
   ```lm2
-  os\memory\apr\allocator_alloc(input_allocator input_size)
+  os.memory\apr\allocator_alloc(input_allocator input_size)
   ```
 
   **Реализация C:** [apr_pools.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-497)
@@ -970,14 +970,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4161)
+- [`os.memory\allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4161)
 
   Создать новый allocator
 
   **Форма вызова [`apr_allocator_create`](../../docs/core_catalog/bindings/os.lm2#L4161):**
 
   ```lm2
-  os\memory\apr\allocator_create(input_allocator)
+  os.memory\apr\allocator_create(input_allocator)
   ```
 
   **Реализация C:** [apr_pools.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-181)
@@ -990,14 +990,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4015)
+- [`os.memory\allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4015)
 
   Уничтожение allocator. Любые мемноды, не возвращенные allocator до уничтожения, будут _not_ как free()d.
 
   **Форма вызова [`apr_allocator_destroy`](../../docs/core_catalog/bindings/os.lm2#L4015):**
 
   ```lm2
-  os\memory\apr\allocator_destroy(input_allocator)
+  os.memory\apr\allocator_destroy(input_allocator)
   ```
 
   **Реализация C:** [apr_pools.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-198)
@@ -1010,14 +1010,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3480)
+- [`os.memory\allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3480)
 
   Освободите список блоков памяти, вернув их allocator. Список обычно завершается мемнодом со следующим field, установленным в NULL.
 
   **Форма вызова [`apr_allocator_free`](../../docs/core_catalog/bindings/os.lm2#L3480):**
 
   ```lm2
-  os\memory\apr\allocator_free(input_allocator input_memnode)
+  os.memory\apr\allocator_free(input_allocator input_memnode)
   ```
 
   **Реализация C:** [apr_pools.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-503)
@@ -1030,14 +1030,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3467)
+- [`os.memory\allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3467)
 
   Установите текущий порог, при котором allocator должен начать возвращать блоки в систему.
 
   **Форма вызова [`apr_allocator_max_free_set`](../../docs/core_catalog/bindings/os.lm2#L3467):**
 
   ```lm2
-  os\memory\apr\allocator_max_free_set(input_allocator input_size)
+  os.memory\apr\allocator_max_free_set(input_allocator input_size)
   ```
 
   **Реализация C:** [apr_pools.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-244)
@@ -1050,14 +1050,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4006)
+- [`os.memory\allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4006)
 
   Получить mutex, установленный в данный момент для allocator.
 
   **Форма вызова [`apr_allocator_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L4006):**
 
   ```lm2
-  os\memory\apr\allocator_mutex_get(input_allocator)
+  os.memory\apr\allocator_mutex_get(input_allocator)
   ```
 
   **Реализация C:** [apr_pools.c:226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-226)
@@ -1070,14 +1070,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3505)
+- [`os.memory\allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3505)
 
   Установите mutex для использования allocator
 
   **Форма вызова [`apr_allocator_mutex_set`](../../docs/core_catalog/bindings/os.lm2#L3505):**
 
   ```lm2
-  os\memory\apr\allocator_mutex_set(input_allocator input_mutex)
+  os.memory\apr\allocator_mutex_set(input_allocator input_mutex)
   ```
 
   **Реализация C:** [apr_pools.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-220)
@@ -1090,14 +1090,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`os\memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3996)
+- [`os.memory\allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3996)
 
   Получить текущего владельца allocator
 
   **Форма вызова [`apr_allocator_owner_get`](../../docs/core_catalog/bindings/os.lm2#L3996):**
 
   ```lm2
-  os\memory\apr\allocator_owner_get(input_allocator)
+  os.memory\apr\allocator_owner_get(input_allocator)
   ```
 
   **Реализация C:** [apr_pools.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-239)
@@ -1110,14 +1110,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3493)
+- [`os.memory\allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3493)
 
   XXX: посмотрим, сможем ли мы придумать что-нибудь получше. В настоящее время вы можете сделать пул владельцем, но если пул не использует allocator, он никогда не будет уничтожен.
 
   **Форма вызова [`apr_allocator_owner_set`](../../docs/core_catalog/bindings/os.lm2#L3493):**
 
   ```lm2
-  os\memory\apr\allocator_owner_set(input_allocator input_pool)
+  os.memory\apr\allocator_owner_set(input_allocator input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-233)
@@ -1130,7 +1130,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4090)
+- [`os.memory\pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4090)
 
   Получите function прерывания, связанную с указанным пулом.
 
@@ -1139,7 +1139,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pool_abort_get`](../../docs/core_catalog/bindings/os.lm2#L4090):**
 
   ```lm2
-  os\memory\apr\pool_abort_get(input_pool)
+  os.memory\apr\pool_abort_get(input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:2372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2372)
@@ -1152,14 +1152,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3381)
+- [`os.memory\pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3381)
 
   Установите function, которая будет вызываться при возникновении ошибки выделения. Если программа хочет, чтобы APR завершил работу при ошибке memory allocation, то можно вызвать эту function, чтобы установить используемый callback (для выполнения очистки и последующего выхода). Если эта function не вызывается, то APR вернет ошибку и ожидает, что вызывающая программа обработает ее соответствующим образом.
 
   **Форма вызова [`apr_pool_abort_set`](../../docs/core_catalog/bindings/os.lm2#L3381):**
 
   ```lm2
-  os\memory\apr\pool_abort_set(input_abortfunc input_pool)
+  os.memory\apr\pool_abort_set(input_abortfunc input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2366)
@@ -1172,14 +1172,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4100)
+- [`os.memory\pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4100)
 
   Найдите allocator пула
 
   **Форма вызова [`apr_pool_allocator_get`](../../docs/core_catalog/bindings/os.lm2#L4100):**
 
   ```lm2
-  os\memory\apr\pool_allocator_get(input_pool)
+  os.memory\apr\pool_allocator_get(input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2389)
@@ -1192,14 +1192,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3604)
+- [`os.memory\pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3604)
 
   Замените дочернюю function очистки ранее зарегистрированной очистки.
 
   **Форма вызова [`apr_pool_child_cleanup_set`](../../docs/core_catalog/bindings/os.lm2#L3604):**
 
   ```lm2
-  os\memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
+  os.memory\apr\pool_child_cleanup_set(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
   <details>
@@ -1219,14 +1219,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3967)
+- [`os.memory\pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3967)
 
   Запустите все зарегистрированные дочерние процессы очистки для подготовки к вызову exec() в разветвленном дочернем элементе - закройте файлы и т. д., но *не* очищайте buffer ввода-вывода, *не* ждите подпроцессов и *не* освобождайте memory.
 
   **Форма вызова [`apr_pool_cleanup_for_exec`](../../docs/core_catalog/bindings/os.lm2#L3967):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_for_exec()
+  os.memory\apr\pool_cleanup_for_exec()
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:2692](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2692) · [apr_pools.c:2699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2699)
@@ -1239,14 +1239,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3618)
+- [`os.memory\pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3618)
 
   Удалите ранее зарегистрированную function очистки.
 
   **Форма вызова [`apr_pool_cleanup_kill`](../../docs/core_catalog/bindings/os.lm2#L3618):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
+  os.memory\apr\pool_cleanup_kill(input_p input_data input_cleanup)
   ```
 
   <details>
@@ -1268,14 +1268,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3985)
+- [`os.memory\pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3985)
 
   Пустая function очистки.
 
   **Форма вызова [`apr_pool_cleanup_null`](../../docs/core_catalog/bindings/os.lm2#L3985):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_null(input_data)
+  os.memory\apr\pool_cleanup_null(input_data)
   ```
 
   <details>
@@ -1295,14 +1295,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3635)
+- [`os.memory\pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3635)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
   **Форма вызова [`apr_pool_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3635):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
+  os.memory\apr\pool_cleanup_register(input_p input_data input_plain_cleanup input_child_cleanup)
   ```
 
   **Реализация C:** [apr_pools.c:2504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2504)
@@ -1315,14 +1315,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3689)
+- [`os.memory\pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3689)
 
   Немедленно запустите указанную function очистки и отмените ее регистрацию.
 
   **Форма вызова [`apr_pool_cleanup_run`](../../docs/core_catalog/bindings/os.lm2#L3689):**
 
   ```lm2
-  os\memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
+  os.memory\apr\pool_cleanup_run(input_p input_data input_cleanup)
   ```
 
   <details>
@@ -1342,14 +1342,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4061)
+- [`os.memory\pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4061)
 
   Очистите всю memory в пуле и запустите все очистки. Это также уничтожает все подпулы. На самом деле это не освобождает memory, а просто позволяет пулу повторно использовать эту memory для следующего выделения.
 
   **Форма вызова [`apr_pool_clear`](../../docs/core_catalog/bindings/os.lm2#L4061):**
 
   ```lm2
-  os\memory\apr\pool_clear(input_p)
+  os.memory\apr\pool_clear(input_p)
   ```
 
   <details>
@@ -1369,14 +1369,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3567)
+- [`os.memory\pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3567)
 
   Отладочная версия apr_pool_clear. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_clear в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_clear в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_clear напрямую.
 
   **Форма вызова [`apr_pool_clear_debug`](../../docs/core_catalog/bindings/os.lm2#L3567):**
 
   ```lm2
-  os\memory\apr\pool_clear_debug(input_p input_file_line)
+  os.memory\apr\pool_clear_debug(input_p input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1893) · [apr_pools.c:2856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2856)
@@ -1389,14 +1389,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3828)
+- [`os.memory\pool_create`](../../docs/core_catalog/bindings/os.lm2#L3828)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
   **Форма вызова [`apr_pool_create`](../../docs/core_catalog/bindings/os.lm2#L3828):**
 
   ```lm2
-  os\memory\apr\pool_create(input_newpool input_parent)
+  os.memory\apr\pool_create(input_newpool input_parent)
   ```
 
   Источник: [apr_pools.h:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-301) · [LMX adapter: os.lm2:3817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3817) · [apr_pools.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-314) · [LMX adapter: os.lm2:3817](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-3817)
@@ -1407,14 +1407,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4172)
+- [`os.memory\pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4172)
 
   Создайте новый неуправляемый пул.
 
   **Форма вызова [`apr_pool_create_core`](../../docs/core_catalog/bindings/os.lm2#L4172):**
 
   ```lm2
-  os\memory\apr\pool_create_core(input_newpool)
+  os.memory\apr\pool_create_core(input_newpool)
   ```
 
   Источник: [apr_pools.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-327) · [LMX adapter: os.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4166) · [apr_pools.h:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-332) · [LMX adapter: os.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4166)
@@ -1425,14 +1425,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3772)
+- [`os.memory\pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3772)
 
   Создайте новый пул.
 
   **Форма вызова [`apr_pool_create_core_ex`](../../docs/core_catalog/bindings/os.lm2#L3772):**
 
   ```lm2
-  os\memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
+  os.memory\apr\pool_create_core_ex(input_newpool input_abort_fn input_allocator)
   ```
 
   <details>
@@ -1452,14 +1452,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3800)
+- [`os.memory\pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3800)
 
   Отладочная версия apr_pool_create_core_ex.
 
   **Форма вызова [`apr_pool_create_core_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3800):**
 
   ```lm2
-  os\memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
+  os.memory\apr\pool_create_core_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
 
   <details>
@@ -1479,14 +1479,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3871)
+- [`os.memory\pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3871)
 
   Создайте новый пул. Эта function является thread-safe в том смысле, что несколько thread могут безопасно создавать подпулы одного и того же родительского пула одновременно. Аналогично, подпул может быть создан одним thread в то время, когда другой thread обращается к родительскому пулу.
 
   **Форма вызова [`apr_pool_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3871):**
 
   ```lm2
-  os\memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
+  os.memory\apr\pool_create_ex(input_newpool input_parent input_abort_fn input_allocator)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1039) · [apr_pools.c:2933](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2933)
@@ -1499,14 +1499,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850)
+- [`os.memory\pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850)
 
   Отладочная версия apr_pool_create_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_ex_debug напрямую.
 
   **Форма вызова [`apr_pool_create_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3850):**
 
   ```lm2
-  os\memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
+  os.memory\apr\pool_create_ex_debug(input_newpool input_parent input_abort_fn input_allocator input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1994) · [apr_pools.c:2868](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2868)
@@ -1519,12 +1519,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4177)
+- [`os.memory\pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4177)
 
   **Форма вызова [`apr_pool_create_unmanaged`](../../docs/core_catalog/bindings/os.lm2#L4177):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged(input_newpool)
+  os.memory\apr\pool_create_unmanaged(input_newpool)
   ```
 
   Источник: [apr_pools.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_pools.h&lang=ru#line-333) · [LMX adapter: os.lm2:4166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4166)
@@ -1535,14 +1535,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3783)
+- [`os.memory\pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3783)
 
   Создайте новый неуправляемый пул. Неуправляемый пул — это специальный пул без родительского элемента; он не будет уничтожен при apr_terminate. Его необходимо явно уничтожить, вызвав apr_pool_destroy, чтобы предотвратить утечку memory. Использование этой function не рекомендуется, подумайте дважды, действительно ли она вам нужна.
 
   **Форма вызова [`apr_pool_create_unmanaged_ex`](../../docs/core_catalog/bindings/os.lm2#L3783):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
+  os.memory\apr\pool_create_unmanaged_ex(input_newpool input_abort_fn input_allocator)
   ```
 
   <details>
@@ -1562,14 +1562,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3812)
+- [`os.memory\pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3812)
 
   Отладочная версия apr_pool_create_unmanaged_ex. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_create_unmanaged_ex в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_create_core_ex в оболочке, доверьтесь макросу и не вызывайте apr_pool_create_core_ex_debug напрямую.
 
   **Форма вызова [`apr_pool_create_unmanaged_ex_debug`](../../docs/core_catalog/bindings/os.lm2#L3812):**
 
   ```lm2
-  os\memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
+  os.memory\apr\pool_create_unmanaged_ex_debug(input_newpool input_abort_fn input_allocator input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:2095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2095) · [apr_pools.c:2885](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2885)
@@ -1582,14 +1582,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4068)
+- [`os.memory\pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4068)
 
   Уничтожьте бассейн. Это действие аналогично apr_pool_clear(), а затем освобождает всю memory. Это действительно освободит memory
 
   **Форма вызова [`apr_pool_destroy`](../../docs/core_catalog/bindings/os.lm2#L4068):**
 
   ```lm2
-  os\memory\apr\pool_destroy(input_p)
+  os.memory\apr\pool_destroy(input_p)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-972) · [apr_pools.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2922)
@@ -1602,14 +1602,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3577)
+- [`os.memory\pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3577)
 
   Отладочная версия apr_pool_destroy. Доступно только в том случае, если определен APR_POOL_DEBUG. Вызовите это напрямую, если у вас есть вызовы apr_pool_destroy в function-оболочке и вы хотите переопределить argument file_line, чтобы отразить вызывающую сторону вашей function-оболочки. Если у вас нет apr_pool_destroy в оболочке, доверьтесь макросу и не вызывайте apr_pool_destroy_debug напрямую.
 
   **Форма вызова [`apr_pool_destroy_debug`](../../docs/core_catalog/bindings/os.lm2#L3577):**
 
   ```lm2
-  os\memory\apr\pool_destroy_debug(input_p input_file_line)
+  os.memory\apr\pool_destroy_debug(input_p input_file_line)
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:1955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1955) · [apr_pools.c:2862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2862)
@@ -1622,7 +1622,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3366)
+- [`os.memory\pool_find`](../../docs/core_catalog/bindings/os.lm2#L3366)
 
   Найдите пул из чего-то выделенного в нем.
 
@@ -1631,7 +1631,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pool_find`](../../docs/core_catalog/bindings/os.lm2#L3366):**
 
   ```lm2
-  os\memory\apr\pool_find(input_mem)
+  os.memory\apr\pool_find(input_mem)
   ```
 
   **Реализация C:** [apr_pools.c:2277](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2277)
@@ -1644,14 +1644,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3958)
+- [`os.memory\pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3958)
 
   Настройте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_initialize.
 
   **Форма вызова [`apr_pool_initialize`](../../docs/core_catalog/bindings/os.lm2#L3958):**
 
   ```lm2
-  os\memory\apr\pool_initialize()
+  os.memory\apr\pool_initialize()
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-648) · [apr_pools.c:1652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1652)
@@ -1664,7 +1664,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4041)
+- [`os.memory\pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4041)
 
   Определите, является ли пул a предком пула b. при компиляции с APR_POOL_DEBUG эта function также вернет true, если A является пулом, для которого вызывающая сторона (с использованием apr_pool_join) гарантировала, что lifetime будет не меньше, чем у некоторого предка пула B.
 
@@ -1673,7 +1673,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pool_is_ancestor`](../../docs/core_catalog/bindings/os.lm2#L4041):**
 
   ```lm2
-  os\memory\apr\pool_is_ancestor(input_a input_b)
+  os.memory\apr\pool_is_ancestor(input_a input_b)
   ```
 
   **Реализация C:** [apr_pools.c:2397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2397)
@@ -1686,14 +1686,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4051)
+- [`os.memory\pool_join`](../../docs/core_catalog/bindings/os.lm2#L4051)
 
   Гарантируйте, что подпул имеет то же lifetime, что и родительский.
 
   **Форма вызова [`apr_pool_join`](../../docs/core_catalog/bindings/os.lm2#L4051):**
 
   ```lm2
-  os\memory\apr\pool_join(input_p input_sub)
+  os.memory\apr\pool_join(input_p input_sub)
   ```
 
   **Реализация C:** [apr_pools.c:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2244)
@@ -1706,14 +1706,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3674)
+- [`os.memory\pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3674)
 
   Заблокировать пул
 
   **Форма вызова [`apr_pool_lock`](../../docs/core_catalog/bindings/os.lm2#L3674):**
 
   ```lm2
-  os\memory\apr\pool_lock(input_pool input_flag)
+  os.memory\apr\pool_lock(input_pool input_flag)
   ```
 
   **Реализация C:** [apr_pools.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2321)
@@ -1726,7 +1726,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3663)
+- [`os.memory\pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3663)
 
   Сообщить о количестве byte, находящихся в настоящее время в пуле
 
@@ -1735,7 +1735,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pool_num_bytes`](../../docs/core_catalog/bindings/os.lm2#L3663):**
 
   ```lm2
-  os\memory\apr\pool_num_bytes(input_p input_recurse)
+  os.memory\apr\pool_num_bytes(input_p input_recurse)
   ```
 
   <a id="worked-capi_75531af439b99605"></a>
@@ -1745,11 +1745,11 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   ```lm2
   ReadPoolNumBytes:
-      p :@os\memory\apr\apr_pool_t
+      p :@os.memory\apr\apr_pool_t
       recurse :int
-      return: os\memory\apr\apr_size_t
+      return: os.memory\apr\apr_size_t
       run:
-          return: os\memory\apr\pool_num_bytes(p recurse)
+          return: os.memory\apr\pool_num_bytes(p recurse)
   ```
 
   При вызове `run` получим значение типа `apr_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1764,7 +1764,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4079)
+- [`os.memory\pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4079)
 
   Получить родительский пул указанного пула.
 
@@ -1773,7 +1773,7 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
   **Форма вызова [`apr_pool_parent_get`](../../docs/core_catalog/bindings/os.lm2#L4079):**
 
   ```lm2
-  os\memory\apr\pool_parent_get(input_pool)
+  os.memory\apr\pool_parent_get(input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:2377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2377)
@@ -1786,14 +1786,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3649)
+- [`os.memory\pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3649)
 
   Зарегистрируйте function, которая будет вызываться при очистке или уничтожении пула.
 
   **Форма вызова [`apr_pool_pre_cleanup_register`](../../docs/core_catalog/bindings/os.lm2#L3649):**
 
   ```lm2
-  os\memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
+  os.memory\apr\pool_pre_cleanup_register(input_p input_data input_plain_cleanup)
   ```
 
   <details>
@@ -1813,14 +1813,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3588)
+- [`os.memory\pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3588)
 
   Пометить пул (дать ему имя)
 
   **Форма вызова [`apr_pool_tag`](../../docs/core_catalog/bindings/os.lm2#L3588):**
 
   ```lm2
-  os\memory\apr\pool_tag(input_pool input_tag)
+  os.memory\apr\pool_tag(input_pool input_tag)
   ```
 
   **Реализация C:** [apr_pools.c:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2420)
@@ -1833,14 +1833,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3974)
+- [`os.memory\pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3974)
 
   Уничтожьте все внутренние structure, необходимые для использования пулов. Программам не нужно вызывать это напрямую. APR автоматически вызовет это из apr_terminate.
 
   **Форма вызова [`apr_pool_terminate`](../../docs/core_catalog/bindings/os.lm2#L3974):**
 
   ```lm2
-  os\memory\apr\pool_terminate()
+  os.memory\apr\pool_terminate()
   ```
 
   **Реализация C — варианты исходников:** [apr_pools.c:711](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-711) · [apr_pools.c:1733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-1733)
@@ -1853,14 +1853,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3704)
+- [`os.memory\pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3704)
 
   Верните данные, связанные с текущим пулом.
 
   **Форма вызова [`apr_pool_userdata_get`](../../docs/core_catalog/bindings/os.lm2#L3704):**
 
   ```lm2
-  os\memory\apr\pool_userdata_get(input_data input_key input_pool)
+  os.memory\apr\pool_userdata_get(input_data input_key input_pool)
   ```
 
   **Реализация C:** [apr_pools.c:2475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmemory%2Funix%2Fapr_pools.c&lang=ru#line-2475)
@@ -1873,14 +1873,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3413)
+- [`os.memory\pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3413)
 
   Установите данные, связанные с текущим пулом
 
   **Форма вызова [`apr_pool_userdata_set`](../../docs/core_catalog/bindings/os.lm2#L3413):**
 
   ```lm2
-  os\memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
+  os.memory\apr\pool_userdata_set(input_data input_key input_cleanup input_pool)
   ```
 
   <details>
@@ -1903,14 +1903,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3430)
+- [`os.memory\pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3430)
 
   Установите данные, связанные с текущим пулом
 
   **Форма вызова [`apr_pool_userdata_setn`](../../docs/core_catalog/bindings/os.lm2#L3430):**
 
   ```lm2
-  os\memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
+  os.memory\apr\pool_userdata_setn(input_data input_key input_cleanup input_pool)
   ```
 
   <details>
@@ -1935,14 +1935,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5065)
+- [`os.memory\arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5065)
 
   type распределения: alloc, free_all, изменение размера.
 
   **Форма вызова [`gb_arena_allocator`](../../docs/core_catalog/bindings/os.lm2#L5065):**
 
   ```lm2
-  os\memory\gb\arena_allocator(input_arena)
+  os.memory\gb\arena_allocator(input_arena)
   ```
 
   **Реализация в заголовке:** [gb.h:5361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5361) · [LMX adapter: os.lm2:5059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5059)
@@ -1955,12 +1955,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4837)
+- [`os.memory\arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4837)
 
   **Форма вызова [`gb_arena_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4837):**
 
   ```lm2
-  os\memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.memory\gb\arena_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Источник: [gb.h:1178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1178) · [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
@@ -1971,12 +1971,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4935)
+- [`os.memory\arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4935)
 
   **Форма вызова [`gb_arena_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4935):**
 
   ```lm2
-  os\memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
+  os.memory\gb\arena_init_from_allocator(input_arena input_backing input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5317) · [LMX adapter: os.lm2:4927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4927)
@@ -1989,14 +1989,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5089)
+- [`os.memory\free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5089)
 
   type распределения: выделить, бесплатно, free_all, изменить размер.
 
   **Форма вызова [`gb_free_list_allocator`](../../docs/core_catalog/bindings/os.lm2#L5089):**
 
   ```lm2
-  os\memory\gb\free_list_allocator(input_fl)
+  os.memory\gb\free_list_allocator(input_fl)
   ```
 
   **Реализация в заголовке:** [gb.h:5571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5571) · [LMX adapter: os.lm2:5083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5083)
@@ -2009,12 +2009,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4848)
+- [`os.memory\free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4848)
 
   **Форма вызова [`gb_free_list_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4848):**
 
   ```lm2
-  os\memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.memory\gb\free_list_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Источник: [gb.h:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1268) · [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
@@ -2025,12 +2025,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4991)
+- [`os.memory\free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4991)
 
   **Форма вызова [`gb_free_list_init_from_allocator`](../../docs/core_catalog/bindings/os.lm2#L4991):**
 
   ```lm2
-  os\memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
+  os.memory\gb\free_list_init_from_allocator(input_fl input_backing input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5564) · [LMX adapter: os.lm2:4983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4983)
@@ -2043,14 +2043,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5044)
+- [`os.memory\heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5044)
 
   Возможно, вы используете специальную систему распределения heap, которая не зависит от malloc/free. Базируйте ее на TCMalloc или чем-то еще? Или что-то совершенно индивидуальное?
 
   **Форма вызова [`gb_heap_allocator`](../../docs/core_catalog/bindings/os.lm2#L5044):**
 
   ```lm2
-  os\memory\gb\heap_allocator()
+  os.memory\gb\heap_allocator()
   ```
 
   **Реализация в заголовке:** [gb.h:4878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4878) · [LMX adapter: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
@@ -2063,12 +2063,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4859)
+- [`os.memory\heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4859)
 
   **Форма вызова [`gb_heap_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4859):**
 
   ```lm2
-  os\memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.memory\gb\heap_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Источник: [gb.h:1145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1145) · [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
@@ -2079,14 +2079,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5100)
+- [`os.memory\pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5100)
 
   type распределения: распределять, бесплатно
 
   **Форма вызова [`gb_pool_allocator`](../../docs/core_catalog/bindings/os.lm2#L5100):**
 
   ```lm2
-  os\memory\gb\pool_allocator(input_pool)
+  os.memory\gb\pool_allocator(input_pool)
   ```
 
   **Реализация в заголовке:** [gb.h:5476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5476) · [LMX adapter: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
@@ -2099,12 +2099,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4870)
+- [`os.memory\pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4870)
 
   **Форма вызова [`gb_pool_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L4870):**
 
   ```lm2
-  os\memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.memory\gb\pool_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Источник: [gb.h:1216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1216) · [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
@@ -2115,12 +2115,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5108)
+- [`os.memory\pool_free`](../../docs/core_catalog/bindings/os.lm2#L5108)
 
   **Форма вызова [`gb_pool_free`](../../docs/core_catalog/bindings/os.lm2#L5108):**
 
   ```lm2
-  os\memory\gb\pool_free(input_pool)
+  os.memory\gb\pool_free(input_pool)
   ```
 
   **Реализация в заголовке:** [gb.h:5469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5469) · [LMX adapter: os.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5104)
@@ -2133,12 +2133,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5018)
+- [`os.memory\pool_init`](../../docs/core_catalog/bindings/os.lm2#L5018)
 
   **Форма вызова [`gb_pool_init`](../../docs/core_catalog/bindings/os.lm2#L5018):**
 
   ```lm2
-  os\memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
+  os.memory\gb\pool_init(input_pool input_backing input_num_blocks input_block_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5434) · [LMX adapter: os.lm2:5009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5009)
@@ -2151,14 +2151,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5573)
+- [`os.memory\tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5573)
 
   Добавить/удалить пулы memory.
 
   **Форма вызова [`tlsf_add_pool`](../../docs/core_catalog/bindings/os.lm2#L5573):**
 
   ```lm2
-  os\memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
+  os.memory\tlsf\tlsf_add_pool(input_tlsf input_mem input_bytes)
   ```
 
   **Реализация C:** [tlsf.c:980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-980)
@@ -2171,12 +2171,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5663)
+- [`os.memory\tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5663)
 
   **Форма вызова [`tlsf_check_pool`](../../docs/core_catalog/bindings/os.lm2#L5663):**
 
   ```lm2
-  os\memory\tlsf\tlsf_check_pool(input_pool)
+  os.memory\tlsf\tlsf_check_pool(input_pool)
   ```
 
   **Реализация C:** [tlsf.c:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-932)
@@ -2189,12 +2189,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5536)
+- [`os.memory\tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5536)
 
   **Форма вызова [`tlsf_create_with_pool`](../../docs/core_catalog/bindings/os.lm2#L5536):**
 
   ```lm2
-  os\memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
+  os.memory\tlsf\tlsf_create_with_pool(input_mem input_bytes)
   ```
 
   **Реализация C:** [tlsf.c:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1097)
@@ -2221,17 +2221,17 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
       run:
           storage :@ Standard\malloc(8192)
           Standard\assert(storage != 0)
-          pool :os\memory\tlsf\tlsf_t os\memory\tlsf\tlsf_create_with_pool(storage 8192)
+          pool :os.memory\tlsf\tlsf_t os.memory\tlsf\tlsf_create_with_pool(storage 8192)
           Standard\assert(pool != 0)
-          text :@char os\memory\tlsf\tlsf_malloc(pool 16)
+          text :@char os.memory\tlsf\tlsf_malloc(pool 16)
           Standard\assert(text != 0)
           Standard\memcpy(text "saved message" 14)
-          larger :@char os\memory\tlsf\tlsf_realloc(pool text 128)
+          larger :@char os.memory\tlsf\tlsf_realloc(pool text 128)
           Standard\assert(larger != 0 && Standard\strcmp(larger "saved message") = 0)
-          Standard\assert(os\memory\tlsf\tlsf_block_size(larger) >= 128)
-          os\memory\tlsf\tlsf_free(pool larger)
-          Standard\assert(os\memory\tlsf\tlsf_check(pool) = 0)
-          os\memory\tlsf\tlsf_destroy(pool)
+          Standard\assert(os.memory\tlsf\tlsf_block_size(larger) >= 128)
+          os.memory\tlsf\tlsf_free(pool larger)
+          Standard\assert(os.memory\tlsf\tlsf_check(pool) = 0)
+          os.memory\tlsf\tlsf_destroy(pool)
           Standard\free(storage)
           Standard\puts("TLSF: message preserved after growth")
           return: 0
@@ -2241,12 +2241,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_tlsf_resize.lm3&lang=ru&ref=main#line-1)
 
-- [`os\memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5558)
+- [`os.memory\tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5558)
 
   **Форма вызова [`tlsf_free`](../../docs/core_catalog/bindings/os.lm2#L5558):**
 
   ```lm2
-  os\memory\tlsf\tlsf_free(input_tlsf input_ptr)
+  os.memory\tlsf\tlsf_free(input_tlsf input_ptr)
   ```
 
   **Реализация C:** [tlsf.c:1180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1180)
@@ -2259,12 +2259,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5704)
+- [`os.memory\tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5704)
 
   **Форма вызова [`tlsf_get_pool`](../../docs/core_catalog/bindings/os.lm2#L5704):**
 
   ```lm2
-  os\memory\tlsf\tlsf_get_pool(input_tlsf)
+  os.memory\tlsf\tlsf_get_pool(input_tlsf)
   ```
 
   **Реализация C:** [tlsf.c:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1110)
@@ -2277,14 +2277,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5603)
+- [`os.memory\tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5603)
 
   malloc/memalign/realloc/free замены.
 
   **Форма вызова [`tlsf_malloc`](../../docs/core_catalog/bindings/os.lm2#L5603):**
 
   ```lm2
-  os\memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
+  os.memory\tlsf\tlsf_malloc(input_tlsf input_bytes)
   ```
 
   **Реализация C:** [tlsf.c:1115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1115)
@@ -2297,14 +2297,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5590)
+- [`os.memory\tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5590)
 
   Сведения о блоке TLSF позволяют реализовать realloc с увеличением или уменьшением уже выделенного блока по мере необходимости.
 
   **Форма вызова [`tlsf_realloc`](../../docs/core_catalog/bindings/os.lm2#L5590):**
 
   ```lm2
-  os\memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
+  os.memory\tlsf\tlsf_realloc(input_tlsf input_ptr input_size)
   ```
 
   <details>
@@ -2330,12 +2330,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5547)
+- [`os.memory\tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5547)
 
   **Форма вызова [`tlsf_remove_pool`](../../docs/core_catalog/bindings/os.lm2#L5547):**
 
   ```lm2
-  os\memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
+  os.memory\tlsf\tlsf_remove_pool(input_tlsf input_pool)
   ```
 
   **Реализация C:** [tlsf.c:1029](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1029)
@@ -2348,12 +2348,12 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5524)
+- [`os.memory\tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5524)
 
   **Форма вызова [`tlsf_walk_pool`](../../docs/core_catalog/bindings/os.lm2#L5524):**
 
   ```lm2
-  os\memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
+  os.memory\tlsf\tlsf_walk_pool(input_pool input_walker input_user)
   ```
 
   **Реализация C:** [tlsf.c:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-904)
@@ -2379,14 +2379,14 @@ Tlsf_alloc_overhead и tlsf_pool_overhead без аргументов возвр
 
 Tlsf_block_size_min/max без аргументов возвращают пределы размера внутренних блоков.
 
-- [`os\memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3741)
+- [`os.memory\mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3741)
 
   Создайте новый файл mmap из существующего файла APR.
 
   **Форма вызова [`apr_mmap_create`](../../docs/core_catalog/bindings/os.lm2#L3741):**
 
   ```lm2
-  os\memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
+  os.memory\apr\mmap_create(input_newmmap input_file input_offset input_size input_flag input_cntxt)
   ```
 
   **Реализация C — варианты исходников:** [unix/mmap.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-74) · [win32/mmap.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-68)
@@ -2399,14 +2399,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3756)
+- [`os.memory\mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3756)
 
   Дублируйте указанный MMAP.
 
   **Форма вызова [`apr_mmap_dup`](../../docs/core_catalog/bindings/os.lm2#L3756):**
 
   ```lm2
-  os\memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
+  os.memory\apr\mmap_dup(input_new_mmap input_old_mmap input_p)
   ```
 
   **Реализация C — варианты исходников:** [unix/mmap.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fmmap.c&lang=ru#line-153) · [win32/mmap.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Fwin32%2Fmmap.c&lang=ru#line-142)
@@ -2419,14 +2419,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3719)
+- [`os.memory\mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3719)
 
   Переместите pointer в файл, обработанный mmap, на указанное offset.
 
   **Форма вызова [`apr_mmap_offset`](../../docs/core_catalog/bindings/os.lm2#L3719):**
 
   ```lm2
-  os\memory\apr\mmap_offset(input_addr input_mm input_offset)
+  os.memory\apr\mmap_offset(input_addr input_mm input_offset)
   ```
 
   **Реализация C:** [common.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmmap%2Funix%2Fcommon.c&lang=ru#line-33)
@@ -2439,14 +2439,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3929)
+- [`os.memory\shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3929)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом.
 
   **Форма вызова [`apr_shm_attach`](../../docs/core_catalog/bindings/os.lm2#L3929):**
 
   ```lm2
-  os\memory\apr\shm_attach(input_m input_filename input_pool)
+  os.memory\apr\shm_attach(input_m input_filename input_pool)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-113) · [os2/shm.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-85) · [unix/shm.c:532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-532) · [win32/shm.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-393)
@@ -2459,14 +2459,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3947)
+- [`os.memory\shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3947)
 
   Присоединитесь к сегменту общей memory, созданному другим процессом, с обработкой, зависящей от платформы.
 
   **Форма вызова [`apr_shm_attach_ex`](../../docs/core_catalog/bindings/os.lm2#L3947):**
 
   ```lm2
-  os\memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
+  os.memory\apr\shm_attach_ex(input_m input_filename input_pool input_flags)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-155) · [os2/shm.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-107) · [unix/shm.c:666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-666) · [win32/shm.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-351)
@@ -2479,7 +2479,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4150)
+- [`os.memory\shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4150)
 
   Получите базовый адрес сегмента общей memory. Примечание. Этот адрес можно использовать только в address space вызывающего абонента, поскольку этот API не гарантирует, что другие процессы подключения будут поддерживать такое же сопоставление адресов.
 
@@ -2488,7 +2488,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Форма вызова [`apr_shm_baseaddr_get`](../../docs/core_catalog/bindings/os.lm2#L4150):**
 
   ```lm2
-  os\memory\apr\shm_baseaddr_get(input_m)
+  os.memory\apr\shm_baseaddr_get(input_m)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-169) · [os2/shm.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-126) · [unix/shm.c:681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-681) · [win32/shm.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-407)
@@ -2501,14 +2501,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3891)
+- [`os.memory\shm_create`](../../docs/core_catalog/bindings/os.lm2#L3891)
 
   Создайте и сделайте доступным сегмент общей memory со свойствами по умолчанию. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
   **Форма вызова [`apr_shm_create`](../../docs/core_catalog/bindings/os.lm2#L3891):**
 
   ```lm2
-  os\memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
+  os.memory\apr\shm_create(input_m input_reqsize input_filename input_pool)
   ```
 
   <details>
@@ -2532,14 +2532,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3913)
+- [`os.memory\shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3913)
 
   Создайте и сделайте доступным сегмент общей memory с обработкой, зависящей от платформы. Примечание об анонимных и именованных сегментах общей memory: не все платформы поддерживают анонимные сегменты общей memory, но в некоторых случаях они предпочтительнее других type реализаций общей memory. Передача parameter NULL 'file'  в эту function приведет к тому, что подсистема будет использовать анонимные сегменты общей memory.
 
   **Форма вызова [`apr_shm_create_ex`](../../docs/core_catalog/bindings/os.lm2#L3913):**
 
   ```lm2
-  os\memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
+  os.memory\apr\shm_create_ex(input_m input_reqsize input_filename input_pool input_flags)
   ```
 
   <details>
@@ -2563,14 +2563,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120)
+- [`os.memory\shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120)
 
   Уничтожить сегмент общей memory и связанную с ним memory.
 
   **Форма вызова [`apr_shm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4120):**
 
   ```lm2
-  os\memory\apr\shm_destroy(input_m)
+  os.memory\apr\shm_destroy(input_m)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-83) · [os2/shm.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-68) · [unix/shm.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-502) · [win32/shm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-251)
@@ -2583,14 +2583,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`os\memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4126)
+- [`os.memory\shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4126)
 
   Отсоединиться от сегмента общей memory, не уничтожая его.
 
   **Форма вызова [`apr_shm_detach`](../../docs/core_catalog/bindings/os.lm2#L4126):**
 
   ```lm2
-  os\memory\apr\shm_detach(input_m)
+  os.memory\apr\shm_detach(input_m)
   ```
 
   **Реализация C — варианты исходников:** [beos/shm.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=ru#line-163) · [os2/shm.c:115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=ru#line-115) · [unix/shm.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=ru#line-674) · [win32/shm.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=ru#line-400)
@@ -2603,14 +2603,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3396)
+- [`os.memory\shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3396)
 
   Удалить именованный ресурс, связанный с сегментом общей memory, предотвращая присоединения к ресурсу, но не уничтожая его.
 
   **Форма вызова [`apr_shm_remove`](../../docs/core_catalog/bindings/os.lm2#L3396):**
 
   ```lm2
-  os\memory\apr\shm_remove(input_filename input_pool)
+  os.memory\apr\shm_remove(input_filename input_pool)
   ```
 
   <details>
@@ -2630,14 +2630,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4137)
+- [`os.memory\shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4137)
 
   Получить длину сегмента общей memory в byte.
 
   **Форма вызова [`apr_shm_size_get`](../../docs/core_catalog/bindings/os.lm2#L4137):**
 
   ```lm2
-  os\memory\apr\shm_size_get(input_m)
+  os.memory\apr\shm_size_get(input_m)
   ```
 
   <a id="worked-capi_09b93b9ae4b68927"></a>
@@ -2647,10 +2647,10 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   ```lm2
   ReadShmSizeGet:
-      const: m :@os\memory\apr\apr_shm_t
-      return: os\memory\apr\apr_size_t
+      const: m :@os.memory\apr\apr_shm_t
+      return: os.memory\apr\apr_size_t
       run:
-          return: os\memory\apr\shm_size_get(m)
+          return: os.memory\apr\shm_size_get(m)
   ```
 
   При вызове `run` получим значение типа `apr_size_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2665,14 +2665,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5684)
+- [`os.memory\tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5684)
 
   Возвращает внутренний размер блока, а не исходный размер запроса
 
   **Форма вызова [`tlsf_block_size`](../../docs/core_catalog/bindings/os.lm2#L5684):**
 
   ```lm2
-  os\memory\tlsf\tlsf_block_size(input_ptr)
+  os.memory\tlsf\tlsf_block_size(input_ptr)
   ```
 
   **Реализация C:** [tlsf.c:921](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-921)
@@ -2685,12 +2685,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5635)
+- [`os.memory\tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5635)
 
   **Форма вызова [`tlsf_block_size_max`](../../docs/core_catalog/bindings/os.lm2#L5635):**
 
   ```lm2
-  os\memory\tlsf\tlsf_block_size_max()
+  os.memory\tlsf\tlsf_block_size_max()
   ```
 
   **Реализация C:** [tlsf.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-960)
@@ -2703,12 +2703,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5640)
+- [`os.memory\tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5640)
 
   **Форма вызова [`tlsf_block_size_min`](../../docs/core_catalog/bindings/os.lm2#L5640):**
 
   ```lm2
-  os\memory\tlsf\tlsf_block_size_min()
+  os.memory\tlsf\tlsf_block_size_min()
   ```
 
   **Реализация C:** [tlsf.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-955)
@@ -2735,7 +2735,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `i`, `j`, `size` | Два изменяемых участка размером size байтов, содержимое которых gb_memswap меняет местами. |
 | `rmm`, `entity` | Менеджер RMM и адрес выделенного им блока entity; offset_get переводит адрес в смещение apr_rmm_off_t. |
 
-- [`os\memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5383)
+- [`os.memory\SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5383)
 
   Замените function распределения memory SDL на собственный набор.
 
@@ -2744,7 +2744,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Форма вызова [`SDL_SetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5383):**
 
   ```lm2
-  os\memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
+  os.memory\sdl\SetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   <a id="worked-capi_d641caaf7fb113a8"></a>
@@ -2754,7 +2754,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   ```lm2
   matches :int 0
-  flag :native_bool os\memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
+  flag :native_bool os.memory\sdl\SetMemoryFunctions(malloc_func calloc_func realloc_func free_func)
   if: flag
       matches += 1
   ```
@@ -2787,7 +2787,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5399)
+- [`os.memory\memcmp`](../../docs/core_catalog/bindings/os.lm2#L5399)
 
   Сравните два buffer memory.
 
@@ -2796,7 +2796,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Форма вызова [`SDL_memcmp`](../../docs/core_catalog/bindings/os.lm2#L5399):**
 
   ```lm2
-  os\memory\sdl\memcmp(input_s1 input_s2 input_len)
+  os.memory\sdl\memcmp(input_s1 input_s2 input_len)
   ```
 
   <details>
@@ -2818,7 +2818,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\memcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_284709e45d20b3d9)
+- [`os.memory\memcpy`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_284709e45d20b3d9)
 
   Скопируйте непересекающуюся memory.
 
@@ -2849,7 +2849,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\sdl\memmove`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1babe0bd421fc5cb)
+- [`os.memory\sdl\memmove`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1babe0bd421fc5cb)
 
   Скопируйте диапазоны memory, которые могут перекрываться.
 
@@ -2880,7 +2880,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\sdl\memset`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0c24590daabf4da)
+- [`os.memory\sdl\memset`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b0c24590daabf4da)
 
   Инициализировать все byte buffer memory определенным значением.
 
@@ -2911,7 +2911,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5440)
+- [`os.memory\memset4`](../../docs/core_catalog/bindings/os.lm2#L5440)
 
   Инициализируйте все битовые слова 32 buffer memory определенным значением.
 
@@ -2920,7 +2920,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Форма вызова [`SDL_memset4`](../../docs/core_catalog/bindings/os.lm2#L5440):**
 
   ```lm2
-  os\memory\sdl\memset4(input_dst input_val input_dwords)
+  os.memory\sdl\memset4(input_dst input_val input_dwords)
   ```
 
   <details>
@@ -2948,14 +2948,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4425)
+- [`os.memory\rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4425)
 
   Вычислить offset перемещаемого выделения memory
 
   **Форма вызова [`apr_rmm_offset_get`](../../docs/core_catalog/bindings/os.lm2#L4425):**
 
   ```lm2
-  os\memory\apr_util\rmm_offset_get(input_rmm input_entity)
+  os.memory\apr_util\rmm_offset_get(input_rmm input_entity)
   ```
 
   **Реализация C:** [apr_rmm.c:441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-441)
@@ -2968,12 +2968,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4650)
+- [`os.memory\memcompare`](../../docs/core_catalog/bindings/os.lm2#L4650)
 
   **Форма вызова [`gb_memcompare`](../../docs/core_catalog/bindings/os.lm2#L4650):**
 
   ```lm2
-  os\memory\gb\memcompare(input_s1 input_s2 input_size)
+  os.memory\gb\memcompare(input_s1 input_s2 input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3938) · [LMX adapter: os.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4642)
@@ -2986,12 +2986,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4809)
+- [`os.memory\memcopy`](../../docs/core_catalog/bindings/os.lm2#L4809)
 
   **Форма вызова [`gb_memcopy`](../../docs/core_catalog/bindings/os.lm2#L4809):**
 
   ```lm2
-  os\memory\gb\memcopy(input_dest input_source input_size)
+  os.memory\gb\memcopy(input_dest input_source input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3662](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3662) · [LMX adapter: os.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4800)
@@ -3004,12 +3004,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4816)
+- [`os.memory\memmove`](../../docs/core_catalog/bindings/os.lm2#L4816)
 
   **Форма вызова [`gb_memmove`](../../docs/core_catalog/bindings/os.lm2#L4816):**
 
   ```lm2
-  os\memory\gb\memmove(input_dest input_source input_size)
+  os.memory\gb\memmove(input_dest input_source input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3822) · [LMX adapter: os.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4800)
@@ -3022,12 +3022,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\memset`](../../docs/core_catalog/bindings/os.lm2#L4909)
+- [`os.memory\memset`](../../docs/core_catalog/bindings/os.lm2#L4909)
 
   **Форма вызова [`gb_memset`](../../docs/core_catalog/bindings/os.lm2#L4909):**
 
   ```lm2
-  os\memory\gb\memset(input_data input_byte_value input_size)
+  os.memory\gb\memset(input_data input_byte_value input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3869) · [LMX adapter: os.lm2:4900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4900)
@@ -3040,12 +3040,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L4895)
+- [`os.memory\memswap`](../../docs/core_catalog/bindings/os.lm2#L4895)
 
   **Форма вызова [`gb_memswap`](../../docs/core_catalog/bindings/os.lm2#L4895):**
 
   ```lm2
-  os\memory\gb\memswap(input_i input_j input_size)
+  os.memory\gb\memswap(input_i input_j input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3956](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3956) · [LMX adapter: os.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4888)
@@ -3058,12 +3058,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4529)
+- [`os.memory\lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4529)
 
   **Форма вызова [`lmx_ea_memcmp`](../../docs/core_catalog/bindings/os.lm2#L4529):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
+  os.memory\ea_libc\lmx_ea_memcmp(input_a input_b input_n)
   ```
 
   **Реализация C:** [memcmp.c:3 (memcmp)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcmp.c&lang=ru#line-3)
@@ -3076,12 +3076,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4580)
+- [`os.memory\lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4580)
 
   **Форма вызова [`lmx_ea_memcpy`](../../docs/core_catalog/bindings/os.lm2#L4580):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
+  os.memory\ea_libc\lmx_ea_memcpy(input_dst input_src input_n)
   ```
 
   **Реализация C:** [memcpy.c:49 (memcpy)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemcpy.c&lang=ru#line-49)
@@ -3094,12 +3094,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4587)
+- [`os.memory\lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4587)
 
   **Форма вызова [`lmx_ea_memmove`](../../docs/core_catalog/bindings/os.lm2#L4587):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
+  os.memory\ea_libc\lmx_ea_memmove(input_dst input_src input_n)
   ```
 
   **Реализация C:** [memmove.c:3 (memmove)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmove.c&lang=ru#line-3)
@@ -3112,12 +3112,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4601)
+- [`os.memory\lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4601)
 
   **Форма вызова [`lmx_ea_memset`](../../docs/core_catalog/bindings/os.lm2#L4601):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
+  os.memory\ea_libc\lmx_ea_memset(input_dst input_value input_n)
   ```
 
   **Реализация C:** [memset.c:7 (memset)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemset.c&lang=ru#line-7)
@@ -3149,14 +3149,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | `hay`, `hay_n`, `needle`, `needle_n` | Поиск needle_n байтов образца needle внутри hay длиной hay_n байтов; диапазоны могут содержать NUL. |
 | `data`, `size` | Gb_virtual_memory создаёт описание уже существующего диапазона data/size. Сам вызов не выделяет и не отображает память. |
 
-- [`os\memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5415)
+- [`os.memory\GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5415)
 
   Получите текущий набор function memory SDL.
 
   **Форма вызова [`SDL_GetMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5415):**
 
   ```lm2
-  os\memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
+  os.memory\sdl\GetMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   <details>
@@ -3181,14 +3181,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5424)
+- [`os.memory\GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5424)
 
   Получите оригинальный набор function memory SDL.
 
   **Форма вызова [`SDL_GetOriginalMemoryFunctions`](../../docs/core_catalog/bindings/os.lm2#L5424):**
 
   ```lm2
-  os\memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
+  os.memory\sdl\GetOriginalMemoryFunctions(input_malloc_func input_calloc_func input_realloc_func input_free_func)
   ```
 
   <details>
@@ -3215,7 +3215,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`os\memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4392)
+- [`os.memory\rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4392)
 
   Получить физический адрес перемещаемого выделения memory.
 
@@ -3224,7 +3224,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   **Форма вызова [`apr_rmm_addr_get`](../../docs/core_catalog/bindings/os.lm2#L4392):**
 
   ```lm2
-  os\memory\apr_util\rmm_addr_get(input_rmm input_entity)
+  os.memory\apr_util\rmm_addr_get(input_rmm input_entity)
   ```
 
   <a id="worked-capi_1c80865e12352976"></a>
@@ -3233,7 +3233,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   Сохраним адрес, возвращённый `rmm_addr_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ os\memory\apr_util\rmm_addr_get(rmm entity)
+  address :@ os.memory\apr_util\rmm_addr_get(rmm entity)
   hasAddress :int (address != 0)
   ```
 
@@ -3249,14 +3249,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4477)
+- [`os.memory\rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4477)
 
   Подключитесь к перемещаемому блоку memory, уже управляемому apr_rmm API..
 
   **Форма вызова [`apr_rmm_attach`](../../docs/core_catalog/bindings/os.lm2#L4477):**
 
   ```lm2
-  os\memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
+  os.memory\apr_util\rmm_attach(input_rmm input_lock input_membuf input_cont)
   ```
 
   **Реализация C:** [apr_rmm.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-281)
@@ -3269,14 +3269,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4494)
+- [`os.memory\rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4494)
 
   Отсоединиться от управляемого блока memory.
 
   **Форма вызова [`apr_rmm_detach`](../../docs/core_catalog/bindings/os.lm2#L4494):**
 
   ```lm2
-  os\memory\apr_util\rmm_detach(input_rmm)
+  os.memory\apr_util\rmm_detach(input_rmm)
   ```
 
   **Реализация C:** [apr_rmm.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-301)
@@ -3289,14 +3289,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4460)
+- [`os.memory\rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4460)
 
   Инициализируйте перемещаемый блок memory, который будет управляться apr_rmm API. . Оба @param membuf и @param memsize должны быть выровнены (например, с помощью APR_ALIGN_DEFAULT).
 
   **Форма вызова [`apr_rmm_init`](../../docs/core_catalog/bindings/os.lm2#L4460):**
 
   ```lm2
-  os\memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
+  os.memory\apr_util\rmm_init(input_rmm input_lock input_membuf input_memsize input_cont)
   ```
 
   **Реализация C:** [apr_rmm.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-213)
@@ -3309,12 +3309,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5073)
+- [`os.memory\arena_check`](../../docs/core_catalog/bindings/os.lm2#L5073)
 
   **Форма вызова [`gb_arena_check`](../../docs/core_catalog/bindings/os.lm2#L5073):**
 
   ```lm2
-  os\memory\gb\arena_check(input_arena)
+  os.memory\gb\arena_check(input_arena)
   ```
 
   **Реализация в заголовке:** [gb.h:5354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5354) · [LMX adapter: os.lm2:5069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5069)
@@ -3327,12 +3327,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4966)
+- [`os.memory\arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4966)
 
   **Форма вызова [`gb_arena_init_from_memory`](../../docs/core_catalog/bindings/os.lm2#L4966):**
 
   ```lm2
-  os\memory\gb\arena_init_from_memory(input_arena input_start input_size)
+  os.memory\gb\arena_init_from_memory(input_arena input_start input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5308) · [LMX adapter: os.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4958)
@@ -3345,12 +3345,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4978)
+- [`os.memory\arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4978)
 
   **Форма вызова [`gb_arena_init_sub`](../../docs/core_catalog/bindings/os.lm2#L4978):**
 
   ```lm2
-  os\memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
+  os.memory\gb\arena_init_sub(input_arena input_parent_arena input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:5325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5325) · [LMX adapter: os.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4971)
@@ -3363,12 +3363,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4664)
+- [`os.memory\memchr`](../../docs/core_catalog/bindings/os.lm2#L4664)
 
   **Форма вызова [`gb_memchr`](../../docs/core_catalog/bindings/os.lm2#L4664):**
 
   ```lm2
-  os\memory\gb\memchr(input_data input_byte_value input_size)
+  os.memory\gb\memchr(input_data input_byte_value input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:3994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-3994) · [LMX adapter: os.lm2:4655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4655)
@@ -3381,12 +3381,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4671)
+- [`os.memory\memrchr`](../../docs/core_catalog/bindings/os.lm2#L4671)
 
   **Форма вызова [`gb_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4671):**
 
   ```lm2
-  os\memory\gb\memrchr(input_data input_byte_value input_size)
+  os.memory\gb\memrchr(input_data input_byte_value input_size)
   ```
 
   **Реализация в заголовке:** [gb.h:4020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4020) · [LMX adapter: os.lm2:4655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4655)
@@ -3399,14 +3399,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L4883)
+- [`os.memory\virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L4883)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_virtual_memory`](../../docs/core_catalog/bindings/os.lm2#L4883):**
 
   ```lm2
-  os\memory\gb\virtual_memory(input_data input_size)
+  os.memory\gb\virtual_memory(input_data input_size)
   ```
 
   <details>
@@ -3426,12 +3426,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4543)
+- [`os.memory\lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4543)
 
   **Форма вызова [`lmx_ea_memchr`](../../docs/core_catalog/bindings/os.lm2#L4543):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
+  os.memory\ea_libc\lmx_ea_memchr(input_src input_value input_n)
   ```
 
   **Реализация C:** [memchr.c:13 (memchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemchr.c&lang=ru#line-13)
@@ -3444,12 +3444,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4566)
+- [`os.memory\lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4566)
 
   **Форма вызова [`lmx_ea_memmem`](../../docs/core_catalog/bindings/os.lm2#L4566):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
+  os.memory\ea_libc\lmx_ea_memmem(input_hay input_hay_n input_needle input_needle_n)
   ```
 
   **Реализация C:** [memmem.c:34 (memmem)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemmem.c&lang=ru#line-34)
@@ -3462,12 +3462,12 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4550)
+- [`os.memory\lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4550)
 
   **Форма вызова [`lmx_ea_memrchr`](../../docs/core_catalog/bindings/os.lm2#L4550):**
 
   ```lm2
-  os\memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
+  os.memory\ea_libc\lmx_ea_memrchr(input_src input_value input_n)
   ```
 
   **Реализация C:** [memrchr.c:7 (__memrchr)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fea_libc%2Fsrc%2Fstring%2Fmemrchr.c&lang=ru#line-7)
@@ -3488,14 +3488,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 | --- | --- |
 | `rmm` | Менеджер APR RMM, который уничтожается вместе со служебной структурой управления перемещаемой областью; внешний буфер остаётся ответственностью его владельца. |
 
-- [`os\memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4488)
+- [`os.memory\rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4488)
 
   Уничтожить управляемый блок memory.
 
   **Форма вызова [`apr_rmm_destroy`](../../docs/core_catalog/bindings/os.lm2#L4488):**
 
   ```lm2
-  os\memory\apr_util\rmm_destroy(input_rmm)
+  os.memory\apr_util\rmm_destroy(input_rmm)
   ```
 
   <a id="worked-capi_4eee75ff7cdc2c0b"></a>
@@ -3504,7 +3504,7 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
   Вызовем `rmm_destroy` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :os\memory\apr_util\apr_status_t os\memory\apr_util\rmm_destroy(rmm)
+  observed :os.memory\apr_util\apr_status_t os.memory\apr_util\rmm_destroy(rmm)
   matched :int (observed = expectedStatus)
   ```
 
@@ -3534,14 +3534,14 @@ Tlsf_block_size_min/max без аргументов возвращают пре�
 
 Tlsf_align_size и tlsf_size без аргументов возвращают базовое выравнивание и размер управляющей структуры TLSF в байтах.
 
-- [`os\memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4366)
+- [`os.memory\rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4366)
 
   Вычислите необходимое перераспределение memory, необходимое для размещения n выделенных мест.
 
   **Форма вызова [`apr_rmm_overhead_get`](../../docs/core_catalog/bindings/os.lm2#L4366):**
 
   ```lm2
-  os\memory\apr_util\rmm_overhead_get(input_n)
+  os.memory\apr_util\rmm_overhead_get(input_n)
   ```
 
   **Реализация C:** [apr_rmm.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapr_rmm.c&lang=ru#line-451)
@@ -3554,12 +3554,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4947)
+- [`os.memory\arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4947)
 
   **Форма вызова [`gb_arena_alignment_of`](../../docs/core_catalog/bindings/os.lm2#L4947):**
 
   ```lm2
-  os\memory\gb\arena_alignment_of(input_arena input_alignment)
+  os.memory\gb\arena_alignment_of(input_arena input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:5336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5336) · [LMX adapter: os.lm2:4940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4940)
@@ -3572,12 +3572,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4953)
+- [`os.memory\arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4953)
 
   **Форма вызова [`gb_arena_size_remaining`](../../docs/core_catalog/bindings/os.lm2#L4953):**
 
   ```lm2
-  os\memory\gb\arena_size_remaining(input_arena input_alignment)
+  os.memory\gb\arena_size_remaining(input_arena input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:5349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5349) · [LMX adapter: os.lm2:4940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4940)
@@ -3590,12 +3590,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4779)
+- [`os.memory\resize`](../../docs/core_catalog/bindings/os.lm2#L4779)
 
   **Форма вызова [`gb_resize`](../../docs/core_catalog/bindings/os.lm2#L4779):**
 
   ```lm2
-  os\memory\gb\resize(input_a input_ptr input_old_size input_new_size)
+  os.memory\gb\resize(input_a input_ptr input_old_size input_new_size)
   ```
 
   **Реализация в заголовке:** [gb.h:4035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4035) · [LMX adapter: os.lm2:4769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4769)
@@ -3608,12 +3608,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4795)
+- [`os.memory\resize_align`](../../docs/core_catalog/bindings/os.lm2#L4795)
 
   **Форма вызова [`gb_resize_align`](../../docs/core_catalog/bindings/os.lm2#L4795):**
 
   ```lm2
-  os\memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
+  os.memory\gb\resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   **Реализация в заголовке:** [gb.h:4036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-4036) · [LMX adapter: os.lm2:4784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4784)
@@ -3626,12 +3626,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`os\memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5118)
+- [`os.memory\virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5118)
 
   **Форма вызова [`gb_virtual_memory_page_size`](../../docs/core_catalog/bindings/os.lm2#L5118):**
 
   ```lm2
-  os\memory\gb\virtual_memory_page_size(input_alignment_out)
+  os.memory\gb\virtual_memory_page_size(input_alignment_out)
   ```
 
   **Реализация в заголовке — варианты исходников:** [gb.h:5238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5238) · [LMX adapter: os.lm2:5113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5113) · [gb.h:5285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-5285) · [LMX adapter: os.lm2:5113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5113)
@@ -3644,12 +3644,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5625)
+- [`os.memory\tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5625)
 
   **Пример LMX:**
 
   ```lm2
-  os\memory\tlsf\tlsf_align_size()
+  os.memory\tlsf\tlsf_align_size()
   ```
 
   Ожидаемый результат — `8`.
@@ -3657,7 +3657,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
   **Форма вызова [`tlsf_align_size`](../../docs/core_catalog/bindings/os.lm2#L5625):**
 
   ```lm2
-  os\memory\tlsf\tlsf_align_size()
+  os.memory\tlsf\tlsf_align_size()
   ```
 
   **Реализация C:** [tlsf.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-950)
@@ -3670,12 +3670,12 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5616)
+- [`os.memory\tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5616)
 
   **Форма вызова [`tlsf_memalign`](../../docs/core_catalog/bindings/os.lm2#L5616):**
 
   ```lm2
-  os\memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
+  os.memory\tlsf\tlsf_memalign(input_tlsf input_align input_bytes)
   ```
 
   **Реализация C:** [tlsf.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1123)
@@ -3688,14 +3688,14 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5653)
+- [`os.memory\tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5653)
 
   Накладные расходы/ограничения внутренних structure.
 
   **Форма вызова [`tlsf_size`](../../docs/core_catalog/bindings/os.lm2#L5653):**
 
   ```lm2
-  os\memory\tlsf\tlsf_size()
+  os.memory\tlsf\tlsf_size()
   ```
 
   <a id="worked-capi_3d226a183b34852d"></a>
@@ -3704,7 +3704,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
   Сравним результат `tlsf_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t os\memory\tlsf\tlsf_size()
+  measured :size_t os.memory\tlsf\tlsf_size()
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3737,7 +3737,7 @@ Tlsf_align_size и tlsf_size без аргументов возвращают б
 PoolAlignment:
     return: size_t
     run:
-        return: os\memory\tlsf\tlsf_align_size()
+        return: os.memory\tlsf\tlsf_align_size()
 ```
 
 В зависимости от разрядности оно равно 4 или 8 байтам. Начальный адрес должен делиться на полученное число без остатка.
@@ -3757,14 +3757,14 @@ PoolAlignment:
 | `mem` | Внешняя память для управляющей структуры TLSF: не менее tlsf_size() байтов с выравниванием tlsf_align_size(). Tlsf_create инициализирует структуру на месте; рабочие пулы добавляют отдельно. |
 | `tlsf` | Созданный менеджер TLSF. Check возвращает 0 при целостном состоянии. Destroy в поставляемой реализации не освобождает внешнюю память; её владелец завершает использование пулов и освобождает их сам. |
 
-- [`os\memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5695)
+- [`os.memory\tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5695)
 
   Возвращает ненулевое значение, если какая-либо проверка внутренней согласованности не удалась.
 
   **Форма вызова [`tlsf_check`](../../docs/core_catalog/bindings/os.lm2#L5695):**
 
   ```lm2
-  os\memory\tlsf\tlsf_check(input_tlsf)
+  os.memory\tlsf\tlsf_check(input_tlsf)
   ```
 
   <a id="worked-capi_6cd6e0531a558856"></a>
@@ -3773,7 +3773,7 @@ PoolAlignment:
   Сверим ответ `tlsf_check` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := os\memory\tlsf\tlsf_check(tlsf), matches := observed = expected
+  int: observed := os.memory\tlsf\tlsf_check(tlsf), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3788,14 +3788,14 @@ PoolAlignment:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5674)
+- [`os.memory\tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5674)
 
   Создать/уничтожить пул memory.
 
   **Форма вызова [`tlsf_create`](../../docs/core_catalog/bindings/os.lm2#L5674):**
 
   ```lm2
-  os\memory\tlsf\tlsf_create(input_mem)
+  os.memory\tlsf\tlsf_create(input_mem)
   ```
 
   **Реализация C:** [tlsf.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1076)
@@ -3808,12 +3808,12 @@ PoolAlignment:
 
   [По теме: Как allocation и lifetime определяют работу с памятью](../read.html?doc=html/reading/memory.ru.md&lang=ru)
 
-- [`os\memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5712)
+- [`os.memory\tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5712)
 
   **Форма вызова [`tlsf_destroy`](../../docs/core_catalog/bindings/os.lm2#L5712):**
 
   ```lm2
-  os\memory\tlsf\tlsf_destroy(input_tlsf)
+  os.memory\tlsf\tlsf_destroy(input_tlsf)
   ```
 
   **Реализация C:** [tlsf.c:1104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftlsf%2Ftlsf.c&lang=ru#line-1104)

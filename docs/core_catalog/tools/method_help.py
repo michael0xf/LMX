@@ -22,6 +22,7 @@ import textwrap
 from urllib.parse import urlsplit
 
 from call_syntax import format_actuals
+from package_notation import package_code, package_path, package_type, source_path
 
 FORMAT = "lmx.native-method-help.v1"
 TRANSLATION_FORMAT = "lmx.native-method-help-translations.v1"
@@ -705,7 +706,7 @@ READER_INPUTS = (EXAMPLES, GROUP_EXAMPLES, CONDITIONS)
 
 
 EXAMPLE_TYPE = (r"(?:const:\s*)?(?:(?:@|\[[^\[\]]*\])(?:\([1-9][0-9]*\))?)*"
-                r"[A-Za-z_]\w*(?:\\[A-Za-z_]\w*)*")
+                r"[A-Za-z_]\w*(?:[.\\][A-Za-z_]\w*)*")
 EXAMPLE_DECLARATION = re.compile(r"^\s*(" + EXAMPLE_TYPE + r"):\s+[A-Za-z_]\w*(?:\s|$)")
 EXAMPLE_SINGLE = re.compile(r"^\s*(?:const:\s*)?[A-Za-z_]\w*\s+:(?![=:])(" + EXAMPLE_TYPE + r")(?:\s|$)")
 EXAMPLE_RETURN_TYPE = re.compile(r"^(\s*)return:\s+(" + EXAMPLE_TYPE + r")\s*$")
@@ -751,6 +752,7 @@ def check_example_types(example, record, registry):
         if typ is None:
             continue
         _, _, base = split_public_type(typ)
+        base = source_path(base) if base else base
         if base in retired:
             raise ValueError("Obsolete example TYPE in " + record["id"] + ": " + typ +
                              "; use " + retired[base])
@@ -777,7 +779,7 @@ def check_example(example, record, *, preparation=False):
         if record["available"] or any(re.search(r"(?<!\w)" + re.escape(name) + r"\s*\(", fragment)
                                       for name in names):
             raise ValueError("Invalid preparation example for " + record["id"])
-    elif not record["available"] or not path or path + "(" not in fragment:
+    elif not record["available"] or not path or package_path(path) + "(" not in fragment:
         raise ValueError("Missing example call to the adapter for " + record["id"])
 
 
@@ -964,7 +966,7 @@ def render_markdown(record, language="en", compact=False, translations=None, con
                 description = description or translate(arg["description"]) or "—"
                 if inferred_meaning(arg):
                     description += " †"
-                typ = "`" + _md(arg["type"]) + "`" if arg.get("type") else "—"
+                typ = "`" + _md(package_type(arg["type"])) + "`" if arg.get("type") else "—"
                 lines.append("| `" + _md(arg["name"]) + "` | " + typ + " | " + _md(description) + " |")
         elif record.get("argument_contract") == "unspecified":
             lines.append("C-объявление не задаёт прототип аргументов." if ru else "The C declaration does not specify an argument prototype.")
@@ -975,7 +977,7 @@ def render_markdown(record, language="en", compact=False, translations=None, con
         lines.append("")
         if record.get("lmx_return_type") not in (None, "", "void", "unknown"):
             lines += [("**Тип результата LMX:** `" if ru else "**LMX result type:** `") +
-                      _md(record["lmx_return_type"]) + "`.", ""]
+                      _md(package_type(record["lmx_return_type"])) + "`.", ""]
         if typed:
             actuals = [arg["name"] for arg in record["arguments"]]
             if "selector" in typed:
@@ -1007,6 +1009,8 @@ def render_markdown(record, language="en", compact=False, translations=None, con
                 title += " " + adapter_method_link(record, compact)
             displayed = "\n".join(line if line.rstrip(" \t").endswith("\\") else line.rstrip(" \t")
                                   for line in example["code"].split("\n"))
+            if example["language"] in {"lmx", "lm2", "lm3"}:
+                displayed = package_code(displayed, local_roots=example.get("local_roots", ()))
             lines += ["**" + title + ":**", "", "```" + example["language"], displayed, "```", ""]
             if note := example_note(example, translate, language, conditions or {}):
                 lines += [note, ""]

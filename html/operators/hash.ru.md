@@ -38,14 +38,14 @@
 | `input`, `length` | Очередная порция входных байтов и её длина. |
 | `seed`, `acc` | 32-битный `seed` и рабочие накопители, инициализируемые `initAccs`. |
 
-- [`hash\XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1633)
+- [`hash.XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1633)
 
   Копирует один `XXH32_state_t` в другой.
 
   **Форма вызова [`XXH32_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1633):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
+  hash.xxhash_modern\XXH32_copyState(input_dst_state input_src_state)
   ```
 
   <details>
@@ -67,7 +67,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2606)
+- [`hash.XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2606)
 
   Выделяет `XXH32_state_t`.
 
@@ -77,7 +77,7 @@
   **Форма вызова [`XXH32_createState`](../../docs/core_catalog/bindings/hash.lm2#L2606):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_createState()
+  hash.xxhash_modern\XXH32_createState()
   ```
 
   <a id="worked-capi_5f5baa759e6ce78c"></a>
@@ -86,7 +86,7 @@
   Сохраним адрес, возвращённый `XXH32_createState`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@hash\xxhash_modern\XXH_MALLOCF_XXH32_state_t hash\xxhash_modern\XXH32_createState()
+  address :@hash.xxhash_modern\XXH_MALLOCF_XXH32_state_t hash.xxhash_modern\XXH32_createState()
   hasAddress :int (address != 0)
   ```
 
@@ -111,7 +111,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2636)
+- [`hash.XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2636)
 
   Освобождает `XXH32_state_t`.
 
@@ -120,7 +120,7 @@
   **Форма вызова [`XXH32_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2636):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_freeState(input_statePtr)
+  hash.xxhash_modern\XXH32_freeState(input_statePtr)
   ```
 
   <details>
@@ -142,14 +142,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207)
+- [`hash.XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207)
 
   Устанавливает начальное состояние аккумулятора для XXH32().
 
   **Форма вызова [`XXH32_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2207):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_initAccs(input_acc input_seed)
+  hash.xxhash_modern\XXH32_initAccs(input_acc input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3021) · [LMX adapter: hash.lm2:2200](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2200)
@@ -162,7 +162,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L1605)
+- [`hash.XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L1605)
 
   Сбрасывает `XXH32_state_t`, чтобы начать новый хэш.
 
@@ -172,7 +172,7 @@
   **Форма вызова [`XXH32_reset`](../../docs/core_catalog/bindings/hash.lm2#L1605):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_reset(input_statePtr input_seed)
+  hash.xxhash_modern\XXH32_reset(input_statePtr input_seed)
   ```
 
   <details>
@@ -197,7 +197,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L1621)
+- [`hash.XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L1621)
 
   Потребляет блок от `input` до `XXH32_state_t`.
 
@@ -207,7 +207,7 @@
   **Форма вызова [`XXH32_update`](../../docs/core_catalog/bindings/hash.lm2#L1621):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_update(input_statePtr input_input input_length)
+  hash.xxhash_modern\XXH32_update(input_statePtr input_input input_length)
   ```
 
   <details>
@@ -246,7 +246,7 @@
 | `seed`, `seed64`, `secret`, `secretSize` | 64-битный `seed` либо входной `secret` длиной не менее `XXH3_SECRET_SIZE_MIN` байт. После reset-with-`secret` его память сохраняют на всё время использования состояния. |
 | `f_acc`, `f_scramble` | Функции накопления и перемешивания XXH3, выбирающие вычислительный вариант update. |
 
-- [`hash\XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2670)
+- [`hash.XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2670)
 
   Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
 
@@ -256,7 +256,7 @@
   **Форма вызова [`XXH3_128bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2670):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset(input_statePtr)
+  hash.xxhash_modern\XXH3_128bits_reset(input_statePtr)
   ```
 
   <details>
@@ -284,7 +284,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1738)
+- [`hash.XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1738)
 
   Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
@@ -298,7 +298,7 @@
   **Форма вызова [`XXH3_128bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1738):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
+  hash.xxhash_modern\XXH3_128bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   <details>
@@ -321,7 +321,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1780)
+- [`hash.XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1780)
 
   Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
@@ -331,7 +331,7 @@
   **Форма вызова [`XXH3_128bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1780):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
+  hash.xxhash_modern\XXH3_128bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   <details>
@@ -356,7 +356,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1674)
+- [`hash.XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1674)
 
   Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
 
@@ -366,7 +366,7 @@
   **Форма вызова [`XXH3_128bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1674):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
+  hash.xxhash_modern\XXH3_128bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   <details>
@@ -394,7 +394,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1710)
+- [`hash.XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1710)
 
   Потребляет блок от `input` до `XXH3_state_t`.
 
@@ -404,7 +404,7 @@
   **Форма вызова [`XXH3_128bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1710):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
+  hash.xxhash_modern\XXH3_128bits_update(input_statePtr input_input input_length)
   ```
 
   <details>
@@ -430,7 +430,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2677)
+- [`hash.XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2677)
 
   Сбрасывает `XXH3_state_t`, чтобы начать новый хэш.
 
@@ -440,7 +440,7 @@
   **Форма вызова [`XXH3_64bits_reset`](../../docs/core_catalog/bindings/hash.lm2#L2677):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset(input_statePtr)
+  hash.xxhash_modern\XXH3_64bits_reset(input_statePtr)
   ```
 
   <a id="worked-capi_e1a146a1d437ea73"></a>
@@ -450,10 +450,10 @@
 
   ```lm2
   ReadXXH364bitsReset:
-      statePtr :@hash\xxhash_modern\XXH_NOESCAPE_XXH3_state_t
-      return: hash\xxhash_modern\XXH_errorcode
+      statePtr :@hash.xxhash_modern\XXH_NOESCAPE_XXH3_state_t
+      return: hash.xxhash_modern\XXH_errorcode
       run:
-          return: hash\xxhash_modern\XXH3_64bits_reset(statePtr)
+          return: hash.xxhash_modern\XXH3_64bits_reset(statePtr)
   ```
 
   При вызове `run` получим значение типа `XXH_errorcode`. Его можно передать следующему методу с таким же типом входа.
@@ -483,7 +483,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1747)
+- [`hash.XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1747)
 
   Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
@@ -493,7 +493,7 @@
   **Форма вызова [`XXH3_64bits_reset_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1747):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
+  hash.xxhash_modern\XXH3_64bits_reset_withSecret(input_statePtr input_secret input_secretSize)
   ```
 
   <details>
@@ -522,7 +522,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1790)
+- [`hash.XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1790)
 
   Сбрасывает `XXH3_state_t` с секретными данными, чтобы начать новый хэш.
 
@@ -532,7 +532,7 @@
   **Форма вызова [`XXH3_64bits_reset_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1790):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
+  hash.xxhash_modern\XXH3_64bits_reset_withSecretandSeed(input_statePtr input_secret input_secretSize input_seed64)
   ```
 
   <details>
@@ -552,7 +552,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1682)
+- [`hash.XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1682)
 
   Сбрасывает `XXH3_state_t` с битовым начальным числом 64, чтобы начать новый хэш.
 
@@ -562,7 +562,7 @@
   **Форма вызова [`XXH3_64bits_reset_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1682):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
+  hash.xxhash_modern\XXH3_64bits_reset_withSeed(input_statePtr input_seed)
   ```
 
   <details>
@@ -590,7 +590,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1719)
+- [`hash.XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1719)
 
   Потребляет блок от `input` до `XXH3_state_t`.
 
@@ -600,7 +600,7 @@
   **Форма вызова [`XXH3_64bits_update`](../../docs/core_catalog/bindings/hash.lm2#L1719):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
+  hash.xxhash_modern\XXH3_64bits_update(input_statePtr input_input input_length)
   ```
 
   <details>
@@ -628,14 +628,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1694)
+- [`hash.XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1694)
 
   Копирует один `XXH3_state_t` в другой.
 
   **Форма вызова [`XXH3_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1694):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
+  hash.xxhash_modern\XXH3_copyState(input_dst_state input_src_state)
   ```
 
   <details>
@@ -657,12 +657,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2614)
+- [`hash.XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2614)
 
   **Форма вызова [`XXH3_createState`](../../docs/core_catalog/bindings/hash.lm2#L2614):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_createState()
+  hash.xxhash_modern\XXH3_createState()
   ```
 
   **Реализация в заголовке:** [xxhash.h:6575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6575) · [LMX adapter: hash.lm2:2609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2609)
@@ -675,12 +675,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2646)
+- [`hash.XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2646)
 
   **Форма вызова [`XXH3_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2646):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_freeState(input_statePtr)
+  hash.xxhash_modern\XXH3_freeState(input_statePtr)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6595) · [LMX adapter: hash.lm2:2641](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2641)
@@ -693,14 +693,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L1200)
+- [`hash.XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L1200)
 
   Эта function принимает f_acc и f_scramble в качестве function pointer, что позволяет реализовать несколько вариантов с разными этапами ускорения и скремблирования. Это особенно полезно для реализации нескольких вариантов векторов с разными внутренними function.
 
   **Форма вызова [`XXH3_update`](../../docs/core_catalog/bindings/hash.lm2#L1200):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
+  hash.xxhash_modern\XXH3_update(input_state input_input input_len input_f_acc input_f_scramble)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6742) · [LMX adapter: hash.lm2:1183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1183)
@@ -713,14 +713,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1762)
+- [`hash.XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1762)
 
   Эту процедуру используют как XXH3_64bits_update, так и XXH3_128bits_update.
 
   **Форма вызова [`XXH3_update_regular`](../../docs/core_catalog/bindings/hash.lm2#L1762):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_update_regular(input_state input_input input_len)
+  hash.xxhash_modern\XXH3_update_regular(input_state input_input input_len)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6825) · [LMX adapter: hash.lm2:1751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1751)
@@ -744,14 +744,14 @@
 | `seed`, `acc` | 64-битный `seed` и рабочие накопители, инициализируемые `initAccs`. |
 | `hash`, `ptr`, `len`, `align` | В `finalize` — частичный хеш, хвост входа, его длина в байтах и признак выравнивания памяти. |
 
-- [`hash\XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1844)
+- [`hash.XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1844)
 
   Копирует один `XXH64_state_t` в другой.
 
   **Форма вызова [`XXH64_copyState`](../../docs/core_catalog/bindings/hash.lm2#L1844):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
+  hash.xxhash_modern\XXH64_copyState(input_dst_state input_src_state)
   ```
 
   <details>
@@ -773,7 +773,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2624)
+- [`hash.XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2624)
 
   Выделяет `XXH64_state_t`.
 
@@ -783,7 +783,7 @@
   **Форма вызова [`XXH64_createState`](../../docs/core_catalog/bindings/hash.lm2#L2624):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_createState()
+  hash.xxhash_modern\XXH64_createState()
   ```
 
   <a id="worked-capi_ad37dd8a3a733aff"></a>
@@ -792,7 +792,7 @@
   Сохраним адрес, возвращённый `XXH64_createState`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@hash\xxhash_modern\XXH_MALLOCF_XXH64_state_t hash\xxhash_modern\XXH64_createState()
+  address :@hash.xxhash_modern\XXH_MALLOCF_XXH64_state_t hash.xxhash_modern\XXH64_createState()
   hasAddress :int (address != 0)
   ```
 
@@ -817,7 +817,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2585)
+- [`hash.XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2585)
 
   Обрабатывает последние 0-31 byte `ptr.`.
 
@@ -826,7 +826,7 @@
   **Форма вызова [`XXH64_finalize`](../../docs/core_catalog/bindings/hash.lm2#L2585):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
+  hash.xxhash_modern\XXH64_finalize(input_hash input_ptr input_len input_align)
   ```
 
   <details>
@@ -849,7 +849,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2658)
+- [`hash.XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2658)
 
   Освобождает `XXH64_state_t`.
 
@@ -858,7 +858,7 @@
   **Форма вызова [`XXH64_freeState`](../../docs/core_catalog/bindings/hash.lm2#L2658):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_freeState(input_statePtr)
+  hash.xxhash_modern\XXH64_freeState(input_statePtr)
   ```
 
   <details>
@@ -880,14 +880,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219)
+- [`hash.XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219)
 
   Устанавливает начальное состояние аккумулятора для XXH64().
 
   **Форма вызова [`XXH64_initAccs`](../../docs/core_catalog/bindings/hash.lm2#L2219):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_initAccs(input_acc input_seed)
+  hash.xxhash_modern\XXH64_initAccs(input_acc input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3548) · [LMX adapter: hash.lm2:2212](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2212)
@@ -900,7 +900,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1816)
+- [`hash.XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1816)
 
   Сбрасывает `XXH64_state_t`, чтобы начать новый хэш.
 
@@ -910,7 +910,7 @@
   **Форма вызова [`XXH64_reset`](../../docs/core_catalog/bindings/hash.lm2#L1816):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_reset(input_statePtr input_seed)
+  hash.xxhash_modern\XXH64_reset(input_statePtr input_seed)
   ```
 
   <details>
@@ -935,7 +935,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1832)
+- [`hash.XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1832)
 
   Потребляет блок от `input` до `XXH64_state_t`.
 
@@ -945,7 +945,7 @@
   **Форма вызова [`XXH64_update`](../../docs/core_catalog/bindings/hash.lm2#L1832):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_update(input_statePtr input_input input_length)
+  hash.xxhash_modern\XXH64_update(input_statePtr input_input input_length)
   ```
 
   <details>
@@ -984,14 +984,14 @@
 | `digest` | Выход хеша: 16 байт для MD4/MD5, 20 байт для SHA-1. |
 | `xlate` | Подготовленное преобразование кодировки, связываемое с контекстом MD4. |
 
-- [`hash\md4_final`](../../docs/core_catalog/bindings/hash.lm2#L306)
+- [`hash.md4_final`](../../docs/core_catalog/bindings/hash.lm2#L306)
 
   Доработка MD4. Завершает операцию дайджеста сообщения MD4, записывая дайджест сообщения и обнуляя context.
 
   **Форма вызова [`apr_md4_final`](../../docs/core_catalog/bindings/hash.lm2#L306):**
 
   ```lm2
-  hash\apr_util\md4_final(input_digest input_context)
+  hash.apr_util\md4_final(input_digest input_context)
   ```
 
   **Реализация C:** [apr_md4.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-246)
@@ -1004,14 +1004,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md4_init`](../../docs/core_catalog/bindings/hash.lm2#L410)
+- [`hash.md4_init`](../../docs/core_catalog/bindings/hash.lm2#L410)
 
   MD4 Инициализируйте. Начинает операцию MD4, записывая новый context.
 
   **Форма вызова [`apr_md4_init`](../../docs/core_catalog/bindings/hash.lm2#L410):**
 
   ```lm2
-  hash\apr_util\md4_init(input_context)
+  hash.apr_util\md4_init(input_context)
   ```
 
   <a id="worked-capi_c98dc22cfc652bad"></a>
@@ -1020,7 +1020,7 @@
   Вызовем `md4_init` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :hash\apr_util\apr_status_t hash\apr_util\md4_init(context)
+  observed :hash.apr_util\apr_status_t hash.apr_util\md4_init(context)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1036,14 +1036,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md4_update`](../../docs/core_catalog/bindings/hash.lm2#L206)
+- [`hash.md4_update`](../../docs/core_catalog/bindings/hash.lm2#L206)
 
   MD4 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD4, обрабатывая другой блок сообщения и обновляя context.
 
   **Форма вызова [`apr_md4_update`](../../docs/core_catalog/bindings/hash.lm2#L206):**
 
   ```lm2
-  hash\apr_util\md4_update(input_context input_input input_inputLen)
+  hash.apr_util\md4_update(input_context input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_md4.c:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-160)
@@ -1056,14 +1056,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5_final`](../../docs/core_catalog/bindings/hash.lm2#L334)
+- [`hash.md5_final`](../../docs/core_catalog/bindings/hash.lm2#L334)
 
   Доработка MD5. Завершает операцию дайджеста сообщения MD5, записывая дайджест сообщения и обнуляя context.
 
   **Форма вызова [`apr_md5_final`](../../docs/core_catalog/bindings/hash.lm2#L334):**
 
   ```lm2
-  hash\apr_util\md5_final(input_digest input_context)
+  hash.apr_util\md5_final(input_digest input_context)
   ```
 
   **Реализация C:** [apr_md5.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-288)
@@ -1076,14 +1076,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5_init`](../../docs/core_catalog/bindings/hash.lm2#L421)
+- [`hash.md5_init`](../../docs/core_catalog/bindings/hash.lm2#L421)
 
   MD5 Инициализируйте. Начинает операцию MD5, записывая новый context.
 
   **Форма вызова [`apr_md5_init`](../../docs/core_catalog/bindings/hash.lm2#L421):**
 
   ```lm2
-  hash\apr_util\md5_init(input_context)
+  hash.apr_util\md5_init(input_context)
   ```
 
   **Реализация C:** [apr_md5.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-145)
@@ -1096,14 +1096,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5_update`](../../docs/core_catalog/bindings/hash.lm2#L236)
+- [`hash.md5_update`](../../docs/core_catalog/bindings/hash.lm2#L236)
 
   MD5 блокирует операцию обновления. Продолжите операцию дайджеста сообщения MD5, обрабатывая другой блок сообщения и обновляя context.
 
   **Форма вызова [`apr_md5_update`](../../docs/core_catalog/bindings/hash.lm2#L236):**
 
   ```lm2
-  hash\apr_util\md5_update(input_context input_input input_inputLen)
+  hash.apr_util\md5_update(input_context input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_md5.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-278)
@@ -1116,14 +1116,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L346)
+- [`hash.sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L346)
 
   Завершить расчет дайджеста SHA.
 
   **Форма вызова [`apr_sha1_final`](../../docs/core_catalog/bindings/hash.lm2#L346):**
 
   ```lm2
-  hash\apr_util\sha1_final(input_digest input_context)
+  hash.apr_util\sha1_final(input_digest input_context)
   ```
 
   **Реализация C:** [apr_sha1.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-313)
@@ -1136,14 +1136,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L431)
+- [`hash.sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L431)
 
   Инициализируйте дайджест SHA.
 
   **Форма вызова [`apr_sha1_init`](../../docs/core_catalog/bindings/hash.lm2#L431):**
 
   ```lm2
-  hash\apr_util\sha1_init(input_context)
+  hash.apr_util\sha1_init(input_context)
   ```
 
   **Реализация C:** [apr_sha1.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-206)
@@ -1156,14 +1156,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L264)
+- [`hash.sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L264)
 
   Обновите дайджест SHA.
 
   **Форма вызова [`apr_sha1_update`](../../docs/core_catalog/bindings/hash.lm2#L264):**
 
   ```lm2
-  hash\apr_util\sha1_update(input_context input_input input_inputLen)
+  hash.apr_util\sha1_update(input_context input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_sha1.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-259)
@@ -1176,14 +1176,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L278)
+- [`hash.sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L278)
 
   Обновите дайджест SHA двоичными данными.
 
   **Форма вызова [`apr_sha1_update_binary`](../../docs/core_catalog/bindings/hash.lm2#L278):**
 
   ```lm2
-  hash\apr_util\sha1_update_binary(input_context input_input input_inputLen)
+  hash.apr_util\sha1_update_binary(input_context input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_sha1.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_sha1.c&lang=ru#line-220)
@@ -1196,14 +1196,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L220)
+- [`hash.md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L220)
 
   Настройка перевода MDr4. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
   **Форма вызова [`apr_md4_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L220):**
 
   ```lm2
-  hash\apr_util\md4_set_xlate(input_context input_xlate)
+  hash.apr_util\md4_set_xlate(input_context input_xlate)
   ```
 
   **Реализация C:** [apr_md4.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-136)
@@ -1235,7 +1235,7 @@
 | `ptr`, `a`, `b`, `lhs`, `rhs`, `acc`, `val` | Исходный адрес и векторные значения для вспомогательных инструкций xxHash; multiply-accumulate прибавляет произведения к значению `acc`, `revb` переставляет байты вектора `val`. |
 | `v64`, `shift` | 64-битное значение и число битов: `xorshift64` возвращает `v64 XOR (v64 >> shift)`. |
 
-- [`hash\crc16`](../../docs/core_catalog/bindings/hash.lm2#L657)
+- [`hash.crc16`](../../docs/core_catalog/bindings/hash.lm2#L657)
 
   Вычислите значение CRC-16 .
 
@@ -1244,7 +1244,7 @@
   **Форма вызова [`SDL_crc16`](../../docs/core_catalog/bindings/hash.lm2#L657):**
 
   ```lm2
-  hash\sdl\crc16(input_crc input_data input_len)
+  hash.sdl\crc16(input_crc input_data input_len)
   ```
 
   <details>
@@ -1270,7 +1270,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`hash\sdl\crc32`](../../docs/core_catalog/bindings/hash.lm2#L673)
+- [`hash.sdl\crc32`](../../docs/core_catalog/bindings/hash.lm2#L673)
 
   Вычислите значение CRC-32 .
 
@@ -1279,7 +1279,7 @@
   **Форма вызова [`SDL_crc32`](../../docs/core_catalog/bindings/hash.lm2#L673):**
 
   ```lm2
-  hash\sdl\crc32(input_crc input_data input_len)
+  hash.sdl\crc32(input_crc input_data input_len)
   ```
 
   <details>
@@ -1305,7 +1305,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`hash\murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L689)
+- [`hash.murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L689)
 
   Вычислите 32-битное значение MurmurHash3 для блока данных.
 
@@ -1314,7 +1314,7 @@
   **Форма вызова [`SDL_murmur3_32`](../../docs/core_catalog/bindings/hash.lm2#L689):**
 
   ```lm2
-  hash\sdl\murmur3_32(input_data input_len input_seed)
+  hash.sdl\murmur3_32(input_data input_len input_seed)
   ```
 
   <details>
@@ -1342,14 +1342,14 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`hash\XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L1161)
+- [`hash.XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L1161)
 
   Выполняет невыровненную векторную загрузку и меняет местами ее byte с прямым порядком byte.
 
   **Форма вызова [`XXH_vec_loadu`](../../docs/core_catalog/bindings/hash.lm2#L1161):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_loadu(input_ptr)
+  hash.xxhash_modern\XXH_vec_loadu(input_ptr)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4321) · [LMX adapter: hash.lm2:1155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1155)
@@ -1362,12 +1362,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L2806)
+- [`hash.XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L2806)
 
   **Форма вызова [`XXH_vec_mule`](../../docs/core_catalog/bindings/hash.lm2#L2806):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mule(input_a input_b)
+  hash.xxhash_modern\XXH_vec_mule(input_a input_b)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4355) · [LMX adapter: hash.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2800)
@@ -1380,14 +1380,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L2813)
+- [`hash.XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L2813)
 
   Адаптировано из https://github.com/google/highwayhash/blob/master/highwayhash/hh_vsx.h.
 
   **Форма вызова [`XXH_vec_mulo`](../../docs/core_catalog/bindings/hash.lm2#L2813):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_mulo(input_a input_b)
+  hash.xxhash_modern\XXH_vec_mulo(input_a input_b)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4349) · [LMX adapter: hash.lm2:2800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2800)
@@ -1400,14 +1400,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L2850)
+- [`hash.XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L2850)
 
   Полифилл для POWER9() из vec_revb().
 
   **Форма вызова [`XXH_vec_revb`](../../docs/core_catalog/bindings/hash.lm2#L2850):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vec_revb(input_val)
+  hash.xxhash_modern\XXH_vec_revb(input_val)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4309) · [LMX adapter: hash.lm2:2844](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2844)
@@ -1420,7 +1420,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2596)
+- [`hash.XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2596)
 
   Получает версию xxHash.
 
@@ -1429,7 +1429,7 @@
   **Форма вызова [`XXH_versionNumber`](../../docs/core_catalog/bindings/hash.lm2#L2596):**
 
   ```lm2
-  hash\xxhash_modern\XXH_versionNumber()
+  hash.xxhash_modern\XXH_versionNumber()
   ```
 
   <a id="worked-capi_040781edb2982009"></a>
@@ -1439,9 +1439,9 @@
 
   ```lm2
   ReadXXHVersionNumber:
-      return: hash\xxhash_modern\XXH_CONSTF_unsigned
+      return: hash.xxhash_modern\XXH_CONSTF_unsigned
       run:
-          return: hash\xxhash_modern\XXH_versionNumber()
+          return: hash.xxhash_modern\XXH_versionNumber()
   ```
 
   При вызове `run` получим значение типа `XXH_CONSTF_unsigned`. Его можно передать следующему методу с таким же типом входа.
@@ -1463,14 +1463,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L1151)
+- [`hash.XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L1151)
 
   `vld1q_u64`, но быстрее и безопаснее для alignment.
 
   **Форма вызова [`XXH_vld1q_u64`](../../docs/core_catalog/bindings/hash.lm2#L1151):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vld1q_u64(input_ptr)
+  hash.xxhash_modern\XXH_vld1q_u64(input_ptr)
   ```
 
   <details>
@@ -1495,14 +1495,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2233)
+- [`hash.XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2233)
 
   XXH_vmlal_low_u32 Предположим, что compiler преобразует это в vmlal_high_u32 на aarch64.
 
   **Форма вызова [`XXH_vmlal_high_u32`](../../docs/core_catalog/bindings/hash.lm2#L2233):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
+  hash.xxhash_modern\XXH_vmlal_high_u32(input_acc input_lhs input_rhs)
   ```
 
   **Реализация в заголовке — варианты исходников:** [xxhash.h:4176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4176) · [LMX adapter: hash.lm2:2224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2224) · [xxhash.h:4191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4191) · [LMX adapter: hash.lm2:2224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2224)
@@ -1515,14 +1515,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2241)
+- [`hash.XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2241)
 
   `vmlal_u32` на нижней и старшей половинах вектора.
 
   **Форма вызова [`XXH_vmlal_low_u32`](../../docs/core_catalog/bindings/hash.lm2#L2241):**
 
   ```lm2
-  hash\xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
+  hash.xxhash_modern\XXH_vmlal_low_u32(input_acc input_lhs input_rhs)
   ```
 
   <details>
@@ -1542,14 +1542,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2481)
+- [`hash.XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2481)
 
   Кажется, по какой-то причине код на GCC получается немного лучше.
 
   **Форма вызова [`XXH_xorshift64`](../../docs/core_catalog/bindings/hash.lm2#L2481):**
 
   ```lm2
-  hash\xxhash_modern\XXH_xorshift64(input_v64 input_shift)
+  hash.xxhash_modern\XXH_xorshift64(input_v64 input_shift)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4618) · [LMX adapter: hash.lm2:2473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2473)
@@ -1562,14 +1562,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L143)
+- [`hash.bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L143)
 
   Зашифруйте пароль с помощью алгоритма bcrypt
 
   **Форма вызова [`apr_bcrypt_encode`](../../docs/core_catalog/bindings/hash.lm2#L143):**
 
   ```lm2
-  hash\apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
+  hash.apr_util\bcrypt_encode(input_pw input_count input_salt input_salt_len input_out input_out_len)
   ```
 
   **Реализация C:** [apr_passwd.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=ru#line-302)
@@ -1582,14 +1582,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5`](../../docs/core_catalog/bindings/hash.lm2#L321)
+- [`hash.md5`](../../docs/core_catalog/bindings/hash.lm2#L321)
 
   MD5 за один шаг
 
   **Форма вызова [`apr_md5`](../../docs/core_catalog/bindings/hash.lm2#L321):**
 
   ```lm2
-  hash\apr_util\md5(input_digest input_input input_inputLen)
+  hash.apr_util\md5(input_digest input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_md5.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-321)
@@ -1602,14 +1602,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L107)
+- [`hash.md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L107)
 
   Зашифруйте пароль, используя алгоритм MD5.
 
   **Форма вызова [`apr_md5_encode`](../../docs/core_catalog/bindings/hash.lm2#L107):**
 
   ```lm2
-  hash\apr_util\md5_encode(input_password input_salt input_result input_nbytes)
+  hash.apr_util\md5_encode(input_password input_salt input_result input_nbytes)
   ```
 
   **Реализация C:** [apr_md5.c:504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-504)
@@ -1622,14 +1622,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L250)
+- [`hash.md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L250)
 
   Настройка перевода MD5. Предоставляет handle перевода APR, который будет использоваться для перевода содержимого перед вычислением дайджеста.
 
   **Форма вызова [`apr_md5_set_xlate`](../../docs/core_catalog/bindings/hash.lm2#L250):**
 
   ```lm2
-  hash\apr_util\md5_set_xlate(input_context input_xlate)
+  hash.apr_util\md5_set_xlate(input_context input_xlate)
   ```
 
   **Реализация C:** [apr_md5.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md5.c&lang=ru#line-163)
@@ -1642,14 +1642,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\password_validate`](../../docs/core_catalog/bindings/hash.lm2#L91)
+- [`hash.password_validate`](../../docs/core_catalog/bindings/hash.lm2#L91)
 
   Проверка хешей, созданных алгоритмами, поддерживаемыми APR: md5, bcrypt и sha1. хеши, созданные с помощью crypt, поддерживаются только на платформах, поддерживающих crypt(3), поэтому не полагайтесь на эту function, если вы не уверены, что ваше приложение будет запускаться только на платформах, которые ее поддерживают. На платформах, которые не поддерживают crypt(3), это возвращается к сравнению string открытого текста.
 
   **Форма вызова [`apr_password_validate`](../../docs/core_catalog/bindings/hash.lm2#L91):**
 
   ```lm2
-  hash\apr_util\password_validate(input_passwd input_hash)
+  hash.apr_util\password_validate(input_passwd input_hash)
   ```
 
   **Реализация C:** [apr_passwd.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_passwd.c&lang=ru#line-192)
@@ -1662,14 +1662,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L122)
+- [`hash.sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L122)
 
   Предоставьте средство SHA1 для шифрования/кодирования пароля в виде открытого текста таким образом, чтобы файл паролей был совместим с теми, которые обычно используются в установках Netscape Web и ldap.
 
   **Форма вызова [`apr_sha1_base64`](../../docs/core_catalog/bindings/hash.lm2#L122):**
 
   ```lm2
-  hash\apr_util\sha1_base64(input_clear input_len input_out)
+  hash.apr_util\sha1_base64(input_clear input_len input_out)
   ```
 
   <details>
@@ -1689,7 +1689,7 @@
 
   [По теме: Как Base64 переносит binary data через текстовый канал](../read.html?doc=html/reading/base64.ru.md&lang=ru)
 
-- [`hash\siphash`](../../docs/core_catalog/bindings/hash.lm2#L190)
+- [`hash.siphash`](../../docs/core_catalog/bindings/hash.lm2#L190)
 
   Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хэш сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
@@ -1698,7 +1698,7 @@
   **Форма вызова [`apr_siphash`](../../docs/core_catalog/bindings/hash.lm2#L190):**
 
   ```lm2
-  hash\apr_util\siphash(input_src input_len input_key input_c input_d)
+  hash.apr_util\siphash(input_src input_len input_key input_c input_d)
   ```
 
   **Реализация C:** [apr_siphash.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-98)
@@ -1711,7 +1711,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\siphash24`](../../docs/core_catalog/bindings/hash.lm2#L160)
+- [`hash.siphash24`](../../docs/core_catalog/bindings/hash.lm2#L160)
 
   Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
@@ -1720,7 +1720,7 @@
   **Форма вызова [`apr_siphash24`](../../docs/core_catalog/bindings/hash.lm2#L160):**
 
   ```lm2
-  hash\apr_util\siphash24(input_src input_len input_key)
+  hash.apr_util\siphash24(input_src input_len input_key)
   ```
 
   **Реализация C:** [apr_siphash.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-131)
@@ -1733,7 +1733,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L365)
+- [`hash.siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L365)
 
   Вычисляет SipHash-2-4, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
@@ -1742,7 +1742,7 @@
   **Форма вызова [`apr_siphash24_auth`](../../docs/core_catalog/bindings/hash.lm2#L365):**
 
   ```lm2
-  hash\apr_util\siphash24_auth(input_out input_src input_len input_key)
+  hash.apr_util\siphash24_auth(input_out input_src input_len input_key)
   ```
 
   **Реализация C:** [apr_siphash.c:152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-152)
@@ -1755,7 +1755,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\siphash48`](../../docs/core_catalog/bindings/hash.lm2#L170)
+- [`hash.siphash48`](../../docs/core_catalog/bindings/hash.lm2#L170)
 
   Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE).
 
@@ -1764,7 +1764,7 @@
   **Форма вызова [`apr_siphash48`](../../docs/core_catalog/bindings/hash.lm2#L170):**
 
   ```lm2
-  hash\apr_util\siphash48(input_src input_len input_key)
+  hash.apr_util\siphash48(input_src input_len input_key)
   ```
 
   **Реализация C:** [apr_siphash.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-161)
@@ -1777,7 +1777,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L377)
+- [`hash.siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L377)
 
   Вычисляет SipHash-4-8, , создавая 64-битный (APR_SIPHASH_DSIZE) хэш из сообщения и 128-битный secret key (APR_SIPHASH_KSIZE) в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
@@ -1786,7 +1786,7 @@
   **Форма вызова [`apr_siphash48_auth`](../../docs/core_catalog/bindings/hash.lm2#L377):**
 
   ```lm2
-  hash\apr_util\siphash48_auth(input_out input_src input_len input_key)
+  hash.apr_util\siphash48_auth(input_out input_src input_len input_key)
   ```
 
   **Реализация C:** [apr_siphash.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-188)
@@ -1799,7 +1799,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L399)
+- [`hash.siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L399)
 
   Вычисляет SipHash-c-d, создавая 64-битный (APR_SIPHASH_DSIZE) хеш из сообщения и 128-битный (APR_SIPHASH_KSIZE) secret key в возможно невыровненный buffer (используя представление с прямым порядком байтов, определенное авторами для совместимости), который можно использовать как MAC.
 
@@ -1808,7 +1808,7 @@
   **Форма вызова [`apr_siphash_auth`](../../docs/core_catalog/bindings/hash.lm2#L399):**
 
   ```lm2
-  hash\apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
+  hash.apr_util\siphash_auth(input_out input_src input_len input_key input_c input_d)
   ```
 
   **Реализация C:** [apr_siphash.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_siphash.c&lang=ru#line-121)
@@ -1821,14 +1821,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\adler32`](../../docs/core_catalog/bindings/hash.lm2#L492)
+- [`hash.adler32`](../../docs/core_catalog/bindings/hash.lm2#L492)
 
   /////////////////////////////////////////////////////////////
 
   **Форма вызова [`gb_adler32`](../../docs/core_catalog/bindings/hash.lm2#L492):**
 
   ```lm2
-  hash\gb\adler32(input_data input_len)
+  hash.gb\adler32(input_data input_len)
   ```
 
   <details>
@@ -1848,12 +1848,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\crc32`](../../docs/core_catalog/bindings/hash.lm2#L498)
+- [`hash.crc32`](../../docs/core_catalog/bindings/hash.lm2#L498)
 
   **Форма вызова [`gb_crc32`](../../docs/core_catalog/bindings/hash.lm2#L498):**
 
   ```lm2
-  hash\gb\crc32(input_data input_len)
+  hash.gb\crc32(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7220) · [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-484)
@@ -1866,12 +1866,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\crc64`](../../docs/core_catalog/bindings/hash.lm2#L528)
+- [`hash.crc64`](../../docs/core_catalog/bindings/hash.lm2#L528)
 
   **Форма вызова [`gb_crc64`](../../docs/core_catalog/bindings/hash.lm2#L528):**
 
   ```lm2
-  hash\gb\crc64(input_data input_len)
+  hash.gb\crc64(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7230) · [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-521)
@@ -1884,12 +1884,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\fnv32`](../../docs/core_catalog/bindings/hash.lm2#L504)
+- [`hash.fnv32`](../../docs/core_catalog/bindings/hash.lm2#L504)
 
   **Форма вызова [`gb_fnv32`](../../docs/core_catalog/bindings/hash.lm2#L504):**
 
   ```lm2
-  hash\gb\fnv32(input_data input_len)
+  hash.gb\fnv32(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7240) · [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-484)
@@ -1902,12 +1902,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L510)
+- [`hash.fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L510)
 
   **Форма вызова [`gb_fnv32a`](../../docs/core_catalog/bindings/hash.lm2#L510):**
 
   ```lm2
-  hash\gb\fnv32a(input_data input_len)
+  hash.gb\fnv32a(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7264) · [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-484)
@@ -1920,12 +1920,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\fnv64`](../../docs/core_catalog/bindings/hash.lm2#L534)
+- [`hash.fnv64`](../../docs/core_catalog/bindings/hash.lm2#L534)
 
   **Форма вызова [`gb_fnv64`](../../docs/core_catalog/bindings/hash.lm2#L534):**
 
   ```lm2
-  hash\gb\fnv64(input_data input_len)
+  hash.gb\fnv64(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7252) · [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-521)
@@ -1938,12 +1938,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L540)
+- [`hash.fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L540)
 
   **Форма вызова [`gb_fnv64a`](../../docs/core_catalog/bindings/hash.lm2#L540):**
 
   ```lm2
-  hash\gb\fnv64a(input_data input_len)
+  hash.gb\fnv64a(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7276) · [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-521)
@@ -1956,14 +1956,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\murmur32`](../../docs/core_catalog/bindings/hash.lm2#L517)
+- [`hash.murmur32`](../../docs/core_catalog/bindings/hash.lm2#L517)
 
   Начальное значение по умолчанию 0x9747b28c. Примечание (счет): я предпочитаю использовать murmur64 для большинства хэшей.
 
   **Форма вызова [`gb_murmur32`](../../docs/core_catalog/bindings/hash.lm2#L517):**
 
   ```lm2
-  hash\gb\murmur32(input_data input_len)
+  hash.gb\murmur32(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7288) · [LMX adapter: hash.lm2:484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-484)
@@ -1976,12 +1976,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L560)
+- [`hash.murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L560)
 
   **Форма вызова [`gb_murmur32_seed`](../../docs/core_catalog/bindings/hash.lm2#L560):**
 
   ```lm2
-  hash\gb\murmur32_seed(input_data input_len input_seed)
+  hash.gb\murmur32_seed(input_data input_len input_seed)
   ```
 
   **Реализация в заголовке:** [gb.h:7291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7291) · [LMX adapter: hash.lm2:551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-551)
@@ -1994,12 +1994,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\murmur64`](../../docs/core_catalog/bindings/hash.lm2#L546)
+- [`hash.murmur64`](../../docs/core_catalog/bindings/hash.lm2#L546)
 
   **Форма вызова [`gb_murmur64`](../../docs/core_catalog/bindings/hash.lm2#L546):**
 
   ```lm2
-  hash\gb\murmur64(input_data input_len)
+  hash.gb\murmur64(input_data input_len)
   ```
 
   **Реализация в заголовке:** [gb.h:7289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7289) · [LMX adapter: hash.lm2:521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-521)
@@ -2012,12 +2012,12 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L574)
+- [`hash.murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L574)
 
   **Форма вызова [`gb_murmur64_seed`](../../docs/core_catalog/bindings/hash.lm2#L574):**
 
   ```lm2
-  hash\gb\murmur64_seed(input_data input_len input_seed)
+  hash.gb\murmur64_seed(input_data input_len input_seed)
   ```
 
   **Реализация в заголовке:** [gb.h:7338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-7338) · [LMX adapter: hash.lm2:565](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-565)
@@ -2030,14 +2030,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`hash\md4`](../../docs/core_catalog/bindings/hash.lm2#L293)
+- [`hash.md4`](../../docs/core_catalog/bindings/hash.lm2#L293)
 
   Вычисление дайджеста MD4
 
   **Форма вызова [`apr_md4`](../../docs/core_catalog/bindings/hash.lm2#L293):**
 
   ```lm2
-  hash\apr_util\md4(input_digest input_input input_inputLen)
+  hash.apr_util\md4(input_digest input_input input_inputLen)
   ```
 
   **Реализация C:** [apr_md4.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fcrypto%2Fapr_md4.c&lang=ru#line-280)
@@ -2063,7 +2063,7 @@
 | `dst`, `h128` | `combine16` изменяет 16 байт `dst`: XOR с двумя 64-битными половинами `h128` в little-endian представлении. |
 | `lane` | Индекс изменяемого 64-битного накопителя для scalar-round/scramble; накопители и входной блок состоят из 8 элементов. |
 
-- [`hash\XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1889)
+- [`hash.XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1889)
 
   Вычисляет битовый хеш 128 для `data` с помощью XXH3.
 
@@ -2072,7 +2072,7 @@
   **Форма вызова [`XXH128`](../../docs/core_catalog/bindings/hash.lm2#L1889):**
 
   ```lm2
-  hash\xxhash_modern\XXH128(input_data input_len input_seed)
+  hash.xxhash_modern\XXH128(input_data input_len input_seed)
   ```
 
   <details>
@@ -2095,7 +2095,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1860)
+- [`hash.XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1860)
 
   Вычисляет 128-битовый вариант без начального значения XXH3 из `data.`.
 
@@ -2108,7 +2108,7 @@
   **Форма вызова [`XXH3_128bits`](../../docs/core_catalog/bindings/hash.lm2#L1860):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits(input_data input_len)
+  hash.xxhash_modern\XXH3_128bits(input_data input_len)
   ```
 
   <details>
@@ -2129,7 +2129,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2701)
+- [`hash.XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2701)
 
   Возвращает вычисленное хеш-значение XXH3 128-bit из `XXH3_state_t`.
 
@@ -2138,7 +2138,7 @@
   **Форма вызова [`XXH3_128bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2701):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_digest(input_statePtr)
+  hash.xxhash_modern\XXH3_128bits_digest(input_statePtr)
   ```
 
   <details>
@@ -2162,7 +2162,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1949)
+- [`hash.XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1949)
 
   Вычисляет 128-битный вариант XXH3 с помощью специального "secret".
 
@@ -2179,7 +2179,7 @@
   **Форма вызова [`XXH3_128bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1949):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
+  hash.xxhash_modern\XXH3_128bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   <details>
@@ -2199,7 +2199,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2017)
+- [`hash.XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2017)
 
   Вычисляет 128-битовый вариант хэша XXH3 `data.`.
 
@@ -2209,7 +2209,7 @@
   **Форма вызова [`XXH3_128bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L2017):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
+  hash.xxhash_modern\XXH3_128bits_withSecretandSeed(input_input input_length input_secret input_secretSize input_seed64)
   ```
 
   <details>
@@ -2229,7 +2229,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1898)
+- [`hash.XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1898)
 
   Вычисляет 128-битовый вариант хэша XXH3 `data.`.
 
@@ -2238,7 +2238,7 @@
   **Форма вызова [`XXH3_128bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1898):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
+  hash.xxhash_modern\XXH3_128bits_withSeed(input_data input_len input_seed)
   ```
 
   <details>
@@ -2266,7 +2266,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1873)
+- [`hash.XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1873)
 
   Вычисляет 64-битный вариант без начального значения XXH3 хэша `input.`.
 
@@ -2275,7 +2275,7 @@
   **Форма вызова [`XXH3_64bits`](../../docs/core_catalog/bindings/hash.lm2#L1873):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits(input_input input_length)
+  hash.xxhash_modern\XXH3_64bits(input_input input_length)
   ```
 
   <details>
@@ -2303,7 +2303,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2712)
+- [`hash.XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2712)
 
   Возвращает вычисленное хеш-значение XXH3 64-bit из `XXH3_state_t`.
 
@@ -2312,7 +2312,7 @@
   **Форма вызова [`XXH3_64bits_digest`](../../docs/core_catalog/bindings/hash.lm2#L2712):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_digest(input_statePtr)
+  hash.xxhash_modern\XXH3_64bits_digest(input_statePtr)
   ```
 
   <details>
@@ -2338,7 +2338,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1966)
+- [`hash.XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1966)
 
   Вычисляет 64-битовый вариант XXH3 с помощью специального "secret".
 
@@ -2347,7 +2347,7 @@
   **Форма вызова [`XXH3_64bits_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1966):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
+  hash.xxhash_modern\XXH3_64bits_withSecret(input_data input_len input_secret input_secretSize)
   ```
 
   <details>
@@ -2378,14 +2378,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1998)
+- [`hash.XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1998)
 
   Вычисляет 64/128-битовый вариант хэша XXH3 `data.`.
 
   **Форма вызова [`XXH3_64bits_withSecretandSeed`](../../docs/core_catalog/bindings/hash.lm2#L1998):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
+  hash.xxhash_modern\XXH3_64bits_withSecretandSeed(input_data input_len input_secret input_secretSize input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6489) · [LMX adapter: hash.lm2:1971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1971)
@@ -2398,7 +2398,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1913)
+- [`hash.XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1913)
 
   Вычисляет 64-битовый вариант хеша XXH3 `input.`.
 
@@ -2407,7 +2407,7 @@
   **Форма вызова [`XXH3_64bits_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1913):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
+  hash.xxhash_modern\XXH3_64bits_withSeed(input_input input_length input_seed)
   ```
 
   <details>
@@ -2437,12 +2437,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2065)
+- [`hash.XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2065)
 
   **Форма вызова [`XXH3_combine16`](../../docs/core_catalog/bindings/hash.lm2#L2065):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_combine16(input_dst input_h128)
+  hash.xxhash_modern\XXH3_combine16(input_dst input_h128)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7451) · [LMX adapter: hash.lm2:2059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2059)
@@ -2455,12 +2455,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L1648)
+- [`hash.XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L1648)
 
   **Форма вызова [`XXH3_digest_long`](../../docs/core_catalog/bindings/hash.lm2#L1648):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
+  hash.xxhash_modern\XXH3_digest_long(input_acc input_state input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6840) · [LMX adapter: hash.lm2:1638](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1638)
@@ -2473,7 +2473,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L2054)
+- [`hash.XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L2054)
 
   Получите секрет с высокой энтропией из любого пользовательского контента с именем customSeed.
 
@@ -2513,7 +2513,7 @@
   **Форма вызова [`XXH3_generateSecret`](../../docs/core_catalog/bindings/hash.lm2#L2054):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
+  hash.xxhash_modern\XXH3_generateSecret(input_secretBuffer input_secretSize input_customSeed input_customSeedSize)
   ```
 
   <a id="worked-capi_8cc758caf46133f6"></a>
@@ -2523,13 +2523,13 @@
 
   ```lm2
   ReadXXH3GenerateSecret:
-      secretBuffer :@hash\xxhash_modern\XXH_NOESCAPE_void
+      secretBuffer :@hash.xxhash_modern\XXH_NOESCAPE_void
       secretSize :size_t
-      customSeed :@hash\xxhash_modern\XXH_NOESCAPE_const_void
+      customSeed :@hash.xxhash_modern\XXH_NOESCAPE_const_void
       customSeedSize :size_t
-      return: hash\xxhash_modern\XXH_errorcode
+      return: hash.xxhash_modern\XXH_errorcode
       run:
-          return: hash\xxhash_modern\XXH3_generateSecret(secretBuffer secretSize customSeed customSeedSize)
+          return: hash.xxhash_modern\XXH3_generateSecret(secretBuffer secretSize customSeed customSeedSize)
   ```
 
   При вызове `run` получим значение типа `XXH_errorcode`. Его можно передать следующему методу с таким же типом входа.
@@ -2561,7 +2561,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L2030)
+- [`hash.XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L2030)
 
   Создайте тот же секрет, что и варианты _withSeed().
 
@@ -2598,7 +2598,7 @@
   **Форма вызова [`XXH3_generateSecret_fromSeed`](../../docs/core_catalog/bindings/hash.lm2#L2030):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
+  hash.xxhash_modern\XXH3_generateSecret_fromSeed(input_secretBuffer input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7504](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7504) · [LMX adapter: hash.lm2:2022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2022)
@@ -2611,14 +2611,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L2399)
+- [`hash.XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L2399)
 
   Скалярный раунд для `XXH3_accumulate_512_scalar`().
 
   **Форма вызова [`XXH3_scalarRound`](../../docs/core_catalog/bindings/hash.lm2#L2399):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
+  hash.xxhash_modern\XXH3_scalarRound(input_acc input_input input_secret input_lane)
   ```
 
   <details>
@@ -2638,12 +2638,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L2382)
+- [`hash.XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L2382)
 
   **Форма вызова [`XXH3_scalarScrambleRound`](../../docs/core_catalog/bindings/hash.lm2#L2382):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
+  hash.xxhash_modern\XXH3_scalarScrambleRound(input_acc input_secret input_lane)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6099) · [LMX adapter: hash.lm2:2372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2372)
@@ -2656,12 +2656,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2443)
+- [`hash.XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2443)
 
   **Форма вызова [`XXH3_initCustomSecret_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2443):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
+  hash.xxhash_modern\XXH3_initCustomSecret_rvv(input_customSecret input_seed64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5969) · [LMX adapter: hash.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2437)
@@ -2674,12 +2674,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2449)
+- [`hash.XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2449)
 
   **Форма вызова [`XXH3_initCustomSecret_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2449):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
+  hash.xxhash_modern\XXH3_initCustomSecret_scalar(input_customSecret input_seed64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6131) · [LMX adapter: hash.lm2:2437](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2437)
@@ -2706,14 +2706,14 @@
 | `memPtr`, `ptr`, `align`, `dst`, `v64` | Адрес чтения 32/64-битного слова и режим выравнивания; `writeLE64` записывает `v64` в 8 байт по адресу `dst` в little-endian порядке. |
 | `x`, `y`, `lhs`, `rhs` | Числовые множители для получения 64-битного произведения 32-битных значений. |
 
-- [`hash\XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L1178)
+- [`hash.XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L1178)
 
   Немного медленнее, чем XXH3_mix16B, но лучше обрабатывает умножение на ноль.
 
   **Форма вызова [`XXH128_mix32B`](../../docs/core_catalog/bindings/hash.lm2#L1178):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
+  hash.xxhash_modern\XXH128_mix32B(input_acc input_input_1 input_input_2 input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7064) · [LMX adapter: hash.lm2:1166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1166)
@@ -2726,12 +2726,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1470)
+- [`hash.XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1470)
 
   **Форма вызова [`XXH3_128bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1470):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
+  hash.xxhash_modern\XXH3_128bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hl128)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7268) · [LMX adapter: hash.lm2:1454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1454)
@@ -2744,12 +2744,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1281)
+- [`hash.XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1281)
 
   **Форма вызова [`XXH3_64bits_internal`](../../docs/core_catalog/bindings/hash.lm2#L1281):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
+  hash.xxhash_modern\XXH3_64bits_internal(input_input input_len input_seed64 input_secret input_secretLen input_f_hashLong)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6444) · [LMX adapter: hash.lm2:1265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1265)
@@ -2762,12 +2762,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2270)
+- [`hash.XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2270)
 
   **Форма вызова [`XXH3_accumulate_512_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2270):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_avx2(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5142) · [LMX adapter: hash.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2260)
@@ -2780,12 +2780,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2284)
+- [`hash.XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2284)
 
   **Форма вызова [`XXH3_accumulate_512_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2284):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_avx512(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5039) · [LMX adapter: hash.lm2:2274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2274)
@@ -2798,12 +2798,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L2311)
+- [`hash.XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L2311)
 
   **Форма вызова [`XXH3_accumulate_512_lasx`](../../docs/core_catalog/bindings/hash.lm2#L2311):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_lasx(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5822) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2816,12 +2816,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L2320)
+- [`hash.XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L2320)
 
   **Форма вызова [`XXH3_accumulate_512_lsx`](../../docs/core_catalog/bindings/hash.lm2#L2320):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_lsx(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5758) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2834,14 +2834,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L2330)
+- [`hash.XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L2330)
 
   Цикл массовой обработки для NEON и WASM SIMD128..
 
   **Форма вызова [`XXH3_accumulate_512_neon`](../../docs/core_catalog/bindings/hash.lm2#L2330):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_neon(input_acc input_input input_secret)
   ```
 
   <details>
@@ -2871,12 +2871,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2339)
+- [`hash.XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2339)
 
   **Форма вызова [`XXH3_accumulate_512_rvv`](../../docs/core_catalog/bindings/hash.lm2#L2339):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_rvv(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5894) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2889,14 +2889,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2349)
+- [`hash.XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2349)
 
   Обрабатывает блок byte данных 64, используя скалярный путь.
 
   **Форма вызова [`XXH3_accumulate_512_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2349):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_scalar(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6073) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2909,12 +2909,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2298)
+- [`hash.XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2298)
 
   **Форма вызова [`XXH3_accumulate_512_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2298):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_sse2(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5248) · [LMX adapter: hash.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2288)
@@ -2927,12 +2927,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L2358)
+- [`hash.XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L2358)
 
   **Форма вызова [`XXH3_accumulate_512_sve`](../../docs/core_catalog/bindings/hash.lm2#L2358):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_sve(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5648) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2945,12 +2945,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L2367)
+- [`hash.XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L2367)
 
   **Форма вызова [`XXH3_accumulate_512_vsx`](../../docs/core_catalog/bindings/hash.lm2#L2367):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
+  hash.xxhash_modern\XXH3_accumulate_512_vsx(input_acc input_input input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5578) · [LMX adapter: hash.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2302)
@@ -2963,12 +2963,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2497)
+- [`hash.XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2497)
 
   **Форма вызова [`XXH3_accumulate_sve`](../../docs/core_catalog/bindings/hash.lm2#L2497):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
+  hash.xxhash_modern\XXH3_accumulate_sve(input_acc input_input input_secret input_nbStripes)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5688) · [LMX adapter: hash.lm2:2486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2486)
@@ -2981,7 +2981,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2548)
+- [`hash.XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2548)
 
   Обрабатывает большой ввод для XXH3_update() и XXH3_digest_long().
 
@@ -2990,7 +2990,7 @@
   **Форма вызова [`XXH3_consumeStripes`](../../docs/core_catalog/bindings/hash.lm2#L2548):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
+  hash.xxhash_modern\XXH3_consumeStripes(input_acc input_nbStripesSoFarPtr input_nbStripesPerBlock input_input input_nbStripes input_secret input_secretLimit input_f_acc input_f_scramble)
   ```
 
   <details>
@@ -3010,14 +3010,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1260)
+- [`hash.XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1260)
 
   Для производительности важно, чтобы XXH3_hashLong() не был встроенным.
 
   **Форма вызова [`XXH3_hashLong_128b_default`](../../docs/core_catalog/bindings/hash.lm2#L1260):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_128b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7208) · [LMX adapter: hash.lm2:1245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1245)
@@ -3030,12 +3030,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1386)
+- [`hash.XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1386)
 
   **Форма вызова [`XXH3_hashLong_128b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1386):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
+  hash.xxhash_modern\XXH3_hashLong_128b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7189) · [LMX adapter: hash.lm2:1370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1370)
@@ -3048,14 +3048,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1241)
+- [`hash.XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1241)
 
   Для производительности важно передать compiler `secretLen` (когда он статический), чтобы он мог правильно оптимизировать векторизованный цикл.
 
   **Форма вызова [`XXH3_hashLong_128b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1241):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_128b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   <details>
@@ -3075,14 +3075,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1490)
+- [`hash.XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1490)
 
   Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
   **Форма вызова [`XXH3_hashLong_128b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1490):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_128b_withSeed(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7256) · [LMX adapter: hash.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1475)
@@ -3095,12 +3095,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1220)
+- [`hash.XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1220)
 
   **Форма вызова [`XXH3_hashLong_128b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1220):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
+  hash.xxhash_modern\XXH3_hashLong_128b_withSeed_internal(input_input input_len input_seed64 input_f_acc input_f_scramble input_f_initSec)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7235) · [LMX adapter: hash.lm2:1205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1205)
@@ -3113,14 +3113,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1325)
+- [`hash.XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1325)
 
   С точки зрения производительности предпочтительно, чтобы XXH3_hashLong не был встроенным, поскольку это приводит к уменьшению размера function для небольших данных и упрощению кэширования инструкций. Обратите внимание, что внутри этой function no_inline мы встраиваем внутренний цикл и предоставляем статически определенный секретный размер, позволяющий оптимизировать векторный цикл.
 
   **Форма вызова [`XXH3_hashLong_64b_default`](../../docs/core_catalog/bindings/hash.lm2#L1325):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_64b_default(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6389) · [LMX adapter: hash.lm2:1308](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1308)
@@ -3133,12 +3133,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1365)
+- [`hash.XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1365)
 
   **Форма вызова [`XXH3_hashLong_64b_internal`](../../docs/core_catalog/bindings/hash.lm2#L1365):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
+  hash.xxhash_modern\XXH3_hashLong_64b_internal(input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6352) · [LMX adapter: hash.lm2:1349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1349)
@@ -3151,14 +3151,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1304)
+- [`hash.XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1304)
 
   Для производительности важно передавать размер секрета (когда он статический), чтобы compiler мог правильно оптимизировать векторизованный цикл. Это существенно влияет на производительность ключей "medium" (<1 KB)  при использовании набора инструкций AVX. Когда размер секрета неизвестен или на GCC 12 , где сочетание NO_INLINE и FORCE_INLINE нарушается - да, это XXH_NO_INLINE.
 
   **Форма вызова [`XXH3_hashLong_64b_withSecret`](../../docs/core_catalog/bindings/hash.lm2#L1304):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_64b_withSecret(input_input input_len input_seed64 input_secret input_secretLen)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6375) · [LMX adapter: hash.lm2:1286](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1286)
@@ -3171,14 +3171,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1344)
+- [`hash.XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1344)
 
   Для производительности важно, чтобы XXH3_hashLong не был встроенным.
 
   **Форма вызова [`XXH3_hashLong_64b_withSeed`](../../docs/core_catalog/bindings/hash.lm2#L1344):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
+  hash.xxhash_modern\XXH3_hashLong_64b_withSeed(input_input input_len input_seed input_secret input_secretLen)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6431) · [LMX adapter: hash.lm2:1329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1329)
@@ -3191,14 +3191,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1449)
+- [`hash.XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1449)
 
   Создайте собственный ключ на основе изменения XXH3_kSecret по умолчанию с начальным значением, а затем используйте этот ключ для хеширования в длинном режиме.
 
   **Форма вызова [`XXH3_hashLong_64b_withSeed_internal`](../../docs/core_catalog/bindings/hash.lm2#L1449):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
+  hash.xxhash_modern\XXH3_hashLong_64b_withSeed_internal(input_input input_len input_seed input_f_acc input_f_scramble input_f_initSec)
   ```
 
   <details>
@@ -3221,12 +3221,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2520)
+- [`hash.XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2520)
 
   **Форма вызова [`XXH3_hashLong_internal_loop`](../../docs/core_catalog/bindings/hash.lm2#L2520):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
+  hash.xxhash_modern\XXH3_hashLong_internal_loop(input_acc input_input input_len input_secret input_secretSize input_f_acc input_f_scramble)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6272) · [LMX adapter: hash.lm2:2502](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2502)
@@ -3239,14 +3239,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2093)
+- [`hash.XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2093)
 
   Допущение: размер `secret` >= XXH3_SECRET_SIZE_MIN.
 
   **Форма вызова [`XXH3_len_0to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2093):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_0to16_128b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7045) · [LMX adapter: hash.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2081)
@@ -3259,12 +3259,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2135)
+- [`hash.XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2135)
 
   **Форма вызова [`XXH3_len_0to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2135):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_0to16_64b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4741) · [LMX adapter: hash.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2124)
@@ -3277,12 +3277,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1540)
+- [`hash.XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1540)
 
   **Форма вызова [`XXH3_len_129to240_128b`](../../docs/core_catalog/bindings/hash.lm2#L1540):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
+  hash.xxhash_modern\XXH3_len_129to240_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7120) · [LMX adapter: hash.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1526)
@@ -3295,12 +3295,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1568)
+- [`hash.XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1568)
 
   **Форма вызова [`XXH3_len_129to240_64b`](../../docs/core_catalog/bindings/hash.lm2#L1568):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
+  hash.xxhash_modern\XXH3_len_129to240_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4876) · [LMX adapter: hash.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1554)
@@ -3313,12 +3313,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1550)
+- [`hash.XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1550)
 
   **Форма вызова [`XXH3_len_17to128_128b`](../../docs/core_catalog/bindings/hash.lm2#L1550):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
+  hash.xxhash_modern\XXH3_len_17to128_128b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7076) · [LMX adapter: hash.lm2:1526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1526)
@@ -3331,14 +3331,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1579)
+- [`hash.XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1579)
 
   Для ключей среднего диапазона XXH3 использует вариант Mum-hash.
 
   **Форма вызова [`XXH3_len_17to128_64b`](../../docs/core_catalog/bindings/hash.lm2#L1579):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
+  hash.xxhash_modern\XXH3_len_17to128_64b(input_input input_len input_secret input_secretSize input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4840](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4840) · [LMX adapter: hash.lm2:1554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1554)
@@ -3351,14 +3351,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L2104)
+- [`hash.XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L2104)
 
   ======================================= XXH3 128 bits (также известный как вариант XXH128) ========================================== XXH3 с bit 128 имеет лучшее смешивание и прочность, чем вариант с bit 64, даже не считая значительно большего размер вывода.
 
   **Форма вызова [`XXH3_len_1to3_128b`](../../docs/core_catalog/bindings/hash.lm2#L2104):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_1to3_128b(input_input input_len input_secret input_seed)
   ```
 
   <details>
@@ -3382,14 +3382,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L2144)
+- [`hash.XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L2144)
 
   При очень коротких длинах входных данных недостаточно, чтобы полностью скрыть секреты или использовать весь секрет.
 
   **Форма вызова [`XXH3_len_1to3_64b`](../../docs/core_catalog/bindings/hash.lm2#L2144):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_1to3_64b(input_input input_len input_secret input_seed)
   ```
 
   <details>
@@ -3415,12 +3415,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L2112)
+- [`hash.XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L2112)
 
   **Форма вызова [`XXH3_len_4to8_128b`](../../docs/core_catalog/bindings/hash.lm2#L2112):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_4to8_128b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6943) · [LMX adapter: hash.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2081)
@@ -3433,12 +3433,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L2152)
+- [`hash.XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L2152)
 
   **Форма вызова [`XXH3_len_4to8_64b`](../../docs/core_catalog/bindings/hash.lm2#L2152):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_4to8_64b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4708) · [LMX adapter: hash.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2124)
@@ -3451,12 +3451,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2120)
+- [`hash.XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2120)
 
   **Форма вызова [`XXH3_len_9to16_128b`](../../docs/core_catalog/bindings/hash.lm2#L2120):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_9to16_128b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6970) · [LMX adapter: hash.lm2:2081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2081)
@@ -3469,12 +3469,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2160)
+- [`hash.XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2160)
 
   **Форма вызова [`XXH3_len_9to16_64b`](../../docs/core_catalog/bindings/hash.lm2#L2160):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
+  hash.xxhash_modern\XXH3_len_9to16_64b(input_input input_len input_secret input_seed)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4724) · [LMX adapter: hash.lm2:2124](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2124)
@@ -3487,14 +3487,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1521)
+- [`hash.XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1521)
 
   DISCLAIMER: путь кода среднего размера, построенный на XXH3_mix16B() (длины от 17 до 240), имеет известные проблемы с коллизиями. XXH3 — это некриптографический хеш: устойчивость к коллизиям не является одной из его гарантий, а начальное число (или пользовательский секрет) только делает преднамеренные коллизии *усложняющими*, но не является границей безопасности. Тем не менее, эти недостатки документированы здесь, чтобы пользователи, полагающиеся на начальное значение низкой вероятности столкновения для каждой пары, знали, чего ожидать.
 
   **Форма вызова [`XXH3_mix16B`](../../docs/core_catalog/bindings/hash.lm2#L1521):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
+  hash.xxhash_modern\XXH3_mix16B(input_input input_secret input_seed64)
   ```
 
   <details>
@@ -3532,12 +3532,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1503)
+- [`hash.XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1503)
 
   **Форма вызова [`XXH3_mix2Accs`](../../docs/core_catalog/bindings/hash.lm2#L1503):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
+  hash.xxhash_modern\XXH3_mix2Accs(input_acc input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6305) · [LMX adapter: hash.lm2:1495](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1495)
@@ -3550,7 +3550,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_avx2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_de4f1a92b1b8b1e1)
+- [`hash.XXH3_scrambleAcc_avx2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_de4f1a92b1b8b1e1)
 
   **Форма вызова `XXH3_scrambleAcc_avx2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3564,7 +3564,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_avx512`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b727f5634931d72b)
+- [`hash.XXH3_scrambleAcc_avx512`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b727f5634931d72b)
 
   XXH3_scrambleAcc: шифрует аккумуляторы для улучшения смешивания.
 
@@ -3598,7 +3598,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_lasx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e30849b89f0144a5)
+- [`hash.XXH3_scrambleAcc_lasx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_e30849b89f0144a5)
 
   **Форма вызова `XXH3_scrambleAcc_lasx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3612,7 +3612,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_lsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1680c2be9980631b)
+- [`hash.XXH3_scrambleAcc_lsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_1680c2be9980631b)
 
   **Форма вызова `XXH3_scrambleAcc_lsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3626,7 +3626,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_neon`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b880b90303149929)
+- [`hash.XXH3_scrambleAcc_neon`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_b880b90303149929)
 
   **Форма вызова `XXH3_scrambleAcc_neon`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3640,7 +3640,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_rvv`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_97f4f147cc069c63)
+- [`hash.XXH3_scrambleAcc_rvv`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_97f4f147cc069c63)
 
   **Форма вызова `XXH3_scrambleAcc_rvv`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3654,14 +3654,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2255)
+- [`hash.XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2255)
 
   Перемешивает аккумуляторы после прочтения большого фрагмента.
 
   **Форма вызова [`XXH3_scrambleAcc_scalar`](../../docs/core_catalog/bindings/hash.lm2#L2255):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
+  hash.xxhash_modern\XXH3_scrambleAcc_scalar(input_acc input_secret)
   ```
 
   **Реализация в заголовке:** [xxhash.h:6122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-6122) · [LMX adapter: hash.lm2:2246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2246)
@@ -3674,7 +3674,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_sse2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d523b2b61a48315e)
+- [`hash.XXH3_scrambleAcc_sse2`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_d523b2b61a48315e)
 
   **Форма вызова `XXH3_scrambleAcc_sse2`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3688,7 +3688,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_scrambleAcc_vsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6cebb4ceafdbe727)
+- [`hash.XXH3_scrambleAcc_vsx`](../../docs/core_catalog/bindings/help/text_hash_extra_xxhash_modern.md#method-capi_6cebb4ceafdbe727)
 
   **Форма вызова `XXH3_scrambleAcc_vsx`:** Не удалось разрешить извлечённое исходное объявление; Результат: составное объявление C необходимо уточнить по исходникам
 
@@ -3702,7 +3702,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L2839)
+- [`hash.XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L2839)
 
   Вычисляет длинное умножение 32 на 64-bit.
 
@@ -3711,7 +3711,7 @@
   **Форма вызова [`XXH_mult32to64`](../../docs/core_catalog/bindings/hash.lm2#L2839):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64(input_x input_y)
+  hash.xxhash_modern\XXH_mult32to64(input_x input_y)
   ```
 
   <a id="worked-capi_fc3a42549028395c"></a>
@@ -3721,11 +3721,11 @@
 
   ```lm2
   ReadXXHMult32to64:
-      x :hash\xxhash_modern\xxh_u64
-      y :hash\xxhash_modern\xxh_u64
-      return: hash\xxhash_modern\xxh_u64
+      x :hash.xxhash_modern\xxh_u64
+      y :hash.xxhash_modern\xxh_u64
+      return: hash.xxhash_modern\xxh_u64
       run:
-          return: hash\xxhash_modern\XXH_mult32to64(x y)
+          return: hash.xxhash_modern\XXH_mult32to64(x y)
   ```
 
   При вызове `run` получим значение типа `xxh_u64`. Его можно передать следующему методу с таким же типом входа.
@@ -3751,14 +3751,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L2827)
+- [`hash.XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L2827)
 
   В XXH3_scalarRound(), GCC  и Clang есть аналогичная проблема с кодогенерацией, когда они выдают лишнюю mask и полное умножение-сложение 64-bit (MADD X-форма).
 
   **Форма вызова [`XXH_mult32to64_add64`](../../docs/core_catalog/bindings/hash.lm2#L2827):**
 
   ```lm2
-  hash\xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
+  hash.xxhash_modern\XXH_mult32to64_add64(input_lhs input_rhs input_acc)
   ```
 
   <details>
@@ -3782,12 +3782,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L1120)
+- [`hash.XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L1120)
 
   **Форма вызова [`XXH_readBE32`](../../docs/core_catalog/bindings/hash.lm2#L1120):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE32(input_memPtr)
+  hash.xxhash_modern\XXH_readBE32(input_memPtr)
   ```
 
   **Реализация в заголовке — варианты исходников:** [xxhash.h:2871](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2871) · [LMX adapter: hash.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1115) · [xxhash.h:2886](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2886) · [LMX adapter: hash.lm2:1115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1115)
@@ -3800,12 +3800,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L1135)
+- [`hash.XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L1135)
 
   **Форма вызова [`XXH_readBE64`](../../docs/core_catalog/bindings/hash.lm2#L1135):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readBE64(input_memPtr)
+  hash.xxhash_modern\XXH_readBE64(input_memPtr)
   ```
 
   **Реализация в заголовке — варианты исходников:** [xxhash.h:3436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3436) · [LMX adapter: hash.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1130) · [xxhash.h:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3455) · [LMX adapter: hash.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1130)
@@ -3818,14 +3818,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L1126)
+- [`hash.XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L1126)
 
   XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
   **Форма вызова [`XXH_readLE32`](../../docs/core_catalog/bindings/hash.lm2#L1126):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32(input_memPtr)
+  hash.xxhash_modern\XXH_readLE32(input_memPtr)
   ```
 
   <details>
@@ -3845,12 +3845,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1399)
+- [`hash.XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1399)
 
   **Форма вызова [`XXH_readLE32_align`](../../docs/core_catalog/bindings/hash.lm2#L1399):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE32_align(input_ptr input_align)
+  hash.xxhash_modern\XXH_readLE32_align(input_ptr input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:2893](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-2893) · [LMX adapter: hash.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1391)
@@ -3863,14 +3863,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L1141)
+- [`hash.XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L1141)
 
   XXH_FORCE_MEMORY_ACCESS==3  — это загрузка со сдвигом байтов, не зависящая от порядка байтов.
 
   **Форма вызова [`XXH_readLE64`](../../docs/core_catalog/bindings/hash.lm2#L1141):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64(input_memPtr)
+  hash.xxhash_modern\XXH_readLE64(input_memPtr)
   ```
 
   **Реализация в заголовке — варианты исходников:** [xxhash.h:3423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3423) · [LMX adapter: hash.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1130) · [xxhash.h:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3450) · [LMX adapter: hash.lm2:1130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1130)
@@ -3883,12 +3883,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1411)
+- [`hash.XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1411)
 
   **Форма вызова [`XXH_readLE64_align`](../../docs/core_catalog/bindings/hash.lm2#L1411):**
 
   ```lm2
-  hash\xxhash_modern\XXH_readLE64_align(input_ptr input_align)
+  hash.xxhash_modern\XXH_readLE64_align(input_ptr input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3462) · [LMX adapter: hash.lm2:1403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1403)
@@ -3901,12 +3901,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2076)
+- [`hash.XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2076)
 
   **Форма вызова [`XXH_writeLE64`](../../docs/core_catalog/bindings/hash.lm2#L2076):**
 
   ```lm2
-  hash\xxhash_modern\XXH_writeLE64(input_dst input_v64)
+  hash.xxhash_modern\XXH_writeLE64(input_dst input_v64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:4987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-4987) · [LMX adapter: hash.lm2:2070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2070)
@@ -3919,12 +3919,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2411)
+- [`hash.XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2411)
 
   **Форма вызова [`XXH3_initCustomSecret_avx2`](../../docs/core_catalog/bindings/hash.lm2#L2411):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
+  hash.xxhash_modern\XXH3_initCustomSecret_avx2(input_customSecret input_seed64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5205) · [LMX adapter: hash.lm2:2404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2404)
@@ -3937,12 +3937,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2422)
+- [`hash.XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2422)
 
   **Форма вызова [`XXH3_initCustomSecret_avx512`](../../docs/core_catalog/bindings/hash.lm2#L2422):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
+  hash.xxhash_modern\XXH3_initCustomSecret_avx512(input_customSecret input_seed64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5112) · [LMX adapter: hash.lm2:2415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2415)
@@ -3955,12 +3955,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2433)
+- [`hash.XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2433)
 
   **Форма вызова [`XXH3_initCustomSecret_sse2`](../../docs/core_catalog/bindings/hash.lm2#L2433):**
 
   ```lm2
-  hash\xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
+  hash.xxhash_modern\XXH3_initCustomSecret_sse2(input_customSecret input_seed64)
   ```
 
   **Реализация в заголовке:** [xxhash.h:5312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-5312) · [LMX adapter: hash.lm2:2426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2426)
@@ -3984,7 +3984,7 @@
 | `statePtr` | Готовое потоковое состояние, из которого digest получает итоговый хеш. |
 | `acc`, `align` | Четыре 32-битных накопителя и режим выравнивания входа. `consumeLong` обновляет накопители, `mergeAccs` объединяет их. |
 
-- [`hash\XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1427)
+- [`hash.XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1427)
 
   Вычисляет битовый хэш 32 для `input` с помощью xxHash32.
 
@@ -3993,7 +3993,7 @@
   **Форма вызова [`XXH32`](../../docs/core_catalog/bindings/hash.lm2#L1427):**
 
   ```lm2
-  hash\xxhash_modern\XXH32(input_input input_length input_seed)
+  hash.xxhash_modern\XXH32(input_input input_length input_seed)
   ```
 
   <details>
@@ -4030,12 +4030,12 @@
       run:
           known :[]char "abc"
           bytes :[]uchar [97 98 0 99]
-          hash\xxhash_modern\XXH32_hash_t:
-              whole := hash\XXH32(@bytes[0] 4 0)
-              prefix := hash\XXH32(@bytes[0] 2 0)
-          if: whole = prefix || hash\XXH32(@known[0] 3 0) != 0x32d153ff
+          hash.xxhash_modern\XXH32_hash_t:
+              whole := hash.XXH32(@bytes[0] 4 0)
+              prefix := hash.XXH32(@bytes[0] 2 0)
+          if: whole = prefix || hash.XXH32(@known[0] 3 0) != 0x32d153ff
               return: 1
-          if: hash\XXH32(@bytes[0] 4 42) = whole
+          if: hash.XXH32(@bytes[0] 4 42) = whole
               return: 1
           Standard\puts("xxhash-binary-length: ok")
           return: 0
@@ -4045,7 +4045,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-binary-length.lm3&lang=ru&ref=main#line-1)
 
-- [`hash\XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2468)
+- [`hash.XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2468)
 
   Потребляет блок данных для XXH32().
 
@@ -4054,7 +4054,7 @@
   **Форма вызова [`XXH32_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2468):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
+  hash.xxhash_modern\XXH32_consumeLong(input_acc input_input input_len input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3037) · [LMX adapter: hash.lm2:2454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2454)
@@ -4067,7 +4067,7 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L2773)
+- [`hash.XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L2773)
 
   Возвращает рассчитанное значение хеш-функции из `XXH32_state_t`.
 
@@ -4076,7 +4076,7 @@
   **Форма вызова [`XXH32_digest`](../../docs/core_catalog/bindings/hash.lm2#L2773):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_digest(input_statePtr)
+  hash.xxhash_modern\XXH32_digest(input_statePtr)
   ```
 
   <a id="worked-capi_b75898e006e14d91"></a>
@@ -4086,10 +4086,10 @@
 
   ```lm2
   ReadXXH32Digest:
-      const: statePtr :@hash\xxhash_modern\XXH32_state_t
-      return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+      const: statePtr :@hash.xxhash_modern\XXH32_state_t
+      return: hash.xxhash_modern\XXH_PUREF_XXH32_hash_t
       run:
-          return: hash\xxhash_modern\XXH32_digest(statePtr)
+          return: hash.xxhash_modern\XXH32_digest(statePtr)
   ```
 
   При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4117,12 +4117,12 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2177)
+- [`hash.XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2177)
 
   **Форма вызова [`XXH32_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2177):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
+  hash.xxhash_modern\XXH32_endian_align(input_input input_len input_seed input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3181) · [LMX adapter: hash.lm2:2165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2165)
@@ -4135,14 +4135,14 @@
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2784)
+- [`hash.XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2784)
 
   Объединяет дорожки аккумулятора для XXH32().
 
   **Форма вызова [`XXH32_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2784):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_mergeAccs(input_acc)
+  hash.xxhash_modern\XXH32_mergeAccs(input_acc)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3064) · [LMX adapter: hash.lm2:2778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2778)
@@ -4163,11 +4163,11 @@
 ```lm2
 TextHash:
     const: bytes :@
-    return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+    return: hash.xxhash_modern\XXH_PUREF_XXH32_hash_t
     run:
         length :size_t 3
-        seed :hash\xxhash_modern\XXH32_hash_t 0
-        return: hash\xxhash_modern\XXH32(bytes length seed)
+        seed :hash.xxhash_modern\XXH32_hash_t 0
+        return: hash.xxhash_modern\XXH32(bytes length seed)
 ```
 
 Получим 852579327. Для воспроизводимого сравнения нужны те же байты, длина и начальное значение.
@@ -4191,7 +4191,7 @@ TextHash:
 | `statePtr` | Готовое потоковое состояние, из которого digest получает итоговый хеш. |
 | `acc`, `align` | Четыре 64-битных накопителя и режим выравнивания входа. `consumeLong` обновляет накопители, `mergeAccs` объединяет их. |
 
-- [`hash\XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1922)
+- [`hash.XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1922)
 
   Вычисляет битовый хэш 64 для `input` с помощью xxHash64.
 
@@ -4200,7 +4200,7 @@ TextHash:
   **Форма вызова [`XXH64`](../../docs/core_catalog/bindings/hash.lm2#L1922):**
 
   ```lm2
-  hash\xxhash_modern\XXH64(input_input input_length input_seed)
+  hash.xxhash_modern\XXH64(input_input input_length input_seed)
   ```
 
   <details>
@@ -4223,7 +4223,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2567)
+- [`hash.XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2567)
 
   Потребляет блок данных для XXH64().
 
@@ -4232,7 +4232,7 @@ TextHash:
   **Форма вызова [`XXH64_consumeLong`](../../docs/core_catalog/bindings/hash.lm2#L2567):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
+  hash.xxhash_modern\XXH64_consumeLong(input_acc input_input input_len input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3564) · [LMX adapter: hash.lm2:2553](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2553)
@@ -4245,7 +4245,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L2736)
+- [`hash.XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L2736)
 
   Возвращает вычисленное значение хеш-функции из `XXH64_state_t`.
 
@@ -4254,7 +4254,7 @@ TextHash:
   **Форма вызова [`XXH64_digest`](../../docs/core_catalog/bindings/hash.lm2#L2736):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_digest(input_statePtr)
+  hash.xxhash_modern\XXH64_digest(input_statePtr)
   ```
 
   <a id="worked-capi_0dc543cb77af2d6b"></a>
@@ -4264,10 +4264,10 @@ TextHash:
 
   ```lm2
   ReadXXH64Digest:
-      statePtr :@hash\xxhash_modern\XXH_NOESCAPE_const_XXH64_state_t
-      return: hash\xxhash_modern\XXH_PUREF_XXH64_hash_t
+      statePtr :@hash.xxhash_modern\XXH_NOESCAPE_const_XXH64_state_t
+      return: hash.xxhash_modern\XXH_PUREF_XXH64_hash_t
       run:
-          return: hash\xxhash_modern\XXH64_digest(statePtr)
+          return: hash.xxhash_modern\XXH64_digest(statePtr)
   ```
 
   При вызове `run` получим значение типа `XXH_PUREF_XXH64_hash_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4311,19 +4311,19 @@ TextHash:
               first := "first-"
               second := "second"
               whole := "first-second"
-          state :@hash\xxhash_modern\XXH64_state_t hash\XXH64_createState()
+          state :@hash.xxhash_modern\XXH64_state_t hash.XXH64_createState()
           if: state = 0
               return: 1
-          failed :int (hash\XXH64_reset(state 42) != 0)
+          failed :int (hash.XXH64_reset(state 42) != 0)
           if: failed = 0
-              failed := hash\XXH64_update(state @first[0] 6) != 0
+              failed := hash.XXH64_update(state @first[0] 6) != 0
           if: failed = 0
-              failed := hash\XXH64_digest(state) != hash\XXH64(@first[0] 6 42)
+              failed := hash.XXH64_digest(state) != hash.XXH64(@first[0] 6 42)
           if: failed = 0
-              failed := hash\XXH64_update(state @second[0] 6) != 0
+              failed := hash.XXH64_update(state @second[0] 6) != 0
           if: failed = 0
-              failed := hash\XXH64_digest(state) != hash\XXH64(@whole[0] 12 42)
-          if: hash\XXH64_freeState(state) != 0 || failed != 0
+              failed := hash.XXH64_digest(state) != hash.XXH64(@whole[0] 12 42)
+          if: hash.XXH64_freeState(state) != 0 || failed != 0
               return: 1
           Standard\puts("xxhash-stream-snapshot: ok")
           return: 0
@@ -4333,7 +4333,7 @@ TextHash:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-stream-snapshot.lm3&lang=ru&ref=main#line-1)
 
-- [`hash\XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2195)
+- [`hash.XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2195)
 
   Реализация `XXH64`().
 
@@ -4342,7 +4342,7 @@ TextHash:
   **Форма вызова [`XXH64_endian_align`](../../docs/core_catalog/bindings/hash.lm2#L2195):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
+  hash.xxhash_modern\XXH64_endian_align(input_input input_len input_seed input_align)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3682) · [LMX adapter: hash.lm2:2182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2182)
@@ -4355,14 +4355,14 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2795)
+- [`hash.XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2795)
 
   Объединяет дорожки аккумулятора для XXH64().
 
   **Форма вызова [`XXH64_mergeAccs`](../../docs/core_catalog/bindings/hash.lm2#L2795):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_mergeAccs(input_acc)
+  hash.xxhash_modern\XXH64_mergeAccs(input_acc)
   ```
 
   **Реализация в заголовке:** [xxhash.h:3600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-3600) · [LMX adapter: hash.lm2:2789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-2789)
@@ -4385,14 +4385,14 @@ TextHash:
 | `hash`, `dst`, `src` | Числовой хеш и каноническое big-endian представление размером 4/8/16 байт для XXH32/64/128. `canonicalFromHash` записывает `dst`, `hashFromCanonical` читает `src`. |
 | `h128_1`, `h128_2`, `h1`, `h2` | Два 128-битных хеша: `cmp` получает адреса и возвращает порядок, `isEqual` получает значения и проверяет равенство. |
 
-- [`hash\XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1660)
+- [`hash.XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1660)
 
   Преобразует `XXH128_hash_t` в `XXH128_canonical_t` с прямым порядком байтов.
 
   **Форма вызова [`XXH128_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1660):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
+  hash.xxhash_modern\XXH128_canonicalFromHash(input_dst input_hash)
   ```
 
   <details>
@@ -4429,10 +4429,10 @@ TextHash:
       return: int
       run:
           name :[]char "asset/texture.png"
-          value :hash\xxhash_modern\XXH128_hash_t hash\XXH3_128bits(@name[0] 17)
+          value :hash.xxhash_modern\XXH128_hash_t hash.XXH3_128bits(@name[0] 17)
           XxhashNative\Canonical128: bytes
-          hash\XXH128_canonicalFromHash(@bytes value)
-          restored :hash\xxhash_modern\XXH128_hash_t hash\XXH128_hashFromCanonical(@bytes)
+          hash.XXH128_canonicalFromHash(@bytes value)
+          restored :hash.xxhash_modern\XXH128_hash_t hash.XXH128_hashFromCanonical(@bytes)
           if: restored\low64 != value\low64 || restored\high64 != value\high64
               return: 1
           if: bytes\digest[0] != ((value\high64 >> 56) & 255)
@@ -4447,7 +4447,7 @@ TextHash:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fxxhash-canonical-128.lm3&lang=ru&ref=main#line-1)
 
-- [`hash\XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2749)
+- [`hash.XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2749)
 
   Сравнивает два `XXH128_hash_t`
 
@@ -4458,7 +4458,7 @@ TextHash:
   **Форма вызова [`XXH128_cmp`](../../docs/core_catalog/bindings/hash.lm2#L2749):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
+  hash.xxhash_modern\XXH128_cmp(input_h128_1 input_h128_2)
   ```
 
   <details>
@@ -4478,7 +4478,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2689)
+- [`hash.XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2689)
 
   Преобразует `XXH128_canonical_t` в собственный `XXH128_hash_t`.
 
@@ -4487,7 +4487,7 @@ TextHash:
   **Форма вызова [`XXH128_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2689):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_hashFromCanonical(input_src)
+  hash.xxhash_modern\XXH128_hashFromCanonical(input_src)
   ```
 
   <details>
@@ -4510,7 +4510,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L1110)
+- [`hash.XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L1110)
 
   Проверьте равенство двух значений XXH128_hash_t.
 
@@ -4520,7 +4520,7 @@ TextHash:
   **Форма вызова [`XXH128_isEqual`](../../docs/core_catalog/bindings/hash.lm2#L1110):**
 
   ```lm2
-  hash\xxhash_modern\XXH128_isEqual(input_h1 input_h2)
+  hash.xxhash_modern\XXH128_isEqual(input_h1 input_h2)
   ```
 
   **Реализация в заголовке:** [xxhash.h:7397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fxxhash%2Fxxhash.h&lang=ru#line-7397) · [LMX adapter: hash.lm2:1102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fhash.lm2&lang=ru#line-1102)
@@ -4533,14 +4533,14 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1591)
+- [`hash.XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1591)
 
   Преобразует `XXH32_hash_t` в `XXH32_canonical_t` с прямым порядком байтов.
 
   **Форма вызова [`XXH32_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1591):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
+  hash.xxhash_modern\XXH32_canonicalFromHash(input_dst input_hash)
   ```
 
   <details>
@@ -4563,7 +4563,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2761)
+- [`hash.XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2761)
 
   Преобразует `XXH32_canonical_t` в собственный `XXH32_hash_t`.
 
@@ -4572,7 +4572,7 @@ TextHash:
   **Форма вызова [`XXH32_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2761):**
 
   ```lm2
-  hash\xxhash_modern\XXH32_hashFromCanonical(input_src)
+  hash.xxhash_modern\XXH32_hashFromCanonical(input_src)
   ```
 
   <a id="worked-capi_1a816a8a97e669ae"></a>
@@ -4582,10 +4582,10 @@ TextHash:
 
   ```lm2
   ReadXXH32HashFromCanonical:
-      const: src :@hash\xxhash_modern\XXH32_canonical_t
-      return: hash\xxhash_modern\XXH_PUREF_XXH32_hash_t
+      const: src :@hash.xxhash_modern\XXH32_canonical_t
+      return: hash.xxhash_modern\XXH_PUREF_XXH32_hash_t
       run:
-          return: hash\xxhash_modern\XXH32_hashFromCanonical(src)
+          return: hash.xxhash_modern\XXH32_hashFromCanonical(src)
   ```
 
   При вызове `run` получим значение типа `XXH_PUREF_XXH32_hash_t`. Его можно передать следующему методу с таким же типом входа.
@@ -4610,14 +4610,14 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1802)
+- [`hash.XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1802)
 
   Преобразует `XXH64_hash_t` в `XXH64_canonical_t` с прямым порядком байтов.
 
   **Форма вызова [`XXH64_canonicalFromHash`](../../docs/core_catalog/bindings/hash.lm2#L1802):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
+  hash.xxhash_modern\XXH64_canonicalFromHash(input_dst input_hash)
   ```
 
   <details>
@@ -4640,7 +4640,7 @@ TextHash:
 
   [По теме: Как map и hash table находят value по key](../read.html?doc=html/reading/maps-hashes.ru.md&lang=ru)
 
-- [`hash\XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2724)
+- [`hash.XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2724)
 
   Преобразует `XXH64_canonical_t` в собственный `XXH64_hash_t`.
 
@@ -4649,7 +4649,7 @@ TextHash:
   **Форма вызова [`XXH64_hashFromCanonical`](../../docs/core_catalog/bindings/hash.lm2#L2724):**
 
   ```lm2
-  hash\xxhash_modern\XXH64_hashFromCanonical(input_src)
+  hash.xxhash_modern\XXH64_hashFromCanonical(input_src)
   ```
 
   <details>

@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_sljit.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [code\jit](../bindings/code.lm2#L696).
+Адаптеры: [code.jit](../bindings/code.lm2#L696).
 
 Версия: `0.95 header API; untagged snapshot`.
 Записей: **135**; кандидатов вызова: **96**; scalar prototypes: **1**.
 
-Пакеты: `code\jit`.
+Пакеты: `code.jit`.
 CMake: `LMX::sljit`.
 
 | Категория | Записи |

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `ui\window`.
+Группа: `ui.window`.
 
 Окно создают с размерами и свойствами, затем обслуживают его события и меняют состояние по запросам пользователя. Положение, видимость и режим отображения задаются отдельно; уничтожение окна завершает время жизни его ресурса.
 
@@ -37,7 +37,7 @@
 | `props` | Набор свойств для CreateWindowWithProperties. |
 | `window` | Окно, для которого создаётся OpenGL context. |
 
-- [`ui\window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533)
+- [`ui.window\CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533)
 
   Создать дочернее всплывающее окно указанного родительского окна.
 
@@ -46,7 +46,7 @@
   **Форма вызова [`SDL_CreatePopupWindow`](../../docs/core_catalog/bindings/ui.lm2#L14533):**
 
   ```lm2
-  ui\window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
+  ui.window\sdl\CreatePopupWindow(input_parent input_offset_x input_offset_y input_w input_h input_flags)
   ```
 
   <details>
@@ -105,7 +105,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318)
+- [`ui.window\CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318)
 
   Создать окно с указанными размерами и flag.
 
@@ -114,7 +114,7 @@
   **Форма вызова [`SDL_CreateWindow`](../../docs/core_catalog/bindings/ui.lm2#L14318):**
 
   ```lm2
-  ui\window\sdl\CreateWindow(input_title input_w input_h input_flags)
+  ui.window\sdl\CreateWindow(input_title input_w input_h input_flags)
   ```
 
   <details>
@@ -185,7 +185,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117)
+- [`ui.window\CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117)
 
   Создайте окно с указанными свойствами.
 
@@ -194,7 +194,7 @@
   **Форма вызова [`SDL_CreateWindowWithProperties`](../../docs/core_catalog/bindings/ui.lm2#L14117):**
 
   ```lm2
-  ui\window\sdl\CreateWindowWithProperties(input_props)
+  ui.window\sdl\CreateWindowWithProperties(input_props)
   ```
 
   <a id="worked-capi_de01ce8c18a99101"></a>
@@ -203,7 +203,7 @@
   Сохраним адрес, возвращённый `CreateWindowWithProperties`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ui\window\sdl\SDL_Window ui\window\sdl\CreateWindowWithProperties(props)
+  address :@ui.window\sdl\SDL_Window ui.window\sdl\CreateWindowWithProperties(props)
   hasAddress :int (address != 0)
   ```
 
@@ -305,7 +305,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040)
+- [`ui.window\GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040)
 
   Создайте context OpenGL для окна OpenGL и сделайте его текущим.
 
@@ -314,7 +314,7 @@
   **Форма вызова [`SDL_GL_CreateContext`](../../docs/core_catalog/bindings/ui.lm2#L15040):**
 
   ```lm2
-  ui\window\sdl\GL_CreateContext(input_window)
+  ui.window\sdl\GL_CreateContext(input_window)
   ```
 
   <details>
@@ -357,14 +357,14 @@
 | `window`, `context` | Окно, его surface либо OpenGL context, освобождаемые соответствующей Destroy-функцией. |
 | `displayID`, `w`, `h`, `refresh_rate`, `include_high_density_modes`, `closest` | Запрос ближайшего fullscreen-режима: монитор, размеры и частота в герцах. Флаг включает режимы высокой плотности; closest — выходное описание найденного режима. |
 
-- [`ui\window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279)
+- [`ui.window\DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279)
 
   Уничтожить окно.
 
   **Форма вызова [`SDL_DestroyWindow`](../../docs/core_catalog/bindings/ui.lm2#L15279):**
 
   ```lm2
-  ui\window\sdl\DestroyWindow(input_window)
+  ui.window\sdl\DestroyWindow(input_window)
   ```
 
   <details>
@@ -394,7 +394,7 @@
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153)
+- [`ui.window\DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153)
 
   Уничтожьте поверхность, связанную с окном.
 
@@ -403,7 +403,7 @@
   **Форма вызова [`SDL_DestroyWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15153):**
 
   ```lm2
-  ui\window\sdl\DestroyWindowSurface(input_window)
+  ui.window\sdl\DestroyWindowSurface(input_window)
   ```
 
   <details>
@@ -428,7 +428,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105)
+- [`ui.window\GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105)
 
   Удалить context OpenGL.
 
@@ -437,7 +437,7 @@
   **Форма вызова [`SDL_GL_DestroyContext`](../../docs/core_catalog/bindings/ui.lm2#L14105):**
 
   ```lm2
-  ui\window\sdl\GL_DestroyContext(input_context)
+  ui.window\sdl\GL_DestroyContext(input_context)
   ```
 
   <a id="worked-capi_841dc1780a6cd5c1"></a>
@@ -447,7 +447,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_DestroyContext(context)
+  flag :native_bool ui.window\sdl\GL_DestroyContext(context)
   if: flag
       matches += 1
   ```
@@ -475,7 +475,7 @@
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218)
+- [`ui.window\GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218)
 
   Получите максимальное соответствие запрошенному режиму отображения.
 
@@ -484,7 +484,7 @@
   **Форма вызова [`SDL_GetClosestFullscreenDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14218):**
 
   ```lm2
-  ui\window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
+  ui.window\sdl\GetClosestFullscreenDisplayMode(input_displayID input_w input_h input_refresh_rate input_include_high_density_modes input_closest)
   ```
 
   <details>
@@ -517,7 +517,7 @@
 
 Window выбирает окно для запроса захвата клавиатуры/мыши или родителя. GetGrabbedWindow вызывается без аргументов и возвращает окно с захватом.
 
-- [`ui\window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967)
+- [`ui.window\GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967)
 
   Получите окно, в котором в данный момент включен захват ввода.
 
@@ -526,7 +526,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetGrabbedWindow`](../../docs/core_catalog/bindings/ui.lm2#L14967):**
 
   ```lm2
-  ui\window\sdl\GetGrabbedWindow()
+  ui.window\sdl\GetGrabbedWindow()
   ```
 
   <details>
@@ -551,7 +551,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167)
+- [`ui.window\GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167)
 
   Получить режим захвата клавиатуры окна.
 
@@ -560,7 +560,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L15167):**
 
   ```lm2
-  ui\window\sdl\GetWindowKeyboardGrab(input_window)
+  ui.window\sdl\GetWindowKeyboardGrab(input_window)
   ```
 
   <details>
@@ -584,7 +584,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174)
+- [`ui.window\GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174)
 
   Получить режим захвата окна мышью.
 
@@ -593,7 +593,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L15174):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseGrab(input_window)
+  ui.window\sdl\GetWindowMouseGrab(input_window)
   ```
 
   <a id="worked-capi_337f2c18ea84971a"></a>
@@ -603,7 +603,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetWindowMouseGrab(window)
+  flag :native_bool ui.window\sdl\GetWindowMouseGrab(window)
   if: flag
       matches += 1
   ```
@@ -634,7 +634,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993)
+- [`ui.window\GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993)
 
   Получить родителя окна.
 
@@ -643,7 +643,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L14993):**
 
   ```lm2
-  ui\window\sdl\GetWindowParent(input_window)
+  ui.window\sdl\GetWindowParent(input_window)
   ```
 
   <details>
@@ -676,7 +676,7 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для показа, скрытия, сворачивания, разворачивания или поднятия. |
 | `x`, `y` | Входное положение системного меню в координатах клиентской области окна. |
 
-- [`ui\window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181)
+- [`ui.window\HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181)
 
   Скрыть окно.
 
@@ -685,7 +685,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_HideWindow`](../../docs/core_catalog/bindings/ui.lm2#L15181):**
 
   ```lm2
-  ui\window\sdl\HideWindow(input_window)
+  ui.window\sdl\HideWindow(input_window)
   ```
 
   <a id="worked-capi_42b9e9b998bc06d6"></a>
@@ -695,7 +695,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\HideWindow(window)
+  flag :native_bool ui.window\sdl\HideWindow(window)
   if: flag
       matches += 1
   ```
@@ -724,7 +724,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188)
+- [`ui.window\MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188)
 
   Попросите сделать окно как можно больше.
 
@@ -733,7 +733,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_MaximizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15188):**
 
   ```lm2
-  ui\window\sdl\MaximizeWindow(input_window)
+  ui.window\sdl\MaximizeWindow(input_window)
   ```
 
   <details>
@@ -767,7 +767,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195)
+- [`ui.window\MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195)
 
   Попросите свернуть окно до пиктограммы.
 
@@ -776,7 +776,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_MinimizeWindow`](../../docs/core_catalog/bindings/ui.lm2#L15195):**
 
   ```lm2
-  ui\window\sdl\MinimizeWindow(input_window)
+  ui.window\sdl\MinimizeWindow(input_window)
   ```
 
   <details>
@@ -809,7 +809,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202)
+- [`ui.window\RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202)
 
   Запросите, чтобы окно было поднято над другими окнами и получило фокус ввода.
 
@@ -818,7 +818,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_RaiseWindow`](../../docs/core_catalog/bindings/ui.lm2#L15202):**
 
   ```lm2
-  ui\window\sdl\RaiseWindow(input_window)
+  ui.window\sdl\RaiseWindow(input_window)
   ```
 
   <details>
@@ -842,7 +842,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209)
+- [`ui.window\RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209)
 
   Запросить восстановление размера и положения свернутого или развернутого окна.
 
@@ -851,7 +851,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_RestoreWindow`](../../docs/core_catalog/bindings/ui.lm2#L15209):**
 
   ```lm2
-  ui\window\sdl\RestoreWindow(input_window)
+  ui.window\sdl\RestoreWindow(input_window)
   ```
 
   <details>
@@ -884,7 +884,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216)
+- [`ui.window\ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216)
 
   Покажите окно.
 
@@ -893,7 +893,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_ShowWindow`](../../docs/core_catalog/bindings/ui.lm2#L15216):**
 
   ```lm2
-  ui\window\sdl\ShowWindow(input_window)
+  ui.window\sdl\ShowWindow(input_window)
   ```
 
   <details>
@@ -918,7 +918,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513)
+- [`ui.window\ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513)
 
   Отображение меню окна системного уровня.
 
@@ -927,7 +927,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_ShowWindowSystemMenu`](../../docs/core_catalog/bindings/ui.lm2#L14513):**
 
   ```lm2
-  ui\window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
+  ui.window\sdl\ShowWindowSystemMenu(input_window input_x input_y)
   ```
 
   <details>
@@ -963,7 +963,7 @@ Window выбирает окно для запроса захвата клави
 | `focusable`, `grabbed`, `modal` | Включение возможности фокуса, захвата ввода или модальности окна. |
 | `parent` | Новое родительское окно. |
 
-- [`ui\window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573)
+- [`ui.window\SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573)
 
   Установите, может ли окно иметь фокус ввода.
 
@@ -972,7 +972,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowFocusable`](../../docs/core_catalog/bindings/ui.lm2#L14573):**
 
   ```lm2
-  ui\window\sdl\SetWindowFocusable(input_window input_focusable)
+  ui.window\sdl\SetWindowFocusable(input_window input_focusable)
   ```
 
   <details>
@@ -994,7 +994,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599)
+- [`ui.window\SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599)
 
   Установите режим захвата клавиатуры окна.
 
@@ -1003,7 +1003,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowKeyboardGrab`](../../docs/core_catalog/bindings/ui.lm2#L14599):**
 
   ```lm2
-  ui\window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
+  ui.window\sdl\SetWindowKeyboardGrab(input_window input_grabbed)
   ```
 
   <details>
@@ -1036,7 +1036,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620)
+- [`ui.window\SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620)
 
   Переключить состояние окна на модальное.
 
@@ -1045,7 +1045,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowModal`](../../docs/core_catalog/bindings/ui.lm2#L14620):**
 
   ```lm2
-  ui\window\sdl\SetWindowModal(input_window input_modal)
+  ui.window\sdl\SetWindowModal(input_window input_modal)
   ```
 
   <a id="worked-capi_0d2e4dc0d4be9370"></a>
@@ -1055,7 +1055,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowModal(window modal)
+  flag :native_bool ui.window\sdl\SetWindowModal(window modal)
   if: flag
       matches += 1
   ```
@@ -1086,7 +1086,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607)
+- [`ui.window\SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607)
 
   Установите режим захвата окна мышью.
 
@@ -1095,7 +1095,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowMouseGrab`](../../docs/core_catalog/bindings/ui.lm2#L14607):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseGrab(input_window input_grabbed)
+  ui.window\sdl\SetWindowMouseGrab(input_window input_grabbed)
   ```
 
   <details>
@@ -1123,7 +1123,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005)
+- [`ui.window\SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005)
 
   Установите окно как дочернее по отношению к родительскому окну.
 
@@ -1132,7 +1132,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowParent`](../../docs/core_catalog/bindings/ui.lm2#L15005):**
 
   ```lm2
-  ui\window\sdl\SetWindowParent(input_window input_parent)
+  ui.window\sdl\SetWindowParent(input_window input_parent)
   ```
 
   <details>
@@ -1184,7 +1184,7 @@ Window выбирает окно для запроса захвата клави
 | `top`, `left`, `bottom`, `right` | Выходные размеры рамки окна по четырём сторонам. |
 | `min_aspect`, `max_aspect` | Выходные минимальное/максимальное отношение ширины к высоте. |
 
-- [`ui\window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885)
+- [`ui.window\EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885)
 
   Получите текущий активный дисплей EGL.
 
@@ -1193,7 +1193,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_EGL_GetCurrentDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14885):**
 
   ```lm2
-  ui\window\sdl\EGL_GetCurrentDisplay()
+  ui.window\sdl\EGL_GetCurrentDisplay()
   ```
 
   <details>
@@ -1215,7 +1215,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086)
+- [`ui.window\GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086)
 
   Получить информацию о текущем режиме отображения.
 
@@ -1224,7 +1224,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetCurrentDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14086):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayMode(input_displayID)
+  ui.window\sdl\GetCurrentDisplayMode(input_displayID)
   ```
 
   <details>
@@ -1251,7 +1251,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034)
+- [`ui.window\GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034)
 
   Получите ориентацию дисплея.
 
@@ -1260,7 +1260,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetCurrentDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14034):**
 
   ```lm2
-  ui\window\sdl\GetCurrentDisplayOrientation(input_displayID)
+  ui.window\sdl\GetCurrentDisplayOrientation(input_displayID)
   ```
 
   <details>
@@ -1284,7 +1284,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093)
+- [`ui.window\GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093)
 
   Получите информацию о режиме отображения рабочего стола.
 
@@ -1293,7 +1293,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDesktopDisplayMode`](../../docs/core_catalog/bindings/ui.lm2#L14093):**
 
   ```lm2
-  ui\window\sdl\GetDesktopDisplayMode(input_displayID)
+  ui.window\sdl\GetDesktopDisplayMode(input_displayID)
   ```
 
   <details>
@@ -1320,7 +1320,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232)
+- [`ui.window\GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232)
 
   Получите область рабочего стола, представленную дисплеем.
 
@@ -1329,7 +1329,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayBounds`](../../docs/core_catalog/bindings/ui.lm2#L14232):**
 
   ```lm2
-  ui\window\sdl\GetDisplayBounds(input_displayID input_rect)
+  ui.window\sdl\GetDisplayBounds(input_displayID input_rect)
   ```
 
   <a id="worked-capi_1b8672daaaf9e86b"></a>
@@ -1339,7 +1339,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetDisplayBounds(displayID rect)
+  flag :native_bool ui.window\sdl\GetDisplayBounds(displayID rect)
   if: flag
       matches += 1
   ```
@@ -1370,7 +1370,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075)
+- [`ui.window\GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075)
 
   Получите масштаб содержимого дисплея.
 
@@ -1379,7 +1379,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayContentScale`](../../docs/core_catalog/bindings/ui.lm2#L14075):**
 
   ```lm2
-  ui\window\sdl\GetDisplayContentScale(input_displayID)
+  ui.window\sdl\GetDisplayContentScale(input_displayID)
   ```
 
   <details>
@@ -1408,7 +1408,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292)
+- [`ui.window\GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292)
 
   Получите отображение, содержащее точку.
 
@@ -1417,7 +1417,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayForPoint`](../../docs/core_catalog/bindings/ui.lm2#L15292):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForPoint(input_point)
+  ui.window\sdl\GetDisplayForPoint(input_point)
   ```
 
   <details>
@@ -1442,7 +1442,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305)
+- [`ui.window\GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305)
 
   Получите дисплей, в основном содержащий прямоугольник.
 
@@ -1451,7 +1451,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayForRect`](../../docs/core_catalog/bindings/ui.lm2#L15305):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForRect(input_rect)
+  ui.window\sdl\GetDisplayForRect(input_rect)
   ```
 
   <details>
@@ -1476,7 +1476,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017)
+- [`ui.window\GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017)
 
   Получите отображение, связанное с окном.
 
@@ -1485,7 +1485,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayForWindow`](../../docs/core_catalog/bindings/ui.lm2#L15017):**
 
   ```lm2
-  ui\window\sdl\GetDisplayForWindow(input_window)
+  ui.window\sdl\GetDisplayForWindow(input_window)
   ```
 
   <details>
@@ -1510,7 +1510,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064)
+- [`ui.window\GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064)
 
   Получите имя дисплея в UTF-8 encoding.
 
@@ -1519,7 +1519,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayName`](../../docs/core_catalog/bindings/ui.lm2#L14064):**
 
   ```lm2
-  ui\window\sdl\GetDisplayName(input_displayID)
+  ui.window\sdl\GetDisplayName(input_displayID)
   ```
 
   <details>
@@ -1543,7 +1543,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053)
+- [`ui.window\GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053)
 
   Получите свойства, связанные с отображением.
 
@@ -1552,7 +1552,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayProperties`](../../docs/core_catalog/bindings/ui.lm2#L14053):**
 
   ```lm2
-  ui\window\sdl\GetDisplayProperties(input_displayID)
+  ui.window\sdl\GetDisplayProperties(input_displayID)
   ```
 
   <details>
@@ -1591,7 +1591,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240)
+- [`ui.window\GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240)
 
   Получите полезную область рабочего стола, представленную дисплеем, в координатах экрана.
 
@@ -1600,7 +1600,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplayUsableBounds`](../../docs/core_catalog/bindings/ui.lm2#L14240):**
 
   ```lm2
-  ui\window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
+  ui.window\sdl\GetDisplayUsableBounds(input_displayID input_rect)
   ```
 
   <details>
@@ -1629,7 +1629,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318)
+- [`ui.window\GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318)
 
   Получите список подключенных в данный момент дисплеев.
 
@@ -1638,7 +1638,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetDisplays`](../../docs/core_catalog/bindings/ui.lm2#L15318):**
 
   ```lm2
-  ui\window\sdl\GetDisplays(input_count)
+  ui.window\sdl\GetDisplays(input_count)
   ```
 
   <details>
@@ -1660,7 +1660,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255)
+- [`ui.window\GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255)
 
   Получите список полноэкранных режимов отображения, доступных на дисплее.
 
@@ -1669,7 +1669,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetFullscreenDisplayModes`](../../docs/core_catalog/bindings/ui.lm2#L14255):**
 
   ```lm2
-  ui\window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
+  ui.window\sdl\GetFullscreenDisplayModes(input_displayID input_count)
   ```
 
   <details>
@@ -1702,7 +1702,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042)
+- [`ui.window\GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042)
 
   Получите ориентацию дисплея, когда он не повернут.
 
@@ -1711,7 +1711,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetNaturalDisplayOrientation`](../../docs/core_catalog/bindings/ui.lm2#L14042):**
 
   ```lm2
-  ui\window\sdl\GetNaturalDisplayOrientation(input_displayID)
+  ui.window\sdl\GetNaturalDisplayOrientation(input_displayID)
   ```
 
   <details>
@@ -1735,7 +1735,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865)
+- [`ui.window\GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865)
 
   Верните основной дисплей.
 
@@ -1744,7 +1744,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetPrimaryDisplay`](../../docs/core_catalog/bindings/ui.lm2#L14865):**
 
   ```lm2
-  ui\window\sdl\GetPrimaryDisplay()
+  ui.window\sdl\GetPrimaryDisplay()
   ```
 
   <details>
@@ -1768,7 +1768,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750)
+- [`ui.window\GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750)
 
   Получите соотношение сторон клиентской области окна.
 
@@ -1777,7 +1777,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14750):**
 
   ```lm2
-  ui\window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
+  ui.window\sdl\GetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   <details>
@@ -1801,7 +1801,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838)
+- [`ui.window\GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838)
 
   Получить размер границ окна (декораций) вокруг клиентской области.
 
@@ -1810,7 +1810,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowBordersSize`](../../docs/core_catalog/bindings/ui.lm2#L14838):**
 
   ```lm2
-  ui\window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
+  ui.window\sdl\GetWindowBordersSize(input_window input_top input_left input_bottom input_right)
   ```
 
   <details>
@@ -1840,7 +1840,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119)
+- [`ui.window\GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119)
 
   Получите масштаб отображения контента относительно размера пикселя окна.
 
@@ -1849,7 +1849,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowDisplayScale`](../../docs/core_catalog/bindings/ui.lm2#L15119):**
 
   ```lm2
-  ui\window\sdl\GetWindowDisplayScale(input_window)
+  ui.window\sdl\GetWindowDisplayScale(input_window)
   ```
 
   <details>
@@ -1875,7 +1875,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259)
+- [`ui.window\GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259)
 
   Запросите режим отображения, который будет использоваться, когда окно отображается в полноэкранном режиме.
 
@@ -1884,7 +1884,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L15259):**
 
   ```lm2
-  ui\window\sdl\GetWindowFullscreenMode(input_window)
+  ui.window\sdl\GetWindowFullscreenMode(input_window)
   ```
 
   <details>
@@ -1909,7 +1909,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
+- [`ui.window\GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780)
 
   Получите максимальный размер клиентской области окна.
 
@@ -1918,7 +1918,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14780):**
 
   ```lm2
-  ui\window\sdl\GetWindowMaximumSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowMaximumSize(input_window input_w input_h)
   ```
 
   <details>
@@ -1943,7 +1943,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789)
+- [`ui.window\GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789)
 
   Получите минимальный размер клиентской области окна.
 
@@ -1952,7 +1952,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14789):**
 
   ```lm2
-  ui\window\sdl\GetWindowMinimumSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowMinimumSize(input_window input_w input_h)
   ```
 
   <details>
@@ -1977,7 +1977,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134)
+- [`ui.window\GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134)
 
   Получите плотность пикселей окна.
 
@@ -1986,7 +1986,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowPixelDensity`](../../docs/core_catalog/bindings/ui.lm2#L15134):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelDensity(input_window)
+  ui.window\sdl\GetWindowPixelDensity(input_window)
   ```
 
   <details>
@@ -2012,7 +2012,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052)
+- [`ui.window\GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052)
 
   Получите format пикселей, связанный с окном.
 
@@ -2021,7 +2021,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowPixelFormat`](../../docs/core_catalog/bindings/ui.lm2#L15052):**
 
   ```lm2
-  ui\window\sdl\GetWindowPixelFormat(input_window)
+  ui.window\sdl\GetWindowPixelFormat(input_window)
   ```
 
   <details>
@@ -2043,7 +2043,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821)
+- [`ui.window\GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821)
 
   Получите положение окна.
 
@@ -2052,7 +2052,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14821):**
 
   ```lm2
-  ui\window\sdl\GetWindowPosition(input_window input_x input_y)
+  ui.window\sdl\GetWindowPosition(input_window input_x input_y)
   ```
 
   <details>
@@ -2080,7 +2080,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798)
+- [`ui.window\GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798)
 
   Получите размер клиентской области окна.
 
@@ -2089,7 +2089,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14798):**
 
   ```lm2
-  ui\window\sdl\GetWindowSize(input_window input_w input_h)
+  ui.window\sdl\GetWindowSize(input_window input_w input_h)
   ```
 
   <details>
@@ -2118,7 +2118,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807)
+- [`ui.window\GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807)
 
   Получите размер клиентской области окна в пикселях.
 
@@ -2127,7 +2127,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowSizeInPixels`](../../docs/core_catalog/bindings/ui.lm2#L14807):**
 
   ```lm2
-  ui\window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
+  ui.window\sdl\GetWindowSizeInPixels(input_window input_w input_h)
   ```
 
   <details>
@@ -2163,7 +2163,7 @@ Window выбирает окно для запроса захвата клави
 | `min_aspect`, `max_aspect` | Границы отношения ширины к высоте; 0 снимает соответствующее ограничение. |
 | `bordered`, `fullscreen`, `mode`, `resizable` | Флаги рамки, изменения размеров и fullscreen. Mode выбирает fullscreen-режим монитора, NULL — режим рабочего стола. |
 
-- [`ui\window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433)
+- [`ui.window\SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433)
 
   Запросите установку соотношения сторон клиентской области окна.
 
@@ -2172,7 +2172,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowAspectRatio`](../../docs/core_catalog/bindings/ui.lm2#L14433):**
 
   ```lm2
-  ui\window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
+  ui.window\sdl\SetWindowAspectRatio(input_window input_min_aspect input_max_aspect)
   ```
 
   <details>
@@ -2206,7 +2206,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547)
+- [`ui.window\SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547)
 
   Установите состояние границы окна.
 
@@ -2215,7 +2215,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowBordered`](../../docs/core_catalog/bindings/ui.lm2#L14547):**
 
   ```lm2
-  ui\window\sdl\SetWindowBordered(input_window input_bordered)
+  ui.window\sdl\SetWindowBordered(input_window input_bordered)
   ```
 
   <details>
@@ -2243,7 +2243,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586)
+- [`ui.window\SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586)
 
   Запросите изменение полноэкранного состояния окна.
 
@@ -2252,7 +2252,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowFullscreen`](../../docs/core_catalog/bindings/ui.lm2#L14586):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreen(input_window input_fullscreen)
+  ui.window\sdl\SetWindowFullscreen(input_window input_fullscreen)
   ```
 
   <details>
@@ -2285,7 +2285,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703)
+- [`ui.window\SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703)
 
   Установите режим отображения, который будет использоваться, когда окно видимо и в полноэкранном режиме.
 
@@ -2294,7 +2294,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowFullscreenMode`](../../docs/core_catalog/bindings/ui.lm2#L14703):**
 
   ```lm2
-  ui\window\sdl\SetWindowFullscreenMode(input_window input_mode)
+  ui.window\sdl\SetWindowFullscreenMode(input_window input_mode)
   ```
 
   <details>
@@ -2326,7 +2326,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462)
+- [`ui.window\SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462)
 
   Установите максимальный размер клиентской области окна.
 
@@ -2335,7 +2335,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowMaximumSize`](../../docs/core_catalog/bindings/ui.lm2#L14462):**
 
   ```lm2
-  ui\window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
+  ui.window\sdl\SetWindowMaximumSize(input_window input_max_w input_max_h)
   ```
 
   <details>
@@ -2360,7 +2360,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476)
+- [`ui.window\SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476)
 
   Установите минимальный размер клиентской области окна.
 
@@ -2369,7 +2369,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowMinimumSize`](../../docs/core_catalog/bindings/ui.lm2#L14476):**
 
   ```lm2
-  ui\window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
+  ui.window\sdl\SetWindowMinimumSize(input_window input_min_w input_min_h)
   ```
 
   <details>
@@ -2394,7 +2394,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504)
+- [`ui.window\SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504)
 
   Запросите установку положения окна.
 
@@ -2403,7 +2403,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowPosition`](../../docs/core_catalog/bindings/ui.lm2#L14504):**
 
   ```lm2
-  ui\window\sdl\SetWindowPosition(input_window input_x input_y)
+  ui.window\sdl\SetWindowPosition(input_window input_x input_y)
   ```
 
   <details>
@@ -2438,7 +2438,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646)
+- [`ui.window\SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646)
 
   Установите состояние окна, размер которого может изменяться пользователем.
 
@@ -2447,7 +2447,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowResizable`](../../docs/core_catalog/bindings/ui.lm2#L14646):**
 
   ```lm2
-  ui\window\sdl\SetWindowResizable(input_window input_resizable)
+  ui.window\sdl\SetWindowResizable(input_window input_resizable)
   ```
 
   <details>
@@ -2475,7 +2475,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490)
+- [`ui.window\SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490)
 
   Запросите установку размера клиентской области окна.
 
@@ -2484,7 +2484,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowSize`](../../docs/core_catalog/bindings/ui.lm2#L14490):**
 
   ```lm2
-  ui\window\sdl\SetWindowSize(input_window input_w input_h)
+  ui.window\sdl\SetWindowSize(input_window input_w input_h)
   ```
 
   <a id="worked-capi_c9520de41834a2f3"></a>
@@ -2494,7 +2494,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowSize(window w h)
+  flag :native_bool ui.window\sdl\SetWindowSize(window w h)
   if: flag
       matches += 1
   ```
@@ -2546,7 +2546,7 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно для запроса флагов, заголовка, прозрачности, progress или surface. GetSystemTheme вызывается без аргументов. |
 | `vsync` | Выходной интервал вертикальной синхронизации surface. |
 
-- [`ui\window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028)
+- [`ui.window\EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028)
 
   Получите поверхность EGL, связанную с окном.
 
@@ -2555,7 +2555,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_EGL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15028):**
 
   ```lm2
-  ui\window\sdl\EGL_GetWindowSurface(input_window)
+  ui.window\sdl\EGL_GetWindowSurface(input_window)
   ```
 
   <details>
@@ -2577,7 +2577,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905)
+- [`ui.window\GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905)
 
   Получить текущую системную тему.
 
@@ -2586,7 +2586,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetSystemTheme`](../../docs/core_catalog/bindings/ui.lm2#L14905):**
 
   ```lm2
-  ui\window\sdl\GetSystemTheme()
+  ui.window\sdl\GetSystemTheme()
   ```
 
   <details>
@@ -2608,7 +2608,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086)
+- [`ui.window\GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086)
 
   Получите flag окон.
 
@@ -2617,7 +2617,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowFlags`](../../docs/core_catalog/bindings/ui.lm2#L15086):**
 
   ```lm2
-  ui\window\sdl\GetWindowFlags(input_window)
+  ui.window\sdl\GetWindowFlags(input_window)
   ```
 
   <details>
@@ -2648,7 +2648,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127)
+- [`ui.window\GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127)
 
   Получите непрозрачность окна.
 
@@ -2657,7 +2657,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L15127):**
 
   ```lm2
-  ui\window\sdl\GetWindowOpacity(input_window)
+  ui.window\sdl\GetWindowOpacity(input_window)
   ```
 
   <details>
@@ -2683,7 +2683,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064)
+- [`ui.window\GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064)
 
   Получите состояние индикатора выполнения для значка панели задач данного окна.
 
@@ -2692,7 +2692,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L15064):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressState(input_window)
+  ui.window\sdl\GetWindowProgressState(input_window)
   ```
 
   <details>
@@ -2714,7 +2714,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142)
+- [`ui.window\GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142)
 
   Получите значение индикатора выполнения для значка панели задач данного окна.
 
@@ -2723,7 +2723,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L15142):**
 
   ```lm2
-  ui\window\sdl\GetWindowProgressValue(input_window)
+  ui.window\sdl\GetWindowProgressValue(input_window)
   ```
 
   <details>
@@ -2745,7 +2745,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075)
+- [`ui.window\GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075)
 
   Получите свойства, связанные с окном.
 
@@ -2754,7 +2754,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowProperties`](../../docs/core_catalog/bindings/ui.lm2#L15075):**
 
   ```lm2
-  ui\window\sdl\GetWindowProperties(input_window)
+  ui.window\sdl\GetWindowProperties(input_window)
   ```
 
   <details>
@@ -2848,7 +2848,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248)
+- [`ui.window\GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248)
 
   Получите поверхность SDL, связанную с окном.
 
@@ -2857,7 +2857,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15248):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurface(input_window)
+  ui.window\sdl\GetWindowSurface(input_window)
   ```
 
   <details>
@@ -2892,7 +2892,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765)
+- [`ui.window\GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765)
 
   Получите VSync для поверхности окна.
 
@@ -2901,7 +2901,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14765):**
 
   ```lm2
-  ui\window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
+  ui.window\sdl\GetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   <a id="worked-capi_8ebc3e4c6c462dd1"></a>
@@ -2911,7 +2911,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GetWindowSurfaceVSync(window vsync)
+  flag :native_bool ui.window\sdl\GetWindowSurfaceVSync(window vsync)
   if: flag
       matches += 1
   ```
@@ -2939,7 +2939,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108)
+- [`ui.window\GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108)
 
   Получите заголовок окна.
 
@@ -2948,7 +2948,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_GetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L15108):**
 
   ```lm2
-  ui\window\sdl\GetWindowTitle(input_window)
+  ui.window\sdl\GetWindowTitle(input_window)
   ```
 
   <details>
@@ -2983,7 +2983,7 @@ Window выбирает окно для запроса захвата клави
 | `state`, `value` | SDL_ProgressState выбирает состояние системного индикатора задачи; value задаёт прогресс от 0 до 1. |
 | `vsync` | Интервал вертикальной синхронизации surface: 0 отключает ожидание, 1 обновляет каждый цикл. |
 
-- [`ui\window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674)
+- [`ui.window\SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674)
 
   Установите значок для окна.
 
@@ -2992,7 +2992,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowIcon`](../../docs/core_catalog/bindings/ui.lm2#L14674):**
 
   ```lm2
-  ui\window\sdl\SetWindowIcon(input_window input_icon)
+  ui.window\sdl\SetWindowIcon(input_window input_icon)
   ```
 
   <details>
@@ -3020,7 +3020,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404)
+- [`ui.window\SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404)
 
   Установите непрозрачность окна.
 
@@ -3029,7 +3029,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowOpacity`](../../docs/core_catalog/bindings/ui.lm2#L14404):**
 
   ```lm2
-  ui\window\sdl\SetWindowOpacity(input_window input_opacity)
+  ui.window\sdl\SetWindowOpacity(input_window input_opacity)
   ```
 
   <details>
@@ -3057,7 +3057,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376)
+- [`ui.window\SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376)
 
   Устанавливает состояние индикатора выполнения для значка панели задач данного окна.
 
@@ -3066,7 +3066,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowProgressState`](../../docs/core_catalog/bindings/ui.lm2#L14376):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressState(input_window input_state)
+  ui.window\sdl\SetWindowProgressState(input_window input_state)
   ```
 
   <details>
@@ -3088,7 +3088,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418)
+- [`ui.window\SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418)
 
   Устанавливает значение индикатора выполнения для значка панели задач данного окна.
 
@@ -3097,7 +3097,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowProgressValue`](../../docs/core_catalog/bindings/ui.lm2#L14418):**
 
   ```lm2
-  ui\window\sdl\SetWindowProgressValue(input_window input_value)
+  ui.window\sdl\SetWindowProgressValue(input_window input_value)
   ```
 
   <details>
@@ -3119,7 +3119,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687)
+- [`ui.window\SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687)
 
   Установите форму прозрачного окна.
 
@@ -3128,7 +3128,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowShape`](../../docs/core_catalog/bindings/ui.lm2#L14687):**
 
   ```lm2
-  ui\window\sdl\SetWindowShape(input_window input_shape)
+  ui.window\sdl\SetWindowShape(input_window input_shape)
   ```
 
   <details>
@@ -3156,7 +3156,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447)
+- [`ui.window\SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447)
 
   Переключите VSync для поверхности окна.
 
@@ -3165,7 +3165,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowSurfaceVSync`](../../docs/core_catalog/bindings/ui.lm2#L14447):**
 
   ```lm2
-  ui\window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
+  ui.window\sdl\SetWindowSurfaceVSync(input_window input_vsync)
   ```
 
   <details>
@@ -3193,7 +3193,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390)
+- [`ui.window\SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390)
 
   Установите заголовок окна.
 
@@ -3202,7 +3202,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_SetWindowTitle`](../../docs/core_catalog/bindings/ui.lm2#L14390):**
 
   ```lm2
-  ui\window\sdl\SetWindowTitle(input_window input_title)
+  ui.window\sdl\SetWindowTitle(input_window input_title)
   ```
 
   <a id="worked-capi_c88436d0a89c7f8c"></a>
@@ -3212,7 +3212,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\SetWindowTitle(window title)
+  flag :native_bool ui.window\sdl\SetWindowTitle(window title)
   if: flag
       matches += 1
   ```
@@ -3251,7 +3251,7 @@ Window выбирает окно для запроса захвата клави
 | `window` | Окно с программным surface для обновления или проверки его наличия. |
 | `rects`, `numrects` | Входной массив из numrects изменённых прямоугольников surface. |
 
-- [`ui\window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230)
+- [`ui.window\UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230)
 
   Скопируйте поверхность окна на экран.
 
@@ -3260,7 +3260,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_UpdateWindowSurface`](../../docs/core_catalog/bindings/ui.lm2#L15230):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurface(input_window)
+  ui.window\sdl\UpdateWindowSurface(input_window)
   ```
 
   <details>
@@ -3289,7 +3289,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735)
+- [`ui.window\UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735)
 
   Копирование участков поверхности окна на экран.
 
@@ -3298,7 +3298,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_UpdateWindowSurfaceRects`](../../docs/core_catalog/bindings/ui.lm2#L14735):**
 
   ```lm2
-  ui\window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
+  ui.window\sdl\UpdateWindowSurfaceRects(input_window input_rects input_numrects)
   ```
 
   <details>
@@ -3329,7 +3329,7 @@ Window выбирает окно для запроса захвата клави
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`ui\window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237)
+- [`ui.window\WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237)
 
   Возвращает значение, имеет ли окно связанную с ним поверхность.
 
@@ -3338,7 +3338,7 @@ Window выбирает окно для запроса захвата клави
   **Форма вызова [`SDL_WindowHasSurface`](../../docs/core_catalog/bindings/ui.lm2#L15237):**
 
   ```lm2
-  ui\window\sdl\WindowHasSurface(input_window)
+  ui.window\sdl\WindowHasSurface(input_window)
   ```
 
   <a id="worked-capi_4b42b46f466d7ec0"></a>
@@ -3348,7 +3348,7 @@ Window выбирает окно для запроса захвата клави
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\WindowHasSurface(window)
+  flag :native_bool ui.window\sdl\WindowHasSurface(window)
   if: flag
       matches += 1
   ```
@@ -3395,7 +3395,7 @@ Window выбирает окно для запроса захвата клави
 
 EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают аргументов и управляют системной заставкой.
 
-- [`ui\window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935)
+- [`ui.window\DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935)
 
   Предотвратите погасание экрана с помощью заставки.
 
@@ -3404,7 +3404,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_DisableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14935):**
 
   ```lm2
-  ui\window\sdl\DisableScreenSaver()
+  ui.window\sdl\DisableScreenSaver()
   ```
 
   <details>
@@ -3433,14 +3433,14 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273)
+- [`ui.window\EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273)
 
   Устанавливает callback для определения пользовательских array EGLAttrib для инициализации EGL.
 
   **Форма вызова [`SDL_EGL_SetAttributeCallbacks`](../../docs/core_catalog/bindings/ui.lm2#L14273):**
 
   ```lm2
-  ui\window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
+  ui.window\sdl\EGL_SetAttributeCallbacks(input_platformAttribCallback input_surfaceAttribCallback input_contextAttribCallback input_userdata)
   ```
 
   <details>
@@ -3466,7 +3466,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942)
+- [`ui.window\EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942)
 
   Разрешить закрытие экрана с помощью заставки.
 
@@ -3475,7 +3475,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_EnableScreenSaver`](../../docs/core_catalog/bindings/ui.lm2#L14942):**
 
   ```lm2
-  ui\window\sdl\EnableScreenSaver()
+  ui.window\sdl\EnableScreenSaver()
   ```
 
   <details>
@@ -3500,7 +3500,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287)
+- [`ui.window\GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287)
 
   Установите атрибут окна OpenGL перед созданием окна.
 
@@ -3509,7 +3509,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_SetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14287):**
 
   ```lm2
-  ui\window\sdl\GL_SetAttribute(input_attr input_value)
+  ui.window\sdl\GL_SetAttribute(input_attr input_value)
   ```
 
   <details>
@@ -3537,7 +3537,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196)
+- [`ui.window\GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196)
 
   Установите интервал замены для текущего context OpenGL.
 
@@ -3546,7 +3546,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_SetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L14196):**
 
   ```lm2
-  ui\window\sdl\GL_SetSwapInterval(input_interval)
+  ui.window\sdl\GL_SetSwapInterval(input_interval)
   ```
 
   <a id="worked-capi_0b81c4a5c435e9ca"></a>
@@ -3556,7 +3556,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   ```lm2
   interval :int 1
-  accepted :native_bool ui\window\sdl\GL_SetSwapInterval(interval)
+  accepted :native_bool ui.window\sdl\GL_SetSwapInterval(interval)
   ```
 
   Если драйвер отклонит запрос, `accepted` будет ложным.
@@ -3589,7 +3589,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949)
+- [`ui.window\ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949)
 
   Проверьте, включена ли в данный момент заставка.
 
@@ -3598,7 +3598,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_ScreenSaverEnabled`](../../docs/core_catalog/bindings/ui.lm2#L14949):**
 
   ```lm2
-  ui\window\sdl\ScreenSaverEnabled()
+  ui.window\sdl\ScreenSaverEnabled()
   ```
 
   <details>
@@ -3627,7 +3627,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633)
+- [`ui.window\SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633)
 
   Установите окно так, чтобы оно всегда было выше других.
 
@@ -3636,7 +3636,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_SetWindowAlwaysOnTop`](../../docs/core_catalog/bindings/ui.lm2#L14633):**
 
   ```lm2
-  ui\window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
+  ui.window\sdl\SetWindowAlwaysOnTop(input_window input_on_top)
   ```
 
   <details>
@@ -3662,7 +3662,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560)
+- [`ui.window\SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560)
 
   Установите окно для заполнения текущего пространства документа (только Emscripten).
 
@@ -3671,7 +3671,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_SetWindowFillDocument`](../../docs/core_catalog/bindings/ui.lm2#L14560):**
 
   ```lm2
-  ui\window\sdl\SetWindowFillDocument(input_window input_fill)
+  ui.window\sdl\SetWindowFillDocument(input_window input_fill)
   ```
 
   <details>
@@ -3703,7 +3703,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362)
+- [`ui.window\SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362)
 
   Обеспечьте callback, который определяет, имеет ли область окна специальные свойства.
 
@@ -3712,7 +3712,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_SetWindowHitTest`](../../docs/core_catalog/bindings/ui.lm2#L14362):**
 
   ```lm2
-  ui\window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
+  ui.window\sdl\SetWindowHitTest(input_window input_callback input_callback_data)
   ```
 
   <details>
@@ -3746,7 +3746,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718)
+- [`ui.window\SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718)
 
   Ограничивает курсор указанной областью окна.
 
@@ -3755,7 +3755,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_SetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L14718):**
 
   ```lm2
-  ui\window\sdl\SetWindowMouseRect(input_window input_rect)
+  ui.window\sdl\SetWindowMouseRect(input_window input_rect)
   ```
 
   <details>
@@ -3794,7 +3794,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `index`, `id`, `window` | Index выбирает видеодрайвер; id — SDL_WindowID для поиска окна. Window выбирает окно для остальных запросов. |
 | `size`, `rect`, `count` | ICCProfile записывает длину возвращённого профиля в байтах через size. SafeArea заполняет rect, GetWindows — число окон через count. |
 
-- [`ui\window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875)
+- [`ui.window\EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875)
 
   Получите текущую активную конфигурацию EGL.
 
@@ -3803,7 +3803,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_EGL_GetCurrentConfig`](../../docs/core_catalog/bindings/ui.lm2#L14875):**
 
   ```lm2
-  ui\window\sdl\EGL_GetCurrentConfig()
+  ui.window\sdl\EGL_GetCurrentConfig()
   ```
 
   <details>
@@ -3825,7 +3825,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164)
+- [`ui.window\EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164)
 
   Получите библиотечную function EGL по имени.
 
@@ -3834,7 +3834,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_EGL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14164):**
 
   ```lm2
-  ui\window\sdl\EGL_GetProcAddress(input_proc)
+  ui.window\sdl\EGL_GetProcAddress(input_proc)
   ```
 
   <details>
@@ -3860,7 +3860,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301)
+- [`ui.window\GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301)
 
   Получите фактическое значение атрибута из текущего context.
 
@@ -3869,7 +3869,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_GetAttribute`](../../docs/core_catalog/bindings/ui.lm2#L14301):**
 
   ```lm2
-  ui\window\sdl\GL_GetAttribute(input_attr input_value)
+  ui.window\sdl\GL_GetAttribute(input_attr input_value)
   ```
 
   <details>
@@ -3894,7 +3894,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895)
+- [`ui.window\GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895)
 
   Получите текущий активный context OpenGL.
 
@@ -3903,7 +3903,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_GetCurrentContext`](../../docs/core_catalog/bindings/ui.lm2#L14895):**
 
   ```lm2
-  ui\window\sdl\GL_GetCurrentContext()
+  ui.window\sdl\GL_GetCurrentContext()
   ```
 
   <details>
@@ -3927,7 +3927,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960)
+- [`ui.window\GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960)
 
   Получите текущее активное окно OpenGL.
 
@@ -3936,7 +3936,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_GetCurrentWindow`](../../docs/core_catalog/bindings/ui.lm2#L14960):**
 
   ```lm2
-  ui\window\sdl\GL_GetCurrentWindow()
+  ui.window\sdl\GL_GetCurrentWindow()
   ```
 
   <details>
@@ -3958,7 +3958,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172)
+- [`ui.window\GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172)
 
   Получите function OpenGL по имени.
 
@@ -3967,7 +3967,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_GetProcAddress`](../../docs/core_catalog/bindings/ui.lm2#L14172):**
 
   ```lm2
-  ui\window\sdl\GL_GetProcAddress(input_proc)
+  ui.window\sdl\GL_GetProcAddress(input_proc)
   ```
 
   <details>
@@ -4006,7 +4006,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343)
+- [`ui.window\GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343)
 
   Получите интервал подкачки для текущего context OpenGL.
 
@@ -4015,7 +4015,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_GetSwapInterval`](../../docs/core_catalog/bindings/ui.lm2#L15343):**
 
   ```lm2
-  ui\window\sdl\GL_GetSwapInterval(input_interval)
+  ui.window\sdl\GL_GetSwapInterval(input_interval)
   ```
 
   <a id="worked-capi_5b1d698fc2d70a54"></a>
@@ -4025,7 +4025,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_GetSwapInterval(interval)
+  flag :native_bool ui.window\sdl\GL_GetSwapInterval(interval)
   if: flag
       matches += 1
   ```
@@ -4055,7 +4055,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915)
+- [`ui.window\GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915)
 
   Получите имя инициализированного в данный момент видеодрайвера.
 
@@ -4064,7 +4064,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetCurrentVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14915):**
 
   ```lm2
-  ui\window\sdl\GetCurrentVideoDriver()
+  ui.window\sdl\GetCurrentVideoDriver()
   ```
 
   <details>
@@ -4092,7 +4092,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925)
+- [`ui.window\GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925)
 
   Получите количество видеодрайверов, скомпилированных в SDL.
 
@@ -4101,7 +4101,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetNumVideoDrivers`](../../docs/core_catalog/bindings/ui.lm2#L14925):**
 
   ```lm2
-  ui\window\sdl\GetNumVideoDrivers()
+  ui.window\sdl\GetNumVideoDrivers()
   ```
 
   <details>
@@ -4125,7 +4125,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184)
+- [`ui.window\GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184)
 
   Получите имя встроенного видеодрайвера.
 
@@ -4134,7 +4134,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetVideoDriver`](../../docs/core_catalog/bindings/ui.lm2#L14184):**
 
   ```lm2
-  ui\window\sdl\GetVideoDriver(input_index)
+  ui.window\sdl\GetVideoDriver(input_index)
   ```
 
   <details>
@@ -4163,7 +4163,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129)
+- [`ui.window\GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129)
 
   Получите окно из сохраненного ID.
 
@@ -4172,7 +4172,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindowFromID`](../../docs/core_catalog/bindings/ui.lm2#L14129):**
 
   ```lm2
-  ui\window\sdl\GetWindowFromID(input_id)
+  ui.window\sdl\GetWindowFromID(input_id)
   ```
 
   <details>
@@ -4198,7 +4198,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853)
+- [`ui.window\GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853)
 
   Получите необработанные данные профиля ICC для экрана, на котором в данный момент открыто окно.
 
@@ -4207,7 +4207,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindowICCProfile`](../../docs/core_catalog/bindings/ui.lm2#L14853):**
 
   ```lm2
-  ui\window\sdl\GetWindowICCProfile(input_window input_size)
+  ui.window\sdl\GetWindowICCProfile(input_window input_size)
   ```
 
   <details>
@@ -4229,7 +4229,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097)
+- [`ui.window\GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097)
 
   Получите числовой ID окна.
 
@@ -4238,7 +4238,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindowID`](../../docs/core_catalog/bindings/ui.lm2#L15097):**
 
   ```lm2
-  ui\window\sdl\GetWindowID(input_window)
+  ui.window\sdl\GetWindowID(input_window)
   ```
 
   <details>
@@ -4264,7 +4264,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270)
+- [`ui.window\GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270)
 
   Получите прямоугольник ограничения мыши окна.
 
@@ -4273,7 +4273,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindowMouseRect`](../../docs/core_catalog/bindings/ui.lm2#L15270):**
 
   ```lm2
-  ui\window\sdl\GetWindowMouseRect(input_window)
+  ui.window\sdl\GetWindowMouseRect(input_window)
   ```
 
   <details>
@@ -4299,7 +4299,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660)
+- [`ui.window\GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660)
 
   Найдите безопасную зону для этого окна.
 
@@ -4308,7 +4308,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindowSafeArea`](../../docs/core_catalog/bindings/ui.lm2#L14660):**
 
   ```lm2
-  ui\window\sdl\GetWindowSafeArea(input_window input_rect)
+  ui.window\sdl\GetWindowSafeArea(input_window input_rect)
   ```
 
   <details>
@@ -4332,7 +4332,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330)
+- [`ui.window\GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330)
 
   Получите список допустимых окон.
 
@@ -4341,7 +4341,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GetWindows`](../../docs/core_catalog/bindings/ui.lm2#L15330):**
 
   ```lm2
-  ui\window\sdl\GetWindows(input_count)
+  ui.window\sdl\GetWindows(input_count)
   ```
 
   <details>
@@ -4373,7 +4373,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 | `operation` | SDL_FlashOperation выбирает, как привлекать внимание к окну. |
 | `extension`, `path` | Extension — проверяемое имя расширения OpenGL; path — библиотека для загрузки, NULL выбирает системную. |
 
-- [`ui\window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332)
+- [`ui.window\FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332)
 
   Запросите окно, чтобы привлечь внимание пользователя.
 
@@ -4382,7 +4382,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_FlashWindow`](../../docs/core_catalog/bindings/ui.lm2#L14332):**
 
   ```lm2
-  ui\window\sdl\FlashWindow(input_window input_operation)
+  ui.window\sdl\FlashWindow(input_window input_operation)
   ```
 
   <details>
@@ -4404,7 +4404,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как GUI, controls и устройства ввода связывают человека с программой](../read.html?doc=html/reading/gui.ru.md&lang=ru)
 
-- [`ui\window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141)
+- [`ui.window\GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141)
 
   Проверьте, поддерживается ли расширение OpenGL для текущего context.
 
@@ -4413,7 +4413,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_ExtensionSupported`](../../docs/core_catalog/bindings/ui.lm2#L14141):**
 
   ```lm2
-  ui\window\sdl\GL_ExtensionSupported(input_extension)
+  ui.window\sdl\GL_ExtensionSupported(input_extension)
   ```
 
   <details>
@@ -4439,7 +4439,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152)
+- [`ui.window\GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152)
 
   Динамически загружать библиотеку OpenGL.
 
@@ -4448,7 +4448,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_LoadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14152):**
 
   ```lm2
-  ui\window\sdl\GL_LoadLibrary(input_path)
+  ui.window\sdl\GL_LoadLibrary(input_path)
   ```
 
   <a id="worked-capi_bee34dcccf7ecdf6"></a>
@@ -4458,7 +4458,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\window\sdl\GL_LoadLibrary(path)
+  flag :native_bool ui.window\sdl\GL_LoadLibrary(path)
   if: flag
       matches += 1
   ```
@@ -4491,7 +4491,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346)
+- [`ui.window\GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346)
 
   Настройте context OpenGL для рендеринга в окно OpenGL.
 
@@ -4500,7 +4500,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_MakeCurrent`](../../docs/core_catalog/bindings/ui.lm2#L14346):**
 
   ```lm2
-  ui\window\sdl\GL_MakeCurrent(input_window input_context)
+  ui.window\sdl\GL_MakeCurrent(input_window input_context)
   ```
 
   <details>
@@ -4526,7 +4526,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160)
+- [`ui.window\GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160)
 
   Обновите окно с помощью рендеринга OpenGL.
 
@@ -4535,7 +4535,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_GL_SwapWindow`](../../docs/core_catalog/bindings/ui.lm2#L15160):**
 
   ```lm2
-  ui\window\sdl\GL_SwapWindow(input_window)
+  ui.window\sdl\GL_SwapWindow(input_window)
   ```
 
   <details>
@@ -4561,7 +4561,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   [По теме: Как graphics pipeline превращает geometry сцены в изображение](../read.html?doc=html/reading/graphics-pipeline.ru.md&lang=ru)
 
-- [`ui\window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223)
+- [`ui.window\SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223)
 
   Блокировать до тех пор, пока не будет завершено любое ожидающее состояние окна.
 
@@ -4570,7 +4570,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
   **Форма вызова [`SDL_SyncWindow`](../../docs/core_catalog/bindings/ui.lm2#L15223):**
 
   ```lm2
-  ui\window\sdl\SyncWindow(input_window)
+  ui.window\sdl\SyncWindow(input_window)
   ```
 
   <details>
@@ -4610,14 +4610,14 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Возвращает атрибуты создаваемого OpenGL context к значениям по умолчанию.
 
-- [`ui\window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975)
+- [`ui.window\GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975)
 
   Сбросьте все ранее установленные атрибуты context OpenGL к значениям по умолчанию.
 
   **Форма вызова [`SDL_GL_ResetAttributes`](../../docs/core_catalog/bindings/ui.lm2#L14975):**
 
   ```lm2
-  ui\window\sdl\GL_ResetAttributes()
+  ui.window\sdl\GL_ResetAttributes()
   ```
 
   <a id="worked-capi_c571ba5a39a02311"></a>
@@ -4627,7 +4627,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   ```lm2
   if: settingsChanged
-      ui\window\sdl\GL_ResetAttributes()
+      ui.window\sdl\GL_ResetAttributes()
       settingsChanged := 0
   ```
 
@@ -4661,14 +4661,14 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
 Без аргументов. Освобождает библиотеку OpenGL, загруженную SDL_GL_LoadLibrary.
 
-- [`ui\window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981)
+- [`ui.window\GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981)
 
   Выгрузите библиотеку OpenGL, ранее загруженную функцией SDL_GL_LoadLibrary().
 
   **Форма вызова [`SDL_GL_UnloadLibrary`](../../docs/core_catalog/bindings/ui.lm2#L14981):**
 
   ```lm2
-  ui\window\sdl\GL_UnloadLibrary()
+  ui.window\sdl\GL_UnloadLibrary()
   ```
 
   <a id="worked-capi_55c7e2612ae9e3ce"></a>
@@ -4678,7 +4678,7 @@ EnableScreenSaver/DisableScreenSaver/ScreenSaverEnabled не принимают 
 
   ```lm2
   if: releasePending
-      ui\window\sdl\GL_UnloadLibrary()
+      ui.window\sdl\GL_UnloadLibrary()
       releasePending := 0
   ```
 

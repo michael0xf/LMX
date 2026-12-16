@@ -12,7 +12,7 @@ BitWidth:
     return: int
     run:
         number :int 1024
-        return: random\sobol\lmx_sobol_i4_bit_hi1(number)
+        return: random.sobol\lmx_sobol_i4_bit_hi1(number)
 ```
 
 Since 1024 is two to the tenth power, the highest set bit is in position 11. Zero gives 0.
@@ -55,7 +55,7 @@ int lmx_sobol_i4_bit_hi1 ( int n )
 **LMX example:**
 
 ```lm2
-random\sobol\lmx_sobol_i4_bit_hi1(1024)
+random.sobol\lmx_sobol_i4_bit_hi1(1024)
 ```
 
 Expected result — `11`.
@@ -63,7 +63,7 @@ Expected result — `11`.
 **Call shape [`lmx_sobol_i4_bit_hi1`](../random.lm2#L3251):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_bit_hi1(input_n)
+random.sobol\lmx_sobol_i4_bit_hi1(input_n)
 ```
 
 **C implementation:** [sobol_c99.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-36)
@@ -93,7 +93,7 @@ int lmx_sobol_i4_bit_lo0 ( int n )
 **Call shape [`lmx_sobol_i4_bit_lo0`](../random.lm2#L3256):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_bit_lo0(input_n)
+random.sobol\lmx_sobol_i4_bit_lo0(input_n)
 ```
 
 **C implementation:** [sobol_c99.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-105)
@@ -123,7 +123,7 @@ void lmx_sobol_i4_sobol ( int dim_num , int * seed , float quasi [ ] )
 **Call shape [`lmx_sobol_i4_sobol`](../random.lm2#L3328):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
+random.sobol\lmx_sobol_i4_sobol(input_dim_num input_seed input_quasi)
 ```
 
 **C implementation:** [sobol_c99.c:28523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28523)
@@ -149,7 +149,7 @@ SobolSquareSamples:
         expected :[8]float [0, 0, 0.5, 0.5, 0.75, 0.25, 0.25, 0.75]
         i :int 0
         while: i < 4
-            random\lmx_sobol_i4_sobol(2 @seed @point[0])
+            random.lmx_sobol_i4_sobol(2 @seed @point[0])
             Standard\assert(point[0] = expected[2 * i] && point[1] = expected[2 * i + 1])
             i := i + 1
         Standard\assert(seed = 4)
@@ -184,7 +184,7 @@ float * lmx_sobol_i4_sobol_generate ( int m , int n , int skip )
 **Call shape [`lmx_sobol_i4_sobol_generate`](../random.lm2#L3241):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
+random.sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 ```
 
 <a id="worked-capi_eaecd999e5c8238f"></a>
@@ -193,7 +193,7 @@ random\sobol\lmx_sobol_i4_sobol_generate(input_m input_n input_skip)
 Save the address returned by `lmx_sobol_i4_sobol_generate` and check it before accessing the data.
 
 ```lm2
-address :@float random\sobol\lmx_sobol_i4_sobol_generate(m n skip)
+address :@float random.sobol\lmx_sobol_i4_sobol_generate(m n skip)
 hasAddress :int (address != 0)
 ```
 
@@ -228,7 +228,7 @@ int lmx_sobol_i4_uniform ( int b , int c , int * seed )
 **Call shape [`lmx_sobol_i4_uniform`](../random.lm2#L3314):**
 
 ```lm2
-random\sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
+random.sobol\lmx_sobol_i4_uniform(input_b input_c input_seed)
 ```
 
 **C implementation:** [sobol_c99.c:13893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13893)
@@ -258,7 +258,7 @@ int lmx_sobol_i8_bit_hi1 ( long long int n )
 **Call shape [`lmx_sobol_i8_bit_hi1`](../random.lm2#L3282):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_bit_hi1(input_n)
+random.sobol\lmx_sobol_i8_bit_hi1(input_n)
 ```
 
 **C implementation:** [sobol_c99.c:13991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-13991)
@@ -288,7 +288,7 @@ int lmx_sobol_i8_bit_lo0 ( long long int n )
 **Call shape [`lmx_sobol_i8_bit_lo0`](../random.lm2#L3287):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_bit_lo0(input_n)
+random.sobol\lmx_sobol_i8_bit_lo0(input_n)
 ```
 
 **C implementation:** [sobol_c99.c:14060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-14060)
@@ -319,7 +319,7 @@ long long int lmx_sobol_i8_max ( long long int i1 , long long int i2 )
 **Call shape [`lmx_sobol_i8_max`](../random.lm2#L3267):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_max(input_i1 input_i2)
+random.sobol\lmx_sobol_i8_max(input_i1 input_i2)
 ```
 
 **C implementation:** [sobol_c99.c:27858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27858)
@@ -350,7 +350,7 @@ long long int lmx_sobol_i8_min ( long long int i1 , long long int i2 )
 **Call shape [`lmx_sobol_i8_min`](../random.lm2#L3273):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_min(input_i1 input_i2)
+random.sobol\lmx_sobol_i8_min(input_i1 input_i2)
 ```
 
 **C implementation:** [sobol_c99.c:27897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27897)
@@ -380,7 +380,7 @@ void lmx_sobol_i8_sobol ( int dim_num , long long int * seed , double quasi [ ] 
 **Call shape [`lmx_sobol_i8_sobol`](../random.lm2#L3342):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
+random.sobol\lmx_sobol_i8_sobol(input_dim_num input_seed input_quasi)
 ```
 
 **C implementation:** [sobol_c99.c:28530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28530)
@@ -412,7 +412,7 @@ double * lmx_sobol_i8_sobol_generate ( int m , int n , int skip )
 **Call shape [`lmx_sobol_i8_sobol_generate`](../random.lm2#L3230):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
+random.sobol\lmx_sobol_i8_sobol_generate(input_m input_n input_skip)
 ```
 
 **C implementation:** [sobol_c99.c:28546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28546)
@@ -444,7 +444,7 @@ long long int lmx_sobol_i8_uniform ( long long int b , long long int c , int * s
 **Call shape [`lmx_sobol_i8_uniform`](../random.lm2#L3357):**
 
 ```lm2
-random\sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
+random.sobol\lmx_sobol_i8_uniform(input_b input_c input_seed)
 ```
 
 **C implementation:** [sobol_c99.c:27936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-27936)
@@ -474,7 +474,7 @@ int lmx_sobol_r4_nint ( float x )
 **Call shape [`lmx_sobol_r4_nint`](../random.lm2#L3209):**
 
 ```lm2
-random\sobol\lmx_sobol_r4_nint(input_x)
+random.sobol\lmx_sobol_r4_nint(input_x)
 ```
 
 **C implementation:** [sobol_c99.c:28034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28034)
@@ -504,7 +504,7 @@ float lmx_sobol_r4_uniform_01 ( int * seed )
 **Call shape [`lmx_sobol_r4_uniform_01`](../random.lm2#L3378):**
 
 ```lm2
-random\sobol\lmx_sobol_r4_uniform_01(input_seed)
+random.sobol\lmx_sobol_r4_uniform_01(input_seed)
 ```
 
 **C implementation:** [sobol_c99.c:28089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28089)
@@ -534,7 +534,7 @@ int lmx_sobol_r8_nint ( double x )
 **Call shape [`lmx_sobol_r8_nint`](../random.lm2#L3199):**
 
 ```lm2
-random\sobol\lmx_sobol_r8_nint(input_x)
+random.sobol\lmx_sobol_r8_nint(input_x)
 ```
 
 **C implementation:** [sobol_c99.c:28190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28190)
@@ -564,7 +564,7 @@ double lmx_sobol_r8_uniform_01 ( int * seed )
 **Call shape [`lmx_sobol_r8_uniform_01`](../random.lm2#L3368):**
 
 ```lm2
-random\sobol\lmx_sobol_r8_uniform_01(input_seed)
+random.sobol\lmx_sobol_r8_uniform_01(input_seed)
 ```
 
 **C implementation:** [sobol_c99.c:28245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28245)
@@ -595,7 +595,7 @@ void lmx_sobol_r8mat_write ( const char * output_filename , int m , int n , doub
 **Call shape [`lmx_sobol_r8mat_write`](../random.lm2#L3301):**
 
 ```lm2
-random\sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
+random.sobol\lmx_sobol_r8mat_write(input_output_filename input_m input_n input_table)
 ```
 
 **C implementation:** [sobol_c99.c:28346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28346)
@@ -625,7 +625,7 @@ int lmx_sobol_tau_sobol ( int dim_num )
 **Call shape [`lmx_sobol_tau_sobol`](../random.lm2#L3219):**
 
 ```lm2
-random\sobol\lmx_sobol_tau_sobol(input_dim_num)
+random.sobol\lmx_sobol_tau_sobol(input_dim_num)
 ```
 
 **C implementation:** [sobol_c99.c:28398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fsrc%2Fquadrature%2Fsobol_c99.c&lang=en#line-28398)

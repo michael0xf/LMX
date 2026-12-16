@@ -6,7 +6,7 @@ Transactions and persistence — the Apache APR-util, libpq and SQLite libraries
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `db\sql`.
+Group: `db.sql`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,12 +27,12 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `driver`, `pool` | Driver selects the APR SQL implementation; pool controls the lifetime of newly created APR objects. |
 | `trans`, `arg1`, `arg2`, `arg3`, `mode` | An APR transaction and its execution mode. In sqlite3_commit_hook/rollback_hook, arg1 is the connection, arg2 the callback and arg3 its user state. |
 
-- [`db\sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670)
+- [`db.sql\PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670)
 
   **Call shape [`PQtransactionStatus`](../../docs/core_catalog/bindings/db.lm2#L23670):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtransactionStatus(input_conn)
+  db.sql\postgresql_libpq\PQtransactionStatus(input_conn)
   ```
 
   **C implementation:** [fe-connect.c:7589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=en#line-7589)
@@ -45,7 +45,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434)
+- [`db.sql\dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434)
 
   apr_dbd_transaction_end: end a transaction (commit on success, rollback on error). May be a no-op.
 
@@ -54,7 +54,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   **Call shape [`apr_dbd_transaction_end`](../../docs/core_catalog/bindings/db.lm2#L21434):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
+  db.sql\apr_util\dbd_transaction_end(input_driver input_pool input_trans)
   ```
 
   **C implementation:** [apr_dbd.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-255)
@@ -67,7 +67,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134)
+- [`db.sql\dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134)
 
   apr_dbd_transaction_mode_get: get the mode of transaction
 
@@ -76,7 +76,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   **Call shape [`apr_dbd_transaction_mode_get`](../../docs/core_catalog/bindings/db.lm2#L21134):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
+  db.sql\apr_util\dbd_transaction_mode_get(input_driver input_trans)
   ```
 
   <a id="worked-capi_0de1514c4ba9fff3"></a>
@@ -86,7 +86,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   ```lm2
   int:
-      observed := db\sql\apr_util\dbd_transaction_mode_get(driver trans)
+      observed := db.sql\apr_util\dbd_transaction_mode_get(driver trans)
       matches := observed = expected
   ```
 
@@ -102,7 +102,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150)
+- [`db.sql\dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150)
 
   apr_dbd_transaction_mode_set: set the mode of transaction
 
@@ -111,7 +111,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   **Call shape [`apr_dbd_transaction_mode_set`](../../docs/core_catalog/bindings/db.lm2#L21150):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
+  db.sql\apr_util\dbd_transaction_mode_set(input_driver input_trans input_mode)
   ```
 
   **C implementation:** [apr_dbd.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=en#line-269)
@@ -124,7 +124,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346)
+- [`db.sql\dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346)
 
   apr_dbd_transaction_start: start a transaction. May be a no-op.
 
@@ -133,7 +133,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   **Call shape [`apr_dbd_transaction_start`](../../docs/core_catalog/bindings/db.lm2#L21346):**
 
   ```lm2
-  db\sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
+  db.sql\apr_util\dbd_transaction_start(input_driver input_pool input_handle input_trans)
   ```
 
   <details>
@@ -158,14 +158,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`db\sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025)
+- [`db.sql\commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025)
 
   Commit And Rollback Notification Callbacks
 
   **Call shape [`sqlite3_commit_hook`](../../docs/core_catalog/bindings/db.lm2#L27025):**
 
   ```lm2
-  db\sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\commit_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -199,14 +199,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408)
+- [`db.sql\get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408)
 
   Test For Auto-Commit Mode
 
   **Call shape [`sqlite3_get_autocommit`](../../docs/core_catalog/bindings/db.lm2#L28408):**
 
   ```lm2
-  db\sql\sqlite3\get_autocommit(input_arg1)
+  db.sql\sqlite3\get_autocommit(input_arg1)
   ```
 
   <details>
@@ -256,21 +256,21 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
               withdrawSql := "BEGIN; UPDATE account SET balance=balance-20\0"
               rollbackSql := "ROLLBACK\0"
               readBalanceSql := "SELECT balance FROM account\0"
-          connection :@db\sql\sqlite3\sqlite3 0
-          query :@db\sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db\sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\get_autocommit(connection) = 0)
-          Standard\assert(db\sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\get_autocommit(connection) != 0)
-          Standard\assert(db\sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          balance :int db\sql\column_int(query, 0)
+          connection :@db.sql\sqlite3\sqlite3 0
+          query :@db.sql\sqlite3\sqlite3_stmt 0
+          Standard\assert(db.sql\open(@databasePath[0], @connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(connection, @createAccountSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(connection, @withdrawSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\get_autocommit(connection) = 0)
+          Standard\assert(db.sql\exec(connection, @rollbackSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\get_autocommit(connection) != 0)
+          Standard\assert(db.sql\prepare_v2(connection, @readBalanceSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+          balance :int db.sql\column_int(query, 0)
           Standard\assert(balance = 50)
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_DONE())
-          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(connection) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(connection) = SqliteNative\SQLITE_OK())
           Standard\assert(balance = 50)
           Standard\puts("balance after rollback: 50")
           return: 0
@@ -280,12 +280,12 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fdata_sqlite_rollback.lm3&lang=en&ref=main#line-1)
 
-- [`db\sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091)
+- [`db.sql\rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091)
 
   **Call shape [`sqlite3_rollback_hook`](../../docs/core_catalog/bindings/db.lm2#L27091):**
 
   ```lm2
-  db\sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\rollback_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [sqlite3.c:190773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-190773)
@@ -304,14 +304,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | --- | --- |
 | `p`, `pDest`, `zDestName`, `pSource`, `zSourceName`, `nPage` | Destination/source connections and database names. p is the backup object; nPage is pages per step, with a negative value requesting all remaining pages. |
 
-- [`db\sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573)
+- [`db.sql\backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573)
 
   * Release all resources associated with an sqlite3_backup* handle.
 
   **Call shape [`sqlite3_backup_finish`](../../docs/core_catalog/bindings/db.lm2#L28573):**
 
   ```lm2
-  db\sql\sqlite3\backup_finish(input_p)
+  db.sql\sqlite3\backup_finish(input_p)
   ```
 
   **C implementation:** [sqlite3.c:84986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84986)
@@ -324,14 +324,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761)
+- [`db.sql\backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761)
 
   Online Backup API.
 
   **Call shape [`sqlite3_backup_init`](../../docs/core_catalog/bindings/db.lm2#L25761):**
 
   ```lm2
-  db\sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
+  db.sql\sqlite3\backup_init(input_pDest input_zDestName input_pSource input_zSourceName)
   ```
 
   <details>
@@ -424,14 +424,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579)
+- [`db.sql\backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579)
 
   * Return the total number of pages in the source database as of the most * recent call to sqlite3_backup_step().
 
   **Call shape [`sqlite3_backup_pagecount`](../../docs/core_catalog/bindings/db.lm2#L28579):**
 
   ```lm2
-  db\sql\sqlite3\backup_pagecount(input_p)
+  db.sql\sqlite3\backup_pagecount(input_p)
   ```
 
   <a id="worked-capi_634eb57b6bb82d58"></a>
@@ -440,7 +440,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
   Compare the result of `backup_pagecount` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := db\sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
+  int: measured := db.sql\sqlite3\backup_pagecount(p), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -455,14 +455,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585)
+- [`db.sql\backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585)
 
   * Return the number of pages still to be backed up as of the most recent * call to sqlite3_backup_step().
 
   **Call shape [`sqlite3_backup_remaining`](../../docs/core_catalog/bindings/db.lm2#L28585):**
 
   ```lm2
-  db\sql\sqlite3\backup_remaining(input_p)
+  db.sql\sqlite3\backup_remaining(input_p)
   ```
 
   **C implementation:** [sqlite3.c:85042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-85042)
@@ -475,14 +475,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787)
+- [`db.sql\backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787)
 
   * Copy nPage pages from the source b-tree to the destination.
 
   **Call shape [`sqlite3_backup_step`](../../docs/core_catalog/bindings/db.lm2#L24787):**
 
   ```lm2
-  db\sql\sqlite3\backup_step(input_p input_nPage)
+  db.sql\sqlite3\backup_step(input_p input_nPage)
   ```
 
   **C implementation:** [sqlite3.c:84713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-84713)
@@ -514,25 +514,25 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
               mainSchema := "main\0"
               changeCounterSql := "UPDATE counter SET value=99\0"
               readCounterSql := "SELECT value FROM counter\0"
-          @db\sql\sqlite3\sqlite3:
+          @db.sql\sqlite3\sqlite3:
               original := 0
               snapshot := 0
-          query :@db\sql\sqlite3\sqlite3_stmt 0
-          Standard\assert(db\sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          backup :@db\sql\sqlite3\sqlite3_backup db\sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
+          query :@db.sql\sqlite3\sqlite3_stmt 0
+          Standard\assert(db.sql\open(@databasePath[0], @original) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\open(@databasePath[0], @snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(original, @seedCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          backup :@db.sql\sqlite3\sqlite3_backup db.sql\backup_init(snapshot, @mainSchema[0], original, @mainSchema[0])
           Standard\assert(backup != 0)
-          Standard\assert(db\sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
-          Standard\assert(db\sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\step(query) = SqliteNative\SQLITE_ROW())
-          saved :int db\sql\column_int(query, 0)
+          Standard\assert(db.sql\backup_step(backup, -1) = SqliteNative\SQLITE_DONE())
+          Standard\assert(db.sql\backup_finish(backup) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\exec(original, @changeCounterSql[0], 0, 0, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\prepare_v2(snapshot, @readCounterSql[0], -1, @query, 0) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\step(query) = SqliteNative\SQLITE_ROW())
+          saved :int db.sql\column_int(query, 0)
           Standard\assert(saved = 7)
-          Standard\assert(db\sql\finalize(query) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(snapshot) = SqliteNative\SQLITE_OK())
-          Standard\assert(db\sql\close(original) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\finalize(query) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(snapshot) = SqliteNative\SQLITE_OK())
+          Standard\assert(db.sql\close(original) = SqliteNative\SQLITE_OK())
           Standard\assert(saved = 7)
           Standard\puts("snapshot value: 7")
           return: 0
@@ -549,14 +549,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `db` | The open database connection on which the operation runs. |
 | `db`, `zSchema`, `zDb`, `ppSnapshot`, `pSnapshot`, `p1`, `p2`, `arg1` | Connection and schema name, the snapshot to obtain/open or two snapshots to compare. In sqlite3_snapshot_free, arg1 is the snapshot to release. |
 
-- [`db\sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861)
+- [`db.sql\snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861)
 
   Compare the ages of two snapshot handles.
 
   **Call shape [`sqlite3_snapshot_cmp`](../../docs/core_catalog/bindings/db.lm2#L28861):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_cmp(input_p1 input_p2)
+  db.sql\sqlite3\snapshot_cmp(input_p1 input_p2)
   ```
 
   <details>
@@ -589,14 +589,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847)
+- [`db.sql\snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847)
 
   Destroy a snapshot
 
   **Call shape [`sqlite3_snapshot_free`](../../docs/core_catalog/bindings/db.lm2#L28847):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_free(input_arg1)
+  db.sql\sqlite3\snapshot_free(input_arg1)
   ```
 
   <a id="worked-capi_36de700cd1d32470"></a>
@@ -606,7 +606,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   ```lm2
   if: releasePending
-      db\sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
+      db.sql\sqlite3\snapshot_free(inputSqlite3Snapshot1)
       releasePending := 0
   ```
 
@@ -635,14 +635,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741)
+- [`db.sql\snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741)
 
   Record A Database Snapshot
 
   **Call shape [`sqlite3_snapshot_get`](../../docs/core_catalog/bindings/db.lm2#L25741):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
+  db.sql\sqlite3\snapshot_get(input_db input_zSchema input_ppSnapshot)
   ```
 
   <details>
@@ -685,14 +685,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799)
+- [`db.sql\snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799)
 
   Start a read transaction on an historical snapshot
 
   **Call shape [`sqlite3_snapshot_open`](../../docs/core_catalog/bindings/db.lm2#L25799):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
+  db.sql\sqlite3\snapshot_open(input_db input_zSchema input_pSnapshot)
   ```
 
   <details>
@@ -726,14 +726,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279)
+- [`db.sql\snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279)
 
   Recover snapshots from a wal file
 
   **Call shape [`sqlite3_snapshot_recover`](../../docs/core_catalog/bindings/db.lm2#L25279):**
 
   ```lm2
-  db\sql\sqlite3\snapshot_recover(input_db input_zDb)
+  db.sql\sqlite3\snapshot_recover(input_db input_zDb)
   ```
 
   <details>
@@ -776,14 +776,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 | `arg2`, `arg3`, `arg4`, `bNew`, `iCol`, `iVal`, `pVal`, `nVal` | In change_double/null/text, arg2/arg3 correspond to bNew/iCol: new or old value and column index. For change_double, arg4 is the number to add; text receives UTF-8 through pVal/nVal, where nVal is a byte count or negative for a NUL-terminated string. |
 | `pp`, `ppNew`, `ppSession` | Output locations for newly created objects: pp for a changegroup, ppNew for a rebaser and ppSession for a session. Release each with its corresponding *_delete method. |
 
-- [`db\sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444)
+- [`db.sql\wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444)
 
   Configure an auto-checkpoint
 
   **Call shape [`sqlite3_wal_autocheckpoint`](../../docs/core_catalog/bindings/db.lm2#L26444):**
 
   ```lm2
-  db\sql\sqlite3\wal_autocheckpoint(input_db input_N)
+  db.sql\sqlite3\wal_autocheckpoint(input_db input_N)
   ```
 
   <details>
@@ -825,14 +825,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290)
+- [`db.sql\wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290)
 
   Checkpoint a database
 
   **Call shape [`sqlite3_wal_checkpoint`](../../docs/core_catalog/bindings/db.lm2#L25290):**
 
   ```lm2
-  db\sql\sqlite3\wal_checkpoint(input_db input_zDb)
+  db.sql\sqlite3\wal_checkpoint(input_db input_zDb)
   ```
 
   <details>
@@ -862,14 +862,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562)
+- [`db.sql\wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562)
 
   Checkpoint a database
 
   **Call shape [`sqlite3_wal_checkpoint_v2`](../../docs/core_catalog/bindings/db.lm2#L25562):**
 
   ```lm2
-  db\sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
+  db.sql\sqlite3\wal_checkpoint_v2(input_db input_zDb input_eMode input_pnLog input_pnCkpt)
   ```
 
   <details>
@@ -929,14 +929,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187)
+- [`db.sql\wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187)
 
   Write-Ahead Log Commit Hook
 
   **Call shape [`sqlite3_wal_hook`](../../docs/core_catalog/bindings/db.lm2#L27187):**
 
   ```lm2
-  db\sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\wal_hook(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -974,14 +974,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988)
+- [`db.sql\sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988)
 
   Add A Changeset To A Changegroup
 
   **Call shape [`sqlite3changegroup_add`](../../docs/core_catalog/bindings/db.lm2#L24988):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
+  db.sql\sqlite3\sqlite3changegroup_add(input_arg1 input_nData input_pData)
   ```
 
   <details>
@@ -1020,14 +1020,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040)
+- [`db.sql\sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040)
 
   Add A Single Change To A Changegroup
 
   **Call shape [`sqlite3changegroup_add_change`](../../docs/core_catalog/bindings/db.lm2#L25040):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
+  db.sql\sqlite3\sqlite3changegroup_add_change(input_arg1 input_arg2)
   ```
 
   <details>
@@ -1055,14 +1055,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075)
+- [`db.sql\sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075)
 
   * Streaming versions of changegroup_add().
 
   **Call shape [`sqlite3changegroup_add_strm`](../../docs/core_catalog/bindings/db.lm2#L25075):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
+  db.sql\sqlite3\sqlite3changegroup_add_strm(input_arg1 input_xInput input_pIn)
   ```
 
   **C implementation:** [sqlite3.c:241917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241917)
@@ -1075,14 +1075,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862)
+- [`db.sql\sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862)
 
   Begin adding a change to a changegroup
 
   **Call shape [`sqlite3changegroup_change_begin`](../../docs/core_catalog/bindings/db.lm2#L24862):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
+  db.sql\sqlite3\sqlite3changegroup_change_begin(input_arg1 input_eOp input_zTab input_bIndirect input_pzErr)
   ```
 
   <details>
@@ -1120,14 +1120,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936)
+- [`db.sql\sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936)
 
   Add an double to a changegroup
 
   **Call shape [`sqlite3changegroup_change_double`](../../docs/core_catalog/bindings/db.lm2#L24936):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
+  db.sql\sqlite3\sqlite3changegroup_change_double(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1151,14 +1151,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006)
+- [`db.sql\sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006)
 
   Finish adding one-at-at-time changes to a changegroup
 
   **Call shape [`sqlite3changegroup_change_finish`](../../docs/core_catalog/bindings/db.lm2#L25006):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
+  db.sql\sqlite3\sqlite3changegroup_change_finish(input_arg1 input_bDiscard input_pzErr)
   ```
 
   <details>
@@ -1202,14 +1202,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955)
+- [`db.sql\sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955)
 
   Add a 64-bit integer to a changegroup
 
   **Call shape [`sqlite3changegroup_change_int64`](../../docs/core_catalog/bindings/db.lm2#L24955):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
+  db.sql\sqlite3\sqlite3changegroup_change_int64(input_arg1 input_bNew input_iCol input_iVal)
   ```
 
   <details>
@@ -1241,14 +1241,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878)
+- [`db.sql\sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878)
 
   Add a NULL to a changegroup
 
   **Call shape [`sqlite3changegroup_change_null`](../../docs/core_catalog/bindings/db.lm2#L24878):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\sqlite3changegroup_change_null(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1272,14 +1272,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898)
+- [`db.sql\sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898)
 
   Add a text value to a changegroup
 
   **Call shape [`sqlite3changegroup_change_text`](../../docs/core_catalog/bindings/db.lm2#L24898):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
+  db.sql\sqlite3\sqlite3changegroup_change_text(input_arg1 input_arg2 input_arg3 input_pVal input_nVal)
   ```
 
   <details>
@@ -1303,14 +1303,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971)
+- [`db.sql\sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971)
 
   Configure a changegroup object
 
   **Call shape [`sqlite3changegroup_config`](../../docs/core_catalog/bindings/db.lm2#L24971):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
+  db.sql\sqlite3\sqlite3changegroup_config(input_arg1 input_arg2 input_pArg)
   ```
 
   <details>
@@ -1334,14 +1334,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617)
+- [`db.sql\sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617)
 
   Delete A Changegroup Object
 
   **Call shape [`sqlite3changegroup_delete`](../../docs/core_catalog/bindings/db.lm2#L28617):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_delete(input_arg1)
+  db.sql\sqlite3\sqlite3changegroup_delete(input_arg1)
   ```
 
   <a id="worked-capi_437514c827c5037a"></a>
@@ -1351,7 +1351,7 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   ```lm2
   if: releasePending
-      db\sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
+      db.sql\sqlite3\sqlite3changegroup_delete(inputSqlite3Changegroup1)
       releasePending := 0
   ```
 
@@ -1376,14 +1376,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312)
+- [`db.sql\sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312)
 
   Create A New Changegroup Object
 
   **Call shape [`sqlite3changegroup_new`](../../docs/core_catalog/bindings/db.lm2#L28312):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_new(input_pp)
+  db.sql\sqlite3\sqlite3changegroup_new(input_pp)
   ```
 
   <details>
@@ -1423,14 +1423,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024)
+- [`db.sql\sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024)
 
   Obtain A Composite Changeset From A Changegroup
 
   **Call shape [`sqlite3changegroup_output`](../../docs/core_catalog/bindings/db.lm2#L25024):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
+  db.sql\sqlite3\sqlite3changegroup_output(input_arg1 input_pnData input_ppData)
   ```
 
   <details>
@@ -1459,14 +1459,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091)
+- [`db.sql\sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091)
 
   * Streaming versions of changegroup_output().
 
   **Call shape [`sqlite3changegroup_output_strm`](../../docs/core_catalog/bindings/db.lm2#L25091):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3changegroup_output_strm(input_arg1 input_xOutput input_pOut)
   ```
 
   **C implementation:** [sqlite3.c:241936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-241936)
@@ -1479,14 +1479,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059)
+- [`db.sql\sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059)
 
   Add a Schema to a Changegroup
 
   **Call shape [`sqlite3changegroup_schema`](../../docs/core_catalog/bindings/db.lm2#L25059):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
+  db.sql\sqlite3\sqlite3changegroup_schema(input_arg1 input_arg2 input_zDb)
   ```
 
   <details>
@@ -1518,14 +1518,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699)
+- [`db.sql\sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699)
 
   Configure a changeset rebaser object. EXPERIMENTAL
 
   **Call shape [`sqlite3rebaser_configure`](../../docs/core_catalog/bindings/db.lm2#L26699):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
+  db.sql\sqlite3\sqlite3rebaser_configure(input_arg1 input_nRebase input_pRebase)
   ```
 
   <details>
@@ -1549,14 +1549,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325)
+- [`db.sql\sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325)
 
   Create a changeset rebaser object. EXPERIMENTAL
 
   **Call shape [`sqlite3rebaser_create`](../../docs/core_catalog/bindings/db.lm2#L28325):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_create(input_ppNew)
+  db.sql\sqlite3\sqlite3rebaser_create(input_ppNew)
   ```
 
   <details>
@@ -1580,14 +1580,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790)
+- [`db.sql\sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790)
 
   Delete a changeset rebaser object. EXPERIMENTAL
 
   **Call shape [`sqlite3rebaser_delete`](../../docs/core_catalog/bindings/db.lm2#L28790):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_delete(input_p)
+  db.sql\sqlite3\sqlite3rebaser_delete(input_p)
   ```
 
   <details>
@@ -1611,14 +1611,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722)
+- [`db.sql\sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722)
 
   Rebase a changeset EXPERIMENTAL
 
   **Call shape [`sqlite3rebaser_rebase`](../../docs/core_catalog/bindings/db.lm2#L26722):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
+  db.sql\sqlite3\sqlite3rebaser_rebase(input_arg1 input_nIn input_pIn input_pnOut input_ppOut)
   ```
 
   <details>
@@ -1642,14 +1642,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744)
+- [`db.sql\sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744)
 
   * Rebase a changeset according to current rebaser configuration
 
   **Call shape [`sqlite3rebaser_rebase_strm`](../../docs/core_catalog/bindings/db.lm2#L26744):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3rebaser_rebase_strm(input_pRebaser input_xInput input_pIn input_xOutput input_pOut)
   ```
 
   **C implementation:** [sqlite3.c:242339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-242339)
@@ -1662,14 +1662,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815)
+- [`db.sql\sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815)
 
   Attach A Table To A Session Object
 
   **Call shape [`sqlite3session_attach`](../../docs/core_catalog/bindings/db.lm2#L26815):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
+  db.sql\sqlite3\sqlite3session_attach(input_pSession input_zTab)
   ```
 
   <details>
@@ -1713,14 +1713,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603)
+- [`db.sql\sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603)
 
   Configure global parameters
 
   **Call shape [`sqlite3session_config`](../../docs/core_catalog/bindings/db.lm2#L24603):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_config(input_op input_pArg)
+  db.sql\sqlite3\sqlite3session_config(input_op input_pArg)
   ```
 
   <details>
@@ -1754,14 +1754,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722)
+- [`db.sql\sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722)
 
   Create A New Session Object
 
   **Call shape [`sqlite3session_create`](../../docs/core_catalog/bindings/db.lm2#L25722):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
+  db.sql\sqlite3\sqlite3session_create(input_db input_zDb input_ppSession)
   ```
 
   <details>
@@ -1791,14 +1791,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835)
+- [`db.sql\sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835)
 
   Delete A Session Object
 
   **Call shape [`sqlite3session_delete`](../../docs/core_catalog/bindings/db.lm2#L28835):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_delete(input_pSession)
+  db.sql\sqlite3\sqlite3session_delete(input_pSession)
   ```
 
   <details>
@@ -1824,14 +1824,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834)
+- [`db.sql\sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834)
 
   Load The Difference Between Tables Into A Session
 
   **Call shape [`sqlite3session_diff`](../../docs/core_catalog/bindings/db.lm2#L26834):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
+  db.sql\sqlite3\sqlite3session_diff(input_pSession input_zFromDb input_zTbl input_pzErrMsg)
   ```
 
   <details>
@@ -1875,14 +1875,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849)
+- [`db.sql\sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849)
 
   Enable Or Disable A Session Object
 
   **Call shape [`sqlite3session_enable`](../../docs/core_catalog/bindings/db.lm2#L26849):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
+  db.sql\sqlite3\sqlite3session_enable(input_pSession input_bEnable)
   ```
 
   <details>
@@ -1910,14 +1910,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864)
+- [`db.sql\sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864)
 
   Set Or Clear the Indirect Change Flag
 
   **Call shape [`sqlite3session_indirect`](../../docs/core_catalog/bindings/db.lm2#L26864):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
+  db.sql\sqlite3\sqlite3session_indirect(input_pSession input_bIndirect)
   ```
 
   <details>
@@ -1950,14 +1950,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803)
+- [`db.sql\sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803)
 
   Test if a changeset has recorded any changes.
 
   **Call shape [`sqlite3session_isempty`](../../docs/core_catalog/bindings/db.lm2#L28803):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_isempty(input_pSession)
+  db.sql\sqlite3\sqlite3session_isempty(input_pSession)
   ```
 
   <details>
@@ -1984,14 +1984,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823)
+- [`db.sql\sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823)
 
   Query for the amount of heap memory used by a session object.
 
   **Call shape [`sqlite3session_memory_used`](../../docs/core_catalog/bindings/db.lm2#L28823):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_memory_used(input_pSession)
+  db.sql\sqlite3\sqlite3session_memory_used(input_pSession)
   ```
 
   <details>
@@ -2015,14 +2015,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881)
+- [`db.sql\sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881)
 
   Configure a Session Object
 
   **Call shape [`sqlite3session_object_config`](../../docs/core_catalog/bindings/db.lm2#L26881):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
+  db.sql\sqlite3\sqlite3session_object_config(input_arg1 input_op input_pArg)
   ```
 
   <details>
@@ -2046,14 +2046,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916)
+- [`db.sql\sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916)
 
   Generate A Patchset From A Session Object
 
   **Call shape [`sqlite3session_patchset`](../../docs/core_catalog/bindings/db.lm2#L26916):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
+  db.sql\sqlite3\sqlite3session_patchset(input_pSession input_pnPatchset input_ppPatchset)
   ```
 
   <details>
@@ -2084,14 +2084,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948)
+- [`db.sql\sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948)
 
   * Streaming version of sqlite3session_patchset().
 
   **Call shape [`sqlite3session_patchset_strm`](../../docs/core_catalog/bindings/db.lm2#L26948):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
+  db.sql\sqlite3\sqlite3session_patchset_strm(input_pSession input_xOutput input_pOut)
   ```
 
   **C implementation:** [sqlite3.c:238324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=en#line-238324)
@@ -2104,14 +2104,14 @@ Transaction interfaces manage commit and rollback. Backups, snapshots, serializa
 
   [Explore: How tables, queries and transactions organise a reliable database](../read.html?doc=html/reading/sql.en.md&lang=en)
 
-- [`db\sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966)
+- [`db.sql\sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966)
 
   Set a table filter on a Session Object.
 
   **Call shape [`sqlite3session_table_filter`](../../docs/core_catalog/bindings/db.lm2#L26966):**
 
   ```lm2
-  db\sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
+  db.sql\sqlite3\sqlite3session_table_filter(input_pSession input_xFilter input_pCtx)
   ```
 
   <details>

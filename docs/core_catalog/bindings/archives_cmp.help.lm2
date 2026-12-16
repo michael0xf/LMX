@@ -31,15 +31,15 @@ C99Help_archives_cmp:
     ---
     Fixture:
         entry :[]char "capi_08f8746b69de6589"
-        adapter :[]char "document\\binary\\cmp_mp_version"
-        call :[]char "document\\binary\\cmp_mp_version"
+        adapter :[]char "document.binary\\cmp_mp_version"
+        call :[]char "document.binary\\cmp_mp_version"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: uint32_t
             run:
-                return: document\binary\cmp_mp_version()
+                return: document.binary\cmp_mp_version()
     ---
     Tests:
         file :[]char "archives_cmp.help.lm2"

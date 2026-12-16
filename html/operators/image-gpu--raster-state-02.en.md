@@ -6,7 +6,7 @@ Color, depth and raster state — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -30,12 +30,12 @@ Raster state determines which fragments pass the tests and how their color reach
 | `sfail`, `dpfail`, `dppass`, `fail`, `zfail`, `zpass` | Stencil actions on stencil-test failure, depth-test failure and success of both tests. |
 | `value`, `stencilClearTag`, `stencilTagBits` | Depth/stencil clear value, or clear-extension tag and its bit count. |
 
-- [`image\gpu\glStencilClearTagEXT`](../../docs/core_catalog/bindings/image.lm2#L28688)
+- [`image.gpu\glStencilClearTagEXT`](../../docs/core_catalog/bindings/image.lm2#L28688)
 
   **Call shape [`glStencilClearTagEXT`](../../docs/core_catalog/bindings/image.lm2#L28688):**
 
   ```lm2
-  image\gpu\sdl\glStencilClearTagEXT(input_stencilTagBits input_stencilClearTag)
+  image.gpu\sdl\glStencilClearTagEXT(input_stencilTagBits input_stencilClearTag)
   ```
 
   Source: [SDL_opengl_glext.h:8555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8555) · [LMX adapter: image.lm2:28681](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28681) · [gl.xml:23604](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23604)
@@ -46,14 +46,14 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilFunc`](../../docs/core_catalog/bindings/image.lm2#L20085)
+- [`image.gpu\glStencilFunc`](../../docs/core_catalog/bindings/image.lm2#L20085)
 
   Stenciling
 
   **Call shape [`glStencilFunc`](../../docs/core_catalog/bindings/image.lm2#L20085):**
 
   ```lm2
-  image\gpu\sdl\glStencilFunc(input_func input_ref input_mask)
+  image.gpu\sdl\glStencilFunc(input_func input_ref input_mask)
   ```
 
   Source: [SDL_opengl.h:1267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1267) · [LMX adapter: image.lm2:20072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20072) · [SDL_opengl.h:1271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1271) · [LMX adapter: image.lm2:20072](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20072)
@@ -64,12 +64,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L14754)
+- [`image.gpu\glStencilFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L14754)
 
   **Call shape [`glStencilFuncSeparate`](../../docs/core_catalog/bindings/image.lm2#L14754):**
 
   ```lm2
-  image\gpu\sdl\glStencilFuncSeparate(input_face input_func input_ref input_mask)
+  image.gpu\sdl\glStencilFuncSeparate(input_face input_func input_ref input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1043) · [LMX adapter: image.lm2:14740](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14740) · [glStencilFuncSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glStencilFuncSeparate.xml)
@@ -80,12 +80,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilFuncSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L14768)
+- [`image.gpu\glStencilFuncSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L14768)
 
   **Call shape [`glStencilFuncSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L14768):**
 
   ```lm2
-  image\gpu\sdl\glStencilFuncSeparateATI(input_frontfunc input_backfunc input_ref input_mask)
+  image.gpu\sdl\glStencilFuncSeparateATI(input_frontfunc input_backfunc input_ref input_mask)
   ```
 
   Source: [SDL_opengl_glext.h:6573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6573) · [LMX adapter: image.lm2:14758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14758) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -96,12 +96,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilMask`](../../docs/core_catalog/bindings/image.lm2#L9239)
+- [`image.gpu\glStencilMask`](../../docs/core_catalog/bindings/image.lm2#L9239)
 
   **Call shape [`glStencilMask`](../../docs/core_catalog/bindings/image.lm2#L9239):**
 
   ```lm2
-  image\gpu\sdl\glStencilMask(input_mask)
+  image.gpu\sdl\glStencilMask(input_mask)
   ```
 
   Source: [SDL_opengl.h:1273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1273) · [LMX adapter: image.lm2:9227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9227) · [glStencilMask.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glStencilMask.xml)
@@ -112,12 +112,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilMaskSeparate`](../../docs/core_catalog/bindings/image.lm2#L22188)
+- [`image.gpu\glStencilMaskSeparate`](../../docs/core_catalog/bindings/image.lm2#L22188)
 
   **Call shape [`glStencilMaskSeparate`](../../docs/core_catalog/bindings/image.lm2#L22188):**
 
   ```lm2
-  image\gpu\sdl\glStencilMaskSeparate(input_face input_mask)
+  image.gpu\sdl\glStencilMaskSeparate(input_face input_mask)
   ```
 
   <a id="worked-capi_a0963318e37df099"></a>
@@ -127,7 +127,7 @@ Raster state determines which fragments pass the tests and how their color reach
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glStencilMaskSeparate(face mask)
+      image.gpu\sdl\glStencilMaskSeparate(face mask)
       calls += 1
   ```
 
@@ -141,12 +141,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilOp`](../../docs/core_catalog/bindings/image.lm2#L5654)
+- [`image.gpu\glStencilOp`](../../docs/core_catalog/bindings/image.lm2#L5654)
 
   **Call shape [`glStencilOp`](../../docs/core_catalog/bindings/image.lm2#L5654):**
 
   ```lm2
-  image\gpu\sdl\glStencilOp(input_fail input_zfail input_zpass)
+  image.gpu\sdl\glStencilOp(input_fail input_zfail input_zpass)
   ```
 
   Source: [SDL_opengl.h:1275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1275) · [LMX adapter: image.lm2:5642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5642) · [glStencilOp.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glStencilOp.xml)
@@ -157,12 +157,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilOpSeparate`](../../docs/core_catalog/bindings/image.lm2#L5605)
+- [`image.gpu\glStencilOpSeparate`](../../docs/core_catalog/bindings/image.lm2#L5605)
 
   **Call shape [`glStencilOpSeparate`](../../docs/core_catalog/bindings/image.lm2#L5605):**
 
   ```lm2
-  image\gpu\sdl\glStencilOpSeparate(input_face input_sfail input_dpfail input_dppass)
+  image.gpu\sdl\glStencilOpSeparate(input_face input_sfail input_dpfail input_dppass)
   ```
 
   Source: [SDL_opengl_glext.h:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1042) · [LMX adapter: image.lm2:5591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5591) · [glStencilOpSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glStencilOpSeparate.xml)
@@ -173,12 +173,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilOpSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L5619)
+- [`image.gpu\glStencilOpSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L5619)
 
   **Call shape [`glStencilOpSeparateATI`](../../docs/core_catalog/bindings/image.lm2#L5619):**
 
   ```lm2
-  image\gpu\sdl\glStencilOpSeparateATI(input_face input_sfail input_dpfail input_dppass)
+  image.gpu\sdl\glStencilOpSeparateATI(input_face input_sfail input_dpfail input_dppass)
   ```
 
   Source: [SDL_opengl_glext.h:6572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6572) · [LMX adapter: image.lm2:5591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5591) · [glStencilOpSeparate.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glStencilOpSeparate.xml)
@@ -189,12 +189,12 @@ Raster state determines which fragments pass the tests and how their color reach
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStencilOpValueAMD`](../../docs/core_catalog/bindings/image.lm2#L22199)
+- [`image.gpu\glStencilOpValueAMD`](../../docs/core_catalog/bindings/image.lm2#L22199)
 
   **Call shape [`glStencilOpValueAMD`](../../docs/core_catalog/bindings/image.lm2#L22199):**
 
   ```lm2
-  image\gpu\sdl\glStencilOpValueAMD(input_face input_value)
+  image.gpu\sdl\glStencilOpValueAMD(input_face input_value)
   ```
 
   Source: [SDL_opengl_glext.h:6067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6067) · [LMX adapter: image.lm2:22192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22192) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -214,14 +214,14 @@ Raster state determines which fragments pass the tests and how their color reach
 | --- | --- |
 | `mode` | Lighting/fog mode and fog coordinate or value. |
 
-- [`image\gpu\glShadeModel`](../../docs/core_catalog/bindings/image.lm2#L5844)
+- [`image.gpu\glShadeModel`](../../docs/core_catalog/bindings/image.lm2#L5844)
 
   Lighting
 
   **Call shape [`glShadeModel`](../../docs/core_catalog/bindings/image.lm2#L5844):**
 
   ```lm2
-  image\gpu\sdl\glShadeModel(input_mode)
+  image.gpu\sdl\glShadeModel(input_mode)
   ```
 
   <a id="worked-capi_1fcba6aaf5014fb6"></a>
@@ -231,7 +231,7 @@ Raster state determines which fragments pass the tests and how their color reach
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glShadeModel(mode)
+      image.gpu\sdl\glShadeModel(mode)
       settingsChanged := 0
   ```
 
@@ -254,12 +254,12 @@ Raster state determines which fragments pass the tests and how their color reach
 | --- | --- |
 | `pname`, `index`, `val` | Selected raster/sample-state parameter, index and value or output array. |
 
-- [`image\gpu\glSetMultisamplefvAMD`](../../docs/core_catalog/bindings/image.lm2#L24230)
+- [`image.gpu\glSetMultisamplefvAMD`](../../docs/core_catalog/bindings/image.lm2#L24230)
 
   **Call shape [`glSetMultisamplefvAMD`](../../docs/core_catalog/bindings/image.lm2#L24230):**
 
   ```lm2
-  image\gpu\sdl\glSetMultisamplefvAMD(input_pname input_index input_val)
+  image.gpu\sdl\glSetMultisamplefvAMD(input_pname input_index input_val)
   ```
 
   <a id="worked-capi_28cb27ca66634b1b"></a>
@@ -269,7 +269,7 @@ Raster state determines which fragments pass the tests and how their color reach
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glSetMultisamplefvAMD(pname index val)
+      image.gpu\sdl\glSetMultisamplefvAMD(pname index val)
       settingsChanged := 0
   ```
 
@@ -297,12 +297,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `size`, `stride` | Color array, record count/size, byte stride, output capacity and copy region. |
 | `color_a`, `color_b`, `amount`, `scale` | Two source colors, interpolation amount or color-component scale. |
 
-- [`image\gpu\glSecondaryColor3dEXT`](../../docs/core_catalog/bindings/image.lm2#L5212)
+- [`image.gpu\glSecondaryColor3dEXT`](../../docs/core_catalog/bindings/image.lm2#L5212)
 
   **Call shape [`glSecondaryColor3dEXT`](../../docs/core_catalog/bindings/image.lm2#L5212):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3dEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3dEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8359) · [LMX adapter: image.lm2:5198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5198) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -313,12 +313,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3dv`](../../docs/core_catalog/bindings/image.lm2#L46985)
+- [`image.gpu\glSecondaryColor3dv`](../../docs/core_catalog/bindings/image.lm2#L46985)
 
   **Call shape [`glSecondaryColor3dv`](../../docs/core_catalog/bindings/image.lm2#L46985):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3dv(input_v)
+  image.gpu\sdl\glSecondaryColor3dv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-728) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -329,12 +329,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L46990)
+- [`image.gpu\glSecondaryColor3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L46990)
 
   **Call shape [`glSecondaryColor3dvEXT`](../../docs/core_catalog/bindings/image.lm2#L46990):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3dvEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3dvEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8360) · [LMX adapter: image.lm2:46975](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46975) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -345,12 +345,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3f`](../../docs/core_catalog/bindings/image.lm2#L7034)
+- [`image.gpu\glSecondaryColor3f`](../../docs/core_catalog/bindings/image.lm2#L7034)
 
   **Call shape [`glSecondaryColor3f`](../../docs/core_catalog/bindings/image.lm2#L7034):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3f(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3f(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-729) · [LMX adapter: image.lm2:7027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7027) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -361,12 +361,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3fEXT`](../../docs/core_catalog/bindings/image.lm2#L7041)
+- [`image.gpu\glSecondaryColor3fEXT`](../../docs/core_catalog/bindings/image.lm2#L7041)
 
   **Call shape [`glSecondaryColor3fEXT`](../../docs/core_catalog/bindings/image.lm2#L7041):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3fEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3fEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8361) · [LMX adapter: image.lm2:7027](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7027) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -377,12 +377,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47438)
+- [`image.gpu\glSecondaryColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47438)
 
   **Call shape [`glSecondaryColor3fv`](../../docs/core_catalog/bindings/image.lm2#L47438):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3fv(input_v)
+  image.gpu\sdl\glSecondaryColor3fv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:730](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-730) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -393,12 +393,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L47443)
+- [`image.gpu\glSecondaryColor3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L47443)
 
   **Call shape [`glSecondaryColor3fvEXT`](../../docs/core_catalog/bindings/image.lm2#L47443):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3fvEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3fvEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8362) · [LMX adapter: image.lm2:47428](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47428) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -409,12 +409,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7525)
+- [`image.gpu\glSecondaryColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7525)
 
   **Call shape [`glSecondaryColor3hNV`](../../docs/core_catalog/bindings/image.lm2#L7525):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3hNV(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3hNV(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:10615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10615) · [LMX adapter: image.lm2:7511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7511) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -425,12 +425,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47614)
+- [`image.gpu\glSecondaryColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47614)
 
   **Call shape [`glSecondaryColor3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47614):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3hvNV(input_v)
+  image.gpu\sdl\glSecondaryColor3hvNV(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10616) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47594) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -441,12 +441,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3i`](../../docs/core_catalog/bindings/image.lm2#L7893)
+- [`image.gpu\glSecondaryColor3i`](../../docs/core_catalog/bindings/image.lm2#L7893)
 
   **Call shape [`glSecondaryColor3i`](../../docs/core_catalog/bindings/image.lm2#L7893):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3i(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3i(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-731) · [LMX adapter: image.lm2:7886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7886) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -457,12 +457,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3iEXT`](../../docs/core_catalog/bindings/image.lm2#L7900)
+- [`image.gpu\glSecondaryColor3iEXT`](../../docs/core_catalog/bindings/image.lm2#L7900)
 
   **Call shape [`glSecondaryColor3iEXT`](../../docs/core_catalog/bindings/image.lm2#L7900):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3iEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3iEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8363) · [LMX adapter: image.lm2:7886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7886) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -473,12 +473,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47693)
+- [`image.gpu\glSecondaryColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47693)
 
   **Call shape [`glSecondaryColor3iv`](../../docs/core_catalog/bindings/image.lm2#L47693):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3iv(input_v)
+  image.gpu\sdl\glSecondaryColor3iv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-732) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -489,12 +489,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L47698)
+- [`image.gpu\glSecondaryColor3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L47698)
 
   **Call shape [`glSecondaryColor3ivEXT`](../../docs/core_catalog/bindings/image.lm2#L47698):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ivEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3ivEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8364) · [LMX adapter: image.lm2:47683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47683) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -505,12 +505,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3s`](../../docs/core_catalog/bindings/image.lm2#L8198)
+- [`image.gpu\glSecondaryColor3s`](../../docs/core_catalog/bindings/image.lm2#L8198)
 
   **Call shape [`glSecondaryColor3s`](../../docs/core_catalog/bindings/image.lm2#L8198):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3s(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3s(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-733) · [LMX adapter: image.lm2:8191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8191) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -521,12 +521,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3sEXT`](../../docs/core_catalog/bindings/image.lm2#L8205)
+- [`image.gpu\glSecondaryColor3sEXT`](../../docs/core_catalog/bindings/image.lm2#L8205)
 
   **Call shape [`glSecondaryColor3sEXT`](../../docs/core_catalog/bindings/image.lm2#L8205):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3sEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3sEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8365) · [LMX adapter: image.lm2:8191](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8191) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -537,12 +537,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47861)
+- [`image.gpu\glSecondaryColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47861)
 
   **Call shape [`glSecondaryColor3sv`](../../docs/core_catalog/bindings/image.lm2#L47861):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3sv(input_v)
+  image.gpu\sdl\glSecondaryColor3sv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-734) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -553,12 +553,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3svEXT`](../../docs/core_catalog/bindings/image.lm2#L47866)
+- [`image.gpu\glSecondaryColor3svEXT`](../../docs/core_catalog/bindings/image.lm2#L47866)
 
   **Call shape [`glSecondaryColor3svEXT`](../../docs/core_catalog/bindings/image.lm2#L47866):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3svEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3svEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8366) · [LMX adapter: image.lm2:47851](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47851) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -569,12 +569,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8537)
+- [`image.gpu\glSecondaryColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8537)
 
   **Call shape [`glSecondaryColor3ub`](../../docs/core_catalog/bindings/image.lm2#L8537):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ub(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3ub(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:735](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-735) · [LMX adapter: image.lm2:8530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8530) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -585,12 +585,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ubEXT`](../../docs/core_catalog/bindings/image.lm2#L8544)
+- [`image.gpu\glSecondaryColor3ubEXT`](../../docs/core_catalog/bindings/image.lm2#L8544)
 
   **Call shape [`glSecondaryColor3ubEXT`](../../docs/core_catalog/bindings/image.lm2#L8544):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ubEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3ubEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8367) · [LMX adapter: image.lm2:8530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8530) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -601,12 +601,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48034)
+- [`image.gpu\glSecondaryColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48034)
 
   **Call shape [`glSecondaryColor3ubv`](../../docs/core_catalog/bindings/image.lm2#L48034):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ubv(input_v)
+  image.gpu\sdl\glSecondaryColor3ubv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-736) · [LMX adapter: image.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48029) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -617,12 +617,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L48039)
+- [`image.gpu\glSecondaryColor3ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L48039)
 
   **Call shape [`glSecondaryColor3ubvEXT`](../../docs/core_catalog/bindings/image.lm2#L48039):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ubvEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3ubvEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8368) · [LMX adapter: image.lm2:48029](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48029) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -633,12 +633,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9537)
+- [`image.gpu\glSecondaryColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9537)
 
   **Call shape [`glSecondaryColor3ui`](../../docs/core_catalog/bindings/image.lm2#L9537):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3ui(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3ui(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-737) · [LMX adapter: image.lm2:9530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9530) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -649,12 +649,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9544)
+- [`image.gpu\glSecondaryColor3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9544)
 
   **Call shape [`glSecondaryColor3uiEXT`](../../docs/core_catalog/bindings/image.lm2#L9544):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3uiEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3uiEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8369) · [LMX adapter: image.lm2:9530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9530) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -665,12 +665,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48074)
+- [`image.gpu\glSecondaryColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48074)
 
   **Call shape [`glSecondaryColor3uiv`](../../docs/core_catalog/bindings/image.lm2#L48074):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3uiv(input_v)
+  image.gpu\sdl\glSecondaryColor3uiv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-738) · [LMX adapter: image.lm2:48069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48069) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -681,12 +681,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L48079)
+- [`image.gpu\glSecondaryColor3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L48079)
 
   **Call shape [`glSecondaryColor3uivEXT`](../../docs/core_catalog/bindings/image.lm2#L48079):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3uivEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3uivEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8370) · [LMX adapter: image.lm2:48069](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48069) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -697,12 +697,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3us`](../../docs/core_catalog/bindings/image.lm2#L9951)
+- [`image.gpu\glSecondaryColor3us`](../../docs/core_catalog/bindings/image.lm2#L9951)
 
   **Call shape [`glSecondaryColor3us`](../../docs/core_catalog/bindings/image.lm2#L9951):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3us(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3us(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-739) · [LMX adapter: image.lm2:9944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9944) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -713,12 +713,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3usEXT`](../../docs/core_catalog/bindings/image.lm2#L9958)
+- [`image.gpu\glSecondaryColor3usEXT`](../../docs/core_catalog/bindings/image.lm2#L9958)
 
   **Call shape [`glSecondaryColor3usEXT`](../../docs/core_catalog/bindings/image.lm2#L9958):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3usEXT(input_red input_green input_blue)
+  image.gpu\sdl\glSecondaryColor3usEXT(input_red input_green input_blue)
   ```
 
   Source: [SDL_opengl_glext.h:8371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8371) · [LMX adapter: image.lm2:9944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9944) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -729,12 +729,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48114)
+- [`image.gpu\glSecondaryColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48114)
 
   **Call shape [`glSecondaryColor3usv`](../../docs/core_catalog/bindings/image.lm2#L48114):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3usv(input_v)
+  image.gpu\sdl\glSecondaryColor3usv(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-740) · [LMX adapter: image.lm2:48109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48109) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -745,12 +745,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColor3usvEXT`](../../docs/core_catalog/bindings/image.lm2#L48119)
+- [`image.gpu\glSecondaryColor3usvEXT`](../../docs/core_catalog/bindings/image.lm2#L48119)
 
   **Call shape [`glSecondaryColor3usvEXT`](../../docs/core_catalog/bindings/image.lm2#L48119):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColor3usvEXT(input_v)
+  image.gpu\sdl\glSecondaryColor3usvEXT(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:8372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8372) · [LMX adapter: image.lm2:48109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-48109) · [glSecondaryColor.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glSecondaryColor.xml)
@@ -761,12 +761,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26428)
+- [`image.gpu\glSecondaryColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26428)
 
   **Call shape [`glSecondaryColorFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26428):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColorFormatNV(input_size input_type input_stride)
+  image.gpu\sdl\glSecondaryColorFormatNV(input_size input_type input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:11924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11924) · [LMX adapter: image.lm2:26412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26412) · [gl.xml:23311](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23311)
@@ -777,12 +777,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22564)
+- [`image.gpu\glSecondaryColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22564)
 
   **Call shape [`glSecondaryColorP3ui`](../../docs/core_catalog/bindings/image.lm2#L22564):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColorP3ui(input_type input_color)
+  image.gpu\sdl\glSecondaryColorP3ui(input_type input_color)
   ```
 
   Source: [SDL_opengl_glext.h:1924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1924) · [LMX adapter: image.lm2:22545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22545) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -793,12 +793,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSecondaryColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25936)
+- [`image.gpu\glSecondaryColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25936)
 
   **Call shape [`glSecondaryColorP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25936):**
 
   ```lm2
-  image\gpu\sdl\glSecondaryColorP3uiv(input_type input_color)
+  image.gpu\sdl\glSecondaryColorP3uiv(input_type input_color)
   ```
 
   Source: [SDL_opengl_glext.h:1925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1925) · [LMX adapter: image.lm2:25917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25917) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -809,12 +809,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_color_lerp`](../../docs/core_catalog/bindings/image.lm2#L55041)
+- [`image.gpu\sg_color_lerp`](../../docs/core_catalog/bindings/image.lm2#L55041)
 
   **Call shape [`sg_color_lerp`](../../docs/core_catalog/bindings/image.lm2#L55041):**
 
   ```lm2
-  image\gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
+  image.gpu\sokol\sg_color_lerp(input_color_a input_color_b input_amount)
   ```
 
   **Implementation in header:** [sokol_color.h:1114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1114) · [LMX adapter: image.lm2:55033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55033)
@@ -827,12 +827,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_color_lerp_precise`](../../docs/core_catalog/bindings/image.lm2#L55048)
+- [`image.gpu\sg_color_lerp_precise`](../../docs/core_catalog/bindings/image.lm2#L55048)
 
   **Call shape [`sg_color_lerp_precise`](../../docs/core_catalog/bindings/image.lm2#L55048):**
 
   ```lm2
-  image\gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
+  image.gpu\sokol\sg_color_lerp_precise(input_color_a input_color_b input_amount)
   ```
 
   **Implementation in header:** [sokol_color.h:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1126) · [LMX adapter: image.lm2:55033](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55033)
@@ -845,12 +845,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_color_multiply`](../../docs/core_catalog/bindings/image.lm2#L55028)
+- [`image.gpu\sg_color_multiply`](../../docs/core_catalog/bindings/image.lm2#L55028)
 
   **Call shape [`sg_color_multiply`](../../docs/core_catalog/bindings/image.lm2#L55028):**
 
   ```lm2
-  image\gpu\sokol\sg_color_multiply(input_color input_scale)
+  image.gpu\sokol\sg_color_multiply(input_color input_scale)
   ```
 
   **Implementation in header:** [sokol_color.h:1138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1138) · [LMX adapter: image.lm2:55021](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55021)
@@ -863,12 +863,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_color`](../../docs/core_catalog/bindings/image.lm2#L57881)
+- [`image.gpu\sg_make_color`](../../docs/core_catalog/bindings/image.lm2#L57881)
 
   **Call shape [`sg_make_color`](../../docs/core_catalog/bindings/image.lm2#L57881):**
 
   ```lm2
-  image\gpu\sokol\sg_make_color(input_r input_g input_b input_a)
+  image.gpu\sokol\sg_make_color(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [sokol_color.h:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1043) · [LMX adapter: image.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57873)
@@ -881,12 +881,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_color_1i`](../../docs/core_catalog/bindings/image.lm2#L57773)
+- [`image.gpu\sg_make_color_1i`](../../docs/core_catalog/bindings/image.lm2#L57773)
 
   **Call shape [`sg_make_color_1i`](../../docs/core_catalog/bindings/image.lm2#L57773):**
 
   ```lm2
-  image\gpu\sokol\sg_make_color_1i(input_rgba)
+  image.gpu\sokol\sg_make_color_1i(input_rgba)
   ```
 
   <a id="worked-capi_847faeaf4c70010c"></a>
@@ -897,9 +897,9 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
   ```lm2
   ReadSgMakeColor1i:
       rgba :uint32_t
-      return: image\gpu\sokol\sg_color
+      return: image.gpu\sokol\sg_color
       run:
-          return: image\gpu\sokol\sg_make_color_1i(rgba)
+          return: image.gpu\sokol\sg_make_color_1i(rgba)
   ```
 
   Calling `run` yields a `sg_color` value that another method of the same input type can receive.
@@ -914,12 +914,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_color_4b`](../../docs/core_catalog/bindings/image.lm2#L57889)
+- [`image.gpu\sg_make_color_4b`](../../docs/core_catalog/bindings/image.lm2#L57889)
 
   **Call shape [`sg_make_color_4b`](../../docs/core_catalog/bindings/image.lm2#L57889):**
 
   ```lm2
-  image\gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
+  image.gpu\sokol\sg_make_color_4b(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [sokol_color.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_color.h&lang=en#line-1096) · [LMX adapter: image.lm2:57873](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57873)
@@ -932,12 +932,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_c3b`](../../docs/core_catalog/bindings/image.lm2#L57869)
+- [`image.gpu\sgl_c3b`](../../docs/core_catalog/bindings/image.lm2#L57869)
 
   **Call shape [`sgl_c3b`](../../docs/core_catalog/bindings/image.lm2#L57869):**
 
   ```lm2
-  image\gpu\sokol\sgl_c3b(input_r input_g input_b)
+  image.gpu\sokol\sgl_c3b(input_r input_g input_b)
   ```
 
   **Implementation in header:** [sokol_gl.h:4139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4139) · [LMX adapter: image.lm2:57855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57855)
@@ -950,12 +950,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_c3f`](../../docs/core_catalog/bindings/image.lm2#L54304)
+- [`image.gpu\sgl_c3f`](../../docs/core_catalog/bindings/image.lm2#L54304)
 
   **Call shape [`sgl_c3f`](../../docs/core_catalog/bindings/image.lm2#L54304):**
 
   ```lm2
-  image\gpu\sokol\sgl_c3f(input_r input_g input_b)
+  image.gpu\sokol\sgl_c3f(input_r input_g input_b)
   ```
 
   **Implementation in header:** [sokol_gl.h:4125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4125) · [LMX adapter: image.lm2:54291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54291)
@@ -968,12 +968,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_c4b`](../../docs/core_catalog/bindings/image.lm2#L57920)
+- [`image.gpu\sgl_c4b`](../../docs/core_catalog/bindings/image.lm2#L57920)
 
   **Call shape [`sgl_c4b`](../../docs/core_catalog/bindings/image.lm2#L57920):**
 
   ```lm2
-  image\gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
+  image.gpu\sokol\sgl_c4b(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [sokol_gl.h:4146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4146) · [LMX adapter: image.lm2:57905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57905)
@@ -986,12 +986,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_c4f`](../../docs/core_catalog/bindings/image.lm2#L54336)
+- [`image.gpu\sgl_c4f`](../../docs/core_catalog/bindings/image.lm2#L54336)
 
   **Call shape [`sgl_c4f`](../../docs/core_catalog/bindings/image.lm2#L54336):**
 
   ```lm2
-  image\gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
+  image.gpu\sokol\sgl_c4f(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [sokol_gl.h:4132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4132) · [LMX adapter: image.lm2:54321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54321)
@@ -1014,12 +1014,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `rgba` | Packed current-vertex color. |
 | `res`, `in`, `outX`, `outY`, `outZ`, `outW` | Result register, source and component write selectors. |
 
-- [`image\gpu\glWriteMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L40426)
+- [`image.gpu\glWriteMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L40426)
 
   **Call shape [`glWriteMaskEXT`](../../docs/core_catalog/bindings/image.lm2#L40426):**
 
   ```lm2
-  image\gpu\sdl\glWriteMaskEXT(input_res input_in input_outX input_outY input_outZ input_outW)
+  image.gpu\sdl\glWriteMaskEXT(input_res input_in input_outX input_outY input_outZ input_outW)
   ```
 
   Source: [SDL_opengl_glext.h:9294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9294) · [LMX adapter: image.lm2:40405](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40405) · [gl.xml:29687](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L29687)
@@ -1030,12 +1030,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_c1i`](../../docs/core_catalog/bindings/image.lm2#L57786)
+- [`image.gpu\sgl_c1i`](../../docs/core_catalog/bindings/image.lm2#L57786)
 
   **Call shape [`sgl_c1i`](../../docs/core_catalog/bindings/image.lm2#L57786):**
 
   ```lm2
-  image\gpu\sokol\sgl_c1i(input_rgba)
+  image.gpu\sokol\sgl_c1i(input_rgba)
   ```
 
   <a id="worked-capi_f47f52aeae8533b4"></a>
@@ -1045,7 +1045,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sgl_c1i(rgba)
+      image.gpu\sokol\sgl_c1i(rgba)
       calls += 1
   ```
 
@@ -1072,12 +1072,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `pname`, `param`, `params` | Sprite property and value/array. |
 | `xbits`, `ybits` | Subpixel precision bits for each axis. |
 
-- [`image\gpu\glSpriteParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17665)
+- [`image.gpu\glSpriteParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17665)
 
   **Call shape [`glSpriteParameterfSGIX`](../../docs/core_catalog/bindings/image.lm2#L17665):**
 
   ```lm2
-  image\gpu\sdl\glSpriteParameterfSGIX(input_pname input_param)
+  image.gpu\sdl\glSpriteParameterfSGIX(input_pname input_param)
   ```
 
   <a id="worked-capi_7e77be3a9512010b"></a>
@@ -1087,7 +1087,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glSpriteParameterfSGIX(pname param)
+      image.gpu\sdl\glSpriteParameterfSGIX(pname param)
       calls += 1
   ```
 
@@ -1101,12 +1101,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSpriteParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25302)
+- [`image.gpu\glSpriteParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25302)
 
   **Call shape [`glSpriteParameterfvSGIX`](../../docs/core_catalog/bindings/image.lm2#L25302):**
 
   ```lm2
-  image\gpu\sdl\glSpriteParameterfvSGIX(input_pname input_params)
+  image.gpu\sdl\glSpriteParameterfvSGIX(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12887) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25245)
@@ -1117,12 +1117,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSpriteParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L18159)
+- [`image.gpu\glSpriteParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L18159)
 
   **Call shape [`glSpriteParameteriSGIX`](../../docs/core_catalog/bindings/image.lm2#L18159):**
 
   ```lm2
-  image\gpu\sdl\glSpriteParameteriSGIX(input_pname input_param)
+  image.gpu\sdl\glSpriteParameteriSGIX(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:12888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12888) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18102)
@@ -1133,12 +1133,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSpriteParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25534)
+- [`image.gpu\glSpriteParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25534)
 
   **Call shape [`glSpriteParameterivSGIX`](../../docs/core_catalog/bindings/image.lm2#L25534):**
 
   ```lm2
-  image\gpu\sdl\glSpriteParameterivSGIX(input_pname input_params)
+  image.gpu\sdl\glSpriteParameterivSGIX(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12889) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25493)
@@ -1149,12 +1149,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glStartTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L41682)
+- [`image.gpu\glStartTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L41682)
 
   **Call shape [`glStartTilingQCOM`](../../docs/core_catalog/bindings/image.lm2#L41682):**
 
   ```lm2
-  image\gpu\sdl\glStartTilingQCOM(input_x input_y input_width input_height input_preserveMask)
+  image.gpu\sdl\glStartTilingQCOM(input_x input_y input_width input_height input_preserveMask)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:4014](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-4014) · [LMX adapter: image.lm2:41672](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41672) · [gl.xml:23591](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23591)
@@ -1165,12 +1165,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSubpixelPrecisionBiasNV`](../../docs/core_catalog/bindings/image.lm2#L9897)
+- [`image.gpu\glSubpixelPrecisionBiasNV`](../../docs/core_catalog/bindings/image.lm2#L9897)
 
   **Call shape [`glSubpixelPrecisionBiasNV`](../../docs/core_catalog/bindings/image.lm2#L9897):**
 
   ```lm2
-  image\gpu\sdl\glSubpixelPrecisionBiasNV(input_xbits input_ybits)
+  image.gpu\sdl\glSubpixelPrecisionBiasNV(input_xbits input_ybits)
   ```
 
   Source: [SDL_opengl_glext.h:10088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10088) · [LMX adapter: image.lm2:9891](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9891) · [gl.xml:23750](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23750)

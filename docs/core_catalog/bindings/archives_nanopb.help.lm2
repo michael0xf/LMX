@@ -35,8 +35,8 @@ C99Help_archives_nanopb:
     ---
     Fixture:
         entry :[]char "capi_c147d1fb808842eb"
-        adapter :[]char "document\\binary\\pb_encode_varint"
-        call :[]char "document\\binary\\pb_encode_varint"
+        adapter :[]char "document.binary\\pb_encode_varint"
+        call :[]char "document.binary\\pb_encode_varint"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "stream"
@@ -47,16 +47,16 @@ C99Help_archives_nanopb:
             valueNotation :[]char "150"
     ---
     Contracts:
-        ObserveOutputBytes :: (input0 :@document\binary\nanopb\pb_ostream_t; input1 :uint64_t; nativeResult :native_bool; return: []uint8_t)
-        ObserveBytesWritten :: (input0 :@document\binary\nanopb\pb_ostream_t; input1 :uint64_t; nativeResult :native_bool; return: size_t)
+        ObserveOutputBytes :: (input0 :@document.binary\nanopb\pb_ostream_t; input1 :uint64_t; nativeResult :native_bool; return: []uint8_t)
+        ObserveBytesWritten :: (input0 :@document.binary\nanopb\pb_ostream_t; input1 :uint64_t; nativeResult :native_bool; return: size_t)
     ---
     Examples:
         usage:
-            stream :@document\binary\nanopb\pb_ostream_t
+            stream :@document.binary\nanopb\pb_ostream_t
             value :uint64_t
             return: native_bool
             run:
-                return: document\binary\pb_encode_varint(stream value)
+                return: document.binary\pb_encode_varint(stream value)
     ---
     Tests:
         file :[]char "archives_nanopb.help.lm2"
@@ -76,7 +76,7 @@ C99Help_archives_nanopb:
             resultType :[]char "size_t"
             expected :[]char "2"
         behavior:
-            stream :@document\binary\nanopb\pb_ostream_t
+            stream :@document.binary\nanopb\pb_ostream_t
             value :uint64_t
             observeOutputBytes :@C99Help_archives_nanopb\Contracts\ObserveOutputBytes
             observeBytesWritten :@C99Help_archives_nanopb\Contracts\ObserveBytesWritten
@@ -85,7 +85,7 @@ C99Help_archives_nanopb:
                 throws: copy(@(observeOutputBytes\throws)) copy(@(observeBytesWritten\throws))
                 savedOutputBytes :@C99Help_archives_nanopb\Contracts\ObserveOutputBytes observeOutputBytes
                 savedBytesWritten :@C99Help_archives_nanopb\Contracts\ObserveBytesWritten observeBytesWritten
-                input00_00 :@document\binary\nanopb\pb_ostream_t stream
+                input00_00 :@document.binary\nanopb\pb_ostream_t stream
                 input00_01 :uint64_t value
                 actual00 :native_bool C99Help_archives_nanopb\Examples\usage\run(input00_00 input00_01)
                 if: actual00 != (1)

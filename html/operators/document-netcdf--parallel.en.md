@@ -6,7 +6,7 @@ Parallel operations and requests — the netCDF and PnetCDF libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\netcdf`.
+Group: `document.netcdf`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `info`, `ncidp`, `comm`, `cmode`, `mode`, `omode` | Create/open mode and file-ID result storage; memory plus size supplies an in-memory source. Parallel opening takes MPI comm and info. |
 | `fillmode`, `old_modep`, `h_minfree`, `v_align`, `v_minfree`, `r_align` | Fill mode and its previous value; enddef settings reserve header/data space and align variable/record placement. |
 
-- [`document\netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111)
+- [`document.netcdf\nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111)
 
   Create a file and enable parallel I/O.
 
@@ -77,7 +77,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`nc_create_par`](../../docs/core_catalog/bindings/document.lm2#L70111):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_create_par(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -119,7 +119,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162)
+- [`document.netcdf\nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162)
 
   Create a netCDF file for parallel access from the Fortran API.
 
@@ -136,7 +136,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`nc_create_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70162):**
 
   ```lm2
-  document\netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_create_par_fortran(input_path input_cmode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -157,7 +157,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137)
+- [`document.netcdf\nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137)
 
   Open a file and enable parallel I/O.
 
@@ -192,7 +192,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`nc_open_par`](../../docs/core_catalog/bindings/document.lm2#L70137):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_open_par(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   <details>
@@ -236,7 +236,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183)
+- [`document.netcdf\nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183)
 
   This is the same as nc_open_par(), but accepts the MPI comm/info as integers.
 
@@ -251,7 +251,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`nc_open_par_fortran`](../../docs/core_catalog/bindings/document.lm2#L70183):**
 
   ```lm2
-  document\netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
+  document.netcdf\netcdf\nc_open_par_fortran(input_path input_mode input_comm input_info input_ncidp)
   ```
 
   **C implementation:** [dparallel.c:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdparallel.c&lang=en#line-261)
@@ -264,14 +264,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932)
+- [`document.netcdf\ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi__enddef`](../../docs/core_catalog/bindings/document.lm2#L78932):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
+  document.netcdf\pnetcdf\ncmpi__enddef(input_ncid input_h_minfree input_v_align input_v_minfree input_r_align)
   ```
 
   **C implementation:** [file.c:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1772)
@@ -284,14 +284,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772)
+- [`document.netcdf\ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_abort`](../../docs/core_catalog/bindings/document.lm2#L78772):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_abort(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_abort(input_ncid)
   ```
 
   **C implementation:** [file.c:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1907)
@@ -304,14 +304,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778)
+- [`document.netcdf\ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_begin_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78778):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_begin_indep_data(input_ncid)
   ```
 
   **C implementation:** [file.c:2530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2530)
@@ -324,14 +324,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790)
+- [`document.netcdf\ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_close`](../../docs/core_catalog/bindings/document.lm2#L78790):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_close(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_close(input_ncid)
   ```
 
   **C implementation:** [file.c:1704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1704)
@@ -344,14 +344,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848)
+- [`document.netcdf\ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848)
 
   Begin File Functions
 
   **Call shape [`ncmpi_create`](../../docs/core_catalog/bindings/document.lm2#L78848):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
+  document.netcdf\pnetcdf\ncmpi_create(input_comm input_path input_cmode input_info input_ncidp)
   ```
 
   <details>
@@ -371,14 +371,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878)
+- [`document.netcdf\ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878)
 
   doesn't do anything to release resources. Users are advised to call ncmpi_close() before calling this function.
 
   **Call shape [`ncmpi_delete`](../../docs/core_catalog/bindings/document.lm2#L78878):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
+  document.netcdf\pnetcdf\ncmpi_delete(input_filename input_info)
   ```
 
   **C implementation:** [ncmpio_file_misc.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fncmpio%2Fncmpio_file_misc.c&lang=en#line-459)
@@ -391,14 +391,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796)
+- [`document.netcdf\ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_end_indep_data`](../../docs/core_catalog/bindings/document.lm2#L78796):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_end_indep_data(input_ncid)
   ```
 
   **C implementation:** [file.c:2550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2550)
@@ -411,14 +411,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802)
+- [`document.netcdf\ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_enddef`](../../docs/core_catalog/bindings/document.lm2#L78802):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_enddef(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_enddef(input_ncid)
   ```
 
   **C implementation:** [file.c:1740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1740)
@@ -431,14 +431,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809)
+- [`document.netcdf\ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
   **Call shape [`ncmpi_flush`](../../docs/core_catalog/bindings/document.lm2#L78809):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_flush(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_flush(input_ncid)
   ```
 
   **C implementation:** [file.c:1891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1891)
@@ -451,12 +451,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293)
+- [`document.netcdf\ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293)
 
   **Call shape [`ncmpi_inq_files_opened`](../../docs/core_catalog/bindings/document.lm2#L94293):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
+  document.netcdf\pnetcdf\ncmpi_inq_files_opened(input_num input_ncids)
   ```
 
   **C implementation:** [file.c:2658](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2658)
@@ -469,12 +469,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865)
+- [`document.netcdf\ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865)
 
   **Call shape [`ncmpi_open`](../../docs/core_catalog/bindings/document.lm2#L78865):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
+  document.netcdf\pnetcdf\ncmpi_open(input_comm input_path input_omode input_info input_ncidp)
   ```
 
   **C implementation:** [file.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1203)
@@ -487,14 +487,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815)
+- [`document.netcdf\ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815)
 
   This is a collective subroutine.
 
   **Call shape [`ncmpi_redef`](../../docs/core_catalog/bindings/document.lm2#L78815):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_redef(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_redef(input_ncid)
   ```
 
   **C implementation:** [file.c:1843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1843)
@@ -507,12 +507,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632)
+- [`document.netcdf\ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632)
 
   **Call shape [`ncmpi_set_fill`](../../docs/core_catalog/bindings/document.lm2#L88632):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
+  document.netcdf\pnetcdf\ncmpi_set_fill(input_ncid input_fillmode input_old_modep)
   ```
 
   **C implementation:** [file.c:1941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1941)
@@ -525,14 +525,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822)
+- [`document.netcdf\ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822)
 
   This API is a collective subroutine, and must be called in data mode, no matter if it is in collective or independent data mode.
 
   **Call shape [`ncmpi_sync`](../../docs/core_catalog/bindings/document.lm2#L78822):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_sync(input_ncid)
   ```
 
   **C implementation:** [file.c:1873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1873)
@@ -545,14 +545,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829)
+- [`document.netcdf\ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829)
 
   this API is collective, but can be called in independent data mode. Note numrecs (number of records) is always sync-ed in memory and file in collective data mode.
 
   **Call shape [`ncmpi_sync_numrecs`](../../docs/core_catalog/bindings/document.lm2#L78829):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_sync_numrecs(input_ncid)
   ```
 
   <a id="worked-capi_80af339b8f766ce5"></a>
@@ -561,7 +561,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   Check whether `ncmpi_sync_numrecs` succeeded.
 
   ```lm2
-  int: status := document\netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
+  int: status := document.netcdf\pnetcdf\ncmpi_sync_numrecs(ncid), succeeded := status = 0
   ```
 
   Success gives 1. On failure `status` retains the original diagnostic code.
@@ -583,14 +583,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `ncid` | A file/group ID and, for data operations, a variable ID. In/out suffixes distinguish copy source and destination. |
 | `array_of_requests`, `array_of_statuses`, `count`, `reqs`, `statuses`, `num`, `buf_size`, `usage` | Request/status arrays and their count. Wait/cancel processes each request; buffer queries return capacity, usage or the number of pending operations. |
 
-- [`document\netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784)
+- [`document.netcdf\ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_buffer_detach`](../../docs/core_catalog/bindings/document.lm2#L78784):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
+  document.netcdf\pnetcdf\ncmpi_buffer_detach(input_ncid)
   ```
 
   **C implementation:** [file.c:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2775)
@@ -603,12 +603,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163)
+- [`document.netcdf\ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163)
 
   **Call shape [`ncmpi_cancel`](../../docs/core_catalog/bindings/document.lm2#L93163):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
+  document.netcdf\pnetcdf\ncmpi_cancel(input_ncid input_num input_reqs input_statuses)
   ```
 
   **C implementation:** [file.c:2848](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2848)
@@ -621,12 +621,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974)
+- [`document.netcdf\ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974)
 
   **Call shape [`ncmpi_inq_buffer_size`](../../docs/core_catalog/bindings/document.lm2#L93974):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
+  document.netcdf\pnetcdf\ncmpi_inq_buffer_size(input_ncid input_buf_size)
   ```
 
   <a id="worked-capi_3567e85cd8e1f8b2"></a>
@@ -636,7 +636,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
+      status := document.netcdf\pnetcdf\ncmpi_inq_buffer_size(ncid buf_size)
       succeeded := status = 0
   ```
 
@@ -652,12 +652,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039)
+- [`document.netcdf\ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039)
 
   **Call shape [`ncmpi_inq_buffer_usage`](../../docs/core_catalog/bindings/document.lm2#L94039):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
+  document.netcdf\pnetcdf\ncmpi_inq_buffer_usage(input_ncid input_usage)
   ```
 
   **C implementation:** [file.c:2714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2714)
@@ -670,12 +670,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151)
+- [`document.netcdf\ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151)
 
   **Call shape [`ncmpi_inq_nreqs`](../../docs/core_catalog/bindings/document.lm2#L94151):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
+  document.netcdf\pnetcdf\ncmpi_inq_nreqs(input_ncid input_nreqs)
   ```
 
   **C implementation:** [file.c:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2693)
@@ -688,14 +688,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296)
+- [`document.netcdf\ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296)
 
   Begin non-blocking data access functions
 
   **Call shape [`ncmpi_wait`](../../docs/core_catalog/bindings/document.lm2#L80296):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
+  document.netcdf\pnetcdf\ncmpi_wait(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   **C implementation:** [file.c:2800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2800)
@@ -708,12 +708,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306)
+- [`document.netcdf\ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306)
 
   **Call shape [`ncmpi_wait_all`](../../docs/core_catalog/bindings/document.lm2#L80306):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
+  document.netcdf\pnetcdf\ncmpi_wait_all(input_ncid input_count input_array_of_requests input_array_of_statuses)
   ```
 
   **C implementation:** [file.c:2824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2824)
@@ -732,7 +732,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | --- | --- |
 | `txt`, `txt0`, `idp`, `nparamsp`, `paramsp`, `nuiparamsp`, `uiparams`, `formatp` | A textual filter/provenance description and outputs for parsed IDs, parameters or key/value pairs. Counts are returned separately from arrays. |
 
-- [`document\netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564)
+- [`document.netcdf\ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564)
 
   Parse a filter spec string into a NC_FILTER_SPEC* Note that this differs from the usual case in that the function is called once to get both the number of parameters and the parameters themselves (hence the unsigned int** paramsp).
 
@@ -742,7 +742,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`ncaux_h5filterspec_parse`](../../docs/core_catalog/bindings/document.lm2#L70564):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
+  document.netcdf\netcdf\ncaux_h5filterspec_parse(input_txt input_idp input_nparamsp input_paramsp)
   ```
 
   **C implementation:** [daux.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-435)
@@ -755,7 +755,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543)
+- [`document.netcdf\ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543)
 
   Parse a filter parameter string into a sequence of unsigned ints.
 
@@ -765,7 +765,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`ncaux_h5filterspec_parse_parameter`](../../docs/core_catalog/bindings/document.lm2#L70543):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
+  document.netcdf\netcdf\ncaux_h5filterspec_parse_parameter(input_txt input_nuiparamsp input_uiparams)
   ```
 
   **C implementation:** [daux.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-518)
@@ -778,12 +778,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498)
+- [`document.netcdf\ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498)
 
   **Call shape [`ncaux_h5filterspec_parselist`](../../docs/core_catalog/bindings/document.lm2#L70498):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
+  document.netcdf\netcdf\ncaux_h5filterspec_parselist(input_txt0 input_formatp input_nspecsp input_vectorp)
   ```
 
   **C implementation:** [daux.c:564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnetcdf%2Flibdispatch%2Fdaux.c&lang=en#line-564)
@@ -796,7 +796,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512)
+- [`document.netcdf\ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512)
 
   Provide a parser for _NCProperties attribute.
 
@@ -805,7 +805,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
   **Call shape [`ncaux_parse_provenance`](../../docs/core_catalog/bindings/document.lm2#L70512):**
 
   ```lm2
-  document\netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
+  document.netcdf\netcdf\ncaux_parse_provenance(input_ncprop input_pairsp)
   ```
 
   <a id="worked-capi_efdddc69cc41b8fd"></a>
@@ -815,7 +815,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   ```lm2
   int:
-      observed := document\netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
+      observed := document.netcdf\netcdf\ncaux_parse_provenance(ncprop pairsp)
       matches := observed = expected
   ```
 
@@ -847,14 +847,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 | `filename` | An object/attribute name or file path. For inq operations, a name is either a lookup key or a returned value as defined by the method signature. |
 | `formatp`, `ndimsp`, `nvarsp`, `ngattsp`, `unlimdimidp` | File/variable information outputs: dimension, variable and attribute counts, format, type and dimension list. |
 
-- [`document\netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953)
+- [`document.netcdf\ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953)
 
   deprecated
 
   **Call shape [`ncmpi_get_file_info`](../../docs/core_catalog/bindings/document.lm2#L93953):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
+  document.netcdf\pnetcdf\ncmpi_get_file_info(input_ncid input_info_used)
   ```
 
   <details>
@@ -874,14 +874,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235)
+- [`document.netcdf\ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235)
 
   ----< ncmpi_inq() >--------------------------------------------------------
 
   **Call shape [`ncmpi_inq`](../../docs/core_catalog/bindings/document.lm2#L94235):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
+  document.netcdf\pnetcdf\ncmpi_inq(input_ncid input_ndimsp input_nvarsp input_ngattsp input_unlimdimidp)
   ```
 
   **C implementation:** [file.c:2229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2229)
@@ -894,14 +894,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283)
+- [`document.netcdf\ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283)
 
   returns a value suitable for a create flag. Will return one or more of the following values OR-ed together: NC_64BIT_OFFSET, NC_CLOBBER
 
   **Call shape [`ncmpi_inq_default_format`](../../docs/core_catalog/bindings/document.lm2#L94283):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_default_format(input_formatp)
   ```
 
   **C implementation:** [file.c:2633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2633)
@@ -914,12 +914,12 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890)
+- [`document.netcdf\ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890)
 
   **Call shape [`ncmpi_inq_file_format`](../../docs/core_catalog/bindings/document.lm2#L78890):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_file_format(input_filename input_formatp)
   ```
 
   **C implementation:** [file.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2026)
@@ -932,14 +932,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961)
+- [`document.netcdf\ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_file_info`](../../docs/core_catalog/bindings/document.lm2#L93961):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
+  document.netcdf\pnetcdf\ncmpi_inq_file_info(input_ncid input_info_used)
   ```
 
   **C implementation:** [file.c:2503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2503)
@@ -952,14 +952,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116)
+- [`document.netcdf\ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_format`](../../docs/core_catalog/bindings/document.lm2#L94116):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
+  document.netcdf\pnetcdf\ncmpi_inq_format(input_ncid input_formatp)
   ```
 
   **C implementation:** [file.c:1974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-1974)
@@ -972,14 +972,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012)
+- [`document.netcdf\ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_get_size`](../../docs/core_catalog/bindings/document.lm2#L94012):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_get_size(input_ncid input_size)
   ```
 
   **C implementation:** [file.c:2483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2483)
@@ -992,14 +992,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987)
+- [`document.netcdf\ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_header_extent`](../../docs/core_catalog/bindings/document.lm2#L93987):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
+  document.netcdf\pnetcdf\ncmpi_inq_header_extent(input_ncid input_extent)
   ```
 
   **C implementation:** [file.c:2423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2423)
@@ -1012,14 +1012,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020)
+- [`document.netcdf\ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_header_size`](../../docs/core_catalog/bindings/document.lm2#L94020):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_header_size(input_ncid input_size)
   ```
 
   **C implementation:** [file.c:2403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2403)
@@ -1032,14 +1032,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245)
+- [`document.netcdf\ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245)
 
   Begin Inquiry Functions
 
   **Call shape [`ncmpi_inq_libvers`](../../docs/core_catalog/bindings/document.lm2#L94245):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_libvers()
+  document.netcdf\pnetcdf\ncmpi_inq_libvers()
   ```
 
   <details>
@@ -1059,14 +1059,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254)
+- [`document.netcdf\ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254)
 
   This is an independent subroutine. walk the malloc tree and print yet-to-be-freed malloc residues
 
   **Call shape [`ncmpi_inq_malloc_list`](../../docs/core_catalog/bindings/document.lm2#L94254):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_list()
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_list()
   ```
 
   **C implementation:** [mem_alloc.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fcommon%2Fmem_alloc.c&lang=en#line-428)
@@ -1079,14 +1079,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265)
+- [`document.netcdf\ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265)
 
   This is an independent subroutine. get the max watermark ever researched by malloc (aggregated amount)
 
   **Call shape [`ncmpi_inq_malloc_max_size`](../../docs/core_catalog/bindings/document.lm2#L94265):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_max_size(input_size)
   ```
 
   **C implementation:** [mem_alloc.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdrivers%2Fcommon%2Fmem_alloc.c&lang=en#line-409)
@@ -1099,14 +1099,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271)
+- [`document.netcdf\ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271)
 
   This is an independent subroutine. report the current aggregate size allocated by malloc, yet to be freed
 
   **Call shape [`ncmpi_inq_malloc_size`](../../docs/core_catalog/bindings/document.lm2#L94271):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_malloc_size(input_size)
   ```
 
   <a id="worked-capi_16d20a5122f15260"></a>
@@ -1116,7 +1116,7 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   ```lm2
   int:
-      status := document\netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
+      status := document.netcdf\pnetcdf\ncmpi_inq_malloc_size(size)
       succeeded := status = 0
   ```
 
@@ -1132,14 +1132,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140)
+- [`document.netcdf\ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140)
 
   ----< ncmpi_inq_natts() >--------------------------------------------------
 
   **Call shape [`ncmpi_inq_natts`](../../docs/core_catalog/bindings/document.lm2#L94140):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
+  document.netcdf\pnetcdf\ncmpi_inq_natts(input_ncid input_ngattsp)
   ```
 
   **C implementation:** [file.c:2264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2264)
@@ -1152,14 +1152,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128)
+- [`document.netcdf\ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128)
 
   ----< ncmpi_inq_ndims() >--------------------------------------------------
 
   **Call shape [`ncmpi_inq_ndims`](../../docs/core_catalog/bindings/document.lm2#L94128):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
+  document.netcdf\pnetcdf\ncmpi_inq_ndims(input_ncid input_ndimsp)
   ```
 
   **C implementation:** [file.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2248)
@@ -1172,14 +1172,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177)
+- [`document.netcdf\ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177)
 
   ----< ncmpi_inq_nvars() >--------------------------------------------------
 
   **Call shape [`ncmpi_inq_nvars`](../../docs/core_catalog/bindings/document.lm2#L94177):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
+  document.netcdf\pnetcdf\ncmpi_inq_nvars(input_ncid input_nvarsp)
   ```
 
   **C implementation:** [file.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2256)
@@ -1192,14 +1192,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027)
+- [`document.netcdf\ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_put_size`](../../docs/core_catalog/bindings/document.lm2#L94027):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
+  document.netcdf\pnetcdf\ncmpi_inq_put_size(input_ncid input_size)
   ```
 
   **C implementation:** [file.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2463)
@@ -1212,14 +1212,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000)
+- [`document.netcdf\ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_recsize`](../../docs/core_catalog/bindings/document.lm2#L94000):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
+  document.netcdf\pnetcdf\ncmpi_inq_recsize(input_ncid input_recsize)
   ```
 
   **C implementation:** [file.c:2443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2443)
@@ -1232,14 +1232,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219)
+- [`document.netcdf\ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219)
 
   This is an independent subroutine.
 
   **Call shape [`ncmpi_inq_striping`](../../docs/core_catalog/bindings/document.lm2#L94219):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
+  document.netcdf\pnetcdf\ncmpi_inq_striping(input_ncid input_striping_size input_striping_count)
   ```
 
   **C implementation:** [file.c:2385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2385)
@@ -1252,14 +1252,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104)
+- [`document.netcdf\ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104)
 
   ----< ncmpi_inq_version() >------------------------------------------------
 
   **Call shape [`ncmpi_inq_version`](../../docs/core_catalog/bindings/document.lm2#L94104):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
+  document.netcdf\pnetcdf\ncmpi_inq_version(input_ncid input_NC_mode)
   ```
 
   **C implementation:** [file.c:2194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2194)
@@ -1272,14 +1272,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055)
+- [`document.netcdf\ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055)
 
   This function sets a default create file format. Valid formats are NC_FORMAT_CLASSIC, NC_FORMAT_CDF2, and NC_FORMAT_CDF5 This API is NOT collective, as there is no way to check against an MPI communicator. It should be called by all MPI processes that intend to create a file later. Consistency check will have to be done in other APIs.
 
   **Call shape [`ncmpi_set_default_format`](../../docs/core_catalog/bindings/document.lm2#L94055):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
+  document.netcdf\pnetcdf\ncmpi_set_default_format(input_format input_old_formatp)
   ```
 
   **C implementation:** [file.c:2594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ffile.c&lang=en#line-2594)
@@ -1292,14 +1292,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747)
+- [`document.netcdf\ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747)
 
   print the NC error code name
 
   **Call shape [`ncmpi_strerrno`](../../docs/core_catalog/bindings/document.lm2#L78747):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerrno(input_err)
+  document.netcdf\pnetcdf\ncmpi_strerrno(input_err)
   ```
 
   **C implementation:** [error_codes.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ferror_codes.c&lang=en#line-585)
@@ -1312,14 +1312,14 @@ PnetCDF associates a file with an MPI communicator. Collective operations coordi
 
   [Explore: How scientific datasets keep large arrays together with their meaning](../read.html?doc=html/reading/scientific-arrays.en.md&lang=en)
 
-- [`document\netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753)
+- [`document.netcdf\ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753)
 
   Begin Prototypes
 
   **Call shape [`ncmpi_strerror`](../../docs/core_catalog/bindings/document.lm2#L78753):**
 
   ```lm2
-  document\netcdf\pnetcdf\ncmpi_strerror(input_err)
+  document.netcdf\pnetcdf\ncmpi_strerror(input_err)
   ```
 
   **C implementation:** [error_codes.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpnetcdf%2Fsrc%2Fdispatchers%2Ferror_codes.c&lang=en#line-74)

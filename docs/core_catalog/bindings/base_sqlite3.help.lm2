@@ -35,15 +35,15 @@ C99Help_base_sqlite3:
     ---
     Fixture:
         entry :[]char "capi_606884d65faa1050"
-        adapter :[]char "db\\sql\\libversion_number"
-        call :[]char "db\\sql\\libversion_number"
+        adapter :[]char "db.sql\\libversion_number"
+        call :[]char "db.sql\\libversion_number"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: int
             run:
-                return: db\sql\libversion_number()
+                return: db.sql\libversion_number()
     ---
     Tests:
         file :[]char "base_sqlite3.help.lm2"

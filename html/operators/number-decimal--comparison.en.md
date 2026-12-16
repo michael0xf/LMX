@@ -6,7 +6,7 @@ Comparison and number classification — the decNumber and mpdecimal libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\decimal`.
+Group: `number.decimal`.
 
 Numerical comparison, classification and total ordering of representations answer different questions. Operations account for special values including NaNs and infinities; total-order variants also order those representations.
 
@@ -27,14 +27,14 @@ Numerical comparison, classification and total ordering of representations answe
 | `arg1`, `arg2`, `arg3` | In `Compare*`, `Min`/`Max` and `CopySign`: `arg1` is the result, `arg2`/`arg3` the operands. In `Is*`, `Class` and property queries, `arg1` is the number to inspect. |
 | `arg4` | Decimal-operation context when present in the signature. |
 
-- [`number\decimal\decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L5996)
+- [`number.decimal\decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L5996)
 
   Non-computational
 
   **Call shape [`decDoubleClass`](../../docs/core_catalog/bindings/number.lm2#L5996):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleClass(input_arg1)
+  number.decimal\decnumber\decDoubleClass(input_arg1)
   ```
 
   <a id="worked-capi_ac31d07fe619328e"></a>
@@ -44,10 +44,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   ```lm2
   ReadDecDoubleClass:
-      const: inputDecDouble1 :@number\decimal\decnumber\decDouble
-      return: number\decimal\decnumber\enum_decClass
+      const: inputDecDouble1 :@number.decimal\decnumber\decDouble
+      return: number.decimal\decnumber\enum_decClass
       run:
-          return: number\decimal\decnumber\decDoubleClass(inputDecDouble1)
+          return: number.decimal\decnumber\decDoubleClass(inputDecDouble1)
   ```
 
   Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -62,14 +62,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4460)
+- [`number.decimal\decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4460)
 
   Comparisons
 
   **Call shape [`decDoubleCompare`](../../docs/core_catalog/bindings/number.lm2#L4460):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1677 (decFloatCompare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
@@ -82,12 +82,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4468)
+- [`number.decimal\decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4468)
 
   **Call shape [`decDoubleCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4468):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
@@ -100,12 +100,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4397)
+- [`number.decimal\decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4397)
 
   **Call shape [`decDoubleCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4397):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
@@ -118,12 +118,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4404)
+- [`number.decimal\decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4404)
 
   **Call shape [`decDoubleCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4404):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
@@ -136,12 +136,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4411)
+- [`number.decimal\decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4411)
 
   **Call shape [`decDoubleCopySign`](../../docs/core_catalog/bindings/number.lm2#L4411):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
@@ -154,12 +154,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6019)
+- [`number.decimal\decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6019)
 
   **Call shape [`decDoubleIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6019):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
+  number.decimal\decnumber\decDoubleIsCanonical(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
@@ -172,12 +172,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6024)
+- [`number.decimal\decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6024)
 
   **Call shape [`decDoubleIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6024):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsFinite(input_arg1)
+  number.decimal\decnumber\decDoubleIsFinite(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
@@ -190,12 +190,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6029)
+- [`number.decimal\decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6029)
 
   **Call shape [`decDoubleIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6029):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
+  number.decimal\decnumber\decDoubleIsInfinite(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
@@ -208,12 +208,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6034)
+- [`number.decimal\decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6034)
 
   **Call shape [`decDoubleIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6034):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsInteger(input_arg1)
+  number.decimal\decnumber\decDoubleIsInteger(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
@@ -226,12 +226,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6040)
+- [`number.decimal\decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6040)
 
   **Call shape [`decDoubleIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6040):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsLogical(input_arg1)
+  number.decimal\decnumber\decDoubleIsLogical(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
@@ -244,12 +244,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6045)
+- [`number.decimal\decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6045)
 
   **Call shape [`decDoubleIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6045):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNaN(input_arg1)
+  number.decimal\decnumber\decDoubleIsNaN(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
@@ -262,12 +262,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6050)
+- [`number.decimal\decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6050)
 
   **Call shape [`decDoubleIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6050):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNegative(input_arg1)
+  number.decimal\decnumber\decDoubleIsNegative(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
@@ -280,12 +280,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6055)
+- [`number.decimal\decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6055)
 
   **Call shape [`decDoubleIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6055):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsNormal(input_arg1)
+  number.decimal\decnumber\decDoubleIsNormal(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
@@ -298,12 +298,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6060)
+- [`number.decimal\decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6060)
 
   **Call shape [`decDoubleIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6060):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsPositive(input_arg1)
+  number.decimal\decnumber\decDoubleIsPositive(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
@@ -316,12 +316,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6065)
+- [`number.decimal\decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6065)
 
   **Call shape [`decDoubleIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6065):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
+  number.decimal\decnumber\decDoubleIsSignaling(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
@@ -334,12 +334,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6070)
+- [`number.decimal\decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6070)
 
   **Call shape [`decDoubleIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6070):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
+  number.decimal\decnumber\decDoubleIsSignalling(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
@@ -352,12 +352,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6075)
+- [`number.decimal\decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6075)
 
   **Call shape [`decDoubleIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6075):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSigned(input_arg1)
+  number.decimal\decnumber\decDoubleIsSigned(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
@@ -370,12 +370,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6080)
+- [`number.decimal\decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6080)
 
   **Call shape [`decDoubleIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6080):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
+  number.decimal\decnumber\decDoubleIsSubnormal(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
@@ -388,12 +388,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6085)
+- [`number.decimal\decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6085)
 
   **Call shape [`decDoubleIsZero`](../../docs/core_catalog/bindings/number.lm2#L6085):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleIsZero(input_arg1)
+  number.decimal\decnumber\decDoubleIsZero(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
@@ -406,12 +406,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4492)
+- [`number.decimal\decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4492)
 
   **Call shape [`decDoubleMax`](../../docs/core_catalog/bindings/number.lm2#L4492):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2519 (decFloatMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
@@ -424,12 +424,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4500)
+- [`number.decimal\decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4500)
 
   **Call shape [`decDoubleMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4500):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
@@ -442,12 +442,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4508)
+- [`number.decimal\decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4508)
 
   **Call shape [`decDoubleMin`](../../docs/core_catalog/bindings/number.lm2#L4508):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2578 (decFloatMin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
@@ -460,12 +460,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4516)
+- [`number.decimal\decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4516)
 
   **Call shape [`decDoubleMinMag`](../../docs/core_catalog/bindings/number.lm2#L4516):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
@@ -478,12 +478,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4643)
+- [`number.decimal\decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4643)
 
   **Call shape [`decDoubleMinus`](../../docs/core_catalog/bindings/number.lm2#L4643):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2640 (decFloatMinus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
@@ -496,12 +496,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L5977)
+- [`number.decimal\decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L5977)
 
   **Call shape [`decDoubleSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L5977):**
 
   ```lm2
-  number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
+  number.decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
@@ -514,14 +514,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6267)
+- [`number.decimal\decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6267)
 
   Format-dependent utilities
 
   **Call shape [`decimal64IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6267):**
 
   ```lm2
-  number\decimal\decnumber\decimal64IsCanonical(input_arg1)
+  number.decimal\decnumber\decimal64IsCanonical(input_arg1)
   ```
 
   **C implementation:** [decimal64.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-462)
@@ -545,14 +545,14 @@ Numerical comparison, classification and total ordering of representations answe
 | `ctx` | Context defining decimal precision, rounding and exponent range. |
 | `status` | Result-status flags for quiet `mpd_q*` forms; ordinary forms update the context status. |
 
-- [`number\decimal\decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3821)
+- [`number.decimal\decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3821)
 
   Utilities
 
   **Call shape [`decNumberClass`](../../docs/core_catalog/bindings/number.lm2#L3821):**
 
   ```lm2
-  number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberClass(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_975d5892d3a7c2ba"></a>
@@ -562,11 +562,11 @@ Numerical comparison, classification and total ordering of representations answe
 
   ```lm2
   ReadDecNumberClass:
-      const: inputDecNumber1 :@number\decimal\decnumber\decNumber
-      inputDecContext2 :@number\decimal\decnumber\decContext
-      return: number\decimal\decnumber\enum_decClass
+      const: inputDecNumber1 :@number.decimal\decnumber\decNumber
+      inputDecContext2 :@number.decimal\decnumber\decContext
+      return: number.decimal\decnumber\enum_decClass
       run:
-          return: number\decimal\decnumber\decNumberClass(inputDecNumber1 inputDecContext2)
+          return: number.decimal\decnumber\decNumberClass(inputDecNumber1 inputDecContext2)
   ```
 
   Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -581,12 +581,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4873)
+- [`number.decimal\decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4873)
 
   **Call shape [`decNumberCompare`](../../docs/core_catalog/bindings/number.lm2#L4873):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:853](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-853)
@@ -599,12 +599,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4881)
+- [`number.decimal\decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4881)
 
   **Call shape [`decNumberCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L4881):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-873)
@@ -617,12 +617,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4890)
+- [`number.decimal\decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4890)
 
   **Call shape [`decNumberCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L4890):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-894)
@@ -635,12 +635,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4899)
+- [`number.decimal\decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4899)
 
   **Call shape [`decNumberCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L4899):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-915)
@@ -653,12 +653,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4817)
+- [`number.decimal\decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4817)
 
   **Call shape [`decNumberCopySign`](../../docs/core_catalog/bindings/number.lm2#L4817):**
 
   ```lm2
-  number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:3432](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3432)
@@ -671,14 +671,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3833)
+- [`number.decimal\decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3833)
 
   Functions for testing decNumbers (normality depends on context)
 
   **Call shape [`decNumberIsNormal`](../../docs/core_catalog/bindings/number.lm2#L3833):**
 
   ```lm2
-  number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:3514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3514)
@@ -691,12 +691,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3839)
+- [`number.decimal\decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3839)
 
   **Call shape [`decNumberIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L3839):**
 
   ```lm2
-  number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
+  number.decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decNumber.c:3534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3534)
@@ -709,12 +709,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L4925)
+- [`number.decimal\decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L4925)
 
   **Call shape [`decNumberMax`](../../docs/core_catalog/bindings/number.lm2#L4925):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1532)
@@ -727,12 +727,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4934)
+- [`number.decimal\decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4934)
 
   **Call shape [`decNumberMaxMag`](../../docs/core_catalog/bindings/number.lm2#L4934):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1555)
@@ -745,12 +745,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L4943)
+- [`number.decimal\decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L4943)
 
   **Call shape [`decNumberMin`](../../docs/core_catalog/bindings/number.lm2#L4943):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1578)
@@ -763,12 +763,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L4952)
+- [`number.decimal\decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L4952)
 
   **Call shape [`decNumberMinMag`](../../docs/core_catalog/bindings/number.lm2#L4952):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decNumber.c:1601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1601)
@@ -781,12 +781,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5138)
+- [`number.decimal\decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5138)
 
   **Call shape [`decNumberMinus`](../../docs/core_catalog/bindings/number.lm2#L5138):**
 
   ```lm2
-  number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:1626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1626)
@@ -799,12 +799,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4824)
+- [`number.decimal\decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4824)
 
   **Call shape [`decNumberSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L4824):**
 
   ```lm2
-  number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decNumber.c:2571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2571)
@@ -817,12 +817,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L9627)
+- [`number.decimal\check_nan`](../../docs/core_catalog/bindings/number.lm2#L9627)
 
   **Call shape [`mpd_check_nan`](../../docs/core_catalog/bindings/number.lm2#L9627):**
 
   ```lm2
-  number\decimal\mpdecimal\check_nan(input_result input_a input_ctx)
+  number.decimal\mpdecimal\check_nan(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-96)
@@ -835,12 +835,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L9370)
+- [`number.decimal\check_nans`](../../docs/core_catalog/bindings/number.lm2#L9370)
 
   **Call shape [`mpd_check_nans`](../../docs/core_catalog/bindings/number.lm2#L9370):**
 
   ```lm2
-  number\decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\check_nans(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-107)
@@ -853,14 +853,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\class`](../../docs/core_catalog/bindings/number.lm2#L7009)
+- [`number.decimal\class`](../../docs/core_catalog/bindings/number.lm2#L7009)
 
   Class of an operand. Returns a pointer to the constant name.
 
   **Call shape [`mpd_class`](../../docs/core_catalog/bindings/number.lm2#L7009):**
 
   ```lm2
-  number\decimal\mpdecimal\class(input_a input_ctx)
+  number.decimal\mpdecimal\class(input_a input_ctx)
   ```
 
   **C implementation:** [mpdecimal.c:2770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2770)
@@ -873,12 +873,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L7070)
+- [`number.decimal\cmp`](../../docs/core_catalog/bindings/number.lm2#L7070)
 
   **Call shape [`mpd_cmp`](../../docs/core_catalog/bindings/number.lm2#L7070):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp(input_a input_b input_ctx)
+  number.decimal\mpdecimal\cmp(input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-465)
@@ -891,14 +891,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10733)
+- [`number.decimal\cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10733)
 
   Compare the operands using a total order.
 
   **Call shape [`mpd_cmp_total`](../../docs/core_catalog/bindings/number.lm2#L10733):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp_total(input_a input_b)
+  number.decimal\mpdecimal\cmp_total(input_a input_b)
   ```
 
   **C implementation:** [mpdecimal.c:2381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2381)
@@ -911,14 +911,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10742)
+- [`number.decimal\cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10742)
 
   Compare the magnitude of the operands using a total order.
 
   **Call shape [`mpd_cmp_total_mag`](../../docs/core_catalog/bindings/number.lm2#L10742):**
 
   ```lm2
-  number\decimal\mpdecimal\cmp_total_mag(input_a input_b)
+  number.decimal\mpdecimal\cmp_total_mag(input_a input_b)
   ```
 
   **C implementation:** [mpdecimal.c:2444](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2444)
@@ -931,12 +931,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L9382)
+- [`number.decimal\compare`](../../docs/core_catalog/bindings/number.lm2#L9382)
 
   **Call shape [`mpd_compare`](../../docs/core_catalog/bindings/number.lm2#L9382):**
 
   ```lm2
-  number\decimal\mpdecimal\compare(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\compare(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-475)
@@ -949,12 +949,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9394)
+- [`number.decimal\compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9394)
 
   **Call shape [`mpd_compare_signal`](../../docs/core_catalog/bindings/number.lm2#L9394):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\compare_signal(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-485)
@@ -967,14 +967,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\compare_total`](../../docs/core_catalog/bindings/number.lm2#L8845)
+- [`number.decimal\compare_total`](../../docs/core_catalog/bindings/number.lm2#L8845)
 
   Compare a and b according to a total order, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
   **Call shape [`mpd_compare_total`](../../docs/core_catalog/bindings/number.lm2#L8845):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_total(input_result input_a input_b)
+  number.decimal\mpdecimal\compare_total(input_result input_a input_b)
   ```
 
   **C implementation:** [mpdecimal.c:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2433)
@@ -987,14 +987,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8857)
+- [`number.decimal\compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8857)
 
   Compare the magnitude of a and b according to a total order, convert the the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned.
 
   **Call shape [`mpd_compare_total_mag`](../../docs/core_catalog/bindings/number.lm2#L8857):**
 
   ```lm2
-  number\decimal\mpdecimal\compare_total_mag(input_result input_a input_b)
+  number.decimal\mpdecimal\compare_total_mag(input_result input_a input_b)
   ```
 
   **C implementation:** [mpdecimal.c:2463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2463)
@@ -1007,12 +1007,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9433)
+- [`number.decimal\copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9433)
 
   **Call shape [`mpd_copy_sign`](../../docs/core_catalog/bindings/number.lm2#L9433):**
 
   ```lm2
-  number\decimal\mpdecimal\copy_sign(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\copy_sign(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-365)
@@ -1025,14 +1025,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10768)
+- [`number.decimal\iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10768)
 
   Canonical
 
   **Call shape [`mpd_iscanonical`](../../docs/core_catalog/bindings/number.lm2#L10768):**
 
   ```lm2
-  number\decimal\mpdecimal\iscanonical(input_dec)
+  number.decimal\mpdecimal\iscanonical(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-265)
@@ -1045,14 +1045,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10775)
+- [`number.decimal\isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10775)
 
   Data of decimal is const
 
   **Call shape [`mpd_isconst_data`](../../docs/core_catalog/bindings/number.lm2#L10775):**
 
   ```lm2
-  number\decimal\mpdecimal\isconst_data(input_dec)
+  number.decimal\mpdecimal\isconst_data(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-440)
@@ -1065,14 +1065,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10782)
+- [`number.decimal\isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10782)
 
   Dynamic decimal
 
   **Call shape [`mpd_isdynamic`](../../docs/core_catalog/bindings/number.lm2#L10782):**
 
   ```lm2
-  number\decimal\mpdecimal\isdynamic(input_dec)
+  number.decimal\mpdecimal\isdynamic(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-405)
@@ -1085,14 +1085,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10789)
+- [`number.decimal\isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10789)
 
   Data of decimal is dynamic
 
   **Call shape [`mpd_isdynamic_data`](../../docs/core_catalog/bindings/number.lm2#L10789):**
 
   ```lm2
-  number\decimal\mpdecimal\isdynamic_data(input_dec)
+  number.decimal\mpdecimal\isdynamic_data(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-419)
@@ -1105,14 +1105,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\iseven`](../../docs/core_catalog/bindings/number.lm2#L10796)
+- [`number.decimal\iseven`](../../docs/core_catalog/bindings/number.lm2#L10796)
 
   even decimal, only defined for integers
 
   **Call shape [`mpd_iseven`](../../docs/core_catalog/bindings/number.lm2#L10796):**
 
   ```lm2
-  number\decimal\mpdecimal\iseven(input_dec)
+  number.decimal\mpdecimal\iseven(input_dec)
   ```
 
   <details>
@@ -1132,14 +1132,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isfinite`](../../docs/core_catalog/bindings/number.lm2#L10803)
+- [`number.decimal\isfinite`](../../docs/core_catalog/bindings/number.lm2#L10803)
 
   Finite
 
   **Call shape [`mpd_isfinite`](../../docs/core_catalog/bindings/number.lm2#L10803):**
 
   ```lm2
-  number\decimal\mpdecimal\isfinite(input_dec)
+  number.decimal\mpdecimal\isfinite(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-273)
@@ -1152,14 +1152,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10810)
+- [`number.decimal\isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10810)
 
   Infinite
 
   **Call shape [`mpd_isinfinite`](../../docs/core_catalog/bindings/number.lm2#L10810):**
 
   ```lm2
-  number\decimal\mpdecimal\isinfinite(input_dec)
+  number.decimal\mpdecimal\isinfinite(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-280)
@@ -1172,14 +1172,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isinteger`](../../docs/core_catalog/bindings/number.lm2#L10817)
+- [`number.decimal\isinteger`](../../docs/core_catalog/bindings/number.lm2#L10817)
 
   Integer
 
   **Call shape [`mpd_isinteger`](../../docs/core_catalog/bindings/number.lm2#L10817):**
 
   ```lm2
-  number\decimal\mpdecimal\isinteger(input_dec)
+  number.decimal\mpdecimal\isinteger(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-963)
@@ -1192,14 +1192,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isnan`](../../docs/core_catalog/bindings/number.lm2#L10824)
+- [`number.decimal\isnan`](../../docs/core_catalog/bindings/number.lm2#L10824)
 
   NaN
 
   **Call shape [`mpd_isnan`](../../docs/core_catalog/bindings/number.lm2#L10824):**
 
   ```lm2
-  number\decimal\mpdecimal\isnan(input_dec)
+  number.decimal\mpdecimal\isnan(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-287)
@@ -1212,14 +1212,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isnegative`](../../docs/core_catalog/bindings/number.lm2#L10831)
+- [`number.decimal\isnegative`](../../docs/core_catalog/bindings/number.lm2#L10831)
 
   Negative
 
   **Call shape [`mpd_isnegative`](../../docs/core_catalog/bindings/number.lm2#L10831):**
 
   ```lm2
-  number\decimal\mpdecimal\isnegative(input_dec)
+  number.decimal\mpdecimal\isnegative(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-294)
@@ -1232,14 +1232,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isnormal`](../../docs/core_catalog/bindings/number.lm2#L7023)
+- [`number.decimal\isnormal`](../../docs/core_catalog/bindings/number.lm2#L7023)
 
   Normal
 
   **Call shape [`mpd_isnormal`](../../docs/core_catalog/bindings/number.lm2#L7023):**
 
   ```lm2
-  number\decimal\mpdecimal\isnormal(input_dec input_ctx)
+  number.decimal\mpdecimal\isnormal(input_dec input_ctx)
   ```
 
   **C implementation:** [mpdecimal.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-350)
@@ -1252,14 +1252,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isodd`](../../docs/core_catalog/bindings/number.lm2#L10838)
+- [`number.decimal\isodd`](../../docs/core_catalog/bindings/number.lm2#L10838)
 
   odd decimal, only defined for integers
 
   **Call shape [`mpd_isodd`](../../docs/core_catalog/bindings/number.lm2#L10838):**
 
   ```lm2
-  number\decimal\mpdecimal\isodd(input_dec)
+  number.decimal\mpdecimal\isodd(input_dec)
   ```
 
   <details>
@@ -1279,14 +1279,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10845)
+- [`number.decimal\isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10845)
 
   odd coefficient
 
   **Call shape [`mpd_isoddcoeff`](../../docs/core_catalog/bindings/number.lm2#L10845):**
 
   ```lm2
-  number\decimal\mpdecimal\isoddcoeff(input_dec)
+  number.decimal\mpdecimal\isoddcoeff(input_dec)
   ```
 
   <details>
@@ -1306,14 +1306,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isoddword`](../../docs/core_catalog/bindings/number.lm2#L10588)
+- [`number.decimal\isoddword`](../../docs/core_catalog/bindings/number.lm2#L10588)
 
   odd word
 
   **Call shape [`mpd_isoddword`](../../docs/core_catalog/bindings/number.lm2#L10588):**
 
   ```lm2
-  number\decimal\mpdecimal\isoddword(input_word)
+  number.decimal\mpdecimal\isoddword(input_word)
   ```
 
   <details>
@@ -1333,14 +1333,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\ispositive`](../../docs/core_catalog/bindings/number.lm2#L10852)
+- [`number.decimal\ispositive`](../../docs/core_catalog/bindings/number.lm2#L10852)
 
   Positive
 
   **Call shape [`mpd_ispositive`](../../docs/core_catalog/bindings/number.lm2#L10852):**
 
   ```lm2
-  number\decimal\mpdecimal\ispositive(input_dec)
+  number.decimal\mpdecimal\ispositive(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-301)
@@ -1353,14 +1353,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isqnan`](../../docs/core_catalog/bindings/number.lm2#L10859)
+- [`number.decimal\isqnan`](../../docs/core_catalog/bindings/number.lm2#L10859)
 
   qNaN
 
   **Call shape [`mpd_isqnan`](../../docs/core_catalog/bindings/number.lm2#L10859):**
 
   ```lm2
-  number\decimal\mpdecimal\isqnan(input_dec)
+  number.decimal\mpdecimal\isqnan(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-308)
@@ -1373,14 +1373,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10866)
+- [`number.decimal\isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10866)
 
   Data of decimal is shared
 
   **Call shape [`mpd_isshared_data`](../../docs/core_catalog/bindings/number.lm2#L10866):**
 
   ```lm2
-  number\decimal\mpdecimal\isshared_data(input_dec)
+  number.decimal\mpdecimal\isshared_data(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-433)
@@ -1393,14 +1393,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\issigned`](../../docs/core_catalog/bindings/number.lm2#L10873)
+- [`number.decimal\issigned`](../../docs/core_catalog/bindings/number.lm2#L10873)
 
   Signed
 
   **Call shape [`mpd_issigned`](../../docs/core_catalog/bindings/number.lm2#L10873):**
 
   ```lm2
-  number\decimal\mpdecimal\issigned(input_dec)
+  number.decimal\mpdecimal\issigned(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-315)
@@ -1413,14 +1413,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\issnan`](../../docs/core_catalog/bindings/number.lm2#L10880)
+- [`number.decimal\issnan`](../../docs/core_catalog/bindings/number.lm2#L10880)
 
   sNaN
 
   **Call shape [`mpd_issnan`](../../docs/core_catalog/bindings/number.lm2#L10880):**
 
   ```lm2
-  number\decimal\mpdecimal\issnan(input_dec)
+  number.decimal\mpdecimal\issnan(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-322)
@@ -1433,14 +1433,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isspecial`](../../docs/core_catalog/bindings/number.lm2#L10887)
+- [`number.decimal\isspecial`](../../docs/core_catalog/bindings/number.lm2#L10887)
 
   Special
 
   **Call shape [`mpd_isspecial`](../../docs/core_catalog/bindings/number.lm2#L10887):**
 
   ```lm2
-  number\decimal\mpdecimal\isspecial(input_dec)
+  number.decimal\mpdecimal\isspecial(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-329)
@@ -1453,14 +1453,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isstatic`](../../docs/core_catalog/bindings/number.lm2#L10894)
+- [`number.decimal\isstatic`](../../docs/core_catalog/bindings/number.lm2#L10894)
 
   Static decimal
 
   **Call shape [`mpd_isstatic`](../../docs/core_catalog/bindings/number.lm2#L10894):**
 
   ```lm2
-  number\decimal\mpdecimal\isstatic(input_dec)
+  number.decimal\mpdecimal\isstatic(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-412)
@@ -1473,14 +1473,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10901)
+- [`number.decimal\isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10901)
 
   Data of decimal is static
 
   **Call shape [`mpd_isstatic_data`](../../docs/core_catalog/bindings/number.lm2#L10901):**
 
   ```lm2
-  number\decimal\mpdecimal\isstatic_data(input_dec)
+  number.decimal\mpdecimal\isstatic_data(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-426)
@@ -1493,14 +1493,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7032)
+- [`number.decimal\issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7032)
 
   Subnormal
 
   **Call shape [`mpd_issubnormal`](../../docs/core_catalog/bindings/number.lm2#L7032):**
 
   ```lm2
-  number\decimal\mpdecimal\issubnormal(input_dec input_ctx)
+  number.decimal\mpdecimal\issubnormal(input_dec input_ctx)
   ```
 
   **C implementation:** [mpdecimal.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-360)
@@ -1513,14 +1513,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\iszero`](../../docs/core_catalog/bindings/number.lm2#L10908)
+- [`number.decimal\iszero`](../../docs/core_catalog/bindings/number.lm2#L10908)
 
   Zero
 
   **Call shape [`mpd_iszero`](../../docs/core_catalog/bindings/number.lm2#L10908):**
 
   ```lm2
-  number\decimal\mpdecimal\iszero(input_dec)
+  number.decimal\mpdecimal\iszero(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-336)
@@ -1533,14 +1533,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10915)
+- [`number.decimal\iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10915)
 
   undefined for special numbers
 
   **Call shape [`mpd_iszerocoeff`](../../docs/core_catalog/bindings/number.lm2#L10915):**
 
   ```lm2
-  number\decimal\mpdecimal\iszerocoeff(input_dec)
+  number.decimal\mpdecimal\iszerocoeff(input_dec)
   ```
 
   <details>
@@ -1560,12 +1560,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\max`](../../docs/core_catalog/bindings/number.lm2#L9443)
+- [`number.decimal\max`](../../docs/core_catalog/bindings/number.lm2#L9443)
 
   **Call shape [`mpd_max`](../../docs/core_catalog/bindings/number.lm2#L9443):**
 
   ```lm2
-  number\decimal\mpdecimal\max(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\max(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-724)
@@ -1578,12 +1578,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L9453)
+- [`number.decimal\max_mag`](../../docs/core_catalog/bindings/number.lm2#L9453)
 
   **Call shape [`mpd_max_mag`](../../docs/core_catalog/bindings/number.lm2#L9453):**
 
   ```lm2
-  number\decimal\mpdecimal\max_mag(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\max_mag(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-732)
@@ -1596,12 +1596,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10138)
+- [`number.decimal\maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10138)
 
   **Call shape [`mpd_maxcoeff`](../../docs/core_catalog/bindings/number.lm2#L10138):**
 
   ```lm2
-  number\decimal\mpdecimal\maxcoeff(input_result input_ctx)
+  number.decimal\mpdecimal\maxcoeff(input_result input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-126)
@@ -1614,12 +1614,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L11006)
+- [`number.decimal\maxcontext`](../../docs/core_catalog/bindings/number.lm2#L11006)
 
   **Call shape [`mpd_maxcontext`](../../docs/core_catalog/bindings/number.lm2#L11006):**
 
   ```lm2
-  number\decimal\mpdecimal\maxcontext(input_ctx)
+  number.decimal\mpdecimal\maxcontext(input_ctx)
   ```
 
   **C implementation:** [context.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fcontext.c&lang=en#line-86)
@@ -1632,12 +1632,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\min`](../../docs/core_catalog/bindings/number.lm2#L9463)
+- [`number.decimal\min`](../../docs/core_catalog/bindings/number.lm2#L9463)
 
   **Call shape [`mpd_min`](../../docs/core_catalog/bindings/number.lm2#L9463):**
 
   ```lm2
-  number\decimal\mpdecimal\min(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\min(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:740](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-740)
@@ -1650,12 +1650,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L9473)
+- [`number.decimal\min_mag`](../../docs/core_catalog/bindings/number.lm2#L9473)
 
   **Call shape [`mpd_min_mag`](../../docs/core_catalog/bindings/number.lm2#L9473):**
 
   ```lm2
-  number\decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
+  number.decimal\mpdecimal\min_mag(input_result input_a input_b input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-748)
@@ -1668,14 +1668,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\minalloc`](../../docs/core_catalog/bindings/number.lm2#L11047)
+- [`number.decimal\minalloc`](../../docs/core_catalog/bindings/number.lm2#L11047)
 
   Reduce memory size for the coefficient to MPD_MINALLOC. In theory, realloc may fail even when reducing the memory size. But in that case the old memory area is always big enough, so checking for MPD_Malloc_error is not imperative.
 
   **Call shape [`mpd_minalloc`](../../docs/core_catalog/bindings/number.lm2#L11047):**
 
   ```lm2
-  number\decimal\mpdecimal\minalloc(input_result)
+  number.decimal\mpdecimal\minalloc(input_result)
   ```
 
   **C implementation:** [mpdecimal.c:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-572)
@@ -1688,12 +1688,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L9760)
+- [`number.decimal\minus`](../../docs/core_catalog/bindings/number.lm2#L9760)
 
   **Call shape [`mpd_minus`](../../docs/core_catalog/bindings/number.lm2#L9760):**
 
   ```lm2
-  number\decimal\mpdecimal\minus(input_result input_a input_ctx)
+  number.decimal\mpdecimal\minus(input_result input_a input_ctx)
   ```
 
   **C implementation:** [mpsignal.c:756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpsignal.c&lang=en#line-756)
@@ -1706,14 +1706,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8609)
+- [`number.decimal\qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8609)
 
   quiet functions
 
   **Call shape [`mpd_qcheck_nan`](../../docs/core_catalog/bindings/number.lm2#L8609):**
 
   ```lm2
-  number\decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
+  number.decimal\mpdecimal\qcheck_nan(input_nanresult input_a input_ctx input_status)
   ```
 
   <details>
@@ -1735,14 +1735,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8881)
+- [`number.decimal\qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8881)
 
   Check if either operand is NaN, copy to result and return 1 if this is the case. Copying can fail since NaNs are allowed to have a payload that does not fit in MPD_MINALLOC.
 
   **Call shape [`mpd_qcheck_nans`](../../docs/core_catalog/bindings/number.lm2#L8881):**
 
   ```lm2
-  number\decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qcheck_nans(input_nanresult input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:1641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-1641)
@@ -1755,14 +1755,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qcmp`](../../docs/core_catalog/bindings/number.lm2#L7087)
+- [`number.decimal\qcmp`](../../docs/core_catalog/bindings/number.lm2#L7087)
 
   Compare two values and return an integer result.
 
   **Call shape [`mpd_qcmp`](../../docs/core_catalog/bindings/number.lm2#L7087):**
 
   ```lm2
-  number\decimal\mpdecimal\qcmp(input_a input_b input_status)
+  number.decimal\mpdecimal\qcmp(input_a input_b input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2326)
@@ -1775,14 +1775,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qcompare`](../../docs/core_catalog/bindings/number.lm2#L8968)
+- [`number.decimal\qcompare`](../../docs/core_catalog/bindings/number.lm2#L8968)
 
   Compare a and b, convert the usual integer result to a decimal and store it in 'result'. For convenience, the integer result of the comparison is returned. Comparisons involving NaNs return NaN/INT_MAX.
 
   **Call shape [`mpd_qcompare`](../../docs/core_catalog/bindings/number.lm2#L8968):**
 
   ```lm2
-  number\decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qcompare(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2344)
@@ -1795,14 +1795,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8983)
+- [`number.decimal\qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8983)
 
   Same as mpd_compare(), but signal for all NaNs, i.e. also for quiet NaNs.
 
   **Call shape [`mpd_qcompare_signal`](../../docs/core_catalog/bindings/number.lm2#L8983):**
 
   ```lm2
-  number\decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qcompare_signal(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:2362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-2362)
@@ -1815,14 +1815,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L9033)
+- [`number.decimal\qmax`](../../docs/core_catalog/bindings/number.lm2#L9033)
 
   Maximum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
   **Call shape [`mpd_qmax`](../../docs/core_catalog/bindings/number.lm2#L9033):**
 
   ```lm2
-  number\decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmax(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5416)
@@ -1835,14 +1835,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L9046)
+- [`number.decimal\qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L9046)
 
   Maximum magnitude: Same as mpd_max(), but compares the operands with their sign ignored.
 
   **Call shape [`mpd_qmax_mag`](../../docs/core_catalog/bindings/number.lm2#L9046):**
 
   ```lm2
-  number\decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmax_mag(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5452)
@@ -1855,14 +1855,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7928)
+- [`number.decimal\qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7928)
 
   Set the coefficient to all nines.
 
   **Call shape [`mpd_qmaxcoeff`](../../docs/core_catalog/bindings/number.lm2#L7928):**
 
   ```lm2
-  number\decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
+  number.decimal\mpdecimal\qmaxcoeff(input_result input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-786)
@@ -1875,14 +1875,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L9060)
+- [`number.decimal\qmin`](../../docs/core_catalog/bindings/number.lm2#L9060)
 
   Minimum of the two operands. Attention: If one operand is a quiet NaN and the other is numeric, the numeric operand is returned. This may not be what one expects.
 
   **Call shape [`mpd_qmin`](../../docs/core_catalog/bindings/number.lm2#L9060):**
 
   ```lm2
-  number\decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmin(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5489)
@@ -1895,14 +1895,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9073)
+- [`number.decimal\qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9073)
 
   Minimum magnitude: Same as mpd_min(), but compares the operands with their sign ignored.
 
   **Call shape [`mpd_qmin_mag`](../../docs/core_catalog/bindings/number.lm2#L9073):**
 
   ```lm2
-  number\decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_status)
+  number.decimal\mpdecimal\qmin_mag(input_result input_a input_b input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:5525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-5525)
@@ -1915,14 +1915,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\qminus`](../../docs/core_catalog/bindings/number.lm2#L8734)
+- [`number.decimal\qminus`](../../docs/core_catalog/bindings/number.lm2#L8734)
 
   Like the minus operator.
 
   **Call shape [`mpd_qminus`](../../docs/core_catalog/bindings/number.lm2#L8734):**
 
   ```lm2
-  number\decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
+  number.decimal\mpdecimal\qminus(input_result input_a input_ctx input_status)
   ```
 
   **C implementation:** [mpdecimal.c:6244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-6244)
@@ -1935,12 +1935,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10750)
+- [`number.decimal\same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10750)
 
   **Call shape [`mpd_same_quantum`](../../docs/core_catalog/bindings/number.lm2#L10750):**
 
   ```lm2
-  number\decimal\mpdecimal\same_quantum(input_a input_b)
+  number.decimal\mpdecimal\same_quantum(input_a input_b)
   ```
 
   **C implementation:** [mpdecimal.c:7536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-7536)
@@ -1953,14 +1953,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\sign`](../../docs/core_catalog/bindings/number.lm2#L10955)
+- [`number.decimal\sign`](../../docs/core_catalog/bindings/number.lm2#L10955)
 
   0 if dec is positive, 1 if dec is negative
 
   **Call shape [`mpd_sign`](../../docs/core_catalog/bindings/number.lm2#L10955):**
 
   ```lm2
-  number\decimal\mpdecimal\sign(input_dec)
+  number.decimal\mpdecimal\sign(input_dec)
   ```
 
   **C implementation:** [mpdecimal.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpdecimal%2Flibmpdec%2Fmpdecimal.c&lang=en#line-384)
@@ -1973,14 +1973,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\signcpy`](../../docs/core_catalog/bindings/number.lm2#L7965)
+- [`number.decimal\signcpy`](../../docs/core_catalog/bindings/number.lm2#L7965)
 
   copy sign from another decimal
 
   **Call shape [`mpd_signcpy`](../../docs/core_catalog/bindings/number.lm2#L7965):**
 
   ```lm2
-  number\decimal\mpdecimal\signcpy(input_result input_a)
+  number.decimal\mpdecimal\signcpy(input_result input_a)
   ```
 
   <details>
@@ -2008,14 +2008,14 @@ Numerical comparison, classification and total ordering of representations answe
 | `arg1`, `arg2`, `arg3` | In `Compare*`, `Min`/`Max` and `CopySign`: `arg1` is the result, `arg2`/`arg3` the operands. In `Is*`, `Class` and property queries, `arg1` is the number to inspect. |
 | `arg4` | Decimal-operation context when present in the signature. |
 
-- [`number\decimal\decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L6120)
+- [`number.decimal\decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L6120)
 
   Non-computational
 
   **Call shape [`decQuadClass`](../../docs/core_catalog/bindings/number.lm2#L6120):**
 
   ```lm2
-  number\decimal\decnumber\decQuadClass(input_arg1)
+  number.decimal\decnumber\decQuadClass(input_arg1)
   ```
 
   <a id="worked-capi_7c6b18ee2f4851bf"></a>
@@ -2025,10 +2025,10 @@ Numerical comparison, classification and total ordering of representations answe
 
   ```lm2
   ReadDecQuadClass:
-      const: inputDecQuad1 :@number\decimal\decnumber\decQuad
-      return: number\decimal\decnumber\enum_decClass
+      const: inputDecQuad1 :@number.decimal\decnumber\decQuad
+      return: number.decimal\decnumber\enum_decClass
       run:
-          return: number\decimal\decnumber\decQuadClass(inputDecQuad1)
+          return: number.decimal\decnumber\decQuadClass(inputDecQuad1)
   ```
 
   Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -2043,14 +2043,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5411)
+- [`number.decimal\decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5411)
 
   Comparisons
 
   **Call shape [`decQuadCompare`](../../docs/core_catalog/bindings/number.lm2#L5411):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1677 (decFloatCompare)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
@@ -2063,12 +2063,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5419)
+- [`number.decimal\decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5419)
 
   **Call shape [`decQuadCompareSignal`](../../docs/core_catalog/bindings/number.lm2#L5419):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
@@ -2081,12 +2081,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5348)
+- [`number.decimal\decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5348)
 
   **Call shape [`decQuadCompareTotal`](../../docs/core_catalog/bindings/number.lm2#L5348):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
@@ -2099,12 +2099,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5355)
+- [`number.decimal\decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5355)
 
   **Call shape [`decQuadCompareTotalMag`](../../docs/core_catalog/bindings/number.lm2#L5355):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
@@ -2117,12 +2117,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5362)
+- [`number.decimal\decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5362)
 
   **Call shape [`decQuadCopySign`](../../docs/core_catalog/bindings/number.lm2#L5362):**
 
   ```lm2
-  number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
@@ -2135,12 +2135,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6143)
+- [`number.decimal\decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6143)
 
   **Call shape [`decQuadIsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6143):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsCanonical(input_arg1)
+  number.decimal\decnumber\decQuadIsCanonical(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
@@ -2153,12 +2153,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6148)
+- [`number.decimal\decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6148)
 
   **Call shape [`decQuadIsFinite`](../../docs/core_catalog/bindings/number.lm2#L6148):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsFinite(input_arg1)
+  number.decimal\decnumber\decQuadIsFinite(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
@@ -2171,12 +2171,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6153)
+- [`number.decimal\decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6153)
 
   **Call shape [`decQuadIsInfinite`](../../docs/core_catalog/bindings/number.lm2#L6153):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsInfinite(input_arg1)
+  number.decimal\decnumber\decQuadIsInfinite(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
@@ -2189,12 +2189,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6158)
+- [`number.decimal\decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6158)
 
   **Call shape [`decQuadIsInteger`](../../docs/core_catalog/bindings/number.lm2#L6158):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsInteger(input_arg1)
+  number.decimal\decnumber\decQuadIsInteger(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
@@ -2207,12 +2207,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6164)
+- [`number.decimal\decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6164)
 
   **Call shape [`decQuadIsLogical`](../../docs/core_catalog/bindings/number.lm2#L6164):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsLogical(input_arg1)
+  number.decimal\decnumber\decQuadIsLogical(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
@@ -2225,12 +2225,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6169)
+- [`number.decimal\decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6169)
 
   **Call shape [`decQuadIsNaN`](../../docs/core_catalog/bindings/number.lm2#L6169):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNaN(input_arg1)
+  number.decimal\decnumber\decQuadIsNaN(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
@@ -2243,12 +2243,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6174)
+- [`number.decimal\decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6174)
 
   **Call shape [`decQuadIsNegative`](../../docs/core_catalog/bindings/number.lm2#L6174):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNegative(input_arg1)
+  number.decimal\decnumber\decQuadIsNegative(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
@@ -2261,12 +2261,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6179)
+- [`number.decimal\decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6179)
 
   **Call shape [`decQuadIsNormal`](../../docs/core_catalog/bindings/number.lm2#L6179):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsNormal(input_arg1)
+  number.decimal\decnumber\decQuadIsNormal(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
@@ -2279,12 +2279,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6184)
+- [`number.decimal\decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6184)
 
   **Call shape [`decQuadIsPositive`](../../docs/core_catalog/bindings/number.lm2#L6184):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsPositive(input_arg1)
+  number.decimal\decnumber\decQuadIsPositive(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
@@ -2297,12 +2297,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6189)
+- [`number.decimal\decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6189)
 
   **Call shape [`decQuadIsSignaling`](../../docs/core_catalog/bindings/number.lm2#L6189):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSignaling(input_arg1)
+  number.decimal\decnumber\decQuadIsSignaling(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
@@ -2315,12 +2315,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6194)
+- [`number.decimal\decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6194)
 
   **Call shape [`decQuadIsSignalling`](../../docs/core_catalog/bindings/number.lm2#L6194):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSignalling(input_arg1)
+  number.decimal\decnumber\decQuadIsSignalling(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
@@ -2333,12 +2333,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6199)
+- [`number.decimal\decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6199)
 
   **Call shape [`decQuadIsSigned`](../../docs/core_catalog/bindings/number.lm2#L6199):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSigned(input_arg1)
+  number.decimal\decnumber\decQuadIsSigned(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
@@ -2351,12 +2351,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6204)
+- [`number.decimal\decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6204)
 
   **Call shape [`decQuadIsSubnormal`](../../docs/core_catalog/bindings/number.lm2#L6204):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
+  number.decimal\decnumber\decQuadIsSubnormal(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
@@ -2369,12 +2369,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6209)
+- [`number.decimal\decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6209)
 
   **Call shape [`decQuadIsZero`](../../docs/core_catalog/bindings/number.lm2#L6209):**
 
   ```lm2
-  number\decimal\decnumber\decQuadIsZero(input_arg1)
+  number.decimal\decnumber\decQuadIsZero(input_arg1)
   ```
 
   **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
@@ -2387,12 +2387,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5443)
+- [`number.decimal\decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5443)
 
   **Call shape [`decQuadMax`](../../docs/core_catalog/bindings/number.lm2#L5443):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2519 (decFloatMax)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
@@ -2405,12 +2405,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5451)
+- [`number.decimal\decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5451)
 
   **Call shape [`decQuadMaxMag`](../../docs/core_catalog/bindings/number.lm2#L5451):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
@@ -2423,12 +2423,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5459)
+- [`number.decimal\decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5459)
 
   **Call shape [`decQuadMin`](../../docs/core_catalog/bindings/number.lm2#L5459):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2578 (decFloatMin)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
@@ -2441,12 +2441,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5467)
+- [`number.decimal\decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5467)
 
   **Call shape [`decQuadMinMag`](../../docs/core_catalog/bindings/number.lm2#L5467):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+  number.decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
@@ -2459,12 +2459,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5594)
+- [`number.decimal\decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5594)
 
   **Call shape [`decQuadMinus`](../../docs/core_catalog/bindings/number.lm2#L5594):**
 
   ```lm2
-  number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
+  number.decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [decBasic.c:2640 (decFloatMinus)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
@@ -2477,12 +2477,12 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6101)
+- [`number.decimal\decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6101)
 
   **Call shape [`decQuadSameQuantum`](../../docs/core_catalog/bindings/number.lm2#L6101):**
 
   ```lm2
-  number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
+  number.decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
   ```
 
   **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
@@ -2495,14 +2495,14 @@ Numerical comparison, classification and total ordering of representations answe
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\decimal\decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6245)
+- [`number.decimal\decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6245)
 
   Format-dependent utilities
 
   **Call shape [`decimal128IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6245):**
 
   ```lm2
-  number\decimal\decnumber\decimal128IsCanonical(input_arg1)
+  number.decimal\decnumber\decimal128IsCanonical(input_arg1)
   ```
 
   **C implementation:** [decimal128.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-473)
@@ -2520,14 +2520,14 @@ Numerical comparison, classification and total ordering of representations answe
 
 **Arguments:** `arg1` — In `Compare*`, `Min`/`Max` and `CopySign`: `arg1` is the result, `arg2`/`arg3` the operands. In `Is*`, `Class` and property queries, `arg1` is the number to inspect.
 
-- [`number\decimal\decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6256)
+- [`number.decimal\decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6256)
 
   Format-dependent utilities
 
   **Call shape [`decimal32IsCanonical`](../../docs/core_catalog/bindings/number.lm2#L6256):**
 
   ```lm2
-  number\decimal\decnumber\decimal32IsCanonical(input_arg1)
+  number.decimal\decnumber\decimal32IsCanonical(input_arg1)
   ```
 
   <a id="worked-capi_6a5b88abb3794986"></a>
@@ -2537,7 +2537,7 @@ Numerical comparison, classification and total ordering of representations answe
 
   ```lm2
   matches :int 0
-  flag :uint32_t number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+  flag :uint32_t number.decimal\decnumber\decimal32IsCanonical(inputDecimal321)
   if: flag
       matches += 1
   ```

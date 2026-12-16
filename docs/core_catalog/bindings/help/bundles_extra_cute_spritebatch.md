@@ -9,10 +9,10 @@ A sprite batch has been initialized but no sprites were submitted this frame. Fl
 
 ```lm2
 FlushEmptyBatch:
-    batch :@image\sprite\cute_spritebatch\spritebatch_t
+    batch :@image.sprite\cute_spritebatch\spritebatch_t
     return: int
     run:
-        return: image\sprite\cute_spritebatch\spritebatch_flush(batch)
+        return: image.sprite\cute_spritebatch\spritebatch_flush(batch)
 ```
 
 Zero batches are emitted and the drawing callback is never invoked.
@@ -55,7 +55,7 @@ void spritebatch_clear ( spritebatch_t * sb )
 **Call shape [`spritebatch_clear`](../image.lm2#L73628):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
+image.sprite\cute_spritebatch\spritebatch_clear(input_sb)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:1416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1416) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
@@ -87,7 +87,7 @@ int spritebatch_defrag ( spritebatch_t * sb )
 **Call shape [`spritebatch_defrag`](../image.lm2#L73607):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
+image.sprite\cute_spritebatch\spritebatch_defrag(input_sb)
 ```
 
 <details>
@@ -129,7 +129,7 @@ spritebatch_sprite_t spritebatch_fetch ( spritebatch_t * sb , SPRITEBATCH_U64 im
 **Call shape [`spritebatch_fetch`](../image.lm2#L73488):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
+image.sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1022) · [LMX adapter: image.lm2:73473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473)
@@ -161,7 +161,7 @@ int spritebatch_flush ( spritebatch_t * sb )
 **Call shape [`spritebatch_flush`](../image.lm2#L73617):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
+image.sprite\cute_spritebatch\spritebatch_flush(input_sb)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:1321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1321) · [LMX adapter: image.lm2:73598](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
@@ -193,7 +193,7 @@ int spritebatch_init ( spritebatch_t * sb , spritebatch_config_t * config , void
 **Call shape [`spritebatch_init`](../image.lm2#L73545):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
+image.sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-804) · [LMX adapter: image.lm2:73534](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73534)
@@ -224,7 +224,7 @@ void spritebatch_invalidate ( spritebatch_t * sb , SPRITEBATCH_U64 image_id )
 **Call shape [`spritebatch_invalidate`](../image.lm2#L73468):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
+image.sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:1837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1837) · [LMX adapter: image.lm2:73457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457)
@@ -257,7 +257,7 @@ void spritebatch_prefetch ( spritebatch_t * sb , SPRITEBATCH_U64 image_id , int 
 **Call shape [`spritebatch_prefetch`](../image.lm2#L73507):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
+image.sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:1013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1013) · [LMX adapter: image.lm2:73492](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492)
@@ -288,7 +288,7 @@ void spritebatch_push ( spritebatch_t * sb , spritebatch_sprite_t sprite )
 **Call shape [`spritebatch_push`](../image.lm2#L73582):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
+image.sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-983) · [LMX adapter: image.lm2:73573](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573)
@@ -323,7 +323,7 @@ void spritebatch_register_premade_atlas ( spritebatch_t * sb , SPRITEBATCH_U64 t
 **Call shape [`spritebatch_register_premade_atlas`](../image.lm2#L73529):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
+image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
 ```
 
 <a id="worked-capi_d9a2f8c667816cf8"></a>
@@ -333,7 +333,7 @@ Count calls to `spritebatch_register_premade_atlas` while processing the next it
 
 ```lm2
 if: hasItem
-    image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
+    image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
     calls += 1
 ```
 
@@ -382,7 +382,7 @@ void spritebatch_reset_function_ptrs ( spritebatch_t * sb , submit_batch_fn * ba
 **Call shape [`spritebatch_reset_function_ptrs`](../image.lm2#L73568):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
+image.sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-909) · [LMX adapter: image.lm2:73550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550)
@@ -412,7 +412,7 @@ void spritebatch_set_default_config ( spritebatch_config_t * config )
 **Call shape [`spritebatch_set_default_config`](../image.lm2#L73593):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
+image.sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-918) · [LMX adapter: image.lm2:73587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
@@ -434,25 +434,25 @@ include: "../bindings/extensions/bundles_extra_cute_spritebatch.lm2"
 MoreSystemsSpritebatchReuse:
     return: int
     run:
-        config :image\sprite\cute_spritebatch\spritebatch_config_t
-        batch :image\sprite\cute_spritebatch\spritebatch_t
-        sprite :image\sprite\cute_spritebatch\spritebatch_sprite_t
+        config :image.sprite\cute_spritebatch\spritebatch_config_t
+        batch :image.sprite\cute_spritebatch\spritebatch_t
+        sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
         SpritebatchNative\Counters: state
         Standard\memset(@sprite 0 sizeof(sprite))
         Standard\memset(@state 0 sizeof(state))
-        image\sprite\cute_spritebatch\spritebatch_set_default_config(@config)
+        image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
         SpritebatchNative\configureCallbacks(@config)
-        Standard\assert(image\sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+        Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
         sprite\image_id := 7
         sprite\w := 2
         sprite\h := 2
         i :int 0
         while: i < 3
-            image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
+            image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
             i += 1
-        image\sprite\cute_spritebatch\spritebatch_flush(@batch)
+        image.sprite\cute_spritebatch\spritebatch_flush(@batch)
         Standard\assert(state\submitted = 3 && state\created = 1)
-        image\sprite\cute_spritebatch\spritebatch_term(@batch)
+        image.sprite\cute_spritebatch\spritebatch_term(@batch)
         Standard\assert(state\freed = 1)
         Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
         return: 0
@@ -481,7 +481,7 @@ void spritebatch_term ( spritebatch_t * sb )
 **Call shape [`spritebatch_term`](../image.lm2#L73634):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_term(input_sb)
+image.sprite\cute_spritebatch\spritebatch_term(input_sb)
 ```
 
 **Implementation in header:** [cute_spritebatch.h:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-878) · [LMX adapter: image.lm2:73621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
@@ -511,7 +511,7 @@ void spritebatch_tick ( spritebatch_t * sb )
 **Call shape [`spritebatch_tick`](../image.lm2#L73641):**
 
 ```lm2
-image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
+image.sprite\cute_spritebatch\spritebatch_tick(input_sb)
 ```
 
 <a id="worked-capi_14dc1957bc8d46f2"></a>
@@ -521,7 +521,7 @@ Count calls to `spritebatch_tick` while processing the next item.
 
 ```lm2
 if: hasItem
-    image\sprite\cute_spritebatch\spritebatch_tick(sb)
+    image.sprite\cute_spritebatch\spritebatch_tick(sb)
     calls += 1
 ```
 

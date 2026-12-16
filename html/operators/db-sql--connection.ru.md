@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `db\sql`.
+Группа: `db.sql`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@
 | `filename`, `ppDb`, `conninfo`, `params`, `flags`, `zVfs` | Путь SQLite либо параметры подключения libpq/APR. flags и zVfs выбирают режим/VFS SQLite; ppDb получает открытое соединение. |
 | `arg1` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289)
+- [`db.sql\PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289)
 
   PQclosePortal Закрыть ранее созданный портал.
 
   **Форма вызова [`PQclosePortal`](../../docs/core_catalog/bindings/db.lm2#L22289):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQclosePortal(input_conn input_portal)
   ```
 
   <details>
@@ -55,14 +55,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
+- [`db.sql\PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389)
 
   ---------------- PQconnectPoll
 
   **Форма вызова [`PQconnectPoll`](../../docs/core_catalog/bindings/db.lm2#L23389):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectPoll(input_conn)
+  db.sql\postgresql_libpq\PQconnectPoll(input_conn)
   ```
 
   <details>
@@ -95,14 +95,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
+- [`db.sql\PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807)
 
   Асинхронный (неблокирующий)
 
   **Форма вызова [`PQconnectStart`](../../docs/core_catalog/bindings/db.lm2#L21807):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectStart(input_conninfo)
+  db.sql\postgresql_libpq\PQconnectStart(input_conninfo)
   ```
 
   <details>
@@ -130,7 +130,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
+- [`db.sql\PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814)
 
   Синхронный (блокирующий)
 
@@ -157,7 +157,7 @@
   **Форма вызова [`PQconnectdb`](../../docs/core_catalog/bindings/db.lm2#L21814):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectdb(input_conninfo)
+  db.sql\postgresql_libpq\PQconnectdb(input_conninfo)
   ```
 
   <details>
@@ -190,12 +190,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
+- [`db.sql\PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698)
 
   **Форма вызова [`PQconnectionNeedsPassword`](../../docs/core_catalog/bindings/db.lm2#L23698):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
+  db.sql\postgresql_libpq\PQconnectionNeedsPassword(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7697)
@@ -208,12 +208,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
+- [`db.sql\PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703)
 
   **Форма вызова [`PQconnectionUsedGSSAPI`](../../docs/core_catalog/bindings/db.lm2#L23703):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
+  db.sql\postgresql_libpq\PQconnectionUsedGSSAPI(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7723)
@@ -226,12 +226,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
+- [`db.sql\PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708)
 
   **Форма вызова [`PQconnectionUsedPassword`](../../docs/core_catalog/bindings/db.lm2#L23708):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
+  db.sql\postgresql_libpq\PQconnectionUsedPassword(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7712](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7712)
@@ -244,14 +244,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
+- [`db.sql\PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019)
 
   Это обработчик по умолчанию, возвращающий пароль сертификата клиента из conn->sslpassword. Приложения могут установить его явно, если они хотят запретить openssl когда-либо запрашивать стандартный ввод.
 
   **Форма вызова [`PQdefaultSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L23019):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
+  db.sql\postgresql_libpq\PQdefaultSSLKeyPassHook_OpenSSL(input_buf input_size input_conn)
   ```
 
   **Реализация C — варианты исходников:** [fe-secure-openssl.c:1936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1936) · [fe-secure.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-497)
@@ -264,7 +264,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
+- [`db.sql\PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572)
 
   закройте текущее соединение и освободите structure данных PGconn
 
@@ -291,7 +291,7 @@
   **Форма вызова [`PQfinish`](../../docs/core_catalog/bindings/db.lm2#L23572):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQfinish(input_conn)
+  db.sql\postgresql_libpq\PQfinish(input_conn)
   ```
 
   <details>
@@ -311,14 +311,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
+- [`db.sql\PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871)
 
   Более подробный способ сообщить libpq, нужно ли ему инициализировать OpenSSL.
 
   **Форма вызова [`PQinitOpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21871):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
+  db.sql\postgresql_libpq\PQinitOpenSSL(input_do_ssl input_do_crypto)
   ```
 
   <details>
@@ -338,14 +338,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
+- [`db.sql\PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578)
 
   Синхронный (блокирующий)
 
   **Форма вызова [`PQreset`](../../docs/core_catalog/bindings/db.lm2#L23578):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQreset(input_conn)
+  db.sql\postgresql_libpq\PQreset(input_conn)
   ```
 
   <details>
@@ -365,14 +365,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
+- [`db.sql\PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395)
 
   PQresetPoll: сбрасывает соединение с серверной частью, закрывает существующее соединение и создает новое.
 
   **Форма вызова [`PQresetPoll`](../../docs/core_catalog/bindings/db.lm2#L23395):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresetPoll(input_conn)
+  db.sql\postgresql_libpq\PQresetPoll(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:5373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-5373)
@@ -385,14 +385,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
+- [`db.sql\PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470)
 
   Асинхронный (неблокирующий)
 
   **Форма вызова [`PQresetStart`](../../docs/core_catalog/bindings/db.lm2#L23470):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQresetStart(input_conn)
+  db.sql\postgresql_libpq\PQresetStart(input_conn)
   ```
 
   <details>
@@ -413,7 +413,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
+- [`db.sql\PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269)
 
   PQsendClosePortal Отправьте команду закрытия портала, но не ждите ее завершения.
 
@@ -422,7 +422,7 @@
   **Форма вызова [`PQsendClosePortal`](../../docs/core_catalog/bindings/db.lm2#L22269):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
+  db.sql\postgresql_libpq\PQsendClosePortal(input_conn input_portal)
   ```
 
   <a id="worked-capi_1574e6bb85dda079"></a>
@@ -432,7 +432,7 @@
 
   ```lm2
   int:
-      observed := db\sql\postgresql_libpq\PQsendClosePortal(conn portal)
+      observed := db.sql\postgresql_libpq\PQsendClosePortal(conn portal)
       matches := observed = expected
   ```
 
@@ -448,12 +448,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
+- [`db.sql\PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784)
 
   **Форма вызова [`PQsetSSLKeyPassHook_OpenSSL`](../../docs/core_catalog/bindings/db.lm2#L21784):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
+  db.sql\postgresql_libpq\PQsetSSLKeyPassHook_OpenSSL(input_hook)
   ```
 
   **Реализация C — варианты исходников:** [fe-secure-openssl.c:1960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1960) · [fe-secure.c:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-491)
@@ -466,7 +466,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
+- [`db.sql\dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072)
 
   apr_dbd_close: закрыть соединение с серверной частью.
 
@@ -475,7 +475,7 @@
   **Форма вызова [`apr_dbd_close`](../../docs/core_catalog/bindings/db.lm2#L21072):**
 
   ```lm2
-  db\sql\apr_util\dbd_close(input_driver input_handle)
+  db.sql\apr_util\dbd_close(input_driver input_handle)
   ```
 
   **Реализация C:** [apr_dbd.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-276)
@@ -488,7 +488,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
+- [`db.sql\dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206)
 
   apr_dbd_open: открыть соединение с серверной частью.
 
@@ -497,7 +497,7 @@
   **Форма вызова [`apr_dbd_open`](../../docs/core_catalog/bindings/db.lm2#L21206):**
 
   ```lm2
-  db\sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
+  db.sql\apr_util\dbd_open(input_driver input_pool input_params input_handle)
   ```
 
   <details>
@@ -517,7 +517,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
+- [`db.sql\dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188)
 
   apr_dbd_open_ex: открыть соединение с серверной частью.
 
@@ -526,7 +526,7 @@
   **Форма вызова [`apr_dbd_open_ex`](../../docs/core_catalog/bindings/db.lm2#L21188):**
 
   ```lm2
-  db\sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
+  db.sql\apr_util\dbd_open_ex(input_driver input_pool input_params input_handle input_error)
   ```
 
   <details>
@@ -553,14 +553,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
+- [`db.sql\close`](../../docs/core_catalog/bindings/db.lm2#L28372)
 
   Закрытие соединения с базой данных
 
   **Форма вызова [`sqlite3_close`](../../docs/core_catalog/bindings/db.lm2#L28372):**
 
   ```lm2
-  db\sql\sqlite3\close(input_arg1)
+  db.sql\sqlite3\close(input_arg1)
   ```
 
   <details>
@@ -600,12 +600,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
+- [`db.sql\close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378)
 
   **Форма вызова [`sqlite3_close_v2`](../../docs/core_catalog/bindings/db.lm2#L28378):**
 
   ```lm2
-  db\sql\sqlite3\close_v2(input_arg1)
+  db.sql\sqlite3\close_v2(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:189736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-189736)
@@ -618,14 +618,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
+- [`db.sql\open`](../../docs/core_catalog/bindings/db.lm2#L24497)
 
   Открытие нового подключения к базе данных
 
   **Форма вызова [`sqlite3_open`](../../docs/core_catalog/bindings/db.lm2#L24497):**
 
   ```lm2
-  db\sql\sqlite3\open(input_filename input_ppDb)
+  db.sql\sqlite3\open(input_filename input_ppDb)
   ```
 
   <details>
@@ -753,14 +753,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
+- [`db.sql\open16`](../../docs/core_catalog/bindings/db.lm2#L24539)
 
   * Откройте новый handle базы данных.
 
   **Форма вызова [`sqlite3_open16`](../../docs/core_catalog/bindings/db.lm2#L24539):**
 
   ```lm2
-  db\sql\sqlite3\open16(input_filename input_ppDb)
+  db.sql\sqlite3\open16(input_filename input_ppDb)
   ```
 
   **Реализация C:** [sqlite3.c:192124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192124)
@@ -773,12 +773,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
+- [`db.sql\open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513)
 
   **Форма вызова [`sqlite3_open_v2`](../../docs/core_catalog/bindings/db.lm2#L24513):**
 
   ```lm2
-  db\sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
+  db.sql\sqlite3\open_v2(input_filename input_ppDb input_flags input_zVfs)
   ```
 
   **Реализация C:** [sqlite3.c:192111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-192111)
@@ -800,12 +800,12 @@
 | `ms`, `varargs`, `encoding`, `op`, `N` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693)
+- [`db.sql\PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693)
 
   **Форма вызова [`PQclientEncoding`](../../docs/core_catalog/bindings/db.lm2#L23693):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQclientEncoding(input_conn)
+  db.sql\postgresql_libpq\PQclientEncoding(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7734)
@@ -818,14 +818,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
+- [`db.sql\PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563)
 
   вернуть параметры подключения, используемые при реальном соединении
 
   **Форма вызова [`PQconninfo`](../../docs/core_catalog/bindings/db.lm2#L23563):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfo(input_conn)
+  db.sql\postgresql_libpq\PQconninfo(input_conn)
   ```
 
   <details>
@@ -845,14 +845,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
+- [`db.sql\PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620)
 
   освободить structure данных, возвращаемую PQconndefaults() или PQconninfoParse()
 
   **Форма вызова [`PQconninfoFree`](../../docs/core_catalog/bindings/db.lm2#L23620):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfoFree(input_connOptions)
+  db.sql\postgresql_libpq\PQconninfoFree(input_connOptions)
   ```
 
   **Реализация C:** [fe-connect.c:7465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7465)
@@ -865,14 +865,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
+- [`db.sql\PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979)
 
   проанализировать параметры подключения так же, как PQconnectdb
 
   **Форма вызова [`PQconninfoParse`](../../docs/core_catalog/bindings/db.lm2#L21979):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
+  db.sql\postgresql_libpq\PQconninfoParse(input_conninfo input_errmsg)
   ```
 
   <details>
@@ -913,12 +913,12 @@
       return: int
       run:
           error :@char 0
-          options :@db\sql\postgresql_libpq\PQconninfoOption db\sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
+          options :@db.sql\postgresql_libpq\PQconninfoOption db.sql\PQconninfoParse("host=localhost dbname=example user=reader", @error)
           int:
               databaseFound := 0
               userFound := 0
           Standard\assert(options != 0 && error = 0)
-          option :@db\sql\postgresql_libpq\PQconninfoOption options
+          option :@db.sql\postgresql_libpq\PQconninfoOption options
           while: option\keyword != 0
               if: Standard\strcmp(option\keyword, "dbname") = 0
                   databaseFound := option\val != 0 && Standard\strcmp(option\val, "example") = 0
@@ -926,10 +926,10 @@
                   userFound := option\val != 0 && Standard\strcmp(option\val, "reader") = 0
               option := LibpqNative\nextOption(option)
           Standard\assert(databaseFound && userFound)
-          db\sql\PQconninfoFree(options)
-          options := db\sql\PQconninfoParse("unknown_example_option=1", @error)
+          db.sql\PQconninfoFree(options)
+          options := db.sql\PQconninfoParse("unknown_example_option=1", @error)
           Standard\assert(options = 0 && error != 0)
-          db\sql\PQfreemem(error)
+          db.sql\PQfreemem(error)
           Standard\puts("PostgreSQL settings: database example, user reader; invalid option rejected")
           return: 0
   ```
@@ -938,14 +938,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_libpq_conninfo.lm3&lang=ru&ref=main#line-1)
 
-- [`db\sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452)
+- [`db.sql\PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452)
 
   Подпрограммы для управления асинхронным запросом
 
   **Форма вызова [`PQisBusy`](../../docs/core_catalog/bindings/db.lm2#L23452):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQisBusy(input_conn)
+  db.sql\postgresql_libpq\PQisBusy(input_conn)
   ```
 
   <details>
@@ -965,12 +965,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
+- [`db.sql\PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767)
 
   **Форма вызова [`PQoptions`](../../docs/core_catalog/bindings/db.lm2#L23767):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQoptions(input_conn)
+  db.sql\postgresql_libpq\PQoptions(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7573)
@@ -983,12 +983,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
+- [`db.sql\PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232)
 
   **Форма вызова [`PQsetClientEncoding`](../../docs/core_catalog/bindings/db.lm2#L22232):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
+  db.sql\postgresql_libpq\PQsetClientEncoding(input_conn input_encoding)
   ```
 
   **Реализация C:** [fe-connect.c:7742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7742)
@@ -1001,12 +1001,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
+- [`db.sql\PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221)
 
   **Форма вызова [`PQsslAttribute`](../../docs/core_catalog/bindings/db.lm2#L22221):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
+  db.sql\postgresql_libpq\PQsslAttribute(input_conn input_attribute_name)
   ```
 
   **Реализация C — варианты исходников:** [fe-secure-openssl.c:1703](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1703) · [fe-secure.c:464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-464)
@@ -1019,12 +1019,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
+- [`db.sql\PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404)
 
   **Форма вызова [`PQsslAttributeNames`](../../docs/core_catalog/bindings/db.lm2#L23404):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslAttributeNames(input_conn)
+  db.sql\postgresql_libpq\PQsslAttributeNames(input_conn)
   ```
 
   **Реализация C — варианты исходников:** [fe-secure-openssl.c:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1676) · [fe-secure.c:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-470)
@@ -1037,14 +1037,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
+- [`db.sql\PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495)
 
   SSL информационные function
 
   **Форма вызова [`PQsslInUse`](../../docs/core_catalog/bindings/db.lm2#L23495):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslInUse(input_conn)
+  db.sql\postgresql_libpq\PQsslInUse(input_conn)
   ```
 
   **Реализация C:** [fe-secure.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-103)
@@ -1057,12 +1057,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
+- [`db.sql\PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385)
 
   **Форма вызова [`PQsslStruct`](../../docs/core_catalog/bindings/db.lm2#L22385):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
+  db.sql\postgresql_libpq\PQsslStruct(input_conn input_struct_name)
   ```
 
   **Реализация C — варианты исходников:** [fe-secure-openssl.c:1666](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure-openssl.c&lang=ru#line-1666) · [fe-secure.c:458](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-secure.c&lang=ru#line-458)
@@ -1075,14 +1075,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
+- [`db.sql\busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007)
 
   зарегистрировать callback для обработки ошибок SQLITE_BUSY
 
   **Форма вызова [`sqlite3_busy_handler`](../../docs/core_catalog/bindings/db.lm2#L27007):**
 
   ```lm2
-  db\sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\busy_handler(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1123,14 +1123,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
+- [`db.sql\busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396)
 
   Установить timeout занятости
 
   **Форма вызова [`sqlite3_busy_timeout`](../../docs/core_catalog/bindings/db.lm2#L26396):**
 
   ```lm2
-  db\sql\sqlite3\busy_timeout(input_arg1 input_ms)
+  db.sql\sqlite3\busy_timeout(input_arg1 input_ms)
   ```
 
   <details>
@@ -1161,14 +1161,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
+- [`db.sql\compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331)
 
   * Возвращает N-ю string параметра времени компиляции. Если N выходит за пределы диапазона, * верните pointer NULL.
 
   **Форма вызова [`sqlite3_compileoption_get`](../../docs/core_catalog/bindings/db.lm2#L24331):**
 
   ```lm2
-  db\sql\sqlite3\compileoption_get(input_N)
+  db.sql\sqlite3\compileoption_get(input_N)
   ```
 
   <a id="worked-capi_5ef40bfcfae99a6b"></a>
@@ -1177,7 +1177,7 @@
   Сохраним адрес, возвращённый `compileoption_get`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\compileoption_get(N)
+  const: address :@char db.sql\sqlite3\compileoption_get(N)
   hasAddress :int (address != 0)
   ```
 
@@ -1193,14 +1193,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
+- [`db.sql\compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286)
 
   Диагностика параметров компиляции библиотеки времени выполнения
 
   **Форма вызова [`sqlite3_compileoption_used`](../../docs/core_catalog/bindings/db.lm2#L24286):**
 
   ```lm2
-  db\sql\sqlite3\compileoption_used(input_zOptName)
+  db.sql\sqlite3\compileoption_used(input_zOptName)
   ```
 
   <details>
@@ -1234,7 +1234,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
+- [`db.sql\config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_ef68998fd2592423)
 
   Настройка библиотеки SQLite
 
@@ -1267,7 +1267,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
+- [`db.sql\db_config`](../../docs/core_catalog/bindings/help/base_sqlite3.md#method-capi_807cf0845ec7fe13)
 
   Настройка подключений к базе данных
 
@@ -1296,14 +1296,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
+- [`db.sql\setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513)
 
   Установите timeout Setlk
 
   **Форма вызова [`sqlite3_setlk_timeout`](../../docs/core_catalog/bindings/db.lm2#L26513):**
 
   ```lm2
-  db\sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
+  db.sql\sqlite3\setlk_timeout(input_arg1 input_ms input_flags)
   ```
 
   <details>
@@ -1343,14 +1343,14 @@
 | `N`, `zDbName`, `op`, `zDatabase`, `zJournal`, `zWal`, `sock`, `forRead` | Таймаут, кодировка, код настройки или конкретная база/файл. Для ожидания сокета forRead/forWrite выбирают события, end_time задаёт срок. |
 | `arg1`, `arg2`, `arg3`, `arg4`, `arg5` | В sqlite3_close arg1 — соединение, в sqlite3_busy_timeout — соединение и миллисекунды (arg1, ms). У db_config arg1 — соединение, далее op выбирает смысл следующих аргументов. |
 
-- [`db\sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305)
+- [`db.sql\PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305)
 
   получить информацию о вариантах подключения, известных PQconnectdb
 
   **Форма вызова [`PQconndefaults`](../../docs/core_catalog/bindings/db.lm2#L23305):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQconndefaults()
+  db.sql\postgresql_libpq\PQconndefaults()
   ```
 
   <details>
@@ -1377,14 +1377,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
+- [`db.sql\PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747)
 
   function доступа для object PGconn
 
   **Форма вызова [`PQdb`](../../docs/core_catalog/bindings/db.lm2#L23747):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQdb(input_conn)
+  db.sql\postgresql_libpq\PQdb(input_conn)
   ```
 
   <details>
@@ -1404,14 +1404,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
+- [`db.sql\PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446)
 
   Возвращайте true, если используется шифрование GSSAPI.
 
   **Форма вызова [`PQgssEncInUse`](../../docs/core_catalog/bindings/db.lm2#L23446):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQgssEncInUse(input_conn)
+  db.sql\postgresql_libpq\PQgssEncInUse(input_conn)
   ```
 
   <details>
@@ -1431,12 +1431,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
+- [`db.sql\PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757)
 
   **Форма вызова [`PQhost`](../../docs/core_catalog/bindings/db.lm2#L23757):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQhost(input_conn)
+  db.sql\postgresql_libpq\PQhost(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7511)
@@ -1449,12 +1449,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
+- [`db.sql\PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762)
 
   **Форма вызова [`PQhostaddr`](../../docs/core_catalog/bindings/db.lm2#L23762):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQhostaddr(input_conn)
+  db.sql\postgresql_libpq\PQhostaddr(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7534)
@@ -1467,12 +1467,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
+- [`db.sql\PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772)
 
   **Форма вызова [`PQpass`](../../docs/core_catalog/bindings/db.lm2#L23772):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQpass(input_conn)
+  db.sql\postgresql_libpq\PQpass(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7494)
@@ -1485,14 +1485,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
+- [`db.sql\PQping`](../../docs/core_catalog/bindings/db.lm2#L21796)
 
   PQping
 
   **Форма вызова [`PQping`](../../docs/core_catalog/bindings/db.lm2#L21796):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQping(input_conninfo)
+  db.sql\postgresql_libpq\PQping(input_conninfo)
   ```
 
   <details>
@@ -1512,12 +1512,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
+- [`db.sql\PQport`](../../docs/core_catalog/bindings/db.lm2#L23777)
 
   **Форма вызова [`PQport`](../../docs/core_catalog/bindings/db.lm2#L23777):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQport(input_conn)
+  db.sql\postgresql_libpq\PQport(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7547)
@@ -1530,12 +1530,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
+- [`db.sql\PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724)
 
   **Форма вызова [`PQprotocolVersion`](../../docs/core_catalog/bindings/db.lm2#L23724):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQprotocolVersion(input_conn)
+  db.sql\postgresql_libpq\PQprotocolVersion(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7614)
@@ -1548,12 +1548,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
+- [`db.sql\PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729)
 
   **Форма вызова [`PQserverVersion`](../../docs/core_catalog/bindings/db.lm2#L23729):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQserverVersion(input_conn)
+  db.sql\postgresql_libpq\PQserverVersion(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7634](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7634)
@@ -1566,14 +1566,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
+- [`db.sql\PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851)
 
   ---------------- PQsetdbLogin
 
   **Форма вызова [`PQsetdbLogin`](../../docs/core_catalog/bindings/db.lm2#L21851):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
+  db.sql\postgresql_libpq\PQsetdbLogin(input_pghost input_pgport input_pgoptions input_pgtty input_dbName input_login input_pwd)
   ```
 
   <details>
@@ -1598,7 +1598,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
+- [`db.sql\PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737)
 
   В Windows значения socket являются unsigned, а недопустимое значение socket (INVALID_SOCKET) — ~0, что при сравнении равно -1 (без предупреждения compiler). В идеале мы должны возвращать unsigned значение для PQsocket() в Windows, но это приведет к тому, что return value function будет отличаться от Unix, поэтому мы просто возвращаем -1 для недопустимых socket. http://msdn.microsoft.com/en-us/library/windows/desktop/cc507522%28v=vs.85%29.aspx http://stackoverflow.com/questions/10817252/why-is-invalid-socket-defined-as-0-in-winsock2-h-c
 
@@ -1625,7 +1625,7 @@
   **Форма вызова [`PQsocket`](../../docs/core_catalog/bindings/db.lm2#L23737):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsocket(input_conn)
+  db.sql\postgresql_libpq\PQsocket(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7670)
@@ -1638,14 +1638,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
+- [`db.sql\PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024)
 
   Опрос socket на чтение и/или запись с дополнительным timeout
 
   **Форма вызова [`PQsocketPoll`](../../docs/core_catalog/bindings/db.lm2#L22024):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
+  db.sql\postgresql_libpq\PQsocketPoll(input_sock input_forRead input_forWrite input_end_time)
   ```
 
   <details>
@@ -1669,7 +1669,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
+- [`db.sql\PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661)
 
   **Фрагмент исходного примера:**
 
@@ -1694,7 +1694,7 @@
   **Форма вызова [`PQstatus`](../../docs/core_catalog/bindings/db.lm2#L23661):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQstatus(input_conn)
+  db.sql\postgresql_libpq\PQstatus(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7581)
@@ -1707,14 +1707,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
+- [`db.sql\PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783)
 
   Больше ничего не делает, но function осталась для обратной совместимости API.
 
   **Форма вызова [`PQtty`](../../docs/core_catalog/bindings/db.lm2#L23783):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQtty(input_conn)
+  db.sql\postgresql_libpq\PQtty(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7565)
@@ -1727,12 +1727,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
+- [`db.sql\PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788)
 
   **Форма вызова [`PQuser`](../../docs/core_catalog/bindings/db.lm2#L23788):**
 
   ```lm2
-  db\sql\postgresql_libpq\PQuser(input_conn)
+  db.sql\postgresql_libpq\PQuser(input_conn)
   ```
 
   **Реализация C:** [fe-connect.c:7486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpostgresql%2Fsrc%2Finterfaces%2Flibpq%2Ffe-connect.c&lang=ru#line-7486)
@@ -1745,7 +1745,7 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
+- [`db.sql\dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242)
 
   check_conn: проверить состояние подключения к базе данных.
 
@@ -1754,7 +1754,7 @@
   **Форма вызова [`apr_dbd_check_conn`](../../docs/core_catalog/bindings/db.lm2#L21242):**
 
   ```lm2
-  db\sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
+  db.sql\apr_util\dbd_check_conn(input_driver input_pool input_handle)
   ```
 
   **Реализация C:** [apr_dbd.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-293)
@@ -1767,7 +1767,7 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
+- [`db.sql\dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260)
 
   apr_dbd_set_dbname: выберите имя базы данных. Может быть неактивен, если не поддерживается.
 
@@ -1776,7 +1776,7 @@
   **Форма вызова [`apr_dbd_set_dbname`](../../docs/core_catalog/bindings/db.lm2#L21260):**
 
   ```lm2
-  db\sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
+  db.sql\apr_util\dbd_set_dbname(input_driver input_pool input_handle input_name)
   ```
 
   **Реализация C:** [apr_dbd.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fdbd%2Fapr_dbd.c&lang=ru#line-300)
@@ -1789,14 +1789,14 @@
 
   [По теме: Что даёт C standard library и как переносить программу между системами](../read.html?doc=html/reading/portable-c.ru.md&lang=ru)
 
-- [`db\sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
+- [`db.sql\context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692)
 
   Соединение с базой данных для function
 
   **Форма вызова [`sqlite3_context_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28692):**
 
   ```lm2
-  db\sql\sqlite3\context_db_handle(input_arg1)
+  db.sql\sqlite3\context_db_handle(input_arg1)
   ```
 
   <details>
@@ -1827,14 +1827,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
+- [`db.sql\create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441)
 
   Создание и удаление имен файлов VFS
 
   **Форма вызова [`sqlite3_create_filename`](../../docs/core_catalog/bindings/db.lm2#L24441):**
 
   ```lm2
-  db\sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
+  db.sql\sqlite3\create_filename(input_zDatabase input_zJournal input_zWal input_nParam input_azParam)
   ```
 
   <details>
@@ -1882,14 +1882,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
+- [`db.sql\db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388)
 
   Сбрасывать cache на диск в середине транзакции
 
   **Форма вызова [`sqlite3_db_cacheflush`](../../docs/core_catalog/bindings/db.lm2#L28388):**
 
   ```lm2
-  db\sql\sqlite3\db_cacheflush(input_arg1)
+  db.sql\sqlite3\db_cacheflush(input_arg1)
   ```
 
   <details>
@@ -1922,14 +1922,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
+- [`db.sql\db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263)
 
   Возвращает имя файла для подключения к базе данных
 
   **Форма вызова [`sqlite3_db_filename`](../../docs/core_catalog/bindings/db.lm2#L25263):**
 
   ```lm2
-  db\sql\sqlite3\db_filename(input_db input_zDbName)
+  db.sql\sqlite3\db_filename(input_db input_zDbName)
   ```
 
   <details>
@@ -1967,14 +1967,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
+- [`db.sql\db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945)
 
   Найдите handle базы данных подготовленного оператора
 
   **Форма вызова [`sqlite3_db_handle`](../../docs/core_catalog/bindings/db.lm2#L28945):**
 
   ```lm2
-  db\sql\sqlite3\db_handle(input_arg1)
+  db.sql\sqlite3\db_handle(input_arg1)
   ```
 
   <details>
@@ -2001,14 +2001,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
+- [`db.sql\db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481)
 
   Получить mutex для соединения с базой данных
 
   **Форма вызова [`sqlite3_db_mutex`](../../docs/core_catalog/bindings/db.lm2#L28481):**
 
   ```lm2
-  db\sql\sqlite3\db_mutex(input_arg1)
+  db.sql\sqlite3\db_mutex(input_arg1)
   ```
 
   <details>
@@ -2032,14 +2032,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
+- [`db.sql\db_name`](../../docs/core_catalog/bindings/db.lm2#L26428)
 
   возврат имени схемы для подключения к базе данных
 
   **Форма вызова [`sqlite3_db_name`](../../docs/core_catalog/bindings/db.lm2#L26428):**
 
   ```lm2
-  db\sql\sqlite3\db_name(input_db input_N)
+  db.sql\sqlite3\db_name(input_db input_N)
   ```
 
   <details>
@@ -2066,14 +2066,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
+- [`db.sql\db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247)
 
   определяет, доступна ли база данных read-only
 
   **Форма вызова [`sqlite3_db_readonly`](../../docs/core_catalog/bindings/db.lm2#L25247):**
 
   ```lm2
-  db\sql\sqlite3\db_readonly(input_db input_zDbName)
+  db.sql\sqlite3\db_readonly(input_db input_zDbName)
   ```
 
   <details>
@@ -2098,14 +2098,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
+- [`db.sql\db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398)
 
   Свободная memory, используемая подключением к базе данных
 
   **Форма вызова [`sqlite3_db_release_memory`](../../docs/core_catalog/bindings/db.lm2#L28398):**
 
   ```lm2
-  db\sql\sqlite3\db_release_memory(input_arg1)
+  db.sql\sqlite3\db_release_memory(input_arg1)
   ```
 
   <details>
@@ -2132,14 +2132,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
+- [`db.sql\db_status`](../../docs/core_catalog/bindings/db.lm2#L26615)
 
   Статус подключения к базе данных
 
   **Форма вызова [`sqlite3_db_status`](../../docs/core_catalog/bindings/db.lm2#L26615):**
 
   ```lm2
-  db\sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
+  db.sql\sqlite3\db_status(input_arg1 input_op input_pCur input_pHiwtr input_resetFlg)
   ```
 
   <details>
@@ -2169,12 +2169,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
+- [`db.sql\db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661)
 
   **Форма вызова [`sqlite3_db_status64`](../../docs/core_catalog/bindings/db.lm2#L26661):**
 
   ```lm2
-  db\sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  db.sql\sqlite3\db_status64(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **Реализация C:** [sqlite3.c:25511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-25511)
@@ -2187,14 +2187,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
+- [`db.sql\enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355)
 
   включить или отключить общий пейджерный cache
 
   **Форма вызова [`sqlite3_enable_shared_cache`](../../docs/core_catalog/bindings/db.lm2#L24355):**
 
   ```lm2
-  db\sql\sqlite3\enable_shared_cache(input_arg1)
+  db.sql\sqlite3\enable_shared_cache(input_arg1)
   ```
 
   <details>
@@ -2238,14 +2238,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
+- [`db.sql\filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312)
 
   Перевод имен файлов
 
   **Форма вызова [`sqlite3_filename_database`](../../docs/core_catalog/bindings/db.lm2#L29312):**
 
   ```lm2
-  db\sql\sqlite3\filename_database(input_arg1)
+  db.sql\sqlite3\filename_database(input_arg1)
   ```
 
   <details>
@@ -2275,12 +2275,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
+- [`db.sql\filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318)
 
   **Форма вызова [`sqlite3_filename_journal`](../../docs/core_catalog/bindings/db.lm2#L29318):**
 
   ```lm2
-  db\sql\sqlite3\filename_journal(input_arg1)
+  db.sql\sqlite3\filename_journal(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:193356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193356)
@@ -2293,12 +2293,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
+- [`db.sql\filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324)
 
   **Форма вызова [`sqlite3_filename_wal`](../../docs/core_catalog/bindings/db.lm2#L29324):**
 
   ```lm2
-  db\sql\sqlite3\filename_wal(input_arg1)
+  db.sql\sqlite3\filename_wal(input_arg1)
   ```
 
   <a id="worked-capi_81d7b9ac367ec0c9"></a>
@@ -2307,7 +2307,7 @@
   Сохраним адрес, возвращённый `filename_wal`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char db\sql\sqlite3\filename_wal(inputSqlite3Filename1)
+  const: address :@char db.sql\sqlite3\filename_wal(inputSqlite3Filename1)
   hasAddress :int (address != 0)
   ```
 
@@ -2323,12 +2323,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
+- [`db.sql\free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333)
 
   **Форма вызова [`sqlite3_free_filename`](../../docs/core_catalog/bindings/db.lm2#L29333):**
 
   ```lm2
-  db\sql\sqlite3\free_filename(input_arg1)
+  db.sql\sqlite3\free_filename(input_arg1)
   ```
 
   **Реализация C:** [sqlite3.c:193279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193279)
@@ -2341,14 +2341,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
+- [`db.sql\hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347)
 
   * Установите жесткий предел размера heap для библиотеки. argument, равный нулю *, отключает ограничение жесткой heap. Отрицательный argument — это бездействующий argument, используемый * для получения return value, не затрагивая предел жесткой heap. * * return value — это значение предела жесткой heap непосредственно перед * вызовом этого интерфейса. * * Установка ограничения жесткой heap также активирует ограничение мягкой heap * и ограничивает предел мягкой heap, чтобы он не превышал * предел жесткой heap.
 
   **Форма вызова [`sqlite3_hard_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29347):**
 
   ```lm2
-  db\sql\sqlite3\hard_heap_limit64(input_N)
+  db.sql\sqlite3\hard_heap_limit64(input_N)
   ```
 
   **Реализация C:** [sqlite3.c:31963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-31963)
@@ -2361,14 +2361,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
+- [`db.sql\limit`](../../docs/core_catalog/bindings/db.lm2#L26496)
 
   Ограничения времени выполнения
 
   **Форма вызова [`sqlite3_limit`](../../docs/core_catalog/bindings/db.lm2#L26496):**
 
   ```lm2
-  db\sql\sqlite3\limit(input_arg1 input_id input_newVal)
+  db.sql\sqlite3\limit(input_arg1 input_id input_newVal)
   ```
 
   <details>
@@ -2409,14 +2409,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
+- [`db.sql\soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342)
 
   Устаревший интерфейс мягкого ограничения heap устарел
 
   **Форма вызова [`sqlite3_soft_heap_limit`](../../docs/core_catalog/bindings/db.lm2#L24342):**
 
   ```lm2
-  db\sql\sqlite3\soft_heap_limit(input_N)
+  db.sql\sqlite3\soft_heap_limit(input_N)
   ```
 
   <details>
@@ -2438,14 +2438,14 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
+- [`db.sql\soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356)
 
   наложить ограничение на размер heap
 
   **Форма вызова [`sqlite3_soft_heap_limit64`](../../docs/core_catalog/bindings/db.lm2#L29356):**
 
   ```lm2
-  db\sql\sqlite3\soft_heap_limit64(input_N)
+  db.sql\sqlite3\soft_heap_limit64(input_N)
   ```
 
   <details>
@@ -2498,12 +2498,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
+- [`db.sql\uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018)
 
   **Форма вызова [`sqlite3_uri_boolean`](../../docs/core_catalog/bindings/db.lm2#L28018):**
 
   ```lm2
-  db\sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
+  db.sql\sqlite3\uri_boolean(input_z input_zParam input_bDefault)
   ```
 
   **Реализация C:** [sqlite3.c:193320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193320)
@@ -2516,12 +2516,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
+- [`db.sql\uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034)
 
   **Форма вызова [`sqlite3_uri_int64`](../../docs/core_catalog/bindings/db.lm2#L28034):**
 
   ```lm2
-  db\sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
+  db.sql\sqlite3\uri_int64(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [sqlite3.c:193329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193329)
@@ -2534,12 +2534,12 @@
 
   [По теме: Как SQL queries, indexes и transactions организуют базу данных](../read.html?doc=html/reading/sql.ru.md&lang=ru)
 
-- [`db\sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
+- [`db.sql\uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047)
 
   **Форма вызова [`sqlite3_uri_key`](../../docs/core_catalog/bindings/db.lm2#L28047):**
 
   ```lm2
-  db\sql\sqlite3\uri_key(input_z input_N)
+  db.sql\sqlite3\uri_key(input_z input_N)
   ```
 
   **Реализация C:** [sqlite3.c:193306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsqlite3%2Fsqlite3.c&lang=ru#line-193306)

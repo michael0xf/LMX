@@ -6,7 +6,7 @@ Sprites — the cute_aseprite and cute_spritebatch libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\sprite`.
+Group: `image.sprite`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -31,14 +31,14 @@ An atlas packs several images into one texture. Register a premade atlas when av
 | `texture_id`, `w`, `h` | Existing atlas texture ID and dimensions. |
 | `sprites`, `sprite_count` | Atlas sprite descriptions and their count. |
 
-- [`image\sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529)
+- [`image.sprite\spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529)
 
   Registers a premade atlas into the sprite batcher. This function is provided here mostly for convenience. Sometimes you may already have a pre-created atlas and want a simple way to draw all sprites through spritebatch.
 
   **Call shape [`spritebatch_register_premade_atlas`](../../docs/core_catalog/bindings/image.lm2#L73529):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
+  image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(input_sb input_texture_id input_w input_h input_sprite_count input_sprites)
   ```
 
   <a id="worked-capi_d9a2f8c667816cf8"></a>
@@ -48,7 +48,7 @@ An atlas packs several images into one texture. Register a premade atlas when av
 
   ```lm2
   if: hasItem
-      image\sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
+      image.sprite\cute_spritebatch\spritebatch_register_premade_atlas(sb texture_id w h sprite_count sprites)
       calls += 1
   ```
 
@@ -89,12 +89,12 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 | `generate_texture_callback`, `delete_texture_callback`, `get_pixels_callback`, `batch_callback`, `sprites_sorter_callback`, `udata` | Callbacks for texture creation/release, pixel access, batch output and sorting; udata carries application data. |
 | `aseprite`, `memory`, `size`, `path`, `mem_ctx` | Aseprite document, memory/file source and allocation context. |
 
-- [`image\sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434)
+- [`image.sprite\cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434)
 
   **Call shape [`cute_aseprite_free`](../../docs/core_catalog/bindings/image.lm2#L73434):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
+  image.sprite\cute_aseprite\cute_aseprite_free(input_aseprite)
   ```
 
   **Implementation in header:** [cute_aseprite.h:1294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-1294) · [LMX adapter: image.lm2:73430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73430)
@@ -107,12 +107,12 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
+- [`image.sprite\cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411)
 
   **Call shape [`cute_aseprite_load_from_file`](../../docs/core_catalog/bindings/image.lm2#L73411):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
+  image.sprite\cute_aseprite\cute_aseprite_load_from_file(input_path input_mem_ctx)
   ```
 
   **Implementation in header:** [cute_aseprite.h:866](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-866) · [LMX adapter: image.lm2:73404](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73404)
@@ -125,12 +125,12 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
+- [`image.sprite\cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425)
 
   **Call shape [`cute_aseprite_load_from_memory`](../../docs/core_catalog/bindings/image.lm2#L73425):**
 
   ```lm2
-  image\sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
+  image.sprite\cute_aseprite\cute_aseprite_load_from_memory(input_memory input_size input_mem_ctx)
   ```
 
   **Implementation in header:** [cute_aseprite.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_aseprite.h&lang=en#line-938) · [LMX adapter: image.lm2:73416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73416)
@@ -156,13 +156,13 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   MoreSystemsAsepritePixel:
       return: int
       run:
-          sprite :@image\sprite\cute_aseprite\ase_t image\sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
+          sprite :@image.sprite\cute_aseprite\ase_t image.sprite\cute_aseprite\cute_aseprite_load_from_memory(@(SystemsFixtures\aseprite[0]) length(SystemsFixtures\aseprite) 0)
           Standard\assert(sprite != 0 && sprite\w = 1 && sprite\h = 1)
           Standard\assert(sprite\frame_count = 1 && sprite\layer_count = 1)
           Standard\assert(sprite\frames[0]\duration_milliseconds = 100)
           Standard\assert(sprite\frames[0]\pixels[0]\r = 23 && sprite\frames[0]\pixels[0]\g = 67)
           Standard\assert(sprite\frames[0]\pixels[0]\b = 101 && sprite\frames[0]\pixels[0]\a = 255)
-          image\sprite\cute_aseprite\cute_aseprite_free(sprite)
+          image.sprite\cute_aseprite\cute_aseprite_free(sprite)
           Standard\puts("Aseprite: 1 frame, 100 ms, RGBA (23,67,101,255)")
           return: 0
   ```
@@ -171,14 +171,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_aseprite_pixel.lm3&lang=en&ref=main#line-1)
 
-- [`image\sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628)
+- [`image.sprite\spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628)
 
   Clears buffers from `spritebatch_flush` in case you need to bail on rendering for any reason, such as working with deferred contexts.
 
   **Call shape [`spritebatch_clear`](../../docs/core_catalog/bindings/image.lm2#L73628):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_clear(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_clear(input_sb)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:1416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1416) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
@@ -191,14 +191,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
+- [`image.sprite\spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607)
 
   All textures created so far by `spritebatch_flush` will be considered as candidates for creating new internal texture atlases.
 
   **Call shape [`spritebatch_defrag`](../../docs/core_catalog/bindings/image.lm2#L73607):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_defrag(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_defrag(input_sb)
   ```
 
   <details>
@@ -218,14 +218,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
+- [`image.sprite\spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488)
 
   If a match for `image_id` is found, the texture id and uv coordinates are looked up and returned as a sprite instance. This is sometimes useful to render sprites through an external mechanism, such as Dear ImGui. The return result will be valid until the next call to `spritebatch_defrag`.
 
   **Call shape [`spritebatch_fetch`](../../docs/core_catalog/bindings/image.lm2#L73488):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
+  image.sprite\cute_spritebatch\spritebatch_fetch(input_sb input_image_id input_w input_h)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:1022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1022) · [LMX adapter: image.lm2:73473](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73473)
@@ -238,14 +238,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
+- [`image.sprite\spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617)
 
   Sorts the internal sprites and flushes the buffer built by `spritebatch_push`. Will call the `submit_batch_fn` function for each batch of sprites and return them as an array. Any `image_id` within the `spritebatch_push` buffer that do not yet have a texture handle will request pixels from the image via `get_pixels_fn` and request a texture handle via `generate_texture_handle_fn`. Returns the number of batches created and submitted.
 
   **Call shape [`spritebatch_flush`](../../docs/core_catalog/bindings/image.lm2#L73617):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_flush(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_flush(input_sb)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:1321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1321) · [LMX adapter: image.lm2:73598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73598)
@@ -258,12 +258,12 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
+- [`image.sprite\spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545)
 
   **Call shape [`spritebatch_init`](../../docs/core_catalog/bindings/image.lm2#L73545):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
+  image.sprite\cute_spritebatch\spritebatch_init(input_sb input_config input_udata)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-804) · [LMX adapter: image.lm2:73534](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73534)
@@ -276,14 +276,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
+- [`image.sprite\spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468)
 
   Useful for re-uploading pixels to the GPU. Invalidates the internal cache for a specific sprite. If this sprite resides in a texture atlas the entire atlas is recompiled. If the sprite resides in the lonely buffer only the individual texture gets recreated. You may want to beef up `lonely_buffer_count_till_flush` in the config `spritebatch_config_t` if you want to invalidate sprites often -- this can help prevent constantly invalidating internal atlases and recompiling them, and instead get your dynamic textures into the lonely buffer.
 
   **Call shape [`spritebatch_invalidate`](../../docs/core_catalog/bindings/image.lm2#L73468):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
+  image.sprite\cute_spritebatch\spritebatch_invalidate(input_sb input_image_id)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:1837](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1837) · [LMX adapter: image.lm2:73457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73457)
@@ -296,14 +296,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
+- [`image.sprite\spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507)
 
   Ensures the image associated with your unique `image_id` is loaded up into spritebatch. This function pretends to draw a sprite referencing `image_id` but doesn't actually do any drawing at all. Use this function as an optimization to pre-load images you know will be drawn very soon, e.g. prefetch all ten images within a single animation just as it starts playing.
 
   **Call shape [`spritebatch_prefetch`](../../docs/core_catalog/bindings/image.lm2#L73507):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
+  image.sprite\cute_spritebatch\spritebatch_prefetch(input_sb input_image_id input_w input_h)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:1013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-1013) · [LMX adapter: image.lm2:73492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73492)
@@ -316,14 +316,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
+- [`image.sprite\spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582)
 
   Pushes a sprite onto an internal buffer. Does no other logic.
 
   **Call shape [`spritebatch_push`](../../docs/core_catalog/bindings/image.lm2#L73582):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
+  image.sprite\cute_spritebatch\spritebatch_push(input_sb input_sprite)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-983) · [LMX adapter: image.lm2:73573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73573)
@@ -336,14 +336,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
+- [`image.sprite\spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568)
 
   Sets all function pointers originally defined in the `config` struct when calling `spritebatch_init`. Useful if DLL's are reloaded, or swapped, etc.
 
   **Call shape [`spritebatch_reset_function_ptrs`](../../docs/core_catalog/bindings/image.lm2#L73568):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
+  image.sprite\cute_spritebatch\spritebatch_reset_function_ptrs(input_sb input_batch_callback input_get_pixels_callback input_generate_texture_callback input_delete_texture_callback input_sprites_sorter_callback)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-909) · [LMX adapter: image.lm2:73550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73550)
@@ -356,14 +356,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
+- [`image.sprite\spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593)
 
   Initializes a set of good default paramaters. The users must still set the four callbacks inside of `config`.
 
   **Call shape [`spritebatch_set_default_config`](../../docs/core_catalog/bindings/image.lm2#L73593):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
+  image.sprite\cute_spritebatch\spritebatch_set_default_config(input_config)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-918) · [LMX adapter: image.lm2:73587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73587)
@@ -389,25 +389,25 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
   MoreSystemsSpritebatchReuse:
       return: int
       run:
-          config :image\sprite\cute_spritebatch\spritebatch_config_t
-          batch :image\sprite\cute_spritebatch\spritebatch_t
-          sprite :image\sprite\cute_spritebatch\spritebatch_sprite_t
+          config :image.sprite\cute_spritebatch\spritebatch_config_t
+          batch :image.sprite\cute_spritebatch\spritebatch_t
+          sprite :image.sprite\cute_spritebatch\spritebatch_sprite_t
           SpritebatchNative\Counters: state
           Standard\memset(@sprite 0 sizeof(sprite))
           Standard\memset(@state 0 sizeof(state))
-          image\sprite\cute_spritebatch\spritebatch_set_default_config(@config)
+          image.sprite\cute_spritebatch\spritebatch_set_default_config(@config)
           SpritebatchNative\configureCallbacks(@config)
-          Standard\assert(image\sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
+          Standard\assert(image.sprite\cute_spritebatch\spritebatch_init(@batch @config @state) = 0)
           sprite\image_id := 7
           sprite\w := 2
           sprite\h := 2
           i :int 0
           while: i < 3
-              image\sprite\cute_spritebatch\spritebatch_push(@batch sprite)
+              image.sprite\cute_spritebatch\spritebatch_push(@batch sprite)
               i += 1
-          image\sprite\cute_spritebatch\spritebatch_flush(@batch)
+          image.sprite\cute_spritebatch\spritebatch_flush(@batch)
           Standard\assert(state\submitted = 3 && state\created = 1)
-          image\sprite\cute_spritebatch\spritebatch_term(@batch)
+          image.sprite\cute_spritebatch\spritebatch_term(@batch)
           Standard\assert(state\freed = 1)
           Standard\puts("sprites submitted = 3; textures created/freed = 1/1")
           return: 0
@@ -417,12 +417,12 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_spritebatch_reuse.lm3&lang=en&ref=main#line-1)
 
-- [`image\sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634)
+- [`image.sprite\spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634)
 
   **Call shape [`spritebatch_term`](../../docs/core_catalog/bindings/image.lm2#L73634):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_term(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_term(input_sb)
   ```
 
   **Implementation in header:** [cute_spritebatch.h:878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_spritebatch.h&lang=en#line-878) · [LMX adapter: image.lm2:73621](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-73621)
@@ -435,14 +435,14 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   [Explore: How sprites form animated scenes and are drawn in batches](../read.html?doc=html/reading/sprites.en.md&lang=en)
 
-- [`image\sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
+- [`image.sprite\spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641)
 
   Increments internal timestamps on all textures, for use in `spritebatch_defrag`.
 
   **Call shape [`spritebatch_tick`](../../docs/core_catalog/bindings/image.lm2#L73641):**
 
   ```lm2
-  image\sprite\cute_spritebatch\spritebatch_tick(input_sb)
+  image.sprite\cute_spritebatch\spritebatch_tick(input_sb)
   ```
 
   <a id="worked-capi_14dc1957bc8d46f2"></a>
@@ -452,7 +452,7 @@ Sprites are queued, then flush submits the assembled batches for drawing. Asepri
 
   ```lm2
   if: hasItem
-      image\sprite\cute_spritebatch\spritebatch_tick(sb)
+      image.sprite\cute_spritebatch\spritebatch_tick(sb)
       calls += 1
   ```
 
@@ -477,9 +477,9 @@ Open a missing file named `absent.aseprite`. Pass a C string for the path and a 
 OpenMissingSprite:
     const: filename :@char
     allocator :@
-    return: @image\sprite\cute_aseprite\ase_t
+    return: @image.sprite\cute_aseprite\ase_t
     run:
-        return: image\sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)
+        return: image.sprite\cute_aseprite\cute_aseprite_load_from_file(filename allocator)
 ```
 
 The loader returns a null pointer. Check the document before accessing its frames.
@@ -497,10 +497,10 @@ A sprite batch has been initialized but no sprites were submitted this frame. Fl
 
 ```lm2
 FlushEmptyBatch:
-    batch :@image\sprite\cute_spritebatch\spritebatch_t
+    batch :@image.sprite\cute_spritebatch\spritebatch_t
     return: int
     run:
-        return: image\sprite\cute_spritebatch\spritebatch_flush(batch)
+        return: image.sprite\cute_spritebatch\spritebatch_flush(batch)
 ```
 
 Zero batches are emitted and the drawing callback is never invoked.

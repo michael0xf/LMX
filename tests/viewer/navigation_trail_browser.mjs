@@ -22,7 +22,7 @@ const require=createRequire(import.meta.url);
 let playwright;
 try{playwright=require('playwright');}catch{playwright=require(join(process.env.CODEX_PRIMARY_RUNTIME_NODE_MODULES,'playwright'));}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
-const inputs=['html/reader.js','html/navigation.js','html/navigation-trail.mjs','html/navigation-context-codec.mjs', 'html/markdown-details.mjs','html/viewer.css',
+const inputs=['html/reader.js','html/navigation.js','html/navigation-trail.mjs','html/navigation-context-codec.mjs','html/reading-navigation-titles.mjs', 'html/markdown-details.mjs','html/viewer.css',
   'html/site-search.mjs','html/site-search-core.mjs','html/site-search-worker.mjs','html/source-links.mjs',
   'html/introduction.html','html/introduction.en.md','html/introduction.ru.md'];
 const inputHashes=Object.fromEntries(await Promise.all(inputs.map(async path=>[path,sha(await readFile(join(sourceRoot,path)))])));
@@ -111,20 +111,20 @@ try{
     for(let repeat=0;repeat<2;repeat++){
       await page.evaluate(()=>window.scrollTo(0,0));
       const fixed=page.locator('.project-documents-link');
-      assert.equal(new URL(await fixed.getAttribute('href')).hash,'#line-31');
+      assert.equal(new URL(await fixed.getAttribute('href')).hash,'#project-documents');
       await fixed.click();await ready(page);
-      const row=page.locator('.doc-page .line-row[data-line="31"]');
+      const row=page.locator('.doc-page .line-row[data-line="41"]');
       assert.equal(await row.count(),1);
       const bounds=await row.boundingBox();
       const headerBottom=await page.locator('.toolbar-row').evaluate(element=>element.getBoundingClientRect().bottom);
       assert(bounds && bounds.y>=headerBottom-2 && bounds.y<headerBottom+12,
-        language+' introduction click '+(repeat+1)+' must align numbered row31 below the header');
-      assert(bounds.y+bounds.height<=420,'Numbered introduction row31 remains visible');
-      assert.match(await page.evaluate(()=>window.captureReaderPosition()),/-line-31$/);
+        language+' introduction click '+(repeat+1)+' must align numbered row41 below the header');
+      assert(bounds.y+bounds.height<=420,'Numbered introduction row41 remains visible');
+      assert.match(await page.evaluate(()=>window.captureReaderPosition()),/-line-41$/);
       assert.equal(new URL(page.url()).searchParams.get('lang'),language);
       assert.equal(new URL(page.url()).searchParams.get('arrival'),arrival);
       assert.equal(await fixed.count(),1);assert.equal(await currentLink(page).count(),0);
-      introductionAnchors.push({language,repeat:repeat+1,row:31,top:bounds.y,height:bounds.height,headerBottom,
+      introductionAnchors.push({language,repeat:repeat+1,row:41,top:bounds.y,height:bounds.height,headerBottom,
         text:await row.locator('.line-content').innerText()});
     }
   }
@@ -163,7 +163,7 @@ try{
   assert.equal(await ancestors(page).count(),0);
   assert.equal(await currentLink(page).count(),0);
   assert.equal(new URL(page.url()).searchParams.has('trail'),false);
-  checks.push('On introduction the fixed link repeatedly aligns numbered row31 in RU/EN despite arrival context, without a duplicate current link; from a deeper route it restores the hidden RU departure position after an edition change and reload');
+  checks.push('On introduction the fixed link repeatedly aligns numbered row41 in RU/EN despite arrival context, without a duplicate current link; from a deeper route it restores the hidden RU departure position after an edition change and reload');
 
   await page.goto(origin+'/LMX/html/operators.html?lang=ru');await ready(page);
   assert.equal(await ancestors(page).count(),0);

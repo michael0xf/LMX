@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Модулятор переводит символы в отсчёты сигнала, демодулятор оценивает символы по принятым отсчётам. Выберите схему и её параметры при создании объекта; отдельные методы возвращают жёсткое решение или мягкую информацию для декодера.
 
@@ -29,14 +29,14 @@
 | `_mod_index`, `_type`, `_suppressed_carrier` | Глубина и вид AM, признак подавленной несущей. |
 | `_x`, `_y`, `_m`, `_r`, `_s`, `_n` | Вещественное сообщение и комплексный радиосигнал; modulate преобразует сообщение в сигнал, demodulate — обратно. Блочная форма обрабатывает `_n` отсчётов. |
 
-- [`audio\dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083)
+- [`audio.dsp\ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083)
 
   создать object ampmodem _m: index модуляции
 
   **Форма вызова [`ampmodem_create`](../../docs/core_catalog/bindings/audio.lm2#L14083):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
+  audio.dsp\liquid_dsp\ampmodem_create(input__mod_index input__type input__suppressed_carrier)
   ```
 
   <details>
@@ -56,14 +56,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975)
+- [`audio.dsp\ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975)
 
   демодулировать один образец
 
   **Форма вызова [`ampmodem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L9975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
+  audio.dsp\liquid_dsp\ampmodem_demodulate(input__q input__y input__x)
   ```
 
   **Реализация C:** [ampmodem.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-233)
@@ -76,14 +76,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009)
+- [`audio.dsp\ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009)
 
   демодулировать блок семплов
 
   **Форма вызова [`ampmodem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L10009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
+  audio.dsp\liquid_dsp\ampmodem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   **Реализация C:** [ampmodem.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-246)
@@ -96,14 +96,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178)
+- [`audio.dsp\ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178)
 
   уничтожить object ampmodem
 
   **Форма вызова [`ampmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5178):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_destroy(input__q)
+  audio.dsp\liquid_dsp\ampmodem_destroy(input__q)
   ```
 
   **Реализация C:** [ampmodem.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-123)
@@ -116,14 +116,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200)
+- [`audio.dsp\ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200)
 
   получить задержку от операции демодуляции
 
   **Форма вызова [`ampmodem_get_delay_demod`](../../docs/core_catalog/bindings/audio.lm2#L5200):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
+  audio.dsp\liquid_dsp\ampmodem_get_delay_demod(input__q)
   ```
 
   **Реализация C:** [ampmodem.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-178)
@@ -136,14 +136,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206)
+- [`audio.dsp\ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206)
 
   получить задержку от операции модуляции
 
   **Форма вызова [`ampmodem_get_delay_mod`](../../docs/core_catalog/bindings/audio.lm2#L5206):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
+  audio.dsp\liquid_dsp\ampmodem_get_delay_mod(input__q)
   ```
 
   <a id="worked-capi_abf1ece6d24e7bbf"></a>
@@ -152,7 +152,7 @@
   Сверим ответ `ampmodem_get_delay_mod` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
+  observed :uint audio.dsp\liquid_dsp\ampmodem_get_delay_mod(_q)
   matches :int (observed = expected)
   ```
 
@@ -175,14 +175,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960)
+- [`audio.dsp\ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960)
 
   модулировать один сэмпл
 
   **Форма вызова [`ampmodem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L9960):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
+  audio.dsp\liquid_dsp\ampmodem_modulate(input__q input__x input__y)
   ```
 
   **Реализация C:** [ampmodem.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-192)
@@ -195,14 +195,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992)
+- [`audio.dsp\ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992)
 
   модулировать блок сэмплов
 
   **Форма вызова [`ampmodem_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L9992):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
+  audio.dsp\liquid_dsp\ampmodem_modulate_block(input__q input__m input__n input__s)
   ```
 
   **Реализация C:** [ampmodem.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-220)
@@ -215,14 +215,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184)
+- [`audio.dsp\ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184)
 
   Распечатать внутренности object ampmodem
 
   **Форма вызова [`ampmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L5184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_print(input__q)
+  audio.dsp\liquid_dsp\ampmodem_print(input__q)
   ```
 
   **Реализация C:** [ampmodem.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fampmodem.c&lang=ru#line-137)
@@ -235,14 +235,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190)
+- [`audio.dsp\ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190)
 
   сбросить состояние object ampmodem
 
   **Форма вызова [`ampmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5190):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ampmodem_reset(input__q)
+  audio.dsp\liquid_dsp\ampmodem_reset(input__q)
   ```
 
   <details>
@@ -271,14 +271,14 @@
 | `_bps`, `_h`, `_k`, `_m`, `_beta`, `_type`, `_BT` | Битов на символ, индекс CPFSK, отсчётов на символ, задержка фильтра в символах, roll-off/форма импульса; `_BT` — bandwidth–time для MSK. |
 | `_s`, `_y` | Номер символа и буфер из `_k` отсчётов: модулятор записывает буфер, демодулятор читает его. |
 
-- [`audio\dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912)
+- [`audio.dsp\cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`cpfskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L5912):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_copy(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_copy(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-161)
@@ -291,14 +291,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779)
+- [`audio.dsp\cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779)
 
   создать object демодулятора
 
   **Форма вызова [`cpfskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L24779):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\cpfskdem_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-103)
@@ -311,14 +311,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698)
+- [`audio.dsp\cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698)
 
   создать object демодулятора для гауссовой манипуляции с минимальным сдвигом
 
   **Форма вызова [`cpfskdem_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\cpfskdem_create_gmsk(input__k input__m input__BT)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-195)
@@ -331,14 +331,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726)
+- [`audio.dsp\cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726)
 
   создать object демодулятора для манипуляции с минимальным сдвигом
 
   **Форма вызова [`cpfskdem_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_create_msk(input__k)
+  audio.dsp\liquid_dsp\cpfskdem_create_msk(input__k)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-186)
@@ -351,14 +351,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805)
+- [`audio.dsp\cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805)
 
   демодулировать array выборок, предполагая идеальное время
 
   **Форма вызова [`cpfskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L10805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
+  audio.dsp\liquid_dsp\cpfskdem_demodulate(input__q input__y)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-459)
@@ -371,14 +371,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938)
+- [`audio.dsp\cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938)
 
   Уничтожить object демодулятора, освободив всю внутреннюю memory
 
   **Форма вызова [`cpfskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_destroy(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-267)
@@ -391,14 +391,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922)
+- [`audio.dsp\cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922)
 
   Получить parameter полосы пропускания демодулятора
 
   **Форма вызова [`cpfskdem_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_beta(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_beta(input__q)
   ```
 
   <a id="worked-capi_2d9b4ceed7cbc221"></a>
@@ -408,7 +408,7 @@
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\cpfskdem_get_beta(_q)
+      observed := audio.dsp\liquid_dsp\cpfskdem_get_beta(_q)
       difference := observed - reference
   ```
 
@@ -424,14 +424,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966)
+- [`audio.dsp\cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966)
 
   Получить количество bit демодулятора на символ
 
   **Форма вызова [`cpfskdem_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_bits_per_symbol(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:325](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-325)
@@ -444,14 +444,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972)
+- [`audio.dsp\cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972)
 
   Получить задержку передачи демодулятора [символы]
 
   **Форма вызова [`cpfskdem_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L5972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_delay(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_delay(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-343)
@@ -464,14 +464,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928)
+- [`audio.dsp\cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928)
 
   Получить index модуляции демодулятора
 
   **Форма вызова [`cpfskdem_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L5928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_modulation_index(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-331)
@@ -484,14 +484,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978)
+- [`audio.dsp\cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978)
 
   Получить количество выборок демодулятора на символ
 
   **Форма вызова [`cpfskdem_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L5978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_samples_per_symbol(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-337)
@@ -504,14 +504,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944)
+- [`audio.dsp\cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944)
 
   Получить type фильтра демодулятора
 
   **Форма вызова [`cpfskdem_get_type`](../../docs/core_catalog/bindings/audio.lm2#L5944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_get_type(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_get_type(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-355)
@@ -524,14 +524,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950)
+- [`audio.dsp\cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950)
 
   Распечатать внутренние данные object демодулятора
 
   **Форма вызова [`cpfskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L5950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_print(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_print(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-289)
@@ -544,14 +544,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956)
+- [`audio.dsp\cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`cpfskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L5956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskdem_reset(input__q)
+  audio.dsp\liquid_dsp\cpfskdem_reset(input__q)
   ```
 
   **Реализация C:** [cpfskdem.proto.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskdem.proto.c&lang=ru#line-305)
@@ -564,14 +564,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989)
+- [`audio.dsp\cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`cpfskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L5989):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_copy(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_copy(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-178)
@@ -584,14 +584,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798)
+- [`audio.dsp\cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798)
 
   создать object cpfskmod (частотный модулятор)
 
   **Форма вызова [`cpfskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L24798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\cpfskmod_create(input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-68)
@@ -604,14 +604,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711)
+- [`audio.dsp\cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711)
 
   создать object модулятора для манипуляции с минимальным сдвигом Гаусса
 
   **Форма вызова [`cpfskmod_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L25711):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\cpfskmod_create_gmsk(input__k input__m input__BT)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-170)
@@ -624,14 +624,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736)
+- [`audio.dsp\cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736)
 
   создать object модулятора для манипуляции с минимальным сдвигом
 
   **Форма вызова [`cpfskmod_create_msk`](../../docs/core_catalog/bindings/audio.lm2#L30736):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_create_msk(input__k)
+  audio.dsp\liquid_dsp\cpfskmod_create_msk(input__k)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-161)
@@ -644,14 +644,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015)
+- [`audio.dsp\cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015)
 
   Уничтожить object модулятора, освободив всю выделенную memory.
 
   **Форма вызова [`cpfskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_destroy(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-198)
@@ -664,14 +664,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999)
+- [`audio.dsp\cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999)
 
   Получить parameter полосы пропускания модулятора
 
   **Форма вызова [`cpfskmod_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L5999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_beta(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_beta(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-263)
@@ -684,14 +684,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043)
+- [`audio.dsp\cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043)
 
   Получить количество bit модулятора на символ
 
   **Форма вызова [`cpfskmod_get_bits_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_bits_per_symbol(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-239)
@@ -704,14 +704,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049)
+- [`audio.dsp\cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049)
 
   Получить задержку фильтра модулятора [символы]
 
   **Форма вызова [`cpfskmod_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L6049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_delay(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_delay(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-257)
@@ -724,14 +724,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005)
+- [`audio.dsp\cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005)
 
   Получить index модуляции модулятора
 
   **Форма вызова [`cpfskmod_get_modulation_index`](../../docs/core_catalog/bindings/audio.lm2#L6005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_modulation_index(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-245)
@@ -744,14 +744,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055)
+- [`audio.dsp\cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055)
 
   Получить количество выборок модулятора на символ
 
   **Форма вызова [`cpfskmod_get_samples_per_symbol`](../../docs/core_catalog/bindings/audio.lm2#L6055):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_samples_per_symbol(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-251)
@@ -764,14 +764,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021)
+- [`audio.dsp\cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021)
 
   Получить type фильтра модулятора
 
   **Форма вызова [`cpfskmod_get_type`](../../docs/core_catalog/bindings/audio.lm2#L6021):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_get_type(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_get_type(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-269)
@@ -784,14 +784,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821)
+- [`audio.dsp\cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821)
 
   Модулируйте входной символ в серию выходных выборок, принимая во внимание текущее состояние внутреннего фильтра модулятора.
 
   **Форма вызова [`cpfskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L10821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\cpfskmod_modulate(input__q input__s input__y)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-279)
@@ -804,14 +804,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027)
+- [`audio.dsp\cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027)
 
   Распечатать статус модулятора на стандартный вывод
 
   **Форма вызова [`cpfskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L6027):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_print(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_print(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-211)
@@ -824,14 +824,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033)
+- [`audio.dsp\cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033)
 
   Сброс внутреннего состояния object модулятора
 
   **Форма вызова [`cpfskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L6033):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cpfskmod_reset(input__q)
+  audio.dsp\liquid_dsp\cpfskmod_reset(input__q)
   ```
 
   **Реализация C:** [cpfskmod.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fcpfskmod.proto.c&lang=ru#line-227)
@@ -853,14 +853,14 @@
 | `_kf` | Коэффициент частотной девиации FM. |
 | `_m`, `_s`, `_r`, `_n` | Вещественное сообщение и комплексный сигнал; направление зависит от modulate/demodulate, блок содержит `_n` отсчётов. |
 
-- [`audio\dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036)
+- [`audio.dsp\freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036)
 
   Создайте object freqdem (демодулятор частоты)
 
   **Форма вызова [`freqdem_create`](../../docs/core_catalog/bindings/audio.lm2#L8036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_create(input__kf)
+  audio.dsp\liquid_dsp\freqdem_create(input__kf)
   ```
 
   **Реализация C:** [freqdem.proto.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=ru#line-44)
@@ -873,14 +873,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383)
+- [`audio.dsp\freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383)
 
   Демодулируйте сложную входную выборку и получайте в результате действительное значение
 
   **Форма вызова [`freqdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
+  audio.dsp\liquid_dsp\freqdem_demodulate(input__q input__r input__m)
   ```
 
   **Реализация C:** [freqdem.proto.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=ru#line-93)
@@ -893,14 +893,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400)
+- [`audio.dsp\freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400)
 
   Демодулировать блок сэмплов
 
   **Форма вызова [`freqdem_demodulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14400):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
+  audio.dsp\liquid_dsp\freqdem_demodulate_block(input__q input__r input__n input__m)
   ```
 
   **Реализация C:** [freqdem.proto.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=ru#line-110)
@@ -913,14 +913,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593)
+- [`audio.dsp\freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593)
 
   Уничтожить частотный object
 
   **Форма вызова [`freqdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8593):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_destroy(input__q)
+  audio.dsp\liquid_dsp\freqdem_destroy(input__q)
   ```
 
   **Реализация C:** [freqdem.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=ru#line-67)
@@ -933,14 +933,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600)
+- [`audio.dsp\freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600)
 
   Распечатать внутренние данные object freqdem
 
   **Форма вызова [`freqdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_print(input__q)
+  audio.dsp\liquid_dsp\freqdem_print(input__q)
   ```
 
   <a id="worked-capi_8e4d6576c3f7fbd8"></a>
@@ -949,7 +949,7 @@
   Сверим ответ `freqdem_print` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\freqdem_print(_q), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -964,14 +964,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607)
+- [`audio.dsp\freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`freqdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8607):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqdem_reset(input__q)
+  audio.dsp\liquid_dsp\freqdem_reset(input__q)
   ```
 
   **Реализация C:** [freqdem.proto.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqdem.proto.c&lang=ru#line-82)
@@ -984,14 +984,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046)
+- [`audio.dsp\freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046)
 
   Создайте object freqmod с определенным коэффициентом модуляции.
 
   **Форма вызова [`freqmod_create`](../../docs/core_catalog/bindings/audio.lm2#L8046):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_create(input__kf)
+  audio.dsp\liquid_dsp\freqmod_create(input__kf)
   ```
 
   **Реализация C:** [freqmod.proto.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-47)
@@ -1004,14 +1004,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619)
+- [`audio.dsp\freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619)
 
   Уничтожить object freqmod, освободив всю внутреннюю memory.
 
   **Форма вызова [`freqmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8619):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_destroy(input__q)
+  audio.dsp\liquid_dsp\freqmod_destroy(input__q)
   ```
 
   **Реализация C:** [freqmod.proto.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-76)
@@ -1024,14 +1024,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415)
+- [`audio.dsp\freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415)
 
   Модулируйте одиночную выборку, создавая одну выходную выборку в сложной основной полосе частот.
 
   **Форма вызова [`freqmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14415):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
+  audio.dsp\liquid_dsp\freqmod_modulate(input__q input__m input__s)
   ```
 
   **Реализация C:** [freqmod.proto.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-108)
@@ -1044,14 +1044,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432)
+- [`audio.dsp\freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432)
 
   Модулировать блок семплов
 
   **Форма вызова [`freqmod_modulate_block`](../../docs/core_catalog/bindings/audio.lm2#L14432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
+  audio.dsp\liquid_dsp\freqmod_modulate_block(input__q input__m input__n input__s)
   ```
 
   **Реализация C:** [freqmod.proto.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-132)
@@ -1064,14 +1064,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626)
+- [`audio.dsp\freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626)
 
   Распечатать внутренние данные object freqmod на стандартный вывод
 
   **Форма вызова [`freqmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8626):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_print(input__q)
+  audio.dsp\liquid_dsp\freqmod_print(input__q)
   ```
 
   **Реализация C:** [freqmod.proto.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-87)
@@ -1084,14 +1084,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633)
+- [`audio.dsp\freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`freqmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8633):**
 
   ```lm2
-  audio\dsp\liquid_dsp\freqmod_reset(input__q)
+  audio.dsp\liquid_dsp\freqmod_reset(input__q)
   ```
 
   **Реализация C:** [freqmod.proto.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffreqmod.proto.c&lang=ru#line-97)
@@ -1115,14 +1115,14 @@
 | `_header`, `_payload`, `_payload_len` | Байты заголовка, полезные данные и их длина в байтах для кадра. |
 | `_callback`, `_userdata` | Callback приёма кадра и пользовательские данные. |
 
-- [`audio\dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644)
+- [`audio.dsp\fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`fskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8644):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_copy(input__q)
+  audio.dsp\liquid_dsp\fskdem_copy(input__q)
   ```
 
   <details>
@@ -1142,14 +1142,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763)
+- [`audio.dsp\fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763)
 
   создать object fskdem (демодулятор частоты)
 
   **Форма вызова [`fskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25763):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
+  audio.dsp\liquid_dsp\fskdem_create(input__m input__k input__bandwidth)
   ```
 
   <details>
@@ -1169,14 +1169,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445)
+- [`audio.dsp\fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445)
 
   демодулировать символ, предполагая идеальную синхронизацию символа
 
   **Форма вызова [`fskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
+  audio.dsp\liquid_dsp\fskdem_demodulate(input__q input__buf)
   ```
 
   **Реализация C:** [fskdem.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-208)
@@ -1189,14 +1189,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664)
+- [`audio.dsp\fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664)
 
   уничтожить object fskdem
 
   **Форма вызова [`fskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8664):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\fskdem_destroy(input__q)
   ```
 
   **Реализация C:** [fskdem.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-166)
@@ -1209,14 +1209,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654)
+- [`audio.dsp\fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654)
 
   получить ошибку частоты демодулятора
 
   **Форма вызова [`fskdem_get_frequency_error`](../../docs/core_catalog/bindings/audio.lm2#L8654):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
+  audio.dsp\liquid_dsp\fskdem_get_frequency_error(input__q)
   ```
 
   **Реализация C:** [fskdem.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-238)
@@ -1229,14 +1229,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460)
+- [`audio.dsp\fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460)
 
   получить энергию для определенного символа в определенном диапазоне
 
   **Форма вызова [`fskdem_get_symbol_energy`](../../docs/core_catalog/bindings/audio.lm2#L14460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
+  audio.dsp\liquid_dsp\fskdem_get_symbol_energy(input__q input__s input__range)
   ```
 
   **Реализация C:** [fskdem.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-259)
@@ -1249,14 +1249,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670)
+- [`audio.dsp\fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670)
 
   распечатать внутренние данные object fskdem
 
   **Форма вызова [`fskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_print(input__q)
+  audio.dsp\liquid_dsp\fskdem_print(input__q)
   ```
 
   **Реализация C:** [fskdem.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskdem.c&lang=ru#line-180)
@@ -1269,14 +1269,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676)
+- [`audio.dsp\fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`fskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskdem_reset(input__q)
+  audio.dsp\liquid_dsp\fskdem_reset(input__q)
   ```
 
   <details>
@@ -1296,14 +1296,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491)
+- [`audio.dsp\fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491)
 
   Сборка payload для рамы FSK
 
   **Форма вызова [`fskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14491):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
+  audio.dsp\liquid_dsp\fskframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   <details>
@@ -1323,7 +1323,7 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ff1994caa455be)
+- [`audio.dsp\fskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_59ff1994caa455be)
 
   Создать генератор frame M-FSK
 
@@ -1339,14 +1339,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687)
+- [`audio.dsp\fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687)
 
   Уничтожить генератор frame FSK, освободив всю внутреннюю memory.
 
   **Форма вызова [`fskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8687):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\fskframegen_destroy(input__q)
   ```
 
   <details>
@@ -1366,14 +1366,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709)
+- [`audio.dsp\fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709)
 
   Получить длину собранной рамы (количество образцов)
 
   **Форма вызова [`fskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8709):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\fskframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_0401516ed6cbcebc"></a>
@@ -1382,7 +1382,7 @@
   Сравним результат `fskframegen_getframelen` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\fskframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\fskframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1405,14 +1405,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693)
+- [`audio.dsp\fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693)
 
   Распечатайте внутренние данные генератора frame FSK на стандартный вывод
 
   **Форма вызова [`fskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_print(input__q)
+  audio.dsp\liquid_dsp\fskframegen_print(input__q)
   ```
 
   <details>
@@ -1432,14 +1432,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699)
+- [`audio.dsp\fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699)
 
   Сброс генератора frame FSK
 
   **Форма вызова [`fskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_reset(input__q)
+  audio.dsp\liquid_dsp\fskframegen_reset(input__q)
   ```
 
   <details>
@@ -1459,14 +1459,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475)
+- [`audio.dsp\fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475)
 
   Записать блок выборок в output buffer
 
   **Форма вызова [`fskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14475):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\fskframegen_write_samples(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [fskframegen.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframegen.c&lang=ru#line-286)
@@ -1479,14 +1479,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356)
+- [`audio.dsp\fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356)
 
   Создать синхронизатор frame M-FSK.
 
   **Форма вызова [`fskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14356):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\fskframesync_create(input__callback input__userdata)
   ```
 
   <details>
@@ -1506,14 +1506,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720)
+- [`audio.dsp\fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720)
 
   Отключить отладку для object синхронизатора frame.
 
   **Форма вызова [`fskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\fskframesync_debug_disable(input__q)
   ```
 
   **Реализация C:** [fskframesync.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-650)
@@ -1526,14 +1526,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726)
+- [`audio.dsp\fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726)
 
   Включить отладку для object синхронизатора frame
 
   **Форма вызова [`fskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8726):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\fskframesync_debug_enable(input__q)
   ```
 
   **Реализация C:** [fskframesync.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-633)
@@ -1546,14 +1546,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504)
+- [`audio.dsp\fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504)
 
   Экспортировать отладочную информацию для object синхронизатора frame в файл.
 
   **Форма вызова [`fskframesync_debug_export`](../../docs/core_catalog/bindings/audio.lm2#L14504):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
+  audio.dsp\liquid_dsp\fskframesync_debug_export(input__q input__filename)
   ```
 
   **Реализация C:** [fskframesync.c:660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-660)
@@ -1566,14 +1566,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732)
+- [`audio.dsp\fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732)
 
   Уничтожить object синхронизатора frame, освободив всю внутреннюю memory.
 
   **Форма вызова [`fskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\fskframesync_destroy(input__q)
   ```
 
   <details>
@@ -1593,14 +1593,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517)
+- [`audio.dsp\fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517)
 
   Запустите синхронизатор frame на одной входной выборке
 
   **Форма вызова [`fskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14517):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute(input__q input__x)
+  audio.dsp\liquid_dsp\fskframesync_execute(input__q input__x)
   ```
 
   **Реализация C:** [fskframesync.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-298)
@@ -1613,14 +1613,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532)
+- [`audio.dsp\fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532)
 
   Запустите синхронизатор frame на блоке выборок
 
   **Форма вызова [`fskframesync_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L14532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\fskframesync_execute_block(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [fskframesync.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Ffskframesync.c&lang=ru#line-320)
@@ -1633,14 +1633,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738)
+- [`audio.dsp\fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738)
 
   Распечатать синхронизатор frame на стандартный вывод
 
   **Форма вызова [`fskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8738):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_print(input__q)
+  audio.dsp\liquid_dsp\fskframesync_print(input__q)
   ```
 
   <details>
@@ -1660,14 +1660,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744)
+- [`audio.dsp\fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744)
 
   Сброс кадрового синхронизатора FSK
 
   **Форма вызова [`fskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskframesync_reset(input__q)
+  audio.dsp\liquid_dsp\fskframesync_reset(input__q)
   ```
 
   <details>
@@ -1687,14 +1687,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755)
+- [`audio.dsp\fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`fskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_copy(input__q)
+  audio.dsp\liquid_dsp\fskmod_copy(input__q)
   ```
 
   <details>
@@ -1714,14 +1714,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776)
+- [`audio.dsp\fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776)
 
   Создать object fskmod (частотный модулятор)
 
   **Форма вызова [`fskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
+  audio.dsp\liquid_dsp\fskmod_create(input__m input__k input__bandwidth)
   ```
 
   <details>
@@ -1741,14 +1741,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765)
+- [`audio.dsp\fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765)
 
   Уничтожить object fskmod
 
   **Форма вызова [`fskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\fskmod_destroy(input__q)
   ```
 
   <details>
@@ -1768,14 +1768,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547)
+- [`audio.dsp\fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547)
 
   Модулируйте один входной образец в output buffer
 
   **Форма вызова [`fskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
+  audio.dsp\liquid_dsp\fskmod_modulate(input__q input__s input__buf)
   ```
 
   **Реализация C:** [fskmod.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Ffskmod.c&lang=ru#line-133)
@@ -1788,14 +1788,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771)
+- [`audio.dsp\fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771)
 
   Распечатать внутренние данные object fskmod на стандартный вывод
 
   **Форма вызова [`fskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_print(input__q)
+  audio.dsp\liquid_dsp\fskmod_print(input__q)
   ```
 
   <details>
@@ -1815,14 +1815,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777)
+- [`audio.dsp\fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777)
 
   Сбросить внутреннее состояние object
 
   **Форма вызова [`fskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\fskmod_reset(input__q)
+  audio.dsp\liquid_dsp\fskmod_reset(input__q)
   ```
 
   <details>
@@ -1853,14 +1853,14 @@
 | `_header`, `_payload`, `_payload_len`, `_check`, `_fec0`, `_fec1` | Заголовок, полезные байты, их длина, проверка целостности и два уровня FEC. |
 | `_callback`, `_userdata` | Callback принятого кадра и пользовательские данные. |
 
-- [`audio\dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811)
+- [`audio.dsp\gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`gmskdem_copy`](../../docs/core_catalog/bindings/audio.lm2#L8811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_copy(input__q)
+  audio.dsp\liquid_dsp\gmskdem_copy(input__q)
   ```
 
   <details>
@@ -1880,14 +1880,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724)
+- [`audio.dsp\gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724)
 
   создать object gmskdem
 
   **Форма вызова [`gmskdem_create`](../../docs/core_catalog/bindings/audio.lm2#L25724):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskdem_create(input__k input__m input__BT)
   ```
 
   **Реализация C:** [gmskdem.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-69)
@@ -1900,14 +1900,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671)
+- [`audio.dsp\gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671)
 
   демодулировать символ, предполагая идеальную синхронизацию символа. _buf : buffer входной выборки, [размер: _k x 1]
 
   **Форма вызова [`gmskdem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L14671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
+  audio.dsp\liquid_dsp\gmskdem_demodulate(input__q input__y input__sym)
   ```
 
   **Реализация C:** [gmskdem.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-220)
@@ -1920,14 +1920,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821)
+- [`audio.dsp\gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821)
 
   Уничтожить демодулятор, освободив всю внутреннюю memory.
 
   **Форма вызова [`gmskdem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8821):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskdem_destroy(input__q)
   ```
 
   **Реализация C:** [gmskdem.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-148)
@@ -1940,14 +1940,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827)
+- [`audio.dsp\gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827)
 
   Распечатать object демодулятора на стандартный вывод
 
   **Форма вызова [`gmskdem_print`](../../docs/core_catalog/bindings/audio.lm2#L8827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_print(input__q)
+  audio.dsp\liquid_dsp\gmskdem_print(input__q)
   ```
 
   **Реализация C:** [gmskdem.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-173)
@@ -1960,14 +1960,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833)
+- [`audio.dsp\gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833)
 
   Сброс внутреннего состояния object демодулятора
 
   **Форма вызова [`gmskdem_reset`](../../docs/core_catalog/bindings/audio.lm2#L8833):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_reset(input__q)
+  audio.dsp\liquid_dsp\gmskdem_reset(input__q)
   ```
 
   **Реализация C:** [gmskdem.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskdem.c&lang=ru#line-186)
@@ -1980,14 +1980,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656)
+- [`audio.dsp\gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656)
 
   Установите полосу частот выравнивания демодулятора
 
   **Форма вызова [`gmskdem_set_eq_bw`](../../docs/core_catalog/bindings/audio.lm2#L14656):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
+  audio.dsp\liquid_dsp\gmskdem_set_eq_bw(input__q input__bw)
   ```
 
   <details>
@@ -2007,14 +2007,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692)
+- [`audio.dsp\gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692)
 
   собрать раму
 
   **Форма вызова [`gmskframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L14692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\gmskframegen_assemble(input__q input__header input__payload input__payload_len input__check input__fec0 input__fec1)
   ```
 
   **Реализация C:** [gmskframegen.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-262)
@@ -2027,14 +2027,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744)
+- [`audio.dsp\gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744)
 
   собрать frame по умолчанию с payload определенного размера
 
   **Форма вызова [`gmskframegen_assemble_default`](../../docs/core_catalog/bindings/audio.lm2#L14744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
+  audio.dsp\liquid_dsp\gmskframegen_assemble_default(input__q input__payload_len)
   ```
 
   **Реализация C:** [gmskframegen.c:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-313)
@@ -2047,7 +2047,7 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f3abeb49679e027)
+- [`audio.dsp\gmskframegen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_0f3abeb49679e027)
 
   создать генератор frame GMSK по умолчанию (k=2, m=3, BT=0.5)
 
@@ -2063,14 +2063,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737)
+- [`audio.dsp\gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737)
 
   создать генератор frame GMSK с определенными parameter
 
   **Форма вызова [`gmskframegen_create_set`](../../docs/core_catalog/bindings/audio.lm2#L25737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskframegen_create_set(input__k input__m input__BT)
   ```
 
   <details>
@@ -2090,14 +2090,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844)
+- [`audio.dsp\gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844)
 
   уничтожить object gmskframegen
 
   **Форма вызова [`gmskframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8844):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_destroy(input__q)
   ```
 
   **Реализация C:** [gmskframegen.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-157)
@@ -2110,14 +2110,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872)
+- [`audio.dsp\gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872)
 
   получить длину frame (количество выборок)
 
   **Форма вызова [`gmskframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L8872):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_f204da8518f14a33"></a>
@@ -2126,7 +2126,7 @@
   Сравним результат `gmskframegen_getframelen` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\gmskframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\gmskframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2142,14 +2142,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850)
+- [`audio.dsp\gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850)
 
   рама собрана?
 
   **Форма вызова [`gmskframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L8850):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_is_assembled(input__q)
   ```
 
   **Реализация C:** [gmskframegen.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-199)
@@ -2162,14 +2162,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856)
+- [`audio.dsp\gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856)
 
   Распечатать внутренние данные object gmskframegen
 
   **Форма вызова [`gmskframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L8856):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_print(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_print(input__q)
   ```
 
   **Реализация C:** [gmskframegen.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-205)
@@ -2182,14 +2182,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862)
+- [`audio.dsp\gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862)
 
   сбросить object генератора frame
 
   **Форма вызова [`gmskframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L8862):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_reset(input__q)
+  audio.dsp\liquid_dsp\gmskframegen_reset(input__q)
   ```
 
   **Реализация C:** [gmskframegen.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-183)
@@ -2202,12 +2202,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732)
+- [`audio.dsp\gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732)
 
   **Форма вызова [`gmskframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\gmskframegen_set_header_len(input__q input__len)
   ```
 
   **Реализация C:** [gmskframegen.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-229)
@@ -2220,14 +2220,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720)
+- [`audio.dsp\gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720)
 
   напишите образцы собранного каркаса
 
   **Форма вызова [`gmskframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L14720):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\gmskframegen_write(input__q input__buf input__buf_len)
   ```
 
   **Реализация C:** [gmskframegen.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-365)
@@ -2240,14 +2240,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705)
+- [`audio.dsp\gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705)
 
   напишите образцы собранного каркаса
 
   **Форма вызова [`gmskframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L14705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
+  audio.dsp\liquid_dsp\gmskframegen_write_samples(input__q input__buf)
   ```
 
   **Реализация C:** [gmskframegen.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframegen.c&lang=ru#line-384)
@@ -2260,14 +2260,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368)
+- [`audio.dsp\gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368)
 
   создать синхронизатор frame GMSK с parameter по умолчанию (k=2, m=3, BT=0.5)
 
   **Форма вызова [`gmskframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\gmskframesync_create(input__callback input__userdata)
   ```
 
   <details>
@@ -2287,14 +2287,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017)
+- [`audio.dsp\gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017)
 
   создать синхронизатор frame GMSK
 
   **Форма вызова [`gmskframesync_create_set`](../../docs/core_catalog/bindings/audio.lm2#L26017):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
+  audio.dsp\liquid_dsp\gmskframesync_create_set(input__k input__m input__BT input__callback input__userdata)
   ```
 
   **Реализация C:** [gmskframesync.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-147)
@@ -2307,14 +2307,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
+- [`audio.dsp\gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893)
 
   устарел
 
   **Форма вызова [`gmskframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8893):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_debug_disable(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-404)
@@ -2327,14 +2327,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
+- [`audio.dsp\gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899)
 
   method отладки
 
   **Форма вызова [`gmskframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_debug_enable(input__q)
   ```
 
   <details>
@@ -2354,14 +2354,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757)
+- [`audio.dsp\gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757)
 
   устарел
 
   **Форма вызова [`gmskframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14757):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\gmskframesync_debug_print(input__q input__filename)
   ```
 
   **Реализация C:** [gmskframesync.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-410)
@@ -2374,14 +2374,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
+- [`audio.dsp\gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905)
 
   уничтожить object синхронизатора frame, освободив всю внутреннюю memory
 
   **Форма вызова [`gmskframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8905):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_destroy(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-249)
@@ -2394,12 +2394,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771)
+- [`audio.dsp\gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771)
 
   **Форма вызова [`gmskframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14771):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\gmskframesync_execute(input__q input__x input__n)
   ```
 
   **Реализация C:** [gmskframesync.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-365)
@@ -2412,14 +2412,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883)
+- [`audio.dsp\gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883)
 
   получить статистику данных frame
 
   **Форма вызова [`gmskframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8883):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_get_framedatastats(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-392)
@@ -2432,12 +2432,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910)
+- [`audio.dsp\gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910)
 
   **Форма вызова [`gmskframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L8910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_is_frame_open(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-342)
@@ -2450,14 +2450,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916)
+- [`audio.dsp\gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916)
 
   распечатать внутренности object синхронизатора frame
 
   **Форма вызова [`gmskframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L8916):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_print(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_print(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-282)
@@ -2470,14 +2470,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922)
+- [`audio.dsp\gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922)
 
   сбросить object синхронизатора frame
 
   **Форма вызова [`gmskframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L8922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_reset(input__q)
   ```
 
   **Реализация C:** [gmskframesync.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-314)
@@ -2490,14 +2490,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928)
+- [`audio.dsp\gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928)
 
   статистика данных frame
 
   **Форма вызова [`gmskframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\gmskframesync_reset_framedatastats(input__q)
   ```
 
   <details>
@@ -2517,12 +2517,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783)
+- [`audio.dsp\gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783)
 
   **Форма вызова [`gmskframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14783):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\gmskframesync_set_header_len(input__q input__len)
   ```
 
   **Реализация C:** [gmskframesync.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fgmskframesync.c&lang=ru#line-288)
@@ -2535,14 +2535,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939)
+- [`audio.dsp\gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939)
 
   Копировать object рекурсивно, включая все внутренние object и состояние
 
   **Форма вызова [`gmskmod_copy`](../../docs/core_catalog/bindings/audio.lm2#L8939):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_copy(input__q)
+  audio.dsp\liquid_dsp\gmskmod_copy(input__q)
   ```
 
   <details>
@@ -2562,14 +2562,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750)
+- [`audio.dsp\gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750)
 
   Создать object gmskmod
 
   **Форма вызова [`gmskmod_create`](../../docs/core_catalog/bindings/audio.lm2#L25750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
+  audio.dsp\liquid_dsp\gmskmod_create(input__k input__m input__BT)
   ```
 
   <details>
@@ -2589,14 +2589,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949)
+- [`audio.dsp\gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949)
 
   Уничтожить модулятор, освободив всю внутреннюю memory.
 
   **Форма вызова [`gmskmod_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8949):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_destroy(input__q)
+  audio.dsp\liquid_dsp\gmskmod_destroy(input__q)
   ```
 
   **Реализация C:** [gmskmod.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-109)
@@ -2609,14 +2609,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798)
+- [`audio.dsp\gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798)
 
   Модулируйте один семпл в output buffer
 
   **Форма вызова [`gmskmod_modulate`](../../docs/core_catalog/bindings/audio.lm2#L14798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
+  audio.dsp\liquid_dsp\gmskmod_modulate(input__q input__sym input__buf)
   ```
 
   **Реализация C:** [gmskmod.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-143)
@@ -2629,14 +2629,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955)
+- [`audio.dsp\gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955)
 
   Распечатать object модулятора на стандартный вывод
 
   **Форма вызова [`gmskmod_print`](../../docs/core_catalog/bindings/audio.lm2#L8955):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_print(input__q)
+  audio.dsp\liquid_dsp\gmskmod_print(input__q)
   ```
 
   **Реализация C:** [gmskmod.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-122)
@@ -2649,14 +2649,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961)
+- [`audio.dsp\gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961)
 
   Сбросить внутреннее состояние object модулятора
 
   **Форма вызова [`gmskmod_reset`](../../docs/core_catalog/bindings/audio.lm2#L8961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gmskmod_reset(input__q)
+  audio.dsp\liquid_dsp\gmskmod_reset(input__q)
   ```
 
   **Реализация C:** [gmskmod.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fgmskmod.c&lang=ru#line-133)
@@ -2679,12 +2679,12 @@
 | `_s`, `_x`, `_y` | Целочисленный номер символа и комплексный отсчёт: modulate создаёт отсчёт, demodulate восстанавливает номер. |
 | `_soft_bits`, `_x_hat` | Мягкие решения по битам и оценка ближайшей точки созвездия. |
 
-- [`audio\dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825)
+- [`audio.dsp\liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825)
 
   **Форма вызова [`liquid_modem_is_apsk`](../../docs/core_catalog/bindings/audio.lm2#L26825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_apsk(input__ms)
   ```
 
   **Реализация C:** [modem_utilities.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-225)
@@ -2697,12 +2697,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830)
+- [`audio.dsp\liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830)
 
   **Форма вызова [`liquid_modem_is_ask`](../../docs/core_catalog/bindings/audio.lm2#L26830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_ask(input__ms)
   ```
 
   **Реализация C:** [modem_utilities.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-186)
@@ -2715,12 +2715,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835)
+- [`audio.dsp\liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835)
 
   **Форма вызова [`liquid_modem_is_dpsk`](../../docs/core_catalog/bindings/audio.lm2#L26835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_dpsk(input__ms)
   ```
 
   **Реализация C:** [modem_utilities.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-166)
@@ -2733,14 +2733,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841)
+- [`audio.dsp\liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841)
 
   запросить основные type модуляции
 
   **Форма вызова [`liquid_modem_is_psk`](../../docs/core_catalog/bindings/audio.lm2#L26841):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_psk(input__ms)
   ```
 
   <a id="worked-capi_d52bd1f818c3b6eb"></a>
@@ -2749,7 +2749,7 @@
   Сохраним ответ `liquid_modem_is_psk` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := audio\dsp\liquid_dsp\liquid_modem_is_psk(_ms)
+  int: matches := 0, flag := audio.dsp\liquid_dsp\liquid_modem_is_psk(_ms)
   if: flag
       matches += 1
   ```
@@ -2766,12 +2766,12 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846)
+- [`audio.dsp\liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846)
 
   **Форма вызова [`liquid_modem_is_qam`](../../docs/core_catalog/bindings/audio.lm2#L26846):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
+  audio.dsp\liquid_dsp\liquid_modem_is_qam(input__ms)
   ```
 
   **Реализация C:** [modem_utilities.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_utilities.c&lang=ru#line-206)
@@ -2784,7 +2784,7 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_copy`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77bf02802b8b9abe)
+- [`audio.dsp\modem_copy`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_77bf02802b8b9abe)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
@@ -2798,14 +2798,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857)
+- [`audio.dsp\modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857)
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
   **Форма вызова [`modem_create`](../../docs/core_catalog/bindings/audio.lm2#L26857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create(input__scheme)
+  audio.dsp\liquid_dsp\modem_create(input__scheme)
   ```
 
   <details>
@@ -2825,14 +2825,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038)
+- [`audio.dsp\modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038)
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
   **Форма вызова [`modem_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
+  audio.dsp\liquid_dsp\modem_create_arbitrary(input__table input__M)
   ```
 
   **Реализация C:** [modem.shim.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-33)
@@ -2845,14 +2845,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692)
+- [`audio.dsp\modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692)
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал.
 
   **Форма вызова [`modem_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16692):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
+  audio.dsp\liquid_dsp\modem_demodulate(input__q input__x input__s)
   ```
 
   <details>
@@ -2872,14 +2872,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710)
+- [`audio.dsp\modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710)
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
   **Форма вызова [`modem_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
+  audio.dsp\liquid_dsp\modem_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   **Реализация C:** [modem.shim.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-63)
@@ -2892,14 +2892,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700)
+- [`audio.dsp\modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700)
 
   Уничтожить object модема, освободив всю выделенную memory.
 
   **Форма вызова [`modem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_destroy(input__q)
+  audio.dsp\liquid_dsp\modem_destroy(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-39)
@@ -2912,14 +2912,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739)
+- [`audio.dsp\modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739)
 
   Получить количество bit на символ (bit/с) object модема
 
   **Форма вызова [`modem_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_bps(input__q)
+  audio.dsp\liquid_dsp\modem_get_bps(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-51)
@@ -2932,14 +2932,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684)
+- [`audio.dsp\modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684)
 
   Получите величину вектора ошибок демодулятора
 
   **Форма вызова [`modem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26684):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\modem_get_demodulator_evm(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-73)
@@ -2952,14 +2952,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690)
+- [`audio.dsp\modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690)
 
   Получить фазовую ошибку демодулятора
 
   **Форма вызова [`modem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26690):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\modem_get_demodulator_phase_error(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-70)
@@ -2972,14 +2972,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737)
+- [`audio.dsp\modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737)
 
   Получите предполагаемую выборку передачи демодулятора
 
   **Форма вызова [`modem_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
+  audio.dsp\liquid_dsp\modem_get_demodulator_sample(input__q input__x_hat)
   ```
 
   **Реализация C:** [modem.shim.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-67)
@@ -2992,14 +2992,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723)
+- [`audio.dsp\modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723)
 
   Получить схему модуляции модемного object
 
   **Форма вызова [`modem_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_get_scheme(input__q)
+  audio.dsp\liquid_dsp\modem_get_scheme(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-54)
@@ -3012,14 +3012,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752)
+- [`audio.dsp\modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752)
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
   **Форма вызова [`modem_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16752):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\modem_modulate(input__q input__s input__y)
   ```
 
   **Реализация C:** [modem.shim.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-57)
@@ -3032,14 +3032,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706)
+- [`audio.dsp\modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706)
 
   Распечатать статус модема на стандартный вывод
 
   **Форма вызова [`modem_print`](../../docs/core_catalog/bindings/audio.lm2#L26706):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_print(input__q)
+  audio.dsp\liquid_dsp\modem_print(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:42](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-42)
@@ -3052,14 +3052,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723)
+- [`audio.dsp\modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723)
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
   **Форма вызова [`modem_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16723):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_recreate(input__q input__scheme)
+  audio.dsp\liquid_dsp\modem_recreate(input__q input__scheme)
   ```
 
   **Реализация C:** [modem.shim.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-36)
@@ -3072,14 +3072,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713)
+- [`audio.dsp\modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713)
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
   **Форма вызова [`modem_reset`](../../docs/core_catalog/bindings/audio.lm2#L26713):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_reset(input__q)
+  audio.dsp\liquid_dsp\modem_reset(input__q)
   ```
 
   **Реализация C:** [modem.shim.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem.shim.c&lang=ru#line-45)
@@ -3092,14 +3092,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750)
+- [`audio.dsp\modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`modemcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_copy(input__q)
+  audio.dsp\liquid_dsp\modemcf_copy(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-234)
@@ -3112,14 +3112,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868)
+- [`audio.dsp\modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868)
 
   object линейного модулятора/демодулятора (модема) FIXME: необходимо указать pointer модема и modemcf на одну и ту же структуру typedef struct MODEM(_s) * MODEM(); Создайте object цифрового модема с определенной схемой.
 
   **Форма вызова [`modemcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26868):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create(input__scheme)
+  audio.dsp\liquid_dsp\modemcf_create(input__scheme)
   ```
 
   **Реализация C:** [modem_common.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-139)
@@ -3132,14 +3132,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051)
+- [`audio.dsp\modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051)
 
   Создайте object линейного цифрового модема с произвольными точками созвездия, заданными внешней таблицей символов. Точки выборки предоставляются в виде сложных пар float и при необходимости преобразуются внутри страны.
 
   **Форма вызова [`modemcf_create_arbitrary`](../../docs/core_catalog/bindings/audio.lm2#L21051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
+  audio.dsp\liquid_dsp\modemcf_create_arbitrary(input__table input__M)
   ```
 
   **Реализация C:** [modem_arb.proto.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_arb.proto.c&lang=ru#line-28)
@@ -3152,14 +3152,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770)
+- [`audio.dsp\modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770)
 
   Демодулируйте входную выборку и обеспечьте оценку максимального правдоподобия символа, который бы ее сгенерировал.
 
   **Форма вызова [`modemcf_demodulate`](../../docs/core_catalog/bindings/audio.lm2#L16770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
+  audio.dsp\liquid_dsp\modemcf_demodulate(input__q input__x input__s)
   ```
 
   <details>
@@ -3179,14 +3179,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788)
+- [`audio.dsp\modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788)
 
   Демодулируйте входную выборку и предоставьте (приблизительный) логарифмический коэффициент правдоподобия (LLR, мягкие bit) в качестве выходных данных. Подобно method демодуляции с жестким решением, он эффективно вычисляется для большинства type модуляции.
 
   **Форма вызова [`modemcf_demodulate_soft`](../../docs/core_catalog/bindings/audio.lm2#L16788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
+  audio.dsp\liquid_dsp\modemcf_demodulate_soft(input__q input__x input__s input__soft_bits)
   ```
 
   **Реализация C:** [modem_common.proto.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-431)
@@ -3199,14 +3199,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776)
+- [`audio.dsp\modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776)
 
   Уничтожить object модема, освободив всю выделенную memory.
 
   **Форма вызова [`modemcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_destroy(input__q)
+  audio.dsp\liquid_dsp\modemcf_destroy(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-276)
@@ -3219,14 +3219,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815)
+- [`audio.dsp\modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815)
 
   Получить количество bit на символ (bit/с) object модема
 
   **Форма вызова [`modemcf_get_bps`](../../docs/core_catalog/bindings/audio.lm2#L26815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_bps(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_bps(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-373)
@@ -3239,14 +3239,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760)
+- [`audio.dsp\modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760)
 
   Получите величину вектора ошибок демодулятора
 
   **Форма вызова [`modemcf_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L26760):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_evm(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-573)
@@ -3259,14 +3259,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766)
+- [`audio.dsp\modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766)
 
   Получить фазовую ошибку демодулятора
 
   **Форма вызова [`modemcf_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L26766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_phase_error(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-567)
@@ -3279,14 +3279,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815)
+- [`audio.dsp\modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815)
 
   Получите предполагаемую выборку передачи демодулятора
 
   **Форма вызова [`modemcf_get_demodulator_sample`](../../docs/core_catalog/bindings/audio.lm2#L16815):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
+  audio.dsp\liquid_dsp\modemcf_get_demodulator_sample(input__q input__x_hat)
   ```
 
   **Реализация C:** [modem_common.proto.c:559](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-559)
@@ -3299,14 +3299,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799)
+- [`audio.dsp\modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799)
 
   Получить схему модуляции модемного object
 
   **Форма вызова [`modemcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L26799):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\modemcf_get_scheme(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:379](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-379)
@@ -3319,14 +3319,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830)
+- [`audio.dsp\modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830)
 
   Модулируйте входной символ (bit) и генерируйте выходную комплексную выборку
 
   **Форма вызова [`modemcf_modulate`](../../docs/core_catalog/bindings/audio.lm2#L16830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
+  audio.dsp\liquid_dsp\modemcf_modulate(input__q input__s input__y)
   ```
 
   **Реализация C:** [modem_common.proto.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-388)
@@ -3339,14 +3339,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782)
+- [`audio.dsp\modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782)
 
   Распечатать статус модема на стандартный вывод
 
   **Форма вызова [`modemcf_print`](../../docs/core_catalog/bindings/audio.lm2#L26782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_print(input__q)
+  audio.dsp\liquid_dsp\modemcf_print(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-301)
@@ -3359,14 +3359,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801)
+- [`audio.dsp\modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801)
 
   Воссоздать схему модуляции, перераспределяя memory по мере необходимости.
 
   **Форма вызова [`modemcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L16801):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
+  audio.dsp\liquid_dsp\modemcf_recreate(input__q input__scheme)
   ```
 
   **Реализация C:** [modem_common.proto.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-219)
@@ -3379,14 +3379,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789)
+- [`audio.dsp\modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789)
 
   Сброс внутреннего состояния модемного object; обратите внимание, что это актуально только для type модуляции, которые сохраняют внутреннее состояние, таких как LIQUID_MODEM_DPSK4, поскольку большинство type линейной модуляции не имеют состояния.
 
   **Форма вызова [`modemcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26789):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_reset(input__q)
+  audio.dsp\liquid_dsp\modemcf_reset(input__q)
   ```
 
   **Реализация C:** [modem_common.proto.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=ru#line-309)
@@ -3408,14 +3408,14 @@
 | `_k`, `_m`, `_beta`, `_bps`, `_h`, `_type`, `_ftype`, `_cpfsk_type` | Параметры формирования эталона: отсчёты на символ, задержка, roll-off, разрядность и тип модуляции. |
 | `_callback`, `_context` | Callback обнаружения и пользовательские данные. |
 
-- [`audio\dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026)
+- [`audio.dsp\qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026)
 
   создать детектор из последовательности символов CP-FSK  (при условии, что один bit/символ)
 
   **Форма вызова [`qdetector_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L22026):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
+  audio.dsp\liquid_dsp\qdetector_cccf_create_cpfsk(input__sequence input__sequence_len input__bps input__h input__k input__m input__beta input__type)
   ```
 
   **Реализация C:** [qdetector.proto.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqdetector.proto.c&lang=ru#line-228)
@@ -3428,14 +3428,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064)
+- [`audio.dsp\qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064)
 
   создать детектор из последовательности символов GMSK
 
   **Форма вызова [`qdetector_cccf_create_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L22064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
+  audio.dsp\liquid_dsp\qdetector_cccf_create_gmsk(input__sequence input__sequence_len input__k input__m input__beta)
   ```
 
   <a id="worked-capi_dca768f913b14233"></a>
@@ -3448,9 +3448,9 @@
       _sequence :@uchar
       uint: _sequence_len _k _m
       _beta :float
-      return: audio\dsp\liquid_dsp\qdetector_cccf
+      return: audio.dsp\liquid_dsp\qdetector_cccf
       run:
-          return: audio\dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence _sequence_len _k _m _beta)
+          return: audio.dsp\liquid_dsp\qdetector_cccf_create_gmsk(_sequence _sequence_len _k _m _beta)
   ```
 
   При вызове `run` получим значение типа `qdetector_cccf`. Его можно передать следующему методу с таким же типом входа.
@@ -3465,14 +3465,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859)
+- [`audio.dsp\qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859)
 
   создать детектор с последовательностью символов CP-FSK
 
   **Форма вызова [`qdsync_cccf_create_cpfsk`](../../docs/core_catalog/bindings/audio.lm2#L21859):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
+  audio.dsp\liquid_dsp\qdsync_cccf_create_cpfsk(input__seq input__seq_len input__ftype input__bps input__h input__k input__m input__beta input__cpfsk_type input__callback input__context)
   ```
 
   **Реализация C:** [qdsync.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqdsync.proto.c&lang=ru#line-135)
@@ -3495,14 +3495,14 @@
 | `_frame`, `_syms`, `_bits`, `_symbol` | Кодированный кадр, массив символов или биты для выбранного этапа обработки. |
 | `_check`, `_fec0`, `_fec1`, `_ms` | Проверка целостности, внутреннее/внешнее FEC и схема модуляции. |
 
-- [`audio\dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136)
+- [`audio.dsp\qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136)
 
   Настроить object с определенными parameter LIQUID_FEC_GOLAY2412
 
   **Форма вызова [`qpacketmodem_configure`](../../docs/core_catalog/bindings/audio.lm2#L18136):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
+  audio.dsp\liquid_dsp\qpacketmodem_configure(input__q input__payload_len input__check input__fec0 input__fec1 input__ms)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-149)
@@ -3515,14 +3515,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149)
+- [`audio.dsp\qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149)
 
   Копирует объект вместе с его состоянием и вложенными объектами.
 
   **Форма вызова [`qpacketmodem_copy`](../../docs/core_catalog/bindings/audio.lm2#L28149):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_copy(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_copy(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-89)
@@ -3535,7 +3535,7 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
+- [`audio.dsp\qpacketmodem_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_2e419a2780e328a3)
 
   **Форма вызова `qpacketmodem_create`:** Объявление f() в C99 не задаёт требования к argument
 
@@ -3549,14 +3549,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065)
+- [`audio.dsp\qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065)
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел, используя декодирование с жестким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
   **Форма вызова [`qpacketmodem_decode`](../../docs/core_catalog/bindings/audio.lm2#L18065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode(input__q input__frame input__payload)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-308)
@@ -3569,14 +3569,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102)
+- [`audio.dsp\qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102)
 
   декодировать packet из демодулированных bit frame (декодирование с мягким решением)
 
   **Форма вызова [`qpacketmodem_decode_bits`](../../docs/core_catalog/bindings/audio.lm2#L18102):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_bits(input__q input__bits input__payload)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-278)
@@ -3589,14 +3589,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074)
+- [`audio.dsp\qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074)
 
   декодировать packet из модулированных выборок frame, возвращая flag, если CRC прошел с использованием декодирования с мягким решением. _return: flag, указывающий, прошла ли проверка целостности данных
 
   **Форма вызова [`qpacketmodem_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L18074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft(input__q input__frame input__payload)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-345)
@@ -3609,14 +3609,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088)
+- [`audio.dsp\qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088)
 
   Декодируйте весь packet, предполагая, что весь frame был получен. _return: flag, указывающий, прошла ли проверка целостности данных.
 
   **Форма вызова [`qpacketmodem_decode_soft_payload`](../../docs/core_catalog/bindings/audio.lm2#L18088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft_payload(input__q input__payload)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-386)
@@ -3629,14 +3629,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049)
+- [`audio.dsp\qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049)
 
   декодировать символ из модулированных выборок frame, возвращая flag, если все символы получены. _return: flag, указывающий, были ли получены все символы.
 
   **Форма вызова [`qpacketmodem_decode_soft_sym`](../../docs/core_catalog/bindings/audio.lm2#L18049):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_soft_sym(input__q input__symbol)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-377)
@@ -3649,14 +3649,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116)
+- [`audio.dsp\qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116)
 
   декодировать packet из index демодулированных символов frame (декодирование с жестким решением) [размер: frame_len x 1] _return : flag, указывающий, прошла ли проверка целостности данных
 
   **Форма вызова [`qpacketmodem_decode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18116):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
+  audio.dsp\liquid_dsp\qpacketmodem_decode_syms(input__q input__syms input__payload)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-259)
@@ -3669,14 +3669,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175)
+- [`audio.dsp\qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175)
 
   Уничтожить object, освободив всю выделенную memory
 
   **Форма вызова [`qpacketmodem_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_destroy(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_destroy(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-112)
@@ -3689,14 +3689,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020)
+- [`audio.dsp\qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020)
 
   кодировать и модулировать packet в модулированные образцы frame
 
   **Форма вызова [`qpacketmodem_encode`](../../docs/core_catalog/bindings/audio.lm2#L18020):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
+  audio.dsp\liquid_dsp\qpacketmodem_encode(input__q input__payload input__frame)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-290)
@@ -3709,14 +3709,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035)
+- [`audio.dsp\qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035)
 
   кодировать packet в немодулированные index символов frame
 
   **Форма вызова [`qpacketmodem_encode_syms`](../../docs/core_catalog/bindings/audio.lm2#L18035):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
+  audio.dsp\liquid_dsp\qpacketmodem_encode_syms(input__q input__payload input__syms)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-234)
@@ -3729,14 +3729,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197)
+- [`audio.dsp\qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197)
 
   Получите проверку целостности данных, например. LIQUID_CRC_32
 
   **Форма вызова [`qpacketmodem_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L28197):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_crc(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-200)
@@ -3749,14 +3749,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159)
+- [`audio.dsp\qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159)
 
   Получите величину вектора ошибок демодулятора после получения frame
 
   **Форма вызова [`qpacketmodem_get_demodulator_evm`](../../docs/core_catalog/bindings/audio.lm2#L28159):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_demodulator_evm(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-225)
@@ -3769,14 +3769,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165)
+- [`audio.dsp\qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165)
 
   Получить фазовую ошибку демодулятора (мгновенную) [радианы]
 
   **Форма вызова [`qpacketmodem_get_demodulator_phase_error`](../../docs/core_catalog/bindings/audio.lm2#L28165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_demodulator_phase_error(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-220)
@@ -3789,14 +3789,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203)
+- [`audio.dsp\qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203)
 
   Получите внутреннюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
   **Форма вызова [`qpacketmodem_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L28203):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_fec0(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-205)
@@ -3809,14 +3809,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209)
+- [`audio.dsp\qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209)
 
   Получите внешнюю схему прямого исправления ошибок, например. LIQUID_GOLAY_2412
 
   **Форма вызова [`qpacketmodem_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L28209):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_fec1(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-210)
@@ -3829,14 +3829,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215)
+- [`audio.dsp\qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215)
 
   Получить длину закодированного frame в символах
 
   **Форма вызова [`qpacketmodem_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28215):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_frame_len(input__q)
   ```
 
   <a id="worked-capi_3c8337971b91aafc"></a>
@@ -3845,7 +3845,7 @@
   Сравним результат `qpacketmodem_get_frame_len` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
+  measured :uint audio.dsp\liquid_dsp\qpacketmodem_get_frame_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3861,14 +3861,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221)
+- [`audio.dsp\qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221)
 
   Получите схему модуляции, например. LIQUID_MODEM_QPSK
 
   **Форма вызова [`qpacketmodem_get_modscheme`](../../docs/core_catalog/bindings/audio.lm2#L28221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_modscheme(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-215)
@@ -3881,14 +3881,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227)
+- [`audio.dsp\qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227)
 
   Получить длину незакодированной/декодированной payload (в byte)
 
   **Форма вызова [`qpacketmodem_get_payload_len`](../../docs/core_catalog/bindings/audio.lm2#L28227):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_get_payload_len(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-194)
@@ -3901,14 +3901,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181)
+- [`audio.dsp\qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181)
 
   Распечатать статус модема на стандартный вывод
 
   **Форма вызова [`qpacketmodem_print`](../../docs/core_catalog/bindings/audio.lm2#L28181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_print(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_print(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-133)
@@ -3921,14 +3921,14 @@
 
   [По теме: Как modem и error-correcting codes передают сообщение через шумный канал](../read.html?doc=html/reading/modems.ru.md&lang=ru)
 
-- [`audio\dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187)
+- [`audio.dsp\qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187)
 
   Сброс внутреннего состояния модемного object
 
   **Форма вызова [`qpacketmodem_reset`](../../docs/core_catalog/bindings/audio.lm2#L28187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpacketmodem_reset(input__q)
+  audio.dsp\liquid_dsp\qpacketmodem_reset(input__q)
   ```
 
   **Реализация C:** [qpacketmodem.proto.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpacketmodem.proto.c&lang=ru#line-127)

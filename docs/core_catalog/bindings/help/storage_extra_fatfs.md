@@ -9,13 +9,13 @@ A FatFs file contains the three bytes `LMX`. Request four bytes from the start a
 
 ```lm2
 ReadShortFile:
-    file :@fs\fatfs\FIL
+    file :@fs.fatfs\FIL
     buffer :@
-    bytesRead :@fs\fatfs\UINT
-    return: fs\fatfs\FRESULT
+    bytesRead :@fs.fatfs\UINT
+    return: fs.fatfs\FRESULT
     run:
-        capacity :fs\fatfs\UINT 4
-        return: fs\fatfs\f_read(file buffer capacity bytesRead)
+        capacity :fs.fatfs\UINT 4
+        return: fs.fatfs\f_read(file buffer capacity bytesRead)
 ```
 
 Status `FR_OK` (0) means success. The count is 3 because the read reached end of file. Process only those three bytes.
@@ -198,7 +198,7 @@ FRESULT f_chdir ( const TCHAR * path )
 **Call shape [`f_chdir`](../fs.lm2#L1884):**
 
 ```lm2
-fs\fatfs\f_chdir(input_path)
+fs.fatfs\f_chdir(input_path)
 ```
 
 **C implementation:** [ff.c:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4362)
@@ -230,7 +230,7 @@ FRESULT f_chdrive ( const TCHAR * path )
 **Call shape [`f_chdrive`](../fs.lm2#L1890):**
 
 ```lm2
-fs\fatfs\f_chdrive(input_path)
+fs.fatfs\f_chdrive(input_path)
 ```
 
 **C implementation:** [ff.c:4340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4340)
@@ -264,7 +264,7 @@ FRESULT f_chmod ( const TCHAR * path , BYTE attr , BYTE mask )
 **Call shape [`f_chmod`](../fs.lm2#L1712):**
 
 ```lm2
-fs\fatfs\f_chmod(input_path input_attr input_mask)
+fs.fatfs\f_chmod(input_path input_attr input_mask)
 ```
 
 **C implementation:** [ff.c:5390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5390)
@@ -296,7 +296,7 @@ FRESULT f_close ( FIL * fp )
 **Call shape [`f_close`](../fs.lm2#L1840):**
 
 ```lm2
-fs\fatfs\f_close(input_fp)
+fs.fatfs\f_close(input_fp)
 ```
 
 <a id="worked-capi_40d9de916f340e83"></a>
@@ -306,10 +306,10 @@ Collect the inputs of `f_close` in one method description.
 
 ```lm2
 ReadFClose:
-    fp :@fs\fatfs\FIL
-    return: fs\fatfs\FRESULT
+    fp :@fs.fatfs\FIL
+    return: fs.fatfs\FRESULT
     run:
-        return: fs\fatfs\f_close(fp)
+        return: fs.fatfs\f_close(fp)
 ```
 
 Calling `run` yields a `FRESULT` value that another method of the same input type can receive.
@@ -343,7 +343,7 @@ FRESULT f_closedir ( DIR * dp )
 **Call shape [`f_closedir`](../fs.lm2#L1829):**
 
 ```lm2
-fs\fatfs\f_closedir(input_dp)
+fs.fatfs\f_closedir(input_dp)
 ```
 
 **C implementation:** [ff.c:4786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4786)
@@ -377,7 +377,7 @@ FRESULT f_expand ( FIL * fp , FSIZE_t fsz , BYTE opt )
 **Call shape [`f_expand`](../fs.lm2#L1604):**
 
 ```lm2
-fs\fatfs\f_expand(input_fp input_fsz input_opt)
+fs.fatfs\f_expand(input_fp input_fsz input_opt)
 ```
 
 **C implementation:** [ff.c:5731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5731)
@@ -411,7 +411,7 @@ FRESULT f_fdisk ( BYTE pdrv , const LBA_t ptbl [ ] , void * work )
 **Call shape [`f_fdisk`](../fs.lm2#L1473):**
 
 ```lm2
-fs\fatfs\f_fdisk(input_pdrv input_ptbl input_work)
+fs.fatfs\f_fdisk(input_pdrv input_ptbl input_work)
 ```
 
 **C implementation:** [ff.c:6554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6554)
@@ -446,7 +446,7 @@ FRESULT f_findfirst ( DIR * dp , FILINFO * fno , const TCHAR * path , const TCHA
 **Call shape [`f_findfirst`](../fs.lm2#L1548):**
 
 ```lm2
-fs\fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
+fs.fatfs\f_findfirst(input_dp input_fno input_path input_pattern)
 ```
 
 **C implementation:** [ff.c:4880](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4880)
@@ -479,7 +479,7 @@ FRESULT f_findnext ( DIR * dp , FILINFO * fno )
 **Call shape [`f_findnext`](../fs.lm2#L1525):**
 
 ```lm2
-fs\fatfs\f_findnext(input_dp input_fno)
+fs.fatfs\f_findnext(input_dp input_fno)
 ```
 
 **C implementation:** [ff.c:4855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4855)
@@ -514,7 +514,7 @@ FRESULT f_forward ( FIL * fp , UINT ( * func ) ( const BYTE * , UINT ) , UINT bt
 **Call shape [`f_forward`](../fs.lm2#L1638):**
 
 ```lm2
-fs\fatfs\f_forward(input_fp input_func input_btf input_bf)
+fs.fatfs\f_forward(input_fp input_func input_btf input_bf)
 ```
 
 **C implementation:** [ff.c:5827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5827)
@@ -547,7 +547,7 @@ FRESULT f_getcwd ( TCHAR * buff , UINT len )
 **Call shape [`f_getcwd`](../fs.lm2#L1683):**
 
 ```lm2
-fs\fatfs\f_getcwd(input_buff input_len)
+fs.fatfs\f_getcwd(input_buff input_len)
 ```
 
 **C implementation:** [ff.c:4424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4424)
@@ -581,7 +581,7 @@ FRESULT f_getfree ( const TCHAR * path , DWORD * nclst , FATFS * * fatfs )
 **Call shape [`f_getfree`](../fs.lm2#L1727):**
 
 ```lm2
-fs\fatfs\f_getfree(input_path input_nclst input_fatfs)
+fs.fatfs\f_getfree(input_path input_nclst input_fatfs)
 ```
 
 **C implementation:** [ff.c:4944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4944)
@@ -615,7 +615,7 @@ FRESULT f_getlabel ( const TCHAR * path , TCHAR * label , DWORD * vsn )
 **Call shape [`f_getlabel`](../fs.lm2#L1768):**
 
 ```lm2
-fs\fatfs\f_getlabel(input_path input_label input_vsn)
+fs.fatfs\f_getlabel(input_path input_label input_vsn)
 ```
 
 **C implementation:** [ff.c:5507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5507)
@@ -649,7 +649,7 @@ TCHAR * f_gets ( TCHAR * buff , int len , FIL * fp )
 **Call shape [`f_gets`](../fs.lm2#L1698):**
 
 ```lm2
-fs\fatfs\f_gets(input_buff input_len input_fp)
+fs.fatfs\f_gets(input_buff input_len input_fp)
 ```
 
 **C implementation:** [ff.c:6594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6594)
@@ -682,7 +682,7 @@ FRESULT f_lseek ( FIL * fp , FSIZE_t ofs )
 **Call shape [`f_lseek`](../fs.lm2#L1589):**
 
 ```lm2
-fs\fatfs\f_lseek(input_fp input_ofs)
+fs.fatfs\f_lseek(input_fp input_ofs)
 ```
 
 **C implementation:** [ff.c:4560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4560)
@@ -714,7 +714,7 @@ FRESULT f_mkdir ( const TCHAR * path )
 **Call shape [`f_mkdir`](../fs.lm2#L1896):**
 
 ```lm2
-fs\fatfs\f_mkdir(input_path)
+fs.fatfs\f_mkdir(input_path)
 ```
 
 **C implementation:** [ff.c:5181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5181)
@@ -749,7 +749,7 @@ FRESULT f_mkfs ( const TCHAR * path , const MKFS_PARM * opt , void * work , UINT
 **Call shape [`f_mkfs`](../fs.lm2#L1798):**
 
 ```lm2
-fs\fatfs\f_mkfs(input_path input_opt input_work input_len)
+fs.fatfs\f_mkfs(input_path input_opt input_work input_len)
 ```
 
 **C implementation:** [ff.c:6048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6048)
@@ -783,7 +783,7 @@ FRESULT f_mount ( FATFS * fs , const TCHAR * path , BYTE opt )
 **Call shape [`f_mount`](../fs.lm2#L1576):**
 
 ```lm2
-fs\fatfs\f_mount(input_fs input_path input_opt)
+fs.fatfs\f_mount(input_fs input_path input_opt)
 ```
 
 **C implementation:** [ff.c:3744](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3744)
@@ -817,7 +817,7 @@ FRESULT f_open ( FIL * fp , const TCHAR * path , BYTE mode )
 **Call shape [`f_open`](../fs.lm2#L1670):**
 
 ```lm2
-fs\fatfs\f_open(input_fp input_path input_mode)
+fs.fatfs\f_open(input_fp input_path input_mode)
 ```
 
 **C implementation:** [ff.c:3804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-3804)
@@ -850,7 +850,7 @@ FRESULT f_opendir ( DIR * dp , const TCHAR * path )
 **Call shape [`f_opendir`](../fs.lm2#L1561):**
 
 ```lm2
-fs\fatfs\f_opendir(input_dp input_path)
+fs.fatfs\f_opendir(input_dp input_path)
 ```
 
 **C implementation:** [ff.c:4724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4724)
@@ -915,7 +915,7 @@ int f_putc ( TCHAR c , FIL * fp )
 **Call shape [`f_putc`](../fs.lm2#L1499):**
 
 ```lm2
-fs\fatfs\f_putc(input_c input_fp)
+fs.fatfs\f_putc(input_c input_fp)
 ```
 
 **C implementation:** [ff.c:6900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6900)
@@ -948,7 +948,7 @@ int f_puts ( const TCHAR * str , FIL * cp )
 **Call shape [`f_puts`](../fs.lm2#L1740):**
 
 ```lm2
-fs\fatfs\f_puts(input_str input_cp)
+fs.fatfs\f_puts(input_str input_cp)
 ```
 
 **C implementation:** [ff.c:6920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-6920)
@@ -983,7 +983,7 @@ FRESULT f_read ( FIL * fp , void * buff , UINT btr , UINT * br )
 **Call shape [`f_read`](../fs.lm2#L1655):**
 
 ```lm2
-fs\fatfs\f_read(input_fp input_buff input_btr input_br)
+fs.fatfs\f_read(input_fp input_buff input_btr input_br)
 ```
 
 **C implementation:** [ff.c:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4001)
@@ -1016,7 +1016,7 @@ FRESULT f_readdir ( DIR * dp , FILINFO * fno )
 **Call shape [`f_readdir`](../fs.lm2#L1532):**
 
 ```lm2
-fs\fatfs\f_readdir(input_dp input_fno)
+fs.fatfs\f_readdir(input_dp input_fno)
 ```
 
 **C implementation:** [ff.c:4816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4816)
@@ -1049,7 +1049,7 @@ FRESULT f_rename ( const TCHAR * path_old , const TCHAR * path_new )
 **Call shape [`f_rename`](../fs.lm2#L1874):**
 
 ```lm2
-fs\fatfs\f_rename(input_path_old input_path_new)
+fs.fatfs\f_rename(input_path_old input_path_new)
 ```
 
 **C implementation:** [ff.c:5266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5266)
@@ -1081,7 +1081,7 @@ FRESULT f_setcp ( WORD cp )
 **Call shape [`f_setcp`](../fs.lm2#L1426):**
 
 ```lm2
-fs\fatfs\f_setcp(input_cp)
+fs.fatfs\f_setcp(input_cp)
 ```
 
 **C implementation:** [ff.c:7232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-7232)
@@ -1113,7 +1113,7 @@ FRESULT f_setlabel ( const TCHAR * label )
 **Call shape [`f_setlabel`](../fs.lm2#L1863):**
 
 ```lm2
-fs\fatfs\f_setlabel(input_label)
+fs.fatfs\f_setlabel(input_label)
 ```
 
 **C implementation:** [ff.c:5608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5608)
@@ -1146,7 +1146,7 @@ FRESULT f_stat ( const TCHAR * path , FILINFO * fno )
 **Call shape [`f_stat`](../fs.lm2#L1753):**
 
 ```lm2
-fs\fatfs\f_stat(input_path input_fno)
+fs.fatfs\f_stat(input_path input_fno)
 ```
 
 **C implementation:** [ff.c:4907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4907)
@@ -1178,7 +1178,7 @@ FRESULT f_sync ( FIL * fp )
 **Call shape [`f_sync`](../fs.lm2#L1846):**
 
 ```lm2
-fs\fatfs\f_sync(input_fp)
+fs.fatfs\f_sync(input_fp)
 ```
 
 **C implementation:** [ff.c:4223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4223)
@@ -1210,7 +1210,7 @@ FRESULT f_truncate ( FIL * fp )
 **Call shape [`f_truncate`](../fs.lm2#L1852):**
 
 ```lm2
-fs\fatfs\f_truncate(input_fp)
+fs.fatfs\f_truncate(input_fp)
 ```
 
 **C implementation:** [ff.c:5041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5041)
@@ -1242,7 +1242,7 @@ FRESULT f_unlink ( const TCHAR * path )
 **Call shape [`f_unlink`](../fs.lm2#L1902):**
 
 ```lm2
-fs\fatfs\f_unlink(input_path)
+fs.fatfs\f_unlink(input_path)
 ```
 
 **C implementation:** [ff.c:5092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5092)
@@ -1275,7 +1275,7 @@ FRESULT f_utime ( const TCHAR * path , const FILINFO * fno )
 **Call shape [`f_utime`](../fs.lm2#L1781):**
 
 ```lm2
-fs\fatfs\f_utime(input_path input_fno)
+fs.fatfs\f_utime(input_path input_fno)
 ```
 
 **C implementation:** [ff.c:5439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-5439)
@@ -1310,7 +1310,7 @@ FRESULT f_write ( FIL * fp , const void * buff , UINT btw , UINT * bw )
 **Call shape [`f_write`](../fs.lm2#L1621):**
 
 ```lm2
-fs\fatfs\f_write(input_fp input_buff input_btw input_bw)
+fs.fatfs\f_write(input_fp input_buff input_btw input_bw)
 ```
 
 **C implementation:** [ff.c:4102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.c&lang=en#line-4102)
@@ -1332,8 +1332,8 @@ include: "../bindings/extensions/storage_extra_fatfs.lm2"
 FatfsMemoryDisk:
     return: int
     run:
-        filesystem :fs\fatfs\FATFS
-        file :fs\fatfs\FIL
+        filesystem :fs.fatfs\FATFS
+        file :fs.fatfs\FIL
         FatfsNative\FormatOptions: options
         Standard\memset(@options, 0, sizeof(options))
         work :[4096]uint8_t
@@ -1342,16 +1342,16 @@ FatfsMemoryDisk:
         transferred :uint 0
         options\fmt := FatfsNative\FM_FAT() | FatfsNative\FM_SFD()
         FatfsNative\resetMemoryDisk()
-        Standard\assert(fs\f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
-        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
-        Standard\assert(fs\f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(fs.f_mkfs("0:", @options, @work[0], 4096) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_CREATE_ALWAYS() | FatfsNative\FA_WRITE()) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_write(@file, "hello", 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
+        Standard\assert(fs.f_close(@file) = FatfsNative\FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_mount(@filesystem, "0:", 1) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_open(@file, "0:/VALUE.TXT", FatfsNative\FA_READ()) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_read(@file, @output[0], 5, @transferred) = FatfsNative\FR_OK() && transferred = 5)
         Standard\assert(Standard\strcmp(@output[0], "hello") = 0)
-        Standard\assert(fs\f_close(@file) = FatfsNative\FR_OK() && fs\f_mount(0, "0:", 0) = FatfsNative\FR_OK())
+        Standard\assert(fs.f_close(@file) = FatfsNative\FR_OK() && fs.f_mount(0, "0:", 0) = FatfsNative\FR_OK())
         Standard\puts("FAT memory disk VALUE.TXT: hello")
         return: 0
 ```
@@ -1383,7 +1383,7 @@ void * ff_memalloc ( UINT msize )
 **Call shape [`ff_memalloc`](../fs.lm2#L1415):**
 
 ```lm2
-fs\fatfs\ff_memalloc(input_msize)
+fs.fatfs\ff_memalloc(input_msize)
 ```
 
 **C implementation:** [ffsystem.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-17)
@@ -1413,7 +1413,7 @@ void ff_memfree ( void * mblock )
 **Call shape [`ff_memfree`](../fs.lm2#L1818):**
 
 ```lm2
-fs\fatfs\ff_memfree(input_mblock)
+fs.fatfs\ff_memfree(input_mblock)
 ```
 
 **C implementation:** [ffsystem.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-25)
@@ -1445,7 +1445,7 @@ int ff_mutex_create ( int vol )
 **Call shape [`ff_mutex_create`](../fs.lm2#L1437):**
 
 ```lm2
-fs\fatfs\ff_mutex_create(input_vol)
+fs.fatfs\ff_mutex_create(input_vol)
 ```
 
 **C implementation:** [ffsystem.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-79)
@@ -1475,7 +1475,7 @@ void ff_mutex_delete ( int vol )
 **Call shape [`ff_mutex_delete`](../fs.lm2#L1452):**
 
 ```lm2
-fs\fatfs\ff_mutex_delete(input_vol)
+fs.fatfs\ff_mutex_delete(input_vol)
 ```
 
 **C implementation:** [ffsystem.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-120)
@@ -1505,7 +1505,7 @@ void ff_mutex_give ( int vol )
 **Call shape [`ff_mutex_give`](../fs.lm2#L1458):**
 
 ```lm2
-fs\fatfs\ff_mutex_give(input_vol)
+fs.fatfs\ff_mutex_give(input_vol)
 ```
 
 **C implementation:** [ffsystem.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-185)
@@ -1537,7 +1537,7 @@ int ff_mutex_take ( int vol )
 **Call shape [`ff_mutex_take`](../fs.lm2#L1443):**
 
 ```lm2
-fs\fatfs\ff_mutex_take(input_vol)
+fs.fatfs\ff_mutex_take(input_vol)
 ```
 
 **C implementation:** [ffsystem.c:152](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffsystem.c&lang=en#line-152)
@@ -1570,7 +1570,7 @@ WCHAR ff_oem2uni ( WCHAR oem , WORD cp )
 **Call shape [`ff_oem2uni`](../fs.lm2#L1512):**
 
 ```lm2
-fs\fatfs\ff_oem2uni(input_oem input_cp)
+fs.fatfs\ff_oem2uni(input_oem input_cp)
 ```
 
 **C implementation:** [ffunicode.c:10758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10758)
@@ -1603,7 +1603,7 @@ WCHAR ff_uni2oem ( DWORD uni , WORD cp )
 **Call shape [`ff_uni2oem`](../fs.lm2#L1486):**
 
 ```lm2
-fs\fatfs\ff_uni2oem(input_uni input_cp)
+fs.fatfs\ff_uni2oem(input_uni input_cp)
 ```
 
 **C implementation:** [ffunicode.c:10735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10735)
@@ -1635,7 +1635,7 @@ DWORD ff_wtoupper ( DWORD uni )
 **Call shape [`ff_wtoupper`](../fs.lm2#L1404):**
 
 ```lm2
-fs\fatfs\ff_wtoupper(input_uni)
+fs.fatfs\ff_wtoupper(input_uni)
 ```
 
 **C implementation:** [ffunicode.c:10780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fffunicode.c&lang=en#line-10780)
@@ -1665,7 +1665,7 @@ DWORD get_fattime ( void )
 **Call shape [`get_fattime`](../fs.lm2#L1808):**
 
 ```lm2
-fs\fatfs\get_fattime()
+fs.fatfs\get_fattime()
 ```
 
 Source: [ff.h:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-376) · [LMX adapter: fs.lm2:1802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1802) · [ff.h:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffatfs%2Fsource%2Fff.h&lang=en#line-378) · [LMX adapter: fs.lm2:1802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=en#line-1802)

@@ -9,11 +9,11 @@
 
 ```lm2
 LeadingZeros:
-    return: video\h264bsd\u32
+    return: video.h264bsd\u32
     run:
-        word :video\h264bsd\u32 1
-        bitCount :video\h264bsd\u32 8
-        return: video\h264bsd\h264bsdCountLeadingZeros(word bitCount)
+        word :video.h264bsd\u32 1
+        bitCount :video.h264bsd\u32 8
+        return: video.h264bsd\h264bsdCountLeadingZeros(word bitCount)
 ```
 
 До первой единицы расположены семь нулей. Та же единица в четырёхбитном слове дала бы три нуля.
@@ -56,7 +56,7 @@ i32 abs ( i32 a )
 **Форма вызова [`abs`](../video.lm2#L17):**
 
 ```lm2
-video\h264bsd\abs(input_a)
+video.h264bsd\abs(input_a)
 ```
 
 Источник: [h264bsd_util.h:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-178) · [LMX adapter: video.lm2:12](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-12)
@@ -86,7 +86,7 @@ i32 clip ( i32 x , i32 y , i32 z )
 **Форма вызова [`clip`](../video.lm2#L28):**
 
 ```lm2
-video\h264bsd\clip(input_x input_y input_z)
+video.h264bsd\clip(input_x input_y input_z)
 ```
 
 Источник: [h264bsd_util.h:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_util.h&lang=ru#line-179) · [LMX adapter: video.lm2:21](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-21)
@@ -120,7 +120,7 @@ u32 h264bsdActivateParamSets ( storage_t * pStorage , u32 ppsId , u32 isIdr )
 **Форма вызова [`h264bsdActivateParamSets`](../video.lm2#L680):**
 
 ```lm2
-video\h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
+video.h264bsd\h264bsdActivateParamSets(input_pStorage input_ppsId input_isIdr)
 ```
 
 <details>
@@ -197,7 +197,7 @@ u8 * h264bsdAllocateDpbImage ( dpbStorage_t * dpb )
 **Форма вызова [`h264bsdAllocateDpbImage`](../video.lm2#L1452):**
 
 ```lm2
-video\h264bsd\h264bsdAllocateDpbImage(input_dpb)
+video.h264bsd\h264bsdAllocateDpbImage(input_dpb)
 ```
 
 <details>
@@ -244,7 +244,7 @@ u32 h264bsdCheckAccessUnitBoundary ( strmData_t * strm , nalUnit_t * nuNext , st
 **Форма вызова [`h264bsdCheckAccessUnitBoundary`](../video.lm2#L770):**
 
 ```lm2
-video\h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
+video.h264bsd\h264bsdCheckAccessUnitBoundary(input_strm input_nuNext input_storage input_accessUnitBoundaryFlag)
 ```
 
 <details>
@@ -308,7 +308,7 @@ u32 h264bsdCheckDeltaPicOrderCnt ( strmData_t * pStrmData , seqParamSet_t * pSeq
 **Форма вызова [`h264bsdCheckDeltaPicOrderCnt`](../video.lm2#L860):**
 
 ```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
+video.h264bsd\h264bsdCheckDeltaPicOrderCnt(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderPresentFlag input_deltaPicOrderCnt)
 ```
 
 <details>
@@ -364,7 +364,7 @@ u32 h264bsdCheckDeltaPicOrderCntBottom ( strmData_t * pStrmData , seqParamSet_t 
 **Форма вызова [`h264bsdCheckDeltaPicOrderCntBottom`](../video.lm2#L819):**
 
 ```lm2
-video\h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
+video.h264bsd\h264bsdCheckDeltaPicOrderCntBottom(input_pStrmData input_pSeqParamSet input_nalUnitType input_deltaPicOrderCntBottom)
 ```
 
 <details>
@@ -418,7 +418,7 @@ u32 h264bsdCheckFrameNum ( strmData_t * pStrmData , u32 maxFrameNum , u32 * fram
 **Форма вызова [`h264bsdCheckFrameNum`](../video.lm2#L1079):**
 
 ```lm2
-video\h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
+video.h264bsd\h264bsdCheckFrameNum(input_pStrmData input_maxFrameNum input_frameNum)
 ```
 
 <details>
@@ -471,7 +471,7 @@ u32 h264bsdCheckGapsInFrameNum ( dpbStorage_t * dpb , u32 frameNum , u32 isRefPi
 **Форма вызова [`h264bsdCheckGapsInFrameNum`](../video.lm2#L134):**
 
 ```lm2
-video\h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
+video.h264bsd\h264bsdCheckGapsInFrameNum(input_dpb input_frameNum input_isRefPic input_gapsAllowed)
 ```
 
 <details>
@@ -524,7 +524,7 @@ u32 h264bsdCheckIdrPicId ( strmData_t * pStrmData , u32 maxFrameNum , nalUnitTyp
 **Форма вызова [`h264bsdCheckIdrPicId`](../video.lm2#L1062):**
 
 ```lm2
-video\h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
+video.h264bsd\h264bsdCheckIdrPicId(input_pStrmData input_maxFrameNum input_nalUnitType input_idrPicId)
 ```
 
 <details>
@@ -578,7 +578,7 @@ u32 h264bsdCheckPicOrderCntLsb ( strmData_t * pStrmData , seqParamSet_t * pSeqPa
 **Форма вызова [`h264bsdCheckPicOrderCntLsb`](../video.lm2#L838):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
+video.h264bsd\h264bsdCheckPicOrderCntLsb(input_pStrmData input_pSeqParamSet input_nalUnitType input_picOrderCntLsb)
 ```
 
 <details>
@@ -630,7 +630,7 @@ u32 h264bsdCheckPpsId ( strmData_t * pStrmData , u32 * ppsId )
 **Форма вызова [`h264bsdCheckPpsId`](../video.lm2#L955):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
+video.h264bsd\h264bsdCheckPpsId(input_pStrmData input_ppsId)
 ```
 
 <details>
@@ -682,7 +682,7 @@ u32 h264bsdCheckPriorPicsFlag ( u32 * noOutputOfPriorPicsFlag , const strmData_t
 **Форма вызова [`h264bsdCheckPriorPicsFlag`](../video.lm2#L1099):**
 
 ```lm2
-video\h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
+video.h264bsd\h264bsdCheckPriorPicsFlag(input_noOutputOfPriorPicsFlag input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType)
 ```
 
 **Реализация C:** [h264bsd_slice_header.c:1400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_slice_header.c&lang=ru#line-1400)
@@ -720,7 +720,7 @@ u32 h264bsdCheckRedundantPicCnt ( strmData_t * pStrmData , seqParamSet_t * pSeqP
 **Форма вызова [`h264bsdCheckRedundantPicCnt`](../video.lm2#L881):**
 
 ```lm2
-video\h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
+video.h264bsd\h264bsdCheckRedundantPicCnt(input_pStrmData input_pSeqParamSet input_pPicParamSet input_nalUnitType input_redundantPicCnt)
 ```
 
 <details>
@@ -773,7 +773,7 @@ u32 h264bsdCheckValidParamSets ( storage_t * pStorage )
 **Форма вызова [`h264bsdCheckValidParamSets`](../video.lm2#L1513):**
 
 ```lm2
-video\h264bsd\h264bsdCheckValidParamSets(input_pStorage)
+video.h264bsd\h264bsdCheckValidParamSets(input_pStorage)
 ```
 
 <details>
@@ -817,7 +817,7 @@ u32 h264bsdClearMbLayer ( macroblockLayer_t * pMbLayer , u32 size )
 **Форма вызова [`h264bsdClearMbLayer`](../video.lm2#L283):**
 
 ```lm2
-video\h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
+video.h264bsd\h264bsdClearMbLayer(input_pMbLayer input_size)
 ```
 
 Источник: [h264bsd_macroblock_layer.h:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_macroblock_layer.h&lang=ru#line-208) · [LMX adapter: video.lm2:276](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=ru#line-276)
@@ -848,7 +848,7 @@ u32 h264bsdCompareSeqParamSets ( seqParamSet_t * pSps1 , seqParamSet_t * pSps2 )
 **Форма вызова [`h264bsdCompareSeqParamSets`](../video.lm2#L1500):**
 
 ```lm2
-video\h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
+video.h264bsd\h264bsdCompareSeqParamSets(input_pSps1 input_pSps2)
 ```
 
 <details>
@@ -899,7 +899,7 @@ void h264bsdComputeSliceGroupMap ( storage_t * pStorage , u32 sliceGroupChangeCy
 **Форма вызова [`h264bsdComputeSliceGroupMap`](../video.lm2#L662):**
 
 ```lm2
-video\h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
+video.h264bsd\h264bsdComputeSliceGroupMap(input_pStorage input_sliceGroupChangeCycle)
 ```
 
 <details>
@@ -951,7 +951,7 @@ u32 h264bsdConceal ( storage_t * pStorage , image_t * currImage , u32 sliceType 
 **Форма вызова [`h264bsdConceal`](../video.lm2#L487):**
 
 ```lm2
-video\h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
+video.h264bsd\h264bsdConceal(input_pStorage input_currImage input_sliceType)
 ```
 
 <details>
@@ -1021,7 +1021,7 @@ void h264bsdConvertToBGRA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 **Форма вызова [`h264bsdConvertToBGRA`](../video.lm2#L1407):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
+video.h264bsd\h264bsdConvertToBGRA(input_width input_height input_data input_pOutput)
 ```
 
 <details>
@@ -1077,7 +1077,7 @@ void h264bsdConvertToRGBA ( u32 width , u32 height , u8 * data , u32 * pOutput )
 **Форма вызова [`h264bsdConvertToRGBA`](../video.lm2#L1417):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
+video.h264bsd\h264bsdConvertToRGBA(input_width input_height input_data input_pOutput)
 ```
 
 <details>
@@ -1133,7 +1133,7 @@ void h264bsdConvertToYCbCrA ( u32 width , u32 height , u8 * data , u32 * pOutput
 **Форма вызова [`h264bsdConvertToYCbCrA`](../video.lm2#L1427):**
 
 ```lm2
-video\h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
+video.h264bsd\h264bsdConvertToYCbCrA(input_width input_height input_data input_pOutput)
 ```
 
 <details>
@@ -1188,7 +1188,7 @@ u32 h264bsdCountLeadingZeros ( u32 value , u32 length )
 **Форма вызова [`h264bsdCountLeadingZeros`](../video.lm2#L1723):**
 
 ```lm2
-video\h264bsd\h264bsdCountLeadingZeros(input_value input_length)
+video.h264bsd\h264bsdCountLeadingZeros(input_value input_length)
 ```
 
 <details>
@@ -1241,7 +1241,7 @@ void h264bsdCroppingParams ( storage_t * pStorage , u32 * croppingFlag , u32 * l
 **Форма вызова [`h264bsdCroppingParams`](../video.lm2#L602):**
 
 ```lm2
-video\h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
+video.h264bsd\h264bsdCroppingParams(input_pStorage input_croppingFlag input_left input_width input_top input_height)
 ```
 
 <details>
@@ -1295,7 +1295,7 @@ u32 h264bsdDecode ( storage_t * pStorage , u8 * byteStrm , u32 len , u32 picId ,
 **Форма вызова [`h264bsdDecode`](../video.lm2#L624):**
 
 ```lm2
-video\h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
+video.h264bsd\h264bsdDecode(input_pStorage input_byteStrm input_len input_picId input_readBytes)
 ```
 
 <details>
@@ -1349,7 +1349,7 @@ u32 h264bsdDecodeExpGolombMapped ( strmData_t * pStrmData , u32 * value , u32 is
 **Форма вызова [`h264bsdDecodeExpGolombMapped`](../video.lm2#L1003):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
+video.h264bsd\h264bsdDecodeExpGolombMapped(input_pStrmData input_value input_isIntra)
 ```
 
 <details>
@@ -1400,7 +1400,7 @@ u32 h264bsdDecodeExpGolombSigned ( strmData_t * pStrmData , i32 * value )
 **Форма вызова [`h264bsdDecodeExpGolombSigned`](../video.lm2#L695):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
+video.h264bsd\h264bsdDecodeExpGolombSigned(input_pStrmData input_value)
 ```
 
 <details>
@@ -1456,7 +1456,7 @@ u32 h264bsdDecodeExpGolombTruncated ( strmData_t * pStrmData , u32 * value , u32
 **Форма вызова [`h264bsdDecodeExpGolombTruncated`](../video.lm2#L987):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
+video.h264bsd\h264bsdDecodeExpGolombTruncated(input_pStrmData input_value input_greaterThanOne)
 ```
 
 <details>
@@ -1513,7 +1513,7 @@ u32 h264bsdDecodeExpGolombUnsigned ( strmData_t * pStrmData , u32 * value )
 **Форма вызова [`h264bsdDecodeExpGolombUnsigned`](../video.lm2#L969):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
+video.h264bsd\h264bsdDecodeExpGolombUnsigned(input_pStrmData input_value)
 ```
 
 <details>
@@ -1559,7 +1559,7 @@ MoreSystemsH264Golomb:
     return: int
     run:
         bytes :[]uchar [0xa6]
-        stream :video\h264bsd\strmData_t
+        stream :video.h264bsd\strmData_t
         stream\pStrmBuffStart := @bytes[0]
         stream\pStrmCurrPos := @bytes[0]
         stream\bitPosInWord := 0
@@ -1569,11 +1569,11 @@ MoreSystemsH264Golomb:
             value := 99
             expected := 0
         while: expected < 3
-            Standard\assert(video\h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
+            Standard\assert(video.h264bsd\h264bsdDecodeExpGolombUnsigned(@stream @value) = H264bsdNative\HANTRO_OK())
             Standard\assert(value = expected)
             expected += 1
         Standard\assert(stream\strmBuffReadBits = 7)
-        Standard\assert(video\h264bsd\h264bsdGetBits(@stream 1) = 0)
+        Standard\assert(video.h264bsd\h264bsdGetBits(@stream 1) = 0)
         Standard\assert(stream\strmBuffReadBits = 8)
         Standard\puts("Exp-Golomb values = 0, 1, 2; bits = 7")
         return: 0
@@ -1615,7 +1615,7 @@ u32 h264bsdDecodeMacroblock ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer ,
 **Форма вызова [`h264bsdDecodeMacroblock`](../video.lm2#L350):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
+video.h264bsd\h264bsdDecodeMacroblock(input_pMb input_pMbLayer input_currImage input_dpb input_qpY input_mbNum input_constrainedIntraPredFlag input_data)
 ```
 
 <details>
@@ -1670,7 +1670,7 @@ u32 h264bsdDecodeMacroblockLayer ( strmData_t * pStrmData , macroblockLayer_t * 
 **Форма вызова [`h264bsdDecodeMacroblockLayer`](../video.lm2#L736):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
+video.h264bsd\h264bsdDecodeMacroblockLayer(input_pStrmData input_pMbLayer input_pMb input_sliceType input_numRefIdxActive)
 ```
 
 <details>
@@ -1721,7 +1721,7 @@ u32 h264bsdDecodeNalUnit ( strmData_t * pStrmData , nalUnit_t * pNalUnit )
 **Форма вызова [`h264bsdDecodeNalUnit`](../video.lm2#L751):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
+video.h264bsd\h264bsdDecodeNalUnit(input_pStrmData input_pNalUnit)
 ```
 
 <details>
@@ -1774,7 +1774,7 @@ i32 h264bsdDecodePicOrderCnt ( pocStorage_t * poc , seqParamSet_t * sps , sliceH
 **Форма вызова [`h264bsdDecodePicOrderCnt`](../video.lm2#L471):**
 
 ```lm2
-video\h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
+video.h264bsd\h264bsdDecodePicOrderCnt(input_poc input_sps input_sliceHeader input_pNalUnit)
 ```
 
 <details>
@@ -1827,7 +1827,7 @@ u32 h264bsdDecodePicParamSet ( strmData_t * pStrmData , picParamSet_t * pPicPara
 **Форма вызова [`h264bsdDecodePicParamSet`](../video.lm2#L785):**
 
 ```lm2
-video\h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
+video.h264bsd\h264bsdDecodePicParamSet(input_pStrmData input_pPicParamSet)
 ```
 
 <details>
@@ -1888,7 +1888,7 @@ HANTRO_NOK            end stream или ошибкой в stream)
 **Форма вызова [`h264bsdDecodeResidualBlockCavlc`](../video.lm2#L715):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
+video.h264bsd\h264bsdDecodeResidualBlockCavlc(input_pStrmData input_coeffLevel input_nc input_maxNumCoeff)
 ```
 
 <details>
@@ -1939,7 +1939,7 @@ u32 h264bsdDecodeSeiMessage ( strmData_t * pStrmData , seqParamSet_t * pSeqParam
 **Форма вызова [`h264bsdDecodeSeiMessage`](../video.lm2#L899):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
+video.h264bsd\h264bsdDecodeSeiMessage(input_pStrmData input_pSeqParamSet input_pSeiMessage input_numSliceGroups)
 ```
 
 <details>
@@ -1990,7 +1990,7 @@ u32 h264bsdDecodeSeqParamSet ( strmData_t * pStrmData , seqParamSet_t * pSeqPara
 **Форма вызова [`h264bsdDecodeSeqParamSet`](../video.lm2#L800):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
+video.h264bsd\h264bsdDecodeSeqParamSet(input_pStrmData input_pSeqParamSet)
 ```
 
 <details>
@@ -2045,7 +2045,7 @@ u32 h264bsdDecodeSliceData ( strmData_t * pStrmData , storage_t * pStorage , ima
 **Форма вызова [`h264bsdDecodeSliceData`](../video.lm2#L940):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
+video.h264bsd\h264bsdDecodeSliceData(input_pStrmData input_pStorage input_currImage input_pSliceHeader)
 ```
 
 <details>
@@ -2099,7 +2099,7 @@ void h264bsdDecodeSliceGroupMap ( u32 * map , picParamSet_t * pps , u32 sliceGro
 **Форма вызова [`h264bsdDecodeSliceGroupMap`](../video.lm2#L1116):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
+video.h264bsd\h264bsdDecodeSliceGroupMap(input_map input_pps input_sliceGroupChangeCycle input_picWidth input_picHeight)
 ```
 
 <details>
@@ -2154,7 +2154,7 @@ u32 h264bsdDecodeSliceHeader ( strmData_t * pStrmData , sliceHeader_t * pSliceHe
 **Форма вызова [`h264bsdDecodeSliceHeader`](../video.lm2#L920):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
+video.h264bsd\h264bsdDecodeSliceHeader(input_pStrmData input_pSliceHeader input_pSeqParamSet input_pPicParamSet input_pNalUnit)
 ```
 
 <details>
@@ -2205,7 +2205,7 @@ u32 h264bsdDecodeVuiParameters ( strmData_t * pStrmData , vuiParameters_t * pVui
 **Форма вызова [`h264bsdDecodeVuiParameters`](../video.lm2#L1019):**
 
 ```lm2
-video\h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
+video.h264bsd\h264bsdDecodeVuiParameters(input_pStrmData input_pVuiParameters)
 ```
 
 <details>
@@ -2255,7 +2255,7 @@ dpbOutPicture_t * h264bsdDpbOutputPicture ( dpbStorage_t * dpb )
 **Форма вызова [`h264bsdDpbOutputPicture`](../video.lm2#L1440):**
 
 ```lm2
-video\h264bsd\h264bsdDpbOutputPicture(input_dpb)
+video.h264bsd\h264bsdDpbOutputPicture(input_dpb)
 ```
 
 <details>
@@ -2302,7 +2302,7 @@ u32 h264bsdExtractNalUnit ( u8 * pByteStream , u32 len , strmData_t * pStrmData 
 **Форма вызова [`h264bsdExtractNalUnit`](../video.lm2#L1391):**
 
 ```lm2
-video\h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
+video.h264bsd\h264bsdExtractNalUnit(input_pByteStream input_len input_pStrmData input_readBytes)
 ```
 
 <details>
@@ -2358,7 +2358,7 @@ void h264bsdFillBlock ( u8 * ref , u8 * fill , i32 x0 , i32 y0 , u32 width , u32
 **Форма вызова [`h264bsdFillBlock`](../video.lm2#L1271):**
 
 ```lm2
-video\h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
+video.h264bsd\h264bsdFillBlock(input_ref input_fill input_x0 input_y0 input_width input_height input_blockWidth input_blockHeight input_fillScanLength)
 ```
 
 <details>
@@ -2408,7 +2408,7 @@ void h264bsdFillRow7 ( u8 * ref , u8 * fill , i32 left , i32 center , i32 right 
 **Форма вызова [`h264bsdFillRow7`](../video.lm2#L1168):**
 
 ```lm2
-video\h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
+video.h264bsd\h264bsdFillRow7(input_ref input_fill input_left input_center input_right)
 ```
 
 <details>
@@ -2453,7 +2453,7 @@ void h264bsdFilterPicture ( image_t * image , mbStorage_t * mb )
 **Форма вызова [`h264bsdFilterPicture`](../video.lm2#L213):**
 
 ```lm2
-video\h264bsd\h264bsdFilterPicture(input_image input_mb)
+video.h264bsd\h264bsdFilterPicture(input_image input_mb)
 ```
 
 **Реализация C — варианты исходников:** [h264bsd_deblocking.c:575](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-575) · [h264bsd_deblocking.c:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_deblocking.c&lang=ru#line-1775)
@@ -2488,7 +2488,7 @@ u32 h264bsdFlushBits ( strmData_t * pStrmData , u32 numBits )
 **Форма вызова [`h264bsdFlushBits`](../video.lm2#L1034):**
 
 ```lm2
-video\h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
+video.h264bsd\h264bsdFlushBits(input_pStrmData input_numBits)
 ```
 
 <details>
@@ -2534,7 +2534,7 @@ void h264bsdFlushBuffer ( storage_t * pStorage )
 **Форма вызова [`h264bsdFlushBuffer`](../video.lm2#L1580):**
 
 ```lm2
-video\h264bsd\h264bsdFlushBuffer(input_pStorage)
+video.h264bsd\h264bsdFlushBuffer(input_pStorage)
 ```
 
 <details>
@@ -2579,7 +2579,7 @@ void h264bsdFlushDpb ( dpbStorage_t * dpb )
 **Форма вызова [`h264bsdFlushDpb`](../video.lm2#L1461):**
 
 ```lm2
-video\h264bsd\h264bsdFlushDpb(input_dpb)
+video.h264bsd\h264bsdFlushDpb(input_dpb)
 ```
 
 <details>
@@ -2623,7 +2623,7 @@ void h264bsdFree ( storage_t * pStorage )
 **Форма вызова [`h264bsdFree`](../video.lm2#L1587):**
 
 ```lm2
-video\h264bsd\h264bsdFree(input_pStorage)
+video.h264bsd\h264bsdFree(input_pStorage)
 ```
 
 <details>
@@ -2669,7 +2669,7 @@ void h264bsdFreeDpb ( dpbStorage_t * dpb )
 **Форма вызова [`h264bsdFreeDpb`](../video.lm2#L1467):**
 
 ```lm2
-video\h264bsd\h264bsdFreeDpb(input_dpb)
+video.h264bsd\h264bsdFreeDpb(input_dpb)
 ```
 
 <details>
@@ -2716,7 +2716,7 @@ u32 h264bsdGetBits ( strmData_t * pStrmData , u32 numBits )
 **Форма вызова [`h264bsdGetBits`](../video.lm2#L1043):**
 
 ```lm2
-video\h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
+video.h264bsd\h264bsdGetBits(input_pStrmData input_numBits)
 ```
 
 <details>
@@ -2767,7 +2767,7 @@ mbStorage_t * h264bsdGetNeighbourMb ( mbStorage_t * pMb , neighbourMb_e neighbou
 **Форма вызова [`h264bsdGetNeighbourMb`](../video.lm2#L298):**
 
 ```lm2
-video\h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
+video.h264bsd\h264bsdGetNeighbourMb(input_pMb input_neighbour)
 ```
 
 <details>
@@ -2816,7 +2816,7 @@ void h264bsdGetNeighbourPels ( image_t * image , u8 * above , u8 * left , u32 mb
 **Форма вызова [`h264bsdGetNeighbourPels`](../video.lm2#L241):**
 
 ```lm2
-video\h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
+video.h264bsd\h264bsdGetNeighbourPels(input_image input_above input_left input_mbNum)
 ```
 
 <details>
@@ -2863,7 +2863,7 @@ u8 * h264bsdGetRefPicData ( dpbStorage_t * dpb , u32 index )
 **Форма вызова [`h264bsdGetRefPicData`](../video.lm2#L116):**
 
 ```lm2
-video\h264bsd\h264bsdGetRefPicData(input_dpb input_index)
+video.h264bsd\h264bsdGetRefPicData(input_dpb input_index)
 ```
 
 <details>
@@ -2908,7 +2908,7 @@ u32 h264bsdInit ( storage_t * pStorage , u32 noOutputReordering )
 **Форма вызова [`h264bsdInit`](../video.lm2#L650):**
 
 ```lm2
-video\h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
+video.h264bsd\h264bsdInit(input_pStorage input_noOutputReordering)
 ```
 
 <details>
@@ -2963,7 +2963,7 @@ u32 h264bsdInitDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 n
 **Форма вызова [`h264bsdInitDpb`](../video.lm2#L153):**
 
 ```lm2
-video\h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+video.h264bsd\h264bsdInitDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
 ```
 
 <details>
@@ -3015,7 +3015,7 @@ void h264bsdInitMbNeighbours ( mbStorage_t * pMbStorage , u32 picWidth , u32 pic
 **Форма вызова [`h264bsdInitMbNeighbours`](../video.lm2#L453):**
 
 ```lm2
-video\h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
+video.h264bsd\h264bsdInitMbNeighbours(input_pMbStorage input_picWidth input_picSizeInMbs)
 ```
 
 <details>
@@ -3064,7 +3064,7 @@ void h264bsdInitRefPicList ( dpbStorage_t * dpb )
 **Форма вызова [`h264bsdInitRefPicList`](../video.lm2#L1474):**
 
 ```lm2
-video\h264bsd\h264bsdInitRefPicList(input_dpb)
+video.h264bsd\h264bsdInitRefPicList(input_dpb)
 ```
 
 <details>
@@ -3113,7 +3113,7 @@ void h264bsdInitStorage ( storage_t * pStorage )
 **Форма вызова [`h264bsdInitStorage`](../video.lm2#L1594):**
 
 ```lm2
-video\h264bsd\h264bsdInitStorage(input_pStorage)
+video.h264bsd\h264bsdInitStorage(input_pStorage)
 ```
 
 <details>
@@ -3167,7 +3167,7 @@ u32 h264bsdInterPrediction ( mbStorage_t * pMb , macroblockLayer_t * pMbLayer , 
 **Форма вызова [`h264bsdInterPrediction`](../video.lm2#L322):**
 
 ```lm2
-video\h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
+video.h264bsd\h264bsdInterPrediction(input_pMb input_pMbLayer input_dpb input_mbNum input_image input_data)
 ```
 
 <details>
@@ -3222,7 +3222,7 @@ void h264bsdInterpolateChromaHor ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 **Форма вызова [`h264bsdInterpolateChromaHor`](../video.lm2#L1233):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
+video.h264bsd\h264bsdInterpolateChromaHor(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 <details>
@@ -3278,7 +3278,7 @@ void h264bsdInterpolateChromaHorVer ( u8 * ref , u8 * predPartChroma , i32 x0 , 
 **Форма вызова [`h264bsdInterpolateChromaHorVer`](../video.lm2#L1372):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
+video.h264bsd\h264bsdInterpolateChromaHorVer(input_ref input_predPartChroma input_x0 input_y0 input_width input_height input_xFrac input_yFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 <details>
@@ -3328,7 +3328,7 @@ void h264bsdInterpolateChromaVer ( u8 * pRef , u8 * predPartChroma , i32 x0 , i3
 **Форма вызова [`h264bsdInterpolateChromaVer`](../video.lm2#L1252):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
+video.h264bsd\h264bsdInterpolateChromaVer(input_pRef input_predPartChroma input_x0 input_y0 input_width input_height input_yFrac input_chromaPartWidth input_chromaPartHeight)
 ```
 
 <details>
@@ -3378,7 +3378,7 @@ void h264bsdInterpolateHorHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 **Форма вызова [`h264bsdInterpolateHorHalf`](../video.lm2#L1187):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+video.h264bsd\h264bsdInterpolateHorHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 <details>
@@ -3426,7 +3426,7 @@ void h264bsdInterpolateHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 **Форма вызова [`h264bsdInterpolateHorQuarter`](../video.lm2#L1289):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+video.h264bsd\h264bsdInterpolateHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
 ```
 
 **Реализация C:** [h264bsd_reconstruct.c:865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-865)
@@ -3462,7 +3462,7 @@ void h264bsdInterpolateHorVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 **Форма вызова [`h264bsdInterpolateHorVerQuarter`](../video.lm2#L1320):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
+video.h264bsd\h264bsdInterpolateHorVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horVerOffset)
 ```
 
 **Реализация C:** [h264bsd_reconstruct.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1003)
@@ -3499,7 +3499,7 @@ void h264bsdInterpolateMidHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 **Форма вызова [`h264bsdInterpolateMidHalf`](../video.lm2#L1200):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+video.h264bsd\h264bsdInterpolateMidHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 <details>
@@ -3548,7 +3548,7 @@ void h264bsdInterpolateMidHorQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 **Форма вызова [`h264bsdInterpolateMidHorQuarter`](../video.lm2#L1302):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
+video.h264bsd\h264bsdInterpolateMidHorQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_horOffset)
 ```
 
 **Реализация C:** [h264bsd_reconstruct.c:1599](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1599)
@@ -3584,7 +3584,7 @@ void h264bsdInterpolateMidVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u3
 **Форма вызова [`h264bsdInterpolateMidVerQuarter`](../video.lm2#L1338):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+video.h264bsd\h264bsdInterpolateMidVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
 ```
 
 **Реализация C:** [h264bsd_reconstruct.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-1395)
@@ -3621,7 +3621,7 @@ void h264bsdInterpolateVerHalf ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 widt
 **Форма вызова [`h264bsdInterpolateVerHalf`](../video.lm2#L1213):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
+video.h264bsd\h264bsdInterpolateVerHalf(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight)
 ```
 
 <details>
@@ -3669,7 +3669,7 @@ void h264bsdInterpolateVerQuarter ( u8 * ref , u8 * mb , i32 x0 , i32 y0 , u32 w
 **Форма вызова [`h264bsdInterpolateVerQuarter`](../video.lm2#L1351):**
 
 ```lm2
-video\h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
+video.h264bsd\h264bsdInterpolateVerQuarter(input_ref input_mb input_x0 input_y0 input_width input_height input_partWidth input_partHeight input_verOffset)
 ```
 
 **Реализация C:** [h264bsd_reconstruct.c:608](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh264bsd%2Fsrc%2Fh264bsd_reconstruct.c&lang=ru#line-608)
@@ -3706,7 +3706,7 @@ u32 h264bsdIntra16x16Prediction ( mbStorage_t * pMb , u8 * data , i32 residual [
 **Форма вызова [`h264bsdIntra16x16Prediction`](../video.lm2#L395):**
 
 ```lm2
-video\h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
+video.h264bsd\h264bsdIntra16x16Prediction(input_pMb input_data input_residual input_above input_left input_constrainedIntraPred)
 ```
 
 <details>
@@ -3755,7 +3755,7 @@ u32 h264bsdIntra4x4Prediction ( mbStorage_t * pMb , u8 * data , macroblockLayer_
 **Форма вызова [`h264bsdIntra4x4Prediction`](../video.lm2#L439):**
 
 ```lm2
-video\h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
+video.h264bsd\h264bsdIntra4x4Prediction(input_pMb input_data input_mbLayer input_above input_left input_constrainedIntraPred)
 ```
 
 <details>
@@ -3805,7 +3805,7 @@ u32 h264bsdIntraChromaPrediction ( mbStorage_t * pMb , u8 * data , i32 residual 
 **Форма вызова [`h264bsdIntraChromaPrediction`](../video.lm2#L417):**
 
 ```lm2
-video\h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
+video.h264bsd\h264bsdIntraChromaPrediction(input_pMb input_data input_residual input_above input_left input_predMode input_constrainedIntraPred)
 ```
 
 <details>
@@ -3856,7 +3856,7 @@ u32 h264bsdIntraPrediction ( mbStorage_t * pMb , macroblockLayer_t * mbLayer , i
 **Форма вызова [`h264bsdIntraPrediction`](../video.lm2#L374):**
 
 ```lm2
-video\h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
+video.h264bsd\h264bsdIntraPrediction(input_pMb input_mbLayer input_image input_mbNum input_constrainedIntraPred input_data)
 ```
 
 <details>
@@ -3906,7 +3906,7 @@ u32 h264bsdIsByteAligned ( strmData_t * )
 **Форма вызова [`h264bsdIsByteAligned`](../video.lm2#L1621):**
 
 ```lm2
-video\h264bsd\h264bsdIsByteAligned(input_arg1)
+video.h264bsd\h264bsdIsByteAligned(input_arg1)
 ```
 
 <details>
@@ -3956,7 +3956,7 @@ u32 h264bsdIsEndOfPicture ( storage_t * pStorage )
 **Форма вызова [`h264bsdIsEndOfPicture`](../video.lm2#L1521):**
 
 ```lm2
-video\h264bsd\h264bsdIsEndOfPicture(input_pStorage)
+video.h264bsd\h264bsdIsEndOfPicture(input_pStorage)
 ```
 
 <details>
@@ -4009,7 +4009,7 @@ u32 h264bsdIsNeighbourAvailable ( mbStorage_t * pMb , mbStorage_t * pNeighbour )
 **Форма вызова [`h264bsdIsNeighbourAvailable`](../video.lm2#L1488):**
 
 ```lm2
-video\h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
+video.h264bsd\h264bsdIsNeighbourAvailable(input_pMb input_pNeighbour)
 ```
 
 <details>
@@ -4059,7 +4059,7 @@ u32 h264bsdIsStartOfPicture ( storage_t * pStorage )
 **Форма вызова [`h264bsdIsStartOfPicture`](../video.lm2#L1529):**
 
 ```lm2
-video\h264bsd\h264bsdIsStartOfPicture(input_pStorage)
+video.h264bsd\h264bsdIsStartOfPicture(input_pStorage)
 ```
 
 <details>
@@ -4116,7 +4116,7 @@ u32 h264bsdMarkDecRefPic ( dpbStorage_t * dpb , decRefPicMarking_t * mark , imag
 **Форма вызова [`h264bsdMarkDecRefPic`](../video.lm2#L82):**
 
 ```lm2
-video\h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
+video.h264bsd\h264bsdMarkDecRefPic(input_dpb input_mark input_image input_frameNum input_picOrderCnt input_isIdr input_picId input_numErrMbs)
 ```
 
 <details>
@@ -4165,7 +4165,7 @@ void h264bsdMarkSliceCorrupted ( storage_t * pStorage , u32 firstMbInSlice )
 **Форма вызова [`h264bsdMarkSliceCorrupted`](../video.lm2#L637):**
 
 ```lm2
-video\h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
+video.h264bsd\h264bsdMarkSliceCorrupted(input_pStorage input_firstMbInSlice)
 ```
 
 <details>
@@ -4213,7 +4213,7 @@ u32 h264bsdMatrixCoefficients ( storage_t * pStorage )
 **Форма вызова [`h264bsdMatrixCoefficients`](../video.lm2#L1535):**
 
 ```lm2
-video\h264bsd\h264bsdMatrixCoefficients(input_pStorage)
+video.h264bsd\h264bsdMatrixCoefficients(input_pStorage)
 ```
 
 <details>
@@ -4263,7 +4263,7 @@ mbPartPredMode_e h264bsdMbPartPredMode ( mbType_e mbType )
 **Форма вызова [`h264bsdMbPartPredMode`](../video.lm2#L39):**
 
 ```lm2
-video\h264bsd\h264bsdMbPartPredMode(input_mbType)
+video.h264bsd\h264bsdMbPartPredMode(input_mbType)
 ```
 
 <details>
@@ -4309,7 +4309,7 @@ u32 h264bsdMoreRbspData ( strmData_t * strmData )
 **Форма вызова [`h264bsdMoreRbspData`](../video.lm2#L1644):**
 
 ```lm2
-video\h264bsd\h264bsdMoreRbspData(input_strmData)
+video.h264bsd\h264bsdMoreRbspData(input_strmData)
 ```
 
 <details>
@@ -4361,7 +4361,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockA ( u32 blockIndex )
 **Форма вызова [`h264bsdNeighbour4x4BlockA`](../video.lm2#L1686):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
+video.h264bsd\h264bsdNeighbour4x4BlockA(input_blockIndex)
 ```
 
 <details>
@@ -4410,7 +4410,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockB ( u32 blockIndex )
 **Форма вызова [`h264bsdNeighbour4x4BlockB`](../video.lm2#L1694):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
+video.h264bsd\h264bsdNeighbour4x4BlockB(input_blockIndex)
 ```
 
 <details>
@@ -4459,7 +4459,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockC ( u32 blockIndex )
 **Форма вызова [`h264bsdNeighbour4x4BlockC`](../video.lm2#L1702):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
+video.h264bsd\h264bsdNeighbour4x4BlockC(input_blockIndex)
 ```
 
 <details>
@@ -4508,7 +4508,7 @@ const neighbour_t * h264bsdNeighbour4x4BlockD ( u32 blockIndex )
 **Форма вызова [`h264bsdNeighbour4x4BlockD`](../video.lm2#L1710):**
 
 ```lm2
-video\h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
+video.h264bsd\h264bsdNeighbour4x4BlockD(input_blockIndex)
 ```
 
 <details>
@@ -4559,7 +4559,7 @@ u32 h264bsdNextMbAddress ( u32 * pSliceGroupMap , u32 picSizeInMbs , u32 currMbA
 **Форма вызова [`h264bsdNextMbAddress`](../video.lm2#L1132):**
 
 ```lm2
-video\h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
+video.h264bsd\h264bsdNextMbAddress(input_pSliceGroupMap input_picSizeInMbs input_currMbAddr)
 ```
 
 <details>
@@ -4612,7 +4612,7 @@ u8 * h264bsdNextOutputPicture ( storage_t * pStorage , u32 * picId , u32 * isIdr
 **Форма вызова [`h264bsdNextOutputPicture`](../video.lm2#L585):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+video.h264bsd\h264bsdNextOutputPicture(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 <details>
@@ -4665,7 +4665,7 @@ u32 * h264bsdNextOutputPictureBGRA ( storage_t * pStorage , u32 * picId , u32 * 
 **Форма вызова [`h264bsdNextOutputPictureBGRA`](../video.lm2#L547):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+video.h264bsd\h264bsdNextOutputPictureBGRA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 <details>
@@ -4719,7 +4719,7 @@ u32 * h264bsdNextOutputPictureRGBA ( storage_t * pStorage , u32 * picId , u32 * 
 **Форма вызова [`h264bsdNextOutputPictureRGBA`](../video.lm2#L558):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+video.h264bsd\h264bsdNextOutputPictureRGBA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 <details>
@@ -4773,7 +4773,7 @@ u32 * h264bsdNextOutputPictureYCbCrA ( storage_t * pStorage , u32 * picId , u32 
 **Форма вызова [`h264bsdNextOutputPictureYCbCrA`](../video.lm2#L569):**
 
 ```lm2
-video\h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
+video.h264bsd\h264bsdNextOutputPictureYCbCrA(input_pStorage input_picId input_isIdrPic input_numErrMbs)
 ```
 
 <details>
@@ -4822,7 +4822,7 @@ u32 h264bsdNumMbPart ( mbType_e mbType )
 **Форма вызова [`h264bsdNumMbPart`](../video.lm2#L49):**
 
 ```lm2
-video\h264bsd\h264bsdNumMbPart(input_mbType)
+video.h264bsd\h264bsdNumMbPart(input_mbType)
 ```
 
 <a id="worked-capi_8c122af9a1d95035"></a>
@@ -4832,10 +4832,10 @@ video\h264bsd\h264bsdNumMbPart(input_mbType)
 
 ```lm2
 ReadH264bsdNumMbPart:
-    mbType :video\h264bsd\mbType_e
-    return: video\h264bsd\u32
+    mbType :video.h264bsd\mbType_e
+    return: video.h264bsd\u32
     run:
-        return: video\h264bsd\h264bsdNumMbPart(mbType)
+        return: video.h264bsd\h264bsdNumMbPart(mbType)
 ```
 
 При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
@@ -4881,7 +4881,7 @@ u32 h264bsdNumSubMbPart ( subMbType_e subMbType )
 **Форма вызова [`h264bsdNumSubMbPart`](../video.lm2#L1673):**
 
 ```lm2
-video\h264bsd\h264bsdNumSubMbPart(input_subMbType)
+video.h264bsd\h264bsdNumSubMbPart(input_subMbType)
 ```
 
 <details>
@@ -4927,7 +4927,7 @@ u32 h264bsdPicHeight ( storage_t * pStorage )
 **Форма вызова [`h264bsdPicHeight`](../video.lm2#L1543):**
 
 ```lm2
-video\h264bsd\h264bsdPicHeight(input_pStorage)
+video.h264bsd\h264bsdPicHeight(input_pStorage)
 ```
 
 <details>
@@ -4977,7 +4977,7 @@ u32 h264bsdPicWidth ( storage_t * pStorage )
 **Форма вызова [`h264bsdPicWidth`](../video.lm2#L1551):**
 
 ```lm2
-video\h264bsd\h264bsdPicWidth(input_pStorage)
+video.h264bsd\h264bsdPicWidth(input_pStorage)
 ```
 
 <a id="worked-capi_6d5be7998ad2af01"></a>
@@ -4987,10 +4987,10 @@ video\h264bsd\h264bsdPicWidth(input_pStorage)
 
 ```lm2
 ReadH264bsdPicWidth:
-    pStorage :@video\h264bsd\storage_t
-    return: video\h264bsd\u32
+    pStorage :@video.h264bsd\storage_t
+    return: video.h264bsd\u32
     run:
-        return: video\h264bsd\h264bsdPicWidth(pStorage)
+        return: video.h264bsd\h264bsdPicWidth(pStorage)
 ```
 
 При вызове `run` получим значение типа `u32`. Его можно передать следующему методу с таким же типом входа.
@@ -5040,7 +5040,7 @@ u32 h264bsdPredModeIntra16x16 ( mbType_e mbType )
 **Форма вызова [`h264bsdPredModeIntra16x16`](../video.lm2#L55):**
 
 ```lm2
-video\h264bsd\h264bsdPredModeIntra16x16(input_mbType)
+video.h264bsd\h264bsdPredModeIntra16x16(input_mbType)
 ```
 
 <details>
@@ -5090,7 +5090,7 @@ void h264bsdPredictSamples ( u8 * data , mv_t * mv , image_t * refPic , u32 xA ,
 **Форма вызова [`h264bsdPredictSamples`](../video.lm2#L1153):**
 
 ```lm2
-video\h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
+video.h264bsd\h264bsdPredictSamples(input_data input_mv input_refPic input_xA input_yA input_partX input_partY input_partWidth input_partHeight)
 ```
 
 <details>
@@ -5144,7 +5144,7 @@ u32 h264bsdProcessBlock ( i32 * data , u32 qp , u32 skip , u32 coeffMap )
 **Форма вызова [`h264bsdProcessBlock`](../video.lm2#L202):**
 
 ```lm2
-video\h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
+video.h264bsd\h264bsdProcessBlock(input_data input_qp input_skip input_coeffMap)
 ```
 
 <details>
@@ -5193,7 +5193,7 @@ void h264bsdProcessChromaDc ( i32 * data , u32 qp )
 **Форма вызова [`h264bsdProcessChromaDc`](../video.lm2#L177):**
 
 ```lm2
-video\h264bsd\h264bsdProcessChromaDc(input_data input_qp)
+video.h264bsd\h264bsdProcessChromaDc(input_data input_qp)
 ```
 
 <details>
@@ -5242,7 +5242,7 @@ void h264bsdProcessLumaDc ( i32 * data , u32 qp )
 **Форма вызова [`h264bsdProcessLumaDc`](../video.lm2#L185):**
 
 ```lm2
-video\h264bsd\h264bsdProcessLumaDc(input_data input_qp)
+video.h264bsd\h264bsdProcessLumaDc(input_data input_qp)
 ```
 
 <details>
@@ -5290,7 +5290,7 @@ u32 h264bsdProfile ( storage_t * pStorage )
 **Форма вызова [`h264bsdProfile`](../video.lm2#L1557):**
 
 ```lm2
-video\h264bsd\h264bsdProfile(input_pStorage)
+video.h264bsd\h264bsdProfile(input_pStorage)
 ```
 
 <details>
@@ -5342,7 +5342,7 @@ u32 h264bsdRbspTrailingBits ( strmData_t * strmData )
 **Форма вызова [`h264bsdRbspTrailingBits`](../video.lm2#L1652):**
 
 ```lm2
-video\h264bsd\h264bsdRbspTrailingBits(input_strmData)
+video.h264bsd\h264bsdRbspTrailingBits(input_strmData)
 ```
 
 <details>
@@ -5396,7 +5396,7 @@ u32 h264bsdReorderRefPicList ( dpbStorage_t * dpb , refPicListReordering_t * ord
 **Форма вызова [`h264bsdReorderRefPicList`](../video.lm2#L101):**
 
 ```lm2
-video\h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
+video.h264bsd\h264bsdReorderRefPicList(input_dpb input_order input_currFrameNum input_numRefIdxActive)
 ```
 
 <details>
@@ -5449,7 +5449,7 @@ u32 h264bsdResetDpb ( dpbStorage_t * dpb , u32 picSizeInMbs , u32 dpbSize , u32 
 **Форма вызова [`h264bsdResetDpb`](../video.lm2#L164):**
 
 ```lm2
-video\h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
+video.h264bsd\h264bsdResetDpb(input_dpb input_picSizeInMbs input_dpbSize input_numRefFrames input_maxFrameNum input_noReordering)
 ```
 
 <details>
@@ -5494,7 +5494,7 @@ void h264bsdResetStorage ( storage_t * pStorage )
 **Форма вызова [`h264bsdResetStorage`](../video.lm2#L1601):**
 
 ```lm2
-video\h264bsd\h264bsdResetStorage(input_pStorage)
+video.h264bsd\h264bsdResetStorage(input_pStorage)
 ```
 
 <details>
@@ -5542,7 +5542,7 @@ void h264bsdSampleAspectRatio ( storage_t * pStorage , u32 * sarWidth , u32 * sa
 **Форма вызова [`h264bsdSampleAspectRatio`](../video.lm2#L530):**
 
 ```lm2
-video\h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
+video.h264bsd\h264bsdSampleAspectRatio(input_pStorage input_sarWidth input_sarHeight)
 ```
 
 <details>
@@ -5592,7 +5592,7 @@ void h264bsdSetCurrImageMbPointers ( image_t * image , u32 mbNum )
 **Форма вызова [`h264bsdSetCurrImageMbPointers`](../video.lm2#L254):**
 
 ```lm2
-video\h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
+video.h264bsd\h264bsdSetCurrImageMbPointers(input_image input_mbNum)
 ```
 
 <details>
@@ -5642,7 +5642,7 @@ u32 h264bsdShowBits32 ( strmData_t * pStrmData )
 **Форма вызова [`h264bsdShowBits32`](../video.lm2#L1632):**
 
 ```lm2
-video\h264bsd\h264bsdShowBits32(input_pStrmData)
+video.h264bsd\h264bsdShowBits32(input_pStrmData)
 ```
 
 <details>
@@ -5691,7 +5691,7 @@ void h264bsdShutdown ( storage_t * pStorage )
 **Форма вызова [`h264bsdShutdown`](../video.lm2#L1608):**
 
 ```lm2
-video\h264bsd\h264bsdShutdown(input_pStorage)
+video.h264bsd\h264bsdShutdown(input_pStorage)
 ```
 
 <details>
@@ -5739,7 +5739,7 @@ u32 h264bsdStorePicParamSet ( storage_t * pStorage , picParamSet_t * pPicParamSe
 **Форма вызова [`h264bsdStorePicParamSet`](../video.lm2#L502):**
 
 ```lm2
-video\h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
+video.h264bsd\h264bsdStorePicParamSet(input_pStorage input_pPicParamSet)
 ```
 
 <details>
@@ -5790,7 +5790,7 @@ u32 h264bsdStoreSeqParamSet ( storage_t * pStorage , seqParamSet_t * pSeqParamSe
 **Форма вызова [`h264bsdStoreSeqParamSet`](../video.lm2#L517):**
 
 ```lm2
-video\h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
+video.h264bsd\h264bsdStoreSeqParamSet(input_pStorage input_pSeqParamSet)
 ```
 
 <details>
@@ -5838,7 +5838,7 @@ subMbPartMode_e h264bsdSubMbPartMode ( subMbType_e subMbType )
 **Форма вызова [`h264bsdSubMbPartMode`](../video.lm2#L1663):**
 
 ```lm2
-video\h264bsd\h264bsdSubMbPartMode(input_subMbType)
+video.h264bsd\h264bsdSubMbPartMode(input_subMbType)
 ```
 
 <details>
@@ -5882,7 +5882,7 @@ u32 h264bsdValidParamSets ( storage_t * pStorage )
 **Форма вызова [`h264bsdValidParamSets`](../video.lm2#L1563):**
 
 ```lm2
-video\h264bsd\h264bsdValidParamSets(input_pStorage)
+video.h264bsd\h264bsdValidParamSets(input_pStorage)
 ```
 
 <details>
@@ -5936,7 +5936,7 @@ u32 h264bsdVideoRange ( storage_t * pStorage )
 **Форма вызова [`h264bsdVideoRange`](../video.lm2#L1571):**
 
 ```lm2
-video\h264bsd\h264bsdVideoRange(input_pStorage)
+video.h264bsd\h264bsdVideoRange(input_pStorage)
 ```
 
 <details>
@@ -5982,7 +5982,7 @@ void h264bsdWriteMacroblock ( image_t * image , u8 * data )
 **Форма вызова [`h264bsdWriteMacroblock`](../video.lm2#L226):**
 
 ```lm2
-video\h264bsd\h264bsdWriteMacroblock(input_image input_data)
+video.h264bsd\h264bsdWriteMacroblock(input_image input_data)
 ```
 
 <details>
@@ -6033,7 +6033,7 @@ void h264bsdWriteOutputBlocks ( image_t * image , u32 mbNum , u8 * data , i32 re
 **Форма вызова [`h264bsdWriteOutputBlocks`](../video.lm2#L271):**
 
 ```lm2
-video\h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
+video.h264bsd\h264bsdWriteOutputBlocks(input_image input_mbNum input_data input_residual)
 ```
 
 <details>

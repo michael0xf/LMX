@@ -31,7 +31,7 @@
 | `callback`, `userdata` | Callback обработки потока и передаваемые ему пользовательские данные. |
 | `chmap`, `count`, `gain` | `chmap` задаёт соответствие каналов, `count` — число записей карты; `gain` — линейное усиление потока. |
 
-- [`audio\AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
+- [`audio.AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство.
 
@@ -40,7 +40,7 @@
   **Форма вызова [`SDL_AudioDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L57454):**
 
   ```lm2
-  audio\sdl\AudioDevicePaused(input_devid)
+  audio.sdl\AudioDevicePaused(input_devid)
   ```
 
   <details>
@@ -69,7 +69,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
+- [`audio.AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053)
 
   Используйте эту function, чтобы узнать, приостановлено ли аудиоустройство, связанное с stream.
 
@@ -78,7 +78,7 @@
   **Форма вызова [`SDL_AudioStreamDevicePaused`](../../docs/core_catalog/bindings/audio.lm2#L58053):**
 
   ```lm2
-  audio\sdl\AudioStreamDevicePaused(input_stream)
+  audio.sdl\AudioStreamDevicePaused(input_stream)
   ```
 
   <details>
@@ -105,7 +105,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
+- [`audio.BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587)
 
   Привяжите один audio stream к аудиоустройству.
 
@@ -114,7 +114,7 @@
   **Форма вызова [`SDL_BindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L57587):**
 
   ```lm2
-  audio\sdl\BindAudioStream(input_devid input_stream)
+  audio.sdl\BindAudioStream(input_devid input_stream)
   ```
 
   <details>
@@ -142,7 +142,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
+- [`audio.BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603)
 
   Привяжите список audio stream к аудиоустройству.
 
@@ -151,7 +151,7 @@
   **Форма вызова [`SDL_BindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57603):**
 
   ```lm2
-  audio\sdl\BindAudioStreams(input_devid input_streams input_num_streams)
+  audio.sdl\BindAudioStreams(input_devid input_streams input_num_streams)
   ```
 
   <details>
@@ -185,7 +185,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
+- [`audio.ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060)
 
   Очистите все ожидающие данные в stream.
 
@@ -194,7 +194,7 @@
   **Форма вызова [`SDL_ClearAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58060):**
 
   ```lm2
-  audio\sdl\ClearAudioStream(input_stream)
+  audio.sdl\ClearAudioStream(input_stream)
   ```
 
   <details>
@@ -223,14 +223,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
+- [`audio.CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491)
 
   Закройте ранее открытое аудиоустройство.
 
   **Форма вызова [`SDL_CloseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57491):**
 
   ```lm2
-  audio\sdl\CloseAudioDevice(input_devid)
+  audio.sdl\CloseAudioDevice(input_devid)
   ```
 
   <details>
@@ -258,7 +258,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
+- [`audio.CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124)
 
   Создайте новый audio stream.
 
@@ -267,7 +267,7 @@
   **Форма вызова [`SDL_CreateAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58124):**
 
   ```lm2
-  audio\sdl\CreateAudioStream(input_src_spec input_dst_spec)
+  audio.sdl\CreateAudioStream(input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -299,14 +299,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
+- [`audio.DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105)
 
   Освободите audio stream.
 
   **Форма вызова [`SDL_DestroyAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58105):**
 
   ```lm2
-  audio\sdl\DestroyAudioStream(input_stream)
+  audio.sdl\DestroyAudioStream(input_stream)
   ```
 
   <details>
@@ -334,7 +334,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
+- [`audio.FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068)
 
   Сообщите stream, что вы закончили отправку данных, и все, что находится в буфере, должно быть преобразовано/повторно преобразовано и немедленно сделано доступным.
 
@@ -343,7 +343,7 @@
   **Форма вызова [`SDL_FlushAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58068):**
 
   ```lm2
-  audio\sdl\FlushAudioStream(input_stream)
+  audio.sdl\FlushAudioStream(input_stream)
   ```
 
   <details>
@@ -369,7 +369,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
+- [`audio.GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655)
 
   Получите текущую карту каналов аудиоустройства.
 
@@ -378,7 +378,7 @@
   **Форма вызова [`SDL_GetAudioDeviceChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57655):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceChannelMap(input_devid input_count)
+  audio.sdl\GetAudioDeviceChannelMap(input_devid input_count)
   ```
 
   <details>
@@ -406,7 +406,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
+- [`audio.GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573)
 
   Получите текущий аудиоформат определенного аудиоустройства.
 
@@ -415,7 +415,7 @@
   **Форма вызова [`SDL_GetAudioDeviceFormat`](../../docs/core_catalog/bindings/audio.lm2#L57573):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
+  audio.sdl\GetAudioDeviceFormat(input_devid input_spec input_sample_frames)
   ```
 
   <details>
@@ -447,7 +447,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
+- [`audio.GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443)
 
   Получите усиление аудиоустройства.
 
@@ -456,7 +456,7 @@
   **Форма вызова [`SDL_GetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57443):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceGain(input_devid)
+  audio.sdl\GetAudioDeviceGain(input_devid)
   ```
 
   <details>
@@ -486,7 +486,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
+- [`audio.GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432)
 
   Получите удобочитаемое имя конкретного аудиоустройства.
 
@@ -495,7 +495,7 @@
   **Форма вызова [`SDL_GetAudioDeviceName`](../../docs/core_catalog/bindings/audio.lm2#L57432):**
 
   ```lm2
-  audio\sdl\GetAudioDeviceName(input_devid)
+  audio.sdl\GetAudioDeviceName(input_devid)
   ```
 
   <details>
@@ -523,7 +523,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
+- [`audio.GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035)
 
   Получите количество доступных преобразованных/повторно преобразованных byte.
 
@@ -532,7 +532,7 @@
   **Форма вызова [`SDL_GetAudioStreamAvailable`](../../docs/core_catalog/bindings/audio.lm2#L58035):**
 
   ```lm2
-  audio\sdl\GetAudioStreamAvailable(input_stream)
+  audio.sdl\GetAudioStreamAvailable(input_stream)
   ```
 
   <details>
@@ -563,7 +563,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
+- [`audio.GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854)
 
   Получите преобразованные/повторно дискретизированные данные из stream.
 
@@ -572,7 +572,7 @@
   **Форма вызова [`SDL_GetAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57854):**
 
   ```lm2
-  audio\sdl\GetAudioStreamData(input_stream input_buf input_len)
+  audio.sdl\GetAudioStreamData(input_stream input_buf input_len)
   ```
 
   <details>
@@ -602,7 +602,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
+- [`audio.GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994)
 
   Запросить audio stream для привязанного к нему в данный момент устройства.
 
@@ -611,7 +611,7 @@
   **Форма вызова [`SDL_GetAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L57994):**
 
   ```lm2
-  audio\sdl\GetAudioStreamDevice(input_stream)
+  audio.sdl\GetAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -640,7 +640,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
+- [`audio.GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838)
 
   Запросите текущий format audio stream.
 
@@ -649,7 +649,7 @@
   **Форма вызова [`SDL_GetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57838):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
+  audio.sdl\GetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -673,7 +673,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
+- [`audio.GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016)
 
   Получите соотношение частот audio stream.
 
@@ -682,7 +682,7 @@
   **Форма вызова [`SDL_GetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L58016):**
 
   ```lm2
-  audio\sdl\GetAudioStreamFrequencyRatio(input_stream)
+  audio.sdl\GetAudioStreamFrequencyRatio(input_stream)
   ```
 
   <details>
@@ -706,7 +706,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
+- [`audio.GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023)
 
   Получите усиление audio stream.
 
@@ -715,7 +715,7 @@
   **Форма вызова [`SDL_GetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L58023):**
 
   ```lm2
-  audio\sdl\GetAudioStreamGain(input_stream)
+  audio.sdl\GetAudioStreamGain(input_stream)
   ```
 
   <details>
@@ -743,7 +743,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
+- [`audio.GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884)
 
   Получите текущую карту входных каналов audio stream.
 
@@ -752,7 +752,7 @@
   **Форма вызова [`SDL_GetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57884):**
 
   ```lm2
-  audio\sdl\GetAudioStreamInputChannelMap(input_stream input_count)
+  audio.sdl\GetAudioStreamInputChannelMap(input_stream input_count)
   ```
 
   <details>
@@ -780,7 +780,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
+- [`audio.GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893)
 
   Получите текущую карту выходных каналов audio stream.
 
@@ -789,7 +789,7 @@
   **Форма вызова [`SDL_GetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57893):**
 
   ```lm2
-  audio\sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
+  audio.sdl\GetAudioStreamOutputChannelMap(input_stream input_count)
   ```
 
   <details>
@@ -817,7 +817,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
+- [`audio.GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005)
 
   Получите свойства, связанные с audio stream.
 
@@ -826,7 +826,7 @@
   **Форма вызова [`SDL_GetAudioStreamProperties`](../../docs/core_catalog/bindings/audio.lm2#L58005):**
 
   ```lm2
-  audio\sdl\GetAudioStreamProperties(input_stream)
+  audio.sdl\GetAudioStreamProperties(input_stream)
   ```
 
   <details>
@@ -853,7 +853,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
+- [`audio.GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042)
 
   Получите количество byte, находящихся в настоящее время в очереди.
 
@@ -862,7 +862,7 @@
   **Форма вызова [`SDL_GetAudioStreamQueued`](../../docs/core_catalog/bindings/audio.lm2#L58042):**
 
   ```lm2
-  audio\sdl\GetAudioStreamQueued(input_stream)
+  audio.sdl\GetAudioStreamQueued(input_stream)
   ```
 
   <details>
@@ -898,7 +898,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
+- [`audio.LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075)
 
   Заблокируйте audio stream для последовательного доступа.
 
@@ -907,7 +907,7 @@
   **Форма вызова [`SDL_LockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58075):**
 
   ```lm2
-  audio\sdl\LockAudioStream(input_stream)
+  audio.sdl\LockAudioStream(input_stream)
   ```
 
   <details>
@@ -940,7 +940,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
+- [`audio.OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618)
 
   Откройте определенное аудиоустройство.
 
@@ -949,7 +949,7 @@
   **Форма вызова [`SDL_OpenAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57618):**
 
   ```lm2
-  audio\sdl\OpenAudioDevice(input_devid input_spec)
+  audio.sdl\OpenAudioDevice(input_devid input_spec)
   ```
 
   <details>
@@ -995,7 +995,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
+- [`audio.OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640)
 
   Удобная function для простой инициализации звука в обычном случае.
 
@@ -1004,7 +1004,7 @@
   **Форма вызова [`SDL_OpenAudioDeviceStream`](../../docs/core_catalog/bindings/audio.lm2#L57640):**
 
   ```lm2
-  audio\sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
+  audio.sdl\OpenAudioDeviceStream(input_devid input_spec input_callback input_userdata)
   ```
 
   <details>
@@ -1048,7 +1048,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
+- [`audio.PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на указанном устройстве.
 
@@ -1057,7 +1057,7 @@
   **Форма вызова [`SDL_PauseAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57475):**
 
   ```lm2
-  audio\sdl\PauseAudioDevice(input_devid)
+  audio.sdl\PauseAudioDevice(input_devid)
   ```
 
   <a id="worked-capi_069709219ee901c5"></a>
@@ -1067,10 +1067,10 @@
 
   ```lm2
   PausePlayback:
-      device :audio\sdl\SDL_AudioDeviceID
+      device :audio.sdl\SDL_AudioDeviceID
       return: native_bool
       run:
-          return: audio\sdl\PauseAudioDevice(device)
+          return: audio.sdl\PauseAudioDevice(device)
   ```
 
   Истина означает, что устройство поставлено на паузу. Для продолжения используйте SDL_ResumeAudioDevice с тем же номером.
@@ -1105,7 +1105,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
+- [`audio.PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082)
 
   Используйте эту function, чтобы приостановить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
@@ -1114,7 +1114,7 @@
   **Форма вызова [`SDL_PauseAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58082):**
 
   ```lm2
-  audio\sdl\PauseAudioStreamDevice(input_stream)
+  audio.sdl\PauseAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -1142,7 +1142,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
+- [`audio.PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763)
 
   Добавьте данные в stream.
 
@@ -1151,7 +1151,7 @@
   **Форма вызова [`SDL_PutAudioStreamData`](../../docs/core_catalog/bindings/audio.lm2#L57763):**
 
   ```lm2
-  audio\sdl\PutAudioStreamData(input_stream input_buf input_len)
+  audio.sdl\PutAudioStreamData(input_stream input_buf input_len)
   ```
 
   <details>
@@ -1182,7 +1182,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
+- [`audio.PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784)
 
   Добавляйте внешние данные в audio stream, не копируя их.
 
@@ -1191,7 +1191,7 @@
   **Форма вызова [`SDL_PutAudioStreamDataNoCopy`](../../docs/core_catalog/bindings/audio.lm2#L57784):**
 
   ```lm2
-  audio\sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
+  audio.sdl\PutAudioStreamDataNoCopy(input_stream input_buf input_len input_callback input_userdata)
   ```
 
   <details>
@@ -1226,7 +1226,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
+- [`audio.PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747)
 
   Добавьте данные в stream с каждым каналом в отдельном array.
 
@@ -1235,7 +1235,7 @@
   **Форма вызова [`SDL_PutAudioStreamPlanarData`](../../docs/core_catalog/bindings/audio.lm2#L57747):**
 
   ```lm2
-  audio\sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
+  audio.sdl\PutAudioStreamPlanarData(input_stream input_channel_buffers input_num_channels input_num_samples)
   ```
 
   <details>
@@ -1272,7 +1272,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
+- [`audio.ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на указанном устройстве.
 
@@ -1281,7 +1281,7 @@
   **Форма вызова [`SDL_ResumeAudioDevice`](../../docs/core_catalog/bindings/audio.lm2#L57482):**
 
   ```lm2
-  audio\sdl\ResumeAudioDevice(input_devid)
+  audio.sdl\ResumeAudioDevice(input_devid)
   ```
 
   <details>
@@ -1312,7 +1312,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
+- [`audio.ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089)
 
   Используйте эту function, чтобы возобновить воспроизведение звука на аудиоустройстве, связанном с audio stream.
 
@@ -1321,7 +1321,7 @@
   **Форма вызова [`SDL_ResumeAudioStreamDevice`](../../docs/core_catalog/bindings/audio.lm2#L58089):**
 
   ```lm2
-  audio\sdl\ResumeAudioStreamDevice(input_stream)
+  audio.sdl\ResumeAudioStreamDevice(input_stream)
   ```
 
   <details>
@@ -1349,7 +1349,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
+- [`audio.SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557)
 
   Измените усиление аудиоустройства.
 
@@ -1358,7 +1358,7 @@
   **Форма вызова [`SDL_SetAudioDeviceGain`](../../docs/core_catalog/bindings/audio.lm2#L57557):**
 
   ```lm2
-  audio\sdl\SetAudioDeviceGain(input_devid input_gain)
+  audio.sdl\SetAudioDeviceGain(input_devid input_gain)
   ```
 
   <details>
@@ -1390,7 +1390,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
+- [`audio.SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869)
 
   Измените format ввода и вывода audio stream.
 
@@ -1399,7 +1399,7 @@
   **Форма вызова [`SDL_SetAudioStreamFormat`](../../docs/core_catalog/bindings/audio.lm2#L57869):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
+  audio.sdl\SetAudioStreamFormat(input_stream input_src_spec input_dst_spec)
   ```
 
   <details>
@@ -1432,7 +1432,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
+- [`audio.SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811)
 
   Измените соотношение частот audio stream.
 
@@ -1441,7 +1441,7 @@
   **Форма вызова [`SDL_SetAudioStreamFrequencyRatio`](../../docs/core_catalog/bindings/audio.lm2#L57811):**
 
   ```lm2
-  audio\sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
+  audio.sdl\SetAudioStreamFrequencyRatio(input_stream input_ratio)
   ```
 
   <details>
@@ -1470,7 +1470,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
+- [`audio.SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798)
 
   Измените усиление audio stream.
 
@@ -1479,7 +1479,7 @@
   **Форма вызова [`SDL_SetAudioStreamGain`](../../docs/core_catalog/bindings/audio.lm2#L57798):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGain(input_stream input_gain)
+  audio.sdl\SetAudioStreamGain(input_stream input_gain)
   ```
 
   <details>
@@ -1509,7 +1509,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
+- [`audio.SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695)
 
   Установите callback, который запускается при запросе данных из audio stream.
 
@@ -1518,7 +1518,7 @@
   **Форма вызова [`SDL_SetAudioStreamGetCallback`](../../docs/core_catalog/bindings/audio.lm2#L57695):**
 
   ```lm2
-  audio\sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
+  audio.sdl\SetAudioStreamGetCallback(input_stream input_callback input_userdata)
   ```
 
   <details>
@@ -1556,7 +1556,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
+- [`audio.SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721)
 
   Установите текущую карту входных каналов audio stream.
 
@@ -1565,7 +1565,7 @@
   **Форма вызова [`SDL_SetAudioStreamInputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57721):**
 
   ```lm2
-  audio\sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
+  audio.sdl\SetAudioStreamInputChannelMap(input_stream input_chmap input_count)
   ```
 
   <details>
@@ -1608,7 +1608,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
+- [`audio.SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730)
 
   Установите текущую карту выходных каналов audio stream.
 
@@ -1617,7 +1617,7 @@
   **Форма вызова [`SDL_SetAudioStreamOutputChannelMap`](../../docs/core_catalog/bindings/audio.lm2#L57730):**
 
   ```lm2
-  audio\sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
+  audio.sdl\SetAudioStreamOutputChannelMap(input_stream input_chmap input_count)
   ```
 
   <details>
@@ -1659,7 +1659,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
+- [`audio.SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705)
 
   Установите callback, который запускается при добавлении данных в audio stream.
 
@@ -1668,7 +1668,7 @@
   **Форма вызова [`SDL_SetAudioStreamPutCallback`](../../docs/core_catalog/bindings/audio.lm2#L57705):**
 
   ```lm2
-  audio\sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
+  audio.sdl\SetAudioStreamPutCallback(input_stream input_callback input_userdata)
   ```
 
   <details>
@@ -1708,14 +1708,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
+- [`audio.UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111)
 
   Отсоедините один audio stream от его аудиоустройства.
 
   **Форма вызова [`SDL_UnbindAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58111):**
 
   ```lm2
-  audio\sdl\UnbindAudioStream(input_stream)
+  audio.sdl\UnbindAudioStream(input_stream)
   ```
 
   <details>
@@ -1741,14 +1741,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
+- [`audio.UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823)
 
   Отвязать список audio stream от своих аудиоустройств.
 
   **Форма вызова [`SDL_UnbindAudioStreams`](../../docs/core_catalog/bindings/audio.lm2#L57823):**
 
   ```lm2
-  audio\sdl\UnbindAudioStreams(input_streams input_num_streams)
+  audio.sdl\UnbindAudioStreams(input_streams input_num_streams)
   ```
 
   <details>
@@ -1778,7 +1778,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
+- [`audio.UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096)
 
   Разблокируйте audio stream для последовательного доступа.
 
@@ -1787,7 +1787,7 @@
   **Форма вызова [`SDL_UnlockAudioStream`](../../docs/core_catalog/bindings/audio.lm2#L58096):**
 
   ```lm2
-  audio\sdl\UnlockAudioStream(input_stream)
+  audio.sdl\UnlockAudioStream(input_stream)
   ```
 
   <details>
@@ -1813,7 +1813,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
+- [`audio.ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643)
 
   Инициализирует конфигурацию устройства с настройками по умолчанию.
 
@@ -1840,7 +1840,7 @@
   **Форма вызова [`ma_device_config_init`](../../docs/core_catalog/bindings/audio.lm2#L39643):**
 
   ```lm2
-  audio\miniaudio\ma_device_config_init(input_deviceType)
+  audio.miniaudio\ma_device_config_init(input_deviceType)
   ```
 
   <details>
@@ -1901,14 +1901,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
+- [`audio.ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095)
 
   Получает pointer на context, которому принадлежит данное устройство.
 
   **Форма вызова [`ma_device_get_context`](../../docs/core_catalog/bindings/audio.lm2#L51095):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_context(input_pDevice)
+  audio.miniaudio\ma_device_get_context(input_pDevice)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44367) · [LMX adapter: audio.lm2:51088](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51088)
@@ -1921,14 +1921,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
+- [`audio.ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909)
 
   Получает информацию об устройстве.
 
   **Форма вызова [`ma_device_get_info`](../../docs/core_catalog/bindings/audio.lm2#L44909):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
+  audio.miniaudio\ma_device_get_info(input_pDevice input_type input_pDeviceInfo)
   ```
 
   <details>
@@ -1964,14 +1964,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
+- [`audio.ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106)
 
   Вспомогательная function для получения object журнала, связанного с context, которому принадлежит это устройство.
 
   **Форма вызова [`ma_device_get_log`](../../docs/core_catalog/bindings/audio.lm2#L51106):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_log(input_pDevice)
+  audio.miniaudio\ma_device_get_log(input_pDevice)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:44376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-44376) · [LMX adapter: audio.lm2:51099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-51099)
@@ -1984,14 +1984,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
+- [`audio.ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956)
 
   Получает основной коэффициент объема для устройства.
 
   **Форма вызова [`ma_device_get_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44956):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
+  audio.miniaudio\ma_device_get_master_volume(input_pDevice input_pVolume)
   ```
 
   <details>
@@ -2035,14 +2035,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
+- [`audio.ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943)
 
   Получает общее усиление в децибелах.
 
   **Форма вызова [`ma_device_get_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44943):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
+  audio.miniaudio\ma_device_get_master_volume_db(input_pDevice input_pGainDB)
   ```
 
   <details>
@@ -2086,14 +2086,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
+- [`audio.ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873)
 
   Получает имя устройства.
 
   **Форма вызова [`ma_device_get_name`](../../docs/core_catalog/bindings/audio.lm2#L44873):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
+  audio.miniaudio\ma_device_get_name(input_pDevice input_type input_pName input_nameCap input_pLengthNotIncludingNullTerminator)
   ```
 
   <details>
@@ -2139,14 +2139,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
+- [`audio.ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927)
 
   Получает состояние устройства.
 
   **Форма вызова [`ma_device_get_state`](../../docs/core_catalog/bindings/audio.lm2#L49927):**
 
   ```lm2
-  audio\miniaudio\ma_device_get_state(input_pDevice)
+  audio.miniaudio\ma_device_get_state(input_pDevice)
   ```
 
   <details>
@@ -2201,14 +2201,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
+- [`audio.ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929)
 
   Вызывается из callback данных асинхронных серверных частей, чтобы позволить miniaudio обработать данные и запустить callback данных miniaudio.
 
   **Форма вызова [`ma_device_handle_backend_data_callback`](../../docs/core_catalog/bindings/audio.lm2#L44929):**
 
   ```lm2
-  audio\miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
+  audio.miniaudio\ma_device_handle_backend_data_callback(input_pDevice input_pOutput input_pInput input_frameCount)
   ```
 
   <details>
@@ -2253,12 +2253,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
+- [`audio.ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940)
 
   **Форма вызова [`ma_device_id_equal`](../../docs/core_catalog/bindings/audio.lm2#L49940):**
 
   ```lm2
-  audio\miniaudio\ma_device_id_equal(input_pA input_pB)
+  audio.miniaudio\ma_device_id_equal(input_pA input_pB)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43332) · [LMX adapter: audio.lm2:49932](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49932)
@@ -2271,7 +2271,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
+- [`audio.ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260)
 
   Инициализирует устройство.
 
@@ -2298,7 +2298,7 @@
   **Форма вызова [`ma_device_init`](../../docs/core_catalog/bindings/audio.lm2#L44260):**
 
   ```lm2
-  audio\miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
+  audio.miniaudio\ma_device_init(input_pContext input_pConfig input_pDevice)
   ```
 
   <details>
@@ -2543,14 +2543,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
+- [`audio.ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886)
 
   Инициализирует устройство без context с дополнительными parameter для управления настройкой внутреннего самоуправляемого context.
 
   **Форма вызова [`ma_device_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L39886):**
 
   ```lm2
-  audio\miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
+  audio.miniaudio\ma_device_init_ex(input_backends input_backendCount input_pContextConfig input_pConfig input_pDevice)
   ```
 
   <details>
@@ -2603,14 +2603,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
+- [`audio.ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917)
 
   Определяет, запущено ли устройство.
 
   **Форма вызова [`ma_device_is_started`](../../docs/core_catalog/bindings/audio.lm2#L49917):**
 
   ```lm2
-  audio\miniaudio\ma_device_is_started(input_pDevice)
+  audio.miniaudio\ma_device_is_started(input_pDevice)
   ```
 
   <details>
@@ -2645,12 +2645,12 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
+- [`audio.ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673)
 
   **Форма вызова [`ma_device_job_thread_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49673):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_config_init()
+  audio.miniaudio\ma_device_job_thread_config_init()
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43207) · [LMX adapter: audio.lm2:49668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-49668)
@@ -2663,12 +2663,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio\ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
+- [`audio.ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031)
 
   **Форма вызова [`ma_device_job_thread_init`](../../docs/core_catalog/bindings/audio.lm2#L42031):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
+  audio.miniaudio\ma_device_job_thread_init(input_pConfig input_pAllocationCallbacks input_pJobThread)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43244) · [LMX adapter: audio.lm2:42019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-42019)
@@ -2681,12 +2681,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio\ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
+- [`audio.ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852)
 
   **Форма вызова [`ma_device_job_thread_next`](../../docs/core_catalog/bindings/audio.lm2#L44852):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
+  audio.miniaudio\ma_device_job_thread_next(input_pJobThread input_pJob)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43316) · [LMX adapter: audio.lm2:44843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44843)
@@ -2699,12 +2699,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio\ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
+- [`audio.ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838)
 
   **Форма вызова [`ma_device_job_thread_post`](../../docs/core_catalog/bindings/audio.lm2#L44838):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
+  audio.miniaudio\ma_device_job_thread_post(input_pJobThread input_pJob)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43307) · [LMX adapter: audio.lm2:44829](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44829)
@@ -2717,12 +2717,12 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio\ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
+- [`audio.ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824)
 
   **Форма вызова [`ma_device_job_thread_uninit`](../../docs/core_catalog/bindings/audio.lm2#L44824):**
 
   ```lm2
-  audio\miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
+  audio.miniaudio\ma_device_job_thread_uninit(input_pJobThread input_pAllocationCallbacks)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:43286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-43286) · [LMX adapter: audio.lm2:44816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-44816)
@@ -2735,14 +2735,14 @@
 
   [По теме: Как threads согласуют доступ к shared memory](../read.html?doc=html/reading/threads-locks.ru.md&lang=ru)
 
-- [`audio\ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
+- [`audio.ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892)
 
   Выполняет процедуры инициализации после серверной части для настройки внутреннего преобразования данных.
 
   **Форма вызова [`ma_device_post_init`](../../docs/core_catalog/bindings/audio.lm2#L44892):**
 
   ```lm2
-  audio\miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
+  audio.miniaudio\ma_device_post_init(input_pDevice input_deviceType input_pPlaybackDescriptor input_pCaptureDescriptor)
   ```
 
   <details>
@@ -2789,14 +2789,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
+- [`audio.ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811)
 
   Устанавливает основной коэффициент громкости для устройства.
 
   **Форма вызова [`ma_device_set_master_volume`](../../docs/core_catalog/bindings/audio.lm2#L44811):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
+  audio.miniaudio\ma_device_set_master_volume(input_pDevice input_volume)
   ```
 
   <details>
@@ -2843,14 +2843,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
+- [`audio.ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799)
 
   Устанавливает общую громкость устройства в виде усиления в децибелах.
 
   **Форма вызова [`ma_device_set_master_volume_db`](../../docs/core_catalog/bindings/audio.lm2#L44799):**
 
   ```lm2
-  audio\miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
+  audio.miniaudio\ma_device_set_master_volume_db(input_pDevice input_gainDB)
   ```
 
   <details>
@@ -2898,7 +2898,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
+- [`audio.ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078)
 
   Запускает устройство. Для устройств воспроизведения начинается воспроизведение. Для устройств захвата начинается запись.
 
@@ -2925,7 +2925,7 @@
   **Форма вызова [`ma_device_start`](../../docs/core_catalog/bindings/audio.lm2#L51078):**
 
   ```lm2
-  audio\miniaudio\ma_device_start(input_pDevice)
+  audio.miniaudio\ma_device_start(input_pDevice)
   ```
 
   <details>
@@ -2968,14 +2968,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
+- [`audio.ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084)
 
   Останавливает устройство. Для устройств воспроизведения это останавливает воспроизведение. Для устройств захвата запись прекращается.
 
   **Форма вызова [`ma_device_stop`](../../docs/core_catalog/bindings/audio.lm2#L51084):**
 
   ```lm2
-  audio\miniaudio\ma_device_stop(input_pDevice)
+  audio.miniaudio\ma_device_stop(input_pDevice)
   ```
 
   <details>
@@ -3018,7 +3018,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
+- [`audio.ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115)
 
   Деинициализирует устройство.
 
@@ -3045,7 +3045,7 @@
   **Форма вызова [`ma_device_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51115):**
 
   ```lm2
-  audio\miniaudio\ma_device_uninit(input_pDevice)
+  audio.miniaudio\ma_device_uninit(input_pDevice)
   ```
 
   <details>
@@ -3092,7 +3092,7 @@
 | `pDeviceInfo`, `ppPlaybackDeviceInfos`, `pPlaybackDeviceCount`, `ppCaptureDeviceInfos`, `pCaptureDeviceCount` | Результаты перечисления: сведения об устройствах воспроизведения/записи и размеры соответствующих массивов. |
 | `callback`, `pUserData` | Callback перечисления устройств и пользовательские данные. |
 
-- [`audio\GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
+- [`audio.GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527)
 
   Используйте эту function, чтобы получить имя встроенного аудиодрайвера.
 
@@ -3101,7 +3101,7 @@
   **Форма вызова [`SDL_GetAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57527):**
 
   ```lm2
-  audio\sdl\GetAudioDriver(input_index)
+  audio.sdl\GetAudioDriver(input_index)
   ```
 
   <details>
@@ -3130,7 +3130,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
+- [`audio.GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137)
 
   Получите список подключенных в данный момент устройств воспроизведения звука.
 
@@ -3139,7 +3139,7 @@
   **Форма вызова [`SDL_GetAudioPlaybackDevices`](../../docs/core_catalog/bindings/audio.lm2#L58137):**
 
   ```lm2
-  audio\sdl\GetAudioPlaybackDevices(input_count)
+  audio.sdl\GetAudioPlaybackDevices(input_count)
   ```
 
   <details>
@@ -3170,7 +3170,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
+- [`audio.GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145)
 
   Получите список подключенных в данный момент устройств записи звука.
 
@@ -3179,7 +3179,7 @@
   **Форма вызова [`SDL_GetAudioRecordingDevices`](../../docs/core_catalog/bindings/audio.lm2#L58145):**
 
   ```lm2
-  audio\sdl\GetAudioRecordingDevices(input_count)
+  audio.sdl\GetAudioRecordingDevices(input_count)
   ```
 
   <details>
@@ -3210,7 +3210,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
+- [`audio.GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972)
 
   Получите имя текущего аудиодрайвера.
 
@@ -3219,7 +3219,7 @@
   **Форма вызова [`SDL_GetCurrentAudioDriver`](../../docs/core_catalog/bindings/audio.lm2#L57972):**
 
   ```lm2
-  audio\sdl\GetCurrentAudioDriver()
+  audio.sdl\GetCurrentAudioDriver()
   ```
 
   <details>
@@ -3244,7 +3244,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
+- [`audio.GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982)
 
   Используйте эту function, чтобы получить количество встроенных аудиодрайверов.
 
@@ -3253,7 +3253,7 @@
   **Форма вызова [`SDL_GetNumAudioDrivers`](../../docs/core_catalog/bindings/audio.lm2#L57982):**
 
   ```lm2
-  audio\sdl\GetNumAudioDrivers()
+  audio.sdl\GetNumAudioDrivers()
   ```
 
   <a id="worked-capi_d863c631c07a84cc"></a>
@@ -3265,7 +3265,7 @@
   HasAudioDriver:
       return: int
       run:
-          count :int audio\sdl\GetNumAudioDrivers()
+          count :int audio.sdl\GetNumAudioDrivers()
           return: count > 0
   ```
 
@@ -3296,7 +3296,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
+- [`audio.IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461)
 
   Определите, является ли аудиоустройство физическим (а не логическим).
 
@@ -3305,7 +3305,7 @@
   **Форма вызова [`SDL_IsAudioDevicePhysical`](../../docs/core_catalog/bindings/audio.lm2#L57461):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePhysical(input_devid)
+  audio.sdl\IsAudioDevicePhysical(input_devid)
   ```
 
   <details>
@@ -3333,7 +3333,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
+- [`audio.IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468)
 
   Определите, является ли аудиоустройство устройством воспроизведения (а не записи).
 
@@ -3342,7 +3342,7 @@
   **Форма вызова [`SDL_IsAudioDevicePlayback`](../../docs/core_catalog/bindings/audio.lm2#L57468):**
 
   ```lm2
-  audio\sdl\IsAudioDevicePlayback(input_devid)
+  audio.sdl\IsAudioDevicePlayback(input_devid)
   ```
 
   <details>
@@ -3366,14 +3366,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
+- [`audio.ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641)
 
   Инициализирует object `ma_context_config`.
 
   **Форма вызова [`ma_context_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49641):**
 
   ```lm2
-  audio\miniaudio\ma_context_config_init()
+  audio.miniaudio\ma_context_config_init()
   ```
 
   <details>
@@ -3402,14 +3402,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
+- [`audio.ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240)
 
   Перечисляет каждое устройство (как воспроизведение, так и захват).
 
   **Форма вызова [`ma_context_enumerate_devices`](../../docs/core_catalog/bindings/audio.lm2#L44240):**
 
   ```lm2
-  audio\miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
+  audio.miniaudio\ma_context_enumerate_devices(input_pContext input_callback input_pUserData)
   ```
 
   <details>
@@ -3473,14 +3473,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
+- [`audio.ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225)
 
   Получает информацию об устройстве заданного type с указанным ID и режимом общего доступа.
 
   **Форма вызова [`ma_context_get_device_info`](../../docs/core_catalog/bindings/audio.lm2#L44225):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
+  audio.miniaudio\ma_context_get_device_info(input_pContext input_deviceType input_pDeviceID input_pDeviceInfo)
   ```
 
   <details>
@@ -3524,7 +3524,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
+- [`audio.ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283)
 
   Получает основную информацию о каждом активном устройстве воспроизведения и/или захвата.
 
@@ -3551,7 +3551,7 @@
   **Форма вызова [`ma_context_get_devices`](../../docs/core_catalog/bindings/audio.lm2#L44283):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
+  audio.miniaudio\ma_context_get_devices(input_pContext input_ppPlaybackDeviceInfos input_pPlaybackDeviceCount input_ppCaptureDeviceInfos input_pCaptureDeviceCount)
   ```
 
   <details>
@@ -3605,14 +3605,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
+- [`audio.ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989)
 
   Получает pointer на object журнала, связанный с этим context.
 
   **Форма вызова [`ma_context_get_log`](../../docs/core_catalog/bindings/audio.lm2#L50989):**
 
   ```lm2
-  audio\miniaudio\ma_context_get_log(input_pContext)
+  audio.miniaudio\ma_context_get_log(input_pContext)
   ```
 
   <details>
@@ -3638,7 +3638,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
+- [`audio.ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904)
 
   Инициализирует context.
 
@@ -3665,7 +3665,7 @@
   **Форма вызова [`ma_context_init`](../../docs/core_catalog/bindings/audio.lm2#L39904):**
 
   ```lm2
-  audio\miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
+  audio.miniaudio\ma_context_init(input_backends input_backendCount input_pConfig input_pContext)
   ```
 
   <details>
@@ -3852,14 +3852,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
+- [`audio.ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967)
 
   Определяет, поддерживает ли данный context режим обратной связи.
 
   **Форма вызова [`ma_context_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L50967):**
 
   ```lm2
-  audio\miniaudio\ma_context_is_loopback_supported(input_pContext)
+  audio.miniaudio\ma_context_is_loopback_supported(input_pContext)
   ```
 
   <details>
@@ -3884,14 +3884,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
+- [`audio.ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740)
 
   Получает размер object ma_context.
 
   **Форма вызова [`ma_context_sizeof`](../../docs/core_catalog/bindings/audio.lm2#L49740):**
 
   ```lm2
-  audio\miniaudio\ma_context_sizeof()
+  audio.miniaudio\ma_context_sizeof()
   ```
 
   <details>
@@ -3911,7 +3911,7 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
+- [`audio.ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978)
 
   Деинициализирует context.
 
@@ -3936,7 +3936,7 @@
   **Форма вызова [`ma_context_uninit`](../../docs/core_catalog/bindings/audio.lm2#L50978):**
 
   ```lm2
-  audio\miniaudio\ma_context_uninit(input_pContext)
+  audio.miniaudio\ma_context_uninit(input_pContext)
   ```
 
   <details>
@@ -3966,14 +3966,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
+- [`audio.ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832)
 
   Извлекает серверное перечисление по заданному имени.
 
   **Форма вызова [`ma_get_backend_from_name`](../../docs/core_catalog/bindings/audio.lm2#L39832):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
+  audio.miniaudio\ma_get_backend_from_name(input_pBackendName input_pBackend)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:19625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19625) · [LMX adapter: audio.lm2:39824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39824)
@@ -3986,14 +3986,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
+- [`audio.ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604)
 
   Получает понятное имя для серверной части.
 
   **Форма вызова [`ma_get_backend_name`](../../docs/core_catalog/bindings/audio.lm2#L39604):**
 
   ```lm2
-  audio\miniaudio\ma_get_backend_name(input_backend)
+  audio.miniaudio\ma_get_backend_name(input_backend)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:19616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19616) · [LMX adapter: audio.lm2:39598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39598)
@@ -4006,14 +4006,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
+- [`audio.ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012)
 
   Извлекает серверные части, включенные во время компиляции.
 
   **Форма вызова [`ma_get_enabled_backends`](../../docs/core_catalog/bindings/audio.lm2#L44012):**
 
   ```lm2
-  audio\miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
+  audio.miniaudio\ma_get_enabled_backends(input_pBackends input_backendCap input_pBackendCount)
   ```
 
   <details>
@@ -4077,14 +4077,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
+- [`audio.ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614)
 
   Определяет, доступен ли данный серверный компонент среде компиляции.
 
   **Форма вызова [`ma_is_backend_enabled`](../../docs/core_catalog/bindings/audio.lm2#L39614):**
 
   ```lm2
-  audio\miniaudio\ma_is_backend_enabled(input_backend)
+  audio.miniaudio\ma_is_backend_enabled(input_backend)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:19647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19647) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)
@@ -4097,14 +4097,14 @@
 
   [По теме: Как digital audio превращает звук в samples, channels и buffers](../read.html?doc=html/reading/digital-audio.ru.md&lang=ru)
 
-- [`audio\ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
+- [`audio.ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620)
 
   Определяет, поддерживается ли серверной частью режим обратной связи.
 
   **Форма вызова [`ma_is_loopback_supported`](../../docs/core_catalog/bindings/audio.lm2#L39620):**
 
   ```lm2
-  audio\miniaudio\ma_is_loopback_supported(input_backend)
+  audio.miniaudio\ma_is_loopback_supported(input_backend)
   ```
 
   **Реализация в заголовке:** [miniaudio.h:19796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=ru#line-19796) · [LMX adapter: audio.lm2:39608](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=ru#line-39608)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\tls`.
+Группа: `net.tls`.
 
 TLS защищает уже выбранное транспортное соединение. Подготовьте настройки и доверенные сертификаты, создайте сеанс, выполните handshake и затем передавайте данные. Повторное использование сессии позволяет возобновить согласованные параметры.
 
@@ -41,12 +41,12 @@ TLS защищает уже выбранное транспортное соед
 | `buf`, `buf_len`, `olen` | Context_save пишет состояние в buf ёмкостью buf_len и сообщает необходимую/записанную длину через olen; после успеха ssl сбрасывается и больше не представляет сохранённое соединение. Context_load читает len байтов buf. |
 | `prf`, `secret`, `slen`, `label`, `random`, `rlen`, `dstbuf`, `dlen` | PRF читает secret длиной slen, метку label и случайные данные длиной rlen; prf выбирает алгоритм, dstbuf получает dlen байтов. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840)
 
   **Форма вызова [`mbedtls_ssl_ciphersuite_from_id`](../../docs/core_catalog/bindings/net.lm2#L31840):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_id(input_ciphersuite_id)
   ```
 
   **Реализация C:** [ssl_ciphersuites.c:1862](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1862)
@@ -59,12 +59,12 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
+- [`net.tls\mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818)
 
   **Форма вызова [`mbedtls_ssl_ciphersuite_from_string`](../../docs/core_catalog/bindings/net.lm2#L31818):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_from_string(input_ciphersuite_name)
   ```
 
   **Реализация C:** [ssl_ciphersuites.c:1842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1842)
@@ -77,7 +77,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
+- [`net.tls\mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072)
 
   Установите поддерживаемые протоколы прикладного уровня.
 
@@ -86,7 +86,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_alpn_protocols`](../../docs/core_catalog/bindings/net.lm2#L32072):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
+  net.tls\mbedtls\mbedtls_ssl_conf_alpn_protocols(input_conf input_protos)
   ```
 
   **Реализация C:** [ssl_tls.c:2895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2895)
@@ -99,14 +99,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
+- [`net.tls\mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653)
 
   Настройте callback асинхронных операций с private key.
 
   **Форма вызова [`mbedtls_ssl_conf_async_private_cb`](../../docs/core_catalog/bindings/net.lm2#L32653):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
+  net.tls\mbedtls\mbedtls_ssl_conf_async_private_cb(input_conf input_f_async_sign input_f_async_decrypt input_f_async_resume input_f_async_cancel input_config_data)
   ```
 
   <details>
@@ -126,14 +126,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
+- [`net.tls\mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512)
 
   Установите callback доверенного сертификата.
 
   **Форма вызова [`mbedtls_ssl_conf_ca_cb`](../../docs/core_catalog/bindings/net.lm2#L32512):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
+  net.tls\mbedtls\mbedtls_ssl_conf_ca_cb(input_conf input_f_ca_cb input_p_ca_cb)
   ```
 
   <details>
@@ -171,14 +171,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
+- [`net.tls\mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715)
 
   Установите данные, необходимые для проверки однорангового сертификата
 
   **Форма вызова [`mbedtls_ssl_conf_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L32715):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
+  net.tls\mbedtls\mbedtls_ssl_conf_ca_chain(input_conf input_ca_chain input_ca_crl)
   ```
 
   <details>
@@ -198,7 +198,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
+- [`net.tls\mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736)
 
   Укажите длину Connection IDs для входящих зашифрованных record DTLS, а также поведение при неожиданных CIDs.
 
@@ -208,7 +208,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_cid`](../../docs/core_catalog/bindings/net.lm2#L32736):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
+  net.tls\mbedtls\mbedtls_ssl_conf_cid(input_conf input_len input_ignore_other_cids)
   ```
 
   <details>
@@ -232,14 +232,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
+- [`net.tls\mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105)
 
   Установите список разрешенных наборов шифров и порядок предпочтений. Первый в списке имеет наибольшее предпочтение.
 
   **Форма вызова [`mbedtls_ssl_conf_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L32105):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
+  net.tls\mbedtls\mbedtls_ssl_conf_ciphersuites(input_conf input_ciphersuites)
   ```
 
   <details>
@@ -273,14 +273,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
+- [`net.tls\mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554)
 
   Установите разрешенные кривые в порядке предпочтения.
 
   **Форма вызова [`mbedtls_ssl_conf_curves`](../../docs/core_catalog/bindings/net.lm2#L32554):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
+  net.tls\mbedtls\mbedtls_ssl_conf_curves(input_conf input_curves)
   ```
 
   <details>
@@ -322,14 +322,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
+- [`net.tls\mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398)
 
   Установите callback отладки
 
   **Форма вызова [`mbedtls_ssl_conf_dbg`](../../docs/core_catalog/bindings/net.lm2#L32398):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
+  net.tls\mbedtls\mbedtls_ssl_conf_dbg(input_conf input_f_dbg input_p_dbg)
   ```
 
   <details>
@@ -350,7 +350,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
+- [`net.tls\mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150)
 
   Установите общедоступные значения P и G Диффи-Хеллмана из двоичных представлений с прямым порядком байтов. (Значения по умолчанию: MBEDTLS_DHM_RFC3526_MODP_2048_[PG]_BIN)
 
@@ -359,7 +359,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_dh_param_bin`](../../docs/core_catalog/bindings/net.lm2#L32150):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_dh_param_bin(input_conf input_dhm_P input_P_len input_dhm_G input_G_len)
   ```
 
   **Реализация C:** [ssl_tls.c:2682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2682)
@@ -372,7 +372,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
+- [`net.tls\mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611)
 
   Установите общедоступные значения P и G Диффи-Хеллмана, считанные из существующего context (только на стороне сервера)
 
@@ -381,7 +381,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_dh_param_ctx`](../../docs/core_catalog/bindings/net.lm2#L32611):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
+  net.tls\mbedtls\mbedtls_ssl_conf_dh_param_ctx(input_conf input_dhm_ctx)
   ```
 
   **Реализация C:** [ssl_tls.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2701)
@@ -394,14 +394,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
+- [`net.tls\mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766)
 
   Установите минимальную длину для parameter Диффи-Хеллмана. (Только на стороне клиента.) (По умолчанию: bit 1024.)
 
   **Форма вызова [`mbedtls_ssl_conf_dhm_min_bitlen`](../../docs/core_catalog/bindings/net.lm2#L32766):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
+  net.tls\mbedtls\mbedtls_ssl_conf_dhm_min_bitlen(input_conf input_bitlen)
   ```
 
   <details>
@@ -421,14 +421,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
+- [`net.tls\mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585)
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
   **Форма вызова [`mbedtls_ssl_conf_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L32585):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
+  net.tls\mbedtls\mbedtls_ssl_conf_dn_hints(input_conf input_crt)
   ```
 
   <details>
@@ -448,14 +448,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
+- [`net.tls\mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056)
 
   Включите или отключите защиту от повторного воспроизведения только для DTLS. (DTLS , не влияет на TLS.) По умолчанию: включено.
 
   **Форма вызова [`mbedtls_ssl_conf_dtls_anti_replay`](../../docs/core_catalog/bindings/net.lm2#L32056):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_anti_replay(input_conf input_mode)
   ```
 
   <details>
@@ -476,14 +476,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
+- [`net.tls\mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778)
 
   Установите ограничение на количество record с плохим MAC перед разрывом соединения. (Только DTLS, не влияет на TLS.) По умолчанию: 0 (отключено).
 
   **Форма вызова [`mbedtls_ssl_conf_dtls_badmac_limit`](../../docs/core_catalog/bindings/net.lm2#L32778):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_badmac_limit(input_conf input_limit)
   ```
 
   <details>
@@ -507,14 +507,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
+- [`net.tls\mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669)
 
   Зарегистрируйте callback для файлов cookie DTLS (только для сервера. Только для DTLS.)
 
   **Форма вызова [`mbedtls_ssl_conf_dtls_cookies`](../../docs/core_catalog/bindings/net.lm2#L32669):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_cookies(input_conf input_f_cookie_write input_f_cookie_check input_p_cookie)
   ```
 
   <details>
@@ -543,7 +543,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
+- [`net.tls\mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572)
 
   Установите поддерживаемые профили защиты DTLS-SRTP .
 
@@ -553,7 +553,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_dtls_srtp_protection_profiles`](../../docs/core_catalog/bindings/net.lm2#L32572):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
+  net.tls\mbedtls\mbedtls_ssl_conf_dtls_srtp_protection_profiles(input_conf input_profiles)
   ```
 
   **Реализация C:** [ssl_tls.c:2952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2952)
@@ -566,14 +566,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
+- [`net.tls\mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245)
 
   Установить режим ранних данных. По умолчанию: отключен на сервере и клиенте.
 
   **Форма вызова [`mbedtls_ssl_conf_early_data`](../../docs/core_catalog/bindings/net.lm2#L32245):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
+  net.tls\mbedtls\mbedtls_ssl_conf_early_data(input_conf input_early_data_enabled)
   ```
 
   **Реализация C:** [ssl_tls.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1814)
@@ -586,14 +586,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
+- [`net.tls\mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256)
 
   Установите текущий type конечной точки
 
   **Форма вызова [`mbedtls_ssl_conf_endpoint`](../../docs/core_catalog/bindings/net.lm2#L32256):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
+  net.tls\mbedtls\mbedtls_ssl_conf_endpoint(input_conf input_endpoint)
   ```
 
   <details>
@@ -613,14 +613,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
+- [`net.tls\mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034)
 
   Включите или отключите согласование расширенного главного секрета. (По умолчанию: MBEDTLS_SSL_EXTENDED_MS_ENABLED)
 
   **Форма вызова [`mbedtls_ssl_conf_extended_master_secret`](../../docs/core_catalog/bindings/net.lm2#L32034):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
+  net.tls\mbedtls\mbedtls_ssl_conf_extended_master_secret(input_conf input_ems)
   ```
 
   <details>
@@ -640,14 +640,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
+- [`net.tls\mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183)
 
   Установите разрешенные группы в порядке предпочтения.
 
   **Форма вызова [`mbedtls_ssl_conf_groups`](../../docs/core_catalog/bindings/net.lm2#L32183):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
+  net.tls\mbedtls\mbedtls_ssl_conf_groups(input_conf input_groups)
   ```
 
   <details>
@@ -685,7 +685,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
+- [`net.tls\mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754)
 
   Установите максимальную длину фрагмента для отправки и/или согласования. (Типично: меньшее из #MBEDTLS_SSL_IN_CONTENT_LEN и #MBEDTLS_SSL_OUT_CONTENT_LEN, обычно `2^14` byte) (Сервер: устанавливает максимальную длину отправляемого фрагмента, обычно согласовывается клиентом во время рукопожатия) (Клиент: устанавливает максимальную длину отправляемого фрагмента *и* согласовывает с сервером во время рукопожатия) (По умолчанию: #MBEDTLS_SSL_MAX_FRAG_LEN_NONE)
 
@@ -694,7 +694,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_max_frag_len`](../../docs/core_catalog/bindings/net.lm2#L32754):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(input_conf input_mfl_code)
   ```
 
   <a id="worked-capi_045f75a2976a6e08"></a>
@@ -704,7 +704,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
+      status := net.tls\mbedtls\mbedtls_ssl_conf_max_frag_len(conf mfl_code)
       succeeded := status = 0
   ```
 
@@ -740,14 +740,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
+- [`net.tls\mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281)
 
   Выберите порядок наборов шифров в соответствии со вторым parameter в модуле сервера SSL (MBEDTLS_SSL_SRV_C). (По умолчанию, если никогда не вызывалось: MBEDTLS_SSL_SRV_CIPHERSUITE_ORDER_SERVER)
 
   **Форма вызова [`mbedtls_ssl_conf_preference_order`](../../docs/core_catalog/bindings/net.lm2#L32281):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
+  net.tls\mbedtls\mbedtls_ssl_conf_preference_order(input_conf input_order)
   ```
 
   **Реализация C:** [ssl_tls12_server.c:4306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls12_server.c&lang=ru#line-4306)
@@ -760,14 +760,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
+- [`net.tls\mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625)
 
   Установите callback генератора случайных чисел
 
   **Форма вызова [`mbedtls_ssl_conf_rng`](../../docs/core_catalog/bindings/net.lm2#L32625):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
+  net.tls\mbedtls\mbedtls_ssl_conf_rng(input_conf input_f_rng input_p_rng)
   ```
 
   <details>
@@ -787,14 +787,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
+- [`net.tls\mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197)
 
   Настройте разрешенные алгоритмы подписи для использования при key exchange TLS.
 
   **Форма вызова [`mbedtls_ssl_conf_sig_algs`](../../docs/core_catalog/bindings/net.lm2#L32197):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
+  net.tls\mbedtls\mbedtls_ssl_conf_sig_algs(input_conf input_sig_algs)
   ```
 
   <details>
@@ -816,14 +816,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
+- [`net.tls\mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117)
 
   Установите разрешенные хэши для подписей во время рукопожатия.
 
   **Форма вызова [`mbedtls_ssl_conf_sig_hashes`](../../docs/core_catalog/bindings/net.lm2#L32117):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
+  net.tls\mbedtls\mbedtls_ssl_conf_sig_hashes(input_conf input_hashes)
   ```
 
   <details>
@@ -855,14 +855,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
+- [`net.tls\mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332)
 
   Установите type транспорта (TLS или DTLS). По умолчанию: TLS.
 
   **Форма вызова [`mbedtls_ssl_conf_transport`](../../docs/core_catalog/bindings/net.lm2#L32332):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
+  net.tls\mbedtls\mbedtls_ssl_conf_transport(input_conf input_transport)
   ```
 
   <details>
@@ -884,7 +884,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
+- [`net.tls\mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898)
 
   Загрузите данные сериализованного соединения в context SSL.
 
@@ -896,7 +896,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_context_load`](../../docs/core_catalog/bindings/net.lm2#L32898):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_context_load(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -942,7 +942,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
+- [`net.tls\mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348)
 
   Сохраните активное соединение как сериализованные данные в buffer. Это позволяет освободить или повторно использовать context SSL, сохраняя при этом соединение позднее таким образом, чтобы оно было полностью прозрачным для однорангового узла.
 
@@ -954,7 +954,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_context_save`](../../docs/core_catalog/bindings/net.lm2#L33348):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
+  net.tls\mbedtls\mbedtls_ssl_context_save(input_ssl input_buf input_buf_len input_olen)
   ```
 
   <details>
@@ -1009,12 +1009,12 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
+- [`net.tls\mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571)
 
   **Форма вызова [`mbedtls_ssl_list_ciphersuites`](../../docs/core_catalog/bindings/net.lm2#L33571):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_list_ciphersuites()
+  net.tls\mbedtls\mbedtls_ssl_list_ciphersuites()
   ```
 
   **Реализация C — варианты исходников:** [ssl_ciphersuites.c:1796](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1796) · [ssl_ciphersuites.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1814)
@@ -1027,7 +1027,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
+- [`net.tls\mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876)
 
   TLS-PRF function для получения ключей.
 
@@ -1036,7 +1036,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_tls_prf`](../../docs/core_catalog/bindings/net.lm2#L31876):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
+  net.tls\mbedtls\mbedtls_ssl_tls_prf(input_prf input_secret input_slen input_label input_random input_rlen input_dstbuf input_dlen)
   ```
 
   **Реализация C:** [ssl_tls.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-469)
@@ -1060,12 +1060,12 @@ TLS защищает уже выбранное транспортное соед
 | `support_mki_value`, `mki_value`, `mki_len` | support_mki_value разрешает SRTP MKI; mki_value содержит идентификатор ключа длиной mki_len байтов. |
 | `enabled`, `own_cid`, `own_cid_len` | Выходы get_own_cid получают признак включения CID, его байты и длину. Буфер own_cid имеет размер MBEDTLS_SSL_CID_IN_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592)
 
   **Форма вызова [`mbedtls_ssl_ciphersuite_get_id`](../../docs/core_catalog/bindings/net.lm2#L33592):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_id(input_info)
   ```
 
   **Реализация в заголовке:** [ssl_ciphersuites.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-471) · [LMX adapter: net.lm2:33586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33586)
@@ -1078,12 +1078,12 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582)
 
   **Форма вызова [`mbedtls_ssl_ciphersuite_get_name`](../../docs/core_catalog/bindings/net.lm2#L33582):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_name(input_info)
   ```
 
   **Реализация в заголовке:** [ssl_ciphersuites.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl_ciphersuites.h&lang=ru#line-466) · [LMX adapter: net.lm2:33576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33576)
@@ -1096,7 +1096,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
+- [`net.tls\mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625)
 
   Получите данные конфигурации, установленные с помощью mbedtls_ssl_conf_async_private_cb().
 
@@ -1105,7 +1105,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_get_async_config_data`](../../docs/core_catalog/bindings/net.lm2#L33625):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_async_config_data(input_conf)
   ```
 
   **Реализация C:** [ssl_tls.c:3136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3136)
@@ -1118,7 +1118,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
+- [`net.tls\mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614)
 
   Получить текущий type конечной точки
 
@@ -1127,7 +1127,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_get_endpoint`](../../docs/core_catalog/bindings/net.lm2#L33614):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_endpoint(input_conf)
   ```
 
   **Реализация в заголовке:** [ssl.h:2124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2124) · [LMX adapter: net.lm2:33607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33607)
@@ -1140,7 +1140,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837)
 
   Получите пользовательские данные в конфигурации SSL в виде integer.
 
@@ -1149,7 +1149,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33837):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_n(input_conf)
   ```
 
   <details>
@@ -1169,7 +1169,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
+- [`net.tls\mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826)
 
   Получите пользовательские данные в конфигурации SSL в виде pointer.
 
@@ -1178,7 +1178,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33826):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_conf_get_user_data_p(input_conf)
   ```
 
   <details>
@@ -1198,14 +1198,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
+- [`net.tls\mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802)
 
   Установите максимальный объем данных 0-RTT  в byte. По умолчанию: #MBEDTLS_SSL_MAX_EARLY_DATA_SIZE.
 
   **Форма вызова [`mbedtls_ssl_conf_max_early_data_size`](../../docs/core_catalog/bindings/net.lm2#L32802):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_early_data_size(input_conf input_max_early_data_size)
   ```
 
   <details>
@@ -1232,14 +1232,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
+- [`net.tls\mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468)
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова [`mbedtls_ssl_conf_max_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32468):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_tls_version(input_conf input_tls_version)
   ```
 
   <details>
@@ -1259,14 +1259,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
+- [`net.tls\mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359)
 
   Установите максимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова [`mbedtls_ssl_conf_max_version`](../../docs/core_catalog/bindings/net.lm2#L32359):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
+  net.tls\mbedtls\mbedtls_ssl_conf_max_version(input_conf input_major input_minor)
   ```
 
   <details>
@@ -1292,14 +1292,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
+- [`net.tls\mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476)
 
   Установите минимальную поддерживаемую версию, отправляемую со стороны клиента и/или принимаемую на стороне сервера.
 
   **Форма вызова [`mbedtls_ssl_conf_min_tls_version`](../../docs/core_catalog/bindings/net.lm2#L32476):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
+  net.tls\mbedtls\mbedtls_ssl_conf_min_tls_version(input_conf input_tls_version)
   ```
 
   <details>
@@ -1319,14 +1319,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
+- [`net.tls\mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368)
 
   Установите минимально допустимую версию протокола SSL/TLS .
 
   **Форма вызова [`mbedtls_ssl_conf_min_version`](../../docs/core_catalog/bindings/net.lm2#L32368):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
+  net.tls\mbedtls\mbedtls_ssl_conf_min_version(input_conf input_major input_minor)
   ```
 
   <details>
@@ -1362,14 +1362,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
+- [`net.tls\mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320)
 
   Управление поддержкой значения mki (идентификатор master key) в расширении use_srtp. MKI — это дополнительная часть SRTP, используемая для управления ключами и повторного набора ключей. Подробности см. в разделе RFC3711 3.1. Значение по умолчанию — #MBEDTLS_SSL_DTLS_SRTP_MKI_UNSUPPORTED.
 
   **Форма вызова [`mbedtls_ssl_conf_srtp_mki_value_supported`](../../docs/core_catalog/bindings/net.lm2#L32320):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
+  net.tls\mbedtls\mbedtls_ssl_conf_srtp_mki_value_supported(input_conf input_support_mki_value)
   ```
 
   **Реализация C:** [ssl_tls.c:2929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2929)
@@ -1382,7 +1382,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
+- [`net.tls\mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726)
 
   Верните structure конфигурации SSL, связанную с данным context SSL.
 
@@ -1391,7 +1391,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_context_get_config`](../../docs/core_catalog/bindings/net.lm2#L33726):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_context_get_config(input_ssl)
   ```
 
   <details>
@@ -1411,7 +1411,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
+- [`net.tls\mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364)
 
   Установите mki_value для текущего сеанса DTLS-SRTP .
 
@@ -1422,7 +1422,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_dtls_srtp_set_mki_value`](../../docs/core_catalog/bindings/net.lm2#L33364):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
+  net.tls\mbedtls\mbedtls_ssl_dtls_srtp_set_mki_value(input_ssl input_mki_value input_mki_len)
   ```
 
   <details>
@@ -1444,7 +1444,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
+- [`net.tls\mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638)
 
   Получите имя согласованного протокола прикладного уровня. Эту function следует вызывать после завершения рукопожатия.
 
@@ -1453,7 +1453,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_alpn_protocol`](../../docs/core_catalog/bindings/net.lm2#L33638):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_alpn_protocol(input_ssl)
   ```
 
   **Реализация C:** [ssl_tls.c:2922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-2922)
@@ -1466,7 +1466,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
+- [`net.tls\mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715)
 
   Получите пользовательский context асинхронной операции.
 
@@ -1475,7 +1475,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33715):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_async_operation_data(input_ssl)
   ```
 
   <details>
@@ -1497,7 +1497,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
+- [`net.tls\mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751)
 
   Возвращает количество byte данных приложения, оставшихся для чтения из текущей record.
 
@@ -1506,7 +1506,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_bytes_avail`](../../docs/core_catalog/bindings/net.lm2#L33751):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_bytes_avail(input_ssl)
   ```
 
   <details>
@@ -1528,7 +1528,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
+- [`net.tls\mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645)
 
   Вернуть имя текущего набора шифров
 
@@ -1537,7 +1537,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_ciphersuite`](../../docs/core_catalog/bindings/net.lm2#L33645):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite(input_ssl)
   ```
 
   **Реализация C:** [ssl_tls.c:3184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3184)
@@ -1550,7 +1550,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809)
 
   Вернуть ID набора шифров, связанного с данным именем.
 
@@ -1559,7 +1559,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L31809):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id(input_ciphersuite_name)
   ```
 
   **Реализация C:** [ssl_ciphersuites.c:1890](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1890)
@@ -1572,7 +1572,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670)
 
   Вернуть идентификатор текущего набора шифров
 
@@ -1581,7 +1581,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_ciphersuite_id_from_ssl`](../../docs/core_catalog/bindings/net.lm2#L33670):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_id_from_ssl(input_ssl)
   ```
 
   **Реализация C:** [ssl_tls.c:3175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3175)
@@ -1594,7 +1594,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
+- [`net.tls\mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830)
 
   Вернуть имя набора шифров, связанного с данным ID.
 
@@ -1603,7 +1603,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_ciphersuite_name`](../../docs/core_catalog/bindings/net.lm2#L31830):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
+  net.tls\mbedtls\mbedtls_ssl_get_ciphersuite_name(input_ciphersuite_id)
   ```
 
   **Реализация C:** [ssl_ciphersuites.c:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_ciphersuites.c&lang=ru#line-1877)
@@ -1616,7 +1616,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
+- [`net.tls\mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891)
 
   Получите статус переговоров об использовании ранних данных.
 
@@ -1633,7 +1633,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_early_data_status`](../../docs/core_catalog/bindings/net.lm2#L33891):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_early_data_status(input_ssl)
   ```
 
   **Реализация C:** [ssl_tls13_client.c:2347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls13_client.c&lang=ru#line-2347)
@@ -1646,7 +1646,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
+- [`net.tls\mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209)
 
   Получите информацию о нашем запросе на использование расширения CID в текущем соединении.
 
@@ -1656,7 +1656,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_own_cid`](../../docs/core_catalog/bindings/net.lm2#L33209):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_get_own_cid(input_ssl input_enabled input_own_cid input_own_cid_len)
   ```
 
   <details>
@@ -1679,12 +1679,12 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
+- [`net.tls\mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850)
 
   **Форма вызова [`mbedtls_ssl_get_srtp_profile_as_string`](../../docs/core_catalog/bindings/net.lm2#L31850):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
+  net.tls\mbedtls\mbedtls_ssl_get_srtp_profile_as_string(input_profile)
   ```
 
   **Реализация в заголовке:** [ssl.h:4330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4330) · [LMX adapter: net.lm2:31845](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-31845)
@@ -1697,7 +1697,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
+- [`net.tls\mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968)
 
   Получите пользовательские данные в context SSL как integer.
 
@@ -1706,7 +1706,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33968):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_user_data_n(input_ssl)
   ```
 
   <details>
@@ -1726,7 +1726,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
+- [`net.tls\mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957)
 
   Получите пользовательские данные в context SSL в виде pointer.
 
@@ -1735,7 +1735,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33957):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_user_data_p(input_ssl)
   ```
 
   <details>
@@ -1755,7 +1755,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
+- [`net.tls\mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652)
 
   Вернуть текущую версию TLS
 
@@ -1764,7 +1764,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_version`](../../docs/core_catalog/bindings/net.lm2#L33652):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_version(input_ssl)
   ```
 
   <a id="worked-capi_02859286543d80c9"></a>
@@ -1773,7 +1773,7 @@ TLS защищает уже выбранное транспортное соед
   Сохраним адрес, возвращённый `mbedtls_ssl_get_version`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\tls\mbedtls\mbedtls_ssl_get_version(ssl)
+  const: address :@char net.tls\mbedtls\mbedtls_ssl_get_version(ssl)
   hasAddress :int (address != 0)
   ```
 
@@ -1789,7 +1789,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
+- [`net.tls\mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702)
 
   Возвращает версию протокола (D)TLS, согласованную в данном соединении.
 
@@ -1798,7 +1798,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_version_number`](../../docs/core_catalog/bindings/net.lm2#L33702):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_version_number(input_ssl)
   ```
 
   <details>
@@ -1831,14 +1831,14 @@ TLS защищает уже выбранное транспортное соед
 | `enable`, `own_cid`, `own_cid_len`, `info`, `ilen`, `allow_packing`, `mtu` | enable и own_cid задают собственный CID. info/ilen — идентификатор транспорта клиента для DTLS cookie. allow_packing разрешает упаковку записей, mtu ограничивает размер датаграммы в байтах. |
 | `ca_chain`, `ca_crl`, `crt`, `pw`, `pw_len`, `pwd` | Для текущего handshake задаются цепочка доверия/CRL и подсказки CA. EC-JPAKE получает пароль pw длиной pw_len байтов либо идентификатор непрозрачного ключа pwd. |
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838)
 
   Задайте для пользовательских данных в конфигурации SSL integer.
 
   **Форма вызова [`mbedtls_ssl_conf_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L32838):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
+  net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_n(input_conf input_n)
   ```
 
   <details>
@@ -1858,14 +1858,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
+- [`net.tls\mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524)
 
   Установите пользовательские данные в конфигурации SSL в pointer.
 
   **Форма вызова [`mbedtls_ssl_conf_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L32524):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
+  net.tls\mbedtls\mbedtls_ssl_conf_set_user_data_p(input_conf input_p)
   ```
 
   <details>
@@ -1887,7 +1887,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
+- [`net.tls\mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384)
 
   Загрузите разумные значения конфигурации по умолчанию SSL. (Сначала вам необходимо вызвать mbedtls_ssl_config_init().)
 
@@ -1896,7 +1896,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L32384):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
+  net.tls\mbedtls\mbedtls_ssl_config_defaults(input_conf input_endpoint input_transport input_preset)
   ```
 
   <details>
@@ -1918,14 +1918,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
+- [`net.tls\mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478)
 
   Установить задержку истечения срока действия файлов cookie (по умолчанию MBEDTLS_SSL_COOKIE_TIMEOUT).
 
   **Форма вызова [`mbedtls_ssl_cookie_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L33478):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
+  net.tls\mbedtls\mbedtls_ssl_cookie_set_timeout(input_ctx input_delay)
   ```
 
   **Реализация C:** [ssl_cookie.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-80)
@@ -1938,14 +1938,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
+- [`net.tls\mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465)
 
   Настройка context cookie (генерация ключей)
 
   **Форма вызова [`mbedtls_ssl_cookie_setup`](../../docs/core_catalog/bindings/net.lm2#L33465):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
+  net.tls\mbedtls\mbedtls_ssl_cookie_setup(input_ctx input_f_rng input_p_rng)
   ```
 
   **Реализация C:** [ssl_cookie.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-104)
@@ -1958,14 +1958,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
+- [`net.tls\mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071)
 
   Получите пользовательский context асинхронной операции.
 
   **Форма вызова [`mbedtls_ssl_set_async_operation_data`](../../docs/core_catalog/bindings/net.lm2#L33071):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_set_async_operation_data(input_ssl input_ctx)
   ```
 
   <details>
@@ -1985,14 +1985,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
+- [`net.tls\mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100)
 
   Установите базовые callback BIO для записи, чтения и чтения с timeout.
 
   **Форма вызова [`mbedtls_ssl_set_bio`](../../docs/core_catalog/bindings/net.lm2#L33100):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
+  net.tls\mbedtls\mbedtls_ssl_set_bio(input_ssl input_p_bio input_f_send input_f_recv input_f_recv_timeout)
   ```
 
   <details>
@@ -2028,7 +2028,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
+- [`net.tls\mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014)
 
   Настройте использование расширения Connection ID (CID)  при последующих рукопожатиях.
 
@@ -2038,7 +2038,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_cid`](../../docs/core_catalog/bindings/net.lm2#L33014):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_set_cid(input_ssl input_enable input_own_cid input_own_cid_len)
   ```
 
   <details>
@@ -2079,7 +2079,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
+- [`net.tls\mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948)
 
   Установите идентификационную информацию транспортного уровня клиента. (Только сервер. Только DTLS.)
 
@@ -2088,7 +2088,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_client_transport_id`](../../docs/core_catalog/bindings/net.lm2#L32948):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
+  net.tls\mbedtls\mbedtls_ssl_set_client_transport_id(input_ssl input_info input_ilen)
   ```
 
   <details>
@@ -2111,14 +2111,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
+- [`net.tls\mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422)
 
   Разрешить или запретить упаковку нескольких record рукопожатия в одну datagram.
 
   **Форма вызова [`mbedtls_ssl_set_datagram_packing`](../../docs/core_catalog/bindings/net.lm2#L33422):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
+  net.tls\mbedtls\mbedtls_ssl_set_datagram_packing(input_ssl input_allow_packing)
   ```
 
   <details>
@@ -2142,14 +2142,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
+- [`net.tls\mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253)
 
   Установите данные, необходимые для проверки сертификата узла для текущего рукопожатия.
 
   **Форма вызова [`mbedtls_ssl_set_hs_ca_chain`](../../docs/core_catalog/bindings/net.lm2#L33253):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ca_chain(input_ssl input_ca_chain input_ca_crl)
   ```
 
   <details>
@@ -2169,14 +2169,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
+- [`net.tls\mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163)
 
   Установите подсказки DN, отправляемые клиенту в сообщении CertificateRequest.
 
   **Форма вызова [`mbedtls_ssl_set_hs_dn_hints`](../../docs/core_catalog/bindings/net.lm2#L33163):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_dn_hints(input_ssl input_crt)
   ```
 
   <details>
@@ -2196,7 +2196,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978)
 
   Установите пароль EC J-PAKE для текущего рукопожатия.
 
@@ -2205,7 +2205,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password`](../../docs/core_catalog/bindings/net.lm2#L32978):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password(input_ssl input_pw input_pw_len)
   ```
 
   <details>
@@ -2230,7 +2230,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
+- [`net.tls\mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058)
 
   Установите непрозрачный пароль EC J-PAKE для текущего рукопожатия.
 
@@ -2239,7 +2239,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hs_ecjpake_password_opaque`](../../docs/core_catalog/bindings/net.lm2#L33058):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(input_ssl input_pwd)
   ```
 
   <a id="worked-capi_696d0506754a164e"></a>
@@ -2249,7 +2249,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
+      status := net.tls\mbedtls\mbedtls_ssl_set_hs_ecjpake_password_opaque(ssl pwd)
       succeeded := status = 0
   ```
 
@@ -2276,14 +2276,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
+- [`net.tls\mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437)
 
   Установите максимальную транспортную единицу (MTU). Специальное значение: 0 означает «не установлено» (без ограничений). Это представляет собой максимальный размер payload datagram, обрабатываемой транспортным уровнем (обычно UDP), определяемый сетевым каналом и stack. На практике это контролирует датаграмму максимального размера, которую уровень DTLS будет передавать callback f_send(), установленному с помощью `mbedtls_ssl_set_bio`().
 
   **Форма вызова [`mbedtls_ssl_set_mtu`](../../docs/core_catalog/bindings/net.lm2#L33437):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
+  net.tls\mbedtls\mbedtls_ssl_set_mtu(input_ssl input_mtu)
   ```
 
   <details>
@@ -2313,14 +2313,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
+- [`net.tls\mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116)
 
   Установите callback таймера (обязательно для DTLS.)
 
   **Форма вызова [`mbedtls_ssl_set_timer_cb`](../../docs/core_catalog/bindings/net.lm2#L33116):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
+  net.tls\mbedtls\mbedtls_ssl_set_timer_cb(input_ssl input_p_timer input_f_set_timer input_f_get_timer)
   ```
 
   <details>
@@ -2347,14 +2347,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
+- [`net.tls\mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449)
 
   Установите для пользовательских данных в context SSL integer.
 
   **Форма вызова [`mbedtls_ssl_set_user_data_n`](../../docs/core_catalog/bindings/net.lm2#L33449):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
+  net.tls\mbedtls\mbedtls_ssl_set_user_data_n(input_ssl input_n)
   ```
 
   <details>
@@ -2374,14 +2374,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
+- [`net.tls\mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082)
 
   Установите пользовательские данные в context SSL в pointer.
 
   **Форма вызова [`mbedtls_ssl_set_user_data_p`](../../docs/core_catalog/bindings/net.lm2#L33082):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
+  net.tls\mbedtls\mbedtls_ssl_set_user_data_p(input_ssl input_p)
   ```
 
   <details>
@@ -2403,7 +2403,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
+- [`net.tls\mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130)
 
   Настройте context SSL для использования.
 
@@ -2412,7 +2412,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_setup`](../../docs/core_catalog/bindings/net.lm2#L33130):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
+  net.tls\mbedtls\mbedtls_ssl_setup(input_ssl input_conf)
   ```
 
   <details>
@@ -2451,14 +2451,14 @@ TLS защищает уже выбранное транспортное соед
 
 `conf`, `ctx` и `ssl` — соответственно конфигурация TLS, контекст cookie и соединение. Соответствующая free-функция освобождает принадлежащие им ресурсы.
 
-- [`net\tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
+- [`net.tls\mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846)
 
   Освободите context конфигурации SSL.
 
   **Форма вызова [`mbedtls_ssl_config_free`](../../docs/core_catalog/bindings/net.lm2#L33846):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_free(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_config_free(input_conf)
   ```
 
   <details>
@@ -2478,14 +2478,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
+- [`net.tls\mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994)
 
   Бесплатный context файлов cookie
 
   **Форма вызова [`mbedtls_ssl_cookie_free`](../../docs/core_catalog/bindings/net.lm2#L33994):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_cookie_free(input_ctx)
   ```
 
   **Реализация C:** [ssl_cookie.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cookie.c&lang=ru#line-85)
@@ -2498,14 +2498,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
+- [`net.tls\mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977)
 
   Бесплатные элементы, на которые имеются ссылки, в context SSL и очистка memory.
 
   **Форма вызова [`mbedtls_ssl_free`](../../docs/core_catalog/bindings/net.lm2#L33977):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_free(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_free(input_ssl)
   ```
 
   <a id="worked-capi_144d5377e6f3d506"></a>
@@ -2515,7 +2515,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   if: releasePending
-      net\tls\mbedtls\mbedtls_ssl_free(ssl)
+      net.tls\mbedtls\mbedtls_ssl_free(ssl)
       releasePending := 0
   ```
 
@@ -2544,14 +2544,14 @@ TLS защищает уже выбранное транспортное соед
 
 `conf`, `ctx` и `ssl` — выделенные вызывающим структуры конфигурации, cookie и соединения. Init подготавливает их перед дальнейшей настройкой и использованием.
 
-- [`net\tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
+- [`net.tls\mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853)
 
   Инициализируйте context конфигурации SSL. Просто подготавливает context для mbedtls_ssl_config_defaults() или mbedtls_ssl_config_free().
 
   **Форма вызова [`mbedtls_ssl_config_init`](../../docs/core_catalog/bindings/net.lm2#L33853):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_config_init(input_conf)
+  net.tls\mbedtls\mbedtls_ssl_config_init(input_conf)
   ```
 
   <details>
@@ -2573,14 +2573,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
+- [`net.tls\mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001)
 
   Инициализировать context cookie
 
   **Форма вызова [`mbedtls_ssl_cookie_init`](../../docs/core_catalog/bindings/net.lm2#L34001):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_cookie_init(input_ctx)
   ```
 
   <details>
@@ -2600,14 +2600,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
+- [`net.tls\mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983)
 
   Инициализировать context SSL. Просто подготавливает context для mbedtls_ssl_setup() или mbedtls_ssl_free().
 
   **Форма вызова [`mbedtls_ssl_init`](../../docs/core_catalog/bindings/net.lm2#L33983):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_init(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_init(input_ssl)
   ```
 
   <a id="worked-capi_3b844e25a57e75b7"></a>
@@ -2617,7 +2617,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   if: settingsChanged
-      net\tls\mbedtls\mbedtls_ssl_init(ssl)
+      net.tls\mbedtls\mbedtls_ssl_init(ssl)
       settingsChanged := 0
   ```
 
@@ -2654,12 +2654,12 @@ TLS защищает уже выбранное транспортное соед
 | `ssl`, `info` | ssl — проверяемое соединение; запросы возвращают имя узла, сертификат партнёра или флаги проверки. info выбирает набор шифров для получения длины ключа в битах. |
 | `name_len`, `enabled`, `peer_cid`, `peer_cid_len` | Get_hs_sni возвращает байты имени SNI и записывает длину в name_len. Get_peer_cid заполняет признак enabled, буфер peer_cid и его длину; ёмкость буфера — MBEDTLS_SSL_CID_OUT_LEN_MAX. |
 
-- [`net\tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
+- [`net.tls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602)
 
   **Форма вызова [`mbedtls_ssl_ciphersuite_get_cipher_key_bitlen`](../../docs/core_catalog/bindings/net.lm2#L33602):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
+  net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(input_info)
   ```
 
   <a id="worked-capi_c2247abdfd7ddbcf"></a>
@@ -2668,7 +2668,7 @@ TLS защищает уже выбранное транспортное соед
   Сверим ответ `mbedtls_ssl_ciphersuite_get_cipher_key_bitlen` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t net\tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
+  observed :size_t net.tls\mbedtls\mbedtls_ssl_ciphersuite_get_cipher_key_bitlen(info)
   matches :int (observed = expected)
   ```
 
@@ -2684,7 +2684,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
+- [`net.tls\mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866)
 
   Получите имя хоста, сверенное с полученным сертификатом сервера. Он также используется для установки расширения ServerName TLS, если это расширение включено. (только на стороне клиента)
 
@@ -2693,7 +2693,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_hostname`](../../docs/core_catalog/bindings/net.lm2#L33866):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_hostname(input_ssl)
   ```
 
   **Реализация в заголовке:** [ssl.h:4142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-4142) · [LMX adapter: net.lm2:33858](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33858)
@@ -2706,7 +2706,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
+- [`net.tls\mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272)
 
   Получите значение расширения SNI для текущего рукопожатия. Доступно в `f_cert_cb` для `mbedtls_ssl_conf_cert_cb`(). Это то же значение, которое передается в callback `f_sni` для mbedtls_ssl_conf_sni() и может использоваться вместо mbedtls_ssl_conf_sni().
 
@@ -2719,7 +2719,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_hs_sni`](../../docs/core_catalog/bindings/net.lm2#L33272):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
+  net.tls\mbedtls\mbedtls_ssl_get_hs_sni(input_ssl input_name_len)
   ```
 
   **Реализация C:** [ssl_tls.c:1926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1926)
@@ -2732,7 +2732,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
+- [`net.tls\mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740)
 
   Верните сертификат узла из текущего соединения.
 
@@ -2744,7 +2744,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_peer_cert`](../../docs/core_catalog/bindings/net.lm2#L33740):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_peer_cert(input_ssl)
   ```
 
   <details>
@@ -2767,7 +2767,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
+- [`net.tls\mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186)
 
   Получите информацию об использовании расширения CID в текущем соединении.
 
@@ -2777,7 +2777,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_peer_cid`](../../docs/core_catalog/bindings/net.lm2#L33186):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
+  net.tls\mbedtls\mbedtls_ssl_get_peer_cid(input_ssl input_enabled input_peer_cid input_peer_cid_len)
   ```
 
   <details>
@@ -2801,7 +2801,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
+- [`net.tls\mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764)
 
   Вернуть результат проверки сертификата
 
@@ -2812,7 +2812,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_get_verify_result`](../../docs/core_catalog/bindings/net.lm2#L33764):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_verify_result(input_ssl)
   ```
 
   <details>
@@ -2843,14 +2843,14 @@ TLS защищает уже выбранное транспортное соед
 | `f_cert_cb`, `f_psk`, `p_psk`, `f_sni`, `p_sni`, `f_vrfy`, `p_vrfy` | Обработчики выбирают сертификат, PSK по идентификатору, настройки по SNI и результат проверки; p_psk/p_sni/p_vrfy содержат пользовательское состояние. |
 | `out`, `key_len`, `label`, `label_len`, `context`, `context_len`, `use_context` | Export_keying_material записывает key_len байтов в out. Метка label с длиной отделяет назначение ключа; use_context включает дополнительные context/context_len. |
 
-- [`net\tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
+- [`net.tls\mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225)
 
   Установите режим проверки сертификата. По умолчанию: NONE на сервере, REQUIRED на клиенте.
 
   **Форма вызова [`mbedtls_ssl_conf_authmode`](../../docs/core_catalog/bindings/net.lm2#L32225):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
+  net.tls\mbedtls\mbedtls_ssl_conf_authmode(input_conf input_authmode)
   ```
 
   <details>
@@ -2871,14 +2871,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
+- [`net.tls\mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455)
 
   Установите callback выбора сертификата (только на стороне сервера).
 
   **Форма вызова [`mbedtls_ssl_conf_cert_cb`](../../docs/core_catalog/bindings/net.lm2#L32455):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_cb(input_conf input_f_cert_cb)
   ```
 
   <details>
@@ -2898,14 +2898,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
+- [`net.tls\mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597)
 
   Установите профиль безопасности X.509, используемый для проверки.
 
   **Форма вызова [`mbedtls_ssl_conf_cert_profile`](../../docs/core_catalog/bindings/net.lm2#L32597):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_profile(input_conf input_profile)
   ```
 
   <details>
@@ -2925,14 +2925,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
+- [`net.tls\mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023)
 
   Отправлять ли список приемлемых центров сертификации в сообщениях CertificateRequest. (По умолчанию: отправить)
 
   **Форма вызова [`mbedtls_ssl_conf_cert_req_ca_list`](../../docs/core_catalog/bindings/net.lm2#L32023):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
+  net.tls\mbedtls\mbedtls_ssl_conf_cert_req_ca_list(input_conf input_cert_req_ca_list)
   ```
 
   **Реализация C:** [ssl_tls.c:3011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-3011)
@@ -2945,7 +2945,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
+- [`net.tls\mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701)
 
   Установите собственную цепочку сертификатов и private key.
 
@@ -2954,7 +2954,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_own_cert`](../../docs/core_catalog/bindings/net.lm2#L32701):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
+  net.tls\mbedtls\mbedtls_ssl_conf_own_cert(input_conf input_own_cert input_pk_key)
   ```
 
   <details>
@@ -2981,7 +2981,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
+- [`net.tls\mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170)
 
   Настройте предварительно общие ключи (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
@@ -2992,7 +2992,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_psk`](../../docs/core_catalog/bindings/net.lm2#L32170):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk(input_conf input_psk input_psk_len input_psk_identity input_psk_identity_len)
   ```
 
   <details>
@@ -3019,14 +3019,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
+- [`net.tls\mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413)
 
   Установите callback PSK (только на стороне сервера).
 
   **Форма вызова [`mbedtls_ssl_conf_psk_cb`](../../docs/core_catalog/bindings/net.lm2#L32413):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk_cb(input_conf input_f_psk input_p_psk)
   ```
 
   <details>
@@ -3061,7 +3061,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
+- [`net.tls\mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498)
 
   Настройте один или несколько непрозрачных предварительных общих ключей (PSK) и их идентификаторы для использования в наборах шифров на основе PSK.
 
@@ -3072,7 +3072,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_conf_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L32498):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
+  net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(input_conf input_psk input_psk_identity input_psk_identity_len)
   ```
 
   <a id="worked-capi_86cda8e0f50add2e"></a>
@@ -3082,7 +3082,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
+      status := net.tls\mbedtls\mbedtls_ssl_conf_psk_opaque(conf psk psk_identity psk_identity_len)
       succeeded := status = 0
   ```
 
@@ -3112,14 +3112,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
+- [`net.tls\mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427)
 
   Установите callback расширения ServerName TLS на стороне сервера (необязательно, только на стороне сервера).
 
   **Форма вызова [`mbedtls_ssl_conf_sni`](../../docs/core_catalog/bindings/net.lm2#L32427):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
+  net.tls\mbedtls\mbedtls_ssl_conf_sni(input_conf input_f_sni input_p_sni)
   ```
 
   <details>
@@ -3141,14 +3141,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
+- [`net.tls\mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092)
 
   Установите поддерживаемые режимы key exchange для подключений TLS 1.3 .
 
   **Форма вызова [`mbedtls_ssl_conf_tls13_key_exchange_modes`](../../docs/core_catalog/bindings/net.lm2#L32092):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
+  net.tls\mbedtls\mbedtls_ssl_conf_tls13_key_exchange_modes(input_conf input_kex_modes)
   ```
 
   <details>
@@ -3174,14 +3174,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
+- [`net.tls\mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442)
 
   Установите callback для проверки (необязательно).
 
   **Форма вызова [`mbedtls_ssl_conf_verify`](../../docs/core_catalog/bindings/net.lm2#L32442):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
+  net.tls\mbedtls\mbedtls_ssl_conf_verify(input_conf input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -3203,7 +3203,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
+- [`net.tls\mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392)
 
   TLS-Exporter для получения общих симметричных ключей между сервером и клиентом.
 
@@ -3214,7 +3214,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_export_keying_material`](../../docs/core_catalog/bindings/net.lm2#L33392):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
+  net.tls\mbedtls\mbedtls_ssl_export_keying_material(input_ssl input_out input_key_len input_label input_label_len input_context input_context_len input_use_context)
   ```
 
   <details>
@@ -3245,14 +3245,14 @@ TLS защищает уже выбранное транспортное соед
 | `psk`, `psk_len` | Set_hs_psk получает psk_len байтов секрета; set_hs_psk_opaque получает идентификатор ключа PSA в psk. |
 | `f_export_keys`, `p_export_keys`, `f_vrfy`, `p_vrfy` | Обработчик экспорта ключей и обработчик проверки получают соответствующее пользовательское состояние. |
 
-- [`net\tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
+- [`net.tls\mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223)
 
   Настройте callback экспорта ключа. (По умолчанию: нет.)
 
   **Форма вызова [`mbedtls_ssl_set_export_keys_cb`](../../docs/core_catalog/bindings/net.lm2#L33223):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
+  net.tls\mbedtls\mbedtls_ssl_set_export_keys_cb(input_ssl input_f_export_keys input_p_export_keys)
   ```
 
   <details>
@@ -3274,7 +3274,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
+- [`net.tls\mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856)
 
   Установите или сбросьте имя хоста, чтобы сверить его с полученным сертификатом узла. На клиенте это также устанавливает расширение ServerName TLS, если это расширение включено. На клиенте TLS 1.3  это также устанавливает имя сервера в билете возобновления сеанса, если эта функция включена.
 
@@ -3286,7 +3286,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hostname`](../../docs/core_catalog/bindings/net.lm2#L32856):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
+  net.tls\mbedtls\mbedtls_ssl_set_hostname(input_ssl input_hostname)
   ```
 
   <details>
@@ -3310,14 +3310,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
+- [`net.tls\mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990)
 
   Установите режим авторизации для текущего рукопожатия.
 
   **Форма вызова [`mbedtls_ssl_set_hs_authmode`](../../docs/core_catalog/bindings/net.lm2#L32990):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_authmode(input_ssl input_authmode)
   ```
 
   <details>
@@ -3337,7 +3337,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
+- [`net.tls\mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239)
 
   Установите собственный сертификат и ключ для текущего рукопожатия
 
@@ -3346,7 +3346,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hs_own_cert`](../../docs/core_catalog/bindings/net.lm2#L33239):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_own_cert(input_ssl input_own_cert input_pk_key)
   ```
 
   <details>
@@ -3368,7 +3368,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
+- [`net.tls\mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963)
 
   Установите общий ключ (PSK) для текущего рукопожатия.
 
@@ -3378,7 +3378,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hs_psk`](../../docs/core_catalog/bindings/net.lm2#L32963):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_psk(input_ssl input_psk input_psk_len)
   ```
 
   <details>
@@ -3400,7 +3400,7 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
+- [`net.tls\mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045)
 
   Установите непрозрачный общий ключ (PSK) для текущего рукопожатия.
 
@@ -3410,7 +3410,7 @@ TLS защищает уже выбранное транспортное соед
   **Форма вызова [`mbedtls_ssl_set_hs_psk_opaque`](../../docs/core_catalog/bindings/net.lm2#L33045):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
+  net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(input_ssl input_psk)
   ```
 
   <a id="worked-capi_fd684eab918b6822"></a>
@@ -3420,7 +3420,7 @@ TLS защищает уже выбранное транспортное соед
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
+      status := net.tls\mbedtls\mbedtls_ssl_set_hs_psk_opaque(ssl psk)
       succeeded := status = 0
   ```
 
@@ -3445,14 +3445,14 @@ TLS защищает уже выбранное транспортное соед
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
+- [`net.tls\mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029)
 
   Установите callback для проверки конкретного соединения (optional).
 
   **Форма вызова [`mbedtls_ssl_set_verify`](../../docs/core_catalog/bindings/net.lm2#L33029):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
+  net.tls\mbedtls\mbedtls_ssl_set_verify(input_ssl input_f_vrfy input_p_vrfy)
   ```
 
   <details>
@@ -3486,14 +3486,14 @@ Handshake согласует параметры и проверяет сторо
 | `min`, `max`, `allow_legacy`, `renegotiation`, `max_records`, `period` | min/max — границы тайм-аута DTLS в миллисекундах. Флаги управляют повторным согласованием; max_records ограничивает ожидание реакции партнёра. period — порог счётчика записей как 64-битное число в big-endian, не интервал времени. |
 | `dtls_srtp_info` | Выходная структура с согласованным профилем DTLS-SRTP и связанными параметрами. |
 
-- [`net\tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
+- [`net.tls\mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826)
 
   Установите значения timeout повторной передачи для подтверждения связи DTLS. (Только для DTLS, на TLS это не влияет.)
 
   **Форма вызова [`mbedtls_ssl_conf_handshake_timeout`](../../docs/core_catalog/bindings/net.lm2#L32826):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
+  net.tls\mbedtls\mbedtls_ssl_conf_handshake_timeout(input_conf input_min input_max)
   ```
 
   <details>
@@ -3521,14 +3521,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
+- [`net.tls\mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210)
 
   Предотвратите или разрешите пересмотр устаревших условий. (По умолчанию: MBEDTLS_SSL_LEGACY_NO_RENEGOTIATION)
 
   **Форма вызова [`mbedtls_ssl_conf_legacy_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32210):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
+  net.tls\mbedtls\mbedtls_ssl_conf_legacy_renegotiation(input_conf input_allow_legacy)
   ```
 
   <details>
@@ -3555,14 +3555,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
+- [`net.tls\mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294)
 
   Включить/отключить поддержку повторного согласования для соединения, инициированного узлом (по умолчанию: MBEDTLS_SSL_RENEGOTIATION_DISABLED)
 
   **Форма вызова [`mbedtls_ssl_conf_renegotiation`](../../docs/core_catalog/bindings/net.lm2#L32294):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation(input_conf input_renegotiation)
   ```
 
   <details>
@@ -3584,14 +3584,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268)
 
   Принудительно выполнять запросы на повторное согласование. (По умолчанию: принудительно, max_records = 16)
 
   **Форма вызова [`mbedtls_ssl_conf_renegotiation_enforced`](../../docs/core_catalog/bindings/net.lm2#L32268):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_enforced(input_conf input_max_records)
   ```
 
   <details>
@@ -3622,14 +3622,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
+- [`net.tls\mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129)
 
   Установите порог счетчика record для периодического повторного согласования. (По умолчанию: 2^48 - 1)
 
   **Форма вызова [`mbedtls_ssl_conf_renegotiation_period`](../../docs/core_catalog/bindings/net.lm2#L32129):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
+  net.tls\mbedtls\mbedtls_ssl_conf_renegotiation_period(input_conf input_period)
   ```
 
   <details>
@@ -3655,14 +3655,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
+- [`net.tls\mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946)
 
   Получите согласованную информацию DTLS-SRTP : профиль защиты и значение MKI.
 
   **Форма вызова [`mbedtls_ssl_get_dtls_srtp_negotiation_result`](../../docs/core_catalog/bindings/net.lm2#L31946):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
+  net.tls\mbedtls\mbedtls_ssl_get_dtls_srtp_negotiation_result(input_ssl input_dtls_srtp_info)
   ```
 
   <details>
@@ -3682,7 +3682,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
+- [`net.tls\mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913)
 
   Выполните рукопожатие SSL.
 
@@ -3699,7 +3699,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_handshake`](../../docs/core_catalog/bindings/net.lm2#L33913):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_handshake(input_ssl)
   ```
 
   <details>
@@ -3745,7 +3745,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
+- [`net.tls\mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920)
 
   Выполните один шаг рукопожатия SSL.
 
@@ -3754,7 +3754,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_handshake_step`](../../docs/core_catalog/bindings/net.lm2#L33920):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_handshake_step(input_ssl)
   ```
 
   <details>
@@ -3783,7 +3783,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
+- [`net.tls\mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929)
 
   После вызова mbedtls_ssl_handshake() для запуска рукопожатия SSL вы можете вызвать эту function, чтобы проверить, завершилось ли рукопожатие для данного context SSL. Эту function также следует использовать для определения момента прекращения вызова mbedtls_handshake_step() для этого context.
 
@@ -3792,7 +3792,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_is_handshake_over`](../../docs/core_catalog/bindings/net.lm2#L33929):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_is_handshake_over(input_ssl)
   ```
 
   <a id="worked-capi_5287956b5db49442"></a>
@@ -3801,7 +3801,7 @@ Handshake согласует параметры и проверяет сторо
   Сохраним ответ `mbedtls_ssl_is_handshake_over` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net\tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
+  int: matches := 0, flag := net.tls\mbedtls\mbedtls_ssl_is_handshake_over(ssl)
   if: flag
       matches += 1
   ```
@@ -3818,7 +3818,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
+- [`net.tls\mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938)
 
   Инициируйте повторное согласование SSL в работающем соединении. Клиент: выполните повторное согласование прямо сейчас. Сервер: повторное согласование запроса, которое будет выполнено во время следующего вызова mbedtls_ssl_read(), если оно будет выполнено клиентом.
 
@@ -3827,7 +3827,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_renegotiate`](../../docs/core_catalog/bindings/net.lm2#L33938):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_renegotiate(input_ssl)
   ```
 
   <details>
@@ -3863,14 +3863,14 @@ Handshake согласует параметры и проверяет сторо
 
 `cache`, `ctx` и `session` — освобождаемые кэш сеансов, контекст билетов и сохранённая сессия соответственно.
 
-- [`net\tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
+- [`net.tls\mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808)
 
   Бесплатные ссылочные элементы в context cache и очистка memory.
 
   **Форма вызова [`mbedtls_ssl_cache_free`](../../docs/core_catalog/bindings/net.lm2#L33808):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_free(input_cache)
   ```
 
   <a id="worked-capi_795ffe3e44f5d086"></a>
@@ -3880,7 +3880,7 @@ Handshake согласует параметры и проверяет сторо
 
   ```lm2
   if: releasePending
-      net\tls\mbedtls\mbedtls_ssl_cache_free(cache)
+      net.tls\mbedtls\mbedtls_ssl_cache_free(cache)
       releasePending := 0
   ```
 
@@ -3896,14 +3896,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
+- [`net.tls\mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011)
 
   Бесплатные ссылочные элементы в сеансе SSL, включая сертификат узла и очистку memory.
 
   **Форма вызова [`mbedtls_ssl_session_free`](../../docs/core_catalog/bindings/net.lm2#L34011):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_free(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_free(input_session)
   ```
 
   <details>
@@ -3923,14 +3923,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
+- [`net.tls\mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027)
 
   Освободите содержимое context и обнулите его.
 
   **Форма вызова [`mbedtls_ssl_ticket_free`](../../docs/core_catalog/bindings/net.lm2#L34027):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_ticket_free(input_ctx)
   ```
 
   <details>
@@ -3959,7 +3959,7 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `data`, `session_id`, `session_id_len` | cache/data выбирает кэш; cache_get ищет запись по session_id длиной session_id_len байтов. Get_timeout возвращает срок хранения кэша в секундах. |
 | `ssl`, `session`, `ticket_creation_time` | Get_session копирует сессию соединения ssl в session; cache_get тоже заполняет session. Остальные запросы читают её; ticket_creation_time получает время создания билета в миллисекундах. |
 
-- [`net\tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
+- [`net.tls\mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931)
 
   Реализация callback для получения cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
@@ -3969,7 +3969,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_cache_get`](../../docs/core_catalog/bindings/net.lm2#L31931):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
+  net.tls\mbedtls\mbedtls_ssl_cache_get(input_data input_session_id input_session_id_len input_session)
   ```
 
   **Реализация C:** [ssl_cache.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-74)
@@ -3982,7 +3982,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
+- [`net.tls\mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799)
 
   Получить timeout cache
 
@@ -3991,7 +3991,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_cache_get_timeout`](../../docs/core_catalog/bindings/net.lm2#L33799):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_get_timeout(input_cache)
   ```
 
   <details>
@@ -4011,7 +4011,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
+- [`net.tls\mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964)
 
   Экспортируйте сеанс, чтобы возобновить его позже.
 
@@ -4021,7 +4021,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_get_session`](../../docs/core_catalog/bindings/net.lm2#L31964):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
+  net.tls\mbedtls\mbedtls_ssl_get_session(input_ssl input_session)
   ```
 
   <details>
@@ -4047,7 +4047,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
+- [`net.tls\mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776)
 
   Получите идентификатор набора шифров.
 
@@ -4056,7 +4056,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_get_ciphersuite_id`](../../docs/core_catalog/bindings/net.lm2#L33776):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_get_ciphersuite_id(input_session)
   ```
 
   **Реализация в заголовке:** [ssl.h:2822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fmbedtls%2Fssl.h&lang=ru#line-2822) · [LMX adapter: net.lm2:33769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-33769)
@@ -4069,7 +4069,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
+- [`net.tls\mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787)
 
   Получите размер идентификатора сеанса.
 
@@ -4078,7 +4078,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_get_id_len`](../../docs/core_catalog/bindings/net.lm2#L33787):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_get_id_len(input_session)
   ```
 
   <a id="worked-capi_ef1f92a96f78ef03"></a>
@@ -4087,7 +4087,7 @@ Handshake согласует параметры и проверяет сторо
   Сверим ответ `mbedtls_ssl_session_get_id_len` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :size_t net\tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
+  observed :size_t net.tls\mbedtls\mbedtls_ssl_session_get_id_len(session)
   matches :int (observed = expected)
   ```
 
@@ -4103,7 +4103,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
+- [`net.tls\mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515)
 
   Получите время создания билета сеанса.
 
@@ -4112,7 +4112,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_get_ticket_creation_time`](../../docs/core_catalog/bindings/net.lm2#L33515):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
+  net.tls\mbedtls\mbedtls_ssl_session_get_ticket_creation_time(input_session input_ticket_creation_time)
   ```
 
   <details>
@@ -4141,14 +4141,14 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `ctx`, `session`, `ssl` | Init подготавливает структуры кэша, билетов или сессии. Session_reset очищает состояние соединения ssl для повторного использования, сохраняя установленные приложением переменные и обработчики. |
 | `conf`, `num_tickets`, `signal_new_session_tickets` | В конфигурации num_tickets задаёт число новых билетов TLS 1.3; signal_new_session_tickets включает уведомление приложения об их получении. |
 
-- [`net\tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
+- [`net.tls\mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814)
 
   Инициализируйте context cache SSL.
 
   **Форма вызова [`mbedtls_ssl_cache_init`](../../docs/core_catalog/bindings/net.lm2#L33814):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
+  net.tls\mbedtls\mbedtls_ssl_cache_init(input_cache)
   ```
 
   <details>
@@ -4168,14 +4168,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
+- [`net.tls\mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790)
 
   Количество сообщений NewSessionTicket, которые сервер должен отправить после завершения рукопожатия.
 
   **Форма вызова [`mbedtls_ssl_conf_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32790):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_new_session_tickets(input_conf input_num_tickets)
   ```
 
   <details>
@@ -4199,14 +4199,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
+- [`net.tls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306)
 
   Включить/отключить обработку сообщений TLS 1.3 NewSessionTicket (только клиент, TLS 1.3 only).
 
   **Форма вызова [`mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32306):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_tls13_enable_signal_new_session_tickets(input_conf input_signal_new_session_tickets)
   ```
 
   <details>
@@ -4232,14 +4232,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
+- [`net.tls\mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017)
 
   Инициализировать structure сеанса SSL
 
   **Форма вызова [`mbedtls_ssl_session_init`](../../docs/core_catalog/bindings/net.lm2#L34017):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_init(input_session)
+  net.tls\mbedtls\mbedtls_ssl_session_init(input_session)
   ```
 
   **Реализация C:** [ssl_tls.c:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_tls.c&lang=ru#line-1054)
@@ -4252,7 +4252,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
+- [`net.tls\mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946)
 
   Сбросьте уже инициализированный context SSL для повторного использования, сохранив при этом заданные приложением переменные, pointer function и данные.
 
@@ -4261,7 +4261,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_reset`](../../docs/core_catalog/bindings/net.lm2#L33946):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_session_reset(input_ssl)
   ```
 
   <a id="worked-capi_947631777c9cecc2"></a>
@@ -4270,7 +4270,7 @@ Handshake согласует параметры и проверяет сторо
   Проверим, успешно ли завершился вызов `mbedtls_ssl_session_reset`.
 
   ```lm2
-  int: status := net\tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
+  int: status := net.tls\mbedtls\mbedtls_ssl_session_reset(ssl), succeeded := status = 0
   ```
 
   При успехе получим 1. При ошибке исходный код остаётся в `status`, по нему можно уточнить причину.
@@ -4292,14 +4292,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
+- [`net.tls\mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033)
 
   Инициализируйте context заявки. (Просто подготовьте его для mbedtls_ssl_ticket_setup() или mbedtls_ssl_ticket_free().)
 
   **Форма вызова [`mbedtls_ssl_ticket_init`](../../docs/core_catalog/bindings/net.lm2#L34033):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
+  net.tls\mbedtls\mbedtls_ssl_ticket_init(input_ctx)
   ```
 
   <details>
@@ -4330,7 +4330,7 @@ Handshake согласует параметры и проверяет сторо
 | `session`, `buf`, `len`, `buf_len`, `olen` | Session_load читает len байтов buf в session; save записывает её в buf ёмкостью buf_len и сообщает необходимую/записанную длину через olen. |
 | `ctx`, `name`, `nlength`, `k`, `klength`, `lifetime` | Ticket_rotate меняет ключ контекста ctx: name/nlength — имя ключа, k/klength — его байты. lifetime — срок действия билета в секундах. |
 
-- [`net\tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
+- [`net.tls\mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893)
 
   Удалить запись cache сеанса ID (thread-safe, если MBEDTLS_THREADING_C включен)
 
@@ -4340,7 +4340,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_cache_remove`](../../docs/core_catalog/bindings/net.lm2#L31893):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
+  net.tls\mbedtls\mbedtls_ssl_cache_remove(input_data input_session_id input_session_id_len)
   ```
 
   <a id="worked-capi_162ac2f2b9b4b41d"></a>
@@ -4350,7 +4350,7 @@ Handshake согласует параметры и проверяет сторо
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
+      status := net.tls\mbedtls\mbedtls_ssl_cache_remove(data session_id session_id_len)
       succeeded := status = 0
   ```
 
@@ -4366,14 +4366,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
+- [`net.tls\mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541)
 
   Установите callback cache сеанса (только на стороне сервера). Если этот параметр не установлен, возобновление сеанса не выполняется (за исключением случаев, когда билеты сеанса также включены).
 
   **Форма вызова [`mbedtls_ssl_conf_session_cache`](../../docs/core_catalog/bindings/net.lm2#L32541):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_cache(input_conf input_p_cache input_f_get_cache input_f_set_cache)
   ```
 
   <details>
@@ -4400,14 +4400,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
+- [`net.tls\mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344)
 
   Включить/отключить билеты сеанса TLS 1.2  (только клиент, TLS 1.2 only). Включено по умолчанию.
 
   **Форма вызова [`mbedtls_ssl_conf_session_tickets`](../../docs/core_catalog/bindings/net.lm2#L32344):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_tickets(input_conf input_use_tickets)
   ```
 
   <details>
@@ -4427,14 +4427,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
+- [`net.tls\mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685)
 
   Настройте callback билета сеанса SSL (только для сервера). (По умолчанию: нет.)
 
   **Форма вызова [`mbedtls_ssl_conf_session_tickets_cb`](../../docs/core_catalog/bindings/net.lm2#L32685):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
+  net.tls\mbedtls\mbedtls_ssl_conf_session_tickets_cb(input_conf input_f_ticket_write input_f_ticket_parse input_p_ticket)
   ```
 
   <details>
@@ -4456,7 +4456,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
+- [`net.tls\mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501)
 
   Загрузите сериализованные данные сеанса в structure сеанса. На клиенте это можно использовать для загрузки сохраненных сеансов перед их возобновлением с помощью mbedtls_ssl_set_session(). На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
@@ -4469,7 +4469,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_load`](../../docs/core_catalog/bindings/net.lm2#L33501):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_session_load(input_session input_buf input_len)
   ```
 
   <details>
@@ -4503,7 +4503,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
+- [`net.tls\mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988)
 
   Сохраните structure сеанса как сериализованные данные в buffer. На клиенте это можно использовать для сохранения данных сеанса, возможно, в энергонезависимом storage, для последующего возобновления. На сервере это можно использовать для альтернативных реализаций cache сеансов или билетов сеансов.
 
@@ -4514,7 +4514,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_session_save`](../../docs/core_catalog/bindings/net.lm2#L31988):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
+  net.tls\mbedtls\mbedtls_ssl_session_save(input_session input_buf input_buf_len input_olen)
   ```
 
   <details>
@@ -4547,7 +4547,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
+- [`net.tls\mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540)
 
   Заменить cryptographic key билета сеанса на новый указанный ключ. Обеспечивает внешнее управление ротацией cryptographic key билетов сеанса, например. для синхронизации между разными машинами. Если эта function не используется или не вызывается до истечения срока действия билета, новый cryptographic key билета сеанса генерируется внутри системы, чтобы избежать неограниченного lifetime cryptographic key билета сеанса.
 
@@ -4556,7 +4556,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_ticket_rotate`](../../docs/core_catalog/bindings/net.lm2#L33540):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
+  net.tls\mbedtls\mbedtls_ssl_ticket_rotate(input_ctx input_name input_nlength input_k input_klength input_lifetime)
   ```
 
   <details>
@@ -4596,7 +4596,7 @@ Handshake согласует параметры и проверяет сторо
 | `cache`, `max`, `timeout` | max ограничивает число записей кэша; timeout задаёт срок хранения в секундах. |
 | `ctx`, `f_rng`, `p_rng`, `cipher`, `lifetime` | Ticket_setup получает генератор случайных байтов и его состояние, алгоритм защиты билетов cipher и срок действия lifetime в секундах. |
 
-- [`net\tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
+- [`net.tls\mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911)
 
   Реализация callback набора cache (thread-safe, если включен MBEDTLS_THREADING_C)
 
@@ -4606,7 +4606,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_cache_set`](../../docs/core_catalog/bindings/net.lm2#L31911):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
+  net.tls\mbedtls\mbedtls_ssl_cache_set(input_data input_session_id input_session_id_len input_session)
   ```
 
   **Реализация C:** [ssl_cache.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-246)
@@ -4619,14 +4619,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
+- [`net.tls\mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000)
 
   Установите максимальное количество записей в cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_MAX_ENTRIES (50))).
 
   **Форма вызова [`mbedtls_ssl_cache_set_max_entries`](../../docs/core_catalog/bindings/net.lm2#L32000):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
+  net.tls\mbedtls\mbedtls_ssl_cache_set_max_entries(input_cache input_max)
   ```
 
   **Реализация C:** [ssl_cache.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_cache.c&lang=ru#line-381)
@@ -4639,14 +4639,14 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
+- [`net.tls\mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011)
 
   Установите timeout cache (по умолчанию: MBEDTLS_SSL_CACHE_DEFAULT_TIMEOUT (1 day))
 
   **Форма вызова [`mbedtls_ssl_cache_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L32011):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
+  net.tls\mbedtls\mbedtls_ssl_cache_set_timeout(input_cache input_timeout)
   ```
 
   <details>
@@ -4666,7 +4666,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
+- [`net.tls\mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150)
 
   Загрузите сеанс для возобновления сеанса.
 
@@ -4677,7 +4677,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_set_session`](../../docs/core_catalog/bindings/net.lm2#L33150):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
+  net.tls\mbedtls\mbedtls_ssl_set_session(input_ssl input_session)
   ```
 
   <a id="worked-capi_b5c6e7cc0487f26a"></a>
@@ -4687,7 +4687,7 @@ Handshake согласует параметры и проверяет сторо
 
   ```lm2
   int:
-      status := net\tls\mbedtls\mbedtls_ssl_set_session(ssl session)
+      status := net.tls\mbedtls\mbedtls_ssl_set_session(ssl session)
       succeeded := status = 0
   ```
 
@@ -4721,7 +4721,7 @@ Handshake согласует параметры и проверяет сторо
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
+- [`net.tls\mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562)
 
   Подготовьте context для фактического использования
 
@@ -4730,7 +4730,7 @@ Handshake согласует параметры и проверяет сторо
   **Форма вызова [`mbedtls_ssl_ticket_setup`](../../docs/core_catalog/bindings/net.lm2#L33562):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
+  net.tls\mbedtls\mbedtls_ssl_ticket_setup(input_ctx input_f_rng input_p_rng input_cipher input_lifetime)
   ```
 
   <details>
@@ -4765,7 +4765,7 @@ Read и write обрабатывают прикладные байты чере�
 | `buf`, `len`, `buflen` | Read заполняет buf ёмкостью len, write читает len байтов; успешный результат сообщает фактическое число байтов. Check_record проверяет первую запись DTLS в буфере длиной buflen и изменяет этот буфер. |
 | `level`, `message` | Уровень и код TLS alert, отправляемого партнёру; close_notify посылает уведомление о завершении соединения. |
 
-- [`net\tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
+- [`net.tls\mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663)
 
   Проверьте, есть ли данные, уже прочитанные из базового транспорта, но еще не обработанные.
 
@@ -4774,7 +4774,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_check_pending`](../../docs/core_catalog/bindings/net.lm2#L33663):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_check_pending(input_ssl)
   ```
 
   <a id="worked-capi_8fa7b1f1b08677fa"></a>
@@ -4784,7 +4784,7 @@ Read и write обрабатывают прикладные байты чере�
 
   ```lm2
   int:
-      observed := net\tls\mbedtls\mbedtls_ssl_check_pending(ssl)
+      observed := net.tls\mbedtls\mbedtls_ssl_check_pending(ssl)
       matches := observed = expected
   ```
 
@@ -4818,7 +4818,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
+- [`net.tls\mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878)
 
   Проверьте, содержит ли buffer действительную и аутентичную record, которую раньше не видели. (только DTLS).
 
@@ -4832,7 +4832,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_check_record`](../../docs/core_catalog/bindings/net.lm2#L32878):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
+  net.tls\mbedtls\mbedtls_ssl_check_record(input_ssl input_buf input_buflen)
   ```
 
   <details>
@@ -4858,7 +4858,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
+- [`net.tls\mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877)
 
   Уведомить партнера о закрытии соединения
 
@@ -4867,7 +4867,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_close_notify`](../../docs/core_catalog/bindings/net.lm2#L33877):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_close_notify(input_ssl)
   ```
 
   <details>
@@ -4887,14 +4887,14 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
+- [`net.tls\mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045)
 
   Включить или отключить Encrypt-then-MAC (по умолчанию: MBEDTLS_SSL_ETM_ENABLED)
 
   **Форма вызова [`mbedtls_ssl_conf_encrypt_then_mac`](../../docs/core_catalog/bindings/net.lm2#L32045):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
+  net.tls\mbedtls\mbedtls_ssl_conf_encrypt_then_mac(input_conf input_etm)
   ```
 
   <details>
@@ -4914,14 +4914,14 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
+- [`net.tls\mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813)
 
   Установите период timeout для mbedtls_ssl_read() (по умолчанию: без timeout.)
 
   **Форма вызова [`mbedtls_ssl_conf_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L32813):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
+  net.tls\mbedtls\mbedtls_ssl_conf_read_timeout(input_conf input_timeout)
   ```
 
   <details>
@@ -4945,7 +4945,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
+- [`net.tls\mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677)
 
   Возвращает текущую максимальную payload входящей record в byte.
 
@@ -4954,7 +4954,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_get_max_in_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33677):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_max_in_record_payload(input_ssl)
   ```
 
   <details>
@@ -4978,7 +4978,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
+- [`net.tls\mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684)
 
   Возвращает текущую максимальную payload исходящей record в byte.
 
@@ -4987,7 +4987,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_get_max_out_record_payload`](../../docs/core_catalog/bindings/net.lm2#L33684):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_max_out_record_payload(input_ssl)
   ```
 
   <details>
@@ -5013,7 +5013,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
+- [`net.tls\mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691)
 
   Возвращает (максимальное) количество byte, добавленных слоем record: заголовок + шифрование/заголовок MAC (включая заполнение)
 
@@ -5022,7 +5022,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_get_record_expansion`](../../docs/core_catalog/bindings/net.lm2#L33691):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
+  net.tls\mbedtls\mbedtls_ssl_get_record_expansion(input_ssl)
   ```
 
   **Реализация C:** [ssl_msg.c:5646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fssl_msg.c&lang=ru#line-5646)
@@ -5035,7 +5035,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
+- [`net.tls\mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310)
 
   Прочитать не более 'len' byte данных приложения.
 
@@ -5053,7 +5053,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_read`](../../docs/core_catalog/bindings/net.lm2#L33310):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_read(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -5092,7 +5092,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
+- [`net.tls\mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323)
 
   Прочитайте не более 'len' byte ранних данных.
 
@@ -5105,7 +5105,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_read_early_data`](../../docs/core_catalog/bindings/net.lm2#L33323):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_read_early_data(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -5141,7 +5141,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
+- [`net.tls\mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408)
 
   Отправить предупреждающее сообщение
 
@@ -5150,7 +5150,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_send_alert_message`](../../docs/core_catalog/bindings/net.lm2#L33408):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
+  net.tls\mbedtls\mbedtls_ssl_send_alert_message(input_ssl input_level input_message)
   ```
 
   <details>
@@ -5170,7 +5170,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
+- [`net.tls\mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920)
 
   Попробуйте записать ровно 'len' byte данных приложения
 
@@ -5186,7 +5186,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_write`](../../docs/core_catalog/bindings/net.lm2#L32920):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_write(input_ssl input_buf input_len)
   ```
 
   <details>
@@ -5227,7 +5227,7 @@ Read и write обрабатывают прикладные байты чере�
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`net\tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
+- [`net.tls\mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932)
 
   Попробуйте записать ровно 'len' byte данных приложения во время выполнения рукопожатия (ранние данные).
 
@@ -5241,7 +5241,7 @@ Read и write обрабатывают прикладные байты чере�
   **Форма вызова [`mbedtls_ssl_write_early_data`](../../docs/core_catalog/bindings/net.lm2#L32932):**
 
   ```lm2
-  net\tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
+  net.tls\mbedtls\mbedtls_ssl_write_early_data(input_ssl input_buf input_len)
   ```
 
   <details>

@@ -9,10 +9,10 @@
 
 ```lm2
 NodeElements:
-    const: node :@ml\kann\kad_node_t
+    const: node :@ml.kann\kad_node_t
     return: int
     run:
-        return: ml\kann\kad_len(node)
+        return: ml.kann\kad_len(node)
 ```
 
 Произведение размеров равно 6. Именно столько чисел нужно разместить в буфере.
@@ -59,7 +59,7 @@ kad_node_t * kad_1minus ( kad_node_t * x )
 **Форма вызова [`kad_1minus`](../ml.lm2#L1519):**
 
 ```lm2
-ml\kann\kad_1minus(input_x)
+ml.kann\kad_1minus(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-121) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -92,7 +92,7 @@ kad_node_t * kad_add ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_add`](../ml.lm2#L1601):**
 
 ```lm2
-ml\kann\kad_add(input_x input_y)
+ml.kann\kad_add(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-102) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -125,7 +125,7 @@ kad_node_t * kad_avg ( int n , kad_node_t * * x )
 **Форма вызова [`kad_avg`](../ml.lm2#L682):**
 
 ```lm2
-ml\kann\kad_avg(input_n input_x)
+ml.kann\kad_avg(input_n input_x)
 ```
 
 **Реализация C:** [kautodiff.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-240)
@@ -160,7 +160,7 @@ kad_node_t * kad_avg1d ( kad_node_t * x , int kernel_size , int stride , int pad
 **Форма вызова [`kad_avg1d`](../ml.lm2#L1101):**
 
 ```lm2
-ml\kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
+ml.kann\kad_avg1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 **Реализация C:** [kautodiff.c:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-216)
@@ -193,7 +193,7 @@ kad_node_t * kad_ce_bin ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_ce_bin`](../ml.lm2#L1608):**
 
 ```lm2
-ml\kann\kad_ce_bin(input_x input_y)
+ml.kann\kad_ce_bin(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-108) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -226,7 +226,7 @@ kad_node_t * kad_ce_bin_neg ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_ce_bin_neg`](../ml.lm2#L1615):**
 
 ```lm2
-ml\kann\kad_ce_bin_neg(input_x input_y)
+ml.kann\kad_ce_bin_neg(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-109) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -259,7 +259,7 @@ kad_node_t * kad_ce_multi ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_ce_multi`](../ml.lm2#L1622):**
 
 ```lm2
-ml\kann\kad_ce_multi(input_x input_y)
+ml.kann\kad_ce_multi(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-107) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -291,7 +291,7 @@ kad_node_t * kad_ce_multi_weighted ( kad_node_t * pred , kad_node_t * truth , ka
 **Форма вызова [`kad_ce_multi_weighted`](../ml.lm2#L1509):**
 
 ```lm2
-ml\kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
+ml.kann\kad_ce_multi_weighted(input_pred input_truth input_weight)
 ```
 
 **Реализация C:** [kautodiff.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-125)
@@ -321,7 +321,7 @@ void kad_check_grad ( int n , kad_node_t * * a , int from )
 **Форма вызова [`kad_check_grad`](../ml.lm2#L724):**
 
 ```lm2
-ml\kann\kad_check_grad(input_n input_a input_from)
+ml.kann\kad_check_grad(input_n input_a input_from)
 ```
 
 **Реализация C:** [kautodiff.c:2407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2407)
@@ -353,7 +353,7 @@ kad_node_t * * kad_clone ( int n , kad_node_t * * v , int batch_size )
 **Форма вызова [`kad_clone`](../ml.lm2#L760):**
 
 ```lm2
-ml\kann\kad_clone(input_n input_v input_batch_size)
+ml.kann\kad_clone(input_n input_v input_batch_size)
 ```
 
 **Реализация C:** [kautodiff.c:698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-698)
@@ -386,7 +386,7 @@ kad_node_t * kad_cmul ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_cmul`](../ml.lm2#L1629):**
 
 ```lm2
-ml\kann\kad_cmul(input_x input_y)
+ml.kann\kad_cmul(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-105) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -452,7 +452,7 @@ kad_node_t * * kad_compile_array ( int * n_node , int n_roots , kad_node_t * * r
 **Форма вызова [`kad_compile_array`](../ml.lm2#L906):**
 
 ```lm2
-ml\kann\kad_compile_array(input_n_node input_n_roots input_roots)
+ml.kann\kad_compile_array(input_n_node input_n_roots input_roots)
 ```
 
 <details>
@@ -525,7 +525,7 @@ kad_node_t * kad_concat_array ( int axis , int n , kad_node_t * * p )
 **Форма вызова [`kad_concat_array`](../ml.lm2#L598):**
 
 ```lm2
-ml\kann\kad_concat_array(input_axis input_n input_p)
+ml.kann\kad_concat_array(input_axis input_n input_p)
 ```
 
 <a id="worked-capi_4f0228f3ef56b3f1"></a>
@@ -534,7 +534,7 @@ ml\kann\kad_concat_array(input_axis input_n input_p)
 Сохраним адрес, возвращённый `kad_concat_array`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_concat_array(axis n p)
+address :@ml.kann\kad_node_t ml.kann\kad_concat_array(axis n p)
 hasAddress :int (address != 0)
 ```
 
@@ -604,7 +604,7 @@ kad_node_t * kad_conv1d ( kad_node_t * x , kad_node_t * w , int stride , int pad
 **Форма вызова [`kad_conv1d`](../ml.lm2#L1198):**
 
 ```lm2
-ml\kann\kad_conv1d(input_x input_w input_stride input_pad)
+ml.kann\kad_conv1d(input_x input_w input_stride input_pad)
 ```
 
 **Реализация C:** [kautodiff.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-194)
@@ -641,7 +641,7 @@ kad_node_t * kad_conv2d ( kad_node_t * x , kad_node_t * w , int r_stride , int c
 **Форма вызова [`kad_conv2d`](../ml.lm2#L1217):**
 
 ```lm2
-ml\kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
+ml.kann\kad_conv2d(input_x input_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 **Реализация C:** [kautodiff.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-163)
@@ -672,7 +672,7 @@ void kad_delete ( int n , kad_node_t * * a )
 **Форма вызова [`kad_delete`](../ml.lm2#L652):**
 
 ```lm2
-ml\kann\kad_delete(input_n input_a)
+ml.kann\kad_delete(input_n input_a)
 ```
 
 <details>
@@ -710,7 +710,7 @@ double kad_drand ( void * d )
 **Форма вызова [`kad_drand`](../ml.lm2#L1454):**
 
 ```lm2
-ml\kann\kad_drand(input_d)
+ml.kann\kad_drand(input_d)
 ```
 
 **Реализация C:** [kautodiff.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1036)
@@ -740,7 +740,7 @@ double kad_drand_normal ( void * d )
 **Форма вызова [`kad_drand_normal`](../ml.lm2#L1459):**
 
 ```lm2
-ml\kann\kad_drand_normal(input_d)
+ml.kann\kad_drand_normal(input_d)
 ```
 
 **Реализация C:** [kautodiff.c:1043](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1043)
@@ -773,7 +773,7 @@ kad_node_t * kad_dropout ( kad_node_t * x , kad_node_t * r )
 **Форма вызова [`kad_dropout`](../ml.lm2#L1590):**
 
 ```lm2
-ml\kann\kad_dropout(input_x input_r)
+ml.kann\kad_dropout(input_x input_r)
 ```
 
 <details>
@@ -814,7 +814,7 @@ const float * kad_eval_at ( int n , kad_node_t * * a , int from )
 **Форма вызова [`kad_eval_at`](../ml.lm2#L712):**
 
 ```lm2
-ml\kann\kad_eval_at(input_n input_a input_from)
+ml.kann\kad_eval_at(input_n input_a input_from)
 ```
 
 **Реализация C:** [kautodiff.c:564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-564)
@@ -843,7 +843,7 @@ void kad_eval_marked ( int n , kad_node_t * * a )
 **Форма вызова [`kad_eval_marked`](../ml.lm2#L658):**
 
 ```lm2
-ml\kann\kad_eval_marked(input_n input_a)
+ml.kann\kad_eval_marked(input_n input_a)
 ```
 
 **Реализация C:** [kautodiff.c:554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-554)
@@ -875,7 +875,7 @@ kad_node_t * kad_exp ( kad_node_t * x )
 **Форма вызова [`kad_exp`](../ml.lm2#L1525):**
 
 ```lm2
-ml\kann\kad_exp(input_x)
+ml.kann\kad_exp(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-115) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -938,7 +938,7 @@ void kad_grad ( int n , kad_node_t * * a , int from )
 **Форма вызова [`kad_grad`](../ml.lm2#L732):**
 
 ```lm2
-ml\kann\kad_grad(input_n input_a input_from)
+ml.kann\kad_grad(input_n input_a input_from)
 ```
 
 **Реализация C:** [kautodiff.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-573)
@@ -959,21 +959,21 @@ include: "../bindings/extensions/kann_kann.lm2"
 SquareGradient:
     return: int
     run:
-        x :@ml\kann\kad_node_t ml\kann_new_scalar(KannNative\variableFlag() 3)
+        x :@ml.kann\kad_node_t ml.kann_new_scalar(KannNative\variableFlag() 3)
         Standard\assert(x != 0)
         gradient :float 0
         x\g := @gradient
-        y :@ml\kann\kad_node_t ml\kad_mul(x x)
-        roots :[1]@ml\kann\kad_node_t [y]
+        y :@ml.kann\kad_node_t ml.kad_mul(x x)
+        roots :[1]@ml.kann\kad_node_t [y]
         count :int
-        graph :@@ml\kann\kad_node_t ml\kad_compile_array(@count 1 @roots[0])
+        graph :@@ml.kann\kad_node_t ml.kad_compile_array(@count 1 @roots[0])
         Standard\assert(graph != 0)
-        const: value :@float ml\kad_eval_at(count graph count - 1)
+        const: value :@float ml.kad_eval_at(count graph count - 1)
         Standard\assert(value[0] = 9)
-        ml\kad_grad(count graph count - 1)
+        ml.kad_grad(count graph count - 1)
         Standard\assert(x\g[0] = 6)
         Standard\free(x\x)
-        ml\kad_delete(count graph)
+        ml.kad_delete(count graph)
         Standard\puts("y = 9; dy/dx = 6")
         return: 0
 ```
@@ -1003,10 +1003,10 @@ static int kad_len ( const kad_node_t * p )
 **Форма вызова [`kad_len`](../ml.lm2#L1488):**
 
 ```lm2
-ml\kann\kad_len(input_p)
+ml.kann\kad_len(input_p)
 ```
 
-**Реализация в заголовке:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [Адаптер LMX: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
+**Реализация в заголовке:** [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
 
 Источник: [kautodiff.h:239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.h&lang=ru#line-239) · [LMX adapter: ml.lm2:1483](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fml.lm2&lang=ru#line-1483)
 
@@ -1034,7 +1034,7 @@ kad_node_t * * kad_load ( FILE * fp , int * _n_node )
 **Форма вызова [`kad_load`](../ml.lm2#L830):**
 
 ```lm2
-ml\kann\kad_load(input_fp input__n_node)
+ml.kann\kad_load(input_fp input__n_node)
 ```
 
 **Реализация C:** [kautodiff.c:654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-654)
@@ -1066,7 +1066,7 @@ kad_node_t * kad_log ( kad_node_t * x )
 **Форма вызова [`kad_log`](../ml.lm2#L1531):**
 
 ```lm2
-ml\kann\kad_log(input_x)
+ml.kann\kad_log(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-114) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -1099,7 +1099,7 @@ kad_node_t * kad_matmul ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_matmul`](../ml.lm2#L1636):**
 
 ```lm2
-ml\kann\kad_matmul(input_x input_y)
+ml.kann\kad_matmul(input_x input_y)
 ```
 
 <a id="worked-capi_16dff0fed62da5a2"></a>
@@ -1108,7 +1108,7 @@ ml\kann\kad_matmul(input_x input_y)
 Сохраним адрес, возвращённый `kad_matmul`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_matmul(x y)
+address :@ml.kann\kad_node_t ml.kann\kad_matmul(x y)
 hasAddress :int (address != 0)
 ```
 
@@ -1144,7 +1144,7 @@ kad_node_t * kad_max ( int n , kad_node_t * * x )
 **Форма вызова [`kad_max`](../ml.lm2#L689):**
 
 ```lm2
-ml\kann\kad_max(input_n input_x)
+ml.kann\kad_max(input_n input_x)
 ```
 
 <a id="worked-capi_817b4b6b9a439cb7"></a>
@@ -1153,7 +1153,7 @@ ml\kann\kad_max(input_n input_x)
 Сохраним адрес, возвращённый `kad_max`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_max(n x)
+address :@ml.kann\kad_node_t ml.kann\kad_max(n x)
 hasAddress :int (address != 0)
 ```
 
@@ -1191,7 +1191,7 @@ kad_node_t * kad_max1d ( kad_node_t * x , int kernel_size , int stride , int pad
 **Форма вызова [`kad_max1d`](../ml.lm2#L1111):**
 
 ```lm2
-ml\kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
+ml.kann\kad_max1d(input_x input_kernel_size input_stride input_pad)
 ```
 
 **Реализация C:** [kautodiff.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-205)
@@ -1229,7 +1229,7 @@ kad_node_t * kad_max2d ( kad_node_t * x , int kernel_h , int kernel_w , int r_st
 **Форма вызова [`kad_max2d`](../ml.lm2#L1147):**
 
 ```lm2
-ml\kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
+ml.kann\kad_max2d(input_x input_kernel_h input_kernel_w input_r_stride input_c_stride input_r_pad input_c_pad)
 ```
 
 **Реализация C:** [kautodiff.c:174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-174)
@@ -1262,7 +1262,7 @@ kad_node_t * kad_mse ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_mse`](../ml.lm2#L1643):**
 
 ```lm2
-ml\kann\kad_mse(input_x input_y)
+ml.kann\kad_mse(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-110) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -1295,7 +1295,7 @@ kad_node_t * kad_mul ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_mul`](../ml.lm2#L1650):**
 
 ```lm2
-ml\kann\kad_mul(input_x input_y)
+ml.kann\kad_mul(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-104) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -1326,7 +1326,7 @@ int kad_n_pivots ( int n_v , kad_node_t * * v )
 **Форма вызова [`kad_n_pivots`](../ml.lm2#L641):**
 
 ```lm2
-ml\kann\kad_n_pivots(input_n_v input_v)
+ml.kann\kad_n_pivots(input_n_v input_v)
 ```
 
 **Реализация C:** [kautodiff.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-785)
@@ -1356,7 +1356,7 @@ void kad_print_graph ( FILE * fp , int n , kad_node_t * * v )
 **Форма вызова [`kad_print_graph`](../ml.lm2#L818):**
 
 ```lm2
-ml\kann\kad_print_graph(input_fp input_n input_v)
+ml.kann\kad_print_graph(input_fp input_n input_v)
 ```
 
 **Реализация C:** [kautodiff.c:2369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-2369)
@@ -1386,7 +1386,7 @@ uint64_t kad_rand ( void * d )
 **Форма вызова [`kad_rand`](../ml.lm2#L1468):**
 
 ```lm2
-ml\kann\kad_rand(input_d)
+ml.kann\kad_rand(input_d)
 ```
 
 **Реализация C:** [kautodiff.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1034)
@@ -1419,7 +1419,7 @@ kad_node_t * kad_reduce_mean ( kad_node_t * x , int axis )
 **Форма вызова [`kad_reduce_mean`](../ml.lm2#L1019):**
 
 ```lm2
-ml\kann\kad_reduce_mean(input_x input_axis)
+ml.kann\kad_reduce_mean(input_x input_axis)
 ```
 
 **Реализация C:** [kautodiff.c:271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-271)
@@ -1452,7 +1452,7 @@ kad_node_t * kad_reduce_sum ( kad_node_t * x , int axis )
 **Форма вызова [`kad_reduce_sum`](../ml.lm2#L1026):**
 
 ```lm2
-ml\kann\kad_reduce_sum(input_x input_axis)
+ml.kann\kad_reduce_sum(input_x input_axis)
 ```
 
 **Реализация C:** [kautodiff.c:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-270)
@@ -1484,7 +1484,7 @@ kad_node_t * kad_relu ( kad_node_t * x )
 **Форма вызова [`kad_relu`](../ml.lm2#L1537):**
 
 ```lm2
-ml\kann\kad_relu(input_x)
+ml.kann\kad_relu(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-120) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -1518,7 +1518,7 @@ kad_node_t * kad_reshape ( kad_node_t * x , int n_d , int * d )
 **Форма вызова [`kad_reshape`](../ml.lm2#L1182):**
 
 ```lm2
-ml\kann\kad_reshape(input_x input_n_d input_d)
+ml.kann\kad_reshape(input_x input_n_d input_d)
 ```
 
 **Реализация C:** [kautodiff.c:333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-333)
@@ -1549,7 +1549,7 @@ kad_node_t * kad_reverse ( kad_node_t * x , int axis )
 **Форма вызова [`kad_reverse`](../ml.lm2#L1032):**
 
 ```lm2
-ml\kann\kad_reverse(input_x input_axis)
+ml.kann\kad_reverse(input_x input_axis)
 ```
 
 **Реализация C:** [kautodiff.c:346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-346)
@@ -1579,7 +1579,7 @@ void * kad_rng ( void )
 **Форма вызова [`kad_rng`](../ml.lm2#L1436):**
 
 ```lm2
-ml\kann\kad_rng()
+ml.kann\kad_rng()
 ```
 
 **Реализация C:** [kautodiff.c:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1025)
@@ -1611,7 +1611,7 @@ kad_node_t * kad_sample_normal ( kad_node_t * x )
 **Форма вызова [`kad_sample_normal`](../ml.lm2#L1543):**
 
 ```lm2
-ml\kann\kad_sample_normal(input_x)
+ml.kann\kad_sample_normal(input_x)
 ```
 
 **Реализация C:** [kautodiff.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-283)
@@ -1645,7 +1645,7 @@ int kad_save ( FILE * fp , int n_node , kad_node_t * * node )
 **Форма вызова [`kad_save`](../ml.lm2#L806):**
 
 ```lm2
-ml\kann\kad_save(input_fp input_n_node input_node)
+ml.kann\kad_save(input_fp input_n_node input_node)
 ```
 
 **Реализация C:** [kautodiff.c:644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-644)
@@ -1676,7 +1676,7 @@ void kad_saxpy ( int n , float a , const float * x , float * y )
 **Форма вызова [`kad_saxpy`](../ml.lm2#L584):**
 
 ```lm2
-ml\kann\kad_saxpy(input_n input_a input_x input_y)
+ml.kann\kad_saxpy(input_n input_a input_x input_y)
 ```
 
 **Реализация C:** [kautodiff.c:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-941)
@@ -1710,7 +1710,7 @@ kad_node_t * kad_select ( int n , kad_node_t * * x , int which )
 **Форма вызова [`kad_select`](../ml.lm2#L774):**
 
 ```lm2
-ml\kann\kad_select(input_n input_x input_which)
+ml.kann\kad_select(input_n input_x input_which)
 ```
 
 **Реализация C:** [kautodiff.c:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-244)
@@ -1742,7 +1742,7 @@ kad_node_t * kad_sigm ( kad_node_t * x )
 **Форма вызова [`kad_sigm`](../ml.lm2#L1549):**
 
 ```lm2
-ml\kann\kad_sigm(input_x)
+ml.kann\kad_sigm(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-118) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -1774,7 +1774,7 @@ kad_node_t * kad_sin ( kad_node_t * x )
 **Форма вызова [`kad_sin`](../ml.lm2#L1555):**
 
 ```lm2
-ml\kann\kad_sin(input_x)
+ml.kann\kad_sin(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-116) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -1807,7 +1807,7 @@ int kad_size_const ( int n , kad_node_t * const * v )
 **Форма вызова [`kad_size_const`](../ml.lm2#L622):**
 
 ```lm2
-ml\kann\kad_size_const(input_n input_v)
+ml.kann\kad_size_const(input_n input_v)
 ```
 
 **Реализация C:** [kautodiff.c:522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-522)
@@ -1840,7 +1840,7 @@ int kad_size_var ( int n , kad_node_t * const * v )
 **Форма вызова [`kad_size_var`](../ml.lm2#L629):**
 
 ```lm2
-ml\kann\kad_size_var(input_n input_v)
+ml.kann\kad_size_var(input_n input_v)
 ```
 
 <a id="worked-capi_227a6b14a1d4413d"></a>
@@ -1849,7 +1849,7 @@ ml\kann\kad_size_var(input_n input_v)
 Сравним результат `kad_size_var` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := ml\kann\kad_size_var(n v), atLeast16 := measured >= 16
+int: measured := ml.kann\kad_size_var(n v), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1886,7 +1886,7 @@ kad_node_t * kad_slice ( kad_node_t * x , int axis , int start , int end )
 **Форма вызова [`kad_slice`](../ml.lm2#L1086):**
 
 ```lm2
-ml\kann\kad_slice(input_x input_axis input_start input_end)
+ml.kann\kad_slice(input_x input_axis input_start input_end)
 ```
 
 <details>
@@ -1925,7 +1925,7 @@ kad_node_t * kad_softmax ( kad_node_t * x )
 **Форма вызова [`kad_softmax`](../ml.lm2#L1561):**
 
 ```lm2
-ml\kann\kad_softmax(input_x)
+ml.kann\kad_softmax(input_x)
 ```
 
 <a id="worked-capi_fb101f6e5bfe5032"></a>
@@ -1934,7 +1934,7 @@ ml\kann\kad_softmax(input_x)
 Сохраним адрес, возвращённый `kad_softmax`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kad_softmax(x)
+address :@ml.kann\kad_node_t ml.kann\kad_softmax(x)
 hasAddress :int (address != 0)
 ```
 
@@ -1969,7 +1969,7 @@ kad_node_t * kad_square ( kad_node_t * x )
 **Форма вызова [`kad_square`](../ml.lm2#L1567):**
 
 ```lm2
-ml\kann\kad_square(input_x)
+ml.kann\kad_square(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-117) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -1998,7 +1998,7 @@ void kad_srand ( void * d , uint64_t seed )
 **Форма вызова [`kad_srand`](../ml.lm2#L853):**
 
 ```lm2
-ml\kann\kad_srand(input_d input_seed)
+ml.kann\kad_srand(input_d input_seed)
 ```
 
 **Реализация C:** [kautodiff.c:1017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-1017)
@@ -2031,7 +2031,7 @@ kad_node_t * kad_stack ( int n , kad_node_t * * x )
 **Форма вызова [`kad_stack`](../ml.lm2#L696):**
 
 ```lm2
-ml\kann\kad_stack(input_n input_x)
+ml.kann\kad_stack(input_n input_x)
 ```
 
 **Реализация C:** [kautodiff.c:242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-242)
@@ -2063,7 +2063,7 @@ kad_node_t * kad_stdnorm ( kad_node_t * x )
 **Форма вызова [`kad_stdnorm`](../ml.lm2#L1573):**
 
 ```lm2
-ml\kann\kad_stdnorm(input_x)
+ml.kann\kad_stdnorm(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-123) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -2096,7 +2096,7 @@ kad_node_t * kad_sub ( kad_node_t * x , kad_node_t * y )
 **Форма вызова [`kad_sub`](../ml.lm2#L1657):**
 
 ```lm2
-ml\kann\kad_sub(input_x input_y)
+ml.kann\kad_sub(input_x input_y)
 ```
 
 **Реализация через макрос:** [kautodiff.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-103) · [тело макроса: kautodiff.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-100)
@@ -2129,7 +2129,7 @@ kad_node_t * kad_switch ( int n , kad_node_t * * p )
 **Форма вызова [`kad_switch`](../ml.lm2#L670):**
 
 ```lm2
-ml\kann\kad_switch(input_n input_p)
+ml.kann\kad_switch(input_n input_p)
 ```
 
 **Реализация C:** [kautodiff.c:357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-357)
@@ -2161,7 +2161,7 @@ int kad_sync_dim ( int n , kad_node_t * * v , int batch_size )
 **Форма вызова [`kad_sync_dim`](../ml.lm2#L746):**
 
 ```lm2
-ml\kann\kad_sync_dim(input_n input_v input_batch_size)
+ml.kann\kad_sync_dim(input_n input_v input_batch_size)
 ```
 
 **Реализация C:** [kautodiff.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-401)
@@ -2193,7 +2193,7 @@ kad_node_t * kad_tanh ( kad_node_t * x )
 **Форма вызова [`kad_tanh`](../ml.lm2#L1579):**
 
 ```lm2
-ml\kann\kad_tanh(input_x)
+ml.kann\kad_tanh(input_x)
 ```
 
 **Реализация через макрос:** [kautodiff.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-119) · [тело макроса: kautodiff.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-112)
@@ -2221,7 +2221,7 @@ void kad_trap_fe ( void )
 **Форма вызова [`kad_trap_fe`](../ml.lm2#L1444):**
 
 ```lm2
-ml\kann\kad_trap_fe()
+ml.kann\kad_trap_fe()
 ```
 
 <details>
@@ -2265,7 +2265,7 @@ kad_node_t * * kad_unroll ( int n_v , kad_node_t * * v , int * new_n , int * len
 **Форма вызова [`kad_unroll`](../ml.lm2#L791):**
 
 ```lm2
-ml\kann\kad_unroll(input_n_v input_v input_new_n input_len)
+ml.kann\kad_unroll(input_n_v input_v input_new_n input_len)
 ```
 
 **Реализация C:** [kautodiff.c:793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkautodiff.c&lang=ru#line-793)
@@ -2334,7 +2334,7 @@ void kann_RMSprop ( int n , float h0 , const float * h , float decay , const flo
 **Форма вызова [`kann_RMSprop`](../ml.lm2#L569):**
 
 ```lm2
-ml\kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
+ml.kann\kann_RMSprop(input_n input_h0 input_h input_decay input_g input_t input_r)
 ```
 
 <details>
@@ -2374,7 +2374,7 @@ const float * kann_apply1 ( kann_t * a , float * x )
 **Форма вызова [`kann_apply1`](../ml.lm2#L1355):**
 
 ```lm2
-ml\kann\kann_apply1(input_a input_x)
+ml.kann\kann_apply1(input_a input_x)
 ```
 
 **Реализация C:** [kann.c:989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-989)
@@ -2407,7 +2407,7 @@ const float * kann_apply1_to ( kann_t * a , float * x , int ext_flag , int ext_l
 **Форма вызова [`kann_apply1_to`](../ml.lm2#L1370):**
 
 ```lm2
-ml\kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
+ml.kann\kann_apply1_to(input_a input_x input_ext_flag input_ext_label)
 ```
 
 **Реализация C:** [kann.c:978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-978)
@@ -2438,7 +2438,7 @@ int kann_class_error ( const kann_t * ann , int * base )
 **Форма вызова [`kann_class_error`](../ml.lm2#L865):**
 
 ```lm2
-ml\kann\kann_class_error(input_ann input_base)
+ml.kann\kann_class_error(input_ann input_base)
 ```
 
 **Реализация C — варианты исходников:** [kann.c:442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-442) · [kann.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-469)
@@ -2469,7 +2469,7 @@ kann_t * kann_clone ( kann_t * a , int batch_size )
 **Форма вызова [`kann_clone`](../ml.lm2#L1278):**
 
 ```lm2
-ml\kann\kann_clone(input_a input_batch_size)
+ml.kann\kann_clone(input_a input_batch_size)
 ```
 
 **Реализация C:** [kann.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-94)
@@ -2501,7 +2501,7 @@ void kann_copy_mt ( kann_t * a , int mbs , int i )
 **Форма вызова [`kann_copy_mt`](../ml.lm2#L1316):**
 
 ```lm2
-ml\kann\kann_copy_mt(input_a input_mbs input_i)
+ml.kann\kann_copy_mt(input_a input_mbs input_i)
 ```
 
 <details>
@@ -2542,7 +2542,7 @@ float kann_cost ( kann_t * a , int cost_label , int cal_grad )
 **Форма вызова [`kann_cost`](../ml.lm2#L1304):**
 
 ```lm2
-ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
+ml.kann\kann_cost(input_a input_cost_label input_cal_grad)
 ```
 
 <a id="worked-capi_1fe190d17f88d382"></a>
@@ -2552,7 +2552,7 @@ ml\kann\kann_cost(input_a input_cost_label input_cal_grad)
 
 ```lm2
 float:
-    observed := ml\kann\kann_cost(a cost_label cal_grad)
+    observed := ml.kann\kann_cost(a cost_label cal_grad)
     difference := observed - reference
 ```
 
@@ -2588,7 +2588,7 @@ float kann_cost_fnn1 ( kann_t * a , int n , float * * x , float * * y )
 **Форма вызова [`kann_cost_fnn1`](../ml.lm2#L1343):**
 
 ```lm2
-ml\kann\kann_cost_fnn1(input_a input_n input_x input_y)
+ml.kann\kann_cost_fnn1(input_a input_n input_x input_y)
 ```
 
 **Реализация C:** [kann.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-949)
@@ -2616,7 +2616,7 @@ void kann_data_free ( kann_data_t * d )
 **Форма вызова [`kann_data_free`](../ml.lm2#L1666):**
 
 ```lm2
-ml\kann\kann_data_free(input_d)
+ml.kann\kann_data_free(input_d)
 ```
 
 **Реализация C:** [kann_data.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-100)
@@ -2646,7 +2646,7 @@ kann_data_t * kann_data_read ( const char * fn )
 **Форма вызова [`kann_data_read`](../ml.lm2#L461):**
 
 ```lm2
-ml\kann\kann_data_read(input_fn)
+ml.kann\kann_data_read(input_fn)
 ```
 
 **Реализация C:** [kann_data.c:15](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann_extra%2Fkann_data.c&lang=ru#line-15)
@@ -2676,7 +2676,7 @@ void kann_delete ( kann_t * a )
 **Форма вызова [`kann_delete`](../ml.lm2#L1685):**
 
 ```lm2
-ml\kann\kann_delete(input_a)
+ml.kann\kann_delete(input_a)
 ```
 
 **Реализация C:** [kann.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-135)
@@ -2706,7 +2706,7 @@ void kann_delete_unrolled ( kann_t * a )
 **Форма вызова [`kann_delete_unrolled`](../ml.lm2#L1691):**
 
 ```lm2
-ml\kann\kann_delete_unrolled(input_a)
+ml.kann\kann_delete_unrolled(input_a)
 ```
 
 **Реализация C:** [kann.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-128)
@@ -2738,7 +2738,7 @@ int kann_eval ( kann_t * a , uint32_t ext_flag , int ext_label )
 **Форма вызова [`kann_eval`](../ml.lm2#L1396):**
 
 ```lm2
-ml\kann\kann_eval(input_a input_ext_flag input_ext_label)
+ml.kann\kann_eval(input_a input_ext_flag input_ext_label)
 ```
 
 **Реализация C:** [kann.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-192)
@@ -2768,7 +2768,7 @@ int kann_eval_out ( kann_t * a )
 **Форма вызова [`kann_eval_out`](../ml.lm2#L1676):**
 
 ```lm2
-ml\kann\kann_eval_out(input_a)
+ml.kann\kann_eval_out(input_a)
 ```
 
 **Реализация C — варианты исходников:** [kann.c:427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-427) · [kann.c:468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-468)
@@ -2803,7 +2803,7 @@ int kann_feed_bind ( kann_t * a , uint32_t ext_flag , int32_t ext_label , float 
 **Форма вызова [`kann_feed_bind`](../ml.lm2#L1414):**
 
 ```lm2
-ml\kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
+ml.kann\kann_feed_bind(input_a input_ext_flag input_ext_label input_x)
 ```
 
 **Реализация C:** [kann.c:162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-162)
@@ -2837,7 +2837,7 @@ int kann_feed_dim ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 **Форма вызова [`kann_feed_dim`](../ml.lm2#L881):**
 
 ```lm2
-ml\kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
+ml.kann\kann_feed_dim(input_a input_ext_flag input_ext_label)
 ```
 
 **Реализация C:** [kann.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-172)
@@ -2871,7 +2871,7 @@ int kann_find ( const kann_t * a , uint32_t ext_flag , int32_t ext_label )
 **Форма вызова [`kann_find`](../ml.lm2#L890):**
 
 ```lm2
-ml\kann\kann_find(input_a input_ext_flag input_ext_label)
+ml.kann\kann_find(input_a input_ext_flag input_ext_label)
 ```
 
 **Реализация C:** [kann.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-153)
@@ -2903,7 +2903,7 @@ float kann_grad_clip ( float thres , int n , float * g )
 **Форма вызова [`kann_grad_clip`](../ml.lm2#L548):**
 
 ```lm2
-ml\kann\kann_grad_clip(input_thres input_n input_g)
+ml.kann\kann_grad_clip(input_thres input_n input_g)
 ```
 
 **Реализация C:** [kann.c:837](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-837)
@@ -2937,7 +2937,7 @@ kad_node_t * kann_layer_conv1d ( kad_node_t * in , int n_flt , int k_size , int 
 **Форма вызова [`kann_layer_conv1d`](../ml.lm2#L1127):**
 
 ```lm2
-ml\kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
+ml.kann\kann_layer_conv1d(input_in input_n_flt input_k_size input_stride input_pad)
 ```
 
 **Реализация C:** [kann.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-756)
@@ -2974,7 +2974,7 @@ kad_node_t * kann_layer_conv2d ( kad_node_t * in , int n_flt , int k_rows , int 
 **Форма вызова [`kann_layer_conv2d`](../ml.lm2#L1167):**
 
 ```lm2
-ml\kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
+ml.kann\kann_layer_conv2d(input_in input_n_flt input_k_rows input_k_cols input_stride_r input_stride_c input_pad_r input_pad_c)
 ```
 
 **Реализация C:** [kann.c:749](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-749)
@@ -3006,7 +3006,7 @@ kad_node_t * kann_layer_cost ( kad_node_t * t , int n_out , int cost_type )
 **Форма вызова [`kann_layer_cost`](../ml.lm2#L1071):**
 
 ```lm2
-ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
+ml.kann\kann_layer_cost(input_t input_n_out input_cost_type)
 ```
 
 <a id="worked-capi_b375eb2557b3da84"></a>
@@ -3015,7 +3015,7 @@ ml\kann\kann_layer_cost(input_t input_n_out input_cost_type)
 Сохраним адрес, возвращённый `kann_layer_cost`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ml\kann\kad_node_t ml\kann\kann_layer_cost(t n_out cost_type)
+address :@ml.kann\kad_node_t ml.kann\kann_layer_cost(t n_out cost_type)
 hasAddress :int (address != 0)
 ```
 
@@ -3049,7 +3049,7 @@ kad_node_t * kann_layer_dense ( kad_node_t * in , int n1 )
 **Форма вызова [`kann_layer_dense`](../ml.lm2#L1007):**
 
 ```lm2
-ml\kann\kann_layer_dense(input_in input_n1)
+ml.kann\kann_layer_dense(input_in input_n1)
 ```
 
 **Реализация C:** [kann.c:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-682)
@@ -3082,7 +3082,7 @@ kad_node_t * kann_layer_dense2 ( int * offset , kad_node_p * par , kad_node_t * 
 **Форма вызова [`kann_layer_dense2`](../ml.lm2#L940):**
 
 ```lm2
-ml\kann\kann_layer_dense2(input_offset input_par input_in input_n1)
+ml.kann\kann_layer_dense2(input_offset input_par input_in input_n1)
 ```
 
 **Реализация C:** [kann.c:568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-568)
@@ -3113,7 +3113,7 @@ kad_node_t * kann_layer_dropout ( kad_node_t * t , float r )
 **Форма вызова [`kann_layer_dropout`](../ml.lm2#L995):**
 
 ```lm2
-ml\kann\kann_layer_dropout(input_t input_r)
+ml.kann\kann_layer_dropout(input_t input_r)
 ```
 
 **Реализация C:** [kann.c:683](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-683)
@@ -3146,7 +3146,7 @@ kad_node_t * kann_layer_dropout2 ( int * offset , kad_node_p * par , kad_node_t 
 **Форма вызова [`kann_layer_dropout2`](../ml.lm2#L923):**
 
 ```lm2
-ml\kann\kann_layer_dropout2(input_offset input_par input_t input_r)
+ml.kann\kann_layer_dropout2(input_offset input_par input_t input_r)
 ```
 
 **Реализация C:** [kann.c:578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-578)
@@ -3178,7 +3178,7 @@ kad_node_t * kann_layer_gru ( kad_node_t * in , int n1 , int rnn_flag )
 **Форма вызова [`kann_layer_gru`](../ml.lm2#L1045):**
 
 ```lm2
-ml\kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_gru(input_in input_n1 input_rnn_flag)
 ```
 
 **Реализация C:** [kann.c:694](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-694)
@@ -3212,7 +3212,7 @@ kad_node_t * kann_layer_gru2 ( int * offset , kad_node_t * * par , kad_node_t * 
 **Форма вызова [`kann_layer_gru2`](../ml.lm2#L973):**
 
 ```lm2
-ml\kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
+ml.kann\kann_layer_gru2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 **Реализация C:** [kann.c:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-619)
@@ -3244,7 +3244,7 @@ kad_node_t * kann_layer_input ( int n1 )
 **Форма вызова [`kann_layer_input`](../ml.lm2#L481):**
 
 ```lm2
-ml\kann\kann_layer_input(input_n1)
+ml.kann\kann_layer_input(input_n1)
 ```
 
 **Реализация C:** [kann.c:675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-675)
@@ -3274,7 +3274,7 @@ kad_node_t * kann_layer_layernorm ( kad_node_t * in )
 **Форма вызова [`kann_layer_layernorm`](../ml.lm2#L1498):**
 
 ```lm2
-ml\kann\kann_layer_layernorm(input_in)
+ml.kann\kann_layer_layernorm(input_in)
 ```
 
 **Реализация C:** [kann.c:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-684)
@@ -3306,7 +3306,7 @@ kad_node_t * kann_layer_layernorm2 ( int * offset , kad_node_t * * par , kad_nod
 **Форма вызова [`kann_layer_layernorm2`](../ml.lm2#L955):**
 
 ```lm2
-ml\kann\kann_layer_layernorm2(input_offset input_par input_in)
+ml.kann\kann_layer_layernorm2(input_offset input_par input_in)
 ```
 
 **Реализация C:** [kann.c:586](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-586)
@@ -3338,7 +3338,7 @@ kad_node_t * kann_layer_lstm ( kad_node_t * in , int n1 , int rnn_flag )
 **Форма вызова [`kann_layer_lstm`](../ml.lm2#L1052):**
 
 ```lm2
-ml\kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_lstm(input_in input_n1 input_rnn_flag)
 ```
 
 **Реализация C:** [kann.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-707)
@@ -3370,7 +3370,7 @@ kad_node_t * kann_layer_rnn ( kad_node_t * in , int n1 , int rnn_flag )
 **Форма вызова [`kann_layer_rnn`](../ml.lm2#L1059):**
 
 ```lm2
-ml\kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
+ml.kann\kann_layer_rnn(input_in input_n1 input_rnn_flag)
 ```
 
 **Реализация C:** [kann.c:686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-686)
@@ -3404,7 +3404,7 @@ kad_node_t * kann_layer_rnn2 ( int * offset , kad_node_t * * par , kad_node_t * 
 **Форма вызова [`kann_layer_rnn2`](../ml.lm2#L983):**
 
 ```lm2
-ml\kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
+ml.kann\kann_layer_rnn2(input_offset input_par input_in input_h0 input_rnn_flag)
 ```
 
 **Реализация C:** [kann.c:601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-601)
@@ -3434,7 +3434,7 @@ kann_t * kann_load ( const char * fn )
 **Форма вызова [`kann_load`](../ml.lm2#L470):**
 
 ```lm2
-ml\kann\kann_load(input_fn)
+ml.kann\kann_load(input_fn)
 ```
 
 **Реализация C:** [kann.c:520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-520)
@@ -3464,7 +3464,7 @@ kann_t * kann_load_fp ( FILE * fp )
 **Форма вызова [`kann_load_fp`](../ml.lm2#L1478):**
 
 ```lm2
-ml\kann\kann_load_fp(input_fp)
+ml.kann\kann_load_fp(input_fp)
 ```
 
 **Реализация C:** [kann.c:496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-496)
@@ -3496,7 +3496,7 @@ void kann_mt ( kann_t * ann , int n_threads , int max_batch_size )
 **Форма вызова [`kann_mt`](../ml.lm2#L1328):**
 
 ```lm2
-ml\kann\kann_mt(input_ann input_n_threads input_max_batch_size)
+ml.kann\kann_mt(input_ann input_n_threads input_max_batch_size)
 ```
 
 <details>
@@ -3574,7 +3574,7 @@ kad_node_t * kann_new_bias ( int n )
 **Форма вызова [`kann_new_bias`](../ml.lm2#L523):**
 
 ```lm2
-ml\kann\kann_new_bias(input_n)
+ml.kann\kann_new_bias(input_n)
 ```
 
 **Реализация C:** [kann.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-671)
@@ -3671,7 +3671,7 @@ kad_node_t * kann_new_scalar ( uint8_t flag , float x )
 **Форма вызова [`kann_new_scalar`](../ml.lm2#L1426):**
 
 ```lm2
-ml\kann\kann_new_scalar(input_flag input_x)
+ml.kann\kann_new_scalar(input_flag input_x)
 ```
 
 **Реализация C:** [kann.c:668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-668)
@@ -3702,7 +3702,7 @@ kad_node_t * kann_new_weight ( int n_row , int n_col )
 **Форма вызова [`kann_new_weight`](../ml.lm2#L514):**
 
 ```lm2
-ml\kann\kann_new_weight(input_n_row input_n_col)
+ml.kann\kann_new_weight(input_n_row input_n_col)
 ```
 
 **Реализация C:** [kann.c:669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-669)
@@ -3734,7 +3734,7 @@ kad_node_t * kann_new_weight_conv1d ( int n_out , int n_in , int kernel_len )
 **Форма вызова [`kann_new_weight_conv1d`](../ml.lm2#L504):**
 
 ```lm2
-ml\kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
+ml.kann\kann_new_weight_conv1d(input_n_out input_n_in input_kernel_len)
 ```
 
 **Реализация C:** [kann.c:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-673)
@@ -3767,7 +3767,7 @@ kad_node_t * kann_new_weight_conv2d ( int n_out , int n_in , int k_row , int k_c
 **Форма вызова [`kann_new_weight_conv2d`](../ml.lm2#L493):**
 
 ```lm2
-ml\kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
+ml.kann\kann_new_weight_conv2d(input_n_out input_n_in input_k_row input_k_col)
 ```
 
 **Реализация C:** [kann.c:672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-672)
@@ -3795,7 +3795,7 @@ void kann_rnn_end ( kann_t * a )
 **Форма вызова [`kann_rnn_end`](../ml.lm2#L1696):**
 
 ```lm2
-ml\kann\kann_rnn_end(input_a)
+ml.kann\kann_rnn_end(input_a)
 ```
 
 **Реализация C:** [kann.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-218)
@@ -3825,7 +3825,7 @@ void kann_rnn_start ( kann_t * a )
 **Форма вызова [`kann_rnn_start`](../ml.lm2#L1702):**
 
 ```lm2
-ml\kann\kann_rnn_start(input_a)
+ml.kann\kann_rnn_start(input_a)
 ```
 
 **Реализация C:** [kann.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-202)
@@ -3854,7 +3854,7 @@ void kann_save ( const char * fn , kann_t * ann )
 **Форма вызова [`kann_save`](../ml.lm2#L534):**
 
 ```lm2
-ml\kann\kann_save(input_fn input_ann)
+ml.kann\kann_save(input_fn input_ann)
 ```
 
 **Реализация C:** [kann.c:488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-488)
@@ -3885,7 +3885,7 @@ void kann_save_fp ( FILE * fp , kann_t * ann )
 **Форма вызова [`kann_save_fp`](../ml.lm2#L842):**
 
 ```lm2
-ml\kann\kann_save_fp(input_fp input_ann)
+ml.kann\kann_save_fp(input_fp input_ann)
 ```
 
 <details>
@@ -3923,7 +3923,7 @@ void kann_shuffle ( int n , int * s )
 **Форма вызова [`kann_shuffle`](../ml.lm2#L609):**
 
 ```lm2
-ml\kann\kann_shuffle(input_n input_s)
+ml.kann\kann_shuffle(input_n input_s)
 ```
 
 **Реализация C:** [kann.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-785)
@@ -3954,7 +3954,7 @@ void kann_switch ( kann_t * a , int is_train )
 **Форма вызова [`kann_switch`](../ml.lm2#L1289):**
 
 ```lm2
-ml\kann\kann_switch(input_a input_is_train)
+ml.kann\kann_switch(input_a input_is_train)
 ```
 
 **Реализация C — варианты исходников:** [kann.c:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-454) · [kann.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-470)
@@ -3992,7 +3992,7 @@ int kann_train_fnn1 ( kann_t * ann , float lr , int mini_size , int max_epoch , 
 **Форма вызова [`kann_train_fnn1`](../ml.lm2#L1240):**
 
 ```lm2
-ml\kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+ml.kann\kann_train_fnn1(input_ann input_lr input_mini_size input_max_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 **Реализация C:** [kann.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-944)
@@ -4033,7 +4033,7 @@ int kann_train_fnn1b ( kann_t * ann , float lr , int mini_size , int max_epoch ,
 **Форма вызова [`kann_train_fnn1b`](../ml.lm2#L1265):**
 
 ```lm2
-ml\kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
+ml.kann\kann_train_fnn1b(input_ann input_lr input_mini_size input_max_epoch input_min_epoch input_max_drop_streak input_frac_val input_n input__x input__y)
 ```
 
 <details>
@@ -4104,7 +4104,7 @@ kann_t * kann_unroll_array ( kann_t * a , int * len )
 **Форма вызова [`kann_unroll_array`](../ml.lm2#L1382):**
 
 ```lm2
-ml\kann\kann_unroll_array(input_a input_len)
+ml.kann\kann_unroll_array(input_a input_len)
 ```
 
 **Реализация C:** [kann.c:104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fkann%2Fkann.c&lang=ru#line-104)

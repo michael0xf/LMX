@@ -14,7 +14,7 @@ ParseLoopback:
     bytes :@
     return: int
     run:
-        return: net\dns\cares\ares_inet_pton(family address bytes)
+        return: net.dns\cares\ares_inet_pton(family address bytes)
 ```
 
 A return value of 1 leaves bytes `[127, 0, 0, 1]` in network order.
@@ -63,7 +63,7 @@ CARES_EXTERN void ares_cancel ( ares_channel_t * channel )
 **Call shape [`ares_cancel`](../net.lm2#L7051):**
 
 ```lm2
-net\dns\cares\ares_cancel(input_channel)
+net.dns\cares\ares_cancel(input_channel)
 ```
 
 **C implementation:** [ares_cancel.c:34](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_cancel.c&lang=en#line-34)
@@ -100,7 +100,7 @@ ares_create_query(name, dnsclass, recordType, id, rd, buf, buflen, max_udp_size)
 **Call shape [`ares_create_query`](../typed/net.lm2#L18):**
 
 ```lm2
-net\dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
+net.dns\cares\ares_create_query(input_name input_dnsclass input_recordType input_id input_rd input_buf input_buflen input_max_udp_size)
 ```
 
 <a id="worked-capi_d3385e7b78e22336"></a>
@@ -114,7 +114,7 @@ queryId :ushort 42
 packet :@uchar
 int:
     length := 0
-    status := net\dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
+    status := net.dns\cares\ares_create_query(name dnsClass recordType queryId 1, @packet, @length, 0)
 ```
 
 Status 0 yields a 29-byte packet. The final zero omits extension fields. Release the packet with ares_free_string when done.
@@ -142,7 +142,7 @@ CARES_EXTERN void ares_destroy ( ares_channel_t * channel )
 **Call shape [`ares_destroy`](../net.lm2#L7056):**
 
 ```lm2
-net\dns\cares\ares_destroy(input_channel)
+net.dns\cares\ares_destroy(input_channel)
 ```
 
 <a id="worked-capi_792ff55d21c6ae27"></a>
@@ -152,7 +152,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    net\dns\cares\ares_destroy(channel)
+    net.dns\cares\ares_destroy(channel)
     releasePending := 0
 ```
 
@@ -183,7 +183,7 @@ CARES_EXTERN void ares_destroy_options ( struct ares_options * options )
 **Call shape [`ares_destroy_options`](../net.lm2#L7242):**
 
 ```lm2
-net\dns\cares\ares_destroy_options(input_options)
+net.dns\cares\ares_destroy_options(input_options)
 ```
 
 **C implementation:** [ares_options.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-37)
@@ -215,7 +215,7 @@ CARES_EXTERN char * ares_dns_addr_to_ptr ( const struct ares_addr * addr )
 **Call shape [`ares_dns_addr_to_ptr`](../net.lm2#L7213):**
 
 ```lm2
-net\dns\cares\ares_dns_addr_to_ptr(input_addr)
+net.dns\cares\ares_dns_addr_to_ptr(input_addr)
 ```
 
 **C implementation:** [ares_dns_record.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1496)
@@ -248,7 +248,7 @@ CARES_EXTERN ares_bool_t ares_dns_class_fromstr ( ares_dns_class_t * qclass , co
 **Call shape [`ares_dns_class_fromstr`](../net.lm2#L6323):**
 
 ```lm2
-net\dns\cares\ares_dns_class_fromstr(input_qclass input_str)
+net.dns\cares\ares_dns_class_fromstr(input_qclass input_str)
 ```
 
 **C implementation:** [ares_dns_mapping.c:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-678)
@@ -280,7 +280,7 @@ CARES_EXTERN const char * ares_dns_class_tostr ( ares_dns_class_t qclass )
 **Call shape [`ares_dns_class_tostr`](../net.lm2#L5699):**
 
 ```lm2
-net\dns\cares\ares_dns_class_tostr(input_qclass)
+net.dns\cares\ares_dns_class_tostr(input_qclass)
 ```
 
 <a id="worked-capi_879a54335204b2d6"></a>
@@ -289,7 +289,7 @@ net\dns\cares\ares_dns_class_tostr(input_qclass)
 Save the address returned by `ares_dns_class_tostr` and check it before accessing the data.
 
 ```lm2
-const: address :@char net\dns\cares\ares_dns_class_tostr(qclass)
+const: address :@char net.dns\cares\ares_dns_class_tostr(qclass)
 hasAddress :int (address != 0)
 ```
 
@@ -324,7 +324,7 @@ CARES_EXTERN const char * ares_dns_opcode_tostr ( ares_dns_opcode_t opcode )
 **Call shape [`ares_dns_opcode_tostr`](../net.lm2#L5711):**
 
 ```lm2
-net\dns\cares\ares_dns_opcode_tostr(input_opcode)
+net.dns\cares\ares_dns_opcode_tostr(input_opcode)
 ```
 
 **C implementation:** [ares_dns_mapping.c:268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-268)
@@ -357,7 +357,7 @@ CARES_EXTERN ares_dns_opt_datatype_t ares_dns_opt_get_datatype ( ares_dns_rr_key
 **Call shape [`ares_dns_opt_get_datatype`](../net.lm2#L5839):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
+net.dns\cares\ares_dns_opt_get_datatype(input_key input_opt)
 ```
 
 **C implementation:** [ares_dns_mapping.c:830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-830)
@@ -390,7 +390,7 @@ CARES_EXTERN const char * ares_dns_opt_get_name ( ares_dns_rr_key_t key , unsign
 **Call shape [`ares_dns_opt_get_name`](../net.lm2#L5853):**
 
 ```lm2
-net\dns\cares\ares_dns_opt_get_name(input_key input_opt)
+net.dns\cares\ares_dns_opt_get_name(input_key input_opt)
 ```
 
 **C implementation:** [ares_dns_mapping.c:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-903)
@@ -425,7 +425,7 @@ CARES_EXTERN ares_status_t ares_dns_parse ( const unsigned char * buf , size_t b
 **Call shape [`ares_dns_parse`](../net.lm2#L5925):**
 
 ```lm2
-net\dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
+net.dns\cares\ares_dns_parse(input_buf input_buf_len input_flags input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_parse.c:1338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_parse.c&lang=en#line-1338)
@@ -459,7 +459,7 @@ CARES_EXTERN const void * ares_dns_pton ( const char * ipaddr , struct ares_addr
 **Call shape [`ares_dns_pton`](../net.lm2#L5870):**
 
 ```lm2
-net\dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
+net.dns\cares\ares_dns_pton(input_ipaddr input_addr input_out_len)
 ```
 
 **C implementation:** [ares_hosts_file.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_hosts_file.c&lang=en#line-103)
@@ -491,7 +491,7 @@ CARES_EXTERN const char * ares_dns_rcode_tostr ( ares_dns_rcode_t rcode )
 **Call shape [`ares_dns_rcode_tostr`](../net.lm2#L5723):**
 
 ```lm2
-net\dns\cares\ares_dns_rcode_tostr(input_rcode)
+net.dns\cares\ares_dns_rcode_tostr(input_rcode)
 ```
 
 **C implementation:** [ares_dns_mapping.c:917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-917)
@@ -524,7 +524,7 @@ CARES_EXTERN ares_bool_t ares_dns_rec_type_fromstr ( ares_dns_rec_type_t * qtype
 **Call shape [`ares_dns_rec_type_fromstr`](../net.lm2#L6337):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
+net.dns\cares\ares_dns_rec_type_fromstr(input_qtype input_str)
 ```
 
 **C implementation:** [ares_dns_mapping.c:707](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-707)
@@ -556,7 +556,7 @@ CARES_EXTERN const char * ares_dns_rec_type_tostr ( ares_dns_rec_type_t type )
 **Call shape [`ares_dns_rec_type_tostr`](../net.lm2#L5735):**
 
 ```lm2
-net\dns\cares\ares_dns_rec_type_tostr(input_type)
+net.dns\cares\ares_dns_rec_type_tostr(input_type)
 ```
 
 **C implementation:** [ares_dns_mapping.c:204](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-204)
@@ -592,7 +592,7 @@ CARES_EXTERN ares_status_t ares_dns_record_create ( ares_dns_record_t * * dnsrec
 **Call shape [`ares_dns_record_create`](../net.lm2#L6945):**
 
 ```lm2
-net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
+net.dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opcode input_rcode)
 ```
 
 <a id="worked-capi_d7c7020a8feffb51"></a>
@@ -601,7 +601,7 @@ net\dns\cares\ares_dns_record_create(input_dnsrec input_id input_flags input_opc
 Call `ares_dns_record_create` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
+observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_create(dnsrec id flags opcode rcode)
 matched :int (observed = expectedStatus)
 ```
 
@@ -634,7 +634,7 @@ CARES_EXTERN void ares_dns_record_destroy ( ares_dns_record_t * dnsrec )
 **Call shape [`ares_dns_record_destroy`](../net.lm2#L7071):**
 
 ```lm2
-net\dns\cares\ares_dns_record_destroy(input_dnsrec)
+net.dns\cares\ares_dns_record_destroy(input_dnsrec)
 ```
 
 <a id="worked-capi_3a08efdb6d63d01c"></a>
@@ -644,7 +644,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    net\dns\cares\ares_dns_record_destroy(dnsrec)
+    net.dns\cares\ares_dns_record_destroy(dnsrec)
     releasePending := 0
 ```
 
@@ -679,7 +679,7 @@ CARES_EXTERN ares_dns_record_t * ares_dns_record_duplicate ( const ares_dns_reco
 **Call shape [`ares_dns_record_duplicate`](../net.lm2#L7127):**
 
 ```lm2
-net\dns\cares\ares_dns_record_duplicate(input_dnsrec)
+net.dns\cares\ares_dns_record_duplicate(input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_record.c:1695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1695)
@@ -711,7 +711,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_flags ( const ares_dns_record_t 
 **Call shape [`ares_dns_record_get_flags`](../net.lm2#L7149):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_flags(input_dnsrec)
+net.dns\cares\ares_dns_record_get_flags(input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_record.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-109)
@@ -743,7 +743,7 @@ CARES_EXTERN unsigned short ares_dns_record_get_id ( const ares_dns_record_t * d
 **Call shape [`ares_dns_record_get_id`](../net.lm2#L7156):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_id(input_dnsrec)
+net.dns\cares\ares_dns_record_get_id(input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_record.c:92](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-92)
@@ -775,7 +775,7 @@ CARES_EXTERN ares_dns_opcode_t ares_dns_record_get_opcode ( const ares_dns_recor
 **Call shape [`ares_dns_record_get_opcode`](../net.lm2#L7105):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_opcode(input_dnsrec)
+net.dns\cares\ares_dns_record_get_opcode(input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_record.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-117)
@@ -807,7 +807,7 @@ CARES_EXTERN ares_dns_rcode_t ares_dns_record_get_rcode ( const ares_dns_record_
 **Call shape [`ares_dns_record_get_rcode`](../net.lm2#L7116):**
 
 ```lm2
-net\dns\cares\ares_dns_record_get_rcode(input_dnsrec)
+net.dns\cares\ares_dns_record_get_rcode(input_dnsrec)
 ```
 
 **C implementation:** [ares_dns_record.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-125)
@@ -842,7 +842,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_add ( ares_dns_record_t * dnsre
 **Call shape [`ares_dns_record_query_add`](../net.lm2#L6387):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
+net.dns\cares\ares_dns_record_query_add(input_dnsrec input_name input_qtype input_qclass)
 ```
 
 **C implementation:** [ares_dns_record.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-252)
@@ -874,7 +874,7 @@ CARES_EXTERN size_t ares_dns_record_query_cnt ( const ares_dns_record_t * dnsrec
 **Call shape [`ares_dns_record_query_cnt`](../net.lm2#L7138):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
+net.dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 ```
 
 <a id="worked-capi_4218afbeac84ae3a"></a>
@@ -883,7 +883,7 @@ net\dns\cares\ares_dns_record_query_cnt(input_dnsrec)
 Compare the result of `ares_dns_record_query_cnt` with a reference value `expected` of the same type.
 
 ```lm2
-observed :size_t net\dns\cares\ares_dns_record_query_cnt(dnsrec)
+observed :size_t net.dns\cares\ares_dns_record_query_cnt(dnsrec)
 matches :int (observed = expected)
 ```
 
@@ -922,7 +922,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_get ( const ares_dns_record_t *
 **Call shape [`ares_dns_record_query_get`](../net.lm2#L6714):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
+net.dns\cares\ares_dns_record_query_get(input_dnsrec input_idx input_name input_qtype input_qclass)
 ```
 
 **C implementation:** [ares_dns_record.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-323)
@@ -956,7 +956,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_name ( ares_dns_record_t * 
 **Call shape [`ares_dns_record_query_set_name`](../net.lm2#L6420):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
+net.dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 ```
 
 <a id="worked-capi_7b3036322d12205c"></a>
@@ -965,7 +965,7 @@ net\dns\cares\ares_dns_record_query_set_name(input_dnsrec input_idx input_name)
 Call `ares_dns_record_query_set_name` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
+observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_name(dnsrec idx name)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1010,7 +1010,7 @@ CARES_EXTERN ares_status_t ares_dns_record_query_set_type ( ares_dns_record_t * 
 **Call shape [`ares_dns_record_query_set_type`](../net.lm2#L6404):**
 
 ```lm2
-net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
+net.dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 ```
 
 <a id="worked-capi_e1adc67dd016803f"></a>
@@ -1019,7 +1019,7 @@ net\dns\cares\ares_dns_record_query_set_type(input_dnsrec input_idx input_qtype)
 Call `ares_dns_record_query_set_type` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :net\dns\cares\ares_status_t net\dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
+observed :net.dns\cares\ares_status_t net.dns\cares\ares_dns_record_query_set_type(dnsrec idx qtype)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1060,7 +1060,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_add ( ares_dns_rr_t * * rr_out , a
 **Call shape [`ares_dns_record_rr_add`](../net.lm2#L6970):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
+net.dns\cares\ares_dns_record_rr_add(input_rr_out input_dnsrec input_sect input_name input_type input_rclass input_ttl)
 ```
 
 **C implementation:** [ares_dns_record.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-396)
@@ -1093,7 +1093,7 @@ CARES_EXTERN size_t ares_dns_record_rr_cnt ( const ares_dns_record_t * dnsrec , 
 **Call shape [`ares_dns_record_rr_cnt`](../net.lm2#L6660):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
+net.dns\cares\ares_dns_record_rr_cnt(input_dnsrec input_sect)
 ```
 
 **C implementation:** [ares_dns_record.c:349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-349)
@@ -1127,7 +1127,7 @@ CARES_EXTERN ares_status_t ares_dns_record_rr_del ( ares_dns_record_t * dnsrec ,
 **Call shape [`ares_dns_record_rr_del`](../net.lm2#L6353):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
+net.dns\cares\ares_dns_record_rr_del(input_dnsrec input_sect input_idx)
 ```
 
 **C implementation:** [ares_dns_record.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-450)
@@ -1161,7 +1161,7 @@ CARES_EXTERN ares_dns_rr_t * ares_dns_record_rr_get ( ares_dns_record_t * dnsrec
 **Call shape [`ares_dns_record_rr_get`](../net.lm2#L6368):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
+net.dns\cares\ares_dns_record_rr_get(input_dnsrec input_sect input_idx)
 ```
 
 **C implementation:** [ares_dns_record.c:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-474)
@@ -1195,7 +1195,7 @@ CARES_EXTERN const ares_dns_rr_t * ares_dns_record_rr_get_const ( const ares_dns
 **Call shape [`ares_dns_record_rr_get_const`](../net.lm2#L6676):**
 
 ```lm2
-net\dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
+net.dns\cares\ares_dns_record_rr_get_const(input_dnsrec input_sect input_idx)
 ```
 
 **C implementation:** [ares_dns_record.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-499)
@@ -1228,7 +1228,7 @@ CARES_EXTERN ares_bool_t ares_dns_record_set_id ( ares_dns_record_t * dnsrec , u
 **Call shape [`ares_dns_record_set_id`](../net.lm2#L6434):**
 
 ```lm2
-net\dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
+net.dns\cares\ares_dns_record_set_id(input_dnsrec input_id)
 ```
 
 <a id="worked-capi_94a9d522015c7d62"></a>
@@ -1238,11 +1238,11 @@ Collect the inputs of `ares_dns_record_set_id` in one method description.
 
 ```lm2
 ReadAresDnsRecordSetId:
-    dnsrec :@net\dns\cares\ares_dns_record_t
+    dnsrec :@net.dns\cares\ares_dns_record_t
     id :ushort
-    return: net\dns\cares\ares_bool_t
+    return: net.dns\cares\ares_bool_t
     run:
-        return: net\dns\cares\ares_dns_record_set_id(dnsrec id)
+        return: net.dns\cares\ares_dns_record_set_id(dnsrec id)
 ```
 
 Calling `run` yields a `ares_bool_t` value that another method of the same input type can receive.
@@ -1279,7 +1279,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_add_abin ( ares_dns_rr_t * dns_rr , ares_
 **Call shape [`ares_dns_rr_add_abin`](../net.lm2#L6470):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
+net.dns\cares\ares_dns_rr_add_abin(input_dns_rr input_key input_val input_len)
 ```
 
 **C implementation:** [ares_dns_record.c:925](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-925)
@@ -1313,7 +1313,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_abin ( ares_dns_rr_t * dns_rr , ares_
 **Call shape [`ares_dns_rr_del_abin`](../net.lm2#L6532):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
+net.dns\cares\ares_dns_rr_del_abin(input_dns_rr input_key input_idx)
 ```
 
 **C implementation:** [ares_dns_record.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-908)
@@ -1347,7 +1347,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_del_opt_byid ( ares_dns_rr_t * dns_rr , a
 **Call shape [`ares_dns_rr_del_opt_byid`](../net.lm2#L6582):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
+net.dns\cares\ares_dns_rr_del_opt_byid(input_dns_rr input_key input_opt)
 ```
 
 **C implementation:** [ares_dns_record.c:1459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1459)
@@ -1382,7 +1382,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_abin ( const ares_dns_rr_t * 
 **Call shape [`ares_dns_rr_get_abin`](../net.lm2#L6875):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
+net.dns\cares\ares_dns_rr_get_abin(input_dns_rr input_key input_idx input_len)
 ```
 
 **C implementation:** [ares_dns_record.c:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-890)
@@ -1415,7 +1415,7 @@ CARES_EXTERN size_t ares_dns_rr_get_abin_cnt ( const ares_dns_rr_t * dns_rr , ar
 **Call shape [`ares_dns_rr_get_abin_cnt`](../net.lm2#L6769):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_abin_cnt(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-873)
@@ -1448,7 +1448,7 @@ CARES_EXTERN const struct in_addr * ares_dns_rr_get_addr ( const ares_dns_rr_t *
 **Call shape [`ares_dns_rr_get_addr`](../net.lm2#L6755):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_addr(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:748](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-748)
@@ -1481,7 +1481,7 @@ CARES_EXTERN const struct ares_in6_addr * ares_dns_rr_get_addr6 ( const ares_dns
 **Call shape [`ares_dns_rr_get_addr6`](../net.lm2#L6742):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_addr6(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-765)
@@ -1515,7 +1515,7 @@ CARES_EXTERN const unsigned char * ares_dns_rr_get_bin ( const ares_dns_rr_t * d
 **Call shape [`ares_dns_rr_get_bin`](../net.lm2#L6834):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
+net.dns\cares\ares_dns_rr_get_bin(input_dns_rr input_key input_len)
 ```
 
 **C implementation:** [ares_dns_record.c:833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-833)
@@ -1547,7 +1547,7 @@ CARES_EXTERN ares_dns_class_t ares_dns_rr_get_class ( const ares_dns_rr_t * rr )
 **Call shape [`ares_dns_rr_get_class`](../net.lm2#L7168):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_class(input_rr)
+net.dns\cares\ares_dns_rr_get_class(input_rr)
 ```
 
 **C implementation:** [ares_dns_record.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-521)
@@ -1580,7 +1580,7 @@ CARES_EXTERN const ares_dns_rr_key_t * ares_dns_rr_get_keys ( ares_dns_rec_type_
 **Call shape [`ares_dns_rr_get_keys`](../net.lm2#L5824):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
+net.dns\cares\ares_dns_rr_get_keys(input_type input_cnt)
 ```
 
 **C implementation:** [ares_dns_mapping.c:603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-603)
@@ -1612,7 +1612,7 @@ CARES_EXTERN const char * ares_dns_rr_get_name ( const ares_dns_rr_t * rr )
 **Call shape [`ares_dns_rr_get_name`](../net.lm2#L7190):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_name(input_rr)
+net.dns\cares\ares_dns_rr_get_name(input_rr)
 ```
 
 **C implementation:** [ares_dns_record.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-505)
@@ -1648,7 +1648,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_opt ( const ares_dns_rr_t * dns_rr ,
 **Call shape [`ares_dns_rr_get_opt`](../net.lm2#L6855):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
+net.dns\cares\ares_dns_rr_get_opt(input_dns_rr input_key input_idx input_val input_val_len)
 ```
 
 **C implementation:** [ares_dns_record.c:1018](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1018)
@@ -1684,7 +1684,7 @@ CARES_EXTERN ares_bool_t ares_dns_rr_get_opt_byid ( const ares_dns_rr_t * dns_rr
 **Call shape [`ares_dns_rr_get_opt_byid`](../net.lm2#L6896):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
+net.dns\cares\ares_dns_rr_get_opt_byid(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 **C implementation:** [ares_dns_record.c:1056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1056)
@@ -1717,7 +1717,7 @@ CARES_EXTERN size_t ares_dns_rr_get_opt_cnt ( const ares_dns_rr_t * dns_rr , are
 **Call shape [`ares_dns_rr_get_opt_cnt`](../net.lm2#L6777):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_opt_cnt(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:1001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1001)
@@ -1750,7 +1750,7 @@ CARES_EXTERN const char * ares_dns_rr_get_str ( const ares_dns_rr_t * dns_rr , a
 **Call shape [`ares_dns_rr_get_str`](../net.lm2#L6729):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_str(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-983)
@@ -1782,7 +1782,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_ttl ( const ares_dns_rr_t * rr )
 **Call shape [`ares_dns_rr_get_ttl`](../net.lm2#L7201):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_ttl(input_rr)
+net.dns\cares\ares_dns_rr_get_ttl(input_rr)
 ```
 
 <a id="worked-capi_4226932c0c050588"></a>
@@ -1791,7 +1791,7 @@ net\dns\cares\ares_dns_rr_get_ttl(input_rr)
 Compare the result of `ares_dns_rr_get_ttl` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint net\dns\cares\ares_dns_rr_get_ttl(rr)
+observed :uint net.dns\cares\ares_dns_rr_get_ttl(rr)
 matches :int (observed = expected)
 ```
 
@@ -1826,7 +1826,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_get_type ( const ares_dns_rr_t * rr
 **Call shape [`ares_dns_rr_get_type`](../net.lm2#L7179):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_type(input_rr)
+net.dns\cares\ares_dns_rr_get_type(input_rr)
 ```
 
 **C implementation:** [ares_dns_record.c:513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-513)
@@ -1859,7 +1859,7 @@ CARES_EXTERN unsigned short ares_dns_rr_get_u16 ( const ares_dns_rr_t * dns_rr ,
 **Call shape [`ares_dns_rr_get_u16`](../net.lm2#L6816):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_u16(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-799)
@@ -1892,7 +1892,7 @@ CARES_EXTERN unsigned int ares_dns_rr_get_u32 ( const ares_dns_rr_t * dns_rr , a
 **Call shape [`ares_dns_rr_get_u32`](../net.lm2#L6803):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_u32(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-816)
@@ -1925,7 +1925,7 @@ CARES_EXTERN unsigned char ares_dns_rr_get_u8 ( const ares_dns_rr_t * dns_rr , a
 **Call shape [`ares_dns_rr_get_u8`](../net.lm2#L6790):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
+net.dns\cares\ares_dns_rr_get_u8(input_dns_rr input_key)
 ```
 
 **C implementation:** [ares_dns_record.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-782)
@@ -1957,7 +1957,7 @@ CARES_EXTERN ares_dns_datatype_t ares_dns_rr_key_datatype ( ares_dns_rr_key_t ke
 **Call shape [`ares_dns_rr_key_datatype`](../net.lm2#L5747):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_datatype(input_key)
+net.dns\cares\ares_dns_rr_key_datatype(input_key)
 ```
 
 **C implementation:** [ares_dns_mapping.c:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-466)
@@ -1989,7 +1989,7 @@ CARES_EXTERN ares_dns_rec_type_t ares_dns_rr_key_to_rec_type ( ares_dns_rr_key_t
 **Call shape [`ares_dns_rr_key_to_rec_type`](../net.lm2#L5758):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_to_rec_type(input_key)
+net.dns\cares\ares_dns_rr_key_to_rec_type(input_key)
 ```
 
 **C implementation:** [ares_dns_mapping.c:191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-191)
@@ -2021,7 +2021,7 @@ CARES_EXTERN const char * ares_dns_rr_key_tostr ( ares_dns_rr_key_t key )
 **Call shape [`ares_dns_rr_key_tostr`](../net.lm2#L5769):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_key_tostr(input_key)
+net.dns\cares\ares_dns_rr_key_tostr(input_key)
 ```
 
 **C implementation:** [ares_dns_mapping.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-285)
@@ -2055,7 +2055,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr ( ares_dns_rr_t * dns_rr , ares_
 **Call shape [`ares_dns_rr_set_addr`](../net.lm2#L6515):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
+net.dns\cares\ares_dns_rr_set_addr(input_dns_rr input_key input_addr)
 ```
 
 **C implementation:** [ares_dns_record.c:1105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1105)
@@ -2089,7 +2089,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_addr6 ( ares_dns_rr_t * dns_rr , ares
 **Call shape [`ares_dns_rr_set_addr6`](../net.lm2#L6498):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
+net.dns\cares\ares_dns_rr_set_addr6(input_dns_rr input_key input_addr)
 ```
 
 **C implementation:** [ares_dns_record.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1123)
@@ -2124,7 +2124,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_bin ( ares_dns_rr_t * dns_rr , ares_d
 **Call shape [`ares_dns_rr_set_bin`](../net.lm2#L6481):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
+net.dns\cares\ares_dns_rr_set_bin(input_dns_rr input_key input_val input_len)
 ```
 
 **C implementation:** [ares_dns_record.c:1242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1242)
@@ -2160,7 +2160,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_opt ( ares_dns_rr_t * dns_rr , ares_d
 **Call shape [`ares_dns_rr_set_opt`](../net.lm2#L6618):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
+net.dns\cares\ares_dns_rr_set_opt(input_dns_rr input_key input_opt input_val input_val_len)
 ```
 
 **C implementation:** [ares_dns_record.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1424)
@@ -2194,7 +2194,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_str ( ares_dns_rr_t * dns_rr , ares_d
 **Call shape [`ares_dns_rr_set_str`](../net.lm2#L6451):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
+net.dns\cares\ares_dns_rr_set_str(input_dns_rr input_key input_val)
 ```
 
 **C implementation:** [ares_dns_record.c:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1314)
@@ -2228,7 +2228,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u16 ( ares_dns_rr_t * dns_rr , ares_d
 **Call shape [`ares_dns_rr_set_u16`](../net.lm2#L6598):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
+net.dns\cares\ares_dns_rr_set_u16(input_dns_rr input_key input_val)
 ```
 
 **C implementation:** [ares_dns_record.c:1160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1160)
@@ -2262,7 +2262,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u32 ( ares_dns_rr_t * dns_rr , ares_d
 **Call shape [`ares_dns_rr_set_u32`](../net.lm2#L6566):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
+net.dns\cares\ares_dns_rr_set_u32(input_dns_rr input_key input_val)
 ```
 
 **C implementation:** [ares_dns_record.c:1178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1178)
@@ -2296,7 +2296,7 @@ CARES_EXTERN ares_status_t ares_dns_rr_set_u8 ( ares_dns_rr_t * dns_rr , ares_dn
 **Call shape [`ares_dns_rr_set_u8`](../net.lm2#L6549):**
 
 ```lm2
-net\dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
+net.dns\cares\ares_dns_rr_set_u8(input_dns_rr input_key input_val)
 ```
 
 **C implementation:** [ares_dns_record.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_record.c&lang=en#line-1142)
@@ -2328,7 +2328,7 @@ CARES_EXTERN const char * ares_dns_section_tostr ( ares_dns_section_t section )
 **Call shape [`ares_dns_section_tostr`](../net.lm2#L5781):**
 
 ```lm2
-net\dns\cares\ares_dns_section_tostr(input_section)
+net.dns\cares\ares_dns_section_tostr(input_section)
 ```
 
 **C implementation:** [ares_dns_mapping.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_mapping.c&lang=en#line-752)
@@ -2362,7 +2362,7 @@ CARES_EXTERN ares_status_t ares_dns_write ( const ares_dns_record_t * dnsrec , u
 **Call shape [`ares_dns_write`](../net.lm2#L6693):**
 
 ```lm2
-net\dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
+net.dns\cares\ares_dns_write(input_dnsrec input_buf input_buf_len)
 ```
 
 **C implementation:** [ares_dns_write.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Frecord%2Fares_dns_write.c&lang=en#line-1201)
@@ -2395,7 +2395,7 @@ CARES_EXTERN int ares_dup ( ares_channel_t * * dest , const ares_channel_t * src
 **Call shape [`ares_dup`](../net.lm2#L6909):**
 
 ```lm2
-net\dns\cares\ares_dup(input_dest input_src)
+net.dns\cares\ares_dup(input_dest input_src)
 ```
 
 **C implementation:** [ares_init.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-473)
@@ -2429,7 +2429,7 @@ CARES_EXTERN int ares_expand_name ( const unsigned char * encoded , const unsign
 **Call shape [`ares_expand_name`](../net.lm2#L5888):**
 
 ```lm2
-net\dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
+net.dns\cares\ares_expand_name(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 **C implementation:** [ares_expand_name.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_name.c&lang=en#line-84)
@@ -2463,7 +2463,7 @@ CARES_EXTERN int ares_expand_string ( const unsigned char * encoded , const unsi
 **Call shape [`ares_expand_string`](../net.lm2#L5906):**
 
 ```lm2
-net\dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
+net.dns\cares\ares_expand_string(input_encoded input_abuf input_alen input_s input_enclen)
 ```
 
 **C implementation:** [ares_expand_string.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Flegacy%2Fares_expand_string.c&lang=en#line-93)
@@ -2519,7 +2519,7 @@ CARES_EXTERN void ares_free_data ( void * dataptr )
 **Call shape [`ares_free_data`](../net.lm2#L7014):**
 
 ```lm2
-net\dns\cares\ares_free_data(input_dataptr)
+net.dns\cares\ares_free_data(input_dataptr)
 ```
 
 **C implementation:** [ares_data.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_data.c&lang=en#line-46)
@@ -2547,7 +2547,7 @@ CARES_EXTERN void ares_free_hostent ( struct hostent * host )
 **Call shape [`ares_free_hostent`](../net.lm2#L7251):**
 
 ```lm2
-net\dns\cares\ares_free_hostent(input_host)
+net.dns\cares\ares_free_hostent(input_host)
 ```
 
 **C implementation:** [ares_free_hostent.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_hostent.c&lang=en#line-33)
@@ -2575,7 +2575,7 @@ CARES_EXTERN void ares_free_string ( void * str )
 **Call shape [`ares_free_string`](../net.lm2#L7022):**
 
 ```lm2
-net\dns\cares\ares_free_string(input_str)
+net.dns\cares\ares_free_string(input_str)
 ```
 
 **C implementation:** [ares_free_string.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_free_string.c&lang=en#line-30)
@@ -2603,7 +2603,7 @@ CARES_EXTERN void ares_freeaddrinfo ( struct ares_addrinfo * ai )
 **Call shape [`ares_freeaddrinfo`](../net.lm2#L7232):**
 
 ```lm2
-net\dns\cares\ares_freeaddrinfo(input_ai)
+net.dns\cares\ares_freeaddrinfo(input_ai)
 ```
 
 **C implementation:** [ares_freeaddrinfo.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_freeaddrinfo.c&lang=en#line-57)
@@ -2658,7 +2658,7 @@ CARES_EXTERN char * ares_get_servers_csv ( const ares_channel_t * channel )
 **Call shape [`ares_get_servers_csv`](../net.lm2#L7081):**
 
 ```lm2
-net\dns\cares\ares_get_servers_csv(input_channel)
+net.dns\cares\ares_get_servers_csv(input_channel)
 ```
 
 **C implementation:** [ares_update_servers.c:1358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1358)
@@ -2716,7 +2716,7 @@ CARES_EXTERN void ares_getaddrinfo ( ares_channel_t * channel , const char * nod
 **Call shape [`ares_getaddrinfo`](../net.lm2#L6132):**
 
 ```lm2
-net\dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
+net.dns\cares\ares_getaddrinfo(input_channel input_node input_service input_hints input_callback input_arg)
 ```
 
 **C implementation:** [ares_getaddrinfo.c:756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getaddrinfo.c&lang=en#line-756)
@@ -2749,7 +2749,7 @@ CARES_EXTERN void ares_gethostbyaddr ( ares_channel_t * channel , const void * a
 **Call shape [`ares_gethostbyaddr`](../net.lm2#L6179):**
 
 ```lm2
-net\dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
+net.dns\cares\ares_gethostbyaddr(input_channel input_addr input_addrlen input_family input_callback input_arg)
 ```
 
 **C implementation:** [ares_gethostbyaddr.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyaddr.c&lang=en#line-108)
@@ -2810,7 +2810,7 @@ CARES_EXTERN int ares_gethostbyname_file ( ares_channel_t * channel , const char
 **Call shape [`ares_gethostbyname_file`](../net.lm2#L6148):**
 
 ```lm2
-net\dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
+net.dns\cares\ares_gethostbyname_file(input_channel input_name input_family input_host)
 ```
 
 **C implementation:** [ares_gethostbyname.c:329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_gethostbyname.c&lang=en#line-329)
@@ -2843,7 +2843,7 @@ CARES_EXTERN void ares_getnameinfo ( ares_channel_t * channel , const struct soc
 **Call shape [`ares_getnameinfo`](../net.lm2#L6296):**
 
 ```lm2
-net\dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
+net.dns\cares\ares_getnameinfo(input_channel input_sa input_salen input_flags input_callback input_arg)
 ```
 
 **C implementation:** [ares_getnameinfo.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_getnameinfo.c&lang=en#line-188)
@@ -2906,7 +2906,7 @@ Paul Vixie, 1996.
 **Call shape [`ares_inet_ntop`](../net.lm2#L5978):**
 
 ```lm2
-net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
+net.dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 ```
 
 <a id="worked-capi_2a1d5121729b5dcd"></a>
@@ -2915,7 +2915,7 @@ net\dns\cares\ares_inet_ntop(input_af input_src input_dst input_size)
 Save the address returned by `ares_inet_ntop` and check it before accessing the data.
 
 ```lm2
-const: address :@char net\dns\cares\ares_inet_ntop(af src dst size)
+const: address :@char net.dns\cares\ares_inet_ntop(af src dst size)
 hasAddress :int (address != 0)
 ```
 
@@ -2954,7 +2954,7 @@ EAFNOSUPPORT if af is not supported.
 **Call shape [`ares_inet_pton`](../net.lm2#L5960):**
 
 ```lm2
-net\dns\cares\ares_inet_pton(input_af input_src input_dst)
+net.dns\cares\ares_inet_pton(input_af input_src input_dst)
 ```
 
 **C implementation:** [inet_net_pton.c:443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Finet_net_pton.c&lang=en#line-443)
@@ -3012,7 +3012,7 @@ CARES_EXTERN int ares_init_options ( ares_channel_t * * channelptr , const struc
 **Call shape [`ares_init_options`](../net.lm2#L6924):**
 
 ```lm2
-net\dns\cares\ares_init_options(input_channelptr input_options input_optmask)
+net.dns\cares\ares_init_options(input_channelptr input_options input_optmask)
 ```
 
 **C implementation:** [ares_init.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-256)
@@ -3040,7 +3040,7 @@ CARES_EXTERN int ares_library_android_initialized ( void )
 **Call shape [`ares_library_android_initialized`](../net.lm2#L6989):**
 
 ```lm2
-net\dns\cares\ares_library_android_initialized()
+net.dns\cares\ares_library_android_initialized()
 ```
 
 **C implementation:** [ares_android.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-234)
@@ -3066,7 +3066,7 @@ CARES_EXTERN void ares_library_cleanup ( void )
 **Call shape [`ares_library_cleanup`](../net.lm2#L7001):**
 
 ```lm2
-net\dns\cares\ares_library_cleanup()
+net.dns\cares\ares_library_cleanup()
 ```
 
 **C implementation:** [ares_library_init.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-158)
@@ -3096,7 +3096,7 @@ CARES_EXTERN int ares_library_init ( int flags )
 **Call shape [`ares_library_init`](../net.lm2#L5800):**
 
 ```lm2
-net\dns\cares\ares_library_init(input_flags)
+net.dns\cares\ares_library_init(input_flags)
 ```
 
 <a id="worked-capi_3a55036aae11e3df"></a>
@@ -3105,7 +3105,7 @@ net\dns\cares\ares_library_init(input_flags)
 Compare the result of `ares_library_init` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := net\dns\cares\ares_library_init(flags), matches := observed = expected
+int: observed := net.dns\cares\ares_library_init(flags), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3129,26 +3129,26 @@ include: "../bindings/extensions/network_extra_cares.lm2"
 MoreSystemsCaresDnsPacket:
     return: int
     run:
-        Standard\assert(net\dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
-        @net\dns\cares\ares_dns_record_t:
+        Standard\assert(net.dns\cares\ares_library_init(CaresNative\ARES_LIB_INIT_ALL()) = CaresNative\ARES_SUCCESS())
+        @net.dns\cares\ares_dns_record_t:
             query := 0
             parsed := 0
-        Standard\assert(net\dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
-        Standard\assert(net\dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_record_create(@query 0x1234 CaresNative\ARES_FLAG_RD() CaresNative\ARES_OPCODE_QUERY() CaresNative\ARES_RCODE_NOERROR()) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_record_query_add(query "sensor.local" CaresNative\ARES_REC_TYPE_A() CaresNative\ARES_CLASS_IN()) = CaresNative\ARES_SUCCESS())
         wire :@uchar 0
         size :size_t 0
-        Standard\assert(net\dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
-        Standard\assert(net\dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
-        Standard\assert(net\dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net\dns\cares\ares_dns_record_query_cnt(parsed) = 1)
+        Standard\assert(net.dns\cares\ares_dns_write(query @wire @size) = CaresNative\ARES_SUCCESS() && size > 12)
+        Standard\assert(net.dns\cares\ares_dns_parse(wire size 0 @parsed) = CaresNative\ARES_SUCCESS())
+        Standard\assert(net.dns\cares\ares_dns_record_get_id(parsed) = 0x1234 && net.dns\cares\ares_dns_record_query_cnt(parsed) = 1)
         name :@char 0
-        type :net\dns\cares\ares_dns_rec_type_t
-        category :net\dns\cares\ares_dns_class_t
-        Standard\assert(net\dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
+        type :net.dns\cares\ares_dns_rec_type_t
+        category :net.dns\cares\ares_dns_class_t
+        Standard\assert(net.dns\cares\ares_dns_record_query_get(parsed 0 @name @type @category) = CaresNative\ARES_SUCCESS())
         Standard\assert(Standard\strcmp(name "sensor.local") = 0 && type = CaresNative\ARES_REC_TYPE_A() && category = CaresNative\ARES_CLASS_IN())
-        net\dns\cares\ares_dns_record_destroy(parsed)
-        net\dns\cares\ares_free_string(wire)
-        net\dns\cares\ares_dns_record_destroy(query)
-        net\dns\cares\ares_library_cleanup()
+        net.dns\cares\ares_dns_record_destroy(parsed)
+        net.dns\cares\ares_free_string(wire)
+        net.dns\cares\ares_dns_record_destroy(query)
+        net.dns\cares\ares_library_cleanup()
         Standard\puts("DNS: sensor.local A IN, ID = 0x1234")
         return: 0
 ```
@@ -3178,7 +3178,7 @@ CARES_EXTERN int ares_library_init_android ( jobject connectivity_manager )
 **Call shape [`ares_library_init_android`](../net.lm2#L5810):**
 
 ```lm2
-net\dns\cares\ares_library_init_android(input_connectivity_manager)
+net.dns\cares\ares_library_init_android(input_connectivity_manager)
 ```
 
 **C implementation:** [ares_android.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-107)
@@ -3206,7 +3206,7 @@ CARES_EXTERN void ares_library_init_jvm ( JavaVM * jvm )
 **Call shape [`ares_library_init_jvm`](../net.lm2#L7031):**
 
 ```lm2
-net\dns\cares\ares_library_init_jvm(input_jvm)
+net.dns\cares\ares_library_init_jvm(input_jvm)
 ```
 
 **C implementation:** [ares_android.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_android.c&lang=en#line-102)
@@ -3239,7 +3239,7 @@ CARES_EXTERN int ares_library_init_mem ( int flags , void * ( * amalloc ) ( size
 **Call shape [`ares_library_init_mem`](../net.lm2#L5941):**
 
 ```lm2
-net\dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
+net.dns\cares\ares_library_init_mem(input_flags input_amalloc input_afree input_arealloc)
 ```
 
 **C implementation:** [ares_library_init.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-142)
@@ -3267,7 +3267,7 @@ CARES_EXTERN int ares_library_initialized ( void )
 **Call shape [`ares_library_initialized`](../net.lm2#L6994):**
 
 ```lm2
-net\dns\cares\ares_library_initialized()
+net.dns\cares\ares_library_initialized()
 ```
 
 **C implementation:** [ares_library_init.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_library_init.c&lang=en#line-179)
@@ -3676,7 +3676,7 @@ CARES_EXTERN void ares_process_fd ( ares_channel_t * channel , ares_socket_t rea
 **Call shape [`ares_process_fd`](../net.lm2#L6046):**
 
 ```lm2
-net\dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
+net.dns\cares\ares_process_fd(input_channel input_read_fd input_write_fd)
 ```
 
 **C implementation:** [ares_process.c:342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-342)
@@ -3712,7 +3712,7 @@ otherwise ARES_SUCCESS
 **Call shape [`ares_process_fds`](../net.lm2#L6257):**
 
 ```lm2
-net\dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
+net.dns\cares\ares_process_fds(input_channel input_events input_nevents input_flags)
 ```
 
 **C implementation:** [ares_process.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-326)
@@ -3740,7 +3740,7 @@ CARES_EXTERN void ares_process_pending_write ( ares_channel_t * channel )
 **Call shape [`ares_process_pending_write`](../net.lm2#L7061):**
 
 ```lm2
-net\dns\cares\ares_process_pending_write(input_channel)
+net.dns\cares\ares_process_pending_write(input_channel)
 ```
 
 **C implementation:** [ares_process.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_process.c&lang=en#line-483)
@@ -3807,7 +3807,7 @@ CARES_EXTERN ares_status_t ares_query_dnsrec ( ares_channel_t * channel , const 
 **Call shape [`ares_query_dnsrec`](../net.lm2#L6112):**
 
 ```lm2
-net\dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
+net.dns\cares\ares_query_dnsrec(input_channel input_name input_dnsclass input_type input_callback input_arg input_qid)
 ```
 
 **C implementation:** [ares_query.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_query.c&lang=en#line-115)
@@ -3839,7 +3839,7 @@ CARES_EXTERN size_t ares_queue_active_queries ( const ares_channel_t * channel )
 **Call shape [`ares_queue_active_queries`](../net.lm2#L7093):**
 
 ```lm2
-net\dns\cares\ares_queue_active_queries(input_channel)
+net.dns\cares\ares_queue_active_queries(input_channel)
 ```
 
 **C implementation:** [ares_send.c:356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-356)
@@ -3873,7 +3873,7 @@ if requested timeout expires, ARES_SUCCESS when queue is empty.
 **Call shape [`ares_queue_wait_empty`](../net.lm2#L6194):**
 
 ```lm2
-net\dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
+net.dns\cares\ares_queue_wait_empty(input_channel input_timeout_ms)
 ```
 
 <details>
@@ -3910,7 +3910,7 @@ CARES_EXTERN ares_status_t ares_reinit ( ares_channel_t * channel )
 **Call shape [`ares_reinit`](../net.lm2#L7041):**
 
 ```lm2
-net\dns\cares\ares_reinit(input_channel)
+net.dns\cares\ares_reinit(input_channel)
 ```
 
 **C implementation:** [ares_init.c:425](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-425)
@@ -3942,7 +3942,7 @@ CARES_EXTERN int ares_save_options ( const ares_channel_t * channel , struct are
 **Call shape [`ares_save_options`](../net.lm2#L6633):**
 
 ```lm2
-net\dns\cares\ares_save_options(input_channel input_options input_optmask)
+net.dns\cares\ares_save_options(input_channel input_options input_optmask)
 ```
 
 **C implementation:** [ares_options.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_options.c&lang=en#line-249)
@@ -4010,7 +4010,7 @@ to the provided callback.
 **Call shape [`ares_search_dnsrec`](../net.lm2#L6235):**
 
 ```lm2
-net\dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
+net.dns\cares\ares_search_dnsrec(input_channel input_dnsrec input_callback input_arg)
 ```
 
 <details>
@@ -4081,7 +4081,7 @@ CARES_EXTERN ares_status_t ares_send_dnsrec ( ares_channel_t * channel , const a
 **Call shape [`ares_send_dnsrec`](../net.lm2#L6215):**
 
 ```lm2
-net\dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
+net.dns\cares\ares_send_dnsrec(input_channel input_dnsrec input_callback input_arg input_qid)
 ```
 
 **C implementation:** [ares_send.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_send.c&lang=en#line-293)
@@ -4112,7 +4112,7 @@ CARES_EXTERN void ares_set_local_dev ( ares_channel_t * channel , const char * l
 **Call shape [`ares_set_local_dev`](../net.lm2#L6058):**
 
 ```lm2
-net\dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
+net.dns\cares\ares_set_local_dev(input_channel input_local_dev_name)
 ```
 
 **C implementation:** [ares_init.c:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-596)
@@ -4143,7 +4143,7 @@ CARES_EXTERN void ares_set_local_ip4 ( ares_channel_t * channel , unsigned int l
 **Call shape [`ares_set_local_ip4`](../net.lm2#L6309):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip4(input_channel input_local_ip)
+net.dns\cares\ares_set_local_ip4(input_channel input_local_ip)
 ```
 
 **C implementation:** [ares_init.c:574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-574)
@@ -4174,7 +4174,7 @@ CARES_EXTERN void ares_set_local_ip6 ( ares_channel_t * channel , const unsigned
 **Call shape [`ares_set_local_ip6`](../net.lm2#L6160):**
 
 ```lm2
-net\dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
+net.dns\cares\ares_set_local_ip6(input_channel input_local_ip6)
 ```
 
 **C implementation:** [ares_init.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-585)
@@ -4204,7 +4204,7 @@ CARES_EXTERN void ares_set_pending_write_cb ( ares_channel_t * channel , ares_pe
 **Call shape [`ares_set_pending_write_cb`](../net.lm2#L5992):**
 
 ```lm2
-net\dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
+net.dns\cares\ares_set_pending_write_cb(input_channel input_callback input_user_data)
 ```
 
 **C implementation:** [ares_socket.c:445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-445)
@@ -4234,7 +4234,7 @@ CARES_EXTERN void ares_set_server_state_callback ( ares_channel_t * channel , ar
 **Call shape [`ares_set_server_state_callback`](../net.lm2#L6006):**
 
 ```lm2
-net\dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
+net.dns\cares\ares_set_server_state_callback(input_channel input_callback input_user_data)
 ```
 
 **C implementation:** [ares_update_servers.c:1398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1398)
@@ -4292,7 +4292,7 @@ CARES_EXTERN int ares_set_servers_csv ( ares_channel_t * channel , const char * 
 **Call shape [`ares_set_servers_csv`](../net.lm2#L6070):**
 
 ```lm2
-net\dns\cares\ares_set_servers_csv(input_channel input_servers)
+net.dns\cares\ares_set_servers_csv(input_channel input_servers)
 ```
 
 <a id="worked-capi_715108815d0e7412"></a>
@@ -4302,7 +4302,7 @@ Compare the result of `ares_set_servers_csv` with a reference value `expected` o
 
 ```lm2
 int:
-    observed := net\dns\cares\ares_set_servers_csv(channel servers)
+    observed := net.dns\cares\ares_set_servers_csv(channel servers)
     matches := observed = expected
 ```
 
@@ -4368,7 +4368,7 @@ CARES_EXTERN int ares_set_servers_ports_csv ( ares_channel_t * channel , const c
 **Call shape [`ares_set_servers_ports_csv`](../net.lm2#L6076):**
 
 ```lm2
-net\dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
+net.dns\cares\ares_set_servers_ports_csv(input_channel input_servers)
 ```
 
 **C implementation:** [ares_update_servers.c:1353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_update_servers.c&lang=en#line-1353)
@@ -4398,7 +4398,7 @@ CARES_EXTERN void ares_set_socket_callback ( ares_channel_t * channel , ares_soc
 **Call shape [`ares_set_socket_callback`](../net.lm2#L6034):**
 
 ```lm2
-net\dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
+net.dns\cares\ares_set_socket_callback(input_channel input_callback input_user_data)
 ```
 
 **C implementation:** [ares_socket.c:424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-424)
@@ -4428,7 +4428,7 @@ CARES_EXTERN void ares_set_socket_configure_callback ( ares_channel_t * channel 
 **Call shape [`ares_set_socket_configure_callback`](../net.lm2#L6020):**
 
 ```lm2
-net\dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
+net.dns\cares\ares_set_socket_configure_callback(input_channel input_callback input_user_data)
 ```
 
 **C implementation:** [ares_socket.c:434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_socket.c&lang=en#line-434)
@@ -4489,7 +4489,7 @@ on misuse.
 **Call shape [`ares_set_socket_functions_ex`](../net.lm2#L6276):**
 
 ```lm2
-net\dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
+net.dns\cares\ares_set_socket_functions_ex(input_channel input_funcs input_user_data)
 ```
 
 **C implementation:** [ares_set_socket_functions.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_set_socket_functions.c&lang=en#line-89)
@@ -4520,7 +4520,7 @@ CARES_EXTERN int ares_set_sortlist ( ares_channel_t * channel , const char * sor
 **Call shape [`ares_set_sortlist`](../net.lm2#L6087):**
 
 ```lm2
-net\dns\cares\ares_set_sortlist(input_channel input_sortstr)
+net.dns\cares\ares_set_sortlist(input_channel input_sortstr)
 ```
 
 **C implementation:** [ares_init.c:609](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_init.c&lang=en#line-609)
@@ -4550,7 +4550,7 @@ CARES_EXTERN const char * ares_strerror ( int code )
 **Call shape [`ares_strerror`](../net.lm2#L5791):**
 
 ```lm2
-net\dns\cares\ares_strerror(input_code)
+net.dns\cares\ares_strerror(input_code)
 ```
 
 **C implementation:** [ares_strerror.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_strerror.c&lang=en#line-30)
@@ -4580,7 +4580,7 @@ CARES_EXTERN ares_bool_t ares_threadsafety ( void )
 **Call shape [`ares_threadsafety`](../net.lm2#L6981):**
 
 ```lm2
-net\dns\cares\ares_threadsafety()
+net.dns\cares\ares_threadsafety()
 ```
 
 <a id="worked-capi_a168d376a044b0de"></a>
@@ -4590,9 +4590,9 @@ Collect the inputs of `ares_threadsafety` in one method description.
 
 ```lm2
 ReadAresThreadsafety:
-    return: net\dns\cares\ares_bool_t
+    return: net.dns\cares\ares_bool_t
     run:
-        return: net\dns\cares\ares_threadsafety()
+        return: net.dns\cares\ares_threadsafety()
 ```
 
 Calling `run` yields a `ares_bool_t` value that another method of the same input type can receive.
@@ -4626,7 +4626,7 @@ CARES_EXTERN struct timeval * ares_timeout ( const ares_channel_t * channel , st
 **Call shape [`ares_timeout`](../net.lm2#L6646):**
 
 ```lm2
-net\dns\cares\ares_timeout(input_channel input_maxtv input_tv)
+net.dns\cares\ares_timeout(input_channel input_maxtv input_tv)
 ```
 
 **C implementation:** [ares_timeout.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcares%2Fsrc%2Flib%2Fares_timeout.c&lang=en#line-146)
@@ -4656,7 +4656,7 @@ CARES_EXTERN const char * ares_version ( int * version )
 **Call shape [`ares_version`](../net.lm2#L7223):**
 
 ```lm2
-net\dns\cares\ares_version(input_version)
+net.dns\cares\ares_version(input_version)
 ```
 
 <a id="worked-capi_c3ac82fe01cec1dd"></a>
@@ -4665,7 +4665,7 @@ net\dns\cares\ares_version(input_version)
 Save the address returned by `ares_version` and check it before accessing the data.
 
 ```lm2
-const: address :@char net\dns\cares\ares_version(version)
+const: address :@char net.dns\cares\ares_version(version)
 hasAddress :int (address != 0)
 ```
 

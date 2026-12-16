@@ -6,7 +6,7 @@ Intersections and collisions — the cute_c2 and libccd libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `geo\collision`.
+Group: `geo.collision`.
 
 Define each object's geometry and transform before testing a collision. Two-dimensional primitives can be tested directly; GJK and MPR use application methods that return a convex body's support point in a given direction.
 
@@ -33,14 +33,14 @@ Supporting operations convert points and directions between object-local coordin
 | `shape`, `type`, `skin_factor` | 2D shape, shape type and boundary expansion amount. |
 | `p`, `h`, `radians` | Position, transform or angle in radians for constructing a coordinate transform. |
 
-- [`geo\collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L1040)
+- [`geo.collision\c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L1040)
 
   Inflating a shape.
 
   **Call shape [`c2Inflate`](../../docs/core_catalog/bindings/geo.lm2#L1040):**
 
   ```lm2
-  geo\collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
+  geo.collision\cute_c2\c2Inflate(input_shape input_type input_skin_factor)
   ```
 
   <details>
@@ -69,12 +69,12 @@ Supporting operations convert points and directions between object-local coordin
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L740)
+- [`geo.collision\c2Project`](../../docs/core_catalog/bindings/geo.lm2#L740)
 
   **Call shape [`c2Project`](../../docs/core_catalog/bindings/geo.lm2#L740):**
 
   ```lm2
-  geo\collision\cute_c2\c2Project(input_h input_p)
+  geo.collision\cute_c2\c2Project(input_h input_p)
   ```
 
   <a id="worked-capi_6ae29fa33ad71b6d"></a>
@@ -84,11 +84,11 @@ Supporting operations convert points and directions between object-local coordin
 
   ```lm2
   ReadC2Project:
-      h :geo\collision\cute_c2\c2h
-      p :geo\collision\cute_c2\c2v
-      return: geo\collision\cute_c2\c2v
+      h :geo.collision\cute_c2\c2h
+      p :geo.collision\cute_c2\c2v
+      return: geo.collision\cute_c2\c2v
       run:
-          return: geo\collision\cute_c2\c2Project(h p)
+          return: geo.collision\cute_c2\c2Project(h p)
   ```
 
   Calling `run` yields a `c2v` value that another method of the same input type can receive.
@@ -103,12 +103,12 @@ Supporting operations convert points and directions between object-local coordin
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L857)
+- [`geo.collision\c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L857)
 
   **Call shape [`c2Transform`](../../docs/core_catalog/bindings/geo.lm2#L857):**
 
   ```lm2
-  geo\collision\cute_c2\c2Transform(input_p input_radians)
+  geo.collision\cute_c2\c2Transform(input_p input_radians)
   ```
 
   **Implementation in header:** [cute_c2.h:511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-511) · [LMX adapter: geo.lm2:850](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-850)
@@ -133,12 +133,12 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 | `out`, `m`, `outA`, `outB` | Collision result, manifold or nearest points on the shapes. |
 | `use_radius`, `iterations`, `cache` | Whether to include shape radii, iteration-count destination and reusable GJK cache. |
 
-- [`geo\collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L710)
+- [`geo.collision\c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L710)
 
   **Call shape [`c2CastRay`](../../docs/core_catalog/bindings/geo.lm2#L710):**
 
   ```lm2
-  geo\collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
+  geo.collision\cute_c2\c2CastRay(input_A input_B input_bx input_typeB input_out)
   ```
 
   **Implementation in header:** [cute_c2.h:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-637) · [LMX adapter: geo.lm2:696](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-696)
@@ -151,12 +151,12 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L987)
+- [`geo.collision\c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L987)
 
   **Call shape [`c2Collide`](../../docs/core_catalog/bindings/geo.lm2#L987):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
+  geo.collision\cute_c2\c2Collide(input_A input_ax input_typeA input_B input_bx input_typeB input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-589) · [LMX adapter: geo.lm2:968](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-968)
@@ -169,14 +169,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L1014)
+- [`geo.collision\c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L1014)
 
   Generic collision detection routines, useful for games that want to use some poly- morphism to write more generic-styled code. Internally calls various above functions. For AABBs/Circles/Capsules ax and bx are ignored. For polys ax and bx can define model to world transformations (for polys only), or be NULL for identity transforms.
 
   **Call shape [`c2Collided`](../../docs/core_catalog/bindings/geo.lm2#L1014):**
 
   ```lm2
-  geo\collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
+  geo.collision\cute_c2\c2Collided(input_A input_ax input_typeA input_B input_bx input_typeB)
   ```
 
   **Implementation in header:** [cute_c2.h:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-536) · [LMX adapter: geo.lm2:992](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-992)
@@ -189,14 +189,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L963)
+- [`geo.collision\c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L963)
 
   This is an advanced function, intended to be used by people who know what they're doing.
 
   **Call shape [`c2GJK`](../../docs/core_catalog/bindings/geo.lm2#L963):**
 
   ```lm2
-  geo\collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
+  geo.collision\cute_c2\c2GJK(input_A input_typeA input_ax_ptr input_B input_typeB input_bx_ptr input_outA input_outB input_use_radius input_iterations input_cache)
   ```
 
   <details>
@@ -229,12 +229,12 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L828)
+- [`geo.collision\c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L828)
 
   **Call shape [`c2Intersect`](../../docs/core_catalog/bindings/geo.lm2#L828):**
 
   ```lm2
-  geo\collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
+  geo.collision\cute_c2\c2Intersect(input_a input_b input_da input_db)
   ```
 
   **Implementation in header:** [cute_c2.h:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-519) · [LMX adapter: geo.lm2:819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-819)
@@ -247,14 +247,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1351)
+- [`geo.collision\ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1351)
 
   Returns true if two given objects interest.
 
   **Call shape [`ccdGJKIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1351):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
+  geo.collision\libccd\ccdGJKIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   **C implementation:** [ccd.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-91)
@@ -267,14 +267,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1382)
+- [`geo.collision\ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1382)
 
   Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned. It means that if obj2 is translated by distance depth in direction dir objects will have touching contact, pos should be position in global coordinates where force should take a place.
 
   **Call shape [`ccdGJKPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1382):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
+  geo.collision\libccd\ccdGJKPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   <details>
@@ -299,14 +299,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1415)
+- [`geo.collision\ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1415)
 
   This function computes separation vector of two objects. Separation vector is minimal translation of obj2 to get obj1 and obj2 speparated (without intersection). Returns 0 if obj1 and obj2 intersect and sep is filled with translation vector. If obj1 and obj2 don't intersect -1 is returned. If memory allocation fails -2 is returned.
 
   **Call shape [`ccdGJKSeparate`](../../docs/core_catalog/bindings/geo.lm2#L1415):**
 
   ```lm2
-  geo\collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
+  geo.collision\libccd\ccdGJKSeparate(input_obj1 input_obj2 input_ccd input_sep)
   ```
 
   <a id="worked-capi_0eed090aaae55860"></a>
@@ -316,7 +316,7 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   ```lm2
   int:
-      status := geo\collision\libccd\ccdGJKSeparate(first second settings displacement)
+      status := geo.collision\libccd\ccdGJKSeparate(first second settings displacement)
       hasDisplacement := status = 0
   ```
 
@@ -332,14 +332,14 @@ An intersection test reports whether contact exists. A contact-manifold or penet
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1360)
+- [`geo.collision\ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1360)
 
   Returns true if two given objects intersect - MPR algorithm is used.
 
   **Call shape [`ccdMPRIntersect`](../../docs/core_catalog/bindings/geo.lm2#L1360):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
+  geo.collision\libccd\ccdMPRIntersect(input_obj1 input_obj2 input_ccd)
   ```
 
   **C implementation:** [mpr.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fmpr.c&lang=en#line-99)
@@ -361,10 +361,10 @@ Two axis-aligned cubes of side 2 are centred at (0, 0, 0) and (3, 0, 0). Set up 
 IntersectingCubes:
     const: first :@
     const: second :@
-    const: geometry :@geo\collision\libccd\ccd_t
+    const: geometry :@geo.collision\libccd\ccd_t
     return: int
     run:
-        return: geo\collision\libccd\ccdGJKIntersect(first second geometry)
+        return: geo.collision\libccd\ccdGJKIntersect(first second geometry)
 ```
 
 A gap of 1 separates the cubes along the first axis. The intersection test returns 0.
@@ -385,12 +385,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 | `m`, `out` | Destinations for the manifold or intersection result. |
 | `verts`, `count`, `p` | Array of 2D vertices, vertex count and polygon being constructed. |
 
-- [`geo\collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L173)
+- [`geo.collision\c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L173)
 
   **Call shape [`c2AABBtoAABB`](../../docs/core_catalog/bindings/geo.lm2#L173):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABB(input_A input_B)
+  geo.collision\cute_c2\c2AABBtoAABB(input_A input_B)
   ```
 
   **Implementation in header:** [cute_c2.h:1376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1376) · [LMX adapter: geo.lm2:166](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-166)
@@ -403,12 +403,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L430)
+- [`geo.collision\c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L430)
 
   **Call shape [`c2AABBtoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L430):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2AABBtoAABBManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1784) · [LMX adapter: geo.lm2:422](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-422)
@@ -421,12 +421,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L443)
+- [`geo.collision\c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L443)
 
   **Call shape [`c2AABBtoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L443):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsule(input_A input_B)
+  geo.collision\cute_c2\c2AABBtoCapsule(input_A input_B)
   ```
 
   **Implementation in header:** [cute_c2.h:1429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1429) · [LMX adapter: geo.lm2:435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-435)
@@ -439,12 +439,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L457)
+- [`geo.collision\c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L457)
 
   **Call shape [`c2AABBtoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L457):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2AABBtoCapsuleManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1841) · [LMX adapter: geo.lm2:448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-448)
@@ -457,12 +457,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L474)
+- [`geo.collision\c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L474)
 
   **Call shape [`c2AABBtoPoly`](../../docs/core_catalog/bindings/geo.lm2#L474):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
+  geo.collision\cute_c2\c2AABBtoPoly(input_A input_B input_bx)
   ```
 
   **Implementation in header:** [cute_c2.h:1447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1447) · [LMX adapter: geo.lm2:462](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-462)
@@ -475,14 +475,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L493)
+- [`geo.collision\c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L493)
 
   Forms a c2Poly and uses c2PolytoPolyManifold
 
   **Call shape [`c2AABBtoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L493):**
 
   ```lm2
-  geo\collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
+  geo.collision\cute_c2\c2AABBtoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1932) · [LMX adapter: geo.lm2:479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-479)
@@ -495,12 +495,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L185)
+- [`geo.collision\c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L185)
 
   **Call shape [`c2CapsuletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L185):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
+  geo.collision\cute_c2\c2CapsuletoCapsule(input_A input_B)
   ```
 
   **Implementation in header:** [cute_c2.h:1435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1435) · [LMX adapter: geo.lm2:178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-178)
@@ -513,12 +513,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L506)
+- [`geo.collision\c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L506)
 
   **Call shape [`c2CapsuletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L506):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2CapsuletoCapsuleManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1852) · [LMX adapter: geo.lm2:498](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-498)
@@ -531,12 +531,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L523)
+- [`geo.collision\c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L523)
 
   **Call shape [`c2CapsuletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L523):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
+  geo.collision\cute_c2\c2CapsuletoPoly(input_A input_B input_bx)
   ```
 
   **Implementation in header:** [cute_c2.h:1453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1453) · [LMX adapter: geo.lm2:511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-511)
@@ -549,12 +549,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L541)
+- [`geo.collision\c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L541)
 
   **Call shape [`c2CapsuletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L541):**
 
   ```lm2
-  geo\collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
+  geo.collision\cute_c2\c2CapsuletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:2052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2052) · [LMX adapter: geo.lm2:528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-528)
@@ -567,12 +567,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L554)
+- [`geo.collision\c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L554)
 
   **Call shape [`c2CircletoAABB`](../../docs/core_catalog/bindings/geo.lm2#L554):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABB(input_A input_B)
+  geo.collision\cute_c2\c2CircletoAABB(input_A input_B)
   ```
 
   **Implementation in header:** [cute_c2.h:1367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1367) · [LMX adapter: geo.lm2:546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-546)
@@ -585,12 +585,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L568)
+- [`geo.collision\c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L568)
 
   **Call shape [`c2CircletoAABBManifold`](../../docs/core_catalog/bindings/geo.lm2#L568):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2CircletoAABBManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1708) · [LMX adapter: geo.lm2:559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-559)
@@ -603,14 +603,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L582)
+- [`geo.collision\c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L582)
 
   See: https://randygaul.github.io/math/collision-detection/2014/07/01/Distance-Point-to-Line-Segment.html
 
   **Call shape [`c2CircletoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L582):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsule(input_A input_B)
+  geo.collision\cute_c2\c2CircletoCapsule(input_A input_B)
   ```
 
   <a id="worked-capi_c819d89ca70b8a41"></a>
@@ -620,7 +620,7 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   ```lm2
   int:
-      observed := geo\collision\cute_c2\c2CircletoCapsule(A B)
+      observed := geo.collision\cute_c2\c2CircletoCapsule(A B)
       matches := observed = expected
   ```
 
@@ -636,12 +636,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L596)
+- [`geo.collision\c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L596)
 
   **Call shape [`c2CircletoCapsuleManifold`](../../docs/core_catalog/bindings/geo.lm2#L596):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2CircletoCapsuleManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1765) · [LMX adapter: geo.lm2:587](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-587)
@@ -654,14 +654,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L198)
+- [`geo.collision\c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L198)
 
   boolean collision detection these versions are faster than the manifold versions, but only give a YES/NO result
 
   **Call shape [`c2CircletoCircle`](../../docs/core_catalog/bindings/geo.lm2#L198):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircle(input_A input_B)
+  geo.collision\cute_c2\c2CircletoCircle(input_A input_B)
   ```
 
   **Implementation in header:** [cute_c2.h:1358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1358) · [LMX adapter: geo.lm2:190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-190)
@@ -686,20 +686,20 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
   MoreSystemsCircleContact:
       return: int
       run:
-          geo\collision\cute_c2\c2Circle: a b
-          contact :geo\collision\cute_c2\c2Manifold
+          geo.collision\cute_c2\c2Circle: a b
+          contact :geo.collision\cute_c2\c2Manifold
           a\p\x := 0
           a\p\y := 0
           a\r := 1
           b\p\x := 1.5
           b\p\y := 0
           b\r := 1
-          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b))
-          geo\collision\cute_c2\c2CircletoCircleManifold(a b @contact)
+          Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b))
+          geo.collision\cute_c2\c2CircletoCircleManifold(a b @contact)
           Standard\assert(contact\count = 1 && contact\depths[0] > 0.49999 && contact\depths[0] < 0.50001)
           Standard\assert(contact\n\x > 0.99999 && contact\n\x < 1.00001 && contact\n\y = 0)
           b\p\x := 3
-          Standard\assert(geo\collision\cute_c2\c2CircletoCircle(a b) = 0)
+          Standard\assert(geo.collision\cute_c2\c2CircletoCircle(a b) = 0)
           Standard\puts("circle penetration = 0.5; moved circles are disjoint")
           return: 0
   ```
@@ -708,14 +708,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_circle_contact.lm3&lang=en&ref=main#line-1)
 
-- [`geo\collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L612)
+- [`geo.collision\c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L612)
 
   manifold generation These functions are (generally) slower than the boolean versions, but will compute one or two points that represent the plane of contact. This information is usually needed to resolve and prevent shapes from colliding. If no collision occured the count member of the manifold struct is set to 0.
 
   **Call shape [`c2CircletoCircleManifold`](../../docs/core_catalog/bindings/geo.lm2#L612):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
+  geo.collision\cute_c2\c2CircletoCircleManifold(input_A input_B input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1691) · [LMX adapter: geo.lm2:601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-601)
@@ -728,12 +728,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L629)
+- [`geo.collision\c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L629)
 
   **Call shape [`c2CircletoPoly`](../../docs/core_catalog/bindings/geo.lm2#L629):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
+  geo.collision\cute_c2\c2CircletoPoly(input_A input_B input_bx)
   ```
 
   **Implementation in header:** [cute_c2.h:1441](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1441) · [LMX adapter: geo.lm2:617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-617)
@@ -746,12 +746,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L647)
+- [`geo.collision\c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L647)
 
   **Call shape [`c2CircletoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L647):**
 
   ```lm2
-  geo\collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
+  geo.collision\cute_c2\c2CircletoPolyManifold(input_A input_B input_bx input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1879) · [LMX adapter: geo.lm2:634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-634)
@@ -764,14 +764,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1054)
+- [`geo.collision\c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1054)
 
   Computes 2D convex hull. Will not do anything if less than two verts supplied. If more than C2_MAX_POLYGON_VERTS are supplied extras are ignored.
 
   **Call shape [`c2Hull`](../../docs/core_catalog/bindings/geo.lm2#L1054):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hull(input_verts input_count)
+  geo.collision\cute_c2\c2Hull(input_verts input_count)
   ```
 
   **Implementation in header:** [cute_c2.h:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1195) · [LMX adapter: geo.lm2:1045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1045)
@@ -784,14 +784,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1150)
+- [`geo.collision\c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1150)
 
   runs c2Hull and c2Norms, assumes p->verts and p->count are both set to valid values
 
   **Call shape [`c2MakePoly`](../../docs/core_catalog/bindings/geo.lm2#L1150):**
 
   ```lm2
-  geo\collision\cute_c2\c2MakePoly(input_p)
+  geo.collision\cute_c2\c2MakePoly(input_p)
   ```
 
   **Implementation in header:** [cute_c2.h:1261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1261) · [LMX adapter: geo.lm2:1145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1145)
@@ -804,12 +804,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1097)
+- [`geo.collision\c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1097)
 
   **Call shape [`c2PolytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L1097):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
+  geo.collision\cute_c2\c2PolytoPoly(input_A input_ax input_B input_bx)
   ```
 
   **Implementation in header:** [cute_c2.h:1459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1459) · [LMX adapter: geo.lm2:1082](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1082)
@@ -822,14 +822,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1122)
+- [`geo.collision\c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1122)
 
   Please see Dirk Gregorius's 2013 GDC lecture on the Separating Axis Theorem for a full-algorithm overview. The short description is: Test A against faces of B, test B against faces of A Define the reference and incident shapes (denoted by r and i respectively) Define the reference face as the axis of minimum penetration Find the incident face, which is most anti-normal face Clip incident face to reference face side planes Keep all points behind the reference face
 
   **Call shape [`c2PolytoPolyManifold`](../../docs/core_catalog/bindings/geo.lm2#L1122):**
 
   ```lm2
-  geo\collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
+  geo.collision\cute_c2\c2PolytoPolyManifold(input_A input_ax input_B input_bx input_m)
   ```
 
   **Implementation in header:** [cute_c2.h:2195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-2195) · [LMX adapter: geo.lm2:1102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1102)
@@ -842,12 +842,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L661)
+- [`geo.collision\c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L661)
 
   **Call shape [`c2RaytoAABB`](../../docs/core_catalog/bindings/geo.lm2#L661):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
+  geo.collision\cute_c2\c2RaytoAABB(input_A input_B input_out)
   ```
 
   **Implementation in header:** [cute_c2.h:1502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1502) · [LMX adapter: geo.lm2:652](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-652)
@@ -860,12 +860,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L675)
+- [`geo.collision\c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L675)
 
   **Call shape [`c2RaytoCapsule`](../../docs/core_catalog/bindings/geo.lm2#L675):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
+  geo.collision\cute_c2\c2RaytoCapsule(input_A input_B input_out)
   ```
 
   **Implementation in header:** [cute_c2.h:1581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1581) · [LMX adapter: geo.lm2:666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-666)
@@ -878,14 +878,14 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L691)
+- [`geo.collision\c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L691)
 
   ray operations output is placed into the c2Raycast struct, which represents the hit location of the ray. the out param contains no meaningful information if these funcs return 0
 
   **Call shape [`c2RaytoCircle`](../../docs/core_catalog/bindings/geo.lm2#L691):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
+  geo.collision\cute_c2\c2RaytoCircle(input_A input_B input_out)
   ```
 
   **Implementation in header:** [cute_c2.h:1465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1465) · [LMX adapter: geo.lm2:680](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-680)
@@ -898,12 +898,12 @@ A gap of 1 separates the cubes along the first axis. The intersection test retur
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L728)
+- [`geo.collision\c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L728)
 
   **Call shape [`c2RaytoPoly`](../../docs/core_catalog/bindings/geo.lm2#L728):**
 
   ```lm2
-  geo\collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
+  geo.collision\cute_c2\c2RaytoPoly(input_A input_B input_bx_ptr input_out)
   ```
 
   **Implementation in header:** [cute_c2.h:1654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1654) · [LMX adapter: geo.lm2:715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-715)
@@ -923,11 +923,11 @@ Two discs of radius 1 have centres at (0, 0) and (1, 0). Test for overlap.
 
 ```lm2
 OverlappingDiscs:
-    first :geo\collision\cute_c2\c2Circle
-    second :geo\collision\cute_c2\c2Circle
+    first :geo.collision\cute_c2\c2Circle
+    second :geo.collision\cute_c2\c2Circle
     return: int
     run:
-        return: geo\collision\cute_c2\c2CircletoCircle(first second)
+        return: geo.collision\cute_c2\c2CircletoCircle(first second)
 ```
 
 The centres are one unit apart and the radii sum to two. The result 1 confirms overlap.
@@ -949,12 +949,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `witness` | Destination for the closest point on the shape. |
 | `q`, `angle`, `axis` | Quaternion, angle in radians and rotation axis for setting/querying orientation. |
 
-- [`geo\collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L374)
+- [`geo.collision\c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L374)
 
   **Call shape [`c2Dot`](../../docs/core_catalog/bindings/geo.lm2#L374):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dot(input_a input_b)
+  geo.collision\cute_c2\c2Dot(input_a input_b)
   ```
 
   <a id="worked-capi_88ea02d6ebf2df28"></a>
@@ -963,7 +963,7 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   Measure how far the result of `c2Dot` lies from `reference`.
 
   ```lm2
-  float: observed := geo\collision\cute_c2\c2Dot(a b), difference := observed - reference
+  float: observed := geo.collision\cute_c2\c2Dot(a b), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -978,12 +978,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1459)
+- [`geo.collision\ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1459)
 
   **Call shape [`ccdQuatSetAngleAxis`](../../docs/core_catalog/bindings/geo.lm2#L1459):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
+  geo.collision\libccd\ccdQuatSetAngleAxis(input_q input_angle input_axis)
   ```
 
   **Implementation in header:** [quat.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-116) · [LMX adapter: geo.lm2:1449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1449)
@@ -996,14 +996,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1593)
+- [`geo.collision\ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1593)
 
   Cross product: d = a x b.
 
   **Call shape [`ccdVec3Cross`](../../docs/core_catalog/bindings/geo.lm2#L1593):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Cross(input_d input_a input_b)
+  geo.collision\libccd\ccdVec3Cross(input_d input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-329) · [LMX adapter: geo.lm2:1582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1582)
@@ -1016,14 +1016,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1707)
+- [`geo.collision\ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1707)
 
   Dot product of two vectors.
 
   **Call shape [`ccdVec3Dot`](../../docs/core_catalog/bindings/geo.lm2#L1707):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dot(input_a input_b)
+  geo.collision\libccd\ccdVec3Dot(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-319) · [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
@@ -1036,14 +1036,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1639)
+- [`geo.collision\ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1639)
 
   Returns distance^2 of point P to segment ab. If witness is non-NULL it is filled with coordinates of point from which was computed distance to point P.
 
   **Call shape [`ccdVec3PointSegmentDist2`](../../docs/core_catalog/bindings/geo.lm2#L1639):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
+  geo.collision\libccd\ccdVec3PointSegmentDist2(input_P input_a input_b input_witness)
   ```
 
   **C implementation:** [vec3.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-130)
@@ -1069,14 +1069,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
   PointSegmentClearance:
       return: int
       run:
-          geo\collision\libccd\ccd_vec3_t: a b point nearest
-          geo\collision\ccdVec3Set(@a 0 0 0)
-          geo\collision\ccdVec3Set(@b 4 0 0)
-          geo\collision\ccdVec3Set(@point 2 3 0)
-          squared :double geo\collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
-          Standard\assert(math\fabs(squared - 9) < 1e-12)
-          Standard\assert(math\fabs(geo\collision\ccdVec3X(@nearest) - 2) < 1e-12)
-          Standard\assert(geo\collision\ccdVec3Y(@nearest) = 0 && geo\collision\ccdVec3Z(@nearest) = 0)
+          geo.collision\libccd\ccd_vec3_t: a b point nearest
+          geo.collision\ccdVec3Set(@a 0 0 0)
+          geo.collision\ccdVec3Set(@b 4 0 0)
+          geo.collision\ccdVec3Set(@point 2 3 0)
+          squared :double geo.collision\ccdVec3PointSegmentDist2(@point @a @b @nearest)
+          Standard\assert(math.fabs(squared - 9) < 1e-12)
+          Standard\assert(math.fabs(geo.collision\ccdVec3X(@nearest) - 2) < 1e-12)
+          Standard\assert(geo.collision\ccdVec3Y(@nearest) = 0 && geo.collision\ccdVec3Z(@nearest) = 0)
           Standard\puts("nearest point = (2, 0, 0); squared clearance = 9")
           return: 0
   ```
@@ -1085,14 +1085,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_point_segment_clearance.lm3&lang=en&ref=main#line-1)
 
-- [`geo\collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1623)
+- [`geo.collision\ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1623)
 
   Returns distance^2 of point P from triangle formed by triplet a, b, c. If witness vector is provided it is filled with coordinates of point from which was computed distance to point P.
 
   **Call shape [`ccdVec3PointTriDist2`](../../docs/core_catalog/bindings/geo.lm2#L1623):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
+  geo.collision\libccd\ccdVec3PointTriDist2(input_P input_a input_b input_c input_witness)
   ```
 
   **C implementation:** [vec3.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fvec3.c&lang=en#line-137)
@@ -1115,12 +1115,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 | `x`, `y`, `z`, `radians` | Component coordinates and rotation angle in radians. |
 | `s`, `k`, `val`, `lo`, `hi` | Scalar multiplier, fill value or clamping bounds. |
 
-- [`geo\collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L269)
+- [`geo.collision\c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L269)
 
   **Call shape [`c2Absv`](../../docs/core_catalog/bindings/geo.lm2#L269):**
 
   ```lm2
-  geo\collision\cute_c2\c2Absv(input_a)
+  geo.collision\cute_c2\c2Absv(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:474](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-474) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1133,12 +1133,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L334)
+- [`geo.collision\c2Add`](../../docs/core_catalog/bindings/geo.lm2#L334)
 
   **Call shape [`c2Add`](../../docs/core_catalog/bindings/geo.lm2#L334):**
 
   ```lm2
-  geo\collision\cute_c2\c2Add(input_a input_b)
+  geo.collision\cute_c2\c2Add(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-462) · [LMX adapter: geo.lm2:328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1151,12 +1151,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1065)
+- [`geo.collision\c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1065)
 
   **Call shape [`c2BBVerts`](../../docs/core_catalog/bindings/geo.lm2#L1065):**
 
   ```lm2
-  geo\collision\cute_c2\c2BBVerts(input_out input_bb)
+  geo.collision\cute_c2\c2BBVerts(input_out input_bb)
   ```
 
   **Implementation in header:** [cute_c2.h:521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-521) · [LMX adapter: geo.lm2:1059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1059)
@@ -1169,12 +1169,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L274)
+- [`geo.collision\c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L274)
 
   **Call shape [`c2CCW90`](../../docs/core_catalog/bindings/geo.lm2#L274):**
 
   ```lm2
-  geo\collision\cute_c2\c2CCW90(input_a)
+  geo.collision\cute_c2\c2CCW90(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-469) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1187,12 +1187,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L305)
+- [`geo.collision\c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L305)
 
   **Call shape [`c2Clampv`](../../docs/core_catalog/bindings/geo.lm2#L305):**
 
   ```lm2
-  geo\collision\cute_c2\c2Clampv(input_a input_lo input_hi)
+  geo.collision\cute_c2\c2Clampv(input_a input_lo input_hi)
   ```
 
   **Implementation in header:** [cute_c2.h:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-473) · [LMX adapter: geo.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-298)
@@ -1205,12 +1205,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L368)
+- [`geo.collision\c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L368)
 
   **Call shape [`c2Det2`](../../docs/core_catalog/bindings/geo.lm2#L368):**
 
   ```lm2
-  geo\collision\cute_c2\c2Det2(input_a input_b)
+  geo.collision\cute_c2\c2Det2(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:470](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-470) · [LMX adapter: geo.lm2:362](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-362)
@@ -1223,12 +1223,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L751)
+- [`geo.collision\c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L751)
 
   **Call shape [`c2Dist`](../../docs/core_catalog/bindings/geo.lm2#L751):**
 
   ```lm2
-  geo\collision\cute_c2\c2Dist(input_h input_p)
+  geo.collision\cute_c2\c2Dist(input_h input_p)
   ```
 
   **Implementation in header:** [cute_c2.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-515) · [LMX adapter: geo.lm2:744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-744)
@@ -1241,12 +1241,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L840)
+- [`geo.collision\c2Div`](../../docs/core_catalog/bindings/geo.lm2#L840)
 
   **Call shape [`c2Div`](../../docs/core_catalog/bindings/geo.lm2#L840):**
 
   ```lm2
-  geo\collision\cute_c2\c2Div(input_a input_b)
+  geo.collision\cute_c2\c2Div(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-467) · [LMX adapter: geo.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
@@ -1259,12 +1259,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L314)
+- [`geo.collision\c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L314)
 
   **Call shape [`c2Hmax`](../../docs/core_catalog/bindings/geo.lm2#L314):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmax(input_a)
+  geo.collision\cute_c2\c2Hmax(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-476) · [LMX adapter: geo.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1277,12 +1277,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L319)
+- [`geo.collision\c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L319)
 
   **Call shape [`c2Hmin`](../../docs/core_catalog/bindings/geo.lm2#L319):**
 
   ```lm2
-  geo\collision\cute_c2\c2Hmin(input_a)
+  geo.collision\cute_c2\c2Hmin(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-475) · [LMX adapter: geo.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1295,12 +1295,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L324)
+- [`geo.collision\c2Len`](../../docs/core_catalog/bindings/geo.lm2#L324)
 
   **Call shape [`c2Len`](../../docs/core_catalog/bindings/geo.lm2#L324):**
 
   ```lm2
-  geo\collision\cute_c2\c2Len(input_a)
+  geo.collision\cute_c2\c2Len(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-477) · [LMX adapter: geo.lm2:309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-309)
@@ -1313,12 +1313,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L814)
+- [`geo.collision\c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L814)
 
   **Call shape [`c2Lerp`](../../docs/core_catalog/bindings/geo.lm2#L814):**
 
   ```lm2
-  geo\collision\cute_c2\c2Lerp(input_a input_b input_t)
+  geo.collision\cute_c2\c2Lerp(input_a input_b input_t)
   ```
 
   **Implementation in header:** [cute_c2.h:481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-481) · [LMX adapter: geo.lm2:806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-806)
@@ -1331,12 +1331,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L340)
+- [`geo.collision\c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L340)
 
   **Call shape [`c2Maxv`](../../docs/core_catalog/bindings/geo.lm2#L340):**
 
   ```lm2
-  geo\collision\cute_c2\c2Maxv(input_a input_b)
+  geo.collision\cute_c2\c2Maxv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-472) · [LMX adapter: geo.lm2:328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1349,12 +1349,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L346)
+- [`geo.collision\c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L346)
 
   **Call shape [`c2Minv`](../../docs/core_catalog/bindings/geo.lm2#L346):**
 
   ```lm2
-  geo\collision\cute_c2\c2Minv(input_a input_b)
+  geo.collision\cute_c2\c2Minv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-471) · [LMX adapter: geo.lm2:328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1367,12 +1367,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L220)
+- [`geo.collision\c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L220)
 
   **Call shape [`c2Mulmm`](../../docs/core_catalog/bindings/geo.lm2#L220):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmm(input_a input_b)
+  geo.collision\cute_c2\c2Mulmm(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-502) · [LMX adapter: geo.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
@@ -1385,12 +1385,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L226)
+- [`geo.collision\c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L226)
 
   **Call shape [`c2MulmmT`](../../docs/core_catalog/bindings/geo.lm2#L226):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmmT(input_a input_b)
+  geo.collision\cute_c2\c2MulmmT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-503) · [LMX adapter: geo.lm2:214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-214)
@@ -1403,12 +1403,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L763)
+- [`geo.collision\c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L763)
 
   **Call shape [`c2Mulmv`](../../docs/core_catalog/bindings/geo.lm2#L763):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulmv(input_a input_b)
+  geo.collision\cute_c2\c2Mulmv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:500](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-500) · [LMX adapter: geo.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
@@ -1421,12 +1421,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L769)
+- [`geo.collision\c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L769)
 
   **Call shape [`c2MulmvT`](../../docs/core_catalog/bindings/geo.lm2#L769):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulmvT(input_a input_b)
+  geo.collision\cute_c2\c2MulmvT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-501) · [LMX adapter: geo.lm2:756](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-756)
@@ -1439,12 +1439,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L238)
+- [`geo.collision\c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L238)
 
   **Call shape [`c2Mulrr`](../../docs/core_catalog/bindings/geo.lm2#L238):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrr(input_a input_b)
+  geo.collision\cute_c2\c2Mulrr(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-497) · [LMX adapter: geo.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
@@ -1457,12 +1457,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L245)
+- [`geo.collision\c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L245)
 
   **Call shape [`c2MulrrT`](../../docs/core_catalog/bindings/geo.lm2#L245):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrrT(input_a input_b)
+  geo.collision\cute_c2\c2MulrrT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-498) · [LMX adapter: geo.lm2:231](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-231)
@@ -1475,12 +1475,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L782)
+- [`geo.collision\c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L782)
 
   **Call shape [`c2Mulrv`](../../docs/core_catalog/bindings/geo.lm2#L782):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulrv(input_a input_b)
+  geo.collision\cute_c2\c2Mulrv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-495) · [LMX adapter: geo.lm2:774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
@@ -1493,12 +1493,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L789)
+- [`geo.collision\c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L789)
 
   **Call shape [`c2MulrvT`](../../docs/core_catalog/bindings/geo.lm2#L789):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulrvT(input_a input_b)
+  geo.collision\cute_c2\c2MulrvT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-496) · [LMX adapter: geo.lm2:774](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-774)
@@ -1511,12 +1511,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L846)
+- [`geo.collision\c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L846)
 
   **Call shape [`c2Mulvs`](../../docs/core_catalog/bindings/geo.lm2#L846):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvs(input_a input_b)
+  geo.collision\cute_c2\c2Mulvs(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-465) · [LMX adapter: geo.lm2:833](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-833)
@@ -1529,12 +1529,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L352)
+- [`geo.collision\c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L352)
 
   **Call shape [`c2Mulvv`](../../docs/core_catalog/bindings/geo.lm2#L352):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulvv(input_a input_b)
+  geo.collision\cute_c2\c2Mulvv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-466) · [LMX adapter: geo.lm2:328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1547,12 +1547,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L870)
+- [`geo.collision\c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L870)
 
   **Call shape [`c2Mulxh`](../../docs/core_catalog/bindings/geo.lm2#L870):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxh(input_a input_b)
+  geo.collision\cute_c2\c2Mulxh(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-517) · [LMX adapter: geo.lm2:862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
@@ -1565,12 +1565,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L877)
+- [`geo.collision\c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L877)
 
   **Call shape [`c2MulxhT`](../../docs/core_catalog/bindings/geo.lm2#L877):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxhT(input_a input_b)
+  geo.collision\cute_c2\c2MulxhT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-518) · [LMX adapter: geo.lm2:862](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-862)
@@ -1583,12 +1583,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L890)
+- [`geo.collision\c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L890)
 
   **Call shape [`c2Mulxv`](../../docs/core_catalog/bindings/geo.lm2#L890):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxv(input_a input_b)
+  geo.collision\cute_c2\c2Mulxv(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-507) · [LMX adapter: geo.lm2:882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
@@ -1601,12 +1601,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L897)
+- [`geo.collision\c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L897)
 
   **Call shape [`c2MulxvT`](../../docs/core_catalog/bindings/geo.lm2#L897):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxvT(input_a input_b)
+  geo.collision\cute_c2\c2MulxvT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-508) · [LMX adapter: geo.lm2:882](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-882)
@@ -1619,12 +1619,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L386)
+- [`geo.collision\c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L386)
 
   **Call shape [`c2Mulxx`](../../docs/core_catalog/bindings/geo.lm2#L386):**
 
   ```lm2
-  geo\collision\cute_c2\c2Mulxx(input_a input_b)
+  geo.collision\cute_c2\c2Mulxx(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-509) · [LMX adapter: geo.lm2:379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
@@ -1637,12 +1637,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L393)
+- [`geo.collision\c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L393)
 
   **Call shape [`c2MulxxT`](../../docs/core_catalog/bindings/geo.lm2#L393):**
 
   ```lm2
-  geo\collision\cute_c2\c2MulxxT(input_a input_b)
+  geo.collision\cute_c2\c2MulxxT(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-510) · [LMX adapter: geo.lm2:379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-379)
@@ -1655,12 +1655,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L279)
+- [`geo.collision\c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L279)
 
   **Call shape [`c2Neg`](../../docs/core_catalog/bindings/geo.lm2#L279):**
 
   ```lm2
-  geo\collision\cute_c2\c2Neg(input_a)
+  geo.collision\cute_c2\c2Neg(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-480) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1673,12 +1673,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L284)
+- [`geo.collision\c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L284)
 
   **Call shape [`c2Norm`](../../docs/core_catalog/bindings/geo.lm2#L284):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norm(input_a)
+  geo.collision\cute_c2\c2Norm(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:478](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-478) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1691,12 +1691,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1077)
+- [`geo.collision\c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1077)
 
   **Call shape [`c2Norms`](../../docs/core_catalog/bindings/geo.lm2#L1077):**
 
   ```lm2
-  geo\collision\cute_c2\c2Norms(input_verts input_norms input_count)
+  geo.collision\cute_c2\c2Norms(input_verts input_norms input_count)
   ```
 
   **Implementation in header:** [cute_c2.h:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-1250) · [LMX adapter: geo.lm2:1070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1070)
@@ -1709,14 +1709,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L209)
+- [`geo.collision\c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L209)
 
   halfspace ops
 
   **Call shape [`c2Origin`](../../docs/core_catalog/bindings/geo.lm2#L209):**
 
   ```lm2
-  geo\collision\cute_c2\c2Origin(input_h)
+  geo.collision\cute_c2\c2Origin(input_h)
   ```
 
   **Implementation in header:** [cute_c2.h:514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-514) · [LMX adapter: geo.lm2:203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-203)
@@ -1729,12 +1729,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L802)
+- [`geo.collision\c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L802)
 
   **Call shape [`c2Parallel`](../../docs/core_catalog/bindings/geo.lm2#L802):**
 
   ```lm2
-  geo\collision\cute_c2\c2Parallel(input_a input_b input_kTol)
+  geo.collision\cute_c2\c2Parallel(input_a input_b input_kTol)
   ```
 
   **Implementation in header:** [cute_c2.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-482) · [LMX adapter: geo.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-794)
@@ -1747,14 +1747,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L404)
+- [`geo.collision\c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L404)
 
   rotation ops
 
   **Call shape [`c2Rot`](../../docs/core_catalog/bindings/geo.lm2#L404):**
 
   ```lm2
-  geo\collision\cute_c2\c2Rot(input_radians)
+  geo.collision\cute_c2\c2Rot(input_radians)
   ```
 
   **Implementation in header:** [cute_c2.h:491](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-491) · [LMX adapter: geo.lm2:398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-398)
@@ -1767,12 +1767,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1131)
+- [`geo.collision\c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1131)
 
   **Call shape [`c2RotIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1131):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotIdentity()
+  geo.collision\cute_c2\c2RotIdentity()
   ```
 
   **Implementation in header:** [cute_c2.h:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-492) · [LMX adapter: geo.lm2:1126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1126)
@@ -1785,12 +1785,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L254)
+- [`geo.collision\c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L254)
 
   **Call shape [`c2RotX`](../../docs/core_catalog/bindings/geo.lm2#L254):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotX(input_r)
+  geo.collision\cute_c2\c2RotX(input_r)
   ```
 
   **Implementation in header:** [cute_c2.h:493](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-493) · [LMX adapter: geo.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
@@ -1803,12 +1803,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L259)
+- [`geo.collision\c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L259)
 
   **Call shape [`c2RotY`](../../docs/core_catalog/bindings/geo.lm2#L259):**
 
   ```lm2
-  geo\collision\cute_c2\c2RotY(input_r)
+  geo.collision\cute_c2\c2RotY(input_r)
   ```
 
   **Implementation in header:** [cute_c2.h:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-494) · [LMX adapter: geo.lm2:249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-249)
@@ -1821,12 +1821,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L289)
+- [`geo.collision\c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L289)
 
   **Call shape [`c2SafeNorm`](../../docs/core_catalog/bindings/geo.lm2#L289):**
 
   ```lm2
-  geo\collision\cute_c2\c2SafeNorm(input_a)
+  geo.collision\cute_c2\c2SafeNorm(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:479](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-479) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1839,12 +1839,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1026)
+- [`geo.collision\c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1026)
 
   **Call shape [`c2SinCos`](../../docs/core_catalog/bindings/geo.lm2#L1026):**
 
   ```lm2
-  geo\collision\cute_c2\c2SinCos(input_radians input_s input_c)
+  geo.collision\cute_c2\c2SinCos(input_radians input_s input_c)
   ```
 
   **Implementation in header:** [cute_c2.h:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-447) · [LMX adapter: geo.lm2:1019](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1019)
@@ -1857,12 +1857,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L294)
+- [`geo.collision\c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L294)
 
   **Call shape [`c2Skew`](../../docs/core_catalog/bindings/geo.lm2#L294):**
 
   ```lm2
-  geo\collision\cute_c2\c2Skew(input_a)
+  geo.collision\cute_c2\c2Skew(input_a)
   ```
 
   **Implementation in header:** [cute_c2.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-468) · [LMX adapter: geo.lm2:264](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-264)
@@ -1875,12 +1875,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L358)
+- [`geo.collision\c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L358)
 
   **Call shape [`c2Sub`](../../docs/core_catalog/bindings/geo.lm2#L358):**
 
   ```lm2
-  geo\collision\cute_c2\c2Sub(input_a input_b)
+  geo.collision\cute_c2\c2Sub(input_a input_b)
   ```
 
   **Implementation in header:** [cute_c2.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-463) · [LMX adapter: geo.lm2:328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-328)
@@ -1893,14 +1893,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L928)
+- [`geo.collision\c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L928)
 
   This is an advanced function, intended to be used by people who know what they're doing.
 
   **Call shape [`c2TOI`](../../docs/core_catalog/bindings/geo.lm2#L928):**
 
   ```lm2
-  geo\collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
+  geo.collision\cute_c2\c2TOI(input_A input_typeA input_ax_ptr input_vA input_B input_typeB input_bx_ptr input_vB input_use_radius)
   ```
 
   <details>
@@ -1950,14 +1950,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L417)
+- [`geo.collision\c2V`](../../docs/core_catalog/bindings/geo.lm2#L417)
 
   The rest of the functions in the header-only portion are all for internal use and use the author's personal naming conventions. It is recommended to use one's own math library instead of the one embedded here in cute_c2, but for those curious or interested in trying it out here's the details:
 
   **Call shape [`c2V`](../../docs/core_catalog/bindings/geo.lm2#L417):**
 
   ```lm2
-  geo\collision\cute_c2\c2V(input_x input_y)
+  geo.collision\cute_c2\c2V(input_x input_y)
   ```
 
   <details>
@@ -1982,14 +1982,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1140)
+- [`geo.collision\c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1140)
 
   transform ops
 
   **Call shape [`c2xIdentity`](../../docs/core_catalog/bindings/geo.lm2#L1140):**
 
   ```lm2
-  geo\collision\cute_c2\c2xIdentity()
+  geo.collision\cute_c2\c2xIdentity()
   ```
 
   **Implementation in header:** [cute_c2.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_c2.h&lang=en#line-506) · [LMX adapter: geo.lm2:1134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1134)
@@ -2002,14 +2002,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1305)
+- [`geo.collision\ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1305)
 
   Returns true if a and b equal. *
 
   **Call shape [`ccdEq`](../../docs/core_catalog/bindings/geo.lm2#L1305):**
 
   ```lm2
-  geo\collision\libccd\ccdEq(input_a input_b)
+  geo.collision\libccd\ccdEq(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-221) · [LMX adapter: geo.lm2:1298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1298)
@@ -2022,14 +2022,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1336)
+- [`geo.collision\ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1336)
 
   Default first direction.
 
   **Call shape [`ccdFirstDirDefault`](../../docs/core_catalog/bindings/geo.lm2#L1336):**
 
   ```lm2
-  geo\collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
+  geo.collision\libccd\ccdFirstDirDefault(input_o1 input_o2 input_dir)
   ```
 
   **C implementation:** [ccd.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd.c&lang=en#line-86)
@@ -2042,14 +2042,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1315)
+- [`geo.collision\ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1315)
 
   Returns true if val is zero. *
 
   **Call shape [`ccdIsZero`](../../docs/core_catalog/bindings/geo.lm2#L1315):**
 
   ```lm2
-  geo\collision\libccd\ccdIsZero(input_val)
+  geo.collision\libccd\ccdIsZero(input_val)
   ```
 
   **Implementation in header:** [vec3.h:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-216) · [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
@@ -2062,14 +2062,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1396)
+- [`geo.collision\ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1396)
 
   Computes penetration of obj2 into obj1. Depth of penetration, direction and position is returned, i.e. if obj2 is translated by computed depth in resulting direction obj1 and obj2 would have touching contact. Position is point in global coordinates where force should take a place.
 
   **Call shape [`ccdMPRPenetration`](../../docs/core_catalog/bindings/geo.lm2#L1396):**
 
   ```lm2
-  geo\collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
+  geo.collision\libccd\ccdMPRPenetration(input_obj1 input_obj2 input_ccd input_depth input_dir input_pos)
   ```
 
   <details>
@@ -2092,12 +2092,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1482)
+- [`geo.collision\ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1482)
 
   **Call shape [`ccdQuatCopy`](../../docs/core_catalog/bindings/geo.lm2#L1482):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatCopy(input_dest input_src)
+  geo.collision\libccd\ccdQuatCopy(input_dest input_src)
   ```
 
   **Implementation in header:** [quat.h:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-100) · [LMX adapter: geo.lm2:1475](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1475)
@@ -2110,14 +2110,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1651)
+- [`geo.collision\ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1651)
 
   Inverts quaternion. Returns 0 on success.
 
   **Call shape [`ccdQuatInvert`](../../docs/core_catalog/bindings/geo.lm2#L1651):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert(input_q)
+  geo.collision\libccd\ccdQuatInvert(input_q)
   ```
 
   **Implementation in header:** [quat.h:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-179) · [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
@@ -2130,12 +2130,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1471)
+- [`geo.collision\ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1471)
 
   **Call shape [`ccdQuatInvert2`](../../docs/core_catalog/bindings/geo.lm2#L1471):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatInvert2(input_dest input_src)
+  geo.collision\libccd\ccdQuatInvert2(input_dest input_src)
   ```
 
   **Implementation in header:** [quat.h:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-194) · [LMX adapter: geo.lm2:1464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1464)
@@ -2148,12 +2148,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1678)
+- [`geo.collision\ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1678)
 
   **Call shape [`ccdQuatLen`](../../docs/core_catalog/bindings/geo.lm2#L1678):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen(input_q)
+  geo.collision\libccd\ccdQuatLen(input_q)
   ```
 
   **Implementation in header:** [quat.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-87) · [LMX adapter: geo.lm2:1673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1673)
@@ -2166,14 +2166,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1684)
+- [`geo.collision\ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1684)
 
   * INLINES ***
 
   **Call shape [`ccdQuatLen2`](../../docs/core_catalog/bindings/geo.lm2#L1684):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatLen2(input_q)
+  geo.collision\libccd\ccdQuatLen2(input_q)
   ```
 
   <a id="worked-capi_e203008ee5d99d0c"></a>
@@ -2183,10 +2183,10 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   ```lm2
   ReadCcdQuatLen2:
-      const: q :@geo\collision\libccd\ccd_quat_t
-      return: geo\collision\libccd\ccd_inline_ccd_real_t
+      const: q :@geo.collision\libccd\ccd_quat_t
+      return: geo.collision\libccd\ccd_inline_ccd_real_t
       run:
-          return: geo\collision\libccd\ccdQuatLen2(q)
+          return: geo.collision\libccd\ccdQuatLen2(q)
   ```
 
   Calling `run` yields a `ccd_inline_ccd_real_t` value that another method of the same input type can receive.
@@ -2201,14 +2201,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1495)
+- [`geo.collision\ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1495)
 
   q = q * q2
 
   **Call shape [`ccdQuatMul`](../../docs/core_catalog/bindings/geo.lm2#L1495):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul(input_q input_q2)
+  geo.collision\libccd\ccdQuatMul(input_q input_q2)
   ```
 
   **Implementation in header:** [quat.h:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-151) · [LMX adapter: geo.lm2:1486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1486)
@@ -2221,14 +2221,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1510)
+- [`geo.collision\ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1510)
 
   q = a * b
 
   **Call shape [`ccdQuatMul2`](../../docs/core_catalog/bindings/geo.lm2#L1510):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatMul2(input_q input_a input_b)
+  geo.collision\libccd\ccdQuatMul2(input_q input_a input_b)
   ```
 
   **Implementation in header:** [quat.h:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-158) · [LMX adapter: geo.lm2:1500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1500)
@@ -2241,12 +2241,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1657)
+- [`geo.collision\ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1657)
 
   **Call shape [`ccdQuatNormalize`](../../docs/core_catalog/bindings/geo.lm2#L1657):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatNormalize(input_q)
+  geo.collision\libccd\ccdQuatNormalize(input_q)
   ```
 
   **Implementation in header:** [quat.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-106) · [LMX adapter: geo.lm2:1644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1644)
@@ -2259,14 +2259,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1550)
+- [`geo.collision\ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1550)
 
   Rotate vector v by quaternion q.
 
   **Call shape [`ccdQuatRotVec`](../../docs/core_catalog/bindings/geo.lm2#L1550):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatRotVec(input_v input_q)
+  geo.collision\libccd\ccdQuatRotVec(input_v input_q)
   ```
 
   **Implementation in header:** [quat.h:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-200) · [LMX adapter: geo.lm2:1542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1542)
@@ -2279,12 +2279,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1428)
+- [`geo.collision\ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1428)
 
   **Call shape [`ccdQuatScale`](../../docs/core_catalog/bindings/geo.lm2#L1428):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatScale(input_q input_k)
+  geo.collision\libccd\ccdQuatScale(input_q input_k)
   ```
 
   **Implementation in header:** [quat.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-144) · [LMX adapter: geo.lm2:1420](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1420)
@@ -2297,12 +2297,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1444)
+- [`geo.collision\ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1444)
 
   **Call shape [`ccdQuatSet`](../../docs/core_catalog/bindings/geo.lm2#L1444):**
 
   ```lm2
-  geo\collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
+  geo.collision\libccd\ccdQuatSet(input_q input_x input_y input_z input_w)
   ```
 
   **Implementation in header:** [quat.h:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fquat.h&lang=en#line-92) · [LMX adapter: geo.lm2:1433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1433)
@@ -2315,14 +2315,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1321)
+- [`geo.collision\ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1321)
 
   Returns sign of value.
 
   **Call shape [`ccdSign`](../../docs/core_catalog/bindings/geo.lm2#L1321):**
 
   ```lm2
-  geo\collision\libccd\ccdSign(input_val)
+  geo.collision\libccd\ccdSign(input_val)
   ```
 
   **Implementation in header:** [vec3.h:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-206) · [LMX adapter: geo.lm2:1309](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1309)
@@ -2335,14 +2335,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1563)
+- [`geo.collision\ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1563)
 
   Adds coordinates of vector w to vector v. v = v + w
 
   **Call shape [`ccdVec3Add`](../../docs/core_catalog/bindings/geo.lm2#L1563):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Add(input_v input_w)
+  geo.collision\libccd\ccdVec3Add(input_v input_w)
   ```
 
   **Implementation in header:** [vec3.h:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-299) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -2355,14 +2355,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1570)
+- [`geo.collision\ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1570)
 
   v = w
 
   **Call shape [`ccdVec3Copy`](../../docs/core_catalog/bindings/geo.lm2#L1570):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Copy(input_v input_w)
+  geo.collision\libccd\ccdVec3Copy(input_v input_w)
   ```
 
   **Implementation in header:** [vec3.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-281) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -2375,14 +2375,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1698)
+- [`geo.collision\ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1698)
 
   Returns distance between a and b.
 
   **Call shape [`ccdVec3Dist2`](../../docs/core_catalog/bindings/geo.lm2#L1698):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Dist2(input_a input_b)
+  geo.collision\libccd\ccdVec3Dist2(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-267) · [LMX adapter: geo.lm2:1689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1689)
@@ -2395,14 +2395,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1720)
+- [`geo.collision\ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1720)
 
   Returns true if a and b equal.
 
   **Call shape [`ccdVec3Eq`](../../docs/core_catalog/bindings/geo.lm2#L1720):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Eq(input_a input_b)
+  geo.collision\libccd\ccdVec3Eq(input_a input_b)
   ```
 
   **Implementation in header:** [vec3.h:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-255) · [LMX adapter: geo.lm2:1711](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1711)
@@ -2415,14 +2415,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1730)
+- [`geo.collision\ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1730)
 
   Returns squared length of vector.
 
   **Call shape [`ccdVec3Len2`](../../docs/core_catalog/bindings/geo.lm2#L1730):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Len2(input_v)
+  geo.collision\libccd\ccdVec3Len2(input_v)
   ```
 
   **Implementation in header:** [vec3.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-262) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -2435,14 +2435,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1668)
+- [`geo.collision\ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1668)
 
   Normalizes given vector to unit length.
 
   **Call shape [`ccdVec3Normalize`](../../docs/core_catalog/bindings/geo.lm2#L1668):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Normalize(input_d)
+  geo.collision\libccd\ccdVec3Normalize(input_d)
   ```
 
   **Implementation in header:** [vec3.h:313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-313) · [LMX adapter: geo.lm2:1662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1662)
@@ -2455,14 +2455,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1523)
+- [`geo.collision\ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1523)
 
   d = d * k;
 
   **Call shape [`ccdVec3Scale`](../../docs/core_catalog/bindings/geo.lm2#L1523):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Scale(input_d input_k)
+  geo.collision\libccd\ccdVec3Scale(input_d input_k)
   ```
 
   **Implementation in header:** [vec3.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-306) · [LMX adapter: geo.lm2:1515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1515)
@@ -2475,12 +2475,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1537)
+- [`geo.collision\ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1537)
 
   **Call shape [`ccdVec3Set`](../../docs/core_catalog/bindings/geo.lm2#L1537):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
+  geo.collision\libccd\ccdVec3Set(input_v input_x input_y input_z)
   ```
 
   **Implementation in header:** [vec3.h:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-274) · [LMX adapter: geo.lm2:1528](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1528)
@@ -2493,14 +2493,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1577)
+- [`geo.collision\ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1577)
 
   Substracts coordinates of vector w from vector v. v = v - w
 
   **Call shape [`ccdVec3Sub`](../../docs/core_catalog/bindings/geo.lm2#L1577):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub(input_v input_w)
+  geo.collision\libccd\ccdVec3Sub(input_v input_w)
   ```
 
   **Implementation in header:** [vec3.h:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-286) · [LMX adapter: geo.lm2:1555](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1555)
@@ -2513,14 +2513,14 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1606)
+- [`geo.collision\ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1606)
 
   d = v - w
 
   **Call shape [`ccdVec3Sub2`](../../docs/core_catalog/bindings/geo.lm2#L1606):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Sub2(input_d input_v input_w)
+  geo.collision\libccd\ccdVec3Sub2(input_d input_v input_w)
   ```
 
   **Implementation in header:** [vec3.h:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-292) · [LMX adapter: geo.lm2:1597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1597)
@@ -2533,12 +2533,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1735)
+- [`geo.collision\ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1735)
 
   **Call shape [`ccdVec3X`](../../docs/core_catalog/bindings/geo.lm2#L1735):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3X(input_v)
+  geo.collision\libccd\ccdVec3X(input_v)
   ```
 
   **Implementation in header:** [vec3.h:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-240) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -2551,12 +2551,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1740)
+- [`geo.collision\ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1740)
 
   **Call shape [`ccdVec3Y`](../../docs/core_catalog/bindings/geo.lm2#L1740):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Y(input_v)
+  geo.collision\libccd\ccdVec3Y(input_v)
   ```
 
   **Implementation in header:** [vec3.h:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-245) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)
@@ -2569,12 +2569,12 @@ A distance query finds closest points; a raycast finds a ray–shape intersectio
 
   [Explore: How programs detect shape intersections and triangulate contours](../read.html?doc=html/reading/collisions.en.md&lang=en)
 
-- [`geo\collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1745)
+- [`geo.collision\ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1745)
 
   **Call shape [`ccdVec3Z`](../../docs/core_catalog/bindings/geo.lm2#L1745):**
 
   ```lm2
-  geo\collision\libccd\ccdVec3Z(input_v)
+  geo.collision\libccd\ccdVec3Z(input_v)
   ```
 
   **Implementation in header:** [vec3.h:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibccd%2Fsrc%2Fccd%2Fvec3.h&lang=en#line-250) · [LMX adapter: geo.lm2:1724](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-1724)

@@ -38,15 +38,15 @@ C99Help_nnabla_c_runtime_nnabla_c_runtime:
     ---
     Fixture:
         entry :[]char "capi_ba13fbc7a4db6d45"
-        adapter :[]char "ml\\nnabla\\rt_nnb_version"
-        call :[]char "ml\\nnabla\\rt_nnb_version"
+        adapter :[]char "ml.nnabla\\rt_nnb_version"
+        call :[]char "ml.nnabla\\rt_nnb_version"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: const: int
             run:
-                return: ml\nnabla\rt_nnb_version()
+                return: ml.nnabla\rt_nnb_version()
     ---
     Tests:
         file :[]char "nnabla_c_runtime_nnabla_c_runtime.help.lm2"

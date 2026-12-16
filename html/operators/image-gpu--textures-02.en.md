@@ -6,7 +6,7 @@ Textures, images and samplers — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -32,12 +32,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `memory`, `offset` | External memory object with byte offset, or an existing native image/surface. |
 | `coord`, `texCoordSet`, `genMode`, `coeffs`, `components`, `mode`, `param`, `params`, `pname` | Coordinate generation or a selected texture property: coordinate set/components, coefficients and value. |
 
-- [`image\gpu\glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L12852)
+- [`image.gpu\glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L12852)
 
   **Call shape [`glMultiTexGendEXT`](../../docs/core_catalog/bindings/image.lm2#L12852):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGendEXT(input_texunit input_coord input_pname input_param)
+  image.gpu\sdl\glMultiTexGendEXT(input_texunit input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7398](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7398) · [LMX adapter: image.lm2:12843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12843) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -48,12 +48,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L13651)
+- [`image.gpu\glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L13651)
 
   **Call shape [`glMultiTexGendvEXT`](../../docs/core_catalog/bindings/image.lm2#L13651):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGendvEXT(input_texunit input_coord input_pname input_params)
+  image.gpu\sdl\glMultiTexGendvEXT(input_texunit input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7399) · [LMX adapter: image.lm2:13642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13642) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -64,12 +64,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L12933)
+- [`image.gpu\glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L12933)
 
   **Call shape [`glMultiTexGenfEXT`](../../docs/core_catalog/bindings/image.lm2#L12933):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGenfEXT(input_texunit input_coord input_pname input_param)
+  image.gpu\sdl\glMultiTexGenfEXT(input_texunit input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7400) · [LMX adapter: image.lm2:12924](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12924) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -80,12 +80,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13679)
+- [`image.gpu\glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13679)
 
   **Call shape [`glMultiTexGenfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13679):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGenfvEXT(input_texunit input_coord input_pname input_params)
+  image.gpu\sdl\glMultiTexGenfvEXT(input_texunit input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7401](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7401) · [LMX adapter: image.lm2:13670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13670) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -96,12 +96,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L12968)
+- [`image.gpu\glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L12968)
 
   **Call shape [`glMultiTexGeniEXT`](../../docs/core_catalog/bindings/image.lm2#L12968):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGeniEXT(input_texunit input_coord input_pname input_param)
+  image.gpu\sdl\glMultiTexGeniEXT(input_texunit input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7402) · [LMX adapter: image.lm2:12959](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12959) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -112,12 +112,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L13714)
+- [`image.gpu\glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L13714)
 
   **Call shape [`glMultiTexGenivEXT`](../../docs/core_catalog/bindings/image.lm2#L13714):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexGenivEXT(input_texunit input_coord input_pname input_params)
+  image.gpu\sdl\glMultiTexGenivEXT(input_texunit input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7403) · [LMX adapter: image.lm2:13705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13705) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -128,12 +128,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L14799)
+- [`image.gpu\glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L14799)
 
   **Call shape [`glPathTexGenNV`](../../docs/core_catalog/bindings/image.lm2#L14799):**
 
   ```lm2
-  image\gpu\sdl\glPathTexGenNV(input_texCoordSet input_genMode input_components input_coeffs)
+  image.gpu\sdl\glPathTexGenNV(input_texCoordSet input_genMode input_components input_coeffs)
   ```
 
   Source: [SDL_opengl_glext.h:11104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11104) · [LMX adapter: image.lm2:14788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14788) · [gl.xml:20189](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20189)
@@ -144,12 +144,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17631)
+- [`image.gpu\glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17631)
 
   **Call shape [`glPixelTexGenParameterfSGIS`](../../docs/core_catalog/bindings/image.lm2#L17631):**
 
   ```lm2
-  image\gpu\sdl\glPixelTexGenParameterfSGIS(input_pname input_param)
+  image.gpu\sdl\glPixelTexGenParameterfSGIS(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:12439](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12439) · [LMX adapter: image.lm2:17606](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17606)
@@ -160,12 +160,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25264)
+- [`image.gpu\glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25264)
 
   **Call shape [`glPixelTexGenParameterfvSGIS`](../../docs/core_catalog/bindings/image.lm2#L25264):**
 
   ```lm2
-  image\gpu\sdl\glPixelTexGenParameterfvSGIS(input_pname input_params)
+  image.gpu\sdl\glPixelTexGenParameterfvSGIS(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12440) · [LMX adapter: image.lm2:25245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25245)
@@ -176,12 +176,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L18139)
+- [`image.gpu\glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L18139)
 
   **Call shape [`glPixelTexGenParameteriSGIS`](../../docs/core_catalog/bindings/image.lm2#L18139):**
 
   ```lm2
-  image\gpu\sdl\glPixelTexGenParameteriSGIS(input_pname input_param)
+  image.gpu\sdl\glPixelTexGenParameteriSGIS(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:12437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12437) · [LMX adapter: image.lm2:18102](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18102)
@@ -192,12 +192,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L25512)
+- [`image.gpu\glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L25512)
 
   **Call shape [`glPixelTexGenParameterivSGIS`](../../docs/core_catalog/bindings/image.lm2#L25512):**
 
   ```lm2
-  image\gpu\sdl\glPixelTexGenParameterivSGIS(input_pname input_params)
+  image.gpu\sdl\glPixelTexGenParameterivSGIS(input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:12438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12438) · [LMX adapter: image.lm2:25493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25493)
@@ -208,12 +208,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L5764)
+- [`image.gpu\glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L5764)
 
   **Call shape [`glPixelTexGenSGIX`](../../docs/core_catalog/bindings/image.lm2#L5764):**
 
   ```lm2
-  image\gpu\sdl\glPixelTexGenSGIX(input_mode)
+  image.gpu\sdl\glPixelTexGenSGIX(input_mode)
   ```
 
   <a id="worked-capi_b14e160e54998478"></a>
@@ -223,7 +223,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glPixelTexGenSGIX(mode)
+      image.gpu\sdl\glPixelTexGenSGIX(mode)
       calls += 1
   ```
 
@@ -237,14 +237,14 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGend`](../../docs/core_catalog/bindings/image.lm2#L12838)
+- [`image.gpu\glTexGend`](../../docs/core_catalog/bindings/image.lm2#L12838)
 
   Texture mapping
 
   **Call shape [`glTexGend`](../../docs/core_catalog/bindings/image.lm2#L12838):**
 
   ```lm2
-  image\gpu\sdl\glTexGend(input_coord input_pname input_param)
+  image.gpu\sdl\glTexGend(input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1281) · [LMX adapter: image.lm2:12827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12827) · [SDL_opengl.h:1285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1285) · [LMX adapter: image.lm2:12827](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12827)
@@ -255,12 +255,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L16843)
+- [`image.gpu\glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L16843)
 
   **Call shape [`glTexGendv`](../../docs/core_catalog/bindings/image.lm2#L16843):**
 
   ```lm2
-  image\gpu\sdl\glTexGendv(input_coord input_pname input_params)
+  image.gpu\sdl\glTexGendv(input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1289) · [LMX adapter: image.lm2:16831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16831) · [glTexGen.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexGen.xml)
@@ -271,12 +271,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L13842)
+- [`image.gpu\glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L13842)
 
   **Call shape [`glTexGenf`](../../docs/core_catalog/bindings/image.lm2#L13842):**
 
   ```lm2
-  image\gpu\sdl\glTexGenf(input_coord input_pname input_param)
+  image.gpu\sdl\glTexGenf(input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1286) · [LMX adapter: image.lm2:13832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13832) · [glTexGen.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexGen.xml)
@@ -287,12 +287,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L16923)
+- [`image.gpu\glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L16923)
 
   **Call shape [`glTexGenfv`](../../docs/core_catalog/bindings/image.lm2#L16923):**
 
   ```lm2
-  image\gpu\sdl\glTexGenfv(input_coord input_pname input_params)
+  image.gpu\sdl\glTexGenfv(input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1290) · [LMX adapter: image.lm2:16911](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16911) · [glTexGen.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexGen.xml)
@@ -303,12 +303,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L13997)
+- [`image.gpu\glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L13997)
 
   **Call shape [`glTexGeni`](../../docs/core_catalog/bindings/image.lm2#L13997):**
 
   ```lm2
-  image\gpu\sdl\glTexGeni(input_coord input_pname input_param)
+  image.gpu\sdl\glTexGeni(input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1287) · [LMX adapter: image.lm2:13987](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13987) · [glTexGen.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexGen.xml)
@@ -319,12 +319,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L17106)
+- [`image.gpu\glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L17106)
 
   **Call shape [`glTexGeniv`](../../docs/core_catalog/bindings/image.lm2#L17106):**
 
   ```lm2
-  image\gpu\sdl\glTexGeniv(input_coord input_pname input_params)
+  image.gpu\sdl\glTexGeniv(input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1291) · [LMX adapter: image.lm2:17094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17094) · [glTexGen.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexGen.xml)
@@ -335,12 +335,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L13770)
+- [`image.gpu\glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L13770)
 
   **Call shape [`glTexGenxOES`](../../docs/core_catalog/bindings/image.lm2#L13770):**
 
   ```lm2
-  image\gpu\sdl\glTexGenxOES(input_coord input_pname input_param)
+  image.gpu\sdl\glTexGenxOES(input_coord input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5620) · [LMX adapter: image.lm2:13762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13762) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -351,12 +351,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L16856)
+- [`image.gpu\glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L16856)
 
   **Call shape [`glTexGenxvOES`](../../docs/core_catalog/bindings/image.lm2#L16856):**
 
   ```lm2
-  image\gpu\sdl\glTexGenxvOES(input_coord input_pname input_params)
+  image.gpu\sdl\glTexGenxvOES(input_coord input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5621) · [LMX adapter: image.lm2:16848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16848) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -367,12 +367,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21620)
+- [`image.gpu\glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21620)
 
   **Call shape [`glTexImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21620):**
 
   ```lm2
-  image\gpu\sdl\glTexImage2DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
+  image.gpu\sdl\glTexImage2DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11541](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11541) · [LMX adapter: image.lm2:21604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21604) · [gl.xml:24632](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24632)
@@ -383,12 +383,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21642)
+- [`image.gpu\glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21642)
 
   **Call shape [`glTexImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21642):**
 
   ```lm2
-  image\gpu\sdl\glTexImage3DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
+  image.gpu\sdl\glTexImage3DMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11542) · [LMX adapter: image.lm2:21625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21625) · [gl.xml:24682](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24682)
@@ -399,12 +399,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L20770)
+- [`image.gpu\glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L20770)
 
   **Call shape [`glTexStorage1D`](../../docs/core_catalog/bindings/image.lm2#L20770):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage1D(input_target input_levels input_internalformat input_width)
+  image.gpu\sdl\glTexStorage1D(input_target input_levels input_internalformat input_width)
   ```
 
   Source: [SDL_opengl_glext.h:2455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2455) · [LMX adapter: image.lm2:20758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20758) · [glTexStorage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage1D.xml)
@@ -415,12 +415,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L20779)
+- [`image.gpu\glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L20779)
 
   **Call shape [`glTexStorage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L20779):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage1DEXT(input_target input_levels input_internalformat input_width)
+  image.gpu\sdl\glTexStorage1DEXT(input_target input_levels input_internalformat input_width)
   ```
 
   Source: [SDL_opengl_glext.h:8971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8971) · [LMX adapter: image.lm2:20758](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20758) · [glTexStorage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage1D.xml)
@@ -431,12 +431,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L20798)
+- [`image.gpu\glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L20798)
 
   **Call shape [`glTexStorage2D`](../../docs/core_catalog/bindings/image.lm2#L20798):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage2D(input_target input_levels input_internalformat input_width input_height)
+  image.gpu\sdl\glTexStorage2D(input_target input_levels input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:2456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2456) · [LMX adapter: image.lm2:20784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20784) · [glTexStorage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage2D.xml)
@@ -447,12 +447,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L20809)
+- [`image.gpu\glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L20809)
 
   **Call shape [`glTexStorage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L20809):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage2DEXT(input_target input_levels input_internalformat input_width input_height)
+  image.gpu\sdl\glTexStorage2DEXT(input_target input_levels input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:8972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8972) · [LMX adapter: image.lm2:20784](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20784) · [glTexStorage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage2D.xml)
@@ -463,12 +463,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20916)
+- [`image.gpu\glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20916)
 
   **Call shape [`glTexStorage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20916):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
+  image.gpu\sdl\glTexStorage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:2793](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2793) · [LMX adapter: image.lm2:20885](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20885) · [glTexStorage2DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage2DMultisample.xml)
@@ -479,12 +479,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L20960)
+- [`image.gpu\glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L20960)
 
   **Call shape [`glTexStorage3D`](../../docs/core_catalog/bindings/image.lm2#L20960):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage3D(input_target input_levels input_internalformat input_width input_height input_depth)
+  image.gpu\sdl\glTexStorage3D(input_target input_levels input_internalformat input_width input_height input_depth)
   ```
 
   Source: [SDL_opengl_glext.h:2457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2457) · [LMX adapter: image.lm2:20945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20945) · [glTexStorage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3D.xml)
@@ -495,12 +495,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20972)
+- [`image.gpu\glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20972)
 
   **Call shape [`glTexStorage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L20972):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage3DEXT(input_target input_levels input_internalformat input_width input_height input_depth)
+  image.gpu\sdl\glTexStorage3DEXT(input_target input_levels input_internalformat input_width input_height input_depth)
   ```
 
   Source: [SDL_opengl_glext.h:8973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8973) · [LMX adapter: image.lm2:20945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20945) · [glTexStorage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3D.xml)
@@ -511,12 +511,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21032)
+- [`image.gpu\glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21032)
 
   **Call shape [`glTexStorage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21032):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
+  image.gpu\sdl\glTexStorage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2794) · [LMX adapter: image.lm2:20999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20999) · [glTexStorage3DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3DMultisample.xml)
@@ -527,12 +527,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L20995)
+- [`image.gpu\glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L20995)
 
   **Call shape [`glTexStorage3DMultisampleOES`](../../docs/core_catalog/bindings/image.lm2#L20995):**
 
   ```lm2
-  image\gpu\sdl\glTexStorage3DMultisampleOES(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
+  image.gpu\sdl\glTexStorage3DMultisampleOES(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-718) · [LMX adapter: image.lm2:20977](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20977) · [glTexStorage3DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexStorage3DMultisample.xml)
@@ -543,12 +543,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21139)
+- [`image.gpu\glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21139)
 
   **Call shape [`glTexStorageAttribs2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21139):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageAttribs2DEXT(input_target input_levels input_internalformat input_width input_height input_attrib_list)
+  image.gpu\sdl\glTexStorageAttribs2DEXT(input_target input_levels input_internalformat input_width input_height input_attrib_list)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2320) · [LMX adapter: image.lm2:21125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21125) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -559,12 +559,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21099)
+- [`image.gpu\glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21099)
 
   **Call shape [`glTexStorageAttribs3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21099):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageAttribs3DEXT(input_target input_levels input_internalformat input_width input_height input_depth input_attrib_list)
+  image.gpu\sdl\glTexStorageAttribs3DEXT(input_target input_levels input_internalformat input_width input_height input_depth input_attrib_list)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2321) · [LMX adapter: image.lm2:21084](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21084) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -575,12 +575,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L21159)
+- [`image.gpu\glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L21159)
 
   **Call shape [`glTexStorageMem1DEXT`](../../docs/core_catalog/bindings/image.lm2#L21159):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageMem1DEXT(input_target input_levels input_internalFormat input_width input_memory input_offset)
+  image.gpu\sdl\glTexStorageMem1DEXT(input_target input_levels input_internalFormat input_width input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8091) · [LMX adapter: image.lm2:21144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21144) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -591,12 +591,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21120)
+- [`image.gpu\glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21120)
 
   **Call shape [`glTexStorageMem2DEXT`](../../docs/core_catalog/bindings/image.lm2#L21120):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageMem2DEXT(input_target input_levels input_internalFormat input_width input_height input_memory input_offset)
+  image.gpu\sdl\glTexStorageMem2DEXT(input_target input_levels input_internalFormat input_width input_height input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8081) · [LMX adapter: image.lm2:21104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21104) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -607,12 +607,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20940)
+- [`image.gpu\glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20940)
 
   **Call shape [`glTexStorageMem2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20940):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageMem2DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
+  image.gpu\sdl\glTexStorageMem2DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8082) · [LMX adapter: image.lm2:20921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20921) · [gl.xml:24979](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24979)
@@ -623,12 +623,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21079)
+- [`image.gpu\glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21079)
 
   **Call shape [`glTexStorageMem3DEXT`](../../docs/core_catalog/bindings/image.lm2#L21079):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageMem3DEXT(input_target input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
+  image.gpu\sdl\glTexStorageMem3DEXT(input_target input_levels input_internalFormat input_width input_height input_depth input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8083) · [LMX adapter: image.lm2:21062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21062) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -639,12 +639,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L21057)
+- [`image.gpu\glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L21057)
 
   **Call shape [`glTexStorageMem3DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L21057):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageMem3DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
+  image.gpu\sdl\glTexStorageMem3DMultisampleEXT(input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:8084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8084) · [LMX adapter: image.lm2:21037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21037) · [gl.xml:25001](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25001)
@@ -655,12 +655,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L15214)
+- [`image.gpu\glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L15214)
 
   **Call shape [`glTexStorageSparseAMD`](../../docs/core_catalog/bindings/image.lm2#L15214):**
 
   ```lm2
-  image\gpu\sdl\glTexStorageSparseAMD(input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
+  image.gpu\sdl\glTexStorageSparseAMD(input_target input_internalFormat input_width input_height input_depth input_layers input_flags)
   ```
 
   Source: [SDL_opengl_glext.h:6054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6054) · [LMX adapter: image.lm2:15201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15201) · [gl.xml:25013](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25013)
@@ -671,12 +671,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32495)
+- [`image.gpu\glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32495)
 
   **Call shape [`glTextureImage2DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32495):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage2DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
+  image.gpu\sdl\glTextureImage2DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11545) · [LMX adapter: image.lm2:32477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32477) · [gl.xml:25225](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25225)
@@ -687,12 +687,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32519)
+- [`image.gpu\glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32519)
 
   **Call shape [`glTextureImage3DMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L32519):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage3DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
+  image.gpu\sdl\glTextureImage3DMultisampleCoverageNV(input_texture input_target input_coverageSamples input_colorSamples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11546](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11546) · [LMX adapter: image.lm2:32500](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32500) · [gl.xml:25260](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25260)
@@ -719,12 +719,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `srcName`, `dstName`, `srcTarget`, `dstTarget`, `srcGpu`, `dstGpuMask` | Copy pass and source/destination images or region descriptions; multi-GPU copies select source GPU and destination mask separately. |
 | `samples`, `fixedSampleLocations`, `fixedsamplelocations` | Multisample count/positions, or scaling filter for a copy. |
 
-- [`image\gpu\glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14641)
+- [`image.gpu\glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14641)
 
   **Call shape [`glMultiTexImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14641):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexImage1DEXT(input_texunit input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexImage1DEXT(input_texunit input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7413](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7413) · [LMX adapter: image.lm2:14623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14623) · [gl.xml:19049](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19049)
@@ -735,12 +735,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14710)
+- [`image.gpu\glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14710)
 
   **Call shape [`glMultiTexImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14710):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexImage2DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexImage2DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7414) · [LMX adapter: image.lm2:14691](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14691) · [gl.xml:19061](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19061)
@@ -751,12 +751,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14735)
+- [`image.gpu\glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14735)
 
   **Call shape [`glMultiTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14735):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexImage3DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexImage3DEXT(input_texunit input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7426) · [LMX adapter: image.lm2:14715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14715) · [gl.xml:19074](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19074)
@@ -767,12 +767,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14596)
+- [`image.gpu\glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14596)
 
   **Call shape [`glMultiTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L14596):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexSubImage1DEXT(input_texunit input_target input_level input_xoffset input_width input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexSubImage1DEXT(input_texunit input_target input_level input_xoffset input_width input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7415) · [LMX adapter: image.lm2:14580](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14580) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -783,12 +783,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14472)
+- [`image.gpu\glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14472)
 
   **Call shape [`glMultiTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L14472):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexSubImage2DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexSubImage2DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7416) · [LMX adapter: image.lm2:14454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14454) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -799,12 +799,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14449)
+- [`image.gpu\glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14449)
 
   **Call shape [`glMultiTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L14449):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexSubImage3DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glMultiTexSubImage3DEXT(input_texunit input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7427) · [LMX adapter: image.lm2:14429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14429) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -815,12 +815,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30060)
+- [`image.gpu\glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30060)
 
   **Call shape [`glMulticastCopyImageSubDataNV`](../../docs/core_catalog/bindings/image.lm2#L30060):**
 
   ```lm2
-  image\gpu\sdl\glMulticastCopyImageSubDataNV(input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
+  image.gpu\sdl\glMulticastCopyImageSubDataNV(input_srcGpu input_dstGpuMask input_srcName input_srcTarget input_srcLevel input_srcX input_srcY input_srcZ input_dstName input_dstTarget input_dstLevel input_dstX input_dstY input_dstZ input_srcWidth input_srcHeight input_srcDepth)
   ```
 
   Source: [SDL_opengl_glext.h:10450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10450) · [LMX adapter: image.lm2:30031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30031) · [gl.xml:19213](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19213)
@@ -831,12 +831,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L19774)
+- [`image.gpu\glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L19774)
 
   **Call shape [`glTexImage1D`](../../docs/core_catalog/bindings/image.lm2#L19774):**
 
   ```lm2
-  image\gpu\sdl\glTexImage1D(input_target input_level input_internalFormat input_width input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage1D(input_target input_level input_internalFormat input_width input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1327) · [LMX adapter: image.lm2:19746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19746) · [glTexImage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexImage1D.xml)
@@ -847,12 +847,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L19814)
+- [`image.gpu\glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L19814)
 
   **Call shape [`glTexImage2D`](../../docs/core_catalog/bindings/image.lm2#L19814):**
 
   ```lm2
-  image\gpu\sdl\glTexImage2D(input_target input_level input_internalFormat input_width input_height input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage2D(input_target input_level input_internalFormat input_width input_height input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1333) · [LMX adapter: image.lm2:19779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19779) · [glTexImage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexImage2D.xml)
@@ -863,12 +863,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20903)
+- [`image.gpu\glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20903)
 
   **Call shape [`glTexImage2DMultisample`](../../docs/core_catalog/bindings/image.lm2#L20903):**
 
   ```lm2
-  image\gpu\sdl\glTexImage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
+  image.gpu\sdl\glTexImage2DMultisample(input_target input_samples input_internalformat input_width input_height input_fixedsamplelocations)
   ```
 
   <a id="worked-capi_860f1a48a61d1965"></a>
@@ -878,7 +878,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTexImage2DMultisample(target samples internalformat width height fixedsamplelocations)
+      image.gpu\sdl\glTexImage2DMultisample(target samples internalformat width height fixedsamplelocations)
       calls += 1
   ```
 
@@ -892,12 +892,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L19853)
+- [`image.gpu\glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L19853)
 
   **Call shape [`glTexImage3D`](../../docs/core_catalog/bindings/image.lm2#L19853):**
 
   ```lm2
-  image\gpu\sdl\glTexImage3D(input_target input_level input_internalFormat input_width input_height input_depth input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage3D(input_target input_level input_internalFormat input_width input_height input_depth input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:2237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2237) · [LMX adapter: image.lm2:19819](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19819) · [glTexImage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexImage3D.xml)
@@ -908,12 +908,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L18671)
+- [`image.gpu\glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L18671)
 
   **Call shape [`glTexImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L18671):**
 
   ```lm2
-  image\gpu\sdl\glTexImage3DEXT(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage3DEXT(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:8646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8646) · [LMX adapter: image.lm2:18651](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18651) · [gl.xml:24657](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24657)
@@ -924,12 +924,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21018)
+- [`image.gpu\glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21018)
 
   **Call shape [`glTexImage3DMultisample`](../../docs/core_catalog/bindings/image.lm2#L21018):**
 
   ```lm2
-  image\gpu\sdl\glTexImage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
+  image.gpu\sdl\glTexImage3DMultisample(input_target input_samples input_internalformat input_width input_height input_depth input_fixedsamplelocations)
   ```
 
   Source: [SDL_opengl_glext.h:1785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1785) · [LMX adapter: image.lm2:20999](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20999) · [glTexImage3DMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexImage3DMultisample.xml)
@@ -940,12 +940,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18647)
+- [`image.gpu\glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18647)
 
   **Call shape [`glTexImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L18647):**
 
   ```lm2
-  image\gpu\sdl\glTexImage3DOES(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage3DOES(input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:588](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-588) · [LMX adapter: image.lm2:18627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18627) · [gl.xml:24693](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24693)
@@ -956,12 +956,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L18780)
+- [`image.gpu\glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L18780)
 
   **Call shape [`glTexImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L18780):**
 
   ```lm2
-  image\gpu\sdl\glTexImage4DSGIS(input_target input_level input_internalformat input_width input_height input_depth input_size4d input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTexImage4DSGIS(input_target input_level input_internalformat input_width input_height input_depth input_size4d input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:12501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12501) · [LMX adapter: image.lm2:18759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18759) · [gl.xml:24706](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24706)
@@ -972,12 +972,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L19693)
+- [`image.gpu\glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L19693)
 
   **Call shape [`glTexSubImage1D`](../../docs/core_catalog/bindings/image.lm2#L19693):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage1D(input_target input_level input_xoffset input_width input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage1D(input_target input_level input_xoffset input_width input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1363) · [LMX adapter: image.lm2:19670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19670) · [glTexSubImage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage1D.xml)
@@ -988,12 +988,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19665)
+- [`image.gpu\glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19665)
 
   **Call shape [`glTexSubImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L19665):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage1DEXT(input_target input_level input_xoffset input_width input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage1DEXT(input_target input_level input_xoffset input_width input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:8580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8580) · [LMX adapter: image.lm2:19642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19642) · [glTexSubImage1D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage1D.xml)
@@ -1004,12 +1004,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L19581)
+- [`image.gpu\glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L19581)
 
   **Call shape [`glTexSubImage2D`](../../docs/core_catalog/bindings/image.lm2#L19581):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage2D(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage2D(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:1369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1369) · [LMX adapter: image.lm2:19554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19554) · [glTexSubImage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage2D.xml)
@@ -1020,12 +1020,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19549)
+- [`image.gpu\glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19549)
 
   **Call shape [`glTexSubImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L19549):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage2DEXT(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage2DEXT(input_target input_level input_xoffset input_yoffset input_width input_height input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:8581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8581) · [LMX adapter: image.lm2:19522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19522) · [glTexSubImage2D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage2D.xml)
@@ -1036,12 +1036,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L19413)
+- [`image.gpu\glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L19413)
 
   **Call shape [`glTexSubImage3D`](../../docs/core_catalog/bindings/image.lm2#L19413):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage3D(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage3D(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl.h:2244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2244) · [LMX adapter: image.lm2:19386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19386) · [glTexSubImage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage3D.xml)
@@ -1052,12 +1052,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19381)
+- [`image.gpu\glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19381)
 
   **Call shape [`glTexSubImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L19381):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage3DEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage3DEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:8647](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8647) · [LMX adapter: image.lm2:19354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19354) · [glTexSubImage3D.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexSubImage3D.xml)
@@ -1068,12 +1068,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L19350)
+- [`image.gpu\glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L19350)
 
   **Call shape [`glTexSubImage3DOES`](../../docs/core_catalog/bindings/image.lm2#L19350):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage3DOES(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage3DOES(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-589) · [LMX adapter: image.lm2:19331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19331) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1084,12 +1084,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L19248)
+- [`image.gpu\glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L19248)
 
   **Call shape [`glTexSubImage4DSGIS`](../../docs/core_catalog/bindings/image.lm2#L19248):**
 
   ```lm2
-  image\gpu\sdl\glTexSubImage4DSGIS(input_target input_level input_xoffset input_yoffset input_zoffset input_woffset input_width input_height input_depth input_size4d input_format input_type input_pixels)
+  image.gpu\sdl\glTexSubImage4DSGIS(input_target input_level input_xoffset input_yoffset input_zoffset input_woffset input_width input_height input_depth input_size4d input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:12502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12502) · [LMX adapter: image.lm2:19227](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19227) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1100,12 +1100,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32146)
+- [`image.gpu\glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32146)
 
   **Call shape [`glTextureImage1DEXT`](../../docs/core_catalog/bindings/image.lm2#L32146):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage1DEXT(input_texture input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTextureImage1DEXT(input_texture input_target input_level input_internalformat input_width input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7376) · [LMX adapter: image.lm2:32127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32127) · [gl.xml:25200](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25200)
@@ -1116,12 +1116,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32171)
+- [`image.gpu\glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32171)
 
   **Call shape [`glTextureImage2DEXT`](../../docs/core_catalog/bindings/image.lm2#L32171):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage2DEXT(input_texture input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTextureImage2DEXT(input_texture input_target input_level input_internalformat input_width input_height input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7377) · [LMX adapter: image.lm2:32151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32151) · [gl.xml:25212](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25212)
@@ -1132,12 +1132,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32426)
+- [`image.gpu\glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32426)
 
   **Call shape [`glTextureImage2DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32426):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage2DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations)
+  image.gpu\sdl\glTextureImage2DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11543) · [LMX adapter: image.lm2:32409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32409) · [gl.xml:25236](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25236)
@@ -1148,12 +1148,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32197)
+- [`image.gpu\glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32197)
 
   **Call shape [`glTextureImage3DEXT`](../../docs/core_catalog/bindings/image.lm2#L32197):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage3DEXT(input_texture input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
+  image.gpu\sdl\glTextureImage3DEXT(input_texture input_target input_level input_internalformat input_width input_height input_depth input_border input_format input_type input_pixels)
   ```
 
   Source: [SDL_opengl_glext.h:7389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7389) · [LMX adapter: image.lm2:32176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32176) · [gl.xml:25246](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25246)
@@ -1164,12 +1164,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32449)
+- [`image.gpu\glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32449)
 
   **Call shape [`glTextureImage3DMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L32449):**
 
   ```lm2
-  image\gpu\sdl\glTextureImage3DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
+  image.gpu\sdl\glTextureImage3DMultisampleNV(input_texture input_target input_samples input_internalFormat input_width input_height input_depth input_fixedSampleLocations)
   ```
 
   Source: [SDL_opengl_glext.h:11544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11544) · [LMX adapter: image.lm2:32431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32431) · [gl.xml:25272](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25272)
@@ -1193,12 +1193,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 | `filter`, `weights` | Selected filter and its weight array. |
 | `layer`, `focalPoint`, `focalX`, `focalY`, `gainX`, `gainY`, `foveaArea` | Foveated-rendering layer/focal point: position, per-axis gain and high-detail area. |
 
-- [`image\gpu\glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L13735)
+- [`image.gpu\glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L13735)
 
   **Call shape [`glMultiTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L13735):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameterIivEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexParameterIivEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7495](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7495) · [LMX adapter: image.lm2:13718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1209,12 +1209,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L13757)
+- [`image.gpu\glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L13757)
 
   **Call shape [`glMultiTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L13757):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameterIuivEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexParameterIuivEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7496](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7496) · [LMX adapter: image.lm2:13748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13748) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1225,12 +1225,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L12954)
+- [`image.gpu\glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L12954)
 
   **Call shape [`glMultiTexParameterfEXT`](../../docs/core_catalog/bindings/image.lm2#L12954):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameterfEXT(input_texunit input_target input_pname input_param)
+  image.gpu\sdl\glMultiTexParameterfEXT(input_texunit input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7411) · [LMX adapter: image.lm2:12937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1241,12 +1241,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13700)
+- [`image.gpu\glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13700)
 
   **Call shape [`glMultiTexParameterfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13700):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameterfvEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexParameterfvEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7412) · [LMX adapter: image.lm2:13683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1257,12 +1257,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L12989)
+- [`image.gpu\glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L12989)
 
   **Call shape [`glMultiTexParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L12989):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameteriEXT(input_texunit input_target input_pname input_param)
+  image.gpu\sdl\glMultiTexParameteriEXT(input_texunit input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7409) · [LMX adapter: image.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12972) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1273,12 +1273,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13743)
+- [`image.gpu\glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13743)
 
   **Call shape [`glMultiTexParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13743):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexParameterivEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexParameterivEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7410) · [LMX adapter: image.lm2:13718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1289,12 +1289,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34732)
+- [`image.gpu\glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34732)
 
   **Call shape [`glSamplerParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34732):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIiv(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIiv(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1878](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1878) · [LMX adapter: image.lm2:34719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34719) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1305,12 +1305,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L34760)
+- [`image.gpu\glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L34760)
 
   **Call shape [`glSamplerParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L34760):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIivEXT(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIivEXT(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2117) · [LMX adapter: image.lm2:34747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34747) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1321,12 +1321,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L34771)
+- [`image.gpu\glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L34771)
 
   **Call shape [`glSamplerParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L34771):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIivOES(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIivOES(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-614) · [LMX adapter: image.lm2:34747](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34747) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1337,12 +1337,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34838)
+- [`image.gpu\glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34838)
 
   **Call shape [`glSamplerParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L34838):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIuiv(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIuiv(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1879) · [LMX adapter: image.lm2:34825](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34825) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1353,12 +1353,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34855)
+- [`image.gpu\glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34855)
 
   **Call shape [`glSamplerParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L34855):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIuivEXT(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIuivEXT(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2118) · [LMX adapter: image.lm2:34842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34842) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1369,12 +1369,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L34866)
+- [`image.gpu\glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L34866)
 
   **Call shape [`glSamplerParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L34866):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterIuivOES(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterIuivOES(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-615) · [LMX adapter: image.lm2:34842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34842) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1385,12 +1385,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L31444)
+- [`image.gpu\glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L31444)
 
   **Call shape [`glSamplerParameterf`](../../docs/core_catalog/bindings/image.lm2#L31444):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterf(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterf(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1876](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1876) · [LMX adapter: image.lm2:31432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31432) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1401,12 +1401,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34657)
+- [`image.gpu\glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34657)
 
   **Call shape [`glSamplerParameterfv`](../../docs/core_catalog/bindings/image.lm2#L34657):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameterfv(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameterfv(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1877) · [LMX adapter: image.lm2:34644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34644) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1417,12 +1417,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L31564)
+- [`image.gpu\glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L31564)
 
   **Call shape [`glSamplerParameteri`](../../docs/core_catalog/bindings/image.lm2#L31564):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameteri(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameteri(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1874](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1874) · [LMX adapter: image.lm2:31552](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31552) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1433,12 +1433,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34743)
+- [`image.gpu\glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34743)
 
   **Call shape [`glSamplerParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34743):**
 
   ```lm2
-  image\gpu\sdl\glSamplerParameteriv(input_sampler input_pname input_param)
+  image.gpu\sdl\glSamplerParameteriv(input_sampler input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1875) · [LMX adapter: image.lm2:34719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34719) · [glSamplerParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glSamplerParameter.xml)
@@ -1449,12 +1449,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L25241)
+- [`image.gpu\glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L25241)
 
   **Call shape [`glTexBumpParameterfvATI`](../../docs/core_catalog/bindings/image.lm2#L25241):**
 
   ```lm2
-  image\gpu\sdl\glTexBumpParameterfvATI(input_pname input_param)
+  image.gpu\sdl\glTexBumpParameterfvATI(input_pname input_param)
   ```
 
   <a id="worked-capi_a2402a4595ca6819"></a>
@@ -1464,7 +1464,7 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTexBumpParameterfvATI(pname param)
+      image.gpu\sdl\glTexBumpParameterfvATI(pname param)
       calls += 1
   ```
 
@@ -1478,12 +1478,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L25489)
+- [`image.gpu\glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L25489)
 
   **Call shape [`glTexBumpParameterivATI`](../../docs/core_catalog/bindings/image.lm2#L25489):**
 
   ```lm2
-  image\gpu\sdl\glTexBumpParameterivATI(input_pname input_param)
+  image.gpu\sdl\glTexBumpParameterivATI(input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:6376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6376) · [LMX adapter: image.lm2:25482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25482)
@@ -1494,12 +1494,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L15313)
+- [`image.gpu\glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L15313)
 
   **Call shape [`glTexFilterFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L15313):**
 
   ```lm2
-  image\gpu\sdl\glTexFilterFuncSGIS(input_target input_filter input_n input_weights)
+  image.gpu\sdl\glTexFilterFuncSGIS(input_target input_filter input_n input_weights)
   ```
 
   Source: [SDL_opengl_glext.h:12533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12533) · [LMX adapter: image.lm2:15303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15303) · [gl.xml:24510](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24510)
@@ -1510,12 +1510,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L17224)
+- [`image.gpu\glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L17224)
 
   **Call shape [`glTexParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L17224):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIiv(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIiv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1551) · [LMX adapter: image.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17165) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1526,12 +1526,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L17239)
+- [`image.gpu\glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L17239)
 
   **Call shape [`glTexParameterIivEXT`](../../docs/core_catalog/bindings/image.lm2#L17239):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8823](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8823) · [LMX adapter: image.lm2:17165](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17165) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1542,12 +1542,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L17310)
+- [`image.gpu\glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L17310)
 
   **Call shape [`glTexParameterIivOES`](../../docs/core_catalog/bindings/image.lm2#L17310):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIivOES(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIivOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-610) · [LMX adapter: image.lm2:17294](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17294) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1558,12 +1558,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L17331)
+- [`image.gpu\glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L17331)
 
   **Call shape [`glTexParameterIuiv`](../../docs/core_catalog/bindings/image.lm2#L17331):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIuiv(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIuiv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1552) · [LMX adapter: image.lm2:17315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17315) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1574,12 +1574,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L17346)
+- [`image.gpu\glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L17346)
 
   **Call shape [`glTexParameterIuivEXT`](../../docs/core_catalog/bindings/image.lm2#L17346):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIuivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIuivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:8824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8824) · [LMX adapter: image.lm2:17315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17315) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1590,12 +1590,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L17366)
+- [`image.gpu\glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L17366)
 
   **Call shape [`glTexParameterIuivOES`](../../docs/core_catalog/bindings/image.lm2#L17366):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterIuivOES(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterIuivOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-611) · [LMX adapter: image.lm2:17350](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17350) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1606,12 +1606,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L13946)
+- [`image.gpu\glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L13946)
 
   **Call shape [`glTexParameterf`](../../docs/core_catalog/bindings/image.lm2#L13946):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterf(input_target input_pname input_param)
+  image.gpu\sdl\glTexParameterf(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1308) · [LMX adapter: image.lm2:13919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13919) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1622,12 +1622,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17089)
+- [`image.gpu\glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17089)
 
   **Call shape [`glTexParameterfv`](../../docs/core_catalog/bindings/image.lm2#L17089):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterfv(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterfv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1311) · [LMX adapter: image.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17042) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1638,12 +1638,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L14122)
+- [`image.gpu\glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L14122)
 
   **Call shape [`glTexParameteri`](../../docs/core_catalog/bindings/image.lm2#L14122):**
 
   ```lm2
-  image\gpu\sdl\glTexParameteri(input_target input_pname input_param)
+  image.gpu\sdl\glTexParameteri(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1309) · [LMX adapter: image.lm2:14095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14095) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1654,12 +1654,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17290)
+- [`image.gpu\glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17290)
 
   **Call shape [`glTexParameteriv`](../../docs/core_catalog/bindings/image.lm2#L17290):**
 
   ```lm2
-  image\gpu\sdl\glTexParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1313) · [LMX adapter: image.lm2:17243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17243) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1670,12 +1670,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13827)
+- [`image.gpu\glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13827)
 
   **Call shape [`glTexParameterxOES`](../../docs/core_catalog/bindings/image.lm2#L13827):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterxOES(input_target input_pname input_param)
+  image.gpu\sdl\glTexParameterxOES(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5557) · [LMX adapter: image.lm2:13805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13805) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1686,12 +1686,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16906)
+- [`image.gpu\glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16906)
 
   **Call shape [`glTexParameterxvOES`](../../docs/core_catalog/bindings/image.lm2#L16906):**
 
   ```lm2
-  image\gpu\sdl\glTexParameterxvOES(input_target input_pname input_params)
+  image.gpu\sdl\glTexParameterxvOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5558](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5558) · [LMX adapter: image.lm2:16884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16884) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1702,12 +1702,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41556)
+- [`image.gpu\glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41556)
 
   **Call shape [`glTextureFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41556):**
 
   ```lm2
-  image\gpu\sdl\glTextureFoveationParametersQCOM(input_texture input_layer input_focalPoint input_focalX input_focalY input_gainX input_gainY input_foveaArea)
+  image.gpu\sdl\glTextureFoveationParametersQCOM(input_texture input_layer input_focalPoint input_focalX input_focalY input_gainX input_gainY input_foveaArea)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3962) · [LMX adapter: image.lm2:41543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41543) · [gl.xml:25189](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25189)
@@ -1718,12 +1718,12 @@ A texture describes image dimensions and format; a sampler controls reading, fil
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34820)
+- [`image.gpu\glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34820)
 
   **Call shape [`glTextureParameterIiv`](../../docs/core_catalog/bindings/image.lm2#L34820):**
 
   ```lm2
-  image\gpu\sdl\glTextureParameterIiv(input_texture input_pname input_params)
+  image.gpu\sdl\glTextureParameterIiv(input_texture input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3081) · [LMX adapter: image.lm2:34806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34806) · [glTexParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexParameter.xml)
@@ -1749,12 +1749,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `coord`, `count`, `n`, `tc`, `rc`, `swizzle`, `dst` | Selected coordinate, record count, component swizzle and result storage. |
 | `nx`, `ny`, `nz`, `g`, `b`, `a`, `c` | Additional normal or color in combined vertex-submission methods. |
 
-- [`image\gpu\glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L25043)
+- [`image.gpu\glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L25043)
 
   **Call shape [`glMultiTexCoord2dvARB`](../../docs/core_catalog/bindings/image.lm2#L25043):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2dvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2dvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2968](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2968) · [LMX adapter: image.lm2:25006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25006) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1765,12 +1765,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L17785)
+- [`image.gpu\glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L17785)
 
   **Call shape [`glMultiTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L17785):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2f(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2f(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2747) · [LMX adapter: image.lm2:17773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17773) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1781,12 +1781,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L17796)
+- [`image.gpu\glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L17796)
 
   **Call shape [`glMultiTexCoord2fARB`](../../docs/core_catalog/bindings/image.lm2#L17796):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2fARB(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2fARB(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2969](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2969) · [LMX adapter: image.lm2:17773](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17773) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1797,12 +1797,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L25402)
+- [`image.gpu\glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L25402)
 
   **Call shape [`glMultiTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L25402):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2fv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2fv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2749](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2749) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1813,12 +1813,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L25411)
+- [`image.gpu\glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L25411)
 
   **Call shape [`glMultiTexCoord2fvARB`](../../docs/core_catalog/bindings/image.lm2#L25411):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2fvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2fvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2970](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2970) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1829,12 +1829,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L18057)
+- [`image.gpu\glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L18057)
 
   **Call shape [`glMultiTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L18057):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2hNV(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2hNV(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl_glext.h:10607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10607) · [LMX adapter: image.lm2:18049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18049) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1845,12 +1845,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L25465)
+- [`image.gpu\glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L25465)
 
   **Call shape [`glMultiTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L25465):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2hvNV(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2hvNV(input_target input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10608) · [LMX adapter: image.lm2:25452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25452) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1861,12 +1861,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L18947)
+- [`image.gpu\glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L18947)
 
   **Call shape [`glMultiTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L18947):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2i(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2i(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2751) · [LMX adapter: image.lm2:18935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18935) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1877,12 +1877,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L18958)
+- [`image.gpu\glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L18958)
 
   **Call shape [`glMultiTexCoord2iARB`](../../docs/core_catalog/bindings/image.lm2#L18958):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2iARB(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2iARB(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2971) · [LMX adapter: image.lm2:18935](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18935) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1893,12 +1893,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L25621)
+- [`image.gpu\glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L25621)
 
   **Call shape [`glMultiTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L25621):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2iv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2iv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2753) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1909,12 +1909,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L25630)
+- [`image.gpu\glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L25630)
 
   **Call shape [`glMultiTexCoord2ivARB`](../../docs/core_catalog/bindings/image.lm2#L25630):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2ivARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2ivARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2972) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1925,12 +1925,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L20556)
+- [`image.gpu\glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L20556)
 
   **Call shape [`glMultiTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L20556):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2s(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2s(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2755) · [LMX adapter: image.lm2:20544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20544) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1941,12 +1941,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L20567)
+- [`image.gpu\glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L20567)
 
   **Call shape [`glMultiTexCoord2sARB`](../../docs/core_catalog/bindings/image.lm2#L20567):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2sARB(input_target input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2sARB(input_target input_s input_t)
   ```
 
   Source: [SDL_opengl.h:2973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2973) · [LMX adapter: image.lm2:20544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20544) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1957,12 +1957,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L25777)
+- [`image.gpu\glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L25777)
 
   **Call shape [`glMultiTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L25777):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2sv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2sv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2757) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1973,12 +1973,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L25786)
+- [`image.gpu\glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L25786)
 
   **Call shape [`glMultiTexCoord2svARB`](../../docs/core_catalog/bindings/image.lm2#L25786):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2svARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord2svARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2974) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -1989,12 +1989,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L17517)
+- [`image.gpu\glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L17517)
 
   **Call shape [`glMultiTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L17517):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2xOES(input_texture input_s input_t)
+  image.gpu\sdl\glMultiTexCoord2xOES(input_texture input_s input_t)
   ```
 
   Source: [SDL_opengl_glext.h:5592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5592) · [LMX adapter: image.lm2:17509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17509) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2005,12 +2005,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L25136)
+- [`image.gpu\glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L25136)
 
   **Call shape [`glMultiTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L25136):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord2xvOES(input_texture input_coords)
+  image.gpu\sdl\glMultiTexCoord2xvOES(input_texture input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5593) · [LMX adapter: image.lm2:25123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25123) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2021,12 +2021,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L12363)
+- [`image.gpu\glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L12363)
 
   **Call shape [`glMultiTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L12363):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3bOES(input_texture input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3bOES(input_texture input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:5382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5382) · [LMX adapter: image.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12354) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2037,12 +2037,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L24906)
+- [`image.gpu\glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L24906)
 
   **Call shape [`glMultiTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L24906):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3bvOES(input_texture input_coords)
+  image.gpu\sdl\glMultiTexCoord3bvOES(input_texture input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5383) · [LMX adapter: image.lm2:24887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24887) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2053,12 +2053,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L12556)
+- [`image.gpu\glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L12556)
 
   **Call shape [`glMultiTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L12556):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3d(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3d(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2759) · [LMX adapter: image.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12542) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2069,12 +2069,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L12569)
+- [`image.gpu\glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L12569)
 
   **Call shape [`glMultiTexCoord3dARB`](../../docs/core_catalog/bindings/image.lm2#L12569):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3dARB(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3dARB(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2975) · [LMX adapter: image.lm2:12542](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12542) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2085,12 +2085,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L25052)
+- [`image.gpu\glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L25052)
 
   **Call shape [`glMultiTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L25052):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3dv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3dv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2761](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2761) · [LMX adapter: image.lm2:25006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25006) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2101,12 +2101,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L25061)
+- [`image.gpu\glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L25061)
 
   **Call shape [`glMultiTexCoord3dvARB`](../../docs/core_catalog/bindings/image.lm2#L25061):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3dvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3dvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2976) · [LMX adapter: image.lm2:25006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25006) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2117,12 +2117,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L17862)
+- [`image.gpu\glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L17862)
 
   **Call shape [`glMultiTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L17862):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3f(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3f(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2763) · [LMX adapter: image.lm2:17848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17848) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2133,12 +2133,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L17875)
+- [`image.gpu\glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L17875)
 
   **Call shape [`glMultiTexCoord3fARB`](../../docs/core_catalog/bindings/image.lm2#L17875):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3fARB(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3fARB(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2977) · [LMX adapter: image.lm2:17848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17848) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2149,12 +2149,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L25420)
+- [`image.gpu\glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L25420)
 
   **Call shape [`glMultiTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L25420):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3fv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3fv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2765) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2165,12 +2165,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L25429)
+- [`image.gpu\glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L25429)
 
   **Call shape [`glMultiTexCoord3fvARB`](../../docs/core_catalog/bindings/image.lm2#L25429):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3fvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3fvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2978) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2181,12 +2181,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L18071)
+- [`image.gpu\glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L18071)
 
   **Call shape [`glMultiTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L18071):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3hNV(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3hNV(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:10609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10609) · [LMX adapter: image.lm2:18062](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18062) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2197,12 +2197,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L25471)
+- [`image.gpu\glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L25471)
 
   **Call shape [`glMultiTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L25471):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3hvNV(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3hvNV(input_target input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10610) · [LMX adapter: image.lm2:25452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25452) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2213,12 +2213,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L19003)
+- [`image.gpu\glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L19003)
 
   **Call shape [`glMultiTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L19003):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3i(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3i(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2767) · [LMX adapter: image.lm2:18989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18989) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2229,12 +2229,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L19016)
+- [`image.gpu\glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L19016)
 
   **Call shape [`glMultiTexCoord3iARB`](../../docs/core_catalog/bindings/image.lm2#L19016):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3iARB(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3iARB(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2979) · [LMX adapter: image.lm2:18989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18989) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2245,12 +2245,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L25639)
+- [`image.gpu\glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L25639)
 
   **Call shape [`glMultiTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L25639):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3iv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3iv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2769) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2261,12 +2261,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L25648)
+- [`image.gpu\glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L25648)
 
   **Call shape [`glMultiTexCoord3ivARB`](../../docs/core_catalog/bindings/image.lm2#L25648):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3ivARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3ivARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2980](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2980) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2277,12 +2277,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L20612)
+- [`image.gpu\glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L20612)
 
   **Call shape [`glMultiTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L20612):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3s(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3s(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2771) · [LMX adapter: image.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20598) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2293,12 +2293,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L20625)
+- [`image.gpu\glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L20625)
 
   **Call shape [`glMultiTexCoord3sARB`](../../docs/core_catalog/bindings/image.lm2#L20625):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3sARB(input_target input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3sARB(input_target input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:2981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2981) · [LMX adapter: image.lm2:20598](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20598) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2309,12 +2309,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L25795)
+- [`image.gpu\glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L25795)
 
   **Call shape [`glMultiTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L25795):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3sv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3sv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2773) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2325,12 +2325,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L25804)
+- [`image.gpu\glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L25804)
 
   **Call shape [`glMultiTexCoord3svARB`](../../docs/core_catalog/bindings/image.lm2#L25804):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3svARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord3svARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2982](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2982) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2341,12 +2341,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L17531)
+- [`image.gpu\glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L17531)
 
   **Call shape [`glMultiTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L17531):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3xOES(input_texture input_s input_t input_r)
+  image.gpu\sdl\glMultiTexCoord3xOES(input_texture input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:5594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5594) · [LMX adapter: image.lm2:17522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17522) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2357,12 +2357,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L25142)
+- [`image.gpu\glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L25142)
 
   **Call shape [`glMultiTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L25142):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord3xvOES(input_texture input_coords)
+  image.gpu\sdl\glMultiTexCoord3xvOES(input_texture input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5595) · [LMX adapter: image.lm2:25123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25123) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2373,12 +2373,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L12378)
+- [`image.gpu\glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L12378)
 
   **Call shape [`glMultiTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L12378):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4bOES(input_texture input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4bOES(input_texture input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:5384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5384) · [LMX adapter: image.lm2:12368](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12368) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2389,12 +2389,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L24912)
+- [`image.gpu\glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L24912)
 
   **Call shape [`glMultiTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L24912):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4bvOES(input_texture input_coords)
+  image.gpu\sdl\glMultiTexCoord4bvOES(input_texture input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5385) · [LMX adapter: image.lm2:24887](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-24887) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2405,12 +2405,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L12618)
+- [`image.gpu\glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L12618)
 
   **Call shape [`glMultiTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L12618):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4d(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4d(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2775) · [LMX adapter: image.lm2:12602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12602) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2421,12 +2421,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L12633)
+- [`image.gpu\glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L12633)
 
   **Call shape [`glMultiTexCoord4dARB`](../../docs/core_catalog/bindings/image.lm2#L12633):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4dARB(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4dARB(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2983](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2983) · [LMX adapter: image.lm2:12602](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12602) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2437,12 +2437,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L25070)
+- [`image.gpu\glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L25070)
 
   **Call shape [`glMultiTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L25070):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4dv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4dv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2777) · [LMX adapter: image.lm2:25006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25006) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2453,12 +2453,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25079)
+- [`image.gpu\glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25079)
 
   **Call shape [`glMultiTexCoord4dvARB`](../../docs/core_catalog/bindings/image.lm2#L25079):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4dvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4dvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2984) · [LMX adapter: image.lm2:25006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25006) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2469,12 +2469,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L17924)
+- [`image.gpu\glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L17924)
 
   **Call shape [`glMultiTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L17924):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4f(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4f(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2779) · [LMX adapter: image.lm2:17908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17908) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2485,12 +2485,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L17939)
+- [`image.gpu\glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L17939)
 
   **Call shape [`glMultiTexCoord4fARB`](../../docs/core_catalog/bindings/image.lm2#L17939):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4fARB(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4fARB(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2985) · [LMX adapter: image.lm2:17908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17908) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2501,12 +2501,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L25438)
+- [`image.gpu\glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L25438)
 
   **Call shape [`glMultiTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L25438):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4fv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4fv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2781) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2517,12 +2517,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L25447)
+- [`image.gpu\glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L25447)
 
   **Call shape [`glMultiTexCoord4fvARB`](../../docs/core_catalog/bindings/image.lm2#L25447):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4fvARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4fvARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2986) · [LMX adapter: image.lm2:25374](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25374) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2533,12 +2533,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L18086)
+- [`image.gpu\glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L18086)
 
   **Call shape [`glMultiTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L18086):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4hNV(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4hNV(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:10611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10611) · [LMX adapter: image.lm2:18076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18076) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2549,12 +2549,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L25477)
+- [`image.gpu\glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L25477)
 
   **Call shape [`glMultiTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L25477):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4hvNV(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4hvNV(input_target input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10612) · [LMX adapter: image.lm2:25452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25452) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2565,12 +2565,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L19066)
+- [`image.gpu\glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L19066)
 
   **Call shape [`glMultiTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L19066):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4i(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4i(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2783) · [LMX adapter: image.lm2:19050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19050) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2581,12 +2581,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L19081)
+- [`image.gpu\glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L19081)
 
   **Call shape [`glMultiTexCoord4iARB`](../../docs/core_catalog/bindings/image.lm2#L19081):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4iARB(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4iARB(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2987](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2987) · [LMX adapter: image.lm2:19050](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19050) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2597,12 +2597,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L25657)
+- [`image.gpu\glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L25657)
 
   **Call shape [`glMultiTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L25657):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4iv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4iv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2785) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2613,12 +2613,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L25666)
+- [`image.gpu\glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L25666)
 
   **Call shape [`glMultiTexCoord4ivARB`](../../docs/core_catalog/bindings/image.lm2#L25666):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4ivARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4ivARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2988) · [LMX adapter: image.lm2:25593](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25593) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2629,12 +2629,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L20660)
+- [`image.gpu\glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L20660)
 
   **Call shape [`glMultiTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L20660):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4s(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4s(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2787) · [LMX adapter: image.lm2:20644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20644) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2645,12 +2645,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L20675)
+- [`image.gpu\glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L20675)
 
   **Call shape [`glMultiTexCoord4sARB`](../../docs/core_catalog/bindings/image.lm2#L20675):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4sARB(input_target input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4sARB(input_target input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:2989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2989) · [LMX adapter: image.lm2:20644](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20644) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2661,12 +2661,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L25813)
+- [`image.gpu\glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L25813)
 
   **Call shape [`glMultiTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L25813):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4sv(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4sv(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2789) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2677,12 +2677,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L25822)
+- [`image.gpu\glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L25822)
 
   **Call shape [`glMultiTexCoord4svARB`](../../docs/core_catalog/bindings/image.lm2#L25822):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4svARB(input_target input_v)
+  image.gpu\sdl\glMultiTexCoord4svARB(input_target input_v)
   ```
 
   Source: [SDL_opengl.h:2990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-2990) · [LMX adapter: image.lm2:25749](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25749) · [glMultiTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glMultiTexCoord.xml)
@@ -2693,12 +2693,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L17546)
+- [`image.gpu\glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L17546)
 
   **Call shape [`glMultiTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L17546):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4xOES(input_texture input_s input_t input_r input_q)
+  image.gpu\sdl\glMultiTexCoord4xOES(input_texture input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:5547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5547) · [LMX adapter: image.lm2:17536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17536) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2709,12 +2709,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L25148)
+- [`image.gpu\glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L25148)
 
   **Call shape [`glMultiTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L25148):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoord4xvOES(input_texture input_coords)
+  image.gpu\sdl\glMultiTexCoord4xvOES(input_texture input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5596) · [LMX adapter: image.lm2:25123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25123) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2725,12 +2725,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L15385)
+- [`image.gpu\glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L15385)
 
   **Call shape [`glMultiTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L15385):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP1ui(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP1ui(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1910) · [LMX adapter: image.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15377) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2741,12 +2741,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L17378)
+- [`image.gpu\glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L17378)
 
   **Call shape [`glMultiTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L17378):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP1uiv(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP1uiv(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1911) · [LMX adapter: image.lm2:17370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17370) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2757,12 +2757,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L15392)
+- [`image.gpu\glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L15392)
 
   **Call shape [`glMultiTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L15392):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP2ui(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP2ui(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1912) · [LMX adapter: image.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15377) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2773,12 +2773,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L17385)
+- [`image.gpu\glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L17385)
 
   **Call shape [`glMultiTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L17385):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP2uiv(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP2uiv(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1913) · [LMX adapter: image.lm2:17370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17370) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2789,12 +2789,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L15399)
+- [`image.gpu\glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L15399)
 
   **Call shape [`glMultiTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L15399):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP3ui(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP3ui(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1914) · [LMX adapter: image.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15377) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2805,12 +2805,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L17392)
+- [`image.gpu\glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L17392)
 
   **Call shape [`glMultiTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L17392):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP3uiv(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP3uiv(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1915](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1915) · [LMX adapter: image.lm2:17370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17370) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2821,12 +2821,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L15406)
+- [`image.gpu\glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L15406)
 
   **Call shape [`glMultiTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L15406):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP4ui(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP4ui(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1916) · [LMX adapter: image.lm2:15377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15377) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2837,12 +2837,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L17399)
+- [`image.gpu\glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L17399)
 
   **Call shape [`glMultiTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L17399):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordP4uiv(input_texture input_type input_coords)
+  image.gpu\sdl\glMultiTexCoordP4uiv(input_texture input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1917) · [LMX adapter: image.lm2:17370](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17370) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2853,12 +2853,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L18817)
+- [`image.gpu\glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L18817)
 
   **Call shape [`glMultiTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L18817):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexCoordPointerEXT(input_texunit input_size input_type input_stride input_pointer)
+  image.gpu\sdl\glMultiTexCoordPointerEXT(input_texunit input_size input_type input_stride input_pointer)
   ```
 
   Source: [SDL_opengl_glext.h:7393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7393) · [LMX adapter: image.lm2:18804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18804) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2869,12 +2869,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L40388)
+- [`image.gpu\glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L40388)
 
   **Call shape [`glPassTexCoordATI`](../../docs/core_catalog/bindings/image.lm2#L40388):**
 
   ```lm2
-  image\gpu\sdl\glPassTexCoordATI(input_dst input_coord input_swizzle)
+  image.gpu\sdl\glPassTexCoordATI(input_dst input_coord input_swizzle)
   ```
 
   Source: [SDL_opengl_glext.h:6509](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6509) · [LMX adapter: image.lm2:40380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-40380) · [gl.xml:19997](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19997)
@@ -2885,12 +2885,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35266)
+- [`image.gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35266)
 
   **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35266):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN(input_rc input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fSUN(input_rc input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13193) · [LMX adapter: image.lm2:35248](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35248) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2901,12 +2901,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45825)
+- [`image.gpu\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45825)
 
   **Call shape [`glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45825):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN(input_rc input_tc input_c input_n input_v)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fColor4fNormal3fVertex3fvSUN(input_rc input_tc input_c input_n input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13194) · [LMX adapter: image.lm2:45815](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45815) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2917,12 +2917,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35306)
+- [`image.gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35306)
 
   **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35306):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN(input_rc input_s input_t input_nx input_ny input_nz input_x input_y input_z)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fSUN(input_rc input_s input_t input_nx input_ny input_nz input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13191) · [LMX adapter: image.lm2:35292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35292) · [gl.xml:22720](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22720)
@@ -2933,12 +2933,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45852)
+- [`image.gpu\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45852)
 
   **Call shape [`glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45852):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN(input_rc input_tc input_n input_v)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fNormal3fVertex3fvSUN(input_rc input_tc input_n input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13192) · [LMX adapter: image.lm2:45843](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45843) · [gl.xml:22732](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22732)
@@ -2949,12 +2949,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35210)
+- [`image.gpu\glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35210)
 
   **Call shape [`glReplacementCodeuiTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L35210):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fSUN(input_rc input_s input_t input_x input_y input_z)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fSUN(input_rc input_s input_t input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13189) · [LMX adapter: image.lm2:35199](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-35199) · [gl.xml:22739](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22739)
@@ -2965,12 +2965,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45810)
+- [`image.gpu\glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45810)
 
   **Call shape [`glReplacementCodeuiTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45810):**
 
   ```lm2
-  image\gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fvSUN(input_rc input_tc input_v)
+  image.gpu\sdl\glReplacementCodeuiTexCoord2fVertex3fvSUN(input_rc input_tc input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13190) · [LMX adapter: image.lm2:45802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45802) · [gl.xml:22748](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22748)
@@ -2981,12 +2981,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L4919)
+- [`image.gpu\glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L4919)
 
   **Call shape [`glTexCoord1bOES`](../../docs/core_catalog/bindings/image.lm2#L4919):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1bOES(input_s)
+  image.gpu\sdl\glTexCoord1bOES(input_s)
   ```
 
   Source: [SDL_opengl_glext.h:5386](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5386) · [LMX adapter: image.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4914)
@@ -2997,12 +2997,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L46790)
+- [`image.gpu\glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L46790)
 
   **Call shape [`glTexCoord1bvOES`](../../docs/core_catalog/bindings/image.lm2#L46790):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1bvOES(input_coords)
+  image.gpu\sdl\glTexCoord1bvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5387) · [LMX adapter: image.lm2:46785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46785)
@@ -3013,12 +3013,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L5233)
+- [`image.gpu\glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L5233)
 
   **Call shape [`glTexCoord1d`](../../docs/core_catalog/bindings/image.lm2#L5233):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1d(input_s)
+  image.gpu\sdl\glTexCoord1d(input_s)
   ```
 
   <a id="worked-capi_c9dd30f84f3802fc"></a>
@@ -3028,7 +3028,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTexCoord1d(s)
+      image.gpu\sdl\glTexCoord1d(s)
       calls += 1
   ```
 
@@ -3042,12 +3042,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L47082)
+- [`image.gpu\glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L47082)
 
   **Call shape [`glTexCoord1dv`](../../docs/core_catalog/bindings/image.lm2#L47082):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1dv(input_v)
+  image.gpu\sdl\glTexCoord1dv(input_v)
   ```
 
   Source: [SDL_opengl.h:1095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1095) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47040) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3058,12 +3058,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L7135)
+- [`image.gpu\glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L7135)
 
   **Call shape [`glTexCoord1f`](../../docs/core_catalog/bindings/image.lm2#L7135):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1f(input_s)
+  image.gpu\sdl\glTexCoord1f(input_s)
   ```
 
   Source: [SDL_opengl.h:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1076) · [LMX adapter: image.lm2:7129](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7129) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3074,12 +3074,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L47535)
+- [`image.gpu\glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L47535)
 
   **Call shape [`glTexCoord1fv`](../../docs/core_catalog/bindings/image.lm2#L47535):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1fv(input_v)
+  image.gpu\sdl\glTexCoord1fv(input_v)
   ```
 
   Source: [SDL_opengl.h:1096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1096) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47493) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3090,12 +3090,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L7534)
+- [`image.gpu\glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L7534)
 
   **Call shape [`glTexCoord1hNV`](../../docs/core_catalog/bindings/image.lm2#L7534):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1hNV(input_s)
+  image.gpu\sdl\glTexCoord1hNV(input_s)
   ```
 
   Source: [SDL_opengl_glext.h:10597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10597) · [LMX adapter: image.lm2:7529](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7529)
@@ -3106,12 +3106,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L47619)
+- [`image.gpu\glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L47619)
 
   **Call shape [`glTexCoord1hvNV`](../../docs/core_catalog/bindings/image.lm2#L47619):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1hvNV(input_v)
+  image.gpu\sdl\glTexCoord1hvNV(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10598) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47594)
@@ -3122,12 +3122,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L7926)
+- [`image.gpu\glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L7926)
 
   **Call shape [`glTexCoord1i`](../../docs/core_catalog/bindings/image.lm2#L7926):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1i(input_s)
+  image.gpu\sdl\glTexCoord1i(input_s)
   ```
 
   Source: [SDL_opengl.h:1077](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1077) · [LMX adapter: image.lm2:7915](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7915) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3138,12 +3138,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L47790)
+- [`image.gpu\glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L47790)
 
   **Call shape [`glTexCoord1iv`](../../docs/core_catalog/bindings/image.lm2#L47790):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1iv(input_v)
+  image.gpu\sdl\glTexCoord1iv(input_v)
   ```
 
   Source: [SDL_opengl.h:1097](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1097) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47748) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3154,12 +3154,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L8226)
+- [`image.gpu\glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L8226)
 
   **Call shape [`glTexCoord1s`](../../docs/core_catalog/bindings/image.lm2#L8226):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1s(input_s)
+  image.gpu\sdl\glTexCoord1s(input_s)
   ```
 
   Source: [SDL_opengl.h:1078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1078) · [LMX adapter: image.lm2:8220](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8220) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3170,12 +3170,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L47958)
+- [`image.gpu\glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L47958)
 
   **Call shape [`glTexCoord1sv`](../../docs/core_catalog/bindings/image.lm2#L47958):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1sv(input_v)
+  image.gpu\sdl\glTexCoord1sv(input_v)
   ```
 
   Source: [SDL_opengl.h:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1098) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47916) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3186,12 +3186,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L6536)
+- [`image.gpu\glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L6536)
 
   **Call shape [`glTexCoord1xOES`](../../docs/core_catalog/bindings/image.lm2#L6536):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1xOES(input_s)
+  image.gpu\sdl\glTexCoord1xOES(input_s)
   ```
 
   Source: [SDL_opengl_glext.h:5612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5612) · [LMX adapter: image.lm2:6531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6531)
@@ -3202,12 +3202,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L47185)
+- [`image.gpu\glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L47185)
 
   **Call shape [`glTexCoord1xvOES`](../../docs/core_catalog/bindings/image.lm2#L47185):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord1xvOES(input_coords)
+  image.gpu\sdl\glTexCoord1xvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5613) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47146)
@@ -3218,12 +3218,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L4929)
+- [`image.gpu\glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L4929)
 
   **Call shape [`glTexCoord2bOES`](../../docs/core_catalog/bindings/image.lm2#L4929):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2bOES(input_s input_t)
+  image.gpu\sdl\glTexCoord2bOES(input_s input_t)
   ```
 
   Source: [SDL_opengl_glext.h:5388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5388) · [LMX adapter: image.lm2:4923](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4923)
@@ -3234,12 +3234,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L46795)
+- [`image.gpu\glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L46795)
 
   **Call shape [`glTexCoord2bvOES`](../../docs/core_catalog/bindings/image.lm2#L46795):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2bvOES(input_coords)
+  image.gpu\sdl\glTexCoord2bvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5389) · [LMX adapter: image.lm2:46785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46785)
@@ -3250,12 +3250,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L5245)
+- [`image.gpu\glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L5245)
 
   **Call shape [`glTexCoord2d`](../../docs/core_catalog/bindings/image.lm2#L5245):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2d(input_s input_t)
+  image.gpu\sdl\glTexCoord2d(input_s input_t)
   ```
 
   Source: [SDL_opengl.h:1080](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1080) · [LMX adapter: image.lm2:5237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5237) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3266,12 +3266,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L47088)
+- [`image.gpu\glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L47088)
 
   **Call shape [`glTexCoord2dv`](../../docs/core_catalog/bindings/image.lm2#L47088):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2dv(input_v)
+  image.gpu\sdl\glTexCoord2dv(input_v)
   ```
 
   Source: [SDL_opengl.h:1100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1100) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47040) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3282,12 +3282,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L7156)
+- [`image.gpu\glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L7156)
 
   **Call shape [`glTexCoord2f`](../../docs/core_catalog/bindings/image.lm2#L7156):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2f(input_s input_t)
+  image.gpu\sdl\glTexCoord2f(input_s input_t)
   ```
 
   Source: [SDL_opengl.h:1081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1081) · [LMX adapter: image.lm2:7148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7148) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3298,12 +3298,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7202)
+- [`image.gpu\glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7202)
 
   **Call shape [`glTexCoord2fColor3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7202):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor3fVertex3fSUN(input_s input_t input_r input_g input_b input_x input_y input_z)
+  image.gpu\sdl\glTexCoord2fColor3fVertex3fSUN(input_s input_t input_r input_g input_b input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13171) · [LMX adapter: image.lm2:7190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7190) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3314,12 +3314,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47371)
+- [`image.gpu\glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47371)
 
   **Call shape [`glTexCoord2fColor3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47371):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor3fVertex3fvSUN(input_tc input_c input_v)
+  image.gpu\sdl\glTexCoord2fColor3fVertex3fvSUN(input_tc input_c input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13172) · [LMX adapter: image.lm2:47364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47364) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3330,12 +3330,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7125)
+- [`image.gpu\glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7125)
 
   **Call shape [`glTexCoord2fColor4fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7125):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fSUN(input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
+  image.gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fSUN(input_s input_t input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13175) · [LMX adapter: image.lm2:7109](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7109) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3346,12 +3346,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47352)
+- [`image.gpu\glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47352)
 
   **Call shape [`glTexCoord2fColor4fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47352):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fvSUN(input_tc input_c input_n input_v)
+  image.gpu\sdl\glTexCoord2fColor4fNormal3fVertex3fvSUN(input_tc input_c input_n input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13176) · [LMX adapter: image.lm2:47344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47344) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3362,12 +3362,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L26094)
+- [`image.gpu\glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L26094)
 
   **Call shape [`glTexCoord2fColor4ubVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L26094):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor4ubVertex3fSUN(input_s input_t input_r input_g input_b input_a input_x input_y input_z)
+  image.gpu\sdl\glTexCoord2fColor4ubVertex3fSUN(input_s input_t input_r input_g input_b input_a input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13169) · [LMX adapter: image.lm2:26079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26079) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3378,12 +3378,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45725)
+- [`image.gpu\glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45725)
 
   **Call shape [`glTexCoord2fColor4ubVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L45725):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fColor4ubVertex3fvSUN(input_tc input_c input_v)
+  image.gpu\sdl\glTexCoord2fColor4ubVertex3fvSUN(input_tc input_c input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13170) · [LMX adapter: image.lm2:45716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45716) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3394,12 +3394,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7082)
+- [`image.gpu\glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7082)
 
   **Call shape [`glTexCoord2fNormal3fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7082):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fNormal3fVertex3fSUN(input_s input_t input_nx input_ny input_nz input_x input_y input_z)
+  image.gpu\sdl\glTexCoord2fNormal3fVertex3fSUN(input_s input_t input_nx input_ny input_nz input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13173) · [LMX adapter: image.lm2:7070](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7070)
@@ -3410,12 +3410,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47382)
+- [`image.gpu\glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47382)
 
   **Call shape [`glTexCoord2fNormal3fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47382):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fNormal3fVertex3fvSUN(input_tc input_n input_v)
+  image.gpu\sdl\glTexCoord2fNormal3fVertex3fvSUN(input_tc input_n input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13174) · [LMX adapter: image.lm2:47375](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47375) · [gl.xml:24089](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24089)
@@ -3426,12 +3426,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7231)
+- [`image.gpu\glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7231)
 
   **Call shape [`glTexCoord2fVertex3fSUN`](../../docs/core_catalog/bindings/image.lm2#L7231):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fVertex3fSUN(input_s input_t input_x input_y input_z)
+  image.gpu\sdl\glTexCoord2fVertex3fSUN(input_s input_t input_x input_y input_z)
   ```
 
   Source: [SDL_opengl_glext.h:13165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13165) · [LMX adapter: image.lm2:7222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7222)
@@ -3442,12 +3442,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47392)
+- [`image.gpu\glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47392)
 
   **Call shape [`glTexCoord2fVertex3fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47392):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fVertex3fvSUN(input_tc input_v)
+  image.gpu\sdl\glTexCoord2fVertex3fvSUN(input_tc input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13166) · [LMX adapter: image.lm2:47386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47386) · [gl.xml:24103](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24103)
@@ -3458,12 +3458,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L47541)
+- [`image.gpu\glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L47541)
 
   **Call shape [`glTexCoord2fv`](../../docs/core_catalog/bindings/image.lm2#L47541):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2fv(input_v)
+  image.gpu\sdl\glTexCoord2fv(input_v)
   ```
 
   Source: [SDL_opengl.h:1101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1101) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47493) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3474,12 +3474,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L7544)
+- [`image.gpu\glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L7544)
 
   **Call shape [`glTexCoord2hNV`](../../docs/core_catalog/bindings/image.lm2#L7544):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2hNV(input_s input_t)
+  image.gpu\sdl\glTexCoord2hNV(input_s input_t)
   ```
 
   Source: [SDL_opengl_glext.h:10599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10599) · [LMX adapter: image.lm2:7538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7538)
@@ -3490,12 +3490,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L47624)
+- [`image.gpu\glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L47624)
 
   **Call shape [`glTexCoord2hvNV`](../../docs/core_catalog/bindings/image.lm2#L47624):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2hvNV(input_v)
+  image.gpu\sdl\glTexCoord2hvNV(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10600) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47594)
@@ -3506,12 +3506,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L7938)
+- [`image.gpu\glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L7938)
 
   **Call shape [`glTexCoord2i`](../../docs/core_catalog/bindings/image.lm2#L7938):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2i(input_s input_t)
+  image.gpu\sdl\glTexCoord2i(input_s input_t)
   ```
 
   Source: [SDL_opengl.h:1082](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1082) · [LMX adapter: image.lm2:7930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7930) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3522,12 +3522,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L47796)
+- [`image.gpu\glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L47796)
 
   **Call shape [`glTexCoord2iv`](../../docs/core_catalog/bindings/image.lm2#L47796):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2iv(input_v)
+  image.gpu\sdl\glTexCoord2iv(input_v)
   ```
 
   Source: [SDL_opengl.h:1102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1102) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47748) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3538,12 +3538,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L8238)
+- [`image.gpu\glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L8238)
 
   **Call shape [`glTexCoord2s`](../../docs/core_catalog/bindings/image.lm2#L8238):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2s(input_s input_t)
+  image.gpu\sdl\glTexCoord2s(input_s input_t)
   ```
 
   Source: [SDL_opengl.h:1083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1083) · [LMX adapter: image.lm2:8230](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8230) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3554,12 +3554,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L47964)
+- [`image.gpu\glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L47964)
 
   **Call shape [`glTexCoord2sv`](../../docs/core_catalog/bindings/image.lm2#L47964):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2sv(input_v)
+  image.gpu\sdl\glTexCoord2sv(input_v)
   ```
 
   Source: [SDL_opengl.h:1103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1103) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47916) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3570,12 +3570,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L6555)
+- [`image.gpu\glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L6555)
 
   **Call shape [`glTexCoord2xOES`](../../docs/core_catalog/bindings/image.lm2#L6555):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2xOES(input_s input_t)
+  image.gpu\sdl\glTexCoord2xOES(input_s input_t)
   ```
 
   Source: [SDL_opengl_glext.h:5614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5614) · [LMX adapter: image.lm2:6549](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6549)
@@ -3586,12 +3586,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47190)
+- [`image.gpu\glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47190)
 
   **Call shape [`glTexCoord2xvOES`](../../docs/core_catalog/bindings/image.lm2#L47190):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord2xvOES(input_coords)
+  image.gpu\sdl\glTexCoord2xvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5615) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47146)
@@ -3602,12 +3602,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L4940)
+- [`image.gpu\glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L4940)
 
   **Call shape [`glTexCoord3bOES`](../../docs/core_catalog/bindings/image.lm2#L4940):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3bOES(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3bOES(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5390) · [LMX adapter: image.lm2:4933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4933)
@@ -3618,12 +3618,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L46800)
+- [`image.gpu\glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L46800)
 
   **Call shape [`glTexCoord3bvOES`](../../docs/core_catalog/bindings/image.lm2#L46800):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3bvOES(input_coords)
+  image.gpu\sdl\glTexCoord3bvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5391) · [LMX adapter: image.lm2:46785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46785)
@@ -3634,12 +3634,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L5259)
+- [`image.gpu\glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L5259)
 
   **Call shape [`glTexCoord3d`](../../docs/core_catalog/bindings/image.lm2#L5259):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3d(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3d(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:1085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1085) · [LMX adapter: image.lm2:5249](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5249) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3650,12 +3650,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L47094)
+- [`image.gpu\glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L47094)
 
   **Call shape [`glTexCoord3dv`](../../docs/core_catalog/bindings/image.lm2#L47094):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3dv(input_v)
+  image.gpu\sdl\glTexCoord3dv(input_v)
   ```
 
   Source: [SDL_opengl.h:1105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1105) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47040) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3666,12 +3666,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L7186)
+- [`image.gpu\glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L7186)
 
   **Call shape [`glTexCoord3f`](../../docs/core_catalog/bindings/image.lm2#L7186):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3f(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3f(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:1086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1086) · [LMX adapter: image.lm2:7176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7176) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3682,12 +3682,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L47547)
+- [`image.gpu\glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L47547)
 
   **Call shape [`glTexCoord3fv`](../../docs/core_catalog/bindings/image.lm2#L47547):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3fv(input_v)
+  image.gpu\sdl\glTexCoord3fv(input_v)
   ```
 
   Source: [SDL_opengl.h:1106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1106) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47493) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3698,12 +3698,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L7555)
+- [`image.gpu\glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L7555)
 
   **Call shape [`glTexCoord3hNV`](../../docs/core_catalog/bindings/image.lm2#L7555):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3hNV(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3hNV(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:10601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10601) · [LMX adapter: image.lm2:7548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7548)
@@ -3714,12 +3714,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47629)
+- [`image.gpu\glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47629)
 
   **Call shape [`glTexCoord3hvNV`](../../docs/core_catalog/bindings/image.lm2#L47629):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3hvNV(input_v)
+  image.gpu\sdl\glTexCoord3hvNV(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10602) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47594)
@@ -3730,12 +3730,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L7952)
+- [`image.gpu\glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L7952)
 
   **Call shape [`glTexCoord3i`](../../docs/core_catalog/bindings/image.lm2#L7952):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3i(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3i(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:1087](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1087) · [LMX adapter: image.lm2:7942](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7942) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3746,12 +3746,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L47802)
+- [`image.gpu\glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L47802)
 
   **Call shape [`glTexCoord3iv`](../../docs/core_catalog/bindings/image.lm2#L47802):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3iv(input_v)
+  image.gpu\sdl\glTexCoord3iv(input_v)
   ```
 
   Source: [SDL_opengl.h:1107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1107) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47748) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3762,12 +3762,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L8252)
+- [`image.gpu\glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L8252)
 
   **Call shape [`glTexCoord3s`](../../docs/core_catalog/bindings/image.lm2#L8252):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3s(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3s(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl.h:1088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1088) · [LMX adapter: image.lm2:8242](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8242) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3778,12 +3778,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L47970)
+- [`image.gpu\glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L47970)
 
   **Call shape [`glTexCoord3sv`](../../docs/core_catalog/bindings/image.lm2#L47970):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3sv(input_v)
+  image.gpu\sdl\glTexCoord3sv(input_v)
   ```
 
   Source: [SDL_opengl.h:1108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1108) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47916) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3794,12 +3794,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L6566)
+- [`image.gpu\glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L6566)
 
   **Call shape [`glTexCoord3xOES`](../../docs/core_catalog/bindings/image.lm2#L6566):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3xOES(input_s input_t input_r)
+  image.gpu\sdl\glTexCoord3xOES(input_s input_t input_r)
   ```
 
   Source: [SDL_opengl_glext.h:5616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5616) · [LMX adapter: image.lm2:6559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6559)
@@ -3810,12 +3810,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47195)
+- [`image.gpu\glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47195)
 
   **Call shape [`glTexCoord3xvOES`](../../docs/core_catalog/bindings/image.lm2#L47195):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord3xvOES(input_coords)
+  image.gpu\sdl\glTexCoord3xvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5617) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47146)
@@ -3826,12 +3826,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L4952)
+- [`image.gpu\glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L4952)
 
   **Call shape [`glTexCoord4bOES`](../../docs/core_catalog/bindings/image.lm2#L4952):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4bOES(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4bOES(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5392) · [LMX adapter: image.lm2:4944](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4944)
@@ -3842,12 +3842,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L46805)
+- [`image.gpu\glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L46805)
 
   **Call shape [`glTexCoord4bvOES`](../../docs/core_catalog/bindings/image.lm2#L46805):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4bvOES(input_coords)
+  image.gpu\sdl\glTexCoord4bvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5393) · [LMX adapter: image.lm2:46785](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46785)
@@ -3858,12 +3858,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L5275)
+- [`image.gpu\glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L5275)
 
   **Call shape [`glTexCoord4d`](../../docs/core_catalog/bindings/image.lm2#L5275):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4d(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4d(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:1090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1090) · [LMX adapter: image.lm2:5263](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5263) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3874,12 +3874,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L47100)
+- [`image.gpu\glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L47100)
 
   **Call shape [`glTexCoord4dv`](../../docs/core_catalog/bindings/image.lm2#L47100):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4dv(input_v)
+  image.gpu\sdl\glTexCoord4dv(input_v)
   ```
 
   Source: [SDL_opengl.h:1110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1110) · [LMX adapter: image.lm2:47040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47040) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3890,12 +3890,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L7218)
+- [`image.gpu\glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L7218)
 
   **Call shape [`glTexCoord4f`](../../docs/core_catalog/bindings/image.lm2#L7218):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4f(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4f(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1091) · [LMX adapter: image.lm2:7206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7206) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3906,12 +3906,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7105)
+- [`image.gpu\glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7105)
 
   **Call shape [`glTexCoord4fColor4fNormal3fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7105):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fSUN(input_s input_t input_p input_q input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z input_w)
+  image.gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fSUN(input_s input_t input_p input_q input_r input_g input_b input_a input_nx input_ny input_nz input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:13177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13177) · [LMX adapter: image.lm2:7086](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7086) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3922,12 +3922,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47360)
+- [`image.gpu\glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47360)
 
   **Call shape [`glTexCoord4fColor4fNormal3fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47360):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fvSUN(input_tc input_c input_n input_v)
+  image.gpu\sdl\glTexCoord4fColor4fNormal3fVertex4fvSUN(input_tc input_c input_n input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13178) · [LMX adapter: image.lm2:47344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47344) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -3938,12 +3938,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7172)
+- [`image.gpu\glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7172)
 
   **Call shape [`glTexCoord4fVertex4fSUN`](../../docs/core_catalog/bindings/image.lm2#L7172):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4fVertex4fSUN(input_s input_t input_p input_q input_x input_y input_z input_w)
+  image.gpu\sdl\glTexCoord4fVertex4fSUN(input_s input_t input_p input_q input_x input_y input_z input_w)
   ```
 
   Source: [SDL_opengl_glext.h:13167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13167) · [LMX adapter: image.lm2:7160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7160) · [gl.xml:24292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24292)
@@ -3954,12 +3954,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47398)
+- [`image.gpu\glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47398)
 
   **Call shape [`glTexCoord4fVertex4fvSUN`](../../docs/core_catalog/bindings/image.lm2#L47398):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4fVertex4fvSUN(input_tc input_v)
+  image.gpu\sdl\glTexCoord4fVertex4fvSUN(input_tc input_v)
   ```
 
   Source: [SDL_opengl_glext.h:13168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-13168) · [LMX adapter: image.lm2:47386](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47386) · [gl.xml:24303](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24303)
@@ -3970,12 +3970,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L47553)
+- [`image.gpu\glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L47553)
 
   **Call shape [`glTexCoord4fv`](../../docs/core_catalog/bindings/image.lm2#L47553):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4fv(input_v)
+  image.gpu\sdl\glTexCoord4fv(input_v)
   ```
 
   Source: [SDL_opengl.h:1111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1111) · [LMX adapter: image.lm2:47493](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47493) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -3986,12 +3986,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L7567)
+- [`image.gpu\glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L7567)
 
   **Call shape [`glTexCoord4hNV`](../../docs/core_catalog/bindings/image.lm2#L7567):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4hNV(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4hNV(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:10603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10603) · [LMX adapter: image.lm2:7559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7559)
@@ -4002,12 +4002,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47634)
+- [`image.gpu\glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47634)
 
   **Call shape [`glTexCoord4hvNV`](../../docs/core_catalog/bindings/image.lm2#L47634):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4hvNV(input_v)
+  image.gpu\sdl\glTexCoord4hvNV(input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10604) · [LMX adapter: image.lm2:47594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47594)
@@ -4018,12 +4018,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L7968)
+- [`image.gpu\glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L7968)
 
   **Call shape [`glTexCoord4i`](../../docs/core_catalog/bindings/image.lm2#L7968):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4i(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4i(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:1092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1092) · [LMX adapter: image.lm2:7956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-7956) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -4034,12 +4034,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L47808)
+- [`image.gpu\glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L47808)
 
   **Call shape [`glTexCoord4iv`](../../docs/core_catalog/bindings/image.lm2#L47808):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4iv(input_v)
+  image.gpu\sdl\glTexCoord4iv(input_v)
   ```
 
   Source: [SDL_opengl.h:1112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1112) · [LMX adapter: image.lm2:47748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47748) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -4050,12 +4050,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L8268)
+- [`image.gpu\glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L8268)
 
   **Call shape [`glTexCoord4s`](../../docs/core_catalog/bindings/image.lm2#L8268):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4s(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4s(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl.h:1093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1093) · [LMX adapter: image.lm2:8256](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8256) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -4066,12 +4066,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L47976)
+- [`image.gpu\glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L47976)
 
   **Call shape [`glTexCoord4sv`](../../docs/core_catalog/bindings/image.lm2#L47976):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4sv(input_v)
+  image.gpu\sdl\glTexCoord4sv(input_v)
   ```
 
   Source: [SDL_opengl.h:1113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1113) · [LMX adapter: image.lm2:47916](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47916) · [glTexCoord.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoord.xml)
@@ -4082,12 +4082,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L6578)
+- [`image.gpu\glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L6578)
 
   **Call shape [`glTexCoord4xOES`](../../docs/core_catalog/bindings/image.lm2#L6578):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4xOES(input_s input_t input_r input_q)
+  image.gpu\sdl\glTexCoord4xOES(input_s input_t input_r input_q)
   ```
 
   Source: [SDL_opengl_glext.h:5618](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5618) · [LMX adapter: image.lm2:6570](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6570)
@@ -4098,12 +4098,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47200)
+- [`image.gpu\glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47200)
 
   **Call shape [`glTexCoord4xvOES`](../../docs/core_catalog/bindings/image.lm2#L47200):**
 
   ```lm2
-  image\gpu\sdl\glTexCoord4xvOES(input_coords)
+  image.gpu\sdl\glTexCoord4xvOES(input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:5619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5619) · [LMX adapter: image.lm2:47146](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-47146)
@@ -4114,12 +4114,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26435)
+- [`image.gpu\glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26435)
 
   **Call shape [`glTexCoordFormatNV`](../../docs/core_catalog/bindings/image.lm2#L26435):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordFormatNV(input_size input_type input_stride)
+  image.gpu\sdl\glTexCoordFormatNV(input_size input_type input_stride)
   ```
 
   Source: [SDL_opengl_glext.h:11922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11922) · [LMX adapter: image.lm2:26412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26412) · [gl.xml:24363](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24363)
@@ -4130,12 +4130,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L22581)
+- [`image.gpu\glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L22581)
 
   **Call shape [`glTexCoordP1ui`](../../docs/core_catalog/bindings/image.lm2#L22581):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP1ui(input_type input_coords)
+  image.gpu\sdl\glTexCoordP1ui(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1902) · [LMX adapter: image.lm2:22568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22568) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4146,12 +4146,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L25953)
+- [`image.gpu\glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L25953)
 
   **Call shape [`glTexCoordP1uiv`](../../docs/core_catalog/bindings/image.lm2#L25953):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP1uiv(input_type input_coords)
+  image.gpu\sdl\glTexCoordP1uiv(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1903) · [LMX adapter: image.lm2:25940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25940) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4162,12 +4162,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L22587)
+- [`image.gpu\glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L22587)
 
   **Call shape [`glTexCoordP2ui`](../../docs/core_catalog/bindings/image.lm2#L22587):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP2ui(input_type input_coords)
+  image.gpu\sdl\glTexCoordP2ui(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1904) · [LMX adapter: image.lm2:22568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22568) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4178,12 +4178,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25959)
+- [`image.gpu\glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25959)
 
   **Call shape [`glTexCoordP2uiv`](../../docs/core_catalog/bindings/image.lm2#L25959):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP2uiv(input_type input_coords)
+  image.gpu\sdl\glTexCoordP2uiv(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1905) · [LMX adapter: image.lm2:25940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25940) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4194,12 +4194,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L22593)
+- [`image.gpu\glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L22593)
 
   **Call shape [`glTexCoordP3ui`](../../docs/core_catalog/bindings/image.lm2#L22593):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP3ui(input_type input_coords)
+  image.gpu\sdl\glTexCoordP3ui(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1906](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1906) · [LMX adapter: image.lm2:22568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22568) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4210,12 +4210,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25965)
+- [`image.gpu\glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25965)
 
   **Call shape [`glTexCoordP3uiv`](../../docs/core_catalog/bindings/image.lm2#L25965):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP3uiv(input_type input_coords)
+  image.gpu\sdl\glTexCoordP3uiv(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1907](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1907) · [LMX adapter: image.lm2:25940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25940) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4226,12 +4226,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L22599)
+- [`image.gpu\glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L22599)
 
   **Call shape [`glTexCoordP4ui`](../../docs/core_catalog/bindings/image.lm2#L22599):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP4ui(input_type input_coords)
+  image.gpu\sdl\glTexCoordP4ui(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1908) · [LMX adapter: image.lm2:22568](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22568) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4242,12 +4242,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25971)
+- [`image.gpu\glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25971)
 
   **Call shape [`glTexCoordP4uiv`](../../docs/core_catalog/bindings/image.lm2#L25971):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordP4uiv(input_type input_coords)
+  image.gpu\sdl\glTexCoordP4uiv(input_type input_coords)
   ```
 
   Source: [SDL_opengl_glext.h:1909](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1909) · [LMX adapter: image.lm2:25940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-25940) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4258,12 +4258,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L26565)
+- [`image.gpu\glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L26565)
 
   **Call shape [`glTexCoordPointer`](../../docs/core_catalog/bindings/image.lm2#L26565):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordPointer(input_size input_type input_stride input_ptr)
+  image.gpu\sdl\glTexCoordPointer(input_size input_type input_stride input_ptr)
   ```
 
   Source: [SDL_opengl.h:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1175) · [LMX adapter: image.lm2:26538](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26538) · [glTexCoordPointer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexCoordPointer.xml)
@@ -4274,12 +4274,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26468)
+- [`image.gpu\glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26468)
 
   **Call shape [`glTexCoordPointerEXT`](../../docs/core_catalog/bindings/image.lm2#L26468):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordPointerEXT(input_size input_type input_stride input_count input_pointer)
+  image.gpu\sdl\glTexCoordPointerEXT(input_size input_type input_stride input_count input_pointer)
   ```
 
   Source: [SDL_opengl_glext.h:9083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9083) · [LMX adapter: image.lm2:26447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26447) · [gl.xml:24416](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24416)
@@ -4290,12 +4290,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26398)
+- [`image.gpu\glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26398)
 
   **Call shape [`glTexCoordPointerListIBM`](../../docs/core_catalog/bindings/image.lm2#L26398):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordPointerListIBM(input_size input_type input_stride input_pointer input_ptrstride)
+  image.gpu\sdl\glTexCoordPointerListIBM(input_size input_type input_stride input_pointer input_ptrstride)
   ```
 
   Source: [SDL_opengl_glext.h:9526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9526) · [LMX adapter: image.lm2:26367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26367) · [gl.xml:24424](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24424)
@@ -4306,12 +4306,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26598)
+- [`image.gpu\glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26598)
 
   **Call shape [`glTexCoordPointervINTEL`](../../docs/core_catalog/bindings/image.lm2#L26598):**
 
   ```lm2
-  image\gpu\sdl\glTexCoordPointervINTEL(input_size input_type input_pointer)
+  image.gpu\sdl\glTexCoordPointervINTEL(input_size input_type input_pointer)
   ```
 
   Source: [SDL_opengl_glext.h:9609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9609) · [LMX adapter: image.lm2:26582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26582) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4335,12 +4335,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `mode`, `face` | Blend/scale mode or selected face/texture-environment mode. |
 | `n`, `priorities`, `points` | Texture count and priorities, color/control-point table or texture debug name. |
 
-- [`image\gpu\glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L12946)
+- [`image.gpu\glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L12946)
 
   **Call shape [`glMultiTexEnvfEXT`](../../docs/core_catalog/bindings/image.lm2#L12946):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexEnvfEXT(input_texunit input_target input_pname input_param)
+  image.gpu\sdl\glMultiTexEnvfEXT(input_texunit input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7394) · [LMX adapter: image.lm2:12937](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12937) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4351,12 +4351,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13692)
+- [`image.gpu\glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13692)
 
   **Call shape [`glMultiTexEnvfvEXT`](../../docs/core_catalog/bindings/image.lm2#L13692):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexEnvfvEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexEnvfvEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7395) · [LMX adapter: image.lm2:13683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13683) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4367,12 +4367,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L12981)
+- [`image.gpu\glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L12981)
 
   **Call shape [`glMultiTexEnviEXT`](../../docs/core_catalog/bindings/image.lm2#L12981):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexEnviEXT(input_texunit input_target input_pname input_param)
+  image.gpu\sdl\glMultiTexEnviEXT(input_texunit input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7396) · [LMX adapter: image.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12972) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4383,12 +4383,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L13727)
+- [`image.gpu\glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L13727)
 
   **Call shape [`glMultiTexEnvivEXT`](../../docs/core_catalog/bindings/image.lm2#L13727):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexEnvivEXT(input_texunit input_target input_pname input_params)
+  image.gpu\sdl\glMultiTexEnvivEXT(input_texunit input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7397](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7397) · [LMX adapter: image.lm2:13718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13718) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4399,12 +4399,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L29624)
+- [`image.gpu\glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L29624)
 
   **Call shape [`glPrioritizeTextures`](../../docs/core_catalog/bindings/image.lm2#L29624):**
 
   ```lm2
-  image\gpu\sdl\glPrioritizeTextures(input_n input_textures input_priorities)
+  image.gpu\sdl\glPrioritizeTextures(input_n input_textures input_priorities)
   ```
 
   Source: [SDL_opengl.h:1352](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1352) · [LMX adapter: image.lm2:29614](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29614) · [glPrioritizeTextures.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPrioritizeTextures.xml)
@@ -4415,12 +4415,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L29610)
+- [`image.gpu\glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L29610)
 
   **Call shape [`glPrioritizeTexturesEXT`](../../docs/core_catalog/bindings/image.lm2#L29610):**
 
   ```lm2
-  image\gpu\sdl\glPrioritizeTexturesEXT(input_n input_textures input_priorities)
+  image.gpu\sdl\glPrioritizeTexturesEXT(input_n input_textures input_priorities)
   ```
 
   Source: [SDL_opengl_glext.h:8865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8865) · [LMX adapter: image.lm2:29600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29600) · [glPrioritizeTextures.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glPrioritizeTextures.xml)
@@ -4431,12 +4431,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L29638)
+- [`image.gpu\glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L29638)
 
   **Call shape [`glPrioritizeTexturesxOES`](../../docs/core_catalog/bindings/image.lm2#L29638):**
 
   ```lm2
-  image\gpu\sdl\glPrioritizeTexturesxOES(input_n input_textures input_priorities)
+  image.gpu\sdl\glPrioritizeTexturesxOES(input_n input_textures input_priorities)
   ```
 
   Source: [SDL_opengl_glext.h:5603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5603) · [LMX adapter: image.lm2:29629](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29629) · [gl.xml:20654](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L20654)
@@ -4447,12 +4447,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L21920)
+- [`image.gpu\glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L21920)
 
   **Call shape [`glSharpenTexFuncSGIS`](../../docs/core_catalog/bindings/image.lm2#L21920):**
 
   ```lm2
-  image\gpu\sdl\glSharpenTexFuncSGIS(input_target input_n input_points)
+  image.gpu\sdl\glSharpenTexFuncSGIS(input_target input_n input_points)
   ```
 
   Source: [SDL_opengl_glext.h:12481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12481) · [LMX adapter: image.lm2:21904](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21904) · [gl.xml:23523](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23523)
@@ -4463,12 +4463,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L13932)
+- [`image.gpu\glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L13932)
 
   **Call shape [`glTexEnvf`](../../docs/core_catalog/bindings/image.lm2#L13932):**
 
   ```lm2
-  image\gpu\sdl\glTexEnvf(input_target input_pname input_param)
+  image.gpu\sdl\glTexEnvf(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1298) · [LMX adapter: image.lm2:13919](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13919) · [glTexEnv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexEnv.xml)
@@ -4479,12 +4479,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L17074)
+- [`image.gpu\glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L17074)
 
   **Call shape [`glTexEnvfv`](../../docs/core_catalog/bindings/image.lm2#L17074):**
 
   ```lm2
-  image\gpu\sdl\glTexEnvfv(input_target input_pname input_params)
+  image.gpu\sdl\glTexEnvfv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1301) · [LMX adapter: image.lm2:17042](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17042) · [glTexEnv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexEnv.xml)
@@ -4495,12 +4495,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L14108)
+- [`image.gpu\glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L14108)
 
   **Call shape [`glTexEnvi`](../../docs/core_catalog/bindings/image.lm2#L14108):**
 
   ```lm2
-  image\gpu\sdl\glTexEnvi(input_target input_pname input_param)
+  image.gpu\sdl\glTexEnvi(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl.h:1299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1299) · [LMX adapter: image.lm2:14095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14095) · [glTexEnv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexEnv.xml)
@@ -4511,12 +4511,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L17275)
+- [`image.gpu\glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L17275)
 
   **Call shape [`glTexEnviv`](../../docs/core_catalog/bindings/image.lm2#L17275):**
 
   ```lm2
-  image\gpu\sdl\glTexEnviv(input_target input_pname input_params)
+  image.gpu\sdl\glTexEnviv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl.h:1302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-1302) · [LMX adapter: image.lm2:17243](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-17243) · [glTexEnv.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl2.1/glTexEnv.xml)
@@ -4527,12 +4527,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L13820)
+- [`image.gpu\glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L13820)
 
   **Call shape [`glTexEnvxOES`](../../docs/core_catalog/bindings/image.lm2#L13820):**
 
   ```lm2
-  image\gpu\sdl\glTexEnvxOES(input_target input_pname input_param)
+  image.gpu\sdl\glTexEnvxOES(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:5555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5555) · [LMX adapter: image.lm2:13805](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13805) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4543,12 +4543,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L16899)
+- [`image.gpu\glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L16899)
 
   **Call shape [`glTexEnvxvOES`](../../docs/core_catalog/bindings/image.lm2#L16899):**
 
   ```lm2
-  image\gpu\sdl\glTexEnvxvOES(input_target input_pname input_params)
+  image.gpu\sdl\glTexEnvxvOES(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:5556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5556) · [LMX adapter: image.lm2:16884](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16884) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4559,12 +4559,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L4808)
+- [`image.gpu\glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L4808)
 
   **Call shape [`glTextureColorMaskSGIS`](../../docs/core_catalog/bindings/image.lm2#L4808):**
 
   ```lm2
-  image\gpu\sdl\glTextureColorMaskSGIS(input_red input_green input_blue input_alpha)
+  image.gpu\sdl\glTextureColorMaskSGIS(input_red input_green input_blue input_alpha)
   ```
 
   Source: [SDL_opengl_glext.h:12516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12516) · [LMX adapter: image.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-4800)
@@ -4575,12 +4575,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L5947)
+- [`image.gpu\glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L5947)
 
   **Call shape [`glTextureLightEXT`](../../docs/core_catalog/bindings/image.lm2#L5947):**
 
   ```lm2
-  image\gpu\sdl\glTextureLightEXT(input_pname)
+  image.gpu\sdl\glTextureLightEXT(input_pname)
   ```
 
   <a id="worked-capi_12b1b289fce08536"></a>
@@ -4590,7 +4590,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTextureLightEXT(pname)
+      image.gpu\sdl\glTextureLightEXT(pname)
       calls += 1
   ```
 
@@ -4604,12 +4604,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L5553)
+- [`image.gpu\glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L5553)
 
   **Call shape [`glTextureMaterialEXT`](../../docs/core_catalog/bindings/image.lm2#L5553):**
 
   ```lm2
-  image\gpu\sdl\glTextureMaterialEXT(input_face input_mode)
+  image.gpu\sdl\glTextureMaterialEXT(input_face input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:8037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8037) · [LMX adapter: image.lm2:5535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5535) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4620,12 +4620,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L5784)
+- [`image.gpu\glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L5784)
 
   **Call shape [`glTextureNormalEXT`](../../docs/core_catalog/bindings/image.lm2#L5784):**
 
   ```lm2
-  image\gpu\sdl\glTextureNormalEXT(input_mode)
+  image.gpu\sdl\glTextureNormalEXT(input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:8875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8875) · [LMX adapter: image.lm2:5728](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5728) · [gl.xml:25292](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25292)
@@ -4648,12 +4648,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `buffer`, `memory`, `offset`, `size` | Buffer/memory object, byte offset/range length; pointer is an external-memory address. |
 | `level`, `layer`, `xoffset`, `yoffset`, `zoffset`, `width`, `height`, `depth`, `commit` | Sparse-texture region and whether its pages are committed or released. |
 
-- [`image\gpu\glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23358)
+- [`image.gpu\glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23358)
 
   **Call shape [`glTexAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L23358):**
 
   ```lm2
-  image\gpu\sdl\glTexAttachMemoryNV(input_target input_memory input_offset)
+  image.gpu\sdl\glTexAttachMemoryNV(input_target input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:10673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10673) · [LMX adapter: image.lm2:23342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23342) · [gl.xml:23859](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L23859)
@@ -4664,12 +4664,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L15344)
+- [`image.gpu\glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L15344)
 
   **Call shape [`glTexBuffer`](../../docs/core_catalog/bindings/image.lm2#L15344):**
 
   ```lm2
-  image\gpu\sdl\glTexBuffer(input_target input_internalformat input_buffer)
+  image.gpu\sdl\glTexBuffer(input_target input_internalformat input_buffer)
   ```
 
   <a id="worked-capi_ae6da99d240e383e"></a>
@@ -4679,7 +4679,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTexBuffer(target internalformat buffer)
+      image.gpu\sdl\glTexBuffer(target internalformat buffer)
       calls += 1
   ```
 
@@ -4693,12 +4693,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L15352)
+- [`image.gpu\glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L15352)
 
   **Call shape [`glTexBufferARB`](../../docs/core_catalog/bindings/image.lm2#L15352):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferARB(input_target input_internalformat input_buffer)
+  image.gpu\sdl\glTexBufferARB(input_target input_internalformat input_buffer)
   ```
 
   Source: [SDL_opengl_glext.h:4641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4641) · [LMX adapter: image.lm2:15335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15335) · [glTexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBuffer.xml)
@@ -4709,12 +4709,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15360)
+- [`image.gpu\glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15360)
 
   **Call shape [`glTexBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15360):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferEXT(input_target input_internalformat input_buffer)
+  image.gpu\sdl\glTexBufferEXT(input_target input_internalformat input_buffer)
   ```
 
   Source: [SDL_opengl_glext.h:8676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8676) · [LMX adapter: image.lm2:15335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15335) · [glTexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBuffer.xml)
@@ -4725,12 +4725,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L15373)
+- [`image.gpu\glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L15373)
 
   **Call shape [`glTexBufferOES`](../../docs/core_catalog/bindings/image.lm2#L15373):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferOES(input_target input_internalformat input_buffer)
+  image.gpu\sdl\glTexBufferOES(input_target input_internalformat input_buffer)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:640](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-640) · [LMX adapter: image.lm2:15364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15364) · [glTexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBuffer.xml)
@@ -4741,12 +4741,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L15680)
+- [`image.gpu\glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L15680)
 
   **Call shape [`glTexBufferRange`](../../docs/core_catalog/bindings/image.lm2#L15680):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferRange(input_target input_internalformat input_buffer input_offset input_size)
+  image.gpu\sdl\glTexBufferRange(input_target input_internalformat input_buffer input_offset input_size)
   ```
 
   Source: [SDL_opengl_glext.h:2792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2792) · [LMX adapter: image.lm2:15667](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15667) · [glTexBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBufferRange.xml)
@@ -4757,12 +4757,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L15697)
+- [`image.gpu\glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L15697)
 
   **Call shape [`glTexBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L15697):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferRangeEXT(input_target input_internalformat input_buffer input_offset input_size)
+  image.gpu\sdl\glTexBufferRangeEXT(input_target input_internalformat input_buffer input_offset input_size)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2144) · [LMX adapter: image.lm2:15684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15684) · [glTexBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBufferRange.xml)
@@ -4773,12 +4773,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L15707)
+- [`image.gpu\glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L15707)
 
   **Call shape [`glTexBufferRangeOES`](../../docs/core_catalog/bindings/image.lm2#L15707):**
 
   ```lm2
-  image\gpu\sdl\glTexBufferRangeOES(input_target input_internalformat input_buffer input_offset input_size)
+  image.gpu\sdl\glTexBufferRangeOES(input_target input_internalformat input_buffer input_offset input_size)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-641) · [LMX adapter: image.lm2:15684](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15684) · [glTexBufferRange.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBufferRange.xml)
@@ -4789,12 +4789,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L19306)
+- [`image.gpu\glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L19306)
 
   **Call shape [`glTexPageCommitmentARB`](../../docs/core_catalog/bindings/image.lm2#L19306):**
 
   ```lm2
-  image\gpu\sdl\glTexPageCommitmentARB(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
+  image.gpu\sdl\glTexPageCommitmentARB(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
   ```
 
   Source: [SDL_opengl_glext.h:4595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4595) · [LMX adapter: image.lm2:19290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19290) · [gl.xml:24721](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24721)
@@ -4805,12 +4805,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L19326)
+- [`image.gpu\glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L19326)
 
   **Call shape [`glTexPageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L19326):**
 
   ```lm2
-  image\gpu\sdl\glTexPageCommitmentEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
+  image.gpu\sdl\glTexPageCommitmentEXT(input_target input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2037](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2037) · [LMX adapter: image.lm2:19310](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19310) · [gl.xml:24733](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24733)
@@ -4821,12 +4821,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L19222)
+- [`image.gpu\glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L19222)
 
   **Call shape [`glTexPageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L19222):**
 
   ```lm2
-  image\gpu\sdl\glTexPageCommitmentMemNV(input_target input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
+  image.gpu\sdl\glTexPageCommitmentMemNV(input_target input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
   ```
 
   Source: [SDL_opengl_glext.h:10688](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10688) · [LMX adapter: image.lm2:19201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-19201) · [gl.xml:24746](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L24746)
@@ -4837,12 +4837,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41494)
+- [`image.gpu\glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41494)
 
   **Call shape [`glTextureAttachMemoryNV`](../../docs/core_catalog/bindings/image.lm2#L41494):**
 
   ```lm2
-  image\gpu\sdl\glTextureAttachMemoryNV(input_texture input_memory input_offset)
+  image.gpu\sdl\glTextureAttachMemoryNV(input_texture input_memory input_offset)
   ```
 
   Source: [SDL_opengl_glext.h:10675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10675) · [LMX adapter: image.lm2:41486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41486) · [gl.xml:25138](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25138)
@@ -4853,12 +4853,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L32643)
+- [`image.gpu\glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L32643)
 
   **Call shape [`glTextureBuffer`](../../docs/core_catalog/bindings/image.lm2#L32643):**
 
   ```lm2
-  image\gpu\sdl\glTextureBuffer(input_texture input_internalformat input_buffer)
+  image.gpu\sdl\glTextureBuffer(input_texture input_internalformat input_buffer)
   ```
 
   Source: [SDL_opengl_glext.h:3062](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3062) · [LMX adapter: image.lm2:32634](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32634) · [glTexBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glTexBuffer.xml)
@@ -4869,12 +4869,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31148)
+- [`image.gpu\glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31148)
 
   **Call shape [`glTextureBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31148):**
 
   ```lm2
-  image\gpu\sdl\glTextureBufferEXT(input_texture input_target input_internalformat input_buffer)
+  image.gpu\sdl\glTextureBufferEXT(input_texture input_target input_internalformat input_buffer)
   ```
 
   Source: [SDL_opengl_glext.h:7489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7489) · [LMX adapter: image.lm2:31138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31138) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4885,12 +4885,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L32889)
+- [`image.gpu\glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L32889)
 
   **Call shape [`glTextureBufferRange`](../../docs/core_catalog/bindings/image.lm2#L32889):**
 
   ```lm2
-  image\gpu\sdl\glTextureBufferRange(input_texture input_internalformat input_buffer input_offset input_size)
+  image.gpu\sdl\glTextureBufferRange(input_texture input_internalformat input_buffer input_offset input_size)
   ```
 
   Source: [SDL_opengl_glext.h:3063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3063) · [LMX adapter: image.lm2:32876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32876) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4901,12 +4901,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L31211)
+- [`image.gpu\glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L31211)
 
   **Call shape [`glTextureBufferRangeEXT`](../../docs/core_catalog/bindings/image.lm2#L31211):**
 
   ```lm2
-  image\gpu\sdl\glTextureBufferRangeEXT(input_texture input_target input_internalformat input_buffer input_offset input_size)
+  image.gpu\sdl\glTextureBufferRangeEXT(input_texture input_target input_internalformat input_buffer input_offset input_size)
   ```
 
   Source: [SDL_opengl_glext.h:7595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7595) · [LMX adapter: image.lm2:31197](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31197) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -4917,12 +4917,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L36521)
+- [`image.gpu\glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L36521)
 
   **Call shape [`glTexturePageCommitmentEXT`](../../docs/core_catalog/bindings/image.lm2#L36521):**
 
   ```lm2
-  image\gpu\sdl\glTexturePageCommitmentEXT(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
+  image.gpu\sdl\glTexturePageCommitmentEXT(input_texture input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_commit)
   ```
 
   Source: [SDL_opengl_glext.h:7608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7608) · [LMX adapter: image.lm2:36505](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36505) · [gl.xml:25296](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25296)
@@ -4933,12 +4933,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L36463)
+- [`image.gpu\glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L36463)
 
   **Call shape [`glTexturePageCommitmentMemNV`](../../docs/core_catalog/bindings/image.lm2#L36463):**
 
   ```lm2
-  image\gpu\sdl\glTexturePageCommitmentMemNV(input_texture input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
+  image.gpu\sdl\glTexturePageCommitmentMemNV(input_texture input_layer input_level input_xoffset input_yoffset input_zoffset input_width input_height input_depth input_memory input_offset input_commit)
   ```
 
   Source: [SDL_opengl_glext.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10690) · [LMX adapter: image.lm2:36442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-36442) · [gl.xml:25308](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L25308)
@@ -4960,12 +4960,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | `output` | GL_RGBA16F output texture with one texel per search block. R/G receives X/Y displacement in pixels. |
 | `mask` | GL_R8UI texture matching output dimensions. Zero skips the corresponding block; a nonzero texel enables it. |
 
-- [`image\gpu\glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L9578)
+- [`image.gpu\glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L9578)
 
   **Call shape [`glTexEstimateMotionQCOM`](../../docs/core_catalog/bindings/image.lm2#L9578):**
 
   ```lm2
-  image\gpu\sdl\glTexEstimateMotionQCOM(input_ref input_target input_output)
+  image.gpu\sdl\glTexEstimateMotionQCOM(input_ref input_target input_output)
   ```
 
   <a id="worked-capi_49592a9b0a733a34"></a>
@@ -4975,7 +4975,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glTexEstimateMotionQCOM(ref target output)
+      image.gpu\sdl\glTexEstimateMotionQCOM(ref target output)
       calls += 1
   ```
 
@@ -4989,12 +4989,12 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L9567)
+- [`image.gpu\glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L9567)
 
   **Call shape [`glTexEstimateMotionRegionsQCOM`](../../docs/core_catalog/bindings/image.lm2#L9567):**
 
   ```lm2
-  image\gpu\sdl\glTexEstimateMotionRegionsQCOM(input_ref input_target input_output input_mask)
+  image.gpu\sdl\glTexEstimateMotionRegionsQCOM(input_ref input_target input_output input_mask)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3911](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3911) · [LMX adapter: image.lm2:9559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9559) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -5014,14 +5014,14 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 | --- | --- |
 | `u`, `v` | Two texture coordinates of the current vertex. The texture-matrix selection method takes no arguments. |
 
-- [`image\gpu\sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L54355)
+- [`image.gpu\sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L54355)
 
   these functions only set the internal 'current texcoord / color / point size' (valid inside or outside begin/end)
 
   **Call shape [`sgl_t2f`](../../docs/core_catalog/bindings/image.lm2#L54355):**
 
   ```lm2
-  image\gpu\sokol\sgl_t2f(input_u input_v)
+  image.gpu\sokol\sgl_t2f(input_u input_v)
   ```
 
   <a id="worked-capi_73998d482e47d47d"></a>
@@ -5031,7 +5031,7 @@ Packed `*P*ui` forms pass one `uint`; `*P*uiv` passes its address. `type` select
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sgl_t2f(u v)
+      image.gpu\sokol\sgl_t2f(u v)
       calls += 1
   ```
 

@@ -9,14 +9,14 @@ After `drmp3dec_init`, supply 16 zero bytes. Reserve frame information and space
 
 ```lm2
 ReadMp3Frame:
-    decoder :@audio\dr_mp3\drmp3dec
-    const: data :@audio\dr_mp3\drmp3_uint8
+    decoder :@audio.dr_mp3\drmp3dec
+    const: data :@audio.dr_mp3\drmp3_uint8
     samples :@
-    information :@audio\dr_mp3\drmp3dec_frame_info
+    information :@audio.dr_mp3\drmp3dec_frame_info
     return: int
     run:
         size :int 16
-        return: audio\dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
+        return: audio.dr_mp3\drmp3dec_decode_frame(decoder data size samples information)
 ```
 
 The input contains no audio frame. The result is 0, so there are no samples to read from the output.
@@ -63,7 +63,7 @@ DRMP3_API drmp3_bool32 drmp3_bind_seek_table ( drmp3 * pMP3 , drmp3_uint32 seekP
 **Call shape [`drmp3_bind_seek_table`](../audio.lm2#L2523):**
 
 ```lm2
-audio\dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
+audio.dr_mp3\drmp3_bind_seek_table(input_pMP3 input_seekPointCount input_pSeekPoints)
 ```
 
 <details>
@@ -107,7 +107,7 @@ DRMP3_API drmp3_bool32 drmp3_calculate_seek_points ( drmp3 * pMP3 , drmp3_uint32
 **Call shape [`drmp3_calculate_seek_points`](../audio.lm2#L2586):**
 
 ```lm2
-audio\dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
+audio.dr_mp3\drmp3_calculate_seek_points(input_pMP3 input_pSeekPointCount input_pSeekPoints)
 ```
 
 <details>
@@ -149,7 +149,7 @@ DRMP3_API void drmp3_free ( void * p , const drmp3_allocation_callbacks * pAlloc
 **Call shape [`drmp3_free`](../audio.lm2#L2375):**
 
 ```lm2
-audio\dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_free(input_p input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5159) · [LMX adapter: audio.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2367)
@@ -183,7 +183,7 @@ DRMP3_API drmp3_bool32 drmp3_get_mp3_and_pcm_frame_count ( drmp3 * pMP3 , drmp3_
 **Call shape [`drmp3_get_mp3_and_pcm_frame_count`](../audio.lm2#L2601):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
+audio.dr_mp3\drmp3_get_mp3_and_pcm_frame_count(input_pMP3 input_pMP3FrameCount input_pPCMFrameCount)
 ```
 
 <details>
@@ -222,7 +222,7 @@ DRMP3_API drmp3_uint64 drmp3_get_mp3_frame_count ( drmp3 * pMP3 )
 **Call shape [`drmp3_get_mp3_frame_count`](../audio.lm2#L2656):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
+audio.dr_mp3\drmp3_get_mp3_frame_count(input_pMP3)
 ```
 
 <a id="worked-capi_3af2fcdadc405762"></a>
@@ -232,10 +232,10 @@ Collect the inputs of `drmp3_get_mp3_frame_count` in one method description.
 
 ```lm2
 ReadDrmp3GetMp3FrameCount:
-    pMP3 :@audio\dr_mp3\drmp3
-    return: audio\dr_mp3\drmp3_uint64
+    pMP3 :@audio.dr_mp3\drmp3
+    return: audio.dr_mp3\drmp3_uint64
     run:
-        return: audio\dr_mp3\drmp3_get_mp3_frame_count(pMP3)
+        return: audio.dr_mp3\drmp3_get_mp3_frame_count(pMP3)
 ```
 
 Calling `run` yields a `drmp3_uint64` value that another method of the same input type can receive.
@@ -269,7 +269,7 @@ DRMP3_API drmp3_uint64 drmp3_get_pcm_frame_count ( drmp3 * pMP3 )
 **Call shape [`drmp3_get_pcm_frame_count`](../audio.lm2#L2664):**
 
 ```lm2
-audio\dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
+audio.dr_mp3\drmp3_get_pcm_frame_count(input_pMP3)
 ```
 
 **Implementation in header:** [dr_mp3.h:4751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4751) · [LMX adapter: audio.lm2:2649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2649)
@@ -307,7 +307,7 @@ DRMP3_API drmp3_bool32 drmp3_init ( drmp3 * pMP3 , drmp3_read_proc onRead , drmp
 **Call shape [`drmp3_init`](../audio.lm2#L2507):**
 
 ```lm2
-audio\dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init(input_pMP3 input_onRead input_onSeek input_onTell input_onMeta input_pUserData input_pAllocationCallbacks)
 ```
 
 <details>
@@ -355,7 +355,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file ( drmp3 * pMP3 , const char * pFilePath ,
 **Call shape [`drmp3_init_file`](../audio.lm2#L2410):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_file(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:4237](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4237) · [LMX adapter: audio.lm2:2400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2400)
@@ -387,7 +387,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_w ( drmp3 * pMP3 , const wchar_t * pFileP
 **Call shape [`drmp3_init_file_w`](../audio.lm2#L2483):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_file_w(input_pMP3 input_pFilePath input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:4242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4242) · [LMX adapter: audio.lm2:2473](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2473)
@@ -423,7 +423,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata ( drmp3 * pMP3 , const char
 **Call shape [`drmp3_init_file_with_metadata`](../audio.lm2#L2395):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_file_with_metadata(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 <details>
@@ -466,7 +466,7 @@ DRMP3_API drmp3_bool32 drmp3_init_file_with_metadata_w ( drmp3 * pMP3 , const wc
 **Call shape [`drmp3_init_file_with_metadata_w`](../audio.lm2#L2468):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_file_with_metadata_w(input_pMP3 input_pFilePath input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:4213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4213) · [LMX adapter: audio.lm2:2454](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2454)
@@ -499,7 +499,7 @@ DRMP3_API drmp3_bool32 drmp3_init_memory ( drmp3 * pMP3 , const void * pData , s
 **Call shape [`drmp3_init_memory`](../audio.lm2#L2449):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_memory(input_pMP3 input_pData input_dataSize input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-3573) · [LMX adapter: audio.lm2:2437](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2437)
@@ -536,7 +536,7 @@ DRMP3_API drmp3_bool32 drmp3_init_memory_with_metadata ( drmp3 * pMP3 , const vo
 **Call shape [`drmp3_init_memory_with_metadata`](../audio.lm2#L2432):**
 
 ```lm2
-audio\dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_init_memory_with_metadata(input_pMP3 input_pData input_dataSize input_onMeta input_pUserDataMeta input_pAllocationCallbacks)
 ```
 
 <details>
@@ -579,7 +579,7 @@ DRMP3_API void * drmp3_malloc ( size_t sz , const drmp3_allocation_callbacks * p
 **Call shape [`drmp3_malloc`](../audio.lm2#L2635):**
 
 ```lm2
-audio\dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_malloc(input_sz input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5150) · [LMX adapter: audio.lm2:2626](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2626)
@@ -617,7 +617,7 @@ DRMP3_API float * drmp3_open_and_read_pcm_frames_f32 ( drmp3_read_proc onRead , 
 **Call shape [`drmp3_open_and_read_pcm_frames_f32`](../audio.lm2#L2362):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_and_read_pcm_frames_f32(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 <details>
@@ -662,7 +662,7 @@ DRMP3_API drmp3_int16 * drmp3_open_and_read_pcm_frames_s16 ( drmp3_read_proc onR
 **Call shape [`drmp3_open_and_read_pcm_frames_s16`](../audio.lm2#L2339):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_and_read_pcm_frames_s16(input_onRead input_onSeek input_onTell input_pUserData input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5096) · [LMX adapter: audio.lm2:2321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2321)
@@ -695,7 +695,7 @@ DRMP3_API float * drmp3_open_file_and_read_pcm_frames_f32 ( const char * filePat
 **Call shape [`drmp3_open_file_and_read_pcm_frames_f32`](../audio.lm2#L2265):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_f32(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5129) · [LMX adapter: audio.lm2:2253](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2253)
@@ -728,7 +728,7 @@ DRMP3_API drmp3_int16 * drmp3_open_file_and_read_pcm_frames_s16 ( const char * f
 **Call shape [`drmp3_open_file_and_read_pcm_frames_s16`](../audio.lm2#L2249):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_file_and_read_pcm_frames_s16(input_filePath input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5139) · [LMX adapter: audio.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2237)
@@ -762,7 +762,7 @@ DRMP3_API float * drmp3_open_memory_and_read_pcm_frames_f32 ( const void * pData
 **Call shape [`drmp3_open_memory_and_read_pcm_frames_f32`](../audio.lm2#L2316):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_f32(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5107) · [LMX adapter: audio.lm2:2302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2302)
@@ -796,7 +796,7 @@ DRMP3_API drmp3_int16 * drmp3_open_memory_and_read_pcm_frames_s16 ( const void *
 **Call shape [`drmp3_open_memory_and_read_pcm_frames_s16`](../audio.lm2#L2298):**
 
 ```lm2
-audio\dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
+audio.dr_mp3\drmp3_open_memory_and_read_pcm_frames_s16(input_pData input_dataSize input_pConfig input_pTotalFrameCount input_pAllocationCallbacks)
 ```
 
 **Implementation in header:** [dr_mp3.h:5117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-5117) · [LMX adapter: audio.lm2:2284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2284)
@@ -830,7 +830,7 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_f32 ( drmp3 * pMP3 , drmp3_uint64 f
 **Call shape [`drmp3_read_pcm_frames_f32`](../audio.lm2#L2569):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
+audio.dr_mp3\drmp3_read_pcm_frames_f32(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -871,7 +871,7 @@ DRMP3_API drmp3_uint64 drmp3_read_pcm_frames_s16 ( drmp3 * pMP3 , drmp3_uint64 f
 **Call shape [`drmp3_read_pcm_frames_s16`](../audio.lm2#L2553):**
 
 ```lm2
-audio\dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
+audio.dr_mp3\drmp3_read_pcm_frames_s16(input_pMP3 input_framesToRead input_pBufferOut)
 ```
 
 <details>
@@ -911,7 +911,7 @@ DRMP3_API drmp3_bool32 drmp3_seek_to_pcm_frame ( drmp3 * pMP3 , drmp3_uint64 fra
 **Call shape [`drmp3_seek_to_pcm_frame`](../audio.lm2#L2537):**
 
 ```lm2
-audio\dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
+audio.dr_mp3\drmp3_seek_to_pcm_frame(input_pMP3 input_frameIndex)
 ```
 
 <details>
@@ -948,7 +948,7 @@ DRMP3_API void drmp3_uninit ( drmp3 * pMP3 )
 **Call shape [`drmp3_uninit`](../audio.lm2#L2673):**
 
 ```lm2
-audio\dr_mp3\drmp3_uninit(input_pMP3)
+audio.dr_mp3\drmp3_uninit(input_pMP3)
 ```
 
 **Implementation in header:** [dr_mp3.h:4248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-4248) · [LMX adapter: audio.lm2:2668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2668)
@@ -980,7 +980,7 @@ DRMP3_API void drmp3_version ( drmp3_uint32 * pMajor , drmp3_uint32 * pMinor , d
 **Call shape [`drmp3_version`](../audio.lm2#L2685):**
 
 ```lm2
-audio\dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
+audio.dr_mp3\drmp3_version(input_pMajor input_pMinor input_pRevision)
 ```
 
 **Implementation in header:** [dr_mp3.h:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-604) · [LMX adapter: audio.lm2:2678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2678)
@@ -1008,7 +1008,7 @@ DRMP3_API const char * drmp3_version_string ( void )
 **Call shape [`drmp3_version_string`](../audio.lm2#L2644):**
 
 ```lm2
-audio\dr_mp3\drmp3_version_string()
+audio.dr_mp3\drmp3_version_string()
 ```
 
 **Implementation in header:** [dr_mp3.h:619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-619) · [LMX adapter: audio.lm2:2639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2639)
@@ -1044,7 +1044,7 @@ DRMP3_API int drmp3dec_decode_frame ( drmp3dec * dec , const drmp3_uint8 * mp3 ,
 **Call shape [`drmp3dec_decode_frame`](../audio.lm2#L2621):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
+audio.dr_mp3\drmp3dec_decode_frame(input_dec input_mp3 input_mp3_bytes input_pcm input_info)
 ```
 
 **Implementation in header:** [dr_mp3.h:2342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2342) · [LMX adapter: audio.lm2:2606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2606)
@@ -1076,7 +1076,7 @@ DRMP3_API void drmp3dec_f32_to_s16 ( const float * in , drmp3_int16 * out , size
 **Call shape [`drmp3dec_f32_to_s16`](../audio.lm2#L2279):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
+audio.dr_mp3\drmp3dec_f32_to_s16(input_in input_out input_num_samples)
 ```
 
 **Implementation in header:** [dr_mp3.h:2440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2440) · [LMX adapter: audio.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2270)
@@ -1099,7 +1099,7 @@ MoreSystemsMp3PcmQuantize:
     run:
         samples :[]float [-1.0, -0.5, 0.0, 0.5, 1.0]
         pcm :[5]short
-        audio\dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
+        audio.dr_mp3\drmp3dec_f32_to_s16(@samples[0] @pcm[0] 5)
         Standard\assert(pcm[0] = -32768 && pcm[1] = -16384 && pcm[2] = 0)
         Standard\assert(pcm[3] = 16384 && pcm[4] = 32767)
         Standard\puts("PCM16 = -32768, -16384, 0, 16384, 32767")
@@ -1131,7 +1131,7 @@ DRMP3_API void drmp3dec_init ( drmp3dec * dec )
 **Call shape [`drmp3dec_init`](../audio.lm2#L2695):**
 
 ```lm2
-audio\dr_mp3\drmp3dec_init(input_dec)
+audio.dr_mp3\drmp3dec_init(input_dec)
 ```
 
 **Implementation in header:** [dr_mp3.h:2337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdr_libs%2Fdr_mp3.h&lang=en#line-2337) · [LMX adapter: audio.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-2690)

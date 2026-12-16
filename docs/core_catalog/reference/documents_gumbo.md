@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_gumbo.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L67821).
+Адаптеры: [document.markup](../bindings/document.lm2#L67821).
 
 Версия: `v0.10.1`.
 Записей: **14**; кандидатов вызова: **12**; scalar prototypes: **0**.
 
-Пакеты: `document\markup`.
+Пакеты: `document.markup`.
 CMake: `LMX::gumbo`.
 
 | Категория | Записи |

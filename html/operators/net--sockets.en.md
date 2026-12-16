@@ -34,14 +34,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `application_id`, `client_id`, `creation_timestamp`, `expiration_timestamp`, `handshake_timeout` | The connect token holds application/client IDs. Timestamps use Unix seconds; handshake_timeout is the handshake waiting period in seconds. |
 | `address_list`, `address_count`, `client_to_server_key`, `server_to_client_key`, `shared_secret_key`, `user_data`, `token_ptr_out` | Address_list contains address_count server addresses. Directional keys encrypt traffic; shared_secret_key signs the token. User_data carries client data; token_ptr_out must hold CN_CONNECT_TOKEN_SIZE bytes. |
 
-- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786)
+- [`net.socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786)
 
   Accept a new connection request
 
   **Call shape [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786):**
 
   ```lm2
-  net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
+  net.apr\socket_accept(input_new_sock input_sock input_connection_pool)
   ```
 
   <details>
@@ -63,14 +63,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542)
+- [`net.socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542)
 
   Set an OS level accept filter. name and args should have been declared as const char *, as they are in APR 2.0
 
   **Call shape [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542):**
 
   ```lm2
-  net\apr\socket_accept_filter(input_sock input_name input_args)
+  net.apr\socket_accept_filter(input_sock input_name input_args)
   ```
 
   **C implementation:** [sockopt.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-410)
@@ -83,14 +83,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455)
+- [`net.socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455)
 
   Bind the socket to its associated port This may be where we will find out if there is any other process using the selected port.
 
   **Call shape [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455):**
 
   ```lm2
-  net\apr\socket_bind(input_sock input_sa)
+  net.apr\socket_bind(input_sock input_sa)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-136) · [unix/sockets.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-216) · [win32/sockets.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-213)
@@ -103,14 +103,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L848)
+- [`net.socket_close`](../../docs/core_catalog/bindings/net.lm2#L848)
 
   Close a socket.
 
   **Call shape [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L848):**
 
   ```lm2
-  net\apr\socket_close(input_thesocket)
+  net.apr\socket_close(input_thesocket)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-130) · [unix/sockets.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-211) · [win32/sockets.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-207)
@@ -123,14 +123,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462)
+- [`net.socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462)
 
   Issue a connection request to a socket either on the same machine or a different one.
 
   **Call shape [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462):**
 
   ```lm2
-  net\apr\socket_connect(input_sock input_sa)
+  net.apr\socket_connect(input_sock input_sa)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-194) · [unix/sockets.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-388) · [win32/sockets.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-376)
@@ -143,14 +143,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L770)
+- [`net.socket_create`](../../docs/core_catalog/bindings/net.lm2#L770)
 
   Create a socket.
 
   **Call shape [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L770):**
 
   ```lm2
-  net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
+  net.apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
   ```
 
   <details>
@@ -172,14 +172,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288)
+- [`net.socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288)
 
   Listen to a bound socket for connections.
 
   **Call shape [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288):**
 
   ```lm2
-  net\apr\socket_listen(input_sock input_backlog)
+  net.apr\socket_listen(input_sock input_backlog)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-153) · [unix/sockets.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-239) · [win32/sockets.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-230)
@@ -192,14 +192,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359)
+- [`net.socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359)
 
   Shutdown either reading, writing, or both sides of a socket. This does not actually close the socket descriptor, it just controls which calls are still valid on the socket.
 
   **Call shape [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359):**
 
   ```lm2
-  net\apr\socket_shutdown(input_thesocket input_how)
+  net.apr\socket_shutdown(input_thesocket input_how)
   ```
 
   <details>
@@ -219,14 +219,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056)
+- [`net.cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056)
 
   Generates a connect token, useable by clients to authenticate and securely connect to a server. You can use this function whenever a validated client wants to join your game servers.
 
   **Call shape [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056):**
 
   ```lm2
-  net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
+  net.cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
   ```
 
   <details>
@@ -256,12 +256,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095)
+- [`net.dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095)
 
   **Call shape [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095):**
 
   ```lm2
-  net\dyad\dyad_close(input_stream)
+  net.dyad\dyad_close(input_stream)
   ```
 
   **C implementation:** [dyad.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-922)
@@ -274,12 +274,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871)
+- [`net.dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871)
 
   **Call shape [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871):**
 
   ```lm2
-  net\dyad\dyad_connect(input_stream input_host input_port)
+  net.dyad\dyad_connect(input_stream input_host input_port)
   ```
 
   **C implementation:** [dyad.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1010)
@@ -292,7 +292,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962)
+- [`net.dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962)
 
   **Upstream usage excerpt:**
 
@@ -317,7 +317,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962):**
 
   ```lm2
-  net\dyad\dyad_listen(input_stream input_port)
+  net.dyad\dyad_listen(input_stream input_port)
   ```
 
   **C implementation:** [dyad.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1005)
@@ -330,12 +330,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887)
+- [`net.dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887)
 
   **Call shape [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887):**
 
   ```lm2
-  net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
+  net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
   ```
 
   **C implementation:** [dyad.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-951)
@@ -348,7 +348,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020)
+- [`net.dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020)
 
   **Upstream usage excerpt:**
 
@@ -373,7 +373,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020):**
 
   ```lm2
-  net\dyad\dyad_newStream()
+  net.dyad\dyad_newStream()
   ```
 
   **C implementation:** [dyad.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-870)
@@ -386,12 +386,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939)
+- [`net.dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939)
 
   **Call shape [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939):**
 
   ```lm2
-  net\dyad\dyad_removeAllListeners(input_stream input_event)
+  net.dyad\dyad_removeAllListeners(input_stream input_event)
   ```
 
   **C implementation:** [dyad.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-908)
@@ -404,12 +404,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987)
+- [`net.dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987)
 
   **Call shape [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987):**
 
   ```lm2
-  net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
+  net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
   ```
 
   **C implementation:** [dyad.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-895)
@@ -422,12 +422,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032)
+- [`net.dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032)
 
   **Call shape [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032):**
 
   ```lm2
-  net\dyad\dyad_shutdown()
+  net.dyad\dyad_shutdown()
   ```
 
   **C implementation:** [dyad.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-812)
@@ -440,12 +440,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539)
+- [`net.enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539)
 
   **Call shape [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539):**
 
   ```lm2
-  net\enet\enet_socket_accept(input_arg1 input_arg2)
+  net.enet\enet_socket_accept(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-404) · [win32.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-287)
@@ -458,12 +458,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594)
+- [`net.enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594)
 
   **Call shape [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594):**
 
   ```lm2
-  net\enet\enet_socket_bind(input_arg1 input_arg2)
+  net.enet\enet_socket_bind(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-248) · [win32.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-143)
@@ -476,12 +476,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600)
+- [`net.enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600)
 
   **Call shape [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600):**
 
   ```lm2
-  net\enet\enet_socket_connect(input_arg1 input_arg2)
+  net.enet\enet_socket_connect(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-385) · [win32.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-268)
@@ -494,12 +494,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421)
+- [`net.enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421)
 
   **Call shape [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421):**
 
   ```lm2
-  net\enet\enet_socket_create(input_arg1)
+  net.enet\enet_socket_create(input_arg1)
   ```
 
   **C implementation — source variants:** [unix.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-294) · [win32.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-189)
@@ -512,12 +512,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527)
+- [`net.enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527)
 
   **Call shape [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527):**
 
   ```lm2
-  net\enet\enet_socket_listen(input_arg1 input_arg2)
+  net.enet\enet_socket_listen(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-288) · [win32.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-183)
@@ -530,12 +530,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515)
+- [`net.enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515)
 
   **Call shape [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515):**
 
   ```lm2
-  net\enet\enet_socket_shutdown(input_arg1 input_arg2)
+  net.enet\enet_socket_shutdown(input_arg1 input_arg2)
   ```
 
   **C implementation — source variants:** [unix.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-427) · [win32.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-310)
@@ -548,12 +548,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457)
+- [`net.lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457)
 
   **Call shape [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457):**
 
   ```lm2
-  net\lwip\lwip_accept(input_s input_addr input_addrlen)
+  net.lwip\lwip_accept(input_s input_addr input_addrlen)
   ```
 
   Source: [sockets.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-595) · [LMX adapter: net.lm2:19448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19448)
@@ -564,12 +564,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404)
+- [`net.lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404)
 
   **Call shape [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404):**
 
   ```lm2
-  net\lwip\lwip_bind(input_s input_name input_namelen)
+  net.lwip\lwip_bind(input_s input_name input_namelen)
   ```
 
   Source: [sockets.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-596) · [LMX adapter: net.lm2:19395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
@@ -580,12 +580,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798)
+- [`net.lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798)
 
   **Call shape [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798):**
 
   ```lm2
-  net\lwip\lwip_close(input_s)
+  net.lwip\lwip_close(input_s)
   ```
 
   Source: [sockets.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-602) · [LMX adapter: net.lm2:18793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18793)
@@ -596,12 +596,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411)
+- [`net.lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411)
 
   **Call shape [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411):**
 
   ```lm2
-  net\lwip\lwip_connect(input_s input_name input_namelen)
+  net.lwip\lwip_connect(input_s input_name input_namelen)
   ```
 
   Source: [sockets.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-603) · [LMX adapter: net.lm2:19395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19395)
@@ -612,12 +612,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808)
+- [`net.lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808)
 
   **Call shape [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808):**
 
   ```lm2
-  net\lwip\lwip_listen(input_s input_backlog)
+  net.lwip\lwip_listen(input_s input_backlog)
   ```
 
   Source: [sockets.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-604) · [LMX adapter: net.lm2:18802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18802)
@@ -628,12 +628,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829)
+- [`net.lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829)
 
   **Call shape [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829):**
 
   ```lm2
-  net\lwip\lwip_shutdown(input_s input_how)
+  net.lwip\lwip_shutdown(input_s input_how)
   ```
 
   Source: [sockets.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-597) · [LMX adapter: net.lm2:18823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18823)
@@ -644,12 +644,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789)
+- [`net.lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789)
 
   **Call shape [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789):**
 
   ```lm2
-  net\lwip\lwip_socket(input_domain input_type input_protocol)
+  net.lwip\lwip_socket(input_domain input_type input_protocol)
   ```
 
   Source: [sockets.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-615) · [LMX adapter: net.lm2:18782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18782)
@@ -660,12 +660,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459)
+- [`net.netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459)
 
   **Call shape [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459):**
 
   ```lm2
-  net\lwip\netconn_accept(input_conn input_new_conn)
+  net.lwip\netconn_accept(input_conn input_new_conn)
   ```
 
   Source: [api.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-331) · [LMX adapter: net.lm2:20452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452) · [api.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-333) · [LMX adapter: net.lm2:20452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20452)
@@ -676,12 +676,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374)
+- [`net.netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374)
 
   **Call shape [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374):**
 
   ```lm2
-  net\lwip\netconn_bind(input_conn input_addr input_port)
+  net.lwip\netconn_bind(input_conn input_addr input_port)
   ```
 
   Source: [api.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-323) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365) · [api.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-326) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
@@ -692,12 +692,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net.netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568)
 
   **Call shape [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568):**
 
   ```lm2
-  net\lwip\netconn_bind_if(input_conn input_if_idx)
+  net.lwip\netconn_bind_if(input_conn input_if_idx)
   ```
 
   Source: [api.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-327) · [LMX adapter: net.lm2:20561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20561)
@@ -708,12 +708,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710)
+- [`net.netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710)
 
   **Call shape [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710):**
 
   ```lm2
-  net\lwip\netconn_close(input_conn)
+  net.lwip\netconn_close(input_conn)
   ```
 
   Source: [api.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-350) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -724,12 +724,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381)
+- [`net.netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381)
 
   **Call shape [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381):**
 
   ```lm2
-  net\lwip\netconn_connect(input_conn input_addr input_port)
+  net.lwip\netconn_connect(input_conn input_addr input_port)
   ```
 
   Source: [api.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-328) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20365)
@@ -740,12 +740,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715)
+- [`net.netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715)
 
   **Call shape [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715):**
 
   ```lm2
-  net\lwip\netconn_delete(input_conn)
+  net.lwip\netconn_delete(input_conn)
   ```
 
   Source: [api.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-315) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -756,12 +756,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720)
+- [`net.netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720)
 
   **Call shape [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720):**
 
   ```lm2
-  net\lwip\netconn_disconnect(input_conn)
+  net.lwip\netconn_disconnect(input_conn)
   ```
 
   Source: [api.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-329) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -772,12 +772,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557)
+- [`net.netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557)
 
   **Call shape [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557):**
 
   ```lm2
-  net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
+  net.lwip\netconn_listen_with_backlog(input_conn input_backlog)
   ```
 
   Source: [api.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-330) · [LMX adapter: net.lm2:20550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20550)
@@ -788,12 +788,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170)
+- [`net.netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170)
 
   **Call shape [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170):**
 
   ```lm2
-  net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
+  net.lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
   ```
 
   Source: [api.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-307) · [LMX adapter: net.lm2:19161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161) · [api.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-312) · [LMX adapter: net.lm2:19161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19161)
@@ -804,12 +804,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730)
+- [`net.netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730)
 
   **Call shape [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730):**
 
   ```lm2
-  net\lwip\netconn_prepare_delete(input_conn)
+  net.lwip\netconn_prepare_delete(input_conn)
   ```
 
   Source: [api.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-314) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -820,12 +820,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581)
+- [`net.netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581)
 
   **Call shape [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581):**
 
   ```lm2
-  net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
+  net.lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   Source: [api.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-351) · [LMX adapter: net.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20573)
@@ -836,7 +836,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080)
+- [`net.raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080)
 
   **Result:** lwIP error code.
   - ERR_OK. Successful. No error occurred.
@@ -846,7 +846,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080):**
 
   ```lm2
-  net\lwip\raw_bind(input_pcb input_ipaddr)
+  net.lwip\raw_bind(input_pcb input_ipaddr)
   ```
 
   <details>
@@ -866,14 +866,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087)
+- [`net.raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087)
 
   **Result:** lwIP error code
 
   **Call shape [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087):**
 
   ```lm2
-  net\lwip\raw_connect(input_pcb input_ipaddr)
+  net.lwip\raw_connect(input_pcb input_ipaddr)
   ```
 
   <details>
@@ -893,12 +893,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068)
+- [`net.raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068)
 
   **Call shape [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068):**
 
   ```lm2
-  net\lwip\raw_disconnect(input_pcb)
+  net.lwip\raw_disconnect(input_pcb)
   ```
 
   **C implementation:** [raw.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-304)
@@ -911,14 +911,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417)
+- [`net.raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417)
 
   The following functions is the application layer interface to the RAW code.
 
   **Call shape [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417):**
 
   ```lm2
-  net\lwip\raw_new(input_proto)
+  net.lwip\raw_new(input_proto)
   ```
 
   <details>
@@ -938,12 +938,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074)
+- [`net.raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074)
 
   **Call shape [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074):**
 
   ```lm2
-  net\lwip\raw_remove(input_pcb)
+  net.lwip\raw_remove(input_pcb)
   ```
 
   <details>
@@ -963,7 +963,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379)
+- [`net.sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379)
 
   Opens a serial device for communication.
 
@@ -972,7 +972,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379):**
 
   ```lm2
-  net\lwip\sio_open(input_devnum)
+  net.lwip\sio_open(input_devnum)
   ```
 
   <a id="worked-capi_66b15e08bfe085c8"></a>
@@ -982,10 +982,10 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   ```lm2
   ReadSioOpen:
-      devnum :net\lwip\u8_t
-      return: net\lwip\sio_fd_t
+      devnum :net.lwip\u8_t
+      return: net.lwip\sio_fd_t
       run:
-          return: net\lwip\sio_open(devnum)
+          return: net.lwip\sio_open(devnum)
   ```
 
   Calling `run` yields a `sio_fd_t` value that another method of the same input type can receive.
@@ -1013,14 +1013,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 | `callback`, `udata`, `func`, `data`, `key`, `cleanup`, `event` | Dyad registers an event callback with udata and panic handler func. APR data_set associates data with key and cleanup; data_get returns the stored pointer through data. |
 | `address`, `buffers`, `bufferCount`, `name`, `namelen` | ENet receive fills bufferCount spans in buffers and sender address address. Getpeername/getsockname writes name; namelen supplies capacity and receives the address size. |
 
-- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572)
+- [`net.socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572)
 
   Query the specified socket if at the OOB/Urgent data mark
 
   **Call shape [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572):**
 
   ```lm2
-  net\apr\socket_atmark(input_sock input_atmark)
+  net.apr\socket_atmark(input_sock input_atmark)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-118) · [unix/sockopt.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-373) · [win32/sockopt.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-276)
@@ -1033,14 +1033,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680)
+- [`net.socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680)
 
   Return the data associated with the current socket
 
   **Call shape [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680):**
 
   ```lm2
-  net\apr\socket_data_get(input_data input_key input_sock)
+  net.apr\socket_data_get(input_data input_key input_sock)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-217) · [unix/sockets.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-472) · [win32/sockets.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-449)
@@ -1053,14 +1053,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391)
+- [`net.socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391)
 
   Set the data associated with the current socket.
 
   **Call shape [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391):**
 
   ```lm2
-  net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
+  net.apr\socket_data_set(input_sock input_data input_key input_cleanup)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-237) · [unix/sockets.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-489) · [win32/sockets.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-467)
@@ -1073,14 +1073,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328)
+- [`net.socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328)
 
   Query socket options for the specified socket
 
   **Call shape [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328):**
 
   ```lm2
-  net\apr\socket_opt_get(input_sock input_opt input_on)
+  net.apr\socket_opt_get(input_sock input_opt input_on)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-107) · [unix/sockopt.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-362) · [win32/sockopt.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-256)
@@ -1093,14 +1093,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308)
+- [`net.socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308)
 
   Setup socket options for the specified socket
 
   **Call shape [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308):**
 
   ```lm2
-  net\apr\socket_opt_set(input_sock input_opt input_on)
+  net.apr\socket_opt_set(input_sock input_opt input_on)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-40) · [unix/sockopt.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-113) · [win32/sockopt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-99)
@@ -1113,14 +1113,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601)
+- [`net.socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601)
 
   Return the protocol of the socket.
 
   **Call shape [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601):**
 
   ```lm2
-  net\apr\socket_protocol_get(input_sock input_protocol)
+  net.apr\socket_protocol_get(input_sock input_protocol)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-76) · [unix/sockets.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-110) · [win32/sockets.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-86)
@@ -1133,14 +1133,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429)
+- [`net.socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429)
 
   Query socket timeout for the specified socket
 
   **Call shape [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429):**
 
   ```lm2
-  net\apr\socket_timeout_get(input_sock input_t)
+  net.apr\socket_timeout_get(input_sock input_t)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-99) · [unix/sockopt.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-355) · [win32/sockopt.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-249)
@@ -1153,14 +1153,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343)
+- [`net.socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343)
 
   Setup socket timeout for the specified socket
 
   **Call shape [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343):**
 
   ```lm2
-  net\apr\socket_timeout_set(input_sock input_t)
+  net.apr\socket_timeout_set(input_sock input_t)
   ```
 
   **C implementation — source variants:** [os2/sockopt.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=en#line-32) · [unix/sockopt.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=en#line-75) · [win32/sockopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=en#line-53)
@@ -1173,14 +1173,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613)
+- [`net.socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613)
 
   Return the type of the socket.
 
   **Call shape [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613):**
 
   ```lm2
-  net\apr\socket_type_get(input_sock input_type)
+  net.apr\socket_type_get(input_sock input_type)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-211) · [unix/sockets.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-466) · [win32/sockets.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-443)
@@ -1193,7 +1193,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978)
+- [`net.dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978)
 
   **Upstream usage excerpt:**
 
@@ -1218,7 +1218,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978):**
 
   ```lm2
-  net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
+  net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
   ```
 
   **C implementation:** [dyad.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-884)
@@ -1231,12 +1231,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856)
+- [`net.dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856)
 
   **Call shape [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856):**
 
   ```lm2
-  net\dyad\dyad_atPanic(input_func)
+  net.dyad\dyad_atPanic(input_func)
   ```
 
   **C implementation:** [dyad.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-859)
@@ -1249,7 +1249,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101)
+- [`net.dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101)
 
   **Upstream usage excerpt:**
 
@@ -1274,7 +1274,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101):**
 
   ```lm2
-  net\dyad\dyad_end(input_stream)
+  net.dyad\dyad_end(input_stream)
   ```
 
   **C implementation:** [dyad.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-941)
@@ -1287,12 +1287,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068)
+- [`net.dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068)
 
   **Call shape [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068):**
 
   ```lm2
-  net\dyad\dyad_getBytesReceived(input_stream)
+  net.dyad\dyad_getBytesReceived(input_stream)
   ```
 
   **C implementation:** [dyad.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1149)
@@ -1305,12 +1305,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074)
+- [`net.dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074)
 
   **Call shape [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074):**
 
   ```lm2
-  net\dyad\dyad_getBytesSent(input_stream)
+  net.dyad\dyad_getBytesSent(input_stream)
   ```
 
   **C implementation:** [dyad.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1144)
@@ -1323,7 +1323,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080)
+- [`net.dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080)
 
   **Upstream usage excerpt:**
 
@@ -1348,7 +1348,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080):**
 
   ```lm2
-  net\dyad\dyad_getPort(input_stream)
+  net.dyad\dyad_getPort(input_stream)
   ```
 
   **C implementation:** [dyad.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1139)
@@ -1361,12 +1361,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058)
+- [`net.dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058)
 
   **Call shape [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058):**
 
   ```lm2
-  net\dyad\dyad_getSocket(input_stream)
+  net.dyad\dyad_getSocket(input_stream)
   ```
 
   **C implementation:** [dyad.c:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1154)
@@ -1379,12 +1379,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086)
+- [`net.dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086)
 
   **Call shape [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086):**
 
   ```lm2
-  net\dyad\dyad_getState(input_stream)
+  net.dyad\dyad_getState(input_stream)
   ```
 
   **C implementation:** [dyad.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1129)
@@ -1397,7 +1397,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012)
+- [`net.dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012)
 
   **Upstream usage excerpt:**
 
@@ -1420,7 +1420,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012):**
 
   ```lm2
-  net\dyad\dyad_getStreamCount()
+  net.dyad\dyad_getStreamCount()
   ```
 
   **C implementation:** [dyad.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-844)
@@ -1433,12 +1433,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004)
+- [`net.dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004)
 
   **Call shape [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004):**
 
   ```lm2
-  net\dyad\dyad_getTime()
+  net.dyad\dyad_getTime()
   ```
 
   <a id="worked-capi_afb91618be6565a4"></a>
@@ -1447,7 +1447,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   Measure how far the result of `dyad_getTime` lies from `reference`.
 
   ```lm2
-  double: observed := net\dyad\dyad_getTime(), difference := observed - reference
+  double: observed := net.dyad\dyad_getTime(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -1462,12 +1462,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996)
+- [`net.dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996)
 
   **Call shape [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996):**
 
   ```lm2
-  net\dyad\dyad_getVersion()
+  net.dyad\dyad_getVersion()
   ```
 
   **C implementation:** [dyad.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-826)
@@ -1480,7 +1480,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027)
+- [`net.dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027)
 
   **Upstream usage excerpt:**
 
@@ -1505,7 +1505,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027):**
 
   ```lm2
-  net\dyad\dyad_init()
+  net.dyad\dyad_init()
   ```
 
   **C implementation:** [dyad.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-798)
@@ -1532,18 +1532,18 @@ Options control timeouts, buffer sizes and how a connection is serviced.
       return: int
       run:
           destroyed :int 0
-          net\dyad\dyad_init()
-          net\dyad\dyad_setUpdateTimeout(0)
-          @net\dyad\dyad_Stream:
-              first := net\dyad\dyad_newStream()
-              second := net\dyad\dyad_newStream()
-          Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
-          net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_update()
-          Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
-          net\dyad\dyad_shutdown()
+          net.dyad\dyad_init()
+          net.dyad\dyad_setUpdateTimeout(0)
+          @net.dyad\dyad_Stream:
+              first := net.dyad\dyad_newStream()
+              second := net.dyad\dyad_newStream()
+          Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
+          net.dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_update()
+          Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+          net.dyad\dyad_shutdown()
           Standard\puts("Dyad: 2 streams released, 1 listener called")
           return: 0
   ```
@@ -1552,12 +1552,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.lm3&lang=en&ref=main#line-1)
 
-- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950)
+- [`net.dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950)
 
   **Call shape [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950):**
 
   ```lm2
-  net\dyad\dyad_setNoDelay(input_stream input_opt)
+  net.dyad\dyad_setNoDelay(input_stream input_opt)
   ```
 
   **C implementation:** [dyad.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1123)
@@ -1570,12 +1570,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841)
+- [`net.dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841)
 
   **Call shape [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841):**
 
   ```lm2
-  net\dyad\dyad_setTickInterval(input_seconds)
+  net.dyad\dyad_setTickInterval(input_seconds)
   ```
 
   **C implementation:** [dyad.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-849)
@@ -1588,12 +1588,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927)
+- [`net.dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927)
 
   **Call shape [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927):**
 
   ```lm2
-  net\dyad\dyad_setTimeout(input_stream input_seconds)
+  net.dyad\dyad_setTimeout(input_stream input_seconds)
   ```
 
   **C implementation:** [dyad.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1118)
@@ -1606,12 +1606,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846)
+- [`net.dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846)
 
   **Call shape [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846):**
 
   ```lm2
-  net\dyad\dyad_setUpdateTimeout(input_seconds)
+  net.dyad\dyad_setUpdateTimeout(input_seconds)
   ```
 
   **C implementation:** [dyad.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-854)
@@ -1624,7 +1624,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037)
+- [`net.dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037)
 
   **Upstream usage excerpt:**
 
@@ -1646,7 +1646,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037):**
 
   ```lm2
-  net\dyad\dyad_update()
+  net.dyad\dyad_update()
   ```
 
   **C implementation:** [dyad.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-677)
@@ -1659,12 +1659,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430)
+- [`net.enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430)
 
   **Call shape [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430):**
 
   ```lm2
-  net\enet\enet_socket_destroy(input_arg1)
+  net.enet\enet_socket_destroy(input_arg1)
   ```
 
   **C implementation — source variants:** [unix.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-433) · [win32.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-316)
@@ -1677,12 +1677,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503)
+- [`net.enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503)
 
   **Call shape [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503):**
 
   ```lm2
-  net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation — source variants:** [unix.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-362) · [win32.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-246)
@@ -1695,12 +1695,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567)
+- [`net.enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567)
 
   **Call shape [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567):**
 
   ```lm2
-  net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation — source variants:** [unix.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-480) · [win32.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-360)
@@ -1713,12 +1713,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489)
+- [`net.enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489)
 
   **Call shape [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489):**
 
   ```lm2
-  net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation — source variants:** [unix.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-300) · [win32.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-195)
@@ -1731,12 +1731,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631)
+- [`net.enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631)
 
   **Call shape [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631):**
 
   ```lm2
-  net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation — source variants:** [unix.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-536) · [win32.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-416)
@@ -1749,12 +1749,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582)
+- [`net.enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582)
 
   **Call shape [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582):**
 
   ```lm2
-  net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation — source variants:** [unix.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-525) · [win32.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-405)
@@ -1767,7 +1767,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\fcntl`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8008d92d81012e1e)
+- [`net.fcntl`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8008d92d81012e1e)
 
   This helps code parsers/code completion by not having the COMPAT functions as defines
 
@@ -1781,12 +1781,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819)
+- [`net.lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819)
 
   **Call shape [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819):**
 
   ```lm2
-  net\lwip\lwip_fcntl(input_s input_cmd input_val)
+  net.lwip\lwip_fcntl(input_s input_cmd input_val)
   ```
 
   Source: [sockets.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-626) · [LMX adapter: net.lm2:18812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18812)
@@ -1797,12 +1797,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470)
+- [`net.lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470)
 
   **Call shape [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470):**
 
   ```lm2
-  net\lwip\lwip_getpeername(input_s input_name input_namelen)
+  net.lwip\lwip_getpeername(input_s input_name input_namelen)
   ```
 
   Source: [sockets.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-598) · [LMX adapter: net.lm2:19461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
@@ -1813,12 +1813,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477)
+- [`net.lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477)
 
   **Call shape [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477):**
 
   ```lm2
-  net\lwip\lwip_getsockname(input_s input_name input_namelen)
+  net.lwip\lwip_getsockname(input_s input_name input_namelen)
   ```
 
   Source: [sockets.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-599) · [LMX adapter: net.lm2:19461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19461)
@@ -1829,12 +1829,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284)
+- [`net.lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284)
 
   **Call shape [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284):**
 
   ```lm2
-  net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
+  net.lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Source: [sockets.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-600) · [LMX adapter: net.lm2:19273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19273)
@@ -1845,12 +1845,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298)
+- [`net.lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298)
 
   **Call shape [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298):**
 
   ```lm2
-  net\lwip\lwip_ioctl(input_s input_cmd input_argp)
+  net.lwip\lwip_ioctl(input_s input_cmd input_argp)
   ```
 
   Source: [sockets.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-625) · [LMX adapter: net.lm2:19289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19289)
@@ -1861,12 +1861,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053)
+- [`net.lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053)
 
   **Call shape [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053):**
 
   ```lm2
-  net\lwip\lwip_poll(input_fds input_nfds input_timeout)
+  net.lwip\lwip_poll(input_fds input_nfds input_timeout)
   ```
 
   Source: [sockets.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-623) · [LMX adapter: net.lm2:22044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22044)
@@ -1877,12 +1877,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427)
+- [`net.lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427)
 
   **Call shape [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427):**
 
   ```lm2
-  net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
+  net.lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
   ```
 
   Source: [sockets.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-619) · [LMX adapter: net.lm2:19416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19416)
@@ -1893,12 +1893,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268)
+- [`net.lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268)
 
   **Call shape [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268):**
 
   ```lm2
-  net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
+  net.lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Source: [sockets.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-601) · [LMX adapter: net.lm2:19257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19257)
@@ -1909,12 +1909,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725)
+- [`net.netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725)
 
   **Call shape [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725):**
 
   ```lm2
-  net\lwip\netconn_err(input_conn)
+  net.lwip\netconn_err(input_conn)
   ```
 
   Source: [api.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-369) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23705)
@@ -1932,10 +1932,10 @@ Read the sent-byte count immediately after `dyad_newStream`, before connecting o
 
 ```lm2
 NewStreamBytes:
-    stream :@net\dyad\dyad_Stream
+    stream :@net.dyad\dyad_Stream
     return: int
     run:
-        return: net\dyad\dyad_getBytesSent(stream)
+        return: net.dyad\dyad_getBytesSent(stream)
 ```
 
 The count is 0. It can serve as the starting point for measuring a later transfer.
@@ -1960,7 +1960,7 @@ Operations transfer the next chunk or report received data; interpret the result
 | `flags`, `apiflags`, `fmt`, `args`, `varargs`, `atreadeof` | Flags/apiflags selects transfer behavior; fmt and its arguments specify formatted text. Atreadeof receives the APR receive-EOF indication. |
 | `recv`, `recv_arg`, `name`, `thread`, `arg`, `stacksize`, `prio` | Raw recv registers a callback with recv_arg. Sys_thread_new creates thread(arg) with name, stack size stacksize, and priority prio. |
 
-- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589)
+- [`net.socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589)
 
   Determine whether the receive part of the socket has been closed by the peer (such that a subsequent call to apr_socket_read would return APR_EOF), if the socket's receive buffer is empty. This function does not block waiting for I/O.
 
@@ -1970,7 +1970,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589):**
 
   ```lm2
-  net\apr\socket_atreadeof(input_sock input_atreadeof)
+  net.apr\socket_atreadeof(input_sock input_atreadeof)
   ```
 
   **C implementation:** [socket_util.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsocket_util.c&lang=en#line-20)
@@ -1983,14 +1983,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528)
+- [`net.socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528)
 
   Read data from a network.
 
   **Call shape [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528):**
 
   ```lm2
-  net\apr\socket_recv(input_sock input_buf input_len)
+  net.apr\socket_recv(input_sock input_buf input_len)
   ```
 
   <details>
@@ -2018,14 +2018,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248)
+- [`net.socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248)
 
   Read data from a socket. On success, the address of the peer from which the data was sent is copied into the `from` parameter, and the len parameter is updated to give the number of bytes written to buf.
 
   **Call shape [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248):**
 
   ```lm2
-  net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
+  net.apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
   ```
 
   **C implementation — source variants:** [beos/sendrecv.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-170) · [sendrecv_udp.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=en#line-66) · [unix/sendrecv.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-146) · [win32/sendrecv.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-171)
@@ -2038,14 +2038,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L374)
+- [`net.socket_send`](../../docs/core_catalog/bindings/net.lm2#L374)
 
   Send data over a network.
 
   **Call shape [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L374):**
 
   ```lm2
-  net\apr\socket_send(input_sock input_buf input_len)
+  net.apr\socket_send(input_sock input_buf input_len)
   ```
 
   <details>
@@ -2073,14 +2073,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416)
+- [`net.socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416)
 
   Send a file from an open file descriptor to a socket, along with optional headers and trailers This functions acts like a blocking write by default. To change this behavior, use apr_socket_timeout_set() or the APR_SO_NONBLOCK socket option. The number of bytes actually sent is stored in the len parameter. The offset parameter is passed by reference for no reason; its value will never be modified by the apr_socket_sendfile() function.
 
   **Call shape [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416):**
 
   ```lm2
-  net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
+  net.apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
   ```
 
   <details>
@@ -2104,12 +2104,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480)
+- [`net.socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480)
 
   **Call shape [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480):**
 
   ```lm2
-  net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
+  net.apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
   ```
 
   **C implementation — source variants:** [beos/sendrecv.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=en#line-135) · [sendrecv_udp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=en#line-26) · [unix/sendrecv.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=en#line-112) · [win32/sendrecv.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=en#line-151)
@@ -2122,14 +2122,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559)
+- [`net.socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559)
 
   Send multiple buffers over a network.
 
   **Call shape [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559):**
 
   ```lm2
-  net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
+  net.apr\socket_sendv(input_sock input_vec input_nvec input_len)
   ```
 
   <details>
@@ -2156,12 +2156,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901)
+- [`net.dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901)
 
   **Call shape [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901):**
 
   ```lm2
-  net\dyad\dyad_vwritef(input_stream input_fmt input_args)
+  net.dyad\dyad_vwritef(input_stream input_fmt input_args)
   ```
 
   **C implementation:** [dyad.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1048)
@@ -2174,7 +2174,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915)
+- [`net.dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915)
 
   **Upstream usage excerpt:**
 
@@ -2199,7 +2199,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915):**
 
   ```lm2
-  net\dyad\dyad_write(input_stream input_data input_size)
+  net.dyad\dyad_write(input_stream input_data input_size)
   ```
 
   **C implementation:** [dyad.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=en#line-1039)
@@ -2212,7 +2212,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\dyad_writef`](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52)
+- [`net.dyad_writef`](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52)
 
   **Call form `dyad_writef`:** variadic arguments require a finite typed specialization
 
@@ -2246,12 +2246,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617)
+- [`net.enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617)
 
   **Call shape [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617):**
 
   ```lm2
-  net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation — source variants:** [unix.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-440) · [win32.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-323)
@@ -2264,12 +2264,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313)
+- [`net.lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313)
 
   **Call shape [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313):**
 
   ```lm2
-  net\lwip\lwip_read(input_s input_mem input_len)
+  net.lwip\lwip_read(input_s input_mem input_len)
   ```
 
   Source: [sockets.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-606) · [LMX adapter: net.lm2:19303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19303)
@@ -2280,12 +2280,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367)
+- [`net.lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367)
 
   **Call shape [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367):**
 
   ```lm2
-  net\lwip\lwip_readv(input_s input_iov input_iovcnt)
+  net.lwip\lwip_readv(input_s input_iov input_iovcnt)
   ```
 
   Source: [sockets.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-607) · [LMX adapter: net.lm2:19358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
@@ -2296,12 +2296,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331)
+- [`net.lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331)
 
   **Call shape [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331):**
 
   ```lm2
-  net\lwip\lwip_recv(input_s input_mem input_len input_flags)
+  net.lwip\lwip_recv(input_s input_mem input_len input_flags)
   ```
 
   Source: [sockets.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-605) · [LMX adapter: net.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19318)
@@ -2312,12 +2312,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353)
+- [`net.lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353)
 
   **Call shape [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353):**
 
   ```lm2
-  net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
+  net.lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
   ```
 
   Source: [sockets.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-608) · [LMX adapter: net.lm2:19336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19336)
@@ -2328,12 +2328,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443)
+- [`net.lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443)
 
   **Call shape [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443):**
 
   ```lm2
-  net\lwip\lwip_recvmsg(input_s input_message input_flags)
+  net.lwip\lwip_recvmsg(input_s input_message input_flags)
   ```
 
   Source: [sockets.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-610) · [LMX adapter: net.lm2:19432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19432)
@@ -2344,12 +2344,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231)
+- [`net.lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231)
 
   **Call shape [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231):**
 
   ```lm2
-  net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
+  net.lwip\lwip_send(input_s input_dataptr input_size input_flags)
   ```
 
   Source: [sockets.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-611) · [LMX adapter: net.lm2:19219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19219)
@@ -2360,12 +2360,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390)
+- [`net.lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390)
 
   **Call shape [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390):**
 
   ```lm2
-  net\lwip\lwip_sendmsg(input_s input_message input_flags)
+  net.lwip\lwip_sendmsg(input_s input_message input_flags)
   ```
 
   Source: [sockets.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-612) · [LMX adapter: net.lm2:19379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19379)
@@ -2376,12 +2376,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252)
+- [`net.lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252)
 
   **Call shape [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252):**
 
   ```lm2
-  net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
+  net.lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
   ```
 
   Source: [sockets.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-613) · [LMX adapter: net.lm2:19236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19236)
@@ -2392,14 +2392,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203)
+- [`net.lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: destroy thread-local semaphore
 
   **Call shape [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203):**
 
   ```lm2
-  net\lwip\lwip_socket_thread_cleanup()
+  net.lwip\lwip_socket_thread_cleanup()
   ```
 
   Source: [sockets.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-549) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -2410,14 +2410,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209)
+- [`net.lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: initialize thread-local semaphore
 
   **Call shape [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209):**
 
   ```lm2
-  net\lwip\lwip_socket_thread_init()
+  net.lwip\lwip_socket_thread_init()
   ```
 
   Source: [sockets.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-548) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -2428,12 +2428,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214)
+- [`net.lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214)
 
   **Call shape [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214):**
 
   ```lm2
-  net\lwip\lwip_write(input_s input_dataptr input_size)
+  net.lwip\lwip_write(input_s input_dataptr input_size)
   ```
 
   Source: [sockets.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-616) · [LMX adapter: net.lm2:19205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19205)
@@ -2444,12 +2444,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374)
+- [`net.lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374)
 
   **Call shape [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374):**
 
   ```lm2
-  net\lwip\lwip_writev(input_s input_iov input_iovcnt)
+  net.lwip\lwip_writev(input_s input_iov input_iovcnt)
   ```
 
   Source: [sockets.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=en#line-617) · [LMX adapter: net.lm2:19358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-19358)
@@ -2460,12 +2460,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426)
+- [`net.netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426)
 
   **Call shape [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426):**
 
   ```lm2
-  net\lwip\netconn_recv(input_conn input_new_buf)
+  net.lwip\netconn_recv(input_conn input_new_buf)
   ```
 
   Source: [api.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-334) · [LMX adapter: net.lm2:20419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20419)
@@ -2476,12 +2476,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498)
+- [`net.netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498)
 
   **Call shape [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498):**
 
   ```lm2
-  net\lwip\netconn_send(input_conn input_buf)
+  net.lwip\netconn_send(input_conn input_buf)
   ```
 
   Source: [api.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-342) · [LMX adapter: net.lm2:20491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20491)
@@ -2492,12 +2492,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514)
+- [`net.netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514)
 
   **Call shape [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514):**
 
   ```lm2
-  net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
+  net.lwip\netconn_sendto(input_conn input_buf input_addr input_port)
   ```
 
   Source: [api.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-340) · [LMX adapter: net.lm2:20503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20503)
@@ -2508,12 +2508,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243)
+- [`net.netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243)
 
   **Call shape [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243):**
 
   ```lm2
-  net\lwip\netconn_thread_cleanup()
+  net.lwip\netconn_thread_cleanup()
   ```
 
   Source: [api.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-422) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -2524,12 +2524,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248)
+- [`net.netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248)
 
   **Call shape [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248):**
 
   ```lm2
-  net\lwip\netconn_thread_init()
+  net.lwip\netconn_thread_init()
   ```
 
   Source: [api.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-421) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23115)
@@ -2540,12 +2540,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345)
+- [`net.netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345)
 
   **Call shape [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345):**
 
   ```lm2
-  net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
+  net.lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
   ```
 
   Source: [api.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-343) · [LMX adapter: net.lm2:20331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20331)
@@ -2556,12 +2556,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533)
+- [`net.netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533)
 
   **Call shape [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533):**
 
   ```lm2
-  net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
+  net.lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
   ```
 
   Source: [api.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=en#line-345) · [LMX adapter: net.lm2:20519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20519)
@@ -2572,12 +2572,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066)
+- [`net.raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066)
 
   **Call shape [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066):**
 
   ```lm2
-  net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
+  net.lwip\raw_recv(input_pcb input_recv input_recv_arg)
   ```
 
   **C implementation:** [raw.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-334)
@@ -2590,12 +2590,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110)
+- [`net.raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110)
 
   **Call shape [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110):**
 
   ```lm2
-  net\lwip\raw_send(input_pcb input_p)
+  net.lwip\raw_send(input_pcb input_p)
   ```
 
   **C implementation:** [raw.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-547)
@@ -2608,12 +2608,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124)
+- [`net.raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124)
 
   **Call shape [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124):**
 
   ```lm2
-  net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
+  net.lwip\raw_sendto(input_pcb input_p input_ipaddr)
   ```
 
   **C implementation:** [raw.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-354)
@@ -2626,12 +2626,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142)
+- [`net.raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142)
 
   **Call shape [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142):**
 
   ```lm2
-  net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
+  net.lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
   ```
 
   **C implementation:** [raw.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=en#line-421)
@@ -2644,7 +2644,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763)
+- [`net.sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763)
 
   Reads from the serial device.
 
@@ -2653,7 +2653,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763):**
 
   ```lm2
-  net\lwip\sio_read(input_fd input_data input_len)
+  net.lwip\sio_read(input_fd input_data input_len)
   ```
 
   <details>
@@ -2674,14 +2674,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304)
+- [`net.sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304)
 
   Aborts a blocking sio_read() call.
 
   **Call shape [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304):**
 
   ```lm2
-  net\lwip\sio_read_abort(input_fd)
+  net.lwip\sio_read_abort(input_fd)
   ```
 
   **C implementation — source variants:** [netif/sio.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=en#line-320) · [win32/sio.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-298)
@@ -2694,14 +2694,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295)
+- [`net.sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295)
 
   Receives a single character from the serial device.
 
   **Call shape [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295):**
 
   ```lm2
-  net\lwip\sio_recv(input_fd)
+  net.lwip\sio_recv(input_fd)
   ```
 
   <a id="worked-capi_979622454bff387d"></a>
@@ -2711,10 +2711,10 @@ Operations transfer the next chunk or report received data; interpret the result
 
   ```lm2
   ReadSioRecv:
-      fd :net\lwip\sio_fd_t
-      return: net\lwip\u8_t
+      fd :net.lwip\sio_fd_t
+      return: net.lwip\u8_t
       run:
-          return: net\lwip\sio_recv(fd)
+          return: net.lwip\sio_recv(fd)
   ```
 
   Calling `run` yields a `u8_t` value that another method of the same input type can receive.
@@ -2736,14 +2736,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004)
+- [`net.sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004)
 
   Sends a single character to the serial device.
 
   **Call shape [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004):**
 
   ```lm2
-  net\lwip\sio_send(input_c input_fd)
+  net.lwip\sio_send(input_c input_fd)
   ```
 
   <details>
@@ -2763,7 +2763,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773)
+- [`net.sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773)
 
   Tries to read from the serial device. Same as sio_read but returns immediately if no data is available and never blocks.
 
@@ -2772,7 +2772,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773):**
 
   ```lm2
-  net\lwip\sio_tryread(input_fd input_data input_len)
+  net.lwip\sio_tryread(input_fd input_data input_len)
   ```
 
   **C implementation:** [sio.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=en#line-259)
@@ -2785,7 +2785,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747)
+- [`net.sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747)
 
   Writes to the serial device.
 
@@ -2794,7 +2794,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747):**
 
   ```lm2
-  net\lwip\sio_write(input_fd input_data input_len)
+  net.lwip\sio_write(input_fd input_data input_len)
   ```
 
   <details>
@@ -2814,12 +2814,12 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930)
+- [`net.sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930)
 
   **Call shape [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930):**
 
   ```lm2
-  net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
+  net.lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-462) · [port/sys_arch.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-191) · [win32/sys_arch.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-448)

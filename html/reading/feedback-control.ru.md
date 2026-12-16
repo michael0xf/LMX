@@ -1,8 +1,6 @@
 <details>
-<summary>Связанные материалы (8)</summary>
+<summary>Связанные материалы (6)</summary>
 
-- [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
-- [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
 - [Исходник C: PID.h:36 (pid: PIDController\_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36)
 - [Исходник C: PID.h:37 (pid: PIDController\_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37)
 - [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)
@@ -92,12 +90,12 @@ pid\limMin := 0
 pid\limMax := 8
 pid\limMinInt := 0
 pid\limMaxInt := 0
-control\PIDController_Init(@pid)
+control.PIDController_Init(@pid)
 ```
 
 Kp=2, период T=1, output ограничен диапазоном 0…8.
 
-Пример и операции: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-9) · [control\\PIDController\_Init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-37).
+Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-9).
 
 <a id="reading-figure-4"></a>
 
@@ -123,12 +121,12 @@ Kp=2, период T=1, output ограничен диапазоном 0…8.
 Используется подготовленный PID; setpoint=25, measurement=20.
 
 ```lmx
-Standard\assert(control\PIDController_Update(@pid 25 20) = 8)
+Standard\assert(control.PIDController_Update(@pid 25 20) = 8)
 ```
 
 Request 2×5=10 ограничивается до 8.
 
-Пример и операции: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-17) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-27).
+Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-17).
 
 <a id="reading-figure-5"></a>
 
@@ -147,12 +145,12 @@ Sampling period — интервал между updates — участвует �
 Тот же controller получает новое measurement 24.
 
 ```lmx
-Standard\assert(control\PIDController_Update(@pid 25 24) = 2)
+Standard\assert(control.PIDController_Update(@pid 25 24) = 2)
 ```
 
 Error 1 даёт output 2, уже без clipping.
 
-Пример и операции: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-18) · [control\\PIDController\_Update](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-27).
+Полный пример: [more\_science\_bounded\_heater\_control.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_bounded_heater_control.lm3&lang=ru#line-18).
 
 <a id="reading-figure-6"></a>
 
@@ -183,10 +181,8 @@ Error 1 даёт output 2, уже без clipping.
 3. CMSIS-DSP: PID state — перевод [Каждый PID controller должен иметь отдельную instance structure…](https://arm-software.github.io/CMSIS-DSP/main/group__PID.html#:~:text=A%20separate%20instance%20structure%20must%20be%20defined%20for%20each%20PID%20Controller.).
 
 <details>
-<summary>Связанные материалы (8)</summary>
+<summary>Связанные материалы (6)</summary>
 
-- [LMX adapter: control.lm2:18](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-18)
-- [LMX adapter: control.lm2:32](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcontrol.lm2&lang=ru#line-32)
 - [Исходник C: PID.h:36 (pid: PIDController\_Init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-36)
 - [Исходник C: PID.h:37 (pid: PIDController\_Update)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpid%2FPID.h&lang=ru#line-37)
 - [DevDocs: Математические функции C: по теме](https://devdocs.io/c/numeric/math)

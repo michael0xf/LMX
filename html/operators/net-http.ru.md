@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\http`.
+Группа: `net.http`.
 
 Парсер HTTP принимает последовательные части сообщения и вызывает callback для найденных элементов. Сначала инициализируют настройки и состояние, затем передают байты в execute; после окончания потока finish проверяет завершённость сообщения.
 
@@ -30,12 +30,12 @@ Execute продвигает разбор, а запросы состояния 
 | `s`, `parser`, `p`, `endp`, `data`, `len` | S/parser хранит состояние разбора. Execute читает len байтов data; internal_execute получает диапазон p…endp с невключённой конечной границей. |
 | `method`, `status` | Код HTTP-метода или status, для которого требуется текстовое имя. |
 
-- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124)
+- [`net.http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124)
 
   **Форма вызова [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
+  net.http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
   **Реализация C:** [llhttp.c:10162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-10162)
@@ -48,14 +48,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
+- [`net.http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
 
   Анализируйте полный или частичный запрос/ответ, вызывая по пути callback пользователя.
 
   **Форма вызова [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154):**
 
   ```lm2
-  net\http\llhttp\llhttp_execute(input_parser input_data input_len)
+  net.http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
   <details>
@@ -96,19 +96,19 @@ Execute продвигает разбор, а запросы состояния 
           []char:
               first := "GET /status HTTP/1.1\r\nHo"
               second := "st: localhost\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-          if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
+          if: net.http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
               return: 1
-          if: net\http\llhttp_get_http_major(@parser) != 1 || net\http\llhttp_get_http_minor(@parser) != 1
+          if: net.http\llhttp_get_http_major(@parser) != 1 || net.http\llhttp_get_http_minor(@parser) != 1
               return: 1
-          if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-request-in-pieces: ok")
           return: 0
@@ -118,12 +118,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.lm3&lang=ru&ref=main#line-1)
 
-- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386)
+- [`net.http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386)
 
   **Форма вызова [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_method(input_parser)
+  net.http\llhttp\llhttp_get_method(input_parser)
   ```
 
   **Реализация C:** [api.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-97)
@@ -136,12 +136,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
+- [`net.http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
 
   **Форма вызова [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_status_code(input_parser)
+  net.http\llhttp\llhttp_get_status_code(input_parser)
   ```
 
   **Реализация C:** [api.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-101)
@@ -168,25 +168,25 @@ Execute продвигает разбор, а запросы состояния 
       return: int
       run:
           message :[]char "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
           size_t:
               count := length(message)
               i := 0
           while: i < count
-              if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
+              if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                   return: 1
               i += 1
-          if: net\http\llhttp_get_status_code(@parser) != 200
+          if: net.http\llhttp_get_status_code(@parser) != 200
               return: 1
           following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
-          if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_status_code(@parser) != 204
+          if: net.http\llhttp_get_status_code(@parser) != 204
               return: 1
-          if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-chunked-response: ok")
           return: 0
@@ -196,14 +196,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.lm3&lang=ru&ref=main#line-1)
 
-- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089)
+- [`net.http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089)
 
   Возвращает текстовое имя method HTTP.
 
   **Форма вызова [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089):**
 
   ```lm2
-  net\http\llhttp\llhttp_method_name(input_method)
+  net.http\llhttp\llhttp_method_name(input_method)
   ```
 
   <a id="worked-capi_ce7f75bb3e5c46ef"></a>
@@ -212,7 +212,7 @@ Execute продвигает разбор, а запросы состояния 
   Сохраним адрес, возвращённый `llhttp_method_name`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\http\llhttp\llhttp_method_name(method)
+  const: address :@char net.http\llhttp\llhttp_method_name(method)
   hasAddress :int (address != 0)
   ```
 
@@ -228,14 +228,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
+- [`net.http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
 
   Возвращает текстовое имя статуса HTTP.
 
   **Форма вызова [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100):**
 
   ```lm2
-  net\http\llhttp\llhttp_status_name(input_status)
+  net.http\llhttp\llhttp_status_name(input_status)
   ```
 
   **Реализация C:** [api.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-227)
@@ -255,14 +255,14 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду заголовка/тела, ноль выключает его.
 
-- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168)
+- [`net.http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168)
 
   Включает/отключает мягкую обработку конфликтующих заголовков `Transfer-Encoding` и `Content-Length` (отключено по умолчанию).
 
   **Форма вызова [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
   <details>
@@ -284,14 +284,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
+- [`net.http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
 
   Включает/выключает свободную обработку необычных символов в значениях заголовков.
 
   **Форма вызова [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
 
   <details>
@@ -316,14 +316,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
+- [`net.http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
 
   Включает/отключает щадящий анализ значения заголовка (отключено по умолчанию).
 
   **Форма вызова [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
   <details>
@@ -345,14 +345,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
+- [`net.http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
 
   Включает/отключает мягкую обработку фрагментов, не разделенных с помощью CRLF.
 
   **Форма вызова [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
 
   <details>
@@ -375,14 +375,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
+- [`net.http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
 
   Включает/отключает мягкую обработку пробелов после размера чанка.
 
   **Форма вызова [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
   <a id="worked-capi_f59ed200d23fba79"></a>
@@ -392,7 +392,7 @@ Execute продвигает разбор, а запросы состояния 
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+      net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
       settingsChanged := 0
   ```
 
@@ -429,12 +429,12 @@ Execute продвигает разбор, а запросы состояния 
 
 `s`, `parser`, `type`, `settings` — S/parser — создаваемое, сбрасываемое или освобождаемое состояние. Type выбирает запросы, ответы либо оба вида сообщений. Settings задаёт callbacks HTTP-событий; settings_init инициализирует этот набор.
 
-- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330)
+- [`net.http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330)
 
   **Форма вызова [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_init(input_s)
+  net.http\llhttp\llhttp__internal_init(input_s)
   ```
 
   **Реализация C:** [llhttp.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=ru#line-1214)
@@ -447,12 +447,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
+- [`net.http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
 
   **Форма вызова [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110):**
 
   ```lm2
-  net\http\llhttp\llhttp_alloc(input_type)
+  net.http\llhttp\llhttp_alloc(input_type)
   ```
 
   **Реализация C:** [api.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-71)
@@ -465,12 +465,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
+- [`net.http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
 
   **Форма вызова [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408):**
 
   ```lm2
-  net\http\llhttp\llhttp_free(input_parser)
+  net.http\llhttp\llhttp_free(input_parser)
   ```
 
   **Реализация C:** [api.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-77)
@@ -483,14 +483,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
+- [`net.http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
 
   Инициализируйте parser с определенным type и пользовательскими настройками.
 
   **Форма вызова [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269):**
 
   ```lm2
-  net\http\llhttp\llhttp_init(input_parser input_type input_settings)
+  net.http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
   <details>
@@ -510,14 +510,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
+- [`net.http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
 
   Сбросьте уже инициализированный parser обратно в начальное состояние, сохранив существующий type parser, настройки callback, пользовательские данные и flag щадящего режима.
 
   **Форма вызова [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423):**
 
   ```lm2
-  net\http\llhttp\llhttp_reset(input_parser)
+  net.http\llhttp\llhttp_reset(input_parser)
   ```
 
   <a id="worked-capi_131c4ec415023bfc"></a>
@@ -527,7 +527,7 @@ Execute продвигает разбор, а запросы состояния 
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_reset(parser)
+      net.http\llhttp\llhttp_reset(parser)
       settingsChanged := 0
   ```
 
@@ -543,14 +543,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
+- [`net.http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
 
   Инициализируйте object настроек
 
   **Форма вызова [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341):**
 
   ```lm2
-  net\http\llhttp\llhttp_settings_init(input_settings)
+  net.http\llhttp\llhttp_settings_init(input_settings)
   ```
 
   **Реализация C:** [api.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-130)
@@ -569,14 +569,14 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` хранит ошибку разбора и её позицию. `err` выбирает текстовое имя кода; `reason` задаёт пояснение ошибки.
 
-- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078)
+- [`net.http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078)
 
   Возвращает текстовое имя error code
 
   **Форма вызова [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078):**
 
   ```lm2
-  net\http\llhttp\llhttp_errno_name(input_err)
+  net.http\llhttp\llhttp_errno_name(input_err)
   ```
 
   **Реализация C:** [api.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-208)
@@ -589,14 +589,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
+- [`net.http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
 
   Возвращает последнюю ошибку возврата
 
   **Форма вызова [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_errno(input_parser)
+  net.http\llhttp\llhttp_get_errno(input_parser)
   ```
 
   <a id="worked-capi_8c3ca10bcbee7957"></a>
@@ -606,10 +606,10 @@ Execute продвигает разбор, а запросы состояния 
 
   ```lm2
   ReadLlhttpGetErrno:
-      const: parser :@net\http\llhttp\llhttp_t
-      return: net\http\llhttp\llhttp_errno_t
+      const: parser :@net.http\llhttp\llhttp_t
+      return: net.http\llhttp\llhttp_errno_t
       run:
-          return: net\http\llhttp\llhttp_get_errno(parser)
+          return: net.http\llhttp\llhttp_get_errno(parser)
   ```
 
   При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
@@ -640,20 +640,20 @@ Execute продвигает разбор, а запросы состояния 
           []char:
               bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
               good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-          if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
               return: 1
-          if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+          if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
               return: 1
-          if: net\http\llhttp_get_error_reason(@parser) = 0
+          if: net.http\llhttp_get_error_reason(@parser) = 0
               return: 1
-          net\http\llhttp_reset(@parser)
-          if: net\http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
+          net.http\llhttp_reset(@parser)
+          if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-invalid-length: ok")
           return: 0
@@ -663,14 +663,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.lm3&lang=ru&ref=main#line-1)
 
-- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282)
+- [`net.http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282)
 
   Возвращает pointer на последний проанализированный byte перед возвращенной ошибкой. pointer относится к argument `data` `llhttp_execute()`.
 
   **Форма вызова [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_pos(input_parser)
+  net.http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
   <details>
@@ -690,14 +690,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
+- [`net.http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
 
   Возвращает устное объяснение последней возвращенной ошибки.
 
   **Форма вызова [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_reason(input_parser)
+  net.http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
   <details>
@@ -717,14 +717,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
+- [`net.http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
 
   Присвойте словесное описание возвращенной ошибке. Должен вызываться в callback пользователя непосредственно перед возвратом ошибки.
 
   **Форма вызова [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
+  net.http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
 
   <details>
@@ -750,14 +750,14 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — текущее состояние HTTP parsing. Finish сообщает конец входа; pause/resume приостанавливает или продолжает разбор, resume_after_upgrade продолжает после protocol upgrade.
 
-- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364)
+- [`net.http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364)
 
   Этот method следует вызывать, когда у другой стороны больше нет byte для отправки (например, при отключении читаемой стороны соединения TCP).
 
   **Форма вызова [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364):**
 
   ```lm2
-  net\http\llhttp\llhttp_finish(input_parser)
+  net.http\llhttp\llhttp_finish(input_parser)
   ```
 
   <a id="worked-capi_9dded0483d0a4c93"></a>
@@ -767,10 +767,10 @@ Execute продвигает разбор, а запросы состояния 
 
   ```lm2
   ReadLlhttpFinish:
-      parser :@net\http\llhttp\llhttp_t
-      return: net\http\llhttp\llhttp_errno_t
+      parser :@net.http\llhttp\llhttp_t
+      return: net.http\llhttp\llhttp_errno_t
       run:
-          return: net\http\llhttp\llhttp_finish(parser)
+          return: net.http\llhttp\llhttp_finish(parser)
   ```
 
   При вызове `run` получим значение типа `llhttp_errno_t`. Его можно передать следующему методу с таким же типом входа.
@@ -792,14 +792,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
+- [`net.http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
 
   Дальнейшие вызовы `llhttp_execute()` возвращают `HPE_PAUSED` и устанавливают соответствующую причину ошибки.
 
   **Форма вызова [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415):**
 
   ```lm2
-  net\http\llhttp\llhttp_pause(input_parser)
+  net.http\llhttp\llhttp_pause(input_parser)
   ```
 
   <details>
@@ -819,14 +819,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
+- [`net.http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
   **Форма вызова [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume(input_parser)
+  net.http\llhttp\llhttp_resume(input_parser)
   ```
 
   <details>
@@ -846,14 +846,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
+- [`net.http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
 
   Может быть вызван для возобновления выполнения после паузы в callback пользователя. Подробности см. в `llhttp_execute()` выше.
 
   **Форма вызова [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
+  net.http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
 
   <details>
@@ -879,12 +879,12 @@ Execute продвигает разбор, а запросы состояния 
 
 `parser` — обработанный HTTP parser; запросы читают из него версию, тип сообщения, upgrade и условия завершения тела.
 
-- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374)
+- [`net.http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374)
 
   **Форма вызова [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_major(input_parser)
+  net.http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
   **Реализация C:** [api.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-89)
@@ -897,12 +897,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
+- [`net.http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
 
   **Форма вызова [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_minor(input_parser)
+  net.http\llhttp\llhttp_get_http_minor(input_parser)
   ```
 
   **Реализация C:** [api.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-93)
@@ -915,14 +915,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
+- [`net.http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
 
   Некоторые геттеры необходимы для получения данных из parser
 
   **Форма вызова [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_type(input_parser)
+  net.http\llhttp\llhttp_get_type(input_parser)
   ```
 
   <a id="worked-capi_a7b3dc8ff7a08572"></a>
@@ -931,7 +931,7 @@ Execute продвигает разбор, а запросы состояния 
   Сверим ответ `llhttp_get_type` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :uint8_t net\http\llhttp\llhttp_get_type(parser)
+  observed :uint8_t net.http\llhttp\llhttp_get_type(parser)
   matches :int (observed = expected)
   ```
 
@@ -947,12 +947,12 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
+- [`net.http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
 
   **Форма вызова [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_upgrade(input_parser)
+  net.http\llhttp\llhttp_get_upgrade(input_parser)
   ```
 
   **Реализация C:** [api.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=ru#line-105)
@@ -965,14 +965,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
+- [`net.http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
 
   Возвращает `1`, если входящее сообщение анализируется до последнего byte и должно быть завершено путем вызова `llhttp_finish()` для EOF.
 
   **Форма вызова [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301):**
 
   ```lm2
-  net\http\llhttp\llhttp_message_needs_eof(input_parser)
+  net.http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
   **Реализация C:** [http.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-129)
@@ -985,14 +985,14 @@ Execute продвигает разбор, а запросы состояния 
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
+- [`net.http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
 
   Возвращает `1`, если после последнего успешно проанализированного сообщения могут быть какие-либо другие сообщения.
 
   **Форма вызова [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308):**
 
   ```lm2
-  net\http\llhttp\llhttp_should_keep_alive(input_parser)
+  net.http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
   **Реализация C:** [http.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=ru#line-156)
@@ -1012,10 +1012,10 @@ Execute продвигает разбор, а запросы состояния 
 
 ```lm2
 HttpSeries:
-    parser :@net\http\llhttp\llhttp_t
+    parser :@net.http\llhttp\llhttp_t
     return: uint8_t
     run:
-        return: net\http\llhttp\llhttp_get_http_major(parser)
+        return: net.http\llhttp\llhttp_get_http_major(parser)
 ```
 
 Получим 1. Чтобы отличить 1.1 от 1.0, понадобится ещё и младший номер.
@@ -1034,14 +1034,14 @@ HttpSeries:
 
 `parser` — настраиваемый HTTP parser; ненулевой `enabled` включает допуск к указанному в имени setter виду сообщения, ноль выключает его.
 
-- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176)
+- [`net.http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176)
 
   Включает/отключает мягкую обработку дополнительных данных, полученных после завершения сообщения и отключения поддержки активности.
 
   **Форма вызова [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
   <details>
@@ -1064,14 +1064,14 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
+- [`net.http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
 
   Включает/отключает мягкую обработку ответов на запросы `Connection: close` и HTTP/1.0 .
 
   **Форма вызова [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
   <details>
@@ -1093,14 +1093,14 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
+- [`net.http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
 
   Включает/выключает щадящую обработку разделителей строк.
 
   **Форма вызова [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
   <details>
@@ -1123,14 +1123,14 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
+- [`net.http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
 
   Включает/отключает мягкую обработку неполных последовательностей CRLF.
 
   **Форма вызова [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
   <details>
@@ -1153,14 +1153,14 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
+- [`net.http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
 
   Включает/отключает мягкую обработку заголовка `Transfer-Encoding`.
 
   **Форма вызова [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
 
   <details>
@@ -1184,14 +1184,14 @@ HttpSeries:
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
+- [`net.http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
 
   Включает/отключает мягкую обработку версии HTTP.
 
   **Форма вызова [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
   <a id="worked-capi_7b71ad9fa2ab275f"></a>
@@ -1201,7 +1201,7 @@ HttpSeries:
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_set_lenient_version(parser enabled)
+      net.http\llhttp\llhttp_set_lenient_version(parser enabled)
       settingsChanged := 0
   ```
 

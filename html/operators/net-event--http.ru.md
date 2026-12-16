@@ -6,7 +6,7 @@ HTTP-серверы и запросы — библиотека Libevent.
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\event`.
+Группа: `net.event`.
 
 HTTP-сервер связывает адрес прослушивания с обработчиками путей. Клиент создаёт соединение и запрос; заголовки и тело заполняются отдельно. URI-операции разбирают адрес запроса на его составные части.
 
@@ -29,7 +29,7 @@ HTTP-сервер связывает адрес прослушивания с о
 | `cb`, `arg`, `cb_arg`, `function`, `argument` | Set_cb/gencb устанавливает обработчик запросов; bevcb создаёт bufferevent. Chunk callback сообщает отправку части ответа. Foreach вызывает function с argument для listeners. |
 | `methods`, `content_type`, `flags`, `max_body_size`, `timeout_in_secs`, `tv` | Methods — маска разрешённых HTTP-методов, content_type — MIME type по умолчанию. Max_body_size ограничивает байты тела, flags — режим сервера. Timeout задаётся секундами либо timeval. |
 
-- [`net\event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519)
+- [`net.event\evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519)
 
   Заставляет сервер HTTP принимать соединения через указанный socket.
 
@@ -38,7 +38,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13519):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket(input_http input_fd)
+  net.event\libevent\evhttp_accept_socket(input_http input_fd)
   ```
 
   <details>
@@ -62,7 +62,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532)
+- [`net.event\evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532)
 
   Подобен evhttp_accept_socket(), но возвращает handle для ссылки на socket.
 
@@ -71,7 +71,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_accept_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13532):**
 
   ```lm2
-  net\event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
+  net.event\libevent\evhttp_accept_socket_with_handle(input_http input_fd)
   ```
 
   <details>
@@ -93,14 +93,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355)
+- [`net.event\evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355)
 
   Добавьте псевдоним сервера к object http. object http может быть виртуальным хостом или основным сервером.
 
   **Форма вызова [`evhttp_add_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13355):**
 
   ```lm2
-  net\event\libevent\evhttp_add_server_alias(input_http input_alias)
+  net.event\libevent\evhttp_add_server_alias(input_http input_alias)
   ```
 
   <details>
@@ -120,7 +120,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441)
+- [`net.event\evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441)
 
   Добавляет виртуальный хост на http-сервер.
 
@@ -129,7 +129,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_add_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L13441):**
 
   ```lm2
-  net\event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
+  net.event\libevent\evhttp_add_virtual_host(input_http input_pattern input_vhost)
   ```
 
   <details>
@@ -155,14 +155,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598)
+- [`net.event\evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598)
 
   Самый низкоуровневый method evhttp_bind/accept: принимает evconnlistener и возвращает evhttp_bound_socket. Слушатель будет освобожден, когда будет освобожден связанный socket.
 
   **Форма вызова [`evhttp_bind_listener`](../../docs/core_catalog/bindings/net.lm2#L13598):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_listener(input_http input_listener)
+  net.event\libevent\evhttp_bind_listener(input_http input_listener)
   ```
 
   **Реализация C:** [http.c:3794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3794)
@@ -175,7 +175,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390)
+- [`net.event\evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390)
 
   Привязывает сервер HTTP к указанному адресу и порту.
 
@@ -184,7 +184,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_bind_socket`](../../docs/core_catalog/bindings/net.lm2#L13390):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket(input_http input_address input_port)
+  net.event\libevent\evhttp_bind_socket(input_http input_address input_port)
   ```
 
   <details>
@@ -206,7 +206,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405)
+- [`net.event\evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405)
 
   Подобен evhttp_bind_socket(), но возвращает handle для ссылки на socket.
 
@@ -215,7 +215,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_bind_socket_with_handle`](../../docs/core_catalog/bindings/net.lm2#L13405):**
 
   ```lm2
-  net\event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
+  net.event\libevent\evhttp_bind_socket_with_handle(input_http input_address input_port)
   ```
 
   <details>
@@ -237,7 +237,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397)
+- [`net.event\evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397)
 
   Получите необработанный file descriptor, на который ссылается evhttp_bound_socket.
 
@@ -246,7 +246,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_bound_socket_get_fd`](../../docs/core_catalog/bindings/net.lm2#L15397):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
+  net.event\libevent\evhttp_bound_socket_get_fd(input_bound_socket)
   ```
 
   <details>
@@ -266,14 +266,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407)
+- [`net.event\evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407)
 
   Верните прослушиватель, используемый для реализации связанного socket.
 
   **Форма вызова [`evhttp_bound_socket_get_listener`](../../docs/core_catalog/bindings/net.lm2#L15407):**
 
   ```lm2
-  net\event\libevent\evhttp_bound_socket_get_listener(input_bound)
+  net.event\libevent\evhttp_bound_socket_get_listener(input_bound)
   ```
 
   **Реализация C:** [http.c:3816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3816)
@@ -286,14 +286,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610)
+- [`net.event\evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610)
 
   Заставляет сервер HTTP перестать принимать соединения на указанном socket.
 
   **Форма вызова [`evhttp_del_accept_socket`](../../docs/core_catalog/bindings/net.lm2#L13610):**
 
   ```lm2
-  net\event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
+  net.event\libevent\evhttp_del_accept_socket(input_http input_bound_socket)
   ```
 
   <details>
@@ -320,14 +320,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343)
+- [`net.event\evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343)
 
   Удаляет callback для указанного URI.
 
   **Форма вызова [`evhttp_del_cb`](../../docs/core_catalog/bindings/net.lm2#L13343):**
 
   ```lm2
-  net\event\libevent\evhttp_del_cb(input_arg1 input_arg2)
+  net.event\libevent\evhttp_del_cb(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [http.c:4106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4106)
@@ -340,14 +340,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584)
+- [`net.event\evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584)
 
   Применяет function, указанную в первом argument, ко всем evhttp_bound_sockets, связанным с "http". Пользователь не должен пытаться освободить или удалить какие-либо соединения, socket или прослушиватели в callback "function".
 
   **Форма вызова [`evhttp_foreach_bound_socket`](../../docs/core_catalog/bindings/net.lm2#L13584):**
 
   ```lm2
-  net\event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
+  net.event\libevent\evhttp_foreach_bound_socket(input_http input_function input_argument)
   ```
 
   **Реализация C:** [http.c:3760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3760)
@@ -360,14 +360,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362)
+- [`net.event\evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362)
 
   Освободите ранее созданный сервер HTTP.
 
   **Форма вызова [`evhttp_free`](../../docs/core_catalog/bindings/net.lm2#L15362):**
 
   ```lm2
-  net\event\libevent\evhttp_free(input_http)
+  net.event\libevent\evhttp_free(input_http)
   ```
 
   <details>
@@ -389,7 +389,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319)
+- [`net.event\evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319)
 
   Создайте новый сервер HTTP.
 
@@ -398,7 +398,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_new`](../../docs/core_catalog/bindings/net.lm2#L15319):**
 
   ```lm2
-  net\event\libevent\evhttp_new(input_base)
+  net.event\libevent\evhttp_new(input_base)
   ```
 
   <details>
@@ -418,7 +418,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382)
+- [`net.event\evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382)
 
   Вспомогательная function для анализа argument в запросе.
 
@@ -427,7 +427,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_parse_query`](../../docs/core_catalog/bindings/net.lm2#L10382):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query(input_uri input_headers)
+  net.event\libevent\evhttp_parse_query(input_uri input_headers)
   ```
 
   <details>
@@ -455,7 +455,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390)
+- [`net.event\evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390)
 
   Вспомогательная function для анализа argument из части запроса HTTP URI.
 
@@ -464,7 +464,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_parse_query_str`](../../docs/core_catalog/bindings/net.lm2#L10390):**
 
   ```lm2
-  net\event\libevent\evhttp_parse_query_str(input_uri input_headers)
+  net.event\libevent\evhttp_parse_query_str(input_uri input_headers)
   ```
 
   <details>
@@ -490,14 +490,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362)
+- [`net.event\evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362)
 
   Удалите псевдоним сервера из object http.
 
   **Форма вызова [`evhttp_remove_server_alias`](../../docs/core_catalog/bindings/net.lm2#L13362):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_server_alias(input_http input_alias)
+  net.event\libevent\evhttp_remove_server_alias(input_http input_alias)
   ```
 
   <details>
@@ -517,7 +517,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374)
+- [`net.event\evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374)
 
   Удаляет виртуальный хост с http-сервера.
 
@@ -526,7 +526,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_remove_virtual_host`](../../docs/core_catalog/bindings/net.lm2#L15374):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
+  net.event\libevent\evhttp_remove_virtual_host(input_http input_vhost)
   ```
 
   <details>
@@ -546,14 +546,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692)
+- [`net.event\evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692)
 
   Отправьте клиенту сообщение об ошибке HTML.
 
   **Форма вызова [`evhttp_send_error`](../../docs/core_catalog/bindings/net.lm2#L13692):**
 
   ```lm2
-  net\event\libevent\evhttp_send_error(input_req input_error input_reason)
+  net.event\libevent\evhttp_send_error(input_req input_error input_reason)
   ```
 
   <details>
@@ -573,14 +573,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708)
+- [`net.event\evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708)
 
   Отправьте клиенту ответ HTML.
 
   **Форма вызова [`evhttp_send_reply`](../../docs/core_catalog/bindings/net.lm2#L13708):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
+  net.event\libevent\evhttp_send_reply(input_req input_code input_reason input_databuf)
   ```
 
   <details>
@@ -600,14 +600,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720)
+- [`net.event\evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720)
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
   **Форма вызова [`evhttp_send_reply_chunk`](../../docs/core_catalog/bindings/net.lm2#L13720):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
+  net.event\libevent\evhttp_send_reply_chunk(input_req input_databuf)
   ```
 
   <details>
@@ -627,14 +627,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736)
+- [`net.event\evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736)
 
   Отправьте еще один фрагмент данных как часть текущего фрагментированного ответа.
 
   **Форма вызова [`evhttp_send_reply_chunk_with_cb`](../../docs/core_catalog/bindings/net.lm2#L13736):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
+  net.event\libevent\evhttp_send_reply_chunk_with_cb(input_arg1 input_arg2 input_cb input_arg)
   ```
 
   <details>
@@ -654,14 +654,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557)
+- [`net.event\evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557)
 
   Завершите фрагментированный ответ, освободив запрос при необходимости.
 
   **Форма вызова [`evhttp_send_reply_end`](../../docs/core_catalog/bindings/net.lm2#L15557):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_end(input_req)
+  net.event\libevent\evhttp_send_reply_end(input_req)
   ```
 
   **Реализация C:** [http.c:3092](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-3092)
@@ -674,14 +674,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678)
+- [`net.event\evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678)
 
   Инициировать ответ с использованием фрагментов Transfer-Encoding.
 
   **Форма вызова [`evhttp_send_reply_start`](../../docs/core_catalog/bindings/net.lm2#L13678):**
 
   ```lm2
-  net\event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
+  net.event\libevent\evhttp_send_reply_start(input_req input_code input_reason)
   ```
 
   <details>
@@ -703,14 +703,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476)
+- [`net.event\evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476)
 
   Устанавливает, какие method HTTP поддерживаются в запросах, принимаемых этим сервером и передаваемых в callback пользователя.
 
   **Форма вызова [`evhttp_set_allowed_methods`](../../docs/core_catalog/bindings/net.lm2#L13476):**
 
   ```lm2
-  net\event\libevent\evhttp_set_allowed_methods(input_http input_methods)
+  net.event\libevent\evhttp_set_allowed_methods(input_http input_methods)
   ```
 
   <details>
@@ -732,14 +732,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491)
+- [`net.event\evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491)
 
   Установите callback, используемый для создания новых событий буфера для подключений к данному object evhttp.
 
   **Форма вызова [`evhttp_set_bevcb`](../../docs/core_catalog/bindings/net.lm2#L13491):**
 
   ```lm2
-  net\event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
+  net.event\libevent\evhttp_set_bevcb(input_http input_cb input_arg)
   ```
 
   <details>
@@ -761,7 +761,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424)
+- [`net.event\evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424)
 
   Установить callback для указанного URI
 
@@ -770,7 +770,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_set_cb`](../../docs/core_catalog/bindings/net.lm2#L13424):**
 
   ```lm2
-  net\event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
+  net.event\libevent\evhttp_set_cb(input_http input_path input_cb input_cb_arg)
   ```
 
   **Реализация C:** [http.c:4076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4076)
@@ -783,14 +783,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374)
+- [`net.event\evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374)
 
   Установите значение, которое будет использоваться для заголовка Content-Type, если он не указан. Если string type контента — NULL, заголовок Content-Type не будет добавлен автоматически.
 
   **Форма вызова [`evhttp_set_default_content_type`](../../docs/core_catalog/bindings/net.lm2#L13374):**
 
   ```lm2
-  net\event\libevent\evhttp_set_default_content_type(input_http input_content_type)
+  net.event\libevent\evhttp_set_default_content_type(input_http input_content_type)
   ```
 
   **Реализация C:** [http.c:4064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4064)
@@ -803,7 +803,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546)
+- [`net.event\evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546)
 
   Установите flag подключения для сервера HTTP.
 
@@ -812,7 +812,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13546):**
 
   ```lm2
-  net\event\libevent\evhttp_set_flags(input_http input_flags)
+  net.event\libevent\evhttp_set_flags(input_http input_flags)
   ```
 
   <details>
@@ -832,14 +832,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505)
+- [`net.event\evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505)
 
   Установите callback для всех запросов, которые не перехватываются конкретными callback.
 
   **Форма вызова [`evhttp_set_gencb`](../../docs/core_catalog/bindings/net.lm2#L13505):**
 
   ```lm2
-  net\event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
+  net.event\libevent\evhttp_set_gencb(input_http input_cb input_arg)
   ```
 
   <details>
@@ -859,14 +859,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453)
+- [`net.event\evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453)
 
   Документ XXX.
 
   **Форма вызова [`evhttp_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13453):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
+  net.event\libevent\evhttp_set_max_body_size(input_http input_max_body_size)
   ```
 
   <a id="worked-capi_e0a60e7e1a88893c"></a>
@@ -876,7 +876,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evhttp_set_max_body_size(http max_body_size)
+      net.event\libevent\evhttp_set_max_body_size(http max_body_size)
       settingsChanged := 0
   ```
 
@@ -892,14 +892,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557)
+- [`net.event\evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557)
 
   Установите timeout для запроса HTTP.
 
   **Форма вызова [`evhttp_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13557):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
+  net.event\libevent\evhttp_set_timeout(input_http input_timeout_in_secs)
   ```
 
   **Реализация C:** [http.c:4009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4009)
@@ -912,14 +912,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569)
+- [`net.event\evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569)
 
   Установите timeout для запроса HTTP.
 
   **Форма вызова [`evhttp_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13569):**
 
   ```lm2
-  net\event\libevent\evhttp_set_timeout_tv(input_http input_tv)
+  net.event\libevent\evhttp_set_timeout_tv(input_http input_tv)
   ```
 
   **Реализация C:** [http.c:4022](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4022)
@@ -932,7 +932,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296)
+- [`net.event\evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296)
 
   Запустите сервер HTTP по указанному адресу и порту.
 
@@ -941,7 +941,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_start`](../../docs/core_catalog/bindings/net.lm2#L10296):**
 
   ```lm2
-  net\event\libevent\evhttp_start(input_address input_port)
+  net.event\libevent\evhttp_start(input_address input_port)
   ```
 
   <details>
@@ -973,7 +973,7 @@ HTTP-сервер связывает адрес прослушивания с о
 | `uri`, `source_uri`, `str`, `html`, `flags`, `fragment`, `host`, `path`, `port`, `query`, `scheme`, `userinfo` | Parse читает source_uri и создаёт URI object; setters записывают соответствующие части. Encode/decode читает текст uri/str, htmlescape — html. Flags управляет обработкой URI. |
 | `buf`, `limit`, `decode_plus`, `size_out`, `size`, `space_to_plus` | Join записывает URI в buf ёмкостью limit байтов. Decode_plus разрешает преобразование «+» в пробел; size_out получает длину результата. Encode читает size байтов и при space_to_plus кодирует пробел как «+». |
 
-- [`net\event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886)
+- [`net.event\evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886)
 
   Добавляет заголовок в список существующих заголовков.
 
@@ -982,7 +982,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_add_header`](../../docs/core_catalog/bindings/net.lm2#L13886):**
 
   ```lm2
-  net\event\libevent\evhttp_add_header(input_headers input_key input_value)
+  net.event\libevent\evhttp_add_header(input_headers input_key input_value)
   ```
 
   <details>
@@ -1002,14 +1002,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577)
+- [`net.event\evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577)
 
   Удаляет все заголовки из списка заголовков.
 
   **Форма вызова [`evhttp_clear_headers`](../../docs/core_catalog/bindings/net.lm2#L15577):**
 
   ```lm2
-  net\event\libevent\evhttp_clear_headers(input_headers)
+  net.event\libevent\evhttp_clear_headers(input_headers)
   ```
 
   **Реализация C:** [http.c:1947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1947)
@@ -1022,12 +1022,12 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189)
+- [`net.event\evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189)
 
   **Форма вызова [`evhttp_connection_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13189):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
+  net.event\libevent\evhttp_connection_set_max_headers_size(input_evcon input_new_max_headers_size)
   ```
 
   **Реализация C:** [http.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-643)
@@ -1040,7 +1040,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012)
+- [`net.event\evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012)
 
   Вспомогательная function для декодирования string, закодированной URI. В отличие от evhttp_uridecode, он декодирует все символы плюса, которые появляются как _after_ первым символом вопросительного знака, но не декодирует знаки плюса, которые встречаются перед ним. Это не лучший способ декодировать URI полностью или частично.
 
@@ -1049,7 +1049,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_decode_uri`](../../docs/core_catalog/bindings/net.lm2#L10012):**
 
   ```lm2
-  net\event\libevent\evhttp_decode_uri(input_uri)
+  net.event\libevent\evhttp_decode_uri(input_uri)
   ```
 
   <details>
@@ -1073,7 +1073,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999)
+- [`net.event\evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999)
 
   Вспомогательная function для кодирования string для включения в URI. Все символы заменяются их шестнадцатеричными эквивалентами (%22), за исключением символов, явно не зарезервированных RFC3986, то есть буквенно-цифровых символов ASCII, дефиса, точки, подчеркивания и тильды.
 
@@ -1082,7 +1082,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_encode_uri`](../../docs/core_catalog/bindings/net.lm2#L9999):**
 
   ```lm2
-  net\event\libevent\evhttp_encode_uri(input_str)
+  net.event\libevent\evhttp_encode_uri(input_str)
   ```
 
   <details>
@@ -1102,7 +1102,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799)
+- [`net.event\evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799)
 
   Находит значение, принадлежащее заголовку.
 
@@ -1111,7 +1111,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_find_header`](../../docs/core_catalog/bindings/net.lm2#L10799):**
 
   ```lm2
-  net\event\libevent\evhttp_find_header(input_headers input_key)
+  net.event\libevent\evhttp_find_header(input_headers input_key)
   ```
 
   <details>
@@ -1131,7 +1131,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953)
+- [`net.event\evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953)
 
   Экранируйте символы HTML в string.
 
@@ -1140,7 +1140,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_htmlescape`](../../docs/core_catalog/bindings/net.lm2#L9953):**
 
   ```lm2
-  net\event\libevent\evhttp_htmlescape(input_html)
+  net.event\libevent\evhttp_htmlescape(input_html)
   ```
 
   <details>
@@ -1166,7 +1166,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871)
+- [`net.event\evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871)
 
   Удаляет заголовок из списка существующих заголовков.
 
@@ -1175,7 +1175,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_remove_header`](../../docs/core_catalog/bindings/net.lm2#L13871):**
 
   ```lm2
-  net\event\libevent\evhttp_remove_header(input_headers input_key)
+  net.event\libevent\evhttp_remove_header(input_headers input_key)
   ```
 
   <details>
@@ -1198,14 +1198,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604)
+- [`net.event\evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604)
 
   Возвращает запрос URI (проанализированный)
 
   **Форма вызова [`evhttp_request_get_evhttp_uri`](../../docs/core_catalog/bindings/net.lm2#L14604):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_evhttp_uri(input_req)
+  net.event\libevent\evhttp_request_get_evhttp_uri(input_req)
   ```
 
   **Реализация C:** [http.c:4293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4293)
@@ -1218,14 +1218,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524)
+- [`net.event\evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524)
 
   Возвращает входные заголовки
 
   **Форма вызова [`evhttp_request_get_input_headers`](../../docs/core_catalog/bindings/net.lm2#L15524):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_headers(input_req)
+  net.event\libevent\evhttp_request_get_input_headers(input_req)
   ```
 
   **Реализация C:** [http.c:4356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4356)
@@ -1238,14 +1238,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530)
+- [`net.event\evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530)
 
   Возвращает выходные заголовки
 
   **Форма вызова [`evhttp_request_get_output_headers`](../../docs/core_catalog/bindings/net.lm2#L15530):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_headers(input_req)
+  net.event\libevent\evhttp_request_get_output_headers(input_req)
   ```
 
   **Реализация C:** [http.c:4362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4362)
@@ -1258,14 +1258,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575)
+- [`net.event\evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575)
 
   Возвращает запрос URI.
 
   **Форма вызова [`evhttp_request_get_uri`](../../docs/core_catalog/bindings/net.lm2#L14575):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_uri(input_req)
+  net.event\libevent\evhttp_request_get_uri(input_req)
   ```
 
   <details>
@@ -1285,14 +1285,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649)
+- [`net.event\evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649)
 
   Зарегистрируйте callback для дополнительного анализа заголовков запросов.
 
   **Форма вызова [`evhttp_request_set_header_cb`](../../docs/core_catalog/bindings/net.lm2#L13649):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
+  net.event\libevent\evhttp_request_set_header_cb(input_arg1 input_cb)
   ```
 
   **Реализация C:** [http.c:4260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4260)
@@ -1305,14 +1305,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464)
+- [`net.event\evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464)
 
   Документ XXX.
 
   **Форма вызова [`evhttp_set_max_headers_size`](../../docs/core_catalog/bindings/net.lm2#L13464):**
 
   ```lm2
-  net\event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
+  net.event\libevent\evhttp_set_max_headers_size(input_http input_max_headers_size)
   ```
 
   <a id="worked-capi_0bd1651f57b30cb7"></a>
@@ -1322,7 +1322,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   ```lm2
   if: settingsChanged
-      net\event\libevent\evhttp_set_max_headers_size(http max_headers_size)
+      net.event\libevent\evhttp_set_max_headers_size(http max_headers_size)
       settingsChanged := 0
   ```
 
@@ -1338,14 +1338,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567)
+- [`net.event\evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567)
 
   Освободить всю memory, выделенную для анализируемого URI. Используйте это только для URI, сгенерированных evhttp_uri_parse.
 
   **Форма вызова [`evhttp_uri_free`](../../docs/core_catalog/bindings/net.lm2#L15567):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_free(input_uri)
+  net.event\libevent\evhttp_uri_free(input_uri)
   ```
 
   <details>
@@ -1365,14 +1365,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615)
+- [`net.event\evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615)
 
   Возвращает часть фрагмента evhttp_uri (исключая начальный "#") или NULL, если для него не установлен фрагмент.
 
   **Форма вызова [`evhttp_uri_get_fragment`](../../docs/core_catalog/bindings/net.lm2#L14615):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_fragment(input_uri)
+  net.event\libevent\evhttp_uri_get_fragment(input_uri)
   ```
 
   **Реализация C:** [http.c:5206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5206)
@@ -1385,14 +1385,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623)
+- [`net.event\evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623)
 
   Верните часть хоста evhttp_uri или NULL, если для него не установлен хост. Хост может быть либо обычным именем хоста (в соответствии с производством RFC 3986 "regname" ), либо адресом IPv4, либо пустой string, либо адресом IPv6 в квадратных скобках, либо адресом 'IP-Future' в квадратных скобках.
 
   **Форма вызова [`evhttp_uri_get_host`](../../docs/core_catalog/bindings/net.lm2#L14623):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_host(input_uri)
+  net.event\libevent\evhttp_uri_get_host(input_uri)
   ```
 
   <details>
@@ -1412,14 +1412,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629)
+- [`net.event\evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629)
 
   Возвращает часть пути evhttp_uri или NULL, если для него не установлен путь.
 
   **Форма вызова [`evhttp_uri_get_path`](../../docs/core_catalog/bindings/net.lm2#L14629):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_path(input_uri)
+  net.event\libevent\evhttp_uri_get_path(input_uri)
   ```
 
   **Реализация C:** [http.c:5196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5196)
@@ -1432,14 +1432,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658)
+- [`net.event\evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658)
 
   Верните часть порта evhttp_uri или -1, если порт не установлен.
 
   **Форма вызова [`evhttp_uri_get_port`](../../docs/core_catalog/bindings/net.lm2#L14658):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_port(input_uri)
+  net.event\libevent\evhttp_uri_get_port(input_uri)
   ```
 
   **Реализация C:** [http.c:5191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5191)
@@ -1452,14 +1452,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635)
+- [`net.event\evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635)
 
   Вернуть часть запроса evhttp_uri (исключая ведущий "?") или NULL, если у него нет набора запросов.
 
   **Форма вызова [`evhttp_uri_get_query`](../../docs/core_catalog/bindings/net.lm2#L14635):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_query(input_uri)
+  net.event\libevent\evhttp_uri_get_query(input_uri)
   ```
 
   **Реализация C:** [http.c:5201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5201)
@@ -1472,14 +1472,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642)
+- [`net.event\evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642)
 
   Верните схему evhttp_uri или NULL, если схема не установлена и evhttp_uri содержит Relative-Ref.
 
   **Форма вызова [`evhttp_uri_get_scheme`](../../docs/core_catalog/bindings/net.lm2#L14642):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_scheme(input_uri)
+  net.event\libevent\evhttp_uri_get_scheme(input_uri)
   ```
 
   **Реализация C:** [http.c:5176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5176)
@@ -1492,14 +1492,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648)
+- [`net.event\evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648)
 
   Верните часть информации о пользователе из evhttp_uri или NULL, если для него не установлена информация о пользователе.
 
   **Форма вызова [`evhttp_uri_get_userinfo`](../../docs/core_catalog/bindings/net.lm2#L14648):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_get_userinfo(input_uri)
+  net.event\libevent\evhttp_uri_get_userinfo(input_uri)
   ```
 
   **Реализация C:** [http.c:5181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5181)
@@ -1512,7 +1512,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845)
+- [`net.event\evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845)
 
   Объедините части uri из проанализированных данных, чтобы сформировать ссылку URI.
 
@@ -1521,7 +1521,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_uri_join`](../../docs/core_catalog/bindings/net.lm2#L13845):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
+  net.event\libevent\evhttp_uri_join(input_uri input_buf input_limit)
   ```
 
   <details>
@@ -1543,14 +1543,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330)
+- [`net.event\evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330)
 
   Верните новый пустой evhttp_uri без заданных field.
 
   **Форма вызова [`evhttp_uri_new`](../../docs/core_catalog/bindings/net.lm2#L14330):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_new()
+  net.event\libevent\evhttp_uri_new()
   ```
 
   **Реализация C:** [http.c:4656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4656)
@@ -1563,14 +1563,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974)
+- [`net.event\evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974)
 
   Псевдоним для evhttp_uri_parse_with_flags(source_uri, 0)
 
   **Форма вызова [`evhttp_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L9974):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse(input_source_uri)
+  net.event\libevent\evhttp_uri_parse(input_source_uri)
   ```
 
   **Реализация C:** [http.c:4929](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4929)
@@ -1583,7 +1583,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435)
+- [`net.event\evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435)
 
   Вспомогательная function для анализа ссылки URI, как указано в RFC3986.
 
@@ -1592,7 +1592,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_uri_parse_with_flags`](../../docs/core_catalog/bindings/net.lm2#L10435):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
+  net.event\libevent\evhttp_uri_parse_with_flags(input_source_uri input_flags)
   ```
 
   <details>
@@ -1629,14 +1629,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857)
+- [`net.event\evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857)
 
   Изменяет flag, установленные для данного URI. Список flag см. в EVHTTP_URI_*.
 
   **Форма вызова [`evhttp_uri_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13857):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_flags(input_uri input_flags)
+  net.event\libevent\evhttp_uri_set_flags(input_uri input_flags)
   ```
 
   **Реализация C:** [http.c:4665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4665)
@@ -1649,14 +1649,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750)
+- [`net.event\evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750)
 
   Установите фрагмент evhttp_uri или очистите фрагмент, если фрагмент == NULL. Фрагмент не должен содержать начальный "#". Возвращает 0 в случае успеха, -1, если фрагмент имеет неправильный формат.
 
   **Форма вызова [`evhttp_uri_set_fragment`](../../docs/core_catalog/bindings/net.lm2#L13750):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
+  net.event\libevent\evhttp_uri_set_fragment(input_uri input_fragment)
   ```
 
   **Реализация C:** [http.c:5286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5286)
@@ -1669,14 +1669,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763)
+- [`net.event\evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763)
 
   Установите хост evhttp_uri или очистите хост, если хост == NULL. Возвращает 0 в случае успеха, -1, если хост сформирован неправильно.
 
   **Форма вызова [`evhttp_uri_set_host`](../../docs/core_catalog/bindings/net.lm2#L13763):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_host(input_uri input_host)
+  net.event\libevent\evhttp_uri_set_host(input_uri input_host)
   ```
 
   **Реализация C:** [http.c:5242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5242)
@@ -1689,14 +1689,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776)
+- [`net.event\evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776)
 
   Задайте путь к evhttp_uri или очистите путь, если путь == NULL. Возвращает 0 в случае успеха, -1, если путь сформирован неправильно.
 
   **Форма вызова [`evhttp_uri_set_path`](../../docs/core_catalog/bindings/net.lm2#L13776):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_path(input_uri input_path)
+  net.event\libevent\evhttp_uri_set_path(input_uri input_path)
   ```
 
   **Реализация C:** [http.c:5269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5269)
@@ -1709,14 +1709,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829)
+- [`net.event\evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829)
 
   Установите порт evhttp_uri или очистите порт, если порт == -1. Возвращает 0 в случае успеха, -1, если порт сформирован неправильно.
 
   **Форма вызова [`evhttp_uri_set_port`](../../docs/core_catalog/bindings/net.lm2#L13829):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_port(input_uri input_port)
+  net.event\libevent\evhttp_uri_set_port(input_uri input_port)
   ```
 
   **Реализация C:** [http.c:5258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5258)
@@ -1729,14 +1729,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789)
+- [`net.event\evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789)
 
   Установите запрос evhttp_uri или очистите запрос, если query== NULL. Запрос не должен включать начальный "?". Возвращает 0 в случае успеха и -1, если запрос сформирован неправильно.
 
   **Форма вызова [`evhttp_uri_set_query`](../../docs/core_catalog/bindings/net.lm2#L13789):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_query(input_uri input_query)
+  net.event\libevent\evhttp_uri_set_query(input_uri input_query)
   ```
 
   **Реализация C:** [http.c:5278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5278)
@@ -1749,14 +1749,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802)
+- [`net.event\evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802)
 
   Установите схему evhttp_uri или очистите схему, если схема == NULL. Возвращает 0 в случае успеха, -1, если схема сформирована неправильно.
 
   **Форма вызова [`evhttp_uri_set_scheme`](../../docs/core_catalog/bindings/net.lm2#L13802):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
+  net.event\libevent\evhttp_uri_set_scheme(input_uri input_scheme)
   ```
 
   **Реализация C:** [http.c:5225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5225)
@@ -1769,14 +1769,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815)
+- [`net.event\evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815)
 
   Установите информацию о пользователе evhttp_uri или очистите информацию о пользователе, если userinfo == NULL. Возвращает 0 в случае успеха, -1, если информация о пользователе имеет неправильный формат.
 
   **Форма вызова [`evhttp_uri_set_userinfo`](../../docs/core_catalog/bindings/net.lm2#L13815):**
 
   ```lm2
-  net\event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
+  net.event\libevent\evhttp_uri_set_userinfo(input_uri input_userinfo)
   ```
 
   **Реализация C:** [http.c:5234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-5234)
@@ -1789,7 +1789,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353)
+- [`net.event\evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353)
 
   Вспомогательная function для декодирования экранированной string URI или parameter HTTP.
 
@@ -1798,7 +1798,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_uridecode`](../../docs/core_catalog/bindings/net.lm2#L10353):**
 
   ```lm2
-  net\event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
+  net.event\libevent\evhttp_uridecode(input_uri input_decode_plus input_size_out)
   ```
 
   <details>
@@ -1820,7 +1820,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282)
+- [`net.event\evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282)
 
   Как evhttp_encode_uri, но если 'size' неотрицательен, обрабатывайте string как длину 'size' в byte. Это позволяет кодировать string, которые могут содержать byte со значением 0.
 
@@ -1829,7 +1829,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_uriencode`](../../docs/core_catalog/bindings/net.lm2#L10282):**
 
   ```lm2
-  net\event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
+  net.event\libevent\evhttp_uriencode(input_str input_size input_space_to_plus)
   ```
 
   <details>
@@ -1862,14 +1862,14 @@ HTTP-сервер связывает адрес прослушивания с о
 | `req`, `type`, `uri`, `cb`, `arg`, `cbarg`, `cb_arg` | Req — запрос, type/uri задаёт HTTP-метод и путь. Cb с arg/cbarg/cb_arg обрабатывает завершение запроса, chunk, ошибку или закрытие соединения — по setter. |
 | `tv`, `timeout_in_secs`, `retry_max`, `new_max_body_size` | Timeout задаётся timeval либо целыми секундами. Initial_retry_tv задаёт исходную задержку повтора, retry_max — предел повторов. New_max_body_size ограничивает тело в байтах. |
 
-- [`net\event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539)
+- [`net.event\evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539)
 
   Отменяет ожидающий запрос HTTP.
 
   **Форма вызова [`evhttp_cancel_request`](../../docs/core_catalog/bindings/net.lm2#L15539):**
 
   ```lm2
-  net\event\libevent\evhttp_cancel_request(input_req)
+  net.event\libevent\evhttp_cancel_request(input_req)
   ```
 
   <details>
@@ -1891,7 +1891,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923)
+- [`net.event\evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923)
 
   Создайте и верните object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается разрешить адрес и установить соединение, когда ему предоставляется object HTTP-запроса.
 
@@ -1900,7 +1900,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_connection_base_bufferevent_new`](../../docs/core_catalog/bindings/net.lm2#L12923):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
+  net.event\libevent\evhttp_connection_base_bufferevent_new(input_base input_dnsbase input_bev input_address input_port)
   ```
 
   **Реализация C:** [http.c:2545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2545)
@@ -1913,7 +1913,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899)
+- [`net.event\evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899)
 
   Создайте и верните object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается разрешить адрес и установить соединение, когда ему предоставляется object HTTP-запроса.
 
@@ -1922,7 +1922,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_connection_base_new`](../../docs/core_catalog/bindings/net.lm2#L12899):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
+  net.event\libevent\evhttp_connection_base_new(input_base input_dnsbase input_address input_port)
   ```
 
   **Реализация C:** [http.c:2621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2621)
@@ -1935,14 +1935,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449)
+- [`net.event\evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449)
 
   Освобождает http-соединение
 
   **Форма вызова [`evhttp_connection_free`](../../docs/core_catalog/bindings/net.lm2#L15449):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free(input_evcon)
+  net.event\libevent\evhttp_connection_free(input_evcon)
   ```
 
   <details>
@@ -1962,14 +1962,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455)
+- [`net.event\evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455)
 
   Отключает данный object соединения
 
   **Форма вызова [`evhttp_connection_free_on_completion`](../../docs/core_catalog/bindings/net.lm2#L15455):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_free_on_completion(input_evcon)
+  net.event\libevent\evhttp_connection_free_on_completion(input_evcon)
   ```
 
   <details>
@@ -1989,7 +1989,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420)
+- [`net.event\evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420)
 
   Получите удаленный адрес, связанный с этим соединением. извлечено из getpeername() OR с сервера имен.
 
@@ -1998,7 +1998,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_connection_get_addr`](../../docs/core_catalog/bindings/net.lm2#L15420):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_addr(input_evcon)
+  net.event\libevent\evhttp_connection_get_addr(input_evcon)
   ```
 
   **Реализация C:** [http.c:2724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2724)
@@ -2011,14 +2011,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465)
+- [`net.event\evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465)
 
   Возвращает базовый event_base для этого соединения.
 
   **Форма вызова [`evhttp_connection_get_base`](../../docs/core_catalog/bindings/net.lm2#L15465):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_base(input_req)
+  net.event\libevent\evhttp_connection_get_base(input_req)
   ```
 
   **Реализация C:** [http.c:4247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4247)
@@ -2031,14 +2031,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430)
+- [`net.event\evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430)
 
   Верните событие буфера, которое использует evhttp_connection.
 
   **Форма вызова [`evhttp_connection_get_bufferevent`](../../docs/core_catalog/bindings/net.lm2#L15430):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_bufferevent(input_evcon)
+  net.event\libevent\evhttp_connection_get_bufferevent(input_evcon)
   ```
 
   **Реализация C:** [http.c:2609](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2609)
@@ -2051,14 +2051,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299)
+- [`net.event\evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299)
 
   Получите удаленный адрес и порт, связанные с этим соединением.
 
   **Форма вызова [`evhttp_connection_get_peer`](../../docs/core_catalog/bindings/net.lm2#L13299):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
+  net.event\libevent\evhttp_connection_get_peer(input_evcon input_address input_port)
   ```
 
   **Реализация C:** [http.c:2716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2716)
@@ -2071,14 +2071,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440)
+- [`net.event\evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440)
 
   Верните сервер HTTP, связанный с этим подключением, или NULL.
 
   **Форма вызова [`evhttp_connection_get_server`](../../docs/core_catalog/bindings/net.lm2#L15440):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_get_server(input_evcon)
+  net.event\libevent\evhttp_connection_get_server(input_evcon)
   ```
 
   **Реализация C:** [http.c:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2615)
@@ -2091,14 +2091,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309)
+- [`net.event\evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309)
 
   object соединения, который можно использовать для выполнения запросов HTTP. object соединения пытается установить соединение, когда ему предоставляется object HTTP-запроса.
 
   **Форма вызова [`evhttp_connection_new`](../../docs/core_catalog/bindings/net.lm2#L10309):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_new(input_address input_port)
+  net.event\libevent\evhttp_connection_new(input_address input_port)
   ```
 
   <details>
@@ -2122,14 +2122,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312)
+- [`net.event\evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312)
 
   Связывает базу событий с соединением — может вызываться только для только что созданного object соединения, который еще не использовался.
 
   **Форма вызова [`evhttp_connection_set_base`](../../docs/core_catalog/bindings/net.lm2#L13312):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_base(input_evcon input_base)
+  net.event\libevent\evhttp_connection_set_base(input_evcon input_base)
   ```
 
   <details>
@@ -2149,14 +2149,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215)
+- [`net.event\evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215)
 
   Установите callback для закрытия соединения.
 
   **Форма вызова [`evhttp_connection_set_closecb`](../../docs/core_catalog/bindings/net.lm2#L13215):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
+  net.event\libevent\evhttp_connection_set_closecb(input_evcon input_arg2 input_arg3)
   ```
 
   **Реализация C:** [http.c:2708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2708)
@@ -2169,14 +2169,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227)
+- [`net.event\evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227)
 
   Установите подсказку семейства для запросов DNS.
 
   **Форма вызова [`evhttp_connection_set_family`](../../docs/core_catalog/bindings/net.lm2#L13227):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_family(input_evcon input_family)
+  net.event\libevent\evhttp_connection_set_family(input_evcon input_family)
   ```
 
   **Реализация C:** [http.c:2627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2627)
@@ -2189,7 +2189,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240)
+- [`net.event\evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240)
 
   Установите flag подключения.
 
@@ -2198,7 +2198,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_connection_set_flags`](../../docs/core_catalog/bindings/net.lm2#L13240):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
+  net.event\libevent\evhttp_connection_set_flags(input_evcon input_flags)
   ```
 
   <details>
@@ -2218,14 +2218,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277)
+- [`net.event\evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277)
 
   Устанавливает задержку перед повторной попыткой запросов по этому соединению. Это используется только в том случае, если evhttp_connection_set_retries используется для того, чтобы количество повторов было не меньше одной. Каждая повторная попытка после первой длится в два раза дольше, чем предыдущая.
 
   **Форма вызова [`evhttp_connection_set_initial_retry_tv`](../../docs/core_catalog/bindings/net.lm2#L13277):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
+  net.event\libevent\evhttp_connection_set_initial_retry_tv(input_evcon input_tv)
   ```
 
   **Реализация C:** [http.c:2689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2689)
@@ -2238,14 +2238,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168)
+- [`net.event\evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168)
 
   устанавливает IP-адрес, с которого осуществляются http-соединения
 
   **Форма вызова [`evhttp_connection_set_local_address`](../../docs/core_catalog/bindings/net.lm2#L13168):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
+  net.event\libevent\evhttp_connection_set_local_address(input_evcon input_address)
   ```
 
   **Реализация C:** [http.c:1293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1293)
@@ -2258,14 +2258,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201)
+- [`net.event\evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201)
 
   устанавливает локальный порт, с которого выполняются http-соединения
 
   **Форма вызова [`evhttp_connection_set_local_port`](../../docs/core_catalog/bindings/net.lm2#L13201):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
+  net.event\libevent\evhttp_connection_set_local_port(input_evcon input_port)
   ```
 
   **Реализация C:** [http.c:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-1304)
@@ -2278,12 +2278,12 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179)
+- [`net.event\evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179)
 
   **Форма вызова [`evhttp_connection_set_max_body_size`](../../docs/core_catalog/bindings/net.lm2#L13179):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
+  net.event\libevent\evhttp_connection_set_max_body_size(input_evcon input_new_max_body_size)
   ```
 
   **Реализация C:** [http.c:652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-652)
@@ -2296,14 +2296,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251)
+- [`net.event\evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251)
 
   Устанавливает лимит повторов для этого соединения — -1 повторяется бесконечно.
 
   **Форма вызова [`evhttp_connection_set_retries`](../../docs/core_catalog/bindings/net.lm2#L13251):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
+  net.event\libevent\evhttp_connection_set_retries(input_evcon input_retry_max)
   ```
 
   **Реализация C:** [http.c:2701](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2701)
@@ -2316,14 +2316,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262)
+- [`net.event\evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262)
 
   Устанавливает timeout в секундах для событий, связанных с этим соединением
 
   **Форма вызова [`evhttp_connection_set_timeout`](../../docs/core_catalog/bindings/net.lm2#L13262):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
+  net.event\libevent\evhttp_connection_set_timeout(input_evcon input_timeout_in_secs)
   ```
 
   **Реализация C:** [http.c:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2660)
@@ -2336,14 +2336,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285)
+- [`net.event\evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285)
 
   Устанавливает timeout для событий, связанных с этим соединением. Принимает структуру timeval.
 
   **Форма вызова [`evhttp_connection_set_timeout_tv`](../../docs/core_catalog/bindings/net.lm2#L13285):**
 
   ```lm2
-  net\event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
+  net.event\libevent\evhttp_connection_set_timeout_tv(input_evcon input_tv)
   ```
 
   **Реализация C:** [http.c:2674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-2674)
@@ -2356,7 +2356,7 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330)
+- [`net.event\evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330)
 
   Сделайте запрос HTTP через указанное соединение.
 
@@ -2365,7 +2365,7 @@ HTTP-сервер связывает адрес прослушивания с о
   **Форма вызова [`evhttp_make_request`](../../docs/core_catalog/bindings/net.lm2#L13330):**
 
   ```lm2
-  net\event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
+  net.event\libevent\evhttp_make_request(input_evcon input_req input_type input_uri)
   ```
 
   <details>
@@ -2390,14 +2390,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545)
+- [`net.event\evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545)
 
   Освобождает object запроса и удаляет связанные события.
 
   **Форма вызова [`evhttp_request_free`](../../docs/core_catalog/bindings/net.lm2#L15545):**
 
   ```lm2
-  net\event\libevent\evhttp_request_free(input_req)
+  net.event\libevent\evhttp_request_free(input_req)
   ```
 
   **Реализация C:** [http.c:4195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4195)
@@ -2410,14 +2410,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585)
+- [`net.event\evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585)
 
   Возвращает команду запроса
 
   **Форма вызова [`evhttp_request_get_command`](../../docs/core_catalog/bindings/net.lm2#L14585):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_command(input_req)
+  net.event\libevent\evhttp_request_get_command(input_req)
   ```
 
   **Реализация C:** [http.c:4339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4339)
@@ -2430,14 +2430,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514)
+- [`net.event\evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514)
 
   Возвращает object соединения, связанный с запросом, или NULL.
 
   **Форма вызова [`evhttp_request_get_connection`](../../docs/core_catalog/bindings/net.lm2#L15514):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_connection(input_req)
+  net.event\libevent\evhttp_request_get_connection(input_req)
   ```
 
   <details>
@@ -2457,14 +2457,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478)
+- [`net.event\evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478)
 
   Возвращает хост, связанный с запросом. Если клиент отправляет абсолютный URI, предпочтительна часть хоста. В противном случае во входных заголовках выполняется поиск заголовка Host:. NULL возвращается, если не указан абсолютный заголовок URI или Host:.
 
   **Форма вызова [`evhttp_request_get_host`](../../docs/core_catalog/bindings/net.lm2#L15478):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_host(input_req)
+  net.event\libevent\evhttp_request_get_host(input_req)
   ```
 
   **Реализация C:** [http.c:4301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4301)
@@ -2477,14 +2477,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498)
+- [`net.event\evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498)
 
   Возвращает input buffer
 
   **Форма вызова [`evhttp_request_get_input_buffer`](../../docs/core_catalog/bindings/net.lm2#L15498):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_input_buffer(input_req)
+  net.event\libevent\evhttp_request_get_input_buffer(input_req)
   ```
 
   **Реализация C:** [http.c:4368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4368)
@@ -2497,14 +2497,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504)
+- [`net.event\evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504)
 
   Возвращает output buffer
 
   **Форма вызова [`evhttp_request_get_output_buffer`](../../docs/core_catalog/bindings/net.lm2#L15504):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_output_buffer(input_req)
+  net.event\libevent\evhttp_request_get_output_buffer(input_req)
   ```
 
   **Реализация C:** [http.c:4374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4374)
@@ -2517,12 +2517,12 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594)
+- [`net.event\evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594)
 
   **Форма вызова [`evhttp_request_get_response_code`](../../docs/core_catalog/bindings/net.lm2#L14594):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code(input_req)
+  net.event\libevent\evhttp_request_get_response_code(input_req)
   ```
 
   **Реализация C:** [http.c:4344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4344)
@@ -2535,12 +2535,12 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569)
+- [`net.event\evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569)
 
   **Форма вызова [`evhttp_request_get_response_code_line`](../../docs/core_catalog/bindings/net.lm2#L14569):**
 
   ```lm2
-  net\event\libevent\evhttp_request_get_response_code_line(input_req)
+  net.event\libevent\evhttp_request_get_response_code_line(input_req)
   ```
 
   **Реализация C:** [http.c:4350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4350)
@@ -2553,14 +2553,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488)
+- [`net.event\evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488)
 
   Возвращает 1, если запрос принадлежит пользователю.
 
   **Форма вызова [`evhttp_request_is_owned`](../../docs/core_catalog/bindings/net.lm2#L15488):**
 
   ```lm2
-  net\event\libevent\evhttp_request_is_owned(input_req)
+  net.event\libevent\evhttp_request_is_owned(input_req)
   ```
 
   <a id="worked-capi_eb45204751b91773"></a>
@@ -2569,7 +2569,7 @@ HTTP-сервер связывает адрес прослушивания с о
   Сохраним ответ `evhttp_request_is_owned` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := net\event\libevent\evhttp_request_is_owned(req)
+  int: matches := 0, flag := net.event\libevent\evhttp_request_is_owned(req)
   if: flag
       matches += 1
   ```
@@ -2586,14 +2586,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463)
+- [`net.event\evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463)
 
   Создает новый object запроса, который необходимо заполнить parameter запроса. callback выполняется, когда запрос завершен или произошла ошибка.
 
   **Форма вызова [`evhttp_request_new`](../../docs/core_catalog/bindings/net.lm2#L10463):**
 
   ```lm2
-  net\event\libevent\evhttp_request_new(input_cb input_arg)
+  net.event\libevent\evhttp_request_new(input_cb input_arg)
   ```
 
   <details>
@@ -2613,14 +2613,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551)
+- [`net.event\evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551)
 
   Становится владельцем object запроса
 
   **Форма вызова [`evhttp_request_own`](../../docs/core_catalog/bindings/net.lm2#L15551):**
 
   ```lm2
-  net\event\libevent\evhttp_request_own(input_req)
+  net.event\libevent\evhttp_request_own(input_req)
   ```
 
   <details>
@@ -2640,14 +2640,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624)
+- [`net.event\evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624)
 
   Включить доставку фрагментов запрашивающей стороне.
 
   **Форма вызова [`evhttp_request_set_chunked_cb`](../../docs/core_catalog/bindings/net.lm2#L13624):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
+  net.event\libevent\evhttp_request_set_chunked_cb(input_arg1 input_cb)
   ```
 
   **Реализация C:** [http.c:4253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibevent%2Fhttp.c&lang=ru#line-4253)
@@ -2660,14 +2660,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636)
+- [`net.event\evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636)
 
   Установите callback для ошибок
 
   **Форма вызова [`evhttp_request_set_error_cb`](../../docs/core_catalog/bindings/net.lm2#L13636):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
+  net.event\libevent\evhttp_request_set_error_cb(input_arg1 input_arg2)
   ```
 
   <details>
@@ -2689,14 +2689,14 @@ HTTP-сервер связывает адрес прослушивания с о
 
   [По теме: Как HTTP clients и servers обмениваются requests и responses](../read.html?doc=html/reading/http.ru.md&lang=ru)
 
-- [`net\event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664)
+- [`net.event\evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664)
 
   Установите callback, который будет вызываться по завершении запроса function evhttp_send_*.
 
   **Форма вызова [`evhttp_request_set_on_complete_cb`](../../docs/core_catalog/bindings/net.lm2#L13664):**
 
   ```lm2
-  net\event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
+  net.event\libevent\evhttp_request_set_on_complete_cb(input_req input_cb input_cb_arg)
   ```
 
   <details>

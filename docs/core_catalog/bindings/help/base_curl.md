@@ -13,7 +13,7 @@ SameProtocol:
     const: expected :@char
     return: int
     run:
-        return: net\curl\curl_strequal(supplied expected)
+        return: net.curl\curl_strequal(supplied expected)
 ```
 
 A result of 1 means the names match when ASCII letter case is ignored.
@@ -101,7 +101,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_easy_cleanup`](../net.lm2#L3104):**
 
 ```lm2
-net\curl\curl_easy_cleanup(input_curl)
+net.curl\curl_easy_cleanup(input_curl)
 ```
 
 **C implementation:** [easy.c:883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
@@ -133,7 +133,7 @@ CURL_EXTERN CURL * curl_easy_duphandle ( CURL * curl )
 **Call shape [`curl_easy_duphandle`](../net.lm2#L3069):**
 
 ```lm2
-net\curl\curl_easy_duphandle(input_curl)
+net.curl\curl_easy_duphandle(input_curl)
 ```
 
 <details>
@@ -185,7 +185,7 @@ CURL_EXTERN char * curl_easy_escape ( CURL * curl , const char * string , int le
 **Call shape [`curl_easy_escape`](../net.lm2#L2570):**
 
 ```lm2
-net\curl\curl_easy_escape(input_curl input_string input_length)
+net.curl\curl_easy_escape(input_curl input_string input_length)
 ```
 
 <details>
@@ -297,7 +297,7 @@ curl_easy_getinfo(easy, CURLINFO_ACTIVESOCKET, socket);
 **Call shape [`curl_easy_getinfo_activesocket`](../typed/curl.lm2#L425):**
 
 ```lm2
-net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
+net.curl\curl_easy_getinfo_activesocket(input_easy input_socket)
 ```
 
 <a id="worked-capi_041bb469d3981de5"></a>
@@ -306,8 +306,8 @@ net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
 After the transfer, check whether the connection has an active socket.
 
 ```lm2
-socket :net\curl\curl_socket_t
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+socket :net.curl\curl_socket_t
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_activesocket(easy, @socket)
 connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
 ```
 
@@ -339,7 +339,7 @@ curl_easy_getinfo(easy, CURLINFO_CERTINFO, certificates);
 **Call shape [`curl_easy_getinfo_certinfo`](../typed/curl.lm2#L401):**
 
 ```lm2
-net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
+net.curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
 ```
 
 <a id="worked-capi_71867c21a4060fd2"></a>
@@ -348,8 +348,8 @@ net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
 Enable `CURLOPT_CERTINFO` before the HTTPS request and read the certificate chain details after the transfer.
 
 ```lm2
-chain :@net\curl\struct_curl_certinfo
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+chain :@net.curl\struct_curl_certinfo
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_certinfo(easy, @chain)
 readable :int (status = 0 && chain != 0)
 ```
 
@@ -381,7 +381,7 @@ curl_easy_getinfo(easy, CURLINFO_COOKIELIST, cookies);
 **Call shape [`curl_easy_getinfo_cookielist`](../typed/curl.lm2#L417):**
 
 ```lm2
-net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
+net.curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
 ```
 
 <a id="worked-capi_5bd8bd198bc578b7"></a>
@@ -390,11 +390,11 @@ net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
 Ask for a copy of the cookie list to find out whether libcurl has stored any cookies.
 
 ```lm2
-cookies :@net\curl\struct_curl_slist
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+cookies :@net.curl\struct_curl_slist
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_cookielist(easy, @cookies)
 hasCookies :int (status = 0 && cookies != 0)
 if: hasCookies
-    net\curl\curl_slist_free_all(cookies)
+    net.curl\curl_slist_free_all(cookies)
 ```
 
 An empty list leaves `hasCookies` at 0. Release a nonempty list once the test is complete.
@@ -425,7 +425,7 @@ curl_easy_getinfo(easy, CURLINFO_EFFECTIVE_URL, url);
 **Call shape [`curl_easy_getinfo_effective_url`](../typed/curl.lm2#L457):**
 
 ```lm2
-net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
+net.curl\curl_easy_getinfo_effective_url(input_easy input_url)
 ```
 
 <a id="worked-capi_7b203014f78d8912"></a>
@@ -435,7 +435,7 @@ After following a redirect from `/old` to `/new`, retrieve the final request URL
 
 ```lm2
 finalUrl :@char
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
 canRead :int (status = 0 && finalUrl != 0)
 ```
 
@@ -467,7 +467,7 @@ curl_easy_getinfo(easy, CURLINFO_RESPONSE_CODE, status);
 **Call shape [`curl_easy_getinfo_response_code`](../typed/curl.lm2#L449):**
 
 ```lm2
-net\curl\curl_easy_getinfo_response_code(input_easy input_status)
+net.curl\curl_easy_getinfo_response_code(input_easy input_status)
 ```
 
 <a id="worked-capi_cf6f10ba3fefb776"></a>
@@ -477,7 +477,7 @@ After an HTTP request, check whether the server returned 404. The easy handle re
 
 ```lm2
 response :long 0
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_response_code(easy, @response)
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_response_code(easy, @response)
 notFound :int (status = 0 && response = 404)
 ```
 
@@ -509,7 +509,7 @@ curl_easy_getinfo(easy, CURLINFO_SIZE_DOWNLOAD_T, bytes);
 **Call shape [`curl_easy_getinfo_size_download_t`](../typed/curl.lm2#L409):**
 
 ```lm2
-net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
+net.curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
 ```
 
 <a id="worked-capi_46f10466f2814998"></a>
@@ -518,8 +518,8 @@ net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
 Check the downloaded data against an expected length of 4,096 bytes using the easy handle after a transfer.
 
 ```lm2
-bytes :net\curl\curl_off_t 0
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+bytes :net.curl\curl_off_t 0
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_size_download_t(easy, @bytes)
 completeLength :int (status = 0 && bytes = 4096)
 ```
 
@@ -551,7 +551,7 @@ curl_easy_getinfo(easy, CURLINFO_TLS_SSL_PTR, session);
 **Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../typed/curl.lm2#L433):**
 
 ```lm2
-net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
+net.curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
 ```
 
 <a id="worked-capi_1c543750085015d0"></a>
@@ -560,8 +560,8 @@ net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
 Query the TLS implementation during an HTTPS transfer.
 
 ```lm2
-session :@net\curl\struct_curl_tlssessioninfo
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+session :@net.curl\struct_curl_tlssessioninfo
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
 hasInfo :int (status = 0 && session != 0)
 ```
 
@@ -593,7 +593,7 @@ curl_easy_getinfo(easy, CURLINFO_TOTAL_TIME, seconds);
 **Call shape [`curl_easy_getinfo_total_time`](../typed/curl.lm2#L441):**
 
 ```lm2
-net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
+net.curl\curl_easy_getinfo_total_time(input_easy input_seconds)
 ```
 
 <a id="worked-capi_24ad6ec9182dd704"></a>
@@ -603,7 +603,7 @@ Did the last transfer on the easy handle take more than a quarter of a second?
 
 ```lm2
 seconds :double 0.0
-status :net\curl\CURLcode net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+status :net.curl\CURLcode net.curl\curl_easy_getinfo_total_time(easy, @seconds)
 slow :int (status = 0 && seconds > 0.25)
 ```
 
@@ -661,7 +661,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_easy_header`](../net.lm2#L2610):**
 
 ```lm2
-net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
+net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
 ```
 
 **C implementation — source variants:** [headers.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-56) · [headers.c:485](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-485)
@@ -711,7 +711,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_easy_init`](../net.lm2#L3004):**
 
 ```lm2
-net\curl\curl_easy_init()
+net.curl\curl_easy_init()
 ```
 
 **C implementation:** [easy.c:368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
@@ -766,7 +766,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_easy_nextheader`](../net.lm2#L2747):**
 
 ```lm2
-net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
+net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
 ```
 
 **C implementation — source variants:** [headers.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-218) · [headers.c:501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-501)
@@ -796,7 +796,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_id ( CURLoption i
 **Call shape [`curl_easy_option_by_id`](../net.lm2#L2104):**
 
 ```lm2
-net\curl\curl_easy_option_by_id(input_id)
+net.curl\curl_easy_option_by_id(input_id)
 ```
 
 **C implementation — source variants:** [easygetopt.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-59) · [easygetopt.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-85)
@@ -826,7 +826,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_by_name ( const char
 **Call shape [`curl_easy_option_by_name`](../net.lm2#L2145):**
 
 ```lm2
-net\curl\curl_easy_option_by_name(input_name)
+net.curl\curl_easy_option_by_name(input_name)
 ```
 
 **C implementation — source variants:** [easygetopt.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-53) · [easygetopt.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-79)
@@ -858,7 +858,7 @@ CURL_EXTERN const struct curl_easyoption * curl_easy_option_next ( const struct 
 **Call shape [`curl_easy_option_next`](../net.lm2#L3196):**
 
 ```lm2
-net\curl\curl_easy_option_next(input_prev)
+net.curl\curl_easy_option_next(input_prev)
 ```
 
 **C implementation — source variants:** [easygetopt.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-65) · [easygetopt.c:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-91)
@@ -891,7 +891,7 @@ CURL_EXTERN CURLcode curl_easy_pause ( CURL * curl , int action )
 **Call shape [`curl_easy_pause`](../net.lm2#L2661):**
 
 ```lm2
-net\curl\curl_easy_pause(input_curl input_action)
+net.curl\curl_easy_pause(input_curl input_action)
 ```
 
 <details>
@@ -965,7 +965,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_easy_perform`](../net.lm2#L3079):**
 
 ```lm2
-net\curl\curl_easy_perform(input_curl)
+net.curl\curl_easy_perform(input_curl)
 ```
 
 **C implementation:** [easy.c:849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
@@ -1000,7 +1000,7 @@ CURL_EXTERN CURLcode curl_easy_recv ( CURL * curl , void * buffer , size_t bufle
 **Call shape [`curl_easy_recv`](../net.lm2#L2678):**
 
 ```lm2
-net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
+net.curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
 ```
 
 <details>
@@ -1040,7 +1040,7 @@ CURL_EXTERN void curl_easy_reset ( CURL * curl )
 **Call shape [`curl_easy_reset`](../net.lm2#L3110):**
 
 ```lm2
-net\curl\curl_easy_reset(input_curl)
+net.curl\curl_easy_reset(input_curl)
 ```
 
 <details>
@@ -1091,7 +1091,7 @@ CURL_EXTERN CURLcode curl_easy_send ( CURL * curl , const void * buffer , size_t
 **Call shape [`curl_easy_send`](../net.lm2#L2627):**
 
 ```lm2
-net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
+net.curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
 ```
 
 <details>
@@ -1185,7 +1185,7 @@ curl_easy_setopt(easy, CURLOPT_CHUNK_BGN_FUNCTION, onBegin);
 **Call shape [`curl_easy_setopt_chunk_bgn_function`](../typed/curl.lm2#L489):**
 
 ```lm2
-net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
+net.curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
 ```
 
 <a id="worked-capi_2586e6260bf390c4"></a>
@@ -1194,7 +1194,7 @@ net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
 For a wildcard download, have `onBegin` check the size of each file before reading it.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
 filterReady :int (status = 0)
 ```
 
@@ -1226,7 +1226,7 @@ curl_easy_setopt(easy, CURLOPT_CHUNK_END_FUNCTION, onEnd);
 **Call shape [`curl_easy_setopt_chunk_end_function`](../typed/curl.lm2#L497):**
 
 ```lm2
-net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
+net.curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
 ```
 
 <a id="worked-capi_62f13ac2eff6708f"></a>
@@ -1235,7 +1235,7 @@ net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
 Use `onEnd` to close the current output file during a wildcard download.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_chunk_end_function(easy onEnd)
 finishReady :int (status = 0)
 ```
 
@@ -1267,7 +1267,7 @@ curl_easy_setopt(easy, CURLOPT_CLOSESOCKETFUNCTION, closeSocket);
 **Call shape [`curl_easy_setopt_closesocketfunction`](../typed/curl.lm2#L505):**
 
 ```lm2
-net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
+net.curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
 ```
 
 <a id="worked-capi_e42afc6b152f409e"></a>
@@ -1276,7 +1276,7 @@ net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
 The application tracks open sockets. Register `closeSocket` to remove each socket from the list when it closes.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
 closeReady :int (status = 0)
 ```
 
@@ -1308,7 +1308,7 @@ curl_easy_setopt(easy, CURLOPT_CONV_FROM_NETWORK_FUNCTION, convert);
 **Call shape [`curl_easy_setopt_conv_from_network_function`](../typed/curl.lm2#L513):**
 
 ```lm2
-net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
+net.curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 ```
 
 <a id="worked-capi_92b588d04ba30ab4"></a>
@@ -1317,7 +1317,7 @@ net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
 Check whether the legacy `convert` callback can convert incoming data.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_conv_from_network_function(easy convert)
 unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
 ```
 
@@ -1349,7 +1349,7 @@ curl_easy_setopt(easy, CURLOPT_CURLU, address);
 **Call shape [`curl_easy_setopt_curlu`](../typed/curl.lm2#L560):**
 
 ```lm2
-net\curl\curl_easy_setopt_curlu(input_easy input_address)
+net.curl\curl_easy_setopt_curlu(input_easy input_address)
 ```
 
 <a id="worked-capi_1faa1ea1b41eda07"></a>
@@ -1358,7 +1358,7 @@ net\curl\curl_easy_setopt_curlu(input_easy input_address)
 The application has assembled a host and path in the `CURLU` handle `address`. Pass the complete handle.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_curlu(easy address)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_curlu(easy address)
 targetSet :int (status = 0)
 ```
 
@@ -1390,7 +1390,7 @@ curl_easy_setopt(easy, CURLOPT_DEBUGFUNCTION, onDebug);
 **Call shape [`curl_easy_setopt_debugfunction`](../typed/curl.lm2#L568):**
 
 ```lm2
-net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
+net.curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
 ```
 
 <a id="worked-capi_dddcfdf81bdd6edd"></a>
@@ -1399,7 +1399,7 @@ net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
 With `CURLOPT_VERBOSE` enabled, have `onDebug` count incoming response headers.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_debugfunction(easy onDebug)
 traceReady :int (status = 0)
 ```
 
@@ -1431,7 +1431,7 @@ curl_easy_setopt(easy, CURLOPT_ERRORBUFFER, buffer);
 **Call shape [`curl_easy_setopt_errorbuffer`](../typed/curl.lm2#L576):**
 
 ```lm2
-net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
+net.curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
 ```
 
 <a id="worked-capi_2c770dc064774799"></a>
@@ -1441,7 +1441,7 @@ Reserve 256 bytes for diagnostic text, matching `CURL_ERROR_SIZE` in the library
 
 ```lm2
 message :[256]char
-status :net\curl\CURLcode net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+status :net.curl\CURLcode net.curl\curl_easy_setopt_errorbuffer(easy, @message[0])
 attached :int (status = 0)
 ```
 
@@ -1473,7 +1473,7 @@ curl_easy_setopt(easy, CURLOPT_FNMATCH_FUNCTION, match);
 **Call shape [`curl_easy_setopt_fnmatch_function`](../typed/curl.lm2#L584):**
 
 ```lm2
-net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
+net.curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
 ```
 
 <a id="worked-capi_d1a8d3c433beab28"></a>
@@ -1482,7 +1482,7 @@ net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
 For a wildcard transfer using `*.csv`, have `match` treat `csv` and `CSV` as equivalent.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_fnmatch_function(easy match)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_fnmatch_function(easy match)
 matcherReady :int (status = 0)
 ```
 
@@ -1514,7 +1514,7 @@ curl_easy_setopt(easy, CURLOPT_HSTSREADFUNCTION, readEntry);
 **Call shape [`curl_easy_setopt_hstsreadfunction`](../typed/curl.lm2#L592):**
 
 ```lm2
-net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
+net.curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
 ```
 
 <a id="worked-capi_e183e38a563c16a1"></a>
@@ -1523,7 +1523,7 @@ net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
 Enable HSTS to require HTTPS for known hosts. Use `readEntry` to restore saved rules.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
 readerReady :int (status = 0)
 ```
 
@@ -1555,7 +1555,7 @@ curl_easy_setopt(easy, CURLOPT_HSTSWRITEFUNCTION, writeEntry);
 **Call shape [`curl_easy_setopt_hstswritefunction`](../typed/curl.lm2#L600):**
 
 ```lm2
-net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
+net.curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
 ```
 
 <a id="worked-capi_42f6fb76f9a66ed1"></a>
@@ -1564,7 +1564,7 @@ net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
 Use `writeEntry` to save each host name and the expiry time of its HTTPS requirement in the HSTS cache.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
 writerReady :int (status = 0)
 ```
 
@@ -1596,7 +1596,7 @@ curl_easy_setopt(easy, CURLOPT_HTTPHEADER, headers);
 **Call shape [`curl_easy_setopt_httpheader`](../typed/curl.lm2#L552):**
 
 ```lm2
-net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
+net.curl\curl_easy_setopt_httpheader(input_easy input_headers)
 ```
 
 <a id="worked-capi_cd8c5be376c57fe5"></a>
@@ -1605,7 +1605,7 @@ net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
 The headers list contains an Accept header requesting JSON. Attach the list to the easy handle.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_httpheader(easy headers)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_httpheader(easy headers)
 attached :int (status = 0)
 ```
 
@@ -1637,7 +1637,7 @@ curl_easy_setopt(easy, CURLOPT_HTTPPOST, form);
 **Call shape [`curl_easy_setopt_httppost`](../typed/curl.lm2#L528):**
 
 ```lm2
-net\curl\curl_easy_setopt_httppost(input_easy input_form)
+net.curl\curl_easy_setopt_httppost(input_easy input_form)
 ```
 
 <a id="worked-capi_ad73eb4bd142e7b3"></a>
@@ -1646,7 +1646,7 @@ net\curl\curl_easy_setopt_httppost(input_easy input_form)
 In an older client, `form` points to an existing `curl_httppost` field list. Attach it to the request.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_httppost(easy form)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_httppost(easy form)
 attached :int (status = 0)
 ```
 
@@ -1678,7 +1678,7 @@ curl_easy_setopt(easy, CURLOPT_INFILESIZE_LARGE, bytes);
 **Call shape [`curl_easy_setopt_infilesize_large`](../typed/curl.lm2#L544):**
 
 ```lm2
-net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
+net.curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
 ```
 
 <a id="worked-capi_cb22c5eb1211a1a3"></a>
@@ -1687,8 +1687,8 @@ net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
 Set the upload size on easy before sending an 8 MiB file.
 
 ```lm2
-bytes :net\curl\curl_off_t 8388608
-status :net\curl\CURLcode net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+bytes :net.curl\curl_off_t 8388608
+status :net.curl\CURLcode net.curl\curl_easy_setopt_infilesize_large(easy bytes)
 sizeSet :int (status = 0)
 ```
 
@@ -1720,7 +1720,7 @@ curl_easy_setopt(easy, CURLOPT_INTERLEAVEFUNCTION, receiveFrame);
 **Call shape [`curl_easy_setopt_interleavefunction`](../typed/curl.lm2#L608):**
 
 ```lm2
-net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
+net.curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
 ```
 
 <a id="worked-capi_b62388d25c4691ec"></a>
@@ -1729,7 +1729,7 @@ net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
 A camera sends RTP media over its RTSP control connection. Route these data blocks to `receiveFrame`.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
 receiverReady :int (status = 0)
 ```
 
@@ -1761,7 +1761,7 @@ curl_easy_setopt(easy, CURLOPT_IOCTLFUNCTION, onControl);
 **Call shape [`curl_easy_setopt_ioctlfunction`](../typed/curl.lm2#L616):**
 
 ```lm2
-net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
+net.curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
 ```
 
 <a id="worked-capi_eb3aaa15c7b77d2b"></a>
@@ -1770,7 +1770,7 @@ net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
 An older client may resend a file after a redirect. Register `onControl` to restart reading from the beginning.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_ioctlfunction(easy onControl)
 controlReady :int (status = 0)
 ```
 
@@ -1802,7 +1802,7 @@ curl_easy_setopt(easy, CURLOPT_MIMEPOST, form);
 **Call shape [`curl_easy_setopt_mimepost`](../typed/curl.lm2#L536):**
 
 ```lm2
-net\curl\curl_easy_setopt_mimepost(input_easy input_form)
+net.curl\curl_easy_setopt_mimepost(input_easy input_form)
 ```
 
 <a id="worked-capi_7c8e58db67765ab8"></a>
@@ -1811,7 +1811,7 @@ net\curl\curl_easy_setopt_mimepost(input_easy input_form)
 Attach a photo to a report. Assume `form` contains two MIME parts, the text and the image file.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_mimepost(easy form)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_mimepost(easy form)
 attached :int (status = 0)
 ```
 
@@ -1843,7 +1843,7 @@ curl_easy_setopt(easy, CURLOPT_OPENSOCKETFUNCTION, openSocket);
 **Call shape [`curl_easy_setopt_opensocketfunction`](../typed/curl.lm2#L632):**
 
 ```lm2
-net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
+net.curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
 ```
 
 <a id="worked-capi_b9f3ab5aa48bb728"></a>
@@ -1852,7 +1852,7 @@ net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
 Use `openSocket` to create sockets and log the descriptors in the application.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_opensocketfunction(easy openSocket)
 openerReady :int (status = 0)
 ```
 
@@ -1884,7 +1884,7 @@ curl_easy_setopt(easy, CURLOPT_POSTFIELDS, body);
 **Call shape [`curl_easy_setopt_postfields`](../typed/curl.lm2#L640):**
 
 ```lm2
-net\curl\curl_easy_setopt_postfields(input_easy input_body)
+net.curl\curl_easy_setopt_postfields(input_easy input_body)
 ```
 
 <a id="worked-capi_df65aac35b6dd71d"></a>
@@ -1893,7 +1893,7 @@ net\curl\curl_easy_setopt_postfields(input_easy input_body)
 Let `body` point to the null-terminated C string `page=2&limit=10`. Use it as the POST request body.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_postfields(easy body)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_postfields(easy body)
 bodySet :int (status = 0)
 ```
 
@@ -1925,7 +1925,7 @@ curl_easy_setopt(easy, CURLOPT_PREREQFUNCTION, beforeRequest);
 **Call shape [`curl_easy_setopt_prereqfunction`](../typed/curl.lm2#L648):**
 
 ```lm2
-net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
+net.curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
 ```
 
 <a id="worked-capi_851ec29a8dbf6da2"></a>
@@ -1934,7 +1934,7 @@ net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
 The client logs the peer address after connecting. Register `beforeRequest` for this step.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
 checkReady :int (status = 0)
 ```
 
@@ -1966,7 +1966,7 @@ curl_easy_setopt(easy, CURLOPT_PROGRESSFUNCTION, onProgress);
 **Call shape [`curl_easy_setopt_progressfunction`](../typed/curl.lm2#L656):**
 
 ```lm2
-net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
+net.curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
 ```
 
 <a id="worked-capi_f8c099c40fe319ba"></a>
@@ -1975,7 +1975,7 @@ net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
 A legacy progress display `onProgress` takes `double` counters. Register it with `CURLOPT_NOPROGRESS` disabled.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_progressfunction(easy onProgress)
 progressReady :int (status = 0)
 ```
 
@@ -2007,7 +2007,7 @@ curl_easy_setopt(easy, CURLOPT_READFUNCTION, readBody);
 **Call shape [`curl_easy_setopt_readfunction`](../typed/curl.lm2#L664):**
 
 ```lm2
-net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
+net.curl\curl_easy_setopt_readfunction(input_easy input_readBody)
 ```
 
 <a id="worked-capi_a84a3d416eff9faa"></a>
@@ -2016,7 +2016,7 @@ net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
 Send a file in chunks. Use `readBody` to fill the next buffer supplied by libcurl.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_readfunction(easy readBody)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_readfunction(easy readBody)
 readerReady :int (status = 0)
 ```
 
@@ -2048,7 +2048,7 @@ curl_easy_setopt(easy, CURLOPT_RESOLVER_START_FUNCTION, beforeResolve);
 **Call shape [`curl_easy_setopt_resolver_start_function`](../typed/curl.lm2#L672):**
 
 ```lm2
-net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
+net.curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
 ```
 
 <a id="worked-capi_bb21757badaa54e4"></a>
@@ -2057,7 +2057,7 @@ net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve
 Use `beforeResolve` to record when the lookup of a host address starts.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
 clockReady :int (status = 0)
 ```
 
@@ -2089,7 +2089,7 @@ curl_easy_setopt(easy, CURLOPT_SEEKFUNCTION, seek);
 **Call shape [`curl_easy_setopt_seekfunction`](../typed/curl.lm2#L680):**
 
 ```lm2
-net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
+net.curl\curl_easy_setopt_seekfunction(input_easy input_seek)
 ```
 
 <a id="worked-capi_f66d72a3126c2e4c"></a>
@@ -2098,7 +2098,7 @@ net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
 Resending a file may require reading earlier data again. Register `seek` to reposition the file.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_seekfunction(easy seek)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_seekfunction(easy seek)
 seekReady :int (status = 0)
 ```
 
@@ -2130,7 +2130,7 @@ curl_easy_setopt(easy, CURLOPT_SHARE, share);
 **Call shape [`curl_easy_setopt_share`](../typed/curl.lm2#L465):**
 
 ```lm2
-net\curl\curl_easy_setopt_share(input_easy input_share)
+net.curl\curl_easy_setopt_share(input_easy input_share)
 ```
 
 <a id="worked-capi_02e8c04c6270368e"></a>
@@ -2139,7 +2139,7 @@ net\curl\curl_easy_setopt_share(input_easy input_share)
 Attach a `share` handle configured for a shared DNS cache.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_share(easy share)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_share(easy share)
 sharedDns :int (status = 0)
 ```
 
@@ -2171,7 +2171,7 @@ curl_easy_setopt(easy, CURLOPT_SOCKOPTFUNCTION, configureSocket);
 **Call shape [`curl_easy_setopt_sockoptfunction`](../typed/curl.lm2#L688):**
 
 ```lm2
-net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
+net.curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
 ```
 
 <a id="worked-capi_fff172a9e68896d7"></a>
@@ -2180,7 +2180,7 @@ net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
 Let `configureSocket` choose the socket buffer size before connecting.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
 setupReady :int (status = 0)
 ```
 
@@ -2212,7 +2212,7 @@ curl_easy_setopt(easy, CURLOPT_SSH_HOSTKEYFUNCTION, checkHostKey);
 **Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../typed/curl.lm2#L696):**
 
 ```lm2
-net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
+net.curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
 ```
 
 <a id="worked-capi_1655242d77493420"></a>
@@ -2221,7 +2221,7 @@ net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
 For an SFTP connection, delegate host key verification to `checkHostKey` with a known expected key.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
 checkReady :int (status = 0)
 ```
 
@@ -2253,7 +2253,7 @@ curl_easy_setopt(easy, CURLOPT_SSH_KEYFUNCTION, compareKeys);
 **Call shape [`curl_easy_setopt_ssh_keyfunction`](../typed/curl.lm2#L704):**
 
 ```lm2
-net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
+net.curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
 ```
 
 <a id="worked-capi_cba389d5d1d9133d"></a>
@@ -2262,7 +2262,7 @@ net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
 With a `known_hosts` file configured, have `compareKeys` check the server key against the stored key.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
 comparisonReady :int (status = 0)
 ```
 
@@ -2294,7 +2294,7 @@ curl_easy_setopt(easy, CURLOPT_SSL_CTX_FUNCTION, configureTls);
 **Call shape [`curl_easy_setopt_ssl_ctx_function`](../typed/curl.lm2#L712):**
 
 ```lm2
-net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
+net.curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
 ```
 
 <a id="worked-capi_20bddeea57719574"></a>
@@ -2303,7 +2303,7 @@ net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
 The application supplies a set of trusted certificates. Use `configureTls` to add them to the TLS context.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
 setupReady :int (status = 0)
 ```
 
@@ -2335,7 +2335,7 @@ curl_easy_setopt(easy, CURLOPT_STDERR, stream);
 **Call shape [`curl_easy_setopt_stderr`](../typed/curl.lm2#L473):**
 
 ```lm2
-net\curl\curl_easy_setopt_stderr(input_easy input_stream)
+net.curl\curl_easy_setopt_stderr(input_easy input_stream)
 ```
 
 <a id="worked-capi_a73dcead24380559"></a>
@@ -2344,7 +2344,7 @@ net\curl\curl_easy_setopt_stderr(input_easy input_stream)
 Choose an open file stream `stream` for diagnostic output.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_stderr(easy stream)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_stderr(easy stream)
 logSelected :int (status = 0)
 ```
 
@@ -2376,7 +2376,7 @@ curl_easy_setopt(easy, CURLOPT_STREAM_DEPENDS, parentTransfer);
 **Call shape [`curl_easy_setopt_stream_depends`](../typed/curl.lm2#L520):**
 
 ```lm2
-net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
+net.curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
 ```
 
 <a id="worked-capi_4abbf7a853f41760"></a>
@@ -2385,7 +2385,7 @@ net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
 A legacy client marks an image transfer as dependent on the page transfer `parentTransfer`.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_stream_depends(easy parentTransfer)
 accepted :int (status = 0)
 ```
 
@@ -2417,7 +2417,7 @@ curl_easy_setopt(easy, CURLOPT_TIMEOUT_MS, milliseconds);
 **Call shape [`curl_easy_setopt_timeout_ms`](../typed/curl.lm2#L624):**
 
 ```lm2
-net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
+net.curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
 ```
 
 <a id="worked-capi_4917216838ac4ff3"></a>
@@ -2427,7 +2427,7 @@ Allow one and a half seconds for the next request on easy, including connection 
 
 ```lm2
 milliseconds :long 1500
-status :net\curl\CURLcode net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_timeout_ms(easy milliseconds)
 configured :int (status = 0)
 ```
 
@@ -2459,7 +2459,7 @@ curl_easy_setopt(easy, CURLOPT_TRAILERFUNCTION, appendHeaders);
 **Call shape [`curl_easy_setopt_trailerfunction`](../typed/curl.lm2#L728):**
 
 ```lm2
-net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
+net.curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
 ```
 
 <a id="worked-capi_fc270ae18b6eaf82"></a>
@@ -2468,7 +2468,7 @@ net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
 The checksum becomes known only after reading the entire file. Use `appendHeaders` to add it to the trailing headers.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
 trailerReady :int (status = 0)
 ```
 
@@ -2500,7 +2500,7 @@ curl_easy_setopt(easy, CURLOPT_URL, url);
 **Call shape [`curl_easy_setopt_url`](../typed/curl.lm2#L720):**
 
 ```lm2
-net\curl\curl_easy_setopt_url(input_easy input_url)
+net.curl\curl_easy_setopt_url(input_easy input_url)
 ```
 
 <a id="worked-capi_979a7bf098201461"></a>
@@ -2509,9 +2509,9 @@ net\curl\curl_easy_setopt_url(input_easy input_url)
 Let `url` point to the null-terminated C string `https://example.org/`. Start the request once libcurl accepts the address.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_url(easy url)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_url(easy url)
 if: status = 0
-    status := net\curl\curl_easy_perform(easy)
+    status := net.curl\curl_easy_perform(easy)
 ```
 
 A setup failure skips the request. Otherwise `status` holds the transfer result. Query the HTTP response code separately.
@@ -2542,7 +2542,7 @@ curl_easy_setopt(easy, CURLOPT_WRITEDATA, context);
 **Call shape [`curl_easy_setopt_writedata`](../typed/curl.lm2#L481):**
 
 ```lm2
-net\curl\curl_easy_setopt_writedata(input_easy input_context)
+net.curl\curl_easy_setopt_writedata(input_easy input_context)
 ```
 
 <a id="worked-capi_39d6a2a49c67622e"></a>
@@ -2552,7 +2552,7 @@ The installed write callback adds each block size to a counter. Supply the addre
 
 ```lm2
 received :size_t 0
-status :net\curl\CURLcode net\curl\curl_easy_setopt_writedata(easy, @received)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_writedata(easy, @received)
 ```
 
 Two 512-byte blocks bring the count to 1024. Keep the counter alive throughout the callbacks.
@@ -2583,7 +2583,7 @@ curl_easy_setopt(easy, CURLOPT_WRITEFUNCTION, receiveBody);
 **Call shape [`curl_easy_setopt_writefunction`](../typed/curl.lm2#L736):**
 
 ```lm2
-net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
+net.curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
 ```
 
 <a id="worked-capi_f3bffa7b9a42dd97"></a>
@@ -2592,7 +2592,7 @@ net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
 Collect the response in memory. Register `receiveBody` to append each block to the bytes already stored.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_writefunction(easy receiveBody)
 receiverReady :int (status = 0)
 ```
 
@@ -2624,7 +2624,7 @@ curl_easy_setopt(easy, CURLOPT_XFERINFOFUNCTION, onProgress);
 **Call shape [`curl_easy_setopt_xferinfofunction`](../typed/curl.lm2#L744):**
 
 ```lm2
-net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
+net.curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
 ```
 
 <a id="worked-capi_7dc95a54224e822a"></a>
@@ -2633,7 +2633,7 @@ net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
 Report download progress in bytes using `onProgress`. Disable `CURLOPT_NOPROGRESS` first.
 
 ```lm2
-status :net\curl\CURLcode net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+status :net.curl\CURLcode net.curl\curl_easy_setopt_xferinfofunction(easy onProgress)
 progressReady :int (status = 0)
 ```
 
@@ -2668,7 +2668,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_export ( CURL * curl , curl_ssls_export_cb *
 **Call shape [`curl_easy_ssls_export`](../net.lm2#L2714):**
 
 ```lm2
-net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
+net.curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
 ```
 
 <details>
@@ -2716,7 +2716,7 @@ CURL_EXTERN CURLcode curl_easy_ssls_import ( CURL * curl , const char * session_
 **Call shape [`curl_easy_ssls_import`](../net.lm2#L2555):**
 
 ```lm2
-net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
+net.curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
 ```
 
 <details>
@@ -2778,7 +2778,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_easy_strerror`](../net.lm2#L2094):**
 
 ```lm2
-net\curl\curl_easy_strerror(input_error)
+net.curl\curl_easy_strerror(input_error)
 ```
 
 <a id="worked-capi_2f7fae68b63fb233"></a>
@@ -2787,7 +2787,7 @@ net\curl\curl_easy_strerror(input_error)
 Save the address returned by `curl_easy_strerror` and check it before accessing the data.
 
 ```lm2
-const: address :@char net\curl\curl_easy_strerror(givenError)
+const: address :@char net.curl\curl_easy_strerror(givenError)
 hasAddress :int (address != 0)
 ```
 
@@ -2836,7 +2836,7 @@ CURL_EXTERN char * curl_easy_unescape ( CURL * curl , const char * string , int 
 **Call shape [`curl_easy_unescape`](../net.lm2#L2587):**
 
 ```lm2
-net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
+net.curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
 ```
 
 <details>
@@ -2889,7 +2889,7 @@ CURL_EXTERN CURLcode curl_easy_upkeep ( CURL * curl )
 **Call shape [`curl_easy_upkeep`](../net.lm2#L3085):**
 
 ```lm2
-net\curl\curl_easy_upkeep(input_curl)
+net.curl\curl_easy_upkeep(input_curl)
 ```
 
 <details>
@@ -2933,7 +2933,7 @@ CURL_EXTERN char * curl_escape ( const char * string , int length )
 **Call shape [`curl_escape`](../net.lm2#L2216):**
 
 ```lm2
-net\curl\curl_escape(input_string input_length)
+net.curl\curl_escape(input_string input_length)
 ```
 
 <details>
@@ -3052,7 +3052,7 @@ CURL_EXTERN void curl_free ( void * p )
 **Call shape [`curl_free`](../net.lm2#L3058):**
 
 ```lm2
-net\curl\curl_free(input_p)
+net.curl\curl_free(input_p)
 ```
 
 <a id="worked-capi_570104005b07b024"></a>
@@ -3062,7 +3062,7 @@ Finish using the resource once, even when control reaches this code repeatedly.
 
 ```lm2
 if: releasePending
-    net\curl\curl_free(p)
+    net.curl\curl_free(p)
     releasePending := 0
 ```
 
@@ -3112,7 +3112,7 @@ CURL_EXTERN time_t curl_getdate ( const char * p , const time_t * unused )
 **Call shape [`curl_getdate`](../net.lm2#L2237):**
 
 ```lm2
-net\curl\curl_getdate(input_p input_unused)
+net.curl\curl_getdate(input_p input_unused)
 ```
 
 <details>
@@ -3155,7 +3155,7 @@ CURL_EXTERN char * curl_getenv ( const char * variable )
 **Call shape [`curl_getenv`](../net.lm2#L2166):**
 
 ```lm2
-net\curl\curl_getenv(input_variable)
+net.curl\curl_getenv(input_variable)
 ```
 
 <details>
@@ -3208,7 +3208,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_global_cleanup`](../net.lm2#L3048):**
 
 ```lm2
-net\curl\curl_global_cleanup()
+net.curl\curl_global_cleanup()
 ```
 
 <details>
@@ -3272,7 +3272,7 @@ Replace `postit.example.com` with the address of your POST handler. Example lice
 **Call shape [`curl_global_init`](../net.lm2#L2177):**
 
 ```lm2
-net\curl\curl_global_init(input_flags)
+net.curl\curl_global_init(input_flags)
 ```
 
 <details>
@@ -3325,7 +3325,7 @@ CURL_EXTERN CURLcode curl_global_init_mem ( long flags , curl_malloc_callback m 
 **Call shape [`curl_global_init_mem`](../net.lm2#L2311):**
 
 ```lm2
-net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
+net.curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
 ```
 
 <details>
@@ -3377,7 +3377,7 @@ CURL_EXTERN CURLsslset curl_global_sslset ( curl_sslbackend id , const char * na
 **Call shape [`curl_global_sslset`](../net.lm2#L2290):**
 
 ```lm2
-net\curl\curl_global_sslset(input_id input_name input_avail)
+net.curl\curl_global_sslset(input_id input_name input_avail)
 ```
 
 **C implementation:** [easy.c:350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-350)
@@ -3409,7 +3409,7 @@ CURL_EXTERN CURLcode curl_global_trace ( const char * config )
 **Call shape [`curl_global_trace`](../net.lm2#L2136):**
 
 ```lm2
-net\curl\curl_global_trace(input_config)
+net.curl\curl_global_trace(input_config)
 ```
 
 <details>
@@ -3515,7 +3515,7 @@ CURL_EXTERN curl_mimepart * curl_mime_addpart ( curl_mime * mime )
 **Call shape [`curl_mime_addpart`](../net.lm2#L3207):**
 
 ```lm2
-net\curl\curl_mime_addpart(input_mime)
+net.curl\curl_mime_addpart(input_mime)
 ```
 
 <details>
@@ -3561,7 +3561,7 @@ CURL_EXTERN CURLcode curl_mime_data ( curl_mimepart * part , const char * data ,
 **Call shape [`curl_mime_data`](../net.lm2#L2902):**
 
 ```lm2
-net\curl\curl_mime_data(input_part input_data input_datasize)
+net.curl\curl_mime_data(input_part input_data input_datasize)
 ```
 
 <details>
@@ -3609,7 +3609,7 @@ CURL_EXTERN CURLcode curl_mime_data_cb ( curl_mimepart * part , curl_off_t datas
 **Call shape [`curl_mime_data_cb`](../net.lm2#L2925):**
 
 ```lm2
-net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
+net.curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
 ```
 
 <details>
@@ -3653,7 +3653,7 @@ CURL_EXTERN CURLcode curl_mime_encoder ( curl_mimepart * part , const char * enc
 **Call shape [`curl_mime_encoder`](../net.lm2#L2839):**
 
 ```lm2
-net\curl\curl_mime_encoder(input_part input_encoding)
+net.curl\curl_mime_encoder(input_part input_encoding)
 ```
 
 <details>
@@ -3697,7 +3697,7 @@ CURL_EXTERN CURLcode curl_mime_filedata ( curl_mimepart * part , const char * fi
 **Call shape [`curl_mime_filedata`](../net.lm2#L2852):**
 
 ```lm2
-net\curl\curl_mime_filedata(input_part input_filename)
+net.curl\curl_mime_filedata(input_part input_filename)
 ```
 
 <details>
@@ -3741,7 +3741,7 @@ CURL_EXTERN CURLcode curl_mime_filename ( curl_mimepart * part , const char * fi
 **Call shape [`curl_mime_filename`](../net.lm2#L2860):**
 
 ```lm2
-net\curl\curl_mime_filename(input_part input_filename)
+net.curl\curl_mime_filename(input_part input_filename)
 ```
 
 <a id="worked-capi_702a710aae35a2f4"></a>
@@ -3751,11 +3751,11 @@ Collect the inputs of `curl_mime_filename` in one method description.
 
 ```lm2
 ReadCurlMimeFilename:
-    part :@net\curl\curl_mimepart
+    part :@net.curl\curl_mimepart
     const: filename :@char
-    return: net\curl\CURLcode
+    return: net.curl\CURLcode
     run:
-        return: net\curl\curl_mime_filename(part filename)
+        return: net.curl\curl_mime_filename(part filename)
 ```
 
 Calling `run` yields a `CURLcode` value that another method of the same input type can receive.
@@ -3798,7 +3798,7 @@ CURL_EXTERN void curl_mime_free ( curl_mime * mime )
 **Call shape [`curl_mime_free`](../net.lm2#L3216):**
 
 ```lm2
-net\curl\curl_mime_free(input_mime)
+net.curl\curl_mime_free(input_mime)
 ```
 
 <details>
@@ -3843,7 +3843,7 @@ CURL_EXTERN CURLcode curl_mime_headers ( curl_mimepart * part , struct curl_slis
 **Call shape [`curl_mime_headers`](../net.lm2#L2955):**
 
 ```lm2
-net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
+net.curl\curl_mime_headers(input_part input_headers input_take_ownership)
 ```
 
 <details>
@@ -3886,7 +3886,7 @@ CURL_EXTERN curl_mime * curl_mime_init ( CURL * easy )
 **Call shape [`curl_mime_init`](../net.lm2#L3120):**
 
 ```lm2
-net\curl\curl_mime_init(input_easy)
+net.curl\curl_mime_init(input_easy)
 ```
 
 <details>
@@ -3931,7 +3931,7 @@ CURL_EXTERN CURLcode curl_mime_name ( curl_mimepart * part , const char * name )
 **Call shape [`curl_mime_name`](../net.lm2#L2886):**
 
 ```lm2
-net\curl\curl_mime_name(input_part input_name)
+net.curl\curl_mime_name(input_part input_name)
 ```
 
 <details>
@@ -3975,7 +3975,7 @@ CURL_EXTERN CURLcode curl_mime_subparts ( curl_mimepart * part , curl_mime * sub
 **Call shape [`curl_mime_subparts`](../net.lm2#L2939):**
 
 ```lm2
-net\curl\curl_mime_subparts(input_part input_subparts)
+net.curl\curl_mime_subparts(input_part input_subparts)
 ```
 
 <details>
@@ -4017,7 +4017,7 @@ CURL_EXTERN CURLcode curl_mime_type ( curl_mimepart * part , const char * mimety
 **Call shape [`curl_mime_type`](../net.lm2#L2873):**
 
 ```lm2
-net\curl\curl_mime_type(input_part input_mimetype)
+net.curl\curl_mime_type(input_part input_mimetype)
 ```
 
 <details>
@@ -4171,7 +4171,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_add_handle`](../net.lm2#L2373):**
 
 ```lm2
-net\curl\curl_multi_add_handle(input_m input_curl)
+net.curl\curl_multi_add_handle(input_m input_curl)
 ```
 
 <details>
@@ -4212,7 +4212,7 @@ CURL_EXTERN CURLMcode curl_multi_assign ( CURLM * m , curl_socket_t sockfd , voi
 **Call shape [`curl_multi_assign`](../net.lm2#L2359):**
 
 ```lm2
-net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
+net.curl\curl_multi_assign(input_m input_sockfd input_sockp)
 ```
 
 <details>
@@ -4273,7 +4273,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_cleanup`](../net.lm2#L3132):**
 
 ```lm2
-net\curl\curl_multi_cleanup(input_m)
+net.curl\curl_multi_cleanup(input_m)
 ```
 
 <details>
@@ -4319,7 +4319,7 @@ CURL_EXTERN CURLMcode curl_multi_fdset ( CURLM * m , fd_set * read_fd_set , fd_s
 **Call shape [`curl_multi_fdset`](../net.lm2#L2402):**
 
 ```lm2
-net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
+net.curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
 ```
 
 <details>
@@ -4360,7 +4360,7 @@ CURL_EXTERN CURL * * curl_multi_get_handles ( CURLM * m )
 **Call shape [`curl_multi_get_handles`](../net.lm2#L3150):**
 
 ```lm2
-net\curl\curl_multi_get_handles(input_m)
+net.curl\curl_multi_get_handles(input_m)
 ```
 
 <a id="worked-capi_8a04cab82b5f6cf5"></a>
@@ -4369,7 +4369,7 @@ net\curl\curl_multi_get_handles(input_m)
 Save the address returned by `curl_multi_get_handles` and check it before accessing the data.
 
 ```lm2
-address :@@net\curl\CURL net\curl\curl_multi_get_handles(m)
+address :@@net.curl\CURL net.curl\curl_multi_get_handles(m)
 hasAddress :int (address != 0)
 ```
 
@@ -4416,7 +4416,7 @@ CURL_EXTERN CURLMcode curl_multi_get_offt ( CURLM * m , CURLMinfo_offt info , cu
 **Call shape [`curl_multi_get_offt`](../net.lm2#L2327):**
 
 ```lm2
-net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
+net.curl\curl_multi_get_offt(input_m input_info input_pvalue)
 ```
 
 <details>
@@ -4459,7 +4459,7 @@ to.
 **Call shape [`curl_multi_info_read`](../net.lm2#L2417):**
 
 ```lm2
-net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
+net.curl\curl_multi_info_read(input_m input_msgs_in_queue)
 ```
 
 <details>
@@ -4539,7 +4539,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_init`](../net.lm2#L3014):**
 
 ```lm2
-net\curl\curl_multi_init()
+net.curl\curl_multi_init()
 ```
 
 <details>
@@ -4577,7 +4577,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_disable ( CURLM * m , unsigned int notif
 **Call shape [`curl_multi_notify_disable`](../net.lm2#L2510):**
 
 ```lm2
-net\curl\curl_multi_notify_disable(input_m input_notification)
+net.curl\curl_multi_notify_disable(input_m input_notification)
 ```
 
 **C implementation:** [multi.c:4226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4226)
@@ -4608,7 +4608,7 @@ CURL_EXTERN CURLMcode curl_multi_notify_enable ( CURLM * m , unsigned int notifi
 **Call shape [`curl_multi_notify_enable`](../net.lm2#L2516):**
 
 ```lm2
-net\curl\curl_multi_notify_enable(input_m input_notification)
+net.curl\curl_multi_notify_enable(input_m input_notification)
 ```
 
 **C implementation:** [multi.c:4214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4214)
@@ -4664,7 +4664,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_perform`](../net.lm2#L2431):**
 
 ```lm2
-net\curl\curl_multi_perform(input_m input_running_handles)
+net.curl\curl_multi_perform(input_m input_running_handles)
 ```
 
 <details>
@@ -4733,7 +4733,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_poll`](../net.lm2#L2486):**
 
 ```lm2
-net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
+net.curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
 <details>
@@ -4794,7 +4794,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_multi_remove_handle`](../net.lm2#L2381):**
 
 ```lm2
-net\curl\curl_multi_remove_handle(input_m input_curl)
+net.curl\curl_multi_remove_handle(input_m input_curl)
 ```
 
 <details>
@@ -4871,7 +4871,7 @@ curl_multi_setopt(multi, CURLMOPT_CONTENT_LENGTH_PENALTY_SIZE, bytes);
 **Call shape [`curl_multi_setopt_content_length_penalty_size`](../typed/curl.lm2#L768):**
 
 ```lm2
-net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
+net.curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
 ```
 
 <a id="worked-capi_190857a67dbf4492"></a>
@@ -4880,8 +4880,8 @@ net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
 A legacy HTTP pipeline used a 1 MiB response threshold. Check whether libcurl still accepts it.
 
 ```lm2
-bytes :net\curl\curl_off_t 1048576
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+bytes :net.curl\curl_off_t 1048576
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
 ```
 
 The status is 0. The option remains for compatibility and no longer changes the scheduling of requests.
@@ -4912,7 +4912,7 @@ curl_multi_setopt(multi, CURLMOPT_MAX_TOTAL_CONNECTIONS, limit);
 **Call shape [`curl_multi_setopt_max_total_connections`](../typed/curl.lm2#L776):**
 
 ```lm2
-net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
+net.curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
 ```
 
 <a id="worked-capi_0df37b342782d84a"></a>
@@ -4922,7 +4922,7 @@ Limit the multi handle to six simultaneous connections.
 
 ```lm2
 limit :long 6
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_max_total_connections(multi limit)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_max_total_connections(multi limit)
 configured :int (status = 0)
 ```
 
@@ -4954,7 +4954,7 @@ curl_multi_setopt(multi, CURLMOPT_NOTIFYFUNCTION, onNotify);
 **Call shape [`curl_multi_setopt_notifyfunction`](../typed/curl.lm2#L784):**
 
 ```lm2
-net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
+net.curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
 ```
 
 <a id="worked-capi_ff9b392e35f0d885"></a>
@@ -4963,7 +4963,7 @@ net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
 Let `onNotify` wake the event loop when transfer completion messages arrive.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_notifyfunction(multi onNotify)
 notifierReady :int (status = 0)
 ```
 
@@ -4995,7 +4995,7 @@ curl_multi_setopt(multi, CURLMOPT_PIPELINING_SITE_BL, sites);
 **Call shape [`curl_multi_setopt_pipelining_site_bl`](../typed/curl.lm2#L760):**
 
 ```lm2
-net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
+net.curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
 ```
 
 <a id="worked-capi_64fb6b4273df88e3"></a>
@@ -5004,7 +5004,7 @@ net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
 A legacy client passes a null-terminated list `sites` of hosts excluded from HTTP pipelining.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_pipelining_site_bl(multi sites)
 accepted :int (status = 0)
 ```
 
@@ -5036,7 +5036,7 @@ curl_multi_setopt(multi, CURLMOPT_PUSHFUNCTION, onPush);
 **Call shape [`curl_multi_setopt_pushfunction`](../typed/curl.lm2#L792):**
 
 ```lm2
-net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
+net.curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
 ```
 
 <a id="worked-capi_c0d61211967ca896"></a>
@@ -5045,7 +5045,7 @@ net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
 An HTTP/2 server offers additional files. Register `onPush` to accept only resources the client needs.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_pushfunction(multi onPush)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_pushfunction(multi onPush)
 pushReady :int (status = 0)
 ```
 
@@ -5077,7 +5077,7 @@ curl_multi_setopt(multi, CURLMOPT_SOCKETDATA, context);
 **Call shape [`curl_multi_setopt_socketdata`](../typed/curl.lm2#L752):**
 
 ```lm2
-net\curl\curl_multi_setopt_socketdata(input_multi input_context)
+net.curl\curl_multi_setopt_socketdata(input_multi input_context)
 ```
 
 <a id="worked-capi_6d10a95f27f1aaf7"></a>
@@ -5086,7 +5086,7 @@ net\curl\curl_multi_setopt_socketdata(input_multi input_context)
 One event loop manages the transfer group. Pass the pointer `context` to the socket callback.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_socketdata(multi context)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_socketdata(multi context)
 contextSet :int (status = 0)
 ```
 
@@ -5118,7 +5118,7 @@ curl_multi_setopt(multi, CURLMOPT_SOCKETFUNCTION, onSocket);
 **Call shape [`curl_multi_setopt_socketfunction`](../typed/curl.lm2#L800):**
 
 ```lm2
-net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
+net.curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
 ```
 
 <a id="worked-capi_ee648cfb5e74f23a"></a>
@@ -5127,7 +5127,7 @@ net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
 Integrate the transfer group into an event loop. Use `onSocket` to update the list of watched sockets.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_socketfunction(multi onSocket)
 watcherReady :int (status = 0)
 ```
 
@@ -5159,7 +5159,7 @@ curl_multi_setopt(multi, CURLMOPT_TIMERFUNCTION, onTimer);
 **Call shape [`curl_multi_setopt_timerfunction`](../typed/curl.lm2#L808):**
 
 ```lm2
-net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
+net.curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
 ```
 
 <a id="worked-capi_43d9c9c1dd3b5942"></a>
@@ -5168,7 +5168,7 @@ net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
 Attach the onTimer callback to multi so it can update the event loop timer.
 
 ```lm2
-status :net\curl\CURLMcode net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+status :net.curl\CURLMcode net.curl\curl_multi_setopt_timerfunction(multi onTimer)
 installed :int (status = 0)
 ```
 
@@ -5230,7 +5230,7 @@ CURL_EXTERN CURLMcode curl_multi_socket_action ( CURLM * m , curl_socket_t s , i
 **Call shape [`curl_multi_socket_action`](../net.lm2#L2343):**
 
 ```lm2
-net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
+net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
 ```
 
 **C implementation:** [multi.c:3476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3476)
@@ -5287,7 +5287,7 @@ CURL_EXTERN const char * curl_multi_strerror ( CURLMcode error )
 **Call shape [`curl_multi_strerror`](../net.lm2#L2060):**
 
 ```lm2
-net\curl\curl_multi_strerror(input_error)
+net.curl\curl_multi_strerror(input_error)
 ```
 
 <details>
@@ -5329,7 +5329,7 @@ CURL_EXTERN CURLMcode curl_multi_timeout ( CURLM * m , long * timeout_ms )
 **Call shape [`curl_multi_timeout`](../net.lm2#L2446):**
 
 ```lm2
-net\curl\curl_multi_timeout(input_m input_timeout_ms)
+net.curl\curl_multi_timeout(input_m input_timeout_ms)
 ```
 
 <details>
@@ -5374,7 +5374,7 @@ CURL_EXTERN CURLMcode curl_multi_wait ( CURLM * m , struct curl_waitfd extra_fds
 **Call shape [`curl_multi_wait`](../net.lm2#L2498):**
 
 ```lm2
-net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
+net.curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
 ```
 
 <details>
@@ -5417,7 +5417,7 @@ CURL_EXTERN CURLMcode curl_multi_waitfds ( CURLM * m , struct curl_waitfd * ufds
 **Call shape [`curl_multi_waitfds`](../net.lm2#L2465):**
 
 ```lm2
-net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
+net.curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
 ```
 
 <details>
@@ -5458,7 +5458,7 @@ CURL_EXTERN CURLMcode curl_multi_wakeup ( CURLM * m )
 **Call shape [`curl_multi_wakeup`](../net.lm2#L3139):**
 
 ```lm2
-net\curl\curl_multi_wakeup(input_m)
+net.curl\curl_multi_wakeup(input_m)
 ```
 
 <details>
@@ -5496,7 +5496,7 @@ CURL_EXTERN char * curl_mvaprintf ( const char * format , va_list args ) CURL_TE
 **Call shape [`curl_mvaprintf`](../net.lm2#L2260):**
 
 ```lm2
-net\curl\curl_mvaprintf(input_format input_args)
+net.curl\curl_mvaprintf(input_format input_args)
 ```
 
 **C implementation:** [mprintf.c:1395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1395)
@@ -5528,7 +5528,7 @@ CURL_EXTERN int curl_mvfprintf ( FILE * fd , const char * format , va_list args 
 **Call shape [`curl_mvfprintf`](../net.lm2#L2761):**
 
 ```lm2
-net\curl\curl_mvfprintf(input_fd input_format input_args)
+net.curl\curl_mvfprintf(input_fd input_format input_args)
 ```
 
 **C implementation:** [mprintf.c:1476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1476)
@@ -5559,7 +5559,7 @@ CURL_EXTERN int curl_mvprintf ( const char * format , va_list args ) CURL_TEMP_P
 **Call shape [`curl_mvprintf`](../net.lm2#L2249):**
 
 ```lm2
-net\curl\curl_mvprintf(input_format input_args)
+net.curl\curl_mvprintf(input_format input_args)
 ```
 
 **C implementation:** [mprintf.c:1515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1515)
@@ -5592,7 +5592,7 @@ CURL_EXTERN int curl_mvsnprintf ( char * buffer , size_t maxlength , const char 
 **Call shape [`curl_mvsnprintf`](../net.lm2#L2806):**
 
 ```lm2
-net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
+net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
 ```
 
 **C implementation:** [mprintf.c:1247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1247)
@@ -5624,7 +5624,7 @@ CURL_EXTERN int curl_mvsprintf ( char * buffer , const char * format , va_list a
 **Call shape [`curl_mvsprintf`](../net.lm2#L2790):**
 
 ```lm2
-net\curl\curl_mvsprintf(input_buffer input_format input_args)
+net.curl\curl_mvsprintf(input_buffer input_format input_args)
 ```
 
 **C implementation:** [mprintf.c:1508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1508)
@@ -5657,7 +5657,7 @@ CURL_EXTERN char * curl_pushheader_byname ( struct curl_pushheaders * h , const 
 **Call shape [`curl_pushheader_byname`](../net.lm2#L2968):**
 
 ```lm2
-net\curl\curl_pushheader_byname(input_h input_name)
+net.curl\curl_pushheader_byname(input_h input_name)
 ```
 
 **C implementation — source variants:** [http2.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-696) · [http2.c:3009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3009)
@@ -5688,7 +5688,7 @@ CURL_EXTERN char * curl_pushheader_bynum ( struct curl_pushheaders * h , size_t 
 **Call shape [`curl_pushheader_bynum`](../net.lm2#L2980):**
 
 ```lm2
-net\curl\curl_pushheader_bynum(input_h input_num)
+net.curl\curl_pushheader_bynum(input_h input_num)
 ```
 
 <a id="worked-capi_51bbd504ea7aa380"></a>
@@ -5697,7 +5697,7 @@ net\curl\curl_pushheader_bynum(input_h input_num)
 Save the address returned by `curl_pushheader_bynum` and check it before accessing the data.
 
 ```lm2
-address :@char net\curl\curl_pushheader_bynum(h num)
+address :@char net.curl\curl_pushheader_bynum(h num)
 hasAddress :int (address != 0)
 ```
 
@@ -5730,7 +5730,7 @@ CURL_EXTERN CURLSHcode curl_share_cleanup ( CURLSH * sh )
 **Call shape [`curl_share_cleanup`](../net.lm2#L3161):**
 
 ```lm2
-net\curl\curl_share_cleanup(input_sh)
+net.curl\curl_share_cleanup(input_sh)
 ```
 
 **C implementation:** [curl_share.c:359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-359)
@@ -5758,7 +5758,7 @@ CURL_EXTERN CURLSH * curl_share_init ( void )
 **Call shape [`curl_share_init`](../net.lm2#L3022):**
 
 ```lm2
-net\curl\curl_share_init()
+net.curl\curl_share_init()
 ```
 
 **C implementation:** [curl_share.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-71)
@@ -5820,7 +5820,7 @@ CURL_EXTERN const char * curl_share_strerror ( CURLSHcode error )
 **Call shape [`curl_share_strerror`](../net.lm2#L2071):**
 
 ```lm2
-net\curl\curl_share_strerror(input_error)
+net.curl\curl_share_strerror(input_error)
 ```
 
 <a id="worked-capi_1696662a194137b0"></a>
@@ -5829,7 +5829,7 @@ net\curl\curl_share_strerror(input_error)
 Save the address returned by `curl_share_strerror` and check it before accessing the data.
 
 ```lm2
-const: address :@char net\curl\curl_share_strerror(givenError)
+const: address :@char net.curl\curl_share_strerror(givenError)
 hasAddress :int (address != 0)
 ```
 
@@ -5896,7 +5896,7 @@ Provide a local HTTP server or replace the localhost address in the source. Exam
 **Call shape [`curl_slist_append`](../net.lm2#L2993):**
 
 ```lm2
-net\curl\curl_slist_append(input_list input_data)
+net.curl\curl_slist_append(input_list input_data)
 ```
 
 <details>
@@ -5959,7 +5959,7 @@ Provide a local HTTP server or replace the localhost address in the source. Exam
 **Call shape [`curl_slist_free_all`](../net.lm2#L3226):**
 
 ```lm2
-net\curl\curl_slist_free_all(input_list)
+net.curl\curl_slist_free_all(input_list)
 ```
 
 <details>
@@ -6003,7 +6003,7 @@ CURL_EXTERN int curl_strequal ( const char * s1 , const char * s2 )
 **Call shape [`curl_strequal`](../net.lm2#L2156):**
 
 ```lm2
-net\curl\curl_strequal(input_s1 input_s2)
+net.curl\curl_strequal(input_s1 input_s2)
 ```
 
 <details>
@@ -6044,7 +6044,7 @@ CURL_EXTERN int curl_strnequal ( const char * s1 , const char * s2 , size_t n )
 **Call shape [`curl_strnequal`](../net.lm2#L2203):**
 
 ```lm2
-net\curl\curl_strnequal(input_s1 input_s2 input_n)
+net.curl\curl_strnequal(input_s1 input_s2 input_n)
 ```
 
 **C implementation:** [strequal.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-87)
@@ -6077,7 +6077,7 @@ CURL_EXTERN char * curl_unescape ( const char * string , int length )
 **Call shape [`curl_unescape`](../net.lm2#L2223):**
 
 ```lm2
-net\curl\curl_unescape(input_string input_length)
+net.curl\curl_unescape(input_string input_length)
 ```
 
 <details>
@@ -6134,7 +6134,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_url`](../net.lm2#L3031):**
 
 ```lm2
-net\curl\curl_url()
+net.curl\curl_url()
 ```
 
 **C implementation:** [urlapi.c:1412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1412)
@@ -6156,20 +6156,20 @@ include: "../bindings/extensions/base_curl.lm2"
 MoreSystemsCurlUrlParts:
     return: int
     run:
-        url :@net\curl\CURLU net\curl\curl_url()
+        url :@net.curl\CURLU net.curl\curl_url()
         Standard\assert(url != 0)
-        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
         text :@char 0
-        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
-        net\curl\curl_free(text)
-        Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
-        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+        net.curl\curl_free(text)
+        Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
         Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
-        net\curl\curl_free(text)
-        Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+        net.curl\curl_free(text)
+        Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
         Standard\assert(Standard\strcmp(text "/red blue") = 0)
-        net\curl\curl_free(text)
-        net\curl\curl_url_cleanup(url)
+        net.curl\curl_free(text)
+        net.curl\curl_url_cleanup(url)
         Standard\puts("URL = https://example.test/red%20blue")
         return: 0
 ```
@@ -6216,7 +6216,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_url_cleanup`](../net.lm2#L3172):**
 
 ```lm2
-net\curl\curl_url_cleanup(input_u)
+net.curl\curl_url_cleanup(input_u)
 ```
 
 **C implementation:** [urlapi.c:1417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1417)
@@ -6248,7 +6248,7 @@ CURL_EXTERN CURLU * curl_url_dup ( const CURLU * in )
 **Call shape [`curl_url_dup`](../net.lm2#L3185):**
 
 ```lm2
-net\curl\curl_url_dup(input_in)
+net.curl\curl_url_dup(input_in)
 ```
 
 **C implementation:** [urlapi.c:1434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1434)
@@ -6283,7 +6283,7 @@ CURL_EXTERN CURLUcode curl_url_get ( const CURLU * u , CURLUPart what , char * *
 **Call shape [`curl_url_get`](../net.lm2#L2825):**
 
 ```lm2
-net\curl\curl_url_get(input_u input_what input_part input_flags)
+net.curl\curl_url_get(input_u input_what input_part input_flags)
 ```
 
 **C implementation:** [urlapi.c:1682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1682)
@@ -6338,7 +6338,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_url_set`](../net.lm2#L2534):**
 
 ```lm2
-net\curl\curl_url_set(input_u input_what input_part input_flags)
+net.curl\curl_url_set(input_u input_what input_part input_flags)
 ```
 
 **C implementation:** [urlapi.c:2090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-2090)
@@ -6390,7 +6390,7 @@ The source specifies the server URL. HTTPS needs a trusted certificate bundle. E
 **Call shape [`curl_url_strerror`](../net.lm2#L2083):**
 
 ```lm2
-net\curl\curl_url_strerror(input_error)
+net.curl\curl_url_strerror(input_error)
 ```
 
 **C implementation:** [strerror.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-420)
@@ -6420,7 +6420,7 @@ CURL_EXTERN char * curl_version ( void )
 **Call shape [`curl_version`](../net.lm2#L3040):**
 
 ```lm2
-net\curl\curl_version()
+net.curl\curl_version()
 ```
 
 <details>
@@ -6467,7 +6467,7 @@ CURL_EXTERN curl_version_info_data * curl_version_info ( CURLversion stamp )
 **Call shape [`curl_version_info`](../net.lm2#L2115):**
 
 ```lm2
-net\curl\curl_version_info(input_stamp)
+net.curl\curl_version_info(input_stamp)
 ```
 
 <a id="worked-capi_8de366afb6fc7876"></a>
@@ -6476,7 +6476,7 @@ net\curl\curl_version_info(input_stamp)
 Save the address returned by `curl_version_info` and check it before accessing the data.
 
 ```lm2
-address :@net\curl\curl_version_info_data net\curl\curl_version_info(stamp)
+address :@net.curl\curl_version_info_data net.curl\curl_version_info(stamp)
 hasAddress :int (address != 0)
 ```
 
@@ -6521,7 +6521,7 @@ CURL_EXTERN const struct curl_ws_frame * curl_ws_meta ( CURL * curl )
 **Call shape [`curl_ws_meta`](../net.lm2#L3095):**
 
 ```lm2
-net\curl\curl_ws_meta(input_curl)
+net.curl\curl_ws_meta(input_curl)
 ```
 
 <a id="worked-capi_c968663621a573d8"></a>
@@ -6530,7 +6530,7 @@ net\curl\curl_ws_meta(input_curl)
 Save the address returned by `curl_ws_meta` and check it before accessing the data.
 
 ```lm2
-const: address :@net\curl\struct_curl_ws_frame net\curl\curl_ws_meta(curl)
+const: address :@net.curl\struct_curl_ws_frame net.curl\curl_ws_meta(curl)
 hasAddress :int (address != 0)
 ```
 
@@ -6569,7 +6569,7 @@ CURL_EXTERN CURLcode curl_ws_recv ( CURL * curl , void * buffer , size_t buflen 
 **Call shape [`curl_ws_recv`](../net.lm2#L2698):**
 
 ```lm2
-net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
+net.curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
 ```
 
 <details>
@@ -6616,7 +6616,7 @@ CURL_EXTERN CURLcode curl_ws_send ( CURL * curl , const void * buffer_arg , size
 **Call shape [`curl_ws_send`](../net.lm2#L2648):**
 
 ```lm2
-net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
+net.curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
 ```
 
 <details>
@@ -6660,7 +6660,7 @@ CURL_EXTERN CURLcode curl_ws_start_frame ( CURL * curl , unsigned int flags , cu
 **Call shape [`curl_ws_start_frame`](../net.lm2#L2729):**
 
 ```lm2
-net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
+net.curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
 ```
 
 <details>
@@ -6704,7 +6704,7 @@ size_t fread ( void * , size_t , size_t , FILE * )
 **Call shape [`fread`](../net.lm2#L2776):**
 
 ```lm2
-net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
+net.curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Source: [stdcheaders.h:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2766)
@@ -6755,7 +6755,7 @@ Use an SSH/SFTP server, an account and an SSH agent holding a key supported by l
 **Call shape [`fwrite`](../net.lm2#L2275):**
 
 ```lm2
-net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
+net.curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 Source: [stdcheaders.h:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2265](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2265) · [sftpget.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
@@ -6784,7 +6784,7 @@ int strcasecmp ( const char * , const char * )
 **Call shape [`strcasecmp`](../net.lm2#L2126):**
 
 ```lm2
-net\curl\strcasecmp(input_arg1 input_arg2)
+net.curl\strcasecmp(input_arg1 input_arg2)
 ```
 
 Source: [stdcheaders.h:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2120)
@@ -6814,7 +6814,7 @@ int strncasecmp ( const char * , const char * , size_t )
 **Call shape [`strncasecmp`](../net.lm2#L2190):**
 
 ```lm2
-net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
+net.curl\strncasecmp(input_arg1 input_arg2 input_arg3)
 ```
 
 Source: [stdcheaders.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2182)

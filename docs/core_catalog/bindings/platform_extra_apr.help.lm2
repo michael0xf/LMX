@@ -34,8 +34,8 @@ C99Help_platform_extra_apr:
     ---
     Fixture:
         entry :[]char "capi_3abbbeae1e474cb4"
-        adapter :[]char "seq\\hash_count"
-        call :[]char "seq\\hash_count"
+        adapter :[]char "seq.hash_count"
+        call :[]char "seq.hash_count"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ht"
@@ -43,10 +43,10 @@ C99Help_platform_extra_apr:
     ---
     Examples:
         usage:
-            ht :@seq\apr\apr_hash_t
+            ht :@seq.apr\apr_hash_t
             return: uint
             run:
-                return: seq\hash_count(ht)
+                return: seq.hash_count(ht)
     ---
     Tests:
         file :[]char "platform_extra_apr.help.lm2"
@@ -56,10 +56,10 @@ C99Help_platform_extra_apr:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Count two distinct keys after inserting alpha and beta into a fresh APR hash."
         behavior:
-            ht :@seq\apr\apr_hash_t
+            ht :@seq.apr\apr_hash_t
             return: int
             check:
-                input00_00 :@seq\apr\apr_hash_t ht
+                input00_00 :@seq.apr\apr_hash_t ht
                 actual00 :uint C99Help_platform_extra_apr\Examples\usage\run(input00_00)
                 if: actual00 != (2)
                     return: 0

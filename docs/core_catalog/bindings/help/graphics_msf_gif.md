@@ -9,11 +9,11 @@ Begin a 16 × 16 GIF animation with a fresh zero-initialized encoder state.
 
 ```lm2
 StartAnimation:
-    encoder :@image\msf_gif\MsfGifState
+    encoder :@image.msf_gif\MsfGifState
     return: int
     run:
         int: width := 16, height := 16
-        return: image\msf_gif\msf_gif_begin(encoder width height)
+        return: image.msf_gif\msf_gif_begin(encoder width height)
 ```
 
 A result of 1 means frames can be added. Finish with `msf_gif_end` and release the resulting buffer with `msf_gif_free` after use.
@@ -58,7 +58,7 @@ int msf_gif_begin ( MsfGifState * handle , int width , int height )
 **Call shape [`msf_gif_begin`](../image.lm2#L69919):**
 
 ```lm2
-image\msf_gif\msf_gif_begin(input_handle input_width input_height)
+image.msf_gif\msf_gif_begin(input_handle input_width input_height)
 ```
 
 **Implementation in header:** [msf_gif.h:560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-560) · [LMX adapter: image.lm2:69910](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69910)
@@ -80,24 +80,24 @@ MoreSystemsMsfGifMemory:
     return: int
     run:
         pixels :[]uchar [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
-        state :image\msf_gif\MsfGifState
+        state :image.msf_gif\MsfGifState
         Standard\memset(@state 0 sizeof(state))
-        Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
-        Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
-        result :image\msf_gif\MsfGifResult image\msf_gif\msf_gif_end(@state)
+        Standard\assert(image.msf_gif\msf_gif_begin(@state 2 2))
+        Standard\assert(image.msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+        result :image.msf_gif\MsfGifResult image.msf_gif\msf_gif_end(@state)
         Standard\assert(result\data != 0 && result\dataSize > 0)
         int:
             width := 0
             height := 0
             channels := 0
-        rgb :@uchar image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+        rgb :@uchar image.stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
         Standard\assert(rgb != 0 && width = 2 && height = 2)
         i :int 0
         while: i < 4
             Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
             i += 1
-        image\stb\stbi_image_free(rgb)
-        image\msf_gif\msf_gif_free(result)
+        image.stb\stbi_image_free(rgb)
+        image.msf_gif\msf_gif_free(result)
         Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
         return: 0
 ```
@@ -133,7 +133,7 @@ int msf_gif_begin_to_file ( MsfGifState * handle , int width , int height , MsfG
 **Call shape [`msf_gif_begin_to_file`](../image.lm2#L69940):**
 
 ```lm2
-image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
+image.msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
 ```
 
 <details>
@@ -173,7 +173,7 @@ You are responsible for freeing this via `msf_gif_free()`.
 **Call shape [`msf_gif_end`](../image.lm2#L69987):**
 
 ```lm2
-image\msf_gif\msf_gif_end(input_handle)
+image.msf_gif\msf_gif_end(input_handle)
 ```
 
 <a id="worked-capi_e362bf5394bf3291"></a>
@@ -183,10 +183,10 @@ Collect the inputs of `msf_gif_end` in one method description.
 
 ```lm2
 ReadMsfGifEnd:
-    handle :@image\msf_gif\MsfGifState
-    return: image\msf_gif\MsfGifResult
+    handle :@image.msf_gif\MsfGifState
+    return: image.msf_gif\MsfGifResult
     run:
-        return: image\msf_gif\msf_gif_end(handle)
+        return: image.msf_gif\msf_gif_end(handle)
 ```
 
 Calling `run` yields a `MsfGifResult` value that another method of the same input type can receive.
@@ -218,7 +218,7 @@ int msf_gif_end_to_file ( MsfGifState * handle )
 **Call shape [`msf_gif_end_to_file`](../image.lm2#L69996):**
 
 ```lm2
-image\msf_gif\msf_gif_end_to_file(input_handle)
+image.msf_gif\msf_gif_end_to_file(input_handle)
 ```
 
 **Implementation in header:** [msf_gif.h:684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-684) · [LMX adapter: image.lm2:69991](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69991)
@@ -252,7 +252,7 @@ int msf_gif_frame ( MsfGifState * handle , uint8_t * pixelData , int centiSecond
 **Call shape [`msf_gif_frame`](../image.lm2#L69966):**
 
 ```lm2
-image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
+image.msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
 **Implementation in header:** [msf_gif.h:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-607) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69945)
@@ -286,7 +286,7 @@ int msf_gif_frame_to_file ( MsfGifState * handle , uint8_t * pixelData , int cen
 **Call shape [`msf_gif_frame_to_file`](../image.lm2#L69975):**
 
 ```lm2
-image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
+image.msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
 ```
 
 **Implementation in header:** [msf_gif.h:673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-673) · [LMX adapter: image.lm2:69945](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69945)
@@ -314,7 +314,7 @@ void msf_gif_free ( MsfGifResult result )
 **Call shape [`msf_gif_free`](../image.lm2#L69905):**
 
 ```lm2
-image\msf_gif\msf_gif_free(input_result)
+image.msf_gif\msf_gif_free(input_result)
 ```
 
 **Implementation in header:** [msf_gif.h:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=en#line-659) · [LMX adapter: image.lm2:69901](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-69901)

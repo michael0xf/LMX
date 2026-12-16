@@ -37,8 +37,8 @@ C99Help_science_extra_liblsoda:
     ---
     Fixture:
         entry :[]char "capi_beaed5e4b0c57a46"
-        adapter :[]char "math\\ode\\lsoda"
-        call :[]char "math\\ode\\lsoda"
+        adapter :[]char "math.ode\\lsoda"
+        call :[]char "math.ode\\lsoda"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ctx"
@@ -55,17 +55,17 @@ C99Help_science_extra_liblsoda:
             valueNotation :[]char "1.0"
     ---
     Contracts:
-        ObserveY0 :: (input0 :@math\ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
-        ObserveT :: (input0 :@math\ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
+        ObserveY0 :: (input0 :@math.ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
+        ObserveT :: (input0 :@math.ode\liblsoda\struct_lsoda_context_t; @double: input1 input2; input3 :double; nativeResult :int; return: double)
     ---
     Examples:
         usage:
-            ctx :@math\ode\liblsoda\struct_lsoda_context_t
+            ctx :@math.ode\liblsoda\struct_lsoda_context_t
             @double: y t
             tout :double
             return: int
             run:
-                return: math\ode\lsoda(ctx y t tout)
+                return: math.ode\lsoda(ctx y t tout)
     ---
     Tests:
         file :[]char "science_extra_liblsoda.help.lm2"
@@ -85,7 +85,7 @@ C99Help_science_extra_liblsoda:
             resultType :[]char "double"
             expected :[]char "1.0"
         behavior:
-            ctx :@math\ode\liblsoda\struct_lsoda_context_t
+            ctx :@math.ode\liblsoda\struct_lsoda_context_t
             @double: y t
             tout :double
             observeY0 :@C99Help_science_extra_liblsoda\Contracts\ObserveY0
@@ -95,7 +95,7 @@ C99Help_science_extra_liblsoda:
                 throws: copy(@(observeY0\throws)) copy(@(observeT\throws))
                 savedY0 :@C99Help_science_extra_liblsoda\Contracts\ObserveY0 observeY0
                 savedT :@C99Help_science_extra_liblsoda\Contracts\ObserveT observeT
-                input00_00 :@math\ode\liblsoda\struct_lsoda_context_t ctx
+                input00_00 :@math.ode\liblsoda\struct_lsoda_context_t ctx
                 @double:
                     input00_01 := y
                     input00_02 := t

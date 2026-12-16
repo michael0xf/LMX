@@ -6,7 +6,7 @@ HTTP requests — the llhttp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `net\http`.
+Group: `net.http`.
 
 The HTTP parser accepts successive message chunks and calls handlers for parsed elements. Initialize settings and state, feed bytes to execute, and use finish to check completion when the input stream ends.
 
@@ -30,12 +30,12 @@ Execute advances parsing; state queries read the parsed method or response statu
 | `s`, `parser`, `p`, `endp`, `data`, `len` | S/parser holds parser state. Execute reads len bytes from data; internal_execute takes the half-open range p…endp. |
 | `method`, `status` | The HTTP method or status code whose text name is requested. |
 
-- [`net\http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124)
+- [`net.http\llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124)
 
   **Call shape [`llhttp__internal_execute`](../../docs/core_catalog/bindings/net.lm2#L18124):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
+  net.http\llhttp\llhttp__internal_execute(input_s input_p input_endp)
   ```
 
   **C implementation:** [llhttp.c:10162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-10162)
@@ -48,14 +48,14 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
+- [`net.http\llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154)
 
   Parse full or partial request/response, invoking user callbacks along the way.
 
   **Call shape [`llhttp_execute`](../../docs/core_catalog/bindings/net.lm2#L18154):**
 
   ```lm2
-  net\http\llhttp\llhttp_execute(input_parser input_data input_len)
+  net.http\llhttp\llhttp_execute(input_parser input_data input_len)
   ```
 
   <details>
@@ -102,19 +102,19 @@ Execute advances parsing; state queries read the parsed method or response statu
           []char:
               first := "GET /status HTTP/1.1\r\nHo"
               second := "st: localhost\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-          if: net\http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @first[0] length(first)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_execute(@parser @second[0] length(second)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
+          if: net.http\llhttp_get_method(@parser) != LlhttpNative\HTTP_GET()
               return: 1
-          if: net\http\llhttp_get_http_major(@parser) != 1 || net\http\llhttp_get_http_minor(@parser) != 1
+          if: net.http\llhttp_get_http_major(@parser) != 1 || net.http\llhttp_get_http_minor(@parser) != 1
               return: 1
-          if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-request-in-pieces: ok")
           return: 0
@@ -124,12 +124,12 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-request-in-pieces.lm3&lang=en&ref=main#line-1)
 
-- [`net\http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386)
+- [`net.http\llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386)
 
   **Call shape [`llhttp_get_method`](../../docs/core_catalog/bindings/net.lm2#L18386):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_method(input_parser)
+  net.http\llhttp\llhttp_get_method(input_parser)
   ```
 
   **C implementation:** [api.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-97)
@@ -142,12 +142,12 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
+- [`net.http\llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352)
 
   **Call shape [`llhttp_get_status_code`](../../docs/core_catalog/bindings/net.lm2#L18352):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_status_code(input_parser)
+  net.http\llhttp\llhttp_get_status_code(input_parser)
   ```
 
   **C implementation:** [api.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-101)
@@ -174,25 +174,25 @@ Execute advances parsing; state queries read the parsed method or response statu
       return: int
       run:
           message :[]char "HTTP/1.1 200 OK\r\nTransfer-Encoding: chunked\r\n\r\n4\r\nWiki\r\n5\r\npedia\r\n0\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_RESPONSE() @settings)
           size_t:
               count := length(message)
               i := 0
           while: i < count
-              if: net\http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
+              if: net.http\llhttp_execute(@parser @message[i] 1) != LlhttpNative\HPE_OK()
                   return: 1
               i += 1
-          if: net\http\llhttp_get_status_code(@parser) != 200
+          if: net.http\llhttp_get_status_code(@parser) != 200
               return: 1
           following :[]char "HTTP/1.1 204 No Content\r\n\r\n"
-          if: net\http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_execute(@parser @following[0] length(following)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_status_code(@parser) != 204
+          if: net.http\llhttp_get_status_code(@parser) != 204
               return: 1
-          if: net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-chunked-response: ok")
           return: 0
@@ -202,14 +202,14 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-chunked-response.lm3&lang=en&ref=main#line-1)
 
-- [`net\http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089)
+- [`net.http\llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089)
 
   Returns textual name of HTTP method
 
   **Call shape [`llhttp_method_name`](../../docs/core_catalog/bindings/net.lm2#L18089):**
 
   ```lm2
-  net\http\llhttp\llhttp_method_name(input_method)
+  net.http\llhttp\llhttp_method_name(input_method)
   ```
 
   <a id="worked-capi_ce7f75bb3e5c46ef"></a>
@@ -218,7 +218,7 @@ Execute advances parsing; state queries read the parsed method or response statu
   Save the address returned by `llhttp_method_name` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\http\llhttp\llhttp_method_name(method)
+  const: address :@char net.http\llhttp\llhttp_method_name(method)
   hasAddress :int (address != 0)
   ```
 
@@ -234,14 +234,14 @@ Execute advances parsing; state queries read the parsed method or response statu
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
+- [`net.http\llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100)
 
   Returns textual name of HTTP status
 
   **Call shape [`llhttp_status_name`](../../docs/core_catalog/bindings/net.lm2#L18100):**
 
   ```lm2
-  net\http\llhttp\llhttp_status_name(input_status)
+  net.http\llhttp\llhttp_status_name(input_status)
   ```
 
   **C implementation:** [api.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-227)
@@ -261,14 +261,14 @@ These parameters control parser allowances for header and chunked-body formats.
 
 `parser` is the HTTP parser to configure; nonzero `enabled` permits the header/body variation named by the setter, and zero disables it.
 
-- [`net\http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168)
+- [`net.http\llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168)
 
   Enables/disables lenient handling of conflicting `Transfer-Encoding` and `Content-Length` headers (disabled by default).
 
   **Call shape [`llhttp_set_lenient_chunked_length`](../../docs/core_catalog/bindings/net.lm2#L18168):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_chunked_length(input_parser input_enabled)
   ```
 
   <details>
@@ -294,14 +294,14 @@ These parameters control parser allowances for header and chunked-body formats.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
+- [`net.http\llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185)
 
   Enables/disables relaxed handling of unusual characters in header values.
 
   **Call shape [`llhttp_set_lenient_header_value_relaxed`](../../docs/core_catalog/bindings/net.lm2#L18185):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_header_value_relaxed(input_parser input_enabled)
   ```
 
   <details>
@@ -331,14 +331,14 @@ These parameters control parser allowances for header and chunked-body formats.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
+- [`net.http\llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193)
 
   Enables/disables lenient header value parsing (disabled by default).
 
   **Call shape [`llhttp_set_lenient_headers`](../../docs/core_catalog/bindings/net.lm2#L18193):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_headers(input_parser input_enabled)
   ```
 
   <details>
@@ -364,14 +364,14 @@ These parameters control parser allowances for header and chunked-body formats.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
+- [`net.http\llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219)
 
   Enables/disables lenient handling of chunks not separated via CRLF.
 
   **Call shape [`llhttp_set_lenient_optional_crlf_after_chunk`](../../docs/core_catalog/bindings/net.lm2#L18219):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_crlf_after_chunk(input_parser input_enabled)
   ```
 
   <details>
@@ -396,14 +396,14 @@ These parameters control parser allowances for header and chunked-body formats.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
+- [`net.http\llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237)
 
   Enables/disables lenient handling of spaces after chunk size.
 
   **Call shape [`llhttp_set_lenient_spaces_after_chunk_size`](../../docs/core_catalog/bindings/net.lm2#L18237):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(input_parser input_enabled)
   ```
 
   <a id="worked-capi_f59ed200d23fba79"></a>
@@ -413,7 +413,7 @@ These parameters control parser allowances for header and chunked-body formats.
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
+      net.http\llhttp\llhttp_set_lenient_spaces_after_chunk_size(parser enabled)
       settingsChanged := 0
   ```
 
@@ -452,12 +452,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `s`, `parser`, `type`, `settings` — S/parser is the state to initialize, reset, or release. Type selects requests, responses, or both. Settings supplies HTTP-event callbacks; settings_init initializes that set.
 
-- [`net\http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330)
+- [`net.http\llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330)
 
   **Call shape [`llhttp__internal_init`](../../docs/core_catalog/bindings/net.lm2#L18330):**
 
   ```lm2
-  net\http\llhttp\llhttp__internal_init(input_s)
+  net.http\llhttp\llhttp__internal_init(input_s)
   ```
 
   **C implementation:** [llhttp.c:1214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fllhttp.c&lang=en#line-1214)
@@ -470,12 +470,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
+- [`net.http\llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110)
 
   **Call shape [`llhttp_alloc`](../../docs/core_catalog/bindings/net.lm2#L18110):**
 
   ```lm2
-  net\http\llhttp\llhttp_alloc(input_type)
+  net.http\llhttp\llhttp_alloc(input_type)
   ```
 
   **C implementation:** [api.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-71)
@@ -488,12 +488,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
+- [`net.http\llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408)
 
   **Call shape [`llhttp_free`](../../docs/core_catalog/bindings/net.lm2#L18408):**
 
   ```lm2
-  net\http\llhttp\llhttp_free(input_parser)
+  net.http\llhttp\llhttp_free(input_parser)
   ```
 
   **C implementation:** [api.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-77)
@@ -506,14 +506,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
+- [`net.http\llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269)
 
   Initialize the parser with specific type and user settings.
 
   **Call shape [`llhttp_init`](../../docs/core_catalog/bindings/net.lm2#L18269):**
 
   ```lm2
-  net\http\llhttp\llhttp_init(input_parser input_type input_settings)
+  net.http\llhttp\llhttp_init(input_parser input_type input_settings)
   ```
 
   <details>
@@ -535,14 +535,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
+- [`net.http\llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423)
 
   Reset an already initialized parser back to the start state, preserving the existing parser type, callback settings, user data, and lenient flags.
 
   **Call shape [`llhttp_reset`](../../docs/core_catalog/bindings/net.lm2#L18423):**
 
   ```lm2
-  net\http\llhttp\llhttp_reset(input_parser)
+  net.http\llhttp\llhttp_reset(input_parser)
   ```
 
   <a id="worked-capi_131c4ec415023bfc"></a>
@@ -552,7 +552,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_reset(parser)
+      net.http\llhttp\llhttp_reset(parser)
       settingsChanged := 0
   ```
 
@@ -568,14 +568,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
+- [`net.http\llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341)
 
   Initialize the settings object
 
   **Call shape [`llhttp_settings_init`](../../docs/core_catalog/bindings/net.lm2#L18341):**
 
   ```lm2
-  net\http\llhttp\llhttp_settings_init(input_settings)
+  net.http\llhttp\llhttp_settings_init(input_settings)
   ```
 
   **C implementation:** [api.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-130)
@@ -594,14 +594,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
 `parser` holds the parse error and its position. `err` selects a textual code name; `reason` supplies the error explanation.
 
-- [`net\http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078)
+- [`net.http\llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078)
 
   Returns textual name of error code
 
   **Call shape [`llhttp_errno_name`](../../docs/core_catalog/bindings/net.lm2#L18078):**
 
   ```lm2
-  net\http\llhttp\llhttp_errno_name(input_err)
+  net.http\llhttp\llhttp_errno_name(input_err)
   ```
 
   **C implementation:** [api.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-208)
@@ -614,14 +614,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
+- [`net.http\llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319)
 
   Returns the latest return error
 
   **Call shape [`llhttp_get_errno`](../../docs/core_catalog/bindings/net.lm2#L18319):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_errno(input_parser)
+  net.http\llhttp\llhttp_get_errno(input_parser)
   ```
 
   <a id="worked-capi_8c3ca10bcbee7957"></a>
@@ -631,10 +631,10 @@ Error codes and text describe operation outcomes; capability information helps s
 
   ```lm2
   ReadLlhttpGetErrno:
-      const: parser :@net\http\llhttp\llhttp_t
-      return: net\http\llhttp\llhttp_errno_t
+      const: parser :@net.http\llhttp\llhttp_t
+      return: net.http\llhttp\llhttp_errno_t
       run:
-          return: net\http\llhttp\llhttp_get_errno(parser)
+          return: net.http\llhttp\llhttp_get_errno(parser)
   ```
 
   Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
@@ -665,20 +665,20 @@ Error codes and text describe operation outcomes; capability information helps s
           []char:
               bad := "POST / HTTP/1.1\r\nHost: local\r\nContent-Length: cats\r\n\r\n"
               good := "GET / HTTP/1.1\r\nHost: local\r\n\r\n"
-          parser :net\http\llhttp\llhttp_t
-          settings :net\http\llhttp\llhttp_settings_t
-          net\http\llhttp_settings_init(@settings)
-          net\http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
-          if: net\http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+          parser :net.http\llhttp\llhttp_t
+          settings :net.http\llhttp\llhttp_settings_t
+          net.http\llhttp_settings_init(@settings)
+          net.http\llhttp_init(@parser LlhttpNative\HTTP_REQUEST() @settings)
+          if: net.http\llhttp_execute(@parser @bad[0] length(bad)) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
               return: 1
-          if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
+          if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_INVALID_CONTENT_LENGTH()
               return: 1
-          if: net\http\llhttp_get_error_reason(@parser) = 0
+          if: net.http\llhttp_get_error_reason(@parser) = 0
               return: 1
-          net\http\llhttp_reset(@parser)
-          if: net\http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
+          net.http\llhttp_reset(@parser)
+          if: net.http\llhttp_execute(@parser @good[0] length(good)) != LlhttpNative\HPE_OK()
               return: 1
-          if: net\http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net\http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
+          if: net.http\llhttp_get_errno(@parser) != LlhttpNative\HPE_OK() || net.http\llhttp_finish(@parser) != LlhttpNative\HPE_OK()
               return: 1
           Standard\puts("http-invalid-length: ok")
           return: 0
@@ -688,14 +688,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fhttp-invalid-length.lm3&lang=en&ref=main#line-1)
 
-- [`net\http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282)
+- [`net.http\llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282)
 
   Returns the pointer to the last parsed byte before the returned error. The pointer is relative to the `data` argument of `llhttp_execute()`.
 
   **Call shape [`llhttp_get_error_pos`](../../docs/core_catalog/bindings/net.lm2#L18282):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_pos(input_parser)
+  net.http\llhttp\llhttp_get_error_pos(input_parser)
   ```
 
   <details>
@@ -715,14 +715,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
+- [`net.http\llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289)
 
   Returns the verbal explanation of the latest returned error.
 
   **Call shape [`llhttp_get_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18289):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_error_reason(input_parser)
+  net.http\llhttp\llhttp_get_error_reason(input_parser)
   ```
 
   <details>
@@ -743,14 +743,14 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
+- [`net.http\llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138)
 
   Assign verbal description to the returned error. Must be called in user callbacks right before returning the errno.
 
   **Call shape [`llhttp_set_error_reason`](../../docs/core_catalog/bindings/net.lm2#L18138):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_error_reason(input_parser input_reason)
+  net.http\llhttp\llhttp_set_error_reason(input_parser input_reason)
   ```
 
   <details>
@@ -776,14 +776,14 @@ The parser preserves progress between input chunks and reports parsed message el
 
 `parser` is current HTTP parsing state. Finish signals end of input; pause/resume suspends or continues parsing, and resume_after_upgrade continues after a protocol upgrade.
 
-- [`net\http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364)
+- [`net.http\llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364)
 
   This method should be called when the other side has no further bytes to send (e.g. shutdown of readable side of the TCP connection.)
 
   **Call shape [`llhttp_finish`](../../docs/core_catalog/bindings/net.lm2#L18364):**
 
   ```lm2
-  net\http\llhttp\llhttp_finish(input_parser)
+  net.http\llhttp\llhttp_finish(input_parser)
   ```
 
   <a id="worked-capi_9dded0483d0a4c93"></a>
@@ -793,10 +793,10 @@ The parser preserves progress between input chunks and reports parsed message el
 
   ```lm2
   ReadLlhttpFinish:
-      parser :@net\http\llhttp\llhttp_t
-      return: net\http\llhttp\llhttp_errno_t
+      parser :@net.http\llhttp\llhttp_t
+      return: net.http\llhttp\llhttp_errno_t
       run:
-          return: net\http\llhttp\llhttp_finish(parser)
+          return: net.http\llhttp\llhttp_finish(parser)
   ```
 
   Calling `run` yields a `llhttp_errno_t` value that another method of the same input type can receive.
@@ -821,14 +821,14 @@ The parser preserves progress between input chunks and reports parsed message el
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
+- [`net.http\llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415)
 
   Make further calls of `llhttp_execute()` return `HPE_PAUSED` and set appropriate error reason.
 
   **Call shape [`llhttp_pause`](../../docs/core_catalog/bindings/net.lm2#L18415):**
 
   ```lm2
-  net\http\llhttp\llhttp_pause(input_parser)
+  net.http\llhttp\llhttp_pause(input_parser)
   ```
 
   <details>
@@ -849,14 +849,14 @@ The parser preserves progress between input chunks and reports parsed message el
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
+- [`net.http\llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431)
 
   Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
 
   **Call shape [`llhttp_resume`](../../docs/core_catalog/bindings/net.lm2#L18431):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume(input_parser)
+  net.http\llhttp\llhttp_resume(input_parser)
   ```
 
   <details>
@@ -876,14 +876,14 @@ The parser preserves progress between input chunks and reports parsed message el
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
+- [`net.http\llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439)
 
   Might be called to resume the execution after the pause in user's callback. See `llhttp_execute()` above for details.
 
   **Call shape [`llhttp_resume_after_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18439):**
 
   ```lm2
-  net\http\llhttp\llhttp_resume_after_upgrade(input_parser)
+  net.http\llhttp\llhttp_resume_after_upgrade(input_parser)
   ```
 
   <details>
@@ -909,12 +909,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
 `parser` is the processed HTTP parser; queries read its version, message type, upgrade and body-completion conditions.
 
-- [`net\http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374)
+- [`net.http\llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374)
 
   **Call shape [`llhttp_get_http_major`](../../docs/core_catalog/bindings/net.lm2#L18374):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_major(input_parser)
+  net.http\llhttp\llhttp_get_http_major(input_parser)
   ```
 
   **C implementation:** [api.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-89)
@@ -927,12 +927,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
+- [`net.http\llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380)
 
   **Call shape [`llhttp_get_http_minor`](../../docs/core_catalog/bindings/net.lm2#L18380):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_http_minor(input_parser)
+  net.http\llhttp\llhttp_get_http_minor(input_parser)
   ```
 
   **C implementation:** [api.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-93)
@@ -945,14 +945,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
+- [`net.http\llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393)
 
   Some getters required to get stuff from the parser
 
   **Call shape [`llhttp_get_type`](../../docs/core_catalog/bindings/net.lm2#L18393):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_type(input_parser)
+  net.http\llhttp\llhttp_get_type(input_parser)
   ```
 
   <a id="worked-capi_a7b3dc8ff7a08572"></a>
@@ -961,7 +961,7 @@ Queries return properties of an existing object, sizes and results of earlier wo
   Compare the result of `llhttp_get_type` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint8_t net\http\llhttp\llhttp_get_type(parser)
+  observed :uint8_t net.http\llhttp\llhttp_get_type(parser)
   matches :int (observed = expected)
   ```
 
@@ -977,12 +977,12 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
+- [`net.http\llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399)
 
   **Call shape [`llhttp_get_upgrade`](../../docs/core_catalog/bindings/net.lm2#L18399):**
 
   ```lm2
-  net\http\llhttp\llhttp_get_upgrade(input_parser)
+  net.http\llhttp\llhttp_get_upgrade(input_parser)
   ```
 
   **C implementation:** [api.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fapi.c&lang=en#line-105)
@@ -995,14 +995,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
+- [`net.http\llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301)
 
   Returns `1` if the incoming message is parsed until the last byte, and has to be completed by calling `llhttp_finish()` on EOF
 
   **Call shape [`llhttp_message_needs_eof`](../../docs/core_catalog/bindings/net.lm2#L18301):**
 
   ```lm2
-  net\http\llhttp\llhttp_message_needs_eof(input_parser)
+  net.http\llhttp\llhttp_message_needs_eof(input_parser)
   ```
 
   **C implementation:** [http.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-129)
@@ -1015,14 +1015,14 @@ Queries return properties of an existing object, sizes and results of earlier wo
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
+- [`net.http\llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308)
 
   Returns `1` if there might be any other messages following the last that was successfully parsed.
 
   **Call shape [`llhttp_should_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18308):**
 
   ```lm2
-  net\http\llhttp\llhttp_should_keep_alive(input_parser)
+  net.http\llhttp\llhttp_should_keep_alive(input_parser)
   ```
 
   **C implementation:** [http.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fllhttp%2Fsrc%2Fhttp.c&lang=en#line-156)
@@ -1042,10 +1042,10 @@ Parse a complete HTTP/1.1 GET request. Read the major version while the parser s
 
 ```lm2
 HttpSeries:
-    parser :@net\http\llhttp\llhttp_t
+    parser :@net.http\llhttp\llhttp_t
     return: uint8_t
     run:
-        return: net\http\llhttp\llhttp_get_http_major(parser)
+        return: net.http\llhttp\llhttp_get_http_major(parser)
 ```
 
 The result is 1. Distinguishing 1.1 from 1.0 also requires the minor version.
@@ -1064,14 +1064,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
 `parser` is the HTTP parser to configure; nonzero `enabled` permits the message variation named by the setter, and zero disables it.
 
-- [`net\http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176)
+- [`net.http\llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176)
 
   Enables/disables lenient handling of additional data received after a message ends and keep-alive is disabled.
 
   **Call shape [`llhttp_set_lenient_data_after_close`](../../docs/core_catalog/bindings/net.lm2#L18176):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_data_after_close(input_parser input_enabled)
   ```
 
   <details>
@@ -1096,14 +1096,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
+- [`net.http\llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201)
 
   Enables/disables lenient handling of `Connection: close` and HTTP/1.0 requests responses.
 
   **Call shape [`llhttp_set_lenient_keep_alive`](../../docs/core_catalog/bindings/net.lm2#L18201):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_keep_alive(input_parser input_enabled)
   ```
 
   <details>
@@ -1130,14 +1130,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
+- [`net.http\llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210)
 
   Enables/disables lenient handling of line separators.
 
   **Call shape [`llhttp_set_lenient_optional_cr_before_lf`](../../docs/core_catalog/bindings/net.lm2#L18210):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_cr_before_lf(input_parser input_enabled)
   ```
 
   <details>
@@ -1162,14 +1162,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
+- [`net.http\llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228)
 
   Enables/disables lenient handling of incomplete CRLF sequences.
 
   **Call shape [`llhttp_set_lenient_optional_lf_after_cr`](../../docs/core_catalog/bindings/net.lm2#L18228):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_optional_lf_after_cr(input_parser input_enabled)
   ```
 
   <details>
@@ -1194,14 +1194,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
+- [`net.http\llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245)
 
   Enables/disables lenient handling of `Transfer-Encoding` header.
 
   **Call shape [`llhttp_set_lenient_transfer_encoding`](../../docs/core_catalog/bindings/net.lm2#L18245):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_transfer_encoding(input_parser input_enabled)
   ```
 
   <details>
@@ -1229,14 +1229,14 @@ These settings allow specific deviations from the usual HTTP message format.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
+- [`net.http\llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253)
 
   Enables/disables lenient handling of HTTP version.
 
   **Call shape [`llhttp_set_lenient_version`](../../docs/core_catalog/bindings/net.lm2#L18253):**
 
   ```lm2
-  net\http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
+  net.http\llhttp\llhttp_set_lenient_version(input_parser input_enabled)
   ```
 
   <a id="worked-capi_7b71ad9fa2ab275f"></a>
@@ -1246,7 +1246,7 @@ These settings allow specific deviations from the usual HTTP message format.
 
   ```lm2
   if: settingsChanged
-      net\http\llhttp\llhttp_set_lenient_version(parser enabled)
+      net.http\llhttp\llhttp_set_lenient_version(parser enabled)
       settingsChanged := 0
   ```
 

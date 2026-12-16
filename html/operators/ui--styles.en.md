@@ -33,12 +33,12 @@ Color operations set components and convert between supported representations.
 | `arg1` (`c`), `arg1` (`col`) | Style_get_color_by_name takes a color ID and returns its name; style_item_color takes a color and returns a style item. |
 | `arg1`, `arg2`, `arg3` | For style_push_color, arg1 is the context, arg2 the address of a color field, and arg3 the temporary value. Style_pop_color takes arg1 and restores the previous value. |
 
-- [`ui\mu_color`](../../docs/core_catalog/bindings/ui.lm2#L21)
+- [`ui.mu_color`](../../docs/core_catalog/bindings/ui.lm2#L21)
 
   **Call shape [`mu_color`](../../docs/core_catalog/bindings/ui.lm2#L21):**
 
   ```lm2
-  ui\microui\mu_color(input_r input_g input_b input_a)
+  ui.microui\mu_color(input_r input_g input_b input_a)
   ```
 
   **C implementation:** [microui.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmicroui%2Fsrc%2Fmicroui.c&lang=en#line-90)
@@ -51,12 +51,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L8335)
+- [`ui.nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L8335)
 
   **Call shape [`nk_color_cf`](../../docs/core_catalog/bindings/ui.lm2#L8335):**
 
   ```lm2
-  ui\nuklear\nk_color_cf(input_arg1)
+  ui.nuklear\nk_color_cf(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:8286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8286) · [LMX adapter: ui.lm2:8330](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8330)
@@ -69,12 +69,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2179)
+- [`ui.nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2179)
 
   **Call shape [`nk_color_d`](../../docs/core_catalog/bindings/ui.lm2#L2179):**
 
   ```lm2
-  ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
+  ui.nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:8293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8293) · [LMX adapter: ui.lm2:2170](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2170)
@@ -87,12 +87,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2190)
+- [`ui.nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2190)
 
   **Call shape [`nk_color_dv`](../../docs/core_catalog/bindings/ui.lm2#L2190):**
 
   ```lm2
-  ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
+  ui.nuklear\nk_color_dv(input_rgba_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8302) · [LMX adapter: ui.lm2:2184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2184)
@@ -105,14 +105,14 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2218)
+- [`ui.nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2218)
 
   color (conversion nuklear --> user)
 
   **Call shape [`nk_color_f`](../../docs/core_catalog/bindings/ui.lm2#L2218):**
 
   ```lm2
-  ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
+  ui.nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:8272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8272) · [LMX adapter: ui.lm2:2208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2208)
@@ -125,12 +125,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2276)
+- [`ui.nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2276)
 
   **Call shape [`nk_color_fv`](../../docs/core_catalog/bindings/ui.lm2#L2276):**
 
   ```lm2
-  ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
+  ui.nuklear\nk_color_fv(input_rgba_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8281) · [LMX adapter: ui.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2270)
@@ -143,12 +143,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1567)
+- [`ui.nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1567)
 
   **Call shape [`nk_color_hex_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1567):**
 
   ```lm2
-  ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
+  ui.nuklear\nk_color_hex_rgb(input_output input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8083) · [LMX adapter: ui.lm2:1561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1561)
@@ -161,12 +161,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1573)
+- [`ui.nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1573)
 
   **Call shape [`nk_color_hex_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1573):**
 
   ```lm2
-  ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
+  ui.nuklear\nk_color_hex_rgba(input_output input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8068) · [LMX adapter: ui.lm2:1561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1561)
@@ -179,12 +179,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2362)
+- [`ui.nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2362)
 
   **Call shape [`nk_color_hsv_b`](../../docs/core_catalog/bindings/ui.lm2#L2362):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
+  ui.nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
   ```
 
   **Implementation in header:** [nuklear.h:8400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8400) · [LMX adapter: ui.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2354)
@@ -197,12 +197,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2373)
+- [`ui.nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2373)
 
   **Call shape [`nk_color_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L2373):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
+  ui.nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8414) · [LMX adapter: ui.lm2:2367](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2367)
@@ -215,12 +215,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2245)
+- [`ui.nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2245)
 
   **Call shape [`nk_color_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L2245):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
+  ui.nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
   ```
 
   **Implementation in header:** [nuklear.h:8307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8307) · [LMX adapter: ui.lm2:2237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2237)
@@ -233,12 +233,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2256)
+- [`ui.nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2256)
 
   **Call shape [`nk_color_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L2256):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
+  ui.nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8313) · [LMX adapter: ui.lm2:2250](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2250)
@@ -251,12 +251,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2314)
+- [`ui.nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2314)
 
   **Call shape [`nk_color_hsv_i`](../../docs/core_catalog/bindings/ui.lm2#L2314):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
+  ui.nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
   ```
 
   **Implementation in header:** [nuklear.h:8394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8394) · [LMX adapter: ui.lm2:2306](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2306)
@@ -269,12 +269,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2325)
+- [`ui.nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2325)
 
   **Call shape [`nk_color_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L2325):**
 
   ```lm2
-  ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
+  ui.nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8409) · [LMX adapter: ui.lm2:2319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2319)
@@ -287,12 +287,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2349)
+- [`ui.nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2349)
 
   **Call shape [`nk_color_hsva_b`](../../docs/core_catalog/bindings/ui.lm2#L2349):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
+  ui.nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:8384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8384) · [LMX adapter: ui.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2340)
@@ -305,12 +305,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2383)
+- [`ui.nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2383)
 
   **Call shape [`nk_color_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L2383):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
+  ui.nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8374) · [LMX adapter: ui.lm2:2377](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2377)
@@ -323,12 +323,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2204)
+- [`ui.nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2204)
 
   **Call shape [`nk_color_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2204):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
+  ui.nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:8345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8345) · [LMX adapter: ui.lm2:2195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2195)
@@ -341,12 +341,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2266)
+- [`ui.nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2266)
 
   **Call shape [`nk_color_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2266):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
+  ui.nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8353) · [LMX adapter: ui.lm2:2260](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2260)
@@ -359,12 +359,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2301)
+- [`ui.nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2301)
 
   **Call shape [`nk_color_hsva_i`](../../docs/core_catalog/bindings/ui.lm2#L2301):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
+  ui.nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
   ```
 
   **Implementation in header:** [nuklear.h:8358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8358) · [LMX adapter: ui.lm2:2292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2292)
@@ -377,12 +377,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2335)
+- [`ui.nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2335)
 
   **Call shape [`nk_color_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L2335):**
 
   ```lm2
-  ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
+  ui.nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:8369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8369) · [LMX adapter: ui.lm2:2329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2329)
@@ -395,12 +395,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L8326)
+- [`ui.nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L8326)
 
   **Call shape [`nk_color_u32`](../../docs/core_catalog/bindings/ui.lm2#L8326):**
 
   ```lm2
-  ui\nuklear\nk_color_u32(input_arg1)
+  ui.nuklear\nk_color_u32(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:8263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8263) · [LMX adapter: ui.lm2:8321](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8321)
@@ -413,12 +413,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2232)
+- [`ui.nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2232)
 
   **Call shape [`nk_colorf_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L2232):**
 
   ```lm2
-  ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
+  ui.nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
   ```
 
   **Implementation in header:** [nuklear.h:8319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8319) · [LMX adapter: ui.lm2:2223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2223)
@@ -431,7 +431,7 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2287)
+- [`ui.nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2287)
 
   **Upstream usage excerpt:**
 
@@ -456,7 +456,7 @@ Color operations set components and convert between supported representations.
   **Call shape [`nk_colorf_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L2287):**
 
   ```lm2
-  ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
+  ui.nuklear\nk_colorf_hsva_fv(input_hsva input_in)
   ```
 
   **Implementation in header:** [nuklear.h:8340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8340) · [LMX adapter: ui.lm2:2281](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-2281)
@@ -469,12 +469,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1202)
+- [`ui.nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1202)
 
   **Call shape [`nk_hsv`](../../docs/core_catalog/bindings/ui.lm2#L1202):**
 
   ```lm2
-  ui\nuklear\nk_hsv(input_h input_s input_v)
+  ui.nuklear\nk_hsv(input_h input_s input_v)
   ```
 
   **Implementation in header:** [nuklear.h:8176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8176) · [LMX adapter: ui.lm2:1195](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1195)
@@ -487,12 +487,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7532)
+- [`ui.nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7532)
 
   **Call shape [`nk_hsv_bv`](../../docs/core_catalog/bindings/ui.lm2#L7532):**
 
   ```lm2
-  ui\nuklear\nk_hsv_bv(input_hsv)
+  ui.nuklear\nk_hsv_bv(input_hsv)
   ```
 
   **Implementation in header:** [nuklear.h:8186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8186) · [LMX adapter: ui.lm2:7527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7527)
@@ -505,12 +505,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1094)
+- [`ui.nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1094)
 
   **Call shape [`nk_hsv_f`](../../docs/core_catalog/bindings/ui.lm2#L1094):**
 
   ```lm2
-  ui\nuklear\nk_hsv_f(input_h input_s input_v)
+  ui.nuklear\nk_hsv_f(input_h input_s input_v)
   ```
 
   **Implementation in header:** [nuklear.h:8191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8191) · [LMX adapter: ui.lm2:1087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1087)
@@ -523,12 +523,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L972)
+- [`ui.nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L972)
 
   **Call shape [`nk_hsv_fv`](../../docs/core_catalog/bindings/ui.lm2#L972):**
 
   ```lm2
-  ui\nuklear\nk_hsv_fv(input_hsv)
+  ui.nuklear\nk_hsv_fv(input_hsv)
   ```
 
   **Implementation in header:** [nuklear.h:8196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8196) · [LMX adapter: ui.lm2:967](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-967)
@@ -541,12 +541,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1027)
+- [`ui.nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1027)
 
   **Call shape [`nk_hsv_iv`](../../docs/core_catalog/bindings/ui.lm2#L1027):**
 
   ```lm2
-  ui\nuklear\nk_hsv_iv(input_hsv)
+  ui.nuklear\nk_hsv_iv(input_hsv)
   ```
 
   **Implementation in header:** [nuklear.h:8181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8181) · [LMX adapter: ui.lm2:1022](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1022)
@@ -559,12 +559,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1214)
+- [`ui.nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1214)
 
   **Call shape [`nk_hsva`](../../docs/core_catalog/bindings/ui.lm2#L1214):**
 
   ```lm2
-  ui\nuklear\nk_hsva(input_h input_s input_v input_a)
+  ui.nuklear\nk_hsva(input_h input_s input_v input_a)
   ```
 
   **Implementation in header:** [nuklear.h:8201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8201) · [LMX adapter: ui.lm2:1206](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1206)
@@ -577,12 +577,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7541)
+- [`ui.nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7541)
 
   **Call shape [`nk_hsva_bv`](../../docs/core_catalog/bindings/ui.lm2#L7541):**
 
   ```lm2
-  ui\nuklear\nk_hsva_bv(input_hsva)
+  ui.nuklear\nk_hsva_bv(input_hsva)
   ```
 
   **Implementation in header:** [nuklear.h:8215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8215) · [LMX adapter: ui.lm2:7536](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7536)
@@ -595,12 +595,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1118)
+- [`ui.nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1118)
 
   **Call shape [`nk_hsva_colorf`](../../docs/core_catalog/bindings/ui.lm2#L1118):**
 
   ```lm2
-  ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
+  ui.nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
   ```
 
   **Implementation in header:** [nuklear.h:8220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8220) · [LMX adapter: ui.lm2:1110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1110)
@@ -613,7 +613,7 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L963)
+- [`ui.nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L963)
 
   **Upstream usage excerpt:**
 
@@ -638,7 +638,7 @@ Color operations set components and convert between supported representations.
   **Call shape [`nk_hsva_colorfv`](../../docs/core_catalog/bindings/ui.lm2#L963):**
 
   ```lm2
-  ui\nuklear\nk_hsva_colorfv(input_c)
+  ui.nuklear\nk_hsva_colorfv(input_c)
   ```
 
   **Implementation in header:** [nuklear.h:8247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8247) · [LMX adapter: ui.lm2:958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-958)
@@ -651,12 +651,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1106)
+- [`ui.nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1106)
 
   **Call shape [`nk_hsva_f`](../../docs/core_catalog/bindings/ui.lm2#L1106):**
 
   ```lm2
-  ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
+  ui.nuklear\nk_hsva_f(input_h input_s input_v input_a)
   ```
 
   **Implementation in header:** [nuklear.h:8252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8252) · [LMX adapter: ui.lm2:1098](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1098)
@@ -669,12 +669,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L981)
+- [`ui.nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L981)
 
   **Call shape [`nk_hsva_fv`](../../docs/core_catalog/bindings/ui.lm2#L981):**
 
   ```lm2
-  ui\nuklear\nk_hsva_fv(input_hsva)
+  ui.nuklear\nk_hsva_fv(input_hsva)
   ```
 
   **Implementation in header:** [nuklear.h:8258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8258) · [LMX adapter: ui.lm2:976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-976)
@@ -687,12 +687,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1036)
+- [`ui.nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1036)
 
   **Call shape [`nk_hsva_iv`](../../docs/core_catalog/bindings/ui.lm2#L1036):**
 
   ```lm2
-  ui\nuklear\nk_hsva_iv(input_hsva)
+  ui.nuklear\nk_hsva_iv(input_hsva)
   ```
 
   **Implementation in header:** [nuklear.h:8210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8210) · [LMX adapter: ui.lm2:1031](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1031)
@@ -705,7 +705,7 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1225)
+- [`ui.nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1225)
 
   **Upstream usage excerpt:**
 
@@ -730,7 +730,7 @@ Color operations set components and convert between supported representations.
   **Call shape [`nk_rgb`](../../docs/core_catalog/bindings/ui.lm2#L1225):**
 
   ```lm2
-  ui\nuklear\nk_rgb(input_r input_g input_b)
+  ui.nuklear\nk_rgb(input_r input_g input_b)
   ```
 
   **Implementation in header:** [nuklear.h:8106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8106) · [LMX adapter: ui.lm2:1218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1218)
@@ -743,12 +743,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L7550)
+- [`ui.nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L7550)
 
   **Call shape [`nk_rgb_bv`](../../docs/core_catalog/bindings/ui.lm2#L7550):**
 
   ```lm2
-  ui\nuklear\nk_rgb_bv(input_rgb)
+  ui.nuklear\nk_rgb_bv(input_rgb)
   ```
 
   **Implementation in header:** [nuklear.h:8121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8121) · [LMX adapter: ui.lm2:7545](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7545)
@@ -761,7 +761,7 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L8354)
+- [`ui.nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L8354)
 
   **Upstream usage excerpt:**
 
@@ -786,7 +786,7 @@ Color operations set components and convert between supported representations.
   **Call shape [`nk_rgb_cf`](../../docs/core_catalog/bindings/ui.lm2#L8354):**
 
   ```lm2
-  ui\nuklear\nk_rgb_cf(input_c)
+  ui.nuklear\nk_rgb_cf(input_c)
   ```
 
   **Implementation in header:** [nuklear.h:8171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8171) · [LMX adapter: ui.lm2:8349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8349)
@@ -799,12 +799,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1138)
+- [`ui.nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1138)
 
   **Call shape [`nk_rgb_f`](../../docs/core_catalog/bindings/ui.lm2#L1138):**
 
   ```lm2
-  ui\nuklear\nk_rgb_f(input_r input_g input_b)
+  ui.nuklear\nk_rgb_f(input_r input_g input_b)
   ```
 
   **Implementation in header:** [nuklear.h:8156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8156) · [LMX adapter: ui.lm2:1131](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1131)
@@ -817,12 +817,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L7442)
+- [`ui.nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L7442)
 
   **Call shape [`nk_rgb_factor`](../../docs/core_catalog/bindings/ui.lm2#L7442):**
 
   ```lm2
-  ui\nuklear\nk_rgb_factor(input_col input_factor)
+  ui.nuklear\nk_rgb_factor(input_col input_factor)
   ```
 
   **Implementation in header:** [nuklear.h:8024](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8024) · [LMX adapter: ui.lm2:7435](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7435)
@@ -835,12 +835,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L990)
+- [`ui.nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L990)
 
   **Call shape [`nk_rgb_fv`](../../docs/core_catalog/bindings/ui.lm2#L990):**
 
   ```lm2
-  ui\nuklear\nk_rgb_fv(input_rgb)
+  ui.nuklear\nk_rgb_fv(input_rgb)
   ```
 
   **Implementation in header:** [nuklear.h:8166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8166) · [LMX adapter: ui.lm2:985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-985)
@@ -853,12 +853,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L919)
+- [`ui.nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L919)
 
   **Call shape [`nk_rgb_hex`](../../docs/core_catalog/bindings/ui.lm2#L919):**
 
   ```lm2
-  ui\nuklear\nk_rgb_hex(input_rgb)
+  ui.nuklear\nk_rgb_hex(input_rgb)
   ```
 
   **Implementation in header:** [nuklear.h:8044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8044) · [LMX adapter: ui.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-914)
@@ -871,12 +871,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1045)
+- [`ui.nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1045)
 
   **Call shape [`nk_rgb_iv`](../../docs/core_catalog/bindings/ui.lm2#L1045):**
 
   ```lm2
-  ui\nuklear\nk_rgb_iv(input_rgb)
+  ui.nuklear\nk_rgb_iv(input_rgb)
   ```
 
   **Implementation in header:** [nuklear.h:8116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8116) · [LMX adapter: ui.lm2:1040](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1040)
@@ -889,12 +889,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1237)
+- [`ui.nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1237)
 
   **Call shape [`nk_rgba`](../../docs/core_catalog/bindings/ui.lm2#L1237):**
 
   ```lm2
-  ui\nuklear\nk_rgba(input_r input_g input_b input_a)
+  ui.nuklear\nk_rgba(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [nuklear.h:8034](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8034) · [LMX adapter: ui.lm2:1229](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1229)
@@ -907,12 +907,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L7559)
+- [`ui.nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L7559)
 
   **Call shape [`nk_rgba_bv`](../../docs/core_catalog/bindings/ui.lm2#L7559):**
 
   ```lm2
-  ui\nuklear\nk_rgba_bv(input_rgba)
+  ui.nuklear\nk_rgba_bv(input_rgba)
   ```
 
   **Implementation in header:** [nuklear.h:8101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8101) · [LMX adapter: ui.lm2:7554](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7554)
@@ -925,12 +925,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L8359)
+- [`ui.nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L8359)
 
   **Call shape [`nk_rgba_cf`](../../docs/core_catalog/bindings/ui.lm2#L8359):**
 
   ```lm2
-  ui\nuklear\nk_rgba_cf(input_c)
+  ui.nuklear\nk_rgba_cf(input_c)
   ```
 
   **Implementation in header:** [nuklear.h:8151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8151) · [LMX adapter: ui.lm2:8349](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8349)
@@ -943,12 +943,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1150)
+- [`ui.nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1150)
 
   **Call shape [`nk_rgba_f`](../../docs/core_catalog/bindings/ui.lm2#L1150):**
 
   ```lm2
-  ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
+  ui.nuklear\nk_rgba_f(input_r input_g input_b input_a)
   ```
 
   **Implementation in header:** [nuklear.h:8136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8136) · [LMX adapter: ui.lm2:1142](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1142)
@@ -961,12 +961,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L999)
+- [`ui.nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L999)
 
   **Call shape [`nk_rgba_fv`](../../docs/core_catalog/bindings/ui.lm2#L999):**
 
   ```lm2
-  ui\nuklear\nk_rgba_fv(input_rgba)
+  ui.nuklear\nk_rgba_fv(input_rgba)
   ```
 
   **Implementation in header:** [nuklear.h:8146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8146) · [LMX adapter: ui.lm2:994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-994)
@@ -979,12 +979,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L924)
+- [`ui.nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L924)
 
   **Call shape [`nk_rgba_hex`](../../docs/core_catalog/bindings/ui.lm2#L924):**
 
   ```lm2
-  ui\nuklear\nk_rgba_hex(input_rgb)
+  ui.nuklear\nk_rgba_hex(input_rgb)
   ```
 
   **Implementation in header:** [nuklear.h:8056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8056) · [LMX adapter: ui.lm2:914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-914)
@@ -997,12 +997,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054)
+- [`ui.nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054)
 
   **Call shape [`nk_rgba_iv`](../../docs/core_catalog/bindings/ui.lm2#L1054):**
 
   ```lm2
-  ui\nuklear\nk_rgba_iv(input_rgba)
+  ui.nuklear\nk_rgba_iv(input_rgba)
   ```
 
   **Implementation in header:** [nuklear.h:8096](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8096) · [LMX adapter: ui.lm2:1049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-1049)
@@ -1015,12 +1015,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L7462)
+- [`ui.nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L7462)
 
   **Call shape [`nk_rgba_u32`](../../docs/core_catalog/bindings/ui.lm2#L7462):**
 
   ```lm2
-  ui\nuklear\nk_rgba_u32(input_arg1)
+  ui.nuklear\nk_rgba_u32(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:8126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-8126) · [LMX adapter: ui.lm2:7457](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7457)
@@ -1033,12 +1033,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1082)
+- [`ui.nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1082)
 
   **Call shape [`nk_style_get_color_by_name`](../../docs/core_catalog/bindings/ui.lm2#L1082):**
 
   ```lm2
-  ui\nuklear\nk_style_get_color_by_name(input_arg1)
+  ui.nuklear\nk_style_get_color_by_name(input_arg1)
   ```
 
   <a id="worked-capi_710a340570033087"></a>
@@ -1047,7 +1047,7 @@ Color operations set components and convert between supported representations.
   Save the address returned by `nk_style_get_color_by_name` and check it before accessing the data.
 
   ```lm2
-  const: address :@char ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+  const: address :@char ui.nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
   hasAddress :int (address != 0)
   ```
 
@@ -1063,7 +1063,7 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L8344)
+- [`ui.nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L8344)
 
   **Upstream usage excerpt:**
 
@@ -1088,7 +1088,7 @@ Color operations set components and convert between supported representations.
   **Call shape [`nk_style_item_color`](../../docs/core_catalog/bindings/ui.lm2#L8344):**
 
   ```lm2
-  ui\nuklear\nk_style_item_color(input_arg1)
+  ui.nuklear\nk_style_item_color(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:18766](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18766) · [LMX adapter: ui.lm2:8339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-8339)
@@ -1101,12 +1101,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L7906)
+- [`ui.nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L7906)
 
   **Call shape [`nk_style_pop_color`](../../docs/core_catalog/bindings/ui.lm2#L7906):**
 
   ```lm2
-  ui\nuklear\nk_style_pop_color(input_arg1)
+  ui.nuklear\nk_style_pop_color(input_arg1)
   ```
 
   Source: [nuklear.h:3951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3951) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -1117,12 +1117,12 @@ Color operations set components and convert between supported representations.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6047)
+- [`ui.nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6047)
 
   **Call shape [`nk_style_push_color`](../../docs/core_catalog/bindings/ui.lm2#L6047):**
 
   ```lm2
-  ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [nuklear.h:3944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3944) · [LMX adapter: ui.lm2:6037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6037) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6037)
@@ -1144,12 +1144,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 | `arg2` (`cursors`), `arg2` (`cursor`), `arg3` (`c`), `arg2` (`c`) | Load_all_cursors reads NK_CURSOR_COUNT nk_cursor structures. Load_cursor takes a cursor ID and description c; set_cursor takes an ID in its c. |
 | `arg1`, `arg2`, `arg3` | For style_push_*, arg1 is the context, arg2 the target-field address, and arg3 the new value of the matching type. The paired pop takes arg1 and restores the field. |
 
-- [`ui\nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8109)
+- [`ui.nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8109)
 
   **Call shape [`nk_style_default`](../../docs/core_catalog/bindings/ui.lm2#L8109):**
 
   ```lm2
-  ui\nuklear\nk_style_default(input_arg1)
+  ui.nuklear\nk_style_default(input_arg1)
   ```
 
   **Implementation in header:** [nuklear.h:18713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18713) · [LMX adapter: ui.lm2:7952](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7952)
@@ -1162,12 +1162,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L5661)
+- [`ui.nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L5661)
 
   **Call shape [`nk_style_from_table`](../../docs/core_catalog/bindings/ui.lm2#L5661):**
 
   ```lm2
-  ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
+  ui.nuklear\nk_style_from_table(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:18798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-18798) · [LMX adapter: ui.lm2:5653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5653)
@@ -1180,12 +1180,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5689)
+- [`ui.nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5689)
 
   **Call shape [`nk_style_load_all_cursors`](../../docs/core_catalog/bindings/ui.lm2#L5689):**
 
   ```lm2
-  ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
+  ui.nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:19581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19581) · [LMX adapter: ui.lm2:5682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5682)
@@ -1198,12 +1198,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4684)
+- [`ui.nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4684)
 
   **Call shape [`nk_style_load_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4684):**
 
   ```lm2
-  ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
   ```
 
   **Implementation in header:** [nuklear.h:19571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19571) · [LMX adapter: ui.lm2:4675](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4675)
@@ -1216,12 +1216,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L7912)
+- [`ui.nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L7912)
 
   **Call shape [`nk_style_pop_flags`](../../docs/core_catalog/bindings/ui.lm2#L7912):**
 
   ```lm2
-  ui\nuklear\nk_style_pop_flags(input_arg1)
+  ui.nuklear\nk_style_pop_flags(input_arg1)
   ```
 
   Source: [nuklear.h:3950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3950) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -1232,7 +1232,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L7918)
+- [`ui.nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L7918)
 
   **Upstream usage excerpt:**
 
@@ -1257,7 +1257,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
   **Call shape [`nk_style_pop_float`](../../docs/core_catalog/bindings/ui.lm2#L7918):**
 
   ```lm2
-  ui\nuklear\nk_style_pop_float(input_arg1)
+  ui.nuklear\nk_style_pop_float(input_arg1)
   ```
 
   Source: [nuklear.h:3947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3947) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [overview.c:1159](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1159)
@@ -1268,12 +1268,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L7930)
+- [`ui.nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L7930)
 
   **Call shape [`nk_style_pop_style_item`](../../docs/core_catalog/bindings/ui.lm2#L7930):**
 
   ```lm2
-  ui\nuklear\nk_style_pop_style_item(input_arg1)
+  ui.nuklear\nk_style_pop_style_item(input_arg1)
   ```
 
   Source: [nuklear.h:3949](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3949) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:7894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-7894)
@@ -1284,7 +1284,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L7936)
+- [`ui.nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L7936)
 
   **Upstream usage excerpt:**
 
@@ -1309,7 +1309,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
   **Call shape [`nk_style_pop_vec2`](../../docs/core_catalog/bindings/ui.lm2#L7936):**
 
   ```lm2
-  ui\nuklear\nk_style_pop_vec2(input_arg1)
+  ui.nuklear\nk_style_pop_vec2(input_arg1)
   ```
 
   <a id="worked-capi_6dac48410905e479"></a>
@@ -1319,7 +1319,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   ```lm2
   matches :int 0
-  flag :ui\nuklear\nk_bool ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+  flag :ui.nuklear\nk_bool ui.nuklear\nk_style_pop_vec2(inputStructNkContext1)
   if: flag
       matches += 1
   ```
@@ -1334,12 +1334,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L5943)
+- [`ui.nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L5943)
 
   **Call shape [`nk_style_push_flags`](../../docs/core_catalog/bindings/ui.lm2#L5943):**
 
   ```lm2
-  ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [nuklear.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3943) · [LMX adapter: ui.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5933) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:5933](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5933)
@@ -1350,7 +1350,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L5928)
+- [`ui.nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L5928)
 
   **Upstream usage excerpt:**
 
@@ -1375,7 +1375,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
   **Call shape [`nk_style_push_float`](../../docs/core_catalog/bindings/ui.lm2#L5928):**
 
   ```lm2
-  ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [nuklear.h:3940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3940) · [LMX adapter: ui.lm2:5918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-5918) · [overview.c:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1143)
@@ -1386,12 +1386,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6118)
+- [`ui.nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6118)
 
   **Call shape [`nk_style_push_style_item`](../../docs/core_catalog/bindings/ui.lm2#L6118):**
 
   ```lm2
-  ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [nuklear.h:3942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3942) · [LMX adapter: ui.lm2:6108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6108) · [nuklear.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-549) · [LMX adapter: ui.lm2:6108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6108)
@@ -1402,7 +1402,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6133)
+- [`ui.nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6133)
 
   **Upstream usage excerpt:**
 
@@ -1427,7 +1427,7 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
   **Call shape [`nk_style_push_vec2`](../../docs/core_catalog/bindings/ui.lm2#L6133):**
 
   ```lm2
-  ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
+  ui.nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [nuklear.h:3941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-3941) · [LMX adapter: ui.lm2:6123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-6123) · [overview.c:1142](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=en#line-1142)
@@ -1438,12 +1438,12 @@ Style settings apply to subsequent widgets; temporary changes form push/pop pair
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`ui\nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4670)
+- [`ui.nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4670)
 
   **Call shape [`nk_style_set_cursor`](../../docs/core_catalog/bindings/ui.lm2#L4670):**
 
   ```lm2
-  ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
+  ui.nuklear\nk_style_set_cursor(input_arg1 input_arg2)
   ```
 
   **Implementation in header:** [nuklear.h:19548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=en#line-19548) · [LMX adapter: ui.lm2:4662](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=en#line-4662)

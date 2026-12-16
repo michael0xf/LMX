@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/acoustic_jansson.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\json](../bindings/document.lm2#L64157).
+Адаптеры: [document.json](../bindings/document.lm2#L64157).
 
 Версия: `2.15.1`.
 Записей: **125**; кандидатов вызова: **98**; scalar prototypes: **2**.
 
-Пакеты: `document\json`.
+Пакеты: `document.json`.
 CMake: `LMX::jansson`.
 
 | Категория | Записи |

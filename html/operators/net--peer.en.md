@@ -29,14 +29,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 | `channelCount`, `peerCount`, `channelLimit`, `incomingBandwidth`, `outgoingBandwidth` | PeerCount limits peers; channelLimit/channelCount limits channels. Incoming/outgoingBandwidth sets ENet byte-per-second limits; zero removes the corresponding limit. |
 | `user_allocator_context`, `notify_client`, `data` | User_allocator_context is passed to Cute Net allocation. Notify_client selects disconnect notification. Data is a user value delivered in an ENet connection/disconnection event. |
 
-- [`net\cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L3735)
+- [`net.cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L3735)
 
   The client will make an attempt to connect to all servers listed in the connect token, one after another. If no server can be connected to the client's state will be set to an error state. Call `cn_client_state_get` to get the client's state. Once `cn_client_connect` is called then successive calls to `cn_client_update` is expected, where `cn_client_update` will perform the connection handshake and make connection attempts to your servers.
 
   **Call shape [`cn_client_connect`](../../docs/core_catalog/bindings/net.lm2#L3735):**
 
   ```lm2
-  net\cute_net\cn_client_connect(input_client input_connect_token)
+  net.cute_net\cn_client_connect(input_client input_connect_token)
   ```
 
   **Implementation in header:** [cute_net.h:8988](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-8988) · [LMX adapter: net.lm2:3722](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3722)
@@ -49,12 +49,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4016)
+- [`net.cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4016)
 
   **Call shape [`cn_client_create`](../../docs/core_catalog/bindings/net.lm2#L4016):**
 
   ```lm2
-  net\cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
+  net.cute_net\cn_client_create(input_port input_application_id input_use_ipv6 input_user_allocator_context)
   ```
 
   **Implementation in header:** [cute_net.h:8957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-8957) · [LMX adapter: net.lm2:4003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4003)
@@ -67,12 +67,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4111)
+- [`net.cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4111)
 
   **Call shape [`cn_client_destroy`](../../docs/core_catalog/bindings/net.lm2#L4111):**
 
   ```lm2
-  net\cute_net\cn_client_destroy(input_client)
+  net.cute_net\cn_client_destroy(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:8979](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-8979) · [LMX adapter: net.lm2:4106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4106)
@@ -85,12 +85,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4117)
+- [`net.cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4117)
 
   **Call shape [`cn_client_disconnect`](../../docs/core_catalog/bindings/net.lm2#L4117):**
 
   ```lm2
-  net\cute_net\cn_client_disconnect(input_client)
+  net.cute_net\cn_client_disconnect(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-8993) · [LMX adapter: net.lm2:4106](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4106)
@@ -103,12 +103,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L3682)
+- [`net.cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L3682)
 
   **Call shape [`cn_server_create`](../../docs/core_catalog/bindings/net.lm2#L3682):**
 
   ```lm2
-  net\cute_net\cn_server_create(input_config)
+  net.cute_net\cn_server_create(input_config)
   ```
 
   **Implementation in header:** [cute_net.h:9118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9118) · [LMX adapter: net.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3676)
@@ -121,12 +121,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4126)
+- [`net.cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4126)
 
   **Call shape [`cn_server_destroy`](../../docs/core_catalog/bindings/net.lm2#L4126):**
 
   ```lm2
-  net\cute_net\cn_server_destroy(input_server)
+  net.cute_net\cn_server_destroy(input_server)
   ```
 
   **Implementation in header:** [cute_net.h:9133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9133) · [LMX adapter: net.lm2:4122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4122)
@@ -139,12 +139,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3970)
+- [`net.cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3970)
 
   **Call shape [`cn_server_disconnect_client`](../../docs/core_catalog/bindings/net.lm2#L3970):**
 
   ```lm2
-  net\cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
+  net.cute_net\cn_server_disconnect_client(input_server input_client_index input_notify_client)
   ```
 
   **Implementation in header:** [cute_net.h:9283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9283) · [LMX adapter: net.lm2:3962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3962)
@@ -157,12 +157,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3957)
+- [`net.cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3957)
 
   **Call shape [`cn_server_is_client_connected`](../../docs/core_catalog/bindings/net.lm2#L3957):**
 
   ```lm2
-  net\cute_net\cn_server_is_client_connected(input_server input_client_index)
+  net.cute_net\cn_server_is_client_connected(input_server input_client_index)
   ```
 
   <a id="worked-capi_8a777f03aeffb190"></a>
@@ -172,7 +172,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   ```lm2
   matches :int 0
-  flag :native_bool net\cute_net\cn_server_is_client_connected(server client_index)
+  flag :native_bool net.cute_net\cn_server_is_client_connected(server client_index)
   if: flag
       matches += 1
   ```
@@ -189,7 +189,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L8767)
+- [`net.enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L8767)
 
   Initiates a connection to a foreign host. The peer returned will have not completed the connection until enet_host_service() notifies of an ENET_EVENT_TYPE_CONNECT event for the peer.
 
@@ -198,7 +198,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`enet_host_connect`](../../docs/core_catalog/bindings/net.lm2#L8767):**
 
   ```lm2
-  net\enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_host_connect(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **C implementation:** [host.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-184)
@@ -211,7 +211,7 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9086)
+- [`net.enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9086)
 
   Creates a host for communicating to peers.
 
@@ -220,7 +220,7 @@ Creation, address binding and connect or listen prepare a connection for communi
   **Call shape [`enet_host_create`](../../docs/core_catalog/bindings/net.lm2#L9086):**
 
   ```lm2
-  net\enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.enet\enet_host_create(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <details>
@@ -243,14 +243,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9189)
+- [`net.enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9189)
 
   Destroys the host and all resources associated with it.
 
   **Call shape [`enet_host_destroy`](../../docs/core_catalog/bindings/net.lm2#L9189):**
 
   ```lm2
-  net\enet\enet_host_destroy(input_arg1)
+  net.enet\enet_host_destroy(input_arg1)
   ```
 
   **C implementation:** [host.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-141)
@@ -263,14 +263,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L8831)
+- [`net.enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L8831)
 
   Request a disconnection from a peer. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
   **Call shape [`enet_peer_disconnect`](../../docs/core_catalog/bindings/net.lm2#L8831):**
 
   ```lm2
-  net\enet\enet_peer_disconnect(input_arg1 input_arg2)
+  net.enet\enet_peer_disconnect(input_arg1 input_arg2)
   ```
 
   **C implementation:** [peer.c:538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-538)
@@ -283,14 +283,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L8839)
+- [`net.enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L8839)
 
   Request a disconnection from a peer, but only after all queued outgoing packets are sent. An ENET_EVENT_DISCONNECT event will be generated by enet_host_service() once the disconnection is complete.
 
   **Call shape [`enet_peer_disconnect_later`](../../docs/core_catalog/bindings/net.lm2#L8839):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_later(input_arg1 input_arg2)
+  net.enet\enet_peer_disconnect_later(input_arg1 input_arg2)
   ```
 
   **C implementation:** [peer.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-592)
@@ -303,14 +303,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L8848)
+- [`net.enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L8848)
 
   Force an immediate disconnection from a peer. No ENET_EVENT_DISCONNECT event will be generated. The foreign peer is not guaranteed to receive the disconnect notification, and is reset immediately upon return from this function.
 
   **Call shape [`enet_peer_disconnect_now`](../../docs/core_catalog/bindings/net.lm2#L8848):**
 
   ```lm2
-  net\enet\enet_peer_disconnect_now(input_arg1 input_arg2)
+  net.enet\enet_peer_disconnect_now(input_arg1 input_arg2)
   ```
 
   **C implementation:** [peer.c:507](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-507)
@@ -323,12 +323,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9254)
+- [`net.enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9254)
 
   **Call shape [`enet_peer_on_connect`](../../docs/core_catalog/bindings/net.lm2#L9254):**
 
   ```lm2
-  net\enet\enet_peer_on_connect(input_arg1)
+  net.enet\enet_peer_on_connect(input_arg1)
   ```
 
   **C implementation:** [peer.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-353)
@@ -341,12 +341,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9260)
+- [`net.enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9260)
 
   **Call shape [`enet_peer_on_disconnect`](../../docs/core_catalog/bindings/net.lm2#L9260):**
 
   ```lm2
-  net\enet\enet_peer_on_disconnect(input_arg1)
+  net.enet\enet_peer_on_disconnect(input_arg1)
   ```
 
   **C implementation:** [peer.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-365)
@@ -359,14 +359,14 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9275)
+- [`net.enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9275)
 
   Forcefully disconnects a peer. The foreign host represented by the peer is not notified of the disconnection and will timeout on its connection to the local host.
 
   **Call shape [`enet_peer_reset`](../../docs/core_catalog/bindings/net.lm2#L9275):**
 
   ```lm2
-  net\enet\enet_peer_reset(input_arg1)
+  net.enet\enet_peer_reset(input_arg1)
   ```
 
   **C implementation:** [peer.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-382)
@@ -379,12 +379,12 @@ Creation, address binding and connect or listen prepare a connection for communi
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9281)
+- [`net.enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9281)
 
   **Call shape [`enet_peer_reset_queues`](../../docs/core_catalog/bindings/net.lm2#L9281):**
 
   ```lm2
-  net\enet\enet_peer_reset_queues(input_arg1)
+  net.enet\enet_peer_reset_queues(input_arg1)
   ```
 
   **C implementation:** [peer.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-316)
@@ -409,12 +409,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 | `pingInterval`, `rtt`, `interval`, `acceleration`, `deceleration`, `timeoutLimit`, `timeoutMinimum`, `timeoutMaximum` | PingInterval, rtt, interval, and timeout bounds are milliseconds. Acceleration/deceleration adjust throttling; timeoutLimit is a multiplier used to determine timeout. |
 | `compressor`, `outgoingCommand` | Compressor supplies compression functions and their state; outgoingCommand is a prepared protocol command for the peer queue. |
 
-- [`net\cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3771)
+- [`net.cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3771)
 
   **Call shape [`cn_client_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3771):**
 
   ```lm2
-  net\cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
+  net.cute_net\cn_client_enable_network_simulator(input_client input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   **Implementation in header:** [cute_net.h:9069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9069) · [LMX adapter: net.lm2:3760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3760)
@@ -427,12 +427,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4084)
+- [`net.cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4084)
 
   **Call shape [`cn_client_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4084):**
 
   ```lm2
-  net\cute_net\cn_client_get_incoming_kbps_estimate(input_client)
+  net.cute_net\cn_client_get_incoming_kbps_estimate(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:9084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9084) · [LMX adapter: net.lm2:4078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
@@ -445,12 +445,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4090)
+- [`net.cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4090)
 
   **Call shape [`cn_client_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L4090):**
 
   ```lm2
-  net\cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
+  net.cute_net\cn_client_get_outgoing_kbps_estimate(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:9089](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9089) · [LMX adapter: net.lm2:4078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
@@ -463,12 +463,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4102)
+- [`net.cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4102)
 
   **Call shape [`cn_client_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L4102):**
 
   ```lm2
-  net\cute_net\cn_client_get_rtt_estimate(input_client)
+  net.cute_net\cn_client_get_rtt_estimate(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:9079](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9079) · [LMX adapter: net.lm2:4078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4078)
@@ -481,12 +481,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4142)
+- [`net.cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4142)
 
   **Call shape [`cn_client_state_get`](../../docs/core_catalog/bindings/net.lm2#L4142):**
 
   ```lm2
-  net\cute_net\cn_client_state_get(input_client)
+  net.cute_net\cn_client_state_get(input_client)
   ```
 
   **Implementation in header:** [cute_net.h:9046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9046) · [LMX adapter: net.lm2:4136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4136)
@@ -499,12 +499,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3650)
+- [`net.cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3650)
 
   **Call shape [`cn_client_state_string`](../../docs/core_catalog/bindings/net.lm2#L3650):**
 
   ```lm2
-  net\cute_net\cn_client_state_string(input_state)
+  net.cute_net\cn_client_state_string(input_state)
   ```
 
   **Implementation in header:** [cute_net.h:9051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9051) · [LMX adapter: net.lm2:3645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3645)
@@ -517,12 +517,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4073)
+- [`net.cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4073)
 
   **Call shape [`cn_server_config_defaults`](../../docs/core_catalog/bindings/net.lm2#L4073):**
 
   ```lm2
-  net\cute_net\cn_server_config_defaults()
+  net.cute_net\cn_server_config_defaults()
   ```
 
   **Implementation in header:** [cute_net.h:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-446) · [LMX adapter: net.lm2:4068](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4068)
@@ -535,12 +535,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3902)
+- [`net.cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3902)
 
   **Call shape [`cn_server_enable_network_simulator`](../../docs/core_catalog/bindings/net.lm2#L3902):**
 
   ```lm2
-  net\cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
+  net.cute_net\cn_server_enable_network_simulator(input_server input_latency input_jitter input_drop_chance input_duplicate_chance)
   ```
 
   **Implementation in header:** [cute_net.h:9311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9311) · [LMX adapter: net.lm2:3892](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3892)
@@ -553,12 +553,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3928)
+- [`net.cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3928)
 
   **Call shape [`cn_server_get_incoming_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3928):**
 
   ```lm2
-  net\cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
+  net.cute_net\cn_server_get_incoming_kbps_estimate(input_server input_client_index)
   ```
 
   **Implementation in header:** [cute_net.h:9328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9328) · [LMX adapter: net.lm2:3921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
@@ -571,12 +571,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3934)
+- [`net.cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3934)
 
   **Call shape [`cn_server_get_outgoing_kbps_estimate`](../../docs/core_catalog/bindings/net.lm2#L3934):**
 
   ```lm2
-  net\cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
+  net.cute_net\cn_server_get_outgoing_kbps_estimate(input_server input_client_index)
   ```
 
   **Implementation in header:** [cute_net.h:9334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9334) · [LMX adapter: net.lm2:3921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
@@ -589,12 +589,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3946)
+- [`net.cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3946)
 
   **Call shape [`cn_server_get_rtt_estimate`](../../docs/core_catalog/bindings/net.lm2#L3946):**
 
   ```lm2
-  net\cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
+  net.cute_net\cn_server_get_rtt_estimate(input_server input_client_index)
   ```
 
   **Implementation in header:** [cute_net.h:9322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9322) · [LMX adapter: net.lm2:3921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3921)
@@ -607,14 +607,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3867)
+- [`net.cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3867)
 
   WARNING -- For test/dev builds only!
 
   **Call shape [`cn_server_set_public_ip`](../../docs/core_catalog/bindings/net.lm2#L3867):**
 
   ```lm2
-  net\cute_net\cn_server_set_public_ip(input_server input_address_and_port)
+  net.cute_net\cn_server_set_public_ip(input_server input_address_and_port)
   ```
 
   <details>
@@ -644,14 +644,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3856)
+- [`net.cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3856)
 
   Starts up the server, ready to receive new client connections.
 
   **Call shape [`cn_server_start`](../../docs/core_catalog/bindings/net.lm2#L3856):**
 
   ```lm2
-  net\cute_net\cn_server_start(input_server input_address_and_port)
+  net.cute_net\cn_server_start(input_server input_address_and_port)
   ```
 
   <details>
@@ -672,12 +672,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4131)
+- [`net.cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4131)
 
   **Call shape [`cn_server_stop`](../../docs/core_catalog/bindings/net.lm2#L4131):**
 
   ```lm2
-  net\cute_net\cn_server_stop(input_server)
+  net.cute_net\cn_server_stop(input_server)
   ```
 
   **Implementation in header:** [cute_net.h:9160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9160) · [LMX adapter: net.lm2:4122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4122)
@@ -690,14 +690,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L8703)
+- [`net.enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L8703)
 
   Adjusts the bandwidth limits of a host. the incoming and outgoing bandwidth parameters are identical in function to those specified in enet_host_create().
 
   **Call shape [`enet_host_bandwidth_limit`](../../docs/core_catalog/bindings/net.lm2#L8703):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_host_bandwidth_limit(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [host.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-331)
@@ -710,12 +710,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9183)
+- [`net.enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9183)
 
   **Call shape [`enet_host_bandwidth_throttle`](../../docs/core_catalog/bindings/net.lm2#L9183):**
 
   ```lm2
-  net\enet\enet_host_bandwidth_throttle(input_arg1)
+  net.enet\enet_host_bandwidth_throttle(input_arg1)
   ```
 
   **C implementation:** [host.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-339)
@@ -728,14 +728,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L8717)
+- [`net.enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L8717)
 
   Queues a packet to be sent to all peers associated with the host.
 
   **Call shape [`enet_host_broadcast`](../../docs/core_catalog/bindings/net.lm2#L8717):**
 
   ```lm2
-  net\enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_host_broadcast(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [host.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-272)
@@ -748,14 +748,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L8792)
+- [`net.enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L8792)
 
   Limits the maximum allowed channels of future incoming connections.
 
   **Call shape [`enet_host_channel_limit`](../../docs/core_catalog/bindings/net.lm2#L8792):**
 
   ```lm2
-  net\enet\enet_host_channel_limit(input_arg1 input_arg2)
+  net.enet\enet_host_channel_limit(input_arg1 input_arg2)
   ```
 
   <a id="worked-capi_031a97569f2c730e"></a>
@@ -765,7 +765,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   ```lm2
   if: hasItem
-      net\enet\enet_host_channel_limit(inputENetHost1 inputSizeT2)
+      net.enet\enet_host_channel_limit(inputENetHost1 inputSizeT2)
       calls += 1
   ```
 
@@ -781,14 +781,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L8779)
+- [`net.enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L8779)
 
   Sets the packet compressor the host should use to compress and decompress packets.
 
   **Call shape [`enet_host_compress`](../../docs/core_catalog/bindings/net.lm2#L8779):**
 
   ```lm2
-  net\enet\enet_host_compress(input_arg1 input_arg2)
+  net.enet\enet_host_compress(input_arg1 input_arg2)
   ```
 
   **C implementation:** [host.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-295)
@@ -801,7 +801,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9206)
+- [`net.enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9206)
 
   Sets the packet compressor the host should use to the default range coder.
 
@@ -810,7 +810,7 @@ Options control timeouts, buffer sizes and how a connection is serviced.
   **Call shape [`enet_host_compress_with_range_coder`](../../docs/core_catalog/bindings/net.lm2#L9206):**
 
   ```lm2
-  net\enet\enet_host_compress_with_range_coder(input_host)
+  net.enet\enet_host_compress_with_range_coder(input_host)
   ```
 
   **C implementation:** [compress.c:638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcompress.c&lang=en#line-638)
@@ -823,12 +823,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9174)
+- [`net.enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9174)
 
   **Call shape [`enet_host_random`](../../docs/core_catalog/bindings/net.lm2#L9174):**
 
   ```lm2
-  net\enet\enet_host_random(input_arg1)
+  net.enet\enet_host_random(input_arg1)
   ```
 
   **C implementation:** [host.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fhost.c&lang=en#line-165)
@@ -841,12 +841,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9117)
+- [`net.enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9117)
 
   **Call shape [`enet_host_random_seed`](../../docs/core_catalog/bindings/net.lm2#L9117):**
 
   ```lm2
-  net\enet\enet_host_random_seed()
+  net.enet\enet_host_random_seed()
   ```
 
   **C implementation — source variants:** [unix.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-78) · [win32.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-46)
@@ -859,12 +859,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9245)
+- [`net.enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9245)
 
   **Call shape [`enet_peer_has_outgoing_commands`](../../docs/core_catalog/bindings/net.lm2#L9245):**
 
   ```lm2
-  net\enet\enet_peer_has_outgoing_commands(input_arg1)
+  net.enet\enet_peer_has_outgoing_commands(input_arg1)
   ```
 
   **C implementation:** [peer.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-575)
@@ -877,14 +877,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9268)
+- [`net.enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9268)
 
   Sends a ping request to a peer. ping requests factor into the mean round trip time as designated by the roundTripTime field in the ENetPeer structure. ENet automatically pings all connected peers at regular intervals, however, this function may be called to ensure more frequent ping requests.
 
   **Call shape [`enet_peer_ping`](../../docs/core_catalog/bindings/net.lm2#L9268):**
 
   ```lm2
-  net\enet\enet_peer_ping(input_arg1)
+  net.enet\enet_peer_ping(input_arg1)
   ```
 
   **C implementation:** [peer.c:446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-446)
@@ -897,14 +897,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L8855)
+- [`net.enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L8855)
 
   Sets the interval at which pings will be sent to a peer.
 
   **Call shape [`enet_peer_ping_interval`](../../docs/core_catalog/bindings/net.lm2#L8855):**
 
   ```lm2
-  net\enet\enet_peer_ping_interval(input_arg1 input_arg2)
+  net.enet\enet_peer_ping_interval(input_arg1 input_arg2)
   ```
 
   <details>
@@ -926,12 +926,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8930)
+- [`net.enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8930)
 
   **Call shape [`enet_peer_setup_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8930):**
 
   ```lm2
-  net\enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
+  net.enet\enet_peer_setup_outgoing_command(input_arg1 input_arg2)
   ```
 
   **C implementation:** [peer.c:637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-637)
@@ -944,12 +944,12 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8819)
+- [`net.enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8819)
 
   **Call shape [`enet_peer_throttle`](../../docs/core_catalog/bindings/net.lm2#L8819):**
 
   ```lm2
-  net\enet\enet_peer_throttle(input_arg1 input_arg2)
+  net.enet\enet_peer_throttle(input_arg1 input_arg2)
   ```
 
   **C implementation:** [peer.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-62)
@@ -962,14 +962,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L8870)
+- [`net.enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L8870)
 
   Configures throttle parameter for a peer.
 
   **Call shape [`enet_peer_throttle_configure`](../../docs/core_catalog/bindings/net.lm2#L8870):**
 
   ```lm2
-  net\enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_peer_throttle_configure(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1014,14 +1014,14 @@ Options control timeouts, buffer sizes and how a connection is serviced.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L8879)
+- [`net.enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L8879)
 
   Sets the timeout parameters for a peer.
 
   **Call shape [`enet_peer_timeout`](../../docs/core_catalog/bindings/net.lm2#L8879):**
 
   ```lm2
-  net\enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_peer_timeout(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   <details>
@@ -1057,14 +1057,14 @@ Operations transfer the next chunk or report received data; interpret the result
 | `client`, `server`, `peer`, `client_index` | The connection object and, for a Cute Net server, the recipient index. |
 | `packet`, `size`, `send_reliably`, `channelID` | Cute Net send reads size bytes from packet; send_reliably selects reliable delivery. ENet send takes a packet and channel number; receive returns a packet directly and its channelID through a pointer. |
 
-- [`net\cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L3755)
+- [`net.cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L3755)
 
   Sends a packet to the server. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
 
   **Call shape [`cn_client_send`](../../docs/core_catalog/bindings/net.lm2#L3755):**
 
   ```lm2
-  net\cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
+  net.cute_net\cn_client_send(input_client input_packet input_size input_send_reliably)
   ```
 
   <details>
@@ -1103,14 +1103,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3887)
+- [`net.cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3887)
 
   Sends a packet to the client. If the packet size is too large (over 1k bytes) it will be split up and sent in smaller chunks.
 
   **Call shape [`cn_server_send`](../../docs/core_catalog/bindings/net.lm2#L3887):**
 
   ```lm2
-  net\cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
+  net.cute_net\cn_server_send(input_server input_packet input_size input_client_index input_send_reliably)
   ```
 
   <details>
@@ -1149,7 +1149,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9001)
+- [`net.enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9001)
 
   Attempts to dequeue any incoming queued packet.
 
@@ -1158,7 +1158,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`enet_peer_receive`](../../docs/core_catalog/bindings/net.lm2#L9001):**
 
   ```lm2
-  net\enet\enet_peer_receive(input_arg1 input_channelID)
+  net.enet\enet_peer_receive(input_arg1 input_channelID)
   ```
 
   <a id="worked-capi_289a493a5e43989a"></a>
@@ -1167,7 +1167,7 @@ Operations transfer the next chunk or report received data; interpret the result
   Save the address returned by `enet_peer_receive` and check it before accessing the data.
 
   ```lm2
-  address :@net\enet\ENetPacket net\enet\enet_peer_receive(inputENetPeer1 channelID)
+  address :@net.enet\ENetPacket net.enet\enet_peer_receive(inputENetPeer1 channelID)
   hasAddress :int (address != 0)
   ```
 
@@ -1183,7 +1183,7 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L8895)
+- [`net.enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L8895)
 
   Queues a packet to be sent.
 
@@ -1193,7 +1193,7 @@ Operations transfer the next chunk or report received data; interpret the result
   **Call shape [`enet_peer_send`](../../docs/core_catalog/bindings/net.lm2#L8895):**
 
   ```lm2
-  net\enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_peer_send(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1228,14 +1228,14 @@ Queues retain pending work and event servicing advances communication.
 | `channel`, `queuedCommand`, `command`, `sentTime` | Channel selects the incoming-command queue; queuedCommand/command supplies the command. SentTime is the timestamp of the ENet packet being acknowledged. |
 | `data`, `dataLength`, `flags`, `fragmentCount`, `packet`, `offset`, `length` | An incoming command reads dataLength bytes of data with flags and fragmentCount. An outgoing command references length bytes of packet starting at offset. |
 
-- [`net\cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L3787)
+- [`net.cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L3787)
 
   You should call this one per game loop after calling `cn_client_connect`.
 
   **Call shape [`cn_client_update`](../../docs/core_catalog/bindings/net.lm2#L3787):**
 
   ```lm2
-  net\cute_net\cn_client_update(input_client input_dt input_current_time)
+  net.cute_net\cn_client_update(input_client input_dt input_current_time)
   ```
 
   **Implementation in header:** [cute_net.h:8998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-8998) · [LMX adapter: net.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3776)
@@ -1248,14 +1248,14 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3998)
+- [`net.cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3998)
 
   Server events notify of when a client connects/disconnects, or has sent a payload packet. You must free the payload packets with `cn_server_free_packet` when done.
 
   **Call shape [`cn_server_pop_event`](../../docs/core_catalog/bindings/net.lm2#L3998):**
 
   ```lm2
-  net\cute_net\cn_server_pop_event(input_server input_event)
+  net.cute_net\cn_server_pop_event(input_server input_event)
   ```
 
   <a id="worked-capi_8d16859e2d296079"></a>
@@ -1265,7 +1265,7 @@ Queues retain pending work and event servicing advances communication.
 
   ```lm2
   matches :int 0
-  flag :native_bool net\cute_net\cn_server_pop_event(server event)
+  flag :native_bool net.cute_net\cn_server_pop_event(server event)
   if: flag
       matches += 1
   ```
@@ -1282,12 +1282,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`net\cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3916)
+- [`net.cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3916)
 
   **Call shape [`cn_server_update`](../../docs/core_catalog/bindings/net.lm2#L3916):**
 
   ```lm2
-  net\cute_net\cn_server_update(input_server input_dt input_current_time)
+  net.cute_net\cn_server_update(input_server input_dt input_current_time)
   ```
 
   **Implementation in header:** [cute_net.h:9188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-9188) · [LMX adapter: net.lm2:3907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3907)
@@ -1300,7 +1300,7 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L8731)
+- [`net.enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L8731)
 
   Checks for any queued events on the host and dispatches one if available.
 
@@ -1311,7 +1311,7 @@ Queues retain pending work and event servicing advances communication.
   **Call shape [`enet_host_check_events`](../../docs/core_catalog/bindings/net.lm2#L8731):**
 
   ```lm2
-  net\enet\enet_host_check_events(input_arg1 input_arg2)
+  net.enet\enet_host_check_events(input_arg1 input_arg2)
   ```
 
   **C implementation:** [protocol.c:1769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fprotocol.c&lang=en#line-1769)
@@ -1324,14 +1324,14 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9195)
+- [`net.enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9195)
 
   Sends any queued packets on the host specified to its designated peers.
 
   **Call shape [`enet_host_flush`](../../docs/core_catalog/bindings/net.lm2#L9195):**
 
   ```lm2
-  net\enet\enet_host_flush(input_arg1)
+  net.enet\enet_host_flush(input_arg1)
   ```
 
   <details>
@@ -1351,7 +1351,7 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L8748)
+- [`net.enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L8748)
 
   Waits for events on the host specified and shuttles packets between the host and its peers.
 
@@ -1362,7 +1362,7 @@ Queues retain pending work and event servicing advances communication.
   **Call shape [`enet_host_service`](../../docs/core_catalog/bindings/net.lm2#L8748):**
 
   ```lm2
-  net\enet\enet_host_service(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_host_service(input_arg1 input_arg2 input_arg3)
   ```
 
   <details>
@@ -1382,12 +1382,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8909)
+- [`net.enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8909)
 
   **Call shape [`enet_peer_dispatch_incoming_reliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8909):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_peer_dispatch_incoming_reliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [peer.c:808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-808)
@@ -1400,12 +1400,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8917)
+- [`net.enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8917)
 
   **Call shape [`enet_peer_dispatch_incoming_unreliable_commands`](../../docs/core_catalog/bindings/net.lm2#L8917):**
 
   ```lm2
-  net\enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_peer_dispatch_incoming_unreliable_commands(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [peer.c:725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-725)
@@ -1418,12 +1418,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L8967)
+- [`net.enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L8967)
 
   **Call shape [`enet_peer_queue_acknowledgement`](../../docs/core_catalog/bindings/net.lm2#L8967):**
 
   ```lm2
-  net\enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_peer_queue_acknowledgement(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [peer.c:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-605)
@@ -1436,12 +1436,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L8951)
+- [`net.enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L8951)
 
   **Call shape [`enet_peer_queue_incoming_command`](../../docs/core_catalog/bindings/net.lm2#L8951):**
 
   ```lm2
-  net\enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+  net.enet\enet_peer_queue_incoming_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
   ```
 
   **C implementation:** [peer.c:847](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-847)
@@ -1454,12 +1454,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8987)
+- [`net.enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8987)
 
   **Call shape [`enet_peer_queue_outgoing_command`](../../docs/core_catalog/bindings/net.lm2#L8987):**
 
   ```lm2
-  net\enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  net.enet\enet_peer_queue_outgoing_command(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   **C implementation:** [peer.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fpeer.c&lang=en#line-706)

@@ -31,14 +31,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `state` | PNG context or metadata description being read or modified. |
 | `chunk`, `chunks`, `n_chunks`, `type`, `length`, `chunk_size`, `data`, `cache_size`, `out`, `outsize`, `in`, `insize`, `pos`, `end` | PNG chunk type/content, counts, sizes and buffer bounds. CRC is computed for the selected chunk data. |
 
-- [`image\lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L68807)
+- [`image.lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L68807)
 
   0: it's one of the critical chunk types, 1: it's an ancillary chunk (see PNG standard)
 
   **Call shape [`lodepng_chunk_ancillary`](../../docs/core_catalog/bindings/image.lm2#L68807):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_ancillary(input_chunk)
+  image.lodepng\lodepng_chunk_ancillary(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2755)
@@ -51,14 +51,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L69151)
+- [`image.lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L69151)
 
   Appends chunk to the data in out. The given chunk should already have its chunk header. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
   **Call shape [`lodepng_chunk_append`](../../docs/core_catalog/bindings/image.lm2#L69151):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
+  image.lodepng\lodepng_chunk_append(input_out input_outsize input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2842](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2842)
@@ -71,14 +71,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L68829)
+- [`image.lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L68829)
 
   returns 0 if the crc is correct, 1 if it's incorrect (0 for OK as usual!)
 
   **Call shape [`lodepng_chunk_check_crc`](../../docs/core_catalog/bindings/image.lm2#L68829):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_check_crc(input_chunk)
+  image.lodepng\lodepng_chunk_check_crc(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2781)
@@ -91,14 +91,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L69309)
+- [`image.lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L69309)
 
   Appends new chunk to out. The chunk to append is given by giving its length, type and data separately. The type is a 4-letter string. The out variable and outsize are updated to reflect the new reallocated buffer. Returns error code (0 if it went ok)
 
   **Call shape [`lodepng_chunk_create`](../../docs/core_catalog/bindings/image.lm2#L69309):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
+  image.lodepng\lodepng_chunk_create(input_out input_outsize input_length input_type input_data)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2905](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2905)
@@ -111,14 +111,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L69701)
+- [`image.lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L69701)
 
   get pointer to the data of the chunk, where the input points to the header of the chunk
 
   **Call shape [`lodepng_chunk_data`](../../docs/core_catalog/bindings/image.lm2#L69701):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_data(input_chunk)
+  image.lodepng\lodepng_chunk_data(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2773)
@@ -131,12 +131,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L68787)
+- [`image.lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L68787)
 
   **Call shape [`lodepng_chunk_data_const`](../../docs/core_catalog/bindings/image.lm2#L68787):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_data_const(input_chunk)
+  image.lodepng\lodepng_chunk_data_const(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2777)
@@ -149,14 +149,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L69466)
+- [`image.lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L69466)
 
   Finds the first chunk with the given type in the range [chunk, end), or returns NULL if not found.
 
   **Call shape [`lodepng_chunk_find`](../../docs/core_catalog/bindings/image.lm2#L69466):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_find(input_chunk input_end input_type)
+  image.lodepng\lodepng_chunk_find(input_chunk input_end input_type)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2826)
@@ -169,12 +169,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L68933)
+- [`image.lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L68933)
 
   **Call shape [`lodepng_chunk_find_const`](../../docs/core_catalog/bindings/image.lm2#L68933):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
+  image.lodepng\lodepng_chunk_find_const(input_chunk input_end input_type)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2834)
@@ -187,14 +187,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L69724)
+- [`image.lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L69724)
 
   generates the correct CRC from the data and puts it in the last 4 bytes of the chunk
 
   **Call shape [`lodepng_chunk_generate_crc`](../../docs/core_catalog/bindings/image.lm2#L69724):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_generate_crc(input_chunk)
+  image.lodepng\lodepng_chunk_generate_crc(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2790)
@@ -207,14 +207,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L68836)
+- [`image.lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L68836)
 
   Gets the length of the data of the chunk. Total chunk length has 12 bytes more. There must be at least 4 bytes to read from. If the result value is too large, it may be corrupt data.
 
   **Call shape [`lodepng_chunk_length`](../../docs/core_catalog/bindings/image.lm2#L68836):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_length(input_chunk)
+  image.lodepng\lodepng_chunk_length(input_chunk)
   ```
 
   <a id="worked-capi_e2c04f972e478c6c"></a>
@@ -223,7 +223,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Compare the result of `lodepng_chunk_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint image\lodepng\lodepng_chunk_length(chunk)
+  measured :uint image.lodepng\lodepng_chunk_length(chunk)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -239,14 +239,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L69715)
+- [`image.lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L69715)
 
   Iterate to next chunks, allows iterating through all chunks of the PNG file.
 
   **Call shape [`lodepng_chunk_next`](../../docs/core_catalog/bindings/image.lm2#L69715):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_next(input_chunk input_end)
+  image.lodepng\lodepng_chunk_next(input_chunk input_end)
   ```
 
   <details>
@@ -266,12 +266,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L68797)
+- [`image.lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L68797)
 
   **Call shape [`lodepng_chunk_next_const`](../../docs/core_catalog/bindings/image.lm2#L68797):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_next_const(input_chunk input_end)
+  image.lodepng\lodepng_chunk_next_const(input_chunk input_end)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2811](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2811)
@@ -284,14 +284,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L68813)
+- [`image.lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L68813)
 
   0: public, 1: private (see PNG standard)
 
   **Call shape [`lodepng_chunk_private`](../../docs/core_catalog/bindings/image.lm2#L68813):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_private(input_chunk)
+  image.lodepng\lodepng_chunk_private(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2759](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2759)
@@ -304,14 +304,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L68819)
+- [`image.lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L68819)
 
   0: the chunk is unsafe to copy, 1: the chunk is safe to copy (see PNG standard)
 
   **Call shape [`lodepng_chunk_safetocopy`](../../docs/core_catalog/bindings/image.lm2#L68819):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_safetocopy(input_chunk)
+  image.lodepng\lodepng_chunk_safetocopy(input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2769](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2769)
@@ -324,14 +324,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L68861)
+- [`image.lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L68861)
 
   puts the 4-byte type in null terminated string
 
   **Call shape [`lodepng_chunk_type`](../../docs/core_catalog/bindings/image.lm2#L68861):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_type(input_type input_chunk)
+  image.lodepng\lodepng_chunk_type(input_type input_chunk)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2732)
@@ -344,14 +344,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L68920)
+- [`image.lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L68920)
 
   check if the type is the given type
 
   **Call shape [`lodepng_chunk_type_equals`](../../docs/core_catalog/bindings/image.lm2#L68920):**
 
   ```lm2
-  image\lodepng\lodepng_chunk_type_equals(input_chunk input_type)
+  image.lodepng\lodepng_chunk_type_equals(input_chunk input_type)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:2738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-2738)
@@ -364,14 +364,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L69118)
+- [`image.lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L69118)
 
   Reads one metadata chunk (other than IHDR, which is handled by lodepng_inspect) of the PNG file and outputs what it read in the state. Returns error code on failure. Use lodepng_inspect first with a new state, then e.g. lodepng_chunk_find_const to find the desired chunk type, and if non null use lodepng_inspect_chunk (with chunk_pointer - start_of_file as pos).
 
   **Call shape [`lodepng_inspect_chunk`](../../docs/core_catalog/bindings/image.lm2#L69118):**
 
   ```lm2
-  image\lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
+  image.lodepng\lodepng_inspect_chunk(input_state input_pos input_in input_insize)
   ```
 
   <details>
@@ -393,12 +393,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L64920)
+- [`image.spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L64920)
 
   **Call shape [`spng_get_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L64920):**
 
   ```lm2
-  image\libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
+  image.libspng\spng_get_chunk_limits(input_ctx input_chunk_size input_cache_size)
   ```
 
   **C implementation:** [spng.c:5171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5171)
@@ -411,12 +411,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65255)
+- [`image.spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65255)
 
   **Call shape [`spng_get_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65255):**
 
   ```lm2
-  image\libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
+  image.libspng\spng_get_unknown_chunks(input_ctx input_chunks input_n_chunks)
   ```
 
   **C implementation:** [spng.c:5565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5565)
@@ -429,7 +429,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L65320)
+- [`image.spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L65320)
 
   **Upstream usage excerpt:**
 
@@ -454,7 +454,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   **Call shape [`spng_set_chunk_limits`](../../docs/core_catalog/bindings/image.lm2#L65320):**
 
   ```lm2
-  image\libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
+  image.libspng\spng_set_chunk_limits(input_ctx input_chunk_size input_cache_size)
   ```
 
   **C implementation:** [spng.c:5160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5160)
@@ -467,12 +467,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65269)
+- [`image.spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65269)
 
   **Call shape [`spng_set_unknown_chunks`](../../docs/core_catalog/bindings/image.lm2#L65269):**
 
   ```lm2
-  image\libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
+  image.libspng\spng_set_unknown_chunks(input_ctx input_chunks input_n_chunks)
   ```
 
   **C implementation:** [spng.c:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5972)
@@ -495,14 +495,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info`, `color` | PNG context or metadata description being read or modified. |
 | `key`, `text`, `n_text`, `langtag`, `transkey`, `str`, `font`, `code`, `oc`, `x`, `y`, `size` | Text keys/entries, language and translated key; text-drawing operations instead take a string, font, canvas and position. |
 
-- [`image\lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L69041)
+- [`image.lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L69041)
 
   push back the 4 texts of 1 chunk at once
 
   **Call shape [`lodepng_add_itext`](../../docs/core_catalog/bindings/image.lm2#L69041):**
 
   ```lm2
-  image\lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
+  image.lodepng\lodepng_add_itext(input_info input_key input_langtag input_transkey input_str)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3293)
@@ -515,14 +515,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L69025)
+- [`image.lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L69025)
 
   push back both texts at once
 
   **Call shape [`lodepng_add_text`](../../docs/core_catalog/bindings/image.lm2#L69025):**
 
   ```lm2
-  image\lodepng\lodepng_add_text(input_info input_key input_str)
+  image.lodepng\lodepng_add_text(input_info input_key input_str)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3215)
@@ -535,14 +535,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L69604)
+- [`image.lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L69604)
 
   use this to clear the itexts again after you filled them in
 
   **Call shape [`lodepng_clear_itext`](../../docs/core_catalog/bindings/image.lm2#L69604):**
 
   ```lm2
-  image\lodepng\lodepng_clear_itext(input_info)
+  image.lodepng\lodepng_clear_itext(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3263)
@@ -555,14 +555,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L69610)
+- [`image.lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L69610)
 
   use this to clear the texts again after you filled them in
 
   **Call shape [`lodepng_clear_text`](../../docs/core_catalog/bindings/image.lm2#L69610):**
 
   ```lm2
-  image\lodepng\lodepng_clear_text(input_info)
+  image.lodepng\lodepng_clear_text(input_info)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3219)
@@ -575,7 +575,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L69735)
+- [`image.lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L69735)
 
   Returns an English description of the numerical error code.
 
@@ -602,7 +602,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   **Call shape [`lodepng_error_text`](../../docs/core_catalog/bindings/image.lm2#L69735):**
 
   ```lm2
-  image\lodepng\lodepng_error_text(input_code)
+  image.lodepng\lodepng_error_text(input_code)
   ```
 
   <a id="worked-capi_239ae9440e2ecd14"></a>
@@ -611,7 +611,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Save the address returned by `lodepng_error_text` and check it before accessing the data.
 
   ```lm2
-  const: address :@char image\lodepng\lodepng_error_text(code)
+  const: address :@char image.lodepng\lodepng_error_text(code)
   hasAddress :int (address != 0)
   ```
 
@@ -627,7 +627,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\olivec_text`](../../docs/core_catalog/bindings/image.lm2#L70160)
+- [`image.olivec_text`](../../docs/core_catalog/bindings/image.lm2#L70160)
 
   **Upstream usage excerpt:**
 
@@ -648,7 +648,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   **Call shape [`olivec_text`](../../docs/core_catalog/bindings/image.lm2#L70160):**
 
   ```lm2
-  image\olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
+  image.olive\olivec_text(input_oc input_text input_x input_y input_font input_size input_color)
   ```
 
   **C implementation:** [olive.c:891](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Folive%2Folive.c&lang=en#line-891)
@@ -661,7 +661,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image\spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L65191)
+- [`image.spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L65191)
 
   **Upstream usage excerpt:**
 
@@ -686,7 +686,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   **Call shape [`spng_get_text`](../../docs/core_catalog/bindings/image.lm2#L65191):**
 
   ```lm2
-  image\libspng\spng_get_text(input_ctx input_text input_n_text)
+  image.libspng\spng_get_text(input_ctx input_text input_n_text)
   ```
 
   **C implementation:** [spng.c:5476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5476)
@@ -699,12 +699,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L65205)
+- [`image.spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L65205)
 
   **Call shape [`spng_set_text`](../../docs/core_catalog/bindings/image.lm2#L65205):**
 
   ```lm2
-  image\libspng\spng_set_text(input_ctx input_text input_n_text)
+  image.libspng\spng_set_text(input_ctx input_text input_n_text)
   ```
 
   **C implementation:** [spng.c:5790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5790)
@@ -727,12 +727,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx` | PNG context or metadata description being read or modified. |
 | `bkgd`, `chrm`, `chrm_int`, `gama_int`, `gamma`, `iccp`, `n_splt`, `phys`, `rendering_intent`, `sbit`, `splt`, `trns` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64946)
+- [`image.spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64946)
 
   **Call shape [`spng_get_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64946):**
 
   ```lm2
-  image\libspng\spng_get_bkgd(input_ctx input_bkgd)
+  image.libspng\spng_get_bkgd(input_ctx input_bkgd)
   ```
 
   <a id="worked-capi_6fb9848c8f91d4d8"></a>
@@ -741,7 +741,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
   Compare the result of `spng_get_bkgd` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := image\libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
+  int: observed := image.libspng\spng_get_bkgd(ctx bkgd), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -756,12 +756,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L64964)
+- [`image.spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L64964)
 
   **Call shape [`spng_get_chrm`](../../docs/core_catalog/bindings/image.lm2#L64964):**
 
   ```lm2
-  image\libspng\spng_get_chrm(input_ctx input_chrm)
+  image.libspng\spng_get_chrm(input_ctx input_chrm)
   ```
 
   **C implementation:** [spng.c:5403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5403)
@@ -774,12 +774,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64983)
+- [`image.spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64983)
 
   **Call shape [`spng_get_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64983):**
 
   ```lm2
-  image\libspng\spng_get_chrm_int(input_ctx input_chrm_int)
+  image.libspng\spng_get_chrm_int(input_ctx input_chrm_int)
   ```
 
   **C implementation:** [spng.c:5419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5419)
@@ -792,12 +792,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L64893)
+- [`image.spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L64893)
 
   **Call shape [`spng_get_gama`](../../docs/core_catalog/bindings/image.lm2#L64893):**
 
   ```lm2
-  image\libspng\spng_get_gama(input_ctx input_gamma)
+  image.libspng\spng_get_gama(input_ctx input_gamma)
   ```
 
   **C implementation:** [spng.c:5428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5428)
@@ -810,12 +810,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65282)
+- [`image.spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65282)
 
   **Call shape [`spng_get_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65282):**
 
   ```lm2
-  image\libspng\spng_get_gama_int(input_ctx input_gama_int)
+  image.libspng\spng_get_gama_int(input_ctx input_gama_int)
   ```
 
   **C implementation:** [spng.c:5438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5438)
@@ -828,12 +828,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L65038)
+- [`image.spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L65038)
 
   **Call shape [`spng_get_iccp`](../../docs/core_catalog/bindings/image.lm2#L65038):**
 
   ```lm2
-  image\libspng\spng_get_iccp(input_ctx input_iccp)
+  image.libspng\spng_get_iccp(input_ctx input_iccp)
   ```
 
   **C implementation:** [spng.c:5448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5448)
@@ -846,12 +846,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L65094)
+- [`image.spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L65094)
 
   **Call shape [`spng_get_phys`](../../docs/core_catalog/bindings/image.lm2#L65094):**
 
   ```lm2
-  image\libspng\spng_get_phys(input_ctx input_phys)
+  image.libspng\spng_get_phys(input_ctx input_phys)
   ```
 
   **C implementation:** [spng.c:5526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5526)
@@ -864,12 +864,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L65143)
+- [`image.spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L65143)
 
   **Call shape [`spng_get_sbit`](../../docs/core_catalog/bindings/image.lm2#L65143):**
 
   ```lm2
-  image\libspng\spng_get_sbit(input_ctx input_sbit)
+  image.libspng\spng_get_sbit(input_ctx input_sbit)
   ```
 
   **C implementation:** [spng.c:5457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5457)
@@ -882,12 +882,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L65163)
+- [`image.spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L65163)
 
   **Call shape [`spng_get_splt`](../../docs/core_catalog/bindings/image.lm2#L65163):**
 
   ```lm2
-  image\libspng\spng_get_splt(input_ctx input_splt input_n_splt)
+  image.libspng\spng_get_splt(input_ctx input_splt input_n_splt)
   ```
 
   **C implementation:** [spng.c:5535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5535)
@@ -900,12 +900,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L65307)
+- [`image.spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L65307)
 
   **Call shape [`spng_get_srgb`](../../docs/core_catalog/bindings/image.lm2#L65307):**
 
   ```lm2
-  image\libspng\spng_get_srgb(input_ctx input_rendering_intent)
+  image.libspng\spng_get_srgb(input_ctx input_rendering_intent)
   ```
 
   **C implementation:** [spng.c:5466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5466)
@@ -918,12 +918,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L65235)
+- [`image.spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L65235)
 
   **Call shape [`spng_get_trns`](../../docs/core_catalog/bindings/image.lm2#L65235):**
 
   ```lm2
-  image\libspng\spng_get_trns(input_ctx input_trns)
+  image.libspng\spng_get_trns(input_ctx input_trns)
   ```
 
   **C implementation:** [spng.c:5394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5394)
@@ -936,12 +936,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64952)
+- [`image.spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64952)
 
   **Call shape [`spng_set_bkgd`](../../docs/core_catalog/bindings/image.lm2#L64952):**
 
   ```lm2
-  image\libspng\spng_set_bkgd(input_ctx input_bkgd)
+  image.libspng\spng_set_bkgd(input_ctx input_bkgd)
   ```
 
   **C implementation:** [spng.c:5870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5870)
@@ -954,12 +954,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L64970)
+- [`image.spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L64970)
 
   **Call shape [`spng_set_chrm`](../../docs/core_catalog/bindings/image.lm2#L64970):**
 
   ```lm2
-  image\libspng\spng_set_chrm(input_ctx input_chrm)
+  image.libspng\spng_set_chrm(input_ctx input_chrm)
   ```
 
   **C implementation:** [spng.c:5671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5671)
@@ -972,12 +972,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64990)
+- [`image.spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64990)
 
   **Call shape [`spng_set_chrm_int`](../../docs/core_catalog/bindings/image.lm2#L64990):**
 
   ```lm2
-  image\libspng\spng_set_chrm_int(input_ctx input_chrm_int)
+  image.libspng\spng_set_chrm_int(input_ctx input_chrm_int)
   ```
 
   **C implementation:** [spng.c:5696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5696)
@@ -990,12 +990,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L64774)
+- [`image.spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L64774)
 
   **Call shape [`spng_set_gama`](../../docs/core_catalog/bindings/image.lm2#L64774):**
 
   ```lm2
-  image\libspng\spng_set_gama(input_ctx input_gamma)
+  image.libspng\spng_set_gama(input_ctx input_gamma)
   ```
 
   **C implementation:** [spng.c:5710](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5710)
@@ -1008,12 +1008,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65332)
+- [`image.spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65332)
 
   **Call shape [`spng_set_gama_int`](../../docs/core_catalog/bindings/image.lm2#L65332):**
 
   ```lm2
-  image\libspng\spng_set_gama_int(input_ctx input_gamma)
+  image.libspng\spng_set_gama_int(input_ctx input_gamma)
   ```
 
   **C implementation:** [spng.c:5727](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5727)
@@ -1026,12 +1026,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L65044)
+- [`image.spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L65044)
 
   **Call shape [`spng_set_iccp`](../../docs/core_catalog/bindings/image.lm2#L65044):**
 
   ```lm2
-  image\libspng\spng_set_iccp(input_ctx input_iccp)
+  image.libspng\spng_set_iccp(input_ctx input_iccp)
   ```
 
   **C implementation:** [spng.c:5742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5742)
@@ -1044,12 +1044,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L65100)
+- [`image.spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L65100)
 
   **Call shape [`spng_set_phys`](../../docs/core_catalog/bindings/image.lm2#L65100):**
 
   ```lm2
-  image\libspng\spng_set_phys(input_ctx input_phys)
+  image.libspng\spng_set_phys(input_ctx input_phys)
   ```
 
   **C implementation:** [spng.c:5914](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5914)
@@ -1062,12 +1062,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L65149)
+- [`image.spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L65149)
 
   **Call shape [`spng_set_sbit`](../../docs/core_catalog/bindings/image.lm2#L65149):**
 
   ```lm2
-  image\libspng\spng_set_sbit(input_ctx input_sbit)
+  image.libspng\spng_set_sbit(input_ctx input_sbit)
   ```
 
   **C implementation:** [spng.c:5760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5760)
@@ -1080,12 +1080,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L65177)
+- [`image.spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L65177)
 
   **Call shape [`spng_set_splt`](../../docs/core_catalog/bindings/image.lm2#L65177):**
 
   ```lm2
-  image\libspng\spng_set_splt(input_ctx input_splt input_n_splt)
+  image.libspng\spng_set_splt(input_ctx input_splt input_n_splt)
   ```
 
   **C implementation:** [spng.c:5928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5928)
@@ -1098,12 +1098,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L65357)
+- [`image.spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L65357)
 
   **Call shape [`spng_set_srgb`](../../docs/core_catalog/bindings/image.lm2#L65357):**
 
   ```lm2
-  image\libspng\spng_set_srgb(input_ctx input_rendering_intent)
+  image.libspng\spng_set_srgb(input_ctx input_rendering_intent)
   ```
 
   **C implementation:** [spng.c:5776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5776)
@@ -1116,12 +1116,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L65241)
+- [`image.spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L65241)
 
   **Call shape [`spng_set_trns`](../../docs/core_catalog/bindings/image.lm2#L65241):**
 
   ```lm2
-  image\libspng\spng_set_trns(input_ctx input_trns)
+  image.libspng\spng_set_trns(input_ctx input_trns)
   ```
 
   **C implementation:** [spng.c:5639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5639)
@@ -1144,14 +1144,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 | `ctx`, `info` | PNG context or metadata description being read or modified. |
 | `hist`, `exif`, `exif_size`, `time` | Metadata of the named PNG type: background, chromaticity, gamma/ICC, palette, transparency, EXIF or time. Get reads it; Set supplies a replacement. |
 
-- [`image\lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L69592)
+- [`image.lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L69592)
 
   use this to clear the exif metadata again after you filled it in
 
   **Call shape [`lodepng_clear_exif`](../../docs/core_catalog/bindings/image.lm2#L69592):**
 
   ```lm2
-  image\lodepng\lodepng_clear_exif(input_info)
+  image.lodepng\lodepng_clear_exif(input_info)
   ```
 
   <a id="worked-capi_8e2df04a927711c7"></a>
@@ -1161,7 +1161,7 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   ```lm2
   if: settingsChanged
-      image\lodepng\lodepng_clear_exif(info)
+      image.lodepng\lodepng_clear_exif(info)
       settingsChanged := 0
   ```
 
@@ -1177,14 +1177,14 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L69073)
+- [`image.lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L69073)
 
   replaces if exists
 
   **Call shape [`lodepng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L69073):**
 
   ```lm2
-  image\lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
+  image.lodepng\lodepng_set_exif(input_info input_exif input_exif_size)
   ```
 
   **C implementation in original .cpp:** [lodepng.cpp:3332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flodepng%2Flodepng.cpp&lang=en#line-3332)
@@ -1197,12 +1197,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L65002)
+- [`image.spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L65002)
 
   **Call shape [`spng_get_exif`](../../docs/core_catalog/bindings/image.lm2#L65002):**
 
   ```lm2
-  image\libspng\spng_get_exif(input_ctx input_exif)
+  image.libspng\spng_get_exif(input_ctx input_exif)
   ```
 
   **C implementation:** [spng.c:5595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5595)
@@ -1215,12 +1215,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L65020)
+- [`image.spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L65020)
 
   **Call shape [`spng_get_hist`](../../docs/core_catalog/bindings/image.lm2#L65020):**
 
   ```lm2
-  image\libspng\spng_get_hist(input_ctx input_hist)
+  image.libspng\spng_get_hist(input_ctx input_hist)
   ```
 
   **C implementation:** [spng.c:5517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5517)
@@ -1233,12 +1233,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L65217)
+- [`image.spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L65217)
 
   **Call shape [`spng_get_time`](../../docs/core_catalog/bindings/image.lm2#L65217):**
 
   ```lm2
-  image\libspng\spng_get_time(input_ctx input_time)
+  image.libspng\spng_get_time(input_ctx input_time)
   ```
 
   **C implementation:** [spng.c:5556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5556)
@@ -1251,12 +1251,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L65008)
+- [`image.spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L65008)
 
   **Call shape [`spng_set_exif`](../../docs/core_catalog/bindings/image.lm2#L65008):**
 
   ```lm2
-  image\libspng\spng_set_exif(input_ctx input_exif)
+  image.libspng\spng_set_exif(input_ctx input_exif)
   ```
 
   **C implementation:** [spng.c:6025](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-6025)
@@ -1269,12 +1269,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L65026)
+- [`image.spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L65026)
 
   **Call shape [`spng_set_hist`](../../docs/core_catalog/bindings/image.lm2#L65026):**
 
   ```lm2
-  image\libspng\spng_set_hist(input_ctx input_hist)
+  image.libspng\spng_set_hist(input_ctx input_hist)
   ```
 
   **C implementation:** [spng.c:5900](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5900)
@@ -1287,12 +1287,12 @@ For example, a PNG caption lives in a text chunk, separately from its pixels. Fi
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L65223)
+- [`image.spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L65223)
 
   **Call shape [`spng_set_time`](../../docs/core_catalog/bindings/image.lm2#L65223):**
 
   ```lm2
-  image\libspng\spng_set_time(input_ctx input_time)
+  image.libspng\spng_set_time(input_ctx input_time)
   ```
 
   **C implementation:** [spng.c:5958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibspng%2Fspng%2Fspng.c&lang=en#line-5958)

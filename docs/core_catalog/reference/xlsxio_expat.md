@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/xlsxio_expat.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L66179).
+Адаптеры: [document.markup](../bindings/document.lm2#L66179).
 
 Версия: `2.11.0`.
 Записей: **120**; кандидатов вызова: **86**; scalar prototypes: **0**.
 
-Пакеты: `document\markup`.
+Пакеты: `document.markup`.
 CMake: `LMX::expat`.
 
 | Категория | Записи |

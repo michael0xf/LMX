@@ -6,7 +6,7 @@ Arbitrary-precision integers — the imath and LibTomMath libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\bigint`.
+Group: `number.bigint`.
 
 Arbitrary-precision integers and rationals have their own storage. Initialize inputs and destinations, perform conversion or arithmetic, then clear each created object. Text-buffer size depends on the selected radix.
 
@@ -41,14 +41,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `str`, `end`, `radix`, `limit` | Text, parse-end position, numeral radix and output-buffer capacity. |
 | `prec`, `round` | Fractional decimal places and rounding mode for decimal representation. |
 
-- [`number\bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210)
+- [`number.bigint\MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210)
 
   Return a pointer to the denominator.
 
   **Call shape [`MP_DENOM_P`](../../docs/core_catalog/bindings/number.lm2#L1210):**
 
   ```lm2
-  number\bigint\imath\MP_DENOM_P(input_Q)
+  number.bigint\imath\MP_DENOM_P(input_Q)
   ```
 
   **Implementation in header:** [imrat.h:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-47) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
@@ -61,14 +61,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216)
+- [`number.bigint\MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216)
 
   Return a pointer to the numerator.
 
   **Call shape [`MP_NUMER_P`](../../docs/core_catalog/bindings/number.lm2#L1216):**
 
   ```lm2
-  number\bigint\imath\MP_NUMER_P(input_Q)
+  number.bigint\imath\MP_NUMER_P(input_Q)
   ```
 
   **Implementation in header:** [imrat.h:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.h&lang=en#line-44) · [LMX adapter: number.lm2:1204](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1204)
@@ -81,14 +81,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629)
+- [`number.bigint\mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629)
 
   Reports the length in bytes of the buffer needed to convert `r` using the `mp_rat_to_decimal()` function with the specified `radix` and `prec`. The buffer size estimate may slightly exceed the actual required capacity.
 
   **Call shape [`mp_rat_decimal_len`](../../docs/core_catalog/bindings/number.lm2#L629):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
+  number.bigint\imath\mp_rat_decimal_len(input_r input_radix input_prec)
   ```
 
   **C implementation:** [imrat.c:642](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-642)
@@ -101,14 +101,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521)
+- [`number.bigint\mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521)
 
   Sets `ipart` to the integer part of `r` and `fpart` to the difference of `r - ipart`. If `r < 0` then the signs of `ipart` and `fpart` will also be negative, unless they are zero.
 
   **Call shape [`mp_rat_decompose`](../../docs/core_catalog/bindings/number.lm2#L521):**
 
   ```lm2
-  number\bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
+  number.bigint\imath\mp_rat_decompose(input_r input_ipart input_fpart)
   ```
 
   <details>
@@ -130,14 +130,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437)
+- [`number.bigint\mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437)
 
   Sets `z` to a copy of the denominator of `r`.
 
   **Call shape [`mp_rat_denom`](../../docs/core_catalog/bindings/number.lm2#L437):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom(input_r input_z)
+  number.bigint\imath\mp_rat_denom(input_r input_z)
   ```
 
   **C implementation:** [imrat.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-173)
@@ -150,14 +150,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336)
+- [`number.bigint\mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336)
 
   Returns a pointer to the denominator of `r`.
 
   **Call shape [`mp_rat_denom_ref`](../../docs/core_catalog/bindings/number.lm2#L1336):**
 
   ```lm2
-  number\bigint\imath\mp_rat_denom_ref(input_r)
+  number.bigint\imath\mp_rat_denom_ref(input_r)
   ```
 
   **C implementation:** [imrat.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-177)
@@ -170,14 +170,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445)
+- [`number.bigint\mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445)
 
   Sets `z` to a copy of the numerator of `r`.
 
   **Call shape [`mp_rat_numer`](../../docs/core_catalog/bindings/number.lm2#L445):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer(input_r input_z)
+  number.bigint\imath\mp_rat_numer(input_r input_z)
   ```
 
   **C implementation:** [imrat.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-167)
@@ -190,14 +190,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342)
+- [`number.bigint\mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342)
 
   Returns a pointer to the numerator of `r`.
 
   **Call shape [`mp_rat_numer_ref`](../../docs/core_catalog/bindings/number.lm2#L1342):**
 
   ```lm2
-  number\bigint\imath\mp_rat_numer_ref(input_r)
+  number.bigint\imath\mp_rat_numer_ref(input_r)
   ```
 
   <a id="worked-capi_34578fcb3935d52c"></a>
@@ -207,10 +207,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   ```lm2
   ReadMpRatNumerRef:
-      r :number\bigint\imath\mp_rat
-      return: number\bigint\imath\mp_int
+      r :number.bigint\imath\mp_rat
+      return: number.bigint\imath\mp_int
       run:
-          return: number\bigint\imath\mp_rat_numer_ref(r)
+          return: number.bigint\imath\mp_rat_numer_ref(r)
   ```
 
   Calling `run` yields a `mp_int` value that another method of the same input type can receive.
@@ -225,14 +225,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579)
+- [`number.bigint\mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
   **Call shape [`mp_rat_read_cdecimal`](../../docs/core_catalog/bindings/number.lm2#L579):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_cdecimal(input_r input_radix input_str input_end)
   ```
 
   **C implementation:** [imrat.c:721](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-721)
@@ -245,14 +245,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590)
+- [`number.bigint\mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero. If `end` is not NULL then `*end` is set to point to the first unconsumed character in the string, after parsing.
 
   **Call shape [`mp_rat_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L590):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_cstring(input_r input_radix input_str input_end)
   ```
 
   **C implementation:** [imrat.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-659)
@@ -265,14 +265,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551)
+- [`number.bigint\mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"z.ffff"` including a sign flag. It returns `MP_UNDEF` if the effective denominator is zero.
 
   **Call shape [`mp_rat_read_decimal`](../../docs/core_catalog/bindings/number.lm2#L551):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
+  number.bigint\imath\mp_rat_read_decimal(input_r input_radix input_str)
   ```
 
   **C implementation:** [imrat.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-717)
@@ -285,14 +285,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560)
+- [`number.bigint\mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560)
 
   Sets `r` to the value represented by a zero-terminated string `str` in the format `"n/d"` including a sign flag. It returns `MP_UNDEF` if the encoded denominator has value zero.
 
   **Call shape [`mp_rat_read_string`](../../docs/core_catalog/bindings/number.lm2#L560):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_string(input_r input_radix input_str)
+  number.bigint\imath\mp_rat_read_string(input_r input_radix input_str)
   ```
 
   **C implementation:** [imrat.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-655)
@@ -305,14 +305,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600)
+- [`number.bigint\mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600)
 
   Sets `r` to the value represented by a zero-terminated string `str` having one of the following formats, each with an optional leading sign flag:
 
   **Call shape [`mp_rat_read_ustring`](../../docs/core_catalog/bindings/number.lm2#L600):**
 
   ```lm2
-  number\bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
+  number.bigint\imath\mp_rat_read_ustring(input_r input_radix input_str input_end)
   ```
 
   <details>
@@ -343,14 +343,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462)
+- [`number.bigint\mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462)
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
   **Call shape [`mp_rat_set`](../../docs/core_catalog/bindings/number.lm2#L462):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set(input_r input_numer input_denom)
   ```
 
   <details>
@@ -372,14 +372,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728)
+- [`number.bigint\mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728)
 
   Sets the value of `r` to the ratio of unsigned `numer` to unsigned `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
   **Call shape [`mp_rat_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L728):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set_uvalue(input_r input_numer input_denom)
   ```
 
   **C implementation:** [imrat.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-139)
@@ -392,14 +392,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700)
+- [`number.bigint\mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700)
 
   Sets the value of `r` to the ratio of signed `numer` to signed `denom`. It returns `MP_UNDEF` if `denom` is zero.
 
   **Call shape [`mp_rat_set_value`](../../docs/core_catalog/bindings/number.lm2#L700):**
 
   ```lm2
-  number\bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
+  number.bigint\imath\mp_rat_set_value(input_r input_numer input_denom)
   ```
 
   **C implementation:** [imrat.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-124)
@@ -412,14 +412,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535)
+- [`number.bigint\mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535)
 
   Reports the minimum number of characters required to represent `r` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Call shape [`mp_rat_string_len`](../../docs/core_catalog/bindings/number.lm2#L535):**
 
   ```lm2
-  number\bigint\imath\mp_rat_string_len(input_r input_radix)
+  number.bigint\imath\mp_rat_string_len(input_r input_radix)
   ```
 
   **C implementation:** [imrat.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-626)
@@ -432,14 +432,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651)
+- [`number.bigint\mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651)
 
   Converts the value of `r` to a string in decimal-point notation with the specified radix, writing no more than `limit` bytes of data to the given output buffer. It generates `prec` digits of precision, and requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Call shape [`mp_rat_to_decimal`](../../docs/core_catalog/bindings/number.lm2#L651):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
+  number.bigint\imath\mp_rat_to_decimal(input_r input_radix input_prec input_round input_str input_limit)
   ```
 
   <details>
@@ -479,14 +479,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743)
+- [`number.bigint\mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743)
 
   Reports whether the numerator and denominator of `r` can be represented as small signed integers, and if so stores the corresponding values to `num` and `den`. It returns `MP_RANGE` if either cannot be so represented.
 
   **Call shape [`mp_rat_to_ints`](../../docs/core_catalog/bindings/number.lm2#L743):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_ints(input_r input_num input_den)
+  number.bigint\imath\mp_rat_to_ints(input_r input_num input_den)
   ```
 
   **C implementation:** [imrat.c:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-477)
@@ -499,14 +499,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670)
+- [`number.bigint\mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670)
 
   Converts `r` to a zero-terminated string of the format `"n/d"` with `n` and `d` in the specified radix and writing no more than `limit` bytes to the given output buffer `str`. The output of the numerator includes a sign flag if `r` is negative. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Call shape [`mp_rat_to_string`](../../docs/core_catalog/bindings/number.lm2#L670):**
 
   ```lm2
-  number\bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
+  number.bigint\imath\mp_rat_to_string(input_r input_radix input_str input_limit)
   ```
 
   **C implementation:** [imrat.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-488)
@@ -529,14 +529,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `radix`, `order`, `endian`, `nails`, `count` | Text radix, or word/byte order, skipped high bits per word and binary word count. |
 | `stream` | Stream for reading/writing the textual representation. |
 
-- [`number\bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412)
+- [`number.bigint\mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412)
 
   Returns a pointer to a brief, human-readable, zero-terminated string describing `res`. The returned string is statically allocated and must not be freed by the caller.
 
   **Call shape [`mp_error_string`](../../docs/core_catalog/bindings/number.lm2#L1412):**
 
   ```lm2
-  number\bigint\imath\mp_error_string(input_res)
+  number.bigint\imath\mp_error_string(input_res)
   ```
 
   **C implementation:** [imath.c:1630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1630)
@@ -549,14 +549,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855)
+- [`number.bigint\error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855)
 
   error code to char* string
 
   **Call shape [`mp_error_to_string`](../../docs/core_catalog/bindings/number.lm2#L2855):**
 
   ```lm2
-  number\bigint\libtommath\error_to_string(input_code)
+  number.bigint\libtommath\error_to_string(input_code)
   ```
 
   <details>
@@ -576,7 +576,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
+- [`number.bigint\export`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0fc6532b84edda47)
 
   export binary data
 
@@ -592,14 +592,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2608)
+- [`number.bigint\fread`](../../docs/core_catalog/bindings/number.lm2#L2608)
 
   read a bigint from a file stream in ASCII
 
   **Call shape [`mp_fread`](../../docs/core_catalog/bindings/number.lm2#L2608):**
 
   ```lm2
-  number\bigint\libtommath\fread(input_a input_radix input_stream)
+  number.bigint\libtommath\fread(input_a input_radix input_stream)
   ```
 
   **C implementation:** [bn_mp_fread.c:8](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fread.c&lang=en#line-8)
@@ -612,14 +612,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438)
+- [`number.bigint\from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438)
 
   read signed bin, big endian, first byte is 0==positive or 1==negative
 
   **Call shape [`mp_from_sbin`](../../docs/core_catalog/bindings/number.lm2#L2438):**
 
   ```lm2
-  number\bigint\libtommath\from_sbin(input_a input_buf input_size)
+  number.bigint\libtommath\from_sbin(input_a input_buf input_size)
   ```
 
   **C implementation:** [bn_mp_from_sbin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_sbin.c&lang=en#line-7)
@@ -632,14 +632,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446)
+- [`number.bigint\from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446)
 
   reads a unsigned char array, assumes the msb is stored first [big endian]
 
   **Call shape [`mp_from_ubin`](../../docs/core_catalog/bindings/number.lm2#L2446):**
 
   ```lm2
-  number\bigint\libtommath\from_ubin(input_a input_buf input_size)
+  number.bigint\libtommath\from_ubin(input_a input_buf input_size)
   ```
 
   **C implementation:** [bn_mp_from_ubin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_from_ubin.c&lang=en#line-7)
@@ -652,12 +652,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786)
+- [`number.bigint\fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786)
 
   **Call shape [`mp_fwrite`](../../docs/core_catalog/bindings/number.lm2#L1786):**
 
   ```lm2
-  number\bigint\libtommath\fwrite(input_a input_radix input_stream)
+  number.bigint\libtommath\fwrite(input_a input_radix input_stream)
   ```
 
   **C implementation:** [bn_mp_fwrite.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_fwrite.c&lang=en#line-7)
@@ -670,7 +670,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
+- [`number.bigint\get_bit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_32cab9aadde67e17)
 
   Checks the bit at position b and returns MP_YES if the bit is 1, MP_NO if it is 0 and MP_VAL in case of error
 
@@ -686,14 +686,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2877)
+- [`number.bigint\get_double`](../../docs/core_catalog/bindings/number.lm2#L2877)
 
   get and set doubles
 
   **Call shape [`mp_get_double`](../../docs/core_catalog/bindings/number.lm2#L2877):**
 
   ```lm2
-  number\bigint\libtommath\get_double(input_a)
+  number.bigint\libtommath\get_double(input_a)
   ```
 
   **C implementation:** [bn_mp_get_double.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_double.c&lang=en#line-6)
@@ -706,14 +706,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903)
+- [`number.bigint\get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903)
 
   get integer, set integer and init with integer (int32_t)
 
   **Call shape [`mp_get_i32`](../../docs/core_catalog/bindings/number.lm2#L2903):**
 
   ```lm2
-  number\bigint\libtommath\get_i32(input_a)
+  number.bigint\libtommath\get_i32(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i32.c&lang=en#line-6) · [macro body: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2897)
@@ -726,14 +726,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913)
+- [`number.bigint\get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913)
 
   get integer, set integer and init with integer (int64_t)
 
   **Call shape [`mp_get_i64`](../../docs/core_catalog/bindings/number.lm2#L2913):**
 
   ```lm2
-  number\bigint\libtommath\get_i64(input_a)
+  number.bigint\libtommath\get_i64(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_i64.c&lang=en#line-6) · [macro body: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2907](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2907)
@@ -746,7 +746,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
+- [`number.bigint\get_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_08da9e5ced56110e)
 
   get integer, set integer and init with integer (deprecated)
 
@@ -762,14 +762,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2923)
+- [`number.bigint\get_l`](../../docs/core_catalog/bindings/number.lm2#L2923)
 
   get integer, set integer (long)
 
   **Call shape [`mp_get_l`](../../docs/core_catalog/bindings/number.lm2#L2923):**
 
   ```lm2
-  number\bigint\libtommath\get_l(input_a)
+  number.bigint\libtommath\get_l(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_l.c&lang=en#line-6) · [macro body: tommath_private.h:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-302) · [LMX adapter: number.lm2:2917](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2917)
@@ -782,7 +782,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
+- [`number.bigint\get_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_98c2e1e97bce49da)
 
   get integer, set integer (long long)
 
@@ -798,7 +798,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
+- [`number.bigint\get_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e22a4119a07b9d1e)
 
   **Call form `mp_get_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -812,7 +812,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
+- [`number.bigint\get_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d8e24dc8034caa63)
 
   **Call form `mp_get_long_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -826,14 +826,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982)
+- [`number.bigint\get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982)
 
   get magnitude
 
   **Call shape [`mp_get_mag_u32`](../../docs/core_catalog/bindings/number.lm2#L2982):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u32(input_a)
+  number.bigint\libtommath\get_mag_u32(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_mag_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u32.c&lang=en#line-6) · [macro body: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2976)
@@ -846,12 +846,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991)
+- [`number.bigint\get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991)
 
   **Call shape [`mp_get_mag_u64`](../../docs/core_catalog/bindings/number.lm2#L2991):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_u64(input_a)
+  number.bigint\libtommath\get_mag_u64(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_mag_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_u64.c&lang=en#line-6) · [macro body: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2986)
@@ -864,12 +864,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000)
+- [`number.bigint\get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000)
 
   **Call shape [`mp_get_mag_ul`](../../docs/core_catalog/bindings/number.lm2#L3000):**
 
   ```lm2
-  number\bigint\libtommath\get_mag_ul(input_a)
+  number.bigint\libtommath\get_mag_ul(input_a)
   ```
 
   **Macro-generated implementation:** [bn_mp_get_mag_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_get_mag_ul.c&lang=en#line-6) · [macro body: tommath_private.h:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-289) · [LMX adapter: number.lm2:2995](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2995)
@@ -882,7 +882,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
+- [`number.bigint\get_mag_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_80db944468b6045c)
 
   **Call form `mp_get_mag_ull`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -896,7 +896,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
+- [`number.bigint\import`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c6f34384de7490a4)
 
   import binary data
 
@@ -912,14 +912,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142)
+- [`number.bigint\mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142)
 
   Returns the number of bytes to represent `z` in 2's complement binary.
 
   **Call shape [`mp_int_binary_len`](../../docs/core_catalog/bindings/number.lm2#L1142):**
 
   ```lm2
-  number\bigint\imath\mp_int_binary_len(input_z)
+  number.bigint\imath\mp_int_binary_len(input_z)
   ```
 
   <a id="worked-capi_4d775b35e5bd191f"></a>
@@ -929,10 +929,10 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   ```lm2
   ReadMpIntBinaryLen:
-      z :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_size
+      z :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_size
       run:
-          return: number\bigint\imath\mp_int_binary_len(z)
+          return: number.bigint\imath\mp_int_binary_len(z)
   ```
 
   Calling `run` yields a `mp_size` value that another method of the same input type can receive.
@@ -947,14 +947,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384)
+- [`number.bigint\mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384)
 
   Reads a 2's complement binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` may be overwritten during processing, although they will be restored when the function returns.
 
   **Call shape [`mp_int_read_binary`](../../docs/core_catalog/bindings/number.lm2#L384):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_binary(input_z input_buf input_len)
+  number.bigint\imath\mp_int_read_binary(input_z input_buf input_len)
   ```
 
   **C implementation:** [imath.c:1555](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1555)
@@ -967,14 +967,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79)
+- [`number.bigint\mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79)
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
   **Call shape [`mp_int_read_cstring`](../../docs/core_catalog/bindings/number.lm2#L79):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
+  number.bigint\imath\mp_int_read_cstring(input_z input_radix input_str input_end)
   ```
 
   <details>
@@ -1004,14 +1004,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59)
+- [`number.bigint\mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59)
 
   Reads a string of ASCII digits in the specified `radix` from the zero terminated `str` provided into `z`. For values of `radix > 10`, the letters `A`..`Z` or `a`..`z` are accepted. Letters are interpreted without respect to case.
 
   **Call shape [`mp_int_read_string`](../../docs/core_catalog/bindings/number.lm2#L59):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_string(input_z input_radix input_str)
+  number.bigint\imath\mp_int_read_string(input_z input_radix input_str)
   ```
 
   <details>
@@ -1040,14 +1040,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394)
+- [`number.bigint\mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394)
 
   Reads an unsigned binary value from `buf` into `z`, where `len` is the length of the buffer. The contents of `buf` are not modified during processing.
 
   **Call shape [`mp_int_read_unsigned`](../../docs/core_catalog/bindings/number.lm2#L394):**
 
   ```lm2
-  number\bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
+  number.bigint\imath\mp_int_read_unsigned(input_z input_buf input_len)
   ```
 
   **C implementation:** [imath.c:1606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1606)
@@ -1060,14 +1060,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337)
+- [`number.bigint\mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337)
 
   Sets `z` to the value of the specified unsigned `value`.
 
   **Call shape [`mp_int_set_uvalue`](../../docs/core_catalog/bindings/number.lm2#L337):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
+  number.bigint\imath\mp_int_set_uvalue(input_z input_uvalue)
   ```
 
   **C implementation:** [imath.c:411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-411)
@@ -1080,14 +1080,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133)
+- [`number.bigint\mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133)
 
   Sets `z` to the value of the specified signed `value`.
 
   **Call shape [`mp_int_set_value`](../../docs/core_catalog/bindings/number.lm2#L133):**
 
   ```lm2
-  number\bigint\imath\mp_int_set_value(input_z input_value)
+  number.bigint\imath\mp_int_set_value(input_z input_value)
   ```
 
   **C implementation:** [imath.c:403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-403)
@@ -1100,14 +1100,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41)
+- [`number.bigint\mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41)
 
   Reports the minimum number of characters required to represent `z` as a zero-terminated string in the given `radix`. Requires `MP_MIN_RADIX <= radix <= MP_MAX_RADIX`.
 
   **Call shape [`mp_int_string_len`](../../docs/core_catalog/bindings/number.lm2#L41):**
 
   ```lm2
-  number\bigint\imath\mp_int_string_len(input_z input_radix)
+  number.bigint\imath\mp_int_string_len(input_z input_radix)
   ```
 
   **C implementation:** [imath.c:1454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1454)
@@ -1120,14 +1120,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411)
+- [`number.bigint\mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411)
 
   Converts `z` to 2's complement binary, writing at most `limit` bytes into the given `buf`. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of buf will be effectively garbage, as the function uses the buffer as scratch space.
 
   **Call shape [`mp_int_to_binary`](../../docs/core_catalog/bindings/number.lm2#L411):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
+  number.bigint\imath\mp_int_to_binary(input_z input_buf input_limit)
   ```
 
   <details>
@@ -1154,14 +1154,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352)
+- [`number.bigint\mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352)
 
   Returns `MP_OK` if `z` is representable as `mp_small`, else `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
   **Call shape [`mp_int_to_int`](../../docs/core_catalog/bindings/number.lm2#L352):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_int(input_z input_out)
+  number.bigint\imath\mp_int_to_int(input_z input_out)
   ```
 
   **C implementation:** [imath.c:1357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1357)
@@ -1174,14 +1174,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98)
+- [`number.bigint\mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98)
 
   Converts `z` to a zero-terminated string of characters in the specified `radix`, writing at most `limit` characters to `str` including the terminating NUL value. A leading `-` is used to indicate a negative value.
 
   **Call shape [`mp_int_to_string`](../../docs/core_catalog/bindings/number.lm2#L98):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
+  number.bigint\imath\mp_int_to_string(input_z input_radix input_str input_limit)
   ```
 
   <details>
@@ -1202,14 +1202,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367)
+- [`number.bigint\mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367)
 
   Returns `MP_OK` if `z` is representable as `mp_usmall`, or `MP_RANGE`. If `out` is not NULL, `*out` is set to the value of `z` when `MP_OK`.
 
   **Call shape [`mp_int_to_uint`](../../docs/core_catalog/bindings/number.lm2#L367):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_uint(input_z input_out)
+  number.bigint\imath\mp_int_to_uint(input_z input_out)
   ```
 
   **C implementation:** [imath.c:1381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1381)
@@ -1222,14 +1222,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423)
+- [`number.bigint\mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423)
 
   Converts the magnitude of `z` to unsigned binary, writing at most `limit` bytes into the given `buf`. The sign of `z` is ignored, but `z` is not modified. Returns `MP_TRUNC` if the buffer limit was too small to contain the whole value. If this occurs, the contents of `buf` will be effectively garbage, as the function uses the buffer as scratch space during conversion.
 
   **Call shape [`mp_int_to_unsigned`](../../docs/core_catalog/bindings/number.lm2#L423):**
 
   ```lm2
-  number\bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
+  number.bigint\imath\mp_int_to_unsigned(input_z input_buf input_limit)
   ```
 
   <details>
@@ -1250,14 +1250,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156)
+- [`number.bigint\mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156)
 
   Returns the number of bytes required to represent `z` as an unsigned binary value in base 256.
 
   **Call shape [`mp_int_unsigned_len`](../../docs/core_catalog/bindings/number.lm2#L1156):**
 
   ```lm2
-  number\bigint\imath\mp_int_unsigned_len(input_z)
+  number.bigint\imath\mp_int_unsigned_len(input_z)
   ```
 
   **C implementation:** [imath.c:1624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1624)
@@ -1270,14 +1270,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1772)
+- [`number.bigint\pack`](../../docs/core_catalog/bindings/number.lm2#L1772)
 
   based on gmp's mpz_export. see http://gmplib.org/manual/Integer-Import-and-Export.html
 
   **Call shape [`mp_pack`](../../docs/core_catalog/bindings/number.lm2#L1772):**
 
   ```lm2
-  number\bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
+  number.bigint\libtommath\pack(input_rop input_maxcount input_written input_order input_size input_endian input_nails input_op)
   ```
 
   **C implementation:** [bn_mp_pack.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack.c&lang=en#line-9)
@@ -1290,14 +1290,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408)
+- [`number.bigint\pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408)
 
   pack binary data
 
   **Call shape [`mp_pack_count`](../../docs/core_catalog/bindings/number.lm2#L2408):**
 
   ```lm2
-  number\bigint\libtommath\pack_count(input_a input_nails input_size)
+  number.bigint\libtommath\pack_count(input_a input_nails input_size)
   ```
 
   **C implementation:** [bn_mp_pack_count.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_pack_count.c&lang=en#line-6)
@@ -1310,14 +1310,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423)
+- [`number.bigint\read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423)
 
   read a string [ASCII] in a given radix
 
   **Call shape [`mp_read_radix`](../../docs/core_catalog/bindings/number.lm2#L2423):**
 
   ```lm2
-  number\bigint\libtommath\read_radix(input_a input_str input_radix)
+  number.bigint\libtommath\read_radix(input_a input_str input_radix)
   ```
 
   **C implementation:** [bn_mp_read_radix.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_read_radix.c&lang=en#line-9)
@@ -1330,7 +1330,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
+- [`number.bigint\read_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9c9a7811d664895)
 
   **Call form `mp_read_signed_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1344,7 +1344,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
+- [`number.bigint\read_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_a9efc5ed0670483a)
 
   **Call form `mp_read_unsigned_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1358,14 +1358,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2654)
+- [`number.bigint\set`](../../docs/core_catalog/bindings/number.lm2#L2654)
 
   set to single unsigned digit, up to MP_DIGIT_MAX
 
   **Call shape [`mp_set`](../../docs/core_catalog/bindings/number.lm2#L2654):**
 
   ```lm2
-  number\bigint\libtommath\set(input_a input_b)
+  number.bigint\libtommath\set(input_a input_b)
   ```
 
   <details>
@@ -1385,12 +1385,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2458)
+- [`number.bigint\set_double`](../../docs/core_catalog/bindings/number.lm2#L2458)
 
   **Call shape [`mp_set_double`](../../docs/core_catalog/bindings/number.lm2#L2458):**
 
   ```lm2
-  number\bigint\libtommath\set_double(input_a input_b)
+  number.bigint\libtommath\set_double(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_set_double.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_double.c&lang=en#line-7)
@@ -1403,12 +1403,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543)
+- [`number.bigint\set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543)
 
   **Call shape [`mp_set_i32`](../../docs/core_catalog/bindings/number.lm2#L2543):**
 
   ```lm2
-  number\bigint\libtommath\set_i32(input_a input_b)
+  number.bigint\libtommath\set_i32(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i32.c&lang=en#line-6) · [macro body: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2537)
@@ -1421,12 +1421,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565)
+- [`number.bigint\set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565)
 
   **Call shape [`mp_set_i64`](../../docs/core_catalog/bindings/number.lm2#L2565):**
 
   ```lm2
-  number\bigint\libtommath\set_i64(input_a input_b)
+  number.bigint\libtommath\set_i64(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_i64.c&lang=en#line-6) · [macro body: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2559](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2559)
@@ -1439,7 +1439,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
+- [`number.bigint\set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5144b5e315e767c4)
 
   **Call form `mp_set_int`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1453,12 +1453,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
+- [`number.bigint\set_l`](../../docs/core_catalog/bindings/number.lm2#L2630)
 
   **Call shape [`mp_set_l`](../../docs/core_catalog/bindings/number.lm2#L2630):**
 
   ```lm2
-  number\bigint\libtommath\set_l(input_a input_b)
+  number.bigint\libtommath\set_l(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_l.c&lang=en#line-6) · [macro body: tommath_private.h:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-271) · [LMX adapter: number.lm2:2624](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2624)
@@ -1471,7 +1471,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
+- [`number.bigint\set_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fca3e4b3bec760a3)
 
   **Call form `mp_set_ll`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1485,7 +1485,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
+- [`number.bigint\set_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_fe203695bb62caa7)
 
   **Call form `mp_set_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1499,7 +1499,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
+- [`number.bigint\set_long_long`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cfef607d4d87abd1)
 
   **Call form `mp_set_long_long`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1513,14 +1513,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798)
+- [`number.bigint\set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798)
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint32_t)
 
   **Call shape [`mp_set_u32`](../../docs/core_catalog/bindings/number.lm2#L2798):**
 
   ```lm2
-  number\bigint\libtommath\set_u32(input_a input_b)
+  number.bigint\libtommath\set_u32(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u32.c&lang=en#line-6) · [macro body: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2791](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2791)
@@ -1533,14 +1533,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821)
+- [`number.bigint\set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821)
 
   get integer, set integer and init with integer, behaves like two complement for negative numbers (uint64_t)
 
   **Call shape [`mp_set_u64`](../../docs/core_catalog/bindings/number.lm2#L2821):**
 
   ```lm2
-  number\bigint\libtommath\set_u64(input_a input_b)
+  number.bigint\libtommath\set_u64(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_u64.c&lang=en#line-6) · [macro body: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2814](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2814)
@@ -1553,14 +1553,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844)
+- [`number.bigint\set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844)
 
   get integer, set integer (unsigned long)
 
   **Call shape [`mp_set_ul`](../../docs/core_catalog/bindings/number.lm2#L2844):**
 
   ```lm2
-  number\bigint\libtommath\set_ul(input_a input_b)
+  number.bigint\libtommath\set_ul(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_set_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_set_ul.c&lang=en#line-6) · [macro body: tommath_private.h:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-257) · [LMX adapter: number.lm2:2837](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2837)
@@ -1573,7 +1573,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
+- [`number.bigint\set_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_65d0c1ad7749ee64)
 
   get integer, set integer (unsigned long long)
 
@@ -1589,14 +1589,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991)
+- [`number.bigint\to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991)
 
   stores a bignum as a ASCII string in a given radix (2..64)
 
   **Call shape [`mp_to_radix`](../../docs/core_catalog/bindings/number.lm2#L1991):**
 
   ```lm2
-  number\bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
+  number.bigint\libtommath\to_radix(input_a input_str input_maxlen input_written input_radix)
   ```
 
   <details>
@@ -1617,14 +1617,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385)
+- [`number.bigint\to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385)
 
   store in signed [big endian] format
 
   **Call shape [`mp_to_sbin`](../../docs/core_catalog/bindings/number.lm2#L2385):**
 
   ```lm2
-  number\bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
+  number.bigint\libtommath\to_sbin(input_a input_buf input_maxlen input_written)
   ```
 
   **C implementation:** [bn_mp_to_sbin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_sbin.c&lang=en#line-7)
@@ -1637,7 +1637,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
+- [`number.bigint\to_signed_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_73221b50acdfd89c)
 
   **Call form `mp_to_signed_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1651,7 +1651,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
+- [`number.bigint\to_signed_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_129283116da75af2)
 
   **Call form `mp_to_signed_bin_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1665,14 +1665,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394)
+- [`number.bigint\to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394)
 
   store in unsigned [big endian] format
 
   **Call shape [`mp_to_ubin`](../../docs/core_catalog/bindings/number.lm2#L2394):**
 
   ```lm2
-  number\bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
+  number.bigint\libtommath\to_ubin(input_a input_buf input_maxlen input_written)
   ```
 
   **C implementation:** [bn_mp_to_ubin.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_to_ubin.c&lang=en#line-7)
@@ -1685,7 +1685,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
+- [`number.bigint\to_unsigned_bin`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_dadc010eca5339ea)
 
   **Call form `mp_to_unsigned_bin`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1699,7 +1699,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
+- [`number.bigint\to_unsigned_bin_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0ffb1d8448bd98fb)
 
   **Call form `mp_to_unsigned_bin_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1713,7 +1713,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
+- [`number.bigint\toradix`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c63dea798718a2c4)
 
   **Call form `mp_toradix`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1727,7 +1727,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
+- [`number.bigint\toradix_n`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_cae0ffc1e379c7a2)
 
   **Call form `mp_toradix_n`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -1741,14 +1741,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2775)
+- [`number.bigint\unpack`](../../docs/core_catalog/bindings/number.lm2#L2775)
 
   unpack binary data
 
   **Call shape [`mp_unpack`](../../docs/core_catalog/bindings/number.lm2#L2775):**
 
   ```lm2
-  number\bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
+  number.bigint\libtommath\unpack(input_rop input_count input_order input_size input_endian input_nails input_op)
   ```
 
   <details>
@@ -1778,12 +1778,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 | `uv`, `v`, `n`, `d` | Small integer or numerator/denominator for comparison with a rational. |
 | `ret` | Predicate-result destination in forms with an explicit output. |
 
-- [`number\bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788)
+- [`number.bigint\MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788)
 
   **Call shape [`MP_SIGN`](../../docs/core_catalog/bindings/number.lm2#L788):**
 
   ```lm2
-  number\bigint\imath\MP_SIGN(input_Z)
+  number.bigint\imath\MP_SIGN(input_Z)
   ```
 
   **Implementation in header:** [imath.h:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-69) · [LMX adapter: number.lm2:782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-782)
@@ -1796,14 +1796,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3056)
+- [`number.bigint\clamp`](../../docs/core_catalog/bindings/number.lm2#L3056)
 
   trim unused digits
 
   **Call shape [`mp_clamp`](../../docs/core_catalog/bindings/number.lm2#L3056):**
 
   ```lm2
-  number\bigint\libtommath\clamp(input_a)
+  number.bigint\libtommath\clamp(input_a)
   ```
 
   <details>
@@ -1828,14 +1828,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3011)
+- [`number.bigint\cmp`](../../docs/core_catalog/bindings/number.lm2#L3011)
 
   compare a to b
 
   **Call shape [`mp_cmp`](../../docs/core_catalog/bindings/number.lm2#L3011):**
 
   ```lm2
-  number\bigint\libtommath\cmp(input_a input_b)
+  number.bigint\libtommath\cmp(input_a input_b)
   ```
 
   <details>
@@ -1855,14 +1855,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909)
+- [`number.bigint\cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909)
 
   compare against a single digit
 
   **Call shape [`mp_cmp_d`](../../docs/core_catalog/bindings/number.lm2#L1909):**
 
   ```lm2
-  number\bigint\libtommath\cmp_d(input_a input_b)
+  number.bigint\libtommath\cmp_d(input_a input_b)
   ```
 
   <details>
@@ -1882,14 +1882,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018)
+- [`number.bigint\cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018)
 
   compare |a| to |b|
 
   **Call shape [`mp_cmp_mag`](../../docs/core_catalog/bindings/number.lm2#L3018):**
 
   ```lm2
-  number\bigint\libtommath\cmp_mag(input_a input_b)
+  number.bigint\libtommath\cmp_mag(input_a input_b)
   ```
 
   <details>
@@ -1909,14 +1909,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847)
+- [`number.bigint\mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847)
 
   Returns the comparator of `a` and `b`.
 
   **Call shape [`mp_int_compare`](../../docs/core_catalog/bindings/number.lm2#L847):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare(input_a input_b)
+  number.bigint\imath\mp_int_compare(input_a input_b)
   ```
 
   **C implementation:** [imath.c:939](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-939)
@@ -1929,14 +1929,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857)
+- [`number.bigint\mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857)
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
   **Call shape [`mp_int_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L857):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_unsigned(input_a input_b)
+  number.bigint\imath\mp_int_compare_unsigned(input_a input_b)
   ```
 
   **C implementation:** [imath.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-960)
@@ -1949,14 +1949,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316)
+- [`number.bigint\mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316)
 
   Returns the comparator of `z` and the unsigned value `uv`.
 
   **Call shape [`mp_int_compare_uvalue`](../../docs/core_catalog/bindings/number.lm2#L316):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_uvalue(input_z input_uv)
+  number.bigint\imath\mp_int_compare_uvalue(input_z input_uv)
   ```
 
   **C implementation:** [imath.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-991)
@@ -1969,14 +1969,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146)
+- [`number.bigint\mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146)
 
   Returns the comparator of `z` and the signed value `v`.
 
   **Call shape [`mp_int_compare_value`](../../docs/core_catalog/bindings/number.lm2#L146):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_value(input_z input_v)
+  number.bigint\imath\mp_int_compare_value(input_z input_v)
   ```
 
   **C implementation:** [imath.c:978](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-978)
@@ -1989,14 +1989,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113)
+- [`number.bigint\mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113)
 
   Returns the comparator of `z` and zero.
 
   **Call shape [`mp_int_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1113):**
 
   ```lm2
-  number\bigint\imath\mp_int_compare_zero(input_z)
+  number.bigint\imath\mp_int_compare_zero(input_z)
   ```
 
   **C implementation:** [imath.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-966)
@@ -2009,14 +2009,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167)
+- [`number.bigint\mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167)
 
   Reports whether `z` is even, having remainder 0 when divided by 2.
 
   **Call shape [`mp_int_is_even`](../../docs/core_catalog/bindings/number.lm2#L1167):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_even(input_z)
+  number.bigint\imath\mp_int_is_even(input_z)
   ```
 
   **Implementation in header:** [imath.h:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-111) · [LMX adapter: number.lm2:1160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-1160)
@@ -2029,14 +2029,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174)
+- [`number.bigint\mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174)
 
   Reports whether `z` is odd, having remainder 1 when divided by 2.
 
   **Call shape [`mp_int_is_odd`](../../docs/core_catalog/bindings/number.lm2#L1174):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_odd(input_z)
+  number.bigint\imath\mp_int_is_odd(input_z)
   ```
 
   <a id="worked-capi_dfac7ebaa3ab30bf"></a>
@@ -2046,7 +2046,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   ```lm2
   matches :int 0
-  flag :native_bool number\bigint\imath\mp_int_is_odd(z)
+  flag :native_bool number.bigint\imath\mp_int_is_odd(z)
   if: flag
       matches += 1
   ```
@@ -2063,14 +2063,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120)
+- [`number.bigint\mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120)
 
   Returns `k >= 0` such that `z` is `2^k`, if such a `k` exists. If no such `k` exists, the function returns -1.
 
   **Call shape [`mp_int_is_pow2`](../../docs/core_catalog/bindings/number.lm2#L1120):**
 
   ```lm2
-  number\bigint\imath\mp_int_is_pow2(input_z)
+  number.bigint\imath\mp_int_is_pow2(input_z)
   ```
 
   **C implementation:** [imath.c:1300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1300)
@@ -2083,14 +2083,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2250)
+- [`number.bigint\is_square`](../../docs/core_catalog/bindings/number.lm2#L2250)
 
   is number a square?
 
   **Call shape [`mp_is_square`](../../docs/core_catalog/bindings/number.lm2#L2250):**
 
   ```lm2
-  number\bigint\libtommath\is_square(input_arg input_ret)
+  number.bigint\libtommath\is_square(input_arg input_ret)
   ```
 
   <details>
@@ -2110,14 +2110,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2939)
+- [`number.bigint\iseven`](../../docs/core_catalog/bindings/number.lm2#L2939)
 
   ---> Basic Manipulations <---
 
   **Call shape [`mp_iseven`](../../docs/core_catalog/bindings/number.lm2#L2939):**
 
   ```lm2
-  number\bigint\libtommath\iseven(input_a)
+  number.bigint\libtommath\iseven(input_a)
   ```
 
   **C implementation:** [bn_mp_iseven.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_iseven.c&lang=en#line-6)
@@ -2130,12 +2130,12 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2944)
+- [`number.bigint\isodd`](../../docs/core_catalog/bindings/number.lm2#L2944)
 
   **Call shape [`mp_isodd`](../../docs/core_catalog/bindings/number.lm2#L2944):**
 
   ```lm2
-  number\bigint\libtommath\isodd(input_a)
+  number.bigint\libtommath\isodd(input_a)
   ```
 
   **C implementation:** [bn_mp_isodd.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_isodd.c&lang=en#line-6)
@@ -2148,14 +2148,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227)
+- [`number.bigint\mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227)
 
   Returns the comparator of `a` and `b`.
 
   **Call shape [`mp_rat_compare`](../../docs/core_catalog/bindings/number.lm2#L1227):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare(input_a input_b)
+  number.bigint\imath\mp_rat_compare(input_a input_b)
   ```
 
   **C implementation:** [imrat.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-400)
@@ -2168,14 +2168,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235)
+- [`number.bigint\mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235)
 
   Returns the comparator of the magnitudes of `a` and `b`, disregarding their signs. Neither `a` nor `b` is modified by the comparison.
 
   **Call shape [`mp_rat_compare_unsigned`](../../docs/core_catalog/bindings/number.lm2#L1235):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_unsigned(input_a input_b)
+  number.bigint\imath\mp_rat_compare_unsigned(input_a input_b)
   ```
 
   **C implementation:** [imrat.c:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-422)
@@ -2188,14 +2188,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713)
+- [`number.bigint\mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713)
 
   Returns the comparator of `r` and the signed ratio `n / d`. It returns `MP_UNDEF` if `d` is zero.
 
   **Call shape [`mp_rat_compare_value`](../../docs/core_catalog/bindings/number.lm2#L713):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_value(input_r input_n input_d)
+  number.bigint\imath\mp_rat_compare_value(input_r input_n input_d)
   ```
 
   **C implementation:** [imrat.c:454](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-454)
@@ -2208,14 +2208,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326)
+- [`number.bigint\mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326)
 
   Returns the comparator of `r` and zero.
 
   **Call shape [`mp_rat_compare_zero`](../../docs/core_catalog/bindings/number.lm2#L1326):**
 
   ```lm2
-  number\bigint\imath\mp_rat_compare_zero(input_r)
+  number.bigint\imath\mp_rat_compare_zero(input_r)
   ```
 
   **C implementation:** [imrat.c:452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-452)
@@ -2228,14 +2228,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378)
+- [`number.bigint\mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378)
 
   Reports whether `r` is an integer, having canonical denominator 1.
 
   **Call shape [`mp_rat_is_integer`](../../docs/core_catalog/bindings/number.lm2#L1378):**
 
   ```lm2
-  number\bigint\imath\mp_rat_is_integer(input_r)
+  number.bigint\imath\mp_rat_is_integer(input_r)
   ```
 
   **C implementation:** [imrat.c:473](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-473)
@@ -2248,14 +2248,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368)
+- [`number.bigint\mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368)
 
   Reports the sign of `r`.
 
   **Call shape [`mp_rat_sign`](../../docs/core_catalog/bindings/number.lm2#L1368):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sign(input_r)
+  number.bigint\imath\mp_rat_sign(input_r)
   ```
 
   **C implementation:** [imrat.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-179)
@@ -2268,7 +2268,7 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
+- [`number.bigint\signed_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_4947d9db285bfb16)
 
   **Call form `mp_signed_bin_size`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -2282,14 +2282,14 @@ Arbitrary-precision integers and rationals have their own storage. Initialize in
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880)
+- [`number.bigint\signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880)
 
   shift right by a certain bit count with sign extension
 
   **Call shape [`mp_signed_rsh`](../../docs/core_catalog/bindings/number.lm2#L1880):**
 
   ```lm2
-  number\bigint\libtommath\signed_rsh(input_a input_b input_c)
+  number.bigint\libtommath\signed_rsh(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_signed_rsh.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_signed_rsh.c&lang=en#line-7)
@@ -2309,10 +2309,10 @@ Initialize an arbitrary-precision `mp_int` to 42 and compare it with zero.
 
 ```lm2
 PositiveInteger:
-    integerValue :number\bigint\imath\mp_int
+    integerValue :number.bigint\imath\mp_int
     return: int
     run:
-        sign :int number\bigint\imath\mp_int_compare_zero(integerValue)
+        sign :int number.bigint\imath\mp_int_compare_zero(integerValue)
         return: sign > 0
 ```
 
@@ -2339,14 +2339,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `c`, `q`, `r` | Usual destination `c`; division separately writes quotient `q` and remainder `r`. |
 | `value`, `p2` | Small integer value or power of two for mixed arithmetic. |
 
-- [`number\bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2302)
+- [`number.bigint\abs`](../../docs/core_catalog/bindings/number.lm2#L2302)
 
   b = |a|
 
   **Call shape [`mp_abs`](../../docs/core_catalog/bindings/number.lm2#L2302):**
 
   ```lm2
-  number\bigint\libtommath\abs(input_a input_b)
+  number.bigint\libtommath\abs(input_a input_b)
   ```
 
   <details>
@@ -2368,14 +2368,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2088)
+- [`number.bigint\add`](../../docs/core_catalog/bindings/number.lm2#L2088)
 
   c = a + b
 
   **Call shape [`mp_add`](../../docs/core_catalog/bindings/number.lm2#L2088):**
 
   ```lm2
-  number\bigint\libtommath\add(input_a input_b input_c)
+  number.bigint\libtommath\add(input_a input_b input_c)
   ```
 
   <details>
@@ -2395,14 +2395,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1939)
+- [`number.bigint\add_d`](../../docs/core_catalog/bindings/number.lm2#L1939)
 
   c = a + b
 
   **Call shape [`mp_add_d`](../../docs/core_catalog/bindings/number.lm2#L1939):**
 
   ```lm2
-  number\bigint\libtommath\add_d(input_a input_b input_c)
+  number.bigint\libtommath\add_d(input_a input_b input_c)
   ```
 
   <details>
@@ -2422,14 +2422,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L2020)
+- [`number.bigint\addmod`](../../docs/core_catalog/bindings/number.lm2#L2020)
 
   d = a + b (mod c)
 
   **Call shape [`mp_addmod`](../../docs/core_catalog/bindings/number.lm2#L2020):**
 
   ```lm2
-  number\bigint\libtommath\addmod(input_a input_b input_c input_d)
+  number.bigint\libtommath\addmod(input_a input_b input_c input_d)
   ```
 
   **C implementation:** [bn_mp_addmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_addmod.c&lang=en#line-7)
@@ -2442,14 +2442,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3029)
+- [`number.bigint\decr`](../../docs/core_catalog/bindings/number.lm2#L3029)
 
   Decrement "a" by one like "a--". Changes input!
 
   **Call shape [`mp_decr`](../../docs/core_catalog/bindings/number.lm2#L3029):**
 
   ```lm2
-  number\bigint\libtommath\decr(input_a)
+  number.bigint\libtommath\decr(input_a)
   ```
 
   <a id="worked-capi_4f3c05bc6a799252"></a>
@@ -2459,10 +2459,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ```lm2
   ReadDecr:
-      a :@number\bigint\libtommath\mp_int
-      return: number\bigint\libtommath\mp_err
+      a :@number.bigint\libtommath\mp_int
+      return: number.bigint\libtommath\mp_err
       run:
-          return: number\bigint\libtommath\decr(a)
+          return: number.bigint\libtommath\decr(a)
   ```
 
   Calling `run` yields a `mp_err` value that another method of the same input type can receive.
@@ -2477,14 +2477,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2196)
+- [`number.bigint\div`](../../docs/core_catalog/bindings/number.lm2#L2196)
 
   a/b => cb + d == a
 
   **Call shape [`mp_div`](../../docs/core_catalog/bindings/number.lm2#L2196):**
 
   ```lm2
-  number\bigint\libtommath\div(input_a input_b input_c input_d)
+  number.bigint\libtommath\div(input_a input_b input_c input_d)
   ```
 
   **C implementation — source variants:** [bn_mp_div.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-9) · [bn_mp_div.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div.c&lang=en#line-86)
@@ -2497,14 +2497,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2323)
+- [`number.bigint\div_2`](../../docs/core_catalog/bindings/number.lm2#L2323)
 
   b = a/2
 
   **Call shape [`mp_div_2`](../../docs/core_catalog/bindings/number.lm2#L2323):**
 
   ```lm2
-  number\bigint\libtommath\div_2(input_a input_b)
+  number.bigint\libtommath\div_2(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_div_2.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_div_2.c&lang=en#line-7)
@@ -2517,14 +2517,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896)
+- [`number.bigint\div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896)
 
   c = a / 2**b, implemented as c = a >> b
 
   **Call shape [`mp_div_2d`](../../docs/core_catalog/bindings/number.lm2#L1896):**
 
   ```lm2
-  number\bigint\libtommath\div_2d(input_a input_b input_c input_d)
+  number.bigint\libtommath\div_2d(input_a input_b input_c input_d)
   ```
 
   <details>
@@ -2544,7 +2544,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
+- [`number.bigint\div_3`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3f7d19478fbf95a1)
 
   a/3 => 3c + d == a
 
@@ -2560,14 +2560,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1972)
+- [`number.bigint\div_d`](../../docs/core_catalog/bindings/number.lm2#L1972)
 
   a/b => cb + d == a
 
   **Call shape [`mp_div_d`](../../docs/core_catalog/bindings/number.lm2#L1972):**
 
   ```lm2
-  number\bigint\libtommath\div_d(input_a input_b input_c input_d)
+  number.bigint\libtommath\div_d(input_a input_b input_c input_d)
   ```
 
   <details>
@@ -2587,14 +2587,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3035)
+- [`number.bigint\incr`](../../docs/core_catalog/bindings/number.lm2#L3035)
 
   Increment "a" by one like "a++". Changes input!
 
   **Call shape [`mp_incr`](../../docs/core_catalog/bindings/number.lm2#L3035):**
 
   ```lm2
-  number\bigint\libtommath\incr(input_a)
+  number.bigint\libtommath\incr(input_a)
   ```
 
   **C implementation:** [bn_mp_incr.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_incr.c&lang=en#line-7)
@@ -2607,14 +2607,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996)
+- [`number.bigint\mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996)
 
   Sets `c` to the absolute value of `a`.
 
   **Call shape [`mp_int_abs`](../../docs/core_catalog/bindings/number.lm2#L996):**
 
   ```lm2
-  number\bigint\imath\mp_int_abs(input_a input_c)
+  number.bigint\imath\mp_int_abs(input_a input_c)
   ```
 
   **C implementation:** [imath.c:476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-476)
@@ -2627,14 +2627,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872)
+- [`number.bigint\mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872)
 
   Sets `c` to the sum of `a` and `b`.
 
   **Call shape [`mp_int_add`](../../docs/core_catalog/bindings/number.lm2#L872):**
 
   ```lm2
-  number\bigint\imath\mp_int_add(input_a input_b input_c)
+  number.bigint\imath\mp_int_add(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-497)
@@ -2647,14 +2647,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179)
+- [`number.bigint\mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179)
 
   Sets `c` to the sum of `a` and `value`.
 
   **Call shape [`mp_int_add_value`](../../docs/core_catalog/bindings/number.lm2#L179):**
 
   ```lm2
-  number\bigint\imath\mp_int_add_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_add_value(input_a input_value input_c)
   ```
 
   **C implementation:** [imath.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-554)
@@ -2667,14 +2667,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983)
+- [`number.bigint\mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983)
 
   Sets `q` and `r` to the quotient and remainder of `a / b`, so that the equation `a == b*q + r` is satisfied and `0 <= |r| < |b|`. Division by powers of 2 is detected and handled efficiently.
 
   **Call shape [`mp_int_div`](../../docs/core_catalog/bindings/number.lm2#L983):**
 
   ```lm2
-  number\bigint\imath\mp_int_div(input_a input_b input_q input_r)
+  number.bigint\imath\mp_int_div(input_a input_b input_q input_r)
   ```
 
   <details>
@@ -2695,14 +2695,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247)
+- [`number.bigint\mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247)
 
   Sets `q` and `r` to the quotient and remainder of `a / 2^p2`. This is a special case for division by powers of two that is more efficient than using ordinary division. Note that `mp_int_div()` will automatically handle this case, this function is for cases where you have only the exponent.
 
   **Call shape [`mp_int_div_pow2`](../../docs/core_catalog/bindings/number.lm2#L247):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
+  number.bigint\imath\mp_int_div_pow2(input_a input_p2 input_q input_r)
   ```
 
   **C implementation:** [imath.c:850](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-850)
@@ -2715,14 +2715,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286)
+- [`number.bigint\mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286)
 
   Sets `q` and `*r` to the quotient and remainder of `a / value`. Division by powers of 2 is detected and handled efficiently. The remainder is pinned to `0 <= *r < b`. Either of `q` or `r` may be NULL.
 
   **Call shape [`mp_int_div_value`](../../docs/core_catalog/bindings/number.lm2#L286):**
 
   ```lm2
-  number\bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
+  number.bigint\imath\mp_int_div_value(input_a input_value input_q input_r)
   ```
 
   **C implementation:** [imath.c:836](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-836)
@@ -2735,14 +2735,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074)
+- [`number.bigint\mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074)
 
   Sets `c` to the remainder of `a / m`. It returns `MP_UNDEF` if `m == 0`, or `MP_RANGE` if `m < 0` . Otherwise the remainder is pinned to `0 <= c < m`.
 
   **Call shape [`mp_int_mod`](../../docs/core_catalog/bindings/number.lm2#L1074):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod(input_a input_m input_c)
+  number.bigint\imath\mp_int_mod(input_a input_m input_c)
   ```
 
   **C implementation:** [imath.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-819)
@@ -2755,14 +2755,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302)
+- [`number.bigint\mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302)
 
   Sets `*r` to the remainder of `a / value`. The remainder is pinned to `0 <= r < value`.
 
   **Call shape [`mp_int_mod_value`](../../docs/core_catalog/bindings/number.lm2#L302):**
 
   ```lm2
-  number\bigint\imath\mp_int_mod_value(input_a input_value input_r)
+  number.bigint\imath\mp_int_mod_value(input_a input_value input_r)
   ```
 
   **Implementation in header:** [imath.h:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-228) · [LMX adapter: number.lm2:291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-291)
@@ -2775,14 +2775,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916)
+- [`number.bigint\mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916)
 
   Sets `c` to the product of `a` and `b`.
 
   **Call shape [`mp_int_mul`](../../docs/core_catalog/bindings/number.lm2#L916):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul(input_a input_b input_c)
+  number.bigint\imath\mp_int_mul(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-625)
@@ -2795,14 +2795,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163)
+- [`number.bigint\mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163)
 
   Sets `c` to the product of `a` and `2^p2`. Requires `p2 >= 0`.
 
   **Call shape [`mp_int_mul_pow2`](../../docs/core_catalog/bindings/number.lm2#L163):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
+  number.bigint\imath\mp_int_mul_pow2(input_a input_p2 input_c)
   ```
 
   **C implementation:** [imath.c:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-684)
@@ -2815,14 +2815,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189)
+- [`number.bigint\mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189)
 
   Sets `c` to the product of `a` and `value`.
 
   **Call shape [`mp_int_mul_value`](../../docs/core_catalog/bindings/number.lm2#L189):**
 
   ```lm2
-  number\bigint\imath\mp_int_mul_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_mul_value(input_a input_value input_c)
   ```
 
   **C implementation:** [imath.c:675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-675)
@@ -2835,14 +2835,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431)
+- [`number.bigint\mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431)
 
   Sets the number of digits below which multiplication will use the standard quadratic "schoolbook" multiplication algorithm rather than Karatsuba-Ofman. Requires `ndigits >= sizeof(mp_word)`.
 
   **Call shape [`mp_int_multiply_threshold`](../../docs/core_catalog/bindings/number.lm2#L1431):**
 
   ```lm2
-  number\bigint\imath\mp_int_multiply_threshold(input_ndigits)
+  number.bigint\imath\mp_int_multiply_threshold(input_ndigits)
   ```
 
   **C implementation:** [imath.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-166)
@@ -2855,14 +2855,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015)
+- [`number.bigint\mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015)
 
   Sets `c` to the additive inverse (negation) of `a`.
 
   **Call shape [`mp_int_neg`](../../docs/core_catalog/bindings/number.lm2#L1015):**
 
   ```lm2
-  number\bigint\imath\mp_int_neg(input_a input_c)
+  number.bigint\imath\mp_int_neg(input_a input_c)
   ```
 
   **C implementation:** [imath.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-486)
@@ -2875,14 +2875,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024)
+- [`number.bigint\mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024)
 
   Sets `c` to the square of `a`.
 
   **Call shape [`mp_int_sqr`](../../docs/core_catalog/bindings/number.lm2#L1024):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqr(input_a input_c)
+  number.bigint\imath\mp_int_sqr(input_a input_c)
   ```
 
   **C implementation:** [imath.c:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-697)
@@ -2895,14 +2895,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927)
+- [`number.bigint\mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927)
 
   Sets `c` to the difference of `a` less `b`.
 
   **Call shape [`mp_int_sub`](../../docs/core_catalog/bindings/number.lm2#L927):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub(input_a input_b input_c)
+  number.bigint\imath\mp_int_sub(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-563)
@@ -2915,14 +2915,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199)
+- [`number.bigint\mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199)
 
   Sets `c` to the difference of `a` less `value`.
 
   **Call shape [`mp_int_sub_value`](../../docs/core_catalog/bindings/number.lm2#L199):**
 
   ```lm2
-  number\bigint\imath\mp_int_sub_value(input_a input_value input_c)
+  number.bigint\imath\mp_int_sub_value(input_a input_value input_c)
   ```
 
   **C implementation:** [imath.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-616)
@@ -2935,14 +2935,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199)
+- [`number.bigint\mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199)
 
   Sets `z` to zero. The allocated storage of `z` is not changed.
 
   **Call shape [`mp_int_zero`](../../docs/core_catalog/bindings/number.lm2#L1199):**
 
   ```lm2
-  number\bigint\imath\mp_int_zero(input_z)
+  number.bigint\imath\mp_int_zero(input_z)
   ```
 
   **C implementation:** [imath.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-468)
@@ -2955,14 +2955,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2128)
+- [`number.bigint\mod`](../../docs/core_catalog/bindings/number.lm2#L2128)
 
   c = a mod b, 0 <= c < b
 
   **Call shape [`mp_mod`](../../docs/core_catalog/bindings/number.lm2#L2128):**
 
   ```lm2
-  number\bigint\libtommath\mod(input_a input_b input_c)
+  number.bigint\libtommath\mod(input_a input_b input_c)
   ```
 
   <details>
@@ -2982,14 +2982,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856)
+- [`number.bigint\mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856)
 
   c = a mod 2**b
 
   **Call shape [`mp_mod_2d`](../../docs/core_catalog/bindings/number.lm2#L1856):**
 
   ```lm2
-  number\bigint\libtommath\mod_2d(input_a input_b input_c)
+  number.bigint\libtommath\mod_2d(input_a input_b input_c)
   ```
 
   <details>
@@ -3009,14 +3009,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924)
+- [`number.bigint\mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924)
 
   c = a mod b, 0 <= c < b
 
   **Call shape [`mp_mod_d`](../../docs/core_catalog/bindings/number.lm2#L1924):**
 
   ```lm2
-  number\bigint\libtommath\mod_d(input_a input_b input_c)
+  number.bigint\libtommath\mod_d(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_mod_d.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mod_d.c&lang=en#line-6)
@@ -3029,14 +3029,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2136)
+- [`number.bigint\mul`](../../docs/core_catalog/bindings/number.lm2#L2136)
 
   c = a * b
 
   **Call shape [`mp_mul`](../../docs/core_catalog/bindings/number.lm2#L2136):**
 
   ```lm2
-  number\bigint\libtommath\mul(input_a input_b input_c)
+  number.bigint\libtommath\mul(input_a input_b input_c)
   ```
 
   <details>
@@ -3056,14 +3056,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330)
+- [`number.bigint\mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330)
 
   b = a*2
 
   **Call shape [`mp_mul_2`](../../docs/core_catalog/bindings/number.lm2#L2330):**
 
   ```lm2
-  number\bigint\libtommath\mul_2(input_a input_b)
+  number.bigint\libtommath\mul_2(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_mul_2.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mul_2.c&lang=en#line-7)
@@ -3076,14 +3076,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864)
+- [`number.bigint\mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864)
 
   c = a * 2**b, implemented as c = a << b
 
   **Call shape [`mp_mul_2d`](../../docs/core_catalog/bindings/number.lm2#L1864):**
 
   ```lm2
-  number\bigint\libtommath\mul_2d(input_a input_b input_c)
+  number.bigint\libtommath\mul_2d(input_a input_b input_c)
   ```
 
   <details>
@@ -3103,14 +3103,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947)
+- [`number.bigint\mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947)
 
   c = a * b
 
   **Call shape [`mp_mul_d`](../../docs/core_catalog/bindings/number.lm2#L1947):**
 
   ```lm2
-  number\bigint\libtommath\mul_d(input_a input_b input_c)
+  number.bigint\libtommath\mul_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3130,14 +3130,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029)
+- [`number.bigint\mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029)
 
   d = a * b (mod c)
 
   **Call shape [`mp_mulmod`](../../docs/core_catalog/bindings/number.lm2#L2029):**
 
   ```lm2
-  number\bigint\libtommath\mulmod(input_a input_b input_c input_d)
+  number.bigint\libtommath\mulmod(input_a input_b input_c input_d)
   ```
 
   **C implementation:** [bn_mp_mulmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_mulmod.c&lang=en#line-7)
@@ -3150,14 +3150,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2337)
+- [`number.bigint\neg`](../../docs/core_catalog/bindings/number.lm2#L2337)
 
   b = -a
 
   **Call shape [`mp_neg`](../../docs/core_catalog/bindings/number.lm2#L2337):**
 
   ```lm2
-  number\bigint\libtommath\neg(input_a input_b)
+  number.bigint\libtommath\neg(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_neg.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_neg.c&lang=en#line-7)
@@ -3170,14 +3170,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2344)
+- [`number.bigint\sqr`](../../docs/core_catalog/bindings/number.lm2#L2344)
 
   b = a*a
 
   **Call shape [`mp_sqr`](../../docs/core_catalog/bindings/number.lm2#L2344):**
 
   ```lm2
-  number\bigint\libtommath\sqr(input_a input_b)
+  number.bigint\libtommath\sqr(input_a input_b)
   ```
 
   <details>
@@ -3197,14 +3197,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2160)
+- [`number.bigint\sub`](../../docs/core_catalog/bindings/number.lm2#L2160)
 
   c = a - b
 
   **Call shape [`mp_sub`](../../docs/core_catalog/bindings/number.lm2#L2160):**
 
   ```lm2
-  number\bigint\libtommath\sub(input_a input_b input_c)
+  number.bigint\libtommath\sub(input_a input_b input_c)
   ```
 
   <details>
@@ -3224,14 +3224,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955)
+- [`number.bigint\sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955)
 
   c = a - b
 
   **Call shape [`mp_sub_d`](../../docs/core_catalog/bindings/number.lm2#L1955):**
 
   ```lm2
-  number\bigint\libtommath\sub_d(input_a input_b input_c)
+  number.bigint\libtommath\sub_d(input_a input_b input_c)
   ```
 
   <details>
@@ -3251,14 +3251,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L2038)
+- [`number.bigint\submod`](../../docs/core_catalog/bindings/number.lm2#L2038)
 
   d = a - b (mod c)
 
   **Call shape [`mp_submod`](../../docs/core_catalog/bindings/number.lm2#L2038):**
 
   ```lm2
-  number\bigint\libtommath\submod(input_a input_b input_c input_d)
+  number.bigint\libtommath\submod(input_a input_b input_c input_d)
   ```
 
   **C implementation:** [bn_mp_submod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_submod.c&lang=en#line-7)
@@ -3271,7 +3271,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
+- [`number.bigint\tc_div_2d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_29a3ec7f5530c3d9)
 
   right shift with sign extension
 
@@ -3287,14 +3287,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3068)
+- [`number.bigint\zero`](../../docs/core_catalog/bindings/number.lm2#L3068)
 
   set to zero
 
   **Call shape [`mp_zero`](../../docs/core_catalog/bindings/number.lm2#L3068):**
 
   ```lm2
-  number\bigint\libtommath\zero(input_a)
+  number.bigint\libtommath\zero(input_a)
   ```
 
   **C implementation:** [bn_mp_zero.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_zero.c&lang=en#line-7)
@@ -3315,14 +3315,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `a`, `b` | Input rational numbers; in `_int` forms, the second operand is an integer. |
 | `c`, `r` | Arithmetic destination; `reduce` reduces `r` in place. |
 
-- [`number\bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282)
+- [`number.bigint\mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282)
 
   Sets `c` to the absolute value of `a`.
 
   **Call shape [`mp_rat_abs`](../../docs/core_catalog/bindings/number.lm2#L1282):**
 
   ```lm2
-  number\bigint\imath\mp_rat_abs(input_a input_c)
+  number.bigint\imath\mp_rat_abs(input_a input_c)
   ```
 
   **C implementation:** [imrat.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-197)
@@ -3335,14 +3335,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247)
+- [`number.bigint\mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247)
 
   Sets `c` to the sum of `a` and `b`.
 
   **Call shape [`mp_rat_add`](../../docs/core_catalog/bindings/number.lm2#L1247):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add(input_a input_b input_c)
+  number.bigint\imath\mp_rat_add(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-239)
@@ -3367,20 +3367,20 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   ExactFractionSum:
       return: int
       run:
-          number\bigint\imath\mp_rat:
-              a := number\bigint\mp_rat_alloc()
-              b := number\bigint\mp_rat_alloc()
-              sum := number\bigint\mp_rat_alloc()
+          number.bigint\imath\mp_rat:
+              a := number.bigint\mp_rat_alloc()
+              b := number.bigint\mp_rat_alloc()
+              sum := number.bigint\mp_rat_alloc()
           Standard\assert(a != 0 && b != 0 && sum != 0)
           text :[32]char
-          Standard\assert(number\bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_add(a b sum) = ImathNative\okay())
-          Standard\assert(number\bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_set_value(a 1 6) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_set_value(b 1 3) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_add(a b sum) = ImathNative\okay())
+          Standard\assert(number.bigint\mp_rat_to_string(sum 10 @text[0] 32) = ImathNative\okay())
           Standard\assert(Standard\strcmp(@text[0] "1/2") = 0)
-          number\bigint\mp_rat_free(sum)
-          number\bigint\mp_rat_free(b)
-          number\bigint\mp_rat_free(a)
+          number.bigint\mp_rat_free(sum)
+          number.bigint\mp_rat_free(b)
+          number.bigint\mp_rat_free(a)
           Standard\puts("1/6 + 1/3 = 1/2")
           return: 0
   ```
@@ -3389,14 +3389,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_exact_fraction_sum.lm3&lang=en&ref=main#line-1)
 
-- [`number\bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478)
+- [`number.bigint\mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478)
 
   Sets `c` to the sum of `a` and integer `b`.
 
   **Call shape [`mp_rat_add_int`](../../docs/core_catalog/bindings/number.lm2#L478):**
 
   ```lm2
-  number\bigint\imath\mp_rat_add_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_add_int(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-291)
@@ -3409,14 +3409,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255)
+- [`number.bigint\mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255)
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
   **Call shape [`mp_rat_div`](../../docs/core_catalog/bindings/number.lm2#L1255):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div(input_a input_b input_c)
+  number.bigint\imath\mp_rat_div(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-263)
@@ -3429,14 +3429,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487)
+- [`number.bigint\mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487)
 
   Sets `c` to the ratio `a / b` if that ratio is defined. It returns `MP_UNDEF` if `b` is zero.
 
   **Call shape [`mp_rat_div_int`](../../docs/core_catalog/bindings/number.lm2#L487):**
 
   ```lm2
-  number\bigint\imath\mp_rat_div_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_div_int(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-324)
@@ -3449,14 +3449,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263)
+- [`number.bigint\mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263)
 
   Sets `c` to the product of `a` and `b`.
 
   **Call shape [`mp_rat_mul`](../../docs/core_catalog/bindings/number.lm2#L1263):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul(input_a input_b input_c)
+  number.bigint\imath\mp_rat_mul(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-247)
@@ -3469,14 +3469,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496)
+- [`number.bigint\mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496)
 
   Sets `c` to the product of `a` and integer `b`.
 
   **Call shape [`mp_rat_mul_int`](../../docs/core_catalog/bindings/number.lm2#L496):**
 
   ```lm2
-  number\bigint\imath\mp_rat_mul_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_mul_int(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:311](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-311)
@@ -3489,14 +3489,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297)
+- [`number.bigint\mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297)
 
   Sets `c` to the absolute value of `a`.
 
   **Call shape [`mp_rat_neg`](../../docs/core_catalog/bindings/number.lm2#L1297):**
 
   ```lm2
-  number\bigint\imath\mp_rat_neg(input_a input_c)
+  number.bigint\imath\mp_rat_neg(input_a input_c)
   ```
 
   **C implementation:** [imrat.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-208)
@@ -3509,14 +3509,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304)
+- [`number.bigint\mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304)
 
   Sets `c` to the reciprocal of `a` if the reciprocal is defined. It returns `MP_UNDEF` if `a` is zero.
 
   **Call shape [`mp_rat_recip`](../../docs/core_catalog/bindings/number.lm2#L1304):**
 
   ```lm2
-  number\bigint\imath\mp_rat_recip(input_a input_c)
+  number.bigint\imath\mp_rat_recip(input_a input_c)
   ```
 
   **C implementation:** [imrat.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-219)
@@ -3529,14 +3529,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271)
+- [`number.bigint\mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271)
 
   Sets `c` to the difference of `a` less `b`.
 
   **Call shape [`mp_rat_sub`](../../docs/core_catalog/bindings/number.lm2#L1271):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub(input_a input_b input_c)
+  number.bigint\imath\mp_rat_sub(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-243)
@@ -3549,14 +3549,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505)
+- [`number.bigint\mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505)
 
   Sets `c` to the difference of `a` less integer `b`.
 
   **Call shape [`mp_rat_sub_int`](../../docs/core_catalog/bindings/number.lm2#L505):**
 
   ```lm2
-  number\bigint\imath\mp_rat_sub_int(input_a input_b input_c)
+  number.bigint\imath\mp_rat_sub_int(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-301)
@@ -3569,14 +3569,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400)
+- [`number.bigint\mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400)
 
   Sets `r` to zero. The allocated storage of `r` is not changed.
 
   **Call shape [`mp_rat_zero`](../../docs/core_catalog/bindings/number.lm2#L1400):**
 
   ```lm2
-  number\bigint\imath\mp_rat_zero(input_r)
+  number.bigint\imath\mp_rat_zero(input_r)
   ```
 
   <a id="worked-capi_6b770423b24a6e73"></a>
@@ -3586,7 +3586,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ```lm2
   if: hasItem
-      number\bigint\imath\mp_rat_zero(r)
+      number.bigint\imath\mp_rat_zero(r)
       calls += 1
   ```
 
@@ -3610,14 +3610,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `a`, `b` | Integer bitwise operands; in shift forms, `b` gives the bit count. |
 | `c`, `z` | Destination; operations without a separate destination modify the supplied number. |
 
-- [`number\bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2096)
+- [`number.bigint\and`](../../docs/core_catalog/bindings/number.lm2#L2096)
 
   two complement and
 
   **Call shape [`mp_and`](../../docs/core_catalog/bindings/number.lm2#L2096):**
 
   ```lm2
-  number\bigint\libtommath\and(input_a input_b input_c)
+  number.bigint\libtommath\and(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_and.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_and.c&lang=en#line-7)
@@ -3630,14 +3630,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887)
+- [`number.bigint\cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887)
 
   Counts the number of lsbs which are zero before the first zero bit
 
   **Call shape [`mp_cnt_lsb`](../../docs/core_catalog/bindings/number.lm2#L2887):**
 
   ```lm2
-  number\bigint\libtommath\cnt_lsb(input_a)
+  number.bigint\libtommath\cnt_lsb(input_a)
   ```
 
   **C implementation:** [bn_mp_cnt_lsb.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_cnt_lsb.c&lang=en#line-11)
@@ -3650,14 +3650,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2309)
+- [`number.bigint\complement`](../../docs/core_catalog/bindings/number.lm2#L2309)
 
   b = ~a (bitwise not, two complement)
 
   **Call shape [`mp_complement`](../../docs/core_catalog/bindings/number.lm2#L2309):**
 
   ```lm2
-  number\bigint\libtommath\complement(input_a input_b)
+  number.bigint\libtommath\complement(input_a input_b)
   ```
 
   <details>
@@ -3677,14 +3677,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893)
+- [`number.bigint\count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893)
 
   ---> radix conversion <---
 
   **Call shape [`mp_count_bits`](../../docs/core_catalog/bindings/number.lm2#L2893):**
 
   ```lm2
-  number\bigint\libtommath\count_bits(input_a)
+  number.bigint\libtommath\count_bits(input_a)
   ```
 
   <details>
@@ -3704,14 +3704,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149)
+- [`number.bigint\mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149)
 
   Returns the number of significant bits in `z`.
 
   **Call shape [`mp_int_count_bits`](../../docs/core_catalog/bindings/number.lm2#L1149):**
 
   ```lm2
-  number\bigint\imath\mp_int_count_bits(input_z)
+  number.bigint\imath\mp_int_count_bits(input_z)
   ```
 
   <a id="worked-capi_4035b2b0b90684c3"></a>
@@ -3721,10 +3721,10 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ```lm2
   ReadMpIntCountBits:
-      z :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_size
+      z :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_size
       run:
-          return: number\bigint\imath\mp_int_count_bits(z)
+          return: number.bigint\imath\mp_int_count_bits(z)
   ```
 
   Calling `run` yields a `mp_size` value that another method of the same input type can receive.
@@ -3739,14 +3739,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2502)
+- [`number.bigint\lshd`](../../docs/core_catalog/bindings/number.lm2#L2502)
 
   left shift by "b" digits
 
   **Call shape [`mp_lshd`](../../docs/core_catalog/bindings/number.lm2#L2502):**
 
   ```lm2
-  number\bigint\libtommath\lshd(input_a input_b)
+  number.bigint\libtommath\lshd(input_a input_b)
   ```
 
   <details>
@@ -3766,14 +3766,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2144)
+- [`number.bigint\or`](../../docs/core_catalog/bindings/number.lm2#L2144)
 
   two complement or
 
   **Call shape [`mp_or`](../../docs/core_catalog/bindings/number.lm2#L2144):**
 
   ```lm2
-  number\bigint\libtommath\or(input_a input_b input_c)
+  number.bigint\libtommath\or(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_or.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_or.c&lang=en#line-7)
@@ -3786,14 +3786,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2521)
+- [`number.bigint\rshd`](../../docs/core_catalog/bindings/number.lm2#L2521)
 
   right shift by "b" digits
 
   **Call shape [`mp_rshd`](../../docs/core_catalog/bindings/number.lm2#L2521):**
 
   ```lm2
-  number\bigint\libtommath\rshd(input_a input_b)
+  number.bigint\libtommath\rshd(input_a input_b)
   ```
 
   <details>
@@ -3813,7 +3813,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
+- [`number.bigint\tc_and`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_2b330026a0a322c8)
 
   c = a AND b (two complement)
 
@@ -3829,7 +3829,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
+- [`number.bigint\tc_or`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_9b41d7077a18fb99)
 
   c = a OR b (two complement)
 
@@ -3845,7 +3845,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
+- [`number.bigint\tc_xor`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_daec448a93946ab0)
 
   c = a XOR b (two complement)
 
@@ -3861,14 +3861,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2168)
+- [`number.bigint\xor`](../../docs/core_catalog/bindings/number.lm2#L2168)
 
   two complement xor
 
   **Call shape [`mp_xor`](../../docs/core_catalog/bindings/number.lm2#L2168):**
 
   ```lm2
-  number\bigint\libtommath\xor(input_a input_b input_c)
+  number.bigint\libtommath\xor(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_xor.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_xor.c&lang=en#line-7)
@@ -3886,14 +3886,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
 **Arguments:** `ndigits` — Machine-digit count specifying the default storage capacity for newly created imath numbers.
 
-- [`number\bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424)
+- [`number.bigint\mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424)
 
   Sets the default number of digits allocated to an `mp_int` constructed by `mp_int_init_size()` with `prec == 0`. Allocations are rounded up to multiples of this value. `MP_DEFAULT_PREC` is the default value. Requires `ndigits > 0`.
 
   **Call shape [`mp_int_default_precision`](../../docs/core_catalog/bindings/number.lm2#L1424):**
 
   ```lm2
-  number\bigint\imath\mp_int_default_precision(input_ndigits)
+  number.bigint\imath\mp_int_default_precision(input_ndigits)
   ```
 
   <a id="worked-capi_c4a5d88c5d657b33"></a>
@@ -3903,7 +3903,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ```lm2
   if: hasItem
-      number\bigint\imath\mp_int_default_precision(ndigits)
+      number.bigint\imath\mp_int_default_precision(ndigits)
       calls += 1
   ```
 
@@ -3928,14 +3928,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 | `c`, `ret` | Result destination. |
 | `fast` | Selects the accelerated algorithm in the form accepting this parameter. |
 
-- [`number\bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510)
+- [`number.bigint\op_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510)
 
   computes a = 2**b
 
   **Call shape [`mp_2expt`](../../docs/core_catalog/bindings/number.lm2#L2510):**
 
   ```lm2
-  number\bigint\libtommath\op_2expt(input_a input_b)
+  number.bigint\libtommath\op_2expt(input_a input_b)
   ```
 
   <details>
@@ -3970,13 +3970,13 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
   HundredBitInteger:
       return: int
       run:
-          value :number\bigint\libtommath\mp_int
+          value :number.bigint\libtommath\mp_int
           text :[32]char
-          Standard\assert(number\bigint\init(@value) = LibTomMathNative\okay())
-          Standard\assert(number\bigint\op_2expt(@value 100) = LibTomMathNative\okay())
-          Standard\assert(number\bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\init(@value) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\op_2expt(@value 100) = LibTomMathNative\okay())
+          Standard\assert(number.bigint\to_radix(@value @text[0] 32 0 10) = LibTomMathNative\okay())
           Standard\assert(Standard\strcmp(@text[0] "1267650600228229401496703205376") = 0)
-          number\bigint\clear(@value)
+          number.bigint\clear(@value)
           Standard\puts("2^100 = 1267650600228229401496703205376")
           return: 0
   ```
@@ -3985,7 +3985,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_hundred_bit_integer.lm3&lang=en&ref=main#line-1)
 
-- [`number\bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
+- [`number.bigint\expt_d`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e51991dbf753d87d)
 
   **Call form `mp_expt_d`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -3999,7 +3999,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
+- [`number.bigint\expt_d_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_faa180432200c00b)
 
   **Call form `mp_expt_d_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4013,14 +4013,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848)
+- [`number.bigint\expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848)
 
   c = a**b
 
   **Call shape [`mp_expt_n`](../../docs/core_catalog/bindings/number.lm2#L1848):**
 
   ```lm2
-  number\bigint\libtommath\expt_n(input_a input_b input_c)
+  number.bigint\libtommath\expt_n(input_a input_b input_c)
   ```
 
   <details>
@@ -4040,7 +4040,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
+- [`number.bigint\expt_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_e96d4cc438076720)
 
   **Call form `mp_expt_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4054,14 +4054,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215)
+- [`number.bigint\mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
   **Call shape [`mp_int_expt`](../../docs/core_catalog/bindings/number.lm2#L215):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:865](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-865)
@@ -4074,14 +4074,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883)
+- [`number.bigint\mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE`) if `b < 0`.
 
   **Call shape [`mp_int_expt_full`](../../docs/core_catalog/bindings/number.lm2#L883):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_full(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt_full(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-913)
@@ -4094,14 +4094,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777)
+- [`number.bigint\mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
   **Call shape [`mp_int_expt_value`](../../docs/core_catalog/bindings/number.lm2#L777):**
 
   ```lm2
-  number\bigint\imath\mp_int_expt_value(input_a input_b input_c)
+  number.bigint\imath\mp_int_expt_value(input_a input_b input_c)
   ```
 
   **C implementation:** [imath.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-889)
@@ -4114,14 +4114,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226)
+- [`number.bigint\mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226)
 
   Sets `c` to the greatest integer not less than the `b`th root of `a`, using Newton's root-finding algorithm. It returns `MP_UNDEF` if `a < 0` and `b` is even.
 
   **Call shape [`mp_int_root`](../../docs/core_catalog/bindings/number.lm2#L226):**
 
   ```lm2
-  number\bigint\imath\mp_int_root(input_a input_b input_c)
+  number.bigint\imath\mp_int_root(input_a input_b input_c)
   ```
 
   <details>
@@ -4143,14 +4143,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034)
+- [`number.bigint\mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034)
 
   Sets `c` to the greatest integer not less than the square root of `a`. This is a special case of `mp_int_root()`.
 
   **Call shape [`mp_int_sqrt`](../../docs/core_catalog/bindings/number.lm2#L1034):**
 
   ```lm2
-  number\bigint\imath\mp_int_sqrt(input_a input_c)
+  number.bigint\imath\mp_int_sqrt(input_a input_c)
   ```
 
   <a id="worked-capi_329d8178587c8d73"></a>
@@ -4160,11 +4160,11 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   ```lm2
   ReadMpIntSqrt:
-      a :number\bigint\imath\mp_int
-      c :number\bigint\imath\mp_int
-      return: number\bigint\imath\mp_result
+      a :number.bigint\imath\mp_int
+      c :number.bigint\imath\mp_int
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_int_sqrt(a c)
+          return: number.bigint\imath\mp_int_sqrt(a c)
   ```
 
   Calling `run` yields a `mp_result` value that another method of the same input type can receive.
@@ -4179,14 +4179,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1801)
+- [`number.bigint\log_n`](../../docs/core_catalog/bindings/number.lm2#L1801)
 
   Integer logarithm to integer base
 
   **Call shape [`mp_log_n`](../../docs/core_catalog/bindings/number.lm2#L1801):**
 
   ```lm2
-  number\bigint\libtommath\log_n(input_a input_base input_c)
+  number.bigint\libtommath\log_n(input_a input_base input_c)
   ```
 
   **C implementation:** [bn_mp_log_n.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_log_n.c&lang=en#line-6)
@@ -4199,7 +4199,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
+- [`number.bigint\log_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_77d4ecf2485fd4db)
 
   **Call form `mp_log_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4213,7 +4213,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
+- [`number.bigint\n_root`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d91ded948cc87e45)
 
   **Call form `mp_n_root`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4227,7 +4227,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
+- [`number.bigint\n_root_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c0e5e0c8808e062d)
 
   **Call form `mp_n_root_ex`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4241,14 +4241,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685)
+- [`number.bigint\mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685)
 
   Sets `c` to the value of `a` raised to the `b` power. It returns `MP_RANGE` if `b < 0`.
 
   **Call shape [`mp_rat_expt`](../../docs/core_catalog/bindings/number.lm2#L685):**
 
   ```lm2
-  number\bigint\imath\mp_rat_expt(input_a input_b input_c)
+  number.bigint\imath\mp_rat_expt(input_a input_b input_c)
   ```
 
   **C implementation:** [imrat.c:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-340)
@@ -4261,14 +4261,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1872)
+- [`number.bigint\root_n`](../../docs/core_catalog/bindings/number.lm2#L1872)
 
   finds one of the b'th root of a, such that |c|**b <= |a|
 
   **Call shape [`mp_root_n`](../../docs/core_catalog/bindings/number.lm2#L1872):**
 
   ```lm2
-  number\bigint\libtommath\root_n(input_a input_b input_c)
+  number.bigint\libtommath\root_n(input_a input_b input_c)
   ```
 
   <details>
@@ -4297,7 +4297,7 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
+- [`number.bigint\root_u32`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0b572148d32896ad)
 
   **Call form `mp_root_u32`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -4311,14 +4311,14 @@ Integer operations produce an integer or a quotient–remainder pair. Rational o
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368)
+- [`number.bigint\sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368)
 
   special sqrt algo
 
   **Call shape [`mp_sqrt`](../../docs/core_catalog/bindings/number.lm2#L2368):**
 
   ```lm2
-  number\bigint\libtommath\sqrt(input_arg input_ret)
+  number.bigint\libtommath\sqrt(input_arg input_ret)
   ```
 
   <details>
@@ -4354,14 +4354,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 | `t`, `size`, `flags` | Primality-test rounds, requested bit width and properties of a generated prime. |
 | `mu`, `rho` | Precomputed Barrett/Montgomery reduction coefficients. |
 
-- [`number\bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933)
+- [`number.bigint\dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933)
 
   returns 1 if a is a valid DR modulus
 
   **Call shape [`mp_dr_is_modulus`](../../docs/core_catalog/bindings/number.lm2#L2933):**
 
   ```lm2
-  number\bigint\libtommath\dr_is_modulus(input_a)
+  number.bigint\libtommath\dr_is_modulus(input_a)
   ```
 
   <details>
@@ -4381,14 +4381,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725)
+- [`number.bigint\dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725)
 
   reduces a modulo n using the Diminished Radix method
 
   **Call shape [`mp_dr_reduce`](../../docs/core_catalog/bindings/number.lm2#L2725):**
 
   ```lm2
-  number\bigint\libtommath\dr_reduce(input_x input_n input_k)
+  number.bigint\libtommath\dr_reduce(input_x input_n input_k)
   ```
 
   <details>
@@ -4420,14 +4420,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276)
+- [`number.bigint\dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276)
 
   sets the value of "d" required for mp_dr_reduce
 
   **Call shape [`mp_dr_setup`](../../docs/core_catalog/bindings/number.lm2#L2276):**
 
   ```lm2
-  number\bigint\libtommath\dr_setup(input_a input_d)
+  number.bigint\libtommath\dr_setup(input_a input_d)
   ```
 
   <details>
@@ -4447,14 +4447,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006)
+- [`number.bigint\exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006)
 
   Y = G**X (mod P)
 
   **Call shape [`mp_exptmod`](../../docs/core_catalog/bindings/number.lm2#L2006):**
 
   ```lm2
-  number\bigint\libtommath\exptmod(input_G input_X input_P input_Y)
+  number.bigint\libtommath\exptmod(input_G input_X input_P input_Y)
   ```
 
   <details>
@@ -4477,14 +4477,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212)
+- [`number.bigint\exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212)
 
   produces value such that U1*a + U2*b = U3
 
   **Call shape [`mp_exteuclid`](../../docs/core_catalog/bindings/number.lm2#L2212):**
 
   ```lm2
-  number\bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
+  number.bigint\libtommath\exteuclid(input_a input_b input_U1 input_U2 input_U3)
   ```
 
   <details>
@@ -4505,14 +4505,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2104)
+- [`number.bigint\gcd`](../../docs/core_catalog/bindings/number.lm2#L2104)
 
   c = (a, b)
 
   **Call shape [`mp_gcd`](../../docs/core_catalog/bindings/number.lm2#L2104):**
 
   ```lm2
-  number\bigint\libtommath\gcd(input_a input_b input_c)
+  number.bigint\libtommath\gcd(input_a input_b input_c)
   ```
 
   <details>
@@ -4532,14 +4532,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112)
+- [`number.bigint\mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112)
 
   Reports whether `a` is divisible by `v`.
 
   **Call shape [`mp_int_divisible_value`](../../docs/core_catalog/bindings/number.lm2#L112):**
 
   ```lm2
-  number\bigint\imath\mp_int_divisible_value(input_a input_v)
+  number.bigint\imath\mp_int_divisible_value(input_a input_v)
   ```
 
   <a id="worked-capi_931e35ff38e82c55"></a>
@@ -4549,7 +4549,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   ```lm2
   matches :int 0
-  flag :native_bool number\bigint\imath\mp_int_divisible_value(a v)
+  flag :native_bool number.bigint\imath\mp_int_divisible_value(a v)
   if: flag
       matches += 1
   ```
@@ -4566,14 +4566,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947)
+- [`number.bigint\mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947)
 
   Sets `c` to the greatest common divisor of `a` and `b`, and sets `x` and `y` to values satisfying Bezout's identity `gcd(a, b) = ax + by`.
 
   **Call shape [`mp_int_egcd`](../../docs/core_catalog/bindings/number.lm2#L947):**
 
   ```lm2
-  number\bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
+  number.bigint\imath\mp_int_egcd(input_a input_b input_c input_x input_y)
   ```
 
   <details>
@@ -4598,14 +4598,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965)
+- [`number.bigint\mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965)
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
   **Call shape [`mp_int_exptmod`](../../docs/core_catalog/bindings/number.lm2#L965):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
+  number.bigint\imath\mp_int_exptmod(input_a input_b input_m input_c)
   ```
 
   **C implementation:** [imath.c:1001](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1001)
@@ -4618,14 +4618,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762)
+- [`number.bigint\mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762)
 
   Sets `c` to the value of `value` raised to the `b` power, modulo `m`. It returns `MP_RANGE` if `b < 0` or `MP_UNDEF` if `m == 0`.
 
   **Call shape [`mp_int_exptmod_bvalue`](../../docs/core_catalog/bindings/number.lm2#L762):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
+  number.bigint\imath\mp_int_exptmod_bvalue(input_value input_b input_m input_c)
   ```
 
   **C implementation:** [imath.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1039)
@@ -4638,14 +4638,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266)
+- [`number.bigint\mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266)
 
   Sets `c` to the value of `a` raised to the `value` power, modulo `m`. It returns `MP_RANGE` if `value < 0` or `MP_UNDEF` if `m == 0`.
 
   **Call shape [`mp_int_exptmod_evalue`](../../docs/core_catalog/bindings/number.lm2#L266):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
+  number.bigint\imath\mp_int_exptmod_evalue(input_a input_value input_m input_c)
   ```
 
   **C implementation:** [imath.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1030)
@@ -4658,14 +4658,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834)
+- [`number.bigint\mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834)
 
   Sets `c` to the value of `a` raised to the `b` power, reduced modulo `m`, given a precomputed reduction constant `mu` defined for Barrett's modular reduction algorithm.
 
   **Call shape [`mp_int_exptmod_known`](../../docs/core_catalog/bindings/number.lm2#L834):**
 
   ```lm2
-  number\bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
+  number.bigint\imath\mp_int_exptmod_known(input_a input_b input_m input_mu input_c)
   ```
 
   <details>
@@ -4685,14 +4685,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894)
+- [`number.bigint\mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894)
 
   Sets `c` to the greatest common divisor of `a` and `b`.
 
   **Call shape [`mp_int_gcd`](../../docs/core_catalog/bindings/number.lm2#L894):**
 
   ```lm2
-  number\bigint\imath\mp_int_gcd(input_a input_b input_c)
+  number.bigint\imath\mp_int_gcd(input_a input_b input_c)
   ```
 
   <details>
@@ -4715,14 +4715,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062)
+- [`number.bigint\mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062)
 
   Sets `c` to the multiplicative inverse of `a` modulo `m`, if it exists. The least non-negative representative of the congruence class is computed.
 
   **Call shape [`mp_int_invmod`](../../docs/core_catalog/bindings/number.lm2#L1062):**
 
   ```lm2
-  number\bigint\imath\mp_int_invmod(input_a input_m input_c)
+  number.bigint\imath\mp_int_invmod(input_a input_m input_c)
   ```
 
   <details>
@@ -4743,14 +4743,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905)
+- [`number.bigint\mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905)
 
   Sets `c` to the least common multiple of `a` and `b`.
 
   **Call shape [`mp_int_lcm`](../../docs/core_catalog/bindings/number.lm2#L905):**
 
   ```lm2
-  number\bigint\imath\mp_int_lcm(input_a input_b input_c)
+  number.bigint\imath\mp_int_lcm(input_a input_b input_c)
   ```
 
   <details>
@@ -4771,14 +4771,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088)
+- [`number.bigint\mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088)
 
   Sets `c` to the reduction constant for Barrett reduction by modulus `m`. Requires that `c` and `m` point to distinct locations.
 
   **Call shape [`mp_int_redux_const`](../../docs/core_catalog/bindings/number.lm2#L1088):**
 
   ```lm2
-  number\bigint\imath\mp_int_redux_const(input_m input_c)
+  number.bigint\imath\mp_int_redux_const(input_m input_c)
   ```
 
   **C implementation:** [imath.c:1076](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-1076)
@@ -4791,14 +4791,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2112)
+- [`number.bigint\invmod`](../../docs/core_catalog/bindings/number.lm2#L2112)
 
   c = 1/a (mod b)
 
   **Call shape [`mp_invmod`](../../docs/core_catalog/bindings/number.lm2#L2112):**
 
   ```lm2
-  number\bigint\libtommath\invmod(input_a input_b input_c)
+  number.bigint\libtommath\invmod(input_a input_b input_c)
   ```
 
   <details>
@@ -4818,7 +4818,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
+- [`number.bigint\jacobi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_07e0ef36e514c2ef)
 
   computes the jacobi c = (a | n) (or Legendre if b is prime)
 
@@ -4834,14 +4834,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052)
+- [`number.bigint\kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052)
 
   computes the Kronecker symbol c = (a | p) (like jacobi() but with {a,p} in Z
 
   **Call shape [`mp_kronecker`](../../docs/core_catalog/bindings/number.lm2#L2052):**
 
   ```lm2
-  number\bigint\libtommath\kronecker(input_a input_p input_c)
+  number.bigint\libtommath\kronecker(input_a input_p input_c)
   ```
 
   <details>
@@ -4871,14 +4871,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2120)
+- [`number.bigint\lcm`](../../docs/core_catalog/bindings/number.lm2#L2120)
 
   c = [a, b] or (a*b)/(a, b)
 
   **Call shape [`mp_lcm`](../../docs/core_catalog/bindings/number.lm2#L2120):**
 
   ```lm2
-  number\bigint\libtommath\lcm(input_a input_b input_c)
+  number.bigint\libtommath\lcm(input_a input_b input_c)
   ```
 
   <details>
@@ -4898,14 +4898,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675)
+- [`number.bigint\montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675)
 
   computes a = B**n mod b without division or multiplication useful for normalizing numbers in a Montgomery system.
 
   **Call shape [`mp_montgomery_calc_normalization`](../../docs/core_catalog/bindings/number.lm2#L2675):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_calc_normalization(input_a input_b)
+  number.bigint\libtommath\montgomery_calc_normalization(input_a input_b)
   ```
 
   <details>
@@ -4928,14 +4928,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711)
+- [`number.bigint\montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711)
 
   computes x/R == x (mod N) via Montgomery Reduction
 
   **Call shape [`mp_montgomery_reduce`](../../docs/core_catalog/bindings/number.lm2#L2711):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
+  number.bigint\libtommath\montgomery_reduce(input_x input_n input_rho)
   ```
 
   <details>
@@ -4955,14 +4955,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289)
+- [`number.bigint\montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289)
 
   setups the montgomery reduction
 
   **Call shape [`mp_montgomery_setup`](../../docs/core_catalog/bindings/number.lm2#L2289):**
 
   ```lm2
-  number\bigint\libtommath\montgomery_setup(input_n input_rho)
+  number.bigint\libtommath\montgomery_setup(input_n input_rho)
   ```
 
   <details>
@@ -4982,14 +4982,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066)
+- [`number.bigint\prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066)
 
   performs one Fermat test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
   **Call shape [`mp_prime_fermat`](../../docs/core_catalog/bindings/number.lm2#L2066):**
 
   ```lm2
-  number\bigint\libtommath\prime_fermat(input_a input_b input_result)
+  number.bigint\libtommath\prime_fermat(input_a input_b input_result)
   ```
 
   <details>
@@ -5015,14 +5015,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226)
+- [`number.bigint\prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226)
 
   performs one Frobenius test of "a" as described by Paul Underwood. Sets result to 0 if composite or 1 if probable prime
 
   **Call shape [`mp_prime_frobenius_underwood`](../../docs/core_catalog/bindings/number.lm2#L2226):**
 
   ```lm2
-  number\bigint\libtommath\prime_frobenius_underwood(input_N input_result)
+  number.bigint\libtommath\prime_frobenius_underwood(input_N input_result)
   ```
 
   <details>
@@ -5048,7 +5048,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
+- [`number.bigint\prime_is_divisible`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_3643562065c28013)
 
   result=1 if a is divisible by one of the first PRIME_SIZE primes
 
@@ -5064,14 +5064,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832)
+- [`number.bigint\prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832)
 
   performs t random rounds of Miller-Rabin on "a" additional to bases 2 and 3. Also performs an initial sieve of trial division. Determines if "a" is prime with probability of error no more than (1/4)**t. Both a strong Lucas-Selfridge to complete the BPSW test and a separate Frobenius test are available at compile time. With t<0 a deterministic test is run for primes up to 318665857834031151167461. With t<13 (abs(t)-13) additional tests with sequential small primes are run starting at 43. Is Fips 186.4 compliant if called with t as computed by mp_prime_rabin_miller_trials();
 
   **Call shape [`mp_prime_is_prime`](../../docs/core_catalog/bindings/number.lm2#L1832):**
 
   ```lm2
-  number\bigint\libtommath\prime_is_prime(input_a input_t input_result)
+  number.bigint\libtommath\prime_is_prime(input_a input_t input_result)
   ```
 
   <details>
@@ -5091,14 +5091,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074)
+- [`number.bigint\prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074)
 
   performs one Miller-Rabin test of "a" using base "b". Sets result to 0 if composite or 1 if probable prime
 
   **Call shape [`mp_prime_miller_rabin`](../../docs/core_catalog/bindings/number.lm2#L2074):**
 
   ```lm2
-  number\bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
+  number.bigint\libtommath\prime_miller_rabin(input_a input_b input_result)
   ```
 
   <details>
@@ -5123,14 +5123,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579)
+- [`number.bigint\prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579)
 
   finds the next prime after the number "a" using "t" trials of Miller-Rabin.
 
   **Call shape [`mp_prime_next_prime`](../../docs/core_catalog/bindings/number.lm2#L2579):**
 
   ```lm2
-  number\bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
+  number.bigint\libtommath\prime_next_prime(input_a input_t input_bbs_style)
   ```
 
   <details>
@@ -5150,14 +5150,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747)
+- [`number.bigint\prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747)
 
   This gives [for a given bit size] the number of trials required such that Miller-Rabin gives a prob of failure lower than 2^-96
 
   **LMX example:**
 
   ```lm2
-  number\bigint\libtommath\prime_rabin_miller_trials(2048)
+  number.bigint\libtommath\prime_rabin_miller_trials(2048)
   ```
 
   Expected result — `6`.
@@ -5165,7 +5165,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
   **Call shape [`mp_prime_rabin_miller_trials`](../../docs/core_catalog/bindings/number.lm2#L1747):**
 
   ```lm2
-  number\bigint\libtommath\prime_rabin_miller_trials(input_size)
+  number.bigint\libtommath\prime_rabin_miller_trials(input_size)
   ```
 
   <details>
@@ -5185,12 +5185,12 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593)
+- [`number.bigint\prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593)
 
   **Call shape [`mp_prime_rand`](../../docs/core_catalog/bindings/number.lm2#L2593):**
 
   ```lm2
-  number\bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
+  number.bigint\libtommath\prime_rand(input_a input_t input_size input_flags)
   ```
 
   **C implementation:** [bn_mp_prime_rand.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_rand.c&lang=en#line-139)
@@ -5203,7 +5203,7 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
+- [`number.bigint\prime_random_ex`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_0363f1f66d54e477)
 
   makes a truly random prime of a given size (bits),
 
@@ -5234,14 +5234,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238)
+- [`number.bigint\prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238)
 
   performs one strong Lucas-Selfridge test of "a". Sets result to 0 if composite or 1 if probable prime
 
   **Call shape [`mp_prime_strong_lucas_selfridge`](../../docs/core_catalog/bindings/number.lm2#L2238):**
 
   ```lm2
-  number\bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
+  number.bigint\libtommath\prime_strong_lucas_selfridge(input_a input_result)
   ```
 
   **C implementation:** [bn_mp_prime_strong_lucas_selfridge.c:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_prime_strong_lucas_selfridge.c&lang=en#line-57)
@@ -5254,14 +5254,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2752)
+- [`number.bigint\reduce`](../../docs/core_catalog/bindings/number.lm2#L2752)
 
   Barrett Reduction, computes a (mod b) with a precomputed value c
 
   **Call shape [`mp_reduce`](../../docs/core_catalog/bindings/number.lm2#L2752):**
 
   ```lm2
-  number\bigint\libtommath\reduce(input_x input_m input_mu)
+  number.bigint\libtommath\reduce(input_x input_m input_mu)
   ```
 
   <details>
@@ -5286,14 +5286,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697)
+- [`number.bigint\reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697)
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
   **Call shape [`mp_reduce_2k`](../../docs/core_catalog/bindings/number.lm2#L2697):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k(input_a input_n input_d)
+  number.bigint\libtommath\reduce_2k(input_a input_n input_d)
   ```
 
   <details>
@@ -5313,14 +5313,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739)
+- [`number.bigint\reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739)
 
   reduces a modulo b where b is of the form 2**p - k [0 <= a]
 
   **Call shape [`mp_reduce_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2739):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_l(input_a input_n input_d)
+  number.bigint\libtommath\reduce_2k_l(input_a input_n input_d)
   ```
 
   <details>
@@ -5342,14 +5342,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264)
+- [`number.bigint\reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264)
 
   determines k value for 2k reduction
 
   **Call shape [`mp_reduce_2k_setup`](../../docs/core_catalog/bindings/number.lm2#L2264):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup(input_a input_d)
+  number.bigint\libtommath\reduce_2k_setup(input_a input_d)
   ```
 
   <details>
@@ -5369,14 +5369,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356)
+- [`number.bigint\reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356)
 
   determines k value for 2k reduction
 
   **Call shape [`mp_reduce_2k_setup_l`](../../docs/core_catalog/bindings/number.lm2#L2356):**
 
   ```lm2
-  number\bigint\libtommath\reduce_2k_setup_l(input_a input_d)
+  number.bigint\libtommath\reduce_2k_setup_l(input_a input_d)
   ```
 
   <details>
@@ -5396,14 +5396,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950)
+- [`number.bigint\reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950)
 
   returns true if a can be reduced with mp_reduce_2k
 
   **Call shape [`mp_reduce_is_2k`](../../docs/core_catalog/bindings/number.lm2#L2950):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k(input_a)
+  number.bigint\libtommath\reduce_is_2k(input_a)
   ```
 
   <details>
@@ -5423,14 +5423,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956)
+- [`number.bigint\reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956)
 
   returns true if a can be reduced with mp_reduce_2k_l
 
   **Call shape [`mp_reduce_is_2k_l`](../../docs/core_catalog/bindings/number.lm2#L2956):**
 
   ```lm2
-  number\bigint\libtommath\reduce_is_2k_l(input_a)
+  number.bigint\libtommath\reduce_is_2k_l(input_a)
   ```
 
   <details>
@@ -5450,14 +5450,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682)
+- [`number.bigint\reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682)
 
   used to setup the Barrett reduction for a given modulus b
 
   **Call shape [`mp_reduce_setup`](../../docs/core_catalog/bindings/number.lm2#L2682):**
 
   ```lm2
-  number\bigint\libtommath\reduce_setup(input_a input_b)
+  number.bigint\libtommath\reduce_setup(input_a input_b)
   ```
 
   <details>
@@ -5478,14 +5478,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152)
+- [`number.bigint\sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152)
 
   c = a * a (mod b)
 
   **Call shape [`mp_sqrmod`](../../docs/core_catalog/bindings/number.lm2#L2152):**
 
   ```lm2
-  number\bigint\libtommath\sqrmod(input_a input_b input_c)
+  number.bigint\libtommath\sqrmod(input_a input_b input_c)
   ```
 
   **C implementation:** [bn_mp_sqrmod.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_sqrmod.c&lang=en#line-7)
@@ -5498,14 +5498,14 @@ This section covers GCD, inverses and modular arithmetic, primality testing and 
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181)
+- [`number.bigint\sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181)
 
   special sqrt (mod prime)
 
   **Call shape [`mp_sqrtmod_prime`](../../docs/core_catalog/bindings/number.lm2#L2181):**
 
   ```lm2
-  number\bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
+  number.bigint\libtommath\sqrtmod_prime(input_n input_prime input_ret)
   ```
 
   <details>
@@ -5537,7 +5537,7 @@ PrimalityRounds:
     return: int
     run:
         bitCount :int 2048
-        return: number\bigint\libtommath\prime_rabin_miller_trials(bitCount)
+        return: number.bigint\libtommath\prime_rabin_miller_trials(bitCount)
 ```
 
 The result, 6, is a round count. A separate operation performs the primality test.
@@ -5553,14 +5553,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
 **Arguments:** `r` — Rational number reduced in place to canonical form.
 
-- [`number\bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358)
+- [`number.bigint\mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358)
 
   Reduces `r` in-place to lowest terms and canonical form.
 
   **Call shape [`mp_rat_reduce`](../../docs/core_catalog/bindings/number.lm2#L1358):**
 
   ```lm2
-  number\bigint\imath\mp_rat_reduce(input_r)
+  number.bigint\imath\mp_rat_reduce(input_r)
   ```
 
   <a id="worked-capi_6729cd18774009a5"></a>
@@ -5570,10 +5570,10 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   ```lm2
   ReadMpRatReduce:
-      r :number\bigint\imath\mp_rat
-      return: number\bigint\imath\mp_result
+      r :number.bigint\imath\mp_rat
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_rat_reduce(r)
+          return: number.bigint\imath\mp_rat_reduce(r)
   ```
 
   Calling `run` yields a `mp_result` value that another method of the same input type can receive.
@@ -5604,14 +5604,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 | `a`, `digits` | Random-integer destination and result size in machine digits. |
 | `r`, `source` | Random-data source object/function selected by the particular form. |
 
-- [`number\bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2471)
+- [`number.bigint\rand`](../../docs/core_catalog/bindings/number.lm2#L2471)
 
   makes a pseudo-random mp_int of a given size
 
   **Call shape [`mp_rand`](../../docs/core_catalog/bindings/number.lm2#L2471):**
 
   ```lm2
-  number\bigint\libtommath\rand(input_a input_digits)
+  number.bigint\libtommath\rand(input_a input_digits)
   ```
 
   **C implementation:** [bn_mp_rand.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_rand.c&lang=en#line-13)
@@ -5624,7 +5624,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
+- [`number.bigint\rand_digit`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_5b82b6295ee2ce15)
 
   makes a pseudo-random small int of a given size
 
@@ -5640,14 +5640,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866)
+- [`number.bigint\rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866)
 
   use custom random data source instead of source provided the platform
 
   **Call shape [`mp_rand_source`](../../docs/core_catalog/bindings/number.lm2#L2866):**
 
   ```lm2
-  number\bigint\libtommath\rand_source(input_source)
+  number.bigint\libtommath\rand_source(input_source)
   ```
 
   <a id="worked-capi_12ca1caf1f2a83a0"></a>
@@ -5657,7 +5657,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   ```lm2
   if: hasItem
-      number\bigint\libtommath\rand_source(source)
+      number.bigint\libtommath\rand_source(source)
       calls += 1
   ```
 
@@ -5687,12 +5687,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 | `size`, `prec` | Reserved capacity in machine digits, not decimal places. |
 | `value`, `uvalue` | Initial signed or unsigned small integer. |
 
-- [`number\bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798)
+- [`number.bigint\MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798)
 
   **Call shape [`MP_ALLOC`](../../docs/core_catalog/bindings/number.lm2#L798):**
 
   ```lm2
-  number\bigint\imath\MP_ALLOC(input_Z)
+  number.bigint\imath\MP_ALLOC(input_Z)
   ```
 
   **Implementation in header:** [imath.h:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-67) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
@@ -5705,12 +5705,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814)
+- [`number.bigint\MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814)
 
   **Call shape [`MP_DIGITS`](../../docs/core_catalog/bindings/number.lm2#L814):**
 
   ```lm2
-  number\bigint\imath\MP_DIGITS(input_Z)
+  number.bigint\imath\MP_DIGITS(input_Z)
   ```
 
   **Implementation in header:** [imath.h:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-66) · [LMX adapter: number.lm2:808](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-808)
@@ -5723,12 +5723,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804)
+- [`number.bigint\MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804)
 
   **Call shape [`MP_USED`](../../docs/core_catalog/bindings/number.lm2#L804):**
 
   ```lm2
-  number\bigint\imath\MP_USED(input_Z)
+  number.bigint\imath\MP_USED(input_Z)
   ```
 
   **Implementation in header:** [imath.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.h&lang=en#line-68) · [LMX adapter: number.lm2:792](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-792)
@@ -5741,14 +5741,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3062)
+- [`number.bigint\clear`](../../docs/core_catalog/bindings/number.lm2#L3062)
 
   free a bignum
 
   **Call shape [`mp_clear`](../../docs/core_catalog/bindings/number.lm2#L3062):**
 
   ```lm2
-  number\bigint\libtommath\clear(input_a)
+  number.bigint\libtommath\clear(input_a)
   ```
 
   <details>
@@ -5768,7 +5768,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
+- [`number.bigint\clear_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_b740e224d8a03aea)
 
   clear a null terminated series of arguments
 
@@ -5784,14 +5784,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2316)
+- [`number.bigint\copy`](../../docs/core_catalog/bindings/number.lm2#L2316)
 
   copy, b = a
 
   **Call shape [`mp_copy`](../../docs/core_catalog/bindings/number.lm2#L2316):**
 
   ```lm2
-  number\bigint\libtommath\copy(input_a input_b)
+  number.bigint\libtommath\copy(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_copy.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_copy.c&lang=en#line-7)
@@ -5804,14 +5804,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3078)
+- [`number.bigint\exch`](../../docs/core_catalog/bindings/number.lm2#L3078)
 
   exchange two ints
 
   **Call shape [`mp_exch`](../../docs/core_catalog/bindings/number.lm2#L3078):**
 
   ```lm2
-  number\bigint\libtommath\exch(input_a input_b)
+  number.bigint\libtommath\exch(input_a input_b)
   ```
 
   <details>
@@ -5832,14 +5832,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2483)
+- [`number.bigint\grow`](../../docs/core_catalog/bindings/number.lm2#L2483)
 
   grow an int to a given size
 
   **Call shape [`mp_grow`](../../docs/core_catalog/bindings/number.lm2#L2483):**
 
   ```lm2
-  number\bigint\libtommath\grow(input_a input_size)
+  number.bigint\libtommath\grow(input_a input_size)
   ```
 
   <details>
@@ -5859,14 +5859,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3041)
+- [`number.bigint\init`](../../docs/core_catalog/bindings/number.lm2#L3041)
 
   init a bignum
 
   **Call shape [`mp_init`](../../docs/core_catalog/bindings/number.lm2#L3041):**
 
   ```lm2
-  number\bigint\libtommath\init(input_a)
+  number.bigint\libtommath\init(input_a)
   ```
 
   <details>
@@ -5886,14 +5886,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667)
+- [`number.bigint\init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667)
 
   inits and copies, a = b
 
   **Call shape [`mp_init_copy`](../../docs/core_catalog/bindings/number.lm2#L2667):**
 
   ```lm2
-  number\bigint\libtommath\init_copy(input_a input_b)
+  number.bigint\libtommath\init_copy(input_a input_b)
   ```
 
   <details>
@@ -5913,12 +5913,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533)
+- [`number.bigint\init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533)
 
   **Call shape [`mp_init_i32`](../../docs/core_catalog/bindings/number.lm2#L2533):**
 
   ```lm2
-  number\bigint\libtommath\init_i32(input_a input_b)
+  number.bigint\libtommath\init_i32(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_i32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2526)
@@ -5931,12 +5931,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555)
+- [`number.bigint\init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555)
 
   **Call shape [`mp_init_i64`](../../docs/core_catalog/bindings/number.lm2#L2555):**
 
   ```lm2
-  number\bigint\libtommath\init_i64(input_a input_b)
+  number.bigint\libtommath\init_i64(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_i64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_i64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2548](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2548)
@@ -5949,12 +5949,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2620)
+- [`number.bigint\init_l`](../../docs/core_catalog/bindings/number.lm2#L2620)
 
   **Call shape [`mp_init_l`](../../docs/core_catalog/bindings/number.lm2#L2620):**
 
   ```lm2
-  number\bigint\libtommath\init_l(input_a input_b)
+  number.bigint\libtommath\init_l(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_l.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_l.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2613](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2613)
@@ -5967,7 +5967,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
+- [`number.bigint\init_ll`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_599af3be7720a827)
 
   **Call form `mp_init_ll`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -5981,7 +5981,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
+- [`number.bigint\init_multi`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_d55bf0188cd67d83)
 
   init a null terminated series of arguments
 
@@ -5997,14 +5997,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2643)
+- [`number.bigint\init_set`](../../docs/core_catalog/bindings/number.lm2#L2643)
 
   initialize and set a digit
 
   **Call shape [`mp_init_set`](../../docs/core_catalog/bindings/number.lm2#L2643):**
 
   ```lm2
-  number\bigint\libtommath\init_set(input_a input_b)
+  number.bigint\libtommath\init_set(input_a input_b)
   ```
 
   **C implementation:** [bn_mp_init_set.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_set.c&lang=en#line-7)
@@ -6017,7 +6017,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
+- [`number.bigint\init_set_int`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_31a7332a96b2a366)
 
   **Call form `mp_init_set_int`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -6031,14 +6031,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2490)
+- [`number.bigint\init_size`](../../docs/core_catalog/bindings/number.lm2#L2490)
 
   init to a given number of digits
 
   **Call shape [`mp_init_size`](../../docs/core_catalog/bindings/number.lm2#L2490):**
 
   ```lm2
-  number\bigint\libtommath\init_size(input_a input_size)
+  number.bigint\libtommath\init_size(input_a input_size)
   ```
 
   <details>
@@ -6058,12 +6058,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787)
+- [`number.bigint\init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787)
 
   **Call shape [`mp_init_u32`](../../docs/core_catalog/bindings/number.lm2#L2787):**
 
   ```lm2
-  number\bigint\libtommath\init_u32(input_a input_b)
+  number.bigint\libtommath\init_u32(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_u32.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u32.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2780](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2780)
@@ -6076,12 +6076,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810)
+- [`number.bigint\init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810)
 
   **Call shape [`mp_init_u64`](../../docs/core_catalog/bindings/number.lm2#L2810):**
 
   ```lm2
-  number\bigint\libtommath\init_u64(input_a input_b)
+  number.bigint\libtommath\init_u64(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_u64.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_u64.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2803](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2803)
@@ -6094,12 +6094,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833)
+- [`number.bigint\init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833)
 
   **Call shape [`mp_init_ul`](../../docs/core_catalog/bindings/number.lm2#L2833):**
 
   ```lm2
-  number\bigint\libtommath\init_ul(input_a input_b)
+  number.bigint\libtommath\init_ul(input_a input_b)
   ```
 
   **Macro-generated implementation:** [bn_mp_init_ul.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_init_ul.c&lang=en#line-6) · [macro body: tommath_private.h:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Ftommath_private.h&lang=en#line-278) · [LMX adapter: number.lm2:2826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-2826)
@@ -6112,7 +6112,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
+- [`number.bigint\init_ull`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_c355d766de326d31)
 
   **Call form `mp_init_ull`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -6126,14 +6126,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442)
+- [`number.bigint\mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442)
 
   Allocates a fresh zero-valued `mpz_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
   **Call shape [`mp_int_alloc`](../../docs/core_catalog/bindings/number.lm2#L1442):**
 
   ```lm2
-  number\bigint\imath\mp_int_alloc()
+  number.bigint\imath\mp_int_alloc()
   ```
 
   **C implementation:** [imath.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-338)
@@ -6146,14 +6146,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184)
+- [`number.bigint\mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184)
 
   Releases the storage used by `z`.
 
   **Call shape [`mp_int_clear`](../../docs/core_catalog/bindings/number.lm2#L1184):**
 
   ```lm2
-  number\bigint\imath\mp_int_clear(input_z)
+  number.bigint\imath\mp_int_clear(input_z)
   ```
 
   **C implementation:** [imath.c:419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-419)
@@ -6166,14 +6166,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006)
+- [`number.bigint\mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006)
 
   Replaces the value of `c` with a copy of the value of `a`. No new memory is allocated unless `a` has more significant digits than `c` has allocated.
 
   **Call shape [`mp_int_copy`](../../docs/core_catalog/bindings/number.lm2#L1006):**
 
   ```lm2
-  number\bigint\imath\mp_int_copy(input_a input_c)
+  number.bigint\imath\mp_int_copy(input_a input_c)
   ```
 
   **C implementation:** [imath.c:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-436)
@@ -6186,14 +6186,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192)
+- [`number.bigint\mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192)
 
   Releases the storage used by `z` and also `z` itself. This should only be used for `z` allocated by `mp_int_alloc()`.
 
   **Call shape [`mp_int_free`](../../docs/core_catalog/bindings/number.lm2#L1192):**
 
   ```lm2
-  number\bigint\imath\mp_int_free(input_z)
+  number.bigint\imath\mp_int_free(input_z)
   ```
 
   **C implementation:** [imath.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-429)
@@ -6206,14 +6206,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131)
+- [`number.bigint\mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131)
 
   Initializes `z` with 1-digit precision and sets it to zero. This function cannot fail unless `z == NULL`.
 
   **Call shape [`mp_int_init`](../../docs/core_catalog/bindings/number.lm2#L1131):**
 
   ```lm2
-  number\bigint\imath\mp_int_init(input_z)
+  number.bigint\imath\mp_int_init(input_z)
   ```
 
   **C implementation:** [imath.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-326)
@@ -6226,14 +6226,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102)
+- [`number.bigint\mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102)
 
   Initializes `z` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
   **Call shape [`mp_int_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1102):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_copy(input_z input_old)
+  number.bigint\imath\mp_int_init_copy(input_z input_old)
   ```
 
   **C implementation:** [imath.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-368)
@@ -6246,14 +6246,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27)
+- [`number.bigint\mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27)
 
   Initializes `z` with at least `prec` digits of storage, and sets it to zero. If `prec` is zero, the default precision is used. In either case the size is rounded up to the nearest multiple of the word size.
 
   **Call shape [`mp_int_init_size`](../../docs/core_catalog/bindings/number.lm2#L27):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_size(input_z input_prec)
+  number.bigint\imath\mp_int_init_size(input_z input_prec)
   ```
 
   **C implementation:** [imath.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-346)
@@ -6266,14 +6266,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329)
+- [`number.bigint\mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329)
 
   Initializes `z` to the specified unsigned `value` at default precision.
 
   **Call shape [`mp_int_init_uvalue`](../../docs/core_catalog/bindings/number.lm2#L329):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
+  number.bigint\imath\mp_int_init_uvalue(input_z input_uvalue)
   ```
 
   **C implementation:** [imath.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-395)
@@ -6286,14 +6286,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125)
+- [`number.bigint\mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125)
 
   Initializes `z` to the specified signed `value` at default precision.
 
   **Call shape [`mp_int_init_value`](../../docs/core_catalog/bindings/number.lm2#L125):**
 
   ```lm2
-  number\bigint\imath\mp_int_init_value(input_z input_value)
+  number.bigint\imath\mp_int_init_value(input_z input_value)
   ```
 
   **C implementation:** [imath.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-387)
@@ -6306,14 +6306,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046)
+- [`number.bigint\mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046)
 
   Swaps the values and storage between `a` and `c`.
 
   **Call shape [`mp_int_swap`](../../docs/core_catalog/bindings/number.lm2#L1046):**
 
   ```lm2
-  number\bigint\imath\mp_int_swap(input_a input_c)
+  number.bigint\imath\mp_int_swap(input_a input_c)
   ```
 
   **C implementation:** [imath.c:456](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimath.c&lang=en#line-456)
@@ -6326,14 +6326,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815)
+- [`number.bigint\radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815)
 
   returns size of ASCII representation
 
   **Call shape [`mp_radix_size`](../../docs/core_catalog/bindings/number.lm2#L1815):**
 
   ```lm2
-  number\bigint\libtommath\radix_size(input_a input_radix input_size)
+  number.bigint\libtommath\radix_size(input_a input_radix input_size)
   ```
 
   **C implementation:** [bn_mp_radix_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_radix_size.c&lang=en#line-7)
@@ -6346,14 +6346,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966)
+- [`number.bigint\sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966)
 
   get the size for an signed equivalent
 
   **Call shape [`mp_sbin_size`](../../docs/core_catalog/bindings/number.lm2#L2966):**
 
   ```lm2
-  number\bigint\libtommath\sbin_size(input_a)
+  number.bigint\libtommath\sbin_size(input_a)
   ```
 
   <a id="worked-capi_64f7b3ffed7be063"></a>
@@ -6362,7 +6362,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
   Compare the result of `sbin_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t number\bigint\libtommath\sbin_size(a)
+  measured :size_t number.bigint\libtommath\sbin_size(a)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -6378,14 +6378,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3047)
+- [`number.bigint\shrink`](../../docs/core_catalog/bindings/number.lm2#L3047)
 
   shrink ram required for a bignum
 
   **Call shape [`mp_shrink`](../../docs/core_catalog/bindings/number.lm2#L3047):**
 
   ```lm2
-  number\bigint\libtommath\shrink(input_a)
+  number.bigint\libtommath\shrink(input_a)
   ```
 
   <details>
@@ -6405,14 +6405,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972)
+- [`number.bigint\ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972)
 
   get the size for an unsigned equivalent
 
   **Call shape [`mp_ubin_size`](../../docs/core_catalog/bindings/number.lm2#L2972):**
 
   ```lm2
-  number\bigint\libtommath\ubin_size(input_a)
+  number.bigint\libtommath\ubin_size(input_a)
   ```
 
   **C implementation:** [bn_mp_ubin_size.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtommath%2Fbn_mp_ubin_size.c&lang=en#line-7)
@@ -6425,7 +6425,7 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
+- [`number.bigint\unsigned_bin_size`](../../docs/core_catalog/bindings/help/base_libtommath.md#method-capi_191d70292c07264e)
 
   **Call form `mp_unsigned_bin_size`:** the extracted source declaration is unresolved; result: compound C declarator needs source resolution
 
@@ -6447,14 +6447,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 | `r`, `a`, `c`, `old` | Rational number for memory management, copy source or two objects being swapped. |
 | `n_prec`, `d_prec` | Reserved machine-digit counts for numerator and denominator. |
 
-- [`number\bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452)
+- [`number.bigint\mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452)
 
   Allocates a fresh zero-valued `mpq_t` on the heap, returning NULL in case of error. The only possible error is out-of-memory.
 
   **Call shape [`mp_rat_alloc`](../../docs/core_catalog/bindings/number.lm2#L1452):**
 
   ```lm2
-  number\bigint\imath\mp_rat_alloc()
+  number.bigint\imath\mp_rat_alloc()
   ```
 
   **C implementation:** [imrat.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-61)
@@ -6467,14 +6467,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387)
+- [`number.bigint\mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387)
 
   Releases the storage used by `r`.
 
   **Call shape [`mp_rat_clear`](../../docs/core_catalog/bindings/number.lm2#L1387):**
 
   ```lm2
-  number\bigint\imath\mp_rat_clear(input_r)
+  number.bigint\imath\mp_rat_clear(input_r)
   ```
 
   **C implementation:** [imrat.c:154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-154)
@@ -6487,14 +6487,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290)
+- [`number.bigint\mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290)
 
   Sets `c` to a copy of the value of `a`. No new memory is allocated unless a term of `a` has more significant digits than the corresponding term of `c` has allocated.
 
   **Call shape [`mp_rat_copy`](../../docs/core_catalog/bindings/number.lm2#L1290):**
 
   ```lm2
-  number\bigint\imath\mp_rat_copy(input_a input_c)
+  number.bigint\imath\mp_rat_copy(input_a input_c)
   ```
 
   **C implementation:** [imrat.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-181)
@@ -6507,14 +6507,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394)
+- [`number.bigint\mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394)
 
   Releases the storage used by `r` and also `r` itself. This should only be used for `r` allocated by `mp_rat_alloc()`.
 
   **Call shape [`mp_rat_free`](../../docs/core_catalog/bindings/number.lm2#L1394):**
 
   ```lm2
-  number\bigint\imath\mp_rat_free(input_r)
+  number.bigint\imath\mp_rat_free(input_r)
   ```
 
   **C implementation:** [imrat.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-159)
@@ -6527,14 +6527,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352)
+- [`number.bigint\mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352)
 
   Initializes `r` with 1-digit precision and sets it to zero. This function cannot fail unless `r` is NULL.
 
   **Call shape [`mp_rat_init`](../../docs/core_catalog/bindings/number.lm2#L1352):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init(input_r)
+  number.bigint\imath\mp_rat_init(input_r)
   ```
 
   **C implementation:** [imrat.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-49)
@@ -6547,14 +6547,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316)
+- [`number.bigint\mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316)
 
   Initializes `r` to be a copy of an already-initialized value in `old`. The new copy does not share storage with the original.
 
   **Call shape [`mp_rat_init_copy`](../../docs/core_catalog/bindings/number.lm2#L1316):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_copy(input_r input_old)
+  number.bigint\imath\mp_rat_init_copy(input_r input_old)
   ```
 
   **C implementation:** [imrat.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fimath%2Fimrat.c&lang=en#line-90)
@@ -6567,14 +6567,14 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   [Explore: How large integers and modular arithmetic extend machine-word calculations](../read.html?doc=html/reading/big-integers.en.md&lang=en)
 
-- [`number\bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615)
+- [`number.bigint\mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615)
 
   Initializes `r` with at least `n_prec` digits of storage for the numerator and `d_prec` digits of storage for the denominator, and value zero.
 
   **Call shape [`mp_rat_init_size`](../../docs/core_catalog/bindings/number.lm2#L615):**
 
   ```lm2
-  number\bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
+  number.bigint\imath\mp_rat_init_size(input_r input_n_prec input_d_prec)
   ```
 
   <a id="worked-capi_99022c396b0b89b3"></a>
@@ -6584,12 +6584,12 @@ The result, 6, is a round count. A separate operation performs the primality tes
 
   ```lm2
   ReadMpRatInitSize:
-      r :number\bigint\imath\mp_rat
-      n_prec :number\bigint\imath\mp_size
-      d_prec :number\bigint\imath\mp_size
-      return: number\bigint\imath\mp_result
+      r :number.bigint\imath\mp_rat
+      n_prec :number.bigint\imath\mp_size
+      d_prec :number.bigint\imath\mp_size
+      return: number.bigint\imath\mp_result
       run:
-          return: number\bigint\imath\mp_rat_init_size(r n_prec d_prec)
+          return: number.bigint\imath\mp_rat_init_size(r n_prec d_prec)
   ```
 
   Calling `run` yields a `mp_result` value that another method of the same input type can receive.

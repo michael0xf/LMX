@@ -9,10 +9,10 @@ A tensor has height 2, width 3 and four channels. How many values do all its pix
 
 ```lm2
 ImageElements:
-    shape :@ml\nnom\nnom_3d_shape_t
+    shape :@ml.nnom\nnom_3d_shape_t
     return: size_t
     run:
-        return: ml\nnom\shape_size(shape)
+        return: ml.nnom\shape_size(shape)
 ```
 
 The product 2 × 3 × 4 gives 24 elements. Byte capacity also depends on the size of each value.
@@ -63,7 +63,7 @@ nnom_layer_t * Activation ( nnom_activation_t * act )
 **Call shape [`Activation`](../ml.lm2#L6143):**
 
 ```lm2
-ml\nnom\Activation(input_act)
+ml.nnom\Activation(input_act)
 ```
 
 **C implementation:** [nnom_activation.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-30)
@@ -93,7 +93,7 @@ nnom_layer_t * Add ( int16_t oshift )
 **Call shape [`Add`](../ml.lm2#L3997):**
 
 ```lm2
-ml\nnom\Add(input_oshift)
+ml.nnom\Add(input_oshift)
 ```
 
 **C implementation:** [nnom_matrix.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-54)
@@ -125,7 +125,7 @@ nnom_layer_t * AdvReLU ( float alpha , float max , float threshold )
 **Call shape [`AdvReLU`](../ml.lm2#L3958):**
 
 ```lm2
-ml\nnom\AdvReLU(input_alpha input_max input_threshold)
+ml.nnom\AdvReLU(input_alpha input_max input_threshold)
 ```
 
 **C implementation:** [nnom_activation.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-87)
@@ -157,7 +157,7 @@ nnom_layer_t * AvgPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 **Call shape [`AvgPool`](../ml.lm2#L4166):**
 
 ```lm2
-ml\nnom\AvgPool(input_k input_s input_pad_type)
+ml.nnom\AvgPool(input_k input_s input_pad_type)
 ```
 
 **C implementation:** [nnom_avgpool.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-52)
@@ -185,7 +185,7 @@ nnom_layer_t * BaseLayer ( void )
 **Call shape [`BaseLayer`](../ml.lm2#L5820):**
 
 ```lm2
-ml\nnom\BaseLayer()
+ml.nnom\BaseLayer()
 ```
 
 **C implementation:** [nnom_baselayer.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-32)
@@ -217,7 +217,7 @@ nnom_layer_t * Concat ( int8_t axis )
 **Call shape [`Concat`](../ml.lm2#L4057):**
 
 ```lm2
-ml\nnom\Concat(input_axis)
+ml.nnom\Concat(input_axis)
 ```
 
 <a id="worked-capi_cd38bc96115c1273"></a>
@@ -226,7 +226,7 @@ ml\nnom\Concat(input_axis)
 Save the address returned by `Concat` and check it before accessing the data.
 
 ```lm2
-address :@ml\nnom\nnom_layer_t ml\nnom\Concat(axis)
+address :@ml.nnom\nnom_layer_t ml.nnom\Concat(axis)
 hasAddress :int (address != 0)
 ```
 
@@ -267,7 +267,7 @@ nnom_layer_t * Conv2D ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shape_t s
 **Call shape [`Conv2D`](../ml.lm2#L5715):**
 
 ```lm2
-ml\nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
+ml.nnom\Conv2D(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 <details>
@@ -314,7 +314,7 @@ nnom_layer_t * Conv2DTrans ( uint32_t filters , nnom_3d_shape_t k , nnom_3d_shap
 **Call shape [`Conv2DTrans`](../ml.lm2#L5727):**
 
 ```lm2
-ml\nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
+ml.nnom\Conv2DTrans(input_filters input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 **C implementation:** [nnom_conv2d_trans.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-36)
@@ -346,7 +346,7 @@ nnom_layer_t * Cropping ( nnom_border_t pad )
 **Call shape [`Cropping`](../ml.lm2#L5796):**
 
 ```lm2
-ml\nnom\Cropping(input_pad)
+ml.nnom\Cropping(input_pad)
 ```
 
 **C implementation:** [nnom_cropping.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-31)
@@ -384,7 +384,7 @@ nnom_layer_t * DW_Conv2D ( uint32_t multiplier , nnom_3d_shape_t k , nnom_3d_sha
 **Call shape [`DW_Conv2D`](../ml.lm2#L5747):**
 
 ```lm2
-ml\nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
+ml.nnom\DW_Conv2D(input_multiplier input_k input_s input_d input_pad_type input_w input_b)
 ```
 
 **C implementation:** [nnom_dw_conv2d.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-40)
@@ -418,7 +418,7 @@ nnom_layer_t * Dense ( size_t output_unit , const nnom_weight_t * w , const nnom
 **Call shape [`Dense`](../ml.lm2#L5681):**
 
 ```lm2
-ml\nnom\Dense(input_output_unit input_w input_b)
+ml.nnom\Dense(input_output_unit input_w input_b)
 ```
 
 **C implementation:** [nnom_dense.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-72)
@@ -446,7 +446,7 @@ nnom_layer_t * Flatten ( void )
 **Call shape [`Flatten`](../ml.lm2#L5825):**
 
 ```lm2
-ml\nnom\Flatten()
+ml.nnom\Flatten()
 ```
 
 **C implementation:** [nnom_flatten.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-30)
@@ -474,7 +474,7 @@ nnom_layer_t * GlobalAvgPool ( void )
 **Call shape [`GlobalAvgPool`](../ml.lm2#L5830):**
 
 ```lm2
-ml\nnom\GlobalAvgPool()
+ml.nnom\GlobalAvgPool()
 ```
 
 **C implementation:** [nnom_global_pool.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-72)
@@ -502,7 +502,7 @@ nnom_layer_t * GlobalMaxPool ( void )
 **Call shape [`GlobalMaxPool`](../ml.lm2#L5835):**
 
 ```lm2
-ml\nnom\GlobalMaxPool()
+ml.nnom\GlobalMaxPool()
 ```
 
 **C implementation:** [nnom_global_pool.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-56)
@@ -530,7 +530,7 @@ nnom_layer_t * GlobalSumPool ( void )
 **Call shape [`GlobalSumPool`](../ml.lm2#L5840):**
 
 ```lm2
-ml\nnom\GlobalSumPool()
+ml.nnom\GlobalSumPool()
 ```
 
 **C implementation:** [nnom_global_pool.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-89)
@@ -563,7 +563,7 @@ nnom_layer_t * Input ( nnom_3d_shape_t input_shape , void * p_buf )
 **Call shape [`Input`](../ml.lm2#L4194):**
 
 ```lm2
-ml\nnom\Input(input_input_shape input_p_buf)
+ml.nnom\Input(input_input_shape input_p_buf)
 ```
 
 <details>
@@ -605,7 +605,7 @@ nnom_layer_t * Lambda ( nnom_status_t ( * run ) ( nnom_layer_t * ) , nnom_status
 **Call shape [`Lambda`](../ml.lm2#L4075):**
 
 ```lm2
-ml\nnom\Lambda(input_run input_build input_free input_parameters)
+ml.nnom\Lambda(input_run input_build input_free input_parameters)
 ```
 
 <details>
@@ -642,7 +642,7 @@ nnom_layer_t * LeakyReLU ( float alpha )
 **Call shape [`LeakyReLU`](../ml.lm2#L3976):**
 
 ```lm2
-ml\nnom\LeakyReLU(input_alpha)
+ml.nnom\LeakyReLU(input_alpha)
 ```
 
 **C implementation:** [nnom_activation.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-76)
@@ -676,7 +676,7 @@ nnom_layer_t * MaxPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 **Call shape [`MaxPool`](../ml.lm2#L4174):**
 
 ```lm2
-ml\nnom\MaxPool(input_k input_s input_pad_type)
+ml.nnom\MaxPool(input_k input_s input_pad_type)
 ```
 
 **C implementation:** [nnom_maxpool.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-50)
@@ -706,7 +706,7 @@ nnom_layer_t * Mult ( int16_t oshift )
 **Call shape [`Mult`](../ml.lm2#L4002):**
 
 ```lm2
-ml\nnom\Mult(input_oshift)
+ml.nnom\Mult(input_oshift)
 ```
 
 **C implementation:** [nnom_matrix.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-78)
@@ -737,7 +737,7 @@ nnom_layer_t * Output ( nnom_3d_shape_t output_shape , void * p_buf )
 **Call shape [`Output`](../ml.lm2#L4205):**
 
 ```lm2
-ml\nnom\Output(input_output_shape input_p_buf)
+ml.nnom\Output(input_output_shape input_p_buf)
 ```
 
 **C implementation:** [nnom_output.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-37)
@@ -765,7 +765,7 @@ nnom_layer_t * ReLU ( void )
 **Call shape [`ReLU`](../ml.lm2#L5845):**
 
 ```lm2
-ml\nnom\ReLU()
+ml.nnom\ReLU()
 ```
 
 **C implementation:** [nnom_activation.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-65)
@@ -795,7 +795,7 @@ nnom_layer_t * Sigmoid ( int32_t dec_bit )
 **Call shape [`Sigmoid`](../ml.lm2#L4041):**
 
 ```lm2
-ml\nnom\Sigmoid(input_dec_bit)
+ml.nnom\Sigmoid(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-98)
@@ -823,7 +823,7 @@ nnom_layer_t * Softmax ( void )
 **Call shape [`Softmax`](../ml.lm2#L5850):**
 
 ```lm2
-ml\nnom\Softmax()
+ml.nnom\Softmax()
 ```
 
 **C implementation:** [nnom_softmax.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-35)
@@ -853,7 +853,7 @@ nnom_layer_t * Sub ( int16_t oshift )
 **Call shape [`Sub`](../ml.lm2#L4007):**
 
 ```lm2
-ml\nnom\Sub(input_oshift)
+ml.nnom\Sub(input_oshift)
 ```
 
 **C implementation:** [nnom_matrix.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-66)
@@ -885,7 +885,7 @@ nnom_layer_t * SumPool ( nnom_3d_shape_t k , nnom_3d_shape_t s , nnom_padding_t 
 **Call shape [`SumPool`](../ml.lm2#L4181):**
 
 ```lm2
-ml\nnom\SumPool(input_k input_s input_pad_type)
+ml.nnom\SumPool(input_k input_s input_pad_type)
 ```
 
 **C implementation:** [nnom_sumpool.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-46)
@@ -915,7 +915,7 @@ nnom_layer_t * TanH ( int32_t dec_bit )
 **Call shape [`TanH`](../ml.lm2#L4046):**
 
 ```lm2
-ml\nnom\TanH(input_dec_bit)
+ml.nnom\TanH(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-109)
@@ -947,7 +947,7 @@ nnom_layer_t * UpSample ( nnom_3d_shape_t kernel )
 **Call shape [`UpSample`](../ml.lm2#L5785):**
 
 ```lm2
-ml\nnom\UpSample(input_kernel)
+ml.nnom\UpSample(input_kernel)
 ```
 
 <details>
@@ -986,7 +986,7 @@ nnom_layer_t * ZeroPadding ( nnom_border_t pad )
 **Call shape [`ZeroPadding`](../ml.lm2#L5802):**
 
 ```lm2
-ml\nnom\ZeroPadding(input_pad)
+ml.nnom\ZeroPadding(input_pad)
 ```
 
 **C implementation:** [nnom_zero_padding.c:31](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-31)
@@ -1018,7 +1018,7 @@ nnom_activation_t * act_adv_relu ( float negative_slope , float max , float thre
 **Call shape [`act_adv_relu`](../ml.lm2#L3987):**
 
 ```lm2
-ml\nnom\act_adv_relu(input_negative_slope input_max input_threshold)
+ml.nnom\act_adv_relu(input_negative_slope input_max input_threshold)
 ```
 
 **C implementation:** [nnom_activation.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-301)
@@ -1048,7 +1048,7 @@ void act_delete ( nnom_activation_t * act )
 **Call shape [`act_delete`](../ml.lm2#L6153):**
 
 ```lm2
-ml\nnom\act_delete(input_act)
+ml.nnom\act_delete(input_act)
 ```
 
 **C implementation:** [nnom_activation.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-119)
@@ -1081,7 +1081,7 @@ int32_t act_get_dec_bit ( nnom_activation_type_t type , int32_t dec_bit )
 **Call shape [`act_get_dec_bit`](../ml.lm2#L4239):**
 
 ```lm2
-ml\nnom\act_get_dec_bit(input_type input_dec_bit)
+ml.nnom\act_get_dec_bit(input_type input_dec_bit)
 ```
 
 <a id="worked-capi_3a6ee1d1e020d8f3"></a>
@@ -1090,7 +1090,7 @@ ml\nnom\act_get_dec_bit(input_type input_dec_bit)
 Compare the result of `act_get_dec_bit` with a reference value `expected` of the same type.
 
 ```lm2
-observed :int32_t ml\nnom\act_get_dec_bit(givenType dec_bit)
+observed :int32_t ml.nnom\act_get_dec_bit(givenType dec_bit)
 matches :int (observed = expected)
 ```
 
@@ -1130,7 +1130,7 @@ nnom_activation_t * act_hard_sigmoid ( int32_t dec_bit )
 **Call shape [`act_hard_sigmoid`](../ml.lm2#L4017):**
 
 ```lm2
-ml\nnom\act_hard_sigmoid(input_dec_bit)
+ml.nnom\act_hard_sigmoid(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-351)
@@ -1160,7 +1160,7 @@ nnom_activation_t * act_hard_tanh ( int32_t dec_bit )
 **Call shape [`act_hard_tanh`](../ml.lm2#L4022):**
 
 ```lm2
-ml\nnom\act_hard_tanh(input_dec_bit)
+ml.nnom\act_hard_tanh(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-339)
@@ -1190,7 +1190,7 @@ nnom_activation_t * act_leaky_relu ( float alpha )
 **Call shape [`act_leaky_relu`](../ml.lm2#L3967):**
 
 ```lm2
-ml\nnom\act_leaky_relu(input_alpha)
+ml.nnom\act_leaky_relu(input_alpha)
 ```
 
 **C implementation:** [nnom_activation.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-289)
@@ -1220,7 +1220,7 @@ nnom_activation_t * act_relu ( void )
 **Call shape [`act_relu`](../ml.lm2#L5812):**
 
 ```lm2
-ml\nnom\act_relu()
+ml.nnom\act_relu()
 ```
 
 **C implementation:** [nnom_activation.c:278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-278)
@@ -1250,7 +1250,7 @@ nnom_activation_t * act_sigmoid ( int32_t dec_bit )
 **Call shape [`act_sigmoid`](../ml.lm2#L4027):**
 
 ```lm2
-ml\nnom\act_sigmoid(input_dec_bit)
+ml.nnom\act_sigmoid(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-327)
@@ -1280,7 +1280,7 @@ nnom_activation_t * act_tanh ( int32_t dec_bit )
 **Call shape [`act_tanh`](../ml.lm2#L4032):**
 
 ```lm2
-ml\nnom\act_tanh(input_dec_bit)
+ml.nnom\act_tanh(input_dec_bit)
 ```
 
 **C implementation:** [nnom_activation.c:315](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-315)
@@ -1313,7 +1313,7 @@ nnom_status_t act_tensor_run ( nnom_activation_t * act , nnom_tensor_t * tensor 
 **Call shape [`act_tensor_run`](../ml.lm2#L5199):**
 
 ```lm2
-ml\nnom\act_tensor_run(input_act input_tensor)
+ml.nnom\act_tensor_run(input_act input_tensor)
 ```
 
 <details>
@@ -1352,7 +1352,7 @@ nnom_status_t activation_free ( nnom_layer_t * layer )
 **Call shape [`activation_free`](../ml.lm2#L6198):**
 
 ```lm2
-ml\nnom\activation_free(input_layer)
+ml.nnom\activation_free(input_layer)
 ```
 
 <a id="worked-capi_b56458dbcd3aa42c"></a>
@@ -1361,7 +1361,7 @@ ml\nnom\activation_free(input_layer)
 Call `activation_free` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :ml\nnom\nnom_status_t ml\nnom\activation_free(layer)
+observed :ml.nnom\nnom_status_t ml.nnom\activation_free(layer)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1396,7 +1396,7 @@ nnom_status_t activation_run ( nnom_layer_t * layer )
 **Call shape [`activation_run`](../ml.lm2#L6204):**
 
 ```lm2
-ml\nnom\activation_run(input_layer)
+ml.nnom\activation_run(input_layer)
 ```
 
 **C implementation:** [nnom_activation.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_activation.c&lang=en#line-132)
@@ -1426,7 +1426,7 @@ nnom_status_t add_run ( nnom_layer_t * layer )
 **Call shape [`add_run`](../ml.lm2#L6209):**
 
 ```lm2
-ml\nnom\add_run(input_layer)
+ml.nnom\add_run(input_layer)
 ```
 
 **C implementation:** [nnom_matrix.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-145)
@@ -1458,7 +1458,7 @@ nnom_layer_t * add_s ( const nnom_matrix_config_t * config )
 **Call shape [`add_s`](../ml.lm2#L6027):**
 
 ```lm2
-ml\nnom\add_s(input_config)
+ml.nnom\add_s(input_config)
 ```
 
 <a id="worked-capi_198fe1634901afc1"></a>
@@ -1467,7 +1467,7 @@ ml\nnom\add_s(input_config)
 Save the address returned by `add_s` and check it before accessing the data.
 
 ```lm2
-address :@ml\nnom\nnom_layer_t ml\nnom\add_s(config)
+address :@ml.nnom\nnom_layer_t ml.nnom\add_s(config)
 hasAddress :int (address != 0)
 ```
 
@@ -1500,7 +1500,7 @@ nnom_status_t avgpool_build ( nnom_layer_t * layer )
 **Call shape [`avgpool_build`](../ml.lm2#L6214):**
 
 ```lm2
-ml\nnom\avgpool_build(input_layer)
+ml.nnom\avgpool_build(input_layer)
 ```
 
 **C implementation:** [nnom_avgpool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-65)
@@ -1530,7 +1530,7 @@ nnom_status_t avgpool_run ( nnom_layer_t * layer )
 **Call shape [`avgpool_run`](../ml.lm2#L6219):**
 
 ```lm2
-ml\nnom\avgpool_run(input_layer)
+ml.nnom\avgpool_run(input_layer)
 ```
 
 **C implementation:** [nnom_avgpool.c:82](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-82)
@@ -1562,7 +1562,7 @@ nnom_layer_t * avgpool_s ( const nnom_pool_config_t * config )
 **Call shape [`avgpool_s`](../ml.lm2#L6048):**
 
 ```lm2
-ml\nnom\avgpool_s(input_config)
+ml.nnom\avgpool_s(input_config)
 ```
 
 **C implementation:** [nnom_avgpool.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_avgpool.c&lang=en#line-27)
@@ -1620,7 +1620,7 @@ nnom_layer_t * baselayer_s ( const nnom_layer_config_t * config )
 **Call shape [`baselayer_s`](../ml.lm2#L6004):**
 
 ```lm2
-ml\nnom\baselayer_s(input_config)
+ml.nnom\baselayer_s(input_config)
 ```
 
 <details>
@@ -1660,7 +1660,7 @@ nnom_border_t border ( size_t top , size_t bottom , size_t left , size_t right )
 **Call shape [`border`](../ml.lm2#L6701):**
 
 ```lm2
-ml\nnom\border(input_top input_bottom input_left input_right)
+ml.nnom\border(input_top input_bottom input_left input_right)
 ```
 
 **C implementation:** [nnom_layers.c:49](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-49)
@@ -1692,7 +1692,7 @@ nnom_status_t check_model_version ( unsigned long model_version )
 **Call shape [`check_model_version`](../ml.lm2#L6712):**
 
 ```lm2
-ml\nnom\check_model_version(input_model_version)
+ml.nnom\check_model_version(input_model_version)
 ```
 
 <a id="worked-capi_b59815fbe3f89038"></a>
@@ -1701,7 +1701,7 @@ ml\nnom\check_model_version(input_model_version)
 Call `check_model_version` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :ml\nnom\nnom_status_t ml\nnom\check_model_version(model_version)
+observed :ml.nnom\nnom_status_t ml.nnom\check_model_version(model_version)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1736,7 +1736,7 @@ void chw2hwc_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 **Call shape [`chw2hwc_q7`](../ml.lm2#L4218):**
 
 ```lm2
-ml\nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
+ml.nnom\chw2hwc_q7(input_shape input_p_in input_p_out)
 ```
 
 **C implementation:** [nnom_tensor.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-228)
@@ -1768,7 +1768,7 @@ nnom_status_t concat_build ( nnom_layer_t * layer )
 **Call shape [`concat_build`](../ml.lm2#L6225):**
 
 ```lm2
-ml\nnom\concat_build(input_layer)
+ml.nnom\concat_build(input_layer)
 ```
 
 **C implementation:** [nnom_concat.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-66)
@@ -1798,7 +1798,7 @@ nnom_status_t concat_run ( nnom_layer_t * layer )
 **Call shape [`concat_run`](../ml.lm2#L6230):**
 
 ```lm2
-ml\nnom\concat_run(input_layer)
+ml.nnom\concat_run(input_layer)
 ```
 
 **C implementation:** [nnom_concat.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-149)
@@ -1830,7 +1830,7 @@ nnom_layer_t * concat_s ( const nnom_concat_config_t * config )
 **Call shape [`concat_s`](../ml.lm2#L5879):**
 
 ```lm2
-ml\nnom\concat_s(input_config)
+ml.nnom\concat_s(input_config)
 ```
 
 **C implementation:** [nnom_concat.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_concat.c&lang=en#line-22)
@@ -1860,7 +1860,7 @@ nnom_status_t conv2d_build ( nnom_layer_t * layer )
 **Call shape [`conv2d_build`](../ml.lm2#L6235):**
 
 ```lm2
-ml\nnom\conv2d_build(input_layer)
+ml.nnom\conv2d_build(input_layer)
 ```
 
 **C implementation:** [nnom_conv2d.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-196)
@@ -1890,7 +1890,7 @@ nnom_status_t conv2d_free ( nnom_layer_t * layer )
 **Call shape [`conv2d_free`](../ml.lm2#L6240):**
 
 ```lm2
-ml\nnom\conv2d_free(input_layer)
+ml.nnom\conv2d_free(input_layer)
 ```
 
 <a id="worked-capi_ca165b49f3865489"></a>
@@ -1899,7 +1899,7 @@ ml\nnom\conv2d_free(input_layer)
 Call `conv2d_free` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :ml\nnom\nnom_status_t ml\nnom\conv2d_free(layer)
+observed :ml.nnom\nnom_status_t ml.nnom\conv2d_free(layer)
 matched :int (observed = expectedStatus)
 ```
 
@@ -1934,7 +1934,7 @@ nnom_status_t conv2d_run ( nnom_layer_t * layer )
 **Call shape [`conv2d_run`](../ml.lm2#L6246):**
 
 ```lm2
-ml\nnom\conv2d_run(input_layer)
+ml.nnom\conv2d_run(input_layer)
 ```
 
 **C implementation:** [nnom_conv2d.c:250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d.c&lang=en#line-250)
@@ -1966,7 +1966,7 @@ nnom_layer_t * conv2d_s ( const nnom_conv2d_config_t * config )
 **Call shape [`conv2d_s`](../ml.lm2#L5891):**
 
 ```lm2
-ml\nnom\conv2d_s(input_config)
+ml.nnom\conv2d_s(input_config)
 ```
 
 <a id="worked-capi_0d261bbe71c3ffac"></a>
@@ -1975,7 +1975,7 @@ ml\nnom\conv2d_s(input_config)
 Save the address returned by `conv2d_s` and check it before accessing the data.
 
 ```lm2
-address :@ml\nnom\nnom_layer_t ml\nnom\conv2d_s(config)
+address :@ml.nnom\nnom_layer_t ml.nnom\conv2d_s(config)
 hasAddress :int (address != 0)
 ```
 
@@ -2015,7 +2015,7 @@ nnom_status_t conv2d_trans_build ( nnom_layer_t * layer )
 **Call shape [`conv2d_trans_build`](../ml.lm2#L6251):**
 
 ```lm2
-ml\nnom\conv2d_trans_build(input_layer)
+ml.nnom\conv2d_trans_build(input_layer)
 ```
 
 **C implementation:** [nnom_conv2d_trans.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-60)
@@ -2047,7 +2047,7 @@ nnom_status_t conv2d_trans_run ( nnom_layer_t * layer )
 **Call shape [`conv2d_trans_run`](../ml.lm2#L6257):**
 
 ```lm2
-ml\nnom\conv2d_trans_run(input_layer)
+ml.nnom\conv2d_trans_run(input_layer)
 ```
 
 **C implementation:** [nnom_conv2d_trans.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-108)
@@ -2079,7 +2079,7 @@ nnom_layer_t * conv2d_trans_s ( const nnom_conv2d_config_t * config )
 **Call shape [`conv2d_trans_s`](../ml.lm2#L5898):**
 
 ```lm2
-ml\nnom\conv2d_trans_s(input_config)
+ml.nnom\conv2d_trans_s(input_config)
 ```
 
 **C implementation:** [nnom_conv2d_trans.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_conv2d_trans.c&lang=en#line-23)
@@ -2115,7 +2115,7 @@ uint32_t conv_output_length ( uint32_t input_length , uint32_t filter_size , nno
 **Call shape [`conv_output_length`](../ml.lm2#L5764):**
 
 ```lm2
-ml\nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
+ml.nnom\conv_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 <a id="worked-capi_032f6e5c78f77aff"></a>
@@ -2124,7 +2124,7 @@ ml\nnom\conv_output_length(input_input_length input_filter_size input_padding in
 Compare the result of `conv_output_length` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint32_t ml\nnom\conv_output_length(input_length filter_size padding stride dilation)
+measured :uint32_t ml.nnom\conv_output_length(input_length filter_size padding stride dilation)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2171,7 +2171,7 @@ uint32_t conv_trans_output_length ( uint32_t input_length , uint32_t filter_size
 **Call shape [`conv_trans_output_length`](../ml.lm2#L5774):**
 
 ```lm2
-ml\nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
+ml.nnom\conv_trans_output_length(input_input_length input_filter_size input_padding input_stride input_dilation)
 ```
 
 <details>
@@ -2212,7 +2212,7 @@ nnom_status_t cropping_build ( nnom_layer_t * layer )
 **Call shape [`cropping_build`](../ml.lm2#L6263):**
 
 ```lm2
-ml\nnom\cropping_build(input_layer)
+ml.nnom\cropping_build(input_layer)
 ```
 
 **C implementation:** [nnom_cropping.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-45)
@@ -2242,7 +2242,7 @@ nnom_status_t cropping_run ( nnom_layer_t * layer )
 **Call shape [`cropping_run`](../ml.lm2#L6268):**
 
 ```lm2
-ml\nnom\cropping_run(input_layer)
+ml.nnom\cropping_run(input_layer)
 ```
 
 **C implementation:** [nnom_cropping.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-69)
@@ -2274,7 +2274,7 @@ nnom_layer_t * cropping_s ( const nnom_cropping_config_t * config )
 **Call shape [`cropping_s`](../ml.lm2#L5917):**
 
 ```lm2
-ml\nnom\cropping_s(input_config)
+ml.nnom\cropping_s(input_config)
 ```
 
 **C implementation:** [nnom_cropping.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_cropping.c&lang=en#line-22)
@@ -2306,7 +2306,7 @@ nnom_status_t default_build ( nnom_layer_t * layer )
 **Call shape [`default_build`](../ml.lm2#L6274):**
 
 ```lm2
-ml\nnom\default_build(input_layer)
+ml.nnom\default_build(input_layer)
 ```
 
 <details>
@@ -2347,7 +2347,7 @@ nnom_status_t default_run ( nnom_layer_t * layer )
 **Call shape [`default_run`](../ml.lm2#L6280):**
 
 ```lm2
-ml\nnom\default_run(input_layer)
+ml.nnom\default_run(input_layer)
 ```
 
 **C implementation:** [nnom_baselayer.c:83](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_baselayer.c&lang=en#line-83)
@@ -2375,7 +2375,7 @@ void delete_tensor ( nnom_tensor_t * t )
 **Call shape [`delete_tensor`](../ml.lm2#L6639):**
 
 ```lm2
-ml\nnom\delete_tensor(input_t)
+ml.nnom\delete_tensor(input_t)
 ```
 
 **C implementation:** [nnom_tensor.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-85)
@@ -2405,7 +2405,7 @@ nnom_status_t dense_build ( nnom_layer_t * layer )
 **Call shape [`dense_build`](../ml.lm2#L6285):**
 
 ```lm2
-ml\nnom\dense_build(input_layer)
+ml.nnom\dense_build(input_layer)
 ```
 
 **C implementation:** [nnom_dense.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-138)
@@ -2437,7 +2437,7 @@ nnom_status_t dense_free ( nnom_layer_t * layer )
 **Call shape [`dense_free`](../ml.lm2#L6291):**
 
 ```lm2
-ml\nnom\dense_free(input_layer)
+ml.nnom\dense_free(input_layer)
 ```
 
 <a id="worked-capi_20b4e6c59593f34b"></a>
@@ -2446,7 +2446,7 @@ ml\nnom\dense_free(input_layer)
 Call `dense_free` once and compare the status with the one expected for this case.
 
 ```lm2
-observed :ml\nnom\nnom_status_t ml\nnom\dense_free(layer)
+observed :ml.nnom\nnom_status_t ml.nnom\dense_free(layer)
 matched :int (observed = expectedStatus)
 ```
 
@@ -2479,7 +2479,7 @@ nnom_status_t dense_run ( nnom_layer_t * layer )
 **Call shape [`dense_run`](../ml.lm2#L6296):**
 
 ```lm2
-ml\nnom\dense_run(input_layer)
+ml.nnom\dense_run(input_layer)
 ```
 
 **C implementation:** [nnom_dense.c:190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-190)
@@ -2511,7 +2511,7 @@ nnom_layer_t * dense_s ( const nnom_dense_config_t * config )
 **Call shape [`dense_s`](../ml.lm2#L5928):**
 
 ```lm2
-ml\nnom\dense_s(input_config)
+ml.nnom\dense_s(input_config)
 ```
 
 **C implementation:** [nnom_dense.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dense.c&lang=en#line-27)
@@ -2542,7 +2542,7 @@ nnom_3d_shape_t dilation ( size_t h , size_t w )
 **Call shape [`dilation`](../ml.lm2#L6650):**
 
 ```lm2
-ml\nnom\dilation(input_h input_w)
+ml.nnom\dilation(input_h input_w)
 ```
 
 **C implementation:** [nnom_layers.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-44)
@@ -2574,7 +2574,7 @@ nnom_status_t dw_conv2d_build ( nnom_layer_t * layer )
 **Call shape [`dw_conv2d_build`](../ml.lm2#L6302):**
 
 ```lm2
-ml\nnom\dw_conv2d_build(input_layer)
+ml.nnom\dw_conv2d_build(input_layer)
 ```
 
 **C implementation:** [nnom_dw_conv2d.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-53)
@@ -2604,7 +2604,7 @@ nnom_status_t dw_conv2d_run ( nnom_layer_t * layer )
 **Call shape [`dw_conv2d_run`](../ml.lm2#L6307):**
 
 ```lm2
-ml\nnom\dw_conv2d_run(input_layer)
+ml.nnom\dw_conv2d_run(input_layer)
 ```
 
 **C implementation:** [nnom_dw_conv2d.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-95)
@@ -2636,7 +2636,7 @@ nnom_layer_t * dw_conv2d_s ( const nnom_conv2d_config_t * config )
 **Call shape [`dw_conv2d_s`](../ml.lm2#L5905):**
 
 ```lm2
-ml\nnom\dw_conv2d_s(input_config)
+ml.nnom\dw_conv2d_s(input_config)
 ```
 
 **C implementation:** [nnom_dw_conv2d.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_dw_conv2d.c&lang=en#line-27)
@@ -2668,7 +2668,7 @@ nnom_status_t flatten_build ( nnom_layer_t * layer )
 **Call shape [`flatten_build`](../ml.lm2#L6313):**
 
 ```lm2
-ml\nnom\flatten_build(input_layer)
+ml.nnom\flatten_build(input_layer)
 ```
 
 **C implementation:** [nnom_flatten.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-63)
@@ -2698,7 +2698,7 @@ nnom_status_t flatten_run ( nnom_layer_t * layer )
 **Call shape [`flatten_run`](../ml.lm2#L6318):**
 
 ```lm2
-ml\nnom\flatten_run(input_layer)
+ml.nnom\flatten_run(input_layer)
 ```
 
 **C implementation:** [nnom_flatten.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-77)
@@ -2730,7 +2730,7 @@ nnom_layer_t * flatten_s ( const nnom_flatten_config_t * config )
 **Call shape [`flatten_s`](../ml.lm2#L5940):**
 
 ```lm2
-ml\nnom\flatten_s(input_config)
+ml.nnom\flatten_s(input_config)
 ```
 
 **C implementation:** [nnom_flatten.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_flatten.c&lang=en#line-22)
@@ -2760,7 +2760,7 @@ nnom_layer_t * global_avgpool_s ( const nnom_global_pool_config_t * config )
 **Call shape [`global_avgpool_s`](../ml.lm2#L5951):**
 
 ```lm2
-ml\nnom\global_avgpool_s(input_config)
+ml.nnom\global_avgpool_s(input_config)
 ```
 
 **C implementation:** [nnom_global_pool.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-33)
@@ -2792,7 +2792,7 @@ nnom_layer_t * global_maxpool_s ( const nnom_global_pool_config_t * config )
 **Call shape [`global_maxpool_s`](../ml.lm2#L5958):**
 
 ```lm2
-ml\nnom\global_maxpool_s(input_config)
+ml.nnom\global_maxpool_s(input_config)
 ```
 
 **C implementation:** [nnom_global_pool.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-23)
@@ -2824,7 +2824,7 @@ nnom_status_t global_pool_build ( nnom_layer_t * layer )
 **Call shape [`global_pool_build`](../ml.lm2#L6324):**
 
 ```lm2
-ml\nnom\global_pool_build(input_layer)
+ml.nnom\global_pool_build(input_layer)
 ```
 
 **C implementation:** [nnom_global_pool.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-106)
@@ -2854,7 +2854,7 @@ nnom_layer_t * global_sumpool_s ( const nnom_global_pool_config_t * config )
 **Call shape [`global_sumpool_s`](../ml.lm2#L5964):**
 
 ```lm2
-ml\nnom\global_sumpool_s(input_config)
+ml.nnom\global_sumpool_s(input_config)
 ```
 
 **C implementation:** [nnom_global_pool.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_global_pool.c&lang=en#line-44)
@@ -2886,7 +2886,7 @@ nnom_status_t gru_cell_build ( nnom_rnn_cell_t * cell )
 **Call shape [`gru_cell_build`](../ml.lm2#L6536):**
 
 ```lm2
-ml\nnom\gru_cell_build(input_cell)
+ml.nnom\gru_cell_build(input_cell)
 ```
 
 **C implementation:** [nnom_gru_cell.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-59)
@@ -2916,7 +2916,7 @@ nnom_status_t gru_cell_free ( nnom_rnn_cell_t * cell )
 **Call shape [`gru_cell_free`](../ml.lm2#L6541):**
 
 ```lm2
-ml\nnom\gru_cell_free(input_cell)
+ml.nnom\gru_cell_free(input_cell)
 ```
 
 **C implementation:** [nnom_gru_cell.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-53)
@@ -2946,7 +2946,7 @@ nnom_status_t gru_cell_run ( nnom_rnn_cell_t * cell )
 **Call shape [`gru_cell_run`](../ml.lm2#L6546):**
 
 ```lm2
-ml\nnom\gru_cell_run(input_cell)
+ml.nnom\gru_cell_run(input_cell)
 ```
 
 **C implementation — source variants:** [nnom_gru_cell.c:119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-119) · [nnom_gru_cell.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_gru_cell.c&lang=en#line-231)
@@ -2978,7 +2978,7 @@ nnom_rnn_cell_t * gru_cell_s ( const nnom_gru_cell_config_t * config )
 **Call shape [`gru_cell_s`](../ml.lm2#L5976):**
 
 ```lm2
-ml\nnom\gru_cell_s(input_config)
+ml.nnom\gru_cell_s(input_config)
 ```
 
 <a id="worked-capi_2b8e9b65e34516af"></a>
@@ -2987,7 +2987,7 @@ ml\nnom\gru_cell_s(input_config)
 Save the address returned by `gru_cell_s` and check it before accessing the data.
 
 ```lm2
-address :@ml\nnom\nnom_rnn_cell_t ml\nnom\gru_cell_s(config)
+address :@ml.nnom\nnom_rnn_cell_t ml.nnom\gru_cell_s(config)
 hasAddress :int (address != 0)
 ```
 
@@ -3022,7 +3022,7 @@ void hwc2chw_q7 ( nnom_3d_shape_t shape , q7_t * p_in , q7_t * p_out )
 **Call shape [`hwc2chw_q7`](../ml.lm2#L4226):**
 
 ```lm2
-ml\nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
+ml.nnom\hwc2chw_q7(input_shape input_p_in input_p_out)
 ```
 
 <details>
@@ -3063,7 +3063,7 @@ nnom_status_t input_build ( nnom_layer_t * layer )
 **Call shape [`input_build`](../ml.lm2#L6330):**
 
 ```lm2
-ml\nnom\input_build(input_layer)
+ml.nnom\input_build(input_layer)
 ```
 
 **C implementation:** [nnom_input.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-111)
@@ -3095,7 +3095,7 @@ nnom_status_t input_run ( nnom_layer_t * layer )
 **Call shape [`input_run`](../ml.lm2#L6336):**
 
 ```lm2
-ml\nnom\input_run(input_layer)
+ml.nnom\input_run(input_layer)
 ```
 
 **C implementation:** [nnom_input.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-126)
@@ -3127,7 +3127,7 @@ nnom_layer_t * input_s ( const nnom_io_config_t * config )
 **Call shape [`input_s`](../ml.lm2#L5987):**
 
 ```lm2
-ml\nnom\input_s(input_config)
+ml.nnom\input_s(input_config)
 ```
 
 **C implementation:** [nnom_input.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_input.c&lang=en#line-22)
@@ -3159,7 +3159,7 @@ nnom_layer_io_t * io_add_aux ( nnom_layer_io_t * targeted_io )
 **Call shape [`io_add_aux`](../ml.lm2#L6186):**
 
 ```lm2
-ml\nnom\io_add_aux(input_targeted_io)
+ml.nnom\io_add_aux(input_targeted_io)
 ```
 
 **C implementation:** [nnom_layers.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-70)
@@ -3192,7 +3192,7 @@ nnom_layer_io_t * io_init ( void * owner_layer , nnom_layer_io_t * io )
 **Call shape [`io_init`](../ml.lm2#L4267):**
 
 ```lm2
-ml\nnom\io_init(input_owner_layer input_io)
+ml.nnom\io_init(input_owner_layer input_io)
 ```
 
 **C implementation:** [nnom_layers.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-61)
@@ -3223,7 +3223,7 @@ nnom_3d_shape_t kernel ( size_t h , size_t w )
 **Call shape [`kernel`](../ml.lm2#L6656):**
 
 ```lm2
-ml\nnom\kernel(input_h input_w)
+ml.nnom\kernel(input_h input_w)
 ```
 
 **C implementation:** [nnom_layers.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-36)
@@ -3256,7 +3256,7 @@ void local_1_minor_z_q15 ( q15_t * src , q15_t * des , uint16_t dec_bit , uint32
 **Call shape [`local_1_minor_z_q15`](../ml.lm2#L5454):**
 
 ```lm2
-ml\nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
+ml.nnom\local_1_minor_z_q15(input_src input_des input_dec_bit input_size)
 ```
 
 **C implementation:** [nnom_local_q15.c:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1582)
@@ -3290,7 +3290,7 @@ void local_add_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 **Call shape [`local_add_q15`](../ml.lm2#L5419):**
 
 ```lm2
-ml\nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_add_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local_q15.c:1496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1496)
@@ -3324,7 +3324,7 @@ void local_add_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 **Call shape [`local_add_q7`](../ml.lm2#L5591):**
 
 ```lm2
-ml\nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_add_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local.c:1552](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1552)
@@ -3358,7 +3358,7 @@ void local_adv_relu_q15 ( q15_t * data , q7_t negative_slope , q15_t max , q15_t
 **Call shape [`local_adv_relu_q15`](../ml.lm2#L5389):**
 
 ```lm2
-ml\nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
+ml.nnom\local_adv_relu_q15(input_data input_negative_slope input_max input_threshold input_size)
 ```
 
 **C implementation:** [nnom_local_q15.c:1424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1424)
@@ -3392,7 +3392,7 @@ void local_adv_relu_q7 ( q7_t * data , q7_t alpha , q7_t max , q7_t threshold , 
 **Call shape [`local_adv_relu_q7`](../ml.lm2#L5561):**
 
 ```lm2
-ml\nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
+ml.nnom\local_adv_relu_q7(input_data input_alpha input_max input_threshold input_size)
 ```
 
 **C implementation:** [nnom_local.c:1520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1520)
@@ -3434,7 +3434,7 @@ void local_avepool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_avepool_q15_CHW`](../ml.lm2#L4306):**
 
 ```lm2
-ml\nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_avepool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-65)
@@ -3476,7 +3476,7 @@ void local_avepool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_avepool_q15_HWC`](../ml.lm2#L4326):**
 
 ```lm2
-ml\nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_avepool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-21)
@@ -3518,7 +3518,7 @@ void local_avepool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_avepool_q7_CHW`](../ml.lm2#L4757):**
 
 ```lm2
-ml\nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_avepool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:67](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-67)
@@ -3562,7 +3562,7 @@ void local_avepool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_avepool_q7_HWC`](../ml.lm2#L4778):**
 
 ```lm2
-ml\nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_avepool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-23)
@@ -3611,7 +3611,7 @@ void local_conv_trans_HWC_q15_nonsquare ( const int8_t * Im_in , const uint16_t 
 **Call shape [`local_conv_trans_HWC_q15_nonsquare`](../ml.lm2#L4153):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_conv_trans_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local_q15.c:604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-604)
@@ -3660,7 +3660,7 @@ void local_conv_trans_HWC_q7_nonsquare ( const int8_t * Im_in , const uint16_t d
 **Call shape [`local_conv_trans_HWC_q7_nonsquare`](../ml.lm2#L4114):**
 
 ```lm2
-ml\nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_conv_trans_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local.c:605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-605)
@@ -3710,7 +3710,7 @@ void local_convolve_CHW_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 **Call shape [`local_convolve_CHW_q15_nonsquare`](../ml.lm2#L4556):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_convolve_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local_q15.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-497)
@@ -3760,7 +3760,7 @@ void local_convolve_CHW_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 **Call shape [`local_convolve_CHW_q7_nonsquare`](../ml.lm2#L5006):**
 
 ```lm2
-ml\nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_convolve_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local.c:497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-497)
@@ -3810,7 +3810,7 @@ void local_convolve_HWC_q15_nonsquare ( const q15_t * Im_in , const uint16_t dim
 **Call shape [`local_convolve_HWC_q15_nonsquare`](../ml.lm2#L4583):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_convolve_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local_q15.c:420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-420)
@@ -3860,7 +3860,7 @@ void local_convolve_HWC_q7_nonsquare ( const q7_t * Im_in , const uint16_t dim_i
 **Call shape [`local_convolve_HWC_q7_nonsquare`](../ml.lm2#L5033):**
 
 ```lm2
-ml\nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_convolve_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-421)
@@ -3898,7 +3898,7 @@ void local_cropping_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 **Call shape [`local_cropping_CHW_q15`](../ml.lm2#L4470):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_cropping_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local_q15.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-985)
@@ -3936,7 +3936,7 @@ void local_cropping_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 **Call shape [`local_cropping_CHW_q7`](../ml.lm2#L4920):**
 
 ```lm2
-ml\nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_cropping_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local.c:985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-985)
@@ -3974,7 +3974,7 @@ void local_cropping_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in_x ,
 **Call shape [`local_cropping_HWC_q15`](../ml.lm2#L4485):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_cropping_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local_q15.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-952)
@@ -4012,7 +4012,7 @@ void local_cropping_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x , c
 **Call shape [`local_cropping_HWC_q7`](../ml.lm2#L4935):**
 
 ```lm2
-ml\nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_cropping_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local.c:952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-952)
@@ -4062,7 +4062,7 @@ void local_depthwise_separable_conv_CHW_q15_nonsquare ( const q15_t * Im_in , co
 **Call shape [`local_depthwise_separable_conv_CHW_q15_nonsquare`](../ml.lm2#L4610):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_depthwise_separable_conv_CHW_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local_q15.c:796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-796)
@@ -4112,7 +4112,7 @@ void local_depthwise_separable_conv_CHW_q7_nonsquare ( const q7_t * Im_in , cons
 **Call shape [`local_depthwise_separable_conv_CHW_q7_nonsquare`](../ml.lm2#L5060):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_depthwise_separable_conv_CHW_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local.c:794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-794)
@@ -4162,7 +4162,7 @@ void local_depthwise_separable_conv_HWC_q15_nonsquare ( const q15_t * Im_in , co
 **Call shape [`local_depthwise_separable_conv_HWC_q15_nonsquare`](../ml.lm2#L4637):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_depthwise_separable_conv_HWC_q15_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local_q15.c:724](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-724)
@@ -4212,7 +4212,7 @@ void local_depthwise_separable_conv_HWC_q7_nonsquare ( const q7_t * Im_in , cons
 **Call shape [`local_depthwise_separable_conv_HWC_q7_nonsquare`](../ml.lm2#L5087):**
 
 ```lm2
-ml\nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
+ml.nnom\local_depthwise_separable_conv_HWC_q7_nonsquare(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_wt input_ch_im_out input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dilation_x input_dilation_y input_bias input_bias_shift input_out_shift input_q_type input_Im_out input_dim_im_out_x input_dim_im_out_y input_bufferA input_bufferB)
 ```
 
 **C implementation:** [nnom_local.c:722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-722)
@@ -4245,7 +4245,7 @@ void local_dot_q15 ( const q15_t * pV , const q15_t * pM , const uint16_t dim_ve
 **Call shape [`local_dot_q15`](../ml.lm2#L4669):**
 
 ```lm2
-ml\nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+ml.nnom\local_dot_q15(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 **C implementation:** [nnom_local_q15.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1016)
@@ -4278,7 +4278,7 @@ void local_dot_q15_opt ( const q15_t * pV , const q15_t * pM , const uint16_t di
 **Call shape [`local_dot_q15_opt`](../ml.lm2#L4679):**
 
 ```lm2
-ml\nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+ml.nnom\local_dot_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 **C implementation:** [nnom_local_q15.c:1034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1034)
@@ -4311,7 +4311,7 @@ void local_dot_q7 ( const q7_t * pV , const q7_t * pM , const uint16_t dim_vec ,
 **Call shape [`local_dot_q7`](../ml.lm2#L5116):**
 
 ```lm2
-ml\nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+ml.nnom\local_dot_q7(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 **C implementation:** [nnom_local.c:1120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1120)
@@ -4346,7 +4346,7 @@ void local_dot_q7_opt ( const q7_t * pV , const q7_t * pM , const uint16_t dim_v
 **Call shape [`local_dot_q7_opt`](../ml.lm2#L5128):**
 
 ```lm2
-ml\nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
+ml.nnom\local_dot_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_out_shift input_pOut)
 ```
 
 **C implementation:** [nnom_local.c:1016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1016)
@@ -4384,7 +4384,7 @@ void local_fully_connected_mat_q7_vec_q15 ( const q15_t * pV , const q7_t * pM ,
 **Call shape [`local_fully_connected_mat_q7_vec_q15`](../ml.lm2#L4702):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+ml.nnom\local_fully_connected_mat_q7_vec_q15(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 **C implementation:** [nnom_local_q15.c:1236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1236)
@@ -4420,7 +4420,7 @@ void local_fully_connected_mat_q7_vec_q15_opt ( const q15_t * pV , const q7_t * 
 **Call shape [`local_fully_connected_mat_q7_vec_q15_opt`](../ml.lm2#L4716):**
 
 ```lm2
-ml\nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+ml.nnom\local_fully_connected_mat_q7_vec_q15_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 **C implementation:** [nnom_local_q15.c:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1118)
@@ -4456,7 +4456,7 @@ void local_fully_connected_q7 ( const q7_t * pV , const q7_t * pM , const uint16
 **Call shape [`local_fully_connected_q7`](../ml.lm2#L5150):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+ml.nnom\local_fully_connected_q7(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 **C implementation:** [nnom_local.c:1264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1264)
@@ -4482,9 +4482,9 @@ QuantizedDenseRelu:
         [2]int8_t:
             bias := [0, 0]
             output
-        ml\local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
+        ml.local_fully_connected_q7(@input[0] @weights[0] 2 2 0 1 @bias[0] @output[0] 0)
         Standard\assert(output[0] = 5 && output[1] = -5)
-        ml\local_relu_q7(@output[0] 2)
+        ml.local_relu_q7(@output[0] 2)
         Standard\assert(output[0] = 5 && output[1] = 0)
         Standard\puts("quantized dense = [5, -5]; ReLU = [5, 0]")
         return: 0
@@ -4521,7 +4521,7 @@ void local_fully_connected_q7_opt ( const q7_t * pV , const q7_t * pM , const ui
 **Call shape [`local_fully_connected_q7_opt`](../ml.lm2#L5164):**
 
 ```lm2
-ml\nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
+ml.nnom\local_fully_connected_q7_opt(input_pV input_pM input_dim_vec input_num_of_rows input_bias_shift input_out_shift input_bias input_pOut input_vec_buffer)
 ```
 
 **C implementation:** [nnom_local.c:1138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1138)
@@ -4553,7 +4553,7 @@ void local_hard_sigmoid_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 **Call shape [`local_hard_sigmoid_q15`](../ml.lm2#L5479):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
+ml.nnom\local_hard_sigmoid_q15(input_data input_size input_dec_bit)
 ```
 
 **C implementation:** [nnom_local_q15.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1337)
@@ -4585,7 +4585,7 @@ void local_hard_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 **Call shape [`local_hard_sigmoid_q7`](../ml.lm2#L5637):**
 
 ```lm2
-ml\nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
+ml.nnom\local_hard_sigmoid_q7(input_data input_size input_dec_bit)
 ```
 
 **C implementation:** [nnom_local.c:1363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1363)
@@ -4617,7 +4617,7 @@ void local_hard_tanh_q15 ( q15_t * data , uint32_t size , int16_t dec_bit )
 **Call shape [`local_hard_tanh_q15`](../ml.lm2#L5487):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
+ml.nnom\local_hard_tanh_q15(input_data input_size input_dec_bit)
 ```
 
 **C implementation:** [nnom_local_q15.c:1361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1361)
@@ -4649,7 +4649,7 @@ void local_hard_tanh_q7 ( q7_t * data , uint32_t size , int16_t dec_bit )
 **Call shape [`local_hard_tanh_q7`](../ml.lm2#L5645):**
 
 ```lm2
-ml\nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
+ml.nnom\local_hard_tanh_q7(input_data input_size input_dec_bit)
 ```
 
 **C implementation:** [nnom_local.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1387)
@@ -4681,7 +4681,7 @@ void local_leaky_relu_q15 ( q15_t * data , q7_t alpha , uint32_t size )
 **Call shape [`local_leaky_relu_q15`](../ml.lm2#L5403):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q15(input_data input_alpha input_size)
+ml.nnom\local_leaky_relu_q15(input_data input_alpha input_size)
 ```
 
 **C implementation:** [nnom_local_q15.c:1409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1409)
@@ -4713,7 +4713,7 @@ void local_leaky_relu_q7 ( q7_t * data , q7_t alpha , uint32_t size )
 **Call shape [`local_leaky_relu_q7`](../ml.lm2#L5575):**
 
 ```lm2
-ml\nnom\local_leaky_relu_q7(input_data input_alpha input_size)
+ml.nnom\local_leaky_relu_q7(input_data input_alpha input_size)
 ```
 
 <details>
@@ -4761,7 +4761,7 @@ void local_maxpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_maxpool_q15_CHW`](../ml.lm2#L4429):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_maxpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-156)
@@ -4802,7 +4802,7 @@ void local_maxpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_maxpool_q15_HWC`](../ml.lm2#L4448):**
 
 ```lm2
-ml\nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_maxpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-112)
@@ -4843,7 +4843,7 @@ void local_maxpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_maxpool_q7_CHW`](../ml.lm2#L4803):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_maxpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-158)
@@ -4886,7 +4886,7 @@ void local_maxpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_maxpool_q7_HWC`](../ml.lm2#L4823):**
 
 ```lm2
-ml\nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_maxpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-114)
@@ -4920,7 +4920,7 @@ void local_mult_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint1
 **Call shape [`local_mult_q15`](../ml.lm2#L5429):**
 
 ```lm2
-ml\nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_mult_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local_q15.c:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1481)
@@ -4954,7 +4954,7 @@ void local_mult_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t 
 **Call shape [`local_mult_q7`](../ml.lm2#L5601):**
 
 ```lm2
-ml\nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_mult_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local.c:1537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1537)
@@ -4988,7 +4988,7 @@ void local_multiple_add_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 **Call shape [`local_multiple_add_q15`](../ml.lm2#L5352):**
 
 ```lm2
-ml\nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_add_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local_q15.c:1527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1527)
@@ -5022,7 +5022,7 @@ void local_multiple_add_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 **Call shape [`local_multiple_add_q7`](../ml.lm2#L5525):**
 
 ```lm2
-ml\nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_add_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local.c:1584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1584)
@@ -5054,7 +5054,7 @@ void local_multiple_mult_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_
 **Call shape [`local_multiple_mult_q15`](../ml.lm2#L5362):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_mult_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local_q15.c:1545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1545)
@@ -5086,7 +5086,7 @@ void local_multiple_mult_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t 
 **Call shape [`local_multiple_mult_q7`](../ml.lm2#L5535):**
 
 ```lm2
-ml\nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_mult_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local.c:1602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1602)
@@ -5118,7 +5118,7 @@ void local_multiple_sub_q15 ( q15_t * p_dst , const int16_t out_shift , uint32_t
 **Call shape [`local_multiple_sub_q15`](../ml.lm2#L5372):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_sub_q15(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local_q15.c:1563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1563)
@@ -5150,7 +5150,7 @@ void local_multiple_sub_q7 ( q7_t * p_dst , const int16_t out_shift , uint32_t b
 **Call shape [`local_multiple_sub_q7`](../ml.lm2#L5545):**
 
 ```lm2
-ml\nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
+ml.nnom\local_multiple_sub_q7(input_p_dst input_out_shift input_block_size input_num_block input_p_src)
 ```
 
 **C implementation:** [nnom_local.c:1620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1620)
@@ -5183,7 +5183,7 @@ void local_q15_to_q7 ( const q15_t * src , q7_t * des , uint32_t shift , uint32_
 **Call shape [`local_q15_to_q7`](../ml.lm2#L4731):**
 
 ```lm2
-ml\nnom\local_q15_to_q7(input_src input_des input_shift input_size)
+ml.nnom\local_q15_to_q7(input_src input_des input_shift input_size)
 ```
 
 <details>
@@ -5220,7 +5220,7 @@ void local_q7_to_q15 ( const q7_t * src , q15_t * des , uint32_t size )
 **Call shape [`local_q7_to_q15`](../ml.lm2#L5177):**
 
 ```lm2
-ml\nnom\local_q7_to_q15(input_src input_des input_size)
+ml.nnom\local_q7_to_q15(input_src input_des input_size)
 ```
 
 **C implementation:** [nnom_local.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1659)
@@ -5252,7 +5252,7 @@ void local_q7_to_q15_no_shift ( const q7_t * src , q15_t * des , uint32_t size )
 **Call shape [`local_q7_to_q15_no_shift`](../ml.lm2#L5185):**
 
 ```lm2
-ml\nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
+ml.nnom\local_q7_to_q15_no_shift(input_src input_des input_size)
 ```
 
 **C implementation:** [nnom_local.c:1639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1639)
@@ -5281,7 +5281,7 @@ void local_relu_q15 ( q15_t * data , uint32_t size )
 **Call shape [`local_relu_q15`](../ml.lm2#L5465):**
 
 ```lm2
-ml\nnom\local_relu_q15(input_data input_size)
+ml.nnom\local_relu_q15(input_data input_size)
 ```
 
 **C implementation:** [nnom_local_q15.c:1397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1397)
@@ -5312,7 +5312,7 @@ void local_relu_q7 ( q7_t * data , uint32_t size )
 **Call shape [`local_relu_q7`](../ml.lm2#L5623):**
 
 ```lm2
-ml\nnom\local_relu_q7(input_data input_size)
+ml.nnom\local_relu_q7(input_data input_size)
 ```
 
 **C implementation:** [nnom_local.c:1493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1493)
@@ -5342,7 +5342,7 @@ void local_sigmoid_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 **Call shape [`local_sigmoid_q15`](../ml.lm2#L5500):**
 
 ```lm2
-ml\nnom\local_sigmoid_q15(input_data input_size input_int_width)
+ml.nnom\local_sigmoid_q15(input_data input_size input_int_width)
 ```
 
 **C implementation:** [nnom_local_q15.c:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1470)
@@ -5374,7 +5374,7 @@ void local_sigmoid_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 **Call shape [`local_sigmoid_q7`](../ml.lm2#L5658):**
 
 ```lm2
-ml\nnom\local_sigmoid_q7(input_data input_size input_int_width)
+ml.nnom\local_sigmoid_q7(input_data input_size input_int_width)
 ```
 
 **C implementation:** [nnom_local.c:1423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1423)
@@ -5406,7 +5406,7 @@ void local_softmax_q15 ( const q15_t * vec_in , const uint16_t dim_vec , q15_t *
 **Call shape [`local_softmax_q15`](../ml.lm2#L4653):**
 
 ```lm2
-ml\nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
+ml.nnom\local_softmax_q15(input_vec_in input_dim_vec input_p_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:1277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1277)
@@ -5436,7 +5436,7 @@ void local_softmax_q7 ( const q7_t * vec_in , const uint32_t dim_vec , q7_t * p_
 **Call shape [`local_softmax_q7`](../ml.lm2#L5100):**
 
 ```lm2
-ml\nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
+ml.nnom\local_softmax_q7(input_vec_in input_dim_vec input_p_out)
 ```
 
 **C implementation:** [nnom_local.c:1300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1300)
@@ -5470,7 +5470,7 @@ void local_sub_q15 ( q15_t * pSrcA , q15_t * pSrcB , q15_t * pDst , const uint16
 **Call shape [`local_sub_q15`](../ml.lm2#L5439):**
 
 ```lm2
-ml\nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_sub_q15(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local_q15.c:1511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1511)
@@ -5504,7 +5504,7 @@ void local_sub_q7 ( q7_t * pSrcA , q7_t * pSrcB , q7_t * pDst , const uint16_t o
 **Call shape [`local_sub_q7`](../ml.lm2#L5611):**
 
 ```lm2
-ml\nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
+ml.nnom\local_sub_q7(input_pSrcA input_pSrcB input_pDst input_out_shift input_blockSize)
 ```
 
 **C implementation:** [nnom_local.c:1567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1567)
@@ -5546,7 +5546,7 @@ void local_sumpool_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_sumpool_q15_CHW`](../ml.lm2#L4346):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_sumpool_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:277](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-277)
@@ -5588,7 +5588,7 @@ void local_sumpool_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_x , 
 **Call shape [`local_sumpool_q15_HWC`](../ml.lm2#L4366):**
 
 ```lm2
-ml\nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
+ml.nnom\local_sumpool_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_output_shift input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-203)
@@ -5629,7 +5629,7 @@ void local_sumpool_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_sumpool_q7_CHW`](../ml.lm2#L4842):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_sumpool_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-279)
@@ -5670,7 +5670,7 @@ void local_sumpool_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x , co
 **Call shape [`local_sumpool_q7_HWC`](../ml.lm2#L4861):**
 
 ```lm2
-ml\nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_sumpool_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_padding_x input_padding_y input_stride_x input_stride_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-206)
@@ -5700,7 +5700,7 @@ void local_tanh_q15 ( q15_t * data , uint32_t size , uint16_t int_width )
 **Call shape [`local_tanh_q15`](../ml.lm2#L5507):**
 
 ```lm2
-ml\nnom\local_tanh_q15(input_data input_size input_int_width)
+ml.nnom\local_tanh_q15(input_data input_size input_int_width)
 ```
 
 **C implementation:** [nnom_local_q15.c:1475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-1475)
@@ -5732,7 +5732,7 @@ void local_tanh_q7 ( q7_t * data , uint32_t size , int16_t int_width )
 **Call shape [`local_tanh_q7`](../ml.lm2#L5666):**
 
 ```lm2
-ml\nnom\local_tanh_q7(input_data input_size input_int_width)
+ml.nnom\local_tanh_q7(input_data input_size input_int_width)
 ```
 
 **C implementation:** [nnom_local.c:1456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-1456)
@@ -5769,7 +5769,7 @@ void local_up_sampling_q15_CHW ( const q15_t * Im_in , const uint16_t dim_im_in_
 **Call shape [`local_up_sampling_q15_CHW`](../ml.lm2#L4388):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_up_sampling_q15_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:386](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-386)
@@ -5806,7 +5806,7 @@ void local_up_sampling_q15_HWC ( const q15_t * Im_in , const uint16_t dim_im_in_
 **Call shape [`local_up_sampling_q15_HWC`](../ml.lm2#L4403):**
 
 ```lm2
-ml\nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_up_sampling_q15_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local_q15.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-354)
@@ -5843,7 +5843,7 @@ void local_up_sampling_q7_CHW ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 **Call shape [`local_up_sampling_q7_CHW`](../ml.lm2#L4882):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_up_sampling_q7_CHW(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 **C implementation:** [nnom_local.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-387)
@@ -5882,7 +5882,7 @@ void local_up_sampling_q7_HWC ( const q7_t * Im_in , const uint16_t dim_im_in_x 
 **Call shape [`local_up_sampling_q7_HWC`](../ml.lm2#L4898):**
 
 ```lm2
-ml\nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
+ml.nnom\local_up_sampling_q7_HWC(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_dim_kernel_x input_dim_kernel_y input_dim_im_out_x input_dim_im_out_y input_bufferA input_Im_out)
 ```
 
 <a id="worked-capi_681bd15372495969"></a>
@@ -5892,7 +5892,7 @@ Count calls to `local_up_sampling_q7_HWC` while processing the next item.
 
 ```lm2
 if: hasItem
-    ml\nnom\local_up_sampling_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
+    ml.nnom\local_up_sampling_q7_HWC(Im_in dim_im_in_x dim_im_in_y ch_im_in dim_kernel_x dim_kernel_y dim_im_out_x dim_im_out_y bufferA Im_out)
     calls += 1
 ```
 
@@ -5933,7 +5933,7 @@ void local_zero_padding_CHW_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 **Call shape [`local_zero_padding_CHW_q15`](../ml.lm2#L4500):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_zero_padding_CHW_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local_q15.c:909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-909)
@@ -5971,7 +5971,7 @@ void local_zero_padding_CHW_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 **Call shape [`local_zero_padding_CHW_q7`](../ml.lm2#L4950):**
 
 ```lm2
-ml\nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_zero_padding_CHW_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local.c:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-908)
@@ -6009,7 +6009,7 @@ void local_zero_padding_HWC_q15 ( const q15_t * Im_in , const uint16_t dim_im_in
 **Call shape [`local_zero_padding_HWC_q15`](../ml.lm2#L4515):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_zero_padding_HWC_q15(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local_q15.c:869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local_q15.c&lang=en#line-869)
@@ -6047,7 +6047,7 @@ void local_zero_padding_HWC_q7 ( const q7_t * Im_in , const uint16_t dim_im_in_x
 **Call shape [`local_zero_padding_HWC_q7`](../ml.lm2#L4965):**
 
 ```lm2
-ml\nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
+ml.nnom\local_zero_padding_HWC_q7(input_Im_in input_dim_im_in_x input_dim_im_in_y input_ch_im_in input_padding_top input_padding_bottom input_padding_left input_padding_right input_Im_out input_dim_im_out_x input_dim_im_out_y)
 ```
 
 **C implementation:** [nnom_local.c:868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fbackends%2Fnnom_local.c&lang=en#line-868)
@@ -6077,7 +6077,7 @@ nnom_status_t lstm_cell_free ( nnom_rnn_cell_t * cell )
 **Call shape [`lstm_cell_free`](../ml.lm2#L6551):**
 
 ```lm2
-ml\nnom\lstm_cell_free(input_cell)
+ml.nnom\lstm_cell_free(input_cell)
 ```
 
 **C implementation:** [nnom_lstm_cell.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-57)
@@ -6109,7 +6109,7 @@ nnom_status_t lstm_cell_q7_q15_build ( nnom_rnn_cell_t * cell )
 **Call shape [`lstm_cell_q7_q15_build`](../ml.lm2#L6557):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_build(input_cell)
+ml.nnom\lstm_cell_q7_q15_build(input_cell)
 ```
 
 **C implementation:** [nnom_lstm_cell.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-87)
@@ -6141,7 +6141,7 @@ nnom_status_t lstm_cell_q7_q15_run ( nnom_rnn_cell_t * cell )
 **Call shape [`lstm_cell_q7_q15_run`](../ml.lm2#L6563):**
 
 ```lm2
-ml\nnom\lstm_cell_q7_q15_run(input_cell)
+ml.nnom\lstm_cell_q7_q15_run(input_cell)
 ```
 
 **C implementation — source variants:** [nnom_lstm_cell.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-121) · [nnom_lstm_cell.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_lstm_cell.c&lang=en#line-230)
@@ -6173,7 +6173,7 @@ nnom_rnn_cell_t * lstm_cell_s ( const nnom_lstm_cell_config_t * config )
 **Call shape [`lstm_cell_s`](../ml.lm2#L6016):**
 
 ```lm2
-ml\nnom\lstm_cell_s(input_config)
+ml.nnom\lstm_cell_s(input_config)
 ```
 
 <details>
@@ -6214,7 +6214,7 @@ nnom_status_t maxpool_build ( nnom_layer_t * layer )
 **Call shape [`maxpool_build`](../ml.lm2#L6342):**
 
 ```lm2
-ml\nnom\maxpool_build(input_layer)
+ml.nnom\maxpool_build(input_layer)
 ```
 
 **C implementation:** [nnom_maxpool.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-101)
@@ -6244,7 +6244,7 @@ nnom_status_t maxpool_run ( nnom_layer_t * layer )
 **Call shape [`maxpool_run`](../ml.lm2#L6347):**
 
 ```lm2
-ml\nnom\maxpool_run(input_layer)
+ml.nnom\maxpool_run(input_layer)
 ```
 
 **C implementation:** [nnom_maxpool.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-134)
@@ -6276,7 +6276,7 @@ nnom_layer_t * maxpool_s ( const nnom_pool_config_t * config )
 **Call shape [`maxpool_s`](../ml.lm2#L6054):**
 
 ```lm2
-ml\nnom\maxpool_s(input_config)
+ml.nnom\maxpool_s(input_config)
 ```
 
 **C implementation:** [nnom_maxpool.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_maxpool.c&lang=en#line-27)
@@ -6310,7 +6310,7 @@ nnom_status_t model_compile ( nnom_model_t * m , nnom_layer_t * input , nnom_lay
 **Call shape [`model_compile`](../ml.lm2#L5247):**
 
 ```lm2
-ml\nnom\model_compile(input_m input_input input_output)
+ml.nnom\model_compile(input_m input_input input_output)
 ```
 
 <details>
@@ -6349,7 +6349,7 @@ void model_delete ( nnom_model_t * m )
 **Call shape [`model_delete`](../ml.lm2#L6470):**
 
 ```lm2
-ml\nnom\model_delete(input_m)
+ml.nnom\model_delete(input_m)
 ```
 
 **C implementation:** [nnom.c:374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-374)
@@ -6379,7 +6379,7 @@ void model_delete_callback ( nnom_model_t * m )
 **Call shape [`model_delete_callback`](../ml.lm2#L6476):**
 
 ```lm2
-ml\nnom\model_delete_callback(input_m)
+ml.nnom\model_delete_callback(input_m)
 ```
 
 **C implementation:** [nnom.c:1086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-1086)
@@ -6407,7 +6407,7 @@ void model_io_format ( nnom_model_t * m )
 **Call shape [`model_io_format`](../ml.lm2#L6481):**
 
 ```lm2
-ml\nnom\model_io_format(input_m)
+ml.nnom\model_io_format(input_m)
 ```
 
 **C implementation:** [nnom_utils.c:376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-376)
@@ -6439,7 +6439,7 @@ nnom_status_t model_run ( nnom_model_t * m )
 **Call shape [`model_run`](../ml.lm2#L6455):**
 
 ```lm2
-ml\nnom\model_run(input_m)
+ml.nnom\model_run(input_m)
 ```
 
 <details>
@@ -6479,7 +6479,7 @@ nnom_status_t model_set_callback ( nnom_model_t * m , nnom_status_t ( * layer_ca
 **Call shape [`model_set_callback`](../ml.lm2#L5215):**
 
 ```lm2
-ml\nnom\model_set_callback(input_m input_layer_callback)
+ml.nnom\model_set_callback(input_m input_layer_callback)
 ```
 
 <details>
@@ -6514,7 +6514,7 @@ void model_stat ( nnom_model_t * m )
 **Call shape [`model_stat`](../ml.lm2#L6486):**
 
 ```lm2
-ml\nnom\model_stat(input_m)
+ml.nnom\model_stat(input_m)
 ```
 
 **C implementation:** [nnom_utils.c:338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-338)
@@ -6544,7 +6544,7 @@ nnom_status_t mult_run ( nnom_layer_t * layer )
 **Call shape [`mult_run`](../ml.lm2#L6352):**
 
 ```lm2
-ml\nnom\mult_run(input_layer)
+ml.nnom\mult_run(input_layer)
 ```
 
 **C implementation:** [nnom_matrix.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-209)
@@ -6574,7 +6574,7 @@ nnom_layer_t * mult_s ( const nnom_matrix_config_t * config )
 **Call shape [`mult_s`](../ml.lm2#L6032):**
 
 ```lm2
-ml\nnom\mult_s(input_config)
+ml.nnom\mult_s(input_config)
 ```
 
 **C implementation:** [nnom_matrix.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-46)
@@ -6606,7 +6606,7 @@ nnom_model_t * new_model ( nnom_model_t * m )
 **Call shape [`new_model`](../ml.lm2#L6445):**
 
 ```lm2
-ml\nnom\new_model(input_m)
+ml.nnom\new_model(input_m)
 ```
 
 <details>
@@ -6647,7 +6647,7 @@ nnom_tensor_t * new_tensor ( nnom_qtype_t type , uint32_t num_dim , uint32_t num
 **Call shape [`new_tensor`](../ml.lm2#L4253):**
 
 ```lm2
-ml\nnom\new_tensor(input_type input_num_dim input_num_channel)
+ml.nnom\new_tensor(input_type input_num_dim input_num_channel)
 ```
 
 **C implementation:** [nnom_tensor.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-53)
@@ -6680,7 +6680,7 @@ size_t nnom_alignto ( size_t value , uint32_t alignment )
 **Call shape [`nnom_alignto`](../ml.lm2#L5694):**
 
 ```lm2
-ml\nnom\nnom_alignto(input_value input_alignment)
+ml.nnom\nnom_alignto(input_value input_alignment)
 ```
 
 **C implementation:** [nnom.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-90)
@@ -6708,7 +6708,7 @@ void nnom_free ( void * p )
 **Call shape [`nnom_free`](../ml.lm2#L5868):**
 
 ```lm2
-ml\nnom\nnom_free(input_p)
+ml.nnom\nnom_free(input_p)
 ```
 
 **C implementation:** [nnom.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-55)
@@ -6740,7 +6740,7 @@ size_t nnom_hook_length ( nnom_layer_hook_t * hook )
 **Call shape [`nnom_hook_length`](../ml.lm2#L6164):**
 
 ```lm2
-ml\nnom\nnom_hook_length(input_hook)
+ml.nnom\nnom_hook_length(input_hook)
 ```
 
 **C implementation:** [nnom.c:471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-471)
@@ -6772,7 +6772,7 @@ size_t nnom_io_length ( nnom_layer_io_t * io )
 **Call shape [`nnom_io_length`](../ml.lm2#L6175):**
 
 ```lm2
-ml\nnom\nnom_io_length(input_io)
+ml.nnom\nnom_io_length(input_io)
 ```
 
 <a id="worked-capi_7a49946b58b65c95"></a>
@@ -6781,7 +6781,7 @@ ml\nnom\nnom_io_length(input_io)
 Compare the result of `nnom_io_length` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t ml\nnom\nnom_io_length(io)
+measured :size_t ml.nnom\nnom_io_length(io)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -6814,7 +6814,7 @@ void * nnom_malloc ( size_t size )
 **Call shape [`nnom_malloc`](../ml.lm2#L6683):**
 
 ```lm2
-ml\nnom\nnom_malloc(input_size)
+ml.nnom\nnom_malloc(input_size)
 ```
 
 **C implementation:** [nnom.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-36)
@@ -6846,7 +6846,7 @@ void * nnom_mem ( size_t size )
 **Call shape [`nnom_mem`](../ml.lm2#L6689):**
 
 ```lm2
-ml\nnom\nnom_mem(input_size)
+ml.nnom\nnom_mem(input_size)
 ```
 
 **C implementation:** [nnom.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-58)
@@ -6876,7 +6876,7 @@ size_t nnom_mem_stat ( void )
 **Call shape [`nnom_mem_stat`](../ml.lm2#L5859):**
 
 ```lm2
-ml\nnom\nnom_mem_stat()
+ml.nnom\nnom_mem_stat()
 ```
 
 **C implementation:** [nnom.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-70)
@@ -6910,7 +6910,7 @@ nnom_status_t nnom_predict ( nnom_model_t * m , uint32_t * label , float * prob 
 **Call shape [`nnom_predict`](../ml.lm2#L5262):**
 
 ```lm2
-ml\nnom\nnom_predict(input_m input_label input_prob)
+ml.nnom\nnom_predict(input_m input_label input_prob)
 ```
 
 <details>
@@ -6954,7 +6954,7 @@ void nnom_set_static_buf ( void * buf , size_t size )
 **Call shape [`nnom_set_static_buf`](../ml.lm2#L4279):**
 
 ```lm2
-ml\nnom\nnom_set_static_buf(input_buf input_size)
+ml.nnom\nnom_set_static_buf(input_buf input_size)
 ```
 
 **C implementation:** [nnom.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom.c&lang=en#line-30)
@@ -7010,7 +7010,7 @@ nnom_status_t output_run ( nnom_layer_t * layer )
 **Call shape [`output_run`](../ml.lm2#L6357):**
 
 ```lm2
-ml\nnom\output_run(input_layer)
+ml.nnom\output_run(input_layer)
 ```
 
 **C implementation:** [nnom_output.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-51)
@@ -7042,7 +7042,7 @@ nnom_layer_t * output_s ( const nnom_io_config_t * config )
 **Call shape [`output_s`](../ml.lm2#L5993):**
 
 ```lm2
-ml\nnom\output_s(input_config)
+ml.nnom\output_s(input_config)
 ```
 
 **C implementation:** [nnom_output.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_output.c&lang=en#line-23)
@@ -7077,7 +7077,7 @@ nnom_predict_t * prediction_create ( nnom_model_t * m , int8_t * buf_prediction 
 **Call shape [`prediction_create`](../ml.lm2#L5233):**
 
 ```lm2
-ml\nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
+ml.nnom\prediction_create(input_m input_buf_prediction input_label_num input_top_k_size)
 ```
 
 **C implementation:** [nnom_utils.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-64)
@@ -7107,7 +7107,7 @@ void prediction_delete ( nnom_predict_t * pre )
 **Call shape [`prediction_delete`](../ml.lm2#L6497):**
 
 ```lm2
-ml\nnom\prediction_delete(input_pre)
+ml.nnom\prediction_delete(input_pre)
 ```
 
 **C implementation:** [nnom_utils.c:173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-173)
@@ -7137,7 +7137,7 @@ void prediction_end ( nnom_predict_t * pre )
 **Call shape [`prediction_end`](../ml.lm2#L6504):**
 
 ```lm2
-ml\nnom\prediction_end(input_pre)
+ml.nnom\prediction_end(input_pre)
 ```
 
 **C implementation:** [nnom_utils.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-166)
@@ -7167,7 +7167,7 @@ void prediction_matrix ( nnom_predict_t * pre )
 **Call shape [`prediction_matrix`](../ml.lm2#L6511):**
 
 ```lm2
-ml\nnom\prediction_matrix(input_pre)
+ml.nnom\prediction_matrix(input_pre)
 ```
 
 **C implementation:** [nnom_utils.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-178)
@@ -7202,7 +7202,7 @@ nnom_status_t prediction_run ( nnom_predict_t * pre , uint32_t true_label , uint
 **Call shape [`prediction_run`](../ml.lm2#L5281):**
 
 ```lm2
-ml\nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
+ml.nnom\prediction_run(input_pre input_true_label input_predict_label input_prob)
 ```
 
 **C implementation:** [nnom_utils.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-88)
@@ -7232,7 +7232,7 @@ void prediction_summary ( nnom_predict_t * pre )
 **Call shape [`prediction_summary`](../ml.lm2#L6518):**
 
 ```lm2
-ml\nnom\prediction_summary(input_pre)
+ml.nnom\prediction_summary(input_pre)
 ```
 
 **C implementation:** [nnom_utils.c:227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_utils.c&lang=en#line-227)
@@ -7262,7 +7262,7 @@ void prediction_top_k ( nnom_predict_t * pre )
 **Call shape [`prediction_top_k`](../ml.lm2#L6525):**
 
 ```lm2
-ml\nnom\prediction_top_k(input_pre)
+ml.nnom\prediction_top_k(input_pre)
 ```
 
 <details>
@@ -7299,7 +7299,7 @@ nnom_status_t reshape_build ( nnom_layer_t * layer )
 **Call shape [`reshape_build`](../ml.lm2#L6362):**
 
 ```lm2
-ml\nnom\reshape_build(input_layer)
+ml.nnom\reshape_build(input_layer)
 ```
 
 **C implementation:** [nnom_reshape.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-59)
@@ -7355,7 +7355,7 @@ nnom_status_t reshape_run ( nnom_layer_t * layer )
 **Call shape [`reshape_run`](../ml.lm2#L6368):**
 
 ```lm2
-ml\nnom\reshape_run(input_layer)
+ml.nnom\reshape_run(input_layer)
 ```
 
 **C implementation:** [nnom_reshape.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-73)
@@ -7387,7 +7387,7 @@ nnom_layer_t * reshape_s ( const nnom_reshape_config_t * config )
 **Call shape [`reshape_s`](../ml.lm2#L6072):**
 
 ```lm2
-ml\nnom\reshape_s(input_config)
+ml.nnom\reshape_s(input_config)
 ```
 
 **C implementation:** [nnom_reshape.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_reshape.c&lang=en#line-23)
@@ -7417,7 +7417,7 @@ nnom_status_t rnn_build ( nnom_layer_t * layer )
 **Call shape [`rnn_build`](../ml.lm2#L6373):**
 
 ```lm2
-ml\nnom\rnn_build(input_layer)
+ml.nnom\rnn_build(input_layer)
 ```
 
 **C implementation:** [nnom_rnn.c:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-85)
@@ -7447,7 +7447,7 @@ nnom_status_t rnn_free ( nnom_layer_t * layer )
 **Call shape [`rnn_free`](../ml.lm2#L6378):**
 
 ```lm2
-ml\nnom\rnn_free(input_layer)
+ml.nnom\rnn_free(input_layer)
 ```
 
 **C implementation:** [nnom_rnn.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-72)
@@ -7477,7 +7477,7 @@ nnom_status_t rnn_run ( nnom_layer_t * layer )
 **Call shape [`rnn_run`](../ml.lm2#L6383):**
 
 ```lm2
-ml\nnom\rnn_run(input_layer)
+ml.nnom\rnn_run(input_layer)
 ```
 
 **C implementation:** [nnom_rnn.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_rnn.c&lang=en#line-135)
@@ -7510,7 +7510,7 @@ nnom_layer_t * rnn_s ( nnom_rnn_cell_t * cell , const nnom_rnn_config_t * config
 **Call shape [`rnn_s`](../ml.lm2#L5294):**
 
 ```lm2
-ml\nnom\rnn_s(input_cell input_config)
+ml.nnom\rnn_s(input_cell input_config)
 ```
 
 <details>
@@ -7549,7 +7549,7 @@ nnom_status_t sequencial_compile ( nnom_model_t * m )
 **Call shape [`sequencial_compile`](../ml.lm2#L6461):**
 
 ```lm2
-ml\nnom\sequencial_compile(input_m)
+ml.nnom\sequencial_compile(input_m)
 ```
 
 <details>
@@ -7591,7 +7591,7 @@ nnom_3d_shape_t shape ( size_t h , size_t w , size_t c )
 **Call shape [`shape`](../ml.lm2#L6674):**
 
 ```lm2
-ml\nnom\shape(input_h input_w input_c)
+ml.nnom\shape(input_h input_w input_c)
 ```
 
 <a id="worked-capi_273b1942fcbf1f15"></a>
@@ -7602,9 +7602,9 @@ Collect the inputs of `shape` in one method description.
 ```lm2
 ReadShape:
     size_t: h w c
-    return: ml\nnom\nnom_3d_shape_t
+    return: ml.nnom\nnom_3d_shape_t
     run:
-        return: ml\nnom\shape(h w c)
+        return: ml.nnom\shape(h w c)
 ```
 
 Calling `run` yields a `nnom_3d_shape_t` value that another method of the same input type can receive.
@@ -7638,7 +7638,7 @@ size_t shape_size ( nnom_3d_shape_t * s )
 **Call shape [`shape_size`](../ml.lm2#L6131):**
 
 ```lm2
-ml\nnom\shape_size(input_s)
+ml.nnom\shape_size(input_s)
 ```
 
 **C implementation:** [nnom_layers.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_layers.c&lang=en#line-21)
@@ -7670,7 +7670,7 @@ nnom_status_t simple_cell_build ( nnom_rnn_cell_t * cell )
 **Call shape [`simple_cell_build`](../ml.lm2#L6569):**
 
 ```lm2
-ml\nnom\simple_cell_build(input_cell)
+ml.nnom\simple_cell_build(input_cell)
 ```
 
 **C implementation:** [nnom_simple_cell.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-63)
@@ -7700,7 +7700,7 @@ nnom_status_t simple_cell_free ( nnom_rnn_cell_t * cell )
 **Call shape [`simple_cell_free`](../ml.lm2#L6574):**
 
 ```lm2
-ml\nnom\simple_cell_free(input_cell)
+ml.nnom\simple_cell_free(input_cell)
 ```
 
 **C implementation:** [nnom_simple_cell.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_simple_cell.c&lang=en#line-57)
@@ -7732,7 +7732,7 @@ nnom_status_t simple_cell_run ( nnom_rnn_cell_t * cell )
 **Call shape [`simple_cell_run`](../ml.lm2#L6580):**
 
 ```lm2
-ml\nnom\simple_cell_run(input_cell)
+ml.nnom\simple_cell_run(input_cell)
 ```
 
 <details>
@@ -7779,7 +7779,7 @@ nnom_rnn_cell_t * simple_cell_s ( const nnom_simple_cell_config_t * config )
 **Call shape [`simple_cell_s`](../ml.lm2#L6084):**
 
 ```lm2
-ml\nnom\simple_cell_s(input_config)
+ml.nnom\simple_cell_s(input_config)
 ```
 
 <details>
@@ -7820,7 +7820,7 @@ nnom_status_t softmax_build ( nnom_layer_t * layer )
 **Call shape [`softmax_build`](../ml.lm2#L6388):**
 
 ```lm2
-ml\nnom\softmax_build(input_layer)
+ml.nnom\softmax_build(input_layer)
 ```
 
 **C implementation:** [nnom_softmax.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-64)
@@ -7852,7 +7852,7 @@ nnom_status_t softmax_run ( nnom_layer_t * layer )
 **Call shape [`softmax_run`](../ml.lm2#L6394):**
 
 ```lm2
-ml\nnom\softmax_run(input_layer)
+ml.nnom\softmax_run(input_layer)
 ```
 
 **C implementation:** [nnom_softmax.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_softmax.c&lang=en#line-76)
@@ -7884,7 +7884,7 @@ nnom_layer_t * softmax_s ( const nnom_softmax_config_t * config )
 **Call shape [`softmax_s`](../ml.lm2#L6096):**
 
 ```lm2
-ml\nnom\softmax_s(input_config)
+ml.nnom\softmax_s(input_config)
 ```
 
 <a id="worked-capi_894971cd637f7729"></a>
@@ -7893,7 +7893,7 @@ ml\nnom\softmax_s(input_config)
 Save the address returned by `softmax_s` and check it before accessing the data.
 
 ```lm2
-address :@ml\nnom\nnom_layer_t ml\nnom\softmax_s(config)
+address :@ml.nnom\nnom_layer_t ml.nnom\softmax_s(config)
 hasAddress :int (address != 0)
 ```
 
@@ -7927,7 +7927,7 @@ nnom_3d_shape_t stride ( size_t h , size_t w )
 **Call shape [`stride`](../ml.lm2#L6662):**
 
 ```lm2
-ml\nnom\stride(input_h input_w)
+ml.nnom\stride(input_h input_w)
 ```
 
 <a id="worked-capi_6eac59a1f4032499"></a>
@@ -7938,9 +7938,9 @@ Collect the inputs of `stride` in one method description.
 ```lm2
 ReadStride:
     size_t: h w
-    return: ml\nnom\nnom_3d_shape_t
+    return: ml.nnom\nnom_3d_shape_t
     run:
-        return: ml\nnom\stride(h w)
+        return: ml.nnom\stride(h w)
 ```
 
 Calling `run` yields a `nnom_3d_shape_t` value that another method of the same input type can receive.
@@ -7972,7 +7972,7 @@ nnom_status_t sub_run ( nnom_layer_t * layer )
 **Call shape [`sub_run`](../ml.lm2#L6399):**
 
 ```lm2
-ml\nnom\sub_run(input_layer)
+ml.nnom\sub_run(input_layer)
 ```
 
 **C implementation:** [nnom_matrix.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-177)
@@ -8002,7 +8002,7 @@ nnom_layer_t * sub_s ( const nnom_matrix_config_t * config )
 **Call shape [`sub_s`](../ml.lm2#L6037):**
 
 ```lm2
-ml\nnom\sub_s(input_config)
+ml.nnom\sub_s(input_config)
 ```
 
 **C implementation:** [nnom_matrix.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_matrix.c&lang=en#line-38)
@@ -8034,7 +8034,7 @@ nnom_status_t sumpool_build ( nnom_layer_t * layer )
 **Call shape [`sumpool_build`](../ml.lm2#L6405):**
 
 ```lm2
-ml\nnom\sumpool_build(input_layer)
+ml.nnom\sumpool_build(input_layer)
 ```
 
 **C implementation:** [nnom_sumpool.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-60)
@@ -8066,7 +8066,7 @@ nnom_status_t sumpool_run ( nnom_layer_t * layer )
 **Call shape [`sumpool_run`](../ml.lm2#L6411):**
 
 ```lm2
-ml\nnom\sumpool_run(input_layer)
+ml.nnom\sumpool_run(input_layer)
 ```
 
 **C implementation:** [nnom_sumpool.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-73)
@@ -8098,7 +8098,7 @@ nnom_layer_t * sumpool_s ( const nnom_pool_config_t * config )
 **Call shape [`sumpool_s`](../ml.lm2#L6060):**
 
 ```lm2
-ml\nnom\sumpool_s(input_config)
+ml.nnom\sumpool_s(input_config)
 ```
 
 **C implementation:** [nnom_sumpool.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_sumpool.c&lang=en#line-22)
@@ -8129,7 +8129,7 @@ void tensor_chw2hwc_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 **Call shape [`tensor_chw2hwc_q7`](../ml.lm2#L6604):**
 
 ```lm2
-ml\nnom\tensor_chw2hwc_q7(input_des input_src)
+ml.nnom\tensor_chw2hwc_q7(input_des input_src)
 ```
 
 <details>
@@ -8170,7 +8170,7 @@ nnom_tensor_t * tensor_cpy_attr ( nnom_tensor_t * des , nnom_tensor_t * src )
 **Call shape [`tensor_cpy_attr`](../ml.lm2#L6594):**
 
 ```lm2
-ml\nnom\tensor_cpy_attr(input_des input_src)
+ml.nnom\tensor_cpy_attr(input_des input_src)
 ```
 
 **C implementation:** [nnom_tensor.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-137)
@@ -8200,7 +8200,7 @@ size_t tensor_get_num_channel ( nnom_tensor_t * t )
 **Call shape [`tensor_get_num_channel`](../ml.lm2#L6620):**
 
 ```lm2
-ml\nnom\tensor_get_num_channel(input_t)
+ml.nnom\tensor_get_num_channel(input_t)
 ```
 
 **C implementation:** [nnom_tensor.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-39)
@@ -8231,7 +8231,7 @@ void tensor_hwc2chw_q7 ( nnom_tensor_t * des , nnom_tensor_t * src )
 **Call shape [`tensor_hwc2chw_q7`](../ml.lm2#L6611):**
 
 ```lm2
-ml\nnom\tensor_hwc2chw_q7(input_des input_src)
+ml.nnom\tensor_hwc2chw_q7(input_des input_src)
 ```
 
 <details>
@@ -8276,7 +8276,7 @@ nnom_tensor_t * tensor_set_attr ( nnom_tensor_t * t , nnom_qformat_param_t * dec
 **Call shape [`tensor_set_attr`](../ml.lm2#L5334):**
 
 ```lm2
-ml\nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
+ml.nnom\tensor_set_attr(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 **C implementation:** [nnom_tensor.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-111)
@@ -8313,7 +8313,7 @@ nnom_tensor_t * tensor_set_attr_v ( nnom_tensor_t * t , nnom_qformat_param_t dec
 **Call shape [`tensor_set_attr_v`](../ml.lm2#L5314):**
 
 ```lm2
-ml\nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
+ml.nnom\tensor_set_attr_v(input_t input_dec_bit input_offset input_dim input_num_dim input_bitwidth)
 ```
 
 **C implementation:** [nnom_tensor.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-93)
@@ -8345,7 +8345,7 @@ size_t tensor_size ( nnom_tensor_t * t )
 **Call shape [`tensor_size`](../ml.lm2#L6626):**
 
 ```lm2
-ml\nnom\tensor_size(input_t)
+ml.nnom\tensor_size(input_t)
 ```
 
 <a id="worked-capi_5cf3220627d37216"></a>
@@ -8354,7 +8354,7 @@ ml\nnom\tensor_size(input_t)
 Compare the result of `tensor_size` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t ml\nnom\tensor_size(t)
+measured :size_t ml.nnom\tensor_size(t)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -8387,7 +8387,7 @@ size_t tensor_size_byte ( nnom_tensor_t * t )
 **Call shape [`tensor_size_byte`](../ml.lm2#L6631):**
 
 ```lm2
-ml\nnom\tensor_size_byte(input_t)
+ml.nnom\tensor_size_byte(input_t)
 ```
 
 **C implementation:** [nnom_tensor.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Fcore%2Fnnom_tensor.c&lang=en#line-33)
@@ -8419,7 +8419,7 @@ nnom_status_t upsample_build ( nnom_layer_t * layer )
 **Call shape [`upsample_build`](../ml.lm2#L6417):**
 
 ```lm2
-ml\nnom\upsample_build(input_layer)
+ml.nnom\upsample_build(input_layer)
 ```
 
 **C implementation:** [nnom_upsample.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-64)
@@ -8451,7 +8451,7 @@ nnom_status_t upsample_run ( nnom_layer_t * layer )
 **Call shape [`upsample_run`](../ml.lm2#L6423):**
 
 ```lm2
-ml\nnom\upsample_run(input_layer)
+ml.nnom\upsample_run(input_layer)
 ```
 
 **C implementation:** [nnom_upsample.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-88)
@@ -8483,7 +8483,7 @@ nnom_layer_t * upsample_s ( const nnom_upsample_config_t * config )
 **Call shape [`upsample_s`](../ml.lm2#L6108):**
 
 ```lm2
-ml\nnom\upsample_s(input_config)
+ml.nnom\upsample_s(input_config)
 ```
 
 **C implementation:** [nnom_upsample.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_upsample.c&lang=en#line-22)
@@ -8515,7 +8515,7 @@ nnom_status_t zero_padding_build ( nnom_layer_t * layer )
 **Call shape [`zero_padding_build`](../ml.lm2#L6429):**
 
 ```lm2
-ml\nnom\zero_padding_build(input_layer)
+ml.nnom\zero_padding_build(input_layer)
 ```
 
 **C implementation:** [nnom_zero_padding.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-64)
@@ -8545,7 +8545,7 @@ nnom_status_t zero_padding_run ( nnom_layer_t * layer )
 **Call shape [`zero_padding_run`](../ml.lm2#L6434):**
 
 ```lm2
-ml\nnom\zero_padding_run(input_layer)
+ml.nnom\zero_padding_run(input_layer)
 ```
 
 **C implementation:** [nnom_zero_padding.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-87)
@@ -8577,7 +8577,7 @@ nnom_layer_t * zeropadding_s ( const nnom_zero_padding_config_t * config )
 **Call shape [`zeropadding_s`](../ml.lm2#L6120):**
 
 ```lm2
-ml\nnom\zeropadding_s(input_config)
+ml.nnom\zeropadding_s(input_config)
 ```
 
 **C implementation:** [nnom_zero_padding.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnnom%2Fsrc%2Flayers%2Fnnom_zero_padding.c&lang=en#line-22)

@@ -35,8 +35,8 @@ C99Help_storage_extra_qcbor:
     ---
     Fixture:
         entry :[]char "capi_d5ae757195ca7bc1"
-        adapter :[]char "document\\binary\\QCBORDecode_GetNthTag"
-        call :[]char "document\\binary\\QCBORDecode_GetNthTag"
+        adapter :[]char "document.binary\\QCBORDecode_GetNthTag"
+        call :[]char "document.binary\\QCBORDecode_GetNthTag"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "pCtx"
@@ -51,12 +51,12 @@ C99Help_storage_extra_qcbor:
     ---
     Examples:
         usage:
-            pCtx :@document\binary\qcbor\QCBORDecodeContext
-            const: pItem :@document\binary\qcbor\QCBORItem
+            pCtx :@document.binary\qcbor\QCBORDecodeContext
+            const: pItem :@document.binary\qcbor\QCBORItem
             uIndex :uint32_t
             return: uint64_t
             run:
-                return: document\binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
+                return: document.binary\QCBORDecode_GetNthTag(pCtx pItem uIndex)
     ---
     Tests:
         file :[]char "storage_extra_qcbor.help.lm2"
@@ -66,13 +66,13 @@ C99Help_storage_extra_qcbor:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Decode CBOR bytes D9 03 E8 01 and recover tag number 1000 from the integer item 1."
         behavior:
-            pCtx :@document\binary\qcbor\QCBORDecodeContext
-            const: pItem :@document\binary\qcbor\QCBORItem
+            pCtx :@document.binary\qcbor\QCBORDecodeContext
+            const: pItem :@document.binary\qcbor\QCBORItem
             uIndex :uint32_t
             return: int
             check:
-                input00_00 :@document\binary\qcbor\QCBORDecodeContext pCtx
-                const: input00_01 :@document\binary\qcbor\QCBORItem pItem
+                input00_00 :@document.binary\qcbor\QCBORDecodeContext pCtx
+                const: input00_01 :@document.binary\qcbor\QCBORItem pItem
                 input00_02 :uint32_t uIndex
                 actual00 :uint64_t C99Help_storage_extra_qcbor\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (1000)

@@ -12,7 +12,7 @@ DecodeHalf:
     return: float
     run:
         bits :uint16_t 0x3E00
-        return: number\float\fp16\lmx_fp16_ieee_to_float(bits)
+        return: number.float\fp16\lmx_fp16_ieee_to_float(bits)
 ```
 
 Получим 1,5. Вход хранит двоичную запись числа, поэтому обычное преобразование целого в вещественное дало бы другой результат.
@@ -57,7 +57,7 @@ static inline uint16_t fp16_alt_from_fp32_value ( float f )
 **Форма вызова [`fp16_alt_from_fp32_value`](../number.lm2#L12922):**
 
 ```lm2
-number\float\fp16\fp16_alt_from_fp32_value(input_f)
+number.float\fp16\fp16_alt_from_fp32_value(input_f)
 ```
 
 <details>
@@ -67,7 +67,7 @@ number\float\fp16\fp16_alt_from_fp32_value(input_f)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-494) · [Адаптер LMX: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
+**Реализация в заголовке:** [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-494) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
 
 Источник: [fp16.h:487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-487) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915) · [fp16.h:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-494) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
 
@@ -96,7 +96,7 @@ static inline uint32_t fp16_alt_to_fp32_bits ( uint16_t h )
 **Форма вызова [`fp16_alt_to_fp32_bits`](../number.lm2#L12988):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_bits(input_h)
+number.float\fp16\fp16_alt_to_fp32_bits(input_h)
 ```
 
 <details>
@@ -106,7 +106,7 @@ number\float\fp16\fp16_alt_to_fp32_bits(input_h)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-319) · [Адаптер LMX: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
+**Реализация в заголовке:** [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-319) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
 
 Источник: [fp16.h:313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-313) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981) · [fp16.h:319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-319) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
 
@@ -135,7 +135,7 @@ static inline float fp16_alt_to_fp32_value ( uint16_t h )
 **Форма вызова [`fp16_alt_to_fp32_value`](../number.lm2#L12970):**
 
 ```lm2
-number\float\fp16\fp16_alt_to_fp32_value(input_h)
+number.float\fp16\fp16_alt_to_fp32_value(input_h)
 ```
 
 <details>
@@ -145,7 +145,7 @@ number\float\fp16\fp16_alt_to_fp32_value(input_h)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-392) · [Адаптер LMX: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
+**Реализация в заголовке:** [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-392) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
 
 Источник: [fp16.h:385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-385) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963) · [fp16.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-392) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
 
@@ -174,7 +174,7 @@ static inline uint16_t fp16_ieee_from_fp32_value ( float f )
 **Форма вызова [`fp16_ieee_from_fp32_value`](../number.lm2#L12929):**
 
 ```lm2
-number\float\fp16\fp16_ieee_from_fp32_value(input_f)
+number.float\fp16\fp16_ieee_from_fp32_value(input_f)
 ```
 
 <details>
@@ -184,7 +184,7 @@ number\float\fp16\fp16_ieee_from_fp32_value(input_f)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-256) · [Адаптер LMX: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
+**Реализация в заголовке:** [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-256) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
 
 Источник: [fp16.h:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-249) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915) · [fp16.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-256) · [LMX adapter: number.lm2:12915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12915)
 
@@ -202,8 +202,8 @@ include: "../bindings/number.lm2"
 HalfPrecisionStorage:
     return: int
     run:
-        stored :uint16_t number\float\fp16_ieee_from_fp32_value(1.5)
-        restored :float number\float\fp16_ieee_to_fp32_value(stored)
+        stored :uint16_t number.float\fp16_ieee_from_fp32_value(1.5)
+        restored :float number.float\fp16_ieee_to_fp32_value(stored)
         Standard\assert(stored = 0x3E00)
         Standard\assert(restored = 1.5)
         Standard\puts("binary16 = 0x3E00; restored = 1.5")
@@ -237,7 +237,7 @@ static inline uint32_t fp16_ieee_to_fp32_bits ( uint16_t h )
 **Форма вызова [`fp16_ieee_to_fp32_bits`](../number.lm2#L12995):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
+number.float\fp16\fp16_ieee_to_fp32_bits(input_h)
 ```
 
 <details>
@@ -247,7 +247,7 @@ number\float\fp16\fp16_ieee_to_fp32_bits(input_h)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-33) · [Адаптер LMX: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
+**Реализация в заголовке:** [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-33) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
 
 Источник: [fp16.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-27) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981) · [fp16.h:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-33) · [LMX adapter: number.lm2:12981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12981)
 
@@ -276,7 +276,7 @@ static inline float fp16_ieee_to_fp32_value ( uint16_t h )
 **Форма вызова [`fp16_ieee_to_fp32_value`](../number.lm2#L12977):**
 
 ```lm2
-number\float\fp16\fp16_ieee_to_fp32_value(input_h)
+number.float\fp16\fp16_ieee_to_fp32_value(input_h)
 ```
 
 <a id="worked-capi_489e42148ed8b5b6"></a>
@@ -286,7 +286,7 @@ number\float\fp16\fp16_ieee_to_fp32_value(input_h)
 
 ```lm2
 bits :uint16_t 0x3800
-intensity :float number\float\fp16\fp16_ieee_to_fp32_value(bits)
+intensity :float number.float\fp16\fp16_ieee_to_fp32_value(bits)
 ```
 
 Код 0x3800 обозначает 0,5. Это половина единичной интенсивности.
@@ -298,7 +298,7 @@ intensity :float number\float\fp16\fp16_ieee_to_fp32_value(bits)
 
 </details>
 
-**Реализация в заголовке:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-115) · [Адаптер LMX: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
+**Реализация в заголовке:** [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-115) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
 
 Источник: [fp16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-108) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963) · [fp16.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffp16%2Finclude%2Ffp16%2Ffp16.h&lang=ru#line-115) · [LMX adapter: number.lm2:12963](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12963)
 
@@ -325,7 +325,7 @@ uint16_t lmx_fp16_alt_from_float ( float value )
 **Форма вызова [`lmx_fp16_alt_from_float`](../number.lm2#L12938):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_from_float(input_value)
+number.float\fp16\lmx_fp16_alt_from_float(input_value)
 ```
 
 **Реализация C:** [lmx_fp16.c:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-6)
@@ -355,7 +355,7 @@ float lmx_fp16_alt_to_float ( uint16_t encoded )
 **Форма вызова [`lmx_fp16_alt_to_float`](../number.lm2#L12953):**
 
 ```lm2
-number\float\fp16\lmx_fp16_alt_to_float(input_encoded)
+number.float\fp16\lmx_fp16_alt_to_float(input_encoded)
 ```
 
 **Реализация C:** [lmx_fp16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-5)
@@ -385,7 +385,7 @@ uint16_t lmx_fp16_ieee_from_float ( float value )
 **Форма вызова [`lmx_fp16_ieee_from_float`](../number.lm2#L12943):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_from_float(input_value)
+number.float\fp16\lmx_fp16_ieee_from_float(input_value)
 ```
 
 **Реализация C:** [lmx_fp16.c:4](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-4)
@@ -417,7 +417,7 @@ float lmx_fp16_ieee_to_float ( uint16_t encoded )
 **Форма вызова [`lmx_fp16_ieee_to_float`](../number.lm2#L12959):**
 
 ```lm2
-number\float\fp16\lmx_fp16_ieee_to_float(input_encoded)
+number.float\fp16\lmx_fp16_ieee_to_float(input_encoded)
 ```
 
 **Реализация C:** [lmx_fp16.c:3](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Fnumeric_extra%2Fsrc%2Flmx_fp16.c&lang=ru#line-3)

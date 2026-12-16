@@ -6,7 +6,7 @@ Resampling — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 Resampling changes sample rate. Interpolation increases the sample count, decimation decreases it, and a rational resampler uses a ratio of two integers. For arbitrary ratios, use the actual number of output samples produced.
 
@@ -28,14 +28,14 @@ Change sample rate through interpolation and decimation.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y` | The DDS decimator takes `2^num_stages` samples and writes one; the interpolator takes one and writes `2^num_stages`. |
 
-- [`audio\dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10985)
+- [`audio.dsp\dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10985)
 
   Run DDS object as decimator
 
   **Call shape [`dds_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L10985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dds_cccf_decim_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [dds.proto.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-288)
@@ -48,14 +48,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6110)
+- [`audio.dsp\dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6110)
 
   Get delay (samples) when running as decimator
 
   **Call shape [`dds_cccf_get_delay_decim`](../../docs/core_catalog/bindings/audio.lm2#L6110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_get_delay_decim(input__q)
   ```
 
   <a id="worked-capi_2fcd4745ff27e16c"></a>
@@ -65,7 +65,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
+      observed := audio.dsp\liquid_dsp\dds_cccf_get_delay_decim(_q)
       difference := observed - reference
   ```
 
@@ -81,14 +81,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6142)
+- [`audio.dsp\dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6142)
 
   Get delay (samples) when running as interpolator
 
   **Call shape [`dds_cccf_get_delay_interp`](../../docs/core_catalog/bindings/audio.lm2#L6142):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_delay_interp(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_get_delay_interp(input__q)
   ```
 
   **C implementation:** [dds.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-262)
@@ -101,14 +101,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10958)
+- [`audio.dsp\dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10958)
 
   Run DDS object as interpolator
 
   **Call shape [`dds_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L10958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\dds_cccf_interp_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [dds.proto.c:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-333)
@@ -129,14 +129,14 @@ Change sample rate through interpolation and decimation.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_x`, `_y`, `_k` | The equalizer takes `_k` input samples, advances its history and writes one output `_y`. |
 
-- [`audio\dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11500)
+- [`audio.dsp\eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11500)
 
   Execute equalizer as decimator
 
   **Call shape [`eqlms_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(input__q input__x input__y input__k)
+  audio.dsp\liquid_dsp\eqlms_cccf_decim_execute(input__q input__x input__y input__k)
   ```
 
   <a id="worked-capi_0f4a7b6c6528289d"></a>
@@ -146,7 +146,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
+      observed := audio.dsp\liquid_dsp\eqlms_cccf_decim_execute(_q _x _y _k)
       matches := observed = expected
   ```
 
@@ -162,14 +162,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11667)
+- [`audio.dsp\eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11667)
 
   Execute equalizer as decimator
 
   **Call shape [`eqlms_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L11667):**
 
   ```lm2
-  audio\dsp\liquid_dsp\eqlms_rrrf_decim_execute(input__q input__x input__y input__k)
+  audio.dsp\liquid_dsp\eqlms_rrrf_decim_execute(input__q input__x input__y input__k)
   ```
 
   **C implementation:** [eqlms.proto.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fequalization%2Fsrc%2Feqlms.proto.c&lang=en#line-354)
@@ -193,14 +193,14 @@ Change sample rate through interpolation and decimation.
 | `_num_input` | Future input count used to calculate required output capacity. |
 | `_fc`, `_f0`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 
-- [`audio\dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26999)
+- [`audio.dsp\msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26999)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26999):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_copy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-166)
@@ -213,14 +213,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15689)
+- [`audio.dsp\msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15689)
 
   Create multi-stage half-band resampler as either decimator or interpolator.
 
   **Call shape [`msresamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L15689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_create(input__type input__num_stages input__fc input__f0 input__as)
+  audio.dsp\liquid_dsp\msresamp2_cccf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   **C implementation:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-83)
@@ -233,14 +233,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27025)
+- [`audio.dsp\msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27025)
 
   Destroy multi-stage half-band resampler, freeing all internal memory
 
   **Call shape [`msresamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27025):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-203)
@@ -253,14 +253,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17110)
+- [`audio.dsp\msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17110)
 
   Execute multi-stage resampler, M = 2^num_stages LIQUID_RESAMP_INTERP: input: 1, output: M LIQUID_RESAMP_DECIM: input: M, output: 1
 
   **Call shape [`msresamp2_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17110):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\msresamp2_cccf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-327)
@@ -273,14 +273,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27009)
+- [`audio.dsp\msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27009)
 
   Get group delay (number of output samples)
 
   **Call shape [`msresamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27009):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-293)
@@ -293,14 +293,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27053)
+- [`audio.dsp\msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27053)
 
   Get number of half-band resampling stages in object
 
   **Call shape [`msresamp2_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27053):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_num_stages(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_get_num_stages(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-281)
@@ -313,14 +313,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27015)
+- [`audio.dsp\msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27015)
 
   Get multi-stage half-band resampling rate
 
   **Call shape [`msresamp2_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_get_rate(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-275)
@@ -333,14 +333,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27031)
+- [`audio.dsp\msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27031)
 
   Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
   **Call shape [`msresamp2_cccf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_get_type(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_get_type(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-287)
@@ -353,14 +353,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27037)
+- [`audio.dsp\msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27037)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27037):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_print(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-229)
@@ -373,14 +373,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27043)
+- [`audio.dsp\msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27043)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27043):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp2_cccf_reset(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-260)
@@ -393,14 +393,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27064)
+- [`audio.dsp\msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27064)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27064):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_copy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-166)
@@ -413,14 +413,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15705)
+- [`audio.dsp\msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15705)
 
   Create multi-stage half-band resampler as either decimator or interpolator.
 
   **Call shape [`msresamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L15705):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_create(input__type input__num_stages input__fc input__f0 input__as)
+  audio.dsp\liquid_dsp\msresamp2_crcf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   **C implementation:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-83)
@@ -433,14 +433,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27090)
+- [`audio.dsp\msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27090)
 
   Destroy multi-stage half-band resampler, freeing all internal memory
 
   **Call shape [`msresamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27090):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-203)
@@ -453,14 +453,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17125)
+- [`audio.dsp\msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17125)
 
   Execute multi-stage resampler, M = 2^num_stages LIQUID_RESAMP_INTERP: input: 1, output: M LIQUID_RESAMP_DECIM: input: M, output: 1
 
   **Call shape [`msresamp2_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\msresamp2_crcf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-327)
@@ -473,14 +473,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27074)
+- [`audio.dsp\msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27074)
 
   Get group delay (number of output samples)
 
   **Call shape [`msresamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27074):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-293)
@@ -493,14 +493,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27118)
+- [`audio.dsp\msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27118)
 
   Get number of half-band resampling stages in object
 
   **Call shape [`msresamp2_crcf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27118):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_num_stages(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_get_num_stages(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-281)
@@ -513,14 +513,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27080)
+- [`audio.dsp\msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27080)
 
   Get multi-stage half-band resampling rate
 
   **Call shape [`msresamp2_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_get_rate(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-275)
@@ -533,14 +533,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27096)
+- [`audio.dsp\msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27096)
 
   Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
   **Call shape [`msresamp2_crcf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27096):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_get_type(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_get_type(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-287)
@@ -553,14 +553,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27102)
+- [`audio.dsp\msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27102)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27102):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_print(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-229)
@@ -573,14 +573,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27108)
+- [`audio.dsp\msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27108)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27108):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp2_crcf_reset(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-260)
@@ -593,14 +593,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27129)
+- [`audio.dsp\msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27129)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27129):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_copy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-166)
@@ -613,14 +613,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15721)
+- [`audio.dsp\msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15721)
 
   Create multi-stage half-band resampler as either decimator or interpolator.
 
   **Call shape [`msresamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L15721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_create(input__type input__num_stages input__fc input__f0 input__as)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_create(input__type input__num_stages input__fc input__f0 input__as)
   ```
 
   **C implementation:** [msresamp2.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-83)
@@ -633,14 +633,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27155)
+- [`audio.dsp\msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27155)
 
   Destroy multi-stage half-band resampler, freeing all internal memory
 
   **Call shape [`msresamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27155):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-203)
@@ -653,14 +653,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17140)
+- [`audio.dsp\msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17140)
 
   Execute multi-stage resampler, M = 2^num_stages LIQUID_RESAMP_INTERP: input: 1, output: M LIQUID_RESAMP_DECIM: input: M, output: 1
 
   **Call shape [`msresamp2_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [msresamp2.proto.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-327)
@@ -673,14 +673,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27139)
+- [`audio.dsp\msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27139)
 
   Get group delay (number of output samples)
 
   **Call shape [`msresamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-293)
@@ -693,14 +693,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27183)
+- [`audio.dsp\msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27183)
 
   Get number of half-band resampling stages in object
 
   **Call shape [`msresamp2_rrrf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L27183):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_num_stages(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_get_num_stages(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-281)
@@ -713,14 +713,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27145)
+- [`audio.dsp\msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27145)
 
   Get multi-stage half-band resampling rate
 
   **Call shape [`msresamp2_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27145):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_get_rate(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-275)
@@ -733,14 +733,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27161)
+- [`audio.dsp\msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27161)
 
   Get resampling type (LIQUID_RESAMP_DECIM, LIQUID_RESAMP_INTERP)
 
   **Call shape [`msresamp2_rrrf_get_type`](../../docs/core_catalog/bindings/audio.lm2#L27161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_get_type(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_get_type(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-287)
@@ -753,14 +753,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27167)
+- [`audio.dsp\msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27167)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27167):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_print(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-229)
@@ -773,14 +773,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27173)
+- [`audio.dsp\msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27173)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp2_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp2_rrrf_reset(input__q)
   ```
 
   **C implementation:** [msresamp2.proto.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp2.proto.c&lang=en#line-260)
@@ -793,14 +793,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27194)
+- [`audio.dsp\msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27194)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_copy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-148)
@@ -813,14 +813,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8104)
+- [`audio.dsp\msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8104)
 
   Create multi-stage arbitrary resampler
 
   **Call shape [`msresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L8104):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_create(input__r input__as)
+  audio.dsp\liquid_dsp\msresamp_cccf_create(input__r input__as)
   ```
 
   **C implementation:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-83)
@@ -833,14 +833,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27220)
+- [`audio.dsp\msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27220)
 
   Destroy multi-stage arbitrary resampler
 
   **Call shape [`msresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27220):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-171)
@@ -853,14 +853,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17161)
+- [`audio.dsp\msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17161)
 
   Execute multi-stage resampler on one or more input samples. The number of output samples depends upon the resampling rate and the number of input samples. In general it is good practice to allocate at least \( \lceil{ 1 + 2 r n_x \rceil} \) samples in the output array to avoid overflows.
 
   **Call shape [`msresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17161):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_execute(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\msresamp_cccf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-314)
@@ -873,14 +873,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27204)
+- [`audio.dsp\msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27204)
 
   Get filter delay (output samples)
 
   **Call shape [`msresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27204):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-257)
@@ -893,14 +893,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17174)
+- [`audio.dsp\msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17174)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`msresamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17174):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\msresamp_cccf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-290)
@@ -913,14 +913,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27210)
+- [`audio.dsp\msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27210)
 
   get overall resampling rate
 
   **Call shape [`msresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27210):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_get_rate(input__q)
   ```
 
   <a id="worked-capi_559d985c101e9381"></a>
@@ -930,7 +930,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
+      observed := audio.dsp\liquid_dsp\msresamp_cccf_get_rate(_q)
       difference := observed - reference
   ```
 
@@ -946,14 +946,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27226)
+- [`audio.dsp\msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27226)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L27226):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_print(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-188)
@@ -966,14 +966,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27232)
+- [`audio.dsp\msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27232)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27232):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp_cccf_reset(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-241)
@@ -986,14 +986,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27243)
+- [`audio.dsp\msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27243)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27243):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_copy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-148)
@@ -1006,14 +1006,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8115)
+- [`audio.dsp\msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8115)
 
   Create multi-stage arbitrary resampler
 
   **Call shape [`msresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L8115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_create(input__r input__as)
+  audio.dsp\liquid_dsp\msresamp_crcf_create(input__r input__as)
   ```
 
   **C implementation:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-83)
@@ -1026,14 +1026,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27269)
+- [`audio.dsp\msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27269)
 
   Destroy multi-stage arbitrary resampler
 
   **Call shape [`msresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27269):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-171)
@@ -1046,14 +1046,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17195)
+- [`audio.dsp\msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17195)
 
   Execute multi-stage resampler on one or more input samples. The number of output samples depends upon the resampling rate and the number of input samples. In general it is good practice to allocate at least \( \lceil{ 1 + 2 r n_x \rceil} \) samples in the output array to avoid overflows.
 
   **Call shape [`msresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17195):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_execute(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\msresamp_crcf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-314)
@@ -1066,14 +1066,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27253)
+- [`audio.dsp\msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27253)
 
   Get filter delay (output samples)
 
   **Call shape [`msresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27253):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-257)
@@ -1086,14 +1086,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17208)
+- [`audio.dsp\msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17208)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`msresamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17208):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\msresamp_crcf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-290)
@@ -1106,14 +1106,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27259)
+- [`audio.dsp\msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27259)
 
   get overall resampling rate
 
   **Call shape [`msresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27259):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_get_rate(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-284)
@@ -1126,14 +1126,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27275)
+- [`audio.dsp\msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27275)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_print(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-188)
@@ -1146,14 +1146,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27281)
+- [`audio.dsp\msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27281)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp_crcf_reset(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-241)
@@ -1166,14 +1166,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27292)
+- [`audio.dsp\msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27292)
 
   Copy object including all internal objects and state
 
   **Call shape [`msresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27292):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_copy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-148)
@@ -1186,14 +1186,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8126)
+- [`audio.dsp\msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8126)
 
   Create multi-stage arbitrary resampler
 
   **Call shape [`msresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L8126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_create(input__r input__as)
+  audio.dsp\liquid_dsp\msresamp_rrrf_create(input__r input__as)
   ```
 
   **C implementation:** [msresamp.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-83)
@@ -1206,14 +1206,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27318)
+- [`audio.dsp\msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27318)
 
   Destroy multi-stage arbitrary resampler
 
   **Call shape [`msresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-171)
@@ -1226,14 +1226,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17229)
+- [`audio.dsp\msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17229)
 
   Execute multi-stage resampler on one or more input samples. The number of output samples depends upon the resampling rate and the number of input samples. In general it is good practice to allocate at least \( \lceil{ 1 + 2 r n_x \rceil} \) samples in the output array to avoid overflows.
 
   **Call shape [`msresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L17229):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_execute(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\msresamp_rrrf_execute(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [msresamp.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-314)
@@ -1246,14 +1246,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27302)
+- [`audio.dsp\msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27302)
 
   Get filter delay (output samples)
 
   **Call shape [`msresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L27302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_get_delay(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-257)
@@ -1266,14 +1266,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17242)
+- [`audio.dsp\msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17242)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`msresamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L17242):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\msresamp_rrrf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [msresamp.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-290)
@@ -1286,14 +1286,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27308)
+- [`audio.dsp\msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27308)
 
   get overall resampling rate
 
   **Call shape [`msresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L27308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_get_rate(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_get_rate(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-284)
@@ -1306,14 +1306,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27324)
+- [`audio.dsp\msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27324)
 
   Print msresamp object internals to stdout
 
   **Call shape [`msresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L27324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_print(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-188)
@@ -1326,14 +1326,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27330)
+- [`audio.dsp\msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27330)
 
   Reset msresamp object internal state
 
   **Call shape [`msresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msresamp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\msresamp_rrrf_reset(input__q)
   ```
 
   **C implementation:** [msresamp.proto.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fmsresamp.proto.c&lang=en#line-241)
@@ -1354,14 +1354,14 @@ Change sample rate through interpolation and decimation.
 | `_x`, `_y`, `_n` | Coordinates and values of `_n` known interpolation points. |
 | `_x0` | Coordinate at which the interpolated value is evaluated. |
 
-- [`audio\dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18516)
+- [`audio.dsp\poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18516)
 
   Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
 
   **Call shape [`poly_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L18516):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_interp_lagrange(input__x input__y input__n input__x0)
+  audio.dsp\liquid_dsp\poly_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   <a id="worked-capi_f651f985e9bd97c8"></a>
@@ -1371,7 +1371,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   double:
-      observed := audio\dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
+      observed := audio.dsp\liquid_dsp\poly_interp_lagrange(_x _y _n _x0)
       difference := observed - reference
   ```
 
@@ -1387,14 +1387,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20224)
+- [`audio.dsp\polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20224)
 
   Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
 
   **Call shape [`polyc_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20224):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_interp_lagrange(input__x input__y input__n input__x0)
+  audio.dsp\liquid_dsp\polyc_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-83)
@@ -1407,14 +1407,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20858)
+- [`audio.dsp\polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20858)
 
   Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
 
   **Call shape [`polycf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L20858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_interp_lagrange(input__x input__y input__n input__x0)
+  audio.dsp\liquid_dsp\polycf_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-83)
@@ -1427,14 +1427,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19127)
+- [`audio.dsp\polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19127)
 
   Perform Lagrange polynomial interpolation on data set without computing coefficients as an intermediate step.
 
   **Call shape [`polyf_interp_lagrange`](../../docs/core_catalog/bindings/audio.lm2#L19127):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_interp_lagrange(input__x input__y input__n input__x0)
+  audio.dsp\liquid_dsp\polyf_interp_lagrange(input__x input__y input__n input__x0)
   ```
 
   **C implementation:** [poly.lagrange.proto.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmath%2Fsrc%2Fpoly.lagrange.proto.c&lang=en#line-83)
@@ -1457,14 +1457,14 @@ Change sample rate through interpolation and decimation.
 | `_m`, `_f0`, `_as` | Filter semi-length, normalized center frequency and attenuation in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22184)
+- [`audio.dsp\resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22184)
 
   Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples. The decimated outputs of the low- and high-pass equivalent filters are stored in \(y_0\) and \(y_1\), respectively.
 
   **Call shape [`resamp2_cccf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22184):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_analyzer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_cccf_analyzer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-294)
@@ -1477,14 +1477,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28614)
+- [`audio.dsp\resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28614)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp2_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28614):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp2_cccf_copy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-159)
@@ -1497,14 +1497,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24468)
+- [`audio.dsp\resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24468)
 
   Create half-band resampler from design prototype.
 
   **Call shape [`resamp2_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_create(input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_cccf_create(input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-55)
@@ -1517,14 +1517,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22192)
+- [`audio.dsp\resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22192)
 
   Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
 
   **Call shape [`resamp2_cccf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_cccf_decim_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-349)
@@ -1537,14 +1537,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28624)
+- [`audio.dsp\resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28624)
 
   Destroy resampler, freeing all internally-allocated memory
 
   **Call shape [`resamp2_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28624):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp2_cccf_destroy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-187)
@@ -1557,14 +1557,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28646)
+- [`audio.dsp\resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28646)
 
   Get resampler filter delay (semi-length m)
 
   **Call shape [`resamp2_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28646):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp2_cccf_get_delay(input__q)
   ```
 
   <a id="worked-capi_7a81a8da9d7ceec9"></a>
@@ -1573,7 +1573,7 @@ Change sample rate through interpolation and decimation.
   Compare the result of `resamp2_cccf_get_delay` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
+  observed :uint audio.dsp\liquid_dsp\resamp2_cccf_get_delay(_q)
   matches :int (observed = expected)
   ```
 
@@ -1589,14 +1589,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22169)
+- [`audio.dsp\resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22169)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22169):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_cccf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-238)
@@ -1609,14 +1609,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22139)
+- [`audio.dsp\resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22139)
 
   Execute resampler as half-band interpolator on a single input sample
 
   **Call shape [`resamp2_cccf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_cccf_interp_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-375)
@@ -1629,14 +1629,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28630)
+- [`audio.dsp\resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28630)
 
   print resampler object's internals to stdout
 
   **Call shape [`resamp2_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28630):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_print(input__q)
+  audio.dsp\liquid_dsp\resamp2_cccf_print(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-206)
@@ -1649,14 +1649,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22218)
+- [`audio.dsp\resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22218)
 
   Re-create half-band resampler with new properties
 
   **Call shape [`resamp2_cccf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_recreate(input__q input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_cccf_recreate(input__q input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-118)
@@ -1669,14 +1669,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28636)
+- [`audio.dsp\resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28636)
 
   Reset internal buffer
 
   **Call shape [`resamp2_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28636):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp2_cccf_reset(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-214)
@@ -1689,14 +1689,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22124)
+- [`audio.dsp\resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22124)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22124):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_cccf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-230)
@@ -1709,14 +1709,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22202)
+- [`audio.dsp\resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22202)
 
   Execute resampler as half-band synthesis filterbank on a pair of input samples. The low- and high-pass input samples are provided by \(x_0\) and \(x_1\), respectively. The sequential time-domain output samples are stored in \(y_0\) and \(y_1\).
 
   **Call shape [`resamp2_cccf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22202):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_cccf_synthesizer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_cccf_synthesizer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-321)
@@ -1729,14 +1729,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22291)
+- [`audio.dsp\resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22291)
 
   Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples. The decimated outputs of the low- and high-pass equivalent filters are stored in \(y_0\) and \(y_1\), respectively.
 
   **Call shape [`resamp2_crcf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22291):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_analyzer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_crcf_analyzer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-294)
@@ -1749,14 +1749,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28657)
+- [`audio.dsp\resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28657)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp2_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28657):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp2_crcf_copy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-159)
@@ -1769,14 +1769,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24481)
+- [`audio.dsp\resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24481)
 
   Create half-band resampler from design prototype.
 
   **Call shape [`resamp2_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L24481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_create(input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_crcf_create(input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-55)
@@ -1789,14 +1789,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22299)
+- [`audio.dsp\resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22299)
 
   Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
 
   **Call shape [`resamp2_crcf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_crcf_decim_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-349)
@@ -1809,14 +1809,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28667)
+- [`audio.dsp\resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28667)
 
   Destroy resampler, freeing all internally-allocated memory
 
   **Call shape [`resamp2_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28667):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp2_crcf_destroy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-187)
@@ -1829,14 +1829,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28689)
+- [`audio.dsp\resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28689)
 
   Get resampler filter delay (semi-length m)
 
   **Call shape [`resamp2_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28689):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp2_crcf_get_delay(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-224)
@@ -1849,14 +1849,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22276)
+- [`audio.dsp\resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22276)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22276):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_crcf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-238)
@@ -1869,14 +1869,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22246)
+- [`audio.dsp\resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22246)
 
   Execute resampler as half-band interpolator on a single input sample
 
   **Call shape [`resamp2_crcf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_crcf_interp_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-375)
@@ -1889,14 +1889,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28673)
+- [`audio.dsp\resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28673)
 
   print resampler object's internals to stdout
 
   **Call shape [`resamp2_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28673):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_print(input__q)
+  audio.dsp\liquid_dsp\resamp2_crcf_print(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-206)
@@ -1909,14 +1909,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22325)
+- [`audio.dsp\resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22325)
 
   Re-create half-band resampler with new properties
 
   **Call shape [`resamp2_crcf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_recreate(input__q input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_crcf_recreate(input__q input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-118)
@@ -1929,14 +1929,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28679)
+- [`audio.dsp\resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28679)
 
   Reset internal buffer
 
   **Call shape [`resamp2_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28679):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp2_crcf_reset(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-214)
@@ -1949,14 +1949,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22231)
+- [`audio.dsp\resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22231)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22231):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_crcf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-230)
@@ -1969,14 +1969,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22309)
+- [`audio.dsp\resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22309)
 
   Execute resampler as half-band synthesis filterbank on a pair of input samples. The low- and high-pass input samples are provided by \(x_0\) and \(x_1\), respectively. The sequential time-domain output samples are stored in \(y_0\) and \(y_1\).
 
   **Call shape [`resamp2_crcf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_crcf_synthesizer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_crcf_synthesizer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-321)
@@ -1989,14 +1989,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22398)
+- [`audio.dsp\resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22398)
 
   Execute resampler as half-band analysis filterbank on a pair of sequential time-domain input samples. The decimated outputs of the low- and high-pass equivalent filters are stored in \(y_0\) and \(y_1\), respectively.
 
   **Call shape [`resamp2_rrrf_analyzer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22398):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_analyzer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_rrrf_analyzer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-294)
@@ -2009,14 +2009,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28700)
+- [`audio.dsp\resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28700)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp2_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28700):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp2_rrrf_copy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-159)
@@ -2029,14 +2029,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24494)
+- [`audio.dsp\resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24494)
 
   Create half-band resampler from design prototype.
 
   **Call shape [`resamp2_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L24494):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_create(input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_rrrf_create(input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-55)
@@ -2049,14 +2049,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22406)
+- [`audio.dsp\resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22406)
 
   Execute resampler as half-band decimator on a pair of sequential time-domain input samples.
 
   **Call shape [`resamp2_rrrf_decim_execute`](../../docs/core_catalog/bindings/audio.lm2#L22406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_decim_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_rrrf_decim_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-349)
@@ -2069,14 +2069,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28710)
+- [`audio.dsp\resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28710)
 
   Destroy resampler, freeing all internally-allocated memory
 
   **Call shape [`resamp2_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp2_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-187)
@@ -2089,14 +2089,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28732)
+- [`audio.dsp\resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28732)
 
   Get resampler filter delay (semi-length m)
 
   **Call shape [`resamp2_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28732):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp2_rrrf_get_delay(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-224)
@@ -2109,14 +2109,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22383)
+- [`audio.dsp\resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22383)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22383):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_rrrf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-238)
@@ -2129,14 +2129,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22353)
+- [`audio.dsp\resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22353)
 
   Execute resampler as half-band interpolator on a single input sample
 
   **Call shape [`resamp2_rrrf_interp_execute`](../../docs/core_catalog/bindings/audio.lm2#L22353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_interp_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_rrrf_interp_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-375)
@@ -2149,14 +2149,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28716)
+- [`audio.dsp\resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28716)
 
   print resampler object's internals to stdout
 
   **Call shape [`resamp2_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28716):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\resamp2_rrrf_print(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-206)
@@ -2169,14 +2169,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22432)
+- [`audio.dsp\resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22432)
 
   Re-create half-band resampler with new properties
 
   **Call shape [`resamp2_rrrf_recreate`](../../docs/core_catalog/bindings/audio.lm2#L22432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_recreate(input__q input__m input__f0 input__as)
+  audio.dsp\liquid_dsp\resamp2_rrrf_recreate(input__q input__m input__f0 input__as)
   ```
 
   **C implementation:** [resamp2.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-118)
@@ -2189,14 +2189,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28722)
+- [`audio.dsp\resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28722)
 
   Reset internal buffer
 
   **Call shape [`resamp2_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp2_rrrf_reset(input__q)
   ```
 
   **C implementation:** [resamp2.proto.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-214)
@@ -2209,14 +2209,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22338)
+- [`audio.dsp\resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22338)
 
   Get output scaling for resampler
 
   **Call shape [`resamp2_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22338):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp2_rrrf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [resamp2.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-230)
@@ -2229,14 +2229,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22416)
+- [`audio.dsp\resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22416)
 
   Execute resampler as half-band synthesis filterbank on a pair of input samples. The low- and high-pass input samples are provided by \(x_0\) and \(x_1\), respectively. The sequential time-domain output samples are stored in \(y_0\) and \(y_1\).
 
   **Call shape [`resamp2_rrrf_synthesizer_execute`](../../docs/core_catalog/bindings/audio.lm2#L22416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp2_rrrf_synthesizer_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\resamp2_rrrf_synthesizer_execute(input__q input__x input__y)
   ```
 
   **C implementation:** [resamp2.proto.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp2.proto.c&lang=en#line-321)
@@ -2262,14 +2262,14 @@ Change sample rate through interpolation and decimation.
 | `_fc`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22457)
+- [`audio.dsp\resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22457)
 
   adjust rate of arbitrary resampler
 
   **Call shape [`resamp_cccf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22457):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_adjust_rate(input__q input__gamma)
+  audio.dsp\liquid_dsp\resamp_cccf_adjust_rate(input__q input__gamma)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-221)
@@ -2282,14 +2282,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22445)
+- [`audio.dsp\resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22445)
 
   Adjust resampling timing phase
 
   **Call shape [`resamp_cccf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22445):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_adjust_timing_phase(input__q input__delta)
+  audio.dsp\liquid_dsp\resamp_cccf_adjust_timing_phase(input__q input__delta)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-252)
@@ -2302,14 +2302,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28744)
+- [`audio.dsp\resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28744)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28744):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_copy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-139)
@@ -2322,14 +2322,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14153)
+- [`audio.dsp\resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14153)
 
   Create arbitrary resampler object from filter prototype
 
   **Call shape [`resamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L14153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_create(input__rate input__m input__fc input__as input__npfb)
+  audio.dsp\liquid_dsp\resamp_cccf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-54)
@@ -2342,14 +2342,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8139)
+- [`audio.dsp\resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8139)
 
   Create arbitrary resampler object with a specified input resampling rate and default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters, abstracting away some of the complexities with the filterbank design. The default parameters are m = 7 (filter semi-length), fc = min(0.49,_rate/2) (filter cutoff frequency), as = 60 dB (filter stop-band attenuation), and npfb = 64 (number of filters in the bank).
 
   **Call shape [`resamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_create_default(input__rate)
+  audio.dsp\liquid_dsp\resamp_cccf_create_default(input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-122)
@@ -2362,14 +2362,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28766)
+- [`audio.dsp\resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28766)
 
   Destroy arbitrary resampler object, freeing all internal memory
 
   **Call shape [`resamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28766):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_destroy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-157)
@@ -2382,14 +2382,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22512)
+- [`audio.dsp\resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22512)
 
   Execute arbitrary resampler on a single input sample and store the resulting samples in the output array. The number of output samples depends upon the resampling rate but will be at most \( \lceil{ r \rceil} \) samples.
 
   **Call shape [`resamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22512):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_execute(input__q input__x input__y input__num_written)
+  audio.dsp\liquid_dsp\resamp_cccf_execute(input__q input__x input__y input__num_written)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-287)
@@ -2402,14 +2402,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22546)
+- [`audio.dsp\resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22546)
 
   Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array. The number of output samples depends upon the resampling rate and the number of input samples but will be at most \( \lceil{ r n_x \rceil} \) samples.
 
   **Call shape [`resamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_execute_block(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\resamp_cccf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-318)
@@ -2422,14 +2422,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28791)
+- [`audio.dsp\resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28791)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`resamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_get_delay(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-187)
@@ -2442,14 +2442,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22559)
+- [`audio.dsp\resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22559)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`resamp_cccf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\resamp_cccf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-266)
@@ -2462,14 +2462,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28755)
+- [`audio.dsp\resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28755)
 
   Get rate of arbitrary resampler
 
   **Call shape [`resamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28755):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_rate(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_get_rate(input__q)
   ```
 
   <a id="worked-capi_ae45ddcc29bdf093"></a>
@@ -2479,7 +2479,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\resamp_cccf_get_rate(_q)
+      observed := audio.dsp\liquid_dsp\resamp_cccf_get_rate(_q)
       difference := observed - reference
   ```
 
@@ -2495,14 +2495,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22525)
+- [`audio.dsp\resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22525)
 
   Get output scaling for resampler
 
   **Call shape [`resamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22525):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_cccf_get_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5124) · [LMX adapter: audio.lm2:22517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22517) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5202) · [LMX adapter: audio.lm2:22517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22517)
@@ -2513,14 +2513,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28773)
+- [`audio.dsp\resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28773)
 
   Print resamp object internals to stdout
 
   **Call shape [`resamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28773):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_print(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-169)
@@ -2533,14 +2533,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28780)
+- [`audio.dsp\resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28780)
 
   Reset resamp object internals
 
   **Call shape [`resamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp_cccf_reset(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-177)
@@ -2553,14 +2553,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22469)
+- [`audio.dsp\resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22469)
 
   Set rate of arbitrary resampler
 
   **Call shape [`resamp_cccf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22469):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\resamp_cccf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-195)
@@ -2573,14 +2573,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22494)
+- [`audio.dsp\resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22494)
 
   Set output scaling for resampler
 
   **Call shape [`resamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22494):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_cccf_set_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5118) · [LMX adapter: audio.lm2:22486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22486) · [liquid.h:5202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5202) · [LMX adapter: audio.lm2:22486](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22486)
@@ -2591,14 +2591,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22481)
+- [`audio.dsp\resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22481)
 
   Set resampling timing phase
 
   **Call shape [`resamp_cccf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22481):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_cccf_set_timing_phase(input__q input__tau)
+  audio.dsp\liquid_dsp\resamp_cccf_set_timing_phase(input__q input__tau)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-235)
@@ -2611,14 +2611,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22584)
+- [`audio.dsp\resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22584)
 
   adjust rate of arbitrary resampler
 
   **Call shape [`resamp_crcf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22584):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_adjust_rate(input__q input__gamma)
+  audio.dsp\liquid_dsp\resamp_crcf_adjust_rate(input__q input__gamma)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-221)
@@ -2631,14 +2631,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22572)
+- [`audio.dsp\resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22572)
 
   Adjust resampling timing phase
 
   **Call shape [`resamp_crcf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22572):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_adjust_timing_phase(input__q input__delta)
+  audio.dsp\liquid_dsp\resamp_crcf_adjust_timing_phase(input__q input__delta)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-252)
@@ -2651,14 +2651,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28803)
+- [`audio.dsp\resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28803)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28803):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_copy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-139)
@@ -2671,14 +2671,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14170)
+- [`audio.dsp\resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14170)
 
   Create arbitrary resampler object from filter prototype
 
   **Call shape [`resamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L14170):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_create(input__rate input__m input__fc input__as input__npfb)
+  audio.dsp\liquid_dsp\resamp_crcf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-54)
@@ -2691,14 +2691,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8152)
+- [`audio.dsp\resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8152)
 
   Create arbitrary resampler object with a specified input resampling rate and default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters, abstracting away some of the complexities with the filterbank design. The default parameters are m = 7 (filter semi-length), fc = min(0.49,_rate/2) (filter cutoff frequency), as = 60 dB (filter stop-band attenuation), and npfb = 64 (number of filters in the bank).
 
   **Call shape [`resamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8152):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_create_default(input__rate)
+  audio.dsp\liquid_dsp\resamp_crcf_create_default(input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-122)
@@ -2711,14 +2711,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28825)
+- [`audio.dsp\resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28825)
 
   Destroy arbitrary resampler object, freeing all internal memory
 
   **Call shape [`resamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_destroy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-157)
@@ -2731,14 +2731,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22638)
+- [`audio.dsp\resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22638)
 
   Execute arbitrary resampler on a single input sample and store the resulting samples in the output array. The number of output samples depends upon the resampling rate but will be at most \( \lceil{ r \rceil} \) samples.
 
   **Call shape [`resamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22638):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_execute(input__q input__x input__y input__num_written)
+  audio.dsp\liquid_dsp\resamp_crcf_execute(input__q input__x input__y input__num_written)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-287)
@@ -2751,14 +2751,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22672)
+- [`audio.dsp\resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22672)
 
   Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array. The number of output samples depends upon the resampling rate and the number of input samples but will be at most \( \lceil{ r n_x \rceil} \) samples.
 
   **Call shape [`resamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_execute_block(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\resamp_crcf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-318)
@@ -2771,14 +2771,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28850)
+- [`audio.dsp\resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28850)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`resamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28850):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_get_delay(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-187)
@@ -2791,14 +2791,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22685)
+- [`audio.dsp\resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22685)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`resamp_crcf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22685):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\resamp_crcf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-266)
@@ -2811,14 +2811,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28814)
+- [`audio.dsp\resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28814)
 
   Get rate of arbitrary resampler
 
   **Call shape [`resamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_rate(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_get_rate(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-215)
@@ -2831,14 +2831,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22651)
+- [`audio.dsp\resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22651)
 
   Get output scaling for resampler
 
   **Call shape [`resamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22651):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_crcf_get_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5124) · [LMX adapter: audio.lm2:22643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22643) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5197) · [LMX adapter: audio.lm2:22643](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22643)
@@ -2849,14 +2849,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28832)
+- [`audio.dsp\resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28832)
 
   Print resamp object internals to stdout
 
   **Call shape [`resamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L28832):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_print(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-169)
@@ -2869,14 +2869,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28839)
+- [`audio.dsp\resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28839)
 
   Reset resamp object internals
 
   **Call shape [`resamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp_crcf_reset(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-177)
@@ -2889,14 +2889,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22596)
+- [`audio.dsp\resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22596)
 
   Set rate of arbitrary resampler
 
   **Call shape [`resamp_crcf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22596):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\resamp_crcf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-195)
@@ -2909,14 +2909,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22608)
+- [`audio.dsp\resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22608)
 
   Set output scaling for resampler
 
   **Call shape [`resamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22608):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_crcf_set_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5118) · [LMX adapter: audio.lm2:22600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22600) · [liquid.h:5197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5197) · [LMX adapter: audio.lm2:22600](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22600)
@@ -2927,14 +2927,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22620)
+- [`audio.dsp\resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22620)
 
   Set resampling timing phase
 
   **Call shape [`resamp_crcf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22620):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_crcf_set_timing_phase(input__q input__tau)
+  audio.dsp\liquid_dsp\resamp_crcf_set_timing_phase(input__q input__tau)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-235)
@@ -2947,14 +2947,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22710)
+- [`audio.dsp\resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22710)
 
   adjust rate of arbitrary resampler
 
   **Call shape [`resamp_rrrf_adjust_rate`](../../docs/core_catalog/bindings/audio.lm2#L22710):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_adjust_rate(input__q input__gamma)
+  audio.dsp\liquid_dsp\resamp_rrrf_adjust_rate(input__q input__gamma)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-221)
@@ -2967,14 +2967,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22698)
+- [`audio.dsp\resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22698)
 
   Adjust resampling timing phase
 
   **Call shape [`resamp_rrrf_adjust_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22698):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_adjust_timing_phase(input__q input__delta)
+  audio.dsp\liquid_dsp\resamp_rrrf_adjust_timing_phase(input__q input__delta)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-252)
@@ -2987,14 +2987,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28862)
+- [`audio.dsp\resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28862)
 
   Copy object including all internal objects and state
 
   **Call shape [`resamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28862):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_copy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-139)
@@ -3007,14 +3007,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14187)
+- [`audio.dsp\resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14187)
 
   Create arbitrary resampler object from filter prototype
 
   **Call shape [`resamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L14187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_create(input__rate input__m input__fc input__as input__npfb)
+  audio.dsp\liquid_dsp\resamp_rrrf_create(input__rate input__m input__fc input__as input__npfb)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-54)
@@ -3027,14 +3027,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8165)
+- [`audio.dsp\resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8165)
 
   Create arbitrary resampler object with a specified input resampling rate and default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters, abstracting away some of the complexities with the filterbank design. The default parameters are m = 7 (filter semi-length), fc = min(0.49,_rate/2) (filter cutoff frequency), as = 60 dB (filter stop-band attenuation), and npfb = 64 (number of filters in the bank).
 
   **Call shape [`resamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L8165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_create_default(input__rate)
+  audio.dsp\liquid_dsp\resamp_rrrf_create_default(input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-122)
@@ -3047,14 +3047,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28884)
+- [`audio.dsp\resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28884)
 
   Destroy arbitrary resampler object, freeing all internal memory
 
   **Call shape [`resamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-157)
@@ -3067,14 +3067,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22764)
+- [`audio.dsp\resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22764)
 
   Execute arbitrary resampler on a single input sample and store the resulting samples in the output array. The number of output samples depends upon the resampling rate but will be at most \( \lceil{ r \rceil} \) samples.
 
   **Call shape [`resamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22764):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_execute(input__q input__x input__y input__num_written)
+  audio.dsp\liquid_dsp\resamp_rrrf_execute(input__q input__x input__y input__num_written)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-287)
@@ -3087,14 +3087,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22798)
+- [`audio.dsp\resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22798)
 
   Execute arbitrary resampler on a block of input samples and store the resulting samples in the output array. The number of output samples depends upon the resampling rate and the number of input samples but will be at most \( \lceil{ r n_x \rceil} \) samples.
 
   **Call shape [`resamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22798):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_execute_block(input__q input__x input__nx input__y input__ny)
+  audio.dsp\liquid_dsp\resamp_rrrf_execute_block(input__q input__x input__nx input__y input__ny)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-318)
@@ -3107,14 +3107,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28909)
+- [`audio.dsp\resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28909)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`resamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_get_delay(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-187)
@@ -3127,14 +3127,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22811)
+- [`audio.dsp\resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22811)
 
   Get the number of output samples given current state and input buffer size.
 
   **Call shape [`resamp_rrrf_get_num_output`](../../docs/core_catalog/bindings/audio.lm2#L22811):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_num_output(input__q input__num_input)
+  audio.dsp\liquid_dsp\resamp_rrrf_get_num_output(input__q input__num_input)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-266)
@@ -3147,14 +3147,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28873)
+- [`audio.dsp\resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28873)
 
   Get rate of arbitrary resampler
 
   **Call shape [`resamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_rate(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_get_rate(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-215)
@@ -3167,14 +3167,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22777)
+- [`audio.dsp\resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22777)
 
   Get output scaling for resampler
 
   **Call shape [`resamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22777):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_rrrf_get_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5124) · [LMX adapter: audio.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22769) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5192) · [LMX adapter: audio.lm2:22769](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22769)
@@ -3185,14 +3185,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28891)
+- [`audio.dsp\resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28891)
 
   Print resamp object internals to stdout
 
   **Call shape [`resamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L28891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_print(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-169)
@@ -3205,14 +3205,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28898)
+- [`audio.dsp\resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28898)
 
   Reset resamp object internals
 
   **Call shape [`resamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\resamp_rrrf_reset(input__q)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-177)
@@ -3225,14 +3225,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22722)
+- [`audio.dsp\resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22722)
 
   Set rate of arbitrary resampler
 
   **Call shape [`resamp_rrrf_set_rate`](../../docs/core_catalog/bindings/audio.lm2#L22722):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_rate(input__q input__rate)
+  audio.dsp\liquid_dsp\resamp_rrrf_set_rate(input__q input__rate)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-195)
@@ -3245,14 +3245,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22734)
+- [`audio.dsp\resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22734)
 
   Set output scaling for resampler
 
   **Call shape [`resamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22734):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\resamp_rrrf_set_scale(input__q input__scale)
   ```
 
   Source: [liquid.h:5118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5118) · [LMX adapter: audio.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22726) · [liquid.h:5192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Finclude%2Fliquid.h&lang=en#line-5192) · [LMX adapter: audio.lm2:22726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-22726)
@@ -3263,14 +3263,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22746)
+- [`audio.dsp\resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22746)
 
   Set resampling timing phase
 
   **Call shape [`resamp_rrrf_set_timing_phase`](../../docs/core_catalog/bindings/audio.lm2#L22746):**
 
   ```lm2
-  audio\dsp\liquid_dsp\resamp_rrrf_set_timing_phase(input__q input__tau)
+  audio.dsp\liquid_dsp\resamp_rrrf_set_timing_phase(input__q input__tau)
   ```
 
   **C implementation:** [resamp.fixed.proto.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fresamp.fixed.proto.c&lang=en#line-235)
@@ -3296,14 +3296,14 @@ Change sample rate through interpolation and decimation.
 | `_bw`, `_as`, `_beta`, `_type` | Normalized bandwidth, attenuation in dB, roll-off and prototype type. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28921)
+- [`audio.dsp\rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28921)
 
   Copy object including all internal objects and state
 
   **Call shape [`rresamp_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L28921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_copy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-190)
@@ -3316,14 +3316,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26365)
+- [`audio.dsp\rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26365)
 
   Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim. Note that to preserve the input filter coefficients, the greatest common divisor (gcd) is not removed internally from interp and decim when this method is called.
 
   **Call shape [`rresamp_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L26365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create(input__interp input__decim input__m input__h)
+  audio.dsp\liquid_dsp\rresamp_cccf_create(input__interp input__decim input__m input__h)
   ```
 
   **C implementation:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-50)
@@ -3336,14 +3336,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30625)
+- [`audio.dsp\rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30625)
 
   Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters abstracting away some of the complexities with the filterbank design. The default parameters are m = 12 (filter semi-length), bw = 0.5 (filter bandwidth), and as = 60 dB (filter stop-band attenuation)
 
   **Call shape [`rresamp_cccf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_default(input__interp input__decim)
+  audio.dsp\liquid_dsp\rresamp_cccf_create_default(input__interp input__decim)
   ```
 
   **C implementation:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-177)
@@ -3356,14 +3356,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26267)
+- [`audio.dsp\rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26267)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed. the resampler is configured as an interpolator a value of 0.5 (critically filtered) or less is recommended. When the resampler is configured as a decimator, the critical bandwidth is 0.5*_interp/_decim. When _bw < 0, the object will use the appropriate critical bandwidth (interpolation or decimation), 0 < _bw <= 0.5
 
   **Call shape [`rresamp_cccf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_kaiser(input__interp input__decim input__m input__bw input__as)
+  audio.dsp\liquid_dsp\rresamp_cccf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   **C implementation:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-86)
@@ -3376,14 +3376,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16139)
+- [`audio.dsp\rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16139)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed.
 
   **Call shape [`rresamp_cccf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16139):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_create_prototype(input__type input__interp input__decim input__m input__beta)
+  audio.dsp\liquid_dsp\rresamp_cccf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   **C implementation:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-135)
@@ -3396,14 +3396,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28943)
+- [`audio.dsp\rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28943)
 
   Destroy resampler object, freeing all internal memory
 
   **Call shape [`rresamp_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_destroy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-206)
@@ -3416,14 +3416,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22867)
+- [`audio.dsp\rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22867)
 
   Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array. Note that the size of the input and output buffers correspond to the values of the interpolation and decimation rates (\(P\) and \(Q\), respectively) passed when the object was created, even if they share a common divisor. Internally the rational resampler reduces \(P\) and \(Q\) by their greatest common denominator to reduce processing; however sometimes it is convenient to create the object based on expected output/input block sizes.
 
   **Call shape [`rresamp_cccf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22867):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\rresamp_cccf_execute(input__q input__x input__y)
   ```
 
   <details>
@@ -3445,14 +3445,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22884)
+- [`audio.dsp\rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22884)
 
   Execute on a block of samples
 
   **Call shape [`rresamp_cccf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22884):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\rresamp_cccf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-329)
@@ -3465,14 +3465,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28968)
+- [`audio.dsp\rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28968)
 
   Get original interpolation factor when object was created, before removing greatest common divisor
 
   **Call shape [`rresamp_cccf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L28968):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_P(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_P(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-268)
@@ -3485,14 +3485,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28975)
+- [`audio.dsp\rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28975)
 
   Get original decimation factor \(Q\) when object was created before removing greatest common divisor
 
   **Call shape [`rresamp_cccf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L28975):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_Q(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_Q(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-280)
@@ -3505,14 +3505,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28983)
+- [`audio.dsp\rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28983)
 
   Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
 
   **Call shape [`rresamp_cccf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L28983):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_block_len(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_block_len(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-256)
@@ -3525,14 +3525,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28990)
+- [`audio.dsp\rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28990)
 
   Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
 
   **Call shape [`rresamp_cccf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L28990):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_decim(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_decim(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-286)
@@ -3545,14 +3545,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28997)
+- [`audio.dsp\rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28997)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`rresamp_cccf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L28997):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_delay(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_delay(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-250)
@@ -3565,14 +3565,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29004)
+- [`audio.dsp\rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29004)
 
   Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
 
   **Call shape [`rresamp_cccf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29004):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_interp(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_interp(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-274)
@@ -3585,14 +3585,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28932)
+- [`audio.dsp\rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28932)
 
   Get rate of resampler, \(r = P/Q\) = interp/decim
 
   **Call shape [`rresamp_cccf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L28932):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_rate(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_rate(input__q)
   ```
 
   <a id="worked-capi_e444deeb6fa5f4a7"></a>
@@ -3602,7 +3602,7 @@ Change sample rate through interpolation and decimation.
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
+      observed := audio.dsp\liquid_dsp\rresamp_cccf_get_rate(_q)
       difference := observed - reference
   ```
 
@@ -3618,14 +3618,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22850)
+- [`audio.dsp\rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22850)
 
   Get output scaling for filter
 
   **Call shape [`rresamp_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22850):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_cccf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-243)
@@ -3638,14 +3638,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28950)
+- [`audio.dsp\rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28950)
 
   Print resampler object internals to stdout
 
   **Call shape [`rresamp_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L28950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_print(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_print(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-217)
@@ -3658,14 +3658,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28957)
+- [`audio.dsp\rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28957)
 
   Reset resampler object internals
 
   **Call shape [`rresamp_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L28957):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\rresamp_cccf_reset(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-225)
@@ -3678,14 +3678,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22824)
+- [`audio.dsp\rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22824)
 
   Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
 
   **Call shape [`rresamp_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22824):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_cccf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-234)
@@ -3698,14 +3698,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22838)
+- [`audio.dsp\rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22838)
 
   Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output. This effectively updates the internal state of the resampler.
 
   **Call shape [`rresamp_cccf_write`](../../docs/core_catalog/bindings/audio.lm2#L22838):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_cccf_write(input__q input__buf)
+  audio.dsp\liquid_dsp\rresamp_cccf_write(input__q input__buf)
   ```
 
   **C implementation:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-296)
@@ -3718,14 +3718,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29016)
+- [`audio.dsp\rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29016)
 
   Copy object including all internal objects and state
 
   **Call shape [`rresamp_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29016):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_copy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-190)
@@ -3738,14 +3738,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26332)
+- [`audio.dsp\rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26332)
 
   Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim. Note that to preserve the input filter coefficients, the greatest common divisor (gcd) is not removed internally from interp and decim when this method is called.
 
   **Call shape [`rresamp_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L26332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create(input__interp input__decim input__m input__h)
+  audio.dsp\liquid_dsp\rresamp_crcf_create(input__interp input__decim input__m input__h)
   ```
 
   **C implementation:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-50)
@@ -3758,14 +3758,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30639)
+- [`audio.dsp\rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30639)
 
   Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters abstracting away some of the complexities with the filterbank design. The default parameters are m = 12 (filter semi-length), bw = 0.5 (filter bandwidth), and as = 60 dB (filter stop-band attenuation)
 
   **Call shape [`rresamp_crcf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_default(input__interp input__decim)
+  audio.dsp\liquid_dsp\rresamp_crcf_create_default(input__interp input__decim)
   ```
 
   **C implementation:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-177)
@@ -3778,14 +3778,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26284)
+- [`audio.dsp\rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26284)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed. the resampler is configured as an interpolator a value of 0.5 (critically filtered) or less is recommended. When the resampler is configured as a decimator, the critical bandwidth is 0.5*_interp/_decim. When _bw < 0, the object will use the appropriate critical bandwidth (interpolation or decimation), 0 < _bw <= 0.5
 
   **Call shape [`rresamp_crcf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26284):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_kaiser(input__interp input__decim input__m input__bw input__as)
+  audio.dsp\liquid_dsp\rresamp_crcf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   **C implementation:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-86)
@@ -3798,14 +3798,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16157)
+- [`audio.dsp\rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16157)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed.
 
   **Call shape [`rresamp_crcf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16157):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_create_prototype(input__type input__interp input__decim input__m input__beta)
+  audio.dsp\liquid_dsp\rresamp_crcf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   **C implementation:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-135)
@@ -3818,14 +3818,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29038)
+- [`audio.dsp\rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29038)
 
   Destroy resampler object, freeing all internal memory
 
   **Call shape [`rresamp_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29038):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_destroy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-206)
@@ -3838,14 +3838,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22941)
+- [`audio.dsp\rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22941)
 
   Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array. Note that the size of the input and output buffers correspond to the values of the interpolation and decimation rates (\(P\) and \(Q\), respectively) passed when the object was created, even if they share a common divisor. Internally the rational resampler reduces \(P\) and \(Q\) by their greatest common denominator to reduce processing; however sometimes it is convenient to create the object based on expected output/input block sizes.
 
   **Call shape [`rresamp_crcf_execute`](../../docs/core_catalog/bindings/audio.lm2#L22941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\rresamp_crcf_execute(input__q input__x input__y)
   ```
 
   <details>
@@ -3867,14 +3867,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22958)
+- [`audio.dsp\rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22958)
 
   Execute on a block of samples
 
   **Call shape [`rresamp_crcf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L22958):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\rresamp_crcf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-329)
@@ -3887,14 +3887,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29063)
+- [`audio.dsp\rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29063)
 
   Get original interpolation factor when object was created, before removing greatest common divisor
 
   **Call shape [`rresamp_crcf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29063):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_P(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_P(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-268)
@@ -3907,14 +3907,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29070)
+- [`audio.dsp\rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29070)
 
   Get original decimation factor \(Q\) when object was created before removing greatest common divisor
 
   **Call shape [`rresamp_crcf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_Q(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_Q(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-280)
@@ -3927,14 +3927,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29078)
+- [`audio.dsp\rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29078)
 
   Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
 
   **Call shape [`rresamp_crcf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29078):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_block_len(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_block_len(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-256)
@@ -3947,14 +3947,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29085)
+- [`audio.dsp\rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29085)
 
   Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
 
   **Call shape [`rresamp_crcf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29085):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_decim(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_decim(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-286)
@@ -3967,14 +3967,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29092)
+- [`audio.dsp\rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29092)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`rresamp_crcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29092):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_delay(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-250)
@@ -3987,14 +3987,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29099)
+- [`audio.dsp\rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29099)
 
   Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
 
   **Call shape [`rresamp_crcf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29099):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_interp(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_interp(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-274)
@@ -4007,14 +4007,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29027)
+- [`audio.dsp\rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29027)
 
   Get rate of resampler, \(r = P/Q\) = interp/decim
 
   **Call shape [`rresamp_crcf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29027):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_rate(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_rate(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-262)
@@ -4027,14 +4027,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22910)
+- [`audio.dsp\rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22910)
 
   Get output scaling for filter
 
   **Call shape [`rresamp_crcf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_crcf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-243)
@@ -4047,14 +4047,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29045)
+- [`audio.dsp\rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29045)
 
   Print resampler object internals to stdout
 
   **Call shape [`rresamp_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29045):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_print(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_print(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-217)
@@ -4067,14 +4067,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29052)
+- [`audio.dsp\rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29052)
 
   Reset resampler object internals
 
   **Call shape [`rresamp_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29052):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\rresamp_crcf_reset(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-225)
@@ -4087,14 +4087,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22897)
+- [`audio.dsp\rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22897)
 
   Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
 
   **Call shape [`rresamp_crcf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_crcf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-234)
@@ -4107,14 +4107,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22924)
+- [`audio.dsp\rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22924)
 
   Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output. This effectively updates the internal state of the resampler.
 
   **Call shape [`rresamp_crcf_write`](../../docs/core_catalog/bindings/audio.lm2#L22924):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_crcf_write(input__q input__buf)
+  audio.dsp\liquid_dsp\rresamp_crcf_write(input__q input__buf)
   ```
 
   **C implementation:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-296)
@@ -4127,14 +4127,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29111)
+- [`audio.dsp\rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29111)
 
   Copy object including all internal objects and state
 
   **Call shape [`rresamp_rrrf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_copy(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_copy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-190)
@@ -4147,14 +4147,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26348)
+- [`audio.dsp\rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26348)
 
   Create rational-rate resampler object from external coefficients to resample at an exact rate \(P/Q\) = interp/decim. Note that to preserve the input filter coefficients, the greatest common divisor (gcd) is not removed internally from interp and decim when this method is called.
 
   **Call shape [`rresamp_rrrf_create`](../../docs/core_catalog/bindings/audio.lm2#L26348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create(input__interp input__decim input__m input__h)
+  audio.dsp\liquid_dsp\rresamp_rrrf_create(input__interp input__decim input__m input__h)
   ```
 
   **C implementation:** [rresamp.proto.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-50)
@@ -4167,14 +4167,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30653)
+- [`audio.dsp\rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30653)
 
   Create rational resampler object with a specified resampling rate of exactly interp/decim with default parameters. This is a simplified method to provide a basic resampler with a baseline set of parameters abstracting away some of the complexities with the filterbank design. The default parameters are m = 12 (filter semi-length), bw = 0.5 (filter bandwidth), and as = 60 dB (filter stop-band attenuation)
 
   **Call shape [`rresamp_rrrf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L30653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_default(input__interp input__decim)
+  audio.dsp\liquid_dsp\rresamp_rrrf_create_default(input__interp input__decim)
   ```
 
   **C implementation:** [rresamp.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-177)
@@ -4187,14 +4187,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26301)
+- [`audio.dsp\rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26301)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed. the resampler is configured as an interpolator a value of 0.5 (critically filtered) or less is recommended. When the resampler is configured as a decimator, the critical bandwidth is 0.5*_interp/_decim. When _bw < 0, the object will use the appropriate critical bandwidth (interpolation or decimation), 0 < _bw <= 0.5
 
   **Call shape [`rresamp_rrrf_create_kaiser`](../../docs/core_catalog/bindings/audio.lm2#L26301):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_kaiser(input__interp input__decim input__m input__bw input__as)
+  audio.dsp\liquid_dsp\rresamp_rrrf_create_kaiser(input__interp input__decim input__m input__bw input__as)
   ```
 
   **C implementation:** [rresamp.proto.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-86)
@@ -4207,14 +4207,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16175)
+- [`audio.dsp\rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16175)
 
   Create rational-rate resampler object from filter prototype to resample at an exact rate \(P/Q\) = interp/decim. Note that because the filter coefficients are computed internally here, the greatest common divisor (gcd) from _interp and _decim is internally removed to improve speed.
 
   **Call shape [`rresamp_rrrf_create_prototype`](../../docs/core_catalog/bindings/audio.lm2#L16175):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_create_prototype(input__type input__interp input__decim input__m input__beta)
+  audio.dsp\liquid_dsp\rresamp_rrrf_create_prototype(input__type input__interp input__decim input__m input__beta)
   ```
 
   **C implementation:** [rresamp.proto.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-135)
@@ -4227,14 +4227,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29133)
+- [`audio.dsp\rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29133)
 
   Destroy resampler object, freeing all internal memory
 
   **Call shape [`rresamp_rrrf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_destroy(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_destroy(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-206)
@@ -4247,14 +4247,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23014)
+- [`audio.dsp\rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23014)
 
   Execute rational-rate resampler on a block of input samples and store the resulting samples in the output array. Note that the size of the input and output buffers correspond to the values of the interpolation and decimation rates (\(P\) and \(Q\), respectively) passed when the object was created, even if they share a common divisor. Internally the rational resampler reduces \(P\) and \(Q\) by their greatest common denominator to reduce processing; however sometimes it is convenient to create the object based on expected output/input block sizes.
 
   **Call shape [`rresamp_rrrf_execute`](../../docs/core_catalog/bindings/audio.lm2#L23014):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_execute(input__q input__x input__y)
+  audio.dsp\liquid_dsp\rresamp_rrrf_execute(input__q input__x input__y)
   ```
 
   <details>
@@ -4276,14 +4276,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23031)
+- [`audio.dsp\rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23031)
 
   Execute on a block of samples
 
   **Call shape [`rresamp_rrrf_execute_block`](../../docs/core_catalog/bindings/audio.lm2#L23031):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_execute_block(input__q input__x input__n input__y)
+  audio.dsp\liquid_dsp\rresamp_rrrf_execute_block(input__q input__x input__n input__y)
   ```
 
   **C implementation:** [rresamp.proto.c:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-329)
@@ -4296,14 +4296,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29158)
+- [`audio.dsp\rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29158)
 
   Get original interpolation factor when object was created, before removing greatest common divisor
 
   **Call shape [`rresamp_rrrf_get_P`](../../docs/core_catalog/bindings/audio.lm2#L29158):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_P(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_P(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-268)
@@ -4316,14 +4316,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29165)
+- [`audio.dsp\rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29165)
 
   Get original decimation factor \(Q\) when object was created before removing greatest common divisor
 
   **Call shape [`rresamp_rrrf_get_Q`](../../docs/core_catalog/bindings/audio.lm2#L29165):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_Q(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_Q(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-280)
@@ -4336,14 +4336,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29173)
+- [`audio.dsp\rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29173)
 
   Get block length (e.g. greatest common divisor) between original interpolation rate \(P\) and decimation rate \(Q\) values
 
   **Call shape [`rresamp_rrrf_get_block_len`](../../docs/core_catalog/bindings/audio.lm2#L29173):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_block_len(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_block_len(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-256)
@@ -4356,14 +4356,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29180)
+- [`audio.dsp\rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29180)
 
   Get internal decimation factor of resampler, \(Q\), after removing greatest common divisor
 
   **Call shape [`rresamp_rrrf_get_decim`](../../docs/core_catalog/bindings/audio.lm2#L29180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_decim(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_decim(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-286)
@@ -4376,14 +4376,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29187)
+- [`audio.dsp\rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29187)
 
   Get resampler delay (filter semi-length \(m\))
 
   **Call shape [`rresamp_rrrf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29187):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_delay(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_delay(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-250)
@@ -4396,14 +4396,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29194)
+- [`audio.dsp\rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29194)
 
   Get internal interpolation factor of resampler, \(P\), after removing greatest common divisor
 
   **Call shape [`rresamp_rrrf_get_interp`](../../docs/core_catalog/bindings/audio.lm2#L29194):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_interp(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_interp(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-274)
@@ -4416,14 +4416,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29122)
+- [`audio.dsp\rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29122)
 
   Get rate of resampler, \(r = P/Q\) = interp/decim
 
   **Call shape [`rresamp_rrrf_get_rate`](../../docs/core_catalog/bindings/audio.lm2#L29122):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_rate(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_rate(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-262)
@@ -4436,14 +4436,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22997)
+- [`audio.dsp\rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22997)
 
   Get output scaling for filter
 
   **Call shape [`rresamp_rrrf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L22997):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_rrrf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-243)
@@ -4456,14 +4456,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29140)
+- [`audio.dsp\rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29140)
 
   Print resampler object internals to stdout
 
   **Call shape [`rresamp_rrrf_print`](../../docs/core_catalog/bindings/audio.lm2#L29140):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_print(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_print(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-217)
@@ -4476,14 +4476,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29147)
+- [`audio.dsp\rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29147)
 
   Reset resampler object internals
 
   **Call shape [`rresamp_rrrf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29147):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_reset(input__q)
+  audio.dsp\liquid_dsp\rresamp_rrrf_reset(input__q)
   ```
 
   **C implementation:** [rresamp.proto.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-225)
@@ -4496,14 +4496,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22971)
+- [`audio.dsp\rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22971)
 
   Set output scaling for filter, default: \( 2 w \sqrt{P/Q} \)
 
   **Call shape [`rresamp_rrrf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L22971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\rresamp_rrrf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [rresamp.proto.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-234)
@@ -4516,14 +4516,14 @@ Change sample rate through interpolation and decimation.
 
   [Explore: How filtering and resampling reshape signals and control unwanted components](../read.html?doc=html/reading/filters.en.md&lang=en)
 
-- [`audio\dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22985)
+- [`audio.dsp\rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22985)
 
   Write \(Q\) input samples (after removing greatest common divisor) into buffer, but do not compute output. This effectively updates the internal state of the resampler.
 
   **Call shape [`rresamp_rrrf_write`](../../docs/core_catalog/bindings/audio.lm2#L22985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\rresamp_rrrf_write(input__q input__buf)
+  audio.dsp\liquid_dsp\rresamp_rrrf_write(input__q input__buf)
   ```
 
   **C implementation:** [rresamp.proto.c:296](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Frresamp.proto.c&lang=en#line-296)

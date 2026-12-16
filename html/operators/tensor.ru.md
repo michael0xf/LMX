@@ -37,12 +37,12 @@
 | `dev` | Устройство хранения/вычисления CPU или GPU для создаваемого/переносимого тензора. |
 | `data`, `in`, `out` | Исходные значения либо потоки чтения/записи тензора. |
 
-- [`tensor\ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120)
+- [`tensor.ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120)
 
   **Форма вызова [`ut_metal_ctx`](../../docs/core_catalog/bindings/tensor.lm2#L2120):**
 
   ```lm2
-  tensor\utensil\ut_metal_ctx()
+  tensor.utensil\ut_metal_ctx()
   ```
 
   **Реализация в заголовке — варианты исходников:** [utensil.h:887](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-887) · [LMX adapter: tensor.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115) · [utensil.h:904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-904) · [LMX adapter: tensor.lm2:2115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2115)
@@ -55,7 +55,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2095)
+- [`tensor.ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2095)
 
   **Условия сборки**
 
@@ -65,7 +65,7 @@
   **Форма вызова [`ut_to_device`](../../docs/core_catalog/bindings/tensor.lm2#L2095):**
 
   ```lm2
-  tensor\utensil\ut_to_device(input_t input_dev)
+  tensor.utensil\ut_to_device(input_t input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-965) · [LMX adapter: tensor.lm2:2085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2085)
@@ -78,7 +78,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2583)
+- [`tensor.ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2583)
 
   **Условия сборки**
 
@@ -88,7 +88,7 @@
   **Форма вызова [`ut_sync_gpu`](../../docs/core_catalog/bindings/tensor.lm2#L2583):**
 
   ```lm2
-  tensor\utensil\ut_sync_gpu(input_t)
+  tensor.utensil\ut_sync_gpu(input_t)
   ```
 
   **Реализация в заголовке:** [utensil.h:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-959) · [LMX adapter: tensor.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
@@ -101,7 +101,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2574)
+- [`tensor.ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2574)
 
   **Условия сборки**
 
@@ -111,7 +111,7 @@
   **Форма вызова [`ut_sync_cpu`](../../docs/core_catalog/bindings/tensor.lm2#L2574):**
 
   ```lm2
-  tensor\utensil\ut_sync_cpu(input_t)
+  tensor.utensil\ut_sync_cpu(input_t)
   ```
 
   **Реализация в заголовке:** [utensil.h:944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-944) · [LMX adapter: tensor.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
@@ -124,7 +124,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2553)
+- [`tensor.ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2553)
 
   **Условия сборки**
 
@@ -134,7 +134,7 @@
   **Форма вызова [`ut_retain`](../../docs/core_catalog/bindings/tensor.lm2#L2553):**
 
   ```lm2
-  tensor\utensil\ut_retain(input_t)
+  tensor.utensil\ut_retain(input_t)
   ```
 
   **Реализация в заголовке:** [utensil.h:1052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1052) · [LMX adapter: tensor.lm2:2535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2535)
@@ -147,7 +147,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1061)
+- [`tensor.ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1061)
 
   **Условия сборки**
 
@@ -157,7 +157,7 @@
   **Форма вызова [`ut_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1061):**
 
   ```lm2
-  tensor\utensil\ut_alloc(input_ndim input_dim input_dev)
+  tensor.utensil\ut_alloc(input_ndim input_dim input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-993) · [LMX adapter: tensor.lm2:1048](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1048)
@@ -170,7 +170,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2544)
+- [`tensor.ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2544)
 
   **Условия сборки**
 
@@ -180,7 +180,7 @@
   **Форма вызова [`ut_clone`](../../docs/core_catalog/bindings/tensor.lm2#L2544):**
 
   ```lm2
-  tensor\utensil\ut_clone(input_t)
+  tensor.utensil\ut_clone(input_t)
   ```
 
   <a id="worked-capi_8dbff3b9f9b59fd7"></a>
@@ -189,7 +189,7 @@
   Сохраним адрес, возвращённый `ut_clone`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\utensil\ut_tensor tensor\utensil\ut_clone(t)
+  address :@tensor.utensil\ut_tensor tensor.utensil\ut_clone(t)
   hasAddress :int (address != 0)
   ```
 
@@ -205,7 +205,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2565)
+- [`tensor.ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2565)
 
   **Условия сборки**
 
@@ -215,7 +215,7 @@
   **Форма вызова [`ut_free`](../../docs/core_catalog/bindings/tensor.lm2#L2565):**
 
   ```lm2
-  tensor\utensil\ut_free(input_t)
+  tensor.utensil\ut_free(input_t)
   ```
 
   **Реализация в заголовке:** [utensil.h:1035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1035) · [LMX adapter: tensor.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2557)
@@ -228,7 +228,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1043)
+- [`tensor.ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1043)
 
   **Условия сборки**
 
@@ -238,7 +238,7 @@
   **Форма вызова [`ut_from_data`](../../docs/core_catalog/bindings/tensor.lm2#L1043):**
 
   ```lm2
-  tensor\utensil\ut_from_data(input_ndim input_dim input_data input_dev)
+  tensor.utensil\ut_from_data(input_ndim input_dim input_data input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:1020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1020) · [LMX adapter: tensor.lm2:1028](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1028)
@@ -251,7 +251,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1146)
+- [`tensor.ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1146)
 
   **Условия сборки**
 
@@ -261,7 +261,7 @@
   **Форма вызова [`ut_linear_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1146):**
 
   ```lm2
-  tensor\utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
+  tensor.utensil\ut_linear_alloc(input_in input_out input_bias input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:1330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1330) · [LMX adapter: tensor.lm2:1132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1132)
@@ -274,7 +274,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2283)
+- [`tensor.ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2283)
 
   **Условия сборки**
 
@@ -284,7 +284,7 @@
   **Форма вызова [`ut_linear_free`](../../docs/core_catalog/bindings/tensor.lm2#L2283):**
 
   ```lm2
-  tensor\utensil\ut_linear_free(input_l)
+  tensor.utensil\ut_linear_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:1385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1385) · [LMX adapter: tensor.lm2:2275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2275)
@@ -297,7 +297,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1023)
+- [`tensor.ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1023)
 
   **Условия сборки**
 
@@ -307,7 +307,7 @@
   **Форма вызова [`ut_shape_new`](../../docs/core_catalog/bindings/tensor.lm2#L1023):**
 
   ```lm2
-  tensor\utensil\ut_shape_new(input_ndim input_dim)
+  tensor.utensil\ut_shape_new(input_ndim input_dim)
   ```
 
   **Реализация в заголовке:** [utensil.h:932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-932) · [LMX adapter: tensor.lm2:1012](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1012)
@@ -332,7 +332,7 @@
 | `axis`, `axes`, `num_axes`, `starts`, `ends`, `steps` | Выбранные оси, их число, границы и шаги среза. |
 | `target_height`, `target_width`, `splits`, `n_split` | Размер изображения после resize либо длины частей и их число при split. |
 
-- [`tensor\ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2111)
+- [`tensor.ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2111)
 
   **Условия сборки**
 
@@ -342,7 +342,7 @@
   **Форма вызова [`ut_index`](../../docs/core_catalog/bindings/tensor.lm2#L2111):**
 
   ```lm2
-  tensor\utensil\ut_index(input_s input_idx)
+  tensor.utensil\ut_index(input_s input_idx)
   ```
 
   **Реализация в заголовке:** [utensil.h:938](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-938) · [LMX adapter: tensor.lm2:2100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2100)
@@ -355,7 +355,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1893)
+- [`tensor.ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1893)
 
   **Условия сборки**
 
@@ -365,7 +365,7 @@
   **Форма вызова [`ut_view`](../../docs/core_catalog/bindings/tensor.lm2#L1893):**
 
   ```lm2
-  tensor\utensil\ut_view(input_t input_ndim input_dim)
+  tensor.utensil\ut_view(input_t input_ndim input_dim)
   ```
 
   **Реализация в заголовке:** [utensil.h:1054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1054) · [LMX adapter: tensor.lm2:1880](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1880)
@@ -378,7 +378,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L565)
+- [`tensor.mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L565)
 
   Объединение нескольких тензоров на определенной оси
 
@@ -390,7 +390,7 @@
   **Форма вызова [`mt_concat`](../../docs/core_catalog/bindings/tensor.lm2#L565):**
 
   ```lm2
-  tensor\mint\mt_concat(input_inputs input_num_inputs input_axis)
+  tensor.mint\mt_concat(input_inputs input_num_inputs input_axis)
   ```
 
   **Реализация в заголовке:** [mint.h:1322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1322) · [LMX adapter: tensor.lm2:551](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-551)
@@ -403,7 +403,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L294)
+- [`tensor.mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L294)
 
   Изменение размера изображения до определенной цели с использованием билинейной интерполяции
 
@@ -415,7 +415,7 @@
   **Форма вызова [`mt_image_resize`](../../docs/core_catalog/bindings/tensor.lm2#L294):**
 
   ```lm2
-  tensor\mint\mt_image_resize(input_t input_target_height input_target_width)
+  tensor.mint\mt_image_resize(input_t input_target_height input_target_width)
   ```
 
   <a id="worked-capi_790bfbde82b171bc"></a>
@@ -424,7 +424,7 @@
   Сохраним адрес, возвращённый `mt_image_resize`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\mint\mt_tensor tensor\mint\mt_image_resize(t target_height target_width)
+  address :@tensor.mint\mt_tensor tensor.mint\mt_image_resize(t target_height target_width)
   hasAddress :int (address != 0)
   ```
 
@@ -440,7 +440,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L439)
+- [`tensor.mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L439)
 
   Основная function перестановки, которая выбирает подходящую реализацию
 
@@ -452,7 +452,7 @@
   **Форма вызова [`mt_tensor_permute_dims`](../../docs/core_catalog/bindings/tensor.lm2#L439):**
 
   ```lm2
-  tensor\mint\mt_tensor_permute_dims(input_t input_dims)
+  tensor.mint\mt_tensor_permute_dims(input_t input_dims)
   ```
 
   **Реализация в заголовке:** [mint.h:2660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2660) · [LMX adapter: tensor.lm2:426](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-426)
@@ -465,7 +465,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L458)
+- [`tensor.mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L458)
 
   Измените форму тензора на месте. Старая и новая форма должны быть совместимыми.
 
@@ -477,7 +477,7 @@
   **Форма вызова [`mt_tensor_reshape_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L458):**
 
   ```lm2
-  tensor\mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
+  tensor.mint\mt_tensor_reshape_inplace(input_t input_new_shape input_new_ndim)
   ```
 
   **Реализация в заголовке:** [mint.h:3070](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3070) · [LMX adapter: tensor.lm2:444](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-444)
@@ -490,7 +490,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L501)
+- [`tensor.mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L501)
 
   Тензорный срез
 
@@ -502,7 +502,7 @@
   **Форма вызова [`mt_tensor_slice`](../../docs/core_catalog/bindings/tensor.lm2#L501):**
 
   ```lm2
-  tensor\mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
+  tensor.mint\mt_tensor_slice(input_t input_starts input_ends input_axes input_steps input_num_axes)
   ```
 
   **Реализация в заголовке:** [mint.h:2883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2883) · [LMX adapter: tensor.lm2:483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-483)
@@ -515,7 +515,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L403)
+- [`tensor.mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L403)
 
   Разбить тензор на части `n_split`
 
@@ -527,7 +527,7 @@
   **Форма вызова [`mt_tensor_split`](../../docs/core_catalog/bindings/tensor.lm2#L403):**
 
   ```lm2
-  tensor\mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
+  tensor.mint\mt_tensor_split(input_t input_axis input_splits input_n_split input_out)
   ```
 
   **Реализация в заголовке:** [mint.h:3095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3095) · [LMX adapter: tensor.lm2:385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-385)
@@ -540,7 +540,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L790)
+- [`tensor.mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L790)
 
   Сжать тензор по заданной оси
 
@@ -552,7 +552,7 @@
   **Форма вызова [`mt_tensor_squeeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L790):**
 
   ```lm2
-  tensor\mint\mt_tensor_squeeze_inplace(input_t)
+  tensor.mint\mt_tensor_squeeze_inplace(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:3160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3160) · [LMX adapter: tensor.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
@@ -565,7 +565,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L196)
+- [`tensor.mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L196)
 
   Разжать по заданной оси
 
@@ -577,7 +577,7 @@
   **Форма вызова [`mt_tensor_unsqueeze_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L196):**
 
   ```lm2
-  tensor\mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
+  tensor.mint\mt_tensor_unsqueeze_inplace(input_t input_axis)
   ```
 
   **Реализация в заголовке:** [mint.h:3152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3152) · [LMX adapter: tensor.lm2:184](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-184)
@@ -590,7 +590,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1909)
+- [`tensor.ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1909)
 
   **Условия сборки**
 
@@ -600,7 +600,7 @@
   **Форма вызова [`ut_reshape`](../../docs/core_catalog/bindings/tensor.lm2#L1909):**
 
   ```lm2
-  tensor\utensil\ut_reshape(input_t input_ndim input_dims)
+  tensor.utensil\ut_reshape(input_t input_ndim input_dims)
   ```
 
   **Реализация в заголовке:** [utensil.h:1067](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1067) · [LMX adapter: tensor.lm2:1897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1897)
@@ -613,7 +613,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1942)
+- [`tensor.ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1942)
 
   **Условия сборки**
 
@@ -623,7 +623,7 @@
   **Форма вызова [`ut_transpose`](../../docs/core_catalog/bindings/tensor.lm2#L1942):**
 
   ```lm2
-  tensor\utensil\ut_transpose(input_t input_dim0 input_dim1)
+  tensor.utensil\ut_transpose(input_t input_dim0 input_dim1)
   ```
 
   **Реализация в заголовке:** [utensil.h:1073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1073) · [LMX adapter: tensor.lm2:1930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1930)
@@ -653,7 +653,7 @@
 | `alpha`, `beta`, `k`, `size` | Коэффициенты и размер окна local response normalization. |
 | `pads`, `mode`, `x_scale`, `y_scale` | Дополнение границ/режим и коэффициенты изменения ширины/высоты изображения. |
 
-- [`tensor\ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1825)
+- [`tensor.ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1825)
 
   **Условия сборки**
 
@@ -663,7 +663,7 @@
   **Форма вызова [`ew_unary`](../../docs/core_catalog/bindings/tensor.lm2#L1825):**
 
   ```lm2
-  tensor\utensil\ew_unary(input_a input_kern input_fn)
+  tensor.utensil\ew_unary(input_a input_kern input_fn)
   ```
 
   **Реализация в заголовке:** [utensil.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1167) · [LMX adapter: tensor.lm2:1811](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1811)
@@ -676,7 +676,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2062)
+- [`tensor.ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2062)
 
   **Условия сборки**
 
@@ -686,7 +686,7 @@
   **Форма вызова [`ew_binary`](../../docs/core_catalog/bindings/tensor.lm2#L2062):**
 
   ```lm2
-  tensor\utensil\ew_binary(input_a input_b input_kern input_fn)
+  tensor.utensil\ew_binary(input_a input_b input_kern input_fn)
   ```
 
   **Реализация в заголовке:** [utensil.h:1182](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1182) · [LMX adapter: tensor.lm2:2047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2047)
@@ -699,7 +699,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1859)
+- [`tensor.ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1859)
 
   **Условия сборки**
 
@@ -709,7 +709,7 @@
   **Форма вызова [`ut_scale`](../../docs/core_catalog/bindings/tensor.lm2#L1859):**
 
   ```lm2
-  tensor\utensil\ut_scale(input_a input_s)
+  tensor.utensil\ut_scale(input_a input_s)
   ```
 
   **Реализация в заголовке:** [utensil.h:1213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1213) · [LMX adapter: tensor.lm2:1848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1848)
@@ -722,7 +722,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1237)
+- [`tensor.ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1237)
 
   **Условия сборки**
 
@@ -732,7 +732,7 @@
   **Форма вызова [`ew_add`](../../docs/core_catalog/bindings/tensor.lm2#L1237):**
 
   ```lm2
-  tensor\utensil\ew_add(input_out input_a input_b input_n)
+  tensor.utensil\ew_add(input_out input_a input_b input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1155) · [LMX adapter: tensor.lm2:1224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
@@ -745,7 +745,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1249)
+- [`tensor.ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1249)
 
   **Условия сборки**
 
@@ -755,7 +755,7 @@
   **Форма вызова [`ew_div`](../../docs/core_catalog/bindings/tensor.lm2#L1249):**
 
   ```lm2
-  tensor\utensil\ew_div(input_out input_a input_b input_n)
+  tensor.utensil\ew_div(input_out input_a input_b input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1164) · [LMX adapter: tensor.lm2:1224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
@@ -768,7 +768,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1290)
+- [`tensor.ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1290)
 
   **Условия сборки**
 
@@ -778,7 +778,7 @@
   **Форма вызова [`ew_exp`](../../docs/core_catalog/bindings/tensor.lm2#L1290):**
 
   ```lm2
-  tensor\utensil\ew_exp(input_out input_a input_n)
+  tensor.utensil\ew_exp(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1134) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -791,7 +791,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1261)
+- [`tensor.ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1261)
 
   **Условия сборки**
 
@@ -801,7 +801,7 @@
   **Форма вызова [`ew_mul`](../../docs/core_catalog/bindings/tensor.lm2#L1261):**
 
   ```lm2
-  tensor\utensil\ew_mul(input_out input_a input_b input_n)
+  tensor.utensil\ew_mul(input_out input_a input_b input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1161) · [LMX adapter: tensor.lm2:1224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
@@ -814,7 +814,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1323)
+- [`tensor.ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1323)
 
   **Условия сборки**
 
@@ -824,7 +824,7 @@
   **Форма вызова [`ew_neg`](../../docs/core_catalog/bindings/tensor.lm2#L1323):**
 
   ```lm2
-  tensor\utensil\ew_neg(input_out input_a input_n)
+  tensor.utensil\ew_neg(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1131) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -837,7 +837,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1273)
+- [`tensor.ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1273)
 
   **Условия сборки**
 
@@ -847,7 +847,7 @@
   **Форма вызова [`ew_sub`](../../docs/core_catalog/bindings/tensor.lm2#L1273):**
 
   ```lm2
-  tensor\utensil\ew_sub(input_out input_a input_b input_n)
+  tensor.utensil\ew_sub(input_out input_a input_b input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1158) · [LMX adapter: tensor.lm2:1224](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1224)
@@ -860,7 +860,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L643)
+- [`tensor.mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L643)
 
   Поэлементное сложение
 
@@ -872,7 +872,7 @@
   **Форма вызова [`mt_add`](../../docs/core_catalog/bindings/tensor.lm2#L643):**
 
   ```lm2
-  tensor\mint\mt_add(input_a input_b)
+  tensor.mint\mt_add(input_a input_b)
   ```
 
   **Реализация в заголовке:** [mint.h:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1233) · [LMX adapter: tensor.lm2:631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
@@ -885,7 +885,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L655)
+- [`tensor.mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L655)
 
   Поэлементное деление
 
@@ -897,7 +897,7 @@
   **Форма вызова [`mt_div`](../../docs/core_catalog/bindings/tensor.lm2#L655):**
 
   ```lm2
-  tensor\mint\mt_div(input_a input_b)
+  tensor.mint\mt_div(input_a input_b)
   ```
 
   **Реализация в заголовке:** [mint.h:1689](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1689) · [LMX adapter: tensor.lm2:631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
@@ -910,7 +910,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L627)
+- [`tensor.mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L627)
 
   Поэлементное возведение в степень
 
@@ -922,7 +922,7 @@
   **Форма вызова [`mt_exp`](../../docs/core_catalog/bindings/tensor.lm2#L627):**
 
   ```lm2
-  tensor\mint\mt_exp(input_a)
+  tensor.mint\mt_exp(input_a)
   ```
 
   <a id="worked-capi_4587ad6c4485d03e"></a>
@@ -931,7 +931,7 @@
   Сохраним адрес, возвращённый `mt_exp`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\mint\mt_tensor tensor\mint\mt_exp(a)
+  address :@tensor.mint\mt_tensor tensor.mint\mt_exp(a)
   hasAddress :int (address != 0)
   ```
 
@@ -947,7 +947,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L421)
+- [`tensor.mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L421)
 
   Стандартизируйте изображение тензора RGB. И mu, и std должны иметь элементы 3.
 
@@ -959,7 +959,7 @@
   **Форма вызова [`mt_image_standardize`](../../docs/core_catalog/bindings/tensor.lm2#L421):**
 
   ```lm2
-  tensor\mint\mt_image_standardize(input_t input_mu input_std)
+  tensor.mint\mt_image_standardize(input_t input_mu input_std)
   ```
 
   **Реализация в заголовке:** [mint.h:1798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1798) · [LMX adapter: tensor.lm2:408](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-408)
@@ -972,7 +972,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
+- [`tensor.mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218)
 
   Местная норма реагирования, представленная в статье AlexNet.
 
@@ -984,7 +984,7 @@
   **Форма вызова [`mt_local_response_norm`](../../docs/core_catalog/bindings/tensor.lm2#L218):**
 
   ```lm2
-  tensor\mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
+  tensor.mint\mt_local_response_norm(input_t input_size input_alpha input_beta input_k)
   ```
 
   **Реализация в заголовке:** [mint.h:1875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1875) · [LMX adapter: tensor.lm2:201](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-201)
@@ -997,7 +997,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L679)
+- [`tensor.mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L679)
 
   Поэлементное умножение
 
@@ -1009,7 +1009,7 @@
   **Форма вызова [`mt_mul`](../../docs/core_catalog/bindings/tensor.lm2#L679):**
 
   ```lm2
-  tensor\mint\mt_mul(input_a input_b)
+  tensor.mint\mt_mul(input_a input_b)
   ```
 
   **Реализация в заголовке:** [mint.h:2453](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2453) · [LMX adapter: tensor.lm2:631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
@@ -1022,7 +1022,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L691)
+- [`tensor.mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L691)
 
   Поэлементное вычитание
 
@@ -1034,7 +1034,7 @@
   **Форма вызова [`mt_sub`](../../docs/core_catalog/bindings/tensor.lm2#L691):**
 
   ```lm2
-  tensor\mint\mt_sub(input_a input_b)
+  tensor.mint\mt_sub(input_a input_b)
   ```
 
   **Реализация в заголовке:** [mint.h:2804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2804) · [LMX adapter: tensor.lm2:631](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-631)
@@ -1047,7 +1047,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L706)
+- [`tensor.mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L706)
 
   Клонировать тензор. Новый тензор будет управлять собственной областью memory для своих данных.
 
@@ -1059,7 +1059,7 @@
   **Форма вызова [`mt_tensor_clone`](../../docs/core_catalog/bindings/tensor.lm2#L706):**
 
   ```lm2
-  tensor\mint\mt_tensor_clone(input_t)
+  tensor.mint\mt_tensor_clone(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:744](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-744) · [LMX adapter: tensor.lm2:695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-695)
@@ -1072,7 +1072,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L721)
+- [`tensor.mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L721)
 
   Получить количество элементов тензора
 
@@ -1084,7 +1084,7 @@
   **Форма вызова [`mt_tensor_count_element`](../../docs/core_catalog/bindings/tensor.lm2#L721):**
 
   ```lm2
-  tensor\mint\mt_tensor_count_element(input_t)
+  tensor.mint\mt_tensor_count_element(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-748) · [LMX adapter: tensor.lm2:710](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-710)
@@ -1097,7 +1097,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L757)
+- [`tensor.mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L757)
 
   Вспомогательная function для печати сводки тензора
 
@@ -1109,7 +1109,7 @@
   **Форма вызова [`mt_tensor_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L757):**
 
   ```lm2
-  tensor\mint\mt_tensor_debug_info(input_t)
+  tensor.mint\mt_tensor_debug_info(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:3226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3226) · [LMX adapter: tensor.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
@@ -1122,7 +1122,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L478)
+- [`tensor.mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L478)
 
   Эта function дополняет тензор размерами до 4.
 
@@ -1134,7 +1134,7 @@
   **Форма вызова [`mt_tensor_pad`](../../docs/core_catalog/bindings/tensor.lm2#L478):**
 
   ```lm2
-  tensor\mint\mt_tensor_pad(input_t input_pads input_mode)
+  tensor.mint\mt_tensor_pad(input_t input_pads input_mode)
   ```
 
   <details>
@@ -1154,7 +1154,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L779)
+- [`tensor.mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L779)
 
   Распечатать представление тензорного содержимого
 
@@ -1166,7 +1166,7 @@
   **Форма вызова [`mt_tensor_print`](../../docs/core_catalog/bindings/tensor.lm2#L779):**
 
   ```lm2
-  tensor\mint\mt_tensor_print(input_t)
+  tensor.mint\mt_tensor_print(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:3035](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3035) · [LMX adapter: tensor.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
@@ -1179,7 +1179,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L162)
+- [`tensor.mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L162)
 
   4D-тензор с повышенной дискретизацией (NCHW, пакет изображений). Режим масштабирования 0: ближайший, 1: билинейный.
 
@@ -1191,7 +1191,7 @@
   **Форма вызова [`mt_upsample`](../../docs/core_catalog/bindings/tensor.lm2#L162):**
 
   ```lm2
-  tensor\mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
+  tensor.mint\mt_upsample(input_input input_x_scale input_y_scale input_mode)
   ```
 
   **Реализация в заголовке:** [mint.h:2813](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2813) · [LMX adapter: tensor.lm2:145](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-145)
@@ -1204,7 +1204,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2452)
+- [`tensor.ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2452)
 
   **Условия сборки**
 
@@ -1214,7 +1214,7 @@
   **Форма вызова [`ut_add`](../../docs/core_catalog/bindings/tensor.lm2#L2452):**
 
   ```lm2
-  tensor\utensil\ut_add(input_a input_b)
+  tensor.utensil\ut_add(input_a input_b)
   ```
 
   **Реализация в заголовке:** [utensil.h:1209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1209) · [LMX adapter: tensor.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
@@ -1227,7 +1227,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2462)
+- [`tensor.ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2462)
 
   **Условия сборки**
 
@@ -1237,7 +1237,7 @@
   **Форма вызова [`ut_div`](../../docs/core_catalog/bindings/tensor.lm2#L2462):**
 
   ```lm2
-  tensor\utensil\ut_div(input_a input_b)
+  tensor.utensil\ut_div(input_a input_b)
   ```
 
   **Реализация в заголовке:** [utensil.h:1212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1212) · [LMX adapter: tensor.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
@@ -1250,7 +1250,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2375)
+- [`tensor.ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2375)
 
   **Условия сборки**
 
@@ -1260,7 +1260,7 @@
   **Форма вызова [`ut_exp`](../../docs/core_catalog/bindings/tensor.lm2#L2375):**
 
   ```lm2
-  tensor\utensil\ut_exp(input_a)
+  tensor.utensil\ut_exp(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1202) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -1273,7 +1273,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2482)
+- [`tensor.ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2482)
 
   **Условия сборки**
 
@@ -1283,7 +1283,7 @@
   **Форма вызова [`ut_mul`](../../docs/core_catalog/bindings/tensor.lm2#L2482):**
 
   ```lm2
-  tensor\utensil\ut_mul(input_a input_b)
+  tensor.utensil\ut_mul(input_a input_b)
   ```
 
   **Реализация в заголовке:** [utensil.h:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1211) · [LMX adapter: tensor.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
@@ -1296,7 +1296,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2402)
+- [`tensor.ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2402)
 
   **Условия сборки**
 
@@ -1306,7 +1306,7 @@
   **Форма вызова [`ut_neg`](../../docs/core_catalog/bindings/tensor.lm2#L2402):**
 
   ```lm2
-  tensor\utensil\ut_neg(input_a)
+  tensor.utensil\ut_neg(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1201) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -1319,7 +1319,7 @@
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2492)
+- [`tensor.ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2492)
 
   **Условия сборки**
 
@@ -1329,7 +1329,7 @@
   **Форма вызова [`ut_sub`](../../docs/core_catalog/bindings/tensor.lm2#L2492):**
 
   ```lm2
-  tensor\utensil\ut_sub(input_a input_b)
+  tensor.utensil\ut_sub(input_a input_b)
   ```
 
   **Реализация в заголовке:** [utensil.h:1210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1210) · [LMX adapter: tensor.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
@@ -1349,10 +1349,10 @@
 
 ```lm2
 TensorElements:
-    samples :@tensor\mint\mt_tensor
+    samples :@tensor.mint\mt_tensor
     return: int
     run:
-        return: tensor\mint\mt_tensor_count_element(samples)
+        return: tensor.mint\mt_tensor_count_element(samples)
 ```
 
 Получим 24. При последовательном чтении нумерация идёт от 0 до 23.
@@ -1372,7 +1372,7 @@ TensorElements:
 | `ta`, `tb` | Признаки транспонирования операндов перед умножением. |
 | `m`, `n`, `k`, `c` | В `gemm` результат `c` имеет размер m×n, внутренняя размерность произведения — k. |
 
-- [`tensor\gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1007)
+- [`tensor.gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1007)
 
   **Условия сборки**
 
@@ -1382,7 +1382,7 @@ TensorElements:
   **Форма вызова [`gemm`](../../docs/core_catalog/bindings/tensor.lm2#L1007):**
 
   ```lm2
-  tensor\utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
+  tensor.utensil\gemm(input_a input_b input_c input_m input_n input_k input_ta input_tb)
   ```
 
   **Реализация в заголовке:** [utensil.h:1235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1235) · [LMX adapter: tensor.lm2:989](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-989)
@@ -1395,7 +1395,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L667)
+- [`tensor.mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L667)
 
   Умножение матриц. И a, и b должны иметь размеры 2.
 
@@ -1407,7 +1407,7 @@ TensorElements:
   **Форма вызова [`mt_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L667):**
 
   ```lm2
-  tensor\mint\mt_matmul(input_a input_b)
+  tensor.mint\mt_matmul(input_a input_b)
   ```
 
   <a id="worked-capi_0a4443a4477ca02f"></a>
@@ -1416,7 +1416,7 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_matmul`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\mint\mt_tensor tensor\mint\mt_matmul(a b)
+  address :@tensor.mint\mt_tensor tensor.mint\mt_matmul(a b)
   hasAddress :int (address != 0)
   ```
 
@@ -1449,20 +1449,20 @@ TensorElements:
               av := [1, 2, 3, 4]
               bv := [2, 0, 1, 2]
               expected := [4, 4, 10, 8]
-          @tensor\mint\mt_tensor:
-              a := tensor\mt_tensor_alloc_values(@shape[0] 2 @av[0])
-              b := tensor\mt_tensor_alloc_values(@shape[0] 2 @bv[0])
+          @tensor.mint\mt_tensor:
+              a := tensor.mt_tensor_alloc_values(@shape[0] 2 @av[0])
+              b := tensor.mt_tensor_alloc_values(@shape[0] 2 @bv[0])
           Standard\assert(a != 0 && b != 0)
-          out :@tensor\mint\mt_tensor tensor\mt_matmul(a b)
+          out :@tensor.mint\mt_tensor tensor.mt_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\ndim = 2 && out\shape[0] = 2 && out\shape[1] = 2)
           i :int 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
-          tensor\mt_tensor_free(out)
-          tensor\mt_tensor_free(b)
-          tensor\mt_tensor_free(a)
+          tensor.mt_tensor_free(out)
+          tensor.mt_tensor_free(b)
+          tensor.mt_tensor_free(a)
           Standard\puts("matrix product = [[4, 4], [10, 8]]")
           return: 0
   ```
@@ -1471,7 +1471,7 @@ TensorElements:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_mint_matrix_product.lm3&lang=ru&ref=main#line-1)
 
-- [`tensor\ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2472)
+- [`tensor.ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2472)
 
   **Условия сборки**
 
@@ -1481,7 +1481,7 @@ TensorElements:
   **Форма вызова [`ut_matmul`](../../docs/core_catalog/bindings/tensor.lm2#L2472):**
 
   ```lm2
-  tensor\utensil\ut_matmul(input_a input_b)
+  tensor.utensil\ut_matmul(input_a input_b)
   ```
 
   **Реализация в заголовке:** [utensil.h:1250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1250) · [LMX adapter: tensor.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2442)
@@ -1511,20 +1511,20 @@ TensorElements:
               av := [1, 2, 3, 4]
               bv := [2, 0, 1, 2]
               expected := [4, 4, 10, 8]
-          @tensor\utensil\ut_tensor:
-              a := tensor\ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
-              b := tensor\ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
+          @tensor.utensil\ut_tensor:
+              a := tensor.ut_from_data(2 @shape[0] @av[0] UtensilNative\cpuDevice())
+              b := tensor.ut_from_data(2 @shape[0] @bv[0] UtensilNative\cpuDevice())
           Standard\assert(a != 0 && b != 0)
-          out :@tensor\utensil\ut_tensor tensor\ut_matmul(a b)
+          out :@tensor.utensil\ut_tensor tensor.ut_matmul(a b)
           Standard\assert(out != 0)
           Standard\assert(out\shape\ndim = 2 && out\shape\shape[0] = 2 && out\shape\shape[1] = 2)
           i :int 0
           while: i < 4
               Standard\assert(out\data[i] = expected[i])
               i := i + 1
-          tensor\ut_free(out)
-          tensor\ut_free(b)
-          tensor\ut_free(a)
+          tensor.ut_free(out)
+          tensor.ut_free(b)
+          tensor.ut_free(a)
           Standard\puts("matrix product = [[4, 4], [10, 8]]")
           return: 0
   ```
@@ -1533,7 +1533,7 @@ TensorElements:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_utensil_matrix_product.lm3&lang=ru&ref=main#line-1)
 
-- [`tensor\ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2080)
+- [`tensor.ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2080)
 
   **Условия сборки**
 
@@ -1543,7 +1543,7 @@ TensorElements:
   **Форма вызова [`ut_matmul_t`](../../docs/core_catalog/bindings/tensor.lm2#L2080):**
 
   ```lm2
-  tensor\utensil\ut_matmul_t(input_a input_b input_ta input_tb)
+  tensor.utensil\ut_matmul_t(input_a input_b input_ta input_tb)
   ```
 
   **Реализация в заголовке:** [utensil.h:1301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1301) · [LMX adapter: tensor.lm2:2067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2067)
@@ -1566,7 +1566,7 @@ TensorElements:
 | `l`, `cache`, `training` | Слой, сохраняемые промежуточные значения и режим обучения. |
 | `callbak`, `data`, `kind` | Callback пользовательского слоя, его данные и вид операции. |
 
-- [`tensor\mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L823)
+- [`tensor.mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L823)
 
   Аффинное преобразование, т. е. matmul(x, w) + b. Тензор b должен иметь одно измерение с длиной конечного измерения результата matmul. Операция сложения будет транслировать b по первому измерению matmul(x, w).
 
@@ -1578,7 +1578,7 @@ TensorElements:
   **Форма вызова [`mt_affine`](../../docs/core_catalog/bindings/tensor.lm2#L823):**
 
   ```lm2
-  tensor\mint\mt_affine(input_x input_w input_b)
+  tensor.mint\mt_affine(input_x input_w input_b)
   ```
 
   **Реализация в заголовке:** [mint.h:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1249) · [LMX adapter: tensor.lm2:809](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-809)
@@ -1591,12 +1591,12 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L602)
+- [`tensor.mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L602)
 
   **Форма вызова [`mt_layer_debug_info`](../../docs/core_catalog/bindings/tensor.lm2#L602):**
 
   ```lm2
-  tensor\mint\mt_layer_debug_info(input_l)
+  tensor.mint\mt_layer_debug_info(input_l)
   ```
 
   **Реализация в заголовке:** [mint.h:4187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4187) · [LMX adapter: tensor.lm2:597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-597)
@@ -1609,12 +1609,12 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L575)
+- [`tensor.mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L575)
 
   **Форма вызова [`mt_layer_kind_to_string`](../../docs/core_catalog/bindings/tensor.lm2#L575):**
 
   ```lm2
-  tensor\mint\mt_layer_kind_to_string(input_kind)
+  tensor.mint\mt_layer_kind_to_string(input_kind)
   ```
 
   <a id="worked-capi_6d1b16293d2ef2f6"></a>
@@ -1623,7 +1623,7 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_layer_kind_to_string`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char tensor\mint\mt_layer_kind_to_string(kind)
+  const: address :@char tensor.mint\mt_layer_kind_to_string(kind)
   hasAddress :int (address != 0)
   ```
 
@@ -1639,12 +1639,12 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L96)
+- [`tensor.mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L96)
 
   **Форма вызова [`mt_model_get_output`](../../docs/core_catalog/bindings/tensor.lm2#L96):**
 
   ```lm2
-  tensor\mint\mt_model_get_output(input_model input_name)
+  tensor.mint\mt_model_get_output(input_model input_name)
   ```
 
   **Реализация в заголовке:** [mint.h:4105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4105) · [LMX adapter: tensor.lm2:89](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-89)
@@ -1657,12 +1657,12 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L123)
+- [`tensor.mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L123)
 
   **Форма вызова [`mt_model_run`](../../docs/core_catalog/bindings/tensor.lm2#L123):**
 
   ```lm2
-  tensor\mint\mt_model_run(input_model input_callbak input_data)
+  tensor.mint\mt_model_run(input_model input_callbak input_data)
   ```
 
   **Реализация в заголовке:** [mint.h:4120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4120) · [LMX adapter: tensor.lm2:114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-114)
@@ -1675,12 +1675,12 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L109)
+- [`tensor.mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L109)
 
   **Форма вызова [`mt_model_set_input`](../../docs/core_catalog/bindings/tensor.lm2#L109):**
 
   ```lm2
-  tensor\mint\mt_model_set_input(input_model input_name input_t)
+  tensor.mint\mt_model_set_input(input_model input_name input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:4172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-4172) · [LMX adapter: tensor.lm2:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-101)
@@ -1693,7 +1693,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1471)
+- [`tensor.ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1471)
 
   stats and update running_mean/running_var (EMA); training=false вместо этого нормализуется с текущей статистикой (оценка/вывод), что соответствует nn.BatchNorm2d.
 
@@ -1705,7 +1705,7 @@ TensorElements:
   **Форма вызова [`ut_batchnorm2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1471):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
+  tensor.utensil\ut_batchnorm2d_forward(input_l input_x input_training input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:2392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2392) · [LMX adapter: tensor.lm2:1451](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1451)
@@ -1727,7 +1727,7 @@ TensorElements:
 | `keep_dims` | Сохраняет сведённую ось с размером 1. |
 | `reduce_op`, `init_val` | Callback объединения двух значений и начальное значение накопителя. |
 
-- [`tensor\mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L237)
+- [`tensor.mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L237)
 
   Найдите максимальные значения по размерам
 
@@ -1739,7 +1739,7 @@ TensorElements:
   **Форма вызова [`mt_max`](../../docs/core_catalog/bindings/tensor.lm2#L237):**
 
   ```lm2
-  tensor\mint\mt_max(input_input input_axis input_keep_dims)
+  tensor.mint\mt_max(input_input input_axis input_keep_dims)
   ```
 
   <a id="worked-capi_e14346718031e20b"></a>
@@ -1748,7 +1748,7 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_max`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\mint\mt_tensor tensor\mint\mt_max(input axis keep_dims)
+  address :@tensor.mint\mt_tensor tensor.mint\mt_max(input axis keep_dims)
   hasAddress :int (address != 0)
   ```
 
@@ -1764,7 +1764,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L250)
+- [`tensor.mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L250)
 
   Найдите средние значения по измерениям
 
@@ -1776,7 +1776,7 @@ TensorElements:
   **Форма вызова [`mt_mean`](../../docs/core_catalog/bindings/tensor.lm2#L250):**
 
   ```lm2
-  tensor\mint\mt_mean(input_input input_axis input_keep_dims)
+  tensor.mint\mt_mean(input_input input_axis input_keep_dims)
   ```
 
   **Реализация в заголовке:** [mint.h:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2433) · [LMX adapter: tensor.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
@@ -1789,7 +1789,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L263)
+- [`tensor.mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L263)
 
   Найдите минимальные значения по размерам
 
@@ -1801,7 +1801,7 @@ TensorElements:
   **Форма вызова [`mt_min`](../../docs/core_catalog/bindings/tensor.lm2#L263):**
 
   ```lm2
-  tensor\mint\mt_min(input_input input_axis input_keep_dims)
+  tensor.mint\mt_min(input_input input_axis input_keep_dims)
   ```
 
   **Реализация в заголовке:** [mint.h:2448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2448) · [LMX adapter: tensor.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
@@ -1814,7 +1814,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L380)
+- [`tensor.mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L380)
 
   Общая function сокращения
 
@@ -1826,7 +1826,7 @@ TensorElements:
   **Форма вызова [`mt_reduce`](../../docs/core_catalog/bindings/tensor.lm2#L380):**
 
   ```lm2
-  tensor\mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
+  tensor.mint\mt_reduce(input_t input_axis input_reduce_op input_init_val input_keep_dims)
   ```
 
   **Реализация в заголовке:** [mint.h:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:360](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-360)
@@ -1839,7 +1839,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L276)
+- [`tensor.mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L276)
 
   Найдите значения суммы по измерениям
 
@@ -1851,7 +1851,7 @@ TensorElements:
   **Форма вызова [`mt_sum`](../../docs/core_catalog/bindings/tensor.lm2#L276):**
 
   ```lm2
-  tensor\mint\mt_sum(input_input input_axis input_keep_dims)
+  tensor.mint\mt_sum(input_input input_axis input_keep_dims)
   ```
 
   **Реализация в заголовке:** [mint.h:2809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2809) · [LMX adapter: tensor.lm2:223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-223)
@@ -1874,12 +1874,12 @@ TensorElements:
 | `t`, `model`, `l`, `c` | Тензор, модель, слой или cache, ресурсы которых освобождаются. |
 | `dev` | Устройство размещения данных тензора. |
 
-- [`tensor\mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L611)
+- [`tensor.mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L611)
 
   **Форма вызова [`mt_model_free`](../../docs/core_catalog/bindings/tensor.lm2#L611):**
 
   ```lm2
-  tensor\mint\mt_model_free(input_model)
+  tensor.mint\mt_model_free(input_model)
   ```
 
   **Реализация в заголовке:** [mint.h:3590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3590) · [LMX adapter: tensor.lm2:607](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-607)
@@ -1892,7 +1892,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L32)
+- [`tensor.mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L32)
 
   Выделить тензор без инициализации значения
 
@@ -1904,7 +1904,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L32):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc(input_shape input_ndim)
+  tensor.mint\mt_tensor_alloc(input_shape input_ndim)
   ```
 
   **Реализация в заголовке:** [mint.h:3185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3185) · [LMX adapter: tensor.lm2:19](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
@@ -1917,7 +1917,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L64)
+- [`tensor.mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L64)
 
   Выделите тензор и заполните данные постоянным значением
 
@@ -1929,7 +1929,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_alloc_fill`](../../docs/core_catalog/bindings/tensor.lm2#L64):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
+  tensor.mint\mt_tensor_alloc_fill(input_shape input_ndim input_value)
   ```
 
   **Реализация в заголовке:** [mint.h:3199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3199) · [LMX adapter: tensor.lm2:49](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-49)
@@ -1942,7 +1942,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L44)
+- [`tensor.mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L44)
 
   Выделите тензор и заполните данные случайными значениями в диапазоне от 0 до 1.
 
@@ -1954,7 +1954,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_alloc_random`](../../docs/core_catalog/bindings/tensor.lm2#L44):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_random(input_shape input_ndim)
+  tensor.mint\mt_tensor_alloc_random(input_shape input_ndim)
   ```
 
   **Реализация в заголовке:** [mint.h:3217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3217) · [LMX adapter: tensor.lm2:19](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-19)
@@ -1967,7 +1967,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L84)
+- [`tensor.mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L84)
 
   Выделите тензор и заполните данные указанным array значений.
 
@@ -1979,7 +1979,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_alloc_values`](../../docs/core_catalog/bindings/tensor.lm2#L84):**
 
   ```lm2
-  tensor\mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
+  tensor.mint\mt_tensor_alloc_values(input_shape input_ndim input_values)
   ```
 
   **Реализация в заголовке:** [mint.h:3208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3208) · [LMX adapter: tensor.lm2:69](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-69)
@@ -1992,7 +1992,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L768)
+- [`tensor.mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L768)
 
   Свободный тензор
 
@@ -2004,7 +2004,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_free`](../../docs/core_catalog/bindings/tensor.lm2#L768):**
 
   ```lm2
-  tensor\mint\mt_tensor_free(input_t)
+  tensor.mint\mt_tensor_free(input_t)
   ```
 
   <a id="worked-capi_71ba831c07f927f5"></a>
@@ -2014,7 +2014,7 @@ TensorElements:
 
   ```lm2
   if: releasePending
-      tensor\mint\mt_tensor_free(t)
+      tensor.mint\mt_tensor_free(t)
       releasePending := 0
   ```
 
@@ -2030,7 +2030,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1204)
+- [`tensor.ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1204)
 
   **Условия сборки**
 
@@ -2040,7 +2040,7 @@ TensorElements:
   **Форма вызова [`ut_batchnorm2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1204):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_alloc(input_c input_dev)
+  tensor.utensil\ut_batchnorm2d_alloc(input_c input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:2373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2373) · [LMX adapter: tensor.lm2:1193](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1193)
@@ -2053,7 +2053,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2162)
+- [`tensor.ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2162)
 
   **Условия сборки**
 
@@ -2063,7 +2063,7 @@ TensorElements:
   **Форма вызова [`ut_batchnorm2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2162):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_cache_free(input_c)
+  tensor.utensil\ut_batchnorm2d_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:2573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2573) · [LMX adapter: tensor.lm2:2153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2153)
@@ -2076,7 +2076,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2148)
+- [`tensor.ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2148)
 
   **Условия сборки**
 
@@ -2086,7 +2086,7 @@ TensorElements:
   **Форма вызова [`ut_batchnorm2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2148):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_free(input_l)
+  tensor.utensil\ut_batchnorm2d_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2577) · [LMX adapter: tensor.lm2:2139](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2139)
@@ -2104,12 +2104,12 @@ TensorElements:
 
 **Аргументы:** `filename` — Файл сериализованной модели для чтения либо записи указанной операцией.
 
-- [`tensor\mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L14)
+- [`tensor.mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L14)
 
   **Форма вызова [`mt_model_load`](../../docs/core_catalog/bindings/tensor.lm2#L14):**
 
   ```lm2
-  tensor\mint\mt_model_load(input_filename)
+  tensor.mint\mt_model_load(input_filename)
   ```
 
   **Реализация в заголовке:** [mint.h:3570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-3570) · [LMX adapter: tensor.lm2:9](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-9)
@@ -2122,7 +2122,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L592)
+- [`tensor.mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L592)
 
   Загрузите изображение в виде тензора формы CxHxW. C — количество каналов, H — высота изображения, W — ширина изображения.
 
@@ -2134,7 +2134,7 @@ TensorElements:
   **Форма вызова [`mt_tensor_load_image`](../../docs/core_catalog/bindings/tensor.lm2#L592):**
 
   ```lm2
-  tensor\mint\mt_tensor_load_image(input_filename)
+  tensor.mint\mt_tensor_load_image(input_filename)
   ```
 
   <a id="worked-capi_2e17e0f214a978b2"></a>
@@ -2143,7 +2143,7 @@ TensorElements:
   Сохраним адрес, возвращённый `mt_tensor_load_image`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\mint\mt_tensor tensor\mint\mt_tensor_load_image(filename)
+  address :@tensor.mint\mt_tensor tensor.mint\mt_tensor_load_image(filename)
   hasAddress :int (address != 0)
   ```
 
@@ -2167,7 +2167,7 @@ TensorElements:
 | `l`, `d`, `dev` | Состояние LayerNorm, размер последней оси и устройство хранения параметров. |
 | `x`, `cache`, `c` | Входной тензор и cache статистики для последующего backward; `cache_free` освобождает его. |
 
-- [`tensor\ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1219)
+- [`tensor.ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1219)
 
   **Условия сборки**
 
@@ -2177,7 +2177,7 @@ TensorElements:
   **Форма вызова [`ut_layernorm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1219):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_alloc(input_d input_dev)
+  tensor.utensil\ut_layernorm_alloc(input_d input_dev)
   ```
 
   <a id="worked-capi_8149f5151d020171"></a>
@@ -2188,10 +2188,10 @@ TensorElements:
   ```lm2
   ReadUtLayernormAlloc:
       d :int
-      dev :tensor\utensil\ut_dev
-      return: tensor\utensil\ut_layernorm
+      dev :tensor.utensil\ut_dev
+      return: tensor.utensil\ut_layernorm
       run:
-          return: tensor\utensil\ut_layernorm_alloc(d dev)
+          return: tensor.utensil\ut_layernorm_alloc(d dev)
   ```
 
   При вызове `run` получим значение типа `ut_layernorm`. Его можно передать следующему методу с таким же типом входа.
@@ -2206,7 +2206,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2270)
+- [`tensor.ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2270)
 
   **Условия сборки**
 
@@ -2216,7 +2216,7 @@ TensorElements:
   **Форма вызова [`ut_layernorm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2270):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_cache_free(input_c)
+  tensor.utensil\ut_layernorm_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:1585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1585) · [LMX adapter: tensor.lm2:2261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2261)
@@ -2229,7 +2229,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1633)
+- [`tensor.ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1633)
 
   **Условия сборки**
 
@@ -2239,7 +2239,7 @@ TensorElements:
   **Форма вызова [`ut_layernorm_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1633):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_forward(input_l input_x input_cache)
+  tensor.utensil\ut_layernorm_forward(input_l input_x input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:1446](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1446) · [LMX adapter: tensor.lm2:1618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1618)
@@ -2252,7 +2252,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2256)
+- [`tensor.ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2256)
 
   **Условия сборки**
 
@@ -2262,7 +2262,7 @@ TensorElements:
   **Форма вызова [`ut_layernorm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2256):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_free(input_l)
+  tensor.utensil\ut_layernorm_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:1589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1589) · [LMX adapter: tensor.lm2:2247](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2247)
@@ -2287,7 +2287,7 @@ TensorElements:
 | `alpha` | Наклон отрицательной части LeakyReLU. |
 | `axis`, `dim` | Ось нормализации softmax либо размер последнего измерения в векторной форме. |
 
-- [`tensor\ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1301)
+- [`tensor.ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1301)
 
   **Условия сборки**
 
@@ -2297,7 +2297,7 @@ TensorElements:
   **Форма вызова [`ew_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1301):**
 
   ```lm2
-  tensor\utensil\ew_hardsigmoid(input_out input_a input_n)
+  tensor.utensil\ew_hardsigmoid(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1149) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2310,7 +2310,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1312)
+- [`tensor.ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1312)
 
   **Условия сборки**
 
@@ -2320,7 +2320,7 @@ TensorElements:
   **Форма вызова [`ew_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L1312):**
 
   ```lm2
-  tensor\utensil\ew_hardswish(input_out input_a input_n)
+  tensor.utensil\ew_hardswish(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1152](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1152) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2333,7 +2333,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1334)
+- [`tensor.ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1334)
 
   **Условия сборки**
 
@@ -2343,7 +2343,7 @@ TensorElements:
   **Форма вызова [`ew_relu`](../../docs/core_catalog/bindings/tensor.lm2#L1334):**
 
   ```lm2
-  tensor\utensil\ew_relu(input_out input_a input_n)
+  tensor.utensil\ew_relu(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1143) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2356,7 +2356,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1345)
+- [`tensor.ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1345)
 
   **Условия сборки**
 
@@ -2366,7 +2366,7 @@ TensorElements:
   **Форма вызова [`ew_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L1345):**
 
   ```lm2
-  tensor\utensil\ew_relu6(input_out input_a input_n)
+  tensor.utensil\ew_relu6(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1146) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2379,7 +2379,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1356)
+- [`tensor.ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1356)
 
   **Условия сборки**
 
@@ -2389,7 +2389,7 @@ TensorElements:
   **Форма вызова [`ew_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L1356):**
 
   ```lm2
-  tensor\utensil\ew_sigmoid(input_out input_a input_n)
+  tensor.utensil\ew_sigmoid(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1137) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2402,7 +2402,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1367)
+- [`tensor.ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1367)
 
   **Условия сборки**
 
@@ -2412,7 +2412,7 @@ TensorElements:
   **Форма вызова [`ew_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L1367):**
 
   ```lm2
-  tensor\utensil\ew_tanh(input_out input_a input_n)
+  tensor.utensil\ew_tanh(input_out input_a input_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1140) · [LMX adapter: tensor.lm2:1278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1278)
@@ -2425,7 +2425,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L140)
+- [`tensor.mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L140)
 
   Дырявое релю
 
@@ -2437,7 +2437,7 @@ TensorElements:
   **Форма вызова [`mt_leaky_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L140):**
 
   ```lm2
-  tensor\mint\mt_leaky_relu_inplace(input_t input_alpha)
+  tensor.mint\mt_leaky_relu_inplace(input_t input_alpha)
   ```
 
   **Реализация в заголовке:** [mint.h:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1869) · [LMX adapter: tensor.lm2:128](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-128)
@@ -2450,7 +2450,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L735)
+- [`tensor.mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L735)
 
   function активации Relu, версия на месте.
 
@@ -2462,7 +2462,7 @@ TensorElements:
   **Форма вызова [`mt_relu_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L735):**
 
   ```lm2
-  tensor\mint\mt_relu_inplace(input_t)
+  tensor.mint\mt_relu_inplace(input_t)
   ```
 
   <a id="worked-capi_2fee9d9ad6b51807"></a>
@@ -2472,7 +2472,7 @@ TensorElements:
 
   ```lm2
   if: hasItem
-      tensor\mint\mt_relu_inplace(t)
+      tensor.mint\mt_relu_inplace(t)
       calls += 1
   ```
 
@@ -2488,7 +2488,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L746)
+- [`tensor.mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L746)
 
   function активации сигмовидной кишки, версия на месте.
 
@@ -2500,7 +2500,7 @@ TensorElements:
   **Форма вызова [`mt_sigmoid_inplace`](../../docs/core_catalog/bindings/tensor.lm2#L746):**
 
   ```lm2
-  tensor\mint\mt_sigmoid_inplace(input_t)
+  tensor.mint\mt_sigmoid_inplace(input_t)
   ```
 
   **Реализация в заголовке:** [mint.h:2771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2771) · [LMX adapter: tensor.lm2:725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-725)
@@ -2513,7 +2513,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L180)
+- [`tensor.mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L180)
 
   софтмакс
 
@@ -2525,7 +2525,7 @@ TensorElements:
   **Форма вызова [`mt_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L180):**
 
   ```lm2
-  tensor\mint\mt_softmax(input_input input_axis)
+  tensor.mint\mt_softmax(input_input input_axis)
   ```
 
   **Реализация в заголовке:** [mint.h:2780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2780) · [LMX adapter: tensor.lm2:167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-167)
@@ -2538,7 +2538,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2384)
+- [`tensor.ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2384)
 
   **Условия сборки**
 
@@ -2548,7 +2548,7 @@ TensorElements:
   **Форма вызова [`ut_hardsigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2384):**
 
   ```lm2
-  tensor\utensil\ut_hardsigmoid(input_a)
+  tensor.utensil\ut_hardsigmoid(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1207) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2561,7 +2561,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2393)
+- [`tensor.ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2393)
 
   **Условия сборки**
 
@@ -2571,7 +2571,7 @@ TensorElements:
   **Форма вызова [`ut_hardswish`](../../docs/core_catalog/bindings/tensor.lm2#L2393):**
 
   ```lm2
-  tensor\utensil\ut_hardswish(input_a)
+  tensor.utensil\ut_hardswish(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1208) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2584,7 +2584,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2411)
+- [`tensor.ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2411)
 
   **Условия сборки**
 
@@ -2594,7 +2594,7 @@ TensorElements:
   **Форма вызова [`ut_relu`](../../docs/core_catalog/bindings/tensor.lm2#L2411):**
 
   ```lm2
-  tensor\utensil\ut_relu(input_a)
+  tensor.utensil\ut_relu(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1205) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2607,7 +2607,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2420)
+- [`tensor.ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2420)
 
   **Условия сборки**
 
@@ -2617,7 +2617,7 @@ TensorElements:
   **Форма вызова [`ut_relu6`](../../docs/core_catalog/bindings/tensor.lm2#L2420):**
 
   ```lm2
-  tensor\utensil\ut_relu6(input_a)
+  tensor.utensil\ut_relu6(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1206) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2630,7 +2630,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2429)
+- [`tensor.ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2429)
 
   **Условия сборки**
 
@@ -2640,7 +2640,7 @@ TensorElements:
   **Форма вызова [`ut_sigmoid`](../../docs/core_catalog/bindings/tensor.lm2#L2429):**
 
   ```lm2
-  tensor\utensil\ut_sigmoid(input_a)
+  tensor.utensil\ut_sigmoid(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1203) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2653,7 +2653,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1875)
+- [`tensor.ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1875)
 
   **Условия сборки**
 
@@ -2663,7 +2663,7 @@ TensorElements:
   **Форма вызова [`ut_softmax`](../../docs/core_catalog/bindings/tensor.lm2#L1875):**
 
   ```lm2
-  tensor\utensil\ut_softmax(input_t input_dim)
+  tensor.utensil\ut_softmax(input_t input_dim)
   ```
 
   **Реализация в заголовке:** [utensil.h:2739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2739) · [LMX adapter: tensor.lm2:1864](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1864)
@@ -2676,7 +2676,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2438)
+- [`tensor.ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2438)
 
   **Условия сборки**
 
@@ -2686,7 +2686,7 @@ TensorElements:
   **Форма вызова [`ut_tanh`](../../docs/core_catalog/bindings/tensor.lm2#L2438):**
 
   ```lm2
-  tensor\utensil\ut_tanh(input_a)
+  tensor.utensil\ut_tanh(input_a)
   ```
 
   **Реализация в заголовке:** [utensil.h:1204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1204) · [LMX adapter: tensor.lm2:2366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2366)
@@ -2712,7 +2712,7 @@ TensorElements:
 | `out_h`, `out_w` | Требуемые размеры выхода adaptive pooling. |
 | `l`, `cache`, `bias`, `dev` | Состояние слоя, cache для backward, включение bias при создании и устройство хранения. |
 
-- [`tensor\mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L313)
+- [`tensor.mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L313)
 
   Адаптивная версия среднего пула. Обычно это позволяет использовать любой произвольный входной размер для получения согласованного размера представления промежуточного уровня.
 
@@ -2724,7 +2724,7 @@ TensorElements:
   **Форма вызова [`mt_adaptive_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L313):**
 
   ```lm2
-  tensor\mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
+  tensor.mint\mt_adaptive_avg_pool_2d(input_x input_out_h input_out_w)
   ```
 
   **Реализация в заголовке:** [mint.h:765](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-765) · [LMX adapter: tensor.lm2:298](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-298)
@@ -2737,7 +2737,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L334)
+- [`tensor.mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L334)
 
   Средний пул
 
@@ -2749,7 +2749,7 @@ TensorElements:
   **Форма вызова [`mt_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L334):**
 
   ```lm2
-  tensor\mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
+  tensor.mint\mt_avg_pool_2d(input_x input_kernel_size input_stride input_pad)
   ```
 
   **Реализация в заголовке:** [mint.h:1269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1269) · [LMX adapter: tensor.lm2:318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-318)
@@ -2762,7 +2762,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L546)
+- [`tensor.mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L546)
 
   Свертка 2d
 
@@ -2774,7 +2774,7 @@ TensorElements:
   **Форма вызова [`mt_convolve_2d`](../../docs/core_catalog/bindings/tensor.lm2#L546):**
 
   ```lm2
-  tensor\mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
+  tensor.mint\mt_convolve_2d(input_x input_w input_b input_stride input_pads input_dilations input_group)
   ```
 
   **Реализация в заголовке:** [mint.h:1520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1520) · [LMX adapter: tensor.lm2:526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-526)
@@ -2787,7 +2787,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L805)
+- [`tensor.mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L805)
 
   Объединение путем взятия среднего значения каждого канала и сведения матрицы каждого канала к одному значению, то есть к среднему значению.
 
@@ -2799,7 +2799,7 @@ TensorElements:
   **Форма вызова [`mt_global_avg_pool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L805):**
 
   ```lm2
-  tensor\mint\mt_global_avg_pool_2d(input_x)
+  tensor.mint\mt_global_avg_pool_2d(input_x)
   ```
 
   **Реализация в заголовке:** [mint.h:1696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1696) · [LMX adapter: tensor.lm2:794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-794)
@@ -2812,7 +2812,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L355)
+- [`tensor.mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L355)
 
   Эта function выполняет максимальное объединение 2D на входном тензоре 4D (format NCHW). Он перемещает ядро ​​по входным данным, выбирая максимальное значение в каждом окне.
 
@@ -2824,7 +2824,7 @@ TensorElements:
   **Форма вызова [`mt_maxpool_2d`](../../docs/core_catalog/bindings/tensor.lm2#L355):**
 
   ```lm2
-  tensor\mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
+  tensor.mint\mt_maxpool_2d(input_x input_kernel_size input_stride input_pads)
   ```
 
   **Реализация в заголовке:** [mint.h:2204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-2204) · [LMX adapter: tensor.lm2:338](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-338)
@@ -2837,7 +2837,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1962)
+- [`tensor.ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1962)
 
   (заполнение считается нулевым, что соответствует count_include_pad = True по умолчанию PyTorch)
 
@@ -2849,7 +2849,7 @@ TensorElements:
   **Форма вызова [`ut_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L1962):**
 
   ```lm2
-  tensor\utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
+  tensor.utensil\ut_avgpool2d(input_x input_kh input_kw input_stride input_pad)
   ```
 
   **Реализация в заголовке:** [utensil.h:2691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2691) · [LMX adapter: tensor.lm2:1947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
@@ -2862,7 +2862,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1998)
+- [`tensor.ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1998)
 
   **Условия сборки**
 
@@ -2872,7 +2872,7 @@ TensorElements:
   **Форма вызова [`ut_col2im`](../../docs/core_catalog/bindings/tensor.lm2#L1998):**
 
   ```lm2
-  tensor\utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+  tensor.utensil\ut_col2im(input_col input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
 
   **Реализация в заголовке:** [utensil.h:1636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1636) · [LMX adapter: tensor.lm2:1980](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1980)
@@ -2885,7 +2885,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1127)
+- [`tensor.ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1127)
 
   **Условия сборки**
 
@@ -2895,7 +2895,7 @@ TensorElements:
   **Форма вызова [`ut_conv1d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1127):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
+  tensor.utensil\ut_conv1d_alloc(input_in_c input_out_c input_kw input_stride input_pad input_bias input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:1676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1676) · [LMX adapter: tensor.lm2:1110](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1110)
@@ -2908,7 +2908,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2189)
+- [`tensor.ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2189)
 
   **Условия сборки**
 
@@ -2918,7 +2918,7 @@ TensorElements:
   **Форма вызова [`ut_conv1d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2189):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_cache_free(input_c)
+  tensor.utensil\ut_conv1d_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:1768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1768) · [LMX adapter: tensor.lm2:2181](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2181)
@@ -2931,7 +2931,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1511)
+- [`tensor.ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1511)
 
   **Условия сборки**
 
@@ -2941,7 +2941,7 @@ TensorElements:
   **Форма вызова [`ut_conv1d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1511):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_forward(input_l input_x input_cache)
+  tensor.utensil\ut_conv1d_forward(input_l input_x input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:1685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1685) · [LMX adapter: tensor.lm2:1497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1497)
@@ -2954,7 +2954,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2176)
+- [`tensor.ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2176)
 
   **Условия сборки**
 
@@ -2964,7 +2964,7 @@ TensorElements:
   **Форма вызова [`ut_conv1d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2176):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_free(input_l)
+  tensor.utensil\ut_conv1d_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:1772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1772) · [LMX adapter: tensor.lm2:2167](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2167)
@@ -2977,7 +2977,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1084)
+- [`tensor.ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1084)
 
   **Условия сборки**
 
@@ -2987,7 +2987,7 @@ TensorElements:
   **Форма вызова [`ut_conv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1084):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
+  tensor.utensil\ut_conv2d_alloc(input_in_c input_out_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:2023](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2023) · [LMX adapter: tensor.lm2:1066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1066)
@@ -3000,7 +3000,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2216)
+- [`tensor.ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2216)
 
   **Условия сборки**
 
@@ -3010,7 +3010,7 @@ TensorElements:
   **Форма вызова [`ut_conv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2216):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_cache_free(input_c)
+  tensor.utensil\ut_conv2d_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:2196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2196) · [LMX adapter: tensor.lm2:2208](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2208)
@@ -3023,7 +3023,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1551)
+- [`tensor.ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1551)
 
   **Условия сборки**
 
@@ -3033,7 +3033,7 @@ TensorElements:
   **Форма вызова [`ut_conv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1551):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_forward(input_l input_x input_cache)
+  tensor.utensil\ut_conv2d_forward(input_l input_x input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:2033](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2033) · [LMX adapter: tensor.lm2:1537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1537)
@@ -3046,7 +3046,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2203)
+- [`tensor.ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2203)
 
   **Условия сборки**
 
@@ -3056,7 +3056,7 @@ TensorElements:
   **Форма вызова [`ut_conv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2203):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_free(input_l)
+  tensor.utensil\ut_conv2d_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:2201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2201) · [LMX adapter: tensor.lm2:2194](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2194)
@@ -3069,7 +3069,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1106)
+- [`tensor.ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1106)
 
   **Условия сборки**
 
@@ -3079,7 +3079,7 @@ TensorElements:
   **Форма вызова [`ut_dwconv2d_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1106):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
+  tensor.utensil\ut_dwconv2d_alloc(input_c input_kh input_kw input_stride input_pad input_bias input_dev)
   ```
 
   **Реализация в заголовке:** [utensil.h:2213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2213) · [LMX adapter: tensor.lm2:1089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1089)
@@ -3092,7 +3092,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2242)
+- [`tensor.ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2242)
 
   **Условия сборки**
 
@@ -3102,7 +3102,7 @@ TensorElements:
   **Форма вызова [`ut_dwconv2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2242):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_cache_free(input_c)
+  tensor.utensil\ut_dwconv2d_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:2361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2361) · [LMX adapter: tensor.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2234)
@@ -3115,7 +3115,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1591)
+- [`tensor.ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1591)
 
   фильтр (без межканального смешивания) — половина по глубине разделяемого по глубине преобразования; затем введите 1x1 ut_conv2d для поточечной половины.
 
@@ -3127,7 +3127,7 @@ TensorElements:
   **Форма вызова [`ut_dwconv2d_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1591):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_forward(input_l input_x input_cache)
+  tensor.utensil\ut_dwconv2d_forward(input_l input_x input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:2224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2224) · [LMX adapter: tensor.lm2:1576](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1576)
@@ -3140,7 +3140,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2229)
+- [`tensor.ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2229)
 
   **Условия сборки**
 
@@ -3150,7 +3150,7 @@ TensorElements:
   **Форма вызова [`ut_dwconv2d_free`](../../docs/core_catalog/bindings/tensor.lm2#L2229):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_free(input_l)
+  tensor.utensil\ut_dwconv2d_free(input_l)
   ```
 
   **Реализация в заголовке:** [utensil.h:2365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2365) · [LMX adapter: tensor.lm2:2221](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2221)
@@ -3163,7 +3163,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2598)
+- [`tensor.ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2598)
 
   ===================================================== Пулинг ====================================================
 
@@ -3175,7 +3175,7 @@ TensorElements:
   **Форма вызова [`ut_global_avgpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2598):**
 
   ```lm2
-  tensor\utensil\ut_global_avgpool2d(input_x)
+  tensor.utensil\ut_global_avgpool2d(input_x)
   ```
 
   <a id="worked-capi_5c1951294be48454"></a>
@@ -3184,7 +3184,7 @@ TensorElements:
   Сохраним адрес, возвращённый `ut_global_avgpool2d`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\utensil\ut_tensor tensor\utensil\ut_global_avgpool2d(x)
+  address :@tensor.utensil\ut_tensor tensor.utensil\ut_global_avgpool2d(x)
   hasAddress :int (address != 0)
   ```
 
@@ -3207,7 +3207,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1975)
+- [`tensor.ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1975)
 
   **Условия сборки**
 
@@ -3217,7 +3217,7 @@ TensorElements:
   **Форма вызова [`ut_im2col`](../../docs/core_catalog/bindings/tensor.lm2#L1975):**
 
   ```lm2
-  tensor\utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
+  tensor.utensil\ut_im2col(input_x input_kh input_kw input_stride input_pad)
   ```
 
   **Реализация в заголовке:** [utensil.h:1598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1598) · [LMX adapter: tensor.lm2:1947](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1947)
@@ -3230,7 +3230,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2042)
+- [`tensor.ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2042)
 
   **Условия сборки**
 
@@ -3240,7 +3240,7 @@ TensorElements:
   **Форма вызова [`ut_maxpool2d`](../../docs/core_catalog/bindings/tensor.lm2#L2042):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
+  tensor.utensil\ut_maxpool2d(input_x input_kh input_kw input_stride input_pad input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:2643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2643) · [LMX adapter: tensor.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2025)
@@ -3253,7 +3253,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2337)
+- [`tensor.ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2337)
 
   **Условия сборки**
 
@@ -3263,7 +3263,7 @@ TensorElements:
   **Форма вызова [`ut_maxpool2d_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2337):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d_cache_free(input_c)
+  tensor.utensil\ut_maxpool2d_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:2684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2684) · [LMX adapter: tensor.lm2:2328](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2328)
@@ -3286,7 +3286,7 @@ TensorElements:
 | `h_n`, `c_n`, `c_out` | Выходные конечные состояния последовательности либо новая память шага. |
 | `cache`, `c` | Сохранённые промежуточные значения для backward; соответствующие `cache_free` освобождают их. |
 
-- [`tensor\ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1167)
+- [`tensor.ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1167)
 
   ===================================================== LSTM ===================================================== Ванильный однослойный LSTM.
 
@@ -3298,7 +3298,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1167):**
 
   ```lm2
-  tensor\utensil\ut_lstm_alloc(input_in input_hidden input_dev)
+  tensor.utensil\ut_lstm_alloc(input_in input_hidden input_dev)
   ```
 
   <details>
@@ -3318,7 +3318,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2310)
+- [`tensor.ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2310)
 
   **Условия сборки**
 
@@ -3328,7 +3328,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2310):**
 
   ```lm2
-  tensor\utensil\ut_lstm_cache_free(input_c)
+  tensor.utensil\ut_lstm_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:1931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1931) · [LMX adapter: tensor.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2302)
@@ -3341,7 +3341,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1773)
+- [`tensor.ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1773)
 
   cache может быть NULL для прохода только для вывода (состояние шлюза для каждого шага не сохраняется, так же, как и передача NULL в _forward любого другого уровня в этом файле). Возвращает h_seq [T,B,скрытый]; записывает конечное состояние в *h_n/*c_n , если задано (оба новых тензора, которые вызывающий абонент должен освободить).
 
@@ -3353,7 +3353,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_forward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1773):**
 
   ```lm2
-  tensor\utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
+  tensor.utensil\ut_lstm_forward_seq(input_l input_x_seq input_h0 input_c0 input_cache input_h_n input_c_n)
   ```
 
   **Реализация в заголовке:** [utensil.h:1946](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1946) · [LMX adapter: tensor.lm2:1751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1751)
@@ -3366,7 +3366,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2297)
+- [`tensor.ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2297)
 
   **Условия сборки**
 
@@ -3376,7 +3376,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_free`](../../docs/core_catalog/bindings/tensor.lm2#L2297):**
 
   ```lm2
-  tensor\utensil\ut_lstm_free(input_l)
+  tensor.utensil\ut_lstm_free(input_l)
   ```
 
   <a id="worked-capi_92ec5eff87bb8ad3"></a>
@@ -3386,7 +3386,7 @@ TensorElements:
 
   ```lm2
   if: releasePending
-      tensor\utensil\ut_lstm_free(l)
+      tensor.utensil\ut_lstm_free(l)
       releasePending := 0
   ```
 
@@ -3402,7 +3402,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2323)
+- [`tensor.ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2323)
 
   **Условия сборки**
 
@@ -3412,7 +3412,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_seq_cache_free`](../../docs/core_catalog/bindings/tensor.lm2#L2323):**
 
   ```lm2
-  tensor\utensil\ut_lstm_seq_cache_free(input_c)
+  tensor.utensil\ut_lstm_seq_cache_free(input_c)
   ```
 
   **Реализация в заголовке:** [utensil.h:2013](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2013) · [LMX adapter: tensor.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2315)
@@ -3425,7 +3425,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1746)
+- [`tensor.ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1746)
 
   состояние в *c_out:[B,hidden] (обязательно; вызывающая сторона владеет возвращенным тензором и обычно передает его обратно как c_prev на следующем шаге).
 
@@ -3437,7 +3437,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_step`](../../docs/core_catalog/bindings/tensor.lm2#L1746):**
 
   ```lm2
-  tensor\utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
+  tensor.utensil\ut_lstm_step(input_l input_x input_h_prev input_c_prev input_c_out input_cache)
   ```
 
   **Реализация в заголовке:** [utensil.h:1804](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1804) · [LMX adapter: tensor.lm2:1726](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1726)
@@ -3458,7 +3458,7 @@ TensorElements:
 | `l` | Линейный слой с матрицей весов и bias. |
 | `x` | Входной тензор с последним размером, равным числу входов слоя; результат имеет число выходов слоя. |
 
-- [`tensor\ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
+- [`tensor.ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650)
 
   выход = x@W + смещение
 
@@ -3470,7 +3470,7 @@ TensorElements:
   **Форма вызова [`ut_linear_forward`](../../docs/core_catalog/bindings/tensor.lm2#L1650):**
 
   ```lm2
-  tensor\utensil\ut_linear_forward(input_l input_x)
+  tensor.utensil\ut_linear_forward(input_l input_x)
   ```
 
   <a id="worked-capi_8f9847aea7bbb0c2"></a>
@@ -3479,7 +3479,7 @@ TensorElements:
   Сохраним адрес, возвращённый `ut_linear_forward`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\utensil\ut_tensor tensor\utensil\ut_linear_forward(l x)
+  address :@tensor.utensil\ut_tensor tensor.utensil\ut_linear_forward(l x)
   hasAddress :int (address != 0)
   ```
 
@@ -3508,7 +3508,7 @@ TensorElements:
 | `o`, `params`, `n`, `lr`, `clip` | Оптимизатор, массив из n параметров, шаг обучения и порог ограничения градиентов. |
 | `pred`, `target`, `t`, `scale` | Предсказание, целевой тензор, изменяемый градиент и его масштаб. |
 
-- [`tensor\ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2531)
+- [`tensor.ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2531)
 
   **Условия сборки**
 
@@ -3518,7 +3518,7 @@ TensorElements:
   **Форма вызова [`ut_mse`](../../docs/core_catalog/bindings/tensor.lm2#L2531):**
 
   ```lm2
-  tensor\utensil\ut_mse(input_pred input_target input_grad_in)
+  tensor.utensil\ut_mse(input_pred input_target input_grad_in)
   ```
 
   **Реализация в заголовке:** [utensil.h:2808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2808) · [LMX adapter: tensor.lm2:2520](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2520)
@@ -3531,7 +3531,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L521)
+- [`tensor.mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L521)
 
   Выполнить нормализацию instance
 
@@ -3543,7 +3543,7 @@ TensorElements:
   **Форма вызова [`mt_instance_normalize`](../../docs/core_catalog/bindings/tensor.lm2#L521):**
 
   ```lm2
-  tensor\mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
+  tensor.mint\mt_instance_normalize(input_t input_scale input_b input_epsilon)
   ```
 
   **Реализация в заголовке:** [mint.h:1812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmint%2Fmint.h&lang=ru#line-1812) · [LMX adapter: tensor.lm2:506](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-506)
@@ -3556,7 +3556,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1408)
+- [`tensor.ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1408)
 
   **Условия сборки**
 
@@ -3566,7 +3566,7 @@ TensorElements:
   **Форма вызова [`ut_adam_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1408):**
 
   ```lm2
-  tensor\utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
+  tensor.utensil\ut_adam_alloc(input_params input_n input_lr input_beta1 input_beta2 input_eps input_wd)
   ```
 
   **Реализация в заголовке:** [utensil.h:2879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2879) · [LMX adapter: tensor.lm2:1391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1391)
@@ -3579,7 +3579,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2134)
+- [`tensor.ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2134)
 
   **Условия сборки**
 
@@ -3589,7 +3589,7 @@ TensorElements:
   **Форма вызова [`ut_adam_free`](../../docs/core_catalog/bindings/tensor.lm2#L2134):**
 
   ```lm2
-  tensor\utensil\ut_adam_free(input_o)
+  tensor.utensil\ut_adam_free(input_o)
   ```
 
   **Реализация в заголовке:** [utensil.h:2924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2924) · [LMX adapter: tensor.lm2:2125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2125)
@@ -3602,7 +3602,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1424)
+- [`tensor.ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1424)
 
   **Условия сборки**
 
@@ -3612,7 +3612,7 @@ TensorElements:
   **Форма вызова [`ut_adam_step`](../../docs/core_catalog/bindings/tensor.lm2#L1424):**
 
   ```lm2
-  tensor\utensil\ut_adam_step(input_o input_clip)
+  tensor.utensil\ut_adam_step(input_o input_clip)
   ```
 
   **Реализация в заголовке:** [utensil.h:2898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2898) · [LMX adapter: tensor.lm2:1413](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1413)
@@ -3625,7 +3625,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2020)
+- [`tensor.ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2020)
 
   **Условия сборки**
 
@@ -3635,7 +3635,7 @@ TensorElements:
   **Форма вызова [`ut_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2020):**
 
   ```lm2
-  tensor\utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
+  tensor.utensil\ut_avgpool2d_backward(input_grad_out input_N input_C input_H input_W input_kh input_kw input_stride input_pad)
   ```
 
   **Реализация в заголовке:** [utensil.h:2713](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2713) · [LMX adapter: tensor.lm2:2002](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2002)
@@ -3648,7 +3648,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1446)
+- [`tensor.ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1446)
 
   **Условия сборки**
 
@@ -3658,7 +3658,7 @@ TensorElements:
   **Форма вызова [`ut_batchnorm2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1446):**
 
   ```lm2
-  tensor\utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
+  tensor.utensil\ut_batchnorm2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:2497](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2497) · [LMX adapter: tensor.lm2:1429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1429)
@@ -3671,7 +3671,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1492)
+- [`tensor.ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1492)
 
   **Условия сборки**
 
@@ -3681,7 +3681,7 @@ TensorElements:
   **Форма вызова [`ut_conv1d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1492):**
 
   ```lm2
-  tensor\utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
+  tensor.utensil\ut_conv1d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:1723](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1723) · [LMX adapter: tensor.lm2:1476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1476)
@@ -3694,7 +3694,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1532)
+- [`tensor.ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1532)
 
   **Условия сборки**
 
@@ -3704,7 +3704,7 @@ TensorElements:
   **Форма вызова [`ut_conv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1532):**
 
   ```lm2
-  tensor\utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+  tensor.utensil\ut_conv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:2110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2110) · [LMX adapter: tensor.lm2:1516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1516)
@@ -3717,7 +3717,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
+- [`tensor.ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1843)
 
   **Условия сборки**
 
@@ -3727,7 +3727,7 @@ TensorElements:
   **Форма вызова [`ut_cross_entropy`](../../docs/core_catalog/bindings/tensor.lm2#L1843):**
 
   ```lm2
-  tensor\utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
+  tensor.utensil\ut_cross_entropy(input_logits input_labels input_grad_in)
   ```
 
   **Реализация в заголовке:** [utensil.h:2784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2784) · [LMX adapter: tensor.lm2:1830](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1830)
@@ -3740,7 +3740,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1571)
+- [`tensor.ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1571)
 
   **Условия сборки**
 
@@ -3750,7 +3750,7 @@ TensorElements:
   **Форма вызова [`ut_dwconv2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1571):**
 
   ```lm2
-  tensor\utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
+  tensor.utensil\ut_dwconv2d_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:2283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2283) · [LMX adapter: tensor.lm2:1556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1556)
@@ -3763,7 +3763,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1926)
+- [`tensor.ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1926)
 
   **Условия сборки**
 
@@ -3773,7 +3773,7 @@ TensorElements:
   **Форма вызова [`ut_global_avgpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1926):**
 
   ```lm2
-  tensor\utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
+  tensor.utensil\ut_global_avgpool2d_backward(input_grad_out input_H input_W)
   ```
 
   **Реализация в заголовке:** [utensil.h:2615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2615) · [LMX adapter: tensor.lm2:1914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1914)
@@ -3786,7 +3786,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1613)
+- [`tensor.ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1613)
 
   **Условия сборки**
 
@@ -3796,7 +3796,7 @@ TensorElements:
   **Форма вызова [`ut_layernorm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1613):**
 
   ```lm2
-  tensor\utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
+  tensor.utensil\ut_layernorm_backward(input_l input_cache input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:1526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1526) · [LMX adapter: tensor.lm2:1596](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1596)
@@ -3809,7 +3809,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1669)
+- [`tensor.ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1669)
 
   **Условия сборки**
 
@@ -3819,7 +3819,7 @@ TensorElements:
   **Форма вызова [`ut_linear_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1669):**
 
   ```lm2
-  tensor\utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
+  tensor.utensil\ut_linear_backward(input_l input_x input_grad_out input_dW input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:1362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1362) · [LMX adapter: tensor.lm2:1655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1655)
@@ -3832,7 +3832,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1697)
+- [`tensor.ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1697)
 
   обнуленный [B,hidden] тензор на последнем шаге последовательности). Накапливается в dW_ih/dW_hh/db (аккумуляторы, принадлежащие вызывающему абоненту, как и любой другой _backward в этом файле); пишет свежее *dx/*dh_prev/*dc_prev.
 
@@ -3844,7 +3844,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1697):**
 
   ```lm2
-  tensor\utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
+  tensor.utensil\ut_lstm_backward(input_l input_c input_dh input_dc input_dW_ih input_dW_hh input_db input_dx input_dh_prev input_dc_prev)
   ```
 
   **Реализация в заголовке:** [utensil.h:1864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1864) · [LMX adapter: tensor.lm2:1674](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1674)
@@ -3857,7 +3857,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1721)
+- [`tensor.ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1721)
 
   временной шаг (ноль везде, кроме тех случаев, где фактически используется h_t — например, заполняется только последний срез для классификатора «многие к одному», который читает h_n). Накапливается в dW_ih/dW_hh/db; возвращает dx_seq [T,B,in].
 
@@ -3869,7 +3869,7 @@ TensorElements:
   **Форма вызова [`ut_lstm_backward_seq`](../../docs/core_catalog/bindings/tensor.lm2#L1721):**
 
   ```lm2
-  tensor\utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
+  tensor.utensil\ut_lstm_backward_seq(input_l input_cache input_grad_h_seq input_dW_ih input_dW_hh input_db)
   ```
 
   **Реализация в заголовке:** [utensil.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1985) · [LMX adapter: tensor.lm2:1702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1702)
@@ -3882,7 +3882,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1790)
+- [`tensor.ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1790)
 
   **Условия сборки**
 
@@ -3892,7 +3892,7 @@ TensorElements:
   **Форма вызова [`ut_maxpool2d_backward`](../../docs/core_catalog/bindings/tensor.lm2#L1790):**
 
   ```lm2
-  tensor\utensil\ut_maxpool2d_backward(input_cache input_grad_out)
+  tensor.utensil\ut_maxpool2d_backward(input_cache input_grad_out)
   ```
 
   **Реализация в заголовке:** [utensil.h:2675](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2675) · [LMX adapter: tensor.lm2:1778](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1778)
@@ -3905,7 +3905,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2506)
+- [`tensor.ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2506)
 
   **Условия сборки**
 
@@ -3915,7 +3915,7 @@ TensorElements:
   **Форма вызова [`ut_relu6_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2506):**
 
   ```lm2
-  tensor\utensil\ut_relu6_backward(input_grad_out input_fwd_input)
+  tensor.utensil\ut_relu6_backward(input_grad_out input_fwd_input)
   ```
 
   **Реализация в заголовке:** [utensil.h:1409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1409) · [LMX adapter: tensor.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
@@ -3928,7 +3928,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2516)
+- [`tensor.ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2516)
 
   **Условия сборки**
 
@@ -3938,7 +3938,7 @@ TensorElements:
   **Форма вызова [`ut_relu_backward`](../../docs/core_catalog/bindings/tensor.lm2#L2516):**
 
   ```lm2
-  tensor\utensil\ut_relu_backward(input_grad_out input_fwd_input)
+  tensor.utensil\ut_relu_backward(input_grad_out input_fwd_input)
   ```
 
   **Реализация в заголовке:** [utensil.h:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-1390) · [LMX adapter: tensor.lm2:2496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2496)
@@ -3951,7 +3951,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1386)
+- [`tensor.ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1386)
 
   **Условия сборки**
 
@@ -3961,7 +3961,7 @@ TensorElements:
   **Форма вызова [`ut_sgd_alloc`](../../docs/core_catalog/bindings/tensor.lm2#L1386):**
 
   ```lm2
-  tensor\utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
+  tensor.utensil\ut_sgd_alloc(input_params input_n input_lr input_mom)
   ```
 
   **Реализация в заголовке:** [utensil.h:2826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2826) · [LMX adapter: tensor.lm2:1372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1372)
@@ -3974,7 +3974,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2351)
+- [`tensor.ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2351)
 
   **Условия сборки**
 
@@ -3984,7 +3984,7 @@ TensorElements:
   **Форма вызова [`ut_sgd_free`](../../docs/core_catalog/bindings/tensor.lm2#L2351):**
 
   ```lm2
-  tensor\utensil\ut_sgd_free(input_o)
+  tensor.utensil\ut_sgd_free(input_o)
   ```
 
   <a id="worked-capi_3272f0466d3f1099"></a>
@@ -3994,7 +3994,7 @@ TensorElements:
 
   ```lm2
   if: releasePending
-      tensor\utensil\ut_sgd_free(o)
+      tensor.utensil\ut_sgd_free(o)
       releasePending := 0
   ```
 
@@ -4010,7 +4010,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1806)
+- [`tensor.ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1806)
 
   **Условия сборки**
 
@@ -4020,7 +4020,7 @@ TensorElements:
   **Форма вызова [`ut_sgd_step`](../../docs/core_catalog/bindings/tensor.lm2#L1806):**
 
   ```lm2
-  tensor\utensil\ut_sgd_step(input_o input_clip)
+  tensor.utensil\ut_sgd_step(input_o input_clip)
   ```
 
   **Реализация в заголовке:** [utensil.h:2849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2849) · [LMX adapter: tensor.lm2:1795](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-1795)
@@ -4033,7 +4033,7 @@ TensorElements:
 
   [По теме: Как tensors, layers и learning формируют neural-network predictions](../read.html?doc=html/reading/neural-networks.ru.md&lang=ru)
 
-- [`tensor\ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2361)
+- [`tensor.ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2361)
 
   **Условия сборки**
 
@@ -4043,7 +4043,7 @@ TensorElements:
   **Форма вызова [`ut_sgd_zero`](../../docs/core_catalog/bindings/tensor.lm2#L2361):**
 
   ```lm2
-  tensor\utensil\ut_sgd_zero(input_o)
+  tensor.utensil\ut_sgd_zero(input_o)
   ```
 
   **Реализация в заголовке:** [utensil.h:2844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Futensil%2Futensil.h&lang=ru#line-2844) · [LMX adapter: tensor.lm2:2342](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftensor.lm2&lang=ru#line-2342)
@@ -4063,12 +4063,12 @@ TensorElements:
 
 ```lm2
 MeanSquareLoss:
-    prediction :@tensor\utensil\ut_tensor
-    target :@tensor\utensil\ut_tensor
-    gradient :@tensor\utensil\ut_tensor
+    prediction :@tensor.utensil\ut_tensor
+    target :@tensor.utensil\ut_tensor
+    gradient :@tensor.utensil\ut_tensor
     return: float
     run:
-        return: tensor\utensil\ut_mse(prediction target gradient)
+        return: tensor.utensil\ut_mse(prediction target gradient)
 ```
 
 Квадраты разностей равны 0 и 4. Их среднее равно 2.
@@ -4088,7 +4088,7 @@ MeanSquareLoss:
 | `mean`, `stddev` | Среднее и стандартное отклонение нормального распределения. |
 | `dev` | Устройство хранения результата. |
 
-- [`tensor\ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1188)
+- [`tensor.ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1188)
 
   **Условия сборки**
 
@@ -4098,7 +4098,7 @@ MeanSquareLoss:
   **Форма вызова [`ut_randn`](../../docs/core_catalog/bindings/tensor.lm2#L1188):**
 
   ```lm2
-  tensor\utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
+  tensor.utensil\ut_randn(input_ndim input_dim input_mean input_stddev input_dev)
   ```
 
   <a id="worked-capi_b6beaacb0d6c64bb"></a>
@@ -4107,7 +4107,7 @@ MeanSquareLoss:
   Сохраним адрес, возвращённый `ut_randn`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@tensor\utensil\ut_tensor tensor\utensil\ut_randn(ndim dim mean stddev dev)
+  address :@tensor.utensil\ut_tensor tensor.utensil\ut_randn(ndim dim mean stddev dev)
   hasAddress :int (address != 0)
   ```
 

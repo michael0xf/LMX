@@ -1,47 +1,6 @@
 <details>
-<summary>Related materials (129)</summary>
+<summary>Related materials (88)</summary>
 
-- [LMX adapter: geo.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2006)
-- [LMX adapter: geo.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2025)
-- [LMX adapter: geo.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2044)
-- [LMX adapter: geo.lm2:2064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2064)
-- [LMX adapter: geo.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2089)
-- [LMX adapter: geo.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2120)
-- [LMX adapter: geo.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2147)
-- [LMX adapter: geo.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2176)
-- [LMX adapter: geo.lm2:2203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2203)
-- [LMX adapter: geo.lm2:2218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2218)
-- [LMX adapter: geo.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2234)
-- [LMX adapter: geo.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2253)
-- [LMX adapter: geo.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2288)
-- [LMX adapter: geo.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2302)
-- [LMX adapter: geo.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2317)
-- [LMX adapter: geo.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2340)
-- [LMX adapter: geo.lm2:2364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2364)
-- [LMX adapter: geo.lm2:2393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2393)
-- [LMX adapter: geo.lm2:2414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2414)
-- [LMX adapter: geo.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2433)
-- [LMX adapter: geo.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2453)
-- [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
-- [LMX adapter: geo.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
-- [LMX adapter: geo.lm2:3665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
-- [LMX adapter: geo.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
-- [LMX adapter: geo.lm2:3690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690)
-- [LMX adapter: geo.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
-- [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
-- [LMX adapter: geo.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
-- [LMX adapter: geo.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
-- [LMX adapter: geo.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
-- [LMX adapter: geo.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
-- [LMX adapter: geo.lm2:3790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790)
-- [LMX adapter: geo.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804)
-- [LMX adapter: geo.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818)
-- [LMX adapter: geo.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832)
-- [LMX adapter: geo.lm2:3846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846)
-- [LMX adapter: geo.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
-- [LMX adapter: geo.lm2:3875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
-- [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
-- [LMX description: geospatial\_minmea.lmx:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
 - [C source: geodesic.h:145 (geodesic: geod\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-145)
 - [C source: geodesic.h:183 (geodesic: geod\_direct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-183)
 - [C source: geodesic.h:225 (geodesic: geod\_gendirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-225)
@@ -206,15 +165,15 @@ The numbers on the right contain many digits, while the circle schematically rep
 earth and output doubles are declared; coordinates use degrees.
 
 ```lmx
-geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 At the equator the result is about 111,319.491 m with azimuth 90°.
 
-Example and operations: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-15).
 
 <a id="reading-figure-4"></a>
 
@@ -240,14 +199,14 @@ On the chosen WGS84 ellipsoid, the route from (0°, 0°) to (0°, 1°) is about 
 This uses distance and bearing from the preceding inverse call.
 
 ```lmx
-geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-Standard\assert(math\fabs(latitude) < 1e-12)
-Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+Standard\assert(math.fabs(latitude) < 1e-12)
+Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
 ```
 
 The direct calculation recovers latitude 0°, longitude 1°.
 
-Example and operations: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-19) · [geo\\geod\_direct](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2040) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711).
+Full example: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=en#line-19).
 
 <a id="reading-figure-5"></a>
 
@@ -266,17 +225,17 @@ An NMEA sentence carries navigation data, including coordinates, a fix-validity 
 sentence is the RMC fixture with time 12:35:19 and a valid fix.
 
 ```lmx
-fix :geo\minmea\struct_minmea_sentence_rmc
-Standard\assert(geo\minmea_check(sentence 1))
-Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+fix :geo.minmea\struct_minmea_sentence_rmc
+Standard\assert(geo.minmea_check(sentence 1))
+Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
 Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
 ```
 
 tocoord converts degrees/minutes into decimal degrees.
 
-Example and operations: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en#line-9) · [geo\\minmea\_check](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3714) · [geo\\minmea\_parse\_rmc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3827) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-36711) · [geo\\minmea\_tocoord](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3897).
+Full example: [more\_science\_gps\_position.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=en#line-9).
 
 <a id="reading-figure-6"></a>
 
@@ -403,49 +362,8 @@ Sources, translations and rights
 3. GeographicLib C: geod\_inverse — [Solve the inverse geodesic problem…](https://geographiclib.sourceforge.io/html/C/geodesic_8h.html#:~:text=Solve%20the%20inverse%20geodesic%20problem.).
 
 <details>
-<summary>Related materials (129)</summary>
+<summary>Related materials (88)</summary>
 
-- [LMX adapter: geo.lm2:2006](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2006)
-- [LMX adapter: geo.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2025)
-- [LMX adapter: geo.lm2:2044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2044)
-- [LMX adapter: geo.lm2:2064](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2064)
-- [LMX adapter: geo.lm2:2089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2089)
-- [LMX adapter: geo.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2120)
-- [LMX adapter: geo.lm2:2147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2147)
-- [LMX adapter: geo.lm2:2176](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2176)
-- [LMX adapter: geo.lm2:2203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2203)
-- [LMX adapter: geo.lm2:2218](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2218)
-- [LMX adapter: geo.lm2:2234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2234)
-- [LMX adapter: geo.lm2:2253](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2253)
-- [LMX adapter: geo.lm2:2288](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2288)
-- [LMX adapter: geo.lm2:2302](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2302)
-- [LMX adapter: geo.lm2:2317](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2317)
-- [LMX adapter: geo.lm2:2340](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2340)
-- [LMX adapter: geo.lm2:2364](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2364)
-- [LMX adapter: geo.lm2:2393](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2393)
-- [LMX adapter: geo.lm2:2414](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2414)
-- [LMX adapter: geo.lm2:2433](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2433)
-- [LMX adapter: geo.lm2:2453](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-2453)
-- [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3642)
-- [LMX adapter: geo.lm2:3653](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3653)
-- [LMX adapter: geo.lm2:3665](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3665)
-- [LMX adapter: geo.lm2:3676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3676)
-- [LMX adapter: geo.lm2:3690](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3690)
-- [LMX adapter: geo.lm2:3704](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3704)
-- [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3719)
-- [LMX adapter: geo.lm2:3733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3733)
-- [LMX adapter: geo.lm2:3748](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3748)
-- [LMX adapter: geo.lm2:3762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3762)
-- [LMX adapter: geo.lm2:3776](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3776)
-- [LMX adapter: geo.lm2:3790](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3790)
-- [LMX adapter: geo.lm2:3804](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3804)
-- [LMX adapter: geo.lm2:3818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3818)
-- [LMX adapter: geo.lm2:3832](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3832)
-- [LMX adapter: geo.lm2:3846](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3846)
-- [LMX adapter: geo.lm2:3860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3860)
-- [LMX adapter: geo.lm2:3875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3875)
-- [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=en#line-3890)
-- [LMX description: geospatial\_minmea.lmx:56](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_minmea.lmx&lang=en#line-56)
 - [C source: geodesic.h:145 (geodesic: geod\_init)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-145)
 - [C source: geodesic.h:183 (geodesic: geod\_direct)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-183)
 - [C source: geodesic.h:225 (geodesic: geod\_gendirect)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.h&lang=en#line-225)

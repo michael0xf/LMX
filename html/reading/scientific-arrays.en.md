@@ -105,12 +105,10 @@ Shape specifies dimension sizes and order. Six numbers can form a 2 × 3 or 3 ×
 file_id is an open netCDF dataset; name is the C string temperature; variable_out points to a writable int.
 
 ```lmx
-document\netcdf\netcdf\nc_inq_varid(file_id name variable_out)
+document.netcdf\netcdf\nc_inq_varid(file_id name variable_out)
 ```
 
 Success supplies variable_id. The identifier locates a variable without explaining its units, dimension order or missing-value convention.
-
-Example and operations: [document\\netcdf\\netcdf\\nc\_inq\_varid](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-70887).
 
 <a id="reading-figure-4"></a>
 
@@ -125,12 +123,10 @@ Finding the identifier begins a read; it does not fully describe the measurement
 The variable has dimensions [time,row,column]. start contains [2,0,0], count contains [1,2,3], and output holds six double values.
 
 ```lmx
-document\netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
+document.netcdf\netcdf\nc_get_vara_double(file_id variable_id start count output)
 ```
 
 This reads only time index 2 and a rectangle of two rows and three columns. Shape selection neither converts units nor interprets fill values.
-
-Example and operations: [document\\netcdf\\netcdf\\nc\_get\_vara\_double](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-74020).
 
 <a id="reading-figure-5"></a>
 
@@ -149,12 +145,10 @@ Metadata describes units, axes, measurement time, types and missing values. HDF5
 All reads are finished and file_id is no longer needed.
 
 ```lmx
-document\netcdf\netcdf\nc_close(file_id)
+document.netcdf\netcdf\nc_close(file_id)
 ```
 
 After successful close the identifier is invalid. Numbers already copied into caller-owned output can outlive the dataset; pointers into internal state cannot.
-
-Example and operations: [document\\netcdf\\netcdf\\nc\_close](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-69762).
 
 <a id="reading-figure-6"></a>
 

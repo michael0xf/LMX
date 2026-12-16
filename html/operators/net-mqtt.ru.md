@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\mqtt`.
+Группа: `net.mqtt`.
 
 MQTT передаёт сообщения через broker по именованным темам. Подключитесь, оформите подписки, публикуйте сообщения и обслуживайте сетевой цикл. QoS и идентификаторы пакетов определяют подтверждения доставки.
 
@@ -40,14 +40,14 @@ MQTT передаёт сообщения через broker по именован
 | `remainingLength`, `pFixedBuffer`, `pReasonCode`, `pSessionPresent` | remainingLength — рассчитанное поле Remaining Length; pFixedBuffer — выход сериализации. pReasonCode задаёт причину отключения, pSessionPresent получает признак возобновлённого сеанса из CONNACK. |
 | `pOptionalMqttPacketType`, `isRequestProblemInfoSet`, `pPacketMaxSizeValue` | Необязательный тип пакета включает проверку допустимости добавляемого свойства. ValidateConnectProperties возвращает через isRequestProblemInfoSet наличие Request Problem Information, через pPacketMaxSizeValue — Maximum Packet Size. |
 
-- [`net\mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849)
+- [`net.mqtt\MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849)
 
   @[declare_mqttpropadd_sessionexpiry]
 
   **Форма вызова [`MQTTPropAdd_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L27849):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_SessionExpiry(input_pPropertyBuilder input_sessionExpiry input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-805)
@@ -60,14 +60,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880)
+- [`net.mqtt\MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880)
 
   @[declare_mqttpropadd_willdelayinterval]
 
   **Форма вызова [`MQTTPropAdd_WillDelayInterval`](../../docs/core_catalog/bindings/net.lm2#L27880):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_WillDelayInterval(input_pPropertyBuilder input_willDelayInterval input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1017](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1017)
@@ -80,14 +80,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970)
+- [`net.mqtt\MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970)
 
   @[declare_mqtt_checkconnectstatus]
 
   **Форма вызова [`MQTT_CheckConnectStatus`](../../docs/core_catalog/bindings/net.lm2#L28970):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
+  net.mqtt\coremqtt\MQTT_CheckConnectStatus(input_pContext)
   ```
 
   <a id="worked-capi_df2fdfdc9ff9f04e"></a>
@@ -96,7 +96,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_CheckConnectStatus` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CheckConnectStatus(pContext)
   matched :int (observed = expectedStatus)
   ```
 
@@ -112,14 +112,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488)
+- [`net.mqtt\MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488)
 
   @[declare_mqtt_connect]
 
   **Форма вызова [`MQTT_Connect`](../../docs/core_catalog/bindings/net.lm2#L27488):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Connect(input_pContext input_pConnectInfo input_pWillInfo input_timeoutMs input_pSessionPresent input_pPropertyBuilder input_pWillPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt.c:4426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4426)
@@ -132,14 +132,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156)
+- [`net.mqtt\MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156)
 
   @[declare_mqtt_deserializedisconnect]
 
   **Форма вызова [`MQTT_DeserializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28156):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
+  net.mqtt\coremqtt\MQTT_DeserializeDisconnect(input_pPacket input_maxPacketSize input_pDisconnectInfo input_pPropBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5952](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5952)
@@ -152,14 +152,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504)
+- [`net.mqtt\MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504)
 
   @[declare_mqtt_disconnect]
 
   **Форма вызова [`MQTT_Disconnect`](../../docs/core_catalog/bindings/net.lm2#L27504):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_Disconnect(input_pContext input_pPropertyBuilder input_pReasonCode)
   ```
 
   **Реализация C:** [core_mqtt.c:5060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5060)
@@ -172,14 +172,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943)
+- [`net.mqtt\MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943)
 
   @[declare_mqtt_processloop]
 
   **Форма вызова [`MQTT_ProcessLoop`](../../docs/core_catalog/bindings/net.lm2#L28943):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
+  net.mqtt\coremqtt\MQTT_ProcessLoop(input_pContext)
   ```
 
   **Реализация C:** [core_mqtt.c:5140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5140)
@@ -192,14 +192,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949)
+- [`net.mqtt\MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949)
 
   @[declare_mqtt_receiveloop]
 
   **Форма вызова [`MQTT_ReceiveLoop`](../../docs/core_catalog/bindings/net.lm2#L28949):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
+  net.mqtt\coremqtt\MQTT_ReceiveLoop(input_pContext)
   ```
 
   **Реализация C:** [core_mqtt.c:5167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5167)
@@ -212,14 +212,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919)
+- [`net.mqtt\MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919)
 
   @[declare_mqtt_serializeconnect]
 
   **Форма вызова [`MQTT_SerializeConnect`](../../docs/core_catalog/bindings/net.lm2#L27919):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeConnect(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_remainingLength input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3455)
@@ -232,14 +232,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210)
+- [`net.mqtt\MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210)
 
   @[declare_mqtt_serializedisconnect]
 
   **Форма вызова [`MQTT_SerializeDisconnect`](../../docs/core_catalog/bindings/net.lm2#L28210):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeDisconnect(input_pDisconnectProperties input_pReasonCode input_remainingLength input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4476)
@@ -252,14 +252,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227)
+- [`net.mqtt\MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227)
 
   @[declare_mqtt_validateconnectproperties]
 
   **Форма вызова [`MQTT_ValidateConnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28227):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
+  net.mqtt\coremqtt\MQTT_ValidateConnectProperties(input_pPropertyBuilder input_isRequestProblemInfoSet input_pPacketMaxSizeValue)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5434)
@@ -272,14 +272,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915)
+- [`net.mqtt\MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915)
 
   @[declare_mqtt_validatedisconnectproperties]
 
   **Форма вызова [`MQTT_ValidateDisconnectProperties`](../../docs/core_catalog/bindings/net.lm2#L28915):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateDisconnectProperties(input_connectSessionExpiry input_pPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5877](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5877)
@@ -292,14 +292,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007)
+- [`net.mqtt\MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007)
 
   @[declare_mqtt_validatewillproperties]
 
   **Форма вызова [`MQTT_ValidateWillProperties`](../../docs/core_catalog/bindings/net.lm2#L29007):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateWillProperties(input_pPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5081](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5081)
@@ -312,7 +312,7 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190)
+- [`net.mqtt\updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190)
 
   Обновляет context MQTT свойствами подключения из конструктора свойств.
 
@@ -345,7 +345,7 @@ MQTT передаёт сообщения через broker по именован
   **Форма вызова [`updateContextWithConnectProps`](../../docs/core_catalog/bindings/net.lm2#L28190):**
 
   ```lm2
-  net\mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
+  net.mqtt\coremqtt\updateContextWithConnectProps(input_pPropBuilder input_pConnectProperties)
   ```
 
   <details>
@@ -375,14 +375,14 @@ MQTT передаёт сообщения через broker по именован
 | `pConnectInfo`, `pWillInfo`, `pConnectProperties`, `pWillProperties`, `pDisconnectProperties`, `pReasonCode` | Входные параметры подключения, завещания или отключения и их свойства определяют размер соответствующего пакета. |
 | `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Выходы получают поле Remaining Length и полный размер пакета; maxPacketSize задаёт допустимый максимум. Все размеры — байты. |
 
-- [`net\mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521)
+- [`net.mqtt\MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521)
 
   @[declare_mqttpropget_sessionexpiry]
 
   **Форма вызова [`MQTTPropGet_SessionExpiry`](../../docs/core_catalog/bindings/net.lm2#L28521):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
+  net.mqtt\coremqtt\MQTTPropGet_SessionExpiry(input_pPropertyBuilder input_currentIndex input_pSessionExpiry)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-623)
@@ -395,14 +395,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899)
+- [`net.mqtt\MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899)
 
   @[declare_mqtt_getconnectpacketsize]
 
   **Форма вызова [`MQTT_GetConnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27899):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
+  net.mqtt\coremqtt\MQTT_GetConnectPacketSize(input_pConnectInfo input_pWillInfo input_pConnectProperties input_pWillProperties input_pRemainingLength input_pPacketSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3124)
@@ -415,14 +415,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647)
+- [`net.mqtt\MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647)
 
   @[declare_mqtt_getdisconnectpacketsize]
 
   **Форма вызова [`MQTT_GetDisconnectPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28647):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(input_pDisconnectProperties input_pRemainingLength input_pPacketSize input_maxPacketSize input_pReasonCode)
   ```
 
   <a id="worked-capi_1c3e6a9551739f29"></a>
@@ -431,7 +431,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_GetDisconnectPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetDisconnectPacketSize(pDisconnectProperties pRemainingLength pPacketSize maxPacketSize pReasonCode)
   matched :int (observed = expectedStatus)
   ```
 
@@ -453,14 +453,14 @@ MQTT передаёт сообщения через broker по именован
 
 `pConnectProperties` — изменяемая структура MQTTConnectionProperties_t; MQTT_InitConnect задаёт её начальные значения.
 
-- [`net\mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926)
+- [`net.mqtt\MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926)
 
   @[declare_mqtt_initconnect]
 
   **Форма вызова [`MQTT_InitConnect`](../../docs/core_catalog/bindings/net.lm2#L28926):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_InitConnect(input_pConnectProperties)
   ```
 
   <a id="worked-capi_113d7732d9142bd0"></a>
@@ -469,7 +469,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_InitConnect` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_InitConnect(pConnectProperties)
   matched :int (observed = expectedStatus)
   ```
 
@@ -496,14 +496,14 @@ MQTT передаёт сообщения через broker по именован
 | `authData`, `authDataLength`, `authMethod`, `authMethodLength` | Входные данные и имя метода аутентификации передаются с отдельными длинами в байтах. |
 | `pAuthData`, `pAuthDataLen`, `pAuthMethod`, `pAuthMethodLen` | Выходные указатели и длины получают данные и имя метода из свойства; строки передаются вместе с длиной. |
 
-- [`net\mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592)
+- [`net.mqtt\MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592)
 
   @[declare_mqttpropadd_authdata]
 
   **Форма вызова [`MQTTPropAdd_AuthData`](../../docs/core_catalog/bindings/net.lm2#L27592):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_AuthData(input_pPropertyBuilder input_authData input_authDataLength input_pOptionalMqttPacketType)
   ```
 
   <a id="worked-capi_9590823e0c0b715a"></a>
@@ -512,7 +512,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTTPropAdd_AuthData` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_AuthData(pPropertyBuilder authData authDataLength pOptionalMqttPacketType)
   matched :int (observed = expectedStatus)
   ```
 
@@ -528,14 +528,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609)
+- [`net.mqtt\MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609)
 
   @[declare_mqttpropadd_authmethod]
 
   **Форма вызова [`MQTTPropAdd_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L27609):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_AuthMethod(input_pPropertyBuilder input_authMethod input_authMethodLength input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-913)
@@ -548,14 +548,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262)
+- [`net.mqtt\MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262)
 
   @[declare_mqttpropget_authdata]
 
   **Форма вызова [`MQTTPropGet_AuthData`](../../docs/core_catalog/bindings/net.lm2#L28262):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
+  net.mqtt\coremqtt\MQTTPropGet_AuthData(input_pPropertyBuilder input_currentIndex input_pAuthData input_pAuthDataLen)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-763)
@@ -568,14 +568,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279)
+- [`net.mqtt\MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279)
 
   @[declare_mqttpropget_authmethod]
 
   **Форма вызова [`MQTTPropGet_AuthMethod`](../../docs/core_catalog/bindings/net.lm2#L28279):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
+  net.mqtt\coremqtt\MQTTPropGet_AuthMethod(input_pPropertyBuilder input_currentIndex input_pAuthMethod input_pAuthMethodLen)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:753](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-753)
@@ -600,14 +600,14 @@ MQTT передаёт сообщения через broker по именован
 | `subscriptionId`, `pSubscriptionId`, `currentIndex`, `isSubscriptionIdAvailable` | subscriptionId добавляется в свойства; Get возвращает его через pSubscriptionId и продвигает currentIndex. isSubscriptionIdAvailable сообщает, разрешает ли сервер такие идентификаторы. |
 | `pRemainingLength`, `pPacketSize`, `remainingLength`, `maxPacketSize`, `pFixedBuffer` | Get вычисляет Remaining Length и полный размер в байтах с учётом maxPacketSize; Serialize получает рассчитанный remainingLength и записывает пакет в pFixedBuffer. |
 
-- [`net\mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865)
+- [`net.mqtt\MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865)
 
   @[declare_mqttpropadd_subscriptionid]
 
   **Форма вызова [`MQTTPropAdd_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L27865):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_SubscriptionId(input_pPropertyBuilder input_subscriptionId input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-615)
@@ -620,14 +620,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536)
+- [`net.mqtt\MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536)
 
   @[declare_mqttpropget_subscriptionid]
 
   **Форма вызова [`MQTTPropGet_SubscriptionId`](../../docs/core_catalog/bindings/net.lm2#L28536):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
+  net.mqtt\coremqtt\MQTTPropGet_SubscriptionId(input_pPropertyBuilder input_currentIndex input_pSubscriptionId)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-820)
@@ -640,14 +640,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807)
+- [`net.mqtt\MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807)
 
   @[declare_mqtt_getsubscribepacketsize]
 
   **Форма вызова [`MQTT_GetSubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28807):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetSubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3537)
@@ -660,14 +660,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827)
+- [`net.mqtt\MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827)
 
   @[declare_mqtt_getunsubscribepacketsize]
 
   **Форма вызова [`MQTT_GetUnsubscribePacketSize`](../../docs/core_catalog/bindings/net.lm2#L28827):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetUnsubscribePacketSize(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3728](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3728)
@@ -680,14 +680,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764)
+- [`net.mqtt\MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764)
 
   @[declare_mqtt_serializesubscribe]
 
   **Форма вызова [`MQTT_SerializeSubscribe`](../../docs/core_catalog/bindings/net.lm2#L28764):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeSubscribe(input_pSubscriptionList input_subscriptionCount input_pSubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3604)
@@ -700,14 +700,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786)
+- [`net.mqtt\MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786)
 
   @[declare_mqtt_serializeunsubscribe]
 
   **Форма вызова [`MQTT_SerializeUnsubscribe`](../../docs/core_catalog/bindings/net.lm2#L28786):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializeUnsubscribe(input_pSubscriptionList input_subscriptionCount input_pUnsubscribeProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3852](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3852)
@@ -720,14 +720,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540)
+- [`net.mqtt\MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540)
 
   @[declare_mqtt_subscribe]
 
   **Форма вызова [`MQTT_Subscribe`](../../docs/core_catalog/bindings/net.lm2#L27540):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Subscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt.c:4659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4659)
@@ -740,14 +740,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550)
+- [`net.mqtt\MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550)
 
   @[declare_mqtt_unsubscribe]
 
   **Форма вызова [`MQTT_Unsubscribe`](../../docs/core_catalog/bindings/net.lm2#L27550):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Unsubscribe(input_pContext input_pSubscriptionList input_subscriptionCount input_packetId input_pPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt.c:4993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4993)
@@ -760,14 +760,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415)
+- [`net.mqtt\MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415)
 
   @[declare_mqtt_validatesubscribeproperties]
 
   **Форма вызова [`MQTT_ValidateSubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L27415):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateSubscribeProperties(input_isSubscriptionIdAvailable input_propBuilder)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5489)
@@ -780,14 +780,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000)
+- [`net.mqtt\MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000)
 
   @[declare_mqtt_validateunsubscribeproperties]
 
   **Форма вызова [`MQTT_ValidateUnsubscribeProperties`](../../docs/core_catalog/bindings/net.lm2#L29000):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(input_pPropertyBuilder)
   ```
 
   <a id="worked-capi_3e23495357a397c9"></a>
@@ -796,7 +796,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_ValidateUnsubscribeProperties` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidateUnsubscribeProperties(pPropertyBuilder)
   matched :int (observed = expectedStatus)
   ```
 
@@ -830,14 +830,14 @@ MQTT передаёт сообщения через broker по именован
 | `opType`, `qos`, `pCursor`, `pNewState` | opType и qos выбирают переход состояния; pNewState получает новое состояние. pCursor хранит положение обхода публикаций для повторной отправки. |
 | `remainingLength`, `pFixedBuffer`, `pBuffer`, `pHeaderSize`, `headerSize`, `pHeader`, `set` | Сериализация пишет в pFixedBuffer/pBuffer, получая рассчитанный Remaining Length; pHeaderSize/headerSize возвращает длину заголовка в байтах. pHeader — изменяемый заголовок, set включает или снимает DUP. |
 
-- [`net\mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834)
+- [`net.mqtt\MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834)
 
   @[declare_mqttpropadd_messageexpiry]
 
   **Форма вызова [`MQTTPropAdd_MessageExpiry`](../../docs/core_catalog/bindings/net.lm2#L27834):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_MessageExpiry(input_pPropertyBuilder input_messageExpiry input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1004)
@@ -850,14 +850,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695)
+- [`net.mqtt\MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695)
 
   @[declare_mqttpropadd_payloadformat]
 
   **Форма вызова [`MQTTPropAdd_PayloadFormat`](../../docs/core_catalog/bindings/net.lm2#L27695):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_PayloadFormat(input_pPropertyBuilder input_payloadFormat input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-989)
@@ -870,14 +870,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660)
+- [`net.mqtt\MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660)
 
   @[declare_mqttpropadd_responsetopic]
 
   **Форма вызова [`MQTTPropAdd_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L27660):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ResponseTopic(input_pPropertyBuilder input_responseTopic input_responseTopicLength input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1055)
@@ -890,14 +890,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803)
+- [`net.mqtt\MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803)
 
   @[declare_mqttpropadd_topicalias]
 
   **Форма вызова [`MQTTPropAdd_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L27803):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_TopicAlias(input_pPropertyBuilder input_topicAlias input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1030](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1030)
@@ -910,14 +910,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788)
+- [`net.mqtt\MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788)
 
   @[declare_mqttpropadd_topicaliasmax]
 
   **Форма вызова [`MQTTPropAdd_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L27788):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_TopicAliasMax(input_pPropertyBuilder input_topicAliasMax input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-869)
@@ -930,14 +930,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346)
+- [`net.mqtt\MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_CalculateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L27346):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
+  net.mqtt\coremqtt\MQTT_CalculateStatePublish(input_opType input_qos)
   ```
 
   **Реализация C:** [core_mqtt_state.c:851](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-851)
@@ -950,14 +950,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117)
+- [`net.mqtt\MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117)
 
   @[declare_mqtt_deserializepublish]
 
   **Форма вызова [`MQTT_DeserializePublish`](../../docs/core_catalog/bindings/net.lm2#L28117):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
+  net.mqtt\coremqtt\MQTT_DeserializePublish(input_pIncomingPacket input_pPacketId input_pPublishInfo input_propBuffer input_maxPacketSize input_topicAliasMax)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4625)
@@ -970,7 +970,7 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387)
+- [`net.mqtt\MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387)
 
   Вспомогательная function, определяющая соответствие переданного фильтра темы и имени темы спецификации протокола MQTT 5.0 .
 
@@ -1005,7 +1005,7 @@ MQTT передаёт сообщения через broker по именован
   **Форма вызова [`MQTT_MatchTopic`](../../docs/core_catalog/bindings/net.lm2#L27387):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
+  net.mqtt\coremqtt\MQTT_MatchTopic(input_pTopicName input_topicNameLength input_pTopicFilter input_topicFilterLength input_pIsMatch)
   ```
 
   <details>
@@ -1043,10 +1043,10 @@ MQTT передаёт сообщения через broker по именован
       return: int
       run:
           matches :native_bool 0
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
-          Standard\assert(net\mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/temp" 11 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("home/kitchen/temp" 17 "home/+/humidity" 15 @matches) = MqttNative\MQTTSuccess() && matches = 0)
+          Standard\assert(net.mqtt\coremqtt\MQTT_MatchTopic("office/kitchen/temp" 19 "home/#" 6 @matches) = MqttNative\MQTTSuccess() && matches = 0)
           Standard\puts("MQTT filters: 2 matches, 2 nonmatches")
           return: 0
   ```
@@ -1055,14 +1055,14 @@ MQTT передаёт сообщения через broker по именован
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_mqtt_topic_filter.lm3&lang=ru&ref=main#line-1)
 
-- [`net\mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521)
+- [`net.mqtt\MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521)
 
   @[declare_mqtt_publish]
 
   **Форма вызова [`MQTT_Publish`](../../docs/core_catalog/bindings/net.lm2#L27521):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_Publish(input_pContext input_pPublishInfo input_packetId input_pPropertyBuilder)
   ```
 
   **Реализация C:** [core_mqtt.c:4731](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4731)
@@ -1075,14 +1075,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932)
+- [`net.mqtt\MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932)
 
   @[declare_mqtt_publishtoresend]
 
   **Форма вызова [`MQTT_PublishToResend`](../../docs/core_catalog/bindings/net.lm2#L27932):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
+  net.mqtt\coremqtt\MQTT_PublishToResend(input_pMqttContext input_pCursor)
   ```
 
   **Реализация C:** [core_mqtt_state.c:1120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-1120)
@@ -1095,14 +1095,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707)
+- [`net.mqtt\MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707)
 
   @[declare_mqtt_serializepublish]
 
   **Форма вызова [`MQTT_SerializePublish`](../../docs/core_catalog/bindings/net.lm2#L28707):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializePublish(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:3981](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-3981)
@@ -1115,14 +1115,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687)
+- [`net.mqtt\MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687)
 
   @[declare_mqtt_serializepublishheader]
 
   **Форма вызова [`MQTT_SerializePublishHeader`](../../docs/core_catalog/bindings/net.lm2#L28687):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
+  net.mqtt\coremqtt\MQTT_SerializePublishHeader(input_pPublishInfo input_pPublishProperties input_packetId input_remainingLength input_pFixedBuffer input_pHeaderSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4086](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4086)
@@ -1135,14 +1135,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724)
+- [`net.mqtt\MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724)
 
   @[declare_mqtt_serializepublishheaderwithouttopic]
 
   **Форма вызова [`MQTT_SerializePublishHeaderWithoutTopic`](../../docs/core_catalog/bindings/net.lm2#L28724):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
+  net.mqtt\coremqtt\MQTT_SerializePublishHeaderWithoutTopic(input_pPublishInfo input_remainingLength input_pBuffer input_headerSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-916)
@@ -1155,14 +1155,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871)
+- [`net.mqtt\MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871)
 
   @[declare_mqtt_updateduplicatepublishflag]
 
   **Форма вызова [`MQTT_UpdateDuplicatePublishFlag`](../../docs/core_catalog/bindings/net.lm2#L28871):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
+  net.mqtt\coremqtt\MQTT_UpdateDuplicatePublishFlag(input_pHeader input_set)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4924)
@@ -1175,14 +1175,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025)
+- [`net.mqtt\MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_UpdateStatePublish`](../../docs/core_catalog/bindings/net.lm2#L28025):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
+  net.mqtt\coremqtt\MQTT_UpdateStatePublish(input_pMqttContext input_packetId input_opType input_qos input_pNewState)
   ```
 
   **Реализация C:** [core_mqtt_state.c:880](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-880)
@@ -1195,14 +1195,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993)
+- [`net.mqtt\MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993)
 
   @[declare_mqtt_validatepublishackproperties]
 
   **Форма вызова [`MQTT_ValidatePublishAckProperties`](../../docs/core_catalog/bindings/net.lm2#L28993):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
+  net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(input_pPropertyBuilder)
   ```
 
   <a id="worked-capi_d0381a9f9e922e05"></a>
@@ -1211,7 +1211,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_ValidatePublishAckProperties` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_ValidatePublishAckProperties(pPropertyBuilder)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1227,14 +1227,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742)
+- [`net.mqtt\MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742)
 
   @[declare_mqtt_validatepublishparams]
 
   **Форма вызова [`MQTT_ValidatePublishParams`](../../docs/core_catalog/bindings/net.lm2#L28742):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_ValidatePublishParams(input_pPublishInfo input_retainAvailable input_maxQos input_topicAlias input_maxPacketSize)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5687)
@@ -1247,14 +1247,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900)
+- [`net.mqtt\MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900)
 
   @[declare_mqtt_validatepublishproperties]
 
   **Форма вызова [`MQTT_ValidatePublishProperties`](../../docs/core_catalog/bindings/net.lm2#L28900):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
+  net.mqtt\coremqtt\MQTT_ValidatePublishProperties(input_serverTopicAliasMax input_propBuilder input_topicAlias)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5586)
@@ -1277,14 +1277,14 @@ MQTT передаёт сообщения через broker по именован
 | `pMessageExpiry`, `pPayloadFormat`, `pResponseTopic`, `pResponseTopicLength`, `pTopicAlias`, `pTopicAliasMax` | Выходы получают срок сообщения в секундах, признак формата, тему ответа с байтовой длиной, псевдоним темы или его максимальное значение. |
 | `pPublishInfo`, `pPublishProperties`, `pRemainingLength`, `pPacketSize`, `maxPacketSize` | Сведения о публикации и свойства — вход расчёта; Remaining Length и полный размер возвращаются через указатели. maxPacketSize — предел в байтах. |
 
-- [`net\mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506)
+- [`net.mqtt\MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506)
 
   @[declare_mqttpropget_messageexpiryinterval]
 
   **Форма вызова [`MQTTPropGet_MessageExpiryInterval`](../../docs/core_catalog/bindings/net.lm2#L28506):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
+  net.mqtt\coremqtt\MQTTPropGet_MessageExpiryInterval(input_pPropertyBuilder input_currentIndex input_pMessageExpiry)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-782)
@@ -1297,14 +1297,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567)
+- [`net.mqtt\MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567)
 
   @[declare_mqttpropget_payloadformatindicator]
 
   **Форма вызова [`MQTTPropGet_PayloadFormatIndicator`](../../docs/core_catalog/bindings/net.lm2#L28567):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
+  net.mqtt\coremqtt\MQTTPropGet_PayloadFormatIndicator(input_pPropertyBuilder input_currentIndex input_pPayloadFormat)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-773)
@@ -1317,14 +1317,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381)
+- [`net.mqtt\MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381)
 
   @[declare_mqttpropget_responsetopic]
 
   **Форма вызова [`MQTTPropGet_ResponseTopic`](../../docs/core_catalog/bindings/net.lm2#L28381):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
+  net.mqtt\coremqtt\MQTTPropGet_ResponseTopic(input_pPropertyBuilder input_currentIndex input_pResponseTopic input_pResponseTopicLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:800](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-800)
@@ -1337,14 +1337,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475)
+- [`net.mqtt\MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475)
 
   @[declare_mqttpropget_topicalias]
 
   **Форма вызова [`MQTTPropGet_TopicAlias`](../../docs/core_catalog/bindings/net.lm2#L28475):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
+  net.mqtt\coremqtt\MQTTPropGet_TopicAlias(input_pPropertyBuilder input_currentIndex input_pTopicAlias)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-791)
@@ -1357,14 +1357,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460)
+- [`net.mqtt\MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460)
 
   @[declare_mqttpropget_topicaliasmax]
 
   **Форма вызова [`MQTTPropGet_TopicAliasMax`](../../docs/core_catalog/bindings/net.lm2#L28460):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
+  net.mqtt\coremqtt\MQTTPropGet_TopicAliasMax(input_pPropertyBuilder input_currentIndex input_pTopicAliasMax)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:678](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-678)
@@ -1377,14 +1377,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665)
+- [`net.mqtt\MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665)
 
   @[declare_mqtt_getpublishpacketsize]
 
   **Форма вызова [`MQTT_GetPublishPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28665):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
+  net.mqtt\coremqtt\MQTT_GetPublishPacketSize(input_pPublishInfo input_pPublishProperties input_pRemainingLength input_pPacketSize input_maxPacketSize)
   ```
 
   <a id="worked-capi_61316868c9086e7e"></a>
@@ -1393,7 +1393,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_GetPublishPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPublishPacketSize(pPublishInfo pPublishProperties pRemainingLength pPacketSize maxPacketSize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1428,14 +1428,14 @@ MQTT передаёт сообщения через broker по именован
 | `pBuffer`, `pIndex`, `pFixedBuffer`, `pAllocatedMem`, `pVec` | ProcessIncomingPacketTypeAndLength читает pBuffer до границы pIndex и заполняет pIncomingPacket. Сериализация пишет в pFixedBuffer; SerializeMQTTVec соединяет участки pVec в заранее выделенной pAllocatedMem. |
 | `state`, `status` | Значение состояния публикации или код статуса, для которого возвращается текстовое описание. |
 
-- [`net\mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626)
+- [`net.mqtt\MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626)
 
   @[declare_mqttpropadd_contenttype]
 
   **Форма вызова [`MQTTPropAdd_ContentType`](../../docs/core_catalog/bindings/net.lm2#L27626):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ContentType(input_pPropertyBuilder input_contentType input_contentTypeLength input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1126)
@@ -1448,14 +1448,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678)
+- [`net.mqtt\MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678)
 
   @[declare_mqttpropadd_correlationdata]
 
   **Форма вызова [`MQTTPropAdd_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L27678):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_CorrelationData(input_pPropertyBuilder input_pCorrelationData input_correlationLength input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1098](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1098)
@@ -1468,14 +1468,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819)
+- [`net.mqtt\MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819)
 
   @[declare_mqttpropadd_maxpacketsize]
 
   **Форма вызова [`MQTTPropAdd_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L27819):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(input_pPropertyBuilder input_maxPacketSize input_pOptionalMqttPacketType)
   ```
 
   <a id="worked-capi_8ff26d4df14604b6"></a>
@@ -1484,7 +1484,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTTPropAdd_MaxPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropAdd_MaxPacketSize(pPropertyBuilder maxPacketSize pOptionalMqttPacketType)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1500,14 +1500,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643)
+- [`net.mqtt\MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643)
 
   @[declare_mqttpropadd_reasonstring]
 
   **Форма вызова [`MQTTPropAdd_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L27643):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ReasonString(input_pPropertyBuilder input_pReasonString input_reasonStringLength input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-1154)
@@ -1520,14 +1520,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773)
+- [`net.mqtt\MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773)
 
   @[declare_mqttpropadd_receivemax]
 
   **Форма вызова [`MQTTPropAdd_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L27773):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_ReceiveMax(input_pPropertyBuilder input_receiveMax input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-819)
@@ -1540,14 +1540,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710)
+- [`net.mqtt\MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710)
 
   @[declare_mqttpropadd_requestprobinfo]
 
   **Форма вызова [`MQTTPropAdd_RequestProbInfo`](../../docs/core_catalog/bindings/net.lm2#L27710):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_RequestProbInfo(input_pPropertyBuilder input_requestProblemInfo input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-898)
@@ -1560,14 +1560,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725)
+- [`net.mqtt\MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725)
 
   @[declare_mqttpropadd_requestrespinfo]
 
   **Форма вызова [`MQTTPropAdd_RequestRespInfo`](../../docs/core_catalog/bindings/net.lm2#L27725):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_RequestRespInfo(input_pPropertyBuilder input_requestResponseInfo input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-883)
@@ -1580,14 +1580,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741)
+- [`net.mqtt\MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741)
 
   @[declare_mqttpropadd_userprop]
 
   **Форма вызова [`MQTTPropAdd_UserProp`](../../docs/core_catalog/bindings/net.lm2#L27741):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
+  net.mqtt\coremqtt\MQTTPropAdd_UserProp(input_pPropertyBuilder input_userProperty input_pOptionalMqttPacketType)
   ```
 
   **Реализация C:** [core_mqtt_prop_serializer.c:694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_serializer.c&lang=ru#line-694)
@@ -1600,14 +1600,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333)
+- [`net.mqtt\MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_CalculateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27333):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
+  net.mqtt\coremqtt\MQTT_CalculateStateAck(input_packetType input_opType input_qos)
   ```
 
   **Реализация C:** [core_mqtt_state.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-654)
@@ -1620,14 +1620,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139)
+- [`net.mqtt\MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139)
 
   @[declare_mqtt_deserializeack]
 
   **Форма вызова [`MQTT_DeserializeAck`](../../docs/core_catalog/bindings/net.lm2#L28139):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_DeserializeAck(input_pIncomingPacket input_pPacketId input_pReasonCode input_pPropBuffer input_pConnectProperties)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4747)
@@ -1640,14 +1640,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063)
+- [`net.mqtt\MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063)
 
   @[declare_mqtt_deserializeconnack]
 
   **Форма вызова [`MQTT_DeserializeConnAck`](../../docs/core_catalog/bindings/net.lm2#L28063):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
+  net.mqtt\coremqtt\MQTT_DeserializeConnAck(input_pIncomingPacket input_pSessionPresent input_pPropBuffer input_pConnectProperties)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4677)
@@ -1660,14 +1660,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937)
+- [`net.mqtt\MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937)
 
   @[declare_mqtt_ping]
 
   **Форма вызова [`MQTT_Ping`](../../docs/core_catalog/bindings/net.lm2#L28937):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Ping(input_pContext)
+  net.mqtt\coremqtt\MQTT_Ping(input_pContext)
   ```
 
   **Реализация C:** [core_mqtt.c:4904](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4904)
@@ -1680,14 +1680,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402)
+- [`net.mqtt\MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402)
 
   @[declare_mqtt_processincomingpackettypeandlength]
 
   **Форма вызова [`MQTT_ProcessIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27402):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
+  net.mqtt\coremqtt\MQTT_ProcessIncomingPacketTypeAndLength(input_pBuffer input_pIndex input_pIncomingPacket)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4953)
@@ -1700,14 +1700,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947)
+- [`net.mqtt\MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_PubrelToResend`](../../docs/core_catalog/bindings/net.lm2#L27947):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
+  net.mqtt\coremqtt\MQTT_PubrelToResend(input_pMqttContext input_pCursor input_pState)
   ```
 
   **Реализация C:** [core_mqtt_state.c:1084](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-1084)
@@ -1720,14 +1720,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972)
+- [`net.mqtt\MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_RemoveStateRecord`](../../docs/core_catalog/bindings/net.lm2#L27972):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
+  net.mqtt\coremqtt\MQTT_RemoveStateRecord(input_pMqttContext input_packetId)
   ```
 
   **Реализация C:** [core_mqtt_state.c:954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-954)
@@ -1740,14 +1740,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006)
+- [`net.mqtt\MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_ReserveState`](../../docs/core_catalog/bindings/net.lm2#L28006):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
+  net.mqtt\coremqtt\MQTT_ReserveState(input_pMqttContext input_packetId input_qos)
   ```
 
   **Реализация C:** [core_mqtt_state.c:822](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-822)
@@ -1760,14 +1760,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044)
+- [`net.mqtt\MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044)
 
   @[declare_mqtt_serializeack]
 
   **Форма вызова [`MQTT_SerializeAck`](../../docs/core_catalog/bindings/net.lm2#L28044):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
+  net.mqtt\coremqtt\MQTT_SerializeAck(input_pFixedBuffer input_packetType input_packetId input_pAckProperties input_pReasonCode)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4295)
@@ -1780,14 +1780,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885)
+- [`net.mqtt\MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885)
 
   @[declare_mqtt_serializemqttvec]
 
   **Форма вызова [`MQTT_SerializeMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28885):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
+  net.mqtt\coremqtt\MQTT_SerializeMQTTVec(input_pAllocatedMem input_pVec)
   ```
 
   **Реализация C:** [core_mqtt.c:5587](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5587)
@@ -1800,14 +1800,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981)
+- [`net.mqtt\MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981)
 
   @[declare_mqtt_serializepingreq]
 
   **Форма вызова [`MQTT_SerializePingreq`](../../docs/core_catalog/bindings/net.lm2#L28981):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
+  net.mqtt\coremqtt\MQTT_SerializePingreq(input_pFixedBuffer)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4582)
@@ -1820,7 +1820,7 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244)
+- [`net.mqtt\MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244)
 
   Пропустите следующее свойство в конструкторе свойств, не извлекая его значение.
 
@@ -1878,7 +1878,7 @@ MQTT передаёт сообщения через broker по именован
   **Форма вызова [`MQTT_SkipNextProperty`](../../docs/core_catalog/bindings/net.lm2#L28244):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
+  net.mqtt\coremqtt\MQTT_SkipNextProperty(input_pPropertyBuilder input_currentIndex)
   ```
 
   <details>
@@ -1901,14 +1901,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307)
+- [`net.mqtt\MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_State_strerror`](../../docs/core_catalog/bindings/net.lm2#L27307):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_State_strerror(input_state)
+  net.mqtt\coremqtt\MQTT_State_strerror(input_state)
   ```
 
   **Реализация C:** [core_mqtt_state.c:1150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-1150)
@@ -1921,14 +1921,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318)
+- [`net.mqtt\MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318)
 
   @[declare_mqtt_status_strerror]
 
   **Форма вызова [`MQTT_Status_strerror`](../../docs/core_catalog/bindings/net.lm2#L27318):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Status_strerror(input_status)
+  net.mqtt\coremqtt\MQTT_Status_strerror(input_status)
   ```
 
   **Реализация C:** [core_mqtt.c:5467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5467)
@@ -1941,14 +1941,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991)
+- [`net.mqtt\MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991)
 
   DOXYGEN_IGNORE Doxygen следует игнорировать это определение, эта function является частной.
 
   **Форма вызова [`MQTT_UpdateStateAck`](../../docs/core_catalog/bindings/net.lm2#L27991):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
+  net.mqtt\coremqtt\MQTT_UpdateStateAck(input_pMqttContext input_packetId input_packetType input_opType input_pNewState)
   ```
 
   **Реализация C:** [core_mqtt_state.c:1002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_state.c&lang=ru#line-1002)
@@ -1974,14 +1974,14 @@ MQTT передаёт сообщения через broker по именован
 | `pVec`, `pOutput`, `readFunc`, `pNetworkContext`, `pIncomingPacket` | pOutput получает суммарную длину участков pVec в байтах. readFunc читает транспорт с pNetworkContext и заполняет тип и длину пакета pIncomingPacket. |
 | `pContext`, `packetType`, `pSubackPacket`, `pUnsubackPacket`, `pPayloadStart`, `pPayloadSize` | pContext выдаёт очередной идентификатор пакета; packetType выбирает текстовое имя. Разбор SUBACK/UNSUBACK возвращает указатель на коды причин через pPayloadStart и длину через pPayloadSize. |
 
-- [`net\mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296)
+- [`net.mqtt\MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296)
 
   @[declare_mqttpropget_assignedclientid]
 
   **Форма вызова [`MQTTPropGet_AssignedClientId`](../../docs/core_catalog/bindings/net.lm2#L28296):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
+  net.mqtt\coremqtt\MQTTPropGet_AssignedClientId(input_pPropertyBuilder input_currentIndex input_pClientId input_pClientIdLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:668](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-668)
@@ -1994,14 +1994,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313)
+- [`net.mqtt\MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313)
 
   @[declare_mqttpropget_contenttype]
 
   **Форма вызова [`MQTTPropGet_ContentType`](../../docs/core_catalog/bindings/net.lm2#L28313):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
+  net.mqtt\coremqtt\MQTTPropGet_ContentType(input_pPropertyBuilder input_currentIndex input_pContentType input_pContentTypeLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-872)
@@ -2014,14 +2014,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330)
+- [`net.mqtt\MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330)
 
   @[declare_mqttpropget_correlationdata]
 
   **Форма вызова [`MQTTPropGet_CorrelationData`](../../docs/core_catalog/bindings/net.lm2#L28330):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
+  net.mqtt\coremqtt\MQTTPropGet_CorrelationData(input_pPropertyBuilder input_currentIndex input_pCorrelationData input_pCorrelationDataLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-810)
@@ -2034,14 +2034,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491)
+- [`net.mqtt\MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491)
 
   @[declare_mqttpropget_maxpacketsize]
 
   **Форма вызова [`MQTTPropGet_MaxPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28491):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
+  net.mqtt\coremqtt\MQTTPropGet_MaxPacketSize(input_pPropertyBuilder input_currentIndex input_pMaxPacketSize)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-659)
@@ -2054,14 +2054,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552)
+- [`net.mqtt\MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552)
 
   @[declare_mqttpropget_maxqos]
 
   **Форма вызова [`MQTTPropGet_MaxQos`](../../docs/core_catalog/bindings/net.lm2#L28552):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
+  net.mqtt\coremqtt\MQTTPropGet_MaxQos(input_pPropertyBuilder input_currentIndex input_pMaxQos)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:641](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-641)
@@ -2074,14 +2074,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347)
+- [`net.mqtt\MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347)
 
   @[declare_mqttpropget_reasonstring]
 
   **Форма вызова [`MQTTPropGet_ReasonString`](../../docs/core_catalog/bindings/net.lm2#L28347):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
+  net.mqtt\coremqtt\MQTTPropGet_ReasonString(input_pPropertyBuilder input_currentIndex input_pReasonString input_pReasonStringLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:687](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-687)
@@ -2094,14 +2094,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430)
+- [`net.mqtt\MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430)
 
   @[declare_mqttpropget_receivemax]
 
   **Форма вызова [`MQTTPropGet_ReceiveMax`](../../docs/core_catalog/bindings/net.lm2#L28430):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
+  net.mqtt\coremqtt\MQTTPropGet_ReceiveMax(input_pPropertyBuilder input_currentIndex input_pReceiveMax)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-632)
@@ -2114,14 +2114,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364)
+- [`net.mqtt\MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364)
 
   @[declare_mqttpropget_responseinfo]
 
   **Форма вызова [`MQTTPropGet_ResponseInfo`](../../docs/core_catalog/bindings/net.lm2#L28364):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
+  net.mqtt\coremqtt\MQTTPropGet_ResponseInfo(input_pPropertyBuilder input_currentIndex input_pResponseInfo input_pResponseInfoLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:733](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-733)
@@ -2134,14 +2134,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582)
+- [`net.mqtt\MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582)
 
   @[declare_mqttpropget_retainavailable]
 
   **Форма вызова [`MQTTPropGet_RetainAvailable`](../../docs/core_catalog/bindings/net.lm2#L28582):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_RetainAvailable(input_pPropertyBuilder input_currentIndex input_pRetainAvailable)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-650)
@@ -2154,14 +2154,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445)
+- [`net.mqtt\MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445)
 
   @[declare_mqttpropget_serverkeepalive]
 
   **Форма вызова [`MQTTPropGet_ServerKeepAlive`](../../docs/core_catalog/bindings/net.lm2#L28445):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
+  net.mqtt\coremqtt\MQTTPropGet_ServerKeepAlive(input_pPropertyBuilder input_currentIndex input_pServerKeepAlive)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:724](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-724)
@@ -2174,14 +2174,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398)
+- [`net.mqtt\MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398)
 
   @[declare_mqttpropget_serverref]
 
   **Форма вызова [`MQTTPropGet_ServerRef`](../../docs/core_catalog/bindings/net.lm2#L28398):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
+  net.mqtt\coremqtt\MQTTPropGet_ServerRef(input_pPropertyBuilder input_currentIndex input_pServerRef input_pServerRefLength)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-743)
@@ -2194,14 +2194,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597)
+- [`net.mqtt\MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597)
 
   @[declare_mqttpropget_sharedsubavailable]
 
   **Форма вызова [`MQTTPropGet_SharedSubAvailable`](../../docs/core_catalog/bindings/net.lm2#L28597):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_SharedSubAvailable(input_pPropertyBuilder input_currentIndex input_pSharedSubAvailable)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:715](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-715)
@@ -2214,14 +2214,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612)
+- [`net.mqtt\MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612)
 
   @[declare_mqttpropget_subsidavailable]
 
   **Форма вызова [`MQTTPropGet_SubsIdAvailable`](../../docs/core_catalog/bindings/net.lm2#L28612):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_SubsIdAvailable(input_pPropertyBuilder input_currentIndex input_pSubsIdAvailable)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:706](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-706)
@@ -2234,14 +2234,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414)
+- [`net.mqtt\MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414)
 
   @[declare_mqttpropget_userprop]
 
   **Форма вызова [`MQTTPropGet_UserProp`](../../docs/core_catalog/bindings/net.lm2#L28414):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
+  net.mqtt\coremqtt\MQTTPropGet_UserProp(input_pPropertyBuilder input_currentIndex input_pUserProperty)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-566)
@@ -2254,14 +2254,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627)
+- [`net.mqtt\MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627)
 
   @[declare_mqttpropget_wildcardid]
 
   **Форма вызова [`MQTTPropGet_WildcardId`](../../docs/core_catalog/bindings/net.lm2#L28627):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
+  net.mqtt\coremqtt\MQTTPropGet_WildcardId(input_pPropertyBuilder input_currentIndex input_pWildcardAvailable)
   ```
 
   **Реализация C:** [core_mqtt_prop_deserializer.c:697](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_prop_deserializer.c&lang=ru#line-697)
@@ -2274,14 +2274,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858)
+- [`net.mqtt\MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858)
 
   @[declare_mqtt_getackpacketsize]
 
   **Форма вызова [`MQTT_GetAckPacketSize`](../../docs/core_catalog/bindings/net.lm2#L28858):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
+  net.mqtt\coremqtt\MQTT_GetAckPacketSize(input_pRemainingLength input_pPacketSize input_maxPacketSize input_ackPropertyLength)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:5808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-5808)
@@ -2294,14 +2294,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842)
+- [`net.mqtt\MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842)
 
   @[declare_mqtt_getbytesinmqttvec]
 
   **Форма вызова [`MQTT_GetBytesInMQTTVec`](../../docs/core_catalog/bindings/net.lm2#L28842):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
+  net.mqtt\coremqtt\MQTT_GetBytesInMQTTVec(input_pVec input_pOutput)
   ```
 
   **Реализация C:** [core_mqtt.c:5551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5551)
@@ -2314,14 +2314,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362)
+- [`net.mqtt\MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362)
 
   @[declare_mqtt_getincomingpackettypeandlength]
 
   **Форма вызова [`MQTT_GetIncomingPacketTypeAndLength`](../../docs/core_catalog/bindings/net.lm2#L27362):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
+  net.mqtt\coremqtt\MQTT_GetIncomingPacketTypeAndLength(input_readFunc input_pNetworkContext input_pIncomingPacket)
   ```
 
   **Реализация C:** [core_mqtt_serializer.c:4859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt_serializer.c&lang=ru#line-4859)
@@ -2334,7 +2334,7 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173)
+- [`net.mqtt\MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173)
 
   Получите type свойства по текущему index в конструкторе свойств.
 
@@ -2344,7 +2344,7 @@ MQTT передаёт сообщения через broker по именован
   **Форма вызова [`MQTT_GetNextPropertyType`](../../docs/core_catalog/bindings/net.lm2#L28173):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
+  net.mqtt\coremqtt\MQTT_GetNextPropertyType(input_pPropertyBuilder input_currentIndex input_property)
   ```
 
   <details>
@@ -2366,14 +2366,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959)
+- [`net.mqtt\MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959)
 
   @[declare_mqtt_getpacketid]
 
   **Форма вызова [`MQTT_GetPacketId`](../../docs/core_catalog/bindings/net.lm2#L28959):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
+  net.mqtt\coremqtt\MQTT_GetPacketId(input_pContext)
   ```
 
   **Реализация C:** [core_mqtt.c:5193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5193)
@@ -2386,7 +2386,7 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031)
+- [`net.mqtt\MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031)
 
   Получите удобочитаемое строковое представление type packet MQTT.
 
@@ -2404,7 +2404,7 @@ MQTT передаёт сообщения через broker по именован
   **Форма вызова [`MQTT_GetPacketTypeString`](../../docs/core_catalog/bindings/net.lm2#L29031):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
+  net.mqtt\coremqtt\MQTT_GetPacketTypeString(input_packetType)
   ```
 
   <details>
@@ -2429,14 +2429,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018)
+- [`net.mqtt\MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018)
 
   @[declare_mqtt_getpingreqpacketsize]
 
   **Форма вызова [`MQTT_GetPingreqPacketSize`](../../docs/core_catalog/bindings/net.lm2#L29018):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
+  net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(input_pPacketSize)
   ```
 
   <a id="worked-capi_f145150c079a04d4"></a>
@@ -2445,7 +2445,7 @@ MQTT передаёт сообщения через broker по именован
   Вызовем `MQTT_GetPingreqPacketSize` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_GetPingreqPacketSize(pPacketSize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2461,14 +2461,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080)
+- [`net.mqtt\MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080)
 
   @[declare_mqtt_getsubackstatuscodes]
 
   **Форма вызова [`MQTT_GetSubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28080):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
+  net.mqtt\coremqtt\MQTT_GetSubAckStatusCodes(input_pSubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   **Реализация C:** [core_mqtt.c:5301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5301)
@@ -2481,14 +2481,14 @@ MQTT передаёт сообщения через broker по именован
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096)
+- [`net.mqtt\MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096)
 
   @[declare_mqtt_getunsubackstatuscodes]
 
   **Форма вызова [`MQTT_GetUnsubAckStatusCodes`](../../docs/core_catalog/bindings/net.lm2#L28096):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
+  net.mqtt\coremqtt\MQTT_GetUnsubAckStatusCodes(input_pUnsubackPacket input_pPayloadStart input_pPayloadSize)
   ```
 
   **Реализация C:** [core_mqtt.c:5392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-5392)
@@ -2508,10 +2508,10 @@ MQTT передаёт сообщения через broker по именован
 
 ```lm2
 PacketNumber:
-    session :@net\mqtt\coremqtt\MQTTContext_t
+    session :@net.mqtt\coremqtt\MQTTContext_t
     return: uint16_t
     run:
-        return: net\mqtt\coremqtt\MQTT_GetPacketId(session)
+        return: net.mqtt\coremqtt\MQTT_GetPacketId(session)
 ```
 
 Метод возвращает 1 и продвигает счётчик сессии. Второй вызов на том же объекте даст 2.
@@ -2533,14 +2533,14 @@ PacketNumber:
 | `storeFunction`, `retrieveFunction`, `clearFunction` | Обработчики сохраняют, извлекают и удаляют пакеты, ожидающие повторной передачи. |
 | `pOutgoingPublishRecords`, `outgoingPublishCount`, `pIncomingPublishRecords`, `incomingPublishCount`, `pAckPropsBuf`, `ackPropsBufLength` | Массивы записей QoS и их ёмкости в элементах хранят исходящие/входящие публикации; pAckPropsBuf — буфер свойств ACK ёмкостью ackPropsBufLength байтов. |
 
-- [`net\mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756)
+- [`net.mqtt\MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756)
 
   @[declare_mqttpropertybuilder_init]
 
   **Форма вызова [`MQTTPropertyBuilder_Init`](../../docs/core_catalog/bindings/net.lm2#L27756):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
+  net.mqtt\coremqtt\MQTTPropertyBuilder_Init(input_pPropertyBuilder input_buffer input_length)
   ```
 
   <a id="worked-capi_496dc9102fa575a2"></a>
@@ -2549,7 +2549,7 @@ PacketNumber:
   Вызовем `MQTTPropertyBuilder_Init` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTTPropertyBuilder_Init(pPropertyBuilder buffer length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2565,14 +2565,14 @@ PacketNumber:
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574)
+- [`net.mqtt\MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574)
 
   @[declare_mqtt_init]
 
   **Форма вызова [`MQTT_Init`](../../docs/core_catalog/bindings/net.lm2#L27574):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
+  net.mqtt\coremqtt\MQTT_Init(input_pContext input_pTransportInterface input_getTimeFunction input_userCallback input_pNetworkBuffer)
   ```
 
   **Реализация C:** [core_mqtt.c:4179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4179)
@@ -2585,14 +2585,14 @@ PacketNumber:
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434)
+- [`net.mqtt\MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434)
 
   @[declare_mqtt_initretransmits]
 
   **Форма вызова [`MQTT_InitRetransmits`](../../docs/core_catalog/bindings/net.lm2#L27434):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
+  net.mqtt\coremqtt\MQTT_InitRetransmits(input_pContext input_storeFunction input_retrieveFunction input_clearFunction)
   ```
 
   **Реализация C:** [core_mqtt.c:4313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4313)
@@ -2605,14 +2605,14 @@ PacketNumber:
 
   [По теме: Как MQTT связывает publishers и subscribers через topics](../read.html?doc=html/reading/mqtt.ru.md&lang=ru)
 
-- [`net\mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462)
+- [`net.mqtt\MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462)
 
   @[declare_mqtt_initstatefulqos]
 
   **Форма вызова [`MQTT_InitStatefulQoS`](../../docs/core_catalog/bindings/net.lm2#L27462):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
+  net.mqtt\coremqtt\MQTT_InitStatefulQoS(input_pContext input_pOutgoingPublishRecords input_outgoingPublishCount input_pIncomingPublishRecords input_incomingPublishCount input_pAckPropsBuf input_ackPropsBufLength)
   ```
 
   **Реализация C:** [core_mqtt.c:4242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcoremqtt%2Fsource%2Fcore_mqtt.c&lang=ru#line-4242)
@@ -2631,14 +2631,14 @@ PacketNumber:
 
 `pContext` и `packetId` выбирают ожидающую подтверждения публикацию QoS > 0. CancelCallback снимает её callback с ожидания; уже отправленную публикацию он не отменяет.
 
-- [`net\mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960)
+- [`net.mqtt\MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960)
 
   @[declare_mqtt_cancelcallback]
 
   **Форма вызова [`MQTT_CancelCallback`](../../docs/core_catalog/bindings/net.lm2#L27960):**
 
   ```lm2
-  net\mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
+  net.mqtt\coremqtt\MQTT_CancelCallback(input_pContext input_packetId)
   ```
 
   <a id="worked-capi_199a2d89cd1ea87e"></a>
@@ -2647,7 +2647,7 @@ PacketNumber:
   Вызовем `MQTT_CancelCallback` один раз и сравним код с ожидаемым для этого случая.
 
   ```lm2
-  observed :net\mqtt\coremqtt\MQTTStatus_t net\mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
+  observed :net.mqtt\coremqtt\MQTTStatus_t net.mqtt\coremqtt\MQTT_CancelCallback(pContext packetId)
   matched :int (observed = expectedStatus)
   ```
 

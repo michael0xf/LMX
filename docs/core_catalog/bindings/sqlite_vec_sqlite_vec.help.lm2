@@ -37,8 +37,8 @@ C99Help_sqlite_vec_sqlite_vec:
     ---
     Fixture:
         entry :[]char "capi_ed587c8c4b279f1f"
-        adapter :[]char "db\\sql\\vector\\sqlite3_vec_init"
-        call :[]char "db\\sql\\vector\\sqlite3_vec_init"
+        adapter :[]char "db.sql\\vector\\sqlite3_vec_init"
+        call :[]char "db.sql\\vector\\sqlite3_vec_init"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "db"
@@ -51,16 +51,16 @@ C99Help_sqlite_vec_sqlite_vec:
             meaning :[]char "The valid SQLite extension API table for a dynamically loaded extension, or NULL only in the matching SQLITE_CORE static-link profile."
     ---
     Contracts:
-        ObserveVecDistanceL2SQLResult :: (input0 :@db\sql\vector\sqlite_vec\sqlite3; input1 :@@char; const: input2 :@db\sql\vector\sqlite_vec\sqlite3_api_routines; nativeResult :int; return: double)
+        ObserveVecDistanceL2SQLResult :: (input0 :@db.sql\vector\sqlite_vec\sqlite3; input1 :@@char; const: input2 :@db.sql\vector\sqlite_vec\sqlite3_api_routines; nativeResult :int; return: double)
     ---
     Examples:
         usage:
-            db :@db\sql\vector\sqlite_vec\sqlite3
+            db :@db.sql\vector\sqlite_vec\sqlite3
             pzErrMsg :@@char
-            const: pApi :@db\sql\vector\sqlite_vec\sqlite3_api_routines
+            const: pApi :@db.sql\vector\sqlite_vec\sqlite3_api_routines
             return: int
             run:
-                return: db\sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
+                return: db.sql\vector\sqlite3_vec_init(db pzErrMsg pApi)
     ---
     Tests:
         file :[]char "sqlite_vec_sqlite_vec.help.lm2"
@@ -75,17 +75,17 @@ C99Help_sqlite_vec_sqlite_vec:
             resultType :[]char "double"
             expected :[]char "5.0"
         behavior:
-            db :@db\sql\vector\sqlite_vec\sqlite3
+            db :@db.sql\vector\sqlite_vec\sqlite3
             pzErrMsg :@@char
-            const: pApi :@db\sql\vector\sqlite_vec\sqlite3_api_routines
+            const: pApi :@db.sql\vector\sqlite_vec\sqlite3_api_routines
             observeVecDistanceL2SQLResult :@C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult
             return: int
             check:
                 throws: copy(@(observeVecDistanceL2SQLResult\throws))
                 savedVecDistanceL2SQLResult :@C99Help_sqlite_vec_sqlite_vec\Contracts\ObserveVecDistanceL2SQLResult observeVecDistanceL2SQLResult
-                input00_00 :@db\sql\vector\sqlite_vec\sqlite3 db
+                input00_00 :@db.sql\vector\sqlite_vec\sqlite3 db
                 input00_01 :@@char pzErrMsg
-                const: input00_02 :@db\sql\vector\sqlite_vec\sqlite3_api_routines pApi
+                const: input00_02 :@db.sql\vector\sqlite_vec\sqlite3_api_routines pApi
                 actual00 :int C99Help_sqlite_vec_sqlite_vec\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (0)
                     return: 0

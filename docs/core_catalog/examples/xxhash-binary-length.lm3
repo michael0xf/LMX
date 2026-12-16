@@ -6,12 +6,12 @@ XxhashBinaryLength:
     run:
         known :[]char "abc"
         bytes :[]uchar [97 98 0 99]
-        hash\xxhash_modern\XXH32_hash_t:
-            whole := hash\XXH32(@bytes[0] 4 0)
-            prefix := hash\XXH32(@bytes[0] 2 0)
-        if: whole = prefix || hash\XXH32(@known[0] 3 0) != 0x32d153ff
+        hash.xxhash_modern\XXH32_hash_t:
+            whole := hash.XXH32(@bytes[0] 4 0)
+            prefix := hash.XXH32(@bytes[0] 2 0)
+        if: whole = prefix || hash.XXH32(@known[0] 3 0) != 0x32d153ff
             return: 1
-        if: hash\XXH32(@bytes[0] 4 42) = whole
+        if: hash.XXH32(@bytes[0] 4 42) = whole
             return: 1
         Standard\puts("xxhash-binary-length: ok")
         return: 0

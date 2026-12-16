@@ -6,7 +6,7 @@ Fixed-point arithmetic — the libfixmath library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `number\fixed`.
+Group: `number.fixed`.
 
 In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `65536` to obtain its value. Use conversion operations for input and output and `fix16` arithmetic to retain that scale during calculations.
 
@@ -34,12 +34,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 | `degrees`, `radians` | Angle in the indicated units, represented as Q16.16. |
 | `buf`, `decimals` | Text buffer and number of fractional digits for formatting. |
 
-- [`number\fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417)
+- [`number.fixed\fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417)
 
   **Call shape [`fix16_deg_to_rad`](../../docs/core_catalog/bindings/number.lm2#L12417):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
+  number.fixed\libfixmath\fix16_deg_to_rad(input_degrees)
   ```
 
   **Implementation in header:** [fix16.h:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-205) · [LMX adapter: number.lm2:12412](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12412)
@@ -52,12 +52,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349)
+- [`number.fixed\fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349)
 
   **Call shape [`fix16_from_dbl`](../../docs/core_catalog/bindings/number.lm2#L12349):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_dbl(input_a)
+  number.fixed\libfixmath\fix16_from_dbl(input_a)
   ```
 
   **Implementation in header:** [fix16.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-85) · [LMX adapter: number.lm2:12344](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12344)
@@ -70,12 +70,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630)
+- [`number.fixed\fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630)
 
   **Call shape [`fix16_from_float`](../../docs/core_catalog/bindings/number.lm2#L12630):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_float(input_a)
+  number.fixed\libfixmath\fix16_from_float(input_a)
   ```
 
   **Implementation in header:** [fix16.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-76) · [LMX adapter: number.lm2:12625](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12625)
@@ -88,14 +88,14 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654)
+- [`number.fixed\fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654)
 
   Conversion functions between fix16_t and float/integer. These are inlined to allow compiler to optimize away constant numbers
 
   **Call shape [`fix16_from_int`](../../docs/core_catalog/bindings/number.lm2#L12654):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_int(input_a)
+  number.fixed\libfixmath\fix16_from_int(input_a)
   ```
 
   <a id="worked-capi_cd4c00569622717f"></a>
@@ -106,9 +106,9 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
   ```lm2
   ReadFix16FromInt:
       a :int
-      return: number\fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_from_int(a)
+          return: number.fixed\libfixmath\fix16_from_int(a)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -123,14 +123,14 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339)
+- [`number.fixed\fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339)
 
   Convert string to a fix16_t value Ignores spaces at beginning and end. Returns fix16_overflow if value is too large or there were garbage characters.
 
   **Call shape [`fix16_from_str`](../../docs/core_catalog/bindings/number.lm2#L12339):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_from_str(input_buf)
+  number.fixed\libfixmath\fix16_from_str(input_buf)
   ```
 
   **C implementation:** [fix16_str.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-76)
@@ -143,12 +143,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546)
+- [`number.fixed\fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546)
 
   **Call shape [`fix16_rad_to_deg`](../../docs/core_catalog/bindings/number.lm2#L12546):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
+  number.fixed\libfixmath\fix16_rad_to_deg(input_radians)
   ```
 
   **Implementation in header:** [fix16.h:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-201) · [LMX adapter: number.lm2:12541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12541)
@@ -161,12 +161,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359)
+- [`number.fixed\fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359)
 
   **Call shape [`fix16_to_dbl`](../../docs/core_catalog/bindings/number.lm2#L12359):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_dbl(input_a)
+  number.fixed\libfixmath\fix16_to_dbl(input_a)
   ```
 
   **Implementation in header:** [fix16.h:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-59) · [LMX adapter: number.lm2:12354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12354)
@@ -179,12 +179,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368)
+- [`number.fixed\fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368)
 
   **Call shape [`fix16_to_float`](../../docs/core_catalog/bindings/number.lm2#L12368):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_float(input_a)
+  number.fixed\libfixmath\fix16_to_float(input_a)
   ```
 
   **Implementation in header:** [fix16.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-58) · [LMX adapter: number.lm2:12363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12363)
@@ -197,12 +197,12 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377)
+- [`number.fixed\fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377)
 
   **Call shape [`fix16_to_int`](../../docs/core_catalog/bindings/number.lm2#L12377):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_int(input_a)
+  number.fixed\libfixmath\fix16_to_int(input_a)
   ```
 
   **Implementation in header:** [fix16.h:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-61) · [LMX adapter: number.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12372)
@@ -215,14 +215,14 @@ In Q16.16, one unit is encoded as the integer `65536`: divide the encoding by `6
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711)
+- [`number.fixed\fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711)
 
   Convert fix16_t value to a string. Required buffer length for largest values is 13 bytes.
 
   **Call shape [`fix16_to_str`](../../docs/core_catalog/bindings/number.lm2#L12711):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
+  number.fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
   ```
 
   **C implementation:** [fix16_str.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=en#line-44)
@@ -244,8 +244,8 @@ Q16.16 reserves 16 binary digits for the fractional part. Convert the raw intege
 DecodeFixed:
     return: float
     run:
-        encoded :number\fixed\libfixmath\fix16_t 98304
-        return: number\fixed\libfixmath\fix16_to_float(encoded)
+        encoded :number.fixed\libfixmath\fix16_t 98304
+        return: number.fixed\libfixmath\fix16_to_float(encoded)
 ```
 
 Dividing by 65536 gives 1.5, the value returned by the conversion.
@@ -261,12 +261,12 @@ Dividing by 65536 gives 1.5, the value returned by the conversion.
 
 **Arguments:** `x`, `y`, `lo`, `hi` — Q16.16 values to compare; `lo`/`hi` specify clamp bounds.
 
-- [`number\fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597)
+- [`number.fixed\fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597)
 
   **Call shape [`fix16_clamp`](../../docs/core_catalog/bindings/number.lm2#L12597):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
+  number.fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
   ```
 
   **Implementation in header:** [fix16.h:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-116) · [LMX adapter: number.lm2:12590](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12590)
@@ -279,12 +279,12 @@ Dividing by 65536 gives 1.5, the value returned by the conversion.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607)
+- [`number.fixed\fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607)
 
   **Call shape [`fix16_max`](../../docs/core_catalog/bindings/number.lm2#L12607):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_max(input_x input_y)
+  number.fixed\libfixmath\fix16_max(input_x input_y)
   ```
 
   <a id="worked-capi_f1fe33966d5d494f"></a>
@@ -294,11 +294,11 @@ Dividing by 65536 gives 1.5, the value returned by the conversion.
 
   ```lm2
   ReadFix16Max:
-      x :number\fixed\libfixmath\fix16_t
-      y :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      y :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_max(x y)
+          return: number.fixed\libfixmath\fix16_max(x y)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -313,12 +313,12 @@ Dividing by 65536 gives 1.5, the value returned by the conversion.
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613)
+- [`number.fixed\fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613)
 
   **Call shape [`fix16_min`](../../docs/core_catalog/bindings/number.lm2#L12613):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_min(input_x input_y)
+  number.fixed\libfixmath\fix16_min(input_x input_y)
   ```
 
   **Implementation in header:** [fix16.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-112) · [LMX adapter: number.lm2:12601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12601)
@@ -343,14 +343,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 | `inVal` | In `fract32_smul/usmul`, an ordinary integer multiplied by the fraction; the result is also an integer. |
 | `in` | In `fix_abs`, the signed representation whose unsigned magnitude is returned. |
 
-- [`number\fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558)
+- [`number.fixed\fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558)
 
   Macro for defining fix16_t constant values. The functions above can't be used from e.g. global variable initializers, and their names are quite long also. This macro is useful for constants springled alongside code, e.g. F16(1.234).
 
   **Call shape [`fix16_abs`](../../docs/core_catalog/bindings/number.lm2#L12558):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_abs(input_x)
+  number.fixed\libfixmath\fix16_abs(input_x)
   ```
 
   <details>
@@ -372,14 +372,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389)
+- [`number.fixed\fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389)
 
   Subtraction and addition with overflow detection. The versions without overflow detection are inlined in the header.
 
   **Call shape [`fix16_add`](../../docs/core_catalog/bindings/number.lm2#L12389):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_add(input_a input_b)
+  number.fixed\libfixmath\fix16_add(input_a input_b)
   ```
 
   **C implementation:** [fix16.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-9)
@@ -394,14 +394,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456)
+- [`number.fixed\fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456)
 
   Divides the first given fix16_t by the second and returns the result.
 
   **Call shape [`fix16_div`](../../docs/core_catalog/bindings/number.lm2#L12456):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -423,12 +423,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668)
+- [`number.fixed\fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668)
 
   **Call shape [`fix16_lerp16`](../../docs/core_catalog/bindings/number.lm2#L12668):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **C implementation:** [fix16.c:510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-510)
@@ -441,12 +441,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682)
+- [`number.fixed\fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682)
 
   **Call shape [`fix16_lerp32`](../../docs/core_catalog/bindings/number.lm2#L12682):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **C implementation:** [fix16.c:518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-518)
@@ -459,14 +459,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697)
+- [`number.fixed\fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697)
 
   Returns the linear interpolation: (inArg0 * (1 - inFract)) + (inArg1 * inFract)
 
   **Call shape [`fix16_lerp8`](../../docs/core_catalog/bindings/number.lm2#L12697):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
+  number.fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
   ```
 
   **C implementation:** [fix16.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-502)
@@ -479,14 +479,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620)
+- [`number.fixed\fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620)
 
   Divides the first given fix16_t by the second and returns the result.
 
   **Call shape [`fix16_mod`](../../docs/core_catalog/bindings/number.lm2#L12620):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mod(input_x input_y)
+  number.fixed\libfixmath\fix16_mod(input_x input_y)
   ```
 
   **C implementation:** [fix16.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-475)
@@ -499,14 +499,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463)
+- [`number.fixed\fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463)
 
   Multiplies the two given fix16_t's and returns the result.
 
   **Call shape [`fix16_mul`](../../docs/core_catalog/bindings/number.lm2#L12463):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
   ```
 
   **C implementation — source variants:** [fix16.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-71) · [fix16.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-116) · [fix16.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-177)
@@ -519,14 +519,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396)
+- [`number.fixed\fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396)
 
   Saturating arithmetic
 
   **Call shape [`fix16_sadd`](../../docs/core_catalog/bindings/number.lm2#L12396):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sadd(input_a input_b)
+  number.fixed\libfixmath\fix16_sadd(input_a input_b)
   ```
 
   **C implementation:** [fix16.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-40)
@@ -539,14 +539,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470)
+- [`number.fixed\fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470)
 
   Performs a saturated division (overflow-protected) of the first fix16_t by the second and returns the result.
 
   **Call shape [`fix16_sdiv`](../../docs/core_catalog/bindings/number.lm2#L12470):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -566,14 +566,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477)
+- [`number.fixed\fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477)
 
   Performs a saturated multiplication (overflow-protected) of the two given fix16_t's and returns the result.
 
   **Call shape [`fix16_smul`](../../docs/core_catalog/bindings/number.lm2#L12477):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
+  number.fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
   ```
 
   <details>
@@ -593,14 +593,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586)
+- [`number.fixed\fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586)
 
   Returns the square of the given fix16_t.
 
   **Call shape [`fix16_sq`](../../docs/core_catalog/bindings/number.lm2#L12586):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sq(input_x)
+  number.fixed\libfixmath\fix16_sq(input_x)
   ```
 
   <a id="worked-capi_0516cccff336be1e"></a>
@@ -610,10 +610,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   ```lm2
   ReadFix16Sq:
-      x :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_sq(x)
+          return: number.fixed\libfixmath\fix16_sq(x)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -628,12 +628,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402)
+- [`number.fixed\fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402)
 
   **Call shape [`fix16_ssub`](../../docs/core_catalog/bindings/number.lm2#L12402):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ssub(input_a input_b)
+  number.fixed\libfixmath\fix16_ssub(input_a input_b)
   ```
 
   **C implementation:** [fix16.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-51)
@@ -646,12 +646,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408)
+- [`number.fixed\fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408)
 
   **Call shape [`fix16_sub`](../../docs/core_catalog/bindings/number.lm2#L12408):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sub(input_a input_b)
+  number.fixed\libfixmath\fix16_sub(input_a input_b)
   ```
 
   **C implementation:** [fix16.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=en#line-25)
@@ -666,12 +666,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537)
+- [`number.fixed\fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537)
 
   **Call shape [`fix_abs`](../../docs/core_catalog/bindings/number.lm2#L12537):**
 
   ```lm2
-  number\fixed\libfixmath\fix_abs(input_in)
+  number.fixed\libfixmath\fix_abs(input_in)
   ```
 
   **Implementation in header:** [fix16.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-246) · [LMX adapter: number.lm2:12532](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12532)
@@ -684,14 +684,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642)
+- [`number.fixed\fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642)
 
   Inverts the given fraction, swapping the numerator and the denominator.
 
   **Call shape [`fract32_invert`](../../docs/core_catalog/bindings/number.lm2#L12642):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_invert(input_inFract)
+  number.fixed\libfixmath\fract32_invert(input_inFract)
   ```
 
   **C implementation:** [fract32.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-27)
@@ -704,14 +704,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726)
+- [`number.fixed\fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726)
 
   Performs saturated (overflow-protected) multiplication with the two given fractions and returns the result as a signed integer.
 
   **Call shape [`fract32_smul`](../../docs/core_catalog/bindings/number.lm2#L12726):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
+  number.fixed\libfixmath\fract32_smul(input_inVal input_inFract)
   ```
 
   **C implementation:** [fract32.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-36)
@@ -724,14 +724,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741)
+- [`number.fixed\fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741)
 
   Performs unsigned saturated (overflow-protected) multiplication with the two given fractions and returns the result as an unsigned integer.
 
   **Call shape [`fract32_usmul`](../../docs/core_catalog/bindings/number.lm2#L12741):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
+  number.fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
   ```
 
   **C implementation:** [fract32.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=en#line-32)
@@ -749,14 +749,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 **Arguments:** `inVal` — Unsigned integer for `uint32_log2`; the result is the integer part of its base-2 logarithm.
 
-- [`number\fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764)
+- [`number.fixed\uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764)
 
   Performs an unsigned log-base2 on the specified unsigned integer and returns the result.
 
   **Call shape [`uint32_log2`](../../docs/core_catalog/bindings/number.lm2#L12764):**
 
   ```lm2
-  number\fixed\libfixmath\uint32_log2(input_inVal)
+  number.fixed\libfixmath\uint32_log2(input_inVal)
   ```
 
   <a id="worked-capi_f94f26a077d4e61b"></a>
@@ -765,7 +765,7 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   Compare the result of `uint32_log2` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint32_t number\fixed\libfixmath\uint32_log2(inVal)
+  observed :uint32_t number.fixed\libfixmath\uint32_log2(inVal)
   matches :int (observed = expected)
   ```
 
@@ -786,12 +786,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 **Arguments:** `x` — Q16.16 value; floor/ceil return an integer value still encoded as Q16.16.
 
-- [`number\fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563)
+- [`number.fixed\fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563)
 
   **Call shape [`fix16_ceil`](../../docs/core_catalog/bindings/number.lm2#L12563):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_ceil(input_x)
+  number.fixed\libfixmath\fix16_ceil(input_x)
   ```
 
   <a id="worked-capi_5c0074ee8322ff16"></a>
@@ -801,10 +801,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   ```lm2
   ReadFix16Ceil:
-      x :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      x :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_ceil(x)
+          return: number.fixed\libfixmath\fix16_ceil(x)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -819,12 +819,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568)
+- [`number.fixed\fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568)
 
   **Call shape [`fix16_floor`](../../docs/core_catalog/bindings/number.lm2#L12568):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_floor(input_x)
+  number.fixed\libfixmath\fix16_floor(input_x)
   ```
 
   **Implementation in header:** [fix16.h:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=en#line-108) · [LMX adapter: number.lm2:12550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=en#line-12550)
@@ -845,14 +845,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 | `inAngle` | Angle in radians, represented as Q16.16. |
 | `inValue`, `inX`, `inY` | Inverse-trigonometric input or atan2 coordinates; the result is radians in Q16.16. |
 
-- [`number\fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487)
+- [`number.fixed\fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487)
 
   Returns the arccosine of the given fix16_t.
 
   **Call shape [`fix16_acos`](../../docs/core_catalog/bindings/number.lm2#L12487):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_acos(input_inValue)
+  number.fixed\libfixmath\fix16_acos(input_inValue)
   ```
 
   **C implementation:** [fix16_trig.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-156)
@@ -865,14 +865,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493)
+- [`number.fixed\fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493)
 
   Returns the arcsine of the given fix16_t.
 
   **Call shape [`fix16_asin`](../../docs/core_catalog/bindings/number.lm2#L12493):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_asin(input_inValue)
+  number.fixed\libfixmath\fix16_asin(input_inValue)
   ```
 
   **C implementation:** [fix16_trig.c:134](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-134)
@@ -885,14 +885,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499)
+- [`number.fixed\fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499)
 
   Returns the arctangent of the given fix16_t.
 
   **Call shape [`fix16_atan`](../../docs/core_catalog/bindings/number.lm2#L12499):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan(input_inValue)
+  number.fixed\libfixmath\fix16_atan(input_inValue)
   ```
 
   **C implementation:** [fix16_trig.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-230)
@@ -905,14 +905,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528)
+- [`number.fixed\fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528)
 
   Returns the arctangent of inY/inX.
 
   **Call shape [`fix16_atan2`](../../docs/core_catalog/bindings/number.lm2#L12528):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
+  number.fixed\libfixmath\fix16_atan2(input_inY input_inX)
   ```
 
   **C implementation:** [fix16_trig.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-161)
@@ -925,14 +925,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427)
+- [`number.fixed\fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427)
 
   Returns the cosine of the given fix16_t.
 
   **Call shape [`fix16_cos`](../../docs/core_catalog/bindings/number.lm2#L12427):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_cos(input_inAngle)
+  number.fixed\libfixmath\fix16_cos(input_inAngle)
   ```
 
   <a id="worked-capi_f2280b5d9af141f7"></a>
@@ -942,10 +942,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   ```lm2
   ReadFix16Cos:
-      inAngle :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      inAngle :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_cos(inAngle)
+          return: number.fixed\libfixmath\fix16_cos(inAngle)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -960,14 +960,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433)
+- [`number.fixed\fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433)
 
   Returns the sine of the given fix16_t.
 
   **Call shape [`fix16_sin`](../../docs/core_catalog/bindings/number.lm2#L12433):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin(input_inAngle)
+  number.fixed\libfixmath\fix16_sin(input_inAngle)
   ```
 
   **C implementation:** [fix16_trig.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-56)
@@ -980,14 +980,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439)
+- [`number.fixed\fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439)
 
   Returns the sine of the given fix16_t.
 
   **Call shape [`fix16_sin_parabola`](../../docs/core_catalog/bindings/number.lm2#L12439):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
+  number.fixed\libfixmath\fix16_sin_parabola(input_inAngle)
   ```
 
   **C implementation:** [fix16_trig.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-23)
@@ -1000,14 +1000,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How binary, decimal and fixed-point numbers limit precision](../read.html?doc=html/reading/floating-point.en.md&lang=en)
 
-- [`number\fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445)
+- [`number.fixed\fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445)
 
   Returns the tangent of the given fix16_t.
 
   **Call shape [`fix16_tan`](../../docs/core_catalog/bindings/number.lm2#L12445):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_tan(input_inAngle)
+  number.fixed\libfixmath\fix16_tan(input_inAngle)
   ```
 
   **C implementation:** [fix16_trig.c:125](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=en#line-125)
@@ -1025,14 +1025,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 **Arguments:** `inValue`, `x` — Q16.16 input to exp/log/sqrt; result uses the same format.
 
-- [`number\fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505)
+- [`number.fixed\fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505)
 
   Returns the exponent (e^) of the given fix16_t.
 
   **Call shape [`fix16_exp`](../../docs/core_catalog/bindings/number.lm2#L12505):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_exp(input_inValue)
+  number.fixed\libfixmath\fix16_exp(input_inValue)
   ```
 
   <a id="worked-capi_e5be00fd202178d4"></a>
@@ -1042,10 +1042,10 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   ```lm2
   ReadFix16Exp:
-      inValue :number\fixed\libfixmath\fix16_t
-      return: number\fixed\libfixmath\fix16_t
+      inValue :number.fixed\libfixmath\fix16_t
+      return: number.fixed\libfixmath\fix16_t
       run:
-          return: number\fixed\libfixmath\fix16_exp(inValue)
+          return: number.fixed\libfixmath\fix16_exp(inValue)
   ```
 
   Calling `run` yields a `fix16_t` value that another method of the same input type can receive.
@@ -1060,14 +1060,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511)
+- [`number.fixed\fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511)
 
   Returns the natural logarithm of the given fix16_t.
 
   **Call shape [`fix16_log`](../../docs/core_catalog/bindings/number.lm2#L12511):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log(input_inValue)
+  number.fixed\libfixmath\fix16_log(input_inValue)
   ```
 
   **C implementation:** [fix16_exp.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=en#line-73)
@@ -1080,14 +1080,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574)
+- [`number.fixed\fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574)
 
   Returns the base 2 logarithm of the given fix16_t.
 
   **Call shape [`fix16_log2`](../../docs/core_catalog/bindings/number.lm2#L12574):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_log2(input_x)
+  number.fixed\libfixmath\fix16_log2(input_x)
   ```
 
   <details>
@@ -1114,14 +1114,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580)
+- [`number.fixed\fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580)
 
   Returns the saturated base 2 logarithm of the given fix16_t.
 
   **Call shape [`fix16_slog2`](../../docs/core_catalog/bindings/number.lm2#L12580):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_slog2(input_x)
+  number.fixed\libfixmath\fix16_slog2(input_x)
   ```
 
   <details>
@@ -1141,14 +1141,14 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
   [Explore: How powers, roots and trigonometry connect numerical quantities](../read.html?doc=html/reading/elementary-functions.en.md&lang=en)
 
-- [`number\fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517)
+- [`number.fixed\fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517)
 
   Returns the square root of the given fix16_t.
 
   **Call shape [`fix16_sqrt`](../../docs/core_catalog/bindings/number.lm2#L12517):**
 
   ```lm2
-  number\fixed\libfixmath\fix16_sqrt(input_inValue)
+  number.fixed\libfixmath\fix16_sqrt(input_inValue)
   ```
 
   <details>
@@ -1187,12 +1187,12 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   FixedPointDistance:
       return: int
       run:
-          number\fixed\libfixmath\fix16_t:
-              x := number\fixed\fix16_from_int(3)
-              y := number\fixed\fix16_from_int(4)
-              squared := number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
-              length := number\fixed\fix16_sqrt(squared)
-          Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+          number.fixed\libfixmath\fix16_t:
+              x := number.fixed\fix16_from_int(3)
+              y := number.fixed\fix16_from_int(4)
+              squared := number.fixed\fix16_add(number.fixed\fix16_mul(x x) number.fixed\fix16_mul(y y))
+              length := number.fixed\fix16_sqrt(squared)
+          Standard\assert(number.fixed\fix16_to_float(length) = 5.0)
           Standard\puts("Q16.16 vector length = 5")
           return: 0
   ```
@@ -1206,7 +1206,7 @@ Ordinary and saturating variants handle overflow differently. Choose according t
 
 **Arguments:** `inNumerator`, `inDenominator` — Unsigned numerator and denominator; `fract32_create` encodes their ratio as a 32-bit fraction.
 
-- [`number\fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754)
+- [`number.fixed\fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754)
 
   Creates a fraction using unsigned integers.
 
@@ -1215,7 +1215,7 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   **Call shape [`fract32_create`](../../docs/core_catalog/bindings/number.lm2#L12754):**
 
   ```lm2
-  number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
+  number.fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
   ```
 
   <a id="worked-capi_618bdcb3cef9e74d"></a>
@@ -1226,9 +1226,9 @@ Ordinary and saturating variants handle overflow differently. Choose according t
   ```lm2
   ReadFract32Create:
       uint32_t: inNumerator inDenominator
-      return: number\fixed\libfixmath\fract32_t
+      return: number.fixed\libfixmath\fract32_t
       run:
-          return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)
+          return: number.fixed\libfixmath\fract32_create(inNumerator inDenominator)
   ```
 
   Calling `run` yields a `fract32_t` value that another method of the same input type can receive.

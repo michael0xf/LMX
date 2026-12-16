@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\binary`.
+Группа: `document.binary`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -44,12 +44,12 @@
 | `error`, `read`, `write`, `skip`, `context` | Callbacks ввода-вывода, обработки ошибок и завершения с пользовательским контекстом; close_when_done задаёт закрытие переданного файлового потока. |
 | `str`, `bytes`, `message`, `format`, `varargs`, `print`, `istream`, `ostream` | Строка/байты сообщения, формат диагностического вывода или Nanopb-поток с описанием поля. Flags задаёт режим операции, uErr — сохраняемый код ошибки QCBOR. |
 
-- [`document\binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376)
+- [`document.binary\cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376)
 
   **Форма вызова [`cbor_error_string`](../../docs/core_catalog/bindings/document.lm2#L15376):**
 
   ```lm2
-  document\binary\tinycbor\cbor_error_string(input_error)
+  document.binary\tinycbor\cbor_error_string(input_error)
   ```
 
   **Реализация C:** [cborerrorstrings.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycbor%2Fsrc%2Fcborerrorstrings.c&lang=ru#line-80)
@@ -62,14 +62,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416)
+- [`document.binary\cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416)
 
   Инициализирует анализатор CBOR для анализа byte `size`, начинающихся с buffer \a. При анализе будут использоваться flag, установленные в `flags.`. iterator для первого элемента возвращается в `it.`.
 
   **Форма вызова [`cbor_parser_init`](../../docs/core_catalog/bindings/document.lm2#L15416):**
 
   ```lm2
-  document\binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
+  document.binary\tinycbor\cbor_parser_init(input_buffer input_size input_flags input_parser input_it)
   ```
 
   <details>
@@ -89,14 +89,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140)
+- [`document.binary\cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140)
 
   Инициализирует context CMP.
 
   **Форма вызова [`cmp_init`](../../docs/core_catalog/bindings/document.lm2#L1140):**
 
   ```lm2
-  document\binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
+  document.binary\cmp\cmp_init(input_ctx input_buf input_read input_skip input_write)
   ```
 
   <details>
@@ -120,14 +120,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291)
+- [`document.binary\cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291)
 
   Возвращает версию MessagePack, используемую CMP.
 
   **Форма вызова [`cmp_mp_version`](../../docs/core_catalog/bindings/document.lm2#L2291):**
 
   ```lm2
-  document\binary\cmp\cmp_mp_version()
+  document.binary\cmp\cmp_mp_version()
   ```
 
   **Реализация C:** [cmp.c:803](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-803)
@@ -140,14 +140,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309)
+- [`document.binary\cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309)
 
   Возвращает строковое описание ошибки context CMP.
 
   **Форма вызова [`cmp_strerror`](../../docs/core_catalog/bindings/document.lm2#L2309):**
 
   ```lm2
-  document\binary\cmp\cmp_strerror(input_ctx)
+  document.binary\cmp\cmp_strerror(input_ctx)
   ```
 
   **Реализация C:** [cmp.c:807](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-807)
@@ -160,14 +160,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297)
+- [`document.binary\cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297)
 
   Возвращает версию CMP.
 
   **Форма вызова [`cmp_version`](../../docs/core_catalog/bindings/document.lm2#L2297):**
 
   ```lm2
-  document\binary\cmp\cmp_version()
+  document.binary\cmp\cmp_version()
   ```
 
   **Реализация C:** [cmp.c:799](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcmp%2Fcmp.c&lang=ru#line-799)
@@ -180,14 +180,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775)
+- [`document.binary\mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775)
 
   Реализуйте это и определите `MPACK_CUSTOM_ASSERT` для использования пользовательской function утверждения.
 
   **Форма вызова [`mpack_assert_fail`](../../docs/core_catalog/bindings/document.lm2#L2775):**
 
   ```lm2
-  document\binary\mpack\mpack_assert_fail(input_message)
+  document.binary\mpack\mpack_assert_fail(input_message)
   ```
 
   <details>
@@ -211,14 +211,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782)
+- [`document.binary\mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782)
 
   Если у нас есть собственный обработчик утверждений, по умолчанию он оборачивается функцией разрыва. Это позволяет пользователям MPack реализовывать только mpack_assert_fail(), не беспокоясь о разнице между утверждением и прерыванием.
 
   **Форма вызова [`mpack_break_hit`](../../docs/core_catalog/bindings/document.lm2#L2782):**
 
   ```lm2
-  document\binary\mpack\mpack_break_hit(input_message)
+  document.binary\mpack\mpack_break_hit(input_message)
   ```
 
   <details>
@@ -238,7 +238,7 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
+- [`document.binary\mpack_break_hit_format`](../../docs/core_catalog/bindings/help/archives_mpack.md#method-capi_dd858b6825ec94b2)
 
   **Форма вызова `mpack_break_hit_format`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -252,14 +252,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718)
+- [`document.binary\mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718)
 
   Преобразует ошибку MPack в string. Эта function возвращает пустую string, если MPACK_DEBUG не установлен.
 
   **Форма вызова [`mpack_error_to_string`](../../docs/core_catalog/bindings/document.lm2#L5718):**
 
   ```lm2
-  document\binary\mpack\mpack_error_to_string(input_error)
+  document.binary\mpack\mpack_error_to_string(input_error)
   ```
 
   **Реализация C:** [mpack-common.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-28)
@@ -272,12 +272,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487)
+- [`document.binary\mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487)
 
   **Форма вызова [`mpack_print_file_callback`](../../docs/core_catalog/bindings/document.lm2#L3487):**
 
   ```lm2
-  document\binary\mpack\mpack_print_file_callback(input_context input_data input_count)
+  document.binary\mpack\mpack_print_file_callback(input_context input_data input_count)
   ```
 
   **Реализация C:** [mpack-common.c:745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-745)
@@ -290,12 +290,12 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166)
+- [`document.binary\mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166)
 
   **Форма вызова [`mpack_print_flush`](../../docs/core_catalog/bindings/document.lm2#L6166):**
 
   ```lm2
-  document\binary\mpack\mpack_print_flush(input_print)
+  document.binary\mpack\mpack_print_flush(input_print)
   ```
 
   **Реализация C:** [mpack-common.c:738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-738)
@@ -308,14 +308,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979)
+- [`document.binary\mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979)
 
   Возвращает true, если данная string не содержит нулевых byte.
 
   **Форма вызова [`mpack_str_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2979):**
 
   ```lm2
-  document\binary\mpack\mpack_str_check_no_null(input_str input_bytes)
+  document.binary\mpack\mpack_str_check_no_null(input_str input_bytes)
   ```
 
   **Реализация C:** [mpack-common.c:699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-699)
@@ -328,14 +328,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986)
+- [`document.binary\mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986)
 
   Возвращает true, если заданная string UTF-8  действительна.
 
   **Форма вызова [`mpack_utf8_check`](../../docs/core_catalog/bindings/document.lm2#L2986):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check(input_str input_bytes)
+  document.binary\mpack\mpack_utf8_check(input_str input_bytes)
   ```
 
   **Реализация C:** [mpack-common.c:691](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-691)
@@ -348,14 +348,14 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993)
+- [`document.binary\mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993)
 
   Возвращает true, если заданная string UTF-8  действительна и не содержит нулевых символов.
 
   **Форма вызова [`mpack_utf8_check_no_null`](../../docs/core_catalog/bindings/document.lm2#L2993):**
 
   ```lm2
-  document\binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
+  document.binary\mpack\mpack_utf8_check_no_null(input_str input_bytes)
   ```
 
   **Реализация C:** [mpack-common.c:695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-695)
@@ -368,12 +368,12 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066)
+- [`document.binary\pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066)
 
   **Форма вызова [`pb_default_field_callback`](../../docs/core_catalog/bindings/document.lm2#L8066):**
 
   ```lm2
-  document\binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
+  document.binary\nanopb\pb_default_field_callback(input_istream input_ostream input_field)
   ```
 
   **Реализация C:** [pb_common.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-300)
@@ -386,14 +386,14 @@
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798)
+- [`document.binary\pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798)
 
   Проверьте текстовую string UTF-8 .
 
   **Форма вызова [`pb_validate_utf8`](../../docs/core_catalog/bindings/document.lm2#L7798):**
 
   ```lm2
-  document\binary\nanopb\pb_validate_utf8(input_s)
+  document.binary\nanopb\pb_validate_utf8(input_s)
   ```
 
   <a id="worked-capi_a91b7bd7b30e865e"></a>
@@ -403,7 +403,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool document\binary\nanopb\pb_validate_utf8(s)
+  flag :native_bool document.binary\nanopb\pb_validate_utf8(s)
   if: flag
       matches += 1
   ```
@@ -420,7 +420,7 @@
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661)
+- [`document.binary\qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661)
 
   Получить string, описывающую error code.
 
@@ -431,7 +431,7 @@
   **Форма вызова [`qcbor_err_to_str`](../../docs/core_catalog/bindings/document.lm2#L8661):**
 
   ```lm2
-  document\binary\qcbor\qcbor_err_to_str(input_uErr)
+  document.binary\qcbor\qcbor_err_to_str(input_uErr)
   ```
 
   **Реализация C:** [qcbor_err_to_str.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_err_to_str.c&lang=ru#line-22)
@@ -453,7 +453,7 @@
 MessagePackRevision:
     return: uint32_t
     run:
-        return: document\binary\cmp\cmp_mp_version()
+        return: document.binary\cmp\cmp_mp_version()
 ```
 
 Функция возвращает 5. Это номер спецификации формата, у самой библиотеки своя нумерация выпусков.
@@ -475,14 +475,14 @@ MPack может разобрать сообщение в дерево и пре
 | `data`, `length`, `max_bytes`, `max_message_size`, `max_message_nodes`, `node_pool`, `node_pool_count` | Исходный или выходной буфер с длиной; пределы MPack ограничивают размер сообщения и число узлов, node_pool предоставляет заранее выделенные узлы. |
 | `context`, `error`, `filename`, `read`, `read_fn`, `error_fn`, `teardown`, `stdfile` | Callbacks ввода-вывода, обработки ошибок и завершения с пользовательским контекстом; close_when_done задаёт закрытие переданного файлового потока. |
 
-- [`document\binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722)
+- [`document.binary\UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722)
 
   Продвинуть вывод суммы, предполагая, что она была записана вызывающим абонентом.
 
   **Форма вызова [`UsefulOutBuf_Advance`](../../docs/core_catalog/bindings/document.lm2#L13722):**
 
   ```lm2
-  document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
+  document.binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
   ```
 
   <details>
@@ -502,12 +502,12 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890)
+- [`document.binary\mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890)
 
   **Форма вызова [`mpack_track_peek_element`](../../docs/core_catalog/bindings/document.lm2#L4890):**
 
   ```lm2
-  document\binary\mpack\mpack_track_peek_element(input_track input_read)
+  document.binary\mpack\mpack_track_peek_element(input_track input_read)
   ```
 
   **Реализация C:** [mpack-common.c:483](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-common.c&lang=ru#line-483)
@@ -520,14 +520,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646)
+- [`document.binary\mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646)
 
   Возвращает пользовательский context для callback дерева.
 
   **Форма вызова [`mpack_tree_context`](../../docs/core_catalog/bindings/document.lm2#L6646):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_context(input_tree)
+  document.binary\mpack\mpack_tree_context(input_tree)
   ```
 
   <details>
@@ -548,14 +548,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600)
+- [`document.binary\mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600)
 
   Уничтожает дерево.
 
   **Форма вызова [`mpack_tree_destroy`](../../docs/core_catalog/bindings/document.lm2#L6600):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_destroy(input_tree)
+  document.binary\mpack\mpack_tree_destroy(input_tree)
   ```
 
   **Реализация C:** [mpack-node.c:1218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1218)
@@ -568,14 +568,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606)
+- [`document.binary\mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606)
 
   Возвращает состояние ошибки дерева.
 
   **Форма вызова [`mpack_tree_error`](../../docs/core_catalog/bindings/document.lm2#L6606):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_error(input_tree)
+  document.binary\mpack\mpack_tree_error(input_tree)
   ```
 
   **Реализация в заголовке:** [mpack-node.h:508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.h&lang=ru#line-508) · [LMX adapter: document.lm2:6594](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-6594)
@@ -588,14 +588,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985)
+- [`document.binary\mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985)
 
   Помещает дерево в заданное состояние ошибки, вызывая callback ошибки, если он установлен.
 
   **Форма вызова [`mpack_tree_flag_error`](../../docs/core_catalog/bindings/document.lm2#L4985):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_flag_error(input_tree input_error)
+  document.binary\mpack\mpack_tree_flag_error(input_tree input_error)
   ```
 
   <details>
@@ -617,14 +617,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925)
+- [`document.binary\mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925)
 
   Устарело.
 
   **Форма вызова [`mpack_tree_init`](../../docs/core_catalog/bindings/document.lm2#L4925):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init(input_tree input_data input_length)
+  document.binary\mpack\mpack_tree_init(input_tree input_data input_length)
   ```
 
   <details>
@@ -644,14 +644,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933)
+- [`document.binary\mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933)
 
   Инициализирует анализатор дерева с заданными данными.
 
   **Форма вызова [`mpack_tree_init_data`](../../docs/core_catalog/bindings/document.lm2#L4933):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
+  document.binary\mpack\mpack_tree_init_data(input_tree input_data input_length)
   ```
 
   <details>
@@ -675,14 +675,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993)
+- [`document.binary\mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993)
 
   Инициализирует дерево MPack непосредственно в состояние ошибки. Используйте это, если вы пишете оболочку для другой function <tt>mpack_tree_init*()</tt> , установка которой может привести к сбою.
 
   **Форма вызова [`mpack_tree_init_error`](../../docs/core_catalog/bindings/document.lm2#L4993):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_error(input_tree input_error)
+  document.binary\mpack\mpack_tree_init_error(input_tree input_error)
   ```
 
   **Реализация C:** [mpack-node.c:1063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmpack%2Fsrc%2Fmpack%2Fmpack-node.c&lang=ru#line-1063)
@@ -695,14 +695,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946)
+- [`document.binary\mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946)
 
   Устарело.
 
   **Форма вызова [`mpack_tree_init_file`](../../docs/core_catalog/bindings/document.lm2#L4946):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
+  document.binary\mpack\mpack_tree_init_file(input_tree input_filename input_max_bytes)
   ```
 
   <details>
@@ -722,14 +722,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955)
+- [`document.binary\mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955)
 
   Инициализирует дерево для анализа данного файла. Дерево должно быть уничтожено с помощью mpack_tree_destroy(), даже если анализ не удался.
 
   **Форма вызова [`mpack_tree_init_filename`](../../docs/core_catalog/bindings/document.lm2#L4955):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
+  document.binary\mpack\mpack_tree_init_filename(input_tree input_filename input_max_bytes)
   ```
 
   <details>
@@ -749,14 +749,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973)
+- [`document.binary\mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973)
 
   Инициализирует анализатор дерева с заданными данными, используя заданный пул данных узла для хранения результатов.
 
   **Форма вызова [`mpack_tree_init_pool`](../../docs/core_catalog/bindings/document.lm2#L4973):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
+  document.binary\mpack\mpack_tree_init_pool(input_tree input_data input_length input_node_pool input_node_pool_count)
   ```
 
   <details>
@@ -780,14 +780,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064)
+- [`document.binary\mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064)
 
   Инициализирует дерево для анализа данного libc FILE. Это можно использовать для чтения со стандартного ввода или из файла, открытого отдельно.
 
   **Форма вызова [`mpack_tree_init_stdfile`](../../docs/core_catalog/bindings/document.lm2#L5064):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
+  document.binary\mpack\mpack_tree_init_stdfile(input_tree input_stdfile input_max_bytes input_close_when_done)
   ```
 
   <details>
@@ -811,14 +811,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022)
+- [`document.binary\mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022)
 
   Инициализирует анализатор дерева из неограниченного stream или stream неизвестной длины.
 
   **Форма вызова [`mpack_tree_init_stream`](../../docs/core_catalog/bindings/document.lm2#L5022):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
+  document.binary\mpack\mpack_tree_init_stream(input_tree input_read_fn input_context input_max_message_size input_max_message_nodes)
   ```
 
   <details>
@@ -847,14 +847,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665)
+- [`document.binary\mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665)
 
   Анализирует сообщение MessagePack в дереве immutable узлов.
 
   **Форма вызова [`mpack_tree_parse`](../../docs/core_catalog/bindings/document.lm2#L6665):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_parse(input_tree)
+  document.binary\mpack\mpack_tree_parse(input_tree)
   ```
 
   <details>
@@ -881,14 +881,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626)
+- [`document.binary\mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626)
 
   Возвращает корневой узел дерева, если дерево не находится в состоянии ошибки. В противном случае возвращает нулевой узел.
 
   **Форма вызова [`mpack_tree_root`](../../docs/core_catalog/bindings/document.lm2#L6626):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_root(input_tree)
+  document.binary\mpack\mpack_tree_root(input_tree)
   ```
 
   <details>
@@ -912,14 +912,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046)
+- [`document.binary\mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046)
 
   Устанавливает пользовательский pointer для передачи в callback дерева, такие как демонтаж.
 
   **Форма вызова [`mpack_tree_set_context`](../../docs/core_catalog/bindings/document.lm2#L5046):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_context(input_tree input_context)
+  document.binary\mpack\mpack_tree_set_context(input_tree input_context)
   ```
 
   <details>
@@ -939,14 +939,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Чем bytes, code points и graphemes отличаются в Unicode](../read.html?doc=html/reading/unicode-text.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005)
+- [`document.binary\mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005)
 
   Устанавливает function ошибки, которая будет вызываться, когда в дереве отмечена ошибка.
 
   **Форма вызова [`mpack_tree_set_error_handler`](../../docs/core_catalog/bindings/document.lm2#L5005):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
+  document.binary\mpack\mpack_tree_set_error_handler(input_tree input_error_fn)
   ```
 
   <details>
@@ -970,14 +970,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091)
+- [`document.binary\mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091)
 
   Устанавливает максимальный размер byte и максимальное количество узлов, разрешенных для одного сообщения.
 
   **Форма вызова [`mpack_tree_set_limits`](../../docs/core_catalog/bindings/document.lm2#L5091):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
+  document.binary\mpack\mpack_tree_set_limits(input_tree input_max_message_size input_max_message_nodes)
   ```
 
   <details>
@@ -1001,14 +1001,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034)
+- [`document.binary\mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034)
 
   Устанавливает function удаления, которая будет вызываться при уничтожении дерева.
 
   **Форма вызова [`mpack_tree_set_teardown`](../../docs/core_catalog/bindings/document.lm2#L5034):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
+  document.binary\mpack\mpack_tree_set_teardown(input_tree input_teardown)
   ```
 
   <details>
@@ -1028,14 +1028,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656)
+- [`document.binary\mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656)
 
   Возвращает размер текущего проанализированного сообщения в byte.
 
   **Форма вызова [`mpack_tree_size`](../../docs/core_catalog/bindings/document.lm2#L6656):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_size(input_tree)
+  document.binary\mpack\mpack_tree_size(input_tree)
   ```
 
   <a id="worked-capi_a5ac14d4475c244a"></a>
@@ -1044,7 +1044,7 @@ MPack может разобрать сообщение в дерево и пре
   Сравним результат `mpack_tree_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\binary\mpack\mpack_tree_size(tree)
+  measured :size_t document.binary\mpack\mpack_tree_size(tree)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1069,14 +1069,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636)
+- [`document.binary\mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636)
 
   Пытается проанализировать сообщение MessagePack из неблокирующего stream в дерево immutable узлов.
 
   **Форма вызова [`mpack_tree_try_parse`](../../docs/core_catalog/bindings/document.lm2#L6636):**
 
   ```lm2
-  document\binary\mpack\mpack_tree_try_parse(input_tree)
+  document.binary\mpack\mpack_tree_try_parse(input_tree)
   ```
 
   <details>
@@ -1104,14 +1104,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887)
+- [`document.binary\pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887)
 
   Инициализируйте structure iterator field в начале. Возвращает false, если type сообщения пуст.
 
   **Форма вызова [`pb_field_iter_begin`](../../docs/core_catalog/bindings/document.lm2#L7887):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
+  document.binary\nanopb\pb_field_iter_begin(input_iter input_desc input_message)
   ```
 
   **Реализация C:** [pb_common.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-156)
@@ -1124,14 +1124,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871)
+- [`document.binary\pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871)
 
   То же, что pb_field_iter_begin(), но для константного pointer сообщения. Обратите внимание, что pointer в pb_field_iter_t не будут константными, но их не следует записывать при использовании этих function.
 
   **Форма вызова [`pb_field_iter_begin_const`](../../docs/core_catalog/bindings/document.lm2#L7871):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
+  document.binary\nanopb\pb_field_iter_begin_const(input_iter input_desc input_message)
   ```
 
   **Реализация C:** [pb_common.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-290)
@@ -1144,14 +1144,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902)
+- [`document.binary\pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902)
 
   Получите iterator field для field расширения.
 
   **Форма вызова [`pb_field_iter_begin_extension`](../../docs/core_catalog/bindings/document.lm2#L7902):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
+  document.binary\nanopb\pb_field_iter_begin_extension(input_iter input_extension)
   ```
 
   **Реализация C:** [pb_common.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-166)
@@ -1164,12 +1164,12 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854)
+- [`document.binary\pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854)
 
   **Форма вызова [`pb_field_iter_begin_extension_const`](../../docs/core_catalog/bindings/document.lm2#L7854):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
+  document.binary\nanopb\pb_field_iter_begin_extension_const(input_iter input_extension)
   ```
 
   **Реализация C:** [pb_common.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-295)
@@ -1182,14 +1182,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916)
+- [`document.binary\pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916)
 
   Перемещайте iterator до тех пор, пока он не укажет на field с данным тегом. Возвращает false, если такого field не существует.
 
   **Форма вызова [`pb_field_iter_find`](../../docs/core_catalog/bindings/document.lm2#L7916):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find(input_iter input_tag)
+  document.binary\nanopb\pb_field_iter_find(input_iter input_tag)
   ```
 
   **Реализация C:** [pb_common.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-195)
@@ -1202,14 +1202,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324)
+- [`document.binary\pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324)
 
   Найдите field type PB_LTYPE_EXTENSION или верните false, если оно не найдено. В сообщении может быть только одно field диапазона расширений.
 
   **Форма вызова [`pb_field_iter_find_extension`](../../docs/core_catalog/bindings/document.lm2#L8324):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_find_extension(input_iter)
+  document.binary\nanopb\pb_field_iter_find_extension(input_iter)
   ```
 
   **Реализация C:** [pb_common.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-246)
@@ -1222,14 +1222,14 @@ MPack может разобрать сообщение в дерево и пре
 
   [По теме: Как serialization упаковывает записи в binary messages](../read.html?doc=html/reading/binary-messages.ru.md&lang=ru)
 
-- [`document\binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331)
+- [`document.binary\pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331)
 
   Переместить iterator к следующему field. Возвращает false, когда iterator возвращается к первому field.
 
   **Форма вызова [`pb_field_iter_next`](../../docs/core_catalog/bindings/document.lm2#L8331):**
 
   ```lm2
-  document\binary\nanopb\pb_field_iter_next(input_iter)
+  document.binary\nanopb\pb_field_iter_next(input_iter)
   ```
 
   **Реализация C:** [pb_common.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanopb%2Fpb_common.c&lang=ru#line-188)

@@ -102,7 +102,7 @@ math:
   place: it keeps the name of the C field, `length` of the Lmx header included
   ([forms of the first build](#first-build-forms)).
 - Types, names, the order of the arguments and the presence and type of the result are kept as they were.
-- A method is called by its path: `math\sdl\case\double\x\sqrt(81.0)`. Actuals fill the places of this call in their
+- A method is called by its path: `math.sdl\case\double\x\sqrt(81.0)`. Actuals fill the places of this call in their
   written order; a named actual is written `x := 81.0`.
 - An input is not marked `required` merely because it has no default. `required` asks for an explicit actual at
   every call and is written only where the contract needs exactly that
@@ -210,12 +210,12 @@ LMX provides storage for returned locals automatically. `return: @x` preserves t
 A component gives its public methods short names at its own level, as the adapters do:
 
 ```lm2
-        SDL_double_x :: math\sdl\case\double\x
-        sqrt :@SDL_double_x @(math\sdl\case\double\x\sqrt)
+        SDL_double_x :: math.sdl\case\double\x
+        sqrt :@SDL_double_x @(math.sdl\case\double\x\sqrt)
 ```
 
 `Name :: DATA` names the signature of a group. A typed reference declares the public name and points at the
-method's body. A caller writes `math\sdl\sqrt(81.0)`; the body path `math\sdl\case\double\x\sqrt(81.0)` selects the
+method's body. A caller writes `math.sdl\sqrt(81.0)`; the body path `math.sdl\case\double\x\sqrt(81.0)` selects the
 same method. The reference keeps the actual parent of the body, so the DATA of the call is still the group
 ([signatures](../../html/LMX_semantics.en.md#fn-signature)).
 
@@ -321,6 +321,8 @@ live inside such methods. The reason is L3: it has no `c.*`, and it needs the sa
 7 December 2026: «а скажи какой смысл в бесконечных "@c.*" (к примеру "@c.DeliverServiceFields") если все они и в частности DeliverServiceFields объявлены как lmx структуры? "lmx" в языке это тип (структура lmx) и "@lmx" -- ссылка на него, уберите пожалуста все эти "@c.*" отовсюду где в них нет крайней необходимости» and «Вообще, "c.*" существует _только как ядро какого-то переиспользуемого метода или оператора lmx а не как оснвоная конструкция языка_. Посмотри старый код -- там уже были все эти sizeof в lmx-виде, используйте их также. Причина -- все этим методы нужны в L3 потому что в L3 нет c.*».
 
 **New operators live under `sys.*`.** The first separator after this service root is a dot; later path steps use `\`.
+The first dot is syntactically accepted with any identifier root, such as `library.member\child` or
+`import: library.*`. A missing or user-defined root is not a lexical error; name resolution determines its meaning.
 An operator added for the kernel's needs is a member of `sys.*`, not a new reserved word: `sys.alignof(T)` gives the
 alignment of a type, `sys.offsetof(T field)` the offset of a field. Their core in L2 is the C operator; in L3 they
 read the TYPE description. `sizeof` stays a bare operator, as in

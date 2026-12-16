@@ -12,7 +12,7 @@ EquatorLatitude:
     return: double
     run:
         degrees :double 0.0
-        return: geo\h3\degsToRads(degrees)
+        return: geo.h3\degsToRads(degrees)
 ```
 
 Нулевая широта останется равной 0. При подготовке пары координат так же переводят долготу.
@@ -59,7 +59,7 @@ H3Error areNeighborCells ( H3Index origin , H3Index destination , int * out )
 **Форма вызова [`areNeighborCells`](../geo.lm2#L2754):**
 
 ```lm2
-geo\h3\areNeighborCells(input_origin input_destination input_out)
+geo.h3\areNeighborCells(input_origin input_destination input_out)
 ```
 
 **Реализация C:** [directedEdge.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-38)
@@ -90,7 +90,7 @@ H3Error cellAreaKm2 ( H3Index h , double * out )
 **Форма вызова [`cellAreaKm2`](../geo.lm2#L3136):**
 
 ```lm2
-geo\h3\cellAreaKm2(input_h input_out)
+geo.h3\cellAreaKm2(input_h input_out)
 ```
 
 **Реализация C:** [area.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-210)
@@ -121,7 +121,7 @@ H3Error cellAreaM2 ( H3Index h , double * out )
 **Форма вызова [`cellAreaM2`](../geo.lm2#L3142):**
 
 ```lm2
-geo\h3\cellAreaM2(input_h input_out)
+geo.h3\cellAreaM2(input_h input_out)
 ```
 
 **Реализация C:** [area.c:225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-225)
@@ -152,7 +152,7 @@ H3Error cellAreaRads2 ( H3Index h , double * out )
 **Форма вызова [`cellAreaRads2`](../geo.lm2#L3148):**
 
 ```lm2
-geo\h3\cellAreaRads2(input_h input_out)
+geo.h3\cellAreaRads2(input_h input_out)
 ```
 
 **Реализация C:** [area.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-120)
@@ -203,7 +203,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 **Форма вызова [`cellToBoundary`](../geo.lm2#L2977):**
 
 ```lm2
-geo\h3\cellToBoundary(input_h3 input_gp)
+geo.h3\cellToBoundary(input_h3 input_gp)
 ```
 
 **Реализация C:** [h3Index.c:1211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1211)
@@ -235,7 +235,7 @@ H3Error cellToCenterChild ( H3Index h , int childRes , H3Index * child )
 **Форма вызова [`cellToCenterChild`](../geo.lm2#L2808):**
 
 ```lm2
-geo\h3\cellToCenterChild(input_h input_childRes input_child)
+geo.h3\cellToCenterChild(input_h input_childRes input_child)
 ```
 
 **Реализация C:** [h3Index.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-536)
@@ -267,7 +267,7 @@ H3Error cellToChildPos ( H3Index child , int parentRes , int64_t * out )
 **Форма вызова [`cellToChildPos`](../geo.lm2#L2941):**
 
 ```lm2
-geo\h3\cellToChildPos(input_child input_parentRes input_out)
+geo.h3\cellToChildPos(input_child input_parentRes input_out)
 ```
 
 **Реализация C:** [h3Index.c:1387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1387)
@@ -299,7 +299,7 @@ H3Error cellToChildren ( H3Index h , int childRes , H3Index * children )
 **Форма вызова [`cellToChildren`](../geo.lm2#L2821):**
 
 ```lm2
-geo\h3\cellToChildren(input_h input_childRes input_children)
+geo.h3\cellToChildren(input_h input_childRes input_children)
 ```
 
 **Реализация C:** [h3Index.c:499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-499)
@@ -331,7 +331,7 @@ H3Error cellToChildrenSize ( H3Index h , int childRes , int64_t * out )
 **Форма вызова [`cellToChildrenSize`](../geo.lm2#L2954):**
 
 ```lm2
-geo\h3\cellToChildrenSize(input_h input_childRes input_out)
+geo.h3\cellToChildrenSize(input_h input_childRes input_out)
 ```
 
 **Реализация C:** [h3Index.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-460)
@@ -381,7 +381,7 @@ H3Error cellToLatLng ( H3Index h3 , LatLng * g )
 **Форма вызова [`cellToLatLng`](../geo.lm2#L3060):**
 
 ```lm2
-geo\h3\cellToLatLng(input_h3 input_g)
+geo.h3\cellToLatLng(input_h3 input_g)
 ```
 
 **Реализация C:** [h3Index.c:1195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1195)
@@ -414,7 +414,7 @@ H3Error cellToLocalIj ( H3Index origin , H3Index h3 , uint32_t mode , CoordIJ * 
 **Форма вызова [`cellToLocalIj`](../geo.lm2#L2794):**
 
 ```lm2
-geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
+geo.h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
 ```
 
 **Реализация C:** [localij.c:536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-536)
@@ -446,7 +446,7 @@ H3Error cellToParent ( H3Index h , int parentRes , H3Index * parent )
 **Форма вызова [`cellToParent`](../geo.lm2#L2834):**
 
 ```lm2
-geo\h3\cellToParent(input_h input_parentRes input_parent)
+geo.h3\cellToParent(input_h input_parentRes input_parent)
 ```
 
 **Реализация C:** [h3Index.c:416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-416)
@@ -467,13 +467,13 @@ include: "../bindings/extensions/geospatial_h3.lm2"
 CellParentAggregation:
     return: int
     run:
-        geo\h3\H3Index: cell parent
+        geo.h3\H3Index: cell parent
         text :[17]char
-        Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
-        Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
-        Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
-        Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
-        Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+        Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+        Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+        Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+        Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+        Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
         Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
         Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
         return: 0
@@ -506,7 +506,7 @@ H3Error cellToVertex ( H3Index origin , int vertexNum , H3Index * out )
 **Форма вызова [`cellToVertex`](../geo.lm2#L2881):**
 
 ```lm2
-geo\h3\cellToVertex(input_origin input_vertexNum input_out)
+geo.h3\cellToVertex(input_origin input_vertexNum input_out)
 ```
 
 **Реализация C:** [vertex.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-213)
@@ -537,7 +537,7 @@ H3Error cellToVertexes ( H3Index origin , H3Index * vertexes )
 **Форма вызова [`cellToVertexes`](../geo.lm2#L3035):**
 
 ```lm2
-geo\h3\cellToVertexes(input_origin input_vertexes)
+geo.h3\cellToVertexes(input_origin input_vertexes)
 ```
 
 **Реализация C:** [vertex.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-301)
@@ -589,7 +589,7 @@ int main(int argc, char *argv[]) {
 **Форма вызова [`cellsToDirectedEdge`](../geo.lm2#L2729):**
 
 ```lm2
-geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
+geo.h3\cellsToDirectedEdge(input_origin input_destination input_out)
 ```
 
 **Реализация C:** [directedEdge.c:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-132)
@@ -621,7 +621,7 @@ H3Error cellsToLinkedMultiPolygon ( const H3Index * h3Set , const int numHexes ,
 **Форма вызова [`cellsToLinkedMultiPolygon`](../geo.lm2#L3414):**
 
 ```lm2
-geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
+geo.h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
 ```
 
 **Реализация C:** [algos.c:1193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1193)
@@ -654,7 +654,7 @@ H3Error childPosToCell ( int64_t childPos , H3Index parent , int childRes , H3In
 **Форма вызова [`childPosToCell`](../geo.lm2#L3194):**
 
 ```lm2
-geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
+geo.h3\childPosToCell(input_childPos input_parent input_childRes input_child)
 ```
 
 **Реализация C:** [h3Index.c:1467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1467)
@@ -706,7 +706,7 @@ for (int i = 0; i < inputSize; i++) {
 **Форма вызова [`compactCells`](../geo.lm2#L3428):**
 
 ```lm2
-geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
+geo.h3\compactCells(input_h3Set input_compactedSet input_numHexes)
 ```
 
 **Реализация C:** [h3Index.c:556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-556)
@@ -739,7 +739,7 @@ H3Error constructCell ( int res , int baseCellNumber , const int * digits , H3In
 **Форма вызова [`constructCell`](../geo.lm2#L3209):**
 
 ```lm2
-geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
+geo.h3\constructCell(input_res input_baseCellNumber input_digits input_out)
 ```
 
 **Реализация C:** [h3Index.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-135)
@@ -789,7 +789,7 @@ int main(int argc, char *argv[]) {
 **Форма вызова [`degsToRads`](../geo.lm2#L2707):**
 
 ```lm2
-geo\h3\degsToRads(input_degrees)
+geo.h3\degsToRads(input_degrees)
 ```
 
 **Реализация C:** [latLng.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-101)
@@ -819,7 +819,7 @@ const char * describeH3Error ( H3Error err )
 **Форма вызова [`describeH3Error`](../geo.lm2#L2644):**
 
 ```lm2
-geo\h3\describeH3Error(input_err)
+geo.h3\describeH3Error(input_err)
 ```
 
 **Реализация C:** [h3Index.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-74)
@@ -847,7 +847,7 @@ void destroyLinkedMultiPolygon ( LinkedGeoPolygon * polygon )
 **Форма вызова [`destroyLinkedMultiPolygon`](../geo.lm2#L3476):**
 
 ```lm2
-geo\h3\destroyLinkedMultiPolygon(input_polygon)
+geo.h3\destroyLinkedMultiPolygon(input_polygon)
 ```
 
 **Реализация C:** [linkedGeo.c:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=ru#line-112)
@@ -898,7 +898,7 @@ for (int v = 0; v < boundary.numVerts; v++) {
 **Форма вызова [`directedEdgeToBoundary`](../geo.lm2#L2966):**
 
 ```lm2
-geo\h3\directedEdgeToBoundary(input_edge input_gb)
+geo.h3\directedEdgeToBoundary(input_edge input_gb)
 ```
 
 **Реализация C:** [directedEdge.c:258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-258)
@@ -929,7 +929,7 @@ H3Error directedEdgeToCells ( H3Index edge , H3Index * originDestination )
 **Форма вызова [`directedEdgeToCells`](../geo.lm2#L2990):**
 
 ```lm2
-geo\h3\directedEdgeToCells(input_edge input_originDestination)
+geo.h3\directedEdgeToCells(input_edge input_originDestination)
 ```
 
 **Реализация C:** [directedEdge.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-214)
@@ -960,7 +960,7 @@ H3Error edgeLengthKm ( H3Index edge , double * length )
 **Форма вызова [`edgeLengthKm`](../geo.lm2#L3113):**
 
 ```lm2
-geo\h3\edgeLengthKm(input_edge input_length)
+geo.h3\edgeLengthKm(input_edge input_length)
 ```
 
 **Реализация C:** [latLng.c:318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-318)
@@ -991,7 +991,7 @@ H3Error edgeLengthM ( H3Index edge , double * length )
 **Форма вызова [`edgeLengthM`](../geo.lm2#L3119):**
 
 ```lm2
-geo\h3\edgeLengthM(input_edge input_length)
+geo.h3\edgeLengthM(input_edge input_length)
 ```
 
 **Реализация C:** [latLng.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-331)
@@ -1022,7 +1022,7 @@ H3Error edgeLengthRads ( H3Index edge , double * length )
 **Форма вызова [`edgeLengthRads`](../geo.lm2#L3125):**
 
 ```lm2
-geo\h3\edgeLengthRads(input_edge input_length)
+geo.h3\edgeLengthRads(input_edge input_length)
 ```
 
 **Реализация C:** [latLng.c:294](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-294)
@@ -1054,7 +1054,7 @@ H3Error edgeToVertexes ( H3Index edge , H3Index * v1 , H3Index * v2 )
 **Форма вызова [`edgeToVertexes`](../geo.lm2#L3048):**
 
 ```lm2
-geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
+geo.h3\edgeToVertexes(input_edge input_v1 input_v2)
 ```
 
 **Реализация C:** [vertex.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-327)
@@ -1084,7 +1084,7 @@ int getBaseCellNumber ( H3Index h )
 **Форма вызова [`getBaseCellNumber`](../geo.lm2#L2663):**
 
 ```lm2
-geo\h3\getBaseCellNumber(input_h)
+geo.h3\getBaseCellNumber(input_h)
 ```
 
 <a id="worked-capi_31873a8f9b583c71"></a>
@@ -1093,7 +1093,7 @@ geo\h3\getBaseCellNumber(input_h)
 Сравним результат `getBaseCellNumber` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16
+int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -1126,7 +1126,7 @@ H3Error getDirectedEdgeDestination ( H3Index edge , H3Index * out )
 **Форма вызова [`getDirectedEdgeDestination`](../geo.lm2#L3001):**
 
 ```lm2
-geo\h3\getDirectedEdgeDestination(input_edge input_out)
+geo.h3\getDirectedEdgeDestination(input_edge input_out)
 ```
 
 **Реализация C:** [directedEdge.c:172](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-172)
@@ -1157,7 +1157,7 @@ H3Error getDirectedEdgeOrigin ( H3Index edge , H3Index * out )
 **Форма вызова [`getDirectedEdgeOrigin`](../geo.lm2#L3007):**
 
 ```lm2
-geo\h3\getDirectedEdgeOrigin(input_edge input_out)
+geo.h3\getDirectedEdgeOrigin(input_edge input_out)
 ```
 
 **Реализация C:** [directedEdge.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-156)
@@ -1188,7 +1188,7 @@ H3Error getHexagonAreaAvgKm2 ( int res , double * out )
 **Форма вызова [`getHexagonAreaAvgKm2`](../geo.lm2#L3233):**
 
 ```lm2
-geo\h3\getHexagonAreaAvgKm2(input_res input_out)
+geo.h3\getHexagonAreaAvgKm2(input_res input_out)
 ```
 
 **Реализация C:** [latLng.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-223)
@@ -1219,7 +1219,7 @@ H3Error getHexagonAreaAvgM2 ( int res , double * out )
 **Форма вызова [`getHexagonAreaAvgM2`](../geo.lm2#L3239):**
 
 ```lm2
-geo\h3\getHexagonAreaAvgM2(input_res input_out)
+geo.h3\getHexagonAreaAvgM2(input_res input_out)
 ```
 
 **Реализация C:** [latLng.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-238)
@@ -1250,7 +1250,7 @@ H3Error getHexagonEdgeLengthAvgKm ( int res , double * out )
 **Форма вызова [`getHexagonEdgeLengthAvgKm`](../geo.lm2#L3245):**
 
 ```lm2
-geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
+geo.h3\getHexagonEdgeLengthAvgKm(input_res input_out)
 ```
 
 **Реализация C:** [latLng.c:253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-253)
@@ -1281,7 +1281,7 @@ H3Error getHexagonEdgeLengthAvgM ( int res , double * out )
 **Форма вызова [`getHexagonEdgeLengthAvgM`](../geo.lm2#L3251):**
 
 ```lm2
-geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
+geo.h3\getHexagonEdgeLengthAvgM(input_res input_out)
 ```
 
 <a id="worked-capi_aea13d36c02cf902"></a>
@@ -1293,9 +1293,9 @@ geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
 ReadGetHexagonEdgeLengthAvgM:
     res :int
     givenOut :@double
-    return: geo\h3\H3Error
+    return: geo.h3\H3Error
     run:
-        return: geo\h3\getHexagonEdgeLengthAvgM(res givenOut)
+        return: geo.h3\getHexagonEdgeLengthAvgM(res givenOut)
 ```
 
 При вызове `run` получим значение типа `H3Error`. Его можно передать следующему методу с таким же типом входа.
@@ -1328,7 +1328,7 @@ H3Error getIcosahedronFaces ( H3Index h3 , int * out )
 **Форма вызова [`getIcosahedronFaces`](../geo.lm2#L3160):**
 
 ```lm2
-geo\h3\getIcosahedronFaces(input_h3 input_out)
+geo.h3\getIcosahedronFaces(input_h3 input_out)
 ```
 
 **Реализация C:** [h3Index.c:1249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1249)
@@ -1360,7 +1360,7 @@ H3Error getIndexDigit ( H3Index h , int res , int * out )
 **Форма вызова [`getIndexDigit`](../geo.lm2#L2927):**
 
 ```lm2
-geo\h3\getIndexDigit(input_h input_res input_out)
+geo.h3\getIndexDigit(input_h input_res input_out)
 ```
 
 **Реализация C:** [h3Index.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-116)
@@ -1391,7 +1391,7 @@ H3Error getNumCells ( int res , int64_t * out )
 **Форма вызова [`getNumCells`](../geo.lm2#L3280):**
 
 ```lm2
-geo\h3\getNumCells(input_res input_out)
+geo.h3\getNumCells(input_res input_out)
 ```
 
 **Реализация C:** [latLng.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-279)
@@ -1422,7 +1422,7 @@ H3Error getPentagons ( int res , H3Index * out )
 **Форма вызова [`getPentagons`](../geo.lm2#L3221):**
 
 ```lm2
-geo\h3\getPentagons(input_res input_out)
+geo.h3\getPentagons(input_res input_out)
 ```
 
 **Реализация C:** [h3Index.c:1337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1337)
@@ -1452,7 +1452,7 @@ H3Error getRes0Cells ( H3Index * out )
 **Форма вызова [`getRes0Cells`](../geo.lm2#L3466):**
 
 ```lm2
-geo\h3\getRes0Cells(input_out)
+geo.h3\getRes0Cells(input_out)
 ```
 
 **Реализация C:** [baseCells.c:931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-931)
@@ -1482,7 +1482,7 @@ int getResolution ( H3Index h )
 **Форма вызова [`getResolution`](../geo.lm2#L2668):**
 
 ```lm2
-geo\h3\getResolution(input_h)
+geo.h3\getResolution(input_h)
 ```
 
 **Реализация C:** [h3Index.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-87)
@@ -1513,7 +1513,7 @@ double greatCircleDistanceKm ( const LatLng * a , const LatLng * b )
 **Форма вызова [`greatCircleDistanceKm`](../geo.lm2#L3487):**
 
 ```lm2
-geo\h3\greatCircleDistanceKm(input_a input_b)
+geo.h3\greatCircleDistanceKm(input_a input_b)
 ```
 
 **Реализация C:** [latLng.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-199)
@@ -1544,7 +1544,7 @@ double greatCircleDistanceM ( const LatLng * a , const LatLng * b )
 **Форма вызова [`greatCircleDistanceM`](../geo.lm2#L3493):**
 
 ```lm2
-geo\h3\greatCircleDistanceM(input_a input_b)
+geo.h3\greatCircleDistanceM(input_a input_b)
 ```
 
 **Реализация C:** [latLng.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-211)
@@ -1575,7 +1575,7 @@ double greatCircleDistanceRads ( const LatLng * a , const LatLng * b )
 **Форма вызова [`greatCircleDistanceRads`](../geo.lm2#L3499):**
 
 ```lm2
-geo\h3\greatCircleDistanceRads(input_a input_b)
+geo.h3\greatCircleDistanceRads(input_a input_b)
 ```
 
 **Реализация C:** [latLng.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-171)
@@ -1627,7 +1627,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 **Форма вызова [`gridDisk`](../geo.lm2#L2847):**
 
 ```lm2
-geo\h3\gridDisk(input_origin input_k input_out)
+geo.h3\gridDisk(input_origin input_k input_out)
 ```
 
 **Реализация C:** [algos.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-201)
@@ -1660,7 +1660,7 @@ H3Error gridDiskDistances ( H3Index origin , int k , H3Index * out , int * dista
 **Форма вызова [`gridDiskDistances`](../geo.lm2#L2897):**
 
 ```lm2
-geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
+geo.h3\gridDiskDistances(input_origin input_k input_out input_distances)
 ```
 
 **Реализация C:** [algos.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-222)
@@ -1693,7 +1693,7 @@ H3Error gridDiskDistancesSafe ( H3Index origin , int k , H3Index * out , int * d
 **Форма вызова [`gridDiskDistancesSafe`](../geo.lm2#L2905):**
 
 ```lm2
-geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
+geo.h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
 ```
 
 **Реализация C:** [algos.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-328)
@@ -1726,7 +1726,7 @@ H3Error gridDiskDistancesUnsafe ( H3Index origin , int k , H3Index * out , int *
 **Форма вызова [`gridDiskDistancesUnsafe`](../geo.lm2#L2913):**
 
 ```lm2
-geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
+geo.h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
 ```
 
 **Реализация C:** [algos.c:671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-671)
@@ -1758,7 +1758,7 @@ H3Error gridDiskUnsafe ( H3Index origin , int k , H3Index * out )
 **Форма вызова [`gridDiskUnsafe`](../geo.lm2#L2854):**
 
 ```lm2
-geo\h3\gridDiskUnsafe(input_origin input_k input_out)
+geo.h3\gridDiskUnsafe(input_origin input_k input_out)
 ```
 
 **Реализация C:** [algos.c:649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-649)
@@ -1791,7 +1791,7 @@ H3Error gridDisksUnsafe ( H3Index * h3Set , int length , int k , H3Index * out )
 **Форма вызова [`gridDisksUnsafe`](../geo.lm2#L3295):**
 
 ```lm2
-geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
+geo.h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
 ```
 
 **Реализация C:** [algos.c:767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-767)
@@ -1843,7 +1843,7 @@ printf(
 **Форма вызова [`gridDistance`](../geo.lm2#L2767):**
 
 ```lm2
-geo\h3\gridDistance(input_origin input_h3 input_distance)
+geo.h3\gridDistance(input_origin input_h3 input_distance)
 ```
 
 **Реализация C:** [localij.c:597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-597)
@@ -1875,7 +1875,7 @@ H3Error gridPathCells ( H3Index start , H3Index end , H3Index * out )
 **Форма вызова [`gridPathCells`](../geo.lm2#L2741):**
 
 ```lm2
-geo\h3\gridPathCells(input_start input_end input_out)
+geo.h3\gridPathCells(input_start input_end input_out)
 ```
 
 **Реализация C:** [localij.c:768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-768)
@@ -1907,7 +1907,7 @@ H3Error gridPathCellsSize ( H3Index start , H3Index end , int64_t * size )
 **Форма вызова [`gridPathCellsSize`](../geo.lm2#L2779):**
 
 ```lm2
-geo\h3\gridPathCellsSize(input_start input_end input_size)
+geo.h3\gridPathCellsSize(input_start input_end input_size)
 ```
 
 **Реализация C:** [localij.c:624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-624)
@@ -1939,7 +1939,7 @@ H3Error gridRing ( H3Index origin , int k , H3Index * out )
 **Форма вызова [`gridRing`](../geo.lm2#L2861):**
 
 ```lm2
-geo\h3\gridRing(input_origin input_k input_out)
+geo.h3\gridRing(input_origin input_k input_out)
 ```
 
 **Реализация C:** [algos.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-369)
@@ -1971,7 +1971,7 @@ H3Error gridRingUnsafe ( H3Index origin , int k , H3Index * out )
 **Форма вызова [`gridRingUnsafe`](../geo.lm2#L2868):**
 
 ```lm2
-geo\h3\gridRingUnsafe(input_origin input_k input_out)
+geo.h3\gridRingUnsafe(input_origin input_k input_out)
 ```
 
 **Реализация C:** [algos.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-797)
@@ -2003,7 +2003,7 @@ H3Error h3ToString ( H3Index h , char * str , size_t sz )
 **Форма вызова [`h3ToString`](../geo.lm2#L3085):**
 
 ```lm2
-geo\h3\h3ToString(input_h input_str input_sz)
+geo.h3\h3ToString(input_h input_str input_sz)
 ```
 
 **Реализация C:** [h3Index.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-196)
@@ -2033,7 +2033,7 @@ int isPentagon ( H3Index h )
 **Форма вызова [`isPentagon`](../geo.lm2#L2673):**
 
 ```lm2
-geo\h3\isPentagon(input_h)
+geo.h3\isPentagon(input_h)
 ```
 
 **Реализация C:** [h3Index.c:845](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-845)
@@ -2063,7 +2063,7 @@ int isResClassIII ( H3Index h )
 **Форма вызова [`isResClassIII`](../geo.lm2#L2678):**
 
 ```lm2
-geo\h3\isResClassIII(input_h)
+geo.h3\isResClassIII(input_h)
 ```
 
 **Реализация C:** [h3Index.c:838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-838)
@@ -2093,7 +2093,7 @@ int isValidCell ( H3Index h )
 **Форма вызова [`isValidCell`](../geo.lm2#L2683):**
 
 ```lm2
-geo\h3\isValidCell(input_h)
+geo.h3\isValidCell(input_h)
 ```
 
 **Реализация C:** [h3Index.c:343](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-343)
@@ -2123,7 +2123,7 @@ int isValidDirectedEdge ( H3Index edge )
 **Форма вызова [`isValidDirectedEdge`](../geo.lm2#L2654):**
 
 ```lm2
-geo\h3\isValidDirectedEdge(input_edge)
+geo.h3\isValidDirectedEdge(input_edge)
 ```
 
 **Реализация C:** [directedEdge.c:189](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-189)
@@ -2153,7 +2153,7 @@ int isValidIndex ( H3Index h )
 **Форма вызова [`isValidIndex`](../geo.lm2#L2688):**
 
 ```lm2
-geo\h3\isValidIndex(input_h)
+geo.h3\isValidIndex(input_h)
 ```
 
 **Реализация C:** [h3Index.c:388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-388)
@@ -2183,7 +2183,7 @@ int isValidVertex ( H3Index vertex )
 **Форма вызова [`isValidVertex`](../geo.lm2#L2697):**
 
 ```lm2
-geo\h3\isValidVertex(input_vertex)
+geo.h3\isValidVertex(input_vertex)
 ```
 
 <a id="worked-capi_503af3039c6f7c7a"></a>
@@ -2192,7 +2192,7 @@ geo\h3\isValidVertex(input_vertex)
 Сверим ответ `isValidVertex` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := geo\h3\isValidVertex(vertex), matches := observed = expected
+int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2246,7 +2246,7 @@ CellBoundary boundary;
 **Форма вызова [`latLngToCell`](../geo.lm2#L3442):**
 
 ```lm2
-geo\h3\latLngToCell(input_g input_res input_out)
+geo.h3\latLngToCell(input_g input_res input_out)
 ```
 
 **Реализация C:** [h3Index.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1042)
@@ -2279,7 +2279,7 @@ H3Error localIjToCell ( H3Index origin , const CoordIJ * ij , uint32_t mode , H3
 **Форма вызова [`localIjToCell`](../geo.lm2#L3101):**
 
 ```lm2
-geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
+geo.h3\localIjToCell(input_origin input_ij input_mode input_out)
 ```
 
 **Реализация C:** [localij.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-570)
@@ -2310,7 +2310,7 @@ H3Error maxFaceCount ( H3Index h3 , int * out )
 **Форма вызова [`maxFaceCount`](../geo.lm2#L3166):**
 
 ```lm2
-geo\h3\maxFaceCount(input_h3 input_out)
+geo.h3\maxFaceCount(input_h3 input_out)
 ```
 
 **Реализация C:** [h3Index.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1233)
@@ -2361,7 +2361,7 @@ for (int i = 0; i < maxNeighboring; i++) {
 **Форма вызова [`maxGridDiskSize`](../geo.lm2#L3263):**
 
 ```lm2
-geo\h3\maxGridDiskSize(input_k input_out)
+geo.h3\maxGridDiskSize(input_k input_out)
 ```
 
 **Реализация C:** [algos.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-169)
@@ -2392,7 +2392,7 @@ H3Error maxGridRingSize ( int k , int64_t * out )
 **Форма вызова [`maxGridRingSize`](../geo.lm2#L3269):**
 
 ```lm2
-geo\h3\maxGridRingSize(input_k input_out)
+geo.h3\maxGridRingSize(input_k input_out)
 ```
 
 **Реализация C:** [algos.c:345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-345)
@@ -2425,7 +2425,7 @@ H3Error maxPolygonToCellsSize ( const GeoPolygon * geoPolygon , int res , uint32
 **Форма вызова [`maxPolygonToCellsSize`](../geo.lm2#L3348):**
 
 ```lm2
-geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
+geo.h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
 ```
 
 <a id="worked-capi_184917989a2e6a8e"></a>
@@ -2435,13 +2435,13 @@ geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
 
 ```lm2
 ReadMaxPolygonToCellsSize:
-    const: geoPolygon :@geo\h3\GeoPolygon
+    const: geoPolygon :@geo.h3\GeoPolygon
     res :int
     flags :uint32_t
     givenOut :@int64_t
-    return: geo\h3\H3Error
+    return: geo.h3\H3Error
     run:
-        return: geo\h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
+        return: geo.h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
 ```
 
 При вызове `run` получим значение типа `H3Error`. Его можно передать следующему методу с таким же типом входа.
@@ -2476,7 +2476,7 @@ H3Error maxPolygonToCellsSizeExperimental ( const GeoPolygon * polygon , int res
 **Форма вызова [`maxPolygonToCellsSizeExperimental`](../geo.lm2#L3364):**
 
 ```lm2
-geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
+geo.h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
 ```
 
 **Реализация C:** [polyfill.c:732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-732)
@@ -2507,7 +2507,7 @@ H3Error originToDirectedEdges ( H3Index origin , H3Index * edges )
 **Форма вызова [`originToDirectedEdges`](../geo.lm2#L3024):**
 
 ```lm2
-geo\h3\originToDirectedEdges(input_origin input_edges)
+geo.h3\originToDirectedEdges(input_origin input_edges)
 ```
 
 **Реализация C:** [directedEdge.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-234)
@@ -2535,7 +2535,7 @@ int pentagonCount ( void )
 **Форма вызова [`pentagonCount`](../geo.lm2#L3451):**
 
 ```lm2
-geo\h3\pentagonCount()
+geo.h3\pentagonCount()
 ```
 
 **Реализация C:** [h3Index.c:1329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1329)
@@ -2568,7 +2568,7 @@ H3Error polygonToCells ( const GeoPolygon * geoPolygon , int res , uint32_t flag
 **Форма вызова [`polygonToCells`](../geo.lm2#L3331):**
 
 ```lm2
-geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
+geo.h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
 ```
 
 **Реализация C:** [algos.c:1004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1004)
@@ -2602,7 +2602,7 @@ H3Error polygonToCellsExperimental ( const GeoPolygon * polygon , int res , uint
 **Форма вызова [`polygonToCellsExperimental`](../geo.lm2#L3314):**
 
 ```lm2
-geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
+geo.h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
 ```
 
 **Реализация C:** [polyfill.c:700](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-700)
@@ -2652,7 +2652,7 @@ double radsToDegs ( double radians )
 **Форма вызова [`radsToDegs`](../geo.lm2#L2716):**
 
 ```lm2
-geo\h3\radsToDegs(input_radians)
+geo.h3\radsToDegs(input_radians)
 ```
 
 <a id="worked-capi_18a4a69943cea89d"></a>
@@ -2661,7 +2661,7 @@ geo\h3\radsToDegs(input_radians)
 Широта точки на карте задана в радианах. Переведём её в градусы для подписи.
 
 ```lm2
-double: latitude := 0.785398163397, degrees := geo\h3\radsToDegs(latitude)
+double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
 ```
 
 Получим примерно 45° северной широты.
@@ -2691,7 +2691,7 @@ int res0CellCount ( void )
 **Форма вызова [`res0CellCount`](../geo.lm2#L3456):**
 
 ```lm2
-geo\h3\res0CellCount()
+geo.h3\res0CellCount()
 ```
 
 **Реализация C:** [baseCells.c:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-922)
@@ -2722,7 +2722,7 @@ H3Error reverseDirectedEdge ( H3Index edge , H3Index * out )
 **Форма вызова [`reverseDirectedEdge`](../geo.lm2#L3013):**
 
 ```lm2
-geo\h3\reverseDirectedEdge(input_edge input_out)
+geo.h3\reverseDirectedEdge(input_edge input_out)
 ```
 
 **Реализация C:** [directedEdge.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-301)
@@ -2773,7 +2773,7 @@ int main(int argc, char *argv[]) {
 **Форма вызова [`stringToH3`](../geo.lm2#L3178):**
 
 ```lm2
-geo\h3\stringToH3(input_str input_out)
+geo.h3\stringToH3(input_str input_out)
 ```
 
 **Реализация C:** [h3Index.c:179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-179)
@@ -2827,7 +2827,7 @@ printf("Uncompacted:\n");
 **Форма вызова [`uncompactCells`](../geo.lm2#L3400):**
 
 ```lm2
-geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
+geo.h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
 ```
 
 **Реализация C:** [h3Index.c:779](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-779)
@@ -2880,7 +2880,7 @@ int err3 = uncompactCells(compacted, compactedCount, uncompacted,
 **Форма вызова [`uncompactCellsSize`](../geo.lm2#L3381):**
 
 ```lm2
-geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
+geo.h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
 ```
 
 **Реализация C:** [h3Index.c:806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-806)
@@ -2911,7 +2911,7 @@ H3Error vertexToLatLng ( H3Index vertex , LatLng * point )
 **Форма вызова [`vertexToLatLng`](../geo.lm2#L3071):**
 
 ```lm2
-geo\h3\vertexToLatLng(input_vertex input_point)
+geo.h3\vertexToLatLng(input_vertex input_point)
 ```
 
 **Реализация C:** [vertex.c:364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-364)

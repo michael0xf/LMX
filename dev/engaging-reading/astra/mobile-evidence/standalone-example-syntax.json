@@ -1,0 +1,4832 @@
+{
+  "scope": "Changed standalone documentation examples; syntax only.",
+  "programsExecuted": false,
+  "checks": [
+    {
+      "file": "docs/core_catalog/examples/cephes-bessel-radial-node.lm3",
+      "sha256": "97259e433852d3b30821808b58d666ed2b657a732fb5a8d2a6db19eb81c05a65",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-bessel-radial-node.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 73,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-binomial-inspection.lm3",
+      "sha256": "dc367563cd13d0912e10ded821a68fd6a1eda23f194c522e46fef46637ca702c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-binomial-inspection.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 68,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-calibration-polynomial.lm3",
+      "sha256": "4f356ea0ec0e44cf15e2bcc9a4ab5a9f8310d4ebbcb6edd6d44a373021d5e1f3",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-calibration-polynomial.lm3",
+            "status": "parsed",
+            "statements": 10,
+            "tokens": 57,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-gamma-factorial.lm3",
+      "sha256": "dd7f7a9dd346cdf4dae52975eab9bffe6cccac2f616132674ed333f5b8f21e30",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-gamma-factorial.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 60,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-normal-quantile.lm3",
+      "sha256": "385d3de5096671c51fbb86957293e2a42217da4e2f96e05ab84f60f90ae359cf",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-normal-quantile.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 66,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-normal-tolerance.lm3",
+      "sha256": "0fe7f64618b6badbfad9633ba8a075ae68a7362e461ee68bd157c93e78790ee8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-normal-tolerance.lm3",
+            "status": "parsed",
+            "statements": 11,
+            "tokens": 56,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-poisson-capacity.lm3",
+      "sha256": "31d42edaf629d704c1da05c9234540f2536994c88fdf1bf82252db56de9f84a8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-poisson-capacity.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 66,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cephes-small-relative-change.lm3",
+      "sha256": "1b93693aa9b8b2a0c169e1b3f66b2d65bc3ebfa1dd7c4e692818e96118c459ad",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cephes-small-relative-change.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 60,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cglm-bounded-progress.lm3",
+      "sha256": "02c0c745b30ef9faaf6854c2aa95d7fd65f12315cf406c1596f5e4c1923b38c5",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cglm-bounded-progress.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 95,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/cglm-smooth-motion.lm3",
+      "sha256": "6882be295bfbb0df342415ee36aa0d549a0724dc9028b949633da220c827769e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/cglm-smooth-motion.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 112,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_ezxml_roundtrip.lm3",
+      "sha256": "03b541868780bc23094c51e6573cbe5c850f4657da3e3a75ff5522cc7f07657e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_ezxml_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 34,
+            "tokens": 312,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_jansson_deep_copy.lm3",
+      "sha256": "a19c79c460aa8df6d165429dcfc0ba68c99043ef70797ef9be0e6d27325e0203",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_jansson_deep_copy.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 229,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_jansson_strict_decode.lm3",
+      "sha256": "10d9dcf6ff062274a87558c4ff39f674d14ca65142256527b3ae7e2b7cd7733d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_jansson_strict_decode.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 195,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_jsmn_incremental.lm3",
+      "sha256": "d1e2e833327cf5948969f447a812ed383791f14ee1aeb599c179ac2263b194cb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_jsmn_incremental.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 158,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_json_array_total.lm3",
+      "sha256": "ec956dd1a1e3db0d438e3fd468afc889d6a94b7f804bb48f2f93d5031fe5074d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_json_array_total.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 163,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_json_build_roundtrip.lm3",
+      "sha256": "c38902a14a18d279f905ce5c804dfbc4a9dc0cd8a65ec1e83da4aadf35eafea4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_json_build_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 186,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_json_patch.lm3",
+      "sha256": "b59c02166c736ca69d95b49ce3f660fc77d8c7c47783e7120de951a9ea4f1369",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_json_patch.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 180,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_mpack_binary.lm3",
+      "sha256": "9bf9a0f5947eb39144023721ed67ce8a3d1d83563811a2ac1c4391c391361367",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_mpack_binary.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 216,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_mpack_record.lm3",
+      "sha256": "f18941d8299898015931bf0e5e02c083d1284919f06dd20b0bd4ea82c83b7d20",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_mpack_record.lm3",
+            "status": "parsed",
+            "statements": 36,
+            "tokens": 316,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_path_extension.lm3",
+      "sha256": "f9afab534b14e793a6548d00d994b94ff8d4ac2617d6d43bc17190836a360f69",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_path_extension.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 157,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_path_normalize.lm3",
+      "sha256": "a0247eb35873fada8e5f51ef98582094e716d612bf8309154042ca8c102d519f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_path_normalize.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 114,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_path_relative.lm3",
+      "sha256": "02ec004915c3f902ce8aee0738212802bc6206356c0aaf3dc05f5eba75f9d6dd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_path_relative.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 182,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_regex_extract_price.lm3",
+      "sha256": "35c0431b48383d85b82a6d5ca09b4df991091bf98cfa4c64a4b3f4f58d0b8d66",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_regex_extract_price.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 115,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_regex_reuse_pattern.lm3",
+      "sha256": "031aa20c64425a00e1f44ea643e34a448f51b1b0a6ef4ef53eb15e3e585e9cd5",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_regex_reuse_pattern.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 156,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_sqlite_bound_total.lm3",
+      "sha256": "a9429c435d3751a074515a31a75d6d38ef31b5dedd549231f2ec734832423eab",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_sqlite_bound_total.lm3",
+            "status": "parsed",
+            "statements": 35,
+            "tokens": 424,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_sqlite_rollback.lm3",
+      "sha256": "4b35fb6488754bf3454dc1d5f6d7a2237888453811cad8deabe3738d4e8ced91",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_sqlite_rollback.lm3",
+            "status": "parsed",
+            "statements": 30,
+            "tokens": 325,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_sqlite_snapshot.lm3",
+      "sha256": "2cae78ccfb5a49415280d0ae2a9db6593a3a1843b121d01639e5fe42e4274e4f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_sqlite_snapshot.lm3",
+            "status": "parsed",
+            "statements": 34,
+            "tokens": 371,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_toml_array.lm3",
+      "sha256": "918bba8a4578e5f5ac25e2f2fb3ed87f61568bc1d583b439d982e15cd00c9e73",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_toml_array.lm3",
+            "status": "parsed",
+            "statements": 34,
+            "tokens": 244,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_toml_owned_string.lm3",
+      "sha256": "272b3d38bcb0930ccc751712e8042e4ecc1f5d8c3cdb2538b08826f98ed00125",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_toml_owned_string.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 205,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_toml_server.lm3",
+      "sha256": "94ac34ccc7acd447c8bcc27f19b2fed5fdf99b858fdc5a73118b01e6675532b3",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_toml_server.lm3",
+            "status": "parsed",
+            "statements": 31,
+            "tokens": 253,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_utf8_case.lm3",
+      "sha256": "e48d9ad24bce3031fcefd39e800f746bae5268436a6cb655d353e986455c8009",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_utf8_case.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 102,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_utf8_lengths.lm3",
+      "sha256": "7e33eff1867226221aa51be8765a6f318ac7c341207d323ca5180ed508f3cb04",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_utf8_lengths.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 90,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_utf8_walk.lm3",
+      "sha256": "e4ebfb8331ee44610a882dcbef30250c1188a463d2c6dd62fc9b41a5dbb6b68a",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_utf8_walk.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 114,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/data_yxml_stream.lm3",
+      "sha256": "2536c22ff2dd271f0e5dca4f93aeca027f6a22421550ea0172a8b009f67b1f89",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/data_yxml_stream.lm3",
+            "status": "parsed",
+            "statements": 42,
+            "tokens": 272,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/genann-independent-copy.lm3",
+      "sha256": "fec2e440caa104a41b025847c36e8783494230e3ca08ff6c68ad226dd60577ba",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/genann-independent-copy.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 197,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/genann-one-learning-step.lm3",
+      "sha256": "983131c2990c5021e41071161867fb44500ea2c137c2f386cfd53310bb4b6f31",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/genann-one-learning-step.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 188,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
+      "sha256": "8bdd344cc4a253e72d8fd9c3e097ff19ccd5de58103be87b5d9d8f2ebed594ed",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/geodesic-equator-roundtrip.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 136,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/geodesic-spherical-triangle.lm3",
+      "sha256": "167a2ad1b6f7b9767296acfb3b1c15c1d9d77a8a60e7085e545da49e93db40d7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/geodesic-spherical-triangle.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 161,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/http-chunked-response.lm3",
+      "sha256": "5a74300767548e0645311bfccd1e06ca5e34ffb1cd2fce98280874461ce8f8f1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/http-chunked-response.lm3",
+            "status": "parsed",
+            "statements": 29,
+            "tokens": 188,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/http-invalid-length.lm3",
+      "sha256": "afb47a7199181bcb26aa9a2741aa4612a18b0af31a3e65c578a4f61c2ebef87c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/http-invalid-length.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 195,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/http-request-in-pieces.lm3",
+      "sha256": "3c710a3ed409ce9ac3e70ede7414b1688e448a5d0e50b0f36f7e1ce873bf95d8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/http-request-in-pieces.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 184,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/kissfft-interleaved-channels.lm3",
+      "sha256": "c141fec94ab0fb8054fdc9cc136637525176a00429099bb2355fd283cc294b02",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/kissfft-interleaved-channels.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 261,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/kissfft-linear-convolution.lm3",
+      "sha256": "51b60cc330386b17221547caf49c51a1eb2774cc99ccd2e27b590c2b8a93a3bf",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/kissfft-linear-convolution.lm3",
+            "status": "parsed",
+            "statements": 39,
+            "tokens": 366,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/kissfft-real-tone.lm3",
+      "sha256": "ab969a98a654c193f1d79e2bdb7e9cc9f1024c624bd0c8047d1da435fe37d7f9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/kissfft-real-tone.lm3",
+            "status": "parsed",
+            "statements": 32,
+            "tokens": 246,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/linmath-quaternion-turn.lm3",
+      "sha256": "1a083fcc41719d891618ade465e8ac15d84cdbd3748850e5c6ca9064ddadb81b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/linmath-quaternion-turn.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 133,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/linmath-reflection.lm3",
+      "sha256": "3a809f3803f1945c2f1cd342ea93efc31797d7d13d7f92a14d07fed5701f958f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/linmath-reflection.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 117,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/linmath-transform-roundtrip.lm3",
+      "sha256": "16d84cdd265478f5d6c84efc6ff2e3c6c5eccb416b01a47b72ae2309c6f60e7f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/linmath-transform-roundtrip.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 182,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/linmath-triangle-normal.lm3",
+      "sha256": "f352d28f70436ad60c66ac3344c2608efb7c3320e0862111782e57a5d6dd37cb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/linmath-triangle-normal.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 190,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/linmath-unit-direction.lm3",
+      "sha256": "2cc2dfa70c3bb8f01b0441f616e516397368ad9b65efad112a52cd0da3f790c4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/linmath-unit-direction.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 182,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/lz4-block-roundtrip.lm3",
+      "sha256": "ff2f830bc7db2bc1f5e8288a16a7bb118ee6020aec86f0bea34f01b4e0825824",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/lz4-block-roundtrip.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 150,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/lz4-high-compression.lm3",
+      "sha256": "976b42ae6cf629ac5ddb3922af2096395d720d9e7e56f02abd4f1b92074e4cce",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/lz4-high-compression.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 204,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/miniz-memory-zip.lm3",
+      "sha256": "cd3c61edba46efe02208879e089073c5e5da78f7b6e52de31859ddbeb04c9408",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/miniz-memory-zip.lm3",
+            "status": "parsed",
+            "statements": 41,
+            "tokens": 279,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/miniz-raw-deflate.lm3",
+      "sha256": "35bede003bd8c809e6882a0a3684f0c6e12170732a5c027fdbdf221674e2b38f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/miniz-raw-deflate.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 133,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/monocypher-authenticated-message.lm3",
+      "sha256": "963d144dca2892d1d5076c9ce0f302c0158a83671705e4ba8ea400c06dbb78dd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/monocypher-authenticated-message.lm3",
+            "status": "parsed",
+            "statements": 37,
+            "tokens": 344,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/monocypher-blake2b-stream.lm3",
+      "sha256": "0216ddfac5f39d4057c640dd23952f96a56e8e489bbc3295580efd32727437c2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/monocypher-blake2b-stream.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 174,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/monocypher-shared-secret.lm3",
+      "sha256": "1e24c366ea8f096ff64841a58f757917650c70298bb52456c134ee4d43789e38",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/monocypher-shared-secret.lm3",
+            "status": "parsed",
+            "statements": 31,
+            "tokens": 296,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/monocypher-signed-message.lm3",
+      "sha256": "0607a872124a2f89f1ba2439cbc055c25468f6c4b02332cd8af7992efb25f913",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/monocypher-signed-message.lm3",
+            "status": "parsed",
+            "statements": 30,
+            "tokens": 236,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_bson_document.lm3",
+      "sha256": "65d6514cf2bc462f1aed075ed7e0026c9bac477f3c4ffb996b667a63e261b8bd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_bson_document.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 175,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_cgltf_transform.lm3",
+      "sha256": "9efc1a9c9d514862492f6ab73f60ff5dfed9a1c1b4d09b42bcd579f18189412e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_cgltf_transform.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 209,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_cmp_messagepack.lm3",
+      "sha256": "048f7d3842e06fa65b134bb08f94ccc52349dc9e52a0b6ba293620646b9d81b9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_cmp_messagepack.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 267,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_css_stylesheet.lm3",
+      "sha256": "032a4e5a5014fc0829e33c9405c57c112ccd425bddbfe1a61dd08d94976d7352",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_css_stylesheet.lm3",
+            "status": "parsed",
+            "statements": 33,
+            "tokens": 398,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_divsufsort_search.lm3",
+      "sha256": "454ca062e0e9adbc337ad25736a59fba1ab3178a93c2670896f30a62d9167347",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_divsufsort_search.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 261,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_dmtx_roundtrip.lm3",
+      "sha256": "00f885fb972455df8eb6f40b9b293ecae273f1cca159236815ff38f4c1db7956",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_dmtx_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 288,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_dom_unicode_string.lm3",
+      "sha256": "e42b056d8ababeaaed6006671c0252bd2cc977e67483fb02970ffafb7776645d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_dom_unicode_string.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 183,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_expat_events.lm3",
+      "sha256": "09704240ea88d5ad68916e2eeb3447d0f6c41fa7806c93796cbd328a89c786d2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_expat_events.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 199,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_fast_obj_triangle.lm3",
+      "sha256": "f91bf23d19568f2a435b1a64a9021f7e66e67d4616c89f27e0f3bbfe076cbb4e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_fast_obj_triangle.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 219,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_fatfs_memory_disk.lm3",
+      "sha256": "ec82686d47178ac6d100554f57f56314db79c14d2dc771f22208fc66521e61ce",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_fatfs_memory_disk.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 363,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_flashdb_key.lm3",
+      "sha256": "bb84b21f3bee5fc11f37ad713674a92ee8fcf06581e5426e7fcf9c20ffb1ce17",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_flashdb_key.lm3",
+            "status": "parsed",
+            "statements": 36,
+            "tokens": 397,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_gumbo_html.lm3",
+      "sha256": "6933b5717df2ac4dcc30def3e7310b5bba93cf2eed7bc6641b9e08bf685bfed1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_gumbo_html.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 269,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_hdf5_dataset.lm3",
+      "sha256": "e072712aa4c1e74e8963bbe461559c470c7f05256b970dd99d847d8da461a30e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_hdf5_dataset.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 403,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_heatshrink_roundtrip.lm3",
+      "sha256": "243b8e3832baba8e4a46b00771eaf30be9ef2db6d3a3e827233b5549046263f9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_heatshrink_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 42,
+            "tokens": 366,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_hiredis_resp.lm3",
+      "sha256": "ee69d1f95debcab63a5d08e2db0bdb7a10bba7f7542ee0eb47d9c3bae3f39406",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_hiredis_resp.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 258,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_hubbub_chunks.lm3",
+      "sha256": "89515a7241d27f743243d80fd96a42b84fc61677c13d7f0ce1669dc98f6061d4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_hubbub_chunks.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 257,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_ini_settings.lm3",
+      "sha256": "29fb83835b3e472d8f9dc6f882e7a5bb9f6810f76cdda4fc8dd824badc112efa",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_ini_settings.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 123,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_klib_string.lm3",
+      "sha256": "ad2c3a6fd4ac2671f1d866bd686d8017dcefe49e926af295bc2f88c25b58f264",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_klib_string.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 132,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_kuba_zip_entry.lm3",
+      "sha256": "79c88771e2a9080920d5e6b84317dd99e5ced9208fa8094a1ebcf080f331ac6c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_kuba_zip_entry.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 207,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_libpq_conninfo.lm3",
+      "sha256": "7f2b904af50a40c721da457507b88e6dd2fe1374c5462060133fc52b9f78759c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_libpq_conninfo.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 202,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_libxml_attribute.lm3",
+      "sha256": "3e94d96678488221753d5f846bfb6e5addf2b803ad48cf7f8464450f0474b03e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_libxml_attribute.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 211,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_littlefs_remount.lm3",
+      "sha256": "20293c9c127da07dc51a336dd24967ea65d2ca80fc82f6ea0de29086a710648c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_littlefs_remount.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 269,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_lzma_delta.lm3",
+      "sha256": "3c20a1e6a9aa9829f468de241d9d5be09a404d73948971df6ac4db47a43a7d78",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_lzma_delta.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 164,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_matio_matrix.lm3",
+      "sha256": "e0225331f8a830ee576fbf99f502266dfea495815feec69dfd8c3c330b62ea85",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_matio_matrix.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 304,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_md4c_html.lm3",
+      "sha256": "2adbb9871b4199d127f748b886ca8d58e6ee52c90fa2d3845bb12f576d429442",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_md4c_html.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 125,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_minizip_entry.lm3",
+      "sha256": "2fa364a6daeea374c43be8c80563e51745f72a28ee78d573d075094d009ee22c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_minizip_entry.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 291,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_nanopb_varint.lm3",
+      "sha256": "f02b742b22b860399d9030f5d914b44c8a911e8f27da777e512619054ca7e8e2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_nanopb_varint.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 223,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_netcdf_values.lm3",
+      "sha256": "c865a143b9e61e347326db85bb39eca0fb4fa7a966c1894415097ae484497be6",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_netcdf_values.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 319,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_nsbmp_pixel.lm3",
+      "sha256": "bd0e0e18fe55077372ed3b3fc25a5fa00280657f7785a5de110f6d4632f71a48",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_nsbmp_pixel.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 171,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_nsgif_frame.lm3",
+      "sha256": "28782cbf6a5339e972a218e584f6f05af33f723e0ec75bac7cce5c2bb591b319",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_nsgif_frame.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 211,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_parserutils_utf8.lm3",
+      "sha256": "1bbb9035041fc4b4eea0e18c6c53ff8b50df67be7b4281a64bd451e47c434e5f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_parserutils_utf8.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 196,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_pcre2_capture.lm3",
+      "sha256": "248459cb2e5448a97d0b10e1aadd2b617fe623bcf6fab3e17ebc4de7ae29ea22",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_pcre2_capture.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 234,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_pdfgen_page.lm3",
+      "sha256": "96abf0726650181a3df3bfd583a474f647955bebcfed2c19bb0b8d04d5917a6d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_pdfgen_page.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 251,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_pdfio_metadata.lm3",
+      "sha256": "0fcd63b470c1ee28da0e5fd971978683c62ca7c7c003e9e52b736bdf1674b2f9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_pdfio_metadata.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 236,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_pnetcdf_collective.lm3",
+      "sha256": "ff5028577cc44954adc9a7a42df60b8f2818de9a3ae186250db97767a913f348",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_pnetcdf_collective.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 375,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_qcbor_array.lm3",
+      "sha256": "044fce2053b8949cf82acb91493ad80afbf3d0e72cf198d43a4642a8bfec72cd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_qcbor_array.lm3",
+            "status": "parsed",
+            "statements": 31,
+            "tokens": 253,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_ryu_decimal.lm3",
+      "sha256": "536f2b781a3ea03fde020b0d652f4c3e65612ef4a40370a54a27b97add84ba75",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_ryu_decimal.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 131,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_spiffs_remount.lm3",
+      "sha256": "938ed42f898dced6a8e0e1334dc46b6bf73133c24aba6d3120227dd6ab058cc4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_spiffs_remount.lm3",
+            "status": "parsed",
+            "statements": 44,
+            "tokens": 470,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_sqlite_vec_distance.lm3",
+      "sha256": "94c6846ebf5193068acb7801beff833a62c0143674388c3f0515c4d3833601b4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_sqlite_vec_distance.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 188,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_stc_string_view.lm3",
+      "sha256": "38225067d052633cbe59906fe84cfc601990e0458993fedc08fcf86e0c98d1ac",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_stc_string_view.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 120,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_svgtiny_rectangle.lm3",
+      "sha256": "66e4de701283ac39034e8478c63b85c5fcfc371fb250e6e8bf258ac777832020",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_svgtiny_rectangle.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 177,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_tiff_scanline.lm3",
+      "sha256": "5ee09da982f2797f8ba48bb05ebc448014bb7f92fbf333b7ecdf4cd52d3668da",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_tiff_scanline.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 182,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_tinycbor_array.lm3",
+      "sha256": "3a4db0d86c4207425589056e779a38097fe12cb4eb2cc1bdc8ba9c4591049f77",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_tinycbor_array.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 377,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_unibreak_graphemes.lm3",
+      "sha256": "569ed2485806b3b21f050706f2f8fba3deed3290230055753efa600392c69724",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_unibreak_graphemes.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 123,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_wapcaplet_intern.lm3",
+      "sha256": "8cea372fe0d8b270f5e98b1c9663fbec4832571bc25d1ed5be1ac6ea632b6913",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_wapcaplet_intern.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 145,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_xls_cells.lm3",
+      "sha256": "bdb05d3220588b24042a80fd69c92e2cbb4d900bb9104e783690b2869b91f803",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_xls_cells.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 227,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_xlsxio_cells.lm3",
+      "sha256": "d50bd3123fbdfdb11b2ca41b0edae5e3959d5d10326841539cb6b3fbcecd08c4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_xlsxio_cells.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 215,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_data_yaml_sequence.lm3",
+      "sha256": "a739655d6b17f083bccf9acdf8d1e6d144bafb4f28f81f9338bd7135b04d2372",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_data_yaml_sequence.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 294,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.lm3",
+      "sha256": "224a21810f90c40825a189d8b25f5b1db3336f66671a0e6a6ebe9523e67eb9a8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_attribute_table_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 137,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+      "sha256": "bf0f9c9b2bfa9273da54e87a53b647828ec2cc66b4afdc67026202750535e59b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_bounded_heater_control.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 107,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_calendar_julian_day.lm3",
+      "sha256": "1a6f242a50d18463df3f3252e9f78c2f45eac9f98e05e6b3042a75a8f50504b7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_calendar_julian_day.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 99,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_cell_parent_aggregation.lm3",
+      "sha256": "6f1905cc36dc1f55c9fac5b91dc53c75a0318c10187b6325100d9f16f43b6fae",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_cell_parent_aggregation.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 140,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_decimal_invoice.lm3",
+      "sha256": "acea4da815dd7bc9ea2bec7562a8cd8f31378fb9bc5cf6bdb9affc6177c11f66",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_decimal_invoice.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 129,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_exact_fraction_sum.lm3",
+      "sha256": "f38dc4ef8cd6b69bd47dc828862e4d703bf67ab27dba4e4d31f0922f930af487",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_exact_fraction_sum.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 188,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_exponential_decay.lm3",
+      "sha256": "a1b257345ddb3dc5c66dc40bd85fb8e4bf4123e1033e87b8e8a3e79e61e8d2b6",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_exponential_decay.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 203,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_extended_precision_increment.lm3",
+      "sha256": "8220659379bb84a335b4c4d39d2e5c79fb24ea39a81cd39928c6596cc68fd385",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_extended_precision_increment.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 253,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_fit_calibration_line.lm3",
+      "sha256": "4a09248120f33026ecdcd1f4874db3e3457943c2967889a2063126286ca80bea",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_fit_calibration_line.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 135,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_fixed_matrix_scale.lm3",
+      "sha256": "c9661850addb627381f382dc50bfd4146804f3b883e8cf20f1a2119bec82828c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_fixed_matrix_scale.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 231,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_fixed_point_distance.lm3",
+      "sha256": "ff3c2855cb8e0fde70cfc078592b979e53fcc9ed5b73b9c00057e8d13fb04d10",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_fixed_point_distance.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 86,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_gaussian_quadrature.lm3",
+      "sha256": "c53b1f49cd60b652d01066560cbf17e108d1e66919863c57330da4fdc29bfd79",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_gaussian_quadrature.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 129,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_gps_position.lm3",
+      "sha256": "8a0d421687b0054f08ac77702fb7c8e2af881d8daa59cfdf06c8128e3417e640",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_gps_position.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 132,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_haar_reconstruction.lm3",
+      "sha256": "a163e60bae2a2946bcde89d469c58b844a308a527f5c06a02d4fa1fe83aa83d7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_haar_reconstruction.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 159,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_half_precision_storage.lm3",
+      "sha256": "402b733b90de92a72b6c3be6024b8fce9cf5346f2b109b55b8205e032265495f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_half_precision_storage.lm3",
+            "status": "parsed",
+            "statements": 11,
+            "tokens": 56,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_hundred_bit_integer.lm3",
+      "sha256": "b2da8c237e3826a595135212ebae5738866e1463ee344a2777f129c34af6df7d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_hundred_bit_integer.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 123,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3",
+      "sha256": "c1c6fc461cc3954353bc0230c793f3faa1f85af8834889d6149dc6a52e3cb779",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_ieee_addition_flags.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 159,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_infinite_decay_integral.lm3",
+      "sha256": "6d235438eb18cb5b154c5b297dac69ce5390a25b271a01b05afed22c5dd3c8ae",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_infinite_decay_integral.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 82,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_linear_neuron.lm3",
+      "sha256": "490df7d9cdf6ce0ab609a3fe16300ae36c3ec3f57239bfd8f130193b43038ec2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_linear_neuron.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 141,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_linear_spline_point.lm3",
+      "sha256": "854eb0a8bf9fa259f64fab26369c111884ee00c5c4ab98fb0479456dd9d40b07",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_linear_spline_point.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 189,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_mean_token_vector.lm3",
+      "sha256": "d2cf9e1b6feddc53b11658bc9db90860fa4fd877508a6ae01e20b370fed18c47",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_mean_token_vector.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 183,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_mint_matrix_product.lm3",
+      "sha256": "3999eb775c3203221824828f5f3a6ee838b735e08613bc9ba2d1f4403ac62a41",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_mint_matrix_product.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 209,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_nonlinear_square_root.lm3",
+      "sha256": "f1385770cb35666f71febbca5871b60e7677b81be935b805f7c44e63ba6e159e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_nonlinear_square_root.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 112,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.lm3",
+      "sha256": "6a0ca377d9c1d33a1594a43171f1917343cf9b5fe40d676026dfbde9ed61d402",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_pcm_message_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 46,
+            "tokens": 354,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_point_segment_clearance.lm3",
+      "sha256": "3dc973f961e63a8f216205e4edcfd0e5e55d3fde64162815407166b8c4553b2d",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_point_segment_clearance.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 137,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_quadratic_minimum.lm3",
+      "sha256": "ea25c84c0ea4d96dce9455359b9ee2ba92c66c5273e1dde00aece28286c6b329",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_quadratic_minimum.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 152,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_quantized_dense_relu.lm3",
+      "sha256": "721c33b4afaf9e08de1089879d8b00415b0c445241f6de216ed28d4e1bf1aa8a",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_quantized_dense_relu.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 137,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_quaternion_heading.lm3",
+      "sha256": "77776c610cd09c2d5b9065cacf0e1521e8269389a2181a3b5956efa63df44a98",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_quaternion_heading.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 114,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_real_fft_roundtrip.lm3",
+      "sha256": "8583b04935758d04269125c196a55dfb878b7bb7bf3dd65f0d8bd96ac28e143e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_real_fft_roundtrip.lm3",
+            "status": "parsed",
+            "statements": 32,
+            "tokens": 249,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_rectangle_search.lm3",
+      "sha256": "35009e819fbc186e5610b65463378945f3629aedfb19006b1a50f4031fba5199",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_rectangle_search.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 204,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_relu_tensor.lm3",
+      "sha256": "b177a99b3915cb74ae40a74f326870e8abbe8ecbbc62d6ce7512d5e3889b8f25",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_relu_tensor.lm3",
+            "status": "parsed",
+            "statements": 42,
+            "tokens": 345,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_repeatable_uniform.lm3",
+      "sha256": "2456b51924ceb2be00fd92013b3a4bf94fee2d5b98f8c2c5e7c5dca7fa331b14",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_repeatable_uniform.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 106,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_retain_tiny_increment.lm3",
+      "sha256": "e04296b02b6bd69650fc663f1a1fe16cbfcca5532078a7fd63a1dd04bfe8888b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_retain_tiny_increment.lm3",
+            "status": "invalid",
+            "statements": 24,
+            "tokens": 245,
+            "errors": [
+              {
+                "phase": "expression",
+                "message": "a prefix operator must adjoin its operand",
+                "line": 18,
+                "column": 25
+              }
+            ],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "rejected"
+      },
+      "baseline": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "build/lmx_dev/mobile-syntax-baseline/docs/core_catalog/examples/more_science_retain_tiny_increment.lm3",
+            "status": "invalid",
+            "statements": 24,
+            "tokens": 283,
+            "errors": [
+              {
+                "phase": "expression",
+                "message": "a prefix operator must adjoin its operand",
+                "line": 18,
+                "column": 25
+              }
+            ],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "rejected"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_round_money_to_cents.lm3",
+      "sha256": "261d611997c61f247bc96c0ef1188e830c9a8186f4ebee75f546afb25792558c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_round_money_to_cents.lm3",
+            "status": "parsed",
+            "statements": 30,
+            "tokens": 222,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_satellite_epoch_state.lm3",
+      "sha256": "ed6914cce9da381f1e1d2e5e57c5a535c42803026a646487097914f96c310252",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_satellite_epoch_state.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 190,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_scalar_measurement_update.lm3",
+      "sha256": "ef2cde32017765161fd4bb4e0d404f70901bf8f595cb91e83ffdf7943aa669ce",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_scalar_measurement_update.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 235,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_sobol_square_samples.lm3",
+      "sha256": "40e2b7632d7e0a5380f8b7fd70a052a8fec60cf1bc33673201cca935cea5a48c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_sobol_square_samples.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 118,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_square_energy_integral.lm3",
+      "sha256": "a4195569c44db4430bdb48fa7e38d24bb7e36b7bb9c9f07fbc471853767e22ca",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_square_energy_integral.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 160,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_square_gradient.lm3",
+      "sha256": "ea7f8fd56769a3b74052bfeeee1c78cb55513273c29f07bfc5e1a62bb895cccd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_square_gradient.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 166,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_square_triangulation.lm3",
+      "sha256": "fc2e86fb0470a8142ce64d20187780a7d5def3931a145eb3ffa84fb3a30a8dcc",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_square_triangulation.lm3",
+            "status": "parsed",
+            "statements": 34,
+            "tokens": 335,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_three_tap_smoothing.lm3",
+      "sha256": "e0f5fb5a9552872bb5b3ba16f31466deae2db571201ec995c7ae756fdc93d650",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_three_tap_smoothing.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 123,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_two_stage_sigmoid.lm3",
+      "sha256": "32c5742dc868cc4a5b3107cb858b19c9462cea7553c5f6f98ac51d072e58bc55",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_two_stage_sigmoid.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 193,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_science_utensil_matrix_product.lm3",
+      "sha256": "d44b2a9d7ffb06be5cb880268592ed4af3ba9b5bf9ddae2fc750c2394d0e77cf",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_science_utensil_matrix_product.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 225,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_apr_hash_pool.lm3",
+      "sha256": "3c09a9d01c965d64a10de7c0b106716ab32a56b6051f26e54bc521fc14948476",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_apr_hash_pool.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 223,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_apu_uri_components.lm3",
+      "sha256": "e99417470b729a83739efd3d867079bbff496458ded9ed7f2e13116ecf7c2057",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_apu_uri_components.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 205,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_aseprite_pixel.lm3",
+      "sha256": "bccb4a8dcacd52c51d5e29910cd17537ab08a76cfb442430094366d4c6f88cc7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_aseprite_pixel.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 187,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_audio_buffer_loop.lm3",
+      "sha256": "bdf3f26f977ab23ca9d99b9d753937e5f6735b65723707733e2cf626ba44e9e1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_audio_buffer_loop.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 188,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_canard_frame.lm3",
+      "sha256": "c9954f702d51fb7f004731b5ccc4cf8a3261b1a1f5e8fdff5a0152dfbf070a24",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_canard_frame.lm3",
+            "status": "parsed",
+            "statements": 40,
+            "tokens": 331,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_cares_dns_packet.lm3",
+      "sha256": "139e173dfa0591ba2a36964ecb4d8abd0756d3e8a6f049a6fdf666434dd580fc",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_cares_dns_packet.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 318,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_circle_contact.lm3",
+      "sha256": "5878684fa7bac4074c9170c80ca17a9c435c412e731e623e278032768bdf9d4b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_circle_contact.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 179,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_curl_url_parts.lm3",
+      "sha256": "41f1893bc79147bd8af9a86cc3947eeed529da3b318843051c60aff9e0ab2a5c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_curl_url_parts.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 242,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_cute_endpoint.lm3",
+      "sha256": "e0ad705dcb133b4c8070de13e6fc9f69ef7166106604373062cb4615033fe23e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_cute_endpoint.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 147,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_cute_png_alpha.lm3",
+      "sha256": "a169ae2eec37749a1e3f199428ff1d49b5db51504d2da85a440f6f9603722ca0",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_cute_png_alpha.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 238,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_cute_semaphore.lm3",
+      "sha256": "7d6f7d1bf44c6aaf32ac03670c38d9e4c9ffe4fe00137612c053931c20c86d40",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_cute_semaphore.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 134,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_cute_sound_wav.lm3",
+      "sha256": "214c42455e05116b69001cd48ec80b382afe82bf13a4602623a55bc8128c5a82",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_cute_sound_wav.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 154,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_dyad_listener_lifetime.lm3",
+      "sha256": "08994e7dd9a8cb2b86f8c27ec69e25ecc79ed4affbe9caaf345f56d185e3761e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_dyad_listener_lifetime.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 159,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_ea_overlap_move.lm3",
+      "sha256": "fd7062d8045c2bf1953dc97baf1370bfe114c4841be3329fe323b5a821206105",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_ea_overlap_move.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 132,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_enet_packet_resize.lm3",
+      "sha256": "b73f85db2026525ff91403ade5ca75f434072f7e4cf80ddac47baad98a9b5b95",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_enet_packet_resize.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 171,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_event_split_lines.lm3",
+      "sha256": "da827176f41f00aafc04c81b652a802bfac68ded2fc473eb0e36274cb7c9f9c1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_event_split_lines.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 223,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_executable_directory.lm3",
+      "sha256": "23bd3a3afabe156de041429cf50c480c3e613178003e03e8e93f67df835bc6c2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_executable_directory.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 161,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_flac_samples.lm3",
+      "sha256": "96f1b8482f75ffa6a817c78c0a8a292ff5ec5868db261f3ef83fe3e567ad6788",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_flac_samples.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 155,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_gb_string_growth.lm3",
+      "sha256": "7f33cba93840ba207ef5c8267a2d201670834b12c7b27a0411162931cbc547c7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_gb_string_growth.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 97,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_gif_single_frame.lm3",
+      "sha256": "1faa3e30bb1072a797d1410004f2ca14f7bda119dea66cb15462d394c8d1d36f",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_gif_single_frame.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 227,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_h264_golomb.lm3",
+      "sha256": "a57ad42b10676ebb46f8f66219e86a3c3b15696aeb0c094d5611426123b0f3cb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_h264_golomb.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 150,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_h264_key_frame.lm3",
+      "sha256": "ff45caae15426cd9cd515b47d5a6119f5908eb48bcebb7d034d66c58fa9f4a58",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_h264_key_frame.lm3",
+            "status": "parsed",
+            "statements": 63,
+            "tokens": 472,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_isocline_utf8_positions.lm3",
+      "sha256": "37bbf65d542951578dcc71e852bebc0a1089a6d1af979f9325256688241b50be",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_isocline_utf8_positions.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 190,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_jo_gif_file.lm3",
+      "sha256": "d88db659cf1bc6cc4eb0021ee9881d64a25a02fe594e97c1dae5d4060c7e9163",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_jo_gif_file.lm3",
+            "status": "parsed",
+            "statements": 31,
+            "tokens": 272,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_jpeg_blocks.lm3",
+      "sha256": "9bafb0c9a9b852bb07d05ebe6f29386c2c4cee9687410f9230f015b9d810f880",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_jpeg_blocks.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 132,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_jpeg_gray.lm3",
+      "sha256": "2c78acb7e01b33c2f03376d5c16293528b7b8852b09dc668565d0ab5a22d8056",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_jpeg_gray.lm3",
+            "status": "parsed",
+            "statements": 20,
+            "tokens": 149,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_lwip_ipv4_text.lm3",
+      "sha256": "5837f0870d42f53efc3fa806102fd0c2b590ce1b98f0e239eb1e7ed9e02c8678",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_lwip_ipv4_text.lm3",
+            "status": "parsed",
+            "statements": 15,
+            "tokens": 150,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mbedtls_base64.lm3",
+      "sha256": "a95f58248d33e2a8557dc742486b6841c50ac6be7fc40a5b51bbe414562458b2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mbedtls_base64.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 232,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mdns_name.lm3",
+      "sha256": "ea95b7f59e6df2d61ca6be9ecb14e09a9764cf1cc8c24b205341b57172ba6bdb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mdns_name.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 166,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_microui_input.lm3",
+      "sha256": "e0bf0dff07d74b9294875a159612042344fbd1f9aaa648133558fde4a9d79031",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_microui_input.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 141,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_midi_note_duration.lm3",
+      "sha256": "9e81f28ffe9bbdbc8f55fce1815c62d49424c4512f3522f7387677efe2267ae2",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_midi_note_duration.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 230,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_modbus_crc.lm3",
+      "sha256": "a01322543f30aefcfaee7859074435217da2a9f58a16736c4ab97be80243abc4",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_modbus_crc.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 87,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mp1_silent_frame.lm3",
+      "sha256": "09ceaecbfdc8ca00ba53e24abd17f6be2135cdb0bd7882438abcac1d228148ba",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mp1_silent_frame.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 147,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.lm3",
+      "sha256": "d3a91c030619ac548cc2fdcb85df9cca5473eb2a19a6aa59a89d4397ae1208af",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mp3_pcm_quantize.lm3",
+            "status": "parsed",
+            "statements": 12,
+            "tokens": 107,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mp3_silent_frame.lm3",
+      "sha256": "f3f574ddf255230e3eb8e68bae0cee487440c88fd4080a03c024205321b3a455",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mp3_silent_frame.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 161,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mpeg_gray_clip.lm3",
+      "sha256": "41c383fb1884325c29523ed097a6cc91e80cf46479bbe4bb832413011d9ad7c1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mpeg_gray_clip.lm3",
+            "status": "parsed",
+            "statements": 43,
+            "tokens": 326,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_mqtt_topic_filter.lm3",
+      "sha256": "47c1b13204ca2071eb118ea125058be9c3fb3094294ca255aa4dac1a5b244ac1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_mqtt_topic_filter.lm3",
+            "status": "parsed",
+            "statements": 13,
+            "tokens": 137,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_msf_gif_memory.lm3",
+      "sha256": "f83c2ba96497505f964d33786251ce67dbc23c1d0e8f024c536732a915999061",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_msf_gif_memory.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 232,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_nuklear_utf8_edit.lm3",
+      "sha256": "c54f6f204383e4205605a8e66cea4b8cb680c0e0fdcf7a8b58d3499ed7831aee",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_nuklear_utf8_edit.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 147,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_olive_clipped_rect.lm3",
+      "sha256": "6bbb295b713ea1b448f8422a75a3bacfe6f7f034c255ae953ac9541830ec7490",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_olive_clipped_rect.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 125,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+      "sha256": "fdde68f9ff33f1099435edfdeb523df4cfcd842af4f4330910fafbc188c8ecb5",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_plmpeg_yuv_rgb.lm3",
+            "status": "parsed",
+            "statements": 36,
+            "tokens": 218,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_qoi_pixels.lm3",
+      "sha256": "3fb4bf03460ea7ba19014adcb9e04d54fde959af2540915fe2837047b981b4fb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_qoi_pixels.lm3",
+            "status": "parsed",
+            "statements": 22,
+            "tokens": 177,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_quirc_read_code.lm3",
+      "sha256": "e428971090718acffb21fbfc22e93b29bf771135e43e53adafefc056c4844d17",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_quirc_read_code.lm3",
+            "status": "parsed",
+            "statements": 46,
+            "tokens": 392,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_reed_solomon_repair.lm3",
+      "sha256": "62679972278ba30f603b5984951d6d7df2e1b50e99748841f12916135754e2f1",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_reed_solomon_repair.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 197,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_sdl_rect_intersection.lm3",
+      "sha256": "98c9de59d45ba161783d9bd9cafb9864961448449c9b304202d10f6681804921",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_sdl_rect_intersection.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 152,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_sljit_sum.lm3",
+      "sha256": "b3bfa9ee3eee43ee9012d50d3a2ec9e69d16df67b19304d45cbdc7e787016cc9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_sljit_sum.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 220,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_sodium_authentication.lm3",
+      "sha256": "57b80f0a8800090bc787d4478f9caacab53623529b46634c36548fcc11dbde91",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_sodium_authentication.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 227,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_sokol_arguments.lm3",
+      "sha256": "278b11557d875bd8d6bcadd9d2f60057cd98430248ef6fa6ab294e494f8c18f9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_sokol_arguments.lm3",
+            "status": "parsed",
+            "statements": 24,
+            "tokens": 191,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_spng_decode.lm3",
+      "sha256": "90c8e41bbc54549ebb4836d7027eeeb5ab9e0d033420fe332e65b06b3a8ee408",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_spng_decode.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 179,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_spritebatch_reuse.lm3",
+      "sha256": "a40da42762e0932b307576b0def72737e056657478b02dc07055cf82d43a36c6",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_spritebatch_reuse.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 192,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_ssh_known_host.lm3",
+      "sha256": "4209459dbf668686d555218ac36bfb5f4832344f89d76e1d9ab9a899afca06d7",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_ssh_known_host.lm3",
+            "status": "parsed",
+            "statements": 23,
+            "tokens": 256,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tar_member.lm3",
+      "sha256": "619b6d68df6c5a5d2392b81bf5e10776656f2d067a17ed94192d1b9cb9f148a6",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tar_member.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 287,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_terminal_cursor.lm3",
+      "sha256": "2446030bafff67656a87c5e7cda323baaa4e5c7a2437445aa57c6243c498288b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_terminal_cursor.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 223,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_thread_local_slot.lm3",
+      "sha256": "491f1a50ac54c4e22075dc92e7b5e2cdbb5e285103ef0dc624eb02ccb965b3b5",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_thread_local_slot.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 164,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tiled_map.lm3",
+      "sha256": "7877f521658978947d375dbc8f68ddf411bd1a2d2860df79a4eeee9c5003eefc",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tiled_map.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 147,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tinydir_file.lm3",
+      "sha256": "288dc15d93bf75e5136940b6a17261cd1720d5a1d9a62d9e4cdf5fa0d95cd067",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tinydir_file.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 151,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tinyfd_console_settings.lm3",
+      "sha256": "848e0b6e1eca78924823a7507ddd390af2119f3dedeb81bc23b257f3eb13bd5c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tinyfd_console_settings.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 108,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tlsf_resize.lm3",
+      "sha256": "12d647b030d5ab3d0b433d9ad02085a4e6c6129cdad33e05c4f70f7c8ee8306e",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tlsf_resize.lm3",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 177,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_tpng_rgba.lm3",
+      "sha256": "fc0a1be67321860f17c68485078100cb89579d135fb748757d798e398c4b35d5",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_tpng_rgba.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 117,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_wav_memory.lm3",
+      "sha256": "b879bda7c7061b8002445824ed191a4a9cdf4a6351eacef63a3d88e906ce0177",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_wav_memory.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 257,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+      "sha256": "8fe9a697c43e4dcbf575cf93d61c67ea5a296c265d0af538c92b09485d4f57a8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_webm_signature.lm3",
+            "status": "parsed",
+            "statements": 11,
+            "tokens": 95,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/more_systems_webp_lossless.lm3",
+      "sha256": "c7e36df57386a8b37081caac3e656311e7b6ebfc92823a7e50273ee892515b08",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/more_systems_webp_lossless.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 142,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/pcg-repeatable-sequence.lm3",
+      "sha256": "68e52fa6fcd51a7ed654838b1aabfdb2d85b8ac8717fb22c88e65f6286792e43",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/pcg-repeatable-sequence.lm3",
+            "status": "parsed",
+            "statements": 18,
+            "tokens": 109,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/pcg-six-sided-die.lm3",
+      "sha256": "520f6f0d0fea41274a5e635c1e02d3870f9248db5069705ce1bac097f97c276c",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/pcg-six-sided-die.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 107,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/png-gray-to-rgba.lm3",
+      "sha256": "4eb577c955584870e1f48222e80fef9de41d7d2aea03e9f7008da732ac67c5e9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/png-gray-to-rgba.lm3",
+            "status": "parsed",
+            "statements": 41,
+            "tokens": 269,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/png-rgba-roundtrip.lm3",
+      "sha256": "b7844cff9c09fc0902f9c0db7de60eab14584375e583c1fcda299398ea5ee1ae",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/png-rgba-roundtrip.lm3",
+            "status": "parsed",
+            "statements": 28,
+            "tokens": 170,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/qr-binary-capacity.lm3",
+      "sha256": "09942cb2762d74b41df68da2bc05874354804778b8d0318c5c2056836a68db54",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/qr-binary-capacity.lm3",
+            "status": "parsed",
+            "statements": 26,
+            "tokens": 215,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/qr-text-grid.lm3",
+      "sha256": "4e0f864be38e924157fa26a6cf7ef2d18e06184f1240e24db9b03f0a8e93f210",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/qr-text-grid.lm3",
+            "status": "parsed",
+            "statements": 29,
+            "tokens": 217,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/stb-pack-atlas.lm3",
+      "sha256": "2805a12c5dbcd083e078b95e4ae00372dcebadfcea122e9a528c7c92c4c645bc",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/stb-pack-atlas.lm3",
+            "status": "parsed",
+            "statements": 33,
+            "tokens": 295,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/xxhash-binary-length.lm3",
+      "sha256": "67051a30eb4fbf281686899c79c80744f16945b6264ec9c9d8ac66638bff7606",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/xxhash-binary-length.lm3",
+            "status": "parsed",
+            "statements": 16,
+            "tokens": 105,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/xxhash-canonical-128.lm3",
+      "sha256": "10bce6a4551d434f8e202c0be145e83aa1b3a3d22d6d0fee33989a7b94044791",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/xxhash-canonical-128.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 128,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/xxhash-stream-snapshot.lm3",
+      "sha256": "09ca629cbb658daab0e3c5ca51765d3f9d23d00ebe9b7823508e52c280ee867b",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/xxhash-stream-snapshot.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 161,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/zlib-combine-checksums.lm3",
+      "sha256": "63393e18869c383e36531404c9cf002e296213bc7f0cd0ea836af5f2d03d69fe",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/zlib-combine-checksums.lm3",
+            "status": "parsed",
+            "statements": 19,
+            "tokens": 132,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/zlib-incremental-adler.lm3",
+      "sha256": "a04fe5139d0dd7e975c95e81a36167a2dca893def0938b1b44802bb0f2bff8e8",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/zlib-incremental-adler.lm3",
+            "status": "parsed",
+            "statements": 17,
+            "tokens": 141,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/zlib-message-roundtrip.lm3",
+      "sha256": "4a8db514cec16954fb018f2796dc279826f07abd9cd80d0261047e8534cfe974",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/zlib-message-roundtrip.lm3",
+            "status": "parsed",
+            "statements": 25,
+            "tokens": 196,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/zstd-frame-size.lm3",
+      "sha256": "a0015988b55df2cf1ce1f01bd34952c5ebdf0f310d2a650f6fc9c54c1de7b060",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/zstd-frame-size.lm3",
+            "status": "parsed",
+            "statements": 27,
+            "tokens": 187,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/examples/zstd-reuse-context.lm3",
+      "sha256": "76c4c3c88809b788f9be9c540d365ce50cf8d9214982809c2843b9bea76c63cb",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/examples/zstd-reuse-context.lm3",
+            "status": "parsed",
+            "statements": 38,
+            "tokens": 217,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/signatures/examples/callback_cells.lm2",
+      "sha256": "ab2f24f576386653979a6a28f8f55817811d7e51f453aef271b942ef00459ffd",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/signatures/examples/callback_cells.lm2",
+            "status": "parsed",
+            "statements": 6,
+            "tokens": 54,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/core_catalog/signatures/examples/usage.lm2",
+      "sha256": "836419ecea1ab129642845224fd8b779d8ade46c2807578bab00e3282ec431fa",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/core_catalog/signatures/examples/usage.lm2",
+            "status": "parsed",
+            "statements": 21,
+            "tokens": 152,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    },
+    {
+      "file": "docs/spec/examples/sequences/map_many.lm3",
+      "sha256": "2268f674938a9c969b963b0de764fc73066f0b4f4d6eb6c23f317bffe7585ef9",
+      "result": {
+        "parser": "lmx-dev/js-parser",
+        "profile": "repair-2026-12-14",
+        "scope": "source structure and supported expression spelling; no name/type/runtime admission",
+        "results": [
+          {
+            "source": "docs/spec/examples/sequences/map_many.lm3",
+            "status": "parsed",
+            "statements": 14,
+            "tokens": 80,
+            "errors": [],
+            "unsupported": []
+          }
+        ],
+        "execution": "completed",
+        "result": "accepted"
+      }
+    }
+  ],
+  "compilerWindow": "closed",
+  "counts": {
+    "accepted": 227,
+    "rejected": 1
+  },
+  "files": 228,
+  "lexer_sha256": "180d2647171f9f1f3436472f11df2837a2258c462c0ce3a70f62a9b9a7106d67"
+}

@@ -20,8 +20,8 @@
 
 ## Связанные группы
 
-- [Пересечения и столкновения](geo-collision.ru.md) — `geo\collision`.
-- [Разбиение геометрических фигур](geo-tessellation.ru.md) — `geo\tessellation`.
+- [Пересечения и столкновения](geo-collision.ru.md) — `geo.collision`.
+- [Разбиение геометрических фигур](geo-tessellation.ru.md) — `geo.tessellation`.
 
 ## Содержание
 
@@ -45,7 +45,7 @@
 | `plat2`, `plon2`, `pazi2`, `ps12`, `pm12`, `pM12`, `pM21`, `pS12` | Выходные координаты/азимут, расстояние и приведённая длина в метрах, масштабы и площадь в m². |
 | `pA`, `pP` | Выходные площадь в m² и периметр в метрах. |
 
-- [`geo\radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716)
+- [`geo.radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716)
 
   **Фрагмент исходного примера:**
 
@@ -70,7 +70,7 @@
   **Форма вызова [`radsToDegs`](../../docs/core_catalog/bindings/geo.lm2#L2716):**
 
   ```lm2
-  geo\h3\radsToDegs(input_radians)
+  geo.h3\radsToDegs(input_radians)
   ```
 
   <a id="worked-capi_18a4a69943cea89d"></a>
@@ -79,7 +79,7 @@
   Широта точки на карте задана в радианах. Переведём её в градусы для подписи.
 
   ```lm2
-  double: latitude := 0.785398163397, degrees := geo\h3\radsToDegs(latitude)
+  double: latitude := 0.785398163397, degrees := geo.h3\radsToDegs(latitude)
   ```
 
   Получим примерно 45° северной широты.
@@ -94,7 +94,7 @@
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707)
+- [`geo.degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707)
 
   **Фрагмент исходного примера:**
 
@@ -119,7 +119,7 @@
   **Форма вызова [`degsToRads`](../../docs/core_catalog/bindings/geo.lm2#L2707):**
 
   ```lm2
-  geo\h3\degsToRads(input_degrees)
+  geo.h3\degsToRads(input_degrees)
   ```
 
   **Реализация C:** [latLng.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-101)
@@ -132,7 +132,7 @@
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060)
+- [`geo.cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060)
 
   **Фрагмент исходного примера:**
 
@@ -156,7 +156,7 @@
   **Форма вызова [`cellToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3060):**
 
   ```lm2
-  geo\h3\cellToLatLng(input_h3 input_g)
+  geo.h3\cellToLatLng(input_h3 input_g)
   ```
 
   **Реализация C:** [h3Index.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1195)
@@ -169,7 +169,7 @@
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040)
+- [`geo.geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040)
 
   Решите прямую геодезическую задачу.
 
@@ -186,7 +186,7 @@
   **Форма вызова [`geod_direct`](../../docs/core_catalog/bindings/geo.lm2#L2040):**
 
   ```lm2
-  geo\geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
+  geo.geodesic\geod_direct(input_g input_lat1 input_lon1 input_azi1 input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
   <details>
@@ -212,14 +212,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336)
+- [`geo.geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336)
 
   Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи.
 
   **Форма вызова [`geod_directline`](../../docs/core_catalog/bindings/geo.lm2#L2336):**
 
   ```lm2
-  geo\geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
+  geo.geodesic\geod_directline(input_l input_g input_lat1 input_lon1 input_azi1 input_s12 input_caps)
   ```
 
   **Реализация C:** [geodesic.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-438)
@@ -232,7 +232,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115)
+- [`geo.geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115)
 
   Общая прямая геодезическая задача.
 
@@ -241,7 +241,7 @@
   **Форма вызова [`geod_gendirect`](../../docs/core_catalog/bindings/geo.lm2#L2115):**
 
   ```lm2
-  geo\geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_gendirect(input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -265,14 +265,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388)
+- [`geo.geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388)
 
   Инициализируйте object geod_geodesicline с точки зрения прямой геодезической задачи, заданной либо расстоянием, либо длиной дуги.
 
   **Форма вызова [`geod_gendirectline`](../../docs/core_catalog/bindings/geo.lm2#L2388):**
 
   ```lm2
-  geo\geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
+  geo.geodesic\geod_gendirectline(input_l input_g input_lat1 input_lon1 input_azi1 input_flags input_s12_a12 input_caps)
   ```
 
   **Реализация C:** [geodesic.c:429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-429)
@@ -285,7 +285,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084)
+- [`geo.geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084)
 
   Общий обратный геодезический расчет.
 
@@ -294,7 +294,7 @@
   **Форма вызова [`geod_geninverse`](../../docs/core_catalog/bindings/geo.lm2#L2084):**
 
   ```lm2
-  geo\geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_geninverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -315,7 +315,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283)
+- [`geo.geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283)
 
   function общего положения.
 
@@ -341,7 +341,7 @@
   **Форма вызова [`geod_genposition`](../../docs/core_catalog/bindings/geo.lm2#L2283):**
 
   ```lm2
-  geo\geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
+  geo.geodesic\geod_genposition(input_l input_flags input_s12_a12 input_plat2 input_plon2 input_pazi2 input_ps12 input_pm12 input_pM12 input_pM21 input_pS12)
   ```
 
   <details>
@@ -366,14 +366,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428)
+- [`geo.geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428)
 
   Укажите положение точки 3 либо по расстоянию, либо по длине дуги.
 
   **Форма вызова [`geod_gensetdistance`](../../docs/core_catalog/bindings/geo.lm2#L2428):**
 
   ```lm2
-  geo\geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
+  geo.geodesic\geod_gensetdistance(input_l input_flags input_s13_a13)
   ```
 
   **Реализация C:** [geodesic.c:655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-655)
@@ -386,7 +386,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297)
+- [`geo.geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297)
 
   Инициализируйте object geod_geodesic.
 
@@ -412,7 +412,7 @@
   **Форма вызова [`geod_init`](../../docs/core_catalog/bindings/geo.lm2#L2297):**
 
   ```lm2
-  geo\geodesic\geod_init(input_g input_a input_f)
+  geo.geodesic\geod_init(input_g input_a input_f)
   ```
 
   **Реализация C:** [geodesic.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-302)
@@ -425,7 +425,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059)
+- [`geo.geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059)
 
   Решите обратную геодезическую задачу.
 
@@ -442,7 +442,7 @@
   **Форма вызова [`geod_inverse`](../../docs/core_catalog/bindings/geo.lm2#L2059):**
 
   ```lm2
-  geo\geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
+  geo.geodesic\geod_inverse(input_g input_lat1 input_lon1 input_lat2 input_lon2 input_ps12 input_pazi1 input_pazi2)
   ```
 
   <details>
@@ -483,20 +483,20 @@
   GeodesicEquatorRoundtrip:
       return: int
       run:
-          earth :geo\geodesic\struct_geod_geodesic
+          earth :geo.geodesic\struct_geod_geodesic
           double:
               distance := 0.0
               bearing := 0.0
               endBearing := 0.0
               latitude := 0.0
               longitude := 0.0
-          geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-          geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-          Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-          Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
-          geo\geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
-          Standard\assert(math\fabs(latitude) < 1e-12)
-          Standard\assert(math\fabs(longitude - 1.0) < 1e-12)
+          geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+          geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+          Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+          Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
+          geo.geod_direct(@earth 0.0 0.0 bearing distance @latitude @longitude @endBearing)
+          Standard\assert(math.fabs(latitude) < 1e-12)
+          Standard\assert(math.fabs(longitude - 1.0) < 1e-12)
           Standard\puts("equatorial distance = 111319.491 m; endpoint = (0, 1)")
           return: 0
   ```
@@ -505,14 +505,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359)
+- [`geo.geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359)
 
   Инициализируйте object geod_geodesicline с точки зрения обратной геодезической задачи.
 
   **Форма вызова [`geod_inverseline`](../../docs/core_catalog/bindings/geo.lm2#L2359):**
 
   ```lm2
-  geo\geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
+  geo.geodesic\geod_inverseline(input_l input_g input_lat1 input_lon1 input_lat2 input_lon2 input_caps)
   ```
 
   **Реализация C:** [geodesic.c:1068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1068)
@@ -525,14 +525,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409)
+- [`geo.geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409)
 
   Инициализируйте object geod_geodesicline.
 
   **Форма вызова [`geod_lineinit`](../../docs/core_catalog/bindings/geo.lm2#L2409):**
 
   ```lm2
-  geo\geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
+  geo.geodesic\geod_lineinit(input_l input_g input_lat1 input_lon1 input_azi1 input_caps)
   ```
 
   <details>
@@ -569,14 +569,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214)
+- [`geo.geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214)
 
   Добавьте ребро к многоугольнику или полилинии.
 
   **Форма вызова [`geod_polygon_addedge`](../../docs/core_catalog/bindings/geo.lm2#L2214):**
 
   ```lm2
-  geo\geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
+  geo.geodesic\geod_polygon_addedge(input_g input_p input_azi input_s)
   ```
 
   <details>
@@ -597,7 +597,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229)
+- [`geo.geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229)
 
   Добавьте точку к многоугольнику или полилинии.
 
@@ -621,7 +621,7 @@
   **Форма вызова [`geod_polygon_addpoint`](../../docs/core_catalog/bindings/geo.lm2#L2229):**
 
   ```lm2
-  geo\geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
+  geo.geodesic\geod_polygon_addpoint(input_g input_p input_lat input_lon)
   ```
 
   <details>
@@ -644,14 +644,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460)
+- [`geo.geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460)
 
   Очистите многоугольник, позволяя начать новый многоугольник.
 
   **Форма вызова [`geod_polygon_clear`](../../docs/core_catalog/bindings/geo.lm2#L2460):**
 
   ```lm2
-  geo\geodesic\geod_polygon_clear(input_p)
+  geo.geodesic\geod_polygon_clear(input_p)
   ```
 
   **Реализация C:** [geodesic.c:1819](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1819)
@@ -664,7 +664,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198)
+- [`geo.geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198)
 
   Возвращает результаты для многоугольника.
 
@@ -693,7 +693,7 @@
   **Форма вызова [`geod_polygon_compute`](../../docs/core_catalog/bindings/geo.lm2#L2198):**
 
   ```lm2
-  geo\geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_compute(input_g input_p input_reverse input_sign input_pA input_pP)
   ```
 
   <details>
@@ -734,20 +734,20 @@
           double:
               radius := 6371000.0
               pi := 3.14159265358979323846
-          sphere :geo\geodesic\struct_geod_geodesic
-          triangle :geo\geodesic\struct_geod_polygon
+          sphere :geo.geodesic\struct_geod_geodesic
+          triangle :geo.geodesic\struct_geod_polygon
           double:
               area := 0.0
               perimeter := 0.0
-          geo\geod_init(@sphere radius 0.0)
-          geo\geod_polygon_init(@triangle 0)
-          geo\geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
-          geo\geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
-          geo\geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
-          vertices :geo\geodesic\unsigned_GEOD_DLL geo\geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
+          geo.geod_init(@sphere radius 0.0)
+          geo.geod_polygon_init(@triangle 0)
+          geo.geod_polygon_addpoint(@sphere @triangle 0.0 0.0)
+          geo.geod_polygon_addpoint(@sphere @triangle 0.0 90.0)
+          geo.geod_polygon_addpoint(@sphere @triangle 90.0 0.0)
+          vertices :geo.geodesic\unsigned_GEOD_DLL geo.geod_polygon_compute(@sphere @triangle 0 1 @area @perimeter)
           Standard\assert(vertices = 3)
-          Standard\assert(math\fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
-          Standard\assert(math\fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
+          Standard\assert(math.fabs(area / (0.5 * pi * radius * radius) - 1.0) < 1e-12)
+          Standard\assert(math.fabs(perimeter / (1.5 * pi * radius) - 1.0) < 1e-12)
           Standard\puts("vertices = 3; area = pi*R^2/2; perimeter = 3*pi*R/2")
           return: 0
   ```
@@ -756,7 +756,7 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-spherical-triangle.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448)
+- [`geo.geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448)
 
   Инициализируйте object geod_polygon.
 
@@ -783,7 +783,7 @@
   **Форма вызова [`geod_polygon_init`](../../docs/core_catalog/bindings/geo.lm2#L2448):**
 
   ```lm2
-  geo\geodesic\geod_polygon_init(input_p input_polylinep)
+  geo.geodesic\geod_polygon_init(input_p input_polylinep)
   ```
 
   **Реализация C:** [geodesic.c:1814](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1814)
@@ -796,7 +796,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143)
+- [`geo.geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143)
 
   Возвращает результаты, предполагая, что предварительная конечная контрольная точка добавлена через азимут и расстояние; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addedge() и geod_polygon_compute().
 
@@ -806,7 +806,7 @@
   **Форма вызова [`geod_polygon_testedge`](../../docs/core_catalog/bindings/geo.lm2#L2143):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_testedge(input_g input_p input_azi input_s input_reverse input_sign input_pA input_pP)
   ```
 
   **Реализация C:** [geodesic.c:1932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-1932)
@@ -819,7 +819,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171)
+- [`geo.geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171)
 
   Возвращает результаты, предполагая, что добавлена предварительная финальная контрольная точка; однако данные для контрольной точки не сохраняются. Это позволяет вам сообщать о текущих результатах по периметру и площади при перемещении пользователем курсора мыши. Для накопления данных для контрольной точки используется обычная арифметика с плавающей запятой; таким образом, возвращаемые площадь и периметр менее точны, чем при использовании geod_polygon_addpoint() и geod_polygon_compute().
 
@@ -828,7 +828,7 @@
   **Форма вызова [`geod_polygon_testpoint`](../../docs/core_catalog/bindings/geo.lm2#L2171):**
 
   ```lm2
-  geo\geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
+  geo.geodesic\geod_polygon_testpoint(input_g input_p input_lat input_lon input_reverse input_sign input_pA input_pP)
   ```
 
   <details>
@@ -849,7 +849,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020)
+- [`geo.geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020)
 
   Простой интерфейс для вычисления площади геодезического многоугольника.
 
@@ -871,7 +871,7 @@
   **Форма вызова [`geod_polygonarea`](../../docs/core_catalog/bindings/geo.lm2#L2020):**
 
   ```lm2
-  geo\geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
+  geo.geodesic\geod_polygonarea(input_g input_lats input_lons input_n input_pA input_pP)
   ```
 
   <details>
@@ -896,7 +896,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248)
+- [`geo.geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248)
 
   Вычислите положение по geod_geodesicline.
 
@@ -917,7 +917,7 @@
   **Форма вызова [`geod_position`](../../docs/core_catalog/bindings/geo.lm2#L2248):**
 
   ```lm2
-  geo\geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
+  geo.geodesic\geod_position(input_l input_s12 input_plat2 input_plon2 input_pazi2)
   ```
 
   <details>
@@ -942,14 +942,14 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312)
+- [`geo.geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312)
 
   Укажите положение точки 3 с точки зрения расстояния.
 
   **Форма вызова [`geod_setdistance`](../../docs/core_catalog/bindings/geo.lm2#L2312):**
 
   ```lm2
-  geo\geodesic\geod_setdistance(input_l input_s13)
+  geo.geodesic\geod_setdistance(input_l input_s13)
   ```
 
   **Реализация C:** [geodesic.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgeodesic%2Fsrc%2Fgeodesic.c&lang=ru#line-643)
@@ -962,7 +962,7 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
+- [`geo.latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442)
 
   **Фрагмент исходного примера:**
 
@@ -987,7 +987,7 @@
   **Форма вызова [`latLngToCell`](../../docs/core_catalog/bindings/geo.lm2#L3442):**
 
   ```lm2
-  geo\h3\latLngToCell(input_g input_res input_out)
+  geo.h3\latLngToCell(input_g input_res input_out)
   ```
 
   **Реализация C:** [h3Index.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1042)
@@ -1000,7 +1000,7 @@
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897)
+- [`geo.minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897)
 
   Преобразуйте необработанную координату в значение DD.DDD...  с плавающей запятой. Возвращает NaN для значений "unknown".
 
@@ -1027,7 +1027,7 @@
   **Форма вызова [`minmea_tocoord`](../../docs/core_catalog/bindings/geo.lm2#L3897):**
 
   ```lm2
-  geo\minmea\minmea_tocoord(input_f)
+  geo.minmea\minmea_tocoord(input_f)
   ```
 
   **Реализация в заголовке:** [minmea.h:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-293) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
@@ -1040,12 +1040,12 @@
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071)
+- [`geo.vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071)
 
   **Форма вызова [`vertexToLatLng`](../../docs/core_catalog/bindings/geo.lm2#L3071):**
 
   ```lm2
-  geo\h3\vertexToLatLng(input_vertex input_point)
+  geo.h3\vertexToLatLng(input_vertex input_point)
   ```
 
   **Реализация C:** [vertex.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-364)
@@ -1068,7 +1068,7 @@ EquatorLatitude:
     return: double
     run:
         degrees :double 0.0
-        return: geo\h3\degsToRads(degrees)
+        return: geo.h3\degsToRads(degrees)
 ```
 
 Нулевая широта останется равной 0. При подготовке пары координат так же переводят долготу.
@@ -1086,16 +1086,16 @@ EquatorLatitude:
 
 ```lm2
 SamePlace:
-    const: earth :@geo\geodesic\struct_geod_geodesic
+    const: earth :@geo.geodesic\struct_geod_geodesic
     @double: distance azimuthA azimuthB reducedLength scaleA scaleB area
-    return: geo\geodesic\double_GEOD_DLL
+    return: geo.geodesic\double_GEOD_DLL
     run:
         double:
             latA := 0.0
             lonA := 0.0
             latB := 0.0
             lonB := 0.0
-        return: geo\geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
+        return: geo.geodesic\geod_geninverse(earth latA lonA latB lonB distance azimuthA azimuthB reducedLength scaleA scaleB area)
 ```
 
 Возвращённая угловая длина дуги равна 0°. В `distance` библиотека записывает линейное расстояние в метрах, здесь тоже 0.
@@ -1119,7 +1119,7 @@ R-tree отбирает объекты по пересечению их прям
 | `pnShapeCount` | Место для числа найденных геометрических объектов. |
 | `iter`, `udata` | Callback обработки найденных элементов R-tree и пользовательские данные. |
 
-- [`geo\SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
+- [`geo.SHPTreeFindLikelyShapes`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_d3c56df7173035f8)
 
   **Форма вызова `SHPTreeFindLikelyShapes`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1133,7 +1133,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
+- [`geo.SHPSearchDiskTreeEx`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_1e152f7c09b5ebbe)
 
   **Форма вызова `SHPSearchDiskTreeEx`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1147,7 +1147,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
+- [`geo.SHPSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f0a5bf44ffab8850)
 
   **Форма вызова `SHPSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1161,7 +1161,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
+- [`geo.SBNSearchDiskTreeInteger`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_791a9652eb0b7669)
 
   **Форма вызова `SBNSearchDiskTreeInteger`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1175,7 +1175,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
+- [`geo.SBNSearchDiskTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_f530265a350a0308)
 
   **Форма вызова `SBNSearchDiskTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -1189,14 +1189,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106)
+- [`geo.rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106)
 
   rtree_search выполняет поиск в дереве и перебирает каждый элемент, пересекающий предоставленный прямоугольник.
 
   **Форма вызова [`rtree_search`](../../docs/core_catalog/bindings/geo.lm2#L4106):**
 
   ```lm2
-  geo\rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
+  geo.rtree\rtree_search(input_tr input_min input_max input_iter input_udata)
   ```
 
   <details>
@@ -1228,7 +1228,7 @@ R-tree отбирает объекты по пересечению их прям
   RectangleSearch:
       return: int
       run:
-          tree :@geo\rtree\struct_rtree geo\rtree_new()
+          tree :@geo.rtree\struct_rtree geo.rtree_new()
           Standard\assert(tree != 0)
           [2]double:
               amin := [0, 0]
@@ -1241,12 +1241,12 @@ R-tree отбирает объекты по пересечению их прям
               first := 7
               second := 9
           result :[2]int [0, 0]
-          Standard\assert(geo\rtree_insert(tree @amin[0] @amax[0] @first))
-          Standard\assert(geo\rtree_insert(tree @bmin[0] @bmax[0] @second))
-          Standard\assert(geo\rtree_count(tree) = 2)
-          geo\rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
+          Standard\assert(geo.rtree_insert(tree @amin[0] @amax[0] @first))
+          Standard\assert(geo.rtree_insert(tree @bmin[0] @bmax[0] @second))
+          Standard\assert(geo.rtree_count(tree) = 2)
+          geo.rtree_search(tree @qmin[0] @qmax[0] RtreeNative\collectMatchedIds() @result[0])
           Standard\assert(result[0] = 1 && result[1] = 7)
-          geo\rtree_free(tree)
+          geo.rtree_free(tree)
           Standard\puts("R-tree: 2 objects; query matched ID 7")
           return: 0
   ```
@@ -1255,12 +1255,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_rectangle_search.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076)
+- [`geo.SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076)
 
   **Форма вызова [`SHPCheckBoundsOverlap`](../../docs/core_catalog/bindings/geo.lm2#L5076):**
 
   ```lm2
-  geo\shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+  geo.shapelib\SHPCheckBoundsOverlap(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
   ```
 
   <a id="worked-capi_37a064636768b6f6"></a>
@@ -1270,7 +1270,7 @@ R-tree отбирает объекты по пересечению их прям
 
   ```lm2
   int:
-      observed := geo\shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
+      observed := geo.shapelib\SHPCheckBoundsOverlap(inputDoublePtr1 inputDoublePtr2 inputDoublePtr3 inputDoublePtr4 inputInt5)
       matches := observed = expected
   ```
 
@@ -1298,7 +1298,7 @@ R-tree отбирает объекты по пересечению их прям
 | `out`, `gb`, `originDestination`, `edges`, `size` | Места для результата: границы, пары ячеек, рёбра или число необходимых элементов. |
 | `h3Set`, `numHexes` | Массив ячеек и число элементов при восстановлении границы набора. |
 
-- [`geo\cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977)
+- [`geo.cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977)
 
   **Фрагмент исходного примера:**
 
@@ -1323,7 +1323,7 @@ R-tree отбирает объекты по пересечению их прям
   **Форма вызова [`cellToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2977):**
 
   ```lm2
-  geo\h3\cellToBoundary(input_h3 input_gp)
+  geo.h3\cellToBoundary(input_h3 input_gp)
   ```
 
   **Реализация C:** [h3Index.c:1211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1211)
@@ -1336,7 +1336,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729)
+- [`geo.cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729)
 
   **Фрагмент исходного примера:**
 
@@ -1361,7 +1361,7 @@ R-tree отбирает объекты по пересечению их прям
   **Форма вызова [`cellsToDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2729):**
 
   ```lm2
-  geo\h3\cellsToDirectedEdge(input_origin input_destination input_out)
+  geo.h3\cellsToDirectedEdge(input_origin input_destination input_out)
   ```
 
   **Реализация C:** [directedEdge.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-132)
@@ -1374,12 +1374,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414)
+- [`geo.cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414)
 
   **Форма вызова [`cellsToLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3414):**
 
   ```lm2
-  geo\h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
+  geo.h3\cellsToLinkedMultiPolygon(input_h3Set input_numHexes input_out)
   ```
 
   **Реализация C:** [algos.c:1193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1193)
@@ -1392,12 +1392,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476)
+- [`geo.destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476)
 
   **Форма вызова [`destroyLinkedMultiPolygon`](../../docs/core_catalog/bindings/geo.lm2#L3476):**
 
   ```lm2
-  geo\h3\destroyLinkedMultiPolygon(input_polygon)
+  geo.h3\destroyLinkedMultiPolygon(input_polygon)
   ```
 
   **Реализация C:** [linkedGeo.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlinkedGeo.c&lang=ru#line-112)
@@ -1410,7 +1410,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966)
+- [`geo.directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966)
 
   **Фрагмент исходного примера:**
 
@@ -1435,7 +1435,7 @@ R-tree отбирает объекты по пересечению их прям
   **Форма вызова [`directedEdgeToBoundary`](../../docs/core_catalog/bindings/geo.lm2#L2966):**
 
   ```lm2
-  geo\h3\directedEdgeToBoundary(input_edge input_gb)
+  geo.h3\directedEdgeToBoundary(input_edge input_gb)
   ```
 
   **Реализация C:** [directedEdge.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-258)
@@ -1448,12 +1448,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990)
+- [`geo.directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990)
 
   **Форма вызова [`directedEdgeToCells`](../../docs/core_catalog/bindings/geo.lm2#L2990):**
 
   ```lm2
-  geo\h3\directedEdgeToCells(input_edge input_originDestination)
+  geo.h3\directedEdgeToCells(input_edge input_originDestination)
   ```
 
   **Реализация C:** [directedEdge.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-214)
@@ -1466,12 +1466,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001)
+- [`geo.getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001)
 
   **Форма вызова [`getDirectedEdgeDestination`](../../docs/core_catalog/bindings/geo.lm2#L3001):**
 
   ```lm2
-  geo\h3\getDirectedEdgeDestination(input_edge input_out)
+  geo.h3\getDirectedEdgeDestination(input_edge input_out)
   ```
 
   **Реализация C:** [directedEdge.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-172)
@@ -1484,12 +1484,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007)
+- [`geo.getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007)
 
   **Форма вызова [`getDirectedEdgeOrigin`](../../docs/core_catalog/bindings/geo.lm2#L3007):**
 
   ```lm2
-  geo\h3\getDirectedEdgeOrigin(input_edge input_out)
+  geo.h3\getDirectedEdgeOrigin(input_edge input_out)
   ```
 
   **Реализация C:** [directedEdge.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-156)
@@ -1502,12 +1502,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487)
+- [`geo.greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487)
 
   **Форма вызова [`greatCircleDistanceKm`](../../docs/core_catalog/bindings/geo.lm2#L3487):**
 
   ```lm2
-  geo\h3\greatCircleDistanceKm(input_a input_b)
+  geo.h3\greatCircleDistanceKm(input_a input_b)
   ```
 
   **Реализация C:** [latLng.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-199)
@@ -1520,12 +1520,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493)
+- [`geo.greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493)
 
   **Форма вызова [`greatCircleDistanceM`](../../docs/core_catalog/bindings/geo.lm2#L3493):**
 
   ```lm2
-  geo\h3\greatCircleDistanceM(input_a input_b)
+  geo.h3\greatCircleDistanceM(input_a input_b)
   ```
 
   **Реализация C:** [latLng.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-211)
@@ -1538,12 +1538,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499)
+- [`geo.greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499)
 
   **Форма вызова [`greatCircleDistanceRads`](../../docs/core_catalog/bindings/geo.lm2#L3499):**
 
   ```lm2
-  geo\h3\greatCircleDistanceRads(input_a input_b)
+  geo.h3\greatCircleDistanceRads(input_a input_b)
   ```
 
   **Реализация C:** [latLng.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-171)
@@ -1556,12 +1556,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654)
+- [`geo.isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654)
 
   **Форма вызова [`isValidDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L2654):**
 
   ```lm2
-  geo\h3\isValidDirectedEdge(input_edge)
+  geo.h3\isValidDirectedEdge(input_edge)
   ```
 
   **Реализация C:** [directedEdge.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-189)
@@ -1574,12 +1574,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348)
+- [`geo.maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348)
 
   **Форма вызова [`maxPolygonToCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3348):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
+  geo.h3\maxPolygonToCellsSize(input_geoPolygon input_res input_flags input_out)
   ```
 
   <a id="worked-capi_184917989a2e6a8e"></a>
@@ -1589,13 +1589,13 @@ R-tree отбирает объекты по пересечению их прям
 
   ```lm2
   ReadMaxPolygonToCellsSize:
-      const: geoPolygon :@geo\h3\GeoPolygon
+      const: geoPolygon :@geo.h3\GeoPolygon
       res :int
       flags :uint32_t
       givenOut :@int64_t
-      return: geo\h3\H3Error
+      return: geo.h3\H3Error
       run:
-          return: geo\h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
+          return: geo.h3\maxPolygonToCellsSize(geoPolygon res flags givenOut)
   ```
 
   При вызове `run` получим значение типа `H3Error`. Его можно передать следующему методу с таким же типом входа.
@@ -1610,12 +1610,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364)
+- [`geo.maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364)
 
   **Форма вызова [`maxPolygonToCellsSizeExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3364):**
 
   ```lm2
-  geo\h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
+  geo.h3\maxPolygonToCellsSizeExperimental(input_polygon input_res input_flags input_out)
   ```
 
   **Реализация C:** [polyfill.c:732](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-732)
@@ -1628,12 +1628,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024)
+- [`geo.originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024)
 
   **Форма вызова [`originToDirectedEdges`](../../docs/core_catalog/bindings/geo.lm2#L3024):**
 
   ```lm2
-  geo\h3\originToDirectedEdges(input_origin input_edges)
+  geo.h3\originToDirectedEdges(input_origin input_edges)
   ```
 
   **Реализация C:** [directedEdge.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-234)
@@ -1646,12 +1646,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331)
+- [`geo.polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331)
 
   **Форма вызова [`polygonToCells`](../../docs/core_catalog/bindings/geo.lm2#L3331):**
 
   ```lm2
-  geo\h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
+  geo.h3\polygonToCells(input_geoPolygon input_res input_flags input_out)
   ```
 
   **Реализация C:** [algos.c:1004](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-1004)
@@ -1664,12 +1664,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314)
+- [`geo.polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314)
 
   **Форма вызова [`polygonToCellsExperimental`](../../docs/core_catalog/bindings/geo.lm2#L3314):**
 
   ```lm2
-  geo\h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
+  geo.h3\polygonToCellsExperimental(input_polygon input_res input_flags input_size input_out)
   ```
 
   **Реализация C:** [polyfill.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fpolyfill.c&lang=ru#line-700)
@@ -1682,12 +1682,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013)
+- [`geo.reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013)
 
   **Форма вызова [`reverseDirectedEdge`](../../docs/core_catalog/bindings/geo.lm2#L3013):**
 
   ```lm2
-  geo\h3\reverseDirectedEdge(input_edge input_out)
+  geo.h3\reverseDirectedEdge(input_edge input_out)
   ```
 
   **Реализация C:** [directedEdge.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-301)
@@ -1700,14 +1700,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197)
+- [`geo.rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197)
 
   rtree_rect возвращает MBR.
 
   **Форма вызова [`rtree_rect`](../../docs/core_catalog/bindings/geo.lm2#L4197):**
 
   ```lm2
-  geo\rtree\rtree_rect(input_tr input_min input_max)
+  geo.rtree\rtree_rect(input_tr input_min input_max)
   ```
 
   **Реализация C:** [rtree.c:801](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-801)
@@ -1729,12 +1729,12 @@ R-tree отбирает объекты по пересечению их прям
 | `vertex`, `edge`, `v1`, `v2` | Индекс вершины/ребра или номера вершин при переходе между представлениями. |
 | `out`, `vertexes` | Место для индекса вершины или массива вершин ячейки. |
 
-- [`geo\cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881)
+- [`geo.cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881)
 
   **Форма вызова [`cellToVertex`](../../docs/core_catalog/bindings/geo.lm2#L2881):**
 
   ```lm2
-  geo\h3\cellToVertex(input_origin input_vertexNum input_out)
+  geo.h3\cellToVertex(input_origin input_vertexNum input_out)
   ```
 
   **Реализация C:** [vertex.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-213)
@@ -1747,12 +1747,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035)
+- [`geo.cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035)
 
   **Форма вызова [`cellToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3035):**
 
   ```lm2
-  geo\h3\cellToVertexes(input_origin input_vertexes)
+  geo.h3\cellToVertexes(input_origin input_vertexes)
   ```
 
   **Реализация C:** [vertex.c:301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-301)
@@ -1765,12 +1765,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048)
+- [`geo.edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048)
 
   **Форма вызова [`edgeToVertexes`](../../docs/core_catalog/bindings/geo.lm2#L3048):**
 
   ```lm2
-  geo\h3\edgeToVertexes(input_edge input_v1 input_v2)
+  geo.h3\edgeToVertexes(input_edge input_v1 input_v2)
   ```
 
   **Реализация C:** [vertex.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fvertex.c&lang=ru#line-327)
@@ -1783,12 +1783,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697)
+- [`geo.isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697)
 
   **Форма вызова [`isValidVertex`](../../docs/core_catalog/bindings/geo.lm2#L2697):**
 
   ```lm2
-  geo\h3\isValidVertex(input_vertex)
+  geo.h3\isValidVertex(input_vertex)
   ```
 
   <a id="worked-capi_503af3039c6f7c7a"></a>
@@ -1797,7 +1797,7 @@ R-tree отбирает объекты по пересечению их прям
   Сверим ответ `isValidVertex` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := geo\h3\isValidVertex(vertex), matches := observed = expected
+  int: observed := geo.h3\isValidVertex(vertex), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1824,12 +1824,12 @@ R-tree отбирает объекты по пересечению их прям
 | `k` | Радиус окрестности в числе шагов по сетке, а не физических единицах. |
 | `out`, `length`, `distance`, `distances` | Места для результата; суффикс Km/M/Rads определяет единицы, площади используют их квадрат, grid-distance — число шагов. |
 
-- [`geo\getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251)
+- [`geo.getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251)
 
   **Форма вызова [`getHexagonEdgeLengthAvgM`](../../docs/core_catalog/bindings/geo.lm2#L3251):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgM(input_res input_out)
+  geo.h3\getHexagonEdgeLengthAvgM(input_res input_out)
   ```
 
   <a id="worked-capi_aea13d36c02cf902"></a>
@@ -1841,9 +1841,9 @@ R-tree отбирает объекты по пересечению их прям
   ReadGetHexagonEdgeLengthAvgM:
       res :int
       givenOut :@double
-      return: geo\h3\H3Error
+      return: geo.h3\H3Error
       run:
-          return: geo\h3\getHexagonEdgeLengthAvgM(res givenOut)
+          return: geo.h3\getHexagonEdgeLengthAvgM(res givenOut)
   ```
 
   При вызове `run` получим значение типа `H3Error`. Его можно передать следующему методу с таким же типом входа.
@@ -1858,12 +1858,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245)
+- [`geo.getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245)
 
   **Форма вызова [`getHexagonEdgeLengthAvgKm`](../../docs/core_catalog/bindings/geo.lm2#L3245):**
 
   ```lm2
-  geo\h3\getHexagonEdgeLengthAvgKm(input_res input_out)
+  geo.h3\getHexagonEdgeLengthAvgKm(input_res input_out)
   ```
 
   **Реализация C:** [latLng.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-253)
@@ -1876,12 +1876,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125)
+- [`geo.edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125)
 
   **Форма вызова [`edgeLengthRads`](../../docs/core_catalog/bindings/geo.lm2#L3125):**
 
   ```lm2
-  geo\h3\edgeLengthRads(input_edge input_length)
+  geo.h3\edgeLengthRads(input_edge input_length)
   ```
 
   **Реализация C:** [latLng.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-294)
@@ -1894,12 +1894,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119)
+- [`geo.edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119)
 
   **Форма вызова [`edgeLengthM`](../../docs/core_catalog/bindings/geo.lm2#L3119):**
 
   ```lm2
-  geo\h3\edgeLengthM(input_edge input_length)
+  geo.h3\edgeLengthM(input_edge input_length)
   ```
 
   **Реализация C:** [latLng.c:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-331)
@@ -1912,12 +1912,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113)
+- [`geo.edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113)
 
   **Форма вызова [`edgeLengthKm`](../../docs/core_catalog/bindings/geo.lm2#L3113):**
 
   ```lm2
-  geo\h3\edgeLengthKm(input_edge input_length)
+  geo.h3\edgeLengthKm(input_edge input_length)
   ```
 
   **Реализация C:** [latLng.c:318](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-318)
@@ -1930,12 +1930,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136)
+- [`geo.cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136)
 
   **Форма вызова [`cellAreaKm2`](../../docs/core_catalog/bindings/geo.lm2#L3136):**
 
   ```lm2
-  geo\h3\cellAreaKm2(input_h input_out)
+  geo.h3\cellAreaKm2(input_h input_out)
   ```
 
   **Реализация C:** [area.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-210)
@@ -1948,12 +1948,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142)
+- [`geo.cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142)
 
   **Форма вызова [`cellAreaM2`](../../docs/core_catalog/bindings/geo.lm2#L3142):**
 
   ```lm2
-  geo\h3\cellAreaM2(input_h input_out)
+  geo.h3\cellAreaM2(input_h input_out)
   ```
 
   **Реализация C:** [area.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-225)
@@ -1966,12 +1966,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148)
+- [`geo.cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148)
 
   **Форма вызова [`cellAreaRads2`](../../docs/core_catalog/bindings/geo.lm2#L3148):**
 
   ```lm2
-  geo\h3\cellAreaRads2(input_h input_out)
+  geo.h3\cellAreaRads2(input_h input_out)
   ```
 
   **Реализация C:** [area.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Farea.c&lang=ru#line-120)
@@ -1984,12 +1984,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233)
+- [`geo.getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233)
 
   **Форма вызова [`getHexagonAreaAvgKm2`](../../docs/core_catalog/bindings/geo.lm2#L3233):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgKm2(input_res input_out)
+  geo.h3\getHexagonAreaAvgKm2(input_res input_out)
   ```
 
   **Реализация C:** [latLng.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-223)
@@ -2002,12 +2002,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239)
+- [`geo.getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239)
 
   **Форма вызова [`getHexagonAreaAvgM2`](../../docs/core_catalog/bindings/geo.lm2#L3239):**
 
   ```lm2
-  geo\h3\getHexagonAreaAvgM2(input_res input_out)
+  geo.h3\getHexagonAreaAvgM2(input_res input_out)
   ```
 
   **Реализация C:** [latLng.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-238)
@@ -2020,12 +2020,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897)
+- [`geo.gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897)
 
   **Форма вызова [`gridDiskDistances`](../../docs/core_catalog/bindings/geo.lm2#L2897):**
 
   ```lm2
-  geo\h3\gridDiskDistances(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistances(input_origin input_k input_out input_distances)
   ```
 
   **Реализация C:** [algos.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-222)
@@ -2038,12 +2038,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905)
+- [`geo.gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905)
 
   **Форма вызова [`gridDiskDistancesSafe`](../../docs/core_catalog/bindings/geo.lm2#L2905):**
 
   ```lm2
-  geo\h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistancesSafe(input_origin input_k input_out input_distances)
   ```
 
   **Реализация C:** [algos.c:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-328)
@@ -2056,12 +2056,12 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913)
+- [`geo.gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913)
 
   **Форма вызова [`gridDiskDistancesUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2913):**
 
   ```lm2
-  geo\h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
+  geo.h3\gridDiskDistancesUnsafe(input_origin input_k input_out input_distances)
   ```
 
   **Реализация C:** [algos.c:671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-671)
@@ -2074,7 +2074,7 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767)
+- [`geo.gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767)
 
   **Фрагмент исходного примера:**
 
@@ -2099,7 +2099,7 @@ R-tree отбирает объекты по пересечению их прям
   **Форма вызова [`gridDistance`](../../docs/core_catalog/bindings/geo.lm2#L2767):**
 
   ```lm2
-  geo\h3\gridDistance(input_origin input_h3 input_distance)
+  geo.h3\gridDistance(input_origin input_h3 input_distance)
   ```
 
   **Реализация C:** [localij.c:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-597)
@@ -2126,14 +2126,14 @@ R-tree отбирает объекты по пересечению их прям
 | `data` | Пользовательские данные элемента, связываемые с его границами. |
 | `iter`, `compare`, `clone`, `free`, `udata` | Callback обхода, сравнения, копирования и освобождения элементов с пользовательскими данными. |
 
-- [`geo\rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247)
+- [`geo.rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247)
 
   rtree_clone мгновенно копирует btree.
 
   **Форма вызова [`rtree_clone`](../../docs/core_catalog/bindings/geo.lm2#L4247):**
 
   ```lm2
-  geo\rtree\rtree_clone(input_tr)
+  geo.rtree\rtree_clone(input_tr)
   ```
 
   <details>
@@ -2153,14 +2153,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236)
+- [`geo.rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236)
 
   rtree_count возвращает количество элементов в дереве.
 
   **Форма вызова [`rtree_count`](../../docs/core_catalog/bindings/geo.lm2#L4236):**
 
   ```lm2
-  geo\rtree\rtree_count(input_tr)
+  geo.rtree\rtree_count(input_tr)
   ```
 
   **Реализация C:** [rtree.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-627)
@@ -2173,14 +2173,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163)
+- [`geo.rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163)
 
   rtree_delete удаляет элемент из дерева.
 
   **Форма вызова [`rtree_delete`](../../docs/core_catalog/bindings/geo.lm2#L4163):**
 
   ```lm2
-  geo\rtree\rtree_delete(input_tr input_min input_max input_data)
+  geo.rtree\rtree_delete(input_tr input_min input_max input_data)
   ```
 
   <a id="worked-capi_7a3095ca44af00de"></a>
@@ -2190,7 +2190,7 @@ R-tree отбирает объекты по пересечению их прям
 
   ```lm2
   matches :int 0
-  flag :native_bool geo\rtree\rtree_delete(tr min max data)
+  flag :native_bool geo.rtree\rtree_delete(tr min max data)
   if: flag
       matches += 1
   ```
@@ -2216,14 +2216,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146)
+- [`geo.rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146)
 
   rtree_delete_with_comparator удаляет элемент из дерева. При этом в дереве выполняется поиск элемента, содержащегося в предоставленном прямоугольнике, и выполняется сравнение его данных с предоставленными данными с помощью function сравнения. Первый найденный элемент удаляется.
 
   **Форма вызова [`rtree_delete_with_comparator`](../../docs/core_catalog/bindings/geo.lm2#L4146):**
 
   ```lm2
-  geo\rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
+  geo.rtree\rtree_delete_with_comparator(input_tr input_min input_max input_data input_compare input_udata)
   ```
 
   <details>
@@ -2243,14 +2243,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256)
+- [`geo.rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256)
 
   rtree_free освобождает rtree
 
   **Форма вызова [`rtree_free`](../../docs/core_catalog/bindings/geo.lm2#L4256):**
 
   ```lm2
-  geo\rtree\rtree_free(input_tr)
+  geo.rtree\rtree_free(input_tr)
   ```
 
   **Реализация C:** [rtree.c:544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-544)
@@ -2263,14 +2263,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172)
+- [`geo.rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172)
 
   rtree_insert вставляет элемент в дерево.
 
   **Форма вызова [`rtree_insert`](../../docs/core_catalog/bindings/geo.lm2#L4172):**
 
   ```lm2
-  geo\rtree\rtree_insert(input_tr input_min input_max input_data)
+  geo.rtree\rtree_insert(input_tr input_min input_max input_data)
   ```
 
   <details>
@@ -2294,14 +2294,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224)
+- [`geo.rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224)
 
   rtree_new возвращает новое дерево.
 
   **Форма вызова [`rtree_new`](../../docs/core_catalog/bindings/geo.lm2#L4224):**
 
   ```lm2
-  geo\rtree\rtree_new()
+  geo.rtree\rtree_new()
   ```
 
   <details>
@@ -2321,14 +2321,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087)
+- [`geo.rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087)
 
   rtree_new возвращает новое дерево с использованием специального allocator.
 
   **Форма вызова [`rtree_new_with_allocator`](../../docs/core_catalog/bindings/geo.lm2#L4087):**
 
   ```lm2
-  geo\rtree\rtree_new_with_allocator(input_malloc input_free)
+  geo.rtree\rtree_new_with_allocator(input_malloc input_free)
   ```
 
   <details>
@@ -2348,14 +2348,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262)
+- [`geo.rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262)
 
   устарел
 
   **Форма вызова [`rtree_opt_relaxed_atomics`](../../docs/core_catalog/bindings/geo.lm2#L4262):**
 
   ```lm2
-  geo\rtree\rtree_opt_relaxed_atomics(input_tr)
+  geo.rtree\rtree_opt_relaxed_atomics(input_tr)
   ```
 
   **Реализация C:** [rtree.c:809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Frtree%2Frtree.c&lang=ru#line-809)
@@ -2368,14 +2368,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122)
+- [`geo.rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122)
 
   rtree_scan перебирает каждый элемент в дереве.
 
   **Форма вызова [`rtree_scan`](../../docs/core_catalog/bindings/geo.lm2#L4122):**
 
   ```lm2
-  geo\rtree\rtree_scan(input_tr input_iter input_udata)
+  geo.rtree\rtree_scan(input_tr input_iter input_udata)
   ```
 
   <details>
@@ -2395,14 +2395,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214)
+- [`geo.rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214)
 
   rtree_set_item_callbacks устанавливает клон элемента и бесплатные callback, которые будут вызываться внутри rtree при вставке и удалении элементов.
 
   **Форма вызова [`rtree_set_item_callbacks`](../../docs/core_catalog/bindings/geo.lm2#L4214):**
 
   ```lm2
-  geo\rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
+  geo.rtree\rtree_set_item_callbacks(input_tr input_clone input_free)
   ```
 
   <details>
@@ -2424,14 +2424,14 @@ R-tree отбирает объекты по пересечению их прям
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184)
+- [`geo.rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184)
 
   rtree_set_udata устанавливает пользовательские данные.
 
   **Форма вызова [`rtree_set_udata`](../../docs/core_catalog/bindings/geo.lm2#L4184):**
 
   ```lm2
-  geo\rtree\rtree_set_udata(input_tr input_udata)
+  geo.rtree\rtree_set_udata(input_tr input_udata)
   ```
 
   <details>
@@ -2458,10 +2458,10 @@ R-tree отбирает объекты по пересечению их прям
 
 ```lm2
 IndexedObjects:
-    const: tree :@geo\rtree\struct_rtree
+    const: tree :@geo.rtree\struct_rtree
     return: size_t
     run:
-        return: geo\rtree\rtree_count(tree)
+        return: geo.rtree\rtree_count(tree)
 ```
 
 Счётчик равен 2. Он учитывает оба объекта независимо от площади каждого.
@@ -2483,12 +2483,12 @@ IndexedObjects:
 | `pValue`, `bIsDeleted`, `panMap` | Значение поля, признак удалённой записи и перестановка полей. |
 | `pszDBFFile`, `pszFilename`, `pszAccess`, `pszCodePage`, `psHooks` | Файл, режим доступа, кодовая страница и callback файлового ввода-вывода. |
 
-- [`geo\DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755)
+- [`geo.DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755)
 
   **Форма вызова [`DBFWriteAttributeDirectly`](../../docs/core_catalog/bindings/geo.lm2#L4755):**
 
   ```lm2
-  geo\shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
+  geo.shapelib\DBFWriteAttributeDirectly(input_psDBF input_hEntity input_iField input_pValue)
   ```
 
   **Реализация C:** [dbfopen.c:1516](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1516)
@@ -2501,12 +2501,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860)
+- [`geo.DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860)
 
   **Форма вызова [`DBFCloneEmpty`](../../docs/core_catalog/bindings/geo.lm2#L4860):**
 
   ```lm2
-  geo\shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
+  geo.shapelib\DBFCloneEmpty(input_psDBF input_pszFilename)
   ```
 
   **Реализация C:** [dbfopen.c:1747](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1747)
@@ -2519,7 +2519,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570)
+- [`geo.DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570)
 
   **Фрагмент исходного примера:**
 
@@ -2544,7 +2544,7 @@ IndexedObjects:
   **Форма вызова [`DBFAddField`](../../docs/core_catalog/bindings/geo.lm2#L4570):**
 
   ```lm2
-  geo\shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAddField(input_hDBF input_pszFieldName input_eType input_nWidth input_nDecimals)
   ```
 
   **Реализация C:** [dbfopen.c:786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-786)
@@ -2557,12 +2557,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587)
+- [`geo.DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587)
 
   **Форма вызова [`DBFAddNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4587):**
 
   ```lm2
-  geo\shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAddNativeFieldType(input_hDBF input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   **Реализация C:** [dbfopen.c:831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-831)
@@ -2575,12 +2575,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640)
+- [`geo.DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640)
 
   **Форма вызова [`DBFAlterFieldDefn`](../../docs/core_catalog/bindings/geo.lm2#L4640):**
 
   ```lm2
-  geo\shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
+  geo.shapelib\DBFAlterFieldDefn(input_psDBF input_iField input_pszFieldName input_chType input_nWidth input_nDecimals)
   ```
 
   **Реализация C:** [dbfopen.c:2191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2191)
@@ -2593,7 +2593,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459)
+- [`geo.DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459)
 
   **Фрагмент исходного примера:**
 
@@ -2618,7 +2618,7 @@ IndexedObjects:
   **Форма вызова [`DBFClose`](../../docs/core_catalog/bindings/geo.lm2#L4459):**
 
   ```lm2
-  geo\shapelib\DBFClose(input_hDBF)
+  geo.shapelib\DBFClose(input_hDBF)
   ```
 
   **Реализация C:** [dbfopen.c:594](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-594)
@@ -2631,7 +2631,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542)
+- [`geo.DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542)
 
   **Фрагмент исходного примера:**
 
@@ -2656,7 +2656,7 @@ IndexedObjects:
   **Форма вызова [`DBFCreate`](../../docs/core_catalog/bindings/geo.lm2#L4542):**
 
   ```lm2
-  geo\shapelib\DBFCreate(input_pszDBFFile)
+  geo.shapelib\DBFCreate(input_pszDBFFile)
   ```
 
   **Реализация C:** [dbfopen.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-643)
@@ -2669,12 +2669,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533)
+- [`geo.DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533)
 
   **Форма вызова [`DBFCreateEx`](../../docs/core_catalog/bindings/geo.lm2#L4533):**
 
   ```lm2
-  geo\shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
+  geo.shapelib\DBFCreateEx(input_pszDBFFile input_pszCodePage)
   ```
 
   **Реализация C:** [dbfopen.c:654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-654)
@@ -2687,12 +2687,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967)
+- [`geo.DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967)
 
   **Форма вызова [`DBFCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L4967):**
 
   ```lm2
-  geo\shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
+  geo.shapelib\DBFCreateLL(input_pszDBFFile input_pszCodePage input_psHooks)
   ```
 
   **Реализация C:** [dbfopen.c:670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-670)
@@ -2705,12 +2705,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611)
+- [`geo.DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611)
 
   **Форма вызова [`DBFDeleteField`](../../docs/core_catalog/bindings/geo.lm2#L4611):**
 
   ```lm2
-  geo\shapelib\DBFDeleteField(input_hDBF input_iField)
+  geo.shapelib\DBFDeleteField(input_hDBF input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1917](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1917)
@@ -2723,7 +2723,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
+- [`geo.DBFGetCodePage`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_9ad92e988e9cfd97)
 
   **Форма вызова `DBFGetCodePage`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -2737,7 +2737,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506)
+- [`geo.DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506)
 
   **Фрагмент исходного примера:**
 
@@ -2762,7 +2762,7 @@ IndexedObjects:
   **Форма вызова [`DBFGetFieldCount`](../../docs/core_catalog/bindings/geo.lm2#L4506):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldCount(input_psDBF)
+  geo.shapelib\DBFGetFieldCount(input_psDBF)
   ```
 
   **Реализация C:** [dbfopen.c:1304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1304)
@@ -2775,12 +2775,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849)
+- [`geo.DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849)
 
   **Форма вызова [`DBFGetFieldIndex`](../../docs/core_catalog/bindings/geo.lm2#L4849):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
+  geo.shapelib\DBFGetFieldIndex(input_psDBF input_pszFieldName)
   ```
 
   **Реализация C:** [dbfopen.c:1824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1824)
@@ -2793,7 +2793,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913)
+- [`geo.DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913)
 
   **Фрагмент исходного примера:**
 
@@ -2818,7 +2818,7 @@ IndexedObjects:
   **Форма вызова [`DBFGetFieldInfo`](../../docs/core_catalog/bindings/geo.lm2#L4913):**
 
   ```lm2
-  geo\shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
+  geo.shapelib\DBFGetFieldInfo(input_psDBF input_iField input_pszFieldName input_pnWidth input_pnDecimals)
   ```
 
   **Реализация C:** [dbfopen.c:1328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1328)
@@ -2831,7 +2831,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872)
+- [`geo.DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872)
 
   **Фрагмент исходного примера:**
 
@@ -2856,7 +2856,7 @@ IndexedObjects:
   **Форма вызова [`DBFGetNativeFieldType`](../../docs/core_catalog/bindings/geo.lm2#L4872):**
 
   ```lm2
-  geo\shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
+  geo.shapelib\DBFGetNativeFieldType(input_hDBF input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1808](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1808)
@@ -2869,7 +2869,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511)
+- [`geo.DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511)
 
   **Фрагмент исходного примера:**
 
@@ -2894,7 +2894,7 @@ IndexedObjects:
   **Форма вызова [`DBFGetRecordCount`](../../docs/core_catalog/bindings/geo.lm2#L4511):**
 
   ```lm2
-  geo\shapelib\DBFGetRecordCount(input_psDBF)
+  geo.shapelib\DBFGetRecordCount(input_psDBF)
   ```
 
   <a id="worked-capi_f8c7fffdff3fb2f1"></a>
@@ -2903,7 +2903,7 @@ IndexedObjects:
   Сравним результат `DBFGetRecordCount` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := geo\shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
+  int: measured := geo.shapelib\DBFGetRecordCount(psDBF), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -2918,7 +2918,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896)
+- [`geo.DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896)
 
   **Фрагмент исходного примера:**
 
@@ -2943,7 +2943,7 @@ IndexedObjects:
   **Форма вызова [`DBFIsAttributeNULL`](../../docs/core_catalog/bindings/geo.lm2#L4896):**
 
   ```lm2
-  geo\shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFIsAttributeNULL(input_hDBF input_iShape input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1286)
@@ -2956,7 +2956,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883)
+- [`geo.DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883)
 
   **Фрагмент исходного примера:**
 
@@ -2981,7 +2981,7 @@ IndexedObjects:
   **Форма вызова [`DBFIsRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4883):**
 
   ```lm2
-  geo\shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
+  geo.shapelib\DBFIsRecordDeleted(input_psDBF input_iShape)
   ```
 
   **Реализация C:** [dbfopen.c:1845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1845)
@@ -2994,12 +2994,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710)
+- [`geo.DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710)
 
   **Форма вызова [`DBFMarkRecordDeleted`](../../docs/core_catalog/bindings/geo.lm2#L4710):**
 
   ```lm2
-  geo\shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
+  geo.shapelib\DBFMarkRecordDeleted(input_psDBF input_iShape input_bIsDeleted)
   ```
 
   **Реализация C:** [dbfopen.c:1869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1869)
@@ -3012,7 +3012,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523)
+- [`geo.DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523)
 
   Обычно следует использовать только символы 254. Мы терпим 255 исторически.
 
@@ -3039,7 +3039,7 @@ IndexedObjects:
   **Форма вызова [`DBFOpen`](../../docs/core_catalog/bindings/geo.lm2#L4523):**
 
   ```lm2
-  geo\shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
+  geo.shapelib\DBFOpen(input_pszDBFFile input_pszAccess)
   ```
 
   **Реализация C:** [dbfopen.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-304)
@@ -3052,12 +3052,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954)
+- [`geo.DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954)
 
   **Форма вызова [`DBFOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4954):**
 
   ```lm2
-  geo\shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
+  geo.shapelib\DBFOpenLL(input_pszDBFFile input_pszAccess input_psHooks)
   ```
 
   **Реализация C:** [dbfopen.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-337)
@@ -3070,12 +3070,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667)
+- [`geo.DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667)
 
   **Форма вызова [`DBFReadDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4667):**
 
   ```lm2
-  geo\shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadDateAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1195)
@@ -3088,7 +3088,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679)
+- [`geo.DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679)
 
   **Фрагмент исходного примера:**
 
@@ -3113,7 +3113,7 @@ IndexedObjects:
   **Форма вызова [`DBFReadDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4679):**
 
   ```lm2
-  geo\shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadDoubleAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1151)
@@ -3126,7 +3126,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691)
+- [`geo.DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691)
 
   **Фрагмент исходного примера:**
 
@@ -3151,7 +3151,7 @@ IndexedObjects:
   **Форма вызова [`DBFReadIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4691):**
 
   ```lm2
-  geo\shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFReadIntegerAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1133)
@@ -3164,7 +3164,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
+- [`geo.DBFReadLogicalAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_e6eb346035c2fa30)
 
   **Форма вызова `DBFReadLogicalAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3198,7 +3198,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
+- [`geo.DBFReadStringAttribute`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_bbb4707e8936138d)
 
   **Форма вызова `DBFReadStringAttribute`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3232,7 +3232,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
+- [`geo.DBFReadTuple`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_a6f5a02774453f3e)
 
   **Форма вызова `DBFReadTuple`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3246,12 +3246,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599)
+- [`geo.DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599)
 
   **Форма вызова [`DBFReorderFields`](../../docs/core_catalog/bindings/geo.lm2#L4599):**
 
   ```lm2
-  geo\shapelib\DBFReorderFields(input_psDBF input_panMap)
+  geo.shapelib\DBFReorderFields(input_psDBF input_panMap)
   ```
 
   **Реализация C:** [dbfopen.c:2045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2045)
@@ -3264,12 +3264,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796)
+- [`geo.DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796)
 
   **Форма вызова [`DBFSetLastModifiedDate`](../../docs/core_catalog/bindings/geo.lm2#L4796):**
 
   ```lm2
-  geo\shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
+  geo.shapelib\DBFSetLastModifiedDate(input_psDBF input_nYYSince1900 input_nMM input_nDD)
   ```
 
   **Реализация C:** [dbfopen.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-290)
@@ -3282,12 +3282,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621)
+- [`geo.DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621)
 
   **Форма вызова [`DBFSetWriteEndOfFileChar`](../../docs/core_catalog/bindings/geo.lm2#L4621):**
 
   ```lm2
-  geo\shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
+  geo.shapelib\DBFSetWriteEndOfFileChar(input_psDBF input_bWriteFlag)
   ```
 
   **Реализация C:** [dbfopen.c:2464](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-2464)
@@ -3300,12 +3300,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464)
+- [`geo.DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464)
 
   **Форма вызова [`DBFUpdateHeader`](../../docs/core_catalog/bindings/geo.lm2#L4464):**
 
   ```lm2
-  geo\shapelib\DBFUpdateHeader(input_hDBF)
+  geo.shapelib\DBFUpdateHeader(input_hDBF)
   ```
 
   **Реализация C:** [dbfopen.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-256)
@@ -3318,7 +3318,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811)
+- [`geo.DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811)
 
   **Фрагмент исходного примера:**
 
@@ -3343,7 +3343,7 @@ IndexedObjects:
   **Форма вызова [`DBFWriteDateAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4811):**
 
   ```lm2
-  geo\shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
+  geo.shapelib\DBFWriteDateAttribute(input_hDBF input_iShape input_iField input_dateFieldValue)
   ```
 
   **Реализация C:** [dbfopen.c:1653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1653)
@@ -3356,7 +3356,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770)
+- [`geo.DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770)
 
   **Фрагмент исходного примера:**
 
@@ -3380,7 +3380,7 @@ IndexedObjects:
   **Форма вызова [`DBFWriteDoubleAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4770):**
 
   ```lm2
-  geo\shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
+  geo.shapelib\DBFWriteDoubleAttribute(input_hDBF input_iShape input_iField input_dFieldValue)
   ```
 
   **Реализация C:** [dbfopen.c:1586](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1586)
@@ -3405,16 +3405,16 @@ IndexedObjects:
   AttributeTableRoundtrip:
       return: int
       run:
-          table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+          table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
           Standard\assert(table != 0)
-          Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
-          Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
-          geo\DBFClose(table)
-          table := geo\DBFOpen("attributes.dbf" "rb")
+          Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+          Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+          geo.DBFClose(table)
+          table := geo.DBFOpen("attributes.dbf" "rb")
           Standard\assert(table != 0)
-          Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
-          Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
-          geo\DBFClose(table)
+          Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+          Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+          geo.DBFClose(table)
           Standard\assert(Standard\remove("attributes.dbf") = 0)
           Standard\puts("DBF: one record; HEIGHT = 31.25")
           return: 0
@@ -3424,12 +3424,12 @@ IndexedObjects:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784)
+- [`geo.DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784)
 
   **Форма вызова [`DBFWriteIntegerAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4784):**
 
   ```lm2
-  geo\shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
+  geo.shapelib\DBFWriteIntegerAttribute(input_hDBF input_iShape input_iField input_nFieldValue)
   ```
 
   **Реализация C:** [dbfopen.c:1599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1599)
@@ -3442,7 +3442,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725)
+- [`geo.DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725)
 
   **Фрагмент исходного примера:**
 
@@ -3467,7 +3467,7 @@ IndexedObjects:
   **Форма вызова [`DBFWriteLogicalAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4725):**
 
   ```lm2
-  geo\shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
+  geo.shapelib\DBFWriteLogicalAttribute(input_hDBF input_iShape input_iField input_lFieldValue)
   ```
 
   **Реализация C:** [dbfopen.c:1639](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1639)
@@ -3480,7 +3480,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698)
+- [`geo.DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698)
 
   **Фрагмент исходного примера:**
 
@@ -3505,7 +3505,7 @@ IndexedObjects:
   **Форма вызова [`DBFWriteNULLAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4698):**
 
   ```lm2
-  geo\shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
+  geo.shapelib\DBFWriteNULLAttribute(input_hDBF input_iShape input_iField)
   ```
 
   **Реализация C:** [dbfopen.c:1628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1628)
@@ -3518,7 +3518,7 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740)
+- [`geo.DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740)
 
   **Фрагмент исходного примера:**
 
@@ -3543,7 +3543,7 @@ IndexedObjects:
   **Форма вызова [`DBFWriteStringAttribute`](../../docs/core_catalog/bindings/geo.lm2#L4740):**
 
   ```lm2
-  geo\shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
+  geo.shapelib\DBFWriteStringAttribute(input_hDBF input_iShape input_iField input_pszFieldValue)
   ```
 
   **Реализация C:** [dbfopen.c:1614](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1614)
@@ -3556,12 +3556,12 @@ IndexedObjects:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654)
+- [`geo.DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654)
 
   **Форма вызова [`DBFWriteTuple`](../../docs/core_catalog/bindings/geo.lm2#L4654):**
 
   ```lm2
-  geo\shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
+  geo.shapelib\DBFWriteTuple(input_psDBF input_hEntity input_pRawTuple)
   ```
 
   **Реализация C:** [dbfopen.c:1677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fdbfopen.c&lang=ru#line-1677)
@@ -3581,10 +3581,10 @@ IndexedObjects:
 
 ```lm2
 ColumnCount:
-    const: dbf :geo\shapelib\DBFHandle
+    const: dbf :geo.shapelib\DBFHandle
     return: int
     run:
-        return: geo\shapelib\DBFGetFieldCount(dbf)
+        return: geo.shapelib\DBFGetFieldCount(dbf)
 ```
 
 Функция возвращает 2. Добавление записей в таблицу не меняет число полей.
@@ -3606,12 +3606,12 @@ ColumnCount:
 | `nShapeType`, `nSHPType`, `iShape`, `nShapeId`, `panShapeId` | Тип геометрии и индексы читаемых/записываемых объектов. |
 | `pszShapeFile`, `pszFilename`, `pszSBNFilename`, `pszAccess`, `psHooks` | Путь, режим доступа и callback файлового ввода-вывода. |
 
-- [`geo\SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124)
+- [`geo.SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124)
 
   **Форма вызова [`SASetupDefaultHooks`](../../docs/core_catalog/bindings/geo.lm2#L5124):**
 
   ```lm2
-  geo\shapelib\SASetupDefaultHooks(input_psHooks)
+  geo.shapelib\SASetupDefaultHooks(input_psHooks)
   ```
 
   **Реализация C:** [safileio.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-91)
@@ -3624,12 +3624,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129)
+- [`geo.SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129)
 
   **Форма вызова [`SASetupUtf8Hooks`](../../docs/core_catalog/bindings/geo.lm2#L5129):**
 
   ```lm2
-  geo\shapelib\SASetupUtf8Hooks(input_psHooks)
+  geo.shapelib\SASetupUtf8Hooks(input_psHooks)
   ```
 
   **Реализация C:** [safileio.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsafileio.c&lang=ru#line-172)
@@ -3642,12 +3642,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473)
+- [`geo.SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473)
 
   **Форма вызова [`SBNCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4473):**
 
   ```lm2
-  geo\shapelib\SBNCloseDiskTree(input_hSBN)
+  geo.shapelib\SBNCloseDiskTree(input_hSBN)
   ```
 
   **Реализация C:** [sbnsearch.c:498](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-498)
@@ -3660,12 +3660,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061)
+- [`geo.SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061)
 
   **Форма вызова [`SBNOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5061):**
 
   ```lm2
-  geo\shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
+  geo.shapelib\SBNOpenDiskTree(input_pszSBNFilename input_psHooks)
   ```
 
   **Реализация C:** [sbnsearch.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-123)
@@ -3678,12 +3678,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166)
+- [`geo.SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166)
 
   **Форма вызова [`SBNSearchFreeIds`](../../docs/core_catalog/bindings/geo.lm2#L5166):**
 
   ```lm2
-  geo\shapelib\SBNSearchFreeIds(input_panShapeId)
+  geo.shapelib\SBNSearchFreeIds(input_panShapeId)
   ```
 
   **Реализация C:** [sbnsearch.c:1015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fsbnsearch.c&lang=ru#line-1015)
@@ -3696,7 +3696,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482)
+- [`geo.SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482)
 
   **Фрагмент исходного примера:**
 
@@ -3721,7 +3721,7 @@ ColumnCount:
   **Форма вызова [`SHPClose`](../../docs/core_catalog/bindings/geo.lm2#L4482):**
 
   ```lm2
-  geo\shapelib\SHPClose(input_hSHP)
+  geo.shapelib\SHPClose(input_hSHP)
   ```
 
   **Реализация C:** [shpopen.c:896](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-896)
@@ -3734,12 +3734,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496)
+- [`geo.SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496)
 
   **Форма вызова [`SHPCloseDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L4496):**
 
   ```lm2
-  geo\shapelib\SHPCloseDiskTree(input_hDiskTree)
+  geo.shapelib\SHPCloseDiskTree(input_hDiskTree)
   ```
 
   **Реализация C:** [shptree.c:704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-704)
@@ -3752,12 +3752,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138)
+- [`geo.SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138)
 
   **Форма вызова [`SHPComputeExtents`](../../docs/core_catalog/bindings/geo.lm2#L5138):**
 
   ```lm2
-  geo\shapelib\SHPComputeExtents(input_psObject)
+  geo.shapelib\SHPComputeExtents(input_psObject)
   ```
 
   **Реализация C:** [shpopen.c:1203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1203)
@@ -3770,7 +3770,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021)
+- [`geo.SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021)
 
   **Фрагмент исходного примера:**
 
@@ -3795,7 +3795,7 @@ ColumnCount:
   **Форма вызова [`SHPCreate`](../../docs/core_catalog/bindings/geo.lm2#L5021):**
 
   ```lm2
-  geo\shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
+  geo.shapelib\SHPCreate(input_pszShapeFile input_nShapeType)
   ```
 
   **Реализация C:** [shpopen.c:992](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-992)
@@ -3808,12 +3808,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036)
+- [`geo.SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036)
 
   **Форма вызова [`SHPCreateLL`](../../docs/core_catalog/bindings/geo.lm2#L5036):**
 
   ```lm2
-  geo\shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
+  geo.shapelib\SHPCreateLL(input_pszShapeFile input_nShapeType input_psHooks)
   ```
 
   **Реализация C:** [shpopen.c:1008](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1008)
@@ -3826,7 +3826,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
+- [`geo.SHPCreateObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_b3659026b8636f48)
 
   **Форма вызова `SHPCreateObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3860,7 +3860,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
+- [`geo.SHPCreateSimpleObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_0566945f89c56218)
 
   **Форма вызова `SHPCreateSimpleObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3874,7 +3874,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
+- [`geo.SHPCreateTree`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_31ecc794d54302bf)
 
   **Форма вызова `SHPCreateTree`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -3888,7 +3888,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143)
+- [`geo.SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143)
 
   **Фрагмент исходного примера:**
 
@@ -3913,7 +3913,7 @@ ColumnCount:
   **Форма вызова [`SHPDestroyObject`](../../docs/core_catalog/bindings/geo.lm2#L5143):**
 
   ```lm2
-  geo\shapelib\SHPDestroyObject(input_psObject)
+  geo.shapelib\SHPDestroyObject(input_psObject)
   ```
 
   **Реализация C:** [shpopen.c:2859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2859)
@@ -3926,12 +3926,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152)
+- [`geo.SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152)
 
   **Форма вызова [`SHPDestroyTree`](../../docs/core_catalog/bindings/geo.lm2#L5152):**
 
   ```lm2
-  geo\shapelib\SHPDestroyTree(input_hTree)
+  geo.shapelib\SHPDestroyTree(input_hTree)
   ```
 
   **Реализация C:** [shptree.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-227)
@@ -3944,7 +3944,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940)
+- [`geo.SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940)
 
   **Фрагмент исходного примера:**
 
@@ -3969,7 +3969,7 @@ ColumnCount:
   **Форма вызова [`SHPGetInfo`](../../docs/core_catalog/bindings/geo.lm2#L4940):**
 
   ```lm2
-  geo\shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
+  geo.shapelib\SHPGetInfo(input_hSHP input_pnEntities input_pnShapeType input_padfMinBound input_padfMaxBound)
   ```
 
   **Реализация C:** [shpopen.c:963](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-963)
@@ -3982,7 +3982,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553)
+- [`geo.SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553)
 
   будет NULL, так как нет необходимости держать файл SHX открытым.
 
@@ -4009,7 +4009,7 @@ ColumnCount:
   **Форма вызова [`SHPOpen`](../../docs/core_catalog/bindings/geo.lm2#L4553):**
 
   ```lm2
-  geo\shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
+  geo.shapelib\SHPOpen(input_pszShapeFile input_pszAccess)
   ```
 
   <a id="worked-capi_b18d30bf83dba872"></a>
@@ -4021,9 +4021,9 @@ ColumnCount:
   ReadSHPOpen:
       const: pszShapeFile :@char
       const: pszAccess :@char
-      return: geo\shapelib\SHPHandle
+      return: geo.shapelib\SHPHandle
       run:
-          return: geo\shapelib\SHPOpen(pszShapeFile pszAccess)
+          return: geo.shapelib\SHPOpen(pszShapeFile pszAccess)
   ```
 
   При вызове `run` получим значение типа `SHPHandle`. Его можно передать следующему методу с таким же типом входа.
@@ -4038,12 +4038,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049)
+- [`geo.SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049)
 
   **Форма вызова [`SHPOpenDiskTree`](../../docs/core_catalog/bindings/geo.lm2#L5049):**
 
   ```lm2
-  geo\shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
+  geo.shapelib\SHPOpenDiskTree(input_pszQIXFilename input_psHooks)
   ```
 
   **Реализация C:** [shptree.c:674](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-674)
@@ -4056,12 +4056,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980)
+- [`geo.SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980)
 
   **Форма вызова [`SHPOpenLL`](../../docs/core_catalog/bindings/geo.lm2#L4980):**
 
   ```lm2
-  geo\shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
+  geo.shapelib\SHPOpenLL(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   **Реализация C:** [shpopen.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-259)
@@ -4074,12 +4074,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009)
+- [`geo.SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009)
 
   **Форма вызова [`SHPOpenLLEx`](../../docs/core_catalog/bindings/geo.lm2#L5009):**
 
   ```lm2
-  geo\shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
+  geo.shapelib\SHPOpenLLEx(input_pszShapeFile input_pszAccess input_psHooks input_bRestoreSHX)
   ```
 
   **Реализация C:** [shpopen.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-630)
@@ -4092,7 +4092,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
+- [`geo.SHPPartTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_991d29616347106a)
 
   **Форма вызова `SHPPartTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -4126,7 +4126,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
+- [`geo.SHPReadObject`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_2fe98898c5771bee)
 
   **Форма вызова `SHPReadObject`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -4160,12 +4160,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993)
+- [`geo.SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993)
 
   **Форма вызова [`SHPRestoreSHX`](../../docs/core_catalog/bindings/geo.lm2#L4993):**
 
   ```lm2
-  geo\shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
+  geo.shapelib\SHPRestoreSHX(input_pszShapeFile input_pszAccess input_psHooks)
   ```
 
   **Реализация C:** [shpopen.c:653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-653)
@@ -4178,7 +4178,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925)
+- [`geo.SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925)
 
   **Фрагмент исходного примера:**
 
@@ -4203,7 +4203,7 @@ ColumnCount:
   **Форма вызова [`SHPRewindObject`](../../docs/core_catalog/bindings/geo.lm2#L4925):**
 
   ```lm2
-  geo\shapelib\SHPRewindObject(input_hSHP input_psObject)
+  geo.shapelib\SHPRewindObject(input_hSHP input_psObject)
   ```
 
   **Реализация C:** [shpopen.c:2999](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-2999)
@@ -4216,14 +4216,14 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823)
+- [`geo.SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823)
 
   type. Запрещено освобождать под рукой любой из member-pointer structure SHPObject.
 
   **Форма вызова [`SHPSetFastModeReadObject`](../../docs/core_catalog/bindings/geo.lm2#L4823):**
 
   ```lm2
-  geo\shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
+  geo.shapelib\SHPSetFastModeReadObject(input_hSHP input_bFastMode)
   ```
 
   **Реализация C:** [shpopen.c:942](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-942)
@@ -4236,12 +4236,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115)
+- [`geo.SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115)
 
   **Форма вызова [`SHPTreeAddShapeId`](../../docs/core_catalog/bindings/geo.lm2#L5115):**
 
   ```lm2
-  geo\shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
+  geo.shapelib\SHPTreeAddShapeId(input_hTree input_psObject)
   ```
 
   **Реализация C:** [shptree.c:488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-488)
@@ -4254,12 +4254,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157)
+- [`geo.SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157)
 
   **Форма вызова [`SHPTreeTrimExtraNodes`](../../docs/core_catalog/bindings/geo.lm2#L5157):**
 
   ```lm2
-  geo\shapelib\SHPTreeTrimExtraNodes(input_hTree)
+  geo.shapelib\SHPTreeTrimExtraNodes(input_hTree)
   ```
 
   **Реализация C:** [shptree.c:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-659)
@@ -4272,7 +4272,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
+- [`geo.SHPTypeName`](../../docs/core_catalog/bindings/help/geospatial_shapelib.md#method-capi_613f2e10d654faa4)
 
   **Форма вызова `SHPTypeName`:** Не удалось разрешить извлечённое исходное объявление; Результат: для объявления в скобках не определена цель
 
@@ -4306,12 +4306,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487)
+- [`geo.SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487)
 
   **Форма вызова [`SHPWriteHeader`](../../docs/core_catalog/bindings/geo.lm2#L4487):**
 
   ```lm2
-  geo\shapelib\SHPWriteHeader(input_hSHP)
+  geo.shapelib\SHPWriteHeader(input_hSHP)
   ```
 
   **Реализация C:** [shpopen.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-62)
@@ -4324,7 +4324,7 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837)
+- [`geo.SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837)
 
   **Фрагмент исходного примера:**
 
@@ -4349,7 +4349,7 @@ ColumnCount:
   **Форма вызова [`SHPWriteObject`](../../docs/core_catalog/bindings/geo.lm2#L4837):**
 
   ```lm2
-  geo\shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
+  geo.shapelib\SHPWriteObject(input_hSHP input_iShape input_psObject)
   ```
 
   **Реализация C:** [shpopen.c:1390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshpopen.c&lang=ru#line-1390)
@@ -4362,12 +4362,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088)
+- [`geo.SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088)
 
   **Форма вызова [`SHPWriteTree`](../../docs/core_catalog/bindings/geo.lm2#L5088):**
 
   ```lm2
-  geo\shapelib\SHPWriteTree(input_hTree input_pszFilename)
+  geo.shapelib\SHPWriteTree(input_hTree input_pszFilename)
   ```
 
   **Реализация C:** [shptree.c:1042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1042)
@@ -4380,12 +4380,12 @@ ColumnCount:
 
   [По теме: Как GIS связывает geometry объектов с attributes](../read.html?doc=html/reading/geodata.ru.md&lang=ru)
 
-- [`geo\SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103)
+- [`geo.SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103)
 
   **Форма вызова [`SHPWriteTreeLL`](../../docs/core_catalog/bindings/geo.lm2#L5103):**
 
   ```lm2
-  geo\shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
+  geo.shapelib\SHPWriteTreeLL(input_hTree input_pszFilename input_psHooks)
   ```
 
   **Реализация C:** [shptree.c:1055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshptree.c&lang=ru#line-1055)
@@ -4409,12 +4409,12 @@ ColumnCount:
 | `h3Set`, `numHexes`, `compactedSet`, `numCompacted`, `children`, `out` | Входные/выходные наборы ячеек и их размеры; размер массива результата сначала получают соответствующим size-запросом. |
 | `str`, `childPos` | Текстовый H3-индекс или порядковая позиция потомка в иерархии. |
 
-- [`geo\areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754)
+- [`geo.areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754)
 
   **Форма вызова [`areNeighborCells`](../../docs/core_catalog/bindings/geo.lm2#L2754):**
 
   ```lm2
-  geo\h3\areNeighborCells(input_origin input_destination input_out)
+  geo.h3\areNeighborCells(input_origin input_destination input_out)
   ```
 
   **Реализация C:** [directedEdge.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FdirectedEdge.c&lang=ru#line-38)
@@ -4427,12 +4427,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808)
+- [`geo.cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808)
 
   **Форма вызова [`cellToCenterChild`](../../docs/core_catalog/bindings/geo.lm2#L2808):**
 
   ```lm2
-  geo\h3\cellToCenterChild(input_h input_childRes input_child)
+  geo.h3\cellToCenterChild(input_h input_childRes input_child)
   ```
 
   **Реализация C:** [h3Index.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-536)
@@ -4445,12 +4445,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941)
+- [`geo.cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941)
 
   **Форма вызова [`cellToChildPos`](../../docs/core_catalog/bindings/geo.lm2#L2941):**
 
   ```lm2
-  geo\h3\cellToChildPos(input_child input_parentRes input_out)
+  geo.h3\cellToChildPos(input_child input_parentRes input_out)
   ```
 
   **Реализация C:** [h3Index.c:1387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1387)
@@ -4463,12 +4463,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821)
+- [`geo.cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821)
 
   **Форма вызова [`cellToChildren`](../../docs/core_catalog/bindings/geo.lm2#L2821):**
 
   ```lm2
-  geo\h3\cellToChildren(input_h input_childRes input_children)
+  geo.h3\cellToChildren(input_h input_childRes input_children)
   ```
 
   **Реализация C:** [h3Index.c:499](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-499)
@@ -4481,12 +4481,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954)
+- [`geo.cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954)
 
   **Форма вызова [`cellToChildrenSize`](../../docs/core_catalog/bindings/geo.lm2#L2954):**
 
   ```lm2
-  geo\h3\cellToChildrenSize(input_h input_childRes input_out)
+  geo.h3\cellToChildrenSize(input_h input_childRes input_out)
   ```
 
   **Реализация C:** [h3Index.c:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-460)
@@ -4499,12 +4499,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794)
+- [`geo.cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794)
 
   **Форма вызова [`cellToLocalIj`](../../docs/core_catalog/bindings/geo.lm2#L2794):**
 
   ```lm2
-  geo\h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
+  geo.h3\cellToLocalIj(input_origin input_h3 input_mode input_out)
   ```
 
   **Реализация C:** [localij.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-536)
@@ -4517,12 +4517,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834)
+- [`geo.cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834)
 
   **Форма вызова [`cellToParent`](../../docs/core_catalog/bindings/geo.lm2#L2834):**
 
   ```lm2
-  geo\h3\cellToParent(input_h input_parentRes input_parent)
+  geo.h3\cellToParent(input_h input_parentRes input_parent)
   ```
 
   **Реализация C:** [h3Index.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-416)
@@ -4547,13 +4547,13 @@ ColumnCount:
   CellParentAggregation:
       return: int
       run:
-          geo\h3\H3Index: cell parent
+          geo.h3\H3Index: cell parent
           text :[17]char
-          Standard\assert(geo\stringToH3("8928308280fffff" @cell) = H3Native\success())
-          Standard\assert(geo\isValidCell(cell) && geo\getResolution(cell) = 9)
-          Standard\assert(geo\cellToParent(cell 7 @parent) = H3Native\success())
-          Standard\assert(geo\isValidCell(parent) && geo\getResolution(parent) = 7)
-          Standard\assert(geo\h3ToString(parent @text[0] 17) = H3Native\success())
+          Standard\assert(geo.stringToH3("8928308280fffff" @cell) = H3Native\success())
+          Standard\assert(geo.isValidCell(cell) && geo.getResolution(cell) = 9)
+          Standard\assert(geo.cellToParent(cell 7 @parent) = H3Native\success())
+          Standard\assert(geo.isValidCell(parent) && geo.getResolution(parent) = 7)
+          Standard\assert(geo.h3ToString(parent @text[0] 17) = H3Native\success())
           Standard\assert(Standard\strcmp(@text[0] "872830828ffffff") = 0)
           Standard\puts("H3 resolution 9 -> 7: 8928308280fffff -> 872830828ffffff")
           return: 0
@@ -4563,12 +4563,12 @@ ColumnCount:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_cell_parent_aggregation.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194)
+- [`geo.childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194)
 
   **Форма вызова [`childPosToCell`](../../docs/core_catalog/bindings/geo.lm2#L3194):**
 
   ```lm2
-  geo\h3\childPosToCell(input_childPos input_parent input_childRes input_child)
+  geo.h3\childPosToCell(input_childPos input_parent input_childRes input_child)
   ```
 
   **Реализация C:** [h3Index.c:1467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1467)
@@ -4581,7 +4581,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428)
+- [`geo.compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428)
 
   **Фрагмент исходного примера:**
 
@@ -4606,7 +4606,7 @@ ColumnCount:
   **Форма вызова [`compactCells`](../../docs/core_catalog/bindings/geo.lm2#L3428):**
 
   ```lm2
-  geo\h3\compactCells(input_h3Set input_compactedSet input_numHexes)
+  geo.h3\compactCells(input_h3Set input_compactedSet input_numHexes)
   ```
 
   **Реализация C:** [h3Index.c:556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-556)
@@ -4619,12 +4619,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209)
+- [`geo.constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209)
 
   **Форма вызова [`constructCell`](../../docs/core_catalog/bindings/geo.lm2#L3209):**
 
   ```lm2
-  geo\h3\constructCell(input_res input_baseCellNumber input_digits input_out)
+  geo.h3\constructCell(input_res input_baseCellNumber input_digits input_out)
   ```
 
   **Реализация C:** [h3Index.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-135)
@@ -4637,12 +4637,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644)
+- [`geo.describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644)
 
   **Форма вызова [`describeH3Error`](../../docs/core_catalog/bindings/geo.lm2#L2644):**
 
   ```lm2
-  geo\h3\describeH3Error(input_err)
+  geo.h3\describeH3Error(input_err)
   ```
 
   **Реализация C:** [h3Index.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-74)
@@ -4655,12 +4655,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663)
+- [`geo.getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663)
 
   **Форма вызова [`getBaseCellNumber`](../../docs/core_catalog/bindings/geo.lm2#L2663):**
 
   ```lm2
-  geo\h3\getBaseCellNumber(input_h)
+  geo.h3\getBaseCellNumber(input_h)
   ```
 
   <a id="worked-capi_31873a8f9b583c71"></a>
@@ -4669,7 +4669,7 @@ ColumnCount:
   Сравним результат `getBaseCellNumber` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := geo\h3\getBaseCellNumber(h), atLeast16 := measured >= 16
+  int: measured := geo.h3\getBaseCellNumber(h), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -4684,12 +4684,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160)
+- [`geo.getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160)
 
   **Форма вызова [`getIcosahedronFaces`](../../docs/core_catalog/bindings/geo.lm2#L3160):**
 
   ```lm2
-  geo\h3\getIcosahedronFaces(input_h3 input_out)
+  geo.h3\getIcosahedronFaces(input_h3 input_out)
   ```
 
   **Реализация C:** [h3Index.c:1249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1249)
@@ -4702,12 +4702,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927)
+- [`geo.getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927)
 
   **Форма вызова [`getIndexDigit`](../../docs/core_catalog/bindings/geo.lm2#L2927):**
 
   ```lm2
-  geo\h3\getIndexDigit(input_h input_res input_out)
+  geo.h3\getIndexDigit(input_h input_res input_out)
   ```
 
   **Реализация C:** [h3Index.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-116)
@@ -4720,12 +4720,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280)
+- [`geo.getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280)
 
   **Форма вызова [`getNumCells`](../../docs/core_catalog/bindings/geo.lm2#L3280):**
 
   ```lm2
-  geo\h3\getNumCells(input_res input_out)
+  geo.h3\getNumCells(input_res input_out)
   ```
 
   **Реализация C:** [latLng.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FlatLng.c&lang=ru#line-279)
@@ -4738,12 +4738,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221)
+- [`geo.getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221)
 
   **Форма вызова [`getPentagons`](../../docs/core_catalog/bindings/geo.lm2#L3221):**
 
   ```lm2
-  geo\h3\getPentagons(input_res input_out)
+  geo.h3\getPentagons(input_res input_out)
   ```
 
   **Реализация C:** [h3Index.c:1337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1337)
@@ -4756,12 +4756,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466)
+- [`geo.getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466)
 
   **Форма вызова [`getRes0Cells`](../../docs/core_catalog/bindings/geo.lm2#L3466):**
 
   ```lm2
-  geo\h3\getRes0Cells(input_out)
+  geo.h3\getRes0Cells(input_out)
   ```
 
   **Реализация C:** [baseCells.c:931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-931)
@@ -4774,12 +4774,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668)
+- [`geo.getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668)
 
   **Форма вызова [`getResolution`](../../docs/core_catalog/bindings/geo.lm2#L2668):**
 
   ```lm2
-  geo\h3\getResolution(input_h)
+  geo.h3\getResolution(input_h)
   ```
 
   **Реализация C:** [h3Index.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-87)
@@ -4792,7 +4792,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847)
+- [`geo.gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847)
 
   **Фрагмент исходного примера:**
 
@@ -4817,7 +4817,7 @@ ColumnCount:
   **Форма вызова [`gridDisk`](../../docs/core_catalog/bindings/geo.lm2#L2847):**
 
   ```lm2
-  geo\h3\gridDisk(input_origin input_k input_out)
+  geo.h3\gridDisk(input_origin input_k input_out)
   ```
 
   **Реализация C:** [algos.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-201)
@@ -4830,12 +4830,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854)
+- [`geo.gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854)
 
   **Форма вызова [`gridDiskUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2854):**
 
   ```lm2
-  geo\h3\gridDiskUnsafe(input_origin input_k input_out)
+  geo.h3\gridDiskUnsafe(input_origin input_k input_out)
   ```
 
   **Реализация C:** [algos.c:649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-649)
@@ -4848,12 +4848,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295)
+- [`geo.gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295)
 
   **Форма вызова [`gridDisksUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L3295):**
 
   ```lm2
-  geo\h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
+  geo.h3\gridDisksUnsafe(input_h3Set input_length input_k input_out)
   ```
 
   **Реализация C:** [algos.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-767)
@@ -4866,12 +4866,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741)
+- [`geo.gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741)
 
   **Форма вызова [`gridPathCells`](../../docs/core_catalog/bindings/geo.lm2#L2741):**
 
   ```lm2
-  geo\h3\gridPathCells(input_start input_end input_out)
+  geo.h3\gridPathCells(input_start input_end input_out)
   ```
 
   **Реализация C:** [localij.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-768)
@@ -4884,12 +4884,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779)
+- [`geo.gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779)
 
   **Форма вызова [`gridPathCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L2779):**
 
   ```lm2
-  geo\h3\gridPathCellsSize(input_start input_end input_size)
+  geo.h3\gridPathCellsSize(input_start input_end input_size)
   ```
 
   **Реализация C:** [localij.c:624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-624)
@@ -4902,12 +4902,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861)
+- [`geo.gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861)
 
   **Форма вызова [`gridRing`](../../docs/core_catalog/bindings/geo.lm2#L2861):**
 
   ```lm2
-  geo\h3\gridRing(input_origin input_k input_out)
+  geo.h3\gridRing(input_origin input_k input_out)
   ```
 
   **Реализация C:** [algos.c:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-369)
@@ -4920,12 +4920,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868)
+- [`geo.gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868)
 
   **Форма вызова [`gridRingUnsafe`](../../docs/core_catalog/bindings/geo.lm2#L2868):**
 
   ```lm2
-  geo\h3\gridRingUnsafe(input_origin input_k input_out)
+  geo.h3\gridRingUnsafe(input_origin input_k input_out)
   ```
 
   **Реализация C:** [algos.c:797](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-797)
@@ -4938,12 +4938,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085)
+- [`geo.h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085)
 
   **Форма вызова [`h3ToString`](../../docs/core_catalog/bindings/geo.lm2#L3085):**
 
   ```lm2
-  geo\h3\h3ToString(input_h input_str input_sz)
+  geo.h3\h3ToString(input_h input_str input_sz)
   ```
 
   **Реализация C:** [h3Index.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-196)
@@ -4956,12 +4956,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673)
+- [`geo.isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673)
 
   **Форма вызова [`isPentagon`](../../docs/core_catalog/bindings/geo.lm2#L2673):**
 
   ```lm2
-  geo\h3\isPentagon(input_h)
+  geo.h3\isPentagon(input_h)
   ```
 
   **Реализация C:** [h3Index.c:845](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-845)
@@ -4974,12 +4974,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678)
+- [`geo.isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678)
 
   **Форма вызова [`isResClassIII`](../../docs/core_catalog/bindings/geo.lm2#L2678):**
 
   ```lm2
-  geo\h3\isResClassIII(input_h)
+  geo.h3\isResClassIII(input_h)
   ```
 
   **Реализация C:** [h3Index.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-838)
@@ -4992,12 +4992,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683)
+- [`geo.isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683)
 
   **Форма вызова [`isValidCell`](../../docs/core_catalog/bindings/geo.lm2#L2683):**
 
   ```lm2
-  geo\h3\isValidCell(input_h)
+  geo.h3\isValidCell(input_h)
   ```
 
   **Реализация C:** [h3Index.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-343)
@@ -5010,12 +5010,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688)
+- [`geo.isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688)
 
   **Форма вызова [`isValidIndex`](../../docs/core_catalog/bindings/geo.lm2#L2688):**
 
   ```lm2
-  geo\h3\isValidIndex(input_h)
+  geo.h3\isValidIndex(input_h)
   ```
 
   **Реализация C:** [h3Index.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-388)
@@ -5028,12 +5028,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101)
+- [`geo.localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101)
 
   **Форма вызова [`localIjToCell`](../../docs/core_catalog/bindings/geo.lm2#L3101):**
 
   ```lm2
-  geo\h3\localIjToCell(input_origin input_ij input_mode input_out)
+  geo.h3\localIjToCell(input_origin input_ij input_mode input_out)
   ```
 
   **Реализация C:** [localij.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Flocalij.c&lang=ru#line-570)
@@ -5046,12 +5046,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166)
+- [`geo.maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166)
 
   **Форма вызова [`maxFaceCount`](../../docs/core_catalog/bindings/geo.lm2#L3166):**
 
   ```lm2
-  geo\h3\maxFaceCount(input_h3 input_out)
+  geo.h3\maxFaceCount(input_h3 input_out)
   ```
 
   **Реализация C:** [h3Index.c:1233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1233)
@@ -5064,7 +5064,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263)
+- [`geo.maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263)
 
   **Фрагмент исходного примера:**
 
@@ -5089,7 +5089,7 @@ ColumnCount:
   **Форма вызова [`maxGridDiskSize`](../../docs/core_catalog/bindings/geo.lm2#L3263):**
 
   ```lm2
-  geo\h3\maxGridDiskSize(input_k input_out)
+  geo.h3\maxGridDiskSize(input_k input_out)
   ```
 
   **Реализация C:** [algos.c:169](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-169)
@@ -5102,12 +5102,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269)
+- [`geo.maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269)
 
   **Форма вызова [`maxGridRingSize`](../../docs/core_catalog/bindings/geo.lm2#L3269):**
 
   ```lm2
-  geo\h3\maxGridRingSize(input_k input_out)
+  geo.h3\maxGridRingSize(input_k input_out)
   ```
 
   **Реализация C:** [algos.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Falgos.c&lang=ru#line-345)
@@ -5120,12 +5120,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451)
+- [`geo.pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451)
 
   **Форма вызова [`pentagonCount`](../../docs/core_catalog/bindings/geo.lm2#L3451):**
 
   ```lm2
-  geo\h3\pentagonCount()
+  geo.h3\pentagonCount()
   ```
 
   **Реализация C:** [h3Index.c:1329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-1329)
@@ -5138,12 +5138,12 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456)
+- [`geo.res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456)
 
   **Форма вызова [`res0CellCount`](../../docs/core_catalog/bindings/geo.lm2#L3456):**
 
   ```lm2
-  geo\h3\res0CellCount()
+  geo.h3\res0CellCount()
   ```
 
   **Реализация C:** [baseCells.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2FbaseCells.c&lang=ru#line-922)
@@ -5156,7 +5156,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178)
+- [`geo.stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178)
 
   **Фрагмент исходного примера:**
 
@@ -5181,7 +5181,7 @@ ColumnCount:
   **Форма вызова [`stringToH3`](../../docs/core_catalog/bindings/geo.lm2#L3178):**
 
   ```lm2
-  geo\h3\stringToH3(input_str input_out)
+  geo.h3\stringToH3(input_str input_out)
   ```
 
   **Реализация C:** [h3Index.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-179)
@@ -5194,7 +5194,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400)
+- [`geo.uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400)
 
   **Фрагмент исходного примера:**
 
@@ -5219,7 +5219,7 @@ ColumnCount:
   **Форма вызова [`uncompactCells`](../../docs/core_catalog/bindings/geo.lm2#L3400):**
 
   ```lm2
-  geo\h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
+  geo.h3\uncompactCells(input_compactedSet input_numCompacted input_outSet input_numOut input_res)
   ```
 
   **Реализация C:** [h3Index.c:779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-779)
@@ -5232,7 +5232,7 @@ ColumnCount:
 
   [По теме: Как spatial grids и R-trees находят близкие объекты](../read.html?doc=html/reading/spatial-index.ru.md&lang=ru)
 
-- [`geo\uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381)
+- [`geo.uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381)
 
   **Фрагмент исходного примера:**
 
@@ -5257,7 +5257,7 @@ ColumnCount:
   **Форма вызова [`uncompactCellsSize`](../../docs/core_catalog/bindings/geo.lm2#L3381):**
 
   ```lm2
-  geo\h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
+  geo.h3\uncompactCellsSize(input_compactedSet input_numCompacted input_res input_out)
   ```
 
   **Реализация C:** [h3Index.c:806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fh3%2Fsrc%2Fh3lib%2Flib%2Fh3Index.c&lang=ru#line-806)
@@ -5281,14 +5281,14 @@ ColumnCount:
 | `f`, `new_scale` | Число minmea в виде value/scale и новый масштаб для пересчёта. |
 | `format`, `varargs`, `talker`, `id` | Шаблон разбора с выходными аргументами либо идентификаторы отправителя/вида сообщения. |
 
-- [`geo\minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714)
+- [`geo.minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714)
 
   Проверьте валидность предложения и контрольную сумму. Возвращает true для допустимых предложений.
 
   **Форма вызова [`minmea_check`](../../docs/core_catalog/bindings/geo.lm2#L3714):**
 
   ```lm2
-  geo\minmea\minmea_check(input_sentence input_strict)
+  geo.minmea\minmea_check(input_sentence input_strict)
   ```
 
   <a id="worked-capi_ffe28c23608dfadc"></a>
@@ -5298,7 +5298,7 @@ ColumnCount:
 
   ```lm2
   matches :int 0
-  flag :native_bool geo\minmea\minmea_check(sentence strict)
+  flag :native_bool geo.minmea\minmea_check(sentence strict)
   if: flag
       matches += 1
   ```
@@ -5315,14 +5315,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660)
+- [`geo.minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660)
 
   Вычислить контрольную сумму необработанного предложения. Не проверяет целостность предложения.
 
   **Форма вызова [`minmea_checksum`](../../docs/core_catalog/bindings/geo.lm2#L3660):**
 
   ```lm2
-  geo\minmea\minmea_checksum(input_sentence)
+  geo.minmea\minmea_checksum(input_sentence)
   ```
 
   **Реализация C:** [minmea.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-29)
@@ -5335,14 +5335,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885)
+- [`geo.minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885)
 
   Преобразуйте представление даты/времени GPS UTC  в календарное время UNIX.
 
   **Форма вызова [`minmea_getdatetime`](../../docs/core_catalog/bindings/geo.lm2#L3885):**
 
   ```lm2
-  geo\minmea\minmea_getdatetime(input_tm input_date input_time_)
+  geo.minmea\minmea_getdatetime(input_tm input_date input_time_)
   ```
 
   **Реализация C:** [minmea.c:643](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-643)
@@ -5355,14 +5355,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870)
+- [`geo.minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870)
 
   Преобразуйте представление даты/времени GPS UTC  в метку времени UNIX.
 
   **Форма вызова [`minmea_gettime`](../../docs/core_catalog/bindings/geo.lm2#L3870):**
 
   ```lm2
-  geo\minmea\minmea_gettime(input_ts input_date input_time_)
+  geo.minmea\minmea_gettime(input_ts input_date input_time_)
   ```
 
   **Реализация C:** [minmea.c:665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-665)
@@ -5375,14 +5375,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648)
+- [`geo.minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648)
 
   Проверьте, принадлежит ли символ к набору символов, разрешенному в field данных предложения.
 
   **Форма вызова [`minmea_isfield`](../../docs/core_catalog/bindings/geo.lm2#L3648):**
 
   ```lm2
-  geo\minmea\minmea_isfield(input_c)
+  geo.minmea\minmea_isfield(input_c)
   ```
 
   **Реализация в заголовке:** [minmea.h:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-310) · [LMX adapter: geo.lm2:3642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3642)
@@ -5395,14 +5395,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743)
+- [`geo.minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743)
 
   Разберите определенный type предложения. Возвращает true в случае успеха.
 
   **Форма вызова [`minmea_parse_gbs`](../../docs/core_catalog/bindings/geo.lm2#L3743):**
 
   ```lm2
-  geo\minmea\minmea_parse_gbs(input_frame input_sentence)
+  geo.minmea\minmea_parse_gbs(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-395)
@@ -5415,7 +5415,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757)
+- [`geo.minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757)
 
   **Фрагмент исходного примера:**
 
@@ -5440,7 +5440,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_gga`](../../docs/core_catalog/bindings/geo.lm2#L3757):**
 
   ```lm2
-  geo\minmea\minmea_parse_gga(input_frame input_sentence)
+  geo.minmea\minmea_parse_gga(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-445)
@@ -5453,12 +5453,12 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771)
+- [`geo.minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771)
 
   **Форма вызова [`minmea_parse_gll`](../../docs/core_catalog/bindings/geo.lm2#L3771):**
 
   ```lm2
-  geo\minmea\minmea_parse_gll(input_frame input_sentence)
+  geo.minmea\minmea_parse_gll(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:502](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-502)
@@ -5471,12 +5471,12 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785)
+- [`geo.minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785)
 
   **Форма вызова [`minmea_parse_gsa`](../../docs/core_catalog/bindings/geo.lm2#L3785):**
 
   ```lm2
-  geo\minmea\minmea_parse_gsa(input_frame input_sentence)
+  geo.minmea\minmea_parse_gsa(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-472)
@@ -5489,7 +5489,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799)
+- [`geo.minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799)
 
   **Фрагмент исходного примера:**
 
@@ -5514,7 +5514,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_gst`](../../docs/core_catalog/bindings/geo.lm2#L3799):**
 
   ```lm2
-  geo\minmea\minmea_parse_gst(input_frame input_sentence)
+  geo.minmea\minmea_parse_gst(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-525)
@@ -5527,7 +5527,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813)
+- [`geo.minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813)
 
   **Фрагмент исходного примера:**
 
@@ -5552,7 +5552,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_gsv`](../../docs/core_catalog/bindings/geo.lm2#L3813):**
 
   ```lm2
-  geo\minmea\minmea_parse_gsv(input_frame input_sentence)
+  geo.minmea\minmea_parse_gsv(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-545)
@@ -5565,7 +5565,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827)
+- [`geo.minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827)
 
   **Фрагмент исходного примера:**
 
@@ -5590,7 +5590,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_rmc`](../../docs/core_catalog/bindings/geo.lm2#L3827):**
 
   ```lm2
-  geo\minmea\minmea_parse_rmc(input_frame input_sentence)
+  geo.minmea\minmea_parse_rmc(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-416)
@@ -5617,11 +5617,11 @@ ColumnCount:
       return: int
       run:
           const: sentence :@char "$GPRMC,123519,A,4807.038,N,01131.000,E,022.4,084.4,230394,003.1,W*6A"
-          fix :geo\minmea\struct_minmea_sentence_rmc
-          Standard\assert(geo\minmea_check(sentence 1))
-          Standard\assert(geo\minmea_parse_rmc(@fix sentence) && fix\valid)
-          Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
-          Standard\assert(math\fabs(geo\minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
+          fix :geo.minmea\struct_minmea_sentence_rmc
+          Standard\assert(geo.minmea_check(sentence 1))
+          Standard\assert(geo.minmea_parse_rmc(@fix sentence) && fix\valid)
+          Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\latitude)) - 48.1173) < 1e-5)
+          Standard\assert(math.fabs(geo.minmea_tocoord(@(fix\longitude)) - 11.5166666667) < 1e-5)
           Standard\assert(fix\time\hours = 12 && fix\time\minutes = 35 && fix\time\seconds = 19)
           Standard\puts("GPS = 48.117300, 11.516667; time = 12:35:19")
           return: 0
@@ -5631,7 +5631,7 @@ ColumnCount:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_gps_position.lm3&lang=ru&ref=main#line-1)
 
-- [`geo\minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841)
+- [`geo.minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841)
 
   **Фрагмент исходного примера:**
 
@@ -5656,7 +5656,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_vtg`](../../docs/core_catalog/bindings/geo.lm2#L3841):**
 
   ```lm2
-  geo\minmea\minmea_parse_vtg(input_frame input_sentence)
+  geo.minmea\minmea_parse_vtg(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-583)
@@ -5669,7 +5669,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855)
+- [`geo.minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855)
 
   **Фрагмент исходного примера:**
 
@@ -5694,7 +5694,7 @@ ColumnCount:
   **Форма вызова [`minmea_parse_zda`](../../docs/core_catalog/bindings/geo.lm2#L3855):**
 
   ```lm2
-  geo\minmea\minmea_parse_zda(input_frame input_sentence)
+  geo.minmea\minmea_parse_zda(input_frame input_sentence)
   ```
 
   **Реализация C:** [minmea.c:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-619)
@@ -5707,7 +5707,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728)
+- [`geo.minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728)
 
   Измените масштаб значения с фиксированной точкой на другой масштаб. Округляет в сторону нуля.
 
@@ -5734,7 +5734,7 @@ ColumnCount:
   **Форма вызова [`minmea_rescale`](../../docs/core_catalog/bindings/geo.lm2#L3728):**
 
   ```lm2
-  geo\minmea\minmea_rescale(input_f input_new_scale)
+  geo.minmea\minmea_rescale(input_f input_new_scale)
   ```
 
   **Реализация в заголовке:** [minmea.h:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-266) · [LMX adapter: geo.lm2:3719](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3719)
@@ -5747,7 +5747,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
+- [`geo.minmea_scan`](../../docs/core_catalog/bindings/help/geospatial_minmea.md#method-capi_22cb006ea8444816)
 
   Scanf-подобный процессор для предложений NMEA. Поддерживает следующие format: c — одиночный символ (char *) d — направление, возвращается как 1/-1, default 0 (int *) f — дробный, возвращается как значение + масштаб (struct minmea_float *) i — десятичный, ноль по умолчанию (int *) s — string (char *) t - идентификатор и type говорящего (объединение minmea_type *) D - дата (struct minmea_date *) T - отметка времени (struct minmea_time *) _ - игнорировать это field; - следующие field являются необязательными. В случае успеха возвращается true. Подробности смотрите в исходном коде библиотеки.
 
@@ -5763,14 +5763,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671)
+- [`geo.minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671)
 
   Получите идентификатор предложения в виде string.
 
   **Форма вызова [`minmea_sentence`](../../docs/core_catalog/bindings/geo.lm2#L3671):**
 
   ```lm2
-  geo\minmea\minmea_sentence(input_id)
+  geo.minmea\minmea_sentence(input_id)
   ```
 
   **Реализация C:** [minmea.c:370](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-370)
@@ -5783,7 +5783,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700)
+- [`geo.minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700)
 
   Определите идентификатор предложения.
 
@@ -5810,7 +5810,7 @@ ColumnCount:
   **Форма вызова [`minmea_sentence_id`](../../docs/core_catalog/bindings/geo.lm2#L3700):**
 
   ```lm2
-  geo\minmea\minmea_sentence_id(input_sentence input_strict)
+  geo.minmea\minmea_sentence_id(input_sentence input_strict)
   ```
 
   **Реализация C:** [minmea.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-377)
@@ -5823,14 +5823,14 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685)
+- [`geo.minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685)
 
   Определить идентификатор говорящего.
 
   **Форма вызова [`minmea_talker_id`](../../docs/core_catalog/bindings/geo.lm2#L3685):**
 
   ```lm2
-  geo\minmea\minmea_talker_id(input_talker input_sentence)
+  geo.minmea\minmea_talker_id(input_talker input_sentence)
   ```
 
   **Реализация C:** [minmea.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.c&lang=ru#line-339)
@@ -5843,7 +5843,7 @@ ColumnCount:
 
   [По теме: Как geodesics определяют расстояния и направления на Земле](../read.html?doc=html/reading/geodesy.ru.md&lang=ru)
 
-- [`geo\minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903)
+- [`geo.minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903)
 
   Преобразуйте значение с фиксированной точкой в значение с плавающей запятой. Возвращает NaN для значений "unknown".
 
@@ -5870,7 +5870,7 @@ ColumnCount:
   **Форма вызова [`minmea_tofloat`](../../docs/core_catalog/bindings/geo.lm2#L3903):**
 
   ```lm2
-  geo\minmea\minmea_tofloat(input_f)
+  geo.minmea\minmea_tofloat(input_f)
   ```
 
   **Реализация в заголовке:** [minmea.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminmea%2Fminmea.h&lang=ru#line-282) · [LMX adapter: geo.lm2:3890](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-3890)
@@ -5890,10 +5890,10 @@ ColumnCount:
 
 ```lm2
 ReadDecimal:
-    const: reading :@geo\minmea\struct_minmea_float
+    const: reading :@geo.minmea\struct_minmea_float
     return: float
     run:
-        return: geo\minmea\minmea_tofloat(reading)
+        return: geo.minmea\minmea_tofloat(reading)
 ```
 
 Деление на масштаб даёт 2,5. Единица измерения зависит от поля исходного сообщения.

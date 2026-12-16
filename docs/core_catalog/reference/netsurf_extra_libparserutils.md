@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/netsurf_extra_libparserutils.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [text\unicode](../bindings/text.lm2#L9839).
+Адаптеры: [text.unicode](../bindings/text.lm2#L9839).
 
 Версия: `0.2.5`.
 Записей: **57**; кандидатов вызова: **55**; scalar prototypes: **0**.
 
-Пакеты: `text\unicode`.
+Пакеты: `text.unicode`.
 CMake: `LMX::parserutils`.
 
 | Категория | Записи |

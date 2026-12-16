@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_fast_obj.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\scene](../bindings/image.lm2#L71566).
+Адаптеры: [image.scene](../bindings/image.lm2#L71566).
 
 Версия: `v1.3`.
 Записей: **63**; кандидатов вызова: **3**; scalar prototypes: **0**.
 
-Пакеты: `image\scene`.
+Пакеты: `image.scene`.
 CMake: `LMX::fast_obj`.
 
 | Категория | Записи |

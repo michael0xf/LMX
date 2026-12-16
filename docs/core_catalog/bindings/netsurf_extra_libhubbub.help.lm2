@@ -36,23 +36,23 @@ C99Help_netsurf_extra_libhubbub:
     ---
     Fixture:
         entry :[]char "capi_4cd886a8d69706ad"
-        adapter :[]char "document\\html\\hubbub_parser_completed"
-        call :[]char "document\\html\\hubbub_parser_completed"
+        adapter :[]char "document.html\\hubbub_parser_completed"
+        call :[]char "document.html\\hubbub_parser_completed"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "parser"
             meaning :[]char "Live UTF-8 hubbub parser with an admitted token handler installed through HUBBUB_PARSER_TOKEN_HANDLER, after successfully feeding exactly the bytes <p>LMX</p>; completion has not been called before."
     ---
     Contracts:
-        ObserveEofTokens :: (input0 :@document\html\libhubbub\hubbub_parser; nativeResult :document\html\libhubbub\hubbub_error; return: int)
-        ObserveTextIsLmx :: (input0 :@document\html\libhubbub\hubbub_parser; nativeResult :document\html\libhubbub\hubbub_error; return: []uint8_t)
+        ObserveEofTokens :: (input0 :@document.html\libhubbub\hubbub_parser; nativeResult :document.html\libhubbub\hubbub_error; return: int)
+        ObserveTextIsLmx :: (input0 :@document.html\libhubbub\hubbub_parser; nativeResult :document.html\libhubbub\hubbub_error; return: []uint8_t)
     ---
     Examples:
         usage:
-            parser :@document\html\libhubbub\hubbub_parser
-            return: document\html\libhubbub\hubbub_error
+            parser :@document.html\libhubbub\hubbub_parser
+            return: document.html\libhubbub\hubbub_error
             run:
-                return: document\html\hubbub_parser_completed(parser)
+                return: document.html\hubbub_parser_completed(parser)
     ---
     Tests:
         file :[]char "netsurf_extra_libhubbub.help.lm2"
@@ -72,7 +72,7 @@ C99Help_netsurf_extra_libhubbub:
             resultType :[]char "[]uint8_t"
             expected :[]char "[76, 77, 88]"
         behavior:
-            parser :@document\html\libhubbub\hubbub_parser
+            parser :@document.html\libhubbub\hubbub_parser
             observeEofTokens :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens
             observeTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx
             return: int
@@ -80,8 +80,8 @@ C99Help_netsurf_extra_libhubbub:
                 throws: copy(@(observeEofTokens\throws)) copy(@(observeTextIsLmx\throws))
                 savedEofTokens :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveEofTokens observeEofTokens
                 savedTextIsLmx :@C99Help_netsurf_extra_libhubbub\Contracts\ObserveTextIsLmx observeTextIsLmx
-                input00_00 :@document\html\libhubbub\hubbub_parser parser
-                actual00 :document\html\libhubbub\hubbub_error C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
+                input00_00 :@document.html\libhubbub\hubbub_parser parser
+                actual00 :document.html\libhubbub\hubbub_error C99Help_netsurf_extra_libhubbub\Examples\usage\run(input00_00)
                 if: actual00 != (0)
                     return: 0
                 observed0EofTokens :int savedEofTokens(input00_00 actual00)

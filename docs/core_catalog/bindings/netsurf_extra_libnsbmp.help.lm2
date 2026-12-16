@@ -35,8 +35,8 @@ C99Help_netsurf_extra_libnsbmp:
     ---
     Fixture:
         entry :[]char "capi_f7586062245cbde5"
-        adapter :[]char "image\\ico_find"
-        call :[]char "image\\ico_find"
+        adapter :[]char "image.ico_find"
+        call :[]char "image.ico_find"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "ico"
@@ -51,16 +51,16 @@ C99Help_netsurf_extra_libnsbmp:
             valueNotation :[]char "32"
     ---
     Contracts:
-        ObserveSelectedWidth :: (input0 :@image\libnsbmp\ico_collection; uint16_t: input1 input2; nativeResult :@image\libnsbmp\bmp_image; return: int)
-        ObserveSelectedHeight :: (input0 :@image\libnsbmp\ico_collection; uint16_t: input1 input2; nativeResult :@image\libnsbmp\bmp_image; return: int)
+        ObserveSelectedWidth :: (input0 :@image.libnsbmp\ico_collection; uint16_t: input1 input2; nativeResult :@image.libnsbmp\bmp_image; return: int)
+        ObserveSelectedHeight :: (input0 :@image.libnsbmp\ico_collection; uint16_t: input1 input2; nativeResult :@image.libnsbmp\bmp_image; return: int)
     ---
     Examples:
         usage:
-            ico :@image\libnsbmp\ico_collection
+            ico :@image.libnsbmp\ico_collection
             uint16_t: width height
-            return: @image\libnsbmp\bmp_image
+            return: @image.libnsbmp\bmp_image
             run:
-                return: image\ico_find(ico width height)
+                return: image.ico_find(ico width height)
     ---
     Tests:
         file :[]char "netsurf_extra_libnsbmp.help.lm2"
@@ -80,7 +80,7 @@ C99Help_netsurf_extra_libnsbmp:
             resultType :[]char "int"
             expected :[]char "32"
         behavior:
-            ico :@image\libnsbmp\ico_collection
+            ico :@image.libnsbmp\ico_collection
             uint16_t: width height
             observeSelectedWidth :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth
             observeSelectedHeight :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight
@@ -89,11 +89,11 @@ C99Help_netsurf_extra_libnsbmp:
                 throws: copy(@(observeSelectedWidth\throws)) copy(@(observeSelectedHeight\throws))
                 savedSelectedWidth :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedWidth observeSelectedWidth
                 savedSelectedHeight :@C99Help_netsurf_extra_libnsbmp\Contracts\ObserveSelectedHeight observeSelectedHeight
-                input00_00 :@image\libnsbmp\ico_collection ico
+                input00_00 :@image.libnsbmp\ico_collection ico
                 uint16_t:
                     input00_01 := width
                     input00_02 := height
-                actual00 :@image\libnsbmp\bmp_image C99Help_netsurf_extra_libnsbmp\Examples\usage\run(input00_00 input00_01 input00_02)
+                actual00 :@image.libnsbmp\bmp_image C99Help_netsurf_extra_libnsbmp\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 = 0
                     return: 0
                 observed0SelectedWidth :int savedSelectedWidth(input00_00 input00_01 input00_02 actual00)

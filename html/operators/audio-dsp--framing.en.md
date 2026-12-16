@@ -6,7 +6,7 @@ Frames and packet transmission — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 A frame generator combines a header, payload and protection settings into a signal. A synchronizer receives samples, detects a frame and delivers decoded data together with validation results.
 
@@ -31,14 +31,14 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata` | Completed-frame callback and user data. |
 | `_bps`, `_k`, `_m` | Bits per symbol, samples per symbol and filter delay in symbols. |
 
-- [`audio\dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26066)
+- [`audio.dsp\bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26066)
 
   create bpacketgen object
 
   **Call shape [`bpacketgen_create`](../../docs/core_catalog/bindings/audio.lm2#L26066):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\bpacketgen_create(input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   **C implementation:** [bpacketgen.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-75)
@@ -51,14 +51,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5382)
+- [`audio.dsp\bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5382)
 
   destroy bpacketgen object, freeing all internally-allocated memory
 
   **Call shape [`bpacketgen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5382):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_destroy(input__q)
+  audio.dsp\liquid_dsp\bpacketgen_destroy(input__q)
   ```
 
   **C implementation:** [bpacketgen.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-184)
@@ -71,14 +71,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10282)
+- [`audio.dsp\bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10282)
 
   Encode a raw message into a packet suitable for transmission
 
   **Call shape [`bpacketgen_encode`](../../docs/core_catalog/bindings/audio.lm2#L10282):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
+  audio.dsp\liquid_dsp\bpacketgen_encode(input__q input__msg_dec input__packet)
   ```
 
   <details>
@@ -98,14 +98,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5373)
+- [`audio.dsp\bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5373)
 
   return length of full packet
 
   **Call shape [`bpacketgen_get_packet_len`](../../docs/core_catalog/bindings/audio.lm2#L5373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
+  audio.dsp\liquid_dsp\bpacketgen_get_packet_len(input__q)
   ```
 
   <a id="worked-capi_a2d1a1fc5c72f1bd"></a>
@@ -114,7 +114,7 @@ Construct and recognize transmission frames and packets.
   Compare the result of `bpacketgen_get_packet_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
+  measured :uint audio.dsp\liquid_dsp\bpacketgen_get_packet_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -130,14 +130,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5388)
+- [`audio.dsp\bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5388)
 
   print bpacketgen internals to stdout
 
   **Call shape [`bpacketgen_print`](../../docs/core_catalog/bindings/audio.lm2#L5388):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_print(input__q)
+  audio.dsp\liquid_dsp\bpacketgen_print(input__q)
   ```
 
   <details>
@@ -157,14 +157,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10300)
+- [`audio.dsp\bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10300)
 
   re-create bpacketgen object from old object
 
   **Call shape [`bpacketgen_recreate`](../../docs/core_catalog/bindings/audio.lm2#L10300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\bpacketgen_recreate(input__q input__m input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   **C implementation:** [bpacketgen.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketgen.c&lang=en#line-136)
@@ -177,14 +177,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24265)
+- [`audio.dsp\bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24265)
 
   Create bpacketsync object, suitable for recovering data from a bpacketgen object
 
   **Call shape [`bpacketsync_create`](../../docs/core_catalog/bindings/audio.lm2#L24265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
+  audio.dsp\liquid_dsp\bpacketsync_create(input__m input__callback input__userdata)
   ```
 
   **C implementation:** [bpacketsync.c:102](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-102)
@@ -197,14 +197,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5399)
+- [`audio.dsp\bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5399)
 
   destroy bpacketsync object, freeing all internally-allocated memory
 
   **Call shape [`bpacketsync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_destroy(input__q)
+  audio.dsp\liquid_dsp\bpacketsync_destroy(input__q)
   ```
 
   **C implementation:** [bpacketsync.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-161)
@@ -217,14 +217,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10315)
+- [`audio.dsp\bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10315)
 
   run synchronizer on array of input bytes
 
   **Call shape [`bpacketsync_execute`](../../docs/core_catalog/bindings/audio.lm2#L10315):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
+  audio.dsp\liquid_dsp\bpacketsync_execute(input__q input__bytes input__n)
   ```
 
   <details>
@@ -244,14 +244,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10328)
+- [`audio.dsp\bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10328)
 
   execute one bit at a time
 
   **Call shape [`bpacketsync_execute_bit`](../../docs/core_catalog/bindings/audio.lm2#L10328):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
+  audio.dsp\liquid_dsp\bpacketsync_execute_bit(input__q input__bit)
   ```
 
   **C implementation:** [bpacketsync.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-268)
@@ -264,14 +264,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10340)
+- [`audio.dsp\bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10340)
 
   run synchronizer on input byte
 
   **Call shape [`bpacketsync_execute_byte`](../../docs/core_catalog/bindings/audio.lm2#L10340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
+  audio.dsp\liquid_dsp\bpacketsync_execute_byte(input__q input__byte)
   ```
 
   **C implementation:** [bpacketsync.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-229)
@@ -284,14 +284,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10355)
+- [`audio.dsp\bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10355)
 
   run synchronizer on input symbol
 
   **Call shape [`bpacketsync_execute_sym`](../../docs/core_catalog/bindings/audio.lm2#L10355):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
+  audio.dsp\liquid_dsp\bpacketsync_execute_sym(input__q input__sym input__bps)
   ```
 
   **C implementation:** [bpacketsync.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-247)
@@ -304,14 +304,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5405)
+- [`audio.dsp\bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5405)
 
   print bpacketsync internals to stdout
 
   **Call shape [`bpacketsync_print`](../../docs/core_catalog/bindings/audio.lm2#L5405):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_print(input__q)
+  audio.dsp\liquid_dsp\bpacketsync_print(input__q)
   ```
 
   **C implementation:** [bpacketsync.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-180)
@@ -324,14 +324,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5411)
+- [`audio.dsp\bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5411)
 
   reset bpacketsync internal state
 
   **Call shape [`bpacketsync_reset`](../../docs/core_catalog/bindings/audio.lm2#L5411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\bpacketsync_reset(input__q)
+  audio.dsp\liquid_dsp\bpacketsync_reset(input__q)
   ```
 
   **C implementation:** [bpacketsync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fbpacketsync.c&lang=en#line-196)
@@ -344,14 +344,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24827)
+- [`audio.dsp\packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24827)
 
   Compute the number of decoded bytes before packetizing
 
   **Call shape [`packetizer_compute_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24827):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\packetizer_compute_dec_msg_len(input__k input__crc input__fec0 input__fec1)
   ```
 
   <details>
@@ -371,14 +371,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24841)
+- [`audio.dsp\packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24841)
 
   Compute the number of encoded bytes after packetizing
 
   **Call shape [`packetizer_compute_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L24841):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\packetizer_compute_enc_msg_len(input__n input__crc input__fec0 input__fec1)
   ```
 
   <details>
@@ -398,14 +398,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27783)
+- [`audio.dsp\packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27783)
 
   Copy object including all internal objects and state
 
   **Call shape [`packetizer_copy`](../../docs/core_catalog/bindings/audio.lm2#L27783):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_copy(input__p)
+  audio.dsp\liquid_dsp\packetizer_copy(input__p)
   ```
 
   <details>
@@ -425,14 +425,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24813)
+- [`audio.dsp\packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24813)
 
   Create packetizer object _n : number of uncoded input bytes
 
   **Call shape [`packetizer_create`](../../docs/core_catalog/bindings/audio.lm2#L24813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\packetizer_create(input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   <details>
@@ -454,14 +454,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17797)
+- [`audio.dsp\packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17797)
 
   Execute the packetizer to decode an input message, return validity check of resulting data
 
   **Call shape [`packetizer_decode`](../../docs/core_catalog/bindings/audio.lm2#L17797):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
+  audio.dsp\liquid_dsp\packetizer_decode(input__p input__pkt input__msg)
   ```
 
   **C implementation:** [packetizer.c:346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-346)
@@ -474,14 +474,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17805)
+- [`audio.dsp\packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17805)
 
   Execute the packetizer to decode an input message, return validity check of resulting data
 
   **Call shape [`packetizer_decode_soft`](../../docs/core_catalog/bindings/audio.lm2#L17805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
+  audio.dsp\liquid_dsp\packetizer_decode_soft(input__p input__pkt input__msg)
   ```
 
   **C implementation:** [packetizer.c:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-395)
@@ -494,14 +494,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27819)
+- [`audio.dsp\packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27819)
 
   Destroy packetizer object
 
   **Call shape [`packetizer_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27819):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_destroy(input__p)
+  audio.dsp\liquid_dsp\packetizer_destroy(input__p)
   ```
 
   <details>
@@ -521,14 +521,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17783)
+- [`audio.dsp\packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17783)
 
   Execute the packetizer on an input message
 
   **Call shape [`packetizer_encode`](../../docs/core_catalog/bindings/audio.lm2#L17783):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
+  audio.dsp\liquid_dsp\packetizer_encode(input__p input__msg input__pkt)
   ```
 
   **C implementation:** [packetizer.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-293)
@@ -541,14 +541,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27793)
+- [`audio.dsp\packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27793)
 
   Get the specified data integrity check
 
   **Call shape [`packetizer_get_crc`](../../docs/core_catalog/bindings/audio.lm2#L27793):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_crc(input__p)
+  audio.dsp\liquid_dsp\packetizer_get_crc(input__p)
   ```
 
   **C implementation:** [packetizer.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-273)
@@ -561,14 +561,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27835)
+- [`audio.dsp\packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27835)
 
   Get the length of the decoded message
 
   **Call shape [`packetizer_get_dec_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27835):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
+  audio.dsp\liquid_dsp\packetizer_get_dec_msg_len(input__p)
   ```
 
   <details>
@@ -588,14 +588,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27841)
+- [`audio.dsp\packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27841)
 
   Get the length of the encoded message
 
   **Call shape [`packetizer_get_enc_msg_len`](../../docs/core_catalog/bindings/audio.lm2#L27841):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
+  audio.dsp\liquid_dsp\packetizer_get_enc_msg_len(input__p)
   ```
 
   <details>
@@ -615,14 +615,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27803)
+- [`audio.dsp\packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27803)
 
   Get the specified inner forward error-correction scheme
 
   **Call shape [`packetizer_get_fec0`](../../docs/core_catalog/bindings/audio.lm2#L27803):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_fec0(input__p)
+  audio.dsp\liquid_dsp\packetizer_get_fec0(input__p)
   ```
 
   **C implementation:** [packetizer.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-278)
@@ -635,14 +635,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27809)
+- [`audio.dsp\packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27809)
 
   Get the specified outer forward error-correction scheme
 
   **Call shape [`packetizer_get_fec1`](../../docs/core_catalog/bindings/audio.lm2#L27809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_get_fec1(input__p)
+  audio.dsp\liquid_dsp\packetizer_get_fec1(input__p)
   ```
 
   **C implementation:** [packetizer.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffec%2Fsrc%2Fpacketizer.c&lang=en#line-283)
@@ -655,14 +655,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27825)
+- [`audio.dsp\packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27825)
 
   Print packetizer object internals
 
   **Call shape [`packetizer_print`](../../docs/core_catalog/bindings/audio.lm2#L27825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_print(input__p)
+  audio.dsp\liquid_dsp\packetizer_print(input__p)
   ```
 
   <details>
@@ -682,14 +682,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17822)
+- [`audio.dsp\packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17822)
 
   Re-create packetizer object _n : number of uncoded input bytes
 
   **Call shape [`packetizer_recreate`](../../docs/core_catalog/bindings/audio.lm2#L17822):**
 
   ```lm2
-  audio\dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
+  audio.dsp\liquid_dsp\packetizer_recreate(input__p input__dec_msg_len input__crc input__fec0 input__fec1)
   ```
 
   <details>
@@ -723,14 +723,14 @@ Construct and recognize transmission frames and packets.
 | `_callback`, `_userdata`, `_context` | Detected-frame callback and its user data. |
 | `_stats`, `_filename` | Decoding statistics and filename for diagnostic output. |
 
-- [`audio\dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6288)
+- [`audio.dsp\dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6288)
 
   copy object
 
   **Call shape [`dsssframe64gen_copy`](../../docs/core_catalog/bindings/audio.lm2#L6288):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
+  audio.dsp\liquid_dsp\dsssframe64gen_copy(input_q_orig)
   ```
 
   **C implementation:** [dsssframe64gen.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-93)
@@ -743,7 +743,7 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64gen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5b5409f92039cc4)
+- [`audio.dsp\dsssframe64gen_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f5b5409f92039cc4)
 
   create dsssframe64gen object
 
@@ -759,14 +759,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6262)
+- [`audio.dsp\dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6262)
 
   destroy dsssframe64gen object
 
   **Call shape [`dsssframe64gen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
+  audio.dsp\liquid_dsp\dsssframe64gen_destroy(input__q)
   ```
 
   **C implementation:** [dsssframe64gen.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-112)
@@ -779,14 +779,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11180)
+- [`audio.dsp\dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11180)
 
   generate a frame _frame : output frame samples, [size: dsssframegen64gen_get_frame_len() x 1]
 
   **Call shape [`dsssframe64gen_execute`](../../docs/core_catalog/bindings/audio.lm2#L11180):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
+  audio.dsp\liquid_dsp\dsssframe64gen_execute(input__q input__header input__payload input__buf)
   ```
 
   **C implementation:** [dsssframe64gen.c:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-144)
@@ -799,14 +799,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6278)
+- [`audio.dsp\dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6278)
 
   get length of assembled frame (samples)
 
   **Call shape [`dsssframe64gen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L6278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
+  audio.dsp\liquid_dsp\dsssframe64gen_get_frame_len(input__q)
   ```
 
   <details>
@@ -826,14 +826,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6268)
+- [`audio.dsp\dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6268)
 
   print dsssframe64gen object internals
 
   **Call shape [`dsssframe64gen_print`](../../docs/core_catalog/bindings/audio.lm2#L6268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64gen_print(input__q)
+  audio.dsp\liquid_dsp\dsssframe64gen_print(input__q)
   ```
 
   **C implementation:** [dsssframe64gen.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64gen.c&lang=en#line-126)
@@ -846,14 +846,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6358)
+- [`audio.dsp\dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6358)
 
   copy object
 
   **Call shape [`dsssframe64sync_copy`](../../docs/core_catalog/bindings/audio.lm2#L6358):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
+  audio.dsp\liquid_dsp\dsssframe64sync_copy(input_q_orig)
   ```
 
   **C implementation:** [dsssframe64sync.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-138)
@@ -866,14 +866,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14309)
+- [`audio.dsp\dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14309)
 
   create dsssframe64sync object _context : user-defined data object passed to callback
 
   **Call shape [`dsssframe64sync_create`](../../docs/core_catalog/bindings/audio.lm2#L14309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\dsssframe64sync_create(input__callback input__userdata)
   ```
 
   **C implementation:** [dsssframe64sync.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-87)
@@ -886,14 +886,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6325)
+- [`audio.dsp\dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6325)
 
   destroy frame synchronizer object, freeing all internal memory
 
   **Call shape [`dsssframe64sync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_destroy(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-163)
@@ -906,14 +906,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11246)
+- [`audio.dsp\dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11246)
 
   execute frame synchronizer
 
   **Call shape [`dsssframe64sync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11246):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\dsssframe64sync_execute(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [dsssframe64sync.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-230)
@@ -926,14 +926,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6315)
+- [`audio.dsp\dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6315)
 
   retrieve frame data statistics
 
   **Call shape [`dsssframe64sync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6315):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_get_framedatastats(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-271)
@@ -946,14 +946,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6299)
+- [`audio.dsp\dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6299)
 
   get carrier offset search range [radians/sample]
 
   **Call shape [`dsssframe64sync_get_range`](../../docs/core_catalog/bindings/audio.lm2#L6299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_get_range(input__q)
   ```
 
   <details>
@@ -973,14 +973,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6305)
+- [`audio.dsp\dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6305)
 
   get detection threshold
 
   **Call shape [`dsssframe64sync_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L6305):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_get_threshold(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-246)
@@ -993,12 +993,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6330)
+- [`audio.dsp\dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6330)
 
   **Call shape [`dsssframe64sync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6330):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_is_frame_open(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-205)
@@ -1011,14 +1011,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6336)
+- [`audio.dsp\dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6336)
 
   print frame synchronizer object internals
 
   **Call shape [`dsssframe64sync_print`](../../docs/core_catalog/bindings/audio.lm2#L6336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_print(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_print(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-177)
@@ -1031,14 +1031,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6342)
+- [`audio.dsp\dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6342)
 
   reset frame synchronizer object
 
   **Call shape [`dsssframe64sync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_reset(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_reset(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-187)
@@ -1051,14 +1051,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6348)
+- [`audio.dsp\dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6348)
 
   reset frame data statistics
 
   **Call shape [`dsssframe64sync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\dsssframe64sync_reset_framedatastats(input__q)
   ```
 
   **C implementation:** [dsssframe64sync.c:265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-265)
@@ -1071,14 +1071,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11218)
+- [`audio.dsp\dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11218)
 
   set the callback function
 
   **Call shape [`dsssframe64sync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L11218):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
+  audio.dsp\liquid_dsp\dsssframe64sync_set_callback(input__q input__callback)
   ```
 
   **C implementation:** [dsssframe64sync.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-211)
@@ -1091,14 +1091,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11231)
+- [`audio.dsp\dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11231)
 
   set the user-defined data field (context)
 
   **Call shape [`dsssframe64sync_set_context`](../../docs/core_catalog/bindings/audio.lm2#L11231):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
+  audio.dsp\liquid_dsp\dsssframe64sync_set_context(input__q input__context)
   ```
 
   **C implementation:** [dsssframe64sync.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-219)
@@ -1111,14 +1111,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11193)
+- [`audio.dsp\dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11193)
 
   set carrier offset search range
 
   **Call shape [`dsssframe64sync_set_range`](../../docs/core_catalog/bindings/audio.lm2#L11193):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
+  audio.dsp\liquid_dsp\dsssframe64sync_set_range(input__q input__dphi_max)
   ```
 
   **C implementation:** [dsssframe64sync.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-252)
@@ -1131,14 +1131,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11205)
+- [`audio.dsp\dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11205)
 
   set detection threshold
 
   **Call shape [`dsssframe64sync_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L11205):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
+  audio.dsp\liquid_dsp\dsssframe64sync_set_threshold(input__q input__threshold)
   ```
 
   **C implementation:** [dsssframe64sync.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframe64sync.c&lang=en#line-239)
@@ -1151,14 +1151,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11262)
+- [`audio.dsp\dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11262)
 
   assemble a frame from an array of data
 
   **Call shape [`dsssframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L11262):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
+  audio.dsp\liquid_dsp\dsssframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   **C implementation:** [dsssframegen.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-267)
@@ -1171,12 +1171,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28467)
+- [`audio.dsp\dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28467)
 
   **Call shape [`dsssframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28467):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_create(input__props)
+  audio.dsp\liquid_dsp\dsssframegen_create(input__props)
   ```
 
   **C implementation:** [dsssframegen.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-106)
@@ -1189,12 +1189,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6368)
+- [`audio.dsp\dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6368)
 
   **Call shape [`dsssframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\dsssframegen_destroy(input__q)
   ```
 
   **C implementation:** [dsssframegen.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-157)
@@ -1207,12 +1207,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6387)
+- [`audio.dsp\dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6387)
 
   **Call shape [`dsssframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L6387):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\dsssframegen_getframelen(input__q)
   ```
 
   **C implementation:** [dsssframegen.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-252)
@@ -1225,12 +1225,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11274)
+- [`audio.dsp\dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11274)
 
   **Call shape [`dsssframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L11274):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
+  audio.dsp\liquid_dsp\dsssframegen_getprops(input__q input__props)
   ```
 
   **C implementation:** [dsssframegen.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-194)
@@ -1243,12 +1243,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6373)
+- [`audio.dsp\dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6373)
 
   **Call shape [`dsssframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L6373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
+  audio.dsp\liquid_dsp\dsssframegen_is_assembled(input__q)
   ```
 
   **C implementation:** [dsssframegen.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-189)
@@ -1261,12 +1261,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6378)
+- [`audio.dsp\dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6378)
 
   **Call shape [`dsssframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L6378):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_reset(input__q)
+  audio.dsp\liquid_dsp\dsssframegen_reset(input__q)
   ```
 
   **C implementation:** [dsssframegen.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-177)
@@ -1279,12 +1279,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11312)
+- [`audio.dsp\dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11312)
 
   **Call shape [`dsssframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11312):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\dsssframegen_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [dsssframegen.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-222)
@@ -1297,12 +1297,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11280)
+- [`audio.dsp\dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11280)
 
   **Call shape [`dsssframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11280):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\dsssframegen_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [dsssframegen.c:234](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-234)
@@ -1315,12 +1315,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11286)
+- [`audio.dsp\dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11286)
 
   **Call shape [`dsssframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L11286):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
+  audio.dsp\liquid_dsp\dsssframegen_setprops(input__q input__props)
   ```
 
   **C implementation:** [dsssframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-200)
@@ -1333,12 +1333,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11300)
+- [`audio.dsp\dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11300)
 
   **Call shape [`dsssframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L11300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
+  audio.dsp\liquid_dsp\dsssframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
   **C implementation:** [dsssframegen.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframegen.c&lang=en#line-305)
@@ -1351,12 +1351,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14320)
+- [`audio.dsp\dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14320)
 
   **Call shape [`dsssframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14320):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\dsssframesync_create(input__callback input__userdata)
   ```
 
   **C implementation:** [dsssframesync.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-106)
@@ -1369,12 +1369,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6406)
+- [`audio.dsp\dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6406)
 
   **Call shape [`dsssframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L6406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_debug_disable(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-585)
@@ -1387,12 +1387,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6411)
+- [`audio.dsp\dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6411)
 
   **Call shape [`dsssframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L6411):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_debug_enable(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-580)
@@ -1405,12 +1405,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11324)
+- [`audio.dsp\dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11324)
 
   **Call shape [`dsssframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L11324):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\dsssframesync_debug_print(input__q input__filename)
   ```
 
   **C implementation:** [dsssframesync.c:590](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-590)
@@ -1423,12 +1423,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11336)
+- [`audio.dsp\dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11336)
 
   **Call shape [`dsssframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L11336):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\dsssframesync_decode_header_soft(input__q input__soft)
   ```
 
   **C implementation:** [dsssframesync.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-237)
@@ -1441,12 +1441,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11342)
+- [`audio.dsp\dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11342)
 
   **Call shape [`dsssframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L11342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\dsssframesync_decode_payload_soft(input__q input__soft)
   ```
 
   **C implementation:** [dsssframesync.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-243)
@@ -1459,12 +1459,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6416)
+- [`audio.dsp\dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6416)
 
   **Call shape [`dsssframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_destroy(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-165)
@@ -1477,12 +1477,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11368)
+- [`audio.dsp\dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11368)
 
   **Call shape [`dsssframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L11368):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\dsssframesync_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [dsssframesync.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-266)
@@ -1495,12 +1495,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6397)
+- [`audio.dsp\dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6397)
 
   **Call shape [`dsssframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6397):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_get_framedatastats(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-575)
@@ -1513,12 +1513,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6421)
+- [`audio.dsp\dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6421)
 
   **Call shape [`dsssframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L6421):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_is_frame_open(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-213)
@@ -1531,12 +1531,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6426)
+- [`audio.dsp\dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6426)
 
   **Call shape [`dsssframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L6426):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_print(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_print(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-190)
@@ -1549,12 +1549,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6431)
+- [`audio.dsp\dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6431)
 
   **Call shape [`dsssframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L6431):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_reset(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_reset(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-196)
@@ -1567,12 +1567,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6436)
+- [`audio.dsp\dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6436)
 
   **Call shape [`dsssframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L6436):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\dsssframesync_reset_framedatastats(input__q)
   ```
 
   **C implementation:** [dsssframesync.c:570](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-570)
@@ -1585,12 +1585,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11380)
+- [`audio.dsp\dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11380)
 
   **Call shape [`dsssframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L11380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\dsssframesync_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [dsssframesync.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-218)
@@ -1603,12 +1603,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11354)
+- [`audio.dsp\dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11354)
 
   **Call shape [`dsssframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L11354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\dsssframesync_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [dsssframesync.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fdsssframesync.c&lang=en#line-249)
@@ -1621,14 +1621,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13898)
+- [`audio.dsp\flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13898)
 
   assemble a frame from an array of data
 
   **Call shape [`flexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L13898):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
+  audio.dsp\liquid_dsp\flexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   <details>
@@ -1649,14 +1649,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28487)
+- [`audio.dsp\flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28487)
 
   create flexframegen object
 
   **Call shape [`flexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L28487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_create(input__props)
+  audio.dsp\liquid_dsp\flexframegen_create(input__props)
   ```
 
   **C implementation:** [flexframegen.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-108)
@@ -1669,14 +1669,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7830)
+- [`audio.dsp\flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7830)
 
   destroy flexframegen object
 
   **Call shape [`flexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7830):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\flexframegen_destroy(input__q)
   ```
 
   **C implementation:** [flexframegen.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-153)
@@ -1689,14 +1689,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7858)
+- [`audio.dsp\flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7858)
 
   get length of assembled frame (samples)
 
   **Call shape [`flexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L7858):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\flexframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_a717cccd72a14c68"></a>
@@ -1705,7 +1705,7 @@ Construct and recognize transmission frames and packets.
   Compare the result of `flexframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\flexframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\flexframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1728,14 +1728,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13911)
+- [`audio.dsp\flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13911)
 
   get frame properties
 
   **Call shape [`flexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L13911):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
+  audio.dsp\liquid_dsp\flexframegen_getprops(input__q input__props)
   ```
 
   <details>
@@ -1755,14 +1755,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7836)
+- [`audio.dsp\flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7836)
 
   Return flag indicating if frame is assembled or not
 
   **Call shape [`flexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L7836):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_is_assembled(input__q)
+  audio.dsp\liquid_dsp\flexframegen_is_assembled(input__q)
   ```
 
   <details>
@@ -1782,14 +1782,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7842)
+- [`audio.dsp\flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7842)
 
   print flexframegen object internals
 
   **Call shape [`flexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L7842):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_print(input__q)
+  audio.dsp\liquid_dsp\flexframegen_print(input__q)
   ```
 
   **C implementation:** [flexframegen.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-174)
@@ -1802,14 +1802,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7848)
+- [`audio.dsp\flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7848)
 
   reset flexframegen object internals
 
   **Call shape [`flexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L7848):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_reset(input__q)
+  audio.dsp\liquid_dsp\flexframegen_reset(input__q)
   ```
 
   **C implementation:** [flexframegen.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-203)
@@ -1822,14 +1822,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13954)
+- [`audio.dsp\flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13954)
 
   set length of user-defined portion of header
 
   **Call shape [`flexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L13954):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\flexframegen_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [flexframegen.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-262)
@@ -1842,14 +1842,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13918)
+- [`audio.dsp\flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13918)
 
   set properties for header section
 
   **Call shape [`flexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L13918):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\flexframegen_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [flexframegen.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-297)
@@ -1862,14 +1862,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13925)
+- [`audio.dsp\flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13925)
 
   set frame properties
 
   **Call shape [`flexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L13925):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
+  audio.dsp\liquid_dsp\flexframegen_setprops(input__q input__props)
   ```
 
   <details>
@@ -1889,14 +1889,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13941)
+- [`audio.dsp\flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13941)
 
   write samples of assembled frame, two samples at a time, returning '1' when frame is complete, '0' otherwise. Zeros will be written to the buffer if the frame is not assembled
 
   **Call shape [`flexframegen_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L13941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
+  audio.dsp\liquid_dsp\flexframegen_write_samples(input__q input__buffer input__buffer_len)
   ```
 
   **C implementation:** [flexframegen.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-408)
@@ -1909,12 +1909,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28477)
+- [`audio.dsp\flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28477)
 
   **Call shape [`flexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28477):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
+  audio.dsp\liquid_dsp\flexframegenprops_init_default(input__fgprops)
   ```
 
   **C implementation:** [flexframegen.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframegen.c&lang=en#line-58)
@@ -1927,14 +1927,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14332)
+- [`audio.dsp\flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14332)
 
   create flexframesync object
 
   **Call shape [`flexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L14332):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\flexframesync_create(input__callback input__userdata)
   ```
 
   <details>
@@ -1954,14 +1954,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7879)
+- [`audio.dsp\flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7879)
 
   Disable debugging capabilities
 
   **Call shape [`flexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L7879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\flexframesync_debug_disable(input__q)
   ```
 
   <details>
@@ -1981,14 +1981,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7885)
+- [`audio.dsp\flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7885)
 
   Enable debugging capabilities
 
   **Call shape [`flexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L7885):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\flexframesync_debug_enable(input__q)
   ```
 
   <details>
@@ -2008,14 +2008,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13967)
+- [`audio.dsp\flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13967)
 
   Export debugging to particular file
 
   **Call shape [`flexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L13967):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\flexframesync_debug_print(input__q input__filename)
   ```
 
   <details>
@@ -2035,14 +2035,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13980)
+- [`audio.dsp\flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13980)
 
   enable or disable soft decoding of header
 
   **Call shape [`flexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L13980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\flexframesync_decode_header_soft(input__q input__soft)
   ```
 
   **C implementation:** [flexframesync.c:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-343)
@@ -2055,14 +2055,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13987)
+- [`audio.dsp\flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13987)
 
   enable or disable soft decoding of payload
 
   **Call shape [`flexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L13987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\flexframesync_decode_payload_soft(input__q input__soft)
   ```
 
   **C implementation:** [flexframesync.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-350)
@@ -2075,14 +2075,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7891)
+- [`audio.dsp\flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7891)
 
   destroy frame synchronizer
 
   **Call shape [`flexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L7891):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\flexframesync_destroy(input__q)
   ```
 
   <details>
@@ -2102,14 +2102,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14015)
+- [`audio.dsp\flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14015)
 
   push samples through frame synchronizer
 
   **Call shape [`flexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L14015):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\flexframesync_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [flexframesync.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-382)
@@ -2122,14 +2122,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7869)
+- [`audio.dsp\flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7869)
 
   Get frame data statistics
 
   **Call shape [`flexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7869):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\flexframesync_get_framedatastats(input__q)
   ```
 
   <details>
@@ -2149,14 +2149,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7897)
+- [`audio.dsp\flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7897)
 
   has frame been detected?
 
   **Call shape [`flexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L7897):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\flexframesync_is_frame_open(input__q)
   ```
 
   **C implementation:** [flexframesync.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-309)
@@ -2169,14 +2169,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7903)
+- [`audio.dsp\flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7903)
 
   print frame synchronizer internal properties
 
   **Call shape [`flexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L7903):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_print(input__q)
+  audio.dsp\liquid_dsp\flexframesync_print(input__q)
   ```
 
   <details>
@@ -2196,14 +2196,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7909)
+- [`audio.dsp\flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7909)
 
   reset frame synchronizer internal state
 
   **Call shape [`flexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L7909):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_reset(input__q)
+  audio.dsp\liquid_dsp\flexframesync_reset(input__q)
   ```
 
   <details>
@@ -2223,14 +2223,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7915)
+- [`audio.dsp\flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7915)
 
   Reset frame data statistics
 
   **Call shape [`flexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L7915):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\flexframesync_reset_framedatastats(input__q)
   ```
 
   <details>
@@ -2250,14 +2250,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14028)
+- [`audio.dsp\flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14028)
 
   change length of user-defined region in header
 
   **Call shape [`flexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L14028):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\flexframesync_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [flexframesync.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-314)
@@ -2270,14 +2270,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14000)
+- [`audio.dsp\flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14000)
 
   set properties for header section
 
   **Call shape [`flexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L14000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\flexframesync_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [flexframesync.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fflexframesync.c&lang=en#line-357)
@@ -2290,14 +2290,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28532)
+- [`audio.dsp\framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28532)
 
   print framedatastats object
 
   **Call shape [`framedatastats_print`](../../docs/core_catalog/bindings/audio.lm2#L28532):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framedatastats_print(input__stats)
+  audio.dsp\liquid_dsp\framedatastats_print(input__stats)
   ```
 
   **C implementation:** [framedatastats.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=en#line-51)
@@ -2310,14 +2310,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28538)
+- [`audio.dsp\framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28538)
 
   reset framedatastats object
 
   **Call shape [`framedatastats_reset`](../../docs/core_catalog/bindings/audio.lm2#L28538):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framedatastats_reset(input__stats)
+  audio.dsp\liquid_dsp\framedatastats_reset(input__stats)
   ```
 
   **C implementation:** [framedatastats.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframedatastats.c&lang=en#line-38)
@@ -2330,14 +2330,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8468)
+- [`audio.dsp\framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8468)
 
   Copy frame generator object
 
   **Call shape [`framegen64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8468):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_copy(input__q)
+  audio.dsp\liquid_dsp\framegen64_copy(input__q)
   ```
 
   <details>
@@ -2357,7 +2357,7 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framegen64_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93eda03a1eacaa7a)
+- [`audio.dsp\framegen64_create`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_93eda03a1eacaa7a)
 
   Create frame generator
 
@@ -2373,14 +2373,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8478)
+- [`audio.dsp\framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8478)
 
   Destroy frame generator, freeing all internal memory
 
   **Call shape [`framegen64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8478):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_destroy(input__q)
+  audio.dsp\liquid_dsp\framegen64_destroy(input__q)
   ```
 
   <details>
@@ -2400,14 +2400,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14203)
+- [`audio.dsp\framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14203)
 
   Generate frame given input header and payload fields
 
   **Call shape [`framegen64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14203):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
+  audio.dsp\liquid_dsp\framegen64_execute(input__q input__header input__payload input__frame)
   ```
 
   **C implementation:** [framegen64.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframegen64.c&lang=en#line-149)
@@ -2420,14 +2420,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8484)
+- [`audio.dsp\framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8484)
 
   print frame generator internal properties
 
   **Call shape [`framegen64_print`](../../docs/core_catalog/bindings/audio.lm2#L8484):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framegen64_print(input__q)
+  audio.dsp\liquid_dsp\framegen64_print(input__q)
   ```
 
   <details>
@@ -2447,14 +2447,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8495)
+- [`audio.dsp\framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8495)
 
   Copy frame synchronizer object
 
   **Call shape [`framesync64_copy`](../../docs/core_catalog/bindings/audio.lm2#L8495):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_copy(input__q)
+  audio.dsp\liquid_dsp\framesync64_copy(input__q)
   ```
 
   <details>
@@ -2474,14 +2474,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14344)
+- [`audio.dsp\framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14344)
 
   create framesync64 object
 
   **Call shape [`framesync64_create`](../../docs/core_catalog/bindings/audio.lm2#L14344):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
+  audio.dsp\liquid_dsp\framesync64_create(input__callback input__userdata)
   ```
 
   <details>
@@ -2501,14 +2501,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8541)
+- [`audio.dsp\framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8541)
 
   DEPRECATED: disable debugging
 
   **Call shape [`framesync64_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L8541):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_disable(input__q)
+  audio.dsp\liquid_dsp\framesync64_debug_disable(input__q)
   ```
 
   **C implementation:** [framesync64.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-300)
@@ -2521,14 +2521,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8547)
+- [`audio.dsp\framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8547)
 
   DEPRECATED: enable debugging
 
   **Call shape [`framesync64_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L8547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_enable(input__q)
+  audio.dsp\liquid_dsp\framesync64_debug_enable(input__q)
   ```
 
   **C implementation:** [framesync64.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-294)
@@ -2541,14 +2541,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14216)
+- [`audio.dsp\framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14216)
 
   DEPRECATED: print debugging information
 
   **Call shape [`framesync64_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L14216):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\framesync64_debug_print(input__q input__filename)
   ```
 
   **C implementation:** [framesync64.c:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-306)
@@ -2561,14 +2561,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8553)
+- [`audio.dsp\framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8553)
 
   Destroy frame synchronizer, freeing all internal memory
 
   **Call shape [`framesync64_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8553):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_destroy(input__q)
+  audio.dsp\liquid_dsp\framesync64_destroy(input__q)
   ```
 
   <details>
@@ -2588,14 +2588,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14296)
+- [`audio.dsp\framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14296)
 
   Push samples through frame synchronizer
 
   **Call shape [`framesync64_execute`](../../docs/core_catalog/bindings/audio.lm2#L14296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\framesync64_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [framesync64.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-229)
@@ -2608,14 +2608,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8505)
+- [`audio.dsp\framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8505)
 
   get name of last file written
 
   **Call shape [`framesync64_get_filename`](../../docs/core_catalog/bindings/audio.lm2#L8505):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_filename(input__q)
+  audio.dsp\liquid_dsp\framesync64_get_filename(input__q)
   ```
 
   <details>
@@ -2635,14 +2635,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8531)
+- [`audio.dsp\framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8531)
 
   Get frame data statistics
 
   **Call shape [`framesync64_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8531):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\framesync64_get_framedatastats(input__q)
   ```
 
   <details>
@@ -2662,14 +2662,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8581)
+- [`audio.dsp\framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8581)
 
   get number of files exported
 
   **Call shape [`framesync64_get_num_files_exported`](../../docs/core_catalog/bindings/audio.lm2#L8581):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
+  audio.dsp\liquid_dsp\framesync64_get_num_files_exported(input__q)
   ```
 
   **C implementation:** [framesync64.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-362)
@@ -2682,14 +2682,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8511)
+- [`audio.dsp\framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8511)
 
   get prefix for exporting debugging files
 
   **Call shape [`framesync64_get_prefix`](../../docs/core_catalog/bindings/audio.lm2#L8511):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_prefix(input__q)
+  audio.dsp\liquid_dsp\framesync64_get_prefix(input__q)
   ```
 
   **C implementation:** [framesync64.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-356)
@@ -2702,14 +2702,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8521)
+- [`audio.dsp\framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8521)
 
   Get frame detection threshold
 
   **Call shape [`framesync64_get_threshold`](../../docs/core_catalog/bindings/audio.lm2#L8521):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_get_threshold(input__q)
+  audio.dsp\liquid_dsp\framesync64_get_threshold(input__q)
   ```
 
   <details>
@@ -2729,14 +2729,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8559)
+- [`audio.dsp\framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8559)
 
   Print frame synchronizer internal properties
 
   **Call shape [`framesync64_print`](../../docs/core_catalog/bindings/audio.lm2#L8559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_print(input__q)
+  audio.dsp\liquid_dsp\framesync64_print(input__q)
   ```
 
   <details>
@@ -2756,14 +2756,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8565)
+- [`audio.dsp\framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8565)
 
   Reset frame synchronizer internal state
 
   **Call shape [`framesync64_reset`](../../docs/core_catalog/bindings/audio.lm2#L8565):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_reset(input__q)
+  audio.dsp\liquid_dsp\framesync64_reset(input__q)
   ```
 
   <details>
@@ -2783,14 +2783,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8571)
+- [`audio.dsp\framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8571)
 
   Reset frame data statistics
 
   **Call shape [`framesync64_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L8571):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\framesync64_reset_framedatastats(input__q)
   ```
 
   <details>
@@ -2810,14 +2810,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14268)
+- [`audio.dsp\framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14268)
 
   Set the callback function
 
   **Call shape [`framesync64_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L14268):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
+  audio.dsp\liquid_dsp\framesync64_set_callback(input__q input__callback)
   ```
 
   <details>
@@ -2837,14 +2837,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14228)
+- [`audio.dsp\framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14228)
 
   set prefix for exporting debugging files, default: "framesync64"
 
   **Call shape [`framesync64_set_prefix`](../../docs/core_catalog/bindings/audio.lm2#L14228):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
+  audio.dsp\liquid_dsp\framesync64_set_prefix(input__q input__prefix)
   ```
 
   **C implementation:** [framesync64.c:335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesync64.c&lang=en#line-335)
@@ -2857,14 +2857,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14243)
+- [`audio.dsp\framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14243)
 
   Set carrier frequency offset detection range. This allows detection and acquisition of the frame over a wider or narrower range of frequency offsets. Increasing this value allows for a larger offset, but with a higher computational cost, and the potential for a larger false alarm rate.
 
   **Call shape [`framesync64_set_range`](../../docs/core_catalog/bindings/audio.lm2#L14243):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_range(input__q input__range)
+  audio.dsp\liquid_dsp\framesync64_set_range(input__q input__range)
   ```
 
   <details>
@@ -2884,14 +2884,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14255)
+- [`audio.dsp\framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14255)
 
   Set frame detection threshold
 
   **Call shape [`framesync64_set_threshold`](../../docs/core_catalog/bindings/audio.lm2#L14255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
+  audio.dsp\liquid_dsp\framesync64_set_threshold(input__q input__threshold)
   ```
 
   <details>
@@ -2911,14 +2911,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14281)
+- [`audio.dsp\framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14281)
 
   Set the user-defined data field
 
   **Call shape [`framesync64_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L14281):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
+  audio.dsp\liquid_dsp\framesync64_set_userdata(input__q input__userdata)
   ```
 
   <details>
@@ -2938,14 +2938,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28550)
+- [`audio.dsp\framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28550)
 
   initialize framesyncstats object on default
 
   **Call shape [`framesyncstats_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28550):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesyncstats_init_default(input__stats)
+  audio.dsp\liquid_dsp\framesyncstats_init_default(input__stats)
   ```
 
   **C implementation:** [framesyncstats.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=en#line-56)
@@ -2958,14 +2958,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28557)
+- [`audio.dsp\framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28557)
 
   print framesyncstats object
 
   **Call shape [`framesyncstats_print`](../../docs/core_catalog/bindings/audio.lm2#L28557):**
 
   ```lm2
-  audio\dsp\liquid_dsp\framesyncstats_print(input__stats)
+  audio.dsp\liquid_dsp\framesyncstats_print(input__stats)
   ```
 
   **C implementation:** [framesyncstats.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fframesyncstats.c&lang=en#line-62)
@@ -2990,14 +2990,14 @@ Construct and recognize transmission frames and packets.
 | `_x`, `_y`, `_buf`, `_n`, `_len` | Complex-sample buffers; one symbol includes `_M + _cp_len` samples. |
 | `_callback`, `_userdata`, `_cfo` | Reception callback with user data; `_cfo` sets carrier offset correction. |
 
-- [`audio\dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17432)
+- [`audio.dsp\ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17432)
 
   Assemble a frame from an array of data (NULL pointers will use random data)
 
   **Call shape [`ofdmflexframegen_assemble`](../../docs/core_catalog/bindings/audio.lm2#L17432):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
+  audio.dsp\liquid_dsp\ofdmflexframegen_assemble(input__q input__header input__payload input__payload_len)
   ```
 
   <details>
@@ -3017,14 +3017,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26435)
+- [`audio.dsp\ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26435)
 
   Create OFDM flexible framing generator object
 
   **Call shape [`ofdmflexframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26435):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
+  audio.dsp\liquid_dsp\ofdmflexframegen_create(input__M input__cp_len input__taper_len input__p input__fgprops)
   ```
 
   <details>
@@ -3044,14 +3044,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27558)
+- [`audio.dsp\ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27558)
 
   Destroy ofdmflexframegen object
 
   **Call shape [`ofdmflexframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27558):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframegen_destroy(input__q)
   ```
 
   **C implementation:** [ofdmflexframegen.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-223)
@@ -3064,14 +3064,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27586)
+- [`audio.dsp\ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27586)
 
   Get length of frame (symbols)
 
   **Call shape [`ofdmflexframegen_getframelen`](../../docs/core_catalog/bindings/audio.lm2#L27586):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframegen_getframelen(input__q)
   ```
 
   <a id="worked-capi_83facd59b72c0fe4"></a>
@@ -3080,7 +3080,7 @@ Construct and recognize transmission frames and packets.
   Compare the result of `ofdmflexframegen_getframelen` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
+  measured :uint audio.dsp\liquid_dsp\ofdmflexframegen_getframelen(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3103,14 +3103,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17460)
+- [`audio.dsp\ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17460)
 
   Get frame generator properties
 
   **Call shape [`ofdmflexframegen_getprops`](../../docs/core_catalog/bindings/audio.lm2#L17460):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
+  audio.dsp\liquid_dsp\ofdmflexframegen_getprops(input__q input__props)
   ```
 
   <details>
@@ -3130,14 +3130,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27564)
+- [`audio.dsp\ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27564)
 
   Return flag indicating if frame is currently assembled
 
   **Call shape [`ofdmflexframegen_is_assembled`](../../docs/core_catalog/bindings/audio.lm2#L27564):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframegen_is_assembled(input__q)
   ```
 
   <details>
@@ -3157,14 +3157,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27570)
+- [`audio.dsp\ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27570)
 
   Print parameters, properties, etc.
 
   **Call shape [`ofdmflexframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27570):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_print(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframegen_print(input__q)
   ```
 
   **C implementation:** [ofdmflexframegen.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-269)
@@ -3177,14 +3177,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27576)
+- [`audio.dsp\ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27576)
 
   Reset ofdmflexframegen object internals
 
   **Call shape [`ofdmflexframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27576):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframegen_reset(input__q)
   ```
 
   **C implementation:** [ofdmflexframegen.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-247)
@@ -3197,14 +3197,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17487)
+- [`audio.dsp\ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17487)
 
   Set user-defined header length
 
   **Call shape [`ofdmflexframegen_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17487):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\ofdmflexframegen_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [ofdmflexframegen.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-317)
@@ -3217,14 +3217,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17467)
+- [`audio.dsp\ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17467)
 
   Set user-defined header properties
 
   **Call shape [`ofdmflexframegen_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17467):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\ofdmflexframegen_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [ofdmflexframegen.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-350)
@@ -3237,14 +3237,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17474)
+- [`audio.dsp\ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17474)
 
   Set frame generator properties
 
   **Call shape [`ofdmflexframegen_setprops`](../../docs/core_catalog/bindings/audio.lm2#L17474):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
+  audio.dsp\liquid_dsp\ofdmflexframegen_setprops(input__q input__props)
   ```
 
   **C implementation:** [ofdmflexframegen.c:293](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-293)
@@ -3257,14 +3257,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17447)
+- [`audio.dsp\ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17447)
 
   Write samples of assembled frame
 
   **Call shape [`ofdmflexframegen_write`](../../docs/core_catalog/bindings/audio.lm2#L17447):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\ofdmflexframegen_write(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [ofdmflexframegen.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-451)
@@ -3277,12 +3277,12 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28588)
+- [`audio.dsp\ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28588)
 
   **Call shape [`ofdmflexframegenprops_init_default`](../../docs/core_catalog/bindings/audio.lm2#L28588):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
+  audio.dsp\liquid_dsp\ofdmflexframegenprops_init_default(input__props)
   ```
 
   **C implementation:** [ofdmflexframegen.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframegen.c&lang=en#line-69)
@@ -3295,14 +3295,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26399)
+- [`audio.dsp\ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26399)
 
   create OFDM flexible framing synchronizer object
 
   **Call shape [`ofdmflexframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
+  audio.dsp\liquid_dsp\ofdmflexframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
   <details>
@@ -3322,14 +3322,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27623)
+- [`audio.dsp\ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27623)
 
   Disable debugging of frame synchronizer object
 
   **Call shape [`ofdmflexframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27623):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_debug_disable(input__q)
   ```
 
   <details>
@@ -3349,14 +3349,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27629)
+- [`audio.dsp\ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27629)
 
   Enable debugging of frame synchronizer object
 
   **Call shape [`ofdmflexframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27629):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_debug_enable(input__q)
   ```
 
   <details>
@@ -3378,14 +3378,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17500)
+- [`audio.dsp\ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17500)
 
   Export debugging data to file
 
   **Call shape [`ofdmflexframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17500):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\ofdmflexframesync_debug_print(input__q input__filename)
   ```
 
   <details>
@@ -3405,14 +3405,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17539)
+- [`audio.dsp\ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17539)
 
   Decode header field (soft-decision decoding)
 
   **Call shape [`ofdmflexframesync_decode_header_soft`](../../docs/core_catalog/bindings/audio.lm2#L17539):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\ofdmflexframesync_decode_header_soft(input__q input__soft)
   ```
 
   **C implementation:** [ofdmflexframesync.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-285)
@@ -3425,14 +3425,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17546)
+- [`audio.dsp\ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17546)
 
   Decode payload field (soft-decision decoding)
 
   **Call shape [`ofdmflexframesync_decode_payload_soft`](../../docs/core_catalog/bindings/audio.lm2#L17546):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
+  audio.dsp\liquid_dsp\ofdmflexframesync_decode_payload_soft(input__q input__soft)
   ```
 
   **C implementation:** [ofdmflexframesync.c:292](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-292)
@@ -3445,14 +3445,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27635)
+- [`audio.dsp\ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27635)
 
   Destroy ofdmflexframesync object
 
   **Call shape [`ofdmflexframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27635):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_destroy(input__q)
   ```
 
   **C implementation:** [ofdmflexframesync.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-215)
@@ -3465,14 +3465,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17574)
+- [`audio.dsp\ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17574)
 
   Process a block of samples through the frame synchronizer
 
   **Call shape [`ofdmflexframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17574):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\ofdmflexframesync_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [ofdmflexframesync.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-365)
@@ -3485,14 +3485,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27597)
+- [`audio.dsp\ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27597)
 
   query the received carrier offset estimate
 
   **Call shape [`ofdmflexframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27597):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_get_cfo(input__q)
   ```
 
   <details>
@@ -3512,14 +3512,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27613)
+- [`audio.dsp\ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27613)
 
   Get frame data statistics
 
   **Call shape [`ofdmflexframesync_get_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_get_framedatastats(input__q)
   ```
 
   <details>
@@ -3539,14 +3539,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27603)
+- [`audio.dsp\ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27603)
 
   query the received signal strength indication
 
   **Call shape [`ofdmflexframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27603):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_get_rssi(input__q)
   ```
 
   <details>
@@ -3568,14 +3568,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27641)
+- [`audio.dsp\ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27641)
 
   Return flag indicating if frame is "open" (actively being received)
 
   **Call shape [`ofdmflexframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27641):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_is_frame_open(input__q)
   ```
 
   **C implementation:** [ofdmflexframesync.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-359)
@@ -3588,14 +3588,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27647)
+- [`audio.dsp\ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27647)
 
   Print parameters, properties, etc.
 
   **Call shape [`ofdmflexframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27647):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_print(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_print(input__q)
   ```
 
   **C implementation:** [ofdmflexframesync.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-238)
@@ -3608,14 +3608,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27653)
+- [`audio.dsp\ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27653)
 
   Reset frame synchronizer object internal state
 
   **Call shape [`ofdmflexframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_reset(input__q)
   ```
 
   **C implementation:** [ofdmflexframesync.c:322](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-322)
@@ -3628,14 +3628,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27659)
+- [`audio.dsp\ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27659)
 
   Reset frame data statistics
 
   **Call shape [`ofdmflexframesync_reset_framedatastats`](../../docs/core_catalog/bindings/audio.lm2#L27659):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
+  audio.dsp\liquid_dsp\ofdmflexframesync_reset_framedatastats(input__q)
   ```
 
   <details>
@@ -3655,14 +3655,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17526)
+- [`audio.dsp\ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17526)
 
   Set the user-defined callback function
 
   **Call shape [`ofdmflexframesync_set_callback`](../../docs/core_catalog/bindings/audio.lm2#L17526):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
+  audio.dsp\liquid_dsp\ofdmflexframesync_set_callback(input__q input__callback)
   ```
 
   <details>
@@ -3682,14 +3682,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17513)
+- [`audio.dsp\ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17513)
 
   set the received carrier offset estimate
 
   **Call shape [`ofdmflexframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17513):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
+  audio.dsp\liquid_dsp\ofdmflexframesync_set_cfo(input__q input__cfo)
   ```
 
   <details>
@@ -3711,14 +3711,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17600)
+- [`audio.dsp\ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17600)
 
   Set user-defined header length
 
   **Call shape [`ofdmflexframesync_set_header_len`](../../docs/core_catalog/bindings/audio.lm2#L17600):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
+  audio.dsp\liquid_dsp\ofdmflexframesync_set_header_len(input__q input__len)
   ```
 
   **C implementation:** [ofdmflexframesync.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-251)
@@ -3731,14 +3731,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17587)
+- [`audio.dsp\ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17587)
 
   Set user-defined header properties
 
   **Call shape [`ofdmflexframesync_set_header_props`](../../docs/core_catalog/bindings/audio.lm2#L17587):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
+  audio.dsp\liquid_dsp\ofdmflexframesync_set_header_props(input__q input__props)
   ```
 
   **C implementation:** [ofdmflexframesync.c:299](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fofdmflexframesync.c&lang=en#line-299)
@@ -3751,14 +3751,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17559)
+- [`audio.dsp\ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17559)
 
   Set the user-defined data field
 
   **Call shape [`ofdmflexframesync_set_userdata`](../../docs/core_catalog/bindings/audio.lm2#L17559):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
+  audio.dsp\liquid_dsp\ofdmflexframesync_set_userdata(input__q input__userdata)
   ```
 
   <details>
@@ -3778,14 +3778,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25543)
+- [`audio.dsp\ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25543)
 
   initialize default subcarrier allocation
 
   **Call shape [`ofdmframe_init_default_sctype`](../../docs/core_catalog/bindings/audio.lm2#L25543):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
+  audio.dsp\liquid_dsp\ofdmframe_init_default_sctype(input__M input__p)
   ```
 
   <details>
@@ -3808,14 +3808,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24671)
+- [`audio.dsp\ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24671)
 
   initialize default subcarrier allocation
 
   **Call shape [`ofdmframe_init_sctype_range`](../../docs/core_catalog/bindings/audio.lm2#L24671):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
+  audio.dsp\liquid_dsp\ofdmframe_init_sctype_range(input__M input__f0 input__f1 input__p)
   ```
 
   **C implementation:** [ofdmframe.common.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-220)
@@ -3828,14 +3828,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21805)
+- [`audio.dsp\ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21805)
 
   print subcarrier allocation to screen
 
   **Call shape [`ofdmframe_print_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21805):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
+  audio.dsp\liquid_dsp\ofdmframe_print_sctype(input__p input__M)
   ```
 
   <details>
@@ -3858,14 +3858,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21920)
+- [`audio.dsp\ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21920)
 
   validate subcarrier type (count number of null, pilot, and data subcarriers in the allocation)
 
   **Call shape [`ofdmframe_validate_sctype`](../../docs/core_catalog/bindings/audio.lm2#L21920):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
+  audio.dsp\liquid_dsp\ofdmframe_validate_sctype(input__p input__M input__M_null input__M_pilot input__M_data)
   ```
 
   **C implementation:** [ofdmframe.common.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframe.common.c&lang=en#line-272)
@@ -3878,14 +3878,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26380)
+- [`audio.dsp\ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26380)
 
   Create OFDM framing generator object
 
   **Call shape [`ofdmframegen_create`](../../docs/core_catalog/bindings/audio.lm2#L26380):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
+  audio.dsp\liquid_dsp\ofdmframegen_create(input__M input__cp_len input__taper_len input__p)
   ```
 
   <details>
@@ -3905,14 +3905,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27670)
+- [`audio.dsp\ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27670)
 
   Destroy OFDM framing generator object
 
   **Call shape [`ofdmframegen_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27670):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_destroy(input__q)
+  audio.dsp\liquid_dsp\ofdmframegen_destroy(input__q)
   ```
 
   <details>
@@ -3932,14 +3932,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27676)
+- [`audio.dsp\ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27676)
 
   Print OFDM framing generator object to stdout
 
   **Call shape [`ofdmframegen_print`](../../docs/core_catalog/bindings/audio.lm2#L27676):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_print(input__q)
+  audio.dsp\liquid_dsp\ofdmframegen_print(input__q)
   ```
 
   **C implementation:** [ofdmframegen.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-187)
@@ -3952,14 +3952,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27682)
+- [`audio.dsp\ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27682)
 
   Reset object internals
 
   **Call shape [`ofdmframegen_reset`](../../docs/core_catalog/bindings/audio.lm2#L27682):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_reset(input__q)
+  audio.dsp\liquid_dsp\ofdmframegen_reset(input__q)
   ```
 
   **C implementation:** [ofdmframegen.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-200)
@@ -3972,14 +3972,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17625)
+- [`audio.dsp\ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17625)
 
   Write first S0 symbol
 
   **Call shape [`ofdmframegen_write_S0a`](../../docs/core_catalog/bindings/audio.lm2#L17625):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
+  audio.dsp\liquid_dsp\ofdmframegen_write_S0a(input__q input__y)
   ```
 
   **C implementation:** [ofdmframegen.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-224)
@@ -3992,14 +3992,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17632)
+- [`audio.dsp\ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17632)
 
   Write second S0 symbol to output buffer
 
   **Call shape [`ofdmframegen_write_S0b`](../../docs/core_catalog/bindings/audio.lm2#L17632):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
+  audio.dsp\liquid_dsp\ofdmframegen_write_S0b(input__q input__y)
   ```
 
   **C implementation:** [ofdmframegen.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-240)
@@ -4012,14 +4012,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17639)
+- [`audio.dsp\ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17639)
 
   Write S1 symbol to output buffer
 
   **Call shape [`ofdmframegen_write_S1`](../../docs/core_catalog/bindings/audio.lm2#L17639):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
+  audio.dsp\liquid_dsp\ofdmframegen_write_S1(input__q input__y)
   ```
 
   **C implementation:** [ofdmframegen.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-255)
@@ -4032,14 +4032,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17653)
+- [`audio.dsp\ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17653)
 
   Write data symbol to output buffer
 
   **Call shape [`ofdmframegen_writesymbol`](../../docs/core_catalog/bindings/audio.lm2#L17653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
+  audio.dsp\liquid_dsp\ofdmframegen_writesymbol(input__q input__x input__y)
   ```
 
   **C implementation:** [ofdmframegen.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-268)
@@ -4052,14 +4052,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17613)
+- [`audio.dsp\ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17613)
 
   Write tail to output buffer
 
   **Call shape [`ofdmframegen_writetail`](../../docs/core_catalog/bindings/audio.lm2#L17613):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
+  audio.dsp\liquid_dsp\ofdmframegen_writetail(input__q input__x)
   ```
 
   **C implementation:** [ofdmframegen.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframegen.c&lang=en#line-303)
@@ -4072,14 +4072,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26418)
+- [`audio.dsp\ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26418)
 
   Create OFDM framing synchronizer object
 
   **Call shape [`ofdmframesync_create`](../../docs/core_catalog/bindings/audio.lm2#L26418):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
+  audio.dsp\liquid_dsp\ofdmframesync_create(input__M input__cp_len input__taper_len input__p input__callback input__userdata)
   ```
 
   <details>
@@ -4099,14 +4099,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27709)
+- [`audio.dsp\ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27709)
 
   Disable debugging capabilities
 
   **Call shape [`ofdmframesync_debug_disable`](../../docs/core_catalog/bindings/audio.lm2#L27709):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_debug_disable(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:1164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1164)
@@ -4119,14 +4119,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27715)
+- [`audio.dsp\ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27715)
 
   Enable debugging capabilities
 
   **Call shape [`ofdmframesync_debug_enable`](../../docs/core_catalog/bindings/audio.lm2#L27715):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_debug_enable(input__q)
   ```
 
   <details>
@@ -4146,14 +4146,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17666)
+- [`audio.dsp\ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17666)
 
   Export debugging to particular file
 
   **Call shape [`ofdmframesync_debug_print`](../../docs/core_catalog/bindings/audio.lm2#L17666):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
+  audio.dsp\liquid_dsp\ofdmframesync_debug_print(input__q input__filename)
   ```
 
   **C implementation:** [ofdmframesync.c:1175](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-1175)
@@ -4166,14 +4166,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27721)
+- [`audio.dsp\ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27721)
 
   Destroy OFDM framing synchronizer object, freeing all internal memory
 
   **Call shape [`ofdmframesync_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27721):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_destroy(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_destroy(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:303](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-303)
@@ -4186,14 +4186,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17694)
+- [`audio.dsp\ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17694)
 
   Process sample in buffer (detect preamble, synchronize, etc.)
 
   **Call shape [`ofdmframesync_execute`](../../docs/core_catalog/bindings/audio.lm2#L17694):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
+  audio.dsp\liquid_dsp\ofdmframesync_execute(input__q input__x input__n)
   ```
 
   **C implementation:** [ofdmframesync.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-396)
@@ -4206,14 +4206,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27693)
+- [`audio.dsp\ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27693)
 
   Get current carrier offset estimate
 
   **Call shape [`ofdmframesync_get_cfo`](../../docs/core_catalog/bindings/audio.lm2#L27693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_get_cfo(input__q)
   ```
 
   <details>
@@ -4233,14 +4233,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27699)
+- [`audio.dsp\ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27699)
 
   Get received signal strength indication (RSSI)
 
   **Call shape [`ofdmframesync_get_rssi`](../../docs/core_catalog/bindings/audio.lm2#L27699):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_get_rssi(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-445)
@@ -4253,14 +4253,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27727)
+- [`audio.dsp\ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27727)
 
   Return flag indicating if frame is "open" (actively being received)
 
   **Call shape [`ofdmframesync_is_frame_open`](../../docs/core_catalog/bindings/audio.lm2#L27727):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_is_frame_open(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-391)
@@ -4273,14 +4273,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27733)
+- [`audio.dsp\ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27733)
 
   Print OFDM framing synchronizer object to stdout
 
   **Call shape [`ofdmframesync_print`](../../docs/core_catalog/bindings/audio.lm2#L27733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_print(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_print(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-348)
@@ -4293,14 +4293,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27739)
+- [`audio.dsp\ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27739)
 
   Reset OFDM framing synchronizer object
 
   **Call shape [`ofdmframesync_reset`](../../docs/core_catalog/bindings/audio.lm2#L27739):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_reset(input__q)
+  audio.dsp\liquid_dsp\ofdmframesync_reset(input__q)
   ```
 
   **C implementation:** [ofdmframesync.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmultichannel%2Fsrc%2Fofdmframesync.c&lang=en#line-361)
@@ -4313,14 +4313,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17679)
+- [`audio.dsp\ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17679)
 
   Set carrier offset estimate
 
   **Call shape [`ofdmframesync_set_cfo`](../../docs/core_catalog/bindings/audio.lm2#L17679):**
 
   ```lm2
-  audio\dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
+  audio.dsp\liquid_dsp\ofdmframesync_set_cfo(input__q input__cfo)
   ```
 
   <details>
@@ -4348,14 +4348,14 @@ Construct and recognize transmission frames and packets.
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_payload_len`, `_pilot_spacing` | Payload symbol count and spacing between inserted pilot symbols. |
 
-- [`audio\dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31176)
+- [`audio.dsp\qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31176)
 
   get length of frame with a particular payload length and pilot spacing
 
   **Call shape [`qpilot_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L31176):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
+  audio.dsp\liquid_dsp\qpilot_frame_len(input__payload_len input__pilot_spacing)
   ```
 
   **C implementation:** [qpilotgen.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fqpilotgen.c&lang=en#line-44)
@@ -4368,14 +4368,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28270)
+- [`audio.dsp\qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28270)
 
   Get length of frame including pilots [symbols]
 
   **Call shape [`qpilotgen_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28270):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
+  audio.dsp\liquid_dsp\qpilotgen_get_frame_len(input__q)
   ```
 
   <a id="worked-capi_24cf8e8e0b02826b"></a>
@@ -4384,7 +4384,7 @@ Construct and recognize transmission frames and packets.
   Compare the result of `qpilotgen_get_frame_len` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
+  measured :uint audio.dsp\liquid_dsp\qpilotgen_get_frame_len(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -4407,14 +4407,14 @@ Construct and recognize transmission frames and packets.
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28341)
+- [`audio.dsp\qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28341)
 
   Get length of frame including pilots [symbols]
 
   **Call shape [`qpilotsync_get_frame_len`](../../docs/core_catalog/bindings/audio.lm2#L28341):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
+  audio.dsp\liquid_dsp\qpilotsync_get_frame_len(input__q)
   ```
 
   <details>

@@ -31,8 +31,8 @@ C99Help_science_extra_erfa:
     ---
     Fixture:
         entry :[]char "capi_d75e5c4f7bf302fb"
-        adapter :[]char "astro\\eraAnp"
-        call :[]char "astro\\eraAnp"
+        adapter :[]char "astro.eraAnp"
+        call :[]char "astro.eraAnp"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -40,7 +40,7 @@ C99Help_science_extra_erfa:
             a :double -0.1
             return: double
             run:
-                return: astro\eraAnp(a)
+                return: astro.eraAnp(a)
     ---
     Tests:
         file :[]char "science_extra_erfa.help.lm2"

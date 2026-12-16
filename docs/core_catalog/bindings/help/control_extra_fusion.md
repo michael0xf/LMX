@@ -12,7 +12,7 @@ QuarterTurn:
     return: float
     run:
         const: degrees :float 180.0
-        halfTurn :float sensor\fusion\FusionDegreesToRadians(degrees)
+        halfTurn :float sensor.fusion\FusionDegreesToRadians(degrees)
         return: halfTurn / 2.0
 ```
 
@@ -56,7 +56,7 @@ FusionVector FusionAhrsGetEarthAcceleration ( const FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsGetEarthAcceleration`](../sensor.lm2#L202):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
+sensor.fusion\FusionAhrsGetEarthAcceleration(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-511)
@@ -88,7 +88,7 @@ FusionAhrsFlags FusionAhrsGetFlags ( const FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsGetFlags`](../sensor.lm2#L169):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetFlags(input_ahrs)
+sensor.fusion\FusionAhrsGetFlags(input_ahrs)
 ```
 
 <a id="worked-capi_8e43735e0344f0a3"></a>
@@ -98,10 +98,10 @@ Collect the inputs of `FusionAhrsGetFlags` in one method description.
 
 ```lm2
 ReadFusionAhrsGetFlags:
-    const: ahrs :@sensor\fusion\FusionAhrs
-    return: sensor\fusion\FusionAhrsFlags
+    const: ahrs :@sensor.fusion\FusionAhrs
+    return: sensor.fusion\FusionAhrsFlags
     run:
-        return: sensor\fusion\FusionAhrsGetFlags(ahrs)
+        return: sensor.fusion\FusionAhrsGetFlags(ahrs)
 ```
 
 Calling `run` yields a `FusionAhrsFlags` value that another method of the same input type can receive.
@@ -135,7 +135,7 @@ FusionVector FusionAhrsGetGravity ( const FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsGetGravity`](../sensor.lm2#L209):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetGravity(input_ahrs)
+sensor.fusion\FusionAhrsGetGravity(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-493)
@@ -167,7 +167,7 @@ FusionAhrsInternalStates FusionAhrsGetInternalStates ( const FusionAhrs * const 
 **Call shape [`FusionAhrsGetInternalStates`](../sensor.lm2#L180):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetInternalStates(input_ahrs)
+sensor.fusion\FusionAhrsGetInternalStates(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-541)
@@ -199,7 +199,7 @@ FusionVector FusionAhrsGetLinearAcceleration ( const FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsGetLinearAcceleration`](../sensor.lm2#L216):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
+sensor.fusion\FusionAhrsGetLinearAcceleration(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-502)
@@ -231,7 +231,7 @@ FusionQuaternion FusionAhrsGetQuaternion ( const FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsGetQuaternion`](../sensor.lm2#L191):**
 
 ```lm2
-sensor\fusion\FusionAhrsGetQuaternion(input_ahrs)
+sensor.fusion\FusionAhrsGetQuaternion(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-475)
@@ -261,7 +261,7 @@ void FusionAhrsInitialise ( FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsInitialise`](../sensor.lm2#L134):**
 
 ```lm2
-sensor\fusion\FusionAhrsInitialise(input_ahrs)
+sensor.fusion\FusionAhrsInitialise(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-69)
@@ -291,7 +291,7 @@ void FusionAhrsRestart ( FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsRestart`](../sensor.lm2#L140):**
 
 ```lm2
-sensor\fusion\FusionAhrsRestart(input_ahrs)
+sensor.fusion\FusionAhrsRestart(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-117)
@@ -322,7 +322,7 @@ void FusionAhrsSetHeading ( FusionAhrs * const ahrs , const float heading )
 **Call shape [`FusionAhrsSetHeading`](../sensor.lm2#L571):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetHeading(input_ahrs input_heading)
+sensor.fusion\FusionAhrsSetHeading(input_ahrs input_heading)
 ```
 
 **C implementation:** [FusionAhrs.c:573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-573)
@@ -353,7 +353,7 @@ void FusionAhrsSetQuaternion ( FusionAhrs * const ahrs , const FusionQuaternion 
 **Call shape [`FusionAhrsSetQuaternion`](../sensor.lm2#L517):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
+sensor.fusion\FusionAhrsSetQuaternion(input_ahrs input_quaternion)
 ```
 
 **C implementation:** [FusionAhrs.c:484](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-484)
@@ -384,7 +384,7 @@ void FusionAhrsSetSamplePeriod ( FusionAhrs * const ahrs , const float samplePer
 **Call shape [`FusionAhrsSetSamplePeriod`](../sensor.lm2#L583):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
+sensor.fusion\FusionAhrsSetSamplePeriod(input_ahrs input_samplePeriod)
 ```
 
 **C implementation:** [FusionAhrs.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-109)
@@ -415,7 +415,7 @@ void FusionAhrsSetSettings ( FusionAhrs * const ahrs , const FusionAhrsSettings 
 **Call shape [`FusionAhrsSetSettings`](../sensor.lm2#L505):**
 
 ```lm2
-sensor\fusion\FusionAhrsSetSettings(input_ahrs input_settings)
+sensor.fusion\FusionAhrsSetSettings(input_ahrs input_settings)
 ```
 
 **C implementation:** [FusionAhrs.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-79)
@@ -445,7 +445,7 @@ void FusionAhrsSkipStartup ( FusionAhrs * const ahrs )
 **Call shape [`FusionAhrsSkipStartup`](../sensor.lm2#L147):**
 
 ```lm2
-sensor\fusion\FusionAhrsSkipStartup(input_ahrs)
+sensor.fusion\FusionAhrsSkipStartup(input_ahrs)
 ```
 
 **C implementation:** [FusionAhrs.c:142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-142)
@@ -478,7 +478,7 @@ void FusionAhrsUpdate ( FusionAhrs * const ahrs , const FusionVector gyroscope ,
 **Call shape [`FusionAhrsUpdate`](../sensor.lm2#L544):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
+sensor.fusion\FusionAhrsUpdate(input_ahrs input_gyroscope input_accelerometer input_magnetometer)
 ```
 
 **C implementation:** [FusionAhrs.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-155)
@@ -511,7 +511,7 @@ void FusionAhrsUpdateExternalHeading ( FusionAhrs * const ahrs , const FusionVec
 **Call shape [`FusionAhrsUpdateExternalHeading`](../sensor.lm2#L559):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
+sensor.fusion\FusionAhrsUpdateExternalHeading(input_ahrs input_gyroscope input_accelerometer input_heading)
 ```
 
 **C implementation:** [FusionAhrs.c:450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-450)
@@ -543,7 +543,7 @@ void FusionAhrsUpdateNoMagnetometer ( FusionAhrs * const ahrs , const FusionVect
 **Call shape [`FusionAhrsUpdateNoMagnetometer`](../sensor.lm2#L530):**
 
 ```lm2
-sensor\fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
+sensor.fusion\FusionAhrsUpdateNoMagnetometer(input_ahrs input_gyroscope input_accelerometer)
 ```
 
 **C implementation:** [FusionAhrs.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionAhrs.c&lang=en#line-433)
@@ -575,7 +575,7 @@ static FUSION_INLINE float FusionArcSin ( const float value )
 **Call shape [`FusionArcSin`](../sensor.lm2#L481):**
 
 ```lm2
-sensor\fusion\FusionArcSin(input_value)
+sensor.fusion\FusionArcSin(input_value)
 ```
 
 **Implementation in header:** [FusionMath.h:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-145) · [LMX adapter: sensor.lm2:474](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-474)
@@ -607,7 +607,7 @@ FusionVector FusionBiasGetOffset ( const FusionBias * const bias )
 **Call shape [`FusionBiasGetOffset`](../sensor.lm2#L228):**
 
 ```lm2
-sensor\fusion\FusionBiasGetOffset(input_bias)
+sensor.fusion\FusionBiasGetOffset(input_bias)
 ```
 
 **C implementation:** [FusionBias.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=en#line-90)
@@ -637,7 +637,7 @@ void FusionBiasInitialise ( FusionBias * const bias )
 **Call shape [`FusionBiasInitialise`](../sensor.lm2#L157):**
 
 ```lm2
-sensor\fusion\FusionBiasInitialise(input_bias)
+sensor.fusion\FusionBiasInitialise(input_bias)
 ```
 
 **C implementation:** [FusionBias.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=en#line-37)
@@ -668,7 +668,7 @@ void FusionBiasSetOffset ( FusionBias * const bias , const FusionVector offset )
 **Call shape [`FusionBiasSetOffset`](../sensor.lm2#L622):**
 
 ```lm2
-sensor\fusion\FusionBiasSetOffset(input_bias input_offset)
+sensor.fusion\FusionBiasSetOffset(input_bias input_offset)
 ```
 
 **C implementation:** [FusionBias.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=en#line-99)
@@ -699,7 +699,7 @@ void FusionBiasSetSettings ( FusionBias * const bias , const FusionBiasSettings 
 **Call shape [`FusionBiasSetSettings`](../sensor.lm2#L610):**
 
 ```lm2
-sensor\fusion\FusionBiasSetSettings(input_bias input_settings)
+sensor.fusion\FusionBiasSetSettings(input_bias input_settings)
 ```
 
 **C implementation:** [FusionBias.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=en#line-48)
@@ -732,7 +732,7 @@ FusionVector FusionBiasUpdate ( FusionBias * const bias , FusionVector gyroscope
 **Call shape [`FusionBiasUpdate`](../sensor.lm2#L598):**
 
 ```lm2
-sensor\fusion\FusionBiasUpdate(input_bias input_gyroscope)
+sensor.fusion\FusionBiasUpdate(input_bias input_gyroscope)
 ```
 
 **C implementation:** [FusionBias.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionBias.c&lang=en#line-62)
@@ -766,7 +766,7 @@ float FusionCompass ( const FusionVector accelerometer , const FusionVector magn
 **Call shape [`FusionCompass`](../sensor.lm2#L740):**
 
 ```lm2
-sensor\fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
+sensor.fusion\FusionCompass(input_accelerometer input_magnetometer input_convention)
 ```
 
 **C implementation:** [FusionCompass.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionCompass.c&lang=en#line-23)
@@ -798,7 +798,7 @@ const char * FusionConventionToString ( const FusionConvention convention )
 **Call shape [`FusionConventionToString`](../sensor.lm2#L240):**
 
 ```lm2
-sensor\fusion\FusionConventionToString(input_convention)
+sensor.fusion\FusionConventionToString(input_convention)
 ```
 
 <a id="worked-capi_05764c99e17b0f39"></a>
@@ -807,7 +807,7 @@ sensor\fusion\FusionConventionToString(input_convention)
 Save the address returned by `FusionConventionToString` and check it before accessing the data.
 
 ```lm2
-const: address :@char sensor\fusion\FusionConventionToString(convention)
+const: address :@char sensor.fusion\FusionConventionToString(convention)
 hasAddress :int (address != 0)
 ```
 
@@ -842,7 +842,7 @@ static FUSION_INLINE float FusionDegreesToRadians ( const float degrees )
 **LMX example:**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(180.0)
+sensor.fusion\FusionDegreesToRadians(180.0)
 ```
 
 Expected result — `3.141592653589793`.
@@ -850,7 +850,7 @@ Expected result — `3.141592653589793`.
 **Call shape [`FusionDegreesToRadians`](../sensor.lm2#L459):**
 
 ```lm2
-sensor\fusion\FusionDegreesToRadians(input_degrees)
+sensor.fusion\FusionDegreesToRadians(input_degrees)
 ```
 
 **Implementation in header:** [FusionMath.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-123) · [LMX adapter: sensor.lm2:452](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-452)
@@ -882,7 +882,7 @@ static FUSION_INLINE float FusionFastInverseSqrt ( const float x )
 **Call shape [`FusionFastInverseSqrt`](../sensor.lm2#L493):**
 
 ```lm2
-sensor\fusion\FusionFastInverseSqrt(input_x)
+sensor.fusion\FusionFastInverseSqrt(input_x)
 ```
 
 **Implementation in header:** [FusionMath.h:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-166) · [LMX adapter: sensor.lm2:485](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-485)
@@ -915,7 +915,7 @@ static FUSION_INLINE FusionVector FusionMatrixMultiply ( const FusionMatrix m , 
 **Call shape [`FusionMatrixMultiply`](../sensor.lm2#L636):**
 
 ```lm2
-sensor\fusion\FusionMatrixMultiply(input_m input_v)
+sensor.fusion\FusionMatrixMultiply(input_m input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-512) · [LMX adapter: sensor.lm2:627](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-627)
@@ -948,7 +948,7 @@ static FUSION_INLINE FusionMatrix FusionMatrixScale ( const FusionMatrix m , con
 **Call shape [`FusionMatrixScale`](../sensor.lm2#L650):**
 
 ```lm2
-sensor\fusion\FusionMatrixScale(input_m input_s)
+sensor.fusion\FusionMatrixScale(input_m input_s)
 ```
 
 **Implementation in header:** [FusionMath.h:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-489) · [LMX adapter: sensor.lm2:641](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-641)
@@ -983,7 +983,7 @@ static FUSION_INLINE FusionVector FusionModelInertial ( const FusionVector uncal
 **Call shape [`FusionModelInertial`](../sensor.lm2#L711):**
 
 ```lm2
-sensor\fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
+sensor.fusion\FusionModelInertial(input_uncalibrated input_misalignment input_sensitivity input_offset)
 ```
 
 **Implementation in header:** [FusionModel.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=en#line-27) · [LMX adapter: sensor.lm2:699](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-699)
@@ -1017,7 +1017,7 @@ static FUSION_INLINE FusionVector FusionModelMagnetic ( const FusionVector uncal
 **Call shape [`FusionModelMagnetic`](../sensor.lm2#L694):**
 
 ```lm2
-sensor\fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
+sensor.fusion\FusionModelMagnetic(input_uncalibrated input_softIronMatrix input_hardIronOffset)
 ```
 
 **Implementation in header:** [FusionModel.h:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionModel.h&lang=en#line-38) · [LMX adapter: sensor.lm2:683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-683)
@@ -1050,7 +1050,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionAdd ( const FusionQuaterni
 **Call shape [`FusionQuaternionAdd`](../sensor.lm2#L253):**
 
 ```lm2
-sensor\fusion\FusionQuaternionAdd(input_a input_b)
+sensor.fusion\FusionQuaternionAdd(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-347) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
@@ -1083,7 +1083,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionHadamard ( const FusionQua
 **Call shape [`FusionQuaternionHadamard`](../sensor.lm2#L261):**
 
 ```lm2
-sensor\fusion\FusionQuaternionHadamard(input_a input_b)
+sensor.fusion\FusionQuaternionHadamard(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-392) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
@@ -1115,7 +1115,7 @@ static FUSION_INLINE float FusionQuaternionNorm ( const FusionQuaternion q )
 **Call shape [`FusionQuaternionNorm`](../sensor.lm2#L313):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNorm(input_q)
+sensor.fusion\FusionQuaternionNorm(input_q)
 ```
 
 **Implementation in header:** [FusionMath.h:463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-463) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
@@ -1147,7 +1147,7 @@ static FUSION_INLINE float FusionQuaternionNormSquared ( const FusionQuaternion 
 **Call shape [`FusionQuaternionNormSquared`](../sensor.lm2#L320):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormSquared(input_q)
+sensor.fusion\FusionQuaternionNormSquared(input_q)
 ```
 
 **Implementation in header:** [FusionMath.h:454](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-454) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
@@ -1179,7 +1179,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionNormalise ( const FusionQu
 **Call shape [`FusionQuaternionNormalise`](../sensor.lm2#L302):**
 
 ```lm2
-sensor\fusion\FusionQuaternionNormalise(input_q)
+sensor.fusion\FusionQuaternionNormalise(input_q)
 ```
 
 **Implementation in header:** [FusionMath.h:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-472) · [LMX adapter: sensor.lm2:295](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-295)
@@ -1212,7 +1212,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionProduct ( const FusionQuat
 **Call shape [`FusionQuaternionProduct`](../sensor.lm2#L269):**
 
 ```lm2
-sensor\fusion\FusionQuaternionProduct(input_a input_b)
+sensor.fusion\FusionQuaternionProduct(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-410) · [LMX adapter: sensor.lm2:245](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-245)
@@ -1245,7 +1245,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionScale ( const FusionQuater
 **Call shape [`FusionQuaternionScale`](../sensor.lm2#L678):**
 
 ```lm2
-sensor\fusion\FusionQuaternionScale(input_q input_s)
+sensor.fusion\FusionQuaternionScale(input_q input_s)
 ```
 
 **Implementation in header:** [FusionMath.h:365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-365) · [LMX adapter: sensor.lm2:669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-669)
@@ -1277,7 +1277,7 @@ static FUSION_INLINE float FusionQuaternionSum ( const FusionQuaternion q )
 **Call shape [`FusionQuaternionSum`](../sensor.lm2#L327):**
 
 ```lm2
-sensor\fusion\FusionQuaternionSum(input_q)
+sensor.fusion\FusionQuaternionSum(input_q)
 ```
 
 **Implementation in header:** [FusionMath.h:382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-382) · [LMX adapter: sensor.lm2:306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-306)
@@ -1309,7 +1309,7 @@ static FUSION_INLINE FusionEuler FusionQuaternionToEuler ( const FusionQuaternio
 **Call shape [`FusionQuaternionToEuler`](../sensor.lm2#L280):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToEuler(input_q)
+sensor.fusion\FusionQuaternionToEuler(input_q)
 ```
 
 <details>
@@ -1339,15 +1339,15 @@ include: "../bindings/math.lm2"
 QuaternionHeading:
     return: int
     run:
-        q :sensor\fusion\FusionQuaternion
+        q :sensor.fusion\FusionQuaternion
         q\element\w := 0.7071067811865475
         q\element\x := 0
         q\element\y := 0
         q\element\z := 0.7071067811865475
-        angles :sensor\fusion\FusionEuler sensor\FusionQuaternionToEuler(q)
-        Standard\assert(math\fabsf(angles\angle\roll) < 0.001)
-        Standard\assert(math\fabsf(angles\angle\pitch) < 0.001)
-        Standard\assert(math\fabsf(angles\angle\yaw - 90.0) < 0.001)
+        angles :sensor.fusion\FusionEuler sensor.FusionQuaternionToEuler(q)
+        Standard\assert(math.fabsf(angles\angle\roll) < 0.001)
+        Standard\assert(math.fabsf(angles\angle\pitch) < 0.001)
+        Standard\assert(math.fabsf(angles\angle\yaw - 90.0) < 0.001)
         Standard\puts("roll = 0 deg; pitch = 0 deg; yaw = 90 deg")
         return: 0
 ```
@@ -1379,7 +1379,7 @@ static FUSION_INLINE FusionMatrix FusionQuaternionToMatrix ( const FusionQuatern
 **Call shape [`FusionQuaternionToMatrix`](../sensor.lm2#L291):**
 
 ```lm2
-sensor\fusion\FusionQuaternionToMatrix(input_q)
+sensor.fusion\FusionQuaternionToMatrix(input_q)
 ```
 
 <details>
@@ -1420,7 +1420,7 @@ static FUSION_INLINE FusionQuaternion FusionQuaternionVectorProduct ( const Fusi
 **Call shape [`FusionQuaternionVectorProduct`](../sensor.lm2#L664):**
 
 ```lm2
-sensor\fusion\FusionQuaternionVectorProduct(input_q input_v)
+sensor.fusion\FusionQuaternionVectorProduct(input_q input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-433) · [LMX adapter: sensor.lm2:655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-655)
@@ -1452,7 +1452,7 @@ static FUSION_INLINE float FusionRadiansToDegrees ( const float radians )
 **Call shape [`FusionRadiansToDegrees`](../sensor.lm2#L470):**
 
 ```lm2
-sensor\fusion\FusionRadiansToDegrees(input_radians)
+sensor.fusion\FusionRadiansToDegrees(input_radians)
 ```
 
 **Implementation in header:** [FusionMath.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-132) · [LMX adapter: sensor.lm2:463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-463)
@@ -1485,7 +1485,7 @@ static FUSION_INLINE FusionVector FusionRemap ( const FusionVector sensor , cons
 **Call shape [`FusionRemap`](../sensor.lm2#L725):**
 
 ```lm2
-sensor\fusion\FusionRemap(input_sensor input_alignment)
+sensor.fusion\FusionRemap(input_sensor input_alignment)
 ```
 
 **Implementation in header:** [FusionRemap.h:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.h&lang=en#line-66) · [LMX adapter: sensor.lm2:716](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-716)
@@ -1517,7 +1517,7 @@ const char * FusionRemapAlignmentToString ( const FusionRemapAlignment alignment
 **Call shape [`FusionRemapAlignmentToString`](../sensor.lm2#L339):**
 
 ```lm2
-sensor\fusion\FusionRemapAlignmentToString(input_alignment)
+sensor.fusion\FusionRemapAlignmentToString(input_alignment)
 ```
 
 **C implementation:** [FusionRemap.c:20](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionRemap.c&lang=en#line-20)
@@ -1550,7 +1550,7 @@ static FUSION_INLINE FusionVector FusionVectorAdd ( const FusionVector a , const
 **Call shape [`FusionVectorAdd`](../sensor.lm2#L352):**
 
 ```lm2
-sensor\fusion\FusionVectorAdd(input_a input_b)
+sensor.fusion\FusionVectorAdd(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-209) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
@@ -1583,7 +1583,7 @@ static FUSION_INLINE FusionVector FusionVectorCross ( const FusionVector a , con
 **Call shape [`FusionVectorCross`](../sensor.lm2#L360):**
 
 ```lm2
-sensor\fusion\FusionVectorCross(input_a input_b)
+sensor.fusion\FusionVectorCross(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-286) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
@@ -1616,7 +1616,7 @@ static FUSION_INLINE float FusionVectorDot ( const FusionVector a , const Fusion
 **Call shape [`FusionVectorDot`](../sensor.lm2#L388):**
 
 ```lm2
-sensor\fusion\FusionVectorDot(input_a input_b)
+sensor.fusion\FusionVectorDot(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-303) · [LMX adapter: sensor.lm2:380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-380)
@@ -1649,7 +1649,7 @@ static FUSION_INLINE bool FusionVectorEqual ( const FusionVector a , const Fusio
 **Call shape [`FusionVectorEqual`](../sensor.lm2#L400):**
 
 ```lm2
-sensor\fusion\FusionVectorEqual(input_a input_b)
+sensor.fusion\FusionVectorEqual(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-197) · [LMX adapter: sensor.lm2:392](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-392)
@@ -1682,7 +1682,7 @@ static FUSION_INLINE FusionVector FusionVectorHadamard ( const FusionVector a , 
 **Call shape [`FusionVectorHadamard`](../sensor.lm2#L368):**
 
 ```lm2
-sensor\fusion\FusionVectorHadamard(input_a input_b)
+sensor.fusion\FusionVectorHadamard(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-269) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
@@ -1714,7 +1714,7 @@ static FUSION_INLINE bool FusionVectorIsZero ( const FusionVector v )
 **Call shape [`FusionVectorIsZero`](../sensor.lm2#L447):**
 
 ```lm2
-sensor\fusion\FusionVectorIsZero(input_v)
+sensor.fusion\FusionVectorIsZero(input_v)
 ```
 
 <a id="worked-capi_dae2363464d74ddf"></a>
@@ -1724,7 +1724,7 @@ Record the answer from `FusionVectorIsZero` and count true results.
 
 ```lm2
 matches :int 0
-flag :native_bool sensor\fusion\FusionVectorIsZero(v)
+flag :native_bool sensor.fusion\FusionVectorIsZero(v)
 if: flag
     matches += 1
 ```
@@ -1760,7 +1760,7 @@ static FUSION_INLINE float FusionVectorNorm ( const FusionVector v )
 **Call shape [`FusionVectorNorm`](../sensor.lm2#L422):**
 
 ```lm2
-sensor\fusion\FusionVectorNorm(input_v)
+sensor.fusion\FusionVectorNorm(input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-321) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)
@@ -1792,7 +1792,7 @@ static FUSION_INLINE float FusionVectorNormSquared ( const FusionVector v )
 **Call shape [`FusionVectorNormSquared`](../sensor.lm2#L429):**
 
 ```lm2
-sensor\fusion\FusionVectorNormSquared(input_v)
+sensor.fusion\FusionVectorNormSquared(input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-312) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)
@@ -1824,7 +1824,7 @@ static FUSION_INLINE FusionVector FusionVectorNormalise ( const FusionVector v )
 **Call shape [`FusionVectorNormalise`](../sensor.lm2#L411):**
 
 ```lm2
-sensor\fusion\FusionVectorNormalise(input_v)
+sensor.fusion\FusionVectorNormalise(input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-330) · [LMX adapter: sensor.lm2:404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-404)
@@ -1857,7 +1857,7 @@ static FUSION_INLINE FusionVector FusionVectorScale ( const FusionVector v , con
 **Call shape [`FusionVectorScale`](../sensor.lm2#L754):**
 
 ```lm2
-sensor\fusion\FusionVectorScale(input_v input_s)
+sensor.fusion\FusionVectorScale(input_v input_s)
 ```
 
 **Implementation in header:** [FusionMath.h:243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-243) · [LMX adapter: sensor.lm2:745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-745)
@@ -1890,7 +1890,7 @@ static FUSION_INLINE FusionVector FusionVectorSubtract ( const FusionVector a , 
 **Call shape [`FusionVectorSubtract`](../sensor.lm2#L376):**
 
 ```lm2
-sensor\fusion\FusionVectorSubtract(input_a input_b)
+sensor.fusion\FusionVectorSubtract(input_a input_b)
 ```
 
 **Implementation in header:** [FusionMath.h:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-226) · [LMX adapter: sensor.lm2:344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-344)
@@ -1922,7 +1922,7 @@ static FUSION_INLINE float FusionVectorSum ( const FusionVector v )
 **Call shape [`FusionVectorSum`](../sensor.lm2#L436):**
 
 ```lm2
-sensor\fusion\FusionVectorSum(input_v)
+sensor.fusion\FusionVectorSum(input_v)
 ```
 
 **Implementation in header:** [FusionMath.h:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ffusion%2FFusion%2FFusionMath.h&lang=en#line-259) · [LMX adapter: sensor.lm2:415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsensor.lm2&lang=en#line-415)

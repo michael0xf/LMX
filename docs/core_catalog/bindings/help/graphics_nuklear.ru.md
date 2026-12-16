@@ -12,7 +12,7 @@ CaptionStorage:
     const: text :@char
     return: int
     run:
-        length :int ui\nuklear\nk_strlen(text)
+        length :int ui.nuklear\nk_strlen(text)
         return: length + 1
 ```
 
@@ -72,7 +72,7 @@ NK_API const struct nk_command * nk__begin ( struct nk_context * )
 **Форма вызова [`nk__begin`](../ui.lm2#L7948):**
 
 ```lm2
-ui\nuklear\nk__begin(input_arg1)
+ui.nuklear\nk__begin(input_arg1)
 ```
 
 <a id="worked-capi_4751e2be561dd940"></a>
@@ -81,7 +81,7 @@ ui\nuklear\nk__begin(input_arg1)
 Сохраним адрес, возвращённый `nk__begin`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@ui\nuklear\struct_nk_command ui\nuklear\nk__begin(inputStructNkContext1)
+const: address :@ui.nuklear\struct_nk_command ui.nuklear\nk__begin(inputStructNkContext1)
 hasAddress :int (address != 0)
 ```
 
@@ -96,7 +96,7 @@ const struct nk_command* nk__begin(struct nk_context*);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19902) · [Адаптер LMX: ui.lm2:7940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7940)
+**Реализация в заголовке:** [nuklear.h:19902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19902) · [LMX adapter: ui.lm2:7940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7940)
 
 Источник: [nuklear.h:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1226) · [LMX adapter: ui.lm2:7940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7940) · [nuklear.h:1239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1239) · [LMX adapter: ui.lm2:7940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7940) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7940)
 
@@ -126,7 +126,7 @@ NK_API const struct nk_draw_command * nk__draw_begin ( const struct nk_context *
 **Форма вызова [`nk__draw_begin`](../ui.lm2#L1694):**
 
 ```lm2
-ui\nuklear\nk__draw_begin(input_arg1 input_arg2)
+ui.nuklear\nk__draw_begin(input_arg1 input_arg2)
 ```
 
 <details>
@@ -138,7 +138,7 @@ const struct nk_draw_command* nk__draw_begin(const struct nk_context*, const str
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:11173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11173) · [Адаптер LMX: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
+**Реализация в заголовке:** [nuklear.h:11173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11173) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
 
 Источник: [nuklear.h:1301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1301) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:1314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1314) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
 
@@ -175,10 +175,10 @@ parameter | Описание
 **Форма вызова [`nk__draw_end`](../ui.lm2#L1707):**
 
 ```lm2
-ui\nuklear\nk__draw_end(input_arg1 input_arg2)
+ui.nuklear\nk__draw_end(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:11179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11179) · [Адаптер LMX: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
+**Реализация в заголовке:** [nuklear.h:11179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11179) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
 
 Источник: [nuklear.h:1316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1316) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:1333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1333) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:1327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1327) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683) · [nuklear.h:1328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1328) · [LMX adapter: ui.lm2:1683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1683)
 
@@ -208,10 +208,10 @@ NK_API const struct nk_draw_command * nk__draw_list_begin ( const struct nk_draw
 **Форма вызова [`nk__draw_list_begin`](../ui.lm2#L1879):**
 
 ```lm2
-ui\nuklear\nk__draw_list_begin(input_arg1 input_arg2)
+ui.nuklear\nk__draw_list_begin(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9903) · [Адаптер LMX: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
+**Реализация в заголовке:** [nuklear.h:9903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9903) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
 
 Источник: [nuklear.h:5094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5094) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869) · [nuklear.h:5096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5096) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
 
@@ -239,10 +239,10 @@ NK_API const struct nk_draw_command * nk__draw_list_end ( const struct nk_draw_l
 **Форма вызова [`nk__draw_list_end`](../ui.lm2#L1887):**
 
 ```lm2
-ui\nuklear\nk__draw_list_end(input_arg1 input_arg2)
+ui.nuklear\nk__draw_list_end(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9919) · [Адаптер LMX: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
+**Реализация в заголовке:** [nuklear.h:9919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9919) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
 
 Источник: [nuklear.h:5098](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5098) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:1869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1869)
 
@@ -271,10 +271,10 @@ NK_API const struct nk_draw_command * nk__draw_list_next ( const struct nk_draw_
 **Форма вызова [`nk__draw_list_next`](../ui.lm2#L1864):**
 
 ```lm2
-ui\nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk__draw_list_next(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9939) · [Адаптер LMX: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852)
+**Реализация в заголовке:** [nuklear.h:9939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9939) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852)
 
 Источник: [nuklear.h:5097](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5097) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852) · [nuklear.h:5056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5056) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:1852](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1852)
 
@@ -305,7 +305,7 @@ NK_API const struct nk_draw_command * nk__draw_next ( const struct nk_draw_comma
 **Форма вызова [`nk__draw_next`](../ui.lm2#L1847):**
 
 ```lm2
-ui\nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk__draw_next(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -320,7 +320,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:11184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11184) · [Адаптер LMX: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832)
+**Реализация в заголовке:** [nuklear.h:11184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11184) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832)
 
 Источник: [nuklear.h:1335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1335) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832) · [nuklear.h:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1352) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832) · [nuklear.h:1345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1345) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832) · [nuklear.h:11184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11184) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1832)
 
@@ -350,7 +350,7 @@ NK_API const struct nk_command * nk__next ( struct nk_context * , const struct n
 **Форма вызова [`nk__next`](../ui.lm2#L5677):**
 
 ```lm2
-ui\nuklear\nk__next(input_arg1 input_arg2)
+ui.nuklear\nk__next(input_arg1 input_arg2)
 ```
 
 <details>
@@ -362,7 +362,7 @@ const struct nk_command* nk__next(struct nk_context*, const struct nk_command*);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19924) · [Адаптер LMX: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666)
+**Реализация в заголовке:** [nuklear.h:19924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19924) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666)
 
 Источник: [nuklear.h:1241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1241) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666) · [nuklear.h:1254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1254) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666) · [nuklear.h:1250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1250) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666) · [nuklear.h:19924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19924) · [LMX adapter: ui.lm2:5666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5666)
 
@@ -413,7 +413,7 @@ calculator(struct nk_context *ctx)
 **Форма вызова [`nk_begin`](../ui.lm2#L4297):**
 
 ```lm2
-ui\nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
+ui.nuklear\nk_begin(input_ctx input_title input_bounds input_flags)
 ```
 
 <details>
@@ -428,7 +428,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:20913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20913) · [Адаптер LMX: ui.lm2:4279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4279)
+**Реализация в заголовке:** [nuklear.h:20913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20913) · [LMX adapter: ui.lm2:4279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4279)
 
 Источник: [nuklear.h:1539](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1539) · [LMX adapter: ui.lm2:4279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4279) · [nuklear.h:1559](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1559) · [LMX adapter: ui.lm2:4279](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4279) · [calculator.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-5)
 
@@ -461,7 +461,7 @@ NK_API nk_bool nk_begin_titled ( struct nk_context * ctx , const char * name , c
 **Форма вызова [`nk_begin_titled`](../ui.lm2#L2884):**
 
 ```lm2
-ui\nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
+ui.nuklear\nk_begin_titled(input_ctx input_name input_title input_bounds input_flags)
 ```
 
 <details>
@@ -476,7 +476,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:20919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20919) · [Адаптер LMX: ui.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2865)
+**Реализация в заголовке:** [nuklear.h:20919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-20919) · [LMX adapter: ui.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2865)
 
 Источник: [nuklear.h:1561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1561) · [LMX adapter: ui.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2865) · [nuklear.h:1582](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1582) · [LMX adapter: ui.lm2:2865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2865)
 
@@ -501,10 +501,10 @@ NK_API void nk_buffer_clear ( struct nk_buffer * )
 **Форма вызова [`nk_buffer_clear`](../ui.lm2#L7877):**
 
 ```lm2
-ui\nuklear\nk_buffer_clear(input_arg1)
+ui.nuklear\nk_buffer_clear(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8792) · [Адаптер LMX: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
+**Реализация в заголовке:** [nuklear.h:8792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8792) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
 Источник: [nuklear.h:4466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4466) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
@@ -529,10 +529,10 @@ NK_API void nk_buffer_free ( struct nk_buffer * )
 **Форма вызова [`nk_buffer_free`](../ui.lm2#L7883):**
 
 ```lm2
-ui\nuklear\nk_buffer_free(input_arg1)
+ui.nuklear\nk_buffer_free(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8802) · [Адаптер LMX: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
+**Реализация в заголовке:** [nuklear.h:8802](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8802) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
 Источник: [nuklear.h:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4467) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
@@ -558,10 +558,10 @@ NK_API void nk_buffer_info ( struct nk_memory_status * , const struct nk_buffer 
 **Форма вызова [`nk_buffer_info`](../ui.lm2#L7059):**
 
 ```lm2
-ui\nuklear\nk_buffer_info(input_arg1 input_arg2)
+ui.nuklear\nk_buffer_info(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8812) · [Адаптер LMX: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052)
+**Реализация в заголовке:** [nuklear.h:8812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8812) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052)
 
 Источник: [nuklear.h:4462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4462) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052) · [nuklear.h:4462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4462) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052) · [nuklear.h:8812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8812) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7052)
 
@@ -588,10 +588,10 @@ NK_API void nk_buffer_init ( struct nk_buffer * , const struct nk_allocator * , 
 **Форма вызова [`nk_buffer_init`](../ui.lm2#L2448):**
 
 ```lm2
-ui\nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_buffer_init(input_arg1 input_arg2 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8602) · [Адаптер LMX: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438)
+**Реализация в заголовке:** [nuklear.h:8602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8602) · [LMX adapter: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438)
 
 Источник: [nuklear.h:4460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4460) · [LMX adapter: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438) · [nuklear.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-512) · [LMX adapter: ui.lm2:2438](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2438)
 
@@ -616,10 +616,10 @@ NK_API void nk_buffer_init_default ( struct nk_buffer * )
 **Форма вызова [`nk_buffer_init_default`](../ui.lm2#L7889):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_default(input_arg1)
+ui.nuklear\nk_buffer_init_default(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8591) · [Адаптер LMX: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
+**Реализация в заголовке:** [nuklear.h:8591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8591) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
 Источник: [nuklear.h:4458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4458) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7872](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7872)
 
@@ -646,10 +646,10 @@ NK_API void nk_buffer_init_fixed ( struct nk_buffer * , void * memory , nk_size 
 **Форма вызова [`nk_buffer_init_fixed`](../ui.lm2#L2433):**
 
 ```lm2
-ui\nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_buffer_init_fixed(input_arg1 input_memory input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8619) · [Адаптер LMX: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424)
+**Реализация в заголовке:** [nuklear.h:8619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8619) · [LMX adapter: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424)
 
 Источник: [nuklear.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4461) · [LMX adapter: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424) · [nuklear.h:4461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4461) · [LMX adapter: ui.lm2:2424](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2424)
 
@@ -675,10 +675,10 @@ NK_API void nk_buffer_mark ( struct nk_buffer * , enum nk_buffer_allocation_type
 **Форма вызова [`nk_buffer_mark`](../ui.lm2#L2395):**
 
 ```lm2
-ui\nuklear\nk_buffer_mark(input_arg1 input_type)
+ui.nuklear\nk_buffer_mark(input_arg1 input_type)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8761) · [Адаптер LMX: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
+**Реализация в заголовке:** [nuklear.h:8761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8761) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
 
 Источник: [nuklear.h:4464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4464) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388) · [nuklear.h:4464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4464) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
 
@@ -705,10 +705,10 @@ NK_API void * nk_buffer_memory ( struct nk_buffer * )
 **Форма вызова [`nk_buffer_memory`](../ui.lm2#L7868):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory(input_arg1)
+ui.nuklear\nk_buffer_memory(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8824) · [Адаптер LMX: ui.lm2:7862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7862)
+**Реализация в заголовке:** [nuklear.h:8824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8824) · [LMX adapter: ui.lm2:7862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7862)
 
 Источник: [nuklear.h:4468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4468) · [LMX adapter: ui.lm2:7862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7862) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7862)
 
@@ -735,10 +735,10 @@ NK_API const void * nk_buffer_memory_const ( const struct nk_buffer * )
 **Форма вызова [`nk_buffer_memory_const`](../ui.lm2#L7570):**
 
 ```lm2
-ui\nuklear\nk_buffer_memory_const(input_arg1)
+ui.nuklear\nk_buffer_memory_const(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8831) · [Адаптер LMX: ui.lm2:7564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7564)
+**Реализация в заголовке:** [nuklear.h:8831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8831) · [LMX adapter: ui.lm2:7564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7564)
 
 Источник: [nuklear.h:4469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4469) · [LMX adapter: ui.lm2:7564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7564) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7564)
 
@@ -767,10 +767,10 @@ NK_API void nk_buffer_push ( struct nk_buffer * , enum nk_buffer_allocation_type
 **Форма вызова [`nk_buffer_push`](../ui.lm2#L2419):**
 
 ```lm2
-ui\nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
+ui.nuklear\nk_buffer_push(input_arg1 input_type input_memory input_size input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8753) · [Адаптер LMX: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407)
+**Реализация в заголовке:** [nuklear.h:8753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8753) · [LMX adapter: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407)
 
 Источник: [nuklear.h:4463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4463) · [LMX adapter: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407) · [nuklear.h:4463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4463) · [LMX adapter: ui.lm2:2407](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2407)
 
@@ -796,10 +796,10 @@ NK_API void nk_buffer_reset ( struct nk_buffer * , enum nk_buffer_allocation_typ
 **Форма вызова [`nk_buffer_reset`](../ui.lm2#L2402):**
 
 ```lm2
-ui\nuklear\nk_buffer_reset(input_arg1 input_type)
+ui.nuklear\nk_buffer_reset(input_arg1 input_type)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8771) · [Адаптер LMX: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
+**Реализация в заголовке:** [nuklear.h:8771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8771) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
 
 Источник: [nuklear.h:4465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4465) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388) · [nuklear.h:4465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4465) · [LMX adapter: ui.lm2:2388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2388)
 
@@ -826,10 +826,10 @@ NK_API nk_size nk_buffer_total ( const struct nk_buffer * )
 **Форма вызова [`nk_buffer_total`](../ui.lm2#L7580):**
 
 ```lm2
-ui\nuklear\nk_buffer_total(input_arg1)
+ui.nuklear\nk_buffer_total(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8838) · [Адаптер LMX: ui.lm2:7574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7574)
+**Реализация в заголовке:** [nuklear.h:8838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8838) · [LMX adapter: ui.lm2:7574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7574)
 
 Источник: [nuklear.h:4470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4470) · [LMX adapter: ui.lm2:7574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7574) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:7574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7574)
 
@@ -877,10 +877,10 @@ NK_API nk_bool nk_button_color ( struct nk_context * , struct nk_color )
 **Форма вызова [`nk_button_color`](../ui.lm2#L6146):**
 
 ```lm2
-ui\nuklear\nk_button_color(input_arg1 input_arg2)
+ui.nuklear\nk_button_color(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25420) · [Адаптер LMX: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6138)
+**Реализация в заголовке:** [nuklear.h:25420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25420) · [LMX adapter: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6138)
 
 Источник: [nuklear.h:3407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3407) · [LMX adapter: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6138) · [node_editor.c:207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-207) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6138) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6138](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6138)
 
@@ -908,7 +908,7 @@ NK_API nk_bool nk_button_image ( struct nk_context * , struct nk_image img )
 **Форма вызова [`nk_button_image`](../ui.lm2#L6233):**
 
 ```lm2
-ui\nuklear\nk_button_image(input_arg1 input_img)
+ui.nuklear\nk_button_image(input_arg1 input_img)
 ```
 
 <a id="worked-capi_669a3ac3f8f755da"></a>
@@ -918,14 +918,14 @@ ui\nuklear\nk_button_image(input_arg1 input_img)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_button_image(inputStructNkContext1 img)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_button_image(inputStructNkContext1 img)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:25513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25513) · [Адаптер LMX: ui.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6224)
+**Реализация в заголовке:** [nuklear.h:25513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25513) · [LMX adapter: ui.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6224)
 
 Источник: [nuklear.h:3409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3409) · [LMX adapter: ui.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6224) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6224) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6224](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6224)
 
@@ -955,10 +955,10 @@ NK_API nk_bool nk_button_image_label ( struct nk_context * , struct nk_image img
 **Форма вызова [`nk_button_image_label`](../ui.lm2#L6401):**
 
 ```lm2
-ui\nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
+ui.nuklear\nk_button_image_label(input_arg1 input_img input_arg3 input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25600) · [Адаптер LMX: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388)
+**Реализация в заголовке:** [nuklear.h:25600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25600) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388)
 
 Источник: [nuklear.h:3412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3412) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388) · [nuklear.h:25600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25600) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6388](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6388)
 
@@ -989,10 +989,10 @@ NK_API nk_bool nk_button_image_label_styled ( struct nk_context * , const struct
 **Форма вызова [`nk_button_image_label_styled`](../ui.lm2#L5801):**
 
 ```lm2
-ui\nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
+ui.nuklear\nk_button_image_label_styled(input_arg1 input_arg2 input_img input_arg4 input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25605) · [Адаптер LMX: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785)
+**Реализация в заголовке:** [nuklear.h:25605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25605) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785)
 
 Источник: [nuklear.h:3420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3420) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785) · [nuklear.h:25605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25605) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:5785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5785)
 
@@ -1021,10 +1021,10 @@ NK_API nk_bool nk_button_image_styled ( struct nk_context * , const struct nk_st
 **Форма вызова [`nk_button_image_styled`](../ui.lm2#L5841):**
 
 ```lm2
-ui\nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
+ui.nuklear\nk_button_image_styled(input_arg1 input_arg2 input_img)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25487) · [Адаптер LMX: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829)
+**Реализация в заголовке:** [nuklear.h:25487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25487) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829)
 
 Источник: [nuklear.h:3417](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3417) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:5829](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5829)
 
@@ -1055,10 +1055,10 @@ NK_API nk_bool nk_button_image_text ( struct nk_context * , struct nk_image img 
 **Форма вызова [`nk_button_image_text`](../ui.lm2#L6302):**
 
 ```lm2
-ui\nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_button_image_text(input_arg1 input_img input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25595) · [Адаптер LMX: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287)
+**Реализация в заголовке:** [nuklear.h:25595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25595) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287)
 
 Источник: [nuklear.h:3413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3413) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287) · [nuklear.h:3413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3413) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287) · [nuklear.h:25595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25595) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6287](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6287)
 
@@ -1090,10 +1090,10 @@ NK_API nk_bool nk_button_image_text_styled ( struct nk_context * , const struct 
 **Форма вызова [`nk_button_image_text_styled`](../ui.lm2#L5824):**
 
 ```lm2
-ui\nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
+ui.nuklear\nk_button_image_text_styled(input_arg1 input_arg2 input_img input_arg4 input_arg5 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25567) · [Адаптер LMX: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806)
+**Реализация в заголовке:** [nuklear.h:25567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25567) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806)
 
 Источник: [nuklear.h:3421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3421) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806) · [nuklear.h:3421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3421) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806) · [nuklear.h:25567](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25567) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:5806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5806)
 
@@ -1141,10 +1141,10 @@ for (i = 0; i < 16; ++i) {
 **Форма вызова [`nk_button_label`](../ui.lm2#L2821):**
 
 ```lm2
-ui\nuklear\nk_button_label(input_arg1 input_title)
+ui.nuklear\nk_button_label(input_arg1 input_title)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25415) · [Адаптер LMX: ui.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2813)
+**Реализация в заголовке:** [nuklear.h:25415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25415) · [LMX adapter: ui.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2813)
 
 Источник: [nuklear.h:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3406) · [LMX adapter: ui.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2813) · [calculator.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-27) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2813](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2813)
 
@@ -1173,10 +1173,10 @@ NK_API nk_bool nk_button_label_styled ( struct nk_context * , const struct nk_st
 **Форма вызова [`nk_button_label_styled`](../ui.lm2#L5705):**
 
 ```lm2
-ui\nuklear\nk_button_label_styled(input_arg1 input_arg2 input_title)
+ui.nuklear\nk_button_label_styled(input_arg1 input_arg2 input_title)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25410) · [Адаптер LMX: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5694)
+**Реализация в заголовке:** [nuklear.h:25410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25410) · [LMX adapter: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5694)
 
 Источник: [nuklear.h:3415](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3415) · [LMX adapter: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5694) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5694) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5694)
 
@@ -1203,7 +1203,7 @@ NK_API nk_bool nk_button_pop_behavior ( struct nk_context * )
 **Форма вызова [`nk_button_pop_behavior`](../ui.lm2#L7900):**
 
 ```lm2
-ui\nuklear\nk_button_pop_behavior(input_arg1)
+ui.nuklear\nk_button_pop_behavior(input_arg1)
 ```
 
 <a id="worked-capi_d2e8a8b76dcd5aee"></a>
@@ -1213,14 +1213,14 @@ ui\nuklear\nk_button_pop_behavior(input_arg1)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_button_pop_behavior(inputStructNkContext1)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_button_pop_behavior(inputStructNkContext1)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:25359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25359) · [Адаптер LMX: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
+**Реализация в заголовке:** [nuklear.h:25359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25359) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
 
 Источник: [nuklear.h:3424](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3424) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
 
@@ -1248,10 +1248,10 @@ NK_API nk_bool nk_button_push_behavior ( struct nk_context * , enum nk_button_be
 **Форма вызова [`nk_button_push_behavior`](../ui.lm2#L4464):**
 
 ```lm2
-ui\nuklear\nk_button_push_behavior(input_arg1 input_arg2)
+ui.nuklear\nk_button_push_behavior(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25339) · [Адаптер LMX: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456)
+**Реализация в заголовке:** [nuklear.h:25339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25339) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456)
 
 Источник: [nuklear.h:3423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3423) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456) · [nuklear.h:3423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3423) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456) · [nuklear.h:25339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25339) · [LMX adapter: ui.lm2:4456](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4456)
 
@@ -1297,10 +1297,10 @@ NK_API void nk_button_set_behavior ( struct nk_context * , enum nk_button_behavi
 **Форма вызова [`nk_button_set_behavior`](../ui.lm2#L4475):**
 
 ```lm2
-ui\nuklear\nk_button_set_behavior(input_arg1 input_arg2)
+ui.nuklear\nk_button_set_behavior(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25332) · [Адаптер LMX: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468)
+**Реализация в заголовке:** [nuklear.h:25332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25332) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468)
 
 Источник: [nuklear.h:3422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3422) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468) · [overview.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-222) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468) · [nuklear.h:3422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3422) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468) · [nuklear.h:25332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25332) · [LMX adapter: ui.lm2:4468](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4468)
 
@@ -1348,10 +1348,10 @@ nk_button_symbol(ctx, NK_SYMBOL_TRIANGLE_LEFT);
 **Форма вызова [`nk_button_symbol`](../ui.lm2#L4697):**
 
 ```lm2
-ui\nuklear\nk_button_symbol(input_arg1 input_arg2)
+ui.nuklear\nk_button_symbol(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25480) · [Адаптер LMX: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689)
+**Реализация в заголовке:** [nuklear.h:25480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25480) · [LMX adapter: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689)
 
 Источник: [nuklear.h:3408](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3408) · [LMX adapter: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689) · [overview.c:229](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-229) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689) · [nuklear.h:25480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25480) · [LMX adapter: ui.lm2:4689](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4689)
 
@@ -1401,10 +1401,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Basic", NK_MINIMIZED))
 **Форма вызова [`nk_button_symbol_label`](../ui.lm2#L4839):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
+ui.nuklear\nk_button_symbol_label(input_arg1 input_arg2 input_arg3 input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25555) · [Адаптер LMX: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827)
+**Реализация в заголовке:** [nuklear.h:25555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25555) · [LMX adapter: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827)
 
 Источник: [nuklear.h:3410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3410) · [LMX adapter: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827) · [overview.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-252) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827) · [nuklear.h:25555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25555) · [LMX adapter: ui.lm2:4827](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4827)
 
@@ -1435,10 +1435,10 @@ NK_API nk_bool nk_button_symbol_label_styled ( struct nk_context * ctx , const s
 **Форма вызова [`nk_button_symbol_label_styled`](../ui.lm2#L5764):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
+ui.nuklear\nk_button_symbol_label_styled(input_ctx input_style input_symbol input_title input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25560) · [Адаптер LMX: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750)
+**Реализация в заголовке:** [nuklear.h:25560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25560) · [LMX adapter: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750)
 
 Источник: [nuklear.h:3419](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3419) · [LMX adapter: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5750](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5750)
 
@@ -1467,10 +1467,10 @@ NK_API nk_bool nk_button_symbol_styled ( struct nk_context * , const struct nk_s
 **Форма вызова [`nk_button_symbol_styled`](../ui.lm2#L5780):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_button_symbol_styled(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25455) · [Адаптер LMX: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769)
+**Реализация в заголовке:** [nuklear.h:25455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25455) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769)
 
 Источник: [nuklear.h:3416](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3416) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769) · [nuklear.h:25455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25455) · [LMX adapter: ui.lm2:5769](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5769)
 
@@ -1501,10 +1501,10 @@ NK_API nk_bool nk_button_symbol_text ( struct nk_context * , enum nk_symbol_type
 **Форма вызова [`nk_button_symbol_text`](../ui.lm2#L4716):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_button_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25548) · [Адаптер LMX: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
+**Реализация в заголовке:** [nuklear.h:25548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25548) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
 Источник: [nuklear.h:3411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3411) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:3411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3411) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:25548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25548) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
@@ -1536,10 +1536,10 @@ NK_API nk_bool nk_button_symbol_text_styled ( struct nk_context * , const struct
 **Форма вызова [`nk_button_symbol_text_styled`](../ui.lm2#L5745):**
 
 ```lm2
-ui\nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
+ui.nuklear\nk_button_symbol_text_styled(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25520) · [Адаптер LMX: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728)
+**Реализация в заголовке:** [nuklear.h:25520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25520) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728)
 
 Источник: [nuklear.h:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3418) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728) · [nuklear.h:3418](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3418) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728) · [nuklear.h:25520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25520) · [LMX adapter: ui.lm2:5728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5728)
 
@@ -1588,10 +1588,10 @@ NK_API nk_bool nk_button_text ( struct nk_context * , const char * title , int l
 **Форма вызова [`nk_button_text`](../ui.lm2#L3189):**
 
 ```lm2
-ui\nuklear\nk_button_text(input_arg1 input_title input_len)
+ui.nuklear\nk_button_text(input_arg1 input_title input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25404) · [Адаптер LMX: ui.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3179)
+**Реализация в заголовке:** [nuklear.h:25404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25404) · [LMX adapter: ui.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3179)
 
 Источник: [nuklear.h:3405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3405) · [LMX adapter: ui.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3179) · [calculator.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-35) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3179](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3179)
 
@@ -1621,10 +1621,10 @@ NK_API nk_bool nk_button_text_styled ( struct nk_context * , const struct nk_sty
 **Форма вызова [`nk_button_text_styled`](../ui.lm2#L5723):**
 
 ```lm2
-ui\nuklear\nk_button_text_styled(input_arg1 input_arg2 input_title input_len)
+ui.nuklear\nk_button_text_styled(input_arg1 input_arg2 input_title input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25377) · [Адаптер LMX: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5710)
+**Реализация в заголовке:** [nuklear.h:25377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25377) · [LMX adapter: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5710)
 
 Источник: [nuklear.h:3414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3414) · [LMX adapter: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5710) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5710) · [nuklear.h:5175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5175) · [LMX adapter: ui.lm2:5710](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5710)
 
@@ -1673,10 +1673,10 @@ if (nk_chart_begin(ctx, NK_CHART_COLUMN, 32, 0.0f, 1.0f)) {
 **Форма вызова [`nk_chart_add_slot`](../ui.lm2#L4420):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
+ui.nuklear\nk_chart_add_slot(input_ctx input_arg2 input_count input_min_value input_max_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29893) · [Адаптер LMX: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409)
+**Реализация в заголовке:** [nuklear.h:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29893) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409)
 
 Источник: [nuklear.h:3768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3768) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409) · [overview.c:769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-769) · [nuklear.h:3768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3768) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409) · [nuklear.h:29893](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29893) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4409](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4409)
 
@@ -1727,10 +1727,10 @@ if (nk_chart_begin_colored(ctx, NK_CHART_LINES, nk_rgb(255,0,0), nk_rgb(150,0,0)
 **Форма вызова [`nk_chart_add_slot_colored`](../ui.lm2#L4439):**
 
 ```lm2
-ui\nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
+ui.nuklear\nk_chart_add_slot_colored(input_ctx input_arg2 input_arg3 input_active input_count input_min_value input_max_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29865) · [Адаптер LMX: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425)
+**Реализация в заголовке:** [nuklear.h:29865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29865) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425)
 
 Источник: [nuklear.h:3769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3769) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425) · [overview.c:783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-783) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425) · [nuklear.h:3769](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3769) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425) · [nuklear.h:29865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29865) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4425](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4425)
 
@@ -1781,10 +1781,10 @@ NK_API nk_bool nk_chart_begin ( struct nk_context * , enum nk_chart_type , int n
 **Форма вызова [`nk_chart_begin`](../ui.lm2#L4527):**
 
 ```lm2
-ui\nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
+ui.nuklear\nk_chart_begin(input_arg1 input_arg2 input_num input_min input_max)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29858) · [Адаптер LMX: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4514)
+**Реализация в заголовке:** [nuklear.h:29858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29858) · [LMX adapter: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4514)
 
 Источник: [nuklear.h:3766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3766) · [LMX adapter: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4514) · [overview.c:105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-105) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4514) · [nuklear.h:29858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29858) · [LMX adapter: ui.lm2:4514](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4514)
 
@@ -1837,10 +1837,10 @@ if (nk_chart_begin_colored(ctx, NK_CHART_LINES, nk_rgb(255,0,0), nk_rgb(150,0,0)
 **Форма вызова [`nk_chart_begin_colored`](../ui.lm2#L4567):**
 
 ```lm2
-ui\nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
+ui.nuklear\nk_chart_begin_colored(input_arg1 input_arg2 input_arg3 input_active input_num input_min input_max)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29791) · [Адаптер LMX: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551)
+**Реализация в заголовке:** [nuklear.h:29791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29791) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551)
 
 Источник: [nuklear.h:3767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3767) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551) · [overview.c:782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-782) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551) · [nuklear.h:3767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3767) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551) · [nuklear.h:29791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29791) · [LMX adapter: ui.lm2:4551](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4551)
 
@@ -1885,7 +1885,7 @@ nk_progress(ctx, &mprog, 100, NK_MODIFIABLE);
 **Форма вызова [`nk_chart_end`](../ui.lm2#L7957):**
 
 ```lm2
-ui\nuklear\nk_chart_end(input_arg1)
+ui.nuklear\nk_chart_end(input_arg1)
 ```
 
 <a id="worked-capi_4b2713901acb3abe"></a>
@@ -1895,13 +1895,13 @@ ui\nuklear\nk_chart_end(input_arg1)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_chart_end(inputStructNkContext1)
+    ui.nuklear\nk_chart_end(inputStructNkContext1)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [nuklear.h:30051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30051) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:30051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30051) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3772) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-108) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -1949,10 +1949,10 @@ nk_layout_row_push(ctx, 70);
 **Форма вызова [`nk_chart_push`](../ui.lm2#L5077):**
 
 ```lm2
-ui\nuklear\nk_chart_push(input_arg1 input_arg2)
+ui.nuklear\nk_chart_push(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30046) · [Адаптер LMX: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069)
+**Реализация в заголовке:** [nuklear.h:30046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30046) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069)
 
 Источник: [nuklear.h:3770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3770) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069) · [overview.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-107) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069) · [nuklear.h:3770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3770) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069) · [nuklear.h:30046](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30046) · [LMX adapter: ui.lm2:5069](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5069)
 
@@ -2001,10 +2001,10 @@ nk_chart_end(ctx);
 **Форма вызова [`nk_chart_push_slot`](../ui.lm2#L5201):**
 
 ```lm2
-ui\nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_chart_push_slot(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30020) · [Адаптер LMX: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191)
+**Реализация в заголовке:** [nuklear.h:30020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30020) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191)
 
 Источник: [nuklear.h:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3771) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191) · [overview.c:772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-772) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191) · [nuklear.h:3771](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3771) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191) · [nuklear.h:30020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30020) · [LMX adapter: ui.lm2:5191](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5191)
 
@@ -2034,10 +2034,10 @@ NK_API unsigned nk_check_flags_label ( struct nk_context * , const char * , unsi
 **Форма вызова [`nk_check_flags_label`](../ui.lm2#L4404):**
 
 ```lm2
-ui\nuklear\nk_check_flags_label(input_arg1 input_arg2 input_flags input_value)
+ui.nuklear\nk_check_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25928) · [Адаптер LMX: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393)
+**Реализация в заголовке:** [nuklear.h:25928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25928) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393)
 
 Источник: [nuklear.h:3433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3433) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393) · [nuklear.h:25928](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25928) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393) · [nuklear.h:3433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3433) · [LMX adapter: ui.lm2:4393](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4393)
 
@@ -2068,10 +2068,10 @@ NK_API unsigned nk_check_flags_text ( struct nk_context * , const char * , int ,
 **Форма вызова [`nk_check_flags_text`](../ui.lm2#L3771):**
 
 ```lm2
-ui\nuklear\nk_check_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
+ui.nuklear\nk_check_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25869) · [Адаптер LMX: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758)
+**Реализация в заголовке:** [nuklear.h:25869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25869) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758)
 
 Источник: [nuklear.h:3434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3434) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758) · [nuklear.h:25869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25869) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758) · [nuklear.h:3434](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3434) · [LMX adapter: ui.lm2:3758](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3758)
 
@@ -2100,7 +2100,7 @@ NK_API nk_bool nk_check_label ( struct nk_context * , const char * , nk_bool act
 **Форма вызова [`nk_check_label`](../ui.lm2#L3786):**
 
 ```lm2
-ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 ```
 
 <a id="worked-capi_b6445d88bd15ac1c"></a>
@@ -2110,14 +2110,14 @@ ui\nuklear\nk_check_label(input_arg1 input_arg2 input_active)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_check_label(inputStructNkContext1 inputCharPtr2 active)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:25924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25924) · [Адаптер LMX: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
+**Реализация в заголовке:** [nuklear.h:25924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25924) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
 
 Источник: [nuklear.h:3430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3430) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776) · [nuklear.h:25924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25924) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
 
@@ -2147,10 +2147,10 @@ NK_API nk_bool nk_check_text ( struct nk_context * , const char * , int , nk_boo
 **Форма вызова [`nk_check_text`](../ui.lm2#L3286):**
 
 ```lm2
-ui\nuklear\nk_check_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_check_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25813) · [Адаптер LMX: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
+**Реализация в заголовке:** [nuklear.h:25813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25813) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
 
 Источник: [nuklear.h:3431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3431) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274) · [nuklear.h:25813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25813) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
 
@@ -2182,10 +2182,10 @@ NK_API nk_bool nk_check_text_align ( struct nk_context * , const char * , int , 
 **Форма вызова [`nk_check_text_align`](../ui.lm2#L3315):**
 
 ```lm2
-ui\nuklear\nk_check_text_align(input_arg1 input_arg2 input_arg3 input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_check_text_align(input_arg1 input_arg2 input_arg3 input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25841) · [Адаптер LMX: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3300)
+**Реализация в заголовке:** [nuklear.h:25841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25841) · [LMX adapter: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3300)
 
 Источник: [nuklear.h:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3432) · [LMX adapter: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3300) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3300) · [nuklear.h:25841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25841) · [LMX adapter: ui.lm2:3300](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3300)
 
@@ -2235,10 +2235,10 @@ if (nk_tree_push(ctx, NK_TREE_TAB, "Window", NK_MINIMIZED)) {
 **Форма вызова [`nk_checkbox_flags_label`](../ui.lm2#L4168):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_label(input_arg1 input_arg2 input_flags input_value)
+ui.nuklear\nk_checkbox_flags_label(input_arg1 input_arg2 input_flags input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25941) · [Адаптер LMX: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156)
+**Реализация в заголовке:** [nuklear.h:25941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25941) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156)
 
 Источник: [nuklear.h:3439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3439) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156) · [overview.c:153](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-153) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156) · [nuklear.h:25941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25941) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156) · [nuklear.h:3439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3439) · [LMX adapter: ui.lm2:4156](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4156)
 
@@ -2269,10 +2269,10 @@ NK_API nk_bool nk_checkbox_flags_text ( struct nk_context * , const char * , int
 **Форма вызова [`nk_checkbox_flags_text`](../ui.lm2#L3700):**
 
 ```lm2
-ui\nuklear\nk_checkbox_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
+ui.nuklear\nk_checkbox_flags_text(input_arg1 input_arg2 input_arg3 input_flags input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25907) · [Адаптер LMX: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686)
+**Реализация в заголовке:** [nuklear.h:25907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25907) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686)
 
 Источник: [nuklear.h:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3440) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686) · [nuklear.h:25907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25907) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686) · [nuklear.h:3440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3440) · [LMX adapter: ui.lm2:3686](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3686)
 
@@ -2321,10 +2321,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 **Форма вызова [`nk_checkbox_label`](../ui.lm2#L4100):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_checkbox_label(input_arg1 input_arg2 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25933) · [Адаптер LMX: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
+**Реализация в заголовке:** [nuklear.h:25933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25933) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
 
 Источник: [nuklear.h:3435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3435) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090) · [overview.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-58) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090) · [nuklear.h:25933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25933) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
 
@@ -2375,10 +2375,10 @@ option_left = nk_option_label(ctx, "optionC", option_left == C) ? C : option_lef
 **Форма вызова [`nk_checkbox_label_align`](../ui.lm2#L4125):**
 
 ```lm2
-ui\nuklear\nk_checkbox_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_checkbox_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25937) · [Адаптер LMX: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
+**Реализация в заголовке:** [nuklear.h:25937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25937) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
 
 Источник: [nuklear.h:3436](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3436) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113) · [overview.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-281) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
 
@@ -2408,10 +2408,10 @@ NK_API nk_bool nk_checkbox_text ( struct nk_context * , const char * , int , nk_
 **Форма вызова [`nk_checkbox_text`](../ui.lm2#L3643):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_checkbox_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25883) · [Адаптер LMX: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
+**Реализация в заголовке:** [nuklear.h:25883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25883) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
 
 Источник: [nuklear.h:3437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3437) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631) · [nuklear.h:25883](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25883) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
 
@@ -2443,10 +2443,10 @@ NK_API nk_bool nk_checkbox_text_align ( struct nk_context * ctx , const char * t
 **Форма вызова [`nk_checkbox_text_align`](../ui.lm2#L3671):**
 
 ```lm2
-ui\nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_checkbox_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25895) · [Адаптер LMX: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
+**Реализация в заголовке:** [nuklear.h:25895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25895) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
 
 Источник: [nuklear.h:3438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3438) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
 
@@ -2473,7 +2473,7 @@ NK_API void nk_clear ( struct nk_context * )
 **Форма вызова [`nk_clear`](../ui.lm2#L7963):**
 
 ```lm2
-ui\nuklear\nk_clear(input_arg1)
+ui.nuklear\nk_clear(input_arg1)
 ```
 
 <details>
@@ -2487,7 +2487,7 @@ void nk_clear(struct nk_context *ctx);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19702) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:19702](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19702) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-667) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-680) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-678) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -2514,10 +2514,10 @@ NK_API struct nk_colorf nk_color_cf ( struct nk_color )
 **Форма вызова [`nk_color_cf`](../ui.lm2#L8335):**
 
 ```lm2
-ui\nuklear\nk_color_cf(input_arg1)
+ui.nuklear\nk_color_cf(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8286) · [Адаптер LMX: ui.lm2:8330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8330)
+**Реализация в заголовке:** [nuklear.h:8286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8286) · [LMX adapter: ui.lm2:8330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8330)
 
 Источник: [nuklear.h:3995](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3995) · [LMX adapter: ui.lm2:8330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8330) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:8330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8330)
 
@@ -2546,10 +2546,10 @@ NK_API void nk_color_d ( double * r , double * g , double * b , double * a , str
 **Форма вызова [`nk_color_d`](../ui.lm2#L2179):**
 
 ```lm2
-ui\nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
+ui.nuklear\nk_color_d(input_r input_g input_b input_a input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8293) · [Адаптер LMX: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2170)
+**Реализация в заголовке:** [nuklear.h:8293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8293) · [LMX adapter: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2170)
 
 Источник: [nuklear.h:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3996) · [LMX adapter: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2170) · [nuklear.h:3996](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3996) · [LMX adapter: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2170) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2170)
 
@@ -2575,10 +2575,10 @@ NK_API void nk_color_dv ( double * rgba_out , struct nk_color )
 **Форма вызова [`nk_color_dv`](../ui.lm2#L2190):**
 
 ```lm2
-ui\nuklear\nk_color_dv(input_rgba_out input_arg2)
+ui.nuklear\nk_color_dv(input_rgba_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8302) · [Адаптер LMX: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2184)
+**Реализация в заголовке:** [nuklear.h:8302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8302) · [LMX adapter: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2184)
 
 Источник: [nuklear.h:3997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3997) · [LMX adapter: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2184) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2184) · [nuklear.h:3997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3997) · [LMX adapter: ui.lm2:2184](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2184)
 
@@ -2609,10 +2609,10 @@ NK_API void nk_color_f ( float * r , float * g , float * b , float * a , struct 
 **Форма вызова [`nk_color_f`](../ui.lm2#L2218):**
 
 ```lm2
-ui\nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
+ui.nuklear\nk_color_f(input_r input_g input_b input_a input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8272) · [Адаптер LMX: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208)
+**Реализация в заголовке:** [nuklear.h:8272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8272) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208)
 
 Источник: [nuklear.h:3992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3992) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208) · [nuklear.h:3993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3993) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208) · [nuklear.h:3993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3993) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2208)
 
@@ -2638,10 +2638,10 @@ NK_API void nk_color_fv ( float * rgba_out , struct nk_color )
 **Форма вызова [`nk_color_fv`](../ui.lm2#L2276):**
 
 ```lm2
-ui\nuklear\nk_color_fv(input_rgba_out input_arg2)
+ui.nuklear\nk_color_fv(input_rgba_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8281) · [Адаптер LMX: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2270)
+**Реализация в заголовке:** [nuklear.h:8281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8281) · [LMX adapter: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2270)
 
 Источник: [nuklear.h:3994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3994) · [LMX adapter: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2270) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2270) · [nuklear.h:3994](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3994) · [LMX adapter: ui.lm2:2270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2270)
 
@@ -2667,10 +2667,10 @@ NK_API void nk_color_hex_rgb ( char * output , struct nk_color )
 **Форма вызова [`nk_color_hex_rgb`](../ui.lm2#L1567):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgb(input_output input_arg2)
+ui.nuklear\nk_color_hex_rgb(input_output input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8083) · [Адаптер LMX: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
+**Реализация в заголовке:** [nuklear.h:8083](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8083) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
 
 Источник: [nuklear.h:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4001) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561) · [nuklear.h:4001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4001) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
 
@@ -2696,10 +2696,10 @@ NK_API void nk_color_hex_rgba ( char * output , struct nk_color )
 **Форма вызова [`nk_color_hex_rgba`](../ui.lm2#L1573):**
 
 ```lm2
-ui\nuklear\nk_color_hex_rgba(input_output input_arg2)
+ui.nuklear\nk_color_hex_rgba(input_output input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8068) · [Адаптер LMX: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
+**Реализация в заголовке:** [nuklear.h:8068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8068) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
 
 Источник: [nuklear.h:4000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4000) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561) · [nuklear.h:4000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4000) · [LMX adapter: ui.lm2:1561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1561)
 
@@ -2727,10 +2727,10 @@ NK_API void nk_color_hsv_b ( nk_byte * out_h , nk_byte * out_s , nk_byte * out_v
 **Форма вызова [`nk_color_hsv_b`](../ui.lm2#L2362):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_b(input_out_h input_out_s input_out_v input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8400) · [Адаптер LMX: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2354)
+**Реализация в заголовке:** [nuklear.h:8400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8400) · [LMX adapter: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2354)
 
 Источник: [nuklear.h:4004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4004) · [LMX adapter: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2354) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2354) · [nuklear.h:4004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4004) · [LMX adapter: ui.lm2:2354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2354)
 
@@ -2756,10 +2756,10 @@ NK_API void nk_color_hsv_bv ( nk_byte * hsv_out , struct nk_color )
 **Форма вызова [`nk_color_hsv_bv`](../ui.lm2#L2373):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_bv(input_hsv_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8414) · [Адаптер LMX: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2367)
+**Реализация в заголовке:** [nuklear.h:8414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8414) · [LMX adapter: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2367)
 
 Источник: [nuklear.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4006) · [LMX adapter: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2367) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2367) · [nuklear.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4006) · [LMX adapter: ui.lm2:2367](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2367)
 
@@ -2787,10 +2787,10 @@ NK_API void nk_color_hsv_f ( float * out_h , float * out_s , float * out_v , str
 **Форма вызова [`nk_color_hsv_f`](../ui.lm2#L2245):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_f(input_out_h input_out_s input_out_v input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8307) · [Адаптер LMX: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2237)
+**Реализация в заголовке:** [nuklear.h:8307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8307) · [LMX adapter: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2237)
 
 Источник: [nuklear.h:4007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4007) · [LMX adapter: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2237) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2237) · [nuklear.h:4007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4007) · [LMX adapter: ui.lm2:2237](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2237)
 
@@ -2816,10 +2816,10 @@ NK_API void nk_color_hsv_fv ( float * hsv_out , struct nk_color )
 **Форма вызова [`nk_color_hsv_fv`](../ui.lm2#L2256):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_fv(input_hsv_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8313) · [Адаптер LMX: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2250)
+**Реализация в заголовке:** [nuklear.h:8313](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8313) · [LMX adapter: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2250)
 
 Источник: [nuklear.h:4008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4008) · [LMX adapter: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2250) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2250) · [nuklear.h:4008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4008) · [LMX adapter: ui.lm2:2250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2250)
 
@@ -2847,10 +2847,10 @@ NK_API void nk_color_hsv_i ( int * out_h , int * out_s , int * out_v , struct nk
 **Форма вызова [`nk_color_hsv_i`](../ui.lm2#L2314):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
+ui.nuklear\nk_color_hsv_i(input_out_h input_out_s input_out_v input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8394) · [Адаптер LMX: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2306)
+**Реализация в заголовке:** [nuklear.h:8394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8394) · [LMX adapter: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2306)
 
 Источник: [nuklear.h:4003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4003) · [LMX adapter: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2306) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2306) · [nuklear.h:4003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4003) · [LMX adapter: ui.lm2:2306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2306)
 
@@ -2876,10 +2876,10 @@ NK_API void nk_color_hsv_iv ( int * hsv_out , struct nk_color )
 **Форма вызова [`nk_color_hsv_iv`](../ui.lm2#L2325):**
 
 ```lm2
-ui\nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
+ui.nuklear\nk_color_hsv_iv(input_hsv_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8409) · [Адаптер LMX: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2319)
+**Реализация в заголовке:** [nuklear.h:8409](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8409) · [LMX adapter: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2319)
 
 Источник: [nuklear.h:4005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4005) · [LMX adapter: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2319) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2319) · [nuklear.h:4005](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4005) · [LMX adapter: ui.lm2:2319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2319)
 
@@ -2908,10 +2908,10 @@ NK_API void nk_color_hsva_b ( nk_byte * h , nk_byte * s , nk_byte * v , nk_byte 
 **Форма вызова [`nk_color_hsva_b`](../ui.lm2#L2349):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
+ui.nuklear\nk_color_hsva_b(input_h input_s input_v input_a input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8384) · [Адаптер LMX: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2340)
+**Реализация в заголовке:** [nuklear.h:8384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8384) · [LMX adapter: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2340)
 
 Источник: [nuklear.h:4011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4011) · [LMX adapter: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2340) · [nuklear.h:4011](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4011) · [LMX adapter: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2340) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2340](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2340)
 
@@ -2937,10 +2937,10 @@ NK_API void nk_color_hsva_bv ( nk_byte * hsva_out , struct nk_color )
 **Форма вызова [`nk_color_hsva_bv`](../ui.lm2#L2383):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_bv(input_hsva_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8374) · [Адаптер LMX: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2377)
+**Реализация в заголовке:** [nuklear.h:8374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8374) · [LMX adapter: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2377)
 
 Источник: [nuklear.h:4013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4013) · [LMX adapter: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2377) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2377) · [nuklear.h:4013](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4013) · [LMX adapter: ui.lm2:2377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2377)
 
@@ -2969,10 +2969,10 @@ NK_API void nk_color_hsva_f ( float * out_h , float * out_s , float * out_v , fl
 **Форма вызова [`nk_color_hsva_f`](../ui.lm2#L2204):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
+ui.nuklear\nk_color_hsva_f(input_out_h input_out_s input_out_v input_out_a input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8345) · [Адаптер LMX: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2195)
+**Реализация в заголовке:** [nuklear.h:8345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8345) · [LMX adapter: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2195)
 
 Источник: [nuklear.h:4014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4014) · [LMX adapter: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2195) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2195) · [nuklear.h:4014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4014) · [LMX adapter: ui.lm2:2195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2195)
 
@@ -2998,10 +2998,10 @@ NK_API void nk_color_hsva_fv ( float * hsva_out , struct nk_color )
 **Форма вызова [`nk_color_hsva_fv`](../ui.lm2#L2266):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_fv(input_hsva_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8353) · [Адаптер LMX: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2260)
+**Реализация в заголовке:** [nuklear.h:8353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8353) · [LMX adapter: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2260)
 
 Источник: [nuklear.h:4015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4015) · [LMX adapter: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2260) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2260) · [nuklear.h:4015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4015) · [LMX adapter: ui.lm2:2260](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2260)
 
@@ -3030,10 +3030,10 @@ NK_API void nk_color_hsva_i ( int * h , int * s , int * v , int * a , struct nk_
 **Форма вызова [`nk_color_hsva_i`](../ui.lm2#L2301):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
+ui.nuklear\nk_color_hsva_i(input_h input_s input_v input_a input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8358) · [Адаптер LMX: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2292)
+**Реализация в заголовке:** [nuklear.h:8358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8358) · [LMX adapter: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2292)
 
 Источник: [nuklear.h:4010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4010) · [LMX adapter: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2292) · [nuklear.h:4010](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4010) · [LMX adapter: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2292) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2292)
 
@@ -3059,10 +3059,10 @@ NK_API void nk_color_hsva_iv ( int * hsva_out , struct nk_color )
 **Форма вызова [`nk_color_hsva_iv`](../ui.lm2#L2335):**
 
 ```lm2
-ui\nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
+ui.nuklear\nk_color_hsva_iv(input_hsva_out input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8369) · [Адаптер LMX: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2329)
+**Реализация в заголовке:** [nuklear.h:8369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8369) · [LMX adapter: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2329)
 
 Источник: [nuklear.h:4012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4012) · [LMX adapter: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2329) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2329) · [nuklear.h:4012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4012) · [LMX adapter: ui.lm2:2329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2329)
 
@@ -3091,10 +3091,10 @@ NK_API nk_bool nk_color_pick ( struct nk_context * , struct nk_colorf * , enum n
 **Форма вызова [`nk_color_pick`](../ui.lm2#L6062):**
 
 ```lm2
-ui\nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_color_pick(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30284) · [Адаптер LMX: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052)
+**Реализация в заголовке:** [nuklear.h:30284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30284) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052)
 
 Источник: [nuklear.h:3505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3505) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052) · [nuklear.h:3505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3505) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052) · [nuklear.h:30284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30284) · [LMX adapter: ui.lm2:6052](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6052)
 
@@ -3143,10 +3143,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 **Форма вызова [`nk_color_picker`](../ui.lm2#L6207):**
 
 ```lm2
-ui\nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_color_picker(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30312) · [Адаптер LMX: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197)
+**Реализация в заголовке:** [nuklear.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30312) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197)
 
 Источник: [nuklear.h:3504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3504) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197) · [overview.c:452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-452) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197) · [nuklear.h:3504](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3504) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197) · [nuklear.h:30312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30312) · [LMX adapter: ui.lm2:6197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6197)
 
@@ -3173,10 +3173,10 @@ NK_API nk_uint nk_color_u32 ( struct nk_color )
 **Форма вызова [`nk_color_u32`](../ui.lm2#L8326):**
 
 ```lm2
-ui\nuklear\nk_color_u32(input_arg1)
+ui.nuklear\nk_color_u32(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8263) · [Адаптер LMX: ui.lm2:8321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8321)
+**Реализация в заголовке:** [nuklear.h:8263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8263) · [LMX adapter: ui.lm2:8321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8321)
 
 Источник: [nuklear.h:3999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3999) · [LMX adapter: ui.lm2:8321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8321) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:8321](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8321)
 
@@ -3205,10 +3205,10 @@ NK_API void nk_colorf_hsva_f ( float * out_h , float * out_s , float * out_v , f
 **Форма вызова [`nk_colorf_hsva_f`](../ui.lm2#L2232):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
+ui.nuklear\nk_colorf_hsva_f(input_out_h input_out_s input_out_v input_out_a input_in)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8319) · [Адаптер LMX: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2223)
+**Реализация в заголовке:** [nuklear.h:8319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8319) · [LMX adapter: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2223)
 
 Источник: [nuklear.h:3977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3977) · [LMX adapter: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2223) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2223) · [nuklear.h:3977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3977) · [LMX adapter: ui.lm2:2223](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2223)
 
@@ -3254,10 +3254,10 @@ nk_combo_end(ctx);
 **Форма вызова [`nk_colorf_hsva_fv`](../ui.lm2#L2287):**
 
 ```lm2
-ui\nuklear\nk_colorf_hsva_fv(input_hsva input_in)
+ui.nuklear\nk_colorf_hsva_fv(input_hsva input_in)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8340) · [Адаптер LMX: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2281)
+**Реализация в заголовке:** [nuklear.h:8340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8340) · [LMX adapter: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2281)
 
 Источник: [nuklear.h:3978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3978) · [LMX adapter: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2281) · [overview.c:467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-467) · [nuklear.h:3978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3978) · [LMX adapter: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2281) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:2281](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2281)
 
@@ -3309,10 +3309,10 @@ NK_API int nk_combo ( struct nk_context * , const char * const * items , int cou
 **Форма вызова [`nk_combo`](../ui.lm2#L2903):**
 
 ```lm2
-ui\nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
+ui.nuklear\nk_combo(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31040) · [Адаптер LMX: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2889)
+**Реализация в заголовке:** [nuklear.h:31040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31040) · [LMX adapter: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2889)
 
 Источник: [nuklear.h:3790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3790) · [LMX adapter: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2889) · [overview.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-141) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2889) · [nuklear.h:3790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3790) · [LMX adapter: ui.lm2:2889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2889)
 
@@ -3361,10 +3361,10 @@ if (nk_combo_begin_color(ctx, combo_color, nk_vec2(200,200))) {
 **Форма вызова [`nk_combo_begin_color`](../ui.lm2#L6192):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
+ui.nuklear\nk_combo_begin_color(input_arg1 input_color input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30492) · [Адаптер LMX: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6182)
+**Реализация в заголовке:** [nuklear.h:30492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30492) · [LMX adapter: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6182)
 
 Источник: [nuklear.h:3805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3805) · [LMX adapter: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6182) · [overview.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-433) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6182) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6182](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6182)
 
@@ -3393,10 +3393,10 @@ NK_API nk_bool nk_combo_begin_image ( struct nk_context * , struct nk_image img 
 **Форма вызова [`nk_combo_begin_image`](../ui.lm2#L6472):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
+ui.nuklear\nk_combo_begin_image(input_arg1 input_img input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30786) · [Адаптер LMX: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461)
+**Реализация в заголовке:** [nuklear.h:30786](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30786) · [LMX adapter: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461)
 
 Источник: [nuklear.h:3809](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3809) · [LMX adapter: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6461](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6461)
 
@@ -3426,10 +3426,10 @@ NK_API nk_bool nk_combo_begin_image_label ( struct nk_context * , const char * s
 **Форма вызова [`nk_combo_begin_image_label`](../ui.lm2#L4246):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_image_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30992) · [Адаптер LMX: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233)
+**Реализация в заголовке:** [nuklear.h:30992](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30992) · [LMX adapter: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233)
 
 Источник: [nuklear.h:3810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3810) · [LMX adapter: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:4233](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4233)
 
@@ -3460,10 +3460,10 @@ NK_API nk_bool nk_combo_begin_image_text ( struct nk_context * , const char * se
 **Форма вызова [`nk_combo_begin_image_text`](../ui.lm2#L3736):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+ui.nuklear\nk_combo_begin_image_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30877) · [Адаптер LMX: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721)
+**Реализация в заголовке:** [nuklear.h:30877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30877) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721)
 
 Источник: [nuklear.h:3811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3811) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721) · [nuklear.h:30877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30877) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:3721](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3721)
 
@@ -3512,10 +3512,10 @@ if (nk_combo_begin_label(ctx, buffer, nk_vec2(200,200))) {
 **Форма вызова [`nk_combo_begin_label`](../ui.lm2#L4346):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_label(input_arg1 input_selected input_size)
+ui.nuklear\nk_combo_begin_label(input_arg1 input_selected input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30487) · [Адаптер LMX: ui.lm2:4336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4336)
+**Реализация в заголовке:** [nuklear.h:30487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30487) · [LMX adapter: ui.lm2:4336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4336)
 
 Источник: [nuklear.h:3804](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3804) · [LMX adapter: ui.lm2:4336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4336) · [overview.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-479) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4336](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4336)
 
@@ -3544,10 +3544,10 @@ NK_API nk_bool nk_combo_begin_symbol ( struct nk_context * , enum nk_symbol_type
 **Форма вызова [`nk_combo_begin_symbol`](../ui.lm2#L4892):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_combo_begin_symbol(input_arg1 input_arg2 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30583) · [Адаптер LMX: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882)
+**Реализация в заголовке:** [nuklear.h:30583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30583) · [LMX adapter: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882)
 
 Источник: [nuklear.h:3806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3806) · [LMX adapter: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882) · [nuklear.h:30583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30583) · [LMX adapter: ui.lm2:4882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4882)
 
@@ -3577,10 +3577,10 @@ NK_API nk_bool nk_combo_begin_symbol_label ( struct nk_context * , const char * 
 **Форма вызова [`nk_combo_begin_symbol_label`](../ui.lm2#L3067):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_symbol_label(input_arg1 input_selected input_arg3 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30986) · [Адаптер LMX: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055)
+**Реализация в заголовке:** [nuklear.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30986) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055)
 
 Источник: [nuklear.h:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3807) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055) · [nuklear.h:3807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3807) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055) · [nuklear.h:30986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30986) · [LMX adapter: ui.lm2:3055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3055)
 
@@ -3611,10 +3611,10 @@ NK_API nk_bool nk_combo_begin_symbol_text ( struct nk_context * , const char * s
 **Форма вызова [`nk_combo_begin_symbol_text`](../ui.lm2#L3208):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
+ui.nuklear\nk_combo_begin_symbol_text(input_arg1 input_selected input_arg3 input_arg4 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30679) · [Адаптер LMX: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194)
+**Реализация в заголовке:** [nuklear.h:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30679) · [LMX adapter: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194)
 
 Источник: [nuklear.h:3808](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3808) · [LMX adapter: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194) · [nuklear.h:30679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30679) · [LMX adapter: ui.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3194)
 
@@ -3644,10 +3644,10 @@ NK_API nk_bool nk_combo_begin_text ( struct nk_context * , const char * selected
 **Форма вызова [`nk_combo_begin_text`](../ui.lm2#L3753):**
 
 ```lm2
-ui\nuklear\nk_combo_begin_text(input_arg1 input_selected input_arg3 input_size)
+ui.nuklear\nk_combo_begin_text(input_arg1 input_selected input_arg3 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30379) · [Адаптер LMX: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3741)
+**Реализация в заголовке:** [nuklear.h:30379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30379) · [LMX adapter: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3741)
 
 Источник: [nuklear.h:3803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3803) · [LMX adapter: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3741) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3741) · [nuklear.h:30379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30379) · [LMX adapter: ui.lm2:3741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3741)
 
@@ -3680,10 +3680,10 @@ NK_API int nk_combo_callback ( struct nk_context * , void ( * item_getter ) ( vo
 **Форма вызова [`nk_combo_callback`](../ui.lm2#L5375):**
 
 ```lm2
-ui\nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_callback(input_arg1 input_item_getter input_userdata input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31114) · [Адаптер LMX: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5359)
+**Реализация в заголовке:** [nuklear.h:31114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31114) · [LMX adapter: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5359)
 
 Источник: [nuklear.h:3793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3793) · [LMX adapter: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5359) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5359) · [nuklear.h:3793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3793) · [LMX adapter: ui.lm2:5359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5359)
 
@@ -3728,10 +3728,10 @@ NK_API void nk_combo_close ( struct nk_context * )
 **Форма вызова [`nk_combo_close`](../ui.lm2#L7969):**
 
 ```lm2
-ui\nuklear\nk_combo_close(input_arg1)
+ui.nuklear\nk_combo_close(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31035) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:31035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31035) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3818) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-521) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -3776,10 +3776,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 **Форма вызова [`nk_combo_end`](../ui.lm2#L7975):**
 
 ```lm2
-ui\nuklear\nk_combo_end(input_arg1)
+ui.nuklear\nk_combo_end(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31031) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:31031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31031) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3819](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3819) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-444) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -3809,10 +3809,10 @@ NK_API nk_bool nk_combo_item_image_label ( struct nk_context * , struct nk_image
 **Форма вызова [`nk_combo_item_image_label`](../ui.lm2#L6364):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31014) · [Адаптер LMX: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
+**Реализация в заголовке:** [nuklear.h:31014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31014) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
 Источник: [nuklear.h:3814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3814) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:3814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3814) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:31014](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31014) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
@@ -3843,10 +3843,10 @@ NK_API nk_bool nk_combo_item_image_text ( struct nk_context * , struct nk_image 
 **Форма вызова [`nk_combo_item_image_text`](../ui.lm2#L6253):**
 
 ```lm2
-ui\nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_combo_item_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31008) · [Адаптер LMX: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238)
+**Реализация в заголовке:** [nuklear.h:31008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31008) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238)
 
 Источник: [nuklear.h:3815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3815) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238) · [nuklear.h:3815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3815) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238) · [nuklear.h:31008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31008) · [LMX adapter: ui.lm2:6238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6238)
 
@@ -3875,10 +3875,10 @@ NK_API nk_bool nk_combo_item_label ( struct nk_context * , const char * , nk_fla
 **Форма вызова [`nk_combo_item_label`](../ui.lm2#L3853):**
 
 ```lm2
-ui\nuklear\nk_combo_item_label(input_arg1 input_arg2 input_alignment)
+ui.nuklear\nk_combo_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31003) · [Адаптер LMX: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
+**Реализация в заголовке:** [nuklear.h:31003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31003) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
 
 Источник: [nuklear.h:3812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3812) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [nuklear.h:3812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3812) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [nuklear.h:31003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31003) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
 
@@ -3908,10 +3908,10 @@ NK_API nk_bool nk_combo_item_symbol_label ( struct nk_context * , enum nk_symbol
 **Форма вызова [`nk_combo_item_symbol_label`](../ui.lm2#L4805):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31026) · [Адаптер LMX: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
+**Реализация в заголовке:** [nuklear.h:31026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31026) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
 Источник: [nuklear.h:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3816) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:3816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3816) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:31026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31026) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
@@ -3942,10 +3942,10 @@ NK_API nk_bool nk_combo_item_symbol_text ( struct nk_context * , enum nk_symbol_
 **Форма вызова [`nk_combo_item_symbol_text`](../ui.lm2#L4726):**
 
 ```lm2
-ui\nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_combo_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31020) · [Адаптер LMX: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
+**Реализация в заголовке:** [nuklear.h:31020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31020) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
 Источник: [nuklear.h:3817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3817) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:3817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3817) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:31020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31020) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
@@ -3975,10 +3975,10 @@ NK_API nk_bool nk_combo_item_text ( struct nk_context * , const char * , int , n
 **Форма вызова [`nk_combo_item_text`](../ui.lm2#L3375):**
 
 ```lm2
-ui\nuklear\nk_combo_item_text(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_combo_item_text(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30998) · [Адаптер LMX: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363)
+**Реализация в заголовке:** [nuklear.h:30998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30998) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363)
 
 Источник: [nuklear.h:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3813) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363) · [nuklear.h:3813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3813) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363) · [nuklear.h:30998](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30998) · [LMX adapter: ui.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3363)
 
@@ -4011,10 +4011,10 @@ NK_API int nk_combo_separator ( struct nk_context * , const char * items_separat
 **Форма вызова [`nk_combo_separator`](../ui.lm2#L3250):**
 
 ```lm2
-ui\nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31065) · [Адаптер LMX: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3235)
+**Реализация в заголовке:** [nuklear.h:31065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31065) · [LMX adapter: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3235)
 
 Источник: [nuklear.h:3791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3791) · [LMX adapter: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3235) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3235) · [nuklear.h:3791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3791) · [LMX adapter: ui.lm2:3235](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3235)
 
@@ -4046,10 +4046,10 @@ NK_API int nk_combo_string ( struct nk_context * , const char * items_separated_
 **Форма вызова [`nk_combo_string`](../ui.lm2#L3269):**
 
 ```lm2
-ui\nuklear\nk_combo_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combo_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31108) · [Адаптер LMX: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3255)
+**Реализация в заголовке:** [nuklear.h:31108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31108) · [LMX adapter: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3255)
 
 Источник: [nuklear.h:3792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3792) · [LMX adapter: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3255) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3255) · [nuklear.h:3792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3792) · [LMX adapter: ui.lm2:3255](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3255)
 
@@ -4081,10 +4081,10 @@ NK_API nk_bool nk_combobox ( struct nk_context * , const char * const * items , 
 **Форма вызова [`nk_combobox`](../ui.lm2#L2924):**
 
 ```lm2
-ui\nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
+ui.nuklear\nk_combobox(input_arg1 input_items input_count input_selected input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31141) · [Адаптер LMX: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2908)
+**Реализация в заголовке:** [nuklear.h:31141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31141) · [LMX adapter: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2908)
 
 Источник: [nuklear.h:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3794) · [LMX adapter: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2908) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2908) · [nuklear.h:3794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3794) · [LMX adapter: ui.lm2:2908](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2908)
 
@@ -4117,10 +4117,10 @@ NK_API nk_bool nk_combobox_callback ( struct nk_context * , void ( * item_getter
 **Форма вызова [`nk_combobox_callback`](../ui.lm2#L5397):**
 
 ```lm2
-ui\nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_callback(input_arg1 input_item_getter input_arg3 input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31166) · [Адаптер LMX: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5380)
+**Реализация в заголовке:** [nuklear.h:31166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31166) · [LMX adapter: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5380)
 
 Источник: [nuklear.h:3797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3797) · [LMX adapter: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5380) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5380) · [nuklear.h:3797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3797) · [LMX adapter: ui.lm2:5380](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5380)
 
@@ -4153,10 +4153,10 @@ NK_API nk_bool nk_combobox_separator ( struct nk_context * , const char * items_
 **Форма вызова [`nk_combobox_separator`](../ui.lm2#L3626):**
 
 ```lm2
-ui\nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_separator(input_arg1 input_items_separated_by_separator input_separator input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31157) · [Адаптер LMX: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3609)
+**Реализация в заголовке:** [nuklear.h:31157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31157) · [LMX adapter: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3609)
 
 Источник: [nuklear.h:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3796) · [LMX adapter: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3609) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3609) · [nuklear.h:3796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3796) · [LMX adapter: ui.lm2:3609](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3609)
 
@@ -4188,10 +4188,10 @@ NK_API nk_bool nk_combobox_string ( struct nk_context * , const char * items_sep
 **Форма вызова [`nk_combobox_string`](../ui.lm2#L4085):**
 
 ```lm2
-ui\nuklear\nk_combobox_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
+ui.nuklear\nk_combobox_string(input_arg1 input_items_separated_by_zeros input_selected input_count input_item_height input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31149) · [Адаптер LMX: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4070)
+**Реализация в заголовке:** [nuklear.h:31149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31149) · [LMX adapter: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4070)
 
 Источник: [nuklear.h:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3795) · [LMX adapter: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4070) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4070) · [nuklear.h:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3795) · [LMX adapter: ui.lm2:4070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4070)
 
@@ -4241,10 +4241,10 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
 **Форма вызова [`nk_contextual_begin`](../ui.lm2#L5519):**
 
 ```lm2
-ui\nuklear\nk_contextual_begin(input_arg1 input_arg2 input_arg3 input_trigger_bounds)
+ui.nuklear\nk_contextual_begin(input_arg1 input_arg2 input_arg3 input_trigger_bounds)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21733) · [Адаптер LMX: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506)
+**Реализация в заголовке:** [nuklear.h:21733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21733) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506)
 
 Источник: [nuklear.h:3825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3825) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506) · [node_editor.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-320) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506) · [nuklear.h:21733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21733) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:5506](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5506)
 
@@ -4269,10 +4269,10 @@ NK_API void nk_contextual_close ( struct nk_context * )
 **Форма вызова [`nk_contextual_close`](../ui.lm2#L7981):**
 
 ```lm2
-ui\nuklear\nk_contextual_close(input_arg1)
+ui.nuklear\nk_contextual_close(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21904) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21904) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3832) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -4317,7 +4317,7 @@ if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
 **Форма вызова [`nk_contextual_end`](../ui.lm2#L7987):**
 
 ```lm2
-ui\nuklear\nk_contextual_end(input_arg1)
+ui.nuklear\nk_contextual_end(input_arg1)
 ```
 
 <a id="worked-capi_de30ae870a43683a"></a>
@@ -4327,13 +4327,13 @@ ui\nuklear\nk_contextual_end(input_arg1)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_contextual_end(inputStructNkContext1)
+    ui.nuklear\nk_contextual_end(inputStructNkContext1)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [nuklear.h:21913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21913) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21913](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21913) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3833) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [node_editor.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-328) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -4363,10 +4363,10 @@ NK_API nk_bool nk_contextual_item_image_label ( struct nk_context * , struct nk_
 **Форма вызова [`nk_contextual_item_image_label`](../ui.lm2#L6374):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_contextual_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21862) · [Адаптер LMX: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
+**Реализация в заголовке:** [nuklear.h:21862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21862) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
 Источник: [nuklear.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3828) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:3828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3828) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:21862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21862) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
@@ -4397,10 +4397,10 @@ NK_API nk_bool nk_contextual_item_image_text ( struct nk_context * , struct nk_i
 **Форма вызова [`nk_contextual_item_image_text`](../ui.lm2#L6272):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+ui.nuklear\nk_contextual_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21832) · [Адаптер LMX: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
+**Реализация в заголовке:** [nuklear.h:21832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21832) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
 
 Источник: [nuklear.h:3829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3829) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:3829](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3829) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:21832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21832) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
 
@@ -4449,10 +4449,10 @@ NK_API nk_bool nk_contextual_item_label ( struct nk_context * , const char * , n
 **Форма вызова [`nk_contextual_item_label`](../ui.lm2#L3826):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_label(input_arg1 input_arg2 input_align)
+ui.nuklear\nk_contextual_item_label(input_arg1 input_arg2 input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21827) · [Адаптер LMX: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3816)
+**Реализация в заголовке:** [nuklear.h:21827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21827) · [LMX adapter: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3816)
 
 Источник: [nuklear.h:3827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3827) · [LMX adapter: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3816) · [node_editor.c:323](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-323) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3816) · [nuklear.h:21827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21827) · [LMX adapter: ui.lm2:3816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3816)
 
@@ -4482,10 +4482,10 @@ NK_API nk_bool nk_contextual_item_symbol_label ( struct nk_context * , enum nk_s
 **Форма вызова [`nk_contextual_item_symbol_label`](../ui.lm2#L4814):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_contextual_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21898) · [Адаптер LMX: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
+**Реализация в заголовке:** [nuklear.h:21898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21898) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
 Источник: [nuklear.h:3830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3830) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:3830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3830) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:21898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21898) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
@@ -4516,10 +4516,10 @@ NK_API nk_bool nk_contextual_item_symbol_text ( struct nk_context * , enum nk_sy
 **Форма вызова [`nk_contextual_item_symbol_text`](../ui.lm2#L4736):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_contextual_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21868) · [Адаптер LMX: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
+**Реализация в заголовке:** [nuklear.h:21868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21868) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
 Источник: [nuklear.h:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3831) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:3831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3831) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:21868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21868) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
@@ -4549,10 +4549,10 @@ NK_API nk_bool nk_contextual_item_text ( struct nk_context * , const char * , in
 **Форма вызова [`nk_contextual_item_text`](../ui.lm2#L3350):**
 
 ```lm2
-ui\nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
+ui.nuklear\nk_contextual_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21797) · [Адаптер LMX: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
+**Реализация в заголовке:** [nuklear.h:21797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21797) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
 
 Источник: [nuklear.h:3826](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3826) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338) · [nuklear.h:21797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21797) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
 
@@ -4588,7 +4588,7 @@ parameter | Описание
 **Форма вызова [`nk_convert`](../ui.lm2#L6032):**
 
 ```lm2
-ui\nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
+ui.nuklear\nk_convert(input_arg1 input_cmds input_vertices input_elements input_arg5)
 ```
 
 <details>
@@ -4603,7 +4603,7 @@ struct nk_buffer *vertices, struct nk_buffer *elements, const struct nk_convert_
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:11031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11031) · [Адаптер LMX: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007)
+**Реализация в заголовке:** [nuklear.h:11031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-11031) · [LMX adapter: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007)
 
 Источник: [nuklear.h:1270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1270) · [LMX adapter: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007) · [nuklear.h:1299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1299) · [LMX adapter: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007) · [nuklear.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1213) · [LMX adapter: ui.lm2:6007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6007)
 
@@ -4630,10 +4630,10 @@ NK_API void nk_do_tooltip ( struct nk_context * , const char * , struct nk_rect 
 **Форма вызова [`nk_do_tooltip`](../ui.lm2#L4260):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_do_tooltip(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31285) · [Адаптер LMX: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251)
+**Реализация в заголовке:** [nuklear.h:31285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31285) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251)
 
 Источник: [nuklear.h:3841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3841) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251) · [nuklear.h:31285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31285) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:4251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4251)
 
@@ -4681,10 +4681,10 @@ if (nk_input_is_mouse_hovering_still_delay_rect(ctx, bounds, &delay_timer, 1.5))
 **Форма вызова [`nk_do_tooltip_delay`](../ui.lm2#L4313):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_do_tooltip_delay(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31298) · [Адаптер LMX: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302)
+**Реализация в заголовке:** [nuklear.h:31298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31298) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302)
 
 Источник: [nuklear.h:3842](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3842) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302) · [overview.c:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-887) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302) · [nuklear.h:31298](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31298) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:4302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4302)
 
@@ -4733,10 +4733,10 @@ if (nk_input_is_mouse_hovering_rect(in, bounds)) {
 **Форма вызова [`nk_do_tooltip_delay_clicked`](../ui.lm2#L4331):**
 
 ```lm2
-ui\nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
+ui.nuklear\nk_do_tooltip_delay_clicked(input_arg1 input_arg2 input_arg3 input_timer input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31312) · [Адаптер LMX: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318)
+**Реализация в заголовке:** [nuklear.h:31312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31312) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318)
 
 Источник: [nuklear.h:3843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3843) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318) · [overview.c:899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-899) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318) · [nuklear.h:31312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31312) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318) · [nuklear.h:3843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3843) · [LMX adapter: ui.lm2:4318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4318)
 
@@ -4766,10 +4766,10 @@ NK_API void nk_draw_image ( struct nk_command_buffer * , struct nk_rect , const 
 **Форма вызова [`nk_draw_image`](../ui.lm2#L2747):**
 
 ```lm2
-ui\nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_draw_image(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9688) · [Адаптер LMX: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734)
+**Реализация в заголовке:** [nuklear.h:9688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9688) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734)
 
 Источник: [nuklear.h:4914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4914) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734) · [nuklear.h:4915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4915) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2734](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2734)
 
@@ -4799,10 +4799,10 @@ NK_API void nk_draw_list_add_image ( struct nk_draw_list * , struct nk_image tex
 **Форма вызова [`nk_draw_list_add_image`](../ui.lm2#L6644):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
+ui.nuklear\nk_draw_list_add_image(input_arg1 input_texture input_rect input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10960) · [Адаптер LMX: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631)
+**Реализация в заголовке:** [nuklear.h:10960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10960) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631)
 
 Источник: [nuklear.h:5125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5125) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631) · [nuklear.h:5126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5126) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6631)
 
@@ -4833,10 +4833,10 @@ NK_API void nk_draw_list_add_text ( struct nk_draw_list * , const struct nk_user
 **Форма вызова [`nk_draw_list_add_text`](../ui.lm2#L6556):**
 
 ```lm2
-ui\nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
+ui.nuklear\nk_draw_list_add_text(input_arg1 input_arg2 input_arg3 input_text input_len input_font_height input_arg7)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10981) · [Адаптер LMX: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538)
+**Реализация в заголовке:** [nuklear.h:10981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10981) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538)
 
 Источник: [nuklear.h:5127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5127) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538) · [nuklear.h:4262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4262) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538) · [nuklear.h:5127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5127) · [LMX adapter: ui.lm2:6538](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6538)
 
@@ -4865,10 +4865,10 @@ NK_API void nk_draw_list_fill_circle ( struct nk_draw_list * , struct nk_vec2 ce
 **Форма вызова [`nk_draw_list_fill_circle`](../ui.lm2#L6760):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
+ui.nuklear\nk_draw_list_fill_circle(input_arg1 input_center input_radius input_col input_segs)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10890) · [Адаптер LMX: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747)
+**Реализация в заголовке:** [nuklear.h:10890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10890) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747)
 
 Источник: [nuklear.h:5122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5122) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747) · [nuklear.h:5122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5122) · [LMX adapter: ui.lm2:6747](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6747)
 
@@ -4897,10 +4897,10 @@ NK_API void nk_draw_list_fill_poly_convex ( struct nk_draw_list * , const struct
 **Форма вызова [`nk_draw_list_fill_poly_convex`](../ui.lm2#L6575):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
+ui.nuklear\nk_draw_list_fill_poly_convex(input_arg1 input_points input_count input_arg4 input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10506) · [Адаптер LMX: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561)
+**Реализация в заголовке:** [nuklear.h:10506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10506) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561)
 
 Источник: [nuklear.h:5123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5123) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561) · [nuklear.h:5123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5123) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561) · [nuklear.h:10506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10506) · [LMX adapter: ui.lm2:6561](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6561)
 
@@ -4930,10 +4930,10 @@ NK_API void nk_draw_list_fill_rect ( struct nk_draw_list * , struct nk_rect rect
 **Форма вызова [`nk_draw_list_fill_rect`](../ui.lm2#L6661):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
+ui.nuklear\nk_draw_list_fill_rect(input_arg1 input_rect input_arg3 input_rounding)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10805) · [Адаптер LMX: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649)
+**Реализация в заголовке:** [nuklear.h:10805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10805) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649)
 
 Источник: [nuklear.h:5118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5118) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649) · [nuklear.h:5119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5119) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649) · [nuklear.h:5119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5119) · [LMX adapter: ui.lm2:6649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6649)
 
@@ -4963,10 +4963,10 @@ NK_API void nk_draw_list_fill_rect_multi_color ( struct nk_draw_list * , struct 
 **Форма вызова [`nk_draw_list_fill_rect_multi_color`](../ui.lm2#L6695):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
+ui.nuklear\nk_draw_list_fill_rect_multi_color(input_arg1 input_rect input_left input_top input_right input_bottom)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10834) · [Адаптер LMX: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683)
+**Реализация в заголовке:** [nuklear.h:10834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10834) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683)
 
 Источник: [nuklear.h:5120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5120) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:6683](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6683)
 
@@ -4995,10 +4995,10 @@ NK_API void nk_draw_list_fill_triangle ( struct nk_draw_list * , struct nk_vec2 
 **Форма вызова [`nk_draw_list_fill_triangle`](../ui.lm2#L6811):**
 
 ```lm2
-ui\nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
+ui.nuklear\nk_draw_list_fill_triangle(input_arg1 input_a input_b input_c input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10868) · [Адаптер LMX: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800)
+**Реализация в заголовке:** [nuklear.h:10868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10868) · [LMX adapter: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800)
 
 Источник: [nuklear.h:5121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5121) · [LMX adapter: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6800](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6800)
 
@@ -5025,10 +5025,10 @@ NK_API void nk_draw_list_init ( struct nk_draw_list * )
 **Форма вызова [`nk_draw_list_init`](../ui.lm2#L8186):**
 
 ```lm2
-ui\nuklear\nk_draw_list_init(input_arg1)
+ui.nuklear\nk_draw_list_init(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9862) · [Адаптер LMX: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
+**Реализация в заголовке:** [nuklear.h:9862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9862) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
 
 Источник: [nuklear.h:5090](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5090) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180) · [nuklear.h:5091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5091) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
 
@@ -5058,10 +5058,10 @@ NK_API void nk_draw_list_path_arc_to ( struct nk_draw_list * , struct nk_vec2 ce
 **Форма вызова [`nk_draw_list_path_arc_to`](../ui.lm2#L6725):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
+ui.nuklear\nk_draw_list_path_arc_to(input_arg1 input_center input_radius input_a_min input_a_max input_segments)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10673) · [Адаптер LMX: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712)
+**Реализация в заголовке:** [nuklear.h:10673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10673) · [LMX adapter: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712)
 
 Источник: [nuklear.h:5104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5104) · [LMX adapter: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712) · [nuklear.h:5104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5104) · [LMX adapter: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6712)
 
@@ -5090,10 +5090,10 @@ NK_API void nk_draw_list_path_arc_to_fast ( struct nk_draw_list * , struct nk_ve
 **Форма вызова [`nk_draw_list_path_arc_to_fast`](../ui.lm2#L6742):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
+ui.nuklear\nk_draw_list_path_arc_to_fast(input_arg1 input_center input_radius input_a_min input_a_max)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10657) · [Адаптер LMX: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730)
+**Реализация в заголовке:** [nuklear.h:10657](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10657) · [LMX adapter: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730)
 
 Источник: [nuklear.h:5103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5103) · [LMX adapter: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730) · [nuklear.h:5103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5103) · [LMX adapter: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6730](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6730)
 
@@ -5120,7 +5120,7 @@ NK_API void nk_draw_list_path_clear ( struct nk_draw_list * )
 **Форма вызова [`nk_draw_list_path_clear`](../ui.lm2#L8193):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_clear(input_arg1)
+ui.nuklear\nk_draw_list_path_clear(input_arg1)
 ```
 
 <a id="worked-capi_5ffcdcdfae5c0a2c"></a>
@@ -5130,13 +5130,13 @@ ui\nuklear\nk_draw_list_path_clear(input_arg1)
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
+    ui.nuklear\nk_draw_list_path_clear(inputStructNkDrawList1)
     settingsChanged := 0
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-**Реализация в заголовке:** [nuklear.h:10630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10630) · [Адаптер LMX: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
+**Реализация в заголовке:** [nuklear.h:10630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10630) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
 
 Источник: [nuklear.h:5100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5100) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180) · [nuklear.h:5101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5101) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:8180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8180)
 
@@ -5165,10 +5165,10 @@ NK_API void nk_draw_list_path_curve_to ( struct nk_draw_list * , struct nk_vec2 
 **Форма вызова [`nk_draw_list_path_curve_to`](../ui.lm2#L6884):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
+ui.nuklear\nk_draw_list_path_curve_to(input_arg1 input_p2 input_p3 input_p4 input_num_segments)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10741) · [Адаптер LMX: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873)
+**Реализация в заголовке:** [nuklear.h:10741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10741) · [LMX adapter: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873)
 
 Источник: [nuklear.h:5106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5106) · [LMX adapter: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873) · [nuklear.h:5106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5106) · [LMX adapter: ui.lm2:6873](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6873)
 
@@ -5194,10 +5194,10 @@ NK_API void nk_draw_list_path_fill ( struct nk_draw_list * , struct nk_color )
 **Форма вызова [`nk_draw_list_path_fill`](../ui.lm2#L6610):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
+ui.nuklear\nk_draw_list_path_fill(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10768) · [Адаптер LMX: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603)
+**Реализация в заголовке:** [nuklear.h:10768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10768) · [LMX adapter: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603)
 
 Источник: [nuklear.h:5107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5107) · [LMX adapter: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6603](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6603)
 
@@ -5223,10 +5223,10 @@ NK_API void nk_draw_list_path_line_to ( struct nk_draw_list * , struct nk_vec2 p
 **Форма вызова [`nk_draw_list_path_line_to`](../ui.lm2#L6707):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
+ui.nuklear\nk_draw_list_path_line_to(input_arg1 input_pos)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10639) · [Адаптер LMX: ui.lm2:6700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6700)
+**Реализация в заголовке:** [nuklear.h:10639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10639) · [LMX adapter: ui.lm2:6700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6700)
 
 Источник: [nuklear.h:5102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5102) · [LMX adapter: ui.lm2:6700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6700) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6700](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6700)
 
@@ -5254,10 +5254,10 @@ NK_API void nk_draw_list_path_rect_to ( struct nk_draw_list * , struct nk_vec2 a
 **Форма вызова [`nk_draw_list_path_rect_to`](../ui.lm2#L6795):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
+ui.nuklear\nk_draw_list_path_rect_to(input_arg1 input_a input_b input_rounding)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10718) · [Адаптер LMX: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785)
+**Реализация в заголовке:** [nuklear.h:10718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10718) · [LMX adapter: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785)
 
 Источник: [nuklear.h:5105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5105) · [LMX adapter: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785) · [nuklear.h:5105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5105) · [LMX adapter: ui.lm2:6785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6785)
 
@@ -5285,10 +5285,10 @@ NK_API void nk_draw_list_path_stroke ( struct nk_draw_list * , struct nk_color ,
 **Форма вызова [`nk_draw_list_path_stroke`](../ui.lm2#L6626):**
 
 ```lm2
-ui\nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
+ui.nuklear\nk_draw_list_path_stroke(input_arg1 input_arg2 input_closed input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10778) · [Адаптер LMX: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615)
+**Реализация в заголовке:** [nuklear.h:10778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10778) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615)
 
 Источник: [nuklear.h:5108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5108) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615) · [nuklear.h:5108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5108) · [LMX adapter: ui.lm2:6615](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6615)
 
@@ -5314,10 +5314,10 @@ NK_API void nk_draw_list_push_userdata ( struct nk_draw_list * , nk_handle userd
 **Форма вызова [`nk_draw_list_push_userdata`](../ui.lm2#L6510):**
 
 ```lm2
-ui\nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
+ui.nuklear\nk_draw_list_push_userdata(input_arg1 input_userdata)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10064) · [Адаптер LMX: ui.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6503)
+**Реализация в заголовке:** [nuklear.h:10064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10064) · [LMX adapter: ui.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6503)
 
 Источник: [nuklear.h:5129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5129) · [LMX adapter: ui.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6503) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6503)
 
@@ -5348,10 +5348,10 @@ NK_API void nk_draw_list_setup ( struct nk_draw_list * , const struct nk_convert
 **Форма вызова [`nk_draw_list_setup`](../ui.lm2#L6533):**
 
 ```lm2
-ui\nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
+ui.nuklear\nk_draw_list_setup(input_arg1 input_arg2 input_cmds input_vertices input_elements input_line_aa input_shape_aa)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9875) · [Адаптер LMX: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515)
+**Реализация в заголовке:** [nuklear.h:9875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9875) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515)
 
 Источник: [nuklear.h:5092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5092) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515) · [nuklear.h:1213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1213) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515) · [nuklear.h:4445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4445) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515) · [nuklear.h:5092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5092) · [LMX adapter: ui.lm2:6515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6515)
 
@@ -5381,10 +5381,10 @@ NK_API void nk_draw_list_stroke_circle ( struct nk_draw_list * , struct nk_vec2 
 **Форма вызова [`nk_draw_list_stroke_circle`](../ui.lm2#L6780):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
+ui.nuklear\nk_draw_list_stroke_circle(input_arg1 input_center input_radius input_arg4 input_segs input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10901) · [Адаптер LMX: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765)
+**Реализация в заголовке:** [nuklear.h:10901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10901) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765)
 
 Источник: [nuklear.h:5114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5114) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765) · [nuklear.h:5114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5114) · [LMX adapter: ui.lm2:6765](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6765)
 
@@ -5416,10 +5416,10 @@ NK_API void nk_draw_list_stroke_curve ( struct nk_draw_list * , struct nk_vec2 p
 **Форма вызова [`nk_draw_list_stroke_curve`](../ui.lm2#L6832):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
+ui.nuklear\nk_draw_list_stroke_curve(input_arg1 input_p0 input_cp0 input_cp1 input_p1 input_arg6 input_segments input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10912) · [Адаптер LMX: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816)
+**Реализация в заголовке:** [nuklear.h:10912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10912) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816)
 
 Источник: [nuklear.h:5115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5115) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816) · [nuklear.h:5115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5115) · [LMX adapter: ui.lm2:6816](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6816)
 
@@ -5450,10 +5450,10 @@ NK_API void nk_draw_list_stroke_line ( struct nk_draw_list * , struct nk_vec2 a 
 **Форма вызова [`nk_draw_list_stroke_line`](../ui.lm2#L6868):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
+ui.nuklear\nk_draw_list_stroke_line(input_arg1 input_a input_b input_arg4 input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10790) · [Адаптер LMX: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855)
+**Реализация в заголовке:** [nuklear.h:10790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10790) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855)
 
 Источник: [nuklear.h:5110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5110) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855) · [nuklear.h:5111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5111) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6855](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6855)
 
@@ -5484,10 +5484,10 @@ NK_API void nk_draw_list_stroke_poly_line ( struct nk_draw_list * , const struct
 **Форма вызова [`nk_draw_list_stroke_poly_line`](../ui.lm2#L6598):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
+ui.nuklear\nk_draw_list_stroke_poly_line(input_arg1 input_pnts input_cnt input_arg4 input_arg5 input_thickness input_arg7)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10267) · [Адаптер LMX: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580)
+**Реализация в заголовке:** [nuklear.h:10267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10267) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580)
 
 Источник: [nuklear.h:5116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5116) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580) · [nuklear.h:5116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5116) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580) · [nuklear.h:10267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10267) · [LMX adapter: ui.lm2:6580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6580)
 
@@ -5516,10 +5516,10 @@ NK_API void nk_draw_list_stroke_rect ( struct nk_draw_list * , struct nk_rect re
 **Форма вызова [`nk_draw_list_stroke_rect`](../ui.lm2#L6678):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
+ui.nuklear\nk_draw_list_stroke_rect(input_arg1 input_rect input_arg3 input_rounding input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10820) · [Адаптер LMX: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666)
+**Реализация в заголовке:** [nuklear.h:10820](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10820) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666)
 
 Источник: [nuklear.h:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5112) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666) · [nuklear.h:5112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5112) · [LMX adapter: ui.lm2:6666](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6666)
 
@@ -5549,10 +5549,10 @@ NK_API void nk_draw_list_stroke_triangle ( struct nk_draw_list * , struct nk_vec
 **Форма вызова [`nk_draw_list_stroke_triangle`](../ui.lm2#L6850):**
 
 ```lm2
-ui\nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
+ui.nuklear\nk_draw_list_stroke_triangle(input_arg1 input_a input_b input_c input_arg5 input_thickness)
 ```
 
-**Реализация в заголовке:** [nuklear.h:10879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10879) · [Адаптер LMX: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837)
+**Реализация в заголовке:** [nuklear.h:10879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-10879) · [LMX adapter: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837)
 
 Источник: [nuklear.h:5113](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5113) · [LMX adapter: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837) · [nuklear.h:5065](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5065) · [LMX adapter: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6837)
 
@@ -5580,10 +5580,10 @@ NK_API void nk_draw_nine_slice ( struct nk_command_buffer * , struct nk_rect , c
 **Форма вызова [`nk_draw_nine_slice`](../ui.lm2#L2729):**
 
 ```lm2
-ui\nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_draw_nine_slice(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9711) · [Адаптер LMX: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718)
+**Реализация в заголовке:** [nuklear.h:9711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9711) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718)
 
 Источник: [nuklear.h:4916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4916) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718) · [nuklear.h:4916](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4916) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718) · [nuklear.h:9711](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9711) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2718)
 
@@ -5614,10 +5614,10 @@ NK_API void nk_draw_text ( struct nk_command_buffer * , struct nk_rect , const c
 **Форма вызова [`nk_draw_text`](../ui.lm2#L2648):**
 
 ```lm2
-ui\nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
+ui.nuklear\nk_draw_text(input_arg1 input_arg2 input_text input_len input_arg5 input_arg6 input_arg7)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9811) · [Адаптер LMX: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631)
+**Реализация в заголовке:** [nuklear.h:9811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9811) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631)
 
 Источник: [nuklear.h:4917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4917) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631) · [nuklear.h:4262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4262) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2631)
 
@@ -5647,10 +5647,10 @@ NK_API nk_flags nk_edit_buffer ( struct nk_context * , nk_flags , struct nk_text
 **Форма вызова [`nk_edit_buffer`](../ui.lm2#L5483):**
 
 ```lm2
-ui\nuklear\nk_edit_buffer(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_edit_buffer(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29167) · [Адаптер LMX: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470)
+**Реализация в заголовке:** [nuklear.h:29167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29167) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470)
 
 Источник: [nuklear.h:3758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3758) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470) · [nuklear.h:3758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3758) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470) · [nuklear.h:29167](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29167) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:5470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5470)
 
@@ -5676,10 +5676,10 @@ NK_API void nk_edit_focus ( struct nk_context * , nk_flags flags )
 **Форма вызова [`nk_edit_focus`](../ui.lm2#L5409):**
 
 ```lm2
-ui\nuklear\nk_edit_focus(input_arg1 input_flags)
+ui.nuklear\nk_edit_focus(input_arg1 input_flags)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29082) · [Адаптер LMX: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5402)
+**Реализация в заголовке:** [nuklear.h:29082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29082) · [LMX adapter: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5402)
 
 Источник: [nuklear.h:3759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3759) · [LMX adapter: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5402) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5402) · [nuklear.h:3759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3759) · [LMX adapter: ui.lm2:5402](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5402)
 
@@ -5731,10 +5731,10 @@ for (i = 0; i < 16; ++i) {
 **Форма вызова [`nk_edit_string`](../ui.lm2#L5465):**
 
 ```lm2
-ui\nuklear\nk_edit_string(input_arg1 input_arg2 input_buffer input_len input_max input_arg6)
+ui.nuklear\nk_edit_string(input_arg1 input_arg2 input_buffer input_len input_max input_arg6)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29111) · [Адаптер LMX: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449)
+**Реализация в заголовке:** [nuklear.h:29111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29111) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449)
 
 Источник: [nuklear.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3756) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449) · [calculator.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-19) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449) · [nuklear.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3756) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449) · [nuklear.h:29111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29111) · [LMX adapter: ui.lm2:5449](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5449)
 
@@ -5785,10 +5785,10 @@ nk_property_float(ctx, "#x", -100.0f, &offset.x, 100.0f, 5.0f, 0.5f);
 **Форма вызова [`nk_edit_string_zero_terminated`](../ui.lm2#L5444):**
 
 ```lm2
-ui\nuklear\nk_edit_string_zero_terminated(input_arg1 input_arg2 input_buffer input_max input_arg5)
+ui.nuklear\nk_edit_string_zero_terminated(input_arg1 input_arg2 input_buffer input_max input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29230) · [Адаптер LMX: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430)
+**Реализация в заголовке:** [nuklear.h:29230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29230) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430)
 
 Источник: [nuklear.h:3757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3757) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430) · [overview.c:962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-962) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430) · [nuklear.h:3757](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3757) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430) · [nuklear.h:29230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29230) · [LMX adapter: ui.lm2:5430](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5430)
 
@@ -5813,10 +5813,10 @@ NK_API void nk_edit_unfocus ( struct nk_context * )
 **Форма вызова [`nk_edit_unfocus`](../ui.lm2#L7993):**
 
 ```lm2
-ui\nuklear\nk_edit_unfocus(input_arg1)
+ui.nuklear\nk_edit_unfocus(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29099) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:29099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29099) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3760](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3760) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -5858,7 +5858,7 @@ NK_API void nk_end ( struct nk_context * ctx )
 **Форма вызова [`nk_end`](../ui.lm2#L8157):**
 
 ```lm2
-ui\nuklear\nk_end(input_ctx)
+ui.nuklear\nk_end(input_ctx)
 ```
 
 <details>
@@ -5873,7 +5873,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21074) · [Адаптер LMX: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+**Реализация в заголовке:** [nuklear.h:21074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21074) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
 Источник: [nuklear.h:1584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1584) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [nuklear.h:1598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1598) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [calculator.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-62)
 
@@ -5924,10 +5924,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 **Форма вызова [`nk_fill_arc`](../ui.lm2#L2596):**
 
 ```lm2
-ui\nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
+ui.nuklear\nk_fill_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_arg7)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9554) · [Адаптер LMX: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583)
+**Реализация в заголовке:** [nuklear.h:9554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9554) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583)
 
 Источник: [nuklear.h:4910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4910) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583) · [canvas.c:63](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-63) · [nuklear.h:4910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4910) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2583](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2583)
 
@@ -5974,10 +5974,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 **Форма вызова [`nk_fill_circle`](../ui.lm2#L2761):**
 
 ```lm2
-ui\nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_fill_circle(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9516) · [Адаптер LMX: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752)
+**Реализация в заголовке:** [nuklear.h:9516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9516) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752)
 
 Источник: [nuklear.h:4909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4909) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752) · [canvas.c:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-61) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2752](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2752)
 
@@ -6025,10 +6025,10 @@ NK_API void nk_fill_polygon ( struct nk_command_buffer * , const float * points 
 **Форма вызова [`nk_fill_polygon`](../ui.lm2#L2499):**
 
 ```lm2
-ui\nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
+ui.nuklear\nk_fill_polygon(input_arg1 input_points input_point_count input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9646) · [Адаптер LMX: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488)
+**Реализация в заголовке:** [nuklear.h:9646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9646) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488)
 
 Источник: [nuklear.h:4912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4912) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488) · [canvas.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-73) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488) · [nuklear.h:4912](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4912) · [LMX adapter: ui.lm2:2488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2488)
 
@@ -6078,10 +6078,10 @@ if (canvas_begin(ctx, &canvas, NK_WINDOW_BORDER|NK_WINDOW_MOVABLE|NK_WINDOW_SCAL
 **Форма вызова [`nk_fill_rect`](../ui.lm2#L2697):**
 
 ```lm2
-ui\nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
+ui.nuklear\nk_fill_rect(input_arg1 input_arg2 input_rounding input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9445) · [Адаптер LMX: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685)
+**Реализация в заголовке:** [nuklear.h:9445](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9445) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685)
 
 Источник: [nuklear.h:4906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4906) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685) · [nuklear.h:4907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4907) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685) · [canvas.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-57) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685) · [nuklear.h:4907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4907) · [LMX adapter: ui.lm2:2685](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2685)
 
@@ -6111,7 +6111,7 @@ NK_API void nk_fill_rect_multi_color ( struct nk_command_buffer * , struct nk_re
 **Форма вызова [`nk_fill_rect_multi_color`](../ui.lm2#L2778):**
 
 ```lm2
-ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
+ui.nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top input_right input_bottom)
 ```
 
 <a id="worked-capi_4a3a9444a318050c"></a>
@@ -6121,13 +6121,13 @@ ui\nuklear\nk_fill_rect_multi_color(input_arg1 input_arg2 input_left input_top i
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
+    ui.nuklear\nk_fill_rect_multi_color(inputStructNkCommandBuffer1 inputStructNkRect2 left top right bottom)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [nuklear.h:9468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9468) · [Адаптер LMX: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766)
+**Реализация в заголовке:** [nuklear.h:9468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9468) · [LMX adapter: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766)
 
 Источник: [nuklear.h:4908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4908) · [LMX adapter: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2766](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2766)
 
@@ -6179,10 +6179,10 @@ nk_fill_arc(canvas.painter, x + 300, y + 420, 50, 0, 3.141592654f * 3.0f / 4.0f,
 **Форма вызова [`nk_fill_triangle`](../ui.lm2#L2578):**
 
 ```lm2
-ui\nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
+ui.nuklear\nk_fill_triangle(input_arg1 input_x0 input_y0 input_x1 input_y1 input_x2 input_y2 input_arg8)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9598) · [Адаптер LMX: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564)
+**Реализация в заголовке:** [nuklear.h:9598](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9598) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564)
 
 Источник: [nuklear.h:4911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4911) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564) · [canvas.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-62) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564) · [nuklear.h:4911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4911) · [LMX adapter: ui.lm2:2564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2564)
 
@@ -6210,10 +6210,10 @@ NK_API nk_bool nk_filter_ascii ( const struct nk_text_edit * , nk_rune unicode )
 **Форма вызова [`nk_filter_ascii`](../ui.lm2#L2122):**
 
 ```lm2
-ui\nuklear\nk_filter_ascii(input_arg1 input_unicode)
+ui.nuklear\nk_filter_ascii(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28420) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28420](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28420) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4623) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6241,10 +6241,10 @@ NK_API nk_bool nk_filter_binary ( const struct nk_text_edit * , nk_rune unicode 
 **Форма вызова [`nk_filter_binary`](../ui.lm2#L2129):**
 
 ```lm2
-ui\nuklear\nk_filter_binary(input_arg1 input_unicode)
+ui.nuklear\nk_filter_binary(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28461) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28461) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4628) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6272,10 +6272,10 @@ NK_API nk_bool nk_filter_decimal ( const struct nk_text_edit * , nk_rune unicode
 **Форма вызова [`nk_filter_decimal`](../ui.lm2#L2136):**
 
 ```lm2
-ui\nuklear\nk_filter_decimal(input_arg1 input_unicode)
+ui.nuklear\nk_filter_decimal(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28435) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28435](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28435) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4625) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6305,10 +6305,10 @@ NK_API nk_bool nk_filter_default ( const struct nk_text_edit * , nk_rune unicode
 **Форма вызова [`nk_filter_default`](../ui.lm2#L2144):**
 
 ```lm2
-ui\nuklear\nk_filter_default(input_arg1 input_unicode)
+ui.nuklear\nk_filter_default(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28413) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28413](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28413) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4621) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4622) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6336,10 +6336,10 @@ NK_API nk_bool nk_filter_float ( const struct nk_text_edit * , nk_rune unicode )
 **Форма вызова [`nk_filter_float`](../ui.lm2#L2151):**
 
 ```lm2
-ui\nuklear\nk_filter_float(input_arg1 input_unicode)
+ui.nuklear\nk_filter_float(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28427) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28427) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4624) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6367,10 +6367,10 @@ NK_API nk_bool nk_filter_hex ( const struct nk_text_edit * , nk_rune unicode )
 **Форма вызова [`nk_filter_hex`](../ui.lm2#L2158):**
 
 ```lm2
-ui\nuklear\nk_filter_hex(input_arg1 input_unicode)
+ui.nuklear\nk_filter_hex(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28443) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28443](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28443) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4626) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6398,10 +6398,10 @@ NK_API nk_bool nk_filter_oct ( const struct nk_text_edit * , nk_rune unicode )
 **Форма вызова [`nk_filter_oct`](../ui.lm2#L2165):**
 
 ```lm2
-ui\nuklear\nk_filter_oct(input_arg1 input_unicode)
+ui.nuklear\nk_filter_oct(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28453) · [Адаптер LMX: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
+**Реализация в заголовке:** [nuklear.h:28453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28453) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
 Источник: [nuklear.h:4627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4627) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:2114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2114)
 
@@ -6429,10 +6429,10 @@ NK_API struct nk_font * nk_font_atlas_add ( struct nk_font_atlas * , const struc
 **Форма вызова [`nk_font_atlas_add`](../ui.lm2#L7031):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add(input_arg1 input_arg2)
+ui.nuklear\nk_font_atlas_add(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17830) · [Адаптер LMX: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7022)
+**Реализация в заголовке:** [nuklear.h:17830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17830) · [LMX adapter: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7022)
 
 Источник: [nuklear.h:4365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4365) · [LMX adapter: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7022) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7022) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:7022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7022)
 
@@ -6463,10 +6463,10 @@ NK_API struct nk_font * nk_font_atlas_add_compressed ( struct nk_font_atlas * , 
 **Форма вызова [`nk_font_atlas_add_compressed`](../ui.lm2#L6970):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed(input_arg1 input_memory input_size input_height input_arg5)
+ui.nuklear\nk_font_atlas_add_compressed(input_arg1 input_memory input_size input_height input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17968) · [Адаптер LMX: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955)
+**Реализация в заголовке:** [nuklear.h:17968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17968) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955)
 
 Источник: [nuklear.h:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4373) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955) · [nuklear.h:4373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4373) · [LMX adapter: ui.lm2:6955](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6955)
 
@@ -6496,10 +6496,10 @@ NK_API struct nk_font * nk_font_atlas_add_compressed_base85 ( struct nk_font_atl
 **Форма вызова [`nk_font_atlas_add_compressed_base85`](../ui.lm2#L6902):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_compressed_base85(input_arg1 input_data input_height input_config)
+ui.nuklear\nk_font_atlas_add_compressed_base85(input_arg1 input_data input_height input_config)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18003) · [Адаптер LMX: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889)
+**Реализация в заголовке:** [nuklear.h:18003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18003) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889)
 
 Источник: [nuklear.h:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4374) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889) · [nuklear.h:4374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4374) · [LMX adapter: ui.lm2:6889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6889)
 
@@ -6528,10 +6528,10 @@ NK_API struct nk_font * nk_font_atlas_add_default ( struct nk_font_atlas * , flo
 **Форма вызова [`nk_font_atlas_add_default`](../ui.lm2#L6935):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_default(input_arg1 input_height input_arg3)
+ui.nuklear\nk_font_atlas_add_default(input_arg1 input_height input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18034) · [Адаптер LMX: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924)
+**Реализация в заголовке:** [nuklear.h:18034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18034) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924)
 
 Источник: [nuklear.h:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4367) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924) · [nuklear.h:4367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4367) · [LMX adapter: ui.lm2:6924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6924)
 
@@ -6561,10 +6561,10 @@ NK_API struct nk_font * nk_font_atlas_add_from_file ( struct nk_font_atlas * atl
 **Форма вызова [`nk_font_atlas_add_from_file`](../ui.lm2#L6919):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_file(input_atlas input_file_path input_height input_arg4)
+ui.nuklear\nk_font_atlas_add_from_file(input_atlas input_file_path input_height input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17942) · [Адаптер LMX: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906)
+**Реализация в заголовке:** [nuklear.h:17942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17942) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906)
 
 Источник: [nuklear.h:4371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4371) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906) · [nuklear.h:4371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4371) · [LMX adapter: ui.lm2:6906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6906)
 
@@ -6595,10 +6595,10 @@ NK_API struct nk_font * nk_font_atlas_add_from_memory ( struct nk_font_atlas * a
 **Форма вызова [`nk_font_atlas_add_from_memory`](../ui.lm2#L6989):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_add_from_memory(input_atlas input_memory input_size input_height input_config)
+ui.nuklear\nk_font_atlas_add_from_memory(input_atlas input_memory input_size input_height input_config)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17917) · [Адаптер LMX: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974)
+**Реализация в заголовке:** [nuklear.h:17917](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17917) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974)
 
 Источник: [nuklear.h:4369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4369) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974) · [nuklear.h:4288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4288) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974) · [nuklear.h:4369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4369) · [LMX adapter: ui.lm2:6974](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6974)
 
@@ -6628,10 +6628,10 @@ NK_API const void * nk_font_atlas_bake ( struct nk_font_atlas * , int * width , 
 **Форма вызова [`nk_font_atlas_bake`](../ui.lm2#L7047):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_bake(input_arg1 input_width input_height input_arg4)
+ui.nuklear\nk_font_atlas_bake(input_arg1 input_width input_height input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18047) · [Адаптер LMX: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036)
+**Реализация в заголовке:** [nuklear.h:18047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18047) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036)
 
 Источник: [nuklear.h:4375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4375) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036) · [nuklear.h:4375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4375) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036) · [nuklear.h:18047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18047) · [LMX adapter: ui.lm2:7036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7036)
 
@@ -6656,10 +6656,10 @@ NK_API void nk_font_atlas_begin ( struct nk_font_atlas * )
 **Форма вызова [`nk_font_atlas_begin`](../ui.lm2#L8203):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_begin(input_arg1)
+ui.nuklear\nk_font_atlas_begin(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17813) · [Адаптер LMX: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
+**Реализация в заголовке:** [nuklear.h:17813](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17813) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
 Источник: [nuklear.h:4363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4363) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
@@ -6684,10 +6684,10 @@ NK_API void nk_font_atlas_cleanup ( struct nk_font_atlas * atlas )
 **Форма вызова [`nk_font_atlas_cleanup`](../ui.lm2#L8224):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_cleanup(input_atlas)
+ui.nuklear\nk_font_atlas_cleanup(input_atlas)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18219) · [Адаптер LMX: ui.lm2:8219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8219)
+**Реализация в заголовке:** [nuklear.h:18219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18219) · [LMX adapter: ui.lm2:8219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8219)
 
 Источник: [nuklear.h:4378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4378) · [LMX adapter: ui.lm2:8219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8219) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:8219](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8219)
 
@@ -6712,10 +6712,10 @@ NK_API void nk_font_atlas_clear ( struct nk_font_atlas * )
 **Форма вызова [`nk_font_atlas_clear`](../ui.lm2#L8209):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_clear(input_arg1)
+ui.nuklear\nk_font_atlas_clear(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18241) · [Адаптер LMX: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
+**Реализация в заголовке:** [nuklear.h:18241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18241) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
 Источник: [nuklear.h:4379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4379) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
@@ -6742,10 +6742,10 @@ NK_API void nk_font_atlas_end ( struct nk_font_atlas * , nk_handle tex , struct 
 **Форма вызова [`nk_font_atlas_end`](../ui.lm2#L6950):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_end(input_arg1 input_tex input_arg3)
+ui.nuklear\nk_font_atlas_end(input_arg1 input_tex input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18184) · [Адаптер LMX: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940)
+**Реализация в заголовке:** [nuklear.h:18184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18184) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940)
 
 Источник: [nuklear.h:4376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4376) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940) · [nuklear.h:4376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4376) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940) · [nuklear.h:18184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18184) · [LMX adapter: ui.lm2:6940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6940)
 
@@ -6771,10 +6771,10 @@ NK_API void nk_font_atlas_init ( struct nk_font_atlas * , const struct nk_alloca
 **Форма вызова [`nk_font_atlas_init`](../ui.lm2#L7002):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init(input_arg1 input_arg2)
+ui.nuklear\nk_font_atlas_init(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17791) · [Адаптер LMX: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6994)
+**Реализация в заголовке:** [nuklear.h:17791](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17791) · [LMX adapter: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6994)
 
 Источник: [nuklear.h:4361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4361) · [LMX adapter: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6994) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6994) · [nuklear.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-512) · [LMX adapter: ui.lm2:6994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6994)
 
@@ -6801,10 +6801,10 @@ NK_API void nk_font_atlas_init_custom ( struct nk_font_atlas * , const struct nk
 **Форма вызова [`nk_font_atlas_init_custom`](../ui.lm2#L7017):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_custom(input_arg1 input_persistent input_transient)
+ui.nuklear\nk_font_atlas_init_custom(input_arg1 input_persistent input_transient)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17801) · [Адаптер LMX: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7007)
+**Реализация в заголовке:** [nuklear.h:17801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17801) · [LMX adapter: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7007)
 
 Источник: [nuklear.h:4362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4362) · [LMX adapter: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7007) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7007) · [nuklear.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-512) · [LMX adapter: ui.lm2:7007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7007)
 
@@ -6829,10 +6829,10 @@ NK_API void nk_font_atlas_init_default ( struct nk_font_atlas * )
 **Форма вызова [`nk_font_atlas_init_default`](../ui.lm2#L8215):**
 
 ```lm2
-ui\nuklear\nk_font_atlas_init_default(input_arg1)
+ui.nuklear\nk_font_atlas_init_default(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17777) · [Адаптер LMX: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
+**Реализация в заголовке:** [nuklear.h:17777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17777) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
 Источник: [nuklear.h:4359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4359) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198) · [nuklear.h:4333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4333) · [LMX adapter: ui.lm2:8198](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8198)
 
@@ -6857,10 +6857,10 @@ NK_API const nk_rune * nk_font_chinese_glyph_ranges ( void )
 **Форма вызова [`nk_font_chinese_glyph_ranges`](../ui.lm2#L7471):**
 
 ```lm2
-ui\nuklear\nk_font_chinese_glyph_ranges()
+ui.nuklear\nk_font_chinese_glyph_ranges()
 ```
 
-**Реализация в заголовке:** [nuklear.h:16974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16974) · [Адаптер LMX: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
+**Реализация в заголовке:** [nuklear.h:16974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16974) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
 Источник: [nuklear.h:4354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4354) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
@@ -6887,10 +6887,10 @@ NK_API struct nk_font_config nk_font_config ( float pixel_height )
 **Форма вызова [`nk_font_config`](../ui.lm2#L1127):**
 
 ```lm2
-ui\nuklear\nk_font_config(input_pixel_height)
+ui.nuklear\nk_font_config(input_pixel_height)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17755) · [Адаптер LMX: ui.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1122)
+**Реализация в заголовке:** [nuklear.h:17755](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17755) · [LMX adapter: ui.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1122)
 
 Источник: [nuklear.h:4364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4364) · [LMX adapter: ui.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1122) · [nuklear.h:4364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4364) · [LMX adapter: ui.lm2:1122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1122)
 
@@ -6915,10 +6915,10 @@ NK_API const nk_rune * nk_font_cyrillic_glyph_ranges ( void )
 **Форма вызова [`nk_font_cyrillic_glyph_ranges`](../ui.lm2#L7476):**
 
 ```lm2
-ui\nuklear\nk_font_cyrillic_glyph_ranges()
+ui.nuklear\nk_font_cyrillic_glyph_ranges()
 ```
 
-**Реализация в заголовке:** [nuklear.h:16987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16987) · [Адаптер LMX: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
+**Реализация в заголовке:** [nuklear.h:16987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16987) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
 Источник: [nuklear.h:4355](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4355) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
@@ -6945,7 +6945,7 @@ NK_API const nk_rune * nk_font_default_glyph_ranges ( void )
 **Форма вызова [`nk_font_default_glyph_ranges`](../ui.lm2#L7482):**
 
 ```lm2
-ui\nuklear\nk_font_default_glyph_ranges()
+ui.nuklear\nk_font_default_glyph_ranges()
 ```
 
 <a id="worked-capi_14eb968b7c6df019"></a>
@@ -6954,13 +6954,13 @@ ui\nuklear\nk_font_default_glyph_ranges()
 Сохраним адрес, возвращённый `nk_font_default_glyph_ranges`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@ui\nuklear\nk_rune ui\nuklear\nk_font_default_glyph_ranges()
+const: address :@ui.nuklear\nk_rune ui.nuklear\nk_font_default_glyph_ranges()
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [nuklear.h:16968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16968) · [Адаптер LMX: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
+**Реализация в заголовке:** [nuklear.h:16968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16968) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
 Источник: [nuklear.h:4352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4352) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466) · [nuklear.h:4353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4353) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
@@ -6988,10 +6988,10 @@ NK_API const struct nk_font_glyph * nk_font_find_glyph ( const struct nk_font * 
 **Форма вызова [`nk_font_find_glyph`](../ui.lm2#L1900):**
 
 ```lm2
-ui\nuklear\nk_font_find_glyph(input_arg1 input_unicode)
+ui.nuklear\nk_font_find_glyph(input_arg1 input_unicode)
 ```
 
-**Реализация в заголовке:** [nuklear.h:17400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17400) · [Адаптер LMX: ui.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1892)
+**Реализация в заголовке:** [nuklear.h:17400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-17400) · [LMX adapter: ui.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1892)
 
 Источник: [nuklear.h:4377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4377) · [LMX adapter: ui.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1892) · [nuklear.h:4316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4316) · [LMX adapter: ui.lm2:1892](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1892)
 
@@ -7016,10 +7016,10 @@ NK_API const nk_rune * nk_font_korean_glyph_ranges ( void )
 **Форма вызова [`nk_font_korean_glyph_ranges`](../ui.lm2#L7487):**
 
 ```lm2
-ui\nuklear\nk_font_korean_glyph_ranges()
+ui.nuklear\nk_font_korean_glyph_ranges()
 ```
 
-**Реализация в заголовке:** [nuklear.h:16999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16999) · [Адаптер LMX: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
+**Реализация в заголовке:** [nuklear.h:16999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-16999) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
 Источник: [nuklear.h:4356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4356) · [LMX adapter: ui.lm2:7466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7466)
 
@@ -7046,7 +7046,7 @@ NK_API void nk_free ( struct nk_context * )
 **Форма вызова [`nk_free`](../ui.lm2#L7999):**
 
 ```lm2
-ui\nuklear\nk_free(input_arg1)
+ui.nuklear\nk_free(input_arg1)
 ```
 
 <a id="worked-capi_8d121012a0f9d66e"></a>
@@ -7056,7 +7056,7 @@ ui\nuklear\nk_free(input_arg1)
 
 ```lm2
 if: releasePending
-    ui\nuklear\nk_free(inputStructNkContext1)
+    ui.nuklear\nk_free(inputStructNkContext1)
     releasePending := 0
 ```
 
@@ -7071,7 +7071,7 @@ void nk_free(struct nk_context *ctx);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19680) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:19680](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19680) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:682](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-682) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-692) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-690) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -7096,10 +7096,10 @@ NK_API struct nk_rect nk_get_null_rect ( void )
 **Форма вызова [`nk_get_null_rect`](../ui.lm2#L7495):**
 
 ```lm2
-ui\nuklear\nk_get_null_rect()
+ui.nuklear\nk_get_null_rect()
 ```
 
-**Реализация в заголовке:** [nuklear.h:6718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6718) · [Адаптер LMX: ui.lm2:7490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7490)
+**Реализация в заголовке:** [nuklear.h:6718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6718) · [LMX adapter: ui.lm2:7490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7490)
 
 Источник: [nuklear.h:4055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4055) · [LMX adapter: ui.lm2:7490](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7490)
 
@@ -7150,7 +7150,7 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 **Форма вызова [`nk_group_begin`](../ui.lm2#L3909):**
 
 ```lm2
-ui\nuklear\nk_group_begin(input_arg1 input_title input_arg3)
+ui.nuklear\nk_group_begin(input_arg1 input_title input_arg3)
 ```
 
 <details>
@@ -7161,7 +7161,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23535) · [Адаптер LMX: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895)
+**Реализация в заголовке:** [nuklear.h:23535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23535) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895)
 
 Источник: [nuklear.h:2889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2889) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895) · [nuklear.h:2903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2903) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895) · [node_editor.c:192](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-192) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895) · [nuklear.h:2899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2899) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895) · [nuklear.h:23535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23535) · [LMX adapter: ui.lm2:3895](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3895)
 
@@ -7193,10 +7193,10 @@ NK_API nk_bool nk_group_begin_titled ( struct nk_context * , const char * name ,
 **Форма вызова [`nk_group_begin_titled`](../ui.lm2#L2860):**
 
 ```lm2
-ui\nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
+ui.nuklear\nk_group_begin_titled(input_arg1 input_name input_title input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23496) · [Адаптер LMX: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846)
+**Реализация в заголовке:** [nuklear.h:23496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23496) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846)
 
 Источник: [nuklear.h:2905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2905) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846) · [nuklear.h:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2918) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846) · [nuklear.h:2914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2914) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846) · [nuklear.h:23496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23496) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846) · [nuklear.h:2918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2918) · [LMX adapter: ui.lm2:2846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2846)
 
@@ -7243,7 +7243,7 @@ NK_API void nk_group_end ( struct nk_context * )
 **Форма вызова [`nk_group_end`](../ui.lm2#L8006):**
 
 ```lm2
-ui\nuklear\nk_group_end(input_arg1)
+ui.nuklear\nk_group_end(input_arg1)
 ```
 
 <details>
@@ -7254,7 +7254,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23540) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:23540](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23540) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2920](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2920) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2931) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [node_editor.c:213](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-213) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -7284,7 +7284,7 @@ NK_API void nk_group_get_scroll ( struct nk_context * , const char * id , nk_uin
 **Форма вызова [`nk_group_get_scroll`](../ui.lm2#L4151):**
 
 ```lm2
-ui\nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
+ui.nuklear\nk_group_get_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 <details>
@@ -7295,7 +7295,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545) · [Адаптер LMX: ui.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
+**Реализация в заголовке:** [nuklear.h:23545](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23545) · [LMX adapter: ui.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
 
 Источник: [nuklear.h:2985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2985) · [LMX adapter: ui.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139) · [nuklear.h:2999](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2999) · [LMX adapter: ui.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4139](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4139)
 
@@ -7327,7 +7327,7 @@ NK_API nk_bool nk_group_scrolled_begin ( struct nk_context * , struct nk_scroll 
 **Форма вызова [`nk_group_scrolled_begin`](../ui.lm2#L6103):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
+ui.nuklear\nk_group_scrolled_begin(input_arg1 input_off input_title input_arg4)
 ```
 
 <details>
@@ -7338,7 +7338,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490) · [Адаптер LMX: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
+**Реализация в заголовке:** [nuklear.h:23490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
 
 Источник: [nuklear.h:2953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2953) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:2970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2970) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:2966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2966) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087) · [nuklear.h:23490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23490) · [LMX adapter: ui.lm2:6087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6087)
 
@@ -7365,7 +7365,7 @@ NK_API void nk_group_scrolled_end ( struct nk_context * )
 **Форма вызова [`nk_group_scrolled_end`](../ui.lm2#L8014):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_end(input_arg1)
+ui.nuklear\nk_group_scrolled_end(input_arg1)
 ```
 
 <details>
@@ -7376,7 +7376,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:23428](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23428) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2972) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2983) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -7409,7 +7409,7 @@ NK_API nk_bool nk_group_scrolled_offset_begin ( struct nk_context * , nk_uint * 
 **Форма вызова [`nk_group_scrolled_offset_begin`](../ui.lm2#L5982):**
 
 ```lm2
-ui\nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
+ui.nuklear\nk_group_scrolled_offset_begin(input_arg1 input_x_offset input_y_offset input_title input_flags)
 ```
 
 <details>
@@ -7420,7 +7420,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379) · [Адаптер LMX: ui.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
+**Реализация в заголовке:** [nuklear.h:23379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23379) · [LMX adapter: ui.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
 
 Источник: [nuklear.h:2933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2933) · [LMX adapter: ui.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965) · [nuklear.h:2951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2951) · [LMX adapter: ui.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5965](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5965)
 
@@ -7450,7 +7450,7 @@ NK_API void nk_group_set_scroll ( struct nk_context * , const char * id , nk_uin
 **Форма вызова [`nk_group_set_scroll`](../ui.lm2#L4065):**
 
 ```lm2
-ui\nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
+ui.nuklear\nk_group_set_scroll(input_arg1 input_id input_x_offset input_y_offset)
 ```
 
 <details>
@@ -7461,7 +7461,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585) · [Адаптер LMX: ui.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
+**Реализация в заголовке:** [nuklear.h:23585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23585) · [LMX adapter: ui.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
 
 Источник: [nuklear.h:3001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3001) · [LMX adapter: ui.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053) · [nuklear.h:3015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3015) · [LMX adapter: ui.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4053)
 
@@ -7488,10 +7488,10 @@ NK_API nk_handle nk_handle_id ( int )
 **Форма вызова [`nk_handle_id`](../ui.lm2#L1182):**
 
 ```lm2
-ui\nuklear\nk_handle_id(input_arg1)
+ui.nuklear\nk_handle_id(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24625) · [Адаптер LMX: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177)
+**Реализация в заголовке:** [nuklear.h:24625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24625) · [LMX adapter: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177)
 
 Источник: [nuklear.h:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4022) · [LMX adapter: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177) · [nuklear.h:4022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4022) · [LMX adapter: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177) · [nuklear.h:24625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24625) · [LMX adapter: ui.lm2:1177](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1177)
 
@@ -7518,10 +7518,10 @@ NK_API nk_handle nk_handle_ptr ( void * )
 **Форма вызова [`nk_handle_ptr`](../ui.lm2#L7513):**
 
 ```lm2
-ui\nuklear\nk_handle_ptr(input_arg1)
+ui.nuklear\nk_handle_ptr(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24618) · [Адаптер LMX: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508)
+**Реализация в заголовке:** [nuklear.h:24618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24618) · [LMX adapter: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508)
 
 Источник: [nuklear.h:4021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4021) · [LMX adapter: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508) · [nuklear.h:4021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4021) · [LMX adapter: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508) · [nuklear.h:24618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24618) · [LMX adapter: ui.lm2:7508](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7508)
 
@@ -7550,10 +7550,10 @@ NK_API struct nk_color nk_hsv ( int h , int s , int v )
 **Форма вызова [`nk_hsv`](../ui.lm2#L1202):**
 
 ```lm2
-ui\nuklear\nk_hsv(input_h input_s input_v)
+ui.nuklear\nk_hsv(input_h input_s input_v)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8176) · [Адаптер LMX: ui.lm2:1195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1195)
+**Реализация в заголовке:** [nuklear.h:8176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8176) · [LMX adapter: ui.lm2:1195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1195)
 
 Источник: [nuklear.h:3980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3980) · [LMX adapter: ui.lm2:1195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1195) · [nuklear.h:3980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3980) · [LMX adapter: ui.lm2:1195](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1195)
 
@@ -7580,10 +7580,10 @@ NK_API struct nk_color nk_hsv_bv ( const nk_byte * hsv )
 **Форма вызова [`nk_hsv_bv`](../ui.lm2#L7532):**
 
 ```lm2
-ui\nuklear\nk_hsv_bv(input_hsv)
+ui.nuklear\nk_hsv_bv(input_hsv)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8186) · [Адаптер LMX: ui.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7527)
+**Реализация в заголовке:** [nuklear.h:8186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8186) · [LMX adapter: ui.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7527)
 
 Источник: [nuklear.h:3982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3982) · [LMX adapter: ui.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7527) · [nuklear.h:3982](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3982) · [LMX adapter: ui.lm2:7527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7527)
 
@@ -7612,10 +7612,10 @@ NK_API struct nk_color nk_hsv_f ( float h , float s , float v )
 **Форма вызова [`nk_hsv_f`](../ui.lm2#L1094):**
 
 ```lm2
-ui\nuklear\nk_hsv_f(input_h input_s input_v)
+ui.nuklear\nk_hsv_f(input_h input_s input_v)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8191) · [Адаптер LMX: ui.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1087)
+**Реализация в заголовке:** [nuklear.h:8191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8191) · [LMX adapter: ui.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1087)
 
 Источник: [nuklear.h:3983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3983) · [LMX adapter: ui.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1087) · [nuklear.h:3983](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3983) · [LMX adapter: ui.lm2:1087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1087)
 
@@ -7642,10 +7642,10 @@ NK_API struct nk_color nk_hsv_fv ( const float * hsv )
 **Форма вызова [`nk_hsv_fv`](../ui.lm2#L972):**
 
 ```lm2
-ui\nuklear\nk_hsv_fv(input_hsv)
+ui.nuklear\nk_hsv_fv(input_hsv)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8196) · [Адаптер LMX: ui.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-967)
+**Реализация в заголовке:** [nuklear.h:8196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8196) · [LMX adapter: ui.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-967)
 
 Источник: [nuklear.h:3984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3984) · [LMX adapter: ui.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-967) · [nuklear.h:3984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3984) · [LMX adapter: ui.lm2:967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-967)
 
@@ -7672,10 +7672,10 @@ NK_API struct nk_color nk_hsv_iv ( const int * hsv )
 **Форма вызова [`nk_hsv_iv`](../ui.lm2#L1027):**
 
 ```lm2
-ui\nuklear\nk_hsv_iv(input_hsv)
+ui.nuklear\nk_hsv_iv(input_hsv)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8181) · [Адаптер LMX: ui.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1022)
+**Реализация в заголовке:** [nuklear.h:8181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8181) · [LMX adapter: ui.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1022)
 
 Источник: [nuklear.h:3981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3981) · [LMX adapter: ui.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1022) · [nuklear.h:3981](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3981) · [LMX adapter: ui.lm2:1022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1022)
 
@@ -7705,10 +7705,10 @@ NK_API struct nk_color nk_hsva ( int h , int s , int v , int a )
 **Форма вызова [`nk_hsva`](../ui.lm2#L1214):**
 
 ```lm2
-ui\nuklear\nk_hsva(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva(input_h input_s input_v input_a)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8201) · [Адаптер LMX: ui.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1206)
+**Реализация в заголовке:** [nuklear.h:8201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8201) · [LMX adapter: ui.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1206)
 
 Источник: [nuklear.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3986) · [LMX adapter: ui.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1206) · [nuklear.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3986) · [LMX adapter: ui.lm2:1206](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1206)
 
@@ -7735,10 +7735,10 @@ NK_API struct nk_color nk_hsva_bv ( const nk_byte * hsva )
 **Форма вызова [`nk_hsva_bv`](../ui.lm2#L7541):**
 
 ```lm2
-ui\nuklear\nk_hsva_bv(input_hsva)
+ui.nuklear\nk_hsva_bv(input_hsva)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8215) · [Адаптер LMX: ui.lm2:7536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7536)
+**Реализация в заголовке:** [nuklear.h:8215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8215) · [LMX adapter: ui.lm2:7536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7536)
 
 Источник: [nuklear.h:3988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3988) · [LMX adapter: ui.lm2:7536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7536) · [nuklear.h:3988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3988) · [LMX adapter: ui.lm2:7536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7536)
 
@@ -7768,10 +7768,10 @@ NK_API struct nk_colorf nk_hsva_colorf ( float h , float s , float v , float a )
 **Форма вызова [`nk_hsva_colorf`](../ui.lm2#L1118):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva_colorf(input_h input_s input_v input_a)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8220) · [Адаптер LMX: ui.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1110)
+**Реализация в заголовке:** [nuklear.h:8220](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8220) · [LMX adapter: ui.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1110)
 
 Источник: [nuklear.h:3975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3975) · [LMX adapter: ui.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1110) · [nuklear.h:3975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3975) · [LMX adapter: ui.lm2:1110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1110)
 
@@ -7818,10 +7818,10 @@ if (nk_combo_begin_label(ctx, buffer, nk_vec2(200,200))) {
 **Форма вызова [`nk_hsva_colorfv`](../ui.lm2#L963):**
 
 ```lm2
-ui\nuklear\nk_hsva_colorfv(input_c)
+ui.nuklear\nk_hsva_colorfv(input_c)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8247) · [Адаптер LMX: ui.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-958)
+**Реализация в заголовке:** [nuklear.h:8247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8247) · [LMX adapter: ui.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-958)
 
 Источник: [nuklear.h:3976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3976) · [LMX adapter: ui.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-958) · [overview.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-472) · [nuklear.h:3976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3976) · [LMX adapter: ui.lm2:958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-958)
 
@@ -7851,10 +7851,10 @@ NK_API struct nk_color nk_hsva_f ( float h , float s , float v , float a )
 **Форма вызова [`nk_hsva_f`](../ui.lm2#L1106):**
 
 ```lm2
-ui\nuklear\nk_hsva_f(input_h input_s input_v input_a)
+ui.nuklear\nk_hsva_f(input_h input_s input_v input_a)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8252) · [Адаптер LMX: ui.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1098)
+**Реализация в заголовке:** [nuklear.h:8252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8252) · [LMX adapter: ui.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1098)
 
 Источник: [nuklear.h:3989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3989) · [LMX adapter: ui.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1098) · [nuklear.h:3989](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3989) · [LMX adapter: ui.lm2:1098](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1098)
 
@@ -7881,10 +7881,10 @@ NK_API struct nk_color nk_hsva_fv ( const float * hsva )
 **Форма вызова [`nk_hsva_fv`](../ui.lm2#L981):**
 
 ```lm2
-ui\nuklear\nk_hsva_fv(input_hsva)
+ui.nuklear\nk_hsva_fv(input_hsva)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8258) · [Адаптер LMX: ui.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-976)
+**Реализация в заголовке:** [nuklear.h:8258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8258) · [LMX adapter: ui.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-976)
 
 Источник: [nuklear.h:3990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3990) · [LMX adapter: ui.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-976) · [nuklear.h:3990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3990) · [LMX adapter: ui.lm2:976](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-976)
 
@@ -7911,10 +7911,10 @@ NK_API struct nk_color nk_hsva_iv ( const int * hsva )
 **Форма вызова [`nk_hsva_iv`](../ui.lm2#L1036):**
 
 ```lm2
-ui\nuklear\nk_hsva_iv(input_hsva)
+ui.nuklear\nk_hsva_iv(input_hsva)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8210) · [Адаптер LMX: ui.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1031)
+**Реализация в заголовке:** [nuklear.h:8210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8210) · [LMX adapter: ui.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1031)
 
 Источник: [nuklear.h:3987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3987) · [LMX adapter: ui.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1031) · [nuklear.h:3987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3987) · [LMX adapter: ui.lm2:1031](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1031)
 
@@ -7940,10 +7940,10 @@ NK_API void nk_image ( struct nk_context * , struct nk_image )
 **Форма вызова [`nk_image`](../ui.lm2#L6220):**
 
 ```lm2
-ui\nuklear\nk_image(input_arg1 input_arg2)
+ui.nuklear\nk_image(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24718) · [Адаптер LMX: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212)
+**Реализация в заголовке:** [nuklear.h:24718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24718) · [LMX adapter: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212)
 
 Источник: [nuklear.h:3364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3364) · [LMX adapter: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6212](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6212)
 
@@ -7970,10 +7970,10 @@ NK_API void nk_image_color ( struct nk_context * , struct nk_image , struct nk_c
 **Форма вызова [`nk_image_color`](../ui.lm2#L6456):**
 
 ```lm2
-ui\nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_image_color(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24733) · [Адаптер LMX: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446)
+**Реализация в заголовке:** [nuklear.h:24733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24733) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446)
 
 Источник: [nuklear.h:3365](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3365) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6446](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6446)
 
@@ -8000,10 +8000,10 @@ NK_API struct nk_image nk_image_handle ( nk_handle )
 **Форма вызова [`nk_image_handle`](../ui.lm2#L7452):**
 
 ```lm2
-ui\nuklear\nk_image_handle(input_arg1)
+ui.nuklear\nk_image_handle(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24672) · [Адаптер LMX: ui.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7447)
+**Реализация в заголовке:** [nuklear.h:24672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24672) · [LMX adapter: ui.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7447)
 
 Источник: [nuklear.h:4023](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4023) · [LMX adapter: ui.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7447) · [nuklear.h:24672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24672) · [LMX adapter: ui.lm2:7447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7447)
 
@@ -8030,10 +8030,10 @@ NK_API struct nk_image nk_image_id ( int )
 **Форма вызова [`nk_image_id`](../ui.lm2#L1191):**
 
 ```lm2
-ui\nuklear\nk_image_id(input_arg1)
+ui.nuklear\nk_image_id(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24699) · [Адаптер LMX: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186)
+**Реализация в заголовке:** [nuklear.h:24699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24699) · [LMX adapter: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186)
 
 Источник: [nuklear.h:4025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4025) · [LMX adapter: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186) · [nuklear.h:4025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4025) · [LMX adapter: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186) · [nuklear.h:24699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24699) · [LMX adapter: ui.lm2:1186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1186)
 
@@ -8060,10 +8060,10 @@ NK_API nk_bool nk_image_is_subimage ( const struct nk_image * img )
 **Форма вызова [`nk_image_is_subimage`](../ui.lm2#L7809):**
 
 ```lm2
-ui\nuklear\nk_image_is_subimage(input_img)
+ui.nuklear\nk_image_is_subimage(input_img)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24712) · [Адаптер LMX: ui.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7803)
+**Реализация в заголовке:** [nuklear.h:24712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24712) · [LMX adapter: ui.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7803)
 
 Источник: [nuklear.h:4026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4026) · [LMX adapter: ui.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7803) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:7803](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7803)
 
@@ -8090,10 +8090,10 @@ NK_API struct nk_image nk_image_ptr ( void * )
 **Форма вызова [`nk_image_ptr`](../ui.lm2#L7522):**
 
 ```lm2
-ui\nuklear\nk_image_ptr(input_arg1)
+ui.nuklear\nk_image_ptr(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24685) · [Адаптер LMX: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517)
+**Реализация в заголовке:** [nuklear.h:24685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24685) · [LMX adapter: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517)
 
 Источник: [nuklear.h:4024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4024) · [LMX adapter: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517) · [nuklear.h:4024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4024) · [LMX adapter: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517) · [nuklear.h:24685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24685) · [LMX adapter: ui.lm2:7517](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7517)
 
@@ -8124,7 +8124,7 @@ NK_API nk_bool nk_init ( struct nk_context * , const struct nk_allocator * , con
 **Форма вызова [`nk_init`](../ui.lm2#L5648):**
 
 ```lm2
-ui\nuklear\nk_init(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_init(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -8139,7 +8139,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19658) · [Адаптер LMX: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634)
+**Реализация в заголовке:** [nuklear.h:19658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19658) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634)
 
 Источник: [nuklear.h:627](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-627) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634) · [nuklear.h:645](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-645) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634) · [nuklear.h:639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-639) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634) · [nuklear.h:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-640) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634) · [nuklear.h:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-641) · [LMX adapter: ui.lm2:5634](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5634)
 
@@ -8171,7 +8171,7 @@ NK_API nk_bool nk_init_custom ( struct nk_context * , struct nk_buffer * cmds , 
 **Форма вызова [`nk_init_custom`](../ui.lm2#L6002):**
 
 ```lm2
-ui\nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
+ui.nuklear\nk_init_custom(input_arg1 input_cmds input_pool input_arg4)
 ```
 
 <details>
@@ -8185,7 +8185,7 @@ nk_bool nk_init_custom(struct nk_context *ctx, struct nk_buffer *cmds, struct nk
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19637) · [Адаптер LMX: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987)
+**Реализация в заголовке:** [nuklear.h:19637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19637) · [LMX adapter: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987)
 
 Источник: [nuklear.h:647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-647) · [LMX adapter: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987) · [nuklear.h:665](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-665) · [LMX adapter: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987) · [nuklear.h:658](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-658) · [LMX adapter: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987) · [nuklear.h:661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-661) · [LMX adapter: ui.lm2:5987](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5987)
 
@@ -8215,7 +8215,7 @@ NK_API nk_bool nk_init_default ( struct nk_context * , const struct nk_user_font
 **Форма вызова [`nk_init_default`](../ui.lm2#L5893):**
 
 ```lm2
-ui\nuklear\nk_init_default(input_arg1 input_arg2)
+ui.nuklear\nk_init_default(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_24bfb7f80e50d418"></a>
@@ -8225,7 +8225,7 @@ ui\nuklear\nk_init_default(input_arg1 input_arg2)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_init_default(inputStructNkContext1 inputStructNkUserFont2)
 if: flag
     matches += 1
 ```
@@ -8244,7 +8244,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19616) · [Адаптер LMX: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
+**Реализация в заголовке:** [nuklear.h:19616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19616) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
 
 Источник: [nuklear.h:584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-584) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882) · [nuklear.h:600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-600) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882) · [nuklear.h:595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-595) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882) · [nuklear.h:596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-596) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
 
@@ -8276,7 +8276,7 @@ NK_API nk_bool nk_init_fixed ( struct nk_context * , void * memory , nk_size siz
 **Форма вызова [`nk_init_fixed`](../ui.lm2#L5629):**
 
 ```lm2
-ui\nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
+ui.nuklear\nk_init_fixed(input_arg1 input_memory input_size input_arg4)
 ```
 
 <details>
@@ -8293,7 +8293,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19626) · [Адаптер LMX: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612)
+**Реализация в заголовке:** [nuklear.h:19626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19626) · [LMX adapter: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612)
 
 Источник: [nuklear.h:602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-602) · [LMX adapter: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612) · [nuklear.h:625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-625) · [LMX adapter: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612) · [nuklear.h:618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-618) · [LMX adapter: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612) · [nuklear.h:621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-621) · [LMX adapter: ui.lm2:5612](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5612)
 
@@ -8321,10 +8321,10 @@ NK_API nk_bool nk_input_any_mouse_click_in_rect ( const struct nk_input * , stru
 **Форма вызова [`nk_input_any_mouse_click_in_rect`](../ui.lm2#L2046):**
 
 ```lm2
-ui\nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_any_mouse_click_in_rect(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18487) · [Адаптер LMX: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
+**Реализация в заголовке:** [nuklear.h:18487](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18487) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
 Источник: [nuklear.h:4966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4966) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
@@ -8351,7 +8351,7 @@ NK_API void nk_input_begin ( struct nk_context * )
 **Форма вызова [`nk_input_begin`](../ui.lm2#L8022):**
 
 ```lm2
-ui\nuklear\nk_input_begin(input_arg1)
+ui.nuklear\nk_input_begin(input_arg1)
 ```
 
 <details>
@@ -8363,7 +8363,7 @@ void nk_input_begin(struct nk_context*);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18290) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:18290](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18290) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-835) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-846) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -8394,7 +8394,7 @@ NK_API void nk_input_button ( struct nk_context * , enum nk_buttons , int x , in
 **Форма вызова [`nk_input_button`](../ui.lm2#L4492):**
 
 ```lm2
-ui\nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
+ui.nuklear\nk_input_button(input_arg1 input_arg2 input_x input_y input_down)
 ```
 
 <details>
@@ -8406,7 +8406,7 @@ void nk_input_button(struct nk_context *ctx, enum nk_buttons btn, int x, int y, 
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18352) · [Адаптер LMX: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480)
+**Реализация в заголовке:** [nuklear.h:18352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18352) · [LMX adapter: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480)
 
 Источник: [nuklear.h:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-876) · [LMX adapter: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480) · [nuklear.h:890](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-890) · [LMX adapter: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480) · [nuklear.h:884](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-884) · [LMX adapter: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480) · [nuklear.h:885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-885) · [LMX adapter: ui.lm2:4480](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4480)
 
@@ -8434,7 +8434,7 @@ NK_API void nk_input_char ( struct nk_context * , char )
 **Форма вызова [`nk_input_char`](../ui.lm2#L2790):**
 
 ```lm2
-ui\nuklear\nk_input_char(input_arg1 input_arg2)
+ui.nuklear\nk_input_char(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_97c6f2dfbb6c9b56"></a>
@@ -8444,7 +8444,7 @@ ui\nuklear\nk_input_char(input_arg1 input_arg2)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_input_char(inputStructNkContext1 inputChar2)
+    ui.nuklear\nk_input_char(inputStructNkContext1 inputChar2)
     calls += 1
 ```
 
@@ -8463,7 +8463,7 @@ void nk_input_char(struct nk_context *ctx, char c);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18405) · [Адаптер LMX: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783)
+**Реализация в заголовке:** [nuklear.h:18405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18405) · [LMX adapter: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783)
 
 Источник: [nuklear.h:908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-908) · [LMX adapter: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783) · [nuklear.h:924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-924) · [LMX adapter: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783) · [nuklear.h:921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-921) · [LMX adapter: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783) · [nuklear.h:922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-922) · [LMX adapter: ui.lm2:2783](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2783)
 
@@ -8490,7 +8490,7 @@ NK_API void nk_input_end ( struct nk_context * )
 **Форма вызова [`nk_input_end`](../ui.lm2#L8029):**
 
 ```lm2
-ui\nuklear\nk_input_end(input_arg1)
+ui.nuklear\nk_input_end(input_arg1)
 ```
 
 <details>
@@ -8502,7 +8502,7 @@ void nk_input_end(struct nk_context *ctx);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18310) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:18310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18310) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-957) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-968) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-966) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -8530,7 +8530,7 @@ NK_API void nk_input_glyph ( struct nk_context * , const nk_glyph )
 **Форма вызова [`nk_input_glyph`](../ui.lm2#L4451):**
 
 ```lm2
-ui\nuklear\nk_input_glyph(input_arg1 input_arg2)
+ui.nuklear\nk_input_glyph(input_arg1 input_arg2)
 ```
 
 <details>
@@ -8544,7 +8544,7 @@ void nk_input_glyph(struct nk_context *ctx, const nk_glyph g);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18387) · [Адаптер LMX: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444)
+**Реализация в заголовке:** [nuklear.h:18387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18387) · [LMX adapter: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444)
 
 Источник: [nuklear.h:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-926) · [LMX adapter: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444) · [nuklear.h:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-939) · [LMX adapter: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444) · [nuklear.h:936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-936) · [LMX adapter: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444) · [nuklear.h:937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-937) · [LMX adapter: ui.lm2:4444](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4444)
 
@@ -8572,7 +8572,7 @@ NK_API nk_bool nk_input_has_mouse_click ( const struct nk_input * , enum nk_butt
 **Форма вызова [`nk_input_has_mouse_click`](../ui.lm2#L1913):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
+ui.nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_f583d75d667aab78"></a>
@@ -8582,14 +8582,14 @@ ui\nuklear\nk_input_has_mouse_click(input_arg1 input_arg2)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_input_has_mouse_click(inputStructNkInput1 inputEnumNkButtons2)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:18423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18423) · [Адаптер LMX: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
+**Реализация в заголовке:** [nuklear.h:18423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18423) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
 Источник: [nuklear.h:4960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4960) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:4960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4960) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:18423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18423) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
@@ -8639,10 +8639,10 @@ if (nk_input_has_mouse_click_down_in_rect(in, NK_BUTTON_LEFT, circle, nk_true)) 
 **Форма вызова [`nk_input_has_mouse_click_down_in_rect`](../ui.lm2#L1990):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
+ui.nuklear\nk_input_has_mouse_click_down_in_rect(input_arg1 input_arg2 input_arg3 input_down)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18458) · [Адаптер LMX: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978)
+**Реализация в заголовке:** [nuklear.h:18458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18458) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978)
 
 Источник: [nuklear.h:4963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4963) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978) · [node_editor.c:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-234) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978) · [nuklear.h:4963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4963) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978) · [nuklear.h:18458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18458) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1978](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1978)
 
@@ -8671,10 +8671,10 @@ NK_API nk_bool nk_input_has_mouse_click_in_button_rect ( const struct nk_input *
 **Форма вызова [`nk_input_has_mouse_click_in_button_rect`](../ui.lm2#L1949):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_has_mouse_click_in_button_rect(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18442) · [Адаптер LMX: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
+**Реализация в заголовке:** [nuklear.h:18442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18442) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
 Источник: [nuklear.h:4962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4962) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4962) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:18442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18442) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
@@ -8703,10 +8703,10 @@ NK_API nk_bool nk_input_has_mouse_click_in_rect ( const struct nk_input * , enum
 **Форма вызова [`nk_input_has_mouse_click_in_rect`](../ui.lm2#L1957):**
 
 ```lm2
-ui\nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_has_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18431) · [Адаптер LMX: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
+**Реализация в заголовке:** [nuklear.h:18431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18431) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
 Источник: [nuklear.h:4961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4961) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4961) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:18431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18431) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
@@ -8734,10 +8734,10 @@ NK_API nk_bool nk_input_is_key_down ( const struct nk_input * , enum nk_keys )
 **Форма вызова [`nk_input_is_key_down`](../ui.lm2#L2019):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_down(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_down(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18695) · [Адаптер LMX: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
+**Реализация в заголовке:** [nuklear.h:18695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18695) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
 Источник: [nuklear.h:4980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4980) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4980) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:18695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18695) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
@@ -8765,10 +8765,10 @@ NK_API nk_bool nk_input_is_key_pressed ( const struct nk_input * , enum nk_keys 
 **Форма вызова [`nk_input_is_key_pressed`](../ui.lm2#L2026):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_pressed(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18675) · [Адаптер LMX: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
+**Реализация в заголовке:** [nuklear.h:18675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18675) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
 Источник: [nuklear.h:4978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4978) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4978) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:18675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18675) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
@@ -8796,10 +8796,10 @@ NK_API nk_bool nk_input_is_key_released ( const struct nk_input * , enum nk_keys
 **Форма вызова [`nk_input_is_key_released`](../ui.lm2#L2033):**
 
 ```lm2
-ui\nuklear\nk_input_is_key_released(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_key_released(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18685) · [Адаптер LMX: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
+**Реализация в заголовке:** [nuklear.h:18685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18685) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
 Источник: [nuklear.h:4979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4979) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:4979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4979) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011) · [nuklear.h:18685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18685) · [LMX adapter: ui.lm2:2011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2011)
 
@@ -8829,10 +8829,10 @@ NK_API nk_bool nk_input_is_mouse_click_down_in_rect ( const struct nk_input * i 
 **Форма вызова [`nk_input_is_mouse_click_down_in_rect`](../ui.lm2#L2006):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
+ui.nuklear\nk_input_is_mouse_click_down_in_rect(input_i input_id input_b input_down)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18477) · [Адаптер LMX: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994)
+**Реализация в заголовке:** [nuklear.h:18477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18477) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994)
 
 Источник: [nuklear.h:4965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4965) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994) · [nuklear.h:4965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4965) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1994)
 
@@ -8861,10 +8861,10 @@ NK_API nk_bool nk_input_is_mouse_click_in_rect ( const struct nk_input * , enum 
 **Форма вызова [`nk_input_is_mouse_click_in_rect`](../ui.lm2#L1965):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_is_mouse_click_in_rect(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18467) · [Адаптер LMX: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
+**Реализация в заголовке:** [nuklear.h:18467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18467) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
 Источник: [nuklear.h:4964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4964) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4964) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:18467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18467) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
@@ -8912,10 +8912,10 @@ NK_API nk_bool nk_input_is_mouse_down ( const struct nk_input * , enum nk_button
 **Форма вызова [`nk_input_is_mouse_down`](../ui.lm2#L1920):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_down(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18647) · [Адаптер LMX: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
+**Реализация в заголовке:** [nuklear.h:18647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18647) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
 Источник: [nuklear.h:4975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4975) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [node_editor.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-335) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:4975](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4975) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:18647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18647) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
@@ -8945,10 +8945,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_delay_rect ( const struct nk_context *
 **Форма вызова [`nk_input_is_mouse_hovering_delay_rect`](../ui.lm2#L1774):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_input_is_mouse_hovering_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18528) · [Адаптер LMX: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
+**Реализация в заголовке:** [nuklear.h:18528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18528) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
 
 Источник: [nuklear.h:4970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4970) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18520) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18521) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18522](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18522) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18523) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
 
@@ -8996,10 +8996,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_rect ( const struct nk_input * , struc
 **Форма вызова [`nk_input_is_mouse_hovering_rect`](../ui.lm2#L2053):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_hovering_rect(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18495) · [Адаптер LMX: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
+**Реализация в заголовке:** [nuklear.h:18495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18495) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
 Источник: [nuklear.h:4968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4968) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [node_editor.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-260) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
@@ -9030,10 +9030,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_delay_clicked_rect ( const struc
 **Форма вызова [`nk_input_is_mouse_hovering_still_delay_clicked_rect`](../ui.lm2#L1801):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_input_is_mouse_hovering_still_delay_clicked_rect(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18602) · [Адаптер LMX: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787)
+**Реализация в заголовке:** [nuklear.h:18602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18602) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787)
 
 Источник: [nuklear.h:4972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4972) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787) · [nuklear.h:18593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18593) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787) · [nuklear.h:18594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18594) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787) · [nuklear.h:18595](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18595) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787) · [nuklear.h:18596](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18596) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787) · [nuklear.h:18597](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18597) · [LMX adapter: ui.lm2:1787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1787)
 
@@ -9083,10 +9083,10 @@ if (nk_button_label(ctx, "Delayed tooltip with click sensitivity")) {
 **Форма вызова [`nk_input_is_mouse_hovering_still_delay_rect`](../ui.lm2#L1782):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_input_is_mouse_hovering_still_delay_rect(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18561) · [Адаптер LMX: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
+**Реализация в заголовке:** [nuklear.h:18561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18561) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
 
 Источник: [nuklear.h:4971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4971) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [overview.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-891) · [nuklear.h:18553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18553) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18554) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18555) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763) · [nuklear.h:18556](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18556) · [LMX adapter: ui.lm2:1763](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1763)
 
@@ -9114,10 +9114,10 @@ NK_API nk_bool nk_input_is_mouse_hovering_still_rect ( const struct nk_input * ,
 **Форма вызова [`nk_input_is_mouse_hovering_still_rect`](../ui.lm2#L2060):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_hovering_still_rect(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18507) · [Адаптер LMX: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
+**Реализация в заголовке:** [nuklear.h:18507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18507) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
 Источник: [nuklear.h:4969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4969) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
@@ -9144,10 +9144,10 @@ NK_API nk_bool nk_input_is_mouse_moved ( const struct nk_input * )
 **Форма вызова [`nk_input_is_mouse_moved`](../ui.lm2#L7820):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_moved(input_arg1)
+ui.nuklear\nk_input_is_mouse_moved(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18669) · [Адаптер LMX: ui.lm2:7814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7814)
+**Реализация в заголовке:** [nuklear.h:18669](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18669) · [LMX adapter: ui.lm2:7814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7814)
 
 Источник: [nuklear.h:4973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4973) · [LMX adapter: ui.lm2:7814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7814) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:7814](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7814)
 
@@ -9195,10 +9195,10 @@ for (i = 0; i < NK_BUTTON_MAX; i++) {
 **Форма вызова [`nk_input_is_mouse_pressed`](../ui.lm2#L1927):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_pressed(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18653) · [Адаптер LMX: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
+**Реализация в заголовке:** [nuklear.h:18653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18653) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
 Источник: [nuklear.h:4976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4976) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [overview.c:1498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1498) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:4976](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4976) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:18653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18653) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
@@ -9246,10 +9246,10 @@ if ((nk_input_is_mouse_hovering_rect(in, bounds) ||
 **Форма вызова [`nk_input_is_mouse_prev_hovering_rect`](../ui.lm2#L2067):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_prev_hovering_rect(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18634) · [Адаптер LMX: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
+**Реализация в заголовке:** [nuklear.h:18634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18634) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
 Источник: [nuklear.h:4967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4967) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [overview.c:1352](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1352) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2038)
 
@@ -9297,10 +9297,10 @@ NK_API nk_bool nk_input_is_mouse_released ( const struct nk_input * , enum nk_bu
 **Форма вызова [`nk_input_is_mouse_released`](../ui.lm2#L1934):**
 
 ```lm2
-ui\nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
+ui.nuklear\nk_input_is_mouse_released(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18663) · [Адаптер LMX: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
+**Реализация в заголовке:** [nuklear.h:18663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18663) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
 Источник: [nuklear.h:4977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4977) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [node_editor.c:259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-259) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:4977](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4977) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905) · [nuklear.h:18663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18663) · [LMX adapter: ui.lm2:1905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1905)
 
@@ -9329,7 +9329,7 @@ NK_API void nk_input_key ( struct nk_context * , enum nk_keys , nk_bool down )
 **Форма вызова [`nk_input_key`](../ui.lm2#L4583):**
 
 ```lm2
-ui\nuklear\nk_input_key(input_arg1 input_arg2 input_down)
+ui.nuklear\nk_input_key(input_arg1 input_arg2 input_down)
 ```
 
 <details>
@@ -9341,7 +9341,7 @@ void nk_input_key(struct nk_context*, enum nk_keys key, nk_bool down);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18337) · [Адаптер LMX: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572)
+**Реализация в заголовке:** [nuklear.h:18337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18337) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572)
 
 Источник: [nuklear.h:862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-862) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572) · [nuklear.h:874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-874) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572) · [nuklear.h:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-871) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572) · [nuklear.h:18337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18337) · [LMX adapter: ui.lm2:4572](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4572)
 
@@ -9370,7 +9370,7 @@ NK_API void nk_input_motion ( struct nk_context * , int x , int y )
 **Форма вызова [`nk_input_motion`](../ui.lm2#L5298):**
 
 ```lm2
-ui\nuklear\nk_input_motion(input_arg1 input_x input_y)
+ui.nuklear\nk_input_motion(input_arg1 input_x input_y)
 ```
 
 <details>
@@ -9382,7 +9382,7 @@ void nk_input_motion(struct nk_context *ctx, int x, int y);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18325) · [Адаптер LMX: ui.lm2:5290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5290)
+**Реализация в заголовке:** [nuklear.h:18325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18325) · [LMX adapter: ui.lm2:5290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5290)
 
 Источник: [nuklear.h:848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-848) · [LMX adapter: ui.lm2:5290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5290) · [nuklear.h:860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-860) · [LMX adapter: ui.lm2:5290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5290) · [nuklear.h:856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-856) · [LMX adapter: ui.lm2:5290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5290)
 
@@ -9431,10 +9431,10 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 **Форма вызова [`nk_input_mouse_clicked`](../ui.lm2#L1973):**
 
 ```lm2
-ui\nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_input_mouse_clicked(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18640) · [Адаптер LMX: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
+**Реализация в заголовке:** [nuklear.h:18640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18640) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
 Источник: [nuklear.h:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4974) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [node_editor.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-197) · [nuklear.h:4955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4955) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:4974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4974) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:18640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18640) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1939](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1939)
 
@@ -9462,7 +9462,7 @@ NK_API void nk_input_scroll ( struct nk_context * , struct nk_vec2 val )
 **Форма вызова [`nk_input_scroll`](../ui.lm2#L6498):**
 
 ```lm2
-ui\nuklear\nk_input_scroll(input_arg1 input_val)
+ui.nuklear\nk_input_scroll(input_arg1 input_val)
 ```
 
 <a id="worked-capi_a5ea3929d14bdd72"></a>
@@ -9472,7 +9472,7 @@ ui\nuklear\nk_input_scroll(input_arg1 input_val)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_input_scroll(inputStructNkContext1 val)
+    ui.nuklear\nk_input_scroll(inputStructNkContext1 val)
     calls += 1
 ```
 
@@ -9489,7 +9489,7 @@ void nk_input_scroll(struct nk_context *ctx, struct nk_vec2 val);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379) · [Адаптер LMX: ui.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
+**Реализация в заголовке:** [nuklear.h:18379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18379) · [LMX adapter: ui.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
 
 Источник: [nuklear.h:892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-892) · [LMX adapter: ui.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491) · [nuklear.h:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-906) · [LMX adapter: ui.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491) · [nuklear.h:903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-903) · [LMX adapter: ui.lm2:6491](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6491)
 
@@ -9517,7 +9517,7 @@ NK_API void nk_input_unicode ( struct nk_context * , nk_rune )
 **Форма вызова [`nk_input_unicode`](../ui.lm2#L5544):**
 
 ```lm2
-ui\nuklear\nk_input_unicode(input_arg1 input_arg2)
+ui.nuklear\nk_input_unicode(input_arg1 input_arg2)
 ```
 
 <details>
@@ -9531,7 +9531,7 @@ void nk_input_unicode(struct nk_context*, nk_rune rune);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:18414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18414) · [Адаптер LMX: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536)
+**Реализация в заголовке:** [nuklear.h:18414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18414) · [LMX adapter: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536)
 
 Источник: [nuklear.h:941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-941) · [LMX adapter: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536) · [nuklear.h:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-955) · [LMX adapter: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536) · [nuklear.h:18414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18414) · [LMX adapter: ui.lm2:5536](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5536)
 
@@ -9569,10 +9569,10 @@ parameter | Описание
 **Форма вызова [`nk_item_is_any_active`](../ui.lm2#L7666):**
 
 ```lm2
-ui\nuklear\nk_item_is_any_active(input_ctx)
+ui.nuklear\nk_item_is_any_active(input_ctx)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21250) · [Адаптер LMX: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
+**Реализация в заголовке:** [nuklear.h:21250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21250) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
 Источник: [nuklear.h:1972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1972) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655) · [nuklear.h:1988](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1988) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
@@ -9625,10 +9625,10 @@ nk_label(ctx, "Property neg:", NK_TEXT_LEFT);
 **Форма вызова [`nk_knob_float`](../ui.lm2#L5273):**
 
 ```lm2
-ui\nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+ui.nuklear\nk_knob_float(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26852) · [Адаптер LMX: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5256)
+**Реализация в заголовке:** [nuklear.h:26852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26852) · [LMX adapter: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5256)
 
 Источник: [nuklear.h:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3488) · [LMX adapter: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5256) · [overview.c:308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-308) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5256) · [nuklear.h:3488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3488) · [LMX adapter: ui.lm2:5256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5256)
 
@@ -9681,10 +9681,10 @@ nk_label(ctx, "Property int:", NK_TEXT_LEFT);
 **Форма вызова [`nk_knob_int`](../ui.lm2#L5354):**
 
 ```lm2
-ui\nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
+ui.nuklear\nk_knob_int(input_arg1 input_min input_val input_max input_step input_zero_direction input_dead_zone_degrees)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26888) · [Адаптер LMX: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5337)
+**Реализация в заголовке:** [nuklear.h:26888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26888) · [LMX adapter: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5337)
 
 Источник: [nuklear.h:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3489) · [LMX adapter: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5337) · [overview.c:306](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-306) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5337) · [nuklear.h:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3489) · [LMX adapter: ui.lm2:5337](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5337)
 
@@ -9731,10 +9731,10 @@ NK_API void nk_label ( struct nk_context * , const char * , nk_flags align )
 **Форма вызова [`nk_label`](../ui.lm2#L3839):**
 
 ```lm2
-ui\nuklear\nk_label(input_arg1 input_arg2 input_align)
+ui.nuklear\nk_label(input_arg1 input_arg2 input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24333) · [Адаптер LMX: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3830)
+**Реализация в заголовке:** [nuklear.h:24333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24333) · [LMX adapter: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3830)
 
 Источник: [nuklear.h:3360](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3360) · [LMX adapter: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3830) · [overview.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-128) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3830) · [nuklear.h:24333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24333) · [LMX adapter: ui.lm2:3830](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3830)
 
@@ -9782,10 +9782,10 @@ nk_label_wrap(ctx, "This is another long text to show dynamic window changes on 
 **Форма вызова [`nk_label_colored`](../ui.lm2#L3995):**
 
 ```lm2
-ui\nuklear\nk_label_colored(input_arg1 input_arg2 input_align input_arg4)
+ui.nuklear\nk_label_colored(input_arg1 input_arg2 input_align input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24338) · [Адаптер LMX: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984)
+**Реализация в заголовке:** [nuklear.h:24338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24338) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984)
 
 Источник: [nuklear.h:3361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3361) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984) · [overview.c:183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-183) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984) · [nuklear.h:24338](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24338) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:3984](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3984)
 
@@ -9812,10 +9812,10 @@ NK_API void nk_label_colored_wrap ( struct nk_context * , const char * , struct 
 **Форма вызова [`nk_label_colored_wrap`](../ui.lm2#L4182):**
 
 ```lm2
-ui\nuklear\nk_label_colored_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_label_colored_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24349) · [Адаптер LMX: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173)
+**Реализация в заголовке:** [nuklear.h:24349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24349) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173)
 
 Источник: [nuklear.h:3363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3363) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173) · [nuklear.h:24349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24349) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4173](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4173)
 
@@ -9861,10 +9861,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 **Форма вызова [`nk_label_wrap`](../ui.lm2#L2802):**
 
 ```lm2
-ui\nuklear\nk_label_wrap(input_arg1 input_arg2)
+ui.nuklear\nk_label_wrap(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24344) · [Адаптер LMX: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
+**Реализация в заголовке:** [nuklear.h:24344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24344) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
 
 Источник: [nuklear.h:3362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3362) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795) · [overview.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-188) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795) · [nuklear.h:24344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24344) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
 
@@ -10028,10 +10028,10 @@ NK_API void nk_labelfv ( struct nk_context * , nk_flags , NK_PRINTF_FORMAT_STRIN
 **Форма вызова [`nk_labelfv`](../ui.lm2#L5425):**
 
 ```lm2
-ui\nuklear\nk_labelfv(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_labelfv(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24262) · [Адаптер LMX: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5414)
+**Реализация в заголовке:** [nuklear.h:24262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24262) · [LMX adapter: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5414)
 
 Источник: [nuklear.h:3371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3371) · [LMX adapter: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5414) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5414) · [nuklear.h:24262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24262) · [LMX adapter: ui.lm2:5414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5414)
 
@@ -10060,10 +10060,10 @@ NK_API void nk_labelfv_colored ( struct nk_context * , nk_flags , struct nk_colo
 **Форма вызова [`nk_labelfv_colored`](../ui.lm2#L5501):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_labelfv_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24244) · [Адаптер LMX: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488)
+**Реализация в заголовке:** [nuklear.h:24244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24244) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488)
 
 Источник: [nuklear.h:3372](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3372) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488) · [nuklear.h:24244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24244) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:5488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5488)
 
@@ -10091,10 +10091,10 @@ NK_API void nk_labelfv_colored_wrap ( struct nk_context * , struct nk_color , NK
 **Форма вызова [`nk_labelfv_colored_wrap`](../ui.lm2#L6177):**
 
 ```lm2
-ui\nuklear\nk_labelfv_colored_wrap(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_labelfv_colored_wrap(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24253) · [Адаптер LMX: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166)
+**Реализация в заголовке:** [nuklear.h:24253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24253) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166)
 
 Источник: [nuklear.h:3374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3374) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166) · [nuklear.h:24253](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24253) · [LMX adapter: ui.lm2:6166](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6166)
 
@@ -10121,10 +10121,10 @@ NK_API void nk_labelfv_wrap ( struct nk_context * , NK_PRINTF_FORMAT_STRING cons
 **Форма вызова [`nk_labelfv_wrap`](../ui.lm2#L5599):**
 
 ```lm2
-ui\nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_labelfv_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24270) · [Адаптер LMX: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
+**Реализация в заголовке:** [nuklear.h:24270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24270) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
 
 Источник: [nuklear.h:3373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3373) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590) · [nuklear.h:24270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24270) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
 
@@ -10154,7 +10154,7 @@ NK_API float nk_layout_ratio_from_pixel ( const struct nk_context * ctx , float 
 **Форма вызова [`nk_layout_ratio_from_pixel`](../ui.lm2#L1678):**
 
 ```lm2
-ui\nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
+ui.nuklear\nk_layout_ratio_from_pixel(input_ctx input_pixel_width)
 ```
 
 <details>
@@ -10166,7 +10166,7 @@ float nk_layout_ratio_from_pixel(struct nk_context*, float pixel_width);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385) · [Адаптер LMX: ui.lm2:1668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
+**Реализация в заголовке:** [nuklear.h:22385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22385) · [LMX adapter: ui.lm2:1668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
 
 Источник: [nuklear.h:2490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2490) · [LMX adapter: ui.lm2:1668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668) · [nuklear.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2503) · [LMX adapter: ui.lm2:1668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668) · [nuklear.h:2503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2503) · [LMX adapter: ui.lm2:1668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1668)
 
@@ -10193,10 +10193,10 @@ NK_API void nk_layout_reset_min_row_height ( struct nk_context * )
 **Форма вызова [`nk_layout_reset_min_row_height`](../ui.lm2#L8037):**
 
 ```lm2
-ui\nuklear\nk_layout_reset_min_row_height(input_arg1)
+ui.nuklear\nk_layout_reset_min_row_height(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22274) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22274](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22274) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2466) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2474) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -10247,7 +10247,7 @@ nk_progress(ctx, &prog_value, 100, NK_MODIFIABLE);
 **Форма вызова [`nk_layout_row`](../ui.lm2#L4638):**
 
 ```lm2
-ui\nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
+ui.nuklear\nk_layout_row(input_arg1 input_arg2 input_height input_cols input_ratio)
 ```
 
 <details>
@@ -10259,7 +10259,7 @@ void nk_layout_row(struct nk_context*, enum nk_layout_format, float height, int 
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477) · [Адаптер LMX: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
+**Реализация в заголовке:** [nuklear.h:22477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
 
 Источник: [nuklear.h:2578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2578) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:2591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2591) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [overview.c:295](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-295) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:2587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2587) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:22477](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22477) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623) · [nuklear.h:2591](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2591) · [LMX adapter: ui.lm2:4623](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4623)
 
@@ -10309,7 +10309,7 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 **Форма вызова [`nk_layout_row_begin`](../ui.lm2#L4618):**
 
 ```lm2
-ui\nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
+ui.nuklear\nk_layout_row_begin(input_ctx input_fmt input_row_height input_cols)
 ```
 
 <details>
@@ -10321,7 +10321,7 @@ void nk_layout_row_begin(struct nk_context *ctx, enum nk_layout_format fmt, floa
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405) · [Адаптер LMX: ui.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
+**Реализация в заголовке:** [nuklear.h:22405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22405) · [LMX adapter: ui.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
 
 Источник: [nuklear.h:2538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2538) · [LMX adapter: ui.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606) · [nuklear.h:2551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2551) · [LMX adapter: ui.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606) · [overview.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-44) · [nuklear.h:2551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2551) · [LMX adapter: ui.lm2:4606](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4606)
 
@@ -10370,7 +10370,7 @@ for (i = 0; i < 16; ++i) {
 **Форма вызова [`nk_layout_row_dynamic`](../ui.lm2#L5216):**
 
 ```lm2
-ui\nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
+ui.nuklear\nk_layout_row_dynamic(input_ctx input_height input_cols)
 ```
 
 <details>
@@ -10382,7 +10382,7 @@ void nk_layout_row_dynamic(struct nk_context *ctx, float height, int cols);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395) · [Адаптер LMX: ui.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
+**Реализация в заголовке:** [nuklear.h:22395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22395) · [LMX adapter: ui.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
 
 Источник: [nuklear.h:2505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2505) · [LMX adapter: ui.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205) · [nuklear.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2519) · [LMX adapter: ui.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205) · [calculator.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-17) · [nuklear.h:2519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2519) · [LMX adapter: ui.lm2:5205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5205)
 
@@ -10429,7 +10429,7 @@ int c4 = (int)((float)c / 4);
 **Форма вызова [`nk_layout_row_end`](../ui.lm2#L8044):**
 
 ```lm2
-ui\nuklear\nk_layout_row_end(input_arg1)
+ui.nuklear\nk_layout_row_end(input_arg1)
 ```
 
 <details>
@@ -10441,7 +10441,7 @@ void nk_layout_row_end(struct nk_context*);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22457) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2566) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2576](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2576) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-590) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -10489,7 +10489,7 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 **Форма вызова [`nk_layout_row_push`](../ui.lm2#L5128):**
 
 ```lm2
-ui\nuklear\nk_layout_row_push(input_arg1 input_value)
+ui.nuklear\nk_layout_row_push(input_arg1 input_value)
 ```
 
 <details>
@@ -10501,7 +10501,7 @@ void nk_layout_row_push(struct nk_context*, float value);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431) · [Адаптер LMX: ui.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
+**Реализация в заголовке:** [nuklear.h:22431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22431) · [LMX adapter: ui.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
 
 Источник: [nuklear.h:2553](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2553) · [LMX adapter: ui.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119) · [nuklear.h:2564](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2564) · [LMX adapter: ui.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119) · [overview.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-45) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5119](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5119)
 
@@ -10551,7 +10551,7 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 **Форма вызова [`nk_layout_row_static`](../ui.lm2#L5233):**
 
 ```lm2
-ui\nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
+ui.nuklear\nk_layout_row_static(input_ctx input_height input_item_width input_cols)
 ```
 
 <details>
@@ -10563,7 +10563,7 @@ void nk_layout_row_static(struct nk_context *ctx, float height, int item_width, 
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400) · [Адаптер LMX: ui.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
+**Реализация в заголовке:** [nuklear.h:22400](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22400) · [LMX adapter: ui.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
 
 Источник: [nuklear.h:2521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2521) · [LMX adapter: ui.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221) · [nuklear.h:2536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2536) · [LMX adapter: ui.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221) · [overview.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-187) · [nuklear.h:2536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2536) · [LMX adapter: ui.lm2:5221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5221)
 
@@ -10611,7 +10611,7 @@ nk_button_label(ctx, "button");
 **Форма вызова [`nk_layout_row_template_begin`](../ui.lm2#L5115):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
+ui.nuklear\nk_layout_row_template_begin(input_arg1 input_row_height)
 ```
 
 <details>
@@ -10622,7 +10622,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516) · [Адаптер LMX: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
+**Реализация в заголовке:** [nuklear.h:22516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22516) · [LMX adapter: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
 
 Источник: [nuklear.h:2593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2593) · [LMX adapter: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106) · [nuklear.h:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2605) · [LMX adapter: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106) · [overview.c:1049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1049) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106) · [nuklear.h:2605](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2605) · [LMX adapter: ui.lm2:5106](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5106)
 
@@ -10669,7 +10669,7 @@ NK_API void nk_layout_row_template_end ( struct nk_context * )
 **Форма вызова [`nk_layout_row_template_end`](../ui.lm2#L8052):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_end(input_arg1)
+ui.nuklear\nk_layout_row_template_end(input_arg1)
 ```
 
 <details>
@@ -10680,7 +10680,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22603) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2649](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2649) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2660) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1053) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -10727,7 +10727,7 @@ nk_button_label(ctx, "button");
 **Форма вызова [`nk_layout_row_template_push_dynamic`](../ui.lm2#L8060):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_dynamic(input_arg1)
+ui.nuklear\nk_layout_row_template_push_dynamic(input_arg1)
 ```
 
 <details>
@@ -10738,7 +10738,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22543](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22543) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2607) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2619](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2619) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:1050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1050) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -10786,7 +10786,7 @@ NK_API void nk_layout_row_template_push_static ( struct nk_context * , float wid
 **Форма вызова [`nk_layout_row_template_push_static`](../ui.lm2#L5153):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
+ui.nuklear\nk_layout_row_template_push_static(input_arg1 input_width)
 ```
 
 <details>
@@ -10797,7 +10797,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583) · [Адаптер LMX: ui.lm2:5144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
+**Реализация в заголовке:** [nuklear.h:22583](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22583) · [LMX adapter: ui.lm2:5144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
 
 Источник: [nuklear.h:2635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2635) · [LMX adapter: ui.lm2:5144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144) · [nuklear.h:2647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2647) · [LMX adapter: ui.lm2:5144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144) · [overview.c:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1052) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5144](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5144)
 
@@ -10845,7 +10845,7 @@ nk_tree_pop(ctx);
 **Форма вызова [`nk_layout_row_template_push_variable`](../ui.lm2#L5102):**
 
 ```lm2
-ui\nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
+ui.nuklear\nk_layout_row_template_push_variable(input_arg1 input_min_width)
 ```
 
 <details>
@@ -10856,7 +10856,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563) · [Адаптер LMX: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
+**Реализация в заголовке:** [nuklear.h:22563](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22563) · [LMX adapter: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
 
 Источник: [nuklear.h:2621](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2621) · [LMX adapter: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093) · [nuklear.h:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2633) · [LMX adapter: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093) · [overview.c:1051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1051) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093) · [nuklear.h:2633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2633) · [LMX adapter: ui.lm2:5093](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5093)
 
@@ -10884,7 +10884,7 @@ NK_API void nk_layout_set_min_row_height ( struct nk_context * , float height )
 **Форма вызова [`nk_layout_set_min_row_height`](../ui.lm2#L5089):**
 
 ```lm2
-ui\nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
+ui.nuklear\nk_layout_set_min_row_height(input_arg1 input_height)
 ```
 
 <details>
@@ -10898,7 +10898,7 @@ void nk_layout_set_min_row_height(struct nk_context*, float height);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258) · [Адаптер LMX: ui.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
+**Реализация в заголовке:** [nuklear.h:22258](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22258) · [LMX adapter: ui.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
 
 Источник: [nuklear.h:2452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2452) · [LMX adapter: ui.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081) · [nuklear.h:2464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2464) · [LMX adapter: ui.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5081)
 
@@ -10948,7 +10948,7 @@ NK_API void nk_layout_space_begin ( struct nk_context * , enum nk_layout_format 
 **Форма вызова [`nk_layout_space_begin`](../ui.lm2#L4602):**
 
 ```lm2
-ui\nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
+ui.nuklear\nk_layout_space_begin(input_arg1 input_arg2 input_height input_widget_count)
 ```
 
 <details>
@@ -10959,7 +10959,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654) · [Адаптер LMX: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
+**Реализация в заголовке:** [nuklear.h:22654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
 
 Источник: [nuklear.h:2662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2662) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:2676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2676) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [node_editor.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-168) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2672) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:22654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22654) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588) · [nuklear.h:2676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2676) · [LMX adapter: ui.lm2:4588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4588)
 
@@ -11008,7 +11008,7 @@ nk_layout_space_begin(ctx, NK_STATIC, total_space.h, nodedit->node_count);
 **Форма вызова [`nk_layout_space_bounds`](../ui.lm2#L7727):**
 
 ```lm2
-ui\nuklear\nk_layout_space_bounds(input_ctx)
+ui.nuklear\nk_layout_space_bounds(input_ctx)
 ```
 
 <details>
@@ -11019,7 +11019,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714) · [Адаптер LMX: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+**Реализация в заголовке:** [nuklear.h:22714](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22714) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
 Источник: [nuklear.h:2705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2705) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2718) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [node_editor.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-171)
 
@@ -11066,7 +11066,7 @@ if (nk_input_is_mouse_hovering_rect(in, nk_window_get_bounds(ctx)) &&
 **Форма вызова [`nk_layout_space_end`](../ui.lm2#L8067):**
 
 ```lm2
-ui\nuklear\nk_layout_space_end(input_arg1)
+ui.nuklear\nk_layout_space_end(input_arg1)
 ```
 
 <details>
@@ -11077,7 +11077,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22679](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22679) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:2692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2692) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:2703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2703) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [node_editor.c:331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-331) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -11125,7 +11125,7 @@ while (it) {
 **Форма вызова [`nk_layout_space_push`](../ui.lm2#L6486):**
 
 ```lm2
-ui\nuklear\nk_layout_space_push(input_arg1 input_bounds)
+ui.nuklear\nk_layout_space_push(input_arg1 input_bounds)
 ```
 
 <details>
@@ -11136,7 +11136,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698) · [Адаптер LMX: ui.lm2:6477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
+**Реализация в заголовке:** [nuklear.h:22698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22698) · [LMX adapter: ui.lm2:6477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
 
 Источник: [nuklear.h:2678](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2678) · [LMX adapter: ui.lm2:6477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477) · [nuklear.h:2690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2690) · [LMX adapter: ui.lm2:6477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477) · [node_editor.c:188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-188) · [nuklear.h:2687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2687) · [LMX adapter: ui.lm2:6477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6477)
 
@@ -11186,7 +11186,7 @@ NK_API struct nk_rect nk_layout_space_rect_to_local ( const struct nk_context * 
 **Форма вызова [`nk_layout_space_rect_to_local`](../ui.lm2#L1748):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
+ui.nuklear\nk_layout_space_rect_to_local(input_ctx input_bounds)
 ```
 
 <details>
@@ -11197,7 +11197,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22800) · [Адаптер LMX: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737)
+**Реализация в заголовке:** [nuklear.h:22800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22800) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737)
 
 Источник: [nuklear.h:2768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2768) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737) · [nuklear.h:2782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2782) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737) · [node_editor.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-219)
 
@@ -11247,7 +11247,7 @@ nk_layout_row_dynamic(ctx, 25, 1);
 **Форма вызова [`nk_layout_space_rect_to_screen`](../ui.lm2#L1758):**
 
 ```lm2
-ui\nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
+ui.nuklear\nk_layout_space_rect_to_screen(input_ctx input_bounds)
 ```
 
 <details>
@@ -11258,7 +11258,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22784) · [Адаптер LMX: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737)
+**Реализация в заголовке:** [nuklear.h:22784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22784) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737)
 
 Источник: [nuklear.h:2752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2752) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737) · [nuklear.h:2766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2766) · [LMX adapter: ui.lm2:1737](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1737) · [node_editor.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-199)
 
@@ -11288,7 +11288,7 @@ NK_API struct nk_vec2 nk_layout_space_to_local ( const struct nk_context * ctx ,
 **Форма вызова [`nk_layout_space_to_local`](../ui.lm2#L1817):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_local(input_ctx input_vec)
+ui.nuklear\nk_layout_space_to_local(input_ctx input_vec)
 ```
 
 <details>
@@ -11299,7 +11299,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768) · [Адаптер LMX: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [nuklear.h:22768](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22768) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
 Источник: [nuklear.h:2736](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2736) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2750) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
@@ -11349,7 +11349,7 @@ l1.x -= nodedit->scrolling.x;
 **Форма вызова [`nk_layout_space_to_screen`](../ui.lm2#L1827):**
 
 ```lm2
-ui\nuklear\nk_layout_space_to_screen(input_ctx input_vec)
+ui.nuklear\nk_layout_space_to_screen(input_ctx input_vec)
 ```
 
 <details>
@@ -11360,7 +11360,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752) · [Адаптер LMX: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
+**Реализация в заголовке:** [nuklear.h:22752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22752) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806)
 
 Источник: [nuklear.h:2720](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2720) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [nuklear.h:2734](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2734) · [LMX adapter: ui.lm2:1806](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1806) · [node_editor.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-285)
 
@@ -11389,7 +11389,7 @@ NK_API struct nk_rect nk_layout_widget_bounds ( const struct nk_context * ctx )
 **Форма вызова [`nk_layout_widget_bounds`](../ui.lm2#L7735):**
 
 ```lm2
-ui\nuklear\nk_layout_widget_bounds(input_ctx)
+ui.nuklear\nk_layout_widget_bounds(input_ctx)
 ```
 
 <details>
@@ -11401,7 +11401,7 @@ struct nk_rect nk_layout_widget_bounds(struct nk_context*);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:22733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733) · [Адаптер LMX: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+**Реализация в заголовке:** [nuklear.h:22733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22733) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
 Источник: [nuklear.h:2476](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2476) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:2488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2488) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
@@ -11450,10 +11450,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 **Форма вызова [`nk_link_label`](../ui.lm2#L3875):**
 
 ```lm2
-ui\nuklear\nk_link_label(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label(input_arg1 input_title input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24544) · [Адаптер LMX: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
+**Реализация в заголовке:** [nuklear.h:24544](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24544) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
 Источник: [nuklear.h:3389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3389) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865) · [overview.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-197) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
@@ -11503,10 +11503,10 @@ nk_widget_disable_begin(ctx);
 **Форма вызова [`nk_link_label_colored`](../ui.lm2#L4011):**
 
 ```lm2
-ui\nuklear\nk_link_label_colored(input_arg1 input_title input_align input_arg4)
+ui.nuklear\nk_link_label_colored(input_arg1 input_title input_align input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24603) · [Адаптер LMX: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3999)
+**Реализация в заголовке:** [nuklear.h:24603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24603) · [LMX adapter: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3999)
 
 Источник: [nuklear.h:3399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3399) · [LMX adapter: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3999) · [overview.c:203](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-203) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3999) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:3999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3999)
 
@@ -11555,10 +11555,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Link", NK_MINIMIZED))
 **Форма вызова [`nk_link_label_hover_underline`](../ui.lm2#L3883):**
 
 ```lm2
-ui\nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label_hover_underline(input_arg1 input_title input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24572) · [Адаптер LMX: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
+**Реализация в заголовке:** [nuklear.h:24572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24572) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
 Источник: [nuklear.h:3395](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3395) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865) · [overview.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-199) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
@@ -11607,10 +11607,10 @@ nk_link_label(ctx, "Right aligned link", NK_TEXT_RIGHT);
 **Форма вызова [`nk_link_label_no_underline`](../ui.lm2#L3891):**
 
 ```lm2
-ui\nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
+ui.nuklear\nk_link_label_no_underline(input_arg1 input_title input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24584) · [Адаптер LMX: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
+**Реализация в заголовке:** [nuklear.h:24584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24584) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
 Источник: [nuklear.h:3397](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3397) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865) · [overview.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-201) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3865)
 
@@ -11640,10 +11640,10 @@ NK_API nk_bool nk_link_label_styled ( struct nk_context * , const struct nk_styl
 **Форма вызова [`nk_link_label_styled`](../ui.lm2#L5877):**
 
 ```lm2
-ui\nuklear\nk_link_label_styled(input_arg1 input_arg2 input_title input_align)
+ui.nuklear\nk_link_label_styled(input_arg1 input_arg2 input_title input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24538) · [Адаптер LMX: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865)
+**Реализация в заголовке:** [nuklear.h:24538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24538) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865)
 
 Источник: [nuklear.h:3391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3391) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865) · [nuklear.h:3391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3391) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865) · [nuklear.h:24538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24538) · [LMX adapter: ui.lm2:5865](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5865)
 
@@ -11673,10 +11673,10 @@ NK_API nk_bool nk_link_label_underline ( struct nk_context * , const char * titl
 **Форма вызова [`nk_link_label_underline`](../ui.lm2#L3926):**
 
 ```lm2
-ui\nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
+ui.nuklear\nk_link_label_underline(input_arg1 input_title input_align input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24560) · [Адаптер LMX: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914)
+**Реализация в заголовке:** [nuklear.h:24560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24560) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914)
 
 Источник: [nuklear.h:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3393) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914) · [nuklear.h:3393](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3393) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914) · [nuklear.h:24560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24560) · [LMX adapter: ui.lm2:3914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3914)
 
@@ -11706,10 +11706,10 @@ NK_API nk_bool nk_link_text ( struct nk_context * , const char * title , int len
 **Форма вызова [`nk_link_text`](../ui.lm2#L3406):**
 
 ```lm2
-ui\nuklear\nk_link_text(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text(input_arg1 input_title input_len input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24531) · [Адаптер LMX: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
+**Реализация в заголовке:** [nuklear.h:24531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24531) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
 Источник: [nuklear.h:3388](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3388) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
@@ -11740,10 +11740,10 @@ NK_API nk_bool nk_link_text_colored ( struct nk_context * , const char * title ,
 **Форма вызова [`nk_link_text_colored`](../ui.lm2#L3538):**
 
 ```lm2
-ui\nuklear\nk_link_text_colored(input_arg1 input_title input_len input_align input_arg5)
+ui.nuklear\nk_link_text_colored(input_arg1 input_title input_len input_align input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24590) · [Адаптер LMX: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3524)
+**Реализация в заголовке:** [nuklear.h:24590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24590) · [LMX adapter: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3524)
 
 Источник: [nuklear.h:3398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3398) · [LMX adapter: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3524) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3524) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:3524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3524)
 
@@ -11773,10 +11773,10 @@ NK_API nk_bool nk_link_text_hover_underline ( struct nk_context * , const char *
 **Форма вызова [`nk_link_text_hover_underline`](../ui.lm2#L3415):**
 
 ```lm2
-ui\nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text_hover_underline(input_arg1 input_title input_len input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24566) · [Адаптер LMX: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
+**Реализация в заголовке:** [nuklear.h:24566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24566) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
 Источник: [nuklear.h:3394](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3394) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
@@ -11806,7 +11806,7 @@ NK_API nk_bool nk_link_text_no_underline ( struct nk_context * , const char * ti
 **Форма вызова [`nk_link_text_no_underline`](../ui.lm2#L3424):**
 
 ```lm2
-ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
+ui.nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_align)
 ```
 
 <a id="worked-capi_7c1a3190459d4c0a"></a>
@@ -11816,14 +11816,14 @@ ui\nuklear\nk_link_text_no_underline(input_arg1 input_title input_len input_alig
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_link_text_no_underline(inputStructNkContext1 title len align)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:24578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24578) · [Адаптер LMX: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
+**Реализация в заголовке:** [nuklear.h:24578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24578) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
 Источник: [nuklear.h:3396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3396) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3394](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3394)
 
@@ -11854,10 +11854,10 @@ NK_API nk_bool nk_link_text_styled ( struct nk_context * , const struct nk_style
 **Форма вызова [`nk_link_text_styled`](../ui.lm2#L5860):**
 
 ```lm2
-ui\nuklear\nk_link_text_styled(input_arg1 input_arg2 input_title input_len input_align)
+ui.nuklear\nk_link_text_styled(input_arg1 input_arg2 input_title input_len input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24505) · [Адаптер LMX: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846)
+**Реализация в заголовке:** [nuklear.h:24505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24505) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846)
 
 Источник: [nuklear.h:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3390) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846) · [nuklear.h:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3390) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846) · [nuklear.h:24505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24505) · [LMX adapter: ui.lm2:5846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5846)
 
@@ -11888,10 +11888,10 @@ NK_API nk_bool nk_link_text_underline ( struct nk_context * , const char * title
 **Форма вызова [`nk_link_text_underline`](../ui.lm2#L3443):**
 
 ```lm2
-ui\nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
+ui.nuklear\nk_link_text_underline(input_arg1 input_title input_len input_align input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24549) · [Адаптер LMX: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429)
+**Реализация в заголовке:** [nuklear.h:24549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24549) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429)
 
 Источник: [nuklear.h:3392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3392) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429) · [nuklear.h:3392](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3392) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429) · [nuklear.h:24549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24549) · [LMX adapter: ui.lm2:3429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3429)
 
@@ -11923,10 +11923,10 @@ NK_API nk_bool nk_list_view_begin ( struct nk_context * , struct nk_list_view * 
 **Форма вызова [`nk_list_view_begin`](../ui.lm2#L6082):**
 
 ```lm2
-ui\nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
+ui.nuklear\nk_list_view_begin(input_arg1 input_out input_id input_arg4 input_row_height input_row_count)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23631) · [Адаптер LMX: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067)
+**Реализация в заголовке:** [nuklear.h:23631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23631) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067)
 
 Источник: [nuklear.h:3302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3302) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067) · [nuklear.h:3302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3302) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067) · [nuklear.h:23631](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23631) · [LMX adapter: ui.lm2:6067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6067)
 
@@ -11951,10 +11951,10 @@ NK_API void nk_list_view_end ( struct nk_list_view * )
 **Форма вызова [`nk_list_view_end`](../ui.lm2#L8233):**
 
 ```lm2
-ui\nuklear\nk_list_view_end(input_arg1)
+ui.nuklear\nk_list_view_end(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23689) · [Адаптер LMX: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229)
+**Реализация в заголовке:** [nuklear.h:23689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23689) · [LMX adapter: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229)
 
 Источник: [nuklear.h:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3303) · [LMX adapter: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229) · [nuklear.h:3303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3303) · [LMX adapter: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229) · [nuklear.h:23689](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23689) · [LMX adapter: ui.lm2:8229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8229)
 
@@ -11984,10 +11984,10 @@ NK_API nk_bool nk_menu_begin_image ( struct nk_context * , const char * , struct
 **Форма вызова [`nk_menu_begin_image`](../ui.lm2#L4229):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
+ui.nuklear\nk_menu_begin_image(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22093) · [Адаптер LMX: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216)
+**Реализация в заголовке:** [nuklear.h:22093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22093) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216)
 
 Источник: [nuklear.h:3862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3862) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216) · [nuklear.h:3862](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3862) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216) · [nuklear.h:22093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22093) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:4216](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4216)
 
@@ -12018,10 +12018,10 @@ NK_API nk_bool nk_menu_begin_image_label ( struct nk_context * , const char * , 
 **Форма вызова [`nk_menu_begin_image_label`](../ui.lm2#L4031):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+ui.nuklear\nk_menu_begin_image_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22169) · [Адаптер LMX: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016)
+**Реализация в заголовке:** [nuklear.h:22169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22169) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016)
 
 Источник: [nuklear.h:3864](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3864) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016) · [nuklear.h:22169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22169) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:4016](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4016)
 
@@ -12053,10 +12053,10 @@ NK_API nk_bool nk_menu_begin_image_text ( struct nk_context * , const char * , i
 **Форма вызова [`nk_menu_begin_image_text`](../ui.lm2#L3560):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+ui.nuklear\nk_menu_begin_image_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22143) · [Адаптер LMX: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543)
+**Реализация в заголовке:** [nuklear.h:22143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22143) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543)
 
 Источник: [nuklear.h:3863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3863) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543) · [nuklear.h:22143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22143) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:3543](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3543)
 
@@ -12106,10 +12106,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 **Форма вызова [`nk_menu_begin_label`](../ui.lm2#L4048):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_label(input_arg1 input_arg2 input_align input_size)
+ui.nuklear\nk_menu_begin_label(input_arg1 input_arg2 input_align input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22087) · [Адаптер LMX: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4036)
+**Реализация в заголовке:** [nuklear.h:22087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22087) · [LMX adapter: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4036)
 
 Источник: [nuklear.h:3861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3861) · [LMX adapter: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4036) · [overview.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-46) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4036) · [nuklear.h:22087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22087) · [LMX adapter: ui.lm2:4036](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4036)
 
@@ -12139,10 +12139,10 @@ NK_API nk_bool nk_menu_begin_symbol ( struct nk_context * , const char * , enum 
 **Форма вызова [`nk_menu_begin_symbol`](../ui.lm2#L3051):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
+ui.nuklear\nk_menu_begin_symbol(input_arg1 input_arg2 input_arg3 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22118) · [Адаптер LMX: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039)
+**Реализация в заголовке:** [nuklear.h:22118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22118) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039)
 
 Источник: [nuklear.h:3865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3865) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039) · [nuklear.h:3865](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3865) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039) · [nuklear.h:22118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22118) · [LMX adapter: ui.lm2:3039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3039)
 
@@ -12173,10 +12173,10 @@ NK_API nk_bool nk_menu_begin_symbol_label ( struct nk_context * , const char * ,
 **Форма вызова [`nk_menu_begin_symbol_label`](../ui.lm2#L3945):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
+ui.nuklear\nk_menu_begin_symbol_label(input_arg1 input_arg2 input_align input_arg4 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22201) · [Адаптер LMX: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931)
+**Реализация в заголовке:** [nuklear.h:22201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22201) · [LMX adapter: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931)
 
 Источник: [nuklear.h:3867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3867) · [LMX adapter: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931) · [nuklear.h:22201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22201) · [LMX adapter: ui.lm2:3931](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3931)
 
@@ -12208,10 +12208,10 @@ NK_API nk_bool nk_menu_begin_symbol_text ( struct nk_context * , const char * , 
 **Форма вызова [`nk_menu_begin_symbol_text`](../ui.lm2#L3464):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
+ui.nuklear\nk_menu_begin_symbol_text(input_arg1 input_arg2 input_arg3 input_align input_arg5 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22175) · [Адаптер LMX: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448)
+**Реализация в заголовке:** [nuklear.h:22175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22175) · [LMX adapter: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448)
 
 Источник: [nuklear.h:3866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3866) · [LMX adapter: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448) · [nuklear.h:22175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22175) · [LMX adapter: ui.lm2:3448](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3448)
 
@@ -12242,10 +12242,10 @@ NK_API nk_bool nk_menu_begin_text ( struct nk_context * , const char * title , i
 **Форма вызова [`nk_menu_begin_text`](../ui.lm2#L3579):**
 
 ```lm2
-ui\nuklear\nk_menu_begin_text(input_arg1 input_title input_title_len input_align input_size)
+ui.nuklear\nk_menu_begin_text(input_arg1 input_title input_title_len input_align input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22063) · [Адаптер LMX: ui.lm2:3565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3565)
+**Реализация в заголовке:** [nuklear.h:22063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22063) · [LMX adapter: ui.lm2:3565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3565)
 
 Источник: [nuklear.h:3860](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3860) · [LMX adapter: ui.lm2:3565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3565) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3565)
 
@@ -12270,10 +12270,10 @@ NK_API void nk_menu_close ( struct nk_context * )
 **Форма вызова [`nk_menu_close`](../ui.lm2#L8073):**
 
 ```lm2
-ui\nuklear\nk_menu_close(input_arg1)
+ui.nuklear\nk_menu_close(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22238) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22238) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3874](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3874) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -12318,7 +12318,7 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 **Форма вызова [`nk_menu_end`](../ui.lm2#L8079):**
 
 ```lm2
-ui\nuklear\nk_menu_end(input_arg1)
+ui.nuklear\nk_menu_end(input_arg1)
 ```
 
 <a id="worked-capi_3009e3ae6440a38c"></a>
@@ -12328,13 +12328,13 @@ ui\nuklear\nk_menu_end(input_arg1)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_menu_end(inputStructNkContext1)
+    ui.nuklear\nk_menu_end(inputStructNkContext1)
     calls += 1
 ```
 
 Переменную `calls` обнуляют до начала обработки. При пустой очереди счётчик не меняется.
 
-**Реализация в заголовке:** [nuklear.h:22243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22243) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:22243](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22243) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3875](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3875) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-59) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -12364,10 +12364,10 @@ NK_API nk_bool nk_menu_item_image_label ( struct nk_context * , struct nk_image 
 **Форма вызова [`nk_menu_item_image_label`](../ui.lm2#L6384):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_menu_item_image_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22217) · [Адаптер LMX: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
+**Реализация в заголовке:** [nuklear.h:22217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22217) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
 Источник: [nuklear.h:3870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3870) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:3870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3870) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351) · [nuklear.h:22217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22217) · [LMX adapter: ui.lm2:6351](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6351)
 
@@ -12398,10 +12398,10 @@ NK_API nk_bool nk_menu_item_image_text ( struct nk_context * , struct nk_image ,
 **Форма вызова [`nk_menu_item_image_text`](../ui.lm2#L6283):**
 
 ```lm2
-ui\nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
+ui.nuklear\nk_menu_item_image_text(input_arg1 input_arg2 input_arg3 input_len input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22223) · [Адаптер LMX: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
+**Реализация в заголовке:** [nuklear.h:22223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22223) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
 
 Источник: [nuklear.h:3871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3871) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:3871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3871) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257) · [nuklear.h:22223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22223) · [LMX adapter: ui.lm2:6257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6257)
 
@@ -12450,10 +12450,10 @@ NK_API nk_bool nk_menu_item_label ( struct nk_context * , const char * , nk_flag
 **Форма вызова [`nk_menu_item_label`](../ui.lm2#L3861):**
 
 ```lm2
-ui\nuklear\nk_menu_item_label(input_arg1 input_arg2 input_alignment)
+ui.nuklear\nk_menu_item_label(input_arg1 input_arg2 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22212) · [Адаптер LMX: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
+**Реализация в заголовке:** [nuklear.h:22212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22212) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
 
 Источник: [nuklear.h:3869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3869) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [overview.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-52) · [nuklear.h:3869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3869) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843) · [nuklear.h:22212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22212) · [LMX adapter: ui.lm2:3843](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3843)
 
@@ -12483,10 +12483,10 @@ NK_API nk_bool nk_menu_item_symbol_label ( struct nk_context * , enum nk_symbol_
 **Форма вызова [`nk_menu_item_symbol_label`](../ui.lm2#L4823):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
+ui.nuklear\nk_menu_item_symbol_label(input_arg1 input_arg2 input_arg3 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22233) · [Адаптер LMX: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
+**Реализация в заголовке:** [nuklear.h:22233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22233) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
 Источник: [nuklear.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3873) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:3873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3873) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793) · [nuklear.h:22233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22233) · [LMX adapter: ui.lm2:4793](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4793)
 
@@ -12517,10 +12517,10 @@ NK_API nk_bool nk_menu_item_symbol_text ( struct nk_context * , enum nk_symbol_t
 **Форма вызова [`nk_menu_item_symbol_text`](../ui.lm2#L4746):**
 
 ```lm2
-ui\nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
+ui.nuklear\nk_menu_item_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22228) · [Адаптер LMX: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
+**Реализация в заголовке:** [nuklear.h:22228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22228) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
 Источник: [nuklear.h:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3872) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:3872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3872) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702) · [nuklear.h:22228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22228) · [LMX adapter: ui.lm2:4702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4702)
 
@@ -12550,10 +12550,10 @@ NK_API nk_bool nk_menu_item_text ( struct nk_context * , const char * , int , nk
 **Форма вызова [`nk_menu_item_text`](../ui.lm2#L3359):**
 
 ```lm2
-ui\nuklear\nk_menu_item_text(input_arg1 input_arg2 input_arg3 input_align)
+ui.nuklear\nk_menu_item_text(input_arg1 input_arg2 input_arg3 input_align)
 ```
 
-**Реализация в заголовке:** [nuklear.h:22207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22207) · [Адаптер LMX: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
+**Реализация в заголовке:** [nuklear.h:22207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22207) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
 
 Источник: [nuklear.h:3868](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3868) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338) · [nuklear.h:22207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-22207) · [LMX adapter: ui.lm2:3338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3338)
 
@@ -12598,10 +12598,10 @@ if (nk_menu_begin_label(ctx, "MENU", NK_TEXT_LEFT, nk_vec2(120, 200)))
 **Форма вызова [`nk_menubar_begin`](../ui.lm2#L8085):**
 
 ```lm2
-ui\nuklear\nk_menubar_begin(input_arg1)
+ui.nuklear\nk_menubar_begin(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21960) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21960) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3858) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-41) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -12646,10 +12646,10 @@ if (show_app_about)
 **Форма вызова [`nk_menubar_end`](../ui.lm2#L8091):**
 
 ```lm2
-ui\nuklear\nk_menubar_end(input_arg1)
+ui.nuklear\nk_menubar_end(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21997) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21997](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21997) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3859](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3859) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-118) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -12678,10 +12678,10 @@ NK_API nk_hash nk_murmur_hash ( const void * key , int len , nk_hash seed )
 **Форма вызова [`nk_murmur_hash`](../ui.lm2#L1392):**
 
 ```lm2
-ui\nuklear\nk_murmur_hash(input_key input_len input_seed)
+ui.nuklear\nk_murmur_hash(input_key input_len input_seed)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7788) · [Адаптер LMX: ui.lm2:1383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1383)
+**Реализация в заголовке:** [nuklear.h:7788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7788) · [LMX adapter: ui.lm2:1383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1383)
 
 Источник: [nuklear.h:4047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4047) · [LMX adapter: ui.lm2:1383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1383) · [nuklear.h:4047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4047) · [LMX adapter: ui.lm2:1383](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1383)
 
@@ -12712,10 +12712,10 @@ NK_API struct nk_nine_slice nk_nine_slice_handle ( nk_handle , nk_ushort l , nk_
 **Форма вызова [`nk_nine_slice_handle`](../ui.lm2#L1457):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_handle(input_arg1 input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24803) · [Адаптер LMX: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447)
+**Реализация в заголовке:** [nuklear.h:24803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24803) · [LMX adapter: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447)
 
 Источник: [nuklear.h:4035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4035) · [LMX adapter: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447) · [nuklear.h:24803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24803) · [LMX adapter: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447) · [nuklear.h:4035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4035) · [LMX adapter: ui.lm2:1447](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1447)
 
@@ -12746,10 +12746,10 @@ NK_API struct nk_nine_slice nk_nine_slice_id ( int , nk_ushort l , nk_ushort t ,
 **Форма вызова [`nk_nine_slice_id`](../ui.lm2#L1407):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_id(input_arg1 input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24834) · [Адаптер LMX: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397)
+**Реализация в заголовке:** [nuklear.h:24834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24834) · [LMX adapter: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397)
 
 Источник: [nuklear.h:4037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4037) · [LMX adapter: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397) · [nuklear.h:4037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4037) · [LMX adapter: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397) · [nuklear.h:24834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24834) · [LMX adapter: ui.lm2:1397](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1397)
 
@@ -12776,7 +12776,7 @@ NK_API int nk_nine_slice_is_sub9slice ( const struct nk_nine_slice * img )
 **Форма вызова [`nk_nine_slice_is_sub9slice`](../ui.lm2#L7830):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
+ui.nuklear\nk_nine_slice_is_sub9slice(input_img)
 ```
 
 <a id="worked-capi_d1ccab77340b6ed6"></a>
@@ -12785,14 +12785,14 @@ ui\nuklear\nk_nine_slice_is_sub9slice(input_img)
 Сохраним ответ `nk_nine_slice_is_sub9slice` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := ui\nuklear\nk_nine_slice_is_sub9slice(img)
+int: matches := 0, flag := ui.nuklear\nk_nine_slice_is_sub9slice(img)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:24849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24849) · [Адаптер LMX: ui.lm2:7825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7825)
+**Реализация в заголовке:** [nuklear.h:24849](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24849) · [LMX adapter: ui.lm2:7825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7825)
 
 Источник: [nuklear.h:4038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4038) · [LMX adapter: ui.lm2:7825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7825) · [nuklear.h:4038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4038) · [LMX adapter: ui.lm2:7825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7825)
 
@@ -12823,10 +12823,10 @@ NK_API struct nk_nine_slice nk_nine_slice_ptr ( void * , nk_ushort l , nk_ushort
 **Форма вызова [`nk_nine_slice_ptr`](../ui.lm2#L1521):**
 
 ```lm2
-ui\nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
+ui.nuklear\nk_nine_slice_ptr(input_arg1 input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24818) · [Адаптер LMX: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511)
+**Реализация в заголовке:** [nuklear.h:24818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24818) · [LMX adapter: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511)
 
 Источник: [nuklear.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4036) · [LMX adapter: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511) · [nuklear.h:4036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4036) · [LMX adapter: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511) · [nuklear.h:24818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24818) · [LMX adapter: ui.lm2:1511](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1511)
 
@@ -12875,10 +12875,10 @@ option_right = nk_option_label_align(ctx, "optionC", option_right == C, NK_WIDGE
 **Форма вызова [`nk_option_label`](../ui.lm2#L3794):**
 
 ```lm2
-ui\nuklear\nk_option_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_option_label(input_arg1 input_arg2 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26032) · [Адаптер LMX: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
+**Реализация в заголовке:** [nuklear.h:26032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26032) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
 
 Источник: [nuklear.h:3450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3450) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776) · [overview.c:286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-286) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776) · [nuklear.h:26032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26032) · [LMX adapter: ui.lm2:3776](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3776)
 
@@ -12929,10 +12929,10 @@ nk_slider_int(ctx, 0, &int_slider, 10, 1);
 **Форма вызова [`nk_option_label_align`](../ui.lm2#L3811):**
 
 ```lm2
-ui\nuklear\nk_option_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_option_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26037) · [Адаптер LMX: ui.lm2:3799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3799)
+**Реализация в заголовке:** [nuklear.h:26037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26037) · [LMX adapter: ui.lm2:3799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3799)
 
 Источник: [nuklear.h:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3451) · [LMX adapter: ui.lm2:3799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3799) · [overview.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-291) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3799](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3799)
 
@@ -12962,10 +12962,10 @@ NK_API nk_bool nk_option_text ( struct nk_context * , const char * , int , nk_bo
 **Форма вызова [`nk_option_text`](../ui.lm2#L3295):**
 
 ```lm2
-ui\nuklear\nk_option_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_option_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25952) · [Адаптер LMX: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
+**Реализация в заголовке:** [nuklear.h:25952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25952) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
 
 Источник: [nuklear.h:3452](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3452) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274) · [nuklear.h:25952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25952) · [LMX adapter: ui.lm2:3274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3274)
 
@@ -12997,10 +12997,10 @@ NK_API nk_bool nk_option_text_align ( struct nk_context * ctx , const char * tex
 **Форма вызова [`nk_option_text_align`](../ui.lm2#L3333):**
 
 ```lm2
-ui\nuklear\nk_option_text_align(input_ctx input_text input_len input_is_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_option_text_align(input_ctx input_text input_len input_is_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:25980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25980) · [Адаптер LMX: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3319)
+**Реализация в заголовке:** [nuklear.h:25980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-25980) · [LMX adapter: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3319)
 
 Источник: [nuklear.h:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3453) · [LMX adapter: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3319) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3319) · [nuklear.h:3453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3453) · [LMX adapter: ui.lm2:3319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3319)
 
@@ -13029,10 +13029,10 @@ NK_API void nk_plot ( struct nk_context * , enum nk_chart_type , const float * v
 **Форма вызова [`nk_plot`](../ui.lm2#L4509):**
 
 ```lm2
-ui\nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
+ui.nuklear\nk_plot(input_arg1 input_arg2 input_values input_count input_offset)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30067) · [Адаптер LMX: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497)
+**Реализация в заголовке:** [nuklear.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30067) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497)
 
 Источник: [nuklear.h:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3773) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497) · [nuklear.h:3773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3773) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497) · [nuklear.h:30067](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30067) · [LMX adapter: ui.lm2:4497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4497)
 
@@ -13062,10 +13062,10 @@ NK_API void nk_plot_function ( struct nk_context * , enum nk_chart_type , void *
 **Форма вызова [`nk_plot_function`](../ui.lm2#L4546):**
 
 ```lm2
-ui\nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
+ui.nuklear\nk_plot_function(input_arg1 input_arg2 input_userdata input_value_getter input_count input_offset)
 ```
 
-**Реализация в заголовке:** [nuklear.h:30092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30092) · [Адаптер LMX: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532)
+**Реализация в заголовке:** [nuklear.h:30092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30092) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532)
 
 Источник: [nuklear.h:3774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3774) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532) · [nuklear.h:3774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3774) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532) · [nuklear.h:30092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-30092) · [LMX adapter: ui.lm2:4532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4532)
 
@@ -13116,10 +13116,10 @@ if (show_app_about)
 **Форма вызова [`nk_popup_begin`](../ui.lm2#L4657):**
 
 ```lm2
-ui\nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
+ui.nuklear\nk_popup_begin(input_arg1 input_arg2 input_arg3 input_arg4 input_bounds)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21468) · [Адаптер LMX: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643)
+**Реализация в заголовке:** [nuklear.h:21468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21468) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643)
 
 Источник: [nuklear.h:3780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3780) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643) · [overview.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-125) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643) · [nuklear.h:3780](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3780) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643) · [nuklear.h:21468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21468) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:4643](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4643)
 
@@ -13164,10 +13164,10 @@ NK_API void nk_popup_close ( struct nk_context * )
 **Форма вызова [`nk_popup_close`](../ui.lm2#L8097):**
 
 ```lm2
-ui\nuklear\nk_popup_close(input_arg1)
+ui.nuklear\nk_popup_close(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21648) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21648](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21648) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3781](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3781) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-867) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -13212,10 +13212,10 @@ NK_API void nk_popup_end ( struct nk_context * )
 **Форма вызова [`nk_popup_end`](../ui.lm2#L8103):**
 
 ```lm2
-ui\nuklear\nk_popup_end(input_arg1)
+ui.nuklear\nk_popup_end(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21660) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:21660](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21660) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3782) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-131) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -13242,10 +13242,10 @@ NK_API void nk_popup_get_scroll ( const struct nk_context * , nk_uint * offset_x
 **Форма вызова [`nk_popup_get_scroll`](../ui.lm2#L1720):**
 
 ```lm2
-ui\nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
+ui.nuklear\nk_popup_get_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21692) · [Адаптер LMX: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
+**Реализация в заголовке:** [nuklear.h:21692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21692) · [LMX adapter: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
 
 Источник: [nuklear.h:3783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3783) · [LMX adapter: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712) · [nuklear.h:3783](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3783) · [LMX adapter: ui.lm2:1712](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1712)
 
@@ -13272,10 +13272,10 @@ NK_API void nk_popup_set_scroll ( struct nk_context * , nk_uint offset_x , nk_ui
 **Форма вызова [`nk_popup_set_scroll`](../ui.lm2#L5573):**
 
 ```lm2
-ui\nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
+ui.nuklear\nk_popup_set_scroll(input_arg1 input_offset_x input_offset_y)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21709) · [Адаптер LMX: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
+**Реализация в заголовке:** [nuklear.h:21709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21709) · [LMX adapter: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
 
 Источник: [nuklear.h:3784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3784) · [LMX adapter: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565) · [nuklear.h:3784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3784) · [LMX adapter: ui.lm2:5565](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5565)
 
@@ -13305,10 +13305,10 @@ NK_API nk_size nk_prog ( struct nk_context * , nk_size cur , nk_size max , nk_bo
 **Форма вызова [`nk_prog`](../ui.lm2#L5560):**
 
 ```lm2
-ui\nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
+ui.nuklear\nk_prog(input_arg1 input_cur input_max input_modifyable)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27050) · [Адаптер LMX: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5549)
+**Реализация в заголовке:** [nuklear.h:27050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27050) · [LMX adapter: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5549)
 
 Источник: [nuklear.h:3497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3497) · [LMX adapter: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5549) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5549) · [nuklear.h:3497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3497) · [LMX adapter: ui.lm2:5549](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5549)
 
@@ -13358,10 +13358,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 **Форма вызова [`nk_progress`](../ui.lm2#L5960):**
 
 ```lm2
-ui\nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
+ui.nuklear\nk_progress(input_arg1 input_cur input_max input_modifyable)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27019) · [Адаптер LMX: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5948)
+**Реализация в заголовке:** [nuklear.h:27019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27019) · [LMX adapter: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5948)
 
 Источник: [nuklear.h:3496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3496) · [LMX adapter: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5948) · [overview.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-56) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5948) · [nuklear.h:3496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3496) · [LMX adapter: ui.lm2:5948](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5948)
 
@@ -13396,7 +13396,7 @@ NK_API nk_bool nk_property_double ( struct nk_context * , const char * name , do
 **Форма вызова [`nk_property_double`](../ui.lm2#L2970):**
 
 ```lm2
-ui\nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_double(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13413,7 +13413,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29722) · [Адаптер LMX: ui.lm2:2951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2951)
+**Реализация в заголовке:** [nuklear.h:29722](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29722) · [LMX adapter: ui.lm2:2951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2951)
 
 Источник: [nuklear.h:3630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3630) · [LMX adapter: ui.lm2:2951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2951) · [nuklear.h:3652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3652) · [LMX adapter: ui.lm2:2951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2951) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2951](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2951)
 
@@ -13468,7 +13468,7 @@ nk_label(ctx, "Range:", NK_TEXT_LEFT);
 **Форма вызова [`nk_property_float`](../ui.lm2#L3140):**
 
 ```lm2
-ui\nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_float(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13485,7 +13485,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29705) · [Адаптер LMX: ui.lm2:3122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3122)
+**Реализация в заголовке:** [nuklear.h:29705](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29705) · [LMX adapter: ui.lm2:3122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3122)
 
 Источник: [nuklear.h:3606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3606) · [LMX adapter: ui.lm2:3122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3122) · [nuklear.h:3628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3628) · [LMX adapter: ui.lm2:3122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3122) · [overview.c:312](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-312) · [nuklear.h:3618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3618) · [LMX adapter: ui.lm2:3122](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3122)
 
@@ -13540,7 +13540,7 @@ nk_property_float(ctx, "#min:", 0, &range_float_min, range_float_max, 1.0f, 0.2f
 **Форма вызова [`nk_property_int`](../ui.lm2#L3604):**
 
 ```lm2
-ui\nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_property_int(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13607,7 +13607,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29688) · [Адаптер LMX: ui.lm2:3584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3584)
+**Реализация в заголовке:** [nuklear.h:29688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29688) · [LMX adapter: ui.lm2:3584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3584)
 
 Источник: [nuklear.h:3511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3511) · [LMX adapter: ui.lm2:3584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3584) · [nuklear.h:3604](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3604) · [LMX adapter: ui.lm2:3584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3584) · [overview.c:314](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-314) · [nuklear.h:3594](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3594) · [LMX adapter: ui.lm2:3584](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3584)
 
@@ -13642,7 +13642,7 @@ NK_API double nk_propertyd ( struct nk_context * , const char * name , double mi
 **Форма вызова [`nk_propertyd`](../ui.lm2#L2946):**
 
 ```lm2
-ui\nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyd(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13656,7 +13656,7 @@ float nk_propertyd(struct nk_context *ctx, const char *name, double min, double 
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29767) · [Адаптер LMX: ui.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2929)
+**Реализация в заголовке:** [nuklear.h:29767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29767) · [LMX adapter: ui.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2929)
 
 Источник: [nuklear.h:3698](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3698) · [LMX adapter: ui.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2929) · [nuklear.h:3718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3718) · [LMX adapter: ui.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2929) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2929](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2929)
 
@@ -13711,7 +13711,7 @@ if (col_mode == COL_RGB) {
 **Форма вызова [`nk_propertyf`](../ui.lm2#L3117):**
 
 ```lm2
-ui\nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyf(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13725,7 +13725,7 @@ float nk_propertyf(struct nk_context *ctx, const char *name, float min, float va
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29753) · [Адаптер LMX: ui.lm2:3101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3101)
+**Реализация в заголовке:** [nuklear.h:29753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29753) · [LMX adapter: ui.lm2:3101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3101)
 
 Источник: [nuklear.h:3676](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3676) · [LMX adapter: ui.lm2:3101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3101) · [nuklear.h:3696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3696) · [LMX adapter: ui.lm2:3101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3101) · [overview.c:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-461) · [nuklear.h:3686](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3686) · [LMX adapter: ui.lm2:3101](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3101)
 
@@ -13780,7 +13780,7 @@ NK_API int nk_propertyi ( struct nk_context * , const char * name , int min , in
 **Форма вызова [`nk_propertyi`](../ui.lm2#L3230):**
 
 ```lm2
-ui\nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
+ui.nuklear\nk_propertyi(input_arg1 input_name input_min input_val input_max input_step input_inc_per_pixel)
 ```
 
 <details>
@@ -13794,7 +13794,7 @@ int nk_propertyi(struct nk_context *ctx, const char *name, int min, int val, int
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:29739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29739) · [Адаптер LMX: ui.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3213)
+**Реализация в заголовке:** [nuklear.h:29739](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-29739) · [LMX adapter: ui.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3213)
 
 Источник: [nuklear.h:3654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3654) · [LMX adapter: ui.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3213) · [nuklear.h:3674](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3674) · [LMX adapter: ui.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3213) · [node_editor.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-208) · [nuklear.h:3664](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3664) · [LMX adapter: ui.lm2:3213](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3213)
 
@@ -13822,10 +13822,10 @@ NK_API void nk_push_custom ( struct nk_command_buffer * , struct nk_rect , nk_co
 **Форма вызова [`nk_push_custom`](../ui.lm2#L2713):**
 
 ```lm2
-ui\nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
+ui.nuklear\nk_push_custom(input_arg1 input_arg2 input_arg3 input_usr)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9788) · [Адаптер LMX: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702)
+**Реализация в заголовке:** [nuklear.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9788) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702)
 
 Источник: [nuklear.h:4919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4919) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702) · [nuklear.h:4919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4919) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702) · [nuklear.h:9788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9788) · [LMX adapter: ui.lm2:2702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2702)
 
@@ -13851,10 +13851,10 @@ NK_API void nk_push_scissor ( struct nk_command_buffer * , struct nk_rect )
 **Форма вызова [`nk_push_scissor`](../ui.lm2#L2626):**
 
 ```lm2
-ui\nuklear\nk_push_scissor(input_arg1 input_arg2)
+ui.nuklear\nk_push_scissor(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9362) · [Адаптер LMX: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
+**Реализация в заголовке:** [nuklear.h:9362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9362) · [LMX adapter: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
 
 Источник: [nuklear.h:4918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4918) · [LMX adapter: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2619)
 
@@ -13883,10 +13883,10 @@ NK_API nk_bool nk_radio_label ( struct nk_context * , const char * , nk_bool * a
 **Форма вызова [`nk_radio_label`](../ui.lm2#L4108):**
 
 ```lm2
-ui\nuklear\nk_radio_label(input_arg1 input_arg2 input_active)
+ui.nuklear\nk_radio_label(input_arg1 input_arg2 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26042) · [Адаптер LMX: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
+**Реализация в заголовке:** [nuklear.h:26042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26042) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
 
 Источник: [nuklear.h:3446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3446) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090) · [nuklear.h:26042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26042) · [LMX adapter: ui.lm2:4090](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4090)
 
@@ -13917,10 +13917,10 @@ NK_API nk_bool nk_radio_label_align ( struct nk_context * ctx , const char * lab
 **Форма вызова [`nk_radio_label_align`](../ui.lm2#L4134):**
 
 ```lm2
-ui\nuklear\nk_radio_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_radio_label_align(input_ctx input_label input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26047) · [Адаптер LMX: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
+**Реализация в заголовке:** [nuklear.h:26047](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26047) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
 
 Источник: [nuklear.h:3447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3447) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4113](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4113)
 
@@ -13950,10 +13950,10 @@ NK_API nk_bool nk_radio_text ( struct nk_context * , const char * , int , nk_boo
 **Форма вызова [`nk_radio_text`](../ui.lm2#L3652):**
 
 ```lm2
-ui\nuklear\nk_radio_text(input_arg1 input_arg2 input_arg3 input_active)
+ui.nuklear\nk_radio_text(input_arg1 input_arg2 input_arg3 input_active)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26008) · [Адаптер LMX: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
+**Реализация в заголовке:** [nuklear.h:26008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26008) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
 
 Источник: [nuklear.h:3448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3448) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631) · [nuklear.h:26008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26008) · [LMX adapter: ui.lm2:3631](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3631)
 
@@ -13985,10 +13985,10 @@ NK_API nk_bool nk_radio_text_align ( struct nk_context * ctx , const char * text
 **Форма вызова [`nk_radio_text_align`](../ui.lm2#L3681):**
 
 ```lm2
-ui\nuklear\nk_radio_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
+ui.nuklear\nk_radio_text_align(input_ctx input_text input_len input_active input_widget_alignment input_text_alignment)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26020) · [Адаптер LMX: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
+**Реализация в заголовке:** [nuklear.h:26020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26020) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
 
 Источник: [nuklear.h:3449](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3449) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3657](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3657)
 
@@ -14037,10 +14037,10 @@ calculator(struct nk_context *ctx)
 **Форма вызова [`nk_rect`](../ui.lm2#L1172):**
 
 ```lm2
-ui\nuklear\nk_rect(input_x input_y input_w input_h)
+ui.nuklear\nk_rect(input_x input_y input_w input_h)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6723) · [Адаптер LMX: ui.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1164)
+**Реализация в заголовке:** [nuklear.h:6723](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6723) · [LMX adapter: ui.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1164)
 
 Источник: [nuklear.h:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4056) · [LMX adapter: ui.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1164) · [calculator.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcalculator.c&lang=ru#line-5) · [nuklear.h:4056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4056) · [LMX adapter: ui.lm2:1164](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1164)
 
@@ -14067,10 +14067,10 @@ NK_API struct nk_vec2 nk_rect_pos ( struct nk_rect )
 **Форма вызова [`nk_rect_pos`](../ui.lm2#L8390):**
 
 ```lm2
-ui\nuklear\nk_rect_pos(input_arg1)
+ui.nuklear\nk_rect_pos(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6756) · [Адаптер LMX: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
+**Реализация в заголовке:** [nuklear.h:6756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6756) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
 
 Источник: [nuklear.h:4061](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4061) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
 
@@ -14097,7 +14097,7 @@ NK_API struct nk_vec2 nk_rect_size ( struct nk_rect )
 **Форма вызова [`nk_rect_size`](../ui.lm2#L8395):**
 
 ```lm2
-ui\nuklear\nk_rect_size(input_arg1)
+ui.nuklear\nk_rect_size(input_arg1)
 ```
 
 <a id="worked-capi_95bf46e65626fbac"></a>
@@ -14107,15 +14107,15 @@ ui\nuklear\nk_rect_size(input_arg1)
 
 ```lm2
 ReadNkRectSize:
-    inputStructNkRect1 :ui\nuklear\struct_nk_rect
-    return: ui\nuklear\struct_nk_vec2
+    inputStructNkRect1 :ui.nuklear\struct_nk_rect
+    return: ui.nuklear\struct_nk_vec2
     run:
-        return: ui\nuklear\nk_rect_size(inputStructNkRect1)
+        return: ui.nuklear\nk_rect_size(inputStructNkRect1)
 ```
 
 При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [nuklear.h:6763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6763) · [Адаптер LMX: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
+**Реализация в заголовке:** [nuklear.h:6763](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6763) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
 
 Источник: [nuklear.h:4062](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4062) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:8385](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8385)
 
@@ -14143,10 +14143,10 @@ NK_API struct nk_rect nk_recta ( struct nk_vec2 pos , struct nk_vec2 size )
 **Форма вызова [`nk_recta`](../ui.lm2#L8406):**
 
 ```lm2
-ui\nuklear\nk_recta(input_pos input_size)
+ui.nuklear\nk_recta(input_pos input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6741) · [Адаптер LMX: ui.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8400)
+**Реализация в заголовке:** [nuklear.h:6741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6741) · [LMX adapter: ui.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8400)
 
 Источник: [nuklear.h:4058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4058) · [LMX adapter: ui.lm2:8400](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8400)
 
@@ -14176,10 +14176,10 @@ NK_API struct nk_rect nk_recti ( int x , int y , int w , int h )
 **Форма вызова [`nk_recti`](../ui.lm2#L1259):**
 
 ```lm2
-ui\nuklear\nk_recti(input_x input_y input_w input_h)
+ui.nuklear\nk_recti(input_x input_y input_w input_h)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6731) · [Адаптер LMX: ui.lm2:1251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1251)
+**Реализация в заголовке:** [nuklear.h:6731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6731) · [LMX adapter: ui.lm2:1251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1251)
 
 Источник: [nuklear.h:4057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4057) · [LMX adapter: ui.lm2:1251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1251) · [nuklear.h:4057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4057) · [LMX adapter: ui.lm2:1251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1251)
 
@@ -14206,10 +14206,10 @@ NK_API struct nk_rect nk_rectiv ( const int * xywh )
 **Форма вызова [`nk_rectiv`](../ui.lm2#L1072):**
 
 ```lm2
-ui\nuklear\nk_rectiv(input_xywh)
+ui.nuklear\nk_rectiv(input_xywh)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6751) · [Адаптер LMX: ui.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1067)
+**Реализация в заголовке:** [nuklear.h:6751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6751) · [LMX adapter: ui.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1067)
 
 Источник: [nuklear.h:4060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4060) · [LMX adapter: ui.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1067) · [nuklear.h:4060](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4060) · [LMX adapter: ui.lm2:1067](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1067)
 
@@ -14236,10 +14236,10 @@ NK_API struct nk_rect nk_rectv ( const float * xywh )
 **Форма вызова [`nk_rectv`](../ui.lm2#L1017):**
 
 ```lm2
-ui\nuklear\nk_rectv(input_xywh)
+ui.nuklear\nk_rectv(input_xywh)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6746) · [Адаптер LMX: ui.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1012)
+**Реализация в заголовке:** [nuklear.h:6746](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6746) · [LMX adapter: ui.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1012)
 
 Источник: [nuklear.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4059) · [LMX adapter: ui.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1012) · [nuklear.h:4059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4059) · [LMX adapter: ui.lm2:1012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1012)
 
@@ -14288,10 +14288,10 @@ canvas(struct nk_context *ctx)
 **Форма вызова [`nk_rgb`](../ui.lm2#L1225):**
 
 ```lm2
-ui\nuklear\nk_rgb(input_r input_g input_b)
+ui.nuklear\nk_rgb(input_r input_g input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8106) · [Адаптер LMX: ui.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1218)
+**Реализация в заголовке:** [nuklear.h:8106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8106) · [LMX adapter: ui.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1218)
 
 Источник: [nuklear.h:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3957) · [LMX adapter: ui.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1218) · [canvas.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-53) · [nuklear.h:3957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3957) · [LMX adapter: ui.lm2:1218](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1218)
 
@@ -14318,10 +14318,10 @@ NK_API struct nk_color nk_rgb_bv ( const nk_byte * rgb )
 **Форма вызова [`nk_rgb_bv`](../ui.lm2#L7550):**
 
 ```lm2
-ui\nuklear\nk_rgb_bv(input_rgb)
+ui.nuklear\nk_rgb_bv(input_rgb)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8121) · [Адаптер LMX: ui.lm2:7545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7545)
+**Реализация в заголовке:** [nuklear.h:8121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8121) · [LMX adapter: ui.lm2:7545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7545)
 
 Источник: [nuklear.h:3959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3959) · [LMX adapter: ui.lm2:7545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7545) · [nuklear.h:3959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3959) · [LMX adapter: ui.lm2:7545](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7545)
 
@@ -14368,10 +14368,10 @@ if (nk_combo_begin_color(ctx, nk_rgb_cf(combo_color2), nk_vec2(200,400))) {
 **Форма вызова [`nk_rgb_cf`](../ui.lm2#L8354):**
 
 ```lm2
-ui\nuklear\nk_rgb_cf(input_c)
+ui.nuklear\nk_rgb_cf(input_c)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8171) · [Адаптер LMX: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
+**Реализация в заголовке:** [nuklear.h:8171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8171) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
 
 Источник: [nuklear.h:3962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3962) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349) · [overview.c:447](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-447) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
 
@@ -14400,10 +14400,10 @@ NK_API struct nk_color nk_rgb_f ( float r , float g , float b )
 **Форма вызова [`nk_rgb_f`](../ui.lm2#L1138):**
 
 ```lm2
-ui\nuklear\nk_rgb_f(input_r input_g input_b)
+ui.nuklear\nk_rgb_f(input_r input_g input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8156) · [Адаптер LMX: ui.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1131)
+**Реализация в заголовке:** [nuklear.h:8156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8156) · [LMX adapter: ui.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1131)
 
 Источник: [nuklear.h:3960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3960) · [LMX adapter: ui.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1131) · [nuklear.h:3960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3960) · [LMX adapter: ui.lm2:1131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1131)
 
@@ -14431,10 +14431,10 @@ NK_API struct nk_color nk_rgb_factor ( struct nk_color col , float factor )
 **Форма вызова [`nk_rgb_factor`](../ui.lm2#L7442):**
 
 ```lm2
-ui\nuklear\nk_rgb_factor(input_col input_factor)
+ui.nuklear\nk_rgb_factor(input_col input_factor)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8024) · [Адаптер LMX: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7435)
+**Реализация в заголовке:** [nuklear.h:8024](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8024) · [LMX adapter: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7435)
 
 Источник: [nuklear.h:3964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3964) · [LMX adapter: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7435) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7435) · [nuklear.h:3964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3964) · [LMX adapter: ui.lm2:7435](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7435)
 
@@ -14461,10 +14461,10 @@ NK_API struct nk_color nk_rgb_fv ( const float * rgb )
 **Форма вызова [`nk_rgb_fv`](../ui.lm2#L990):**
 
 ```lm2
-ui\nuklear\nk_rgb_fv(input_rgb)
+ui.nuklear\nk_rgb_fv(input_rgb)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8166) · [Адаптер LMX: ui.lm2:985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-985)
+**Реализация в заголовке:** [nuklear.h:8166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8166) · [LMX adapter: ui.lm2:985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-985)
 
 Источник: [nuklear.h:3961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3961) · [LMX adapter: ui.lm2:985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-985) · [nuklear.h:3961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3961) · [LMX adapter: ui.lm2:985](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-985)
 
@@ -14491,10 +14491,10 @@ NK_API struct nk_color nk_rgb_hex ( const char * rgb )
 **Форма вызова [`nk_rgb_hex`](../ui.lm2#L919):**
 
 ```lm2
-ui\nuklear\nk_rgb_hex(input_rgb)
+ui.nuklear\nk_rgb_hex(input_rgb)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8044) · [Адаптер LMX: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
+**Реализация в заголовке:** [nuklear.h:8044](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8044) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
 
 Источник: [nuklear.h:3963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3963) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914) · [nuklear.h:3963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3963) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
 
@@ -14521,10 +14521,10 @@ NK_API struct nk_color nk_rgb_iv ( const int * rgb )
 **Форма вызова [`nk_rgb_iv`](../ui.lm2#L1045):**
 
 ```lm2
-ui\nuklear\nk_rgb_iv(input_rgb)
+ui.nuklear\nk_rgb_iv(input_rgb)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8116) · [Адаптер LMX: ui.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1040)
+**Реализация в заголовке:** [nuklear.h:8116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8116) · [LMX adapter: ui.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1040)
 
 Источник: [nuklear.h:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3958) · [LMX adapter: ui.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1040) · [nuklear.h:3958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3958) · [LMX adapter: ui.lm2:1040](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1040)
 
@@ -14554,10 +14554,10 @@ NK_API struct nk_color nk_rgba ( int r , int g , int b , int a )
 **Форма вызова [`nk_rgba`](../ui.lm2#L1237):**
 
 ```lm2
-ui\nuklear\nk_rgba(input_r input_g input_b input_a)
+ui.nuklear\nk_rgba(input_r input_g input_b input_a)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8034) · [Адаптер LMX: ui.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1229)
+**Реализация в заголовке:** [nuklear.h:8034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8034) · [LMX adapter: ui.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1229)
 
 Источник: [nuklear.h:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3966) · [LMX adapter: ui.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1229) · [nuklear.h:3966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3966) · [LMX adapter: ui.lm2:1229](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1229)
 
@@ -14584,10 +14584,10 @@ NK_API struct nk_color nk_rgba_bv ( const nk_byte * rgba )
 **Форма вызова [`nk_rgba_bv`](../ui.lm2#L7559):**
 
 ```lm2
-ui\nuklear\nk_rgba_bv(input_rgba)
+ui.nuklear\nk_rgba_bv(input_rgba)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8101) · [Адаптер LMX: ui.lm2:7554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7554)
+**Реализация в заголовке:** [nuklear.h:8101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8101) · [LMX adapter: ui.lm2:7554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7554)
 
 Источник: [nuklear.h:3969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3969) · [LMX adapter: ui.lm2:7554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7554) · [nuklear.h:3969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3969) · [LMX adapter: ui.lm2:7554](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7554)
 
@@ -14614,10 +14614,10 @@ NK_API struct nk_color nk_rgba_cf ( struct nk_colorf c )
 **Форма вызова [`nk_rgba_cf`](../ui.lm2#L8359):**
 
 ```lm2
-ui\nuklear\nk_rgba_cf(input_c)
+ui.nuklear\nk_rgba_cf(input_c)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8151) · [Адаптер LMX: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
+**Реализация в заголовке:** [nuklear.h:8151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8151) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
 
 Источник: [nuklear.h:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3972) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349) · [nuklear.h:458](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-458) · [LMX adapter: ui.lm2:8349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8349)
 
@@ -14647,10 +14647,10 @@ NK_API struct nk_color nk_rgba_f ( float r , float g , float b , float a )
 **Форма вызова [`nk_rgba_f`](../ui.lm2#L1150):**
 
 ```lm2
-ui\nuklear\nk_rgba_f(input_r input_g input_b input_a)
+ui.nuklear\nk_rgba_f(input_r input_g input_b input_a)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8136) · [Адаптер LMX: ui.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1142)
+**Реализация в заголовке:** [nuklear.h:8136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8136) · [LMX adapter: ui.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1142)
 
 Источник: [nuklear.h:3970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3970) · [LMX adapter: ui.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1142) · [nuklear.h:3970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3970) · [LMX adapter: ui.lm2:1142](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1142)
 
@@ -14677,10 +14677,10 @@ NK_API struct nk_color nk_rgba_fv ( const float * rgba )
 **Форма вызова [`nk_rgba_fv`](../ui.lm2#L999):**
 
 ```lm2
-ui\nuklear\nk_rgba_fv(input_rgba)
+ui.nuklear\nk_rgba_fv(input_rgba)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8146) · [Адаптер LMX: ui.lm2:994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-994)
+**Реализация в заголовке:** [nuklear.h:8146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8146) · [LMX adapter: ui.lm2:994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-994)
 
 Источник: [nuklear.h:3971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3971) · [LMX adapter: ui.lm2:994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-994) · [nuklear.h:3971](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3971) · [LMX adapter: ui.lm2:994](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-994)
 
@@ -14707,10 +14707,10 @@ NK_API struct nk_color nk_rgba_hex ( const char * rgb )
 **Форма вызова [`nk_rgba_hex`](../ui.lm2#L924):**
 
 ```lm2
-ui\nuklear\nk_rgba_hex(input_rgb)
+ui.nuklear\nk_rgba_hex(input_rgb)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8056) · [Адаптер LMX: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
+**Реализация в заголовке:** [nuklear.h:8056](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8056) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
 
 Источник: [nuklear.h:3973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3973) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914) · [nuklear.h:3973](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3973) · [LMX adapter: ui.lm2:914](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-914)
 
@@ -14737,10 +14737,10 @@ NK_API struct nk_color nk_rgba_iv ( const int * rgba )
 **Форма вызова [`nk_rgba_iv`](../ui.lm2#L1054):**
 
 ```lm2
-ui\nuklear\nk_rgba_iv(input_rgba)
+ui.nuklear\nk_rgba_iv(input_rgba)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8096) · [Адаптер LMX: ui.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1049)
+**Реализация в заголовке:** [nuklear.h:8096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8096) · [LMX adapter: ui.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1049)
 
 Источник: [nuklear.h:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3968) · [LMX adapter: ui.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1049) · [nuklear.h:3968](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3968) · [LMX adapter: ui.lm2:1049](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1049)
 
@@ -14767,10 +14767,10 @@ NK_API struct nk_color nk_rgba_u32 ( nk_uint )
 **Форма вызова [`nk_rgba_u32`](../ui.lm2#L7462):**
 
 ```lm2
-ui\nuklear\nk_rgba_u32(input_arg1)
+ui.nuklear\nk_rgba_u32(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8126) · [Адаптер LMX: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7457)
+**Реализация в заголовке:** [nuklear.h:8126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8126) · [LMX adapter: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7457)
 
 Источник: [nuklear.h:3967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3967) · [LMX adapter: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7457) · [nuklear.h:3967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3967) · [LMX adapter: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7457) · [nuklear.h:8126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8126) · [LMX adapter: ui.lm2:7457](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7457)
 
@@ -14819,7 +14819,7 @@ NK_API void nk_rule_horizontal ( struct nk_context * ctx , struct nk_color color
 **Форма вызова [`nk_rule_horizontal`](../ui.lm2#L6161):**
 
 ```lm2
-ui\nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
+ui.nuklear\nk_rule_horizontal(input_ctx input_color input_rounding)
 ```
 
 <details>
@@ -14830,7 +14830,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21450) · [Адаптер LMX: ui.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6151)
+**Реализация в заголовке:** [nuklear.h:21450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21450) · [LMX adapter: ui.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6151)
 
 Источник: [nuklear.h:2151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2151) · [LMX adapter: ui.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6151) · [nuklear.h:2164](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2164) · [LMX adapter: ui.lm2:6151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6151) · [overview.c:690](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-690)
 
@@ -14861,10 +14861,10 @@ NK_API nk_bool nk_select_image_label ( struct nk_context * , struct nk_image , c
 **Форма вызова [`nk_select_image_label`](../ui.lm2#L6421):**
 
 ```lm2
-ui\nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26362) · [Адаптер LMX: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406)
+**Реализация в заголовке:** [nuklear.h:26362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26362) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406)
 
 Источник: [nuklear.h:3468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3468) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406) · [nuklear.h:26362](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26362) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406) · [nuklear.h:3468](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3468) · [LMX adapter: ui.lm2:6406](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6406)
 
@@ -14896,10 +14896,10 @@ NK_API nk_bool nk_select_image_text ( struct nk_context * , struct nk_image , co
 **Форма вызова [`nk_select_image_text`](../ui.lm2#L6324):**
 
 ```lm2
-ui\nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_select_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26367) · [Адаптер LMX: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307)
+**Реализация в заголовке:** [nuklear.h:26367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26367) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307)
 
 Источник: [nuklear.h:3469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3469) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307) · [nuklear.h:26367](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26367) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307) · [nuklear.h:3469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3469) · [LMX adapter: ui.lm2:6307](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6307)
 
@@ -14929,10 +14929,10 @@ NK_API nk_bool nk_select_label ( struct nk_context * , const char * , nk_flags a
 **Форма вызова [`nk_select_label`](../ui.lm2#L3962):**
 
 ```lm2
-ui\nuklear\nk_select_label(input_arg1 input_arg2 input_align input_value)
+ui.nuklear\nk_select_label(input_arg1 input_arg2 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26358) · [Адаптер LMX: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950)
+**Реализация в заголовке:** [nuklear.h:26358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26358) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950)
 
 Источник: [nuklear.h:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3466) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950) · [nuklear.h:26358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26358) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950) · [nuklear.h:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3466) · [LMX adapter: ui.lm2:3950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3950)
 
@@ -14963,10 +14963,10 @@ NK_API nk_bool nk_select_symbol_label ( struct nk_context * , enum nk_symbol_typ
 **Форма вызова [`nk_select_symbol_label`](../ui.lm2#L4858):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26379) · [Адаптер LMX: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844)
+**Реализация в заголовке:** [nuklear.h:26379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26379) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844)
 
 Источник: [nuklear.h:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3470) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844) · [nuklear.h:26379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26379) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844) · [nuklear.h:3470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3470) · [LMX adapter: ui.lm2:4844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4844)
 
@@ -14998,10 +14998,10 @@ NK_API nk_bool nk_select_symbol_text ( struct nk_context * , enum nk_symbol_type
 **Форма вызова [`nk_select_symbol_text`](../ui.lm2#L4767):**
 
 ```lm2
-ui\nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_select_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26373) · [Адаптер LMX: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751)
+**Реализация в заголовке:** [nuklear.h:26373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26373) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751)
 
 Источник: [nuklear.h:3471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3471) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751) · [nuklear.h:26373](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26373) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751) · [nuklear.h:3471](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3471) · [LMX adapter: ui.lm2:4751](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4751)
 
@@ -15032,10 +15032,10 @@ NK_API nk_bool nk_select_text ( struct nk_context * , const char * , int , nk_fl
 **Форма вызова [`nk_select_text`](../ui.lm2#L3483):**
 
 ```lm2
-ui\nuklear\nk_select_text(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_select_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26344) · [Адаптер LMX: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469)
+**Реализация в заголовке:** [nuklear.h:26344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26344) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469)
 
 Источник: [nuklear.h:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3467) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469) · [nuklear.h:26344](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26344) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469) · [nuklear.h:3467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3467) · [LMX adapter: ui.lm2:3469](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3469)
 
@@ -15066,10 +15066,10 @@ NK_API nk_bool nk_selectable_image_label ( struct nk_context * , struct nk_image
 **Форма вызова [`nk_selectable_image_label`](../ui.lm2#L6441):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_image_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26353) · [Адаптер LMX: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426)
+**Реализация в заголовке:** [nuklear.h:26353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26353) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426)
 
 Источник: [nuklear.h:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3461) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426) · [nuklear.h:26353](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26353) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426) · [nuklear.h:3461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3461) · [LMX adapter: ui.lm2:6426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6426)
 
@@ -15101,10 +15101,10 @@ NK_API nk_bool nk_selectable_image_text ( struct nk_context * , struct nk_image 
 **Форма вызова [`nk_selectable_image_text`](../ui.lm2#L6346):**
 
 ```lm2
-ui\nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_selectable_image_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26281) · [Адаптер LMX: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329)
+**Реализация в заголовке:** [nuklear.h:26281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26281) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329)
 
 Источник: [nuklear.h:3462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3462) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329) · [nuklear.h:26281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26281) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329) · [nuklear.h:3462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3462) · [LMX adapter: ui.lm2:6329](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6329)
 
@@ -15154,10 +15154,10 @@ NK_API nk_bool nk_selectable_label ( struct nk_context * , const char * , nk_fla
 **Форма вызова [`nk_selectable_label`](../ui.lm2#L3979):**
 
 ```lm2
-ui\nuklear\nk_selectable_label(input_arg1 input_arg2 input_align input_value)
+ui.nuklear\nk_selectable_label(input_arg1 input_arg2 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26349) · [Адаптер LMX: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967)
+**Реализация в заголовке:** [nuklear.h:26349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26349) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967)
 
 Источник: [nuklear.h:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3459) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967) · [overview.c:361](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-361) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967) · [nuklear.h:26349](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26349) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967) · [nuklear.h:3459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3459) · [LMX adapter: ui.lm2:3967](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3967)
 
@@ -15208,10 +15208,10 @@ NK_API nk_bool nk_selectable_symbol_label ( struct nk_context * , enum nk_symbol
 **Форма вызова [`nk_selectable_symbol_label`](../ui.lm2#L4877):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_symbol_label(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26339) · [Адаптер LMX: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863)
+**Реализация в заголовке:** [nuklear.h:26339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26339) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863)
 
 Источник: [nuklear.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3463) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863) · [overview.c:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1122) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863) · [nuklear.h:26339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26339) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863) · [nuklear.h:3463](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3463) · [LMX adapter: ui.lm2:4863](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4863)
 
@@ -15243,10 +15243,10 @@ NK_API nk_bool nk_selectable_symbol_text ( struct nk_context * , enum nk_symbol_
 **Форма вызова [`nk_selectable_symbol_text`](../ui.lm2#L4788):**
 
 ```lm2
-ui\nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
+ui.nuklear\nk_selectable_symbol_text(input_arg1 input_arg2 input_arg3 input_arg4 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26310) · [Адаптер LMX: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772)
+**Реализация в заголовке:** [nuklear.h:26310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26310) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772)
 
 Источник: [nuklear.h:3464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3464) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772) · [nuklear.h:26310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26310) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772) · [nuklear.h:3464](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3464) · [LMX adapter: ui.lm2:4772](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4772)
 
@@ -15277,10 +15277,10 @@ NK_API nk_bool nk_selectable_text ( struct nk_context * , const char * , int , n
 **Форма вызова [`nk_selectable_text`](../ui.lm2#L3502):**
 
 ```lm2
-ui\nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input_value)
+ui.nuklear\nk_selectable_text(input_arg1 input_arg2 input_arg3 input_align input_value)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26252) · [Адаптер LMX: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488)
+**Реализация в заголовке:** [nuklear.h:26252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26252) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488)
 
 Источник: [nuklear.h:3460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3460) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488) · [nuklear.h:26252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26252) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488) · [nuklear.h:3460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3460) · [LMX adapter: ui.lm2:3488](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3488)
 
@@ -15308,7 +15308,7 @@ NK_API void nk_set_user_data ( struct nk_context * , nk_handle handle )
 **Форма вызова [`nk_set_user_data`](../ui.lm2#L5531):**
 
 ```lm2
-ui\nuklear\nk_set_user_data(input_arg1 input_handle)
+ui.nuklear\nk_set_user_data(input_arg1 input_handle)
 ```
 
 <a id="worked-capi_a6ec798f94be84f4"></a>
@@ -15318,7 +15318,7 @@ ui\nuklear\nk_set_user_data(input_arg1 input_handle)
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_set_user_data(inputStructNkContext1 handle)
+    ui.nuklear\nk_set_user_data(inputStructNkContext1 handle)
     settingsChanged := 0
 ```
 
@@ -15333,7 +15333,7 @@ void nk_set_user_data(struct nk_context *ctx, nk_handle data);
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:19671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19671) · [Адаптер LMX: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524)
+**Реализация в заголовке:** [nuklear.h:19671](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19671) · [LMX adapter: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524)
 
 Источник: [nuklear.h:695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-695) · [LMX adapter: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524) · [nuklear.h:706](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-706) · [LMX adapter: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524) · [nuklear.h:703](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-703) · [LMX adapter: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524) · [nuklear.h:704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-704) · [LMX adapter: ui.lm2:5524](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5524)
 
@@ -15364,10 +15364,10 @@ NK_API float nk_slide_float ( struct nk_context * , float min , float val , floa
 **Форма вызова [`nk_slide_float`](../ui.lm2#L5186):**
 
 ```lm2
-ui\nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slide_float(input_arg1 input_min input_val input_max input_step)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26623) · [Адаптер LMX: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5175)
+**Реализация в заголовке:** [nuklear.h:26623](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26623) · [LMX adapter: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5175)
 
 Источник: [nuklear.h:3478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3478) · [LMX adapter: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5175) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5175) · [nuklear.h:3478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3478) · [LMX adapter: ui.lm2:5175](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5175)
 
@@ -15418,10 +15418,10 @@ if (nk_combo_begin_color(ctx, combo_color, nk_vec2(200,200))) {
 **Форма вызова [`nk_slide_int`](../ui.lm2#L5314):**
 
 ```lm2
-ui\nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slide_int(input_arg1 input_min input_val input_max input_step)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26628) · [Адаптер LMX: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5303)
+**Реализация в заголовке:** [nuklear.h:26628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26628) · [LMX adapter: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5303)
 
 Источник: [nuklear.h:3479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3479) · [LMX adapter: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5303) · [overview.c:437](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-437) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5303) · [nuklear.h:3479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3479) · [LMX adapter: ui.lm2:5303](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5303)
 
@@ -15472,10 +15472,10 @@ nk_labelf(ctx, NK_TEXT_LEFT, "Knob float: %.2f", float_knob);
 **Форма вызова [`nk_slider_float`](../ui.lm2#L5251):**
 
 ```lm2
-ui\nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slider_float(input_arg1 input_min input_val input_max input_step)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26589) · [Адаптер LMX: ui.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5238)
+**Реализация в заголовке:** [nuklear.h:26589](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26589) · [LMX adapter: ui.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5238)
 
 Источник: [nuklear.h:3480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3480) · [LMX adapter: ui.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5238) · [overview.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-300) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5238)
 
@@ -15526,10 +15526,10 @@ if (nk_menu_begin_label(ctx, "ADVANCED", NK_TEXT_LEFT, nk_vec2(200, 600)))
 **Форма вызова [`nk_slider_int`](../ui.lm2#L5332):**
 
 ```lm2
-ui\nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
+ui.nuklear\nk_slider_int(input_arg1 input_min input_val input_max input_step)
 ```
 
-**Реализация в заголовке:** [nuklear.h:26635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26635) · [Адаптер LMX: ui.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5319)
+**Реализация в заголовке:** [nuklear.h:26635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-26635) · [LMX adapter: ui.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5319)
 
 Источник: [nuklear.h:3481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3481) · [LMX adapter: ui.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5319) · [overview.c:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-57) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5319)
 
@@ -15556,7 +15556,7 @@ NK_API void nk_spacer ( struct nk_context * ctx )
 **Форма вызова [`nk_spacer`](../ui.lm2#L8165):**
 
 ```lm2
-ui\nuklear\nk_spacer(input_ctx)
+ui.nuklear\nk_spacer(input_ctx)
 ```
 
 <details>
@@ -15567,7 +15567,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012) · [Адаптер LMX: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+**Реализация в заголовке:** [nuklear.h:23012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23012) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
 Источник: [nuklear.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2784) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [nuklear.h:2796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2796) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
@@ -15613,10 +15613,10 @@ for (i = 1; i <= days; ++i) {
 **Форма вызова [`nk_spacing`](../ui.lm2#L5285):**
 
 ```lm2
-ui\nuklear\nk_spacing(input_arg1 input_cols)
+ui.nuklear\nk_spacing(input_arg1 input_cols)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23896) · [Адаптер LMX: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
+**Реализация в заголовке:** [nuklear.h:23896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23896) · [LMX adapter: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
 
 Источник: [nuklear.h:3335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3335) · [LMX adapter: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278) · [overview.c:607](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-607) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278) · [nuklear.h:3335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3335) · [LMX adapter: ui.lm2:5278](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5278)
 
@@ -15644,10 +15644,10 @@ NK_API int nk_str_append_str_char ( struct nk_str * , const char * )
 **Форма вызова [`nk_str_append_str_char`](../ui.lm2#L7085):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_char(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_char(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8892) · [Адаптер LMX: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
+**Реализация в заголовке:** [nuklear.h:8892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8892) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
 
 Источник: [nuklear.h:4496](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4496) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077) · [nuklear.h:8892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8892) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
 
@@ -15675,10 +15675,10 @@ NK_API int nk_str_append_str_runes ( struct nk_str * , const nk_rune * )
 **Форма вызова [`nk_str_append_str_runes`](../ui.lm2#L7314):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_runes(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_runes(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8943) · [Адаптер LMX: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306)
+**Реализация в заголовке:** [nuklear.h:8943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8943) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306)
 
 Источник: [nuklear.h:4500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4500) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306) · [nuklear.h:4500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4500) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306) · [nuklear.h:8943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8943) · [LMX adapter: ui.lm2:7306](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7306)
 
@@ -15706,10 +15706,10 @@ NK_API int nk_str_append_str_utf8 ( struct nk_str * , const char * )
 **Форма вызова [`nk_str_append_str_utf8`](../ui.lm2#L7092):**
 
 ```lm2
-ui\nuklear\nk_str_append_str_utf8(input_arg1 input_arg2)
+ui.nuklear\nk_str_append_str_utf8(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8909) · [Адаптер LMX: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
+**Реализация в заголовке:** [nuklear.h:8909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8909) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
 
 Источник: [nuklear.h:4498](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4498) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077) · [nuklear.h:8909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8909) · [LMX adapter: ui.lm2:7077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7077)
 
@@ -15738,10 +15738,10 @@ NK_API int nk_str_append_text_char ( struct nk_str * , const char * , int )
 **Форма вызова [`nk_str_append_text_char`](../ui.lm2#L7107):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_char(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_char(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8879) · [Адаптер LMX: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
+**Реализация в заголовке:** [nuklear.h:8879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8879) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
 
 Источник: [nuklear.h:4495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4495) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097) · [nuklear.h:8879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8879) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
 
@@ -15770,10 +15770,10 @@ NK_API int nk_str_append_text_runes ( struct nk_str * , const nk_rune * , int )
 **Форма вызова [`nk_str_append_text_runes`](../ui.lm2#L7329):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_runes(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_runes(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8927) · [Адаптер LMX: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319)
+**Реализация в заголовке:** [nuklear.h:8927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8927) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319)
 
 Источник: [nuklear.h:4499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4499) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319) · [nuklear.h:4499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4499) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319) · [nuklear.h:8927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8927) · [LMX adapter: ui.lm2:7319](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7319)
 
@@ -15802,10 +15802,10 @@ NK_API int nk_str_append_text_utf8 ( struct nk_str * , const char * , int )
 **Форма вызова [`nk_str_append_text_utf8`](../ui.lm2#L7115):**
 
 ```lm2
-ui\nuklear\nk_str_append_text_utf8(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_str_append_text_utf8(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8897) · [Адаптер LMX: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
+**Реализация в заголовке:** [nuklear.h:8897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8897) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
 
 Источник: [nuklear.h:4497](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4497) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097) · [nuklear.h:8897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8897) · [LMX adapter: ui.lm2:7097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7097)
 
@@ -15833,10 +15833,10 @@ NK_API char * nk_str_at_char ( struct nk_str * , int pos )
 **Форма вызова [`nk_str_at_char`](../ui.lm2#L7139):**
 
 ```lm2
-ui\nuklear\nk_str_at_char(input_arg1 input_pos)
+ui.nuklear\nk_str_at_char(input_arg1 input_pos)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9158) · [Адаптер LMX: ui.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7131)
+**Реализация в заголовке:** [nuklear.h:9158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9158) · [LMX adapter: ui.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7131)
 
 Источник: [nuklear.h:4517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4517) · [LMX adapter: ui.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7131) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7131](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7131)
 
@@ -15864,10 +15864,10 @@ NK_API const char * nk_str_at_char_const ( const struct nk_str * , int pos )
 **Форма вызова [`nk_str_at_char_const`](../ui.lm2#L2080):**
 
 ```lm2
-ui\nuklear\nk_str_at_char_const(input_arg1 input_pos)
+ui.nuklear\nk_str_at_char_const(input_arg1 input_pos)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9201) · [Адаптер LMX: ui.lm2:2072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2072)
+**Реализация в заголовке:** [nuklear.h:9201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9201) · [LMX adapter: ui.lm2:2072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2072)
 
 Источник: [nuklear.h:4520](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4520) · [LMX adapter: ui.lm2:2072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2072) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:2072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2072)
 
@@ -15897,10 +15897,10 @@ NK_API const char * nk_str_at_const ( const struct nk_str * , int pos , nk_rune 
 **Форма вызова [`nk_str_at_const`](../ui.lm2#L2109):**
 
 ```lm2
-ui\nuklear\nk_str_at_const(input_arg1 input_pos input_unicode input_len)
+ui.nuklear\nk_str_at_const(input_arg1 input_pos input_unicode input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9208) · [Адаптер LMX: ui.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2097)
+**Реализация в заголовке:** [nuklear.h:9208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9208) · [LMX adapter: ui.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2097)
 
 Источник: [nuklear.h:4521](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4521) · [LMX adapter: ui.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2097) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:2097](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2097)
 
@@ -15930,10 +15930,10 @@ NK_API char * nk_str_at_rune ( struct nk_str * , int pos , nk_rune * unicode , i
 **Форма вызова [`nk_str_at_rune`](../ui.lm2#L7287):**
 
 ```lm2
-ui\nuklear\nk_str_at_rune(input_arg1 input_pos input_unicode input_len)
+ui.nuklear\nk_str_at_rune(input_arg1 input_pos input_unicode input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9165) · [Адаптер LMX: ui.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7275)
+**Реализация в заголовке:** [nuklear.h:9165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9165) · [LMX adapter: ui.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7275)
 
 Источник: [nuklear.h:4518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4518) · [LMX adapter: ui.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7275) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7275](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7275)
 
@@ -15958,10 +15958,10 @@ NK_API void nk_str_clear ( struct nk_str * )
 **Форма вызова [`nk_str_clear`](../ui.lm2#L8253):**
 
 ```lm2
-ui\nuklear\nk_str_clear(input_arg1)
+ui.nuklear\nk_str_clear(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9280) · [Адаптер LMX: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
+**Реализация в заголовке:** [nuklear.h:9280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9280) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
 Источник: [nuklear.h:4492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4492) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
@@ -15988,10 +15988,10 @@ NK_API void nk_str_delete_chars ( struct nk_str * , int pos , int len )
 **Форма вызова [`nk_str_delete_chars`](../ui.lm2#L7230):**
 
 ```lm2
-ui\nuklear\nk_str_delete_chars(input_arg1 input_pos input_len)
+ui.nuklear\nk_str_delete_chars(input_arg1 input_pos input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9117) · [Адаптер LMX: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
+**Реализация в заголовке:** [nuklear.h:9117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9117) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
 
 Источник: [nuklear.h:4514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4514) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
 
@@ -16018,10 +16018,10 @@ NK_API void nk_str_delete_runes ( struct nk_str * , int pos , int len )
 **Форма вызова [`nk_str_delete_runes`](../ui.lm2#L7238):**
 
 ```lm2
-ui\nuklear\nk_str_delete_runes(input_arg1 input_pos input_len)
+ui.nuklear\nk_str_delete_runes(input_arg1 input_pos input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9134) · [Адаптер LMX: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
+**Реализация в заголовке:** [nuklear.h:9134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9134) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
 
 Источник: [nuklear.h:4515](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4515) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7222](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7222)
 
@@ -16046,10 +16046,10 @@ NK_API void nk_str_free ( struct nk_str * )
 **Форма вызова [`nk_str_free`](../ui.lm2#L8259):**
 
 ```lm2
-ui\nuklear\nk_str_free(input_arg1)
+ui.nuklear\nk_str_free(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9287) · [Адаптер LMX: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
+**Реализация в заголовке:** [nuklear.h:9287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9287) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
 Источник: [nuklear.h:4493](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4493) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
@@ -16076,10 +16076,10 @@ NK_API char * nk_str_get ( struct nk_str * )
 **Форма вызова [`nk_str_get`](../ui.lm2#L8244):**
 
 ```lm2
-ui\nuklear\nk_str_get(input_arg1)
+ui.nuklear\nk_str_get(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9252) · [Адаптер LMX: ui.lm2:8238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8238)
+**Реализация в заголовке:** [nuklear.h:9252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9252) · [LMX adapter: ui.lm2:8238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8238)
 
 Источник: [nuklear.h:4523](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4523) · [LMX adapter: ui.lm2:8238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8238) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:8238](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8238)
 
@@ -16106,10 +16106,10 @@ NK_API const char * nk_str_get_const ( const struct nk_str * )
 **Форма вызова [`nk_str_get_const`](../ui.lm2#L7841):**
 
 ```lm2
-ui\nuklear\nk_str_get_const(input_arg1)
+ui.nuklear\nk_str_get_const(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9259) · [Адаптер LMX: ui.lm2:7835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7835)
+**Реализация в заголовке:** [nuklear.h:9259](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9259) · [LMX adapter: ui.lm2:7835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7835)
 
 Источник: [nuklear.h:4524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4524) · [LMX adapter: ui.lm2:7835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7835) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7835](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7835)
 
@@ -16136,10 +16136,10 @@ NK_API void nk_str_init ( struct nk_str * , const struct nk_allocator * , nk_siz
 **Форма вызова [`nk_str_init`](../ui.lm2#L7344):**
 
 ```lm2
-ui\nuklear\nk_str_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_str_init(input_arg1 input_arg2 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8867) · [Адаптер LMX: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334)
+**Реализация в заголовке:** [nuklear.h:8867](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8867) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334)
 
 Источник: [nuklear.h:4490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4490) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334) · [nuklear.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-512) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334) · [nuklear.h:4490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4490) · [LMX adapter: ui.lm2:7334](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7334)
 
@@ -16164,10 +16164,10 @@ NK_API void nk_str_init_default ( struct nk_str * )
 **Форма вызова [`nk_str_init_default`](../ui.lm2#L8265):**
 
 ```lm2
-ui\nuklear\nk_str_init_default(input_arg1)
+ui.nuklear\nk_str_init_default(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8855) · [Адаптер LMX: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
+**Реализация в заголовке:** [nuklear.h:8855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8855) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
 Источник: [nuklear.h:4488](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4488) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:8248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8248)
 
@@ -16194,10 +16194,10 @@ NK_API void nk_str_init_fixed ( struct nk_str * , void * memory , nk_size size )
 **Форма вызова [`nk_str_init_fixed`](../ui.lm2#L7301):**
 
 ```lm2
-ui\nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_str_init_fixed(input_arg1 input_memory input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8873) · [Адаптер LMX: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7292)
+**Реализация в заголовке:** [nuklear.h:8873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8873) · [LMX adapter: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7292)
 
 Источник: [nuklear.h:4491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4491) · [LMX adapter: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7292) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7292) · [nuklear.h:4491](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4491) · [LMX adapter: ui.lm2:7292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7292)
 
@@ -16216,14 +16216,14 @@ MoreSystemsNuklearUtf8Edit:
     return: int
     run:
         memory :[32]char
-        text :ui\nuklear\struct_nk_str
-        ui\nuklear\nk_str_init_fixed(@text @memory[0] 32)
-        Standard\assert(ui\nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
-        Standard\assert(ui\nuklear\nk_str_len(@text) = 3 && ui\nuklear\nk_str_len_char(@text) = 4)
-        ui\nuklear\nk_str_delete_runes(@text 1 1)
-        Standard\assert(ui\nuklear\nk_str_len(@text) = 2 && ui\nuklear\nk_str_len_char(@text) = 2)
-        Standard\assert(Standard\memcmp(ui\nuklear\nk_str_get_const(@text) "AB" 2) = 0)
-        ui\nuklear\nk_str_free(@text)
+        text :ui.nuklear\struct_nk_str
+        ui.nuklear\nk_str_init_fixed(@text @memory[0] 32)
+        Standard\assert(ui.nuklear\nk_str_append_text_utf8(@text "AéB" 3) = 3)
+        Standard\assert(ui.nuklear\nk_str_len(@text) = 3 && ui.nuklear\nk_str_len_char(@text) = 4)
+        ui.nuklear\nk_str_delete_runes(@text 1 1)
+        Standard\assert(ui.nuklear\nk_str_len(@text) = 2 && ui.nuklear\nk_str_len_char(@text) = 2)
+        Standard\assert(Standard\memcmp(ui.nuklear\nk_str_get_const(@text) "AB" 2) = 0)
+        ui.nuklear\nk_str_free(@text)
         Standard\puts("Nuklear UTF-8 edit: A\u00e9B -> AB")
         return: 0
 ```
@@ -16256,10 +16256,10 @@ NK_API int nk_str_insert_at_char ( struct nk_str * , int pos , const char * , in
 **Форма вызова [`nk_str_insert_at_char`](../ui.lm2#L7190):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_char(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_at_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8958) · [Адаптер LMX: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
+**Реализация в заголовке:** [nuklear.h:8958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8958) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
 Источник: [nuklear.h:4502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4502) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:8958](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8958) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
@@ -16289,10 +16289,10 @@ NK_API int nk_str_insert_at_rune ( struct nk_str * , int pos , const char * , in
 **Форма вызова [`nk_str_insert_at_rune`](../ui.lm2#L7199):**
 
 ```lm2
-ui\nuklear\nk_str_insert_at_rune(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_at_rune(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8993) · [Адаптер LMX: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
+**Реализация в заголовке:** [nuklear.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8993) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
 Источник: [nuklear.h:4503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4503) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:8993](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8993) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
@@ -16321,10 +16321,10 @@ NK_API int nk_str_insert_str_char ( struct nk_str * , int pos , const char * )
 **Форма вызова [`nk_str_insert_str_char`](../ui.lm2#L7165):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_char(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_char(input_arg1 input_pos input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9017) · [Адаптер LMX: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
+**Реализация в заголовке:** [nuklear.h:9017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9017) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
 
 Источник: [nuklear.h:4506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4506) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155) · [nuklear.h:9017](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9017) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
 
@@ -16353,10 +16353,10 @@ NK_API int nk_str_insert_str_runes ( struct nk_str * , int pos , const nk_rune *
 **Форма вызова [`nk_str_insert_str_runes`](../ui.lm2#L7253):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_runes(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_runes(input_arg1 input_pos input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9071) · [Адаптер LMX: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243)
+**Реализация в заголовке:** [nuklear.h:9071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9071) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243)
 
 Источник: [nuklear.h:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4510) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243) · [nuklear.h:4510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4510) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243) · [nuklear.h:9071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9071) · [LMX adapter: ui.lm2:7243](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7243)
 
@@ -16385,10 +16385,10 @@ NK_API int nk_str_insert_str_utf8 ( struct nk_str * , int pos , const char * )
 **Форма вызова [`nk_str_insert_str_utf8`](../ui.lm2#L7173):**
 
 ```lm2
-ui\nuklear\nk_str_insert_str_utf8(input_arg1 input_pos input_arg3)
+ui.nuklear\nk_str_insert_str_utf8(input_arg1 input_pos input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9037) · [Адаптер LMX: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
+**Реализация в заголовке:** [nuklear.h:9037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9037) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
 
 Источник: [nuklear.h:4508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4508) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155) · [nuklear.h:9037](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9037) · [LMX adapter: ui.lm2:7155](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7155)
 
@@ -16418,10 +16418,10 @@ NK_API int nk_str_insert_text_char ( struct nk_str * , int pos , const char * , 
 **Форма вызова [`nk_str_insert_text_char`](../ui.lm2#L7208):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_char(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_char(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9012) · [Адаптер LMX: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
+**Реализация в заголовке:** [nuklear.h:9012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9012) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
 Источник: [nuklear.h:4505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4505) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:9012](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9012) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
@@ -16451,10 +16451,10 @@ NK_API int nk_str_insert_text_runes ( struct nk_str * , int pos , const nk_rune 
 **Форма вызова [`nk_str_insert_text_runes`](../ui.lm2#L7270):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_runes(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_runes(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9055) · [Адаптер LMX: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258)
+**Реализация в заголовке:** [nuklear.h:9055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9055) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258)
 
 Источник: [nuklear.h:4509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4509) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258) · [nuklear.h:4509](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4509) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258) · [nuklear.h:9055](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9055) · [LMX adapter: ui.lm2:7258](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7258)
 
@@ -16484,10 +16484,10 @@ NK_API int nk_str_insert_text_utf8 ( struct nk_str * , int pos , const char * , 
 **Форма вызова [`nk_str_insert_text_utf8`](../ui.lm2#L7217):**
 
 ```lm2
-ui\nuklear\nk_str_insert_text_utf8(input_arg1 input_pos input_arg3 input_arg4)
+ui.nuklear\nk_str_insert_text_utf8(input_arg1 input_pos input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9022) · [Адаптер LMX: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
+**Реализация в заголовке:** [nuklear.h:9022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9022) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
 Источник: [nuklear.h:4507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4507) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178) · [nuklear.h:9022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9022) · [LMX adapter: ui.lm2:7178](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7178)
 
@@ -16514,7 +16514,7 @@ NK_API int nk_str_len ( const struct nk_str * )
 **Форма вызова [`nk_str_len`](../ui.lm2#L7851):**
 
 ```lm2
-ui\nuklear\nk_str_len(input_arg1)
+ui.nuklear\nk_str_len(input_arg1)
 ```
 
 <a id="worked-capi_0d50edddd812c115"></a>
@@ -16523,12 +16523,12 @@ ui\nuklear\nk_str_len(input_arg1)
 Сравним результат `nk_str_len` с порогом 16, включая саму границу.
 
 ```lm2
-int: measured := ui\nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
+int: measured := ui.nuklear\nk_str_len(inputStructNkStr1), atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [nuklear.h:9266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9266) · [Адаптер LMX: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
+**Реализация в заголовке:** [nuklear.h:9266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9266) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
 
 Источник: [nuklear.h:4525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4525) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
 
@@ -16555,10 +16555,10 @@ NK_API int nk_str_len_char ( const struct nk_str * )
 **Форма вызова [`nk_str_len_char`](../ui.lm2#L7857):**
 
 ```lm2
-ui\nuklear\nk_str_len_char(input_arg1)
+ui.nuklear\nk_str_len_char(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9273) · [Адаптер LMX: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
+**Реализация в заголовке:** [nuklear.h:9273](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9273) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
 
 Источник: [nuklear.h:4526](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4526) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7845)
 
@@ -16584,10 +16584,10 @@ NK_API void nk_str_remove_chars ( struct nk_str * , int len )
 **Форма вызова [`nk_str_remove_chars`](../ui.lm2#L7127):**
 
 ```lm2
-ui\nuklear\nk_str_remove_chars(input_arg1 input_len)
+ui.nuklear\nk_str_remove_chars(input_arg1 input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9086) · [Адаптер LMX: ui.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7120)
+**Реализация в заголовке:** [nuklear.h:9086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9086) · [LMX adapter: ui.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7120)
 
 Источник: [nuklear.h:4512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4512) · [LMX adapter: ui.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7120) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7120](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7120)
 
@@ -16613,10 +16613,10 @@ NK_API void nk_str_remove_runes ( struct nk_str * str , int len )
 **Форма вызова [`nk_str_remove_runes`](../ui.lm2#L7150):**
 
 ```lm2
-ui\nuklear\nk_str_remove_runes(input_str input_len)
+ui.nuklear\nk_str_remove_runes(input_str input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9096) · [Адаптер LMX: ui.lm2:7143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7143)
+**Реализация в заголовке:** [nuklear.h:9096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9096) · [LMX adapter: ui.lm2:7143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7143)
 
 Источник: [nuklear.h:4513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4513) · [LMX adapter: ui.lm2:7143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7143) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:7143](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7143)
 
@@ -16644,10 +16644,10 @@ NK_API nk_rune nk_str_rune_at ( const struct nk_str * , int pos )
 **Форма вызова [`nk_str_rune_at`](../ui.lm2#L2092):**
 
 ```lm2
-ui\nuklear\nk_str_rune_at(input_arg1 input_pos)
+ui.nuklear\nk_str_rune_at(input_arg1 input_pos)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9244) · [Адаптер LMX: ui.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2084)
+**Реализация в заголовке:** [nuklear.h:9244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9244) · [LMX adapter: ui.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2084)
 
 Источник: [nuklear.h:4519](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4519) · [LMX adapter: ui.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2084) · [nuklear.h:4482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4482) · [LMX adapter: ui.lm2:2084](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2084)
 
@@ -16675,10 +16675,10 @@ NK_API int nk_strfilter ( const char * text , const char * regexp )
 **Форма вызова [`nk_strfilter`](../ui.lm2#L953):**
 
 ```lm2
-ui\nuklear\nk_strfilter(input_text input_regexp)
+ui.nuklear\nk_strfilter(input_text input_regexp)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7170) · [Адаптер LMX: ui.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-947)
+**Реализация в заголовке:** [nuklear.h:7170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7170) · [LMX adapter: ui.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-947)
 
 Источник: [nuklear.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4078) · [LMX adapter: ui.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-947) · [nuklear.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4078) · [LMX adapter: ui.lm2:947](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-947)
 
@@ -16706,10 +16706,10 @@ NK_API int nk_stricmp ( const char * s1 , const char * s2 )
 **Форма вызова [`nk_stricmp`](../ui.lm2#L934):**
 
 ```lm2
-ui\nuklear\nk_stricmp(input_s1 input_s2)
+ui.nuklear\nk_stricmp(input_s1 input_s2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7101) · [Адаптер LMX: ui.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-928)
+**Реализация в заголовке:** [nuklear.h:7101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7101) · [LMX adapter: ui.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-928)
 
 Источник: [nuklear.h:4069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4069) · [LMX adapter: ui.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-928) · [nuklear.h:4069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4069) · [LMX adapter: ui.lm2:928](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-928)
 
@@ -16738,10 +16738,10 @@ NK_API int nk_stricmpn ( const char * s1 , const char * s2 , int n )
 **Форма вызова [`nk_stricmpn`](../ui.lm2#L1272):**
 
 ```lm2
-ui\nuklear\nk_stricmpn(input_s1 input_s2 input_n)
+ui.nuklear\nk_stricmpn(input_s1 input_s2 input_n)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7123) · [Адаптер LMX: ui.lm2:1264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1264)
+**Реализация в заголовке:** [nuklear.h:7123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7123) · [LMX adapter: ui.lm2:1264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1264)
 
 Источник: [nuklear.h:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4070) · [LMX adapter: ui.lm2:1264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1264) · [nuklear.h:4070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4070) · [LMX adapter: ui.lm2:1264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1264)
 
@@ -16788,10 +16788,10 @@ for (i = 0; i < 3; ++i) {
 **Форма вызова [`nk_strlen`](../ui.lm2#L943):**
 
 ```lm2
-ui\nuklear\nk_strlen(input_str)
+ui.nuklear\nk_strlen(input_str)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7001) · [Адаптер LMX: ui.lm2:938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-938)
+**Реализация в заголовке:** [nuklear.h:7001](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7001) · [LMX adapter: ui.lm2:938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-938)
 
 Источник: [nuklear.h:4068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4068) · [LMX adapter: ui.lm2:938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-938) · [overview.c:1148](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1148)
 
@@ -16820,10 +16820,10 @@ NK_API int nk_strmatch_fuzzy_string ( char const * str , char const * pattern , 
 **Форма вызова [`nk_strmatch_fuzzy_string`](../ui.lm2#L1285):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_string(input_str input_pattern input_out_score)
+ui.nuklear\nk_strmatch_fuzzy_string(input_str input_pattern input_out_score)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7308) · [Адаптер LMX: ui.lm2:1277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1277)
+**Реализация в заголовке:** [nuklear.h:7308](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7308) · [LMX adapter: ui.lm2:1277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1277)
 
 Источник: [nuklear.h:4079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4079) · [LMX adapter: ui.lm2:1277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1277) · [nuklear.h:4079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4079) · [LMX adapter: ui.lm2:1277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1277)
 
@@ -16853,10 +16853,10 @@ NK_API int nk_strmatch_fuzzy_text ( const char * txt , int txt_len , const char 
 **Форма вызова [`nk_strmatch_fuzzy_text`](../ui.lm2#L1313):**
 
 ```lm2
-ui\nuklear\nk_strmatch_fuzzy_text(input_txt input_txt_len input_pattern input_out_score)
+ui.nuklear\nk_strmatch_fuzzy_text(input_txt input_txt_len input_pattern input_out_score)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7187) · [Адаптер LMX: ui.lm2:1302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1302)
+**Реализация в заголовке:** [nuklear.h:7187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7187) · [LMX adapter: ui.lm2:1302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1302)
 
 Источник: [nuklear.h:4080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4080) · [LMX adapter: ui.lm2:1302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1302) · [nuklear.h:4080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4080) · [LMX adapter: ui.lm2:1302](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1302)
 
@@ -16905,10 +16905,10 @@ NK_API void nk_stroke_arc ( struct nk_command_buffer * , float cx , float cy , f
 **Форма вызова [`nk_stroke_arc`](../ui.lm2#L2560):**
 
 ```lm2
-ui\nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
+ui.nuklear\nk_stroke_arc(input_arg1 input_cx input_cy input_radius input_a_min input_a_max input_line_thickness input_arg8)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9537) · [Адаптер LMX: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546)
+**Реализация в заголовке:** [nuklear.h:9537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9537) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546)
 
 Источник: [nuklear.h:4901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4901) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546) · [canvas.c:101](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-101) · [nuklear.h:4901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4901) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2546](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2546)
 
@@ -16955,10 +16955,10 @@ NK_API void nk_stroke_circle ( struct nk_command_buffer * , struct nk_rect , flo
 **Форма вызова [`nk_stroke_circle`](../ui.lm2#L2681):**
 
 ```lm2
-ui\nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
+ui.nuklear\nk_stroke_circle(input_arg1 input_arg2 input_line_thickness input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9494) · [Адаптер LMX: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670)
+**Реализация в заголовке:** [nuklear.h:9494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9494) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670)
 
 Источник: [nuklear.h:4900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4900) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670) · [canvas.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-99) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2670](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2670)
 
@@ -17013,10 +17013,10 @@ NK_API void nk_stroke_curve ( struct nk_command_buffer * , float , float , float
 **Форма вызова [`nk_stroke_curve`](../ui.lm2#L2521):**
 
 ```lm2
-ui\nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
+ui.nuklear\nk_stroke_curve(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_line_thickness input_arg11)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9399) · [Адаптер LMX: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504)
+**Реализация в заголовке:** [nuklear.h:9399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9399) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504)
 
 Источник: [nuklear.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4898) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504) · [canvas.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-98) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504) · [nuklear.h:4898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4898) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504) · [nuklear.h:9399](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9399) · [LMX adapter: ui.lm2:2504](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2504)
 
@@ -17069,10 +17069,10 @@ canvas_end(ctx, &canvas);
 **Форма вызова [`nk_stroke_line`](../ui.lm2#L2614):**
 
 ```lm2
-ui\nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
+ui.nuklear\nk_stroke_line(input_b input_x0 input_y0 input_x1 input_y1 input_line_thickness input_arg7)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9382) · [Адаптер LMX: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600)
+**Реализация в заголовке:** [nuklear.h:9382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9382) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600)
 
 Источник: [nuklear.h:4896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4896) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600) · [nuklear.h:4897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4897) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600) · [canvas.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-96) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600) · [nuklear.h:4897](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4897) · [LMX adapter: ui.lm2:2600](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2600)
 
@@ -17121,10 +17121,10 @@ NK_API void nk_stroke_polygon ( struct nk_command_buffer * , const float * point
 **Форма вызова [`nk_stroke_polygon`](../ui.lm2#L2466):**
 
 ```lm2
-ui\nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
+ui.nuklear\nk_stroke_polygon(input_arg1 input_points input_point_count input_line_thickness input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9625) · [Адаптер LMX: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453)
+**Реализация в заголовке:** [nuklear.h:9625](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9625) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453)
 
 Источник: [nuklear.h:4904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4904) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453) · [canvas.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-84) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453) · [nuklear.h:4904](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4904) · [LMX adapter: ui.lm2:2453](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2453)
 
@@ -17173,10 +17173,10 @@ nk_stroke_triangle(canvas.painter, x + 370, y + 250, x + 470, y + 250, x + 420, 
 **Форма вызова [`nk_stroke_polyline`](../ui.lm2#L2483):**
 
 ```lm2
-ui\nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
+ui.nuklear\nk_stroke_polyline(input_arg1 input_points input_point_count input_line_thickness input_col)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9667) · [Адаптер LMX: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470)
+**Реализация в заголовке:** [nuklear.h:9667](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9667) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470)
 
 Источник: [nuklear.h:4903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4903) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470) · [canvas.c:93](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-93) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470) · [nuklear.h:4903](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4903) · [LMX adapter: ui.lm2:2470](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2470)
 
@@ -17225,10 +17225,10 @@ NK_API void nk_stroke_rect ( struct nk_command_buffer * , struct nk_rect , float
 **Форма вызова [`nk_stroke_rect`](../ui.lm2#L2665):**
 
 ```lm2
-ui\nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
+ui.nuklear\nk_stroke_rect(input_arg1 input_arg2 input_rounding input_line_thickness input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9422) · [Адаптер LMX: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653)
+**Реализация в заголовке:** [nuklear.h:9422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9422) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653)
 
 Источник: [nuklear.h:4899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4899) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653) · [canvas.c:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-97) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653) · [nuklear.h:4899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4899) · [LMX adapter: ui.lm2:2653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2653)
 
@@ -17279,10 +17279,10 @@ NK_API void nk_stroke_triangle ( struct nk_command_buffer * , float , float , fl
 **Форма вызова [`nk_stroke_triangle`](../ui.lm2#L2541):**
 
 ```lm2
-ui\nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
+ui.nuklear\nk_stroke_triangle(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_line_thichness input_arg9)
 ```
 
-**Реализация в заголовке:** [nuklear.h:9571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9571) · [Адаптер LMX: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526)
+**Реализация в заголовке:** [nuklear.h:9571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9571) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526)
 
 Источник: [nuklear.h:4902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4902) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526) · [canvas.c:100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-100) · [nuklear.h:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4888) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526) · [nuklear.h:4902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4902) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526) · [nuklear.h:9571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-9571) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:2526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2526)
 
@@ -17310,10 +17310,10 @@ NK_API double nk_strtod ( const char * str , char * * endptr )
 **Форма вызова [`nk_strtod`](../ui.lm2#L1356):**
 
 ```lm2
-ui\nuklear\nk_strtod(input_str input_endptr)
+ui.nuklear\nk_strtod(input_str input_endptr)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7034) · [Адаптер LMX: ui.lm2:1349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1349)
+**Реализация в заголовке:** [nuklear.h:7034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7034) · [LMX adapter: ui.lm2:1349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1349)
 
 Источник: [nuklear.h:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4076) · [LMX adapter: ui.lm2:1349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1349) · [nuklear.h:4076](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4076) · [LMX adapter: ui.lm2:1349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1349)
 
@@ -17341,10 +17341,10 @@ NK_API float nk_strtof ( const char * str , char * * endptr )
 **Форма вызова [`nk_strtof`](../ui.lm2#L1367):**
 
 ```lm2
-ui\nuklear\nk_strtof(input_str input_endptr)
+ui.nuklear\nk_strtof(input_str input_endptr)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7092) · [Адаптер LMX: ui.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1360)
+**Реализация в заголовке:** [nuklear.h:7092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7092) · [LMX adapter: ui.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1360)
 
 Источник: [nuklear.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4072) · [LMX adapter: ui.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1360) · [nuklear.h:4072](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4072) · [LMX adapter: ui.lm2:1360](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1360)
 
@@ -17372,10 +17372,10 @@ NK_API int nk_strtoi ( const char * str , char * * endptr )
 **Форма вызова [`nk_strtoi`](../ui.lm2#L1378):**
 
 ```lm2
-ui\nuklear\nk_strtoi(input_str input_endptr)
+ui.nuklear\nk_strtoi(input_str input_endptr)
 ```
 
-**Реализация в заголовке:** [nuklear.h:7009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7009) · [Адаптер LMX: ui.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1371)
+**Реализация в заголовке:** [nuklear.h:7009](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-7009) · [LMX adapter: ui.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1371)
 
 Источник: [nuklear.h:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4071) · [LMX adapter: ui.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1371) · [nuklear.h:4071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4071) · [LMX adapter: ui.lm2:1371](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1371)
 
@@ -17400,10 +17400,10 @@ NK_API void nk_style_default ( struct nk_context * )
 **Форма вызова [`nk_style_default`](../ui.lm2#L8109):**
 
 ```lm2
-ui\nuklear\nk_style_default(input_arg1)
+ui.nuklear\nk_style_default(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18713) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:18713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18713) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3929](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3929) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -17429,10 +17429,10 @@ NK_API void nk_style_from_table ( struct nk_context * , const struct nk_color * 
 **Форма вызова [`nk_style_from_table`](../ui.lm2#L5661):**
 
 ```lm2
-ui\nuklear\nk_style_from_table(input_arg1 input_arg2)
+ui.nuklear\nk_style_from_table(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18798) · [Адаптер LMX: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5653)
+**Реализация в заголовке:** [nuklear.h:18798](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18798) · [LMX adapter: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5653)
 
 Источник: [nuklear.h:3930](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3930) · [LMX adapter: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5653) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5653) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:5653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5653)
 
@@ -17459,7 +17459,7 @@ NK_API const char * nk_style_get_color_by_name ( enum nk_style_colors )
 **Форма вызова [`nk_style_get_color_by_name`](../ui.lm2#L1082):**
 
 ```lm2
-ui\nuklear\nk_style_get_color_by_name(input_arg1)
+ui.nuklear\nk_style_get_color_by_name(input_arg1)
 ```
 
 <a id="worked-capi_710a340570033087"></a>
@@ -17468,13 +17468,13 @@ ui\nuklear\nk_style_get_color_by_name(input_arg1)
 Сохраним адрес, возвращённый `nk_style_get_color_by_name`, и проверим его перед обращением к данным.
 
 ```lm2
-const: address :@char ui\nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
+const: address :@char ui.nuklear\nk_style_get_color_by_name(inputEnumNkStyleColors1)
 hasAddress :int (address != 0)
 ```
 
 Ноль означает, что адреса нет. У ненулевого адреса срок действия определяется правилами библиотеки.
 
-**Реализация в заголовке:** [nuklear.h:18761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18761) · [Адаптер LMX: ui.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1077)
+**Реализация в заголовке:** [nuklear.h:18761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18761) · [LMX adapter: ui.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1077)
 
 Источник: [nuklear.h:3933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3933) · [LMX adapter: ui.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1077) · [nuklear.h:3933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3933) · [LMX adapter: ui.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1077) · [nuklear.h:18761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18761) · [LMX adapter: ui.lm2:1077](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1077)
 
@@ -17499,10 +17499,10 @@ NK_API void nk_style_hide_cursor ( struct nk_context * )
 **Форма вызова [`nk_style_hide_cursor`](../ui.lm2#L8115):**
 
 ```lm2
-ui\nuklear\nk_style_hide_cursor(input_arg1)
+ui.nuklear\nk_style_hide_cursor(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19566) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:19566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19566) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3937) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -17549,10 +17549,10 @@ if (!nk_begin(ctx, "Canvas", nk_rect(x, y, width, height), NK_WINDOW_NO_SCROLLBA
 **Форма вызова [`nk_style_item_color`](../ui.lm2#L8344):**
 
 ```lm2
-ui\nuklear\nk_style_item_color(input_arg1)
+ui.nuklear\nk_style_item_color(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18766) · [Адаптер LMX: ui.lm2:8339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8339)
+**Реализация в заголовке:** [nuklear.h:18766](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18766) · [LMX adapter: ui.lm2:8339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8339)
 
 Источник: [nuklear.h:5651](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5651) · [LMX adapter: ui.lm2:8339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8339) · [canvas.c:21](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-21) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:8339](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8339)
 
@@ -17577,10 +17577,10 @@ NK_API struct nk_style_item nk_style_item_hide ( void )
 **Форма вызова [`nk_style_item_hide`](../ui.lm2#L7503):**
 
 ```lm2
-ui\nuklear\nk_style_item_hide()
+ui.nuklear\nk_style_item_hide()
 ```
 
-**Реализация в заголовке:** [nuklear.h:18790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18790) · [Адаптер LMX: ui.lm2:7498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7498)
+**Реализация в заголовке:** [nuklear.h:18790](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18790) · [LMX adapter: ui.lm2:7498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7498)
 
 Источник: [nuklear.h:5654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5654) · [LMX adapter: ui.lm2:7498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7498)
 
@@ -17607,10 +17607,10 @@ NK_API struct nk_style_item nk_style_item_image ( struct nk_image img )
 **Форма вызова [`nk_style_item_image`](../ui.lm2#L8370):**
 
 ```lm2
-ui\nuklear\nk_style_item_image(input_img)
+ui.nuklear\nk_style_item_image(input_img)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18774) · [Адаптер LMX: ui.lm2:8364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8364)
+**Реализация в заголовке:** [nuklear.h:18774](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18774) · [LMX adapter: ui.lm2:8364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8364)
 
 Источник: [nuklear.h:5652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5652) · [LMX adapter: ui.lm2:8364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8364) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:8364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8364)
 
@@ -17637,10 +17637,10 @@ NK_API struct nk_style_item nk_style_item_nine_slice ( struct nk_nine_slice slic
 **Форма вызова [`nk_style_item_nine_slice`](../ui.lm2#L8380):**
 
 ```lm2
-ui\nuklear\nk_style_item_nine_slice(input_slice)
+ui.nuklear\nk_style_item_nine_slice(input_slice)
 ```
 
-**Реализация в заголовке:** [nuklear.h:18782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18782) · [Адаптер LMX: ui.lm2:8375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8375)
+**Реализация в заголовке:** [nuklear.h:18782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-18782) · [LMX adapter: ui.lm2:8375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8375)
 
 Источник: [nuklear.h:5653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5653) · [LMX adapter: ui.lm2:8375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8375) · [nuklear.h:5653](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-5653) · [LMX adapter: ui.lm2:8375](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8375)
 
@@ -17666,10 +17666,10 @@ NK_API void nk_style_load_all_cursors ( struct nk_context * , const struct nk_cu
 **Форма вызова [`nk_style_load_all_cursors`](../ui.lm2#L5689):**
 
 ```lm2
-ui\nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
+ui.nuklear\nk_style_load_all_cursors(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19581) · [Адаптер LMX: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682)
+**Реализация в заголовке:** [nuklear.h:19581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19581) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682)
 
 Источник: [nuklear.h:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3932) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682) · [nuklear.h:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3932) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682) · [nuklear.h:19581](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19581) · [LMX adapter: ui.lm2:5682](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5682)
 
@@ -17696,10 +17696,10 @@ NK_API void nk_style_load_cursor ( struct nk_context * , enum nk_style_cursor , 
 **Форма вызова [`nk_style_load_cursor`](../ui.lm2#L4684):**
 
 ```lm2
-ui\nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_load_cursor(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19571) · [Адаптер LMX: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675)
+**Реализация в заголовке:** [nuklear.h:19571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19571) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675)
 
 Источник: [nuklear.h:3931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3931) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675) · [nuklear.h:3931](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3931) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675) · [nuklear.h:19571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19571) · [LMX adapter: ui.lm2:4675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4675)
 
@@ -17726,7 +17726,7 @@ NK_API nk_bool nk_style_pop_color ( struct nk_context * )
 **Форма вызова [`nk_style_pop_color`](../ui.lm2#L7906):**
 
 ```lm2
-ui\nuklear\nk_style_pop_color(input_arg1)
+ui.nuklear\nk_style_pop_color(input_arg1)
 ```
 
 Источник: [nuklear.h:3951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3951) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
@@ -17754,7 +17754,7 @@ NK_API nk_bool nk_style_pop_flags ( struct nk_context * )
 **Форма вызова [`nk_style_pop_flags`](../ui.lm2#L7912):**
 
 ```lm2
-ui\nuklear\nk_style_pop_flags(input_arg1)
+ui.nuklear\nk_style_pop_flags(input_arg1)
 ```
 
 Источник: [nuklear.h:3950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3950) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
@@ -17802,7 +17802,7 @@ if (nk_group_begin(ctx, "Notebook", NK_WINDOW_BORDER))
 **Форма вызова [`nk_style_pop_float`](../ui.lm2#L7918):**
 
 ```lm2
-ui\nuklear\nk_style_pop_float(input_arg1)
+ui.nuklear\nk_style_pop_float(input_arg1)
 ```
 
 Источник: [nuklear.h:3947](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3947) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [overview.c:1159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1159) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
@@ -17830,10 +17830,10 @@ NK_API nk_bool nk_style_pop_font ( struct nk_context * )
 **Форма вызова [`nk_style_pop_font`](../ui.lm2#L7924):**
 
 ```lm2
-ui\nuklear\nk_style_pop_font(input_arg1)
+ui.nuklear\nk_style_pop_font(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19486) · [Адаптер LMX: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
+**Реализация в заголовке:** [nuklear.h:19486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19486) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
 
 Источник: [nuklear.h:3946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3946) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
 
@@ -17860,7 +17860,7 @@ NK_API nk_bool nk_style_pop_style_item ( struct nk_context * )
 **Форма вызова [`nk_style_pop_style_item`](../ui.lm2#L7930):**
 
 ```lm2
-ui\nuklear\nk_style_pop_style_item(input_arg1)
+ui.nuklear\nk_style_pop_style_item(input_arg1)
 ```
 
 Источник: [nuklear.h:3949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3949) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7894](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7894)
@@ -17908,7 +17908,7 @@ if (nk_group_begin(ctx, "Notebook", NK_WINDOW_BORDER))
 **Форма вызова [`nk_style_pop_vec2`](../ui.lm2#L7936):**
 
 ```lm2
-ui\nuklear\nk_style_pop_vec2(input_arg1)
+ui.nuklear\nk_style_pop_vec2(input_arg1)
 ```
 
 <a id="worked-capi_6dac48410905e479"></a>
@@ -17918,7 +17918,7 @@ ui\nuklear\nk_style_pop_vec2(input_arg1)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_style_pop_vec2(inputStructNkContext1)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_style_pop_vec2(inputStructNkContext1)
 if: flag
     matches += 1
 ```
@@ -17952,7 +17952,7 @@ NK_API nk_bool nk_style_push_color ( struct nk_context * , struct nk_color * , s
 **Форма вызова [`nk_style_push_color`](../ui.lm2#L6047):**
 
 ```lm2
-ui\nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_color(input_arg1 input_arg2 input_arg3)
 ```
 
 Источник: [nuklear.h:3944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3944) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6037) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6037) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:6037](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6037)
@@ -17982,7 +17982,7 @@ NK_API nk_bool nk_style_push_flags ( struct nk_context * , nk_flags * , nk_flags
 **Форма вызова [`nk_style_push_flags`](../ui.lm2#L5943):**
 
 ```lm2
-ui\nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_flags(input_arg1 input_arg2 input_arg3)
 ```
 
 Источник: [nuklear.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3943) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5933) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5933) · [nuklear.h:19538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19538) · [LMX adapter: ui.lm2:5933](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5933)
@@ -18032,7 +18032,7 @@ for (i = 0; i < 3; ++i) {
 **Форма вызова [`nk_style_push_float`](../ui.lm2#L5928):**
 
 ```lm2
-ui\nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_float(input_arg1 input_arg2 input_arg3)
 ```
 
 Источник: [nuklear.h:3940](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3940) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5918) · [overview.c:1143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1143) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5918) · [nuklear.h:19536](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19536) · [LMX adapter: ui.lm2:5918](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5918)
@@ -18061,10 +18061,10 @@ NK_API nk_bool nk_style_push_font ( struct nk_context * , const struct nk_user_f
 **Форма вызова [`nk_style_push_font`](../ui.lm2#L5901):**
 
 ```lm2
-ui\nuklear\nk_style_push_font(input_arg1 input_arg2)
+ui.nuklear\nk_style_push_font(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19466) · [Адаптер LMX: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
+**Реализация в заголовке:** [nuklear.h:19466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19466) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
 
 Источник: [nuklear.h:3939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3939) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882) · [nuklear.h:4262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4262) · [LMX adapter: ui.lm2:5882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5882)
 
@@ -18093,7 +18093,7 @@ NK_API nk_bool nk_style_push_style_item ( struct nk_context * , struct nk_style_
 **Форма вызова [`nk_style_push_style_item`](../ui.lm2#L6118):**
 
 ```lm2
-ui\nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_style_item(input_arg1 input_arg2 input_arg3)
 ```
 
 Источник: [nuklear.h:3942](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3942) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6108) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6108) · [nuklear.h:19535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19535) · [LMX adapter: ui.lm2:6108](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6108)
@@ -18143,7 +18143,7 @@ for (i = 0; i < 3; ++i) {
 **Форма вызова [`nk_style_push_vec2`](../ui.lm2#L6133):**
 
 ```lm2
-ui\nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_style_push_vec2(input_arg1 input_arg2 input_arg3)
 ```
 
 Источник: [nuklear.h:3941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3941) · [LMX adapter: ui.lm2:6123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6123) · [overview.c:1142](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1142) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:6123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-6123)
@@ -18172,10 +18172,10 @@ NK_API nk_bool nk_style_set_cursor ( struct nk_context * , enum nk_style_cursor 
 **Форма вызова [`nk_style_set_cursor`](../ui.lm2#L4670):**
 
 ```lm2
-ui\nuklear\nk_style_set_cursor(input_arg1 input_arg2)
+ui.nuklear\nk_style_set_cursor(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19548) · [Адаптер LMX: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662)
+**Реализация в заголовке:** [nuklear.h:19548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19548) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662)
 
 Источник: [nuklear.h:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3935) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662) · [nuklear.h:3935](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3935) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662) · [nuklear.h:19548](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19548) · [LMX adapter: ui.lm2:4662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4662)
 
@@ -18201,10 +18201,10 @@ NK_API void nk_style_set_font ( struct nk_context * , const struct nk_user_font 
 **Форма вызова [`nk_style_set_font`](../ui.lm2#L5913):**
 
 ```lm2
-ui\nuklear\nk_style_set_font(input_arg1 input_arg2)
+ui.nuklear\nk_style_set_font(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19453) · [Адаптер LMX: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5905)
+**Реализация в заголовке:** [nuklear.h:19453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19453) · [LMX adapter: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5905)
 
 Источник: [nuklear.h:3934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3934) · [LMX adapter: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5905) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5905) · [nuklear.h:4262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4262) · [LMX adapter: ui.lm2:5905](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5905)
 
@@ -18229,10 +18229,10 @@ NK_API void nk_style_show_cursor ( struct nk_context * )
 **Форма вызова [`nk_style_show_cursor`](../ui.lm2#L8121):**
 
 ```lm2
-ui\nuklear\nk_style_show_cursor(input_arg1)
+ui.nuklear\nk_style_show_cursor(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:19561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19561) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:19561](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-19561) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3936](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3936) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -18266,10 +18266,10 @@ NK_API struct nk_nine_slice nk_sub9slice_handle ( nk_handle , nk_ushort w , nk_u
 **Форма вызова [`nk_sub9slice_handle`](../ui.lm2#L1492):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_handle(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24788) · [Адаптер LMX: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477)
+**Реализация в заголовке:** [nuklear.h:24788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24788) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477)
 
 Источник: [nuklear.h:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4041) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477) · [nuklear.h:24788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24788) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477) · [nuklear.h:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4041) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1477](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1477)
 
@@ -18303,10 +18303,10 @@ NK_API struct nk_nine_slice nk_sub9slice_id ( int , nk_ushort w , nk_ushort h , 
 **Форма вызова [`nk_sub9slice_id`](../ui.lm2#L1442):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_id(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24773) · [Адаптер LMX: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427)
+**Реализация в заголовке:** [nuklear.h:24773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24773) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427)
 
 Источник: [nuklear.h:4040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4040) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427) · [nuklear.h:4040](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4040) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427) · [nuklear.h:24773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24773) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1427](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1427)
 
@@ -18340,10 +18340,10 @@ NK_API struct nk_nine_slice nk_sub9slice_ptr ( void * , nk_ushort w , nk_ushort 
 **Форма вызова [`nk_sub9slice_ptr`](../ui.lm2#L1556):**
 
 ```lm2
-ui\nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
+ui.nuklear\nk_sub9slice_ptr(input_arg1 input_w input_h input_sub_region input_l input_t input_r input_b)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24758) · [Адаптер LMX: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541)
+**Реализация в заголовке:** [nuklear.h:24758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24758) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541)
 
 Источник: [nuklear.h:4039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4039) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541) · [nuklear.h:4039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4039) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541) · [nuklear.h:24758](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24758) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1541)
 
@@ -18373,10 +18373,10 @@ NK_API struct nk_image nk_subimage_handle ( nk_handle , nk_ushort w , nk_ushort 
 **Форма вызова [`nk_subimage_handle`](../ui.lm2#L1472):**
 
 ```lm2
-ui\nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_handle(input_arg1 input_w input_h input_sub_region)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24659) · [Адаптер LMX: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462)
+**Реализация в заголовке:** [nuklear.h:24659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24659) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462)
 
 Источник: [nuklear.h:4029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4029) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462) · [nuklear.h:24659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24659) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462) · [nuklear.h:4029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4029) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1462](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1462)
 
@@ -18406,10 +18406,10 @@ NK_API struct nk_image nk_subimage_id ( int , nk_ushort w , nk_ushort h , struct
 **Форма вызова [`nk_subimage_id`](../ui.lm2#L1422):**
 
 ```lm2
-ui\nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_id(input_arg1 input_w input_h input_sub_region)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24646) · [Адаптер LMX: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412)
+**Реализация в заголовке:** [nuklear.h:24646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24646) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412)
 
 Источник: [nuklear.h:4028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4028) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412) · [nuklear.h:4028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4028) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412) · [nuklear.h:24646](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24646) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1412)
 
@@ -18439,10 +18439,10 @@ NK_API struct nk_image nk_subimage_ptr ( void * , nk_ushort w , nk_ushort h , st
 **Форма вызова [`nk_subimage_ptr`](../ui.lm2#L1536):**
 
 ```lm2
-ui\nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
+ui.nuklear\nk_subimage_ptr(input_arg1 input_w input_h input_sub_region)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24633) · [Адаптер LMX: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526)
+**Реализация в заголовке:** [nuklear.h:24633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24633) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526)
 
 Источник: [nuklear.h:4027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4027) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526) · [nuklear.h:4027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4027) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526) · [nuklear.h:24633](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24633) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:1526](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1526)
 
@@ -18490,10 +18490,10 @@ NK_API void nk_text ( struct nk_context * , const char * , int , nk_flags )
 **Форма вызова [`nk_text`](../ui.lm2#L3390):**
 
 ```lm2
-ui\nuklear\nk_text(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_text(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24319) · [Адаптер LMX: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379)
+**Реализация в заголовке:** [nuklear.h:24319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24319) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379)
 
 Источник: [nuklear.h:3356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3356) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379) · [overview.c:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-185) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379) · [nuklear.h:24319](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24319) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379) · [nuklear.h:3356](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3356) · [LMX adapter: ui.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3379)
 
@@ -18522,10 +18522,10 @@ NK_API void nk_text_colored ( struct nk_context * , const char * , int , nk_flag
 **Форма вызова [`nk_text_colored`](../ui.lm2#L3520):**
 
 ```lm2
-ui\nuklear\nk_text_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_text_colored(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24155) · [Адаптер LMX: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507)
+**Реализация в заголовке:** [nuklear.h:24155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24155) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507)
 
 Источник: [nuklear.h:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3357) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507) · [nuklear.h:24155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24155) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507) · [nuklear.h:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3357) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:3507](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3507)
 
@@ -18552,10 +18552,10 @@ NK_API void nk_text_wrap ( struct nk_context * , const char * , int )
 **Форма вызова [`nk_text_wrap`](../ui.lm2#L3154):**
 
 ```lm2
-ui\nuklear\nk_text_wrap(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_text_wrap(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24326) · [Адаптер LMX: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3145)
+**Реализация в заголовке:** [nuklear.h:24326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24326) · [LMX adapter: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3145)
 
 Источник: [nuklear.h:3358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3358) · [LMX adapter: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3145) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3145) · [nuklear.h:24326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24326) · [LMX adapter: ui.lm2:3145](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3145)
 
@@ -18583,10 +18583,10 @@ NK_API void nk_text_wrap_colored ( struct nk_context * , const char * , int , st
 **Форма вызова [`nk_text_wrap_colored`](../ui.lm2#L3716):**
 
 ```lm2
-ui\nuklear\nk_text_wrap_colored(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_text_wrap_colored(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24182) · [Адаптер LMX: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705)
+**Реализация в заголовке:** [nuklear.h:24182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24182) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705)
 
 Источник: [nuklear.h:3359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3359) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705) · [nuklear.h:24182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24182) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:3705](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3705)
 
@@ -18613,10 +18613,10 @@ NK_API nk_bool nk_textedit_cut ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_cut`](../ui.lm2#L8276):**
 
 ```lm2
-ui\nuklear\nk_textedit_cut(input_arg1)
+ui.nuklear\nk_textedit_cut(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27697) · [Адаптер LMX: ui.lm2:8270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8270)
+**Реализация в заголовке:** [nuklear.h:27697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27697) · [LMX adapter: ui.lm2:8270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8270)
 
 Источник: [nuklear.h:4641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4641) · [LMX adapter: ui.lm2:8270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8270) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8270)
 
@@ -18643,10 +18643,10 @@ NK_API void nk_textedit_delete ( struct nk_text_edit * , int where , int len )
 **Форма вызова [`nk_textedit_delete`](../ui.lm2#L7385):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete(input_arg1 input_where input_len)
+ui.nuklear\nk_textedit_delete(input_arg1 input_where input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27584) · [Адаптер LMX: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7377)
+**Реализация в заголовке:** [nuklear.h:27584](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27584) · [LMX adapter: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7377)
 
 Источник: [nuklear.h:4638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4638) · [LMX adapter: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7377) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7377) · [nuklear.h:4638](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4638) · [LMX adapter: ui.lm2:7377](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7377)
 
@@ -18671,10 +18671,10 @@ NK_API void nk_textedit_delete_selection ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_delete_selection`](../ui.lm2#L8285):**
 
 ```lm2
-ui\nuklear\nk_textedit_delete_selection(input_arg1)
+ui.nuklear\nk_textedit_delete_selection(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27592) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:27592](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27592) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4639](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4639) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18699,10 +18699,10 @@ NK_API void nk_textedit_free ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_free`](../ui.lm2#L8291):**
 
 ```lm2
-ui\nuklear\nk_textedit_free(input_arg1)
+ui.nuklear\nk_textedit_free(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28396) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:28396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28396) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4636) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18729,10 +18729,10 @@ NK_API void nk_textedit_init ( struct nk_text_edit * , const struct nk_allocator
 **Форма вызова [`nk_textedit_init`](../ui.lm2#L7414):**
 
 ```lm2
-ui\nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
+ui.nuklear\nk_textedit_init(input_arg1 input_arg2 input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28368) · [Адаптер LMX: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404)
+**Реализация в заголовке:** [nuklear.h:28368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28368) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404)
 
 Источник: [nuklear.h:4634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4634) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404) · [nuklear.h:512](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-512) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404) · [nuklear.h:4634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4634) · [LMX adapter: ui.lm2:7404](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7404)
 
@@ -18759,7 +18759,7 @@ NK_API void nk_textedit_init_default ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_init_default`](../ui.lm2#L8298):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_default(input_arg1)
+ui.nuklear\nk_textedit_init_default(input_arg1)
 ```
 
 <a id="worked-capi_7cf94e8ea44d964d"></a>
@@ -18769,13 +18769,13 @@ ui\nuklear\nk_textedit_init_default(input_arg1)
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_textedit_init_default(inputStructNkTextEdit1)
+    ui.nuklear\nk_textedit_init_default(inputStructNkTextEdit1)
     settingsChanged := 0
 ```
 
 При следующем проходе вызов будет пропущен. После новой правки нужно снова установить флаг.
 
-**Реализация в заголовке:** [nuklear.h:28379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28379) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:28379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28379) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4630](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4630) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4632) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18802,10 +18802,10 @@ NK_API void nk_textedit_init_fixed ( struct nk_text_edit * , void * memory , nk_
 **Форма вызова [`nk_textedit_init_fixed`](../ui.lm2#L7399):**
 
 ```lm2
-ui\nuklear\nk_textedit_init_fixed(input_arg1 input_memory input_size)
+ui.nuklear\nk_textedit_init_fixed(input_arg1 input_memory input_size)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28358) · [Адаптер LMX: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7390)
+**Реализация в заголовке:** [nuklear.h:28358](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28358) · [LMX adapter: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7390)
 
 Источник: [nuklear.h:4635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4635) · [LMX adapter: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7390) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7390) · [nuklear.h:4635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4635) · [LMX adapter: ui.lm2:7390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7390)
 
@@ -18834,10 +18834,10 @@ NK_API nk_bool nk_textedit_paste ( struct nk_text_edit * , char const * , int le
 **Форма вызова [`nk_textedit_paste`](../ui.lm2#L7359):**
 
 ```lm2
-ui\nuklear\nk_textedit_paste(input_arg1 input_arg2 input_len)
+ui.nuklear\nk_textedit_paste(input_arg1 input_arg2 input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27710) · [Адаптер LMX: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349)
+**Реализация в заголовке:** [nuklear.h:27710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27710) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349)
 
 Источник: [nuklear.h:4642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4642) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349) · [nuklear.h:4642](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4642) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349) · [nuklear.h:27710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27710) · [LMX adapter: ui.lm2:7349](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7349)
 
@@ -18862,10 +18862,10 @@ NK_API void nk_textedit_redo ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_redo`](../ui.lm2#L8304):**
 
 ```lm2
-ui\nuklear\nk_textedit_redo(input_arg1)
+ui.nuklear\nk_textedit_redo(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28263) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:28263](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28263) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4644](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4644) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18890,10 +18890,10 @@ NK_API void nk_textedit_select_all ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_select_all`](../ui.lm2#L8310):**
 
 ```lm2
-ui\nuklear\nk_textedit_select_all(input_arg1)
+ui.nuklear\nk_textedit_select_all(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28389) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:28389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28389) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4640) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18920,10 +18920,10 @@ NK_API void nk_textedit_text ( struct nk_text_edit * , const char * , int total_
 **Форма вызова [`nk_textedit_text`](../ui.lm2#L7372):**
 
 ```lm2
-ui\nuklear\nk_textedit_text(input_arg1 input_arg2 input_total_len)
+ui.nuklear\nk_textedit_text(input_arg1 input_arg2 input_total_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:27735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27735) · [Адаптер LMX: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363)
+**Реализация в заголовке:** [nuklear.h:27735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27735) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363)
 
 Источник: [nuklear.h:4637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4637) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363) · [nuklear.h:27735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-27735) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363) · [nuklear.h:4637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4637) · [LMX adapter: ui.lm2:7363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7363)
 
@@ -18948,10 +18948,10 @@ NK_API void nk_textedit_undo ( struct nk_text_edit * )
 **Форма вызова [`nk_textedit_undo`](../ui.lm2#L8316):**
 
 ```lm2
-ui\nuklear\nk_textedit_undo(input_arg1)
+ui.nuklear\nk_textedit_undo(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:28196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28196) · [Адаптер LMX: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
+**Реализация в заголовке:** [nuklear.h:28196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-28196) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
 Источник: [nuklear.h:4643](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4643) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280) · [nuklear.h:4601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4601) · [LMX adapter: ui.lm2:8280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8280)
 
@@ -18997,10 +18997,10 @@ bounds = nk_widget_bounds(ctx);
 **Форма вызова [`nk_tooltip`](../ui.lm2#L2809):**
 
 ```lm2
-ui\nuklear\nk_tooltip(input_arg1 input_arg2)
+ui.nuklear\nk_tooltip(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31359) · [Адаптер LMX: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
+**Реализация в заголовке:** [nuklear.h:31359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31359) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
 
 Источник: [nuklear.h:3839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3839) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795) · [overview.c:882](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-882) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795) · [nuklear.h:31359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31359) · [LMX adapter: ui.lm2:2795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2795)
 
@@ -19028,10 +19028,10 @@ NK_API nk_bool nk_tooltip_begin ( struct nk_context * , float width )
 **Форма вызова [`nk_tooltip_begin`](../ui.lm2#L5140):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin(input_arg1 input_width)
+ui.nuklear\nk_tooltip_begin(input_arg1 input_width)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31184) · [Адаптер LMX: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5132)
+**Реализация в заголовке:** [nuklear.h:31184](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31184) · [LMX adapter: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5132)
 
 Источник: [nuklear.h:3850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3850) · [LMX adapter: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5132) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5132) · [nuklear.h:3850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3850) · [LMX adapter: ui.lm2:5132](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5132)
 
@@ -19061,10 +19061,10 @@ NK_API nk_bool nk_tooltip_begin_offset ( struct nk_context * , float , enum nk_t
 **Форма вызова [`nk_tooltip_begin_offset`](../ui.lm2#L5170):**
 
 ```lm2
-ui\nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
+ui.nuklear\nk_tooltip_begin_offset(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31191) · [Адаптер LMX: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158)
+**Реализация в заголовке:** [nuklear.h:31191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31191) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158)
 
 Источник: [nuklear.h:3851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3851) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158) · [nuklear.h:3851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3851) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158) · [nuklear.h:31191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31191) · [LMX adapter: ui.lm2:5158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5158)
 
@@ -19089,10 +19089,10 @@ NK_API void nk_tooltip_end ( struct nk_context * )
 **Форма вызова [`nk_tooltip_end`](../ui.lm2#L8127):**
 
 ```lm2
-ui\nuklear\nk_tooltip_end(input_arg1)
+ui.nuklear\nk_tooltip_end(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31271) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:31271](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31271) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3852](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3852) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -19140,10 +19140,10 @@ if (nk_input_is_mouse_hovering_rect(in, bounds)) {
 **Форма вызова [`nk_tooltip_offset`](../ui.lm2#L3082):**
 
 ```lm2
-ui\nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
+ui.nuklear\nk_tooltip_offset(input_ctx input_text input_position input_offset)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31321) · [Адаптер LMX: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3072)
+**Реализация в заголовке:** [nuklear.h:31321](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31321) · [LMX adapter: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3072)
 
 Источник: [nuklear.h:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3840) · [LMX adapter: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3072) · [overview.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-906) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3072) · [nuklear.h:3840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3840) · [LMX adapter: ui.lm2:3072](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3072)
 
@@ -19248,10 +19248,10 @@ NK_API void nk_tooltipfv ( struct nk_context * , NK_PRINTF_FORMAT_STRING const c
 **Форма вызова [`nk_tooltipfv`](../ui.lm2#L5607):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_tooltipfv(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31389) · [Адаптер LMX: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
+**Реализация в заголовке:** [nuklear.h:31389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31389) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
 
 Источник: [nuklear.h:3846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3846) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590) · [nuklear.h:31389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31389) · [LMX adapter: ui.lm2:5590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5590)
 
@@ -19280,10 +19280,10 @@ NK_API void nk_tooltipfv_offset ( struct nk_context * , enum nk_tooltip_pos , st
 **Форма вызова [`nk_tooltipfv_offset`](../ui.lm2#L4910):**
 
 ```lm2
-ui\nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+ui.nuklear\nk_tooltipfv_offset(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:31382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31382) · [Адаптер LMX: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4897)
+**Реализация в заголовке:** [nuklear.h:31382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31382) · [LMX adapter: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4897)
 
 Источник: [nuklear.h:3848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3848) · [LMX adapter: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4897) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4897) · [nuklear.h:31382](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-31382) · [LMX adapter: ui.lm2:4897](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4897)
 
@@ -19318,10 +19318,10 @@ NK_API nk_bool nk_tree_element_image_push_hashed ( struct nk_context * , enum nk
 **Форма вызова [`nk_tree_element_image_push_hashed`](../ui.lm2#L5034):**
 
 ```lm2
-ui\nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
+ui.nuklear\nk_tree_element_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23357) · [Адаптер LMX: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012)
+**Реализация в заголовке:** [nuklear.h:23357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23357) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012)
 
 Источник: [nuklear.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3285) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012) · [nuklear.h:3285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3285) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012) · [nuklear.h:23357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23357) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012) · [nuklear.h:465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-465) · [LMX adapter: ui.lm2:5012](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5012)
 
@@ -19366,10 +19366,10 @@ nk_tree_pop(ctx);
 **Форма вызова [`nk_tree_element_pop`](../ui.lm2#L8133):**
 
 ```lm2
-ui\nuklear\nk_tree_element_pop(input_arg1)
+ui.nuklear\nk_tree_element_pop(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23364) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:23364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23364) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3286](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3286) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:1123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-1123) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -19403,10 +19403,10 @@ NK_API nk_bool nk_tree_element_push_hashed ( struct nk_context * , enum nk_tree_
 **Форма вызова [`nk_tree_element_push_hashed`](../ui.lm2#L4961):**
 
 ```lm2
-ui\nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
+ui.nuklear\nk_tree_element_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_selected input_hash input_len input_seed)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23350) · [Адаптер LMX: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942)
+**Реализация в заголовке:** [nuklear.h:23350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23350) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942)
 
 Источник: [nuklear.h:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3284) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942) · [nuklear.h:3284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3284) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942) · [nuklear.h:23350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23350) · [LMX adapter: ui.lm2:4942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4942)
 
@@ -19442,7 +19442,7 @@ NK_API nk_bool nk_tree_image_push_hashed ( struct nk_context * , enum nk_tree_ty
 **Форма вызова [`nk_tree_image_push_hashed`](../ui.lm2#L5064):**
 
 ```lm2
-ui\nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
+ui.nuklear\nk_tree_image_push_hashed(input_arg1 input_arg2 input_arg3 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 <details>
@@ -19453,7 +19453,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23200) · [Адаптер LMX: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039)
+**Реализация в заголовке:** [nuklear.h:23200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23200) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039)
 
 Источник: [nuklear.h:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3196) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3217) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:3207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3207) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:23200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23200) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:3208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3208) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039) · [nuklear.h:3217](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3217) · [LMX adapter: ui.lm2:5039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5039)
 
@@ -19500,7 +19500,7 @@ if (nk_tree_state_push(ctx, NK_TREE_TAB, "EDIT", &state)) {
 **Форма вызова [`nk_tree_pop`](../ui.lm2#L8140):**
 
 ```lm2
-ui\nuklear\nk_tree_pop(input_arg1)
+ui.nuklear\nk_tree_pop(input_arg1)
 ```
 
 <a id="worked-capi_32608a5b40f2167e"></a>
@@ -19510,7 +19510,7 @@ ui\nuklear\nk_tree_pop(input_arg1)
 
 ```lm2
 if: hasItem
-    ui\nuklear\nk_tree_pop(inputStructNkContext1)
+    ui.nuklear\nk_tree_pop(inputStructNkContext1)
     calls += 1
 ```
 
@@ -19524,7 +19524,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23207) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:23207](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23207) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3219) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:3230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3230) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [overview.c:77](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-77) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -19559,7 +19559,7 @@ NK_API nk_bool nk_tree_push_hashed ( struct nk_context * , enum nk_tree_type , c
 **Форма вызова [`nk_tree_push_hashed`](../ui.lm2#L4937):**
 
 ```lm2
-ui\nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
+ui.nuklear\nk_tree_push_hashed(input_arg1 input_arg2 input_title input_initial_state input_hash input_len input_seed)
 ```
 
 <details>
@@ -19570,7 +19570,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23193) · [Адаптер LMX: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915)
+**Реализация в заголовке:** [nuklear.h:23193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23193) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915)
 
 Источник: [nuklear.h:3129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3129) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915) · [nuklear.h:3149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3149) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915) · [nuklear.h:3140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3140) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915) · [nuklear.h:23193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23193) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915) · [nuklear.h:3149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3149) · [LMX adapter: ui.lm2:4915](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4915)
 
@@ -19603,7 +19603,7 @@ NK_API nk_bool nk_tree_state_image_push ( struct nk_context * , enum nk_tree_typ
 **Форма вызова [`nk_tree_state_image_push`](../ui.lm2#L5007):**
 
 ```lm2
-ui\nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
+ui.nuklear\nk_tree_state_image_push(input_arg1 input_arg2 input_arg3 input_title input_state)
 ```
 
 <details>
@@ -19614,7 +19614,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23168) · [Адаптер LMX: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988)
+**Реализация в заголовке:** [nuklear.h:23168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23168) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988)
 
 Источник: [nuklear.h:3250](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3250) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988) · [nuklear.h:3267](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3267) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988) · [nuklear.h:3261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3261) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988) · [nuklear.h:23168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23168) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988) · [nuklear.h:3260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3260) · [LMX adapter: ui.lm2:4988](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4988)
 
@@ -19641,7 +19641,7 @@ NK_API void nk_tree_state_pop ( struct nk_context * )
 **Форма вызова [`nk_tree_state_pop`](../ui.lm2#L8147):**
 
 ```lm2
-ui\nuklear\nk_tree_state_pop(input_arg1)
+ui.nuklear\nk_tree_state_pop(input_arg1)
 ```
 
 <details>
@@ -19652,7 +19652,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23174) · [Адаптер LMX: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
+**Реализация в заголовке:** [nuklear.h:23174](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23174) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
 Источник: [nuklear.h:3269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3269) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:3280](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3280) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7952)
 
@@ -19704,7 +19704,7 @@ if (nk_tree_state_push(ctx, NK_TREE_TAB, "FILE", &state)) {
 **Форма вызова [`nk_tree_state_push`](../ui.lm2#L4983):**
 
 ```lm2
-ui\nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
+ui.nuklear\nk_tree_state_push(input_arg1 input_arg2 input_title input_state)
 ```
 
 <details>
@@ -19715,7 +19715,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:23162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23162) · [Адаптер LMX: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966)
+**Реализация в заголовке:** [nuklear.h:23162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23162) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966)
 
 Источник: [nuklear.h:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3232) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966) · [nuklear.h:3248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3248) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966) · [overview.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-70) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966) · [nuklear.h:3242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3242) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966) · [nuklear.h:23162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23162) · [LMX adapter: ui.lm2:4966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4966)
 
@@ -19744,10 +19744,10 @@ NK_API void nk_triangle_from_direction ( struct nk_vec2 * result , struct nk_rec
 **Форма вызова [`nk_triangle_from_direction`](../ui.lm2#L7430):**
 
 ```lm2
-ui\nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
+ui.nuklear\nk_triangle_from_direction(input_result input_r input_pad_x input_pad_y input_arg5)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6831) · [Адаптер LMX: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419)
+**Реализация в заголовке:** [nuklear.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6831) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419)
 
 Источник: [nuklear.h:4048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4048) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419) · [nuklear.h:4048](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4048) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419) · [nuklear.h:6831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6831) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:7419](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7419)
 
@@ -19778,10 +19778,10 @@ NK_API const char * nk_utf_at ( const char * buffer , int length , int index , n
 **Форма вызова [`nk_utf_at`](../ui.lm2#L1330):**
 
 ```lm2
-ui\nuklear\nk_utf_at(input_buffer input_length input_index input_unicode input_len)
+ui.nuklear\nk_utf_at(input_buffer input_length input_index input_unicode input_len)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8530) · [Адаптер LMX: ui.lm2:1318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1318)
+**Реализация в заголовке:** [nuklear.h:8530](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8530) · [LMX adapter: ui.lm2:1318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1318)
 
 Источник: [nuklear.h:4089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4089) · [LMX adapter: ui.lm2:1318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1318) · [nuklear.h:4089](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4089) · [LMX adapter: ui.lm2:1318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1318)
 
@@ -19810,10 +19810,10 @@ NK_API int nk_utf_decode ( const char * , nk_rune * , int )
 **Форма вызова [`nk_utf_decode`](../ui.lm2#L1344):**
 
 ```lm2
-ui\nuklear\nk_utf_decode(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_utf_decode(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8459) · [Адаптер LMX: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1335)
+**Реализация в заголовке:** [nuklear.h:8459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8459) · [LMX adapter: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1335)
 
 Источник: [nuklear.h:4086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4086) · [LMX adapter: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1335) · [nuklear.h:4086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4086) · [LMX adapter: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1335) · [nuklear.h:8459](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8459) · [LMX adapter: ui.lm2:1335](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1335)
 
@@ -19842,10 +19842,10 @@ NK_API int nk_utf_encode ( nk_rune , char * , int )
 **Форма вызова [`nk_utf_encode`](../ui.lm2#L1506):**
 
 ```lm2
-ui\nuklear\nk_utf_encode(input_arg1 input_arg2 input_arg3)
+ui.nuklear\nk_utf_encode(input_arg1 input_arg2 input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:8492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8492) · [Адаптер LMX: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1497)
+**Реализация в заголовке:** [nuklear.h:8492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8492) · [LMX adapter: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1497)
 
 Источник: [nuklear.h:4087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4087) · [LMX adapter: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1497) · [nuklear.h:4087](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4087) · [LMX adapter: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1497) · [nuklear.h:8492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8492) · [LMX adapter: ui.lm2:1497](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1497)
 
@@ -19873,7 +19873,7 @@ NK_API int nk_utf_len ( const char * , int byte_len )
 **Форма вызова [`nk_utf_len`](../ui.lm2#L1297):**
 
 ```lm2
-ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
+ui.nuklear\nk_utf_len(input_arg1 input_byte_len)
 ```
 
 <a id="worked-capi_a9639d1458ff17a8"></a>
@@ -19883,13 +19883,13 @@ ui\nuklear\nk_utf_len(input_arg1 input_byte_len)
 
 ```lm2
 int:
-    measured := ui\nuklear\nk_utf_len(inputCharPtr1 byte_len)
+    measured := ui.nuklear\nk_utf_len(inputCharPtr1 byte_len)
     atLeast16 := measured >= 16
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [nuklear.h:8507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8507) · [Адаптер LMX: ui.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1290)
+**Реализация в заголовке:** [nuklear.h:8507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8507) · [LMX adapter: ui.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1290)
 
 Источник: [nuklear.h:4088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4088) · [LMX adapter: ui.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1290) · [nuklear.h:8507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-8507) · [LMX adapter: ui.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1290) · [nuklear.h:4088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4088) · [LMX adapter: ui.lm2:1290](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1290)
 
@@ -19916,10 +19916,10 @@ NK_API void nk_value_bool ( struct nk_context * , const char * prefix , int )
 **Форма вызова [`nk_value_bool`](../ui.lm2#L3167):**
 
 ```lm2
-ui\nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_bool(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24278) · [Адаптер LMX: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
+**Реализация в заголовке:** [nuklear.h:24278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24278) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
 
 Источник: [nuklear.h:3375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3375) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:3375](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3375) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:24278](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24278) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
 
@@ -19946,10 +19946,10 @@ NK_API void nk_value_color_byte ( struct nk_context * , const char * prefix , st
 **Форма вызова [`nk_value_color_byte`](../ui.lm2#L4195):**
 
 ```lm2
-ui\nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_byte(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24299) · [Адаптер LMX: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
+**Реализация в заголовке:** [nuklear.h:24299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24299) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
 Источник: [nuklear.h:3379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3379) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:3379](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3379) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
@@ -19976,10 +19976,10 @@ NK_API void nk_value_color_float ( struct nk_context * , const char * prefix , s
 **Форма вызова [`nk_value_color_float`](../ui.lm2#L4203):**
 
 ```lm2
-ui\nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_float(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24304) · [Адаптер LMX: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
+**Реализация в заголовке:** [nuklear.h:24304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24304) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
 Источник: [nuklear.h:3380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3380) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:3380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3380) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
@@ -20006,10 +20006,10 @@ NK_API void nk_value_color_hex ( struct nk_context * , const char * prefix , str
 **Форма вызова [`nk_value_color_hex`](../ui.lm2#L4211):**
 
 ```lm2
-ui\nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_color_hex(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24311) · [Адаптер LMX: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
+**Реализация в заголовке:** [nuklear.h:24311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24311) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
 Источник: [nuklear.h:3381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3381) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-457) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186) · [nuklear.h:3381](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3381) · [LMX adapter: ui.lm2:4186](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4186)
 
@@ -20036,10 +20036,10 @@ NK_API void nk_value_float ( struct nk_context * , const char * prefix , float )
 **Форма вызова [`nk_value_float`](../ui.lm2#L3096):**
 
 ```lm2
-ui\nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_float(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24293) · [Адаптер LMX: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087)
+**Реализация в заголовке:** [nuklear.h:24293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24293) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087)
 
 Источник: [nuklear.h:3378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3378) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087) · [nuklear.h:3378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3378) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087) · [nuklear.h:24293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24293) · [LMX adapter: ui.lm2:3087](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3087)
 
@@ -20066,10 +20066,10 @@ NK_API void nk_value_int ( struct nk_context * , const char * prefix , int )
 **Форма вызова [`nk_value_int`](../ui.lm2#L3175):**
 
 ```lm2
-ui\nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_int(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24283) · [Адаптер LMX: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
+**Реализация в заголовке:** [nuklear.h:24283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24283) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
 
 Источник: [nuklear.h:3376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3376) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:3376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3376) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158) · [nuklear.h:24283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24283) · [LMX adapter: ui.lm2:3158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3158)
 
@@ -20096,10 +20096,10 @@ NK_API void nk_value_uint ( struct nk_context * , const char * prefix , unsigned
 **Форма вызова [`nk_value_uint`](../ui.lm2#L4388):**
 
 ```lm2
-ui\nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
+ui.nuklear\nk_value_uint(input_arg1 input_prefix input_arg3)
 ```
 
-**Реализация в заголовке:** [nuklear.h:24288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24288) · [Адаптер LMX: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379)
+**Реализация в заголовке:** [nuklear.h:24288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24288) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379)
 
 Источник: [nuklear.h:3377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3377) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379) · [nuklear.h:3377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3377) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379) · [nuklear.h:24288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-24288) · [LMX adapter: ui.lm2:4379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4379)
 
@@ -20147,10 +20147,10 @@ if (!nk_begin(ctx, "Canvas", nk_rect(x, y, width, height), NK_WINDOW_NO_SCROLLBA
 **Форма вызова [`nk_vec2`](../ui.lm2#L1160):**
 
 ```lm2
-ui\nuklear\nk_vec2(input_x input_y)
+ui.nuklear\nk_vec2(input_x input_y)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6792) · [Адаптер LMX: ui.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1154)
+**Реализация в заголовке:** [nuklear.h:6792](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6792) · [LMX adapter: ui.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1154)
 
 Источник: [nuklear.h:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4050) · [LMX adapter: ui.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1154) · [canvas.c:19](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-19) · [nuklear.h:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4050) · [LMX adapter: ui.lm2:1154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1154)
 
@@ -20178,10 +20178,10 @@ NK_API struct nk_vec2 nk_vec2i ( int x , int y )
 **Форма вызова [`nk_vec2i`](../ui.lm2#L1247):**
 
 ```lm2
-ui\nuklear\nk_vec2i(input_x input_y)
+ui.nuklear\nk_vec2i(input_x input_y)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6799) · [Адаптер LMX: ui.lm2:1241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1241)
+**Реализация в заголовке:** [nuklear.h:6799](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6799) · [LMX adapter: ui.lm2:1241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1241)
 
 Источник: [nuklear.h:4051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4051) · [LMX adapter: ui.lm2:1241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1241) · [nuklear.h:4051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4051) · [LMX adapter: ui.lm2:1241](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1241)
 
@@ -20208,10 +20208,10 @@ NK_API struct nk_vec2 nk_vec2iv ( const int * xy )
 **Форма вызова [`nk_vec2iv`](../ui.lm2#L1063):**
 
 ```lm2
-ui\nuklear\nk_vec2iv(input_xy)
+ui.nuklear\nk_vec2iv(input_xy)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6812) · [Адаптер LMX: ui.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1058)
+**Реализация в заголовке:** [nuklear.h:6812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6812) · [LMX adapter: ui.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1058)
 
 Источник: [nuklear.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4053) · [LMX adapter: ui.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1058) · [nuklear.h:4053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4053) · [LMX adapter: ui.lm2:1058](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1058)
 
@@ -20238,10 +20238,10 @@ NK_API struct nk_vec2 nk_vec2v ( const float * xy )
 **Форма вызова [`nk_vec2v`](../ui.lm2#L1008):**
 
 ```lm2
-ui\nuklear\nk_vec2v(input_xy)
+ui.nuklear\nk_vec2v(input_xy)
 ```
 
-**Реализация в заголовке:** [nuklear.h:6807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6807) · [Адаптер LMX: ui.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1003)
+**Реализация в заголовке:** [nuklear.h:6807](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-6807) · [LMX adapter: ui.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1003)
 
 Источник: [nuklear.h:4052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4052) · [LMX adapter: ui.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1003) · [nuklear.h:4052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-4052) · [LMX adapter: ui.lm2:1003](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1003)
 
@@ -20289,10 +20289,10 @@ static void
 **Форма вызова [`nk_widget`](../ui.lm2#L7072):**
 
 ```lm2
-ui\nuklear\nk_widget(input_arg1 input_arg2)
+ui.nuklear\nk_widget(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23846) · [Адаптер LMX: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7064)
+**Реализация в заголовке:** [nuklear.h:23846](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23846) · [LMX adapter: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7064)
 
 Источник: [nuklear.h:3325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3325) · [LMX adapter: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7064) · [canvas.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-32) · [nuklear.h:461](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-461) · [LMX adapter: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7064) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7064)
 
@@ -20339,10 +20339,10 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 300), bounds)) {
 **Форма вызова [`nk_widget_bounds`](../ui.lm2#L7617):**
 
 ```lm2
-ui\nuklear\nk_widget_bounds(input_arg1)
+ui.nuklear\nk_widget_bounds(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23718) · [Адаптер LMX: ui.lm2:7611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
+**Реализация в заголовке:** [nuklear.h:23718](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23718) · [LMX adapter: ui.lm2:7611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
 
 Источник: [nuklear.h:3327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3327) · [LMX adapter: ui.lm2:7611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611) · [overview.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-810) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7611)
 
@@ -20387,10 +20387,10 @@ if (nk_tree_push(ctx, NK_TREE_TAB, "Widgets", NK_MINIMIZED))
 **Форма вызова [`nk_widget_disable_begin`](../ui.lm2#L8170):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_begin(input_ctx)
+ui.nuklear\nk_widget_disable_begin(input_ctx)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23927) · [Адаптер LMX: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+**Реализация в заголовке:** [nuklear.h:23927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23927) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
 Источник: [nuklear.h:3336](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3336) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [overview.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-165) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
@@ -20435,10 +20435,10 @@ if (nk_tree_push(ctx, NK_TREE_NODE, "Button", NK_MINIMIZED))
 **Форма вызова [`nk_widget_disable_end`](../ui.lm2#L8175):**
 
 ```lm2
-ui\nuklear\nk_widget_disable_end(input_ctx)
+ui.nuklear\nk_widget_disable_end(input_ctx)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23991) · [Адаптер LMX: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
+**Реализация в заголовке:** [nuklear.h:23991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23991) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
 Источник: [nuklear.h:3337](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3337) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151) · [overview.c:212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Foverview.c&lang=ru#line-212) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:8151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-8151)
 
@@ -20467,10 +20467,10 @@ NK_API nk_bool nk_widget_has_mouse_click_down ( const struct nk_context * , enum
 **Форма вызова [`nk_widget_has_mouse_click_down`](../ui.lm2#L1663):**
 
 ```lm2
-ui\nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
+ui.nuklear\nk_widget_has_mouse_click_down(input_arg1 input_arg2 input_down)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23823) · [Адаптер LMX: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653)
+**Реализация в заголовке:** [nuklear.h:23823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23823) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653)
 
 Источник: [nuklear.h:3334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3334) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653) · [nuklear.h:3334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3334) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653) · [nuklear.h:23823](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23823) · [LMX adapter: ui.lm2:1653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1653)
 
@@ -20497,10 +20497,10 @@ NK_API float nk_widget_height ( const struct nk_context * )
 **Форма вызова [`nk_widget_height`](../ui.lm2#L7591):**
 
 ```lm2
-ui\nuklear\nk_widget_height(input_arg1)
+ui.nuklear\nk_widget_height(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23765) · [Адаптер LMX: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
+**Реализация в заголовке:** [nuklear.h:23765](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23765) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
 
 Источник: [nuklear.h:3331](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3331) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
 
@@ -20527,10 +20527,10 @@ NK_API nk_bool nk_widget_is_hovered ( const struct nk_context * )
 **Форма вызова [`nk_widget_is_hovered`](../ui.lm2#L7607):**
 
 ```lm2
-ui\nuklear\nk_widget_is_hovered(input_arg1)
+ui.nuklear\nk_widget_is_hovered(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23777) · [Адаптер LMX: ui.lm2:7601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7601)
+**Реализация в заголовке:** [nuklear.h:23777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23777) · [LMX adapter: ui.lm2:7601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7601)
 
 Источник: [nuklear.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3332) · [LMX adapter: ui.lm2:7601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7601) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7601)
 
@@ -20558,10 +20558,10 @@ NK_API nk_bool nk_widget_is_mouse_clicked ( const struct nk_context * , enum nk_
 **Форма вызова [`nk_widget_is_mouse_clicked`](../ui.lm2#L1648):**
 
 ```lm2
-ui\nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
+ui.nuklear\nk_widget_is_mouse_clicked(input_arg1 input_arg2)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23800) · [Адаптер LMX: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640)
+**Реализация в заголовке:** [nuklear.h:23800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23800) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640)
 
 Источник: [nuklear.h:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3333) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640) · [nuklear.h:3333](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3333) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640) · [nuklear.h:23800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23800) · [LMX adapter: ui.lm2:1640](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1640)
 
@@ -20588,10 +20588,10 @@ NK_API struct nk_vec2 nk_widget_position ( const struct nk_context * )
 **Форма вызова [`nk_widget_position`](../ui.lm2#L7627):**
 
 ```lm2
-ui\nuklear\nk_widget_position(input_arg1)
+ui.nuklear\nk_widget_position(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23729) · [Адаптер LMX: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+**Реализация в заголовке:** [nuklear.h:23729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23729) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
 Источник: [nuklear.h:3328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3328) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
@@ -20618,10 +20618,10 @@ NK_API struct nk_vec2 nk_widget_size ( const struct nk_context * )
 **Форма вызова [`nk_widget_size`](../ui.lm2#L7633):**
 
 ```lm2
-ui\nuklear\nk_widget_size(input_arg1)
+ui.nuklear\nk_widget_size(input_arg1)
 ```
 
-**Реализация в заголовке:** [nuklear.h:23741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23741) · [Адаптер LMX: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
+**Реализация в заголовке:** [nuklear.h:23741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23741) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
 Источник: [nuklear.h:3329](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3329) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7621](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7621)
 
@@ -20648,7 +20648,7 @@ NK_API float nk_widget_width ( const struct nk_context * )
 **Форма вызова [`nk_widget_width`](../ui.lm2#L7597):**
 
 ```lm2
-ui\nuklear\nk_widget_width(input_arg1)
+ui.nuklear\nk_widget_width(input_arg1)
 ```
 
 <a id="worked-capi_a690eca7f174f7ec"></a>
@@ -20658,13 +20658,13 @@ ui\nuklear\nk_widget_width(input_arg1)
 
 ```lm2
 float:
-    observed := ui\nuklear\nk_widget_width(inputStructNkContext1)
+    observed := ui.nuklear\nk_widget_width(inputStructNkContext1)
     difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
 
-**Реализация в заголовке:** [nuklear.h:23753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23753) · [Адаптер LMX: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
+**Реализация в заголовке:** [nuklear.h:23753](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-23753) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
 
 Источник: [nuklear.h:3330](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-3330) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585) · [nuklear.h:549](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-549) · [LMX adapter: ui.lm2:7585](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7585)
 
@@ -20692,7 +20692,7 @@ NK_API void nk_window_close ( struct nk_context * ctx , const char * name )
 **Форма вызова [`nk_window_close`](../ui.lm2#L2833):**
 
 ```lm2
-ui\nuklear\nk_window_close(input_ctx input_name)
+ui.nuklear\nk_window_close(input_ctx input_name)
 ```
 
 <details>
@@ -20703,7 +20703,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21326) · [Адаптер LMX: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
+**Реализация в заголовке:** [nuklear.h:21326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21326) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
 
 Источник: [nuklear.h:2071](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2071) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825) · [nuklear.h:2084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2084) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
 
@@ -20732,7 +20732,7 @@ NK_API void nk_window_collapse ( struct nk_context * ctx , const char * name , e
 **Форма вызова [`nk_window_collapse`](../ui.lm2#L2985):**
 
 ```lm2
-ui\nuklear\nk_window_collapse(input_ctx input_name input_state)
+ui.nuklear\nk_window_collapse(input_ctx input_name input_state)
 ```
 
 <details>
@@ -20743,7 +20743,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21380) · [Адаптер LMX: ui.lm2:2975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2975)
+**Реализация в заголовке:** [nuklear.h:21380](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21380) · [LMX adapter: ui.lm2:2975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2975)
 
 Источник: [nuklear.h:2086](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2086) · [LMX adapter: ui.lm2:2975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2975) · [nuklear.h:2100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2100) · [LMX adapter: ui.lm2:2975](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2975)
 
@@ -20773,7 +20773,7 @@ NK_API void nk_window_collapse_if ( struct nk_context * ctx , const char * name 
 **Форма вызова [`nk_window_collapse_if`](../ui.lm2#L3002):**
 
 ```lm2
-ui\nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
+ui.nuklear\nk_window_collapse_if(input_ctx input_name input_state input_cond)
 ```
 
 <details>
@@ -20784,7 +20784,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21398) · [Адаптер LMX: ui.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2990)
+**Реализация в заголовке:** [nuklear.h:21398](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21398) · [LMX adapter: ui.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2990)
 
 Источник: [nuklear.h:2102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2102) · [LMX adapter: ui.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2990) · [nuklear.h:2117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2117) · [LMX adapter: ui.lm2:2990](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2990)
 
@@ -20814,7 +20814,7 @@ NK_API struct nk_window * nk_window_find ( const struct nk_context * ctx , const
 **Форма вызова [`nk_window_find`](../ui.lm2#L1635):**
 
 ```lm2
-ui\nuklear\nk_window_find(input_ctx input_name)
+ui.nuklear\nk_window_find(input_ctx input_name)
 ```
 
 <details>
@@ -20829,7 +20829,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21317) · [Адаптер LMX: ui.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1625)
+**Реализация в заголовке:** [nuklear.h:21317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21317) · [LMX adapter: ui.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1625)
 
 Источник: [nuklear.h:1600](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1600) · [LMX adapter: ui.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1625) · [nuklear.h:1616](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1616) · [LMX adapter: ui.lm2:1625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1625)
 
@@ -20880,7 +20880,7 @@ if (nk_contextual_begin(ctx, 0, nk_vec2(100, 220), nk_window_get_bounds(ctx))) {
 **Форма вызова [`nk_window_get_bounds`](../ui.lm2#L7743):**
 
 ```lm2
-ui\nuklear\nk_window_get_bounds(input_ctx)
+ui.nuklear\nk_window_get_bounds(input_ctx)
 ```
 
 <details>
@@ -20897,7 +20897,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092) · [Адаптер LMX: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+**Реализация в заголовке:** [nuklear.h:21092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21092) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
 Источник: [nuklear.h:1618](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1618) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:1635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1635) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [node_editor.c:320](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-320)
 
@@ -20946,7 +20946,7 @@ canvas_end(struct nk_context *ctx, struct nk_canvas *canvas)
 **Форма вызова [`nk_window_get_canvas`](../ui.lm2#L7702):**
 
 ```lm2
-ui\nuklear\nk_window_get_canvas(input_ctx)
+ui.nuklear\nk_window_get_canvas(input_ctx)
 ```
 
 <a id="worked-capi_11c04f70d2b9ff7c"></a>
@@ -20955,7 +20955,7 @@ ui\nuklear\nk_window_get_canvas(input_ctx)
 Сохраним адрес, возвращённый `nk_window_get_canvas`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@ui\nuklear\struct_nk_command_buffer ui\nuklear\nk_window_get_canvas(ctx)
+address :@ui.nuklear\struct_nk_command_buffer ui.nuklear\nk_window_get_canvas(ctx)
 hasAddress :int (address != 0)
 ```
 
@@ -20976,7 +20976,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21168) · [Адаптер LMX: ui.lm2:7694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7694)
+**Реализация в заголовке:** [nuklear.h:21168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21168) · [LMX adapter: ui.lm2:7694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7694)
 
 Источник: [nuklear.h:1816](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1816) · [LMX adapter: ui.lm2:7694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7694) · [nuklear.h:1833](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1833) · [LMX adapter: ui.lm2:7694](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7694) · [canvas.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-33)
 
@@ -21027,7 +21027,7 @@ NK_API struct nk_rect nk_window_get_content_region ( const struct nk_context * c
 **Форма вызова [`nk_window_get_content_region`](../ui.lm2#L7752):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region(input_ctx)
+ui.nuklear\nk_window_get_content_region(input_ctx)
 ```
 
 <details>
@@ -21044,7 +21044,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21132) · [Адаптер LMX: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
+**Реализация в заголовке:** [nuklear.h:21132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21132) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718)
 
 Источник: [nuklear.h:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1733) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [nuklear.h:1752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1752) · [LMX adapter: ui.lm2:7718](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7718) · [canvas.c:30](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fcanvas.c&lang=ru#line-30)
 
@@ -21075,7 +21075,7 @@ NK_API struct nk_vec2 nk_window_get_content_region_max ( const struct nk_context
 **Форма вызова [`nk_window_get_content_region_max`](../ui.lm2#L7765):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_max(input_ctx)
+ui.nuklear\nk_window_get_content_region_max(input_ctx)
 ```
 
 <details>
@@ -21092,7 +21092,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21149) · [Адаптер LMX: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+**Реализация в заголовке:** [nuklear.h:21149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21149) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
 Источник: [nuklear.h:1775](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1775) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1794) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
@@ -21121,7 +21121,7 @@ NK_API struct nk_vec2 nk_window_get_content_region_min ( const struct nk_context
 **Форма вызова [`nk_window_get_content_region_min`](../ui.lm2#L7775):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_min(input_ctx)
+ui.nuklear\nk_window_get_content_region_min(input_ctx)
 ```
 
 <details>
@@ -21138,7 +21138,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21140) · [Адаптер LMX: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+**Реализация в заголовке:** [nuklear.h:21140](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21140) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
 Источник: [nuklear.h:1754](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1754) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1773](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1773) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
@@ -21169,7 +21169,7 @@ NK_API struct nk_vec2 nk_window_get_content_region_size ( const struct nk_contex
 **Форма вызова [`nk_window_get_content_region_size`](../ui.lm2#L7783):**
 
 ```lm2
-ui\nuklear\nk_window_get_content_region_size(input_ctx)
+ui.nuklear\nk_window_get_content_region_size(input_ctx)
 ```
 
 <details>
@@ -21186,7 +21186,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159) · [Адаптер LMX: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+**Реализация в заголовке:** [nuklear.h:21159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21159) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
 Источник: [nuklear.h:1796](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1796) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1814) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
@@ -21217,7 +21217,7 @@ NK_API float nk_window_get_height ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_get_height`](../ui.lm2#L7644):**
 
 ```lm2
-ui\nuklear\nk_window_get_height(input_ctx)
+ui.nuklear\nk_window_get_height(input_ctx)
 ```
 
 <details>
@@ -21234,7 +21234,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21124) · [Адаптер LMX: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
+**Реализация в заголовке:** [nuklear.h:21124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21124) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
 
 Источник: [nuklear.h:1693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1693) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637) · [nuklear.h:1710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1710) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
 
@@ -21285,7 +21285,7 @@ if (nk_group_begin(ctx, it->name, NK_WINDOW_MOVABLE|NK_WINDOW_NO_SCROLLBAR|NK_WI
 **Форма вызова [`nk_window_get_panel`](../ui.lm2#L7714):**
 
 ```lm2
-ui\nuklear\nk_window_get_panel(input_ctx)
+ui.nuklear\nk_window_get_panel(input_ctx)
 ```
 
 <details>
@@ -21304,7 +21304,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177) · [Адаптер LMX: ui.lm2:7706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
+**Реализация в заголовке:** [nuklear.h:21177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21177) · [LMX adapter: ui.lm2:7706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706)
 
 Источник: [nuklear.h:1712](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1712) · [LMX adapter: ui.lm2:7706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706) · [nuklear.h:1731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1731) · [LMX adapter: ui.lm2:7706](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7706) · [node_editor.c:196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-196)
 
@@ -21335,7 +21335,7 @@ NK_API struct nk_vec2 nk_window_get_position ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_get_position`](../ui.lm2#L7790):**
 
 ```lm2
-ui\nuklear\nk_window_get_position(input_ctx)
+ui.nuklear\nk_window_get_position(input_ctx)
 ```
 
 <details>
@@ -21352,7 +21352,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100) · [Адаптер LMX: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+**Реализация в заголовке:** [nuklear.h:21100](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21100) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
 Источник: [nuklear.h:1637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1637) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1654](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1654) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
@@ -21381,7 +21381,7 @@ NK_API void nk_window_get_scroll ( const struct nk_context * ctx , nk_uint * off
 **Форма вызова [`nk_window_get_scroll`](../ui.lm2#L1732):**
 
 ```lm2
-ui\nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
+ui.nuklear\nk_window_get_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 <details>
@@ -21398,7 +21398,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185) · [Адаптер LMX: ui.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
+**Реализация в заголовке:** [nuklear.h:21185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21185) · [LMX adapter: ui.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
 
 Источник: [nuklear.h:1835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1835) · [LMX adapter: ui.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724) · [nuklear.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1851) · [LMX adapter: ui.lm2:1724](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1724)
 
@@ -21429,7 +21429,7 @@ NK_API struct nk_vec2 nk_window_get_size ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_get_size`](../ui.lm2#L7798):**
 
 ```lm2
-ui\nuklear\nk_window_get_size(input_ctx)
+ui.nuklear\nk_window_get_size(input_ctx)
 ```
 
 <a id="worked-capi_101be88a5c4fdcf0"></a>
@@ -21439,10 +21439,10 @@ ui\nuklear\nk_window_get_size(input_ctx)
 
 ```lm2
 ReadNkWindowGetSize:
-    const: ctx :@ui\nuklear\struct_nk_context
-    return: ui\nuklear\struct_nk_vec2
+    const: ctx :@ui.nuklear\struct_nk_context
+    return: ui.nuklear\struct_nk_vec2
     run:
-        return: ui\nuklear\nk_window_get_size(ctx)
+        return: ui.nuklear\nk_window_get_size(ctx)
 ```
 
 При вызове `run` получим значение типа `struct_nk_vec2`. Его можно передать следующему методу с таким же типом входа.
@@ -21461,7 +21461,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108) · [Адаптер LMX: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
+**Реализация в заголовке:** [nuklear.h:21108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21108) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
 Источник: [nuklear.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1656) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756) · [nuklear.h:1673](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1673) · [LMX adapter: ui.lm2:7756](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7756)
 
@@ -21492,7 +21492,7 @@ NK_API float nk_window_get_width ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_get_width`](../ui.lm2#L7651):**
 
 ```lm2
-ui\nuklear\nk_window_get_width(input_ctx)
+ui.nuklear\nk_window_get_width(input_ctx)
 ```
 
 <a id="worked-capi_7bec1053f7d2c881"></a>
@@ -21501,7 +21501,7 @@ ui\nuklear\nk_window_get_width(input_ctx)
 Измерим отклонение результата `nk_window_get_width` от опорного значения `reference`.
 
 ```lm2
-float: observed := ui\nuklear\nk_window_get_width(ctx), difference := observed - reference
+float: observed := ui.nuklear\nk_window_get_width(ctx), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -21520,7 +21520,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21116) · [Адаптер LMX: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
+**Реализация в заголовке:** [nuklear.h:21116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21116) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
 
 Источник: [nuklear.h:1675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1675) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637) · [nuklear.h:1691](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1691) · [LMX adapter: ui.lm2:7637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7637)
 
@@ -21549,7 +21549,7 @@ NK_API nk_bool nk_window_has_focus ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_has_focus`](../ui.lm2#L7674):**
 
 ```lm2
-ui\nuklear\nk_window_has_focus(input_ctx)
+ui.nuklear\nk_window_has_focus(input_ctx)
 ```
 
 <details>
@@ -21566,7 +21566,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21199) · [Адаптер LMX: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
+**Реализация в заголовке:** [nuklear.h:21199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21199) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
 Источник: [nuklear.h:1853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1853) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655) · [nuklear.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1869) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
@@ -21596,7 +21596,7 @@ NK_API nk_bool nk_window_is_active ( const struct nk_context * ctx , const char 
 **Форма вызова [`nk_window_is_active`](../ui.lm2#L1588):**
 
 ```lm2
-ui\nuklear\nk_window_is_active(input_ctx input_name)
+ui.nuklear\nk_window_is_active(input_ctx input_name)
 ```
 
 <details>
@@ -21607,7 +21607,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21302) · [Адаптер LMX: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
+**Реализация в заголовке:** [nuklear.h:21302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21302) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
 Источник: [nuklear.h:1941](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1941) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578) · [nuklear.h:1955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1955) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
@@ -21643,10 +21643,10 @@ parameter | Описание
 **Форма вызова [`nk_window_is_any_hovered`](../ui.lm2#L7683):**
 
 ```lm2
-ui\nuklear\nk_window_is_any_hovered(input_ctx)
+ui.nuklear\nk_window_is_any_hovered(input_ctx)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21223) · [Адаптер LMX: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
+**Реализация в заголовке:** [nuklear.h:21223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21223) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
 Источник: [nuklear.h:1957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1957) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655) · [nuklear.h:1970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1970) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
@@ -21698,7 +21698,7 @@ Parameter | Описание
 **Форма вызова [`nk_window_is_closed`](../ui.lm2#L1599):**
 
 ```lm2
-ui\nuklear\nk_window_is_closed(input_ctx input_name)
+ui.nuklear\nk_window_is_closed(input_ctx input_name)
 ```
 
 <a id="worked-capi_76a3eaa3ba1ebda7"></a>
@@ -21708,14 +21708,14 @@ ui\nuklear\nk_window_is_closed(input_ctx input_name)
 
 ```lm2
 matches :int 0
-flag :ui\nuklear\nk_bool ui\nuklear\nk_window_is_closed(ctx name)
+flag :ui.nuklear\nk_bool ui.nuklear\nk_window_is_closed(ctx name)
 if: flag
     matches += 1
 ```
 
 После одного вызова счётчик равен 1 для истинного ответа и 0 для ложного.
 
-**Реализация в заголовке:** [nuklear.h:21272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21272) · [Адаптер LMX: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
+**Реализация в заголовке:** [nuklear.h:21272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21272) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
 Источник: [nuklear.h:1907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1907) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578) · [nuklear.h:1922](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1922) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578) · [node_editor.c:341](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fnuklear%2Fdemo%2Fcommon%2Fnode_editor.c&lang=ru#line-341)
 
@@ -21752,10 +21752,10 @@ parameter | Описание
 **Форма вызова [`nk_window_is_collapsed`](../ui.lm2#L1610):**
 
 ```lm2
-ui\nuklear\nk_window_is_collapsed(input_ctx input_name)
+ui.nuklear\nk_window_is_collapsed(input_ctx input_name)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21257) · [Адаптер LMX: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
+**Реализация в заголовке:** [nuklear.h:21257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21257) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
 Источник: [nuklear.h:1889](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1889) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578) · [nuklear.h:1905](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1905) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
@@ -21792,10 +21792,10 @@ parameter | Описание
 **Форма вызова [`nk_window_is_hidden`](../ui.lm2#L1621):**
 
 ```lm2
-ui\nuklear\nk_window_is_hidden(input_ctx input_name)
+ui.nuklear\nk_window_is_hidden(input_ctx input_name)
 ```
 
-**Реализация в заголовке:** [nuklear.h:21287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21287) · [Адаптер LMX: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
+**Реализация в заголовке:** [nuklear.h:21287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21287) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
 Источник: [nuklear.h:1924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1924) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578) · [nuklear.h:1939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1939) · [LMX adapter: ui.lm2:1578](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-1578)
 
@@ -21824,7 +21824,7 @@ NK_API nk_bool nk_window_is_hovered ( const struct nk_context * ctx )
 **Форма вызова [`nk_window_is_hovered`](../ui.lm2#L7690):**
 
 ```lm2
-ui\nuklear\nk_window_is_hovered(input_ctx)
+ui.nuklear\nk_window_is_hovered(input_ctx)
 ```
 
 <details>
@@ -21841,7 +21841,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21208) · [Адаптер LMX: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
+**Реализация в заголовке:** [nuklear.h:21208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21208) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
 Источник: [nuklear.h:1871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1871) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655) · [nuklear.h:1887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1887) · [LMX adapter: ui.lm2:7655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-7655)
 
@@ -21870,7 +21870,7 @@ NK_API void nk_window_set_bounds ( struct nk_context * ctx , const char * name ,
 **Форма вызова [`nk_window_set_bounds`](../ui.lm2#L4274):**
 
 ```lm2
-ui\nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
+ui.nuklear\nk_window_set_bounds(input_ctx input_name input_bounds)
 ```
 
 <details>
@@ -21881,7 +21881,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339) · [Адаптер LMX: ui.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
+**Реализация в заголовке:** [nuklear.h:21339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21339) · [LMX adapter: ui.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
 
 Источник: [nuklear.h:1990](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-1990) · [LMX adapter: ui.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264) · [nuklear.h:2004](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2004) · [LMX adapter: ui.lm2:4264](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4264)
 
@@ -21909,7 +21909,7 @@ NK_API void nk_window_set_focus ( struct nk_context * ctx , const char * name )
 **Форма вызова [`nk_window_set_focus`](../ui.lm2#L2841):**
 
 ```lm2
-ui\nuklear\nk_window_set_focus(input_ctx input_name)
+ui.nuklear\nk_window_set_focus(input_ctx input_name)
 ```
 
 <a id="worked-capi_8ffda1c85d951b9d"></a>
@@ -21919,7 +21919,7 @@ ui\nuklear\nk_window_set_focus(input_ctx input_name)
 
 ```lm2
 if: settingsChanged
-    ui\nuklear\nk_window_set_focus(ctx name)
+    ui.nuklear\nk_window_set_focus(ctx name)
     settingsChanged := 0
 ```
 
@@ -21933,7 +21933,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21432) · [Адаптер LMX: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
+**Реализация в заголовке:** [nuklear.h:21432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21432) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
 
 Источник: [nuklear.h:2038](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2038) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825) · [nuklear.h:2051](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2051) · [LMX adapter: ui.lm2:2825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-2825)
 
@@ -21962,7 +21962,7 @@ NK_API void nk_window_set_position ( struct nk_context * ctx , const char * name
 **Форма вызова [`nk_window_set_position`](../ui.lm2#L4360):**
 
 ```lm2
-ui\nuklear\nk_window_set_position(input_ctx input_name input_pos)
+ui.nuklear\nk_window_set_position(input_ctx input_name input_pos)
 ```
 
 <details>
@@ -21973,7 +21973,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350) · [Адаптер LMX: ui.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
+**Реализация в заголовке:** [nuklear.h:21350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21350) · [LMX adapter: ui.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
 
 Источник: [nuklear.h:2006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2006) · [LMX adapter: ui.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350) · [nuklear.h:2020](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2020) · [LMX adapter: ui.lm2:4350](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4350)
 
@@ -22002,7 +22002,7 @@ NK_API void nk_window_set_scroll ( struct nk_context * ctx , nk_uint offset_x , 
 **Форма вызова [`nk_window_set_scroll`](../ui.lm2#L5585):**
 
 ```lm2
-ui\nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
+ui.nuklear\nk_window_set_scroll(input_ctx input_offset_x input_offset_y)
 ```
 
 <details>
@@ -22019,7 +22019,7 @@ Parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368) · [Адаптер LMX: ui.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
+**Реализация в заголовке:** [nuklear.h:21368](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21368) · [LMX adapter: ui.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
 
 Источник: [nuklear.h:2053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2053) · [LMX adapter: ui.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577) · [nuklear.h:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2069) · [LMX adapter: ui.lm2:5577](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-5577)
 
@@ -22048,7 +22048,7 @@ NK_API void nk_window_set_size ( struct nk_context * ctx , const char * name , s
 **Форма вызова [`nk_window_set_size`](../ui.lm2#L4374):**
 
 ```lm2
-ui\nuklear\nk_window_set_size(input_ctx input_name input_size)
+ui.nuklear\nk_window_set_size(input_ctx input_name input_size)
 ```
 
 <details>
@@ -22059,7 +22059,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359) · [Адаптер LMX: ui.lm2:4364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
+**Реализация в заголовке:** [nuklear.h:21359](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21359) · [LMX adapter: ui.lm2:4364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
 
 Источник: [nuklear.h:2022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2022) · [LMX adapter: ui.lm2:4364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364) · [nuklear.h:2036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2036) · [LMX adapter: ui.lm2:4364](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-4364)
 
@@ -22088,7 +22088,7 @@ NK_API void nk_window_show ( struct nk_context * ctx , const char * name , enum 
 **Форма вызова [`nk_window_show`](../ui.lm2#L3017):**
 
 ```lm2
-ui\nuklear\nk_window_show(input_ctx input_name input_state)
+ui.nuklear\nk_window_show(input_ctx input_name input_state)
 ```
 
 <details>
@@ -22099,7 +22099,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21406) · [Адаптер LMX: ui.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3007)
+**Реализация в заголовке:** [nuklear.h:21406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21406) · [LMX adapter: ui.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3007)
 
 Источник: [nuklear.h:2119](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2119) · [LMX adapter: ui.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3007) · [nuklear.h:2132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2132) · [LMX adapter: ui.lm2:3007](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3007)
 
@@ -22129,7 +22129,7 @@ NK_API void nk_window_show_if ( struct nk_context * ctx , const char * name , en
 **Форма вызова [`nk_window_show_if`](../ui.lm2#L3034):**
 
 ```lm2
-ui\nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
+ui.nuklear\nk_window_show_if(input_ctx input_name input_state input_cond)
 ```
 
 <details>
@@ -22140,7 +22140,7 @@ parameter | Описание
 
 </details>
 
-**Реализация в заголовке:** [nuklear.h:21423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21423) · [Адаптер LMX: ui.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3022)
+**Реализация в заголовке:** [nuklear.h:21423](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-21423) · [LMX adapter: ui.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3022)
 
 Источник: [nuklear.h:2134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2134) · [LMX adapter: ui.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3022) · [nuklear.h:2149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnuklear%2Fnuklear.h&lang=ru#line-2149) · [LMX adapter: ui.lm2:3022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-3022)
 

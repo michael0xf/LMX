@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\xml`.
+Группа: `document.xml`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -23,14 +23,14 @@
 | --- | --- |
 | `dict`, `name`, `len`, `sub`, `prefix`, `str`, `limit` | Словарь интернированных строк, имя с длиной и необязательным префиксом. Sub задаёт родительский словарь для нового дочернего, limit ограничивает занимаемую память. |
 
-- [`document\xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372)
+- [`document.xml\xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372)
 
   function очистки
 
   **Форма вызова [`xmlDictCleanup`](../../docs/core_catalog/bindings/document.lm2#L114372):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCleanup()
+  document.xml\libxml2\xmlDictCleanup()
   ```
 
   <details>
@@ -50,7 +50,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538)
+- [`document.xml\xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538)
 
   Конструктор и деструктор.
 
@@ -59,7 +59,7 @@
   **Форма вызова [`xmlDictCreate`](../../docs/core_catalog/bindings/document.lm2#L114538):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCreate()
+  document.xml\libxml2\xmlDictCreate()
   ```
 
   <details>
@@ -79,7 +79,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836)
+- [`document.xml\xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836)
 
   Создайте новый словарь, наследующий string из словаря read-only `sub`. При поиске string сначала ищутся в новом словаре, затем в `sub`, а если не найдены, то создаются в новом словаре.
 
@@ -88,7 +88,7 @@
   **Форма вызова [`xmlDictCreateSub`](../../docs/core_catalog/bindings/document.lm2#L115836):**
 
   ```lm2
-  document\xml\libxml2\xmlDictCreateSub(input_sub)
+  document.xml\libxml2\xmlDictCreateSub(input_sub)
   ```
 
   **Реализация C:** [dict.c:297](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-297)
@@ -101,7 +101,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996)
+- [`document.xml\xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996)
 
   Проверьте, существует ли string в словаре.
 
@@ -110,7 +110,7 @@
   **Форма вызова [`xmlDictExists`](../../docs/core_catalog/bindings/document.lm2#L108996):**
 
   ```lm2
-  document\xml\libxml2\xmlDictExists(input_dict input_name input_len)
+  document.xml\libxml2\xmlDictExists(input_dict input_name input_len)
   ```
 
   **Реализация C:** [dict.c:869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-869)
@@ -123,14 +123,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824)
+- [`document.xml\xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824)
 
   Освободите хэш `dict` и его содержимое. Пользовательские данные освобождаются с помощью `f`, если они предусмотрены.
 
   **Форма вызова [`xmlDictFree`](../../docs/core_catalog/bindings/document.lm2#L115824):**
 
   ```lm2
-  document\xml\libxml2\xmlDictFree(input_dict)
+  document.xml\libxml2\xmlDictFree(input_dict)
   ```
 
   **Реализация C:** [dict.c:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-330)
@@ -143,7 +143,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815)
+- [`document.xml\xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815)
 
   Узнайте, сколько memory использует словарь для string. Добавлено в 2.9.0.
 
@@ -152,7 +152,7 @@
   **Форма вызова [`xmlDictGetUsage`](../../docs/core_catalog/bindings/document.lm2#L115815):**
 
   ```lm2
-  document\xml\libxml2\xmlDictGetUsage(input_dict)
+  document.xml\libxml2\xmlDictGetUsage(input_dict)
   ```
 
   **Реализация C:** [dict.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-430)
@@ -165,7 +165,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005)
+- [`document.xml\xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005)
 
   Поиск записи в словаре.
 
@@ -174,7 +174,7 @@
   **Форма вызова [`xmlDictLookup`](../../docs/core_catalog/bindings/document.lm2#L109005):**
 
   ```lm2
-  document\xml\libxml2\xmlDictLookup(input_dict input_name input_len)
+  document.xml\libxml2\xmlDictLookup(input_dict input_name input_len)
   ```
 
   <details>
@@ -194,7 +194,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980)
+- [`document.xml\xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980)
 
   проверить, принадлежит ли string словарю
 
@@ -203,7 +203,7 @@
   **Форма вызова [`xmlDictOwns`](../../docs/core_catalog/bindings/document.lm2#L108980):**
 
   ```lm2
-  document\xml\libxml2\xmlDictOwns(input_dict input_str)
+  document.xml\libxml2\xmlDictOwns(input_dict input_str)
   ```
 
   **Реализация C:** [dict.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-371)
@@ -216,7 +216,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020)
+- [`document.xml\xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020)
 
   Найдите QName `prefix:name` и добавьте его в словарь, если оно не найдено.
 
@@ -225,7 +225,7 @@
   **Форма вызова [`xmlDictQLookup`](../../docs/core_catalog/bindings/document.lm2#L109020):**
 
   ```lm2
-  document\xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
+  document.xml\libxml2\xmlDictQLookup(input_dict input_prefix input_name)
   ```
 
   **Реализация C:** [dict.c:889](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-889)
@@ -238,7 +238,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797)
+- [`document.xml\xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797)
 
   Увеличить счетчик ссылок словаря.
 
@@ -247,7 +247,7 @@
   **Форма вызова [`xmlDictReference`](../../docs/core_catalog/bindings/document.lm2#L115797):**
 
   ```lm2
-  document\xml\libxml2\xmlDictReference(input_dict)
+  document.xml\libxml2\xmlDictReference(input_dict)
   ```
 
   **Реализация C:** [dict.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-315)
@@ -260,7 +260,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034)
+- [`document.xml\xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034)
 
   Установить ограничение размера словаря. Добавлено в 2.9.0.
 
@@ -269,7 +269,7 @@
   **Форма вызова [`xmlDictSetLimit`](../../docs/core_catalog/bindings/document.lm2#L109034):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSetLimit(input_dict input_limit)
+  document.xml\libxml2\xmlDictSetLimit(input_dict input_limit)
   ```
 
   **Реализация C:** [dict.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fdict.c&lang=ru#line-412)
@@ -282,7 +282,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804)
+- [`document.xml\xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804)
 
   Запросите количество элементов, установленных в хеше `dict`.
 
@@ -291,7 +291,7 @@
   **Форма вызова [`xmlDictSize`](../../docs/core_catalog/bindings/document.lm2#L115804):**
 
   ```lm2
-  document\xml\libxml2\xmlDictSize(input_dict)
+  document.xml\libxml2\xmlDictSize(input_dict)
   ```
 
   <a id="worked-capi_dcda9fdfbccfeb9c"></a>
@@ -300,7 +300,7 @@
   Сравним результат `xmlDictSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
+  int: measured := document.xml\libxml2\xmlDictSize(dict), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -321,7 +321,7 @@
 | --- | --- |
 | `hash`, `name`, `name2`, `userdata`, `name3`, `dealloc`, `data`, `scan` | Хеш-таблица с составным ключом из одного–трёх имён и значением. Scan/dealloc/copy задают обход, освобождение и копирование значений. |
 
-- [`document\xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033)
+- [`document.xml\xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033)
 
   Добавьте новую запись в hash table.
 
@@ -330,7 +330,7 @@
   **Форма вызова [`xmlHashAdd`](../../docs/core_catalog/bindings/document.lm2#L110033):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
+  document.xml\libxml2\xmlHashAdd(input_hash input_name input_userdata)
   ```
 
   <details>
@@ -352,7 +352,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109)
+- [`document.xml\xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
@@ -361,7 +361,7 @@
   **Форма вызова [`xmlHashAdd2`](../../docs/core_catalog/bindings/document.lm2#L110109):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
+  document.xml\libxml2\xmlHashAdd2(input_hash input_name input_name2 input_userdata)
   ```
 
   <details>
@@ -383,7 +383,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284)
+- [`document.xml\xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
@@ -392,7 +392,7 @@
   **Форма вызова [`xmlHashAdd3`](../../docs/core_catalog/bindings/document.lm2#L110284):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
+  document.xml\libxml2\xmlHashAdd3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   <details>
@@ -414,7 +414,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044)
+- [`document.xml\xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, payload не будут обновлены и будет возвращен -1. Это return value нельзя отличить от ошибок нехватки memory, поэтому эту function следует использовать с осторожностью.
 
@@ -423,7 +423,7 @@
   **Форма вызова [`xmlHashAddEntry`](../../docs/core_catalog/bindings/document.lm2#L110044):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
+  document.xml\libxml2\xmlHashAddEntry(input_hash input_name input_userdata)
   ```
 
   <details>
@@ -443,7 +443,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119)
+- [`document.xml\xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
@@ -452,7 +452,7 @@
   **Форма вызова [`xmlHashAddEntry2`](../../docs/core_catalog/bindings/document.lm2#L110119):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
+  document.xml\libxml2\xmlHashAddEntry2(input_hash input_name input_name2 input_userdata)
   ```
 
   <details>
@@ -472,7 +472,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295)
+- [`document.xml\xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
@@ -481,7 +481,7 @@
   **Форма вызова [`xmlHashAddEntry3`](../../docs/core_catalog/bindings/document.lm2#L110295):**
 
   ```lm2
-  document\xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
+  document.xml\libxml2\xmlHashAddEntry3(input_hash input_name input_name2 input_name3 input_userdata)
   ```
 
   <details>
@@ -501,14 +501,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341)
+- [`document.xml\xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341)
 
   **Результат:** новую таблицу или NULL, если memory allocation не удалось.
 
   **Форма вызова [`xmlHashCopy`](../../docs/core_catalog/bindings/document.lm2#L110341):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopy(input_hash input_copy)
+  document.xml\libxml2\xmlHashCopy(input_hash input_copy)
   ```
 
   <details>
@@ -530,7 +530,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358)
+- [`document.xml\xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358)
 
   Помощники.
 
@@ -539,7 +539,7 @@
   **Форма вызова [`xmlHashCopySafe`](../../docs/core_catalog/bindings/document.lm2#L110358):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
+  document.xml\libxml2\xmlHashCopySafe(input_hash input_copy input_dealloc)
   ```
 
   <details>
@@ -559,7 +559,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714)
+- [`document.xml\xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714)
 
   Конструктор и деструктор.
 
@@ -568,7 +568,7 @@
   **Форма вызова [`xmlHashCreate`](../../docs/core_catalog/bindings/document.lm2#L105714):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreate(input_size)
+  document.xml\libxml2\xmlHashCreate(input_size)
   ```
 
   <details>
@@ -588,7 +588,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605)
+- [`document.xml\xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605)
 
   Создайте новую hash table, поддерживаемую словарем. Это может значительно сократить использование ресурсов, если большинство ключей, передаваемых function API, происходят из этого словаря.
 
@@ -597,7 +597,7 @@
   **Форма вызова [`xmlHashCreateDict`](../../docs/core_catalog/bindings/document.lm2#L106605):**
 
   ```lm2
-  document\xml\libxml2\xmlHashCreateDict(input_size input_dict)
+  document.xml\libxml2\xmlHashCreateDict(input_size input_dict)
   ```
 
   **Реализация C:** [hash.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-205)
@@ -610,12 +610,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012)
+- [`document.xml\xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012)
 
   **Форма вызова [`xmlHashDefaultDeallocator`](../../docs/core_catalog/bindings/document.lm2#L107012):**
 
   ```lm2
-  document\xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
+  document.xml\libxml2\xmlHashDefaultDeallocator(input_entry input_name)
   ```
 
   **Реализация C:** [hash.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-592)
@@ -628,14 +628,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370)
+- [`document.xml\xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370)
 
   Освободите хеш и его содержимое. payload освобождается с помощью `dealloc`, если она предусмотрена.
 
   **Форма вызова [`xmlHashFree`](../../docs/core_catalog/bindings/document.lm2#L110370):**
 
   ```lm2
-  document\xml\libxml2\xmlHashFree(input_hash input_dealloc)
+  document.xml\libxml2\xmlHashFree(input_hash input_dealloc)
   ```
 
   **Реализация C:** [hash.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-224)
@@ -648,7 +648,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017)
+- [`document.xml\xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017)
 
   Получите payload.
 
@@ -657,7 +657,7 @@
   **Форма вызова [`xmlHashLookup`](../../docs/core_catalog/bindings/document.lm2#L110017):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup(input_hash input_name)
+  document.xml\libxml2\xmlHashLookup(input_hash input_name)
   ```
 
   <details>
@@ -677,7 +677,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078)
+- [`document.xml\xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078)
 
   Найдите payload, указанную в файле (`key`, `key2`) tuple.
 
@@ -686,7 +686,7 @@
   **Форма вызова [`xmlHashLookup2`](../../docs/core_catalog/bindings/document.lm2#L110078):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
+  document.xml\libxml2\xmlHashLookup2(input_hash input_name input_name2)
   ```
 
   **Реализация C:** [hash.c:824](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-824)
@@ -699,7 +699,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266)
+- [`document.xml\xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266)
 
   Найдите payload, указанную в файле (`key`, `key2`, `key3`) tuple.
 
@@ -708,7 +708,7 @@
   **Форма вызова [`xmlHashLookup3`](../../docs/core_catalog/bindings/document.lm2#L110266):**
 
   ```lm2
-  document\xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
+  document.xml\libxml2\xmlHashLookup3(input_hash input_name input_name2 input_name3)
   ```
 
   **Реализация C:** [hash.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-870)
@@ -721,7 +721,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092)
+- [`document.xml\xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092)
 
   Найдите payload, указанную QName `prefix:name` или `name`.
 
@@ -730,7 +730,7 @@
   **Форма вызова [`xmlHashQLookup`](../../docs/core_catalog/bindings/document.lm2#L110092):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
+  document.xml\libxml2\xmlHashQLookup(input_hash input_prefix input_name)
   ```
 
   **Реализация C:** [hash.c:838](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-838)
@@ -743,7 +743,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155)
+- [`document.xml\xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155)
 
   Найдите payload, указанную кортежем QNames.
 
@@ -752,7 +752,7 @@
   **Форма вызова [`xmlHashQLookup2`](../../docs/core_catalog/bindings/document.lm2#L110155):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
+  document.xml\libxml2\xmlHashQLookup2(input_hash input_prefix input_name input_prefix2 input_name2)
   ```
 
   **Реализация C:** [hash.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-854)
@@ -765,7 +765,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211)
+- [`document.xml\xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211)
 
   Найдите payload, указанную кортежем QNames.
 
@@ -774,7 +774,7 @@
   **Форма вызова [`xmlHashQLookup3`](../../docs/core_catalog/bindings/document.lm2#L110211):**
 
   ```lm2
-  document\xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
+  document.xml\libxml2\xmlHashQLookup3(input_hash input_prefix input_name input_prefix2 input_name2 input_prefix3 input_name3)
   ```
 
   **Реализация C:** [hash.c:899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-899)
@@ -787,7 +787,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328)
+- [`document.xml\xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328)
 
   Удалить запись из hash table.
 
@@ -796,7 +796,7 @@
   **Форма вызова [`xmlHashRemoveEntry`](../../docs/core_catalog/bindings/document.lm2#L110328):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry(input_hash input_name input_dealloc)
   ```
 
   <details>
@@ -817,7 +817,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312)
+- [`document.xml\xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312)
 
   Удалите запись с двумя string в качестве ключа.
 
@@ -826,7 +826,7 @@
   **Форма вызова [`xmlHashRemoveEntry2`](../../docs/core_catalog/bindings/document.lm2#L110312):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry2(input_hash input_name input_name2 input_dealloc)
   ```
 
   <details>
@@ -846,7 +846,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192)
+- [`document.xml\xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192)
 
   Удалите запись с тремя string в качестве ключа.
 
@@ -855,7 +855,7 @@
   **Форма вызова [`xmlHashRemoveEntry3`](../../docs/core_catalog/bindings/document.lm2#L110192):**
 
   ```lm2
-  document\xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
+  document.xml\libxml2\xmlHashRemoveEntry3(input_hash input_name input_name2 input_name3 input_dealloc)
   ```
 
   <details>
@@ -875,14 +875,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398)
+- [`document.xml\xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
   **Форма вызова [`xmlHashScan`](../../docs/core_catalog/bindings/document.lm2#L110398):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan(input_hash input_scan input_data)
+  document.xml\libxml2\xmlHashScan(input_hash input_scan input_data)
   ```
 
   **Реализация C:** [hash.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-959)
@@ -895,14 +895,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230)
+- [`document.xml\xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
   **Форма вызова [`xmlHashScan3`](../../docs/core_catalog/bindings/document.lm2#L110230):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
+  document.xml\libxml2\xmlHashScan3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   **Реализация C:** [hash.c:1028](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1028)
@@ -915,14 +915,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384)
+- [`document.xml\xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384)
 
   Сканируйте хэш `table` и примените `scan` к каждому значению.
 
   **Форма вызова [`xmlHashScanFull`](../../docs/core_catalog/bindings/document.lm2#L110384):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
+  document.xml\libxml2\xmlHashScanFull(input_hash input_scan input_data)
   ```
 
   **Реализация C:** [hash.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-974)
@@ -935,14 +935,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174)
+- [`document.xml\xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174)
 
   Отсканируйте хэш `table` и примените `scan` к каждому совпадению значений (`key`, `key2`, `key3`) tuple). Если один из ключей имеет значение null, сравнение считается совпадающим.
 
   **Форма вызова [`xmlHashScanFull3`](../../docs/core_catalog/bindings/document.lm2#L110174):**
 
   ```lm2
-  document\xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
+  document.xml\libxml2\xmlHashScanFull3(input_hash input_name input_name2 input_name3 input_scan input_data)
   ```
 
   **Реализация C:** [hash.c:1050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-1050)
@@ -955,7 +955,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031)
+- [`document.xml\xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031)
 
   Запросите количество элементов в hash table.
 
@@ -964,7 +964,7 @@
   **Форма вызова [`xmlHashSize`](../../docs/core_catalog/bindings/document.lm2#L116031):**
 
   ```lm2
-  document\xml\libxml2\xmlHashSize(input_hash)
+  document.xml\libxml2\xmlHashSize(input_hash)
   ```
 
   <a id="worked-capi_b9bfdc7ea780998a"></a>
@@ -973,7 +973,7 @@
   Сравним результат `xmlHashSize` с порогом 16, включая саму границу.
 
   ```lm2
-  int: measured := document\xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
+  int: measured := document.xml\libxml2\xmlHashSize(hash), atLeast16 := measured >= 16
   ```
 
   При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
@@ -988,7 +988,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063)
+- [`document.xml\xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063)
 
   Добавьте запись hash table. Если запись с этим ключом уже существует, старая payload будет освобождена и обновлена ​​новым значением.
 
@@ -997,7 +997,7 @@
   **Форма вызова [`xmlHashUpdateEntry`](../../docs/core_catalog/bindings/document.lm2#L110063):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry(input_hash input_name input_userdata input_dealloc)
   ```
 
   **Реализация C:** [hash.c:741](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fhash.c&lang=ru#line-741)
@@ -1010,7 +1010,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138)
+- [`document.xml\xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138)
 
   Добавьте запись hash table с двумя string в качестве ключа.
 
@@ -1019,7 +1019,7 @@
   **Форма вызова [`xmlHashUpdateEntry2`](../../docs/core_catalog/bindings/document.lm2#L110138):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry2(input_hash input_name input_name2 input_userdata input_dealloc)
   ```
 
   <details>
@@ -1039,7 +1039,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250)
+- [`document.xml\xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250)
 
   Добавьте запись hash table с тремя string в качестве ключа.
 
@@ -1048,7 +1048,7 @@
   **Форма вызова [`xmlHashUpdateEntry3`](../../docs/core_catalog/bindings/document.lm2#L110250):**
 
   ```lm2
-  document\xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
+  document.xml\libxml2\xmlHashUpdateEntry3(input_hash input_name input_name2 input_name3 input_userdata input_dealloc)
   ```
 
   <details>
@@ -1074,14 +1074,14 @@
 | --- | --- |
 | `size`, `ptr`, `freeFunc`, `mallocFunc`, `reallocFunc`, `strdupFunc`, `file`, `line` | Размер/адрес выделения и согласованный набор аллокаторов. File/line задают место выделения для учёта памяти. |
 
-- [`document\xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355)
+- [`document.xml\xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355)
 
   Очистка слоя memory.
 
   **Форма вызова [`xmlCleanupMemory`](../../docs/core_catalog/bindings/document.lm2#L114355):**
 
   ```lm2
-  document\xml\libxml2\xmlCleanupMemory()
+  document.xml\libxml2\xmlCleanupMemory()
   ```
 
   <details>
@@ -1101,7 +1101,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985)
+- [`document.xml\xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985)
 
   Предоставляет набор function доступа к memory, которые используются в настоящее время. mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
@@ -1110,7 +1110,7 @@
   **Форма вызова [`xmlGcMemGet`](../../docs/core_catalog/bindings/document.lm2#L109985):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlGcMemGet(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1130,7 +1130,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129)
+- [`document.xml\xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129)
 
   Переопределить function доступа к memory по умолчанию, добавив новый набор. Эту function необходимо вызывать перед любыми другими процедурами libxml! mallocAtomicFunc специализируется на распределении atomic блоков (т. е. областей, полезных для memory allocator со сборкой мусора).
 
@@ -1139,7 +1139,7 @@
   **Форма вызова [`xmlGcMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114129):**
 
   ```lm2
-  document\xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlGcMemSetup(input_freeFunc input_mallocFunc input_mallocAtomicFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1161,7 +1161,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321)
+- [`document.xml\xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321)
 
   Инициализация слоя memory.
 
@@ -1170,7 +1170,7 @@
   **Форма вызова [`xmlInitMemory`](../../docs/core_catalog/bindings/document.lm2#L114321):**
 
   ```lm2
-  document\xml\libxml2\xmlInitMemory()
+  document.xml\libxml2\xmlInitMemory()
   ```
 
   <details>
@@ -1190,12 +1190,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059)
+- [`document.xml\xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059)
 
   **Форма вызова [`xmlMallocAtomicLoc`](../../docs/core_catalog/bindings/document.lm2#L114059):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
+  document.xml\libxml2\xmlMallocAtomicLoc(input_size input_file input_line)
   ```
 
   **Реализация C:** [xmlmemory.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-82)
@@ -1208,12 +1208,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066)
+- [`document.xml\xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066)
 
   **Форма вызова [`xmlMallocLoc`](../../docs/core_catalog/bindings/document.lm2#L114066):**
 
   ```lm2
-  document\xml\libxml2\xmlMallocLoc(input_size input_file input_line)
+  document.xml\libxml2\xmlMallocLoc(input_size input_file input_line)
   ```
 
   **Реализация C:** [xmlmemory.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-67)
@@ -1226,7 +1226,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447)
+- [`document.xml\xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447)
 
   Предоставляет количество областей memory, выделенных в данный момент.
 
@@ -1235,7 +1235,7 @@
   **Форма вызова [`xmlMemBlocks`](../../docs/core_catalog/bindings/document.lm2#L114447):**
 
   ```lm2
-  document\xml\libxml2\xmlMemBlocks()
+  document.xml\libxml2\xmlMemBlocks()
   ```
 
   **Реализация C:** [xmlmemory.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-300)
@@ -1248,12 +1248,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884)
+- [`document.xml\xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884)
 
   **Форма вызова [`xmlMemDisplay`](../../docs/core_catalog/bindings/document.lm2#L114884):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplay(input_fp)
+  document.xml\libxml2\xmlMemDisplay(input_fp)
   ```
 
   **Реализация C:** [xmlmemory.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-324)
@@ -1266,12 +1266,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643)
+- [`document.xml\xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643)
 
   **Форма вызова [`xmlMemDisplayLast`](../../docs/core_catalog/bindings/document.lm2#L106643):**
 
   ```lm2
-  document\xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
+  document.xml\libxml2\xmlMemDisplayLast(input_fp input_nbBytes)
   ```
 
   **Реализация C:** [xmlmemory.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-315)
@@ -1284,14 +1284,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874)
+- [`document.xml\xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874)
 
   эквивалент free() с проверкой ошибок.
 
   **Форма вызова [`xmlMemFree`](../../docs/core_catalog/bindings/document.lm2#L114874):**
 
   ```lm2
-  document\xml\libxml2\xmlMemFree(input_ptr)
+  document.xml\libxml2\xmlMemFree(input_ptr)
   ```
 
   **Реализация C:** [xmlmemory.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-185)
@@ -1304,7 +1304,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003)
+- [`document.xml\xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003)
 
   Предоставляет function доступа к memory, которые используются в данный момент.
 
@@ -1313,7 +1313,7 @@
   **Форма вызова [`xmlMemGet`](../../docs/core_catalog/bindings/document.lm2#L110003):**
 
   ```lm2
-  document\xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlMemGet(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   **Реализация C:** [xmlmemory.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-480)
@@ -1326,7 +1326,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802)
+- [`document.xml\xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802)
 
   эквивалент malloc() с регистрацией информации о распределении.
 
@@ -1335,7 +1335,7 @@
   **Форма вызова [`xmlMemMalloc`](../../docs/core_catalog/bindings/document.lm2#L117802):**
 
   ```lm2
-  document\xml\libxml2\xmlMemMalloc(input_size)
+  document.xml\libxml2\xmlMemMalloc(input_size)
   ```
 
   **Реализация C:** [xmlmemory.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-95)
@@ -1348,7 +1348,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278)
+- [`document.xml\xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278)
 
   эквивалент realloc() с регистрацией информации о распределении.
 
@@ -1357,7 +1357,7 @@
   **Форма вызова [`xmlMemRealloc`](../../docs/core_catalog/bindings/document.lm2#L107278):**
 
   ```lm2
-  document\xml\libxml2\xmlMemRealloc(input_ptr input_size)
+  document.xml\libxml2\xmlMemRealloc(input_ptr input_size)
   ```
 
   **Реализация C:** [xmlmemory.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-142)
@@ -1370,7 +1370,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148)
+- [`document.xml\xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148)
 
   Способ перегрузки существующих function. function xmlGc имеет дополнительную запись для распределения atomic блоков, полезную для memory allocator со сборкой мусора.
 
@@ -1379,7 +1379,7 @@
   **Форма вызова [`xmlMemSetup`](../../docs/core_catalog/bindings/document.lm2#L114148):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
+  document.xml\libxml2\xmlMemSetup(input_freeFunc input_mallocFunc input_reallocFunc input_strdupFunc)
   ```
 
   <details>
@@ -1401,12 +1401,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631)
+- [`document.xml\xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631)
 
   **Форма вызова [`xmlMemShow`](../../docs/core_catalog/bindings/document.lm2#L106631):**
 
   ```lm2
-  document\xml\libxml2\xmlMemShow(input_fp input_nr)
+  document.xml\libxml2\xmlMemShow(input_fp input_nr)
   ```
 
   **Реализация C:** [xmlmemory.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-334)
@@ -1419,7 +1419,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865)
+- [`document.xml\xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865)
 
   Они специфичны для оболочки отладочной memory XML.
 
@@ -1428,7 +1428,7 @@
   **Форма вызова [`xmlMemSize`](../../docs/core_catalog/bindings/document.lm2#L114865):**
 
   ```lm2
-  document\xml\libxml2\xmlMemSize(input_ptr)
+  document.xml\libxml2\xmlMemSize(input_ptr)
   ```
 
   <a id="worked-capi_537591d3550a8c0a"></a>
@@ -1437,7 +1437,7 @@
   Сравним результат `xmlMemSize` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t document\xml\libxml2\xmlMemSize(ptr)
+  measured :size_t document.xml\libxml2\xmlMemSize(ptr)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1453,12 +1453,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939)
+- [`document.xml\xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939)
 
   **Форма вызова [`xmlMemStrdupLoc`](../../docs/core_catalog/bindings/document.lm2#L105939):**
 
   ```lm2
-  document\xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
+  document.xml\libxml2\xmlMemStrdupLoc(input_str input_file input_line)
   ```
 
   **Реализация C:** [xmlmemory.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-222)
@@ -1471,7 +1471,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454)
+- [`document.xml\xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454)
 
   Предоставляет объем memory, выделенный в данный момент
 
@@ -1480,7 +1480,7 @@
   **Форма вызова [`xmlMemUsed`](../../docs/core_catalog/bindings/document.lm2#L114454):**
 
   ```lm2
-  document\xml\libxml2\xmlMemUsed()
+  document.xml\libxml2\xmlMemUsed()
   ```
 
   **Реализация C:** [xmlmemory.c:289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-289)
@@ -1493,7 +1493,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622)
+- [`document.xml\xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622)
 
   эквивалент strdup() с протоколированием информации о выделении.
 
@@ -1502,7 +1502,7 @@
   **Форма вызова [`xmlMemoryStrdup`](../../docs/core_catalog/bindings/document.lm2#L105622):**
 
   ```lm2
-  document\xml\libxml2\xmlMemoryStrdup(input_str)
+  document.xml\libxml2\xmlMemoryStrdup(input_str)
   ```
 
   **Реализация C:** [xmlmemory.c:235](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-235)
@@ -1515,7 +1515,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182)
+- [`document.xml\xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182)
 
   Операции освобождения освобождают данные, связанные с модулем, но не выгружают связанную общую библиотеку, которая, возможно, все еще используется.
 
@@ -1524,7 +1524,7 @@
   **Форма вызова [`xmlModuleFree`](../../docs/core_catalog/bindings/document.lm2#L116182):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleFree(input_module)
+  document.xml\libxml2\xmlModuleFree(input_module)
   ```
 
   <details>
@@ -1544,12 +1544,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294)
+- [`document.xml\xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294)
 
   **Форма вызова [`xmlReallocLoc`](../../docs/core_catalog/bindings/document.lm2#L107294):**
 
   ```lm2
-  document\xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
+  document.xml\libxml2\xmlReallocLoc(input_ptr input_size input_file input_line)
   ```
 
   **Реализация C:** [xmlmemory.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmemory.c&lang=ru#line-128)
@@ -1569,7 +1569,7 @@
 | `ctx` | Контекст обработки, reader/writer либо документ/узел, к которому относится операция. Контекст сохраняет настройки и состояние между вызовами. |
 | `handler`, `ctx`, `err`, `module`, `data`, `channel`, `from`, `to` | Ошибка, место копирования/результата и обработчик диагностики с пользовательским состоянием. Module выбирает загруженный модуль для служебных операций. |
 
-- [`document\xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922)
+- [`document.xml\xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922)
 
   Скопируйте ошибку.
 
@@ -1578,7 +1578,7 @@
   **Форма вызова [`xmlCopyError`](../../docs/core_catalog/bindings/document.lm2#L107922):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyError(input_from input_to)
+  document.xml\libxml2\xmlCopyError(input_from input_to)
   ```
 
   **Реализация C:** [error.c:990](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-990)
@@ -1591,14 +1591,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936)
+- [`document.xml\xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936)
 
   Сообщите об ошибке форматирования в callback, подобный printf.
 
   **Форма вызова [`xmlFormatError`](../../docs/core_catalog/bindings/document.lm2#L107936):**
 
   ```lm2
-  document\xml\libxml2\xmlFormatError(input_err input_channel input_data)
+  document.xml\libxml2\xmlFormatError(input_err input_channel input_data)
   ```
 
   <details>
@@ -1620,7 +1620,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508)
+- [`document.xml\xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508)
 
   Расширенные процедуры получения информации об ошибках
 
@@ -1629,7 +1629,7 @@
   **Форма вызова [`xmlGetLastError`](../../docs/core_catalog/bindings/document.lm2#L114508):**
 
   ```lm2
-  document\xml\libxml2\xmlGetLastError()
+  document.xml\libxml2\xmlGetLastError()
   ```
 
   <a id="worked-capi_d784b11b457f2f3d"></a>
@@ -1638,7 +1638,7 @@
   Сохраним адрес, возвращённый `xmlGetLastError`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@document\xml\libxml2\xmlError document\xml\libxml2\xmlGetLastError()
+  const: address :@document.xml\libxml2\xmlError document.xml\libxml2\xmlGetLastError()
   hasAddress :int (address != 0)
   ```
 
@@ -1661,7 +1661,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328)
+- [`document.xml\xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328)
 
   Инициализатор
 
@@ -1670,7 +1670,7 @@
   **Форма вызова [`xmlInitializeDict`](../../docs/core_catalog/bindings/document.lm2#L114328):**
 
   ```lm2
-  document\xml\libxml2\xmlInitializeDict()
+  document.xml\libxml2\xmlInitializeDict()
   ```
 
   <details>
@@ -1690,7 +1690,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174)
+- [`document.xml\xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174)
 
   Операции закрытия выгружают связанный модуль и освобождают данные, связанные с модулем.
 
@@ -1699,7 +1699,7 @@
   **Форма вызова [`xmlModuleClose`](../../docs/core_catalog/bindings/document.lm2#L116174):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleClose(input_module)
+  document.xml\libxml2\xmlModuleClose(input_module)
   ```
 
   <details>
@@ -1719,12 +1719,12 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084)
+- [`document.xml\xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084)
 
   **Форма вызова [`xmlModuleOpen`](../../docs/core_catalog/bindings/document.lm2#L106084):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleOpen(input_filename input_options)
+  document.xml\libxml2\xmlModuleOpen(input_filename input_options)
   ```
 
   **Реализация C:** [xmlmodule.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlmodule.c&lang=ru#line-60)
@@ -1737,7 +1737,7 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519)
+- [`document.xml\xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519)
 
   Поиск адреса символа в данном модуле
 
@@ -1746,7 +1746,7 @@
   **Форма вызова [`xmlModuleSymbol`](../../docs/core_catalog/bindings/document.lm2#L110519):**
 
   ```lm2
-  document\xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
+  document.xml\libxml2\xmlModuleSymbol(input_module input_name input_result)
   ```
 
   <details>
@@ -1768,14 +1768,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019)
+- [`document.xml\xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019)
 
   Сбросьте ошибку до успеха.
 
   **Форма вызова [`xmlResetError`](../../docs/core_catalog/bindings/document.lm2#L116019):**
 
   ```lm2
-  document\xml\libxml2\xmlResetError(input_err)
+  document.xml\libxml2\xmlResetError(input_err)
   ```
 
   **Реализация C:** [error.c:950](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-950)
@@ -1788,14 +1788,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651)
+- [`document.xml\xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651)
 
   Сбросить последнюю ошибку до успеха.
 
   **Форма вызова [`xmlResetLastError`](../../docs/core_catalog/bindings/document.lm2#L114651):**
 
   ```lm2
-  document\xml\libxml2\xmlResetLastError()
+  document.xml\libxml2\xmlResetLastError()
   ```
 
   **Реализация C:** [error.c:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ferror.c&lang=ru#line-974)
@@ -1808,14 +1808,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332)
+- [`document.xml\xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332)
 
   Локальная переменная thread, содержащая пользовательские данные для структурированного обработчика ошибок.
 
   **Форма вызова [`xmlSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107332):**
 
   ```lm2
-  document\xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1849,14 +1849,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356)
+- [`document.xml\xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356)
 
   Установите локальный для thread обработчик "structured" и context для сообщений об ошибках.
 
   **Форма вызова [`xmlSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107356):**
 
   ```lm2
-  document\xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1897,14 +1897,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321)
+- [`document.xml\xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321)
 
   Установите значение по умолчанию для каждого thread.
 
   **Форма вызова [`xmlThrDefSetGenericErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107321):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlThrDefSetGenericErrorFunc(input_ctx input_handler)
   ```
 
   <details>
@@ -1924,14 +1924,14 @@
 
   [По теме: Как XML хранит document tree и выбирает нужные nodes](../read.html?doc=html/reading/xml.ru.md&lang=ru)
 
-- [`document\xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345)
+- [`document.xml\xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345)
 
   Установите значение по умолчанию для каждого thread.
 
   **Форма вызова [`xmlThrDefSetStructuredErrorFunc`](../../docs/core_catalog/bindings/document.lm2#L107345):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
+  document.xml\libxml2\xmlThrDefSetStructuredErrorFunc(input_ctx input_handler)
   ```
 
   <details>

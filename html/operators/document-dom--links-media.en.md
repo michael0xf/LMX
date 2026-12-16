@@ -6,7 +6,7 @@ Links, images and embedded objects — the LibDOM library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\dom`.
+Group: `document.dom`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -27,7 +27,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 | `coords`, `shape` | Element dimensions, spacing and presentation; coords/shape defines a linked image-map area. |
 | `tab_index`, `access_key`, `alt`, `disabled`, `no_href` | Accessibility and textual description, navigation/resize restrictions or the returned document/collection of embedded content. |
 
-- [`document\dom\dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35675)
+- [`document.dom\dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35675)
 
   Blur this control
 
@@ -36,7 +36,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_anchor_element_blur`](../../docs/core_catalog/bindings/document.lm2#L35675):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_blur(input_ele)
+  document.dom\libdom\dom_html_anchor_element_blur(input_ele)
   ```
 
   <a id="worked-capi_899d4ab586609ca0"></a>
@@ -45,7 +45,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_anchor_element_blur` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_anchor_element_blur(ele)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_anchor_element_blur(ele)
   matched :int (observed = expectedStatus)
   ```
 
@@ -61,7 +61,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35682)
+- [`document.dom\dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35682)
 
   Focus this control
 
@@ -70,7 +70,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_anchor_element_focus`](../../docs/core_catalog/bindings/document.lm2#L35682):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_focus(input_ele)
+  document.dom\libdom\dom_html_anchor_element_focus(input_ele)
   ```
 
   **C implementation:** [html_anchor_element.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-241)
@@ -83,12 +83,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27050)
+- [`document.dom\dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27050)
 
   **Call shape [`dom_html_anchor_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27050):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
+  document.dom\libdom\dom_html_anchor_element_get_access_key(input_anchor input_access_key)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-188) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -101,12 +101,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27061)
+- [`document.dom\dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27061)
 
   **Call shape [`dom_html_anchor_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L27061):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
+  document.dom\libdom\dom_html_anchor_element_get_charset(input_anchor input_charset)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-189) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -119,12 +119,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27072)
+- [`document.dom\dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27072)
 
   **Call shape [`dom_html_anchor_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27072):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
+  document.dom\libdom\dom_html_anchor_element_get_coords(input_anchor input_coords)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-190) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -137,12 +137,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27083)
+- [`document.dom\dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27083)
 
   **Call shape [`dom_html_anchor_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27083):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
+  document.dom\libdom\dom_html_anchor_element_get_href(input_anchor input_href)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-191) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -155,12 +155,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27094)
+- [`document.dom\dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27094)
 
   **Call shape [`dom_html_anchor_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L27094):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
+  document.dom\libdom\dom_html_anchor_element_get_hreflang(input_anchor input_hreflang)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-192) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -173,12 +173,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27105)
+- [`document.dom\dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27105)
 
   **Call shape [`dom_html_anchor_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27105):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
+  document.dom\libdom\dom_html_anchor_element_get_name(input_anchor input_name)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-193) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -191,12 +191,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27116)
+- [`document.dom\dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27116)
 
   **Call shape [`dom_html_anchor_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L27116):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
+  document.dom\libdom\dom_html_anchor_element_get_rel(input_anchor input_rel)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-194) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -209,12 +209,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27127)
+- [`document.dom\dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27127)
 
   **Call shape [`dom_html_anchor_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L27127):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
+  document.dom\libdom\dom_html_anchor_element_get_rev(input_anchor input_rev)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-195) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -227,12 +227,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27138)
+- [`document.dom\dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27138)
 
   **Call shape [`dom_html_anchor_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27138):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
+  document.dom\libdom\dom_html_anchor_element_get_shape(input_anchor input_shape)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-196) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -245,12 +245,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27038)
+- [`document.dom\dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27038)
 
   **Call shape [`dom_html_anchor_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27038):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
+  document.dom\libdom\dom_html_anchor_element_get_tab_index(input_anchor input_tab_index)
   ```
 
   **C implementation:** [html_anchor_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-200)
@@ -263,12 +263,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27149)
+- [`document.dom\dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27149)
 
   **Call shape [`dom_html_anchor_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27149):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
+  document.dom\libdom\dom_html_anchor_element_get_target(input_anchor input_target)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-197) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -281,12 +281,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27160)
+- [`document.dom\dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27160)
 
   **Call shape [`dom_html_anchor_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L27160):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
+  document.dom\libdom\dom_html_anchor_element_get_type(input_anchor input_type)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-198) · [macro body: html_anchor_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-151)
@@ -299,12 +299,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26916)
+- [`document.dom\dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26916)
 
   **Call shape [`dom_html_anchor_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L26916):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
+  document.dom\libdom\dom_html_anchor_element_set_access_key(input_anchor input_access_key)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-188) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -317,12 +317,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26927)
+- [`document.dom\dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26927)
 
   **Call shape [`dom_html_anchor_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L26927):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
+  document.dom\libdom\dom_html_anchor_element_set_charset(input_anchor input_charset)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-189) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -335,12 +335,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26938)
+- [`document.dom\dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26938)
 
   **Call shape [`dom_html_anchor_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L26938):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
+  document.dom\libdom\dom_html_anchor_element_set_coords(input_anchor input_coords)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-190) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -353,12 +353,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26949)
+- [`document.dom\dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26949)
 
   **Call shape [`dom_html_anchor_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L26949):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
+  document.dom\libdom\dom_html_anchor_element_set_href(input_anchor input_href)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-191) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -371,12 +371,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26960)
+- [`document.dom\dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26960)
 
   **Call shape [`dom_html_anchor_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L26960):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
+  document.dom\libdom\dom_html_anchor_element_set_hreflang(input_anchor input_hreflang)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-192) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -389,12 +389,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26971)
+- [`document.dom\dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26971)
 
   **Call shape [`dom_html_anchor_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L26971):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
+  document.dom\libdom\dom_html_anchor_element_set_name(input_anchor input_name)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-193) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -407,12 +407,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26982)
+- [`document.dom\dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26982)
 
   **Call shape [`dom_html_anchor_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L26982):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
+  document.dom\libdom\dom_html_anchor_element_set_rel(input_anchor input_rel)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-194) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -425,12 +425,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26993)
+- [`document.dom\dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26993)
 
   **Call shape [`dom_html_anchor_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L26993):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
+  document.dom\libdom\dom_html_anchor_element_set_rev(input_anchor input_rev)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-195) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -443,12 +443,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27004)
+- [`document.dom\dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27004)
 
   **Call shape [`dom_html_anchor_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27004):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
+  document.dom\libdom\dom_html_anchor_element_set_shape(input_anchor input_shape)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-196) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -461,12 +461,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27172)
+- [`document.dom\dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27172)
 
   **Call shape [`dom_html_anchor_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27172):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
+  document.dom\libdom\dom_html_anchor_element_set_tab_index(input_anchor input_tab_index)
   ```
 
   **C implementation:** [html_anchor_element.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-207)
@@ -479,12 +479,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27015)
+- [`document.dom\dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27015)
 
   **Call shape [`dom_html_anchor_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27015):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
+  document.dom\libdom\dom_html_anchor_element_set_target(input_anchor input_target)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-197) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -497,12 +497,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27026)
+- [`document.dom\dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27026)
 
   **Call shape [`dom_html_anchor_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L27026):**
 
   ```lm2
-  document\dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
+  document.dom\libdom\dom_html_anchor_element_set_type(input_anchor input_type)
   ```
 
   **Macro-generated implementation:** [html_anchor_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-198) · [macro body: html_anchor_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_anchor_element.c&lang=en#line-168)
@@ -515,12 +515,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27539)
+- [`document.dom\dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27539)
 
   **Call shape [`dom_html_area_element_get_access_key`](../../docs/core_catalog/bindings/document.lm2#L27539):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
+  document.dom\libdom\dom_html_area_element_get_access_key(input_area input_access_key)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-243) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -533,12 +533,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27550)
+- [`document.dom\dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27550)
 
   **Call shape [`dom_html_area_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27550):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
+  document.dom\libdom\dom_html_area_element_get_alt(input_area input_alt)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-244) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -551,12 +551,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27561)
+- [`document.dom\dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27561)
 
   **Call shape [`dom_html_area_element_get_coords`](../../docs/core_catalog/bindings/document.lm2#L27561):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
+  document.dom\libdom\dom_html_area_element_get_coords(input_area input_coords)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-245) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -569,12 +569,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27572)
+- [`document.dom\dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27572)
 
   **Call shape [`dom_html_area_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L27572):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_href(input_area input_href)
+  document.dom\libdom\dom_html_area_element_get_href(input_area input_href)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-246) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -587,7 +587,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27527)
+- [`document.dom\dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27527)
 
   Get the no_href property
 
@@ -596,7 +596,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_area_element_get_no_href`](../../docs/core_catalog/bindings/document.lm2#L27527):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
+  document.dom\libdom\dom_html_area_element_get_no_href(input_ele input_no_href)
   ```
 
   **C implementation:** [html_area_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-94)
@@ -609,12 +609,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27583)
+- [`document.dom\dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27583)
 
   **Call shape [`dom_html_area_element_get_shape`](../../docs/core_catalog/bindings/document.lm2#L27583):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
+  document.dom\libdom\dom_html_area_element_get_shape(input_area input_shape)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-247) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -627,7 +627,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27513)
+- [`document.dom\dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27513)
 
   Set the tab_index property
 
@@ -636,7 +636,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_area_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27513):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
+  document.dom\libdom\dom_html_area_element_get_tab_index(input_area input_tab_index)
   ```
 
   **C implementation:** [html_area_element.c:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-122)
@@ -649,12 +649,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27594)
+- [`document.dom\dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27594)
 
   **Call shape [`dom_html_area_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L27594):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_get_target(input_area input_target)
+  document.dom\libdom\dom_html_area_element_get_target(input_area input_target)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-248) · [macro body: html_area_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-206)
@@ -667,12 +667,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27444)
+- [`document.dom\dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27444)
 
   **Call shape [`dom_html_area_element_set_access_key`](../../docs/core_catalog/bindings/document.lm2#L27444):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
+  document.dom\libdom\dom_html_area_element_set_access_key(input_area input_access_key)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:243](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-243) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -685,12 +685,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27455)
+- [`document.dom\dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27455)
 
   **Call shape [`dom_html_area_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27455):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
+  document.dom\libdom\dom_html_area_element_set_alt(input_area input_alt)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-244) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -703,12 +703,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27466)
+- [`document.dom\dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27466)
 
   **Call shape [`dom_html_area_element_set_coords`](../../docs/core_catalog/bindings/document.lm2#L27466):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
+  document.dom\libdom\dom_html_area_element_set_coords(input_area input_coords)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-245) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -721,12 +721,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27477)
+- [`document.dom\dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27477)
 
   **Call shape [`dom_html_area_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L27477):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_href(input_area input_href)
+  document.dom\libdom\dom_html_area_element_set_href(input_area input_href)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-246) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -739,7 +739,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27432)
+- [`document.dom\dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27432)
 
   Set the no_href property
 
@@ -748,7 +748,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_area_element_set_no_href`](../../docs/core_catalog/bindings/document.lm2#L27432):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
+  document.dom\libdom\dom_html_area_element_set_no_href(input_ele input_no_href)
   ```
 
   **C implementation:** [html_area_element.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-108)
@@ -761,12 +761,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27488)
+- [`document.dom\dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27488)
 
   **Call shape [`dom_html_area_element_set_shape`](../../docs/core_catalog/bindings/document.lm2#L27488):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
+  document.dom\libdom\dom_html_area_element_set_shape(input_area input_shape)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-247) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -779,7 +779,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27608)
+- [`document.dom\dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27608)
 
   Set the tab_index property
 
@@ -788,7 +788,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_area_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L27608):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
+  document.dom\libdom\dom_html_area_element_set_tab_index(input_area input_tab_index)
   ```
 
   **C implementation:** [html_area_element.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-136)
@@ -801,12 +801,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27499)
+- [`document.dom\dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27499)
 
   **Call shape [`dom_html_area_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L27499):**
 
   ```lm2
-  document\dom\libdom\dom_html_area_element_set_target(input_area input_target)
+  document.dom\libdom\dom_html_area_element_set_target(input_area input_target)
   ```
 
   **Macro-generated implementation:** [html_area_element.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-248) · [macro body: html_area_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_area_element.c&lang=en#line-223)
@@ -819,12 +819,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30213)
+- [`document.dom\dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30213)
 
   **Call shape [`dom_html_link_element_get_charset`](../../docs/core_catalog/bindings/document.lm2#L30213):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
+  document.dom\libdom\dom_html_link_element_get_charset(input_ele input_charset)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-214) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -837,7 +837,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30201)
+- [`document.dom\dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30201)
 
   Get the disabled property
 
@@ -846,7 +846,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_link_element_get_disabled`](../../docs/core_catalog/bindings/document.lm2#L30201):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
+  document.dom\libdom\dom_html_link_element_get_disabled(input_ele input_disabled)
   ```
 
   **C implementation:** [html_link_element.c:95](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-95)
@@ -859,12 +859,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30224)
+- [`document.dom\dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30224)
 
   **Call shape [`dom_html_link_element_get_href`](../../docs/core_catalog/bindings/document.lm2#L30224):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_href(input_ele input_href)
+  document.dom\libdom\dom_html_link_element_get_href(input_ele input_href)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-215) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -877,12 +877,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30235)
+- [`document.dom\dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30235)
 
   **Call shape [`dom_html_link_element_get_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30235):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
+  document.dom\libdom\dom_html_link_element_get_hreflang(input_ele input_hreflang)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-216) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -895,12 +895,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30246)
+- [`document.dom\dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30246)
 
   **Call shape [`dom_html_link_element_get_media`](../../docs/core_catalog/bindings/document.lm2#L30246):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_media(input_ele input_media)
+  document.dom\libdom\dom_html_link_element_get_media(input_ele input_media)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-217) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -913,12 +913,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30257)
+- [`document.dom\dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30257)
 
   **Call shape [`dom_html_link_element_get_rel`](../../docs/core_catalog/bindings/document.lm2#L30257):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
+  document.dom\libdom\dom_html_link_element_get_rel(input_ele input_rel)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-218) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -931,12 +931,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30268)
+- [`document.dom\dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30268)
 
   **Call shape [`dom_html_link_element_get_rev`](../../docs/core_catalog/bindings/document.lm2#L30268):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
+  document.dom\libdom\dom_html_link_element_get_rev(input_ele input_rev)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-219) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -949,12 +949,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30279)
+- [`document.dom\dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30279)
 
   **Call shape [`dom_html_link_element_get_target`](../../docs/core_catalog/bindings/document.lm2#L30279):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_target(input_ele input_target)
+  document.dom\libdom\dom_html_link_element_get_target(input_ele input_target)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-220) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -967,12 +967,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30290)
+- [`document.dom\dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30290)
 
   **Call shape [`dom_html_link_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30290):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_get_type(input_ele input_type)
+  document.dom\libdom\dom_html_link_element_get_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-221) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -985,12 +985,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30110)
+- [`document.dom\dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30110)
 
   **Call shape [`dom_html_link_element_set_charset`](../../docs/core_catalog/bindings/document.lm2#L30110):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
+  document.dom\libdom\dom_html_link_element_set_charset(input_ele input_charset)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-214) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1003,7 +1003,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30098)
+- [`document.dom\dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30098)
 
   Set the disabled property
 
@@ -1012,7 +1012,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_link_element_set_disabled`](../../docs/core_catalog/bindings/document.lm2#L30098):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
+  document.dom\libdom\dom_html_link_element_set_disabled(input_ele input_disabled)
   ```
 
   **C implementation:** [html_link_element.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-109)
@@ -1025,12 +1025,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30121)
+- [`document.dom\dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30121)
 
   **Call shape [`dom_html_link_element_set_href`](../../docs/core_catalog/bindings/document.lm2#L30121):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_href(input_ele input_href)
+  document.dom\libdom\dom_html_link_element_set_href(input_ele input_href)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-215) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1043,12 +1043,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30132)
+- [`document.dom\dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30132)
 
   **Call shape [`dom_html_link_element_set_hreflang`](../../docs/core_catalog/bindings/document.lm2#L30132):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
+  document.dom\libdom\dom_html_link_element_set_hreflang(input_ele input_hreflang)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-216) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1061,12 +1061,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30143)
+- [`document.dom\dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30143)
 
   **Call shape [`dom_html_link_element_set_media`](../../docs/core_catalog/bindings/document.lm2#L30143):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_media(input_ele input_media)
+  document.dom\libdom\dom_html_link_element_set_media(input_ele input_media)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-217) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1079,12 +1079,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30154)
+- [`document.dom\dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30154)
 
   **Call shape [`dom_html_link_element_set_rel`](../../docs/core_catalog/bindings/document.lm2#L30154):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
+  document.dom\libdom\dom_html_link_element_set_rel(input_ele input_rel)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-218) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1097,12 +1097,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30165)
+- [`document.dom\dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30165)
 
   **Call shape [`dom_html_link_element_set_rev`](../../docs/core_catalog/bindings/document.lm2#L30165):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
+  document.dom\libdom\dom_html_link_element_set_rev(input_ele input_rev)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-219) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1115,12 +1115,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30176)
+- [`document.dom\dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30176)
 
   **Call shape [`dom_html_link_element_set_target`](../../docs/core_catalog/bindings/document.lm2#L30176):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_target(input_ele input_target)
+  document.dom\libdom\dom_html_link_element_set_target(input_ele input_target)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-220) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1133,12 +1133,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30187)
+- [`document.dom\dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30187)
 
   **Call shape [`dom_html_link_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30187):**
 
   ```lm2
-  document\dom\libdom\dom_html_link_element_set_type(input_ele input_type)
+  document.dom\libdom\dom_html_link_element_set_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_link_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-221) · [macro body: html_link_element.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_link_element.c&lang=en#line-179)
@@ -1161,12 +1161,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 | `width`, `height`, `hspace`, `vspace`, `align`, `border` | Element dimensions, spacing and presentation; coords/shape defines a linked image-map area. |
 | `alt`, `long_desc`, `areas` | Accessibility and textual description, navigation/resize restrictions or the returned document/collection of embedded content. |
 
-- [`document\dom\dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29407)
+- [`document.dom\dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29407)
 
   **Call shape [`dom_html_image_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29407):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_align(input_image input_align)
+  document.dom\libdom\dom_html_image_element_get_align(input_image input_align)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-189) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1179,12 +1179,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29418)
+- [`document.dom\dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29418)
 
   **Call shape [`dom_html_image_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L29418):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
+  document.dom\libdom\dom_html_image_element_get_alt(input_image input_alt)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-190) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1197,12 +1197,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29429)
+- [`document.dom\dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29429)
 
   **Call shape [`dom_html_image_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L29429):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_border(input_image input_border)
+  document.dom\libdom\dom_html_image_element_get_border(input_image input_border)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-191) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1215,12 +1215,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29348)
+- [`document.dom\dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29348)
 
   **Call shape [`dom_html_image_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29348):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_height(input_image input_height)
+  document.dom\libdom\dom_html_image_element_get_height(input_image input_height)
   ```
 
   **C implementation:** [html_image_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-196)
@@ -1233,12 +1233,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29359)
+- [`document.dom\dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29359)
 
   **Call shape [`dom_html_image_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L29359):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
+  document.dom\libdom\dom_html_image_element_get_hspace(input_image input_hspace)
   ```
 
   **C implementation:** [html_image_element.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-210)
@@ -1251,7 +1251,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29395)
+- [`document.dom\dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29395)
 
   Get the is_map property
 
@@ -1260,7 +1260,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_image_element_get_is_map`](../../docs/core_catalog/bindings/document.lm2#L29395):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
+  document.dom\libdom\dom_html_image_element_get_is_map(input_ele input_is_map)
   ```
 
   **C implementation:** [html_image_element.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-259)
@@ -1273,12 +1273,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29440)
+- [`document.dom\dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29440)
 
   **Call shape [`dom_html_image_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29440):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
+  document.dom\libdom\dom_html_image_element_get_long_desc(input_image input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-192) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1291,12 +1291,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29451)
+- [`document.dom\dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29451)
 
   **Call shape [`dom_html_image_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29451):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_name(input_image input_name)
+  document.dom\libdom\dom_html_image_element_get_name(input_image input_name)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-188) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1309,12 +1309,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29462)
+- [`document.dom\dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29462)
 
   **Call shape [`dom_html_image_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29462):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_src(input_image input_src)
+  document.dom\libdom\dom_html_image_element_get_src(input_image input_src)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-193) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1327,12 +1327,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29473)
+- [`document.dom\dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29473)
 
   **Call shape [`dom_html_image_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L29473):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
+  document.dom\libdom\dom_html_image_element_get_use_map(input_image input_use_map)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-194) · [macro body: html_image_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-151)
@@ -1345,12 +1345,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29370)
+- [`document.dom\dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29370)
 
   **Call shape [`dom_html_image_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L29370):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
+  document.dom\libdom\dom_html_image_element_get_vspace(input_image input_vspace)
   ```
 
   **C implementation:** [html_image_element.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-224)
@@ -1363,12 +1363,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29381)
+- [`document.dom\dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29381)
 
   **Call shape [`dom_html_image_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29381):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_get_width(input_image input_width)
+  document.dom\libdom\dom_html_image_element_get_width(input_image input_width)
   ```
 
   <a id="worked-capi_3b29c50e550657ae"></a>
@@ -1377,7 +1377,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_image_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_image_element_get_width(image width)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_image_element_get_width(image width)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1393,12 +1393,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29270)
+- [`document.dom\dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29270)
 
   **Call shape [`dom_html_image_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L29270):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_align(input_image input_align)
+  document.dom\libdom\dom_html_image_element_set_align(input_image input_align)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-189) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1411,12 +1411,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29281)
+- [`document.dom\dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29281)
 
   **Call shape [`dom_html_image_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L29281):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
+  document.dom\libdom\dom_html_image_element_set_alt(input_image input_alt)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-190) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1429,12 +1429,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29292)
+- [`document.dom\dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29292)
 
   **Call shape [`dom_html_image_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L29292):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_border(input_image input_border)
+  document.dom\libdom\dom_html_image_element_set_border(input_image input_border)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-191) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1447,12 +1447,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29211)
+- [`document.dom\dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29211)
 
   **Call shape [`dom_html_image_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29211):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_height(input_image input_height)
+  document.dom\libdom\dom_html_image_element_set_height(input_image input_height)
   ```
 
   **C implementation:** [html_image_element.c:203](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-203)
@@ -1465,12 +1465,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29222)
+- [`document.dom\dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29222)
 
   **Call shape [`dom_html_image_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L29222):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
+  document.dom\libdom\dom_html_image_element_set_hspace(input_image input_hspace)
   ```
 
   **C implementation:** [html_image_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-217)
@@ -1483,7 +1483,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29258)
+- [`document.dom\dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29258)
 
   Set the is_map property
 
@@ -1492,7 +1492,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_image_element_set_is_map`](../../docs/core_catalog/bindings/document.lm2#L29258):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
+  document.dom\libdom\dom_html_image_element_set_is_map(input_ele input_is_map)
   ```
 
   **C implementation:** [html_image_element.c:273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-273)
@@ -1505,12 +1505,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29303)
+- [`document.dom\dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29303)
 
   **Call shape [`dom_html_image_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29303):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
+  document.dom\libdom\dom_html_image_element_set_long_desc(input_image input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-192) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1523,12 +1523,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29314)
+- [`document.dom\dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29314)
 
   **Call shape [`dom_html_image_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29314):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_name(input_image input_name)
+  document.dom\libdom\dom_html_image_element_set_name(input_image input_name)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-188) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1541,12 +1541,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29325)
+- [`document.dom\dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29325)
 
   **Call shape [`dom_html_image_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29325):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_src(input_image input_src)
+  document.dom\libdom\dom_html_image_element_set_src(input_image input_src)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-193) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1559,12 +1559,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29336)
+- [`document.dom\dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29336)
 
   **Call shape [`dom_html_image_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L29336):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
+  document.dom\libdom\dom_html_image_element_set_use_map(input_image input_use_map)
   ```
 
   **Macro-generated implementation:** [html_image_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-194) · [macro body: html_image_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-168)
@@ -1577,12 +1577,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29233)
+- [`document.dom\dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29233)
 
   **Call shape [`dom_html_image_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L29233):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
+  document.dom\libdom\dom_html_image_element_set_vspace(input_image input_vspace)
   ```
 
   **C implementation:** [html_image_element.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-231)
@@ -1595,12 +1595,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29244)
+- [`document.dom\dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29244)
 
   **Call shape [`dom_html_image_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29244):**
 
   ```lm2
-  document\dom\libdom\dom_html_image_element_set_width(input_image input_width)
+  document.dom\libdom\dom_html_image_element_set_width(input_image input_width)
   ```
 
   **C implementation:** [html_image_element.c:245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_image_element.c&lang=en#line-245)
@@ -1613,7 +1613,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30316)
+- [`document.dom\dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30316)
 
   Get the areas property
 
@@ -1622,7 +1622,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_map_element_get_areas`](../../docs/core_catalog/bindings/document.lm2#L30316):**
 
   ```lm2
-  document\dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
+  document.dom\libdom\dom_html_map_element_get_areas(input_ele input_areas)
   ```
 
   **C implementation:** [html_map_element.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-213)
@@ -1635,12 +1635,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30328)
+- [`document.dom\dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30328)
 
   **Call shape [`dom_html_map_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30328):**
 
   ```lm2
-  document\dom\libdom\dom_html_map_element_get_name(input_ele input_name)
+  document.dom\libdom\dom_html_map_element_get_name(input_ele input_name)
   ```
 
   **Macro-generated implementation:** [html_map_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-190) · [macro body: html_map_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-153)
@@ -1653,12 +1653,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30302)
+- [`document.dom\dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30302)
 
   **Call shape [`dom_html_map_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30302):**
 
   ```lm2
-  document\dom\libdom\dom_html_map_element_set_name(input_ele input_name)
+  document.dom\libdom\dom_html_map_element_set_name(input_ele input_name)
   ```
 
   **Macro-generated implementation:** [html_map_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-190) · [macro body: html_map_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_map_element.c&lang=en#line-170)
@@ -1681,12 +1681,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 | `margin_width`, `margin_height`, `frame_border`, `scrolling`, `width`, `height`, `align` | Element dimensions, spacing and presentation; coords/shape defines a linked image-map area. |
 | `long_desc`, `no_resize`, `content_document` | Accessibility and textual description, navigation/resize restrictions or the returned document/collection of embedded content. |
 
-- [`document\dom\dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28715)
+- [`document.dom\dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28715)
 
   **Call shape [`dom_html_frame_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L28715):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
+  document.dom\libdom\dom_html_frame_element_get_content_document(input_ele input_content_document)
   ```
 
   **C implementation:** [html_frame_element.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-223)
@@ -1699,12 +1699,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28738)
+- [`document.dom\dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28738)
 
   **Call shape [`dom_html_frame_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28738):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
+  document.dom\libdom\dom_html_frame_element_get_frame_border(input_element input_frame_border)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-218) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1717,12 +1717,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28727)
+- [`document.dom\dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28727)
 
   **Call shape [`dom_html_frame_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28727):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
+  document.dom\libdom\dom_html_frame_element_get_long_desc(input_ele input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-215) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1735,12 +1735,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28749)
+- [`document.dom\dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28749)
 
   **Call shape [`dom_html_frame_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28749):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
+  document.dom\libdom\dom_html_frame_element_get_margin_height(input_element input_margin_height)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-220) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1753,12 +1753,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28760)
+- [`document.dom\dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28760)
 
   **Call shape [`dom_html_frame_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28760):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
+  document.dom\libdom\dom_html_frame_element_get_margin_width(input_element input_margin_width)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-219) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1771,12 +1771,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28771)
+- [`document.dom\dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28771)
 
   **Call shape [`dom_html_frame_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L28771):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_name(input_element input_name)
+  document.dom\libdom\dom_html_frame_element_get_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-216) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1789,7 +1789,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28702)
+- [`document.dom\dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28702)
 
   Get the no_resize property
 
@@ -1798,7 +1798,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_frame_element_get_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28702):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
+  document.dom\libdom\dom_html_frame_element_get_no_resize(input_ele input_no_resize)
   ```
 
   **C implementation:** [html_frame_element.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-94)
@@ -1811,12 +1811,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28782)
+- [`document.dom\dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28782)
 
   **Call shape [`dom_html_frame_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28782):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
+  document.dom\libdom\dom_html_frame_element_get_scrolling(input_element input_scrolling)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-221) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1829,12 +1829,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28793)
+- [`document.dom\dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28793)
 
   **Call shape [`dom_html_frame_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L28793):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_get_src(input_element input_src)
+  document.dom\libdom\dom_html_frame_element_get_src(input_element input_src)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-217) · [macro body: html_frame_element.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-178)
@@ -1847,12 +1847,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28633)
+- [`document.dom\dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28633)
 
   **Call shape [`dom_html_frame_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28633):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
+  document.dom\libdom\dom_html_frame_element_set_frame_border(input_element input_frame_border)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-218) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1865,12 +1865,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28622)
+- [`document.dom\dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28622)
 
   **Call shape [`dom_html_frame_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28622):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
+  document.dom\libdom\dom_html_frame_element_set_long_desc(input_ele input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-215) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1883,12 +1883,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28644)
+- [`document.dom\dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28644)
 
   **Call shape [`dom_html_frame_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L28644):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
+  document.dom\libdom\dom_html_frame_element_set_margin_height(input_element input_margin_height)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-220) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1901,12 +1901,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28655)
+- [`document.dom\dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28655)
 
   **Call shape [`dom_html_frame_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L28655):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
+  document.dom\libdom\dom_html_frame_element_set_margin_width(input_element input_margin_width)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-219) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1919,12 +1919,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28666)
+- [`document.dom\dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28666)
 
   **Call shape [`dom_html_frame_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L28666):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_name(input_element input_name)
+  document.dom\libdom\dom_html_frame_element_set_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-216) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1937,7 +1937,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28610)
+- [`document.dom\dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28610)
 
   Set the no_resize property
 
@@ -1946,7 +1946,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_frame_element_set_no_resize`](../../docs/core_catalog/bindings/document.lm2#L28610):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
+  document.dom\libdom\dom_html_frame_element_set_no_resize(input_ele input_no_resize)
   ```
 
   <a id="worked-capi_7125bfbb82eca3ff"></a>
@@ -1955,7 +1955,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_frame_element_set_no_resize` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_frame_element_set_no_resize(ele no_resize)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1971,12 +1971,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28677)
+- [`document.dom\dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28677)
 
   **Call shape [`dom_html_frame_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L28677):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
+  document.dom\libdom\dom_html_frame_element_set_scrolling(input_element input_scrolling)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:221](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-221) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -1989,12 +1989,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28688)
+- [`document.dom\dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28688)
 
   **Call shape [`dom_html_frame_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L28688):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_element_set_src(input_element input_src)
+  document.dom\libdom\dom_html_frame_element_set_src(input_element input_src)
   ```
 
   **Macro-generated implementation:** [html_frame_element.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-217) · [macro body: html_frame_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frame_element.c&lang=en#line-195)
@@ -2007,12 +2007,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28831)
+- [`document.dom\dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28831)
 
   **Call shape [`dom_html_frame_set_element_get_cols`](../../docs/core_catalog/bindings/document.lm2#L28831):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
+  document.dom\libdom\dom_html_frame_set_element_get_cols(input_ele input_cols)
   ```
 
   **Macro-generated implementation:** [html_frameset_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-188) · [macro body: html_frameset_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-150)
@@ -2025,12 +2025,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28843)
+- [`document.dom\dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28843)
 
   **Call shape [`dom_html_frame_set_element_get_rows`](../../docs/core_catalog/bindings/document.lm2#L28843):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
+  document.dom\libdom\dom_html_frame_set_element_get_rows(input_element input_rows)
   ```
 
   **Macro-generated implementation:** [html_frameset_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-187) · [macro body: html_frameset_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-150)
@@ -2043,12 +2043,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28806)
+- [`document.dom\dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28806)
 
   **Call shape [`dom_html_frame_set_element_set_cols`](../../docs/core_catalog/bindings/document.lm2#L28806):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
+  document.dom\libdom\dom_html_frame_set_element_set_cols(input_ele input_cols)
   ```
 
   **Macro-generated implementation:** [html_frameset_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-188) · [macro body: html_frameset_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-167)
@@ -2061,12 +2061,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28818)
+- [`document.dom\dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28818)
 
   **Call shape [`dom_html_frame_set_element_set_rows`](../../docs/core_catalog/bindings/document.lm2#L28818):**
 
   ```lm2
-  document\dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
+  document.dom\libdom\dom_html_frame_set_element_set_rows(input_element input_rows)
   ```
 
   **Macro-generated implementation:** [html_frameset_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-187) · [macro body: html_frameset_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_frameset_element.c&lang=en#line-167)
@@ -2079,12 +2079,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29111)
+- [`document.dom\dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29111)
 
   **Call shape [`dom_html_iframe_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L29111):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
+  document.dom\libdom\dom_html_iframe_element_get_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-188) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2097,7 +2097,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29088)
+- [`document.dom\dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29088)
 
   Get the content_document property
 
@@ -2106,7 +2106,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   **Call shape [`dom_html_iframe_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L29088):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
+  document.dom\libdom\dom_html_iframe_element_get_content_document(input_ele input_content_document)
   ```
 
   **C implementation:** [html_iframe_element.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-206)
@@ -2119,12 +2119,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29122)
+- [`document.dom\dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29122)
 
   **Call shape [`dom_html_iframe_element_get_frame_border`](../../docs/core_catalog/bindings/document.lm2#L29122):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
+  document.dom\libdom\dom_html_iframe_element_get_frame_border(input_element input_frame_border)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-194) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2137,12 +2137,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29133)
+- [`document.dom\dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29133)
 
   **Call shape [`dom_html_iframe_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L29133):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
+  document.dom\libdom\dom_html_iframe_element_get_height(input_element input_height)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-196) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2155,12 +2155,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29100)
+- [`document.dom\dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29100)
 
   **Call shape [`dom_html_iframe_element_get_long_desc`](../../docs/core_catalog/bindings/document.lm2#L29100):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
+  document.dom\libdom\dom_html_iframe_element_get_long_desc(input_ele input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-187) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2173,12 +2173,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29144)
+- [`document.dom\dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29144)
 
   **Call shape [`dom_html_iframe_element_get_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29144):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
+  document.dom\libdom\dom_html_iframe_element_get_margin_height(input_element input_margin_height)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-192) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2191,12 +2191,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29155)
+- [`document.dom\dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29155)
 
   **Call shape [`dom_html_iframe_element_get_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29155):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
+  document.dom\libdom\dom_html_iframe_element_get_margin_width(input_element input_margin_width)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-191) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2209,12 +2209,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29166)
+- [`document.dom\dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29166)
 
   **Call shape [`dom_html_iframe_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L29166):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
+  document.dom\libdom\dom_html_iframe_element_get_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-189) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2227,12 +2227,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29177)
+- [`document.dom\dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29177)
 
   **Call shape [`dom_html_iframe_element_get_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29177):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
+  document.dom\libdom\dom_html_iframe_element_get_scrolling(input_element input_scrolling)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-193) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2245,12 +2245,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29188)
+- [`document.dom\dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29188)
 
   **Call shape [`dom_html_iframe_element_get_src`](../../docs/core_catalog/bindings/document.lm2#L29188):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
+  document.dom\libdom\dom_html_iframe_element_get_src(input_element input_src)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-190) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2263,12 +2263,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29199)
+- [`document.dom\dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29199)
 
   **Call shape [`dom_html_iframe_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L29199):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
+  document.dom\libdom\dom_html_iframe_element_get_width(input_element input_width)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-195) · [macro body: html_iframe_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-150)
@@ -2281,12 +2281,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28986)
+- [`document.dom\dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28986)
 
   **Call shape [`dom_html_iframe_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L28986):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
+  document.dom\libdom\dom_html_iframe_element_set_align(input_element input_align)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-188) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2299,12 +2299,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28997)
+- [`document.dom\dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28997)
 
   **Call shape [`dom_html_iframe_element_set_frame_border`](../../docs/core_catalog/bindings/document.lm2#L28997):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
+  document.dom\libdom\dom_html_iframe_element_set_frame_border(input_element input_frame_border)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-194) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2317,12 +2317,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29008)
+- [`document.dom\dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29008)
 
   **Call shape [`dom_html_iframe_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L29008):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
+  document.dom\libdom\dom_html_iframe_element_set_height(input_element input_height)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-196) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2335,12 +2335,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28975)
+- [`document.dom\dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28975)
 
   **Call shape [`dom_html_iframe_element_set_long_desc`](../../docs/core_catalog/bindings/document.lm2#L28975):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
+  document.dom\libdom\dom_html_iframe_element_set_long_desc(input_ele input_long_desc)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-187) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2353,12 +2353,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29019)
+- [`document.dom\dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29019)
 
   **Call shape [`dom_html_iframe_element_set_margin_height`](../../docs/core_catalog/bindings/document.lm2#L29019):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
+  document.dom\libdom\dom_html_iframe_element_set_margin_height(input_element input_margin_height)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-192) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2371,12 +2371,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29030)
+- [`document.dom\dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29030)
 
   **Call shape [`dom_html_iframe_element_set_margin_width`](../../docs/core_catalog/bindings/document.lm2#L29030):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
+  document.dom\libdom\dom_html_iframe_element_set_margin_width(input_element input_margin_width)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-191) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2389,12 +2389,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29041)
+- [`document.dom\dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29041)
 
   **Call shape [`dom_html_iframe_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L29041):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
+  document.dom\libdom\dom_html_iframe_element_set_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-189) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2407,12 +2407,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29052)
+- [`document.dom\dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29052)
 
   **Call shape [`dom_html_iframe_element_set_scrolling`](../../docs/core_catalog/bindings/document.lm2#L29052):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
+  document.dom\libdom\dom_html_iframe_element_set_scrolling(input_element input_scrolling)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-193) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2425,12 +2425,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29063)
+- [`document.dom\dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29063)
 
   **Call shape [`dom_html_iframe_element_set_src`](../../docs/core_catalog/bindings/document.lm2#L29063):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
+  document.dom\libdom\dom_html_iframe_element_set_src(input_element input_src)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-190) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2443,12 +2443,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29074)
+- [`document.dom\dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29074)
 
   **Call shape [`dom_html_iframe_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L29074):**
 
   ```lm2
-  document\dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
+  document.dom\libdom\dom_html_iframe_element_set_width(input_element input_width)
   ```
 
   **Macro-generated implementation:** [html_iframe_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-195) · [macro body: html_iframe_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_iframe_element.c&lang=en#line-167)
@@ -2471,12 +2471,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 | `width`, `height`, `hspace`, `vspace`, `align`, `border` | Element dimensions, spacing and presentation; coords/shape defines a linked image-map area. |
 | `col`, `alt`, `tab_index`, `content_document` | Accessibility and textual description, navigation/resize restrictions or the returned document/collection of embedded content. |
 
-- [`document\dom\dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27307)
+- [`document.dom\dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27307)
 
   **Call shape [`dom_html_applet_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L27307):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
+  document.dom\libdom\dom_html_applet_element_get_align(input_applet input_align)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-188) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2489,12 +2489,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27318)
+- [`document.dom\dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27318)
 
   **Call shape [`dom_html_applet_element_get_alt`](../../docs/core_catalog/bindings/document.lm2#L27318):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
+  document.dom\libdom\dom_html_applet_element_get_alt(input_applet input_alt)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-189) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2507,12 +2507,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27329)
+- [`document.dom\dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27329)
 
   **Call shape [`dom_html_applet_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L27329):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
+  document.dom\libdom\dom_html_applet_element_get_archive(input_applet input_archive)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-190) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2525,12 +2525,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27351)
+- [`document.dom\dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27351)
 
   **Call shape [`dom_html_applet_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L27351):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
+  document.dom\libdom\dom_html_applet_element_get_code(input_applet input_code)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-191) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2543,12 +2543,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27340)
+- [`document.dom\dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27340)
 
   **Call shape [`dom_html_applet_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L27340):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
+  document.dom\libdom\dom_html_applet_element_get_code_base(input_applet input_code_base)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-192) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2561,12 +2561,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27362)
+- [`document.dom\dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27362)
 
   **Call shape [`dom_html_applet_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L27362):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
+  document.dom\libdom\dom_html_applet_element_get_height(input_applet input_height)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-193) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2579,12 +2579,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27284)
+- [`document.dom\dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27284)
 
   **Call shape [`dom_html_applet_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L27284):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
+  document.dom\libdom\dom_html_applet_element_get_hspace(input_applet input_hspace)
   ```
 
   **C implementation:** [html_applet_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-198)
@@ -2597,12 +2597,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27373)
+- [`document.dom\dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27373)
 
   **Call shape [`dom_html_applet_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L27373):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
+  document.dom\libdom\dom_html_applet_element_get_name(input_applet input_name)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-194) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2615,12 +2615,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27384)
+- [`document.dom\dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27384)
 
   **Call shape [`dom_html_applet_element_get_object`](../../docs/core_catalog/bindings/document.lm2#L27384):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
+  document.dom\libdom\dom_html_applet_element_get_object(input_applet input_object)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-195) · [macro body: html_applet_element.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-151)
@@ -2633,12 +2633,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27295)
+- [`document.dom\dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27295)
 
   **Call shape [`dom_html_applet_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L27295):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
+  document.dom\libdom\dom_html_applet_element_get_vspace(input_applet input_vspace)
   ```
 
   **C implementation:** [html_applet_element.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-212)
@@ -2651,12 +2651,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27395)
+- [`document.dom\dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27395)
 
   **Call shape [`dom_html_applet_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L27395):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
+  document.dom\libdom\dom_html_applet_element_get_width(input_applet input_width)
   ```
 
   <a id="worked-capi_e1ad37c830d5739a"></a>
@@ -2665,7 +2665,7 @@ HTML links and embedded objects expose specialized properties such as addresses,
   Call `dom_html_applet_element_get_width` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :document\dom\libdom\dom_exception document\dom\libdom\dom_html_applet_element_get_width(applet width)
+  observed :document.dom\libdom\dom_exception document.dom\libdom\dom_html_applet_element_get_width(applet width)
   matched :int (observed = expectedStatus)
   ```
 
@@ -2681,12 +2681,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27184)
+- [`document.dom\dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27184)
 
   **Call shape [`dom_html_applet_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L27184):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
+  document.dom\libdom\dom_html_applet_element_set_align(input_applet input_align)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-188) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2699,12 +2699,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27195)
+- [`document.dom\dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27195)
 
   **Call shape [`dom_html_applet_element_set_alt`](../../docs/core_catalog/bindings/document.lm2#L27195):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
+  document.dom\libdom\dom_html_applet_element_set_alt(input_applet input_alt)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-189) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2717,12 +2717,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27206)
+- [`document.dom\dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27206)
 
   **Call shape [`dom_html_applet_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L27206):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
+  document.dom\libdom\dom_html_applet_element_set_archive(input_applet input_archive)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-190) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2735,12 +2735,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27228)
+- [`document.dom\dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27228)
 
   **Call shape [`dom_html_applet_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L27228):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
+  document.dom\libdom\dom_html_applet_element_set_code(input_applet input_code)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-191) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2753,12 +2753,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27217)
+- [`document.dom\dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27217)
 
   **Call shape [`dom_html_applet_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L27217):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
+  document.dom\libdom\dom_html_applet_element_set_code_base(input_applet input_code_base)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-192) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2771,12 +2771,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27239)
+- [`document.dom\dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27239)
 
   **Call shape [`dom_html_applet_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L27239):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
+  document.dom\libdom\dom_html_applet_element_set_height(input_applet input_height)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-193) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2789,12 +2789,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27407)
+- [`document.dom\dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27407)
 
   **Call shape [`dom_html_applet_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L27407):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
+  document.dom\libdom\dom_html_applet_element_set_hspace(input_applet input_hspace)
   ```
 
   **C implementation:** [html_applet_element.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-205)
@@ -2807,12 +2807,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27250)
+- [`document.dom\dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27250)
 
   **Call shape [`dom_html_applet_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L27250):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
+  document.dom\libdom\dom_html_applet_element_set_name(input_applet input_name)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-194) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2825,12 +2825,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27261)
+- [`document.dom\dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27261)
 
   **Call shape [`dom_html_applet_element_set_object`](../../docs/core_catalog/bindings/document.lm2#L27261):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
+  document.dom\libdom\dom_html_applet_element_set_object(input_applet input_object)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-195) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2843,12 +2843,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27418)
+- [`document.dom\dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27418)
 
   **Call shape [`dom_html_applet_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L27418):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
+  document.dom\libdom\dom_html_applet_element_set_vspace(input_applet input_vspace)
   ```
 
   **C implementation:** [html_applet_element.c:219](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-219)
@@ -2861,12 +2861,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27272)
+- [`document.dom\dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27272)
 
   **Call shape [`dom_html_applet_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L27272):**
 
   ```lm2
-  document\dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
+  document.dom\libdom\dom_html_applet_element_set_width(input_applet input_width)
   ```
 
   **Macro-generated implementation:** [html_applet_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-196) · [macro body: html_applet_element.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_applet_element.c&lang=en#line-168)
@@ -2879,12 +2879,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28326)
+- [`document.dom\dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28326)
 
   **Call shape [`dom_html_document_get_anchors`](../../docs/core_catalog/bindings/document.lm2#L28326):**
 
   ```lm2
-  document\dom\libdom\dom_html_document_get_anchors(input_doc input_col)
+  document.dom\libdom\dom_html_document_get_anchors(input_doc input_col)
   ```
 
   **Implementation in header:** [html_document.h:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-170) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -2897,12 +2897,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28332)
+- [`document.dom\dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28332)
 
   **Call shape [`dom_html_document_get_applets`](../../docs/core_catalog/bindings/document.lm2#L28332):**
 
   ```lm2
-  document\dom\libdom\dom_html_document_get_applets(input_doc input_col)
+  document.dom\libdom\dom_html_document_get_applets(input_doc input_col)
   ```
 
   **Implementation in header:** [html_document.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-140) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -2915,12 +2915,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28344)
+- [`document.dom\dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28344)
 
   **Call shape [`dom_html_document_get_images`](../../docs/core_catalog/bindings/document.lm2#L28344):**
 
   ```lm2
-  document\dom\libdom\dom_html_document_get_images(input_doc input_col)
+  document.dom\libdom\dom_html_document_get_images(input_doc input_col)
   ```
 
   **Implementation in header:** [html_document.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Finclude%2Fdom%2Fhtml%2Fhtml_document.h&lang=en#line-130) · [LMX adapter: document.lm2:28319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-28319)
@@ -2933,12 +2933,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30731)
+- [`document.dom\dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30731)
 
   **Call shape [`dom_html_object_element_get_align`](../../docs/core_catalog/bindings/document.lm2#L30731):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_align(input_object input_align)
+  document.dom\libdom\dom_html_object_element_get_align(input_object input_align)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-191) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -2951,12 +2951,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30742)
+- [`document.dom\dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30742)
 
   **Call shape [`dom_html_object_element_get_archive`](../../docs/core_catalog/bindings/document.lm2#L30742):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
+  document.dom\libdom\dom_html_object_element_get_archive(input_object input_archive)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-192) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -2969,12 +2969,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30753)
+- [`document.dom\dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30753)
 
   **Call shape [`dom_html_object_element_get_border`](../../docs/core_catalog/bindings/document.lm2#L30753):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_border(input_object input_border)
+  document.dom\libdom\dom_html_object_element_get_border(input_object input_border)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-193) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -2987,12 +2987,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30775)
+- [`document.dom\dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30775)
 
   **Call shape [`dom_html_object_element_get_code`](../../docs/core_catalog/bindings/document.lm2#L30775):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_code(input_object input_code)
+  document.dom\libdom\dom_html_object_element_get_code(input_object input_code)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-190) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3005,12 +3005,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30764)
+- [`document.dom\dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30764)
 
   **Call shape [`dom_html_object_element_get_code_base`](../../docs/core_catalog/bindings/document.lm2#L30764):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
+  document.dom\libdom\dom_html_object_element_get_code_base(input_object input_code_base)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-194) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3023,12 +3023,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30786)
+- [`document.dom\dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30786)
 
   **Call shape [`dom_html_object_element_get_code_type`](../../docs/core_catalog/bindings/document.lm2#L30786):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
+  document.dom\libdom\dom_html_object_element_get_code_type(input_object input_code_type)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-195) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3041,12 +3041,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30707)
+- [`document.dom\dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30707)
 
   **Call shape [`dom_html_object_element_get_content_document`](../../docs/core_catalog/bindings/document.lm2#L30707):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
+  document.dom\libdom\dom_html_object_element_get_content_document(input_object input_content_document)
   ```
 
   **C implementation:** [html_object_element.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-286)
@@ -3059,12 +3059,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30797)
+- [`document.dom\dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30797)
 
   **Call shape [`dom_html_object_element_get_data`](../../docs/core_catalog/bindings/document.lm2#L30797):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_data(input_object input_data)
+  document.dom\libdom\dom_html_object_element_get_data(input_object input_data)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-196) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3077,12 +3077,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30694)
+- [`document.dom\dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30694)
 
   **Call shape [`dom_html_object_element_get_declare`](../../docs/core_catalog/bindings/document.lm2#L30694):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
+  document.dom\libdom\dom_html_object_element_get_declare(input_ele input_declare)
   ```
 
   **C implementation:** [html_object_element.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-246)
@@ -3095,12 +3095,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30808)
+- [`document.dom\dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30808)
 
   **Call shape [`dom_html_object_element_get_height`](../../docs/core_catalog/bindings/document.lm2#L30808):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_height(input_object input_height)
+  document.dom\libdom\dom_html_object_element_get_height(input_object input_height)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-197) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3113,12 +3113,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30660)
+- [`document.dom\dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30660)
 
   **Call shape [`dom_html_object_element_get_hspace`](../../docs/core_catalog/bindings/document.lm2#L30660):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
+  document.dom\libdom\dom_html_object_element_get_hspace(input_object input_hspace)
   ```
 
   **C implementation:** [html_object_element.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-204)
@@ -3131,12 +3131,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30819)
+- [`document.dom\dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30819)
 
   **Call shape [`dom_html_object_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L30819):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_name(input_object input_name)
+  document.dom\libdom\dom_html_object_element_get_name(input_object input_name)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-198) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3149,12 +3149,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30830)
+- [`document.dom\dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30830)
 
   **Call shape [`dom_html_object_element_get_standby`](../../docs/core_catalog/bindings/document.lm2#L30830):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
+  document.dom\libdom\dom_html_object_element_get_standby(input_object input_standby)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-199) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3167,12 +3167,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30671)
+- [`document.dom\dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30671)
 
   **Call shape [`dom_html_object_element_get_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30671):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
+  document.dom\libdom\dom_html_object_element_get_tab_index(input_object input_tab_index)
   ```
 
   **C implementation:** [html_object_element.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-232)
@@ -3185,12 +3185,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30841)
+- [`document.dom\dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30841)
 
   **Call shape [`dom_html_object_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L30841):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_type(input_object input_type)
+  document.dom\libdom\dom_html_object_element_get_type(input_object input_type)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-200) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3203,12 +3203,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30852)
+- [`document.dom\dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30852)
 
   **Call shape [`dom_html_object_element_get_use_map`](../../docs/core_catalog/bindings/document.lm2#L30852):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
+  document.dom\libdom\dom_html_object_element_get_use_map(input_object input_use_map)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-201) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3221,12 +3221,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30682)
+- [`document.dom\dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30682)
 
   **Call shape [`dom_html_object_element_get_vspace`](../../docs/core_catalog/bindings/document.lm2#L30682):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
+  document.dom\libdom\dom_html_object_element_get_vspace(input_object input_vspace)
   ```
 
   **C implementation:** [html_object_element.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-218)
@@ -3239,12 +3239,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30863)
+- [`document.dom\dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30863)
 
   **Call shape [`dom_html_object_element_get_width`](../../docs/core_catalog/bindings/document.lm2#L30863):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_get_width(input_object input_width)
+  document.dom\libdom\dom_html_object_element_get_width(input_object input_width)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-202) · [macro body: html_object_element.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-153)
@@ -3257,12 +3257,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30516)
+- [`document.dom\dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30516)
 
   **Call shape [`dom_html_object_element_set_align`](../../docs/core_catalog/bindings/document.lm2#L30516):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_align(input_object input_align)
+  document.dom\libdom\dom_html_object_element_set_align(input_object input_align)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-191) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3275,12 +3275,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30527)
+- [`document.dom\dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30527)
 
   **Call shape [`dom_html_object_element_set_archive`](../../docs/core_catalog/bindings/document.lm2#L30527):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
+  document.dom\libdom\dom_html_object_element_set_archive(input_object input_archive)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-192) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3293,12 +3293,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30538)
+- [`document.dom\dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30538)
 
   **Call shape [`dom_html_object_element_set_border`](../../docs/core_catalog/bindings/document.lm2#L30538):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_border(input_object input_border)
+  document.dom\libdom\dom_html_object_element_set_border(input_object input_border)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-193) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3311,12 +3311,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30560)
+- [`document.dom\dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30560)
 
   **Call shape [`dom_html_object_element_set_code`](../../docs/core_catalog/bindings/document.lm2#L30560):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_code(input_object input_code)
+  document.dom\libdom\dom_html_object_element_set_code(input_object input_code)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-190) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3329,12 +3329,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30549)
+- [`document.dom\dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30549)
 
   **Call shape [`dom_html_object_element_set_code_base`](../../docs/core_catalog/bindings/document.lm2#L30549):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
+  document.dom\libdom\dom_html_object_element_set_code_base(input_object input_code_base)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-194) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3347,12 +3347,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30571)
+- [`document.dom\dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30571)
 
   **Call shape [`dom_html_object_element_set_code_type`](../../docs/core_catalog/bindings/document.lm2#L30571):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
+  document.dom\libdom\dom_html_object_element_set_code_type(input_object input_code_type)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-195) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3365,12 +3365,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30582)
+- [`document.dom\dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30582)
 
   **Call shape [`dom_html_object_element_set_data`](../../docs/core_catalog/bindings/document.lm2#L30582):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_data(input_object input_data)
+  document.dom\libdom\dom_html_object_element_set_data(input_object input_data)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-196) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3383,12 +3383,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30504)
+- [`document.dom\dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30504)
 
   **Call shape [`dom_html_object_element_set_declare`](../../docs/core_catalog/bindings/document.lm2#L30504):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
+  document.dom\libdom\dom_html_object_element_set_declare(input_ele input_declare)
   ```
 
   **C implementation:** [html_object_element.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-253)
@@ -3401,12 +3401,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30593)
+- [`document.dom\dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30593)
 
   **Call shape [`dom_html_object_element_set_height`](../../docs/core_catalog/bindings/document.lm2#L30593):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_height(input_object input_height)
+  document.dom\libdom\dom_html_object_element_set_height(input_object input_height)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:197](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-197) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3419,12 +3419,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30875)
+- [`document.dom\dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30875)
 
   **Call shape [`dom_html_object_element_set_hspace`](../../docs/core_catalog/bindings/document.lm2#L30875):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
+  document.dom\libdom\dom_html_object_element_set_hspace(input_object input_hspace)
   ```
 
   **C implementation:** [html_object_element.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-211)
@@ -3437,12 +3437,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30604)
+- [`document.dom\dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30604)
 
   **Call shape [`dom_html_object_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L30604):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_name(input_object input_name)
+  document.dom\libdom\dom_html_object_element_set_name(input_object input_name)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-198) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3455,12 +3455,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30615)
+- [`document.dom\dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30615)
 
   **Call shape [`dom_html_object_element_set_standby`](../../docs/core_catalog/bindings/document.lm2#L30615):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
+  document.dom\libdom\dom_html_object_element_set_standby(input_object input_standby)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-199) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3473,12 +3473,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30886)
+- [`document.dom\dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30886)
 
   **Call shape [`dom_html_object_element_set_tab_index`](../../docs/core_catalog/bindings/document.lm2#L30886):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
+  document.dom\libdom\dom_html_object_element_set_tab_index(input_object input_tab_index)
   ```
 
   **C implementation:** [html_object_element.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-239)
@@ -3491,12 +3491,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30626)
+- [`document.dom\dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30626)
 
   **Call shape [`dom_html_object_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L30626):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_type(input_object input_type)
+  document.dom\libdom\dom_html_object_element_set_type(input_object input_type)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-200) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3509,12 +3509,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30637)
+- [`document.dom\dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30637)
 
   **Call shape [`dom_html_object_element_set_use_map`](../../docs/core_catalog/bindings/document.lm2#L30637):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
+  document.dom\libdom\dom_html_object_element_set_use_map(input_object input_use_map)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-201) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3527,12 +3527,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30897)
+- [`document.dom\dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30897)
 
   **Call shape [`dom_html_object_element_set_vspace`](../../docs/core_catalog/bindings/document.lm2#L30897):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
+  document.dom\libdom\dom_html_object_element_set_vspace(input_object input_vspace)
   ```
 
   **C implementation:** [html_object_element.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-225)
@@ -3545,12 +3545,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30648)
+- [`document.dom\dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30648)
 
   **Call shape [`dom_html_object_element_set_width`](../../docs/core_catalog/bindings/document.lm2#L30648):**
 
   ```lm2
-  document\dom\libdom\dom_html_object_element_set_width(input_object input_width)
+  document.dom\libdom\dom_html_object_element_set_width(input_object input_width)
   ```
 
   **Macro-generated implementation:** [html_object_element.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-202) · [macro body: html_object_element.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_object_element.c&lang=en#line-170)
@@ -3563,12 +3563,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31362)
+- [`document.dom\dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31362)
 
   **Call shape [`dom_html_param_element_get_name`](../../docs/core_catalog/bindings/document.lm2#L31362):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_get_name(input_element input_name)
+  document.dom\libdom\dom_html_param_element_get_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-186) · [macro body: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -3581,12 +3581,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31373)
+- [`document.dom\dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31373)
 
   **Call shape [`dom_html_param_element_get_type`](../../docs/core_catalog/bindings/document.lm2#L31373):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_get_type(input_element input_type)
+  document.dom\libdom\dom_html_param_element_get_type(input_element input_type)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-187) · [macro body: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -3599,12 +3599,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31340)
+- [`document.dom\dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31340)
 
   **Call shape [`dom_html_param_element_get_value`](../../docs/core_catalog/bindings/document.lm2#L31340):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_get_value(input_ele input_value)
+  document.dom\libdom\dom_html_param_element_get_value(input_ele input_value)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-188) · [macro body: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -3617,12 +3617,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31351)
+- [`document.dom\dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31351)
 
   **Call shape [`dom_html_param_element_get_value_type`](../../docs/core_catalog/bindings/document.lm2#L31351):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
+  document.dom\libdom\dom_html_param_element_get_value_type(input_ele input_value_type)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-189) · [macro body: html_param_element.c:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-150)
@@ -3635,12 +3635,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31328)
+- [`document.dom\dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31328)
 
   **Call shape [`dom_html_param_element_set_name`](../../docs/core_catalog/bindings/document.lm2#L31328):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_set_name(input_element input_name)
+  document.dom\libdom\dom_html_param_element_set_name(input_element input_name)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-186) · [macro body: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -3653,12 +3653,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31295)
+- [`document.dom\dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31295)
 
   **Call shape [`dom_html_param_element_set_type`](../../docs/core_catalog/bindings/document.lm2#L31295):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_set_type(input_ele input_type)
+  document.dom\libdom\dom_html_param_element_set_type(input_ele input_type)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-187) · [macro body: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -3671,12 +3671,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31306)
+- [`document.dom\dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31306)
 
   **Call shape [`dom_html_param_element_set_value`](../../docs/core_catalog/bindings/document.lm2#L31306):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_set_value(input_ele input_value)
+  document.dom\libdom\dom_html_param_element_set_value(input_ele input_value)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-188) · [macro body: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)
@@ -3689,12 +3689,12 @@ HTML links and embedded objects expose specialized properties such as addresses,
 
   [Explore: How markup, document trees and styles create a web page](../read.html?doc=html/reading/html-dom.en.md&lang=en)
 
-- [`document\dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31317)
+- [`document.dom\dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31317)
 
   **Call shape [`dom_html_param_element_set_value_type`](../../docs/core_catalog/bindings/document.lm2#L31317):**
 
   ```lm2
-  document\dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
+  document.dom\libdom\dom_html_param_element_set_value_type(input_ele input_value_type)
   ```
 
   **Macro-generated implementation:** [html_param_element.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-189) · [macro body: html_param_element.c:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibdom%2Fsrc%2Fhtml%2Fhtml_param_element.c&lang=en#line-167)

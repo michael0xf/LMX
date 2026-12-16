@@ -35,15 +35,15 @@ C99Help_base_mbedtls:
     ---
     Fixture:
         entry :[]char "capi_b30b8cb798a1ae9c"
-        adapter :[]char "crypto\\mbedtls_version_get_number"
-        call :[]char "crypto\\mbedtls_version_get_number"
+        adapter :[]char "crypto.mbedtls_version_get_number"
+        call :[]char "crypto.mbedtls_version_get_number"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: uint
             run:
-                return: crypto\mbedtls_version_get_number()
+                return: crypto.mbedtls_version_get_number()
     ---
     Tests:
         file :[]char "base_mbedtls.help.lm2"

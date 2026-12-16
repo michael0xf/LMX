@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/acoustic_liquid_dsp.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [audio\dsp](../bindings/audio.lm2#L4720).
+Адаптеры: [audio.dsp](../bindings/audio.lm2#L4720).
 
 Версия: `1.8.3`.
 Записей: **2610**; кандидатов вызова: **2390**; scalar prototypes: **0**.
 
-Пакеты: `audio\dsp`.
+Пакеты: `audio.dsp`.
 CMake: `LMX::liquid_dsp`.
 
 | Категория | Записи |

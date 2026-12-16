@@ -6,7 +6,7 @@ Oscillators and signal generation — the liquid-dsp library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `audio\dsp`.
+Group: `audio.dsp`.
 
 An oscillator stores phase and frequency and produces the next sample or block. An NCO also mixes an input signal with its phase; stream generators assemble symbol sequences and multiple sources.
 
@@ -28,12 +28,12 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_eta`, `_sig`, `_nstd` | Normal mean and standard deviation; `_nstd` is the standard deviation of added noise. |
 | `_alpha`, `_beta`, `_gamma`, `_g`, `_lambda`, `_m`, `_omega`, `_K` | Parameters of the selected distribution: Gamma/Weibull, exponential rate, Nakagami shape/power or Rice factor. |
 
-- [`audio\dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985)
+- [`audio.dsp\awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985)
 
   **Call shape [`awgn`](../../docs/core_catalog/bindings/audio.lm2#L18985):**
 
   ```lm2
-  audio\dsp\liquid_dsp\awgn(input__x input__nstd)
+  audio.dsp\liquid_dsp\awgn(input__x input__nstd)
   ```
 
   **C implementation:** [randn.c:50](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-50)
@@ -46,12 +46,12 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693)
+- [`audio.dsp\cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693)
 
   **Call shape [`cawgn`](../../docs/core_catalog/bindings/audio.lm2#L20693):**
 
   ```lm2
-  audio\dsp\liquid_dsp\cawgn(input__x input__nstd)
+  audio.dsp\liquid_dsp\cawgn(input__x input__nstd)
   ```
 
   **C implementation:** [randn.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-79)
@@ -64,12 +64,12 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578)
+- [`audio.dsp\crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578)
 
   **Call shape [`crandnf`](../../docs/core_catalog/bindings/audio.lm2#L28578):**
 
   ```lm2
-  audio\dsp\liquid_dsp\crandnf(input__y)
+  audio.dsp\liquid_dsp\crandnf(input__y)
   ```
 
   **C implementation:** [randn.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-56)
@@ -82,14 +82,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056)
+- [`audio.dsp\randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056)
 
   Exponential f(x) = lambda exp{ -lambda x } where lambda = spread parameter, lambda > 0 x >= 0
 
   **Call shape [`randexpf`](../../docs/core_catalog/bindings/audio.lm2#L8056):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf(input__lambda)
+  audio.dsp\liquid_dsp\randexpf(input__lambda)
   ```
 
   <a id="worked-capi_542b5682a7c3cd08"></a>
@@ -99,7 +99,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\randexpf(_lambda)
+      observed := audio.dsp\liquid_dsp\randexpf(_lambda)
       difference := observed - reference
   ```
 
@@ -122,14 +122,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340)
+- [`audio.dsp\randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340)
 
   Exponential random number cumulative distribution function
 
   **Call shape [`randexpf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
+  audio.dsp\liquid_dsp\randexpf_cdf(input__x input__lambda)
   ```
 
   **C implementation:** [randexp.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-69)
@@ -142,14 +142,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347)
+- [`audio.dsp\randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347)
 
   Exponential random number probability distribution function
 
   **Call shape [`randexpf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8347):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
+  audio.dsp\liquid_dsp\randexpf_pdf(input__x input__lambda)
   ```
 
   **C implementation:** [randexp.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandexp.c&lang=en#line-53)
@@ -162,7 +162,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd8bb2080fccb3a0)
+- [`audio.dsp\randf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_fd8bb2080fccb3a0)
 
   MODULE : random (number generators)
 
@@ -185,14 +185,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211)
+- [`audio.dsp\randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211)
 
   uniform random number cumulative distribution function
 
   **Call shape [`randf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8211):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_cdf(input__x)
+  audio.dsp\liquid_dsp\randf_cdf(input__x)
   ```
 
   **C implementation:** [rand.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-45)
@@ -205,14 +205,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217)
+- [`audio.dsp\randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217)
 
   uniform random number probability distribution function
 
   **Call shape [`randf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8217):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randf_pdf(input__x)
+  audio.dsp\liquid_dsp\randf_pdf(input__x)
   ```
 
   **C implementation:** [rand.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-39)
@@ -225,14 +225,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959)
+- [`audio.dsp\randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959)
 
   Gamma x^(a-1) exp(-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha : shape parameter, a > 0 b = beta : scale parameter, b > 0 Gamma(z) = regular gamma function x >= 0
 
   **Call shape [`randgammaf`](../../docs/core_catalog/bindings/audio.lm2#L7959):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf(input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf(input__alpha input__beta)
   ```
 
   <details>
@@ -252,14 +252,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300)
+- [`audio.dsp\randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300)
 
   Gamma distribution cumulative distribution function F(x) = gamma(a,x/b) / Gamma(a) where a = alpha, alpha > 0 b = beta, beta > 0 gamma(a,z) = lower incomplete gamma function Gamma(z) = regular gamma function
 
   **Call shape [`randgammaf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8300):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf_cdf(input__x input__alpha input__beta)
   ```
 
   **C implementation:** [randgamma.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-106)
@@ -272,14 +272,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309)
+- [`audio.dsp\randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309)
 
   Gamma distribution cumulative distribution function x^(a-1) exp{-x/b) f(x) = ------------------- Gamma(a) b^a where a = alpha, a > 0 b = beta, b > 0 Gamma(z) = regular gamma function x >= 0
 
   **Call shape [`randgammaf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8309):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
+  audio.dsp\liquid_dsp\randgammaf_pdf(input__x input__alpha input__beta)
   ```
 
   **C implementation:** [randgamma.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandgamma.c&lang=en#line-74)
@@ -292,14 +292,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068)
+- [`audio.dsp\randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068)
 
   Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
   **Call shape [`randnakmf`](../../docs/core_catalog/bindings/audio.lm2#L8068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf(input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf(input__m input__omega)
   ```
 
   <details>
@@ -319,14 +319,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360)
+- [`audio.dsp\randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360)
 
   Nakagami-m distribution cumulative distribution function F(x) = gamma(m, x^2 m / omega) / Gamma(m) where gamma(z,a) = lower incomplete gamma function Gamma(z) = regular gamma function
 
   **Call shape [`randnakmf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf_cdf(input__x input__m input__omega)
   ```
 
   **C implementation:** [randnakm.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-92)
@@ -339,14 +339,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370)
+- [`audio.dsp\randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370)
 
   Nakagami-m distribution probability distribution function Nakagami-m f(x) = (2/Gamma(m)) (m/omega)^m x^(2m-1) exp{-(m/omega)x^2} where m : shape parameter, m >= 0.5 omega : spread parameter, omega > 0 Gamma(z): regular complete gamma function x >= 0
 
   **Call shape [`randnakmf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8370):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
+  audio.dsp\liquid_dsp\randnakmf_pdf(input__x input__m input__omega)
   ```
 
   **C implementation:** [randnakm.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandnakm.c&lang=en#line-62)
@@ -359,7 +359,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f693373e764aca09)
+- [`audio.dsp\randnf`](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.md#method-capi_f693373e764aca09)
 
   Gauss random number generator, N(0,1) f(x) = 1/sqrt(2*pi*sigma^2) * exp{-(x-eta)^2/(2*sigma^2)}
 
@@ -384,14 +384,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321)
+- [`audio.dsp\randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321)
 
   Gauss random number cumulative distribution function
 
   **Call shape [`randnf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8321):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
+  audio.dsp\liquid_dsp\randnf_cdf(input__x input__eta input__sig)
   ```
 
   **C implementation:** [randn.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-101)
@@ -404,14 +404,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329)
+- [`audio.dsp\randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329)
 
   Gauss random number probability distribution function
 
   **Call shape [`randnf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8329):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
+  audio.dsp\liquid_dsp\randnf_pdf(input__x input__eta input__sig)
   ```
 
   **C implementation:** [randn.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandn.c&lang=en#line-85)
@@ -424,14 +424,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929)
+- [`audio.dsp\randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929)
 
   Rice-K f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
   **Call shape [`randricekf`](../../docs/core_catalog/bindings/audio.lm2#L7929):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf(input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf(input__K input__omega)
   ```
 
   <details>
@@ -451,14 +451,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235)
+- [`audio.dsp\randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235)
 
   Rice-K random number cumulative distribution function
 
   **Call shape [`randricekf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8235):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf_cdf(input__x input__K input__omega)
   ```
 
   **C implementation:** [randricek.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-83)
@@ -471,14 +471,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245)
+- [`audio.dsp\randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245)
 
   Rice-K random number probability distribution function f(x) = (x/sigma^2) exp{ -(x^2+s^2)/(2sigma^2) } I0( x s / sigma^2 ) where s = sqrt( omega*K/(K+1) ) sigma = sqrt(0.5 omega/(K+1)) and K = shape parameter omega = spread parameter I0 = modified Bessel function of the first kind x >= 0
 
   **Call shape [`randricekf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8245):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
+  audio.dsp\liquid_dsp\randricekf_pdf(input__x input__K input__omega)
   ```
 
   **C implementation:** [randricek.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandricek.c&lang=en#line-56)
@@ -491,14 +491,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940)
+- [`audio.dsp\randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940)
 
   Uniform random number generator with arbitrary bounds, [a,b)
 
   **Call shape [`randuf`](../../docs/core_catalog/bindings/audio.lm2#L7940):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf(input__a input__b)
+  audio.dsp\liquid_dsp\randuf(input__a input__b)
   ```
 
   <details>
@@ -518,14 +518,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257)
+- [`audio.dsp\randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257)
 
   uniform random number cumulative distribution function
 
   **Call shape [`randuf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8257):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
+  audio.dsp\liquid_dsp\randuf_cdf(input__x input__a input__b)
   ```
 
   **C implementation:** [rand.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-83)
@@ -538,14 +538,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265)
+- [`audio.dsp\randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265)
 
   uniform random number probability distribution function
 
   **Call shape [`randuf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
+  audio.dsp\liquid_dsp\randuf_pdf(input__x input__a input__b)
   ```
 
   **C implementation:** [rand.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frand.c&lang=en#line-69)
@@ -558,14 +558,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972)
+- [`audio.dsp\randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972)
 
   Weibull f(x) = (a/b) (x/b)^(a-1) exp{ -(x/b)^a } where a = alpha : shape parameter b = beta : scaling parameter g = gamma : location (threshold) parameter
 
   **Call shape [`randweibf`](../../docs/core_catalog/bindings/audio.lm2#L7972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
+  audio.dsp\liquid_dsp\randweibf(input__alpha input__beta input__gamma)
   ```
 
   <details>
@@ -585,14 +585,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278)
+- [`audio.dsp\randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278)
 
   Weibull random number cumulative distribution function
 
   **Call shape [`randweibf_cdf`](../../docs/core_catalog/bindings/audio.lm2#L8278):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
+  audio.dsp\liquid_dsp\randweibf_cdf(input__x input__a input__b input__g)
   ```
 
   **C implementation:** [randweib.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-80)
@@ -605,14 +605,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287)
+- [`audio.dsp\randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287)
 
   Weibull random number probability distribution function
 
   **Call shape [`randweibf_pdf`](../../docs/core_catalog/bindings/audio.lm2#L8287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
+  audio.dsp\liquid_dsp\randweibf_pdf(input__x input__a input__b input__g)
   ```
 
   **C implementation:** [randweib.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Frandom%2Fsrc%2Frandweib.c&lang=en#line-56)
@@ -633,14 +633,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_q` | Processing object with current settings and history; `copy` takes the original object, `reset` resets its state. |
 | `_noise_floor`, `_snr` | Noise floor and signal-to-noise ratio in dB for the AWGN channel model. |
 
-- [`audio\dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653)
+- [`audio.dsp\channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653)
 
   Include additive white Gaussian noise impairment
 
   **Call shape [`channel_cccf_add_awgn`](../../docs/core_catalog/bindings/audio.lm2#L10653):**
 
   ```lm2
-  audio\dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
+  audio.dsp\liquid_dsp\channel_cccf_add_awgn(input__q input__noise_floor input__snr)
   ```
 
   <a id="worked-capi_784076de596d9841"></a>
@@ -650,7 +650,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
+      observed := audio.dsp\liquid_dsp\channel_cccf_add_awgn(_q _noise_floor _snr)
       matches := observed = expected
   ```
 
@@ -676,14 +676,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_fc`, `_bw`, `_as` | Frequency/bandwidth are normalized to sample rate; attenuation `_as`/`_As` and passband ripple `_ap` are in dB. |
 | `_scale` | Output-sample scale: a value for `set_scale`, a result location for `get_scale`. |
 
-- [`audio\dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100)
+- [`audio.dsp\dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100)
 
   Copy object including all internal objects and state
 
   **Call shape [`dds_cccf_copy`](../../docs/core_catalog/bindings/audio.lm2#L6100):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_copy(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_copy(input__q)
   ```
 
   **C implementation:** [dds.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-145)
@@ -696,14 +696,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579)
+- [`audio.dsp\dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579)
 
   Create digital synthesizer object
 
   **Call shape [`dds_cccf_create`](../../docs/core_catalog/bindings/audio.lm2#L24579):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
+  audio.dsp\liquid_dsp\dds_cccf_create(input__num_stages input__fc input__bw input__as)
   ```
 
   **C implementation:** [dds.proto.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-67)
@@ -716,14 +716,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120)
+- [`audio.dsp\dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120)
 
   Destroy digital synthesizer object
 
   **Call shape [`dds_cccf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L6120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_destroy(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_destroy(input__q)
   ```
 
   **C implementation:** [dds.proto.c:179](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-179)
@@ -736,14 +736,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148)
+- [`audio.dsp\dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148)
 
   Get number of half-band states in DDS object
 
   **Call shape [`dds_cccf_get_num_stages`](../../docs/core_catalog/bindings/audio.lm2#L6148):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_get_num_stages(input__q)
   ```
 
   <a id="worked-capi_9f13e642e4f943d1"></a>
@@ -752,7 +752,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `dds_cccf_get_num_stages` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
+  measured :uint audio.dsp\liquid_dsp\dds_cccf_get_num_stages(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -768,14 +768,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971)
+- [`audio.dsp\dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971)
 
   Get output scaling for synthesizer
 
   **Call shape [`dds_cccf_get_scale`](../../docs/core_catalog/bindings/audio.lm2#L10971):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\dds_cccf_get_scale(input__q input__scale)
   ```
 
   **C implementation:** [dds.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-248)
@@ -788,14 +788,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126)
+- [`audio.dsp\dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126)
 
   Print synthesizer object internals
 
   **Call shape [`dds_cccf_print`](../../docs/core_catalog/bindings/audio.lm2#L6126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_print(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_print(input__q)
   ```
 
   **C implementation:** [dds.proto.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-206)
@@ -808,14 +808,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132)
+- [`audio.dsp\dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132)
 
   Reset synthesizer object internals
 
   **Call shape [`dds_cccf_reset`](../../docs/core_catalog/bindings/audio.lm2#L6132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_reset(input__q)
+  audio.dsp\liquid_dsp\dds_cccf_reset(input__q)
   ```
 
   **C implementation:** [dds.proto.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-223)
@@ -828,14 +828,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943)
+- [`audio.dsp\dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943)
 
   Set output scaling for synthesizer
 
   **Call shape [`dds_cccf_set_scale`](../../docs/core_catalog/bindings/audio.lm2#L10943):**
 
   ```lm2
-  audio\dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
+  audio.dsp\liquid_dsp\dds_cccf_set_scale(input__q input__scale)
   ```
 
   **C implementation:** [dds.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Ffilter%2Fsrc%2Fdds.proto.c&lang=en#line-238)
@@ -853,14 +853,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
 **Arguments:** `_q` — Processing object with current settings and history; `copy` takes the original object, `reset` resets its state.
 
-- [`audio\dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733)
+- [`audio.dsp\modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733)
 
   Generate random symbol for modulation
 
   **Call shape [`modem_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26733):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modem_gen_rand_sym(input__q)
+  audio.dsp\liquid_dsp\modem_gen_rand_sym(input__q)
   ```
 
   <a id="worked-capi_e0b33ad8a211e736"></a>
@@ -869,7 +869,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `modem_gen_rand_sym` with a reference value `expected` of the same type.
 
   ```lm2
-  observed :uint audio\dsp\liquid_dsp\modem_gen_rand_sym(_q)
+  observed :uint audio.dsp\liquid_dsp\modem_gen_rand_sym(_q)
   matches :int (observed = expected)
   ```
 
@@ -885,14 +885,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809)
+- [`audio.dsp\modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809)
 
   Generate random symbol for modulation
 
   **Call shape [`modemcf_gen_rand_sym`](../../docs/core_catalog/bindings/audio.lm2#L26809):**
 
   ```lm2
-  audio\dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
+  audio.dsp\liquid_dsp\modemcf_gen_rand_sym(input__q)
   ```
 
   **C implementation:** [modem_common.proto.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fmodem%2Fsrc%2Fmodem_common.proto.c&lang=en#line-367)
@@ -917,14 +917,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_buf`, `_num_samples` | Output buffer of `_num_samples` complex samples of the combined signal. |
 | `_userdata`, `_callback` | User-defined sample generator and its user data. |
 
-- [`audio\dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899)
+- [`audio.dsp\msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899)
 
   Add chirp to signal generator, returning id of signal _single : run single chirp? or repeatedly
 
   **Call shape [`msourcecf_add_chirp`](../../docs/core_catalog/bindings/audio.lm2#L16899):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
+  audio.dsp\liquid_dsp\msourcecf_add_chirp(input__q input__fc input__bw input__gain input__duration input__negate input__repeat)
   ```
 
   **C implementation:** [msource.proto.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-213)
@@ -937,14 +937,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980)
+- [`audio.dsp\msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980)
 
   Add frequency-shift keying modem signal source, returning id of signal
 
   **Call shape [`msourcecf_add_fsk`](../../docs/core_catalog/bindings/audio.lm2#L16980):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
+  audio.dsp\liquid_dsp\msourcecf_add_fsk(input__q input__fc input__bw input__gain input__m input__k)
   ```
 
   **C implementation:** [msource.proto.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-253)
@@ -957,14 +957,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961)
+- [`audio.dsp\msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961)
 
   Add GMSK modem signal source, returning id of signal
 
   **Call shape [`msourcecf_add_gmsk`](../../docs/core_catalog/bindings/audio.lm2#L16961):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
+  audio.dsp\liquid_dsp\msourcecf_add_gmsk(input__q input__fc input__bw input__gain input__m input__bt)
   ```
 
   **C implementation:** [msource.proto.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-267)
@@ -977,14 +977,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921)
+- [`audio.dsp\msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921)
 
   Add modem signal source, returning id of signal
 
   **Call shape [`msourcecf_add_modem`](../../docs/core_catalog/bindings/audio.lm2#L16921):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
+  audio.dsp\liquid_dsp\msourcecf_add_modem(input__q input__fc input__bw input__gain input__ms input__m input__beta)
   ```
 
   **C implementation:** [msource.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-238)
@@ -997,14 +997,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How messages travel through noisy channels and are recovered](../read.html?doc=html/reading/modems.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870)
+- [`audio.dsp\msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870)
 
   Add noise source to signal generator, returning id of signal _nstd : ...
 
   **Call shape [`msourcecf_add_noise`](../../docs/core_catalog/bindings/audio.lm2#L16870):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
+  audio.dsp\liquid_dsp\msourcecf_add_noise(input__q input__fc input__bw input__gain)
   ```
 
   **C implementation:** [msource.proto.c:227](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-227)
@@ -1017,14 +1017,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879)
+- [`audio.dsp\msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879)
 
   Add tone to signal generator, returning id of signal
 
   **Call shape [`msourcecf_add_tone`](../../docs/core_catalog/bindings/audio.lm2#L16879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
+  audio.dsp\liquid_dsp\msourcecf_add_tone(input__q input__fc input__bw input__gain)
   ```
 
   **C implementation:** [msource.proto.c:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-202)
@@ -1037,14 +1037,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941)
+- [`audio.dsp\msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941)
 
   Add user-defined signal generator
 
   **Call shape [`msourcecf_add_user`](../../docs/core_catalog/bindings/audio.lm2#L16941):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
+  audio.dsp\liquid_dsp\msourcecf_add_user(input__q input__fc input__bw input__gain input__userdata input__callback)
   ```
 
   **C implementation:** [msource.proto.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-189)
@@ -1057,14 +1057,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956)
+- [`audio.dsp\msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956)
 
   Copy object recursively, including all internal objects and state
 
   **Call shape [`msourcecf_copy`](../../docs/core_catalog/bindings/audio.lm2#L26956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_copy(input__q)
+  audio.dsp\liquid_dsp\msourcecf_copy(input__q)
   ```
 
   **C implementation:** [msource.proto.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-118)
@@ -1077,14 +1077,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618)
+- [`audio.dsp\msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618)
 
   Create msource object by specifying channelizer parameters
 
   **Call shape [`msourcecf_create`](../../docs/core_catalog/bindings/audio.lm2#L25618):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
+  audio.dsp\liquid_dsp\msourcecf_create(input__M input__m input__as)
   ```
 
   **C implementation:** [msource.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-74)
@@ -1097,14 +1097,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527)
+- [`audio.dsp\msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527)
 
   Create default msource object with default parameters: M = 1200, m = 4, as = 60
 
   **Call shape [`msourcecf_create_default`](../../docs/core_catalog/bindings/audio.lm2#L27527):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_create_default()
+  audio.dsp\liquid_dsp\msourcecf_create_default()
   ```
 
   **C implementation:** [msource.proto.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-112)
@@ -1117,14 +1117,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966)
+- [`audio.dsp\msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966)
 
   Destroy msource object
 
   **Call shape [`msourcecf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L26966):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_destroy(input__q)
+  audio.dsp\liquid_dsp\msourcecf_destroy(input__q)
   ```
 
   **C implementation:** [msource.proto.c:145](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-145)
@@ -1137,14 +1137,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993)
+- [`audio.dsp\msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993)
 
   Disable signal source with a particular id
 
   **Call shape [`msourcecf_disable`](../../docs/core_catalog/bindings/audio.lm2#L16993):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_disable(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_disable(input__q input__id)
   ```
 
   **C implementation:** [msource.proto.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-323)
@@ -1157,14 +1157,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000)
+- [`audio.dsp\msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000)
 
   Enable signal source with a particular id
 
   **Call shape [`msourcecf_enable`](../../docs/core_catalog/bindings/audio.lm2#L17000):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_enable(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_enable(input__q input__id)
   ```
 
   **C implementation:** [msource.proto.c:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-312)
@@ -1177,14 +1177,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051)
+- [`audio.dsp\msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051)
 
   Get carrier offset to signal _fc : normalized carrier frequency offset
 
   **Call shape [`msourcecf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17051):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
+  audio.dsp\liquid_dsp\msourcecf_get_frequency(input__q input__id input__dphi)
   ```
 
   **C implementation:** [msource.proto.c:406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-406)
@@ -1197,14 +1197,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065)
+- [`audio.dsp\msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065)
 
   Get gain in decibels on signal
 
   **Call shape [`msourcecf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L17065):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
+  audio.dsp\liquid_dsp\msourcecf_get_gain(input__q input__id input__gain)
   ```
 
   **C implementation:** [msource.proto.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-373)
@@ -1217,14 +1217,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988)
+- [`audio.dsp\msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988)
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
   **Call shape [`msourcecf_get_num_samples`](../../docs/core_catalog/bindings/audio.lm2#L26988):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
+  audio.dsp\liquid_dsp\msourcecf_get_num_samples(input__q)
   ```
 
   <a id="worked-capi_2152903379d67d4d"></a>
@@ -1233,7 +1233,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
   Compare the result of `msourcecf_get_num_samples` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :ulonglong audio\dsp\liquid_dsp\msourcecf_get_num_samples(_q)
+  measured :ulonglong audio.dsp\liquid_dsp\msourcecf_get_num_samples(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1249,14 +1249,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080)
+- [`audio.dsp\msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080)
 
   Get number of samples generated by specific source so far
 
   **Call shape [`msourcecf_get_num_samples_source`](../../docs/core_catalog/bindings/audio.lm2#L17080):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
+  audio.dsp\liquid_dsp\msourcecf_get_num_samples_source(input__q input__id input__num_samples)
   ```
 
   **C implementation:** [msource.proto.c:341](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-341)
@@ -1269,14 +1269,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972)
+- [`audio.dsp\msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972)
 
   Print msource object
 
   **Call shape [`msourcecf_print`](../../docs/core_catalog/bindings/audio.lm2#L26972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_print(input__q)
+  audio.dsp\liquid_dsp\msourcecf_print(input__q)
   ```
 
   **C implementation:** [msource.proto.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-176)
@@ -1289,14 +1289,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007)
+- [`audio.dsp\msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007)
 
   Remove signal with a particular id, returning 0 upon success
 
   **Call shape [`msourcecf_remove`](../../docs/core_catalog/bindings/audio.lm2#L17007):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_remove(input__q input__id)
+  audio.dsp\liquid_dsp\msourcecf_remove(input__q input__id)
   ```
 
   **C implementation:** [msource.proto.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-281)
@@ -1309,14 +1309,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978)
+- [`audio.dsp\msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978)
 
   Reset msource object
 
   **Call shape [`msourcecf_reset`](../../docs/core_catalog/bindings/audio.lm2#L26978):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_reset(input__q)
+  audio.dsp\liquid_dsp\msourcecf_reset(input__q)
   ```
 
   **C implementation:** [msource.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-168)
@@ -1329,14 +1329,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022)
+- [`audio.dsp\msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022)
 
   Set carrier offset to signal _fc : normalized carrier frequency offset, -0.5 <= _fc <= 0.5
 
   **Call shape [`msourcecf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17022):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
+  audio.dsp\liquid_dsp\msourcecf_set_frequency(input__q input__id input__dphi)
   ```
 
   **C implementation:** [msource.proto.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-390)
@@ -1349,14 +1349,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036)
+- [`audio.dsp\msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036)
 
   Set gain in decibels on signal
 
   **Call shape [`msourcecf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L17036):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
+  audio.dsp\liquid_dsp\msourcecf_set_gain(input__q input__id input__gain)
   ```
 
   **C implementation:** [msource.proto.c:357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-357)
@@ -1369,14 +1369,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095)
+- [`audio.dsp\msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095)
 
   Write block of samples to output buffer
 
   **Call shape [`msourcecf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L17095):**
 
   ```lm2
-  audio\dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\msourcecf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [msource.proto.c:423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fmsource.proto.c&lang=en#line-423)
@@ -1401,14 +1401,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 | `_s`, `_c` | Destinations for the sine and cosine of the current phase. |
 | `_bw`, `_type` | PLL bandwidth and NCO type. |
 
-- [`audio\dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311)
+- [`audio.dsp\nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311)
 
   Adjust frequency of nco object by a step size in radians per sample
 
   **Call shape [`nco_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17311):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
+  audio.dsp\liquid_dsp\nco_crcf_adjust_frequency(input__q input__step)
   ```
 
   **C implementation:** [nco.proto.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-302)
@@ -1421,14 +1421,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267)
+- [`audio.dsp\nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267)
 
   Adjust phase of nco object by a step of \(\Delta \phi\) radians
 
   **Call shape [`nco_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L17267):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
+  audio.dsp\liquid_dsp\nco_crcf_adjust_phase(input__q input__dphi)
   ```
 
   **C implementation:** [nco.proto.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-326)
@@ -1441,14 +1441,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389)
+- [`audio.dsp\nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389)
 
   Compute complex exponential output given internal phase
 
   **Call shape [`nco_crcf_cexpf`](../../docs/core_catalog/bindings/audio.lm2#L17389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
+  audio.dsp\liquid_dsp\nco_crcf_cexpf(input__q input__y)
   ```
 
   **C implementation:** [nco.proto.c:520](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-520)
@@ -1461,14 +1461,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342)
+- [`audio.dsp\nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342)
 
   Copy object including all internal objects and state
 
   **Call shape [`nco_crcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L27342):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_copy(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_copy(input__q)
   ```
 
   **C implementation:** [nco.proto.c:177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-177)
@@ -1481,14 +1481,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353)
+- [`audio.dsp\nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353)
 
   Compute cosine output given internal phase
 
   **Call shape [`nco_crcf_cos`](../../docs/core_catalog/bindings/audio.lm2#L27353):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_cos(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_cos(input__q)
   ```
 
   **C implementation:** [nco.proto.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-469)
@@ -1501,14 +1501,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627)
+- [`audio.dsp\nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627)
 
   Create nco object with either fixed-point or floating-point phase
 
   **Call shape [`nco_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L9627):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_create(input__type)
+  audio.dsp\liquid_dsp\nco_crcf_create(input__type)
   ```
 
   **C implementation:** [nco.proto.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-98)
@@ -1521,14 +1521,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385)
+- [`audio.dsp\nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385)
 
   Destroy nco object, freeing all internally allocated memory
 
   **Call shape [`nco_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L27385):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_destroy(input__q)
   ```
 
   **C implementation:** [nco.proto.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-205)
@@ -1541,14 +1541,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360)
+- [`audio.dsp\nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360)
 
   Get frequency of nco object in radians per sample
 
   **Call shape [`nco_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L27360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_get_frequency(input__q)
   ```
 
   **C implementation:** [nco.proto.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-361)
@@ -1561,14 +1561,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367)
+- [`audio.dsp\nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367)
 
   Get phase of nco object in radians
 
   **Call shape [`nco_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L27367):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_phase(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_get_phase(input__q)
   ```
 
   **C implementation:** [nco.proto.c:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-351)
@@ -1581,14 +1581,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376)
+- [`audio.dsp\nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376)
 
   Get frequency of nco object as fraction of sample rate (n/m)
 
   **Call shape [`nco_crcf_get_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17376):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
+  audio.dsp\liquid_dsp\nco_crcf_get_vcodirect_frequency(input__q input__n input__m)
   ```
 
   **C implementation:** [nco.proto.c:372](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-372)
@@ -1601,14 +1601,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406)
+- [`audio.dsp\nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406)
 
   Rotate input vector down by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
   **Call shape [`nco_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L17406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\nco_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   **C implementation:** [nco.proto.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-656)
@@ -1621,14 +1621,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416)
+- [`audio.dsp\nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416)
 
   Rotate input vector up by NCO angle (stepping) Note that this *does* adjust the internal phase as the signal steps through each input sample.
 
   **Call shape [`nco_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L17416):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\nco_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   **C implementation:** [nco.proto.c:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-617)
@@ -1641,14 +1641,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340)
+- [`audio.dsp\nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340)
 
   Rotate input sample down by nco angle. Note that this does not adjust the internal phase or frequency.
 
   **Call shape [`nco_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L17340):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
+  audio.dsp\liquid_dsp\nco_crcf_mix_down(input__q input__x input__y)
   ```
 
   **C implementation:** [nco.proto.c:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-596)
@@ -1661,14 +1661,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348)
+- [`audio.dsp\nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348)
 
   Rotate input sample up by nco angle. Note that this does not adjust the internal phase or frequency.
 
   **Call shape [`nco_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L17348):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
+  audio.dsp\liquid_dsp\nco_crcf_mix_up(input__q input__x input__y)
   ```
 
   **C implementation:** [nco.proto.c:579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-579)
@@ -1681,14 +1681,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255)
+- [`audio.dsp\nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255)
 
   Set bandwidth of internal phase-locked loop
 
   **Call shape [`nco_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L17255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
+  audio.dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(input__q input__bw)
   ```
 
   <a id="worked-capi_7530c861ac4d0567"></a>
@@ -1698,7 +1698,7 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   ```lm2
   int:
-      observed := audio\dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
+      observed := audio.dsp\liquid_dsp\nco_crcf_pll_set_bandwidth(_q _bw)
       matches := observed = expected
   ```
 
@@ -1714,14 +1714,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275)
+- [`audio.dsp\nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275)
 
   Step internal phase-locked loop given input phase error, adjusting internal phase and frequency proportional to coefficients defined by internal PLL bandwidth
 
   **Call shape [`nco_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L17275):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
+  audio.dsp\liquid_dsp\nco_crcf_pll_step(input__q input__dphi)
   ```
 
   **C implementation:** [nco.proto.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-554)
@@ -1734,14 +1734,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392)
+- [`audio.dsp\nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392)
 
   Print nco object internals to stdout
 
   **Call shape [`nco_crcf_print`](../../docs/core_catalog/bindings/audio.lm2#L27392):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_print(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_print(input__q)
   ```
 
   **C implementation:** [nco.proto.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-230)
@@ -1754,14 +1754,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399)
+- [`audio.dsp\nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399)
 
   Set phase/frequency to zero and reset the phase-locked loop filter state
 
   **Call shape [`nco_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L27399):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_reset(input__q)
   ```
 
   **C implementation:** [nco.proto.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-269)
@@ -1774,14 +1774,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287)
+- [`audio.dsp\nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287)
 
   Set frequency of nco object in radians per sample
 
   **Call shape [`nco_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
+  audio.dsp\liquid_dsp\nco_crcf_set_frequency(input__q input__dtheta)
   ```
 
   **C implementation:** [nco.proto.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-290)
@@ -1794,14 +1794,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299)
+- [`audio.dsp\nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299)
 
   Set phase of nco object in radians
 
   **Call shape [`nco_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L17299):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
+  audio.dsp\liquid_dsp\nco_crcf_set_phase(input__q input__phi)
   ```
 
   **C implementation:** [nco.proto.c:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-314)
@@ -1814,14 +1814,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325)
+- [`audio.dsp\nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325)
 
   Set frequency of nco object as fraction of sample rate (n/m)
 
   **Call shape [`nco_crcf_set_vcodirect_frequency`](../../docs/core_catalog/bindings/audio.lm2#L17325):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
+  audio.dsp\liquid_dsp\nco_crcf_set_vcodirect_frequency(input__q input__n input__m)
   ```
 
   **C implementation:** [nco.proto.c:387](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-387)
@@ -1834,14 +1834,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374)
+- [`audio.dsp\nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374)
 
   Compute sine output given internal phase
 
   **Call shape [`nco_crcf_sin`](../../docs/core_catalog/bindings/audio.lm2#L27374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sin(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_sin(input__q)
   ```
 
   **C implementation:** [nco.proto.c:451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-451)
@@ -1854,14 +1854,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362)
+- [`audio.dsp\nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362)
 
   Compute sine and cosine outputs given internal phase
 
   **Call shape [`nco_crcf_sincos`](../../docs/core_catalog/bindings/audio.lm2#L17362):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
+  audio.dsp\liquid_dsp\nco_crcf_sincos(input__q input__s input__c)
   ```
 
   **C implementation:** [nco.proto.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-492)
@@ -1874,14 +1874,14 @@ An oscillator stores phase and frequency and produces the next sample or block. 
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406)
+- [`audio.dsp\nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406)
 
   Increment phase by internal phase step (frequency)
 
   **Call shape [`nco_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L27406):**
 
   ```lm2
-  audio\dsp\liquid_dsp\nco_crcf_step(input__q)
+  audio.dsp\liquid_dsp\nco_crcf_step(input__q)
   ```
 
   **C implementation:** [nco.proto.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fnco.proto.c&lang=en#line-338)
@@ -1901,14 +1901,14 @@ Write coefficients in ascending powers. For x² − 1 use `[-1 0 1]`. The zero k
 
 Even real coefficients can yield complex roots. For a polynomial of degree n, reserve room for n complex values in `roots`. Choose one of the four methods by coefficient type and precision. They share a C99 implementation of the Durand–Kerner method. Repeated or closely spaced roots can prevent convergence. A nonzero return code leaves the output array unchanged.
 
-- [`audio\dsp\liquid_dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12)
+- [`audio.dsp\liquid_dsp\poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12)
 
   Finds complex roots by the Durand–Kerner method. For real coefficients of type `double`, supply `double_complex` output storage. Read the roots on a zero status.
 
   **Call shape [`poly_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L12):**
 
   ```lm2
-  audio\dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\poly_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_171fdad98ae31e9c"></a>
@@ -1920,7 +1920,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   coefficients :[]double [-1.0, 0.0, 1.0]
   roots :[2]double_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\poly_findroots_durandkerner(coefficients, count, roots)
   ```
 
   Pass both arrays by name to the `@[]...` formals, without copying. On status 0, `roots` contains approximately −1 and 1, in either order.
@@ -1933,14 +1933,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30)
+- [`audio.dsp\liquid_dsp\polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30)
 
   Finds complex roots by the Durand–Kerner method. For complex coefficients of type `double_complex`, supply `double_complex` output storage. Read the roots on a zero status.
 
   **Call shape [`polyc_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L30):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyc_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polyc_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_0f32d2228a61ca86"></a>
@@ -1952,7 +1952,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   roots :[1]double_complex
   count :uint 2
   int:
-      status := audio\dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
+      status := audio.dsp\liquid_dsp\polyc_findroots_durandkerner(coefficients, count, roots)
       solved := status = 0
   ```
 
@@ -1966,14 +1966,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39)
+- [`audio.dsp\liquid_dsp\polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39)
 
   Finds complex roots by the Durand–Kerner method. For complex coefficients of type `float_complex`, supply `float_complex` output storage. Read the roots on a zero status.
 
   **Call shape [`polycf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L39):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polycf_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polycf_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_c58b131823cdf0ca"></a>
@@ -1984,7 +1984,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   ```lm2
   roots :[2]float_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\polycf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   On status 0 the roots are close to i and 2 + i. Expand i(x − i)(x − 2 − i) to check the coefficients.
@@ -1997,14 +1997,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\liquid_dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21)
+- [`audio.dsp\liquid_dsp\polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21)
 
   Finds complex roots by the Durand–Kerner method. For real coefficients of type `float`, supply `float_complex` output storage. Read the roots on a zero status.
 
   **Call shape [`polyf_findroots_durandkerner`](../../docs/core_catalog/bindings/typed/polynomial.lm2#L21):**
 
   ```lm2
-  audio\dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count input_roots)
+  audio.dsp\liquid_dsp\polyf_findroots_durandkerner(input_coefficients input_count input_roots)
   ```
 
   <a id="worked-capi_7f4dcfac3dc36578"></a>
@@ -2016,7 +2016,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   coefficients :[]float [6.0, -5.0, 1.0]
   roots :[2]float_complex
   count :uint 3
-  status :int audio\dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
+  status :int audio.dsp\liquid_dsp\polyf_findroots_durandkerner(coefficients, count, roots)
   ```
 
   On status 0 the two roots are close to 2 and 3. Their sum of 5 and product of 6 agree with the coefficients.
@@ -2041,14 +2041,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 | `_bw` | Normalized signal bandwidth for `symstreamr`. |
 | `_buf`, `_buf_len` | Output buffer and number of complex samples to write. |
 
-- [`audio\dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807)
+- [`audio.dsp\symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`symstreamcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29807):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_copy(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_copy(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-103)
@@ -2061,14 +2061,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537)
+- [`audio.dsp\symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537)
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
   **Call shape [`symstreamcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27537):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create()
+  audio.dsp\liquid_dsp\symstreamcf_create()
   ```
 
   **C implementation:** [symstream.proto.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-46)
@@ -2081,14 +2081,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987)
+- [`audio.dsp\symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987)
 
   Create symstream object with linear modulation
 
   **Call shape [`symstreamcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
+  audio.dsp\liquid_dsp\symstreamcf_create_linear(input__ftype input__k input__m input__beta input__ms)
   ```
 
   **C implementation:** [symstream.proto.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-61)
@@ -2101,14 +2101,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839)
+- [`audio.dsp\symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839)
 
   Destroy symstream object, freeing all internal memory
 
   **Call shape [`symstreamcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29839):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_destroy(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_destroy(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:124](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-124)
@@ -2121,14 +2121,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817)
+- [`audio.dsp\symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817)
 
   Get internal filter excess bandwidth factor
 
   **Call shape [`symstreamcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29817):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_beta(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_beta(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-180)
@@ -2141,14 +2141,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873)
+- [`audio.dsp\symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873)
 
   Get delay in samples
 
   **Call shape [`symstreamcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29873):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_delay(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-215)
@@ -2161,14 +2161,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845)
+- [`audio.dsp\symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845)
 
   Get internal filter type
 
   **Call shape [`symstreamcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29845):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_ftype(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-162)
@@ -2181,14 +2181,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823)
+- [`audio.dsp\symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823)
 
   Get internal linear gain (before interpolation)
 
   **Call shape [`symstreamcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29823):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_gain(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_gain(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:209](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-209)
@@ -2201,14 +2201,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829)
+- [`audio.dsp\symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829)
 
   Get internal samples per symbol
 
   **Call shape [`symstreamcf_get_k`](../../docs/core_catalog/bindings/audio.lm2#L29829):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_k(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_k(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-168)
@@ -2221,14 +2221,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879)
+- [`audio.dsp\symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879)
 
   Get internal filter semi-length
 
   **Call shape [`symstreamcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29879):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_m(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_m(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-174)
@@ -2241,14 +2241,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889)
+- [`audio.dsp\symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889)
 
   Get number of samples generated by the object so far _return : number of time-domain samples generated
 
   **Call shape [`symstreamcf_get_num_samples_total`](../../docs/core_catalog/bindings/audio.lm2#L29889):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_num_samples_total(input__q)
   ```
 
   <a id="worked-capi_767a8907903e1bea"></a>
@@ -2257,7 +2257,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Compare the result of `symstreamcf_get_num_samples_total` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :ulonglong audio\dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
+  measured :ulonglong audio.dsp\liquid_dsp\symstreamcf_get_num_samples_total(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2273,14 +2273,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851)
+- [`audio.dsp\symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851)
 
   Get internal linear modulation scheme
 
   **Call shape [`symstreamcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29851):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_get_scheme(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-195)
@@ -2293,14 +2293,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857)
+- [`audio.dsp\symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857)
 
   Print symstream object's parameters
 
   **Call shape [`symstreamcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29857):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_print(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_print(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-138)
@@ -2313,14 +2313,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863)
+- [`audio.dsp\symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863)
 
   Reset symstream internal state
 
   **Call shape [`symstreamcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29863):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_reset(input__q)
+  audio.dsp\liquid_dsp\symstreamcf_reset(input__q)
   ```
 
   **C implementation:** [symstream.proto.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-151)
@@ -2333,14 +2333,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737)
+- [`audio.dsp\symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737)
 
   Set internal linear gain (before interpolation)
 
   **Call shape [`symstreamcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23737):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\symstreamcf_set_gain(input__q input__gain)
   ```
 
   **C implementation:** [symstream.proto.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-201)
@@ -2353,14 +2353,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750)
+- [`audio.dsp\symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750)
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
   **Call shape [`symstreamcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23750):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
+  audio.dsp\liquid_dsp\symstreamcf_set_scheme(input__q input__ms)
   ```
 
   **C implementation:** [symstream.proto.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-187)
@@ -2373,14 +2373,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765)
+- [`audio.dsp\symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765)
 
   Write block of samples to output buffer
 
   **Call shape [`symstreamcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23765):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\symstreamcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [symstream.proto.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstream.proto.c&lang=en#line-248)
@@ -2393,14 +2393,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900)
+- [`audio.dsp\symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900)
 
   Copy object recursively including all internal objects and state
 
   **Call shape [`symstreamrcf_copy`](../../docs/core_catalog/bindings/audio.lm2#L29900):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_copy(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_copy(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:92](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-92)
@@ -2413,14 +2413,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547)
+- [`audio.dsp\symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547)
 
   Create symstream object with default parameters. This is equivalent to invoking the create_linear() method with _ftype=LIQUID_FIRFILT_ARKAISER, _k=2, _m=7, _beta=0.3, and with _ms=LIQUID_MODEM_QPSK
 
   **Call shape [`symstreamrcf_create`](../../docs/core_catalog/bindings/audio.lm2#L27547):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create()
+  audio.dsp\liquid_dsp\symstreamrcf_create()
   ```
 
   **C implementation:** [symstreamr.proto.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-41)
@@ -2433,14 +2433,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672)
+- [`audio.dsp\symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672)
 
   Create symstream object with linear modulation
 
   **Call shape [`symstreamrcf_create_linear`](../../docs/core_catalog/bindings/audio.lm2#L15672):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
+  audio.dsp\liquid_dsp\symstreamrcf_create_linear(input__ftype input__bw input__m input__beta input__ms)
   ```
 
   **C implementation:** [symstreamr.proto.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-56)
@@ -2453,14 +2453,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938)
+- [`audio.dsp\symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938)
 
   Destroy symstream object, freeing all internal memory
 
   **Call shape [`symstreamrcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L29938):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_destroy(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_destroy(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-113)
@@ -2473,14 +2473,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910)
+- [`audio.dsp\symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910)
 
   Get internal filter excess bandwidth factor
 
   **Call shape [`symstreamrcf_get_beta`](../../docs/core_catalog/bindings/audio.lm2#L29910):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_beta(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-171)
@@ -2493,14 +2493,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916)
+- [`audio.dsp\symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916)
 
   Get internal signal bandwidth (symbol rate)
 
   **Call shape [`symstreamrcf_get_bw`](../../docs/core_catalog/bindings/audio.lm2#L29916):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_bw(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-159)
@@ -2513,14 +2513,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922)
+- [`audio.dsp\symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922)
 
   Get delay in samples
 
   **Call shape [`symstreamrcf_get_delay`](../../docs/core_catalog/bindings/audio.lm2#L29922):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_delay(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-204)
@@ -2533,14 +2533,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944)
+- [`audio.dsp\symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944)
 
   Get internal filter type
 
   **Call shape [`symstreamrcf_get_ftype`](../../docs/core_catalog/bindings/audio.lm2#L29944):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_ftype(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-153)
@@ -2553,14 +2553,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928)
+- [`audio.dsp\symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928)
 
   Get internal linear gain (before interpolation)
 
   **Call shape [`symstreamrcf_get_gain`](../../docs/core_catalog/bindings/audio.lm2#L29928):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_gain(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-198)
@@ -2573,14 +2573,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972)
+- [`audio.dsp\symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972)
 
   Get internal filter semi-length
 
   **Call shape [`symstreamrcf_get_m`](../../docs/core_catalog/bindings/audio.lm2#L29972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_m(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_m(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:165](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-165)
@@ -2593,14 +2593,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950)
+- [`audio.dsp\symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950)
 
   Get internal linear modulation scheme
 
   **Call shape [`symstreamrcf_get_scheme`](../../docs/core_catalog/bindings/audio.lm2#L29950):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_get_scheme(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:185](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-185)
@@ -2613,14 +2613,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956)
+- [`audio.dsp\symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956)
 
   Print symstream object's parameters
 
   **Call shape [`symstreamrcf_print`](../../docs/core_catalog/bindings/audio.lm2#L29956):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_print(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_print(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-128)
@@ -2633,14 +2633,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962)
+- [`audio.dsp\symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962)
 
   Reset symstream internal state
 
   **Call shape [`symstreamrcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L29962):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_reset(input__q)
+  audio.dsp\liquid_dsp\symstreamrcf_reset(input__q)
   ```
 
   **C implementation:** [symstreamr.proto.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-142)
@@ -2653,14 +2653,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778)
+- [`audio.dsp\symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778)
 
   Set internal linear gain (before interpolation)
 
   **Call shape [`symstreamrcf_set_gain`](../../docs/core_catalog/bindings/audio.lm2#L23778):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
+  audio.dsp\liquid_dsp\symstreamrcf_set_gain(input__q input__gain)
   ```
 
   **C implementation:** [symstreamr.proto.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-191)
@@ -2673,14 +2673,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791)
+- [`audio.dsp\symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791)
 
   Set internal linear modulation scheme, leaving the filter parameters (interpolator) unmodified
 
   **Call shape [`symstreamrcf_set_scheme`](../../docs/core_catalog/bindings/audio.lm2#L23791):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
+  audio.dsp\liquid_dsp\symstreamrcf_set_scheme(input__q input__ms)
   ```
 
   **C implementation:** [symstreamr.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-178)
@@ -2693,14 +2693,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How frequency and scale reveal the structure of a signal](../read.html?doc=html/reading/fourier.en.md&lang=en)
 
-- [`audio\dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806)
+- [`audio.dsp\symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806)
 
   Write block of samples to output buffer
 
   **Call shape [`symstreamrcf_write_samples`](../../docs/core_catalog/bindings/audio.lm2#L23806):**
 
   ```lm2
-  audio\dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
+  audio.dsp\liquid_dsp\symstreamrcf_write_samples(input__q input__buf input__buf_len)
   ```
 
   **C implementation:** [symstreamr.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fframing%2Fsrc%2Fsymstreamr.proto.c&lang=en#line-238)
@@ -2725,12 +2725,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 | `_x`, `_y`, `_n` | Input `_x` and output `_y` samples; block forms process `_n` elements. |
 | `_early`, `_punctual`, `_late`, `_bandwidth` | Tracking correlation points and loop bandwidth. |
 
-- [`audio\dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059)
+- [`audio.dsp\synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059)
 
   **Call shape [`synth_crcf_adjust_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24059):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
+  audio.dsp\liquid_dsp\synth_crcf_adjust_frequency(input__q input__df)
   ```
 
   **C implementation:** [synth.proto.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-101)
@@ -2743,12 +2743,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070)
+- [`audio.dsp\synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070)
 
   **Call shape [`synth_crcf_adjust_phase`](../../docs/core_catalog/bindings/audio.lm2#L24070):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
+  audio.dsp\liquid_dsp\synth_crcf_adjust_phase(input__q input__dphi)
   ```
 
   **C implementation:** [synth.proto.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-113)
@@ -2761,12 +2761,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414)
+- [`audio.dsp\synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414)
 
   **Call shape [`synth_crcf_create`](../../docs/core_catalog/bindings/audio.lm2#L18414):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_create(input__table input__length)
+  audio.dsp\liquid_dsp\synth_crcf_create(input__table input__length)
   ```
 
   **C implementation:** [synth.proto.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-55)
@@ -2779,12 +2779,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148)
+- [`audio.dsp\synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148)
 
   **Call shape [`synth_crcf_despread`](../../docs/core_catalog/bindings/audio.lm2#L24148):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_despread(input__q input__x input__y)
   ```
 
   **C implementation:** [synth.proto.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-238)
@@ -2797,12 +2797,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164)
+- [`audio.dsp\synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164)
 
   **Call shape [`synth_crcf_despread_triple`](../../docs/core_catalog/bindings/audio.lm2#L24164):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
+  audio.dsp\liquid_dsp\synth_crcf_despread_triple(input__q input__x input__early input__punctual input__late)
   ```
 
   **C implementation:** [synth.proto.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-255)
@@ -2815,12 +2815,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296)
+- [`audio.dsp\synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296)
 
   **Call shape [`synth_crcf_destroy`](../../docs/core_catalog/bindings/audio.lm2#L30296):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_destroy(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_destroy(input__q)
   ```
 
   **C implementation:** [synth.proto.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-74)
@@ -2833,12 +2833,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265)
+- [`audio.dsp\synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265)
 
   **Call shape [`synth_crcf_get_current`](../../docs/core_catalog/bindings/audio.lm2#L30265):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_current(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_current(input__q)
   ```
 
   **C implementation:** [synth.proto.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-143)
@@ -2851,14 +2851,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249)
+- [`audio.dsp\synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249)
 
   get/set/adjust internal frequency/phase
 
   **Call shape [`synth_crcf_get_frequency`](../../docs/core_catalog/bindings/audio.lm2#L30249):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_frequency(input__q)
   ```
 
   **C implementation:** [synth.proto.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-133)
@@ -2871,12 +2871,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271)
+- [`audio.dsp\synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271)
 
   **Call shape [`synth_crcf_get_half_next`](../../docs/core_catalog/bindings/audio.lm2#L30271):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_half_next(input__q)
   ```
 
   **C implementation:** [synth.proto.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-153)
@@ -2889,12 +2889,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277)
+- [`audio.dsp\synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277)
 
   **Call shape [`synth_crcf_get_half_previous`](../../docs/core_catalog/bindings/audio.lm2#L30277):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_half_previous(input__q)
   ```
 
   **C implementation:** [synth.proto.c:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-148)
@@ -2907,12 +2907,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287)
+- [`audio.dsp\synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287)
 
   **Call shape [`synth_crcf_get_length`](../../docs/core_catalog/bindings/audio.lm2#L30287):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_length(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_length(input__q)
   ```
 
   <a id="worked-capi_9067c865a3a152a9"></a>
@@ -2921,7 +2921,7 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
   Compare the result of `synth_crcf_get_length` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\synth_crcf_get_length(_q)
+  measured :uint audio.dsp\liquid_dsp\synth_crcf_get_length(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -2937,12 +2937,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255)
+- [`audio.dsp\synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255)
 
   **Call shape [`synth_crcf_get_phase`](../../docs/core_catalog/bindings/audio.lm2#L30255):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_get_phase(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_get_phase(input__q)
   ```
 
   **C implementation:** [synth.proto.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-127)
@@ -2955,14 +2955,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181)
+- [`audio.dsp\synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181)
 
   Rotate input vector down by SYNTH angle (stepping)
 
   **Call shape [`synth_crcf_mix_block_down`](../../docs/core_catalog/bindings/audio.lm2#L24181):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\synth_crcf_mix_block_down(input__q input__x input__y input__n)
   ```
 
   **C implementation:** [synth.proto.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-216)
@@ -2975,14 +2975,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192)
+- [`audio.dsp\synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192)
 
   Rotate input vector up by SYNTH angle (stepping)
 
   **Call shape [`synth_crcf_mix_block_up`](../../docs/core_catalog/bindings/audio.lm2#L24192):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
+  audio.dsp\liquid_dsp\synth_crcf_mix_block_up(input__q input__x input__y input__n)
   ```
 
   **C implementation:** [synth.proto.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-204)
@@ -2995,14 +2995,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115)
+- [`audio.dsp\synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115)
 
   Rotate input sample down by SYNTH angle (no stepping)
 
   **Call shape [`synth_crcf_mix_down`](../../docs/core_catalog/bindings/audio.lm2#L24115):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_mix_down(input__q input__x input__y)
   ```
 
   **C implementation:** [synth.proto.c:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-199)
@@ -3015,14 +3015,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125)
+- [`audio.dsp\synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125)
 
   Rotate input sample up by SYNTH angle (no stepping)
 
   **Call shape [`synth_crcf_mix_up`](../../docs/core_catalog/bindings/audio.lm2#L24125):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_mix_up(input__q input__x input__y)
   ```
 
   **C implementation:** [synth.proto.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-194)
@@ -3035,14 +3035,14 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048)
+- [`audio.dsp\synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048)
 
   pll : phase-locked loop
 
   **Call shape [`synth_crcf_pll_set_bandwidth`](../../docs/core_catalog/bindings/audio.lm2#L24048):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
+  audio.dsp\liquid_dsp\synth_crcf_pll_set_bandwidth(input__q input__bandwidth)
   ```
 
   **C implementation:** [synth.proto.c:166](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-166)
@@ -3055,12 +3055,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077)
+- [`audio.dsp\synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077)
 
   **Call shape [`synth_crcf_pll_step`](../../docs/core_catalog/bindings/audio.lm2#L24077):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
+  audio.dsp\liquid_dsp\synth_crcf_pll_step(input__q input__dphi)
   ```
 
   **C implementation:** [synth.proto.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-178)
@@ -3073,12 +3073,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302)
+- [`audio.dsp\synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302)
 
   **Call shape [`synth_crcf_reset`](../../docs/core_catalog/bindings/audio.lm2#L30302):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_reset(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_reset(input__q)
   ```
 
   **C implementation:** [synth.proto.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-84)
@@ -3091,12 +3091,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088)
+- [`audio.dsp\synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088)
 
   **Call shape [`synth_crcf_set_frequency`](../../docs/core_catalog/bindings/audio.lm2#L24088):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
+  audio.dsp\liquid_dsp\synth_crcf_set_frequency(input__q input__f)
   ```
 
   **C implementation:** [synth.proto.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-96)
@@ -3109,12 +3109,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099)
+- [`audio.dsp\synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099)
 
   **Call shape [`synth_crcf_set_phase`](../../docs/core_catalog/bindings/audio.lm2#L24099):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
+  audio.dsp\liquid_dsp\synth_crcf_set_phase(input__q input__phi)
   ```
 
   **C implementation:** [synth.proto.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-106)
@@ -3127,12 +3127,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133)
+- [`audio.dsp\synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133)
 
   **Call shape [`synth_crcf_spread`](../../docs/core_catalog/bindings/audio.lm2#L24133):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
+  audio.dsp\liquid_dsp\synth_crcf_spread(input__q input__x input__y)
   ```
 
   **C implementation:** [synth.proto.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-228)
@@ -3145,12 +3145,12 @@ Even real coefficients can yield complex roots. For a polynomial of degree n, re
 
   [Explore: How checksums help detect damaged data](../read.html?doc=html/reading/checksums.en.md&lang=en)
 
-- [`audio\dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308)
+- [`audio.dsp\synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308)
 
   **Call shape [`synth_crcf_step`](../../docs/core_catalog/bindings/audio.lm2#L30308):**
 
   ```lm2
-  audio\dsp\liquid_dsp\synth_crcf_step(input__q)
+  audio.dsp\liquid_dsp\synth_crcf_step(input__q)
   ```
 
   **C implementation:** [synth.proto.c:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Fnco%2Fsrc%2Fsynth.proto.c&lang=en#line-119)

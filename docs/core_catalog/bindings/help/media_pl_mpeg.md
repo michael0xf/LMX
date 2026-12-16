@@ -9,10 +9,10 @@ Wrap hexadecimal bytes `00 00 01 B3` in an MPEG buffer. Check that a four-byte s
 
 ```lm2
 CanReadStartCode:
-    buffer :@video\pl_mpeg\plm_buffer_t
+    buffer :@video.pl_mpeg\plm_buffer_t
     return: int
     run:
-        remaining :size_t video\pl_mpeg\plm_buffer_get_remaining(buffer)
+        remaining :size_t video.pl_mpeg\plm_buffer_get_remaining(buffer)
         return: remaining >= 4
 ```
 
@@ -59,7 +59,7 @@ plm_audio_t * plm_audio_create_with_buffer ( plm_buffer_t * buffer , int destroy
 **Call shape [`plm_audio_create_with_buffer`](../video.lm2#L3133):**
 
 ```lm2
-video\pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
+video.pl_mpeg\plm_audio_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 <details>
@@ -98,7 +98,7 @@ plm_samples_t * plm_audio_decode ( plm_audio_t * self )
 **Call shape [`plm_audio_decode`](../video.lm2#L3560):**
 
 ```lm2
-video\pl_mpeg\plm_audio_decode(input_self)
+video.pl_mpeg\plm_audio_decode(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3954) · [LMX adapter: video.lm2:3552](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3552)
@@ -128,7 +128,7 @@ void plm_audio_destroy ( plm_audio_t * self )
 **Call shape [`plm_audio_destroy`](../video.lm2#L3569):**
 
 ```lm2
-video\pl_mpeg\plm_audio_destroy(input_self)
+video.pl_mpeg\plm_audio_destroy(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3911](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3911) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3564)
@@ -160,7 +160,7 @@ int plm_audio_get_samplerate ( plm_audio_t * self )
 **Call shape [`plm_audio_get_samplerate`](../video.lm2#L3536):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_samplerate(input_self)
+video.pl_mpeg\plm_audio_get_samplerate(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3927) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -192,7 +192,7 @@ double plm_audio_get_time ( plm_audio_t * self )
 **Call shape [`plm_audio_get_time`](../video.lm2#L3526):**
 
 ```lm2
-video\pl_mpeg\plm_audio_get_time(input_self)
+video.pl_mpeg\plm_audio_get_time(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3933) · [LMX adapter: video.lm2:3520](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3520)
@@ -224,7 +224,7 @@ int plm_audio_has_ended ( plm_audio_t * self )
 **Call shape [`plm_audio_has_ended`](../video.lm2#L3542):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_ended(input_self)
+video.pl_mpeg\plm_audio_has_ended(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3950](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3950) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -256,7 +256,7 @@ int plm_audio_has_header ( plm_audio_t * self )
 **Call shape [`plm_audio_has_header`](../video.lm2#L3548):**
 
 ```lm2
-video\pl_mpeg\plm_audio_has_header(input_self)
+video.pl_mpeg\plm_audio_has_header(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3918) · [LMX adapter: video.lm2:3530](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3530)
@@ -286,7 +286,7 @@ void plm_audio_rewind ( plm_audio_t * self )
 **Call shape [`plm_audio_rewind`](../video.lm2#L3575):**
 
 ```lm2
-video\pl_mpeg\plm_audio_rewind(input_self)
+video.pl_mpeg\plm_audio_rewind(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3943) · [LMX adapter: video.lm2:3564](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3564)
@@ -317,7 +317,7 @@ void plm_audio_set_time ( plm_audio_t * self , double time )
 **Call shape [`plm_audio_set_time`](../video.lm2#L3118):**
 
 ```lm2
-video\pl_mpeg\plm_audio_set_time(input_self input_time)
+video.pl_mpeg\plm_audio_set_time(input_self input_time)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3937) · [LMX adapter: video.lm2:3110](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3110)
@@ -349,7 +349,7 @@ plm_buffer_t * plm_buffer_create_for_appending ( size_t initial_capacity )
 **Call shape [`plm_buffer_create_for_appending`](../video.lm2#L3931):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
+video.pl_mpeg\plm_buffer_create_for_appending(input_initial_capacity)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1506) · [LMX adapter: video.lm2:3923](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3923)
@@ -383,7 +383,7 @@ plm_buffer_t * plm_buffer_create_with_callbacks ( plm_buffer_load_callback load_
 **Call shape [`plm_buffer_create_with_callbacks`](../video.lm2#L3078):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
+video.pl_mpeg\plm_buffer_create_with_callbacks(input_load_callback input_seek_callback input_tell_callback input_length input_user)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1465](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1465) · [LMX adapter: video.lm2:3062](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3062)
@@ -415,7 +415,7 @@ plm_buffer_t * plm_buffer_create_with_capacity ( size_t capacity )
 **Call shape [`plm_buffer_create_with_capacity`](../video.lm2#L3919):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
+video.pl_mpeg\plm_buffer_create_with_capacity(input_capacity)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1495) · [LMX adapter: video.lm2:3912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3912)
@@ -448,7 +448,7 @@ plm_buffer_t * plm_buffer_create_with_file ( FILE * fh , int close_when_done )
 **Call shape [`plm_buffer_create_with_file`](../video.lm2#L3092):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
+video.pl_mpeg\plm_buffer_create_with_file(input_fh input_close_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1446](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1446) · [LMX adapter: video.lm2:3083](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3083)
@@ -480,7 +480,7 @@ plm_buffer_t * plm_buffer_create_with_filename ( const char * filename )
 **Call shape [`plm_buffer_create_with_filename`](../video.lm2#L3047):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_filename(input_filename)
+video.pl_mpeg\plm_buffer_create_with_filename(input_filename)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1438) · [LMX adapter: video.lm2:3041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3041)
@@ -514,7 +514,7 @@ plm_buffer_t * plm_buffer_create_with_memory ( uint8_t * bytes , size_t length ,
 **Call shape [`plm_buffer_create_with_memory`](../video.lm2#L3501):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
+video.pl_mpeg\plm_buffer_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1482) · [LMX adapter: video.lm2:3489](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3489)
@@ -544,7 +544,7 @@ void plm_buffer_destroy ( plm_buffer_t * self )
 **Call shape [`plm_buffer_destroy`](../video.lm2#L3612):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_destroy(input_self)
+video.pl_mpeg\plm_buffer_destroy(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1513](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1513) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -576,7 +576,7 @@ size_t plm_buffer_get_remaining ( plm_buffer_t * self )
 **Call shape [`plm_buffer_get_remaining`](../video.lm2#L3596):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_remaining(input_self)
+video.pl_mpeg\plm_buffer_get_remaining(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1531) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3590)
@@ -608,7 +608,7 @@ size_t plm_buffer_get_size ( plm_buffer_t * self )
 **Call shape [`plm_buffer_get_size`](../video.lm2#L3603):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_get_size(input_self)
+video.pl_mpeg\plm_buffer_get_size(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1525) · [LMX adapter: video.lm2:3590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3590)
@@ -640,7 +640,7 @@ int plm_buffer_has_ended ( plm_buffer_t * self )
 **Call shape [`plm_buffer_has_ended`](../video.lm2#L3586):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_has_ended(input_self)
+video.pl_mpeg\plm_buffer_has_ended(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1652](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1652) · [LMX adapter: video.lm2:3580](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3580)
@@ -670,7 +670,7 @@ void plm_buffer_rewind ( plm_buffer_t * self )
 **Call shape [`plm_buffer_rewind`](../video.lm2#L3619):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_rewind(input_self)
+video.pl_mpeg\plm_buffer_rewind(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1577](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1577) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -702,7 +702,7 @@ void plm_buffer_set_load_callback ( plm_buffer_t * self , plm_buffer_load_callba
 **Call shape [`plm_buffer_set_load_callback`](../video.lm2#L3189):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
+video.pl_mpeg\plm_buffer_set_load_callback(input_self input_fp input_user)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1572) · [LMX adapter: video.lm2:3180](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3180)
@@ -732,7 +732,7 @@ void plm_buffer_signal_end ( plm_buffer_t * self )
 **Call shape [`plm_buffer_signal_end`](../video.lm2#L3627):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_signal_end(input_self)
+video.pl_mpeg\plm_buffer_signal_end(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1568) · [LMX adapter: video.lm2:3607](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3607)
@@ -766,7 +766,7 @@ size_t plm_buffer_write ( plm_buffer_t * self , uint8_t * bytes , size_t length 
 **Call shape [`plm_buffer_write`](../video.lm2#L3206):**
 
 ```lm2
-video\pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
+video.pl_mpeg\plm_buffer_write(input_self input_bytes input_length)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1535) · [LMX adapter: video.lm2:3194](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3194)
@@ -799,7 +799,7 @@ plm_t * plm_create_with_buffer ( plm_buffer_t * buffer , int destroy_when_done )
 **Call shape [`plm_create_with_buffer`](../video.lm2#L3161):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
+video.pl_mpeg\plm_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:907](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-907) · [LMX adapter: video.lm2:3151](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3151)
@@ -832,7 +832,7 @@ plm_t * plm_create_with_file ( FILE * fh , int close_when_done )
 **Call shape [`plm_create_with_file`](../video.lm2#L3105):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
+video.pl_mpeg\plm_create_with_file(input_fh input_close_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-895) · [LMX adapter: video.lm2:3096](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3096)
@@ -864,7 +864,7 @@ plm_t * plm_create_with_filename ( const char * filename )
 **Call shape [`plm_create_with_filename`](../video.lm2#L3057):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_filename(input_filename)
+video.pl_mpeg\plm_create_with_filename(input_filename)
 ```
 
 **Implementation in header:** [pl_mpeg.h:887](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-887) · [LMX adapter: video.lm2:3051](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3051)
@@ -896,7 +896,7 @@ plm_t * plm_create_with_memory ( uint8_t * bytes , size_t length , int free_when
 **Call shape [`plm_create_with_memory`](../video.lm2#L3515):**
 
 ```lm2
-video\pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
+video.pl_mpeg\plm_create_with_memory(input_bytes input_length input_free_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:902](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-902) · [LMX adapter: video.lm2:3505](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3505)
@@ -927,7 +927,7 @@ void plm_decode ( plm_t * self , double seconds )
 **Call shape [`plm_decode`](../video.lm2#L3341):**
 
 ```lm2
-video\pl_mpeg\plm_decode(input_self input_seconds)
+video.pl_mpeg\plm_decode(input_self input_seconds)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1132) · [LMX adapter: video.lm2:3332](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3332)
@@ -959,7 +959,7 @@ plm_samples_t * plm_decode_audio ( plm_t * self )
 **Call shape [`plm_decode_audio`](../video.lm2#L3817):**
 
 ```lm2
-video\pl_mpeg\plm_decode_audio(input_self)
+video.pl_mpeg\plm_decode_audio(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1210) · [LMX adapter: video.lm2:3809](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3809)
@@ -991,7 +991,7 @@ plm_frame_t * plm_decode_video ( plm_t * self )
 **Call shape [`plm_decode_video`](../video.lm2#L3805):**
 
 ```lm2
-video\pl_mpeg\plm_decode_video(input_self)
+video.pl_mpeg\plm_decode_video(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1191) · [LMX adapter: video.lm2:3797](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3797)
@@ -1024,7 +1024,7 @@ plm_demux_t * plm_demux_create ( plm_buffer_t * buffer , int destroy_when_done )
 **Call shape [`plm_demux_create`](../video.lm2#L3147):**
 
 ```lm2
-video\pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
+video.pl_mpeg\plm_demux_create(input_buffer input_destroy_when_done)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1817](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1817) · [LMX adapter: video.lm2:3137](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3137)
@@ -1056,7 +1056,7 @@ plm_packet_t * plm_demux_decode ( plm_demux_t * self )
 **Call shape [`plm_demux_decode`](../video.lm2#L3675):**
 
 ```lm2
-video\pl_mpeg\plm_demux_decode(input_self)
+video.pl_mpeg\plm_demux_decode(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2175) · [LMX adapter: video.lm2:3667](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3667)
@@ -1086,7 +1086,7 @@ void plm_demux_destroy ( plm_demux_t * self )
 **Call shape [`plm_demux_destroy`](../video.lm2#L3685):**
 
 ```lm2
-video\pl_mpeg\plm_demux_destroy(input_self)
+video.pl_mpeg\plm_demux_destroy(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1832) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3679)
@@ -1119,7 +1119,7 @@ double plm_demux_get_duration ( plm_demux_t * self , int type )
 **Call shape [`plm_demux_get_duration`](../video.lm2#L3242):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_duration(input_self input_type)
+video.pl_mpeg\plm_demux_get_duration(input_self input_type)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1987](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1987) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3232)
@@ -1151,7 +1151,7 @@ int plm_demux_get_num_audio_streams ( plm_demux_t * self )
 **Call shape [`plm_demux_get_num_audio_streams`](../video.lm2#L3640):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_audio_streams(input_self)
+video.pl_mpeg\plm_demux_get_num_audio_streams(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1938](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1938) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -1183,7 +1183,7 @@ int plm_demux_get_num_video_streams ( plm_demux_t * self )
 **Call shape [`plm_demux_get_num_video_streams`](../video.lm2#L3648):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_num_video_streams(input_self)
+video.pl_mpeg\plm_demux_get_num_video_streams(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1932) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -1216,7 +1216,7 @@ double plm_demux_get_start_time ( plm_demux_t * self , int type )
 **Call shape [`plm_demux_get_start_time`](../video.lm2#L3251):**
 
 ```lm2
-video\pl_mpeg\plm_demux_get_start_time(input_self input_type)
+video.pl_mpeg\plm_demux_get_start_time(input_self input_type)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1962) · [LMX adapter: video.lm2:3232](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3232)
@@ -1248,7 +1248,7 @@ int plm_demux_has_ended ( plm_demux_t * self )
 **Call shape [`plm_demux_has_ended`](../video.lm2#L3655):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_ended(input_self)
+video.pl_mpeg\plm_demux_has_ended(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1951](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1951) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -1280,7 +1280,7 @@ int plm_demux_has_headers ( plm_demux_t * self )
 **Call shape [`plm_demux_has_headers`](../video.lm2#L3663):**
 
 ```lm2
-video\pl_mpeg\plm_demux_has_headers(input_self)
+video.pl_mpeg\plm_demux_has_headers(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1839](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1839) · [LMX adapter: video.lm2:3632](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3632)
@@ -1313,7 +1313,7 @@ int plm_demux_probe ( plm_demux_t * self , size_t probesize )
 **Call shape [`plm_demux_probe`](../video.lm2#L3265):**
 
 ```lm2
-video\pl_mpeg\plm_demux_probe(input_self input_probesize)
+video.pl_mpeg\plm_demux_probe(input_self input_probesize)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1899](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1899) · [LMX adapter: video.lm2:3256](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3256)
@@ -1343,7 +1343,7 @@ void plm_demux_rewind ( plm_demux_t * self )
 **Call shape [`plm_demux_rewind`](../video.lm2#L3692):**
 
 ```lm2
-video\pl_mpeg\plm_demux_rewind(input_self)
+video.pl_mpeg\plm_demux_rewind(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1944) · [LMX adapter: video.lm2:3679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3679)
@@ -1378,7 +1378,7 @@ plm_packet_t * plm_demux_seek ( plm_demux_t * self , double time , int type , in
 **Call shape [`plm_demux_seek`](../video.lm2#L3227):**
 
 ```lm2
-video\pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
+video.pl_mpeg\plm_demux_seek(input_self input_time input_type input_force_intra)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2032](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2032) · [LMX adapter: video.lm2:3211](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3211)
@@ -1408,7 +1408,7 @@ void plm_destroy ( plm_t * self )
 **Call shape [`plm_destroy`](../video.lm2#L3826):**
 
 ```lm2
-video\pl_mpeg\plm_destroy(input_self)
+video.pl_mpeg\plm_destroy(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-954) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3821)
@@ -1438,7 +1438,7 @@ void plm_frame_to_abgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_abgr`](../video.lm2#L3278):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_abgr(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3646 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3646) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1468,7 +1468,7 @@ void plm_frame_to_argb ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_argb`](../video.lm2#L3285):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_argb(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3645 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3645) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1498,7 +1498,7 @@ void plm_frame_to_bgr ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_bgr`](../video.lm2#L3292):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_bgr(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3642 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3642) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1528,7 +1528,7 @@ void plm_frame_to_bgra ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_bgra`](../video.lm2#L3299):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_bgra(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3644 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3644) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1560,7 +1560,7 @@ void plm_frame_to_rgb ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_rgb`](../video.lm2#L3310):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_rgb(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3641 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3641) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1586,7 +1586,7 @@ MoreSystemsPlmpegYuvRgb:
             cb := [128]
             cr := [128]
         rgb :[12]uchar
-        frame :video\pl_mpeg\plm_frame_t
+        frame :video.pl_mpeg\plm_frame_t
         Standard\memset(@frame 0 sizeof(frame))
         frame\width := 2
         frame\height := 2
@@ -1599,7 +1599,7 @@ MoreSystemsPlmpegYuvRgb:
         frame\cr\width := 1
         frame\cr\height := 1
         frame\cr\data := @cr[0]
-        video\pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
+        video.pl_mpeg\plm_frame_to_rgb(@frame @rgb[0] 6)
         i :int 0
         while: i < 4
             expected :int 0
@@ -1639,7 +1639,7 @@ void plm_frame_to_rgba ( plm_frame_t * frame , uint8_t * dest , int stride )
 **Call shape [`plm_frame_to_rgba`](../video.lm2#L3317):**
 
 ```lm2
-video\pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
+video.pl_mpeg\plm_frame_to_rgba(input_frame input_dest input_stride)
 ```
 
 **Implementation in header:** [pl_mpeg.h:3643 (macro)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3643) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270) · [macro body: pl_mpeg.h:3613](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-3613) · [LMX adapter: video.lm2:3270](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3270)
@@ -1671,7 +1671,7 @@ int plm_get_audio_enabled ( plm_t * self )
 **Call shape [`plm_get_audio_enabled`](../video.lm2#L3738):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_enabled(input_self)
+video.pl_mpeg\plm_get_audio_enabled(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:966](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-966) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1703,7 +1703,7 @@ double plm_get_audio_lead_time ( plm_t * self )
 **Call shape [`plm_get_audio_lead_time`](../video.lm2#L3705):**
 
 ```lm2
-video\pl_mpeg\plm_get_audio_lead_time(input_self)
+video.pl_mpeg\plm_get_audio_lead_time(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1080](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1080) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -1735,7 +1735,7 @@ double plm_get_duration ( plm_t * self )
 **Call shape [`plm_get_duration`](../video.lm2#L3711):**
 
 ```lm2
-video\pl_mpeg\plm_get_duration(input_self)
+video.pl_mpeg\plm_get_duration(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1092) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -1767,7 +1767,7 @@ double plm_get_framerate ( plm_t * self )
 **Call shape [`plm_get_framerate`](../video.lm2#L3717):**
 
 ```lm2
-video\pl_mpeg\plm_get_framerate(input_self)
+video.pl_mpeg\plm_get_framerate(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1058) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -1797,7 +1797,7 @@ int plm_get_height ( plm_t * self )
 **Call shape [`plm_get_height`](../video.lm2#L3743):**
 
 ```lm2
-video\pl_mpeg\plm_get_height(input_self)
+video.pl_mpeg\plm_get_height(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1052) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1829,7 +1829,7 @@ int plm_get_loop ( plm_t * self )
 **Call shape [`plm_get_loop`](../video.lm2#L3749):**
 
 ```lm2
-video\pl_mpeg\plm_get_loop(input_self)
+video.pl_mpeg\plm_get_loop(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1110) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1861,7 +1861,7 @@ int plm_get_num_audio_streams ( plm_t * self )
 **Call shape [`plm_get_num_audio_streams`](../video.lm2#L3755):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_audio_streams(input_self)
+video.pl_mpeg\plm_get_num_audio_streams(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1070](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1070) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1893,7 +1893,7 @@ int plm_get_num_video_streams ( plm_t * self )
 **Call shape [`plm_get_num_video_streams`](../video.lm2#L3761):**
 
 ```lm2
-video\pl_mpeg\plm_get_num_video_streams(input_self)
+video.pl_mpeg\plm_get_num_video_streams(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1042) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1923,7 +1923,7 @@ double plm_get_pixel_aspect_ratio ( plm_t * self )
 **Call shape [`plm_get_pixel_aspect_ratio`](../video.lm2#L3722):**
 
 ```lm2
-video\pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
+video.pl_mpeg\plm_get_pixel_aspect_ratio(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1064) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -1955,7 +1955,7 @@ int plm_get_samplerate ( plm_t * self )
 **Call shape [`plm_get_samplerate`](../video.lm2#L3767):**
 
 ```lm2
-video\pl_mpeg\plm_get_samplerate(input_self)
+video.pl_mpeg\plm_get_samplerate(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1074](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1074) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -1987,7 +1987,7 @@ double plm_get_time ( plm_t * self )
 **Call shape [`plm_get_time`](../video.lm2#L3728):**
 
 ```lm2
-video\pl_mpeg\plm_get_time(input_self)
+video.pl_mpeg\plm_get_time(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1088](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1088) · [LMX adapter: video.lm2:3697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3697)
@@ -2019,7 +2019,7 @@ int plm_get_video_enabled ( plm_t * self )
 **Call shape [`plm_get_video_enabled`](../video.lm2#L3773):**
 
 ```lm2
-video\pl_mpeg\plm_get_video_enabled(input_self)
+video.pl_mpeg\plm_get_video_enabled(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1025](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1025) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -2051,7 +2051,7 @@ int plm_get_width ( plm_t * self )
 **Call shape [`plm_get_width`](../video.lm2#L3779):**
 
 ```lm2
-video\pl_mpeg\plm_get_width(input_self)
+video.pl_mpeg\plm_get_width(input_self)
 ```
 
 <a id="worked-capi_8f743c3fad5bb492"></a>
@@ -2060,7 +2060,7 @@ video\pl_mpeg\plm_get_width(input_self)
 Compare the result of `plm_get_width` with a threshold of 16, including the boundary.
 
 ```lm2
-int: measured := video\pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
+int: measured := video.pl_mpeg\plm_get_width(self), atLeast16 := measured >= 16
 ```
 
 The test is false for 15 and true for 16. The measured value remains available.
@@ -2094,7 +2094,7 @@ int plm_has_ended ( plm_t * self )
 **Call shape [`plm_has_ended`](../video.lm2#L3785):**
 
 ```lm2
-video\pl_mpeg\plm_has_ended(input_self)
+video.pl_mpeg\plm_has_ended(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1118) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -2126,7 +2126,7 @@ int plm_has_headers ( plm_t * self )
 **Call shape [`plm_has_headers`](../video.lm2#L3793):**
 
 ```lm2
-video\pl_mpeg\plm_has_headers(input_self)
+video.pl_mpeg\plm_has_headers(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:970](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-970) · [LMX adapter: video.lm2:3732](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3732)
@@ -2159,7 +2159,7 @@ int plm_probe ( plm_t * self , size_t probesize )
 **Call shape [`plm_probe`](../video.lm2#L3458):**
 
 ```lm2
-video\pl_mpeg\plm_probe(input_self input_probesize)
+video.pl_mpeg\plm_probe(input_self input_probesize)
 ```
 
 <details>
@@ -2200,7 +2200,7 @@ void plm_rewind ( plm_t * self )
 **Call shape [`plm_rewind`](../video.lm2#L3832):**
 
 ```lm2
-video\pl_mpeg\plm_rewind(input_self)
+video.pl_mpeg\plm_rewind(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1096) · [LMX adapter: video.lm2:3821](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3821)
@@ -2234,7 +2234,7 @@ int plm_seek ( plm_t * self , double time , int seek_exact )
 **Call shape [`plm_seek`](../video.lm2#L3359):**
 
 ```lm2
-video\pl_mpeg\plm_seek(input_self input_time input_seek_exact)
+video.pl_mpeg\plm_seek(input_self input_time input_seek_exact)
 ```
 
 <details>
@@ -2279,7 +2279,7 @@ plm_frame_t * plm_seek_frame ( plm_t * self , double time , int seek_exact )
 **Call shape [`plm_seek_frame`](../video.lm2#L3374):**
 
 ```lm2
-video\pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
+video.pl_mpeg\plm_seek_frame(input_self input_time input_seek_exact)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1275) · [LMX adapter: video.lm2:3363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3363)
@@ -2311,7 +2311,7 @@ void plm_set_audio_decode_callback ( plm_t * self , plm_audio_decode_callback fp
 **Call shape [`plm_set_audio_decode_callback`](../video.lm2#L3427):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
+video.pl_mpeg\plm_set_audio_decode_callback(input_self input_fp input_user)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1127) · [LMX adapter: video.lm2:3417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3417)
@@ -2340,7 +2340,7 @@ void plm_set_audio_enabled ( plm_t * self , int enabled )
 **Call shape [`plm_set_audio_enabled`](../video.lm2#L3385):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
+video.pl_mpeg\plm_set_audio_enabled(input_self input_enabled)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1002) · [LMX adapter: video.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3379)
@@ -2369,7 +2369,7 @@ void plm_set_audio_lead_time ( plm_t * self , double lead_time )
 **Call shape [`plm_set_audio_lead_time`](../video.lm2#L3328):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
+video.pl_mpeg\plm_set_audio_lead_time(input_self input_lead_time)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1084](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1084) · [LMX adapter: video.lm2:3322](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3322)
@@ -2400,7 +2400,7 @@ void plm_set_audio_stream ( plm_t * self , int stream_index )
 **Call shape [`plm_set_audio_stream`](../video.lm2#L3412):**
 
 ```lm2
-video\pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
+video.pl_mpeg\plm_set_audio_stream(input_self input_stream_index)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1015](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1015) · [LMX adapter: video.lm2:3405](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3405)
@@ -2429,7 +2429,7 @@ void plm_set_loop ( plm_t * self , int loop )
 **Call shape [`plm_set_loop`](../video.lm2#L3401):**
 
 ```lm2
-video\pl_mpeg\plm_set_loop(input_self input_loop)
+video.pl_mpeg\plm_set_loop(input_self input_loop)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1114) · [LMX adapter: video.lm2:3395](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3395)
@@ -2461,7 +2461,7 @@ void plm_set_video_decode_callback ( plm_t * self , plm_video_decode_callback fp
 **Call shape [`plm_set_video_decode_callback`](../video.lm2#L3442):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
+video.pl_mpeg\plm_set_video_decode_callback(input_self input_fp input_user)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1122) · [LMX adapter: video.lm2:3432](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3432)
@@ -2490,7 +2490,7 @@ void plm_set_video_enabled ( plm_t * self , int enabled )
 **Call shape [`plm_set_video_enabled`](../video.lm2#L3391):**
 
 ```lm2
-video\pl_mpeg\plm_set_video_enabled(input_self input_enabled)
+video.pl_mpeg\plm_set_video_enabled(input_self input_enabled)
 ```
 
 **Implementation in header:** [pl_mpeg.h:1029](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-1029) · [LMX adapter: video.lm2:3379](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3379)
@@ -2523,7 +2523,7 @@ plm_video_t * plm_video_create_with_buffer ( plm_buffer_t * buffer , int destroy
 **Call shape [`plm_video_create_with_buffer`](../video.lm2#L3175):**
 
 ```lm2
-video\pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
+video.pl_mpeg\plm_video_create_with_buffer(input_buffer input_destroy_when_done)
 ```
 
 <details>
@@ -2562,7 +2562,7 @@ plm_frame_t * plm_video_decode ( plm_video_t * self )
 **Call shape [`plm_video_decode`](../video.lm2#L3892):**
 
 ```lm2
-video\pl_mpeg\plm_video_decode(input_self)
+video.pl_mpeg\plm_video_decode(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2855) · [LMX adapter: video.lm2:3885](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3885)
@@ -2592,7 +2592,7 @@ void plm_video_destroy ( plm_video_t * self )
 **Call shape [`plm_video_destroy`](../video.lm2#L3901):**
 
 ```lm2
-video\pl_mpeg\plm_video_destroy(input_self)
+video.pl_mpeg\plm_video_destroy(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2794](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2794) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3896)
@@ -2624,7 +2624,7 @@ double plm_video_get_framerate ( plm_video_t * self )
 **Call shape [`plm_video_get_framerate`](../video.lm2#L3843):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_framerate(input_self)
+video.pl_mpeg\plm_video_get_framerate(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2806) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -2654,7 +2654,7 @@ int plm_video_get_height ( plm_video_t * self )
 **Call shape [`plm_video_get_height`](../video.lm2#L3863):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_height(input_self)
+video.pl_mpeg\plm_video_get_height(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2824](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2824) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -2684,7 +2684,7 @@ double plm_video_get_pixel_aspect_ratio ( plm_video_t * self )
 **Call shape [`plm_video_get_pixel_aspect_ratio`](../video.lm2#L3848):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
+video.pl_mpeg\plm_video_get_pixel_aspect_ratio(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2812) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -2716,7 +2716,7 @@ double plm_video_get_time ( plm_video_t * self )
 **Call shape [`plm_video_get_time`](../video.lm2#L3854):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_time(input_self)
+video.pl_mpeg\plm_video_get_time(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2834](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2834) · [LMX adapter: video.lm2:3837](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3837)
@@ -2748,7 +2748,7 @@ int plm_video_get_width ( plm_video_t * self )
 **Call shape [`plm_video_get_width`](../video.lm2#L3869):**
 
 ```lm2
-video\pl_mpeg\plm_video_get_width(input_self)
+video.pl_mpeg\plm_video_get_width(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2818) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -2780,7 +2780,7 @@ int plm_video_has_ended ( plm_video_t * self )
 **Call shape [`plm_video_has_ended`](../video.lm2#L3875):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_ended(input_self)
+video.pl_mpeg\plm_video_has_ended(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2851) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -2812,7 +2812,7 @@ int plm_video_has_header ( plm_video_t * self )
 **Call shape [`plm_video_has_header`](../video.lm2#L3881):**
 
 ```lm2
-video\pl_mpeg\plm_video_has_header(input_self)
+video.pl_mpeg\plm_video_has_header(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2921](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2921) · [LMX adapter: video.lm2:3858](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3858)
@@ -2842,7 +2842,7 @@ void plm_video_rewind ( plm_video_t * self )
 **Call shape [`plm_video_rewind`](../video.lm2#L3907):**
 
 ```lm2
-video\pl_mpeg\plm_video_rewind(input_self)
+video.pl_mpeg\plm_video_rewind(input_self)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2843) · [LMX adapter: video.lm2:3896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3896)
@@ -2873,7 +2873,7 @@ void plm_video_set_no_delay ( plm_video_t * self , int no_delay )
 **Call shape [`plm_video_set_no_delay`](../video.lm2#L3484):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
+video.pl_mpeg\plm_video_set_no_delay(input_self input_no_delay)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2830](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2830) · [LMX adapter: video.lm2:3476](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3476)
@@ -2904,7 +2904,7 @@ void plm_video_set_time ( plm_video_t * self , double time )
 **Call shape [`plm_video_set_time`](../video.lm2#L3471):**
 
 ```lm2
-video\pl_mpeg\plm_video_set_time(input_self input_time)
+video.pl_mpeg\plm_video_set_time(input_self input_time)
 ```
 
 **Implementation in header:** [pl_mpeg.h:2838](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fpl_mpeg%2Fpl_mpeg.h&lang=en#line-2838) · [LMX adapter: video.lm2:3463](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fvideo.lm2&lang=en#line-3463)

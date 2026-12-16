@@ -11,7 +11,7 @@
 BallOfRadiusTwo:
     return: double
     run:
-        unitVolume :double math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+        unitVolume :double math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
         return: unitVolume * 8.0
 ```
 
@@ -62,7 +62,7 @@ double lmx_stroud_ball_f1_nd ( double func ( int n , double x [ ] ) , int n , do
 **Форма вызова [`lmx_stroud_ball_f1_nd`](../math.lm2#L5543):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
+math.integrate\stroud_rule\lmx_stroud_ball_f1_nd(input_func input_n input_center input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:11 (ball_f1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11)
@@ -95,7 +95,7 @@ double lmx_stroud_ball_f3_nd ( double func ( int n , double x [ ] ) , int n , do
 **Форма вызова [`lmx_stroud_ball_f3_nd`](../math.lm2#L5552):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
+math.integrate\stroud_rule\lmx_stroud_ball_f3_nd(input_func input_n input_center input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:171 (ball_f3_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-171)
@@ -127,7 +127,7 @@ double lmx_stroud_ball_monomial_nd ( int n , int p [ ] , double r )
 **Форма вызова [`lmx_stroud_ball_monomial_nd`](../math.lm2#L6232):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
+math.integrate\stroud_rule\lmx_stroud_ball_monomial_nd(input_n input_p input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:316 (ball_monomial_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-316)
@@ -157,7 +157,7 @@ double lmx_stroud_ball_unit_07_3d ( double func ( double x , double y , double z
 **Форма вызова [`lmx_stroud_ball_unit_07_3d`](../math.lm2#L5134):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_07_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:378 (ball_unit_07_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-378)
@@ -187,7 +187,7 @@ double lmx_stroud_ball_unit_14_3d ( double func ( double x , double y , double z
 **Форма вызова [`lmx_stroud_ball_unit_14_3d`](../math.lm2#L5145):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_14_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:498 (ball_unit_14_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-498)
@@ -217,7 +217,7 @@ double lmx_stroud_ball_unit_15_3d ( double func ( double x , double y , double z
 **Форма вызова [`lmx_stroud_ball_unit_15_3d`](../math.lm2#L5156):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_15_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:638 (ball_unit_15_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-638)
@@ -248,7 +248,7 @@ double lmx_stroud_ball_unit_f1_nd ( double func ( int n , double x [ ] ) , int n
 **Форма вызова [`lmx_stroud_ball_unit_f1_nd`](../math.lm2#L5438):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_f1_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:746 (ball_unit_f1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-746)
@@ -279,7 +279,7 @@ double lmx_stroud_ball_unit_f3_nd ( double func ( int n , double x [ ] ) , int n
 **Форма вызова [`lmx_stroud_ball_unit_f3_nd`](../math.lm2#L5445):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_f3_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:896 (ball_unit_f3_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-896)
@@ -307,7 +307,7 @@ double lmx_stroud_ball_unit_volume_3d ( void )
 **Пример LMX:**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 ```
 
 Ожидаемый результат — `4.1887902047863905`.
@@ -315,7 +315,7 @@ math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 **Форма вызова [`lmx_stroud_ball_unit_volume_3d`](../math.lm2#L7197):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
+math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_3d()
 ```
 
 **Реализация C:** [stroud_rule.c:1026 (ball_unit_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1026)
@@ -345,7 +345,7 @@ double lmx_stroud_ball_unit_volume_nd ( int n )
 **Форма вызова [`lmx_stroud_ball_unit_volume_nd`](../math.lm2#L5008):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
+math.integrate\stroud_rule\lmx_stroud_ball_unit_volume_nd(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:1064 (ball_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1064)
@@ -375,7 +375,7 @@ double lmx_stroud_ball_volume_3d ( double r )
 **Форма вызова [`lmx_stroud_ball_volume_3d`](../math.lm2#L4531):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
+math.integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 ```
 
 <a id="worked-capi_cf2e9df10c3e64ab"></a>
@@ -385,7 +385,7 @@ math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(input_r)
 
 ```lm2
 double:
-    observed := math\integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
+    observed := math.integrate\stroud_rule\lmx_stroud_ball_volume_3d(r)
     difference := observed - reference
 ```
 
@@ -419,7 +419,7 @@ double lmx_stroud_ball_volume_nd ( int n , double r )
 **Форма вызова [`lmx_stroud_ball_volume_nd`](../math.lm2#L5698):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
+math.integrate\stroud_rule\lmx_stroud_ball_volume_nd(input_n input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:1178 (ball_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1178)
@@ -450,7 +450,7 @@ double lmx_stroud_c1_geg_monomial_integral ( double alpha , int expon )
 **Форма вызова [`lmx_stroud_c1_geg_monomial_integral`](../math.lm2#L5405):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
+math.integrate\stroud_rule\lmx_stroud_c1_geg_monomial_integral(input_alpha input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:1232 (c1_geg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1232)
@@ -482,7 +482,7 @@ double lmx_stroud_c1_jac_monomial_integral ( double alpha , double beta , int ex
 **Форма вызова [`lmx_stroud_c1_jac_monomial_integral`](../math.lm2#L5393):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
+math.integrate\stroud_rule\lmx_stroud_c1_jac_monomial_integral(input_alpha input_beta input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:1313 (c1_jac_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1313)
@@ -512,7 +512,7 @@ double lmx_stroud_c1_leg_monomial_integral ( int expon )
 **Форма вызова [`lmx_stroud_c1_leg_monomial_integral`](../math.lm2#L4814):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
+math.integrate\stroud_rule\lmx_stroud_c1_leg_monomial_integral(input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:1395 (c1_leg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1395)
@@ -546,7 +546,7 @@ double lmx_stroud_circle_annulus ( double func ( double x , double y ) , double 
 **Форма вызова [`lmx_stroud_circle_annulus`](../math.lm2#L6657):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
+math.integrate\stroud_rule\lmx_stroud_circle_annulus(input_func input_center input_radius1 input_radius2 input_nr)
 ```
 
 **Реализация C:** [stroud_rule.c:1455 (circle_annulus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1455)
@@ -577,7 +577,7 @@ double lmx_stroud_circle_annulus_area_2d ( double radius1 , double radius2 )
 **Форма вызова [`lmx_stroud_circle_annulus_area_2d`](../math.lm2#L4654):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
+math.integrate\stroud_rule\lmx_stroud_circle_annulus_area_2d(input_radius1 input_radius2)
 ```
 
 **Реализация C:** [stroud_rule.c:1575 (circle_annulus_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1575)
@@ -613,7 +613,7 @@ double lmx_stroud_circle_annulus_sector ( double func ( double x , double y ) , 
 **Форма вызова [`lmx_stroud_circle_annulus_sector`](../math.lm2#L6679):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
+math.integrate\stroud_rule\lmx_stroud_circle_annulus_sector(input_func input_center input_radius1 input_radius2 input_theta1 input_theta2 input_nr)
 ```
 
 **Реализация C:** [stroud_rule.c:1617 (circle_annulus_sector)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1617)
@@ -646,7 +646,7 @@ double lmx_stroud_circle_annulus_sector_area_2d ( double radius1 , double radius
 **Форма вызова [`lmx_stroud_circle_annulus_sector_area_2d`](../math.lm2#L4668):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_circle_annulus_sector_area_2d(input_radius1 input_radius2 input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:1750 (circle_annulus_sector_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1750)
@@ -676,7 +676,7 @@ double lmx_stroud_circle_area_2d ( double r )
 **Форма вызова [`lmx_stroud_circle_area_2d`](../math.lm2#L4536):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
+math.integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 ```
 
 <a id="worked-capi_a3dc068ea23ecc18"></a>
@@ -687,7 +687,7 @@ math\integrate\stroud_rule\lmx_stroud_circle_area_2d(input_r)
 ```lm2
 double:
     diameter := 1.2
-    area := math\integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
+    area := math.integrate\stroud_rule\lmx_stroud_circle_area_2d(diameter / 2.0)
 ```
 
 Столешница занимает около 1,131 м².
@@ -720,7 +720,7 @@ double lmx_stroud_circle_cap_area_2d ( double r , double h )
 **Форма вызова [`lmx_stroud_circle_cap_area_2d`](../math.lm2#L4678):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_circle_cap_area_2d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:1840 (circle_cap_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1840)
@@ -753,7 +753,7 @@ double lmx_stroud_circle_cum ( double func ( double x , double y ) , double cent
 **Форма вызова [`lmx_stroud_circle_cum`](../math.lm2#L6695):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
+math.integrate\stroud_rule\lmx_stroud_circle_cum(input_func input_center input_radius input_order)
 ```
 
 **Реализация C:** [stroud_rule.c:1907 (circle_cum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1907)
@@ -789,7 +789,7 @@ void lmx_stroud_circle_rt_set ( int rule , int nr , int nt , int nc , double ra 
 **Форма вызова [`lmx_stroud_circle_rt_set`](../math.lm2#L6625):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
+math.integrate\stroud_rule\lmx_stroud_circle_rt_set(input_rule input_nr input_nt input_nc input_ra input_rw input_ta input_tw input_cw)
 ```
 
 **Реализация C:** [stroud_rule.c:1990 (circle_rt_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-1990)
@@ -820,7 +820,7 @@ void lmx_stroud_circle_rt_size ( int rule , int * nr , int * nt , int * nc )
 **Форма вызова [`lmx_stroud_circle_rt_size`](../math.lm2#L6638):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
+math.integrate\stroud_rule\lmx_stroud_circle_rt_size(input_rule input_nr input_nt input_nc)
 ```
 
 **Реализация C:** [stroud_rule.c:2265 (circle_rt_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2265)
@@ -859,7 +859,7 @@ double lmx_stroud_circle_rt_sum ( double func ( double x , double y ) , double c
 **Форма вызова [`lmx_stroud_circle_rt_sum`](../math.lm2#L6721):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
+math.integrate\stroud_rule\lmx_stroud_circle_rt_sum(input_func input_center input_radius input_nr input_ra input_rw input_nt input_ta input_tw input_zw)
 ```
 
 **Реализация C:** [stroud_rule.c:2411 (circle_rt_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2411)
@@ -894,7 +894,7 @@ double lmx_stroud_circle_sector ( double func ( double x , double y ) , double c
 **Форма вызова [`lmx_stroud_circle_sector`](../math.lm2#L6742):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
+math.integrate\stroud_rule\lmx_stroud_circle_sector(input_func input_center input_radius input_theta1 input_theta2 input_nr)
 ```
 
 **Реализация C:** [stroud_rule.c:2507 (circle_sector)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2507)
@@ -926,7 +926,7 @@ double lmx_stroud_circle_sector_area_2d ( double r , double theta1 , double thet
 **Форма вызова [`lmx_stroud_circle_sector_area_2d`](../math.lm2#L4626):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_circle_sector_area_2d(input_r input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:2632 (circle_sector_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2632)
@@ -958,7 +958,7 @@ double lmx_stroud_circle_triangle_area_2d ( double r , double theta1 , double th
 **Форма вызова [`lmx_stroud_circle_triangle_area_2d`](../math.lm2#L4635):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_circle_triangle_area_2d(input_r input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:2677 (circle_triangle_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2677)
@@ -990,7 +990,7 @@ void lmx_stroud_circle_xy_set ( int rule , int order , double xtab [ ] , double 
 **Форма вызова [`lmx_stroud_circle_xy_set`](../math.lm2#L6443):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_circle_xy_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:2727 (circle_xy_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-2727)
@@ -1020,7 +1020,7 @@ int lmx_stroud_circle_xy_size ( int rule )
 **Форма вызова [`lmx_stroud_circle_xy_size`](../math.lm2#L5081):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_circle_xy_size(input_rule)
 ```
 
 **Реализация C:** [stroud_rule.c:3341 (circle_xy_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3341)
@@ -1056,7 +1056,7 @@ double lmx_stroud_circle_xy_sum ( double func ( double x , double y ) , double c
 **Форма вызова [`lmx_stroud_circle_xy_sum`](../math.lm2#L6764):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_circle_xy_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:3473 (circle_xy_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3473)
@@ -1088,7 +1088,7 @@ void lmx_stroud_cn_geg_00_1 ( int n , double alpha , int o , double x [ ] , doub
 **Форма вызова [`lmx_stroud_cn_geg_00_1`](../math.lm2#L6090):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_00_1(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:3543 (cn_geg_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3543)
@@ -1119,7 +1119,7 @@ int lmx_stroud_cn_geg_00_1_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_cn_geg_00_1_size`](../math.lm2#L5651):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_00_1_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:3620 (cn_geg_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3620)
@@ -1151,7 +1151,7 @@ void lmx_stroud_cn_geg_01_1 ( int n , double alpha , int o , double x [ ] , doub
 **Форма вызова [`lmx_stroud_cn_geg_01_1`](../math.lm2#L6099):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_01_1(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:3680 (cn_geg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3680)
@@ -1182,7 +1182,7 @@ int lmx_stroud_cn_geg_01_1_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_cn_geg_01_1_size`](../math.lm2#L5657):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_01_1_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:3767 (cn_geg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3767)
@@ -1214,7 +1214,7 @@ void lmx_stroud_cn_geg_02_xiu ( int n , double alpha , int o , double x [ ] , do
 **Форма вызова [`lmx_stroud_cn_geg_02_xiu`](../math.lm2#L6108):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:3827 (cn_geg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3827)
@@ -1245,7 +1245,7 @@ int lmx_stroud_cn_geg_02_xiu_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_cn_geg_02_xiu_size`](../math.lm2#L5663):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_02_xiu_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:3948 (cn_geg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-3948)
@@ -1277,7 +1277,7 @@ void lmx_stroud_cn_geg_03_xiu ( int n , double alpha , int o , double x [ ] , do
 **Форма вызова [`lmx_stroud_cn_geg_03_xiu`](../math.lm2#L6117):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4017 (cn_geg_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4017)
@@ -1308,7 +1308,7 @@ int lmx_stroud_cn_geg_03_xiu_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_cn_geg_03_xiu_size`](../math.lm2#L5669):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_03_xiu_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:4127 (cn_geg_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4127)
@@ -1340,7 +1340,7 @@ double lmx_stroud_cn_geg_monomial_integral ( int n , double alpha , int expon [ 
 **Форма вызова [`lmx_stroud_cn_geg_monomial_integral`](../math.lm2#L6061):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
+math.integrate\stroud_rule\lmx_stroud_cn_geg_monomial_integral(input_n input_alpha input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:4196 (cn_geg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4196)
@@ -1373,7 +1373,7 @@ void lmx_stroud_cn_jac_00_1 ( int n , double alpha , double beta , int o , doubl
 **Форма вызова [`lmx_stroud_cn_jac_00_1`](../math.lm2#L6025):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_00_1(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4264 (cn_jac_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4264)
@@ -1405,7 +1405,7 @@ int lmx_stroud_cn_jac_00_1_size ( int n , double alpha , double beta )
 **Форма вызова [`lmx_stroud_cn_jac_00_1_size`](../math.lm2#L5913):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_00_1_size(input_n input_alpha input_beta)
 ```
 
 **Реализация C:** [stroud_rule.c:4350 (cn_jac_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4350)
@@ -1438,7 +1438,7 @@ void lmx_stroud_cn_jac_01_1 ( int n , double alpha , double beta , int o , doubl
 **Форма вызова [`lmx_stroud_cn_jac_01_1`](../math.lm2#L6036):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_01_1(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4418 (cn_jac_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4418)
@@ -1470,7 +1470,7 @@ int lmx_stroud_cn_jac_01_1_size ( int n , double alpha , double beta )
 **Форма вызова [`lmx_stroud_cn_jac_01_1_size`](../math.lm2#L5921):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_01_1_size(input_n input_alpha input_beta)
 ```
 
 **Реализация C:** [stroud_rule.c:4514 (cn_jac_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4514)
@@ -1503,7 +1503,7 @@ void lmx_stroud_cn_jac_02_xiu ( int n , double alpha , double beta , int o , dou
 **Форма вызова [`lmx_stroud_cn_jac_02_xiu`](../math.lm2#L6047):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu(input_n input_alpha input_beta input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4582 (cn_jac_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4582)
@@ -1535,7 +1535,7 @@ int lmx_stroud_cn_jac_02_xiu_size ( int n , double alpha , double beta )
 **Форма вызова [`lmx_stroud_cn_jac_02_xiu_size`](../math.lm2#L5929):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_02_xiu_size(input_n input_alpha input_beta)
 ```
 
 **Реализация C:** [stroud_rule.c:4713 (cn_jac_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4713)
@@ -1568,7 +1568,7 @@ double lmx_stroud_cn_jac_monomial_integral ( int n , double alpha , double beta 
 **Форма вызова [`lmx_stroud_cn_jac_monomial_integral`](../math.lm2#L6007):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
+math.integrate\stroud_rule\lmx_stroud_cn_jac_monomial_integral(input_n input_alpha input_beta input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:4790 (cn_jac_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4790)
@@ -1599,7 +1599,7 @@ void lmx_stroud_cn_leg_01_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_01_1`](../math.lm2#L6263):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_01_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4846 (cn_leg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4846)
@@ -1629,7 +1629,7 @@ int lmx_stroud_cn_leg_01_1_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_01_1_size`](../math.lm2#L4863):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_01_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:4910 (cn_leg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4910)
@@ -1660,7 +1660,7 @@ void lmx_stroud_cn_leg_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_02_xiu`](../math.lm2#L6271):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:4957 (cn_leg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-4957)
@@ -1690,7 +1690,7 @@ int lmx_stroud_cn_leg_02_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_02_xiu_size`](../math.lm2#L4868):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_02_xiu_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:5066 (cn_leg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5066)
@@ -1721,7 +1721,7 @@ void lmx_stroud_cn_leg_03_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_03_1`](../math.lm2#L6279):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_03_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:5122 (cn_leg_03_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5122)
@@ -1747,8 +1747,8 @@ SquareEnergyIntegral:
         double:
             integral := 0
             mass := 0
-        Standard\assert(math\integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
-        math\integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
+        Standard\assert(math.integrate\lmx_stroud_cn_leg_03_1_size(2) = 4)
+        math.integrate\lmx_stroud_cn_leg_03_1(2 4 @nodes[0] @weights[0])
         i :int 0
         while: i < 4
             double:
@@ -1757,8 +1757,8 @@ SquareEnergyIntegral:
             integral := integral + weights[i] * (x * x + y * y)
             mass := mass + weights[i]
             i := i + 1
-        Standard\assert(math\fabs(mass - 4) < 1e-12)
-        Standard\assert(math\fabs(integral - 8.0 / 3.0) < 1e-12)
+        Standard\assert(math.fabs(mass - 4) < 1e-12)
+        Standard\assert(math.fabs(integral - 8.0 / 3.0) < 1e-12)
         Standard\puts("square area = 4; integral (x^2+y^2) = 8/3")
         return: 0
 ```
@@ -1788,7 +1788,7 @@ int lmx_stroud_cn_leg_03_1_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_03_1_size`](../math.lm2#L4873):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_03_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:5227 (cn_leg_03_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5227)
@@ -1819,7 +1819,7 @@ void lmx_stroud_cn_leg_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_03_xiu`](../math.lm2#L6287):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:5284 (cn_leg_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5284)
@@ -1849,7 +1849,7 @@ int lmx_stroud_cn_leg_03_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_03_xiu_size`](../math.lm2#L4878):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_03_xiu_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:5383 (cn_leg_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5383)
@@ -1881,7 +1881,7 @@ void lmx_stroud_cn_leg_05_1 ( int n , int option , int o , double x [ ] , double
 **Форма вызова [`lmx_stroud_cn_leg_05_1`](../math.lm2#L6561):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_05_1(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:5439 (cn_leg_05_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5439)
@@ -1911,7 +1911,7 @@ int lmx_stroud_cn_leg_05_1_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_05_1_size`](../math.lm2#L4883):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_05_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:5662 (cn_leg_05_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5662)
@@ -1942,7 +1942,7 @@ void lmx_stroud_cn_leg_05_2 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_05_2`](../math.lm2#L6295):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_05_2(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:5719 (cn_leg_05_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5719)
@@ -1972,7 +1972,7 @@ int lmx_stroud_cn_leg_05_2_size ( int n )
 **Форма вызова [`lmx_stroud_cn_leg_05_2_size`](../math.lm2#L4888):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_05_2_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:5875 (cn_leg_05_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5875)
@@ -2003,7 +2003,7 @@ double lmx_stroud_cn_leg_monomial_integral ( int n , int expon [ ] )
 **Форма вызова [`lmx_stroud_cn_leg_monomial_integral`](../math.lm2#L6167):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
+math.integrate\stroud_rule\lmx_stroud_cn_leg_monomial_integral(input_n input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:5932 (cn_leg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5932)
@@ -2033,7 +2033,7 @@ double lmx_stroud_cone_unit_3d ( double func ( double x , double y , double z ) 
 **Форма вызова [`lmx_stroud_cone_unit_3d`](../math.lm2#L5167):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_cone_unit_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:5986 (cone_unit_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-5986)
@@ -2064,7 +2064,7 @@ double lmx_stroud_cone_volume_3d ( double r , double h )
 **Форма вызова [`lmx_stroud_cone_volume_3d`](../math.lm2#L4684):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_cone_volume_3d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:6143 (cone_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6143)
@@ -2097,7 +2097,7 @@ double lmx_stroud_cube_shell_nd ( double func ( int n , double x [ ] ) , int n ,
 **Форма вызова [`lmx_stroud_cube_shell_nd`](../math.lm2#L5604):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_cube_shell_nd(input_func input_n input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:6183 (cube_shell_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6183)
@@ -2129,7 +2129,7 @@ double lmx_stroud_cube_shell_volume_nd ( int n , double r1 , double r2 )
 **Форма вызова [`lmx_stroud_cube_shell_volume_nd`](../math.lm2#L5943):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_cube_shell_volume_nd(input_n input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:6297 (cube_shell_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6297)
@@ -2159,7 +2159,7 @@ double lmx_stroud_cube_unit_3d ( double func ( double x , double y , double z ) 
 **Форма вызова [`lmx_stroud_cube_unit_3d`](../math.lm2#L5178):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_cube_unit_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:6344 (cube_unit_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6344)
@@ -2191,7 +2191,7 @@ void lmx_stroud_cube_unit_nd ( double func ( int n , double x [ ] ) , double qa 
 **Форма вызова [`lmx_stroud_cube_unit_nd`](../math.lm2#L5425):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
+math.integrate\stroud_rule\lmx_stroud_cube_unit_nd(input_func input_qa input_qb input_n input_k)
 ```
 
 **Реализация C:** [stroud_rule.c:6423 (cube_unit_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6423)
@@ -2221,7 +2221,7 @@ double lmx_stroud_cube_unit_volume_nd ( int n )
 **Форма вызова [`lmx_stroud_cube_unit_volume_nd`](../math.lm2#L5013):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
+math.integrate\stroud_rule\lmx_stroud_cube_unit_volume_nd(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:6573 (cube_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6573)
@@ -2252,7 +2252,7 @@ double lmx_stroud_ellipse_area_2d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_ellipse_area_2d`](../math.lm2#L4566):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_ellipse_area_2d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:6615 (ellipse_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6615)
@@ -2283,7 +2283,7 @@ double lmx_stroud_ellipse_circumference_2d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_ellipse_circumference_2d`](../math.lm2#L4572):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_ellipse_circumference_2d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:6657 (ellipse_circumference_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6657)
@@ -2314,7 +2314,7 @@ double lmx_stroud_ellipse_eccentricity_2d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_ellipse_eccentricity_2d`](../math.lm2#L4578):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_ellipse_eccentricity_2d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:6754 (ellipse_eccentricity_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6754)
@@ -2346,7 +2346,7 @@ double lmx_stroud_ellipsoid_volume_3d ( double r1 , double r2 , double r3 )
 **Форма вызова [`lmx_stroud_ellipsoid_volume_3d`](../math.lm2#L4613):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
+math.integrate\stroud_rule\lmx_stroud_ellipsoid_volume_3d(input_r1 input_r2 input_r3)
 ```
 
 **Реализация C:** [stroud_rule.c:6807 (ellipsoid_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6807)
@@ -2377,7 +2377,7 @@ void lmx_stroud_en_r2_01_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_01_1`](../math.lm2#L6303):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_01_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:6856 (en_r2_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6856)
@@ -2407,7 +2407,7 @@ int lmx_stroud_en_r2_01_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_01_1_size`](../math.lm2#L4893):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_01_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:6925 (en_r2_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6925)
@@ -2438,7 +2438,7 @@ void lmx_stroud_en_r2_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_02_xiu`](../math.lm2#L6311):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_02_xiu(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:6974 (en_r2_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-6974)
@@ -2468,7 +2468,7 @@ int lmx_stroud_en_r2_02_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_02_xiu_size`](../math.lm2#L4898):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_02_xiu_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:7081 (en_r2_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7081)
@@ -2499,7 +2499,7 @@ void lmx_stroud_en_r2_03_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_03_1`](../math.lm2#L6319):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:7129 (en_r2_03_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7129)
@@ -2529,7 +2529,7 @@ int lmx_stroud_en_r2_03_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_03_1_size`](../math.lm2#L4903):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:7212 (en_r2_03_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7212)
@@ -2560,7 +2560,7 @@ void lmx_stroud_en_r2_03_2 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_03_2`](../math.lm2#L6327):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_2(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:7261 (en_r2_03_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7261)
@@ -2590,7 +2590,7 @@ int lmx_stroud_en_r2_03_2_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_03_2_size`](../math.lm2#L4908):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_2_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:7367 (en_r2_03_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7367)
@@ -2621,7 +2621,7 @@ void lmx_stroud_en_r2_03_xiu ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_03_xiu`](../math.lm2#L6335):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_xiu(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:7416 (en_r2_03_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7416)
@@ -2651,7 +2651,7 @@ int lmx_stroud_en_r2_03_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_03_xiu_size`](../math.lm2#L4913):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_03_xiu_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:7507 (en_r2_03_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7507)
@@ -2683,7 +2683,7 @@ void lmx_stroud_en_r2_05_1 ( int n , int option , int o , double x [ ] , double 
 **Форма вызова [`lmx_stroud_en_r2_05_1`](../math.lm2#L6570):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_1(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:7563 (en_r2_05_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7563)
@@ -2713,7 +2713,7 @@ int lmx_stroud_en_r2_05_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_1_size`](../math.lm2#L4918):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:7842 (en_r2_05_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7842)
@@ -2744,7 +2744,7 @@ void lmx_stroud_en_r2_05_2 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_05_2`](../math.lm2#L6343):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_2(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:7891 (en_r2_05_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-7891)
@@ -2774,7 +2774,7 @@ int lmx_stroud_en_r2_05_2_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_2_size`](../math.lm2#L4923):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_2_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:8012 (en_r2_05_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8012)
@@ -2805,7 +2805,7 @@ void lmx_stroud_en_r2_05_3 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_05_3`](../math.lm2#L6351):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_3(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:8061 (en_r2_05_3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8061)
@@ -2835,7 +2835,7 @@ int lmx_stroud_en_r2_05_3_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_3_size`](../math.lm2#L4928):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_3_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:8194 (en_r2_05_3_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8194)
@@ -2866,7 +2866,7 @@ void lmx_stroud_en_r2_05_4 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_05_4`](../math.lm2#L6359):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_4(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:8243 (en_r2_05_4)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8243)
@@ -2896,7 +2896,7 @@ int lmx_stroud_en_r2_05_4_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_4_size`](../math.lm2#L4933):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_4_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:8364 (en_r2_05_4_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8364)
@@ -2927,7 +2927,7 @@ void lmx_stroud_en_r2_05_5 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_05_5`](../math.lm2#L6367):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_5(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:8413 (en_r2_05_5)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8413)
@@ -2957,7 +2957,7 @@ int lmx_stroud_en_r2_05_5_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_5_size`](../math.lm2#L4938):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_5_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:8561 (en_r2_05_5_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8561)
@@ -2988,7 +2988,7 @@ void lmx_stroud_en_r2_05_6 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_05_6`](../math.lm2#L6375):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_6(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:8610 (en_r2_05_6)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8610)
@@ -3018,7 +3018,7 @@ int lmx_stroud_en_r2_05_6_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_05_6_size`](../math.lm2#L4943):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_05_6_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:8778 (en_r2_05_6_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8778)
@@ -3050,7 +3050,7 @@ void lmx_stroud_en_r2_07_1 ( int n , int option , int o , double x [ ] , double 
 **Форма вызова [`lmx_stroud_en_r2_07_1`](../math.lm2#L6579):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_1(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:8827 (en_r2_07_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-8827)
@@ -3080,7 +3080,7 @@ int lmx_stroud_en_r2_07_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_07_1_size`](../math.lm2#L4948):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:9044 (en_r2_07_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9044)
@@ -3111,7 +3111,7 @@ void lmx_stroud_en_r2_07_2 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_en_r2_07_2`](../math.lm2#L6383):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_2(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:9093 (en_r2_07_2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9093)
@@ -3141,7 +3141,7 @@ int lmx_stroud_en_r2_07_2_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_07_2_size`](../math.lm2#L4953):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_2_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:9320 (en_r2_07_2_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9320)
@@ -3173,7 +3173,7 @@ void lmx_stroud_en_r2_07_3 ( int n , int option , int o , double x [ ] , double 
 **Форма вызова [`lmx_stroud_en_r2_07_3`](../math.lm2#L6588):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_3(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:9369 (en_r2_07_3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9369)
@@ -3203,7 +3203,7 @@ int lmx_stroud_en_r2_07_3_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_07_3_size`](../math.lm2#L4958):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_07_3_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:9700 (en_r2_07_3_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9700)
@@ -3235,7 +3235,7 @@ void lmx_stroud_en_r2_09_1 ( int n , int option , int o , double x [ ] , double 
 **Форма вызова [`lmx_stroud_en_r2_09_1`](../math.lm2#L6597):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_09_1(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:9749 (en_r2_09_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-9749)
@@ -3265,7 +3265,7 @@ int lmx_stroud_en_r2_09_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_09_1_size`](../math.lm2#L4963):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_09_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:10290 (en_r2_09_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-10290)
@@ -3297,7 +3297,7 @@ void lmx_stroud_en_r2_11_1 ( int n , int option , int o , double x [ ] , double 
 **Форма вызова [`lmx_stroud_en_r2_11_1`](../math.lm2#L6606):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_en_r2_11_1(input_n input_option input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:10343 (en_r2_11_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-10343)
@@ -3327,7 +3327,7 @@ int lmx_stroud_en_r2_11_1_size ( int n )
 **Форма вызова [`lmx_stroud_en_r2_11_1_size`](../math.lm2#L4968):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_en_r2_11_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:11547 (en_r2_11_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11547)
@@ -3358,7 +3358,7 @@ double lmx_stroud_en_r2_monomial_integral ( int n , int alpha [ ] )
 **Форма вызова [`lmx_stroud_en_r2_monomial_integral`](../math.lm2#L6156):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_en_r2_monomial_integral(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:11602 (en_r2_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11602)
@@ -3389,7 +3389,7 @@ double lmx_stroud_ep1_glg_monomial_integral ( int expon , double alpha )
 **Форма вызова [`lmx_stroud_ep1_glg_monomial_integral`](../math.lm2#L5640):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
+math.integrate\stroud_rule\lmx_stroud_ep1_glg_monomial_integral(input_expon input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:11689 (ep1_glg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11689)
@@ -3419,7 +3419,7 @@ double lmx_stroud_ep1_lag_monomial_integral ( int expon )
 **Форма вызова [`lmx_stroud_ep1_lag_monomial_integral`](../math.lm2#L4819):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
+math.integrate\stroud_rule\lmx_stroud_ep1_lag_monomial_integral(input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:11741 (ep1_lag_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11741)
@@ -3451,7 +3451,7 @@ void lmx_stroud_epn_glg_00_1 ( int n , double alpha , int o , double x [ ] , dou
 **Форма вызова [`lmx_stroud_epn_glg_00_1`](../math.lm2#L6126):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_00_1(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:11787 (epn_glg_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11787)
@@ -3482,7 +3482,7 @@ int lmx_stroud_epn_glg_00_1_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_epn_glg_00_1_size`](../math.lm2#L5675):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_00_1_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:11868 (epn_glg_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11868)
@@ -3514,7 +3514,7 @@ void lmx_stroud_epn_glg_01_1 ( int n , double alpha , int o , double x [ ] , dou
 **Форма вызова [`lmx_stroud_epn_glg_01_1`](../math.lm2#L6135):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_01_1(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:11927 (epn_glg_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-11927)
@@ -3545,7 +3545,7 @@ int lmx_stroud_epn_glg_01_1_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_epn_glg_01_1_size`](../math.lm2#L5681):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_01_1_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:12013 (epn_glg_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12013)
@@ -3577,7 +3577,7 @@ void lmx_stroud_epn_glg_02_xiu ( int n , double alpha , int o , double x [ ] , d
 **Форма вызова [`lmx_stroud_epn_glg_02_xiu`](../math.lm2#L6144):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu(input_n input_alpha input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:12072 (epn_glg_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12072)
@@ -3608,7 +3608,7 @@ int lmx_stroud_epn_glg_02_xiu_size ( int n , double alpha )
 **Форма вызова [`lmx_stroud_epn_glg_02_xiu_size`](../math.lm2#L5687):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_02_xiu_size(input_n input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:12193 (epn_glg_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12193)
@@ -3640,7 +3640,7 @@ double lmx_stroud_epn_glg_monomial_integral ( int n , int expon [ ] , double alp
 **Форма вызова [`lmx_stroud_epn_glg_monomial_integral`](../math.lm2#L6219):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
+math.integrate\stroud_rule\lmx_stroud_epn_glg_monomial_integral(input_n input_expon input_alpha)
 ```
 
 **Реализация C:** [stroud_rule.c:12261 (epn_glg_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12261)
@@ -3671,7 +3671,7 @@ void lmx_stroud_epn_lag_00_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_epn_lag_00_1`](../math.lm2#L6391):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_00_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:12320 (epn_lag_00_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12320)
@@ -3701,7 +3701,7 @@ int lmx_stroud_epn_lag_00_1_size ( int n )
 **Форма вызова [`lmx_stroud_epn_lag_00_1_size`](../math.lm2#L4973):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_00_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:12390 (epn_lag_00_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12390)
@@ -3732,7 +3732,7 @@ void lmx_stroud_epn_lag_01_1 ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_epn_lag_01_1`](../math.lm2#L6399):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_01_1(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:12438 (epn_lag_01_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12438)
@@ -3762,7 +3762,7 @@ int lmx_stroud_epn_lag_01_1_size ( int n )
 **Форма вызова [`lmx_stroud_epn_lag_01_1_size`](../math.lm2#L4978):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_01_1_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:12513 (epn_lag_01_1_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12513)
@@ -3793,7 +3793,7 @@ void lmx_stroud_epn_lag_02_xiu ( int n , int o , double x [ ] , double w [ ] )
 **Форма вызова [`lmx_stroud_epn_lag_02_xiu`](../math.lm2#L6407):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu(input_n input_o input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:12561 (epn_lag_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12561)
@@ -3823,7 +3823,7 @@ int lmx_stroud_epn_lag_02_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_epn_lag_02_xiu_size`](../math.lm2#L4983):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_02_xiu_size(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:12670 (epn_lag_02_xiu_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12670)
@@ -3854,7 +3854,7 @@ double lmx_stroud_epn_lag_monomial_integral ( int n , int expon [ ] )
 **Форма вызова [`lmx_stroud_epn_lag_monomial_integral`](../math.lm2#L6173):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
+math.integrate\stroud_rule\lmx_stroud_epn_lag_monomial_integral(input_n input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:12727 (epn_lag_monomial_integral)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12727)
@@ -3889,7 +3889,7 @@ void lmx_stroud_gw_02_xiu ( int n , int o , double gamma0 , double delta0 , doub
 **Форма вызова [`lmx_stroud_gw_02_xiu`](../math.lm2#L6515):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_gw_02_xiu(input_n input_o input_gamma0 input_delta0 input_c1 input_volume_1d input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:12783 (gw_02_xiu)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-12783)
@@ -3919,7 +3919,7 @@ int lmx_stroud_gw_02_xiu_size ( int n )
 **Форма вызова [`lmx_stroud_gw_02_xiu_size`](../math.lm2#L4988):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
+math.integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 ```
 
 <a id="worked-capi_f4de8928e99cfac6"></a>
@@ -3929,7 +3929,7 @@ math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(input_n)
 
 ```lm2
 int:
-    measured := math\integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
+    measured := math.integrate\stroud_rule\lmx_stroud_gw_02_xiu_size(n)
     atLeast16 := measured >= 16
 ```
 
@@ -3962,7 +3962,7 @@ double lmx_stroud_hexagon_area_2d ( double r )
 **Форма вызова [`lmx_stroud_hexagon_area_2d`](../math.lm2#L4541):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
+math.integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 ```
 
 <a id="worked-capi_c76c47c23ddadf36"></a>
@@ -3972,7 +3972,7 @@ math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(input_r)
 
 ```lm2
 double:
-    observed := math\integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
+    observed := math.integrate\stroud_rule\lmx_stroud_hexagon_area_2d(r)
     difference := observed - reference
 ```
 
@@ -4011,7 +4011,7 @@ double lmx_stroud_hexagon_sum ( double func ( double x , double y ) , double cen
 **Форма вызова [`lmx_stroud_hexagon_sum`](../math.lm2#L6785):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_hexagon_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:13090 (hexagon_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13090)
@@ -4039,7 +4039,7 @@ double lmx_stroud_hexagon_unit_area_2d ( void )
 **Форма вызова [`lmx_stroud_hexagon_unit_area_2d`](../math.lm2#L7202):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
+math.integrate\stroud_rule\lmx_stroud_hexagon_unit_area_2d()
 ```
 
 **Реализация C:** [stroud_rule.c:13173 (hexagon_unit_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13173)
@@ -4071,7 +4071,7 @@ void lmx_stroud_hexagon_unit_set ( int rule , int order , double xtab [ ] , doub
 **Форма вызова [`lmx_stroud_hexagon_unit_set`](../math.lm2#L6453):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_hexagon_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:13220 (hexagon_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13220)
@@ -4101,7 +4101,7 @@ int lmx_stroud_hexagon_unit_size ( int rule )
 **Форма вызова [`lmx_stroud_hexagon_unit_size`](../math.lm2#L5087):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_hexagon_unit_size(input_rule)
 ```
 
 **Реализация C:** [stroud_rule.c:13407 (hexagon_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13407)
@@ -4131,7 +4131,7 @@ int lmx_stroud_i4_factorial ( int n )
 **Форма вызова [`lmx_stroud_i4_factorial`](../math.lm2#L4993):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
+math.integrate\stroud_rule\lmx_stroud_i4_factorial(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:13505 (i4_factorial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13505)
@@ -4161,7 +4161,7 @@ int lmx_stroud_i4_factorial2 ( int n )
 **Форма вызова [`lmx_stroud_i4_factorial2`](../math.lm2#L4999):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
+math.integrate\stroud_rule\lmx_stroud_i4_factorial2(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:13563 (i4_factorial2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13563)
@@ -4192,7 +4192,7 @@ int lmx_stroud_i4_max ( int i1 , int i2 )
 **Форма вызова [`lmx_stroud_i4_max`](../math.lm2#L4829):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
+math.integrate\stroud_rule\lmx_stroud_i4_max(input_i1 input_i2)
 ```
 
 **Реализация C:** [stroud_rule.c:13619 (i4_max)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13619)
@@ -4223,7 +4223,7 @@ int lmx_stroud_i4_min ( int i1 , int i2 )
 **Форма вызова [`lmx_stroud_i4_min`](../math.lm2#L4835):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
+math.integrate\stroud_rule\lmx_stroud_i4_min(input_i1 input_i2)
 ```
 
 **Реализация C:** [stroud_rule.c:13662 (i4_min)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13662)
@@ -4254,7 +4254,7 @@ int lmx_stroud_i4_power ( int i , int j )
 **Форма вызова [`lmx_stroud_i4_power`](../math.lm2#L4854):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
+math.integrate\stroud_rule\lmx_stroud_i4_power(input_i input_j)
 ```
 
 **Реализация C:** [stroud_rule.c:13705 (i4_power)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13705)
@@ -4285,7 +4285,7 @@ int lmx_stroud_i4vec_sum ( int n , int a [ ] )
 **Форма вызова [`lmx_stroud_i4vec_sum`](../math.lm2#L6184):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
+math.integrate\stroud_rule\lmx_stroud_i4vec_sum(input_n input_a)
 ```
 
 **Реализация C:** [stroud_rule.c:13785 (i4vec_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13785)
@@ -4314,7 +4314,7 @@ void lmx_stroud_i4vec_zero ( int n , int a [ ] )
 **Форма вызова [`lmx_stroud_i4vec_zero`](../math.lm2#L6194):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
+math.integrate\stroud_rule\lmx_stroud_i4vec_zero(input_n input_a)
 ```
 
 **Реализация C:** [stroud_rule.c:13843 (i4vec_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13843)
@@ -4346,7 +4346,7 @@ void lmx_stroud_ksub_next2 ( int n , int k , int a [ ] , int * in , int * iout )
 **Форма вызова [`lmx_stroud_ksub_next2`](../math.lm2#L6546):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
+math.integrate\stroud_rule\lmx_stroud_ksub_next2(input_n input_k input_a input_in input_iout)
 ```
 
 **Реализация C:** [stroud_rule.c:13886 (ksub_next2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-13886)
@@ -4376,7 +4376,7 @@ void lmx_stroud_legendre_set ( int order , double xtab [ ] , double weight [ ] )
 **Форма вызова [`lmx_stroud_legendre_set`](../math.lm2#L5826):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
+math.integrate\stroud_rule\lmx_stroud_legendre_set(input_order input_xtab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:14031 (legendre_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-14031)
@@ -4406,7 +4406,7 @@ void lmx_stroud_legendre_set_x1 ( int order , double xtab [ ] , double weight [ 
 **Форма вызова [`lmx_stroud_legendre_set_x1`](../math.lm2#L5833):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
+math.integrate\stroud_rule\lmx_stroud_legendre_set_x1(input_order input_xtab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:16416 (legendre_set_x1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16416)
@@ -4436,7 +4436,7 @@ void lmx_stroud_legendre_set_x2 ( int order , double xtab [ ] , double weight [ 
 **Форма вызова [`lmx_stroud_legendre_set_x2`](../math.lm2#L5840):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
+math.integrate\stroud_rule\lmx_stroud_legendre_set_x2(input_order input_xtab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:16606 (legendre_set_x2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16606)
@@ -4471,7 +4471,7 @@ double lmx_stroud_lens_half_2d ( double func ( double x , double y ) , double ce
 **Форма вызова [`lmx_stroud_lens_half_2d`](../math.lm2#L6806):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
+math.integrate\stroud_rule\lmx_stroud_lens_half_2d(input_func input_center input_r input_theta1 input_theta2 input_order)
 ```
 
 **Реализация C:** [stroud_rule.c:16796 (lens_half_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16796)
@@ -4503,7 +4503,7 @@ double lmx_stroud_lens_half_area_2d ( double r , double theta1 , double theta2 )
 **Форма вызова [`lmx_stroud_lens_half_area_2d`](../math.lm2#L4644):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_lens_half_area_2d(input_r input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:16977 (lens_half_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-16977)
@@ -4534,7 +4534,7 @@ double lmx_stroud_lens_half_h_area_2d ( double r , double h )
 **Форма вызова [`lmx_stroud_lens_half_h_area_2d`](../math.lm2#L4690):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 ```
 
 <a id="worked-capi_354fd849422721c6"></a>
@@ -4544,7 +4544,7 @@ math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(input_r input_h)
 
 ```lm2
 double:
-    observed := math\integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
+    observed := math.integrate\stroud_rule\lmx_stroud_lens_half_h_area_2d(r h)
     difference := observed - reference
 ```
 
@@ -4578,7 +4578,7 @@ double lmx_stroud_lens_half_w_area_2d ( double r , double w )
 **Форма вызова [`lmx_stroud_lens_half_w_area_2d`](../math.lm2#L4730):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
+math.integrate\stroud_rule\lmx_stroud_lens_half_w_area_2d(input_r input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:17093 (lens_half_w_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17093)
@@ -4611,7 +4611,7 @@ double * lmx_stroud_monomial_value ( int dim_num , int point_num , double x [ ] 
 **Форма вызова [`lmx_stroud_monomial_value`](../math.lm2#L6497):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
+math.integrate\stroud_rule\lmx_stroud_monomial_value(input_dim_num input_point_num input_x input_expon)
 ```
 
 **Реализация C:** [stroud_rule.c:17162 (monomial_value)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17162)
@@ -4642,7 +4642,7 @@ double lmx_stroud_octahedron_unit_nd ( double func ( int n , double x [ ] ) , in
 **Форма вызова [`lmx_stroud_octahedron_unit_nd`](../math.lm2#L5451):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_octahedron_unit_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:17234 (octahedron_unit_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17234)
@@ -4672,7 +4672,7 @@ double lmx_stroud_octahedron_unit_volume_nd ( int n )
 **Форма вызова [`lmx_stroud_octahedron_unit_volume_nd`](../math.lm2#L5018):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
+math.integrate\stroud_rule\lmx_stroud_octahedron_unit_volume_nd(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:17324 (octahedron_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17324)
@@ -4704,7 +4704,7 @@ double lmx_stroud_parallelipiped_volume_3d ( double x [ 4 ] , double y [ 4 ] , d
 **Форма вызова [`lmx_stroud_parallelipiped_volume_3d`](../math.lm2#L4774):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
+math.integrate\stroud_rule\lmx_stroud_parallelipiped_volume_3d(input_x input_y input_z)
 ```
 
 **Реализация C:** [stroud_rule.c:17371 (parallelipiped_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17371)
@@ -4735,7 +4735,7 @@ double lmx_stroud_parallelipiped_volume_nd ( int n , double v [ ] )
 **Форма вызова [`lmx_stroud_parallelipiped_volume_nd`](../math.lm2#L5737):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
+math.integrate\stroud_rule\lmx_stroud_parallelipiped_volume_nd(input_n input_v)
 ```
 
 **Реализация C:** [stroud_rule.c:17416 (parallelipiped_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17416)
@@ -4767,7 +4767,7 @@ double lmx_stroud_polygon_1_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_1_2d`](../math.lm2#L5770):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_1_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17491 (polygon_1_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17491)
@@ -4799,7 +4799,7 @@ double lmx_stroud_polygon_x_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_x_2d`](../math.lm2#L5779):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_x_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17577 (polygon_x_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17577)
@@ -4831,7 +4831,7 @@ double lmx_stroud_polygon_xx_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_xx_2d`](../math.lm2#L5788):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_xx_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17663 (polygon_xx_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17663)
@@ -4863,7 +4863,7 @@ double lmx_stroud_polygon_xy_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_xy_2d`](../math.lm2#L5797):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_xy_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17753 (polygon_xy_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17753)
@@ -4895,7 +4895,7 @@ double lmx_stroud_polygon_y_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_y_2d`](../math.lm2#L5806):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_y_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17845 (polygon_y_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17845)
@@ -4927,7 +4927,7 @@ double lmx_stroud_polygon_yy_2d ( int n , double x [ ] , double y [ ] )
 **Форма вызова [`lmx_stroud_polygon_yy_2d`](../math.lm2#L5815):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_polygon_yy_2d(input_n input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:17933 (polygon_yy_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-17933)
@@ -4959,7 +4959,7 @@ double lmx_stroud_pyramid_unit_monomial_3d ( int alpha , int beta , int gamma )
 **Форма вызова [`lmx_stroud_pyramid_unit_monomial_3d`](../math.lm2#L4796):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_monomial_3d(input_alpha input_beta input_gamma)
 ```
 
 **Реализация C:** [stroud_rule.c:19426 (pyramid_unit_monomial_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19426)
@@ -4989,7 +4989,7 @@ double lmx_stroud_pyramid_unit_o01_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o01_3d`](../math.lm2#L5189):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o01_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18026 (pyramid_unit_o01_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18026)
@@ -5019,7 +5019,7 @@ double lmx_stroud_pyramid_unit_o05_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o05_3d`](../math.lm2#L5200):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o05_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18110 (pyramid_unit_o05_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18110)
@@ -5049,7 +5049,7 @@ double lmx_stroud_pyramid_unit_o06_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o06_3d`](../math.lm2#L5211):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o06_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18213 (pyramid_unit_o06_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18213)
@@ -5079,7 +5079,7 @@ double lmx_stroud_pyramid_unit_o08_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o08_3d`](../math.lm2#L5222):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o08_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18320 (pyramid_unit_o08_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18320)
@@ -5109,7 +5109,7 @@ double lmx_stroud_pyramid_unit_o08b_3d ( double func ( double x , double y , dou
 **Форма вызова [`lmx_stroud_pyramid_unit_o08b_3d`](../math.lm2#L5233):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o08b_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18435 (pyramid_unit_o08b_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18435)
@@ -5139,7 +5139,7 @@ double lmx_stroud_pyramid_unit_o09_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o09_3d`](../math.lm2#L5244):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o09_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18550 (pyramid_unit_o09_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18550)
@@ -5169,7 +5169,7 @@ double lmx_stroud_pyramid_unit_o13_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o13_3d`](../math.lm2#L5255):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o13_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18669 (pyramid_unit_o13_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18669)
@@ -5199,7 +5199,7 @@ double lmx_stroud_pyramid_unit_o18_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o18_3d`](../math.lm2#L5266):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o18_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18804 (pyramid_unit_o18_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18804)
@@ -5229,7 +5229,7 @@ double lmx_stroud_pyramid_unit_o27_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o27_3d`](../math.lm2#L5277):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o27_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:18959 (pyramid_unit_o27_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-18959)
@@ -5259,7 +5259,7 @@ double lmx_stroud_pyramid_unit_o48_3d ( double func ( double x , double y , doub
 **Форма вызова [`lmx_stroud_pyramid_unit_o48_3d`](../math.lm2#L5288):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_o48_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:19150 (pyramid_unit_o48_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19150)
@@ -5287,7 +5287,7 @@ double lmx_stroud_pyramid_unit_volume_3d ( void )
 **Форма вызова [`lmx_stroud_pyramid_unit_volume_3d`](../math.lm2#L7207):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
+math.integrate\stroud_rule\lmx_stroud_pyramid_unit_volume_3d()
 ```
 
 **Реализация C:** [stroud_rule.c:19500 (pyramid_unit_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19500)
@@ -5318,7 +5318,7 @@ double lmx_stroud_pyramid_volume_3d ( double r , double h )
 **Форма вызова [`lmx_stroud_pyramid_volume_3d`](../math.lm2#L4696):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_pyramid_volume_3d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:19543 (pyramid_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19543)
@@ -5350,7 +5350,7 @@ double lmx_stroud_qmdpt ( double func ( int n , double x [ ] ) , int n , int nsu
 **Форма вызова [`lmx_stroud_qmdpt`](../math.lm2#L5617):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
+math.integrate\stroud_rule\lmx_stroud_qmdpt(input_func input_n input_nsub)
 ```
 
 **Реализация C:** [stroud_rule.c:19594 (qmdpt)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19594)
@@ -5382,7 +5382,7 @@ double lmx_stroud_qmult_1d ( double func ( double x ) , double a , double b )
 **Форма вызова [`lmx_stroud_qmult_1d`](../math.lm2#L6819):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
+math.integrate\stroud_rule\lmx_stroud_qmult_1d(input_func input_a input_b)
 ```
 
 **Реализация C:** [stroud_rule.c:19681 (qmult_1d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19681)
@@ -5416,7 +5416,7 @@ double lmx_stroud_qmult_2d ( double func ( double x , double y ) , double a , do
 **Форма вызова [`lmx_stroud_qmult_2d`](../math.lm2#L6837):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
+math.integrate\stroud_rule\lmx_stroud_qmult_2d(input_func input_a input_b input_fup input_flo)
 ```
 
 **Реализация C:** [stroud_rule.c:19761 (qmult_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19761)
@@ -5452,7 +5452,7 @@ double lmx_stroud_qmult_3d ( double func ( double x , double y , double z ) , do
 **Форма вызова [`lmx_stroud_qmult_3d`](../math.lm2#L6861):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
+math.integrate\stroud_rule\lmx_stroud_qmult_3d(input_func input_a input_b input_fup1 input_flo1 input_fup2 input_flo2)
 ```
 
 **Реализация C:** [stroud_rule.c:19866 (qmult_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19866)
@@ -5482,7 +5482,7 @@ double lmx_stroud_r8_asin ( double s )
 **Форма вызова [`lmx_stroud_r8_asin`](../math.lm2#L4739):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
+math.integrate\stroud_rule\lmx_stroud_r8_asin(input_s)
 ```
 
 **Реализация C:** [stroud_rule.c:19991 (r8_asin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-19991)
@@ -5513,7 +5513,7 @@ double lmx_stroud_r8_choose ( int n , int k )
 **Форма вызова [`lmx_stroud_r8_choose`](../math.lm2#L5049):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
+math.integrate\stroud_rule\lmx_stroud_r8_choose(input_n input_k)
 ```
 
 **Реализация C:** [stroud_rule.c:20040 (r8_choose)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20040)
@@ -5543,7 +5543,7 @@ double lmx_stroud_r8_factorial ( int n )
 **Форма вызова [`lmx_stroud_r8_factorial`](../math.lm2#L5024):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
+math.integrate\stroud_rule\lmx_stroud_r8_factorial(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:20117 (r8_factorial)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20117)
@@ -5576,7 +5576,7 @@ double lmx_stroud_r8_hyper_2f1 ( double a , double b , double c , double x )
 **Форма вызова [`lmx_stroud_r8_hyper_2f1`](../math.lm2#L4522):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
+math.integrate\stroud_rule\lmx_stroud_r8_hyper_2f1(input_a input_b input_c input_x)
 ```
 
 **Реализация C:** [stroud_rule.c:20165 (r8_hyper_2f1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20165)
@@ -5606,7 +5606,7 @@ double lmx_stroud_r8_mop ( int i )
 **Форма вызова [`lmx_stroud_r8_mop`](../math.lm2#L4844):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
+math.integrate\stroud_rule\lmx_stroud_r8_mop(input_i)
 ```
 
 **Реализация C:** [stroud_rule.c:20622 (r8_mop)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20622)
@@ -5636,7 +5636,7 @@ double lmx_stroud_r8_psi ( double xx )
 **Форма вызова [`lmx_stroud_r8_psi`](../math.lm2#L4748):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
+math.integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 ```
 
 <a id="worked-capi_594e080715f4c13e"></a>
@@ -5645,7 +5645,7 @@ math\integrate\stroud_rule\lmx_stroud_r8_psi(input_xx)
 Вычислим постоянную Эйлера с помощью дигамма-функции. В точке 1 её значение равно этой постоянной с обратным знаком.
 
 ```lm2
-double: x := 1.0, gamma := 0.0 - math\integrate\stroud_rule\lmx_stroud_r8_psi(x)
+double: x := 1.0, gamma := 0.0 - math.integrate\stroud_rule\lmx_stroud_r8_psi(x)
 ```
 
 Получим приблизительно 0,577216.
@@ -5676,7 +5676,7 @@ void lmx_stroud_r8_swap ( double * x , double * y )
 **Форма вызова [`lmx_stroud_r8_swap`](../math.lm2#L7242):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_r8_swap(input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:20913 (r8_swap)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20913)
@@ -5706,7 +5706,7 @@ void lmx_stroud_r8_swap3 ( double * x , double * y , double * z )
 **Форма вызова [`lmx_stroud_r8_swap3`](../math.lm2#L7252):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
+math.integrate\stroud_rule\lmx_stroud_r8_swap3(input_x input_y input_z)
 ```
 
 **Реализация C:** [stroud_rule.c:20952 (r8_swap3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-20952)
@@ -5736,7 +5736,7 @@ double lmx_stroud_r8_uniform_01 ( int * seed )
 **Форма вызова [`lmx_stroud_r8_uniform_01`](../math.lm2#L7262):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
+math.integrate\stroud_rule\lmx_stroud_r8_uniform_01(input_seed)
 ```
 
 **Реализация C:** [stroud_rule.c:21002 (r8_uniform_01)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21002)
@@ -5768,7 +5768,7 @@ double lmx_stroud_r8ge_det ( int n , double a_lu [ ] , int pivot [ ] )
 **Форма вызова [`lmx_stroud_r8ge_det`](../math.lm2#L5854):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
+math.integrate\stroud_rule\lmx_stroud_r8ge_det(input_n input_a_lu input_pivot)
 ```
 
 **Реализация C:** [stroud_rule.c:21075 (r8ge_det)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21075)
@@ -5800,7 +5800,7 @@ int lmx_stroud_r8ge_fa ( int n , double a [ ] , int pivot [ ] )
 **Форма вызова [`lmx_stroud_r8ge_fa`](../math.lm2#L5867):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
+math.integrate\stroud_rule\lmx_stroud_r8ge_fa(input_n input_a input_pivot)
 ```
 
 **Реализация C:** [stroud_rule.c:21140 (r8ge_fa)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21140)
@@ -5832,7 +5832,7 @@ double lmx_stroud_r8vec_dot_product ( int n , double a1 [ ] , double a2 [ ] )
 **Форма вызова [`lmx_stroud_r8vec_dot_product`](../math.lm2#L5756):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
+math.integrate\stroud_rule\lmx_stroud_r8vec_dot_product(input_n input_a1 input_a2)
 ```
 
 **Реализация C:** [stroud_rule.c:21282 (r8vec_dot_product)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21282)
@@ -5865,7 +5865,7 @@ double lmx_stroud_r8vec_even_select ( int n , double xlo , double xhi , int ival
 **Форма вызова [`lmx_stroud_r8vec_even_select`](../math.lm2#L5992):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
+math.integrate\stroud_rule\lmx_stroud_r8vec_even_select(input_n input_xlo input_xhi input_ival)
 ```
 
 **Реализация C:** [stroud_rule.c:21329 (r8vec_even_select)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21329)
@@ -5896,7 +5896,7 @@ int lmx_stroud_r8vec_mirror_next ( int n , double a [ ] )
 **Форма вызова [`lmx_stroud_r8vec_mirror_next`](../math.lm2#L5716):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
+math.integrate\stroud_rule\lmx_stroud_r8vec_mirror_next(input_n input_a)
 ```
 
 **Реализация C:** [stroud_rule.c:21387 (r8vec_mirror_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21387)
@@ -5926,7 +5926,7 @@ void lmx_stroud_r8vec_print ( int n , double a [ ] , char * title )
 **Форма вызова [`lmx_stroud_r8vec_print`](../math.lm2#L5880):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
+math.integrate\stroud_rule\lmx_stroud_r8vec_print(input_n input_a input_title)
 ```
 
 **Реализация C:** [stroud_rule.c:21517 (r8vec_print)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21517)
@@ -5955,7 +5955,7 @@ void lmx_stroud_r8vec_zero ( int n , double a [ ] )
 **Форма вызова [`lmx_stroud_r8vec_zero`](../math.lm2#L5726):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
+math.integrate\stroud_rule\lmx_stroud_r8vec_zero(input_n input_a)
 ```
 
 **Реализация C:** [stroud_rule.c:21564 (r8vec_zero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21564)
@@ -5987,7 +5987,7 @@ double lmx_stroud_rectangle_3d ( double func ( double x , double y , double z ) 
 **Форма вызова [`lmx_stroud_rectangle_3d`](../math.lm2#L6874):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
+math.integrate\stroud_rule\lmx_stroud_rectangle_3d(input_func input_a input_b)
 ```
 
 **Реализация C:** [stroud_rule.c:21607 (rectangle_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21607)
@@ -6024,7 +6024,7 @@ double lmx_stroud_rectangle_sub_2d ( double func ( double x , double y ) , doubl
 **Форма вызова [`lmx_stroud_rectangle_sub_2d`](../math.lm2#L6895):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_rectangle_sub_2d(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:21704 (rectangle_sub_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21704)
@@ -6058,7 +6058,7 @@ void lmx_stroud_rule_adjust ( double a , double b , double c , double d , int or
 **Форма вызова [`lmx_stroud_rule_adjust`](../math.lm2#L5368):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
+math.integrate\stroud_rule\lmx_stroud_rule_adjust(input_a input_b input_c input_d input_order input_x input_w)
 ```
 
 **Реализация C:** [stroud_rule.c:21835 (rule_adjust)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21835)
@@ -6088,7 +6088,7 @@ int lmx_stroud_s_len_trim ( char * s )
 **Форма вызова [`lmx_stroud_s_len_trim`](../math.lm2#L7232):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
+math.integrate\stroud_rule\lmx_stroud_s_len_trim(input_s)
 ```
 
 **Реализация C:** [stroud_rule.c:21899 (s_len_trim)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21899)
@@ -6120,7 +6120,7 @@ double lmx_stroud_simplex_nd ( double func ( int n , double x [ ] ) , int n , do
 **Форма вызова [`lmx_stroud_simplex_nd`](../math.lm2#L5526):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
+math.integrate\stroud_rule\lmx_stroud_simplex_nd(input_func input_n input_v)
 ```
 
 **Реализация C:** [stroud_rule.c:21953 (simplex_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-21953)
@@ -6151,7 +6151,7 @@ double lmx_stroud_simplex_unit_01_nd ( double func ( int n , double x [ ] ) , in
 **Форма вызова [`lmx_stroud_simplex_unit_01_nd`](../math.lm2#L5457):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_simplex_unit_01_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22057 (simplex_unit_01_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22057)
@@ -6182,7 +6182,7 @@ double lmx_stroud_simplex_unit_03_nd ( double func ( int n , double x [ ] ) , in
 **Форма вызова [`lmx_stroud_simplex_unit_03_nd`](../math.lm2#L5463):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_simplex_unit_03_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22138 (simplex_unit_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22138)
@@ -6213,7 +6213,7 @@ double lmx_stroud_simplex_unit_05_2_nd ( double func ( int n , double x [ ] ) , 
 **Форма вызова [`lmx_stroud_simplex_unit_05_2_nd`](../math.lm2#L5469):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_simplex_unit_05_2_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22534 (simplex_unit_05_2_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22534)
@@ -6244,7 +6244,7 @@ double lmx_stroud_simplex_unit_05_nd ( double func ( int n , double x [ ] ) , in
 **Форма вызова [`lmx_stroud_simplex_unit_05_nd`](../math.lm2#L5475):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_simplex_unit_05_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22240 (simplex_unit_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22240)
@@ -6274,7 +6274,7 @@ double lmx_stroud_simplex_unit_volume_nd ( int n )
 **Форма вызова [`lmx_stroud_simplex_unit_volume_nd`](../math.lm2#L5029):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
+math.integrate\stroud_rule\lmx_stroud_simplex_unit_volume_nd(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22677 (simplex_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22677)
@@ -6305,7 +6305,7 @@ double lmx_stroud_simplex_volume_nd ( int n , double v [ ] )
 **Форма вызова [`lmx_stroud_simplex_volume_nd`](../math.lm2#L5743):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
+math.integrate\stroud_rule\lmx_stroud_simplex_volume_nd(input_n input_v)
 ```
 
 **Реализация C:** [stroud_rule.c:22721 (simplex_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22721)
@@ -6337,7 +6337,7 @@ double lmx_stroud_sin_power_int ( double a , double b , int n )
 **Форма вызова [`lmx_stroud_sin_power_int`](../math.lm2#L5381):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
+math.integrate\stroud_rule\lmx_stroud_sin_power_int(input_a input_b input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:22800 (sin_power_int)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22800)
@@ -6370,7 +6370,7 @@ double lmx_stroud_sphere_05_nd ( double func ( int n , double x [ ] ) , int n , 
 **Форма вызова [`lmx_stroud_sphere_05_nd`](../math.lm2#L5560):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_05_nd(input_func input_n input_center input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:22887 (sphere_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-22887)
@@ -6403,7 +6403,7 @@ double lmx_stroud_sphere_07_1_nd ( double func ( int n , double x [ ] ) , int n 
 **Форма вызова [`lmx_stroud_sphere_07_1_nd`](../math.lm2#L5568):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_07_1_nd(input_func input_n input_center input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:23007 (sphere_07_1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23007)
@@ -6433,7 +6433,7 @@ double lmx_stroud_sphere_area_3d ( double r )
 **Форма вызова [`lmx_stroud_sphere_area_3d`](../math.lm2#L4546):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_area_3d(input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:23167 (sphere_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23167)
@@ -6464,7 +6464,7 @@ double lmx_stroud_sphere_area_nd ( int n , double r )
 **Форма вызова [`lmx_stroud_sphere_area_nd`](../math.lm2#L5704):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_area_nd(input_n input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:23209 (sphere_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23209)
@@ -6495,7 +6495,7 @@ double lmx_stroud_sphere_cap_area_2d ( double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_area_2d`](../math.lm2#L4702):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_2d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23263 (sphere_cap_area_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23263)
@@ -6526,7 +6526,7 @@ double lmx_stroud_sphere_cap_area_3d ( double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_area_3d`](../math.lm2#L4708):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_3d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23332 (sphere_cap_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23332)
@@ -6558,7 +6558,7 @@ double lmx_stroud_sphere_cap_area_nd ( int dim_num , double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_area_nd`](../math.lm2#L5893):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_area_nd(input_dim_num input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23393 (sphere_cap_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23393)
@@ -6589,7 +6589,7 @@ double lmx_stroud_sphere_cap_volume_2d ( double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_volume_2d`](../math.lm2#L4714):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_2d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23508 (sphere_cap_volume_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23508)
@@ -6620,7 +6620,7 @@ double lmx_stroud_sphere_cap_volume_3d ( double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_volume_3d`](../math.lm2#L4720):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_3d(input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23573 (sphere_cap_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23573)
@@ -6652,7 +6652,7 @@ double lmx_stroud_sphere_cap_volume_nd ( int dim_num , double r , double h )
 **Форма вызова [`lmx_stroud_sphere_cap_volume_nd`](../math.lm2#L5900):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
+math.integrate\stroud_rule\lmx_stroud_sphere_cap_volume_nd(input_dim_num input_r input_h)
 ```
 
 **Реализация C:** [stroud_rule.c:23633 (sphere_cap_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23633)
@@ -6682,7 +6682,7 @@ double lmx_stroud_sphere_k ( int n )
 **Форма вызова [`lmx_stroud_sphere_k`](../math.lm2#L5034):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_k(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:23744 (sphere_k)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23744)
@@ -6714,7 +6714,7 @@ double lmx_stroud_sphere_monomial_int_nd ( int n , double r , int e [ ] )
 **Форма вызова [`lmx_stroud_sphere_monomial_int_nd`](../math.lm2#L6074):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
+math.integrate\stroud_rule\lmx_stroud_sphere_monomial_int_nd(input_n input_r input_e)
 ```
 
 **Реализация C:** [stroud_rule.c:23797 (sphere_monomial_int_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23797)
@@ -6748,7 +6748,7 @@ double lmx_stroud_sphere_shell_03_nd ( double func ( int n , double x [ ] ) , in
 **Форма вызова [`lmx_stroud_sphere_shell_03_nd`](../math.lm2#L5587):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_sphere_shell_03_nd(input_func input_n input_center input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:23926 (sphere_shell_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-23926)
@@ -6780,7 +6780,7 @@ double lmx_stroud_sphere_shell_volume_nd ( int n , double r1 , double r2 )
 **Форма вызова [`lmx_stroud_sphere_shell_volume_nd`](../math.lm2#L5950):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_sphere_shell_volume_nd(input_n input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:24028 (sphere_shell_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24028)
@@ -6811,7 +6811,7 @@ double lmx_stroud_sphere_unit_03_nd ( double func ( int n , double x [ ] ) , int
 **Форма вызова [`lmx_stroud_sphere_unit_03_nd`](../math.lm2#L5481):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_03_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24073 (sphere_unit_03_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24073)
@@ -6842,7 +6842,7 @@ double lmx_stroud_sphere_unit_04_nd ( double func ( int n , double x [ ] ) , int
 **Форма вызова [`lmx_stroud_sphere_unit_04_nd`](../math.lm2#L5487):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_04_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24155 (sphere_unit_04_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24155)
@@ -6873,7 +6873,7 @@ double lmx_stroud_sphere_unit_05_nd ( double func ( int n , double x [ ] ) , int
 **Форма вызова [`lmx_stroud_sphere_unit_05_nd`](../math.lm2#L5493):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_05_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24270 (sphere_unit_05_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24270)
@@ -6904,7 +6904,7 @@ double lmx_stroud_sphere_unit_07_1_nd ( double func ( int n , double x [ ] ) , i
 **Форма вызова [`lmx_stroud_sphere_unit_07_1_nd`](../math.lm2#L5499):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_1_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24500 (sphere_unit_07_1_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24500)
@@ -6935,7 +6935,7 @@ double lmx_stroud_sphere_unit_07_2_nd ( double func ( int n , double x [ ] ) , i
 **Форма вызова [`lmx_stroud_sphere_unit_07_2_nd`](../math.lm2#L5505):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_2_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24652 (sphere_unit_07_2_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24652)
@@ -6965,7 +6965,7 @@ double lmx_stroud_sphere_unit_07_3d ( double func ( double x , double y , double
 **Форма вызова [`lmx_stroud_sphere_unit_07_3d`](../math.lm2#L5299):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_07_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:24386 (sphere_unit_07_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24386)
@@ -6995,7 +6995,7 @@ double lmx_stroud_sphere_unit_11_3d ( double func ( double x , double y , double
 **Форма вызова [`lmx_stroud_sphere_unit_11_3d`](../math.lm2#L5310):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_11_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:24784 (sphere_unit_11_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24784)
@@ -7026,7 +7026,7 @@ double lmx_stroud_sphere_unit_11_nd ( double func ( int n , double x [ ] ) , int
 **Форма вызова [`lmx_stroud_sphere_unit_11_nd`](../math.lm2#L5511):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_11_nd(input_func input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:24934 (sphere_unit_11_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-24934)
@@ -7056,7 +7056,7 @@ double lmx_stroud_sphere_unit_14_3d ( double func ( double x , double y , double
 **Форма вызова [`lmx_stroud_sphere_unit_14_3d`](../math.lm2#L5321):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_14_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:25321 (sphere_unit_14_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25321)
@@ -7086,7 +7086,7 @@ double lmx_stroud_sphere_unit_15_3d ( double func ( double x , double y , double
 **Форма вызова [`lmx_stroud_sphere_unit_15_3d`](../math.lm2#L5332):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_15_3d(input_func)
 ```
 
 **Реализация C:** [stroud_rule.c:25445 (sphere_unit_15_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25445)
@@ -7114,7 +7114,7 @@ double lmx_stroud_sphere_unit_area_3d ( void )
 **Форма вызова [`lmx_stroud_sphere_unit_area_3d`](../math.lm2#L7212):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_3d()
 ```
 
 **Реализация C:** [stroud_rule.c:25540 (sphere_unit_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25540)
@@ -7144,7 +7144,7 @@ double lmx_stroud_sphere_unit_area_nd ( int n )
 **Форма вызова [`lmx_stroud_sphere_unit_area_nd`](../math.lm2#L5039):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_nd(input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:25578 (sphere_unit_area_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25578)
@@ -7174,7 +7174,7 @@ void lmx_stroud_sphere_unit_area_values ( int * n_data , int * n , double * area
 **Форма вызова [`lmx_stroud_sphere_unit_area_values`](../math.lm2#L7176):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_area_values(input_n_data input_n input_area)
 ```
 
 **Реализация C:** [stroud_rule.c:25650 (sphere_unit_area_values)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25650)
@@ -7205,7 +7205,7 @@ double lmx_stroud_sphere_unit_monomial_nd ( int n , int p [ ] )
 **Форма вызова [`lmx_stroud_sphere_unit_monomial_nd`](../math.lm2#L6205):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_monomial_nd(input_n input_p)
 ```
 
 **Реализация C:** [stroud_rule.c:25788 (sphere_unit_monomial_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25788)
@@ -7235,7 +7235,7 @@ double lmx_stroud_sphere_unit_volume_nd ( int dim_num )
 **Форма вызова [`lmx_stroud_sphere_unit_volume_nd`](../math.lm2#L4805):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_volume_nd(input_dim_num)
 ```
 
 **Реализация C:** [stroud_rule.c:25864 (sphere_unit_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25864)
@@ -7265,7 +7265,7 @@ void lmx_stroud_sphere_unit_volume_values ( int * n_data , int * n , double * vo
 **Форма вызова [`lmx_stroud_sphere_unit_volume_values`](../math.lm2#L7188):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
+math.integrate\stroud_rule\lmx_stroud_sphere_unit_volume_values(input_n_data input_n input_volume)
 ```
 
 **Реализация C:** [stroud_rule.c:25943 (sphere_unit_volume_values)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-25943)
@@ -7295,7 +7295,7 @@ double lmx_stroud_sphere_volume_2d ( double r )
 **Форма вызова [`lmx_stroud_sphere_volume_2d`](../math.lm2#L4551):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_volume_2d(input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:26075 (sphere_volume_2d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26075)
@@ -7325,7 +7325,7 @@ double lmx_stroud_sphere_volume_3d ( double r )
 **Форма вызова [`lmx_stroud_sphere_volume_3d`](../math.lm2#L4556):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_volume_3d(input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:26119 (sphere_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26119)
@@ -7356,7 +7356,7 @@ double lmx_stroud_sphere_volume_nd ( int dim_num , double r )
 **Форма вызова [`lmx_stroud_sphere_volume_nd`](../math.lm2#L5629):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
+math.integrate\stroud_rule\lmx_stroud_sphere_volume_nd(input_dim_num input_r)
 ```
 
 **Реализация C:** [stroud_rule.c:26163 (sphere_volume_nd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26163)
@@ -7392,7 +7392,7 @@ double lmx_stroud_square_sum ( double func ( double x , double y ) , double cent
 **Форма вызова [`lmx_stroud_square_sum`](../math.lm2#L6915):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_square_sum(input_func input_center input_r input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:26221 (square_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26221)
@@ -7424,7 +7424,7 @@ void lmx_stroud_square_unit_set ( int rule , int order , double xtab [ ] , doubl
 **Форма вызова [`lmx_stroud_square_unit_set`](../math.lm2#L6464):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_square_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:26291 (square_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26291)
@@ -7454,7 +7454,7 @@ int lmx_stroud_square_unit_size ( int rule )
 **Форма вызова [`lmx_stroud_square_unit_size`](../math.lm2#L5094):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 ```
 
 <a id="worked-capi_4cdb1c8af4b16393"></a>
@@ -7464,7 +7464,7 @@ math\integrate\stroud_rule\lmx_stroud_square_unit_size(input_rule)
 
 ```lm2
 int:
-    measured := math\integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
+    measured := math.integrate\stroud_rule\lmx_stroud_square_unit_size(rule)
     atLeast16 := measured >= 16
 ```
 
@@ -7501,7 +7501,7 @@ double lmx_stroud_square_unit_sum ( double func ( double x , double y ) , int or
 **Форма вызова [`lmx_stroud_square_unit_sum`](../math.lm2#L6931):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_square_unit_sum(input_func input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:26663 (square_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26663)
@@ -7533,7 +7533,7 @@ void lmx_stroud_subset_gray_next ( int n , int a [ ] , int * more , int * ncard 
 **Форма вызова [`lmx_stroud_subset_gray_next`](../math.lm2#L6250):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
+math.integrate\stroud_rule\lmx_stroud_subset_gray_next(input_n input_a input_more input_ncard input_iadd)
 ```
 
 **Реализация C:** [stroud_rule.c:26724 (subset_gray_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26724)
@@ -7566,7 +7566,7 @@ double lmx_stroud_tetra_07 ( double func ( double x , double y , double z ) , do
 **Форма вызова [`lmx_stroud_tetra_07`](../math.lm2#L6946):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
+math.integrate\stroud_rule\lmx_stroud_tetra_07(input_func input_x input_y input_z)
 ```
 
 **Реализация C:** [stroud_rule.c:26844 (tetra_07)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26844)
@@ -7604,7 +7604,7 @@ double lmx_stroud_tetra_sum ( double func ( double x , double y , double z ) , d
 **Форма вызова [`lmx_stroud_tetra_sum`](../math.lm2#L6968):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
+math.integrate\stroud_rule\lmx_stroud_tetra_sum(input_func input_x input_y input_z input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:26979 (tetra_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-26979)
@@ -7638,7 +7638,7 @@ double lmx_stroud_tetra_tproduct ( double func ( double x , double y , double z 
 **Форма вызова [`lmx_stroud_tetra_tproduct`](../math.lm2#L6985):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
+math.integrate\stroud_rule\lmx_stroud_tetra_tproduct(input_func input_order input_x input_y input_z)
 ```
 
 **Реализация C:** [stroud_rule.c:27059 (tetra_tproduct)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27059)
@@ -7671,7 +7671,7 @@ void lmx_stroud_tetra_unit_set ( int rule , int order , double xtab [ ] , double
 **Форма вызова [`lmx_stroud_tetra_unit_set`](../math.lm2#L6425):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
+math.integrate\stroud_rule\lmx_stroud_tetra_unit_set(input_rule input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:27232 (tetra_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27232)
@@ -7701,7 +7701,7 @@ int lmx_stroud_tetra_unit_size ( int rule )
 **Форма вызова [`lmx_stroud_tetra_unit_size`](../math.lm2#L5102):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 ```
 
 <a id="worked-capi_17bdfe1fcdbaefee"></a>
@@ -7711,7 +7711,7 @@ math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(input_rule)
 
 ```lm2
 int:
-    measured := math\integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
+    measured := math.integrate\stroud_rule\lmx_stroud_tetra_unit_size(rule)
     atLeast16 := measured >= 16
 ```
 
@@ -7749,7 +7749,7 @@ double lmx_stroud_tetra_unit_sum ( double func ( double x , double y , double z 
 **Форма вызова [`lmx_stroud_tetra_unit_sum`](../math.lm2#L7003):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
+math.integrate\stroud_rule\lmx_stroud_tetra_unit_sum(input_func input_order input_xtab input_ytab input_ztab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:27889 (tetra_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27889)
@@ -7777,7 +7777,7 @@ double lmx_stroud_tetra_unit_volume ( void )
 **Форма вызова [`lmx_stroud_tetra_unit_volume`](../math.lm2#L7217):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
+math.integrate\stroud_rule\lmx_stroud_tetra_unit_volume()
 ```
 
 **Реализация C:** [stroud_rule.c:27956 (tetra_unit_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27956)
@@ -7809,7 +7809,7 @@ double lmx_stroud_tetra_volume ( double x [ 4 ] , double y [ 4 ] , double z [ 4 
 **Форма вызова [`lmx_stroud_tetra_volume`](../math.lm2#L4781):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
+math.integrate\stroud_rule\lmx_stroud_tetra_volume(input_x input_y input_z)
 ```
 
 **Реализация C:** [stroud_rule.c:27998 (tetra_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-27998)
@@ -7842,7 +7842,7 @@ double lmx_stroud_torus_1 ( double func ( double x , double y , double z ) , dou
 **Форма вызова [`lmx_stroud_torus_1`](../math.lm2#L7033):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
+math.integrate\stroud_rule\lmx_stroud_torus_1(input_func input_r1 input_r2 input_n)
 ```
 
 **Реализация C:** [stroud_rule.c:28041 (torus_1)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28041)
@@ -7874,7 +7874,7 @@ double lmx_stroud_torus_14s ( double func ( double x , double y , double z ) , d
 **Форма вызова [`lmx_stroud_torus_14s`](../math.lm2#L7017):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_14s(input_func input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28135 (torus_14s)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28135)
@@ -7906,7 +7906,7 @@ double lmx_stroud_torus_5s2 ( double func ( double x , double y , double z ) , d
 **Форма вызова [`lmx_stroud_torus_5s2`](../math.lm2#L7047):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_5s2(input_func input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28238 (torus_5s2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28238)
@@ -7938,7 +7938,7 @@ double lmx_stroud_torus_6s2 ( double func ( double x , double y , double z ) , d
 **Форма вызова [`lmx_stroud_torus_6s2`](../math.lm2#L7060):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_6s2(input_func input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28345 (torus_6s2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28345)
@@ -7969,7 +7969,7 @@ double lmx_stroud_torus_area_3d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_torus_area_3d`](../math.lm2#L4584):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_area_3d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28467 (torus_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28467)
@@ -8001,7 +8001,7 @@ double lmx_stroud_torus_square_14c ( double func ( double x , double y , double 
 **Форма вызова [`lmx_stroud_torus_square_14c`](../math.lm2#L7074):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_square_14c(input_func input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28509 (torus_square_14c)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28509)
@@ -8033,7 +8033,7 @@ double lmx_stroud_torus_square_5c2 ( double func ( double x , double y , double 
 **Форма вызова [`lmx_stroud_torus_square_5c2`](../math.lm2#L7088):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_square_5c2(input_func input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28617 (torus_square_5c2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28617)
@@ -8064,7 +8064,7 @@ double lmx_stroud_torus_square_area_3d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_torus_square_area_3d`](../math.lm2#L4590):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_square_area_3d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28729 (torus_square_area_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28729)
@@ -8095,7 +8095,7 @@ double lmx_stroud_torus_square_volume_3d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_torus_square_volume_3d`](../math.lm2#L4596):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_square_volume_3d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28773 (torus_square_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28773)
@@ -8126,7 +8126,7 @@ double lmx_stroud_torus_volume_3d ( double r1 , double r2 )
 **Форма вызова [`lmx_stroud_torus_volume_3d`](../math.lm2#L4602):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
+math.integrate\stroud_rule\lmx_stroud_torus_volume_3d(input_r1 input_r2)
 ```
 
 **Реализация C:** [stroud_rule.c:28817 (torus_volume_3d)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28817)
@@ -8162,7 +8162,7 @@ void lmx_stroud_triangle_rule_adjust ( double xval [ 3 ] , double yval [ 3 ] , i
 **Форма вызова [`lmx_stroud_triangle_rule_adjust`](../math.lm2#L5351):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
+math.integrate\stroud_rule\lmx_stroud_triangle_rule_adjust(input_xval input_yval input_order input_xtab input_ytab input_weight input_xtab2 input_ytab2 input_weight2)
 ```
 
 **Реализация C:** [stroud_rule.c:28859 (triangle_rule_adjust)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28859)
@@ -8199,7 +8199,7 @@ double lmx_stroud_triangle_sub ( double func ( double x , double y ) , double xv
 **Форма вызова [`lmx_stroud_triangle_sub`](../math.lm2#L7112):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_sub(input_func input_xval input_yval input_nsub input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:28941 (triangle_sub)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-28941)
@@ -8235,7 +8235,7 @@ double lmx_stroud_triangle_sum ( double func ( double x , double y ) , double xv
 **Форма вызова [`lmx_stroud_triangle_sum`](../math.lm2#L7147):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_sum(input_func input_xval input_yval input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:29089 (triangle_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29089)
@@ -8269,7 +8269,7 @@ double lmx_stroud_triangle_sum_adjusted ( double func ( double x , double y ) , 
 **Форма вызова [`lmx_stroud_triangle_sum_adjusted`](../math.lm2#L7128):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_sum_adjusted(input_func input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:29168 (triangle_sum_adjusted)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29168)
@@ -8301,7 +8301,7 @@ void lmx_stroud_triangle_unit_product_set ( int rule , int order , double xtab [
 **Форма вызова [`lmx_stroud_triangle_unit_product_set`](../math.lm2#L6473):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_product_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:29235 (triangle_unit_product_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29235)
@@ -8331,7 +8331,7 @@ int lmx_stroud_triangle_unit_product_size ( int rule )
 **Форма вызова [`lmx_stroud_triangle_unit_product_size`](../math.lm2#L5107):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_product_size(input_rule)
 ```
 
 **Реализация C:** [stroud_rule.c:29347 (triangle_unit_product_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29347)
@@ -8363,7 +8363,7 @@ void lmx_stroud_triangle_unit_set ( int rule , int order , double xtab [ ] , dou
 **Форма вызова [`lmx_stroud_triangle_unit_set`](../math.lm2#L6482):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_set(input_rule input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:29402 (triangle_unit_set)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-29402)
@@ -8393,7 +8393,7 @@ int lmx_stroud_triangle_unit_size ( int rule )
 **Форма вызова [`lmx_stroud_triangle_unit_size`](../math.lm2#L5123):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_size(input_rule)
 ```
 
 **Реализация C:** [stroud_rule.c:30660 (triangle_unit_size)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30660)
@@ -8427,7 +8427,7 @@ double lmx_stroud_triangle_unit_sum ( double func ( double x , double y ) , int 
 **Форма вызова [`lmx_stroud_triangle_unit_sum`](../math.lm2#L7163):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_sum(input_func input_order input_xtab input_ytab input_weight)
 ```
 
 **Реализация C:** [stroud_rule.c:30850 (triangle_unit_sum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30850)
@@ -8455,7 +8455,7 @@ double lmx_stroud_triangle_unit_volume ( void )
 **Форма вызова [`lmx_stroud_triangle_unit_volume`](../math.lm2#L7222):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
+math.integrate\stroud_rule\lmx_stroud_triangle_unit_volume()
 ```
 
 **Реализация C:** [stroud_rule.c:30911 (triangle_unit_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30911)
@@ -8486,7 +8486,7 @@ double lmx_stroud_triangle_volume ( double x [ 3 ] , double y [ 3 ] )
 **Форма вызова [`lmx_stroud_triangle_volume`](../math.lm2#L4759):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
+math.integrate\stroud_rule\lmx_stroud_triangle_volume(input_x input_y)
 ```
 
 **Реализация C:** [stroud_rule.c:30957 (triangle_volume)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-30957)
@@ -8516,7 +8516,7 @@ double * lmx_stroud_tvec_even ( int nt )
 **Форма вызова [`lmx_stroud_tvec_even`](../math.lm2#L5058):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
+math.integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 ```
 
 <a id="worked-capi_53c913ac511ebbec"></a>
@@ -8525,7 +8525,7 @@ math\integrate\stroud_rule\lmx_stroud_tvec_even(input_nt)
 Сохраним адрес, возвращённый `lmx_stroud_tvec_even`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@double math\integrate\stroud_rule\lmx_stroud_tvec_even(nt)
+address :@double math.integrate\stroud_rule\lmx_stroud_tvec_even(nt)
 hasAddress :int (address != 0)
 ```
 
@@ -8558,7 +8558,7 @@ double * lmx_stroud_tvec_even2 ( int nt )
 **Форма вызова [`lmx_stroud_tvec_even2`](../math.lm2#L5063):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
+math.integrate\stroud_rule\lmx_stroud_tvec_even2(input_nt)
 ```
 
 **Реализация C:** [stroud_rule.c:31056 (tvec_even2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31056)
@@ -8588,7 +8588,7 @@ double * lmx_stroud_tvec_even3 ( int nt )
 **Форма вызова [`lmx_stroud_tvec_even3`](../math.lm2#L5068):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
+math.integrate\stroud_rule\lmx_stroud_tvec_even3(input_nt)
 ```
 
 **Реализация C:** [stroud_rule.c:31116 (tvec_even3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31116)
@@ -8620,7 +8620,7 @@ double * lmx_stroud_tvec_even_bracket ( int nt , double theta1 , double theta2 )
 **Форма вызова [`lmx_stroud_tvec_even_bracket`](../math.lm2#L5962):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket(input_nt input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:31182 (tvec_even_bracket)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31182)
@@ -8652,7 +8652,7 @@ double * lmx_stroud_tvec_even_bracket2 ( int nt , double theta1 , double theta2 
 **Форма вызова [`lmx_stroud_tvec_even_bracket2`](../math.lm2#L5969):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket2(input_nt input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:31256 (tvec_even_bracket2)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31256)
@@ -8684,7 +8684,7 @@ double * lmx_stroud_tvec_even_bracket3 ( int nt , double theta1 , double theta2 
 **Форма вызова [`lmx_stroud_tvec_even_bracket3`](../math.lm2#L5976):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
+math.integrate\stroud_rule\lmx_stroud_tvec_even_bracket3(input_nt input_theta1 input_theta2)
 ```
 
 **Реализация C:** [stroud_rule.c:31322 (tvec_even_bracket3)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31322)
@@ -8715,7 +8715,7 @@ void lmx_stroud_vec_lex_next ( int dim_num , int base , int a [ ] , int * more )
 **Форма вызова [`lmx_stroud_vec_lex_next`](../math.lm2#L6530):**
 
 ```lm2
-math\integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)
+math.integrate\stroud_rule\lmx_stroud_vec_lex_next(input_dim_num input_base input_a input_more)
 ```
 
 **Реализация C:** [stroud_rule.c:31383 (vec_lex_next)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fstroud_rule%2Fstroud_rule.c&lang=ru#line-31383)

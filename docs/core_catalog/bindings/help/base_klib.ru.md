@@ -11,7 +11,7 @@
 UpperHalf:
     return: double
     run:
-        double: offset := 0.0, tail := seq\klib\kf_erfc(offset)
+        double: offset := 0.0, tail := seq.klib\kf_erfc(offset)
         return: tail / 2.0
 ```
 
@@ -59,7 +59,7 @@ int bgzf_check_EOF ( BGZF * fp )
 **Форма вызова [`bgzf_check_EOF`](../seq.lm2#L3927):**
 
 ```lm2
-seq\klib\bgzf_check_EOF(input_fp)
+seq.klib\bgzf_check_EOF(input_fp)
 ```
 
 **Реализация C:** [bgzf.c:460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-460)
@@ -91,7 +91,7 @@ int bgzf_close ( BGZF * fp )
 **Форма вызова [`bgzf_close`](../seq.lm2#L3934):**
 
 ```lm2
-seq\klib\bgzf_close(input_fp)
+seq.klib\bgzf_close(input_fp)
 ```
 
 **Реализация C:** [bgzf.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-433)
@@ -124,7 +124,7 @@ BGZF * bgzf_dopen ( int fd , const char * mode )
 **Форма вызова [`bgzf_dopen`](../seq.lm2#L2904):**
 
 ```lm2
-seq\klib\bgzf_dopen(input_fd input_mode)
+seq.klib\bgzf_dopen(input_fd input_mode)
 ```
 
 **Реализация C:** [bgzf.c:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-154)
@@ -156,7 +156,7 @@ int bgzf_flush ( BGZF * fp )
 **Форма вызова [`bgzf_flush`](../seq.lm2#L3940):**
 
 ```lm2
-seq\klib\bgzf_flush(input_fp)
+seq.klib\bgzf_flush(input_fp)
 ```
 
 **Реализация C:** [bgzf.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-391)
@@ -189,7 +189,7 @@ int bgzf_flush_try ( BGZF * fp , ssize_t size )
 **Форма вызова [`bgzf_flush_try`](../seq.lm2#L3183):**
 
 ```lm2
-seq\klib\bgzf_flush_try(input_fp input_size)
+seq.klib\bgzf_flush_try(input_fp input_size)
 ```
 
 **Реализация C:** [bgzf.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-407)
@@ -221,7 +221,7 @@ int bgzf_getc ( BGZF * fp )
 **Форма вызова [`bgzf_getc`](../seq.lm2#L3947):**
 
 ```lm2
-seq\klib\bgzf_getc(input_fp)
+seq.klib\bgzf_getc(input_fp)
 ```
 
 **Реализация C:** [bgzf.c:505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-505)
@@ -255,7 +255,7 @@ int bgzf_getline ( BGZF * fp , int delim , kstring_t * str )
 **Форма вызова [`bgzf_getline`](../seq.lm2#L3170):**
 
 ```lm2
-seq\klib\bgzf_getline(input_fp input_delim input_str)
+seq.klib\bgzf_getline(input_fp input_delim input_str)
 ```
 
 **Реализация C:** [bgzf.c:525](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-525)
@@ -287,7 +287,7 @@ int bgzf_is_bgzf ( const char * fn )
 **Форма вызова [`bgzf_is_bgzf`](../seq.lm2#L2513):**
 
 ```lm2
-seq\klib\bgzf_is_bgzf(input_fn)
+seq.klib\bgzf_is_bgzf(input_fn)
 ```
 
 <a id="worked-capi_95c28d4ddeed065c"></a>
@@ -296,7 +296,7 @@ seq\klib\bgzf_is_bgzf(input_fn)
 Сохраним ответ `bgzf_is_bgzf` и отметим его в счётчике истинных ответов.
 
 ```lm2
-int: matches := 0, flag := seq\klib\bgzf_is_bgzf(fn)
+int: matches := 0, flag := seq.klib\bgzf_is_bgzf(fn)
 if: flag
     matches += 1
 ```
@@ -333,7 +333,7 @@ BGZF * bgzf_open ( const char * path , const char * mode )
 **Форма вызова [`bgzf_open`](../seq.lm2#L2533):**
 
 ```lm2
-seq\klib\bgzf_open(input_path input_mode)
+seq.klib\bgzf_open(input_path input_mode)
 ```
 
 **Реализация C:** [bgzf.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-137)
@@ -367,7 +367,7 @@ ssize_t bgzf_read ( BGZF * fp , void * data , ssize_t length )
 **Форма вызова [`bgzf_read`](../seq.lm2#L3199):**
 
 ```lm2
-seq\klib\bgzf_read(input_fp input_data input_length)
+seq.klib\bgzf_read(input_fp input_data input_length)
 ```
 
 **Реализация C:** [bgzf.c:363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-363)
@@ -399,7 +399,7 @@ int bgzf_read_block ( BGZF * fp )
 **Форма вызова [`bgzf_read_block`](../seq.lm2#L3953):**
 
 ```lm2
-seq\klib\bgzf_read_block(input_fp)
+seq.klib\bgzf_read_block(input_fp)
 ```
 
 **Реализация C:** [bgzf.c:328](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-328)
@@ -433,7 +433,7 @@ int64_t bgzf_seek ( BGZF * fp , int64_t pos , int whence )
 **Форма вызова [`bgzf_seek`](../seq.lm2#L3154):**
 
 ```lm2
-seq\klib\bgzf_seek(input_fp input_pos input_whence)
+seq.klib\bgzf_seek(input_fp input_pos input_whence)
 ```
 
 **Реализация C:** [bgzf.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-472)
@@ -464,7 +464,7 @@ void bgzf_set_cache_size ( BGZF * fp , int size )
 **Форма вызова [`bgzf_set_cache_size`](../seq.lm2#L3138):**
 
 ```lm2
-seq\klib\bgzf_set_cache_size(input_fp input_size)
+seq.klib\bgzf_set_cache_size(input_fp input_size)
 ```
 
 **Реализация C:** [bgzf.c:455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-455)
@@ -498,7 +498,7 @@ ssize_t bgzf_write ( BGZF * fp , const void * data , ssize_t length )
 **Форма вызова [`bgzf_write`](../seq.lm2#L3126):**
 
 ```lm2
-seq\klib\bgzf_write(input_fp input_data input_length)
+seq.klib\bgzf_write(input_fp input_data input_length)
 ```
 
 **Реализация C:** [bgzf.c:414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fbgzf.c&lang=ru#line-414)
@@ -530,10 +530,10 @@ static inline void * * calloc2 ( int n_row , int n_col , int size )
 **Форма вызова [`calloc2`](../seq.lm2#L2645):**
 
 ```lm2
-seq\klib\calloc2(input_n_row input_n_col input_size)
+seq.klib\calloc2(input_n_row input_n_col input_size)
 ```
 
-**Реализация в заголовке:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [Адаптер LMX: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
+**Реализация в заголовке:** [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
 
 Источник: [khmm.h:97](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.h&lang=ru#line-97) · [LMX adapter: seq.lm2:2638](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2638)
 
@@ -563,7 +563,7 @@ FLOAT hmm_Q ( const hmm_par_t * hp , const hmm_exp_t * he )
 **Форма вызова [`hmm_Q`](../seq.lm2#L3384):**
 
 ```lm2
-seq\klib\hmm_Q(input_hp input_he)
+seq.klib\hmm_Q(input_hp input_he)
 ```
 
 <details>
@@ -601,7 +601,7 @@ FLOAT hmm_Q0 ( const hmm_par_t * hp , hmm_exp_t * he )
 **Форма вызова [`hmm_Q0`](../seq.lm2#L3443):**
 
 ```lm2
-seq\klib\hmm_Q0(input_hp input_he)
+seq.klib\hmm_Q0(input_hp input_he)
 ```
 
 **Реализация C:** [khmm.c:326](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-326)
@@ -634,7 +634,7 @@ FLOAT hmm_Viterbi ( const hmm_par_t * hp , hmm_data_t * hd )
 **Форма вызова [`hmm_Viterbi`](../seq.lm2#L3399):**
 
 ```lm2
-seq\klib\hmm_Viterbi(input_hp input_hd)
+seq.klib\hmm_Viterbi(input_hp input_hd)
 ```
 
 <details>
@@ -672,7 +672,7 @@ void hmm_add_expect ( const hmm_exp_t * he0 , hmm_exp_t * he1 )
 **Форма вызова [`hmm_add_expect`](../seq.lm2#L3320):**
 
 ```lm2
-seq\klib\hmm_add_expect(input_he0 input_he1)
+seq.klib\hmm_add_expect(input_he0 input_he1)
 ```
 
 <details>
@@ -710,7 +710,7 @@ void hmm_backward ( const hmm_par_t * hp , hmm_data_t * hd )
 **Форма вызова [`hmm_backward`](../seq.lm2#L3412):**
 
 ```lm2
-seq\klib\hmm_backward(input_hp input_hd)
+seq.klib\hmm_backward(input_hp input_hd)
 ```
 
 **Реализация C:** [khmm.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-210)
@@ -738,7 +738,7 @@ void hmm_delete_data ( hmm_data_t * hd )
 **Форма вызова [`hmm_delete_data`](../seq.lm2#L4035):**
 
 ```lm2
-seq\klib\hmm_delete_data(input_hd)
+seq.klib\hmm_delete_data(input_hd)
 ```
 
 **Реализация C:** [khmm.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-46)
@@ -766,7 +766,7 @@ void hmm_delete_exp ( hmm_exp_t * he )
 **Форма вызова [`hmm_delete_exp`](../seq.lm2#L4044):**
 
 ```lm2
-seq\klib\hmm_delete_exp(input_he)
+seq.klib\hmm_delete_exp(input_he)
 ```
 
 **Реализация C:** [khmm.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-71)
@@ -794,7 +794,7 @@ void hmm_delete_par ( hmm_par_t * hp )
 **Форма вызова [`hmm_delete_par`](../seq.lm2#L4054):**
 
 ```lm2
-seq\klib\hmm_delete_par(input_hp)
+seq.klib\hmm_delete_par(input_hp)
 ```
 
 **Реализация C:** [khmm.c:24](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-24)
@@ -827,7 +827,7 @@ hmm_exp_t * hmm_expect ( const hmm_par_t * hp , const hmm_data_t * hd )
 **Форма вызова [`hmm_expect`](../seq.lm2#L3349):**
 
 ```lm2
-seq\klib\hmm_expect(input_hp input_hd)
+seq.klib\hmm_expect(input_hp input_hd)
 ```
 
 <details>
@@ -865,7 +865,7 @@ void hmm_forward ( const hmm_par_t * hp , hmm_data_t * hd )
 **Форма вызова [`hmm_forward`](../seq.lm2#L3421):**
 
 ```lm2
-seq\klib\hmm_forward(input_hp input_hd)
+seq.klib\hmm_forward(input_hp input_hd)
 ```
 
 **Реализация C:** [khmm.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-145)
@@ -897,7 +897,7 @@ FLOAT hmm_lk ( const hmm_data_t * hd )
 **Форма вызова [`hmm_lk`](../seq.lm2#L3965):**
 
 ```lm2
-seq\klib\hmm_lk(input_hd)
+seq.klib\hmm_lk(input_hd)
 ```
 
 <details>
@@ -938,7 +938,7 @@ hmm_data_t * hmm_new_data ( int L , const char * seq , const hmm_par_t * hp )
 **Форма вызова [`hmm_new_data`](../seq.lm2#L2932):**
 
 ```lm2
-seq\klib\hmm_new_data(input_L input_seq input_hp)
+seq.klib\hmm_new_data(input_L input_seq input_hp)
 ```
 
 <details>
@@ -977,7 +977,7 @@ hmm_exp_t * hmm_new_exp ( const hmm_par_t * hp )
 **Форма вызова [`hmm_new_exp`](../seq.lm2#L3977):**
 
 ```lm2
-seq\klib\hmm_new_exp(input_hp)
+seq.klib\hmm_new_exp(input_hp)
 ```
 
 <details>
@@ -1017,7 +1017,7 @@ hmm_par_t * hmm_new_par ( int m , int n )
 **Форма вызова [`hmm_new_par`](../seq.lm2#L2634):**
 
 ```lm2
-seq\klib\hmm_new_par(input_m input_n)
+seq.klib\hmm_new_par(input_m input_n)
 ```
 
 <details>
@@ -1055,7 +1055,7 @@ void hmm_post_decode ( const hmm_par_t * hp , hmm_data_t * hd )
 **Форма вызова [`hmm_post_decode`](../seq.lm2#L3430):**
 
 ```lm2
-seq\klib\hmm_post_decode(input_hp input_hd)
+seq.klib\hmm_post_decode(input_hp input_hd)
 ```
 
 **Реализация C:** [khmm.c:264](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-264)
@@ -1090,7 +1090,7 @@ FLOAT hmm_post_state ( const hmm_par_t * hp , const hmm_data_t * hd , int u , FL
 **Форма вызова [`hmm_post_state`](../seq.lm2#L3369):**
 
 ```lm2
-seq\klib\hmm_post_state(input_hp input_hd input_u input_prob)
+seq.klib\hmm_post_state(input_hp input_hd input_u input_prob)
 ```
 
 <details>
@@ -1127,7 +1127,7 @@ void hmm_pre_backward ( hmm_par_t * hp )
 **Форма вызова [`hmm_pre_backward`](../seq.lm2#L4061):**
 
 ```lm2
-seq\klib\hmm_pre_backward(input_hp)
+seq.klib\hmm_pre_backward(input_hp)
 ```
 
 **Реализация C:** [khmm.c:194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhmm.c&lang=ru#line-194)
@@ -1160,7 +1160,7 @@ char * hmm_simulate ( const hmm_par_t * hp , int L )
 **Форма вызова [`hmm_simulate`](../seq.lm2#L3334):**
 
 ```lm2
-seq\klib\hmm_simulate(input_hp input_L)
+seq.klib\hmm_simulate(input_hp input_L)
 ```
 
 <details>
@@ -1201,7 +1201,7 @@ void * kba_alloc ( void * kba , unsigned len , unsigned aln )
 **Форма вызова [`kba_alloc`](../seq.lm2#L3291):**
 
 ```lm2
-seq\klib\kba_alloc(input_kba input_len input_aln)
+seq.klib\kba_alloc(input_kba input_len input_aln)
 ```
 
 **Реализация C:** [kbarena.c:62](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-62)
@@ -1233,7 +1233,7 @@ size_t kba_capacity ( const void * ba_ )
 **Форма вызова [`kba_capacity`](../seq.lm2#L2556):**
 
 ```lm2
-seq\klib\kba_capacity(input_ba_)
+seq.klib\kba_capacity(input_ba_)
 ```
 
 **Реализация C:** [kbarena.c:52](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-52)
@@ -1263,7 +1263,7 @@ void kba_destroy ( void * kba )
 **Форма вызова [`kba_destroy`](../seq.lm2#L3872):**
 
 ```lm2
-seq\klib\kba_destroy(input_kba)
+seq.klib\kba_destroy(input_kba)
 ```
 
 **Реализация C:** [kbarena.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-42)
@@ -1295,7 +1295,7 @@ void * kba_init ( unsigned blen )
 **Форма вызова [`kba_init`](../seq.lm2#L4185):**
 
 ```lm2
-seq\klib\kba_init(input_blen)
+seq.klib\kba_init(input_blen)
 ```
 
 **Реализация C:** [kbarena.c:29](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-29)
@@ -1327,7 +1327,7 @@ int kba_restore ( void * kba )
 **Форма вызова [`kba_restore`](../seq.lm2#L3857):**
 
 ```lm2
-seq\klib\kba_restore(input_kba)
+seq.klib\kba_restore(input_kba)
 ```
 
 **Реализация C:** [kbarena.c:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-96)
@@ -1359,7 +1359,7 @@ int kba_save ( void * kba )
 **Форма вызова [`kba_save`](../seq.lm2#L3863):**
 
 ```lm2
-seq\klib\kba_save(input_kba)
+seq.klib\kba_save(input_kba)
 ```
 
 **Реализация C:** [kbarena.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbarena.c&lang=ru#line-86)
@@ -1390,10 +1390,10 @@ static inline uint64_t kbi_DNAcount64 ( uint64_t y , int c )
 **Форма вызова [`kbi_DNAcount64`](../seq.lm2#L3793):**
 
 ```lm2
-seq\klib\kbi_DNAcount64(input_y input_c)
+seq.klib\kbi_DNAcount64(input_y input_c)
 ```
 
-**Реализация в заголовке:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [Адаптер LMX: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
+**Реализация в заголовке:** [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
 
 Источник: [kbit.h:13](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-13) · [LMX adapter: seq.lm2:3786](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3786)
 
@@ -1420,7 +1420,7 @@ static inline uint64_t kbi_popcount64 ( uint64_t y )
 **Форма вызова [`kbi_popcount64`](../seq.lm2#L4213):**
 
 ```lm2
-seq\klib\kbi_popcount64(input_y)
+seq.klib\kbi_popcount64(input_y)
 ```
 
 <a id="worked-capi_b4d0dbe3a1b44fd8"></a>
@@ -1429,13 +1429,13 @@ seq\klib\kbi_popcount64(input_y)
 Сравним результат `kbi_popcount64` с порогом 16, включая саму границу.
 
 ```lm2
-measured :uint64_t seq\klib\kbi_popcount64(y)
+measured :uint64_t seq.klib\kbi_popcount64(y)
 atLeast16 :int (measured >= 16)
 ```
 
 При значении 15 условие ложно, а при 16 уже истинно. Само значение доступно и после сравнения.
 
-**Реализация в заголовке:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [Адаптер LMX: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4208)
+**Реализация в заголовке:** [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4208)
 
 Источник: [kbit.h:6](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkbit.h&lang=ru#line-6) · [LMX adapter: seq.lm2:4208](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4208)
 
@@ -1464,7 +1464,7 @@ void * kcalloc ( void * km , size_t count , size_t size )
 **Форма вызова [`kcalloc`](../seq.lm2#L3276):**
 
 ```lm2
-seq\klib\kcalloc(input_km input_count input_size)
+seq.klib\kcalloc(input_km input_count input_size)
 ```
 
 **Реализация C:** [kalloc.c:157](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-157)
@@ -1494,7 +1494,7 @@ int kclose ( void * handle )
 **Форма вызова [`kclose`](../seq.lm2#L3847):**
 
 ```lm2
-seq\klib\kclose(input_handle)
+seq.klib\kclose(input_handle)
 ```
 
 **Реализация C:** [kopen.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=ru#line-305)
@@ -1532,7 +1532,7 @@ int ke_core_sstq ( int n , double * b , double * c , double * q , int cal_ev , d
 **Форма вызова [`ke_core_sstq`](../seq.lm2#L3033):**
 
 ```lm2
-seq\klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
+seq.klib\ke_core_sstq(input_n input_b input_c input_q input_cal_ev input_eps input_l)
 ```
 
 **Реализация C:** [keigen.c:79](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-79)
@@ -1565,7 +1565,7 @@ void ke_core_strq ( int n , double * q , double * b , double * c )
 **Форма вызова [`ke_core_strq`](../seq.lm2#L3011):**
 
 ```lm2
-seq\klib\ke_core_strq(input_n input_q input_b input_c)
+seq.klib\ke_core_strq(input_n input_q input_b input_c)
 ```
 
 **Реализация C:** [keigen.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-5)
@@ -1595,7 +1595,7 @@ void ke_destroy ( kexpr_t * ke )
 **Форма вызова [`ke_destroy`](../seq.lm2#L4090):**
 
 ```lm2
-seq\klib\ke_destroy(input_ke)
+seq.klib\ke_destroy(input_ke)
 ```
 
 **Реализация C:** [kexpr.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-421)
@@ -1632,7 +1632,7 @@ int ke_eigen_sd ( int n , double * a , double * v , int cal_ev , double eps , in
 **Форма вызова [`ke_eigen_sd`](../seq.lm2#L2997):**
 
 ```lm2
-seq\klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
+seq.klib\ke_eigen_sd(input_n input_a input_v input_cal_ev input_eps input_max_iter)
 ```
 
 **Реализация C:** [keigen.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkeigen.c&lang=ru#line-175)
@@ -1668,7 +1668,7 @@ int ke_eval ( const kexpr_t * ke , int64_t * _i , double * _r , const char * * _
 **Форма вызова [`ke_eval`](../seq.lm2#L3485):**
 
 ```lm2
-seq\klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
+seq.klib\ke_eval(input_ke input__i input__r input__s input_ret_type)
 ```
 
 **Реализация C:** [kexpr.c:366](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-366)
@@ -1699,7 +1699,7 @@ int64_t ke_eval_int ( const kexpr_t * ke , int * err )
 **Форма вызова [`ke_eval_int`](../seq.lm2#L3466):**
 
 ```lm2
-seq\klib\ke_eval_int(input_ke input_err)
+seq.klib\ke_eval_int(input_ke input_err)
 ```
 
 **Реализация C:** [kexpr.c:401](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-401)
@@ -1730,7 +1730,7 @@ double ke_eval_real ( const kexpr_t * ke , int * err )
 **Форма вызова [`ke_eval_real`](../seq.lm2#L3455):**
 
 ```lm2
-seq\klib\ke_eval_real(input_ke input_err)
+seq.klib\ke_eval_real(input_ke input_err)
 ```
 
 **Реализация C:** [kexpr.c:411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-411)
@@ -1763,7 +1763,7 @@ kexpr_t * ke_parse ( const char * _s , int * err )
 **Форма вызова [`ke_parse`](../seq.lm2#L2767):**
 
 ```lm2
-seq\klib\ke_parse(input__s input_err)
+seq.klib\ke_parse(input__s input_err)
 ```
 
 **Реализация C:** [kexpr.c:354](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-354)
@@ -1793,7 +1793,7 @@ void ke_print ( const kexpr_t * ke )
 **Форма вызова [`ke_print`](../seq.lm2#L3987):**
 
 ```lm2
-seq\klib\ke_print(input_ke)
+seq.klib\ke_print(input_ke)
 ```
 
 **Реализация C:** [kexpr.c:517](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-517)
@@ -1825,7 +1825,7 @@ int ke_set_default_func ( kexpr_t * ke )
 **Форма вызова [`ke_set_default_func`](../seq.lm2#L4081):**
 
 ```lm2
-seq\klib\ke_set_default_func(input_ke)
+seq.klib\ke_set_default_func(input_ke)
 ```
 
 **Реализация C:** [kexpr.c:494](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-494)
@@ -1859,7 +1859,7 @@ int ke_set_int ( kexpr_t * ke , const char * var , int64_t x )
 **Форма вызова [`ke_set_int`](../seq.lm2#L3589):**
 
 ```lm2
-seq\klib\ke_set_int(input_ke input_var input_x)
+seq.klib\ke_set_int(input_ke input_var input_x)
 ```
 
 **Реализация C:** [kexpr.c:432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-432)
@@ -1893,7 +1893,7 @@ int ke_set_real ( kexpr_t * ke , const char * var , double x )
 **Форма вызова [`ke_set_real`](../seq.lm2#L3574):**
 
 ```lm2
-seq\klib\ke_set_real(input_ke input_var input_x)
+seq.klib\ke_set_real(input_ke input_var input_x)
 ```
 
 **Реализация C:** [kexpr.c:444](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-444)
@@ -1927,7 +1927,7 @@ int ke_set_real_func1 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 **Форма вызова [`ke_set_real_func1`](../seq.lm2#L3604):**
 
 ```lm2
-seq\klib\ke_set_real_func1(input_ke input_name input_func)
+seq.klib\ke_set_real_func1(input_ke input_name input_func)
 ```
 
 **Реализация C:** [kexpr.c:472](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-472)
@@ -1959,7 +1959,7 @@ int ke_set_real_func2 ( kexpr_t * ke , const char * name , double ( * func ) ( d
 **Форма вызова [`ke_set_real_func2`](../seq.lm2#L3618):**
 
 ```lm2
-seq\klib\ke_set_real_func2(input_ke input_name input_func)
+seq.klib\ke_set_real_func2(input_ke input_name input_func)
 ```
 
 **Реализация C:** [kexpr.c:483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-483)
@@ -1993,7 +1993,7 @@ int ke_set_str ( kexpr_t * ke , const char * var , const char * x )
 **Форма вызова [`ke_set_str`](../seq.lm2#L3559):**
 
 ```lm2
-seq\klib\ke_set_str(input_ke input_var input_x)
+seq.klib\ke_set_str(input_ke input_var input_x)
 ```
 
 **Реализация C:** [kexpr.c:456](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-456)
@@ -2023,7 +2023,7 @@ void ke_unset ( kexpr_t * e )
 **Форма вызова [`ke_unset`](../seq.lm2#L4071):**
 
 ```lm2
-seq\klib\ke_unset(input_e)
+seq.klib\ke_unset(input_e)
 ```
 
 **Реализация C:** [kexpr.c:508](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkexpr.c&lang=ru#line-508)
@@ -2060,7 +2060,7 @@ static int ketopt ( ketopt_t * s , int argc , char * argv [ ] , int permute , co
 **Форма вызова [`ketopt`](../seq.lm2#L3545):**
 
 ```lm2
-seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
+seq.klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_longopts)
 ```
 
 <details>
@@ -2070,7 +2070,7 @@ seq\klib\ketopt(input_s input_argc input_argv input_permute input_ostr input_lon
 
 </details>
 
-**Реализация в заголовке:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [Адаптер LMX: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527)
+**Реализация в заголовке:** [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527)
 
 Источник: [ketopt.h:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-36) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527) · [ketopt.h:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-56) · [LMX adapter: seq.lm2:3527](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3527)
 
@@ -2097,10 +2097,10 @@ static void ketopt_permute ( char * argv [ ] , int j , int n )
 **Форма вызова [`ketopt_permute`](../seq.lm2#L2697):**
 
 ```lm2
-seq\klib\ketopt_permute(input_argv input_j input_n)
+seq.klib\ketopt_permute(input_argv input_j input_n)
 ```
 
-**Реализация в заголовке:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [Адаптер LMX: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2690)
+**Реализация в заголовке:** [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2690)
 
 Источник: [ketopt.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fketopt.h&lang=ru#line-27) · [LMX adapter: seq.lm2:2690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2690)
 
@@ -2129,7 +2129,7 @@ double kf_betai ( double a , double b , double x )
 **Форма вызова [`kf_betai`](../seq.lm2#L2576):**
 
 ```lm2
-seq\klib\kf_betai(input_a input_b input_x)
+seq.klib\kf_betai(input_a input_b input_x)
 ```
 
 **Реализация C:** [kmath.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-405)
@@ -2161,7 +2161,7 @@ double kf_erfc ( double x )
 **Пример LMX:**
 
 ```lm2
-seq\klib\kf_erfc(0.0)
+seq.klib\kf_erfc(0.0)
 ```
 
 Ожидаемый результат — `1.0`.
@@ -2169,7 +2169,7 @@ seq\klib\kf_erfc(0.0)
 **Форма вызова [`kf_erfc`](../seq.lm2#L2603):**
 
 ```lm2
-seq\klib\kf_erfc(input_x)
+seq.klib\kf_erfc(input_x)
 ```
 
 **Реализация C:** [kmath.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-287)
@@ -2200,7 +2200,7 @@ double kf_gammap ( double s , double z )
 **Форма вызова [`kf_gammap`](../seq.lm2#L2586):**
 
 ```lm2
-seq\klib\kf_gammap(input_s input_z)
+seq.klib\kf_gammap(input_s input_z)
 ```
 
 <a id="worked-capi_488079c8de741d53"></a>
@@ -2209,7 +2209,7 @@ seq\klib\kf_gammap(input_s input_z)
 Измерим отклонение результата `kf_gammap` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq\klib\kf_gammap(s z), difference := observed - reference
+double: observed := seq.klib\kf_gammap(s z), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2242,7 +2242,7 @@ double kf_gammaq ( double s , double z )
 **Форма вызова [`kf_gammaq`](../seq.lm2#L2592):**
 
 ```lm2
-seq\klib\kf_gammaq(input_s input_z)
+seq.klib\kf_gammaq(input_s input_z)
 ```
 
 **Реализация C:** [kmath.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-369)
@@ -2274,7 +2274,7 @@ double kf_lgamma ( double z )
 **Форма вызова [`kf_lgamma`](../seq.lm2#L2613):**
 
 ```lm2
-seq\klib\kf_lgamma(input_z)
+seq.klib\kf_lgamma(input_z)
 ```
 
 <a id="worked-capi_f822c21eb8a00132"></a>
@@ -2283,7 +2283,7 @@ seq\klib\kf_lgamma(input_z)
 Измерим отклонение результата `kf_lgamma` от опорного значения `reference`.
 
 ```lm2
-double: observed := seq\klib\kf_lgamma(z), difference := observed - reference
+double: observed := seq.klib\kf_lgamma(z), difference := observed - reference
 ```
 
 Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -2321,7 +2321,7 @@ void kfree ( void * km , void * ptr )
 **Форма вызова [`kfree`](../seq.lm2#L3881):**
 
 ```lm2
-seq\klib\kfree(input_km input_ptr)
+seq.klib\kfree(input_km input_ptr)
 ```
 
 **Реализация C:** [kalloc.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-80)
@@ -2353,7 +2353,7 @@ int kgetline ( kstring_t * s , kgets_func * fgets , void * fp )
 **Форма вызова [`kgetline`](../seq.lm2#L3702):**
 
 ```lm2
-seq\klib\kgetline(input_s input_fgets input_fp)
+seq.klib\kgetline(input_s input_fgets input_fp)
 ```
 
 **Реализация C:** [kstring.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-109)
@@ -2384,10 +2384,10 @@ static kh_inline khint_t kh_hash_bytes ( int len , const unsigned char * s )
 **Форма вызова [`kh_hash_bytes`](../seq.lm2#L2944):**
 
 ```lm2
-seq\klib\kh_hash_bytes(input_len input_s)
+seq.klib\kh_hash_bytes(input_len input_s)
 ```
 
-**Реализация в заголовке:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [Адаптер LMX: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
+**Реализация в заголовке:** [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
 
 Источник: [khashl.h:474](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-474) · [LMX adapter: seq.lm2:2937](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2937)
 
@@ -2414,10 +2414,10 @@ static kh_inline khint_t kh_hash_str ( kh_cstr_t s )
 **Форма вызова [`kh_hash_str`](../seq.lm2#L2664):**
 
 ```lm2
-seq\klib\kh_hash_str(input_s)
+seq.klib\kh_hash_str(input_s)
 ```
 
-**Реализация в заголовке:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [Адаптер LMX: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
+**Реализация в заголовке:** [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
 
 Источник: [khashl.h:466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-466) · [LMX adapter: seq.lm2:2659](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2659)
 
@@ -2446,10 +2446,10 @@ static kh_inline khint_t kh_hash_uint32 ( khint_t x )
 **Форма вызова [`kh_hash_uint32`](../seq.lm2#L2685):**
 
 ```lm2
-seq\klib\kh_hash_uint32(input_x)
+seq.klib\kh_hash_uint32(input_x)
 ```
 
-**Реализация в заголовке:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [Адаптер LMX: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
+**Реализация в заголовке:** [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
 
 Источник: [khashl.h:440](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-440) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679) · [khashl.h:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-448) · [LMX adapter: seq.lm2:2679](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2679)
 
@@ -2476,10 +2476,10 @@ static kh_inline khint_t kh_hash_uint64 ( khint64_t x )
 **Форма вызова [`kh_hash_uint64`](../seq.lm2#L2674):**
 
 ```lm2
-seq\klib\kh_hash_uint64(input_x)
+seq.klib\kh_hash_uint64(input_x)
 ```
 
-**Реализация в заголовке:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [Адаптер LMX: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
+**Реализация в заголовке:** [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
 
 Источник: [khashl.h:457](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkhashl.h&lang=ru#line-457) · [LMX adapter: seq.lm2:2669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2669)
 
@@ -2504,7 +2504,7 @@ void km_destroy ( void * km )
 **Форма вызова [`km_destroy`](../seq.lm2#L3889):**
 
 ```lm2
-seq\klib\km_destroy(input_km)
+seq.klib\km_destroy(input_km)
 ```
 
 **Реализация C:** [kalloc.c:50](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-50)
@@ -2532,7 +2532,7 @@ void * km_init ( void )
 **Форма вызова [`km_init`](../seq.lm2#L3822):**
 
 ```lm2
-seq\klib\km_init()
+seq.klib\km_init()
 ```
 
 **Реализация C:** [kalloc.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-48)
@@ -2563,7 +2563,7 @@ void * km_init2 ( void * km_par , size_t min_core_size )
 **Форма вызова [`km_init2`](../seq.lm2#L3252):**
 
 ```lm2
-seq\klib\km_init2(input_km_par input_min_core_size)
+seq.klib\km_init2(input_km_par input_min_core_size)
 ```
 
 **Реализация C:** [kalloc.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-38)
@@ -2592,7 +2592,7 @@ void km_stat ( const void * _km , km_stat_t * s )
 **Форма вызова [`km_stat`](../seq.lm2#L2889):**
 
 ```lm2
-seq\klib\km_stat(input__km input_s)
+seq.klib\km_stat(input__km input_s)
 ```
 
 **Реализация C:** [kalloc.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-197)
@@ -2620,7 +2620,7 @@ void km_stat_print ( const void * km )
 **Форма вызова [`km_stat_print`](../seq.lm2#L2564):**
 
 ```lm2
-seq\klib\km_stat_print(input_km)
+seq.klib\km_stat_print(input_km)
 ```
 
 **Реализация C:** [kalloc.c:218](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-218)
@@ -2651,7 +2651,7 @@ void * kmalloc ( void * km , size_t size )
 **Форма вызова [`kmalloc`](../seq.lm2#L3263):**
 
 ```lm2
-seq\klib\kmalloc(input_km input_size)
+seq.klib\kmalloc(input_km input_size)
 ```
 
 **Реализация C:** [kalloc.c:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-128)
@@ -2685,7 +2685,7 @@ void * kmemmem ( const void * _str , int n , const void * _pat , int m , int * *
 **Форма вызова [`kmemmem`](../seq.lm2#L2864):**
 
 ```lm2
-seq\klib\kmemmem(input__str input_n input__pat input_m input__prep)
+seq.klib\kmemmem(input__str input_n input__pat input_m input__prep)
 ```
 
 **Реализация C:** [kstring.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-176)
@@ -2722,7 +2722,7 @@ double kmin_brent ( kmin1_f func , double a , double b , void * data , double to
 **Форма вызова [`kmin_brent`](../seq.lm2#L3077):**
 
 ```lm2
-seq\klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
+seq.klib\kmin_brent(input_func input_a input_b input_data input_tol input_xmin)
 ```
 
 **Реализация C:** [kmath.c:88](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-88)
@@ -2758,7 +2758,7 @@ double kmin_hj ( kmin_f func , int n , double * x , void * data , double r , dou
 **Форма вызова [`kmin_hj`](../seq.lm2#L3098):**
 
 ```lm2
-seq\klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
+seq.klib\kmin_hj(input_func input_n input_x input_data input_r input_eps input_max_calls)
 ```
 
 **Реализация C:** [kmath.c:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmath.c&lang=ru#line-46)
@@ -2788,7 +2788,7 @@ void * kmp_alloc ( void * mp )
 **Форма вызова [`kmp_alloc`](../seq.lm2#L3898):**
 
 ```lm2
-seq\klib\kmp_alloc(input_mp)
+seq.klib\kmp_alloc(input_mp)
 ```
 
 **Реализация C:** [kmempool.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-51)
@@ -2816,7 +2816,7 @@ void kmp_destroy ( void * mp )
 **Форма вызова [`kmp_destroy`](../seq.lm2#L3915):**
 
 ```lm2
-seq\klib\kmp_destroy(input_mp)
+seq.klib\kmp_destroy(input_mp)
 ```
 
 **Реализация C:** [kmempool.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-42)
@@ -2845,7 +2845,7 @@ void kmp_free ( void * mp , void * p )
 **Форма вызова [`kmp_free`](../seq.lm2#L3907):**
 
 ```lm2
-seq\klib\kmp_free(input_mp input_p)
+seq.klib\kmp_free(input_mp input_p)
 ```
 
 **Реализация C:** [kmempool.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-65)
@@ -2875,7 +2875,7 @@ void * kmp_init ( unsigned sz )
 **Форма вызова [`kmp_init`](../seq.lm2#L4194):**
 
 ```lm2
-seq\klib\kmp_init(input_sz)
+seq.klib\kmp_init(input_sz)
 ```
 
 **Реализация C:** [kmempool.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkmempool.c&lang=ru#line-37)
@@ -2905,7 +2905,7 @@ void kn_format ( const knhx1_t * node , int root , kstring_t * s )
 **Форма вызова [`kn_format`](../seq.lm2#L3498):**
 
 ```lm2
-seq\klib\kn_format(input_node input_root input_s)
+seq.klib\kn_format(input_node input_root input_s)
 ```
 
 **Реализация C:** [knhx.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-145)
@@ -2937,7 +2937,7 @@ knhx1_t * kn_parse ( const char * nhx , int * _n , int * _error )
 **Форма вызова [`kn_parse`](../seq.lm2#L2791):**
 
 ```lm2
-seq\klib\kn_parse(input_nhx input__n input__error)
+seq.klib\kn_parse(input_nhx input__n input__error)
 ```
 
 **Реализация C:** [knhx.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-44)
@@ -2967,7 +2967,7 @@ int knet_close ( knetFile * fp )
 **Форма вызова [`knet_close`](../seq.lm2#L4100):**
 
 ```lm2
-seq\klib\knet_close(input_fp)
+seq.klib\knet_close(input_fp)
 ```
 
 **Реализация C:** [knetfile.c:572](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-572)
@@ -3000,7 +3000,7 @@ knetFile * knet_dopen ( int fd , const char * mode )
 **Форма вызова [`knet_dopen`](../seq.lm2#L2916):**
 
 ```lm2
-seq\klib\knet_dopen(input_fd input_mode)
+seq.klib\knet_dopen(input_fd input_mode)
 ```
 
 **Реализация C:** [knetfile.c:495](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-495)
@@ -3033,7 +3033,7 @@ knetFile * knet_open ( const char * fn , const char * mode )
 **Форма вызова [`knet_open`](../seq.lm2#L2502):**
 
 ```lm2
-seq\klib\knet_open(input_fn input_mode)
+seq.klib\knet_open(input_fn input_mode)
 ```
 
 **Реализация C:** [knetfile.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-451)
@@ -3067,7 +3067,7 @@ off_t knet_read ( knetFile * fp , void * buf , off_t len )
 **Форма вызова [`knet_read`](../seq.lm2#L3648):**
 
 ```lm2
-seq\klib\knet_read(input_fp input_buf input_len)
+seq.klib\knet_read(input_fp input_buf input_len)
 ```
 
 **Реализация C:** [knetfile.c:503](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-503)
@@ -3101,7 +3101,7 @@ off_t knet_seek ( knetFile * fp , int64_t off , int whence )
 **Форма вызова [`knet_seek`](../seq.lm2#L3633):**
 
 ```lm2
-seq\klib\knet_seek(input_fp input_off input_whence)
+seq.klib\knet_seek(input_fp input_off input_whence)
 ```
 
 **Реализация C:** [knetfile.c:531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknetfile.c&lang=ru#line-531)
@@ -3178,7 +3178,7 @@ void * kopen ( const char * filename , int * fd )
 **Форма вызова [`kopen`](../seq.lm2#L2778):**
 
 ```lm2
-seq\klib\kopen(input_filename input_fd)
+seq.klib\kopen(input_filename input_fd)
 ```
 
 **Реализация C:** [kopen.c:236](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkopen.c&lang=ru#line-236)
@@ -3209,12 +3209,12 @@ static inline int kputc ( int c , kstring_t * s )
 **Форма вызова [`kputc`](../seq.lm2#L3045):**
 
 ```lm2
-seq\klib\kputc(input_c input_s)
+seq.klib\kputc(input_c input_s)
 ```
 
 **Реализация C:** [knhx.c:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-110)
 
-**Реализация в заголовке:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [Адаптер LMX: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
 Источник: [kstring.h:154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-154) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
@@ -3242,10 +3242,10 @@ static inline int kputc_ ( int c , kstring_t * s )
 **Форма вызова [`kputc_`](../seq.lm2#L3051):**
 
 ```lm2
-seq\klib\kputc_(input_c input_s)
+seq.klib\kputc_(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [Адаптер LMX: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
 Источник: [kstring.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-170) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
@@ -3273,10 +3273,10 @@ static inline int kputl ( long c , kstring_t * s )
 **Форма вызова [`kputl`](../seq.lm2#L3110):**
 
 ```lm2
-seq\klib\kputl(input_c input_s)
+seq.klib\kputl(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [Адаптер LMX: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3103)
+**Реализация в заголовке:** [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3103)
 
 Источник: [kstring.h:244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-244) · [LMX adapter: seq.lm2:3103](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3103)
 
@@ -3304,10 +3304,10 @@ static inline int kputs ( const char * p , kstring_t * s )
 **Форма вызова [`kputs`](../seq.lm2#L2803):**
 
 ```lm2
-seq\klib\kputs(input_p input_s)
+seq.klib\kputs(input_p input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [Адаптер LMX: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2796)
+**Реализация в заголовке:** [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2796)
 
 Источник: [kstring.h:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-149) · [LMX adapter: seq.lm2:2796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2796)
 
@@ -3325,14 +3325,14 @@ include: "../bindings/standard.lm2"
 KlibString:
     return: int
     run:
-        text :seq\klib\kstring_t
+        text :seq.klib\kstring_t
         text\l := 0
         text\m := 0
         text\s := 0
-        Standard\assert(seq\kputs("sensor-", @text) >= 0)
-        Standard\assert(seq\kputw(42, @text) >= 0)
-        Standard\assert(seq\ks_len(@text) = 9 && Standard\strcmp(seq\ks_str(@text), "sensor-42") = 0)
-        owned :@char seq\ks_release(@text)
+        Standard\assert(seq.kputs("sensor-", @text) >= 0)
+        Standard\assert(seq.kputw(42, @text) >= 0)
+        Standard\assert(seq.ks_len(@text) = 9 && Standard\strcmp(seq.ks_str(@text), "sensor-42") = 0)
+        owned :@char seq.ks_release(@text)
         Standard\assert(owned != 0 && text\s = 0 && text\l = 0)
         Standard\puts(owned)
         Standard\free(owned)
@@ -3366,12 +3366,12 @@ static inline int kputsn ( const char * p , int l , kstring_t * s )
 **Форма вызова [`kputsn`](../seq.lm2#L2754):**
 
 ```lm2
-seq\klib\kputsn(input_p input_l input_s)
+seq.klib\kputsn(input_p input_l input_s)
 ```
 
 **Реализация C — варианты исходников:** [knhx.c:98](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fknhx.c&lang=ru#line-98) · [kurl.c:469](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-469)
 
-**Реализация в заголовке:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [Адаптер LMX: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2745)
+**Реализация в заголовке:** [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2745)
 
 Источник: [kstring.h:132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-132) · [LMX adapter: seq.lm2:2745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2745)
 
@@ -3400,10 +3400,10 @@ static inline int kputsn_ ( const void * p , int l , kstring_t * s )
 **Форма вызова [`kputsn_`](../seq.lm2#L2878):**
 
 ```lm2
-seq\klib\kputsn_(input_p input_l input_s)
+seq.klib\kputsn_(input_p input_l input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [Адаптер LMX: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2869)
+**Реализация в заголовке:** [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2869)
 
 Источник: [kstring.h:185](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-185) · [LMX adapter: seq.lm2:2869](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2869)
 
@@ -3431,10 +3431,10 @@ static inline int kputuw ( unsigned c , kstring_t * s )
 **Форма вызова [`kputuw`](../seq.lm2#L3805):**
 
 ```lm2
-seq\klib\kputuw(input_c input_s)
+seq.klib\kputuw(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [Адаптер LMX: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3798)
+**Реализация в заголовке:** [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3798)
 
 Источник: [kstring.h:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-223) · [LMX adapter: seq.lm2:3798](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3798)
 
@@ -3462,10 +3462,10 @@ static inline int kputw ( int c , kstring_t * s )
 **Форма вызова [`kputw`](../seq.lm2#L3057):**
 
 ```lm2
-seq\klib\kputw(input_c input_s)
+seq.klib\kputw(input_c input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [Адаптер LMX: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
+**Реализация в заголовке:** [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
 Источник: [kstring.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-201) · [LMX adapter: seq.lm2:3038](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3038)
 
@@ -3492,10 +3492,10 @@ static inline double kr_drand_r ( krng_t * r )
 **Форма вызова [`kr_drand_r`](../seq.lm2#L4110):**
 
 ```lm2
-seq\klib\kr_drand_r(input_r)
+seq.klib\kr_drand_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [Адаптер LMX: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
+**Реализация в заголовке:** [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
 
 Источник: [krng.h:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-47) · [LMX adapter: seq.lm2:4105](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4105)
 
@@ -3520,10 +3520,10 @@ static inline void kr_jump_r ( krng_t * r )
 **Форма вызова [`kr_jump_r`](../seq.lm2#L4127):**
 
 ```lm2
-seq\klib\kr_jump_r(input_r)
+seq.klib\kr_jump_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [Адаптер LMX: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4123)
+**Реализация в заголовке:** [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4123)
 
 Источник: [krng.h:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-27) · [LMX adapter: seq.lm2:4123](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4123)
 
@@ -3550,10 +3550,10 @@ static inline uint64_t kr_rand_r ( krng_t * r )
 **Форма вызова [`kr_rand_r`](../seq.lm2#L4119):**
 
 ```lm2
-seq\klib\kr_rand_r(input_r)
+seq.klib\kr_rand_r(input_r)
 ```
 
-**Реализация в заголовке:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [Адаптер LMX: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
+**Реализация в заголовке:** [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
 
 Источник: [krng.h:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-16) · [LMX adapter: seq.lm2:4114](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4114)
 
@@ -3580,10 +3580,10 @@ static inline uint64_t kr_splitmix64 ( uint64_t x )
 **Форма вызова [`kr_splitmix64`](../seq.lm2#L4204):**
 
 ```lm2
-seq\klib\kr_splitmix64(input_x)
+seq.klib\kr_splitmix64(input_x)
 ```
 
-**Реализация в заголовке:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [Адаптер LMX: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4199)
+**Реализация в заголовке:** [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4199)
 
 Источник: [krng.h:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-8) · [LMX adapter: seq.lm2:4199](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4199)
 
@@ -3609,10 +3609,10 @@ static inline void kr_srand_r ( krng_t * r , uint64_t seed )
 **Форма вызова [`kr_srand_r`](../seq.lm2#L3659):**
 
 ```lm2
-seq\klib\kr_srand_r(input_r input_seed)
+seq.klib\kr_srand_r(input_r input_seed)
 ```
 
-**Реализация в заголовке:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [Адаптер LMX: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
+**Реализация в заголовке:** [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
 
 Источник: [krng.h:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkrng.h&lang=ru#line-41) · [LMX adapter: seq.lm2:3653](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3653)
 
@@ -3641,7 +3641,7 @@ void * krealloc ( void * km , void * ptr , size_t size )
 **Форма вызова [`krealloc`](../seq.lm2#L3240):**
 
 ```lm2
-seq\klib\krealloc(input_km input_ptr input_size)
+seq.klib\krealloc(input_km input_ptr input_size)
 ```
 
 **Реализация C:** [kalloc.c:168](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-168)
@@ -3673,7 +3673,7 @@ void * krelocate ( void * km , void * ap , size_t n_bytes )
 **Форма вызова [`krelocate`](../seq.lm2#L3228):**
 
 ```lm2
-seq\klib\krelocate(input_km input_ap input_n_bytes)
+seq.klib\krelocate(input_km input_ap input_n_bytes)
 ```
 
 **Реализация C:** [kalloc.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkalloc.c&lang=ru#line-187)
@@ -3703,10 +3703,10 @@ static inline size_t ks_len ( kstring_t * s )
 **Форма вызова [`ks_len`](../seq.lm2#L4163):**
 
 ```lm2
-seq\klib\ks_len(input_s)
+seq.klib\ks_len(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [Адаптер LMX: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4158)
+**Реализация в заголовке:** [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4158)
 
 Источник: [kstring.h:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-115) · [LMX adapter: seq.lm2:4158](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4158)
 
@@ -3735,10 +3735,10 @@ static inline char * ks_release ( kstring_t * s )
 **Форма вызова [`ks_release`](../seq.lm2#L4149):**
 
 ```lm2
-seq\klib\ks_release(input_s)
+seq.klib\ks_release(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [Адаптер LMX: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+**Реализация в заголовке:** [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
 
 Источник: [kstring.h:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-120) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141) · [kstring.h:124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-124) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
 
@@ -3766,7 +3766,7 @@ static inline int ks_resize ( kstring_t * s , size_t size )
 **Форма вызова [`ks_resize`](../seq.lm2#L3714):**
 
 ```lm2
-seq\klib\ks_resize(input_s input_size)
+seq.klib\ks_resize(input_s input_size)
 ```
 
 <a id="worked-capi_98f45ffff194b0e9"></a>
@@ -3775,12 +3775,12 @@ seq\klib\ks_resize(input_s input_size)
 Сверим ответ `ks_resize` с контрольным значением `expected` того же типа.
 
 ```lm2
-int: observed := seq\klib\ks_resize(s size), matches := observed = expected
+int: observed := seq.klib\ks_resize(s size), matches := observed = expected
 ```
 
 Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
 
-**Реализация в заголовке:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [Адаптер LMX: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3707)
+**Реализация в заголовке:** [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3707)
 
 Источник: [kstring.h:96](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-96) · [LMX adapter: seq.lm2:3707](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3707)
 
@@ -3807,10 +3807,10 @@ static inline char * ks_str ( kstring_t * s )
 **Форма вызова [`ks_str`](../seq.lm2#L4154):**
 
 ```lm2
-seq\klib\ks_str(input_s)
+seq.klib\ks_str(input_s)
 ```
 
-**Реализация в заголовке:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [Адаптер LMX: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
+**Реализация в заголовке:** [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
 
 Источник: [kstring.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-110) · [LMX adapter: seq.lm2:4141](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-4141)
 
@@ -3839,7 +3839,7 @@ int ksa_bwt ( unsigned char * text , int n , int k )
 **Форма вызова [`ksa_bwt`](../seq.lm2#L3781):**
 
 ```lm2
-seq\klib\ksa_bwt(input_text input_n input_k)
+seq.klib\ksa_bwt(input_text input_n input_k)
 ```
 
 **Реализация C:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-231)
@@ -3871,7 +3871,7 @@ int ksa_bwt64 ( unsigned char * text , int64_t n , int k )
 **Форма вызова [`ksa_bwt64`](../seq.lm2#L3768):**
 
 ```lm2
-seq\klib\ksa_bwt64(input_text input_n input_k)
+seq.klib\ksa_bwt64(input_text input_n input_k)
 ```
 
 **Реализация C:** [ksa.c:231 (SAIS_BWT)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-231)
@@ -3904,7 +3904,7 @@ int ksa_sa ( const unsigned char * text , int * suffix_array , int n , int k )
 **Форма вызова [`ksa_sa`](../seq.lm2#L2846):**
 
 ```lm2
-seq\klib\ksa_sa(input_text input_suffix_array input_n input_k)
+seq.klib\ksa_sa(input_text input_suffix_array input_n input_k)
 ```
 
 **Реализация C:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-224)
@@ -3937,7 +3937,7 @@ int ksa_sa64 ( const unsigned char * text , int64_t * suffix_array , int64_t n ,
 **Форма вызова [`ksa_sa64`](../seq.lm2#L2831):**
 
 ```lm2
-seq\klib\ksa_sa64(input_text input_suffix_array input_n input_k)
+seq.klib\ksa_sa64(input_text input_suffix_array input_n input_k)
 ```
 
 **Реализация C:** [ksa.c:224 (SAIS_MAIN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fksa.c&lang=ru#line-224)
@@ -3968,10 +3968,10 @@ static inline const kson_node_t * kson_by_index ( const kson_node_t * p , long i
 **Форма вызова [`kson_by_index`](../seq.lm2#L3522):**
 
 ```lm2
-seq\klib\kson_by_index(input_p input_i)
+seq.klib\kson_by_index(input_p input_i)
 ```
 
-**Реализация в заголовке:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [Адаптер LMX: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
+**Реализация в заголовке:** [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
 
 Источник: [kson.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-58) · [LMX adapter: seq.lm2:3515](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3515)
 
@@ -3999,10 +3999,10 @@ static inline const kson_node_t * kson_by_key ( const kson_node_t * p , const ch
 **Форма вызова [`kson_by_key`](../seq.lm2#L3510):**
 
 ```lm2
-seq\klib\kson_by_key(input_p input_key)
+seq.klib\kson_by_key(input_p input_key)
 ```
 
-**Реализация в заголовке:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [Адаптер LMX: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
+**Реализация в заголовке:** [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
 
 Источник: [kson.h:46](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.h&lang=ru#line-46) · [LMX adapter: seq.lm2:3503](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3503)
 
@@ -4057,7 +4057,7 @@ void kson_destroy ( kson_t * kson )
 **Форма вызова [`kson_destroy`](../seq.lm2#L4136):**
 
 ```lm2
-seq\klib\kson_destroy(input_kson)
+seq.klib\kson_destroy(input_kson)
 ```
 
 **Реализация C:** [kson.c:111](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-111)
@@ -4085,7 +4085,7 @@ void kson_format ( const kson_node_t * root )
 **Форма вызова [`kson_format`](../seq.lm2#L3996):**
 
 ```lm2
-seq\klib\kson_format(input_root)
+seq.klib\kson_format(input_root)
 ```
 
 **Реализация C:** [kson.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkson.c&lang=ru#line-186)
@@ -4115,7 +4115,7 @@ kson_t * kson_parse ( const char * json )
 **Форма вызова [`kson_parse`](../seq.lm2#L2522):**
 
 ```lm2
-seq\klib\kson_parse(input_json)
+seq.klib\kson_parse(input_json)
 ```
 
 <a id="worked-capi_0425f146f2569bbb"></a>
@@ -4124,7 +4124,7 @@ seq\klib\kson_parse(input_json)
 Сохраним адрес, возвращённый `kson_parse`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@seq\klib\kson_t seq\klib\kson_parse(json)
+address :@seq.klib\kson_t seq.klib\kson_parse(json)
 hasAddress :int (address != 0)
 ```
 
@@ -4161,10 +4161,10 @@ static inline int * ksplit ( kstring_t * s , int delimiter , int * n )
 **Форма вызова [`ksplit`](../seq.lm2#L3688):**
 
 ```lm2
-seq\klib\ksplit(input_s input_delimiter input_n)
+seq.klib\ksplit(input_s input_delimiter input_n)
 ```
 
-**Реализация в заголовке:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [Адаптер LMX: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678)
+**Реализация в заголовке:** [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678)
 
 Источник: [kstring.h:266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-266) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678) · [kstring.h:270](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.h&lang=ru#line-270) · [LMX adapter: seq.lm2:3678](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-3678)
 
@@ -4196,7 +4196,7 @@ int ksplit_core ( char * s , int delimiter , int * _max , int * * _offsets )
 **Форма вызова [`ksplit_core`](../seq.lm2#L3308):**
 
 ```lm2
-seq\klib\ksplit_core(input_s input_delimiter input__max input__offsets)
+seq.klib\ksplit_core(input_s input_delimiter input__max input__offsets)
 ```
 
 **Реализация C:** [kstring.c:65](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-65)
@@ -4259,7 +4259,7 @@ char * kstrnstr ( const char * str , const char * pat , int n , int * * _prep )
 **Форма вызова [`kstrnstr`](../seq.lm2#L2712):**
 
 ```lm2
-seq\klib\kstrnstr(input_str input_pat input_n input__prep)
+seq.klib\kstrnstr(input_str input_pat input_n input__prep)
 ```
 
 **Реализация C:** [kstring.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-202)
@@ -4291,7 +4291,7 @@ char * kstrstr ( const char * str , const char * pat , int * * _prep )
 **Форма вызова [`kstrstr`](../seq.lm2#L2740):**
 
 ```lm2
-seq\klib\kstrstr(input_str input_pat input__prep)
+seq.klib\kstrstr(input_str input_pat input__prep)
 ```
 
 **Реализация C:** [kstring.c:197](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-197)
@@ -4325,7 +4325,7 @@ char * kstrtok ( const char * str , const char * sep , ks_tokaux_t * aux )
 **Форма вызова [`kstrtok`](../seq.lm2#L2727):**
 
 ```lm2
-seq\klib\kstrtok(input_str input_sep input_aux)
+seq.klib\kstrtok(input_str input_sep input_aux)
 ```
 
 **Реализация C:** [kstring.c:37](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-37)
@@ -4356,7 +4356,7 @@ void kt_for ( int n_threads , void ( * func ) ( void * , long , int ) , void * d
 **Форма вызова [`kt_for`](../seq.lm2#L2960):**
 
 ```lm2
-seq\klib\kt_for(input_n_threads input_func input_data input_n)
+seq.klib\kt_for(input_n_threads input_func input_data input_n)
 ```
 
 **Реализация C:** [kthread.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-48)
@@ -4387,7 +4387,7 @@ void kt_forpool ( void * _fp , void ( * func ) ( void * , long , int ) , void * 
 **Форма вызова [`kt_forpool`](../seq.lm2#L3215):**
 
 ```lm2
-seq\klib\kt_forpool(input__fp input_func input_data input_n)
+seq.klib\kt_forpool(input__fp input_func input_data input_n)
 ```
 
 **Реализация C:** [kthread.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-158)
@@ -4415,7 +4415,7 @@ void kt_forpool_destroy ( void * _fp )
 **Форма вызова [`kt_forpool_destroy`](../seq.lm2#L3838):**
 
 ```lm2
-seq\klib\kt_forpool_destroy(input__fp)
+seq.klib\kt_forpool_destroy(input__fp)
 ```
 
 **Реализация C:** [kthread.c:145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-145)
@@ -4445,7 +4445,7 @@ void * kt_forpool_init ( int n_threads )
 **Форма вызова [`kt_forpool_init`](../seq.lm2#L2654):**
 
 ```lm2
-seq\klib\kt_forpool_init(input_n_threads)
+seq.klib\kt_forpool_init(input_n_threads)
 ```
 
 **Реализация C:** [kthread.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-126)
@@ -4476,7 +4476,7 @@ void kt_pipeline ( int n_threads , void * ( * func ) ( void * , int , void * ) ,
 **Форма вызова [`kt_pipeline`](../seq.lm2#L2976):**
 
 ```lm2
-seq\klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
+seq.klib\kt_pipeline(input_n_threads input_func input_shared_data input_n_steps)
 ```
 
 **Реализация C:** [kthread.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkthread.c&lang=ru#line-228)
@@ -4507,7 +4507,7 @@ int kurl_buflen ( kurl_t * ku , int len )
 **Форма вызова [`kurl_buflen`](../seq.lm2#L3726):**
 
 ```lm2
-seq\klib\kurl_buflen(input_ku input_len)
+seq.klib\kurl_buflen(input_ku input_len)
 ```
 
 **Реализация C:** [kurl.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-209)
@@ -4537,7 +4537,7 @@ int kurl_close ( kurl_t * ku )
 **Форма вызова [`kurl_close`](../seq.lm2#L4173):**
 
 ```lm2
-seq\klib\kurl_close(input_ku)
+seq.klib\kurl_close(input_ku)
 ```
 
 **Реализация C:** [kurl.c:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-127)
@@ -4563,7 +4563,7 @@ void kurl_destroy ( void )
 **Форма вызова [`kurl_destroy`](../seq.lm2#L3829):**
 
 ```lm2
-seq\klib\kurl_destroy()
+seq.klib\kurl_destroy()
 ```
 
 **Реализация C:** [kurl.c:48](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-48)
@@ -4593,7 +4593,7 @@ kurl_t * kurl_dopen ( int fd )
 **Форма вызова [`kurl_dopen`](../seq.lm2#L2623):**
 
 ```lm2
-seq\klib\kurl_dopen(input_fd)
+seq.klib\kurl_dopen(input_fd)
 ```
 
 **Реализация C:** [kurl.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-195)
@@ -4623,7 +4623,7 @@ int kurl_eof ( const kurl_t * ku )
 **Форма вызова [`kurl_eof`](../seq.lm2#L4006):**
 
 ```lm2
-seq\klib\kurl_eof(input_ku)
+seq.klib\kurl_eof(input_ku)
 ```
 
 **Реализация C:** [kurl.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-281)
@@ -4653,7 +4653,7 @@ int kurl_error ( const kurl_t * ku )
 **Форма вызова [`kurl_error`](../seq.lm2#L4011):**
 
 ```lm2
-seq\klib\kurl_error(input_ku)
+seq.klib\kurl_error(input_ku)
 ```
 
 **Реализация C:** [kurl.c:293](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-293)
@@ -4683,7 +4683,7 @@ int kurl_fileno ( const kurl_t * ku )
 **Форма вызова [`kurl_fileno`](../seq.lm2#L4016):**
 
 ```lm2
-seq\klib\kurl_fileno(input_ku)
+seq.klib\kurl_fileno(input_ku)
 ```
 
 **Реализация C:** [kurl.c:287](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-287)
@@ -4711,7 +4711,7 @@ int kurl_init ( void )
 **Форма вызова [`kurl_init`](../seq.lm2#L3814):**
 
 ```lm2
-seq\klib\kurl_init()
+seq.klib\kurl_init()
 ```
 
 **Реализация C:** [kurl.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-43)
@@ -4742,7 +4742,7 @@ kurl_t * kurl_open ( const char * url , kurl_opt_t * opt )
 **Форма вызова [`kurl_open`](../seq.lm2#L2815):**
 
 ```lm2
-seq\klib\kurl_open(input_url input_opt)
+seq.klib\kurl_open(input_url input_opt)
 ```
 
 **Реализация C:** [kurl.c:141](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-141)
@@ -4774,7 +4774,7 @@ ssize_t kurl_read ( kurl_t * ku , void * buf , size_t nbytes )
 **Форма вызова [`kurl_read`](../seq.lm2#L3754):**
 
 ```lm2
-seq\klib\kurl_read(input_ku input_buf input_nbytes)
+seq.klib\kurl_read(input_ku input_buf input_nbytes)
 ```
 
 **Реализация C:** [kurl.c:219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-219)
@@ -4806,7 +4806,7 @@ off_t kurl_seek ( kurl_t * ku , off_t offset , int whence )
 **Форма вызова [`kurl_seek`](../seq.lm2#L3740):**
 
 ```lm2
-seq\klib\kurl_seek(input_ku input_offset input_whence)
+seq.klib\kurl_seek(input_ku input_offset input_whence)
 ```
 
 **Реализация C:** [kurl.c:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-241)
@@ -4836,7 +4836,7 @@ off_t kurl_tell ( const kurl_t * ku )
 **Форма вызова [`kurl_tell`](../seq.lm2#L4025):**
 
 ```lm2
-seq\klib\kurl_tell(input_ku)
+seq.klib\kurl_tell(input_ku)
 ```
 
 **Реализация C:** [kurl.c:275](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkurl.c&lang=ru#line-275)
@@ -4868,7 +4868,7 @@ int kvsprintf ( kstring_t * s , const char * fmt , va_list ap ) KS_ATTR_PRINTF (
 **Форма вызова [`kvsprintf`](../seq.lm2#L3673):**
 
 ```lm2
-seq\klib\kvsprintf(input_s input_fmt input_ap)
+seq.klib\kvsprintf(input_s input_fmt input_ap)
 ```
 
 **Реализация C:** [kstring.c:8](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Fkstring.c&lang=ru#line-8)
@@ -4900,10 +4900,10 @@ static char * lmx_klib_strdup ( const char * s )
 **Форма вызова [`lmx_klib_strdup`](../seq.lm2#L2544):**
 
 ```lm2
-seq\klib\lmx_klib_strdup(input_s)
+seq.klib\lmx_klib_strdup(input_s)
 ```
 
-**Реализация в заголовке:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [Адаптер LMX: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537)
+**Реализация в заголовке:** [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537)
 
 Источник: [c99_strdup.h:1](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-1) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537) · [c99_strdup.h:7](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fklib%2Flmx%2Fc99_strdup.h&lang=ru#line-7) · [LMX adapter: seq.lm2:2537](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fseq.lm2&lang=ru#line-2537)
 

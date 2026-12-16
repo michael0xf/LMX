@@ -36,8 +36,8 @@ C99Help_graphics_msf_gif:
     ---
     Fixture:
         entry :[]char "capi_a98b7ab22c3a203c"
-        adapter :[]char "image\\msf_gif_begin"
-        call :[]char "image\\msf_gif_begin"
+        adapter :[]char "image.msf_gif_begin"
+        call :[]char "image.msf_gif_begin"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "handle"
@@ -52,17 +52,17 @@ C99Help_graphics_msf_gif:
             valueNotation :[]char "16"
     ---
     Contracts:
-        ObserveHeaderBytes :: (input0 :@image\msf_gif\MsfGifState; int: input1 input2 nativeResult; return: []uint8_t)
-        ObserveHeaderWidth :: (input0 :@image\msf_gif\MsfGifState; int: input1 input2 nativeResult; return: int)
-        ObserveHeaderHeight :: (input0 :@image\msf_gif\MsfGifState; int: input1 input2 nativeResult; return: int)
+        ObserveHeaderBytes :: (input0 :@image.msf_gif\MsfGifState; int: input1 input2 nativeResult; return: []uint8_t)
+        ObserveHeaderWidth :: (input0 :@image.msf_gif\MsfGifState; int: input1 input2 nativeResult; return: int)
+        ObserveHeaderHeight :: (input0 :@image.msf_gif\MsfGifState; int: input1 input2 nativeResult; return: int)
     ---
     Examples:
         usage:
-            handle :@image\msf_gif\MsfGifState
+            handle :@image.msf_gif\MsfGifState
             int: width height
             return: int
             run:
-                return: image\msf_gif_begin(handle width height)
+                return: image.msf_gif_begin(handle width height)
     ---
     Tests:
         file :[]char "graphics_msf_gif.help.lm2"
@@ -87,7 +87,7 @@ C99Help_graphics_msf_gif:
             resultType :[]char "int"
             expected :[]char "16"
         behavior:
-            handle :@image\msf_gif\MsfGifState
+            handle :@image.msf_gif\MsfGifState
             int: width height
             observeHeaderBytes :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes
             observeHeaderWidth :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth
@@ -98,7 +98,7 @@ C99Help_graphics_msf_gif:
                 savedHeaderBytes :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderBytes observeHeaderBytes
                 savedHeaderWidth :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderWidth observeHeaderWidth
                 savedHeaderHeight :@C99Help_graphics_msf_gif\Contracts\ObserveHeaderHeight observeHeaderHeight
-                input00_00 :@image\msf_gif\MsfGifState handle
+                input00_00 :@image.msf_gif\MsfGifState handle
                 int:
                     input00_01 := width
                     input00_02 := height

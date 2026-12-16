@@ -1,5 +1,5 @@
 /** Display ranges only: no DOM, generated HTML, name lookup or source execution. */
-import { scanHighlight } from "./lexer.mjs";
+import { scanHighlight } from "./lexer.mjs?v=55";
 
 /** Recognize only the language tags and source extensions used by this reader. */
 export function isLmxLanguage(language) {

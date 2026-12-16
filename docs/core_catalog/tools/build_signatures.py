@@ -21,8 +21,11 @@ import build_adapter_drafts as adapters
 from check_lmx_sources import check as check_source
 import signature_callbacks as callbacks
 import lmx_declarations as declaration_syntax
+import package_notation
+from package_notation import package_path
 
 GENERATOR_PATHS = (Path(__file__).resolve(), Path(callbacks.__file__).resolve(),
+                   Path(package_notation.__file__).resolve(),
                    Path(declaration_syntax.__file__).resolve(),
                    Path(adapters.__file__).resolve(), Path(catalog.__file__).resolve(),
                    Path(adapters.census.__file__).resolve(),
@@ -322,13 +325,13 @@ def render_component(component, plans, project, binding_entries=None):
         binding = binding_entries.get(eid)
         if binding is not None:
             parent = binding["data_path"]
-            groups["Facades"][label] = parent
+            groups["Facades"][label] = package_path(parent)
             facade = root + "\\Facades\\" + label
             counts["facade_signatures"] += 1
             counts["direct_native_signatures"] += 1
         blocker = native_blocker(entry)
         if binding is not None or not blocker:
-            groups["Native"][label] = binding["data_path"] if binding is not None else shapes.add(plan)
+            groups["Native"][label] = package_path(binding["data_path"]) if binding is not None else shapes.add(plan)
             native = root + "\\Native\\" + label
             native_paths[eid] = native
             counts["native_contracts"] += 1
@@ -470,6 +473,65 @@ def render_component(component, plans, project, binding_entries=None):
             "entries": rows, "slots": slots}
 
 
+def signature_package_projection(text, data_paths):
+    """Project only a named signature's exact indexed external DATA path."""
+    known = {path: package_path(path) for path in data_paths}
+    count = 0
+
+    def replace(match):
+        nonlocal count
+        wanted = known.get(match[2], match[2])
+        count += wanted != match[2]
+        return match[1] + wanted
+
+    return re.sub(r"(?m)^(        [A-Za-z_]\w* :: )([^\r\n]+)$", replace, text), count
+
+
+def refresh_package_notation(root, *, verify=False):
+    """Refresh package spellings without regenerating callback bodies/evidence."""
+    root = root.resolve()
+    index_path = root / "bindings/index.json.gz"
+    index_hash = digest(index_path.read_bytes())
+    bindings = adapters.binding_index(root)
+    data_paths = {row["data_path"] for row in bindings["entries"].values()}
+    files, substitutions, pending, errors = {}, 0, {}, []
+    sources = sorted((root / "signatures/components").glob("*.lmx"))
+    if not sources:
+        raise ValueError("No retained named-signature components to project")
+    for path in sources:
+        before = path.read_bytes()
+        text, count = signature_package_projection(before.decode("utf-8"), data_paths)
+        after = text.encode("utf-8")
+        if before != after:
+            pending[path] = (before, after)
+            files[path.relative_to(root).as_posix()] = {
+                "before_sha256": digest(before), "after_sha256": digest(after),
+                "substitutions": count,
+            }
+            substitutions += count
+    if digest(index_path.read_bytes()) != index_hash:
+        raise ValueError("Binding index changed during package projection")
+    for path, (before, _) in pending.items():
+        if path.read_bytes() != before:
+            raise ValueError("Signature source changed during package projection: " + str(path))
+    if verify and pending:
+        errors.append("Named-signature package spellings need refresh")
+    elif not verify:
+        for path, (_, after) in pending.items():
+            path.write_bytes(after)
+    return {"format": "lmx.signature-package-notation.v1",
+            "mode": "PACKAGE_NOTATION_CHECK" if verify else "PACKAGE_NOTATION_PROJECTION",
+            "status": "FAIL" if errors else "PACKAGE_NOTATION_CHECKED",
+            "counts": {"inspected_files": len(sources), "changed_files": len(files),
+                       "substitutions": substitutions},
+            "inputs": {"bindings/index.json.gz": index_hash,
+                       "tools/build_signatures.py": digest(Path(__file__).read_bytes()),
+                       "tools/package_notation.py": digest(Path(package_notation.__file__).read_bytes())},
+            "files": files, "errors": errors,
+            "scope": "Only exact indexed DATA references after :: changed; callback bodies, source evidence and physical binding coordinates are retained.",
+            "parser": "NOT_RUN", "translator": "NOT_RUN", "runtime": "NOT_RUN"}
+
+
 def generate(root, project, output=None, verify=False):
     root, project = root.resolve(), project.resolve()
     destination = (output or root).resolve()
@@ -557,9 +619,15 @@ def main():
     parser.add_argument("--project-root", type=Path, required=True)
     parser.add_argument("--output-root", type=Path)
     parser.add_argument("--verify", action="store_true")
+    parser.add_argument("--refresh-package-notation", action="store_true",
+                        help="project only retained :: references to indexed package DATA; no callback regeneration")
     parser.add_argument("--report", type=Path, required=True)
     args = parser.parse_args()
-    report = generate(args.catalog_root, args.project_root, args.output_root, args.verify)
+    if args.refresh_package_notation and args.output_root:
+        parser.error("--refresh-package-notation updates the retained catalogue; omit --output-root")
+    report = (refresh_package_notation(args.catalog_root, verify=args.verify)
+              if args.refresh_package_notation else
+              generate(args.catalog_root, args.project_root, args.output_root, args.verify))
     args.report.parent.mkdir(parents=True, exist_ok=True)
     args.report.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k: report[k] for k in ("status", "mode", "counts", "errors")}, ensure_ascii=False))

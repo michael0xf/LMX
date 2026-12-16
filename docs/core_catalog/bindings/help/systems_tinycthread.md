@@ -9,11 +9,11 @@ Compare the identities of a running owner thread and its worker using TinyCThrea
 
 ```lm2
 SameThread:
-    owner :os\thread\tinycthread\thrd_t
-    worker :os\thread\tinycthread\thrd_t
+    owner :os.thread\tinycthread\thrd_t
+    worker :os.thread\tinycthread\thrd_t
     return: int
     run:
-        return: os\thread\tinycthread\thrd_equal(owner worker)
+        return: os.thread\tinycthread\thrd_equal(owner worker)
 ```
 
 Result 0 indicates distinct threads, regardless of the representation of their identifiers.
@@ -59,7 +59,7 @@ not be honored.
 **Call shape [`cnd_broadcast`](../os.lm2#L13075):**
 
 ```lm2
-os\thread\tinycthread\cnd_broadcast(input_cond)
+os.thread\tinycthread\cnd_broadcast(input_cond)
 ```
 
 **C implementation:** [tinycthread.c:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-205)
@@ -89,7 +89,7 @@ void cnd_destroy ( cnd_t * cond )
 **Call shape [`cnd_destroy`](../os.lm2#L13100):**
 
 ```lm2
-os\thread\tinycthread\cnd_destroy(input_cond)
+os.thread\tinycthread\cnd_destroy(input_cond)
 ```
 
 **C implementation:** [tinycthread.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-163)
@@ -122,7 +122,7 @@ not be honored.
 **Call shape [`cnd_init`](../os.lm2#L13082):**
 
 ```lm2
-os\thread\tinycthread\cnd_init(input_cond)
+os.thread\tinycthread\cnd_init(input_cond)
 ```
 
 **C implementation:** [tinycthread.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-134)
@@ -155,7 +155,7 @@ not be honored.
 **Call shape [`cnd_signal`](../os.lm2#L13091):**
 
 ```lm2
-os\thread\tinycthread\cnd_signal(input_cond)
+os.thread\tinycthread\cnd_signal(input_cond)
 ```
 
 **C implementation:** [tinycthread.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-180)
@@ -190,7 +190,7 @@ specified in the call was reached without acquiring the requested resource, or
 **Call shape [`cnd_timedwait`](../os.lm2#L12935):**
 
 ```lm2
-os\thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
+os.thread\tinycthread\cnd_timedwait(input_cond input_mtx input_ts)
 ```
 
 **C implementation:** [tinycthread.c:288](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-288)
@@ -224,7 +224,7 @@ not be honored.
 **Call shape [`cnd_wait`](../os.lm2#L12916):**
 
 ```lm2
-os\thread\tinycthread\cnd_wait(input_cond input_mtx)
+os.thread\tinycthread\cnd_wait(input_cond input_mtx)
 ```
 
 **C implementation:** [tinycthread.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-279)
@@ -254,7 +254,7 @@ void mtx_destroy ( mtx_t * mtx )
 **Call shape [`mtx_destroy`](../os.lm2#L13138):**
 
 ```lm2
-os\thread\tinycthread\mtx_destroy(input_mtx)
+os.thread\tinycthread\mtx_destroy(input_mtx)
 ```
 
 **C implementation:** [tinycthread.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-71)
@@ -288,7 +288,7 @@ not be honored.
 **Call shape [`mtx_init`](../os.lm2#L12967):**
 
 ```lm2
-os\thread\tinycthread\mtx_init(input_mtx input_type)
+os.thread\tinycthread\mtx_init(input_mtx input_type)
 ```
 
 <details>
@@ -328,7 +328,7 @@ not be honored.
 **Call shape [`mtx_lock`](../os.lm2#L13113):**
 
 ```lm2
-os\thread\tinycthread\mtx_lock(input_mtx)
+os.thread\tinycthread\mtx_lock(input_mtx)
 ```
 
 **C implementation:** [tinycthread.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-80)
@@ -361,7 +361,7 @@ int mtx_timedlock ( mtx_t * mtx , const struct timespec * ts )
 **Call shape [`mtx_timedlock`](../os.lm2#L12980):**
 
 ```lm2
-os\thread\tinycthread\mtx_timedlock(input_mtx input_ts)
+os.thread\tinycthread\mtx_timedlock(input_mtx input_ts)
 ```
 
 **C implementation:** [tinycthread.c:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-95)
@@ -395,7 +395,7 @@ honored.
 **Call shape [`mtx_trylock`](../os.lm2#L13122):**
 
 ```lm2
-os\thread\tinycthread\mtx_trylock(input_mtx)
+os.thread\tinycthread\mtx_trylock(input_mtx)
 ```
 
 **C implementation:** [tinycthread.c:103](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-103)
@@ -428,7 +428,7 @@ not be honored.
 **Call shape [`mtx_unlock`](../os.lm2#L13129):**
 
 ```lm2
-os\thread\tinycthread\mtx_unlock(input_mtx)
+os.thread\tinycthread\mtx_unlock(input_mtx)
 ```
 
 **C implementation:** [tinycthread.c:118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-118)
@@ -484,7 +484,7 @@ Example license — Zlib.
 **Call shape [`thrd_create`](../os.lm2#L12997):**
 
 ```lm2
-os\thread\tinycthread\thrd_create(input_thr input_func input_arg)
+os.thread\tinycthread\thrd_create(input_thr input_func input_arg)
 ```
 
 <details>
@@ -523,7 +523,7 @@ thrd_t thrd_current ( void )
 **Call shape [`thrd_current`](../os.lm2#L13052):**
 
 ```lm2
-os\thread\tinycthread\thrd_current()
+os.thread\tinycthread\thrd_current()
 ```
 
 **C implementation:** [tinycthread.c:387](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-387)
@@ -555,7 +555,7 @@ int thrd_detach ( thrd_t thr )
 **Call shape [`thrd_detach`](../os.lm2#L13161):**
 
 ```lm2
-os\thread\tinycthread\thrd_detach(input_thr)
+os.thread\tinycthread\thrd_detach(input_thr)
 ```
 
 **C implementation:** [tinycthread.c:396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-396)
@@ -589,7 +589,7 @@ Otherwise a nonzero value is returned.
 **Call shape [`thrd_equal`](../os.lm2#L13151):**
 
 ```lm2
-os\thread\tinycthread\thrd_equal(input_thr0 input_thr1)
+os.thread\tinycthread\thrd_equal(input_thr0 input_thr1)
 ```
 
 **C implementation:** [tinycthread.c:403](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-403)
@@ -619,7 +619,7 @@ void thrd_exit ( int res )
 **Call shape [`thrd_exit`](../os.lm2#L12900):**
 
 ```lm2
-os\thread\tinycthread\thrd_exit(input_res)
+os.thread\tinycthread\thrd_exit(input_res)
 ```
 
 **C implementation:** [tinycthread.c:412](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-412)
@@ -670,7 +670,7 @@ Example license — Zlib.
 **Call shape [`thrd_join`](../os.lm2#L13027):**
 
 ```lm2
-os\thread\tinycthread\thrd_join(input_thr input_res)
+os.thread\tinycthread\thrd_join(input_thr input_res)
 ```
 
 **C implementation:** [tinycthread.c:426](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-426)
@@ -703,7 +703,7 @@ int thrd_sleep ( const struct timespec * time_point , struct timespec * remainin
 **Call shape [`thrd_sleep`](../os.lm2#L12951):**
 
 ```lm2
-os\thread\tinycthread\thrd_sleep(input_time_point input_remaining)
+os.thread\tinycthread\thrd_sleep(input_time_point input_remaining)
 ```
 
 <a id="worked-capi_eda223a0470adaa0"></a>
@@ -713,7 +713,7 @@ Compare the result of `thrd_sleep` with a reference value `expected` of the same
 
 ```lm2
 int:
-    observed := os\thread\tinycthread\thrd_sleep(time_point remaining)
+    observed := os.thread\tinycthread\thrd_sleep(time_point remaining)
     matches := observed = expected
 ```
 
@@ -744,7 +744,7 @@ void thrd_yield ( void )
 **Call shape [`thrd_yield`](../os.lm2#L13061):**
 
 ```lm2
-os\thread\tinycthread\thrd_yield()
+os.thread\tinycthread\thrd_yield()
 ```
 
 **C implementation:** [tinycthread.c:506](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-506)
@@ -778,7 +778,7 @@ not be honored.
 **Call shape [`tss_create`](../os.lm2#L13011):**
 
 ```lm2
-os\thread\tinycthread\tss_create(input_key input_dtor)
+os.thread\tinycthread\tss_create(input_key input_dtor)
 ```
 
 <details>
@@ -809,16 +809,16 @@ include: "../bindings/extensions/systems_tinycthread.lm2"
 MoreSystemsThreadLocalSlot:
     return: int
     run:
-        key :os\thread\tinycthread\tss_t
+        key :os.thread\tinycthread\tss_t
         counter :int 42
-        Standard\assert(os\thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
-        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-        Standard\assert(os\thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
-        saved :@int os\thread\tinycthread\tss_get(key)
+        Standard\assert(os.thread\tinycthread\tss_create(@key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+        Standard\assert(os.thread\tinycthread\tss_set(key @counter) = TinycthreadNative\thrd_success())
+        saved :@int os.thread\tinycthread\tss_get(key)
         Standard\assert(saved = @counter && saved[0] = 42)
-        Standard\assert(os\thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
-        Standard\assert(os\thread\tinycthread\tss_get(key) = 0)
-        os\thread\tinycthread\tss_delete(key)
+        Standard\assert(os.thread\tinycthread\tss_set(key 0) = TinycthreadNative\thrd_success())
+        Standard\assert(os.thread\tinycthread\tss_get(key) = 0)
+        os.thread\tinycthread\tss_delete(key)
         Standard\puts("thread-local slot: 42, then empty")
         return: 0
 ```
@@ -848,7 +848,7 @@ void tss_delete ( tss_t key )
 **Call shape [`tss_delete`](../os.lm2#L13182):**
 
 ```lm2
-os\thread\tinycthread\tss_delete(input_key)
+os.thread\tinycthread\tss_delete(input_key)
 ```
 
 **C implementation:** [tinycthread.c:537](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-537)
@@ -881,7 +881,7 @@ storage.
 **Call shape [`tss_get`](../os.lm2#L13173):**
 
 ```lm2
-os\thread\tinycthread\tss_get(input_key)
+os.thread\tinycthread\tss_get(input_key)
 ```
 
 **C implementation:** [tinycthread.c:546](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-546)
@@ -915,7 +915,7 @@ not be honored.
 **Call shape [`tss_set`](../os.lm2#L13041):**
 
 ```lm2
-os\thread\tinycthread\tss_set(input_key input_val)
+os.thread\tinycthread\tss_set(input_key input_val)
 ```
 
 **C implementation:** [tinycthread.c:555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Ftinycthread%2Fsource%2Ftinycthread.c&lang=en#line-555)

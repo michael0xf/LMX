@@ -11,8 +11,8 @@
 DecodeFixed:
     return: float
     run:
-        encoded :number\fixed\libfixmath\fix16_t 98304
-        return: number\fixed\libfixmath\fix16_to_float(encoded)
+        encoded :number.fixed\libfixmath\fix16_t 98304
+        return: number.fixed\libfixmath\fix16_to_float(encoded)
 ```
 
 Деление на 65536 даёт 1,5. Именно это значение вернёт преобразование.
@@ -59,7 +59,7 @@ static inline fix16_t fix16_abs ( fix16_t x )
 **Форма вызова [`fix16_abs`](../number.lm2#L12558):**
 
 ```lm2
-number\fixed\libfixmath\fix16_abs(input_x)
+number.fixed\libfixmath\fix16_abs(input_x)
 ```
 
 <details>
@@ -69,7 +69,7 @@ number\fixed\libfixmath\fix16_abs(input_x)
 
 </details>
 
-**Реализация в заголовке:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-106) · [Адаптер LMX: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
+**Реализация в заголовке:** [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-106) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
 Источник: [fix16.h:95](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-95) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550) · [fix16.h:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-106) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
@@ -98,7 +98,7 @@ extern fix16_t fix16_acos ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_acos`](../number.lm2#L12487):**
 
 ```lm2
-number\fixed\libfixmath\fix16_acos(input_inValue)
+number.fixed\libfixmath\fix16_acos(input_inValue)
 ```
 
 **Реализация C:** [fix16_trig.c:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-156)
@@ -131,12 +131,12 @@ extern fix16_t fix16_add ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_add`](../number.lm2#L12389):**
 
 ```lm2
-number\fixed\libfixmath\fix16_add(input_a input_b)
+number.fixed\libfixmath\fix16_add(input_a input_b)
 ```
 
 **Реализация C:** [fix16.c:9](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-9)
 
-**Реализация в заголовке:** [fix16.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-122) · [Адаптер LMX: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
+**Реализация в заголовке:** [fix16.h:122](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-122) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
 
 Источник: [fix16.c:5](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-5) · [fix16.h:127](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-127) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
 
@@ -165,7 +165,7 @@ extern fix16_t fix16_asin ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_asin`](../number.lm2#L12493):**
 
 ```lm2
-number\fixed\libfixmath\fix16_asin(input_inValue)
+number.fixed\libfixmath\fix16_asin(input_inValue)
 ```
 
 **Реализация C:** [fix16_trig.c:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-134)
@@ -197,7 +197,7 @@ extern fix16_t fix16_atan ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_atan`](../number.lm2#L12499):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan(input_inValue)
+number.fixed\libfixmath\fix16_atan(input_inValue)
 ```
 
 **Реализация C:** [fix16_trig.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-230)
@@ -230,7 +230,7 @@ extern fix16_t fix16_atan2 ( fix16_t inY , fix16_t inX ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_atan2`](../number.lm2#L12528):**
 
 ```lm2
-number\fixed\libfixmath\fix16_atan2(input_inY input_inX)
+number.fixed\libfixmath\fix16_atan2(input_inY input_inX)
 ```
 
 **Реализация C:** [fix16_trig.c:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-161)
@@ -260,7 +260,7 @@ static inline fix16_t fix16_ceil ( fix16_t x )
 **Форма вызова [`fix16_ceil`](../number.lm2#L12563):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ceil(input_x)
+number.fixed\libfixmath\fix16_ceil(input_x)
 ```
 
 <a id="worked-capi_5c0074ee8322ff16"></a>
@@ -270,15 +270,15 @@ number\fixed\libfixmath\fix16_ceil(input_x)
 
 ```lm2
 ReadFix16Ceil:
-    x :number\fixed\libfixmath\fix16_t
-    return: number\fixed\libfixmath\fix16_t
+    x :number.fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_ceil(x)
+        return: number.fixed\libfixmath\fix16_ceil(x)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-110) · [Адаптер LMX: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
+**Реализация в заголовке:** [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-110) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
 Источник: [fix16.h:110](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-110) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
@@ -307,10 +307,10 @@ static inline fix16_t fix16_clamp ( fix16_t x , fix16_t lo , fix16_t hi )
 **Форма вызова [`fix16_clamp`](../number.lm2#L12597):**
 
 ```lm2
-number\fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
+number.fixed\libfixmath\fix16_clamp(input_x input_lo input_hi)
 ```
 
-**Реализация в заголовке:** [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-116) · [Адаптер LMX: number.lm2:12590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12590)
+**Реализация в заголовке:** [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-116) · [LMX adapter: number.lm2:12590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12590)
 
 Источник: [fix16.h:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-116) · [LMX adapter: number.lm2:12590](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12590)
 
@@ -339,7 +339,7 @@ extern fix16_t fix16_cos ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_cos`](../number.lm2#L12427):**
 
 ```lm2
-number\fixed\libfixmath\fix16_cos(input_inAngle)
+number.fixed\libfixmath\fix16_cos(input_inAngle)
 ```
 
 <a id="worked-capi_f2280b5d9af141f7"></a>
@@ -349,10 +349,10 @@ number\fixed\libfixmath\fix16_cos(input_inAngle)
 
 ```lm2
 ReadFix16Cos:
-    inAngle :number\fixed\libfixmath\fix16_t
-    return: number\fixed\libfixmath\fix16_t
+    inAngle :number.fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_cos(inAngle)
+        return: number.fixed\libfixmath\fix16_cos(inAngle)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -384,10 +384,10 @@ static inline fix16_t fix16_deg_to_rad ( fix16_t degrees )
 **Форма вызова [`fix16_deg_to_rad`](../number.lm2#L12417):**
 
 ```lm2
-number\fixed\libfixmath\fix16_deg_to_rad(input_degrees)
+number.fixed\libfixmath\fix16_deg_to_rad(input_degrees)
 ```
 
-**Реализация в заголовке:** [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-205) · [Адаптер LMX: number.lm2:12412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12412)
+**Реализация в заголовке:** [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-205) · [LMX adapter: number.lm2:12412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12412)
 
 Источник: [fix16.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-205) · [LMX adapter: number.lm2:12412](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12412)
 
@@ -417,7 +417,7 @@ extern fix16_t fix16_div ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_div`](../number.lm2#L12456):**
 
 ```lm2
-number\fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
+number.fixed\libfixmath\fix16_div(input_inArg0 input_inArg1)
 ```
 
 <details>
@@ -457,7 +457,7 @@ extern fix16_t fix16_exp ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_exp`](../number.lm2#L12505):**
 
 ```lm2
-number\fixed\libfixmath\fix16_exp(input_inValue)
+number.fixed\libfixmath\fix16_exp(input_inValue)
 ```
 
 <a id="worked-capi_e5be00fd202178d4"></a>
@@ -467,10 +467,10 @@ number\fixed\libfixmath\fix16_exp(input_inValue)
 
 ```lm2
 ReadFix16Exp:
-    inValue :number\fixed\libfixmath\fix16_t
-    return: number\fixed\libfixmath\fix16_t
+    inValue :number.fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_exp(inValue)
+        return: number.fixed\libfixmath\fix16_exp(inValue)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
@@ -502,10 +502,10 @@ static inline fix16_t fix16_floor ( fix16_t x )
 **Форма вызова [`fix16_floor`](../number.lm2#L12568):**
 
 ```lm2
-number\fixed\libfixmath\fix16_floor(input_x)
+number.fixed\libfixmath\fix16_floor(input_x)
 ```
 
-**Реализация в заголовке:** [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-108) · [Адаптер LMX: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
+**Реализация в заголовке:** [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-108) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
 Источник: [fix16.h:108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-108) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
@@ -532,10 +532,10 @@ static inline fix16_t fix16_from_dbl ( double a )
 **Форма вызова [`fix16_from_dbl`](../number.lm2#L12349):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_dbl(input_a)
+number.fixed\libfixmath\fix16_from_dbl(input_a)
 ```
 
-**Реализация в заголовке:** [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-85) · [Адаптер LMX: number.lm2:12344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12344)
+**Реализация в заголовке:** [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-85) · [LMX adapter: number.lm2:12344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12344)
 
 Источник: [fix16.h:85](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-85) · [LMX adapter: number.lm2:12344](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12344)
 
@@ -562,10 +562,10 @@ static inline fix16_t fix16_from_float ( float a )
 **Форма вызова [`fix16_from_float`](../number.lm2#L12630):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_float(input_a)
+number.fixed\libfixmath\fix16_from_float(input_a)
 ```
 
-**Реализация в заголовке:** [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-76) · [Адаптер LMX: number.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12625)
+**Реализация в заголовке:** [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-76) · [LMX adapter: number.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12625)
 
 Источник: [fix16.h:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-76) · [LMX adapter: number.lm2:12625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12625)
 
@@ -594,7 +594,7 @@ static inline fix16_t fix16_from_int ( int a )
 **Форма вызова [`fix16_from_int`](../number.lm2#L12654):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_int(input_a)
+number.fixed\libfixmath\fix16_from_int(input_a)
 ```
 
 <a id="worked-capi_cd4c00569622717f"></a>
@@ -605,14 +605,14 @@ number\fixed\libfixmath\fix16_from_int(input_a)
 ```lm2
 ReadFix16FromInt:
     a :int
-    return: number\fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_from_int(a)
+        return: number.fixed\libfixmath\fix16_from_int(a)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-57) · [Адаптер LMX: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12647)
+**Реализация в заголовке:** [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-57) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12647)
 
 Источник: [fix16.h:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-54) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12647) · [fix16.h:57](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-57) · [LMX adapter: number.lm2:12647](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12647)
 
@@ -641,7 +641,7 @@ extern fix16_t fix16_from_str ( const char * buf )
 **Форма вызова [`fix16_from_str`](../number.lm2#L12339):**
 
 ```lm2
-number\fixed\libfixmath\fix16_from_str(input_buf)
+number.fixed\libfixmath\fix16_from_str(input_buf)
 ```
 
 **Реализация C:** [fix16_str.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=ru#line-76)
@@ -673,7 +673,7 @@ extern fix16_t fix16_lerp16 ( fix16_t inArg0 , fix16_t inArg1 , uint16_t inFract
 **Форма вызова [`fix16_lerp16`](../number.lm2#L12668):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
+number.fixed\libfixmath\fix16_lerp16(input_inArg0 input_inArg1 input_inFract)
 ```
 
 **Реализация C:** [fix16.c:510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-510)
@@ -705,7 +705,7 @@ extern fix16_t fix16_lerp32 ( fix16_t inArg0 , fix16_t inArg1 , uint32_t inFract
 **Форма вызова [`fix16_lerp32`](../number.lm2#L12682):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
+number.fixed\libfixmath\fix16_lerp32(input_inArg0 input_inArg1 input_inFract)
 ```
 
 **Реализация C:** [fix16.c:518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-518)
@@ -739,7 +739,7 @@ extern fix16_t fix16_lerp8 ( fix16_t inArg0 , fix16_t inArg1 , uint8_t inFract )
 **Форма вызова [`fix16_lerp8`](../number.lm2#L12697):**
 
 ```lm2
-number\fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
+number.fixed\libfixmath\fix16_lerp8(input_inArg0 input_inArg1 input_inFract)
 ```
 
 **Реализация C:** [fix16.c:502](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-502)
@@ -771,7 +771,7 @@ extern fix16_t fix16_log ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_log`](../number.lm2#L12511):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log(input_inValue)
+number.fixed\libfixmath\fix16_log(input_inValue)
 ```
 
 **Реализация C:** [fix16_exp.c:73](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_exp.c&lang=ru#line-73)
@@ -803,7 +803,7 @@ extern fix16_t fix16_log2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_log2`](../number.lm2#L12574):**
 
 ```lm2
-number\fixed\libfixmath\fix16_log2(input_x)
+number.fixed\libfixmath\fix16_log2(input_x)
 ```
 
 <details>
@@ -848,7 +848,7 @@ static inline fix16_t fix16_max ( fix16_t x , fix16_t y )
 **Форма вызова [`fix16_max`](../number.lm2#L12607):**
 
 ```lm2
-number\fixed\libfixmath\fix16_max(input_x input_y)
+number.fixed\libfixmath\fix16_max(input_x input_y)
 ```
 
 <a id="worked-capi_f1fe33966d5d494f"></a>
@@ -858,16 +858,16 @@ number\fixed\libfixmath\fix16_max(input_x input_y)
 
 ```lm2
 ReadFix16Max:
-    x :number\fixed\libfixmath\fix16_t
-    y :number\fixed\libfixmath\fix16_t
-    return: number\fixed\libfixmath\fix16_t
+    x :number.fixed\libfixmath\fix16_t
+    y :number.fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_max(x y)
+        return: number.fixed\libfixmath\fix16_max(x y)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-114) · [Адаптер LMX: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
+**Реализация в заголовке:** [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-114) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
 
 Источник: [fix16.h:114](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-114) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
 
@@ -895,10 +895,10 @@ static inline fix16_t fix16_min ( fix16_t x , fix16_t y )
 **Форма вызова [`fix16_min`](../number.lm2#L12613):**
 
 ```lm2
-number\fixed\libfixmath\fix16_min(input_x input_y)
+number.fixed\libfixmath\fix16_min(input_x input_y)
 ```
 
-**Реализация в заголовке:** [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-112) · [Адаптер LMX: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
+**Реализация в заголовке:** [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-112) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
 
 Источник: [fix16.h:112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-112) · [LMX adapter: number.lm2:12601](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12601)
 
@@ -928,7 +928,7 @@ extern fix16_t fix16_mod ( fix16_t x , fix16_t y ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_mod`](../number.lm2#L12620):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mod(input_x input_y)
+number.fixed\libfixmath\fix16_mod(input_x input_y)
 ```
 
 **Реализация C:** [fix16.c:475](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-475)
@@ -961,7 +961,7 @@ extern fix16_t fix16_mul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_mul`](../number.lm2#L12463):**
 
 ```lm2
-number\fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
+number.fixed\libfixmath\fix16_mul(input_inArg0 input_inArg1)
 ```
 
 **Реализация C — варианты исходников:** [fix16.c:71](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-71) · [fix16.c:116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-116) · [fix16.c:177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-177)
@@ -991,10 +991,10 @@ static inline fix16_t fix16_rad_to_deg ( fix16_t radians )
 **Форма вызова [`fix16_rad_to_deg`](../number.lm2#L12546):**
 
 ```lm2
-number\fixed\libfixmath\fix16_rad_to_deg(input_radians)
+number.fixed\libfixmath\fix16_rad_to_deg(input_radians)
 ```
 
-**Реализация в заголовке:** [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-201) · [Адаптер LMX: number.lm2:12541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12541)
+**Реализация в заголовке:** [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-201) · [LMX adapter: number.lm2:12541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12541)
 
 Источник: [fix16.h:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-201) · [LMX adapter: number.lm2:12541](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12541)
 
@@ -1024,7 +1024,7 @@ extern fix16_t fix16_sadd ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sadd`](../number.lm2#L12396):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sadd(input_a input_b)
+number.fixed\libfixmath\fix16_sadd(input_a input_b)
 ```
 
 **Реализация C:** [fix16.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-40)
@@ -1057,7 +1057,7 @@ extern fix16_t fix16_sdiv ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sdiv`](../number.lm2#L12470):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
+number.fixed\libfixmath\fix16_sdiv(input_inArg0 input_inArg1)
 ```
 
 <details>
@@ -1096,7 +1096,7 @@ extern fix16_t fix16_sin ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sin`](../number.lm2#L12433):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin(input_inAngle)
+number.fixed\libfixmath\fix16_sin(input_inAngle)
 ```
 
 **Реализация C:** [fix16_trig.c:56](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-56)
@@ -1128,7 +1128,7 @@ extern fix16_t fix16_sin_parabola ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sin_parabola`](../number.lm2#L12439):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sin_parabola(input_inAngle)
+number.fixed\libfixmath\fix16_sin_parabola(input_inAngle)
 ```
 
 **Реализация C:** [fix16_trig.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-23)
@@ -1160,7 +1160,7 @@ extern fix16_t fix16_slog2 ( fix16_t x ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_slog2`](../number.lm2#L12580):**
 
 ```lm2
-number\fixed\libfixmath\fix16_slog2(input_x)
+number.fixed\libfixmath\fix16_slog2(input_x)
 ```
 
 <details>
@@ -1200,7 +1200,7 @@ extern fix16_t fix16_smul ( fix16_t inArg0 , fix16_t inArg1 ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_smul`](../number.lm2#L12477):**
 
 ```lm2
-number\fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
+number.fixed\libfixmath\fix16_smul(input_inArg0 input_inArg1)
 ```
 
 <details>
@@ -1239,7 +1239,7 @@ static inline fix16_t fix16_sq ( fix16_t x )
 **Форма вызова [`fix16_sq`](../number.lm2#L12586):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sq(input_x)
+number.fixed\libfixmath\fix16_sq(input_x)
 ```
 
 <a id="worked-capi_0516cccff336be1e"></a>
@@ -1249,15 +1249,15 @@ number\fixed\libfixmath\fix16_sq(input_x)
 
 ```lm2
 ReadFix16Sq:
-    x :number\fixed\libfixmath\fix16_t
-    return: number\fixed\libfixmath\fix16_t
+    x :number.fixed\libfixmath\fix16_t
+    return: number.fixed\libfixmath\fix16_t
     run:
-        return: number\fixed\libfixmath\fix16_sq(x)
+        return: number.fixed\libfixmath\fix16_sq(x)
 ```
 
 При вызове `run` получим значение типа `fix16_t`. Его можно передать следующему методу с таким же типом входа.
 
-**Реализация в заголовке:** [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-216) · [Адаптер LMX: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
+**Реализация в заголовке:** [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-216) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
 Источник: [fix16.h:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-214) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550) · [fix16.h:216](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-216) · [LMX adapter: number.lm2:12550](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12550)
 
@@ -1286,7 +1286,7 @@ extern fix16_t fix16_sqrt ( fix16_t inValue ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sqrt`](../number.lm2#L12517):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sqrt(input_inValue)
+number.fixed\libfixmath\fix16_sqrt(input_inValue)
 ```
 
 <details>
@@ -1317,12 +1317,12 @@ include: "../bindings/number.lm2"
 FixedPointDistance:
     return: int
     run:
-        number\fixed\libfixmath\fix16_t:
-            x := number\fixed\fix16_from_int(3)
-            y := number\fixed\fix16_from_int(4)
-            squared := number\fixed\fix16_add(number\fixed\fix16_mul(x x) number\fixed\fix16_mul(y y))
-            length := number\fixed\fix16_sqrt(squared)
-        Standard\assert(number\fixed\fix16_to_float(length) = 5.0)
+        number.fixed\libfixmath\fix16_t:
+            x := number.fixed\fix16_from_int(3)
+            y := number.fixed\fix16_from_int(4)
+            squared := number.fixed\fix16_add(number.fixed\fix16_mul(x x) number.fixed\fix16_mul(y y))
+            length := number.fixed\fix16_sqrt(squared)
+        Standard\assert(number.fixed\fix16_to_float(length) = 5.0)
         Standard\puts("Q16.16 vector length = 5")
         return: 0
 ```
@@ -1353,7 +1353,7 @@ extern fix16_t fix16_ssub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_ssub`](../number.lm2#L12402):**
 
 ```lm2
-number\fixed\libfixmath\fix16_ssub(input_a input_b)
+number.fixed\libfixmath\fix16_ssub(input_a input_b)
 ```
 
 **Реализация C:** [fix16.c:51](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-51)
@@ -1384,12 +1384,12 @@ extern fix16_t fix16_sub ( fix16_t a , fix16_t b ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_sub`](../number.lm2#L12408):**
 
 ```lm2
-number\fixed\libfixmath\fix16_sub(input_a input_b)
+number.fixed\libfixmath\fix16_sub(input_a input_b)
 ```
 
 **Реализация C:** [fix16.c:25](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.c&lang=ru#line-25)
 
-**Реализация в заголовке:** [fix16.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-123) · [Адаптер LMX: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
+**Реализация в заголовке:** [fix16.h:123](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-123) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
 
 Источник: [fix16.h:128](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-128) · [LMX adapter: number.lm2:12381](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12381)
 
@@ -1418,7 +1418,7 @@ extern fix16_t fix16_tan ( fix16_t inAngle ) FIXMATH_FUNC_ATTRS
 **Форма вызова [`fix16_tan`](../number.lm2#L12445):**
 
 ```lm2
-number\fixed\libfixmath\fix16_tan(input_inAngle)
+number.fixed\libfixmath\fix16_tan(input_inAngle)
 ```
 
 **Реализация C:** [fix16_trig.c:125](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_trig.c&lang=ru#line-125)
@@ -1448,10 +1448,10 @@ static inline double fix16_to_dbl ( fix16_t a )
 **Форма вызова [`fix16_to_dbl`](../number.lm2#L12359):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_dbl(input_a)
+number.fixed\libfixmath\fix16_to_dbl(input_a)
 ```
 
-**Реализация в заголовке:** [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-59) · [Адаптер LMX: number.lm2:12354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12354)
+**Реализация в заголовке:** [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-59) · [LMX adapter: number.lm2:12354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12354)
 
 Источник: [fix16.h:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-59) · [LMX adapter: number.lm2:12354](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12354)
 
@@ -1478,10 +1478,10 @@ static inline float fix16_to_float ( fix16_t a )
 **Форма вызова [`fix16_to_float`](../number.lm2#L12368):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_float(input_a)
+number.fixed\libfixmath\fix16_to_float(input_a)
 ```
 
-**Реализация в заголовке:** [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58) · [Адаптер LMX: number.lm2:12363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12363)
+**Реализация в заголовке:** [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58) · [LMX adapter: number.lm2:12363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12363)
 
 Источник: [fix16.h:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-58) · [LMX adapter: number.lm2:12363](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12363)
 
@@ -1508,10 +1508,10 @@ static inline int fix16_to_int ( fix16_t a )
 **Форма вызова [`fix16_to_int`](../number.lm2#L12377):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_int(input_a)
+number.fixed\libfixmath\fix16_to_int(input_a)
 ```
 
-**Реализация в заголовке:** [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-61) · [Адаптер LMX: number.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12372)
+**Реализация в заголовке:** [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-61) · [LMX adapter: number.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12372)
 
 Источник: [fix16.h:61](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-61) · [LMX adapter: number.lm2:12372](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12372)
 
@@ -1540,7 +1540,7 @@ extern void fix16_to_str ( fix16_t value , char * buf , int decimals )
 **Форма вызова [`fix16_to_str`](../number.lm2#L12711):**
 
 ```lm2
-number\fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
+number.fixed\libfixmath\fix16_to_str(input_value input_buf input_decimals)
 ```
 
 **Реализация C:** [fix16_str.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16_str.c&lang=ru#line-44)
@@ -1570,10 +1570,10 @@ static inline uint32_t fix_abs ( fix16_t in )
 **Форма вызова [`fix_abs`](../number.lm2#L12537):**
 
 ```lm2
-number\fixed\libfixmath\fix_abs(input_in)
+number.fixed\libfixmath\fix_abs(input_in)
 ```
 
-**Реализация в заголовке:** [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-246) · [Адаптер LMX: number.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12532)
+**Реализация в заголовке:** [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-246) · [LMX adapter: number.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12532)
 
 Источник: [fix16.h:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffix16.h&lang=ru#line-246) · [LMX adapter: number.lm2:12532](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnumber.lm2&lang=ru#line-12532)
 
@@ -1603,7 +1603,7 @@ extern fract32_t fract32_create ( uint32_t inNumerator , uint32_t inDenominator 
 **Форма вызова [`fract32_create`](../number.lm2#L12754):**
 
 ```lm2
-number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
+number.fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 ```
 
 <a id="worked-capi_618bdcb3cef9e74d"></a>
@@ -1614,9 +1614,9 @@ number\fixed\libfixmath\fract32_create(input_inNumerator input_inDenominator)
 ```lm2
 ReadFract32Create:
     uint32_t: inNumerator inDenominator
-    return: number\fixed\libfixmath\fract32_t
+    return: number.fixed\libfixmath\fract32_t
     run:
-        return: number\fixed\libfixmath\fract32_create(inNumerator inDenominator)
+        return: number.fixed\libfixmath\fract32_create(inNumerator inDenominator)
 ```
 
 При вызове `run` получим значение типа `fract32_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1650,7 +1650,7 @@ extern fract32_t fract32_invert ( fract32_t inFract )
 **Форма вызова [`fract32_invert`](../number.lm2#L12642):**
 
 ```lm2
-number\fixed\libfixmath\fract32_invert(input_inFract)
+number.fixed\libfixmath\fract32_invert(input_inFract)
 ```
 
 **Реализация C:** [fract32.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-27)
@@ -1683,7 +1683,7 @@ extern int32_t fract32_smul ( int32_t inVal , fract32_t inFract )
 **Форма вызова [`fract32_smul`](../number.lm2#L12726):**
 
 ```lm2
-number\fixed\libfixmath\fract32_smul(input_inVal input_inFract)
+number.fixed\libfixmath\fract32_smul(input_inVal input_inFract)
 ```
 
 **Реализация C:** [fract32.c:36](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-36)
@@ -1716,7 +1716,7 @@ extern uint32_t fract32_usmul ( uint32_t inVal , fract32_t inFract )
 **Форма вызова [`fract32_usmul`](../number.lm2#L12741):**
 
 ```lm2
-number\fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
+number.fixed\libfixmath\fract32_usmul(input_inVal input_inFract)
 ```
 
 **Реализация C:** [fract32.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmath%2Flibfixmath%2Ffract32.c&lang=ru#line-32)
@@ -1748,7 +1748,7 @@ extern uint32_t uint32_log2 ( uint32_t inVal )
 **Форма вызова [`uint32_log2`](../number.lm2#L12764):**
 
 ```lm2
-number\fixed\libfixmath\uint32_log2(input_inVal)
+number.fixed\libfixmath\uint32_log2(input_inVal)
 ```
 
 <a id="worked-capi_f94f26a077d4e61b"></a>
@@ -1757,7 +1757,7 @@ number\fixed\libfixmath\uint32_log2(input_inVal)
 Сверим ответ `uint32_log2` с контрольным значением `expected` того же типа.
 
 ```lm2
-observed :uint32_t number\fixed\libfixmath\uint32_log2(inVal)
+observed :uint32_t number.fixed\libfixmath\uint32_log2(inVal)
 matches :int (observed = expected)
 ```
 

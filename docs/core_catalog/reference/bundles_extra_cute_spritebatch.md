@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/bundles_extra_cute_spritebatch.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\sprite](../bindings/image.lm2#L73443).
+Адаптеры: [image.sprite](../bindings/image.lm2#L73443).
 
 Версия: `1.08`.
 Записей: **71**; кандидатов вызова: **13**; scalar prototypes: **0**.
 
-Пакеты: `image\sprite`.
+Пакеты: `image.sprite`.
 CMake: `LMX::cute_spritebatch`.
 
 | Категория | Записи |

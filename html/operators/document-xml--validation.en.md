@@ -6,7 +6,7 @@ DTD and document validation — the libxml2 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `document\xml`.
+Group: `document.xml`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -25,7 +25,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `name`, `pubid`, `sysid`, `content` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `writer`, `format`, `pe`, `varargs`, `argptr`, `ndataid`, `subset` | Writer and declaration format; pe selects a parameter entity, ndataid identifies an external unparsed entity’s notation, and subset supplies DTD text. |
 
-- [`document\xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660)
+- [`document.xml\xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660)
 
   End an xml DTD.
 
@@ -34,7 +34,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterEndDTD`](../../docs/core_catalog/bindings/document.lm2#L117660):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTD(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTD(input_writer)
   ```
 
   <a id="worked-capi_6bfb57516dce31b2"></a>
@@ -44,7 +44,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlTextWriterEndDTD(writer)
+      observed := document.xml\libxml2\xmlTextWriterEndDTD(writer)
       matches := observed = expected
   ```
 
@@ -60,7 +60,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667)
+- [`document.xml\xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667)
 
   End an xml DTD attribute list.
 
@@ -69,7 +69,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterEndDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L117667):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDAttlist(input_writer)
   ```
 
   **C implementation:** [xmlwriter.c:3344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3344)
@@ -82,7 +82,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674)
+- [`document.xml\xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674)
 
   End an xml DTD element.
 
@@ -91,7 +91,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterEndDTDElement`](../../docs/core_catalog/bindings/document.lm2#L117674):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDElement(input_writer)
   ```
 
   **C implementation:** [xmlwriter.c:3117](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3117)
@@ -104,7 +104,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681)
+- [`document.xml\xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681)
 
   End an xml DTD entity.
 
@@ -113,7 +113,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterEndDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L117681):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
+  document.xml\libxml2\xmlTextWriterEndDTDEntity(input_writer)
   ```
 
   **C implementation:** [xmlwriter.c:3585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3585)
@@ -126,7 +126,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535)
+- [`document.xml\xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535)
 
   DTD
 
@@ -135,7 +135,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterStartDTD`](../../docs/core_catalog/bindings/document.lm2#L113535):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
+  document.xml\libxml2\xmlTextWriterStartDTD(input_writer input_name input_pubid input_sysid)
   ```
 
   <details>
@@ -155,7 +155,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245)
+- [`document.xml\xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245)
 
   DTD attribute list definition
 
@@ -164,7 +164,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterStartDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113245):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDAttlist(input_writer input_name)
   ```
 
   <details>
@@ -184,7 +184,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253)
+- [`document.xml\xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253)
 
   DTD element definition
 
@@ -193,7 +193,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterStartDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113253):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDElement(input_writer input_name)
   ```
 
   <details>
@@ -213,7 +213,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110)
+- [`document.xml\xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110)
 
   DTD entity definition
 
@@ -222,7 +222,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterStartDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113110):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
+  document.xml\libxml2\xmlTextWriterStartDTDEntity(input_writer input_pe input_name)
   ```
 
   <details>
@@ -242,7 +242,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492)
+- [`document.xml\xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492)
 
   Write a DTD.
 
@@ -251,7 +251,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTD`](../../docs/core_catalog/bindings/document.lm2#L113492):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
+  document.xml\libxml2\xmlTextWriterWriteDTD(input_writer input_name input_pubid input_sysid input_subset)
   ```
 
   **C implementation:** [xmlwriter.c:2997](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2997)
@@ -264,7 +264,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392)
+- [`document.xml\xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392)
 
   Write a DTD ATTLIST.
 
@@ -273,7 +273,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113392):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDAttlist(input_writer input_name input_content)
   ```
 
   **C implementation:** [xmlwriter.c:3450](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3450)
@@ -286,7 +286,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401)
+- [`document.xml\xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401)
 
   Write a DTD element.
 
@@ -295,7 +295,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113401):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDElement(input_writer input_name input_content)
   ```
 
   **C implementation:** [xmlwriter.c:3223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3223)
@@ -308,7 +308,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167)
+- [`document.xml\xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167)
 
   Write a DTD entity.
 
@@ -317,7 +317,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDEntity`](../../docs/core_catalog/bindings/document.lm2#L113167):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid input_content)
   ```
 
   **C implementation:** [xmlwriter.c:3707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3707)
@@ -330,7 +330,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186)
+- [`document.xml\xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186)
 
   Write a DTD external entity. The entity must have been started with #xmlTextWriterStartDTDEntity
 
@@ -339,7 +339,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDExternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113186):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
+  document.xml\libxml2\xmlTextWriterWriteDTDExternalEntity(input_writer input_pe input_name input_pubid input_sysid input_ndataid)
   ```
 
   **C implementation:** [xmlwriter.c:3780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3780)
@@ -352,7 +352,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585)
+- [`document.xml\xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585)
 
   Write the contents of a DTD external entity.
 
@@ -361,7 +361,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDExternalEntityContents`](../../docs/core_catalog/bindings/document.lm2#L113585):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
+  document.xml\libxml2\xmlTextWriterWriteDTDExternalEntityContents(input_writer input_pubid input_sysid input_ndataid)
   ```
 
   **C implementation:** [xmlwriter.c:3826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3826)
@@ -374,7 +374,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147)
+- [`document.xml\xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147)
 
   Write a DTD internal entity.
 
@@ -383,7 +383,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113147):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
+  document.xml\libxml2\xmlTextWriterWriteDTDInternalEntity(input_writer input_pe input_name input_content)
   ```
 
   **C implementation:** [xmlwriter.c:3738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3738)
@@ -396,7 +396,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545)
+- [`document.xml\xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545)
 
   DTD notation definition
 
@@ -405,7 +405,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteDTDNotation`](../../docs/core_catalog/bindings/document.lm2#L113545):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
+  document.xml\libxml2\xmlTextWriterWriteDTDNotation(input_writer input_name input_pubid input_sysid)
   ```
 
   <details>
@@ -425,7 +425,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteFormatDTD`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a55fb169581992f)
+- [`document.xml\xmlTextWriterWriteFormatDTD`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_1a55fb169581992f)
 
   DTD conveniency functions
 
@@ -441,7 +441,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDAttlist`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_003209f3e09701ac)
+- [`document.xml\xmlTextWriterWriteFormatDTDAttlist`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_003209f3e09701ac)
 
   DTD attribute list definition conveniency functions
 
@@ -457,7 +457,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_995ce271d0a52e1e)
+- [`document.xml\xmlTextWriterWriteFormatDTDElement`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_995ce271d0a52e1e)
 
   DTD element definition conveniency functions
 
@@ -473,7 +473,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteFormatDTDInternalEntity`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777)
+- [`document.xml\xmlTextWriterWriteFormatDTDInternalEntity`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_cd4c6b18ab159777)
 
   DTD entity definition conveniency functions
 
@@ -489,7 +489,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444)
+- [`document.xml\xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444)
 
   Write a DTD with a formatted markup declarations part.
 
@@ -498,7 +498,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteVFormatDTD`](../../docs/core_catalog/bindings/document.lm2#L113444):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTD(input_writer input_name input_pubid input_sysid input_format input_argptr)
   ```
 
   **C implementation:** [xmlwriter.c:2964](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-2964)
@@ -511,7 +511,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315)
+- [`document.xml\xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315)
 
   Write a formatted DTD ATTLIST.
 
@@ -520,7 +520,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteVFormatDTDAttlist`](../../docs/core_catalog/bindings/document.lm2#L113315):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDAttlist(input_writer input_name input_format input_argptr)
   ```
 
   **C implementation:** [xmlwriter.c:3421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3421)
@@ -533,7 +533,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325)
+- [`document.xml\xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325)
 
   Write a formatted DTD element.
 
@@ -542,7 +542,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteVFormatDTDElement`](../../docs/core_catalog/bindings/document.lm2#L113325):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDElement(input_writer input_name input_format input_argptr)
   ```
 
   **C implementation:** [xmlwriter.c:3194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3194)
@@ -555,7 +555,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130)
+- [`document.xml\xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130)
 
   Write a formatted DTD internal entity.
 
@@ -564,7 +564,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextWriterWriteVFormatDTDInternalEntity`](../../docs/core_catalog/bindings/document.lm2#L113130):**
 
   ```lm2
-  document\xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
+  document.xml\libxml2\xmlTextWriterWriteVFormatDTDInternalEntity(input_writer input_pe input_name input_format input_argptr)
   ```
 
   **C implementation:** [xmlwriter.c:3672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlwriter.c&lang=en#line-3672)
@@ -585,14 +585,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `value`, `elem`, `attr`, `name`, `dtd`, `type` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 | `doc`, `value`, `elem`, `attr`, `reader`, `options`, `qname`, `rng` | A document, node or text value/length to validate and its DTD/Relax NG/XSD model. QName/namespace identifies the element under validation. |
 
-- [`document\xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931)
+- [`document.xml\xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931)
 
   **Result:** the validation context.
 
   **Call shape [`xmlCtxtGetValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L116931):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetValidCtxt(input_ctxt)
   ```
 
   <details>
@@ -612,7 +612,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648)
+- [`document.xml\xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648)
 
   Validate a document.
 
@@ -621,7 +621,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCtxtValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L111648):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
+  document.xml\libxml2\xmlCtxtValidateDocument(input_ctxt input_doc)
   ```
 
   <details>
@@ -646,7 +646,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664)
+- [`document.xml\xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664)
 
   Validate a document against a DTD.
 
@@ -655,7 +655,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCtxtValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L111664):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
+  document.xml\libxml2\xmlCtxtValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   <details>
@@ -677,14 +677,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770)
+- [`document.xml\xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770)
 
   Free a validation context structure.
 
   **Call shape [`xmlFreeValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L117770):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeValidCtxt(input_arg1)
+  document.xml\libxml2\xmlFreeValidCtxt(input_arg1)
   ```
 
   **C implementation:** [valid.c:683](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-683)
@@ -697,14 +697,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824)
+- [`document.xml\xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsBaseChar`](../../docs/core_catalog/bindings/document.lm2#L117824):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBaseChar(input_ch)
+  document.xml\libxml2\xmlIsBaseChar(input_ch)
   ```
 
   <details>
@@ -724,14 +724,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830)
+- [`document.xml\xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsBlank`](../../docs/core_catalog/bindings/document.lm2#L117830):**
 
   ```lm2
-  document\xml\libxml2\xmlIsBlank(input_ch)
+  document.xml\libxml2\xmlIsBlank(input_ch)
   ```
 
   <details>
@@ -751,14 +751,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836)
+- [`document.xml\xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsChar`](../../docs/core_catalog/bindings/document.lm2#L117836):**
 
   ```lm2
-  document\xml\libxml2\xmlIsChar(input_ch)
+  document.xml\libxml2\xmlIsChar(input_ch)
   ```
 
   <details>
@@ -778,14 +778,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842)
+- [`document.xml\xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsCombining`](../../docs/core_catalog/bindings/document.lm2#L117842):**
 
   ```lm2
-  document\xml\libxml2\xmlIsCombining(input_ch)
+  document.xml\libxml2\xmlIsCombining(input_ch)
   ```
 
   <details>
@@ -805,14 +805,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848)
+- [`document.xml\xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsDigit`](../../docs/core_catalog/bindings/document.lm2#L117848):**
 
   ```lm2
-  document\xml\libxml2\xmlIsDigit(input_ch)
+  document.xml\libxml2\xmlIsDigit(input_ch)
   ```
 
   <details>
@@ -832,14 +832,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854)
+- [`document.xml\xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsExtender`](../../docs/core_catalog/bindings/document.lm2#L117854):**
 
   ```lm2
-  document\xml\libxml2\xmlIsExtender(input_ch)
+  document.xml\libxml2\xmlIsExtender(input_ch)
   ```
 
   <details>
@@ -859,7 +859,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717)
+- [`document.xml\xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717)
 
   Determine whether an attribute is of type ID. In case we have DTD(s) then this is done if DTD loading has been requested. In case of HTML documents parsed with the HTML parser, ID detection is done systematically.
 
@@ -869,7 +869,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlIsID`](../../docs/core_catalog/bindings/document.lm2#L109717):**
 
   ```lm2
-  document\xml\libxml2\xmlIsID(input_doc input_elem input_attr)
+  document.xml\libxml2\xmlIsID(input_doc input_elem input_attr)
   ```
 
   **C implementation:** [valid.c:2326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2326)
@@ -882,14 +882,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860)
+- [`document.xml\xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsIdeographic`](../../docs/core_catalog/bindings/document.lm2#L117860):**
 
   ```lm2
-  document\xml\libxml2\xmlIsIdeographic(input_ch)
+  document.xml\libxml2\xmlIsIdeographic(input_ch)
   ```
 
   <details>
@@ -909,7 +909,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180)
+- [`document.xml\xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180)
 
   Search in the DTDs whether an element accepts mixed content or ANY (basically if it is supposed to accept text children).
 
@@ -919,7 +919,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlIsMixedElement`](../../docs/core_catalog/bindings/document.lm2#L109180):**
 
   ```lm2
-  document\xml\libxml2\xmlIsMixedElement(input_doc input_name)
+  document.xml\libxml2\xmlIsMixedElement(input_doc input_name)
   ```
 
   <details>
@@ -939,14 +939,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866)
+- [`document.xml\xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866)
 
   **Result:** true if argument valid, false otherwise
 
   **Call shape [`xmlIsPubidChar`](../../docs/core_catalog/bindings/document.lm2#L117866):**
 
   ```lm2
-  document\xml\libxml2\xmlIsPubidChar(input_ch)
+  document.xml\libxml2\xmlIsPubidChar(input_ch)
   ```
 
   <details>
@@ -966,7 +966,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701)
+- [`document.xml\xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701)
 
   Determine whether an attribute is of type Ref. In case we have DTD(s) then this is simple, otherwise we use an heuristic: name Ref (upper or lowercase).
 
@@ -975,7 +975,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlIsRef`](../../docs/core_catalog/bindings/document.lm2#L109701):**
 
   ```lm2
-  document\xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
+  document.xml\libxml2\xmlIsRef(input_doc input_elem input_attr)
   ```
 
   <details>
@@ -996,7 +996,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589)
+- [`document.xml\xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589)
 
   Allocate/Release Validation Contexts
 
@@ -1006,7 +1006,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlNewValidCtxt`](../../docs/core_catalog/bindings/document.lm2#L114589):**
 
   ```lm2
-  document\xml\libxml2\xmlNewValidCtxt()
+  document.xml\libxml2\xmlNewValidCtxt()
   ```
 
   <details>
@@ -1026,7 +1026,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546)
+- [`document.xml\xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546)
 
   Use RelaxNG schema to validate the document as it is processed. Activation is only possible before the first Read(). If `rng` is NULL, then RelaxNG schema validation is deactivated.
 
@@ -1036,7 +1036,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextReaderRelaxNGValidate`](../../docs/core_catalog/bindings/document.lm2#L112546):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
+  document.xml\libxml2\xmlTextReaderRelaxNGValidate(input_reader input_rng)
   ```
 
   **C implementation:** [xmlreader.c:4364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4364)
@@ -1049,7 +1049,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867)
+- [`document.xml\xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867)
 
   Use RelaxNG schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then RelaxNG schema validation is deactivated.
 
@@ -1059,7 +1059,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextReaderRelaxNGValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112867):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
+  document.xml\libxml2\xmlTextReaderRelaxNGValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   **C implementation:** [xmlreader.c:4346](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4346)
@@ -1072,7 +1072,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560)
+- [`document.xml\xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560)
 
   Use W3C XSD schema to validate the document as it is processed. Activation is only possible before the first Read(). If `xsd` is NULL, then XML Schema validation is deactivated.
 
@@ -1082,7 +1082,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextReaderSchemaValidate`](../../docs/core_catalog/bindings/document.lm2#L112560):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
+  document.xml\libxml2\xmlTextReaderSchemaValidate(input_reader input_xsd)
   ```
 
   **C implementation:** [xmlreader.c:4327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4327)
@@ -1095,7 +1095,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900)
+- [`document.xml\xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900)
 
   Use W3C XSD schema context to validate the document as it is processed. Activation is only possible before the first Read(). If `ctxt` is NULL, then XML Schema validation is deactivated.
 
@@ -1105,7 +1105,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextReaderSchemaValidateCtxt`](../../docs/core_catalog/bindings/document.lm2#L112900):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
+  document.xml\libxml2\xmlTextReaderSchemaValidateCtxt(input_reader input_ctxt input_options)
   ```
 
   **C implementation:** [xmlreader.c:4309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4309)
@@ -1118,7 +1118,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874)
+- [`document.xml\xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
@@ -1128,7 +1128,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidCtxtNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L113874):**
 
   ```lm2
-  document\xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
+  document.xml\libxml2\xmlValidCtxtNormalizeAttributeValue(input_ctxt input_doc input_elem input_name input_value)
   ```
 
   <details>
@@ -1156,7 +1156,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740)
+- [`document.xml\xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740)
 
   Try to validate a single attribute definition. Performs the following checks as described by the XML-1.0 recommendation:
 
@@ -1165,7 +1165,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113740):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
+  document.xml\libxml2\xmlValidateAttributeDecl(input_ctxt input_doc input_attr)
   ```
 
   <details>
@@ -1191,7 +1191,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094)
+- [`document.xml\xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094)
 
   Validate that the given attribute value matches the proper production.
 
@@ -1200,7 +1200,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L114094):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateAttributeValue(input_type input_value)
+  document.xml\libxml2\xmlValidateAttributeValue(input_type input_value)
   ```
 
   <details>
@@ -1235,7 +1235,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672)
+- [`document.xml\xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672)
 
   Try to validate the document instance.
 
@@ -1244,7 +1244,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateDocument`](../../docs/core_catalog/bindings/document.lm2#L113672):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDocument(input_ctxt input_doc)
   ```
 
   <details>
@@ -1269,7 +1269,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643)
+- [`document.xml\xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643)
 
   Performs the final step of document validation once all the incremental validation steps have been completed.
 
@@ -1278,7 +1278,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateDocumentFinal`](../../docs/core_catalog/bindings/document.lm2#L113643):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDocumentFinal(input_ctxt input_doc)
   ```
 
   <details>
@@ -1302,7 +1302,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756)
+- [`document.xml\xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756)
 
   Try to validate the document against the DTD instance.
 
@@ -1311,7 +1311,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateDtd`](../../docs/core_catalog/bindings/document.lm2#L113756):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
+  document.xml\libxml2\xmlValidateDtd(input_ctxt input_doc input_dtd)
   ```
 
   <details>
@@ -1333,7 +1333,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651)
+- [`document.xml\xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651)
 
   Performs the final validation steps of DTD content once all the subsets have been parsed.
 
@@ -1342,7 +1342,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateDtdFinal`](../../docs/core_catalog/bindings/document.lm2#L113651):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateDtdFinal(input_ctxt input_doc)
   ```
 
   <details>
@@ -1369,7 +1369,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805)
+- [`document.xml\xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805)
 
   Try to validate the subtree under an element.
 
@@ -1378,7 +1378,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateElement`](../../docs/core_catalog/bindings/document.lm2#L113805):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateElement(input_ctxt input_doc input_elem)
   ```
 
   **C implementation:** [valid.c:5809](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5809)
@@ -1391,7 +1391,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773)
+- [`document.xml\xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773)
 
   Try to validate a single element definition. Performs the following checks as described by the XML-1.0 recommendation:
 
@@ -1400,7 +1400,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113773):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateElementDecl(input_ctxt input_doc input_elem)
   ```
 
   <details>
@@ -1424,7 +1424,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503)
+- [`document.xml\xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503)
 
   Some helper functions
 
@@ -1434,7 +1434,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNCName`](../../docs/core_catalog/bindings/document.lm2#L107503):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNCName(input_value input_space)
+  document.xml\libxml2\xmlValidateNCName(input_value input_space)
   ```
 
   <details>
@@ -1454,7 +1454,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511)
+- [`document.xml\xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511)
 
   Check that a value conforms to the lexical space of NMToken
 
@@ -1464,7 +1464,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNMToken`](../../docs/core_catalog/bindings/document.lm2#L107511):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNMToken(input_value input_space)
+  document.xml\libxml2\xmlValidateNMToken(input_value input_space)
   ```
 
   **C implementation:** [tree.c:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-468)
@@ -1477,7 +1477,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519)
+- [`document.xml\xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519)
 
   Check that a value conforms to the lexical space of Name
 
@@ -1487,7 +1487,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateName`](../../docs/core_catalog/bindings/document.lm2#L107519):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateName(input_value input_space)
+  document.xml\libxml2\xmlValidateName(input_value input_space)
   ```
 
   **C implementation:** [tree.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-433)
@@ -1500,7 +1500,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387)
+- [`document.xml\xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387)
 
   Validate that the given value matches the Name production.
 
@@ -1509,7 +1509,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNameValue`](../../docs/core_catalog/bindings/document.lm2#L115387):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNameValue(input_value)
+  document.xml\libxml2\xmlValidateNameValue(input_value)
   ```
 
   <a id="worked-capi_03844ef054e50807"></a>
@@ -1519,7 +1519,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   ```lm2
   int:
-      observed := document\xml\libxml2\xmlValidateNameValue(givenValue)
+      observed := document.xml\libxml2\xmlValidateNameValue(givenValue)
       matches := observed = expected
   ```
 
@@ -1535,7 +1535,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394)
+- [`document.xml\xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394)
 
   Validate that the given value matches the Names production.
 
@@ -1544,7 +1544,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNamesValue`](../../docs/core_catalog/bindings/document.lm2#L115394):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNamesValue(input_value)
+  document.xml\libxml2\xmlValidateNamesValue(input_value)
   ```
 
   **C implementation:** [valid.c:3157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3157)
@@ -1557,7 +1557,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401)
+- [`document.xml\xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401)
 
   Validate that the given value matches the Nmtoken production.
 
@@ -1566,7 +1566,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNmtokenValue`](../../docs/core_catalog/bindings/document.lm2#L115401):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokenValue(input_value)
+  document.xml\libxml2\xmlValidateNmtokenValue(input_value)
   ```
 
   <details>
@@ -1586,7 +1586,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408)
+- [`document.xml\xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408)
 
   Validate that the given value matches the Nmtokens production.
 
@@ -1595,7 +1595,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNmtokensValue`](../../docs/core_catalog/bindings/document.lm2#L115408):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNmtokensValue(input_value)
+  document.xml\libxml2\xmlValidateNmtokensValue(input_value)
   ```
 
   <details>
@@ -1615,12 +1615,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909)
+- [`document.xml\xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909)
 
   **Call shape [`xmlValidateNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113909):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
+  document.xml\libxml2\xmlValidateNotationDecl(input_ctxt input_doc input_nota)
   ```
 
   **C implementation:** [valid.c:3265](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-3265)
@@ -1633,7 +1633,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688)
+- [`document.xml\xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688)
 
   Validate that the given name match a notation declaration. [ VC: Notation Declared ]
 
@@ -1642,7 +1642,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateNotationUse`](../../docs/core_catalog/bindings/document.lm2#L113688):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
+  document.xml\libxml2\xmlValidateNotationUse(input_ctxt input_doc input_notationName)
   ```
 
   <details>
@@ -1662,7 +1662,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895)
+- [`document.xml\xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895)
 
   Try to validate a single attribute for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
@@ -1671,7 +1671,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateOneAttribute`](../../docs/core_catalog/bindings/document.lm2#L113895):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
+  document.xml\libxml2\xmlValidateOneAttribute(input_ctxt input_doc input_elem input_attr input_value)
   ```
 
   <details>
@@ -1702,7 +1702,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790)
+- [`document.xml\xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790)
 
   Try to validate a single element and its attributes. Performs the following checks as described by the XML-1.0 recommendation:
 
@@ -1711,7 +1711,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateOneElement`](../../docs/core_catalog/bindings/document.lm2#L113790):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
+  document.xml\libxml2\xmlValidateOneElement(input_ctxt input_doc input_elem)
   ```
 
   <details>
@@ -1738,7 +1738,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854)
+- [`document.xml\xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854)
 
   Try to validate a single namespace declaration for an element. Performs the following checks as described by the XML-1.0 recommendation:
 
@@ -1747,7 +1747,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateOneNamespace`](../../docs/core_catalog/bindings/document.lm2#L113854):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
+  document.xml\libxml2\xmlValidateOneNamespace(input_ctxt input_doc input_elem input_prefix input_ns input_value)
   ```
 
   <details>
@@ -1778,12 +1778,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821)
+- [`document.xml\xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821)
 
   **Call shape [`xmlValidatePopElement`](../../docs/core_catalog/bindings/document.lm2#L113821):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
+  document.xml\libxml2\xmlValidatePopElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   **C implementation:** [valid.c:5390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-5390)
@@ -1796,7 +1796,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629)
+- [`document.xml\xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629)
 
   Check the CData parsed for validation in the current stack.
 
@@ -1805,7 +1805,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidatePushCData`](../../docs/core_catalog/bindings/document.lm2#L113629):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
+  document.xml\libxml2\xmlValidatePushCData(input_ctxt input_data input_len)
   ```
 
   <details>
@@ -1825,7 +1825,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831)
+- [`document.xml\xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831)
 
   Push a new element start on the validation stack.
 
@@ -1834,7 +1834,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidatePushElement`](../../docs/core_catalog/bindings/document.lm2#L113831):**
 
   ```lm2
-  document\xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
+  document.xml\libxml2\xmlValidatePushElement(input_ctxt input_doc input_elem input_qname)
   ```
 
   <details>
@@ -1854,7 +1854,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527)
+- [`document.xml\xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527)
 
   Check that a value conforms to the lexical space of QName
 
@@ -1864,7 +1864,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateQName`](../../docs/core_catalog/bindings/document.lm2#L107527):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateQName(input_value input_space)
+  document.xml\libxml2\xmlValidateQName(input_value input_space)
   ```
 
   **C implementation:** [tree.c:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-390)
@@ -1877,7 +1877,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659)
+- [`document.xml\xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659)
 
   Try to validate the root element. Performs the following check as described by the XML-1.0 recommendation:
 
@@ -1886,7 +1886,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidateRoot`](../../docs/core_catalog/bindings/document.lm2#L113659):**
 
   ```lm2
-  document\xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
+  document.xml\libxml2\xmlValidateRoot(input_ctxt input_doc)
   ```
 
   <details>
@@ -1917,7 +1917,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 | `doc`, `ctxt`, `elem`, `cur`, `ctx`, `reader` | A processing context, reader/writer or the document/node acted on. The context retains settings and state between calls. |
 | `name`, `table`, `dtd`, `publicId`, `systemId`, `content`, `attr`, `elem` | DTD declaration name/content: element, attribute, entity or notation. Type/defaultValue sets type/default value; public/system IDs identify an external resource. |
 
-- [`document\xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935)
+- [`document.xml\xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935)
 
   Attribute
 
@@ -1926,7 +1926,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L113935):**
 
   ```lm2
-  document\xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
+  document.xml\libxml2\xmlAddAttributeDecl(input_ctxt input_dtd input_elem input_name input_ns input_type input_def input_defaultValue input_tree)
   ```
 
   <details>
@@ -1946,7 +1946,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271)
+- [`document.xml\xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271)
 
   Add a new entity to the document's external subset.
 
@@ -1955,7 +1955,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109271):**
 
   ```lm2
-  document\xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
+  document.xml\libxml2\xmlAddDtdEntity(input_doc input_name input_type input_publicId input_systemId input_content)
   ```
 
   <details>
@@ -1975,7 +1975,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973)
+- [`document.xml\xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973)
 
   Element
 
@@ -1984,7 +1984,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddElementDecl`](../../docs/core_catalog/bindings/document.lm2#L113973):**
 
   ```lm2
-  document\xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
+  document.xml\libxml2\xmlAddElementDecl(input_ctxt input_dtd input_name input_type input_content)
   ```
 
   <details>
@@ -2004,7 +2004,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723)
+- [`document.xml\xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723)
 
   Add an attribute to the docment's ID table.
 
@@ -2013,7 +2013,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddID`](../../docs/core_catalog/bindings/document.lm2#L113723):**
 
   ```lm2
-  document\xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
+  document.xml\libxml2\xmlAddID(input_ctxt input_doc input_value input_attr)
   ```
 
   **C implementation:** [valid.c:2273](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2273)
@@ -2026,7 +2026,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090)
+- [`document.xml\xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090)
 
   IDs
 
@@ -2036,7 +2036,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddIDSafe`](../../docs/core_catalog/bindings/document.lm2#L108090):**
 
   ```lm2
-  document\xml\libxml2\xmlAddIDSafe(input_attr input_value)
+  document.xml\libxml2\xmlAddIDSafe(input_attr input_value)
   ```
 
   <details>
@@ -2058,7 +2058,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953)
+- [`document.xml\xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953)
 
   Notation
 
@@ -2067,7 +2067,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L113953):**
 
   ```lm2
-  document\xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlAddNotationDecl(input_ctxt input_dtd input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -2087,7 +2087,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706)
+- [`document.xml\xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706)
 
   IDREFs
 
@@ -2096,7 +2096,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlAddRef`](../../docs/core_catalog/bindings/document.lm2#L113706):**
 
   ```lm2
-  document\xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
+  document.xml\libxml2\xmlAddRef(input_ctxt input_doc input_value input_attr)
   ```
 
   <details>
@@ -2119,7 +2119,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080)
+- [`document.xml\xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080)
 
   Range checking routine
 
@@ -2128,7 +2128,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCharInRange`](../../docs/core_catalog/bindings/document.lm2#L114080):**
 
   ```lm2
-  document\xml\libxml2\xmlCharInRange(input_val input_group)
+  document.xml\libxml2\xmlCharInRange(input_val input_group)
   ```
 
   <details>
@@ -2149,7 +2149,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612)
+- [`document.xml\xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612)
 
   Build a copy of an attribute table.
 
@@ -2158,7 +2158,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115612):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyAttributeTable(input_table)
+  document.xml\libxml2\xmlCopyAttributeTable(input_table)
   ```
 
   <details>
@@ -2178,7 +2178,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476)
+- [`document.xml\xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476)
 
   Build a copy of an element content description.
 
@@ -2187,7 +2187,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109476):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
+  document.xml\libxml2\xmlCopyDocElementContent(input_doc input_content)
   ```
 
   <details>
@@ -2207,7 +2207,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911)
+- [`document.xml\xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911)
 
   Copy a DTD.
 
@@ -2216,7 +2216,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyDtd`](../../docs/core_catalog/bindings/document.lm2#L115911):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyDtd(input_dtd)
+  document.xml\libxml2\xmlCopyDtd(input_dtd)
   ```
 
   **C implementation:** [tree.c:4211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-4211)
@@ -2229,7 +2229,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923)
+- [`document.xml\xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923)
 
   Build a copy of an element content description. Deprecated, use #xmlCopyDocElementContent instead
 
@@ -2238,7 +2238,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyElementContent`](../../docs/core_catalog/bindings/document.lm2#L115923):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementContent(input_content)
+  document.xml\libxml2\xmlCopyElementContent(input_content)
   ```
 
   <details>
@@ -2258,7 +2258,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956)
+- [`document.xml\xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956)
 
   Build a copy of an element table.
 
@@ -2267,7 +2267,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyElementTable`](../../docs/core_catalog/bindings/document.lm2#L115956):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyElementTable(input_table)
+  document.xml\libxml2\xmlCopyElementTable(input_table)
   ```
 
   <details>
@@ -2287,7 +2287,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000)
+- [`document.xml\xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000)
 
   Copy an enumeration attribute node (recursive).
 
@@ -2297,7 +2297,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116000):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyEnumeration(input_cur)
+  document.xml\libxml2\xmlCopyEnumeration(input_cur)
   ```
 
   <a id="worked-capi_924af4708d558290"></a>
@@ -2306,7 +2306,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   Save the address returned by `xmlCopyEnumeration` and check it before accessing the data.
 
   ```lm2
-  address :@document\xml\libxml2\XML_DEPRECATED_xmlEnumeration document\xml\libxml2\xmlCopyEnumeration(cur)
+  address :@document.xml\libxml2\XML_DEPRECATED_xmlEnumeration document.xml\libxml2\xmlCopyEnumeration(cur)
   hasAddress :int (address != 0)
   ```
 
@@ -2329,7 +2329,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390)
+- [`document.xml\xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390)
 
   Build a copy of a notation table.
 
@@ -2338,7 +2338,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCopyNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116390):**
 
   ```lm2
-  document\xml\libxml2\xmlCopyNotationTable(input_table)
+  document.xml\libxml2\xmlCopyNotationTable(input_table)
   ```
 
   <details>
@@ -2358,7 +2358,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084)
+- [`document.xml\xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084)
 
   Enumeration
 
@@ -2368,7 +2368,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCreateEnumeration`](../../docs/core_catalog/bindings/document.lm2#L115084):**
 
   ```lm2
-  document\xml\libxml2\xmlCreateEnumeration(input_name)
+  document.xml\libxml2\xmlCreateEnumeration(input_name)
   ```
 
   <details>
@@ -2390,7 +2390,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855)
+- [`document.xml\xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855)
 
   **Result:** the encoding from the encoding declaration. This can differ
   from the actual encoding.
@@ -2398,7 +2398,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCtxtGetDeclaredEncoding`](../../docs/core_catalog/bindings/document.lm2#L116855):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
+  document.xml\libxml2\xmlCtxtGetDeclaredEncoding(input_ctxt)
   ```
 
   <details>
@@ -2418,7 +2418,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778)
+- [`document.xml\xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778)
 
   Parse a DTD.
 
@@ -2428,7 +2428,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlCtxtParseDtd`](../../docs/core_catalog/bindings/document.lm2#L111778):**
 
   ```lm2
-  document\xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
+  document.xml\libxml2\xmlCtxtParseDtd(input_ctxt input_input input_publicId input_systemId)
   ```
 
   <details>
@@ -2451,14 +2451,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800)
+- [`document.xml\xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800)
 
   Dumps debug information for the DTD
 
   **Call shape [`xmlDebugDumpDTD`](../../docs/core_catalog/bindings/document.lm2#L106800):**
 
   ```lm2
-  document\xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
+  document.xml\libxml2\xmlDebugDumpDTD(input_output input_dtd)
   ```
 
   **C implementation:** [debugXML.c:1481](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FdebugXML.c&lang=en#line-1481)
@@ -2471,14 +2471,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502)
+- [`document.xml\xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502)
 
   This will dump the content of the attribute declaration as an XML DTD definition.
 
   **Call shape [`xmlDumpAttributeDecl`](../../docs/core_catalog/bindings/document.lm2#L108502):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
+  document.xml\libxml2\xmlDumpAttributeDecl(input_buf input_attr)
   ```
 
   <details>
@@ -2498,14 +2498,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515)
+- [`document.xml\xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515)
 
   This will dump the content of the attribute table as an XML DTD definition.
 
   **Call shape [`xmlDumpAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L108515):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpAttributeTable(input_buf input_table)
   ```
 
   <details>
@@ -2525,14 +2525,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576)
+- [`document.xml\xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576)
 
   This will dump the content of the element declaration as an XML DTD definition.
 
   **Call shape [`xmlDumpElementDecl`](../../docs/core_catalog/bindings/document.lm2#L108576):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
+  document.xml\libxml2\xmlDumpElementDecl(input_buf input_elem)
   ```
 
   <details>
@@ -2552,14 +2552,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589)
+- [`document.xml\xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589)
 
   This will dump the content of the element table as an XML DTD definition.
 
   **Call shape [`xmlDumpElementTable`](../../docs/core_catalog/bindings/document.lm2#L108589):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpElementTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpElementTable(input_buf input_table)
   ```
 
   <details>
@@ -2579,14 +2579,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628)
+- [`document.xml\xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628)
 
   This will dump the content the notation declaration as an XML DTD definition.
 
   **Call shape [`xmlDumpNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L108628):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
+  document.xml\libxml2\xmlDumpNotationDecl(input_buf input_nota)
   ```
 
   <details>
@@ -2606,14 +2606,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640)
+- [`document.xml\xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640)
 
   XML_DEPRECATED, still used in lxml
 
   **Call shape [`xmlDumpNotationTable`](../../docs/core_catalog/bindings/document.lm2#L108640):**
 
   ```lm2
-  document\xml\libxml2\xmlDumpNotationTable(input_buf input_table)
+  document.xml\libxml2\xmlDumpNotationTable(input_buf input_table)
   ```
 
   <details>
@@ -2636,14 +2636,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601)
+- [`document.xml\xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601)
 
   Deallocate the memory used by an entities hash table.
 
   **Call shape [`xmlFreeAttributeTable`](../../docs/core_catalog/bindings/document.lm2#L115601):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeAttributeTable(input_table)
+  document.xml\libxml2\xmlFreeAttributeTable(input_table)
   ```
 
   <details>
@@ -2663,14 +2663,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488)
+- [`document.xml\xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488)
 
   Free an element content structure. The whole subtree is removed.
 
   **Call shape [`xmlFreeDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109488):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
+  document.xml\libxml2\xmlFreeDocElementContent(input_doc input_cur)
   ```
 
   <details>
@@ -2690,14 +2690,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900)
+- [`document.xml\xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900)
 
   Free a DTD structure.
 
   **Call shape [`xmlFreeDtd`](../../docs/core_catalog/bindings/document.lm2#L115900):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeDtd(input_cur)
+  document.xml\libxml2\xmlFreeDtd(input_cur)
   ```
 
   **C implementation:** [tree.c:820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Ftree.c&lang=en#line-820)
@@ -2710,14 +2710,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934)
+- [`document.xml\xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934)
 
   Free an element content structure. The whole subtree is removed. Deprecated, use #xmlFreeDocElementContent instead
 
   **Call shape [`xmlFreeElementContent`](../../docs/core_catalog/bindings/document.lm2#L115934):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementContent(input_cur)
+  document.xml\libxml2\xmlFreeElementContent(input_cur)
   ```
 
   <details>
@@ -2737,14 +2737,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945)
+- [`document.xml\xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945)
 
   Deallocate the memory used by an element hash table.
 
   **Call shape [`xmlFreeElementTable`](../../docs/core_catalog/bindings/document.lm2#L115945):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeElementTable(input_table)
+  document.xml\libxml2\xmlFreeElementTable(input_table)
   ```
 
   <details>
@@ -2764,14 +2764,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009)
+- [`document.xml\xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009)
 
   XML_DEPRECATED, needed for custom attributeDecl SAX handler
 
   **Call shape [`xmlFreeEnumeration`](../../docs/core_catalog/bindings/document.lm2#L116009):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeEnumeration(input_cur)
+  document.xml\libxml2\xmlFreeEnumeration(input_cur)
   ```
 
   <details>
@@ -2791,14 +2791,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041)
+- [`document.xml\xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041)
 
   Deallocate the memory used by an ID hash table.
 
   **Call shape [`xmlFreeIDTable`](../../docs/core_catalog/bindings/document.lm2#L116041):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeIDTable(input_table)
+  document.xml\libxml2\xmlFreeIDTable(input_table)
   ```
 
   **C implementation:** [valid.c:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2309)
@@ -2811,14 +2811,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379)
+- [`document.xml\xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379)
 
   Deallocate the memory used by an entities hash table.
 
   **Call shape [`xmlFreeNotationTable`](../../docs/core_catalog/bindings/document.lm2#L116379):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeNotationTable(input_table)
+  document.xml\libxml2\xmlFreeNotationTable(input_table)
   ```
 
   <details>
@@ -2838,14 +2838,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115)
+- [`document.xml\xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115)
 
   Deallocate the memory used by an Ref hash table.
 
   **Call shape [`xmlFreeRefTable`](../../docs/core_catalog/bindings/document.lm2#L117115):**
 
   ```lm2
-  document\xml\libxml2\xmlFreeRefTable(input_table)
+  document.xml\libxml2\xmlFreeRefTable(input_table)
   ```
 
   <details>
@@ -2866,7 +2866,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917)
+- [`document.xml\xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917)
 
   Search the DTD for the description of this attribute on this element.
 
@@ -2875,7 +2875,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109917):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
+  document.xml\libxml2\xmlGetDtdAttrDesc(input_dtd input_elem input_name)
   ```
 
   **C implementation:** [valid.c:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2919)
@@ -2888,7 +2888,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889)
+- [`document.xml\xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889)
 
   Search the DTD for the description of this element.
 
@@ -2897,7 +2897,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109889):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
+  document.xml\libxml2\xmlGetDtdElementDesc(input_dtd input_name)
   ```
 
   <details>
@@ -2917,7 +2917,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193)
+- [`document.xml\xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193)
 
   Look up a general entity in the external subset of `doc`.
 
@@ -2926,7 +2926,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdEntity`](../../docs/core_catalog/bindings/document.lm2#L109193):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdEntity(input_doc input_name)
+  document.xml\libxml2\xmlGetDtdEntity(input_doc input_name)
   ```
 
   **C implementation:** [entities.c:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fentities.c&lang=en#line-455)
@@ -2939,7 +2939,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902)
+- [`document.xml\xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902)
 
   Search the DTD for the description of this notation.
 
@@ -2948,7 +2948,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdNotationDesc`](../../docs/core_catalog/bindings/document.lm2#L109902):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
+  document.xml\libxml2\xmlGetDtdNotationDesc(input_dtd input_name)
   ```
 
   **C implementation:** [valid.c:2974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2974)
@@ -2961,7 +2961,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947)
+- [`document.xml\xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947)
 
   Search the DTD for the description of this qualified attribute on this element.
 
@@ -2970,7 +2970,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdQAttrDesc`](../../docs/core_catalog/bindings/document.lm2#L109947):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
+  document.xml\libxml2\xmlGetDtdQAttrDesc(input_dtd input_elem input_name input_prefix)
   ```
 
   **C implementation:** [valid.c:2954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2954)
@@ -2983,7 +2983,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931)
+- [`document.xml\xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931)
 
   Search the DTD for the description of this element.
 
@@ -2992,7 +2992,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetDtdQElementDesc`](../../docs/core_catalog/bindings/document.lm2#L109931):**
 
   ```lm2
-  document\xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
+  document.xml\libxml2\xmlGetDtdQElementDesc(input_dtd input_name input_prefix)
   ```
 
   **C implementation:** [valid.c:2897](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2897)
@@ -3005,7 +3005,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140)
+- [`document.xml\xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140)
 
   Search the document's ID table for the attribute with the given ID.
 
@@ -3014,7 +3014,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetID`](../../docs/core_catalog/bindings/document.lm2#L109140):**
 
   ```lm2
-  document\xml\libxml2\xmlGetID(input_doc input_ID)
+  document.xml\libxml2\xmlGetID(input_doc input_ID)
   ```
 
   **C implementation:** [valid.c:2419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2419)
@@ -3027,7 +3027,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127)
+- [`document.xml\xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127)
 
   Find the set of references for the supplied ID.
 
@@ -3036,7 +3036,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlGetRefs`](../../docs/core_catalog/bindings/document.lm2#L109127):**
 
   ```lm2
-  document\xml\libxml2\xmlGetRefs(input_doc input_ID)
+  document.xml\libxml2\xmlGetRefs(input_doc input_ID)
   ```
 
   <details>
@@ -3057,7 +3057,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422)
+- [`document.xml\xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422)
 
   Load and parse a DTD
 
@@ -3067,7 +3067,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlIOParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112422):**
 
   ```lm2
-  document\xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
+  document.xml\libxml2\xmlIOParseDTD(input_sax input_input input_enc)
   ```
 
   <details>
@@ -3087,7 +3087,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355)
+- [`document.xml\xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355)
 
   Allocate an element content structure for the document.
 
@@ -3097,7 +3097,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlNewDocElementContent`](../../docs/core_catalog/bindings/document.lm2#L109355):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
+  document.xml\libxml2\xmlNewDocElementContent(input_doc input_name input_type)
   ```
 
   <details>
@@ -3117,7 +3117,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339)
+- [`document.xml\xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339)
 
   Create a DTD node.
 
@@ -3127,7 +3127,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlNewDtd`](../../docs/core_catalog/bindings/document.lm2#L109339):**
 
   ```lm2
-  document\xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlNewDtd(input_doc input_name input_publicId input_systemId)
   ```
 
   <details>
@@ -3151,7 +3151,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749)
+- [`document.xml\xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749)
 
   Element Content
 
@@ -3161,7 +3161,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlNewElementContent`](../../docs/core_catalog/bindings/document.lm2#L107749):**
 
   ```lm2
-  document\xml\libxml2\xmlNewElementContent(input_name input_type)
+  document.xml\libxml2\xmlNewElementContent(input_name input_type)
   ```
 
   <details>
@@ -3184,7 +3184,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184)
+- [`document.xml\xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184)
 
   Load and parse an external subset.
 
@@ -3193,7 +3193,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlParseDTD`](../../docs/core_catalog/bindings/document.lm2#L115184):**
 
   ```lm2
-  document\xml\libxml2\xmlParseDTD(input_publicId input_systemId)
+  document.xml\libxml2\xmlParseDTD(input_publicId input_systemId)
   ```
 
   **C implementation:** [parser.c:11693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fparser.c&lang=en#line-11693)
@@ -3206,14 +3206,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609)
+- [`document.xml\xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609)
 
   Parse a notation declaration. Always consumes '<!'.
 
   **Call shape [`xmlParseNotationDecl`](../../docs/core_catalog/bindings/document.lm2#L116609):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationDecl(input_ctxt)
+  document.xml\libxml2\xmlParseNotationDecl(input_ctxt)
   ```
 
   <details>
@@ -3244,7 +3244,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845)
+- [`document.xml\xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845)
 
   Parse an Notation attribute type.
 
@@ -3253,7 +3253,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlParseNotationType`](../../docs/core_catalog/bindings/document.lm2#L116845):**
 
   ```lm2
-  document\xml\libxml2\xmlParseNotationType(input_ctxt)
+  document.xml\libxml2\xmlParseNotationType(input_ctxt)
   ```
 
   <details>
@@ -3281,7 +3281,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
+- [`document.xml\xmlParserValidityError`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_2b0c2f4267011b5a)
 
   **Call form `xmlParserValidityError`:** variadic arguments require a finite typed specialization
 
@@ -3295,7 +3295,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
+- [`document.xml\xmlParserValidityWarning`](../../docs/core_catalog/bindings/help/scientific_formats_libxml2.md#method-capi_44bfd6f6e786babb)
 
   **Call form `xmlParserValidityWarning`:** variadic arguments require a finite typed specialization
 
@@ -3309,7 +3309,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462)
+- [`document.xml\xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462)
 
   Remove the given attribute from the document's ID table.
 
@@ -3318,7 +3318,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlRemoveID`](../../docs/core_catalog/bindings/document.lm2#L109462):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveID(input_doc input_attr)
+  document.xml\libxml2\xmlRemoveID(input_doc input_attr)
   ```
 
   **C implementation:** [valid.c:2394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-2394)
@@ -3331,7 +3331,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449)
+- [`document.xml\xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449)
 
   Remove the given attribute from the Ref table maintained internally.
 
@@ -3340,7 +3340,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlRemoveRef`](../../docs/core_catalog/bindings/document.lm2#L109449):**
 
   ```lm2
-  document\xml\libxml2\xmlRemoveRef(input_doc input_attr)
+  document.xml\libxml2\xmlRemoveRef(input_doc input_attr)
   ```
 
   <details>
@@ -3361,14 +3361,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186)
+- [`document.xml\xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186)
 
   What to do when a notation declaration has been parsed.
 
   **Call shape [`xmlSAX2NotationDecl`](../../docs/core_catalog/bindings/document.lm2#L107186):**
 
   ```lm2
-  document\xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
+  document.xml\libxml2\xmlSAX2NotationDecl(input_ctx input_name input_publicId input_systemId)
   ```
 
   **C implementation:** [SAX2.c:718](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2FSAX2.c&lang=en#line-718)
@@ -3381,7 +3381,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406)
+- [`document.xml\xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406)
 
   Load and parse an external subset.
 
@@ -3390,7 +3390,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlSAXParseDTD`](../../docs/core_catalog/bindings/document.lm2#L112406):**
 
   ```lm2
-  document\xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
+  document.xml\libxml2\xmlSAXParseDTD(input_sax input_publicId input_systemId)
   ```
 
   <details>
@@ -3410,14 +3410,14 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373)
+- [`document.xml\xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373)
 
   This will dump the content of the element content definition Intended just for the debug routine
 
   **Call shape [`xmlSnprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107373):**
 
   ```lm2
-  document\xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
+  document.xml\libxml2\xmlSnprintfElementContent(input_buf input_size input_content input_englob)
   ```
 
   <details>
@@ -3437,12 +3437,12 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390)
+- [`document.xml\xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390)
 
   **Call shape [`xmlSprintfElementContent`](../../docs/core_catalog/bindings/document.lm2#L107390):**
 
   ```lm2
-  document\xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
+  document.xml\libxml2\xmlSprintfElementContent(input_buf input_content input_englob)
   ```
 
   **C implementation:** [valid.c:955](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-955)
@@ -3455,7 +3455,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301)
+- [`document.xml\xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301)
 
   Retrieve the validity status from the parser context
 
@@ -3464,7 +3464,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlTextReaderIsValid`](../../docs/core_catalog/bindings/document.lm2#L117301):**
 
   ```lm2
-  document\xml\libxml2\xmlTextReaderIsValid(input_reader)
+  document.xml\libxml2\xmlTextReaderIsValid(input_reader)
   ```
 
   **C implementation:** [xmlreader.c:4679](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fxmlreader.c&lang=en#line-4679)
@@ -3477,7 +3477,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725)
+- [`document.xml\xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725)
 
   Set per-thread default value.
 
@@ -3486,7 +3486,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlThrDefDoValidityCheckingDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105725):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefDoValidityCheckingDefaultValue(input_v)
   ```
 
   <details>
@@ -3506,7 +3506,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758)
+- [`document.xml\xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758)
 
   Set per-thread default value.
 
@@ -3515,7 +3515,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlThrDefLoadExtDtdDefaultValue`](../../docs/core_catalog/bindings/document.lm2#L105758):**
 
   ```lm2
-  document\xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
+  document.xml\libxml2\xmlThrDefLoadExtDtdDefaultValue(input_v)
   ```
 
   <details>
@@ -3535,7 +3535,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987)
+- [`document.xml\xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987)
 
   Validation based on the regexp support
 
@@ -3544,7 +3544,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidBuildContentModel`](../../docs/core_catalog/bindings/document.lm2#L113987):**
 
   ```lm2
-  document\xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
+  document.xml\libxml2\xmlValidBuildContentModel(input_ctxt input_elem)
   ```
 
   <details>
@@ -3567,7 +3567,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965)
+- [`document.xml\xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965)
 
   Build/extend a list of potential children allowed by the content tree
 
@@ -3576,7 +3576,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidGetPotentialChildren`](../../docs/core_catalog/bindings/document.lm2#L109965):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
+  document.xml\libxml2\xmlValidGetPotentialChildren(input_ctree input_names input_len input_max)
   ```
 
   **C implementation:** [valid.c:6406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxml2%2Fvalid.c&lang=en#line-6406)
@@ -3589,7 +3589,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835)
+- [`document.xml\xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835)
 
   only needed for `xmllint --insert`
 
@@ -3600,7 +3600,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidGetValidElements`](../../docs/core_catalog/bindings/document.lm2#L110835):**
 
   ```lm2
-  document\xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
+  document.xml\libxml2\xmlValidGetValidElements(input_prev input_next input_names input_max)
   ```
 
   <details>
@@ -3633,7 +3633,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
 
   [Explore: How XML stores a document tree and lets you select its parts](../read.html?doc=html/reading/xml.en.md&lang=en)
 
-- [`document\xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684)
+- [`document.xml\xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684)
 
   Performs the validation-related extra step of the normalization of attribute values:
 
@@ -3643,7 +3643,7 @@ A DTD declares elements, attributes and entities. Validation compares a document
   **Call shape [`xmlValidNormalizeAttributeValue`](../../docs/core_catalog/bindings/document.lm2#L109684):**
 
   ```lm2
-  document\xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
+  document.xml\libxml2\xmlValidNormalizeAttributeValue(input_doc input_elem input_name input_value)
   ```
 
   <details>

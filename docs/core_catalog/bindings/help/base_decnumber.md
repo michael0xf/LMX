@@ -12,7 +12,7 @@ SavedFlag:
     return: uint32_t
     run:
         uint32_t: status := 5, mask := 1
-        return: number\decimal\decnumber\decContextTestSavedStatus(status mask)
+        return: number.decimal\decnumber\decContextTestSavedStatus(status mask)
 ```
 
 The result is 1 because that flag is set. Mask 4 would check the other set bit.
@@ -68,7 +68,7 @@ extern decContext * decContextClearStatus ( decContext * , uint32_t )
 **Call shape [`decContextClearStatus`](../number.lm2#L4214):**
 
 ```lm2
-number\decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
+number.decimal\decnumber\decContextClearStatus(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:54](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-54)
@@ -99,7 +99,7 @@ extern decContext * decContextDefault ( decContext * , int32_t )
 **Call shape [`decContextDefault`](../number.lm2#L4200):**
 
 ```lm2
-number\decimal\decnumber\decContextDefault(input_arg1 input_arg2)
+number.decimal\decnumber\decContextDefault(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:72](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-72)
@@ -129,7 +129,7 @@ extern enum rounding decContextGetRounding ( decContext * )
 **Call shape [`decContextGetRounding`](../number.lm2#L6286):**
 
 ```lm2
-number\decimal\decnumber\decContextGetRounding(input_arg1)
+number.decimal\decnumber\decContextGetRounding(input_arg1)
 ```
 
 **C implementation:** [decContext.c:137](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-137)
@@ -159,7 +159,7 @@ extern uint32_t decContextGetStatus ( decContext * )
 **Call shape [`decContextGetStatus`](../number.lm2#L6295):**
 
 ```lm2
-number\decimal\decnumber\decContextGetStatus(input_arg1)
+number.decimal\decnumber\decContextGetStatus(input_arg1)
 ```
 
 **C implementation:** [decContext.c:149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-149)
@@ -191,7 +191,7 @@ extern decContext * decContextRestoreStatus ( decContext * , uint32_t , uint32_t
 **Call shape [`decContextRestoreStatus`](../number.lm2#L4263):**
 
 ```lm2
-number\decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decContextRestoreStatus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decContext.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-165)
@@ -222,7 +222,7 @@ extern uint32_t decContextSaveStatus ( decContext * , uint32_t )
 **Call shape [`decContextSaveStatus`](../number.lm2#L4242):**
 
 ```lm2
-number\decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSaveStatus(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-182)
@@ -253,7 +253,7 @@ extern decContext * decContextSetRounding ( decContext * , enum rounding )
 **Call shape [`decContextSetRounding`](../number.lm2#L4187):**
 
 ```lm2
-number\decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSetRounding(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-195)
@@ -284,7 +284,7 @@ extern decContext * decContextSetStatus ( decContext * , uint32_t )
 **Call shape [`decContextSetStatus`](../number.lm2#L4222):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSetStatus(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-211)
@@ -315,7 +315,7 @@ extern decContext * decContextSetStatusFromString ( decContext * , const char * 
 **Call shape [`decContextSetStatusFromString`](../number.lm2#L4169):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSetStatusFromString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:230](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-230)
@@ -346,7 +346,7 @@ extern decContext * decContextSetStatusFromStringQuiet ( decContext * , const ch
 **Call shape [`decContextSetStatusFromStringQuiet`](../number.lm2#L4175):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSetStatusFromStringQuiet(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-281)
@@ -377,7 +377,7 @@ extern decContext * decContextSetStatusQuiet ( decContext * , uint32_t )
 **Call shape [`decContextSetStatusQuiet`](../number.lm2#L4230):**
 
 ```lm2
-number\decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
+number.decimal\decnumber\decContextSetStatusQuiet(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:327](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-327)
@@ -407,7 +407,7 @@ extern const char * decContextStatusToString ( const decContext * )
 **Call shape [`decContextStatusToString`](../number.lm2#L5966):**
 
 ```lm2
-number\decimal\decnumber\decContextStatusToString(input_arg1)
+number.decimal\decnumber\decContextStatusToString(input_arg1)
 ```
 
 **C implementation:** [decContext.c:339](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-339)
@@ -437,7 +437,7 @@ extern int32_t decContextTestEndian ( uint8_t )
 **Call shape [`decContextTestEndian`](../number.lm2#L6362):**
 
 ```lm2
-number\decimal\decnumber\decContextTestEndian(input_arg1)
+number.decimal\decnumber\decContextTestEndian(input_arg1)
 ```
 
 <a id="worked-capi_ccd6f7c45cce979e"></a>
@@ -446,7 +446,7 @@ number\decimal\decnumber\decContextTestEndian(input_arg1)
 Compare the result of `decContextTestEndian` with a reference value `expected` of the same type.
 
 ```lm2
-observed :int32_t number\decimal\decnumber\decContextTestEndian(inputUint8T1)
+observed :int32_t number.decimal\decnumber\decContextTestEndian(inputUint8T1)
 matches :int (observed = expected)
 ```
 
@@ -480,7 +480,7 @@ extern uint32_t decContextTestSavedStatus ( uint32_t , uint32_t )
 **Call shape [`decContextTestSavedStatus`](../number.lm2#L6352):**
 
 ```lm2
-number\decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
+number.decimal\decnumber\decContextTestSavedStatus(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decContext.c:407](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-407)
@@ -511,7 +511,7 @@ extern uint32_t decContextTestStatus ( decContext * , uint32_t )
 **Call shape [`decContextTestStatus`](../number.lm2#L4249):**
 
 ```lm2
-number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
+number.decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_fe75137035c1e9cb"></a>
@@ -520,7 +520,7 @@ number\decimal\decnumber\decContextTestStatus(input_arg1 input_arg2)
 Compare the result of `decContextTestStatus` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint32_t number\decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
+observed :uint32_t number.decimal\decnumber\decContextTestStatus(inputDecContext1 inputUint32T2)
 matches :int (observed = expected)
 ```
 
@@ -553,7 +553,7 @@ extern decContext * decContextZeroStatus ( decContext * )
 **Call shape [`decContextZeroStatus`](../number.lm2#L6277):**
 
 ```lm2
-number\decimal\decnumber\decContextZeroStatus(input_arg1)
+number.decimal\decnumber\decContextZeroStatus(input_arg1)
 ```
 
 **C implementation:** [decContext.c:433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecContext.c&lang=en#line-433)
@@ -587,7 +587,7 @@ extern decDouble * decDoubleAbs ( decDouble * , const decDouble * , decContext *
 **Call shape [`decDoubleAbs`](../number.lm2#L4622):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
@@ -620,7 +620,7 @@ extern decDouble * decDoubleAdd ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleAdd`](../number.lm2#L4443):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
@@ -641,14 +641,14 @@ include: "../bindings/extensions/base_decnumber.lm2"
 DecimalInvoice:
     return: int
     run:
-        ctx :number\decimal\decnumber\decContext
-        number\decimal\decnumber\decDouble: a b total
+        ctx :number.decimal\decnumber\decContext
+        number.decimal\decnumber\decDouble: a b total
         text :[25]char
-        number\decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
-        number\decimal\decDoubleFromString(@a "0.10" @ctx)
-        number\decimal\decDoubleFromString(@b "0.20" @ctx)
-        number\decimal\decDoubleAdd(@total @a @b @ctx)
-        number\decimal\decDoubleToString(@total @text[0])
+        number.decimal\decContextDefault(@ctx DecNumberNative\decimal64Context())
+        number.decimal\decDoubleFromString(@a "0.10" @ctx)
+        number.decimal\decDoubleFromString(@b "0.20" @ctx)
+        number.decimal\decDoubleAdd(@total @a @b @ctx)
+        number.decimal\decDoubleToString(@total @text[0])
         Standard\assert(Standard\strcmp(@text[0] "0.30") = 0)
         Standard\assert(ctx\status = 0)
         Standard\puts("decimal total = 0.30")
@@ -683,7 +683,7 @@ extern decDouble * decDoubleAnd ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleAnd`](../number.lm2#L4451):**
 
 ```lm2
-number\decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
@@ -716,7 +716,7 @@ extern decDouble * decDoubleCanonical ( decDouble * , const decDouble * )
 **Call shape [`decDoubleCanonical`](../number.lm2#L4366):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_2eca16938b6c5ecc"></a>
@@ -725,7 +725,7 @@ number\decimal\decnumber\decDoubleCanonical(input_arg1 input_arg2)
 Save the address returned by `decDoubleCanonical` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
+address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleCanonical(inputDecDouble1 inputDecDouble2)
 hasAddress :int (address != 0)
 ```
 
@@ -760,7 +760,7 @@ extern enum decClass decDoubleClass ( const decDouble * )
 **Call shape [`decDoubleClass`](../number.lm2#L5996):**
 
 ```lm2
-number\decimal\decnumber\decDoubleClass(input_arg1)
+number.decimal\decnumber\decDoubleClass(input_arg1)
 ```
 
 <a id="worked-capi_ac31d07fe619328e"></a>
@@ -770,10 +770,10 @@ Collect the inputs of `decDoubleClass` in one method description.
 
 ```lm2
 ReadDecDoubleClass:
-    const: inputDecDouble1 :@number\decimal\decnumber\decDouble
-    return: number\decimal\decnumber\enum_decClass
+    const: inputDecDouble1 :@number.decimal\decnumber\decDouble
+    return: number.decimal\decnumber\enum_decClass
     run:
-        return: number\decimal\decnumber\decDoubleClass(inputDecDouble1)
+        return: number.decimal\decnumber\decDoubleClass(inputDecDouble1)
 ```
 
 Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -805,7 +805,7 @@ extern const char * decDoubleClassString ( const decDouble * )
 **Call shape [`decDoubleClassString`](../number.lm2#L5986):**
 
 ```lm2
-number\decimal\decnumber\decDoubleClassString(input_arg1)
+number.decimal\decnumber\decDoubleClassString(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
@@ -840,7 +840,7 @@ extern decDouble * decDoubleCompare ( decDouble * , const decDouble * , const de
 **Call shape [`decDoubleCompare`](../number.lm2#L4460):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
@@ -873,7 +873,7 @@ extern decDouble * decDoubleCompareSignal ( decDouble * , const decDouble * , co
 **Call shape [`decDoubleCompareSignal`](../number.lm2#L4468):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
@@ -905,7 +905,7 @@ extern decDouble * decDoubleCompareTotal ( decDouble * , const decDouble * , con
 **Call shape [`decDoubleCompareTotal`](../number.lm2#L4397):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleCompareTotal(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
@@ -937,7 +937,7 @@ extern decDouble * decDoubleCompareTotalMag ( decDouble * , const decDouble * , 
 **Call shape [`decDoubleCompareTotalMag`](../number.lm2#L4404):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleCompareTotalMag(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
@@ -968,7 +968,7 @@ extern decDouble * decDoubleCopy ( decDouble * , const decDouble * )
 **Call shape [`decDoubleCopy`](../number.lm2#L4372):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleCopy(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
@@ -999,7 +999,7 @@ extern decDouble * decDoubleCopyAbs ( decDouble * , const decDouble * )
 **Call shape [`decDoubleCopyAbs`](../number.lm2#L4378):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleCopyAbs(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
@@ -1030,7 +1030,7 @@ extern decDouble * decDoubleCopyNegate ( decDouble * , const decDouble * )
 **Call shape [`decDoubleCopyNegate`](../number.lm2#L4384):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleCopyNegate(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
@@ -1062,7 +1062,7 @@ extern decDouble * decDoubleCopySign ( decDouble * , const decDouble * , const d
 **Call shape [`decDoubleCopySign`](../number.lm2#L4411):**
 
 ```lm2
-number\decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
@@ -1092,7 +1092,7 @@ extern uint32_t decDoubleDigits ( const decDouble * )
 **Call shape [`decDoubleDigits`](../number.lm2#L6014):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDigits(input_arg1)
+number.decimal\decnumber\decDoubleDigits(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
@@ -1125,7 +1125,7 @@ extern decDouble * decDoubleDivide ( decDouble * , const decDouble * , const dec
 **Call shape [`decDoubleDivide`](../number.lm2#L4476):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
@@ -1158,7 +1158,7 @@ extern decDouble * decDoubleDivideInteger ( decDouble * , const decDouble * , co
 **Call shape [`decDoubleDivideInteger`](../number.lm2#L4484):**
 
 ```lm2
-number\decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
@@ -1192,7 +1192,7 @@ extern decDouble * decDoubleFMA ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleFMA`](../number.lm2#L4427):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+number.decimal\decnumber\decDoubleFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
@@ -1227,7 +1227,7 @@ extern decDouble * decDoubleFromBCD ( decDouble * , int32_t , const uint8_t * , 
 **Call shape [`decDoubleFromBCD`](../number.lm2#L4353):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -1258,7 +1258,7 @@ extern decDouble * decDoubleFromInt32 ( decDouble * , int32_t )
 **Call shape [`decDoubleFromInt32`](../number.lm2#L4305):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleFromInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
@@ -1290,7 +1290,7 @@ extern decDouble * decDoubleFromPacked ( decDouble * , int32_t , const uint8_t *
 **Call shape [`decDoubleFromPacked`](../number.lm2#L4323):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -1322,7 +1322,7 @@ extern decDouble * decDoubleFromPackedChecked ( decDouble * , int32_t , const ui
 **Call shape [`decDoubleFromPackedChecked`](../number.lm2#L4333):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -1354,7 +1354,7 @@ extern decDouble * decDoubleFromString ( decDouble * , const char * , decContext
 **Call shape [`decDoubleFromString`](../number.lm2#L4278):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -1385,7 +1385,7 @@ extern decDouble * decDoubleFromUInt32 ( decDouble * , uint32_t )
 **Call shape [`decDoubleFromUInt32`](../number.lm2#L4737):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleFromUInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
@@ -1417,7 +1417,7 @@ extern decDouble * decDoubleFromWider ( decDouble * , const decQuad * , decConte
 **Call shape [`decDoubleFromWider`](../number.lm2#L4711):**
 
 ```lm2
-number\decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleFromWider(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
@@ -1448,7 +1448,7 @@ extern int32_t decDoubleGetCoefficient ( const decDouble * , uint8_t * )
 **Call shape [`decDoubleGetCoefficient`](../number.lm2#L3790):**
 
 ```lm2
-number\decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleGetCoefficient(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -1478,7 +1478,7 @@ extern int32_t decDoubleGetExponent ( const decDouble * )
 **Call shape [`decDoubleGetExponent`](../number.lm2#L6005):**
 
 ```lm2
-number\decimal\decnumber\decDoubleGetExponent(input_arg1)
+number.decimal\decnumber\decDoubleGetExponent(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -1510,7 +1510,7 @@ extern decDouble * decDoubleInvert ( decDouble * , const decDouble * , decContex
 **Call shape [`decDoubleInvert`](../number.lm2#L4629):**
 
 ```lm2
-number\decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
@@ -1540,7 +1540,7 @@ extern uint32_t decDoubleIsCanonical ( const decDouble * )
 **Call shape [`decDoubleIsCanonical`](../number.lm2#L6019):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsCanonical(input_arg1)
+number.decimal\decnumber\decDoubleIsCanonical(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
@@ -1570,7 +1570,7 @@ extern uint32_t decDoubleIsFinite ( const decDouble * )
 **Call shape [`decDoubleIsFinite`](../number.lm2#L6024):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsFinite(input_arg1)
+number.decimal\decnumber\decDoubleIsFinite(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
@@ -1600,7 +1600,7 @@ extern uint32_t decDoubleIsInfinite ( const decDouble * )
 **Call shape [`decDoubleIsInfinite`](../number.lm2#L6029):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsInfinite(input_arg1)
+number.decimal\decnumber\decDoubleIsInfinite(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
@@ -1630,7 +1630,7 @@ extern uint32_t decDoubleIsInteger ( const decDouble * )
 **Call shape [`decDoubleIsInteger`](../number.lm2#L6034):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsInteger(input_arg1)
+number.decimal\decnumber\decDoubleIsInteger(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
@@ -1660,7 +1660,7 @@ extern uint32_t decDoubleIsLogical ( const decDouble * )
 **Call shape [`decDoubleIsLogical`](../number.lm2#L6040):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsLogical(input_arg1)
+number.decimal\decnumber\decDoubleIsLogical(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
@@ -1690,7 +1690,7 @@ extern uint32_t decDoubleIsNaN ( const decDouble * )
 **Call shape [`decDoubleIsNaN`](../number.lm2#L6045):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNaN(input_arg1)
+number.decimal\decnumber\decDoubleIsNaN(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
@@ -1720,7 +1720,7 @@ extern uint32_t decDoubleIsNegative ( const decDouble * )
 **Call shape [`decDoubleIsNegative`](../number.lm2#L6050):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNegative(input_arg1)
+number.decimal\decnumber\decDoubleIsNegative(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
@@ -1750,7 +1750,7 @@ extern uint32_t decDoubleIsNormal ( const decDouble * )
 **Call shape [`decDoubleIsNormal`](../number.lm2#L6055):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsNormal(input_arg1)
+number.decimal\decnumber\decDoubleIsNormal(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
@@ -1780,7 +1780,7 @@ extern uint32_t decDoubleIsPositive ( const decDouble * )
 **Call shape [`decDoubleIsPositive`](../number.lm2#L6060):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsPositive(input_arg1)
+number.decimal\decnumber\decDoubleIsPositive(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
@@ -1810,7 +1810,7 @@ extern uint32_t decDoubleIsSignaling ( const decDouble * )
 **Call shape [`decDoubleIsSignaling`](../number.lm2#L6065):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSignaling(input_arg1)
+number.decimal\decnumber\decDoubleIsSignaling(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
@@ -1840,7 +1840,7 @@ extern uint32_t decDoubleIsSignalling ( const decDouble * )
 **Call shape [`decDoubleIsSignalling`](../number.lm2#L6070):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSignalling(input_arg1)
+number.decimal\decnumber\decDoubleIsSignalling(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
@@ -1870,7 +1870,7 @@ extern uint32_t decDoubleIsSigned ( const decDouble * )
 **Call shape [`decDoubleIsSigned`](../number.lm2#L6075):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSigned(input_arg1)
+number.decimal\decnumber\decDoubleIsSigned(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
@@ -1900,7 +1900,7 @@ extern uint32_t decDoubleIsSubnormal ( const decDouble * )
 **Call shape [`decDoubleIsSubnormal`](../number.lm2#L6080):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsSubnormal(input_arg1)
+number.decimal\decnumber\decDoubleIsSubnormal(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
@@ -1930,7 +1930,7 @@ extern uint32_t decDoubleIsZero ( const decDouble * )
 **Call shape [`decDoubleIsZero`](../number.lm2#L6085):**
 
 ```lm2
-number\decimal\decnumber\decDoubleIsZero(input_arg1)
+number.decimal\decnumber\decDoubleIsZero(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
@@ -1962,7 +1962,7 @@ extern decDouble * decDoubleLogB ( decDouble * , const decDouble * , decContext 
 **Call shape [`decDoubleLogB`](../number.lm2#L4636):**
 
 ```lm2
-number\decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
@@ -1995,7 +1995,7 @@ extern decDouble * decDoubleMax ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleMax`](../number.lm2#L4492):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
@@ -2028,7 +2028,7 @@ extern decDouble * decDoubleMaxMag ( decDouble * , const decDouble * , const dec
 **Call shape [`decDoubleMaxMag`](../number.lm2#L4500):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
@@ -2061,7 +2061,7 @@ extern decDouble * decDoubleMin ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleMin`](../number.lm2#L4508):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
@@ -2094,7 +2094,7 @@ extern decDouble * decDoubleMinMag ( decDouble * , const decDouble * , const dec
 **Call shape [`decDoubleMinMag`](../number.lm2#L4516):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
@@ -2126,7 +2126,7 @@ extern decDouble * decDoubleMinus ( decDouble * , const decDouble * , decContext
 **Call shape [`decDoubleMinus`](../number.lm2#L4643):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
@@ -2159,7 +2159,7 @@ extern decDouble * decDoubleMultiply ( decDouble * , const decDouble * , const d
 **Call shape [`decDoubleMultiply`](../number.lm2#L4524):**
 
 ```lm2
-number\decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
@@ -2191,7 +2191,7 @@ extern decDouble * decDoubleNextMinus ( decDouble * , const decDouble * , decCon
 **Call shape [`decDoubleNextMinus`](../number.lm2#L4650):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
@@ -2223,7 +2223,7 @@ extern decDouble * decDoubleNextPlus ( decDouble * , const decDouble * , decCont
 **Call shape [`decDoubleNextPlus`](../number.lm2#L4657):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
@@ -2256,7 +2256,7 @@ extern decDouble * decDoubleNextToward ( decDouble * , const decDouble * , const
 **Call shape [`decDoubleNextToward`](../number.lm2#L4532):**
 
 ```lm2
-number\decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
@@ -2289,7 +2289,7 @@ extern decDouble * decDoubleOr ( decDouble * , const decDouble * , const decDoub
 **Call shape [`decDoubleOr`](../number.lm2#L4540):**
 
 ```lm2
-number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <a id="worked-capi_be3fc3537f6277f1"></a>
@@ -2298,7 +2298,7 @@ number\decimal\decnumber\decDoubleOr(input_arg1 input_arg2 input_arg3 input_arg4
 Save the address returned by `decDoubleOr` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
+address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleOr(inputDecDouble1 inputDecDouble2 inputDecDouble3 inputDecContext4)
 hasAddress :int (address != 0)
 ```
 
@@ -2333,7 +2333,7 @@ extern decDouble * decDoublePlus ( decDouble * , const decDouble * , decContext 
 **Call shape [`decDoublePlus`](../number.lm2#L4664):**
 
 ```lm2
-number\decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoublePlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
@@ -2366,7 +2366,7 @@ extern decDouble * decDoubleQuantize ( decDouble * , const decDouble * , const d
 **Call shape [`decDoubleQuantize`](../number.lm2#L4548):**
 
 ```lm2
-number\decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
@@ -2396,7 +2396,7 @@ extern uint32_t decDoubleRadix ( const decDouble * )
 **Call shape [`decDoubleRadix`](../number.lm2#L6090):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRadix(input_arg1)
+number.decimal\decnumber\decDoubleRadix(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
@@ -2428,7 +2428,7 @@ extern decDouble * decDoubleReduce ( decDouble * , const decDouble * , decContex
 **Call shape [`decDoubleReduce`](../number.lm2#L4671):**
 
 ```lm2
-number\decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
@@ -2461,7 +2461,7 @@ extern decDouble * decDoubleRemainder ( decDouble * , const decDouble * , const 
 **Call shape [`decDoubleRemainder`](../number.lm2#L4556):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
@@ -2494,7 +2494,7 @@ extern decDouble * decDoubleRemainderNear ( decDouble * , const decDouble * , co
 **Call shape [`decDoubleRemainderNear`](../number.lm2#L4564):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
@@ -2527,7 +2527,7 @@ extern decDouble * decDoubleRotate ( decDouble * , const decDouble * , const dec
 **Call shape [`decDoubleRotate`](../number.lm2#L4574):**
 
 ```lm2
-number\decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
@@ -2558,7 +2558,7 @@ extern uint32_t decDoubleSameQuantum ( const decDouble * , const decDouble * )
 **Call shape [`decDoubleSameQuantum`](../number.lm2#L5977):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleSameQuantum(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
@@ -2591,7 +2591,7 @@ extern decDouble * decDoubleScaleB ( decDouble * , const decDouble * , const dec
 **Call shape [`decDoubleScaleB`](../number.lm2#L4583):**
 
 ```lm2
-number\decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
@@ -2623,7 +2623,7 @@ extern decDouble * decDoubleSetCoefficient ( decDouble * , const uint8_t * , int
 **Call shape [`decDoubleSetCoefficient`](../number.lm2#L4293):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -2655,7 +2655,7 @@ extern decDouble * decDoubleSetExponent ( decDouble * , decContext * , int32_t )
 **Call shape [`decDoubleSetExponent`](../number.lm2#L4725):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -2688,7 +2688,7 @@ extern decDouble * decDoubleShift ( decDouble * , const decDouble * , const decD
 **Call shape [`decDoubleShift`](../number.lm2#L4591):**
 
 ```lm2
-number\decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
@@ -2717,7 +2717,7 @@ extern void decDoubleShow ( const decDouble * , const char * )
 **Call shape [`decDoubleShow`](../number.lm2#L3672):**
 
 ```lm2
-number\decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleShow(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -2750,7 +2750,7 @@ extern decDouble * decDoubleSubtract ( decDouble * , const decDouble * , const d
 **Call shape [`decDoubleSubtract`](../number.lm2#L4599):**
 
 ```lm2
-number\decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
@@ -2782,7 +2782,7 @@ extern int32_t decDoubleToBCD ( const decDouble * , int32_t * , uint8_t * )
 **Call shape [`decDoubleToBCD`](../number.lm2#L3767):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -2813,7 +2813,7 @@ extern char * decDoubleToEngString ( const decDouble * , char * )
 **Call shape [`decDoubleToEngString`](../number.lm2#L3684):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -2845,7 +2845,7 @@ extern int32_t decDoubleToInt32 ( const decDouble * , decContext * , enum roundi
 **Call shape [`decDoubleToInt32`](../number.lm2#L3706):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
@@ -2877,7 +2877,7 @@ extern int32_t decDoubleToInt32Exact ( const decDouble * , decContext * , enum r
 **Call shape [`decDoubleToInt32Exact`](../number.lm2#L3715):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
@@ -2909,7 +2909,7 @@ extern decDouble * decDoubleToIntegralExact ( decDouble * , const decDouble * , 
 **Call shape [`decDoubleToIntegralExact`](../number.lm2#L4679):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
@@ -2942,7 +2942,7 @@ extern decDouble * decDoubleToIntegralValue ( decDouble * , const decDouble * , 
 **Call shape [`decDoubleToIntegralValue`](../number.lm2#L4697):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
@@ -2974,7 +2974,7 @@ extern int32_t decDoubleToPacked ( const decDouble * , int32_t * , uint8_t * )
 **Call shape [`decDoubleToPacked`](../number.lm2#L3777):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -3005,7 +3005,7 @@ extern char * decDoubleToString ( const decDouble * , char * )
 **Call shape [`decDoubleToString`](../number.lm2#L3690):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -3037,7 +3037,7 @@ extern uint32_t decDoubleToUInt32 ( const decDouble * , decContext * , enum roun
 **Call shape [`decDoubleToUInt32`](../number.lm2#L3730):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToUInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
@@ -3069,7 +3069,7 @@ extern uint32_t decDoubleToUInt32Exact ( const decDouble * , decContext * , enum
 **Call shape [`decDoubleToUInt32Exact`](../number.lm2#L3739):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decDoubleToUInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
@@ -3100,7 +3100,7 @@ extern decQuad * decDoubleToWider ( const decDouble * , decQuad * )
 **Call shape [`decDoubleToWider`](../number.lm2#L3751):**
 
 ```lm2
-number\decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
+number.decimal\decnumber\decDoubleToWider(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
@@ -3128,7 +3128,7 @@ extern const char * decDoubleVersion ( void )
 **Call shape [`decDoubleVersion`](../number.lm2#L5941):**
 
 ```lm2
-number\decimal\decnumber\decDoubleVersion()
+number.decimal\decnumber\decDoubleVersion()
 ```
 
 <a id="worked-capi_4f60a11ef1901a7d"></a>
@@ -3137,7 +3137,7 @@ number\decimal\decnumber\decDoubleVersion()
 Save the address returned by `decDoubleVersion` and check it before accessing the data.
 
 ```lm2
-const: address :@char number\decimal\decnumber\decDoubleVersion()
+const: address :@char number.decimal\decnumber\decDoubleVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -3173,7 +3173,7 @@ extern decDouble * decDoubleXor ( decDouble * , const decDouble * , const decDou
 **Call shape [`decDoubleXor`](../number.lm2#L4607):**
 
 ```lm2
-number\decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decDoubleXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
@@ -3203,7 +3203,7 @@ extern decDouble * decDoubleZero ( decDouble * )
 **Call shape [`decDoubleZero`](../number.lm2#L6305):**
 
 ```lm2
-number\decimal\decnumber\decDoubleZero(input_arg1)
+number.decimal\decnumber\decDoubleZero(input_arg1)
 ```
 
 <a id="worked-capi_c75196c69b78055a"></a>
@@ -3212,7 +3212,7 @@ number\decimal\decnumber\decDoubleZero(input_arg1)
 Save the address returned by `decDoubleZero` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decDouble number\decimal\decnumber\decDoubleZero(inputDecDouble1)
+address :@number.decimal\decnumber\decDouble number.decimal\decnumber\decDoubleZero(inputDecDouble1)
 hasAddress :int (address != 0)
 ```
 
@@ -3249,7 +3249,7 @@ decNumber * decNumberAbs ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberAbs`](../number.lm2#L5095):**
 
 ```lm2
-number\decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:727](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-727)
@@ -3284,7 +3284,7 @@ decNumber * decNumberAdd ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberAdd`](../number.lm2#L4857):**
 
 ```lm2
-number\decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:759](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-759)
@@ -3317,7 +3317,7 @@ decNumber * decNumberAnd ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberAnd`](../number.lm2#L4865):**
 
 ```lm2
-number\decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-785)
@@ -3350,7 +3350,7 @@ enum decClass decNumberClass ( const decNumber * , decContext * )
 **Call shape [`decNumberClass`](../number.lm2#L3821):**
 
 ```lm2
-number\decimal\decnumber\decNumberClass(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberClass(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_975d5892d3a7c2ba"></a>
@@ -3360,11 +3360,11 @@ Collect the inputs of `decNumberClass` in one method description.
 
 ```lm2
 ReadDecNumberClass:
-    const: inputDecNumber1 :@number\decimal\decnumber\decNumber
-    inputDecContext2 :@number\decimal\decnumber\decContext
-    return: number\decimal\decnumber\enum_decClass
+    const: inputDecNumber1 :@number.decimal\decnumber\decNumber
+    inputDecContext2 :@number.decimal\decnumber\decContext
+    return: number.decimal\decnumber\enum_decClass
     run:
-        return: number\decimal\decnumber\decNumberClass(inputDecNumber1 inputDecContext2)
+        return: number.decimal\decnumber\decNumberClass(inputDecNumber1 inputDecContext2)
 ```
 
 Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -3396,7 +3396,7 @@ const char * decNumberClassToString ( enum decClass )
 **Call shape [`decNumberClassToString`](../number.lm2#L3632):**
 
 ```lm2
-number\decimal\decnumber\decNumberClassToString(input_arg1)
+number.decimal\decnumber\decNumberClassToString(input_arg1)
 ```
 
 **C implementation:** [decNumber.c:3325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3325)
@@ -3429,7 +3429,7 @@ decNumber * decNumberCompare ( decNumber * , const decNumber * , const decNumber
 **Call shape [`decNumberCompare`](../number.lm2#L4873):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-853)
@@ -3462,7 +3462,7 @@ decNumber * decNumberCompareSignal ( decNumber * , const decNumber * , const dec
 **Call shape [`decNumberCompareSignal`](../number.lm2#L4881):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:873](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-873)
@@ -3495,7 +3495,7 @@ decNumber * decNumberCompareTotal ( decNumber * , const decNumber * , const decN
 **Call shape [`decNumberCompareTotal`](../number.lm2#L4890):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberCompareTotal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:894](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-894)
@@ -3528,7 +3528,7 @@ decNumber * decNumberCompareTotalMag ( decNumber * , const decNumber * , const d
 **Call shape [`decNumberCompareTotalMag`](../number.lm2#L4899):**
 
 ```lm2
-number\decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberCompareTotalMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-915)
@@ -3559,7 +3559,7 @@ decNumber * decNumberCopy ( decNumber * , const decNumber * )
 **Call shape [`decNumberCopy`](../number.lm2#L4792):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberCopy(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3350)
@@ -3590,7 +3590,7 @@ decNumber * decNumberCopyAbs ( decNumber * , const decNumber * )
 **Call shape [`decNumberCopyAbs`](../number.lm2#L4798):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberCopyAbs(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3390](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3390)
@@ -3621,7 +3621,7 @@ decNumber * decNumberCopyNegate ( decNumber * , const decNumber * )
 **Call shape [`decNumberCopyNegate`](../number.lm2#L4804):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberCopyNegate(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3411](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3411)
@@ -3653,7 +3653,7 @@ decNumber * decNumberCopySign ( decNumber * , const decNumber * , const decNumbe
 **Call shape [`decNumberCopySign`](../number.lm2#L4817):**
 
 ```lm2
-number\decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3432)
@@ -3686,7 +3686,7 @@ decNumber * decNumberDivide ( decNumber * , const decNumber * , const decNumber 
 **Call shape [`decNumberDivide`](../number.lm2#L4907):**
 
 ```lm2
-number\decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-980)
@@ -3719,7 +3719,7 @@ decNumber * decNumberDivideInteger ( decNumber * , const decNumber * , const dec
 **Call shape [`decNumberDivideInteger`](../number.lm2#L4916):**
 
 ```lm2
-number\decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1003](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1003)
@@ -3751,7 +3751,7 @@ decNumber * decNumberExp ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberExp`](../number.lm2#L5102):**
 
 ```lm2
-number\decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberExp(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1036)
@@ -3785,7 +3785,7 @@ decNumber * decNumberFMA ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberFMA`](../number.lm2#L4841):**
 
 ```lm2
-number\decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+number.decimal\decnumber\decNumberFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [decNumber.c:1092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1092)
@@ -3818,7 +3818,7 @@ decNumber * decNumberFromInt32 ( decNumber * , int32_t )
 **Call shape [`decNumberFromInt32`](../number.lm2#L4780):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberFromInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-334)
@@ -3850,7 +3850,7 @@ decNumber * decNumberFromString ( decNumber * , const char * , decContext * )
 **Call shape [`decNumberFromString`](../number.lm2#L4753):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:478](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-478)
@@ -3881,7 +3881,7 @@ decNumber * decNumberFromUInt32 ( decNumber * , uint32_t )
 **Call shape [`decNumberFromUInt32`](../number.lm2#L5214):**
 
 ```lm2
-number\decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberFromUInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-347)
@@ -3912,7 +3912,7 @@ uint8_t * decNumberGetBCD ( const decNumber * , uint8_t * )
 **Call shape [`decNumberGetBCD`](../number.lm2#L3870):**
 
 ```lm2
-number\decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberGetBCD(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3455](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3455)
@@ -3944,7 +3944,7 @@ decNumber * decNumberInvert ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberInvert`](../number.lm2#L5109):**
 
 ```lm2
-number\decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1183](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1183)
@@ -3977,7 +3977,7 @@ int32_t decNumberIsNormal ( const decNumber * , decContext * )
 **Call shape [`decNumberIsNormal`](../number.lm2#L3833):**
 
 ```lm2
-number\decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberIsNormal(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3514)
@@ -4008,7 +4008,7 @@ int32_t decNumberIsSubnormal ( const decNumber * , decContext * )
 **Call shape [`decNumberIsSubnormal`](../number.lm2#L3839):**
 
 ```lm2
-number\decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberIsSubnormal(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:3534](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3534)
@@ -4040,7 +4040,7 @@ decNumber * decNumberLn ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberLn`](../number.lm2#L5116):**
 
 ```lm2
-number\decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberLn(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1256)
@@ -4072,7 +4072,7 @@ decNumber * decNumberLog10 ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberLog10`](../number.lm2#L5123):**
 
 ```lm2
-number\decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberLog10(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1384](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1384)
@@ -4104,7 +4104,7 @@ decNumber * decNumberLogB ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberLogB`](../number.lm2#L5131):**
 
 ```lm2
-number\decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1322](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1322)
@@ -4137,7 +4137,7 @@ decNumber * decNumberMax ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberMax`](../number.lm2#L4925):**
 
 ```lm2
-number\decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1532](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1532)
@@ -4170,7 +4170,7 @@ decNumber * decNumberMaxMag ( decNumber * , const decNumber * , const decNumber 
 **Call shape [`decNumberMaxMag`](../number.lm2#L4934):**
 
 ```lm2
-number\decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1555)
@@ -4203,7 +4203,7 @@ decNumber * decNumberMin ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberMin`](../number.lm2#L4943):**
 
 ```lm2
-number\decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1578)
@@ -4236,7 +4236,7 @@ decNumber * decNumberMinMag ( decNumber * , const decNumber * , const decNumber 
 **Call shape [`decNumberMinMag`](../number.lm2#L4952):**
 
 ```lm2
-number\decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1601](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1601)
@@ -4268,7 +4268,7 @@ decNumber * decNumberMinus ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberMinus`](../number.lm2#L5138):**
 
 ```lm2
-number\decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1626](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1626)
@@ -4301,7 +4301,7 @@ decNumber * decNumberMultiply ( decNumber * , const decNumber * , const decNumbe
 **Call shape [`decNumberMultiply`](../number.lm2#L4960):**
 
 ```lm2
-number\decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1900)
@@ -4333,7 +4333,7 @@ decNumber * decNumberNextMinus ( decNumber * , const decNumber * , decContext * 
 **Call shape [`decNumberNextMinus`](../number.lm2#L5146):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1656)
@@ -4365,7 +4365,7 @@ decNumber * decNumberNextPlus ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberNextPlus`](../number.lm2#L5154):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1692](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1692)
@@ -4398,7 +4398,7 @@ decNumber * decNumberNextToward ( decNumber * , const decNumber * , const decNum
 **Call shape [`decNumberNextToward`](../number.lm2#L4972):**
 
 ```lm2
-number\decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1732](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1732)
@@ -4432,7 +4432,7 @@ decNumber * decNumberNormalize ( decNumber * , const decNumber * , decContext * 
 **Call shape [`decNumberNormalize`](../number.lm2#L5164):**
 
 ```lm2
-number\decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberNormalize(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:2302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2302)
@@ -4465,7 +4465,7 @@ decNumber * decNumberOr ( decNumber * , const decNumber * , const decNumber * , 
 **Call shape [`decNumberOr`](../number.lm2#L4980):**
 
 ```lm2
-number\decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1800)
@@ -4497,7 +4497,7 @@ decNumber * decNumberPlus ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberPlus`](../number.lm2#L5171):**
 
 ```lm2
-number\decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:1870](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1870)
@@ -4530,7 +4530,7 @@ decNumber * decNumberPower ( decNumber * , const decNumber * , const decNumber *
 **Call shape [`decNumberPower`](../number.lm2#L4988):**
 
 ```lm2
-number\decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberPower(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:1937](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-1937)
@@ -4563,7 +4563,7 @@ decNumber * decNumberQuantize ( decNumber * , const decNumber * , const decNumbe
 **Call shape [`decNumberQuantize`](../number.lm2#L5002):**
 
 ```lm2
-number\decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2282](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2282)
@@ -4595,7 +4595,7 @@ decNumber * decNumberReduce ( decNumber * , const decNumber * , decContext * )
 **Call shape [`decNumberReduce`](../number.lm2#L5180):**
 
 ```lm2
-number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_15cb34d884e11f88"></a>
@@ -4604,7 +4604,7 @@ number\decimal\decnumber\decNumberReduce(input_arg1 input_arg2 input_arg3)
 Save the address returned by `decNumberReduce` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberReduce(inputDecNumber1 inputDecNumber2 inputDecContext3)
 hasAddress :int (address != 0)
 ```
 
@@ -4640,7 +4640,7 @@ decNumber * decNumberRemainder ( decNumber * , const decNumber * , const decNumb
 **Call shape [`decNumberRemainder`](../number.lm2#L5010):**
 
 ```lm2
-number\decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2391)
@@ -4673,7 +4673,7 @@ decNumber * decNumberRemainderNear ( decNumber * , const decNumber * , const dec
 **Call shape [`decNumberRemainderNear`](../number.lm2#L5019):**
 
 ```lm2
-number\decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2414](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2414)
@@ -4706,7 +4706,7 @@ decNumber * decNumberRescale ( decNumber * , const decNumber * , const decNumber
 **Call shape [`decNumberRescale`](../number.lm2#L5033):**
 
 ```lm2
-number\decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberRescale(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2371](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2371)
@@ -4739,7 +4739,7 @@ decNumber * decNumberRotate ( decNumber * , const decNumber * , const decNumber 
 **Call shape [`decNumberRotate`](../number.lm2#L5043):**
 
 ```lm2
-number\decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2450](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2450)
@@ -4771,7 +4771,7 @@ decNumber * decNumberSameQuantum ( decNumber * , const decNumber * , const decNu
 **Call shape [`decNumberSameQuantum`](../number.lm2#L4824):**
 
 ```lm2
-number\decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberSameQuantum(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:2571](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2571)
@@ -4804,7 +4804,7 @@ decNumber * decNumberScaleB ( decNumber * , const decNumber * , const decNumber 
 **Call shape [`decNumberScaleB`](../number.lm2#L5054):**
 
 ```lm2
-number\decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2606](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2606)
@@ -4836,7 +4836,7 @@ decNumber * decNumberSetBCD ( decNumber * , const uint8_t * , uint32_t )
 **Call shape [`decNumberSetBCD`](../number.lm2#L4767):**
 
 ```lm2
-number\decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberSetBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:3489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3489)
@@ -4869,7 +4869,7 @@ decNumber * decNumberShift ( decNumber * , const decNumber * , const decNumber *
 **Call shape [`decNumberShift`](../number.lm2#L5064):**
 
 ```lm2
-number\decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:2672](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2672)
@@ -4901,7 +4901,7 @@ decNumber * decNumberSquareRoot ( decNumber * , const decNumber * , decContext *
 **Call shape [`decNumberSquareRoot`](../number.lm2#L5187):**
 
 ```lm2
-number\decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberSquareRoot(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:2801](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-2801)
@@ -4934,7 +4934,7 @@ decNumber * decNumberSubtract ( decNumber * , const decNumber * , const decNumbe
 **Call shape [`decNumberSubtract`](../number.lm2#L5072):**
 
 ```lm2
-number\decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:3143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3143)
@@ -4965,7 +4965,7 @@ char * decNumberToEngString ( const decNumber * , char * )
 **Call shape [`decNumberToEngString`](../number.lm2#L3802):**
 
 ```lm2
-number\decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-453)
@@ -4996,7 +4996,7 @@ int32_t decNumberToInt32 ( const decNumber * , decContext * )
 **Call shape [`decNumberToInt32`](../number.lm2#L3846):**
 
 ```lm2
-number\decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberToInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:369](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-369)
@@ -5028,7 +5028,7 @@ decNumber * decNumberToIntegralExact ( decNumber * , const decNumber * , decCont
 **Call shape [`decNumberToIntegralExact`](../number.lm2#L5194):**
 
 ```lm2
-number\decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:3176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3176)
@@ -5060,7 +5060,7 @@ decNumber * decNumberToIntegralValue ( decNumber * , const decNumber * , decCont
 **Call shape [`decNumberToIntegralValue`](../number.lm2#L5202):**
 
 ```lm2
-number\decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decNumberToIntegralValue(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decNumber.c:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3206)
@@ -5091,7 +5091,7 @@ char * decNumberToString ( const decNumber * , char * )
 **Call shape [`decNumberToString`](../number.lm2#L3808):**
 
 ```lm2
-number\decimal\decnumber\decNumberToString(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:448](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-448)
@@ -5122,7 +5122,7 @@ uint32_t decNumberToUInt32 ( const decNumber * , decContext * )
 **Call shape [`decNumberToUInt32`](../number.lm2#L3858):**
 
 ```lm2
-number\decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decNumberToUInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decNumber.c:405](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-405)
@@ -5152,7 +5152,7 @@ decNumber * decNumberTrim ( decNumber * )
 **Call shape [`decNumberTrim`](../number.lm2#L6315):**
 
 ```lm2
-number\decimal\decnumber\decNumberTrim(input_arg1)
+number.decimal\decnumber\decNumberTrim(input_arg1)
 ```
 
 <a id="worked-capi_b489eb12714725c3"></a>
@@ -5161,7 +5161,7 @@ number\decimal\decnumber\decNumberTrim(input_arg1)
 Save the address returned by `decNumberTrim` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberTrim(inputDecNumber1)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberTrim(inputDecNumber1)
 hasAddress :int (address != 0)
 ```
 
@@ -5192,7 +5192,7 @@ const char * decNumberVersion ( void )
 **Call shape [`decNumberVersion`](../number.lm2#L5946):**
 
 ```lm2
-number\decimal\decnumber\decNumberVersion()
+number.decimal\decnumber\decNumberVersion()
 ```
 
 **C implementation:** [decNumber.c:3573](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3573)
@@ -5225,7 +5225,7 @@ decNumber * decNumberXor ( decNumber * , const decNumber * , const decNumber * ,
 **Call shape [`decNumberXor`](../number.lm2#L5080):**
 
 ```lm2
-number\decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decNumberXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decNumber.c:3232](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecNumber.c&lang=en#line-3232)
@@ -5257,7 +5257,7 @@ decNumber * decNumberZero ( decNumber * )
 **Call shape [`decNumberZero`](../number.lm2#L6321):**
 
 ```lm2
-number\decimal\decnumber\decNumberZero(input_arg1)
+number.decimal\decnumber\decNumberZero(input_arg1)
 ```
 
 <a id="worked-capi_77e9bdf974669374"></a>
@@ -5266,7 +5266,7 @@ number\decimal\decnumber\decNumberZero(input_arg1)
 Save the address returned by `decNumberZero` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decNumberZero(inputDecNumber1)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decNumberZero(inputDecNumber1)
 hasAddress :int (address != 0)
 ```
 
@@ -5304,7 +5304,7 @@ uint8_t * decPackedFromNumber ( uint8_t * , int32_t , int32_t * , const decNumbe
 **Call shape [`decPackedFromNumber`](../number.lm2#L5932):**
 
 ```lm2
-number\decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decPackedFromNumber(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decPacked.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-59)
@@ -5337,7 +5337,7 @@ decNumber * decPackedToNumber ( const uint8_t * , int32_t , const int32_t * , de
 **Call shape [`decPackedToNumber`](../number.lm2#L3649):**
 
 ```lm2
-number\decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decPackedToNumber(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decPacked.c:147](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecPacked.c&lang=en#line-147)
@@ -5371,7 +5371,7 @@ extern decQuad * decQuadAbs ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadAbs`](../number.lm2#L5573):**
 
 ```lm2
-number\decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadAbs(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1069 (decFloatAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1069)
@@ -5404,7 +5404,7 @@ extern decQuad * decQuadAdd ( decQuad * , const decQuad * , const decQuad * , de
 **Call shape [`decQuadAdd`](../number.lm2#L5394):**
 
 ```lm2
-number\decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadAdd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1102 (decFloatAdd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1102)
@@ -5437,7 +5437,7 @@ extern decQuad * decQuadAnd ( decQuad * , const decQuad * , const decQuad * , de
 **Call shape [`decQuadAnd`](../number.lm2#L5402):**
 
 ```lm2
-number\decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadAnd(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1582 (decFloatAnd)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1582)
@@ -5470,7 +5470,7 @@ extern decQuad * decQuadCanonical ( decQuad * , const decQuad * )
 **Call shape [`decQuadCanonical`](../number.lm2#L5317):**
 
 ```lm2
-number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_15e59e89f85bcd92"></a>
@@ -5479,7 +5479,7 @@ number\decimal\decnumber\decQuadCanonical(input_arg1 input_arg2)
 Save the address returned by `decQuadCanonical` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
+address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadCanonical(inputDecQuad1 inputDecQuad2)
 hasAddress :int (address != 0)
 ```
 
@@ -5514,7 +5514,7 @@ extern enum decClass decQuadClass ( const decQuad * )
 **Call shape [`decQuadClass`](../number.lm2#L6120):**
 
 ```lm2
-number\decimal\decnumber\decQuadClass(input_arg1)
+number.decimal\decnumber\decQuadClass(input_arg1)
 ```
 
 <a id="worked-capi_7c6b18ee2f4851bf"></a>
@@ -5524,10 +5524,10 @@ Collect the inputs of `decQuadClass` in one method description.
 
 ```lm2
 ReadDecQuadClass:
-    const: inputDecQuad1 :@number\decimal\decnumber\decQuad
-    return: number\decimal\decnumber\enum_decClass
+    const: inputDecQuad1 :@number.decimal\decnumber\decQuad
+    return: number.decimal\decnumber\enum_decClass
     run:
-        return: number\decimal\decnumber\decQuadClass(inputDecQuad1)
+        return: number.decimal\decnumber\decQuadClass(inputDecQuad1)
 ```
 
 Calling `run` yields a `enum_decClass` value that another method of the same input type can receive.
@@ -5559,7 +5559,7 @@ extern const char * decQuadClassString ( const decQuad * )
 **Call shape [`decQuadClassString`](../number.lm2#L6110):**
 
 ```lm2
-number\decimal\decnumber\decQuadClassString(input_arg1)
+number.decimal\decnumber\decQuadClassString(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:1653 (decFloatClassString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1653)
@@ -5594,7 +5594,7 @@ extern decQuad * decQuadCompare ( decQuad * , const decQuad * , const decQuad * 
 **Call shape [`decQuadCompare`](../number.lm2#L5411):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadCompare(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1677 (decFloatCompare)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1677)
@@ -5627,7 +5627,7 @@ extern decQuad * decQuadCompareSignal ( decQuad * , const decQuad * , const decQ
 **Call shape [`decQuadCompareSignal`](../number.lm2#L5419):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadCompareSignal(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1701 (decFloatCompareSignal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1701)
@@ -5659,7 +5659,7 @@ extern decQuad * decQuadCompareTotal ( decQuad * , const decQuad * , const decQu
 **Call shape [`decQuadCompareTotal`](../number.lm2#L5348):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadCompareTotal(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1727 (decFloatCompareTotal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1727)
@@ -5691,7 +5691,7 @@ extern decQuad * decQuadCompareTotalMag ( decQuad * , const decQuad * , const de
 **Call shape [`decQuadCompareTotalMag`](../number.lm2#L5355):**
 
 ```lm2
-number\decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadCompareTotalMag(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1793 (decFloatCompareTotalMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1793)
@@ -5722,7 +5722,7 @@ extern decQuad * decQuadCopy ( decQuad * , const decQuad * )
 **Call shape [`decQuadCopy`](../number.lm2#L5323):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadCopy(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1817 (decFloatCopy)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1817)
@@ -5753,7 +5753,7 @@ extern decQuad * decQuadCopyAbs ( decQuad * , const decQuad * )
 **Call shape [`decQuadCopyAbs`](../number.lm2#L5329):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadCopyAbs(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1831 (decFloatCopyAbs)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1831)
@@ -5784,7 +5784,7 @@ extern decQuad * decQuadCopyNegate ( decQuad * , const decQuad * )
 **Call shape [`decQuadCopyNegate`](../number.lm2#L5335):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadCopyNegate(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:1846 (decFloatCopyNegate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1846)
@@ -5816,7 +5816,7 @@ extern decQuad * decQuadCopySign ( decQuad * , const decQuad * , const decQuad *
 **Call shape [`decQuadCopySign`](../number.lm2#L5362):**
 
 ```lm2
-number\decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadCopySign(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:1862 (decFloatCopySign)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1862)
@@ -5846,7 +5846,7 @@ extern uint32_t decQuadDigits ( const decQuad * )
 **Call shape [`decQuadDigits`](../number.lm2#L6138):**
 
 ```lm2
-number\decimal\decnumber\decQuadDigits(input_arg1)
+number.decimal\decnumber\decQuadDigits(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:1891 (decFloatDigits)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1891)
@@ -5879,7 +5879,7 @@ extern decQuad * decQuadDivide ( decQuad * , const decQuad * , const decQuad * ,
 **Call shape [`decQuadDivide`](../number.lm2#L5427):**
 
 ```lm2
-number\decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadDivide(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1963 (decFloatDivide)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1963)
@@ -5912,7 +5912,7 @@ extern decQuad * decQuadDivideInteger ( decQuad * , const decQuad * , const decQ
 **Call shape [`decQuadDivideInteger`](../number.lm2#L5435):**
 
 ```lm2
-number\decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadDivideInteger(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:1979 (decFloatDivideInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1979)
@@ -5946,7 +5946,7 @@ extern decQuad * decQuadFMA ( decQuad * , const decQuad * , const decQuad * , co
 **Call shape [`decQuadFMA`](../number.lm2#L5378):**
 
 ```lm2
-number\decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+number.decimal\decnumber\decQuadFMA(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [decBasic.c:1996 (decFloatFMA)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-1996)
@@ -5981,7 +5981,7 @@ extern decQuad * decQuadFromBCD ( decQuad * , int32_t , const uint8_t * , int32_
 **Call shape [`decQuadFromBCD`](../number.lm2#L5304):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -6012,7 +6012,7 @@ extern decQuad * decQuadFromInt32 ( decQuad * , int32_t )
 **Call shape [`decQuadFromInt32`](../number.lm2#L5256):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadFromInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:2274 (decFloatFromInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2274)
@@ -6044,7 +6044,7 @@ extern decQuad * decQuadFromPacked ( decQuad * , int32_t , const uint8_t * )
 **Call shape [`decQuadFromPacked`](../number.lm2#L5274):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -6076,7 +6076,7 @@ extern decQuad * decQuadFromPackedChecked ( decQuad * , int32_t , const uint8_t 
 **Call shape [`decQuadFromPackedChecked`](../number.lm2#L5284):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -6108,7 +6108,7 @@ extern decQuad * decQuadFromString ( decQuad * , const char * , decContext * )
 **Call shape [`decQuadFromString`](../number.lm2#L5229):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -6139,7 +6139,7 @@ extern decQuad * decQuadFromUInt32 ( decQuad * , uint32_t )
 **Call shape [`decQuadFromUInt32`](../number.lm2#L5674):**
 
 ```lm2
-number\decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadFromUInt32(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:2309 (decFloatFromUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2309)
@@ -6170,7 +6170,7 @@ extern int32_t decQuadGetCoefficient ( const decQuad * , uint8_t * )
 **Call shape [`decQuadGetCoefficient`](../number.lm2#L3987):**
 
 ```lm2
-number\decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadGetCoefficient(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -6200,7 +6200,7 @@ extern int32_t decQuadGetExponent ( const decQuad * )
 **Call shape [`decQuadGetExponent`](../number.lm2#L6129):**
 
 ```lm2
-number\decimal\decnumber\decQuadGetExponent(input_arg1)
+number.decimal\decnumber\decQuadGetExponent(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -6232,7 +6232,7 @@ extern decQuad * decQuadInvert ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadInvert`](../number.lm2#L5580):**
 
 ```lm2
-number\decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadInvert(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2339 (decFloatInvert)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2339)
@@ -6262,7 +6262,7 @@ extern uint32_t decQuadIsCanonical ( const decQuad * )
 **Call shape [`decQuadIsCanonical`](../number.lm2#L6143):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsCanonical(input_arg1)
+number.decimal\decnumber\decQuadIsCanonical(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2367 (decFloatIsCanonical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2367)
@@ -6292,7 +6292,7 @@ extern uint32_t decQuadIsFinite ( const decQuad * )
 **Call shape [`decQuadIsFinite`](../number.lm2#L6148):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsFinite(input_arg1)
+number.decimal\decnumber\decQuadIsFinite(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2409 (decFloatIsFinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2409)
@@ -6322,7 +6322,7 @@ extern uint32_t decQuadIsInfinite ( const decQuad * )
 **Call shape [`decQuadIsInfinite`](../number.lm2#L6153):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsInfinite(input_arg1)
+number.decimal\decnumber\decQuadIsInfinite(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2412 (decFloatIsInfinite)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2412)
@@ -6352,7 +6352,7 @@ extern uint32_t decQuadIsInteger ( const decQuad * )
 **Call shape [`decQuadIsInteger`](../number.lm2#L6158):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsInteger(input_arg1)
+number.decimal\decnumber\decQuadIsInteger(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2415 (decFloatIsInteger)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2415)
@@ -6382,7 +6382,7 @@ extern uint32_t decQuadIsLogical ( const decQuad * )
 **Call shape [`decQuadIsLogical`](../number.lm2#L6164):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsLogical(input_arg1)
+number.decimal\decnumber\decQuadIsLogical(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2418 (decFloatIsLogical)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2418)
@@ -6412,7 +6412,7 @@ extern uint32_t decQuadIsNaN ( const decQuad * )
 **Call shape [`decQuadIsNaN`](../number.lm2#L6169):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNaN(input_arg1)
+number.decimal\decnumber\decQuadIsNaN(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2421 (decFloatIsNaN)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2421)
@@ -6442,7 +6442,7 @@ extern uint32_t decQuadIsNegative ( const decQuad * )
 **Call shape [`decQuadIsNegative`](../number.lm2#L6174):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNegative(input_arg1)
+number.decimal\decnumber\decQuadIsNegative(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2424 (decFloatIsNegative)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2424)
@@ -6472,7 +6472,7 @@ extern uint32_t decQuadIsNormal ( const decQuad * )
 **Call shape [`decQuadIsNormal`](../number.lm2#L6179):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsNormal(input_arg1)
+number.decimal\decnumber\decQuadIsNormal(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2427 (decFloatIsNormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2427)
@@ -6502,7 +6502,7 @@ extern uint32_t decQuadIsPositive ( const decQuad * )
 **Call shape [`decQuadIsPositive`](../number.lm2#L6184):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsPositive(input_arg1)
+number.decimal\decnumber\decQuadIsPositive(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2436 (decFloatIsPositive)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2436)
@@ -6532,7 +6532,7 @@ extern uint32_t decQuadIsSignaling ( const decQuad * )
 **Call shape [`decQuadIsSignaling`](../number.lm2#L6189):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSignaling(input_arg1)
+number.decimal\decnumber\decQuadIsSignaling(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2439 (decFloatIsSignaling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2439)
@@ -6562,7 +6562,7 @@ extern uint32_t decQuadIsSignalling ( const decQuad * )
 **Call shape [`decQuadIsSignalling`](../number.lm2#L6194):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSignalling(input_arg1)
+number.decimal\decnumber\decQuadIsSignalling(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2442 (decFloatIsSignalling)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2442)
@@ -6592,7 +6592,7 @@ extern uint32_t decQuadIsSigned ( const decQuad * )
 **Call shape [`decQuadIsSigned`](../number.lm2#L6199):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSigned(input_arg1)
+number.decimal\decnumber\decQuadIsSigned(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2445 (decFloatIsSigned)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2445)
@@ -6622,7 +6622,7 @@ extern uint32_t decQuadIsSubnormal ( const decQuad * )
 **Call shape [`decQuadIsSubnormal`](../number.lm2#L6204):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsSubnormal(input_arg1)
+number.decimal\decnumber\decQuadIsSubnormal(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2448 (decFloatIsSubnormal)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2448)
@@ -6652,7 +6652,7 @@ extern uint32_t decQuadIsZero ( const decQuad * )
 **Call shape [`decQuadIsZero`](../number.lm2#L6209):**
 
 ```lm2
-number\decimal\decnumber\decQuadIsZero(input_arg1)
+number.decimal\decnumber\decQuadIsZero(input_arg1)
 ```
 
 **C implementation:** [decBasic.c:2456 (decFloatIsZero)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2456)
@@ -6684,7 +6684,7 @@ extern decQuad * decQuadLogB ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadLogB`](../number.lm2#L5587):**
 
 ```lm2
-number\decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadLogB(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2475 (decFloatLogB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2475)
@@ -6717,7 +6717,7 @@ extern decQuad * decQuadMax ( decQuad * , const decQuad * , const decQuad * , de
 **Call shape [`decQuadMax`](../number.lm2#L5443):**
 
 ```lm2
-number\decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadMax(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2519 (decFloatMax)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2519)
@@ -6750,7 +6750,7 @@ extern decQuad * decQuadMaxMag ( decQuad * , const decQuad * , const decQuad * ,
 **Call shape [`decQuadMaxMag`](../number.lm2#L5451):**
 
 ```lm2
-number\decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadMaxMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2552 (decFloatMaxMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2552)
@@ -6783,7 +6783,7 @@ extern decQuad * decQuadMin ( decQuad * , const decQuad * , const decQuad * , de
 **Call shape [`decQuadMin`](../number.lm2#L5459):**
 
 ```lm2
-number\decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadMin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2578 (decFloatMin)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2578)
@@ -6816,7 +6816,7 @@ extern decQuad * decQuadMinMag ( decQuad * , const decQuad * , const decQuad * ,
 **Call shape [`decQuadMinMag`](../number.lm2#L5467):**
 
 ```lm2
-number\decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadMinMag(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2611 (decFloatMinMag)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2611)
@@ -6848,7 +6848,7 @@ extern decQuad * decQuadMinus ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadMinus`](../number.lm2#L5594):**
 
 ```lm2
-number\decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2640 (decFloatMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2640)
@@ -6881,7 +6881,7 @@ extern decQuad * decQuadMultiply ( decQuad * , const decQuad * , const decQuad *
 **Call shape [`decQuadMultiply`](../number.lm2#L5475):**
 
 ```lm2
-number\decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadMultiply(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2659 (decFloatMultiply)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2659)
@@ -6913,7 +6913,7 @@ extern decQuad * decQuadNextMinus ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadNextMinus`](../number.lm2#L5601):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadNextMinus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2692 (decFloatNextMinus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2692)
@@ -6945,7 +6945,7 @@ extern decQuad * decQuadNextPlus ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadNextPlus`](../number.lm2#L5608):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadNextPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2735 (decFloatNextPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2735)
@@ -6978,7 +6978,7 @@ extern decQuad * decQuadNextToward ( decQuad * , const decQuad * , const decQuad
 **Call shape [`decQuadNextToward`](../number.lm2#L5483):**
 
 ```lm2
-number\decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadNextToward(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2781 (decFloatNextToward)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2781)
@@ -7011,7 +7011,7 @@ extern decQuad * decQuadOr ( decQuad * , const decQuad * , const decQuad * , dec
 **Call shape [`decQuadOr`](../number.lm2#L5491):**
 
 ```lm2
-number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 <a id="worked-capi_6c0bc4e5740f232e"></a>
@@ -7020,7 +7020,7 @@ number\decimal\decnumber\decQuadOr(input_arg1 input_arg2 input_arg3 input_arg4)
 Save the address returned by `decQuadOr` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
+address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadOr(inputDecQuad1 inputDecQuad2 inputDecQuad3 inputDecContext4)
 hasAddress :int (address != 0)
 ```
 
@@ -7055,7 +7055,7 @@ extern decQuad * decQuadPlus ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadPlus`](../number.lm2#L5615):**
 
 ```lm2
-number\decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadPlus(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:2879 (decFloatPlus)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2879)
@@ -7088,7 +7088,7 @@ extern decQuad * decQuadQuantize ( decQuad * , const decQuad * , const decQuad *
 **Call shape [`decQuadQuantize`](../number.lm2#L5499):**
 
 ```lm2
-number\decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadQuantize(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:2899 (decFloatQuantize)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-2899)
@@ -7118,7 +7118,7 @@ extern uint32_t decQuadRadix ( const decQuad * )
 **Call shape [`decQuadRadix`](../number.lm2#L6214):**
 
 ```lm2
-number\decimal\decnumber\decQuadRadix(input_arg1)
+number.decimal\decnumber\decQuadRadix(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
@@ -7150,7 +7150,7 @@ extern decQuad * decQuadReduce ( decQuad * , const decQuad * , decContext * )
 **Call shape [`decQuadReduce`](../number.lm2#L5622):**
 
 ```lm2
-number\decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadReduce(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3189 (decFloatReduce)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3189)
@@ -7183,7 +7183,7 @@ extern decQuad * decQuadRemainder ( decQuad * , const decQuad * , const decQuad 
 **Call shape [`decQuadRemainder`](../number.lm2#L5507):**
 
 ```lm2
-number\decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadRemainder(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3226 (decFloatRemainder)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3226)
@@ -7216,7 +7216,7 @@ extern decQuad * decQuadRemainderNear ( decQuad * , const decQuad * , const decQ
 **Call shape [`decQuadRemainderNear`](../number.lm2#L5515):**
 
 ```lm2
-number\decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadRemainderNear(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3243 (decFloatRemainderNear)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3243)
@@ -7249,7 +7249,7 @@ extern decQuad * decQuadRotate ( decQuad * , const decQuad * , const decQuad * ,
 **Call shape [`decQuadRotate`](../number.lm2#L5525):**
 
 ```lm2
-number\decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadRotate(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3268 (decFloatRotate)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3268)
@@ -7280,7 +7280,7 @@ extern uint32_t decQuadSameQuantum ( const decQuad * , const decQuad * )
 **Call shape [`decQuadSameQuantum`](../number.lm2#L6101):**
 
 ```lm2
-number\decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadSameQuantum(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decBasic.c:3328 (decFloatSameQuantum)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3328)
@@ -7313,7 +7313,7 @@ extern decQuad * decQuadScaleB ( decQuad * , const decQuad * , const decQuad * ,
 **Call shape [`decQuadScaleB`](../number.lm2#L5534):**
 
 ```lm2
-number\decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadScaleB(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3353 (decFloatScaleB)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3353)
@@ -7345,7 +7345,7 @@ extern decQuad * decQuadSetCoefficient ( decQuad * , const uint8_t * , int32_t )
 **Call shape [`decQuadSetCoefficient`](../number.lm2#L5244):**
 
 ```lm2
-number\decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -7377,7 +7377,7 @@ extern decQuad * decQuadSetExponent ( decQuad * , decContext * , int32_t )
 **Call shape [`decQuadSetExponent`](../number.lm2#L5662):**
 
 ```lm2
-number\decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -7410,7 +7410,7 @@ extern decQuad * decQuadShift ( decQuad * , const decQuad * , const decQuad * , 
 **Call shape [`decQuadShift`](../number.lm2#L5542):**
 
 ```lm2
-number\decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadShift(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3398 (decFloatShift)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3398)
@@ -7439,7 +7439,7 @@ extern void decQuadShow ( const decQuad * , const char * )
 **Call shape [`decQuadShow`](../number.lm2#L3881):**
 
 ```lm2
-number\decimal\decnumber\decQuadShow(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadShow(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -7472,7 +7472,7 @@ extern decQuad * decQuadSubtract ( decQuad * , const decQuad * , const decQuad *
 **Call shape [`decQuadSubtract`](../number.lm2#L5550):**
 
 ```lm2
-number\decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadSubtract(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3457 (decFloatSubtract)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3457)
@@ -7504,7 +7504,7 @@ extern int32_t decQuadToBCD ( const decQuad * , int32_t * , uint8_t * )
 **Call shape [`decQuadToBCD`](../number.lm2#L3964):**
 
 ```lm2
-number\decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -7535,7 +7535,7 @@ extern char * decQuadToEngString ( const decQuad * , char * )
 **Call shape [`decQuadToEngString`](../number.lm2#L3893):**
 
 ```lm2
-number\decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -7567,7 +7567,7 @@ extern int32_t decQuadToInt32 ( const decQuad * , decContext * , enum rounding )
 **Call shape [`decQuadToInt32`](../number.lm2#L3915):**
 
 ```lm2
-number\decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3488 (decFloatToInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3488)
@@ -7599,7 +7599,7 @@ extern int32_t decQuadToInt32Exact ( const decQuad * , decContext * , enum round
 **Call shape [`decQuadToInt32Exact`](../number.lm2#L3924):**
 
 ```lm2
-number\decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3492 (decFloatToInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3492)
@@ -7631,7 +7631,7 @@ extern decQuad * decQuadToIntegralExact ( decQuad * , const decQuad * , decConte
 **Call shape [`decQuadToIntegralExact`](../number.lm2#L5630):**
 
 ```lm2
-number\decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToIntegralExact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3512 (decFloatToIntegralExact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3512)
@@ -7664,7 +7664,7 @@ extern decQuad * decQuadToIntegralValue ( decQuad * , const decQuad * , decConte
 **Call shape [`decQuadToIntegralValue`](../number.lm2#L5648):**
 
 ```lm2
-number\decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadToIntegralValue(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3508 (decFloatToIntegralValue)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3508)
@@ -7696,7 +7696,7 @@ extern int32_t decQuadToPacked ( const decQuad * , int32_t * , uint8_t * )
 **Call shape [`decQuadToPacked`](../number.lm2#L3974):**
 
 ```lm2
-number\decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -7727,7 +7727,7 @@ extern char * decQuadToString ( const decQuad * , char * )
 **Call shape [`decQuadToString`](../number.lm2#L3899):**
 
 ```lm2
-number\decimal\decnumber\decQuadToString(input_arg1 input_arg2)
+number.decimal\decnumber\decQuadToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -7759,7 +7759,7 @@ extern uint32_t decQuadToUInt32 ( const decQuad * , decContext * , enum rounding
 **Call shape [`decQuadToUInt32`](../number.lm2#L3939):**
 
 ```lm2
-number\decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToUInt32(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3480 (decFloatToUInt32)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3480)
@@ -7791,7 +7791,7 @@ extern uint32_t decQuadToUInt32Exact ( const decQuad * , decContext * , enum rou
 **Call shape [`decQuadToUInt32Exact`](../number.lm2#L3948):**
 
 ```lm2
-number\decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decQuadToUInt32Exact(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decBasic.c:3484 (decFloatToUInt32Exact)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3484)
@@ -7819,7 +7819,7 @@ extern const char * decQuadVersion ( void )
 **Call shape [`decQuadVersion`](../number.lm2#L5951):**
 
 ```lm2
-number\decimal\decnumber\decQuadVersion()
+number.decimal\decnumber\decQuadVersion()
 ```
 
 <a id="worked-capi_711a0c6df7239916"></a>
@@ -7828,7 +7828,7 @@ number\decimal\decnumber\decQuadVersion()
 Save the address returned by `decQuadVersion` and check it before accessing the data.
 
 ```lm2
-const: address :@char number\decimal\decnumber\decQuadVersion()
+const: address :@char number.decimal\decnumber\decQuadVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -7864,7 +7864,7 @@ extern decQuad * decQuadXor ( decQuad * , const decQuad * , const decQuad * , de
 **Call shape [`decQuadXor`](../number.lm2#L5558):**
 
 ```lm2
-number\decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decQuadXor(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decBasic.c:3528 (decFloatXor)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecBasic.c&lang=en#line-3528)
@@ -7894,7 +7894,7 @@ extern decQuad * decQuadZero ( decQuad * )
 **Call shape [`decQuadZero`](../number.lm2#L6331):**
 
 ```lm2
-number\decimal\decnumber\decQuadZero(input_arg1)
+number.decimal\decnumber\decQuadZero(input_arg1)
 ```
 
 <a id="worked-capi_eff61ca56b0e4818"></a>
@@ -7903,7 +7903,7 @@ number\decimal\decnumber\decQuadZero(input_arg1)
 Save the address returned by `decQuadZero` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decQuad number\decimal\decnumber\decQuadZero(inputDecQuad1)
+address :@number.decimal\decnumber\decQuad number.decimal\decnumber\decQuadZero(inputDecQuad1)
 hasAddress :int (address != 0)
 ```
 
@@ -7937,7 +7937,7 @@ extern void decShowNum ( const bcdnum * , const char * )
 **Call shape [`decShowNum`](../number.lm2#L3661):**
 
 ```lm2
-number\decimal\decnumber\decShowNum(input_arg1 input_arg2)
+number.decimal\decnumber\decShowNum(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1784)
@@ -7972,7 +7972,7 @@ extern decSingle * decSingleFromBCD ( decSingle * , int32_t , const uint8_t * , 
 **Call shape [`decSingleFromBCD`](../number.lm2#L5752):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
+number.decimal\decnumber\decSingleFromBCD(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [decCommon.c:577 (decFloatFromBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-577)
@@ -8004,7 +8004,7 @@ extern decSingle * decSingleFromPacked ( decSingle * , int32_t , const uint8_t *
 **Call shape [`decSingleFromPacked`](../number.lm2#L5722):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleFromPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:664 (decFloatFromPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-664)
@@ -8036,7 +8036,7 @@ extern decSingle * decSingleFromPackedChecked ( decSingle * , int32_t , const ui
 **Call shape [`decSingleFromPackedChecked`](../number.lm2#L5732):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleFromPackedChecked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:708 (decFloatFromPackedChecked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-708)
@@ -8068,7 +8068,7 @@ extern decSingle * decSingleFromString ( decSingle * , const char * , decContext
 **Call shape [`decSingleFromString`](../number.lm2#L5689):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleFromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:776 (decFloatFromString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-776)
@@ -8100,7 +8100,7 @@ extern decSingle * decSingleFromWider ( decSingle * , const decDouble * , decCon
 **Call shape [`decSingleFromWider`](../number.lm2#L5766):**
 
 ```lm2
-number\decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleFromWider(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1018 (decFloatFromWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1018)
@@ -8131,7 +8131,7 @@ extern int32_t decSingleGetCoefficient ( const decSingle * , uint8_t * )
 **Call shape [`decSingleGetCoefficient`](../number.lm2#L4067):**
 
 ```lm2
-number\decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
+number.decimal\decnumber\decSingleGetCoefficient(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1058 (decFloatGetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1058)
@@ -8161,7 +8161,7 @@ extern int32_t decSingleGetExponent ( const decSingle * )
 **Call shape [`decSingleGetExponent`](../number.lm2#L6224):**
 
 ```lm2
-number\decimal\decnumber\decSingleGetExponent(input_arg1)
+number.decimal\decnumber\decSingleGetExponent(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1078 (decFloatGetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1078)
@@ -8193,7 +8193,7 @@ extern uint32_t decSingleRadix ( const decSingle * )
 **Call shape [`decSingleRadix`](../number.lm2#L6234):**
 
 ```lm2
-number\decimal\decnumber\decSingleRadix(input_arg1)
+number.decimal\decnumber\decSingleRadix(input_arg1)
 ```
 
 **C implementation:** [decCommon.c:1142 (decFloatRadix)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1142)
@@ -8225,7 +8225,7 @@ extern decSingle * decSingleSetCoefficient ( decSingle * , const uint8_t * , int
 **Call shape [`decSingleSetCoefficient`](../number.lm2#L5704):**
 
 ```lm2
-number\decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleSetCoefficient(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1095 (decFloatSetCoefficient)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1095)
@@ -8257,7 +8257,7 @@ extern decSingle * decSingleSetExponent ( decSingle * , decContext * , int32_t )
 **Call shape [`decSingleSetExponent`](../number.lm2#L5780):**
 
 ```lm2
-number\decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleSetExponent(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1123 (decFloatSetExponent)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1123)
@@ -8286,7 +8286,7 @@ extern void decSingleShow ( const decSingle * , const char * )
 **Call shape [`decSingleShow`](../number.lm2#L3998):**
 
 ```lm2
-number\decimal\decnumber\decSingleShow(input_arg1 input_arg2)
+number.decimal\decnumber\decSingleShow(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1156 (decFloatShow)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1156)
@@ -8318,7 +8318,7 @@ extern int32_t decSingleToBCD ( const decSingle * , int32_t * , uint8_t * )
 **Call shape [`decSingleToBCD`](../number.lm2#L4044):**
 
 ```lm2
-number\decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleToBCD(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1191 (decFloatToBCD)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1191)
@@ -8349,7 +8349,7 @@ extern char * decSingleToEngString ( const decSingle * , char * )
 **Call shape [`decSingleToEngString`](../number.lm2#L4010):**
 
 ```lm2
-number\decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decSingleToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1221 (decFloatToEngString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1221)
@@ -8381,7 +8381,7 @@ extern int32_t decSingleToPacked ( const decSingle * , int32_t * , uint8_t * )
 **Call shape [`decSingleToPacked`](../number.lm2#L4054):**
 
 ```lm2
-number\decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decSingleToPacked(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decCommon.c:1456 (decFloatToPacked)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1456)
@@ -8412,7 +8412,7 @@ extern char * decSingleToString ( const decSingle * , char * )
 **Call shape [`decSingleToString`](../number.lm2#L4016):**
 
 ```lm2
-number\decimal\decnumber\decSingleToString(input_arg1 input_arg2)
+number.decimal\decnumber\decSingleToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1500 (decFloatToString)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1500)
@@ -8443,7 +8443,7 @@ extern decDouble * decSingleToWider ( const decSingle * , decDouble * )
 **Call shape [`decSingleToWider`](../number.lm2#L4028):**
 
 ```lm2
-number\decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
+number.decimal\decnumber\decSingleToWider(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decCommon.c:1714 (decFloatToWider)](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2FdecCommon.c&lang=en#line-1714)
@@ -8471,7 +8471,7 @@ extern const char * decSingleVersion ( void )
 **Call shape [`decSingleVersion`](../number.lm2#L5956):**
 
 ```lm2
-number\decimal\decnumber\decSingleVersion()
+number.decimal\decnumber\decSingleVersion()
 ```
 
 <a id="worked-capi_d3220ab9fa421e28"></a>
@@ -8480,7 +8480,7 @@ number\decimal\decnumber\decSingleVersion()
 Save the address returned by `decSingleVersion` and check it before accessing the data.
 
 ```lm2
-const: address :@char number\decimal\decnumber\decSingleVersion()
+const: address :@char number.decimal\decnumber\decSingleVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -8513,7 +8513,7 @@ extern decSingle * decSingleZero ( decSingle * )
 **Call shape [`decSingleZero`](../number.lm2#L6341):**
 
 ```lm2
-number\decimal\decnumber\decSingleZero(input_arg1)
+number.decimal\decnumber\decSingleZero(input_arg1)
 ```
 
 <a id="worked-capi_db5a651b988da88e"></a>
@@ -8522,7 +8522,7 @@ number\decimal\decnumber\decSingleZero(input_arg1)
 Save the address returned by `decSingleZero` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decSingle number\decimal\decnumber\decSingleZero(inputDecSingle1)
+address :@number.decimal\decnumber\decSingle number.decimal\decnumber\decSingleZero(inputDecSingle1)
 hasAddress :int (address != 0)
 ```
 
@@ -8556,7 +8556,7 @@ decimal128 * decimal128Canonical ( decimal128 * , const decimal128 * )
 **Call shape [`decimal128Canonical`](../number.lm2#L5825):**
 
 ```lm2
-number\decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
+number.decimal\decnumber\decimal128Canonical(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal128.c:490](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-490)
@@ -8590,7 +8590,7 @@ decimal128 * decimal128FromNumber ( decimal128 * , const decNumber * , decContex
 **Call shape [`decimal128FromNumber`](../number.lm2#L5813):**
 
 ```lm2
-number\decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal128FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal128.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-74)
@@ -8624,7 +8624,7 @@ decimal128 * decimal128FromString ( decimal128 * , const char * , decContext * )
 **Call shape [`decimal128FromString`](../number.lm2#L5797):**
 
 ```lm2
-number\decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal128FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal128.c:451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-451)
@@ -8656,7 +8656,7 @@ uint32_t decimal128IsCanonical ( const decimal128 * )
 **Call shape [`decimal128IsCanonical`](../number.lm2#L6245):**
 
 ```lm2
-number\decimal\decnumber\decimal128IsCanonical(input_arg1)
+number.decimal\decnumber\decimal128IsCanonical(input_arg1)
 ```
 
 **C implementation:** [decimal128.c:473](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-473)
@@ -8687,7 +8687,7 @@ char * decimal128ToEngString ( const decimal128 * , char * )
 **Call shape [`decimal128ToEngString`](../number.lm2#L4079):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal128ToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal128.c:269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-269)
@@ -8718,7 +8718,7 @@ decNumber * decimal128ToNumber ( const decimal128 * , decNumber * )
 **Call shape [`decimal128ToNumber`](../number.lm2#L4097):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
+number.decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_91a0d1217b142049"></a>
@@ -8727,7 +8727,7 @@ number\decimal\decnumber\decimal128ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal128ToNumber` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal128ToNumber(inputDecimal1281 inputDecNumber2)
 hasAddress :int (address != 0)
 ```
 
@@ -8761,7 +8761,7 @@ char * decimal128ToString ( const decimal128 * , char * )
 **Call shape [`decimal128ToString`](../number.lm2#L4085):**
 
 ```lm2
-number\decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal128ToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal128.c:276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal128.c&lang=en#line-276)
@@ -8792,7 +8792,7 @@ decimal32 * decimal32Canonical ( decimal32 * , const decimal32 * )
 **Call shape [`decimal32Canonical`](../number.lm2#L5870):**
 
 ```lm2
-number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
+number.decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_541414a139afa667"></a>
@@ -8801,7 +8801,7 @@ number\decimal\decnumber\decimal32Canonical(input_arg1 input_arg2)
 Save the address returned by `decimal32Canonical` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decimal32 number\decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
+address :@number.decimal\decnumber\decimal32 number.decimal\decnumber\decimal32Canonical(inputDecimal321 inputDecimal322)
 hasAddress :int (address != 0)
 ```
 
@@ -8838,7 +8838,7 @@ decimal32 * decimal32FromNumber ( decimal32 * , const decNumber * , decContext *
 **Call shape [`decimal32FromNumber`](../number.lm2#L5858):**
 
 ```lm2
-number\decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal32FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal32.c:74](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-74)
@@ -8872,7 +8872,7 @@ decimal32 * decimal32FromString ( decimal32 * , const char * , decContext * )
 **Call shape [`decimal32FromString`](../number.lm2#L5842):**
 
 ```lm2
-number\decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal32FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal32.c:378](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-378)
@@ -8904,7 +8904,7 @@ uint32_t decimal32IsCanonical ( const decimal32 * )
 **Call shape [`decimal32IsCanonical`](../number.lm2#L6256):**
 
 ```lm2
-number\decimal\decnumber\decimal32IsCanonical(input_arg1)
+number.decimal\decnumber\decimal32IsCanonical(input_arg1)
 ```
 
 <a id="worked-capi_6a5b88abb3794986"></a>
@@ -8914,7 +8914,7 @@ Record the answer from `decimal32IsCanonical` and count true results.
 
 ```lm2
 matches :int 0
-flag :uint32_t number\decimal\decnumber\decimal32IsCanonical(inputDecimal321)
+flag :uint32_t number.decimal\decnumber\decimal32IsCanonical(inputDecimal321)
 if: flag
     matches += 1
 ```
@@ -8949,7 +8949,7 @@ char * decimal32ToEngString ( const decimal32 * , char * )
 **Call shape [`decimal32ToEngString`](../number.lm2#L4109):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal32ToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal32.c:240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-240)
@@ -8980,7 +8980,7 @@ decNumber * decimal32ToNumber ( const decimal32 * , decNumber * )
 **Call shape [`decimal32ToNumber`](../number.lm2#L4127):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
+number.decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_8efa091a8ee2e453"></a>
@@ -8989,7 +8989,7 @@ number\decimal\decnumber\decimal32ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal32ToNumber` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal32ToNumber(inputDecimal321 inputDecNumber2)
 hasAddress :int (address != 0)
 ```
 
@@ -9023,7 +9023,7 @@ char * decimal32ToString ( const decimal32 * , char * )
 **Call shape [`decimal32ToString`](../number.lm2#L4115):**
 
 ```lm2
-number\decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal32ToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal32.c:247](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal32.c&lang=en#line-247)
@@ -9054,7 +9054,7 @@ decimal64 * decimal64Canonical ( decimal64 * , const decimal64 * )
 **Call shape [`decimal64Canonical`](../number.lm2#L5915):**
 
 ```lm2
-number\decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
+number.decimal\decnumber\decimal64Canonical(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal64.c:479](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-479)
@@ -9088,7 +9088,7 @@ decimal64 * decimal64FromNumber ( decimal64 * , const decNumber * , decContext *
 **Call shape [`decimal64FromNumber`](../number.lm2#L5903):**
 
 ```lm2
-number\decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal64FromNumber(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal64.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-80)
@@ -9122,7 +9122,7 @@ decimal64 * decimal64FromString ( decimal64 * , const char * , decContext * )
 **Call shape [`decimal64FromString`](../number.lm2#L5887):**
 
 ```lm2
-number\decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
+number.decimal\decnumber\decimal64FromString(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [decimal64.c:439](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-439)
@@ -9154,7 +9154,7 @@ uint32_t decimal64IsCanonical ( const decimal64 * )
 **Call shape [`decimal64IsCanonical`](../number.lm2#L6267):**
 
 ```lm2
-number\decimal\decnumber\decimal64IsCanonical(input_arg1)
+number.decimal\decnumber\decimal64IsCanonical(input_arg1)
 ```
 
 **C implementation:** [decimal64.c:462](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-462)
@@ -9185,7 +9185,7 @@ char * decimal64ToEngString ( const decimal64 * , char * )
 **Call shape [`decimal64ToEngString`](../number.lm2#L4139):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal64ToEngString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal64.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-285)
@@ -9216,7 +9216,7 @@ decNumber * decimal64ToNumber ( const decimal64 * , decNumber * )
 **Call shape [`decimal64ToNumber`](../number.lm2#L4157):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
+number.decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 ```
 
 <a id="worked-capi_2a15a16da9f5038a"></a>
@@ -9225,7 +9225,7 @@ number\decimal\decnumber\decimal64ToNumber(input_arg1 input_arg2)
 Save the address returned by `decimal64ToNumber` and check it before accessing the data.
 
 ```lm2
-address :@number\decimal\decnumber\decNumber number\decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
+address :@number.decimal\decnumber\decNumber number.decimal\decnumber\decimal64ToNumber(inputDecimal641 inputDecNumber2)
 hasAddress :int (address != 0)
 ```
 
@@ -9259,7 +9259,7 @@ char * decimal64ToString ( const decimal64 * , char * )
 **Call shape [`decimal64ToString`](../number.lm2#L4145):**
 
 ```lm2
-number\decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
+number.decimal\decnumber\decimal64ToString(input_arg1 input_arg2)
 ```
 
 **C implementation:** [decimal64.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdecnumber%2Fdecimal64.c&lang=en#line-292)

@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `ui\terminal`.
+Группа: `ui.terminal`.
 
 Терминал объединяет поток байтов, экранные ячейки и события клавиатуры. Редактор строки добавляет историю и completion; эмулятор терминала разбирает входной поток и сообщает об изменениях экрана через callback.
 
@@ -46,14 +46,14 @@
 | `completer`, `completer_arg`, `highlighter`, `highlighter_arg` | Обработчики дополнения и подсветки для одного readline_ex с соответствующими данными. |
 | `s`, `pos`, `is_token_char`, `tokens` | Входная строка и позиция токена в байтах. Is_token_char определяет допустимые символы, tokens — список проверяемых строк с завершающим NULL. |
 
-- [`ui\terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342)
+- [`ui.terminal\ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. (string завершения копируется по изоклине, ее не нужно сохранять или выделять).
 
   **Форма вызова [`ic_add_completion`](../../docs/core_catalog/bindings/ui.lm2#L11342):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion(input_cenv input_completion)
+  ui.terminal\isocline\ic_add_completion(input_cenv input_completion)
   ```
 
   <details>
@@ -74,14 +74,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
+- [`ui.terminal\ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function, чтобы добавить завершение. `display` используется для отображения завершения в меню завершения, а `help` отображается, например, для подсказок. По умолчанию оба могут быть `NULL`. (все копируются по изоклине и их не нужно сохранять или выделять).
 
   **Форма вызова [`ic_add_completion_ex`](../../docs/core_catalog/bindings/ui.lm2#L11381):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
+  ui.terminal\isocline\ic_add_completion_ex(input_cenv input_completion input_display input_help)
   ```
 
   <details>
@@ -102,14 +102,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
+- [`ui.terminal\ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403)
 
   Примитивное завершение, не может использоваться с большинством трансформаторов (таких как `ic_complete_word` и `ic_complete_qword`). По завершении `delete_before` _bytes_  удаляется перед позицией курсора, `delete_after` _bytes_  удаляется после курсора и, наконец, `completion` вставляется. `display` используется для отображения завершения в меню завершения, а `help` отображается с подсказкой. И `display`, и `help` могут быть NULL. (все копируются по изоклине и их не нужно сохранять или выделять).
 
   **Форма вызова [`ic_add_completion_prim`](../../docs/core_catalog/bindings/ui.lm2#L11403):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
+  ui.terminal\isocline\ic_add_completion_prim(input_cenv input_completion input_display input_help input_delete_before input_delete_after)
   ```
 
   <details>
@@ -130,14 +130,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
+- [`ui.terminal\ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421)
 
   В callback завершения (обычно из ic_complete_word()) используйте эту function для добавления дополнений. array `completions` должен завершаться элементом NULL, и все элементы добавляются как дополнения, если они начинаются с `prefix`.
 
   **Форма вызова [`ic_add_completions`](../../docs/core_catalog/bindings/ui.lm2#L11421):**
 
   ```lm2
-  ui\terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
+  ui.terminal\isocline\ic_add_completions(input_cenv input_prefix input_completions)
   ```
 
   <details>
@@ -161,14 +161,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
+- [`ui.terminal\ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363)
 
   Заполните имя файла. Заполните имя файла, указав список корневых каталогов, разделенных точкой с запятой, `roots` и список возможных расширений, разделенных точкой с запятой (исключая каталоги). Если `roots` — NULL, текущий каталог является корневым (".").
 
   **Форма вызова [`ic_complete_filename`](../../docs/core_catalog/bindings/ui.lm2#L11363):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
+  ui.terminal\isocline\ic_complete_filename(input_cenv input_prefix input_dir_separator input_roots input_extensions)
   ```
 
   <details>
@@ -192,14 +192,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
+- [`ui.terminal\ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466)
 
   Заполните указанный _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `prefix`, передаваемый в `fun`, модифицируется так, чтобы его не заключали в кавычки и не экранировали, а любые результаты из `ic_add_completion` автоматически заключаются в кавычки и снова экранируются.
 
   **Форма вызова [`ic_complete_qword`](../../docs/core_catalog/bindings/ui.lm2#L11466):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
+  ui.terminal\isocline\ic_complete_qword(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   <details>
@@ -223,14 +223,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
+- [`ui.terminal\ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446)
 
   Заполните _word_. Вызывает предоставленную пользователем function `fun` для завершения с учетом кавычек и escape-символов. Эту function должны использовать почти все средства завершения, предоставленные пользователем. `is_word_char` — это набор символов, которые являются частью "word". Используйте NULL по умолчанию (`&ic_char_is_nonseparator`). `escape_char` — это escape-символ, обычно `\`, но используйте 0, чтобы не было escape-символов. `quote_chars` определяет котировки, используйте NULL для котировок `"\'\""` по умолчанию.
 
   **Форма вызова [`ic_complete_qword_ex`](../../docs/core_catalog/bindings/ui.lm2#L11446):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
+  ui.terminal\isocline\ic_complete_qword_ex(input_cenv input_prefix input_fun input_is_word_char input_escape_char input_quote_chars)
   ```
 
   <details>
@@ -248,14 +248,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
+- [`ui.terminal\ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480)
 
   Заполните _word_ (т. е. _token_).
 
   **Форма вызова [`ic_complete_word`](../../docs/core_catalog/bindings/ui.lm2#L11480):**
 
   ```lm2
-  ui\terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
+  ui.terminal\isocline\ic_complete_word(input_cenv input_prefix input_fun input_is_word_char)
   ```
 
   <details>
@@ -277,14 +277,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
+- [`ui.terminal\ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756)
 
   Получите argument завершения, переданный в `ic_set_completer`.
 
   **Форма вызова [`ic_completion_arg`](../../docs/core_catalog/bindings/ui.lm2#L11756):**
 
   ```lm2
-  ui\terminal\isocline\ic_completion_arg(input_cenv)
+  ui.terminal\isocline\ic_completion_arg(input_cenv)
   ```
 
   **Реализация C:** [completions.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-157)
@@ -297,7 +297,7 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
+- [`ui.terminal\ic_completion_input`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2ba5b3b835203e44)
 
   **Форма вызова `ic_completion_input`:** В сохранённом каталоге это объявление отмечено как нереализованное в закреплённой версии исходников или сборке
 
@@ -309,14 +309,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
+- [`ui.terminal\ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964)
 
   Добавить запись в историю
 
   **Форма вызова [`ic_history_add`](../../docs/core_catalog/bindings/ui.lm2#L10964):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_add(input_entry)
+  ui.terminal\isocline\ic_history_add(input_entry)
   ```
 
   **Реализация C:** [isocline.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-215)
@@ -329,14 +329,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
+- [`ui.terminal\ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678)
 
   Очистите историю.
 
   **Форма вызова [`ic_history_clear`](../../docs/core_catalog/bindings/ui.lm2#L11678):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_clear()
+  ui.terminal\isocline\ic_history_clear()
   ```
 
   **Реализация C:** [isocline.c:220](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-220)
@@ -349,14 +349,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
+- [`ui.terminal\ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685)
 
   Удалить последнюю запись в истории. Последний возвращенный ввод из ic_readline() автоматически добавляется в историю; эта function удаляет его.
 
   **Форма вызова [`ic_history_remove_last`](../../docs/core_catalog/bindings/ui.lm2#L11685):**
 
   ```lm2
-  ui\terminal\isocline\ic_history_remove_last()
+  ui.terminal\isocline\ic_history_remove_last()
   ```
 
   **Реализация C:** [isocline.c:210](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-210)
@@ -369,14 +369,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
+- [`ui.terminal\ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249)
 
   Удобство: совпадают ли какие-либо из указанных token? Гарантирует отсутствие совпадения префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_any_token("function",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 0. а `ic_match_any_token("func x",0,&ic_char_is_letter,{"fun","func",NULL})` возвращает 4.
 
   **Форма вызова [`ic_match_any_token`](../../docs/core_catalog/bindings/ui.lm2#L11249):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
+  ui.terminal\isocline\ic_match_any_token(input_s input_pos input_is_token_char input_tokens)
   ```
 
   <details>
@@ -399,7 +399,7 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
+- [`ui.terminal\ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998)
 
   Прочитайте вводимые пользователем данные, используя широкие возможности редактирования.
 
@@ -412,7 +412,7 @@
   **Форма вызова [`ic_readline`](../../docs/core_catalog/bindings/ui.lm2#L10998):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline(input_prompt_text)
+  ui.terminal\isocline\ic_readline(input_prompt_text)
   ```
 
   <a id="worked-capi_209ce23533dedb8d"></a>
@@ -421,7 +421,7 @@
   Сохраним адрес, возвращённый `ic_readline`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@char ui\terminal\isocline\ic_readline(prompt_text)
+  address :@char ui.terminal\isocline\ic_readline(prompt_text)
   hasAddress :int (address != 0)
   ```
 
@@ -444,14 +444,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
+- [`ui.terminal\ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269)
 
   ------------------------------------------------------------ Линия чтения с временным заполнителем и маркером -------------------------------------------------------------
 
   **Форма вызова [`ic_readline_ex`](../../docs/core_catalog/bindings/ui.lm2#L11269):**
 
   ```lm2
-  ui\terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
+  ui.terminal\isocline\ic_readline_ex(input_prompt_text input_completer input_completer_arg input_highlighter input_highlighter_arg)
   ```
 
   **Реализация C:** [isocline.c:459](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-459)
@@ -474,14 +474,14 @@
 | `fname`, `max_entries` | Файл истории и предел записей; fname = NULL отключает сохранение на диск, max_entries = -1 выбирает стандартный предел. |
 | `delay_ms` | Задержка перед показом подсказки в миллисекундах. |
 
-- [`ui\terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586)
+- [`ui.terminal\ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586)
 
   Отключить или включить дублирование записей в истории (по умолчанию отключено). Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_history_duplicates`](../../docs/core_catalog/bindings/ui.lm2#L11586):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_history_duplicates(input_enable)
+  ui.terminal\isocline\ic_enable_history_duplicates(input_enable)
   ```
 
   <a id="worked-capi_a2e86ada4ec39d1c"></a>
@@ -491,7 +491,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_history_duplicates(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_history_duplicates(enable)
   if: flag
       matches += 1
   ```
@@ -508,14 +508,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
+- [`ui.terminal\ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083)
 
   Установите задержку в миллисекундах перед отображением подсказки. Может быть нулевым. (500 мс по умолчанию).
 
   **Форма вызова [`ic_set_hint_delay`](../../docs/core_catalog/bindings/ui.lm2#L11083):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_hint_delay(input_delay_ms)
+  ui.terminal\isocline\ic_set_hint_delay(input_delay_ms)
   ```
 
   **Реализация C:** [isocline.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-253)
@@ -528,12 +528,12 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
+- [`ui.terminal\ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106)
 
   **Форма вызова [`ic_set_history`](../../docs/core_catalog/bindings/ui.lm2#L11106):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_history(input_fname input_max_entries)
+  ui.terminal\isocline\ic_set_history(input_fname input_max_entries)
   ```
 
   **Реализация C:** [isocline.c:205](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-205)
@@ -561,14 +561,14 @@
 | `screen`, `default_fg`, `default_bg`, `state` | Экран/состояние VTerm и входные цвета текста и фона по умолчанию. |
 | `index`, `col` | Индекс палитры и новое значение VTermColor для этой записи. |
 
-- [`ui\terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560)
+- [`ui.terminal\ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560)
 
   Отключите или включите цветной вывод (включено по умолчанию). Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_color`](../../docs/core_catalog/bindings/ui.lm2#L11560):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_color(input_enable)
+  ui.terminal\isocline\ic_enable_color(input_enable)
   ```
 
   <a id="worked-capi_24d07236d0cdd56d"></a>
@@ -578,7 +578,7 @@
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_color(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_color(enable)
   if: flag
       matches += 1
   ```
@@ -595,14 +595,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
+- [`ui.terminal\vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437)
 
   Аналогично vterm_state_set_default_colors(), но также сбрасывает цвета в экранном buffer(ах).
 
   **Форма вызова [`vterm_screen_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12437):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_screen_set_default_colors(input_screen input_default_fg input_default_bg)
   ```
 
   **Реализация C:** [screen.c:1172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1172)
@@ -615,12 +615,12 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
+- [`ui.terminal\vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539)
 
   **Форма вызова [`vterm_state_set_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12539):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_state_set_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   **Реализация C:** [pen.c:242](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-242)
@@ -633,12 +633,12 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
+- [`ui.terminal\vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527)
 
   **Форма вызова [`vterm_state_set_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12527):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
+  ui.terminal\libvterm\vterm_state_set_palette_color(input_state input_index input_col)
   ```
 
   **Реализация C:** [pen.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-257)
@@ -657,14 +657,14 @@
 
 Без аргументов. Закрывает область стиля, открытую ic_style_open, и восстанавливает предшествующий стиль.
 
-- [`ui\terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691)
+- [`ui.terminal\ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691)
 
   Покончить с глобальным стилем.
 
   **Форма вызова [`ic_style_close`](../../docs/core_catalog/bindings/ui.lm2#L11691):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_close()
+  ui.terminal\isocline\ic_style_close()
   ```
 
   <a id="worked-capi_38e0ba10921e93bd"></a>
@@ -674,7 +674,7 @@
 
   ```lm2
   if: releasePending
-      ui\terminal\isocline\ic_style_close()
+      ui.terminal\isocline\ic_style_close()
       releasePending := 0
   ```
 
@@ -701,14 +701,14 @@
 | `col`, `idx`, `red`, `green`, `blue` | Color_indexed/rgb записывает VTermColor в col из индекса idx либо входных RGB-компонентов 0…255. |
 | `screen`, `state` | Convert_color_to_rgb использует палитру этого screen/state и заменяет переданный col его RGB-значением. |
 
-- [`ui\terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063)
+- [`ui.terminal\ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063)
 
   Определите или переопределите стиль.
 
   **Форма вызова [`ic_style_def`](../../docs/core_catalog/bindings/ui.lm2#L11063):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_def(input_style_name input_fmt)
+  ui.terminal\isocline\ic_style_def(input_style_name input_fmt)
   ```
 
   **Реализация C:** [isocline.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-133)
@@ -721,14 +721,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
+- [`ui.terminal\ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973)
 
   Запустите глобальный стиль, который сбрасывается только при вызове соответствующего ic_style_close().
 
   **Форма вызова [`ic_style_open`](../../docs/core_catalog/bindings/ui.lm2#L10973):**
 
   ```lm2
-  ui\terminal\isocline\ic_style_open(input_fmt)
+  ui.terminal\isocline\ic_style_open(input_fmt)
   ```
 
   <a id="worked-capi_b111cd99f579832a"></a>
@@ -738,7 +738,7 @@
 
   ```lm2
   if: hasItem
-      ui\terminal\isocline\ic_style_open(fmt)
+      ui.terminal\isocline\ic_style_open(fmt)
       calls += 1
   ```
 
@@ -754,14 +754,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
+- [`ui.terminal\ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301)
 
   Установите для атрибута текста index цветовой палитры ansi между 0 и 255 (или 256 для цвета ANSI "default" ). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
   **Форма вызова [`ic_term_color_ansi`](../../docs/core_catalog/bindings/ui.lm2#L11301):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_ansi(input_foreground input_color)
+  ui.terminal\isocline\ic_term_color_ansi(input_foreground input_color)
   ```
 
   **Реализация C:** [isocline.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-440)
@@ -774,14 +774,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
+- [`ui.terminal\ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314)
 
   Установите текстовый атрибут на цвет 24-bit RGB (между `0x000000` и `0xFFFFFF`). (автоматическое сопоставление с меньшей палитрой, если не поддерживается)
 
   **Форма вызова [`ic_term_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L11314):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_color_rgb(input_foreground input_color)
+  ui.terminal\isocline\ic_term_color_rgb(input_foreground input_color)
   ```
 
   **Реализация C:** [isocline.c:447](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-447)
@@ -794,14 +794,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
+- [`ui.terminal\ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072)
 
   Установите атрибуты текста из стиля.
 
   **Форма вызова [`ic_term_style`](../../docs/core_catalog/bindings/ui.lm2#L11072):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_style(input_style)
+  ui.terminal\isocline\ic_term_style(input_style)
   ```
 
   **Реализация C:** [isocline.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-408)
@@ -814,14 +814,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
+- [`ui.terminal\vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353)
 
   Создайте новый instance VTermColor, представляющий индексированный цвет с заданным index.
 
   **Форма вызова [`vterm_color_indexed`](../../docs/core_catalog/bindings/ui.lm2#L12353):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_indexed(input_col input_idx)
+  ui.terminal\libvterm\vterm_color_indexed(input_col input_idx)
   ```
 
   **Реализация в заголовке:** [vterm.h:199](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-199) · [LMX adapter: ui.lm2:12346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12346)
@@ -834,14 +834,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
+- [`ui.terminal\vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367)
 
   Создает новый instance VTermColor, представляющий заданные значения RGB.
 
   **Форма вызова [`vterm_color_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12367):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
+  ui.terminal\libvterm\vterm_color_rgb(input_col input_red input_green input_blue)
   ```
 
   **Реализация в заголовке:** [vterm.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-186) · [LMX adapter: ui.lm2:12358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12358)
@@ -854,14 +854,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
+- [`ui.terminal\vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770)
 
   То же, что vterm_state_convert_color_to_rgb(), но вместо instance `state` принимает instance `screen`.
 
   **Форма вызова [`vterm_screen_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12770):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
+  ui.terminal\libvterm\vterm_screen_convert_color_to_rgb(input_screen input_col)
   ```
 
   **Реализация C:** [screen.c:1155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1155)
@@ -874,14 +874,14 @@
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
+- [`ui.terminal\vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874)
 
   Проверяет, что данный цвет `col` действительно является цветом RGB. После завершения этой function VTERM_COLOR_IS_RGB(col) вернет true, а все остальные flag, хранящиеся в `col->type`, будут сброшены.
 
   **Форма вызова [`vterm_state_convert_color_to_rgb`](../../docs/core_catalog/bindings/ui.lm2#L12874):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
+  ui.terminal\libvterm\vterm_state_convert_color_to_rgb(input_state input_col)
   ```
 
   **Реализация C:** [pen.c:263](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-263)
@@ -906,14 +906,14 @@
 
 Ic_term_get_color_bits без аргументов возвращает поддерживаемую терминалом глубину цвета.
 
-- [`ui\terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660)
+- [`ui.terminal\ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660)
 
   Получите палитру, используемую терминалом: обычно она инициализируется из переменной среды COLORTERM. Возможные значения COLORTERM для каждой палитры указаны в скобках.
 
   **Форма вызова [`ic_term_get_color_bits`](../../docs/core_catalog/bindings/ui.lm2#L11660):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_get_color_bits()
+  ui.terminal\isocline\ic_term_get_color_bits()
   ```
 
   <details>
@@ -937,14 +937,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
+- [`ui.terminal\vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051)
 
   Сравнивает два цвета. Возвращает true, если цвета равны, и false в противном случае.
 
   **Форма вызова [`vterm_color_is_equal`](../../docs/core_catalog/bindings/ui.lm2#L13051):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_color_is_equal(input_a input_b)
+  ui.terminal\libvterm\vterm_color_is_equal(input_a input_b)
   ```
 
   <a id="worked-capi_227a9c57f3389ea0"></a>
@@ -953,7 +953,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
   Сохраним ответ `vterm_color_is_equal` и отметим его в счётчике истинных ответов.
 
   ```lm2
-  int: matches := 0, flag := ui\terminal\libvterm\vterm_color_is_equal(a b)
+  int: matches := 0, flag := ui.terminal\libvterm\vterm_color_is_equal(a b)
   if: flag
       matches += 1
   ```
@@ -970,12 +970,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
+- [`ui.terminal\vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233)
 
   **Форма вызова [`vterm_get_attr_type`](../../docs/core_catalog/bindings/ui.lm2#L12233):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_attr_type(input_attr)
+  ui.terminal\libvterm\vterm_get_attr_type(input_attr)
   ```
 
   **Реализация C:** [vterm.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-266)
@@ -988,12 +988,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
+- [`ui.terminal\vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786)
 
   **Форма вызова [`vterm_screen_get_attrs_extent`](../../docs/core_catalog/bindings/ui.lm2#L12786):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
+  ui.terminal\libvterm\vterm_screen_get_attrs_extent(input_screen input_extent input_pos input_attrs)
   ```
 
   **Реализация C:** [screen.c:1127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1127)
@@ -1006,12 +1006,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
+- [`ui.terminal\vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887)
 
   **Форма вызова [`vterm_state_get_default_colors`](../../docs/core_catalog/bindings/ui.lm2#L12887):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
+  ui.terminal\libvterm\vterm_state_get_default_colors(input_state input_default_fg input_default_bg)
   ```
 
   **Реализация C:** [pen.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-231)
@@ -1024,12 +1024,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
+- [`ui.terminal\vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861)
 
   **Форма вызова [`vterm_state_get_palette_color`](../../docs/core_catalog/bindings/ui.lm2#L12861):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
+  ui.terminal\libvterm\vterm_state_get_palette_color(input_state input_index input_col)
   ```
 
   **Реализация C:** [pen.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-237)
@@ -1042,12 +1042,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
+- [`ui.terminal\vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834)
 
   **Форма вызова [`vterm_state_get_penattr`](../../docs/core_catalog/bindings/ui.lm2#L12834):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
+  ui.terminal\libvterm\vterm_state_get_penattr(input_state input_attr input_val)
   ```
 
   **Реализация C:** [pen.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-551)
@@ -1076,14 +1076,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 | `vt` | Терминал, у которого запрашивается режим UTF-8. |
 | `screen`, `chars`, `len`, `rect`, `str` | Из прямоугольника screen извлекаются кодовые точки в chars либо UTF-8 в str. Len — ёмкость в элементах uint32_t для chars и в байтах для str; результат сообщает требуемую длину. Завершающий NUL не добавляется. |
 
-- [`ui\terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118)
+- [`ui.terminal\ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118)
 
   Удобство: class символов для цифр (`[0-9]`).
 
   **Форма вызова [`ic_char_is_digit`](../../docs/core_catalog/bindings/ui.lm2#L11118):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_digit(input_s input_len)
+  ui.terminal\isocline\ic_char_is_digit(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:977](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-977)
@@ -1096,14 +1096,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
+- [`ui.terminal\ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125)
 
   Удобство: class символов для букв имени файла (_not in_ " \t\r\n`@$><=;|&\{\}\(\)\[\]]").
 
   **Форма вызова [`ic_char_is_filename_letter`](../../docs/core_catalog/bindings/ui.lm2#L11125):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_filename_letter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_filename_letter(input_s input_len)
   ```
 
   <details>
@@ -1123,14 +1123,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
+- [`ui.terminal\ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132)
 
   Удобство: class символов для шестнадцатеричных цифр (`[A-Fa-f0-9]`).
 
   **Форма вызова [`ic_char_is_hexdigit`](../../docs/core_catalog/bindings/ui.lm2#L11132):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_hexdigit(input_s input_len)
+  ui.terminal\isocline\ic_char_is_hexdigit(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-984)
@@ -1143,14 +1143,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
+- [`ui.terminal\ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139)
 
   Удобство: class символов для букв-идентификаторов (`[A-Za-z0-9_-]` и любой юникод > 0x80).
 
   **Форма вызова [`ic_char_is_idletter`](../../docs/core_catalog/bindings/ui.lm2#L11139):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_idletter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_idletter(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-998)
@@ -1163,14 +1163,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
+- [`ui.terminal\ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146)
 
   Удобство: class символов для букв (`[A-Za-z]` и любой юникод >0x80).
 
   **Форма вызова [`ic_char_is_letter`](../../docs/core_catalog/bindings/ui.lm2#L11146):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_letter(input_s input_len)
+  ui.terminal\isocline\ic_char_is_letter(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:991](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-991)
@@ -1183,14 +1183,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
+- [`ui.terminal\ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153)
 
   Удобство: class символов для неразделителей.
 
   **Форма вызова [`ic_char_is_nonseparator`](../../docs/core_catalog/bindings/ui.lm2#L11153):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonseparator(input_s input_len)
+  ui.terminal\isocline\ic_char_is_nonseparator(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-971)
@@ -1203,14 +1203,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
+- [`ui.terminal\ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160)
 
   Удобство: class символов для непробельных `[^ \t\r\n]`.
 
   **Форма вызова [`ic_char_is_nonwhite`](../../docs/core_catalog/bindings/ui.lm2#L11160):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_nonwhite(input_s input_len)
+  ui.terminal\isocline\ic_char_is_nonwhite(input_s input_len)
   ```
 
   **Реализация C:** [stringbuf.c:959](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-959)
@@ -1223,14 +1223,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
+- [`ui.terminal\ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168)
 
   Удобство: class символов для разделителей. (``[ \t\r\n,.;:/\\(){}\[\]]``.) Используется для границ слов на изоклине.
 
   **Форма вызова [`ic_char_is_separator`](../../docs/core_catalog/bindings/ui.lm2#L11168):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_separator(input_s input_len)
+  ui.terminal\isocline\ic_char_is_separator(input_s input_len)
   ```
 
   <details>
@@ -1250,14 +1250,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
+- [`ui.terminal\ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175)
 
   Удобство: class символов для пробелов `[ \t\r\n]`.
 
   **Форма вызова [`ic_char_is_white`](../../docs/core_catalog/bindings/ui.lm2#L11175):**
 
   ```lm2
-  ui\terminal\isocline\ic_char_is_white(input_s input_len)
+  ui.terminal\isocline\ic_char_is_white(input_s input_len)
   ```
 
   <a id="worked-capi_d8ef1e0e6a226db6"></a>
@@ -1267,7 +1267,7 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_char_is_white(s len)
+  flag :native_bool ui.terminal\isocline\ic_char_is_white(s len)
   if: flag
       matches += 1
   ```
@@ -1284,14 +1284,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
+- [`ui.terminal\ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211)
 
   Удобство: если это начало token, верните длину. В противном случае верните 0.
 
   **Форма вызова [`ic_is_token`](../../docs/core_catalog/bindings/ui.lm2#L11211):**
 
   ```lm2
-  ui\terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
+  ui.terminal\isocline\ic_is_token(input_s input_pos input_is_token_char)
   ```
 
   <details>
@@ -1311,12 +1311,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
+- [`ui.terminal\vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018)
 
   **Форма вызова [`vterm_get_utf8`](../../docs/core_catalog/bindings/ui.lm2#L13018):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_utf8(input_vt)
+  ui.terminal\libvterm\vterm_get_utf8(input_vt)
   ```
 
   **Реализация C:** [vterm.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-128)
@@ -1329,14 +1329,14 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
+- [`ui.terminal\vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819)
 
   Ни одна из этих function NUL-завершает buffer
 
   **Форма вызова [`vterm_screen_get_chars`](../../docs/core_catalog/bindings/ui.lm2#L12819):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
+  ui.terminal\libvterm\vterm_screen_get_chars(input_screen input_chars input_len input_rect)
   ```
 
   **Реализация C:** [screen.c:960](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-960)
@@ -1349,12 +1349,12 @@ Ic_term_get_color_bits без аргументов возвращает подд
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
+- [`ui.terminal\vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802)
 
   **Форма вызова [`vterm_screen_get_text`](../../docs/core_catalog/bindings/ui.lm2#L12802):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
+  ui.terminal\libvterm\vterm_screen_get_text(input_screen input_str input_len input_rect)
   ```
 
   **Реализация C:** [screen.c:965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-965)
@@ -1378,7 +1378,7 @@ IsDigit:
     return: native_bool
     run:
         length :long 1
-        return: ui\terminal\isocline\ic_char_is_digit(text length)
+        return: ui.terminal\isocline\ic_char_is_digit(text length)
 ```
 
 Результат истинен. Для получения значения 7 останется вычесть код символа `0`.
@@ -1399,14 +1399,14 @@ IsDigit:
 | `is_token_char`, `token` | Match_token проверяет совпадение с token, учитывая границы, заданные is_token_char. |
 | `vt`, `c`, `mod` | Keyboard_unichar отправляет терминалу введённую кодовую точку c с маской модификаторов mod. |
 
-- [`ui\terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230)
+- [`ui.terminal\ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230)
 
   Удобство: соответствует ли это указанному token? Гарантирует несовпадение префиксов или суффиксов и возвращает длину совпадения (в byte). Например. `ic_match_token("function",0,&ic_char_is_letter,"fun")` возвращает 0. а `ic_match_token("fun x",0,&ic_char_is_letter,"fun"})` возвращает 3.
 
   **Форма вызова [`ic_match_token`](../../docs/core_catalog/bindings/ui.lm2#L11230):**
 
   ```lm2
-  ui\terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
+  ui.terminal\isocline\ic_match_token(input_s input_pos input_is_token_char input_token)
   ```
 
   <details>
@@ -1428,14 +1428,14 @@ IsDigit:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
+- [`ui.terminal\ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188)
 
   Удобство: возвращает позицию следующей code point в string UTF-8  `s` из позиции `pos`. Возвращает `-1`, если `pos < 0` или `pos >= strlen(s)` (или другие ошибки).
 
   **Форма вызова [`ic_next_char`](../../docs/core_catalog/bindings/ui.lm2#L11188):**
 
   ```lm2
-  ui\terminal\isocline\ic_next_char(input_s input_pos)
+  ui.terminal\isocline\ic_next_char(input_s input_pos)
   ```
 
   **Реализация C:** [stringbuf.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fstringbuf.c&lang=ru#line-926)
@@ -1461,14 +1461,14 @@ IsDigit:
       return: int
       run:
           text :[]char "Aé猫"
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 0) = 1)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 1) = 3)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 3) = 6)
-          Standard\assert(ui\terminal\isocline\ic_next_char(@text[0] 6) = -1)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 6) = 3)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 3) = 1)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 1) = 0)
-          Standard\assert(ui\terminal\isocline\ic_prev_char(@text[0] 0) = -1)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 0) = 1)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 1) = 3)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 3) = 6)
+          Standard\assert(ui.terminal\isocline\ic_next_char(@text[0] 6) = -1)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 6) = 3)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 3) = 1)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 1) = 0)
+          Standard\assert(ui.terminal\isocline\ic_prev_char(@text[0] 0) = -1)
           Standard\puts("UTF-8 boundaries = 0, 1, 3, 6")
           return: 0
   ```
@@ -1477,14 +1477,14 @@ IsDigit:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_isocline_utf8_positions.lm3&lang=ru&ref=main#line-1)
 
-- [`ui\terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196)
+- [`ui.terminal\ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196)
 
   ------------------------------------------------------------- Строковые помощники -------------------------------------------------------------
 
   **Форма вызова [`ic_prev_char`](../../docs/core_catalog/bindings/ui.lm2#L11196):**
 
   ```lm2
-  ui\terminal\isocline\ic_prev_char(input_s input_pos)
+  ui.terminal\isocline\ic_prev_char(input_s input_pos)
   ```
 
   <a id="worked-capi_7bf81d9788fd6f6e"></a>
@@ -1493,7 +1493,7 @@ IsDigit:
   Сверим ответ `ic_prev_char` с контрольным значением `expected` того же типа.
 
   ```lm2
-  observed :long ui\terminal\isocline\ic_prev_char(s pos)
+  observed :long ui.terminal\isocline\ic_prev_char(s pos)
   matches :int (observed = expected)
   ```
 
@@ -1509,12 +1509,12 @@ IsDigit:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
+- [`ui.terminal\vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731)
 
   **Форма вызова [`vterm_keyboard_unichar`](../../docs/core_catalog/bindings/ui.lm2#L12731):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
+  ui.terminal\libvterm\vterm_keyboard_unichar(input_vt input_c input_mod)
   ```
 
   **Реализация C:** [keyboard.c:7](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-7)
@@ -1533,7 +1533,7 @@ IsDigit:
 
 Vt выбирает терминал; is_utf8 включает или выключает UTF-8 при разборе входящего текста.
 
-- [`ui\terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622)
+- [`ui.terminal\vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622)
 
   **Фрагмент исходного примера:**
 
@@ -1558,7 +1558,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
   **Форма вызова [`vterm_set_utf8`](../../docs/core_catalog/bindings/ui.lm2#L12622):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
+  ui.terminal\libvterm\vterm_set_utf8(input_vt input_is_utf8)
   ```
 
   <a id="worked-capi_ca8bfde612dab884"></a>
@@ -1568,7 +1568,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   ```lm2
   if: settingsChanged
-      ui\terminal\libvterm\vterm_set_utf8(vt is_utf8)
+      ui.terminal\libvterm\vterm_set_utf8(vt is_utf8)
       settingsChanged := 0
   ```
 
@@ -1600,12 +1600,12 @@ Vt выбирает терминал; is_utf8 включает или выклю
 | `dest`, `src`, `copycell`, `user` | Входные прямоугольники назначения и источника; copycell переносит отдельные ячейки, получая user. |
 | `screen` | Flush_damage передаёт накопленные изменения экрана зарегистрированному обработчику. |
 
-- [`ui\terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034)
+- [`ui.terminal\ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034)
 
   **Форма вызова [`ic_print`](../../docs/core_catalog/bindings/ui.lm2#L11034):**
 
   ```lm2
-  ui\terminal\isocline\ic_print(input_s)
+  ui.terminal\isocline\ic_print(input_s)
   ```
 
   **Реализация C:** [isocline.c:123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-123)
@@ -1618,7 +1618,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
+- [`ui.terminal\ic_printf`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_2e76b63a2d3af3e1)
 
   Печать в формате с разметкой bbcode.
 
@@ -1641,14 +1641,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
+- [`ui.terminal\ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040)
 
   Печать с разметкой bbcode, заканчивающейся новой строкой.
 
   **Форма вызова [`ic_println`](../../docs/core_catalog/bindings/ui.lm2#L11040):**
 
   ```lm2
-  ui\terminal\isocline\ic_println(input_s)
+  ui.terminal\isocline\ic_println(input_s)
   ```
 
   <a id="worked-capi_8622c71372dcb45a"></a>
@@ -1658,7 +1658,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   ```lm2
   if: hasItem
-      ui\terminal\isocline\ic_println(s)
+      ui.terminal\isocline\ic_println(s)
       calls += 1
   ```
 
@@ -1681,14 +1681,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
+- [`ui.terminal\ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703)
 
   Промойте выход терминала. (также происходит автоматически с символами новой строки ('\n')).
 
   **Форма вызова [`ic_term_flush`](../../docs/core_catalog/bindings/ui.lm2#L11703):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_flush()
+  ui.terminal\isocline\ic_term_flush()
   ```
 
   **Реализация C:** [isocline.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-371)
@@ -1701,14 +1701,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
+- [`ui.terminal\ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281)
 
   Запишите форматированную string в консоль.
 
   **Форма вызова [`ic_term_vwritef`](../../docs/core_catalog/bindings/ui.lm2#L11281):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_vwritef(input_fmt input_args)
+  ui.terminal\isocline\ic_term_vwritef(input_fmt input_args)
   ```
 
   **Реализация C:** [isocline.c:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-396)
@@ -1721,14 +1721,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
+- [`ui.terminal\ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046)
 
   Запишите string в консоль (и обработайте escape-последовательности CSI).
 
   **Форма вызова [`ic_term_write`](../../docs/core_catalog/bindings/ui.lm2#L11046):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_write(input_s)
+  ui.terminal\isocline\ic_term_write(input_s)
   ```
 
   **Реализация C:** [isocline.c:377](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-377)
@@ -1741,7 +1741,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
+- [`ui.terminal\ic_term_writef`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_e01127a75d27b729)
 
   Запишите форматированную string в консоль. (и обрабатывать escape-последовательности CSI)
 
@@ -1757,14 +1757,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
+- [`ui.terminal\ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052)
 
   Напишите string в консоль и завершите ее новой string (и обработайте escape-последовательности CSI).
 
   **Форма вызова [`ic_term_writeln`](../../docs/core_catalog/bindings/ui.lm2#L11052):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_writeln(input_s)
+  ui.terminal\isocline\ic_term_writeln(input_s)
   ```
 
   **Реализация C:** [isocline.c:383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-383)
@@ -1777,14 +1777,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
+- [`ui.terminal\ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288)
 
   Печать в формате с разметкой bbcode.
 
   **Форма вызова [`ic_vprintf`](../../docs/core_catalog/bindings/ui.lm2#L11288):**
 
   ```lm2
-  ui\terminal\isocline\ic_vprintf(input_fmt input_args)
+  ui.terminal\isocline\ic_vprintf(input_fmt input_args)
   ```
 
   <details>
@@ -1804,12 +1804,12 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
+- [`ui.terminal\vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305)
 
   **Форма вызова [`vterm_copy_cells`](../../docs/core_catalog/bindings/ui.lm2#L12305):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
+  ui.terminal\libvterm\vterm_copy_cells(input_dest input_src input_copycell input_user)
   ```
 
   **Реализация C:** [vterm.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-374)
@@ -1822,7 +1822,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
+- [`ui.terminal\vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611)
 
   **Фрагмент исходного примера:**
 
@@ -1847,7 +1847,7 @@ Vt выбирает терминал; is_utf8 включает или выклю
   **Форма вызова [`vterm_input_write`](../../docs/core_catalog/bindings/ui.lm2#L12611):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
+  ui.terminal\libvterm\vterm_input_write(input_vt input_bytes input_len)
   ```
 
   **Реализация C:** [parser.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-111)
@@ -1860,14 +1860,14 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
+- [`ui.terminal\vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704)
 
   Это тоже
 
   **Форма вызова [`vterm_output_read`](../../docs/core_catalog/bindings/ui.lm2#L12704):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
+  ui.terminal\libvterm\vterm_output_read(input_vt input_buffer input_len)
   ```
 
   **Реализация C:** [vterm.c:251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-251)
@@ -1880,12 +1880,12 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
+- [`ui.terminal\vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980)
 
   **Форма вызова [`vterm_screen_flush_damage`](../../docs/core_catalog/bindings/ui.lm2#L12980):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_flush_damage(input_screen)
+  ui.terminal\libvterm\vterm_screen_flush_damage(input_screen)
   ```
 
   **Реализация C:** [screen.c:1074](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1074)
@@ -1905,12 +1905,12 @@ Vt выбирает терминал; is_utf8 включает или выклю
 
 ```lm2
 WriteCaption:
-    terminal :@ui\terminal\libvterm\VTerm
+    terminal :@ui.terminal\libvterm\VTerm
     const: bytes :@char
     return: size_t
     run:
         length :size_t 3
-        return: ui\terminal\libvterm\vterm_input_write(terminal bytes length)
+        return: ui.terminal\libvterm\vterm_input_write(terminal bytes length)
 ```
 
 Терминал принимает все 3 байта. В первой строке остаётся ещё одна свободная позиция.
@@ -1930,12 +1930,12 @@ WriteCaption:
 | `vt` | Терминал для запроса занятого места, свободного места или общей ёмкости выходного буфера в байтах. |
 | `screen`, `pos`, `cell` | Get_cell читает ячейку screen в позиции pos и записывает её описание в cell. |
 
-- [`ui\terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027)
+- [`ui.terminal\vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027)
 
   **Форма вызова [`vterm_output_get_buffer_current`](../../docs/core_catalog/bindings/ui.lm2#L13027):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_current(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_current(input_vt)
   ```
 
   **Реализация C:** [vterm.c:241](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-241)
@@ -1948,12 +1948,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
+- [`ui.terminal\vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032)
 
   **Форма вызова [`vterm_output_get_buffer_remaining`](../../docs/core_catalog/bindings/ui.lm2#L13032):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_remaining(input_vt)
   ```
 
   **Реализация C:** [vterm.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-246)
@@ -1966,14 +1966,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
+- [`ui.terminal\vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039)
 
   Эти буферные function работают только в том случае, если не установлен выходной callback. Они устарели и будут удалены в более поздней версии.
 
   **Форма вызова [`vterm_output_get_buffer_size`](../../docs/core_catalog/bindings/ui.lm2#L13039):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_get_buffer_size(input_vt)
+  ui.terminal\libvterm\vterm_output_get_buffer_size(input_vt)
   ```
 
   <a id="worked-capi_4189fea112c1b213"></a>
@@ -1982,7 +1982,7 @@ WriteCaption:
   Сравним результат `vterm_output_get_buffer_size` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :size_t ui\terminal\libvterm\vterm_output_get_buffer_size(vt)
+  measured :size_t ui.terminal\libvterm\vterm_output_get_buffer_size(vt)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -1998,14 +1998,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
+- [`ui.terminal\vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758)
 
   Копирование внутреннего представления ячейки экрана во внешнее
 
   **Форма вызова [`vterm_screen_get_cell`](../../docs/core_catalog/bindings/ui.lm2#L12758):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
+  ui.terminal\libvterm\vterm_screen_get_cell(input_screen input_pos input_cell)
   ```
 
   **Реализация C:** [screen.c:971](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-971)
@@ -2027,12 +2027,12 @@ WriteCaption:
 | `vt` | Терминал, выходные байты которого получает обработчик. |
 | `func`, `user` | Callback получает выходной буфер, его длину и user вместо накопления этих байтов для output_read. |
 
-- [`ui\terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689)
+- [`ui.terminal\vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689)
 
   **Форма вызова [`vterm_output_set_callback`](../../docs/core_catalog/bindings/ui.lm2#L12689):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
+  ui.terminal\libvterm\vterm_output_set_callback(input_vt input_func input_user)
   ```
 
   <a id="worked-capi_fcb66b4b84a3f48b"></a>
@@ -2042,7 +2042,7 @@ WriteCaption:
 
   ```lm2
   if: settingsChanged
-      ui\terminal\libvterm\vterm_output_set_callback(vt func user)
+      ui.terminal\libvterm\vterm_output_set_callback(vt func user)
       settingsChanged := 0
   ```
 
@@ -2070,12 +2070,12 @@ WriteCaption:
 | `button`, `pressed` | Номер кнопки мыши и её новое состояние: true — нажата, false — отпущена. |
 | `row`, `col` | Входная позиция мыши в строках и столбцах терминальных ячеек. |
 
-- [`ui\terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952)
+- [`ui.terminal\vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952)
 
   **Форма вызова [`vterm_keyboard_end_paste`](../../docs/core_catalog/bindings/ui.lm2#L12952):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_end_paste(input_vt)
+  ui.terminal\libvterm\vterm_keyboard_end_paste(input_vt)
   ```
 
   <a id="worked-capi_90536870260477b1"></a>
@@ -2085,7 +2085,7 @@ WriteCaption:
 
   ```lm2
   if: hasItem
-      ui\terminal\libvterm\vterm_keyboard_end_paste(vt)
+      ui.terminal\libvterm\vterm_keyboard_end_paste(vt)
       calls += 1
   ```
 
@@ -2101,12 +2101,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
+- [`ui.terminal\vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597)
 
   **Форма вызова [`vterm_keyboard_key`](../../docs/core_catalog/bindings/ui.lm2#L12597):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
+  ui.terminal\libvterm\vterm_keyboard_key(input_vt input_key input_mod)
   ```
 
   **Реализация C:** [keyboard.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-128)
@@ -2119,12 +2119,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
+- [`ui.terminal\vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957)
 
   **Форма вызова [`vterm_keyboard_start_paste`](../../docs/core_catalog/bindings/ui.lm2#L12957):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_keyboard_start_paste(input_vt)
+  ui.terminal\libvterm\vterm_keyboard_start_paste(input_vt)
   ```
 
   **Реализация C:** [keyboard.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fkeyboard.c&lang=ru#line-216)
@@ -2137,12 +2137,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
+- [`ui.terminal\vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663)
 
   **Форма вызова [`vterm_mouse_button`](../../docs/core_catalog/bindings/ui.lm2#L12663):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
+  ui.terminal\libvterm\vterm_mouse_button(input_vt input_button input_pressed input_mod)
   ```
 
   **Реализация C:** [mouse.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-73)
@@ -2155,12 +2155,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
+- [`ui.terminal\vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648)
 
   **Форма вызова [`vterm_mouse_move`](../../docs/core_catalog/bindings/ui.lm2#L12648):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
+  ui.terminal\libvterm\vterm_mouse_move(input_vt input_row input_col input_mod)
   ```
 
   **Реализация C:** [mouse.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fmouse.c&lang=ru#line-54)
@@ -2184,14 +2184,14 @@ WriteCaption:
 | `downward`, `rightward`, `moverect`, `eraserect`, `user` | Scroll_rect перемещает содержимое rect на заданное число строк/столбцов. Moverect переносит сохранённую область, eraserect очищает освободившуюся; оба получают user. |
 | `state`, `cursorpos` | Get_cursorpos записывает текущую позицию курсора state в cursorpos. |
 
-- [`ui\terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380)
+- [`ui.terminal\vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380)
 
   переместить прямоугольник
 
   **Форма вызова [`vterm_rect_move`](../../docs/core_catalog/bindings/ui.lm2#L12380):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
+  ui.terminal\libvterm\vterm_rect_move(input_rect input_row_delta input_col_delta)
   ```
 
   **Реализация в заголовке:** [vterm.h:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-58) · [LMX adapter: ui.lm2:12372](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12372)
@@ -2204,12 +2204,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
+- [`ui.terminal\vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325)
 
   **Форма вызова [`vterm_scroll_rect`](../../docs/core_catalog/bindings/ui.lm2#L12325):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
+  ui.terminal\libvterm\vterm_scroll_rect(input_rect input_downward input_rightward input_moverect input_eraserect input_user)
   ```
 
   **Реализация C:** [vterm.c:305](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-305)
@@ -2222,12 +2222,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
+- [`ui.terminal\vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899)
 
   **Форма вызова [`vterm_state_get_cursorpos`](../../docs/core_catalog/bindings/ui.lm2#L12899):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
+  ui.terminal\libvterm\vterm_state_get_cursorpos(input_state input_cursorpos)
   ```
 
   <a id="worked-capi_34ca528ffcc31c4e"></a>
@@ -2237,7 +2237,7 @@ WriteCaption:
 
   ```lm2
   if: hasItem
-      ui\terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
+      ui.terminal\libvterm\vterm_state_get_cursorpos(state cursorpos)
       calls += 1
   ```
 
@@ -2273,14 +2273,14 @@ WriteCaption:
 | `a`, `b`, `r`, `p` | Входные позиции для сравнения либо прямоугольник r и позиция p для проверки принадлежности. |
 | `state`, `mask`, `frag` | State получает уведомление о фокусе или отправляет выделение. Mask выбирает вид выделения, frag содержит байты и признаки первого/последнего фрагмента. |
 
-- [`ui\terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670)
+- [`ui.terminal\ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670)
 
   ------------------------------------------------------------ Интерфейс -------------------------------------------------------------
 
   **Форма вызова [`ic_async_stop`](../../docs/core_catalog/bindings/ui.lm2#L11670):**
 
   ```lm2
-  ui\terminal\isocline\ic_async_stop()
+  ui.terminal\isocline\ic_async_stop()
   ```
 
   **Реализация C:** [isocline.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-153)
@@ -2293,14 +2293,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
+- [`ui.terminal\ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511)
 
   Установите стиль символов, начиная с позиции `pos`.
 
   **Форма вызова [`ic_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11511):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
+  ui.terminal\isocline\ic_highlight(input_henv input_pos input_count input_style)
   ```
 
   **Реализация C:** [highlight.c:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=ru#line-106)
@@ -2313,14 +2313,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
+- [`ui.terminal\ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496)
 
   Экспериментально: Удобная function выделения с помощью bb-кодов. Может быть вызван в callback `ic_highlight_fun_t` для раскрашивания `input` с использованием предоставленного ввода `formatted`, который представляет собой стиль `input` с bb-кодами. Содержимое `formatted` без тегов bbcode должно точно соответствовать `input`.
 
   **Форма вызова [`ic_highlight_formatted`](../../docs/core_catalog/bindings/ui.lm2#L11496):**
 
   ```lm2
-  ui\terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
+  ui.terminal\isocline\ic_highlight_formatted(input_henv input_input input_formatted)
   ```
 
   **Реализация C:** [highlight.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fhighlight.c&lang=ru#line-111)
@@ -2333,14 +2333,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
+- [`ui.terminal\ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019)
 
   Удобство: начинается ли string `s` с заданного `prefix`, игнорируя регистр (ascii)?
 
   **Форма вызова [`ic_istarts_with`](../../docs/core_catalog/bindings/ui.lm2#L11019):**
 
   ```lm2
-  ui\terminal\isocline\ic_istarts_with(input_s input_prefix)
+  ui.terminal\isocline\ic_istarts_with(input_s input_prefix)
   ```
 
   **Реализация C:** [common.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcommon.c&lang=ru#line-103)
@@ -2353,14 +2353,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
+- [`ui.terminal\ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026)
 
   Удобство: string `s` начинается с заданного `prefix`?
 
   **Форма вызова [`ic_starts_with`](../../docs/core_catalog/bindings/ui.lm2#L11026):**
 
   ```lm2
-  ui\terminal\isocline\ic_starts_with(input_s input_prefix)
+  ui.terminal\isocline\ic_starts_with(input_s input_prefix)
   ```
 
   <details>
@@ -2381,14 +2381,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
+- [`ui.terminal\ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745)
 
   Достаточно ли у нас уже завершенных проектов и стоит ли нам возвращаться, если это возможно? (для улучшения задержки)
 
   **Форма вызова [`ic_stop_completing`](../../docs/core_catalog/bindings/ui.lm2#L11745):**
 
   ```lm2
-  ui\terminal\isocline\ic_stop_completing(input_cenv)
+  ui.terminal\isocline\ic_stop_completing(input_cenv)
   ```
 
   <a id="worked-capi_5c9430ea973b3a65"></a>
@@ -2398,7 +2398,7 @@ WriteCaption:
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_stop_completing(cenv)
+  flag :native_bool ui.terminal\isocline\ic_stop_completing(cenv)
   if: flag
       matches += 1
   ```
@@ -2415,14 +2415,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
+- [`ui.terminal\ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008)
 
   Дублируйте string, используя текущий memory allocator.
 
   **Форма вызова [`ic_strdup`](../../docs/core_catalog/bindings/ui.lm2#L11008):**
 
   ```lm2
-  ui\terminal\isocline\ic_strdup(input_s)
+  ui.terminal\isocline\ic_strdup(input_s)
   ```
 
   **Реализация C:** [isocline.c:344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-344)
@@ -2435,14 +2435,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
+- [`ui.terminal\ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616)
 
   Установите атрибут текста полужирным шрифтом.
 
   **Форма вызова [`ic_term_bold`](../../docs/core_catalog/bindings/ui.lm2#L11616):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_bold(input_enable)
+  ui.terminal\isocline\ic_term_bold(input_enable)
   ```
 
   **Реализация C:** [isocline.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-420)
@@ -2455,14 +2455,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
+- [`ui.terminal\ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697)
 
   Вызовите это, когда закончите с function терминала.
 
   **Форма вызова [`ic_term_done`](../../docs/core_catalog/bindings/ui.lm2#L11697):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_done()
+  ui.terminal\isocline\ic_term_done()
   ```
 
   **Реализация C:** [isocline.c:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-365)
@@ -2475,14 +2475,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
+- [`ui.terminal\ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622)
 
   Установите для атрибута текста курсив.
 
   **Форма вызова [`ic_term_italic`](../../docs/core_catalog/bindings/ui.lm2#L11622):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_italic(input_enable)
+  ui.terminal\isocline\ic_term_italic(input_enable)
   ```
 
   **Реализация C:** [isocline.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-430)
@@ -2495,14 +2495,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
+- [`ui.terminal\ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628)
 
   Установите текстовый атрибут для обратного видео.
 
   **Форма вызова [`ic_term_reverse`](../../docs/core_catalog/bindings/ui.lm2#L11628):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reverse(input_enable)
+  ui.terminal\isocline\ic_term_reverse(input_enable)
   ```
 
   **Реализация C:** [isocline.c:435](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-435)
@@ -2515,14 +2515,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
+- [`ui.terminal\ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634)
 
   Установите для атрибута текста значение подчеркивания.
 
   **Форма вызова [`ic_term_underline`](../../docs/core_catalog/bindings/ui.lm2#L11634):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_underline(input_enable)
+  ui.terminal\isocline\ic_term_underline(input_enable)
   ```
 
   **Реализация C:** [isocline.c:425](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-425)
@@ -2535,14 +2535,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
+- [`ui.terminal\vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063)
 
   Удобный макрос для значений по умолчанию из field компоновщика.
 
   **Форма вызова [`vterm_build`](../../docs/core_catalog/bindings/ui.lm2#L13063):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_build(input_builder)
+  ui.terminal\libvterm\vterm_build(input_builder)
   ```
 
   **Реализация C:** [vterm.c:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-51)
@@ -2555,12 +2555,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
+- [`ui.terminal\vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930)
 
   **Форма вызова [`vterm_obtain_screen`](../../docs/core_catalog/bindings/ui.lm2#L12930):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_screen(input_vt)
+  ui.terminal\libvterm\vterm_obtain_screen(input_vt)
   ```
 
   **Реализация C:** [screen.c:1021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1021)
@@ -2573,12 +2573,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
+- [`ui.terminal\vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939)
 
   **Форма вызова [`vterm_obtain_state`](../../docs/core_catalog/bindings/ui.lm2#L12939):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_obtain_state(input_vt)
+  ui.terminal\libvterm\vterm_obtain_state(input_vt)
   ```
 
   **Реализация C:** [state.c:2059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2059)
@@ -2591,14 +2591,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
+- [`ui.terminal\vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245)
 
   упорядочить точки по порядку потока на экране
 
   **Форма вызова [`vterm_pos_cmp`](../../docs/core_catalog/bindings/ui.lm2#L12245):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_pos_cmp(input_a input_b)
+  ui.terminal\libvterm\vterm_pos_cmp(input_a input_b)
   ```
 
   **Реализация в заголовке:** [vterm.h:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-38) · [LMX adapter: ui.lm2:12238](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12238)
@@ -2611,14 +2611,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
+- [`ui.terminal\vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290)
 
   true, если прямоугольник содержит точку
 
   **Форма вызова [`vterm_rect_contains`](../../docs/core_catalog/bindings/ui.lm2#L12290):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_rect_contains(input_r input_p)
+  ui.terminal\libvterm\vterm_rect_contains(input_r input_p)
   ```
 
   **Реализация в заголовке:** [vterm.h:51](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Finclude%2Fvterm.h&lang=ru#line-51) · [LMX adapter: ui.lm2:12282](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fui.lm2&lang=ru#line-12282)
@@ -2631,12 +2631,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
+- [`ui.terminal\vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003)
 
   **Форма вызова [`vterm_state_focus_in`](../../docs/core_catalog/bindings/ui.lm2#L13003):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_in(input_state)
+  ui.terminal\libvterm\vterm_state_focus_in(input_state)
   ```
 
   **Реализация C:** [state.c:2239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2239)
@@ -2649,12 +2649,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
+- [`ui.terminal\vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008)
 
   **Форма вызова [`vterm_state_focus_out`](../../docs/core_catalog/bindings/ui.lm2#L13008):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_focus_out(input_state)
+  ui.terminal\libvterm\vterm_state_focus_out(input_state)
   ```
 
   **Реализация C:** [state.c:2245](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2245)
@@ -2667,12 +2667,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
+- [`ui.terminal\vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493)
 
   **Форма вызова [`vterm_state_send_selection`](../../docs/core_catalog/bindings/ui.lm2#L12493):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
+  ui.terminal\libvterm\vterm_state_send_selection(input_state input_mask input_frag)
   ```
 
   **Реализация C:** [state.c:2268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2268)
@@ -2701,14 +2701,14 @@ WriteCaption:
 | `buffer`, `buflen` | Рабочий буфер передачи выделения и его ёмкость в байтах. |
 | `prop`, `val` | Set_termprop получает ID свойства и входное значение соответствующего типа. |
 
-- [`ui\terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535)
+- [`ui.terminal\ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535)
 
   Отключите или включите автоматическое завершение табуляции после завершения, чтобы максимально расширить его, если завершения уникальны. (отключено по умолчанию). Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_auto_tab`](../../docs/core_catalog/bindings/ui.lm2#L11535):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_auto_tab(input_enable)
+  ui.terminal\isocline\ic_enable_auto_tab(input_enable)
   ```
 
   **Реализация C:** [isocline.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-225)
@@ -2721,14 +2721,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
+- [`ui.terminal\ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542)
 
   Отключить или включить звук (включено по умолчанию). Звуковой сигнал используется, например, когда вкладка не может найти завершение. Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_beep`](../../docs/core_catalog/bindings/ui.lm2#L11542):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_beep(input_enable)
+  ui.terminal\isocline\ic_enable_beep(input_enable)
   ```
 
   **Реализация C:** [isocline.c:190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-190)
@@ -2741,14 +2741,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
+- [`ui.terminal\ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548)
 
   Включить автоматическую вставку скобок (включено по умолчанию).
 
   **Форма вызова [`ic_enable_brace_insertion`](../../docs/core_catalog/bindings/ui.lm2#L11548):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_insertion(input_enable)
+  ui.terminal\isocline\ic_enable_brace_insertion(input_enable)
   ```
 
   **Реализация C:** [isocline.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-300)
@@ -2761,14 +2761,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
+- [`ui.terminal\ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554)
 
   Включить подсветку совпадающих фигурных скобок (и выделение несовпадающих фигурных скобок при ошибке).`
 
   **Форма вызова [`ic_enable_brace_matching`](../../docs/core_catalog/bindings/ui.lm2#L11554):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_brace_matching(input_enable)
+  ui.terminal\isocline\ic_enable_brace_matching(input_enable)
   ```
 
   **Реализация C:** [isocline.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-281)
@@ -2781,14 +2781,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
+- [`ui.terminal\ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566)
 
   Отключить или включить предварительный просмотр выбора завершения (включено по умолчанию). Возвращает предыдущий параметр.
 
   **Форма вызова [`ic_enable_completion_preview`](../../docs/core_catalog/bindings/ui.lm2#L11566):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_completion_preview(input_enable)
+  ui.terminal\isocline\ic_enable_completion_preview(input_enable)
   ```
 
   **Реализация C:** [isocline.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-232)
@@ -2801,14 +2801,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
+- [`ui.terminal\ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573)
 
   Отключите или включите подсветку синтаксиса (включено по умолчанию). Это применяется независимо от того, был ли установлен callback подсветки синтаксиса (`ic_set_highlighter`). Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_highlight`](../../docs/core_catalog/bindings/ui.lm2#L11573):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_highlight(input_enable)
+  ui.terminal\isocline\ic_enable_highlight(input_enable)
   ```
 
   **Реализация C:** [isocline.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-267)
@@ -2821,7 +2821,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
+- [`ui.terminal\ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580)
 
   Отключить или включить подсказку (по умолчанию включено). Показывает встроенную подсказку, когда существует одно возможное завершение.
 
@@ -2830,7 +2830,7 @@ WriteCaption:
   **Форма вызова [`ic_enable_hint`](../../docs/core_catalog/bindings/ui.lm2#L11580):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_hint(input_enable)
+  ui.terminal\isocline\ic_enable_hint(input_enable)
   ```
 
   <a id="worked-capi_2322d43fc14d4e73"></a>
@@ -2840,7 +2840,7 @@ WriteCaption:
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_enable_hint(enable)
+  flag :native_bool ui.terminal\isocline\ic_enable_hint(enable)
   if: flag
       matches += 1
   ```
@@ -2857,7 +2857,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
+- [`ui.terminal\ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594)
 
   Отключить или включить отображение коротких справочных сообщений для поиска по истории и т. д. (полная справка всегда отображается при нажатии F1, независимо от этой настройки)
 
@@ -2866,7 +2866,7 @@ WriteCaption:
   **Форма вызова [`ic_enable_inline_help`](../../docs/core_catalog/bindings/ui.lm2#L11594):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_inline_help(input_enable)
+  ui.terminal\isocline\ic_enable_inline_help(input_enable)
   ```
 
   **Реализация C:** [isocline.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-274)
@@ -2879,14 +2879,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
+- [`ui.terminal\ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600)
 
   Отключите или включите многострочный ввод (включено по умолчанию). Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_multiline`](../../docs/core_catalog/bindings/ui.lm2#L11600):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline(input_enable)
+  ui.terminal\isocline\ic_enable_multiline(input_enable)
   ```
 
   **Реализация C:** [isocline.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-183)
@@ -2899,14 +2899,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
+- [`ui.terminal\ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607)
 
   Отключите или включите автоматическое определение строк продолжения при многострочном вводе, чтобы оно соответствовало первоначальному запросу. Возвращает предыдущую настройку.
 
   **Форма вызова [`ic_enable_multiline_indent`](../../docs/core_catalog/bindings/ui.lm2#L11607):**
 
   ```lm2
-  ui\terminal\isocline\ic_enable_multiline_indent(input_enable)
+  ui.terminal\isocline\ic_enable_multiline_indent(input_enable)
   ```
 
   **Реализация C:** [isocline.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-239)
@@ -2919,14 +2919,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
+- [`ui.terminal\ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327)
 
   Установите обработчик завершения по умолчанию.
 
   **Форма вызова [`ic_set_default_completer`](../../docs/core_catalog/bindings/ui.lm2#L11327):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_completer(input_completer input_arg)
+  ui.terminal\isocline\ic_set_default_completer(input_completer input_arg)
   ```
 
   **Реализация C:** [completions.c:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fcompletions.c&lang=ru#line-291)
@@ -2939,14 +2939,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
+- [`ui.terminal\ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523)
 
   Установите подсветку синтаксиса. Может быть только одна function выделения, повторная установка которой отключает предыдущую.
 
   **Форма вызова [`ic_set_default_highlighter`](../../docs/core_catalog/bindings/ui.lm2#L11523):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
+  ui.terminal\isocline\ic_set_default_highlighter(input_highlighter input_arg)
   ```
 
   **Реализация C:** [isocline.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-327)
@@ -2959,14 +2959,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
+- [`ui.terminal\ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949)
 
   Установите соответствующие пары скобок для автоматической вставки. Передайте `NULL` для `()[]{}\"\"''` по умолчанию.
 
   **Форма вызова [`ic_set_insertion_braces`](../../docs/core_catalog/bindings/ui.lm2#L10949):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
+  ui.terminal\isocline\ic_set_insertion_braces(input_brace_pairs)
   ```
 
   **Реализация C:** [isocline.c:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-307)
@@ -2979,14 +2979,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
+- [`ui.terminal\ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955)
 
   Установите соответствующие пары скобок. Передайте `NULL` для `"()[]{}"` по умолчанию.
 
   **Форма вызова [`ic_set_matching_braces`](../../docs/core_catalog/bindings/ui.lm2#L10955):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_matching_braces(input_brace_pairs)
+  ui.terminal\isocline\ic_set_matching_braces(input_brace_pairs)
   ```
 
   **Реализация C:** [isocline.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-288)
@@ -2999,12 +2999,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
+- [`ui.terminal\ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982)
 
   **Форма вызова [`ic_set_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L10982):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
+  ui.terminal\isocline\ic_set_prompt_marker(input_prompt_marker input_continuation_prompt_marker)
   ```
 
   **Реализация C:** [isocline.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-178)
@@ -3017,14 +3017,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
+- [`ui.terminal\ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095)
 
   Установите задержку в миллисекундах для чтения escape-последовательностей, чтобы отличить одиночный ESC от начала escape-последовательности. По умолчанию установлено значение 100 мс и 10 мс, но оно может быть увеличено при работе с очень медленными терминалами.
 
   **Форма вызова [`ic_set_tty_esc_delay`](../../docs/core_catalog/bindings/ui.lm2#L11095):**
 
   ```lm2
-  ui\terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
+  ui.terminal\isocline\ic_set_tty_esc_delay(input_initial_delay_ms input_followup_delay_ms)
   ```
 
   **Реализация C:** [isocline.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-260)
@@ -3037,7 +3037,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
+- [`ui.terminal\vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718)
 
   **Фрагмент исходного примера:**
 
@@ -3062,7 +3062,7 @@ WriteCaption:
   **Форма вызова [`vterm_parser_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12718):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
+  ui.terminal\libvterm\vterm_parser_set_callbacks(input_vt input_callbacks input_user)
   ```
 
   **Реализация C:** [parser.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-388)
@@ -3075,7 +3075,7 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
+- [`ui.terminal\vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676)
 
   Обычно NUL, can, SUB и DEL игнорируются. Установка этого значения true приводит к тому, что они будут генерироваться callback 'control'.
 
@@ -3102,7 +3102,7 @@ WriteCaption:
   **Форма вызова [`vterm_parser_set_emit_nul`](../../docs/core_catalog/bindings/ui.lm2#L12676):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
+  ui.terminal\libvterm\vterm_parser_set_emit_nul(input_vt input_emit)
   ```
 
   **Реализация C:** [parser.c:399](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-399)
@@ -3115,14 +3115,14 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
+- [`ui.terminal\vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403)
 
   Псевдоним обратной совместимости на короткое время, когда он был в 0.3-RC1.
 
   **Форма вызова [`vterm_screen_enable_altscreen`](../../docs/core_catalog/bindings/ui.lm2#L12403):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
+  ui.terminal\libvterm\vterm_screen_enable_altscreen(input_screen input_altscreen)
   ```
 
   **Реализация C:** [screen.c:1043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1043)
@@ -3135,12 +3135,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
+- [`ui.terminal\vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424)
 
   **Форма вызова [`vterm_screen_enable_reflow`](../../docs/core_catalog/bindings/ui.lm2#L12424):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
+  ui.terminal\libvterm\vterm_screen_enable_reflow(input_screen input_reflow)
   ```
 
   **Реализация C:** [screen.c:1032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1032)
@@ -3153,12 +3153,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
+- [`ui.terminal\vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451)
 
   **Форма вызова [`vterm_screen_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12451):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
+  ui.terminal\libvterm\vterm_screen_set_callbacks(input_screen input_callbacks input_user)
   ```
 
   **Реализация C:** [screen.c:1053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1053)
@@ -3171,12 +3171,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
+- [`ui.terminal\vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391)
 
   **Форма вызова [`vterm_screen_set_damage_merge`](../../docs/core_catalog/bindings/ui.lm2#L12391):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
+  ui.terminal\libvterm\vterm_screen_set_damage_merge(input_screen input_size)
   ```
 
   **Реализация C:** [screen.c:1091](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1091)
@@ -3189,12 +3189,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
+- [`ui.terminal\vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465)
 
   **Форма вызова [`vterm_screen_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12465):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
+  ui.terminal\libvterm\vterm_screen_set_unrecognised_fallbacks(input_screen input_fallbacks input_user)
   ```
 
   **Реализация C:** [screen.c:1064](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1064)
@@ -3207,12 +3207,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
+- [`ui.terminal\vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504)
 
   **Форма вызова [`vterm_state_set_bold_highbright`](../../docs/core_catalog/bindings/ui.lm2#L12504):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
+  ui.terminal\libvterm\vterm_state_set_bold_highbright(input_state input_bold_is_highbright)
   ```
 
   **Реализация C:** [pen.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fpen.c&lang=ru#line-271)
@@ -3225,12 +3225,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
+- [`ui.terminal\vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570)
 
   **Форма вызова [`vterm_state_set_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12570):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
+  ui.terminal\libvterm\vterm_state_set_callbacks(input_state input_callbacks input_user)
   ```
 
   **Реализация C:** [state.c:2144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2144)
@@ -3243,12 +3243,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
+- [`ui.terminal\vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556)
 
   **Форма вызова [`vterm_state_set_selection_callbacks`](../../docs/core_catalog/bindings/ui.lm2#L12556):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
+  ui.terminal\libvterm\vterm_state_set_selection_callbacks(input_state input_callbacks input_user input_buffer input_buflen)
   ```
 
   **Реализация C:** [state.c:2256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2256)
@@ -3261,12 +3261,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
+- [`ui.terminal\vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480)
 
   **Форма вызова [`vterm_state_set_termprop`](../../docs/core_catalog/bindings/ui.lm2#L12480):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
+  ui.terminal\libvterm\vterm_state_set_termprop(input_state input_prop input_val)
   ```
 
   **Реализация C:** [state.c:2181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2181)
@@ -3279,12 +3279,12 @@ WriteCaption:
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
+- [`ui.terminal\vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584)
 
   **Форма вызова [`vterm_state_set_unrecognised_fallbacks`](../../docs/core_catalog/bindings/ui.lm2#L12584):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
+  ui.terminal\libvterm\vterm_state_set_unrecognised_fallbacks(input_state input_fallbacks input_user)
   ```
 
   **Реализация C:** [state.c:2164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2164)
@@ -3303,14 +3303,14 @@ WriteCaption:
 
 P — память, выделенная isocline, для ic_free. Vt — терминал VTerm для vterm_free.
 
-- [`ui\terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726)
+- [`ui.terminal\ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726)
 
   Освободите потенциально пользовательский pointer выделения (в частности, результат, возвращаемый из `ic_readline`)
 
   **Форма вызова [`ic_free`](../../docs/core_catalog/bindings/ui.lm2#L11726):**
 
   ```lm2
-  ui\terminal\isocline\ic_free(input_p)
+  ui.terminal\isocline\ic_free(input_p)
   ```
 
   <a id="worked-capi_687bed36b02f2175"></a>
@@ -3320,7 +3320,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   ```lm2
   if: releasePending
-      ui\terminal\isocline\ic_free(p)
+      ui.terminal\isocline\ic_free(p)
       releasePending := 0
   ```
 
@@ -3336,7 +3336,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
+- [`ui.terminal\vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947)
 
   **Фрагмент исходного примера:**
 
@@ -3357,7 +3357,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
   **Форма вызова [`vterm_free`](../../docs/core_catalog/bindings/ui.lm2#L12947):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_free(input_vt)
+  ui.terminal\libvterm\vterm_free(input_vt)
   ```
 
   **Реализация C:** [vterm.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-84)
@@ -3383,14 +3383,14 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 | `rowsp`, `colsp`, `rows`, `cols` | Get_size записывает число строк/столбцов через rowsp/colsp; set_size принимает новые размеры rows/cols. |
 | `pos`, `row` | Позиция ячейки для is_eol либо индекс строки для get_lineinfo. |
 
-- [`ui\terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644)
+- [`ui.terminal\ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644)
 
   Получите текущий маркер приглашения продолжения.
 
   **Форма вызова [`ic_get_continuation_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11644):**
 
   ```lm2
-  ui\terminal\isocline\ic_get_continuation_prompt_marker()
+  ui.terminal\isocline\ic_get_continuation_prompt_marker()
   ```
 
   **Реализация C:** [isocline.c:173](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-173)
@@ -3403,14 +3403,14 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
+- [`ui.terminal\ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650)
 
   Получите текущий маркер подсказки.
 
   **Форма вызова [`ic_get_prompt_marker`](../../docs/core_catalog/bindings/ui.lm2#L11650):**
 
   ```lm2
-  ui\terminal\isocline\ic_get_prompt_marker()
+  ui.terminal\isocline\ic_get_prompt_marker()
   ```
 
   **Реализация C:** [isocline.c:168](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-168)
@@ -3423,14 +3423,14 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
+- [`ui.terminal\ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738)
 
   Есть ли у нас уже какие-то доработки?
 
   **Форма вызова [`ic_has_completions`](../../docs/core_catalog/bindings/ui.lm2#L11738):**
 
   ```lm2
-  ui\terminal\isocline\ic_has_completions(input_cenv)
+  ui.terminal\isocline\ic_has_completions(input_cenv)
   ```
 
   <a id="worked-capi_997c2493e3e5d4c7"></a>
@@ -3440,7 +3440,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   ```lm2
   matches :int 0
-  flag :native_bool ui\terminal\isocline\ic_has_completions(cenv)
+  flag :native_bool ui.terminal\isocline\ic_has_completions(cenv)
   if: flag
       matches += 1
   ```
@@ -3457,12 +3457,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
+- [`ui.terminal\vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266)
 
   **Форма вызова [`vterm_check_version`](../../docs/core_catalog/bindings/ui.lm2#L12266):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_check_version(input_major input_minor)
+  ui.terminal\libvterm\vterm_check_version(input_major input_minor)
   ```
 
   **Реализация C:** [vterm.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-415)
@@ -3475,12 +3475,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
+- [`ui.terminal\vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256)
 
   **Форма вызова [`vterm_get_prop_type`](../../docs/core_catalog/bindings/ui.lm2#L12256):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_prop_type(input_prop)
+  ui.terminal\libvterm\vterm_get_prop_type(input_prop)
   ```
 
   **Реализация C:** [vterm.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-287)
@@ -3493,12 +3493,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
+- [`ui.terminal\vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911)
 
   **Форма вызова [`vterm_get_size`](../../docs/core_catalog/bindings/ui.lm2#L12911):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
+  ui.terminal\libvterm\vterm_get_size(input_vt input_rowsp input_colsp)
   ```
 
   **Реализация C:** [vterm.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-108)
@@ -3511,12 +3511,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
+- [`ui.terminal\vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921)
 
   **Форма вызова [`vterm_parser_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12921):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_parser_get_cbdata(input_vt)
+  ui.terminal\libvterm\vterm_parser_get_cbdata(input_vt)
   ```
 
   **Реализация C:** [parser.c:394](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fparser.c&lang=ru#line-394)
@@ -3529,12 +3529,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
+- [`ui.terminal\vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967)
 
   **Форма вызова [`vterm_screen_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12967):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_cbdata(input_screen)
+  ui.terminal\libvterm\vterm_screen_get_cbdata(input_screen)
   ```
 
   **Реализация C:** [screen.c:1059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1059)
@@ -3547,12 +3547,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
+- [`ui.terminal\vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972)
 
   **Форма вызова [`vterm_screen_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12972):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
+  ui.terminal\libvterm\vterm_screen_get_unrecognised_fbdata(input_screen)
   ```
 
   **Реализация C:** [screen.c:1069](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1069)
@@ -3565,12 +3565,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
+- [`ui.terminal\vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743)
 
   **Форма вызова [`vterm_screen_is_eol`](../../docs/core_catalog/bindings/ui.lm2#L12743):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
+  ui.terminal\libvterm\vterm_screen_is_eol(input_screen input_pos)
   ```
 
   **Реализация C:** [screen.c:1009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-1009)
@@ -3583,12 +3583,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
+- [`ui.terminal\vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634)
 
   **Форма вызова [`vterm_set_size`](../../docs/core_catalog/bindings/ui.lm2#L12634):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
+  ui.terminal\libvterm\vterm_set_size(input_vt input_rows input_cols)
   ```
 
   **Реализация C:** [vterm.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-116)
@@ -3601,12 +3601,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
+- [`ui.terminal\vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990)
 
   **Форма вызова [`vterm_state_get_cbdata`](../../docs/core_catalog/bindings/ui.lm2#L12990):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_cbdata(input_state)
+  ui.terminal\libvterm\vterm_state_get_cbdata(input_state)
   ```
 
   **Реализация C:** [state.c:2159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2159)
@@ -3619,12 +3619,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
+- [`ui.terminal\vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847)
 
   **Форма вызова [`vterm_state_get_lineinfo`](../../docs/core_catalog/bindings/ui.lm2#L12847):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
+  ui.terminal\libvterm\vterm_state_get_lineinfo(input_state input_row)
   ```
 
   **Реализация C:** [state.c:2251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2251)
@@ -3637,12 +3637,12 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
+- [`ui.terminal\vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995)
 
   **Форма вызова [`vterm_state_get_unrecognised_fbdata`](../../docs/core_catalog/bindings/ui.lm2#L12995):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
+  ui.terminal\libvterm\vterm_state_get_unrecognised_fbdata(input_state)
   ```
 
   **Реализация C:** [state.c:2176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2176)
@@ -3668,7 +3668,7 @@ P — память, выделенная isocline, для ic_free. Vt — тер
 
 Ic_term_init/reset вызываются без аргументов и подготавливают/сбрасывают оформление терминала.
 
-- [`ui\terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced)
+- [`ui.terminal\ic_init_custom_alloc`](../../docs/core_catalog/bindings/help/text_hash_extra_isocline.md#method-capi_657f2b3320c8eced)
 
   Инициализируйте с помощью пользовательских function распределения. Эту function следует вызывать как первую function в программе!
 
@@ -3682,14 +3682,14 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
+- [`ui.terminal\ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767)
 
   Выделить с помощью текущего memory allocator.
 
   **Форма вызова [`ic_malloc`](../../docs/core_catalog/bindings/ui.lm2#L11767):**
 
   ```lm2
-  ui\terminal\isocline\ic_malloc(input_sz)
+  ui.terminal\isocline\ic_malloc(input_sz)
   ```
 
   <a id="worked-capi_5e2f6139bac65a1b"></a>
@@ -3698,7 +3698,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
   Сохраним адрес, возвращённый `ic_malloc`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@ ui\terminal\isocline\ic_malloc(sz)
+  address :@ ui.terminal\isocline\ic_malloc(sz)
   hasAddress :int (address != 0)
   ```
 
@@ -3714,14 +3714,14 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
+- [`ui.terminal\ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710)
 
   ------------------------------------------------------------ Терминал -------------------------------------------------------------
 
   **Форма вызова [`ic_term_init`](../../docs/core_catalog/bindings/ui.lm2#L11710):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_init()
+  ui.terminal\isocline\ic_term_init()
   ```
 
   **Реализация C:** [isocline.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-359)
@@ -3734,14 +3734,14 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
+- [`ui.terminal\ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716)
 
   Сбросьте атрибуты текста.
 
   **Форма вызова [`ic_term_reset`](../../docs/core_catalog/bindings/ui.lm2#L11716):**
 
   ```lm2
-  ui\terminal\isocline\ic_term_reset()
+  ui.terminal\isocline\ic_term_reset()
   ```
 
   **Реализация C:** [isocline.c:402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fisocline%2Fsrc%2Fisocline.c&lang=ru#line-402)
@@ -3754,7 +3754,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
+- [`ui.terminal\vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277)
 
   Удобный ярлык для случаев по умолчанию
 
@@ -3781,7 +3781,7 @@ Ic_term_init/reset вызываются без аргументов и подг�
   **Форма вызова [`vterm_new`](../../docs/core_catalog/bindings/ui.lm2#L12277):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new(input_rows input_cols)
+  ui.terminal\libvterm\vterm_new(input_rows input_cols)
   ```
 
   **Реализация C:** [vterm.c:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-30)
@@ -3806,24 +3806,24 @@ Ic_term_init/reset вызываются без аргументов и подг�
   MoreSystemsTerminalCursor:
       return: int
       run:
-          terminal :@ui\terminal\libvterm\VTerm ui\terminal\libvterm\vterm_new(2 8)
+          terminal :@ui.terminal\libvterm\VTerm ui.terminal\libvterm\vterm_new(2 8)
           Standard\assert(terminal != 0)
-          screen :@ui\terminal\libvterm\VTermScreen ui\terminal\libvterm\vterm_obtain_screen(terminal)
-          ui\terminal\libvterm\vterm_screen_reset(screen 1)
-          Standard\assert(ui\terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
-          area :ui\terminal\libvterm\VTermRect
+          screen :@ui.terminal\libvterm\VTermScreen ui.terminal\libvterm\vterm_obtain_screen(terminal)
+          ui.terminal\libvterm\vterm_screen_reset(screen 1)
+          Standard\assert(ui.terminal\libvterm\vterm_input_write(terminal "abc\rX" 5) = 5)
+          area :ui.terminal\libvterm\VTermRect
           area\start_row := 0
           area\end_row := 1
           area\start_col := 0
           area\end_col := 3
           text :[8]char
           Standard\memset(@text[0] 0 8)
-          Standard\assert(ui\terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
+          Standard\assert(ui.terminal\libvterm\vterm_screen_get_text(screen @text[0] 8 area) = 3)
           Standard\assert(Standard\memcmp(@text[0] "Xbc" 3) = 0)
-          cursor :ui\terminal\libvterm\VTermPos
-          ui\terminal\libvterm\vterm_state_get_cursorpos(ui\terminal\libvterm\vterm_obtain_state(terminal) @cursor)
+          cursor :ui.terminal\libvterm\VTermPos
+          ui.terminal\libvterm\vterm_state_get_cursorpos(ui.terminal\libvterm\vterm_obtain_state(terminal) @cursor)
           Standard\assert(cursor\row = 0 && cursor\col = 1)
-          ui\terminal\libvterm\vterm_free(terminal)
+          ui.terminal\libvterm\vterm_free(terminal)
           Standard\puts("terminal text = Xbc; cursor = (0, 1)")
           return: 0
   ```
@@ -3832,14 +3832,14 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_terminal_cursor.lm3&lang=ru&ref=main#line-1)
 
-- [`ui\terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341)
+- [`ui.terminal\vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341)
 
   Эти ярлыки обычно не рекомендуются в пользу простого использования vterm_build().
 
   **Форма вызова [`vterm_new_with_allocator`](../../docs/core_catalog/bindings/ui.lm2#L12341):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
+  ui.terminal\libvterm\vterm_new_with_allocator(input_rows input_cols input_funcs input_allocdata)
   ```
 
   **Реализация C:** [vterm.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fvterm.c&lang=ru#line-38)
@@ -3852,12 +3852,12 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
+- [`ui.terminal\vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413)
 
   **Форма вызова [`vterm_screen_reset`](../../docs/core_catalog/bindings/ui.lm2#L12413):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_screen_reset(input_screen input_hard)
+  ui.terminal\libvterm\vterm_screen_reset(input_screen input_hard)
   ```
 
   **Реализация C:** [screen.c:902](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fscreen.c&lang=ru#line-902)
@@ -3870,12 +3870,12 @@ Ic_term_init/reset вызываются без аргументов и подг�
 
   [По теме: Как terminal и command-line interface ведут диалог с программой](../read.html?doc=html/reading/terminal.ru.md&lang=ru)
 
-- [`ui\terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
+- [`ui.terminal\vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514)
 
   **Форма вызова [`vterm_state_reset`](../../docs/core_catalog/bindings/ui.lm2#L12514):**
 
   ```lm2
-  ui\terminal\libvterm\vterm_state_reset(input_state input_hard)
+  ui.terminal\libvterm\vterm_state_reset(input_state input_hard)
   ```
 
   **Реализация C:** [state.c:2072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibvterm%2Fsrc%2Fstate.c&lang=ru#line-2072)

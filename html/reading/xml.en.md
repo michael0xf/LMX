@@ -108,12 +108,10 @@ XPath selects nodes through structure and conditions; XPointer combines a refere
 root is the parsed XML element `<sky><moon name="Io"/></sky>`; child_name is the C string moon.
 
 ```lmx
-document\markup\ezxml\ezxml_child(root child_name)
+document.markup\ezxml\ezxml_child(root child_name)
 ```
 
 The lookup returns the first matching child or null. It is one tree step, not evaluation of an XPath expression.
-
-Example and operations: [document\\markup\\ezxml\\ezxml\_child](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67649).
 
 <a id="reading-figure-4"></a>
 
@@ -128,12 +126,10 @@ A child lookup selects an immediate child, not an arbitrary similar-looking text
 moon is the non-null child from the previous step; attribute_name is the C string name.
 
 ```lmx
-document\markup\ezxml\ezxml_attr(moon attribute_name)
+document.markup\ezxml\ezxml_attr(moon attribute_name)
 ```
 
 The returned string contains Io. It is a borrowed view into the tree; do not retain it after destroying the corresponding XML document.
-
-Example and operations: [document\\markup\\ezxml\\ezxml\_attr](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67637).
 
 <a id="reading-figure-5"></a>
 
@@ -152,12 +148,10 @@ XML Schema and RELAX NG describe permitted document structure. Schematron adds a
 root is the handle returned by the parser; error checking happens before tree contents are used.
 
 ```lmx
-document\markup\ezxml\ezxml_error(root)
+document.markup\ezxml\ezxml_error(root)
 ```
 
 The diagnostic describes a parsing problem. An empty diagnostic string means no parser error, not successful schema or business-rule validation.
-
-Example and operations: [document\\markup\\ezxml\\ezxml\_error](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-67593).
 
 <a id="reading-figure-6"></a>
 

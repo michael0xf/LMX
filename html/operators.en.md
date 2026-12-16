@@ -80,15 +80,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Regular expressions](operators/text-regex.en.md)
 
-`text\regex` · Named operations: 241.
+`text.regex` · Named operations: 241.
 
 ### [Text search](operators/text-search.en.md)
 
-`text\search` · Named operations: 18.
+`text.search` · Named operations: 18.
 
 ### [Unicode text](operators/text-unicode.en.md)
 
-`text\unicode` · Named operations: 125.
+`text.unicode` · Named operations: 125.
 
 <a id="theme-math"></a>
 ## Mathematics, numbers and computation
@@ -103,11 +103,11 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Intersections and collisions](operators/geo-collision.en.md)
 
-`geo\collision` · Named operations: 119.
+`geo.collision` · Named operations: 119.
 
 ### [Tessellation](operators/geo-tessellation.en.md)
 
-`geo\tessellation` · Named operations: 11.
+`geo.tessellation` · Named operations: 11.
 
 ### [Mathematical operators](operators/math.en.md)
 
@@ -168,19 +168,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Embeddings](operators/ml-embedding.en.md)
 
-`ml\embedding` · Named operations: 2.
+`ml.embedding` · Named operations: 2.
 
 ### [Neural-network computation](operators/ml-nnabla.en.md)
 
-`ml\nnabla` · Named operations: 213.
+`ml.nnabla` · Named operations: 213.
 
 ### [Arbitrary-precision integers](operators/number-bigint.en.md)
 
-`number\bigint` · Named operations: 284.
+`number.bigint` · Named operations: 284.
 
 ### [Decimal arithmetic](operators/number-decimal.en.md)
 
-`number\decimal` · Named operations: 618.
+`number.decimal` · Named operations: 618.
 
 | Section | Operations |
 | --- | ---: |
@@ -191,15 +191,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Fixed-point arithmetic](operators/number-fixed.en.md)
 
-`number\fixed` · Named operations: 48.
+`number.fixed` · Named operations: 48.
 
 ### [Floating-point numbers](operators/number-float.en.md)
 
-`number\float` · Named operations: 232.
+`number.float` · Named operations: 232.
 
 ### [Real arithmetic](operators/number-real.en.md)
 
-`number\real` · Named operations: 206.
+`number.real` · Named operations: 206.
 
 ### [Orbits](operators/orbit.en.md)
 
@@ -235,7 +235,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Document databases](operators/db-document.en.md)
 
-`db\document` · Named operations: 936.
+`db.document` · Named operations: 936.
 
 | Section | Operations |
 | --- | ---: |
@@ -249,15 +249,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Flash databases](operators/db-flash.en.md)
 
-`db\flash` · Named operations: 32.
+`db.flash` · Named operations: 32.
 
 ### [Redis access](operators/db-redis.en.md)
 
-`db\redis` · Named operations: 305.
+`db.redis` · Named operations: 305.
 
 ### [SQL databases](operators/db-sql.en.md)
 
-`db\sql` · Named operations: 592.
+`db.sql` · Named operations: 592.
 
 | Section | Operations |
 | --- | ---: |
@@ -268,11 +268,11 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Vector search in SQL](operators/db-sql-vector.en.md)
 
-`db\sql\vector` · Named operations: 3.
+`db.sql\vector` · Named operations: 3.
 
 ### [Binary data formats](operators/document-binary.en.md)
 
-`document\binary` · Named operations: 1170.
+`document.binary` · Named operations: 1170.
 
 | Section | Operations |
 | --- | ---: |
@@ -285,15 +285,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [BSON documents](operators/document-bson.en.md)
 
-`document\bson` · Named operations: 322.
+`document.bson` · Named operations: 322.
 
 ### [Configuration formats](operators/document-config.en.md)
 
-`document\config` · Named operations: 96.
+`document.config` · Named operations: 96.
 
 ### [Hierarchical scientific data](operators/document-hdf5.en.md)
 
-`document\hdf5` · Named operations: 1016.
+`document.hdf5` · Named operations: 1016.
 
 | Section | Operations |
 | --- | ---: |
@@ -305,23 +305,23 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [JSON data](operators/document-json.en.md)
 
-`document\json` · Named operations: 214.
+`document.json` · Named operations: 214.
 
 ### [Map data](operators/document-map.en.md)
 
-`document\map` · Named operations: 9.
+`document.map` · Named operations: 9.
 
 ### [Document markup](operators/document-markup.en.md)
 
-`document\markup` · Named operations: 123.
+`document.markup` · Named operations: 123.
 
 ### [Matrix files](operators/document-matrix.en.md)
 
-`document\matrix` · Named operations: 65.
+`document.matrix` · Named operations: 65.
 
 ### [Multidimensional scientific data](operators/document-netcdf.en.md)
 
-`document\netcdf` · Named operations: 1407.
+`document.netcdf` · Named operations: 1407.
 
 | Section | Operations |
 | --- | ---: |
@@ -337,23 +337,23 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [PDF documents](operators/document-pdf.en.md)
 
-`document\pdf` · Named operations: 247.
+`document.pdf` · Named operations: 247.
 
 ### [Data schemas](operators/document-schema.en.md)
 
-`document\schema` · Named operations: 99.
+`document.schema` · Named operations: 99.
 
 ### [Spreadsheets](operators/document-sheet.en.md)
 
-`document\sheet` · Named operations: 67.
+`document.sheet` · Named operations: 67.
 
 ### [Tabular data](operators/document-table.en.md)
 
-`document\table` · Named operations: 19.
+`document.table` · Named operations: 19.
 
 ### [XML documents](operators/document-xml.en.md)
 
-`document\xml` · Named operations: 1073.
+`document.xml` · Named operations: 1073.
 
 | Section | Operations |
 | --- | ---: |
@@ -368,7 +368,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [XPath queries](operators/document-xpath.en.md)
 
-`document\xpath` · Named operations: 158.
+`document.xpath` · Named operations: 158.
 
 ### [Hashing](operators/hash.en.md)
 
@@ -397,7 +397,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Signal processing](operators/audio-dsp.en.md)
 
-`audio\dsp` · Named operations: 2390.
+`audio.dsp` · Named operations: 2390.
 
 | Section | Operations |
 | --- | ---: |
@@ -418,15 +418,15 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Data over audio](operators/audio-modem.en.md)
 
-`audio\modem` · Named operations: 82.
+`audio.modem` · Named operations: 82.
 
 ### [CSS styles](operators/document-css.en.md)
 
-`document\css` · Named operations: 162.
+`document.css` · Named operations: 162.
 
 ### [DOM document trees](operators/document-dom.en.md)
 
-`document\dom` · Named operations: 790.
+`document.dom` · Named operations: 790.
 
 | Section | Operations |
 | --- | ---: |
@@ -438,7 +438,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [HTML documents](operators/document-html.en.md)
 
-`document\html` · Named operations: 70.
+`document.html` · Named operations: 70.
 
 ### [Images](operators/image.en.md)
 
@@ -456,19 +456,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Barcodes](operators/image-barcode.en.md)
 
-`image\barcode` · Named operations: 81.
+`image.barcode` · Named operations: 81.
 
 ### [Image capture](operators/image-capture.en.md)
 
-`image\capture` · Named operations: 15.
+`image.capture` · Named operations: 15.
 
 ### [QR codes](operators/image-code.en.md)
 
-`image\code` · Named operations: 24.
+`image.code` · Named operations: 24.
 
 ### [Graphics and GPU](operators/image-gpu.en.md)
 
-`image\gpu` · Named operations: 4018.
+`image.gpu` · Named operations: 4018.
 
 | Section | Operations |
 | --- | ---: |
@@ -496,27 +496,27 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Images in HDF5](operators/image-hdf5.en.md)
 
-`image\hdf5` · Named operations: 12.
+`image.hdf5` · Named operations: 12.
 
 ### [Graphics scenes](operators/image-scene.en.md)
 
-`image\scene` · Named operations: 42.
+`image.scene` · Named operations: 42.
 
 ### [Sprites](operators/image-sprite.en.md)
 
-`image\sprite` · Named operations: 16.
+`image.sprite` · Named operations: 16.
 
 ### [SVG vector images](operators/image-svg.en.md)
 
-`image\svg` · Named operations: 3.
+`image.svg` · Named operations: 3.
 
 ### [TIFF images](operators/image-tiff.en.md)
 
-`image\tiff` · Named operations: 194.
+`image.tiff` · Named operations: 194.
 
 ### [Fonts](operators/text-font.en.md)
 
-`text\font` · Named operations: 64.
+`text.font` · Named operations: 64.
 
 ### [User interfaces](operators/ui.en.md)
 
@@ -532,7 +532,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Windows](operators/ui-window.en.md)
 
-`ui\window` · Named operations: 114.
+`ui.window` · Named operations: 114.
 
 ### [Video](operators/video.en.md)
 
@@ -562,7 +562,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Certificates](operators/crypto-certificate.en.md)
 
-`crypto\certificate` · Named operations: 77.
+`crypto.certificate` · Named operations: 77.
 
 ### [Network operations](operators/net.en.md)
 
@@ -581,19 +581,19 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [CAN communication](operators/net-can.en.md)
 
-`net\can` · Named operations: 26.
+`net.can` · Named operations: 26.
 
 ### [Network service discovery](operators/net-discovery.en.md)
 
-`net\discovery` · Named operations: 44.
+`net.discovery` · Named operations: 44.
 
 ### [DNS name resolution](operators/net-dns.en.md)
 
-`net\dns` · Named operations: 139.
+`net.dns` · Named operations: 139.
 
 ### [Network events](operators/net-event.en.md)
 
-`net\event` · Named operations: 479.
+`net.event` · Named operations: 479.
 
 | Section | Operations |
 | --- | ---: |
@@ -604,38 +604,38 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [HTTP requests](operators/net-http.en.md)
 
-`net\http` · Named operations: 38.
+`net.http` · Named operations: 38.
 
 ### [Modbus communication](operators/net-modbus.en.md)
 
-`net\modbus` · Named operations: 29.
+`net.modbus` · Named operations: 29.
 
 ### [MQTT messaging](operators/net-mqtt.en.md)
 
-`net\mqtt` · Named operations: 108.
+`net.mqtt` · Named operations: 108.
 
 ### [SSH connections](operators/net-ssh.en.md)
 
-`net\ssh` · Named operations: 138.
+`net.ssh` · Named operations: 138.
 
 ### [TLS connections](operators/net-tls.en.md)
 
-`net\tls` · Named operations: 160.
+`net.tls` · Named operations: 160.
 
 <a id="theme-system"></a>
 ## System, devices and tools
 
 ### [Error-correcting codes](operators/code-channel.en.md)
 
-`code\channel` · Named operations: 42.
+`code.channel` · Named operations: 42.
 
 ### [Machine-code generation](operators/code-jit.en.md)
 
-`code\jit` · Named operations: 96.
+`code.jit` · Named operations: 96.
 
 ### [Program testing](operators/code-test.en.md)
 
-`code\test` · Named operations: 75.
+`code.test` · Named operations: 75.
 
 ### [Control systems](operators/control.en.md)
 
@@ -653,11 +653,11 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Devices](operators/io-device.en.md)
 
-`io\device` · Named operations: 23.
+`io.device` · Named operations: 23.
 
 ### [Input devices](operators/io-input.en.md)
 
-`io\input` · Named operations: 235.
+`io.input` · Named operations: 235.
 
 ### [Operating system](operators/os.en.md)
 
@@ -665,21 +665,21 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Memory](operators/os-memory.en.md)
 
-`os\memory` · Named operations: 158.
+`os.memory` · Named operations: 158.
 
 ### [Filesystem paths](operators/os-path.en.md)
 
-`os\path` · Named operations: 42.
+`os.path` · Named operations: 42.
 
 ### [Threads and synchronization](operators/os-thread.en.md)
 
-`os\thread` · Named operations: 327.
+`os.thread` · Named operations: 327.
 
 [L2 structural synchronization](operators/os-thread.en.md#base-synchronized)
 
 ### [Time](operators/os-time.en.md)
 
-`os\time` · Named operations: 35.
+`os.time` · Named operations: 35.
 
 ### [Sensors](operators/sensor.en.md)
 
@@ -687,7 +687,7 @@ The basic forms define the structure of a program. The remaining sections group 
 
 ### [Terminal](operators/ui-terminal.en.md)
 
-`ui\terminal` · Named operations: 156.
+`ui.terminal` · Named operations: 156.
 
 <a id="c-adapter-use"></a>
 <a id="adapter-use"></a>

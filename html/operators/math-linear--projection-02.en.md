@@ -28,7 +28,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `eye`, `center` | Camera position and target point: two three-component vectors. |
 | `dir`, `up` | Viewing direction instead of a target point, and the up direction. |
 
-- [`math\linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789)
+- [`math.linear\glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -37,7 +37,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26789):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_lh_zo(input_eye input_dir)
   ```
 
   <a id="worked-capi_09740d3b64c3e7a9"></a>
@@ -47,11 +47,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsLookAnyupLhZo:
-      eye :math\linear\cglm\vec3s
-      dir :math\linear\cglm\vec3s
-      return: math\linear\cglm\mat4s
+      eye :math.linear\cglm\vec3s
+      dir :math.linear\cglm\vec3s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_look_anyup_lh_zo(eye dir)
+          return: math.linear\cglm\glms_look_anyup_lh_zo(eye dir)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -74,7 +74,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797)
+- [`math.linear\glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -83,7 +83,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26797):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_no(input_eye input_dir)
   ```
 
   <details>
@@ -104,7 +104,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805)
+- [`math.linear\glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -113,7 +113,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_anyup_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26805):**
 
   ```lm2
-  math\linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
+  math.linear\cglm\glms_look_anyup_rh_zo(input_eye input_dir)
   ```
 
   <details>
@@ -134,7 +134,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827)
+- [`math.linear\glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -143,7 +143,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26827):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -167,7 +167,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836)
+- [`math.linear\glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -176,7 +176,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26836):**
 
   ```lm2
-  math\linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_lh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -200,7 +200,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845)
+- [`math.linear\glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -209,7 +209,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26845):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_no(input_eye input_dir input_up)
   ```
 
   <details>
@@ -233,7 +233,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854)
+- [`math.linear\glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -242,7 +242,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_look_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26854):**
 
   ```lm2
-  math\linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
+  math.linear\cglm\glms_look_rh_zo(input_eye input_dir input_up)
   ```
 
   <details>
@@ -266,7 +266,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725)
+- [`math.linear\glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725)
 
   set up view matrix
 
@@ -275,7 +275,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat`](../../docs/core_catalog/bindings/math.lm2#L26725):**
 
   ```lm2
-  math\linear\cglm\glms_lookat(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat(input_eye input_center input_up)
   ```
 
   <details>
@@ -296,7 +296,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734)
+- [`math.linear\glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -305,7 +305,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_lh_no`](../../docs/core_catalog/bindings/math.lm2#L26734):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -326,7 +326,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743)
+- [`math.linear\glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743)
 
   set up view matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -335,7 +335,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L26743):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_lh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -356,7 +356,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752)
+- [`math.linear\glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -365,7 +365,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_rh_no`](../../docs/core_catalog/bindings/math.lm2#L26752):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_no(input_eye input_center input_up)
   ```
 
   <details>
@@ -386,7 +386,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761)
+- [`math.linear\glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761)
 
   set up view matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -395,7 +395,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_lookat_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L26761):**
 
   ```lm2
-  math\linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
+  math.linear\cglm\glms_lookat_rh_zo(input_eye input_center input_up)
   ```
 
   <details>
@@ -425,7 +425,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `aspect` | Vertical field of view in radians and width-to-height ratio. |
 | `box`, `padding`, `size` | `box` contains the minimum and maximum AABB corners; `padding` expands its bounds. `size` sets volume size in `_default_s` forms. |
 
-- [`math\linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202)
+- [`math.linear\glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202)
 
   set up orthographic projection matrix
 
@@ -434,7 +434,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho`](../../docs/core_catalog/bindings/math.lm2#L9202):**
 
   ```lm2
-  math\linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-127) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9130)
@@ -447,7 +447,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155)
+- [`math.linear\glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155)
 
   set up orthographic projection matrix using bounding box
 
@@ -456,7 +456,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb`](../../docs/core_catalog/bindings/math.lm2#L27155):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb(input_box)
+  math.linear\cglm\glms_ortho_aabb(input_box)
   ```
 
   <a id="worked-capi_cb08f8681bfadbe0"></a>
@@ -466,10 +466,10 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsOrthoAabb:
-      box :@[]math\linear\cglm\vec3s
-      return: math\linear\cglm\mat4s
+      box :@[]math.linear\cglm\vec3s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_ortho_aabb(box)
+          return: math.linear\cglm\glms_ortho_aabb(box)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -491,7 +491,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163)
+- [`math.linear\glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -500,7 +500,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_lh_no`](../../docs/core_catalog/bindings/math.lm2#L27163):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_no(input_box)
   ```
 
   <details>
@@ -520,7 +520,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171)
+- [`math.linear\glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -529,7 +529,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L27171):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_lh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_lh_zo(input_box)
   ```
 
   <details>
@@ -549,7 +549,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854)
+- [`math.linear\glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854)
 
   set up orthographic projection matrix using bounding box
 
@@ -558,7 +558,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p`](../../docs/core_catalog/bindings/math.lm2#L21854):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p(input_box input_padding)
   ```
 
   <details>
@@ -578,7 +578,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863)
+- [`math.linear\glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -587,7 +587,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21863):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -607,7 +607,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872)
+- [`math.linear\glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -616,7 +616,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21872):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -636,7 +636,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881)
+- [`math.linear\glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -645,7 +645,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21881):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -665,7 +665,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890)
+- [`math.linear\glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -674,7 +674,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_p_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21890):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_p_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -694,7 +694,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898)
+- [`math.linear\glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898)
 
   set up orthographic projection matrix using bounding box
 
@@ -703,7 +703,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz`](../../docs/core_catalog/bindings/math.lm2#L21898):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz(input_box input_padding)
   ```
 
   <details>
@@ -723,7 +723,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907)
+- [`math.linear\glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -732,7 +732,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_lh_no`](../../docs/core_catalog/bindings/math.lm2#L21907):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_no(input_box input_padding)
   ```
 
   <details>
@@ -752,7 +752,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916)
+- [`math.linear\glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916)
 
   set up orthographic projection matrix using bounding box with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -761,7 +761,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L21916):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_lh_zo(input_box input_padding)
   ```
 
   <details>
@@ -781,7 +781,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925)
+- [`math.linear\glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -790,7 +790,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_rh_no`](../../docs/core_catalog/bindings/math.lm2#L21925):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_no(input_box input_padding)
   ```
 
   <details>
@@ -810,7 +810,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934)
+- [`math.linear\glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -819,7 +819,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_pz_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L21934):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
+  math.linear\cglm\glms_ortho_aabb_pz_rh_zo(input_box input_padding)
   ```
 
   <details>
@@ -839,7 +839,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179)
+- [`math.linear\glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -848,7 +848,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_rh_no`](../../docs/core_catalog/bindings/math.lm2#L27179):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_no(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_no(input_box)
   ```
 
   <details>
@@ -868,7 +868,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187)
+- [`math.linear\glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187)
 
   set up orthographic projection matrix using bounding box with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -877,7 +877,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_aabb_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L27187):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_aabb_rh_zo(input_box)
+  math.linear\cglm\glms_ortho_aabb_rh_zo(input_box)
   ```
 
   <details>
@@ -897,7 +897,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915)
+- [`math.linear\glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915)
 
   set up unit orthographic projection matrix
 
@@ -906,7 +906,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default`](../../docs/core_catalog/bindings/math.lm2#L8915):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default(input_aspect)
+  math.linear\cglm\glms_ortho_default(input_aspect)
   ```
 
   **Implementation in header:** [cam.h:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-217) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -919,7 +919,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922)
+- [`math.linear\glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922)
 
   set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -928,7 +928,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8922):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_no(input_aspect)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -941,7 +941,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929)
+- [`math.linear\glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929)
 
   set up unit orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -950,7 +950,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8929):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_lh_zo(input_aspect)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -963,7 +963,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936)
+- [`math.linear\glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936)
 
   set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -972,7 +972,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8936):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_no(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_no(input_aspect)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -985,7 +985,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943)
+- [`math.linear\glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943)
 
   set up unit orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -994,7 +994,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8943):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_ortho_default_rh_zo(input_aspect)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-131) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -1007,7 +1007,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868)
+- [`math.linear\glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868)
 
   set up orthographic projection matrix with given CUBE size
 
@@ -1016,7 +1016,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s`](../../docs/core_catalog/bindings/math.lm2#L8868):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s(input_aspect input_size)
   ```
 
   **Implementation in header:** [cam.h:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-238) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8860)
@@ -1029,7 +1029,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877)
+- [`math.linear\glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877)
 
   set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1038,7 +1038,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8877):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_no(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8860)
@@ -1051,7 +1051,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886)
+- [`math.linear\glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886)
 
   set up orthographic projection matrix with given CUBE size with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -1060,7 +1060,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8886):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_lh_zo(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8860)
@@ -1073,7 +1073,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895)
+- [`math.linear\glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895)
 
   set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1082,7 +1082,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8895):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_no(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8860)
@@ -1095,7 +1095,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904)
+- [`math.linear\glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904)
 
   set up orthographic projection matrix with given CUBE size with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -1104,7 +1104,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_default_s_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8904):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
+  math.linear\cglm\glms_ortho_default_s_rh_zo(input_aspect input_size)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-148) · [LMX adapter: math.lm2:8860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8860)
@@ -1117,7 +1117,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214)
+- [`math.linear\glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214)
 
   set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1126,7 +1126,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9214):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_lh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_no.h&lang=en#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9130)
@@ -1139,7 +1139,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226)
+- [`math.linear\glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226)
 
   set up orthographic projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -1148,7 +1148,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9226):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_lh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_lh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_lh_zo.h&lang=en#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9130)
@@ -1161,7 +1161,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238)
+- [`math.linear\glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238)
 
   set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -1170,7 +1170,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9238):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_no(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_rh_no.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_no.h&lang=en#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9130)
@@ -1183,7 +1183,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250)
+- [`math.linear\glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250)
 
   set up orthographic projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -1192,7 +1192,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_ortho_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9250):**
 
   ```lm2
-  math\linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
+  math.linear\cglm\glms_ortho_rh_zo(input_left input_right input_bottom input_top input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [ortho_rh_zo.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fortho_rh_zo.h&lang=en#line-45) · [LMX adapter: math.lm2:9130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9130)
@@ -1214,14 +1214,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `nearZ`, `farZ`, `top`, `bottom`, `left`, `right`, `dest` | Output locations for plane distances or the decomposed parameter array. |
 | `fovy` | Vertical field of view in radians when computing plane sizes. |
 
-- [`math\linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660)
+- [`math.linear\glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660)
 
   returns aspect ratio of perspective projection
 
   **Call shape [`glms_persp_aspect`](../../docs/core_catalog/bindings/math.lm2#L12660):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect(input_proj)
+  math.linear\cglm\glms_persp_aspect(input_proj)
   ```
 
   **Implementation in header:** [cam.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-613) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12654)
@@ -1234,14 +1234,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666)
+- [`math.linear\glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666)
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_aspect_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12666):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_no(input_proj)
   ```
 
   **Implementation in header:** [persp_lh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12654)
@@ -1254,14 +1254,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672)
+- [`math.linear\glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672)
 
   returns aspect ratio of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_aspect_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12672):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_lh_zo(input_proj)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12654)
@@ -1274,14 +1274,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678)
+- [`math.linear\glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678)
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_aspect_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12678):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_no(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_no(input_proj)
   ```
 
   **Implementation in header:** [persp_rh_no.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12654)
@@ -1294,14 +1294,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684)
+- [`math.linear\glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684)
 
   returns aspect ratio of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_aspect_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12684):**
 
   ```lm2
-  math\linear\cglm\glms_persp_aspect_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_aspect_rh_zo(input_proj)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:291](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-291) · [LMX adapter: math.lm2:12654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-12654)
@@ -1314,14 +1314,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732)
+- [`math.linear\glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732)
 
   decomposes frustum values of perspective projection.
 
   **Call shape [`glms_persp_decomp`](../../docs/core_catalog/bindings/math.lm2#L18732):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [cam.h:436](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-436) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18720)
@@ -1334,14 +1334,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503)
+- [`math.linear\glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503)
 
   decomposes far value of perspective projection.
 
   **Call shape [`glms_persp_decomp_far`](../../docs/core_catalog/bindings/math.lm2#L18503):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far(input_proj input_farZ)
   ```
 
   **Implementation in header:** [cam.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-552) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18496)
@@ -1354,14 +1354,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510)
+- [`math.linear\glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510)
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18510):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_no(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18496)
@@ -1374,14 +1374,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517)
+- [`math.linear\glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517)
 
   decomposes far value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18517):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_lh_zo(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18496)
@@ -1394,14 +1394,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524)
+- [`math.linear\glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524)
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18524):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_no(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18496)
@@ -1414,14 +1414,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531)
+- [`math.linear\glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531)
 
   decomposes far value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18531):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
+  math.linear\cglm\glms_persp_decomp_far_rh_zo(input_proj input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-248) · [LMX adapter: math.lm2:18496](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18496)
@@ -1434,14 +1434,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745)
+- [`math.linear\glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745)
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18745):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18720)
@@ -1454,14 +1454,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758)
+- [`math.linear\glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758)
 
   decomposes frustum values of perspective projection. with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18758):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_lh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18720)
@@ -1474,14 +1474,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542)
+- [`math.linear\glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542)
 
   decomposes near value of perspective projection.
 
   **Call shape [`glms_persp_decomp_near`](../../docs/core_catalog/bindings/math.lm2#L18542):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [cam.h:572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-572) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18535)
@@ -1494,14 +1494,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549)
+- [`math.linear\glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549)
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_near_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18549):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_no(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18535)
@@ -1514,14 +1514,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556)
+- [`math.linear\glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556)
 
   decomposes near value of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_near_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18556):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_lh_zo(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18535)
@@ -1534,14 +1534,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563)
+- [`math.linear\glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563)
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_near_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18563):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_no(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18535)
@@ -1554,14 +1554,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570)
+- [`math.linear\glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570)
 
   decomposes near value of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_near_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18570):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
+  math.linear\cglm\glms_persp_decomp_near_rh_zo(input_proj input_nearZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-262) · [LMX adapter: math.lm2:18535](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18535)
@@ -1574,14 +1574,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771)
+- [`math.linear\glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771)
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decomp_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18771):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_no(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_no.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18720)
@@ -1594,14 +1594,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784)
+- [`math.linear\glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784)
 
   decomposes frustum values of perspective projection. with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decomp_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18784):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
+  math.linear\cglm\glms_persp_decomp_rh_zo(input_proj input_nearZ input_farZ input_top input_bottom input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:162](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-162) · [LMX adapter: math.lm2:18720](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18720)
@@ -1614,14 +1614,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583)
+- [`math.linear\glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583)
 
   decomposes left and right values of perspective projection. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x`](../../docs/core_catalog/bindings/math.lm2#L18583):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [cam.h:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-482) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18575)
@@ -1634,14 +1634,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592)
+- [`math.linear\glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592)
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18592):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_no(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18575)
@@ -1654,14 +1654,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601)
+- [`math.linear\glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601)
 
   decomposes left and right values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18601):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_lh_zo(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18575)
@@ -1674,14 +1674,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610)
+- [`math.linear\glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610)
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18610):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_no(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_no.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18575)
@@ -1694,14 +1694,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619)
+- [`math.linear\glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619)
 
   decomposes left and right values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. x stands for x axis (left / right axis)
 
   **Call shape [`glms_persp_decomp_x_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18619):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
+  math.linear\cglm\glms_persp_decomp_x_rh_zo(input_proj input_left input_right)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-196) · [LMX adapter: math.lm2:18575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18575)
@@ -1714,14 +1714,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679)
+- [`math.linear\glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679)
 
   decomposes top and bottom values of perspective projection. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y`](../../docs/core_catalog/bindings/math.lm2#L18679):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [cam.h:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-506) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -1734,14 +1734,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688)
+- [`math.linear\glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688)
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18688):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_no(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_lh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -1754,14 +1754,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697)
+- [`math.linear\glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697)
 
   decomposes top and bottom values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18697):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_lh_zo(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -1774,14 +1774,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706)
+- [`math.linear\glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706)
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18706):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_no(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_rh_no.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -1794,14 +1794,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715)
+- [`math.linear\glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715)
 
   decomposes top and bottom values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. y stands for y axis (top / bottom axis)
 
   **Call shape [`glms_persp_decomp_y_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18715):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
+  math.linear\cglm\glms_persp_decomp_y_rh_zo(input_proj input_top input_bottom)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-214) · [LMX adapter: math.lm2:18671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18671)
@@ -1814,14 +1814,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631)
+- [`math.linear\glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631)
 
   decomposes near and far values of perspective projection. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z`](../../docs/core_catalog/bindings/math.lm2#L18631):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-530) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18623)
@@ -1834,14 +1834,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640)
+- [`math.linear\glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640)
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18640):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18623)
@@ -1854,14 +1854,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649)
+- [`math.linear\glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649)
 
   decomposes near and far values of perspective projection with a left-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18649):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_lh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18623)
@@ -1874,14 +1874,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658)
+- [`math.linear\glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658)
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18658):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_no(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18623)
@@ -1894,14 +1894,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667)
+- [`math.linear\glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667)
 
   decomposes near and far values of perspective projection with a right-hand coordinate system and a clip-space of [0, 1]. z stands for z axis (near / far axis)
 
   **Call shape [`glms_persp_decomp_z_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18667):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
+  math.linear\cglm\glms_persp_decomp_z_rh_zo(input_proj input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-232) · [LMX adapter: math.lm2:18623](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18623)
@@ -1914,14 +1914,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459)
+- [`math.linear\glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once
 
   **Call shape [`glms_persp_decompv`](../../docs/core_catalog/bindings/math.lm2#L18459):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv(input_proj input_dest)
   ```
 
   **Implementation in header:** [cam.h:460](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-460) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18452)
@@ -1934,14 +1934,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467)
+- [`math.linear\glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decompv_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18467):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_no(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_lh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18452)
@@ -1954,14 +1954,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475)
+- [`math.linear\glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decompv_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18475):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_lh_zo(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18452)
@@ -1974,14 +1974,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483)
+- [`math.linear\glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_decompv_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18483):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_no(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_rh_no.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18452)
@@ -1994,14 +1994,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491)
+- [`math.linear\glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491)
 
   decomposes frustum values of perspective projection. this makes easy to get all values at once with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_decompv_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18491):**
 
   ```lm2
-  math\linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
+  math.linear\cglm\glms_persp_decompv_rh_zo(input_proj input_dest)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-180) · [LMX adapter: math.lm2:18452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18452)
@@ -2014,14 +2014,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690)
+- [`math.linear\glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690)
 
   returns field of view angle along the Y-axis (in radians)
 
   **Call shape [`glms_persp_fovy`](../../docs/core_catalog/bindings/math.lm2#L12690):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy(input_proj)
+  math.linear\cglm\glms_persp_fovy(input_proj)
   ```
 
   <details>
@@ -2042,14 +2042,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697)
+- [`math.linear\glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697)
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_fovy_lh_no`](../../docs/core_catalog/bindings/math.lm2#L12697):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_no(input_proj)
   ```
 
   <details>
@@ -2070,14 +2070,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704)
+- [`math.linear\glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704)
 
   returns field of view angle along the Y-axis (in radians) with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_fovy_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L12704):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_lh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_lh_zo(input_proj)
   ```
 
   <details>
@@ -2098,14 +2098,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711)
+- [`math.linear\glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711)
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_fovy_rh_no`](../../docs/core_catalog/bindings/math.lm2#L12711):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_no(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_no(input_proj)
   ```
 
   <details>
@@ -2126,14 +2126,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718)
+- [`math.linear\glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718)
 
   returns field of view angle along the Y-axis (in radians) with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_fovy_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L12718):**
 
   ```lm2
-  math\linear\cglm\glms_persp_fovy_rh_zo(input_proj)
+  math.linear\cglm\glms_persp_fovy_rh_zo(input_proj)
   ```
 
   <details>
@@ -2154,7 +2154,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411)
+- [`math.linear\glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411)
 
   returns sizes of near and far planes of perspective projection
 
@@ -2163,7 +2163,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes`](../../docs/core_catalog/bindings/math.lm2#L18411):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes(input_proj input_fovy)
   ```
 
   <a id="worked-capi_dbf22ce736f6e7ae"></a>
@@ -2173,11 +2173,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsPerspSizes:
-      proj :math\linear\cglm\mat4s
+      proj :math.linear\cglm\mat4s
       fovy :float
-      return: math\linear\cglm\vec4s
+      return: math.linear\cglm\vec4s
       run:
-          return: math\linear\cglm\glms_persp_sizes(proj fovy)
+          return: math.linear\cglm\glms_persp_sizes(proj fovy)
   ```
 
   Calling `run` yields a `vec4s` value that another method of the same input type can receive.
@@ -2192,7 +2192,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420)
+- [`math.linear\glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420)
 
   returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2201,7 +2201,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18420):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_no(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_lh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18402)
@@ -2214,7 +2214,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429)
+- [`math.linear\glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429)
 
   returns sizes of near and far planes of perspective projection with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2223,7 +2223,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18429):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_lh_zo(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18402)
@@ -2236,7 +2236,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438)
+- [`math.linear\glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438)
 
   returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2245,7 +2245,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18438):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_no(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_rh_no.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18402)
@@ -2258,7 +2258,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447)
+- [`math.linear\glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447)
 
   returns sizes of near and far planes of perspective projection with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2267,7 +2267,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_persp_sizes_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18447):**
 
   ```lm2
-  math\linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
+  math.linear\cglm\glms_persp_sizes_rh_zo(input_proj input_fovy)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:306](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-306) · [LMX adapter: math.lm2:18402](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-18402)
@@ -2289,14 +2289,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `fovy`, `aspect` | Vertical field of view in radians and width-to-height ratio. |
 | `proj`, `deltaFar` | Existing projection matrix and the change to the far-plane distance in `persp_move_far`. |
 
-- [`math\linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366)
+- [`math.linear\glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366)
 
   extend perspective projection matrix's far distance
 
   **Call shape [`glms_persp_move_far`](../../docs/core_catalog/bindings/math.lm2#L18366):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2320,14 +2320,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374)
+- [`math.linear\glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374)
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_move_far_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18374):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2351,14 +2351,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382)
+- [`math.linear\glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382)
 
   extend perspective projection matrix's far distance with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_move_far_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18382):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_lh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2382,14 +2382,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390)
+- [`math.linear\glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390)
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_persp_move_far_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18390):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_no(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2413,14 +2413,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398)
+- [`math.linear\glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398)
 
   extend perspective projection matrix's far distance with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_persp_move_far_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18398):**
 
   ```lm2
-  math\linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
+  math.linear\cglm\glms_persp_move_far_rh_zo(input_proj input_deltaFar)
   ```
 
   <details>
@@ -2444,7 +2444,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030)
+- [`math.linear\glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030)
 
   set up perspective projection matrix
 
@@ -2453,7 +2453,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective`](../../docs/core_catalog/bindings/math.lm2#L9030):**
 
   ```lm2
-  math\linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [cam.h:261](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-261) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9020)
@@ -2466,7 +2466,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950)
+- [`math.linear\glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950)
 
   set up perspective projection matrix with default near/far and angle values
 
@@ -2475,7 +2475,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default`](../../docs/core_catalog/bindings/math.lm2#L8950):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default(input_aspect)
+  math.linear\cglm\glms_perspective_default(input_aspect)
   ```
 
   **Implementation in header:** [cam.h:308](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcam.h&lang=en#line-308) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -2488,7 +2488,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958)
+- [`math.linear\glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958)
 
   set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2497,7 +2497,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_lh_no`](../../docs/core_catalog/bindings/math.lm2#L8958):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_no(input_aspect)
   ```
 
   **Implementation in header:** [persp_lh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -2510,7 +2510,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966)
+- [`math.linear\glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966)
 
   set up perspective projection matrix with default near/far and angle values with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2519,7 +2519,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L8966):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_lh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_lh_zo(input_aspect)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -2532,7 +2532,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974)
+- [`math.linear\glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974)
 
   set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2541,7 +2541,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_rh_no`](../../docs/core_catalog/bindings/math.lm2#L8974):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_no(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_no(input_aspect)
   ```
 
   **Implementation in header:** [persp_rh_no.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -2554,7 +2554,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982)
+- [`math.linear\glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982)
 
   set up perspective projection matrix with default near/far and angle values with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2563,7 +2563,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_default_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L8982):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_default_rh_zo(input_aspect)
+  math.linear\cglm\glms_perspective_default_rh_zo(input_aspect)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:119](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-119) · [LMX adapter: math.lm2:8908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-8908)
@@ -2576,7 +2576,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040)
+- [`math.linear\glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040)
 
   set up perspective projection matrix with a left-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2585,7 +2585,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_lh_no`](../../docs/core_catalog/bindings/math.lm2#L9040):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_no.h&lang=en#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9020)
@@ -2598,7 +2598,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050)
+- [`math.linear\glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050)
 
   set up perspective projection matrix with a left-hand coordinate system and a clip-space of [0, 1].
 
@@ -2607,7 +2607,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L9050):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_lh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_lh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_lh_zo.h&lang=en#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9020)
@@ -2620,14 +2620,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322)
+- [`math.linear\glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized
 
   **Call shape [`glms_perspective_resize`](../../docs/core_catalog/bindings/math.lm2#L18322):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize(input_proj input_aspect)
   ```
 
   <a id="worked-capi_b527f48e4bbd3e13"></a>
@@ -2637,11 +2637,11 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   ReadGlmsPerspectiveResize:
-      proj :math\linear\cglm\mat4s
+      proj :math.linear\cglm\mat4s
       aspect :float
-      return: math\linear\cglm\mat4s
+      return: math.linear\cglm\mat4s
       run:
-          return: math\linear\cglm\glms_perspective_resize(proj aspect)
+          return: math.linear\cglm\glms_perspective_resize(proj aspect)
   ```
 
   Calling `run` yields a `mat4s` value that another method of the same input type can receive.
@@ -2665,14 +2665,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330)
+- [`math.linear\glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_perspective_resize_lh_no`](../../docs/core_catalog/bindings/math.lm2#L18330):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2694,14 +2694,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338)
+- [`math.linear\glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a left-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_perspective_resize_lh_zo`](../../docs/core_catalog/bindings/math.lm2#L18338):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_lh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2723,14 +2723,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346)
+- [`math.linear\glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [-1, 1].
 
   **Call shape [`glms_perspective_resize_rh_no`](../../docs/core_catalog/bindings/math.lm2#L18346):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_no(input_proj input_aspect)
   ```
 
   <details>
@@ -2752,14 +2752,14 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354)
+- [`math.linear\glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354)
 
   resize perspective matrix by aspect ratio ( width / height ) this makes very easy to resize proj matrix when window /viewport reized with a right-hand coordinate system and a clip-space of [0, 1].
 
   **Call shape [`glms_perspective_resize_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L18354):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
+  math.linear\cglm\glms_perspective_resize_rh_zo(input_proj input_aspect)
   ```
 
   <details>
@@ -2781,7 +2781,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060)
+- [`math.linear\glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060)
 
   set up perspective projection matrix with a right-hand coordinate system and a clip-space of [-1, 1].
 
@@ -2790,7 +2790,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_rh_no`](../../docs/core_catalog/bindings/math.lm2#L9060):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_no(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_no.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_no.h&lang=en#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9020)
@@ -2803,7 +2803,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070)
+- [`math.linear\glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070)
 
   set up perspective projection matrix with a right-hand coordinate system and a clip-space of [0, 1].
 
@@ -2812,7 +2812,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_perspective_rh_zo`](../../docs/core_catalog/bindings/math.lm2#L9070):**
 
   ```lm2
-  math\linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
+  math.linear\cglm\glms_perspective_rh_zo(input_fovy input_aspect input_nearZ input_farZ)
   ```
 
   **Implementation in header:** [persp_rh_zo.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fclipspace%2Fpersp_rh_zo.h&lang=en#line-80) · [LMX adapter: math.lm2:9020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=en#line-9020)
@@ -2834,7 +2834,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 | `m`, `invMat` | 4 × 4 transform; `invMat` is already inverted. |
 | `vp` | Viewport `[x, y, width, height]`. |
 
-- [`math\linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293)
+- [`math.linear\glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293)
 
   map object coordinates to window coordinates
 
@@ -2843,7 +2843,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project`](../../docs/core_catalog/bindings/math.lm2#L22293):**
 
   ```lm2
-  math\linear\cglm\glms_project(input_pos input_m input_vp)
+  math.linear\cglm\glms_project(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2868,7 +2868,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302)
+- [`math.linear\glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302)
 
   map object coordinates to window coordinates
 
@@ -2877,7 +2877,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_no`](../../docs/core_catalog/bindings/math.lm2#L22302):**
 
   ```lm2
-  math\linear\cglm\glms_project_no(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_no(input_pos input_m input_vp)
   ```
 
   <details>
@@ -2899,7 +2899,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228)
+- [`math.linear\glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228)
 
   map object's z coordinate to window coordinates
 
@@ -2908,7 +2908,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z`](../../docs/core_catalog/bindings/math.lm2#L22228):**
 
   ```lm2
-  math\linear\cglm\glms_project_z(input_v input_m)
+  math.linear\cglm\glms_project_z(input_v input_m)
   ```
 
   <a id="worked-capi_2626947d4b191f63"></a>
@@ -2918,7 +2918,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   ```lm2
   float:
-      observed := math\linear\cglm\glms_project_z(v m)
+      observed := math.linear\cglm\glms_project_z(v m)
       difference := observed - reference
   ```
 
@@ -2946,7 +2946,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236)
+- [`math.linear\glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236)
 
   map object's z coordinate to window coordinates
 
@@ -2955,7 +2955,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z_no`](../../docs/core_catalog/bindings/math.lm2#L22236):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_no(input_v input_m)
+  math.linear\cglm\glms_project_z_no(input_v input_m)
   ```
 
   <details>
@@ -2977,7 +2977,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244)
+- [`math.linear\glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244)
 
   map object's z coordinate to window coordinates
 
@@ -2986,7 +2986,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_z_zo`](../../docs/core_catalog/bindings/math.lm2#L22244):**
 
   ```lm2
-  math\linear\cglm\glms_project_z_zo(input_v input_m)
+  math.linear\cglm\glms_project_z_zo(input_v input_m)
   ```
 
   <details>
@@ -3008,7 +3008,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311)
+- [`math.linear\glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311)
 
   map object coordinates to window coordinates
 
@@ -3017,7 +3017,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_project_zo`](../../docs/core_catalog/bindings/math.lm2#L22311):**
 
   ```lm2
-  math\linear\cglm\glms_project_zo(input_pos input_m input_vp)
+  math.linear\cglm\glms_project_zo(input_pos input_m input_vp)
   ```
 
   <details>
@@ -3039,7 +3039,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320)
+- [`math.linear\glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -3048,7 +3048,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unproject`](../../docs/core_catalog/bindings/math.lm2#L22320):**
 
   ```lm2
-  math\linear\cglm\glms_unproject(input_pos input_m input_vp)
+  math.linear\cglm\glms_unproject(input_pos input_m input_vp)
   ```
 
   <details>
@@ -3084,7 +3084,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260)
+- [`math.linear\glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -3093,7 +3093,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti`](../../docs/core_catalog/bindings/math.lm2#L22260):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -3128,7 +3128,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269)
+- [`math.linear\glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -3137,7 +3137,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti_no`](../../docs/core_catalog/bindings/math.lm2#L22269):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_no(input_pos input_invMat input_vp)
   ```
 
   <details>
@@ -3172,7 +3172,7 @@ View and projection matrices and conversion between screen and spatial coordinat
 
   [Explore: How vectors, matrices and scene files describe objects in space](../read.html?doc=html/reading/vectors-transforms.en.md&lang=en)
 
-- [`math\linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278)
+- [`math.linear\glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278)
 
   maps the specified viewport coordinates into specified space [1] the matrix should contain projection matrix.
 
@@ -3181,7 +3181,7 @@ View and projection matrices and conversion between screen and spatial coordinat
   **Call shape [`glms_unprojecti_zo`](../../docs/core_catalog/bindings/math.lm2#L22278):**
 
   ```lm2
-  math\linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
+  math.linear\cglm\glms_unprojecti_zo(input_pos input_invMat input_vp)
   ```
 
   <details>

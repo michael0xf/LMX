@@ -19,10 +19,10 @@ System operations expose processes, environment settings, platform information a
 
 ## Related groups
 
-- [Memory](os-memory.en.md) — `os\memory`.
-- [Filesystem paths](os-path.en.md) — `os\path`.
-- [Threads and synchronization](os-thread.en.md) — `os\thread`.
-- [Time](os-time.en.md) — `os\time`.
+- [Memory](os-memory.en.md) — `os.memory`.
+- [Filesystem paths](os-path.en.md) — `os.path`.
+- [Threads and synchronization](os-thread.en.md) — `os.thread`.
+- [Time](os-time.en.md) — `os.time`.
 
 ## Contents
 
@@ -51,7 +51,7 @@ Entry points and notifications connect application startup, event handling and s
 | `callback`, `userdata`, `wait_complete` | Function to run on the main thread and its data; `wait_complete` selects whether to wait for completion. |
 | `name`, `style`, `hInst` | Windows window-class name, class-style flags and application instance handle for RegisterApp. |
 
-- [`os\AppEvent`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b)
+- [`os.AppEvent`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_16433e8a99b7f38b)
 
   App-implemented event entry point for SDL_MAIN_USE_CALLBACKS apps.
 
@@ -114,7 +114,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`os\AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
+- [`os.AppInit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_1777e9ffd18d1ac6)
 
   App-implemented initial entry point for SDL_MAIN_USE_CALLBACKS apps.
 
@@ -174,7 +174,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
+- [`os.AppIterate`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_7f7223a500a4c7b4)
 
   App-implemented iteration entry point for SDL_MAIN_USE_CALLBACKS apps.
 
@@ -240,7 +240,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
+- [`os.AppQuit`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_ebd2fb37871bcc9c)
 
   App-implemented deinit entry point for SDL_MAIN_USE_CALLBACKS apps.
 
@@ -291,7 +291,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
+- [`os.EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380)
 
   An entry point for SDL's use in SDL_MAIN_USE_CALLBACKS.
 
@@ -300,7 +300,7 @@ Entry points and notifications connect application startup, event handling and s
   **Call shape [`SDL_EnterAppMainCallbacks`](../../docs/core_catalog/bindings/os.lm2#L7380):**
 
   ```lm2
-  os\sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
+  os.sdl\EnterAppMainCallbacks(input_argc input_argv input_appinit input_appiter input_appevent input_appquit)
   ```
 
   <details>
@@ -332,7 +332,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
+- [`os.IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776)
 
   Return whether this is the main thread.
 
@@ -341,7 +341,7 @@ Entry points and notifications connect application startup, event handling and s
   **Call shape [`SDL_IsMainThread`](../../docs/core_catalog/bindings/os.lm2#L7776):**
 
   ```lm2
-  os\sdl\IsMainThread()
+  os.sdl\IsMainThread()
   ```
 
   <a id="worked-capi_d101cc35c238a113"></a>
@@ -353,7 +353,7 @@ Entry points and notifications connect application startup, event handling and s
   OnMainThread:
       return: native_bool
       run:
-          return: os\sdl\IsMainThread()
+          return: os.sdl\IsMainThread()
   ```
 
   If the result is false, send the window work to the main thread.
@@ -386,7 +386,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
+- [`os.RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268)
 
   Register a win32 window class for SDL's use.
 
@@ -396,7 +396,7 @@ Entry points and notifications connect application startup, event handling and s
   **Call shape [`SDL_RegisterApp`](../../docs/core_catalog/bindings/os.lm2#L7268):**
 
   ```lm2
-  os\sdl\RegisterApp(input_name input_style input_hInst)
+  os.sdl\RegisterApp(input_name input_style input_hInst)
   ```
 
   <details>
@@ -430,7 +430,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
+- [`os.RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404)
 
   Initializes and launches an SDL application, by doing platform-specific initialization before calling your mainFunction and cleanups after it returns, if that is needed for a specific platform, otherwise it just calls mainFunction.
 
@@ -441,7 +441,7 @@ Entry points and notifications connect application startup, event handling and s
   **Call shape [`SDL_RunApp`](../../docs/core_catalog/bindings/os.lm2#L7404):**
 
   ```lm2
-  os\sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
+  os.sdl\RunApp(input_argc input_argv input_mainFunction input_reserved)
   ```
 
   <details>
@@ -484,7 +484,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
+- [`os.RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137)
 
   Call a function on the main thread during event processing.
 
@@ -494,7 +494,7 @@ Entry points and notifications connect application startup, event handling and s
   **Call shape [`SDL_RunOnMainThread`](../../docs/core_catalog/bindings/os.lm2#L7137):**
 
   ```lm2
-  os\sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
+  os.sdl\RunOnMainThread(input_callback input_userdata input_wait_complete)
   ```
 
   <details>
@@ -526,14 +526,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
+- [`os.SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917)
 
   Circumvent failure of SDL_Init() when not using SDL_main() as an entry point.
 
   **Call shape [`SDL_SetMainReady`](../../docs/core_catalog/bindings/os.lm2#L7917):**
 
   ```lm2
-  os\sdl\SetMainReady()
+  os.sdl\SetMainReady()
   ```
 
   <details>
@@ -562,14 +562,14 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
+- [`os.UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923)
 
   Deregister the win32 window class from an SDL_RegisterApp call.
 
   **Call shape [`SDL_UnregisterApp`](../../docs/core_catalog/bindings/os.lm2#L7923):**
 
   ```lm2
-  os\sdl\UnregisterApp()
+  os.sdl\UnregisterApp()
   ```
 
   <details>
@@ -603,7 +603,7 @@ Entry points and notifications connect application startup, event handling and s
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
+- [`os.main`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_293475c79c20503d)
 
   An app-supplied function for program entry.
 
@@ -660,7 +660,7 @@ Named parameters store environment values, settings and application properties.
 | `name`, `envvar`, `value`, `overwrite` | A name selects a variable; a setter stores value, and overwrite permits replacement. APR env_get writes the found value through output value. |
 | `pool` | The APR pool owns a returned string-value copy. |
 
-- [`os\CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
+- [`os.CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528)
 
   Create a set of environment variables
 
@@ -670,7 +670,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_CreateEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7528):**
 
   ```lm2
-  os\sdl\CreateEnvironment(input_populated)
+  os.sdl\CreateEnvironment(input_populated)
   ```
 
   <details>
@@ -700,14 +700,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
+- [`os.DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946)
 
   Destroy a set of environment variables.
 
   **Call shape [`SDL_DestroyEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7946):**
 
   ```lm2
-  os\sdl\DestroyEnvironment(input_env)
+  os.sdl\DestroyEnvironment(input_env)
   ```
 
   <details>
@@ -732,7 +732,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
+- [`os.GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827)
 
   Get the process environment.
 
@@ -742,7 +742,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_GetEnvironment`](../../docs/core_catalog/bindings/os.lm2#L7827):**
 
   ```lm2
-  os\sdl\GetEnvironment()
+  os.sdl\GetEnvironment()
   ```
 
   <details>
@@ -775,7 +775,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
+- [`os.GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418)
 
   Get the value of a variable in the environment.
 
@@ -785,7 +785,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_GetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7418):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariable(input_env input_name)
+  os.sdl\GetEnvironmentVariable(input_env input_name)
   ```
 
   <details>
@@ -813,7 +813,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
+- [`os.GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937)
 
   Get all variables in the environment.
 
@@ -825,7 +825,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_GetEnvironmentVariables`](../../docs/core_catalog/bindings/os.lm2#L7937):**
 
   ```lm2
-  os\sdl\GetEnvironmentVariables(input_env)
+  os.sdl\GetEnvironmentVariables(input_env)
   ```
 
   <details>
@@ -853,7 +853,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
+- [`os.SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449)
 
   Set the value of a variable in the environment.
 
@@ -863,7 +863,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_SetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7449):**
 
   ```lm2
-  os\sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
+  os.sdl\SetEnvironmentVariable(input_env input_name input_value input_overwrite)
   ```
 
   <details>
@@ -891,7 +891,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
+- [`os.UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431)
 
   Clear a variable from the environment.
 
@@ -901,7 +901,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_UnsetEnvironmentVariable`](../../docs/core_catalog/bindings/os.lm2#L7431):**
 
   ```lm2
-  os\sdl\UnsetEnvironmentVariable(input_env input_name)
+  os.sdl\UnsetEnvironmentVariable(input_env input_name)
   ```
 
   <a id="worked-capi_2cd888fe531c9cf6"></a>
@@ -911,7 +911,7 @@ Named parameters store environment values, settings and application properties.
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\UnsetEnvironmentVariable(env name)
+  flag :native_bool os.sdl\UnsetEnvironmentVariable(env name)
   if: flag
       matches += 1
   ```
@@ -944,7 +944,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
+- [`os.getenv`](../../docs/core_catalog/bindings/os.lm2#L7010)
 
   Get the value of a variable in the environment.
 
@@ -954,7 +954,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_getenv`](../../docs/core_catalog/bindings/os.lm2#L7010):**
 
   ```lm2
-  os\sdl\getenv(input_name)
+  os.sdl\getenv(input_name)
   ```
 
   <details>
@@ -980,7 +980,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
+- [`os.getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017)
 
   Get the value of a variable in the environment.
 
@@ -990,7 +990,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_getenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7017):**
 
   ```lm2
-  os\sdl\getenv_unsafe(input_name)
+  os.sdl\getenv_unsafe(input_name)
   ```
 
   <details>
@@ -1023,7 +1023,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
+- [`os.setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299)
 
   Set the value of a variable in the environment.
 
@@ -1032,7 +1032,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_setenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7299):**
 
   ```lm2
-  os\sdl\setenv_unsafe(input_name input_value input_overwrite)
+  os.sdl\setenv_unsafe(input_name input_value input_overwrite)
   ```
 
   <details>
@@ -1057,7 +1057,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
+- [`os.unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028)
 
   Clear a variable from the environment.
 
@@ -1066,7 +1066,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_unsetenv_unsafe`](../../docs/core_catalog/bindings/os.lm2#L7028):**
 
   ```lm2
-  os\sdl\unsetenv_unsafe(input_name)
+  os.sdl\unsetenv_unsafe(input_name)
   ```
 
   <details>
@@ -1093,14 +1093,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
+- [`os.env_delete`](../../docs/core_catalog/bindings/os.lm2#L481)
 
   Delete a variable from the environment
 
   **Call shape [`apr_env_delete`](../../docs/core_catalog/bindings/os.lm2#L481):**
 
   ```lm2
-  os\apr\env_delete(input_envvar input_pool)
+  os.apr\env_delete(input_envvar input_pool)
   ```
 
   **C implementation — source variants:** [unix/env.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-71) · [win32/env.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-163)
@@ -1113,14 +1113,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
+- [`os.env_get`](../../docs/core_catalog/bindings/os.lm2#L1376)
 
   Get the value of an environment variable
 
   **Call shape [`apr_env_get`](../../docs/core_catalog/bindings/os.lm2#L1376):**
 
   ```lm2
-  os\apr\env_get(input_value input_envvar input_pool)
+  os.apr\env_get(input_value input_envvar input_pool)
   ```
 
   **C implementation — source variants:** [unix/env.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-31) · [win32/env.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-45)
@@ -1133,14 +1133,14 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
+- [`os.env_set`](../../docs/core_catalog/bindings/os.lm2#L455)
 
   Set the value of an environment variable
 
   **Call shape [`apr_env_set`](../../docs/core_catalog/bindings/os.lm2#L455):**
 
   ```lm2
-  os\apr\env_set(input_envvar input_value input_pool)
+  os.apr\env_set(input_envvar input_value input_pool)
   ```
 
   **C implementation — source variants:** [unix/env.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fenv.c&lang=en#line-49) · [win32/env.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fenv.c&lang=en#line-121)
@@ -1153,12 +1153,12 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
+- [`os.set_env`](../../docs/core_catalog/bindings/os.lm2#L2092)
 
   **Call shape [`gb_set_env`](../../docs/core_catalog/bindings/os.lm2#L2092):**
 
   ```lm2
-  os\gb\set_env(input_name input_value)
+  os.gb\set_env(input_name input_value)
   ```
 
   **Implementation in header:** [gb.h:8984](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8984) · [LMX adapter: os.lm2:2087](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2087)
@@ -1171,12 +1171,12 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
+- [`os.unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083)
 
   **Call shape [`gb_unset_env`](../../docs/core_catalog/bindings/os.lm2#L2083):**
 
   ```lm2
-  os\gb\unset_env(input_name)
+  os.gb\unset_env(input_name)
   ```
 
   **Implementation in header:** [gb.h:8993](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8993) · [LMX adapter: os.lm2:2079](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2079)
@@ -1195,14 +1195,14 @@ Queries return properties of the current platform, devices and available instruc
 
 There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend preparation is complete; SDL_GetAndroidJNIEnv returns the current thread’s JNI environment.
 
-- [`os\GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
+- [`os.GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845)
 
   Callback from the application to let the suspend continue.
 
   **Call shape [`SDL_GDKSuspendComplete`](../../docs/core_catalog/bindings/os.lm2#L7845):**
 
   ```lm2
-  os\sdl\GDKSuspendComplete()
+  os.sdl\GDKSuspendComplete()
   ```
 
   <details>
@@ -1241,7 +1241,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
+- [`os.GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816)
 
   Get the Android Java Native Interface Environment of the current thread.
 
@@ -1252,7 +1252,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   **Call shape [`SDL_GetAndroidJNIEnv`](../../docs/core_catalog/bindings/os.lm2#L7816):**
 
   ```lm2
-  os\sdl\GetAndroidJNIEnv()
+  os.sdl\GetAndroidJNIEnv()
   ```
 
   <a id="worked-capi_f213fa675fa533a2"></a>
@@ -1261,7 +1261,7 @@ There are no arguments: SDL_GDKSuspendComplete notifies the system that suspend 
   Save the address returned by `GetAndroidJNIEnv` and check it before accessing the data.
 
   ```lm2
-  address :@ os\sdl\GetAndroidJNIEnv()
+  address :@ os.sdl\GetAndroidJNIEnv()
   hasAddress :int (address != 0)
   ```
 
@@ -1309,14 +1309,14 @@ Start a process with arguments and an environment; separate methods access its s
 | `ospmutex`, `pmutex`, `mech`, `cont`, `register_cleanup` | APR converts native and APR process-mutex forms; mech selects the mechanism, cont the pool, and register_cleanup cleanup registration. |
 | `dll`, `proc_name` | A GB DLL handle and exported-function name; the result is the found function’s address. |
 
-- [`os\os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
+- [`os.os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594)
 
   Convert the proc mutex from apr type to os specific type
 
   **Call shape [`apr_os_proc_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L594):**
 
   ```lm2
-  os\apr\os_proc_mutex_get(input_ospmutex input_pmutex)
+  os.apr\os_proc_mutex_get(input_ospmutex input_pmutex)
   ```
 
   <a id="worked-capi_f73beff92e8eee36"></a>
@@ -1325,7 +1325,7 @@ Start a process with arguments and an environment; separate methods access its s
   Call `os_proc_mutex_get` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\os_proc_mutex_get(ospmutex pmutex)
+  observed :os.apr\apr_status_t os.apr\os_proc_mutex_get(ospmutex pmutex)
   matched :int (observed = expectedStatus)
   ```
 
@@ -1350,14 +1350,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
+- [`os.os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610)
 
   Convert the proc mutex from apr type to os specific type, also providing the mechanism used by the apr mutex. Allows for disambiguation for platforms with multiple mechanisms available.
 
   **Call shape [`apr_os_proc_mutex_get_ex`](../../docs/core_catalog/bindings/os.lm2#L610):**
 
   ```lm2
-  os\apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
+  os.apr\os_proc_mutex_get_ex(input_ospmutex input_pmutex input_mech)
   ```
 
   <details>
@@ -1379,14 +1379,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
+- [`os.os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221)
 
   Convert the proc mutex from os specific type to apr type
 
   **Call shape [`apr_os_proc_mutex_put`](../../docs/core_catalog/bindings/os.lm2#L1221):**
 
   ```lm2
-  os\apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
+  os.apr\os_proc_mutex_put(input_pmutex input_ospmutex input_cont)
   ```
 
   <details>
@@ -1408,14 +1408,14 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
+- [`os.os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206)
 
   Convert the proc mutex from os specific type to apr type, using the specified mechanism. Allows for disambiguation for platforms with multiple mechanisms available.
 
   **Call shape [`apr_os_proc_mutex_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1206):**
 
   ```lm2
-  os\apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
+  os.apr\os_proc_mutex_put_ex(input_pmutex input_ospmutex input_mech input_register_cleanup input_cont)
   ```
 
   <details>
@@ -1437,12 +1437,12 @@ Start a process with arguments and an environment; separate methods access its s
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
+- [`os.dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252)
 
   **Call shape [`gb_dll_proc_address`](../../docs/core_catalog/bindings/os.lm2#L2252):**
 
   ```lm2
-  os\gb\dll_proc_address(input_dll input_proc_name)
+  os.gb\dll_proc_address(input_dll input_proc_name)
   ```
 
   **Implementation in header — source variants:** [gb.h:8661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8661) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245) · [gb.h:8671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8671) · [LMX adapter: os.lm2:2245](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2245)
@@ -1461,12 +1461,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `code` is the process exit code passed to gb_exit.
 
-- [`os\exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
+- [`os.exit`](../../docs/core_catalog/bindings/os.lm2#L2757)
 
   **Call shape [`gb_exit`](../../docs/core_catalog/bindings/os.lm2#L2757):**
 
   ```lm2
-  os\gb\exit(input_code)
+  os.gb\exit(input_code)
   ```
 
   <a id="worked-capi_67bdb86ff98eddd6"></a>
@@ -1476,7 +1476,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   ```lm2
   if: hasItem
-      os\gb\exit(code)
+      os.gb\exit(code)
       calls += 1
   ```
 
@@ -1503,7 +1503,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 | `dso`, `res_handle`, `ressym`, `symname`, `aprdso`, `thedso` | Outputs receive a module/symbol; get/put converts between APR DSO and native handles. |
 | `buf`, `bufsize` | Dso_error writes error text into a buffer of the specified byte capacity. |
 
-- [`os\LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
+- [`os.LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489)
 
   Look up the address of the named function in a shared object.
 
@@ -1513,7 +1513,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   **Call shape [`SDL_LoadFunction`](../../docs/core_catalog/bindings/os.lm2#L7489):**
 
   ```lm2
-  os\sdl\LoadFunction(input_handle input_name)
+  os.sdl\LoadFunction(input_handle input_name)
   ```
 
   <details>
@@ -1549,7 +1549,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
+- [`os.LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068)
 
   Dynamically load a shared object.
 
@@ -1559,7 +1559,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   **Call shape [`SDL_LoadObject`](../../docs/core_catalog/bindings/os.lm2#L7068):**
 
   ```lm2
-  os\sdl\LoadObject(input_sofile)
+  os.sdl\LoadObject(input_sofile)
   ```
 
   <a id="worked-capi_ab0e88c4c9760931"></a>
@@ -1568,7 +1568,7 @@ Load a module, locate a named symbol and keep the module loaded while using the 
   Save the address returned by `LoadObject` and check it before accessing the data.
 
   ```lm2
-  address :@os\sdl\SDL_SharedObject os\sdl\LoadObject(sofile)
+  address :@os.sdl\SDL_SharedObject os.sdl\LoadObject(sofile)
   hasAddress :int (address != 0)
   ```
 
@@ -1598,14 +1598,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
+- [`os.UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956)
 
   Unload a shared object from memory.
 
   **Call shape [`SDL_UnloadObject`](../../docs/core_catalog/bindings/os.lm2#L7956):**
 
   ```lm2
-  os\sdl\UnloadObject(input_handle)
+  os.sdl\UnloadObject(input_handle)
   ```
 
   <details>
@@ -1632,14 +1632,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
+- [`os.dso_error`](../../docs/core_catalog/bindings/os.lm2#L526)
 
   Report more information when a DSO function fails.
 
   **Call shape [`apr_dso_error`](../../docs/core_catalog/bindings/os.lm2#L526):**
 
   ```lm2
-  os\apr\dso_error(input_dso input_buf input_bufsize)
+  os.apr\dso_error(input_dso input_buf input_bufsize)
   ```
 
   <details>
@@ -1663,14 +1663,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
+- [`os.dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081)
 
   Load a DSO library. We aught to provide an alternative to RTLD_GLOBAL, which is the only supported method of loading DSOs today.
 
   **Call shape [`apr_dso_load`](../../docs/core_catalog/bindings/os.lm2#L1081):**
 
   ```lm2
-  os\apr\dso_load(input_res_handle input_path input_ctx)
+  os.apr\dso_load(input_res_handle input_path input_ctx)
   ```
 
   <details>
@@ -1694,14 +1694,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
+- [`os.dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511)
 
   Load a symbol from a DSO handle.
 
   **Call shape [`apr_dso_sym`](../../docs/core_catalog/bindings/os.lm2#L511):**
 
   ```lm2
-  os\apr\dso_sym(input_ressym input_handle input_symname)
+  os.apr\dso_sym(input_ressym input_handle input_symname)
   ```
 
   <details>
@@ -1725,14 +1725,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
+- [`os.dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450)
 
   Close a DSO library.
 
   **Call shape [`apr_dso_unload`](../../docs/core_catalog/bindings/os.lm2#L1450):**
 
   ```lm2
-  os\apr\dso_unload(input_handle)
+  os.apr\dso_unload(input_handle)
   ```
 
   <details>
@@ -1756,14 +1756,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
+- [`os.os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554)
 
   convert the apr dso handle into an os specific one
 
   **Call shape [`apr_os_dso_handle_get`](../../docs/core_catalog/bindings/os.lm2#L554):**
 
   ```lm2
-  os\apr\os_dso_handle_get(input_dso input_aprdso)
+  os.apr\os_dso_handle_get(input_dso input_aprdso)
   ```
 
   <details>
@@ -1787,14 +1787,14 @@ Load a module, locate a named symbol and keep the module loaded while using the 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
+- [`os.os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065)
 
   convert the dso handle from os specific to apr
 
   **Call shape [`apr_os_dso_handle_put`](../../docs/core_catalog/bindings/os.lm2#L1065):**
 
   ```lm2
-  os\apr\os_dso_handle_put(input_dso input_thedso input_pool)
+  os.apr\os_dso_handle_put(input_dso input_thedso input_pool)
   ```
 
   <details>
@@ -1837,7 +1837,7 @@ Queries return properties of the current platform, devices and available instruc
 | `str`, `index`, `left_motor`, `right_motor`, `x`, `y` | Clipboard/title takes a string; controller vibration selects an index and motor strengths, and positioning takes coordinates. |
 | `fullscreen_desktop`, `show`, `varargs` | `fullscreen_desktop` selects desktop fullscreen mode; `show` controls cursor visibility. `varargs` supplies values for the window-title format string. |
 
-- [`os\GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
+- [`os.GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808)
 
   Retrieve the Java instance of the Android activity class.
 
@@ -1848,7 +1848,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidActivity`](../../docs/core_catalog/bindings/os.lm2#L7808):**
 
   ```lm2
-  os\sdl\GetAndroidActivity()
+  os.sdl\GetAndroidActivity()
   ```
 
   <details>
@@ -1882,7 +1882,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
+- [`os.GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571)
 
   Get the path used for caching data for this Android application.
 
@@ -1892,7 +1892,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidCachePath`](../../docs/core_catalog/bindings/os.lm2#L7571):**
 
   ```lm2
-  os\sdl\GetAndroidCachePath()
+  os.sdl\GetAndroidCachePath()
   ```
 
   <details>
@@ -1924,7 +1924,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
+- [`os.GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579)
 
   Get the path used for external storage for this Android application.
 
@@ -1934,7 +1934,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidExternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7579):**
 
   ```lm2
-  os\sdl\GetAndroidExternalStoragePath()
+  os.sdl\GetAndroidExternalStoragePath()
   ```
 
   <details>
@@ -1968,7 +1968,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
+- [`os.GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560)
 
   Get the current state of external storage for this Android application.
 
@@ -1978,7 +1978,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidExternalStorageState`](../../docs/core_catalog/bindings/os.lm2#L7560):**
 
   ```lm2
-  os\sdl\GetAndroidExternalStorageState()
+  os.sdl\GetAndroidExternalStorageState()
   ```
 
   <details>
@@ -2005,7 +2005,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
+- [`os.GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586)
 
   Get the path used for internal storage for this Android application.
 
@@ -2015,7 +2015,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidInternalStoragePath`](../../docs/core_catalog/bindings/os.lm2#L7586):**
 
   ```lm2
-  os\sdl\GetAndroidInternalStoragePath()
+  os.sdl\GetAndroidInternalStoragePath()
   ```
 
   <details>
@@ -2048,7 +2048,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
+- [`os.GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611)
 
   Query Android API level of the current device.
 
@@ -2057,7 +2057,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetAndroidSDKVersion`](../../docs/core_catalog/bindings/os.lm2#L7611):**
 
   ```lm2
-  os\sdl\GetAndroidSDKVersion()
+  os.sdl\GetAndroidSDKVersion()
   ```
 
   <details>
@@ -2106,7 +2106,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
+- [`os.GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618)
 
   Determine the L1 cache line size of the CPU.
 
@@ -2115,7 +2115,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetCPUCacheLineSize`](../../docs/core_catalog/bindings/os.lm2#L7618):**
 
   ```lm2
-  os\sdl\GetCPUCacheLineSize()
+  os.sdl\GetCPUCacheLineSize()
   ```
 
   <details>
@@ -2140,7 +2140,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
+- [`os.GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095)
 
   Get the DXGI graphics adapter and Output indices for the specified display. A **graphics adapter** is an API object representing a graphics device; these indices select the device and display output.
 
@@ -2150,7 +2150,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetDXGIOutputInfo`](../../docs/core_catalog/bindings/os.lm2#L7095):**
 
   ```lm2
-  os\sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
+  os.sdl\GetDXGIOutputInfo(input_displayID input_adapterIndex input_outputIndex)
   ```
 
   <details>
@@ -2174,7 +2174,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
+- [`os.GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918)
 
   Get the D3D9 graphics adapter index that matches the specified display.
 
@@ -2184,7 +2184,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetDirect3D9AdapterIndex`](../../docs/core_catalog/bindings/os.lm2#L6918):**
 
   ```lm2
-  os\sdl\GetDirect3D9AdapterIndex(input_displayID)
+  os.sdl\GetDirect3D9AdapterIndex(input_displayID)
   ```
 
   <details>
@@ -2207,7 +2207,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
+- [`os.GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980)
 
   Gets a reference to the default user handle for GDK.
 
@@ -2217,7 +2217,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetGDKDefaultUser`](../../docs/core_catalog/bindings/os.lm2#L7980):**
 
   ```lm2
-  os\sdl\GetGDKDefaultUser(input_outUserHandle)
+  os.sdl\GetGDKDefaultUser(input_outUserHandle)
   ```
 
   <details>
@@ -2240,7 +2240,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
+- [`os.GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968)
 
   Gets a reference to the global async task queue handle for GDK, initializing if needed.
 
@@ -2250,7 +2250,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetGDKTaskQueue`](../../docs/core_catalog/bindings/os.lm2#L7968):**
 
   ```lm2
-  os\sdl\GetGDKTaskQueue(input_outTaskQueue)
+  os.sdl\GetGDKTaskQueue(input_outTaskQueue)
   ```
 
   <a id="worked-capi_872e7e2f3583dcaf"></a>
@@ -2260,7 +2260,7 @@ Queries return properties of the current platform, devices and available instruc
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\GetGDKTaskQueue(outTaskQueue)
+  flag :native_bool os.sdl\GetGDKTaskQueue(outTaskQueue)
   if: flag
       matches += 1
   ```
@@ -2288,7 +2288,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
+- [`os.GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996)
 
   Get the current power supply details.
 
@@ -2298,7 +2298,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetPowerInfo`](../../docs/core_catalog/bindings/os.lm2#L7996):**
 
   ```lm2
-  os\sdl\GetPowerInfo(input_seconds input_percent)
+  os.sdl\GetPowerInfo(input_seconds input_percent)
   ```
 
   <details>
@@ -2337,7 +2337,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
+- [`os.GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601)
 
   Get the code revision of the SDL library that is linked against your program.
 
@@ -2347,7 +2347,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetRevision`](../../docs/core_catalog/bindings/os.lm2#L7601):**
 
   ```lm2
-  os\sdl\GetRevision()
+  os.sdl\GetRevision()
   ```
 
   <details>
@@ -2387,7 +2387,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
+- [`os.GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837)
 
   Report the alignment this system needs for SIMD allocations.
 
@@ -2397,7 +2397,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetSIMDAlignment`](../../docs/core_catalog/bindings/os.lm2#L7837):**
 
   ```lm2
-  os\sdl\GetSIMDAlignment()
+  os.sdl\GetSIMDAlignment()
   ```
 
   <details>
@@ -2431,7 +2431,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
+- [`os.GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633)
 
   Report the size of a page of memory.
 
@@ -2441,7 +2441,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetSystemPageSize`](../../docs/core_catalog/bindings/os.lm2#L7633):**
 
   ```lm2
-  os\sdl\GetSystemPageSize()
+  os.sdl\GetSystemPageSize()
   ```
 
   <details>
@@ -2472,7 +2472,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
+- [`os.GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640)
 
   Get the amount of RAM configured in the system.
 
@@ -2481,7 +2481,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetSystemRAM`](../../docs/core_catalog/bindings/os.lm2#L7640):**
 
   ```lm2
-  os\sdl\GetSystemRAM()
+  os.sdl\GetSystemRAM()
   ```
 
   <details>
@@ -2503,7 +2503,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
+- [`os.GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647)
 
   Get the version of SDL that is linked against your program.
 
@@ -2512,7 +2512,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_GetVersion`](../../docs/core_catalog/bindings/os.lm2#L7647):**
 
   ```lm2
-  os\sdl\GetVersion()
+  os.sdl\GetVersion()
   ```
 
   <details>
@@ -2545,7 +2545,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
+- [`os.HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664)
 
   Determine whether the CPU has ARM SIMD (ARMv6) features.
 
@@ -2554,7 +2554,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasARMSIMD`](../../docs/core_catalog/bindings/os.lm2#L7664):**
 
   ```lm2
-  os\sdl\HasARMSIMD()
+  os.sdl\HasARMSIMD()
   ```
 
   <details>
@@ -2582,7 +2582,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
+- [`os.HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671)
 
   Determine whether the CPU has AVX features.
 
@@ -2591,7 +2591,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasAVX`](../../docs/core_catalog/bindings/os.lm2#L7671):**
 
   ```lm2
-  os\sdl\HasAVX()
+  os.sdl\HasAVX()
   ```
 
   <details>
@@ -2618,7 +2618,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
+- [`os.HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678)
 
   Determine whether the CPU has AVX2 features.
 
@@ -2627,7 +2627,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasAVX2`](../../docs/core_catalog/bindings/os.lm2#L7678):**
 
   ```lm2
-  os\sdl\HasAVX2()
+  os.sdl\HasAVX2()
   ```
 
   <details>
@@ -2654,7 +2654,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
+- [`os.HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685)
 
   Determine whether the CPU has AVX-512F (foundation) features.
 
@@ -2663,7 +2663,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasAVX512F`](../../docs/core_catalog/bindings/os.lm2#L7685):**
 
   ```lm2
-  os\sdl\HasAVX512F()
+  os.sdl\HasAVX512F()
   ```
 
   <details>
@@ -2690,7 +2690,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
+- [`os.HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692)
 
   Determine whether the CPU has AltiVec features.
 
@@ -2699,7 +2699,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasAltiVec`](../../docs/core_catalog/bindings/os.lm2#L7692):**
 
   ```lm2
-  os\sdl\HasAltiVec()
+  os.sdl\HasAltiVec()
   ```
 
   <details>
@@ -2724,7 +2724,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
+- [`os.HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699)
 
   Determine whether the CPU has LASX (LOONGARCH SIMD) features.
 
@@ -2733,7 +2733,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasLASX`](../../docs/core_catalog/bindings/os.lm2#L7699):**
 
   ```lm2
-  os\sdl\HasLASX()
+  os.sdl\HasLASX()
   ```
 
   <details>
@@ -2758,7 +2758,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
+- [`os.HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706)
 
   Determine whether the CPU has LSX (LOONGARCH SIMD) features.
 
@@ -2767,7 +2767,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasLSX`](../../docs/core_catalog/bindings/os.lm2#L7706):**
 
   ```lm2
-  os\sdl\HasLSX()
+  os.sdl\HasLSX()
   ```
 
   <details>
@@ -2792,7 +2792,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
+- [`os.HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713)
 
   Determine whether the CPU has MMX features.
 
@@ -2801,7 +2801,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasMMX`](../../docs/core_catalog/bindings/os.lm2#L7713):**
 
   ```lm2
-  os\sdl\HasMMX()
+  os.sdl\HasMMX()
   ```
 
   <details>
@@ -2825,7 +2825,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
+- [`os.HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720)
 
   Determine whether the CPU has NEON (ARM SIMD) features.
 
@@ -2834,7 +2834,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasNEON`](../../docs/core_catalog/bindings/os.lm2#L7720):**
 
   ```lm2
-  os\sdl\HasNEON()
+  os.sdl\HasNEON()
   ```
 
   <details>
@@ -2858,7 +2858,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
+- [`os.HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727)
 
   Determine whether the CPU has SSE features.
 
@@ -2867,7 +2867,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasSSE`](../../docs/core_catalog/bindings/os.lm2#L7727):**
 
   ```lm2
-  os\sdl\HasSSE()
+  os.sdl\HasSSE()
   ```
 
   <details>
@@ -2896,7 +2896,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
+- [`os.HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734)
 
   Determine whether the CPU has SSE2 features.
 
@@ -2905,7 +2905,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasSSE2`](../../docs/core_catalog/bindings/os.lm2#L7734):**
 
   ```lm2
-  os\sdl\HasSSE2()
+  os.sdl\HasSSE2()
   ```
 
   <details>
@@ -2934,7 +2934,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
+- [`os.HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741)
 
   Determine whether the CPU has SSE3 features.
 
@@ -2943,7 +2943,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasSSE3`](../../docs/core_catalog/bindings/os.lm2#L7741):**
 
   ```lm2
-  os\sdl\HasSSE3()
+  os.sdl\HasSSE3()
   ```
 
   <details>
@@ -2972,7 +2972,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
+- [`os.HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748)
 
   Determine whether the CPU has SSE4.1 features.
 
@@ -2981,7 +2981,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasSSE41`](../../docs/core_catalog/bindings/os.lm2#L7748):**
 
   ```lm2
-  os\sdl\HasSSE41()
+  os.sdl\HasSSE41()
   ```
 
   <details>
@@ -3010,7 +3010,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
+- [`os.HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755)
 
   Determine whether the CPU has SSE4.2 features.
 
@@ -3019,7 +3019,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_HasSSE42`](../../docs/core_catalog/bindings/os.lm2#L7755):**
 
   ```lm2
-  os\sdl\HasSSE42()
+  os.sdl\HasSSE42()
   ```
 
   <details>
@@ -3048,7 +3048,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
+- [`os.RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250)
 
   Request permissions at runtime, asynchronously.
 
@@ -3059,7 +3059,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_RequestAndroidPermission`](../../docs/core_catalog/bindings/os.lm2#L7250):**
 
   ```lm2
-  os\sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
+  os.sdl\RequestAndroidPermission(input_permission input_cb input_userdata)
   ```
 
   <details>
@@ -3101,14 +3101,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
+- [`os.SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911)
 
   Trigger the Android system back button behavior.
 
   **Call shape [`SDL_SendAndroidBackButton`](../../docs/core_catalog/bindings/os.lm2#L7911):**
 
   ```lm2
-  os\sdl\SendAndroidBackButton()
+  os.sdl\SendAndroidBackButton()
   ```
 
   <details>
@@ -3130,7 +3130,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
+- [`os.SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204)
 
   Send a user command to SDLActivity.
 
@@ -3140,7 +3140,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_SendAndroidMessage`](../../docs/core_catalog/bindings/os.lm2#L7204):**
 
   ```lm2
-  os\sdl\SendAndroidMessage(input_command input_param)
+  os.sdl\SendAndroidMessage(input_command input_param)
   ```
 
   <details>
@@ -3166,7 +3166,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
+- [`os.ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316)
 
   Shows an Android toast notification.
 
@@ -3176,7 +3176,7 @@ Queries return properties of the current platform, devices and available instruc
   **Call shape [`SDL_ShowAndroidToast`](../../docs/core_catalog/bindings/os.lm2#L7316):**
 
   ```lm2
-  os\sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
+  os.sdl\ShowAndroidToast(input_message input_duration input_gravity input_xoffset input_yoffset)
   ```
 
   <details>
@@ -3209,12 +3209,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
+- [`os.platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686)
 
   **Call shape [`gb_platform_destroy`](../../docs/core_catalog/bindings/os.lm2#L2686):**
 
   ```lm2
-  os\gb\platform_destroy(input_p)
+  os.gb\platform_destroy(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9805) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10624](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10624) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3227,12 +3227,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
+- [`os.platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691)
 
   **Call shape [`gb_platform_display`](../../docs/core_catalog/bindings/os.lm2#L2691):**
 
   ```lm2
-  os\gb\platform_display(input_p)
+  os.gb\platform_display(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9782) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10605) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3245,14 +3245,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
+- [`os.platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492)
 
   Handle UTF-8
 
   **Call shape [`gb_platform_get_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2492):**
 
   ```lm2
-  os\gb\platform_get_clipboard_text(input_p input_a)
+  os.gb\platform_get_clipboard_text(input_p input_a)
   ```
 
   **Implementation in header — source variants:** [gb.h:10015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10015) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484) · [gb.h:10665](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10665) · [LMX adapter: os.lm2:2484](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2484)
@@ -3265,12 +3265,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
+- [`os.platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678)
 
   **Call shape [`gb_platform_has_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2678):**
 
   ```lm2
-  os\gb\platform_has_clipboard_text(input_p)
+  os.gb\platform_has_clipboard_text(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9962](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9962) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673) · [gb.h:10656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10656) · [LMX adapter: os.lm2:2673](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2673)
@@ -3283,12 +3283,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
+- [`os.platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696)
 
   **Call shape [`gb_platform_hide_window`](../../docs/core_catalog/bindings/os.lm2#L2696):**
 
   ```lm2
-  os\gb\platform_hide_window(input_p)
+  os.gb\platform_hide_window(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9936](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9936) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10702](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10702) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3301,14 +3301,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
+- [`os.platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479)
 
   OpenGL Rendering
 
   **Call shape [`gb_platform_init_with_opengl`](../../docs/core_catalog/bindings/os.lm2#L2479):**
 
   ```lm2
-  os\gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
+  os.gb\platform_init_with_opengl(input_p input_window_title input_width input_height input_window_flags input_major input_minor input_core input_compatible)
   ```
 
   **Implementation in header — source variants:** [gb.h:9547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9547) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460) · [gb.h:10283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10283) · [LMX adapter: os.lm2:2460](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2460)
@@ -3321,14 +3321,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
+- [`os.platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455)
 
   Software rendering
 
   **Call shape [`gb_platform_init_with_software`](../../docs/core_catalog/bindings/os.lm2#L2455):**
 
   ```lm2
-  os\gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
+  os.gb\platform_init_with_software(input_p input_window_title input_width input_height input_window_flags)
   ```
 
   **Implementation in header — source variants:** [gb.h:9538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9538) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442) · [gb.h:10278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10278) · [LMX adapter: os.lm2:2442](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2442)
@@ -3341,12 +3341,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
+- [`os.platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701)
 
   **Call shape [`gb_platform_make_opengl_context_current`](../../docs/core_catalog/bindings/os.lm2#L2701):**
 
   ```lm2
-  os\gb\platform_make_opengl_context_current(input_p)
+  os.gb\platform_make_opengl_context_current(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9925](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9925) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10694](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10694) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3359,14 +3359,14 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
+- [`os.platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437)
 
   Handle UTF-8
 
   **Call shape [`gb_platform_set_clipboard_text`](../../docs/core_catalog/bindings/os.lm2#L2437):**
 
   ```lm2
-  os\gb\platform_set_clipboard_text(input_p input_str)
+  os.gb\platform_set_clipboard_text(input_p input_str)
   ```
 
   **Implementation in header — source variants:** [gb.h:9985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9985) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430) · [gb.h:10661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10661) · [LMX adapter: os.lm2:2430](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2430)
@@ -3379,12 +3379,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
+- [`os.platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525)
 
   **Call shape [`gb_platform_set_controller_vibration`](../../docs/core_catalog/bindings/os.lm2#L2525):**
 
   ```lm2
-  os\gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
+  os.gb\platform_set_controller_vibration(input_p input_index input_left_motor input_right_motor)
   ```
 
   **Implementation in header — source variants:** [gb.h:9833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9833) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516) · [gb.h:10652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10652) · [LMX adapter: os.lm2:2516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2516)
@@ -3397,12 +3397,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
+- [`os.platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504)
 
   **Call shape [`gb_platform_set_mouse_position`](../../docs/core_catalog/bindings/os.lm2#L2504):**
 
   ```lm2
-  os\gb\platform_set_mouse_position(input_p input_x input_y)
+  os.gb\platform_set_mouse_position(input_p input_x input_y)
   ```
 
   **Implementation in header — source variants:** [gb.h:9820](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9820) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10644](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10644) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
@@ -3415,12 +3415,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
+- [`os.platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511)
 
   **Call shape [`gb_platform_set_window_position`](../../docs/core_catalog/bindings/os.lm2#L2511):**
 
   ```lm2
-  os\gb\platform_set_window_position(input_p input_x input_y)
+  os.gb\platform_set_window_position(input_p input_x input_y)
   ```
 
   **Implementation in header — source variants:** [gb.h:9846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9846) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497) · [gb.h:10670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10670) · [LMX adapter: os.lm2:2497](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2497)
@@ -3433,7 +3433,7 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
+- [`os.platform_set_window_title`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_29a693d83677efb4)
 
   **Call form `gb_platform_set_window_title`:** variadic arguments require a finite typed specialization
 
@@ -3447,12 +3447,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
+- [`os.platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425)
 
   **Call shape [`gb_platform_show_cursor`](../../docs/core_catalog/bindings/os.lm2#L2425):**
 
   ```lm2
-  os\gb\platform_show_cursor(input_p input_show)
+  os.gb\platform_show_cursor(input_p input_show)
   ```
 
   **Implementation in header — source variants:** [gb.h:9815](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9815) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419) · [gb.h:10636](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10636) · [LMX adapter: os.lm2:2419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2419)
@@ -3465,12 +3465,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
+- [`os.platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706)
 
   **Call shape [`gb_platform_show_window`](../../docs/core_catalog/bindings/os.lm2#L2706):**
 
   ```lm2
-  os\gb\platform_show_window(input_p)
+  os.gb\platform_show_window(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9931) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10698](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10698) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3483,12 +3483,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
+- [`os.platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711)
 
   **Call shape [`gb_platform_toggle_borderless`](../../docs/core_catalog/bindings/os.lm2#L2711):**
 
   ```lm2
-  os\gb\platform_toggle_borderless(input_p)
+  os.gb\platform_toggle_borderless(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9910](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9910) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10690) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3501,12 +3501,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
+- [`os.platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415)
 
   **Call shape [`gb_platform_toggle_fullscreen`](../../docs/core_catalog/bindings/os.lm2#L2415):**
 
   ```lm2
-  os\gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
+  os.gb\platform_toggle_fullscreen(input_p input_fullscreen_desktop)
   ```
 
   **Implementation in header — source variants:** [gb.h:9869](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9869) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409) · [gb.h:10686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10686) · [LMX adapter: os.lm2:2409](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2409)
@@ -3519,12 +3519,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
+- [`os.platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716)
 
   **Call shape [`gb_platform_update`](../../docs/core_catalog/bindings/os.lm2#L2716):**
 
   ```lm2
-  os\gb\platform_update(input_p)
+  os.gb\platform_update(input_p)
   ```
 
   **Implementation in header — source variants:** [gb.h:9604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9604) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682) · [gb.h:10488](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10488) · [LMX adapter: os.lm2:2682](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2682)
@@ -3547,7 +3547,7 @@ Methods transform values, addresses and memory ranges used by system services.
 | `callback`, `userdata`, `window`, `interval`, `callbackParam`, `enabled` | Platform hooks take a callback and user data; an iOS animation callback is associated with a window and frame interval. Enabled controls the iOS event pump. |
 | `pvsn`, `x` | APR version writes its version into pvsn; gb_is_power_of_two tests integer x. |
 
-- [`os\GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
+- [`os.GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550)
 
   Get the application sandbox environment, if any.
 
@@ -3557,7 +3557,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_GetSandbox`](../../docs/core_catalog/bindings/os.lm2#L7550):**
 
   ```lm2
-  os\sdl\GetSandbox()
+  os.sdl\GetSandbox()
   ```
 
   <details>
@@ -3577,7 +3577,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
+- [`os.IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762)
 
   Query if the application is running on a Chromebook.
 
@@ -3586,7 +3586,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_IsChromebook`](../../docs/core_catalog/bindings/os.lm2#L7762):**
 
   ```lm2
-  os\sdl\IsChromebook()
+  os.sdl\IsChromebook()
   ```
 
   <details>
@@ -3608,7 +3608,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
+- [`os.IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769)
 
   Query if the application is running on a Samsung DeX docking station.
 
@@ -3617,7 +3617,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_IsDeXMode`](../../docs/core_catalog/bindings/os.lm2#L7769):**
 
   ```lm2
-  os\sdl\IsDeXMode()
+  os.sdl\IsDeXMode()
   ```
 
   <details>
@@ -3639,7 +3639,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
+- [`os.IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783)
 
   Query if the current device is a TV.
 
@@ -3648,7 +3648,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_IsTV`](../../docs/core_catalog/bindings/os.lm2#L7783):**
 
   ```lm2
-  os\sdl\IsTV()
+  os.sdl\IsTV()
   ```
 
   <a id="worked-capi_c68521cf3f51f5a1"></a>
@@ -3658,7 +3658,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\IsTV()
+  flag :native_bool os.sdl\IsTV()
   if: flag
       matches += 1
   ```
@@ -3686,7 +3686,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
+- [`os.IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790)
 
   Query if the current device is a tablet.
 
@@ -3695,7 +3695,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_IsTablet`](../../docs/core_catalog/bindings/os.lm2#L7790):**
 
   ```lm2
-  os\sdl\IsTablet()
+  os.sdl\IsTablet()
   ```
 
   <details>
@@ -3719,7 +3719,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
+- [`os.SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175)
 
   Sets the UNIX nice value for a thread.
 
@@ -3729,7 +3729,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_SetLinuxThreadPriority`](../../docs/core_catalog/bindings/os.lm2#L7175):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriority(input_threadID input_priority)
+  os.sdl\SetLinuxThreadPriority(input_threadID input_priority)
   ```
 
   <details>
@@ -3753,7 +3753,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
+- [`os.SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190)
 
   Sets the priority (not nice level) and scheduling policy for a thread.
 
@@ -3763,7 +3763,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_SetLinuxThreadPriorityAndPolicy`](../../docs/core_catalog/bindings/os.lm2#L7190):**
 
   ```lm2
-  os\sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
+  os.sdl\SetLinuxThreadPriorityAndPolicy(input_threadID input_sdlPriority input_schedPolicy)
   ```
 
   <details>
@@ -3789,14 +3789,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
+- [`os.SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149)
 
   Set a callback for every Windows message, run before TranslateMessage().
 
   **Call shape [`SDL_SetWindowsMessageHook`](../../docs/core_catalog/bindings/os.lm2#L7149):**
 
   ```lm2
-  os\sdl\SetWindowsMessageHook(input_callback input_userdata)
+  os.sdl\SetWindowsMessageHook(input_callback input_userdata)
   ```
 
   <details>
@@ -3824,14 +3824,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
+- [`os.SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161)
 
   Set a callback for every X11 event.
 
   **Call shape [`SDL_SetX11EventHook`](../../docs/core_catalog/bindings/os.lm2#L7161):**
 
   ```lm2
-  os\sdl\SetX11EventHook(input_callback input_userdata)
+  os.sdl\SetX11EventHook(input_callback input_userdata)
   ```
 
   <details>
@@ -3856,7 +3856,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`os\SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
+- [`os.SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507)
 
   Use this function to set the animation callback on Apple iOS.
 
@@ -3866,7 +3866,7 @@ Methods transform values, addresses and memory ranges used by system services.
   **Call shape [`SDL_SetiOSAnimationCallback`](../../docs/core_catalog/bindings/os.lm2#L7507):**
 
   ```lm2
-  os\sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
+  os.sdl\SetiOSAnimationCallback(input_window input_interval input_callback input_callbackParam)
   ```
 
   <details>
@@ -3912,14 +3912,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
+- [`os.SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517)
 
   Use this function to enable or disable the SDL event pump on Apple iOS.
 
   **Call shape [`SDL_SetiOSEventPump`](../../docs/core_catalog/bindings/os.lm2#L7517):**
 
   ```lm2
-  os\sdl\SetiOSEventPump(input_enabled)
+  os.sdl\SetiOSEventPump(input_enabled)
   ```
 
   <details>
@@ -3945,14 +3945,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: How event loops keep programs responsive while operations wait](../read.html?doc=html/reading/events-async.en.md&lang=en)
 
-- [`os\version`](../../docs/core_catalog/bindings/os.lm2#L1522)
+- [`os.version`](../../docs/core_catalog/bindings/os.lm2#L1522)
 
   Return APR's version information information in a numeric form.
 
   **Call shape [`apr_version`](../../docs/core_catalog/bindings/os.lm2#L1522):**
 
   ```lm2
-  os\apr\version(input_pvsn)
+  os.apr\version(input_pvsn)
   ```
 
   **C implementation:** [version.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fversion.c&lang=en#line-20)
@@ -3965,14 +3965,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
+- [`os.apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967)
 
   Return APR-util's version information information in a numeric form.
 
   **Call shape [`apu_version`](../../docs/core_catalog/bindings/os.lm2#L1967):**
 
   ```lm2
-  os\apr_util\apu_version(input_pvsn)
+  os.apr_util\apu_version(input_pvsn)
   ```
 
   **C implementation:** [apu_version.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-22)
@@ -3985,14 +3985,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
+- [`os.is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_is_power_of_two`](../../docs/core_catalog/bindings/os.lm2#L2169):**
 
   ```lm2
-  os\gb\is_power_of_two(input_x)
+  os.gb\is_power_of_two(input_x)
   ```
 
   <details>
@@ -4018,7 +4018,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
 `flags` is an SDL_INIT_* bitmask; the selected subsystems are initialized or shut down.
 
-- [`os\InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
+- [`os.InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949)
 
   Compatibility function to initialize the SDL library.
 
@@ -4028,7 +4028,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_InitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6949):**
 
   ```lm2
-  os\sdl\InitSubSystem(input_flags)
+  os.sdl\InitSubSystem(input_flags)
   ```
 
   <a id="worked-capi_409294002a7c55de"></a>
@@ -4038,7 +4038,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\InitSubSystem(flags)
+  flag :native_bool os.sdl\InitSubSystem(flags)
   if: flag
       matches += 1
   ```
@@ -4070,14 +4070,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
+- [`os.QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958)
 
   Shut down specific SDL subsystems.
 
   **Call shape [`SDL_QuitSubSystem`](../../docs/core_catalog/bindings/os.lm2#L6958):**
 
   ```lm2
-  os\sdl\QuitSubSystem(input_flags)
+  os.sdl\QuitSubSystem(input_flags)
   ```
 
   <details>
@@ -4111,14 +4111,14 @@ Entry points and notifications connect application startup, event handling and s
 
 There are no arguments; each function notifies SDL of the application-lifecycle event named by that function.
 
-- [`os\OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
+- [`os.OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851)
 
   Let iOS apps with external event handling report onApplicationDidChangeStatusBarOrientation.
 
   **Call shape [`SDL_OnApplicationDidChangeStatusBarOrientation`](../../docs/core_catalog/bindings/os.lm2#L7851):**
 
   ```lm2
-  os\sdl\OnApplicationDidChangeStatusBarOrientation()
+  os.sdl\OnApplicationDidChangeStatusBarOrientation()
   ```
 
   <details>
@@ -4147,14 +4147,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
+- [`os.OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857)
 
   Let iOS apps with external event handling report onApplicationDidEnterBackground.
 
   **Call shape [`SDL_OnApplicationDidEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7857):**
 
   ```lm2
-  os\sdl\OnApplicationDidEnterBackground()
+  os.sdl\OnApplicationDidEnterBackground()
   ```
 
   <details>
@@ -4183,14 +4183,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
+- [`os.OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863)
 
   Let iOS apps with external event handling report onApplicationDidBecomeActive.
 
   **Call shape [`SDL_OnApplicationDidEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7863):**
 
   ```lm2
-  os\sdl\OnApplicationDidEnterForeground()
+  os.sdl\OnApplicationDidEnterForeground()
   ```
 
   <details>
@@ -4219,14 +4219,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
+- [`os.OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869)
 
   Let iOS apps with external event handling report onApplicationDidReceiveMemoryWarning.
 
   **Call shape [`SDL_OnApplicationDidReceiveMemoryWarning`](../../docs/core_catalog/bindings/os.lm2#L7869):**
 
   ```lm2
-  os\sdl\OnApplicationDidReceiveMemoryWarning()
+  os.sdl\OnApplicationDidReceiveMemoryWarning()
   ```
 
   <details>
@@ -4255,14 +4255,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
+- [`os.OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875)
 
   Let iOS apps with external event handling report onApplicationWillResignActive.
 
   **Call shape [`SDL_OnApplicationWillEnterBackground`](../../docs/core_catalog/bindings/os.lm2#L7875):**
 
   ```lm2
-  os\sdl\OnApplicationWillEnterBackground()
+  os.sdl\OnApplicationWillEnterBackground()
   ```
 
   <details>
@@ -4291,14 +4291,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
+- [`os.OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881)
 
   Let iOS apps with external event handling report onApplicationWillEnterForeground.
 
   **Call shape [`SDL_OnApplicationWillEnterForeground`](../../docs/core_catalog/bindings/os.lm2#L7881):**
 
   ```lm2
-  os\sdl\OnApplicationWillEnterForeground()
+  os.sdl\OnApplicationWillEnterForeground()
   ```
 
   <details>
@@ -4327,14 +4327,14 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
+- [`os.OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887)
 
   Let iOS apps with external event handling report onApplicationWillTerminate.
 
   **Call shape [`SDL_OnApplicationWillTerminate`](../../docs/core_catalog/bindings/os.lm2#L7887):**
 
   ```lm2
-  os\sdl\OnApplicationWillTerminate()
+  os.sdl\OnApplicationWillTerminate()
   ```
 
   <a id="worked-capi_a167feae4a3dd4e2"></a>
@@ -4344,7 +4344,7 @@ There are no arguments; each function notifies SDL of the application-lifecycle 
 
   ```lm2
   if: releasePending
-      os\sdl\OnApplicationWillTerminate()
+      os.sdl\OnApplicationWillTerminate()
       releasePending := 0
   ```
 
@@ -4384,14 +4384,14 @@ Supporting functions compare and convert textual values.
 
 There are no arguments; the result is the APR or APR-util version string.
 
-- [`os\version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
+- [`os.version_string`](../../docs/core_catalog/bindings/os.lm2#L1419)
 
   Return APR's version information as a string.
 
   **Call shape [`apr_version_string`](../../docs/core_catalog/bindings/os.lm2#L1419):**
 
   ```lm2
-  os\apr\version_string()
+  os.apr\version_string()
   ```
 
   <a id="worked-capi_593dc0c95709b738"></a>
@@ -4400,7 +4400,7 @@ There are no arguments; the result is the APR or APR-util version string.
   Save the address returned by `version_string` and check it before accessing the data.
 
   ```lm2
-  const: address :@char os\apr\version_string()
+  const: address :@char os.apr\version_string()
   hasAddress :int (address != 0)
   ```
 
@@ -4416,14 +4416,14 @@ There are no arguments; the result is the APR or APR-util version string.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
+- [`os.apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943)
 
   Return APU's version information as a string.
 
   **Call shape [`apu_version_string`](../../docs/core_catalog/bindings/os.lm2#L1943):**
 
   ```lm2
-  os\apr_util\apu_version_string()
+  os.apr_util\apu_version_string()
   ```
 
   **C implementation:** [apu_version.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fmisc%2Fapu_version.c&lang=en#line-34)
@@ -4447,7 +4447,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 | `ostime`, `aprtime`, `cont` | APR native-time get/put converts between native and APR time; cont owns a created representation. |
 | `ms` | Gb_sleep_ms takes a delay in milliseconds; yield and utc_time_now take no arguments. |
 
-- [`os\SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
+- [`os.SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283)
 
   Set a hint with a specific priority.
 
@@ -4457,7 +4457,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
   **Call shape [`SDL_SetHintWithPriority`](../../docs/core_catalog/bindings/os.lm2#L7283):**
 
   ```lm2
-  os\sdl\SetHintWithPriority(input_name input_value input_priority)
+  os.sdl\SetHintWithPriority(input_name input_value input_priority)
   ```
 
   <a id="worked-capi_c56436fd822f9f31"></a>
@@ -4467,7 +4467,7 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\SetHintWithPriority(name givenValue priority)
+  flag :native_bool os.sdl\SetHintWithPriority(name givenValue priority)
   if: flag
       matches += 1
   ```
@@ -4501,14 +4501,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
+- [`os.os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159)
 
   Get the exploded time in the platforms native format.
 
   **Call shape [`apr_os_exp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1159):**
 
   ```lm2
-  os\apr\os_exp_time_get(input_ostime input_aprtime)
+  os.apr\os_exp_time_get(input_ostime input_aprtime)
   ```
 
   **C implementation — source variants:** [unix/time.c:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-184) · [win32/time.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-274)
@@ -4521,14 +4521,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
+- [`os.os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971)
 
   Put the exploded time in the APR format.
 
   **Call shape [`apr_os_exp_time_put`](../../docs/core_catalog/bindings/os.lm2#L971):**
 
   ```lm2
-  os\apr\os_exp_time_put(input_aprtime input_ostime input_cont)
+  os.apr\os_exp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   **C implementation — source variants:** [unix/time.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-214) · [win32/time.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-298)
@@ -4541,14 +4541,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
+- [`os.os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172)
 
   Get the imploded time in the platforms native format.
 
   **Call shape [`apr_os_imp_time_get`](../../docs/core_catalog/bindings/os.lm2#L1172):**
 
   ```lm2
-  os\apr\os_imp_time_get(input_ostime input_aprtime)
+  os.apr\os_imp_time_get(input_ostime input_aprtime)
   ```
 
   **C implementation — source variants:** [unix/time.c:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-176) · [win32/time.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-266)
@@ -4561,14 +4561,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
+- [`os.os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986)
 
   Put the imploded time in the APR format.
 
   **Call shape [`apr_os_imp_time_put`](../../docs/core_catalog/bindings/os.lm2#L986):**
 
   ```lm2
-  os\apr\os_imp_time_put(input_aprtime input_ostime input_cont)
+  os.apr\os_imp_time_put(input_aprtime input_ostime input_cont)
   ```
 
   **C implementation — source variants:** [unix/time.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Funix%2Ftime.c&lang=en#line-206) · [win32/time.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftime%2Fwin32%2Ftime.c&lang=en#line-288)
@@ -4581,12 +4581,12 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
+- [`os.sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774)
 
   **Call shape [`gb_sleep_ms`](../../docs/core_catalog/bindings/os.lm2#L2774):**
 
   ```lm2
-  os\gb\sleep_ms(input_ms)
+  os.gb\sleep_ms(input_ms)
   ```
 
   **Implementation in header — source variants:** [gb.h:8745](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8745) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770) · [gb.h:8795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8795) · [LMX adapter: os.lm2:2770](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2770)
@@ -4599,12 +4599,12 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
+- [`os.utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614)
 
   **Call shape [`gb_utc_time_now`](../../docs/core_catalog/bindings/os.lm2#L2614):**
 
   ```lm2
-  os\gb\utc_time_now()
+  os.gb\utc_time_now()
   ```
 
   **Implementation in header — source variants:** [gb.h:8734](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8734) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603) · [gb.h:8778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8778) · [LMX adapter: os.lm2:2603](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2603)
@@ -4617,12 +4617,12 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
+- [`os.yield`](../../docs/core_catalog/bindings/os.lm2#L2636)
 
   **Call shape [`gb_yield`](../../docs/core_catalog/bindings/os.lm2#L2636):**
 
   ```lm2
-  os\gb\yield()
+  os.gb\yield()
   ```
 
   **Implementation in header:** [gb.h:8976](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8976) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -4635,14 +4635,14 @@ These functions handle time and waiting; units and clock kinds are defined by ea
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
+- [`os.yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642)
 
   Fences
 
   **Call shape [`gb_yield_thread`](../../docs/core_catalog/bindings/os.lm2#L2642):**
 
   ```lm2
-  os\gb\yield_thread()
+  os.gb\yield_thread()
   ```
 
   **Implementation in header:** [gb.h:4539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4539) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -4666,7 +4666,7 @@ Register a handler for an event or parameter change and remove the registration 
 | `fmt`, `varargs`, `ap`, `statcode`, `buf`, `bufsize` | SetError formats error text; apr_strerror converts statcode to a string with explicit byte capacity. |
 | `szName`, `szHookName`, `pfn`, `nOrder`, `aszPre`, `aszSucc`, `aHooks` | APR hooks are registered by name with a function, order and before/after dependencies; aHooks selects the collection to sort. |
 
-- [`os\AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
+- [`os.AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220)
 
   Add a function to watch a particular hint.
 
@@ -4676,7 +4676,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_AddHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7220):**
 
   ```lm2
-  os\sdl\AddHintCallback(input_name input_callback input_userdata)
+  os.sdl\AddHintCallback(input_name input_callback input_userdata)
   ```
 
   <details>
@@ -4703,7 +4703,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
+- [`os.GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003)
 
   Get the value of a hint.
 
@@ -4712,7 +4712,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_GetHint`](../../docs/core_catalog/bindings/os.lm2#L7003):**
 
   ```lm2
-  os\sdl\GetHint(input_name)
+  os.sdl\GetHint(input_name)
   ```
 
   <details>
@@ -4737,7 +4737,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
+- [`os.GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330)
 
   Get the boolean value of a hint variable.
 
@@ -4747,7 +4747,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_GetHintBoolean`](../../docs/core_catalog/bindings/os.lm2#L7330):**
 
   ```lm2
-  os\sdl\GetHintBoolean(input_name input_default_value)
+  os.sdl\GetHintBoolean(input_name input_default_value)
   ```
 
   <a id="worked-capi_a023738841552e12"></a>
@@ -4757,7 +4757,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\GetHintBoolean(name default_value)
+  flag :native_bool os.sdl\GetHintBoolean(name default_value)
   if: flag
       matches += 1
   ```
@@ -4786,14 +4786,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
+- [`os.RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233)
 
   Remove a function watching a particular hint.
 
   **Call shape [`SDL_RemoveHintCallback`](../../docs/core_catalog/bindings/os.lm2#L7233):**
 
   ```lm2
-  os\sdl\RemoveHintCallback(input_name input_callback input_userdata)
+  os.sdl\RemoveHintCallback(input_name input_callback input_userdata)
   ```
 
   <details>
@@ -4817,7 +4817,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
+- [`os.ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039)
 
   Reset a hint to the default value.
 
@@ -4827,7 +4827,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_ResetHint`](../../docs/core_catalog/bindings/os.lm2#L7039):**
 
   ```lm2
-  os\sdl\ResetHint(input_name)
+  os.sdl\ResetHint(input_name)
   ```
 
   <details>
@@ -4856,14 +4856,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
+- [`os.ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899)
 
   Reset all hints to the default values.
 
   **Call shape [`SDL_ResetHints`](../../docs/core_catalog/bindings/os.lm2#L7899):**
 
   ```lm2
-  os\sdl\ResetHints()
+  os.sdl\ResetHints()
   ```
 
   <details>
@@ -4891,7 +4891,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
+- [`os.SetError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_4eb1dada236a9155)
 
   Set the SDL error message for the current thread.
 
@@ -4936,7 +4936,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
+- [`os.SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475)
 
   Set the SDL error message for the current thread.
 
@@ -4945,7 +4945,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_SetErrorV`](../../docs/core_catalog/bindings/os.lm2#L7475):**
 
   ```lm2
-  os\sdl\SetErrorV(input_fmt input_ap)
+  os.sdl\SetErrorV(input_fmt input_ap)
   ```
 
   <details>
@@ -4973,7 +4973,7 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
+- [`os.SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057)
 
   Set a hint with normal priority.
 
@@ -4983,7 +4983,7 @@ Register a handler for an event or parameter change and remove the registration 
   **Call shape [`SDL_SetHint`](../../docs/core_catalog/bindings/os.lm2#L7057):**
 
   ```lm2
-  os\sdl\SetHint(input_name input_value)
+  os.sdl\SetHint(input_name input_value)
   ```
 
   <details>
@@ -5013,14 +5013,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
+- [`os.hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884)
 
   Print all of the information about the current hook. This is used for debugging purposes.
 
   **Call shape [`apr_hook_debug_show`](../../docs/core_catalog/bindings/os.lm2#L1884):**
 
   ```lm2
-  os\apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
+  os.apr_util\hook_debug_show(input_szName input_aszPre input_aszSucc)
   ```
 
   **C implementation:** [apr_hooks.c:286](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-286)
@@ -5033,14 +5033,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
+- [`os.hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951)
 
   Remove all currently registered functions.
 
   **Call shape [`apr_hook_deregister_all`](../../docs/core_catalog/bindings/os.lm2#L1951):**
 
   ```lm2
-  os\apr_util\hook_deregister_all()
+  os.apr_util\hook_deregister_all()
   ```
 
   **C implementation:** [apr_hooks.c:266](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-266)
@@ -5053,14 +5053,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
+- [`os.hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957)
 
   Sort all of the registered functions for a given hook.
 
   **Call shape [`apr_hook_sort_all`](../../docs/core_catalog/bindings/os.lm2#L1957):**
 
   ```lm2
-  os\apr_util\hook_sort_all()
+  os.apr_util\hook_sort_all()
   ```
 
   **C implementation:** [apr_hooks.c:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-244)
@@ -5073,14 +5073,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
+- [`os.hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907)
 
   Register a hook function to be sorted.
 
   **Call shape [`apr_hook_sort_register`](../../docs/core_catalog/bindings/os.lm2#L1907):**
 
   ```lm2
-  os\apr_util\hook_sort_register(input_szHookName input_aHooks)
+  os.apr_util\hook_sort_register(input_szHookName input_aHooks)
   ```
 
   **C implementation:** [apr_hooks.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-229)
@@ -5093,14 +5093,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
+- [`os.optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871)
 
   Function to implement the APR_OPTIONAL_HOOK Macro
 
   **Call shape [`apr_optional_hook_add`](../../docs/core_catalog/bindings/os.lm2#L1871):**
 
   ```lm2
-  os\apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
+  os.apr_util\optional_hook_add(input_szName input_pfn input_aszPre input_aszSucc input_nOrder)
   ```
 
   <details>
@@ -5120,14 +5120,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
+- [`os.optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820)
 
   **Result:** the hook structure for a given hook
 
   **Call shape [`apr_optional_hook_get`](../../docs/core_catalog/bindings/os.lm2#L1820):**
 
   ```lm2
-  os\apr_util\optional_hook_get(input_szName)
+  os.apr_util\optional_hook_get(input_szName)
   ```
 
   **C implementation:** [apr_hooks.c:324](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-324)
@@ -5140,14 +5140,14 @@ Register a handler for an event or parameter change and remove the registration 
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
+- [`os.strerror`](../../docs/core_catalog/bindings/os.lm2#L441)
 
   Return a human readable string describing the specified error.
 
   **Call shape [`apr_strerror`](../../docs/core_catalog/bindings/os.lm2#L441):**
 
   ```lm2
-  os\apr\strerror(input_statcode input_buf input_bufsize)
+  os.apr\strerror(input_statcode input_buf input_bufsize)
   ```
 
   **C implementation:** [errorcodes.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Ferrorcodes.c&lang=en#line-416)
@@ -5171,7 +5171,7 @@ Named parameters store environment values, settings and application properties.
 
 `appname`, `appversion`, `appidentifier` supply basic application metadata. For an individual property, `name` selects the key and `value` supplies its value; the getter returns the stored string.
 
-- [`os\GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
+- [`os.GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996)
 
   Get metadata about your app.
 
@@ -5181,7 +5181,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_GetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L6996):**
 
   ```lm2
-  os\sdl\GetAppMetadataProperty(input_name)
+  os.sdl\GetAppMetadataProperty(input_name)
   ```
 
   <details>
@@ -5213,7 +5213,7 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
+- [`os.SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984)
 
   Specify basic metadata about your app.
 
@@ -5223,7 +5223,7 @@ Named parameters store environment values, settings and application properties.
   **Call shape [`SDL_SetAppMetadata`](../../docs/core_catalog/bindings/os.lm2#L6984):**
 
   ```lm2
-  os\sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
+  os.sdl\SetAppMetadata(input_appname input_appversion input_appidentifier)
   ```
 
   <a id="worked-capi_00cb291fde5be83f"></a>
@@ -5233,7 +5233,7 @@ Named parameters store environment values, settings and application properties.
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\SetAppMetadata(appname appversion appidentifier)
+  flag :native_bool os.sdl\SetAppMetadata(appname appversion appidentifier)
   if: flag
       matches += 1
   ```
@@ -5281,12 +5281,12 @@ Named parameters store environment values, settings and application properties.
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
+- [`os.SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049)
 
   **Call shape [`SDL_SetAppMetadataProperty`](../../docs/core_catalog/bindings/os.lm2#L7049):**
 
   ```lm2
-  os\sdl\SetAppMetadataProperty(input_name input_value)
+  os.sdl\SetAppMetadataProperty(input_name input_value)
   ```
 
   **C implementation:** [SDL.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Fsrc%2FSDL.c&lang=en#line-149)
@@ -5308,7 +5308,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `flags`, `argc`, `argv`, `env` | SDL flags selects subsystems; APR app init takes argv/environment and updates parameters for platform startup. |
 | `a`, `core`, `thread` | GB affinity a holds CPU topology; core/thread selects an available hardware thread for affinity. |
 
-- [`os\Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
+- [`os.Init`](../../docs/core_catalog/bindings/os.lm2#L6942)
 
   Initialize the SDL library.
 
@@ -5318,7 +5318,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_Init`](../../docs/core_catalog/bindings/os.lm2#L6942):**
 
   ```lm2
-  os\sdl\Init(input_flags)
+  os.sdl\Init(input_flags)
   ```
 
   <a id="worked-capi_2aa61475695e0c60"></a>
@@ -5328,7 +5328,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   ```lm2
   matches :int 0
-  flag :native_bool os\sdl\Init(flags)
+  flag :native_bool os.sdl\Init(flags)
   if: flag
       matches += 1
   ```
@@ -5400,14 +5400,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
+- [`os.Quit`](../../docs/core_catalog/bindings/os.lm2#L7893)
 
   Clean up all initialized subsystems.
 
   **Call shape [`SDL_Quit`](../../docs/core_catalog/bindings/os.lm2#L7893):**
 
   ```lm2
-  os\sdl\Quit()
+  os.sdl\Quit()
   ```
 
   <details>
@@ -5440,7 +5440,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
+- [`os.WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931)
 
   Get a mask of the specified subsystems which are currently initialized.
 
@@ -5450,7 +5450,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`SDL_WasInit`](../../docs/core_catalog/bindings/os.lm2#L6931):**
 
   ```lm2
-  os\sdl\WasInit(input_flags)
+  os.sdl\WasInit(input_flags)
   ```
 
   <details>
@@ -5475,14 +5475,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
+- [`os.app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035)
 
   Set up an application with normalized argc, argv (and optionally env) in order to deal with platform-specific oddities, such as Win32 services, code pages and signals. This must be the first function called for any APR program. See apr_initialize() if this is a library consumer of apr. Otherwise, this call is identical to apr_initialize(), and must be closed with a call to apr_terminate() at the end of program execution.
 
   **Call shape [`apr_app_initialize`](../../docs/core_catalog/bindings/os.lm2#L1035):**
 
   ```lm2
-  os\apr\app_initialize(input_argc input_argv input_env)
+  os.apr\app_initialize(input_argc input_argv input_env)
   ```
 
   Source: [apr_general.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-186) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024) · [apr_general.h:198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Finclude%2Fapr_general.h&lang=en#line-198) · [LMX adapter: os.lm2:1024](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-1024)
@@ -5493,14 +5493,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
+- [`os.initialize`](../../docs/core_catalog/bindings/os.lm2#L1410)
 
   Setup any APR internal data structures. This MUST be the first function called for any APR library. It is safe to call apr_initialize several times as long as apr_terminate() is called the same number of times. See apr_app_initialize() if this is an application, rather than a library consumer of apr.
 
   **Call shape [`apr_initialize`](../../docs/core_catalog/bindings/os.lm2#L1410):**
 
   ```lm2
-  os\apr\initialize()
+  os.apr\initialize()
   ```
 
   **C implementation — source variants:** [netware/start.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-135) · [unix/start.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-41) · [win32/start.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-170)
@@ -5527,20 +5527,20 @@ Creation and initialization prepare working state; reset returns it to the start
   MoreSystemsAprHashPool:
       return: int
       run:
-          Standard\assert(os\apr\initialize() = AprNative\APR_SUCCESS())
-          pool :@os\memory\apr\apr_pool_t 0
-          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
-          settings :@seq\apr\apr_hash_t seq\apr\hash_make(pool)
+          Standard\assert(os.apr\initialize() = AprNative\APR_SUCCESS())
+          pool :@os.memory\apr\apr_pool_t 0
+          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprNative\APR_SUCCESS())
+          settings :@seq.apr\apr_hash_t seq.apr\hash_make(pool)
           Standard\assert(settings != 0)
-          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
-          seq\apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
-          Standard\assert(seq\apr\hash_count(settings) = 2)
-          port :@char seq\apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
+          seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() "localhost")
+          seq.apr\hash_set(settings "port" AprNative\APR_HASH_KEY_STRING() "8080")
+          Standard\assert(seq.apr\hash_count(settings) = 2)
+          port :@char seq.apr\hash_get(settings "port" AprNative\APR_HASH_KEY_STRING())
           Standard\assert(port != 0 && Standard\strcmp(port "8080") = 0)
-          seq\apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
-          Standard\assert(seq\apr\hash_count(settings) = 1 && seq\apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
-          os\memory\apr\pool_destroy(pool)
-          os\apr\terminate()
+          seq.apr\hash_set(settings "host" AprNative\APR_HASH_KEY_STRING() 0)
+          Standard\assert(seq.apr\hash_count(settings) = 1 && seq.apr\hash_get(settings "host" AprNative\APR_HASH_KEY_STRING()) = 0)
+          os.memory\apr\pool_destroy(pool)
+          os.apr\terminate()
           Standard\puts("APR settings: port=8080; host removed")
           return: 0
   ```
@@ -5549,14 +5549,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apr_hash_pool.lm3&lang=en&ref=main#line-1)
 
-- [`os\terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
+- [`os.terminate`](../../docs/core_catalog/bindings/os.lm2#L1430)
 
   Tear down any APR internal data structures which aren't torn down automatically. apr_terminate must be called once for every call to apr_initialize() or apr_app_initialize(). An APR program must call this function at termination once it has stopped using APR services. The APR developers suggest using atexit(apr_terminate) to ensure this is called. When using APR from a language other than C that has problems with the calling convention, use apr_terminate2() instead.
 
   **Call shape [`apr_terminate`](../../docs/core_catalog/bindings/os.lm2#L1430):**
 
   ```lm2
-  os\apr\terminate()
+  os.apr\terminate()
   ```
 
   <details>
@@ -5576,14 +5576,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
+- [`os.terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439)
 
   Tear down any APR internal data structures which aren't torn down automatically, same as apr_terminate() An APR program must call either the apr_terminate() or apr_terminate2 function once it it has finished using APR services. The APR developers suggest using `atexit`(apr_terminate) to ensure this is done. apr_terminate2 exists to allow non-c language apps to tear down apr, while apr_terminate() is recommended from c language applications.
 
   **Call shape [`apr_terminate2`](../../docs/core_catalog/bindings/os.lm2#L1439):**
 
   ```lm2
-  os\apr\terminate2()
+  os.apr\terminate2()
   ```
 
   **C implementation — source variants:** [netware/start.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fstart.c&lang=en#line-200) · [unix/start.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fstart.c&lang=en#line-86) · [win32/start.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fstart.c&lang=en#line-229)
@@ -5596,14 +5596,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
+- [`os.affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658)
 
   IMPORTANT TODO(bill): This gbAffinity stuff for linux needs be improved a lot! NOTE(zangent): I have to read /proc/cpuinfo to get the number of threads per core.
 
   **Call shape [`gb_affinity_init`](../../docs/core_catalog/bindings/os.lm2#L2658):**
 
   ```lm2
-  os\gb\affinity_init(input_a)
+  os.gb\affinity_init(input_a)
   ```
 
   **Implementation in header — source variants:** [gb.h:4951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4951) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5027](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5027) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647) · [gb.h:5085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5085) · [LMX adapter: os.lm2:2647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2647)
@@ -5616,12 +5616,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
+- [`os.affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393)
 
   **Call shape [`gb_affinity_set`](../../docs/core_catalog/bindings/os.lm2#L2393):**
 
   ```lm2
-  os\gb\affinity_set(input_a input_core input_thread)
+  os.gb\affinity_set(input_a input_core input_thread)
   ```
 
   **Implementation in header — source variants:** [gb.h:5005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5005) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5059) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385) · [gb.h:5155](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5155) · [LMX adapter: os.lm2:2385](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2385)
@@ -5634,12 +5634,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
+- [`os.affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380)
 
   **Call shape [`gb_affinity_thread_count_for_core`](../../docs/core_catalog/bindings/os.lm2#L2380):**
 
   ```lm2
-  os\gb\affinity_thread_count_for_core(input_a input_core)
+  os.gb\affinity_thread_count_for_core(input_a input_core)
   ```
 
   **Implementation in header — source variants:** [gb.h:5021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5021) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5075](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5075) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373) · [gb.h:5159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5159) · [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2373)
@@ -5658,14 +5658,14 @@ LDAP provides access to a directory such as an organisation’s address book. Pr
 
 You can now read or change connection options. The `option` number determines the value type. When writing, `invalue` points to the new value. When reading, `outvalue` points to its destination. Details returned through `result_err` remain valid for the lifetime of `pool`.
 
-- [`os\apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
+- [`os.apr_util\ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67)
 
   Reads an LDAP session option into caller-provided storage.
 
   **Call shape [`ldap_get_option`](../../docs/core_catalog/bindings/typed/os.lm2#L67):**
 
   ```lm2
-  os\apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
+  os.apr_util\ldap_get_option(input_pool input_ldap input_option input_outvalue input_result_err)
   ```
 
   <a id="worked-capi_4aaa1548f62a4f22"></a>
@@ -5675,9 +5675,9 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   version :int 0
-  detail :@os\apr_util\apr_ldap_err_t
+  detail :@os.apr_util\apr_ldap_err_t
   int:
-      status := os\apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
+      status := os.apr_util\ldap_get_option(pool ldap 0x0011, @version, @detail)
       usesV3 := status = 0 && version = 3
   ```
 
@@ -5691,14 +5691,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
+- [`os.apr_util\ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102)
 
   Reports the LDAP toolkit in the reason field of the returned record.
 
   **Call shape [`ldap_info`](../../docs/core_catalog/bindings/typed/os.lm2#L102):**
 
   ```lm2
-  os\apr_util\ldap_info(input_pool input_result_err)
+  os.apr_util\ldap_info(input_pool input_result_err)
   ```
 
   <a id="worked-capi_4b413b6d75915493"></a>
@@ -5707,8 +5707,8 @@ You can now read or change connection options. The `option` number determines th
   Find the LDAP toolkit used by this build. Supply an active APR memory pool and storage for the returned pointer.
 
   ```lm2
-  info :@os\apr_util\apr_ldap_err_t
-  int: status := os\apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
+  info :@os.apr_util\apr_ldap_err_t
+  int: status := os.apr_util\ldap_info(pool, @info), ready := status = 0 && info != 0
   ```
 
   On success the reason field names the toolkit. Read it before clearing the pool.
@@ -5721,14 +5721,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
+- [`os.apr_util\ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55)
 
   Initializes an LDAP connection handle for the given host, port and security mode.
 
   **Call shape [`ldap_init`](../../docs/core_catalog/bindings/typed/os.lm2#L55):**
 
   ```lm2
-  os\apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
+  os.apr_util\ldap_init(input_pool input_ldap input_hostname input_portno input_secure input_result_err)
   ```
 
   <a id="worked-capi_48c47bb17372a2ab"></a>
@@ -5737,9 +5737,9 @@ You can now read or change connection options. The `option` number determines th
   Prepare a connection to the server named by the C string host. For LDAP over TLS select port 636 and mode APR_LDAP_SSL, code 1.
 
   ```lm2
-  connection :@os\apr_util\LDAP
-  detail :@os\apr_util\apr_ldap_err_t
-  status :int os\apr_util\ldap_init(pool, @connection, host 636 1, @detail)
+  connection :@os.apr_util\LDAP
+  detail :@os.apr_util\apr_ldap_err_t
+  status :int os.apr_util\ldap_init(pool, @connection, host 636 1, @detail)
   ```
 
   Status 0 means the handle is ready. Authentication with the directory is a separate step.
@@ -5752,14 +5752,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
+- [`os.apr_util\ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75)
 
   Initializes the lock that protects the table of credentials for following LDAP referrals.
 
   **Call shape [`ldap_rebind_init`](../../docs/core_catalog/bindings/typed/os.lm2#L75):**
 
   ```lm2
-  os\apr_util\ldap_rebind_init(input_pool)
+  os.apr_util\ldap_rebind_init(input_pool)
   ```
 
   <a id="worked-capi_4d00e96a31030c5e"></a>
@@ -5768,7 +5768,7 @@ You can now read or change connection options. The `option` number determines th
   A directory may refer a client to a different server. Prepare the reauthentication table before starting worker threads.
 
   ```lm2
-  os\apr_util\apr_status_t: status := os\apr_util\ldap_rebind_init(servicePool)
+  os.apr_util\apr_status_t: status := os.apr_util\ldap_rebind_init(servicePool)
   ready :int (status = 0)
   ```
 
@@ -5782,14 +5782,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
+- [`os.apr_util\ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114)
 
   Sets the selected LDAP session option.
 
   **Call shape [`ldap_set_option`](../../docs/core_catalog/bindings/typed/os.lm2#L114):**
 
   ```lm2
-  os\apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
+  os.apr_util\ldap_set_option(input_pool input_ldap input_option input_invalue input_result_err)
   ```
 
   <a id="worked-capi_2d6016c025484b8a"></a>
@@ -5799,8 +5799,8 @@ You can now read or change connection options. The `option` number determines th
 
   ```lm2
   version :int 3
-  detail :@os\apr_util\apr_ldap_err_t
-  status :int os\apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
+  detail :@os.apr_util\apr_ldap_err_t
+  status :int os.apr_util\ldap_set_option(pool ldap 0x0011, @version, @detail)
   ```
 
   Status 0 means the session accepted the selected version. On failure check the reason reported through detail.
@@ -5813,14 +5813,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
+- [`os.apr_util\ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82)
 
   Releases resources allocated by the secure LDAP initializer.
 
   **Call shape [`ldap_ssl_deinit`](../../docs/core_catalog/bindings/typed/os.lm2#L82):**
 
   ```lm2
-  os\apr_util\ldap_ssl_deinit()
+  os.apr_util\ldap_ssl_deinit()
   ```
 
   <a id="worked-capi_91fcfa5753909a00"></a>
@@ -5829,7 +5829,7 @@ You can now read or change connection options. The `option` number determines th
   Close all LDAP connections before restarting the service, then finish using its TLS subsystem.
 
   ```lm2
-  int: status := os\apr_util\ldap_ssl_deinit(), finished := status = 0
+  int: status := os.apr_util\ldap_ssl_deinit(), finished := status = 0
   ```
 
   On success finished is 1. Platforms that need no separate cleanup also return status 0.
@@ -5842,14 +5842,14 @@ You can now read or change connection options. The `option` number determines th
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
+- [`os.apr_util\ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93)
 
   Initializes secure LDAP connections using the specified certificate settings.
 
   **Call shape [`ldap_ssl_init`](../../docs/core_catalog/bindings/typed/os.lm2#L93):**
 
   ```lm2
-  os\apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
+  os.apr_util\ldap_ssl_init(input_pool input_cert_auth_file input_cert_file_type input_result_err)
   ```
 
   <a id="worked-capi_7a3cacdf1c29c9b0"></a>
@@ -5858,8 +5858,8 @@ You can now read or change connection options. The `option` number determines th
   Initialize LDAP support for TLS without supplying a certificate file at this stage. File type 0 leaves the format unspecified.
 
   ```lm2
-  detail :@os\apr_util\apr_ldap_err_t
-  int: status := os\apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
+  detail :@os.apr_util\apr_ldap_err_t
+  int: status := os.apr_util\ldap_ssl_init(pool 0 0, @detail), initialized := status = 0
   ```
 
   Status 0 confirms initialization. Server certificate verification also requires trusted certificate authorities.
@@ -5881,14 +5881,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `sl`, `p`, `to` | Sl is the skiplist; init creates it in pool p, and preheight takes integer to. |
 | `XXX1`, `XXX2`, `myfree` | XXX1/XXX2 are APR comparator functions for element order and lookup; myfree is called for a released element. |
 
-- [`os\skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
+- [`os.skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697)
 
   Remove each element from the skip list.
 
   **Call shape [`apr_skiplist_destroy`](../../docs/core_catalog/bindings/os.lm2#L697):**
 
   ```lm2
-  os\apr\skiplist_destroy(input_sl input_myfree)
+  os.apr\skiplist_destroy(input_sl input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:825](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-825)
@@ -5901,14 +5901,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
+- [`os.skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252)
 
   Allocate a new skip list Unlike most APR functions, a pool is optional. If no pool is provided, the C standard library heap functions will be used instead.
 
   **Call shape [`apr_skiplist_init`](../../docs/core_catalog/bindings/os.lm2#L1252):**
 
   ```lm2
-  os\apr\skiplist_init(input_sl input_p)
+  os.apr\skiplist_init(input_sl input_p)
   ```
 
   **C implementation:** [apr_skiplist.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-239)
@@ -5921,14 +5921,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
+- [`os.skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672)
 
   Set the comparison functions to be used for searching the skip list. If existing comparison functions are being replaced, the index will be replaced during this call. That is a potentially expensive operation.
 
   **Call shape [`apr_skiplist_set_compare`](../../docs/core_catalog/bindings/os.lm2#L672):**
 
   ```lm2
-  os\apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
+  os.apr\skiplist_set_compare(input_sl input_XXX1 input_XXX2)
   ```
 
   **C implementation:** [apr_skiplist.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-258)
@@ -5941,14 +5941,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
+- [`os.skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718)
 
   Set a predefined maximum height for the skip list.
 
   **Call shape [`apr_skiplist_set_preheight`](../../docs/core_catalog/bindings/os.lm2#L718):**
 
   ```lm2
-  os\apr\skiplist_set_preheight(input_sl input_to)
+  os.apr\skiplist_set_preheight(input_sl input_to)
   ```
 
   <a id="worked-capi_b22f932a198d4d51"></a>
@@ -5958,7 +5958,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   ```lm2
   if: settingsChanged
-      os\apr\skiplist_set_preheight(sl to)
+      os.apr\skiplist_set_preheight(sl to)
       settingsChanged := 0
   ```
 
@@ -5989,12 +5989,12 @@ Supporting functions compare and convert textual values.
 
 `a` is the gbAffinity whose resources are released by gb_affinity_destroy.
 
-- [`os\affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
+- [`os.affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651)
 
   **Call shape [`gb_affinity_destroy`](../../docs/core_catalog/bindings/os.lm2#L2651):**
 
   ```lm2
-  os\gb\affinity_destroy(input_a)
+  os.gb\affinity_destroy(input_a)
   ```
 
   <a id="worked-capi_2f9649307cb2c4d9"></a>
@@ -6004,7 +6004,7 @@ Supporting functions compare and convert textual values.
 
   ```lm2
   if: releasePending
-      os\gb\affinity_destroy(a)
+      os.gb\affinity_destroy(a)
       releasePending := 0
   ```
 
@@ -6026,12 +6026,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
 `mask` is a 64-bit integer; the result is its number of set bits.
 
-- [`os\count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
+- [`os.count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793)
 
   **Call shape [`gb_count_set_bits`](../../docs/core_catalog/bindings/os.lm2#L2793):**
 
   ```lm2
-  os\gb\count_set_bits(input_mask)
+  os.gb\count_set_bits(input_mask)
   ```
 
   <a id="worked-capi_4d253ce1e719ffe9"></a>
@@ -6041,10 +6041,10 @@ Methods transform values, addresses and memory ranges used by system services.
 
   ```lm2
   ReadCountSetBits:
-      mask :os\gb\u64
-      return: os\gb\isize
+      mask :os.gb\u64
+      return: os.gb\isize
       run:
-          return: os\gb\count_set_bits(mask)
+          return: os.gb\count_set_bits(mask)
   ```
 
   Calling `run` yields a `isize` value that another method of the same input type can receive.
@@ -6065,12 +6065,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
 `s` is a gbScratchMemory; `start` and `size` supply an external memory region and its byte length for the scratch allocator.
 
-- [`os\scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
+- [`os.scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552)
 
   **Call shape [`gb_scratch_memory_init`](../../docs/core_catalog/bindings/os.lm2#L2552):**
 
   ```lm2
-  os\gb\scratch_memory_init(input_s input_start input_size)
+  os.gb\scratch_memory_init(input_s input_start input_size)
   ```
 
   <a id="worked-capi_383a53f98977704b"></a>
@@ -6080,7 +6080,7 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   ```lm2
   if: settingsChanged
-      os\gb\scratch_memory_init(s start size)
+      os.gb\scratch_memory_init(s start size)
       settingsChanged := 0
   ```
 
@@ -6102,12 +6102,12 @@ Queries return properties of the current platform, devices and available instruc
 
 `modes` is an output gbVideoMode array, and `max_mode_count` is its element capacity. Get_fullscreen_modes returns the number of written modes; get_desktop takes no arguments and returns the desktop mode.
 
-- [`os\video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
+- [`os.video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600)
 
   **Call shape [`gb_video_mode_get_desktop`](../../docs/core_catalog/bindings/os.lm2#L2600):**
 
   ```lm2
-  os\gb\video_mode_get_desktop()
+  os.gb\video_mode_get_desktop()
   ```
 
   <a id="worked-capi_8279e7a9a52a15c4"></a>
@@ -6117,9 +6117,9 @@ Queries return properties of the current platform, devices and available instruc
 
   ```lm2
   ReadVideoModeGetDesktop:
-      return: os\gb\gbVideoMode
+      return: os.gb\gbVideoMode
       run:
-          return: os\gb\video_mode_get_desktop()
+          return: os.gb\video_mode_get_desktop()
   ```
 
   Calling `run` yields a `gbVideoMode` value that another method of the same input type can receive.
@@ -6134,12 +6134,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
+- [`os.video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564)
 
   **Call shape [`gb_video_mode_get_fullscreen_modes`](../../docs/core_catalog/bindings/os.lm2#L2564):**
 
   ```lm2
-  os\gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
+  os.gb\video_mode_get_fullscreen_modes(input_modes input_max_mode_count)
   ```
 
   **Implementation in header — source variants:** [gb.h:9947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9947) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557) · [gb.h:10736](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10736) · [LMX adapter: os.lm2:2557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2557)
@@ -6166,7 +6166,7 @@ A category and priority characterize a log entry; an error message describes the
 | `category`, `priority`, `fmt`, `varargs`, `ap` | Log takes a category, level and format string with arguments; SetLogPriority sets a category’s message filter. |
 | `prefix`, `callback`, `userdata` | Prefix supplies a level string; callback/userdata sets or retrieves the log-output function. |
 
-- [`os\Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e)
+- [`os.Log`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_03319629d92a113e)
 
   Log a message with SDL_LOG_CATEGORY_APPLICATION and SDL_LOG_PRIORITY_INFO.
 
@@ -6204,7 +6204,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
+- [`os.LogCritical`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_dbe0efbfd7bde1a3)
 
   Log a message with SDL_LOG_PRIORITY_CRITICAL.
 
@@ -6242,7 +6242,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
+- [`os.LogDebug`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_a7c83708eee6fea1)
 
   Log a message with SDL_LOG_PRIORITY_DEBUG.
 
@@ -6280,7 +6280,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
+- [`os.LogInfo`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_b17672d9fdc60ce9)
 
   Log a message with SDL_LOG_PRIORITY_INFO.
 
@@ -6318,7 +6318,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
+- [`os.LogMessage`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_2a2aaec18f6532e8)
 
   Log a message with the specified category and priority.
 
@@ -6356,14 +6356,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
+- [`os.LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358)
 
   Log a message with the specified category and priority.
 
   **Call shape [`SDL_LogMessageV`](../../docs/core_catalog/bindings/os.lm2#L7358):**
 
   ```lm2
-  os\sdl\LogMessageV(input_category input_priority input_fmt input_ap)
+  os.sdl\LogMessageV(input_category input_priority input_fmt input_ap)
   ```
 
   <details>
@@ -6395,7 +6395,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
+- [`os.LogTrace`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_acd777fbb0962b24)
 
   Log a message with SDL_LOG_PRIORITY_TRACE.
 
@@ -6433,7 +6433,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
+- [`os.LogVerbose`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_93c5a19e10c5e37e)
 
   Log a message with SDL_LOG_PRIORITY_VERBOSE.
 
@@ -6470,7 +6470,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
+- [`os.LogWarn`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_79b174b0ec5c4b5b)
 
   Log a message with SDL_LOG_PRIORITY_WARN.
 
@@ -6508,7 +6508,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
+- [`os.GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626)
 
   Get the number of logical CPU cores available.
 
@@ -6519,7 +6519,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_GetNumLogicalCPUCores`](../../docs/core_catalog/bindings/os.lm2#L7626):**
 
   ```lm2
-  os\sdl\GetNumLogicalCPUCores()
+  os.sdl\GetNumLogicalCPUCores()
   ```
 
   <a id="worked-capi_9d9cdddf02e8d36c"></a>
@@ -6528,7 +6528,7 @@ A category and priority characterize a log entry; an error message describes the
   Compare the result of `GetNumLogicalCPUCores` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := os\sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
+  int: measured := os.sdl\GetNumLogicalCPUCores(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -6552,7 +6552,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
+- [`os.GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080)
 
   Get the priority of a particular log category.
 
@@ -6561,7 +6561,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_GetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7080):**
 
   ```lm2
-  os\sdl\GetLogPriority(input_category)
+  os.sdl\GetLogPriority(input_category)
   ```
 
   <details>
@@ -6585,14 +6585,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
+- [`os.SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342)
 
   Set the priority of a particular log category.
 
   **Call shape [`SDL_SetLogPriority`](../../docs/core_catalog/bindings/os.lm2#L7342):**
 
   ```lm2
-  os\sdl\SetLogPriority(input_category input_priority)
+  os.sdl\SetLogPriority(input_category input_priority)
   ```
 
   <details>
@@ -6618,7 +6618,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
+- [`os.SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121)
 
   Set the text prepended to log messages of a given priority.
 
@@ -6628,7 +6628,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_SetLogPriorityPrefix`](../../docs/core_catalog/bindings/os.lm2#L7121):**
 
   ```lm2
-  os\sdl\SetLogPriorityPrefix(input_priority input_prefix)
+  os.sdl\SetLogPriorityPrefix(input_priority input_prefix)
   ```
 
   <details>
@@ -6660,7 +6660,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
+- [`os.ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657)
 
   Clear any previous error message for this thread.
 
@@ -6669,7 +6669,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_ClearError`](../../docs/core_catalog/bindings/os.lm2#L7657):**
 
   ```lm2
-  os\sdl\ClearError()
+  os.sdl\ClearError()
   ```
 
   <details>
@@ -6694,7 +6694,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
+- [`os.GetError`](../../docs/core_catalog/bindings/os.lm2#L7594)
 
   Retrieve a message about the last error that occurred on the current thread.
 
@@ -6705,7 +6705,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_GetError`](../../docs/core_catalog/bindings/os.lm2#L7594):**
 
   ```lm2
-  os\sdl\GetError()
+  os.sdl\GetError()
   ```
 
   <details>
@@ -6750,7 +6750,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
+- [`os.LogError`](../../docs/core_catalog/bindings/help/platform_extra_sdl3.md#method-capi_e03aba7bf5e45f79)
 
   Log a message with SDL_LOG_PRIORITY_ERROR.
 
@@ -6788,7 +6788,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
+- [`os.OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797)
 
   Set an error indicating that memory allocation failed.
 
@@ -6797,7 +6797,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_OutOfMemory`](../../docs/core_catalog/bindings/os.lm2#L7797):**
 
   ```lm2
-  os\sdl\OutOfMemory()
+  os.sdl\OutOfMemory()
   ```
 
   <details>
@@ -6821,7 +6821,7 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
+- [`os.GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539)
 
   Get the default log output function.
 
@@ -6831,7 +6831,7 @@ A category and priority characterize a log entry; an error message describes the
   **Call shape [`SDL_GetDefaultLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7539):**
 
   ```lm2
-  os\sdl\GetDefaultLogOutputFunction()
+  os.sdl\GetDefaultLogOutputFunction()
   ```
 
   <details>
@@ -6856,14 +6856,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
+- [`os.GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461)
 
   Get the current log output function.
 
   **Call shape [`SDL_GetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7461):**
 
   ```lm2
-  os\sdl\GetLogOutputFunction(input_callback input_userdata)
+  os.sdl\GetLogOutputFunction(input_callback input_userdata)
   ```
 
   <details>
@@ -6888,14 +6888,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
+- [`os.ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905)
 
   Reset all priorities to default.
 
   **Call shape [`SDL_ResetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L7905):**
 
   ```lm2
-  os\sdl\ResetLogPriorities()
+  os.sdl\ResetLogPriorities()
   ```
 
   <details>
@@ -6922,14 +6922,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
+- [`os.SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107)
 
   Replace the default log output function with one of your own.
 
   **Call shape [`SDL_SetLogOutputFunction`](../../docs/core_catalog/bindings/os.lm2#L7107):**
 
   ```lm2
-  os\sdl\SetLogOutputFunction(input_callback input_userdata)
+  os.sdl\SetLogOutputFunction(input_callback input_userdata)
   ```
 
   <details>
@@ -6954,14 +6954,14 @@ A category and priority characterize a log entry; an error message describes the
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`os\SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
+- [`os.SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968)
 
   Set the priority of all log categories.
 
   **Call shape [`SDL_SetLogPriorities`](../../docs/core_catalog/bindings/os.lm2#L6968):**
 
   ```lm2
-  os\sdl\SetLogPriorities(input_priority)
+  os.sdl\SetLogPriorities(input_priority)
   ```
 
   <details>
@@ -6999,12 +6999,12 @@ Methods transform values, addresses and memory ranges used by system services.
 | `i`, `is_down`, `prefix`, `condition`, `file`, `line`, `msg`, `varargs` | Endian swap takes integer i; key_state_update takes the new press state. The assert handler takes a condition, location and message. |
 | `vm` | The gb virtual-memory region to purge or trim. `lead_size` and `size` give the retained region’s offset and size in bytes. |
 
-- [`os\dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
+- [`os.dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895)
 
   **Call shape [`apr_dynamic_fn_register`](../../docs/core_catalog/bindings/os.lm2#L1895):**
 
   ```lm2
-  os\apr_util\dynamic_fn_register(input_szName input_pfn)
+  os.apr_util\dynamic_fn_register(input_szName input_pfn)
   ```
 
   **C implementation:** [apr_hooks.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-384)
@@ -7017,14 +7017,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
+- [`os.dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830)
 
   Private function! DO NOT USE!
 
   **Call shape [`apr_dynamic_fn_retrieve`](../../docs/core_catalog/bindings/os.lm2#L1830):**
 
   ```lm2
-  os\apr_util\dynamic_fn_retrieve(input_szName)
+  os.apr_util\dynamic_fn_retrieve(input_szName)
   ```
 
   **C implementation:** [apr_hooks.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fhooks%2Fapr_hooks.c&lang=en#line-373)
@@ -7037,14 +7037,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
+- [`os.generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389)
 
   Generate random bytes.
 
   **Call shape [`apr_generate_random_bytes`](../../docs/core_catalog/bindings/os.lm2#L1389):**
 
   ```lm2
-  os\apr\generate_random_bytes(input_buf input_length)
+  os.apr\generate_random_bytes(input_buf input_length)
   ```
 
   <a id="worked-capi_83f41cb3509e3af4"></a>
@@ -7053,7 +7053,7 @@ Methods transform values, addresses and memory ranges used by system services.
   Call `generate_random_bytes` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\generate_random_bytes(buf length)
+  observed :os.apr\apr_status_t os.apr\generate_random_bytes(buf length)
   matched :int (observed = expectedStatus)
   ```
 
@@ -7069,12 +7069,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
+- [`os.align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322)
 
   **Call shape [`gb_align_forward`](../../docs/core_catalog/bindings/os.lm2#L2322):**
 
   ```lm2
-  os\gb\align_forward(input_ptr input_alignment)
+  os.gb\align_forward(input_ptr input_alignment)
   ```
 
   **Implementation in header:** [gb.h:3638](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3638) · [LMX adapter: os.lm2:2315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2315)
@@ -7087,7 +7087,7 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
+- [`os.assert_handler`](../../docs/core_catalog/bindings/help/bundles_extra_gb.md#method-capi_a1413e0e84d174cd)
 
   **Call form `gb_assert_handler`:** variadic arguments require a finite typed specialization
 
@@ -7101,14 +7101,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
+- [`os.binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223)
 
   Returns index or -1 if not found
 
   **Call shape [`gb_binary_search`](../../docs/core_catalog/bindings/os.lm2#L2223):**
 
   ```lm2
-  os\gb\binary_search(input_base input_count input_size input_key input_compare_proc)
+  os.gb\binary_search(input_base input_count input_size input_key input_compare_proc)
   ```
 
   **Implementation in header:** [gb.h:5954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5954) · [LMX adapter: os.lm2:2210](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2210)
@@ -7121,14 +7121,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
+- [`os.default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240)
 
   Use this if you don't need a "fancy" resize allocation
 
   **Call shape [`gb_default_resize_align`](../../docs/core_catalog/bindings/os.lm2#L2240):**
 
   ```lm2
-  os\gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
+  os.gb\default_resize_align(input_a input_ptr input_old_size input_new_size input_alignment)
   ```
 
   **Implementation in header:** [gb.h:4057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4057) · [LMX adapter: os.lm2:2228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2228)
@@ -7141,14 +7141,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
+- [`os.dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_dll_load`](../../docs/core_catalog/bindings/os.lm2#L2075):**
 
   ```lm2
-  os\gb\dll_load(input_filepath)
+  os.gb\dll_load(input_filepath)
   ```
 
   <details>
@@ -7168,12 +7168,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
+- [`os.dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112)
 
   **Call shape [`gb_dll_unload`](../../docs/core_catalog/bindings/os.lm2#L2112):**
 
   ```lm2
-  os\gb\dll_unload(input_dll)
+  os.gb\dll_unload(input_dll)
   ```
 
   **Implementation in header — source variants:** [gb.h:8660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8660) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108) · [gb.h:8670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-8670) · [LMX adapter: os.lm2:2108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2108)
@@ -7186,12 +7186,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
+- [`os.endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748)
 
   **Call shape [`gb_endian_swap16`](../../docs/core_catalog/bindings/os.lm2#L2748):**
 
   ```lm2
-  os\gb\endian_swap16(input_i)
+  os.gb\endian_swap16(input_i)
   ```
 
   **Implementation in header:** [gb.h:9003](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9003) · [LMX adapter: os.lm2:2743](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2743)
@@ -7204,12 +7204,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
+- [`os.endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766)
 
   **Call shape [`gb_endian_swap32`](../../docs/core_catalog/bindings/os.lm2#L2766):**
 
   ```lm2
-  os\gb\endian_swap32(input_i)
+  os.gb\endian_swap32(input_i)
   ```
 
   **Implementation in header:** [gb.h:9007](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9007) · [LMX adapter: os.lm2:2761](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2761)
@@ -7222,12 +7222,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
+- [`os.endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784)
 
   **Call shape [`gb_endian_swap64`](../../docs/core_catalog/bindings/os.lm2#L2784):**
 
   ```lm2
-  os\gb\endian_swap64(input_i)
+  os.gb\endian_swap64(input_i)
   ```
 
   **Implementation in header:** [gb.h:9012](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9012) · [LMX adapter: os.lm2:2779](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2779)
@@ -7240,12 +7240,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
+- [`os.key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404)
 
   **Call shape [`gb_key_state_update`](../../docs/core_catalog/bindings/os.lm2#L2404):**
 
   ```lm2
-  os\gb\key_state_update(input_s input_is_down)
+  os.gb\key_state_update(input_s input_is_down)
   ```
 
   **Implementation in header:** [gb.h:9042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-9042) · [LMX adapter: os.lm2:2398](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2398)
@@ -7258,12 +7258,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
+- [`os.lfence`](../../docs/core_catalog/bindings/os.lm2#L2621)
 
   **Call shape [`gb_lfence`](../../docs/core_catalog/bindings/os.lm2#L2621):**
 
   ```lm2
-  os\gb\lfence()
+  os.gb\lfence()
   ```
 
   **Implementation in header:** [gb.h:4575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4575) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -7276,12 +7276,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
+- [`os.mfence`](../../docs/core_catalog/bindings/os.lm2#L2626)
 
   **Call shape [`gb_mfence`](../../docs/core_catalog/bindings/os.lm2#L2626):**
 
   ```lm2
-  os\gb\mfence()
+  os.gb\mfence()
   ```
 
   **Implementation in header:** [gb.h:4551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4551) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -7294,12 +7294,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
+- [`os.pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333)
 
   **Call shape [`gb_pointer_add`](../../docs/core_catalog/bindings/os.lm2#L2333):**
 
   ```lm2
-  os\gb\pointer_add(input_ptr input_bytes)
+  os.gb\pointer_add(input_ptr input_bytes)
   ```
 
   **Implementation in header:** [gb.h:3649](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3649) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
@@ -7312,12 +7312,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
+- [`os.pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199)
 
   **Call shape [`gb_pointer_add_const`](../../docs/core_catalog/bindings/os.lm2#L2199):**
 
   ```lm2
-  os\gb\pointer_add_const(input_ptr input_bytes)
+  os.gb\pointer_add_const(input_ptr input_bytes)
   ```
 
   **Implementation in header:** [gb.h:3651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3651) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
@@ -7330,12 +7330,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
+- [`os.pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103)
 
   **Call shape [`gb_pointer_diff`](../../docs/core_catalog/bindings/os.lm2#L2103):**
 
   ```lm2
-  os\gb\pointer_diff(input_begin input_end)
+  os.gb\pointer_diff(input_begin input_end)
   ```
 
   **Implementation in header:** [gb.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3653) · [LMX adapter: os.lm2:2097](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2097)
@@ -7348,12 +7348,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
+- [`os.pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339)
 
   **Call shape [`gb_pointer_sub`](../../docs/core_catalog/bindings/os.lm2#L2339):**
 
   ```lm2
-  os\gb\pointer_sub(input_ptr input_bytes)
+  os.gb\pointer_sub(input_ptr input_bytes)
   ```
 
   **Implementation in header:** [gb.h:3650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3650) · [LMX adapter: os.lm2:2326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2326)
@@ -7366,12 +7366,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
+- [`os.pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205)
 
   **Call shape [`gb_pointer_sub_const`](../../docs/core_catalog/bindings/os.lm2#L2205):**
 
   ```lm2
-  os\gb\pointer_sub_const(input_ptr input_bytes)
+  os.gb\pointer_sub_const(input_ptr input_bytes)
   ```
 
   **Implementation in header:** [gb.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3652) · [LMX adapter: os.lm2:2192](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2192)
@@ -7384,14 +7384,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
+- [`os.rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_rdtsc`](../../docs/core_catalog/bindings/os.lm2#L2609):**
 
   ```lm2
-  os\gb\rdtsc()
+  os.gb\rdtsc()
   ```
 
   <details>
@@ -7411,12 +7411,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
+- [`os.reverse`](../../docs/core_catalog/bindings/os.lm2#L2361)
 
   **Call shape [`gb_reverse`](../../docs/core_catalog/bindings/os.lm2#L2361):**
 
   ```lm2
-  os\gb\reverse(input_base input_count input_size)
+  os.gb\reverse(input_base input_count input_size)
   ```
 
   **Implementation in header:** [gb.h:5985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5985) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
@@ -7429,12 +7429,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
+- [`os.sfence`](../../docs/core_catalog/bindings/os.lm2#L2631)
 
   **Call shape [`gb_sfence`](../../docs/core_catalog/bindings/os.lm2#L2631):**
 
   ```lm2
-  os\gb\sfence()
+  os.gb\sfence()
   ```
 
   **Implementation in header:** [gb.h:4563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-4563) · [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2617)
@@ -7447,12 +7447,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
+- [`os.shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368)
 
   **Call shape [`gb_shuffle`](../../docs/core_catalog/bindings/os.lm2#L2368):**
 
   ```lm2
-  os\gb\shuffle(input_base input_count input_size)
+  os.gb\shuffle(input_base input_count input_size)
   ```
 
   **Implementation in header:** [gb.h:5972](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5972) · [LMX adapter: os.lm2:2354](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2354)
@@ -7465,12 +7465,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
+- [`os.vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146)
 
   **Call shape [`gb_vm_purge`](../../docs/core_catalog/bindings/os.lm2#L2146):**
 
   ```lm2
-  os\gb\vm_purge(input_vm)
+  os.gb\vm_purge(input_vm)
   ```
 
   **Implementation in header — source variants:** [gb.h:5232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5232) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5280](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5280) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
@@ -7483,12 +7483,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
+- [`os.vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265)
 
   **Call shape [`gb_vm_trim`](../../docs/core_catalog/bindings/os.lm2#L2265):**
 
   ```lm2
-  os\gb\vm_trim(input_vm input_lead_size input_size)
+  os.gb\vm_trim(input_vm input_lead_size input_size)
   ```
 
   **Implementation in header — source variants:** [gb.h:5216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5216) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257) · [gb.h:5264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5264) · [LMX adapter: os.lm2:2257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2257)
@@ -7501,12 +7501,12 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
+- [`os.zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349)
 
   **Call shape [`gb_zero_size`](../../docs/core_catalog/bindings/os.lm2#L2349):**
 
   ```lm2
-  os\gb\zero_size(input_ptr input_size)
+  os.gb\zero_size(input_ptr input_size)
   ```
 
   **Implementation in header:** [gb.h:3655](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-3655) · [LMX adapter: os.lm2:2343](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2343)
@@ -7519,14 +7519,14 @@ Methods transform values, addresses and memory ranges used by system services.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
+- [`os.memchr`](../../docs/core_catalog/bindings/os.lm2#L496)
 
   Helper macro for APR_STRINGIFY
 
   **Call shape [`memchr`](../../docs/core_catalog/bindings/os.lm2#L496):**
 
   ```lm2
-  os\apr\memchr(input_s input_c input_n)
+  os.apr\memchr(input_s input_c input_n)
   ```
 
   **C implementation:** [apr_strings.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_strings.c&lang=en#line-216)
@@ -7549,7 +7549,7 @@ User or group identifiers and names are converted using operating-system informa
 | `dirname`, `p` | `dirname` receives the named user’s home directory; output strings are allocated from APR pool `p`. |
 | `left`, `right` | Two identifiers of the same kind to compare. |
 
-- [`os\gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
+- [`os.gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387)
 
   Compare two group identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
@@ -7559,7 +7559,7 @@ User or group identifiers and names are converted using operating-system informa
   **Call shape [`apr_gid_compare`](../../docs/core_catalog/bindings/os.lm2#L387):**
 
   ```lm2
-  os\apr\gid_compare(input_left input_right)
+  os.apr\gid_compare(input_left input_right)
   ```
 
   <a id="worked-capi_af828884b3263df4"></a>
@@ -7568,7 +7568,7 @@ User or group identifiers and names are converted using operating-system informa
   Call `gid_compare` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :os\apr\apr_status_t os\apr\gid_compare(left right)
+  observed :os.apr\apr_status_t os.apr\gid_compare(left right)
   matched :int (observed = expectedStatus)
   ```
 
@@ -7584,14 +7584,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
+- [`os.gid_get`](../../docs/core_catalog/bindings/os.lm2#L541)
 
   Get the groupid for a specified group name This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_gid_get`](../../docs/core_catalog/bindings/os.lm2#L541):**
 
   ```lm2
-  os\apr\gid_get(input_groupid input_groupname input_p)
+  os.apr\gid_get(input_groupid input_groupname input_p)
   ```
 
   **C implementation — source variants:** [netware/groupinfo.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-37) · [unix/groupinfo.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-61) · [win32/groupinfo.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-25)
@@ -7604,14 +7604,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
+- [`os.gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332)
 
   Get the group name for a specified groupid This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_gid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1332):**
 
   ```lm2
-  os\apr\gid_name_get(input_groupname input_groupid input_p)
+  os.apr\gid_name_get(input_groupname input_groupid input_p)
   ```
 
   **C implementation — source variants:** [netware/groupinfo.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fgroupinfo.c&lang=en#line-31) · [unix/groupinfo.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fgroupinfo.c&lang=en#line-33) · [win32/groupinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fgroupinfo.c&lang=en#line-69)
@@ -7624,7 +7624,7 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
+- [`os.uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414)
 
   Compare two user identifiers for equality. This function is available only if APR_HAS_USER is defined.
 
@@ -7634,7 +7634,7 @@ User or group identifiers and names are converted using operating-system informa
   **Call shape [`apr_uid_compare`](../../docs/core_catalog/bindings/os.lm2#L414):**
 
   ```lm2
-  os\apr\uid_compare(input_left input_right)
+  os.apr\uid_compare(input_left input_right)
   ```
 
   **C implementation:** [userinfo.c:279](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-279)
@@ -7647,14 +7647,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
+- [`os.uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019)
 
   Get the userid (and groupid) of the calling process This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_uid_current`](../../docs/core_catalog/bindings/os.lm2#L1019):**
 
   ```lm2
-  os\apr\uid_current(input_userid input_groupid input_p)
+  os.apr\uid_current(input_userid input_groupid input_p)
   ```
 
   **C implementation — source variants:** [netware/userinfo.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-49) · [unix/userinfo.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-91) · [win32/userinfo.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-163)
@@ -7667,14 +7667,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
+- [`os.uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004)
 
   Get the userid (and groupid) for the specified username This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_uid_get`](../../docs/core_catalog/bindings/os.lm2#L1004):**
 
   ```lm2
-  os\apr\uid_get(input_userid input_groupid input_username input_p)
+  os.apr\uid_get(input_userid input_groupid input_username input_p)
   ```
 
   **C implementation — source variants:** [netware/userinfo.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-59) · [unix/userinfo.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-104) · [win32/userinfo.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-211)
@@ -7687,14 +7687,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
+- [`os.uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362)
 
   Get the home directory for the named user This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_uid_homepath_get`](../../docs/core_catalog/bindings/os.lm2#L1362):**
 
   ```lm2
-  os\apr\uid_homepath_get(input_dirname input_username input_p)
+  os.apr\uid_homepath_get(input_dirname input_username input_p)
   ```
 
   **C implementation — source variants:** [netware/userinfo.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-40) · [unix/userinfo.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-69) · [win32/userinfo.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-67)
@@ -7707,14 +7707,14 @@ User or group identifiers and names are converted using operating-system informa
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os\uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
+- [`os.uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347)
 
   Get the user name for a specified userid This function is available only if APR_HAS_USER is defined.
 
   **Call shape [`apr_uid_name_get`](../../docs/core_catalog/bindings/os.lm2#L1347):**
 
   ```lm2
-  os\apr\uid_name_get(input_username input_userid input_p)
+  os.apr\uid_name_get(input_username input_userid input_p)
   ```
 
   **C implementation — source variants:** [netware/userinfo.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fnetware%2Fuserinfo.c&lang=en#line-65) · [unix/userinfo.c:120](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Funix%2Fuserinfo.c&lang=en#line-120) · [win32/userinfo.c:258](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fuser%2Fwin32%2Fuserinfo.c&lang=en#line-258)
@@ -7737,14 +7737,14 @@ LDAP context and options prepare a connection and parse directory-service addres
 | `ld`, `bindDN`, `bindPW` | LDAP connection and bind name/password for rebinding when following a referral. |
 | `pool`, `result_err` | APR pool for created data and output result/error details. |
 
-- [`os\ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
+- [`os.ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840)
 
   Is this URL an ldap url? ldap://
 
   **Call shape [`apr_ldap_is_ldap_url`](../../docs/core_catalog/bindings/os.lm2#L1840):**
 
   ```lm2
-  os\apr_util\ldap_is_ldap_url(input_url)
+  os.apr_util\ldap_is_ldap_url(input_url)
   ```
 
   <a id="worked-capi_efbec99ade192405"></a>
@@ -7753,7 +7753,7 @@ LDAP context and options prepare a connection and parse directory-service addres
   Record the answer from `ldap_is_ldap_url` and count true results.
 
   ```lm2
-  int: matches := 0, flag := os\apr_util\ldap_is_ldap_url(url)
+  int: matches := 0, flag := os.apr_util\ldap_is_ldap_url(url)
   if: flag
       matches += 1
   ```
@@ -7770,14 +7770,14 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
+- [`os.ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846)
 
   Is this URL an ldap socket url? ldapi://
 
   **Call shape [`apr_ldap_is_ldapi_url`](../../docs/core_catalog/bindings/os.lm2#L1846):**
 
   ```lm2
-  os\apr_util\ldap_is_ldapi_url(input_url)
+  os.apr_util\ldap_is_ldapi_url(input_url)
   ```
 
   **C implementation:** [apr_ldap_url.c:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-157)
@@ -7790,14 +7790,14 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
+- [`os.ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852)
 
   Is this URL an SSL ldap url? ldaps://
 
   **Call shape [`apr_ldap_is_ldaps_url`](../../docs/core_catalog/bindings/os.lm2#L1852):**
 
   ```lm2
-  os\apr_util\ldap_is_ldaps_url(input_url)
+  os.apr_util\ldap_is_ldaps_url(input_url)
   ```
 
   **C implementation:** [apr_ldap_url.c:137](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-137)
@@ -7810,7 +7810,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
+- [`os.ldap_rebind_add`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_2024a8a47aa497c8)
 
   APR LDAP rebind_add function
 
@@ -7842,7 +7842,7 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
+- [`os.ldap_rebind_remove`](../../docs/core_catalog/bindings/help/platform_extra_apr_util.md#method-capi_e1f4fa297c19e7b4)
 
   APR LDAP rebind_remove function
 
@@ -7869,14 +7869,14 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
+- [`os.ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924)
 
   Parse an LDAP URL.
 
   **Call shape [`apr_ldap_url_parse`](../../docs/core_catalog/bindings/os.lm2#L1924):**
 
   ```lm2
-  os\apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
+  os.apr_util\ldap_url_parse(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   **C implementation:** [apr_ldap_url.c:582](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-582)
@@ -7889,14 +7889,14 @@ LDAP context and options prepare a connection and parse directory-service addres
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
+- [`os.ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933)
 
   Parse an LDAP URL.
 
   **Call shape [`apr_ldap_url_parse_ext`](../../docs/core_catalog/bindings/os.lm2#L1933):**
 
   ```lm2
-  os\apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
+  os.apr_util\ldap_url_parse_ext(input_pool input_url_in input_ludpp input_result_err)
   ```
 
   **C implementation:** [apr_ldap_url.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Fldap%2Fapr_ldap_url.c&lang=en#line-259)
@@ -7920,14 +7920,14 @@ Conversions associate a portable resource representation with its platform handl
 | `pool`, `cont`, `flags`, `register_cleanup` | A pool owns the wrapper; flags select file behavior, and register_cleanup selects cleanup when the pool ends. |
 | `tid1`, `tid2`, `uuid_data` | Thread_equal compares two native thread IDs; uuid_data receives a 16-byte UUID. |
 
-- [`os\os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
+- [`os.os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461)
 
   Get the name of the system default character set.
 
   **Call shape [`apr_os_default_encoding`](../../docs/core_catalog/bindings/os.lm2#L1461):**
 
   ```lm2
-  os\apr\os_default_encoding(input_pool)
+  os.apr\os_default_encoding(input_pool)
   ```
 
   **C implementation — source variants:** [netware/charset.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-25) · [unix/charset.c:36](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-36) · [win32/charset.c:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-22)
@@ -7940,14 +7940,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
+- [`os.os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146)
 
   convert the dir from apr type to os specific type.
 
   **Call shape [`apr_os_dir_get`](../../docs/core_catalog/bindings/os.lm2#L1146):**
 
   ```lm2
-  os\apr\os_dir_get(input_thedir input_dir)
+  os.apr\os_dir_get(input_thedir input_dir)
   ```
 
   **C implementation — source variants:** [os2/dir.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-147) · [unix/dir.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-353) · [win32/dir.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-407)
@@ -7960,14 +7960,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os\os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
+- [`os.os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050)
 
   convert the dir from os specific type to apr type.
 
   **Call shape [`apr_os_dir_put`](../../docs/core_catalog/bindings/os.lm2#L1050):**
 
   ```lm2
-  os\apr\os_dir_put(input_dir input_thedir input_cont)
+  os.apr\os_dir_put(input_dir input_thedir input_cont)
   ```
 
   **C implementation — source variants:** [os2/dir.c:158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fdir.c&lang=en#line-158) · [unix/dir.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fdir.c&lang=en#line-362) · [win32/dir.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fdir.c&lang=en#line-417)
@@ -7980,14 +7980,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os\os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
+- [`os.os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568)
 
   convert the file from apr type to os specific type. On Unix, it is only possible to get a file descriptor from an apr file type.
 
   **Call shape [`apr_os_file_get`](../../docs/core_catalog/bindings/os.lm2#L568):**
 
   ```lm2
-  os\apr\os_file_get(input_thefile input_file)
+  os.apr\os_file_get(input_thefile input_file)
   ```
 
   **C implementation — source variants:** [os2/open.c:180](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-180) · [unix/open.c:278](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-278) · [win32/open.c:621](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-621)
@@ -8000,14 +8000,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os\os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
+- [`os.os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
   **Call shape [`apr_os_file_put`](../../docs/core_catalog/bindings/os.lm2#L1099):**
 
   ```lm2
-  os\apr\os_file_put(input_file input_thefile input_flags input_cont)
+  os.apr\os_file_put(input_file input_thefile input_flags input_cont)
   ```
 
   **C implementation — source variants:** [os2/open.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fopen.c&lang=en#line-188) · [unix/open.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fopen.c&lang=en#line-285) · [win32/open.c:628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fopen.c&lang=en#line-628)
@@ -8020,12 +8020,12 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How files, directories and storage media preserve program data](../read.html?doc=html/reading/files-paths.en.md&lang=en)
 
-- [`os\os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
+- [`os.os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581)
 
   **Call shape [`apr_os_global_mutex_get`](../../docs/core_catalog/bindings/os.lm2#L581):**
 
   ```lm2
-  os\apr\os_global_mutex_get(input_ospmutex input_pmutex)
+  os.apr\os_global_mutex_get(input_ospmutex input_pmutex)
   ```
 
   **C implementation:** [global_mutex.c:204](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Flocks%2Funix%2Fglobal_mutex.c&lang=en#line-204)
@@ -8038,14 +8038,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
+- [`os.os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468)
 
   Get the name of the current locale character set. Defers to apr_os_default_encoding() if the current locale's data can't be retrieved on this system.
 
   **Call shape [`apr_os_locale_encoding`](../../docs/core_catalog/bindings/os.lm2#L1468):**
 
   ```lm2
-  os\apr\os_locale_encoding(input_pool)
+  os.apr\os_locale_encoding(input_pool)
   ```
 
   **C implementation — source variants:** [netware/charset.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fnetware%2Fcharset.c&lang=en#line-31) · [unix/charset.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Fcharset.c&lang=en#line-66) · [win32/charset.c:28](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Fcharset.c&lang=en#line-28)
@@ -8058,14 +8058,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
+- [`os.os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
   **Call shape [`apr_os_pipe_put`](../../docs/core_catalog/bindings/os.lm2#L1133):**
 
   ```lm2
-  os\apr\os_pipe_put(input_file input_thefile input_cont)
+  os.apr\os_pipe_put(input_file input_thefile input_cont)
   ```
 
   **C implementation — source variants:** [netware/pipe.c:129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-129) · [os2/pipe.c:231](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-231) · [unix/pipe.c:172](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-172) · [win32/pipe.c:269](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-269)
@@ -8078,14 +8078,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
+- [`os.os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117)
 
   convert the file from os specific type to apr type. On Unix, it is only possible to put a file descriptor into an apr file type.
 
   **Call shape [`apr_os_pipe_put_ex`](../../docs/core_catalog/bindings/os.lm2#L1117):**
 
   ```lm2
-  os\apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
+  os.apr\os_pipe_put_ex(input_file input_thefile input_register_cleanup input_cont)
   ```
 
   **C implementation — source variants:** [netware/pipe.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fnetware%2Fpipe.c&lang=en#line-99) · [os2/pipe.c:208](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fos2%2Fpipe.c&lang=en#line-208) · [unix/pipe.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Funix%2Fpipe.c&lang=en#line-136) · [win32/pipe.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ffile_io%2Fwin32%2Fpipe.c&lang=en#line-246)
@@ -8098,14 +8098,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
+- [`os.os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623)
 
   convert the shm from apr type to os specific type.
 
   **Call shape [`apr_os_shm_get`](../../docs/core_catalog/bindings/os.lm2#L623):**
 
   ```lm2
-  os\apr\os_shm_get(input_osshm input_shm)
+  os.apr\os_shm_get(input_osshm input_shm)
   ```
 
   **C implementation — source variants:** [beos/shm.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-183) · [os2/shm.c:142](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-142) · [unix/shm.c:758](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-758) · [win32/shm.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-421)
@@ -8118,14 +8118,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
+- [`os.os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238)
 
   convert the shared memory from os specific type to apr type. On fork()ed architectures, this is typically nothing more than the memory block mapped. On non-fork architectures, this is typically some internal handle to pass the mapping from process to process.
 
   **Call shape [`apr_os_shm_put`](../../docs/core_catalog/bindings/os.lm2#L1238):**
 
   ```lm2
-  os\apr\os_shm_put(input_shm input_osshm input_cont)
+  os.apr\os_shm_put(input_shm input_osshm input_cont)
   ```
 
   **C implementation — source variants:** [beos/shm.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fbeos%2Fshm.c&lang=en#line-189) · [os2/shm.c:149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fos2%2Fshm.c&lang=en#line-149) · [unix/shm.c:764](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Funix%2Fshm.c&lang=en#line-764) · [win32/shm.c:428](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fshmem%2Fwin32%2Fshm.c&lang=en#line-428)
@@ -8138,14 +8138,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
+- [`os.os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636)
 
   Convert the socket from an apr type to an OS specific socket
 
   **Call shape [`apr_os_sock_get`](../../docs/core_catalog/bindings/os.lm2#L636):**
 
   ```lm2
-  os\apr\os_sock_get(input_thesock input_sock)
+  os.apr\os_sock_get(input_thesock input_sock)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:254](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-254) · [unix/sockets.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-506) · [win32/sockets.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-485)
@@ -8158,14 +8158,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
+- [`os.os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269)
 
   Create a socket from an existing descriptor and local and remote socket addresses. If you only know the descriptor/handle or if it isn't really a true socket, use apr_os_sock_put() instead.
 
   **Call shape [`apr_os_sock_make`](../../docs/core_catalog/bindings/os.lm2#L1269):**
 
   ```lm2
-  os\apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
+  os.apr\os_sock_make(input_apr_sock input_os_sock_info input_cont)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-260) · [unix/sockets.c:512](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-512) · [win32/sockets.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-492)
@@ -8178,14 +8178,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
+- [`os.os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287)
 
   Convert a socket from the os specific type to the APR type. If sock points to NULL, a socket will be created from the pool provided. If **sock does not point to NULL, the structure pointed to by sock will be reused and updated with the given socket. If it is a true socket, it is best to call apr_os_sock_make() and provide APR with more information about the socket.
 
   **Call shape [`apr_os_sock_put`](../../docs/core_catalog/bindings/os.lm2#L1287):**
 
   ```lm2
-  os\apr\os_sock_put(input_sock input_thesock input_cont)
+  os.apr\os_sock_put(input_sock input_thesock input_cont)
   ```
 
   **C implementation — source variants:** [os2/sockets.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=en#line-295) · [unix/sockets.c:550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=en#line-550) · [win32/sockets.c:528](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=en#line-528)
@@ -8198,14 +8198,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
+- [`os.os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399)
 
   Get the thread ID
 
   **Call shape [`apr_os_thread_current`](../../docs/core_catalog/bindings/os.lm2#L1399):**
 
   ```lm2
-  os\apr\os_thread_current()
+  os.apr\os_thread_current()
   ```
 
   <details>
@@ -8227,7 +8227,7 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
+- [`os.os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400)
 
   Compare two thread id's
 
@@ -8236,7 +8236,7 @@ Conversions associate a portable resource representation with its platform handl
   **Call shape [`apr_os_thread_equal`](../../docs/core_catalog/bindings/os.lm2#L400):**
 
   ```lm2
-  os\apr\os_thread_equal(input_tid1 input_tid2)
+  os.apr\os_thread_equal(input_tid1 input_tid2)
   ```
 
   <a id="worked-capi_fe3003a3f58e26b1"></a>
@@ -8245,7 +8245,7 @@ Conversions associate a portable resource representation with its platform handl
   Compare the result of `os_thread_equal` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := os\apr\os_thread_equal(tid1 tid2), matches := observed = expected
+  int: observed := os.apr\os_thread_equal(tid1 tid2), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -8269,14 +8269,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
+- [`os.os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185)
 
   convert the thread to os specific type from apr type.
 
   **Call shape [`apr_os_thread_get`](../../docs/core_catalog/bindings/os.lm2#L1185):**
 
   ```lm2
-  os\apr\os_thread_get(input_thethd input_thd)
+  os.apr\os_thread_get(input_thethd input_thd)
   ```
 
   <details>
@@ -8298,14 +8298,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
+- [`os.os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302)
 
   convert the thread from os specific type to apr type.
 
   **Call shape [`apr_os_thread_put`](../../docs/core_catalog/bindings/os.lm2#L1302):**
 
   ```lm2
-  os\apr\os_thread_put(input_thd input_thethd input_cont)
+  os.apr\os_thread_put(input_thd input_thethd input_cont)
   ```
 
   <details>
@@ -8327,14 +8327,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
+- [`os.os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649)
 
   convert the thread private memory key to os specific type from an apr type.
 
   **Call shape [`apr_os_threadkey_get`](../../docs/core_catalog/bindings/os.lm2#L649):**
 
   ```lm2
-  os\apr\os_threadkey_get(input_thekey input_key)
+  os.apr\os_threadkey_get(input_thekey input_key)
   ```
 
   <details>
@@ -8356,14 +8356,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
+- [`os.os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317)
 
   convert the thread private memory key from os specific type to apr type.
 
   **Call shape [`apr_os_threadkey_put`](../../docs/core_catalog/bindings/os.lm2#L1317):**
 
   ```lm2
-  os\apr\os_threadkey_put(input_key input_thekey input_cont)
+  os.apr\os_threadkey_put(input_key input_thekey input_cont)
   ```
 
   <details>
@@ -8385,14 +8385,14 @@ Conversions associate a portable resource representation with its platform handl
 
   [Explore: How threads share work and coordinate access to data](../read.html?doc=html/reading/threads-locks.en.md&lang=en)
 
-- [`os\os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
+- [`os.os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560)
 
   Private: apr-util's apr_uuid module when supported by the platform
 
   **Call shape [`apr_os_uuid_get`](../../docs/core_catalog/bindings/os.lm2#L1560):**
 
   ```lm2
-  os\apr\os_uuid_get(input_uuid_data)
+  os.apr\os_uuid_get(input_uuid_data)
   ```
 
   **C implementation — source variants:** [unix/rand.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-79) · [unix/rand.c:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Funix%2Frand.c&lang=en#line-96) · [win32/rand.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fmisc%2Fwin32%2Frand.c&lang=en#line-53)
@@ -8418,14 +8418,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 | `mem`, `size` | Memory block and byte size for allocation/release through the skip list. |
 | `sl1`, `sl2` | Lists to merge: elements move into `sl1`, leaving `sl2` empty. |
 
-- [`os\skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
+- [`os.skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732)
 
   Add an element into the skip list using the existing comparison function allowing for duplicates. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
   **Call shape [`apr_skiplist_add`](../../docs/core_catalog/bindings/os.lm2#L732):**
 
   ```lm2
-  os\apr\skiplist_add(input_sl input_data)
+  os.apr\skiplist_add(input_sl input_data)
   ```
 
   **C implementation:** [apr_skiplist.c:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-615)
@@ -8438,14 +8438,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
+- [`os.skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769)
 
   Add an element into the skip list using the specified comparison function allowing for duplicates.
 
   **Call shape [`apr_skiplist_add_compare`](../../docs/core_catalog/bindings/os.lm2#L769):**
 
   ```lm2
-  os\apr\skiplist_add_compare(input_sl input_data input_comp)
+  os.apr\skiplist_add_compare(input_sl input_data input_comp)
   ```
 
   **C implementation:** [apr_skiplist.c:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-606)
@@ -8458,14 +8458,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
+- [`os.skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663)
 
   Set the indexing functions to the specified comparison functions and rebuild the index. If an index already exists, it will not be replaced and the comparison functions will not be changed.
 
   **Call shape [`apr_skiplist_add_index`](../../docs/core_catalog/bindings/os.lm2#L663):**
 
   ```lm2
-  os\apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
+  os.apr\skiplist_add_index(input_sl input_XXX1 input_XXX2)
   ```
 
   **C implementation:** [apr_skiplist.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-271)
@@ -8478,14 +8478,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
+- [`os.skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956)
 
   Allocate memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be allocated from the pool or from a free list maintained with the skip list. Otherwise, memory will be allocated using the C standard library heap functions.
 
   **Call shape [`apr_skiplist_alloc`](../../docs/core_catalog/bindings/os.lm2#L956):**
 
   ```lm2
-  os\apr\skiplist_alloc(input_sl input_size)
+  os.apr\skiplist_alloc(input_sl input_size)
   ```
 
   **C implementation:** [apr_skiplist.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-84)
@@ -8498,14 +8498,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
+- [`os.skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512)
 
   Return the element of the skip list node
 
   **Call shape [`apr_skiplist_element`](../../docs/core_catalog/bindings/os.lm2#L1512):**
 
   ```lm2
-  os\apr\skiplist_element(input_iter)
+  os.apr\skiplist_element(input_iter)
   ```
 
   **C implementation:** [apr_skiplist.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-433)
@@ -8518,14 +8518,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
+- [`os.skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863)
 
   Return the next matching element in the skip list using the current comparison function.
 
   **Call shape [`apr_skiplist_find`](../../docs/core_catalog/bindings/os.lm2#L863):**
 
   ```lm2
-  os\apr\skiplist_find(input_sl input_data input_iter)
+  os.apr\skiplist_find(input_sl input_data input_iter)
   ```
 
   **C implementation:** [apr_skiplist.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-388)
@@ -8538,14 +8538,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
+- [`os.skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904)
 
   Return the next matching element in the skip list using the specified comparison function.
 
   **Call shape [`apr_skiplist_find_compare`](../../docs/core_catalog/bindings/os.lm2#L904):**
 
   ```lm2
-  os\apr\skiplist_find_compare(input_sl input_data input_iter input_func)
+  os.apr\skiplist_find_compare(input_sl input_data input_iter input_func)
   ```
 
   **C implementation:** [apr_skiplist.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-381)
@@ -8558,14 +8558,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
+- [`os.skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754)
 
   Free memory using the same mechanism as the skip list. If a pool was provided to apr_skiplist_init(), memory will be added to a free list maintained with the skip list and be available to operations on the skip list or to other calls to apr_skiplist_alloc(). Otherwise, memory will be freed using the C standard library heap functions.
 
   **Call shape [`apr_skiplist_free`](../../docs/core_catalog/bindings/os.lm2#L754):**
 
   ```lm2
-  os\apr\skiplist_free(input_sl input_mem)
+  os.apr\skiplist_free(input_sl input_mem)
   ```
 
   **C implementation:** [apr_skiplist.c:132](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-132)
@@ -8578,14 +8578,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
+- [`os.skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501)
 
   Return the list maintained by the skip list abstraction.
 
   **Call shape [`apr_skiplist_getlist`](../../docs/core_catalog/bindings/os.lm2#L1501):**
 
   ```lm2
-  os\apr\skiplist_getlist(input_sl)
+  os.apr\skiplist_getlist(input_sl)
   ```
 
   **C implementation:** [apr_skiplist.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-407)
@@ -8598,14 +8598,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
+- [`os.skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533)
 
   Return the height of the list (number of skip paths), in O(1).
 
   **Call shape [`apr_skiplist_height`](../../docs/core_catalog/bindings/os.lm2#L1533):**
 
   ```lm2
-  os\apr\skiplist_height(input_sl)
+  os.apr\skiplist_height(input_sl)
   ```
 
   **C implementation:** [apr_skiplist.c:805](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-805)
@@ -8618,14 +8618,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
+- [`os.skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740)
 
   Insert an element into the skip list using the existing comparison function if it does not already exist. If no comparison function has been set for the skip list, the element will not be inserted and NULL will be returned.
 
   **Call shape [`apr_skiplist_insert`](../../docs/core_catalog/bindings/os.lm2#L740):**
 
   ```lm2
-  os\apr\skiplist_insert(input_sl input_data)
+  os.apr\skiplist_insert(input_sl input_data)
   ```
 
   **C implementation:** [apr_skiplist.c:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-601)
@@ -8638,14 +8638,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
+- [`os.skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777)
 
   Insert an element into the skip list using the specified comparison function if it does not already exist.
 
   **Call shape [`apr_skiplist_insert_compare`](../../docs/core_catalog/bindings/os.lm2#L777):**
 
   ```lm2
-  os\apr\skiplist_insert_compare(input_sl input_data input_comp)
+  os.apr\skiplist_insert_compare(input_sl input_data input_comp)
   ```
 
   **C implementation:** [apr_skiplist.c:592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-592)
@@ -8658,14 +8658,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
+- [`os.skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871)
 
   Return the last matching element in the skip list using the current comparison function.
 
   **Call shape [`apr_skiplist_last`](../../docs/core_catalog/bindings/os.lm2#L871):**
 
   ```lm2
-  os\apr\skiplist_last(input_sl input_data input_iter)
+  os.apr\skiplist_last(input_sl input_data input_iter)
   ```
 
   **C implementation:** [apr_skiplist.c:400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-400)
@@ -8678,14 +8678,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
+- [`os.skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888)
 
   Return the last matching element in the skip list using the specified comparison function.
 
   **Call shape [`apr_skiplist_last_compare`](../../docs/core_catalog/bindings/os.lm2#L888):**
 
   ```lm2
-  os\apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
+  os.apr\skiplist_last_compare(input_sl input_data input_iter input_comp)
   ```
 
   **C implementation:** [apr_skiplist.c:393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-393)
@@ -8698,14 +8698,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
+- [`os.skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480)
 
   Merge two skip lists. XXX SEMANTICS
 
   **Call shape [`apr_skiplist_merge`](../../docs/core_catalog/bindings/os.lm2#L1480):**
 
   ```lm2
-  os\apr\skiplist_merge(input_sl1 input_sl2)
+  os.apr\skiplist_merge(input_sl1 input_sl2)
   ```
 
   **C implementation:** [apr_skiplist.c:839](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-839)
@@ -8718,14 +8718,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
+- [`os.skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933)
 
   Return the next element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
   **Call shape [`apr_skiplist_next`](../../docs/core_catalog/bindings/os.lm2#L933):**
 
   ```lm2
-  os\apr\skiplist_next(input_sl input_iter)
+  os.apr\skiplist_next(input_sl input_iter)
   ```
 
   **C implementation:** [apr_skiplist.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-415)
@@ -8738,14 +8738,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
+- [`os.skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491)
 
   Return the first element in the skip list, leaving the element in the skip list. NULL will be returned if there are no elements
 
   **Call shape [`apr_skiplist_peek`](../../docs/core_catalog/bindings/os.lm2#L1491):**
 
   ```lm2
-  os\apr\skiplist_peek(input_sl)
+  os.apr\skiplist_peek(input_sl)
   ```
 
   **C implementation:** [apr_skiplist.c:790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-790)
@@ -8758,14 +8758,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
+- [`os.skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686)
 
   Return the first element in the skip list, removing the element from the skip list. NULL will be returned if there are no elements
 
   **Call shape [`apr_skiplist_pop`](../../docs/core_catalog/bindings/os.lm2#L686):**
 
   ```lm2
-  os\apr\skiplist_pop(input_sl input_myfree)
+  os.apr\skiplist_pop(input_sl input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-778)
@@ -8778,14 +8778,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
+- [`os.skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539)
 
   Return the predefined maximum height of the skip list.
 
   **Call shape [`apr_skiplist_preheight`](../../docs/core_catalog/bindings/os.lm2#L1539):**
 
   ```lm2
-  os\apr\skiplist_preheight(input_sl)
+  os.apr\skiplist_preheight(input_sl)
   ```
 
   **C implementation:** [apr_skiplist.c:810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-810)
@@ -8798,14 +8798,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
+- [`os.skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941)
 
   Return the previous element in the skip list. If iter points to a NULL value on entry, NULL will be returned.
 
   **Call shape [`apr_skiplist_previous`](../../docs/core_catalog/bindings/os.lm2#L941):**
 
   ```lm2
-  os\apr\skiplist_previous(input_sl input_iter)
+  os.apr\skiplist_previous(input_sl input_iter)
   ```
 
   **C implementation:** [apr_skiplist.c:424](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-424)
@@ -8818,14 +8818,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
+- [`os.skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795)
 
   Remove an element from the skip list using the existing comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned. If no comparison function has been set for the skip list, the element will not be removed and 0 will be returned.
 
   **Call shape [`apr_skiplist_remove`](../../docs/core_catalog/bindings/os.lm2#L795):**
 
   ```lm2
-  os\apr\skiplist_remove(input_sl input_data input_myfree)
+  os.apr\skiplist_remove(input_sl input_data input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:746](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-746)
@@ -8838,14 +8838,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
+- [`os.skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704)
 
   Remove all elements from the skip list.
 
   **Call shape [`apr_skiplist_remove_all`](../../docs/core_catalog/bindings/os.lm2#L704):**
 
   ```lm2
-  os\apr\skiplist_remove_all(input_sl input_myfree)
+  os.apr\skiplist_remove_all(input_sl input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:751](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-751)
@@ -8858,14 +8858,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
+- [`os.skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830)
 
   Remove an element from the skip list using the specified comparison function for locating the element. In the case of duplicates, the 1st entry will be removed. If the element is not found, 0 will be returned. Otherwise, the heightXXX will be returned.
 
   **Call shape [`apr_skiplist_remove_compare`](../../docs/core_catalog/bindings/os.lm2#L830):**
 
   ```lm2
-  os\apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
+  os.apr\skiplist_remove_compare(input_sl input_data input_myfree input_comp)
   ```
 
   **C implementation:** [apr_skiplist.c:717](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-717)
@@ -8878,14 +8878,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
+- [`os.skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919)
 
   Remove a node from the skip list.
 
   **Call shape [`apr_skiplist_remove_node`](../../docs/core_catalog/bindings/os.lm2#L919):**
 
   ```lm2
-  os\apr\skiplist_remove_node(input_sl input_iter input_myfree)
+  os.apr\skiplist_remove_node(input_sl input_iter input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:700](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-700)
@@ -8898,14 +8898,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
+- [`os.skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811)
 
   Add an element into the skip list using the existing comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
   **Call shape [`apr_skiplist_replace`](../../docs/core_catalog/bindings/os.lm2#L811):**
 
   ```lm2
-  os\apr\skiplist_replace(input_sl input_data input_myfree)
+  os.apr\skiplist_replace(input_sl input_data input_myfree)
   ```
 
   **C implementation:** [apr_skiplist.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-630)
@@ -8918,14 +8918,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
+- [`os.skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848)
 
   Add an element into the skip list using the specified comparison function removing the existing duplicates. If no comparison function has been set for the skip list, the element will not be inserted, none will be replaced, and NULL will be returned.
 
   **Call shape [`apr_skiplist_replace_compare`](../../docs/core_catalog/bindings/os.lm2#L848):**
 
   ```lm2
-  os\apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
+  os.apr\skiplist_replace_compare(input_sl input_data input_myfree input_comp)
   ```
 
   **C implementation:** [apr_skiplist.c:620](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Ftables%2Fapr_skiplist.c&lang=en#line-620)
@@ -8938,14 +8938,14 @@ A skip list retains elements under a comparison order and supports lookup, inser
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
+- [`os.skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549)
 
   Return the size of the list (number of elements), in O(1).
 
   **Call shape [`apr_skiplist_size`](../../docs/core_catalog/bindings/os.lm2#L1549):**
 
   ```lm2
-  os\apr\skiplist_size(input_sl)
+  os.apr\skiplist_size(input_sl)
   ```
 
   <a id="worked-capi_22aaadfb0d4800eb"></a>
@@ -8954,7 +8954,7 @@ A skip list retains elements under a comparison order and supports lookup, inser
   Compare the result of `skiplist_size` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :size_t os\apr\skiplist_size(sl)
+  measured :size_t os.apr\skiplist_size(sl)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -8980,12 +8980,12 @@ Supporting functions compare and convert textual values.
 | `buffer`, `len` | UCS-2 → UTF-8 writes buffer with byte capacity len. |
 | `a`, `b`, `n` | Case-insensitive comparison takes two strings; n limits comparison to their first n bytes. |
 
-- [`os\char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
+- [`os.char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181)
 
   **Call shape [`gb_char_first_occurence`](../../docs/core_catalog/bindings/os.lm2#L2181):**
 
   ```lm2
-  os\gb\char_first_occurence(input_str input_c)
+  os.gb\char_first_occurence(input_str input_c)
   ```
 
   **Implementation in header:** [gb.h:6260](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6260) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
@@ -8998,12 +8998,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
+- [`os.char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030)
 
   **Call shape [`gb_char_is_alpha`](../../docs/core_catalog/bindings/os.lm2#L2030):**
 
   ```lm2
-  os\gb\char_is_alpha(input_c)
+  os.gb\char_is_alpha(input_c)
   ```
 
   **Implementation in header:** [gb.h:6040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6040) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -9016,12 +9016,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
+- [`os.char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035)
 
   **Call shape [`gb_char_is_alphanumeric`](../../docs/core_catalog/bindings/os.lm2#L2035):**
 
   ```lm2
-  os\gb\char_is_alphanumeric(input_c)
+  os.gb\char_is_alphanumeric(input_c)
   ```
 
   <a id="worked-capi_b9545684c2539ab4"></a>
@@ -9032,9 +9032,9 @@ Supporting functions compare and convert textual values.
   ```lm2
   ReadCharIsAlphanumeric:
       c :char
-      return: os\gb\b32
+      return: os.gb\b32
       run:
-          return: os\gb\char_is_alphanumeric(c)
+          return: os.gb\char_is_alphanumeric(c)
   ```
 
   Calling `run` yields a `b32` value that another method of the same input type can receive.
@@ -9049,12 +9049,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
+- [`os.char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040)
 
   **Call shape [`gb_char_is_digit`](../../docs/core_catalog/bindings/os.lm2#L2040):**
 
   ```lm2
-  os\gb\char_is_digit(input_c)
+  os.gb\char_is_digit(input_c)
   ```
 
   **Implementation in header:** [gb.h:6026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6026) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -9067,12 +9067,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
+- [`os.char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045)
 
   **Call shape [`gb_char_is_hex_digit`](../../docs/core_catalog/bindings/os.lm2#L2045):**
 
   ```lm2
-  os\gb\char_is_hex_digit(input_c)
+  os.gb\char_is_hex_digit(input_c)
   ```
 
   **Implementation in header:** [gb.h:6032](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6032) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -9085,12 +9085,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
+- [`os.char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050)
 
   **Call shape [`gb_char_is_space`](../../docs/core_catalog/bindings/os.lm2#L2050):**
 
   ```lm2
-  os\gb\char_is_space(input_c)
+  os.gb\char_is_space(input_c)
   ```
 
   **Implementation in header:** [gb.h:6015](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6015) · [LMX adapter: os.lm2:2025](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2025)
@@ -9103,12 +9103,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
+- [`os.char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187)
 
   **Call shape [`gb_char_last_occurence`](../../docs/core_catalog/bindings/os.lm2#L2187):**
 
   ```lm2
-  os\gb\char_last_occurence(input_str input_c)
+  os.gb\char_last_occurence(input_str input_c)
   ```
 
   **Implementation in header:** [gb.h:6271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6271) · [LMX adapter: os.lm2:2174](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2174)
@@ -9121,14 +9121,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
+- [`os.char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016)
 
   /////////////////////////////////////////////////////////////
 
   **Call shape [`gb_char_to_lower`](../../docs/core_catalog/bindings/os.lm2#L2016):**
 
   ```lm2
-  os\gb\char_to_lower(input_c)
+  os.gb\char_to_lower(input_c)
   ```
 
   <details>
@@ -9148,12 +9148,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
+- [`os.char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021)
 
   **Call shape [`gb_char_to_upper`](../../docs/core_catalog/bindings/os.lm2#L2021):**
 
   ```lm2
-  os\gb\char_to_upper(input_c)
+  os.gb\char_to_upper(input_c)
   ```
 
   **Implementation in header:** [gb.h:6009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6009) · [LMX adapter: os.lm2:2010](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2010)
@@ -9166,12 +9166,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
+- [`os.digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059)
 
   **Call shape [`gb_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2059):**
 
   ```lm2
-  os\gb\digit_to_int(input_c)
+  os.gb\digit_to_int(input_c)
   ```
 
   **Implementation in header:** [gb.h:6051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6051) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
@@ -9184,12 +9184,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
+- [`os.hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064)
 
   **Call shape [`gb_hex_digit_to_int`](../../docs/core_catalog/bindings/os.lm2#L2064):**
 
   ```lm2
-  os\gb\hex_digit_to_int(input_c)
+  os.gb\hex_digit_to_int(input_c)
   ```
 
   **Implementation in header:** [gb.h:6055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6055) · [LMX adapter: os.lm2:2054](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2054)
@@ -9202,12 +9202,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
+- [`os.i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278)
 
   **Call shape [`gb_i64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2278):**
 
   ```lm2
-  os\gb\i64_to_str(input_value input_string input_base)
+  os.gb\i64_to_str(input_value input_string input_base)
   ```
 
   **Implementation in header:** [gb.h:6403](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6403) · [LMX adapter: os.lm2:2270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2270)
@@ -9220,12 +9220,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
+- [`os.u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591)
 
   **Call shape [`gb_u64_to_str`](../../docs/core_catalog/bindings/os.lm2#L2591):**
 
   ```lm2
-  os\gb\u64_to_str(input_value input_string input_base)
+  os.gb\u64_to_str(input_value input_string input_base)
   ```
 
   **Implementation in header:** [gb.h:6429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6429) · [LMX adapter: os.lm2:2583](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2583)
@@ -9238,12 +9238,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
+- [`os.ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578)
 
   **Call shape [`gb_ucs2_to_utf8`](../../docs/core_catalog/bindings/os.lm2#L2578):**
 
   ```lm2
-  os\gb\ucs2_to_utf8(input_buffer input_len input_str)
+  os.gb\ucs2_to_utf8(input_buffer input_len input_str)
   ```
 
   **Implementation in header:** [gb.h:6810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6810) · [LMX adapter: os.lm2:2569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2569)
@@ -9256,12 +9256,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
+- [`os.ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738)
 
   **Call shape [`gb_ucs2_to_utf8_buf`](../../docs/core_catalog/bindings/os.lm2#L2738):**
 
   ```lm2
-  os\gb\ucs2_to_utf8_buf(input_str)
+  os.gb\ucs2_to_utf8_buf(input_str)
   ```
 
   **Implementation in header:** [gb.h:6854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-6854) · [LMX adapter: os.lm2:2733](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2733)
@@ -9274,14 +9274,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
+- [`os.strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426)
 
   A couple of prototypes for functions in case some platform doesn't have it
 
   **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/os.lm2#L426):**
 
   ```lm2
-  os\apr\strcasecmp(input_a input_b)
+  os.apr\strcasecmp(input_a input_b)
   ```
 
   <details>
@@ -9301,12 +9301,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: Why a character, a byte and a visible letter have different lengths](../read.html?doc=html/reading/unicode-text.en.md&lang=en)
 
-- [`os\strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
+- [`os.strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468)
 
   **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/os.lm2#L468):**
 
   ```lm2
-  os\apr\strncasecmp(input_a input_b input_n)
+  os.apr\strncasecmp(input_a input_b input_n)
   ```
 
   **C implementation:** [apr_cpystrn.c:267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fstrings%2Fapr_cpystrn.c&lang=en#line-267)
@@ -9329,7 +9329,7 @@ LowercaseLetter:
     return: char
     run:
         code :char 65
-        return: os\gb\char_to_lower(code)
+        return: os.gb\char_to_lower(code)
 ```
 
 The result is 97, the code for a. This operation works on a single ASCII character.
@@ -9350,14 +9350,14 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `allocator_data`, `type`, `size`, `alignment`, `old_memory`, `old_size`, `flags` | The allocator callback takes the operation type, byte size/alignment and the old allocation for resize. |
 | `addr`, `vm`, `ptr` | VM alloc/free takes a requested address/mapping description; scratch is_in_use checks whether ptr belongs to an active scratch allocation. |
 
-- [`os\scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
+- [`os.scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728)
 
   Allocation Types: alloc, free, free_all, resize
 
   **Call shape [`gb_scratch_allocator`](../../docs/core_catalog/bindings/os.lm2#L2728):**
 
   ```lm2
-  os\gb\scratch_allocator(input_s)
+  os.gb\scratch_allocator(input_s)
   ```
 
   <a id="worked-capi_9ae8f54c876bbf9a"></a>
@@ -9367,10 +9367,10 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   ```lm2
   ReadScratchAllocator:
-      s :@os\gb\gbScratchMemory
-      return: os\gb\gbAllocator
+      s :@os.gb\gbScratchMemory
+      return: os.gb\gbAllocator
       run:
-          return: os\gb\scratch_allocator(s)
+          return: os.gb\scratch_allocator(s)
   ```
 
   Calling `run` yields a `gbAllocator` value that another method of the same input type can receive.
@@ -9385,12 +9385,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
+- [`os.scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299)
 
   **Call shape [`gb_scratch_allocator_proc`](../../docs/core_catalog/bindings/os.lm2#L2299):**
 
   ```lm2
-  os\gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
+  os.gb\scratch_allocator_proc(input_allocator_data input_type input_size input_alignment input_old_memory input_old_size input_flags)
   ```
 
   Source: [gb.h:1289](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-1289) · [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2283)
@@ -9401,12 +9401,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
+- [`os.scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538)
 
   **Call shape [`gb_scratch_memory_is_in_use`](../../docs/core_catalog/bindings/os.lm2#L2538):**
 
   ```lm2
-  os\gb\scratch_memory_is_in_use(input_s input_ptr)
+  os.gb\scratch_memory_is_in_use(input_s input_ptr)
   ```
 
   **Implementation in header:** [gb.h:5707](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5707) · [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2530)
@@ -9419,12 +9419,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
+- [`os.temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668)
 
   **Call shape [`gb_temp_arena_memory_begin`](../../docs/core_catalog/bindings/os.lm2#L2668):**
 
   ```lm2
-  os\gb\temp_arena_memory_begin(input_arena)
+  os.gb\temp_arena_memory_begin(input_arena)
   ```
 
   **Implementation in header:** [gb.h:5410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5410) · [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2663)
@@ -9437,12 +9437,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
+- [`os.temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121)
 
   **Call shape [`gb_temp_arena_memory_end`](../../docs/core_catalog/bindings/os.lm2#L2121):**
 
   ```lm2
-  os\gb\temp_arena_memory_end(input_tmp_mem)
+  os.gb\temp_arena_memory_end(input_tmp_mem)
   ```
 
   **Implementation in header:** [gb.h:5418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5418) · [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2117)
@@ -9455,12 +9455,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
+- [`os.vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311)
 
   **Call shape [`gb_vm_alloc`](../../docs/core_catalog/bindings/os.lm2#L2311):**
 
   ```lm2
-  os\gb\vm_alloc(input_addr input_size)
+  os.gb\vm_alloc(input_addr input_size)
   ```
 
   **Implementation in header — source variants:** [gb.h:5190](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5190) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304) · [gb.h:5251](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5251) · [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2304)
@@ -9473,12 +9473,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How a program allocates memory and releases it after use](../read.html?doc=html/reading/memory.en.md&lang=en)
 
-- [`os\vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
+- [`os.vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141)
 
   **Call shape [`gb_vm_free`](../../docs/core_catalog/bindings/os.lm2#L2141):**
 
   ```lm2
-  os\gb\vm_free(input_vm)
+  os.gb\vm_free(input_vm)
   ```
 
   **Implementation in header — source variants:** [gb.h:5198](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5198) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136) · [gb.h:5259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-5259) · [LMX adapter: os.lm2:2136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2136)
@@ -9500,12 +9500,12 @@ Queries return properties of the current platform, devices and available instruc
 | `width`, `height`, `bits_per_pixel` | Pixel dimensions and bits per pixel form a gbVideoMode value. |
 | `mode` | A gbVideoMode value is passed to the mode-availability check. |
 
-- [`os\video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
+- [`os.video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158)
 
   **Call shape [`gb_video_mode`](../../docs/core_catalog/bindings/os.lm2#L2158):**
 
   ```lm2
-  os\gb\video_mode(input_width input_height input_bits_per_pixel)
+  os.gb\video_mode(input_width input_height input_bits_per_pixel)
   ```
 
   **Implementation in header:** [gb.h:10763](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=en#line-10763) · [LMX adapter: os.lm2:2151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=en#line-2151)
@@ -9518,12 +9518,12 @@ Queries return properties of the current platform, devices and available instruc
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`os\video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
+- [`os.video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131)
 
   **Call shape [`gb_video_mode_is_valid`](../../docs/core_catalog/bindings/os.lm2#L2131):**
 
   ```lm2
-  os\gb\video_mode_is_valid(input_mode)
+  os.gb\video_mode_is_valid(input_mode)
   ```
 
   <a id="worked-capi_c9110a952cdb67a9"></a>
@@ -9533,10 +9533,10 @@ Queries return properties of the current platform, devices and available instruc
 
   ```lm2
   ReadVideoModeIsValid:
-      mode :os\gb\gbVideoMode
-      return: os\gb\b32
+      mode :os.gb\gbVideoMode
+      return: os.gb\b32
       run:
-          return: os\gb\video_mode_is_valid(mode)
+          return: os.gb\video_mode_is_valid(mode)
   ```
 
   Calling `run` yields a `b32` value that another method of the same input type can receive.

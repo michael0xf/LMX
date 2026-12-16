@@ -1,75 +1,6 @@
 <details>
-<summary>Связанные материалы (224)</summary>
+<summary>Связанные материалы (155)</summary>
 
-- [LMX adapter: geo.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4455)
-- [LMX adapter: geo.lm2:4469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4469)
-- [LMX adapter: geo.lm2:4478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4478)
-- [LMX adapter: geo.lm2:4492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4492)
-- [LMX adapter: geo.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4501)
-- [LMX adapter: geo.lm2:4516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4516)
-- [LMX adapter: geo.lm2:4527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4527)
-- [LMX adapter: geo.lm2:4537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4537)
-- [LMX adapter: geo.lm2:4546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4546)
-- [LMX adapter: geo.lm2:4558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4558)
-- [LMX adapter: geo.lm2:4575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4575)
-- [LMX adapter: geo.lm2:4592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4592)
-- [LMX adapter: geo.lm2:4604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4604)
-- [LMX adapter: geo.lm2:4615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4615)
-- [LMX adapter: geo.lm2:4626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4626)
-- [LMX adapter: geo.lm2:4645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4645)
-- [LMX adapter: geo.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4659)
-- [LMX adapter: geo.lm2:4671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4671)
-- [LMX adapter: geo.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4683)
-- [LMX adapter: geo.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4702)
-- [LMX adapter: geo.lm2:4715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4715)
-- [LMX adapter: geo.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4730)
-- [LMX adapter: geo.lm2:4745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4745)
-- [LMX adapter: geo.lm2:4760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4760)
-- [LMX adapter: geo.lm2:4775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4775)
-- [LMX adapter: geo.lm2:4788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4788)
-- [LMX adapter: geo.lm2:4801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4801)
-- [LMX adapter: geo.lm2:4816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4816)
-- [LMX adapter: geo.lm2:4828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4828)
-- [LMX adapter: geo.lm2:4842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4842)
-- [LMX adapter: geo.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4853)
-- [LMX adapter: geo.lm2:4865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4865)
-- [LMX adapter: geo.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4876)
-- [LMX adapter: geo.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4888)
-- [LMX adapter: geo.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4901)
-- [LMX adapter: geo.lm2:4918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4918)
-- [LMX adapter: geo.lm2:4930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4930)
-- [LMX adapter: geo.lm2:4945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4945)
-- [LMX adapter: geo.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4958)
-- [LMX adapter: geo.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4971)
-- [LMX adapter: geo.lm2:4984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4984)
-- [LMX adapter: geo.lm2:4998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4998)
-- [LMX adapter: geo.lm2:5014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5014)
-- [LMX adapter: geo.lm2:5026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5026)
-- [LMX adapter: geo.lm2:5041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5041)
-- [LMX adapter: geo.lm2:5053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5053)
-- [LMX adapter: geo.lm2:5066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5066)
-- [LMX adapter: geo.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5081)
-- [LMX adapter: geo.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5093)
-- [LMX adapter: geo.lm2:5108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5108)
-- [LMX adapter: geo.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5120)
-- [LMX adapter: geo.lm2:5134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134)
-- [LMX adapter: geo.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5148)
-- [LMX adapter: geo.lm2:5162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5162)
-- [Описание LMX: geospatial\_shapelib.lmx:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-100)
-- [Описание LMX: geospatial\_shapelib.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-101)
-- [Описание LMX: geospatial\_shapelib.lmx:112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-112)
-- [Описание LMX: geospatial\_shapelib.lmx:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-113)
-- [Описание LMX: geospatial\_shapelib.lmx:114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-114)
-- [Описание LMX: geospatial\_shapelib.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-122)
-- [Описание LMX: geospatial\_shapelib.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-123)
-- [Описание LMX: geospatial\_shapelib.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-126)
-- [Описание LMX: geospatial\_shapelib.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-127)
-- [Описание LMX: geospatial\_shapelib.lmx:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-130)
-- [Описание LMX: geospatial\_shapelib.lmx:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-132)
-- [Описание LMX: geospatial\_shapelib.lmx:58](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-58)
-- [Описание LMX: geospatial\_shapelib.lmx:72](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-72)
-- [Описание LMX: geospatial\_shapelib.lmx:73](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-73)
-- [Описание LMX: geospatial\_shapelib.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-74)
 - [Исходник C: shapefil.h:154 (shapelib: SASetupDefaultHooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154)
 - [Исходник C: shapefil.h:156 (shapelib: SASetupUtf8Hooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156)
 - [Исходник C: shapefil.h:273 (shapelib: SHPOpen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273)
@@ -301,16 +232,16 @@ Shapefile обычно представляет набор связанных ф
 Пример создаёт свой временный attributes.dbf.
 
 ```lmx
-table :geo\shapelib\DBFHandle geo\DBFCreate("attributes.dbf")
+table :geo.shapelib\DBFHandle geo.DBFCreate("attributes.dbf")
 Standard\assert(table != 0)
-Standard\assert(geo\DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
-Standard\assert(geo\DBFWriteDoubleAttribute(table 0 0 31.25))
-geo\DBFClose(table)
+Standard\assert(geo.DBFAddField(table "HEIGHT" ShapelibNative\doubleField() 10 2) = 0)
+Standard\assert(geo.DBFWriteDoubleAttribute(table 0 0 31.25))
+geo.DBFClose(table)
 ```
 
 Field width 10 и precision 2 позволяют сохранить 31.25.
 
-Пример и операции: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-7) · [geo\\DBFCreate](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4542) · [geo\\DBFAddField](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4570) · [geo\\DBFWriteDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4770) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4459).
+Полный пример: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-7).
 
 <a id="reading-figure-4"></a>
 
@@ -336,17 +267,17 @@ Field width 10 и precision 2 позволяют сохранить 31.25.
 Файл создан и закрыт предыдущим фрагментом.
 
 ```lmx
-table := geo\DBFOpen("attributes.dbf" "rb")
+table := geo.DBFOpen("attributes.dbf" "rb")
 Standard\assert(table != 0)
-Standard\assert(geo\DBFGetRecordCount(table) = 1 && geo\DBFGetFieldCount(table) = 1)
-Standard\assert(geo\DBFReadDoubleAttribute(table 0 0) = 31.25)
-geo\DBFClose(table)
+Standard\assert(geo.DBFGetRecordCount(table) = 1 && geo.DBFGetFieldCount(table) = 1)
+Standard\assert(geo.DBFReadDoubleAttribute(table 0 0) = 31.25)
+geo.DBFClose(table)
 Standard\assert(Standard\remove("attributes.dbf") = 0)
 ```
 
 Проверяются и dimensions table, и значение; затем fixture удаляется.
 
-Пример и операции: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-12) · [geo\\DBFOpen](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4523) · [geo\\DBFGetRecordCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4511) · [geo\\DBFGetFieldCount](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4506) · [geo\\DBFReadDoubleAttribute](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4679) · [geo\\DBFClose](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4459).
+Полный пример: [more\_science\_attribute\_table\_roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_science_attribute_table_roundtrip.lm3&lang=ru#line-12).
 
 <a id="reading-figure-5"></a>
 
@@ -365,15 +296,15 @@ CRS, coordinate reference system, сообщает, как понимать coor
 Ellipsoid и output variables объявлены; input — degrees.
 
 ```lmx
-geo\geod_init(@earth 6378137.0 1.0 / 298.257223563)
-geo\geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
-Standard\assert(math\fabs(distance - 111319.49079327357) < 1e-6)
-Standard\assert(math\fabs(bearing - 90.0) < 1e-12)
+geo.geod_init(@earth 6378137.0 1.0 / 298.257223563)
+geo.geod_inverse(@earth 0.0 0.0 0.0 1.0 @distance @bearing @endBearing)
+Standard\assert(math.fabs(distance - 111319.49079327357) < 1e-6)
+Standard\assert(math.fabs(bearing - 90.0) < 1e-12)
 ```
 
 Geodesic calculation учитывает модель Земли, а не умножает degrees на одну константу повсюду.
 
-Пример и операции: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15) · [geo\\geod\_init](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2297) · [geo\\geod\_inverse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-2059) · [math\\fabs](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-36711).
+Полный пример: [geodesic-equator-roundtrip.lm3](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fgeodesic-equator-roundtrip.lm3&lang=ru#line-15).
 
 <a id="reading-figure-6"></a>
 
@@ -565,77 +496,8 @@ Geodesic calculation учитывает модель Земли, а не умн�
 3. QGIS: ESRI Shapefile format — перевод [Dataset формата ESRI Shapefile состоит из нескольких файлов…](https://github.com/qgis/QGIS-Documentation/blob/master/docs/user_manual/managing_data_source/supported_data.rst#esri-shapefile-format).
 
 <details>
-<summary>Связанные материалы (224)</summary>
+<summary>Связанные материалы (155)</summary>
 
-- [LMX adapter: geo.lm2:4455](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4455)
-- [LMX adapter: geo.lm2:4469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4469)
-- [LMX adapter: geo.lm2:4478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4478)
-- [LMX adapter: geo.lm2:4492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4492)
-- [LMX adapter: geo.lm2:4501](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4501)
-- [LMX adapter: geo.lm2:4516](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4516)
-- [LMX adapter: geo.lm2:4527](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4527)
-- [LMX adapter: geo.lm2:4537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4537)
-- [LMX adapter: geo.lm2:4546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4546)
-- [LMX adapter: geo.lm2:4558](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4558)
-- [LMX adapter: geo.lm2:4575](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4575)
-- [LMX adapter: geo.lm2:4592](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4592)
-- [LMX adapter: geo.lm2:4604](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4604)
-- [LMX adapter: geo.lm2:4615](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4615)
-- [LMX adapter: geo.lm2:4626](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4626)
-- [LMX adapter: geo.lm2:4645](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4645)
-- [LMX adapter: geo.lm2:4659](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4659)
-- [LMX adapter: geo.lm2:4671](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4671)
-- [LMX adapter: geo.lm2:4683](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4683)
-- [LMX adapter: geo.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4702)
-- [LMX adapter: geo.lm2:4715](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4715)
-- [LMX adapter: geo.lm2:4730](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4730)
-- [LMX adapter: geo.lm2:4745](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4745)
-- [LMX adapter: geo.lm2:4760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4760)
-- [LMX adapter: geo.lm2:4775](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4775)
-- [LMX adapter: geo.lm2:4788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4788)
-- [LMX adapter: geo.lm2:4801](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4801)
-- [LMX adapter: geo.lm2:4816](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4816)
-- [LMX adapter: geo.lm2:4828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4828)
-- [LMX adapter: geo.lm2:4842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4842)
-- [LMX adapter: geo.lm2:4853](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4853)
-- [LMX adapter: geo.lm2:4865](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4865)
-- [LMX adapter: geo.lm2:4876](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4876)
-- [LMX adapter: geo.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4888)
-- [LMX adapter: geo.lm2:4901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4901)
-- [LMX adapter: geo.lm2:4918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4918)
-- [LMX adapter: geo.lm2:4930](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4930)
-- [LMX adapter: geo.lm2:4945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4945)
-- [LMX adapter: geo.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4958)
-- [LMX adapter: geo.lm2:4971](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4971)
-- [LMX adapter: geo.lm2:4984](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4984)
-- [LMX adapter: geo.lm2:4998](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-4998)
-- [LMX adapter: geo.lm2:5014](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5014)
-- [LMX adapter: geo.lm2:5026](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5026)
-- [LMX adapter: geo.lm2:5041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5041)
-- [LMX adapter: geo.lm2:5053](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5053)
-- [LMX adapter: geo.lm2:5066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5066)
-- [LMX adapter: geo.lm2:5081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5081)
-- [LMX adapter: geo.lm2:5093](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5093)
-- [LMX adapter: geo.lm2:5108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5108)
-- [LMX adapter: geo.lm2:5120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5120)
-- [LMX adapter: geo.lm2:5134](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5134)
-- [LMX adapter: geo.lm2:5148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5148)
-- [LMX adapter: geo.lm2:5162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fgeo.lm2&lang=ru#line-5162)
-- [Описание LMX: geospatial\_shapelib.lmx:100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-100)
-- [Описание LMX: geospatial\_shapelib.lmx:101](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-101)
-- [Описание LMX: geospatial\_shapelib.lmx:112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-112)
-- [Описание LMX: geospatial\_shapelib.lmx:113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-113)
-- [Описание LMX: geospatial\_shapelib.lmx:114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-114)
-- [Описание LMX: geospatial\_shapelib.lmx:122](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-122)
-- [Описание LMX: geospatial\_shapelib.lmx:123](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-123)
-- [Описание LMX: geospatial\_shapelib.lmx:126](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-126)
-- [Описание LMX: geospatial\_shapelib.lmx:127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-127)
-- [Описание LMX: geospatial\_shapelib.lmx:130](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-130)
-- [Описание LMX: geospatial\_shapelib.lmx:132](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-132)
-- [Описание LMX: geospatial\_shapelib.lmx:58](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-58)
-- [Описание LMX: geospatial\_shapelib.lmx:72](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-72)
-- [Описание LMX: geospatial\_shapelib.lmx:73](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-73)
-- [Описание LMX: geospatial\_shapelib.lmx:74](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fsource%2Fcatalog%2Fgeospatial_shapelib.lmx&lang=ru#line-74)
 - [Исходник C: shapefil.h:154 (shapelib: SASetupDefaultHooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-154)
 - [Исходник C: shapefil.h:156 (shapelib: SASetupUtf8Hooks)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-156)
 - [Исходник C: shapefil.h:273 (shapelib: SHPOpen)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fshapelib%2Fshapefil.h&lang=ru#line-273)

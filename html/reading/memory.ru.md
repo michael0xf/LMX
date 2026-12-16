@@ -1,40 +1,6 @@
 <details>
-<summary>Связанные материалы (129)</summary>
+<summary>Связанные материалы (95)</summary>
 
-- [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
-- [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
-- [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
-- [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
-- [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2543)
-- [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
-- [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721)
-- [LMX adapter: os.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4642)
-- [LMX adapter: os.lm2:4655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4655)
-- [LMX adapter: os.lm2:4676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4676)
-- [LMX adapter: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
-- [LMX adapter: os.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4702)
-- [LMX adapter: os.lm2:4717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4717)
-- [LMX adapter: os.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4732)
-- [LMX adapter: os.lm2:4744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4744)
-- [LMX adapter: os.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4800)
-- [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
-- [LMX adapter: os.lm2:4875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4875)
-- [LMX adapter: os.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4888)
-- [LMX adapter: os.lm2:4900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4900)
-- [LMX adapter: os.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4914)
-- [LMX adapter: os.lm2:4927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4927)
-- [LMX adapter: os.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4958)
-- [LMX adapter: os.lm2:4983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4983)
-- [LMX adapter: os.lm2:5009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5009)
-- [LMX adapter: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
-- [LMX adapter: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
-- [LMX adapter: os.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5049)
-- [LMX adapter: os.lm2:5059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5059)
-- [LMX adapter: os.lm2:5083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5083)
-- [LMX adapter: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
-- [LMX adapter: os.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5104)
-- [LMX adapter: os.lm2:5113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5113)
-- [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
 - [Исходник C: gb.h:1068 (gb: gb\_virtual\_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1068)
 - [Исходник C: gb.h:1069 (gb: gb\_vm\_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069)
 - [Исходник C: gb.h:1073 (gb: gb\_virtual\_memory\_page\_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1073)
@@ -214,15 +180,15 @@ Pool — запас памяти для нескольких allocations. TLSF �
 
 ### Место для одного объекта
 
-pool — уже созданный TLSF allocator с живым backing buffer, то есть памятью, из которой он выдаёт блоки. Запросим 64 bytes.
+pool — инициализированный TLSF allocator с живым backing buffer, запасом памяти для выдачи блоков. Фрагмент находится в операции с результатом int: при отказе она возвращает 1.
 
 ```lmx
-os\memory\tlsf\tlsf_malloc(pool 64)
+block :@ os.memory\tlsf\tlsf_malloc(pool 64)
+if: block = 0
+    return: 1
 ```
 
-Результат — pointer или null при нехватке места. До проверки результата нельзя записывать объект; backing buffer должен жить дольше блока.
-
-Пример и операции: [os\\memory\\tlsf\\tlsf\_malloc](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5603).
+После проверки block указывает на участок как минимум из 64 bytes. Только теперь в него можно записывать объект; backing buffer должен пережить этот блок.
 
 <a id="reading-figure-4"></a>
 
@@ -237,12 +203,10 @@ os\memory\tlsf\tlsf_malloc(pool 64)
 block — ненулевой результат успешного TLSF allocation. Пока блок жив, спросим его размер.
 
 ```lmx
-os\memory\tlsf\tlsf_block_size(block)
+allocated_bytes :size_t os.memory\tlsf\tlsf_block_size(block)
 ```
 
 Allocator может округлять размер. Полученное число описывает выделенный блок; оно не сообщает, сколько осмысленных элементов программа уже записала.
-
-Пример и операции: [os\\memory\\tlsf\\tlsf\_block\_size](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5684).
 
 <a id="reading-figure-5"></a>
 
@@ -261,12 +225,10 @@ Capacity — вместимость выделенного участка; lengt
 Все пользователи block уже закончили работу. pool — тот самый TLSF allocator, который выделил этот блок.
 
 ```lmx
-os\memory\tlsf\tlsf_free(pool block)
+os.memory\tlsf\tlsf_free(pool block)
 ```
 
 После вызова прежний pointer больше не разрешает чтение или запись. Внешняя переменная может всё ещё хранить адрес: освобождение не стирает все его копии.
-
-Пример и операции: [os\\memory\\tlsf\\tlsf\_free](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5558).
 
 <a id="reading-figure-6"></a>
 
@@ -633,42 +595,8 @@ os\memory\tlsf\tlsf_free(pool block)
 3. TLSF — Caveats — перевод [Thread safety не обеспечивается: её должен организовать пользователь…](https://github.com/mattconte/tlsf#caveats).
 
 <details>
-<summary>Связанные материалы (129)</summary>
+<summary>Связанные материалы (95)</summary>
 
-- [LMX adapter: os.lm2:2117](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2117)
-- [LMX adapter: os.lm2:2283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2283)
-- [LMX adapter: os.lm2:2304](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2304)
-- [LMX adapter: os.lm2:2530](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2530)
-- [LMX adapter: os.lm2:2543](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2543)
-- [LMX adapter: os.lm2:2663](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2663)
-- [LMX adapter: os.lm2:2721](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2721)
-- [LMX adapter: os.lm2:4642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4642)
-- [LMX adapter: os.lm2:4655](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4655)
-- [LMX adapter: os.lm2:4676](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4676)
-- [LMX adapter: os.lm2:4688](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4688)
-- [LMX adapter: os.lm2:4702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4702)
-- [LMX adapter: os.lm2:4717](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4717)
-- [LMX adapter: os.lm2:4732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4732)
-- [LMX adapter: os.lm2:4744](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4744)
-- [LMX adapter: os.lm2:4800](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4800)
-- [LMX adapter: os.lm2:4821](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4821)
-- [LMX adapter: os.lm2:4875](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4875)
-- [LMX adapter: os.lm2:4888](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4888)
-- [LMX adapter: os.lm2:4900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4900)
-- [LMX adapter: os.lm2:4914](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4914)
-- [LMX adapter: os.lm2:4927](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4927)
-- [LMX adapter: os.lm2:4958](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4958)
-- [LMX adapter: os.lm2:4983](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-4983)
-- [LMX adapter: os.lm2:5009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5009)
-- [LMX adapter: os.lm2:5023](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5023)
-- [LMX adapter: os.lm2:5037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5037)
-- [LMX adapter: os.lm2:5049](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5049)
-- [LMX adapter: os.lm2:5059](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5059)
-- [LMX adapter: os.lm2:5083](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5083)
-- [LMX adapter: os.lm2:5094](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5094)
-- [LMX adapter: os.lm2:5104](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5104)
-- [LMX adapter: os.lm2:5113](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-5113)
-- [LMX adapter: text.lm2:3147](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=ru#line-3147)
 - [Исходник C: gb.h:1068 (gb: gb\_virtual\_memory)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1068)
 - [Исходник C: gb.h:1069 (gb: gb\_vm\_alloc)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1069)
 - [Исходник C: gb.h:1073 (gb: gb\_virtual\_memory\_page\_size)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1073)

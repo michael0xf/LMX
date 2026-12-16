@@ -35,27 +35,27 @@ C99Help_control_extra_fixkalman:
     ---
     Fixture:
         entry :[]char "capi_a9346de9013bf90a"
-        adapter :[]char "math\\filter\\kalman_get_state_vector"
-        call :[]char "math\\filter\\kalman_get_state_vector"
+        adapter :[]char "math.filter\\kalman_get_state_vector"
+        call :[]char "math.filter\\kalman_get_state_vector"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "kf"
             meaning :[]char "A live kalman16_t initialized for 2 states and 1 input; x has rows 2, columns 1, errors 0 and both fixed-point entries zero."
     ---
     Contracts:
-        ObserveAliasesStateVector :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int)
-        ObserveMatrixRows :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
-        ObserveMatrixColumns :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
-        ObserveMatrixErrors :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
-        ObserveFirstRawFixedValue :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int32_t)
-        ObserveSecondRawFixedValue :: (input0 :@math\filter\fixkalman\kalman16_t; nativeResult :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int32_t)
+        ObserveAliasesStateVector :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int)
+        ObserveMatrixRows :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
+        ObserveMatrixColumns :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
+        ObserveMatrixErrors :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: uint)
+        ObserveFirstRawFixedValue :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int32_t)
+        ObserveSecondRawFixedValue :: (input0 :@math.filter\fixkalman\kalman16_t; nativeResult :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16; return: int32_t)
     ---
     Examples:
         usage:
-            kf :@math\filter\fixkalman\kalman16_t
-            return: @math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
+            kf :@math.filter\fixkalman\kalman16_t
+            return: @math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16
             run:
-                return: math\filter\kalman_get_state_vector(kf)
+                return: math.filter\kalman_get_state_vector(kf)
     ---
     Tests:
         file :[]char "control_extra_fixkalman.help.lm2"
@@ -95,7 +95,7 @@ C99Help_control_extra_fixkalman:
             resultType :[]char "int32_t"
             expected :[]char "0"
         behavior:
-            kf :@math\filter\fixkalman\kalman16_t
+            kf :@math.filter\fixkalman\kalman16_t
             observeAliasesStateVector :@C99Help_control_extra_fixkalman\Contracts\ObserveAliasesStateVector
             observeMatrixRows :@C99Help_control_extra_fixkalman\Contracts\ObserveMatrixRows
             observeMatrixColumns :@C99Help_control_extra_fixkalman\Contracts\ObserveMatrixColumns
@@ -111,8 +111,8 @@ C99Help_control_extra_fixkalman:
                 savedMatrixErrors :@C99Help_control_extra_fixkalman\Contracts\ObserveMatrixErrors observeMatrixErrors
                 savedFirstRawFixedValue :@C99Help_control_extra_fixkalman\Contracts\ObserveFirstRawFixedValue observeFirstRawFixedValue
                 savedSecondRawFixedValue :@C99Help_control_extra_fixkalman\Contracts\ObserveSecondRawFixedValue observeSecondRawFixedValue
-                input00_00 :@math\filter\fixkalman\kalman16_t kf
-                actual00 :@math\filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 C99Help_control_extra_fixkalman\Examples\usage\run(input00_00)
+                input00_00 :@math.filter\fixkalman\kalman16_t kf
+                actual00 :@math.filter\fixkalman\LEAF_RETURNS_NONNULL_NONNULL_HOT_PURE_EXTERN_INLINE_KALMAN_mf16 C99Help_control_extra_fixkalman\Examples\usage\run(input00_00)
                 observed0AliasesStateVector :int savedAliasesStateVector(input00_00 actual00)
                 if: observed0AliasesStateVector != (1)
                     return: 0

@@ -2,7 +2,7 @@
 /** Explicit ancestor links carried by each URL. No browser-history or storage inference. */
 import {parseRepositorySource} from './source-links.mjs';
 import {COMPACT_CONTEXT_PREFIX, encodeTrailTuples, decodeTrailTuples,
-  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs';
+  encodeArrivalTuple, decodeArrivalTuple} from './navigation-context-codec.mjs?v=55';
 
 export const NAVIGATION_TRAIL_PARAM = 'trail';
 export const CURRENT_ARRIVAL_PARAM = 'arrival';
@@ -45,7 +45,10 @@ function configuration(htmlDir) {
 
 function viewerUrl(value, config, base = config.site) {
   try {
-    if (/[\\\u0000-\u001f\u007f]/.test(String(value))) return null;
+    const text = String(value);
+    // A backslash is meaningful text in LMX captions carried by the query.
+    // It must still never be treated as a routing/path separator.
+    if (/[\u0000-\u001f\u007f]/.test(text) || /\\/.test(text.split(/[?#]/, 1)[0])) return null;
     const url = new URL(value, base);
     return url.origin === config.site.origin && !url.username && !url.password
       && config.paths.has(url.pathname) ? url : null;
@@ -183,7 +186,16 @@ function contextTuple(value, arrival = false) {
 /** Keep the compact context readable without exposing query or hash delimiters. */
 function navigationHref(url) {
   return url.href.replace(/([?&](?:trail|arrival)=)([^&]*)/g, (match, prefix, value) =>
-    prefix + value.replace(/%(?:3A|3B|7C|2F|40|7E|3D|21)/gi, token => decodeURIComponent(token)))
+    prefix + value.replace(/(?:%[0-9A-F]{2})+/gi, token => {
+      // URLSearchParams owns the single outer encoding layer. Restore printable
+      // characters in the href, keeping its actual query delimiters escaped.
+      // Browsers may percent-encode Unicode again when serializing a copied URL.
+      const decoded = decodeURIComponent(token);
+      return [...decoded].map(character => /^[\p{L}\p{N}\p{M}\p{P}\p{S}]$/u.test(character)
+        && !/[&#+%"'<>]/.test(character) ? character
+        : [...new TextEncoder().encode(character)].map(byte => '%' + byte.toString(16).toUpperCase().padStart(2, '0')).join(''))
+        .join('');
+    }))
     .replace(/([?&](?:doc|ref)=)([^&]*)/g, (match, prefix, value) => prefix + value.replace(/%2F/gi, '/'));
 }
 
@@ -327,12 +339,12 @@ export function currentPageLink(currentUrl, options = {}) {
   return {title:arrival.title, href:navigationHref(destination), current:true};
 }
 
-/** Jump to paragraph 31 on introduction; elsewhere restore its saved departure. */
+/** Jump to the stable paragraph-41 anchor; elsewhere restore the saved departure. */
 export function projectDocumentsLink(currentUrl, options = {}) {
   const config = configuration(options.htmlDir), current = viewerUrl(currentUrl, config);
   const from = current && canonicalViewerReference(current, options);
   let bookmark;
-  if (from?.fixedRoot) bookmark = {...from, position:'line-31'};
+  if (from?.fixedRoot) bookmark = {...from, position:'project-documents'};
   else bookmark = readNavigationTrail(currentUrl, options).find(entry => entry.fixedRoot);
   const fallback = entryReference('introduction', edition(current || new URL(config.html), options.language), config);
   const destination = new URL((bookmark || fallback).ref, config.site);

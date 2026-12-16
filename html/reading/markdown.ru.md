@@ -1,8 +1,6 @@
 <details>
-<summary>Связанные материалы (8)</summary>
+<summary>Связанные материалы (6)</summary>
 
-- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
-- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
 - [Исходник C: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59)
 - [Исходник C: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488)
 - [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte)
@@ -92,12 +90,10 @@ Inline parsing разбирает emphasis, links и code spans внутри т�
 source содержит шесть bytes *moon*; output_callback принимает output chunks, userdata — его живой context.
 
 ```lmx
-document\markup\md4c\md_html(source 6 output_callback userdata 0 0)
+document.markup\md4c\md_html(source 6 output_callback userdata 0 0)
 ```
 
 MD4C выдаёт HTML с em внутри paragraph. Output может приходить несколькими chunks: callback использует их длины, не предполагая одну NUL-terminated string.
-
-Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68106).
 
 <a id="reading-figure-4"></a>
 
@@ -112,12 +108,10 @@ Reader видит выделенное moon, а не сами delimiters.
 source содержит восемь bytes `*moon*`, включая два backticks; callback и userdata настроены как выше.
 
 ```lmx
-document\markup\md4c\md_html(source 8 output_callback userdata 0 0)
+document.markup\md4c\md_html(source 8 output_callback userdata 0 0)
 ```
 
 Теперь *moon* оказывается внутри code span, фрагмента inline code. Внутренние звёздочки видны читателю и не обозначают emphasis.
-
-Пример и операции: [document\\markup\\md4c\\md\_html](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68106).
 
 <a id="reading-figure-5"></a>
 
@@ -136,12 +130,10 @@ Renderer превращает parsed structure в HTML или другой фо�
 source содержит Markdown, source_size задаёт длину. parser — MD_PARSER с callbacks для blocks, spans и text; userdata хранит состояние обхода.
 
 ```lmx
-document\markup\md4c\md_parse(source source_size parser userdata)
+document.markup\md4c\md_parse(source source_size parser userdata)
 ```
 
 Так можно собрать список headings, не вырезая их regex из HTML. Parser events сообщают структуру; приложение само решает, какой результат построить.
-
-Пример и операции: [document\\markup\\md4c\\md\_parse](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68126).
 
 <a id="reading-figure-6"></a>
 
@@ -172,10 +164,8 @@ Callbacks позволяют выбрать нужный результат бе
 3. CommonMark 0.31.2 — Characters and lines — перевод [Любая последовательность characters является допустимым CommonMark document…](https://spec.commonmark.org/0.31.2/#characters-and-lines).
 
 <details>
-<summary>Связанные материалы (8)</summary>
+<summary>Связанные материалы (6)</summary>
 
-- [LMX adapter: document.lm2:68090](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68090)
-- [LMX adapter: document.lm2:68111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68111)
 - [Исходник C: md4c-html.h:59 (md4c: md\_html)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c-html.h&lang=ru#line-59)
 - [Исходник C: md4c.h:488 (md4c: md\_parse)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmd4c%2Fsrc%2Fmd4c.h&lang=ru#line-488)
 - [DevDocs: Байтовые строки: представление в C](https://devdocs.io/c/string/byte)

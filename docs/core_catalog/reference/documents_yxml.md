@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/documents_yxml.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\markup](../bindings/document.lm2#L68143).
+Адаптеры: [document.markup](../bindings/document.lm2#L68143).
 
 Версия: `66507906673b`.
 Записей: **4**; кандидатов вызова: **4**; scalar prototypes: **0**.
 
-Пакеты: `document\markup`.
+Пакеты: `document.markup`.
 CMake: `LMX::yxml`.
 
 | Категория | Записи |

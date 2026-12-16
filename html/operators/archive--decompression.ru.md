@@ -32,12 +32,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `data`, `numBlocks`, `state`, `delta`, `size` | AES изменяет `data` на месте, `numBlocks` считает 16-байтовые блоки. Delta также изменяет `data` на месте: `size` — число байтов, `delta` — расстояние до предыдущего байта, `state` сохраняет историю между порциями. |
 | `p` | Состояние BCJ2: содержит позиции его входных и выходных потоков. `Init` подготавливает состояние, `Encode` или `Decode` обрабатывает доступные данные. |
 
-- [`archive\AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6200)
+- [`archive.AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6200)
 
   **Форма вызова [`AesCbc_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6200):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCbc_Decode(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-48) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -48,12 +48,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6208)
+- [`archive.AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6208)
 
   **Форма вызова [`AesCbc_Decode_HW`](../../docs/core_catalog/bindings/archive.lm2#L6208):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCbc_Decode_HW(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-52) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -64,12 +64,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6216)
+- [`archive.AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6216)
 
   **Форма вызова [`AesCbc_Decode_HW_256`](../../docs/core_catalog/bindings/archive.lm2#L6216):**
 
   ```lm2
-  archive\lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
+  archive.lzma_sdk\AesCbc_Decode_HW_256(input_ivAes input_data input_numBlocks)
   ```
 
   Источник: [Aes.h:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FAes.h&lang=ru#line-55) · [LMX adapter: archive.lm2:6190](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6190)
@@ -80,7 +80,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6748)
+- [`archive.Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6748)
 
   **Результат:** SZ_OK
   SZ_ERROR_DATA : if данные в стартовых byte 5 stream BCJ2_STREAM_RC неверны.
@@ -88,7 +88,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`Bcj2Dec_Decode`](../../docs/core_catalog/bindings/archive.lm2#L6748):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Dec_Decode(input_p)
+  archive.lzma_sdk\Bcj2Dec_Decode(input_p)
   ```
 
   <a id="worked-capi_a7fbb0305abbd0f6"></a>
@@ -98,10 +98,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   ```lm2
   ReadBcj2DecDecode:
-      p :@archive\lzma_sdk\CBcj2Dec
-      return: archive\lzma_sdk\SRes
+      p :@archive.lzma_sdk\CBcj2Dec
+      return: archive.lzma_sdk\SRes
       run:
-          return: archive\lzma_sdk\Bcj2Dec_Decode(p)
+          return: archive.lzma_sdk\Bcj2Dec_Decode(p)
   ```
 
   При вызове `run` получим значение типа `SRes`. Его можно передать следующему методу с таким же типом входа.
@@ -116,14 +116,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6759)
+- [`archive.Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6759)
 
   Примечание. Bcj2Dec_Init() устанавливает (CBcj2Dec::ip = 0), если требуется свойство (ip != 0), вызывающая сторона должна установить CBcj2Dec::ip после Bcj2Dec_Init().
 
   **Форма вызова [`Bcj2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6759):**
 
   ```lm2
-  archive\lzma_sdk\Bcj2Dec_Init(input_p)
+  archive.lzma_sdk\Bcj2Dec_Init(input_p)
   ```
 
   <details>
@@ -143,12 +143,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5116)
+- [`archive.Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5116)
 
   **Форма вызова [`Delta_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5116):**
 
   ```lm2
-  archive\lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
+  archive.lzma_sdk\Delta_Decode(input_state input_delta input_data input_size)
   ```
 
   **Реализация C:** [Delta.c:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FDelta.c&lang=ru#line-89)
@@ -170,7 +170,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `unpackSize`, `folderIndex` | `Lzma86_GetUnpackSize` записывает распакованный размер в `unpackSize`. `folderIndex` выбирает блок архива 7z, размер которого требуется узнать. |
 | `maxBlockSize`, `windowSize`, `frameContentSize` | Размер максимального блока LZ4, окна Zstandard и распакованного кадра — в байтах. По ним вычисляется требуемая ёмкость буфера декодирования. |
 
-- [`archive\decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1257)
+- [`archive.decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1257)
 
   v1.8.2+
 
@@ -179,7 +179,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`LZ4_decoderRingBufferSize`](../../docs/core_catalog/bindings/archive.lm2#L1257):**
 
   ```lm2
-  archive\lz4\decoderRingBufferSize(input_maxBlockSize)
+  archive.lz4\decoderRingBufferSize(input_maxBlockSize)
   ```
 
   <a id="worked-capi_f34b805dd3ae6eeb"></a>
@@ -190,7 +190,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   ```lm2
   int:
       blockBytes := 65536
-      bufferBytes := archive\lz4\decoderRingBufferSize(blockBytes)
+      bufferBytes := archive.lz4\decoderRingBufferSize(blockBytes)
       usable := bufferBytes > 0
   ```
 
@@ -225,14 +225,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906)
+- [`archive.Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906)
 
   инициализация в однопоточном режиме
 
   **Форма вызова [`Lzma2DecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L6906):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMtProps_Init(input_p)
+  archive.lzma_sdk\Lzma2DecMtProps_Init(input_p)
   ```
 
   Источник: [Lzma2DecMt.h:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-24) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900) · [Lzma2DecMt.h:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-25) · [LMX adapter: archive.lm2:6900](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6900)
@@ -243,14 +243,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6340)
+- [`archive.Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6340)
 
   Lzma86_GetUnpackSize: In: src - входные данные srcLen - размер входных данных Out: unpackSize - размер несжатого stream Код возврата: SZ_OK - OK SZ_ERROR_INPUT_EOF - Ошибка в заголовках
 
   **Форма вызова [`Lzma86_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6340):**
 
   ```lm2
-  archive\lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
+  archive.lzma_sdk\Lzma86_GetUnpackSize(input_src input_srcLen input_unpackSize)
   ```
 
   Источник: [Lzma86.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-75) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329) · [Lzma86.h:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-87) · [LMX adapter: archive.lm2:6329](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6329)
@@ -261,7 +261,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5403)
+- [`archive.LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5403)
 
   LzmaProps_Decode — декодирует свойства
 
@@ -271,7 +271,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`LzmaProps_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5403):**
 
   ```lm2
-  archive\lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
+  archive.lzma_sdk\LzmaProps_Decode(input_p input_data input_size)
   ```
 
   **Реализация C:** [LzmaDec.c:1262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1262)
@@ -284,12 +284,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6412)
+- [`archive.SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6412)
 
   **Форма вызова [`SzAr_GetFolderUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L6412):**
 
   ```lm2
-  archive\lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
+  archive.lzma_sdk\SzAr_GetFolderUnpackSize(input_p input_folderIndex)
   ```
 
   **Реализация C:** [7zArcIn.c:816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zArcIn.c&lang=ru#line-816)
@@ -302,12 +302,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7319)
+- [`archive.XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7319)
 
   **Форма вызова [`XzDecMtProps_Init`](../../docs/core_catalog/bindings/archive.lm2#L7319):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMtProps_Init(input_p)
+  archive.lzma_sdk\XzDecMtProps_Init(input_p)
   ```
 
   Источник: [Xz.h:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-457) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314) · [Xz.h:455](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-455) · [LMX adapter: archive.lm2:7314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7314)
@@ -318,14 +318,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7472)
+- [`archive.XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7472)
 
   XzUnpacker_GetExtraSize() возвращает количество неподтвержденных byte, если он находится в состоянии (XZ_STATE_STREAM_HEADER) или в состоянии (XZ_STATE_STREAM_PADDING). Эти byte могут быть какими-то данными после архива xz или началом нового stream xz.
 
   **Форма вызова [`XzUnpacker_GetExtraSize`](../../docs/core_catalog/bindings/archive.lm2#L7472):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_GetExtraSize(input_p)
+  archive.lzma_sdk\XzUnpacker_GetExtraSize(input_p)
   ```
 
   <details>
@@ -344,12 +344,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7443)
+- [`archive.Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7443)
 
   **Форма вызова [`Xz_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7443):**
 
   ```lm2
-  archive\lzma_sdk\Xz_GetUnpackSize(input_p)
+  archive.lzma_sdk\Xz_GetUnpackSize(input_p)
   ```
 
   Источник: [Xz.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-130) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431) · [Xz.h:122](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-122) · [LMX adapter: archive.lm2:7431](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7431)
@@ -360,12 +360,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7489)
+- [`archive.Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7489)
 
   **Форма вызова [`Xzs_GetUnpackSize`](../../docs/core_catalog/bindings/archive.lm2#L7489):**
 
   ```lm2
-  archive\lzma_sdk\Xzs_GetUnpackSize(input_p)
+  archive.lzma_sdk\Xzs_GetUnpackSize(input_p)
   ```
 
   Источник: [Xz.h:150](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-150) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477) · [Xz.h:138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-138) · [LMX adapter: archive.lm2:7477](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7477)
@@ -376,14 +376,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16140)
+- [`archive.decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16140)
 
   < если размер содержимого фрейма неизвестен, введите frameContentSize == ZSTD_CONTENTSIZE_UNKNOWN
 
   **Форма вызова [`ZSTD_decodingBufferSize_min`](../../docs/core_catalog/bindings/archive.lm2#L16140):**
 
   ```lm2
-  archive\zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
+  archive.zstd\decodingBufferSize_min(input_windowSize input_frameContentSize)
   ```
 
   **Реализация C:** [zstd.c:45195](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45195)
@@ -396,7 +396,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14094)
+- [`archive.decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14094)
 
   `src` должен указывать на начало серии ZSTD закодированных и/или пропускаемых frame. `srcSize` должен быть размером _exact_ этой серии (т. е. на `src + srcSize` должна быть граница frame).
 
@@ -412,7 +412,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`ZSTD_decompressBound`](../../docs/core_catalog/bindings/archive.lm2#L14094):**
 
   ```lm2
-  archive\zstd\decompressBound(input_src input_srcSize)
+  archive.zstd\decompressBound(input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:43957](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43957)
@@ -425,7 +425,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14114)
+- [`archive.findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14114)
 
   `src` должен указывать на начало серии ZSTD закодированных и/или пропускаемых frame. `srcSize` должен быть размером _exact_ этой серии (т. е. на `src + srcSize` должна быть граница frame).
 
@@ -444,7 +444,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`ZSTD_findDecompressedSize`](../../docs/core_catalog/bindings/archive.lm2#L14114):**
 
   ```lm2
-  archive\zstd\findDecompressedSize(input_src input_srcSize)
+  archive.zstd\findDecompressedSize(input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:43786](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-43786)
@@ -457,7 +457,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\getDecompressedSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a30eb585b0e111be)
+- [`archive.getDecompressedSize`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_a30eb585b0e111be)
 
   **Форма вызова `ZSTD_getDecompressedSize`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -471,12 +471,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15889)
+- [`archive.nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15889)
 
   **Форма вызова [`ZSTD_nextSrcSizeToDecompress`](../../docs/core_catalog/bindings/archive.lm2#L15889):**
 
   ```lm2
-  archive\zstd\nextSrcSizeToDecompress(input_dctx)
+  archive.zstd\nextSrcSizeToDecompress(input_dctx)
   ```
 
   **Реализация C:** [zstd.c:44394](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44394)
@@ -502,7 +502,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `dctxPtr`, `version`, `stream_size`, `window` | `dctxPtr` принимает новый контекст LZ4F, `version` передаёт `LZ4F_VERSION`. В zlib `version` — `ZLIB_VERSION`, `stream_size` — размер `z_stream`; `inflateBackInit_` получает готовое окно `window`. |
 | `pp`, `t`, `LZ4_stream`, `pDecomp` | Состояния LZMA2, рабочего потока LZMA, LZ4 и miniz соответственно; передают объект, созданный для того же семейства методов. |
 
-- [`archive\LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2499)
+- [`archive.LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2499)
 
   Создайте object LZ4F_dctx для отслеживания всех операций распаковки. предоставленный код должен быть LZ4F_VERSION. должно быть действительным. function заполняет @dctxPtr значением pointer на выделенный и инициализированный object LZ4F_dctx. @return — это errorCode, который можно протестировать с помощью LZ4F_isError(). memory dctx можно освободить с помощью LZ4F_freeDecompressionContext(); Результат LZ4F_freeDecompressionContext() указывает текущее состояние decompressionContext при выпуске. То есть должно быть == 0, если распаковка была завершена полностью и правильно.
 
@@ -511,7 +511,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`LZ4F_createDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2499):**
 
   ```lm2
-  archive\lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
+  archive.lz4\LZ4F_createDecompressionContext(input_dctxPtr input_version)
   ```
 
   <details>
@@ -534,12 +534,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1300)
+- [`archive.LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1300)
 
   **Форма вызова [`LZ4F_createDecompressionContext_advanced`](../../docs/core_catalog/bindings/archive.lm2#L1300):**
 
   ```lm2
-  archive\lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
+  archive.lz4\LZ4F_createDecompressionContext_advanced(input_customMem input_version)
   ```
 
   **Реализация C:** [lz4frame.c:2754](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2754)
@@ -552,12 +552,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2755)
+- [`archive.LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2755)
 
   **Форма вызова [`LZ4F_freeDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2755):**
 
   ```lm2
-  archive\lz4\LZ4F_freeDecompressionContext(input_dctx)
+  archive.lz4\LZ4F_freeDecompressionContext(input_dctx)
   ```
 
   **Реализация C:** [lz4frame.c:2783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4frame.c&lang=ru#line-2783)
@@ -570,14 +570,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2767)
+- [`archive.LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2767)
 
   добавлено в v1.8.0. В случае ошибки context остается в состоянии "undefined". В этом случае необходимо сбросить его перед повторным использованием. Этот method также можно использовать для резкой остановки любой незавершенной распаковки и запуска новой, используя те же ресурсы context.
 
   **Форма вызова [`LZ4F_resetDecompressionContext`](../../docs/core_catalog/bindings/archive.lm2#L2767):**
 
   ```lm2
-  archive\lz4\LZ4F_resetDecompressionContext(input_dctx)
+  archive.lz4\LZ4F_resetDecompressionContext(input_dctx)
   ```
 
   <details>
@@ -597,14 +597,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2663)
+- [`archive.createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2663)
 
   ===== function потоковой декомпрессии =====
 
   **Форма вызова [`LZ4_createStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2663):**
 
   ```lm2
-  archive\lz4\createStreamDecode()
+  archive.lz4\createStreamDecode()
   ```
 
   <a id="worked-capi_439c57dd8c21b6ec"></a>
@@ -613,7 +613,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сохраним адрес, возвращённый `createStreamDecode`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@archive\lz4\LZ4_streamDecode_t archive\lz4\createStreamDecode()
+  address :@archive.lz4\LZ4_streamDecode_t archive.lz4\createStreamDecode()
   hasAddress :int (address != 0)
   ```
 
@@ -629,12 +629,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2789)
+- [`archive.freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2789)
 
   **Форма вызова [`LZ4_freeStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L2789):**
 
   ```lm2
-  archive\lz4\freeStreamDecode(input_LZ4_stream)
+  archive.lz4\freeStreamDecode(input_LZ4_stream)
   ```
 
   **Реализация C:** [lz4.c:2693](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2693)
@@ -647,14 +647,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4230)
+- [`archive.Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4230)
 
   Z7_DECLARE_HANDLE(CLzma2DecMtHandle)
 
   **Форма вызова [`Lzma2DecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4230):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
+  archive.lzma_sdk\Lzma2DecMt_Create(input_alloc input_allocMid)
   ```
 
   Источник: [Lzma2DecMt.h:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-43) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223) · [Lzma2DecMt.h:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-45) · [LMX adapter: archive.lm2:4223](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4223)
@@ -665,12 +665,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4120)
+- [`archive.Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4120)
 
   **Форма вызова [`Lzma2DecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4120):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Destroy(input_p)
+  archive.lzma_sdk\Lzma2DecMt_Destroy(input_p)
   ```
 
   Источник: [Lzma2DecMt.h:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-46) · [LMX adapter: archive.lm2:4115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4115)
@@ -681,12 +681,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4302)
+- [`archive.Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4302)
 
   **Форма вызова [`Lzma2DecMt_Init`](../../docs/core_catalog/bindings/archive.lm2#L4302):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
+  archive.lzma_sdk\Lzma2DecMt_Init(input_pp input_prop input_props input_outDataSize input_finishMode input_inStream)
   ```
 
   Источник: [Lzma2DecMt.h:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-68) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285) · [Lzma2DecMt.h:22](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-22) · [LMX adapter: archive.lm2:4285](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4285)
@@ -697,12 +697,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5215)
+- [`archive.Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5215)
 
   **Форма вызова [`Lzma2Dec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5215):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
+  archive.lzma_sdk\Lzma2Dec_Allocate(input_p input_prop input_alloc)
   ```
 
   **Реализация C:** [Lzma2Dec.c:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-78)
@@ -715,12 +715,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5222)
+- [`archive.Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5222)
 
   **Форма вызова [`Lzma2Dec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5222):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
+  archive.lzma_sdk\Lzma2Dec_AllocateProbs(input_p input_prop input_alloc)
   ```
 
   **Реализация C:** [Lzma2Dec.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-71)
@@ -733,12 +733,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6895)
+- [`archive.Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6895)
 
   **Форма вызова [`Lzma2Dec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6895):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Init(input_p)
+  archive.lzma_sdk\Lzma2Dec_Init(input_p)
   ```
 
   **Реализация C:** [Lzma2Dec.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-85)
@@ -751,12 +751,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5376)
+- [`archive.LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5376)
 
   **Форма вызова [`LzmaDec_Allocate`](../../docs/core_catalog/bindings/archive.lm2#L5376):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
+  archive.lzma_sdk\LzmaDec_Allocate(input_p input_props input_propsSize input_alloc)
   ```
 
   **Реализация C:** [LzmaDec.c:1312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1312)
@@ -769,14 +769,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5387)
+- [`archive.LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5387)
 
   Существует два варианта выделения состояния для интерфейса словаря: 1) LzmaDec_Allocate / LzmaDec_Free 2) LzmaDec_AllocateProbs / LzmaDec_FreeProbs . Вы можете использовать вариант 2, если вы устанавливаете buffer словаря вручную. Для буферного интерфейса всегда необходимо использовать вариант 1.
 
   **Форма вызова [`LzmaDec_AllocateProbs`](../../docs/core_catalog/bindings/archive.lm2#L5387):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
+  archive.lzma_sdk\LzmaDec_AllocateProbs(input_p input_props input_propsSize input_alloc)
   ```
 
   <details>
@@ -798,12 +798,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
+- [`archive.LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301)
 
   **Форма вызова [`LzmaDec_Free`](../../docs/core_catalog/bindings/archive.lm2#L5301):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Free(input_p input_alloc)
+  archive.lzma_sdk\LzmaDec_Free(input_p input_alloc)
   ```
 
   **Реализация C:** [LzmaDec.c:1256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1256)
@@ -816,12 +816,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5307)
+- [`archive.LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5307)
 
   **Форма вызова [`LzmaDec_FreeProbs`](../../docs/core_catalog/bindings/archive.lm2#L5307):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
+  archive.lzma_sdk\LzmaDec_FreeProbs(input_p input_alloc)
   ```
 
   **Реализация C:** [LzmaDec.c:1244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-1244)
@@ -834,12 +834,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6931)
+- [`archive.LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6931)
 
   **Форма вызова [`LzmaDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L6931):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_Init(input_p)
+  archive.lzma_sdk\LzmaDec_Init(input_p)
   ```
 
   **Реализация C:** [LzmaDec.c:926](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaDec.c&lang=ru#line-926)
@@ -852,12 +852,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7104)
+- [`archive.MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7104)
 
   **Форма вызова [`MtDecThread_FreeInBufs`](../../docs/core_catalog/bindings/archive.lm2#L7104):**
 
   ```lm2
-  archive\lzma_sdk\MtDecThread_FreeInBufs(input_t)
+  archive.lzma_sdk\MtDecThread_FreeInBufs(input_t)
   ```
 
   Источник: [MtDec.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-56) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099) · [MtDec.h:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-54) · [LMX adapter: archive.lm2:7099](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7099)
@@ -868,14 +868,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7194)
+- [`archive.Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7194)
 
   Ppmd7a_* : исходный PPMdH
 
   **Форма вызова [`Ppmd7a_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7194):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
+  archive.lzma_sdk\Ppmd7a_RangeDec_Init(input_p)
   ```
 
   Источник: [Ppmd7.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-160) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187) · [Ppmd7.h:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-161) · [LMX adapter: archive.lm2:7187](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7187)
@@ -886,14 +886,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7201)
+- [`archive.Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7201)
 
   Ppmd7z_*: модифицированный PPMdH с кодером диапазона 7z.
 
   **Форма вызова [`Ppmd7z_RangeDec_Init`](../../docs/core_catalog/bindings/archive.lm2#L7201):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
+  archive.lzma_sdk\Ppmd7z_RangeDec_Init(input_p)
   ```
 
   <details>
@@ -914,12 +914,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4240)
+- [`archive.XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4240)
 
   **Форма вызова [`XzDecMt_Create`](../../docs/core_catalog/bindings/archive.lm2#L4240):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
+  archive.lzma_sdk\XzDecMt_Create(input_alloc input_allocMid)
   ```
 
   Источник: [Xz.h:463](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-463) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234) · [Xz.h:468](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-468) · [LMX adapter: archive.lm2:4234](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4234)
@@ -930,12 +930,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4157)
+- [`archive.XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4157)
 
   **Форма вызова [`XzDecMt_Destroy`](../../docs/core_catalog/bindings/archive.lm2#L4157):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Destroy(input_p)
+  archive.lzma_sdk\XzDecMt_Destroy(input_p)
   ```
 
   Источник: [Xz.h:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-469) · [LMX adapter: archive.lm2:4153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4153)
@@ -946,12 +946,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7367)
+- [`archive.XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7367)
 
   **Форма вызова [`XzUnpacker_Free`](../../docs/core_catalog/bindings/archive.lm2#L7367):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Free(input_p)
+  archive.lzma_sdk\XzUnpacker_Free(input_p)
   ```
 
   Источник: [Xz.h:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-285) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -962,12 +962,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7372)
+- [`archive.XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7372)
 
   **Форма вызова [`XzUnpacker_Init`](../../docs/core_catalog/bindings/archive.lm2#L7372):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Init(input_p)
+  archive.lzma_sdk\XzUnpacker_Init(input_p)
   ```
 
   Источник: [Xz.h:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-283) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -978,14 +978,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L161)
+- [`archive.heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L161)
 
   Выделите декодер с input buffer размером INPUT_BUFFER_SIZE byte, размером buffer расширения 2^WINDOW_SZ2 и размером упреждающего просмотра 2^lookahead_sz2. (Размеры оконного buffer и опережающего просмотра должны соответствовать настройкам, использованным при сжатии данных.) В случае ошибки возвращает NULL.
 
   **Форма вызова [`heatshrink_decoder_alloc`](../../docs/core_catalog/bindings/archive.lm2#L161):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
+  archive.heatshrink\heatshrink_decoder_alloc(input_input_buffer_size input_expansion_buffer_sz2 input_lookahead_sz2)
   ```
 
   **Реализация C:** [heatshrink_decoder.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-49)
@@ -998,14 +998,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L184)
+- [`archive.heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L184)
 
   Бесплатный декодер.
 
   **Форма вызова [`heatshrink_decoder_free`](../../docs/core_catalog/bindings/archive.lm2#L184):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_free(input_hsd)
+  archive.heatshrink\heatshrink_decoder_free(input_hsd)
   ```
 
   **Реализация C:** [heatshrink_decoder.c:72](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-72)
@@ -1018,14 +1018,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L191)
+- [`archive.heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L191)
 
   Сбросьте декодер.
 
   **Форма вызова [`heatshrink_decoder_reset`](../../docs/core_catalog/bindings/archive.lm2#L191):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_reset(input_hsd)
+  archive.heatshrink\heatshrink_decoder_reset(input_hsd)
   ```
 
   **Реализация C:** [heatshrink_decoder.c:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-80)
@@ -1038,14 +1038,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12826)
+- [`archive.inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12826)
 
   strm предоставляет function распределения memory в zalloc и zfree или Z_NULL для использования function распределения memory библиотеки.
 
   **Форма вызова [`inflateBackInit_`](../../docs/core_catalog/bindings/archive.lm2#L12826):**
 
   ```lm2
-  archive\zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
+  archive.zlib\inflateBackInit_(input_strm input_windowBits input_window input_version input_stream_size)
   ```
 
   <details>
@@ -1065,14 +1065,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9862)
+- [`archive.inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9862)
 
   Совместимость с zlib API. См. вызываемые function для документации.
 
   **Форма вызова [`inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9862):**
 
   ```lm2
-  archive\miniz\inflateInit(input_pStream)
+  archive.miniz\inflateInit(input_pStream)
   ```
 
   **Реализация в заголовке:** [miniz.h:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-542) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
@@ -1085,12 +1085,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8625)
+- [`archive.inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8625)
 
   **Форма вызова [`inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8625):**
 
   ```lm2
-  archive\miniz\inflateInit2(input_pStream input_window_bits)
+  archive.miniz\inflateInit2(input_pStream input_window_bits)
   ```
 
   **Реализация в заголовке:** [miniz.h:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-547) · [LMX adapter: archive.lm2:8618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8618)
@@ -1103,12 +1103,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12722)
+- [`archive.inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12722)
 
   **Форма вызова [`inflateInit2_`](../../docs/core_catalog/bindings/archive.lm2#L12722):**
 
   ```lm2
-  archive\zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
+  archive.zlib\inflateInit2_(input_strm input_windowBits input_version input_stream_size)
   ```
 
   **Реализация C:** [inflate.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-181)
@@ -1121,12 +1121,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12573)
+- [`archive.inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12573)
 
   **Форма вызова [`inflateInit_`](../../docs/core_catalog/bindings/archive.lm2#L12573):**
 
   ```lm2
-  archive\zlib\inflateInit_(input_strm input_version input_stream_size)
+  archive.zlib\inflateInit_(input_strm input_version input_stream_size)
   ```
 
   **Реализация C:** [inflate.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-222)
@@ -1139,14 +1139,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12689)
+- [`archive.inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12689)
 
   Эта function эквивалентна inflateEnd, за которым следует inflateInit, но не освобождает и не перераспределяет внутреннее состояние декомпрессии. stream сохранит атрибуты, которые могли быть установлены inflateInit2. total_in, total_out, adler, и инициализируются сообщения.
 
   **Форма вызова [`inflateReset2`](../../docs/core_catalog/bindings/archive.lm2#L12689):**
 
   ```lm2
-  archive\zlib\inflateReset2(input_strm input_windowBits)
+  archive.zlib\inflateReset2(input_strm input_windowBits)
   ```
 
   <details>
@@ -1166,12 +1166,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13047)
+- [`archive.inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13047)
 
   **Форма вызова [`inflateResetKeep`](../../docs/core_catalog/bindings/archive.lm2#L13047):**
 
   ```lm2
-  archive\zlib\inflateResetKeep(input_arg1)
+  archive.zlib\inflateResetKeep(input_arg1)
   ```
 
   **Реализация C:** [inflate.c:100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-100)
@@ -1184,12 +1184,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9867)
+- [`archive.inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9867)
 
   **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9867):**
 
   ```lm2
-  archive\miniz\inflateReset(input_pStream)
+  archive.miniz\inflateReset(input_pStream)
   ```
 
   **Реализация в заголовке:** [miniz.h:552](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-552) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
@@ -1202,14 +1202,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9892)
+- [`archive.mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9892)
 
   Инициализирует декомпрессор.
 
   **Форма вызова [`mz_inflateInit`](../../docs/core_catalog/bindings/archive.lm2#L9892):**
 
   ```lm2
-  archive\miniz\mz_inflateInit(input_pStream)
+  archive.miniz\mz_inflateInit(input_pStream)
   ```
 
   **Реализация C:** [miniz.c:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-407)
@@ -1222,14 +1222,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8633)
+- [`archive.mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8633)
 
   window_bits должен быть MZ_DEFAULT_WINDOW_BITS (для анализа верхнего и нижнего колонтитула zlib) или -MZ_DEFAULT_WINDOW_BITS (необработанное выкачивание).
 
   **Форма вызова [`mz_inflateInit2`](../../docs/core_catalog/bindings/archive.lm2#L8633):**
 
   ```lm2
-  archive\miniz\mz_inflateInit2(input_pStream input_window_bits)
+  archive.miniz\mz_inflateInit2(input_pStream input_window_bits)
   ```
 
   **Реализация C:** [miniz.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-371)
@@ -1242,14 +1242,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9899)
+- [`archive.mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9899)
 
   Быстро сбрасывает компрессор без необходимости ничего перераспределять. То же, что вызов mz_inflateEnd() с последующим mz_inflateInit()/mz_inflateInit2()..
 
   **Форма вызова [`mz_inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L9899):**
 
   ```lm2
-  archive\miniz\mz_inflateReset(input_pStream)
+  archive.miniz\mz_inflateReset(input_pStream)
   ```
 
   **Реализация C:** [miniz.c:412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-412)
@@ -1262,14 +1262,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9954)
+- [`archive.tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9954)
 
   размер structure и механизм распределения.
 
   **Форма вызова [`tinfl_decompressor_alloc`](../../docs/core_catalog/bindings/archive.lm2#L9954):**
 
   ```lm2
-  archive\miniz\tinfl_decompressor_alloc()
+  archive.miniz\tinfl_decompressor_alloc()
   ```
 
   **Реализация C:** [miniz_tinfl.c:760](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-760)
@@ -1282,12 +1282,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10154)
+- [`archive.tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10154)
 
   **Форма вызова [`tinfl_decompressor_free`](../../docs/core_catalog/bindings/archive.lm2#L10154):**
 
   ```lm2
-  archive\miniz\tinfl_decompressor_free(input_pDecomp)
+  archive.miniz\tinfl_decompressor_free(input_pDecomp)
   ```
 
   **Реализация C:** [miniz_tinfl.c:768](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-768)
@@ -1300,14 +1300,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13128)
+- [`archive.zlib\inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13128)
 
   Устанавливает stream назначения как полную копию исходного stream.
 
   **Форма вызова [`inflateReset`](../../docs/core_catalog/bindings/archive.lm2#L13128):**
 
   ```lm2
-  archive\zlib\inflateReset(input_strm)
+  archive.zlib\inflateReset(input_strm)
   ```
 
   <details>
@@ -1341,14 +1341,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `originalSize`, `targetOutputSize`, `maxOutputSize`, `compressedSize` | В LZ4 `originalSize` — точный распакованный размер; `compressedSize` — размер сжатого входа. Частичные формы отдельно принимают желаемый выход `targetOutputSize` и его предел `maxOutputSize`. Все размеры — в байтах. |
 | `decompressOptionsPtr` | Настройки текущего вызова LZ4F, включая обещание сохранять выходной буфер между вызовами при `stableDst`. |
 
-- [`archive\LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1800)
+- [`archive.LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1800)
 
   стабильно с версии 1.10 То же, что и LZ4F_decompress(), с использованием предопределенного словаря. Используется словарь "in place", без какой-либо предварительной обработки. * Он должен оставаться доступным на протяжении всего декодирования frame.
 
   **Форма вызова [`LZ4F_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1800):**
 
   ```lm2
-  archive\lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
+  archive.lz4\LZ4F_decompress_usingDict(input_dctxPtr input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dict input_dictSize input_decompressOptionsPtr)
   ```
 
   <details>
@@ -1371,7 +1371,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_fast_usingDict`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_413c69d70ce27de1)
+- [`archive.decompress_fast_usingDict`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_413c69d70ce27de1)
 
   **Форма вызова `LZ4_decompress_fast_usingDict`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1385,14 +1385,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1463)
+- [`archive.decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1463)
 
   Ведет себя так же, как LZ4_decompress_safe_partial(), с добавленной возможностью указать сегмент memory для прошлых данных. Совет по повышению производительности: скорость декомпрессии можно существенно увеличить, если dst == dictStart + dictSize..
 
   **Форма вызова [`LZ4_decompress_safe_partial_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1463):**
 
   ```lm2
-  archive\lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
+  archive.lz4\decompress_safe_partial_usingDict(input_src input_dst input_compressedSize input_targetOutputSize input_maxOutputSize input_dictStart input_dictSize)
   ```
 
   **Реализация C:** [lz4.c:2858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2858)
@@ -1405,14 +1405,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1372)
+- [`archive.decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1372)
 
   Работает так же, как комбинация LZ4_setStreamDecode() с последующим LZ4_decompress_safe_continue(). Однако он не имеет состояния: ему не требуется никакого состояния LZ4_streamDecode_t. Словарь считается стабильным: он должен оставаться доступным и неизмененным во время распаковки. Совет по производительности: скорость декомпрессии можно существенно увеличить, если dst == dictStart + dictSize..
 
   **Форма вызова [`LZ4_decompress_safe_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L1372):**
 
   ```lm2
-  archive\lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
+  archive.lz4\decompress_safe_usingDict(input_src input_dst input_srcSize input_dstCapacity input_dictStart input_dictSize)
   ```
 
   <details>
@@ -1434,12 +1434,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15121)
+- [`archive.decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15121)
 
   **Форма вызова [`ZSTD_decompressBegin_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15121):**
 
   ```lm2
-  archive\zstd\decompressBegin_usingDDict(input_dctx input_ddict)
+  archive.zstd\decompressBegin_usingDDict(input_dctx input_ddict)
   ```
 
   **Реализация C:** [zstd.c:44792](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44792)
@@ -1452,12 +1452,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14926)
+- [`archive.decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14926)
 
   **Форма вызова [`ZSTD_decompressBegin_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L14926):**
 
   ```lm2
-  archive\zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
+  archive.zstd\decompressBegin_usingDict(input_dctx input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:44776](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44776)
@@ -1470,7 +1470,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15074)
+- [`archive.decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15074)
 
   Распаковка с использованием переваренного словаря. Рекомендуется, когда один и тот же словарь используется несколько раз. Использует предоставленный DDict независимо от словарей, на которые есть ссылки в dctx. Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
@@ -1497,7 +1497,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`ZSTD_decompress_usingDDict`](../../docs/core_catalog/bindings/archive.lm2#L15074):**
 
   ```lm2
-  archive\zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
+  archive.zstd\decompress_usingDDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_ddict)
   ```
 
   **Реализация C:** [zstd.c:44851](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44851)
@@ -1510,14 +1510,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15051)
+- [`archive.decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15051)
 
   Распаковка с использованием известного словаря. Словарь должен быть идентичен тому, который использовался при сжатии. Примечание. Эта function загружает словарь, что приводит к значительной задержке запуска. Он предназначен для словаря, используемого только один раз. Примечание. При `dict == NULL || dictSize < 8` словарь не используется. Примечание. Сначала сеанс потоковой передачи @dctx сбрасывается, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only).
 
   **Форма вызова [`ZSTD_decompress_usingDict`](../../docs/core_catalog/bindings/archive.lm2#L15051):**
 
   ```lm2
-  archive\zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
+  archive.zstd\decompress_usingDict(input_dctx input_dst input_dstCapacity input_src input_srcSize input_dict input_dictSize)
   ```
 
   **Реализация C:** [zstd.c:44330](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44330)
@@ -1530,14 +1530,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12854)
+- [`archive.inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12854)
 
   Инициализирует словарь распаковки из заданной несжатой последовательности byte.
 
   **Форма вызова [`inflateGetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12854):**
 
   ```lm2
-  archive\zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
+  archive.zlib\inflateGetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   <details>
@@ -1559,14 +1559,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12880)
+- [`archive.inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12880)
 
   ZEXTERN int ZEXPORT inflateInit2(z_streamp стрм, int windowBits);
 
   **Форма вызова [`inflateSetDictionary`](../../docs/core_catalog/bindings/archive.lm2#L12880):**
 
   ```lm2
-  archive\zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
+  archive.zlib\inflateSetDictionary(input_strm input_dictionary input_dictLength)
   ```
 
   <a id="worked-capi_145ab89df2254791"></a>
@@ -1576,7 +1576,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   ```lm2
   int:
-      observed := archive\zlib\inflateSetDictionary(strm dictionary dictLength)
+      observed := archive.zlib\inflateSetDictionary(strm dictionary dictLength)
       matches := observed = expected
   ```
 
@@ -1631,7 +1631,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 | `bits`, `value` | В `*Prime` значение `bits` задаёт число младших битов `value`, добавляемых в битовый буфер потока. |
 | `srcFinished`, `finishMode`, `status` | XZ: `srcFinished` сообщает, что вход закончился; `finishMode` задаёт требование завершения. `status` принимает состояние декодера после обработки. |
 
-- [`archive\decompress_fast_continue`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_03c649b8bd70e8f7)
+- [`archive.decompress_fast_continue`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_03c649b8bd70e8f7)
 
   **Форма вызова `LZ4_decompress_fast_continue`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -1645,7 +1645,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1957)
+- [`archive.decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1957)
 
   Эта function декодирования позволяет распаковывать последовательные блоки в режиме "streaming". Отличие от обычных независимых блоков состоит в том, что новым блокам разрешено находить ссылки на предыдущие блоки. Блок представляет собой неделимый объект и должен быть полностью представлен function декомпрессии. LZ4_decompress_safe_continue() принимает только один блок за раз. Он создан по образцу `LZ4_decompress_safe()` и ведет себя аналогично.
 
@@ -1669,7 +1669,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`LZ4_decompress_safe_continue`](../../docs/core_catalog/bindings/archive.lm2#L1957):**
 
   ```lm2
-  archive\lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
+  archive.lz4\decompress_safe_continue(input_LZ4_streamDecode input_src input_dst input_srcSize input_dstCapacity)
   ```
 
   <details>
@@ -1695,7 +1695,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1919)
+- [`archive.setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1919)
 
   context LZ4_streamDecode_t можно выделить один раз и повторно использовать несколько раз. Используйте эту function, чтобы начать распаковку нового stream блоков. При желании можно установить словарь. Используйте NULL или размер 0 для сброса заказа. Словарь считается стабильным: он должен оставаться доступным и неизмененным во время следующей распаковки.
 
@@ -1704,7 +1704,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`LZ4_setStreamDecode`](../../docs/core_catalog/bindings/archive.lm2#L1919):**
 
   ```lm2
-  archive\lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
+  archive.lz4\setStreamDecode(input_LZ4_streamDecode input_dictionary input_dictSize)
   ```
 
   <details>
@@ -1727,7 +1727,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6107)
+- [`archive.XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6107)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). CODER_FINISH_ANY - используйте наименьшее количество входных byte CODER_FINISH_END - читайте маркер EndOfStream после декодирования
 
@@ -1749,7 +1749,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`XzUnpacker_Code`](../../docs/core_catalog/bindings/archive.lm2#L6107):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
+  archive.lzma_sdk\XzUnpacker_Code(input_p input_dest input_destLen input_src input_srcLen input_srcFinished input_finishMode input_status)
   ```
 
   Источник: [Xz.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-333) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071) · [Xz.h:365](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-365) · [LMX adapter: archive.lm2:6071](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6071)
@@ -1760,12 +1760,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6066)
+- [`archive.XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6066)
 
   **Форма вызова [`XzUnpacker_CodeFull`](../../docs/core_catalog/bindings/archive.lm2#L6066):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+  archive.lzma_sdk\XzUnpacker_CodeFull(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   Источник: [Xz.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-369) · [LMX adapter: archive.lm2:6047](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6047)
@@ -1776,12 +1776,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6042)
+- [`archive.XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6042)
 
   **Форма вызова [`XzUnpacker_Construct`](../../docs/core_catalog/bindings/archive.lm2#L6042):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
+  archive.lzma_sdk\XzUnpacker_Construct(input_p input_alloc)
   ```
 
   Источник: [Xz.h:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-281) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036) · [Xz.h:282](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-282) · [LMX adapter: archive.lm2:6036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6036)
@@ -1792,12 +1792,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7453)
+- [`archive.XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7453)
 
   **Форма вызова [`XzUnpacker_IsBlockFinished`](../../docs/core_catalog/bindings/archive.lm2#L7453):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
+  archive.lzma_sdk\XzUnpacker_IsBlockFinished(input_p)
   ```
 
   Источник: [Xz.h:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-408) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
@@ -1808,14 +1808,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7460)
+- [`archive.XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7460)
 
   Если вы декодируете полный stream(и) xz, то вы можете вызвать XzUnpacker_IsStreamWasFinished() после успешного XzUnpacker_CodeFull() или после последнего вызова XzUnpacker_Code().
 
   **Форма вызова [`XzUnpacker_IsStreamWasFinished`](../../docs/core_catalog/bindings/archive.lm2#L7460):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
+  archive.lzma_sdk\XzUnpacker_IsStreamWasFinished(input_p)
   ```
 
   Источник: [Xz.h:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-373) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448) · [Xz.h:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-378) · [LMX adapter: archive.lm2:7448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7448)
@@ -1826,14 +1826,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7379)
+- [`archive.XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7379)
 
   для случайного декодирования блоков: XzUnpacker_Init(); установите CXzUnpacker::streamFlags XzUnpacker_PrepareToRandomBlockDecoding() loop { XzUnpacker_Code() XzUnpacker_IsBlockFinished() }
 
   **Форма вызова [`XzUnpacker_PrepareToRandomBlockDecoding`](../../docs/core_catalog/bindings/archive.lm2#L7379):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
+  archive.lzma_sdk\XzUnpacker_PrepareToRandomBlockDecoding(input_p)
   ```
 
   Источник: [Xz.h:395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-395) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363) · [Xz.h:407](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-407) · [LMX adapter: archive.lm2:7363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7363)
@@ -1844,12 +1844,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6121)
+- [`archive.XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6121)
 
   **Форма вызова [`XzUnpacker_SetOutBuf`](../../docs/core_catalog/bindings/archive.lm2#L6121):**
 
   ```lm2
-  archive\lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
+  archive.lzma_sdk\XzUnpacker_SetOutBuf(input_p input_outBuf input_outBufSize)
   ```
 
   Источник: [Xz.h:284](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FXz.h&lang=ru#line-284) · [LMX adapter: archive.lm2:6112](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6112)
@@ -1860,14 +1860,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15878)
+- [`archive.decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15878)
 
   Инициализируйте безбуферный декодер, чтобы начать новый frame без словаря. parameter декомпрессии необходимо настроить перед вызовом этой function. Вызовите эту function ZSTD_decompressBegin_usingDict() или ZSTD_decompressBegin_usingDDict() перед первым вызовом ZSTD_decompressContinue() для каждого frame, в том числе после ZSTD_DCtx_reset(). Используйте варианты использования словаря, когда фрейму требуется словарь.
 
   **Форма вызова [`ZSTD_decompressBegin`](../../docs/core_catalog/bindings/archive.lm2#L15878):**
 
   ```lm2
-  archive\zstd\decompressBegin(input_dctx)
+  archive.zstd\decompressBegin(input_dctx)
   ```
 
   **Реализация C:** [zstd.c:44747](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44747)
@@ -1880,14 +1880,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15014)
+- [`archive.decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15014)
 
   Декодируйте следующую часть frame, инициализированного с помощью ZSTD_decompressBegin() или одного из его вариантов использования словаря. Эта function не инициализирует декодер. После завершения frame или сброса сеанса снова инициализируйте декодер, прежде чем вызывать эту function для нового frame.
 
   **Форма вызова [`ZSTD_decompressContinue`](../../docs/core_catalog/bindings/archive.lm2#L15014):**
 
   ```lm2
-  archive\zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
+  archive.zstd\decompressContinue(input_dctx input_dst input_dstCapacity input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:44447](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44447)
@@ -1900,7 +1900,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15163)
+- [`archive.decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15163)
 
   function потоковой декомпрессии.
 
@@ -1935,7 +1935,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   **Форма вызова [`ZSTD_decompressStream`](../../docs/core_catalog/bindings/archive.lm2#L15163):**
 
   ```lm2
-  archive\zstd\decompressStream(input_zds input_output input_input)
+  archive.zstd\decompressStream(input_zds input_output input_input)
   ```
 
   <details>
@@ -1959,14 +1959,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15098)
+- [`archive.decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15098)
 
   То же, что ZSTD_decompressStream(), но использует в качестве argument только целочисленные type. Это может быть полезно для связующих из динамических языков, у которых возникают проблемы с обработкой structure, содержащих pointer на memory.
 
   **Форма вызова [`ZSTD_decompressStream_simpleArgs`](../../docs/core_catalog/bindings/archive.lm2#L15098):**
 
   ```lm2
-  archive\zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
+  archive.zstd\decompressStream_simpleArgs(input_dctx input_dst input_dstCapacity input_dstPos input_src input_srcSize input_srcPos)
   ```
 
   **Реализация C:** [zstd.c:45621](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-45621)
@@ -1979,14 +1979,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L174)
+- [`archive.heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L174)
 
   Сообщите декодеру, что input stream завершен. Если return value — HSDR_FINISH_MORE, выходных данных все равно больше, поэтому вызовите heatshrink_decoder_poll и повторите.
 
   **Форма вызова [`heatshrink_decoder_finish`](../../docs/core_catalog/bindings/archive.lm2#L174):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_finish(input_hsd)
+  archive.heatshrink\heatshrink_decoder_finish(input_hsd)
   ```
 
   **Реализация C:** [heatshrink_decoder.c:337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-337)
@@ -1999,14 +1999,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L108)
+- [`archive.heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L108)
 
   Опрос выходных данных декодера, копирование не более byte OUT_BUF_SIZE в OUT_BUF (установка *OUTPUT_SIZE для фактического скопированного объема).
 
   **Форма вызова [`heatshrink_decoder_poll`](../../docs/core_catalog/bindings/archive.lm2#L108):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
+  archive.heatshrink\heatshrink_decoder_poll(input_hsd input_out_buf input_out_buf_size input_output_size)
   ```
 
   **Реализация C:** [heatshrink_decoder.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fheatshrink%2Fheatshrink_decoder.c&lang=ru#line-135)
@@ -2019,14 +2019,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L90)
+- [`archive.heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L90)
 
   Погрузить не более SIZE byte из IN_BUF в декодер. *INPUT_SIZE указывает, сколько byte было фактически упущено (в случае, если buffer был заполнен).
 
   **Форма вызова [`heatshrink_decoder_sink`](../../docs/core_catalog/bindings/archive.lm2#L90):**
 
   ```lm2
-  archive\heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
+  archive.heatshrink\heatshrink_decoder_sink(input_hsd input_in_buf input_size input_input_size)
   ```
 
   <details>
@@ -2046,14 +2046,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13114)
+- [`archive.inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13114)
 
   inflateBack() выполняет raw inflate с помощью одного вызова, используя интерфейс обратного вызова для ввода и вывода. Это потенциально более эффективно, чем inflate() для приложений файлового ввода-вывода, поскольку позволяет избежать копирования между выводом и скользящим окном, просто делая само окно output buffer. inflate() может работать быстрее на современных CPUs при использовании с большими buffer. inflateBack() доверяет приложению не изменять output buffer, переданный function вывода, по крайней мере, до тех пор, пока inflateBack() не вернет результат.
 
   **Форма вызова [`inflateBackEnd`](../../docs/core_catalog/bindings/archive.lm2#L13114):**
 
   ```lm2
-  archive\zlib\inflateBackEnd(input_strm)
+  archive.zlib\inflateBackEnd(input_strm)
   ```
 
   <details>
@@ -2093,12 +2093,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13065)
+- [`archive.inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13065)
 
   **Форма вызова [`inflateCodesUsed`](../../docs/core_catalog/bindings/archive.lm2#L13065):**
 
   ```lm2
-  archive\zlib\inflateCodesUsed(input_arg1)
+  archive.zlib\inflateCodesUsed(input_arg1)
   ```
 
   **Реализация C:** [inflate.c:1438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1438)
@@ -2111,14 +2111,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13087)
+- [`archive.inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13087)
 
   Пропускает недействительные сжатые данные до тех пор, пока не будет найдена возможная точка полной очистки (см. выше описание дефляции с помощью Z_FULL_FLUSH) или пока не будут пропущены все доступные входные данные. Выход не предусмотрен.
 
   **Форма вызова [`inflateCopy`](../../docs/core_catalog/bindings/archive.lm2#L13087):**
 
   ```lm2
-  archive\zlib\inflateCopy(input_dest input_source)
+  archive.zlib\inflateCopy(input_dest input_source)
   ```
 
   <details>
@@ -2142,14 +2142,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12749)
+- [`archive.inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12749)
 
   Эта function аналогична inflateReset, но она также позволяет изменять запросы на перенос и размер окна. parameter windowBits интерпретируется так же, как и для inflateInit2. Если размер окна изменен, то memory, выделенная для окна, освобождается, и при необходимости окно будет перераспределено с помощью function inflate().
 
   **Форма вызова [`inflatePrime`](../../docs/core_catalog/bindings/archive.lm2#L12749):**
 
   ```lm2
-  archive\zlib\inflatePrime(input_strm input_bits input_value)
+  archive.zlib\inflatePrime(input_strm input_bits input_value)
   ```
 
   <details>
@@ -2169,12 +2169,12 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9856)
+- [`archive.inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9856)
 
   **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9856):**
 
   ```lm2
-  archive\miniz\inflateEnd(input_pStream)
+  archive.miniz\inflateEnd(input_pStream)
   ```
 
   **Реализация в заголовке:** [miniz.h:562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-562) · [LMX adapter: archive.lm2:9841](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-9841)
@@ -2187,14 +2187,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9886)
+- [`archive.mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9886)
 
   Деинициализирует декомпрессор.
 
   **Форма вызова [`mz_inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L9886):**
 
   ```lm2
-  archive\miniz\mz_inflateEnd(input_pStream)
+  archive.miniz\mz_inflateEnd(input_pStream)
   ```
 
   <a id="worked-capi_9709811cc931661c"></a>
@@ -2203,7 +2203,7 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
   Сверим ответ `mz_inflateEnd` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive\miniz\mz_inflateEnd(pStream), matches := observed = expected
+  int: observed := archive.miniz\mz_inflateEnd(pStream), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -2218,14 +2218,14 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13122)
+- [`archive.zlib\inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13122)
 
   inflate распаковывает как можно больше данных и останавливается, когда input buffer становится пустым или output buffer заполняется. Это может привести к некоторой задержке вывода (чтение входных данных без создания каких-либо выходных данных), за исключением случаев принудительной очистки.
 
   **Форма вызова [`inflateEnd`](../../docs/core_catalog/bindings/archive.lm2#L13122):**
 
   ```lm2
-  archive\zlib\inflateEnd(input_strm)
+  archive.zlib\inflateEnd(input_strm)
   ```
 
   <details>
@@ -2286,10 +2286,10 @@ AES, BCJ2 и Delta преобразуют блоки своими алгорит
 
 ```lm2
 PendingOutput:
-    decoder :@archive\heatshrink\heatshrink_decoder
-    return: archive\heatshrink\HSD_finish_res
+    decoder :@archive.heatshrink\heatshrink_decoder
+    return: archive.heatshrink\HSD_finish_res
     run:
-        return: archive\heatshrink\heatshrink_decoder_finish(decoder)
+        return: archive.heatshrink\heatshrink_decoder_finish(decoder)
 ```
 
 Код `MORE` (1) означает, что ещё есть выходные данные. Заберите их через `heatshrink_decoder_poll` до повторной проверки.
@@ -2311,7 +2311,7 @@ PendingOutput:
 | `srcLen`, `finishMode`, `destLen`, `status`, `flush`, `srcSizePtr`, `dstSizePtr` | Указатели размеров сначала задают доступный вход и выходную ёмкость, затем получают использованные и записанные байты. `finishMode` задаёт требование завершения LZMA, `status` принимает состояние декодера; `flush` выбирает режим обработки zlib/miniz. |
 | `alloc`, `progress`, `pPut_buf_func`, `pPut_buf_user` | Аллокаторы, обработчик прогресса или callback передачи данных. Пользовательское состояние callback передают вместе с обработчиком. |
 
-- [`archive\LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1835)
+- [`archive.LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1835)
 
   Постепенно распаковывает frame LZ4 в предоставленные пользователем buffer.
 
@@ -2327,7 +2327,7 @@ PendingOutput:
   **Форма вызова [`LZ4F_decompress`](../../docs/core_catalog/bindings/archive.lm2#L1835):**
 
   ```lm2
-  archive\lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
+  archive.lz4\LZ4F_decompress(input_dctx input_dstBuffer input_dstSizePtr input_srcBuffer input_srcSizePtr input_dOptPtr)
   ```
 
   <details>
@@ -2385,7 +2385,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_fast`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_20884cc781464c6c)
+- [`archive.decompress_fast`](../../docs/core_catalog/bindings/help/systems_lz4.md#method-capi_20884cc781464c6c)
 
   **Форма вызова `LZ4_decompress_fast`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2399,7 +2399,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1328)
+- [`archive.decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1328)
 
   : точный полный размер сжатого блока. : размер buffer назначения (который должен быть уже выделен), предполагается верхняя граница распакованного размера.
 
@@ -2414,7 +2414,7 @@ PendingOutput:
   **Форма вызова [`LZ4_decompress_safe`](../../docs/core_catalog/bindings/archive.lm2#L1328):**
 
   ```lm2
-  archive\lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
+  archive.lz4\decompress_safe(input_src input_dst input_compressedSize input_dstCapacity)
   ```
 
   <details>
@@ -2434,7 +2434,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1441)
+- [`archive.decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1441)
 
   Распакуйте сжатый блок LZ4 размером 'srcSize' в позиции 'src' в целевой buffer 'dst' размера 'dstCapacity'. Будет декодировано до 'targetOutputSize' byte. function прекращает декодирование при достижении этой цели. Это может быть полезно для повышения производительности, когда требуется только начало блока.
 
@@ -2462,7 +2462,7 @@ PendingOutput:
   **Форма вызова [`LZ4_decompress_safe_partial`](../../docs/core_catalog/bindings/archive.lm2#L1441):**
 
   ```lm2
-  archive\lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
+  archive.lz4\decompress_safe_partial(input_src input_dst input_srcSize input_targetOutputSize input_dstCapacity)
   ```
 
   **Реализация C:** [lz4.c:2577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4.c&lang=ru#line-2577)
@@ -2475,14 +2475,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2045)
+- [`archive.favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2045)
 
   v1.8.2+ (экспериментальная) Опц. parser отдает предпочтение скорости распаковки над степенью сжатия. Применимо только к уровням >= LZ4HC_CLEVEL_OPT_MIN. Настройка сохраняется с помощью LZ4_resetStreamHC_fast() и LZ4_loadDictHC(), а сбрасывается с помощью LZ4_initStreamHC().
 
   **Форма вызова [`LZ4_favorDecompressionSpeed`](../../docs/core_catalog/bindings/archive.lm2#L2045):**
 
   ```lm2
-  archive\lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
+  archive.lz4\favorDecompressionSpeed(input_LZ4_streamHCPtr input_favor)
   ```
 
   **Реализация C:** [lz4hc.c:1725](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flz4%2Flib%2Flz4hc.c&lang=ru#line-1725)
@@ -2495,12 +2495,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4280)
+- [`archive.Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4280)
 
   **Форма вызова [`Lzma2DecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4280):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
+  archive.lzma_sdk\Lzma2DecMt_Decode(input_p input_prop input_props input_outStream input_outDataSize input_finishMode input_inStream input_inProcessed input_isMT input_progress)
   ```
 
   Источник: [Lzma2DecMt.h:48](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-48) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255) · [Lzma2DecMt.h:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-53) · [LMX adapter: archive.lm2:4255](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4255)
@@ -2511,12 +2511,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4320)
+- [`archive.Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4320)
 
   **Форма вызова [`Lzma2DecMt_Read`](../../docs/core_catalog/bindings/archive.lm2#L4320):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
+  archive.lzma_sdk\Lzma2DecMt_Read(input_pp input_data input_outSize input_inStreamProcessed)
   ```
 
   Источник: [Lzma2DecMt.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2DecMt.h&lang=ru#line-74) · [LMX adapter: archive.lm2:4307](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-4307)
@@ -2527,12 +2527,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5290)
+- [`archive.Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5290)
 
   **Форма вызова [`Lzma2Dec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5290):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+  archive.lzma_sdk\Lzma2Dec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   **Реализация C:** [Lzma2Dec.c:430](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-430)
@@ -2545,7 +2545,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5247)
+- [`archive.Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5247)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen или dicLimit). LZMA_FINISH_ANY -  используйте наименьшее количество входных byte LZMA_FINISH_END - прочтите маркер EndOfStream после декодирования
 
@@ -2559,7 +2559,7 @@ PendingOutput:
   **Форма вызова [`Lzma2Dec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5247):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
+  archive.lzma_sdk\Lzma2Dec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
   ```
 
   **Реализация C:** [Lzma2Dec.c:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-178)
@@ -2572,12 +2572,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5266)
+- [`archive.Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5266)
 
   **Форма вызова [`Lzma2Dec_Parse`](../../docs/core_catalog/bindings/archive.lm2#L5266):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
+  archive.lzma_sdk\Lzma2Dec_Parse(input_p input_outSize input_src input_srcLen input_checkFinishBlock)
   ```
 
   **Реализация C:** [Lzma2Dec.c:309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-309)
@@ -2590,7 +2590,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5045)
+- [`archive.Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5045)
 
   finishMode: имеет смысл только в том случае, если декодирование достигает предела вывода (*destLen). LZMA_FINISH_ANY - используйте наименьшее количество входных byte LZMA_FINISH_END - читайте маркер EndOfStream после декодирования
 
@@ -2603,7 +2603,7 @@ PendingOutput:
   **Форма вызова [`Lzma2Decode`](../../docs/core_catalog/bindings/archive.lm2#L5045):**
 
   ```lm2
-  archive\lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
+  archive.lzma_sdk\Lzma2Decode(input_dest input_destLen input_src input_srcLen input_prop input_finishMode input_status input_alloc)
   ```
 
   **Реализация C:** [Lzma2Dec.c:471](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma2Dec.c&lang=ru#line-471)
@@ -2616,14 +2616,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5015)
+- [`archive.Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5015)
 
   Lzma86_Decode: In: dest — выходные данные destLen — размер выходных данных src — входные данные srcLen — размер входных данных Out: destLen — размер обработанных выходных данных srcLen — размер обработанных входных данных Код возврата: SZ_OK - OK SZ_ERROR_DATA - Ошибка данных SZ_ERROR_MEM — memory allocation ошибка SZ_ERROR_UNSUPPORTED - неподдерживаемый файл SZ_ERROR_INPUT_EOF - ему нужно больше byte во input buffer
 
   **Форма вызова [`Lzma86_Decode`](../../docs/core_catalog/bindings/archive.lm2#L5015):**
 
   ```lm2
-  archive\lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
+  archive.lzma_sdk\Lzma86_Decode(input_dest input_destLen input_src input_srcLen)
   ```
 
   Источник: [Lzma86.h:89](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-89) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001) · [Lzma86.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzma86.h&lang=ru#line-107) · [LMX adapter: archive.lm2:5001](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5001)
@@ -2634,14 +2634,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5360)
+- [`archive.LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5360)
 
   Это zlib-подобный интерфейс. См. описание LzmaDec_DecodeToDic для получения информации о STEPS и возвращаемых результатах, но вы должны использовать LzmaDec_DecodeToBuf вместо LzmaDec_DecodeToDic, и вам не нужно работать с переменными CLzmaDec вручную.
 
   **Форма вызова [`LzmaDec_DecodeToBuf`](../../docs/core_catalog/bindings/archive.lm2#L5360):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
+  archive.lzma_sdk\LzmaDec_DecodeToBuf(input_p input_dest input_destLen input_src input_srcLen input_finishMode input_status)
   ```
 
   <details>
@@ -2664,7 +2664,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5333)
+- [`archive.LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5333)
 
   LzmaDec_DecodeToDic
 
@@ -2679,7 +2679,7 @@ PendingOutput:
   **Форма вызова [`LzmaDec_DecodeToDic`](../../docs/core_catalog/bindings/archive.lm2#L5333):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
+  archive.lzma_sdk\LzmaDec_DecodeToDic(input_p input_dicLimit input_src input_srcLen input_finishMode input_status)
   ```
 
   <details>
@@ -2705,7 +2705,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5078)
+- [`archive.LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5078)
 
   LzmaDecode
 
@@ -2720,7 +2720,7 @@ PendingOutput:
   **Форма вызова [`LzmaDecode`](../../docs/core_catalog/bindings/archive.lm2#L5078):**
 
   ```lm2
-  archive\lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
+  archive.lzma_sdk\LzmaDecode(input_dest input_destLen input_src input_srcLen input_propData input_propSize input_finishMode input_status input_alloc)
   ```
 
   <details>
@@ -2743,14 +2743,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7063)
+- [`archive.MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7063)
 
   MtDec_Code() возвращает: SZ_OK - в большинстве случаев MY_SRes_HRESULT_FROM_WRes(WRes_error) - в случае неожиданной ошибки в function обработки потоков.
 
   **Форма вызова [`MtDec_Code`](../../docs/core_catalog/bindings/archive.lm2#L7063):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Code(input_p)
+  archive.lzma_sdk\MtDec_Code(input_p)
   ```
 
   Источник: [MtDec.h:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-186) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056) · [MtDec.h:192](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-192) · [LMX adapter: archive.lm2:7056](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7056)
@@ -2761,12 +2761,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7089)
+- [`archive.MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7089)
 
   **Форма вызова [`MtDec_Construct`](../../docs/core_catalog/bindings/archive.lm2#L7089):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Construct(input_p)
+  archive.lzma_sdk\MtDec_Construct(input_p)
   ```
 
   Источник: [MtDec.h:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-183) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
@@ -2777,12 +2777,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7094)
+- [`archive.MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7094)
 
   **Форма вызова [`MtDec_Destruct`](../../docs/core_catalog/bindings/archive.lm2#L7094):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Destruct(input_p)
+  archive.lzma_sdk\MtDec_Destruct(input_p)
   ```
 
   Источник: [MtDec.h:184](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-184) · [LMX adapter: archive.lm2:7085](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7085)
@@ -2793,12 +2793,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7081)
+- [`archive.MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7081)
 
   **Форма вызова [`MtDec_GetCrossBuff`](../../docs/core_catalog/bindings/archive.lm2#L7081):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_GetCrossBuff(input_p)
+  archive.lzma_sdk\MtDec_GetCrossBuff(input_p)
   ```
 
   Источник: [MtDec.h:193](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-193) · [LMX adapter: archive.lm2:7076](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7076)
@@ -2809,12 +2809,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7072)
+- [`archive.MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7072)
 
   **Форма вызова [`MtDec_PrepareRead`](../../docs/core_catalog/bindings/archive.lm2#L7072):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_PrepareRead(input_p)
+  archive.lzma_sdk\MtDec_PrepareRead(input_p)
   ```
 
   Источник: [MtDec.h:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-195) · [LMX adapter: archive.lm2:7067](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7067)
@@ -2825,12 +2825,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5546)
+- [`archive.MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5546)
 
   **Форма вызова [`MtDec_Read`](../../docs/core_catalog/bindings/archive.lm2#L5546):**
 
   ```lm2
-  archive\lzma_sdk\MtDec_Read(input_p input_inLim)
+  archive.lzma_sdk\MtDec_Read(input_p input_inLim)
   ```
 
   Источник: [MtDec.h:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FMtDec.h&lang=ru#line-196) · [LMX adapter: archive.lm2:5539](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-5539)
@@ -2841,12 +2841,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7141)
+- [`archive.Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7141)
 
   **Форма вызова [`Ppmd7a_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7141):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
+  archive.lzma_sdk\Ppmd7a_DecodeSymbol(input_p)
   ```
 
   Источник: [Ppmd7.h:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7.h&lang=ru#line-163) · [LMX adapter: archive.lm2:7136](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-7136)
@@ -2857,14 +2857,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7147)
+- [`archive.Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7147)
 
   Z7_FORCE_INLINE статический
 
   **Форма вызова [`Ppmd7z_DecodeSymbol`](../../docs/core_catalog/bindings/archive.lm2#L7147):**
 
   ```lm2
-  archive\lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
+  archive.lzma_sdk\Ppmd7z_DecodeSymbol(input_p)
   ```
 
   **Реализация C:** [Ppmd7Dec.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FPpmd7Dec.c&lang=ru#line-64)
@@ -2877,12 +2877,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6435)
+- [`archive.SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6435)
 
   **Форма вызова [`SzAr_DecodeFolder`](../../docs/core_catalog/bindings/archive.lm2#L6435):**
 
   ```lm2
-  archive\lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
+  archive.lzma_sdk\SzAr_DecodeFolder(input_p input_folderIndex input_stream input_startPos input_outBuffer input_outSize input_allocMain)
   ```
 
   **Реализация C:** [7zDec.c:630](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2F7zDec.c&lang=ru#line-630)
@@ -2895,14 +2895,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4491)
+- [`archive.XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4491)
 
   XzDecMt_Decode() SRes: это комбинированный результат декодирования. Он также равен stat->CombinedRes.
 
   **Форма вызова [`XzDecMt_Decode`](../../docs/core_catalog/bindings/archive.lm2#L4491):**
 
   ```lm2
-  archive\lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
+  archive.lzma_sdk\XzDecMt_Decode(input_p input_props input_outDataSize input_finishMode input_outStream input_inStream input_stat input_isMT input_progress)
   ```
 
   <details>
@@ -2922,7 +2922,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompress`](../../docs/core_catalog/bindings/archive.lm2#L15446)
+- [`archive.decompress`](../../docs/core_catalog/bindings/archive.lm2#L15446)
 
   `compressedSize` : должен иметь размер _exact_ некоторого количества сжатых и/или пропускаемых frame. С помощью этого method можно одновременно распаковать несколько сжатых frame. Результатом будет объединение всех распакованных frame подряд. `dstCapacity` — это верхняя граница originalSize для регенерации. Распакованный размер первого frame можно извлечь с помощью ZSTD_getFrameContentSize(). Если максимальная верхняя граница неизвестна, лучше использовать потоковый режим для распаковки данных.
 
@@ -2952,7 +2952,7 @@ PendingOutput:
   **Форма вызова [`ZSTD_decompress`](../../docs/core_catalog/bindings/archive.lm2#L15446):**
 
   ```lm2
-  archive\zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
+  archive.zstd\decompress(input_dst input_dstCapacity input_src input_compressedSize)
   ```
 
   **Реализация C:** [zstd.c:44373](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44373)
@@ -2965,7 +2965,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf8b1a4f34d984b4)
+- [`archive.decompressBlock`](../../docs/core_catalog/bindings/help/archives_zstd.md#method-capi_bf8b1a4f34d984b4)
 
   **Форма вызова `ZSTD_decompressBlock`:** Не удалось разрешить извлечённое исходное объявление; Результат: для type C необходимо определить соответствующее объявление
 
@@ -2979,14 +2979,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15026)
+- [`archive.decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15026)
 
   То же, что и ZSTD_decompress(), требует выделенного ZSTD_DCtx. Совместим с липкими parameter (см. ниже). Сначала сбрасывается сеанс потоковой передачи @dctx, как и в случае с ZSTD_DCtx_reset(dctx, ZSTD_reset_session_only). См. ZSTD_DCtx_refPrefix(), чтобы узнать о влиянии на ссылочный префикс.
 
   **Форма вызова [`ZSTD_decompressDCtx`](../../docs/core_catalog/bindings/archive.lm2#L15026):**
 
   ```lm2
-  archive\zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
+  archive.zstd\decompressDCtx(input_dctx input_dst input_dstCapacity input_src input_srcSize)
   ```
 
   **Реализация C:** [zstd.c:44358](../read.html?doc=third_party%2Flmx_c99_compact%2Fextensions%2Farchives%2Fgenerated%2Fzstd.c&lang=ru#line-44358)
@@ -2999,7 +2999,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14032)
+- [`archive.decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14032)
 
   Zstd поддерживает декомпрессию на месте, при которой входной и output buffer перекрываются. В этом случае размер output buffer должен быть не менее (Margin + Output_Size) byte, а input buffer должен находиться в конце output buffer.
 
@@ -3008,7 +3008,7 @@ PendingOutput:
   **Форма вызова [`ZSTD_decompressionMargin`](../../docs/core_catalog/bindings/archive.lm2#L14032):**
 
   ```lm2
-  archive\zstd\decompressionMargin(input_src input_srcSize)
+  archive.zstd\decompressionMargin(input_src input_srcSize)
   ```
 
   <details>
@@ -3037,14 +3037,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12620)
+- [`archive.inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12620)
 
   strm предоставляет function распределения memory и оконный buffer при вводе, а также предоставляет информацию о неиспользуемом вводе при возврате. Для возврата Z_DATA_ERROR strm также выдаст сообщение об ошибке.
 
   **Форма вызова [`inflateBack`](../../docs/core_catalog/bindings/archive.lm2#L12620):**
 
   ```lm2
-  archive\zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
+  archive.zlib\inflateBack(input_strm input_in input_in_desc input_out input_out_desc)
   ```
 
   <details>
@@ -3069,14 +3069,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12600)
+- [`archive.inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12600)
 
   Эта function возвращает два значения: одно в младших bit 16 return value, а другое в оставшихся старших bit, полученных путем сдвига return value вниз по bit 16. Если верхнее значение — -1, а нижнее — ноль, то inflate() в данный момент декодирует информацию за пределами блока. Если верхнее значение равно -1, а нижнее значение не равно нулю, то inflate находится в середине сохраненного блока, при этом нижнее значение равно количеству byte из входных данных, оставшихся для копирования.
 
   **Форма вызова [`inflateGetHeader`](../../docs/core_catalog/bindings/archive.lm2#L12600):**
 
   ```lm2
-  archive\zlib\inflateGetHeader(input_strm input_head)
+  archive.zlib\inflateGetHeader(input_strm input_head)
   ```
 
   <details>
@@ -3104,14 +3104,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13150)
+- [`archive.inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13150)
 
   Эта function вставляет bit во input stream инфляции. Цель состоит в том, чтобы использовать inflatePrime(), чтобы начать раздувание с битовой позиции в середине byte. Предоставленные bit будут использоваться до использования любых byte из next_in.
 
   **Форма вызова [`inflateMark`](../../docs/core_catalog/bindings/archive.lm2#L13150):**
 
   ```lm2
-  archive\zlib\inflateMark(input_strm)
+  archive.zlib\inflateMark(input_strm)
   ```
 
   <details>
@@ -3139,14 +3139,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13137)
+- [`archive.inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13137)
 
   Возвращает скользящий словарь, поддерживаемый функцией инфляции. dictLength установлено на количество byte в словаре, и это количество byte копируется в словарь. словарь должен иметь достаточно места, где byte 32768 всегда достаточно. Если inflateGetDictionary() вызывается со словарем, равным Z_NULL, то возвращается только длина словаря и ничего не копируется. Аналогично, если dictLength равен Z_NULL, то он не установлен.
 
   **Форма вызова [`inflateSync`](../../docs/core_catalog/bindings/archive.lm2#L13137):**
 
   ```lm2
-  archive\zlib\inflateSync(input_strm)
+  archive.zlib\inflateSync(input_strm)
   ```
 
   <details>
@@ -3166,14 +3166,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13056)
+- [`archive.inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13056)
 
   Возвращает true, если function inflate в данный момент находится в конце блока, сгенерированного Z_SYNC_FLUSH или Z_FULL_FLUSH. Эта function используется одной реализацией PPP для обеспечения дополнительной проверки безопасности. PPP использует Z_SYNC_FLUSH, но удаляет byte длины результирующего пустого сохраненного блока. При распаковке PPP проверяет, что в конце входного packet inflate ожидает byte этой длины.
 
   **Форма вызова [`inflateSyncPoint`](../../docs/core_catalog/bindings/archive.lm2#L13056):**
 
   ```lm2
-  archive\zlib\inflateSyncPoint(input_arg1)
+  archive.zlib\inflateSyncPoint(input_arg1)
   ```
 
   **Реализация C:** [inflate.c:1338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1338)
@@ -3186,12 +3186,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12633)
+- [`archive.inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12633)
 
   **Форма вызова [`inflateUndermine`](../../docs/core_catalog/bindings/archive.lm2#L12633):**
 
   ```lm2
-  archive\zlib\inflateUndermine(input_arg1 input_arg2)
+  archive.zlib\inflateUndermine(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [inflate.c:1396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1396)
@@ -3204,12 +3204,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12639)
+- [`archive.inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12639)
 
   **Форма вызова [`inflateValidate`](../../docs/core_catalog/bindings/archive.lm2#L12639):**
 
   ```lm2
-  archive\zlib\inflateValidate(input_arg1 input_arg2)
+  archive.zlib\inflateValidate(input_arg1 input_arg2)
   ```
 
   **Реализация C:** [inflate.c:1411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Finflate.c&lang=ru#line-1411)
@@ -3222,12 +3222,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\inflate`](../../docs/core_catalog/bindings/archive.lm2#L8567)
+- [`archive.inflate`](../../docs/core_catalog/bindings/archive.lm2#L8567)
 
   **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L8567):**
 
   ```lm2
-  archive\miniz\inflate(input_pStream input_flush)
+  archive.miniz\inflate(input_pStream input_flush)
   ```
 
   **Реализация в заголовке:** [miniz.h:557](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.h&lang=ru#line-557) · [LMX adapter: archive.lm2:8546](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-8546)
@@ -3240,14 +3240,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8591)
+- [`archive.mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8591)
 
   с большим количеством входных данных или с большим количеством места в output buffer (кроме случаев использования декомпрессии однократного вызова, описанной выше).
 
   **Форма вызова [`mz_inflate`](../../docs/core_catalog/bindings/archive.lm2#L8591):**
 
   ```lm2
-  archive\miniz\mz_inflate(input_pStream input_flush)
+  archive.miniz\mz_inflate(input_pStream input_flush)
   ```
 
   **Реализация C:** [miniz.c:438](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz.c&lang=ru#line-438)
@@ -3260,14 +3260,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9741)
+- [`archive.tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9741)
 
   Это универсальный API, т. е. его можно использовать в качестве строительного блока для создания любого желаемого более высокого уровня декомпрессии API. В предельном случае его можно вызывать один раз для каждого ввода или вывода byte.
 
   **Форма вызова [`tinfl_decompress`](../../docs/core_catalog/bindings/archive.lm2#L9741):**
 
   ```lm2
-  archive\miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
+  archive.miniz\tinfl_decompress(input_r input_pIn_buf_next input_pIn_buf_size input_pOut_buf_start input_pOut_buf_next input_pOut_buf_size input_decomp_flags)
   ```
 
   **Реализация C:** [miniz_tinfl.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-187)
@@ -3280,12 +3280,12 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8469)
+- [`archive.tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8469)
 
   **Форма вызова [`tinfl_decompress_mem_to_callback`](../../docs/core_catalog/bindings/archive.lm2#L8469):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
+  archive.miniz\tinfl_decompress_mem_to_callback(input_pIn_buf input_pIn_buf_size input_pPut_buf_func input_pPut_buf_user input_flags)
   ```
 
   **Реализация C:** [miniz_tinfl.c:729](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-729)
@@ -3298,14 +3298,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8519)
+- [`archive.tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8519)
 
   Вызывающий должен вызвать mz_free() для возвращенного блока, когда он больше не нужен.
 
   **Форма вызова [`tinfl_decompress_mem_to_heap`](../../docs/core_catalog/bindings/archive.lm2#L8519):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
+  archive.miniz\tinfl_decompress_mem_to_heap(input_pSrc_buf input_src_buf_len input_pOut_len input_flags)
   ```
 
   <details>
@@ -3325,14 +3325,14 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8778)
+- [`archive.tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8778)
 
   Возвращает TINFL_DECOMPRESS_MEM_TO_MEM_FAILED в случае неудачи или количество byte, записанных в случае успеха.
 
   **Форма вызова [`tinfl_decompress_mem_to_mem`](../../docs/core_catalog/bindings/archive.lm2#L8778):**
 
   ```lm2
-  archive\miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
+  archive.miniz\tinfl_decompress_mem_to_mem(input_pOut_buf input_out_buf_len input_pSrc_buf input_src_buf_len input_flags)
   ```
 
   **Реализация C:** [miniz_tinfl.c:720](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiz%2Fminiz_tinfl.c&lang=ru#line-720)
@@ -3345,7 +3345,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12675)
+- [`archive.zlib\inflate`](../../docs/core_catalog/bindings/archive.lm2#L12675)
 
   ZEXTERN int ZEXPORT inflateInit(z_streamp стрм);
 
@@ -3377,7 +3377,7 @@ PendingOutput:
   **Форма вызова [`inflate`](../../docs/core_catalog/bindings/archive.lm2#L12675):**
 
   ```lm2
-  archive\zlib\inflate(input_strm input_flush)
+  archive.zlib\inflate(input_strm input_flush)
   ```
 
   <a id="worked-capi_a554bff72fc1c357"></a>
@@ -3386,7 +3386,7 @@ PendingOutput:
   Сверим ответ `inflate` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := archive\zlib\inflate(strm flush), matches := observed = expected
+  int: observed := archive.zlib\inflate(strm flush), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -3438,7 +3438,7 @@ PendingOutput:
 
   [По теме: Как lossless и lossy compression уменьшают данные](../read.html?doc=html/reading/compression.ru.md&lang=ru)
 
-- [`archive\LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6459)
+- [`archive.LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6459)
 
   LzmaUncompress -------------- In: dest - buffer выходных данных destLen - размер buffer выходных данных src - входные данные srcLen - размер входных данных Out: destLen - размер обработанных выходных данных srcLen - размер обработанных входных данных
 
@@ -3448,7 +3448,7 @@ PendingOutput:
   **Форма вызова [`LzmaUncompress`](../../docs/core_catalog/bindings/archive.lm2#L6459):**
 
   ```lm2
-  archive\lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
+  archive.lzma_sdk\LzmaUncompress(input_dest input_destLen input_src input_srcLen input_props input_propsSize)
   ```
 
   Источник: [LzmaLib.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-114) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440) · [LzmaLib.h:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flzma_sdk%2FC%2FLzmaLib.h&lang=ru#line-133) · [LMX adapter: archive.lm2:6440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Farchive.lm2&lang=ru#line-6440)

@@ -28,12 +28,12 @@ These operations perform group arithmetic and validate element representations.
 | `p`, `q`, `r`, `h` | Add/sub reads encoded points p/q and writes r; from_hash/from_uniform maps h to a point. Bytes/hashbytes/uniformbytes return the sizes. |
 | `x`, `y`, `z`, `s`, `comp`, `recip`, `neg` | Scalar operations use 32-byte scalars. Reduce reads 64 bytes and writes 32; random creates a scalar, while complement/invert/negate writes a separate result. |
 
-- [`crypto\crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
+- [`crypto.crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781)
 
   **Call shape [`crypto_core_ed25519_add`](../../docs/core_catalog/bindings/crypto.lm2#L3781):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_add(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ed25519_add(input_r input_p input_q)
   ```
 
   **C implementation:** [core_ed25519.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-26)
@@ -46,12 +46,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
+- [`crypto.crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790)
 
   **Call shape [`crypto_core_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6790):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_bytes()
+  crypto.libsodium\crypto_core_ed25519_bytes()
   ```
 
   **C implementation:** [core_ed25519.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-200)
@@ -64,14 +64,14 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
+- [`crypto.crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557)
 
   LCOV_EXCL_START
 
   **Call shape [`crypto_core_ed25519_from_hash`](../../docs/core_catalog/bindings/crypto.lm2#L3557):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_hash(input_p input_h)
+  crypto.libsodium\crypto_core_ed25519_from_hash(input_p input_h)
   ```
 
   **C implementation:** [core_ed25519.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-75)
@@ -84,14 +84,14 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
+- [`crypto.crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581)
 
   Removal notice: this function is undocumented and has been marked as deprecated since 2019. It will be removed. Bindings should not refer to it.
 
   **Call shape [`crypto_core_ed25519_from_uniform`](../../docs/core_catalog/bindings/crypto.lm2#L3581):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
+  crypto.libsodium\crypto_core_ed25519_from_uniform(input_p input_r)
   ```
 
   **C implementation:** [core_ed25519.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-66)
@@ -104,12 +104,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
+- [`crypto.crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795)
 
   **Call shape [`crypto_core_ed25519_hashbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6795):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_hashbytes()
+  crypto.libsodium\crypto_core_ed25519_hashbytes()
   ```
 
   **C implementation:** [core_ed25519.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-218)
@@ -122,12 +122,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167)
+- [`crypto.crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167)
 
   **Call shape [`crypto_core_ed25519_is_valid_point`](../../docs/core_catalog/bindings/crypto.lm2#L2167):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_is_valid_point(input_p)
+  crypto.libsodium\crypto_core_ed25519_is_valid_point(input_p)
   ```
 
   <a id="worked-capi_28b967732bb4b42f"></a>
@@ -136,7 +136,7 @@ These operations perform group arithmetic and validate element representations.
   Record the answer from `crypto_core_ed25519_is_valid_point` and count true results.
 
   ```lm2
-  int: matches := 0, flag := crypto\libsodium\crypto_core_ed25519_is_valid_point(p)
+  int: matches := 0, flag := crypto.libsodium\crypto_core_ed25519_is_valid_point(p)
   if: flag
       matches += 1
   ```
@@ -153,12 +153,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
+- [`crypto.crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800)
 
   **Call shape [`crypto_core_ed25519_nonreducedscalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6800):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_nonreducedscalarbytes()
+  crypto.libsodium\crypto_core_ed25519_nonreducedscalarbytes()
   ```
 
   **C implementation:** [core_ed25519.c:206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-206)
@@ -171,14 +171,14 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270)
+- [`crypto.crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270)
 
   LCOV_EXCL_STOP
 
   **Call shape [`crypto_core_ed25519_random`](../../docs/core_catalog/bindings/crypto.lm2#L8270):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_random(input_p)
+  crypto.libsodium\crypto_core_ed25519_random(input_p)
   ```
 
   **C implementation:** [core_ed25519.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-84)
@@ -191,12 +191,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826)
+- [`crypto.crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826)
 
   **Call shape [`crypto_core_ed25519_scalar_add`](../../docs/core_catalog/bindings/crypto.lm2#L3826):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_add(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ed25519.c:156](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-156)
@@ -209,12 +209,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
+- [`crypto.crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501)
 
   **Call shape [`crypto_core_ed25519_scalar_complement`](../../docs/core_catalog/bindings/crypto.lm2#L3501):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_complement(input_comp input_s)
   ```
 
   **C implementation:** [core_ed25519.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-136)
@@ -227,12 +227,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633)
+- [`crypto.crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633)
 
   **Call shape [`crypto_core_ed25519_scalar_invert`](../../docs/core_catalog/bindings/crypto.lm2#L3633):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_invert(input_recip input_s)
   ```
 
   **C implementation:** [core_ed25519.c:103](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-103)
@@ -245,12 +245,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833)
+- [`crypto.crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833)
 
   **Call shape [`crypto_core_ed25519_scalar_mul`](../../docs/core_catalog/bindings/crypto.lm2#L3833):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_mul(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ed25519.c:181](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-181)
@@ -263,12 +263,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539)
+- [`crypto.crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539)
 
   **Call shape [`crypto_core_ed25519_scalar_negate`](../../docs/core_catalog/bindings/crypto.lm2#L3539):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_negate(input_neg input_s)
   ```
 
   **C implementation:** [core_ed25519.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-118)
@@ -281,12 +281,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336)
+- [`crypto.crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336)
 
   **Call shape [`crypto_core_ed25519_scalar_random`](../../docs/core_catalog/bindings/crypto.lm2#L8336):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_random(input_r)
+  crypto.libsodium\crypto_core_ed25519_scalar_random(input_r)
   ```
 
   **C implementation:** [core_ed25519.c:93](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-93)
@@ -299,14 +299,14 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650)
+- [`crypto.crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650)
 
   The interval `s` is sampled from should be at least 317 bits to ensure almost uniformity of `r` over `L`.
 
   **Call shape [`crypto_core_ed25519_scalar_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L3650):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
+  crypto.libsodium\crypto_core_ed25519_scalar_reduce(input_r input_s)
   ```
 
   **C implementation:** [core_ed25519.c:188](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-188)
@@ -319,12 +319,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840)
+- [`crypto.crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840)
 
   **Call shape [`crypto_core_ed25519_scalar_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3840):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
+  crypto.libsodium\crypto_core_ed25519_scalar_sub(input_z input_x input_y)
   ```
 
   **C implementation:** [core_ed25519.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-171)
@@ -337,12 +337,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
+- [`crypto.crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805)
 
   **Call shape [`crypto_core_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6805):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_scalarbytes()
+  crypto.libsodium\crypto_core_ed25519_scalarbytes()
   ```
 
   **C implementation:** [core_ed25519.c:224](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-224)
@@ -355,12 +355,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
+- [`crypto.crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788)
 
   **Call shape [`crypto_core_ed25519_sub`](../../docs/core_catalog/bindings/crypto.lm2#L3788):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
+  crypto.libsodium\crypto_core_ed25519_sub(input_r input_p input_q)
   ```
 
   **C implementation:** [core_ed25519.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-46)
@@ -373,12 +373,12 @@ These operations perform group arithmetic and validate element representations.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
+- [`crypto.crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810)
 
   **Call shape [`crypto_core_ed25519_uniformbytes`](../../docs/core_catalog/bindings/crypto.lm2#L6810):**
 
   ```lm2
-  crypto\libsodium\crypto_core_ed25519_uniformbytes()
+  crypto.libsodium\crypto_core_ed25519_uniformbytes()
   ```
 
   **C implementation:** [core_ed25519.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_core%2Fed25519%2Fcore_ed25519.c&lang=en#line-212)
@@ -403,12 +403,12 @@ Key preparation, signing and verification use a matching variant and message for
 | `h_ram`, `r`, `a`, `b`, `c`, `reduced`, `expanded`, `point`, `scalar`, `in`, `out` | Low-level EdDSA operations work with points and scalars. Reduce maps expanded[64] to reduced[32]; mul_add computes r = a × b + c for 32-byte scalars. |
 | `x25519`, `eddsa`, `curve25519_pk`, `ed25519_pk`, `curve25519_sk`, `ed25519_sk` | Conversion takes a source-scheme key and writes the target representation; public/private forms use different functions. |
 
-- [`crypto\crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678)
+- [`crypto.crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678)
 
   **Call shape [`crypto_ed25519_check`](../../docs/core_catalog/bindings/crypto.lm2#L25678):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
+  crypto.monocypher\crypto_ed25519_check(input_signature input_public_key input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:475](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-475)
@@ -421,12 +421,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414)
+- [`crypto.crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414)
 
   **Call shape [`crypto_ed25519_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26414):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
+  crypto.monocypher\crypto_ed25519_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   **C implementation:** [monocypher-ed25519.c:417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-417)
@@ -439,12 +439,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650)
+- [`crypto.crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650)
 
   **Call shape [`crypto_ed25519_ph_check`](../../docs/core_catalog/bindings/crypto.lm2#L25650):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
+  crypto.monocypher\crypto_ed25519_ph_check(input_signature input_public_key input_message_hash)
   ```
 
   **C implementation:** [monocypher-ed25519.c:492](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-492)
@@ -457,14 +457,14 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371)
+- [`crypto.crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371)
 
   Pre-hash variants
 
   **Call shape [`crypto_ed25519_ph_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26371):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
+  crypto.monocypher\crypto_ed25519_ph_sign(input_signature input_secret_key input_message_hash)
   ```
 
   **C implementation:** [monocypher-ed25519.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-485)
@@ -477,12 +477,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349)
+- [`crypto.crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349)
 
   **Call shape [`crypto_ed25519_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26349):**
 
   ```lm2
-  crypto\monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
+  crypto.monocypher\crypto_ed25519_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:469](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-469)
@@ -495,12 +495,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686)
+- [`crypto.crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686)
 
   **Call shape [`crypto_eddsa_check`](../../docs/core_catalog/bindings/crypto.lm2#L25686):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
+  crypto.monocypher\crypto_eddsa_check(input_signature input_public_key input_message input_message_size)
   ```
 
   **C implementation:** [monocypher.c:2363](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2363)
@@ -534,18 +534,18 @@ Key preparation, signing and verification use a matching variant and message for
           while: i < 32
               seed[i] := i + 7
               i += 1
-          crypto\crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
-          crypto\crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
-          ok :int (crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
+          crypto.crypto_eddsa_key_pair(@secret[0] @publicKey[0] @seed[0])
+          crypto.crypto_eddsa_sign(@signature[0] @secret[0] @message[0] 4)
+          ok :int (crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0)
           message[0] ^= 1
-          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
           message[0] ^= 1
           signature[12] ^= 1
-          if: crypto\crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
+          if: crypto.crypto_eddsa_check(@signature[0] @publicKey[0] @message[0] 4) = 0
               ok := 0
-          crypto\crypto_wipe(@secret[0] 64)
-          crypto\crypto_wipe(@seed[0] 32)
+          crypto.crypto_wipe(@secret[0] 64)
+          crypto.crypto_wipe(@seed[0] 32)
           if: ok = 0
               return: 1
           Standard\puts("monocypher-signed-message: ok")
@@ -556,12 +556,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmonocypher-signed-message.lm3&lang=en&ref=main#line-1)
 
-- [`crypto\crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663)
+- [`crypto.crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663)
 
   **Call shape [`crypto_eddsa_check_equation`](../../docs/core_catalog/bindings/crypto.lm2#L25663):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
+  crypto.monocypher\crypto_eddsa_check_equation(input_signature input_public_key input_h_ram)
   ```
 
   **C implementation:** [monocypher.c:2000](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2000)
@@ -574,12 +574,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421)
+- [`crypto.crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421)
 
   **Call shape [`crypto_eddsa_key_pair`](../../docs/core_catalog/bindings/crypto.lm2#L26421):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
+  crypto.monocypher\crypto_eddsa_key_pair(input_secret_key input_public_key input_seed)
   ```
 
   **C implementation:** [monocypher.c:2248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2248)
@@ -592,12 +592,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294)
+- [`crypto.crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294)
 
   **Call shape [`crypto_eddsa_mul_add`](../../docs/core_catalog/bindings/crypto.lm2#L26294):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
+  crypto.monocypher\crypto_eddsa_mul_add(input_r input_a input_b input_c)
   ```
 
   **C implementation:** [monocypher.c:1699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1699)
@@ -610,12 +610,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334)
+- [`crypto.crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334)
 
   **Call shape [`crypto_eddsa_reduce`](../../docs/core_catalog/bindings/crypto.lm2#L26334):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
+  crypto.monocypher\crypto_eddsa_reduce(input_reduced input_expanded)
   ```
 
   **C implementation:** [monocypher.c:1690](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1690)
@@ -628,12 +628,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234)
+- [`crypto.crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234)
 
   **Call shape [`crypto_eddsa_scalarbase`](../../docs/core_catalog/bindings/crypto.lm2#L26234):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
+  crypto.monocypher\crypto_eddsa_scalarbase(input_point input_scalar)
   ```
 
   **C implementation:** [monocypher.c:2240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2240)
@@ -646,12 +646,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357)
+- [`crypto.crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357)
 
   **Call shape [`crypto_eddsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L26357):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
+  crypto.monocypher\crypto_eddsa_sign(input_signature input_secret_key input_message input_message_size)
   ```
 
   **C implementation:** [monocypher.c:2335](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2335)
@@ -664,14 +664,14 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256)
+- [`crypto.crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256)
 
   Conversion to X25519
 
   **Call shape [`crypto_eddsa_to_x25519`](../../docs/core_catalog/bindings/crypto.lm2#L26256):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
+  crypto.monocypher\crypto_eddsa_to_x25519(input_x25519 input_eddsa)
   ```
 
   **C implementation:** [monocypher.c:2374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2374)
@@ -684,14 +684,14 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206)
+- [`crypto.crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206)
 
   EdDSA building blocks
 
   **Call shape [`crypto_eddsa_trim_scalar`](../../docs/core_catalog/bindings/crypto.lm2#L26206):**
 
   ```lm2
-  crypto\monocypher\crypto_eddsa_trim_scalar(input_out input_in)
+  crypto.monocypher\crypto_eddsa_trim_scalar(input_out input_in)
   ```
 
   **C implementation:** [monocypher.c:1501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-1501)
@@ -704,12 +704,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315)
+- [`crypto.crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315)
 
   **Call shape [`crypto_sign`](../../docs/core_catalog/bindings/crypto.lm2#L5315):**
 
   ```lm2
-  crypto\libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **C implementation:** [crypto_sign.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-60)
@@ -722,12 +722,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819)
+- [`crypto.crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819)
 
   **Call shape [`crypto_sign_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7819):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_bytes()
+  crypto.libsodium\crypto_sign_bytes()
   ```
 
   <a id="worked-capi_8a501c1cdc87c9eb"></a>
@@ -736,7 +736,7 @@ Key preparation, signing and verification use a matching variant and message for
   How much space does a hexadecimal display of `crypto_sign_bytes()` bytes take?
 
   ```lm2
-  size_t: bytes := crypto\libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
+  size_t: bytes := crypto.libsodium\crypto_sign_bytes(), hexDigits := bytes * 2
   ```
 
   One byte gives two digits. For 32 bytes the display takes 64 characters.
@@ -751,12 +751,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289)
+- [`crypto.crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289)
 
   **Call shape [`crypto_sign_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5289):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   **C implementation:** [crypto_sign.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-76)
@@ -769,12 +769,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324)
+- [`crypto.crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324)
 
   **Call shape [`crypto_sign_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L5324):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_ed25519(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **C implementation:** [sign.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=en#line-105)
@@ -787,12 +787,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824)
+- [`crypto.crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824)
 
   **Call shape [`crypto_sign_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7824):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_bytes()
+  crypto.libsodium\crypto_sign_ed25519_bytes()
   ```
 
   **C implementation:** [sign_ed25519.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-15)
@@ -805,12 +805,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298)
+- [`crypto.crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298)
 
   **Call shape [`crypto_sign_ed25519_detached`](../../docs/core_catalog/bindings/crypto.lm2#L5298):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_ed25519_detached(input_sig input_siglen_p input_m input_mlen input_sk)
   ```
 
   **C implementation:** [sign.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fsign.c&lang=en#line-97)
@@ -823,12 +823,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315)
+- [`crypto.crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315)
 
   **Call shape [`crypto_sign_ed25519_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8315):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_ed25519_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [keypair.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=en#line-33)
@@ -841,12 +841,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829)
+- [`crypto.crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829)
 
   **Call shape [`crypto_sign_ed25519_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7829):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_messagebytes_max()
+  crypto.libsodium\crypto_sign_ed25519_messagebytes_max()
   ```
 
   **C implementation:** [sign_ed25519.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-39)
@@ -859,12 +859,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254)
+- [`crypto.crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254)
 
   **Call shape [`crypto_sign_ed25519_open`](../../docs/core_catalog/bindings/crypto.lm2#L5254):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_ed25519_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **C implementation:** [open.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=en#line-69)
@@ -877,12 +877,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518)
+- [`crypto.crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518)
 
   **Call shape [`crypto_sign_ed25519_pk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3518):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
+  crypto.libsodium\crypto_sign_ed25519_pk_to_curve25519(input_curve25519_pk input_ed25519_pk)
   ```
 
   **C implementation:** [keypair.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=en#line-46)
@@ -895,12 +895,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834)
+- [`crypto.crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834)
 
   **Call shape [`crypto_sign_ed25519_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7834):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_publickeybytes()
+  crypto.libsodium\crypto_sign_ed25519_publickeybytes()
   ```
 
   **C implementation:** [sign_ed25519.c:27](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-27)
@@ -913,12 +913,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839)
+- [`crypto.crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839)
 
   **Call shape [`crypto_sign_ed25519_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7839):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_secretkeybytes()
+  crypto.libsodium\crypto_sign_ed25519_secretkeybytes()
   ```
 
   **C implementation:** [sign_ed25519.c:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-33)
@@ -931,12 +931,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722)
+- [`crypto.crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722)
 
   **Call shape [`crypto_sign_ed25519_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4722):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_sign_ed25519_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [keypair.c:13](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=en#line-13)
@@ -949,12 +949,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844)
+- [`crypto.crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844)
 
   **Call shape [`crypto_sign_ed25519_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7844):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_seedbytes()
+  crypto.libsodium\crypto_sign_ed25519_seedbytes()
   ```
 
   **C implementation:** [sign_ed25519.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-21)
@@ -967,12 +967,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529)
+- [`crypto.crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529)
 
   **Call shape [`crypto_sign_ed25519_sk_to_curve25519`](../../docs/core_catalog/bindings/crypto.lm2#L3529):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_curve25519(input_curve25519_sk input_ed25519_sk)
   ```
 
   **C implementation:** [keypair.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fkeypair.c&lang=en#line-71)
@@ -985,12 +985,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568)
+- [`crypto.crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568)
 
   **Call shape [`crypto_sign_ed25519_sk_to_pk`](../../docs/core_catalog/bindings/crypto.lm2#L3568):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_pk(input_pk input_sk)
   ```
 
   **C implementation:** [sign_ed25519.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-53)
@@ -1003,12 +1003,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668)
+- [`crypto.crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668)
 
   **Call shape [`crypto_sign_ed25519_sk_to_seed`](../../docs/core_catalog/bindings/crypto.lm2#L3668):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
+  crypto.libsodium\crypto_sign_ed25519_sk_to_seed(input_seed input_sk)
   ```
 
   **C implementation:** [sign_ed25519.c:45](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-45)
@@ -1021,12 +1021,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512)
+- [`crypto.crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512)
 
   **Call shape [`crypto_sign_ed25519_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2512):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
+  crypto.libsodium\crypto_sign_ed25519_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   **C implementation:** [open.c:60](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fopen.c&lang=en#line-60)
@@ -1039,12 +1039,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242)
+- [`crypto.crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242)
 
   **Call shape [`crypto_sign_ed25519ph_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3242):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
+  crypto.libsodium\crypto_sign_ed25519ph_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   **C implementation:** [sign_ed25519.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-75)
@@ -1057,12 +1057,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212)
+- [`crypto.crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212)
 
   **Call shape [`crypto_sign_ed25519ph_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3212):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
+  crypto.libsodium\crypto_sign_ed25519ph_final_verify(input_state input_sig input_pk)
   ```
 
   **C implementation:** [sign_ed25519.c:88](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-88)
@@ -1075,12 +1075,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207)
+- [`crypto.crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207)
 
   **Call shape [`crypto_sign_ed25519ph_init`](../../docs/core_catalog/bindings/crypto.lm2#L8207):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_init(input_state)
+  crypto.libsodium\crypto_sign_ed25519ph_init(input_state)
   ```
 
   **C implementation:** [sign_ed25519.c:61](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-61)
@@ -1093,12 +1093,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849)
+- [`crypto.crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849)
 
   **Call shape [`crypto_sign_ed25519ph_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7849):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_statebytes()
+  crypto.libsodium\crypto_sign_ed25519ph_statebytes()
   ```
 
   **C implementation:** [sign_ed25519.c:9](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-9)
@@ -1111,12 +1111,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226)
+- [`crypto.crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226)
 
   **Call shape [`crypto_sign_ed25519ph_update`](../../docs/core_catalog/bindings/crypto.lm2#L3226):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
+  crypto.libsodium\crypto_sign_ed25519ph_update(input_state input_m input_mlen)
   ```
 
   **C implementation:** [sign_ed25519.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fsign_ed25519.c&lang=en#line-68)
@@ -1129,12 +1129,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
+- [`crypto.crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333)
 
   **Call shape [`crypto_sign_edwards25519sha512batch`](../../docs/core_catalog/bindings/crypto.lm2#L5333):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch(input_sm input_smlen_p input_m input_mlen input_sk)
   ```
 
   **C implementation:** [obsolete.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=en#line-32)
@@ -1147,14 +1147,14 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322)
+- [`crypto.crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322)
 
   LCOV_EXCL_START
 
   **Call shape [`crypto_sign_edwards25519sha512batch_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8322):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [obsolete.c:15](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=en#line-15)
@@ -1167,12 +1167,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263)
+- [`crypto.crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263)
 
   **Call shape [`crypto_sign_edwards25519sha512batch_open`](../../docs/core_catalog/bindings/crypto.lm2#L5263):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_edwards25519sha512batch_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **C implementation:** [obsolete.c:70](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fed25519%2Fref10%2Fobsolete.c&lang=en#line-70)
@@ -1185,12 +1185,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285)
+- [`crypto.crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285)
 
   **Call shape [`crypto_sign_final_create`](../../docs/core_catalog/bindings/crypto.lm2#L3285):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
+  crypto.libsodium\crypto_sign_final_create(input_state input_sig input_siglen_p input_sk)
   ```
 
   **C implementation:** [crypto_sign.c:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-104)
@@ -1203,12 +1203,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255)
+- [`crypto.crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255)
 
   **Call shape [`crypto_sign_final_verify`](../../docs/core_catalog/bindings/crypto.lm2#L3255):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
+  crypto.libsodium\crypto_sign_final_verify(input_state input_sig input_pk)
   ```
 
   **C implementation:** [crypto_sign.c:111](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-111)
@@ -1221,12 +1221,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217)
+- [`crypto.crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217)
 
   **Call shape [`crypto_sign_init`](../../docs/core_catalog/bindings/crypto.lm2#L8217):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_init(input_state)
+  crypto.libsodium\crypto_sign_init(input_state)
   ```
 
   **C implementation:** [crypto_sign.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-91)
@@ -1239,12 +1239,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328)
+- [`crypto.crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328)
 
   **Call shape [`crypto_sign_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L8328):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_keypair(input_pk input_sk)
+  crypto.libsodium\crypto_sign_keypair(input_pk input_sk)
   ```
 
   **C implementation:** [crypto_sign.c:54](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-54)
@@ -1257,12 +1257,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854)
+- [`crypto.crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854)
 
   **Call shape [`crypto_sign_messagebytes_max`](../../docs/core_catalog/bindings/crypto.lm2#L7854):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_messagebytes_max()
+  crypto.libsodium\crypto_sign_messagebytes_max()
   ```
 
   **C implementation:** [crypto_sign.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-35)
@@ -1275,12 +1275,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272)
+- [`crypto.crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272)
 
   **Call shape [`crypto_sign_open`](../../docs/core_catalog/bindings/crypto.lm2#L5272):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
+  crypto.libsodium\crypto_sign_open(input_m input_mlen_p input_sm input_smlen input_pk)
   ```
 
   **C implementation:** [crypto_sign.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-68)
@@ -1293,12 +1293,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388)
+- [`crypto.crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388)
 
   **Call shape [`crypto_sign_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6388):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_primitive()
+  crypto.libsodium\crypto_sign_primitive()
   ```
 
   **C implementation:** [crypto_sign.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-41)
@@ -1311,12 +1311,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859)
+- [`crypto.crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859)
 
   **Call shape [`crypto_sign_publickeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7859):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_publickeybytes()
+  crypto.libsodium\crypto_sign_publickeybytes()
   ```
 
   **C implementation:** [crypto_sign.c:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-23)
@@ -1329,12 +1329,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864)
+- [`crypto.crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864)
 
   **Call shape [`crypto_sign_secretkeybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7864):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_secretkeybytes()
+  crypto.libsodium\crypto_sign_secretkeybytes()
   ```
 
   **C implementation:** [crypto_sign.c:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-29)
@@ -1347,12 +1347,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729)
+- [`crypto.crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729)
 
   **Call shape [`crypto_sign_seed_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L4729):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
+  crypto.libsodium\crypto_sign_seed_keypair(input_pk input_sk input_seed)
   ```
 
   **C implementation:** [crypto_sign.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-47)
@@ -1365,12 +1365,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869)
+- [`crypto.crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869)
 
   **Call shape [`crypto_sign_seedbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7869):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_seedbytes()
+  crypto.libsodium\crypto_sign_seedbytes()
   ```
 
   **C implementation:** [crypto_sign.c:17](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-17)
@@ -1383,12 +1383,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874)
+- [`crypto.crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874)
 
   **Call shape [`crypto_sign_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7874):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_statebytes()
+  crypto.libsodium\crypto_sign_statebytes()
   ```
 
   **C implementation:** [crypto_sign.c:5](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-5)
@@ -1401,12 +1401,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269)
+- [`crypto.crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269)
 
   **Call shape [`crypto_sign_update`](../../docs/core_catalog/bindings/crypto.lm2#L3269):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_update(input_state input_m input_mlen)
+  crypto.libsodium\crypto_sign_update(input_state input_m input_mlen)
   ```
 
   **C implementation:** [crypto_sign.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-97)
@@ -1419,12 +1419,12 @@ Key preparation, signing and verification use a matching variant and message for
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520)
+- [`crypto.crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520)
 
   **Call shape [`crypto_sign_verify_detached`](../../docs/core_catalog/bindings/crypto.lm2#L2520):**
 
   ```lm2
-  crypto\libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
+  crypto.libsodium\crypto_sign_verify_detached(input_sig input_m input_mlen input_pk)
   ```
 
   **C implementation:** [crypto_sign.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_sign%2Fcrypto_sign.c&lang=en#line-84)
@@ -1451,14 +1451,14 @@ Select a key and message or hash format; verification reports whether the signat
 | `hmac`, `key_size`, `data`, `datalen`, `pkcs7`, `cert` | The SHA-512/HMAC helper takes key and data; PKCS#7 verification takes a signed-data object, certificate and external message or hash. |
 | `key_len` | `lms_export_public_key` output: bytes written to the public-key buffer. |
 
-- [`crypto\crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754)
+- [`crypto.crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754)
 
   NOTE: Do not use the result of this function directly for key exchange.
 
   **Call shape [`crypto_scalarmult_ed25519`](../../docs/core_catalog/bindings/crypto.lm2#L3754):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_ed25519(input_q input_n input_p)
   ```
 
   <details>
@@ -1481,12 +1481,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610)
+- [`crypto.crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610)
 
   **Call shape [`crypto_scalarmult_ed25519_base`](../../docs/core_catalog/bindings/crypto.lm2#L3610):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_ed25519_base(input_q input_n)
   ```
 
   **C implementation:** [scalarmult_ed25519_ref10.c:98](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-98)
@@ -1499,12 +1499,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
+- [`crypto.crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616)
 
   **Call shape [`crypto_scalarmult_ed25519_base_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3616):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
+  crypto.libsodium\crypto_scalarmult_ed25519_base_noclamp(input_q input_n)
   ```
 
   **C implementation:** [scalarmult_ed25519_ref10.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-105)
@@ -1517,12 +1517,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655)
+- [`crypto.crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655)
 
   **Call shape [`crypto_scalarmult_ed25519_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7655):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+  crypto.libsodium\crypto_scalarmult_ed25519_bytes()
   ```
 
   <a id="worked-capi_775d9a54866f5668"></a>
@@ -1532,7 +1532,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   ```lm2
   size_t:
-      bytes := crypto\libsodium\crypto_scalarmult_ed25519_bytes()
+      bytes := crypto.libsodium\crypto_scalarmult_ed25519_bytes()
       hexDigits := bytes * 2
   ```
 
@@ -1548,12 +1548,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761)
+- [`crypto.crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761)
 
   **Call shape [`crypto_scalarmult_ed25519_noclamp`](../../docs/core_catalog/bindings/crypto.lm2#L3761):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
+  crypto.libsodium\crypto_scalarmult_ed25519_noclamp(input_q input_n input_p)
   ```
 
   **C implementation:** [scalarmult_ed25519_ref10.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-67)
@@ -1566,12 +1566,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660)
+- [`crypto.crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660)
 
   **Call shape [`crypto_scalarmult_ed25519_scalarbytes`](../../docs/core_catalog/bindings/crypto.lm2#L7660):**
 
   ```lm2
-  crypto\libsodium\crypto_scalarmult_ed25519_scalarbytes()
+  crypto.libsodium\crypto_scalarmult_ed25519_scalarbytes()
   ```
 
   **C implementation:** [scalarmult_ed25519_ref10.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_scalarmult%2Fed25519%2Fref10%2Fscalarmult_ed25519_ref10.c&lang=en#line-118)
@@ -1584,12 +1584,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385)
+- [`crypto.crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385)
 
   **Call shape [`crypto_sha512`](../../docs/core_catalog/bindings/crypto.lm2#L26385):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512(input_hash input_message input_message_size)
+  crypto.monocypher\crypto_sha512(input_hash input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-304)
@@ -1602,12 +1602,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899)
+- [`crypto.crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899)
 
   **Call shape [`crypto_sha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L25899):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_final(input_ctx input_hash)
+  crypto.monocypher\crypto_sha512_final(input_ctx input_hash)
   ```
 
   **C implementation:** [monocypher-ed25519.c:275](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-275)
@@ -1620,12 +1620,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403)
+- [`crypto.crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403)
 
   **Call shape [`crypto_sha512_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L26403):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
+  crypto.monocypher\crypto_sha512_hmac(input_hmac input_key input_key_size input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-354)
@@ -1638,12 +1638,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936)
+- [`crypto.crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936)
 
   **Call shape [`crypto_sha512_hmac_final`](../../docs/core_catalog/bindings/crypto.lm2#L25936):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
+  crypto.monocypher\crypto_sha512_hmac_final(input_ctx input_hmac)
   ```
 
   **C implementation:** [monocypher-ed25519.c:338](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-338)
@@ -1656,12 +1656,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912)
+- [`crypto.crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912)
 
   **Call shape [`crypto_sha512_hmac_init`](../../docs/core_catalog/bindings/crypto.lm2#L25912):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
+  crypto.monocypher\crypto_sha512_hmac_init(input_ctx input_key input_key_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-315)
@@ -1674,12 +1674,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925)
+- [`crypto.crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925)
 
   **Call shape [`crypto_sha512_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L25925):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_sha512_hmac_update(input_ctx input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-332)
@@ -1692,14 +1692,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432)
+- [`crypto.crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432)
 
   SHA 512 -------
 
   **Call shape [`crypto_sha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L26432):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_init(input_ctx)
+  crypto.monocypher\crypto_sha512_init(input_ctx)
   ```
 
   **C implementation:** [monocypher-ed25519.c:196](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-196)
@@ -1712,12 +1712,12 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887)
+- [`crypto.crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887)
 
   **Call shape [`crypto_sha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L25887):**
 
   ```lm2
-  crypto\monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_sha512_update(input_ctx input_message input_message_size)
   ```
 
   **C implementation:** [monocypher-ed25519.c:212](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Foptional%2Fmonocypher-ed25519.c&lang=en#line-212)
@@ -1730,14 +1730,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195)
+- [`crypto.crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195)
 
   Conversion to EdDSA
 
   **Call shape [`crypto_x25519_to_eddsa`](../../docs/core_catalog/bindings/crypto.lm2#L26195):**
 
   ```lm2
-  crypto\monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
+  crypto.monocypher\crypto_x25519_to_eddsa(input_eddsa input_x25519)
   ```
 
   **C implementation:** [monocypher.c:2389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=en#line-2389)
@@ -1750,7 +1750,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713)
+- [`crypto.mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713)
 
   This function calculates an LMS public key from a LMS context that already contains a private key.
 
@@ -1760,7 +1760,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_calculate_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16713):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
+  crypto.mbedtls\mbedtls_lms_calculate_public_key(input_ctx input_priv_ctx)
   ```
 
   <details>
@@ -1782,7 +1782,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
+- [`crypto.mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574)
 
   This function exports an LMS public key from a LMS public context that already contains a public key.
 
@@ -1792,7 +1792,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_export_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L12574):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
+  crypto.mbedtls\mbedtls_lms_export_public_key(input_ctx input_key input_key_size input_key_len)
   ```
 
   <details>
@@ -1817,7 +1817,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654)
+- [`crypto.mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654)
 
   This function generates an LMS private key, and stores in into an LMS private context.
 
@@ -1827,7 +1827,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_generate_private_key`](../../docs/core_catalog/bindings/crypto.lm2#L16654):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
+  crypto.mbedtls\mbedtls_lms_generate_private_key(input_ctx input_type input_otstype input_f_rng input_p_rng input_seed input_seed_size)
   ```
 
   <details>
@@ -1852,7 +1852,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698)
+- [`crypto.mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698)
 
   This function imports an LMS public key into a public LMS context.
 
@@ -1862,7 +1862,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_import_public_key`](../../docs/core_catalog/bindings/crypto.lm2#L16698):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
+  crypto.mbedtls\mbedtls_lms_import_public_key(input_ctx input_key input_key_size)
   ```
 
   <details>
@@ -1886,14 +1886,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171)
+- [`crypto.mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171)
 
   This function uninitializes an LMS private context
 
   **Call shape [`mbedtls_lms_private_free`](../../docs/core_catalog/bindings/crypto.lm2#L22171):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_free(input_ctx)
+  crypto.mbedtls\mbedtls_lms_private_free(input_ctx)
   ```
 
   **C implementation:** [lms.c:542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-542)
@@ -1906,14 +1906,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177)
+- [`crypto.mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177)
 
   This function initializes an LMS private context
 
   **Call shape [`mbedtls_lms_private_init`](../../docs/core_catalog/bindings/crypto.lm2#L22177):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_private_init(input_ctx)
+  crypto.mbedtls\mbedtls_lms_private_init(input_ctx)
   ```
 
   **C implementation:** [lms.c:537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-537)
@@ -1926,14 +1926,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187)
+- [`crypto.mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187)
 
   This function uninitializes an LMS public context
 
   **Call shape [`mbedtls_lms_public_free`](../../docs/core_catalog/bindings/crypto.lm2#L22187):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_free(input_ctx)
+  crypto.mbedtls\mbedtls_lms_public_free(input_ctx)
   ```
 
   **C implementation:** [lms.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-233)
@@ -1946,14 +1946,14 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193)
+- [`crypto.mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193)
 
   This function initializes an LMS public context
 
   **Call shape [`mbedtls_lms_public_init`](../../docs/core_catalog/bindings/crypto.lm2#L22193):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_public_init(input_ctx)
+  crypto.mbedtls\mbedtls_lms_public_init(input_ctx)
   ```
 
   **C implementation:** [lms.c:228](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Flms.c&lang=en#line-228)
@@ -1966,7 +1966,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681)
+- [`crypto.mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681)
 
   This function creates a LMS signature, using a LMS context that contains unused private keys.
 
@@ -1976,7 +1976,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16681):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
+  crypto.mbedtls\mbedtls_lms_sign(input_ctx input_f_rng input_p_rng input_msg input_msg_size input_sig input_sig_size input_sig_len)
   ```
 
   <details>
@@ -2010,7 +2010,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555)
+- [`crypto.mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555)
 
   This function verifies a LMS signature, using a LMS context that contains a public key.
 
@@ -2020,7 +2020,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_lms_verify`](../../docs/core_catalog/bindings/crypto.lm2#L12555):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
+  crypto.mbedtls\mbedtls_lms_verify(input_ctx input_msg input_msg_size input_sig input_sig_size)
   ```
 
   <details>
@@ -2042,7 +2042,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200)
+- [`crypto.mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200)
 
   Perform a safe conditional copy of MPI which doesn't reveal whether the condition was true or not.
 
@@ -2053,7 +2053,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_mpi_safe_cond_assign`](../../docs/core_catalog/bindings/crypto.lm2#L17200):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
+  crypto.mbedtls\mbedtls_mpi_safe_cond_assign(input_X input_Y input_assign)
   ```
 
   <details>
@@ -2080,7 +2080,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740)
+- [`crypto.mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740)
 
   Make signature, including padding if relevant.
 
@@ -2089,7 +2089,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_pk_sign`](../../docs/core_catalog/bindings/crypto.lm2#L17740):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_sign(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2118,7 +2118,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027)
+- [`crypto.mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027)
 
   Make signature given a signature type.
 
@@ -2127,7 +2127,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_pk_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L11027):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_pk_sign_ext(input_pk_type input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2151,7 +2151,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710)
+- [`crypto.mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710)
 
   Restartable version of `mbedtls_pk_sign`()
 
@@ -2162,7 +2162,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_pk_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L17710):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_pk_sign_restartable(input_ctx input_md_alg input_hash input_hash_len input_sig input_sig_size input_sig_len input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -2186,7 +2186,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810)
+- [`crypto.mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810)
 
   Verification of PKCS #7 signature against a caller-supplied certificate.
 
@@ -2195,7 +2195,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_pkcs7_signed_data_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17810):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
+  crypto.mbedtls\mbedtls_pkcs7_signed_data_verify(input_pkcs7 input_cert input_data input_datalen)
   ```
 
   <details>
@@ -2230,7 +2230,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827)
+- [`crypto.mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827)
 
   Verification of PKCS #7 signature against a caller-supplied certificate.
 
@@ -2239,7 +2239,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_pkcs7_signed_hash_verify`](../../docs/core_catalog/bindings/crypto.lm2#L17827):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
+  crypto.mbedtls\mbedtls_pkcs7_signed_hash_verify(input_pkcs7 input_cert input_hash input_hashlen)
   ```
 
   <details>
@@ -2273,7 +2273,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253)
+- [`crypto.mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253)
 
   This function performs a private RSA operation to sign a message digest using PKCS#1.
 
@@ -2283,7 +2283,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_rsa_pkcs1_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18253):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_pkcs1_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -2312,7 +2312,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273)
+- [`crypto.mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273)
 
   This function performs a PKCS#1 v1.5 signature operation (RSASSA-PKCS1-v1_5-SIGN).
 
@@ -2322,7 +2322,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_rsa_rsassa_pkcs1_v15_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18273):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pkcs1_v15_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   **C implementation:** [rsa.c:2482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Frsa.c&lang=en#line-2482)
@@ -2335,7 +2335,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292)
+- [`crypto.mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292)
 
   This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
 
@@ -2345,7 +2345,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_rsa_rsassa_pss_sign`](../../docs/core_catalog/bindings/crypto.lm2#L18292):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_sig)
   ```
 
   <details>
@@ -2381,7 +2381,7 @@ Select a key and message or hash format; verification reports whether the signat
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326)
+- [`crypto.mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326)
 
   This function performs a PKCS#1 v2.1 PSS signature operation (RSASSA-PSS-SIGN).
 
@@ -2391,7 +2391,7 @@ Select a key and message or hash format; verification reports whether the signat
   **Call shape [`mbedtls_rsa_rsassa_pss_sign_ext`](../../docs/core_catalog/bindings/crypto.lm2#L18326):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
+  crypto.mbedtls\mbedtls_rsa_rsassa_pss_sign_ext(input_ctx input_f_rng input_p_rng input_md_alg input_hashlen input_hash input_saltlen input_sig)
   ```
 
   <details>
@@ -2435,7 +2435,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 | `r`, `s`, `sig`, `slen`, `sig_size` | Low-level sign/verify uses an MPI r/s pair; read/write_signature uses an encoded signature with length/capacity. |
 | `der`, `der_len`, `der_size`, `raw`, `raw_size`, `raw_len` | DER/raw conversion reads the source and writes the target, with separate input size, output capacity and actual length. |
 
-- [`crypto\mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280)
+- [`crypto.mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280)
 
   This function checks whether a given group can be used for ECDSA.
 
@@ -2444,7 +2444,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_can_do`](../../docs/core_catalog/bindings/crypto.lm2#L10280):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_can_do(input_gid)
+  crypto.mbedtls\mbedtls_ecdsa_can_do(input_gid)
   ```
 
   <a id="worked-capi_0b17f78b1f5992b4"></a>
@@ -2453,7 +2453,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   Compare the result of `mbedtls_ecdsa_can_do` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := crypto\mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
+  int: observed := crypto.mbedtls\mbedtls_ecdsa_can_do(gid), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2468,7 +2468,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679)
+- [`crypto.mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679)
 
   Convert an ECDSA signature from DER ASN.1 format to raw format.
 
@@ -2482,7 +2482,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_der_to_raw`](../../docs/core_catalog/bindings/crypto.lm2#L20679):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
+  crypto.mbedtls\mbedtls_ecdsa_der_to_raw(input_bits input_der input_der_len input_raw input_raw_size input_raw_len)
   ```
 
   <details>
@@ -2503,7 +2503,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001)
+- [`crypto.mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001)
 
   This function frees an ECDSA context.
 
@@ -2530,7 +2530,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_free`](../../docs/core_catalog/bindings/crypto.lm2#L22001):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_free(input_ctx)
   ```
 
   <details>
@@ -2550,7 +2550,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636)
+- [`crypto.mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636)
 
   This function sets up an ECDSA context from an EC key pair.
 
@@ -2560,7 +2560,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_from_keypair`](../../docs/core_catalog/bindings/crypto.lm2#L15636):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
+  crypto.mbedtls\mbedtls_ecdsa_from_keypair(input_ctx input_key)
   ```
 
   <details>
@@ -2582,7 +2582,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549)
+- [`crypto.mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549)
 
   This function generates an ECDSA keypair on the given curve.
 
@@ -2612,7 +2612,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_genkey`](../../docs/core_catalog/bindings/crypto.lm2#L15549):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_genkey(input_ctx input_gid input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2635,7 +2635,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007)
+- [`crypto.mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007)
 
   This function initializes an ECDSA context.
 
@@ -2662,7 +2662,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_init`](../../docs/core_catalog/bindings/crypto.lm2#L22007):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_init(input_ctx)
   ```
 
   <details>
@@ -2682,7 +2682,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706)
+- [`crypto.mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706)
 
   Convert an ECDSA signature from raw format to DER ASN.1 format.
 
@@ -2696,7 +2696,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_raw_to_der`](../../docs/core_catalog/bindings/crypto.lm2#L20706):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
+  crypto.mbedtls\mbedtls_ecdsa_raw_to_der(input_bits input_raw input_raw_len input_der input_der_size input_der_len)
   ```
 
   <details>
@@ -2717,7 +2717,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531)
+- [`crypto.mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531)
 
   This function reads and verifies an ECDSA signature.
 
@@ -2751,7 +2751,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_read_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15531):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
+  crypto.mbedtls\mbedtls_ecdsa_read_signature(input_ctx input_hash input_hlen input_sig input_slen)
   ```
 
   <details>
@@ -2779,7 +2779,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506)
+- [`crypto.mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506)
 
   This function reads and verifies an ECDSA signature, in a restartable way.
 
@@ -2795,7 +2795,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_read_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15506):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_read_signature_restartable(input_ctx input_hash input_hlen input_sig input_slen input_rs_ctx)
   ```
 
   <details>
@@ -2821,14 +2821,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018)
+- [`crypto.mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018)
 
   Free the components of a restart context.
 
   **Call shape [`mbedtls_ecdsa_restart_free`](../../docs/core_catalog/bindings/crypto.lm2#L22018):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_restart_free(input_ctx)
   ```
 
   <details>
@@ -2848,14 +2848,14 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024)
+- [`crypto.mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024)
 
   Initialize a restart context.
 
   **Call shape [`mbedtls_ecdsa_restart_init`](../../docs/core_catalog/bindings/crypto.lm2#L22024):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_restart_init(input_ctx)
   ```
 
   <details>
@@ -2875,7 +2875,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148)
+- [`crypto.mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148)
 
   This function computes the ECDSA signature of a previously-hashed message.
 
@@ -2886,7 +2886,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_sign`](../../docs/core_catalog/bindings/crypto.lm2#L16148):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_sign(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -2918,7 +2918,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120)
+- [`crypto.mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120)
 
   This function computes the ECDSA signature of a previously-hashed message, deterministic version.
 
@@ -2929,7 +2929,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_sign_det_ext`](../../docs/core_catalog/bindings/crypto.lm2#L16120):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
+  crypto.mbedtls\mbedtls_ecdsa_sign_det_ext(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind)
   ```
 
   <details>
@@ -2962,7 +2962,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220)
+- [`crypto.mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220)
 
   This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
 
@@ -2977,7 +2977,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_sign_det_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16220):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_sign_det_restartable(input_grp input_r input_s input_d input_buf input_blen input_md_alg input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   <details>
@@ -3012,7 +3012,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185)
+- [`crypto.mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185)
 
   This function computes the ECDSA signature of a previously-hashed message, in a restartable way.
 
@@ -3027,7 +3027,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_sign_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L16185):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_sign_restartable(input_grp input_r input_s input_d input_buf input_blen input_f_rng input_p_rng input_f_rng_blind input_p_rng_blind input_rs_ctx)
   ```
 
   <details>
@@ -3067,7 +3067,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820)
+- [`crypto.mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820)
 
   This function verifies the ECDSA signature of a previously-hashed message.
 
@@ -3078,7 +3078,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_verify`](../../docs/core_catalog/bindings/crypto.lm2#L15820):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
+  crypto.mbedtls\mbedtls_ecdsa_verify(input_grp input_buf input_blen input_Q input_r input_s)
   ```
 
   <details>
@@ -3108,7 +3108,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
+- [`crypto.mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847)
 
   This function verifies the ECDSA signature of a previously-hashed message, in a restartable manner
 
@@ -3121,7 +3121,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_verify_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15847):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_verify_restartable(input_grp input_buf input_blen input_Q input_r input_s input_rs_ctx)
   ```
 
   <details>
@@ -3152,7 +3152,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583)
+- [`crypto.mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583)
 
   This function computes the ECDSA signature and writes it to a buffer, serialized as defined in RFC-4492: Elliptic Curve Cryptography (ECC) Cipher Suites for Transport Layer Security (TLS) .
 
@@ -3182,7 +3182,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_write_signature`](../../docs/core_catalog/bindings/crypto.lm2#L15583):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
+  crypto.mbedtls\mbedtls_ecdsa_write_signature(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng)
   ```
 
   <details>
@@ -3221,7 +3221,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
 
   [Explore: How public keys establish shared secrets and verify signatures](../read.html?doc=html/reading/public-key.en.md&lang=en)
 
-- [`crypto\mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620)
+- [`crypto.mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620)
 
   This function computes the ECDSA signature and writes it to a buffer, in a restartable way.
 
@@ -3233,7 +3233,7 @@ An ECDSA context connects curve parameters, a key and the message hash.
   **Call shape [`mbedtls_ecdsa_write_signature_restartable`](../../docs/core_catalog/bindings/crypto.lm2#L15620):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
+  crypto.mbedtls\mbedtls_ecdsa_write_signature_restartable(input_ctx input_md_alg input_hash input_hlen input_sig input_sig_size input_slen input_f_rng input_p_rng input_rs_ctx)
   ```
 
   <details>
@@ -3270,7 +3270,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 | `input`, `input_length`, `hash`, `hash_length` | Sign/verify_message takes message bytes; sign/verify_hash takes a completed digest. Lengths are bytes. |
 | `signature`, `signature_size`, `signature_length`, `mac`, `mac_size`, `mac_length` | Sign/finish writes a result with explicit capacity; verify reads a signature. Output length pointers receive the actual size. |
 
-- [`crypto\psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617)
+- [`crypto.psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617)
 
   Finish the calculation of the MAC of a message.
 
@@ -3314,7 +3314,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_mac_sign_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19617):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
+  crypto.mbedtls\psa_mac_sign_finish(input_operation input_mac input_mac_size input_mac_length)
   ```
 
   <details>
@@ -3348,7 +3348,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573)
+- [`crypto.psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573)
 
   Set up a multipart MAC calculation operation.
 
@@ -3393,7 +3393,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_mac_sign_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19573):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_mac_sign_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -3441,7 +3441,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359)
+- [`crypto.psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359)
 
   Sign a hash or short message with a private key.
 
@@ -3470,7 +3470,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11359):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3495,7 +3495,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680)
+- [`crypto.psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680)
 
   Abort a sign hash operation.
 
@@ -3511,7 +3511,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22680):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_abort(input_operation)
+  crypto.mbedtls\psa_sign_hash_abort(input_operation)
   ```
 
   <details>
@@ -3552,7 +3552,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920)
+- [`crypto.psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920)
 
   Continue and eventually complete the action of signing a hash or short message with a private key, in an interruptible manner.
 
@@ -3593,7 +3593,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L19920):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_hash_complete(input_operation input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3641,7 +3641,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686)
+- [`crypto.psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686)
 
   Get the number of ops that a hash signing operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling psa_sign_hash_interruptible_abort() on the operation, a value of 0 will be returned.
 
@@ -3651,7 +3651,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21686):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_get_num_ops(input_operation)
+  crypto.mbedtls\psa_sign_hash_get_num_ops(input_operation)
   ```
 
   <a id="worked-capi_c39097a504378de3"></a>
@@ -3660,7 +3660,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   Compare the result of `psa_sign_hash_get_num_ops` with a threshold of 16, including the boundary.
 
   ```lm2
-  measured :uint32_t crypto\mbedtls\psa_sign_hash_get_num_ops(operation)
+  measured :uint32_t crypto.mbedtls\psa_sign_hash_get_num_ops(operation)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -3692,12 +3692,12 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910)
+- [`crypto.psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910)
 
   **Call shape [`psa_sign_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20910):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_interruptible_operation_init()
+  crypto.mbedtls\psa_sign_hash_interruptible_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:477](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-477) · [LMX adapter: crypto.lm2:20905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20905)
@@ -3710,7 +3710,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885)
+- [`crypto.psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885)
 
   Start signing a hash or short message with a private key, in an interruptible manner.
 
@@ -3743,7 +3743,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19885):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
+  crypto.mbedtls\psa_sign_hash_start(input_operation input_key input_alg input_hash input_hash_length)
   ```
 
   <details>
@@ -3789,7 +3789,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483)
+- [`crypto.psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483)
 
   Sign a message with a private key. For hash-and-sign algorithms, this includes the hashing step.
 
@@ -3822,7 +3822,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_sign_message`](../../docs/core_catalog/bindings/crypto.lm2#L11483):**
 
   ```lm2
-  crypto\mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
+  crypto.mbedtls\psa_sign_message(input_key input_alg input_input input_input_length input_signature input_signature_size input_signature_length)
   ```
 
   <details>
@@ -3847,7 +3847,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324)
+- [`crypto.psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324)
 
   Verify the signature of a message with a public key, using a hash-and-sign verification algorithm.
 
@@ -3876,7 +3876,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_message`](../../docs/core_catalog/bindings/crypto.lm2#L11324):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_message(input_key input_alg input_input input_input_length input_signature input_signature_length)
   ```
 
   <details>
@@ -3902,7 +3902,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How encryption protects messages and why nonces matter](../read.html?doc=html/reading/encryption.en.md&lang=en)
 
-- [`crypto\psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263)
+- [`crypto.psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263)
 
   Verify the signature of a hash or short message using a public key.
 
@@ -3928,7 +3928,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_hash`](../../docs/core_catalog/bindings/crypto.lm2#L11263):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_hash(input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   <details>
@@ -3953,7 +3953,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694)
+- [`crypto.psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694)
 
   Abort a verify hash operation.
 
@@ -3969,7 +3969,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_hash_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22694):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_abort(input_operation)
+  crypto.mbedtls\psa_verify_hash_abort(input_operation)
   ```
 
   <details>
@@ -4010,7 +4010,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715)
+- [`crypto.psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715)
 
   Continue and eventually complete the action of reading and verifying a hash or short message signed with a private key, in an interruptible manner.
 
@@ -4048,7 +4048,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_hash_complete`](../../docs/core_catalog/bindings/crypto.lm2#L22715):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_complete(input_operation)
+  crypto.mbedtls\psa_verify_hash_complete(input_operation)
   ```
 
   <details>
@@ -4097,7 +4097,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701)
+- [`crypto.psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701)
 
   Get the number of ops that a hash verification operation has taken so far. If the operation has completed, then this will represent the number of ops required for the entire operation. After initialization or calling \c psa_verify_hash_interruptible_abort() on the operation, a value of 0 will be returned.
 
@@ -4107,7 +4107,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_hash_get_num_ops`](../../docs/core_catalog/bindings/crypto.lm2#L21701):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_get_num_ops(input_operation)
+  crypto.mbedtls\psa_verify_hash_get_num_ops(input_operation)
   ```
 
   <details>
@@ -4133,12 +4133,12 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918)
+- [`crypto.psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918)
 
   **Call shape [`psa_verify_hash_interruptible_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20918):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_interruptible_operation_init()
+  crypto.mbedtls\psa_verify_hash_interruptible_operation_init()
   ```
 
   **Implementation in header:** [crypto_struct.h:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=en#line-515) · [LMX adapter: crypto.lm2:20913](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=en#line-20913)
@@ -4151,7 +4151,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
 
   [Explore: How cryptographic hashes differ from message authentication codes](../read.html?doc=html/reading/hash-authentication.en.md&lang=en)
 
-- [`crypto\psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956)
+- [`crypto.psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956)
 
   Start reading and verifying a hash or short message, in an interruptible manner.
 
@@ -4185,7 +4185,7 @@ Different forms accept a whole message or a precomputed hash; the algorithm is e
   **Call shape [`psa_verify_hash_start`](../../docs/core_catalog/bindings/crypto.lm2#L19956):**
 
   ```lm2
-  crypto\mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
+  crypto.mbedtls\psa_verify_hash_start(input_operation input_key input_alg input_hash input_hash_length input_signature input_signature_length)
   ```
 
   <details>

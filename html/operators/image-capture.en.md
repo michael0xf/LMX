@@ -6,7 +6,7 @@ Image capture — the SDL 3 library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\capture`.
+Group: `image.capture`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -32,7 +32,7 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 | `timestampNS` | Output frame timestamp in nanoseconds. |
 | `frame` | Frame surface obtained through AcquireCameraFrame. |
 
-- [`image\capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615)
+- [`image.capture\AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615)
 
   Acquire a frame.
 
@@ -42,7 +42,7 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   **Call shape [`SDL_AcquireCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1615):**
 
   ```lm2
-  image\capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
+  image.capture\sdl\AcquireCameraFrame(input_camera input_timestampNS)
   ```
 
   <a id="worked-capi_9bcd0b3f8791c65b"></a>
@@ -51,7 +51,7 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
   Save the address returned by `AcquireCameraFrame` and check it before accessing the data.
 
   ```lm2
-  address :@image\capture\sdl\SDL_Surface image\capture\sdl\AcquireCameraFrame(camera timestampNS)
+  address :@image.capture\sdl\SDL_Surface image.capture\sdl\AcquireCameraFrame(camera timestampNS)
   hasAddress :int (address != 0)
   ```
 
@@ -104,14 +104,14 @@ For one frame, acquire it with SDL_AcquireCameraFrame, inspect the pixels and re
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601)
+- [`image.capture\ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601)
 
   Release a frame of video acquired from a camera.
 
   **Call shape [`SDL_ReleaseCameraFrame`](../../docs/core_catalog/bindings/image.lm2#L1601):**
 
   ```lm2
-  image\capture\sdl\ReleaseCameraFrame(input_camera input_frame)
+  image.capture\sdl\ReleaseCameraFrame(input_camera input_frame)
   ```
 
   <details>
@@ -163,14 +163,14 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 | `count` | Storage for the number of discovered devices or modes. |
 | `index` | Driver index in the enumerated list. |
 
-- [`image\capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681)
+- [`image.capture\CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681)
 
   Use this function to shut down camera processing and close the camera device.
 
   **Call shape [`SDL_CloseCamera`](../../docs/core_catalog/bindings/image.lm2#L1681):**
 
   ```lm2
-  image\capture\sdl\CloseCamera(input_camera)
+  image.capture\sdl\CloseCamera(input_camera)
   ```
 
   <details>
@@ -195,7 +195,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546)
+- [`image.capture\GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546)
 
   Use this function to get the name of a built in camera driver.
 
@@ -205,7 +205,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1546):**
 
   ```lm2
-  image\capture\sdl\GetCameraDriver(input_index)
+  image.capture\sdl\GetCameraDriver(input_index)
   ```
 
   <details>
@@ -237,7 +237,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589)
+- [`image.capture\GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589)
 
   Get the spec that a camera is using when generating images.
 
@@ -247,7 +247,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraFormat`](../../docs/core_catalog/bindings/image.lm2#L1589):**
 
   ```lm2
-  image\capture\sdl\GetCameraFormat(input_camera input_spec)
+  image.capture\sdl\GetCameraFormat(input_camera input_spec)
   ```
 
   <details>
@@ -281,7 +281,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649)
+- [`image.capture\GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649)
 
   Get the instance ID of an opened camera.
 
@@ -291,7 +291,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraID`](../../docs/core_catalog/bindings/image.lm2#L1649):**
 
   ```lm2
-  image\capture\sdl\GetCameraID(input_camera)
+  image.capture\sdl\GetCameraID(input_camera)
   ```
 
   <details>
@@ -315,7 +315,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534)
+- [`image.capture\GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534)
 
   Get the human-readable device name for a camera.
 
@@ -325,7 +325,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraName`](../../docs/core_catalog/bindings/image.lm2#L1534):**
 
   ```lm2
-  image\capture\sdl\GetCameraName(input_instance_id)
+  image.capture\sdl\GetCameraName(input_instance_id)
   ```
 
   <details>
@@ -349,7 +349,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661)
+- [`image.capture\GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661)
 
   Query if camera access has been approved by the user.
 
@@ -360,7 +360,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraPermissionState`](../../docs/core_catalog/bindings/image.lm2#L1661):**
 
   ```lm2
-  image\capture\sdl\GetCameraPermissionState(input_camera)
+  image.capture\sdl\GetCameraPermissionState(input_camera)
   ```
 
   <details>
@@ -403,7 +403,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523)
+- [`image.capture\GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523)
 
   Get the position of the camera in relation to the system.
 
@@ -412,7 +412,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraPosition`](../../docs/core_catalog/bindings/image.lm2#L1523):**
 
   ```lm2
-  image\capture\sdl\GetCameraPosition(input_instance_id)
+  image.capture\sdl\GetCameraPosition(input_instance_id)
   ```
 
   <details>
@@ -441,7 +441,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672)
+- [`image.capture\GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672)
 
   Get the properties associated with an opened camera.
 
@@ -451,7 +451,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraProperties`](../../docs/core_catalog/bindings/image.lm2#L1672):**
 
   ```lm2
-  image\capture\sdl\GetCameraProperties(input_camera)
+  image.capture\sdl\GetCameraProperties(input_camera)
   ```
 
   <details>
@@ -473,7 +473,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575)
+- [`image.capture\GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575)
 
   Get the list of native formats/sizes a camera supports.
 
@@ -485,7 +485,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameraSupportedFormats`](../../docs/core_catalog/bindings/image.lm2#L1575):**
 
   ```lm2
-  image\capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
+  image.capture\sdl\GetCameraSupportedFormats(input_instance_id input_count)
   ```
 
   <details>
@@ -529,7 +529,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694)
+- [`image.capture\GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694)
 
   Get a list of currently connected camera devices.
 
@@ -540,7 +540,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCameras`](../../docs/core_catalog/bindings/image.lm2#L1694):**
 
   ```lm2
-  image\capture\sdl\GetCameras(input_count)
+  image.capture\sdl\GetCameras(input_count)
   ```
 
   <details>
@@ -564,7 +564,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626)
+- [`image.capture\GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626)
 
   Get the name of the current camera driver.
 
@@ -574,7 +574,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetCurrentCameraDriver`](../../docs/core_catalog/bindings/image.lm2#L1626):**
 
   ```lm2
-  image\capture\sdl\GetCurrentCameraDriver()
+  image.capture\sdl\GetCurrentCameraDriver()
   ```
 
   <details>
@@ -600,7 +600,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636)
+- [`image.capture\GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636)
 
   Use this function to get the number of built-in camera drivers.
 
@@ -609,7 +609,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_GetNumCameraDrivers`](../../docs/core_catalog/bindings/image.lm2#L1636):**
 
   ```lm2
-  image\capture\sdl\GetNumCameraDrivers()
+  image.capture\sdl\GetNumCameraDrivers()
   ```
 
   <a id="worked-capi_0f15ddd576f7c122"></a>
@@ -618,7 +618,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   Compare the result of `GetNumCameraDrivers` with a threshold of 16, including the boundary.
 
   ```lm2
-  int: measured := image\capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
+  int: measured := image.capture\sdl\GetNumCameraDrivers(), atLeast16 := measured >= 16
   ```
 
   The test is false for 15 and true for 16. The measured value remains available.
@@ -654,7 +654,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
 
   [Explore: How windows, controls and input devices connect people to programs](../read.html?doc=html/reading/gui.en.md&lang=en)
 
-- [`image\capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560)
+- [`image.capture\OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560)
 
   Open a video recording device (a "camera").
 
@@ -664,7 +664,7 @@ Enumerate cameras and supported formats, then open the chosen camera. Once acces
   **Call shape [`SDL_OpenCamera`](../../docs/core_catalog/bindings/image.lm2#L1560):**
 
   ```lm2
-  image\capture\sdl\OpenCamera(input_instance_id input_spec)
+  image.capture\sdl\OpenCamera(input_instance_id input_spec)
   ```
 
   <details>

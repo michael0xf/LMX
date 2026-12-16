@@ -9,10 +9,10 @@ Feed the HTML parser the UTF-8 fragment `<p>LMX</p>`. After the final chunk, sig
 
 ```lm2
 FinishParagraph:
-    parser :@document\html\libhubbub\hubbub_parser
-    return: document\html\libhubbub\hubbub_error
+    parser :@document.html\libhubbub\hubbub_parser
+    return: document.html\libhubbub\hubbub_error
     run:
-        return: document\html\libhubbub\hubbub_parser_completed(parser)
+        return: document.html\libhubbub\hubbub_parser_completed(parser)
 ```
 
 The function returns 0 and the handler receives one end-of-file token. The document can now be finalized.
@@ -55,7 +55,7 @@ const char * hubbub_error_to_string ( hubbub_error error )
 **Call shape [`hubbub_error_to_string`](../document.lm2#L61636):**
 
 ```lm2
-document\html\libhubbub\hubbub_error_to_string(input_error)
+document.html\libhubbub\hubbub_error_to_string(input_error)
 ```
 
 <details>
@@ -94,7 +94,7 @@ hubbub_error hubbub_parser_completed ( hubbub_parser * parser )
 **Call shape [`hubbub_parser_completed`](../document.lm2#L61720):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_completed(input_parser)
+document.html\libhubbub\hubbub_parser_completed(input_parser)
 ```
 
 **C implementation:** [parser.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-279)
@@ -131,7 +131,7 @@ HUBBUB_BADENCODING if `enc` is unsupported
 **Call shape [`hubbub_parser_create`](../document.lm2#L61653):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
+document.html\libhubbub\hubbub_parser_create(input_enc input_fix_enc input_parser)
 ```
 
 **C implementation:** [parser.c:41](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-41)
@@ -163,7 +163,7 @@ hubbub_error hubbub_parser_destroy ( hubbub_parser * parser )
 **Call shape [`hubbub_parser_destroy`](../document.lm2#L61727):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_destroy(input_parser)
+document.html\libhubbub\hubbub_parser_destroy(input_parser)
 ```
 
 <a id="worked-capi_8d1840bcbefef2a3"></a>
@@ -173,10 +173,10 @@ Collect the inputs of `hubbub_parser_destroy` in one method description.
 
 ```lm2
 ReadHubbubParserDestroy:
-    parser :@document\html\libhubbub\hubbub_parser
-    return: document\html\libhubbub\hubbub_error
+    parser :@document.html\libhubbub\hubbub_parser
+    return: document.html\libhubbub\hubbub_error
     run:
-        return: document\html\libhubbub\hubbub_parser_destroy(parser)
+        return: document.html\libhubbub\hubbub_parser_destroy(parser)
 ```
 
 Calling `run` yields a `hubbub_error` value that another method of the same input type can receive.
@@ -212,7 +212,7 @@ hubbub_error hubbub_parser_insert_chunk ( hubbub_parser * parser , const uint8_t
 **Call shape [`hubbub_parser_insert_chunk`](../document.lm2#L61669):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
+document.html\libhubbub\hubbub_parser_insert_chunk(input_parser input_data input_len)
 ```
 
 <details>
@@ -263,7 +263,7 @@ hubbub_error hubbub_parser_parse_chunk ( hubbub_parser * parser , const uint8_t 
 **Call shape [`hubbub_parser_parse_chunk`](../document.lm2#L61678):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
+document.html\libhubbub\hubbub_parser_parse_chunk(input_parser input_data input_len)
 ```
 
 <details>
@@ -292,19 +292,19 @@ include: "../bindings/extensions/netsurf_extra_libhubbub.lm2"
 HubbubChunks:
     return: int
     run:
-        parser :@document\html\libhubbub\hubbub_parser
-        options :document\html\libhubbub\hubbub_parser_optparams
+        parser :@document.html\libhubbub\hubbub_parser
+        options :document.html\libhubbub\hubbub_parser_optparams
         HubbubNative\Tokens: output
         Standard\memset(@output, 0, sizeof(output))
-        Standard\assert(document\html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_create("UTF-8", true, @parser) = HubbubNative\HUBBUB_OK())
         options\token_handler\handler := HubbubNative\tokenCallback()
         options\token_handler\pw := @output
-        Standard\assert(document\html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
-        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
-        Standard\assert(document\html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
-        Standard\assert(document\html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_setopt(parser, HubbubNative\HUBBUB_PARSER_TOKEN_HANDLER(), @options) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "<p>A&am"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_parse_chunk(parser, (cast: (const: @uint8_t) "p;B</p>"), 7) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_completed(parser) = HubbubNative\HUBBUB_OK())
         Standard\assert(output\starts = 1 && output\ends = 1 && Standard\strcmp(@(output\text[0]), "A&B") = 0)
-        Standard\assert(document\html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
+        Standard\assert(document.html\hubbub_parser_destroy(parser) = HubbubNative\HUBBUB_OK())
         Standard\puts("HTML tokens: 1 start, 1 end, text A&B")
         return: 0
 ```
@@ -337,7 +337,7 @@ const char * hubbub_parser_read_charset ( hubbub_parser * parser , hubbub_charse
 **Call shape [`hubbub_parser_read_charset`](../document.lm2#L61708):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
+document.html\libhubbub\hubbub_parser_read_charset(input_parser input_source)
 ```
 
 **C implementation:** [parser.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-305)
@@ -371,7 +371,7 @@ hubbub_error hubbub_parser_setopt ( hubbub_parser * parser , hubbub_parser_optty
 **Call shape [`hubbub_parser_setopt`](../document.lm2#L61694):**
 
 ```lm2
-document\html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
+document.html\libhubbub\hubbub_parser_setopt(input_parser input_type input_params)
 ```
 
 **C implementation:** [parser.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibhubbub%2Fsrc%2Fparser.c&lang=en#line-126)

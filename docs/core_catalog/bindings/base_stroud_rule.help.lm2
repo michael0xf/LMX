@@ -31,15 +31,15 @@ C99Help_base_stroud_rule:
     ---
     Fixture:
         entry :[]char "capi_2b4c9c5c84be171a"
-        adapter :[]char "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
-        call :[]char "math\\integrate\\lmx_stroud_ball_unit_volume_3d"
+        adapter :[]char "math.integrate\\lmx_stroud_ball_unit_volume_3d"
+        call :[]char "math.integrate\\lmx_stroud_ball_unit_volume_3d"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
         usage:
             return: double
             run:
-                return: math\integrate\lmx_stroud_ball_unit_volume_3d()
+                return: math.integrate\lmx_stroud_ball_unit_volume_3d()
     ---
     Tests:
         file :[]char "base_stroud_rule.help.lm2"

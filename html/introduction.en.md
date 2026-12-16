@@ -55,7 +55,7 @@ The expression `light\(choose(type(pixel)))\white()` returns `255` for `pixel :i
 
 `satisfies` checks the used fields at every nesting level explicitly accessed by the receiving expression (`Consumer`) and primitive compatibility under the actor’s conversion table. A child actor inherits that table. `satisfies` then runs the specified `test`, the analytical check of behavior. The `satisfies` result is cached, including checks made during compilation.
 
-**Two levels of abstraction and hybrid execution.** The language combines two subsets:
+<a id="project-documents"></a>**Two levels of abstraction and hybrid execution.** The language combines two subsets:
 
 - *Low-level* — for systems programming, direct memory access, resource management, and latency-critical tasks, at the level of C99.
 - *High-level* — for rapid development of business logic, working with dynamic structures, metaprogramming, and orchestration, at the level of Python.

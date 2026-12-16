@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `document\sheet`.
+Группа: `document.sheet`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -29,12 +29,12 @@
 | `handle`, `sheethandle`, `pWS`, `pWB` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `value`, `pvalue`, `cellRow`, `cell`, `row`, `col`, `cellCol`, `label` | Координаты ячейки, её значение или метка; pvalue принимает результат чтения. Width/height задают размер столбца/строки в API записи. |
 
-- [`document\sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L102975)
+- [`document.sheet\xls_cell`](../../docs/core_catalog/bindings/document.lm2#L102975)
 
   **Форма вызова [`xls_cell`](../../docs/core_catalog/bindings/document.lm2#L102975):**
 
   ```lm2
-  document\sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
+  document.sheet\libxls\xls_cell(input_pWS input_cellRow input_cellCol)
   ```
 
   **Реализация C:** [xls.c:1616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1616)
@@ -47,12 +47,12 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L102834)
+- [`document.sheet\xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L102834)
 
   **Форма вызова [`xls_getColor`](../../docs/core_catalog/bindings/document.lm2#L102834):**
 
   ```lm2
-  document\sheet\libxls\xls_getColor(input_color input_def)
+  document.sheet\libxls\xls_getColor(input_color input_def)
   ```
 
   **Реализация C:** [xlstool.c:465](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-465)
@@ -65,12 +65,12 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L102949)
+- [`document.sheet\xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L102949)
 
   **Форма вызова [`xls_getfcell`](../../docs/core_catalog/bindings/document.lm2#L102949):**
 
   ```lm2
-  document\sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
+  document.sheet\libxls\xls_getfcell(input_pWB input_cell input_label)
   ```
 
   **Реализация C:** [xlstool.c:650](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-650)
@@ -83,14 +83,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L102962)
+- [`document.sheet\xls_row`](../../docs/core_catalog/bindings/document.lm2#L102962)
 
   function полезности
 
   **Форма вызова [`xls_row`](../../docs/core_catalog/bindings/document.lm2#L102962):**
 
   ```lm2
-  document\sheet\libxls\xls_row(input_pWS input_cellRow)
+  document.sheet\libxls\xls_row(input_pWS input_cellRow)
   ```
 
   **Реализация C:** [xls.c:1605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1605)
@@ -103,12 +103,12 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L103021)
+- [`document.sheet\xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L103021)
 
   **Форма вызова [`xls_showCell`](../../docs/core_catalog/bindings/document.lm2#L103021):**
 
   ```lm2
-  document\sheet\libxls\xls_showCell(input_cell)
+  document.sheet\libxls\xls_showCell(input_cell)
   ```
 
   **Реализация C:** [xlstool.c:581](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-581)
@@ -121,12 +121,12 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L103030)
+- [`document.sheet\xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L103030)
 
   **Форма вызова [`xls_showColinfo`](../../docs/core_catalog/bindings/document.lm2#L103030):**
 
   ```lm2
-  document\sheet\libxls\xls_showColinfo(input_col)
+  document.sheet\libxls\xls_showColinfo(input_col)
   ```
 
   **Реализация C:** [xlstool.c:563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-563)
@@ -139,12 +139,12 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L103057)
+- [`document.sheet\xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L103057)
 
   **Форма вызова [`xls_showROW`](../../docs/core_catalog/bindings/document.lm2#L103057):**
 
   ```lm2
-  document\sheet\libxls\xls_showROW(input_row)
+  document.sheet\libxls\xls_showROW(input_row)
   ```
 
   **Реализация C:** [xlstool.c:551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-551)
@@ -157,14 +157,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L103790)
+- [`document.sheet\xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L103790)
 
   получить index последнего прочитанного столбца из текущей строки на листе (возвращает 0, если столбец еще не был прочитан)
 
   **Форма вызова [`xlsxioread_sheet_last_column_index`](../../docs/core_catalog/bindings/document.lm2#L103790):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
   ```
 
   <details>
@@ -184,14 +184,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L103796)
+- [`document.sheet\xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L103796)
 
   получить index последней строки, прочитанной из листа (возвращает 0, если строка еще не была прочитана)
 
   **Форма вызова [`xlsxioread_sheet_last_row_index`](../../docs/core_catalog/bindings/document.lm2#L103796):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
   ```
 
   <details>
@@ -211,7 +211,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L103828)
+- [`document.sheet\xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L103828)
 
   получить следующую ячейку из листа
 
@@ -220,7 +220,7 @@
   **Форма вызова [`xlsxioread_sheet_next_cell`](../../docs/core_catalog/bindings/document.lm2#L103828):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
   ```
 
   <details>
@@ -241,7 +241,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103619)
+- [`document.sheet\xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103619)
 
   получить следующую ячейку из листа как данные даты и времени
 
@@ -250,7 +250,7 @@
   **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103619):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
+  document.sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
   ```
 
   <details>
@@ -271,7 +271,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103576)
+- [`document.sheet\xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103576)
 
   получить следующую ячейку из листа как значение с плавающей запятой
 
@@ -280,7 +280,7 @@
   **Форма вызова [`xlsxioread_sheet_next_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103576):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
+  document.sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
   ```
 
   <details>
@@ -301,7 +301,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103590)
+- [`document.sheet\xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103590)
 
   получить следующую ячейку из листа как integer
 
@@ -310,7 +310,7 @@
   **Форма вызова [`xlsxioread_sheet_next_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103590):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
+  document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
   ```
 
   <details>
@@ -331,7 +331,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103605)
+- [`document.sheet\xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103605)
 
   получить следующую ячейку из листа в виде string
 
@@ -340,7 +340,7 @@
   **Форма вызова [`xlsxioread_sheet_next_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103605):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
+  document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
   ```
 
   <details>
@@ -362,7 +362,7 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L103780)
+- [`document.sheet\xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L103780)
 
   получить следующую строку из листа (будет вызываться перед каждой строкой)
 
@@ -371,7 +371,7 @@
   **Форма вызова [`xlsxioread_sheet_next_row`](../../docs/core_catalog/bindings/document.lm2#L103780):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
   ```
 
   <details>
@@ -391,14 +391,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103715)
+- [`document.sheet\xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103715)
 
   добавить ячейку с данными даты и времени
 
   **Форма вызова [`xlsxiowrite_add_cell_datetime`](../../docs/core_catalog/bindings/document.lm2#L103715):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
+  document.sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
   ```
 
   <details>
@@ -418,14 +418,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103662)
+- [`document.sheet\xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103662)
 
   добавить ячейку с данными с плавающей запятой
 
   **Форма вызова [`xlsxiowrite_add_cell_float`](../../docs/core_catalog/bindings/document.lm2#L103662):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
+  document.sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
   ```
 
   <details>
@@ -445,14 +445,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103675)
+- [`document.sheet\xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103675)
 
   добавить ячейку с integer данными
 
   **Форма вызова [`xlsxiowrite_add_cell_int`](../../docs/core_catalog/bindings/document.lm2#L103675):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
+  document.sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
   ```
 
   <details>
@@ -485,22 +485,22 @@
   XlsxioCells:
       return: int
       run:
-          writer :document\sheet\xlsxio\xlsxiowriter document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+          writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx", "Measures")
           int64_t: first second
           Standard\assert(writer != 0)
-          document\sheet\xlsxiowrite_add_cell_int(writer, 12)
-          document\sheet\xlsxiowrite_add_cell_int(writer, 30)
-          document\sheet\xlsxiowrite_next_row(writer)
-          Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
-          reader :document\sheet\xlsxio\xlsxioreader document\sheet\xlsxioread_open("values.xlsx")
+          document.sheet\xlsxiowrite_add_cell_int(writer, 12)
+          document.sheet\xlsxiowrite_add_cell_int(writer, 30)
+          document.sheet\xlsxiowrite_next_row(writer)
+          Standard\assert(document.sheet\xlsxiowrite_close(writer) = 0)
+          reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
           Standard\assert(reader != 0)
-          worksheet :document\sheet\xlsxio\xlsxioreadersheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
-          Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
-          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
-          Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
+          worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+          Standard\assert(worksheet != 0 && document.sheet\xlsxioread_sheet_next_row(worksheet))
+          Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
+          Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
           Standard\assert(first + second = 42)
-          document\sheet\xlsxioread_sheet_close(worksheet)
-          document\sheet\xlsxioread_close(reader)
+          document.sheet\xlsxioread_sheet_close(worksheet)
+          document.sheet\xlsxioread_close(reader)
           Standard\assert(Standard\remove("values.xlsx") = 0)
           Standard\puts("XLSX Measures: 12 + 30 = 42")
           return: 0
@@ -510,14 +510,14 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xlsxio_cells.lm3&lang=ru&ref=main#line-1)
 
-- [`document\sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103632)
+- [`document.sheet\xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103632)
 
   добавить ячейку со строковыми данными
 
   **Форма вызова [`xlsxiowrite_add_cell_string`](../../docs/core_catalog/bindings/document.lm2#L103632):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
+  document.sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
   ```
 
   <details>
@@ -537,14 +537,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L103649)
+- [`document.sheet\xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L103649)
 
   добавить ячейку столбца
 
   **Форма вызова [`xlsxiowrite_add_column`](../../docs/core_catalog/bindings/document.lm2#L103649):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
+  document.sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
   ```
 
   <details>
@@ -565,14 +565,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L103872)
+- [`document.sheet\xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L103872)
 
   отметить конец строки (следующая ячейка начнется с новой строки)
 
   **Форма вызова [`xlsxiowrite_next_row`](../../docs/core_catalog/bindings/document.lm2#L103872):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
+  document.sheet\xlsxio\xlsxiowrite_next_row(input_handle)
   ```
 
   <details>
@@ -602,14 +602,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L103702)
+- [`document.sheet\xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L103702)
 
   укажите, сколько начальных строк будет буферизовано в memory, чтобы определить ширину столбцов
 
   **Форма вызова [`xlsxiowrite_set_detection_rows`](../../docs/core_catalog/bindings/document.lm2#L103702):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
+  document.sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
   ```
 
   <details>
@@ -630,14 +630,14 @@
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L103689)
+- [`document.sheet\xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L103689)
 
   укажите высоту строки, которая будет использоваться для текущей и следующей строк
 
   **Форма вызова [`xlsxiowrite_set_row_height`](../../docs/core_catalog/bindings/document.lm2#L103689):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
+  document.sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
   ```
 
   <a id="worked-capi_4157a6593ace0f67"></a>
@@ -647,7 +647,7 @@
 
   ```lm2
   if: settingsChanged
-      document\sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
+      document.sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
       settingsChanged := 0
   ```
 
@@ -677,11 +677,11 @@
 
 ```lm2
 PaletteColour:
-    return: document\sheet\libxls\DWORD
+    return: document.sheet\libxls\DWORD
     run:
-        const: index :document\sheet\libxls\WORD 8
-        fallback :document\sheet\libxls\WORD 0
-        return: document\sheet\libxls\xls_getColor(index fallback)
+        const: index :document.sheet\libxls\WORD 8
+        fallback :document.sheet\libxls\WORD 0
+        return: document.sheet\libxls\xls_getColor(index fallback)
 ```
 
 В стандартной палитре индекс 8 даёт чёрный, то есть нулевые значения красной, зелёной и синей составляющих.
@@ -699,10 +699,10 @@ PaletteColour:
 
 ```lm2
 CurrentColumn:
-    sheet :document\sheet\xlsxio\xlsxioreadersheet
-    return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+    sheet :document.sheet\xlsxio\xlsxioreadersheet
+    return: document.sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
     run:
-        return: document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)
+        return: document.sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)
 ```
 
 Нумерация столбцов начинается с единицы. Для B1 функция возвращает 2.
@@ -723,12 +723,12 @@ CurrentColumn:
 | `handle`, `sheethandle`, `sheetlisthandle`, `pWB`, `pWS`, `sheetname` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `callback`, `callbackdata`, `flags` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L102934)
+- [`document.sheet\xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L102934)
 
   **Форма вызова [`xls_getWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L102934):**
 
   ```lm2
-  document\sheet\libxls\xls_getWorkSheet(input_pWB input_num)
+  document.sheet\libxls\xls_getWorkSheet(input_pWB input_num)
   ```
 
   **Реализация C:** [xls.c:1445](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1445)
@@ -741,12 +741,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L103133)
+- [`document.sheet\xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L103133)
 
   **Форма вызова [`xls_parseWorkSheet`](../../docs/core_catalog/bindings/document.lm2#L103133):**
 
   ```lm2
-  document\sheet\libxls\xls_parseWorkSheet(input_pWS)
+  document.sheet\libxls\xls_parseWorkSheet(input_pWS)
   ```
 
   **Реализация C:** [xls.c:1268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1268)
@@ -759,14 +759,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L103562)
+- [`document.sheet\xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L103562)
 
   список листов в файле .xlsx
 
   **Форма вызова [`xlsxioread_list_sheets`](../../docs/core_catalog/bindings/document.lm2#L103562):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
+  document.sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
   ```
 
   <details>
@@ -788,14 +788,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L103816)
+- [`document.sheet\xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L103816)
 
   закрыть лист
 
   **Форма вызова [`xlsxioread_sheet_close`](../../docs/core_catalog/bindings/document.lm2#L103816):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
   ```
 
   <details>
@@ -815,14 +815,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L103806)
+- [`document.sheet\xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L103806)
 
   получить flag, используемые для открытия рабочего листа
 
   **Форма вызова [`xlsxioread_sheet_flags`](../../docs/core_catalog/bindings/document.lm2#L103806):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
+  document.sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
   ```
 
   <details>
@@ -842,7 +842,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L103525)
+- [`document.sheet\xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L103525)
 
   открыть рабочий лист
 
@@ -851,7 +851,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_sheet_open`](../../docs/core_catalog/bindings/document.lm2#L103525):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
+  document.sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
   ```
 
   <details>
@@ -872,14 +872,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L103839)
+- [`document.sheet\xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L103839)
 
   закрыть лист
 
   **Форма вызова [`xlsxioread_sheetlist_close`](../../docs/core_catalog/bindings/document.lm2#L103839):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
+  document.sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
   ```
 
   <details>
@@ -899,7 +899,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L103850)
+- [`document.sheet\xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L103850)
 
   получить имя следующего листа
 
@@ -908,7 +908,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_sheetlist_next`](../../docs/core_catalog/bindings/document.lm2#L103850):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
+  document.sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
   ```
 
   <a id="worked-capi_a10b1e417d45444b"></a>
@@ -917,7 +917,7 @@ CurrentColumn:
   Сохраним адрес, возвращённый `xlsxioread_sheetlist_next`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+  address :@document.sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR document.sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
   hasAddress :int (address != 0)
   ```
 
@@ -940,14 +940,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L103768)
+- [`document.sheet\xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L103768)
 
   открыть список имен рабочих листов
 
   **Форма вызова [`xlsxioread_sheetlist_open`](../../docs/core_catalog/bindings/document.lm2#L103768):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
+  document.sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
   ```
 
   <details>
@@ -978,14 +978,14 @@ CurrentColumn:
 | `pWB`, `handle`, `sheetname`, `filename`, `pWS`, `filehandle` | Открытая книга, лист или список листов; имя выбирает лист/файл. Каждый дескриптор используется с операциями своей библиотеки. |
 | `len`, `data`, `charset`, `outError`, `callbackdata`, `cell_callback`, `row_callback`, `handler` | Callbacks строк/ячеек с пользовательским состоянием, источник в памяти и его длина/кодировка. OutError принимает ошибку открытия/разбора, freedata выбирает владение буфером. |
 
-- [`document\sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L102896)
+- [`document.sheet\codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L102896)
 
   Преобразуйте string BIFF5 или сжатую string BIFF8 в кодировку, необходимую для книги. Возвращает string, завершающуюся NUL.
 
   **Форма вызова [`codepage_decode`](../../docs/core_catalog/bindings/document.lm2#L102896):**
 
   ```lm2
-  document\sheet\libxls\codepage_decode(input_s input_len input_pWB)
+  document.sheet\libxls\codepage_decode(input_s input_len input_pWB)
   ```
 
   **Реализация C:** [xlstool.c:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-327)
@@ -998,14 +998,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L102879)
+- [`document.sheet\get_string`](../../docs/core_catalog/bindings/document.lm2#L102879)
 
   Чтение и декодирование string
 
   **Форма вызова [`get_string`](../../docs/core_catalog/bindings/document.lm2#L102879):**
 
   ```lm2
-  document\sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
+  document.sheet\libxls\get_string(input_s input_len input_is2 input_pWB)
   ```
 
   **Реализация C:** [xlstool.c:392](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-392)
@@ -1018,14 +1018,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L102861)
+- [`document.sheet\transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L102861)
 
   Преобразование string Юникода в UTF-8
 
   **Форма вызова [`transcode_utf16_to_utf8`](../../docs/core_catalog/bindings/document.lm2#L102861):**
 
   ```lm2
-  document\sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
+  document.sheet\libxls\transcode_utf16_to_utf8(input_s input_len)
   ```
 
   **Реализация C:** [xlstool.c:353](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-353)
@@ -1038,14 +1038,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L102905)
+- [`document.sheet\unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L102905)
 
   Преобразование string Юникода в кодировку, необходимую для книги.
 
   **Форма вызова [`unicode_decode`](../../docs/core_catalog/bindings/document.lm2#L102905):**
 
   ```lm2
-  document\sheet\libxls\unicode_decode(input_s input_len input_pWB)
+  document.sheet\libxls\unicode_decode(input_s input_len input_pWB)
   ```
 
   **Реализация C:** [xlstool.c:361](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-361)
@@ -1058,14 +1058,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L103012)
+- [`document.sheet\verbose`](../../docs/core_catalog/bindings/document.lm2#L103012)
 
   Отображение string в режиме отладки
 
   **Форма вызова [`verbose`](../../docs/core_catalog/bindings/document.lm2#L103012):**
 
   ```lm2
-  document\sheet\libxls\verbose(input_str)
+  document.sheet\libxls\verbose(input_str)
   ```
 
   **Реализация C:** [xlstool.c:141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-141)
@@ -1078,12 +1078,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L102822)
+- [`document.sheet\xls`](../../docs/core_catalog/bindings/document.lm2#L102822)
 
   **Форма вызова [`xls`](../../docs/core_catalog/bindings/document.lm2#L102822):**
 
   ```lm2
-  document\sheet\libxls\xls(input_debug)
+  document.sheet\libxls\xls(input_debug)
   ```
 
   **Реализация C:** [xls.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-121)
@@ -1096,12 +1096,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L103099)
+- [`document.sheet\xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L103099)
 
   **Форма вызова [`xls_close_WB`](../../docs/core_catalog/bindings/document.lm2#L103099):**
 
   ```lm2
-  document\sheet\libxls\xls_close_WB(input_pWB)
+  document.sheet\libxls\xls_close_WB(input_pWB)
   ```
 
   **Реализация C:** [xls.c:1629](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1629)
@@ -1114,12 +1114,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L103124)
+- [`document.sheet\xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L103124)
 
   **Форма вызова [`xls_close_WS`](../../docs/core_catalog/bindings/document.lm2#L103124):**
 
   ```lm2
-  document\sheet\libxls\xls_close_WS(input_pWS)
+  document.sheet\libxls\xls_close_WS(input_pWS)
   ```
 
   **Реализация C:** [xls.c:1708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1708)
@@ -1132,12 +1132,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103067)
+- [`document.sheet\xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103067)
 
   **Форма вызова [`xls_close_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103067):**
 
   ```lm2
-  document\sheet\libxls\xls_close_summaryInfo(input_pSI)
+  document.sheet\libxls\xls_close_summaryInfo(input_pSI)
   ```
 
   **Реализация C:** [xls.c:1775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1775)
@@ -1150,12 +1150,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L103078)
+- [`document.sheet\xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L103078)
 
   **Форма вызова [`xls_getCSS`](../../docs/core_catalog/bindings/document.lm2#L103078):**
 
   ```lm2
-  document\sheet\libxls\xls_getCSS(input_pWB)
+  document.sheet\libxls\xls_getCSS(input_pWB)
   ```
 
   **Реализация C:** [xlstool.c:737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-737)
@@ -1168,12 +1168,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L103143)
+- [`document.sheet\xls_getError`](../../docs/core_catalog/bindings/document.lm2#L103143)
 
   **Форма вызова [`xls_getError`](../../docs/core_catalog/bindings/document.lm2#L103143):**
 
   ```lm2
-  document\sheet\libxls\xls_getError(input_code)
+  document.sheet\libxls\xls_getError(input_code)
   ```
 
   **Реализация C:** [xls.c:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1738)
@@ -1186,12 +1186,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L102984)
+- [`document.sheet\xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L102984)
 
   **Форма вызова [`xls_getVersion`](../../docs/core_catalog/bindings/document.lm2#L102984):**
 
   ```lm2
-  document\sheet\libxls\xls_getVersion()
+  document.sheet\libxls\xls_getVersion()
   ```
 
   <a id="worked-capi_30011475b41714eb"></a>
@@ -1200,7 +1200,7 @@ CurrentColumn:
   Сохраним адрес, возвращённый `xls_getVersion`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char document\sheet\libxls\xls_getVersion()
+  const: address :@char document.sheet\libxls\xls_getVersion()
   hasAddress :int (address != 0)
   ```
 
@@ -1216,14 +1216,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L102812)
+- [`document.sheet\xls_open`](../../docs/core_catalog/bindings/document.lm2#L102812)
 
   Исторический API
 
   **Форма вызова [`xls_open`](../../docs/core_catalog/bindings/document.lm2#L102812):**
 
   ```lm2
-  document\sheet\libxls\xls_open(input_file input_charset)
+  document.sheet\libxls\xls_open(input_file input_charset)
   ```
 
   **Реализация C:** [xls.c:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1574)
@@ -1236,12 +1236,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L102921)
+- [`document.sheet\xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L102921)
 
   **Форма вызова [`xls_open_buffer`](../../docs/core_catalog/bindings/document.lm2#L102921):**
 
   ```lm2
-  document\sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
+  document.sheet\libxls\xls_open_buffer(input_data input_data_len input_charset input_outError)
   ```
 
   **Реализация C:** [xls.c:1592](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1592)
@@ -1268,18 +1268,18 @@ CurrentColumn:
   XlsCells:
       return: int
       run:
-          error :document\sheet\libxls\xls_error_t XlsNative\LIBXLS_OK()
-          book :@document\sheet\libxls\xlsWorkBook document\sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
+          error :document.sheet\libxls\xls_error_t XlsNative\LIBXLS_OK()
+          book :@document.sheet\libxls\xlsWorkBook document.sheet\xls_open_buffer(@(XlsCellsFixture\bytes[0]), 35840, "UTF-8", @error)
           Standard\assert(book != 0 && error = XlsNative\LIBXLS_OK() && book\sheets\count > 0)
-          worksheet :@document\sheet\libxls\xlsWorkSheet document\sheet\xls_getWorkSheet(book, 0)
-          Standard\assert(worksheet != 0 && document\sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
-          @document\sheet\libxls\xlsCell:
-              first := document\sheet\xls_cell(worksheet, 0, 0)
-              eighth := document\sheet\xls_cell(worksheet, 0, 7)
+          worksheet :@document.sheet\libxls\xlsWorkSheet document.sheet\xls_getWorkSheet(book, 0)
+          Standard\assert(worksheet != 0 && document.sheet\xls_parseWorkSheet(worksheet) = XlsNative\LIBXLS_OK())
+          @document.sheet\libxls\xlsCell:
+              first := document.sheet\xls_cell(worksheet, 0, 0)
+              eighth := document.sheet\xls_cell(worksheet, 0, 7)
           Standard\assert(first != 0 && first\str != 0 && Standard\strcmp(first\str, "a") = 0)
           Standard\assert(eighth != 0 && eighth\str != 0 && Standard\strcmp(eighth\str, "h") = 0)
-          document\sheet\xls_close_WS(worksheet)
-          document\sheet\xls_close_WB(book)
+          document.sheet\xls_close_WS(worksheet)
+          document.sheet\xls_close_WB(book)
           Standard\puts("XLS cells: A1=a, H1=h")
           return: 0
   ```
@@ -1288,14 +1288,14 @@ CurrentColumn:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_data_xls_cells.lm3&lang=ru&ref=main#line-1)
 
-- [`document\sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L102848)
+- [`document.sheet\xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L102848)
 
   Предпочитаемая кодировка API — преобразуйте 16-битные string в электронной таблице в эту битовую кодировку 8 (UTF-8 по умолчанию).
 
   **Форма вызова [`xls_open_file`](../../docs/core_catalog/bindings/document.lm2#L102848):**
 
   ```lm2
-  document\sheet\libxls\xls_open_file(input_file input_charset input_outError)
+  document.sheet\libxls\xls_open_file(input_file input_charset input_outError)
   ```
 
   **Реализация C:** [xls.c:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1579)
@@ -1308,12 +1308,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L103115)
+- [`document.sheet\xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L103115)
 
   **Форма вызова [`xls_parseWorkBook`](../../docs/core_catalog/bindings/document.lm2#L103115):**
 
   ```lm2
-  document\sheet\libxls\xls_parseWorkBook(input_pWB)
+  document.sheet\libxls\xls_parseWorkBook(input_pWB)
   ```
 
   **Реализация C:** [xls.c:863](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-863)
@@ -1326,12 +1326,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L103152)
+- [`document.sheet\xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L103152)
 
   **Форма вызова [`xls_set_formula_hander`](../../docs/core_catalog/bindings/document.lm2#L103152):**
 
   ```lm2
-  document\sheet\libxls\xls_set_formula_hander(input_handler)
+  document.sheet\libxls\xls_set_formula_hander(input_handler)
   ```
 
   **Реализация C:** [xls.c:1912](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1912)
@@ -1344,12 +1344,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L102993)
+- [`document.sheet\xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L102993)
 
   **Форма вызова [`xls_showBOF`](../../docs/core_catalog/bindings/document.lm2#L102993):**
 
   ```lm2
-  document\sheet\libxls\xls_showBOF(input_bof)
+  document.sheet\libxls\xls_showBOF(input_bof)
   ```
 
   **Реализация C:** [xlstool.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-513)
@@ -1362,12 +1362,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L103105)
+- [`document.sheet\xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L103105)
 
   **Форма вызова [`xls_showBookInfo`](../../docs/core_catalog/bindings/document.lm2#L103105):**
 
   ```lm2
-  document\sheet\libxls\xls_showBookInfo(input_pWB)
+  document.sheet\libxls\xls_showBookInfo(input_pWB)
   ```
 
   **Реализация C:** [xlstool.c:482](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-482)
@@ -1380,12 +1380,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L103039)
+- [`document.sheet\xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L103039)
 
   **Форма вызова [`xls_showFont`](../../docs/core_catalog/bindings/document.lm2#L103039):**
 
   ```lm2
-  document\sheet\libxls\xls_showFont(input_font)
+  document.sheet\libxls\xls_showFont(input_font)
   ```
 
   **Реализация C:** [xlstool.c:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-599)
@@ -1398,12 +1398,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L103048)
+- [`document.sheet\xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L103048)
 
   **Форма вызова [`xls_showFormat`](../../docs/core_catalog/bindings/document.lm2#L103048):**
 
   ```lm2
-  document\sheet\libxls\xls_showFormat(input_format)
+  document.sheet\libxls\xls_showFormat(input_format)
   ```
 
   **Реализация C:** [xlstool.c:627](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-627)
@@ -1416,12 +1416,12 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L103002)
+- [`document.sheet\xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L103002)
 
   **Форма вызова [`xls_showXF`](../../docs/core_catalog/bindings/document.lm2#L103002):**
 
   ```lm2
-  document\sheet\libxls\xls_showXF(input_xf)
+  document.sheet\libxls\xls_showXF(input_xf)
   ```
 
   **Реализация C:** [xlstool.c:633](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxlstool.c&lang=ru#line-633)
@@ -1434,14 +1434,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103090)
+- [`document.sheet\xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103090)
 
   http://poi.apache.org/hpsf/internals.html или Google "DocumentSummaryInformation and UserDefined Property Sets" и найдите хиты MSDN.
 
   **Форма вызова [`xls_summaryInfo`](../../docs/core_catalog/bindings/document.lm2#L103090):**
 
   ```lm2
-  document\sheet\libxls\xls_summaryInfo(input_pWB)
+  document.sheet\libxls\xls_summaryInfo(input_pWB)
   ```
 
   **Реализация C:** [xls.c:1762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibxls%2Fsrc%2Fxls.c&lang=ru#line-1762)
@@ -1454,14 +1454,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L103758)
+- [`document.sheet\xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L103758)
 
   закрыть файл .xlsx
 
   **Форма вызова [`xlsxioread_close`](../../docs/core_catalog/bindings/document.lm2#L103758):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_close(input_handle)
+  document.sheet\xlsxio\xlsxioread_close(input_handle)
   ```
 
   <details>
@@ -1481,14 +1481,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L103726)
+- [`document.sheet\xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L103726)
 
   свободная memory, выделенная библиотекой
 
   **Форма вызова [`xlsxioread_free`](../../docs/core_catalog/bindings/document.lm2#L103726):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_free(input_data)
+  document.sheet\xlsxio\xlsxioread_free(input_data)
   ```
 
   <details>
@@ -1509,14 +1509,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L103739)
+- [`document.sheet\xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L103739)
 
   получить версию xlsxio_write
 
   **Форма вызова [`xlsxioread_get_version`](../../docs/core_catalog/bindings/document.lm2#L103739):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
+  document.sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
   <details>
@@ -1536,7 +1536,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1c4ef32bf739d583)
+- [`document.sheet\xlsxioread_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_1c4ef32bf739d583)
 
   получить string версии xlsxio_write
 
@@ -1561,7 +1561,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L103480)
+- [`document.sheet\xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L103480)
 
   открыть файл .xlsx
 
@@ -1570,7 +1570,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_open`](../../docs/core_catalog/bindings/document.lm2#L103480):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open(input_filename)
+  document.sheet\xlsxio\xlsxioread_open(input_filename)
   ```
 
   <details>
@@ -1590,7 +1590,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L103492)
+- [`document.sheet\xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L103492)
 
   открыть файл .xlsx
 
@@ -1599,7 +1599,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_open_filehandle`](../../docs/core_catalog/bindings/document.lm2#L103492):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
+  document.sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
   ```
 
   <details>
@@ -1619,7 +1619,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L103509)
+- [`document.sheet\xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L103509)
 
   открыть .xlsx из buffer memory
 
@@ -1628,7 +1628,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_open_memory`](../../docs/core_catalog/bindings/document.lm2#L103509):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
+  document.sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
   ```
 
   <details>
@@ -1648,7 +1648,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L103547)
+- [`document.sheet\xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L103547)
 
   обрабатывать все строки и столбцы листа в файле .xlsx
 
@@ -1657,7 +1657,7 @@ CurrentColumn:
   **Форма вызова [`xlsxioread_process`](../../docs/core_catalog/bindings/document.lm2#L103547):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
+  document.sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
   ```
 
   <details>
@@ -1678,7 +1678,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L103862)
+- [`document.sheet\xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L103862)
 
   закрыть файл .xlsx
 
@@ -1687,7 +1687,7 @@ CurrentColumn:
   **Форма вызова [`xlsxiowrite_close`](../../docs/core_catalog/bindings/document.lm2#L103862):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_close(input_handle)
+  document.sheet\xlsxio\xlsxiowrite_close(input_handle)
   ```
 
   <details>
@@ -1707,14 +1707,14 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L103747)
+- [`document.sheet\xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L103747)
 
   получить версию xlsxio_write
 
   **Форма вызова [`xlsxiowrite_get_version`](../../docs/core_catalog/bindings/document.lm2#L103747):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
+  document.sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
   ```
 
   <details>
@@ -1736,7 +1736,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_17dde5691e77b755)
+- [`document.sheet\xlsxiowrite_get_version_string`](../../docs/core_catalog/bindings/help/xlsxio_xlsxio.md#method-capi_17dde5691e77b755)
 
   получить string версии xlsxio_write
 
@@ -1761,7 +1761,7 @@ CurrentColumn:
 
   [По теме: Как spreadsheet хранит cells, formulas и их dependencies](../read.html?doc=html/reading/spreadsheets.ru.md&lang=ru)
 
-- [`document\sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L103469)
+- [`document.sheet\xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L103469)
 
   создать и открыть файл .xlsx
 
@@ -1770,7 +1770,7 @@ CurrentColumn:
   **Форма вызова [`xlsxiowrite_open`](../../docs/core_catalog/bindings/document.lm2#L103469):**
 
   ```lm2
-  document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
+  document.sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
   ```
 
   <details>

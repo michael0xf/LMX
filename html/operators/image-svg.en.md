@@ -6,7 +6,7 @@ SVG vector images — the LibSVGTiny library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\svg`.
+Group: `image.svg`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 | `buffer`, `size` | SVG source bytes and length. |
 | `url` | Document base URL. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906)
+- [`image.svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906)
 
   Create a new svgtiny_diagram structure.
 
   **Call shape [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_create()
+  image.svg\libsvgtiny\svgtiny_create()
   ```
 
   <a id="worked-capi_6cf4d2e35be6982c"></a>
@@ -42,7 +42,7 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
   Save the address returned by `svgtiny_create` and check it before accessing the data.
 
   ```lm2
-  address :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\libsvgtiny\svgtiny_create()
+  address :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\libsvgtiny\svgtiny_create()
   hasAddress :int (address != 0)
   ```
 
@@ -58,14 +58,14 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917)
+- [`image.svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917)
 
   Free all memory used by a diagram.
 
   **Call shape [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_free(input_svg)
+  image.svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
   **C implementation:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1356)
@@ -78,14 +78,14 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
 
   [Explore: How vector shapes turn into pixels on a screen](../read.html?doc=html/reading/raster-vector.en.md&lang=en)
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896)
+- [`image.svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896)
 
   Parse a block of memory into a svgtiny_diagram.
 
   **Call shape [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
+  image.svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
   **C implementation:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=en#line-1313)
@@ -112,13 +112,13 @@ The SVG parser produces vector shapes and paths. Allocate a diagram, parse the t
       return: int
       run:
           svgSource :[]char "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
-          diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\svgtiny_create()
+          diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
           Standard\assert(diagram != 0)
-          Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+          Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
           Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
           Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
           Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
-          image\svg\svgtiny_free(diagram)
+          image.svg\svgtiny_free(diagram)
           Standard\puts("SVG 100 x 50: one red rectangle path")
           return: 0
   ```
@@ -134,14 +134,14 @@ Create an empty diagram with `svgtiny_create`. Supply the name `lmx-test.svg` an
 
 ```lm2
 ReadRectangle:
-    diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+    diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram
     const: svg :@char
     const: url :@char
-    return: image\svg\libsvgtiny\svgtiny_code
+    return: image.svg\libsvgtiny\svgtiny_code
     run:
         length :size_t 108
         int: width := 16, height := 8
-        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
+        return: image.svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
 Status 0 leaves one 4 × 2 rectangle in a 16 × 8 diagram. Release the diagram with `svgtiny_free` after use.

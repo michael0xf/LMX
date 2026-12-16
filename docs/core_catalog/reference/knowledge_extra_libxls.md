@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_libxls.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [document\sheet](../bindings/document.lm2#L102751).
+Адаптеры: [document.sheet](../bindings/document.lm2#L102751).
 
 Версия: `1.6.4`.
 Записей: **34**; кандидатов вызова: **32**; scalar prototypes: **1**.
 
-Пакеты: `document\sheet`.
+Пакеты: `document.sheet`.
 CMake: `LMX::xls`.
 
 | Категория | Записи |

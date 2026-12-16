@@ -25,14 +25,14 @@ After a transfer you can ask for the server response code, byte count or elapsed
 
 The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the method’s return code first. Zero means the query succeeded. The variable you supplied holds the HTTP code, which could be 404.
 
-- [`net\curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401)
+- [`net.curl\curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401)
 
   Stores a pointer to the server certificate details. Enable CURLOPT_CERTINFO before the transfer to collect them.
 
   **Call shape [`curl_easy_getinfo_certinfo`](../../docs/core_catalog/bindings/typed/curl.lm2#L401):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
+  net.curl\curl_easy_getinfo_certinfo(input_easy input_certificates)
   ```
 
   <a id="worked-capi_71867c21a4060fd2"></a>
@@ -41,8 +41,8 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   Enable `CURLOPT_CERTINFO` before the HTTPS request and read the certificate chain details after the transfer.
 
   ```lm2
-  chain :@net\curl\struct_curl_certinfo
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_certinfo(easy, @chain)
+  chain :@net.curl\struct_curl_certinfo
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_certinfo(easy, @chain)
   readable :int (status = 0 && chain != 0)
   ```
 
@@ -56,14 +56,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409)
+- [`net.curl\curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409)
 
   Stores the size of the downloaded data in bytes, excluding headers.
 
   **Call shape [`curl_easy_getinfo_size_download_t`](../../docs/core_catalog/bindings/typed/curl.lm2#L409):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
+  net.curl\curl_easy_getinfo_size_download_t(input_easy input_bytes)
   ```
 
   <a id="worked-capi_46f10466f2814998"></a>
@@ -72,8 +72,8 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   Check the downloaded data against an expected length of 4,096 bytes using the easy handle after a transfer.
 
   ```lm2
-  bytes :net\curl\curl_off_t 0
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_size_download_t(easy, @bytes)
+  bytes :net.curl\curl_off_t 0
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_size_download_t(easy, @bytes)
   completeLength :int (status = 0 && bytes = 4096)
   ```
 
@@ -87,14 +87,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417)
+- [`net.curl\curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417)
 
   Writes the list of known cookies to cookies. The caller releases the list with curl_slist_free_all.
 
   **Call shape [`curl_easy_getinfo_cookielist`](../../docs/core_catalog/bindings/typed/curl.lm2#L417):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
+  net.curl\curl_easy_getinfo_cookielist(input_easy input_cookies)
   ```
 
   <a id="worked-capi_5bd8bd198bc578b7"></a>
@@ -103,11 +103,11 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   Ask for a copy of the cookie list to find out whether libcurl has stored any cookies.
 
   ```lm2
-  cookies :@net\curl\struct_curl_slist
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_cookielist(easy, @cookies)
+  cookies :@net.curl\struct_curl_slist
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_cookielist(easy, @cookies)
   hasCookies :int (status = 0 && cookies != 0)
   if: hasCookies
-      net\curl\curl_slist_free_all(cookies)
+      net.curl\curl_slist_free_all(cookies)
   ```
 
   An empty list leaves `hasCookies` at 0. Release a nonempty list once the test is complete.
@@ -120,14 +120,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425)
+- [`net.curl\curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425)
 
   Stores the active connection socket or CURL_SOCKET_BAD if no socket is available.
 
   **Call shape [`curl_easy_getinfo_activesocket`](../../docs/core_catalog/bindings/typed/curl.lm2#L425):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_activesocket(input_easy input_socket)
+  net.curl\curl_easy_getinfo_activesocket(input_easy input_socket)
   ```
 
   <a id="worked-capi_041bb469d3981de5"></a>
@@ -136,8 +136,8 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   After the transfer, check whether the connection has an active socket.
 
   ```lm2
-  socket :net\curl\curl_socket_t
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_activesocket(easy, @socket)
+  socket :net.curl\curl_socket_t
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_activesocket(easy, @socket)
   connected :int (status = 0 && socket != CurlNative\CURL_SOCKET_BAD())
   ```
 
@@ -151,14 +151,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433)
+- [`net.curl\curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433)
 
   Provides details of the current TLS session through a pointer owned by libcurl.
 
   **Call shape [`curl_easy_getinfo_tls_ssl_ptr`](../../docs/core_catalog/bindings/typed/curl.lm2#L433):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
+  net.curl\curl_easy_getinfo_tls_ssl_ptr(input_easy input_session)
   ```
 
   <a id="worked-capi_1c543750085015d0"></a>
@@ -167,8 +167,8 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
   Query the TLS implementation during an HTTPS transfer.
 
   ```lm2
-  session :@net\curl\struct_curl_tlssessioninfo
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
+  session :@net.curl\struct_curl_tlssessioninfo
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_tls_ssl_ptr(easy, @session)
   hasInfo :int (status = 0 && session != 0)
   ```
 
@@ -182,14 +182,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441)
+- [`net.curl\curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441)
 
   Stores the total duration of the last transfer in seconds, including connection setup.
 
   **Call shape [`curl_easy_getinfo_total_time`](../../docs/core_catalog/bindings/typed/curl.lm2#L441):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_total_time(input_easy input_seconds)
+  net.curl\curl_easy_getinfo_total_time(input_easy input_seconds)
   ```
 
   <a id="worked-capi_24ad6ec9182dd704"></a>
@@ -199,7 +199,7 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   ```lm2
   seconds :double 0.0
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_total_time(easy, @seconds)
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_total_time(easy, @seconds)
   slow :int (status = 0 && seconds > 0.25)
   ```
 
@@ -213,14 +213,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449)
+- [`net.curl\curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449)
 
   Stores the last server response code. The field is zero if no response has arrived.
 
   **Call shape [`curl_easy_getinfo_response_code`](../../docs/core_catalog/bindings/typed/curl.lm2#L449):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_response_code(input_easy input_status)
+  net.curl\curl_easy_getinfo_response_code(input_easy input_status)
   ```
 
   <a id="worked-capi_cf6f10ba3fefb776"></a>
@@ -230,7 +230,7 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   ```lm2
   response :long 0
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_response_code(easy, @response)
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_response_code(easy, @response)
   notFound :int (status = 0 && response = 404)
   ```
 
@@ -244,14 +244,14 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457)
+- [`net.curl\curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457)
 
   Stores a pointer to the last requested URL after redirects. The string belongs to libcurl.
 
   **Call shape [`curl_easy_getinfo_effective_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L457):**
 
   ```lm2
-  net\curl\curl_easy_getinfo_effective_url(input_easy input_url)
+  net.curl\curl_easy_getinfo_effective_url(input_easy input_url)
   ```
 
   <a id="worked-capi_7b203014f78d8912"></a>
@@ -261,7 +261,7 @@ The adapter selects the corresponding `curl_easy_getinfo` parameter. Check the m
 
   ```lm2
   finalUrl :@char
-  status :net\curl\CURLcode net\curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
+  status :net.curl\CURLcode net.curl\curl_easy_getinfo_effective_url(easy, @finalUrl)
   canRead :int (status = 0 && finalUrl != 0)
   ```
 
@@ -281,14 +281,14 @@ Start with a URL and a timeout. Each method passes the option constant and a val
 
 To have libcurl call your code, supply a callback. For example, `curl_easy_setopt_writefunction` selects the function that receives each part of the response. Use `curl_easy_setopt_writedata` to pass it the address of the object that collects the data.
 
-- [`net\curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465)
+- [`net.curl\curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465)
 
   Attaches a shared data handle to a transfer. Several transfers can use the same CURLSH.
 
   **Call shape [`curl_easy_setopt_share`](../../docs/core_catalog/bindings/typed/curl.lm2#L465):**
 
   ```lm2
-  net\curl\curl_easy_setopt_share(input_easy input_share)
+  net.curl\curl_easy_setopt_share(input_easy input_share)
   ```
 
   <a id="worked-capi_02e8c04c6270368e"></a>
@@ -297,7 +297,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Attach a `share` handle configured for a shared DNS cache.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_share(easy share)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_share(easy share)
   sharedDns :int (status = 0)
   ```
 
@@ -311,14 +311,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473)
+- [`net.curl\curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473)
 
   Directs libcurl diagnostics to an open stream.
 
   **Call shape [`curl_easy_setopt_stderr`](../../docs/core_catalog/bindings/typed/curl.lm2#L473):**
 
   ```lm2
-  net\curl\curl_easy_setopt_stderr(input_easy input_stream)
+  net.curl\curl_easy_setopt_stderr(input_easy input_stream)
   ```
 
   <a id="worked-capi_a73dcead24380559"></a>
@@ -327,7 +327,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Choose an open file stream `stream` for diagnostic output.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_stderr(easy stream)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_stderr(easy stream)
   logSelected :int (status = 0)
   ```
 
@@ -341,14 +341,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481)
+- [`net.curl\curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481)
 
   Supplies application data to the write callback. Keep the context alive while the callback can run.
 
   **Call shape [`curl_easy_setopt_writedata`](../../docs/core_catalog/bindings/typed/curl.lm2#L481):**
 
   ```lm2
-  net\curl\curl_easy_setopt_writedata(input_easy input_context)
+  net.curl\curl_easy_setopt_writedata(input_easy input_context)
   ```
 
   <a id="worked-capi_39d6a2a49c67622e"></a>
@@ -358,7 +358,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   ```lm2
   received :size_t 0
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_writedata(easy, @received)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_writedata(easy, @received)
   ```
 
   Two 512-byte blocks bring the count to 1024. Keep the counter alive throughout the callbacks.
@@ -371,14 +371,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489)
+- [`net.curl\curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489)
 
   Installs a callback for the start of each file in a wildcard transfer.
 
   **Call shape [`curl_easy_setopt_chunk_bgn_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L489):**
 
   ```lm2
-  net\curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
+  net.curl\curl_easy_setopt_chunk_bgn_function(input_easy input_onBegin)
   ```
 
   <a id="worked-capi_2586e6260bf390c4"></a>
@@ -387,7 +387,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   For a wildcard download, have `onBegin` check the size of each file before reading it.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_chunk_bgn_function(easy onBegin)
   filterReady :int (status = 0)
   ```
 
@@ -401,14 +401,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497)
+- [`net.curl\curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497)
 
   Installs a callback for the end of each file in a wildcard transfer.
 
   **Call shape [`curl_easy_setopt_chunk_end_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L497):**
 
   ```lm2
-  net\curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
+  net.curl\curl_easy_setopt_chunk_end_function(input_easy input_onEnd)
   ```
 
   <a id="worked-capi_62f13ac2eff6708f"></a>
@@ -417,7 +417,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Use `onEnd` to close the current output file during a wildcard download.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_chunk_end_function(easy onEnd)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_chunk_end_function(easy onEnd)
   finishReady :int (status = 0)
   ```
 
@@ -431,14 +431,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505)
+- [`net.curl\curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505)
 
   Asks the application to close sockets that libcurl no longer needs.
 
   **Call shape [`curl_easy_setopt_closesocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L505):**
 
   ```lm2
-  net\curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
+  net.curl\curl_easy_setopt_closesocketfunction(input_easy input_closeSocket)
   ```
 
   <a id="worked-capi_e42afc6b152f409e"></a>
@@ -447,7 +447,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The application tracks open sockets. Register `closeSocket` to remove each socket from the list when it closes.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_closesocketfunction(easy closeSocket)
   closeReady :int (status = 0)
   ```
 
@@ -461,14 +461,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513)
+- [`net.curl\curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513)
 
   Passes the legacy network character conversion callback. This libcurl version returns CURLE_UNKNOWN_OPTION for this option.
 
   **Call shape [`curl_easy_setopt_conv_from_network_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L513):**
 
   ```lm2
-  net\curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
+  net.curl\curl_easy_setopt_conv_from_network_function(input_easy input_convert)
   ```
 
   <a id="worked-capi_92b588d04ba30ab4"></a>
@@ -477,7 +477,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Check whether the legacy `convert` callback can convert incoming data.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_conv_from_network_function(easy convert)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_conv_from_network_function(easy convert)
   unsupported :int (status = CurlNative\CURLE_UNKNOWN_OPTION())
   ```
 
@@ -491,14 +491,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L520)
+- [`net.curl\curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L520)
 
   Passes the former dependency on another transfer. This version accepts the option without changing priorities.
 
   **Call shape [`curl_easy_setopt_stream_depends`](../../docs/core_catalog/bindings/typed/curl.lm2#L520):**
 
   ```lm2
-  net\curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
+  net.curl\curl_easy_setopt_stream_depends(input_easy input_parentTransfer)
   ```
 
   <a id="worked-capi_4abbf7a853f41760"></a>
@@ -507,7 +507,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   A legacy client marks an image transfer as dependent on the page transfer `parentTransfer`.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_stream_depends(easy parentTransfer)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_stream_depends(easy parentTransfer)
   accepted :int (status = 0)
   ```
 
@@ -521,14 +521,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L528)
+- [`net.curl\curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L528)
 
   Sets a multipart HTTP form in the legacy format. Use CURLOPT_MIMEPOST for a curl_mime form.
 
   **Call shape [`curl_easy_setopt_httppost`](../../docs/core_catalog/bindings/typed/curl.lm2#L528):**
 
   ```lm2
-  net\curl\curl_easy_setopt_httppost(input_easy input_form)
+  net.curl\curl_easy_setopt_httppost(input_easy input_form)
   ```
 
   <a id="worked-capi_ad73eb4bd142e7b3"></a>
@@ -537,7 +537,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   In an older client, `form` points to an existing `curl_httppost` field list. Attach it to the request.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_httppost(easy form)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_httppost(easy form)
   attached :int (status = 0)
   ```
 
@@ -551,14 +551,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L536)
+- [`net.curl\curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L536)
 
   Sets the MIME parts to send. Keep the form alive until the transfer ends.
 
   **Call shape [`curl_easy_setopt_mimepost`](../../docs/core_catalog/bindings/typed/curl.lm2#L536):**
 
   ```lm2
-  net\curl\curl_easy_setopt_mimepost(input_easy input_form)
+  net.curl\curl_easy_setopt_mimepost(input_easy input_form)
   ```
 
   <a id="worked-capi_7c8e58db67765ab8"></a>
@@ -567,7 +567,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Attach a photo to a report. Assume `form` contains two MIME parts, the text and the image file.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_mimepost(easy form)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_mimepost(easy form)
   attached :int (status = 0)
   ```
 
@@ -581,14 +581,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L544)
+- [`net.curl\curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L544)
 
   Specifies the upload file size in bytes. The curl_off_t type accommodates large files.
 
   **Call shape [`curl_easy_setopt_infilesize_large`](../../docs/core_catalog/bindings/typed/curl.lm2#L544):**
 
   ```lm2
-  net\curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
+  net.curl\curl_easy_setopt_infilesize_large(input_easy input_bytes)
   ```
 
   <a id="worked-capi_cb22c5eb1211a1a3"></a>
@@ -597,8 +597,8 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Set the upload size on easy before sending an 8 MiB file.
 
   ```lm2
-  bytes :net\curl\curl_off_t 8388608
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_infilesize_large(easy bytes)
+  bytes :net.curl\curl_off_t 8388608
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_infilesize_large(easy bytes)
   sizeSet :int (status = 0)
   ```
 
@@ -612,14 +612,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L552)
+- [`net.curl\curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L552)
 
   Supplies HTTP request headers. Keep the list alive while a transfer uses it.
 
   **Call shape [`curl_easy_setopt_httpheader`](../../docs/core_catalog/bindings/typed/curl.lm2#L552):**
 
   ```lm2
-  net\curl\curl_easy_setopt_httpheader(input_easy input_headers)
+  net.curl\curl_easy_setopt_httpheader(input_easy input_headers)
   ```
 
   <a id="worked-capi_cd8c5be376c57fe5"></a>
@@ -628,7 +628,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The headers list contains an Accept header requesting JSON. Attach the list to the easy handle.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_httpheader(easy headers)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_httpheader(easy headers)
   attached :int (status = 0)
   ```
 
@@ -642,14 +642,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L560)
+- [`net.curl\curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L560)
 
   Sets the request address from an existing CURLU handle.
 
   **Call shape [`curl_easy_setopt_curlu`](../../docs/core_catalog/bindings/typed/curl.lm2#L560):**
 
   ```lm2
-  net\curl\curl_easy_setopt_curlu(input_easy input_address)
+  net.curl\curl_easy_setopt_curlu(input_easy input_address)
   ```
 
   <a id="worked-capi_1faa1ea1b41eda07"></a>
@@ -658,7 +658,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The application has assembled a host and path in the `CURLU` handle `address`. Pass the complete handle.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_curlu(easy address)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_curlu(easy address)
   targetSet :int (status = 0)
   ```
 
@@ -672,14 +672,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L568)
+- [`net.curl\curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L568)
 
   Routes detailed diagnostics to the application callback when CURLOPT_VERBOSE is enabled.
 
   **Call shape [`curl_easy_setopt_debugfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L568):**
 
   ```lm2
-  net\curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
+  net.curl\curl_easy_setopt_debugfunction(input_easy input_onDebug)
   ```
 
   <a id="worked-capi_dddcfdf81bdd6edd"></a>
@@ -688,7 +688,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   With `CURLOPT_VERBOSE` enabled, have `onDebug` count incoming response headers.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_debugfunction(easy onDebug)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_debugfunction(easy onDebug)
   traceReady :int (status = 0)
   ```
 
@@ -702,14 +702,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L576)
+- [`net.curl\curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L576)
 
   Supplies a writable error buffer of at least CURL_ERROR_SIZE bytes. Keep it valid until detached or until the handle is cleaned up.
 
   **Call shape [`curl_easy_setopt_errorbuffer`](../../docs/core_catalog/bindings/typed/curl.lm2#L576):**
 
   ```lm2
-  net\curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
+  net.curl\curl_easy_setopt_errorbuffer(input_easy input_buffer)
   ```
 
   <a id="worked-capi_2c770dc064774799"></a>
@@ -719,7 +719,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   ```lm2
   message :[256]char
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_errorbuffer(easy, @message[0])
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_errorbuffer(easy, @message[0])
   attached :int (status = 0)
   ```
 
@@ -733,14 +733,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L584)
+- [`net.curl\curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L584)
 
   Supplies the filename matcher for wildcard transfers.
 
   **Call shape [`curl_easy_setopt_fnmatch_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L584):**
 
   ```lm2
-  net\curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
+  net.curl\curl_easy_setopt_fnmatch_function(input_easy input_match)
   ```
 
   <a id="worked-capi_d1a8d3c433beab28"></a>
@@ -749,7 +749,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   For a wildcard transfer using `*.csv`, have `match` treat `csv` and `CSV` as equivalent.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_fnmatch_function(easy match)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_fnmatch_function(easy match)
   matcherReady :int (status = 0)
   ```
 
@@ -763,14 +763,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L592)
+- [`net.curl\curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L592)
 
   Tells libcurl how to read stored HTTP Strict Transport Security rules one entry at a time.
 
   **Call shape [`curl_easy_setopt_hstsreadfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L592):**
 
   ```lm2
-  net\curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
+  net.curl\curl_easy_setopt_hstsreadfunction(input_easy input_readEntry)
   ```
 
   <a id="worked-capi_e183e38a563c16a1"></a>
@@ -779,7 +779,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Enable HSTS to require HTTPS for known hosts. Use `readEntry` to restore saved rules.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_hstsreadfunction(easy readEntry)
   readerReady :int (status = 0)
   ```
 
@@ -793,14 +793,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L600)
+- [`net.curl\curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L600)
 
   Installs a callback to save HTTP Strict Transport Security rules from the libcurl cache.
 
   **Call shape [`curl_easy_setopt_hstswritefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L600):**
 
   ```lm2
-  net\curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
+  net.curl\curl_easy_setopt_hstswritefunction(input_easy input_writeEntry)
   ```
 
   <a id="worked-capi_42f6fb76f9a66ed1"></a>
@@ -809,7 +809,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Use `writeEntry` to save each host name and the expiry time of its HTTPS requirement in the HSTS cache.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_hstswritefunction(easy writeEntry)
   writerReady :int (status = 0)
   ```
 
@@ -823,14 +823,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L608)
+- [`net.curl\curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L608)
 
   Delivers RTP data interleaved with RTSP commands on the same connection.
 
   **Call shape [`curl_easy_setopt_interleavefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L608):**
 
   ```lm2
-  net\curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
+  net.curl\curl_easy_setopt_interleavefunction(input_easy input_receiveFrame)
   ```
 
   <a id="worked-capi_b62388d25c4691ec"></a>
@@ -839,7 +839,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   A camera sends RTP media over its RTSP control connection. Route these data blocks to `receiveFrame`.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_interleavefunction(easy receiveFrame)
   receiverReady :int (status = 0)
   ```
 
@@ -853,14 +853,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L616)
+- [`net.curl\curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L616)
 
   Sets the legacy I/O control callback. To rewind a source, use CURLOPT_SEEKFUNCTION.
 
   **Call shape [`curl_easy_setopt_ioctlfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L616):**
 
   ```lm2
-  net\curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
+  net.curl\curl_easy_setopt_ioctlfunction(input_easy input_onControl)
   ```
 
   <a id="worked-capi_eb3aaa15c7b77d2b"></a>
@@ -869,7 +869,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   An older client may resend a file after a redirect. Register `onControl` to restart reading from the beginning.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_ioctlfunction(easy onControl)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_ioctlfunction(easy onControl)
   controlReady :int (status = 0)
   ```
 
@@ -883,14 +883,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L624)
+- [`net.curl\curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L624)
 
   Sets the time limit for the entire transfer in milliseconds. Zero removes this limit.
 
   **Call shape [`curl_easy_setopt_timeout_ms`](../../docs/core_catalog/bindings/typed/curl.lm2#L624):**
 
   ```lm2
-  net\curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
+  net.curl\curl_easy_setopt_timeout_ms(input_easy input_milliseconds)
   ```
 
   <a id="worked-capi_4917216838ac4ff3"></a>
@@ -900,7 +900,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   ```lm2
   milliseconds :long 1500
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_timeout_ms(easy milliseconds)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_timeout_ms(easy milliseconds)
   configured :int (status = 0)
   ```
 
@@ -914,14 +914,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L632)
+- [`net.curl\curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L632)
 
   Asks the application to create a socket for a connection to the given address.
 
   **Call shape [`curl_easy_setopt_opensocketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L632):**
 
   ```lm2
-  net\curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
+  net.curl\curl_easy_setopt_opensocketfunction(input_easy input_openSocket)
   ```
 
   <a id="worked-capi_b9f3ab5aa48bb728"></a>
@@ -930,7 +930,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Use `openSocket` to create sockets and log the descriptors in the application.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_opensocketfunction(easy openSocket)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_opensocketfunction(easy openSocket)
   openerReady :int (status = 0)
   ```
 
@@ -944,14 +944,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L640)
+- [`net.curl\curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L640)
 
   Supplies a POST body without copying it. Keep the buffer alive through the transfer and specify a length separately for binary data.
 
   **Call shape [`curl_easy_setopt_postfields`](../../docs/core_catalog/bindings/typed/curl.lm2#L640):**
 
   ```lm2
-  net\curl\curl_easy_setopt_postfields(input_easy input_body)
+  net.curl\curl_easy_setopt_postfields(input_easy input_body)
   ```
 
   <a id="worked-capi_df65aac35b6dd71d"></a>
@@ -960,7 +960,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Let `body` point to the null-terminated C string `page=2&limit=10`. Use it as the POST request body.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_postfields(easy body)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_postfields(easy body)
   bodySet :int (status = 0)
   ```
 
@@ -974,14 +974,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L648)
+- [`net.curl\curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L648)
 
   Installs a callback that runs after connection setup and before the request is sent.
 
   **Call shape [`curl_easy_setopt_prereqfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L648):**
 
   ```lm2
-  net\curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
+  net.curl\curl_easy_setopt_prereqfunction(input_easy input_beforeRequest)
   ```
 
   <a id="worked-capi_851ec29a8dbf6da2"></a>
@@ -990,7 +990,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The client logs the peer address after connecting. Register `beforeRequest` for this step.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_prereqfunction(easy beforeRequest)
   checkReady :int (status = 0)
   ```
 
@@ -1004,14 +1004,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L656)
+- [`net.curl\curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L656)
 
   Installs the legacy progress callback with double counters. Use CURLOPT_XFERINFOFUNCTION for integer counters.
 
   **Call shape [`curl_easy_setopt_progressfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L656):**
 
   ```lm2
-  net\curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
+  net.curl\curl_easy_setopt_progressfunction(input_easy input_onProgress)
   ```
 
   <a id="worked-capi_f8c099c40fe319ba"></a>
@@ -1020,7 +1020,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   A legacy progress display `onProgress` takes `double` counters. Register it with `CURLOPT_NOPROGRESS` disabled.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_progressfunction(easy onProgress)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_progressfunction(easy onProgress)
   progressReady :int (status = 0)
   ```
 
@@ -1034,14 +1034,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L664)
+- [`net.curl\curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L664)
 
   Installs a callback to fill the upload buffer with data to send.
 
   **Call shape [`curl_easy_setopt_readfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L664):**
 
   ```lm2
-  net\curl\curl_easy_setopt_readfunction(input_easy input_readBody)
+  net.curl\curl_easy_setopt_readfunction(input_easy input_readBody)
   ```
 
   <a id="worked-capi_a84a3d416eff9faa"></a>
@@ -1050,7 +1050,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Send a file in chunks. Use `readBody` to fill the next buffer supplied by libcurl.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_readfunction(easy readBody)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_readfunction(easy readBody)
   readerReady :int (status = 0)
   ```
 
@@ -1064,14 +1064,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L672)
+- [`net.curl\curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L672)
 
   Sets the callback that runs before a host name is resolved to a network address.
 
   **Call shape [`curl_easy_setopt_resolver_start_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L672):**
 
   ```lm2
-  net\curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
+  net.curl\curl_easy_setopt_resolver_start_function(input_easy input_beforeResolve)
   ```
 
   <a id="worked-capi_bb21757badaa54e4"></a>
@@ -1080,7 +1080,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Use `beforeResolve` to record when the lookup of a host address starts.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_resolver_start_function(easy beforeResolve)
   clockReady :int (status = 0)
   ```
 
@@ -1094,14 +1094,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L680)
+- [`net.curl\curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L680)
 
   Allows libcurl to reposition the upload source when it needs to resend data.
 
   **Call shape [`curl_easy_setopt_seekfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L680):**
 
   ```lm2
-  net\curl\curl_easy_setopt_seekfunction(input_easy input_seek)
+  net.curl\curl_easy_setopt_seekfunction(input_easy input_seek)
   ```
 
   <a id="worked-capi_f66d72a3126c2e4c"></a>
@@ -1110,7 +1110,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Resending a file may require reading earlier data again. Register `seek` to reposition the file.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_seekfunction(easy seek)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_seekfunction(easy seek)
   seekReady :int (status = 0)
   ```
 
@@ -1124,14 +1124,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L688)
+- [`net.curl\curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L688)
 
   Installs a socket setup callback that runs after socket creation and before connection.
 
   **Call shape [`curl_easy_setopt_sockoptfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L688):**
 
   ```lm2
-  net\curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
+  net.curl\curl_easy_setopt_sockoptfunction(input_easy input_configureSocket)
   ```
 
   <a id="worked-capi_fff172a9e68896d7"></a>
@@ -1140,7 +1140,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Let `configureSocket` choose the socket buffer size before connecting.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_sockoptfunction(easy configureSocket)
   setupReady :int (status = 0)
   ```
 
@@ -1154,14 +1154,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L696)
+- [`net.curl\curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L696)
 
   Asks the application to check an SSH server key before the connection proceeds.
 
   **Call shape [`curl_easy_setopt_ssh_hostkeyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L696):**
 
   ```lm2
-  net\curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
+  net.curl\curl_easy_setopt_ssh_hostkeyfunction(input_easy input_checkHostKey)
   ```
 
   <a id="worked-capi_1655242d77493420"></a>
@@ -1170,7 +1170,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   For an SFTP connection, delegate host key verification to `checkHostKey` with a known expected key.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_ssh_hostkeyfunction(easy checkHostKey)
   checkReady :int (status = 0)
   ```
 
@@ -1184,14 +1184,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L704)
+- [`net.curl\curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L704)
 
   Installs a callback to compare an SSH server key against the known-host record.
 
   **Call shape [`curl_easy_setopt_ssh_keyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L704):**
 
   ```lm2
-  net\curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
+  net.curl\curl_easy_setopt_ssh_keyfunction(input_easy input_compareKeys)
   ```
 
   <a id="worked-capi_cba389d5d1d9133d"></a>
@@ -1200,7 +1200,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   With a `known_hosts` file configured, have `compareKeys` check the server key against the stored key.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_ssh_keyfunction(easy compareKeys)
   comparisonReady :int (status = 0)
   ```
 
@@ -1214,14 +1214,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L712)
+- [`net.curl\curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L712)
 
   Allows the application to configure the TLS context before the handshake.
 
   **Call shape [`curl_easy_setopt_ssl_ctx_function`](../../docs/core_catalog/bindings/typed/curl.lm2#L712):**
 
   ```lm2
-  net\curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
+  net.curl\curl_easy_setopt_ssl_ctx_function(input_easy input_configureTls)
   ```
 
   <a id="worked-capi_20bddeea57719574"></a>
@@ -1230,7 +1230,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The application supplies a set of trusted certificates. Use `configureTls` to add them to the TLS context.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_ssl_ctx_function(easy configureTls)
   setupReady :int (status = 0)
   ```
 
@@ -1244,14 +1244,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L720)
+- [`net.curl\curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L720)
 
   Sets the URL for the next transfer. Libcurl copies the null-terminated string.
 
   **Call shape [`curl_easy_setopt_url`](../../docs/core_catalog/bindings/typed/curl.lm2#L720):**
 
   ```lm2
-  net\curl\curl_easy_setopt_url(input_easy input_url)
+  net.curl\curl_easy_setopt_url(input_easy input_url)
   ```
 
   <a id="worked-capi_979a7bf098201461"></a>
@@ -1260,9 +1260,9 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Let `url` point to the null-terminated C string `https://example.org/`. Start the request once libcurl accepts the address.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_url(easy url)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_url(easy url)
   if: status = 0
-      status := net\curl\curl_easy_perform(easy)
+      status := net.curl\curl_easy_perform(easy)
   ```
 
   A setup failure skips the request. Otherwise `status` holds the transfer result. Query the HTTP response code separately.
@@ -1275,14 +1275,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L728)
+- [`net.curl\curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L728)
 
   Supplies a callback to build trailing headers sent after the request body.
 
   **Call shape [`curl_easy_setopt_trailerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L728):**
 
   ```lm2
-  net\curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
+  net.curl\curl_easy_setopt_trailerfunction(input_easy input_appendHeaders)
   ```
 
   <a id="worked-capi_fc270ae18b6eaf82"></a>
@@ -1291,7 +1291,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   The checksum becomes known only after reading the entire file. Use `appendHeaders` to add it to the trailing headers.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_trailerfunction(easy appendHeaders)
   trailerReady :int (status = 0)
   ```
 
@@ -1305,14 +1305,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L736)
+- [`net.curl\curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L736)
 
   Installs the callback that receives each block of downloaded data.
 
   **Call shape [`curl_easy_setopt_writefunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L736):**
 
   ```lm2
-  net\curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
+  net.curl\curl_easy_setopt_writefunction(input_easy input_receiveBody)
   ```
 
   <a id="worked-capi_f3bffa7b9a42dd97"></a>
@@ -1321,7 +1321,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Collect the response in memory. Register `receiveBody` to append each block to the bytes already stored.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_writefunction(easy receiveBody)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_writefunction(easy receiveBody)
   receiverReady :int (status = 0)
   ```
 
@@ -1335,14 +1335,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L744)
+- [`net.curl\curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L744)
 
   Sets a progress callback with integer byte counts. Disable CURLOPT_NOPROGRESS to receive notifications.
 
   **Call shape [`curl_easy_setopt_xferinfofunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L744):**
 
   ```lm2
-  net\curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
+  net.curl\curl_easy_setopt_xferinfofunction(input_easy input_onProgress)
   ```
 
   <a id="worked-capi_7dc95a54224e822a"></a>
@@ -1351,7 +1351,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Report download progress in bytes using `onProgress`. Disable `CURLOPT_NOPROGRESS` first.
 
   ```lm2
-  status :net\curl\CURLcode net\curl\curl_easy_setopt_xferinfofunction(easy onProgress)
+  status :net.curl\CURLcode net.curl\curl_easy_setopt_xferinfofunction(easy onProgress)
   progressReady :int (status = 0)
   ```
 
@@ -1365,14 +1365,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L752)
+- [`net.curl\curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L752)
 
   Supplies the socket callback with application data shared by the transfer group.
 
   **Call shape [`curl_multi_setopt_socketdata`](../../docs/core_catalog/bindings/typed/curl.lm2#L752):**
 
   ```lm2
-  net\curl\curl_multi_setopt_socketdata(input_multi input_context)
+  net.curl\curl_multi_setopt_socketdata(input_multi input_context)
   ```
 
   <a id="worked-capi_6d10a95f27f1aaf7"></a>
@@ -1381,7 +1381,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   One event loop manages the transfer group. Pass the pointer `context` to the socket callback.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_socketdata(multi context)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_socketdata(multi context)
   contextSet :int (status = 0)
   ```
 
@@ -1395,14 +1395,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L760)
+- [`net.curl\curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L760)
 
   Passes the former HTTP pipelining exclusion list. This version accepts the list without changing its behaviour.
 
   **Call shape [`curl_multi_setopt_pipelining_site_bl`](../../docs/core_catalog/bindings/typed/curl.lm2#L760):**
 
   ```lm2
-  net\curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
+  net.curl\curl_multi_setopt_pipelining_site_bl(input_multi input_sites)
   ```
 
   <a id="worked-capi_64fb6b4273df88e3"></a>
@@ -1411,7 +1411,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   A legacy client passes a null-terminated list `sites` of hosts excluded from HTTP pipelining.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_pipelining_site_bl(multi sites)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_pipelining_site_bl(multi sites)
   accepted :int (status = 0)
   ```
 
@@ -1425,14 +1425,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L768)
+- [`net.curl\curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L768)
 
   Passes the former HTTP pipelining response size threshold. This option has no scheduling effect in this version.
 
   **Call shape [`curl_multi_setopt_content_length_penalty_size`](../../docs/core_catalog/bindings/typed/curl.lm2#L768):**
 
   ```lm2
-  net\curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
+  net.curl\curl_multi_setopt_content_length_penalty_size(input_multi input_bytes)
   ```
 
   <a id="worked-capi_190857a67dbf4492"></a>
@@ -1441,8 +1441,8 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   A legacy HTTP pipeline used a 1 MiB response threshold. Check whether libcurl still accepts it.
 
   ```lm2
-  bytes :net\curl\curl_off_t 1048576
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
+  bytes :net.curl\curl_off_t 1048576
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_content_length_penalty_size(multi bytes)
   ```
 
   The status is 0. The option remains for compatibility and no longer changes the scheduling of requests.
@@ -1455,14 +1455,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L776)
+- [`net.curl\curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L776)
 
   Limits the total number of simultaneous connections for a transfer group. Zero removes the limit.
 
   **Call shape [`curl_multi_setopt_max_total_connections`](../../docs/core_catalog/bindings/typed/curl.lm2#L776):**
 
   ```lm2
-  net\curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
+  net.curl\curl_multi_setopt_max_total_connections(input_multi input_limit)
   ```
 
   <a id="worked-capi_0df37b342782d84a"></a>
@@ -1472,7 +1472,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   ```lm2
   limit :long 6
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_max_total_connections(multi limit)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_max_total_connections(multi limit)
   configured :int (status = 0)
   ```
 
@@ -1486,14 +1486,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L784)
+- [`net.curl\curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L784)
 
   Registers a notification callback for the transfer group. Select the events of interest separately.
 
   **Call shape [`curl_multi_setopt_notifyfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L784):**
 
   ```lm2
-  net\curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
+  net.curl\curl_multi_setopt_notifyfunction(input_multi input_onNotify)
   ```
 
   <a id="worked-capi_ff9b392e35f0d885"></a>
@@ -1502,7 +1502,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Let `onNotify` wake the event loop when transfer completion messages arrive.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_notifyfunction(multi onNotify)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_notifyfunction(multi onNotify)
   notifierReady :int (status = 0)
   ```
 
@@ -1516,14 +1516,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L792)
+- [`net.curl\curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L792)
 
   Lets the application accept or decline a transfer offered by an HTTP/2 server.
 
   **Call shape [`curl_multi_setopt_pushfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L792):**
 
   ```lm2
-  net\curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
+  net.curl\curl_multi_setopt_pushfunction(input_multi input_onPush)
   ```
 
   <a id="worked-capi_c0d61211967ca896"></a>
@@ -1532,7 +1532,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   An HTTP/2 server offers additional files. Register `onPush` to accept only resources the client needs.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_pushfunction(multi onPush)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_pushfunction(multi onPush)
   pushReady :int (status = 0)
   ```
 
@@ -1546,14 +1546,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L800)
+- [`net.curl\curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L800)
 
   Tells the event loop when to start or stop monitoring a socket.
 
   **Call shape [`curl_multi_setopt_socketfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L800):**
 
   ```lm2
-  net\curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
+  net.curl\curl_multi_setopt_socketfunction(input_multi input_onSocket)
   ```
 
   <a id="worked-capi_ee648cfb5e74f23a"></a>
@@ -1562,7 +1562,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Integrate the transfer group into an event loop. Use `onSocket` to update the list of watched sockets.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_socketfunction(multi onSocket)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_socketfunction(multi onSocket)
   watcherReady :int (status = 0)
   ```
 
@@ -1576,14 +1576,14 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L808)
+- [`net.curl\curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L808)
 
   Tells the event loop when to schedule the timer for its next call to libcurl.
 
   **Call shape [`curl_multi_setopt_timerfunction`](../../docs/core_catalog/bindings/typed/curl.lm2#L808):**
 
   ```lm2
-  net\curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
+  net.curl\curl_multi_setopt_timerfunction(input_multi input_onTimer)
   ```
 
   <a id="worked-capi_43d9c9c1dd3b5942"></a>
@@ -1592,7 +1592,7 @@ To have libcurl call your code, supply a callback. For example, `curl_easy_setop
   Attach the onTimer callback to multi so it can update the event loop timer.
 
   ```lm2
-  status :net\curl\CURLMcode net\curl\curl_multi_setopt_timerfunction(multi onTimer)
+  status :net.curl\CURLMcode net.curl\curl_multi_setopt_timerfunction(multi onTimer)
   installed :int (status = 0)
   ```
 
@@ -1617,7 +1617,7 @@ Supporting functions compare and convert textual values.
 | `s1`, `s2`, `n`, `variable`, `unused` | S1/s2 are strings to compare; n limits comparison length. Variable names an environment variable. Getdate unused is reserved and passed as NULL. |
 | `arg1`, `arg2`, `arg3`, `arg4` | For fread/fwrite, arg1 is the output/input buffer, arg2 the element size in bytes, arg3 the element count, and arg4 the stream. For strcasecmp/strncasecmp, arg1/arg2 are strings and arg3 is the comparison limit. |
 
-- [`net\uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1056)
+- [`net.uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1056)
 
   Parse a given URI, fill in all supplied fields of a apr_uri_t structure. This eliminates the necessity of extracting host, port, path, query info repeatedly in the modules.
 
@@ -1626,7 +1626,7 @@ Supporting functions compare and convert textual values.
   **Call shape [`apr_uri_parse`](../../docs/core_catalog/bindings/net.lm2#L1056):**
 
   ```lm2
-  net\apr_util\uri_parse(input_p input_uri input_uptr)
+  net.apr_util\uri_parse(input_p input_uri input_uptr)
   ```
 
   **C implementation:** [apr_uri.c:722](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-722)
@@ -1653,17 +1653,17 @@ Supporting functions compare and convert textual values.
   MoreSystemsApuUriComponents:
       return: int
       run:
-          Standard\assert(os\apr\initialize() = AprUtilNative\APR_SUCCESS())
-          pool :@os\memory\apr\apr_pool_t 0
-          Standard\assert(os\memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
-          parts :net\apr_util\apr_uri_t
-          Standard\assert(net\apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
+          Standard\assert(os.apr\initialize() = AprUtilNative\APR_SUCCESS())
+          pool :@os.memory\apr\apr_pool_t 0
+          Standard\assert(os.memory\apr\pool_create_ex(@pool 0 0 0) = AprUtilNative\APR_SUCCESS())
+          parts :net.apr_util\apr_uri_t
+          Standard\assert(net.apr_util\uri_parse(pool "https://user@example.test:8443/a?x=1" @parts) = AprUtilNative\APR_SUCCESS())
           Standard\assert(Standard\strcmp(parts\hostname "example.test") = 0 && parts\port = 8443)
           Standard\assert(Standard\strcmp(parts\path "/a") = 0 && Standard\strcmp(parts\query "x=1") = 0)
-          publicUrl :@char net\apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
+          publicUrl :@char net.apr_util\uri_unparse(pool @parts AprUtilNative\APR_URI_UNP_OMITUSERINFO() | AprUtilNative\APR_URI_UNP_OMITQUERY())
           Standard\assert(publicUrl != 0 && Standard\strcmp(publicUrl "https://example.test:8443/a") = 0)
-          os\memory\apr\pool_destroy(pool)
-          os\apr\terminate()
+          os.memory\apr\pool_destroy(pool)
+          os.apr\terminate()
           Standard\puts("public URL = https://example.test:8443/a")
           return: 0
   ```
@@ -1672,7 +1672,7 @@ Supporting functions compare and convert textual values.
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_apu_uri_components.lm3&lang=en&ref=main#line-1)
 
-- [`net\uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1040)
+- [`net.uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1040)
 
   Special case for CONNECT parsing: it comes with the hostinfo part only
 
@@ -1681,7 +1681,7 @@ Supporting functions compare and convert textual values.
   **Call shape [`apr_uri_parse_hostinfo`](../../docs/core_catalog/bindings/net.lm2#L1040):**
 
   ```lm2
-  net\apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
+  net.apr_util\uri_parse_hostinfo(input_p input_hostinfo input_uptr)
   ```
 
   **C implementation:** [apr_uri.c:916](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-916)
@@ -1694,7 +1694,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1024)
+- [`net.uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1024)
 
   Return the default port for a given scheme. The schemes recognized are http, ftp, https, gopher, wais, nntp, snews, and prospero
 
@@ -1703,7 +1703,7 @@ Supporting functions compare and convert textual values.
   **Call shape [`apr_uri_port_of_scheme`](../../docs/core_catalog/bindings/net.lm2#L1024):**
 
   ```lm2
-  net\apr_util\uri_port_of_scheme(input_scheme_str)
+  net.apr_util\uri_port_of_scheme(input_scheme_str)
   ```
 
   <a id="worked-capi_83d297b6a90ebddd"></a>
@@ -1714,9 +1714,9 @@ Supporting functions compare and convert textual values.
   ```lm2
   ReadUriPortOfScheme:
       const: scheme_str :@char
-      return: net\apr_util\apr_port_t
+      return: net.apr_util\apr_port_t
       run:
-          return: net\apr_util\uri_port_of_scheme(scheme_str)
+          return: net.apr_util\uri_port_of_scheme(scheme_str)
   ```
 
   Calling `run` yields a `apr_port_t` value that another method of the same input type can receive.
@@ -1731,7 +1731,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1076)
+- [`net.uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1076)
 
   Unparse a apr_uri_t structure to an URI string. Optionally suppress the password for security reasons.
 
@@ -1740,7 +1740,7 @@ Supporting functions compare and convert textual values.
   **Call shape [`apr_uri_unparse`](../../docs/core_catalog/bindings/net.lm2#L1076):**
 
   ```lm2
-  net\apr_util\uri_unparse(input_p input_uptr input_flags)
+  net.apr_util\uri_unparse(input_p input_uptr input_flags)
   ```
 
   **C implementation:** [apr_uri.c:90](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr-util%2Furi%2Fapr_uri.c&lang=en#line-90)
@@ -1753,14 +1753,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: What the standard library provides and how programs stay portable](../read.html?doc=html/reading/portable-c.en.md&lang=en)
 
-- [`net\curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2237)
+- [`net.curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2237)
 
   NAME curl_getdate()
 
   **Call shape [`curl_getdate`](../../docs/core_catalog/bindings/net.lm2#L2237):**
 
   ```lm2
-  net\curl\curl_getdate(input_p input_unused)
+  net.curl\curl_getdate(input_p input_unused)
   ```
 
   <details>
@@ -1784,14 +1784,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2166)
+- [`net.curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2166)
 
   NAME curl_getenv()
 
   **Call shape [`curl_getenv`](../../docs/core_catalog/bindings/net.lm2#L2166):**
 
   ```lm2
-  net\curl\curl_getenv(input_variable)
+  net.curl\curl_getenv(input_variable)
   ```
 
   <details>
@@ -1814,7 +1814,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_maprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188)
+- [`net.curl_maprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_c617cd188add3188)
 
   **Call form `curl_maprintf`:** variadic arguments require a finite typed specialization
 
@@ -1828,7 +1828,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mfprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e)
+- [`net.curl_mfprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_edabcf503cdc9b8e)
 
   **Call form `curl_mfprintf`:** variadic arguments require a finite typed specialization
 
@@ -1842,7 +1842,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395)
+- [`net.curl_mprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_861cfc914dec0395)
 
   **Call form `curl_mprintf`:** variadic arguments require a finite typed specialization
 
@@ -1856,7 +1856,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_msnprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3)
+- [`net.curl_msnprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_6e51b34b7b5738b3)
 
   **Call form `curl_msnprintf`:** variadic arguments require a finite typed specialization
 
@@ -1870,7 +1870,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_msprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3)
+- [`net.curl_msprintf`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_33c81082a283eab3)
 
   **Call form `curl_msprintf`:** variadic arguments require a finite typed specialization
 
@@ -1884,12 +1884,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2260)
+- [`net.curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2260)
 
   **Call shape [`curl_mvaprintf`](../../docs/core_catalog/bindings/net.lm2#L2260):**
 
   ```lm2
-  net\curl\curl_mvaprintf(input_format input_args)
+  net.curl\curl_mvaprintf(input_format input_args)
   ```
 
   **C implementation:** [mprintf.c:1395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1395)
@@ -1902,12 +1902,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2761)
+- [`net.curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2761)
 
   **Call shape [`curl_mvfprintf`](../../docs/core_catalog/bindings/net.lm2#L2761):**
 
   ```lm2
-  net\curl\curl_mvfprintf(input_fd input_format input_args)
+  net.curl\curl_mvfprintf(input_fd input_format input_args)
   ```
 
   **C implementation:** [mprintf.c:1476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1476)
@@ -1920,12 +1920,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2249)
+- [`net.curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2249)
 
   **Call shape [`curl_mvprintf`](../../docs/core_catalog/bindings/net.lm2#L2249):**
 
   ```lm2
-  net\curl\curl_mvprintf(input_format input_args)
+  net.curl\curl_mvprintf(input_format input_args)
   ```
 
   **C implementation:** [mprintf.c:1515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1515)
@@ -1938,12 +1938,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2806)
+- [`net.curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2806)
 
   **Call shape [`curl_mvsnprintf`](../../docs/core_catalog/bindings/net.lm2#L2806):**
 
   ```lm2
-  net\curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
+  net.curl\curl_mvsnprintf(input_buffer input_maxlength input_format input_args)
   ```
 
   **C implementation:** [mprintf.c:1247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1247)
@@ -1956,12 +1956,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2790)
+- [`net.curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2790)
 
   **Call shape [`curl_mvsprintf`](../../docs/core_catalog/bindings/net.lm2#L2790):**
 
   ```lm2
-  net\curl\curl_mvsprintf(input_buffer input_format input_args)
+  net.curl\curl_mvsprintf(input_buffer input_format input_args)
   ```
 
   **C implementation:** [mprintf.c:1508](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmprintf.c&lang=en#line-1508)
@@ -1974,14 +1974,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2156)
+- [`net.curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2156)
 
   curl_strequal() and curl_strnequal() are subject for removal in a future release
 
   **Call shape [`curl_strequal`](../../docs/core_catalog/bindings/net.lm2#L2156):**
 
   ```lm2
-  net\curl\curl_strequal(input_s1 input_s2)
+  net.curl\curl_strequal(input_s1 input_s2)
   ```
 
   <details>
@@ -2001,14 +2001,14 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2203)
+- [`net.curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2203)
 
   --- public function ---
 
   **Call shape [`curl_strnequal`](../../docs/core_catalog/bindings/net.lm2#L2203):**
 
   ```lm2
-  net\curl\curl_strnequal(input_s1 input_s2 input_n)
+  net.curl\curl_strnequal(input_s1 input_s2 input_n)
   ```
 
   **C implementation:** [strequal.c:87](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrequal.c&lang=en#line-87)
@@ -2021,12 +2021,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\fread`](../../docs/core_catalog/bindings/net.lm2#L2776)
+- [`net.fread`](../../docs/core_catalog/bindings/net.lm2#L2776)
 
   **Call shape [`fread`](../../docs/core_catalog/bindings/net.lm2#L2776):**
 
   ```lm2
-  net\curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.curl\fread(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Source: [stdcheaders.h:29](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-29) · [LMX adapter: net.lm2:2766](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2766)
@@ -2037,7 +2037,7 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\fwrite`](../../docs/core_catalog/bindings/net.lm2#L2275)
+- [`net.fwrite`](../../docs/core_catalog/bindings/net.lm2#L2275)
 
   **Upstream usage excerpt:**
 
@@ -2062,7 +2062,7 @@ Supporting functions compare and convert textual values.
   **Call shape [`fwrite`](../../docs/core_catalog/bindings/net.lm2#L2275):**
 
   ```lm2
-  net\curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.curl\fwrite(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   Source: [stdcheaders.h:30](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-30) · [LMX adapter: net.lm2:2265](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2265) · [sftpget.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fexamples%2Fupstream%2Fcurl%2Fdocs%2Fexamples%2Fsftpget.c&lang=en#line-62)
@@ -2073,12 +2073,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2126)
+- [`net.strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2126)
 
   **Call shape [`strcasecmp`](../../docs/core_catalog/bindings/net.lm2#L2126):**
 
   ```lm2
-  net\curl\strcasecmp(input_arg1 input_arg2)
+  net.curl\strcasecmp(input_arg1 input_arg2)
   ```
 
   Source: [stdcheaders.h:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-32) · [LMX adapter: net.lm2:2120](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2120)
@@ -2089,12 +2089,12 @@ Supporting functions compare and convert textual values.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2190)
+- [`net.strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2190)
 
   **Call shape [`strncasecmp`](../../docs/core_catalog/bindings/net.lm2#L2190):**
 
   ```lm2
-  net\curl\strncasecmp(input_arg1 input_arg2 input_arg3)
+  net.curl\strncasecmp(input_arg1 input_arg2 input_arg3)
   ```
 
   Source: [stdcheaders.h:33](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Finclude%2Fcurl%2Fstdcheaders.h&lang=en#line-33) · [LMX adapter: net.lm2:2182](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-2182)
@@ -2116,7 +2116,7 @@ SameProtocol:
     const: expected :@char
     return: int
     run:
-        return: net\curl\curl_strequal(supplied expected)
+        return: net.curl\curl_strequal(supplied expected)
 ```
 
 A result of 1 means the names match when ASCII letter case is ignored.
@@ -2138,7 +2138,7 @@ Create an easy object, set options, perform the transfer and query its result.
 | `buffer`, `buflen`, `n` | Send reads buffer; recv fills it; buflen is the available byte count. N receives the number of bytes actually transferred. |
 | `export_fn`, `userptr`, `session_key`, `shmac`, `shmac_len`, `sdata`, `sdata_len` | Export_fn receives cached TLS sessions with userptr. Import takes previously exported session_key, shmac, and sdata; both lengths are byte counts. |
 
-- [`net\curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3104)
+- [`net.curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3104)
 
   curl_easy_cleanup() is the external interface to cleaning/freeing the given easy handle.
 
@@ -2162,7 +2162,7 @@ Create an easy object, set options, perform the transfer and query its result.
   **Call shape [`curl_easy_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3104):**
 
   ```lm2
-  net\curl\curl_easy_cleanup(input_curl)
+  net.curl\curl_easy_cleanup(input_curl)
   ```
 
   **C implementation:** [easy.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-883)
@@ -2175,14 +2175,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3069)
+- [`net.curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3069)
 
   NAME curl_easy_duphandle()
 
   **Call shape [`curl_easy_duphandle`](../../docs/core_catalog/bindings/net.lm2#L3069):**
 
   ```lm2
-  net\curl\curl_easy_duphandle(input_curl)
+  net.curl\curl_easy_duphandle(input_curl)
   ```
 
   <details>
@@ -2213,7 +2213,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_getinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b)
+- [`net.curl_easy_getinfo`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_64e04b4d26bae66b)
 
   NAME curl_easy_getinfo()
 
@@ -2264,7 +2264,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3004)
+- [`net.curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3004)
 
   curl_easy_init() is the external interface to alloc, setup and init an easy handle that is returned. If anything goes wrong, NULL is returned.
 
@@ -2291,7 +2291,7 @@ Create an easy object, set options, perform the transfer and query its result.
   **Call shape [`curl_easy_init`](../../docs/core_catalog/bindings/net.lm2#L3004):**
 
   ```lm2
-  net\curl\curl_easy_init()
+  net.curl\curl_easy_init()
   ```
 
   **C implementation:** [easy.c:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-368)
@@ -2304,12 +2304,12 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2104)
+- [`net.curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2104)
 
   **Call shape [`curl_easy_option_by_id`](../../docs/core_catalog/bindings/net.lm2#L2104):**
 
   ```lm2
-  net\curl\curl_easy_option_by_id(input_id)
+  net.curl\curl_easy_option_by_id(input_id)
   ```
 
   **C implementation — source variants:** [easygetopt.c:59](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-59) · [easygetopt.c:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-85)
@@ -2322,12 +2322,12 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2145)
+- [`net.curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2145)
 
   **Call shape [`curl_easy_option_by_name`](../../docs/core_catalog/bindings/net.lm2#L2145):**
 
   ```lm2
-  net\curl\curl_easy_option_by_name(input_name)
+  net.curl\curl_easy_option_by_name(input_name)
   ```
 
   **C implementation — source variants:** [easygetopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-53) · [easygetopt.c:79](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-79)
@@ -2340,14 +2340,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3196)
+- [`net.curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3196)
 
   Iterates over available options
 
   **Call shape [`curl_easy_option_next`](../../docs/core_catalog/bindings/net.lm2#L3196):**
 
   ```lm2
-  net\curl\curl_easy_option_next(input_prev)
+  net.curl\curl_easy_option_next(input_prev)
   ```
 
   **C implementation — source variants:** [easygetopt.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-65) · [easygetopt.c:91](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasygetopt.c&lang=en#line-91)
@@ -2360,14 +2360,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2661)
+- [`net.curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2661)
 
   NAME curl_easy_pause()
 
   **Call shape [`curl_easy_pause`](../../docs/core_catalog/bindings/net.lm2#L2661):**
 
   ```lm2
-  net\curl\curl_easy_pause(input_curl input_action)
+  net.curl\curl_easy_pause(input_curl input_action)
   ```
 
   <details>
@@ -2402,14 +2402,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2678)
+- [`net.curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2678)
 
   NAME curl_easy_recv()
 
   **Call shape [`curl_easy_recv`](../../docs/core_catalog/bindings/net.lm2#L2678):**
 
   ```lm2
-  net\curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
+  net.curl\curl_easy_recv(input_curl input_buffer input_buflen input_n)
   ```
 
   <details>
@@ -2432,14 +2432,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3110)
+- [`net.curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3110)
 
   NAME curl_easy_reset()
 
   **Call shape [`curl_easy_reset`](../../docs/core_catalog/bindings/net.lm2#L3110):**
 
   ```lm2
-  net\curl\curl_easy_reset(input_curl)
+  net.curl\curl_easy_reset(input_curl)
   ```
 
   <details>
@@ -2468,14 +2468,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2627)
+- [`net.curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2627)
 
   NAME curl_easy_send()
 
   **Call shape [`curl_easy_send`](../../docs/core_catalog/bindings/net.lm2#L2627):**
 
   ```lm2
-  net\curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
+  net.curl\curl_easy_send(input_curl input_buffer input_buflen input_n)
   ```
 
   <details>
@@ -2501,7 +2501,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc)
+- [`net.curl_easy_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_0aa67a0801ca23dc)
 
   **Call form `curl_easy_setopt`:** variadic arguments require a finite typed specialization
 
@@ -2535,14 +2535,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2714)
+- [`net.curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2714)
 
   NAME curl_easy_ssls_export()
 
   **Call shape [`curl_easy_ssls_export`](../../docs/core_catalog/bindings/net.lm2#L2714):**
 
   ```lm2
-  net\curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
+  net.curl\curl_easy_ssls_export(input_curl input_export_fn input_userptr)
   ```
 
   <details>
@@ -2566,14 +2566,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2555)
+- [`net.curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2555)
 
   NAME curl_easy_ssls_import()
 
   **Call shape [`curl_easy_ssls_import`](../../docs/core_catalog/bindings/net.lm2#L2555):**
 
   ```lm2
-  net\curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
+  net.curl\curl_easy_ssls_import(input_curl input_session_key input_shmac input_shmac_len input_sdata input_sdata_len)
   ```
 
   <details>
@@ -2596,7 +2596,7 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2094)
+- [`net.curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2094)
 
   NAME curl_easy_strerror()
 
@@ -2623,7 +2623,7 @@ Create an easy object, set options, perform the transfer and query its result.
   **Call shape [`curl_easy_strerror`](../../docs/core_catalog/bindings/net.lm2#L2094):**
 
   ```lm2
-  net\curl\curl_easy_strerror(input_error)
+  net.curl\curl_easy_strerror(input_error)
   ```
 
   <a id="worked-capi_2f7fae68b63fb233"></a>
@@ -2632,7 +2632,7 @@ Create an easy object, set options, perform the transfer and query its result.
   Save the address returned by `curl_easy_strerror` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\curl\curl_easy_strerror(givenError)
+  const: address :@char net.curl\curl_easy_strerror(givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -2659,14 +2659,14 @@ Create an easy object, set options, perform the transfer and query its result.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3085)
+- [`net.curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3085)
 
   NAME curl_easy_upkeep()
 
   **Call shape [`curl_easy_upkeep`](../../docs/core_catalog/bindings/net.lm2#L3085):**
 
   ```lm2
-  net\curl\curl_easy_upkeep(input_curl)
+  net.curl\curl_easy_upkeep(input_curl)
   ```
 
   <details>
@@ -2701,14 +2701,14 @@ URL parsing and encoding are separate from constructing and reading request head
 | `list`, `data`, `u`, `in`, `what`, `part`, `flags`, `error` | Slist_append adds string data to list. U/in is a URL object; what selects a URL part. Set reads part; get returns an allocated string through part; flags controls behavior. Error selects an error description. |
 | `p`, `q`, `header_size_increment`, `header_size`, `size` | P/q is a pbuf. Add_header reserves header_size_increment bytes before the payload; remove/free_header removes the specified bytes. Positive pbuf_header header_size adds space; negative values remove it. |
 
-- [`net\curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2570)
+- [`net.curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2570)
 
   NAME curl_easy_escape()
 
   **Call shape [`curl_easy_escape`](../../docs/core_catalog/bindings/net.lm2#L2570):**
 
   ```lm2
-  net\curl\curl_easy_escape(input_curl input_string input_length)
+  net.curl\curl_easy_escape(input_curl input_string input_length)
   ```
 
   <details>
@@ -2735,7 +2735,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2610)
+- [`net.curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2610)
 
   public API
 
@@ -2762,7 +2762,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_easy_header`](../../docs/core_catalog/bindings/net.lm2#L2610):**
 
   ```lm2
-  net\curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
+  net.curl\curl_easy_header(input_curl input_name input_nameindex input_origin input_request input_hout)
   ```
 
   **C implementation — source variants:** [headers.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-56) · [headers.c:485](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-485)
@@ -2775,7 +2775,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2747)
+- [`net.curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2747)
 
   public API
 
@@ -2802,7 +2802,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_easy_nextheader`](../../docs/core_catalog/bindings/net.lm2#L2747):**
 
   ```lm2
-  net\curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
+  net.curl\curl_easy_nextheader(input_curl input_origin input_request input_prev)
   ```
 
   **C implementation — source variants:** [headers.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-218) · [headers.c:501](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fheaders.c&lang=en#line-501)
@@ -2815,14 +2815,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2587)
+- [`net.curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2587)
 
   NAME curl_easy_unescape()
 
   **Call shape [`curl_easy_unescape`](../../docs/core_catalog/bindings/net.lm2#L2587):**
 
   ```lm2
-  net\curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
+  net.curl\curl_easy_unescape(input_curl input_string input_inlength input_outlength)
   ```
 
   <details>
@@ -2856,14 +2856,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2216)
+- [`net.curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2216)
 
   the previous version:
 
   **Call shape [`curl_escape`](../../docs/core_catalog/bindings/net.lm2#L2216):**
 
   ```lm2
-  net\curl\curl_escape(input_string input_length)
+  net.curl\curl_escape(input_string input_length)
   ```
 
   <details>
@@ -2883,14 +2883,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L2968)
+- [`net.curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L2968)
 
   push header access function. Only to be used from within the push callback
 
   **Call shape [`curl_pushheader_byname`](../../docs/core_catalog/bindings/net.lm2#L2968):**
 
   ```lm2
-  net\curl\curl_pushheader_byname(input_h input_name)
+  net.curl\curl_pushheader_byname(input_h input_name)
   ```
 
   **C implementation — source variants:** [http2.c:696](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-696) · [http2.c:3009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fhttp2.c&lang=en#line-3009)
@@ -2903,12 +2903,12 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L2980)
+- [`net.curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L2980)
 
   **Call shape [`curl_pushheader_bynum`](../../docs/core_catalog/bindings/net.lm2#L2980):**
 
   ```lm2
-  net\curl\curl_pushheader_bynum(input_h input_num)
+  net.curl\curl_pushheader_bynum(input_h input_num)
   ```
 
   <a id="worked-capi_51bbd504ea7aa380"></a>
@@ -2917,7 +2917,7 @@ URL parsing and encoding are separate from constructing and reading request head
   Save the address returned by `curl_pushheader_bynum` and check it before accessing the data.
 
   ```lm2
-  address :@char net\curl\curl_pushheader_bynum(h num)
+  address :@char net.curl\curl_pushheader_bynum(h num)
   hasAddress :int (address != 0)
   ```
 
@@ -2933,7 +2933,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L2993)
+- [`net.curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L2993)
 
   NAME curl_slist_append()
 
@@ -2960,7 +2960,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_slist_append`](../../docs/core_catalog/bindings/net.lm2#L2993):**
 
   ```lm2
-  net\curl\curl_slist_append(input_list input_data)
+  net.curl\curl_slist_append(input_list input_data)
   ```
 
   <details>
@@ -2989,7 +2989,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3226)
+- [`net.curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3226)
 
   NAME curl_slist_free_all()
 
@@ -3013,7 +3013,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_slist_free_all`](../../docs/core_catalog/bindings/net.lm2#L3226):**
 
   ```lm2
-  net\curl\curl_slist_free_all(input_list)
+  net.curl\curl_slist_free_all(input_list)
   ```
 
   <details>
@@ -3037,14 +3037,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2223)
+- [`net.curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2223)
 
   the previous version
 
   **Call shape [`curl_unescape`](../../docs/core_catalog/bindings/net.lm2#L2223):**
 
   ```lm2
-  net\curl\curl_unescape(input_string input_length)
+  net.curl\curl_unescape(input_string input_length)
   ```
 
   <details>
@@ -3064,7 +3064,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_url`](../../docs/core_catalog/bindings/net.lm2#L3031)
+- [`net.curl_url`](../../docs/core_catalog/bindings/net.lm2#L3031)
 
   curl_url() creates a new CURLU handle and returns a pointer to it. Must be freed with curl_url_cleanup().
 
@@ -3091,7 +3091,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_url`](../../docs/core_catalog/bindings/net.lm2#L3031):**
 
   ```lm2
-  net\curl\curl_url()
+  net.curl\curl_url()
   ```
 
   **C implementation:** [urlapi.c:1412](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1412)
@@ -3117,20 +3117,20 @@ URL parsing and encoding are separate from constructing and reading request head
   MoreSystemsCurlUrlParts:
       return: int
       run:
-          url :@net\curl\CURLU net\curl\curl_url()
+          url :@net.curl\CURLU net.curl\curl_url()
           Standard\assert(url != 0)
-          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_URL() "https://example.test/a/../b" 0) = CurlNative\CURLUE_OK())
           text :@char 0
-          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
-          net\curl\curl_free(text)
-          Standard\assert(net\curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
-          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text 0) = CurlNative\CURLUE_OK() && Standard\strcmp(text "/b") = 0)
+          net.curl\curl_free(text)
+          Standard\assert(net.curl\curl_url_set(url CurlNative\CURLUPART_PATH() "/red blue" CurlNative\CURLU_URLENCODE()) = CurlNative\CURLUE_OK())
+          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_URL() @text 0) = CurlNative\CURLUE_OK())
           Standard\assert(Standard\strcmp(text "https://example.test/red%20blue") = 0)
-          net\curl\curl_free(text)
-          Standard\assert(net\curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
+          net.curl\curl_free(text)
+          Standard\assert(net.curl\curl_url_get(url CurlNative\CURLUPART_PATH() @text CurlNative\CURLU_URLDECODE()) = CurlNative\CURLUE_OK())
           Standard\assert(Standard\strcmp(text "/red blue") = 0)
-          net\curl\curl_free(text)
-          net\curl\curl_url_cleanup(url)
+          net.curl\curl_free(text)
+          net.curl\curl_url_cleanup(url)
           Standard\puts("URL = https://example.test/red%20blue")
           return: 0
   ```
@@ -3139,7 +3139,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [C99 prototype](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.c&lang=en&ref=main#line-1) · [LMX source](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_curl_url_parts.lm3&lang=en&ref=main#line-1)
 
-- [`net\curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3172)
+- [`net.curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3172)
 
   curl_url_cleanup() frees the CURLU handle and related resources used for the URL parsing. It does not free strings previously returned with the URL API.
 
@@ -3163,7 +3163,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_url_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3172):**
 
   ```lm2
-  net\curl\curl_url_cleanup(input_u)
+  net.curl\curl_url_cleanup(input_u)
   ```
 
   **C implementation:** [urlapi.c:1417](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1417)
@@ -3176,14 +3176,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3185)
+- [`net.curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3185)
 
   curl_url_dup() duplicates a CURLU handle and returns a new copy. The new handle must also be freed with curl_url_cleanup().
 
   **Call shape [`curl_url_dup`](../../docs/core_catalog/bindings/net.lm2#L3185):**
 
   ```lm2
-  net\curl\curl_url_dup(input_in)
+  net.curl\curl_url_dup(input_in)
   ```
 
   **C implementation:** [urlapi.c:1434](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1434)
@@ -3196,14 +3196,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2825)
+- [`net.curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2825)
 
   curl_url_get() extracts a specific part of the URL from a CURLU handle. Returns error code. The returned pointer MUST be freed with curl_free() afterwards.
 
   **Call shape [`curl_url_get`](../../docs/core_catalog/bindings/net.lm2#L2825):**
 
   ```lm2
-  net\curl\curl_url_get(input_u input_what input_part input_flags)
+  net.curl\curl_url_get(input_u input_what input_part input_flags)
   ```
 
   **C implementation:** [urlapi.c:1682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-1682)
@@ -3216,7 +3216,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2534)
+- [`net.curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2534)
 
   curl_url_set() sets a specific part of the URL in a CURLU handle. Returns error code. The passed in string is copied. Passing a NULL instead of a part string, clears that part.
 
@@ -3243,7 +3243,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_url_set`](../../docs/core_catalog/bindings/net.lm2#L2534):**
 
   ```lm2
-  net\curl\curl_url_set(input_u input_what input_part input_flags)
+  net.curl\curl_url_set(input_u input_what input_part input_flags)
   ```
 
   **C implementation:** [urlapi.c:2090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Furlapi.c&lang=en#line-2090)
@@ -3256,7 +3256,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2083)
+- [`net.curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2083)
 
   curl_url_strerror() turns a CURLUcode value into the equivalent human readable error string. This is useful for printing meaningful error messages.
 
@@ -3283,7 +3283,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`curl_url_strerror`](../../docs/core_catalog/bindings/net.lm2#L2083):**
 
   ```lm2
-  net\curl\curl_url_strerror(input_error)
+  net.curl\curl_url_strerror(input_error)
   ```
 
   **C implementation:** [strerror.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fstrerror.c&lang=en#line-420)
@@ -3296,7 +3296,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L21795)
+- [`net.pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L21795)
 
   Adjusts the payload pointer to reveal headers in the payload.
 
@@ -3305,7 +3305,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`pbuf_add_header`](../../docs/core_catalog/bindings/net.lm2#L21795):**
 
   ```lm2
-  net\lwip\pbuf_add_header(input_p input_header_size_increment)
+  net.lwip\pbuf_add_header(input_p input_header_size_increment)
   ```
 
   <details>
@@ -3328,14 +3328,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L21803)
+- [`net.pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L21803)
 
   Same as `pbuf_add_header` but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
   **Call shape [`pbuf_add_header_force`](../../docs/core_catalog/bindings/net.lm2#L21803):**
 
   ```lm2
-  net\lwip\pbuf_add_header_force(input_p input_header_size_increment)
+  net.lwip\pbuf_add_header_force(input_p input_header_size_increment)
   ```
 
   **C implementation:** [pbuf.c:566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-566)
@@ -3348,7 +3348,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L21844)
+- [`net.pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L21844)
 
   Similar to pbuf_header(-size) but de-refs header pbufs for (size >= p->len)
 
@@ -3357,7 +3357,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`pbuf_free_header`](../../docs/core_catalog/bindings/net.lm2#L21844):**
 
   ```lm2
-  net\lwip\pbuf_free_header(input_q input_size)
+  net.lwip\pbuf_free_header(input_q input_size)
   ```
 
   **C implementation:** [pbuf.c:676](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-676)
@@ -3370,7 +3370,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L21769)
+- [`net.pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L21769)
 
   Adjusts the payload pointer to hide or reveal headers in the payload.
 
@@ -3379,7 +3379,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`pbuf_header`](../../docs/core_catalog/bindings/net.lm2#L21769):**
 
   ```lm2
-  net\lwip\pbuf_header(input_p input_header_size)
+  net.lwip\pbuf_header(input_p input_header_size)
   ```
 
   <details>
@@ -3402,14 +3402,14 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L21778)
+- [`net.pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L21778)
 
   Same as pbuf_header but does not check if 'header_size > 0' is allowed. This is used internally only, to allow PBUF_REF for RX.
 
   **Call shape [`pbuf_header_force`](../../docs/core_catalog/bindings/net.lm2#L21778):**
 
   ```lm2
-  net\lwip\pbuf_header_force(input_p input_header_size)
+  net.lwip\pbuf_header_force(input_p input_header_size)
   ```
 
   **C implementation:** [pbuf.c:661](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fpbuf.c&lang=en#line-661)
@@ -3422,7 +3422,7 @@ URL parsing and encoding are separate from constructing and reading request head
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L21817)
+- [`net.pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L21817)
 
   Adjusts the payload pointer to hide headers in the payload.
 
@@ -3431,7 +3431,7 @@ URL parsing and encoding are separate from constructing and reading request head
   **Call shape [`pbuf_remove_header`](../../docs/core_catalog/bindings/net.lm2#L21817):**
 
   ```lm2
-  net\lwip\pbuf_remove_header(input_p input_header_size)
+  net.lwip\pbuf_remove_header(input_p input_header_size)
   ```
 
   <details>
@@ -3465,7 +3465,7 @@ Multipart parts specify data, field names and associated request-body headers.
 | `readfunc`, `seekfunc`, `freefunc`, `append`, `arg`, `varargs` | Data_cb takes read, seek, and release callbacks with shared arg. Formget passes serialized chunks to append with arg. Formadd varargs supplies properties of the new part. |
 | `headers`, `take_ownership` | Headers is the part-header list; take_ownership determines whether the MIME object frees it. |
 
-- [`net\curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3079)
+- [`net.curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3079)
 
   curl_easy_perform() is the external interface that performs a blocking transfer as previously setup.
 
@@ -3492,7 +3492,7 @@ Multipart parts specify data, field names and associated request-body headers.
   **Call shape [`curl_easy_perform`](../../docs/core_catalog/bindings/net.lm2#L3079):**
 
   ```lm2
-  net\curl\curl_easy_perform(input_curl)
+  net.curl\curl_easy_perform(input_curl)
   ```
 
   **C implementation:** [easy.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-849)
@@ -3505,7 +3505,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_formadd`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82)
+- [`net.curl_formadd`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_d7429ac70a754f82)
 
   **Call form `curl_formadd`:** variadic arguments require a finite typed specialization; the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -3519,7 +3519,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_formfree`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ca5c02049f0b8508)
+- [`net.curl_formfree`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_ca5c02049f0b8508)
 
   curl_formfree() is an external function to free up a whole form post chain
 
@@ -3535,7 +3535,7 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_formget`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b)
+- [`net.curl_formget`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_5d96da4dee86cf7b)
 
   curl_formget() Serialize a curl_httppost struct. Returns 0 on success.
 
@@ -3551,14 +3551,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3207)
+- [`net.curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3207)
 
   NAME curl_mime_addpart()
 
   **Call shape [`curl_mime_addpart`](../../docs/core_catalog/bindings/net.lm2#L3207):**
 
   ```lm2
-  net\curl\curl_mime_addpart(input_mime)
+  net.curl\curl_mime_addpart(input_mime)
   ```
 
   <details>
@@ -3583,14 +3583,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2902)
+- [`net.curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2902)
 
   NAME curl_mime_data()
 
   **Call shape [`curl_mime_data`](../../docs/core_catalog/bindings/net.lm2#L2902):**
 
   ```lm2
-  net\curl\curl_mime_data(input_part input_data input_datasize)
+  net.curl\curl_mime_data(input_part input_data input_datasize)
   ```
 
   <details>
@@ -3614,14 +3614,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2925)
+- [`net.curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2925)
 
   NAME curl_mime_data_cb()
 
   **Call shape [`curl_mime_data_cb`](../../docs/core_catalog/bindings/net.lm2#L2925):**
 
   ```lm2
-  net\curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
+  net.curl\curl_mime_data_cb(input_part input_datasize input_readfunc input_seekfunc input_freefunc input_arg)
   ```
 
   <details>
@@ -3645,14 +3645,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2839)
+- [`net.curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2839)
 
   NAME curl_mime_encoder()
 
   **Call shape [`curl_mime_encoder`](../../docs/core_catalog/bindings/net.lm2#L2839):**
 
   ```lm2
-  net\curl\curl_mime_encoder(input_part input_encoding)
+  net.curl\curl_mime_encoder(input_part input_encoding)
   ```
 
   <details>
@@ -3676,14 +3676,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2852)
+- [`net.curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2852)
 
   NAME curl_mime_filedata()
 
   **Call shape [`curl_mime_filedata`](../../docs/core_catalog/bindings/net.lm2#L2852):**
 
   ```lm2
-  net\curl\curl_mime_filedata(input_part input_filename)
+  net.curl\curl_mime_filedata(input_part input_filename)
   ```
 
   <details>
@@ -3707,14 +3707,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2860)
+- [`net.curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2860)
 
   NAME curl_mime_filename()
 
   **Call shape [`curl_mime_filename`](../../docs/core_catalog/bindings/net.lm2#L2860):**
 
   ```lm2
-  net\curl\curl_mime_filename(input_part input_filename)
+  net.curl\curl_mime_filename(input_part input_filename)
   ```
 
   <a id="worked-capi_702a710aae35a2f4"></a>
@@ -3724,11 +3724,11 @@ Multipart parts specify data, field names and associated request-body headers.
 
   ```lm2
   ReadCurlMimeFilename:
-      part :@net\curl\curl_mimepart
+      part :@net.curl\curl_mimepart
       const: filename :@char
-      return: net\curl\CURLcode
+      return: net.curl\CURLcode
       run:
-          return: net\curl\curl_mime_filename(part filename)
+          return: net.curl\curl_mime_filename(part filename)
   ```
 
   Calling `run` yields a `CURLcode` value that another method of the same input type can receive.
@@ -3754,14 +3754,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3216)
+- [`net.curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3216)
 
   NAME curl_mime_free()
 
   **Call shape [`curl_mime_free`](../../docs/core_catalog/bindings/net.lm2#L3216):**
 
   ```lm2
-  net\curl\curl_mime_free(input_mime)
+  net.curl\curl_mime_free(input_mime)
   ```
 
   <details>
@@ -3785,14 +3785,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2955)
+- [`net.curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2955)
 
   NAME curl_mime_headers()
 
   **Call shape [`curl_mime_headers`](../../docs/core_catalog/bindings/net.lm2#L2955):**
 
   ```lm2
-  net\curl\curl_mime_headers(input_part input_headers input_take_ownership)
+  net.curl\curl_mime_headers(input_part input_headers input_take_ownership)
   ```
 
   <details>
@@ -3816,14 +3816,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3120)
+- [`net.curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3120)
 
   NAME curl_mime_init()
 
   **Call shape [`curl_mime_init`](../../docs/core_catalog/bindings/net.lm2#L3120):**
 
   ```lm2
-  net\curl\curl_mime_init(input_easy)
+  net.curl\curl_mime_init(input_easy)
   ```
 
   <details>
@@ -3848,14 +3848,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2886)
+- [`net.curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2886)
 
   NAME curl_mime_name()
 
   **Call shape [`curl_mime_name`](../../docs/core_catalog/bindings/net.lm2#L2886):**
 
   ```lm2
-  net\curl\curl_mime_name(input_part input_name)
+  net.curl\curl_mime_name(input_part input_name)
   ```
 
   <details>
@@ -3879,14 +3879,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2939)
+- [`net.curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2939)
 
   NAME curl_mime_subparts()
 
   **Call shape [`curl_mime_subparts`](../../docs/core_catalog/bindings/net.lm2#L2939):**
 
   ```lm2
-  net\curl\curl_mime_subparts(input_part input_subparts)
+  net.curl\curl_mime_subparts(input_part input_subparts)
   ```
 
   <details>
@@ -3908,14 +3908,14 @@ Multipart parts specify data, field names and associated request-body headers.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2873)
+- [`net.curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2873)
 
   NAME curl_mime_type()
 
   **Call shape [`curl_mime_type`](../../docs/core_catalog/bindings/net.lm2#L2873):**
 
   ```lm2
-  net\curl\curl_mime_type(input_part input_mimetype)
+  net.curl\curl_mime_type(input_part input_mimetype)
   ```
 
   <details>
@@ -3945,14 +3945,14 @@ Completion operations close an exchange or release resources owned by an object.
 
 `p` is memory returned by a libcurl allocation-producing function; curl_free releases that allocation.
 
-- [`net\curl_free`](../../docs/core_catalog/bindings/net.lm2#L3058)
+- [`net.curl_free`](../../docs/core_catalog/bindings/net.lm2#L3058)
 
   NAME curl_free()
 
   **Call shape [`curl_free`](../../docs/core_catalog/bindings/net.lm2#L3058):**
 
   ```lm2
-  net\curl\curl_free(input_p)
+  net.curl\curl_free(input_p)
   ```
 
   <a id="worked-capi_570104005b07b024"></a>
@@ -3962,7 +3962,7 @@ Completion operations close an exchange or release resources owned by an object.
 
   ```lm2
   if: releasePending
-      net\curl\curl_free(p)
+      net.curl\curl_free(p)
       releasePending := 0
   ```
 
@@ -4002,7 +4002,7 @@ Creation and initialization prepare working state; reset returns it to the start
 | `id`, `name`, `avail` | Sslset selects a TLS backend by id or name; avail returns the available backends. |
 | `config`, `stamp` | Config selects trace categories. Stamp identifies the version-information structure requested by version_info. |
 
-- [`net\curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3048)
+- [`net.curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3048)
 
   NAME curl_global_cleanup()
 
@@ -4024,7 +4024,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`curl_global_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3048):**
 
   ```lm2
-  net\curl\curl_global_cleanup()
+  net.curl\curl_global_cleanup()
   ```
 
   <details>
@@ -4049,7 +4049,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2177)
+- [`net.curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2177)
 
   NAME curl_global_init()
 
@@ -4076,7 +4076,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`curl_global_init`](../../docs/core_catalog/bindings/net.lm2#L2177):**
 
   ```lm2
-  net\curl\curl_global_init(input_flags)
+  net.curl\curl_global_init(input_flags)
   ```
 
   <details>
@@ -4105,14 +4105,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2311)
+- [`net.curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2311)
 
   NAME curl_global_init_mem()
 
   **Call shape [`curl_global_init_mem`](../../docs/core_catalog/bindings/net.lm2#L2311):**
 
   ```lm2
-  net\curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
+  net.curl\curl_global_init_mem(input_flags input_m input_f input_r input_s input_c)
   ```
 
   <details>
@@ -4143,14 +4143,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2290)
+- [`net.curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2290)
 
   curl_global_sslset() globally initializes the SSL backend to use.
 
   **Call shape [`curl_global_sslset`](../../docs/core_catalog/bindings/net.lm2#L2290):**
 
   ```lm2
-  net\curl\curl_global_sslset(input_id input_name input_avail)
+  net.curl\curl_global_sslset(input_id input_name input_avail)
   ```
 
   **C implementation:** [easy.c:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Feasy.c&lang=en#line-350)
@@ -4163,14 +4163,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How secure connections authenticate peers and carry data](../read.html?doc=html/reading/ssh-files.en.md&lang=en)
 
-- [`net\curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2136)
+- [`net.curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2136)
 
   NAME curl_global_trace()
 
   **Call shape [`curl_global_trace`](../../docs/core_catalog/bindings/net.lm2#L2136):**
 
   ```lm2
-  net\curl\curl_global_trace(input_config)
+  net.curl\curl_global_trace(input_config)
   ```
 
   <details>
@@ -4198,14 +4198,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_version`](../../docs/core_catalog/bindings/net.lm2#L3040)
+- [`net.curl_version`](../../docs/core_catalog/bindings/net.lm2#L3040)
 
   NAME curl_version()
 
   **Call shape [`curl_version`](../../docs/core_catalog/bindings/net.lm2#L3040):**
 
   ```lm2
-  net\curl\curl_version()
+  net.curl\curl_version()
   ```
 
   <details>
@@ -4233,14 +4233,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2115)
+- [`net.curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2115)
 
   NAME curl_version_info()
 
   **Call shape [`curl_version_info`](../../docs/core_catalog/bindings/net.lm2#L2115):**
 
   ```lm2
-  net\curl\curl_version_info(input_stamp)
+  net.curl\curl_version_info(input_stamp)
   ```
 
   <a id="worked-capi_8de366afb6fc7876"></a>
@@ -4249,7 +4249,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Save the address returned by `curl_version_info` and check it before accessing the data.
 
   ```lm2
-  address :@net\curl\curl_version_info_data net\curl\curl_version_info(stamp)
+  address :@net.curl\curl_version_info_data net.curl\curl_version_info(stamp)
   hasAddress :int (address != 0)
   ```
 
@@ -4287,7 +4287,7 @@ Multi combines transfers and reports socket, timer and completion work.
 | `extra_fds`, `extra_nfds`, `timeout_ms`, `ret` | Poll/wait includes extra_nfds extra descriptors in extra_fds, waits up to timeout_ms milliseconds, and returns the ready count through ret. Multi_timeout writes the recommended delay to timeout_ms. |
 | `ufds`, `size`, `fd_count` | Waitfds fills ufds with capacity size entries; fd_count reports the required descriptor count. |
 
-- [`net\curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2373)
+- [`net.curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2373)
 
   Name: curl_multi_add_handle()
 
@@ -4316,7 +4316,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_add_handle`](../../docs/core_catalog/bindings/net.lm2#L2373):**
 
   ```lm2
-  net\curl\curl_multi_add_handle(input_m input_curl)
+  net.curl\curl_multi_add_handle(input_m input_curl)
   ```
 
   <details>
@@ -4336,7 +4336,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2359)
+- [`net.curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2359)
 
   Name: curl_multi_assign()
 
@@ -4345,7 +4345,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_assign`](../../docs/core_catalog/bindings/net.lm2#L2359):**
 
   ```lm2
-  net\curl\curl_multi_assign(input_m input_sockfd input_sockp)
+  net.curl\curl_multi_assign(input_m input_sockfd input_sockp)
   ```
 
   <details>
@@ -4367,7 +4367,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3132)
+- [`net.curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3132)
 
   Name: curl_multi_cleanup()
 
@@ -4396,7 +4396,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3132):**
 
   ```lm2
-  net\curl\curl_multi_cleanup(input_m)
+  net.curl\curl_multi_cleanup(input_m)
   ```
 
   <details>
@@ -4419,7 +4419,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2402)
+- [`net.curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2402)
 
   Name: curl_multi_fdset()
 
@@ -4428,7 +4428,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_fdset`](../../docs/core_catalog/bindings/net.lm2#L2402):**
 
   ```lm2
-  net\curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
+  net.curl\curl_multi_fdset(input_m input_read_fd_set input_write_fd_set input_exc_fd_set input_max_fd)
   ```
 
   <details>
@@ -4450,7 +4450,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3150)
+- [`net.curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3150)
 
   Name: curl_multi_get_handles()
 
@@ -4459,7 +4459,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_get_handles`](../../docs/core_catalog/bindings/net.lm2#L3150):**
 
   ```lm2
-  net\curl\curl_multi_get_handles(input_m)
+  net.curl\curl_multi_get_handles(input_m)
   ```
 
   <a id="worked-capi_8a04cab82b5f6cf5"></a>
@@ -4468,7 +4468,7 @@ Multi combines transfers and reports socket, timer and completion work.
   Save the address returned by `curl_multi_get_handles` and check it before accessing the data.
 
   ```lm2
-  address :@@net\curl\CURL net\curl\curl_multi_get_handles(m)
+  address :@@net.curl\CURL net.curl\curl_multi_get_handles(m)
   hasAddress :int (address != 0)
   ```
 
@@ -4494,7 +4494,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2327)
+- [`net.curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2327)
 
   Name: curl_multi_get_offt()
 
@@ -4503,7 +4503,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_get_offt`](../../docs/core_catalog/bindings/net.lm2#L2327):**
 
   ```lm2
-  net\curl\curl_multi_get_offt(input_m input_info input_pvalue)
+  net.curl\curl_multi_get_offt(input_m input_info input_pvalue)
   ```
 
   <details>
@@ -4523,7 +4523,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2417)
+- [`net.curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2417)
 
   Name: curl_multi_info_read()
 
@@ -4535,7 +4535,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_info_read`](../../docs/core_catalog/bindings/net.lm2#L2417):**
 
   ```lm2
-  net\curl\curl_multi_info_read(input_m input_msgs_in_queue)
+  net.curl\curl_multi_info_read(input_m input_msgs_in_queue)
   ```
 
   <details>
@@ -4578,7 +4578,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3014)
+- [`net.curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3014)
 
   Name: curl_multi_init()
 
@@ -4607,7 +4607,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_init`](../../docs/core_catalog/bindings/net.lm2#L3014):**
 
   ```lm2
-  net\curl\curl_multi_init()
+  net.curl\curl_multi_init()
   ```
 
   <details>
@@ -4627,12 +4627,12 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2510)
+- [`net.curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2510)
 
   **Call shape [`curl_multi_notify_disable`](../../docs/core_catalog/bindings/net.lm2#L2510):**
 
   ```lm2
-  net\curl\curl_multi_notify_disable(input_m input_notification)
+  net.curl\curl_multi_notify_disable(input_m input_notification)
   ```
 
   **C implementation:** [multi.c:4226](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4226)
@@ -4645,12 +4645,12 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2516)
+- [`net.curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2516)
 
   **Call shape [`curl_multi_notify_enable`](../../docs/core_catalog/bindings/net.lm2#L2516):**
 
   ```lm2
-  net\curl\curl_multi_notify_enable(input_m input_notification)
+  net.curl\curl_multi_notify_enable(input_m input_notification)
   ```
 
   **C implementation:** [multi.c:4214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-4214)
@@ -4663,7 +4663,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2431)
+- [`net.curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2431)
 
   Name: curl_multi_perform()
 
@@ -4695,7 +4695,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_perform`](../../docs/core_catalog/bindings/net.lm2#L2431):**
 
   ```lm2
-  net\curl\curl_multi_perform(input_m input_running_handles)
+  net.curl\curl_multi_perform(input_m input_running_handles)
   ```
 
   <details>
@@ -4721,7 +4721,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2486)
+- [`net.curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2486)
 
   Name: curl_multi_poll()
 
@@ -4750,7 +4750,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_poll`](../../docs/core_catalog/bindings/net.lm2#L2486):**
 
   ```lm2
-  net\curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
+  net.curl\curl_multi_poll(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
 
   <details>
@@ -4771,7 +4771,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2381)
+- [`net.curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2381)
 
   Name: curl_multi_remove_handle()
 
@@ -4800,7 +4800,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_remove_handle`](../../docs/core_catalog/bindings/net.lm2#L2381):**
 
   ```lm2
-  net\curl\curl_multi_remove_handle(input_m input_curl)
+  net.curl\curl_multi_remove_handle(input_m input_curl)
   ```
 
   <details>
@@ -4820,7 +4820,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e68ae901e3f85f95)
+- [`net.curl_multi_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_e68ae901e3f85f95)
 
   Name: curl_multi_setopt()
 
@@ -4845,7 +4845,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000)
+- [`net.curl_multi_socket`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_dcd9e803d8780000)
 
   we define curl_multi_socket() in the public multi.h header
 
@@ -4861,12 +4861,12 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2343)
+- [`net.curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2343)
 
   **Call shape [`curl_multi_socket_action`](../../docs/core_catalog/bindings/net.lm2#L2343):**
 
   ```lm2
-  net\curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
+  net.curl\curl_multi_socket_action(input_m input_s input_ev_bitmask input_running_handles)
   ```
 
   **C implementation:** [multi.c:3476](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fmulti.c&lang=en#line-3476)
@@ -4879,7 +4879,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_socket_all`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db)
+- [`net.curl_multi_socket_all`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_2f751f4889c267db)
 
   **Call form `curl_multi_socket_all`:** the extracted source declaration is unresolved; result: C type needs a resolved declaration
 
@@ -4893,7 +4893,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2060)
+- [`net.curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2060)
 
   Name: curl_multi_strerror()
 
@@ -4902,7 +4902,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_strerror`](../../docs/core_catalog/bindings/net.lm2#L2060):**
 
   ```lm2
-  net\curl\curl_multi_strerror(input_error)
+  net.curl\curl_multi_strerror(input_error)
   ```
 
   <details>
@@ -4924,7 +4924,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2446)
+- [`net.curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2446)
 
   Name: curl_multi_timeout()
 
@@ -4933,7 +4933,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_timeout`](../../docs/core_catalog/bindings/net.lm2#L2446):**
 
   ```lm2
-  net\curl\curl_multi_timeout(input_m input_timeout_ms)
+  net.curl\curl_multi_timeout(input_m input_timeout_ms)
   ```
 
   <details>
@@ -4955,7 +4955,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2498)
+- [`net.curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2498)
 
   Name: curl_multi_wait()
 
@@ -4964,7 +4964,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_wait`](../../docs/core_catalog/bindings/net.lm2#L2498):**
 
   ```lm2
-  net\curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
+  net.curl\curl_multi_wait(input_m input_extra_fds input_extra_nfds input_timeout_ms input_ret)
   ```
 
   <details>
@@ -4985,7 +4985,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2465)
+- [`net.curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2465)
 
   Name: curl_multi_waitfds()
 
@@ -4994,7 +4994,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_waitfds`](../../docs/core_catalog/bindings/net.lm2#L2465):**
 
   ```lm2
-  net\curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
+  net.curl\curl_multi_waitfds(input_m input_ufds input_size input_fd_count)
   ```
 
   <details>
@@ -5016,7 +5016,7 @@ Multi combines transfers and reports socket, timer and completion work.
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3139)
+- [`net.curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3139)
 
   Name: curl_multi_wakeup()
 
@@ -5025,7 +5025,7 @@ Multi combines transfers and reports socket, timer and completion work.
   **Call shape [`curl_multi_wakeup`](../../docs/core_catalog/bindings/net.lm2#L3139):**
 
   ```lm2
-  net\curl\curl_multi_wakeup(input_m)
+  net.curl\curl_multi_wakeup(input_m)
   ```
 
   <details>
@@ -5051,12 +5051,12 @@ A share object shares selected data between transfers and specifies locking call
 
 `sh`, `option`, `varargs`, `error` — Sh holds shared transfer data. Option selects shared data or a locking callback and determines its additional argument. Error selects an error description.
 
-- [`net\curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3161)
+- [`net.curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3161)
 
   **Call shape [`curl_share_cleanup`](../../docs/core_catalog/bindings/net.lm2#L3161):**
 
   ```lm2
-  net\curl\curl_share_cleanup(input_sh)
+  net.curl\curl_share_cleanup(input_sh)
   ```
 
   **C implementation:** [curl_share.c:359](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-359)
@@ -5069,12 +5069,12 @@ A share object shares selected data between transfers and specifies locking call
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3022)
+- [`net.curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3022)
 
   **Call shape [`curl_share_init`](../../docs/core_catalog/bindings/net.lm2#L3022):**
 
   ```lm2
-  net\curl\curl_share_init()
+  net.curl\curl_share_init()
   ```
 
   **C implementation:** [curl_share.c:71](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcurl%2Flib%2Fcurl_share.c&lang=en#line-71)
@@ -5087,7 +5087,7 @@ A share object shares selected data between transfers and specifies locking call
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_share_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8)
+- [`net.curl_share_setopt`](../../docs/core_catalog/bindings/help/base_curl.md#method-capi_81698f100422a8a8)
 
   **Call form `curl_share_setopt`:** variadic arguments require a finite typed specialization
 
@@ -5101,14 +5101,14 @@ A share object shares selected data between transfers and specifies locking call
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2071)
+- [`net.curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2071)
 
   NAME curl_share_strerror()
 
   **Call shape [`curl_share_strerror`](../../docs/core_catalog/bindings/net.lm2#L2071):**
 
   ```lm2
-  net\curl\curl_share_strerror(input_error)
+  net.curl\curl_share_strerror(input_error)
   ```
 
   <a id="worked-capi_1696662a194137b0"></a>
@@ -5117,7 +5117,7 @@ A share object shares selected data between transfers and specifies locking call
   Save the address returned by `curl_share_strerror` and check it before accessing the data.
 
   ```lm2
-  const: address :@char net\curl\curl_share_strerror(givenError)
+  const: address :@char net.curl\curl_share_strerror(givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -5153,14 +5153,14 @@ Operations transfer the next chunk or report received data; interpret the result
 | `curl`, `buffer`, `buffer_arg`, `buflen`, `recv`, `sent`, `metap` | Curl is the WebSocket connection. Recv fills buffer and returns the byte count through recv and frame metadata through metap. Send reads buflen bytes from buffer_arg and returns sent. |
 | `flags`, `fragsize`, `frame_len` | Flags selects frame type and send behavior. With CURLWS_OFFSET, fragsize declares the full frame size when sending in parts; frame_len supplies the start_frame payload size. Sizes are byte counts. |
 
-- [`net\curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3095)
+- [`net.curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3095)
 
   bits for the CURLOPT_WS_OPTIONS bitmask:
 
   **Call shape [`curl_ws_meta`](../../docs/core_catalog/bindings/net.lm2#L3095):**
 
   ```lm2
-  net\curl\curl_ws_meta(input_curl)
+  net.curl\curl_ws_meta(input_curl)
   ```
 
   <a id="worked-capi_c968663621a573d8"></a>
@@ -5169,7 +5169,7 @@ Operations transfer the next chunk or report received data; interpret the result
   Save the address returned by `curl_ws_meta` and check it before accessing the data.
 
   ```lm2
-  const: address :@net\curl\struct_curl_ws_frame net\curl\curl_ws_meta(curl)
+  const: address :@net.curl\struct_curl_ws_frame net.curl\curl_ws_meta(curl)
   hasAddress :int (address != 0)
   ```
 
@@ -5185,14 +5185,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2698)
+- [`net.curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2698)
 
   NAME curl_ws_recv()
 
   **Call shape [`curl_ws_recv`](../../docs/core_catalog/bindings/net.lm2#L2698):**
 
   ```lm2
-  net\curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
+  net.curl\curl_ws_recv(input_curl input_buffer input_buflen input_recv input_metap)
   ```
 
   <details>
@@ -5215,14 +5215,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2648)
+- [`net.curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2648)
 
   NAME curl_ws_send()
 
   **Call shape [`curl_ws_send`](../../docs/core_catalog/bindings/net.lm2#L2648):**
 
   ```lm2
-  net\curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
+  net.curl\curl_ws_send(input_curl input_buffer_arg input_buflen input_sent input_fragsize input_flags)
   ```
 
   <details>
@@ -5245,14 +5245,14 @@ Operations transfer the next chunk or report received data; interpret the result
 
   [Explore: How clients and servers exchange HTTP requests and responses](../read.html?doc=html/reading/http.en.md&lang=en)
 
-- [`net\curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2729)
+- [`net.curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2729)
 
   NAME curl_ws_start_frame()
 
   **Call shape [`curl_ws_start_frame`](../../docs/core_catalog/bindings/net.lm2#L2729):**
 
   ```lm2
-  net\curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
+  net.curl\curl_ws_start_frame(input_curl input_flags input_frame_len)
   ```
 
   <details>

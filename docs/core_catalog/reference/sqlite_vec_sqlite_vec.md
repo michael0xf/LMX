@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/sqlite_vec_sqlite_vec.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql\vector](../bindings/db.lm2#L31104).
+Адаптеры: [db.sql\vector](../bindings/db.lm2#L31104).
 
 Версия: `v0.1.9`.
 Записей: **28**; кандидатов вызова: **3**; scalar prototypes: **0**.
 
-Пакеты: `db\sql\vector`.
+Пакеты: `db.sql\vector`.
 CMake: `LMX::sqlite_vec`.
 
 | Категория | Записи |

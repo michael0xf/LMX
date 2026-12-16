@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/knowledge_extra_libdmtx.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [image\barcode](../bindings/image.lm2#L31).
+Адаптеры: [image.barcode](../bindings/image.lm2#L31).
 
 Версия: `0.7.9 snapshot`.
 Записей: **82**; кандидатов вызова: **81**; scalar prototypes: **3**.
 
-Пакеты: `image\barcode`.
+Пакеты: `image.barcode`.
 CMake: `LMX::dmtx`.
 
 | Категория | Записи |

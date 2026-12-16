@@ -28,12 +28,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 | `fade_in_time`, `fade_out_time`, `time_in_seconds` | cute_sound times are in seconds. |
 | `flags`, `pFilePath`, `pDataSource`, `pConfig` | Sound creation flags, file/source and settings. |
 
-- [`audio\cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L1306)
+- [`audio.cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L1306)
 
   **Call shape [`cs_get_channel_count`](../../docs/core_catalog/bindings/audio.lm2#L1306):**
 
   ```lm2
-  audio\cute_sound\cs_get_channel_count(input_audio)
+  audio.cute_sound\cs_get_channel_count(input_audio)
   ```
 
   **Implementation in header:** [cute_sound.h:1748](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1748) · [LMX adapter: audio.lm2:1300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -46,7 +46,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_get_context_ptr`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_a8e5ffa270ef66d6)
+- [`audio.cs_get_context_ptr`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_a8e5ffa270ef66d6)
 
   Sometimes useful for dynamic library shenanigans.
 
@@ -62,7 +62,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_get_global_context`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_47bce27fc57079dd)
+- [`audio.cs_get_global_context`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_47bce27fc57079dd)
 
   **Call form `cs_get_global_context`:** C99 f() does not establish the argument contract
 
@@ -76,7 +76,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_get_global_user_allocator_context`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_b2c2a06f20113d85)
+- [`audio.cs_get_global_user_allocator_context`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_b2c2a06f20113d85)
 
   **Call form `cs_get_global_user_allocator_context`:** C99 f() does not establish the argument contract
 
@@ -90,12 +90,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L1312)
+- [`audio.cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L1312)
 
   **Call shape [`cs_get_sample_count`](../../docs/core_catalog/bindings/audio.lm2#L1312):**
 
   ```lm2
-  audio\cute_sound\cs_get_sample_count(input_audio)
+  audio.cute_sound\cs_get_sample_count(input_audio)
   ```
 
   **Implementation in header:** [cute_sound.h:1743](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1743) · [LMX adapter: audio.lm2:1300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -108,12 +108,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L1318)
+- [`audio.cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L1318)
 
   **Call shape [`cs_get_sample_rate`](../../docs/core_catalog/bindings/audio.lm2#L1318):**
 
   ```lm2
-  audio\cute_sound\cs_get_sample_rate(input_audio)
+  audio.cute_sound\cs_get_sample_rate(input_audio)
   ```
 
   **Implementation in header:** [cute_sound.h:1738](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1738) · [LMX adapter: audio.lm2:1300](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1300)
@@ -126,12 +126,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1218)
+- [`audio.cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1218)
 
   **Call shape [`cs_music_crossfade`](../../docs/core_catalog/bindings/audio.lm2#L1218):**
 
   ```lm2
-  audio\cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
+  audio.cute_sound\cs_music_crossfade(input_audio input_cross_fade_time)
   ```
 
   **Implementation in header:** [cute_sound.h:2170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2170) · [LMX adapter: audio.lm2:1211](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1211)
@@ -144,7 +144,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_get_time`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_e48951ff974beadc)
+- [`audio.cs_music_get_time`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_e48951ff974beadc)
 
   **Call form `cs_music_get_time`:** C99 f() does not establish the argument contract
 
@@ -158,7 +158,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_pause`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_7dc688770ee49b7b)
+- [`audio.cs_music_pause`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_7dc688770ee49b7b)
 
   **Call form `cs_music_pause`:** C99 f() does not establish the argument contract
 
@@ -172,12 +172,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1228)
+- [`audio.cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1228)
 
   **Call shape [`cs_music_play`](../../docs/core_catalog/bindings/audio.lm2#L1228):**
 
   ```lm2
-  audio\cute_sound\cs_music_play(input_audio input_fade_in_time)
+  audio.cute_sound\cs_music_play(input_audio input_fade_in_time)
   ```
 
   **Implementation in header:** [cute_sound.h:1965](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1965) · [LMX adapter: audio.lm2:1222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1222)
@@ -190,7 +190,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_resume`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_3ea1f11521777fe6)
+- [`audio.cs_music_resume`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_3ea1f11521777fe6)
 
   **Call form `cs_music_resume`:** C99 f() does not establish the argument contract
 
@@ -204,12 +204,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L1270)
+- [`audio.cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L1270)
 
   **Call shape [`cs_music_set_loop`](../../docs/core_catalog/bindings/audio.lm2#L1270):**
 
   ```lm2
-  audio\cute_sound\cs_music_set_loop(input_true_to_loop)
+  audio.cute_sound\cs_music_set_loop(input_true_to_loop)
   ```
 
   **Implementation in header:** [cute_sound.h:2068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2068) · [LMX adapter: audio.lm2:1266](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1266)
@@ -222,12 +222,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1011)
+- [`audio.cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1011)
 
   **Call shape [`cs_music_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1011):**
 
   ```lm2
-  audio\cute_sound\cs_music_set_pitch(input_pitch)
+  audio.cute_sound\cs_music_set_pitch(input_pitch)
   ```
 
   **Implementation in header:** [cute_sound.h:2061](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2061) · [LMX adapter: audio.lm2:1007](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1007)
@@ -240,12 +240,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L977)
+- [`audio.cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L977)
 
   **Call shape [`cs_music_set_time`](../../docs/core_catalog/bindings/audio.lm2#L977):**
 
   ```lm2
-  audio\cute_sound\cs_music_set_time(input_time_in_seconds)
+  audio.cute_sound\cs_music_set_time(input_time_in_seconds)
   ```
 
   **Implementation in header:** [cute_sound.h:2247](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2247) · [LMX adapter: audio.lm2:972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-972)
@@ -258,12 +258,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1019)
+- [`audio.cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1019)
 
   **Call shape [`cs_music_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1019):**
 
   ```lm2
-  audio\cute_sound\cs_music_set_volume(input_volume_0_to_1)
+  audio.cute_sound\cs_music_set_volume(input_volume_0_to_1)
   ```
 
   **Implementation in header:** [cute_sound.h:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2053) · [LMX adapter: audio.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -276,12 +276,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L995)
+- [`audio.cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L995)
 
   **Call shape [`cs_music_stop`](../../docs/core_catalog/bindings/audio.lm2#L995):**
 
   ```lm2
-  audio\cute_sound\cs_music_stop(input_fade_out_time)
+  audio.cute_sound\cs_music_stop(input_fade_out_time)
   ```
 
   **Implementation in header:** [cute_sound.h:1985](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1985) · [LMX adapter: audio.lm2:991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-991)
@@ -294,12 +294,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1240)
+- [`audio.cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1240)
 
   **Call shape [`cs_music_switch_to`](../../docs/core_catalog/bindings/audio.lm2#L1240):**
 
   ```lm2
-  audio\cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
+  audio.cute_sound\cs_music_switch_to(input_audio input_fade_out_time input_fade_in_time)
   ```
 
   **Implementation in header:** [cute_sound.h:2093](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2093) · [LMX adapter: audio.lm2:1233](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1233)
@@ -312,12 +312,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1206)
+- [`audio.cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1206)
 
   **Call shape [`cs_play_sound`](../../docs/core_catalog/bindings/audio.lm2#L1206):**
 
   ```lm2
-  audio\cute_sound\cs_play_sound(input_audio input_params)
+  audio.cute_sound\cs_play_sound(input_audio input_params)
   ```
 
   **Implementation in header:** [cute_sound.h:2276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2276) · [LMX adapter: audio.lm2:1198](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1198)
@@ -330,12 +330,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1287)
+- [`audio.cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1287)
 
   **Call shape [`cs_set_context_ptr`](../../docs/core_catalog/bindings/audio.lm2#L1287):**
 
   ```lm2
-  audio\cute_sound\cs_set_context_ptr(input_ctx)
+  audio.cute_sound\cs_set_context_ptr(input_ctx)
   ```
 
   **Implementation in header:** [cute_sound.h:1511](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1511) · [LMX adapter: audio.lm2:1283](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1283)
@@ -348,12 +348,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1279)
+- [`audio.cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1279)
 
   **Call shape [`cs_set_global_context`](../../docs/core_catalog/bindings/audio.lm2#L1279):**
 
   ```lm2
-  audio\cute_sound\cs_set_global_context(input_context)
+  audio.cute_sound\cs_set_global_context(input_context)
   ```
 
   **Implementation in header:** [cute_sound.h:2423](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2423) · [LMX adapter: audio.lm2:1275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1275)
@@ -366,12 +366,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L1262)
+- [`audio.cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L1262)
 
   **Call shape [`cs_set_global_pause`](../../docs/core_catalog/bindings/audio.lm2#L1262):**
 
   ```lm2
-  audio\cute_sound\cs_set_global_pause(input_true_for_paused)
+  audio.cute_sound\cs_set_global_pause(input_true_for_paused)
   ```
 
   **Implementation in header:** [cute_sound.h:1167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1167) · [LMX adapter: audio.lm2:1258](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1258)
@@ -384,12 +384,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1295)
+- [`audio.cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1295)
 
   **Call shape [`cs_set_global_user_allocator_context`](../../docs/core_catalog/bindings/audio.lm2#L1295):**
 
   ```lm2
-  audio\cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
+  audio.cute_sound\cs_set_global_user_allocator_context(input_user_allocator_context)
   ```
 
   **Implementation in header:** [cute_sound.h:2433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2433) · [LMX adapter: audio.lm2:1291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1291)
@@ -402,12 +402,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L1024)
+- [`audio.cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L1024)
 
   **Call shape [`cs_set_global_volume`](../../docs/core_catalog/bindings/audio.lm2#L1024):**
 
   ```lm2
-  audio\cute_sound\cs_set_global_volume(input_volume_0_to_1)
+  audio.cute_sound\cs_set_global_volume(input_volume_0_to_1)
   ```
 
   **Implementation in header:** [cute_sound.h:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-1154) · [LMX adapter: audio.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -420,12 +420,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L1029)
+- [`audio.cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L1029)
 
   **Call shape [`cs_set_playing_sounds_volume`](../../docs/core_catalog/bindings/audio.lm2#L1029):**
 
   ```lm2
-  audio\cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
+  audio.cute_sound\cs_set_playing_sounds_volume(input_volume_0_to_1)
   ```
 
   **Implementation in header:** [cute_sound.h:2400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2400) · [LMX adapter: audio.lm2:1015](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1015)
@@ -438,12 +438,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L946)
+- [`audio.cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L946)
 
   **Call shape [`cs_sound_get_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L946):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_is_looped(input_sound)
+  audio.cute_sound\cs_sound_get_is_looped(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2309](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2309) · [LMX adapter: audio.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -456,12 +456,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L952)
+- [`audio.cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L952)
 
   **Call shape [`cs_sound_get_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L952):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_is_paused(input_sound)
+  audio.cute_sound\cs_sound_get_is_paused(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2302) · [LMX adapter: audio.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -474,12 +474,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L930)
+- [`audio.cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L930)
 
   **Call shape [`cs_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L930):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_pitch(input_sound)
+  audio.cute_sound\cs_sound_get_pitch(input_sound)
   ```
 
   <a id="worked-capi_36985fb4bc066506"></a>
@@ -489,7 +489,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   ```lm2
   float:
-      observed := audio\cute_sound\cs_sound_get_pitch(sound)
+      observed := audio.cute_sound\cs_sound_get_pitch(sound)
       difference := observed - reference
   ```
 
@@ -505,12 +505,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L914)
+- [`audio.cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L914)
 
   **Call shape [`cs_sound_get_time`](../../docs/core_catalog/bindings/audio.lm2#L914):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_time(input_sound)
+  audio.cute_sound\cs_sound_get_time(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2337](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2337) · [LMX adapter: audio.lm2:908](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-908)
@@ -523,12 +523,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L936)
+- [`audio.cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L936)
 
   **Call shape [`cs_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L936):**
 
   ```lm2
-  audio\cute_sound\cs_sound_get_volume(input_sound)
+  audio.cute_sound\cs_sound_get_volume(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2316) · [LMX adapter: audio.lm2:918](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-918)
@@ -541,12 +541,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L958)
+- [`audio.cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L958)
 
   **Call shape [`cs_sound_is_active`](../../docs/core_catalog/bindings/audio.lm2#L958):**
 
   ```lm2
-  audio\cute_sound\cs_sound_is_active(input_sound)
+  audio.cute_sound\cs_sound_is_active(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2295) · [LMX adapter: audio.lm2:940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-940)
@@ -559,7 +559,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_params_default`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_c6f877a128719520)
+- [`audio.cs_sound_params_default`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_c6f877a128719520)
 
   **Call form `cs_sound_params_default`:** C99 f() does not establish the argument contract
 
@@ -573,12 +573,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1157)
+- [`audio.cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1157)
 
   **Call shape [`cs_sound_set_is_looped`](../../docs/core_catalog/bindings/audio.lm2#L1157):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
+  audio.cute_sound\cs_sound_set_is_looped(input_sound input_true_for_looped)
   ```
 
   **Implementation in header:** [cute_sound.h:2351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2351) · [LMX adapter: audio.lm2:1150](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1150)
@@ -591,12 +591,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1168)
+- [`audio.cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1168)
 
   **Call shape [`cs_sound_set_is_paused`](../../docs/core_catalog/bindings/audio.lm2#L1168):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
+  audio.cute_sound\cs_sound_set_is_paused(input_sound input_true_for_paused)
   ```
 
   **Implementation in header:** [cute_sound.h:2344](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2344) · [LMX adapter: audio.lm2:1161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1161)
@@ -609,12 +609,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1134)
+- [`audio.cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1134)
 
   **Call shape [`cs_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L1134):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_pitch(input_sound input_pitch)
+  audio.cute_sound\cs_sound_set_pitch(input_sound input_pitch)
   ```
 
   **Implementation in header:** [cute_sound.h:2366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2366) · [LMX adapter: audio.lm2:1127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1127)
@@ -627,12 +627,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1111)
+- [`audio.cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1111)
 
   **Call shape [`cs_sound_set_time`](../../docs/core_catalog/bindings/audio.lm2#L1111):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
+  audio.cute_sound\cs_sound_set_time(input_sound input_time_in_seconds)
   ```
 
   **Implementation in header:** [cute_sound.h:2383](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2383) · [LMX adapter: audio.lm2:1103](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1103)
@@ -645,12 +645,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1145)
+- [`audio.cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1145)
 
   **Call shape [`cs_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L1145):**
 
   ```lm2
-  audio\cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
+  audio.cute_sound\cs_sound_set_volume(input_sound input_volume_0_to_1)
   ```
 
   **Implementation in header:** [cute_sound.h:2358](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2358) · [LMX adapter: audio.lm2:1138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-1138)
@@ -663,12 +663,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L967)
+- [`audio.cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L967)
 
   **Call shape [`cs_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L967):**
 
   ```lm2
-  audio\cute_sound\cs_sound_stop(input_sound)
+  audio.cute_sound\cs_sound_stop(input_sound)
   ```
 
   **Implementation in header:** [cute_sound.h:2393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_sound.h&lang=en#line-2393) · [LMX adapter: audio.lm2:962](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-962)
@@ -681,7 +681,7 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\cs_stop_all_playing_sounds`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_5a40d38de1f7933b)
+- [`audio.cs_stop_all_playing_sounds`](../../docs/core_catalog/bindings/help/bundles_extra_cute_sound.md#method-capi_5a40d38de1f7933b)
 
   **Call form `cs_stop_all_playing_sounds`:** C99 f() does not establish the argument contract
 
@@ -695,12 +695,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L50421)
+- [`audio.ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L50421)
 
   **Call shape [`ma_sound_at_end`](../../docs/core_catalog/bindings/audio.lm2#L50421):**
 
   ```lm2
-  audio\miniaudio\ma_sound_at_end(input_pSound)
+  audio.miniaudio\ma_sound_at_end(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79685](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79685) · [LMX adapter: audio.lm2:50415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -713,14 +713,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49722)
+- [`audio.ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49722)
 
   Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
 
   **Call shape [`ma_sound_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49722):**
 
   ```lm2
-  audio\miniaudio\ma_sound_config_init()
+  audio.miniaudio\ma_sound_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:77677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77677) · [LMX adapter: audio.lm2:49716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49716)
@@ -733,14 +733,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51179)
+- [`audio.ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51179)
 
   Will be renamed to ma_sound_config_init() in version 0.12.
 
   **Call shape [`ma_sound_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51179):**
 
   ```lm2
-  audio\miniaudio\ma_sound_config_init_2(input_pEngine)
+  audio.miniaudio\ma_sound_config_init_2(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:77682](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77682) · [LMX adapter: audio.lm2:51172](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51172)
@@ -753,12 +753,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L50341)
+- [`audio.ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L50341)
 
   **Call shape [`ma_sound_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L50341):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_current_fade_volume(input_pSound)
+  audio.miniaudio\ma_sound_get_current_fade_volume(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79553) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -771,12 +771,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43507)
+- [`audio.ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43507)
 
   **Call shape [`ma_sound_get_cursor_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43507):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
+  audio.miniaudio\ma_sound_get_cursor_in_pcm_frames(input_pSound input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:79770](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79770) · [LMX adapter: audio.lm2:43499](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43499)
@@ -789,12 +789,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43448)
+- [`audio.ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43448)
 
   **Call shape [`ma_sound_get_cursor_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43448):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
+  audio.miniaudio\ma_sound_get_cursor_in_seconds(input_pSound input_pCursor)
   ```
 
   **Implementation in header:** [miniaudio.h:79806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79806) · [LMX adapter: audio.lm2:43440](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43440)
@@ -807,12 +807,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L43494)
+- [`audio.ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L43494)
 
   **Call shape [`ma_sound_get_data_format`](../../docs/core_catalog/bindings/audio.lm2#L43494):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
+  audio.miniaudio\ma_sound_get_data_format(input_pSound input_pFormat input_pChannels input_pSampleRate input_pChannelMap input_channelMapCap)
   ```
 
   **Implementation in header:** [miniaudio.h:79737](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79737) · [LMX adapter: audio.lm2:43479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43479)
@@ -825,12 +825,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L50529)
+- [`audio.ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L50529)
 
   **Call shape [`ma_sound_get_data_source`](../../docs/core_catalog/bindings/audio.lm2#L50529):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_data_source(input_pSound)
+  audio.miniaudio\ma_sound_get_data_source(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79011](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79011) · [LMX adapter: audio.lm2:50523](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50523)
@@ -843,12 +843,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50539)
+- [`audio.ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50539)
 
   **Call shape [`ma_sound_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50539):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_engine(input_pSound)
+  audio.miniaudio\ma_sound_get_engine(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79002](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79002) · [LMX adapter: audio.lm2:50533](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50533)
@@ -861,12 +861,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43519)
+- [`audio.ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43519)
 
   **Call shape [`ma_sound_get_length_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L43519):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
+  audio.miniaudio\ma_sound_get_length_in_pcm_frames(input_pSound input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:79792](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79792) · [LMX adapter: audio.lm2:43511](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43511)
@@ -879,12 +879,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43460)
+- [`audio.ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43460)
 
   **Call shape [`ma_sound_get_length_in_seconds`](../../docs/core_catalog/bindings/audio.lm2#L43460):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
+  audio.miniaudio\ma_sound_get_length_in_seconds(input_pSound input_pLength)
   ```
 
   **Implementation in header:** [miniaudio.h:79832](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79832) · [LMX adapter: audio.lm2:43452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-43452)
@@ -897,12 +897,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50359)
+- [`audio.ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50359)
 
   **Call shape [`ma_sound_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50359):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_max_distance(input_pSound)
+  audio.miniaudio\ma_sound_get_max_distance(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79429](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79429) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -915,12 +915,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50365)
+- [`audio.ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50365)
 
   **Call shape [`ma_sound_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50365):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_max_gain(input_pSound)
+  audio.miniaudio\ma_sound_get_max_gain(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79393](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79393) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -933,12 +933,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50371)
+- [`audio.ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50371)
 
   **Call shape [`ma_sound_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50371):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_min_distance(input_pSound)
+  audio.miniaudio\ma_sound_get_min_distance(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79411](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79411) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -951,12 +951,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50377)
+- [`audio.ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50377)
 
   **Call shape [`ma_sound_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50377):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_min_gain(input_pSound)
+  audio.miniaudio\ma_sound_get_min_gain(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79375](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79375) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -969,12 +969,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50389)
+- [`audio.ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50389)
 
   **Call shape [`ma_sound_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50389):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_pitch(input_pSound)
+  audio.miniaudio\ma_sound_get_pitch(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79177](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79177) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -987,12 +987,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50395)
+- [`audio.ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50395)
 
   **Call shape [`ma_sound_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50395):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_rolloff(input_pSound)
+  audio.miniaudio\ma_sound_get_rolloff(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79357) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -1005,12 +1005,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L50485)
+- [`audio.ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L50485)
 
   **Call shape [`ma_sound_get_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L50485):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
+  audio.miniaudio\ma_sound_get_time_in_milliseconds(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79646](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79646) · [LMX adapter: audio.lm2:50479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50479)
@@ -1023,12 +1023,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50491)
+- [`audio.ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50491)
 
   **Call shape [`ma_sound_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50491):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
+  audio.miniaudio\ma_sound_get_time_in_pcm_frames(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79637](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79637) · [LMX adapter: audio.lm2:50479](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50479)
@@ -1041,12 +1041,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50401)
+- [`audio.ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50401)
 
   **Call shape [`ma_sound_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50401):**
 
   ```lm2
-  audio\miniaudio\ma_sound_get_volume(input_pSound)
+  audio.miniaudio\ma_sound_get_volume(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79115](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79115) · [LMX adapter: audio.lm2:50335](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50335)
@@ -1059,14 +1059,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49731)
+- [`audio.ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49731)
 
   Deprecated. Will be removed in version 0.12. Use ma_sound_config_2() instead.
 
   **Call shape [`ma_sound_group_config_init`](../../docs/core_catalog/bindings/audio.lm2#L49731):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_config_init()
+  audio.miniaudio\ma_sound_group_config_init()
   ```
 
   **Implementation in header:** [miniaudio.h:77704](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77704) · [LMX adapter: audio.lm2:49725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-49725)
@@ -1079,14 +1079,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51190)
+- [`audio.ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51190)
 
   Will be renamed to ma_sound_config_init() in version 0.12.
 
   **Call shape [`ma_sound_group_config_init_2`](../../docs/core_catalog/bindings/audio.lm2#L51190):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_config_init_2(input_pEngine)
+  audio.miniaudio\ma_sound_group_config_init_2(input_pEngine)
   ```
 
   **Implementation in header:** [miniaudio.h:77709](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-77709) · [LMX adapter: audio.lm2:51183](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51183)
@@ -1099,12 +1099,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L51773)
+- [`audio.ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L51773)
 
   **Call shape [`ma_sound_group_get_current_fade_volume`](../../docs/core_catalog/bindings/audio.lm2#L51773):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_current_fade_volume(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80133) · [LMX adapter: audio.lm2:51767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51767)
@@ -1117,12 +1117,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50714)
+- [`audio.ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50714)
 
   **Call shape [`ma_sound_group_get_engine`](../../docs/core_catalog/bindings/audio.lm2#L50714):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_engine(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_engine(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79908) · [LMX adapter: audio.lm2:50708](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50708)
@@ -1135,12 +1135,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50562)
+- [`audio.ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50562)
 
   **Call shape [`ma_sound_group_get_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L50562):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_max_distance(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_max_distance(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80088](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80088) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1153,12 +1153,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50568)
+- [`audio.ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50568)
 
   **Call shape [`ma_sound_group_get_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L50568):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_max_gain(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_max_gain(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80068](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80068) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1171,12 +1171,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50574)
+- [`audio.ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50574)
 
   **Call shape [`ma_sound_group_get_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L50574):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_min_distance(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_min_distance(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80078](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80078) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1189,12 +1189,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50580)
+- [`audio.ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50580)
 
   **Call shape [`ma_sound_group_get_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L50580):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_min_gain(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_min_gain(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80058) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1207,12 +1207,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50592)
+- [`audio.ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50592)
 
   **Call shape [`ma_sound_group_get_pitch`](../../docs/core_catalog/bindings/audio.lm2#L50592):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_pitch(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_pitch(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79958](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79958) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1225,12 +1225,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50598)
+- [`audio.ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50598)
 
   **Call shape [`ma_sound_group_get_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L50598):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_rolloff(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_rolloff(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80048) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1243,12 +1243,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50676)
+- [`audio.ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50676)
 
   **Call shape [`ma_sound_group_get_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L50676):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_time_in_pcm_frames(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80163) · [LMX adapter: audio.lm2:50670](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50670)
@@ -1261,12 +1261,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50604)
+- [`audio.ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50604)
 
   **Call shape [`ma_sound_group_get_volume`](../../docs/core_catalog/bindings/audio.lm2#L50604):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_get_volume(input_pGroup)
+  audio.miniaudio\ma_sound_group_get_volume(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79928](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79928) · [LMX adapter: audio.lm2:50544](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50544)
@@ -1279,12 +1279,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L45192)
+- [`audio.ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L45192)
 
   **Call shape [`ma_sound_group_init`](../../docs/core_catalog/bindings/audio.lm2#L45192):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
+  audio.miniaudio\ma_sound_group_init(input_pEngine input_flags input_pParentGroup input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79864](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79864) · [LMX adapter: audio.lm2:45178](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45178)
@@ -1297,12 +1297,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45287)
+- [`audio.ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45287)
 
   **Call shape [`ma_sound_group_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45287):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
+  audio.miniaudio\ma_sound_group_init_ex(input_pEngine input_pConfig input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79872](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79872) · [LMX adapter: audio.lm2:45275](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45275)
@@ -1315,12 +1315,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50624)
+- [`audio.ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50624)
 
   **Call shape [`ma_sound_group_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50624):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_is_playing(input_pGroup)
+  audio.miniaudio\ma_sound_group_is_playing(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:80158](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80158) · [LMX adapter: audio.lm2:50618](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50618)
@@ -1333,12 +1333,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48475)
+- [`audio.ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48475)
 
   **Call shape [`ma_sound_group_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48475):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
+  audio.miniaudio\ma_sound_group_set_fade_in_milliseconds(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:80128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80128) · [LMX adapter: audio.lm2:48464](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48464)
@@ -1351,12 +1351,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48460)
+- [`audio.ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48460)
 
   **Call shape [`ma_sound_group_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48460):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
+  audio.miniaudio\ma_sound_group_set_fade_in_pcm_frames(input_pGroup input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:80123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80123) · [LMX adapter: audio.lm2:48449](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48449)
@@ -1369,12 +1369,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48321)
+- [`audio.ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48321)
 
   **Call shape [`ma_sound_group_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48321):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
+  audio.miniaudio\ma_sound_group_set_max_distance(input_pGroup input_maxDistance)
   ```
 
   **Implementation in header:** [miniaudio.h:80083](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80083) · [LMX adapter: audio.lm2:48314](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48314)
@@ -1387,12 +1387,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48332)
+- [`audio.ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48332)
 
   **Call shape [`ma_sound_group_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48332):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
+  audio.miniaudio\ma_sound_group_set_max_gain(input_pGroup input_maxGain)
   ```
 
   **Implementation in header:** [miniaudio.h:80063](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80063) · [LMX adapter: audio.lm2:48325](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48325)
@@ -1405,12 +1405,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48343)
+- [`audio.ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48343)
 
   **Call shape [`ma_sound_group_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48343):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
+  audio.miniaudio\ma_sound_group_set_min_distance(input_pGroup input_minDistance)
   ```
 
   **Implementation in header:** [miniaudio.h:80073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80073) · [LMX adapter: audio.lm2:48336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48336)
@@ -1423,12 +1423,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48354)
+- [`audio.ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48354)
 
   **Call shape [`ma_sound_group_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48354):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
+  audio.miniaudio\ma_sound_group_set_min_gain(input_pGroup input_minGain)
   ```
 
   **Implementation in header:** [miniaudio.h:80053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80053) · [LMX adapter: audio.lm2:48347](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48347)
@@ -1441,12 +1441,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48376)
+- [`audio.ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48376)
 
   **Call shape [`ma_sound_group_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48376):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
+  audio.miniaudio\ma_sound_group_set_pitch(input_pGroup input_pitch)
   ```
 
   **Implementation in header:** [miniaudio.h:79953](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79953) · [LMX adapter: audio.lm2:48369](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48369)
@@ -1459,12 +1459,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48387)
+- [`audio.ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48387)
 
   **Call shape [`ma_sound_group_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48387):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
+  audio.miniaudio\ma_sound_group_set_rolloff(input_pGroup input_rolloff)
   ```
 
   **Implementation in header:** [miniaudio.h:80043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80043) · [LMX adapter: audio.lm2:48380](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48380)
@@ -1477,12 +1477,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48569)
+- [`audio.ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48569)
 
   **Call shape [`ma_sound_group_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48569):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
+  audio.miniaudio\ma_sound_group_set_start_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:80143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80143) · [LMX adapter: audio.lm2:48561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48561)
@@ -1495,12 +1495,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48549)
+- [`audio.ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48549)
 
   **Call shape [`ma_sound_group_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48549):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
+  audio.miniaudio\ma_sound_group_set_start_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:80138](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80138) · [LMX adapter: audio.lm2:48541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48541)
@@ -1513,12 +1513,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48577)
+- [`audio.ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48577)
 
   **Call shape [`ma_sound_group_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48577):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
+  audio.miniaudio\ma_sound_group_set_stop_time_in_milliseconds(input_pGroup input_absoluteGlobalTimeInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:80153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80153) · [LMX adapter: audio.lm2:48561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48561)
@@ -1531,12 +1531,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48557)
+- [`audio.ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48557)
 
   **Call shape [`ma_sound_group_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48557):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
+  audio.miniaudio\ma_sound_group_set_stop_time_in_pcm_frames(input_pGroup input_absoluteGlobalTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:80148](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-80148) · [LMX adapter: audio.lm2:48541](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48541)
@@ -1549,12 +1549,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48399)
+- [`audio.ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48399)
 
   **Call shape [`ma_sound_group_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48399):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
+  audio.miniaudio\ma_sound_group_set_volume(input_pGroup input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:79923](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79923) · [LMX adapter: audio.lm2:48391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48391)
@@ -1567,12 +1567,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L51783)
+- [`audio.ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L51783)
 
   **Call shape [`ma_sound_group_start`](../../docs/core_catalog/bindings/audio.lm2#L51783):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_start(input_pGroup)
+  audio.miniaudio\ma_sound_group_start(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79913](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79913) · [LMX adapter: audio.lm2:51777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51777)
@@ -1585,12 +1585,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L51789)
+- [`audio.ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L51789)
 
   **Call shape [`ma_sound_group_stop`](../../docs/core_catalog/bindings/audio.lm2#L51789):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_stop(input_pGroup)
+  audio.miniaudio\ma_sound_group_stop(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79918](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79918) · [LMX adapter: audio.lm2:51777](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51777)
@@ -1603,12 +1603,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51798)
+- [`audio.ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51798)
 
   **Call shape [`ma_sound_group_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51798):**
 
   ```lm2
-  audio\miniaudio\ma_sound_group_uninit(input_pGroup)
+  audio.miniaudio\ma_sound_group_uninit(input_pGroup)
   ```
 
   **Implementation in header:** [miniaudio.h:79903](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79903) · [LMX adapter: audio.lm2:51793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51793)
@@ -1621,12 +1621,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45311)
+- [`audio.ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45311)
 
   **Call shape [`ma_sound_init_copy`](../../docs/core_catalog/bindings/audio.lm2#L45311):**
 
   ```lm2
-  audio\miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
+  audio.miniaudio\ma_sound_init_copy(input_pEngine input_pExistingSound input_flags input_pGroup input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78875) · [LMX adapter: audio.lm2:45292](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45292)
@@ -1639,12 +1639,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45270)
+- [`audio.ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45270)
 
   **Call shape [`ma_sound_init_ex`](../../docs/core_catalog/bindings/audio.lm2#L45270):**
 
   ```lm2
-  audio\miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
+  audio.miniaudio\ma_sound_init_ex(input_pEngine input_pConfig input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78940](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78940) · [LMX adapter: audio.lm2:45257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45257)
@@ -1657,12 +1657,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L45334)
+- [`audio.ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L45334)
 
   **Call shape [`ma_sound_init_from_data_source`](../../docs/core_catalog/bindings/audio.lm2#L45334):**
 
   ```lm2
-  audio\miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
+  audio.miniaudio\ma_sound_init_from_data_source(input_pEngine input_pDataSource input_flags input_pGroup input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78931](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78931) · [LMX adapter: audio.lm2:45316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45316)
@@ -1675,12 +1675,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L44997)
+- [`audio.ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L44997)
 
   **Call shape [`ma_sound_init_from_file`](../../docs/core_catalog/bindings/audio.lm2#L44997):**
 
   ```lm2
-  audio\miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
+  audio.miniaudio\ma_sound_init_from_file(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78841) · [LMX adapter: audio.lm2:44978](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-44978)
@@ -1693,12 +1693,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45056)
+- [`audio.ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45056)
 
   **Call shape [`ma_sound_init_from_file_w`](../../docs/core_catalog/bindings/audio.lm2#L45056):**
 
   ```lm2
-  audio\miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
+  audio.miniaudio\ma_sound_init_from_file_w(input_pEngine input_pFilePath input_flags input_pGroup input_pDoneFence input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78858](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78858) · [LMX adapter: audio.lm2:45037](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-45037)
@@ -1711,12 +1711,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50427)
+- [`audio.ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50427)
 
   **Call shape [`ma_sound_is_looping`](../../docs/core_catalog/bindings/audio.lm2#L50427):**
 
   ```lm2
-  audio\miniaudio\ma_sound_is_looping(input_pSound)
+  audio.miniaudio\ma_sound_is_looping(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79671) · [LMX adapter: audio.lm2:50415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -1729,12 +1729,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50433)
+- [`audio.ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50433)
 
   **Call shape [`ma_sound_is_playing`](../../docs/core_catalog/bindings/audio.lm2#L50433):**
 
   ```lm2
-  audio\miniaudio\ma_sound_is_playing(input_pSound)
+  audio.miniaudio\ma_sound_is_playing(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79628](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79628) · [LMX adapter: audio.lm2:50415](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-50415)
@@ -1747,12 +1747,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L51737)
+- [`audio.ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L51737)
 
   **Call shape [`ma_sound_reset_fade`](../../docs/core_catalog/bindings/audio.lm2#L51737):**
 
   ```lm2
-  audio\miniaudio\ma_sound_reset_fade(input_pSound)
+  audio.miniaudio\ma_sound_reset_fade(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79095](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79095) · [LMX adapter: audio.lm2:51732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -1765,12 +1765,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L51743)
+- [`audio.ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L51743)
 
   **Call shape [`ma_sound_reset_start_time`](../../docs/core_catalog/bindings/audio.lm2#L51743):**
 
   ```lm2
-  audio\miniaudio\ma_sound_reset_start_time(input_pSound)
+  audio.miniaudio\ma_sound_reset_start_time(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79085](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79085) · [LMX adapter: audio.lm2:51732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -1783,12 +1783,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L51749)
+- [`audio.ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L51749)
 
   **Call shape [`ma_sound_reset_stop_time`](../../docs/core_catalog/bindings/audio.lm2#L51749):**
 
   ```lm2
-  audio\miniaudio\ma_sound_reset_stop_time(input_pSound)
+  audio.miniaudio\ma_sound_reset_stop_time(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79090](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79090) · [LMX adapter: audio.lm2:51732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -1801,14 +1801,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L51756)
+- [`audio.ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L51756)
 
   Resets fades and scheduled stop time. Does not seek back to the start.
 
   **Call shape [`ma_sound_reset_stop_time_and_fade`](../../docs/core_catalog/bindings/audio.lm2#L51756):**
 
   ```lm2
-  audio\miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
+  audio.miniaudio\ma_sound_reset_stop_time_and_fade(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79100](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79100) · [LMX adapter: audio.lm2:51732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -1821,14 +1821,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L48741)
+- [`audio.ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L48741)
 
   Just a wrapper around ma_data_source_seek_to_pcm_frame().
 
   **Call shape [`ma_sound_seek_to_pcm_frame`](../../docs/core_catalog/bindings/audio.lm2#L48741):**
 
   ```lm2
-  audio\miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
+  audio.miniaudio\ma_sound_seek_to_pcm_frame(input_pSound input_frameIndex)
   ```
 
   **Implementation in header:** [miniaudio.h:79699](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79699) · [LMX adapter: audio.lm2:48732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48732)
@@ -1841,14 +1841,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L48164)
+- [`audio.ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L48164)
 
   Abstraction to ma_sound_seek_to_pcm_frame()
 
   **Call shape [`ma_sound_seek_to_second`](../../docs/core_catalog/bindings/audio.lm2#L48164):**
 
   ```lm2
-  audio\miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
+  audio.miniaudio\ma_sound_seek_to_second(input_pSound input_seekPointInSeconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79716](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79716) · [LMX adapter: audio.lm2:48155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48155)
@@ -1861,12 +1861,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L48652)
+- [`audio.ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L48652)
 
   **Call shape [`ma_sound_set_end_callback`](../../docs/core_catalog/bindings/audio.lm2#L48652):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
+  audio.miniaudio\ma_sound_set_end_callback(input_pSound input_callback input_pUserData)
   ```
 
   **Implementation in header:** [miniaudio.h:79846](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79846) · [LMX adapter: audio.lm2:48642](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48642)
@@ -1879,12 +1879,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48252)
+- [`audio.ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48252)
 
   **Call shape [`ma_sound_set_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48252):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
+  audio.miniaudio\ma_sound_set_fade_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79514](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79514) · [LMX adapter: audio.lm2:48241](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48241)
@@ -1897,12 +1897,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48237)
+- [`audio.ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48237)
 
   **Call shape [`ma_sound_set_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48237):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
+  audio.miniaudio\ma_sound_set_fade_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79505](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79505) · [LMX adapter: audio.lm2:48226](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48226)
@@ -1915,12 +1915,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48287)
+- [`audio.ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48287)
 
   **Call shape [`ma_sound_set_fade_start_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48287):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
+  audio.miniaudio\ma_sound_set_fade_start_in_milliseconds(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInMilliseconds input_absoluteGlobalTimeInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79540](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79540) · [LMX adapter: audio.lm2:48274](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48274)
@@ -1933,12 +1933,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48270)
+- [`audio.ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48270)
 
   **Call shape [`ma_sound_set_fade_start_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48270):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
+  audio.miniaudio\ma_sound_set_fade_start_in_pcm_frames(input_pSound input_volumeBeg input_volumeEnd input_fadeLengthInFrames input_absoluteGlobalTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79523](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79523) · [LMX adapter: audio.lm2:48257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48257)
@@ -1951,12 +1951,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L48612)
+- [`audio.ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L48612)
 
   **Call shape [`ma_sound_set_looping`](../../docs/core_catalog/bindings/audio.lm2#L48612):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
+  audio.miniaudio\ma_sound_set_looping(input_pSound input_isLooping)
   ```
 
   **Implementation in header:** [miniaudio.h:79656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79656) · [LMX adapter: audio.lm2:48605](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48605)
@@ -1969,12 +1969,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48085)
+- [`audio.ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48085)
 
   **Call shape [`ma_sound_set_max_distance`](../../docs/core_catalog/bindings/audio.lm2#L48085):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
+  audio.miniaudio\ma_sound_set_max_distance(input_pSound input_maxDistance)
   ```
 
   **Implementation in header:** [miniaudio.h:79420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79420) · [LMX adapter: audio.lm2:48078](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48078)
@@ -1987,12 +1987,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48096)
+- [`audio.ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48096)
 
   **Call shape [`ma_sound_set_max_gain`](../../docs/core_catalog/bindings/audio.lm2#L48096):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
+  audio.miniaudio\ma_sound_set_max_gain(input_pSound input_maxGain)
   ```
 
   **Implementation in header:** [miniaudio.h:79384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79384) · [LMX adapter: audio.lm2:48089](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48089)
@@ -2005,12 +2005,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48107)
+- [`audio.ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48107)
 
   **Call shape [`ma_sound_set_min_distance`](../../docs/core_catalog/bindings/audio.lm2#L48107):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
+  audio.miniaudio\ma_sound_set_min_distance(input_pSound input_minDistance)
   ```
 
   **Implementation in header:** [miniaudio.h:79402](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79402) · [LMX adapter: audio.lm2:48100](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48100)
@@ -2023,12 +2023,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48118)
+- [`audio.ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48118)
 
   **Call shape [`ma_sound_set_min_gain`](../../docs/core_catalog/bindings/audio.lm2#L48118):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
+  audio.miniaudio\ma_sound_set_min_gain(input_pSound input_minGain)
   ```
 
   **Implementation in header:** [miniaudio.h:79366](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79366) · [LMX adapter: audio.lm2:48111](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48111)
@@ -2041,12 +2041,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48140)
+- [`audio.ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48140)
 
   **Call shape [`ma_sound_set_pitch`](../../docs/core_catalog/bindings/audio.lm2#L48140):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
+  audio.miniaudio\ma_sound_set_pitch(input_pSound input_pitch)
   ```
 
   **Implementation in header:** [miniaudio.h:79164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79164) · [LMX adapter: audio.lm2:48133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48133)
@@ -2059,12 +2059,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48151)
+- [`audio.ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48151)
 
   **Call shape [`ma_sound_set_rolloff`](../../docs/core_catalog/bindings/audio.lm2#L48151):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
+  audio.miniaudio\ma_sound_set_rolloff(input_pSound input_rolloff)
   ```
 
   **Implementation in header:** [miniaudio.h:79348](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79348) · [LMX adapter: audio.lm2:48144](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48144)
@@ -2077,12 +2077,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48697)
+- [`audio.ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48697)
 
   **Call shape [`ma_sound_set_start_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48697):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
+  audio.miniaudio\ma_sound_set_start_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79571) · [LMX adapter: audio.lm2:48689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48689)
@@ -2095,12 +2095,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48677)
+- [`audio.ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48677)
 
   **Call shape [`ma_sound_set_start_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48677):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
+  audio.miniaudio\ma_sound_set_start_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79562) · [LMX adapter: audio.lm2:48669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48669)
@@ -2113,12 +2113,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48705)
+- [`audio.ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48705)
 
   **Call shape [`ma_sound_set_stop_time_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48705):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
+  audio.miniaudio\ma_sound_set_stop_time_in_milliseconds(input_pSound input_absoluteGlobalTimeInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79589) · [LMX adapter: audio.lm2:48689](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48689)
@@ -2131,12 +2131,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48685)
+- [`audio.ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48685)
 
   **Call shape [`ma_sound_set_stop_time_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48685):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
+  audio.miniaudio\ma_sound_set_stop_time_in_pcm_frames(input_pSound input_absoluteGlobalTimeInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79580](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79580) · [LMX adapter: audio.lm2:48669](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48669)
@@ -2149,12 +2149,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48768)
+- [`audio.ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48768)
 
   **Call shape [`ma_sound_set_stop_time_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48768):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
+  audio.miniaudio\ma_sound_set_stop_time_with_fade_in_milliseconds(input_pSound input_stopAbsoluteGlobalTimeInMilliseconds input_fadeLengthInMilliseconds)
   ```
 
   **Implementation in header:** [miniaudio.h:79615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79615) · [LMX adapter: audio.lm2:48759](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48759)
@@ -2167,12 +2167,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48755)
+- [`audio.ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48755)
 
   **Call shape [`ma_sound_set_stop_time_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48755):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
+  audio.miniaudio\ma_sound_set_stop_time_with_fade_in_pcm_frames(input_pSound input_stopAbsoluteGlobalTimeInFrames input_fadeLengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79598) · [LMX adapter: audio.lm2:48746](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48746)
@@ -2185,12 +2185,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48176)
+- [`audio.ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48176)
 
   **Call shape [`ma_sound_set_volume`](../../docs/core_catalog/bindings/audio.lm2#L48176):**
 
   ```lm2
-  audio\miniaudio\ma_sound_set_volume(input_pSound input_volume)
+  audio.miniaudio\ma_sound_set_volume(input_pSound input_volume)
   ```
 
   **Implementation in header:** [miniaudio.h:79106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79106) · [LMX adapter: audio.lm2:48168](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48168)
@@ -2203,12 +2203,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L51722)
+- [`audio.ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L51722)
 
   **Call shape [`ma_sound_start`](../../docs/core_catalog/bindings/audio.lm2#L51722):**
 
   ```lm2
-  audio\miniaudio\ma_sound_start(input_pSound)
+  audio.miniaudio\ma_sound_start(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79020](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79020) · [LMX adapter: audio.lm2:51716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51716)
@@ -2221,12 +2221,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L51728)
+- [`audio.ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L51728)
 
   **Call shape [`ma_sound_stop`](../../docs/core_catalog/bindings/audio.lm2#L51728):**
 
   ```lm2
-  audio\miniaudio\ma_sound_stop(input_pSound)
+  audio.miniaudio\ma_sound_stop(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:79048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79048) · [LMX adapter: audio.lm2:51716](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51716)
@@ -2239,14 +2239,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48719)
+- [`audio.ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48719)
 
   Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
 
   **Call shape [`ma_sound_stop_with_fade_in_milliseconds`](../../docs/core_catalog/bindings/audio.lm2#L48719):**
 
   ```lm2
-  audio\miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
+  audio.miniaudio\ma_sound_stop_with_fade_in_milliseconds(input_pSound input_fadeLengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79072](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79072) · [LMX adapter: audio.lm2:48709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48709)
@@ -2259,14 +2259,14 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48728)
+- [`audio.ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48728)
 
   Will overwrite any scheduled stop and fade. If you want to restart the sound, first reset it with `ma_sound_reset_stop_time_and_fade()`. There are plans to make this less awkward in the future.
 
   **Call shape [`ma_sound_stop_with_fade_in_pcm_frames`](../../docs/core_catalog/bindings/audio.lm2#L48728):**
 
   ```lm2
-  audio\miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
+  audio.miniaudio\ma_sound_stop_with_fade_in_pcm_frames(input_pSound input_fadeLengthInFrames)
   ```
 
   **Implementation in header:** [miniaudio.h:79060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-79060) · [LMX adapter: audio.lm2:48709](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-48709)
@@ -2279,12 +2279,12 @@ A sound object connects a source to playback. After loading, set volume, looping
 
   [Explore: How sound becomes samples, channels and buffers](../read.html?doc=html/reading/digital-audio.en.md&lang=en)
 
-- [`audio\ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51762)
+- [`audio.ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51762)
 
   **Call shape [`ma_sound_uninit`](../../docs/core_catalog/bindings/audio.lm2#L51762):**
 
   ```lm2
-  audio\miniaudio\ma_sound_uninit(input_pSound)
+  audio.miniaudio\ma_sound_uninit(input_pSound)
   ```
 
   **Implementation in header:** [miniaudio.h:78973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fminiaudio%2Fminiaudio.h&lang=en#line-78973) · [LMX adapter: audio.lm2:51732](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Faudio.lm2&lang=en#line-51732)
@@ -2304,10 +2304,10 @@ Inspect a loaded audio source before choosing a processing path.
 
 ```lm2
 MonoSource:
-    const: recording :@audio\cute_sound\cs_audio_source_t
+    const: recording :@audio.cute_sound\cs_audio_source_t
     return: int
     run:
-        channels :int audio\cute_sound\cs_get_channel_count(recording)
+        channels :int audio.cute_sound\cs_get_channel_count(recording)
         return: channels = 1
 ```
 

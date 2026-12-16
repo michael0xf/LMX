@@ -1,58 +1,6 @@
 <details>
-<summary>Связанные материалы (256)</summary>
+<summary>Связанные материалы (204)</summary>
 
-- [LMX adapter: os.lm2:11080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11080)
-- [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091)
-- [LMX adapter: os.lm2:11114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11114)
-- [LMX adapter: os.lm2:11125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11125)
-- [LMX adapter: os.lm2:11138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11138)
-- [LMX adapter: os.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11151)
-- [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162)
-- [LMX adapter: os.lm2:11185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11185)
-- [LMX adapter: os.lm2:11196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11196)
-- [LMX adapter: os.lm2:11209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11209)
-- [LMX adapter: os.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11222)
-- [LMX adapter: os.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11235)
-- [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246)
-- [LMX adapter: os.lm2:11269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11269)
-- [LMX adapter: os.lm2:11280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11280)
-- [LMX adapter: os.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11293)
-- [LMX adapter: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
-- [LMX adapter: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
-- [LMX adapter: os.lm2:11339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11339)
-- [LMX adapter: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
-- [LMX adapter: os.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11363)
-- [LMX adapter: os.lm2:11373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11373)
-- [LMX adapter: os.lm2:11382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11382)
-- [LMX adapter: os.lm2:11391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11391)
-- [LMX adapter: os.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11401)
-- [LMX adapter: os.lm2:11410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11410)
-- [LMX adapter: os.lm2:11419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11419)
-- [LMX adapter: os.lm2:11429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11429)
-- [LMX adapter: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
-- [LMX adapter: os.lm2:11447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11447)
-- [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
-- [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
-- [LMX adapter: os.lm2:11537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11537)
-- [LMX adapter: os.lm2:11556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11556)
-- [LMX adapter: os.lm2:12895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12895)
-- [LMX adapter: os.lm2:12905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12905)
-- [LMX adapter: os.lm2:12921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12921)
-- [LMX adapter: os.lm2:12940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12940)
-- [LMX adapter: os.lm2:12956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12956)
-- [LMX adapter: os.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12972)
-- [LMX adapter: os.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12985)
-- [LMX adapter: os.lm2:13016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13016)
-- [LMX adapter: os.lm2:13045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13045)
-- [LMX adapter: os.lm2:13055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13055)
-- [LMX adapter: os.lm2:13066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13066)
-- [LMX adapter: os.lm2:13095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13095)
-- [LMX adapter: os.lm2:13105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13105)
-- [LMX adapter: os.lm2:13133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13133)
-- [LMX adapter: os.lm2:13143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13143)
-- [LMX adapter: os.lm2:13155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13155)
-- [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
-- [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 - [Исходник C: gb.h:1052 (gb: gb\_affinity\_thread\_count\_for\_core)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052)
 - [Исходник C: gb.h:877 (gb: gb\_atomic32\_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-877)
 - [Исходник C: gb.h:878 (gb: gb\_atomic32\_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-878)
@@ -337,16 +285,17 @@ Atomicity означает, что операция наблюдается ка�
 
 ### Открыть и закрыть protected region
 
-mutex — pointer на созданный cute_sync mutex. Между этими двумя вызовами приложение выполняет небольшой согласованный доступ к общей структуре.
+mutex указывает на инициализированный cute_sync mutex, а shared содержит общий int count. В этом шаге count равен 7 при получении lock. Все участники защищают его тем же mutex. Вмещающая операция возвращает int; 1 означает отказ.
 
 ```lmx
-os\thread\cute_sync\cute_lock(mutex)
-os\thread\cute_sync\cute_unlock(mutex)
+if: os.thread\cute_sync\cute_lock(mutex) = 0
+    return: 1
+shared\count := shared\count + 1
+if: os.thread\cute_sync\cute_unlock(mutex) = 0
+    return: 1
 ```
 
-Показаны границы critical section — участка под lock. Одна пара вызовов без работы между ними ничего не меняет; все участники обязаны соблюдать тот же protocol.
-
-Пример и операции: [os\\thread\\cute\_sync\\cute\_lock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10743) · [os\\thread\\cute\_sync\\cute\_unlock](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10755).
+Счётчик становится 8 внутри critical section — участка кода под защитой lock. Неудачное получение lock не допускает обновления; результат освобождения тоже проверяется.
 
 <a id="reading-figure-4"></a>
 
@@ -361,12 +310,10 @@ os\thread\cute_sync\cute_unlock(mutex)
 counter — pointer на инициализированный cute_atomic_int_t со значением 7.
 
 ```lmx
-os\thread\cute_sync\cute_atomic_add(counter 1)
+previous :int os.thread\cute_sync\cute_atomic_add(counter 1)
 ```
 
 Вызов возвращает прежнее значение 7, а counter становится 8. Эта atomic operation неделима, но не объединяет обновление другой переменной в ту же transaction.
-
-Пример и операции: [os\\thread\\cute\_sync\\cute\_atomic\_add](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10613).
 
 <a id="reading-figure-5"></a>
 
@@ -385,12 +332,10 @@ Semaphore хранит число доступных разрешений. Produ
 available — pointer на semaphore, счётчик разрешений; producer закончил подготовку одного элемента.
 
 ```lmx
-os\thread\cute_sync\cute_semaphore_post(available)
+os.thread\cute_sync\cute_semaphore_post(available)
 ```
 
 Успешный post возвращает 1 и добавляет разрешение; 0 сообщает ошибку. Consumer отдельно вызывает wait, забирая разрешение или ожидая его; данными queue управляет согласованный protocol.
-
-Пример и операции: [os\\thread\\cute\_sync\\cute\_semaphore\_post](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-10809).
 
 <a id="reading-figure-6"></a>
 
@@ -1093,60 +1038,8 @@ os\thread\cute_sync\cute_semaphore_post(available)
 3. POSIX — pthread\_mutex\_lock / unlock — перевод [pthread\_mutex\_unlock() освобождает mutex, на который указывает аргумент mutex…](https://man7.org/linux/man-pages/man3/pthread_mutex_lock.3p.html#DESCRIPTION).
 
 <details>
-<summary>Связанные материалы (256)</summary>
+<summary>Связанные материалы (204)</summary>
 
-- [LMX adapter: os.lm2:11080](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11080)
-- [LMX adapter: os.lm2:11091](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11091)
-- [LMX adapter: os.lm2:11114](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11114)
-- [LMX adapter: os.lm2:11125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11125)
-- [LMX adapter: os.lm2:11138](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11138)
-- [LMX adapter: os.lm2:11151](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11151)
-- [LMX adapter: os.lm2:11162](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11162)
-- [LMX adapter: os.lm2:11185](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11185)
-- [LMX adapter: os.lm2:11196](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11196)
-- [LMX adapter: os.lm2:11209](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11209)
-- [LMX adapter: os.lm2:11222](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11222)
-- [LMX adapter: os.lm2:11235](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11235)
-- [LMX adapter: os.lm2:11246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11246)
-- [LMX adapter: os.lm2:11269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11269)
-- [LMX adapter: os.lm2:11280](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11280)
-- [LMX adapter: os.lm2:11293](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11293)
-- [LMX adapter: os.lm2:11315](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11315)
-- [LMX adapter: os.lm2:11326](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11326)
-- [LMX adapter: os.lm2:11339](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11339)
-- [LMX adapter: os.lm2:11353](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11353)
-- [LMX adapter: os.lm2:11363](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11363)
-- [LMX adapter: os.lm2:11373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11373)
-- [LMX adapter: os.lm2:11382](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11382)
-- [LMX adapter: os.lm2:11391](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11391)
-- [LMX adapter: os.lm2:11401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11401)
-- [LMX adapter: os.lm2:11410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11410)
-- [LMX adapter: os.lm2:11419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11419)
-- [LMX adapter: os.lm2:11429](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11429)
-- [LMX adapter: os.lm2:11438](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11438)
-- [LMX adapter: os.lm2:11447](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11447)
-- [LMX adapter: os.lm2:11456](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11456)
-- [LMX adapter: os.lm2:11480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11480)
-- [LMX adapter: os.lm2:11537](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11537)
-- [LMX adapter: os.lm2:11556](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-11556)
-- [LMX adapter: os.lm2:12895](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12895)
-- [LMX adapter: os.lm2:12905](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12905)
-- [LMX adapter: os.lm2:12921](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12921)
-- [LMX adapter: os.lm2:12940](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12940)
-- [LMX adapter: os.lm2:12956](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12956)
-- [LMX adapter: os.lm2:12972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12972)
-- [LMX adapter: os.lm2:12985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-12985)
-- [LMX adapter: os.lm2:13016](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13016)
-- [LMX adapter: os.lm2:13045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13045)
-- [LMX adapter: os.lm2:13055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13055)
-- [LMX adapter: os.lm2:13066](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13066)
-- [LMX adapter: os.lm2:13095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13095)
-- [LMX adapter: os.lm2:13105](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13105)
-- [LMX adapter: os.lm2:13133](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13133)
-- [LMX adapter: os.lm2:13143](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13143)
-- [LMX adapter: os.lm2:13155](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-13155)
-- [LMX adapter: os.lm2:2373](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2373)
-- [LMX adapter: os.lm2:2617](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fos.lm2&lang=ru#line-2617)
 - [Исходник C: gb.h:1052 (gb: gb\_affinity\_thread\_count\_for\_core)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-1052)
 - [Исходник C: gb.h:877 (gb: gb\_atomic32\_load)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-877)
 - [Исходник C: gb.h:878 (gb: gb\_atomic32\_store)](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgb%2Fgb.h&lang=ru#line-878)

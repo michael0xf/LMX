@@ -34,14 +34,14 @@
 | `application_id`, `client_id`, `creation_timestamp`, `expiration_timestamp`, `handshake_timeout` | Connect token содержит ID приложения/клиента. Timestamps — Unix time в секундах; handshake_timeout — срок ожидания handshake в секундах. |
 | `address_list`, `address_count`, `client_to_server_key`, `server_to_client_key`, `shared_secret_key`, `user_data`, `token_ptr_out` | Address_list содержит address_count адресов серверов. Ключи направлений шифруют обмен; shared_secret_key подписывает token. User_data — данные клиента; token_ptr_out должен вмещать CN_CONNECT_TOKEN_SIZE байтов. |
 
-- [`net\socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786)
+- [`net.socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786)
 
   Принять новый запрос на подключение
 
   **Форма вызова [`apr_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L786):**
 
   ```lm2
-  net\apr\socket_accept(input_new_sock input_sock input_connection_pool)
+  net.apr\socket_accept(input_new_sock input_sock input_connection_pool)
   ```
 
   <details>
@@ -61,14 +61,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542)
+- [`net.socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542)
 
   Установите фильтр приема уровня OS. имя и аргументы должны были быть объявлены как const char *, как в APR 2.0.
 
   **Форма вызова [`apr_socket_accept_filter`](../../docs/core_catalog/bindings/net.lm2#L542):**
 
   ```lm2
-  net\apr\socket_accept_filter(input_sock input_name input_args)
+  net.apr\socket_accept_filter(input_sock input_name input_args)
   ```
 
   **Реализация C:** [sockopt.c:410](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-410)
@@ -81,14 +81,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455)
+- [`net.socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455)
 
   Привяжите socket к связанному с ним порту. Возможно, именно здесь мы узнаем, есть ли какой-либо другой процесс, использующий выбранный порт.
 
   **Форма вызова [`apr_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L455):**
 
   ```lm2
-  net\apr\socket_bind(input_sock input_sa)
+  net.apr\socket_bind(input_sock input_sa)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:136](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-136) · [unix/sockets.c:216](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-216) · [win32/sockets.c:213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-213)
@@ -101,14 +101,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_close`](../../docs/core_catalog/bindings/net.lm2#L848)
+- [`net.socket_close`](../../docs/core_catalog/bindings/net.lm2#L848)
 
   Закройте socket.
 
   **Форма вызова [`apr_socket_close`](../../docs/core_catalog/bindings/net.lm2#L848):**
 
   ```lm2
-  net\apr\socket_close(input_thesocket)
+  net.apr\socket_close(input_thesocket)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-130) · [unix/sockets.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-211) · [win32/sockets.c:207](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-207)
@@ -121,14 +121,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462)
+- [`net.socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462)
 
   Выполните запрос на подключение к socket на том же или другом компьютере.
 
   **Форма вызова [`apr_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L462):**
 
   ```lm2
-  net\apr\socket_connect(input_sock input_sa)
+  net.apr\socket_connect(input_sock input_sa)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-194) · [unix/sockets.c:388](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-388) · [win32/sockets.c:376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-376)
@@ -141,14 +141,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_create`](../../docs/core_catalog/bindings/net.lm2#L770)
+- [`net.socket_create`](../../docs/core_catalog/bindings/net.lm2#L770)
 
   Создайте socket.
 
   **Форма вызова [`apr_socket_create`](../../docs/core_catalog/bindings/net.lm2#L770):**
 
   ```lm2
-  net\apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
+  net.apr\socket_create(input_new_sock input_family input_type input_protocol input_cont)
   ```
 
   <details>
@@ -168,14 +168,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288)
+- [`net.socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288)
 
   Прослушивайте связанный socket на наличие соединений.
 
   **Форма вызова [`apr_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L288):**
 
   ```lm2
-  net\apr\socket_listen(input_sock input_backlog)
+  net.apr\socket_listen(input_sock input_backlog)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-153) · [unix/sockets.c:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-239) · [win32/sockets.c:230](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-230)
@@ -188,14 +188,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359)
+- [`net.socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359)
 
   Выключение чтения, записи или обеих сторон socket. На самом деле это не закрывает descriptor socket, а просто контролирует, какие вызовы все еще действительны в socket.
 
   **Форма вызова [`apr_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L359):**
 
   ```lm2
-  net\apr\socket_shutdown(input_thesocket input_how)
+  net.apr\socket_shutdown(input_thesocket input_how)
   ```
 
   <details>
@@ -215,14 +215,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056)
+- [`net.cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056)
 
   Создает token подключения, который клиенты могут использовать для аутентификации и безопасного подключения к серверу. Вы можете использовать эту function всякий раз, когда проверенный клиент хочет присоединиться к вашим игровым серверам.
 
   **Форма вызова [`cn_generate_connect_token`](../../docs/core_catalog/bindings/net.lm2#L4056):**
 
   ```lm2
-  net\cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
+  net.cute_net\cn_generate_connect_token(input_application_id input_creation_timestamp input_client_to_server_key input_server_to_client_key input_expiration_timestamp input_handshake_timeout input_address_count input_address_list input_client_id input_user_data input_shared_secret_key input_token_ptr_out)
   ```
 
   <details>
@@ -244,12 +244,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095)
+- [`net.dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095)
 
   **Форма вызова [`dyad_close`](../../docs/core_catalog/bindings/net.lm2#L8095):**
 
   ```lm2
-  net\dyad\dyad_close(input_stream)
+  net.dyad\dyad_close(input_stream)
   ```
 
   **Реализация C:** [dyad.c:922](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-922)
@@ -262,12 +262,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871)
+- [`net.dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871)
 
   **Форма вызова [`dyad_connect`](../../docs/core_catalog/bindings/net.lm2#L7871):**
 
   ```lm2
-  net\dyad\dyad_connect(input_stream input_host input_port)
+  net.dyad\dyad_connect(input_stream input_host input_port)
   ```
 
   **Реализация C:** [dyad.c:1010](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1010)
@@ -280,7 +280,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962)
+- [`net.dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962)
 
   **Фрагмент исходного примера:**
 
@@ -305,7 +305,7 @@
   **Форма вызова [`dyad_listen`](../../docs/core_catalog/bindings/net.lm2#L7962):**
 
   ```lm2
-  net\dyad\dyad_listen(input_stream input_port)
+  net.dyad\dyad_listen(input_stream input_port)
   ```
 
   **Реализация C:** [dyad.c:1005](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1005)
@@ -318,12 +318,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887)
+- [`net.dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887)
 
   **Форма вызова [`dyad_listenEx`](../../docs/core_catalog/bindings/net.lm2#L7887):**
 
   ```lm2
-  net\dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
+  net.dyad\dyad_listenEx(input_stream input_host input_port input_backlog)
   ```
 
   **Реализация C:** [dyad.c:951](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-951)
@@ -336,7 +336,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020)
+- [`net.dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020)
 
   **Фрагмент исходного примера:**
 
@@ -361,7 +361,7 @@
   **Форма вызова [`dyad_newStream`](../../docs/core_catalog/bindings/net.lm2#L8020):**
 
   ```lm2
-  net\dyad\dyad_newStream()
+  net.dyad\dyad_newStream()
   ```
 
   **Реализация C:** [dyad.c:870](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-870)
@@ -374,12 +374,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939)
+- [`net.dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939)
 
   **Форма вызова [`dyad_removeAllListeners`](../../docs/core_catalog/bindings/net.lm2#L7939):**
 
   ```lm2
-  net\dyad\dyad_removeAllListeners(input_stream input_event)
+  net.dyad\dyad_removeAllListeners(input_stream input_event)
   ```
 
   **Реализация C:** [dyad.c:908](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-908)
@@ -392,12 +392,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987)
+- [`net.dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987)
 
   **Форма вызова [`dyad_removeListener`](../../docs/core_catalog/bindings/net.lm2#L7987):**
 
   ```lm2
-  net\dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
+  net.dyad\dyad_removeListener(input_stream input_event input_callback input_udata)
   ```
 
   **Реализация C:** [dyad.c:895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-895)
@@ -410,12 +410,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032)
+- [`net.dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032)
 
   **Форма вызова [`dyad_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8032):**
 
   ```lm2
-  net\dyad\dyad_shutdown()
+  net.dyad\dyad_shutdown()
   ```
 
   **Реализация C:** [dyad.c:812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-812)
@@ -428,12 +428,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539)
+- [`net.enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539)
 
   **Форма вызова [`enet_socket_accept`](../../docs/core_catalog/bindings/net.lm2#L8539):**
 
   ```lm2
-  net\enet\enet_socket_accept(input_arg1 input_arg2)
+  net.enet\enet_socket_accept(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:404](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-404) · [win32.c:287](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-287)
@@ -446,12 +446,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594)
+- [`net.enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594)
 
   **Форма вызова [`enet_socket_bind`](../../docs/core_catalog/bindings/net.lm2#L8594):**
 
   ```lm2
-  net\enet\enet_socket_bind(input_arg1 input_arg2)
+  net.enet\enet_socket_bind(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:248](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-248) · [win32.c:143](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-143)
@@ -464,12 +464,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600)
+- [`net.enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600)
 
   **Форма вызова [`enet_socket_connect`](../../docs/core_catalog/bindings/net.lm2#L8600):**
 
   ```lm2
-  net\enet\enet_socket_connect(input_arg1 input_arg2)
+  net.enet\enet_socket_connect(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-385) · [win32.c:268](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-268)
@@ -482,12 +482,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421)
+- [`net.enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421)
 
   **Форма вызова [`enet_socket_create`](../../docs/core_catalog/bindings/net.lm2#L8421):**
 
   ```lm2
-  net\enet\enet_socket_create(input_arg1)
+  net.enet\enet_socket_create(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:294](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-294) · [win32.c:189](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-189)
@@ -500,12 +500,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527)
+- [`net.enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527)
 
   **Форма вызова [`enet_socket_listen`](../../docs/core_catalog/bindings/net.lm2#L8527):**
 
   ```lm2
-  net\enet\enet_socket_listen(input_arg1 input_arg2)
+  net.enet\enet_socket_listen(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-288) · [win32.c:183](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-183)
@@ -518,12 +518,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515)
+- [`net.enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515)
 
   **Форма вызова [`enet_socket_shutdown`](../../docs/core_catalog/bindings/net.lm2#L8515):**
 
   ```lm2
-  net\enet\enet_socket_shutdown(input_arg1 input_arg2)
+  net.enet\enet_socket_shutdown(input_arg1 input_arg2)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:427](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-427) · [win32.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-310)
@@ -536,12 +536,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457)
+- [`net.lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457)
 
   **Форма вызова [`lwip_accept`](../../docs/core_catalog/bindings/net.lm2#L19457):**
 
   ```lm2
-  net\lwip\lwip_accept(input_s input_addr input_addrlen)
+  net.lwip\lwip_accept(input_s input_addr input_addrlen)
   ```
 
   Источник: [sockets.h:595](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-595) · [LMX adapter: net.lm2:19448](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19448)
@@ -552,12 +552,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404)
+- [`net.lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404)
 
   **Форма вызова [`lwip_bind`](../../docs/core_catalog/bindings/net.lm2#L19404):**
 
   ```lm2
-  net\lwip\lwip_bind(input_s input_name input_namelen)
+  net.lwip\lwip_bind(input_s input_name input_namelen)
   ```
 
   Источник: [sockets.h:596](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-596) · [LMX adapter: net.lm2:19395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19395)
@@ -568,12 +568,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798)
+- [`net.lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798)
 
   **Форма вызова [`lwip_close`](../../docs/core_catalog/bindings/net.lm2#L18798):**
 
   ```lm2
-  net\lwip\lwip_close(input_s)
+  net.lwip\lwip_close(input_s)
   ```
 
   Источник: [sockets.h:602](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-602) · [LMX adapter: net.lm2:18793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18793)
@@ -584,12 +584,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411)
+- [`net.lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411)
 
   **Форма вызова [`lwip_connect`](../../docs/core_catalog/bindings/net.lm2#L19411):**
 
   ```lm2
-  net\lwip\lwip_connect(input_s input_name input_namelen)
+  net.lwip\lwip_connect(input_s input_name input_namelen)
   ```
 
   Источник: [sockets.h:603](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-603) · [LMX adapter: net.lm2:19395](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19395)
@@ -600,12 +600,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808)
+- [`net.lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808)
 
   **Форма вызова [`lwip_listen`](../../docs/core_catalog/bindings/net.lm2#L18808):**
 
   ```lm2
-  net\lwip\lwip_listen(input_s input_backlog)
+  net.lwip\lwip_listen(input_s input_backlog)
   ```
 
   Источник: [sockets.h:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-604) · [LMX adapter: net.lm2:18802](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18802)
@@ -616,12 +616,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829)
+- [`net.lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829)
 
   **Форма вызова [`lwip_shutdown`](../../docs/core_catalog/bindings/net.lm2#L18829):**
 
   ```lm2
-  net\lwip\lwip_shutdown(input_s input_how)
+  net.lwip\lwip_shutdown(input_s input_how)
   ```
 
   Источник: [sockets.h:597](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-597) · [LMX adapter: net.lm2:18823](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18823)
@@ -632,12 +632,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789)
+- [`net.lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789)
 
   **Форма вызова [`lwip_socket`](../../docs/core_catalog/bindings/net.lm2#L18789):**
 
   ```lm2
-  net\lwip\lwip_socket(input_domain input_type input_protocol)
+  net.lwip\lwip_socket(input_domain input_type input_protocol)
   ```
 
   Источник: [sockets.h:615](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-615) · [LMX adapter: net.lm2:18782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18782)
@@ -648,12 +648,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459)
+- [`net.netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459)
 
   **Форма вызова [`netconn_accept`](../../docs/core_catalog/bindings/net.lm2#L20459):**
 
   ```lm2
-  net\lwip\netconn_accept(input_conn input_new_conn)
+  net.lwip\netconn_accept(input_conn input_new_conn)
   ```
 
   Источник: [api.h:331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-331) · [LMX adapter: net.lm2:20452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20452) · [api.h:333](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-333) · [LMX adapter: net.lm2:20452](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20452)
@@ -664,12 +664,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374)
+- [`net.netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374)
 
   **Форма вызова [`netconn_bind`](../../docs/core_catalog/bindings/net.lm2#L20374):**
 
   ```lm2
-  net\lwip\netconn_bind(input_conn input_addr input_port)
+  net.lwip\netconn_bind(input_conn input_addr input_port)
   ```
 
   Источник: [api.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-323) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20365) · [api.h:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-326) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20365)
@@ -680,12 +680,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568)
+- [`net.netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568)
 
   **Форма вызова [`netconn_bind_if`](../../docs/core_catalog/bindings/net.lm2#L20568):**
 
   ```lm2
-  net\lwip\netconn_bind_if(input_conn input_if_idx)
+  net.lwip\netconn_bind_if(input_conn input_if_idx)
   ```
 
   Источник: [api.h:327](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-327) · [LMX adapter: net.lm2:20561](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20561)
@@ -696,12 +696,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710)
+- [`net.netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710)
 
   **Форма вызова [`netconn_close`](../../docs/core_catalog/bindings/net.lm2#L23710):**
 
   ```lm2
-  net\lwip\netconn_close(input_conn)
+  net.lwip\netconn_close(input_conn)
   ```
 
   Источник: [api.h:350](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-350) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23705)
@@ -712,12 +712,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381)
+- [`net.netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381)
 
   **Форма вызова [`netconn_connect`](../../docs/core_catalog/bindings/net.lm2#L20381):**
 
   ```lm2
-  net\lwip\netconn_connect(input_conn input_addr input_port)
+  net.lwip\netconn_connect(input_conn input_addr input_port)
   ```
 
   Источник: [api.h:328](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-328) · [LMX adapter: net.lm2:20365](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20365)
@@ -728,12 +728,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715)
+- [`net.netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715)
 
   **Форма вызова [`netconn_delete`](../../docs/core_catalog/bindings/net.lm2#L23715):**
 
   ```lm2
-  net\lwip\netconn_delete(input_conn)
+  net.lwip\netconn_delete(input_conn)
   ```
 
   Источник: [api.h:315](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-315) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23705)
@@ -744,12 +744,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720)
+- [`net.netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720)
 
   **Форма вызова [`netconn_disconnect`](../../docs/core_catalog/bindings/net.lm2#L23720):**
 
   ```lm2
-  net\lwip\netconn_disconnect(input_conn)
+  net.lwip\netconn_disconnect(input_conn)
   ```
 
   Источник: [api.h:329](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-329) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23705)
@@ -760,12 +760,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557)
+- [`net.netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557)
 
   **Форма вызова [`netconn_listen_with_backlog`](../../docs/core_catalog/bindings/net.lm2#L20557):**
 
   ```lm2
-  net\lwip\netconn_listen_with_backlog(input_conn input_backlog)
+  net.lwip\netconn_listen_with_backlog(input_conn input_backlog)
   ```
 
   Источник: [api.h:330](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-330) · [LMX adapter: net.lm2:20550](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20550)
@@ -776,12 +776,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170)
+- [`net.netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170)
 
   **Форма вызова [`netconn_new_with_proto_and_callback`](../../docs/core_catalog/bindings/net.lm2#L19170):**
 
   ```lm2
-  net\lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
+  net.lwip\netconn_new_with_proto_and_callback(input_t input_proto input_callback)
   ```
 
   Источник: [api.h:307](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-307) · [LMX adapter: net.lm2:19161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19161) · [api.h:312](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-312) · [LMX adapter: net.lm2:19161](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19161)
@@ -792,12 +792,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730)
+- [`net.netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730)
 
   **Форма вызова [`netconn_prepare_delete`](../../docs/core_catalog/bindings/net.lm2#L23730):**
 
   ```lm2
-  net\lwip\netconn_prepare_delete(input_conn)
+  net.lwip\netconn_prepare_delete(input_conn)
   ```
 
   Источник: [api.h:314](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-314) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23705)
@@ -808,12 +808,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581)
+- [`net.netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581)
 
   **Форма вызова [`netconn_shutdown`](../../docs/core_catalog/bindings/net.lm2#L20581):**
 
   ```lm2
-  net\lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
+  net.lwip\netconn_shutdown(input_conn input_shut_rx input_shut_tx)
   ```
 
   Источник: [api.h:351](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-351) · [LMX adapter: net.lm2:20573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20573)
@@ -824,7 +824,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080)
+- [`net.raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080)
 
   **Результат:** error code lwIP.
   - ERR_OK. Успешный. Никакой ошибки не произошло.
@@ -833,7 +833,7 @@
   **Форма вызова [`raw_bind`](../../docs/core_catalog/bindings/net.lm2#L22080):**
 
   ```lm2
-  net\lwip\raw_bind(input_pcb input_ipaddr)
+  net.lwip\raw_bind(input_pcb input_ipaddr)
   ```
 
   <details>
@@ -853,14 +853,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087)
+- [`net.raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087)
 
   **Результат:** error code lwIP
 
   **Форма вызова [`raw_connect`](../../docs/core_catalog/bindings/net.lm2#L22087):**
 
   ```lm2
-  net\lwip\raw_connect(input_pcb input_ipaddr)
+  net.lwip\raw_connect(input_pcb input_ipaddr)
   ```
 
   <details>
@@ -880,12 +880,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068)
+- [`net.raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068)
 
   **Форма вызова [`raw_disconnect`](../../docs/core_catalog/bindings/net.lm2#L24068):**
 
   ```lm2
-  net\lwip\raw_disconnect(input_pcb)
+  net.lwip\raw_disconnect(input_pcb)
   ```
 
   **Реализация C:** [raw.c:304](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-304)
@@ -898,14 +898,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417)
+- [`net.raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417)
 
   Следующие function представляют собой интерфейс прикладного уровня для кода RAW.
 
   **Форма вызова [`raw_new`](../../docs/core_catalog/bindings/net.lm2#L24417):**
 
   ```lm2
-  net\lwip\raw_new(input_proto)
+  net.lwip\raw_new(input_proto)
   ```
 
   <details>
@@ -925,12 +925,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074)
+- [`net.raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074)
 
   **Форма вызова [`raw_remove`](../../docs/core_catalog/bindings/net.lm2#L24074):**
 
   ```lm2
-  net\lwip\raw_remove(input_pcb)
+  net.lwip\raw_remove(input_pcb)
   ```
 
   <details>
@@ -950,7 +950,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379)
+- [`net.sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379)
 
   Открывает последовательное устройство для связи.
 
@@ -959,7 +959,7 @@
   **Форма вызова [`sio_open`](../../docs/core_catalog/bindings/net.lm2#L24379):**
 
   ```lm2
-  net\lwip\sio_open(input_devnum)
+  net.lwip\sio_open(input_devnum)
   ```
 
   <a id="worked-capi_66b15e08bfe085c8"></a>
@@ -969,10 +969,10 @@
 
   ```lm2
   ReadSioOpen:
-      devnum :net\lwip\u8_t
-      return: net\lwip\sio_fd_t
+      devnum :net.lwip\u8_t
+      return: net.lwip\sio_fd_t
       run:
-          return: net\lwip\sio_open(devnum)
+          return: net.lwip\sio_open(devnum)
   ```
 
   При вызове `run` получим значение типа `sio_fd_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1000,14 +1000,14 @@
 | `callback`, `udata`, `func`, `data`, `key`, `cleanup`, `event` | Dyad регистрирует callback(event, udata) и обработчик panic func. APR data_set сохраняет data под key с cleanup; data_get возвращает сохранённый указатель через data. |
 | `address`, `buffers`, `bufferCount`, `name`, `namelen` | ENet receive заполняет bufferCount участков buffers и адрес отправителя address. Getpeername/getsockname записывает name; namelen передаёт ёмкость и возвращает размер адреса. |
 
-- [`net\socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572)
+- [`net.socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572)
 
   Запросить указанный socket, если он находится на отметке данных OOB/Urgent.
 
   **Форма вызова [`apr_socket_atmark`](../../docs/core_catalog/bindings/net.lm2#L572):**
 
   ```lm2
-  net\apr\socket_atmark(input_sock input_atmark)
+  net.apr\socket_atmark(input_sock input_atmark)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-118) · [unix/sockopt.c:373](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-373) · [win32/sockopt.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-276)
@@ -1020,14 +1020,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680)
+- [`net.socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680)
 
   Вернуть данные, связанные с текущим socket
 
   **Форма вызова [`apr_socket_data_get`](../../docs/core_catalog/bindings/net.lm2#L680):**
 
   ```lm2
-  net\apr\socket_data_get(input_data input_key input_sock)
+  net.apr\socket_data_get(input_data input_key input_sock)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:217](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-217) · [unix/sockets.c:472](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-472) · [win32/sockets.c:449](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-449)
@@ -1040,14 +1040,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391)
+- [`net.socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391)
 
   Установите данные, связанные с текущим socket.
 
   **Форма вызова [`apr_socket_data_set`](../../docs/core_catalog/bindings/net.lm2#L391):**
 
   ```lm2
-  net\apr\socket_data_set(input_sock input_data input_key input_cleanup)
+  net.apr\socket_data_set(input_sock input_data input_key input_cleanup)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:237](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-237) · [unix/sockets.c:489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-489) · [win32/sockets.c:467](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-467)
@@ -1060,14 +1060,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328)
+- [`net.socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328)
 
   Запрос параметров socket для указанного socket
 
   **Форма вызова [`apr_socket_opt_get`](../../docs/core_catalog/bindings/net.lm2#L328):**
 
   ```lm2
-  net\apr\socket_opt_get(input_sock input_opt input_on)
+  net.apr\socket_opt_get(input_sock input_opt input_on)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-107) · [unix/sockopt.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-362) · [win32/sockopt.c:256](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-256)
@@ -1080,14 +1080,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308)
+- [`net.socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308)
 
   Настройка параметров socket для указанного socket
 
   **Форма вызова [`apr_socket_opt_set`](../../docs/core_catalog/bindings/net.lm2#L308):**
 
   ```lm2
-  net\apr\socket_opt_set(input_sock input_opt input_on)
+  net.apr\socket_opt_set(input_sock input_opt input_on)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-40) · [unix/sockopt.c:113](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-113) · [win32/sockopt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-99)
@@ -1100,14 +1100,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601)
+- [`net.socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601)
 
   Верните протокол socket.
 
   **Форма вызова [`apr_socket_protocol_get`](../../docs/core_catalog/bindings/net.lm2#L601):**
 
   ```lm2
-  net\apr\socket_protocol_get(input_sock input_protocol)
+  net.apr\socket_protocol_get(input_sock input_protocol)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-76) · [unix/sockets.c:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-110) · [win32/sockets.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-86)
@@ -1120,14 +1120,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429)
+- [`net.socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429)
 
   timeout запроса socket для указанного socket
 
   **Форма вызова [`apr_socket_timeout_get`](../../docs/core_catalog/bindings/net.lm2#L429):**
 
   ```lm2
-  net\apr\socket_timeout_get(input_sock input_t)
+  net.apr\socket_timeout_get(input_sock input_t)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:99](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-99) · [unix/sockopt.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-355) · [win32/sockopt.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-249)
@@ -1140,14 +1140,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343)
+- [`net.socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343)
 
   Настройка timeout socket для указанного socket
 
   **Форма вызова [`apr_socket_timeout_set`](../../docs/core_catalog/bindings/net.lm2#L343):**
 
   ```lm2
-  net\apr\socket_timeout_set(input_sock input_t)
+  net.apr\socket_timeout_set(input_sock input_t)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockopt.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockopt.c&lang=ru#line-32) · [unix/sockopt.c:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockopt.c&lang=ru#line-75) · [win32/sockopt.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockopt.c&lang=ru#line-53)
@@ -1160,14 +1160,14 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613)
+- [`net.socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613)
 
   Возвращает type socket.
 
   **Форма вызова [`apr_socket_type_get`](../../docs/core_catalog/bindings/net.lm2#L613):**
 
   ```lm2
-  net\apr\socket_type_get(input_sock input_type)
+  net.apr\socket_type_get(input_sock input_type)
   ```
 
   **Реализация C — варианты исходников:** [os2/sockets.c:211](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsockets.c&lang=ru#line-211) · [unix/sockets.c:466](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsockets.c&lang=ru#line-466) · [win32/sockets.c:443](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsockets.c&lang=ru#line-443)
@@ -1180,7 +1180,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978)
+- [`net.dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978)
 
   **Фрагмент исходного примера:**
 
@@ -1205,7 +1205,7 @@
   **Форма вызова [`dyad_addListener`](../../docs/core_catalog/bindings/net.lm2#L7978):**
 
   ```lm2
-  net\dyad\dyad_addListener(input_stream input_event input_callback input_udata)
+  net.dyad\dyad_addListener(input_stream input_event input_callback input_udata)
   ```
 
   **Реализация C:** [dyad.c:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-884)
@@ -1218,12 +1218,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856)
+- [`net.dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856)
 
   **Форма вызова [`dyad_atPanic`](../../docs/core_catalog/bindings/net.lm2#L7856):**
 
   ```lm2
-  net\dyad\dyad_atPanic(input_func)
+  net.dyad\dyad_atPanic(input_func)
   ```
 
   **Реализация C:** [dyad.c:859](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-859)
@@ -1236,7 +1236,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101)
+- [`net.dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101)
 
   **Фрагмент исходного примера:**
 
@@ -1261,7 +1261,7 @@
   **Форма вызова [`dyad_end`](../../docs/core_catalog/bindings/net.lm2#L8101):**
 
   ```lm2
-  net\dyad\dyad_end(input_stream)
+  net.dyad\dyad_end(input_stream)
   ```
 
   **Реализация C:** [dyad.c:941](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-941)
@@ -1274,12 +1274,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068)
+- [`net.dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068)
 
   **Форма вызова [`dyad_getBytesReceived`](../../docs/core_catalog/bindings/net.lm2#L8068):**
 
   ```lm2
-  net\dyad\dyad_getBytesReceived(input_stream)
+  net.dyad\dyad_getBytesReceived(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1149](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1149)
@@ -1292,12 +1292,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074)
+- [`net.dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074)
 
   **Форма вызова [`dyad_getBytesSent`](../../docs/core_catalog/bindings/net.lm2#L8074):**
 
   ```lm2
-  net\dyad\dyad_getBytesSent(input_stream)
+  net.dyad\dyad_getBytesSent(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1144)
@@ -1310,7 +1310,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080)
+- [`net.dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080)
 
   **Фрагмент исходного примера:**
 
@@ -1335,7 +1335,7 @@
   **Форма вызова [`dyad_getPort`](../../docs/core_catalog/bindings/net.lm2#L8080):**
 
   ```lm2
-  net\dyad\dyad_getPort(input_stream)
+  net.dyad\dyad_getPort(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1139](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1139)
@@ -1348,12 +1348,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058)
+- [`net.dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058)
 
   **Форма вызова [`dyad_getSocket`](../../docs/core_catalog/bindings/net.lm2#L8058):**
 
   ```lm2
-  net\dyad\dyad_getSocket(input_stream)
+  net.dyad\dyad_getSocket(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1154](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1154)
@@ -1366,12 +1366,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086)
+- [`net.dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086)
 
   **Форма вызова [`dyad_getState`](../../docs/core_catalog/bindings/net.lm2#L8086):**
 
   ```lm2
-  net\dyad\dyad_getState(input_stream)
+  net.dyad\dyad_getState(input_stream)
   ```
 
   **Реализация C:** [dyad.c:1129](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1129)
@@ -1384,7 +1384,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012)
+- [`net.dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012)
 
   **Фрагмент исходного примера:**
 
@@ -1407,7 +1407,7 @@
   **Форма вызова [`dyad_getStreamCount`](../../docs/core_catalog/bindings/net.lm2#L8012):**
 
   ```lm2
-  net\dyad\dyad_getStreamCount()
+  net.dyad\dyad_getStreamCount()
   ```
 
   **Реализация C:** [dyad.c:844](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-844)
@@ -1420,12 +1420,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004)
+- [`net.dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004)
 
   **Форма вызова [`dyad_getTime`](../../docs/core_catalog/bindings/net.lm2#L8004):**
 
   ```lm2
-  net\dyad\dyad_getTime()
+  net.dyad\dyad_getTime()
   ```
 
   <a id="worked-capi_afb91618be6565a4"></a>
@@ -1434,7 +1434,7 @@
   Измерим отклонение результата `dyad_getTime` от опорного значения `reference`.
 
   ```lm2
-  double: observed := net\dyad\dyad_getTime(), difference := observed - reference
+  double: observed := net.dyad\dyad_getTime(), difference := observed - reference
   ```
 
   Знак разности показывает направление отклонения. Например, для 2,5 и 2 получим 0,5.
@@ -1449,12 +1449,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996)
+- [`net.dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996)
 
   **Форма вызова [`dyad_getVersion`](../../docs/core_catalog/bindings/net.lm2#L7996):**
 
   ```lm2
-  net\dyad\dyad_getVersion()
+  net.dyad\dyad_getVersion()
   ```
 
   **Реализация C:** [dyad.c:826](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-826)
@@ -1467,7 +1467,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027)
+- [`net.dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027)
 
   **Фрагмент исходного примера:**
 
@@ -1492,7 +1492,7 @@
   **Форма вызова [`dyad_init`](../../docs/core_catalog/bindings/net.lm2#L8027):**
 
   ```lm2
-  net\dyad\dyad_init()
+  net.dyad\dyad_init()
   ```
 
   **Реализация C:** [dyad.c:798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-798)
@@ -1519,18 +1519,18 @@
       return: int
       run:
           destroyed :int 0
-          net\dyad\dyad_init()
-          net\dyad\dyad_setUpdateTimeout(0)
-          @net\dyad\dyad_Stream:
-              first := net\dyad\dyad_newStream()
-              second := net\dyad\dyad_newStream()
-          Standard\assert(first != 0 && second != 0 && net\dyad\dyad_getStreamCount() = 2)
-          net\dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
-          net\dyad\dyad_update()
-          Standard\assert(net\dyad\dyad_getStreamCount() = 0 && destroyed = 1)
-          net\dyad\dyad_shutdown()
+          net.dyad\dyad_init()
+          net.dyad\dyad_setUpdateTimeout(0)
+          @net.dyad\dyad_Stream:
+              first := net.dyad\dyad_newStream()
+              second := net.dyad\dyad_newStream()
+          Standard\assert(first != 0 && second != 0 && net.dyad\dyad_getStreamCount() = 2)
+          net.dyad\dyad_addListener(first DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_addListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_removeListener(second DyadNative\DYAD_EVENT_DESTROY() DyadNative\destroyCallback() @destroyed)
+          net.dyad\dyad_update()
+          Standard\assert(net.dyad\dyad_getStreamCount() = 0 && destroyed = 1)
+          net.dyad\dyad_shutdown()
           Standard\puts("Dyad: 2 streams released, 1 listener called")
           return: 0
   ```
@@ -1539,12 +1539,12 @@
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_dyad_listener_lifetime.lm3&lang=ru&ref=main#line-1)
 
-- [`net\dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950)
+- [`net.dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950)
 
   **Форма вызова [`dyad_setNoDelay`](../../docs/core_catalog/bindings/net.lm2#L7950):**
 
   ```lm2
-  net\dyad\dyad_setNoDelay(input_stream input_opt)
+  net.dyad\dyad_setNoDelay(input_stream input_opt)
   ```
 
   **Реализация C:** [dyad.c:1123](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1123)
@@ -1557,12 +1557,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841)
+- [`net.dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841)
 
   **Форма вызова [`dyad_setTickInterval`](../../docs/core_catalog/bindings/net.lm2#L7841):**
 
   ```lm2
-  net\dyad\dyad_setTickInterval(input_seconds)
+  net.dyad\dyad_setTickInterval(input_seconds)
   ```
 
   **Реализация C:** [dyad.c:849](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-849)
@@ -1575,12 +1575,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927)
+- [`net.dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927)
 
   **Форма вызова [`dyad_setTimeout`](../../docs/core_catalog/bindings/net.lm2#L7927):**
 
   ```lm2
-  net\dyad\dyad_setTimeout(input_stream input_seconds)
+  net.dyad\dyad_setTimeout(input_stream input_seconds)
   ```
 
   **Реализация C:** [dyad.c:1118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1118)
@@ -1593,12 +1593,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846)
+- [`net.dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846)
 
   **Форма вызова [`dyad_setUpdateTimeout`](../../docs/core_catalog/bindings/net.lm2#L7846):**
 
   ```lm2
-  net\dyad\dyad_setUpdateTimeout(input_seconds)
+  net.dyad\dyad_setUpdateTimeout(input_seconds)
   ```
 
   **Реализация C:** [dyad.c:854](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-854)
@@ -1611,7 +1611,7 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037)
+- [`net.dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037)
 
   **Фрагмент исходного примера:**
 
@@ -1633,7 +1633,7 @@
   **Форма вызова [`dyad_update`](../../docs/core_catalog/bindings/net.lm2#L8037):**
 
   ```lm2
-  net\dyad\dyad_update()
+  net.dyad\dyad_update()
   ```
 
   **Реализация C:** [dyad.c:677](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-677)
@@ -1646,12 +1646,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430)
+- [`net.enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430)
 
   **Форма вызова [`enet_socket_destroy`](../../docs/core_catalog/bindings/net.lm2#L8430):**
 
   ```lm2
-  net\enet\enet_socket_destroy(input_arg1)
+  net.enet\enet_socket_destroy(input_arg1)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:433](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-433) · [win32.c:316](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-316)
@@ -1664,12 +1664,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503)
+- [`net.enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503)
 
   **Форма вызова [`enet_socket_get_option`](../../docs/core_catalog/bindings/net.lm2#L8503):**
 
   ```lm2
-  net\enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_get_option(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:362](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-362) · [win32.c:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-246)
@@ -1682,12 +1682,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567)
+- [`net.enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567)
 
   **Форма вызова [`enet_socket_receive`](../../docs/core_catalog/bindings/net.lm2#L8567):**
 
   ```lm2
-  net\enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socket_receive(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:480](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-480) · [win32.c:360](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-360)
@@ -1700,12 +1700,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489)
+- [`net.enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489)
 
   **Форма вызова [`enet_socket_set_option`](../../docs/core_catalog/bindings/net.lm2#L8489):**
 
   ```lm2
-  net\enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_set_option(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-300) · [win32.c:195](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-195)
@@ -1718,12 +1718,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631)
+- [`net.enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631)
 
   **Форма вызова [`enet_socket_wait`](../../docs/core_catalog/bindings/net.lm2#L8631):**
 
   ```lm2
-  net\enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_socket_wait(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-536) · [win32.c:416](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-416)
@@ -1736,12 +1736,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582)
+- [`net.enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582)
 
   **Форма вызова [`enet_socketset_select`](../../docs/core_catalog/bindings/net.lm2#L8582):**
 
   ```lm2
-  net\enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socketset_select(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-525) · [win32.c:405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-405)
@@ -1754,7 +1754,7 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\fcntl`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8008d92d81012e1e)
+- [`net.fcntl`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_8008d92d81012e1e)
 
   Это помогает анализаторам кода/завершению кода, поскольку у него отсутствуют function COMPAT, как определено
 
@@ -1768,12 +1768,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819)
+- [`net.lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819)
 
   **Форма вызова [`lwip_fcntl`](../../docs/core_catalog/bindings/net.lm2#L18819):**
 
   ```lm2
-  net\lwip\lwip_fcntl(input_s input_cmd input_val)
+  net.lwip\lwip_fcntl(input_s input_cmd input_val)
   ```
 
   Источник: [sockets.h:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-626) · [LMX adapter: net.lm2:18812](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-18812)
@@ -1784,12 +1784,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470)
+- [`net.lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470)
 
   **Форма вызова [`lwip_getpeername`](../../docs/core_catalog/bindings/net.lm2#L19470):**
 
   ```lm2
-  net\lwip\lwip_getpeername(input_s input_name input_namelen)
+  net.lwip\lwip_getpeername(input_s input_name input_namelen)
   ```
 
   Источник: [sockets.h:598](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-598) · [LMX adapter: net.lm2:19461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19461)
@@ -1800,12 +1800,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477)
+- [`net.lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477)
 
   **Форма вызова [`lwip_getsockname`](../../docs/core_catalog/bindings/net.lm2#L19477):**
 
   ```lm2
-  net\lwip\lwip_getsockname(input_s input_name input_namelen)
+  net.lwip\lwip_getsockname(input_s input_name input_namelen)
   ```
 
   Источник: [sockets.h:599](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-599) · [LMX adapter: net.lm2:19461](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19461)
@@ -1816,12 +1816,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284)
+- [`net.lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284)
 
   **Форма вызова [`lwip_getsockopt`](../../docs/core_catalog/bindings/net.lm2#L19284):**
 
   ```lm2
-  net\lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
+  net.lwip\lwip_getsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Источник: [sockets.h:600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-600) · [LMX adapter: net.lm2:19273](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19273)
@@ -1832,12 +1832,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298)
+- [`net.lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298)
 
   **Форма вызова [`lwip_ioctl`](../../docs/core_catalog/bindings/net.lm2#L19298):**
 
   ```lm2
-  net\lwip\lwip_ioctl(input_s input_cmd input_argp)
+  net.lwip\lwip_ioctl(input_s input_cmd input_argp)
   ```
 
   Источник: [sockets.h:625](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-625) · [LMX adapter: net.lm2:19289](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19289)
@@ -1848,12 +1848,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053)
+- [`net.lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053)
 
   **Форма вызова [`lwip_poll`](../../docs/core_catalog/bindings/net.lm2#L22053):**
 
   ```lm2
-  net\lwip\lwip_poll(input_fds input_nfds input_timeout)
+  net.lwip\lwip_poll(input_fds input_nfds input_timeout)
   ```
 
   Источник: [sockets.h:623](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-623) · [LMX adapter: net.lm2:22044](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-22044)
@@ -1864,12 +1864,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427)
+- [`net.lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427)
 
   **Форма вызова [`lwip_select`](../../docs/core_catalog/bindings/net.lm2#L19427):**
 
   ```lm2
-  net\lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
+  net.lwip\lwip_select(input_maxfdp1 input_readset input_writeset input_exceptset input_timeout)
   ```
 
   Источник: [sockets.h:619](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-619) · [LMX adapter: net.lm2:19416](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19416)
@@ -1880,12 +1880,12 @@
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268)
+- [`net.lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268)
 
   **Форма вызова [`lwip_setsockopt`](../../docs/core_catalog/bindings/net.lm2#L19268):**
 
   ```lm2
-  net\lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
+  net.lwip\lwip_setsockopt(input_s input_level input_optname input_optval input_optlen)
   ```
 
   Источник: [sockets.h:601](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-601) · [LMX adapter: net.lm2:19257](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19257)
@@ -1896,12 +1896,12 @@
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725)
+- [`net.netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725)
 
   **Форма вызова [`netconn_err`](../../docs/core_catalog/bindings/net.lm2#L23725):**
 
   ```lm2
-  net\lwip\netconn_err(input_conn)
+  net.lwip\netconn_err(input_conn)
   ```
 
   Источник: [api.h:369](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-369) · [LMX adapter: net.lm2:23705](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23705)
@@ -1919,10 +1919,10 @@
 
 ```lm2
 NewStreamBytes:
-    stream :@net\dyad\dyad_Stream
+    stream :@net.dyad\dyad_Stream
     return: int
     run:
-        return: net\dyad\dyad_getBytesSent(stream)
+        return: net.dyad\dyad_getBytesSent(stream)
 ```
 
 Результат равен 0. Это начальное значение удобно сохранить для расчёта объёма последующей передачи.
@@ -1947,7 +1947,7 @@ NewStreamBytes:
 | `flags`, `apiflags`, `fmt`, `args`, `varargs`, `atreadeof` | Flags/apiflags задаёт режим передачи; fmt и аргументы задают форматируемый текст. Atreadeof получает признак конца приёма APR. |
 | `recv`, `recv_arg`, `name`, `thread`, `arg`, `stacksize`, `prio` | Raw recv регистрирует callback с recv_arg. Sys_thread_new создаёт thread(arg) с именем name, размером стека stacksize и приоритетом prio. |
 
-- [`net\socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589)
+- [`net.socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589)
 
   Определите, была ли часть приема socket закрыта узлом (таким образом, что последующий вызов apr_socket_read вернет APR_EOF), если buffer приема socket пуст. Эта function не блокирует ожидание ввода-вывода.
 
@@ -1956,7 +1956,7 @@ NewStreamBytes:
   **Форма вызова [`apr_socket_atreadeof`](../../docs/core_catalog/bindings/net.lm2#L589):**
 
   ```lm2
-  net\apr\socket_atreadeof(input_sock input_atreadeof)
+  net.apr\socket_atreadeof(input_sock input_atreadeof)
   ```
 
   **Реализация C:** [socket_util.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsocket_util.c&lang=ru#line-20)
@@ -1969,14 +1969,14 @@ NewStreamBytes:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`net\socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528)
+- [`net.socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528)
 
   Чтение данных из сети.
 
   **Форма вызова [`apr_socket_recv`](../../docs/core_catalog/bindings/net.lm2#L528):**
 
   ```lm2
-  net\apr\socket_recv(input_sock input_buf input_len)
+  net.apr\socket_recv(input_sock input_buf input_len)
   ```
 
   <details>
@@ -2001,14 +2001,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248)
+- [`net.socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248)
 
   Чтение данных из socket. В случае успеха адрес узла, от которого были отправлены данные, копируется в parameter `from`, а parameter len обновляется, чтобы указать количество byte, записанных в buf.
 
   **Форма вызова [`apr_socket_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L248):**
 
   ```lm2
-  net\apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
+  net.apr\socket_recvfrom(input_from input_sock input_flags input_buf input_len)
   ```
 
   **Реализация C — варианты исходников:** [beos/sendrecv.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=ru#line-170) · [sendrecv_udp.c:66](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=ru#line-66) · [unix/sendrecv.c:146](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-146) · [win32/sendrecv.c:171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-171)
@@ -2021,14 +2021,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_send`](../../docs/core_catalog/bindings/net.lm2#L374)
+- [`net.socket_send`](../../docs/core_catalog/bindings/net.lm2#L374)
 
   Отправка данных по сети.
 
   **Форма вызова [`apr_socket_send`](../../docs/core_catalog/bindings/net.lm2#L374):**
 
   ```lm2
-  net\apr\socket_send(input_sock input_buf input_len)
+  net.apr\socket_send(input_sock input_buf input_len)
   ```
 
   <details>
@@ -2054,14 +2054,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416)
+- [`net.socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416)
 
   Отправка файла из открытого file descriptor в socket вместе с необязательными заголовками и трейлерами. Эта function по умолчанию действует как блокирующая запись. Чтобы изменить это поведение, используйте apr_socket_timeout_set() или опцию socket APR_SO_NONBLOCK. Количество фактически отправленных byte хранится в parameter len. parameter offset передается по ссылке без причины; его значение никогда не будет изменено function apr_socket_sendfile().
 
   **Форма вызова [`apr_socket_sendfile`](../../docs/core_catalog/bindings/net.lm2#L416):**
 
   ```lm2
-  net\apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
+  net.apr\socket_sendfile(input_sock input_file input_hdtr input_offset input_len input_flags)
   ```
 
   <details>
@@ -2085,12 +2085,12 @@ NewStreamBytes:
 
   [По теме: Как path, file handle и filesystem связывают имя с хранилищем](../read.html?doc=html/reading/files-paths.ru.md&lang=ru)
 
-- [`net\socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480)
+- [`net.socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480)
 
   **Форма вызова [`apr_socket_sendto`](../../docs/core_catalog/bindings/net.lm2#L480):**
 
   ```lm2
-  net\apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
+  net.apr\socket_sendto(input_sock input_where input_flags input_buf input_len)
   ```
 
   **Реализация C — варианты исходников:** [beos/sendrecv.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fbeos%2Fsendrecv.c&lang=ru#line-135) · [sendrecv_udp.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fos2%2Fsendrecv_udp.c&lang=ru#line-26) · [unix/sendrecv.c:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Funix%2Fsendrecv.c&lang=ru#line-112) · [win32/sendrecv.c:151](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fapr%2Fnetwork_io%2Fwin32%2Fsendrecv.c&lang=ru#line-151)
@@ -2103,14 +2103,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559)
+- [`net.socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559)
 
   Отправка нескольких buffer по сети.
 
   **Форма вызова [`apr_socket_sendv`](../../docs/core_catalog/bindings/net.lm2#L559):**
 
   ```lm2
-  net\apr\socket_sendv(input_sock input_vec input_nvec input_len)
+  net.apr\socket_sendv(input_sock input_vec input_nvec input_len)
   ```
 
   <details>
@@ -2135,12 +2135,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901)
+- [`net.dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901)
 
   **Форма вызова [`dyad_vwritef`](../../docs/core_catalog/bindings/net.lm2#L7901):**
 
   ```lm2
-  net\dyad\dyad_vwritef(input_stream input_fmt input_args)
+  net.dyad\dyad_vwritef(input_stream input_fmt input_args)
   ```
 
   **Реализация C:** [dyad.c:1048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1048)
@@ -2153,7 +2153,7 @@ NewStreamBytes:
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915)
+- [`net.dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915)
 
   **Фрагмент исходного примера:**
 
@@ -2178,7 +2178,7 @@ NewStreamBytes:
   **Форма вызова [`dyad_write`](../../docs/core_catalog/bindings/net.lm2#L7915):**
 
   ```lm2
-  net\dyad\dyad_write(input_stream input_data input_size)
+  net.dyad\dyad_write(input_stream input_data input_size)
   ```
 
   **Реализация C:** [dyad.c:1039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fdyad%2Fsrc%2Fdyad.c&lang=ru#line-1039)
@@ -2191,7 +2191,7 @@ NewStreamBytes:
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\dyad_writef`](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52)
+- [`net.dyad_writef`](../../docs/core_catalog/bindings/help/systems_dyad.md#method-capi_0e33c3e6a20bce52)
 
   **Форма вызова `dyad_writef`:** Для вариативных argument требуется типизированная специализация с конечным числом argument.
 
@@ -2225,12 +2225,12 @@ NewStreamBytes:
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617)
+- [`net.enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617)
 
   **Форма вызова [`enet_socket_send`](../../docs/core_catalog/bindings/net.lm2#L8617):**
 
   ```lm2
-  net\enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
+  net.enet\enet_socket_send(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C — варианты исходников:** [unix.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=ru#line-440) · [win32.c:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=ru#line-323)
@@ -2243,12 +2243,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313)
+- [`net.lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313)
 
   **Форма вызова [`lwip_read`](../../docs/core_catalog/bindings/net.lm2#L19313):**
 
   ```lm2
-  net\lwip\lwip_read(input_s input_mem input_len)
+  net.lwip\lwip_read(input_s input_mem input_len)
   ```
 
   Источник: [sockets.h:606](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-606) · [LMX adapter: net.lm2:19303](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19303)
@@ -2259,12 +2259,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367)
+- [`net.lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367)
 
   **Форма вызова [`lwip_readv`](../../docs/core_catalog/bindings/net.lm2#L19367):**
 
   ```lm2
-  net\lwip\lwip_readv(input_s input_iov input_iovcnt)
+  net.lwip\lwip_readv(input_s input_iov input_iovcnt)
   ```
 
   Источник: [sockets.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-607) · [LMX adapter: net.lm2:19358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19358)
@@ -2275,12 +2275,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331)
+- [`net.lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331)
 
   **Форма вызова [`lwip_recv`](../../docs/core_catalog/bindings/net.lm2#L19331):**
 
   ```lm2
-  net\lwip\lwip_recv(input_s input_mem input_len input_flags)
+  net.lwip\lwip_recv(input_s input_mem input_len input_flags)
   ```
 
   Источник: [sockets.h:605](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-605) · [LMX adapter: net.lm2:19318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19318)
@@ -2291,12 +2291,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353)
+- [`net.lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353)
 
   **Форма вызова [`lwip_recvfrom`](../../docs/core_catalog/bindings/net.lm2#L19353):**
 
   ```lm2
-  net\lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
+  net.lwip\lwip_recvfrom(input_s input_mem input_len input_flags input_from input_fromlen)
   ```
 
   Источник: [sockets.h:608](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-608) · [LMX adapter: net.lm2:19336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19336)
@@ -2307,12 +2307,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443)
+- [`net.lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443)
 
   **Форма вызова [`lwip_recvmsg`](../../docs/core_catalog/bindings/net.lm2#L19443):**
 
   ```lm2
-  net\lwip\lwip_recvmsg(input_s input_message input_flags)
+  net.lwip\lwip_recvmsg(input_s input_message input_flags)
   ```
 
   Источник: [sockets.h:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-610) · [LMX adapter: net.lm2:19432](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19432)
@@ -2323,12 +2323,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231)
+- [`net.lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231)
 
   **Форма вызова [`lwip_send`](../../docs/core_catalog/bindings/net.lm2#L19231):**
 
   ```lm2
-  net\lwip\lwip_send(input_s input_dataptr input_size input_flags)
+  net.lwip\lwip_send(input_s input_dataptr input_size input_flags)
   ```
 
   Источник: [sockets.h:611](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-611) · [LMX adapter: net.lm2:19219](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19219)
@@ -2339,12 +2339,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390)
+- [`net.lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390)
 
   **Форма вызова [`lwip_sendmsg`](../../docs/core_catalog/bindings/net.lm2#L19390):**
 
   ```lm2
-  net\lwip\lwip_sendmsg(input_s input_message input_flags)
+  net.lwip\lwip_sendmsg(input_s input_message input_flags)
   ```
 
   Источник: [sockets.h:612](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-612) · [LMX adapter: net.lm2:19379](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19379)
@@ -2355,12 +2355,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252)
+- [`net.lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252)
 
   **Форма вызова [`lwip_sendto`](../../docs/core_catalog/bindings/net.lm2#L19252):**
 
   ```lm2
-  net\lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
+  net.lwip\lwip_sendto(input_s input_dataptr input_size input_flags input_to input_tolen)
   ```
 
   Источник: [sockets.h:613](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-613) · [LMX adapter: net.lm2:19236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19236)
@@ -2371,14 +2371,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203)
+- [`net.lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: уничтожить локальный semaphore thread
 
   **Форма вызова [`lwip_socket_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23203):**
 
   ```lm2
-  net\lwip\lwip_socket_thread_cleanup()
+  net.lwip\lwip_socket_thread_cleanup()
   ```
 
   Источник: [sockets.h:549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-549) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
@@ -2389,14 +2389,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209)
+- [`net.lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209)
 
   LWIP_NETCONN_SEM_PER_THREAD==1: Инициализация локального semaphore thread
 
   **Форма вызова [`lwip_socket_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23209):**
 
   ```lm2
-  net\lwip\lwip_socket_thread_init()
+  net.lwip\lwip_socket_thread_init()
   ```
 
   Источник: [sockets.h:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-548) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
@@ -2407,12 +2407,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214)
+- [`net.lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214)
 
   **Форма вызова [`lwip_write`](../../docs/core_catalog/bindings/net.lm2#L19214):**
 
   ```lm2
-  net\lwip\lwip_write(input_s input_dataptr input_size)
+  net.lwip\lwip_write(input_s input_dataptr input_size)
   ```
 
   Источник: [sockets.h:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-616) · [LMX adapter: net.lm2:19205](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19205)
@@ -2423,12 +2423,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374)
+- [`net.lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374)
 
   **Форма вызова [`lwip_writev`](../../docs/core_catalog/bindings/net.lm2#L19374):**
 
   ```lm2
-  net\lwip\lwip_writev(input_s input_iov input_iovcnt)
+  net.lwip\lwip_writev(input_s input_iov input_iovcnt)
   ```
 
   Источник: [sockets.h:617](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsockets.h&lang=ru#line-617) · [LMX adapter: net.lm2:19358](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-19358)
@@ -2439,12 +2439,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426)
+- [`net.netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426)
 
   **Форма вызова [`netconn_recv`](../../docs/core_catalog/bindings/net.lm2#L20426):**
 
   ```lm2
-  net\lwip\netconn_recv(input_conn input_new_buf)
+  net.lwip\netconn_recv(input_conn input_new_buf)
   ```
 
   Источник: [api.h:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-334) · [LMX adapter: net.lm2:20419](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20419)
@@ -2455,12 +2455,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498)
+- [`net.netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498)
 
   **Форма вызова [`netconn_send`](../../docs/core_catalog/bindings/net.lm2#L20498):**
 
   ```lm2
-  net\lwip\netconn_send(input_conn input_buf)
+  net.lwip\netconn_send(input_conn input_buf)
   ```
 
   Источник: [api.h:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-342) · [LMX adapter: net.lm2:20491](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20491)
@@ -2471,12 +2471,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514)
+- [`net.netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514)
 
   **Форма вызова [`netconn_sendto`](../../docs/core_catalog/bindings/net.lm2#L20514):**
 
   ```lm2
-  net\lwip\netconn_sendto(input_conn input_buf input_addr input_port)
+  net.lwip\netconn_sendto(input_conn input_buf input_addr input_port)
   ```
 
   Источник: [api.h:340](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-340) · [LMX adapter: net.lm2:20503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20503)
@@ -2487,12 +2487,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243)
+- [`net.netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243)
 
   **Форма вызова [`netconn_thread_cleanup`](../../docs/core_catalog/bindings/net.lm2#L23243):**
 
   ```lm2
-  net\lwip\netconn_thread_cleanup()
+  net.lwip\netconn_thread_cleanup()
   ```
 
   Источник: [api.h:422](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-422) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
@@ -2503,12 +2503,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248)
+- [`net.netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248)
 
   **Форма вызова [`netconn_thread_init`](../../docs/core_catalog/bindings/net.lm2#L23248):**
 
   ```lm2
-  net\lwip\netconn_thread_init()
+  net.lwip\netconn_thread_init()
   ```
 
   Источник: [api.h:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-421) · [LMX adapter: net.lm2:23115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-23115)
@@ -2519,12 +2519,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345)
+- [`net.netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345)
 
   **Форма вызова [`netconn_write_partly`](../../docs/core_catalog/bindings/net.lm2#L20345):**
 
   ```lm2
-  net\lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
+  net.lwip\netconn_write_partly(input_conn input_dataptr input_size input_apiflags input_bytes_written)
   ```
 
   Источник: [api.h:343](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-343) · [LMX adapter: net.lm2:20331](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20331)
@@ -2535,12 +2535,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533)
+- [`net.netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533)
 
   **Форма вызова [`netconn_write_vectors_partly`](../../docs/core_catalog/bindings/net.lm2#L20533):**
 
   ```lm2
-  net\lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
+  net.lwip\netconn_write_vectors_partly(input_conn input_vectors input_vectorcnt input_apiflags input_bytes_written)
   ```
 
   Источник: [api.h:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fapi.h&lang=ru#line-345) · [LMX adapter: net.lm2:20519](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=ru#line-20519)
@@ -2551,12 +2551,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066)
+- [`net.raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066)
 
   **Форма вызова [`raw_recv`](../../docs/core_catalog/bindings/net.lm2#L22066):**
 
   ```lm2
-  net\lwip\raw_recv(input_pcb input_recv input_recv_arg)
+  net.lwip\raw_recv(input_pcb input_recv input_recv_arg)
   ```
 
   **Реализация C:** [raw.c:334](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-334)
@@ -2569,12 +2569,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110)
+- [`net.raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110)
 
   **Форма вызова [`raw_send`](../../docs/core_catalog/bindings/net.lm2#L22110):**
 
   ```lm2
-  net\lwip\raw_send(input_pcb input_p)
+  net.lwip\raw_send(input_pcb input_p)
   ```
 
   **Реализация C:** [raw.c:547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-547)
@@ -2587,12 +2587,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124)
+- [`net.raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124)
 
   **Форма вызова [`raw_sendto`](../../docs/core_catalog/bindings/net.lm2#L22124):**
 
   ```lm2
-  net\lwip\raw_sendto(input_pcb input_p input_ipaddr)
+  net.lwip\raw_sendto(input_pcb input_p input_ipaddr)
   ```
 
   **Реализация C:** [raw.c:354](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-354)
@@ -2605,12 +2605,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142)
+- [`net.raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142)
 
   **Форма вызова [`raw_sendto_if_src`](../../docs/core_catalog/bindings/net.lm2#L22142):**
 
   ```lm2
-  net\lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
+  net.lwip\raw_sendto_if_src(input_pcb input_p input_dst_ip input_netif input_src_ip)
   ```
 
   **Реализация C:** [raw.c:421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fraw.c&lang=ru#line-421)
@@ -2623,7 +2623,7 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763)
+- [`net.sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763)
 
   Чтение с последовательного устройства.
 
@@ -2632,7 +2632,7 @@ NewStreamBytes:
   **Форма вызова [`sio_read`](../../docs/core_catalog/bindings/net.lm2#L22763):**
 
   ```lm2
-  net\lwip\sio_read(input_fd input_data input_len)
+  net.lwip\sio_read(input_fd input_data input_len)
   ```
 
   <details>
@@ -2652,14 +2652,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304)
+- [`net.sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304)
 
   Прерывает блокирующий вызов sio_read().
 
   **Форма вызова [`sio_read_abort`](../../docs/core_catalog/bindings/net.lm2#L24304):**
 
   ```lm2
-  net\lwip\sio_read_abort(input_fd)
+  net.lwip\sio_read_abort(input_fd)
   ```
 
   **Реализация C — варианты исходников:** [netif/sio.c:320](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fnetif%2Fsio.c&lang=ru#line-320) · [win32/sio.c:298](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-298)
@@ -2672,14 +2672,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295)
+- [`net.sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295)
 
   Получает один символ от последовательного устройства.
 
   **Форма вызова [`sio_recv`](../../docs/core_catalog/bindings/net.lm2#L24295):**
 
   ```lm2
-  net\lwip\sio_recv(input_fd)
+  net.lwip\sio_recv(input_fd)
   ```
 
   <a id="worked-capi_979622454bff387d"></a>
@@ -2689,10 +2689,10 @@ NewStreamBytes:
 
   ```lm2
   ReadSioRecv:
-      fd :net\lwip\sio_fd_t
-      return: net\lwip\u8_t
+      fd :net.lwip\sio_fd_t
+      return: net.lwip\u8_t
       run:
-          return: net\lwip\sio_recv(fd)
+          return: net.lwip\sio_recv(fd)
   ```
 
   При вызове `run` получим значение типа `u8_t`. Его можно передать следующему методу с таким же типом входа.
@@ -2714,14 +2714,14 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004)
+- [`net.sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004)
 
   Отправляет один символ на последовательное устройство.
 
   **Форма вызова [`sio_send`](../../docs/core_catalog/bindings/net.lm2#L23004):**
 
   ```lm2
-  net\lwip\sio_send(input_c input_fd)
+  net.lwip\sio_send(input_c input_fd)
   ```
 
   <details>
@@ -2741,7 +2741,7 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773)
+- [`net.sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773)
 
   Пытается прочитать с последовательного устройства. То же, что sio_read, но возвращает немедленно, если данные недоступны, и никогда не блокируется.
 
@@ -2750,7 +2750,7 @@ NewStreamBytes:
   **Форма вызова [`sio_tryread`](../../docs/core_catalog/bindings/net.lm2#L22773):**
 
   ```lm2
-  net\lwip\sio_tryread(input_fd input_data input_len)
+  net.lwip\sio_tryread(input_fd input_data input_len)
   ```
 
   **Реализация C:** [sio.c:259](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsio.c&lang=ru#line-259)
@@ -2763,7 +2763,7 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747)
+- [`net.sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747)
 
   Записывает на последовательное устройство.
 
@@ -2772,7 +2772,7 @@ NewStreamBytes:
   **Форма вызова [`sio_write`](../../docs/core_catalog/bindings/net.lm2#L22747):**
 
   ```lm2
-  net\lwip\sio_write(input_fd input_data input_len)
+  net.lwip\sio_write(input_fd input_data input_len)
   ```
 
   <details>
@@ -2792,12 +2792,12 @@ NewStreamBytes:
 
   [По теме: Как sockets, TCP streams и UDP datagrams передают данные](../read.html?doc=html/reading/sockets.ru.md&lang=ru)
 
-- [`net\sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930)
+- [`net.sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930)
 
   **Форма вызова [`sys_thread_new`](../../docs/core_catalog/bindings/net.lm2#L18930):**
 
   ```lm2
-  net\lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
+  net.lwip\sys_thread_new(input_name input_thread input_arg input_stacksize input_prio)
   ```
 
   **Реализация C — варианты исходников:** [freertos/sys_arch.c:462](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=ru#line-462) · [port/sys_arch.c:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=ru#line-191) · [win32/sys_arch.c:448](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=ru#line-448)

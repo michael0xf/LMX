@@ -33,8 +33,8 @@ C99Help_systems_miniz:
     ---
     Fixture:
         entry :[]char "capi_21c948acc80dbbdd"
-        adapter :[]char "archive\\mz_crc32"
-        call :[]char "archive\\mz_crc32"
+        adapter :[]char "archive.mz_crc32"
+        call :[]char "archive.mz_crc32"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "crc"
@@ -50,12 +50,12 @@ C99Help_systems_miniz:
     ---
     Examples:
         usage:
-            crc :archive\miniz\mz_ulong
+            crc :archive.miniz\mz_ulong
             const: ptr :@uchar
             buf_len :size_t
-            return: archive\miniz\mz_ulong
+            return: archive.miniz\mz_ulong
             run:
-                return: archive\mz_crc32(crc ptr buf_len)
+                return: archive.mz_crc32(crc ptr buf_len)
     ---
     Tests:
         file :[]char "systems_miniz.help.lm2"
@@ -65,15 +65,15 @@ C99Help_systems_miniz:
         result :[]char "1 means that the concrete assertions passed; 0 means mismatch. Unexpected exceptions propagate."
         oracle :[]char "Calculate the finalized CRC-32 of ASCII 123456789."
         behavior:
-            crc :archive\miniz\mz_ulong
+            crc :archive.miniz\mz_ulong
             const: ptr :@uchar
             buf_len :size_t
             return: int
             check:
-                input00_00 :archive\miniz\mz_ulong crc
+                input00_00 :archive.miniz\mz_ulong crc
                 const: input00_01 :@uchar ptr
                 input00_02 :size_t buf_len
-                actual00 :archive\miniz\mz_ulong C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
+                actual00 :archive.miniz\mz_ulong C99Help_systems_miniz\Examples\usage\run(input00_00 input00_01 input00_02)
                 if: actual00 != (3421780262)
                     return: 0
                 return: 1

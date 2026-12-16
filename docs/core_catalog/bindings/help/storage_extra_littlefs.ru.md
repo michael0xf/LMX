@@ -14,7 +14,7 @@ CrcState:
     run:
         initial :uint32_t 0xFFFFFFFF
         count :size_t 9
-        return: fs\littlefs\lfs_crc(initial bytes count)
+        return: fs.littlefs\lfs_crc(initial bytes count)
 ```
 
 Состояние расчёта равно 873187033. Функция оставляет его без завершающей инверсии, поэтому можно продолжить вычисление на следующей порции.
@@ -60,10 +60,10 @@ static inline uint32_t lfs_aligndown ( uint32_t a , uint32_t alignment )
 **Форма вызова [`lfs_aligndown`](../fs.lm2#L3004):**
 
 ```lm2
-fs\littlefs\lfs_aligndown(input_a input_alignment)
+fs.littlefs\lfs_aligndown(input_a input_alignment)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [Адаптер LMX: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
+**Реализация в заголовке:** [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
 Источник: [lfs_util.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-134) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997) · [lfs_util.h:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-135) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997) · [lfs_util.h:134](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-134) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
@@ -91,10 +91,10 @@ static inline uint32_t lfs_alignup ( uint32_t a , uint32_t alignment )
 **Форма вызова [`lfs_alignup`](../fs.lm2#L3010):**
 
 ```lm2
-fs\littlefs\lfs_alignup(input_a input_alignment)
+fs.littlefs\lfs_alignup(input_a input_alignment)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [Адаптер LMX: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
+**Реализация в заголовке:** [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
 Источник: [lfs_util.h:139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-139) · [LMX adapter: fs.lm2:2997](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2997)
 
@@ -125,12 +125,12 @@ uint32_t lfs_crc ( uint32_t crc , const void * buffer , size_t size )
 **Форма вызова [`lfs_crc`](../fs.lm2#L2894):**
 
 ```lm2
-fs\littlefs\lfs_crc(input_crc input_buffer input_size)
+fs.littlefs\lfs_crc(input_crc input_buffer input_size)
 ```
 
 **Реализация C:** [lfs_util.c:17](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-17)
 
-**Реализация в заголовке:** [lfs_util.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-234) · [Адаптер LMX: fs.lm2:2884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884)
+**Реализация в заголовке:** [lfs_util.h:234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-234) · [LMX adapter: fs.lm2:2884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884)
 
 Источник: [lfs_util.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-16) · [lfs_util.h:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-238) · [LMX adapter: fs.lm2:2884](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2884) · [lfs_util.c:16](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.c&lang=ru#line-16)
 
@@ -159,10 +159,10 @@ static inline uint32_t lfs_ctz ( uint32_t a )
 **Форма вызова [`lfs_ctz`](../fs.lm2#L2959):**
 
 ```lm2
-fs\littlefs\lfs_ctz(input_a)
+fs.littlefs\lfs_ctz(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-159) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:161](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-161) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-159) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -192,7 +192,7 @@ int lfs_dir_close ( lfs_t * lfs , lfs_dir_t * dir )
 **Форма вызова [`lfs_dir_close`](../fs.lm2#L2653):**
 
 ```lm2
-fs\littlefs\lfs_dir_close(input_lfs input_dir)
+fs.littlefs\lfs_dir_close(input_lfs input_dir)
 ```
 
 <details>
@@ -234,7 +234,7 @@ int lfs_dir_open ( lfs_t * lfs , lfs_dir_t * dir , const char * path )
 **Форма вызова [`lfs_dir_open`](../fs.lm2#L2687):**
 
 ```lm2
-fs\littlefs\lfs_dir_open(input_lfs input_dir input_path)
+fs.littlefs\lfs_dir_open(input_lfs input_dir input_path)
 ```
 
 <details>
@@ -276,7 +276,7 @@ int lfs_dir_read ( lfs_t * lfs , lfs_dir_t * dir , struct lfs_info * info )
 **Форма вызова [`lfs_dir_read`](../fs.lm2#L2717):**
 
 ```lm2
-fs\littlefs\lfs_dir_read(input_lfs input_dir input_info)
+fs.littlefs\lfs_dir_read(input_lfs input_dir input_info)
 ```
 
 <details>
@@ -317,7 +317,7 @@ int lfs_dir_rewind ( lfs_t * lfs , lfs_dir_t * dir )
 **Форма вызова [`lfs_dir_rewind`](../fs.lm2#L2660):**
 
 ```lm2
-fs\littlefs\lfs_dir_rewind(input_lfs input_dir)
+fs.littlefs\lfs_dir_rewind(input_lfs input_dir)
 ```
 
 <details>
@@ -358,7 +358,7 @@ int lfs_dir_seek ( lfs_t * lfs , lfs_dir_t * dir , lfs_off_t off )
 **Форма вызова [`lfs_dir_seek`](../fs.lm2#L2702):**
 
 ```lm2
-fs\littlefs\lfs_dir_seek(input_lfs input_dir input_off)
+fs.littlefs\lfs_dir_seek(input_lfs input_dir input_off)
 ```
 
 <details>
@@ -400,7 +400,7 @@ lfs_soff_t lfs_dir_tell ( lfs_t * lfs , lfs_dir_t * dir )
 **Форма вызова [`lfs_dir_tell`](../fs.lm2#L2672):**
 
 ```lm2
-fs\littlefs\lfs_dir_tell(input_lfs input_dir)
+fs.littlefs\lfs_dir_tell(input_lfs input_dir)
 ```
 
 <details>
@@ -442,7 +442,7 @@ int lfs_file_close ( lfs_t * lfs , lfs_file_t * file )
 **Форма вызова [`lfs_file_close`](../fs.lm2#L2730):**
 
 ```lm2
-fs\littlefs\lfs_file_close(input_lfs input_file)
+fs.littlefs\lfs_file_close(input_lfs input_file)
 ```
 
 <details>
@@ -486,7 +486,7 @@ int lfs_file_open ( lfs_t * lfs , lfs_file_t * file , const char * path , int fl
 **Форма вызова [`lfs_file_open`](../fs.lm2#L2780):**
 
 ```lm2
-fs\littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
+fs.littlefs\lfs_file_open(input_lfs input_file input_path input_flags)
 ```
 
 <details>
@@ -531,7 +531,7 @@ int lfs_file_opencfg ( lfs_t * lfs , lfs_file_t * file , const char * path , int
 **Форма вызова [`lfs_file_opencfg`](../fs.lm2#L2800):**
 
 ```lm2
-fs\littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
+fs.littlefs\lfs_file_opencfg(input_lfs input_file input_path input_flags input_config)
 ```
 
 <details>
@@ -577,7 +577,7 @@ lfs_ssize_t lfs_file_read ( lfs_t * lfs , lfs_file_t * file , void * buffer , lf
 **Форма вызова [`lfs_file_read`](../fs.lm2#L2866):**
 
 ```lm2
-fs\littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
+fs.littlefs\lfs_file_read(input_lfs input_file input_buffer input_size)
 ```
 
 <details>
@@ -618,7 +618,7 @@ int lfs_file_rewind ( lfs_t * lfs , lfs_file_t * file )
 **Форма вызова [`lfs_file_rewind`](../fs.lm2#L2737):**
 
 ```lm2
-fs\littlefs\lfs_file_rewind(input_lfs input_file)
+fs.littlefs\lfs_file_rewind(input_lfs input_file)
 ```
 
 <details>
@@ -661,7 +661,7 @@ lfs_soff_t lfs_file_seek ( lfs_t * lfs , lfs_file_t * file , lfs_soff_t off , in
 **Форма вызова [`lfs_file_seek`](../fs.lm2#L2849):**
 
 ```lm2
-fs\littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
+fs.littlefs\lfs_file_seek(input_lfs input_file input_off input_whence)
 ```
 
 <details>
@@ -702,7 +702,7 @@ lfs_soff_t lfs_file_size ( lfs_t * lfs , lfs_file_t * file )
 **Форма вызова [`lfs_file_size`](../fs.lm2#L2756):**
 
 ```lm2
-fs\littlefs\lfs_file_size(input_lfs input_file)
+fs.littlefs\lfs_file_size(input_lfs input_file)
 ```
 
 <details>
@@ -743,7 +743,7 @@ int lfs_file_sync ( lfs_t * lfs , lfs_file_t * file )
 **Форма вызова [`lfs_file_sync`](../fs.lm2#L2744):**
 
 ```lm2
-fs\littlefs\lfs_file_sync(input_lfs input_file)
+fs.littlefs\lfs_file_sync(input_lfs input_file)
 ```
 
 <details>
@@ -784,7 +784,7 @@ lfs_soff_t lfs_file_tell ( lfs_t * lfs , lfs_file_t * file )
 **Форма вызова [`lfs_file_tell`](../fs.lm2#L2763):**
 
 ```lm2
-fs\littlefs\lfs_file_tell(input_lfs input_file)
+fs.littlefs\lfs_file_tell(input_lfs input_file)
 ```
 
 <details>
@@ -826,7 +826,7 @@ int lfs_file_truncate ( lfs_t * lfs , lfs_file_t * file , lfs_off_t size )
 **Форма вызова [`lfs_file_truncate`](../fs.lm2#L2832):**
 
 ```lm2
-fs\littlefs\lfs_file_truncate(input_lfs input_file input_size)
+fs.littlefs\lfs_file_truncate(input_lfs input_file input_size)
 ```
 
 <details>
@@ -868,7 +868,7 @@ lfs_ssize_t lfs_file_write ( lfs_t * lfs , lfs_file_t * file , const void * buff
 **Форма вызова [`lfs_file_write`](../fs.lm2#L2817):**
 
 ```lm2
-fs\littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
+fs.littlefs\lfs_file_write(input_lfs input_file input_buffer input_size)
 ```
 
 <details>
@@ -899,20 +899,20 @@ include: "../bindings/extensions/storage_extra_littlefs.lm2"
 LittlefsRemount:
     return: int
     run:
-        filesystem :fs\littlefs\lfs_t
-        file :fs\littlefs\lfs_file_t
+        filesystem :fs.littlefs\lfs_t
+        file :fs.littlefs\lfs_file_t
         output :[7]char
         Standard\memset(@output[0], 0, 7)
         LittlefsNative\resetMemoryDevice()
-        Standard\assert(fs\lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
-        Standard\assert(fs\lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
-        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
-        Standard\assert(fs\lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
-        Standard\assert(fs\lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
-        Standard\assert(fs\lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
-        Standard\assert(fs\lfs_file_close(@filesystem, @file) = 0 && fs\lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs.lfs_format(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_CREAT() | LittlefsNative\LFS_O_WRONLY()) = 0)
+        Standard\assert(fs.lfs_file_write(@filesystem, @file, "abc123", 6) = 6)
+        Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
+        Standard\assert(fs.lfs_mount(@filesystem, LittlefsNative\memoryDeviceConfig()) = 0)
+        Standard\assert(fs.lfs_file_open(@filesystem, @file, "sample", LittlefsNative\LFS_O_RDONLY()) = 0)
+        Standard\assert(fs.lfs_file_read(@filesystem, @file, @output[0], 6) = 6 && Standard\strcmp(@output[0], "abc123") = 0)
+        Standard\assert(fs.lfs_file_close(@filesystem, @file) = 0 && fs.lfs_unmount(@filesystem) = 0)
         Standard\puts("littlefs after remount: abc123")
         return: 0
 ```
@@ -945,7 +945,7 @@ int lfs_format ( lfs_t * lfs , const struct lfs_config * config )
 **Форма вызова [`lfs_format`](../fs.lm2#L2632):**
 
 ```lm2
-fs\littlefs\lfs_format(input_lfs input_config)
+fs.littlefs\lfs_format(input_lfs input_config)
 ```
 
 <details>
@@ -986,10 +986,10 @@ static inline void lfs_free ( void * p )
 **Форма вызова [`lfs_free`](../fs.lm2#L2904):**
 
 ```lm2
-fs\littlefs\lfs_free(input_p)
+fs.littlefs\lfs_free(input_p)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [Адаптер LMX: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
+**Реализация в заголовке:** [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [LMX adapter: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
 
 Источник: [lfs_util.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-256) · [LMX adapter: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899) · [lfs_util.h:257](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-257) · [LMX adapter: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899) · [lfs_util.h:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-256) · [LMX adapter: fs.lm2:2899](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2899)
 
@@ -1018,10 +1018,10 @@ static inline uint32_t lfs_frombe32 ( uint32_t a )
 **Форма вызова [`lfs_frombe32`](../fs.lm2#L2965):**
 
 ```lm2
-fs\littlefs\lfs_frombe32(input_a)
+fs.littlefs\lfs_frombe32(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-209) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-210) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-209) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -1050,10 +1050,10 @@ static inline uint32_t lfs_fromle32 ( uint32_t a )
 **Форма вызова [`lfs_fromle32`](../fs.lm2#L2971):**
 
 ```lm2
-fs\littlefs\lfs_fromle32(input_a)
+fs.littlefs\lfs_fromle32(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-186) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-187) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-186) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -1082,7 +1082,7 @@ int lfs_fs_gc ( lfs_t * lfs )
 **Форма вызова [`lfs_fs_gc`](../fs.lm2#L2915):**
 
 ```lm2
-fs\littlefs\lfs_fs_gc(input_lfs)
+fs.littlefs\lfs_fs_gc(input_lfs)
 ```
 
 <details>
@@ -1130,7 +1130,7 @@ int lfs_fs_grow ( lfs_t * lfs , lfs_size_t block_count )
 **Форма вызова [`lfs_fs_grow`](../fs.lm2#L2605):**
 
 ```lm2
-fs\littlefs\lfs_fs_grow(input_lfs input_block_count)
+fs.littlefs\lfs_fs_grow(input_lfs input_block_count)
 ```
 
 <details>
@@ -1172,7 +1172,7 @@ int lfs_fs_mkconsistent ( lfs_t * lfs )
 **Форма вызова [`lfs_fs_mkconsistent`](../fs.lm2#L2921):**
 
 ```lm2
-fs\littlefs\lfs_fs_mkconsistent(input_lfs)
+fs.littlefs\lfs_fs_mkconsistent(input_lfs)
 ```
 
 <details>
@@ -1213,7 +1213,7 @@ lfs_ssize_t lfs_fs_size ( lfs_t * lfs )
 **Форма вызова [`lfs_fs_size`](../fs.lm2#L2937):**
 
 ```lm2
-fs\littlefs\lfs_fs_size(input_lfs)
+fs.littlefs\lfs_fs_size(input_lfs)
 ```
 
 <a id="worked-capi_2b2c64b0a60be730"></a>
@@ -1223,10 +1223,10 @@ fs\littlefs\lfs_fs_size(input_lfs)
 
 ```lm2
 ReadLfsFsSize:
-    lfs :@fs\littlefs\lfs_t
-    return: fs\littlefs\lfs_ssize_t
+    lfs :@fs.littlefs\lfs_t
+    return: fs.littlefs\lfs_ssize_t
     run:
-        return: fs\littlefs\lfs_fs_size(lfs)
+        return: fs.littlefs\lfs_fs_size(lfs)
 ```
 
 При вызове `run` получим значение типа `lfs_ssize_t`. Его можно передать следующему методу с таким же типом входа.
@@ -1270,7 +1270,7 @@ int lfs_fs_stat ( lfs_t * lfs , struct lfs_fsinfo * fsinfo )
 **Форма вызова [`lfs_fs_stat`](../fs.lm2#L2879):**
 
 ```lm2
-fs\littlefs\lfs_fs_stat(input_lfs input_fsinfo)
+fs.littlefs\lfs_fs_stat(input_lfs input_fsinfo)
 ```
 
 <details>
@@ -1314,7 +1314,7 @@ int lfs_fs_traverse ( lfs_t * lfs , int ( * cb ) ( void * , lfs_block_t ) , void
 **Форма вызова [`lfs_fs_traverse`](../fs.lm2#L2592):**
 
 ```lm2
-fs\littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
+fs.littlefs\lfs_fs_traverse(input_lfs input_cb input_data)
 ```
 
 <details>
@@ -1359,7 +1359,7 @@ lfs_ssize_t lfs_getattr ( lfs_t * lfs , const char * path , uint8_t type , void 
 **Форма вызова [`lfs_getattr`](../fs.lm2#L2577):**
 
 ```lm2
-fs\littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
+fs.littlefs\lfs_getattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 <details>
@@ -1401,7 +1401,7 @@ static inline void * lfs_malloc ( size_t size )
 **Форма вызова [`lfs_malloc`](../fs.lm2#L2948):**
 
 ```lm2
-fs\littlefs\lfs_malloc(input_size)
+fs.littlefs\lfs_malloc(input_size)
 ```
 
 <details>
@@ -1411,7 +1411,7 @@ Littlefs current не имеет требований к alignment, поскол
 
 </details>
 
-**Реализация в заголовке:** [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [Адаптер LMX: fs.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
+**Реализация в заголовке:** [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [LMX adapter: fs.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
 
 Источник: [lfs_util.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-241) · [LMX adapter: fs.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942) · [lfs_util.h:245](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-245) · [LMX adapter: fs.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942) · [lfs_util.h:241](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-241) · [LMX adapter: fs.lm2:2942](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2942)
 
@@ -1441,7 +1441,7 @@ static inline uint32_t lfs_max ( uint32_t a , uint32_t b )
 **Форма вызова [`lfs_max`](../fs.lm2#L3022):**
 
 ```lm2
-fs\littlefs\lfs_max(input_a input_b)
+fs.littlefs\lfs_max(input_a input_b)
 ```
 
 <details>
@@ -1451,7 +1451,7 @@ function мин/макс для unsigned 32-битных чисел
 
 </details>
 
-**Реализация в заголовке:** [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [Адаптер LMX: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
+**Реализация в заголовке:** [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
 Источник: [lfs_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-121) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014) · [lfs_util.h:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-126) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014) · [lfs_util.h:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-121) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
@@ -1481,7 +1481,7 @@ int lfs_migrate ( lfs_t * lfs , const struct lfs_config * cfg )
 **Форма вызова [`lfs_migrate`](../fs.lm2#L2619):**
 
 ```lm2
-fs\littlefs\lfs_migrate(input_lfs input_cfg)
+fs.littlefs\lfs_migrate(input_lfs input_cfg)
 ```
 
 <details>
@@ -1523,10 +1523,10 @@ static inline uint32_t lfs_min ( uint32_t a , uint32_t b )
 **Форма вызова [`lfs_min`](../fs.lm2#L3028):**
 
 ```lm2
-fs\littlefs\lfs_min(input_a input_b)
+fs.littlefs\lfs_min(input_a input_b)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [Адаптер LMX: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
+**Реализация в заголовке:** [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
 Источник: [lfs_util.h:130](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-130) · [LMX adapter: fs.lm2:3014](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3014)
 
@@ -1556,7 +1556,7 @@ int lfs_mkdir ( lfs_t * lfs , const char * path )
 **Форма вызова [`lfs_mkdir`](../fs.lm2#L2488):**
 
 ```lm2
-fs\littlefs\lfs_mkdir(input_lfs input_path)
+fs.littlefs\lfs_mkdir(input_lfs input_path)
 ```
 
 <details>
@@ -1596,7 +1596,7 @@ int lfs_mount ( lfs_t * lfs , const struct lfs_config * config )
 **Форма вызова [`lfs_mount`](../fs.lm2#L2640):**
 
 ```lm2
-fs\littlefs\lfs_mount(input_lfs input_config)
+fs.littlefs\lfs_mount(input_lfs input_config)
 ```
 
 <details>
@@ -1637,10 +1637,10 @@ static inline uint32_t lfs_npw2 ( uint32_t a )
 **Форма вызова [`lfs_npw2`](../fs.lm2#L2977):**
 
 ```lm2
-fs\littlefs\lfs_npw2(input_a)
+fs.littlefs\lfs_npw2(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-143) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-144) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:143](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-143) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -1669,10 +1669,10 @@ static inline uint32_t lfs_popc ( uint32_t a )
 **Форма вызова [`lfs_popc`](../fs.lm2#L2983):**
 
 ```lm2
-fs\littlefs\lfs_popc(input_a)
+fs.littlefs\lfs_popc(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-169) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:170](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-170) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953) · [lfs_util.h:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-169) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -1702,7 +1702,7 @@ int lfs_remove ( lfs_t * lfs , const char * path )
 **Форма вызова [`lfs_remove`](../fs.lm2#L2495):**
 
 ```lm2
-fs\littlefs\lfs_remove(input_lfs input_path)
+fs.littlefs\lfs_remove(input_lfs input_path)
 ```
 
 <details>
@@ -1744,7 +1744,7 @@ int lfs_removeattr ( lfs_t * lfs , const char * path , uint8_t type )
 **Форма вызова [`lfs_removeattr`](../fs.lm2#L2539):**
 
 ```lm2
-fs\littlefs\lfs_removeattr(input_lfs input_path input_type)
+fs.littlefs\lfs_removeattr(input_lfs input_path input_type)
 ```
 
 <details>
@@ -1787,7 +1787,7 @@ int lfs_rename ( lfs_t * lfs , const char * oldpath , const char * newpath )
 **Форма вызова [`lfs_rename`](../fs.lm2#L2509):**
 
 ```lm2
-fs\littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
+fs.littlefs\lfs_rename(input_lfs input_oldpath input_newpath)
 ```
 
 <details>
@@ -1830,10 +1830,10 @@ static inline int lfs_scmp ( uint32_t a , uint32_t b )
 **Форма вызова [`lfs_scmp`](../fs.lm2#L3039):**
 
 ```lm2
-fs\littlefs\lfs_scmp(input_a input_b)
+fs.littlefs\lfs_scmp(input_a input_b)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [Адаптер LMX: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
+**Реализация в заголовке:** [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [LMX adapter: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
 
 Источник: [lfs_util.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-180) · [LMX adapter: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032) · [lfs_util.h:182](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-182) · [LMX adapter: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032) · [lfs_util.h:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-180) · [LMX adapter: fs.lm2:3032](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-3032)
 
@@ -1866,7 +1866,7 @@ int lfs_setattr ( lfs_t * lfs , const char * path , uint8_t type , const void * 
 **Форма вызова [`lfs_setattr`](../fs.lm2#L2558):**
 
 ```lm2
-fs\littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
+fs.littlefs\lfs_setattr(input_lfs input_path input_type input_buffer input_size)
 ```
 
 <details>
@@ -1909,7 +1909,7 @@ int lfs_stat ( lfs_t * lfs , const char * path , struct lfs_info * info )
 **Форма вызова [`lfs_stat`](../fs.lm2#L2524):**
 
 ```lm2
-fs\littlefs\lfs_stat(input_lfs input_path input_info)
+fs.littlefs\lfs_stat(input_lfs input_path input_info)
 ```
 
 <details>
@@ -1947,10 +1947,10 @@ static inline uint32_t lfs_tobe32 ( uint32_t a )
 **Форма вызова [`lfs_tobe32`](../fs.lm2#L2988):**
 
 ```lm2
-fs\littlefs\lfs_tobe32(input_a)
+fs.littlefs\lfs_tobe32(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-228) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -1977,10 +1977,10 @@ static inline uint32_t lfs_tole32 ( uint32_t a )
 **Форма вызова [`lfs_tole32`](../fs.lm2#L2993):**
 
 ```lm2
-fs\littlefs\lfs_tole32(input_a)
+fs.littlefs\lfs_tole32(input_a)
 ```
 
-**Реализация в заголовке:** [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [Адаптер LMX: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
+**Реализация в заголовке:** [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
 Источник: [lfs_util.h:205](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flittlefs%2Flfs_util.h&lang=ru#line-205) · [LMX adapter: fs.lm2:2953](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ffs.lm2&lang=ru#line-2953)
 
@@ -2009,7 +2009,7 @@ int lfs_unmount ( lfs_t * lfs )
 **Форма вызова [`lfs_unmount`](../fs.lm2#L2927):**
 
 ```lm2
-fs\littlefs\lfs_unmount(input_lfs)
+fs.littlefs\lfs_unmount(input_lfs)
 ```
 
 <details>

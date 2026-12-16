@@ -6,7 +6,7 @@ Framebuffers and render targets — the SDL 3 and Sokol libraries.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -34,7 +34,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `width`, `height`, `internalformat`, `samples`, `colorSamples`, `coverageSamples`, `storageSamples` | Dimensions and storage format; sample parameters specify color, coverage or storage sample counts. |
 | `n`, `maxRenderbuffers`, `numRenderbuffers`, `pname`, `params` | Object count/list capacity and returned count, or selected renderbuffer property. |
 
-- [`image\gpu\BeginGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L43558)
+- [`image.gpu\BeginGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L43558)
 
   Begins a render pass on a command buffer.
 
@@ -43,7 +43,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
   **Call shape [`SDL_BeginGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L43558):**
 
   ```lm2
-  image\gpu\sdl\BeginGPURenderPass(input_command_buffer input_color_target_infos input_num_color_targets input_depth_stencil_target_info)
+  image.gpu\sdl\BeginGPURenderPass(input_command_buffer input_color_target_infos input_num_color_targets input_depth_stencil_target_info)
   ```
 
   <details>
@@ -83,14 +83,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\EndGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L46526)
+- [`image.gpu\EndGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L46526)
 
   Ends the given render pass.
 
   **Call shape [`SDL_EndGPURenderPass`](../../docs/core_catalog/bindings/image.lm2#L46526):**
 
   ```lm2
-  image\gpu\sdl\EndGPURenderPass(input_render_pass)
+  image.gpu\sdl\EndGPURenderPass(input_render_pass)
   ```
 
   <details>
@@ -113,7 +113,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\GetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L46641)
+- [`image.gpu\GetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L46641)
 
   Get the current render target.
 
@@ -122,7 +122,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
   **Call shape [`SDL_GetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L46641):**
 
   ```lm2
-  image\gpu\sdl\GetRenderTarget(input_renderer)
+  image.gpu\sdl\GetRenderTarget(input_renderer)
   ```
 
   <details>
@@ -149,7 +149,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\SetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L44850)
+- [`image.gpu\SetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L44850)
 
   Set a texture as the current rendering target.
 
@@ -159,7 +159,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
   **Call shape [`SDL_SetRenderTarget`](../../docs/core_catalog/bindings/image.lm2#L44850):**
 
   ```lm2
-  image\gpu\sdl\SetRenderTarget(input_renderer input_texture)
+  image.gpu\sdl\SetRenderTarget(input_renderer input_texture)
   ```
 
   <a id="worked-capi_deab1c7bf09c9096"></a>
@@ -169,7 +169,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sdl\SetRenderTarget(renderer texture)
+  flag :native_bool image.gpu\sdl\SetRenderTarget(renderer texture)
   if: flag
       matches += 1
   ```
@@ -206,12 +206,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How pixels, colour and file formats form a digital image](../read.html?doc=html/reading/pixels.en.md&lang=en)
 
-- [`image\gpu\glApplyFramebufferAttachmentCMAAINTEL`](../../docs/core_catalog/bindings/image.lm2#L46002)
+- [`image.gpu\glApplyFramebufferAttachmentCMAAINTEL`](../../docs/core_catalog/bindings/image.lm2#L46002)
 
   **Call shape [`glApplyFramebufferAttachmentCMAAINTEL`](../../docs/core_catalog/bindings/image.lm2#L46002):**
 
   ```lm2
-  image\gpu\sdl\glApplyFramebufferAttachmentCMAAINTEL()
+  image.gpu\sdl\glApplyFramebufferAttachmentCMAAINTEL()
   ```
 
   Source: [SDL_opengl_glext.h:9574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9574) · [LMX adapter: image.lm2:45997](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-45997)
@@ -222,12 +222,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L22297)
+- [`image.gpu\glBindFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L22297)
 
   **Call shape [`glBindFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L22297):**
 
   ```lm2
-  image\gpu\sdl\glBindFramebuffer(input_target input_framebuffer)
+  image.gpu\sdl\glBindFramebuffer(input_target input_framebuffer)
   ```
 
   Source: [SDL_opengl_glext.h:1567](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1567) · [LMX adapter: image.lm2:22290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22290) · [glBindFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindFramebuffer.xml)
@@ -238,12 +238,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22303)
+- [`image.gpu\glBindFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22303)
 
   **Call shape [`glBindFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22303):**
 
   ```lm2
-  image\gpu\sdl\glBindFramebufferEXT(input_target input_framebuffer)
+  image.gpu\sdl\glBindFramebufferEXT(input_target input_framebuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7783) · [LMX adapter: image.lm2:22290](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22290) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -254,12 +254,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L22490)
+- [`image.gpu\glBindRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L22490)
 
   **Call shape [`glBindRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L22490):**
 
   ```lm2
-  image\gpu\sdl\glBindRenderbuffer(input_target input_renderbuffer)
+  image.gpu\sdl\glBindRenderbuffer(input_target input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:1561](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1561) · [LMX adapter: image.lm2:22483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22483) · [glBindRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBindRenderbuffer.xml)
@@ -270,12 +270,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBindRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22496)
+- [`image.gpu\glBindRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22496)
 
   **Call shape [`glBindRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L22496):**
 
   ```lm2
-  image\gpu\sdl\glBindRenderbufferEXT(input_target input_renderbuffer)
+  image.gpu\sdl\glBindRenderbufferEXT(input_target input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7777](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7777) · [LMX adapter: image.lm2:22483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22483) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -286,12 +286,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCreateRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29052)
+- [`image.gpu\glCreateRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29052)
 
   **Call shape [`glCreateRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29052):**
 
   ```lm2
-  image\gpu\sdl\glCreateRenderbuffers(input_n input_renderbuffers)
+  image.gpu\sdl\glCreateRenderbuffers(input_n input_renderbuffers)
   ```
 
   Source: [SDL_opengl_glext.h:3057](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3057) · [LMX adapter: image.lm2:29045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29045) · [glCreateRenderbuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateRenderbuffers.xml)
@@ -302,12 +302,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29485)
+- [`image.gpu\glDeleteRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29485)
 
   **Call shape [`glDeleteRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29485):**
 
   ```lm2
-  image\gpu\sdl\glDeleteRenderbuffers(input_n input_renderbuffers)
+  image.gpu\sdl\glDeleteRenderbuffers(input_n input_renderbuffers)
   ```
 
   Source: [SDL_opengl_glext.h:1562](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1562) · [LMX adapter: image.lm2:29478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29478) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -318,12 +318,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29491)
+- [`image.gpu\glDeleteRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29491)
 
   **Call shape [`glDeleteRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29491):**
 
   ```lm2
-  image\gpu\sdl\glDeleteRenderbuffersEXT(input_n input_renderbuffers)
+  image.gpu\sdl\glDeleteRenderbuffersEXT(input_n input_renderbuffers)
   ```
 
   Source: [SDL_opengl_glext.h:7778](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7778) · [LMX adapter: image.lm2:29478](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29478) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -334,12 +334,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glEGLImageTargetRenderbufferStorageOES`](../../docs/core_catalog/bindings/image.lm2#L12767)
+- [`image.gpu\glEGLImageTargetRenderbufferStorageOES`](../../docs/core_catalog/bindings/image.lm2#L12767)
 
   **Call shape [`glEGLImageTargetRenderbufferStorageOES`](../../docs/core_catalog/bindings/image.lm2#L12767):**
 
   ```lm2
-  image\gpu\sdl\glEGLImageTargetRenderbufferStorageOES(input_target input_image)
+  image.gpu\sdl\glEGLImageTargetRenderbufferStorageOES(input_target input_image)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:244](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-244) · [LMX adapter: image.lm2:12760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-12760) · [gl.xml:11707](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11707)
@@ -350,12 +350,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtGetRenderbuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43401)
+- [`image.gpu\glExtGetRenderbuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43401)
 
   **Call shape [`glExtGetRenderbuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43401):**
 
   ```lm2
-  image\gpu\sdl\glExtGetRenderbuffersQCOM(input_renderbuffers input_maxRenderbuffers input_numRenderbuffers)
+  image.gpu\sdl\glExtGetRenderbuffersQCOM(input_renderbuffers input_maxRenderbuffers input_numRenderbuffers)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3860](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3860) · [LMX adapter: image.lm2:43392](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43392) · [gl.xml:12063](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12063)
@@ -366,12 +366,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L13187)
+- [`image.gpu\glFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L13187)
 
   **Call shape [`glFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L13187):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferRenderbuffer(input_target input_attachment input_renderbuffertarget input_renderbuffer)
+  image.gpu\sdl\glFramebufferRenderbuffer(input_target input_attachment input_renderbuffertarget input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:1574](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1574) · [LMX adapter: image.lm2:13177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13177) · [glFramebufferRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferRenderbuffer.xml)
@@ -382,12 +382,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L13196)
+- [`image.gpu\glFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L13196)
 
   **Call shape [`glFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L13196):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferRenderbufferEXT(input_target input_attachment input_renderbuffertarget input_renderbuffer)
+  image.gpu\sdl\glFramebufferRenderbufferEXT(input_target input_attachment input_renderbuffertarget input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7790](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7790) · [LMX adapter: image.lm2:13177](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13177) · [glFramebufferRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferRenderbuffer.xml)
@@ -398,12 +398,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29058)
+- [`image.gpu\glGenRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29058)
 
   **Call shape [`glGenRenderbuffers`](../../docs/core_catalog/bindings/image.lm2#L29058):**
 
   ```lm2
-  image\gpu\sdl\glGenRenderbuffers(input_n input_renderbuffers)
+  image.gpu\sdl\glGenRenderbuffers(input_n input_renderbuffers)
   ```
 
   Source: [SDL_opengl_glext.h:1563](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1563) · [LMX adapter: image.lm2:29045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29045) · [glGenRenderbuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenRenderbuffers.xml)
@@ -414,12 +414,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29064)
+- [`image.gpu\glGenRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29064)
 
   **Call shape [`glGenRenderbuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29064):**
 
   ```lm2
-  image\gpu\sdl\glGenRenderbuffersEXT(input_n input_renderbuffers)
+  image.gpu\sdl\glGenRenderbuffersEXT(input_n input_renderbuffers)
   ```
 
   Source: [SDL_opengl_glext.h:7779](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7779) · [LMX adapter: image.lm2:29045](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29045) · [glGenRenderbuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenRenderbuffers.xml)
@@ -430,12 +430,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34026)
+- [`image.gpu\glGetNamedRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34026)
 
   **Call shape [`glGetNamedRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L34026):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedRenderbufferParameteriv(input_renderbuffer input_pname input_params)
+  image.gpu\sdl\glGetNamedRenderbufferParameteriv(input_renderbuffer input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3060](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3060) · [LMX adapter: image.lm2:34017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34017) · [glGetRenderbufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetRenderbufferParameter.xml)
@@ -446,12 +446,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34033)
+- [`image.gpu\glGetNamedRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34033)
 
   **Call shape [`glGetNamedRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L34033):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedRenderbufferParameterivEXT(input_renderbuffer input_pname input_params)
+  image.gpu\sdl\glGetNamedRenderbufferParameterivEXT(input_renderbuffer input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7531](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7531) · [LMX adapter: image.lm2:34017](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-34017) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -462,12 +462,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16529)
+- [`image.gpu\glGetRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16529)
 
   **Call shape [`glGetRenderbufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16529):**
 
   ```lm2
-  image\gpu\sdl\glGetRenderbufferParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetRenderbufferParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1565) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [glGetRenderbufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetRenderbufferParameter.xml)
@@ -478,12 +478,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16537)
+- [`image.gpu\glGetRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16537)
 
   **Call shape [`glGetRenderbufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L16537):**
 
   ```lm2
-  image\gpu\sdl\glGetRenderbufferParameterivEXT(input_target input_pname input_params)
+  image.gpu\sdl\glGetRenderbufferParameterivEXT(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7781) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [glGetRenderbufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetRenderbufferParameter.xml)
@@ -494,12 +494,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L9587)
+- [`image.gpu\glIsRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L9587)
 
   **Call shape [`glIsRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L9587):**
 
   ```lm2
-  image\gpu\sdl\glIsRenderbuffer(input_renderbuffer)
+  image.gpu\sdl\glIsRenderbuffer(input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:1560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1560) · [LMX adapter: image.lm2:9582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9582) · [glIsRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsRenderbuffer.xml)
@@ -510,12 +510,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L9592)
+- [`image.gpu\glIsRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L9592)
 
   **Call shape [`glIsRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L9592):**
 
   ```lm2
-  image\gpu\sdl\glIsRenderbufferEXT(input_renderbuffer)
+  image.gpu\sdl\glIsRenderbufferEXT(input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7776](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7776) · [LMX adapter: image.lm2:9582](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-9582) · [glIsRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsRenderbuffer.xml)
@@ -526,12 +526,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMultiTexRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15418)
+- [`image.gpu\glMultiTexRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15418)
 
   **Call shape [`glMultiTexRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L15418):**
 
   ```lm2
-  image\gpu\sdl\glMultiTexRenderbufferEXT(input_texunit input_target input_renderbuffer)
+  image.gpu\sdl\glMultiTexRenderbufferEXT(input_texunit input_target input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7551](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7551) · [LMX adapter: image.lm2:15410](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15410) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -542,12 +542,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L31126)
+- [`image.gpu\glNamedFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L31126)
 
   **Call shape [`glNamedFramebufferRenderbuffer`](../../docs/core_catalog/bindings/image.lm2#L31126):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferRenderbuffer(input_framebuffer input_attachment input_renderbuffertarget input_renderbuffer)
+  image.gpu\sdl\glNamedFramebufferRenderbuffer(input_framebuffer input_attachment input_renderbuffertarget input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:3040](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3040) · [LMX adapter: image.lm2:31115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31115) · [glFramebufferRenderbuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferRenderbuffer.xml)
@@ -558,12 +558,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31134)
+- [`image.gpu\glNamedFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31134)
 
   **Call shape [`glNamedFramebufferRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L31134):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferRenderbufferEXT(input_framebuffer input_attachment input_renderbuffertarget input_renderbuffer)
+  image.gpu\sdl\glNamedFramebufferRenderbufferEXT(input_framebuffer input_attachment input_renderbuffertarget input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7538](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7538) · [LMX adapter: image.lm2:31115](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31115) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -574,12 +574,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L32464)
+- [`image.gpu\glNamedRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L32464)
 
   **Call shape [`glNamedRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L32464):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorage(input_renderbuffer input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorage(input_renderbuffer input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:3058](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3058) · [LMX adapter: image.lm2:32454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32454) · [glRenderbufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorage.xml)
@@ -590,12 +590,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L32472)
+- [`image.gpu\glNamedRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L32472)
 
   **Call shape [`glNamedRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L32472):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorageEXT(input_renderbuffer input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorageEXT(input_renderbuffer input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7530](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7530) · [LMX adapter: image.lm2:32454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32454) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -606,12 +606,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L38767)
+- [`image.gpu\glNamedRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L38767)
 
   **Call shape [`glNamedRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L38767):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorageMultisample(input_renderbuffer input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorageMultisample(input_renderbuffer input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:3059](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3059) · [LMX adapter: image.lm2:38754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38754) · [glRenderbufferStorageMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorageMultisample.xml)
@@ -622,12 +622,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L39033)
+- [`image.gpu\glNamedRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L39033)
 
   **Call shape [`glNamedRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L39033):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorageMultisampleAdvancedAMD(input_renderbuffer input_samples input_storageSamples input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorageMultisampleAdvancedAMD(input_renderbuffer input_samples input_storageSamples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:5756](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5756) · [LMX adapter: image.lm2:39020](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39020) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -638,12 +638,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorageMultisampleCoverageEXT`](../../docs/core_catalog/bindings/image.lm2#L39016)
+- [`image.gpu\glNamedRenderbufferStorageMultisampleCoverageEXT`](../../docs/core_catalog/bindings/image.lm2#L39016)
 
   **Call shape [`glNamedRenderbufferStorageMultisampleCoverageEXT`](../../docs/core_catalog/bindings/image.lm2#L39016):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorageMultisampleCoverageEXT(input_renderbuffer input_coverageSamples input_colorSamples input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorageMultisampleCoverageEXT(input_renderbuffer input_coverageSamples input_colorSamples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7533](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7533) · [LMX adapter: image.lm2:39003](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39003) · [gl.xml:19661](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19661)
@@ -654,12 +654,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38776)
+- [`image.gpu\glNamedRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38776)
 
   **Call shape [`glNamedRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L38776):**
 
   ```lm2
-  image\gpu\sdl\glNamedRenderbufferStorageMultisampleEXT(input_renderbuffer input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glNamedRenderbufferStorageMultisampleEXT(input_renderbuffer input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7532](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7532) · [LMX adapter: image.lm2:38754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38754) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -670,12 +670,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L15051)
+- [`image.gpu\glRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L15051)
 
   **Call shape [`glRenderbufferStorage`](../../docs/core_catalog/bindings/image.lm2#L15051):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorage(input_target input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorage(input_target input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:1564](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1564) · [LMX adapter: image.lm2:15041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15041) · [glRenderbufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorage.xml)
@@ -686,12 +686,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L15060)
+- [`image.gpu\glRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L15060)
 
   **Call shape [`glRenderbufferStorageEXT`](../../docs/core_catalog/bindings/image.lm2#L15060):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageEXT(input_target input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageEXT(input_target input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7780](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7780) · [LMX adapter: image.lm2:15041](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15041) · [glRenderbufferStorage.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorage.xml)
@@ -702,12 +702,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L20826)
+- [`image.gpu\glRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L20826)
 
   **Call shape [`glRenderbufferStorageMultisample`](../../docs/core_catalog/bindings/image.lm2#L20826):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisample(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisample(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:1578](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1578) · [LMX adapter: image.lm2:20813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20813) · [glRenderbufferStorageMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorageMultisample.xml)
@@ -718,12 +718,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleANGLE`](../../docs/core_catalog/bindings/image.lm2#L20852)
+- [`image.gpu\glRenderbufferStorageMultisampleANGLE`](../../docs/core_catalog/bindings/image.lm2#L20852)
 
   **Call shape [`glRenderbufferStorageMultisampleANGLE`](../../docs/core_catalog/bindings/image.lm2#L20852):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleANGLE(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleANGLE(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:884](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-884) · [LMX adapter: image.lm2:20840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -734,12 +734,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20861)
+- [`image.gpu\glRenderbufferStorageMultisampleAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20861)
 
   **Call shape [`glRenderbufferStorageMultisampleAPPLE`](../../docs/core_catalog/bindings/image.lm2#L20861):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleAPPLE(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleAPPLE(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:973](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-973) · [LMX adapter: image.lm2:20840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -750,12 +750,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L21599)
+- [`image.gpu\glRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L21599)
 
   **Call shape [`glRenderbufferStorageMultisampleAdvancedAMD`](../../docs/core_catalog/bindings/image.lm2#L21599):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleAdvancedAMD(input_target input_samples input_storageSamples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleAdvancedAMD(input_target input_samples input_storageSamples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:5755](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5755) · [LMX adapter: image.lm2:21586](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21586) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -766,12 +766,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21582)
+- [`image.gpu\glRenderbufferStorageMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21582)
 
   **Call shape [`glRenderbufferStorageMultisampleCoverageNV`](../../docs/core_catalog/bindings/image.lm2#L21582):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleCoverageNV(input_target input_coverageSamples input_colorSamples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:10400](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10400) · [LMX adapter: image.lm2:21569](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21569) · [gl.xml:22565](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22565)
@@ -782,12 +782,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20836)
+- [`image.gpu\glRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20836)
 
   **Call shape [`glRenderbufferStorageMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L20836):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleEXT(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleEXT(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:7695](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7695) · [LMX adapter: image.lm2:20813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20813) · [glRenderbufferStorageMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorageMultisample.xml)
@@ -798,12 +798,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L20870)
+- [`image.gpu\glRenderbufferStorageMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L20870)
 
   **Call shape [`glRenderbufferStorageMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L20870):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleIMG(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleIMG(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2419](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2419) · [LMX adapter: image.lm2:20840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20840) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -814,12 +814,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glRenderbufferStorageMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L20880)
+- [`image.gpu\glRenderbufferStorageMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L20880)
 
   **Call shape [`glRenderbufferStorageMultisampleNV`](../../docs/core_catalog/bindings/image.lm2#L20880):**
 
   ```lm2
-  image\gpu\sdl\glRenderbufferStorageMultisampleNV(input_target input_samples input_internalformat input_width input_height)
+  image.gpu\sdl\glRenderbufferStorageMultisampleNV(input_target input_samples input_internalformat input_width input_height)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2919](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2919) · [LMX adapter: image.lm2:20840](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-20840) · [glRenderbufferStorageMultisample.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glRenderbufferStorageMultisample.xml)
@@ -830,12 +830,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTexRenderbufferNV`](../../docs/core_catalog/bindings/image.lm2#L22502)
+- [`image.gpu\glTexRenderbufferNV`](../../docs/core_catalog/bindings/image.lm2#L22502)
 
   **Call shape [`glTexRenderbufferNV`](../../docs/core_catalog/bindings/image.lm2#L22502):**
 
   ```lm2
-  image\gpu\sdl\glTexRenderbufferNV(input_target input_renderbuffer)
+  image.gpu\sdl\glTexRenderbufferNV(input_target input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:10255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10255) · [LMX adapter: image.lm2:22483](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-22483) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -846,12 +846,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glTextureRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L32656)
+- [`image.gpu\glTextureRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L32656)
 
   **Call shape [`glTextureRenderbufferEXT`](../../docs/core_catalog/bindings/image.lm2#L32656):**
 
   ```lm2
-  image\gpu\sdl\glTextureRenderbufferEXT(input_texture input_target input_renderbuffer)
+  image.gpu\sdl\glTextureRenderbufferEXT(input_texture input_target input_renderbuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7550](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7550) · [LMX adapter: image.lm2:32647](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32647) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -862,14 +862,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_render`](../../docs/core_catalog/bindings/image.lm2#L57007)
+- [`image.gpu\sfb_render`](../../docs/core_catalog/bindings/image.lm2#L57007)
 
   draw framebuffer content with default shader (must be called inside a sokol-gfx render pass)
 
   **Call shape [`sfb_render`](../../docs/core_catalog/bindings/image.lm2#L57007):**
 
   ```lm2
-  image\gpu\sokol\sfb_render(input_fb)
+  image.gpu\sokol\sfb_render(input_fb)
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5708) · [LMX adapter: image.lm2:56996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56996)
@@ -882,14 +882,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_render_ex`](../../docs/core_catalog/bindings/image.lm2#L55305)
+- [`image.gpu\sfb_render_ex`](../../docs/core_catalog/bindings/image.lm2#L55305)
 
   draw framebuffer content with injected shader (must be called inside a sokol-gfx render pass)
 
   **Call shape [`sfb_render_ex`](../../docs/core_catalog/bindings/image.lm2#L55305):**
 
   ```lm2
-  image\gpu\sokol\sfb_render_ex(input_fb input_desc)
+  image.gpu\sokol\sfb_render_ex(input_fb input_desc)
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5714](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5714) · [LMX adapter: image.lm2:55297](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55297)
@@ -902,14 +902,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_begin_pass`](../../docs/core_catalog/bindings/image.lm2#L56655)
+- [`image.gpu\sg_begin_pass`](../../docs/core_catalog/bindings/image.lm2#L56655)
 
   render and compute functions
 
   **Call shape [`sg_begin_pass`](../../docs/core_catalog/bindings/image.lm2#L56655):**
 
   ```lm2
-  image\gpu\sokol\sg_begin_pass(input_pass)
+  image.gpu\sokol\sg_begin_pass(input_pass)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29521](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29521) · [LMX adapter: image.lm2:56650](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56650)
@@ -922,12 +922,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_end_pass`](../../docs/core_catalog/bindings/image.lm2#L56288)
+- [`image.gpu\sg_end_pass`](../../docs/core_catalog/bindings/image.lm2#L56288)
 
   **Call shape [`sg_end_pass`](../../docs/core_catalog/bindings/image.lm2#L56288):**
 
   ```lm2
-  image\gpu\sokol\sg_end_pass()
+  image.gpu\sokol\sg_end_pass()
   ```
 
   **Implementation in header:** [sokol_gfx.h:29843](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29843) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -940,14 +940,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_wgpu_render_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55723)
+- [`image.gpu\sg_wgpu_render_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55723)
 
   WebGPU: return WGPURenderPassEncoder of current pass (returns 0 when outside pass or in a compute pass)
 
   **Call shape [`sg_wgpu_render_pass_encoder`](../../docs/core_catalog/bindings/image.lm2#L55723):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_render_pass_encoder()
+  image.gpu\sokol\sg_wgpu_render_pass_encoder()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30834](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30834) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -969,12 +969,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | --- | --- |
 | `fb`, `framebuffers`, `n`, `desc` | Framebuffer or ID array and count; desc describes attached images. Creation fills IDs, deletion reads them. |
 
-- [`image\gpu\glCreateFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28893)
+- [`image.gpu\glCreateFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28893)
 
   **Call shape [`glCreateFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28893):**
 
   ```lm2
-  image\gpu\sdl\glCreateFramebuffers(input_n input_framebuffers)
+  image.gpu\sdl\glCreateFramebuffers(input_n input_framebuffers)
   ```
 
   Source: [SDL_opengl_glext.h:3039](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3039) · [LMX adapter: image.lm2:28886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28886) · [glCreateFramebuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCreateFramebuffers.xml)
@@ -985,12 +985,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L29355)
+- [`image.gpu\glDeleteFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L29355)
 
   **Call shape [`glDeleteFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L29355):**
 
   ```lm2
-  image\gpu\sdl\glDeleteFramebuffers(input_n input_framebuffers)
+  image.gpu\sdl\glDeleteFramebuffers(input_n input_framebuffers)
   ```
 
   Source: [SDL_opengl_glext.h:1568](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1568) · [LMX adapter: image.lm2:29348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29348) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1001,12 +1001,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDeleteFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29361)
+- [`image.gpu\glDeleteFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29361)
 
   **Call shape [`glDeleteFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29361):**
 
   ```lm2
-  image\gpu\sdl\glDeleteFramebuffersEXT(input_n input_framebuffers)
+  image.gpu\sdl\glDeleteFramebuffersEXT(input_n input_framebuffers)
   ```
 
   Source: [SDL_opengl_glext.h:7784](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7784) · [LMX adapter: image.lm2:29348](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29348) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1017,12 +1017,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28899)
+- [`image.gpu\glGenFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28899)
 
   **Call shape [`glGenFramebuffers`](../../docs/core_catalog/bindings/image.lm2#L28899):**
 
   ```lm2
-  image\gpu\sdl\glGenFramebuffers(input_n input_framebuffers)
+  image.gpu\sdl\glGenFramebuffers(input_n input_framebuffers)
   ```
 
   Source: [SDL_opengl_glext.h:1569](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1569) · [LMX adapter: image.lm2:28886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28886) · [glGenFramebuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenFramebuffers.xml)
@@ -1033,12 +1033,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGenFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L28905)
+- [`image.gpu\glGenFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L28905)
 
   **Call shape [`glGenFramebuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L28905):**
 
   ```lm2
-  image\gpu\sdl\glGenFramebuffersEXT(input_n input_framebuffers)
+  image.gpu\sdl\glGenFramebuffersEXT(input_n input_framebuffers)
   ```
 
   Source: [SDL_opengl_glext.h:7785](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7785) · [LMX adapter: image.lm2:28886](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28886) · [glGenFramebuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGenFramebuffers.xml)
@@ -1049,14 +1049,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_destroy_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L57001)
+- [`image.gpu\sfb_destroy_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L57001)
 
   destroy framebuffer object
 
   **Call shape [`sfb_destroy_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L57001):**
 
   ```lm2
-  image\gpu\sokol\sfb_destroy_framebuffer(input_fb)
+  image.gpu\sokol\sfb_destroy_framebuffer(input_fb)
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5539) · [LMX adapter: image.lm2:56996](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56996)
@@ -1069,14 +1069,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_make_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L56533)
+- [`image.gpu\sfb_make_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L56533)
 
   create a framebuffer object
 
   **Call shape [`sfb_make_framebuffer`](../../docs/core_catalog/bindings/image.lm2#L56533):**
 
   ```lm2
-  image\gpu\sokol\sfb_make_framebuffer(input_desc)
+  image.gpu\sokol\sfb_make_framebuffer(input_desc)
   ```
 
   <a id="worked-capi_4bb429fb25b09e58"></a>
@@ -1086,10 +1086,10 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   ReadSfbMakeFramebuffer:
-      const: desc :@image\gpu\sokol\sfb_framebuffer_desc
-      return: image\gpu\sokol\sfb_framebuffer
+      const: desc :@image.gpu\sokol\sfb_framebuffer_desc
+      return: image.gpu\sokol\sfb_framebuffer
       run:
-          return: image\gpu\sokol\sfb_make_framebuffer(desc)
+          return: image.gpu\sokol\sfb_make_framebuffer(desc)
   ```
 
   Calling `run` yields a `sfb_framebuffer` value that another method of the same input type can receive.
@@ -1116,12 +1116,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `baseViewIndex`, `numViews`, `samples` | First multiview layer, view count and multisample count. |
 | `pname`, `params`, `size`, `xscale`, `yscale` | Selected attachment property, output data and per-axis resolution scale. |
 
-- [`image\gpu\glFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L38732)
+- [`image.gpu\glFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L38732)
 
   **Call shape [`glFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L38732):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferPixelLocalStorageSizeEXT(input_target input_size)
+  image.gpu\sdl\glFramebufferPixelLocalStorageSizeEXT(input_target input_size)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1998](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1998) · [LMX adapter: image.lm2:38725](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-38725) · [gl.xml:12488](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12488)
@@ -1132,12 +1132,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L15493)
+- [`image.gpu\glFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L15493)
 
   **Call shape [`glFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L15493):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture(input_target input_attachment input_texture input_level)
+  image.gpu\sdl\glFramebufferTexture(input_target input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:1783](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1783) · [LMX adapter: image.lm2:15482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15482) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1148,12 +1148,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture1D`](../../docs/core_catalog/bindings/image.lm2#L13228)
+- [`image.gpu\glFramebufferTexture1D`](../../docs/core_catalog/bindings/image.lm2#L13228)
 
   **Call shape [`glFramebufferTexture1D`](../../docs/core_catalog/bindings/image.lm2#L13228):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture1D(input_target input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glFramebufferTexture1D(input_target input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:1571](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1571) · [LMX adapter: image.lm2:13214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13214) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1164,12 +1164,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13240)
+- [`image.gpu\glFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13240)
 
   **Call shape [`glFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L13240):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture1DEXT(input_target input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glFramebufferTexture1DEXT(input_target input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:7787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7787) · [LMX adapter: image.lm2:13214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13214) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1180,12 +1180,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture2D`](../../docs/core_catalog/bindings/image.lm2#L13252)
+- [`image.gpu\glFramebufferTexture2D`](../../docs/core_catalog/bindings/image.lm2#L13252)
 
   **Call shape [`glFramebufferTexture2D`](../../docs/core_catalog/bindings/image.lm2#L13252):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture2D(input_target input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glFramebufferTexture2D(input_target input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:1572](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1572) · [LMX adapter: image.lm2:13214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13214) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1196,12 +1196,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture2DDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13331)
+- [`image.gpu\glFramebufferTexture2DDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13331)
 
   **Call shape [`glFramebufferTexture2DDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13331):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture2DDownsampleIMG(input_target input_attachment input_textarget input_texture input_level input_xscale input_yscale)
+  image.gpu\sdl\glFramebufferTexture2DDownsampleIMG(input_target input_attachment input_textarget input_texture input_level input_xscale input_yscale)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2405](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2405) · [LMX adapter: image.lm2:13318](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13318) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1212,12 +1212,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13264)
+- [`image.gpu\glFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13264)
 
   **Call shape [`glFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L13264):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture2DEXT(input_target input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glFramebufferTexture2DEXT(input_target input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:7788](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7788) · [LMX adapter: image.lm2:13214](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13214) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1228,12 +1228,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L13349)
+- [`image.gpu\glFramebufferTexture2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L13349)
 
   **Call shape [`glFramebufferTexture2DMultisampleEXT`](../../docs/core_catalog/bindings/image.lm2#L13349):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture2DMultisampleEXT(input_target input_attachment input_textarget input_texture input_level input_samples)
+  image.gpu\sdl\glFramebufferTexture2DMultisampleEXT(input_target input_attachment input_textarget input_texture input_level input_samples)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1651](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1651) · [LMX adapter: image.lm2:13336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13336) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1244,12 +1244,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture2DMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13359)
+- [`image.gpu\glFramebufferTexture2DMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13359)
 
   **Call shape [`glFramebufferTexture2DMultisampleIMG`](../../docs/core_catalog/bindings/image.lm2#L13359):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture2DMultisampleIMG(input_target input_attachment input_textarget input_texture input_level input_samples)
+  image.gpu\sdl\glFramebufferTexture2DMultisampleIMG(input_target input_attachment input_textarget input_texture input_level input_samples)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2420) · [LMX adapter: image.lm2:13336](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13336) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1260,12 +1260,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture3D`](../../docs/core_catalog/bindings/image.lm2#L13284)
+- [`image.gpu\glFramebufferTexture3D`](../../docs/core_catalog/bindings/image.lm2#L13284)
 
   **Call shape [`glFramebufferTexture3D`](../../docs/core_catalog/bindings/image.lm2#L13284):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture3D(input_target input_attachment input_textarget input_texture input_level input_zoffset)
+  image.gpu\sdl\glFramebufferTexture3D(input_target input_attachment input_textarget input_texture input_level input_zoffset)
   ```
 
   Source: [SDL_opengl_glext.h:1573](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1573) · [LMX adapter: image.lm2:13269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13269) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1276,12 +1276,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13297)
+- [`image.gpu\glFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13297)
 
   **Call shape [`glFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L13297):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture3DEXT(input_target input_attachment input_textarget input_texture input_level input_zoffset)
+  image.gpu\sdl\glFramebufferTexture3DEXT(input_target input_attachment input_textarget input_texture input_level input_zoffset)
   ```
 
   Source: [SDL_opengl_glext.h:7789](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7789) · [LMX adapter: image.lm2:13269](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13269) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1292,12 +1292,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTexture3DOES`](../../docs/core_catalog/bindings/image.lm2#L13313)
+- [`image.gpu\glFramebufferTexture3DOES`](../../docs/core_catalog/bindings/image.lm2#L13313)
 
   **Call shape [`glFramebufferTexture3DOES`](../../docs/core_catalog/bindings/image.lm2#L13313):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTexture3DOES(input_target input_attachment input_textarget input_texture input_level input_zoffset)
+  image.gpu\sdl\glFramebufferTexture3DOES(input_target input_attachment input_textarget input_texture input_level input_zoffset)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:593](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-593) · [LMX adapter: image.lm2:13301](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13301) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1308,12 +1308,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureARB`](../../docs/core_catalog/bindings/image.lm2#L15502)
+- [`image.gpu\glFramebufferTextureARB`](../../docs/core_catalog/bindings/image.lm2#L15502)
 
   **Call shape [`glFramebufferTextureARB`](../../docs/core_catalog/bindings/image.lm2#L15502):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureARB(input_target input_attachment input_texture input_level)
+  image.gpu\sdl\glFramebufferTextureARB(input_target input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:3652](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3652) · [LMX adapter: image.lm2:15482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15482) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1324,12 +1324,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L15511)
+- [`image.gpu\glFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L15511)
 
   **Call shape [`glFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L15511):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureEXT(input_target input_attachment input_texture input_level)
+  image.gpu\sdl\glFramebufferTextureEXT(input_target input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:10414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10414) · [LMX adapter: image.lm2:15482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15482) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1340,12 +1340,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureFaceARB`](../../docs/core_catalog/bindings/image.lm2#L15543)
+- [`image.gpu\glFramebufferTextureFaceARB`](../../docs/core_catalog/bindings/image.lm2#L15543)
 
   **Call shape [`glFramebufferTextureFaceARB`](../../docs/core_catalog/bindings/image.lm2#L15543):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureFaceARB(input_target input_attachment input_texture input_level input_face)
+  image.gpu\sdl\glFramebufferTextureFaceARB(input_target input_attachment input_texture input_level input_face)
   ```
 
   Source: [SDL_opengl_glext.h:3654](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3654) · [LMX adapter: image.lm2:15531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15531) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1356,12 +1356,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L15552)
+- [`image.gpu\glFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L15552)
 
   **Call shape [`glFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L15552):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureFaceEXT(input_target input_attachment input_texture input_level input_face)
+  image.gpu\sdl\glFramebufferTextureFaceEXT(input_target input_attachment input_texture input_level input_face)
   ```
 
   Source: [SDL_opengl_glext.h:10415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10415) · [LMX adapter: image.lm2:15531](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15531) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1372,12 +1372,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L15568)
+- [`image.gpu\glFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L15568)
 
   **Call shape [`glFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L15568):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureLayer(input_target input_attachment input_texture input_level input_layer)
+  image.gpu\sdl\glFramebufferTextureLayer(input_target input_attachment input_texture input_level input_layer)
   ```
 
   Source: [SDL_opengl_glext.h:1579](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1579) · [LMX adapter: image.lm2:15557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15557) · [glFramebufferTextureLayer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTextureLayer.xml)
@@ -1388,12 +1388,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureLayerARB`](../../docs/core_catalog/bindings/image.lm2#L15577)
+- [`image.gpu\glFramebufferTextureLayerARB`](../../docs/core_catalog/bindings/image.lm2#L15577)
 
   **Call shape [`glFramebufferTextureLayerARB`](../../docs/core_catalog/bindings/image.lm2#L15577):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureLayerARB(input_target input_attachment input_texture input_level input_layer)
+  image.gpu\sdl\glFramebufferTextureLayerARB(input_target input_attachment input_texture input_level input_layer)
   ```
 
   Source: [SDL_opengl_glext.h:3653](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3653) · [LMX adapter: image.lm2:15557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15557) · [glFramebufferTextureLayer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTextureLayer.xml)
@@ -1404,12 +1404,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureLayerDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L15604)
+- [`image.gpu\glFramebufferTextureLayerDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L15604)
 
   **Call shape [`glFramebufferTextureLayerDownsampleIMG`](../../docs/core_catalog/bindings/image.lm2#L15604):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureLayerDownsampleIMG(input_target input_attachment input_texture input_level input_layer input_xscale input_yscale)
+  image.gpu\sdl\glFramebufferTextureLayerDownsampleIMG(input_target input_attachment input_texture input_level input_layer input_xscale input_yscale)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2406](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2406) · [LMX adapter: image.lm2:15591](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15591) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1420,12 +1420,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L15586)
+- [`image.gpu\glFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L15586)
 
   **Call shape [`glFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L15586):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureLayerEXT(input_target input_attachment input_texture input_level input_layer)
+  image.gpu\sdl\glFramebufferTextureLayerEXT(input_target input_attachment input_texture input_level input_layer)
   ```
 
   Source: [SDL_opengl_glext.h:8663](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-8663) · [LMX adapter: image.lm2:15557](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15557) · [glFramebufferTextureLayer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTextureLayer.xml)
@@ -1436,12 +1436,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureMultisampleMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15643)
+- [`image.gpu\glFramebufferTextureMultisampleMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15643)
 
   **Call shape [`glFramebufferTextureMultisampleMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15643):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureMultisampleMultiviewOVR(input_target input_attachment input_texture input_level input_samples input_baseViewIndex input_numViews)
+  image.gpu\sdl\glFramebufferTextureMultisampleMultiviewOVR(input_target input_attachment input_texture input_level input_samples input_baseViewIndex input_numViews)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3795](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3795) · [LMX adapter: image.lm2:15627](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15627) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1452,12 +1452,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15622)
+- [`image.gpu\glFramebufferTextureMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15622)
 
   **Call shape [`glFramebufferTextureMultiviewOVR`](../../docs/core_catalog/bindings/image.lm2#L15622):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureMultiviewOVR(input_target input_attachment input_texture input_level input_baseViewIndex input_numViews)
+  image.gpu\sdl\glFramebufferTextureMultiviewOVR(input_target input_attachment input_texture input_level input_baseViewIndex input_numViews)
   ```
 
   Source: [SDL_opengl_glext.h:12283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-12283) · [LMX adapter: image.lm2:15609](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15609) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1468,12 +1468,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferTextureOES`](../../docs/core_catalog/bindings/image.lm2#L15526)
+- [`image.gpu\glFramebufferTextureOES`](../../docs/core_catalog/bindings/image.lm2#L15526)
 
   **Call shape [`glFramebufferTextureOES`](../../docs/core_catalog/bindings/image.lm2#L15526):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferTextureOES(input_target input_attachment input_texture input_level)
+  image.gpu\sdl\glFramebufferTextureOES(input_target input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:396](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-396) · [LMX adapter: image.lm2:15515](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15515) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1484,12 +1484,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L13495)
+- [`image.gpu\glGetFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L13495)
 
   **Call shape [`glGetFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L13495):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferAttachmentParameteriv(input_target input_attachment input_pname input_params)
+  image.gpu\sdl\glGetFramebufferAttachmentParameteriv(input_target input_attachment input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:1575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1575) · [LMX adapter: image.lm2:13485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13485) · [glGetFramebufferAttachmentParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetFramebufferAttachmentParameter.xml)
@@ -1500,12 +1500,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13504)
+- [`image.gpu\glGetFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13504)
 
   **Call shape [`glGetFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L13504):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferAttachmentParameterivEXT(input_target input_attachment input_pname input_params)
+  image.gpu\sdl\glGetFramebufferAttachmentParameterivEXT(input_target input_attachment input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7791](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7791) · [LMX adapter: image.lm2:13485](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-13485) · [glGetFramebufferAttachmentParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetFramebufferAttachmentParameter.xml)
@@ -1516,12 +1516,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L9679)
+- [`image.gpu\glGetFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L9679)
 
   **Call shape [`glGetFramebufferPixelLocalStorageSizeEXT`](../../docs/core_catalog/bindings/image.lm2#L9679):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferPixelLocalStorageSizeEXT(input_target)
+  image.gpu\sdl\glGetFramebufferPixelLocalStorageSizeEXT(input_target)
   ```
 
   <a id="worked-capi_7575af0b4711a8d3"></a>
@@ -1531,10 +1531,10 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   ReadGlGetFramebufferPixelLocalStorageSizeEXT:
-      target :image\gpu\sdl\GLuint
-      return: image\gpu\sdl\GL_APICALL_GLsizei_GL_APIENTRY
+      target :image.gpu\sdl\GLuint
+      return: image.gpu\sdl\GL_APICALL_GLsizei_GL_APIENTRY
       run:
-          return: image\gpu\sdl\glGetFramebufferPixelLocalStorageSizeEXT(target)
+          return: image.gpu\sdl\glGetFramebufferPixelLocalStorageSizeEXT(target)
   ```
 
   Calling `run` yields a `GL_APICALL_GLsizei_GL_APIENTRY` value that another method of the same input type can receive.
@@ -1547,12 +1547,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31257)
+- [`image.gpu\glGetNamedFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31257)
 
   **Call shape [`glGetNamedFramebufferAttachmentParameteriv`](../../docs/core_catalog/bindings/image.lm2#L31257):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedFramebufferAttachmentParameteriv(input_framebuffer input_attachment input_pname input_params)
+  image.gpu\sdl\glGetNamedFramebufferAttachmentParameteriv(input_framebuffer input_attachment input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:3056](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3056) · [LMX adapter: image.lm2:31246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31246) · [glGetFramebufferAttachmentParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetFramebufferAttachmentParameter.xml)
@@ -1563,12 +1563,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31265)
+- [`image.gpu\glGetNamedFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31265)
 
   **Call shape [`glGetNamedFramebufferAttachmentParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L31265):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedFramebufferAttachmentParameterivEXT(input_framebuffer input_attachment input_pname input_params)
+  image.gpu\sdl\glGetNamedFramebufferAttachmentParameterivEXT(input_framebuffer input_attachment input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7539) · [LMX adapter: image.lm2:31246](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31246) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1579,12 +1579,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L32800)
+- [`image.gpu\glNamedFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L32800)
 
   **Call shape [`glNamedFramebufferTexture`](../../docs/core_catalog/bindings/image.lm2#L32800):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTexture(input_framebuffer input_attachment input_texture input_level)
+  image.gpu\sdl\glNamedFramebufferTexture(input_framebuffer input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:3042](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3042) · [LMX adapter: image.lm2:32789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32789) · [glFramebufferTexture.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTexture.xml)
@@ -1595,12 +1595,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L31165)
+- [`image.gpu\glNamedFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L31165)
 
   **Call shape [`glNamedFramebufferTexture1DEXT`](../../docs/core_catalog/bindings/image.lm2#L31165):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTexture1DEXT(input_framebuffer input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glNamedFramebufferTexture1DEXT(input_framebuffer input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:7535](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7535) · [LMX adapter: image.lm2:31153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31153) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1611,12 +1611,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L31174)
+- [`image.gpu\glNamedFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L31174)
 
   **Call shape [`glNamedFramebufferTexture2DEXT`](../../docs/core_catalog/bindings/image.lm2#L31174):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTexture2DEXT(input_framebuffer input_attachment input_textarget input_texture input_level)
+  image.gpu\sdl\glNamedFramebufferTexture2DEXT(input_framebuffer input_attachment input_textarget input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:7536](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7536) · [LMX adapter: image.lm2:31153](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31153) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1627,12 +1627,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31192)
+- [`image.gpu\glNamedFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31192)
 
   **Call shape [`glNamedFramebufferTexture3DEXT`](../../docs/core_catalog/bindings/image.lm2#L31192):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTexture3DEXT(input_framebuffer input_attachment input_textarget input_texture input_level input_zoffset)
+  image.gpu\sdl\glNamedFramebufferTexture3DEXT(input_framebuffer input_attachment input_textarget input_texture input_level input_zoffset)
   ```
 
   Source: [SDL_opengl_glext.h:7537](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7537) · [LMX adapter: image.lm2:31179](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31179) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1643,12 +1643,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L32808)
+- [`image.gpu\glNamedFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L32808)
 
   **Call shape [`glNamedFramebufferTextureEXT`](../../docs/core_catalog/bindings/image.lm2#L32808):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTextureEXT(input_framebuffer input_attachment input_texture input_level)
+  image.gpu\sdl\glNamedFramebufferTextureEXT(input_framebuffer input_attachment input_texture input_level)
   ```
 
   Source: [SDL_opengl_glext.h:7547](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7547) · [LMX adapter: image.lm2:32789](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32789) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1659,12 +1659,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L32826)
+- [`image.gpu\glNamedFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L32826)
 
   **Call shape [`glNamedFramebufferTextureFaceEXT`](../../docs/core_catalog/bindings/image.lm2#L32826):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTextureFaceEXT(input_framebuffer input_attachment input_texture input_level input_face)
+  image.gpu\sdl\glNamedFramebufferTextureFaceEXT(input_framebuffer input_attachment input_texture input_level input_face)
   ```
 
   Source: [SDL_opengl_glext.h:7549](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7549) · [LMX adapter: image.lm2:32813](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32813) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1675,12 +1675,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L32843)
+- [`image.gpu\glNamedFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L32843)
 
   **Call shape [`glNamedFramebufferTextureLayer`](../../docs/core_catalog/bindings/image.lm2#L32843):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTextureLayer(input_framebuffer input_attachment input_texture input_level input_layer)
+  image.gpu\sdl\glNamedFramebufferTextureLayer(input_framebuffer input_attachment input_texture input_level input_layer)
   ```
 
   Source: [SDL_opengl_glext.h:3043](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3043) · [LMX adapter: image.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32831) · [glFramebufferTextureLayer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferTextureLayer.xml)
@@ -1691,12 +1691,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L32852)
+- [`image.gpu\glNamedFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L32852)
 
   **Call shape [`glNamedFramebufferTextureLayerEXT`](../../docs/core_catalog/bindings/image.lm2#L32852):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferTextureLayerEXT(input_framebuffer input_attachment input_texture input_level input_layer)
+  image.gpu\sdl\glNamedFramebufferTextureLayerEXT(input_framebuffer input_attachment input_texture input_level input_layer)
   ```
 
   Source: [SDL_opengl_glext.h:7548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7548) · [LMX adapter: image.lm2:32831](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32831) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -1721,12 +1721,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `buffer`, `drawbuffer`, `value`, `depth`, `stencil` | Selected color/auxiliary buffer and clear values. |
 | `attachments`, `numAttachments` | Attachments to invalidate and their count. |
 
-- [`image\gpu\glBlitFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L26882)
+- [`image.gpu\glBlitFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L26882)
 
   **Call shape [`glBlitFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L26882):**
 
   ```lm2
-  image\gpu\sdl\glBlitFramebuffer(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glBlitFramebuffer(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengl_glext.h:1577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1577) · [LMX adapter: image.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26860) · [glBlitFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlitFramebuffer.xml)
@@ -1737,12 +1737,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlitFramebufferANGLE`](../../docs/core_catalog/bindings/image.lm2#L26922)
+- [`image.gpu\glBlitFramebufferANGLE`](../../docs/core_catalog/bindings/image.lm2#L26922)
 
   **Call shape [`glBlitFramebufferANGLE`](../../docs/core_catalog/bindings/image.lm2#L26922):**
 
   ```lm2
-  image\gpu\sdl\glBlitFramebufferANGLE(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glBlitFramebufferANGLE(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:873](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-873) · [LMX adapter: image.lm2:26906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26906) · [gl.xml:8207](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L8207)
@@ -1753,12 +1753,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlitFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L26902)
+- [`image.gpu\glBlitFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L26902)
 
   **Call shape [`glBlitFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L26902):**
 
   ```lm2
-  image\gpu\sdl\glBlitFramebufferEXT(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glBlitFramebufferEXT(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengl_glext.h:7684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7684) · [LMX adapter: image.lm2:26860](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26860) · [glBlitFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlitFramebuffer.xml)
@@ -1769,12 +1769,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L26942)
+- [`image.gpu\glBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L26942)
 
   **Call shape [`glBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L26942):**
 
   ```lm2
-  image\gpu\sdl\glBlitFramebufferNV(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glBlitFramebufferNV(input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2888) · [LMX adapter: image.lm2:26906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-26906) · [glBlitFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlitFramebuffer.xml)
@@ -1785,12 +1785,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glBlitNamedFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L41121)
+- [`image.gpu\glBlitNamedFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L41121)
 
   **Call shape [`glBlitNamedFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L41121):**
 
   ```lm2
-  image\gpu\sdl\glBlitNamedFramebuffer(input_readFramebuffer input_drawFramebuffer input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glBlitNamedFramebuffer(input_readFramebuffer input_drawFramebuffer input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengl_glext.h:3053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3053) · [LMX adapter: image.lm2:41096](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41096) · [glBlitFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glBlitFramebuffer.xml)
@@ -1801,12 +1801,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClearNamedFramebufferfi`](../../docs/core_catalog/bindings/image.lm2#L31806)
+- [`image.gpu\glClearNamedFramebufferfi`](../../docs/core_catalog/bindings/image.lm2#L31806)
 
   **Call shape [`glClearNamedFramebufferfi`](../../docs/core_catalog/bindings/image.lm2#L31806):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedFramebufferfi(input_framebuffer input_buffer input_drawbuffer input_depth input_stencil)
+  image.gpu\sdl\glClearNamedFramebufferfi(input_framebuffer input_buffer input_drawbuffer input_depth input_stencil)
   ```
 
   Source: [SDL_opengl_glext.h:3052](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3052) · [LMX adapter: image.lm2:31793](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31793) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
@@ -1817,12 +1817,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClearNamedFramebufferfv`](../../docs/core_catalog/bindings/image.lm2#L32247)
+- [`image.gpu\glClearNamedFramebufferfv`](../../docs/core_catalog/bindings/image.lm2#L32247)
 
   **Call shape [`glClearNamedFramebufferfv`](../../docs/core_catalog/bindings/image.lm2#L32247):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedFramebufferfv(input_framebuffer input_buffer input_drawbuffer input_value)
+  image.gpu\sdl\glClearNamedFramebufferfv(input_framebuffer input_buffer input_drawbuffer input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3051](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3051) · [LMX adapter: image.lm2:32236](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32236) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
@@ -1833,12 +1833,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClearNamedFramebufferiv`](../../docs/core_catalog/bindings/image.lm2#L32263)
+- [`image.gpu\glClearNamedFramebufferiv`](../../docs/core_catalog/bindings/image.lm2#L32263)
 
   **Call shape [`glClearNamedFramebufferiv`](../../docs/core_catalog/bindings/image.lm2#L32263):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedFramebufferiv(input_framebuffer input_buffer input_drawbuffer input_value)
+  image.gpu\sdl\glClearNamedFramebufferiv(input_framebuffer input_buffer input_drawbuffer input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3049](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3049) · [LMX adapter: image.lm2:32252](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32252) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
@@ -1849,12 +1849,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClearNamedFramebufferuiv`](../../docs/core_catalog/bindings/image.lm2#L32279)
+- [`image.gpu\glClearNamedFramebufferuiv`](../../docs/core_catalog/bindings/image.lm2#L32279)
 
   **Call shape [`glClearNamedFramebufferuiv`](../../docs/core_catalog/bindings/image.lm2#L32279):**
 
   ```lm2
-  image\gpu\sdl\glClearNamedFramebufferuiv(input_framebuffer input_buffer input_drawbuffer input_value)
+  image.gpu\sdl\glClearNamedFramebufferuiv(input_framebuffer input_buffer input_drawbuffer input_value)
   ```
 
   Source: [SDL_opengl_glext.h:3050](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3050) · [LMX adapter: image.lm2:32268](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-32268) · [glClearBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glClearBuffer.xml)
@@ -1865,12 +1865,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDiscardFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L21864)
+- [`image.gpu\glDiscardFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L21864)
 
   **Call shape [`glDiscardFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L21864):**
 
   ```lm2
-  image\gpu\sdl\glDiscardFramebufferEXT(input_target input_numAttachments input_attachments)
+  image.gpu\sdl\glDiscardFramebufferEXT(input_target input_numAttachments input_attachments)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1270) · [LMX adapter: image.lm2:21855](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21855) · [gl.xml:11159](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11159)
@@ -1881,12 +1881,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInvalidateFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21851)
+- [`image.gpu\glInvalidateFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21851)
 
   **Call shape [`glInvalidateFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21851):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateFramebuffer(input_target input_numAttachments input_attachments)
+  image.gpu\sdl\glInvalidateFramebuffer(input_target input_numAttachments input_attachments)
   ```
 
   Source: [SDL_opengl_glext.h:2781](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2781) · [LMX adapter: image.lm2:21842](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21842) · [glInvalidateFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateFramebuffer.xml)
@@ -1897,12 +1897,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInvalidateNamedFramebufferData`](../../docs/core_catalog/bindings/image.lm2#L39512)
+- [`image.gpu\glInvalidateNamedFramebufferData`](../../docs/core_catalog/bindings/image.lm2#L39512)
 
   **Call shape [`glInvalidateNamedFramebufferData`](../../docs/core_catalog/bindings/image.lm2#L39512):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateNamedFramebufferData(input_framebuffer input_numAttachments input_attachments)
+  image.gpu\sdl\glInvalidateNamedFramebufferData(input_framebuffer input_numAttachments input_attachments)
   ```
 
   Source: [SDL_opengl_glext.h:3047](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3047) · [LMX adapter: image.lm2:39503](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39503) · [glInvalidateFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateFramebuffer.xml)
@@ -1913,12 +1913,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInvalidateNamedFramebufferSubData`](../../docs/core_catalog/bindings/image.lm2#L39532)
+- [`image.gpu\glInvalidateNamedFramebufferSubData`](../../docs/core_catalog/bindings/image.lm2#L39532)
 
   **Call shape [`glInvalidateNamedFramebufferSubData`](../../docs/core_catalog/bindings/image.lm2#L39532):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateNamedFramebufferSubData(input_framebuffer input_numAttachments input_attachments input_x input_y input_width input_height)
+  image.gpu\sdl\glInvalidateNamedFramebufferSubData(input_framebuffer input_numAttachments input_attachments input_x input_y input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:3048](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3048) · [LMX adapter: image.lm2:39517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39517) · [glInvalidateSubFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateSubFramebuffer.xml)
@@ -1929,12 +1929,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glInvalidateSubFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21884)
+- [`image.gpu\glInvalidateSubFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21884)
 
   **Call shape [`glInvalidateSubFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L21884):**
 
   ```lm2
-  image\gpu\sdl\glInvalidateSubFramebuffer(input_target input_numAttachments input_attachments input_x input_y input_width input_height)
+  image.gpu\sdl\glInvalidateSubFramebuffer(input_target input_numAttachments input_attachments input_x input_y input_width input_height)
   ```
 
   Source: [SDL_opengl_glext.h:2782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2782) · [LMX adapter: image.lm2:21869](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-21869) · [glInvalidateSubFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glInvalidateSubFramebuffer.xml)
@@ -1945,12 +1945,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMulticastBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L41144)
+- [`image.gpu\glMulticastBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L41144)
 
   **Call shape [`glMulticastBlitFramebufferNV`](../../docs/core_catalog/bindings/image.lm2#L41144):**
 
   ```lm2
-  image\gpu\sdl\glMulticastBlitFramebufferNV(input_srcGpu input_dstGpu input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
+  image.gpu\sdl\glMulticastBlitFramebufferNV(input_srcGpu input_dstGpu input_srcX0 input_srcY0 input_srcX1 input_srcY1 input_dstX0 input_dstY0 input_dstX1 input_dstY1 input_mask input_filter)
   ```
 
   Source: [SDL_opengl_glext.h:10451](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10451) · [LMX adapter: image.lm2:41125](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41125) · [gl.xml:19180](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19180)
@@ -1961,12 +1961,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glClear`](../../docs/core_catalog/bindings/image.lm2#L4750)
+- [`image.gpu\glClear`](../../docs/core_catalog/bindings/image.lm2#L4750)
 
   **Call shape [`glClear`](../../docs/core_catalog/bindings/image.lm2#L4750):**
 
   ```lm2
-  image\gpu\sdl\glClear(input_mask)
+  image.gpu\sdl\glClear(input_mask)
   ```
 
   <a id="worked-capi_86d23852989ac87d"></a>
@@ -1976,7 +1976,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   if: settingsChanged
-      image\gpu\sdl\glClear(mask)
+      image.gpu\sdl\glClear(mask)
       settingsChanged := 0
   ```
 
@@ -2002,12 +2002,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `framebuffers`, `maxFramebuffers`, `numFramebuffers` | Framebuffer output array, capacity and returned object count. |
 | `numsamples`, `pixelindex`, `size` | Sample count, pixel index and output sample-position array size. |
 
-- [`image\gpu\glCheckFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L6192)
+- [`image.gpu\glCheckFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L6192)
 
   **Call shape [`glCheckFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L6192):**
 
   ```lm2
-  image\gpu\sdl\glCheckFramebufferStatus(input_target)
+  image.gpu\sdl\glCheckFramebufferStatus(input_target)
   ```
 
   <a id="worked-capi_f26ac26ea7d3a7ec"></a>
@@ -2017,10 +2017,10 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   ReadGlCheckFramebufferStatus:
-      target :image\gpu\sdl\GLenum
-      return: image\gpu\sdl\GLAPI_GLenum_APIENTRY
+      target :image.gpu\sdl\GLenum
+      return: image.gpu\sdl\GLAPI_GLenum_APIENTRY
       run:
-          return: image\gpu\sdl\glCheckFramebufferStatus(target)
+          return: image.gpu\sdl\glCheckFramebufferStatus(target)
   ```
 
   Calling `run` yields a `GLAPI_GLenum_APIENTRY` value that another method of the same input type can receive.
@@ -2033,12 +2033,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCheckFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L6198)
+- [`image.gpu\glCheckFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L6198)
 
   **Call shape [`glCheckFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L6198):**
 
   ```lm2
-  image\gpu\sdl\glCheckFramebufferStatusEXT(input_target)
+  image.gpu\sdl\glCheckFramebufferStatusEXT(input_target)
   ```
 
   Source: [SDL_opengl_glext.h:7786](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7786) · [LMX adapter: image.lm2:6186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-6186) · [glCheckFramebufferStatus.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCheckFramebufferStatus.xml)
@@ -2049,12 +2049,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCheckNamedFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L30529)
+- [`image.gpu\glCheckNamedFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L30529)
 
   **Call shape [`glCheckNamedFramebufferStatus`](../../docs/core_catalog/bindings/image.lm2#L30529):**
 
   ```lm2
-  image\gpu\sdl\glCheckNamedFramebufferStatus(input_framebuffer input_target)
+  image.gpu\sdl\glCheckNamedFramebufferStatus(input_framebuffer input_target)
   ```
 
   Source: [SDL_opengl_glext.h:3054](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3054) · [LMX adapter: image.lm2:30521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30521) · [glCheckFramebufferStatus.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glCheckFramebufferStatus.xml)
@@ -2065,12 +2065,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glCheckNamedFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L30535)
+- [`image.gpu\glCheckNamedFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L30535)
 
   **Call shape [`glCheckNamedFramebufferStatusEXT`](../../docs/core_catalog/bindings/image.lm2#L30535):**
 
   ```lm2
-  image\gpu\sdl\glCheckNamedFramebufferStatusEXT(input_framebuffer input_target)
+  image.gpu\sdl\glCheckNamedFramebufferStatusEXT(input_framebuffer input_target)
   ```
 
   Source: [SDL_opengl_glext.h:7534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7534) · [LMX adapter: image.lm2:30521](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30521) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2081,12 +2081,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glExtGetFramebuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43375)
+- [`image.gpu\glExtGetFramebuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43375)
 
   **Call shape [`glExtGetFramebuffersQCOM`](../../docs/core_catalog/bindings/image.lm2#L43375):**
 
   ```lm2
-  image\gpu\sdl\glExtGetFramebuffersQCOM(input_framebuffers input_maxFramebuffers input_numFramebuffers)
+  image.gpu\sdl\glExtGetFramebuffersQCOM(input_framebuffers input_maxFramebuffers input_numFramebuffers)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3861](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3861) · [LMX adapter: image.lm2:43366](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-43366) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2097,12 +2097,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L15742)
+- [`image.gpu\glGetFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L15742)
 
   **Call shape [`glGetFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L15742):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferParameterfvAMD(input_target input_pname input_numsamples input_pixelindex input_size input_values)
+  image.gpu\sdl\glGetFramebufferParameterfvAMD(input_target input_pname input_numsamples input_pixelindex input_size input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5773](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5773) · [LMX adapter: image.lm2:15729](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-15729) · [gl.xml:13776](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L13776)
@@ -2113,12 +2113,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16452)
+- [`image.gpu\glGetFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16452)
 
   **Call shape [`glGetFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L16452):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferParameteriv(input_target input_pname input_params)
+  image.gpu\sdl\glGetFramebufferParameteriv(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:2775](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-2775) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [glGetFramebufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetFramebufferParameter.xml)
@@ -2129,12 +2129,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33760)
+- [`image.gpu\glGetFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33760)
 
   **Call shape [`glGetFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33760):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferParameterivEXT(input_framebuffer input_pname input_params)
+  image.gpu\sdl\glGetFramebufferParameterivEXT(input_framebuffer input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7545](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7545) · [LMX adapter: image.lm2:33751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33751) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2145,12 +2145,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetFramebufferParameterivMESA`](../../docs/core_catalog/bindings/image.lm2#L16459)
+- [`image.gpu\glGetFramebufferParameterivMESA`](../../docs/core_catalog/bindings/image.lm2#L16459)
 
   **Call shape [`glGetFramebufferParameterivMESA`](../../docs/core_catalog/bindings/image.lm2#L16459):**
 
   ```lm2
-  image\gpu\sdl\glGetFramebufferParameterivMESA(input_target input_pname input_params)
+  image.gpu\sdl\glGetFramebufferParameterivMESA(input_target input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:9681](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9681) · [LMX adapter: image.lm2:16401](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-16401) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2161,12 +2161,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L33066)
+- [`image.gpu\glGetNamedFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L33066)
 
   **Call shape [`glGetNamedFramebufferParameterfvAMD`](../../docs/core_catalog/bindings/image.lm2#L33066):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedFramebufferParameterfvAMD(input_framebuffer input_pname input_numsamples input_pixelindex input_size input_values)
+  image.gpu\sdl\glGetNamedFramebufferParameterfvAMD(input_framebuffer input_pname input_numsamples input_pixelindex input_size input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5774](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5774) · [LMX adapter: image.lm2:33052](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33052) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2177,12 +2177,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33747)
+- [`image.gpu\glGetNamedFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33747)
 
   **Call shape [`glGetNamedFramebufferParameteriv`](../../docs/core_catalog/bindings/image.lm2#L33747):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedFramebufferParameteriv(input_framebuffer input_pname input_param)
+  image.gpu\sdl\glGetNamedFramebufferParameteriv(input_framebuffer input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:3055](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3055) · [LMX adapter: image.lm2:33738](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33738) · [glGetFramebufferParameter.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glGetFramebufferParameter.xml)
@@ -2193,12 +2193,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glGetNamedFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33767)
+- [`image.gpu\glGetNamedFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33767)
 
   **Call shape [`glGetNamedFramebufferParameterivEXT`](../../docs/core_catalog/bindings/image.lm2#L33767):**
 
   ```lm2
-  image\gpu\sdl\glGetNamedFramebufferParameterivEXT(input_framebuffer input_pname input_params)
+  image.gpu\sdl\glGetNamedFramebufferParameterivEXT(input_framebuffer input_pname input_params)
   ```
 
   Source: [SDL_opengl_glext.h:7577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7577) · [LMX adapter: image.lm2:33751](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-33751) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2209,12 +2209,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L8899)
+- [`image.gpu\glIsFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L8899)
 
   **Call shape [`glIsFramebuffer`](../../docs/core_catalog/bindings/image.lm2#L8899):**
 
   ```lm2
-  image\gpu\sdl\glIsFramebuffer(input_framebuffer)
+  image.gpu\sdl\glIsFramebuffer(input_framebuffer)
   ```
 
   Source: [SDL_opengl_glext.h:1566](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1566) · [LMX adapter: image.lm2:8894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8894) · [glIsFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsFramebuffer.xml)
@@ -2225,12 +2225,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glIsFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8904)
+- [`image.gpu\glIsFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8904)
 
   **Call shape [`glIsFramebufferEXT`](../../docs/core_catalog/bindings/image.lm2#L8904):**
 
   ```lm2
-  image\gpu\sdl\glIsFramebufferEXT(input_framebuffer)
+  image.gpu\sdl\glIsFramebufferEXT(input_framebuffer)
   ```
 
   Source: [SDL_opengl_glext.h:7782](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7782) · [LMX adapter: image.lm2:8894](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-8894) · [glIsFramebuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glIsFramebuffer.xml)
@@ -2241,12 +2241,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glResolveMultisampleFramebufferAPPLE`](../../docs/core_catalog/bindings/image.lm2#L46277)
+- [`image.gpu\glResolveMultisampleFramebufferAPPLE`](../../docs/core_catalog/bindings/image.lm2#L46277)
 
   **Call shape [`glResolveMultisampleFramebufferAPPLE`](../../docs/core_catalog/bindings/image.lm2#L46277):**
 
   ```lm2
-  image\gpu\sdl\glResolveMultisampleFramebufferAPPLE()
+  image.gpu\sdl\glResolveMultisampleFramebufferAPPLE()
   ```
 
   Source: [SDL_opengles2_gl2ext.h:974](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-974) · [LMX adapter: image.lm2:46262](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-46262)
@@ -2268,12 +2268,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `buf`, `bufs`, `n`, `src`, `mode` | Selected read buffer, or draw-buffer array and count. |
 | `index`, `indices`, `location` | Target indices and corresponding shader output locations. |
 
-- [`image\gpu\glFramebufferDrawBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30499)
+- [`image.gpu\glFramebufferDrawBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30499)
 
   **Call shape [`glFramebufferDrawBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30499):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferDrawBufferEXT(input_framebuffer input_mode)
+  image.gpu\sdl\glFramebufferDrawBufferEXT(input_framebuffer input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:7542](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7542) · [LMX adapter: image.lm2:30492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30492) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2284,12 +2284,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L39491)
+- [`image.gpu\glFramebufferDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L39491)
 
   **Call shape [`glFramebufferDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L39491):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferDrawBuffersEXT(input_framebuffer input_n input_bufs)
+  image.gpu\sdl\glFramebufferDrawBuffersEXT(input_framebuffer input_n input_bufs)
   ```
 
   Source: [SDL_opengl_glext.h:7543](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7543) · [LMX adapter: image.lm2:39482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39482) · [gl.xml:12451](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12451)
@@ -2300,12 +2300,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferReadBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30505)
+- [`image.gpu\glFramebufferReadBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30505)
 
   **Call shape [`glFramebufferReadBufferEXT`](../../docs/core_catalog/bindings/image.lm2#L30505):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferReadBufferEXT(input_framebuffer input_mode)
+  image.gpu\sdl\glFramebufferReadBufferEXT(input_framebuffer input_mode)
   ```
 
   Source: [SDL_opengl_glext.h:7544](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7544) · [LMX adapter: image.lm2:30492](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30492) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2316,12 +2316,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L30488)
+- [`image.gpu\glNamedFramebufferDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L30488)
 
   **Call shape [`glNamedFramebufferDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L30488):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferDrawBuffer(input_framebuffer input_buf)
+  image.gpu\sdl\glNamedFramebufferDrawBuffer(input_framebuffer input_buf)
   ```
 
   Source: [SDL_opengl_glext.h:3044](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3044) · [LMX adapter: image.lm2:30476](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30476) · [glDrawBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffer.xml)
@@ -2332,12 +2332,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L39499)
+- [`image.gpu\glNamedFramebufferDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L39499)
 
   **Call shape [`glNamedFramebufferDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L39499):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferDrawBuffers(input_framebuffer input_n input_bufs)
+  image.gpu\sdl\glNamedFramebufferDrawBuffers(input_framebuffer input_n input_bufs)
   ```
 
   Source: [SDL_opengl_glext.h:3045](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3045) · [LMX adapter: image.lm2:39482](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-39482) · [glDrawBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffers.xml)
@@ -2348,12 +2348,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L30517)
+- [`image.gpu\glNamedFramebufferReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L30517)
 
   **Call shape [`glNamedFramebufferReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L30517):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferReadBuffer(input_framebuffer input_src)
+  image.gpu\sdl\glNamedFramebufferReadBuffer(input_framebuffer input_src)
   ```
 
   Source: [SDL_opengl_glext.h:3046](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3046) · [LMX adapter: image.lm2:30509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-30509) · [glReadBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadBuffer.xml)
@@ -2364,12 +2364,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L5817)
+- [`image.gpu\glDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L5817)
 
   **Call shape [`glDrawBuffer`](../../docs/core_catalog/bindings/image.lm2#L5817):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffer(input_mode)
+  image.gpu\sdl\glDrawBuffer(input_mode)
   ```
 
   <a id="worked-capi_13de91a395fb1122"></a>
@@ -2379,7 +2379,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glDrawBuffer(mode)
+      image.gpu\sdl\glDrawBuffer(mode)
       calls += 1
   ```
 
@@ -2393,12 +2393,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L29168)
+- [`image.gpu\glDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L29168)
 
   **Call shape [`glDrawBuffers`](../../docs/core_catalog/bindings/image.lm2#L29168):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffers(input_n input_bufs)
+  image.gpu\sdl\glDrawBuffers(input_n input_bufs)
   ```
 
   Source: [SDL_opengl_glext.h:1041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-1041) · [LMX adapter: image.lm2:29160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29160) · [glDrawBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffers.xml)
@@ -2409,12 +2409,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29175)
+- [`image.gpu\glDrawBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29175)
 
   **Call shape [`glDrawBuffersARB`](../../docs/core_catalog/bindings/image.lm2#L29175):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffersARB(input_n input_bufs)
+  image.gpu\sdl\glDrawBuffersARB(input_n input_bufs)
   ```
 
   Source: [SDL_opengl_glext.h:3421](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3421) · [LMX adapter: image.lm2:29160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29160) · [glDrawBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffers.xml)
@@ -2425,12 +2425,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffersATI`](../../docs/core_catalog/bindings/image.lm2#L29182)
+- [`image.gpu\glDrawBuffersATI`](../../docs/core_catalog/bindings/image.lm2#L29182)
 
   **Call shape [`glDrawBuffersATI`](../../docs/core_catalog/bindings/image.lm2#L29182):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffersATI(input_n input_bufs)
+  image.gpu\sdl\glDrawBuffersATI(input_n input_bufs)
   ```
 
   Source: [SDL_opengl_glext.h:6342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-6342) · [LMX adapter: image.lm2:29160](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29160) · [glDrawBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffers.xml)
@@ -2441,12 +2441,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29194)
+- [`image.gpu\glDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29194)
 
   **Call shape [`glDrawBuffersEXT`](../../docs/core_catalog/bindings/image.lm2#L29194):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffersEXT(input_n input_bufs)
+  image.gpu\sdl\glDrawBuffersEXT(input_n input_bufs)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1349](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1349) · [LMX adapter: image.lm2:29186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29186) · [glDrawBuffers.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glDrawBuffers.xml)
@@ -2457,12 +2457,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffersIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L28249)
+- [`image.gpu\glDrawBuffersIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L28249)
 
   **Call shape [`glDrawBuffersIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L28249):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffersIndexedEXT(input_n input_location input_indices)
+  image.gpu\sdl\glDrawBuffersIndexedEXT(input_n input_location input_indices)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1671](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1671) · [LMX adapter: image.lm2:28240](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-28240) · [gl.xml:11290](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11290)
@@ -2473,12 +2473,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glDrawBuffersNV`](../../docs/core_catalog/bindings/image.lm2#L29200)
+- [`image.gpu\glDrawBuffersNV`](../../docs/core_catalog/bindings/image.lm2#L29200)
 
   **Call shape [`glDrawBuffersNV`](../../docs/core_catalog/bindings/image.lm2#L29200):**
 
   ```lm2
-  image\gpu\sdl\glDrawBuffersNV(input_n input_bufs)
+  image.gpu\sdl\glDrawBuffersNV(input_n input_bufs)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:2794](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-2794) · [LMX adapter: image.lm2:29186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-29186) · [gl.xml:11296](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L11296)
@@ -2489,12 +2489,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L5837)
+- [`image.gpu\glReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L5837)
 
   **Call shape [`glReadBuffer`](../../docs/core_catalog/bindings/image.lm2#L5837):**
 
   ```lm2
-  image\gpu\sdl\glReadBuffer(input_mode)
+  image.gpu\sdl\glReadBuffer(input_mode)
   ```
 
   Source: [SDL_opengl.h:833](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl.h&lang=en#line-833) · [LMX adapter: image.lm2:5788](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5788) · [glReadBuffer.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glReadBuffer.xml)
@@ -2505,12 +2505,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadBufferIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L18258)
+- [`image.gpu\glReadBufferIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L18258)
 
   **Call shape [`glReadBufferIndexedEXT`](../../docs/core_catalog/bindings/image.lm2#L18258):**
 
   ```lm2
-  image\gpu\sdl\glReadBufferIndexedEXT(input_src input_index)
+  image.gpu\sdl\glReadBufferIndexedEXT(input_src input_index)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:1670](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-1670) · [LMX adapter: image.lm2:18251](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-18251) · [gl.xml:22346](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22346)
@@ -2521,12 +2521,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glReadBufferNV`](../../docs/core_catalog/bindings/image.lm2#L5853)
+- [`image.gpu\glReadBufferNV`](../../docs/core_catalog/bindings/image.lm2#L5853)
 
   **Call shape [`glReadBufferNV`](../../docs/core_catalog/bindings/image.lm2#L5853):**
 
   ```lm2
-  image\gpu\sdl\glReadBufferNV(input_mode)
+  image.gpu\sdl\glReadBufferNV(input_mode)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3539](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3539) · [LMX adapter: image.lm2:5848](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-5848) · [gl.xml:22351](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L22351)
@@ -2550,12 +2550,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | `numLayers`, `layer`, `focalPointsPerLayer`, `focalPoint`, `focalX`, `focalY`, `gainX`, `gainY`, `foveaArea` | Foveated-rendering layers/focal points: point count, coordinates, gain and high-detail area. |
 | `requestedFeatures`, `providedFeatures` | Requested and actually available foveated-rendering flags. |
 
-- [`image\gpu\glFramebufferFoveationConfigQCOM`](../../docs/core_catalog/bindings/image.lm2#L41697)
+- [`image.gpu\glFramebufferFoveationConfigQCOM`](../../docs/core_catalog/bindings/image.lm2#L41697)
 
   **Call shape [`glFramebufferFoveationConfigQCOM`](../../docs/core_catalog/bindings/image.lm2#L41697):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferFoveationConfigQCOM(input_framebuffer input_numLayers input_focalPointsPerLayer input_requestedFeatures input_providedFeatures)
+  image.gpu\sdl\glFramebufferFoveationConfigQCOM(input_framebuffer input_numLayers input_focalPointsPerLayer input_requestedFeatures input_providedFeatures)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3898](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3898) · [LMX adapter: image.lm2:41687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41687) · [gl.xml:12463](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12463)
@@ -2566,12 +2566,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41539)
+- [`image.gpu\glFramebufferFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41539)
 
   **Call shape [`glFramebufferFoveationParametersQCOM`](../../docs/core_catalog/bindings/image.lm2#L41539):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferFoveationParametersQCOM(input_framebuffer input_layer input_focalPoint input_focalX input_focalY input_gainX input_gainY input_foveaArea)
+  image.gpu\sdl\glFramebufferFoveationParametersQCOM(input_framebuffer input_layer input_focalPoint input_focalX input_focalY input_gainX input_gainY input_foveaArea)
   ```
 
   Source: [SDL_opengles2_gl2ext.h:3899](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengles2_gl2ext.h&lang=en#line-3899) · [LMX adapter: image.lm2:41526](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41526) · [gl.xml:12471](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12471)
@@ -2582,12 +2582,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L14070)
+- [`image.gpu\glFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L14070)
 
   **Call shape [`glFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L14070):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferParameteri(input_target input_pname input_param)
+  image.gpu\sdl\glFramebufferParameteri(input_target input_pname input_param)
   ```
 
   <a id="worked-capi_90680d3989b4a9b6"></a>
@@ -2597,7 +2597,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   if: hasItem
-      image\gpu\sdl\glFramebufferParameteri(target pname param)
+      image.gpu\sdl\glFramebufferParameteri(target pname param)
       calls += 1
   ```
 
@@ -2611,12 +2611,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferParameteriMESA`](../../docs/core_catalog/bindings/image.lm2#L14077)
+- [`image.gpu\glFramebufferParameteriMESA`](../../docs/core_catalog/bindings/image.lm2#L14077)
 
   **Call shape [`glFramebufferParameteriMESA`](../../docs/core_catalog/bindings/image.lm2#L14077):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferParameteriMESA(input_target input_pname input_param)
+  image.gpu\sdl\glFramebufferParameteriMESA(input_target input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:9680](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-9680) · [LMX adapter: image.lm2:14055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-14055) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2627,12 +2627,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L23159)
+- [`image.gpu\glFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L23159)
 
   **Call shape [`glFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L23159):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferSampleLocationsfvARB(input_target input_start input_count input_v)
+  image.gpu\sdl\glFramebufferSampleLocationsfvARB(input_target input_start input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:4300](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4300) · [LMX adapter: image.lm2:23148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23148) · [gl.xml:12522](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12522)
@@ -2643,12 +2643,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L23167)
+- [`image.gpu\glFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L23167)
 
   **Call shape [`glFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L23167):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferSampleLocationsfvNV(input_target input_start input_count input_v)
+  image.gpu\sdl\glFramebufferSampleLocationsfvNV(input_target input_start input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:11331](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11331) · [LMX adapter: image.lm2:23148](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23148) · [gl.xml:12529](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12529)
@@ -2659,12 +2659,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L23838)
+- [`image.gpu\glFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L23838)
 
   **Call shape [`glFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L23838):**
 
   ```lm2
-  image\gpu\sdl\glFramebufferSamplePositionsfvAMD(input_target input_numsamples input_pixelindex input_values)
+  image.gpu\sdl\glFramebufferSamplePositionsfvAMD(input_target input_numsamples input_pixelindex input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5771](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5771) · [LMX adapter: image.lm2:23828](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-23828) · [gl.xml:12536](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L12536)
@@ -2675,12 +2675,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glMulticastFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41667)
+- [`image.gpu\glMulticastFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41667)
 
   **Call shape [`glMulticastFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41667):**
 
   ```lm2
-  image\gpu\sdl\glMulticastFramebufferSampleLocationsfvNV(input_gpu input_framebuffer input_start input_count input_v)
+  image.gpu\sdl\glMulticastFramebufferSampleLocationsfvNV(input_gpu input_framebuffer input_start input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:10452](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-10452) · [LMX adapter: image.lm2:41656](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41656) · [gl.xml:19233](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19233)
@@ -2691,12 +2691,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L31475)
+- [`image.gpu\glNamedFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L31475)
 
   **Call shape [`glNamedFramebufferParameteri`](../../docs/core_catalog/bindings/image.lm2#L31475):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferParameteri(input_framebuffer input_pname input_param)
+  image.gpu\sdl\glNamedFramebufferParameteri(input_framebuffer input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:3041](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-3041) · [LMX adapter: image.lm2:31466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31466) · [glFramebufferParameteri.xml:1](https://github.com/KhronosGroup/OpenGL-Refpages/blob/4bdf67a73d040f79bd7b087f5c1e588809e1f329/gl4/glFramebufferParameteri.xml)
@@ -2707,12 +2707,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31482)
+- [`image.gpu\glNamedFramebufferParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31482)
 
   **Call shape [`glNamedFramebufferParameteriEXT`](../../docs/core_catalog/bindings/image.lm2#L31482):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferParameteriEXT(input_framebuffer input_pname input_param)
+  image.gpu\sdl\glNamedFramebufferParameteriEXT(input_framebuffer input_pname input_param)
   ```
 
   Source: [SDL_opengl_glext.h:7576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-7576) · [LMX adapter: image.lm2:31466](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-31466) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2723,12 +2723,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L41413)
+- [`image.gpu\glNamedFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L41413)
 
   **Call shape [`glNamedFramebufferSampleLocationsfvARB`](../../docs/core_catalog/bindings/image.lm2#L41413):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferSampleLocationsfvARB(input_framebuffer input_start input_count input_v)
+  image.gpu\sdl\glNamedFramebufferSampleLocationsfvARB(input_framebuffer input_start input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:4301](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-4301) · [LMX adapter: image.lm2:41403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41403) · [gl.xml:19433](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19433)
@@ -2739,12 +2739,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41421)
+- [`image.gpu\glNamedFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41421)
 
   **Call shape [`glNamedFramebufferSampleLocationsfvNV`](../../docs/core_catalog/bindings/image.lm2#L41421):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferSampleLocationsfvNV(input_framebuffer input_start input_count input_v)
+  image.gpu\sdl\glNamedFramebufferSampleLocationsfvNV(input_framebuffer input_start input_count input_v)
   ```
 
   Source: [SDL_opengl_glext.h:11332](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-11332) · [LMX adapter: image.lm2:41403](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41403) · [gl.xml:19440](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml#L19440)
@@ -2755,12 +2755,12 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\glNamedFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L41763)
+- [`image.gpu\glNamedFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L41763)
 
   **Call shape [`glNamedFramebufferSamplePositionsfvAMD`](../../docs/core_catalog/bindings/image.lm2#L41763):**
 
   ```lm2
-  image\gpu\sdl\glNamedFramebufferSamplePositionsfvAMD(input_framebuffer input_numsamples input_pixelindex input_values)
+  image.gpu\sdl\glNamedFramebufferSamplePositionsfvAMD(input_framebuffer input_numsamples input_pixelindex input_values)
   ```
 
   Source: [SDL_opengl_glext.h:5772](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsdl3%2Finclude%2FSDL3%2FSDL_opengl_glext.h&lang=en#line-5772) · [LMX adapter: image.lm2:41754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-41754) · [gl.xml:1](https://github.com/KhronosGroup/OpenGL-Registry/blob/6af574a14089ccfee87efe230ebcdd8742859813/xml/gl.xml)
@@ -2780,14 +2780,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 | --- | --- |
 | `fb`, `desc` | Framebuffer and its attachment/state description. |
 
-- [`image\gpu\sfb_resize`](../../docs/core_catalog/bindings/image.lm2#L55318)
+- [`image.gpu\sfb_resize`](../../docs/core_catalog/bindings/image.lm2#L55318)
 
   resize internal images (no-op if resize isn't needed), return true when images had to be re-created
 
   **Call shape [`sfb_resize`](../../docs/core_catalog/bindings/image.lm2#L55318):**
 
   ```lm2
-  image\gpu\sokol\sfb_resize(input_fb input_desc)
+  image.gpu\sokol\sfb_resize(input_fb input_desc)
   ```
 
   <a id="worked-capi_52e8da7ad0fd667e"></a>
@@ -2797,7 +2797,7 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sfb_resize(fb desc)
+  flag :native_bool image.gpu\sokol\sfb_resize(fb desc)
   if: flag
       matches += 1
   ```
@@ -2814,14 +2814,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_setup`](../../docs/core_catalog/bindings/image.lm2#L56522)
+- [`image.gpu\sfb_setup`](../../docs/core_catalog/bindings/image.lm2#L56522)
 
   setup sokol-framebuffer
 
   **Call shape [`sfb_setup`](../../docs/core_catalog/bindings/image.lm2#L56522):**
 
   ```lm2
-  image\gpu\sokol\sfb_setup(input_desc)
+  image.gpu\sokol\sfb_setup(input_desc)
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5506) · [LMX adapter: image.lm2:56517](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56517)
@@ -2834,14 +2834,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56255)
+- [`image.gpu\sfb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56255)
 
   shutdown sokol-framebuffer
 
   **Call shape [`sfb_shutdown`](../../docs/core_catalog/bindings/image.lm2#L56255):**
 
   ```lm2
-  image\gpu\sokol\sfb_shutdown()
+  image.gpu\sokol\sfb_shutdown()
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5517](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5517) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -2854,14 +2854,14 @@ For example, one pass renders a scene into a texture and a second pass samples t
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sfb_update`](../../docs/core_catalog/bindings/image.lm2#L55330)
+- [`image.gpu\sfb_update`](../../docs/core_catalog/bindings/image.lm2#L55330)
 
   update framebuffer and/or color palette content (must be called outside any sokol-gfx pass)
 
   **Call shape [`sfb_update`](../../docs/core_catalog/bindings/image.lm2#L55330):**
 
   ```lm2
-  image\gpu\sokol\sfb_update(input_fb input_desc)
+  image.gpu\sokol\sfb_update(input_fb input_desc)
   ```
 
   **Implementation in header:** [sokol_framebuffer.h:5648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_framebuffer.h&lang=en#line-5648) · [LMX adapter: image.lm2:55323](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55323)

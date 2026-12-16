@@ -25,12 +25,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
 `details`, `result`, `err` — Details supplies a Cute Net failure message; is_error tests result. Err is a lwIP code to convert to errno or text. Success and the ENet version query take no arguments.
 
-- [`net\cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3692)
+- [`net.cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3692)
 
   **Call shape [`cn_error_failure`](../../docs/core_catalog/bindings/net.lm2#L3692):**
 
   ```lm2
-  net\cute_net\cn_error_failure(input_details)
+  net.cute_net\cn_error_failure(input_details)
   ```
 
   **Implementation in header:** [cute_net.h:576](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-576) · [LMX adapter: net.lm2:3687](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3687)
@@ -43,12 +43,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4065)
+- [`net.cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4065)
 
   **Call shape [`cn_error_success`](../../docs/core_catalog/bindings/net.lm2#L4065):**
 
   ```lm2
-  net\cute_net\cn_error_success()
+  net.cute_net\cn_error_success()
   ```
 
   **Implementation in header:** [cute_net.h:577](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-577) · [LMX adapter: net.lm2:4060](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-4060)
@@ -61,12 +61,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3671)
+- [`net.cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3671)
 
   **Call shape [`cn_is_error`](../../docs/core_catalog/bindings/net.lm2#L3671):**
 
   ```lm2
-  net\cute_net\cn_is_error(input_result)
+  net.cute_net\cn_is_error(input_result)
   ```
 
   **Implementation in header:** [cute_net.h:575](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcute_headers%2Fcute_net.h&lang=en#line-575) · [LMX adapter: net.lm2:3666](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-3666)
@@ -79,7 +79,7 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9109)
+- [`net.enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9109)
 
   Gives the linked version of the ENet library.
 
@@ -88,7 +88,7 @@ Error codes and text describe operation outcomes; capability information helps s
   **Call shape [`enet_linked_version`](../../docs/core_catalog/bindings/net.lm2#L9109):**
 
   ```lm2
-  net\enet\enet_linked_version()
+  net.enet\enet_linked_version()
   ```
 
   <a id="worked-capi_e9f8f3732a9cfb93"></a>
@@ -98,9 +98,9 @@ Error codes and text describe operation outcomes; capability information helps s
 
   ```lm2
   ReadEnetLinkedVersion:
-      return: net\enet\ENetVersion
+      return: net.enet\ENetVersion
       run:
-          return: net\enet\enet_linked_version()
+          return: net.enet\enet_linked_version()
   ```
 
   Calling `run` yields a `ENetVersion` value that another method of the same input type can receive.
@@ -115,12 +115,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L18777)
+- [`net.err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L18777)
 
   **Call shape [`err_to_errno`](../../docs/core_catalog/bindings/net.lm2#L18777):**
 
   ```lm2
-  net\lwip\err_to_errno(input_err)
+  net.lwip\err_to_errno(input_err)
   ```
 
   Source: [err.h:110](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-110) · [LMX adapter: net.lm2:18772](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18772)
@@ -131,12 +131,12 @@ Error codes and text describe operation outcomes; capability information helps s
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L18768)
+- [`net.lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L18768)
 
   **Call shape [`lwip_strerr`](../../docs/core_catalog/bindings/net.lm2#L18768):**
 
   ```lm2
-  net\lwip\lwip_strerr(input_err)
+  net.lwip\lwip_strerr(input_err)
   ```
 
   Source: [err.h:104](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ferr.h&lang=en#line-104) · [LMX adapter: net.lm2:18763](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18763)
@@ -159,14 +159,14 @@ Creation and initialization prepare working state; reset returns it to the start
 | `proto`, `name`, `sys` | Proto/sys holds the counters to print; name labels the protocol group. |
 | `sem`, `mutex`, `count`, `timeout`, `ms`, `pval` | Sem/mutex is a synchronization object; count sets the initial semaphore state. Timeout and ms are milliseconds; zero timeout waits indefinitely. Unprotect restores pval returned by protect. |
 
-- [`net\enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9149)
+- [`net.enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9149)
 
   Shuts down ENet globally. Should be called when a program that has initialized ENet exits.
 
   **Call shape [`enet_deinitialize`](../../docs/core_catalog/bindings/net.lm2#L9149):**
 
   ```lm2
-  net\enet\enet_deinitialize()
+  net.enet\enet_deinitialize()
   ```
 
   **C implementation — source variants:** [unix.c:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-73) · [win32.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-38)
@@ -179,7 +179,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9133)
+- [`net.enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9133)
 
   Initializes ENet globally. Must be called prior to using any functions in ENet.
 
@@ -188,7 +188,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`enet_initialize`](../../docs/core_catalog/bindings/net.lm2#L9133):**
 
   ```lm2
-  net\enet\enet_initialize()
+  net.enet\enet_initialize()
   ```
 
   **C implementation — source variants:** [unix.c:67](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-67) · [win32.c:16](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-16)
@@ -201,7 +201,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8648)
+- [`net.enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8648)
 
   Initializes ENet globally and supplies user-overridden callbacks. Must be called prior to using any functions in ENet. Do not use enet_initialize() if you use this variant. Make sure the ENetCallbacks structure is zeroed out so that any additional callbacks added in future versions will be properly ignored.
 
@@ -210,7 +210,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`enet_initialize_with_callbacks`](../../docs/core_catalog/bindings/net.lm2#L8648):**
 
   ```lm2
-  net\enet\enet_initialize_with_callbacks(input_version input_inits)
+  net.enet\enet_initialize_with_callbacks(input_version input_inits)
   ```
 
   **C implementation:** [callbacks.c:11](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-11)
@@ -223,14 +223,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23087)
+- [`net.lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23087)
 
   Use a special, reproducible version of rand() for fuzz tests?
 
   **Call shape [`lwip_fuzz_rand`](../../docs/core_catalog/bindings/net.lm2#L23087):**
 
   ```lm2
-  net\lwip\lwip_fuzz_rand()
+  net.lwip\lwip_fuzz_rand()
   ```
 
   Source: [arch.h:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-385) · [LMX adapter: net.lm2:23081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081) · [arch.h:390](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Farch.h&lang=en#line-390) · [LMX adapter: net.lm2:23081](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23081)
@@ -241,12 +241,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23016)
+- [`net.lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23016)
 
   **Call shape [`lwip_if_indextoname`](../../docs/core_catalog/bindings/net.lm2#L23016):**
 
   ```lm2
-  net\lwip\lwip_if_indextoname(input_ifindex input_ifname)
+  net.lwip\lwip_if_indextoname(input_ifindex input_ifname)
   ```
 
   Source: [if_api.h:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-56) · [LMX adapter: net.lm2:23009](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23009)
@@ -257,12 +257,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18706)
+- [`net.lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18706)
 
   **Call shape [`lwip_if_nametoindex`](../../docs/core_catalog/bindings/net.lm2#L18706):**
 
   ```lm2
-  net\lwip\lwip_if_nametoindex(input_ifname)
+  net.lwip\lwip_if_nametoindex(input_ifname)
   ```
 
   Source: [if_api.h:57](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fif_api.h&lang=en#line-57) · [LMX adapter: net.lm2:18701](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18701)
@@ -273,14 +273,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23197)
+- [`net.lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23197)
 
   Modules initialization
 
   **Call shape [`lwip_init`](../../docs/core_catalog/bindings/net.lm2#L23197):**
 
   ```lm2
-  net\lwip\lwip_init()
+  net.lwip\lwip_init()
   ```
 
   **C implementation:** [init.c:342](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Finit.c&lang=en#line-342)
@@ -293,14 +293,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L19680)
+- [`net.lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L19680)
 
   This can be #defined to itoa() or snprintf(result, bufsize, "%d", number) depending on your platform
 
   **Call shape [`lwip_itoa`](../../docs/core_catalog/bindings/net.lm2#L19680):**
 
   ```lm2
-  net\lwip\lwip_itoa(input_result input_bufsize input_number)
+  net.lwip\lwip_itoa(input_result input_bufsize input_number)
   ```
 
   **C implementation:** [def.c:222](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-222)
@@ -313,14 +313,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L18892)
+- [`net.lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L18892)
 
   This can be #defined to strnistr() depending on your platform
 
   **Call shape [`lwip_strnistr`](../../docs/core_catalog/bindings/net.lm2#L18892):**
 
   ```lm2
-  net\lwip\lwip_strnistr(input_buffer input_token input_n)
+  net.lwip\lwip_strnistr(input_buffer input_token input_n)
   ```
 
   **C implementation:** [def.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-128)
@@ -333,14 +333,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L18900)
+- [`net.lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L18900)
 
   This can be #defined to strnstr() depending on your platform
 
   **Call shape [`lwip_strnstr`](../../docs/core_catalog/bindings/net.lm2#L18900):**
 
   ```lm2
-  net\lwip\lwip_strnstr(input_buffer input_token input_n)
+  net.lwip\lwip_strnstr(input_buffer input_token input_n)
   ```
 
   **C implementation:** [def.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-105)
@@ -353,12 +353,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23700)
+- [`net.netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23700)
 
   **Call shape [`netbuf_chain`](../../docs/core_catalog/bindings/net.lm2#L23700):**
 
   ```lm2
-  net\lwip\netbuf_chain(input_head input_tail)
+  net.lwip\netbuf_chain(input_head input_tail)
   ```
 
   Source: [netbuf.h:80](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-80) · [LMX adapter: net.lm2:23695](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23695)
@@ -369,12 +369,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20314)
+- [`net.netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20314)
 
   **Call shape [`netbuf_data`](../../docs/core_catalog/bindings/net.lm2#L20314):**
 
   ```lm2
-  net\lwip\netbuf_data(input_buf input_dataptr input_len)
+  net.lwip\netbuf_data(input_buf input_dataptr input_len)
   ```
 
   Source: [netbuf.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-82) · [LMX adapter: net.lm2:20305](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20305)
@@ -385,12 +385,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L23681)
+- [`net.netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L23681)
 
   **Call shape [`netbuf_delete`](../../docs/core_catalog/bindings/net.lm2#L23681):**
 
   ```lm2
-  net\lwip\netbuf_delete(input_buf)
+  net.lwip\netbuf_delete(input_buf)
   ```
 
   Source: [netbuf.h:75](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-75) · [LMX adapter: net.lm2:23677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -401,12 +401,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L23686)
+- [`net.netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L23686)
 
   **Call shape [`netbuf_first`](../../docs/core_catalog/bindings/net.lm2#L23686):**
 
   ```lm2
-  net\lwip\netbuf_first(input_buf)
+  net.lwip\netbuf_first(input_buf)
   ```
 
   Source: [netbuf.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-85) · [LMX adapter: net.lm2:23677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -417,14 +417,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23042)
+- [`net.netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23042)
 
   Network buffer functions:
 
   **Call shape [`netbuf_new`](../../docs/core_catalog/bindings/net.lm2#L23042):**
 
   ```lm2
-  net\lwip\netbuf_new()
+  net.lwip\netbuf_new()
   ```
 
   Source: [netbuf.h:73](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-73) · [LMX adapter: net.lm2:23036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036) · [netbuf.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-74) · [LMX adapter: net.lm2:23036](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23036)
@@ -435,12 +435,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L23673)
+- [`net.netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L23673)
 
   **Call shape [`netbuf_next`](../../docs/core_catalog/bindings/net.lm2#L23673):**
 
   ```lm2
-  net\lwip\netbuf_next(input_buf)
+  net.lwip\netbuf_next(input_buf)
   ```
 
   Source: [netbuf.h:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-84) · [LMX adapter: net.lm2:23668](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23668)
@@ -451,12 +451,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20300)
+- [`net.netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20300)
 
   **Call shape [`netbuf_ref`](../../docs/core_catalog/bindings/net.lm2#L20300):**
 
   ```lm2
-  net\lwip\netbuf_ref(input_buf input_dataptr input_size)
+  net.lwip\netbuf_ref(input_buf input_dataptr input_size)
   ```
 
   Source: [netbuf.h:78](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-78) · [LMX adapter: net.lm2:20291](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20291)
@@ -467,14 +467,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display`](../../docs/core_catalog/bindings/net.lm2#L23272)
+- [`net.stats_display`](../../docs/core_catalog/bindings/net.lm2#L23272)
 
   Display of statistics
 
   **Call shape [`stats_display`](../../docs/core_catalog/bindings/net.lm2#L23272):**
 
   ```lm2
-  net\lwip\stats_display()
+  net.lwip\stats_display()
   ```
 
   **C implementation:** [stats.c:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-147)
@@ -487,12 +487,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22186)
+- [`net.stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22186)
 
   **Call shape [`stats_display_proto`](../../docs/core_catalog/bindings/net.lm2#L22186):**
 
   ```lm2
-  net\lwip\stats_display_proto(input_proto input_name)
+  net.lwip\stats_display_proto(input_proto input_name)
   ```
 
   **C implementation:** [stats.c:64](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-64)
@@ -505,12 +505,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24083)
+- [`net.stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24083)
 
   **Call shape [`stats_display_sys`](../../docs/core_catalog/bindings/net.lm2#L24083):**
 
   ```lm2
-  net\lwip\stats_display_sys(input_sys)
+  net.lwip\stats_display_sys(input_sys)
   ```
 
   **C implementation:** [stats.c:131](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-131)
@@ -523,14 +523,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_init`](../../docs/core_catalog/bindings/net.lm2#L23278)
+- [`net.stats_init`](../../docs/core_catalog/bindings/net.lm2#L23278)
 
   Init statistics
 
   **Call shape [`stats_init`](../../docs/core_catalog/bindings/net.lm2#L23278):**
 
   ```lm2
-  net\lwip\stats_init()
+  net.lwip\stats_init()
   ```
 
   **C implementation:** [stats.c:53](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-53)
@@ -543,14 +543,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23078)
+- [`net.sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23078)
 
   sys_prot_t sys_arch_protect(void)
 
   **Call shape [`sys_arch_protect`](../../docs/core_catalog/bindings/net.lm2#L23078):**
 
   ```lm2
-  net\lwip\sys_arch_protect()
+  net.lwip\sys_arch_protect()
   ```
 
   <details>
@@ -580,7 +580,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22718)
+- [`net.sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22718)
 
   semaphores are 1-based because RAM is initialized as 0, which would be valid
 
@@ -589,7 +589,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`sys_arch_sem_wait`](../../docs/core_catalog/bindings/net.lm2#L22718):**
 
   ```lm2
-  net\lwip\sys_arch_sem_wait(input_sem input_timeout)
+  net.lwip\sys_arch_sem_wait(input_sem input_timeout)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:283](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-283) · [port/sys_arch.c:554](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-554) · [win32/sys_arch.c:288](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-288)
@@ -602,14 +602,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L24314)
+- [`net.sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L24314)
 
   void sys_arch_unprotect(sys_prot_t pval)
 
   **Call shape [`sys_arch_unprotect`](../../docs/core_catalog/bindings/net.lm2#L24314):**
 
   ```lm2
-  net\lwip\sys_arch_unprotect(input_pval)
+  net.lwip\sys_arch_unprotect(input_pval)
   ```
 
   <details>
@@ -632,12 +632,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_init`](../../docs/core_catalog/bindings/net.lm2#L23283)
+- [`net.sys_init`](../../docs/core_catalog/bindings/net.lm2#L23283)
 
   **Call shape [`sys_init`](../../docs/core_catalog/bindings/net.lm2#L23283):**
 
   ```lm2
-  net\lwip\sys_init()
+  net.lwip\sys_init()
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-109) · [port/sys_arch.c:762](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-762) · [win32/sys_arch.c:223](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-223)
@@ -650,7 +650,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_jiffies`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb)
+- [`net.sys_jiffies`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_db6dc9cb9846d4fb)
 
   Ticks/jiffies since power up.
 
@@ -666,14 +666,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24336)
+- [`net.sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24336)
 
   Sleep for some ms. Timeouts are NOT processed while sleeping.
 
   **Call shape [`sys_msleep`](../../docs/core_catalog/bindings/net.lm2#L24336):**
 
   ```lm2
-  net\lwip\sys_msleep(input_ms)
+  net.lwip\sys_msleep(input_ms)
   ```
 
   **C implementation:** [sys.c:135](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fsys.c&lang=en#line-135)
@@ -686,12 +686,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24246)
+- [`net.sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24246)
 
   **Call shape [`sys_mutex_lock`](../../docs/core_catalog/bindings/net.lm2#L24246):**
 
   ```lm2
-  net\lwip\sys_mutex_lock(input_mutex)
+  net.lwip\sys_mutex_lock(input_mutex)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:214](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-214) · [port/sys_arch.c:648](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-648) · [win32/sys_arch.c:371](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-371)
@@ -704,7 +704,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24224)
+- [`net.sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24224)
 
   Create a new mutex
 
@@ -713,7 +713,7 @@ Creation and initialization prepare working state; reset returns it to the start
   **Call shape [`sys_mutex_new`](../../docs/core_catalog/bindings/net.lm2#L24224):**
 
   ```lm2
-  net\lwip\sys_mutex_new(input_mutex)
+  net.lwip\sys_mutex_new(input_mutex)
   ```
 
   <a id="worked-capi_99239eb2c34ee346"></a>
@@ -722,7 +722,7 @@ Creation and initialization prepare working state; reset returns it to the start
   Call `sys_mutex_new` once and compare the status with the one expected for this case.
 
   ```lm2
-  observed :net\lwip\err_t net\lwip\sys_mutex_new(mutex)
+  observed :net.lwip\err_t net.lwip\sys_mutex_new(mutex)
   matched :int (observed = expectedStatus)
   ```
 
@@ -738,12 +738,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24251)
+- [`net.sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24251)
 
   **Call shape [`sys_mutex_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24251):**
 
   ```lm2
-  net\lwip\sys_mutex_set_invalid(input_mutex)
+  net.lwip\sys_mutex_set_invalid(input_mutex)
   ```
 
   Source: [sys.h:167](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-167) · [LMX adapter: net.lm2:24237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237) · [sys.h:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-174) · [LMX adapter: net.lm2:24237](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24237)
@@ -754,12 +754,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24256)
+- [`net.sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24256)
 
   **Call shape [`sys_mutex_unlock`](../../docs/core_catalog/bindings/net.lm2#L24256):**
 
   ```lm2
-  net\lwip\sys_mutex_unlock(input_mutex)
+  net.lwip\sys_mutex_unlock(input_mutex)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:225](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-225) · [port/sys_arch.c:656](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-656) · [win32/sys_arch.c:384](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-384)
@@ -772,12 +772,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24233)
+- [`net.sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24233)
 
   **Call shape [`sys_mutex_valid`](../../docs/core_catalog/bindings/net.lm2#L24233):**
 
   ```lm2
-  net\lwip\sys_mutex_valid(input_mutex)
+  net.lwip\sys_mutex_valid(input_mutex)
   ```
 
   Source: [sys.h:157](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-157) · [LMX adapter: net.lm2:24228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228) · [sys.h:164](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-164) · [LMX adapter: net.lm2:24228](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24228)
@@ -788,7 +788,7 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_now`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6)
+- [`net.sys_now`](../../docs/core_catalog/bindings/help/control_extra_lwip.md#method-capi_a863350c59bb80f6)
 
   Time
 
@@ -804,14 +804,14 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22731)
+- [`net.sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22731)
 
   **Result:** ERR_OK if successful, another err_t otherwise
 
   **Call shape [`sys_sem_new`](../../docs/core_catalog/bindings/net.lm2#L22731):**
 
   ```lm2
-  net\lwip\sys_sem_new(input_sem input_count)
+  net.lwip\sys_sem_new(input_sem input_count)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-249) · [port/sys_arch.c:484](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-484) · [win32/sys_arch.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-240)
@@ -824,12 +824,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24279)
+- [`net.sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24279)
 
   **Call shape [`sys_sem_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24279):**
 
   ```lm2
-  net\lwip\sys_sem_set_invalid(input_sem)
+  net.lwip\sys_sem_set_invalid(input_sem)
   ```
 
   Source: [sys.h:239](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-239) · [LMX adapter: net.lm2:24270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270) · [sys.h:246](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-246) · [LMX adapter: net.lm2:24270](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24270)
@@ -840,12 +840,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24284)
+- [`net.sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24284)
 
   **Call shape [`sys_sem_signal`](../../docs/core_catalog/bindings/net.lm2#L24284):**
 
   ```lm2
-  net\lwip\sys_sem_signal(input_sem)
+  net.lwip\sys_sem_signal(input_sem)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:270](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-270) · [port/sys_arch.c:589](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-589) · [win32/sys_arch.c:319](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-319)
@@ -858,12 +858,12 @@ Creation and initialization prepare working state; reset returns it to the start
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24266)
+- [`net.sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24266)
 
   **Call shape [`sys_sem_valid`](../../docs/core_catalog/bindings/net.lm2#L24266):**
 
   ```lm2
-  net\lwip\sys_sem_valid(input_sem)
+  net.lwip\sys_sem_valid(input_sem)
   ```
 
   Source: [sys.h:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-229) · [LMX adapter: net.lm2:24261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261) · [sys.h:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-236) · [LMX adapter: net.lm2:24261](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24261)
@@ -885,12 +885,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 | `buf`, `mutex`, `sem` | Buf is the netbuf whose payload alloc/free creates or releases. Mutex/sem is the synchronization object to release. |
 | `name`, `index` | Stats_display reads mem statistics; name labels memory, and index identifies the pool. |
 
-- [`net\enet_free`](../../docs/core_catalog/bindings/net.lm2#L9158)
+- [`net.enet_free`](../../docs/core_catalog/bindings/net.lm2#L9158)
 
   **Call shape [`enet_free`](../../docs/core_catalog/bindings/net.lm2#L9158):**
 
   ```lm2
-  net\enet\enet_free(input_arg1)
+  net.enet\enet_free(input_arg1)
   ```
 
   **C implementation:** [callbacks.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-49)
@@ -903,12 +903,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9291)
+- [`net.enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9291)
 
   **Call shape [`enet_malloc`](../../docs/core_catalog/bindings/net.lm2#L9291):**
 
   ```lm2
-  net\enet\enet_malloc(input_arg1)
+  net.enet\enet_malloc(input_arg1)
   ```
 
   **C implementation:** [callbacks.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fcallbacks.c&lang=en#line-38)
@@ -921,7 +921,7 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L18843)
+- [`net.mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L18843)
 
   Contiguously allocates enough space for count objects that are size bytes of memory each and returns a pointer to the allocated memory.
 
@@ -930,7 +930,7 @@ Allocation specifies block size; resizing follows the supported content-preserva
   **Call shape [`mem_calloc`](../../docs/core_catalog/bindings/net.lm2#L18843):**
 
   ```lm2
-  net\lwip\mem_calloc(input_count input_size)
+  net.lwip\mem_calloc(input_count input_size)
   ```
 
   <a id="worked-capi_c6d6a60caddff84e"></a>
@@ -939,7 +939,7 @@ Allocation specifies block size; resizing follows the supported content-preserva
   Save the address returned by `mem_calloc` and check it before accessing the data.
 
   ```lm2
-  address :@ net\lwip\mem_calloc(count size)
+  address :@ net.lwip\mem_calloc(count size)
   hasAddress :int (address != 0)
   ```
 
@@ -962,12 +962,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_free`](../../docs/core_catalog/bindings/net.lm2#L23329)
+- [`net.mem_free`](../../docs/core_catalog/bindings/net.lm2#L23329)
 
   **Call shape [`mem_free`](../../docs/core_catalog/bindings/net.lm2#L23329):**
 
   ```lm2
-  net\lwip\mem_free(input_mem)
+  net.lwip\mem_free(input_mem)
   ```
 
   **C implementation — source variants:** [mem.c:215](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-215) · [mem.c:295](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-295) · [mem.c:604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-604)
@@ -980,12 +980,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23321)
+- [`net.mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23321)
 
   **Call shape [`mem_free_callback`](../../docs/core_catalog/bindings/net.lm2#L23321):**
 
   ```lm2
-  net\lwip\mem_free_callback(input_m)
+  net.lwip\mem_free_callback(input_m)
   ```
 
   Source: [tcpip.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftcpip.h&lang=en#line-97) · [LMX adapter: net.lm2:23316](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23316)
@@ -996,12 +996,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_init`](../../docs/core_catalog/bindings/net.lm2#L23214)
+- [`net.mem_init`](../../docs/core_catalog/bindings/net.lm2#L23214)
 
   **Call shape [`mem_init`](../../docs/core_catalog/bindings/net.lm2#L23214):**
 
   ```lm2
-  net\lwip\mem_init()
+  net.lwip\mem_init()
   ```
 
   **C implementation — source variants:** [mem.c:161](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-161) · [mem.c:503](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-503)
@@ -1014,12 +1014,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L18852)
+- [`net.mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L18852)
 
   **Call shape [`mem_malloc`](../../docs/core_catalog/bindings/net.lm2#L18852):**
 
   ```lm2
-  net\lwip\mem_malloc(input_size)
+  net.lwip\mem_malloc(input_size)
   ```
 
   **C implementation — source variants:** [mem.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-194) · [mem.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-238) · [mem.c:818](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-818)
@@ -1032,12 +1032,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\mem_trim`](../../docs/core_catalog/bindings/net.lm2#L19594)
+- [`net.mem_trim`](../../docs/core_catalog/bindings/net.lm2#L19594)
 
   **Call shape [`mem_trim`](../../docs/core_catalog/bindings/net.lm2#L19594):**
 
   ```lm2
-  net\lwip\mem_trim(input_mem input_size)
+  net.lwip\mem_trim(input_mem input_size)
   ```
 
   **C implementation — source variants:** [mem.c:170](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-170) · [mem.c:686](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmem.c&lang=en#line-686)
@@ -1050,14 +1050,14 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\memp_free`](../../docs/core_catalog/bindings/net.lm2#L19503)
+- [`net.memp_free`](../../docs/core_catalog/bindings/net.lm2#L19503)
 
   Put an element back into its pool.
 
   **Call shape [`memp_free`](../../docs/core_catalog/bindings/net.lm2#L19503):**
 
   ```lm2
-  net\lwip\memp_free(input_type input_mem)
+  net.lwip\memp_free(input_type input_mem)
   ```
 
   **C implementation:** [memp.c:420](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-420)
@@ -1070,14 +1070,14 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\memp_init`](../../docs/core_catalog/bindings/net.lm2#L23220)
+- [`net.memp_init`](../../docs/core_catalog/bindings/net.lm2#L23220)
 
   Initializes lwIP built-in pools. Related functions: memp_malloc, memp_free
 
   **Call shape [`memp_init`](../../docs/core_catalog/bindings/net.lm2#L23220):**
 
   ```lm2
-  net\lwip\memp_init()
+  net.lwip\memp_init()
   ```
 
   <details>
@@ -1097,12 +1097,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L18862)
+- [`net.memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L18862)
 
   **Call shape [`memp_malloc`](../../docs/core_catalog/bindings/net.lm2#L18862):**
 
   ```lm2
-  net\lwip\memp_malloc(input_type)
+  net.lwip\memp_malloc(input_type)
   ```
 
   Source: [memp.h:147](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fmemp.h&lang=en#line-147) · [LMX adapter: net.lm2:18857](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-18857)
@@ -1113,12 +1113,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19491)
+- [`net.memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19491)
 
   **Call shape [`memp_malloc_fn`](../../docs/core_catalog/bindings/net.lm2#L19491):**
 
   ```lm2
-  net\lwip\memp_malloc_fn(input_type input_file input_line)
+  net.lwip\memp_malloc_fn(input_type input_file input_line)
   ```
 
   **C implementation:** [memp.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fmemp.c&lang=en#line-339)
@@ -1131,12 +1131,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20326)
+- [`net.netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20326)
 
   **Call shape [`netbuf_alloc`](../../docs/core_catalog/bindings/net.lm2#L20326):**
 
   ```lm2
-  net\lwip\netbuf_alloc(input_buf input_size)
+  net.lwip\netbuf_alloc(input_buf input_size)
   ```
 
   Source: [netbuf.h:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-76) · [LMX adapter: net.lm2:20319](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-20319)
@@ -1147,12 +1147,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L23691)
+- [`net.netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L23691)
 
   **Call shape [`netbuf_free`](../../docs/core_catalog/bindings/net.lm2#L23691):**
 
   ```lm2
-  net\lwip\netbuf_free(input_buf)
+  net.lwip\netbuf_free(input_buf)
   ```
 
   Source: [netbuf.h:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fnetbuf.h&lang=en#line-77) · [LMX adapter: net.lm2:23677](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-23677)
@@ -1163,12 +1163,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22164)
+- [`net.stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22164)
 
   **Call shape [`stats_display_mem`](../../docs/core_catalog/bindings/net.lm2#L22164):**
 
   ```lm2
-  net\lwip\stats_display_mem(input_mem input_name)
+  net.lwip\stats_display_mem(input_mem input_name)
   ```
 
   **C implementation:** [stats.c:105](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-105)
@@ -1181,12 +1181,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22175)
+- [`net.stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22175)
 
   **Call shape [`stats_display_memp`](../../docs/core_catalog/bindings/net.lm2#L22175):**
 
   ```lm2
-  net\lwip\stats_display_memp(input_mem input_index)
+  net.lwip\stats_display_memp(input_mem input_index)
   ```
 
   **C implementation:** [stats.c:116](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fstats.c&lang=en#line-116)
@@ -1199,12 +1199,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24241)
+- [`net.sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24241)
 
   **Call shape [`sys_mutex_free`](../../docs/core_catalog/bindings/net.lm2#L24241):**
 
   ```lm2
-  net\lwip\sys_mutex_free(input_mutex)
+  net.lwip\sys_mutex_free(input_mutex)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:236](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-236) · [port/sys_arch.c:664](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-664) · [win32/sys_arch.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-356)
@@ -1217,12 +1217,12 @@ Allocation specifies block size; resizing follows the supported content-preserva
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24274)
+- [`net.sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24274)
 
   **Call shape [`sys_sem_free`](../../docs/core_catalog/bindings/net.lm2#L24274):**
 
   ```lm2
-  net\lwip\sys_sem_free(input_sem)
+  net.lwip\sys_sem_free(input_sem)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:310](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-310) · [port/sys_arch.c:616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-616) · [win32/sys_arch.c:272](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-272)
@@ -1244,12 +1244,12 @@ Queues retain pending work and event servicing advances communication.
 | `list`, `position`, `data`, `dataFirst`, `dataLast` | List is an ENet list. Insert places data before position; move transfers dataFirst…dataLast before position. Remove removes the element at position. |
 | `mbox`, `size`, `msg`, `timeout` | Mbox is a message queue with size-entry capacity. Post submits pointer msg; fetch returns it through msg. Timeout is milliseconds to wait; zero waits indefinitely. |
 
-- [`net\enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9224)
+- [`net.enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9224)
 
   **Call shape [`enet_list_clear`](../../docs/core_catalog/bindings/net.lm2#L9224):**
 
   ```lm2
-  net\enet\enet_list_clear(input_arg1)
+  net.enet\enet_list_clear(input_arg1)
   ```
 
   **C implementation:** [list.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-14)
@@ -1262,12 +1262,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8462)
+- [`net.enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8462)
 
   **Call shape [`enet_list_insert`](../../docs/core_catalog/bindings/net.lm2#L8462):**
 
   ```lm2
-  net\enet\enet_list_insert(input_arg1 input_arg2)
+  net.enet\enet_list_insert(input_arg1 input_arg2)
   ```
 
   **C implementation:** [list.c:21](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-21)
@@ -1280,12 +1280,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8475)
+- [`net.enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8475)
 
   **Call shape [`enet_list_move`](../../docs/core_catalog/bindings/net.lm2#L8475):**
 
   ```lm2
-  net\enet\enet_list_move(input_arg1 input_arg2 input_arg3)
+  net.enet\enet_list_move(input_arg1 input_arg2 input_arg3)
   ```
 
   **C implementation:** [list.c:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-44)
@@ -1298,12 +1298,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8411)
+- [`net.enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8411)
 
   **Call shape [`enet_list_remove`](../../docs/core_catalog/bindings/net.lm2#L8411):**
 
   ```lm2
-  net\enet\enet_list_remove(input_arg1)
+  net.enet\enet_list_remove(input_arg1)
   ```
 
   **C implementation:** [list.c:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-35)
@@ -1316,12 +1316,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9216)
+- [`net.enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9216)
 
   **Call shape [`enet_list_size`](../../docs/core_catalog/bindings/net.lm2#L9216):**
 
   ```lm2
-  net\enet\enet_list_size(input_arg1)
+  net.enet\enet_list_size(input_arg1)
   ```
 
   **C implementation:** [list.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Flist.c&lang=en#line-62)
@@ -1334,14 +1334,14 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L22704)
+- [`net.sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L22704)
 
   **Result:** SYS_ARCH_TIMEOUT on timeout, any other value if a message has been received
 
   **Call shape [`sys_arch_mbox_fetch`](../../docs/core_catalog/bindings/net.lm2#L22704):**
 
   ```lm2
-  net\lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
+  net.lwip\sys_arch_mbox_fetch(input_mbox input_msg input_timeout)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:385](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-385) · [port/sys_arch.c:415](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-415) · [win32/sys_arch.c:632](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-632)
@@ -1354,7 +1354,7 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L22689)
+- [`net.sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L22689)
 
   **Result:** 0 (milliseconds) if a message has been received
   or SYS_MBOX_EMPTY if the mailbox is empty
@@ -1362,7 +1362,7 @@ Queues retain pending work and event servicing advances communication.
   **Call shape [`sys_arch_mbox_tryfetch`](../../docs/core_catalog/bindings/net.lm2#L22689):**
 
   ```lm2
-  net\lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
+  net.lwip\sys_arch_mbox_tryfetch(input_mbox input_msg)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:418](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-418) · [port/sys_arch.c:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-382) · [win32/sys_arch.c:672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-672)
@@ -1375,12 +1375,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24207)
+- [`net.sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24207)
 
   **Call shape [`sys_mbox_free`](../../docs/core_catalog/bindings/net.lm2#L24207):**
 
   ```lm2
-  net\lwip\sys_mbox_free(input_mbox)
+  net.lwip\sys_mbox_free(input_mbox)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:440](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-440) · [port/sys_arch.c:285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-285) · [win32/sys_arch.c:548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-548)
@@ -1393,14 +1393,14 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L22648)
+- [`net.sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L22648)
 
   **Result:** ERR_OK if successful, another err_t otherwise
 
   **Call shape [`sys_mbox_new`](../../docs/core_catalog/bindings/net.lm2#L22648):**
 
   ```lm2
-  net\lwip\sys_mbox_new(input_mbox input_size)
+  net.lwip\sys_mbox_new(input_mbox input_size)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-321) · [port/sys_arch.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-264) · [win32/sys_arch.c:526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-526)
@@ -1413,12 +1413,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L22676)
+- [`net.sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L22676)
 
   **Call shape [`sys_mbox_post`](../../docs/core_catalog/bindings/net.lm2#L22676):**
 
   ```lm2
-  net\lwip\sys_mbox_post(input_mbox input_msg)
+  net.lwip\sys_mbox_post(input_mbox input_msg)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-336) · [port/sys_arch.c:345](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-345) · [win32/sys_arch.c:565](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-565)
@@ -1431,12 +1431,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24212)
+- [`net.sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24212)
 
   **Call shape [`sys_mbox_set_invalid`](../../docs/core_catalog/bindings/net.lm2#L24212):**
 
   ```lm2
-  net\lwip\sys_mbox_set_invalid(input_mbox)
+  net.lwip\sys_mbox_set_invalid(input_mbox)
   ```
 
   Source: [sys.h:382](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-382) · [LMX adapter: net.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203) · [sys.h:389](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Fsys.h&lang=en#line-389) · [LMX adapter: net.lm2:24203](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-24203)
@@ -1447,12 +1447,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L22660)
+- [`net.sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L22660)
 
   **Call shape [`sys_mbox_trypost`](../../docs/core_catalog/bindings/net.lm2#L22660):**
 
   ```lm2
-  net\lwip\sys_mbox_trypost(input_mbox input_msg)
+  net.lwip\sys_mbox_trypost(input_mbox input_msg)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:347](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-347) · [port/sys_arch.c:302](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-302) · [win32/sys_arch.c:591](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-591)
@@ -1465,12 +1465,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L22666)
+- [`net.sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L22666)
 
   **Call shape [`sys_mbox_trypost_fromisr`](../../docs/core_catalog/bindings/net.lm2#L22666):**
 
   ```lm2
-  net\lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
+  net.lwip\sys_mbox_trypost_fromisr(input_mbox input_msg)
   ```
 
   **C implementation — source variants:** [freertos/sys_arch.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Ffreertos%2Fsys_arch.c&lang=en#line-364) · [port/sys_arch.c:339](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Funix%2Fport%2Fsys_arch.c&lang=en#line-339) · [win32/sys_arch.c:626](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fcontrib%2Fports%2Fwin32%2Fsys_arch.c&lang=en#line-626)
@@ -1483,12 +1483,12 @@ Queues retain pending work and event servicing advances communication.
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24199)
+- [`net.sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24199)
 
   **Call shape [`sys_mbox_valid`](../../docs/core_catalog/bindings/net.lm2#L24199):**
 
   ```lm2
-  net\lwip\sys_mbox_valid(input_mbox)
+  net.lwip\sys_mbox_valid(input_mbox)
   ```
 
   <a id="worked-capi_0d88fc9c0d0eaf71"></a>
@@ -1497,7 +1497,7 @@ Queues retain pending work and event servicing advances communication.
   Compare the result of `sys_mbox_valid` with a reference value `expected` of the same type.
 
   ```lm2
-  int: observed := net\lwip\sys_mbox_valid(mbox), matches := observed = expected
+  int: observed := net.lwip\sys_mbox_valid(mbox), matches := observed = expected
   ```
 
   The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1517,10 +1517,10 @@ Initialize an ENet list with `enet_list_clear` and insert three distinct nodes. 
 
 ```lm2
 QueuedItems:
-    queue :@net\enet\ENetList
+    queue :@net.enet\ENetList
     return: size_t
     run:
-        return: net\enet\enet_list_size(queue)
+        return: net.enet\enet_list_size(queue)
 ```
 
 The function counts 3 nodes, excluding the list’s sentinel.
@@ -1540,14 +1540,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 | `newTimeBase`, `msecs`, `handler`, `arg`, `handler_name` | NewTimeBase sets the ENet clock in milliseconds. Timeout schedules handler(arg) after msecs milliseconds; untimeout cancels the same pair. Handler_name is a diagnostic label; cyclic_timer takes a cyclic-timer description as arg. |
 | `s1`, `s2`, `len` | Memcmp_consttime compares len bytes of spans s1/s2. |
 
-- [`net\enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9123)
+- [`net.enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9123)
 
   Returns the wall-time in milliseconds. Its initial value is unspecified unless otherwise set.
 
   **Call shape [`enet_time_get`](../../docs/core_catalog/bindings/net.lm2#L9123):**
 
   ```lm2
-  net\enet\enet_time_get()
+  net.enet\enet_time_get()
   ```
 
   <a id="worked-capi_ba04ff619bdb43b3"></a>
@@ -1557,9 +1557,9 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   ```lm2
   ReadEnetTimeGet:
-      return: net\enet\enet_uint32
+      return: net.enet\enet_uint32
       run:
-          return: net\enet\enet_time_get()
+          return: net.enet\enet_time_get()
   ```
 
   Calling `run` yields a `enet_uint32` value that another method of the same input type can receive.
@@ -1574,14 +1574,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8440)
+- [`net.enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8440)
 
   Sets the current wall-time in milliseconds.
 
   **Call shape [`enet_time_set`](../../docs/core_catalog/bindings/net.lm2#L8440):**
 
   ```lm2
-  net\enet\enet_time_set(input_arg1)
+  net.enet\enet_time_set(input_arg1)
   ```
 
   **C implementation — source variants:** [unix.c:94](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Funix.c&lang=en#line-94) · [win32.c:58](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fenet%2Fwin32.c&lang=en#line-58)
@@ -1594,14 +1594,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23312)
+- [`net.lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23312)
 
   Timer callback function that calls cyclic->handler() and reschedules itself.
 
   **Call shape [`lwip_cyclic_timer`](../../docs/core_catalog/bindings/net.lm2#L23312):**
 
   ```lm2
-  net\lwip\lwip_cyclic_timer(input_arg)
+  net.lwip\lwip_cyclic_timer(input_arg)
   ```
 
   **C implementation:** [timeouts.c:232](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-232)
@@ -1614,14 +1614,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19129)
+- [`net.lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19129)
 
   This could be #defined to something existing on your platform The goal of this function is to compare memory with constant runtime in order to prevent timing attacks to various parts in the stack. To do that, in contrast to memcmp(), it only returns: 0: equal != 0: not equal
 
   **Call shape [`lwip_memcmp_consttime`](../../docs/core_catalog/bindings/net.lm2#L19129):**
 
   ```lm2
-  net\lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
+  net.lwip\lwip_memcmp_consttime(input_s1 input_s2 input_len)
   ```
 
   **C implementation:** [def.c:274](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-274)
@@ -1634,12 +1634,12 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23092)
+- [`net.sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23092)
 
   **Call shape [`sys_check_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23092):**
 
   ```lm2
-  net\lwip\sys_check_timeouts()
+  net.lwip\sys_check_timeouts()
   ```
 
   **C implementation:** [timeouts.c:355](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-355)
@@ -1652,14 +1652,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23290)
+- [`net.sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23290)
 
   Rebase the timeout times to the current time. This is necessary if sys_check_timeouts() hasn't been called for a long time (e.g. while saving energy) to prevent all timer functions of that period being called.
 
   **Call shape [`sys_restart_timeouts`](../../docs/core_catalog/bindings/net.lm2#L23290):**
 
   ```lm2
-  net\lwip\sys_restart_timeouts()
+  net.lwip\sys_restart_timeouts()
   ```
 
   **C implementation:** [timeouts.c:409](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-409)
@@ -1672,12 +1672,12 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22901)
+- [`net.sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22901)
 
   **Call shape [`sys_timeout`](../../docs/core_catalog/bindings/net.lm2#L22901):**
 
   ```lm2
-  net\lwip\sys_timeout(input_msecs input_handler input_arg)
+  net.lwip\sys_timeout(input_msecs input_handler input_arg)
   ```
 
   **C implementation:** [timeouts.c:290](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-290)
@@ -1690,12 +1690,12 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22916)
+- [`net.sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22916)
 
   **Call shape [`sys_timeout_debug`](../../docs/core_catalog/bindings/net.lm2#L22916):**
 
   ```lm2
-  net\lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
+  net.lwip\sys_timeout_debug(input_msecs input_handler input_arg input_handler_name)
   ```
 
   Source: [timeouts.h:106](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Finclude%2Flwip%2Ftimeouts.h&lang=en#line-106) · [LMX adapter: net.lm2:22906](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fnet.lm2&lang=en#line-22906)
@@ -1706,12 +1706,12 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23033)
+- [`net.sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23033)
 
   **Call shape [`sys_timeouts_get_next_timeout`](../../docs/core_catalog/bindings/net.lm2#L23033):**
 
   ```lm2
-  net\lwip\sys_timeouts_get_next_timeout()
+  net.lwip\sys_timeouts_get_next_timeout()
   ```
 
   **C implementation:** [timeouts.c:128](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-128)
@@ -1724,14 +1724,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23296)
+- [`net.sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23296)
 
   Initialize this module
 
   **Call shape [`sys_timeouts_init`](../../docs/core_catalog/bindings/net.lm2#L23296):**
 
   ```lm2
-  net\lwip\sys_timeouts_init()
+  net.lwip\sys_timeouts_init()
   ```
 
   **C implementation:** [timeouts.c:264](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-264)
@@ -1744,14 +1744,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23098)
+- [`net.sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23098)
 
   Return the time left before the next timeout is due. If no timeouts are enqueued, returns 0xffffffff
 
   **Call shape [`sys_timeouts_sleeptime`](../../docs/core_catalog/bindings/net.lm2#L23098):**
 
   ```lm2
-  net\lwip\sys_timeouts_sleeptime()
+  net.lwip\sys_timeouts_sleeptime()
   ```
 
   **C implementation:** [timeouts.c:431](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-431)
@@ -1764,14 +1764,14 @@ A timer schedules handling after an interval; time queries help determine the ne
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22815)
+- [`net.sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22815)
 
   Go through timeout list (for this task only) and remove the first matching entry (subsequent entries remain untouched), even though the timeout has not triggered yet.
 
   **Call shape [`sys_untimeout`](../../docs/core_catalog/bindings/net.lm2#L22815):**
 
   ```lm2
-  net\lwip\sys_untimeout(input_handler input_arg)
+  net.lwip\sys_untimeout(input_handler input_arg)
   ```
 
   **C implementation:** [timeouts.c:317](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Ftimeouts.c&lang=en#line-317)
@@ -1790,7 +1790,7 @@ Conversions translate integers between host byte order and network representatio
 
 `x` — An integer word to convert between host and network byte order; htons handles 16 bits and htonl handles 32.
 
-- [`net\lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24358)
+- [`net.lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24358)
 
   Convert an u32_t from host- to network byte order.
 
@@ -1799,7 +1799,7 @@ Conversions translate integers between host byte order and network representatio
   **Call shape [`lwip_htonl`](../../docs/core_catalog/bindings/net.lm2#L24358):**
 
   ```lm2
-  net\lwip\lwip_htonl(input_x)
+  net.lwip\lwip_htonl(input_x)
   ```
 
   <a id="worked-capi_d95e7e07688ff430"></a>
@@ -1809,10 +1809,10 @@ Conversions translate integers between host byte order and network representatio
 
   ```lm2
   ReadLwipHtonl:
-      x :net\lwip\u32_t
-      return: net\lwip\u32_t
+      x :net.lwip\u32_t
+      return: net.lwip\u32_t
       run:
-          return: net\lwip\lwip_htonl(x)
+          return: net.lwip\lwip_htonl(x)
   ```
 
   Calling `run` yields a `u32_t` value that another method of the same input type can receive.
@@ -1827,7 +1827,7 @@ Conversions translate integers between host byte order and network representatio
 
   [Explore: How sockets and packets carry bytes between programs](../read.html?doc=html/reading/sockets.en.md&lang=en)
 
-- [`net\lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24326)
+- [`net.lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24326)
 
   Convert an u16_t from host- to network byte order.
 
@@ -1836,7 +1836,7 @@ Conversions translate integers between host byte order and network representatio
   **Call shape [`lwip_htons`](../../docs/core_catalog/bindings/net.lm2#L24326):**
 
   ```lm2
-  net\lwip\lwip_htons(input_x)
+  net.lwip\lwip_htons(input_x)
   ```
 
   **C implementation:** [def.c:76](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flwip%2Fsrc%2Fcore%2Fdef.c&lang=en#line-76)

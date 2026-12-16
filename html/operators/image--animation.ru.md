@@ -37,14 +37,14 @@
 | `table`, `entries`, `color`, `bitmap_fmt`, `bitmap_vt`, `feature` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `gif_out`, `area`, `err` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L68353)
+- [`image.WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L68353)
 
   Анализирует полный файл WebP, заданный 'data'. Для отдельных изображений может отсутствовать только заголовок файла WebP или заголовок файла и заголовок фрагмента. Возвращает object WebPDemuxer при успешном анализе, в противном случае — NULL.
 
   **Форма вызова [`WebPDemux`](../../docs/core_catalog/bindings/image.lm2#L68353):**
 
   ```lm2
-  image\libwebp\WebPDemux(input_data)
+  image.libwebp\WebPDemux(input_data)
   ```
 
   **Реализация в заголовке:** [demux.h:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-97) · [LMX adapter: image.lm2:68346](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68346)
@@ -57,14 +57,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68176)
+- [`image.WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68176)
 
   Освобождает memory, связанную с 'dmux'.
 
   **Форма вызова [`WebPDemuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68176):**
 
   ```lm2
-  image\libwebp\WebPDemuxDelete(input_dmux)
+  image.libwebp\WebPDemuxDelete(input_dmux)
   ```
 
   **Реализация C:** [demux.c:767](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-767)
@@ -77,14 +77,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67606)
+- [`image.WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67606)
 
   Извлекает instance 'chunk_number' чанка с идентификатором 'fourcc' из 'dmux'. 'fourcc'  — array символов, содержащего Fourcc возвращаемого чанка, например "ICCP", "XMP ", "EXIF", etc. Установка 'chunk_number' равным 0 вернет последний фрагмент в наборе. Возвращает true, если чанк найден, и false в противном случае. Доступ к payload фрагмента изображения осуществляется через WebPDemuxGetFrame() и связанные function. Вызовите WebPDemuxReleaseChunkIterator(), когда использование iterator будет завершено. примечание: 'dmux' должен сохраняться на протяжении всего lifetime iterator.
 
   **Форма вызова [`WebPDemuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67606):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
+  image.libwebp\WebPDemuxGetChunk(input_dmux input_fourcc input_chunk_number input_iter)
   ```
 
   **Реализация C:** [demux.c:947](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-947)
@@ -97,14 +97,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67624)
+- [`image.WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67624)
 
   Извлекает frame 'frame_number' из 'dmux'. 'iter->fragment' указывает на frame при возврате из этой function. Установка 'frame_number' равным 0 вернет последний frame изображения. Возвращает false, если 'dmux' равен NULL или frame 'frame_number' отсутствует. Вызовите WebPDemuxReleaseIterator() после завершения использования iterator. примечание: 'dmux' должен сохраняться в течение всего срока службы 'iter'.
 
   **Форма вызова [`WebPDemuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67624):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
+  image.libwebp\WebPDemuxGetFrame(input_dmux input_frame_number input_iter)
   ```
 
   **Реализация C:** [demux.c:875](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-875)
@@ -117,14 +117,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L67586)
+- [`image.WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L67586)
 
   Получите значение 'feature' из 'dmux'. примечание: значения действительны только в том случае, если использовался WebPDemux() или WebPDemuxPartial() вернул состояние > WEBP_DEMUX_PARSING_HEADER. Если 'feature' — WEBP_FF_FORMAT_FLAGS, возвращаемое значение представляет собой побитовую комбинацию значений WebPFeatureFlags. Если 'feature' — WEBP_FF_LOOP_COUNT, WEBP_FF_BACKGROUND_COLOR, , возвращаемое значение имеет смысл только в том случае, если битовый поток анимирован.
 
   **Форма вызова [`WebPDemuxGetI`](../../docs/core_catalog/bindings/image.lm2#L67586):**
 
   ```lm2
-  image\libwebp\WebPDemuxGetI(input_dmux input_feature)
+  image.libwebp\WebPDemuxGetI(input_dmux input_feature)
   ```
 
   **Реализация C:** [demux.c:787](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-787)
@@ -137,14 +137,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L67504)
+- [`image.WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L67504)
 
   Внутренняя, с проверкой версии, точка входа
 
   **Форма вызова [`WebPDemuxInternal`](../../docs/core_catalog/bindings/image.lm2#L67504):**
 
   ```lm2
-  image\libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
+  image.libwebp\WebPDemuxInternal(input_arg1 input_arg2 input_arg3 input_arg4)
   ```
 
   **Реализация C:** [demux.c:708](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-708)
@@ -157,14 +157,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L68075)
+- [`image.WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L68075)
 
   Устанавливает 'iter->chunk' так, чтобы он указывал на следующий ('iter->chunk_num' + 1) или предыдущий ('iter->chunk_num' - 1) чанк. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
   **Форма вызова [`WebPDemuxNextChunk`](../../docs/core_catalog/bindings/image.lm2#L68075):**
 
   ```lm2
-  image\libwebp\WebPDemuxNextChunk(input_iter)
+  image.libwebp\WebPDemuxNextChunk(input_iter)
   ```
 
   **Реализация C:** [demux.c:957](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-957)
@@ -177,14 +177,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L68199)
+- [`image.WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L68199)
 
   Устанавливает 'iter->fragment' так, чтобы он указывал на следующий ('iter->frame_num' + 1) или предыдущий ('iter->frame_num' - 1) frame. Эти function не зацикливаются. Возвращает true в случае успеха и false в противном случае.
 
   **Форма вызова [`WebPDemuxNextFrame`](../../docs/core_catalog/bindings/image.lm2#L68199):**
 
   ```lm2
-  image\libwebp\WebPDemuxNextFrame(input_iter)
+  image.libwebp\WebPDemuxNextFrame(input_iter)
   ```
 
   **Реализация C:** [demux.c:883](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-883)
@@ -197,14 +197,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L67534)
+- [`image.WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L67534)
 
   Анализирует возможно неполный файл WebP, заданный 'data'. Если 'state' не NULL, он будет установлен для указания состояния демультиплексора. Возвращает NULL в случае ошибки или если данных недостаточно для начала анализа; и object WebPDemuxer при успешном анализе. Обратите внимание, что WebPDemuxer сохраняет внутренние pointer на сегмент memory 'data'. Если эти данные нестабильны, object демультиплексора следует удалить (путем вызова WebPDemuxDelete()) и повторного вызова WebPDemuxPartial() для новых данных. Обычно это недорогая операция.
 
   **Форма вызова [`WebPDemuxPartial`](../../docs/core_catalog/bindings/image.lm2#L67534):**
 
   ```lm2
-  image\libwebp\WebPDemuxPartial(input_data input_state)
+  image.libwebp\WebPDemuxPartial(input_data input_state)
   ```
 
   **Реализация в заголовке:** [demux.h:109](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fdemux.h&lang=ru#line-109) · [LMX adapter: image.lm2:67522](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67522)
@@ -217,12 +217,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L68080)
+- [`image.WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L68080)
 
   **Форма вызова [`WebPDemuxPrevChunk`](../../docs/core_catalog/bindings/image.lm2#L68080):**
 
   ```lm2
-  image\libwebp\WebPDemuxPrevChunk(input_iter)
+  image.libwebp\WebPDemuxPrevChunk(input_iter)
   ```
 
   **Реализация C:** [demux.c:966](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-966)
@@ -235,12 +235,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L68204)
+- [`image.WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L68204)
 
   **Форма вызова [`WebPDemuxPrevFrame`](../../docs/core_catalog/bindings/image.lm2#L68204):**
 
   ```lm2
-  image\libwebp\WebPDemuxPrevFrame(input_iter)
+  image.libwebp\WebPDemuxPrevFrame(input_iter)
   ```
 
   **Реализация C:** [demux.c:888](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-888)
@@ -253,14 +253,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L68090)
+- [`image.WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L68090)
 
   Освобождает всю memory, связанную с 'iter'. Должен быть вызван перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
   **Форма вызова [`WebPDemuxReleaseChunkIterator`](../../docs/core_catalog/bindings/image.lm2#L68090):**
 
   ```lm2
-  image\libwebp\WebPDemuxReleaseChunkIterator(input_iter)
+  image.libwebp\WebPDemuxReleaseChunkIterator(input_iter)
   ```
 
   **Реализация C:** [demux.c:975](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-975)
@@ -273,14 +273,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L68214)
+- [`image.WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L68214)
 
   Освобождает всю memory, связанную с 'iter'. Должен вызываться перед любыми последующими вызовами WebPDemuxGetChunk() на том же итере. Кроме того, его необходимо вызывать перед уничтожением связанного WebPDemuxer с помощью WebPDemuxDelete().
 
   **Форма вызова [`WebPDemuxReleaseIterator`](../../docs/core_catalog/bindings/image.lm2#L68214):**
 
   ```lm2
-  image\libwebp\WebPDemuxReleaseIterator(input_iter)
+  image.libwebp\WebPDemuxReleaseIterator(input_iter)
   ```
 
   **Реализация C:** [demux.c:894](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fdemux%2Fdemux.c&lang=ru#line-894)
@@ -293,14 +293,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67960)
+- [`image.WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67960)
 
   ------------------------------------------------------------------------------
 
   **Форма вызова [`WebPGetDemuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67960):**
 
   ```lm2
-  image\libwebp\WebPGetDemuxVersion()
+  image.libwebp\WebPGetDemuxVersion()
   ```
 
   <a id="worked-capi_63dd141c89e87558"></a>
@@ -310,7 +310,7 @@
 
   ```lm2
   int:
-      versionCode := image\libwebp\WebPGetDemuxVersion()
+      versionCode := image.libwebp\WebPGetDemuxVersion()
       sameVersion := versionCode = expectedVersion
   ```
 
@@ -333,12 +333,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2555)
+- [`image.gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2555)
 
   **Форма вызова [`gd_close_gif`](../../docs/core_catalog/bindings/image.lm2#L2555):**
 
   ```lm2
-  image\gifdec\gd_close_gif(input_gif)
+  image.gifdec\gd_close_gif(input_gif)
   ```
 
   **Реализация C:** [gifdec.c:525](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-525)
@@ -351,14 +351,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2547)
+- [`image.gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2547)
 
   Вернуть 1, если получен frame; 0, если есть прицеп GIF; -1 в случае ошибки.
 
   **Форма вызова [`gd_get_frame`](../../docs/core_catalog/bindings/image.lm2#L2547):**
 
   ```lm2
-  image\gifdec\gd_get_frame(input_gif)
+  image.gifdec\gd_get_frame(input_gif)
   ```
 
   **Реализация C:** [gifdec.c:486](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-486)
@@ -371,12 +371,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2536)
+- [`image.gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2536)
 
   **Форма вызова [`gd_is_bgcolor`](../../docs/core_catalog/bindings/image.lm2#L2536):**
 
   ```lm2
-  image\gifdec\gd_is_bgcolor(input_gif input_color)
+  image.gifdec\gd_is_bgcolor(input_gif input_color)
   ```
 
   **Реализация C:** [gifdec.c:513](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-513)
@@ -389,12 +389,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2524)
+- [`image.gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2524)
 
   **Форма вызова [`gd_render_frame`](../../docs/core_catalog/bindings/image.lm2#L2524):**
 
   ```lm2
-  image\gifdec\gd_render_frame(input_gif input_buffer)
+  image.gifdec\gd_render_frame(input_gif input_buffer)
   ```
 
   **Реализация C:** [gifdec.c:506](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-506)
@@ -407,12 +407,12 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2560)
+- [`image.gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2560)
 
   **Форма вызова [`gd_rewind`](../../docs/core_catalog/bindings/image.lm2#L2560):**
 
   ```lm2
-  image\gifdec\gd_rewind(input_gif)
+  image.gifdec\gd_rewind(input_gif)
   ```
 
   **Реализация C:** [gifdec.c:519](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fgifdec%2Fgifdec.c&lang=ru#line-519)
@@ -425,7 +425,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L64405)
+- [`image.nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L64405)
 
   Создайте object NSGIF.
 
@@ -434,7 +434,7 @@
   **Форма вызова [`nsgif_create`](../../docs/core_catalog/bindings/image.lm2#L64405):**
 
   ```lm2
-  image\libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
+  image.libnsgif\nsgif_create(input_bitmap_vt input_bitmap_fmt input_gif_out)
   ```
 
   <details>
@@ -454,14 +454,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L64559)
+- [`image.nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L64559)
 
   Сообщите libnsgif, что все данные gif предоставлены.
 
   **Форма вызова [`nsgif_data_complete`](../../docs/core_catalog/bindings/image.lm2#L64559):**
 
   ```lm2
-  image\libnsgif\nsgif_data_complete(input_gif)
+  image.libnsgif\nsgif_data_complete(input_gif)
   ```
 
   <details>
@@ -485,7 +485,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L64484)
+- [`image.nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L64484)
 
   Сканируйте данные исходного изображения.
 
@@ -494,7 +494,7 @@
   **Форма вызова [`nsgif_data_scan`](../../docs/core_catalog/bindings/image.lm2#L64484):**
 
   ```lm2
-  image\libnsgif\nsgif_data_scan(input_gif input_size input_data)
+  image.libnsgif\nsgif_data_scan(input_gif input_size input_data)
   ```
 
   <details>
@@ -528,14 +528,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L64565)
+- [`image.nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L64565)
 
   Освободите object NSGIF.
 
   **Форма вызова [`nsgif_destroy`](../../docs/core_catalog/bindings/image.lm2#L64565):**
 
   ```lm2
-  image\libnsgif\nsgif_destroy(input_gif)
+  image.libnsgif\nsgif_destroy(input_gif)
   ```
 
   <details>
@@ -555,7 +555,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L64468)
+- [`image.nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L64468)
 
   Приготовьтесь показать frame.
 
@@ -564,7 +564,7 @@
   **Форма вызова [`nsgif_frame_prepare`](../../docs/core_catalog/bindings/image.lm2#L64468):**
 
   ```lm2
-  image\libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
+  image.libnsgif\nsgif_frame_prepare(input_gif input_area input_delay_cs input_frame_new)
   ```
 
   <details>
@@ -588,7 +588,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L64419)
+- [`image.nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L64419)
 
   Получите информацию о GIF из object `nsgif_t`.
 
@@ -597,7 +597,7 @@
   **Форма вызова [`nsgif_get_frame_info`](../../docs/core_catalog/bindings/image.lm2#L64419):**
 
   ```lm2
-  image\libnsgif\nsgif_get_frame_info(input_gif input_frame)
+  image.libnsgif\nsgif_get_frame_info(input_gif input_frame)
   ```
 
   <details>
@@ -617,7 +617,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L64538)
+- [`image.nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L64538)
 
   Получите информацию о GIF из object `nsgif_t`.
 
@@ -626,7 +626,7 @@
   **Форма вызова [`nsgif_get_info`](../../docs/core_catalog/bindings/image.lm2#L64538):**
 
   ```lm2
-  image\libnsgif\nsgif_get_info(input_gif)
+  image.libnsgif\nsgif_get_info(input_gif)
   ```
 
   <details>
@@ -646,14 +646,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L64433)
+- [`image.nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L64433)
 
   Получите глобальную цветовую палитру.
 
   **Форма вызова [`nsgif_global_palette`](../../docs/core_catalog/bindings/image.lm2#L64433):**
 
   ```lm2
-  image\libnsgif\nsgif_global_palette(input_gif input_table input_entries)
+  image.libnsgif\nsgif_global_palette(input_gif input_table input_entries)
   ```
 
   <details>
@@ -677,7 +677,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L64451)
+- [`image.nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L64451)
 
   Получите локальную цветовую палитру для frame.
 
@@ -686,7 +686,7 @@
   **Форма вызова [`nsgif_local_palette`](../../docs/core_catalog/bindings/image.lm2#L64451):**
 
   ```lm2
-  image\libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
+  image.libnsgif\nsgif_local_palette(input_gif input_frame input_table input_entries)
   ```
 
   <details>
@@ -711,7 +711,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L64550)
+- [`image.nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L64550)
 
   Сбросьте анимацию GIF.
 
@@ -720,7 +720,7 @@
   **Форма вызова [`nsgif_reset`](../../docs/core_catalog/bindings/image.lm2#L64550):**
 
   ```lm2
-  image\libnsgif\nsgif_reset(input_gif)
+  image.libnsgif\nsgif_reset(input_gif)
   ```
 
   <details>
@@ -740,14 +740,14 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L64497)
+- [`image.nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L64497)
 
   Настройте обработку небольших задержек frame.
 
   **Форма вызова [`nsgif_set_frame_delay_behaviour`](../../docs/core_catalog/bindings/image.lm2#L64497):**
 
   ```lm2
-  image\libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
+  image.libnsgif\nsgif_set_frame_delay_behaviour(input_gif input_delay_min input_delay_default)
   ```
 
   <details>
@@ -775,7 +775,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L64389)
+- [`image.nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L64389)
 
   Преобразуйте method удаления в string.
 
@@ -784,7 +784,7 @@
   **Форма вызова [`nsgif_str_disposal`](../../docs/core_catalog/bindings/image.lm2#L64389):**
 
   ```lm2
-  image\libnsgif\nsgif_str_disposal(input_disposal)
+  image.libnsgif\nsgif_str_disposal(input_disposal)
   ```
 
   <details>
@@ -804,7 +804,7 @@
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L64526)
+- [`image.nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L64526)
 
   Преобразуйте error code в string.
 
@@ -813,7 +813,7 @@
   **Форма вызова [`nsgif_strerror`](../../docs/core_catalog/bindings/image.lm2#L64526):**
 
   ```lm2
-  image\libnsgif\nsgif_strerror(input_err)
+  image.libnsgif\nsgif_strerror(input_err)
   ```
 
   <details>
@@ -840,11 +840,11 @@
 
 ```lm2
 IsBackground:
-    gif :@image\gifdec\gd_GIF
+    gif :@image.gifdec\gd_GIF
     rgb :@[]uint8_t
     return: int
     run:
-        return: image\gifdec\gd_is_bgcolor(gif rgb)
+        return: image.gifdec\gd_is_bgcolor(gif rgb)
 ```
 
 Результат 1 означает совпадение с фоном текущей палитры.
@@ -862,13 +862,13 @@ IsBackground:
 
 ```lm2
 HasLocalPalette:
-    const: gif :@image\libnsgif\nsgif_t
+    const: gif :@image.libnsgif\nsgif_t
     palette :@[]uint32_t
     entries :@size_t
     return: native_bool
     run:
         frame :uint32_t 0
-        return: image\libnsgif\nsgif_local_palette(gif frame palette entries)
+        return: image.libnsgif\nsgif_local_palette(gif frame palette entries)
 ```
 
 Метод вернёт ложь. Отдельной палитры у кадра нет, поэтому нужно взять общую палитру файла.
@@ -893,14 +893,14 @@ HasLocalPalette:
 | `quality`, `localPalette`, `palSize` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 | `filePointer`, `filename`, `func`, `result` | Приёмник записи или места для результата, области изменения и кода ошибки. |
 
-- [`image\jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64179)
+- [`image.jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64179)
 
   гиф | состояние (возвращено из jo_gif_start)
 
   **Форма вызова [`jo_gif_end`](../../docs/core_catalog/bindings/image.lm2#L64179):**
 
   ```lm2
-  image\jo_gif\jo_gif_end(input_gif)
+  image.jo_gif\jo_gif_end(input_gif)
   ```
 
   Источник: [jo_gif.cpp:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-46) · [jo_gif.cpp:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-47)
@@ -911,14 +911,14 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64169)
+- [`image.jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64169)
 
   гиф | состояние (возвращено из jo_gif_start) rgba | пиксели delayCsec | промежуток времени между frame (в сантисекундах) localPalette | true, если вы хотите, чтобы для этого frame была создана уникальная палитра (не влияет на будущие frame)
 
   **Форма вызова [`jo_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L64169):**
 
   ```lm2
-  image\jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
+  image.jo_gif\jo_gif_frame(input_gif input_rgba input_delayCsec input_localPalette)
   ```
 
   Источник: [jo_gif.cpp:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-40) · [jo_gif.cpp:44](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-44)
@@ -929,14 +929,14 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L64150)
+- [`image.jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L64150)
 
   ширина/высота | то же самое для каждого повтора frame | 0 = повторяться вечно, 1 = повторяться один раз и т. д. palSize | должна быть степенью 2 - 1. so, 255, а не 256.
 
   **Форма вызова [`jo_gif_start`](../../docs/core_catalog/bindings/image.lm2#L64150):**
 
   ```lm2
-  image\jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
+  image.jo_gif\jo_gif_start(input_filename input_width input_height input_repeat input_palSize)
   ```
 
   Источник: [jo_gif.cpp:35](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-35) · [jo_gif.cpp:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fjo_gif%2Fjo_gif.cpp&lang=ru#line-38)
@@ -967,21 +967,21 @@ HasLocalPalette:
               pixels[4 * i + 2] := 0
               pixels[4 * i + 3] := 255
               i += 1
-          writer :image\jo_gif\jo_gif_t image\jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
+          writer :image.jo_gif\jo_gif_t image.jo_gif\jo_gif_start("palette.gif" 4 4 0 255)
           Standard\assert(writer\fp != 0)
-          image\jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
-          image\jo_gif\jo_gif_end(@writer)
-          reader :@image\gifdec\gd_GIF image\gifdec\gd_open_gif("palette.gif")
+          image.jo_gif\jo_gif_frame(@writer @pixels[0] 5 0)
+          image.jo_gif\jo_gif_end(@writer)
+          reader :@image.gifdec\gd_GIF image.gifdec\gd_open_gif("palette.gif")
           Standard\assert(reader != 0 && reader\width = 4 && reader\height = 4)
-          Standard\assert(image\gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
+          Standard\assert(image.gifdec\gd_get_frame(reader) = 1 && reader\gce\delay = 5)
           rgb :[48]uchar
-          image\gifdec\gd_render_frame(reader @rgb[0])
+          image.gifdec\gd_render_frame(reader @rgb[0])
           i := 0
           while: i < 16
               Standard\assert(rgb[3 * i] >= 240 && rgb[3 * i + 1] <= 16 && rgb[3 * i + 2] <= 16)
               i += 1
-          Standard\assert(image\gifdec\gd_get_frame(reader) = 0)
-          image\gifdec\gd_close_gif(reader)
+          Standard\assert(image.gifdec\gd_get_frame(reader) = 0)
+          image.gifdec\gd_close_gif(reader)
           Standard\assert(Standard\remove("palette.gif") = 0)
           Standard\puts("jo_gif: red 4x4 frame, delay = 5 cs")
           return: 0
@@ -991,14 +991,14 @@ HasLocalPalette:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_jo_gif_file.lm3&lang=ru&ref=main#line-1)
 
-- [`image\msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L69919)
+- [`image.msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L69919)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
   **Форма вызова [`msf_gif_begin`](../../docs/core_catalog/bindings/image.lm2#L69919):**
 
   ```lm2
-  image\msf_gif\msf_gif_begin(input_handle input_width input_height)
+  image.msf_gif\msf_gif_begin(input_handle input_width input_height)
   ```
 
   **Реализация в заголовке:** [msf_gif.h:560](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-560) · [LMX adapter: image.lm2:69910](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69910)
@@ -1024,24 +1024,24 @@ HasLocalPalette:
       return: int
       run:
           pixels :[]uchar [255 0 0 255 255 0 0 255 255 0 0 255 255 0 0 255]
-          state :image\msf_gif\MsfGifState
+          state :image.msf_gif\MsfGifState
           Standard\memset(@state 0 sizeof(state))
-          Standard\assert(image\msf_gif\msf_gif_begin(@state 2 2))
-          Standard\assert(image\msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
-          result :image\msf_gif\MsfGifResult image\msf_gif\msf_gif_end(@state)
+          Standard\assert(image.msf_gif\msf_gif_begin(@state 2 2))
+          Standard\assert(image.msf_gif\msf_gif_frame(@state @pixels[0] 10 16 8))
+          result :image.msf_gif\MsfGifResult image.msf_gif\msf_gif_end(@state)
           Standard\assert(result\data != 0 && result\dataSize > 0)
           int:
               width := 0
               height := 0
               channels := 0
-          rgb :@uchar image\stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
+          rgb :@uchar image.stb\stbi_load_from_memory(result\data result\dataSize @width @height @channels 3)
           Standard\assert(rgb != 0 && width = 2 && height = 2)
           i :int 0
           while: i < 4
               Standard\assert(rgb[3 * i] >= 248 && rgb[3 * i + 1] <= 7 && rgb[3 * i + 2] <= 7)
               i += 1
-          image\stb\stbi_image_free(rgb)
-          image\msf_gif\msf_gif_free(result)
+          image.stb\stbi_image_free(rgb)
+          image.msf_gif\msf_gif_free(result)
           Standard\puts("GIF memory encode: 2x2 red, delay = 10 cs")
           return: 0
   ```
@@ -1050,14 +1050,14 @@ HasLocalPalette:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_msf_gif_memory.lm3&lang=ru&ref=main#line-1)
 
-- [`image\msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L69940)
+- [`image.msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L69940)
 
   TO-FILE FUNCTIONS Эти function эквивалентны приведенным выше, но они записывают результаты в файл постепенно, вместо создания buffer в memory. Это может привести к снижению использования memory при сохранении больших изображений GIF, поскольку использование memory ограничено только размером одного frame и не зависит от количества frame. В настоящее время нет причин использовать их, если только вы не находитесь на платформе с ограниченным объемом memory.
 
   **Форма вызова [`msf_gif_begin_to_file`](../../docs/core_catalog/bindings/image.lm2#L69940):**
 
   ```lm2
-  image\msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
+  image.msf_gif\msf_gif_begin_to_file(input_handle input_width input_height input_func input_filePointer)
   ```
 
   <details>
@@ -1081,7 +1081,7 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L69987)
+- [`image.msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L69987)
 
   **Результат:** Блок memory, содержащий данные файла gif или NULL в случае ошибки.
   Вы несете ответственность за его освобождение через `msf_gif_free()`.
@@ -1089,7 +1089,7 @@ HasLocalPalette:
   **Форма вызова [`msf_gif_end`](../../docs/core_catalog/bindings/image.lm2#L69987):**
 
   ```lm2
-  image\msf_gif\msf_gif_end(input_handle)
+  image.msf_gif\msf_gif_end(input_handle)
   ```
 
   <a id="worked-capi_e362bf5394bf3291"></a>
@@ -1099,10 +1099,10 @@ HasLocalPalette:
 
   ```lm2
   ReadMsfGifEnd:
-      handle :@image\msf_gif\MsfGifState
-      return: image\msf_gif\MsfGifResult
+      handle :@image.msf_gif\MsfGifState
+      return: image.msf_gif\MsfGifResult
       run:
-          return: image\msf_gif\msf_gif_end(handle)
+          return: image.msf_gif\msf_gif_end(handle)
   ```
 
   При вызове `run` получим значение типа `MsfGifResult`. Его можно передать следующему методу с таким же типом входа.
@@ -1117,12 +1117,12 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L69996)
+- [`image.msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L69996)
 
   **Форма вызова [`msf_gif_end_to_file`](../../docs/core_catalog/bindings/image.lm2#L69996):**
 
   ```lm2
-  image\msf_gif\msf_gif_end_to_file(input_handle)
+  image.msf_gif\msf_gif_end_to_file(input_handle)
   ```
 
   **Реализация в заголовке:** [msf_gif.h:684](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-684) · [LMX adapter: image.lm2:69991](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69991)
@@ -1135,14 +1135,14 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L69966)
+- [`image.msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L69966)
 
   **Результат:** Ненулевое значение в случае успеха, 0 в случае ошибки.
 
   **Форма вызова [`msf_gif_frame`](../../docs/core_catalog/bindings/image.lm2#L69966):**
 
   ```lm2
-  image\msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
+  image.msf_gif\msf_gif_frame(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
   **Реализация в заголовке:** [msf_gif.h:607](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-607) · [LMX adapter: image.lm2:69945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
@@ -1155,12 +1155,12 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L69975)
+- [`image.msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L69975)
 
   **Форма вызова [`msf_gif_frame_to_file`](../../docs/core_catalog/bindings/image.lm2#L69975):**
 
   ```lm2
-  image\msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
+  image.msf_gif\msf_gif_frame_to_file(input_handle input_pixelData input_centiSecondsPerFrame input_quality input_pitchInBytes)
   ```
 
   **Реализация в заголовке:** [msf_gif.h:673](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-673) · [LMX adapter: image.lm2:69945](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69945)
@@ -1173,12 +1173,12 @@ HasLocalPalette:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L69905)
+- [`image.msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L69905)
 
   **Форма вызова [`msf_gif_free`](../../docs/core_catalog/bindings/image.lm2#L69905):**
 
   ```lm2
-  image\msf_gif\msf_gif_free(input_result)
+  image.msf_gif\msf_gif_free(input_result)
   ```
 
   **Реализация в заголовке:** [msf_gif.h:659](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmsf_gif%2Fmsf_gif.h&lang=ru#line-659) · [LMX adapter: image.lm2:69901](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-69901)
@@ -1199,14 +1199,14 @@ HasLocalPalette:
 ```lm2
 CreateSmallGif:
     const: filename :@char
-    return: image\jo_gif\jo_gif_t
+    return: image.jo_gif\jo_gif_t
     run:
         short:
             width := 16
             height := 16
             repeat := 0
         colors :int 32
-        return: image\jo_gif\jo_gif_start(filename width height repeat colors)
+        return: image.jo_gif\jo_gif_start(filename width height repeat colors)
 ```
 
 Результат хранит состояние записи. Проверьте поле `fp`, затем добавьте кадр через `jo_gif_frame` и завершите файл вызовом `jo_gif_end`.
@@ -1224,11 +1224,11 @@ CreateSmallGif:
 
 ```lm2
 StartAnimation:
-    encoder :@image\msf_gif\MsfGifState
+    encoder :@image.msf_gif\MsfGifState
     return: int
     run:
         int: width := 16, height := 16
-        return: image\msf_gif\msf_gif_begin(encoder width height)
+        return: image.msf_gif\msf_gif_begin(encoder width height)
 ```
 
 Результат 1 разрешает добавлять кадры. Завершите запись через `msf_gif_end`, а после использования освободите полученный буфер через `msf_gif_free`.
@@ -1248,7 +1248,7 @@ StartAnimation:
 | --- | --- |
 | `webp_data`, `src`, `dst` | Описание массива байтов WebP; src читается при копировании, dst получает собственную копию. Clear освобождает данные выбранного описания. |
 
-- [`image\WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L68113)
+- [`image.WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L68113)
 
   Очищает содержимое object 'webp_data' путем вызова WebPFree(). Не освобождает сам object.
 
@@ -1275,7 +1275,7 @@ StartAnimation:
   **Форма вызова [`WebPDataClear`](../../docs/core_catalog/bindings/image.lm2#L68113):**
 
   ```lm2
-  image\libwebp\WebPDataClear(input_webp_data)
+  image.libwebp\WebPDataClear(input_webp_data)
   ```
 
   **Реализация в заголовке:** [mux_types.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-74) · [LMX adapter: image.lm2:68108](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-68108)
@@ -1288,14 +1288,14 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L67517)
+- [`image.WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L67517)
 
   Выделяет необходимое пространство для 'dst' и копирует содержимое 'src'. Возвращает true в случае успеха.
 
   **Форма вызова [`WebPDataCopy`](../../docs/core_catalog/bindings/image.lm2#L67517):**
 
   ```lm2
-  image\libwebp\WebPDataCopy(input_src input_dst)
+  image.libwebp\WebPDataCopy(input_src input_dst)
   ```
 
   **Реализация в заголовке:** [mux_types.h:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux_types.h&lang=ru#line-83) · [LMX adapter: image.lm2:67509](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67509)
@@ -1308,7 +1308,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L68119)
+- [`image.WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L68119)
 
   Инициализирует содержимое object 'webp_data' значениями по умолчанию.
 
@@ -1335,7 +1335,7 @@ StartAnimation:
   **Форма вызова [`WebPDataInit`](../../docs/core_catalog/bindings/image.lm2#L68119):**
 
   ```lm2
-  image\libwebp\WebPDataInit(input_webp_data)
+  image.libwebp\WebPDataInit(input_webp_data)
   ```
 
   <a id="worked-capi_ed404817c844e0d8"></a>
@@ -1345,7 +1345,7 @@ StartAnimation:
 
   ```lm2
   if: settingsChanged
-      image\libwebp\WebPDataInit(webp_data)
+      image.libwebp\WebPDataInit(webp_data)
       settingsChanged := 0
   ```
 
@@ -1375,7 +1375,7 @@ StartAnimation:
 | `frame`, `nth`, `fourcc`, `id`, `num_elements` | Номер кадра/части, идентификатор части и место для её описания или количества. |
 | `params`, `flags`, `copy_data` | Палитра, формат пикселей, настройки качества/контейнера и способ владения копируемыми данными. |
 
-- [`image\WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67973)
+- [`image.WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67973)
 
   ------------------------------------------------------------------------------
 
@@ -1402,7 +1402,7 @@ StartAnimation:
   **Форма вызова [`WebPGetMuxVersion`](../../docs/core_catalog/bindings/image.lm2#L67973):**
 
   ```lm2
-  image\libwebp\WebPGetMuxVersion()
+  image.libwebp\WebPGetMuxVersion()
   ```
 
   <details>
@@ -1422,7 +1422,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L67107)
+- [`image.WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L67107)
 
   Собирает все фрагменты в format WebP RIFF и возвращает в format 'assembled_data'. Эта function также проверяет object мультиплексора. Примечание. Содержимое 'assembled_data' будет проигнорировано и перезаписано. Кроме того, содержимое 'assembled_data' выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). Всегда безопасно вызывать WebPDataClear() по возвращении, даже в случае ошибки. parameter: mux - object (вход/выход), фрагменты которого должны быть собраны. assembled_data - (out) assembled данные WebP.
 
@@ -1454,7 +1454,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxAssemble`](../../docs/core_catalog/bindings/image.lm2#L67107):**
 
   ```lm2
-  image\libwebp\WebPMuxAssemble(input_mux input_assembled_data)
+  image.libwebp\WebPMuxAssemble(input_mux input_assembled_data)
   ```
 
   **Реализация C:** [muxedit.c:610](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-610)
@@ -1467,7 +1467,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L67472)
+- [`image.WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L67472)
 
   Создает object мультиплексирования из необработанных данных, заданных в format WebP RIFF. parameter: битовый поток - (in) данные битового потока в format WebP RIFF copy_data - (in) value 1 указывает, что данные WILL копируются в object мультиплексора, а значение 0 указывает, что данные не будут скопированы. Если данные не копируются, они должны существовать в течение всего времени существования object мультиплексирования.
 
@@ -1497,7 +1497,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxCreate`](../../docs/core_catalog/bindings/image.lm2#L67472):**
 
   ```lm2
-  image\libwebp\WebPMuxCreate(input_bitstream input_copy_data)
+  image.libwebp\WebPMuxCreate(input_bitstream input_copy_data)
   ```
 
   **Реализация в заголовке:** [mux.h:140](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-140) · [LMX adapter: image.lm2:67459](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67459)
@@ -1510,14 +1510,14 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L67487)
+- [`image.WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L67487)
 
   ------------------------------------------------------------------------------ Создайте мультиплексный object из данных WebP-RIFF.
 
   **Форма вызова [`WebPMuxCreateInternal`](../../docs/core_catalog/bindings/image.lm2#L67487):**
 
   ```lm2
-  image\libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
+  image.libwebp\WebPMuxCreateInternal(input_arg1 input_arg2 input_arg3)
   ```
 
   **Реализация C:** [muxread.c:187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-187)
@@ -1530,7 +1530,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68242)
+- [`image.WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68242)
 
   Удаляет object мультиплексирования. parameter: mux - object (вход/выход), который необходимо удалить.
 
@@ -1557,7 +1557,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxDelete`](../../docs/core_catalog/bindings/image.lm2#L68242):**
 
   ```lm2
-  image\libwebp\WebPMuxDelete(input_mux)
+  image.libwebp\WebPMuxDelete(input_mux)
   ```
 
   **Реализация C:** [muxedit.c:65](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-65)
@@ -1570,7 +1570,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L67052)
+- [`image.WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L67052)
 
   Удаляет чанк с заданным 'fourcc' из object мультиплексирования. parameter: mux - object (входной/выходной), из которого необходимо удалить чанк fourcc - (in) array символов, содержащий Fourcc чанка; например, "ICCP", "XMP ", "EXIF" и т. д.
 
@@ -1601,7 +1601,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxDeleteChunk`](../../docs/core_catalog/bindings/image.lm2#L67052):**
 
   ```lm2
-  image\libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
+  image.libwebp\WebPMuxDeleteChunk(input_mux input_fourcc)
   ```
 
   <details>
@@ -1621,7 +1621,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L67181)
+- [`image.WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L67181)
 
   Удаляет frame из object мультиплексирования. nth=0 имеет особое значение — последняя позиция. parameter: mux - object (входной/выходной), из которого должен быть удален frame nth - (in) Позиция, из которой должен быть удален frame
 
@@ -1632,7 +1632,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxDeleteFrame`](../../docs/core_catalog/bindings/image.lm2#L67181):**
 
   ```lm2
-  image\libwebp\WebPMuxDeleteFrame(input_mux input_nth)
+  image.libwebp\WebPMuxDeleteFrame(input_mux input_nth)
   ```
 
   **Реализация C:** [muxedit.c:391](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-391)
@@ -1645,7 +1645,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67762)
+- [`image.WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67762)
 
   Получает parameter анимации из object мультиплексирования. parameter: mux — object (in), из которого извлекаются parameter анимации. params — parameter анимации (out), извлеченные из фрагмента ANIM.
 
@@ -1676,7 +1676,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxGetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67762):**
 
   ```lm2
-  image\libwebp\WebPMuxGetAnimationParams(input_mux input_params)
+  image.libwebp\WebPMuxGetAnimationParams(input_mux input_params)
   ```
 
   **Реализация C:** [muxread.c:515](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-515)
@@ -1689,7 +1689,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67780)
+- [`image.WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67780)
 
   Получает размер холста из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого нужно получить размер холста, ширина — ширина холста (out), высота — высота холста (out).
 
@@ -1720,7 +1720,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxGetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67780):**
 
   ```lm2
-  image\libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
+  image.libwebp\WebPMuxGetCanvasSize(input_mux input_width input_height)
   ```
 
   **Реализация C:** [muxread.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-374)
@@ -1733,7 +1733,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67746)
+- [`image.WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67746)
 
   Получает ссылку на данные фрагмента с идентификатором 'fourcc' в object mux. Вызывающий код НЕ должен освобождать возвращённые данные. parameter: mux — (in) object, из которого извлекаются данные фрагмента; fourcc — (in) array символов с кодом fourcc фрагмента, например "ICCP", "XMP ", "EXIF"; chunk_data — (out) возвращаемые данные фрагмента.
 
@@ -1764,7 +1764,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxGetChunk`](../../docs/core_catalog/bindings/image.lm2#L67746):**
 
   ```lm2
-  image\libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
+  image.libwebp\WebPMuxGetChunk(input_mux input_fourcc input_chunk_data)
   ```
 
   **Реализация C:** [muxread.c:437](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-437)
@@ -1777,7 +1777,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L67799)
+- [`image.WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L67799)
 
   Получает flag функций из object мультиплексирования. Примечание. Этот method предполагает, что чанк VP8X, если он присутствует, обновлен. То есть object мультиплексора не изменялся с момента последнего вызова WebPMuxAssemble() или WebPMuxCreate(). parameter: mux — object (in), из которого должны быть извлечены функции, flag — (out) flag, указывающие, какие функции присутствуют в object мультиплексирования. Это будет OR с различными значениями flag. Enum 'WebPFeatureFlags' можно использовать для проверки отдельных значений flag.
 
@@ -1808,7 +1808,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxGetFeatures`](../../docs/core_catalog/bindings/image.lm2#L67799):**
 
   ```lm2
-  image\libwebp\WebPMuxGetFeatures(input_mux input_flags)
+  image.libwebp\WebPMuxGetFeatures(input_mux input_flags)
   ```
 
   **Реализация C:** [muxread.c:381](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-381)
@@ -1821,7 +1821,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67820)
+- [`image.WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67820)
 
   Получает n-й frame из object мультиплексирования. Содержимое «frame->bitstream» выделяется с помощью WebPMalloc() и не принадлежит object 'mux'. Он должен быть освобожден вызывающей стороной путем вызова WebPDataClear(). nth=0 имеет особое значение — последняя позиция. parameter: mux — object (in), из которого должна быть получена информация nth — index (in) frame в frame object мультиплексирования — (out) данные возвращенного frame
 
@@ -1854,7 +1854,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxGetFrame`](../../docs/core_catalog/bindings/image.lm2#L67820):**
 
   ```lm2
-  image\libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
+  image.libwebp\WebPMuxGetFrame(input_mux input_nth input_frame)
   ```
 
   **Реализация C:** [muxread.c:494](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-494)
@@ -1867,7 +1867,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L67983)
+- [`image.WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L67983)
 
   Создает пустой object мультиплексирования.
 
@@ -1897,7 +1897,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxNew`](../../docs/core_catalog/bindings/image.lm2#L67983):**
 
   ```lm2
-  image\libwebp\WebPMuxNew()
+  image.libwebp\WebPMuxNew()
   ```
 
   **Реализация в заголовке:** [mux.h:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fwebp%2Fmux.h&lang=ru#line-114) · [LMX adapter: image.lm2:67976](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=ru#line-67976)
@@ -1910,7 +1910,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L67725)
+- [`image.WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L67725)
 
   Получает количество фрагментов с заданным 'id' в object мультиплексирования. parameter: mux - object (in), из которого должна быть получена информация. id - идентификатор чанка (in), указывающий type чанка. num_elements - (out) Количество чанков с заданным идентификатором чанка.
 
@@ -1940,7 +1940,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxNumChunks`](../../docs/core_catalog/bindings/image.lm2#L67725):**
 
   ```lm2
-  image\libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
+  image.libwebp\WebPMuxNumChunks(input_mux input_id input_num_elements)
   ```
 
   **Реализация C:** [muxread.c:553](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxread.c&lang=ru#line-553)
@@ -1953,7 +1953,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L67165)
+- [`image.WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L67165)
 
   Добавляет frame в конец object мультиплексирования. Примечания: (1)frame.id должен быть WEBP_CHUNK_ANMF (2) . Для установки неанимированного изображения вместо этого используйте WebPMuxSetImage(). (3) type отправляемого frame должен совпадать с type frame в мультиплексоре. (4) Поскольку WebP поддерживает только четные offset, любое нечетное offset будет привязано к четному местоположению с помощью: offset &= ~1 parameter: mux - object (входной/выходной), к которому должен быть добавлен frame frame - данные frame (in).
 
@@ -1984,7 +1984,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxPushFrame`](../../docs/core_catalog/bindings/image.lm2#L67165):**
 
   ```lm2
-  image\libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
+  image.libwebp\WebPMuxPushFrame(input_mux input_frame input_copy_data)
   ```
 
   <details>
@@ -2006,7 +2006,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67144)
+- [`image.WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67144)
 
   Устанавливает parameter анимации в object мультиплексирования. Все существующие фрагменты ANIM будут удалены. parameter: mux - object (вход/выход), в котором должен быть установлен/добавлен чанк ANIM params - parameter анимации (in).
 
@@ -2037,7 +2037,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxSetAnimationParams`](../../docs/core_catalog/bindings/image.lm2#L67144):**
 
   ```lm2
-  image\libwebp\WebPMuxSetAnimationParams(input_mux input_params)
+  image.libwebp\WebPMuxSetAnimationParams(input_mux input_params)
   ```
 
   **Реализация C:** [muxedit.c:336](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-336)
@@ -2050,7 +2050,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67089)
+- [`image.WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67089)
 
   ------------------------------------------------------------------------------ Разные утилиты.
 
@@ -2059,7 +2059,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxSetCanvasSize`](../../docs/core_catalog/bindings/image.lm2#L67089):**
 
   ```lm2
-  image\libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
+  image.libwebp\WebPMuxSetCanvasSize(input_mux input_width input_height)
   ```
 
   <a id="worked-capi_71108fe4dc023c97"></a>
@@ -2069,11 +2069,11 @@ StartAnimation:
 
   ```lm2
   ReadWebPMuxSetCanvasSize:
-      mux :@image\libwebp\WebPMux
+      mux :@image.libwebp\WebPMux
       int: width height
-      return: image\libwebp\WebPMuxError
+      return: image.libwebp\WebPMuxError
       run:
-          return: image\libwebp\WebPMuxSetCanvasSize(mux width height)
+          return: image.libwebp\WebPMuxSetCanvasSize(mux width height)
   ```
 
   При вызове `run` получим значение типа `WebPMuxError`. Его можно передать следующему методу с таким же типом входа.
@@ -2099,7 +2099,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L67073)
+- [`image.WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L67073)
 
   ------------------------------------------------------------------------------ Фрагменты, не являющиеся изображениями.
 
@@ -2130,7 +2130,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxSetChunk`](../../docs/core_catalog/bindings/image.lm2#L67073):**
 
   ```lm2
-  image\libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
+  image.libwebp\WebPMuxSetChunk(input_mux input_fourcc input_chunk_data input_copy_data)
   ```
 
   <details>
@@ -2161,7 +2161,7 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L67128)
+- [`image.WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L67128)
 
   Задаёт изображение без анимации в mux object.
 
@@ -2192,7 +2192,7 @@ StartAnimation:
   **Форма вызова [`WebPMuxSetImage`](../../docs/core_catalog/bindings/image.lm2#L67128):**
 
   ```lm2
-  image\libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
+  image.libwebp\WebPMuxSetImage(input_mux input_bitstream input_copy_data)
   ```
 
   <details>
@@ -2214,12 +2214,12 @@ StartAnimation:
 
   [По теме: Как pixels, цвет и image formats образуют цифровое изображение](../read.html?doc=html/reading/pixels.ru.md&lang=ru)
 
-- [`image\WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L66218)
+- [`image.WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L66218)
 
   **Форма вызова [`WebPNewInternal`](../../docs/core_catalog/bindings/image.lm2#L66218):**
 
   ```lm2
-  image\libwebp\WebPNewInternal(input_arg1)
+  image.libwebp\WebPNewInternal(input_arg1)
   ```
 
   **Реализация C:** [muxedit.c:37](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibwebp%2Fsrc%2Fmux%2Fmuxedit.c&lang=ru#line-37)
@@ -2244,12 +2244,12 @@ StartAnimation:
 | `color` | Упакованный цвет рамки. |
 | `thiccness` | Толщина рамки в пикселях. |
 
-- [`image\olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L70366)
+- [`image.olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L70366)
 
   **Форма вызова [`olivec_frame`](../../docs/core_catalog/bindings/image.lm2#L70366):**
 
   ```lm2
-  image\olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
+  image.olive\olivec_frame(input_oc input_x input_y input_w input_h input_thiccness input_color)
   ```
 
   <a id="worked-capi_e48062f17698344a"></a>
@@ -2259,7 +2259,7 @@ StartAnimation:
 
   ```lm2
   if: hasItem
-      image\olive\olivec_frame(oc x y w h thiccness color)
+      image.olive\olivec_frame(oc x y w h thiccness color)
       calls += 1
   ```
 

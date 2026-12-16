@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `audio\dsp`.
+Группа: `audio.dsp`.
 
 Оптимизатор хранит текущего кандидата и параметры поиска. Задайте функцию оценки, выполните шаги или полный запуск, затем прочитайте найденные параметры. Генетический алгоритм дополнительно использует популяцию, отбор и мутации.
 
@@ -29,7 +29,7 @@
 | `_v`, `_rank`, `_len`, `_descending` | Массив значений, выходной порядок индексов, число элементов и направление сортировки. |
 | `_u0`, `_u1` | Значения оценок, между которыми выбирает пороговая функция. |
 
-- [`audio\dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068)
+- [`audio.dsp\optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068)
 
   MODULE : оптимизация
 
@@ -38,7 +38,7 @@
   **Форма вызова [`optim_threshold_switch`](../../docs/core_catalog/bindings/audio.lm2#L14068):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
+  audio.dsp\liquid_dsp\optim_threshold_switch(input__u0 input__u1 input__minimize)
   ```
 
   <details>
@@ -60,14 +60,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272)
+- [`audio.dsp\optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272)
 
   сортировать значения кандидатов по index
 
   **Форма вызова [`optim_sort`](../../docs/core_catalog/bindings/audio.lm2#L19272):**
 
   ```lm2
-  audio\dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
+  audio.dsp\liquid_dsp\optim_sort(input__v input__rank input__len input__descending)
   ```
 
   <details>
@@ -87,12 +87,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351)
+- [`audio.dsp\qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351)
 
   **Форма вызова [`qs1dsearch_copy`](../../docs/core_catalog/bindings/audio.lm2#L28351):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_copy(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_copy(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-62)
@@ -105,14 +105,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658)
+- [`audio.dsp\qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658)
 
   создать object поиска method квазиньютона
 
   **Форма вызова [`qs1dsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L16658):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
+  audio.dsp\liquid_dsp\qs1dsearch_create(input__u input__userdata input__direction)
   ```
 
   **Реализация C:** [qs1dsearch.c:43](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-43)
@@ -125,12 +125,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374)
+- [`audio.dsp\qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374)
 
   **Форма вызова [`qs1dsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28374):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_destroy(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_destroy(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-68)
@@ -143,12 +143,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379)
+- [`audio.dsp\qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379)
 
   **Форма вызова [`qs1dsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L28379):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_execute(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_execute(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:240](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-240)
@@ -161,12 +161,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403)
+- [`audio.dsp\qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403)
 
   **Форма вызова [`qs1dsearch_get_num_steps`](../../docs/core_catalog/bindings/audio.lm2#L28403):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_num_steps(input__q)
   ```
 
   <a id="worked-capi_ce2b1f1072463abb"></a>
@@ -175,7 +175,7 @@
   Сравним результат `qs1dsearch_get_num_steps` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
+  measured :uint audio.dsp\liquid_dsp\qs1dsearch_get_num_steps(_q)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -191,12 +191,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360)
+- [`audio.dsp\qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360)
 
   **Форма вызова [`qs1dsearch_get_opt_u`](../../docs/core_catalog/bindings/audio.lm2#L28360):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_opt_u(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:255](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-255)
@@ -209,12 +209,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365)
+- [`audio.dsp\qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365)
 
   **Форма вызова [`qs1dsearch_get_opt_v`](../../docs/core_catalog/bindings/audio.lm2#L28365):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_get_opt_v(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:250](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-250)
@@ -227,14 +227,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207)
+- [`audio.dsp\qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207)
 
   выполнить первоначальный поиск
 
   **Форма вызова [`qs1dsearch_init`](../../docs/core_catalog/bindings/audio.lm2#L18207):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
+  audio.dsp\liquid_dsp\qs1dsearch_init(input__q input__v0)
   ```
 
   **Реализация C:** [qs1dsearch.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-97)
@@ -247,12 +247,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233)
+- [`audio.dsp\qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233)
 
   **Форма вызова [`qs1dsearch_init_bounds`](../../docs/core_catalog/bindings/audio.lm2#L18233):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
+  audio.dsp\liquid_dsp\qs1dsearch_init_bounds(input__q input__vn input__vp)
   ```
 
   **Реализация C:** [qs1dsearch.c:174](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-174)
@@ -265,14 +265,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221)
+- [`audio.dsp\qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221)
 
   выполнить первоначальный поиск в определенном направлении
 
   **Форма вызова [`qs1dsearch_init_direction`](../../docs/core_catalog/bindings/audio.lm2#L18221):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
+  audio.dsp\liquid_dsp\qs1dsearch_init_direction(input__q input__v_init input__step)
   ```
 
   **Реализация C:** [qs1dsearch.c:127](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-127)
@@ -285,12 +285,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384)
+- [`audio.dsp\qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384)
 
   **Форма вызова [`qs1dsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28384):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_print(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_print(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-77)
@@ -303,12 +303,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389)
+- [`audio.dsp\qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389)
 
   **Форма вызова [`qs1dsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28389):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_reset(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_reset(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:84](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-84)
@@ -321,12 +321,12 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394)
+- [`audio.dsp\qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394)
 
   **Форма вызова [`qs1dsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28394):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qs1dsearch_step(input__q)
+  audio.dsp\liquid_dsp\qs1dsearch_step(input__q)
   ```
 
   **Реализация C:** [qs1dsearch.c:194](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqs1dsearch.c&lang=ru#line-194)
@@ -351,14 +351,14 @@
 | `_population_size`, `_mutation_rate` | Размер популяции и вероятность мутации. |
 | `_max_iterations`, `_target_utility`, `_utility_opt` | Лимит итераций, целевая оценка и место для найденной оценки. |
 
-- [`audio\dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825)
+- [`audio.dsp\chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825)
 
   копировать внутренние характеристики существующих хромосом (все остальные внутренние parameter должны быть равны)
 
   **Форма вызова [`chromosome_copy`](../../docs/core_catalog/bindings/audio.lm2#L5825):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_copy(input__parent input__child)
+  audio.dsp\liquid_dsp\chromosome_copy(input__parent input__child)
   ```
 
   <details>
@@ -378,14 +378,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111)
+- [`audio.dsp\chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111)
 
   создать object хромосомы, переменные bit/признак
 
   **Форма вызова [`chromosome_create`](../../docs/core_catalog/bindings/audio.lm2#L22111):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
+  audio.dsp\liquid_dsp\chromosome_create(input__bits_per_trait input__num_traits)
   ```
 
   <details>
@@ -405,14 +405,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153)
+- [`audio.dsp\chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153)
 
   создать object хромосомы, все черты имеют одинаковое разрешение
 
   **Форма вызова [`chromosome_create_basic`](../../docs/core_catalog/bindings/audio.lm2#L31153):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
+  audio.dsp\liquid_dsp\chromosome_create_basic(input__num_traits input__bits_per_trait)
   ```
 
   <details>
@@ -432,14 +432,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814)
+- [`audio.dsp\chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814)
 
   создать object хромосомы, клонировав родителя
 
   **Форма вызова [`chromosome_create_clone`](../../docs/core_catalog/bindings/audio.lm2#L5814):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_create_clone(input__parent)
+  audio.dsp\liquid_dsp\chromosome_create_clone(input__parent)
   ```
 
   <details>
@@ -459,14 +459,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728)
+- [`audio.dsp\chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728)
 
   Полученная хромосома _c представляет собой скрещивание родителей _p1 и _p2 на _threshold.
 
   **Форма вызова [`chromosome_crossover`](../../docs/core_catalog/bindings/audio.lm2#L10728):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
+  audio.dsp\liquid_dsp\chromosome_crossover(input__p1 input__p2 input__c input__threshold)
   ```
 
   <details>
@@ -486,14 +486,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770)
+- [`audio.dsp\chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770)
 
   Уничтожить object хромосомы
 
   **Форма вызова [`chromosome_destroy`](../../docs/core_catalog/bindings/audio.lm2#L5770):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_destroy(input__c)
+  audio.dsp\liquid_dsp\chromosome_destroy(input__c)
   ```
 
   **Реализация C:** [gasearch.c:186](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-186)
@@ -506,14 +506,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804)
+- [`audio.dsp\chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804)
 
   получить количество признаков в хромосоме
 
   **Форма вызова [`chromosome_get_num_traits`](../../docs/core_catalog/bindings/audio.lm2#L5804):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_get_num_traits(input__c)
+  audio.dsp\liquid_dsp\chromosome_get_num_traits(input__c)
   ```
 
   <a id="worked-capi_35cf56ece392f5a1"></a>
@@ -522,7 +522,7 @@
   Сравним результат `chromosome_get_num_traits` с порогом 16, включая саму границу.
 
   ```lm2
-  measured :uint audio\dsp\liquid_dsp\chromosome_get_num_traits(_c)
+  measured :uint audio.dsp\liquid_dsp\chromosome_get_num_traits(_c)
   atLeast16 :int (measured >= 16)
   ```
 
@@ -538,14 +538,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754)
+- [`audio.dsp\chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754)
 
   инициализировать хромосому integer значениями
 
   **Форма вызова [`chromosome_init`](../../docs/core_catalog/bindings/audio.lm2#L10754):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init(input__c input__v)
+  audio.dsp\liquid_dsp\chromosome_init(input__c input__v)
   ```
 
   **Реализация C:** [gasearch.c:238](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-238)
@@ -558,14 +558,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776)
+- [`audio.dsp\chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776)
 
   Инициализирует хромосому случайным значением
 
   **Форма вызова [`chromosome_init_random`](../../docs/core_catalog/bindings/audio.lm2#L5776):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_init_random(input__c)
+  audio.dsp\liquid_dsp\chromosome_init_random(input__c)
   ```
 
   **Реализация C:** [gasearch.c:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-356)
@@ -578,14 +578,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741)
+- [`audio.dsp\chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741)
 
   инициализировать хромосому значениями с плавающей запятой
 
   **Форма вызова [`chromosome_initf`](../../docs/core_catalog/bindings/audio.lm2#L10741):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_initf(input__c input__v)
+  audio.dsp\liquid_dsp\chromosome_initf(input__c input__v)
   ```
 
   **Реализация C:** [gasearch.c:253](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-253)
@@ -598,14 +598,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780)
+- [`audio.dsp\chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780)
 
   Мутирует хромосому _c в _index
 
   **Форма вызова [`chromosome_mutate`](../../docs/core_catalog/bindings/audio.lm2#L10780):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_mutate(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_mutate(input__c input__index)
   ```
 
   <details>
@@ -625,14 +625,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782)
+- [`audio.dsp\chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782)
 
   Вывести значения хромосом на экран (двоичное представление)
 
   **Форма вызова [`chromosome_print`](../../docs/core_catalog/bindings/audio.lm2#L5782):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_print(input__c)
+  audio.dsp\liquid_dsp\chromosome_print(input__c)
   ```
 
   **Реализация C:** [gasearch.c:200](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-200)
@@ -645,14 +645,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788)
+- [`audio.dsp\chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788)
 
   Вывод значений хромосом на экран (представление с плавающей запятой)
 
   **Форма вызова [`chromosome_printf`](../../docs/core_catalog/bindings/audio.lm2#L5788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_printf(input__c)
+  audio.dsp\liquid_dsp\chromosome_printf(input__c)
   ```
 
   **Реализация C:** [gasearch.c:218](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-218)
@@ -665,14 +665,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794)
+- [`audio.dsp\chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794)
 
   очистить хромосому (установить признаки на ноль)
 
   **Форма вызова [`chromosome_reset`](../../docs/core_catalog/bindings/audio.lm2#L5794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_reset(input__c)
+  audio.dsp\liquid_dsp\chromosome_reset(input__c)
   ```
 
   **Реализация C:** [gasearch.c:229](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-229)
@@ -685,14 +685,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792)
+- [`audio.dsp\chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792)
 
   Возвращает integer представление хромосомы
 
   **Форма вызова [`chromosome_value`](../../docs/core_catalog/bindings/audio.lm2#L10792):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_value(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_value(input__c input__index)
   ```
 
   **Реализация C:** [gasearch.c:374](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-374)
@@ -705,14 +705,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767)
+- [`audio.dsp\chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767)
 
   Возвращает представление хромосомы с плавающей запятой
 
   **Форма вызова [`chromosome_valuef`](../../docs/core_catalog/bindings/audio.lm2#L10767):**
 
   ```lm2
-  audio\dsp\liquid_dsp\chromosome_valuef(input__c input__index)
+  audio.dsp\liquid_dsp\chromosome_valuef(input__c input__index)
   ```
 
   **Реализация C:** [gasearch.c:364](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgasearch.c&lang=ru#line-364)
@@ -725,14 +725,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622)
+- [`audio.dsp\gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622)
 
   Создайте простой object gasearch; parameter задаются внутри _utility : служебная function приспособленности хромосомы
 
   **Форма вызова [`gasearch_create`](../../docs/core_catalog/bindings/audio.lm2#L14622):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
+  audio.dsp\liquid_dsp\gasearch_create(input__u input__userdata input__parent input__minmax)
   ```
 
   <details>
@@ -752,14 +752,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643)
+- [`audio.dsp\gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643)
 
   Создайте object gasearch, указав parameter поиска.
 
   **Форма вызова [`gasearch_create_advanced`](../../docs/core_catalog/bindings/audio.lm2#L14643):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
+  audio.dsp\liquid_dsp\gasearch_create_advanced(input__utility input__userdata input__parent input__minmax input__population_size input__mutation_rate)
   ```
 
   <details>
@@ -779,14 +779,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788)
+- [`audio.dsp\gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788)
 
   Уничтожить object газового поиска
 
   **Форма вызова [`gasearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8788):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_destroy(input__q)
+  audio.dsp\liquid_dsp\gasearch_destroy(input__q)
   ```
 
   <details>
@@ -806,14 +806,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794)
+- [`audio.dsp\gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794)
 
   Перебрать одну эволюцию алгоритма поиска.
 
   **Форма вызова [`gasearch_evolve`](../../docs/core_catalog/bindings/audio.lm2#L8794):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_evolve(input__q)
+  audio.dsp\liquid_dsp\gasearch_evolve(input__q)
   ```
 
   <details>
@@ -833,14 +833,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562)
+- [`audio.dsp\gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562)
 
   Получите оптимальную хромосому
 
   **Форма вызова [`gasearch_getopt`](../../docs/core_catalog/bindings/audio.lm2#L14562):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
+  audio.dsp\liquid_dsp\gasearch_getopt(input__q input__c input__utility_opt)
   ```
 
   <details>
@@ -860,14 +860,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800)
+- [`audio.dsp\gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800)
 
   Распечатать внутренние parameter поиска
 
   **Форма вызова [`gasearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8800):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_print(input__q)
+  audio.dsp\liquid_dsp\gasearch_print(input__q)
   ```
 
   <details>
@@ -887,14 +887,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590)
+- [`audio.dsp\gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590)
 
   Выполнить поиск максимального количества итераций или целевой утилиты.
 
   **Форма вызова [`gasearch_run`](../../docs/core_catalog/bindings/audio.lm2#L14590):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\gasearch_run(input__q input__max_iterations input__target_utility)
   ```
 
   <details>
@@ -914,14 +914,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575)
+- [`audio.dsp\gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575)
 
   Установить частоту мутаций для object gasearch
 
   **Форма вызова [`gasearch_set_mutation_rate`](../../docs/core_catalog/bindings/audio.lm2#L14575):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
+  audio.dsp\liquid_dsp\gasearch_set_mutation_rate(input__q input__mutation_rate)
   ```
 
   <details>
@@ -941,14 +941,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604)
+- [`audio.dsp\gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604)
 
   Установить размер совокупности/выборки
 
   **Форма вызова [`gasearch_set_population_size`](../../docs/core_catalog/bindings/audio.lm2#L14604):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
+  audio.dsp\liquid_dsp\gasearch_set_population_size(input__q input__population_size input__selection_size)
   ```
 
   <details>
@@ -979,14 +979,14 @@
 | `_g` | Вектор вычисленного градиента. |
 | `_max_iterations`, `_target_utility` | Условия остановки: число итераций и целевая оценка. |
 
-- [`audio\dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373)
+- [`audio.dsp\gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373)
 
   Создайте object поиска градиента _u: pointer служебной function
 
   **Форма вызова [`gradsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18373):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
+  audio.dsp\liquid_dsp\gradsearch_create(input__userdata input__v input__num_parameters input__utility input__direction)
   ```
 
   <details>
@@ -1006,14 +1006,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981)
+- [`audio.dsp\gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981)
 
   Уничтожить object градпоиска
 
   **Форма вызова [`gradsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L8981):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_destroy(input__q)
+  audio.dsp\liquid_dsp\gradsearch_destroy(input__q)
   ```
 
   **Реализация C:** [gradsearch.c:126](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=ru#line-126)
@@ -1026,14 +1026,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813)
+- [`audio.dsp\gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813)
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
   **Форма вызова [`gradsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L14813):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\gradsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   <details>
@@ -1053,14 +1053,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987)
+- [`audio.dsp\gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987)
 
   Печатает текущий статус поиска
 
   **Форма вызова [`gradsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L8987):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_print(input__q)
+  audio.dsp\liquid_dsp\gradsearch_print(input__q)
   ```
 
   <details>
@@ -1080,14 +1080,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972)
+- [`audio.dsp\gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972)
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
   **Форма вызова [`gradsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L8972):**
 
   ```lm2
-  audio\dsp\liquid_dsp\gradsearch_step(input__q)
+  audio.dsp\liquid_dsp\gradsearch_step(input__q)
   ```
 
   **Реализация C:** [gradsearch.c:163](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fgradsearch.c&lang=ru#line-163)
@@ -1100,14 +1100,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354)
+- [`audio.dsp\qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354)
 
   Создайте простой object qnsearch; parameter указываются внутри _get_utility : pointer служебной function
 
   **Форма вызова [`qnsearch_create`](../../docs/core_catalog/bindings/audio.lm2#L18354):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
+  audio.dsp\liquid_dsp\qnsearch_create(input__userdata input__v input__num_parameters input__u input__direction)
   ```
 
   <details>
@@ -1127,14 +1127,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120)
+- [`audio.dsp\qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120)
 
   Уничтожить object qnsearch
 
   **Форма вызова [`qnsearch_destroy`](../../docs/core_catalog/bindings/audio.lm2#L28120):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_destroy(input__g)
+  audio.dsp\liquid_dsp\qnsearch_destroy(input__g)
   ```
 
   **Реализация C:** [qnsearch.c:108](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=ru#line-108)
@@ -1147,14 +1147,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005)
+- [`audio.dsp\qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005)
 
   Выполнить поиск нескольких итераций, пока не будут выполнены критерии остановки.
 
   **Форма вызова [`qnsearch_execute`](../../docs/core_catalog/bindings/audio.lm2#L18005):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
+  audio.dsp\liquid_dsp\qnsearch_execute(input__q input__max_iterations input__target_utility)
   ```
 
   **Реализация C:** [qnsearch.c:201](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=ru#line-201)
@@ -1167,14 +1167,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126)
+- [`audio.dsp\qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126)
 
   Печатает текущий статус поиска
 
   **Форма вызова [`qnsearch_print`](../../docs/core_catalog/bindings/audio.lm2#L28126):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_print(input__g)
+  audio.dsp\liquid_dsp\qnsearch_print(input__g)
   ```
 
   **Реализация C:** [qnsearch.c:121](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=ru#line-121)
@@ -1187,14 +1187,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132)
+- [`audio.dsp\qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132)
 
   Сбрасывает внутреннее состояние
 
   **Форма вызова [`qnsearch_reset`](../../docs/core_catalog/bindings/audio.lm2#L28132):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_reset(input__g)
+  audio.dsp\liquid_dsp\qnsearch_reset(input__g)
   ```
 
   **Реализация C:** [qnsearch.c:133](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fliquid_dsp%2Fsrc%2Foptim%2Fsrc%2Fqnsearch.c&lang=ru#line-133)
@@ -1207,14 +1207,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138)
+- [`audio.dsp\qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138)
 
   Выполните итерацию одного шага, возвращая текущую утилиту.
 
   **Форма вызова [`qnsearch_step`](../../docs/core_catalog/bindings/audio.lm2#L28138):**
 
   ```lm2
-  audio\dsp\liquid_dsp\qnsearch_step(input__g)
+  audio.dsp\liquid_dsp\qnsearch_step(input__g)
   ```
 
   <a id="worked-capi_1ebf5d099a40c097"></a>
@@ -1223,7 +1223,7 @@
   Сверим ответ `qnsearch_step` с контрольным значением `expected` того же типа.
 
   ```lm2
-  int: observed := audio\dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
+  int: observed := audio.dsp\liquid_dsp\qnsearch_step(_g), matches := observed = expected
   ```
 
   Метод вызывается один раз. При несовпадении для разбора доступны и ожидаемое значение, и полученное.
@@ -1246,14 +1246,14 @@
 | `_v`, `_n` | Вектор из `_n` параметров тестовой функции оценки. |
 | `_userdata` | Данные, передаваемые функции оценки вызывающим алгоритмом. |
 
-- [`audio\dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318)
+- [`audio.dsp\liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318)
 
   n-мерная мультимодальная function полезности (минимум при _v = {0,0,0...}
 
   **Форма вызова [`liquid_multimodal`](../../docs/core_catalog/bindings/audio.lm2#L18318):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_multimodal(input__userdata input__v input__n)
   ```
 
   <details>
@@ -1273,14 +1273,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326)
+- [`audio.dsp\liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326)
 
   n-мерная function полезности Розенброка (минимум при _v = {1,1,1...}
 
   **Форма вызова [`liquid_rosenbrock`](../../docs/core_catalog/bindings/audio.lm2#L18326):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_rosenbrock(input__userdata input__v input__n)
   ```
 
   <details>
@@ -1300,14 +1300,14 @@
 
   [По теме: Как Fourier transform и wavelets показывают частоты и масштабы сигнала](../read.html?doc=html/reading/fourier.ru.md&lang=ru)
 
-- [`audio\dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334)
+- [`audio.dsp\liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334)
 
   n-мерная спиральная function полезности (минимум при _v = {0,0,0...}
 
   **Форма вызова [`liquid_spiral`](../../docs/core_catalog/bindings/audio.lm2#L18334):**
 
   ```lm2
-  audio\dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
+  audio.dsp\liquid_dsp\liquid_spiral(input__userdata input__v input__n)
   ```
 
   <a id="worked-capi_f3eeffc2015a3c50"></a>
@@ -1317,7 +1317,7 @@
 
   ```lm2
   float:
-      observed := audio\dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
+      observed := audio.dsp\liquid_dsp\liquid_spiral(_userdata _v _n)
       difference := observed - reference
   ```
 

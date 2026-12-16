@@ -12,11 +12,11 @@ PngRgbaRoundtrip:
         uint:
             width := 0
             height := 0
-            error := image\lodepng_encode32(@png @size @pixels[0] 2 2)
+            error := image.lodepng_encode32(@png @size @pixels[0] 2 2)
         if: error != 0
             Standard\free(png)
             return: 1
-        error := image\lodepng_decode32(@restored @width @height png size)
+        error := image.lodepng_decode32(@restored @width @height png size)
         Standard\free(png)
         if: error != 0
             Standard\free(restored)

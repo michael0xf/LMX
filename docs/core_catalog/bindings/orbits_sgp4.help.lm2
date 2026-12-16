@@ -32,8 +32,8 @@ C99Help_orbits_sgp4:
     ---
     Fixture:
         entry :[]char "capi_321d925afa0ec545"
-        adapter :[]char "orbit\\gstime"
-        call :[]char "orbit\\gstime"
+        adapter :[]char "orbit.gstime"
+        call :[]char "orbit.gstime"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -41,7 +41,7 @@ C99Help_orbits_sgp4:
             jdut1 :double 2451545.0
             return: double
             run:
-                return: orbit\gstime(jdut1)
+                return: orbit.gstime(jdut1)
     ---
     Tests:
         file :[]char "orbits_sgp4.help.lm2"

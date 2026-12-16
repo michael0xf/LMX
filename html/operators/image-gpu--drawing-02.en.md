@@ -6,7 +6,7 @@ Drawing and dispatch — the Sokol library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,12 +28,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 | `desc` | Pipeline creation description and state. |
 | `ctx` | Context/command buffer or pass in which the pipeline becomes current. |
 
-- [`image\gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56100)
+- [`image.gpu\sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56100)
 
   **Call shape [`sg_alloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56100):**
 
   ```lm2
-  image\gpu\sokol\sg_alloc_pipeline()
+  image.gpu\sokol\sg_alloc_pipeline()
   ```
 
   **Implementation in header:** [sokol_gfx.h:28943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-28943) · [LMX adapter: image.lm2:56095](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56095)
@@ -46,12 +46,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57401)
+- [`image.gpu\sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57401)
 
   **Call shape [`sg_apply_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57401):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_pipeline(input_pip)
+  image.gpu\sokol\sg_apply_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29604](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29604) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -64,12 +64,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57406)
+- [`image.gpu\sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57406)
 
   **Call shape [`sg_dealloc_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57406):**
 
   ```lm2
-  image\gpu\sokol\sg_dealloc_pipeline(input_pip)
+  image.gpu\sokol\sg_dealloc_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29009](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29009) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -82,12 +82,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57411)
+- [`image.gpu\sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57411)
 
   **Call shape [`sg_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57411):**
 
   ```lm2
-  image\gpu\sokol\sg_destroy_pipeline(input_pip)
+  image.gpu\sokol\sg_destroy_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29489](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29489) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -100,12 +100,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57416)
+- [`image.gpu\sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57416)
 
   **Call shape [`sg_fail_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57416):**
 
   ```lm2
-  image\gpu\sokol\sg_fail_pipeline(input_pip)
+  image.gpu\sokol\sg_fail_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29267](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29267) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -118,12 +118,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55393)
+- [`image.gpu\sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55393)
 
   **Call shape [`sg_init_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55393):**
 
   ```lm2
-  image\gpu\sokol\sg_init_pipeline(input_pip input_desc)
+  image.gpu\sokol\sg_init_pipeline(input_pip input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29099](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29099) · [LMX adapter: image.lm2:55387](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55387)
@@ -136,12 +136,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56665)
+- [`image.gpu\sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56665)
 
   **Call shape [`sg_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56665):**
 
   ```lm2
-  image\gpu\sokol\sg_make_pipeline(input_desc)
+  image.gpu\sokol\sg_make_pipeline(input_desc)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29395](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29395) · [LMX adapter: image.lm2:56660](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56660)
@@ -154,12 +154,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57421)
+- [`image.gpu\sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57421)
 
   **Call shape [`sg_uninit_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57421):**
 
   ```lm2
-  image\gpu\sokol\sg_uninit_pipeline(input_pip)
+  image.gpu\sokol\sg_uninit_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29187](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29187) · [LMX adapter: image.lm2:57397](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57397)
@@ -172,12 +172,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55487)
+- [`image.gpu\sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55487)
 
   **Call shape [`sgl_context_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L55487):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
+  image.gpu\sokol\sgl_context_make_pipeline(input_ctx input_desc)
   ```
 
   **Implementation in header:** [sokol_gl.h:3806](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3806) · [LMX adapter: image.lm2:55480](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55480)
@@ -190,12 +190,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57758)
+- [`image.gpu\sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57758)
 
   **Call shape [`sgl_destroy_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57758):**
 
   ```lm2
-  image\gpu\sokol\sgl_destroy_pipeline(input_pip)
+  image.gpu\sokol\sgl_destroy_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gl.h:3816](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3816) · [LMX adapter: image.lm2:57754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
@@ -208,14 +208,14 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56367)
+- [`image.gpu\sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56367)
 
   pipeline stack functions
 
   **Call shape [`sgl_load_default_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56367):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_default_pipeline()
+  image.gpu\sokol\sgl_load_default_pipeline()
   ```
 
   **Implementation in header:** [sokol_gl.h:3831](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3831) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -228,12 +228,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57763)
+- [`image.gpu\sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57763)
 
   **Call shape [`sgl_load_pipeline`](../../docs/core_catalog/bindings/image.lm2#L57763):**
 
   ```lm2
-  image\gpu\sokol\sgl_load_pipeline(input_pip)
+  image.gpu\sokol\sgl_load_pipeline(input_pip)
   ```
 
   **Implementation in header:** [sokol_gl.h:3821](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3821) · [LMX adapter: image.lm2:57754](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57754)
@@ -246,14 +246,14 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56684)
+- [`image.gpu\sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56684)
 
   create and destroy pipeline objects
 
   **Call shape [`sgl_make_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56684):**
 
   ```lm2
-  image\gpu\sokol\sgl_make_pipeline(input_desc)
+  image.gpu\sokol\sgl_make_pipeline(input_desc)
   ```
 
   <a id="worked-capi_4e0c25d81ab4eef2"></a>
@@ -263,10 +263,10 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   ```lm2
   ReadSglMakePipeline:
-      const: desc :@image\gpu\sokol\sg_pipeline_desc
-      return: image\gpu\sokol\sgl_pipeline
+      const: desc :@image.gpu\sokol\sg_pipeline_desc
+      return: image.gpu\sokol\sgl_pipeline
       run:
-          return: image\gpu\sokol\sgl_make_pipeline(desc)
+          return: image.gpu\sokol\sgl_make_pipeline(desc)
   ```
 
   Calling `run` yields a `sgl_pipeline` value that another method of the same input type can receive.
@@ -281,12 +281,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56398)
+- [`image.gpu\sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56398)
 
   **Call shape [`sgl_pop_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56398):**
 
   ```lm2
-  image\gpu\sokol\sgl_pop_pipeline()
+  image.gpu\sokol\sgl_pop_pipeline()
   ```
 
   **Implementation in header:** [sokol_gl.h:3856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3856) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -299,12 +299,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56408)
+- [`image.gpu\sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56408)
 
   **Call shape [`sgl_push_pipeline`](../../docs/core_catalog/bindings/image.lm2#L56408):**
 
   ```lm2
-  image\gpu\sokol\sgl_push_pipeline()
+  image.gpu\sokol\sgl_push_pipeline()
   ```
 
   **Implementation in header:** [sokol_gl.h:3841](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3841) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -327,12 +327,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 | `num_groups_x`, `num_groups_y`, `num_groups_z` | Workgroup count along each axis. |
 | `buf`, `offset` | Indirect-command buffer and byte offset. Indirect dispatch reads launch dimensions from this buffer. |
 
-- [`image\gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L54660)
+- [`image.gpu\sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L54660)
 
   **Call shape [`sg_dispatch`](../../docs/core_catalog/bindings/image.lm2#L54660):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
+  image.gpu\sokol\sg_dispatch(input_num_groups_x input_num_groups_y input_num_groups_z)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29798](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29798) · [LMX adapter: image.lm2:54654](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54654)
@@ -345,12 +345,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55354)
+- [`image.gpu\sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55354)
 
   **Call shape [`sg_dispatch_indirect`](../../docs/core_catalog/bindings/image.lm2#L55354):**
 
   ```lm2
-  image\gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
+  image.gpu\sokol\sg_dispatch_indirect(input_buf input_offset)
   ```
 
   <a id="worked-capi_a79e48141c6eb60e"></a>
@@ -360,7 +360,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sg_dispatch_indirect(buf offset)
+      image.gpu\sokol\sg_dispatch_indirect(buf offset)
       calls += 1
   ```
 
@@ -385,12 +385,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 | --- | --- |
 | `buf`, `offset` | Command/data buffer and indirect-command address/byte offset. |
 
-- [`image\gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55360)
+- [`image.gpu\sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55360)
 
   **Call shape [`sg_draw_indirect`](../../docs/core_catalog/bindings/image.lm2#L55360):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_indirect(input_buf input_offset)
+  image.gpu\sokol\sg_draw_indirect(input_buf input_offset)
   ```
 
   <a id="worked-capi_9224b9376933d079"></a>
@@ -400,7 +400,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sg_draw_indirect(buf offset)
+      image.gpu\sokol\sg_draw_indirect(buf offset)
       calls += 1
   ```
 
@@ -428,12 +428,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 | `base_vertex`, `base_instance`, `num_instances` | Vertex-index offset, first instance and instance count. |
 | `s` | Pixel source/destination, format, selected state and clear/preserve masks; s specifies uniform Sokol scaling. |
 
-- [`image\gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L54585)
+- [`image.gpu\sg_draw`](../../docs/core_catalog/bindings/image.lm2#L54585)
 
   **Call shape [`sg_draw`](../../docs/core_catalog/bindings/image.lm2#L54585):**
 
   ```lm2
-  image\gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
+  image.gpu\sokol\sg_draw(input_base_element input_num_elements input_num_instances)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29742](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29742) · [LMX adapter: image.lm2:54579](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54579)
@@ -446,12 +446,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L54575)
+- [`image.gpu\sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L54575)
 
   **Call shape [`sg_draw_ex`](../../docs/core_catalog/bindings/image.lm2#L54575):**
 
   ```lm2
-  image\gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
+  image.gpu\sokol\sg_draw_ex(input_base_element input_num_elements input_num_instances input_base_vertex input_base_instance)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29757) · [LMX adapter: image.lm2:54567](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54567)
@@ -464,14 +464,14 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55693)
+- [`image.gpu\sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55693)
 
   Metal: return __bridge-casted MTLRenderCommandEncoder when inside render pass (otherwise zero)
 
   **Call shape [`sg_mtl_render_command_encoder`](../../docs/core_catalog/bindings/image.lm2#L55693):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_render_command_encoder()
+  image.gpu\sokol\sg_mtl_render_command_encoder()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30672](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30672) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -484,12 +484,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L56308)
+- [`image.gpu\sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L56308)
 
   **Call shape [`sgl_begin_line_strip`](../../docs/core_catalog/bindings/image.lm2#L56308):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_line_strip()
+  image.gpu\sokol\sgl_begin_line_strip()
   ```
 
   **Implementation in header:** [sokol_gl.h:4006](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4006) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -502,12 +502,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L56313)
+- [`image.gpu\sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L56313)
 
   **Call shape [`sgl_begin_lines`](../../docs/core_catalog/bindings/image.lm2#L56313):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_lines()
+  image.gpu\sokol\sgl_begin_lines()
   ```
 
   **Implementation in header:** [sokol_gl.h:3996](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3996) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -520,14 +520,14 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L56319)
+- [`image.gpu\sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L56319)
 
   define primitives, each begin/end is one draw command
 
   **Call shape [`sgl_begin_points`](../../docs/core_catalog/bindings/image.lm2#L56319):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_points()
+  image.gpu\sokol\sgl_begin_points()
   ```
 
   **Implementation in header:** [sokol_gl.h:3986](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3986) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -540,12 +540,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L56324)
+- [`image.gpu\sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L56324)
 
   **Call shape [`sgl_begin_quads`](../../docs/core_catalog/bindings/image.lm2#L56324):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_quads()
+  image.gpu\sokol\sgl_begin_quads()
   ```
 
   **Implementation in header:** [sokol_gl.h:4036](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4036) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -558,12 +558,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L56329)
+- [`image.gpu\sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L56329)
 
   **Call shape [`sgl_begin_triangle_strip`](../../docs/core_catalog/bindings/image.lm2#L56329):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_triangle_strip()
+  image.gpu\sokol\sgl_begin_triangle_strip()
   ```
 
   **Implementation in header:** [sokol_gl.h:4026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4026) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -576,12 +576,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L56334)
+- [`image.gpu\sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L56334)
 
   **Call shape [`sgl_begin_triangles`](../../docs/core_catalog/bindings/image.lm2#L56334):**
 
   ```lm2
-  image\gpu\sokol\sgl_begin_triangles()
+  image.gpu\sokol\sgl_begin_triangles()
   ```
 
   **Implementation in header:** [sokol_gl.h:4016](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4016) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -594,12 +594,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L57739)
+- [`image.gpu\sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L57739)
 
   **Call shape [`sgl_context_draw`](../../docs/core_catalog/bindings/image.lm2#L57739):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw(input_ctx)
+  image.gpu\sokol\sgl_context_draw(input_ctx)
   ```
 
   **Implementation in header:** [sokol_gl.h:4526](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4526) · [LMX adapter: image.lm2:57735](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-57735)
@@ -612,12 +612,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L55475)
+- [`image.gpu\sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L55475)
 
   **Call shape [`sgl_context_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L55475):**
 
   ```lm2
-  image\gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
+  image.gpu\sokol\sgl_context_draw_layer(input_ctx input_layer_id)
   ```
 
   **Implementation in header:** [sokol_gl.h:4534](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4534) · [LMX adapter: image.lm2:55469](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55469)
@@ -630,14 +630,14 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L56351)
+- [`image.gpu\sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L56351)
 
   draw recorded commands (call inside a sokol-gfx render pass)
 
   **Call shape [`sgl_draw`](../../docs/core_catalog/bindings/image.lm2#L56351):**
 
   ```lm2
-  image\gpu\sokol\sgl_draw()
+  image.gpu\sokol\sgl_draw()
   ```
 
   **Implementation in header:** [sokol_gl.h:4510](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4510) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -650,12 +650,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L54645)
+- [`image.gpu\sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L54645)
 
   **Call shape [`sgl_draw_layer`](../../docs/core_catalog/bindings/image.lm2#L54645):**
 
   ```lm2
-  image\gpu\sokol\sgl_draw_layer(input_layer_id)
+  image.gpu\sokol\sgl_draw_layer(input_layer_id)
   ```
 
   **Implementation in header:** [sokol_gl.h:4518](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-4518) · [LMX adapter: image.lm2:54630](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54630)
@@ -668,12 +668,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L54344)
+- [`image.gpu\sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L54344)
 
   **Call shape [`sgl_point_size`](../../docs/core_catalog/bindings/image.lm2#L54344):**
 
   ```lm2
-  image\gpu\sokol\sgl_point_size(input_s)
+  image.gpu\sokol\sgl_point_size(input_s)
   ```
 
   <a id="worked-capi_ef167be65ddc6c34"></a>
@@ -683,7 +683,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sgl_point_size(s)
+      image.gpu\sokol\sgl_point_size(s)
       calls += 1
   ```
 
@@ -709,12 +709,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 | `listener` | Command buffer and commit-completion listener. |
 | `x`, `y`, `w`, `h`, `width`, `height`, `origin_top_left` | Rectangle coordinates/dimensions and coordinate-origin placement. |
 
-- [`image\gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54981)
+- [`image.gpu\sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54981)
 
   **Call shape [`sg_apply_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54981):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\sg_apply_scissor_rect(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29585](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29585) · [LMX adapter: image.lm2:54972](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54972)
@@ -727,12 +727,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54791)
+- [`image.gpu\sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54791)
 
   **Call shape [`sg_apply_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54791):**
 
   ```lm2
-  image\gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
+  image.gpu\sokol\sg_apply_scissor_rectf(input_x input_y input_width input_height input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_gfx.h:29600](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-29600) · [LMX adapter: image.lm2:54782](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54782)
@@ -745,12 +745,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57183)
+- [`image.gpu\sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57183)
 
   **Call shape [`sg_remove_commit_listener`](../../docs/core_catalog/bindings/image.lm2#L57183):**
 
   ```lm2
-  image\gpu\sokol\sg_remove_commit_listener(input_listener)
+  image.gpu\sokol\sg_remove_commit_listener(input_listener)
   ```
 
   <a id="worked-capi_31aaf36b0a60203d"></a>
@@ -760,7 +760,7 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   ```lm2
   matches :int 0
-  flag :native_bool image\gpu\sokol\sg_remove_commit_listener(listener)
+  flag :native_bool image.gpu\sokol\sg_remove_commit_listener(listener)
   if: flag
       matches += 1
   ```
@@ -777,12 +777,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54959)
+- [`image.gpu\sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54959)
 
   **Call shape [`sgl_scissor_rect`](../../docs/core_catalog/bindings/image.lm2#L54959):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
+  image.gpu\sokol\sgl_scissor_rect(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_gl.h:3924](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3924) · [LMX adapter: image.lm2:54950](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54950)
@@ -795,12 +795,12 @@ A draw command uses prepared vertices, programs, resources and state. Indexed fo
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54769)
+- [`image.gpu\sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54769)
 
   **Call shape [`sgl_scissor_rectf`](../../docs/core_catalog/bindings/image.lm2#L54769):**
 
   ```lm2
-  image\gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
+  image.gpu\sokol\sgl_scissor_rectf(input_x input_y input_w input_h input_origin_top_left)
   ```
 
   **Implementation in header:** [sokol_gl.h:3943](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Futil%2Fsokol_gl.h&lang=en#line-3943) · [LMX adapter: image.lm2:54760](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54760)

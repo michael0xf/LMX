@@ -2,12 +2,12 @@
 
 [Исходные декларации](../bindings/source/catalog/base_sqlite3.lmx) · [Устройство адаптеров](../CATALOG_FORMAT.ru.md)
 
-Адаптеры: [db\sql](../bindings/db.lm2#L24209).
+Адаптеры: [db.sql](../bindings/db.lm2#L24209).
 
 Версия: `3.54.1`.
 Записей: **477**; кандидатов вызова: **367**; scalar prototypes: **14**.
 
-Пакеты: `db\sql`.
+Пакеты: `db.sql`.
 CMake: `LMX::sqlite3`.
 
 | Категория | Записи |

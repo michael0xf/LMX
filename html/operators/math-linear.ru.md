@@ -42,7 +42,7 @@ MatrixProduct:
 
 Например, произведение матрицы 2 × 3 на матрицу 3 × 4 имеет размер 2 × 4. Общая размерность `inner` равна 3. В `z` нужно место для восьми чисел. Сам метод возвращает код состояния.
 
-[`audio\dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87521c170ed40a54).
+[`audio.dsp\liquid_dsp\matrixf_mul`](../../docs/core_catalog/bindings/audio.lm2#L20091) · [Полная справка](../../docs/core_catalog/bindings/help/acoustic_liquid_dsp.ru.md#method-capi_87521c170ed40a54).
 
 ## Матричные методы
 
@@ -106,14 +106,14 @@ MatrixProduct:
 
 **Аргументы:** `rgb` — Три компонента RGB; функция возвращает скалярную яркость.
 
-- [`math\linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L25941)
+- [`math.linear\luminance`](../../docs/core_catalog/bindings/math.lm2#L25941)
 
   усредняет цветовые каналы в одно значение
 
   **Форма вызова [`glm_luminance`](../../docs/core_catalog/bindings/math.lm2#L25941):**
 
   ```lm2
-  math\linear\cglm\luminance(input_rgb)
+  math.linear\cglm\luminance(input_rgb)
   ```
 
   <a id="worked-capi_16b5adbc4650f446"></a>
@@ -122,7 +122,7 @@ MatrixProduct:
   Сравним яркость чистого зелёного цвета с половиной яркости белого. Компоненты rgb равны 0, 1 и 0.
 
   ```lm2
-  brightness :float math\linear\cglm\luminance(rgb)
+  brightness :float math.linear\cglm\luminance(rgb)
   bright :int (brightness > 0.5)
   ```
 
@@ -138,14 +138,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903)
+- [`math.linear\glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903)
 
   усредняет цветовые каналы в одно значение
 
   **Форма вызова [`glms_luminance`](../../docs/core_catalog/bindings/math.lm2#L26903):**
 
   ```lm2
-  math\linear\cglm\glms_luminance(input_rgb)
+  math.linear\cglm\glms_luminance(input_rgb)
   ```
 
   **Реализация в заголовке:** [color.h:23](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fstruct%2Fcolor.h&lang=ru#line-23) · [LMX adapter: math.lm2:26897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-26897)
@@ -168,14 +168,14 @@ MatrixProduct:
 | `from`, `to`, `current`, `minVal`, `maxVal`, `edge`, `value` | Границы интервала, текущее значение или порог выбранной операции. |
 | `vector`, `matrix`, `quat`, `stream`, `ostream`, `width`, `decimals` | Объект и поток для печати; у Q16.16 `width` задаёт ширину поля, `decimals` — число десятичных знаков. |
 
-- [`math\linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606)
+- [`math.linear\arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606)
 
   печатает текущий путь SIMD в целом
 
   **Форма вызова [`glm_arch_print`](../../docs/core_catalog/bindings/math.lm2#L8606):**
 
   ```lm2
-  math\linear\cglm\arch_print(input_ostream)
+  math.linear\cglm\arch_print(input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-82) · [LMX adapter: math.lm2:8601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8601)
@@ -188,14 +188,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612)
+- [`math.linear\arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612)
 
   печатает текущий путь SIMD в целом
 
   **Форма вызова [`glm_arch_print_name`](../../docs/core_catalog/bindings/math.lm2#L8612):**
 
   ```lm2
-  math\linear\cglm\arch_print_name(input_ostream)
+  math.linear\cglm\arch_print_name(input_ostream)
   ```
 
   **Реализация в заголовке:** [io.h:112](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Fio.h&lang=ru#line-112) · [LMX adapter: math.lm2:8601](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8601)
@@ -208,14 +208,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9726)
+- [`math.linear\clamp`](../../docs/core_catalog/bindings/math.lm2#L9726)
 
   зафиксировать число между минимумом и максимумом
 
   **Форма вызова [`glm_clamp`](../../docs/core_catalog/bindings/math.lm2#L9726):**
 
   ```lm2
-  math\linear\cglm\clamp(input_val input_minVal input_maxVal)
+  math.linear\cglm\clamp(input_val input_minVal input_maxVal)
   ```
 
   **Реализация в заголовке:** [util.h:191](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-191) · [LMX adapter: math.lm2:9718](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9718)
@@ -228,14 +228,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708)
+- [`math.linear\clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708)
 
   закрепить число до нуля и единицы
 
   **Форма вызова [`glm_clamp_zo`](../../docs/core_catalog/bindings/math.lm2#L9708):**
 
   ```lm2
-  math\linear\cglm\clamp_zo(input_val)
+  math.linear\cglm\clamp_zo(input_val)
   ```
 
   **Реализация в заголовке:** [util.h:202](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-202) · [LMX adapter: math.lm2:9702](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9702)
@@ -248,14 +248,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9284)
+- [`math.linear\deg`](../../docs/core_catalog/bindings/math.lm2#L9284)
 
   перевести радианы в градусы
 
   **Форма вызова [`glm_deg`](../../docs/core_catalog/bindings/math.lm2#L9284):**
 
   ```lm2
-  math\linear\cglm\deg(input_rad)
+  math.linear\cglm\deg(input_rad)
   ```
 
   **Реализация в заголовке:** [util.h:85](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-85) · [LMX adapter: math.lm2:9278](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9278)
@@ -268,14 +268,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8831)
+- [`math.linear\eq`](../../docs/core_catalog/bindings/math.lm2#L8831)
 
   проверьте, равны ли два float с помощью EPSILON
 
   **Форма вызова [`glm_eq`](../../docs/core_catalog/bindings/math.lm2#L8831):**
 
   ```lm2
-  math\linear\cglm\eq(input_a input_b)
+  math.linear\cglm\eq(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:323](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-323) · [LMX adapter: math.lm2:8824](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8824)
@@ -288,7 +288,7 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\imax`](../../docs/core_catalog/bindings/math.lm2#L9826)
+- [`math.linear\imax`](../../docs/core_catalog/bindings/math.lm2#L9826)
 
   найти максимум из заданных двух значений
 
@@ -297,7 +297,7 @@ MatrixProduct:
   **Форма вызова [`glm_imax`](../../docs/core_catalog/bindings/math.lm2#L9826):**
 
   ```lm2
-  math\linear\cglm\imax(input_a input_b)
+  math.linear\cglm\imax(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:176](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-176) · [LMX adapter: math.lm2:9818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9818)
@@ -310,7 +310,7 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\imin`](../../docs/core_catalog/bindings/math.lm2#L9834)
+- [`math.linear\imin`](../../docs/core_catalog/bindings/math.lm2#L9834)
 
   найти минимум из заданных двух значений
 
@@ -319,7 +319,7 @@ MatrixProduct:
   **Форма вызова [`glm_imin`](../../docs/core_catalog/bindings/math.lm2#L9834):**
 
   ```lm2
-  math\linear\cglm\imin(input_a input_b)
+  math.linear\cglm\imin(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:160](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-160) · [LMX adapter: math.lm2:9818](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9818)
@@ -332,14 +332,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999)
+- [`math.linear\make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999)
 
   преобразовать существующие радианы в градусы. это переопределит значение радиан
 
   **Форма вызова [`glm_make_deg`](../../docs/core_catalog/bindings/math.lm2#L23999):**
 
   ```lm2
-  math\linear\cglm\make_deg(input_rad)
+  math.linear\cglm\make_deg(input_rad)
   ```
 
   **Реализация в заголовке:** [util.h:107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-107) · [LMX adapter: math.lm2:23994](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23994)
@@ -352,14 +352,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990)
+- [`math.linear\make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990)
 
   преобразовать существующие степени в радианы. это переопределит значение градусов
 
   **Форма вызова [`glm_make_rad`](../../docs/core_catalog/bindings/math.lm2#L23990):**
 
   ```lm2
-  math\linear\cglm\make_rad(input_deg)
+  math.linear\cglm\make_rad(input_deg)
   ```
 
   **Реализация в заголовке:** [util.h:96](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-96) · [LMX adapter: math.lm2:23985](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-23985)
@@ -372,14 +372,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\max`](../../docs/core_catalog/bindings/math.lm2#L8813)
+- [`math.linear\max`](../../docs/core_catalog/bindings/math.lm2#L8813)
 
   найти максимум из заданных двух значений
 
   **Форма вызова [`glm_max`](../../docs/core_catalog/bindings/math.lm2#L8813):**
 
   ```lm2
-  math\linear\cglm\max(input_a input_b)
+  math.linear\cglm\max(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:144](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-144) · [LMX adapter: math.lm2:8806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8806)
@@ -392,14 +392,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\min`](../../docs/core_catalog/bindings/math.lm2#L8820)
+- [`math.linear\min`](../../docs/core_catalog/bindings/math.lm2#L8820)
 
   найти минимум из заданных двух значений
 
   **Форма вызова [`glm_min`](../../docs/core_catalog/bindings/math.lm2#L8820):**
 
   ```lm2
-  math\linear\cglm\min(input_a input_b)
+  math.linear\cglm\min(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:130](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-130) · [LMX adapter: math.lm2:8806](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8806)
@@ -412,14 +412,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9082)
+- [`math.linear\percent`](../../docs/core_catalog/bindings/math.lm2#L9082)
 
   процент текущего значения между начальным и конечным значением
 
   **Форма вызова [`glm_percent`](../../docs/core_catalog/bindings/math.lm2#L9082):**
 
   ```lm2
-  math\linear\cglm\percent(input_from input_to input_current)
+  math.linear\cglm\percent(input_from input_to input_current)
   ```
 
   <details>
@@ -439,14 +439,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9090)
+- [`math.linear\percentc`](../../docs/core_catalog/bindings/math.lm2#L9090)
 
   фиксированный процент текущего значения между начальным и конечным значением
 
   **Форма вызова [`glm_percentc`](../../docs/core_catalog/bindings/math.lm2#L9090):**
 
   ```lm2
-  math\linear\cglm\percentc(input_from input_to input_current)
+  math.linear\cglm\percentc(input_from input_to input_current)
   ```
 
   **Реализация в заголовке:** [util.h:356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-356) · [LMX adapter: math.lm2:9074](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9074)
@@ -477,8 +477,8 @@ MatrixProduct:
           i :int 0
           while: i < 3
               float:
-                  fraction := math\linear\percentc(20.0 80.0 readings[i])
-                  pixels := math\linear\lerpc(0.0 200.0 fraction)
+                  fraction := math.linear\percentc(20.0 80.0 readings[i])
+                  pixels := math.linear\lerpc(0.0 200.0 fraction)
               Standard\assert(pixels = expected[i])
               i := i + 1
           Standard\puts("progress bars = 0, 50, 200 pixels")
@@ -489,14 +489,14 @@ MatrixProduct:
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fcglm-bounded-progress.lm3&lang=ru&ref=main#line-1)
 
-- [`math\linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L9773)
+- [`math.linear\pow2`](../../docs/core_catalog/bindings/math.lm2#L9773)
 
   умножает заданный parameter на самого себя = x * x или powf(x, 2)
 
   **Форма вызова [`glm_pow2`](../../docs/core_catalog/bindings/math.lm2#L9773):**
 
   ```lm2
-  math\linear\cglm\pow2(input_x)
+  math.linear\cglm\pow2(input_x)
   ```
 
   **Реализация в заголовке:** [util.h:118](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-118) · [LMX adapter: math.lm2:9767](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9767)
@@ -509,14 +509,14 @@ MatrixProduct:
 
   [По теме: Как elementary functions связывают рост, масштаб и углы](../read.html?doc=html/reading/elementary-functions.ru.md&lang=ru)
 
-- [`math\linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8992)
+- [`math.linear\rad`](../../docs/core_catalog/bindings/math.lm2#L8992)
 
   перевести градусы в радианы
 
   **Форма вызова [`glm_rad`](../../docs/core_catalog/bindings/math.lm2#L8992):**
 
   ```lm2
-  math\linear\cglm\rad(input_deg)
+  math.linear\cglm\rad(input_deg)
   ```
 
   **Реализация в заголовке:** [util.h:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-74) · [LMX adapter: math.lm2:8986](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-8986)
@@ -529,14 +529,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\sign`](../../docs/core_catalog/bindings/math.lm2#L9844)
+- [`math.linear\sign`](../../docs/core_catalog/bindings/math.lm2#L9844)
 
   получить знак битового integer 32 как +1, -1, 0
 
   **Форма вызова [`glm_sign`](../../docs/core_catalog/bindings/math.lm2#L9844):**
 
   ```lm2
-  math\linear\cglm\sign(input_val)
+  math.linear\cglm\sign(input_val)
   ```
 
   <details>
@@ -556,14 +556,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9714)
+- [`math.linear\signf`](../../docs/core_catalog/bindings/math.lm2#L9714)
 
   получить знак bit 32 float как +1, -1, 0
 
   **Форма вызова [`glm_signf`](../../docs/core_catalog/bindings/math.lm2#L9714):**
 
   ```lm2
-  math\linear\cglm\signf(input_val)
+  math.linear\cglm\signf(input_val)
   ```
 
   <details>
@@ -583,7 +583,7 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\step`](../../docs/core_catalog/bindings/math.lm2#L9016)
+- [`math.linear\step`](../../docs/core_catalog/bindings/math.lm2#L9016)
 
   пороговая function
 
@@ -592,7 +592,7 @@ MatrixProduct:
   **Форма вызова [`glm_step`](../../docs/core_catalog/bindings/math.lm2#L9016):**
 
   ```lm2
-  math\linear\cglm\step(input_edge input_x)
+  math.linear\cglm\step(input_edge input_x)
   ```
 
   <a id="worked-capi_6e36f5d7584ee4b2"></a>
@@ -604,7 +604,7 @@ MatrixProduct:
   float:
       threshold := 0.6
       level := 0.8
-      high := math\linear\cglm\step(threshold level)
+      high := math.linear\cglm\step(threshold level)
   ```
 
   Сигнал выше порога, поэтому `high` равен 1.
@@ -619,14 +619,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9800)
+- [`math.linear\swapf`](../../docs/core_catalog/bindings/math.lm2#L9800)
 
   поменять местами два значения float
 
   **Форма вызова [`glm_swapf`](../../docs/core_catalog/bindings/math.lm2#L9800):**
 
   ```lm2
-  math\linear\cglm\swapf(input_a input_b)
+  math.linear\cglm\swapf(input_a input_b)
   ```
 
   **Реализация в заголовке:** [util.h:368](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fcglm%2Finclude%2Fcglm%2Futil.h&lang=ru#line-368) · [LMX adapter: math.lm2:9794](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fmath.lm2&lang=ru#line-9794)
@@ -639,14 +639,14 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334)
+- [`math.linear\print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334)
 
   Все function print_*() имеют интерфейс, аналогичный fprintf().
 
   **Форма вызова [`print_fix16_t`](../../docs/core_catalog/bindings/math.lm2#L32334):**
 
   ```lm2
-  math\linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
+  math.linear\libfixmatrix\print_fix16_t(input_stream input_value input_width input_decimals)
   ```
 
   **Реализация C:** [fixstring.c:4](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-4)
@@ -659,12 +659,12 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345)
+- [`math.linear\print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345)
 
   **Форма вызова [`print_mf16`](../../docs/core_catalog/bindings/math.lm2#L32345):**
 
   ```lm2
-  math\linear\libfixmatrix\print_mf16(input_stream input_matrix)
+  math.linear\libfixmatrix\print_mf16(input_stream input_matrix)
   ```
 
   **Реализация C:** [fixstring.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-20)
@@ -677,12 +677,12 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356)
+- [`math.linear\print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356)
 
   **Форма вызова [`print_qf16`](../../docs/core_catalog/bindings/math.lm2#L32356):**
 
   ```lm2
-  math\linear\libfixmatrix\print_qf16(input_stream input_quat)
+  math.linear\libfixmatrix\print_qf16(input_stream input_quat)
   ```
 
   **Реализация C:** [fixstring.c:40](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-40)
@@ -695,12 +695,12 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367)
+- [`math.linear\print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367)
 
   **Форма вызова [`print_v2d`](../../docs/core_catalog/bindings/math.lm2#L32367):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v2d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v2d(input_stream input_vector)
   ```
 
   **Реализация C:** [fixstring.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-63)
@@ -713,12 +713,12 @@ MatrixProduct:
 
   [По теме: Как vectors, matrices и scene files описывают объекты в пространстве](../read.html?doc=html/reading/vectors-transforms.ru.md&lang=ru)
 
-- [`math\linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378)
+- [`math.linear\print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378)
 
   **Форма вызова [`print_v3d`](../../docs/core_catalog/bindings/math.lm2#L32378):**
 
   ```lm2
-  math\linear\libfixmatrix\print_v3d(input_stream input_vector)
+  math.linear\libfixmatrix\print_v3d(input_stream input_vector)
   ```
 
   **Реализация C:** [fixstring.c:52](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibfixmatrix%2Ffixstring.c&lang=ru#line-52)

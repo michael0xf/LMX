@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `net\modbus`.
+Группа: `net.modbus`.
 
 Modbus обращается к битам и регистрам устройства по адресу и номеру функции. Выберите транспорт и адрес узла, затем задайте диапазон чтения или записи. Параметры ожидания и контрольная сумма относятся к обмену, а не к значению регистра.
 
@@ -33,7 +33,7 @@ Modbus обращается к битам и регистрам устройст
 | `ids`, `buffers`, `ids_length`, `objects_count_out` | Extended заполняет массив IDs и соответствующие буферы строк. Ids_length — ёмкость массивов в элементах; objects_count_out получает число возвращённых объектов. |
 | `data_out`, `data_out_len`, `timeout_ms` | Raw response записывает data_out_len байтов в data_out. Timeout_ms задаёт ожидание ответа в миллисекундах. |
 
-- [`net\modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665)
+- [`net.modbus\nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665)
 
   Отправьте FC 01 (0x01) запрос на чтение катушек.
 
@@ -42,7 +42,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_coils`](../../docs/core_catalog/bindings/net.lm2#L26665):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
+  net.modbus\nanomodbus\nmbs_read_coils(input_nmbs input_address input_quantity input_coils_out)
   ```
 
   **Реализация C:** [nanomodbus.c:1989](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1989)
@@ -55,7 +55,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798)
+- [`net.modbus\nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы получить одно значение идентификатора object (прочитайте код устройства ID 4)
 
@@ -64,7 +64,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_device_identification`](../../docs/core_catalog/bindings/net.lm2#L26798):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification(input_nmbs input_object_id input_buffer input_buffer_length)
   ```
 
   **Реализация C:** [nanomodbus.c:2357](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2357)
@@ -77,7 +77,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532)
+- [`net.modbus\nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора базового object (прочитайте код устройства ID 1)
 
@@ -86,7 +86,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_device_identification_basic`](../../docs/core_catalog/bindings/net.lm2#L26532):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification_basic(input_nmbs input_vendor_name input_product_code input_major_minor_revision input_buffers_length)
   ```
 
   **Реализация C:** [nanomodbus.c:2249](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2249)
@@ -99,7 +99,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843)
+- [`net.modbus\nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения расширенного идентификатора object (прочитайте код устройства ID 3)
 
@@ -108,7 +108,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_device_identification_extended`](../../docs/core_catalog/bindings/net.lm2#L26843):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
+  net.modbus\nanomodbus\nmbs_read_device_identification_extended(input_nmbs input_object_id_start input_ids input_buffers input_ids_length input_buffer_length input_objects_count_out)
   ```
 
   **Реализация C:** [nanomodbus.c:2321](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2321)
@@ -121,7 +121,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513)
+- [`net.modbus\nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513)
 
   Отправьте FC 43 / 14 (0x2B / 0x0E) Считайте идентификатор устройства, чтобы прочитать все значения идентификатора обычного object (прочитайте код устройства ID 2)
 
@@ -130,7 +130,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_device_identification_regular`](../../docs/core_catalog/bindings/net.lm2#L26513):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
+  net.modbus\nanomodbus\nmbs_read_device_identification_regular(input_nmbs input_vendor_url input_product_name input_model_name input_user_application_name input_buffers_length)
   ```
 
   **Реализация C:** [nanomodbus.c:2285](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2285)
@@ -143,7 +143,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681)
+- [`net.modbus\nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681)
 
   Отправьте запрос FC 02 (0x02) Чтение дискретных входов
 
@@ -152,7 +152,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_discrete_inputs`](../../docs/core_catalog/bindings/net.lm2#L26681):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
+  net.modbus\nanomodbus\nmbs_read_discrete_inputs(input_nmbs input_address input_quantity input_inputs_out)
   ```
 
   **Реализация C:** [nanomodbus.c:1994](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1994)
@@ -165,7 +165,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727)
+- [`net.modbus\nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727)
 
   Отправьте FC 20 (0x14) Чтение record файла.
 
@@ -174,7 +174,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_file_record`](../../docs/core_catalog/bindings/net.lm2#L26727):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+  net.modbus\nanomodbus\nmbs_read_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   **Реализация C:** [nanomodbus.c:2141](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2141)
@@ -187,7 +187,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698)
+- [`net.modbus\nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698)
 
   Отправьте запрос FC 03 (0x03) на чтение регистров временного хранения.
 
@@ -196,7 +196,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_holding_registers`](../../docs/core_catalog/bindings/net.lm2#L26698):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
+  net.modbus\nanomodbus\nmbs_read_holding_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   **Реализация C:** [nanomodbus.c:2021](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2021)
@@ -209,7 +209,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708)
+- [`net.modbus\nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708)
 
   Отправьте запрос FC 04 (0x04) на чтение входных регистров.
 
@@ -218,7 +218,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_input_registers`](../../docs/core_catalog/bindings/net.lm2#L26708):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
+  net.modbus\nanomodbus\nmbs_read_input_registers(input_nmbs input_address input_quantity input_registers_out)
   ```
 
   **Реализация C:** [nanomodbus.c:2026](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2026)
@@ -231,7 +231,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749)
+- [`net.modbus\nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749)
 
   Отправьте FC 23 (0x17) Чтение Запись нескольких регистров
 
@@ -240,7 +240,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_read_write_registers`](../../docs/core_catalog/bindings/net.lm2#L26749):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
+  net.modbus\nanomodbus\nmbs_read_write_registers(input_nmbs input_read_address input_read_quantity input_registers_out input_write_address input_write_quantity input_registers)
   ```
 
   **Реализация C:** [nanomodbus.c:2206](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2206)
@@ -253,7 +253,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564)
+- [`net.modbus\nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564)
 
   Получите необработанный ответ Modbus PDU.
 
@@ -262,7 +262,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_receive_raw_pdu_response`](../../docs/core_catalog/bindings/net.lm2#L26564):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
+  net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(input_nmbs input_data_out input_data_out_len)
   ```
 
   <a id="worked-capi_c6ee27c00e06ebbe"></a>
@@ -272,12 +272,12 @@ Modbus обращается к битам и регистрам устройст
 
   ```lm2
   ReadNmbsReceiveRawPduResponse:
-      nmbs :@net\modbus\nanomodbus\nmbs_t
+      nmbs :@net.modbus\nanomodbus\nmbs_t
       data_out :@uint8_t
       data_out_len :uint8_t
-      return: net\modbus\nanomodbus\nmbs_error
+      return: net.modbus\nanomodbus\nmbs_error
       run:
-          return: net\modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
+          return: net.modbus\nanomodbus\nmbs_receive_raw_pdu_response(nmbs data_out data_out_len)
   ```
 
   При вызове `run` получим значение типа `nmbs_error`. Его можно передать следующему методу с таким же типом входа.
@@ -292,14 +292,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474)
+- [`net.modbus\nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474)
 
   Установите timeout запроса/ответа. Если целевой instance является сервером, устанавливает timeout function nmbs_server_poll(). Если целевой instance является клиентом, устанавливает timeout ответа после отправки запроса. В случае timeout вызванный method вернет NMBS_ERROR_TIMEOUT.
 
   **Форма вызова [`nmbs_set_read_timeout`](../../docs/core_catalog/bindings/net.lm2#L26474):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
+  net.modbus\nanomodbus\nmbs_set_read_timeout(input_nmbs input_timeout_ms)
   ```
 
   **Реализация C:** [nanomodbus.c:252](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-252)
@@ -322,7 +322,7 @@ Modbus обращается к битам и регистрам устройст
 | `nmbs`, `address`, `quantity`, `file_number`, `record_number`, `count` | Nmbs — клиент. Address/quantity выбирает диапазон coils/registers; file_number/record_number — запись файла с count 16-битными регистрами. |
 | `coils`, `registers`, `value`, `fc`, `data`, `data_len` | Coils/registers — входные значения, value — одно значение. Raw PDU передаёт function code fc и data_len байтов data. |
 
-- [`net\modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779)
+- [`net.modbus\nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779)
 
   Отправка необработанного сигнала Modbus PDU. CRC on RTU будет рассчитана и отправлена этой function.
 
@@ -331,7 +331,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_send_raw_pdu`](../../docs/core_catalog/bindings/net.lm2#L26779):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
+  net.modbus\nanomodbus\nmbs_send_raw_pdu(input_nmbs input_fc input_data input_data_len)
   ```
 
   **Реализация C:** [nanomodbus.c:2376](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2376)
@@ -344,7 +344,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648)
+- [`net.modbus\nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648)
 
   Отправьте FC 21 (0x15) Запись файла.
 
@@ -353,7 +353,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_write_file_record`](../../docs/core_catalog/bindings/net.lm2#L26648):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
+  net.modbus\nanomodbus\nmbs_write_file_record(input_nmbs input_file_number input_record_number input_registers input_count)
   ```
 
   **Реализация C:** [nanomodbus.c:2171](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2171)
@@ -366,7 +366,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612)
+- [`net.modbus\nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612)
 
   Отправьте FC 15 (0x0F) Запишите несколько катушек
 
@@ -375,7 +375,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_write_multiple_coils`](../../docs/core_catalog/bindings/net.lm2#L26612):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
+  net.modbus\nanomodbus\nmbs_write_multiple_coils(input_nmbs input_address input_quantity input_coils)
   ```
 
   **Реализация C:** [nanomodbus.c:2073](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2073)
@@ -388,7 +388,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629)
+- [`net.modbus\nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629)
 
   Отправьте FC 16 (0x10) Запишите несколько регистров
 
@@ -397,7 +397,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_write_multiple_registers`](../../docs/core_catalog/bindings/net.lm2#L26629):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
+  net.modbus\nanomodbus\nmbs_write_multiple_registers(input_nmbs input_address input_quantity input_registers)
   ```
 
   **Реализация C:** [nanomodbus.c:2107](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2107)
@@ -410,7 +410,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580)
+- [`net.modbus\nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580)
 
   Отправьте FC 05 (0x05) запрос на запись одной катушки.
 
@@ -419,7 +419,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_write_single_coil`](../../docs/core_catalog/bindings/net.lm2#L26580):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
+  net.modbus\nanomodbus\nmbs_write_single_coil(input_nmbs input_address input_value)
   ```
 
   <a id="worked-capi_429f92611ca5076b"></a>
@@ -429,12 +429,12 @@ Modbus обращается к битам и регистрам устройст
 
   ```lm2
   ReadNmbsWriteSingleCoil:
-      nmbs :@net\modbus\nanomodbus\nmbs_t
+      nmbs :@net.modbus\nanomodbus\nmbs_t
       address :uint16_t
       givenValue :native_bool
-      return: net\modbus\nanomodbus\nmbs_error
+      return: net.modbus\nanomodbus\nmbs_error
       run:
-          return: net\modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
+          return: net.modbus\nanomodbus\nmbs_write_single_coil(nmbs address givenValue)
   ```
 
   При вызове `run` получим значение типа `nmbs_error`. Его можно передать следующему методу с таким же типом входа.
@@ -449,7 +449,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595)
+- [`net.modbus\nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595)
 
   Отправьте FC 06 (0x06) запрос на запись одного регистра.
 
@@ -458,7 +458,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_write_single_register`](../../docs/core_catalog/bindings/net.lm2#L26595):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
+  net.modbus\nanomodbus\nmbs_write_single_register(input_nmbs input_address input_value)
   ```
 
   **Реализация C:** [nanomodbus.c:2053](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-2053)
@@ -482,14 +482,14 @@ Modbus обращается к битам и регистрам устройст
 | `address_rtu`, `address`, `timeout_ms` | Address_rtu задаёт RTU unit сервера; address у set_destination_rtu_address — адрес удалённого RTU unit. Timeout_ms ограничивает ожидание следующего байта в миллисекундах. |
 | `data`, `length`, `error` | Crc_calc читает length байтов data; error выбирает сообщение strerror. |
 
-- [`net\modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865)
+- [`net.modbus\nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865)
 
   Создайте новую структуру nmbs_callbacks.
 
   **Форма вызова [`nmbs_callbacks_create`](../../docs/core_catalog/bindings/net.lm2#L26865):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
+  net.modbus\nanomodbus\nmbs_callbacks_create(input_callbacks)
   ```
 
   **Реализация C:** [nanomodbus.c:1895](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1895)
@@ -502,7 +502,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547)
+- [`net.modbus\nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547)
 
   Создайте нового клиента Modbus.
 
@@ -511,7 +511,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_client_create`](../../docs/core_catalog/bindings/net.lm2#L26547):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
+  net.modbus\nanomodbus\nmbs_client_create(input_nmbs input_platform_conf)
   ```
 
   **Реализация C:** [nanomodbus.c:1961](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1961)
@@ -524,14 +524,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453)
+- [`net.modbus\nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453)
 
   Рассчитайте Modbus CRC некоторых данных.
 
   **Форма вызова [`nmbs_crc_calc`](../../docs/core_catalog/bindings/net.lm2#L26453):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
+  net.modbus\nanomodbus\nmbs_crc_calc(input_data input_length input_arg)
   ```
 
   **Реализация C:** [nanomodbus.c:281](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-281)
@@ -557,10 +557,10 @@ Modbus обращается к битам и регистрам устройст
       return: int
       run:
           request :[]uchar [1 3 0 0 0 10]
-          crc :ushort net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
+          crc :ushort net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0)
           Standard\assert(crc = 0xc5cd)
           request[5] := 11
-          Standard\assert(net\modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
+          Standard\assert(net.modbus\nanomodbus\nmbs_crc_calc(@request[0] 6 0) != crc)
           Standard\puts("Modbus request CRC = C5 CD")
           return: 0
   ```
@@ -569,14 +569,14 @@ Modbus обращается к битам и регистрам устройст
 
   [Прототип C99](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.c&lang=ru&ref=main#line-1) · [Пример LMX](../read.html?doc=docs%2Fcore_catalog%2Fexamples%2Fmore_systems_modbus_crc.lm3&lang=ru&ref=main#line-1)
 
-- [`net\modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875)
+- [`net.modbus\nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875)
 
   Создайте новую структуру nmbs_platform_conf.
 
   **Форма вызова [`nmbs_platform_conf_create`](../../docs/core_catalog/bindings/net.lm2#L26875):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
+  net.modbus\nanomodbus\nmbs_platform_conf_create(input_platform_conf)
   ```
 
   **Реализация C:** [nanomodbus.c:262](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-262)
@@ -589,7 +589,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818)
+- [`net.modbus\nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818)
 
   Создайте новый сервер Modbus.
 
@@ -598,7 +598,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_server_create`](../../docs/core_catalog/bindings/net.lm2#L26818):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
+  net.modbus\nanomodbus\nmbs_server_create(input_nmbs input_address_rtu input_platform_conf input_callbacks)
   ```
 
   **Реализация C:** [nanomodbus.c:1901](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1901)
@@ -611,7 +611,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889)
+- [`net.modbus\nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889)
 
   Обрабатывать входящие запросы к серверу. Эту function следует вызывать в цикле, чтобы обработать любой входящий запрос. Его максимальная продолжительность, в случае отсутствия полученного запроса, равна значению, установленному с помощью nmbs_set_read_timeout() (если не установлено значение < 0).
 
@@ -620,7 +620,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_server_poll`](../../docs/core_catalog/bindings/net.lm2#L26889):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_server_poll(input_nmbs)
+  net.modbus\nanomodbus\nmbs_server_poll(input_nmbs)
   ```
 
   **Реализация C:** [nanomodbus.c:1920](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1920)
@@ -633,14 +633,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как event loop и asynchronous I/O позволяют продолжать работу](../read.html?doc=html/reading/events-async.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465)
+- [`net.modbus\nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465)
 
   Установите timeout между приемом/передачей двух последовательных byte.
 
   **Форма вызова [`nmbs_set_byte_timeout`](../../docs/core_catalog/bindings/net.lm2#L26465):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
+  net.modbus\nanomodbus\nmbs_set_byte_timeout(input_nmbs input_timeout_ms)
   ```
 
   **Реализация C:** [nanomodbus.c:257](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-257)
@@ -653,14 +653,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486)
+- [`net.modbus\nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486)
 
   Установите pointer на argument пользовательских данных, передаваемый в callback запроса сервера.
 
   **Форма вызова [`nmbs_set_callbacks_arg`](../../docs/core_catalog/bindings/net.lm2#L26486):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
+  net.modbus\nanomodbus\nmbs_set_callbacks_arg(input_nmbs input_arg)
   ```
 
   **Реализация C:** [nanomodbus.c:1954](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-1954)
@@ -673,14 +673,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761)
+- [`net.modbus\nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761)
 
   Установите адрес сервера-получателя следующего запроса на транспорте RTU.
 
   **Форма вызова [`nmbs_set_destination_rtu_address`](../../docs/core_catalog/bindings/net.lm2#L26761):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
+  net.modbus\nanomodbus\nmbs_set_destination_rtu_address(input_nmbs input_address)
   ```
 
   **Реализация C:** [nanomodbus.c:271](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-271)
@@ -693,14 +693,14 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493)
+- [`net.modbus\nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493)
 
   Установите pointer на argument пользовательских данных, передаваемый function платформы.
 
   **Форма вызова [`nmbs_set_platform_arg`](../../docs/core_catalog/bindings/net.lm2#L26493):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
+  net.modbus\nanomodbus\nmbs_set_platform_arg(input_nmbs input_arg)
   ```
 
   **Реализация C:** [nanomodbus.c:276](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fnanomodbus%2Fnanomodbus.c&lang=ru#line-276)
@@ -713,7 +713,7 @@ Modbus обращается к битам и регистрам устройст
 
   [По теме: Как CAN, Cyphal и Modbus связывают controllers](../read.html?doc=html/reading/fieldbus.ru.md&lang=ru)
 
-- [`net\modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855)
+- [`net.modbus\nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855)
 
   Преобразование nmbs_error в string
 
@@ -722,7 +722,7 @@ Modbus обращается к битам и регистрам устройст
   **Форма вызова [`nmbs_strerror`](../../docs/core_catalog/bindings/net.lm2#L26855):**
 
   ```lm2
-  net\modbus\nanomodbus\nmbs_strerror(input_error)
+  net.modbus\nanomodbus\nmbs_strerror(input_error)
   ```
 
   <a id="worked-capi_3ba89788dff69a56"></a>
@@ -731,7 +731,7 @@ Modbus обращается к битам и регистрам устройст
   Сохраним адрес, возвращённый `nmbs_strerror`, и проверим его перед обращением к данным.
 
   ```lm2
-  const: address :@char net\modbus\nanomodbus\nmbs_strerror(givenError)
+  const: address :@char net.modbus\nanomodbus\nmbs_strerror(givenError)
   hasAddress :int (address != 0)
   ```
 
@@ -759,7 +759,7 @@ ModbusChecksum:
     return: uint16_t
     run:
         length :uint32_t 9
-        return: net\modbus\nanomodbus\nmbs_crc_calc(digits length context)
+        return: net.modbus\nanomodbus\nmbs_crc_calc(digits length context)
 ```
 
 В принятом библиотекой порядке байтов результат равен 14155. При сравнении с другой реализацией сначала согласуйте порядок байтов.

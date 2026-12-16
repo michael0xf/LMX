@@ -12,7 +12,7 @@ BlackLuminance:
     return: double
     run:
         sample :int 0
-        return: image\tiff\libtiff\LogL10toY(sample)
+        return: image.tiff\libtiff\LogL10toY(sample)
 ```
 
 The result is 0.0. The reserved code is distinct from the positive levels of the logarithmic scale.
@@ -66,7 +66,7 @@ extern int LogL10fromY ( double , int )
 **Call shape [`LogL10fromY`](../image.lm2#L77385):**
 
 ```lm2
-image\tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
+image.tiff\libtiff\LogL10fromY(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-888)
@@ -96,7 +96,7 @@ extern double LogL10toY ( int )
 **LMX example:**
 
 ```lm2
-image\tiff\libtiff\LogL10toY(0)
+image.tiff\libtiff\LogL10toY(0)
 ```
 
 Expected result — `0.0`.
@@ -104,7 +104,7 @@ Expected result — `0.0`.
 **Call shape [`LogL10toY`](../image.lm2#L77261):**
 
 ```lm2
-image\tiff\libtiff\LogL10toY(input_arg1)
+image.tiff\libtiff\LogL10toY(input_arg1)
 ```
 
 **C implementation:** [tif_luv.c:878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-878)
@@ -135,7 +135,7 @@ extern int LogL16fromY ( double , int )
 **Call shape [`LogL16fromY`](../image.lm2#L77391):**
 
 ```lm2
-image\tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
+image.tiff\libtiff\LogL16fromY(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-810)
@@ -165,7 +165,7 @@ extern double LogL16toY ( int )
 **Call shape [`LogL16toY`](../image.lm2#L77266):**
 
 ```lm2
-image\tiff\libtiff\LogL16toY(input_arg1)
+image.tiff\libtiff\LogL16toY(input_arg1)
 ```
 
 <a id="worked-capi_4fca2cdd7ed0edba"></a>
@@ -175,7 +175,7 @@ Measure how far the result of `LogL16toY` lies from `reference`.
 
 ```lm2
 double:
-    observed := image\tiff\libtiff\LogL16toY(inputInt1)
+    observed := image.tiff\libtiff\LogL16toY(inputInt1)
     difference := observed - reference
 ```
 
@@ -209,7 +209,7 @@ extern uint32_t LogLuv24fromXYZ ( float * , int )
 **Call shape [`LogLuv24fromXYZ`](../image.lm2#L78451):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv24fromXYZ(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:1057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1057)
@@ -238,7 +238,7 @@ extern void LogLuv24toXYZ ( uint32_t , float * )
 **Call shape [`LogLuv24toXYZ`](../image.lm2#L78558):**
 
 ```lm2
-image\tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv24toXYZ(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:1027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1027)
@@ -269,7 +269,7 @@ extern uint32_t LogLuv32fromXYZ ( float * , int )
 **Call shape [`LogLuv32fromXYZ`](../image.lm2#L78457):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv32fromXYZ(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:1198](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1198)
@@ -298,7 +298,7 @@ extern void LogLuv32toXYZ ( uint32_t , float * )
 **Call shape [`LogLuv32toXYZ`](../image.lm2#L78564):**
 
 ```lm2
-image\tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
+image.tiff\libtiff\LogLuv32toXYZ(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:1173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-1173)
@@ -330,7 +330,7 @@ extern TIFFTagMethods * TIFFAccessTagMethods ( TIFF * )
 **Call shape [`TIFFAccessTagMethods`](../image.lm2#L78806):**
 
 ```lm2
-image\tiff\libtiff\TIFFAccessTagMethods(input_arg1)
+image.tiff\libtiff\TIFFAccessTagMethods(input_arg1)
 ```
 
 **C implementation:** [tif_extension.c:58](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-58)
@@ -364,7 +364,7 @@ extern int TIFFCIELabToRGBInit ( TIFFCIELabToRGB * , const TIFFDisplay * , float
 **Call shape [`TIFFCIELabToRGBInit`](../image.lm2#L77452):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFCIELabToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_color.c:135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-135)
@@ -400,7 +400,7 @@ extern void TIFFCIELabToXYZ ( TIFFCIELabToRGB * , uint32_t , int32_t , int32_t ,
 **Call shape [`TIFFCIELabToXYZ`](../image.lm2#L77471):**
 
 ```lm2
-image\tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFCIELabToXYZ(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [tif_color.c:43](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-43)
@@ -436,7 +436,7 @@ extern int TIFFCheckTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_t z , u
 **Call shape [`TIFFCheckTile`](../image.lm2#L78346):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFCheckTile(input_tif input_x input_y input_z input_s)
 ```
 
 **C implementation:** [tif_tile.c:109](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-109)
@@ -468,7 +468,7 @@ extern int TIFFCheckpointDirectory ( TIFF * )
 **Call shape [`TIFFCheckpointDirectory`](../image.lm2#L78681):**
 
 ```lm2
-image\tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
+image.tiff\libtiff\TIFFCheckpointDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dirwrite.c:292](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-292)
@@ -498,7 +498,7 @@ extern void TIFFCleanup ( TIFF * tif )
 **Call shape [`TIFFCleanup`](../image.lm2#L78995):**
 
 ```lm2
-image\tiff\libtiff\TIFFCleanup(input_tif)
+image.tiff\libtiff\TIFFCleanup(input_tif)
 ```
 
 **C implementation:** [tif_close.c:44](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_close.c&lang=en#line-44)
@@ -537,7 +537,7 @@ extern TIFF * TIFFClientOpen ( const char * , const char * , thandle_t , TIFFRea
 **Call shape [`TIFFClientOpen`](../image.lm2#L77305):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
+image.tiff\libtiff\TIFFClientOpen(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10)
 ```
 
 **C implementation:** [tif_open.c:289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-289)
@@ -577,7 +577,7 @@ extern TIFF * TIFFClientOpenExt ( const char * , const char * , thandle_t , TIFF
 **Call shape [`TIFFClientOpenExt`](../image.lm2#L77333):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
+image.tiff\libtiff\TIFFClientOpenExt(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7 input_arg8 input_arg9 input_arg10 input_opts)
 ```
 
 **C implementation:** [tif_open.c:300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-300)
@@ -609,7 +609,7 @@ extern thandle_t TIFFClientdata ( TIFF * )
 **Call shape [`TIFFClientdata`](../image.lm2#L78832):**
 
 ```lm2
-image\tiff\libtiff\TIFFClientdata(input_arg1)
+image.tiff\libtiff\TIFFClientdata(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:835](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-835)
@@ -639,7 +639,7 @@ extern void TIFFClose ( TIFF * tif )
 **Call shape [`TIFFClose`](../image.lm2#L79001):**
 
 ```lm2
-image\tiff\libtiff\TIFFClose(input_tif)
+image.tiff\libtiff\TIFFClose(input_tif)
 ```
 
 <details>
@@ -682,7 +682,7 @@ extern uint32_t TIFFComputeStrip ( TIFF * , uint32_t , uint16_t )
 **Call shape [`TIFFComputeStrip`](../image.lm2#L78259):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFComputeStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_strip.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-35)
@@ -718,7 +718,7 @@ extern uint32_t TIFFComputeTile ( TIFF * tif , uint32_t x , uint32_t y , uint32_
 **Call shape [`TIFFComputeTile`](../image.lm2#L78362):**
 
 ```lm2
-image\tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFComputeTile(input_tif input_x input_y input_z input_s)
 ```
 
 **C implementation:** [tif_tile.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-35)
@@ -749,7 +749,7 @@ extern int TIFFCreateCustomDirectory ( TIFF * , const TIFFFieldArray * )
 **Call shape [`TIFFCreateCustomDirectory`](../image.lm2#L77825):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFCreateCustomDirectory(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dir.c:1742](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1742)
@@ -781,7 +781,7 @@ extern int TIFFCreateDirectory ( TIFF * )
 **Call shape [`TIFFCreateDirectory`](../image.lm2#L78687):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateDirectory(input_arg1)
 ```
 
 <details>
@@ -819,7 +819,7 @@ extern int TIFFCreateEXIFDirectory ( TIFF * )
 **Call shape [`TIFFCreateEXIFDirectory`](../image.lm2#L78692):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateEXIFDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:1767](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1767)
@@ -851,7 +851,7 @@ extern int TIFFCreateGPSDirectory ( TIFF * )
 **Call shape [`TIFFCreateGPSDirectory`](../image.lm2#L78698):**
 
 ```lm2
-image\tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
+image.tiff\libtiff\TIFFCreateGPSDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:1777](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1777)
@@ -883,7 +883,7 @@ extern uint64_t TIFFCurrentDirOffset ( TIFF * )
 **Call shape [`TIFFCurrentDirOffset`](../image.lm2#L78870):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
+image.tiff\libtiff\TIFFCurrentDirOffset(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2260)
@@ -915,7 +915,7 @@ extern tdir_t TIFFCurrentDirectory ( TIFF * )
 **Call shape [`TIFFCurrentDirectory`](../image.lm2#L78816):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentDirectory(input_arg1)
+image.tiff\libtiff\TIFFCurrentDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-876)
@@ -947,7 +947,7 @@ extern uint32_t TIFFCurrentRow ( TIFF * )
 **Call shape [`TIFFCurrentRow`](../image.lm2#L78842):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentRow(input_arg1)
+image.tiff\libtiff\TIFFCurrentRow(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:871](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-871)
@@ -979,7 +979,7 @@ extern uint32_t TIFFCurrentStrip ( TIFF * )
 **Call shape [`TIFFCurrentStrip`](../image.lm2#L78848):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentStrip(input_arg1)
+image.tiff\libtiff\TIFFCurrentStrip(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-881)
@@ -1011,7 +1011,7 @@ extern uint32_t TIFFCurrentTile ( TIFF * tif )
 **Call shape [`TIFFCurrentTile`](../image.lm2#L78941):**
 
 ```lm2
-image\tiff\libtiff\TIFFCurrentTile(input_tif)
+image.tiff\libtiff\TIFFCurrentTile(input_tif)
 ```
 
 **C implementation:** [tif_open.c:886](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-886)
@@ -1043,7 +1043,7 @@ extern int TIFFDataWidth ( TIFFDataType )
 **Call shape [`TIFFDataWidth`](../image.lm2#L77190):**
 
 ```lm2
-image\tiff\libtiff\TIFFDataWidth(input_arg1)
+image.tiff\libtiff\TIFFDataWidth(input_arg1)
 ```
 
 <a id="worked-capi_b8fc4b2cb6320a09"></a>
@@ -1053,7 +1053,7 @@ Compare the result of `TIFFDataWidth` with a threshold of 16, including the boun
 
 ```lm2
 int:
-    measured := image\tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
+    measured := image.tiff\libtiff\TIFFDataWidth(inputTIFFDataType1)
     atLeast16 := measured >= 16
 ```
 
@@ -1096,7 +1096,7 @@ extern uint32_t TIFFDefaultStripSize ( TIFF * tif , uint32_t request )
 **Call shape [`TIFFDefaultStripSize`](../image.lm2#L78005):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
+image.tiff\libtiff\TIFFDefaultStripSize(input_tif input_request)
 ```
 
 **C implementation:** [tif_strip.c:252](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-252)
@@ -1128,7 +1128,7 @@ extern void TIFFDefaultTileSize ( TIFF * , uint32_t * , uint32_t * )
 **Call shape [`TIFFDefaultTileSize`](../image.lm2#L77839):**
 
 ```lm2
-image\tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFDefaultTileSize(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_tile.c:260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-260)
@@ -1160,7 +1160,7 @@ extern int TIFFDeferStrileArrayWriting ( TIFF * )
 **Call shape [`TIFFDeferStrileArrayWriting`](../image.lm2#L78707):**
 
 ```lm2
-image\tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
+image.tiff\libtiff\TIFFDeferStrileArrayWriting(input_arg1)
 ```
 
 <details>
@@ -1299,7 +1299,7 @@ extern TIFF * TIFFFdOpen ( int , const char * , const char * )
 **Call shape [`TIFFFdOpen`](../image.lm2#L77404):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFFdOpen(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation — source variants:** [tif_unix.c:210](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-210) · [tif_win32.c:209](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-209)
@@ -1332,7 +1332,7 @@ extern TIFF * TIFFFdOpenExt ( int , const char * , const char * , TIFFOpenOption
 **Call shape [`TIFFFdOpenExt`](../image.lm2#L77419):**
 
 ```lm2
-image\tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
+image.tiff\libtiff\TIFFFdOpenExt(input_arg1 input_arg2 input_arg3 input_opts)
 ```
 
 **C implementation — source variants:** [tif_unix.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-215) · [tif_win32.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-214)
@@ -1362,7 +1362,7 @@ extern TIFFDataType TIFFFieldDataType ( const TIFFField * )
 **Call shape [`TIFFFieldDataType`](../image.lm2#L79038):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldDataType(input_arg1)
+image.tiff\libtiff\TIFFFieldDataType(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:959](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-959)
@@ -1392,7 +1392,7 @@ extern int TIFFFieldIsAnonymous ( const TIFFField * )
 **Call shape [`TIFFFieldIsAnonymous`](../image.lm2#L79056):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
+image.tiff\libtiff\TIFFFieldIsAnonymous(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-967)
@@ -1422,7 +1422,7 @@ extern const char * TIFFFieldName ( const TIFFField * )
 **Call shape [`TIFFFieldName`](../image.lm2#L79047):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldName(input_arg1)
+image.tiff\libtiff\TIFFFieldName(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:957](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-957)
@@ -1452,7 +1452,7 @@ extern int TIFFFieldPassCount ( const TIFFField * )
 **Call shape [`TIFFFieldPassCount`](../image.lm2#L79061):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldPassCount(input_arg1)
+image.tiff\libtiff\TIFFFieldPassCount(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:961](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-961)
@@ -1482,7 +1482,7 @@ extern int TIFFFieldReadCount ( const TIFFField * )
 **Call shape [`TIFFFieldReadCount`](../image.lm2#L79066):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldReadCount(input_arg1)
+image.tiff\libtiff\TIFFFieldReadCount(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-963)
@@ -1514,7 +1514,7 @@ extern int TIFFFieldSetGetCountSize ( const TIFFField * )
 **Call shape [`TIFFFieldSetGetCountSize`](../image.lm2#L79073):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
+image.tiff\libtiff\TIFFFieldSetGetCountSize(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:815](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-815)
@@ -1546,7 +1546,7 @@ extern int TIFFFieldSetGetSize ( const TIFFField * )
 **Call shape [`TIFFFieldSetGetSize`](../image.lm2#L79081):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
+image.tiff\libtiff\TIFFFieldSetGetSize(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-731)
@@ -1576,7 +1576,7 @@ extern uint32_t TIFFFieldTag ( const TIFFField * )
 **Call shape [`TIFFFieldTag`](../image.lm2#L79095):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldTag(input_arg1)
+image.tiff\libtiff\TIFFFieldTag(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:955](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-955)
@@ -1607,7 +1607,7 @@ extern const TIFFField * TIFFFieldWithName ( TIFF * , const char * )
 **Call shape [`TIFFFieldWithName`](../image.lm2#L77660):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFFieldWithName(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dirinfo.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-944)
@@ -1638,7 +1638,7 @@ extern const TIFFField * TIFFFieldWithTag ( TIFF * , uint32_t )
 **Call shape [`TIFFFieldWithTag`](../image.lm2#L77956):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFFieldWithTag(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dirinfo.c:933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-933)
@@ -1668,7 +1668,7 @@ extern int TIFFFieldWriteCount ( const TIFFField * )
 **Call shape [`TIFFFieldWriteCount`](../image.lm2#L79086):**
 
 ```lm2
-image\tiff\libtiff\TIFFFieldWriteCount(input_arg1)
+image.tiff\libtiff\TIFFFieldWriteCount(input_arg1)
 ```
 
 **C implementation:** [tif_dirinfo.c:965](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-965)
@@ -1700,7 +1700,7 @@ extern const char * TIFFFileName ( TIFF * )
 **Call shape [`TIFFFileName`](../image.lm2#L78669):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileName(input_arg1)
+image.tiff\libtiff\TIFFFileName(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-805)
@@ -1732,7 +1732,7 @@ extern int TIFFFileno ( TIFF * )
 **Call shape [`TIFFFileno`](../image.lm2#L78713):**
 
 ```lm2
-image\tiff\libtiff\TIFFFileno(input_arg1)
+image.tiff\libtiff\TIFFFileno(input_arg1)
 ```
 
 <a id="worked-capi_8529c80af56ed092"></a>
@@ -1742,7 +1742,7 @@ A TIFF file was opened through file descriptor `original`. Check which descripto
 
 ```lm2
 int:
-    descriptor := image\tiff\libtiff\TIFFFileno(tiff)
+    descriptor := image.tiff\libtiff\TIFFFileno(tiff)
     sameFileDescriptor := descriptor = original
 ```
 
@@ -1775,7 +1775,7 @@ extern const TIFFCodec * TIFFFindCODEC ( uint16_t )
 **Call shape [`TIFFFindCODEC`](../image.lm2#L79162):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindCODEC(input_arg1)
+image.tiff\libtiff\TIFFFindCODEC(input_arg1)
 ```
 
 **C implementation:** [tif_compress.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-214)
@@ -1807,7 +1807,7 @@ extern const TIFFField * TIFFFindField ( TIFF * , uint32_t , TIFFDataType )
 **Call shape [`TIFFFindField`](../image.lm2#L78061):**
 
 ```lm2
-image\tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFFindField(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_dirinfo.c:881](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-881)
@@ -1839,7 +1839,7 @@ extern int TIFFFlush ( TIFF * tif )
 **Call shape [`TIFFFlush`](../image.lm2#L78889):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlush(input_tif)
+image.tiff\libtiff\TIFFFlush(input_tif)
 ```
 
 <a id="worked-capi_f6195af5dbe83e48"></a>
@@ -1848,7 +1848,7 @@ image\tiff\libtiff\TIFFFlush(input_tif)
 Compare the result of `TIFFFlush` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\tiff\libtiff\TIFFFlush(tif), matches := observed = expected
+int: observed := image.tiff\libtiff\TIFFFlush(tif), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1882,7 +1882,7 @@ extern int TIFFFlushData ( TIFF * tif )
 **Call shape [`TIFFFlushData`](../image.lm2#L78895):**
 
 ```lm2
-image\tiff\libtiff\TIFFFlushData(input_tif)
+image.tiff\libtiff\TIFFFlushData(input_tif)
 ```
 
 <details>
@@ -1925,7 +1925,7 @@ extern int TIFFForceStrileArrayWriting ( TIFF * )
 **Call shape [`TIFFForceStrileArrayWriting`](../image.lm2#L78721):**
 
 ```lm2
-image\tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
+image.tiff\libtiff\TIFFForceStrileArrayWriting(input_arg1)
 ```
 
 <details>
@@ -1972,7 +1972,7 @@ extern void TIFFFreeDirectory ( TIFF * )
 **Call shape [`TIFFFreeDirectory`](../image.lm2#L78879):**
 
 ```lm2
-image\tiff\libtiff\TIFFFreeDirectory(input_arg1)
+image.tiff\libtiff\TIFFFreeDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:1659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1659)
@@ -2002,7 +2002,7 @@ extern const unsigned char * TIFFGetBitRevTable ( int )
 **Call shape [`TIFFGetBitRevTable`](../image.lm2#L77252):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetBitRevTable(input_arg1)
+image.tiff\libtiff\TIFFGetBitRevTable(input_arg1)
 ```
 
 **C implementation:** [tif_swab.c:305](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-305)
@@ -2033,7 +2033,7 @@ extern void * TIFFGetClientInfo ( TIFF * , const char * )
 **Call shape [`TIFFGetClientInfo`](../image.lm2#L77649):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFGetClientInfo(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_extension.c:64](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-64)
@@ -2065,7 +2065,7 @@ extern TIFFCloseProc TIFFGetCloseProc ( TIFF * )
 **Call shape [`TIFFGetCloseProc`](../image.lm2#L78603):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetCloseProc(input_arg1)
+image.tiff\libtiff\TIFFGetCloseProc(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:934](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-934)
@@ -2096,7 +2096,7 @@ or NULL if function failed.
 **Call shape [`TIFFGetConfiguredCODECs`](../image.lm2#L78584):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetConfiguredCODECs()
+image.tiff\libtiff\TIFFGetConfiguredCODECs()
 ```
 
 **C implementation:** [tif_compress.c:285](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-285)
@@ -2188,7 +2188,7 @@ extern TIFFMapFileProc TIFFGetMapFileProc ( TIFF * )
 **Call shape [`TIFFGetMapFileProc`](../image.lm2#L78613):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMapFileProc(input_arg1)
+image.tiff\libtiff\TIFFGetMapFileProc(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-944)
@@ -2218,7 +2218,7 @@ extern uint64_t TIFFGetMaxCompressionRatio ( TIFF * tif )
 **Call shape [`TIFFGetMaxCompressionRatio`](../image.lm2#L78950):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
+image.tiff\libtiff\TIFFGetMaxCompressionRatio(input_tif)
 ```
 
 **C implementation:** [tif_compress.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-195)
@@ -2250,7 +2250,7 @@ extern int TIFFGetMode ( TIFF * )
 **Call shape [`TIFFGetMode`](../image.lm2#L78727):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetMode(input_arg1)
+image.tiff\libtiff\TIFFGetMode(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-850)
@@ -2282,7 +2282,7 @@ extern TIFFReadWriteProc TIFFGetReadProc ( TIFF * )
 **Call shape [`TIFFGetReadProc`](../image.lm2#L78623):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetReadProc(input_arg1)
+image.tiff\libtiff\TIFFGetReadProc(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:919](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-919)
@@ -2314,7 +2314,7 @@ extern TIFFSeekProc TIFFGetSeekProc ( TIFF * )
 **Call shape [`TIFFGetSeekProc`](../image.lm2#L78639):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSeekProc(input_arg1)
+image.tiff\libtiff\TIFFGetSeekProc(input_arg1)
 ```
 
 <a id="worked-capi_c19e78d8cd579d7f"></a>
@@ -2324,10 +2324,10 @@ Collect the inputs of `TIFFGetSeekProc` in one method description.
 
 ```lm2
 ReadTIFFGetSeekProc:
-    inputTIFF1 :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\TIFFSeekProc
+    inputTIFF1 :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\TIFFSeekProc
     run:
-        return: image\tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
+        return: image.tiff\libtiff\TIFFGetSeekProc(inputTIFF1)
 ```
 
 Calling `run` yields a `TIFFSeekProc` value that another method of the same input type can receive.
@@ -2361,7 +2361,7 @@ extern TIFFSizeProc TIFFGetSizeProc ( TIFF * )
 **Call shape [`TIFFGetSizeProc`](../image.lm2#L78649):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetSizeProc(input_arg1)
+image.tiff\libtiff\TIFFGetSizeProc(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-939)
@@ -2394,7 +2394,7 @@ extern uint64_t TIFFGetStrileByteCount ( TIFF * tif , uint32_t strile )
 **Call shape [`TIFFGetStrileByteCount`](../image.lm2#L78017):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
+image.tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 ```
 
 <a id="worked-capi_415a7315472816f7"></a>
@@ -2403,7 +2403,7 @@ image\tiff\libtiff\TIFFGetStrileByteCount(input_tif input_strile)
 Compare the result of `TIFFGetStrileByteCount` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint64_t image\tiff\libtiff\TIFFGetStrileByteCount(tif strile)
+measured :uint64_t image.tiff\libtiff\TIFFGetStrileByteCount(tif strile)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -2440,7 +2440,7 @@ extern uint64_t TIFFGetStrileByteCountWithErr ( TIFF * tif , uint32_t strile , i
 **Call shape [`TIFFGetStrileByteCountWithErr`](../image.lm2#L78203):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
+image.tiff\libtiff\TIFFGetStrileByteCountWithErr(input_tif input_strile input_pbErr)
 ```
 
 **C implementation:** [tif_dirread.c:8531](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8531)
@@ -2473,7 +2473,7 @@ extern uint64_t TIFFGetStrileOffset ( TIFF * tif , uint32_t strile )
 **Call shape [`TIFFGetStrileOffset`](../image.lm2#L78024):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
+image.tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 ```
 
 <a id="worked-capi_7875a8ce1a075a56"></a>
@@ -2482,7 +2482,7 @@ image\tiff\libtiff\TIFFGetStrileOffset(input_tif input_strile)
 Compare the result of `TIFFGetStrileOffset` with a reference value `expected` of the same type.
 
 ```lm2
-observed :uint64_t image\tiff\libtiff\TIFFGetStrileOffset(tif strile)
+observed :uint64_t image.tiff\libtiff\TIFFGetStrileOffset(tif strile)
 matches :int (observed = expected)
 ```
 
@@ -2519,7 +2519,7 @@ extern uint64_t TIFFGetStrileOffsetWithErr ( TIFF * tif , uint32_t strile , int 
 **Call shape [`TIFFGetStrileOffsetWithErr`](../image.lm2#L78211):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
+image.tiff\libtiff\TIFFGetStrileOffsetWithErr(input_tif input_strile input_pbErr)
 ```
 
 **C implementation:** [tif_dirread.c:8514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-8514)
@@ -2551,7 +2551,7 @@ extern int TIFFGetTagListCount ( TIFF * )
 **Call shape [`TIFFGetTagListCount`](../image.lm2#L78733):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListCount(input_arg1)
+image.tiff\libtiff\TIFFGetTagListCount(input_arg1)
 ```
 
 <a id="worked-capi_1b9d32b0a518e2f2"></a>
@@ -2561,7 +2561,7 @@ Compare the result of `TIFFGetTagListCount` with a threshold of 16, including th
 
 ```lm2
 int:
-    measured := image\tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
+    measured := image.tiff\libtiff\TIFFGetTagListCount(inputTIFF1)
     atLeast16 := measured >= 16
 ```
 
@@ -2605,7 +2605,7 @@ extern uint32_t TIFFGetTagListEntry ( TIFF * , int tag_index )
 **Call shape [`TIFFGetTagListEntry`](../image.lm2#L77691):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
+image.tiff\libtiff\TIFFGetTagListEntry(input_arg1 input_tag_index)
 ```
 
 **C implementation:** [tif_extension.c:42](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-42)
@@ -2637,7 +2637,7 @@ extern TIFFUnmapFileProc TIFFGetUnmapFileProc ( TIFF * )
 **Call shape [`TIFFGetUnmapFileProc`](../image.lm2#L78659):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
+image.tiff\libtiff\TIFFGetUnmapFileProc(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:949](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-949)
@@ -2665,7 +2665,7 @@ extern const char * TIFFGetVersion ( void )
 **Call shape [`TIFFGetVersion`](../image.lm2#L78573):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetVersion()
+image.tiff\libtiff\TIFFGetVersion()
 ```
 
 <a id="worked-capi_e431c40c18f4fcd4"></a>
@@ -2674,7 +2674,7 @@ image\tiff\libtiff\TIFFGetVersion()
 Save the address returned by `TIFFGetVersion` and check it before accessing the data.
 
 ```lm2
-const: address :@char image\tiff\libtiff\TIFFGetVersion()
+const: address :@char image.tiff\libtiff\TIFFGetVersion()
 hasAddress :int (address != 0)
 ```
 
@@ -2709,7 +2709,7 @@ extern TIFFReadWriteProc TIFFGetWriteProc ( TIFF * )
 **Call shape [`TIFFGetWriteProc`](../image.lm2#L78629):**
 
 ```lm2
-image\tiff\libtiff\TIFFGetWriteProc(input_arg1)
+image.tiff\libtiff\TIFFGetWriteProc(input_arg1)
 ```
 
 <a id="worked-capi_d7db1f3e93a3fddb"></a>
@@ -2719,10 +2719,10 @@ Collect the inputs of `TIFFGetWriteProc` in one method description.
 
 ```lm2
 ReadTIFFGetWriteProc:
-    inputTIFF1 :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\TIFFReadWriteProc
+    inputTIFF1 :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\TIFFReadWriteProc
     run:
-        return: image\tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
+        return: image.tiff\libtiff\TIFFGetWriteProc(inputTIFF1)
 ```
 
 Calling `run` yields a `TIFFReadWriteProc` value that another method of the same input type can receive.
@@ -2756,7 +2756,7 @@ extern int TIFFIsBigEndian ( TIFF * )
 **Call shape [`TIFFIsBigEndian`](../image.lm2#L78739):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigEndian(input_arg1)
+image.tiff\libtiff\TIFFIsBigEndian(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:906](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-906)
@@ -2788,7 +2788,7 @@ extern int TIFFIsBigTIFF ( TIFF * )
 **Call shape [`TIFFIsBigTIFF`](../image.lm2#L78745):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsBigTIFF(input_arg1)
+image.tiff\libtiff\TIFFIsBigTIFF(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:914](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-914)
@@ -2820,7 +2820,7 @@ extern int TIFFIsByteSwapped ( TIFF * )
 **Call shape [`TIFFIsByteSwapped`](../image.lm2#L78751):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsByteSwapped(input_arg1)
+image.tiff\libtiff\TIFFIsByteSwapped(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-891)
@@ -2853,7 +2853,7 @@ extern int TIFFIsCODECConfigured ( uint16_t )
 **Call shape [`TIFFIsCODECConfigured`](../image.lm2#L79153):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
+image.tiff\libtiff\TIFFIsCODECConfigured(input_arg1)
 ```
 
 **C implementation:** [tif_codec.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_codec.c&lang=en#line-146)
@@ -2885,7 +2885,7 @@ extern int TIFFIsMSB2LSB ( TIFF * )
 **Call shape [`TIFFIsMSB2LSB`](../image.lm2#L78757):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
+image.tiff\libtiff\TIFFIsMSB2LSB(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:901](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-901)
@@ -2917,7 +2917,7 @@ extern int TIFFIsTiled ( TIFF * )
 **Call shape [`TIFFIsTiled`](../image.lm2#L78763):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsTiled(input_arg1)
+image.tiff\libtiff\TIFFIsTiled(input_arg1)
 ```
 
 <a id="worked-capi_79772dcd77b41f63"></a>
@@ -2926,7 +2926,7 @@ image\tiff\libtiff\TIFFIsTiled(input_arg1)
 Record the answer from `TIFFIsTiled` and count true results.
 
 ```lm2
-int: matches := 0, flag := image\tiff\libtiff\TIFFIsTiled(inputTIFF1)
+int: matches := 0, flag := image.tiff\libtiff\TIFFIsTiled(inputTIFF1)
 if: flag
     matches += 1
 ```
@@ -2962,7 +2962,7 @@ extern int TIFFIsUpSampled ( TIFF * )
 **Call shape [`TIFFIsUpSampled`](../image.lm2#L78769):**
 
 ```lm2
-image\tiff\libtiff\TIFFIsUpSampled(input_arg1)
+image.tiff\libtiff\TIFFIsUpSampled(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:896](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-896)
@@ -2994,7 +2994,7 @@ extern int TIFFLastDirectory ( TIFF * )
 **Call shape [`TIFFLastDirectory`](../image.lm2#L78775):**
 
 ```lm2
-image\tiff\libtiff\TIFFLastDirectory(input_arg1)
+image.tiff\libtiff\TIFFLastDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2266)
@@ -3026,7 +3026,7 @@ extern int TIFFMergeFieldInfo ( TIFF * , const TIFFFieldInfo [ ] , uint32_t )
 **Call shape [`TIFFMergeFieldInfo`](../image.lm2#L77625):**
 
 ```lm2
-image\tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFMergeFieldInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_dirinfo.c:1244](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirinfo.c&lang=en#line-1244)
@@ -3058,7 +3058,7 @@ extern tdir_t TIFFNumberOfDirectories ( TIFF * )
 **Call shape [`TIFFNumberOfDirectories`](../image.lm2#L78822):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
+image.tiff\libtiff\TIFFNumberOfDirectories(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:2069](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2069)
@@ -3090,7 +3090,7 @@ extern uint32_t TIFFNumberOfStrips ( TIFF * )
 **Call shape [`TIFFNumberOfStrips`](../image.lm2#L78854):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfStrips(input_arg1)
+image.tiff\libtiff\TIFFNumberOfStrips(input_arg1)
 ```
 
 **C implementation:** [tif_strip.c:76](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-76)
@@ -3122,7 +3122,7 @@ extern uint32_t TIFFNumberOfTiles ( TIFF * )
 **Call shape [`TIFFNumberOfTiles`](../image.lm2#L78860):**
 
 ```lm2
-image\tiff\libtiff\TIFFNumberOfTiles(input_arg1)
+image.tiff\libtiff\TIFFNumberOfTiles(input_arg1)
 ```
 
 **C implementation:** [tif_tile.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-146)
@@ -3155,7 +3155,7 @@ extern TIFF * TIFFOpen ( const char * , const char * )
 **Call shape [`TIFFOpen`](../image.lm2#L77242):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFOpen(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [tif_unix.c:233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-233) · [tif_win32.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-246)
@@ -3187,7 +3187,7 @@ extern TIFF * TIFFOpenExt ( const char * , const char * , TIFFOpenOptions * opts
 **Call shape [`TIFFOpenExt`](../image.lm2#L77279):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
+image.tiff\libtiff\TIFFOpenExt(input_arg1 input_arg2 input_opts)
 ```
 
 **C implementation — source variants:** [tif_unix.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-238) · [tif_win32.c:251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-251)
@@ -3215,7 +3215,7 @@ extern TIFFOpenOptions * TIFFOpenOptionsAlloc ( void )
 **Call shape [`TIFFOpenOptionsAlloc`](../image.lm2#L78592):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsAlloc()
+image.tiff\libtiff\TIFFOpenOptionsAlloc()
 ```
 
 **C implementation:** [tif_open.c:80](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-80)
@@ -3243,7 +3243,7 @@ extern void TIFFOpenOptionsFree ( TIFFOpenOptions * )
 **Call shape [`TIFFOpenOptionsFree`](../image.lm2#L79019):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
+image.tiff\libtiff\TIFFOpenOptionsFree(input_arg1)
 ```
 
 **C implementation:** [tif_open.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-87)
@@ -3273,7 +3273,7 @@ extern void TIFFOpenOptionsSetErrorHandlerExtR ( TIFFOpenOptions * opts , TIFFEr
 **Call shape [`TIFFOpenOptionsSetErrorHandlerExtR`](../image.lm2#L77484):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
+image.tiff\libtiff\TIFFOpenOptionsSetErrorHandlerExtR(input_opts input_handler input_errorhandler_user_data)
 ```
 
 **C implementation:** [tif_open.c:121](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-121)
@@ -3304,7 +3304,7 @@ extern void TIFFOpenOptionsSetMaxCumulatedMemAlloc ( TIFFOpenOptions * opts , tm
 **Call shape [`TIFFOpenOptionsSetMaxCumulatedMemAlloc`](../image.lm2#L77522):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
+image.tiff\libtiff\TIFFOpenOptionsSetMaxCumulatedMemAlloc(input_opts input_max_cumulated_mem_alloc)
 ```
 
 **C implementation:** [tif_open.c:106](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-106)
@@ -3335,7 +3335,7 @@ extern void TIFFOpenOptionsSetMaxSingleMemAlloc ( TIFFOpenOptions * opts , tmsiz
 **Call shape [`TIFFOpenOptionsSetMaxSingleMemAlloc`](../image.lm2#L77536):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
+image.tiff\libtiff\TIFFOpenOptionsSetMaxSingleMemAlloc(input_opts input_max_single_mem_alloc)
 ```
 
 **C implementation:** [tif_open.c:94](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-94)
@@ -3366,7 +3366,7 @@ extern void TIFFOpenOptionsSetWarnAboutUnknownTags ( TIFFOpenOptions * opts , in
 **Call shape [`TIFFOpenOptionsSetWarnAboutUnknownTags`](../image.lm2#L77508):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
+image.tiff\libtiff\TIFFOpenOptionsSetWarnAboutUnknownTags(input_opts input_warn_about_unknown_tags)
 ```
 
 **C implementation:** [tif_open.c:115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-115)
@@ -3396,7 +3396,7 @@ extern void TIFFOpenOptionsSetWarningHandlerExtR ( TIFFOpenOptions * opts , TIFF
 **Call shape [`TIFFOpenOptionsSetWarningHandlerExtR`](../image.lm2#L77496):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
+image.tiff\libtiff\TIFFOpenOptionsSetWarningHandlerExtR(input_opts input_handler input_warnhandler_user_data)
 ```
 
 **C implementation:** [tif_open.c:129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-129)
@@ -3429,7 +3429,7 @@ extern TIFF * TIFFOpenW ( const wchar_t * , const char * )
 **Call shape [`TIFFOpenW`](../image.lm2#L77346):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFOpenW(input_arg1 input_arg2)
 ```
 
 **C implementation — source variants:** [tif_unix.c:279](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-279) · [tif_win32.c:302](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-302)
@@ -3461,7 +3461,7 @@ extern TIFF * TIFFOpenWExt ( const wchar_t * , const char * , TIFFOpenOptions * 
 **Call shape [`TIFFOpenWExt`](../image.lm2#L77360):**
 
 ```lm2
-image\tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
+image.tiff\libtiff\TIFFOpenWExt(input_arg1 input_arg2 input_opts)
 ```
 
 **C implementation — source variants:** [tif_unix.c:283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_unix.c&lang=en#line-283) · [tif_win32.c:307](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_win32.c&lang=en#line-307)
@@ -3493,7 +3493,7 @@ extern void TIFFPrintDirectory ( TIFF * , FILE * , long )
 **Call shape [`TIFFPrintDirectory`](../image.lm2#L77721):**
 
 ```lm2
-image\tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFPrintDirectory(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_print.c:248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_print.c&lang=en#line-248)
@@ -3526,7 +3526,7 @@ extern int TIFFRGBAImageBegin ( TIFFRGBAImage * , TIFF * , int , char [ 1024 ] )
 **Call shape [`TIFFRGBAImageBegin`](../image.lm2#L77552):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFRGBAImageBegin(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [tif_getimage.c:311](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-311)
@@ -3554,7 +3554,7 @@ extern void TIFFRGBAImageEnd ( TIFFRGBAImage * )
 **Call shape [`TIFFRGBAImageEnd`](../image.lm2#L79028):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
+image.tiff\libtiff\TIFFRGBAImageEnd(input_arg1)
 ```
 
 **C implementation:** [tif_getimage.c:254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-254)
@@ -3587,7 +3587,7 @@ extern int TIFFRGBAImageGet ( TIFFRGBAImage * , uint32_t * , uint32_t , uint32_t
 **Call shape [`TIFFRGBAImageGet`](../image.lm2#L77567):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFRGBAImageGet(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [tif_getimage.c:590](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-590)
@@ -3618,7 +3618,7 @@ extern int TIFFRGBAImageOK ( TIFF * , char [ 1024 ] )
 **Call shape [`TIFFRGBAImageOK`](../image.lm2#L77611):**
 
 ```lm2
-image\tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFRGBAImageOK(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_getimage.c:84](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-84)
@@ -3648,7 +3648,7 @@ extern tmsize_t TIFFRasterScanlineSize ( TIFF * tif )
 **Call shape [`TIFFRasterScanlineSize`](../image.lm2#L78911):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize(input_tif)
+image.tiff\libtiff\TIFFRasterScanlineSize(input_tif)
 ```
 
 <a id="worked-capi_3d3392e9d73b2725"></a>
@@ -3658,10 +3658,10 @@ Collect the inputs of `TIFFRasterScanlineSize` in one method description.
 
 ```lm2
 ReadTIFFRasterScanlineSize:
-    tif :@image\tiff\libtiff\TIFF
-    return: image\tiff\libtiff\tmsize_t
+    tif :@image.tiff\libtiff\TIFF
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFRasterScanlineSize(tif)
+        return: image.tiff\libtiff\TIFFRasterScanlineSize(tif)
 ```
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -3695,7 +3695,7 @@ extern uint64_t TIFFRasterScanlineSize64 ( TIFF * tif )
 **Call shape [`TIFFRasterScanlineSize64`](../image.lm2#L78957):**
 
 ```lm2
-image\tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
+image.tiff\libtiff\TIFFRasterScanlineSize64(input_tif)
 ```
 
 **C implementation:** [tif_strip.c:391](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-391)
@@ -3726,7 +3726,7 @@ extern tmsize_t TIFFRawStripSize ( TIFF * tif , uint32_t strip )
 **Call shape [`TIFFRawStripSize`](../image.lm2#L78035):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
+image.tiff\libtiff\TIFFRawStripSize(input_tif input_strip)
 ```
 
 **C implementation:** [tif_strip.c:202](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-202)
@@ -3759,7 +3759,7 @@ extern uint64_t TIFFRawStripSize64 ( TIFF * tif , uint32_t strip )
 **Call shape [`TIFFRawStripSize64`](../image.lm2#L78047):**
 
 ```lm2
-image\tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
+image.tiff\libtiff\TIFFRawStripSize64(input_tif input_strip)
 ```
 
 **C implementation:** [tif_strip.c:187](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-187)
@@ -3793,7 +3793,7 @@ extern int TIFFReadBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 **Call shape [`TIFFReadBufferSetup`](../image.lm2#L77751):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
+image.tiff\libtiff\TIFFReadBufferSetup(input_tif input_bp input_size)
 ```
 
 **C implementation:** [tif_read.c:1486](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1486)
@@ -3827,7 +3827,7 @@ extern int TIFFReadCustomDirectory ( TIFF * tif , toff_t diroff , const TIFFFiel
 **Call shape [`TIFFReadCustomDirectory`](../image.lm2#L77932):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
+image.tiff\libtiff\TIFFReadCustomDirectory(input_tif input_diroff input_infoarray)
 ```
 
 **C implementation:** [tif_dirread.c:5374](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5374)
@@ -3859,7 +3859,7 @@ extern int TIFFReadDirectory ( TIFF * tif )
 **Call shape [`TIFFReadDirectory`](../image.lm2#L78902):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadDirectory(input_tif)
+image.tiff\libtiff\TIFFReadDirectory(input_tif)
 ```
 
 <a id="worked-capi_e9f0444ab9f7c29e"></a>
@@ -3868,7 +3868,7 @@ image\tiff\libtiff\TIFFReadDirectory(input_tif)
 Compare the result of `TIFFReadDirectory` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := image\tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
+int: observed := image.tiff\libtiff\TIFFReadDirectory(tif), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -3903,7 +3903,7 @@ extern int TIFFReadEXIFDirectory ( TIFF * tif , toff_t diroff )
 **Call shape [`TIFFReadEXIFDirectory`](../image.lm2#L77898):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
+image.tiff\libtiff\TIFFReadEXIFDirectory(input_tif input_diroff)
 ```
 
 **C implementation:** [tif_dirread.c:5560](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5560)
@@ -3938,7 +3938,7 @@ extern tmsize_t TIFFReadEncodedStrip ( TIFF * tif , uint32_t strip , void * buf 
 **Call shape [`TIFFReadEncodedStrip`](../image.lm2#L78078):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
+image.tiff\libtiff\TIFFReadEncodedStrip(input_tif input_strip input_buf input_size)
 ```
 
 **C implementation:** [tif_read.c:570](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-570)
@@ -3973,7 +3973,7 @@ extern tmsize_t TIFFReadEncodedTile ( TIFF * tif , uint32_t tile , void * buf , 
 **Call shape [`TIFFReadEncodedTile`](../image.lm2#L78128):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
+image.tiff\libtiff\TIFFReadEncodedTile(input_tif input_tile input_buf input_size)
 ```
 
 **C implementation:** [tif_read.c:1039](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1039)
@@ -4010,7 +4010,7 @@ extern int TIFFReadFromUserBuffer ( TIFF * tif , uint32_t strile , void * inbuf 
 **Call shape [`TIFFReadFromUserBuffer`](../image.lm2#L78188):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
+image.tiff\libtiff\TIFFReadFromUserBuffer(input_tif input_strile input_inbuf input_insize input_outbuf input_outsize)
 ```
 
 **C implementation:** [tif_read.c:1661](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1661)
@@ -4043,7 +4043,7 @@ extern int TIFFReadGPSDirectory ( TIFF * tif , toff_t diroff )
 **Call shape [`TIFFReadGPSDirectory`](../image.lm2#L77905):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
+image.tiff\libtiff\TIFFReadGPSDirectory(input_tif input_diroff)
 ```
 
 **C implementation:** [tif_dirread.c:5568](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirread.c&lang=en#line-5568)
@@ -4079,7 +4079,7 @@ extern int TIFFReadRGBAImage ( TIFF * , uint32_t , uint32_t , uint32_t * , int )
 **Call shape [`TIFFReadRGBAImage`](../image.lm2#L78294):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
+image.tiff\libtiff\TIFFReadRGBAImage(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5)
 ```
 
 **C implementation:** [tif_getimage.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-659)
@@ -4116,7 +4116,7 @@ extern int TIFFReadRGBAImageOriented ( TIFF * , uint32_t , uint32_t , uint32_t *
 **Call shape [`TIFFReadRGBAImageOriented`](../image.lm2#L78329):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
+image.tiff\libtiff\TIFFReadRGBAImageOriented(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6)
 ```
 
 **C implementation:** [tif_getimage.c:634](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-634)
@@ -4150,7 +4150,7 @@ extern int TIFFReadRGBAStrip ( TIFF * , uint32_t , uint32_t * )
 **Call shape [`TIFFReadRGBAStrip`](../image.lm2#L78228):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFReadRGBAStrip(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_4c9231f42126911b"></a>
@@ -4160,7 +4160,7 @@ Compare the result of `TIFFReadRGBAStrip` with a reference value `expected` of t
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
+    observed := image.tiff\libtiff\TIFFReadRGBAStrip(inputTIFF1 inputUint32T2 inputUint32T3)
     matches := observed = expected
 ```
 
@@ -4196,7 +4196,7 @@ extern int TIFFReadRGBAStripExt ( TIFF * , uint32_t , uint32_t * , int stop_on_e
 **Call shape [`TIFFReadRGBAStripExt`](../image.lm2#L78244):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
+image.tiff\libtiff\TIFFReadRGBAStripExt(input_arg1 input_arg2 input_arg3 input_stop_on_error)
 ```
 
 **C implementation:** [tif_getimage.c:3432](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3432)
@@ -4231,7 +4231,7 @@ extern int TIFFReadRGBATile ( TIFF * , uint32_t , uint32_t , uint32_t * )
 **Call shape [`TIFFReadRGBATile`](../image.lm2#L78276):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
+image.tiff\libtiff\TIFFReadRGBATile(input_arg1 input_arg2 input_arg3 input_arg4)
 ```
 
 **C implementation:** [tif_getimage.c:3501](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3501)
@@ -4265,7 +4265,7 @@ extern int TIFFReadRGBATileExt ( TIFF * , uint32_t , uint32_t , uint32_t * , int
 **Call shape [`TIFFReadRGBATileExt`](../image.lm2#L78310):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
+image.tiff\libtiff\TIFFReadRGBATileExt(input_arg1 input_arg2 input_arg3 input_arg4 input_stop_on_error)
 ```
 
 **C implementation:** [tif_getimage.c:3507](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_getimage.c&lang=en#line-3507)
@@ -4300,7 +4300,7 @@ extern tmsize_t TIFFReadRawStrip ( TIFF * tif , uint32_t strip , void * buf , tm
 **Call shape [`TIFFReadRawStrip`](../image.lm2#L78087):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
+image.tiff\libtiff\TIFFReadRawStrip(input_tif input_strip input_buf input_size)
 ```
 
 <a id="worked-capi_0a2a4603f90c33ba"></a>
@@ -4310,13 +4310,13 @@ Collect the inputs of `TIFFReadRawStrip` in one method description.
 
 ```lm2
 ReadTIFFReadRawStrip:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     strip :uint32_t
     buf :@
-    size :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    size :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
+        return: image.tiff\libtiff\TIFFReadRawStrip(tif strip buf size)
 ```
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -4353,7 +4353,7 @@ extern tmsize_t TIFFReadRawTile ( TIFF * tif , uint32_t tile , void * buf , tmsi
 **Call shape [`TIFFReadRawTile`](../image.lm2#L78137):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
+image.tiff\libtiff\TIFFReadRawTile(input_tif input_tile input_buf input_size)
 ```
 
 **C implementation:** [tif_read.c:1260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1260)
@@ -4386,7 +4386,7 @@ extern int TIFFReadScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t 
 **Call shape [`TIFFReadScanline`](../image.lm2#L77775):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
+image.tiff\libtiff\TIFFReadScanline(input_tif input_buf input_row input_sample)
 ```
 
 **C implementation:** [tif_read.c:489](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-489)
@@ -4411,12 +4411,12 @@ TiffScanline:
         file :@Standard\File Standard\fopen("pixels.tif", "wb")
         Standard\assert(file != 0 && Standard\fwrite(@(TiffScanlineFixture\bytes[0]), 1, 124, file) = 124)
         Standard\assert(Standard\fclose(file) = 0)
-        tiffImage :@image\tiff\libtiff\TIFF image\tiff\TIFFOpen("pixels.tif", "r")
+        tiffImage :@image.tiff\libtiff\TIFF image.tiff\TIFFOpen("pixels.tif", "r")
         pixels :[2]uint8_t
-        Standard\assert(tiffImage != 0 && image\tiff\TIFFScanlineSize(tiffImage) = 2)
-        Standard\assert(image\tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
+        Standard\assert(tiffImage != 0 && image.tiff\TIFFScanlineSize(tiffImage) = 2)
+        Standard\assert(image.tiff\TIFFReadScanline(tiffImage, @pixels[0], 0, 0) = 1)
         Standard\assert(pixels[0] = 0 && pixels[1] = 255)
-        image\tiff\TIFFClose(tiffImage)
+        image.tiff\TIFFClose(tiffImage)
         Standard\assert(Standard\remove("pixels.tif") = 0)
         Standard\puts("TIFF grayscale row: 0, 255")
         return: 0
@@ -4454,7 +4454,7 @@ extern tmsize_t TIFFReadTile ( TIFF * tif , void * buf , uint32_t x , uint32_t y
 **Call shape [`TIFFReadTile`](../image.lm2#L77802):**
 
 ```lm2
-image\tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFReadTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 **C implementation:** [tif_read.c:1026](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_read.c&lang=en#line-1026)
@@ -4486,7 +4486,7 @@ extern TIFFCodec * TIFFRegisterCODEC ( uint16_t , const char * , TIFFInitMethod 
 **Call shape [`TIFFRegisterCODEC`](../image.lm2#L78547):**
 
 ```lm2
-image\tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFRegisterCODEC(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_compress.c:228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-228)
@@ -4515,7 +4515,7 @@ extern void TIFFReverseBits ( uint8_t * cp , tmsize_t n )
 **Call shape [`TIFFReverseBits`](../image.lm2#L78523):**
 
 ```lm2
-image\tiff\libtiff\TIFFReverseBits(input_cp input_n)
+image.tiff\libtiff\TIFFReverseBits(input_cp input_n)
 ```
 
 **C implementation:** [tif_swab.c:310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-310)
@@ -4547,7 +4547,7 @@ extern int TIFFRewriteDirectory ( TIFF * )
 **Call shape [`TIFFRewriteDirectory`](../image.lm2#L78783):**
 
 ```lm2
-image\tiff\libtiff\TIFFRewriteDirectory(input_arg1)
+image.tiff\libtiff\TIFFRewriteDirectory(input_arg1)
 ```
 
 **C implementation:** [tif_dirwrite.c:482](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-482)
@@ -4577,7 +4577,7 @@ extern tmsize_t TIFFScanlineSize ( TIFF * tif )
 **Call shape [`TIFFScanlineSize`](../image.lm2#L78916):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize(input_tif)
+image.tiff\libtiff\TIFFScanlineSize(input_tif)
 ```
 
 **C implementation:** [tif_strip.c:377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-377)
@@ -4609,7 +4609,7 @@ extern uint64_t TIFFScanlineSize64 ( TIFF * tif )
 **Call shape [`TIFFScanlineSize64`](../image.lm2#L78966):**
 
 ```lm2
-image\tiff\libtiff\TIFFScanlineSize64(input_tif)
+image.tiff\libtiff\TIFFScanlineSize64(input_tif)
 ```
 
 **C implementation:** [tif_strip.c:291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-291)
@@ -4639,7 +4639,7 @@ extern void TIFFSetClientInfo ( TIFF * , void * , const char * )
 **Call shape [`TIFFSetClientInfo`](../image.lm2#L77734):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFSetClientInfo(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_extension.c:78](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_extension.c&lang=en#line-78)
@@ -4672,7 +4672,7 @@ extern thandle_t TIFFSetClientdata ( TIFF * , thandle_t )
 **Call shape [`TIFFSetClientdata`](../image.lm2#L77885):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetClientdata(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_open.c:840](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-840)
@@ -4705,7 +4705,7 @@ extern int TIFFSetDirectory ( TIFF * , tdir_t )
 **Call shape [`TIFFSetDirectory`](../image.lm2#L77864):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetDirectory(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dir.c:2094](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2094)
@@ -4735,7 +4735,7 @@ extern TIFFErrorHandler TIFFSetErrorHandler ( TIFFErrorHandler )
 **Call shape [`TIFFSetErrorHandler`](../image.lm2#L77215):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandler(input_arg1)
+image.tiff\libtiff\TIFFSetErrorHandler(input_arg1)
 ```
 
 **C implementation:** [tif_error.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-32)
@@ -4765,7 +4765,7 @@ extern TIFFErrorHandlerExt TIFFSetErrorHandlerExt ( TIFFErrorHandlerExt )
 **Call shape [`TIFFSetErrorHandlerExt`](../image.lm2#L77200):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
+image.tiff\libtiff\TIFFSetErrorHandlerExt(input_arg1)
 ```
 
 **C implementation:** [tif_error.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_error.c&lang=en#line-39)
@@ -4828,7 +4828,7 @@ extern const char * TIFFSetFileName ( TIFF * , const char * )
 **Call shape [`TIFFSetFileName`](../image.lm2#L77638):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetFileName(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_open.c:810](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-810)
@@ -4861,7 +4861,7 @@ extern int TIFFSetFileno ( TIFF * , int )
 **Call shape [`TIFFSetFileno`](../image.lm2#L77673):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetFileno(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_open.c:825](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-825)
@@ -4894,7 +4894,7 @@ extern int TIFFSetMode ( TIFF * , int )
 **Call shape [`TIFFSetMode`](../image.lm2#L77680):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetMode(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_open.c:855](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_open.c&lang=en#line-855)
@@ -4927,7 +4927,7 @@ extern int TIFFSetSubDirectory ( TIFF * , uint64_t )
 **Call shape [`TIFFSetSubDirectory`](../image.lm2#L78415):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFSetSubDirectory(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dir.c:2190](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-2190)
@@ -4957,7 +4957,7 @@ extern TIFFExtendProc TIFFSetTagExtender ( TIFFExtendProc )
 **Call shape [`TIFFSetTagExtender`](../image.lm2#L77230):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetTagExtender(input_arg1)
+image.tiff\libtiff\TIFFSetTagExtender(input_arg1)
 ```
 
 **C implementation:** [tif_dir.c:1716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1716)
@@ -4987,7 +4987,7 @@ extern TIFFErrorHandler TIFFSetWarningHandler ( TIFFErrorHandler )
 **Call shape [`TIFFSetWarningHandler`](../image.lm2#L77220):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandler(input_arg1)
+image.tiff\libtiff\TIFFSetWarningHandler(input_arg1)
 ```
 
 **C implementation:** [tif_warning.c:32](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-32)
@@ -5017,7 +5017,7 @@ extern TIFFErrorHandlerExt TIFFSetWarningHandlerExt ( TIFFErrorHandlerExt )
 **Call shape [`TIFFSetWarningHandlerExt`](../image.lm2#L77205):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
+image.tiff\libtiff\TIFFSetWarningHandlerExt(input_arg1)
 ```
 
 **C implementation:** [tif_warning.c:39](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_warning.c&lang=en#line-39)
@@ -5048,7 +5048,7 @@ extern void TIFFSetWriteOffset ( TIFF * tif , toff_t off )
 **Call shape [`TIFFSetWriteOffset`](../image.lm2#L77917):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
+image.tiff\libtiff\TIFFSetWriteOffset(input_tif input_off)
 ```
 
 **C implementation:** [tif_write.c:1022](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-1022)
@@ -5078,7 +5078,7 @@ extern int TIFFSetupStrips ( TIFF * )
 **Call shape [`TIFFSetupStrips`](../image.lm2#L78788):**
 
 ```lm2
-image\tiff\libtiff\TIFFSetupStrips(input_arg1)
+image.tiff\libtiff\TIFFSetupStrips(input_arg1)
 ```
 
 **C implementation:** [tif_write.c:587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-587)
@@ -5108,7 +5108,7 @@ extern tmsize_t TIFFStripSize ( TIFF * tif )
 **Call shape [`TIFFStripSize`](../image.lm2#L78921):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize(input_tif)
+image.tiff\libtiff\TIFFStripSize(input_tif)
 ```
 
 **C implementation:** [tif_strip.c:238](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-238)
@@ -5140,7 +5140,7 @@ extern uint64_t TIFFStripSize64 ( TIFF * tif )
 **Call shape [`TIFFStripSize64`](../image.lm2#L78972):**
 
 ```lm2
-image\tiff\libtiff\TIFFStripSize64(input_tif)
+image.tiff\libtiff\TIFFStripSize64(input_tif)
 ```
 
 <details>
@@ -5179,7 +5179,7 @@ extern void TIFFSwabArrayOfDouble ( double * dp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfDouble`](../image.lm2#L78439):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfDouble(input_dp input_n)
 ```
 
 **C implementation:** [tif_swab.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-222)
@@ -5208,7 +5208,7 @@ extern void TIFFSwabArrayOfFloat ( float * fp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfFloat`](../image.lm2#L78479):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfFloat(input_fp input_n)
 ```
 
 **C implementation:** [tif_swab.c:180](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-180)
@@ -5237,7 +5237,7 @@ extern void TIFFSwabArrayOfLong ( uint32_t * lp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfLong`](../image.lm2#L78501):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfLong(input_lp input_n)
 ```
 
 **C implementation:** [tif_swab.c:117](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-117)
@@ -5266,7 +5266,7 @@ extern void TIFFSwabArrayOfLong8 ( uint64_t * lp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfLong8`](../image.lm2#L78512):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfLong8(input_lp input_n)
 ```
 
 **C implementation:** [tif_swab.c:138](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-138)
@@ -5295,7 +5295,7 @@ extern void TIFFSwabArrayOfShort ( uint16_t * wp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfShort`](../image.lm2#L78490):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfShort(input_wp input_n)
 ```
 
 **C implementation:** [tif_swab.c:81](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-81)
@@ -5324,7 +5324,7 @@ extern void TIFFSwabArrayOfTriples ( uint8_t * tp , tmsize_t n )
 **Call shape [`TIFFSwabArrayOfTriples`](../image.lm2#L78533):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
+image.tiff\libtiff\TIFFSwabArrayOfTriples(input_tp input_n)
 ```
 
 **C implementation:** [tif_swab.c:99](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-99)
@@ -5352,7 +5352,7 @@ extern void TIFFSwabDouble ( double * )
 **Call shape [`TIFFSwabDouble`](../image.lm2#L79104):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabDouble(input_arg1)
+image.tiff\libtiff\TIFFSwabDouble(input_arg1)
 ```
 
 **C implementation:** [tif_swab.c:201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-201)
@@ -5380,7 +5380,7 @@ extern void TIFFSwabFloat ( float * )
 **Call shape [`TIFFSwabFloat`](../image.lm2#L79113):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabFloat(input_arg1)
+image.tiff\libtiff\TIFFSwabFloat(input_arg1)
 ```
 
 **C implementation:** [tif_swab.c:165](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-165)
@@ -5408,7 +5408,7 @@ extern void TIFFSwabLong ( uint32_t * )
 **Call shape [`TIFFSwabLong`](../image.lm2#L79132):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong(input_arg1)
+image.tiff\libtiff\TIFFSwabLong(input_arg1)
 ```
 
 **C implementation:** [tif_swab.c:45](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-45)
@@ -5436,7 +5436,7 @@ extern void TIFFSwabLong8 ( uint64_t * )
 **Call shape [`TIFFSwabLong8`](../image.lm2#L79141):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabLong8(input_arg1)
+image.tiff\libtiff\TIFFSwabLong8(input_arg1)
 ```
 
 **C implementation:** [tif_swab.c:60](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_swab.c&lang=en#line-60)
@@ -5466,7 +5466,7 @@ extern void TIFFSwabShort ( uint16_t * )
 **Call shape [`TIFFSwabShort`](../image.lm2#L79123):**
 
 ```lm2
-image\tiff\libtiff\TIFFSwabShort(input_arg1)
+image.tiff\libtiff\TIFFSwabShort(input_arg1)
 ```
 
 <details>
@@ -5503,7 +5503,7 @@ extern tmsize_t TIFFTileRowSize ( TIFF * tif )
 **Call shape [`TIFFTileRowSize`](../image.lm2#L78926):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize(input_tif)
+image.tiff\libtiff\TIFFTileRowSize(input_tif)
 ```
 
 **C implementation:** [tif_tile.c:215](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-215)
@@ -5535,7 +5535,7 @@ extern uint64_t TIFFTileRowSize64 ( TIFF * tif )
 **Call shape [`TIFFTileRowSize64`](../image.lm2#L78978):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileRowSize64(input_tif)
+image.tiff\libtiff\TIFFTileRowSize64(input_tif)
 ```
 
 **C implementation:** [tif_tile.c:178](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-178)
@@ -5565,7 +5565,7 @@ extern tmsize_t TIFFTileSize ( TIFF * tif )
 **Call shape [`TIFFTileSize`](../image.lm2#L78931):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize(input_tif)
+image.tiff\libtiff\TIFFTileSize(input_tif)
 ```
 
 **C implementation:** [tif_tile.c:246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-246)
@@ -5597,7 +5597,7 @@ extern uint64_t TIFFTileSize64 ( TIFF * tif )
 **Call shape [`TIFFTileSize64`](../image.lm2#L78984):**
 
 ```lm2
-image\tiff\libtiff\TIFFTileSize64(input_tif)
+image.tiff\libtiff\TIFFTileSize64(input_tif)
 ```
 
 <a id="worked-capi_1f5dab2d7c1602eb"></a>
@@ -5606,7 +5606,7 @@ image\tiff\libtiff\TIFFTileSize64(input_tif)
 Compare the result of `TIFFTileSize64` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :uint64_t image\tiff\libtiff\TIFFTileSize64(tif)
+measured :uint64_t image.tiff\libtiff\TIFFTileSize64(tif)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -5637,7 +5637,7 @@ extern void TIFFUnRegisterCODEC ( TIFFCodec * )
 **Call shape [`TIFFUnRegisterCODEC`](../image.lm2#L79010):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
+image.tiff\libtiff\TIFFUnRegisterCODEC(input_arg1)
 ```
 
 **C implementation:** [tif_compress.c:256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_compress.c&lang=en#line-256)
@@ -5670,7 +5670,7 @@ extern int TIFFUnlinkDirectory ( TIFF * , tdir_t )
 **Call shape [`TIFFUnlinkDirectory`](../image.lm2#L77872):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFUnlinkDirectory(input_arg1 input_arg2)
 ```
 
 <details>
@@ -5712,7 +5712,7 @@ extern int TIFFUnsetField ( TIFF * , uint32_t )
 **Call shape [`TIFFUnsetField`](../image.lm2#L77945):**
 
 ```lm2
-image\tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFUnsetField(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dir.c:1181](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1181)
@@ -5746,7 +5746,7 @@ extern int TIFFVGetField ( TIFF * tif , uint32_t tag , va_list ap )
 **Call shape [`TIFFVGetField`](../image.lm2#L78393):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
+image.tiff\libtiff\TIFFVGetField(input_tif input_tag input_ap)
 ```
 
 **C implementation:** [tif_dir.c:1624](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1624)
@@ -5780,7 +5780,7 @@ extern int TIFFVGetFieldDefaulted ( TIFF * tif , uint32_t tag , va_list ap )
 **Call shape [`TIFFVGetFieldDefaulted`](../image.lm2#L78401):**
 
 ```lm2
-image\tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
+image.tiff\libtiff\TIFFVGetFieldDefaulted(input_tif input_tag input_ap)
 ```
 
 <details>
@@ -5823,7 +5823,7 @@ extern int TIFFVSetField ( TIFF * , uint32_t , va_list )
 **Call shape [`TIFFVSetField`](../image.lm2#L78378):**
 
 ```lm2
-image\tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFVSetField(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_dir.c:1226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dir.c&lang=en#line-1226)
@@ -5854,7 +5854,7 @@ extern tmsize_t TIFFVStripSize ( TIFF * tif , uint32_t nrows )
 **Call shape [`TIFFVStripSize`](../image.lm2#L77967):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
+image.tiff\libtiff\TIFFVStripSize(input_tif input_nrows)
 ```
 
 **C implementation:** [tif_strip.c:176](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-176)
@@ -5887,7 +5887,7 @@ extern uint64_t TIFFVStripSize64 ( TIFF * tif , uint32_t nrows )
 **Call shape [`TIFFVStripSize64`](../image.lm2#L77985):**
 
 ```lm2
-image\tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
+image.tiff\libtiff\TIFFVStripSize64(input_tif input_nrows)
 ```
 
 **C implementation:** [tif_strip.c:171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_strip.c&lang=en#line-171)
@@ -5918,7 +5918,7 @@ extern tmsize_t TIFFVTileSize ( TIFF * tif , uint32_t nrows )
 **Call shape [`TIFFVTileSize`](../image.lm2#L77973):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
+image.tiff\libtiff\TIFFVTileSize(input_tif input_nrows)
 ```
 
 **C implementation:** [tif_tile.c:231](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-231)
@@ -5951,7 +5951,7 @@ extern uint64_t TIFFVTileSize64 ( TIFF * tif , uint32_t nrows )
 **Call shape [`TIFFVTileSize64`](../image.lm2#L77992):**
 
 ```lm2
-image\tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
+image.tiff\libtiff\TIFFVTileSize64(input_tif input_nrows)
 ```
 
 **C implementation:** [tif_tile.c:226](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_tile.c&lang=en#line-226)
@@ -6071,7 +6071,7 @@ extern int TIFFWriteBufferSetup ( TIFF * tif , void * bp , tmsize_t size )
 **Call shape [`TIFFWriteBufferSetup`](../image.lm2#L77759):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
+image.tiff\libtiff\TIFFWriteBufferSetup(input_tif input_bp input_size)
 ```
 
 **C implementation:** [tif_write.c:713](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-713)
@@ -6105,7 +6105,7 @@ extern int TIFFWriteCheck ( TIFF * , int , const char * )
 **Call shape [`TIFFWriteCheck`](../image.lm2#L77707):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFWriteCheck(input_arg1 input_arg2 input_arg3)
 ```
 
 **C implementation:** [tif_write.c:641](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-641)
@@ -6136,7 +6136,7 @@ extern int TIFFWriteCustomDirectory ( TIFF * , uint64_t * )
 **Call shape [`TIFFWriteCustomDirectory`](../image.lm2#L77851):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
+image.tiff\libtiff\TIFFWriteCustomDirectory(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_dirwrite.c:303](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_dirwrite.c&lang=en#line-303)
@@ -6168,7 +6168,7 @@ extern int TIFFWriteDirectory ( TIFF * )
 **Call shape [`TIFFWriteDirectory`](../image.lm2#L78795):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteDirectory(input_arg1)
+image.tiff\libtiff\TIFFWriteDirectory(input_arg1)
 ```
 
 <a id="worked-capi_a919531025ef3d06"></a>
@@ -6178,7 +6178,7 @@ Compare the result of `TIFFWriteDirectory` with a reference value `expected` of 
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
+    observed := image.tiff\libtiff\TIFFWriteDirectory(inputTIFF1)
     matches := observed = expected
 ```
 
@@ -6216,7 +6216,7 @@ extern tmsize_t TIFFWriteEncodedStrip ( TIFF * tif , uint32_t strip , void * dat
 **Call shape [`TIFFWriteEncodedStrip`](../image.lm2#L78103):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
+image.tiff\libtiff\TIFFWriteEncodedStrip(input_tif input_strip input_data input_cc)
 ```
 
 <details>
@@ -6258,7 +6258,7 @@ extern tmsize_t TIFFWriteEncodedTile ( TIFF * tif , uint32_t tile , void * data 
 **Call shape [`TIFFWriteEncodedTile`](../image.lm2#L78155):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
+image.tiff\libtiff\TIFFWriteEncodedTile(input_tif input_tile input_data input_cc)
 ```
 
 <details>
@@ -6302,7 +6302,7 @@ extern tmsize_t TIFFWriteRawStrip ( TIFF * tif , uint32_t strip , void * data , 
 **Call shape [`TIFFWriteRawStrip`](../image.lm2#L78112):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
+image.tiff\libtiff\TIFFWriteRawStrip(input_tif input_strip input_data input_cc)
 ```
 
 <a id="worked-capi_dcf0dd20aa8c5a8c"></a>
@@ -6312,13 +6312,13 @@ Collect the inputs of `TIFFWriteRawStrip` in one method description.
 
 ```lm2
 ReadTIFFWriteRawStrip:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     strip :uint32_t
     data :@
-    cc :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    cc :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
+        return: image.tiff\libtiff\TIFFWriteRawStrip(tif strip data cc)
 ```
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -6362,7 +6362,7 @@ extern tmsize_t TIFFWriteRawTile ( TIFF * tif , uint32_t tile , void * data , tm
 **Call shape [`TIFFWriteRawTile`](../image.lm2#L78165):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
+image.tiff\libtiff\TIFFWriteRawTile(input_tif input_tile input_data input_cc)
 ```
 
 <a id="worked-capi_9c328cc646a8e45b"></a>
@@ -6372,13 +6372,13 @@ Collect the inputs of `TIFFWriteRawTile` in one method description.
 
 ```lm2
 ReadTIFFWriteRawTile:
-    tif :@image\tiff\libtiff\TIFF
+    tif :@image.tiff\libtiff\TIFF
     tile :uint32_t
     data :@
-    cc :image\tiff\libtiff\tmsize_t
-    return: image\tiff\libtiff\tmsize_t
+    cc :image.tiff\libtiff\tmsize_t
+    return: image.tiff\libtiff\tmsize_t
     run:
-        return: image\tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
+        return: image.tiff\libtiff\TIFFWriteRawTile(tif tile data cc)
 ```
 
 Calling `run` yields a `tmsize_t` value that another method of the same input type can receive.
@@ -6422,7 +6422,7 @@ extern int TIFFWriteScanline ( TIFF * tif , void * buf , uint32_t row , uint16_t
 **Call shape [`TIFFWriteScanline`](../image.lm2#L77783):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
+image.tiff\libtiff\TIFFWriteScanline(input_tif input_buf input_row input_sample)
 ```
 
 **C implementation:** [tif_write.c:47](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-47)
@@ -6459,7 +6459,7 @@ extern tmsize_t TIFFWriteTile ( TIFF * tif , void * buf , uint32_t x , uint32_t 
 **Call shape [`TIFFWriteTile`](../image.lm2#L77813):**
 
 ```lm2
-image\tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
+image.tiff\libtiff\TIFFWriteTile(input_tif input_buf input_x input_y input_z input_s)
 ```
 
 **C implementation:** [tif_write.c:421](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_write.c&lang=en#line-421)
@@ -6495,7 +6495,7 @@ extern void TIFFXYZToRGB ( TIFFCIELabToRGB * , float , float , float , uint32_t 
 **Call shape [`TIFFXYZToRGB`](../image.lm2#L77437):**
 
 ```lm2
-image\tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFXYZToRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [tif_color.c:89](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-89)
@@ -6529,7 +6529,7 @@ extern int TIFFYCbCrToRGBInit ( TIFFYCbCrToRGB * , float * , float * )
 **Call shape [`TIFFYCbCrToRGBInit`](../image.lm2#L77581):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\TIFFYCbCrToRGBInit(input_arg1 input_arg2 input_arg3)
 ```
 
 <details>
@@ -6580,7 +6580,7 @@ extern void TIFFYCbCrtoRGB ( TIFFYCbCrToRGB * , uint32_t , int32_t , int32_t , u
 **Call shape [`TIFFYCbCrtoRGB`](../image.lm2#L77599):**
 
 ```lm2
-image\tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
+image.tiff\libtiff\TIFFYCbCrtoRGB(input_arg1 input_arg2 input_arg3 input_arg4 input_arg5 input_arg6 input_arg7)
 ```
 
 **C implementation:** [tif_color.c:199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_color.c&lang=en#line-199)
@@ -6609,7 +6609,7 @@ extern void XYZtoRGB24 ( float * , uint8_t * )
 **Call shape [`XYZtoRGB24`](../image.lm2#L78468):**
 
 ```lm2
-image\tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
+image.tiff\libtiff\XYZtoRGB24(input_arg1 input_arg2)
 ```
 
 **C implementation:** [tif_luv.c:858](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibtiff%2Flibtiff%2Ftif_luv.c&lang=en#line-858)
@@ -6641,7 +6641,7 @@ extern int uv_decode ( double * , double * , int )
 **Call shape [`uv_decode`](../image.lm2#L78428):**
 
 ```lm2
-image\tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\uv_decode(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_1487229d27c7dc59"></a>
@@ -6651,7 +6651,7 @@ Compare the result of `uv_decode` with a reference value `expected` of the same 
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
+    observed := image.tiff\libtiff\uv_decode(inputDouble1 inputDouble2 inputInt3)
     matches := observed = expected
 ```
 
@@ -6686,7 +6686,7 @@ extern int uv_encode ( double , double , int )
 **Call shape [`uv_encode`](../image.lm2#L77373):**
 
 ```lm2
-image\tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
+image.tiff\libtiff\uv_encode(input_arg1 input_arg2 input_arg3)
 ```
 
 <a id="worked-capi_1d060f56690b4b9b"></a>
@@ -6696,7 +6696,7 @@ Compare the result of `uv_encode` with a reference value `expected` of the same 
 
 ```lm2
 int:
-    observed := image\tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
+    observed := image.tiff\libtiff\uv_encode(inputDouble1 inputDouble2 inputInt3)
     matches := observed = expected
 ```
 

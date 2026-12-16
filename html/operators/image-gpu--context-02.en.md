@@ -6,7 +6,7 @@ Devices, contexts and surfaces — the Sokol library.
 
 An **adapter** is an LMX method that passes arguments to an external library function. Tables use that function's parameter names. [LMX field names, adapter calls and results](../operators.en.md#adapter-use).
 
-Group: `image\gpu`.
+Group: `image.gpu`.
 
 | Library | Help | Adapters | What it does |
 | --- | --- | --- | --- |
@@ -28,14 +28,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `str` | Text to place on the application clipboard. |
 
-- [`image\gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127)
+- [`image.gpu\sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127)
 
   set the window title (only on desktop platforms)
 
   **Call shape [`sapp_set_window_title`](../../docs/core_catalog/bindings/image.lm2#L54127):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_window_title(input_str)
+  image.gpu\sokol\sapp_set_window_title(input_str)
   ```
 
   **Implementation in header:** [sokol_app.h:14932](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14932) · [LMX adapter: image.lm2:54116](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-54116)
@@ -48,14 +48,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215)
+- [`image.gpu\sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215)
 
   toggle fullscreen mode
 
   **Call shape [`sapp_toggle_fullscreen`](../../docs/core_catalog/bindings/image.lm2#L56215):**
 
   ```lm2
-  image\gpu\sokol\sapp_toggle_fullscreen()
+  image.gpu\sokol\sapp_toggle_fullscreen()
   ```
 
   **Implementation in header:** [sokol_app.h:14757](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14757) · [LMX adapter: image.lm2:56186](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56186)
@@ -68,14 +68,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657)
+- [`image.gpu\sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657)
 
   X11: get Window
 
   **Call shape [`sapp_x11_get_window`](../../docs/core_catalog/bindings/image.lm2#L55657):**
 
   ```lm2
-  image\gpu\sokol\sapp_x11_get_window()
+  image.gpu\sokol\sapp_x11_get_window()
   ```
 
   <a id="worked-capi_e2b0c3a3732168e4"></a>
@@ -84,7 +84,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Save the address returned by `sapp_x11_get_window` and check it before accessing the data.
 
   ```lm2
-  const: address :@ image\gpu\sokol\sapp_x11_get_window()
+  const: address :@ image.gpu\sokol\sapp_x11_get_window()
   hasAddress :int (address != 0)
   ```
 
@@ -100,12 +100,12 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132)
+- [`image.gpu\sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132)
 
   **Call shape [`sglue_swapchain`](../../docs/core_catalog/bindings/image.lm2#L56132):**
 
   ```lm2
-  image\gpu\sokol\sglue_swapchain()
+  image.gpu\sokol\sglue_swapchain()
   ```
 
   **Implementation in header:** [sokol_glue.h:178](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-178) · [LMX adapter: image.lm2:56127](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56127)
@@ -127,14 +127,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `cursor` | Cursor, native function/object name or path; property queries take a selector and output storage, and lists include capacity/count. |
 
-- [`image\gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900)
+- [`image.gpu\sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900)
 
   restore the sapp_mouse_cursor enum entry to it's default system appearance
 
   **Call shape [`sapp_unbind_mouse_cursor_image`](../../docs/core_catalog/bindings/image.lm2#L56900):**
 
   ```lm2
-  image\gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
+  image.gpu\sokol\sapp_unbind_mouse_cursor_image(input_cursor)
   ```
 
   **Implementation in header:** [sokol_app.h:14856](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14856) · [LMX adapter: image.lm2:56889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56889)
@@ -147,14 +147,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645)
+- [`image.gpu\sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645)
 
   Win32: get the HWND window handle
 
   **Call shape [`sapp_win32_get_hwnd`](../../docs/core_catalog/bindings/image.lm2#L55645):**
 
   ```lm2
-  image\gpu\sokol\sapp_win32_get_hwnd()
+  image.gpu\sokol\sapp_win32_get_hwnd()
   ```
 
   <a id="worked-capi_25d842952495a37f"></a>
@@ -163,7 +163,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Save the address returned by `sapp_win32_get_hwnd` and check it before accessing the data.
 
   ```lm2
-  const: address :@ image\gpu\sokol\sapp_win32_get_hwnd()
+  const: address :@ image.gpu\sokol\sapp_win32_get_hwnd()
   hasAddress :int (address != 0)
   ```
 
@@ -179,14 +179,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651)
+- [`image.gpu\sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651)
 
   X11: get Display
 
   **Call shape [`sapp_x11_get_display`](../../docs/core_catalog/bindings/image.lm2#L55651):**
 
   ```lm2
-  image\gpu\sokol\sapp_x11_get_display()
+  image.gpu\sokol\sapp_x11_get_display()
   ```
 
   **Implementation in header:** [sokol_app.h:15213](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-15213) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -199,14 +199,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663)
+- [`image.gpu\sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663)
 
   D3D11: return ID3D11Device
 
   **Call shape [`sg_d3d11_device`](../../docs/core_catalog/bindings/image.lm2#L55663):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_device()
+  image.gpu\sokol\sg_d3d11_device()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30548](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30548) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -219,14 +219,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669)
+- [`image.gpu\sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669)
 
   D3D11: return ID3D11DeviceContext
 
   **Call shape [`sg_d3d11_device_context`](../../docs/core_catalog/bindings/image.lm2#L55669):**
 
   ```lm2
-  image\gpu\sokol\sg_d3d11_device_context()
+  image.gpu\sokol\sg_d3d11_device_context()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30556](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30556) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -239,14 +239,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711)
+- [`image.gpu\sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711)
 
   WebGPU: return WGPUDevice object
 
   **Call shape [`sg_wgpu_device`](../../docs/core_catalog/bindings/image.lm2#L55711):**
 
   ```lm2
-  image\gpu\sokol\sg_wgpu_device()
+  image.gpu\sokol\sg_wgpu_device()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30810](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30810) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -268,14 +268,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `show`, `cursor` | Cursor lock, visibility and selected shape. |
 
-- [`image\gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894)
+- [`image.gpu\sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894)
 
   set mouse cursor type
 
   **Call shape [`sapp_set_mouse_cursor`](../../docs/core_catalog/bindings/image.lm2#L56894):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_mouse_cursor(input_cursor)
+  image.gpu\sokol\sapp_set_mouse_cursor(input_cursor)
   ```
 
   **Implementation in header:** [sokol_app.h:14812](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14812) · [LMX adapter: image.lm2:56889](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56889)
@@ -288,14 +288,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578)
+- [`image.gpu\sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578)
 
   show or hide the mobile device onscreen keyboard
 
   **Call shape [`sapp_show_keyboard`](../../docs/core_catalog/bindings/image.lm2#L55578):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_keyboard(input_show)
+  image.gpu\sokol\sapp_show_keyboard(input_show)
   ```
 
   **Implementation in header:** [sokol_app.h:14739](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14739) · [LMX adapter: image.lm2:55573](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55573)
@@ -308,14 +308,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584)
+- [`image.gpu\sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584)
 
   show or hide the mouse cursor
 
   **Call shape [`sapp_show_mouse`](../../docs/core_catalog/bindings/image.lm2#L55584):**
 
   ```lm2
-  image\gpu\sokol\sapp_show_mouse(input_show)
+  image.gpu\sokol\sapp_show_mouse(input_show)
   ```
 
   <a id="worked-capi_84398679bc19841f"></a>
@@ -325,7 +325,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   ```lm2
   if: hasItem
-      image\gpu\sokol\sapp_show_mouse(show)
+      image.gpu\sokol\sapp_show_mouse(show)
       calls += 1
   ```
 
@@ -350,14 +350,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `icon_desc` | Application/window settings, property object and window-icon description. |
 
-- [`image\gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459)
+- [`image.gpu\sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459)
 
   set the window icon (only on Windows and Linux)
 
   **Call shape [`sapp_set_icon`](../../docs/core_catalog/bindings/image.lm2#L56459):**
 
   ```lm2
-  image\gpu\sokol\sapp_set_icon(input_icon_desc)
+  image.gpu\sokol\sapp_set_icon(input_icon_desc)
   ```
 
   **Implementation in header:** [sokol_app.h:14944](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14944) · [LMX adapter: image.lm2:56454](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56454)
@@ -370,14 +370,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903)
+- [`image.gpu\sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903)
 
   return the userdata pointer optionally provided in sapp_desc
 
   **Call shape [`sapp_userdata`](../../docs/core_catalog/bindings/image.lm2#L55903):**
 
   ```lm2
-  image\gpu\sokol\sapp_userdata()
+  image.gpu\sokol\sapp_userdata()
   ```
 
   **Implementation in header:** [sokol_app.h:14583](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14583) · [LMX adapter: image.lm2:55897](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55897)
@@ -390,14 +390,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798)
+- [`image.gpu\sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798)
 
   returns the current framebuffer width in pixels
 
   **Call shape [`sapp_width`](../../docs/core_catalog/bindings/image.lm2#L55798):**
 
   ```lm2
-  image\gpu\sokol\sapp_width()
+  image.gpu\sokol\sapp_width()
   ```
 
   **Implementation in header:** [sokol_app.h:14616](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_app.h&lang=en#line-14616) · [LMX adapter: image.lm2:55762](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55762)
@@ -410,14 +410,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759)
+- [`image.gpu\sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759)
 
   same as sapp_width(), but returns float
 
   **Call shape [`sapp_widthf`](../../docs/core_catalog/bindings/image.lm2#L55759):**
 
   ```lm2
-  image\gpu\sokol\sapp_widthf()
+  image.gpu\sokol\sapp_widthf()
   ```
 
   <a id="worked-capi_f96bdd372983d3d9"></a>
@@ -426,7 +426,7 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   Measure how far the result of `sapp_widthf` lies from `reference`.
 
   ```lm2
-  float: observed := image\gpu\sokol\sapp_widthf(), difference := observed - reference
+  float: observed := image.gpu\sokol\sapp_widthf(), difference := observed - reference
   ```
 
   The sign gives the direction. For 2.5 and 2 the difference is 0.5.
@@ -450,14 +450,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 | --- | --- |
 | `argc`, `argv` | Command-line argument count and string array used to initialize application arguments. |
 
-- [`image\gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687)
+- [`image.gpu\sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687)
 
   Metal: return __bridge-casted MTLDevice
 
   **Call shape [`sg_mtl_device`](../../docs/core_catalog/bindings/image.lm2#L55687):**
 
   ```lm2
-  image\gpu\sokol\sg_mtl_device()
+  image.gpu\sokol\sg_mtl_device()
   ```
 
   **Implementation in header:** [sokol_gfx.h:30660](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_gfx.h&lang=en#line-30660) · [LMX adapter: image.lm2:55597](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-55597)
@@ -470,12 +470,12 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060)
+- [`image.gpu\sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060)
 
   **Call shape [`sglue_environment`](../../docs/core_catalog/bindings/image.lm2#L56060):**
 
   ```lm2
-  image\gpu\sokol\sglue_environment()
+  image.gpu\sokol\sglue_environment()
   ```
 
   **Implementation in header:** [sokol_glue.h:159](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fsokol%2Fsokol_glue.h&lang=en#line-159) · [LMX adapter: image.lm2:56055](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fimage.lm2&lang=en#line-56055)
@@ -488,14 +488,14 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
 
   [Explore: How geometry moves through a graphics pipeline to the screen](../read.html?doc=html/reading/graphics-pipeline.en.md&lang=en)
 
-- [`image\gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945)
+- [`image.gpu\sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945)
 
   this is just a stub so the linker doesn't complain
 
   **Call shape [`sokol_main`](../../docs/core_catalog/bindings/image.lm2#L54945):**
 
   ```lm2
-  image\gpu\sokol\sokol_main(input_argc input_argv)
+  image.gpu\sokol\sokol_main(input_argc input_argv)
   ```
 
   <a id="worked-capi_88f4db49a709e7eb"></a>
@@ -507,9 +507,9 @@ For example, change the title with sapp_set_window_title, then toggle full-scree
   ReadSokolMain:
       argc :int
       argv :@[]@char
-      return: image\gpu\sokol\sapp_desc
+      return: image.gpu\sokol\sapp_desc
       run:
-          return: image\gpu\sokol\sokol_main(argc argv)
+          return: image.gpu\sokol\sokol_main(argc argv)
   ```
 
   Calling `run` yields a `sapp_desc` value that another method of the same input type can receive.

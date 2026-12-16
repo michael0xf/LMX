@@ -13,7 +13,7 @@ CharsetNumber:
     return: uint16_t
     run:
         length :size_t 5
-        return: text\unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
+        return: text.unicode\libparserutils\parserutils_charset_mibenum_from_name(alias length)
 ```
 
 The character set registry assigns 106 to UTF-8. Programs can compare identifiers across spelling variants.
@@ -60,7 +60,7 @@ parserutils_error parserutils_buffer_append ( parserutils_buffer * buffer , cons
 **Call shape [`parserutils_buffer_append`](../text.lm2#L10092):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
+text.unicode\libparserutils\parserutils_buffer_append(input_buffer input_data input_len)
 ```
 
 **C implementation:** [buffer.c:120](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-120)
@@ -124,7 +124,7 @@ PARSERUTILS_NOMEM on memory exhausion
 **Call shape [`parserutils_buffer_create`](../text.lm2#L10528):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_create(input_buffer)
+text.unicode\libparserutils\parserutils_buffer_create(input_buffer)
 ```
 
 **C implementation:** [buffer.c:23](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-23)
@@ -156,7 +156,7 @@ parserutils_error parserutils_buffer_destroy ( parserutils_buffer * buffer )
 **Call shape [`parserutils_buffer_destroy`](../text.lm2#L10423):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
+text.unicode\libparserutils\parserutils_buffer_destroy(input_buffer)
 ```
 
 **C implementation:** [buffer.c:55](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-55)
@@ -190,7 +190,7 @@ parserutils_error parserutils_buffer_discard ( parserutils_buffer * buffer , siz
 **Call shape [`parserutils_buffer_discard`](../text.lm2#L10125):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
+text.unicode\libparserutils\parserutils_buffer_discard(input_buffer input_offset input_len)
 ```
 
 **C implementation:** [buffer.c:208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-208)
@@ -222,7 +222,7 @@ parserutils_error parserutils_buffer_grow ( parserutils_buffer * buffer )
 **Call shape [`parserutils_buffer_grow`](../text.lm2#L10430):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_grow(input_buffer)
+text.unicode\libparserutils\parserutils_buffer_grow(input_buffer)
 ```
 
 **C implementation:** [buffer.c:235](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-235)
@@ -257,7 +257,7 @@ parserutils_error parserutils_buffer_insert ( parserutils_buffer * buffer , size
 **Call shape [`parserutils_buffer_insert`](../text.lm2#L10110):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
+text.unicode\libparserutils\parserutils_buffer_insert(input_buffer input_offset input_data input_len)
 ```
 
 **C implementation:** [buffer.c:175](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-175)
@@ -287,7 +287,7 @@ parserutils_error parserutils_buffer_randomise ( parserutils_buffer * buffer )
 **Call shape [`parserutils_buffer_randomise`](../text.lm2#L10436):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
+text.unicode\libparserutils\parserutils_buffer_randomise(input_buffer)
 ```
 
 **C implementation:** [buffer.c:249](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fbuffer.c&lang=en#line-249)
@@ -323,7 +323,7 @@ PARSERUTILS_BADENCODING on unsupported charset
 **Call shape [`parserutils_charset_codec_create`](../text.lm2#L9853):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
+text.unicode\libparserutils\parserutils_charset_codec_create(input_charset input_codec)
 ```
 
 **C implementation:** [codec.c:38](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-38)
@@ -363,7 +363,7 @@ Call this with a source length of 0 to flush any buffers.
 **Call shape [`parserutils_charset_codec_decode`](../text.lm2#L10146):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
+text.unicode\libparserutils\parserutils_charset_codec_decode(input_codec input_source input_sourcelen input_dest input_destlen)
 ```
 
 **C implementation:** [codec.c:163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-163)
@@ -395,7 +395,7 @@ parserutils_error parserutils_charset_codec_destroy ( parserutils_charset_codec 
 **Call shape [`parserutils_charset_codec_destroy`](../text.lm2#L10448):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
+text.unicode\libparserutils\parserutils_charset_codec_destroy(input_codec)
 ```
 
 **C implementation:** [codec.c:86](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-86)
@@ -433,7 +433,7 @@ source, sourcelen, dest and destlen will be updated appropriately on exit
 **Call shape [`parserutils_charset_codec_encode`](../text.lm2#L10158):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
+text.unicode\libparserutils\parserutils_charset_codec_encode(input_codec input_source input_sourcelen input_dest input_destlen)
 ```
 
 **C implementation:** [codec.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-136)
@@ -465,7 +465,7 @@ parserutils_error parserutils_charset_codec_reset ( parserutils_charset_codec * 
 **Call shape [`parserutils_charset_codec_reset`](../text.lm2#L10455):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
+text.unicode\libparserutils\parserutils_charset_codec_reset(input_codec)
 ```
 
 <details>
@@ -506,7 +506,7 @@ parserutils_error parserutils_charset_codec_setopt ( parserutils_charset_codec *
 **Call shape [`parserutils_charset_codec_setopt`](../text.lm2#L10174):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
+text.unicode\libparserutils\parserutils_charset_codec_setopt(input_codec input_type input_params)
 ```
 
 **C implementation:** [codec.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fcodec.c&lang=en#line-107)
@@ -539,7 +539,7 @@ uint16_t parserutils_charset_mibenum_from_name ( const char * alias , size_t len
 **Call shape [`parserutils_charset_mibenum_from_name`](../text.lm2#L9867):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
+text.unicode\libparserutils\parserutils_charset_mibenum_from_name(input_alias input_len)
 ```
 
 <details>
@@ -578,7 +578,7 @@ bool parserutils_charset_mibenum_is_unicode ( uint16_t mibenum )
 **Call shape [`parserutils_charset_mibenum_is_unicode`](../text.lm2#L10551):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
+text.unicode\libparserutils\parserutils_charset_mibenum_is_unicode(input_mibenum)
 ```
 
 <details>
@@ -617,7 +617,7 @@ const char * parserutils_charset_mibenum_to_name ( uint16_t mibenum )
 **Call shape [`parserutils_charset_mibenum_to_name`](../text.lm2#L10540):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
+text.unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 ```
 
 <a id="worked-capi_6840abf2d887854c"></a>
@@ -626,7 +626,7 @@ text\unicode\libparserutils\parserutils_charset_mibenum_to_name(input_mibenum)
 Save the address returned by `parserutils_charset_mibenum_to_name` and check it before accessing the data.
 
 ```lm2
-const: address :@char text\unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
+const: address :@char text.unicode\libparserutils\parserutils_charset_mibenum_to_name(mibenum)
 hasAddress :int (address != 0)
 ```
 
@@ -669,7 +669,7 @@ parserutils_error parserutils_charset_utf16_char_byte_length ( const uint8_t * s
 **Call shape [`parserutils_charset_utf16_char_byte_length`](../text.lm2#L9915):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
+text.unicode\libparserutils\parserutils_charset_utf16_char_byte_length(input_s input_len)
 ```
 
 **C implementation:** [utf16.c:133](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-133)
@@ -703,7 +703,7 @@ parserutils_error parserutils_charset_utf16_from_ucs4 ( uint32_t ucs4 , uint8_t 
 **Call shape [`parserutils_charset_utf16_from_ucs4`](../text.lm2#L10399):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
+text.unicode\libparserutils\parserutils_charset_utf16_from_ucs4(input_ucs4 input_s input_len)
 ```
 
 **C implementation:** [utf16.c:70](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-70)
@@ -737,7 +737,7 @@ parserutils_error parserutils_charset_utf16_length ( const uint8_t * s , size_t 
 **Call shape [`parserutils_charset_utf16_length`](../text.lm2#L9939):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
+text.unicode\libparserutils\parserutils_charset_utf16_length(input_s input_max input_len)
 ```
 
 **C implementation:** [utf16.c:102](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-102)
@@ -772,7 +772,7 @@ parserutils_error parserutils_charset_utf16_next ( const uint8_t * s , uint32_t 
 **Call shape [`parserutils_charset_utf16_next`](../text.lm2#L10018):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
+text.unicode\libparserutils\parserutils_charset_utf16_next(input_s input_len input_off input_nextoff)
 ```
 
 **C implementation:** [utf16.c:186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-186)
@@ -807,7 +807,7 @@ parserutils_error parserutils_charset_utf16_next_paranoid ( const uint8_t * s , 
 **Call shape [`parserutils_charset_utf16_next_paranoid`](../text.lm2#L10028):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
+text.unicode\libparserutils\parserutils_charset_utf16_next_paranoid(input_s input_len input_off input_nextoff)
 ```
 
 **C implementation:** [utf16.c:214](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-214)
@@ -841,7 +841,7 @@ parserutils_error parserutils_charset_utf16_prev ( const uint8_t * s , uint32_t 
 **Call shape [`parserutils_charset_utf16_prev`](../text.lm2#L9992):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
+text.unicode\libparserutils\parserutils_charset_utf16_prev(input_s input_off input_prevoff)
 ```
 
 **C implementation:** [utf16.c:158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-158)
@@ -876,7 +876,7 @@ parserutils_error parserutils_charset_utf16_to_ucs4 ( const uint8_t * s , size_t
 **Call shape [`parserutils_charset_utf16_to_ucs4`](../text.lm2#L9966):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
+text.unicode\libparserutils\parserutils_charset_utf16_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
 
 **C implementation:** [utf16.c:27](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf16.c&lang=en#line-27)
@@ -909,7 +909,7 @@ parserutils_error parserutils_charset_utf8_char_byte_length ( const uint8_t * s 
 **Call shape [`parserutils_charset_utf8_char_byte_length`](../text.lm2#L9923):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
+text.unicode\libparserutils\parserutils_charset_utf8_char_byte_length(input_s input_len)
 ```
 
 **C implementation:** [utf8.c:107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-107)
@@ -943,7 +943,7 @@ parserutils_error parserutils_charset_utf8_from_ucs4 ( uint32_t ucs4 , uint8_t *
 **Call shape [`parserutils_charset_utf8_from_ucs4`](../text.lm2#L10383):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
+text.unicode\libparserutils\parserutils_charset_utf8_from_ucs4(input_ucs4 input_s input_len)
 ```
 
 <details>
@@ -985,7 +985,7 @@ parserutils_error parserutils_charset_utf8_length ( const uint8_t * s , size_t m
 **Call shape [`parserutils_charset_utf8_length`](../text.lm2#L9948):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
+text.unicode\libparserutils\parserutils_charset_utf8_length(input_s input_max input_len)
 ```
 
 **C implementation:** [utf8.c:90](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-90)
@@ -1020,7 +1020,7 @@ parserutils_error parserutils_charset_utf8_next ( const uint8_t * s , uint32_t l
 **Call shape [`parserutils_charset_utf8_next`](../text.lm2#L10038):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
+text.unicode\libparserutils\parserutils_charset_utf8_next(input_s input_len input_off input_nextoff)
 ```
 
 **C implementation:** [utf8.c:146](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-146)
@@ -1055,7 +1055,7 @@ parserutils_error parserutils_charset_utf8_next_paranoid ( const uint8_t * s , u
 **Call shape [`parserutils_charset_utf8_next_paranoid`](../text.lm2#L10048):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
+text.unicode\libparserutils\parserutils_charset_utf8_next_paranoid(input_s input_len input_off input_nextoff)
 ```
 
 **C implementation:** [utf8.c:166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-166)
@@ -1089,7 +1089,7 @@ parserutils_error parserutils_charset_utf8_prev ( const uint8_t * s , uint32_t o
 **Call shape [`parserutils_charset_utf8_prev`](../text.lm2#L10001):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
+text.unicode\libparserutils\parserutils_charset_utf8_prev(input_s input_off input_prevoff)
 ```
 
 **C implementation:** [utf8.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Fcharset%2Fencodings%2Futf8.c&lang=en#line-126)
@@ -1124,7 +1124,7 @@ parserutils_error parserutils_charset_utf8_to_ucs4 ( const uint8_t * s , size_t 
 **Call shape [`parserutils_charset_utf8_to_ucs4`](../text.lm2#L9976):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
+text.unicode\libparserutils\parserutils_charset_utf8_to_ucs4(input_s input_len input_ucs4 input_clen)
 ```
 
 <details>
@@ -1158,14 +1158,14 @@ ParserutilsUtf8:
         output :[4]uint8_t
         codepoint :uint32_t 0
         length :size_t 0
-        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 2, @codepoint, @length) = ParserutilsNative\PARSERUTILS_OK())
         Standard\assert(codepoint = 0x03bb && length = 2)
         cursor :@uint8_t @output[0]
         length := 4
-        Standard\assert(text\unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
+        Standard\assert(text.unicode\parserutils_charset_utf8_from_ucs4(codepoint, @cursor, @length) = ParserutilsNative\PARSERUTILS_OK())
         Standard\assert(cursor = @output[2])
         Standard\assert(length = 2 && Standard\memcmp(@input[0], @output[0], 2) = 0)
-        Standard\assert(text\unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
+        Standard\assert(text.unicode\parserutils_charset_utf8_to_ucs4(@input[0], 1, @codepoint, @length) = ParserutilsNative\PARSERUTILS_NEEDDATA())
         Standard\puts("UTF-8 lambda: U+03BB, 2 bytes; truncation detected")
         return: 0
 ```
@@ -1198,7 +1198,7 @@ parserutils_error parserutils_error_from_string ( const char * str , size_t len 
 **Call shape [`parserutils_error_from_string`](../text.lm2#L9880):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_error_from_string(input_str input_len)
+text.unicode\libparserutils\parserutils_error_from_string(input_str input_len)
 ```
 
 <details>
@@ -1237,7 +1237,7 @@ const char * parserutils_error_to_string ( parserutils_error error )
 **Call shape [`parserutils_error_to_string`](../text.lm2#L10411):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_error_to_string(input_error)
+text.unicode\libparserutils\parserutils_error_to_string(input_error)
 ```
 
 <details>
@@ -1275,7 +1275,7 @@ static inline void parserutils_inputstream_advance ( parserutils_inputstream * s
 **Call shape [`parserutils_inputstream_advance`](../text.lm2#L10243):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
+text.unicode\libparserutils\parserutils_inputstream_advance(input_stream input_bytes)
 ```
 
 **Implementation in header:** [inputstream.h:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-151) · [LMX adapter: text.lm2:10236](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10236)
@@ -1309,7 +1309,7 @@ parserutils_error parserutils_inputstream_append ( parserutils_inputstream * str
 **Call shape [`parserutils_inputstream_append`](../text.lm2#L10208):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
+text.unicode\libparserutils\parserutils_inputstream_append(input_stream input_data input_len)
 ```
 
 **C implementation:** [inputstream.c:169](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-169)
@@ -1347,7 +1347,7 @@ PARSERUTILS_NOMEM on memory exhaustion.
 **Call shape [`parserutils_inputstream_change_charset`](../text.lm2#L10192):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
+text.unicode\libparserutils\parserutils_inputstream_change_charset(input_stream input_enc input_source)
 ```
 
 <details>
@@ -1396,7 +1396,7 @@ interpretation is made upon the encoding source.
 **Call shape [`parserutils_inputstream_create`](../text.lm2#L9901):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
+text.unicode\libparserutils\parserutils_inputstream_create(input_enc input_encsrc input_csdetect input_stream)
 ```
 
 **C implementation:** [inputstream.c:59](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-59)
@@ -1428,7 +1428,7 @@ parserutils_error parserutils_inputstream_destroy ( parserutils_inputstream * st
 **Call shape [`parserutils_inputstream_destroy`](../text.lm2#L10467):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
+text.unicode\libparserutils\parserutils_inputstream_destroy(input_stream)
 ```
 
 **C implementation:** [inputstream.c:144](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-144)
@@ -1462,7 +1462,7 @@ parserutils_error parserutils_inputstream_insert ( parserutils_inputstream * str
 **Call shape [`parserutils_inputstream_insert`](../text.lm2#L10217):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
+text.unicode\libparserutils\parserutils_inputstream_insert(input_stream input_data input_len)
 ```
 
 **C implementation:** [inputstream.c:195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Finput%2Finputstream.c&lang=en#line-195)
@@ -1508,7 +1508,7 @@ advancing past the data it points to is a bug.
 **Call shape [`parserutils_inputstream_peek`](../text.lm2#L10266):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
+text.unicode\libparserutils\parserutils_inputstream_peek(input_stream input_offset input_ptr input_length)
 ```
 
 **Implementation in header:** [inputstream.h:91](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Finclude%2Fparserutils%2Finput%2Finputstream.h&lang=en#line-91) · [LMX adapter: text.lm2:10248](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Ftext.lm2&lang=en#line-10248)
@@ -1554,7 +1554,7 @@ advancing past the data it points to is a bug.
 **Call shape [`parserutils_inputstream_peek_slow`](../text.lm2#L10281):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
+text.unicode\libparserutils\parserutils_inputstream_peek_slow(input_stream input_offset input_ptr input_length)
 ```
 
 <details>
@@ -1595,7 +1595,7 @@ const char * parserutils_inputstream_read_charset ( parserutils_inputstream * st
 **Call shape [`parserutils_inputstream_read_charset`](../text.lm2#L10231):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
+text.unicode\libparserutils\parserutils_inputstream_read_charset(input_stream input_source)
 ```
 
 <details>
@@ -1638,7 +1638,7 @@ PARSERUTILS_NOMEM on memory exhaustion
 **Call shape [`parserutils_stack_create`](../text.lm2#L10352):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
+text.unicode\libparserutils\parserutils_stack_create(input_item_size input_chunk_size input_stack)
 ```
 
 **C implementation:** [stack.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-35)
@@ -1670,7 +1670,7 @@ parserutils_error parserutils_stack_destroy ( parserutils_stack * stack )
 **Call shape [`parserutils_stack_destroy`](../text.lm2#L10479):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_destroy(input_stack)
+text.unicode\libparserutils\parserutils_stack_destroy(input_stack)
 ```
 
 **C implementation:** [stack.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-69)
@@ -1702,7 +1702,7 @@ void * parserutils_stack_get_current ( parserutils_stack * stack )
 **Call shape [`parserutils_stack_get_current`](../text.lm2#L10490):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_get_current(input_stack)
+text.unicode\libparserutils\parserutils_stack_get_current(input_stack)
 ```
 
 **C implementation:** [stack.c:151](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-151)
@@ -1735,7 +1735,7 @@ parserutils_error parserutils_stack_pop ( parserutils_stack * stack , void * ite
 **Call shape [`parserutils_stack_pop`](../text.lm2#L10309):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
+text.unicode\libparserutils\parserutils_stack_pop(input_stack input_item)
 ```
 
 **C implementation:** [stack.c:126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-126)
@@ -1768,7 +1768,7 @@ parserutils_error parserutils_stack_push ( parserutils_stack * stack , const voi
 **Call shape [`parserutils_stack_push`](../text.lm2#L10295):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_stack_push(input_stack input_item)
+text.unicode\libparserutils\parserutils_stack_push(input_stack input_item)
 ```
 
 **C implementation:** [stack.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fstack.c&lang=en#line-87)
@@ -1801,7 +1801,7 @@ parserutils_error parserutils_vector_append ( parserutils_vector * vector , void
 **Call shape [`parserutils_vector_append`](../text.lm2#L10323):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_append(input_vector input_item)
+text.unicode\libparserutils\parserutils_vector_append(input_vector input_item)
 ```
 
 **C implementation:** [vector.c:87](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-87)
@@ -1833,7 +1833,7 @@ parserutils_error parserutils_vector_clear ( parserutils_vector * vector )
 **Call shape [`parserutils_vector_clear`](../text.lm2#L10502):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_clear(input_vector)
+text.unicode\libparserutils\parserutils_vector_clear(input_vector)
 ```
 
 **C implementation:** [vector.c:136](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-136)
@@ -1869,7 +1869,7 @@ PARSERUTILS_NOMEM on memory exhaustion
 **Call shape [`parserutils_vector_create`](../text.lm2#L10367):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
+text.unicode\libparserutils\parserutils_vector_create(input_item_size input_chunk_size input_vector)
 ```
 
 **C implementation:** [vector.c:35](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-35)
@@ -1901,7 +1901,7 @@ parserutils_error parserutils_vector_destroy ( parserutils_vector * vector )
 **Call shape [`parserutils_vector_destroy`](../text.lm2#L10509):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_destroy(input_vector)
+text.unicode\libparserutils\parserutils_vector_destroy(input_vector)
 ```
 
 **C implementation:** [vector.c:69](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-69)
@@ -1934,7 +1934,7 @@ parserutils_error parserutils_vector_get_length ( parserutils_vector * vector , 
 **Call shape [`parserutils_vector_get_length`](../text.lm2#L10337):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
+text.unicode\libparserutils\parserutils_vector_get_length(input_vector input_length)
 ```
 
 <a id="worked-capi_8c0aae38811a975b"></a>
@@ -1944,11 +1944,11 @@ Collect the inputs of `parserutils_vector_get_length` in one method description.
 
 ```lm2
 ReadParserutilsVectorGetLength:
-    vector :@text\unicode\libparserutils\parserutils_vector
+    vector :@text.unicode\libparserutils\parserutils_vector
     length :@size_t
-    return: text\unicode\libparserutils\parserutils_error
+    return: text.unicode\libparserutils\parserutils_error
     run:
-        return: text\unicode\libparserutils\parserutils_vector_get_length(vector length)
+        return: text.unicode\libparserutils\parserutils_vector_get_length(vector length)
 ```
 
 Calling `run` yields a `parserutils_error` value that another method of the same input type can receive.
@@ -1983,7 +1983,7 @@ const void * parserutils_vector_iterate ( const parserutils_vector * vector , in
 **Call shape [`parserutils_vector_iterate`](../text.lm2#L10076):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
+text.unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 ```
 
 <a id="worked-capi_0682add936719ca5"></a>
@@ -1992,7 +1992,7 @@ text\unicode\libparserutils\parserutils_vector_iterate(input_vector input_ctx)
 Save the address returned by `parserutils_vector_iterate` and check it before accessing the data.
 
 ```lm2
-const: address :@ text\unicode\libparserutils\parserutils_vector_iterate(vector ctx)
+const: address :@ text.unicode\libparserutils\parserutils_vector_iterate(vector ctx)
 hasAddress :int (address != 0)
 ```
 
@@ -2035,7 +2035,7 @@ const void * parserutils_vector_peek ( const parserutils_vector * vector , int32
 **Call shape [`parserutils_vector_peek`](../text.lm2#L10062):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
+text.unicode\libparserutils\parserutils_vector_peek(input_vector input_ctx)
 ```
 
 **C implementation:** [vector.c:223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-223)
@@ -2067,7 +2067,7 @@ parserutils_error parserutils_vector_remove_last ( parserutils_vector * vector )
 **Call shape [`parserutils_vector_remove_last`](../text.lm2#L10516):**
 
 ```lm2
-text\unicode\libparserutils\parserutils_vector_remove_last(input_vector)
+text.unicode\libparserutils\parserutils_vector_remove_last(input_vector)
 ```
 
 **C implementation:** [vector.c:155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibparserutils%2Fsrc%2Futils%2Fvector.c&lang=en#line-155)

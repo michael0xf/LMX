@@ -9,10 +9,10 @@
 
 ```lm2
 CurrentColumn:
-    sheet :document\sheet\xlsxio\xlsxioreadersheet
-    return: document\sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
+    sheet :document.sheet\xlsxio\xlsxioreadersheet
+    return: document.sheet\xlsxio\DLL_EXPORT_XLSXIO_size_t
     run:
-        return: document\sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)
+        return: document.sheet\xlsxio\xlsxioread_sheet_last_column_index(sheet)
 ```
 
 Нумерация столбцов начинается с единицы. Для B1 функция возвращает 2.
@@ -55,7 +55,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_close ( xlsxioreader handle )
 **Форма вызова [`xlsxioread_close`](../document.lm2#L103758):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_close(input_handle)
+document.sheet\xlsxio\xlsxioread_close(input_handle)
 ```
 
 <details>
@@ -94,7 +94,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_free ( XLSXIOCHAR * data )
 **Форма вызова [`xlsxioread_free`](../document.lm2#L103726):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_free(input_data)
+document.sheet\xlsxio\xlsxioread_free(input_data)
 ```
 
 <details>
@@ -136,7 +136,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_get_version ( int * pmajor , int * pminor , in
 **Форма вызова [`xlsxioread_get_version`](../document.lm2#L103739):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
+document.sheet\xlsxio\xlsxioread_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 <details>
@@ -210,7 +210,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_list_sheets ( xlsxioreader handle , xlsxioread
 **Форма вызова [`xlsxioread_list_sheets`](../document.lm2#L103562):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
+document.sheet\xlsxio\xlsxioread_list_sheets(input_handle input_callback input_callbackdata)
 ```
 
 <details>
@@ -251,7 +251,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open ( const char * filename )
 **Форма вызова [`xlsxioread_open`](../document.lm2#L103480):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open(input_filename)
+document.sheet\xlsxio\xlsxioread_open(input_filename)
 ```
 
 <details>
@@ -290,7 +290,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_filehandle ( int filehandle )
 **Форма вызова [`xlsxioread_open_filehandle`](../document.lm2#L103492):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
+document.sheet\xlsxio\xlsxioread_open_filehandle(input_filehandle)
 ```
 
 <details>
@@ -331,7 +331,7 @@ DLL_EXPORT_XLSXIO xlsxioreader xlsxioread_open_memory ( void * data , uint64_t d
 **Форма вызова [`xlsxioread_open_memory`](../document.lm2#L103509):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
+document.sheet\xlsxio\xlsxioread_open_memory(input_data input_datalen input_freedata)
 ```
 
 <details>
@@ -375,7 +375,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_process ( xlsxioreader handle , const XLSXIOCHA
 **Форма вызова [`xlsxioread_process`](../document.lm2#L103547):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
+document.sheet\xlsxio\xlsxioread_process(input_handle input_sheetname input_flags input_cell_callback input_row_callback input_callbackdata)
 ```
 
 <details>
@@ -415,7 +415,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheet_close ( xlsxioreadersheet sheethandle )
 **Форма вызова [`xlsxioread_sheet_close`](../document.lm2#L103816):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_close(input_sheethandle)
 ```
 
 <details>
@@ -454,7 +454,7 @@ DLL_EXPORT_XLSXIO unsigned int xlsxioread_sheet_flags ( xlsxioreadersheet sheeth
 **Форма вызова [`xlsxioread_sheet_flags`](../document.lm2#L103806):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_flags(input_sheethandle)
 ```
 
 <details>
@@ -493,7 +493,7 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_column_index ( xlsxioreadersheet 
 **Форма вызова [`xlsxioread_sheet_last_column_index`](../document.lm2#L103790):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_last_column_index(input_sheethandle)
 ```
 
 <details>
@@ -532,7 +532,7 @@ DLL_EXPORT_XLSXIO size_t xlsxioread_sheet_last_row_index ( xlsxioreadersheet she
 **Форма вызова [`xlsxioread_sheet_last_row_index`](../document.lm2#L103796):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_last_row_index(input_sheethandle)
 ```
 
 <details>
@@ -571,7 +571,7 @@ DLL_EXPORT_XLSXIO XLSXIOCHAR * xlsxioread_sheet_next_cell ( xlsxioreadersheet sh
 **Форма вызова [`xlsxioread_sheet_next_cell`](../document.lm2#L103828):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_next_cell(input_sheethandle)
 ```
 
 <details>
@@ -612,7 +612,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_datetime ( xlsxioreadersheet sh
 **Форма вызова [`xlsxioread_sheet_next_cell_datetime`](../document.lm2#L103619):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_datetime(input_sheethandle input_pvalue)
 ```
 
 <details>
@@ -653,7 +653,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_float ( xlsxioreadersheet sheet
 **Форма вызова [`xlsxioread_sheet_next_cell_float`](../document.lm2#L103576):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_float(input_sheethandle input_pvalue)
 ```
 
 <details>
@@ -694,7 +694,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_int ( xlsxioreadersheet sheetha
 **Форма вызова [`xlsxioread_sheet_next_cell_int`](../document.lm2#L103590):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_int(input_sheethandle input_pvalue)
 ```
 
 <details>
@@ -735,7 +735,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_cell_string ( xlsxioreadersheet shee
 **Форма вызова [`xlsxioread_sheet_next_cell_string`](../document.lm2#L103605):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
+document.sheet\xlsxio\xlsxioread_sheet_next_cell_string(input_sheethandle input_pvalue)
 ```
 
 <details>
@@ -776,7 +776,7 @@ DLL_EXPORT_XLSXIO int xlsxioread_sheet_next_row ( xlsxioreadersheet sheethandle 
 **Форма вызова [`xlsxioread_sheet_next_row`](../document.lm2#L103780):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
+document.sheet\xlsxio\xlsxioread_sheet_next_row(input_sheethandle)
 ```
 
 <details>
@@ -817,7 +817,7 @@ DLL_EXPORT_XLSXIO xlsxioreadersheet xlsxioread_sheet_open ( xlsxioreader handle 
 **Форма вызова [`xlsxioread_sheet_open`](../document.lm2#L103525):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
+document.sheet\xlsxio\xlsxioread_sheet_open(input_handle input_sheetname input_flags)
 ```
 
 <details>
@@ -857,7 +857,7 @@ DLL_EXPORT_XLSXIO void xlsxioread_sheetlist_close ( xlsxioreadersheetlist sheetl
 **Форма вызова [`xlsxioread_sheetlist_close`](../document.lm2#L103839):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
+document.sheet\xlsxio\xlsxioread_sheetlist_close(input_sheetlisthandle)
 ```
 
 <details>
@@ -896,7 +896,7 @@ DLL_EXPORT_XLSXIO const XLSXIOCHAR * xlsxioread_sheetlist_next ( xlsxioreadershe
 **Форма вызова [`xlsxioread_sheetlist_next`](../document.lm2#L103850):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
+document.sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 ```
 
 <a id="worked-capi_a10b1e417d45444b"></a>
@@ -905,7 +905,7 @@ document\sheet\xlsxio\xlsxioread_sheetlist_next(input_sheetlisthandle)
 Сохраним адрес, возвращённый `xlsxioread_sheetlist_next`, и проверим его перед обращением к данным.
 
 ```lm2
-address :@document\sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR document\sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
+address :@document.sheet\xlsxio\DLL_EXPORT_XLSXIO_const_XLSXIOCHAR document.sheet\xlsxio\xlsxioread_sheetlist_next(sheetlisthandle)
 hasAddress :int (address != 0)
 ```
 
@@ -947,7 +947,7 @@ DLL_EXPORT_XLSXIO xlsxioreadersheetlist xlsxioread_sheetlist_open ( xlsxioreader
 **Форма вызова [`xlsxioread_sheetlist_open`](../document.lm2#L103768):**
 
 ```lm2
-document\sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
+document.sheet\xlsxio\xlsxioread_sheetlist_open(input_handle)
 ```
 
 <details>
@@ -988,7 +988,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_datetime ( xlsxiowriter handle , tim
 **Форма вызова [`xlsxiowrite_add_cell_datetime`](../document.lm2#L103715):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
+document.sheet\xlsxio\xlsxiowrite_add_cell_datetime(input_handle input_value)
 ```
 
 <details>
@@ -1028,7 +1028,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_float ( xlsxiowriter handle , double
 **Форма вызова [`xlsxiowrite_add_cell_float`](../document.lm2#L103662):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
+document.sheet\xlsxio\xlsxiowrite_add_cell_float(input_handle input_value)
 ```
 
 <details>
@@ -1068,7 +1068,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_int ( xlsxiowriter handle , int64_t 
 **Форма вызова [`xlsxiowrite_add_cell_int`](../document.lm2#L103675):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
+document.sheet\xlsxio\xlsxiowrite_add_cell_int(input_handle input_value)
 ```
 
 <details>
@@ -1097,22 +1097,22 @@ include: "../bindings/extensions/xlsxio_xlsxio.lm2"
 XlsxioCells:
     return: int
     run:
-        writer :document\sheet\xlsxio\xlsxiowriter document\sheet\xlsxiowrite_open("values.xlsx", "Measures")
+        writer :document.sheet\xlsxio\xlsxiowriter document.sheet\xlsxiowrite_open("values.xlsx", "Measures")
         int64_t: first second
         Standard\assert(writer != 0)
-        document\sheet\xlsxiowrite_add_cell_int(writer, 12)
-        document\sheet\xlsxiowrite_add_cell_int(writer, 30)
-        document\sheet\xlsxiowrite_next_row(writer)
-        Standard\assert(document\sheet\xlsxiowrite_close(writer) = 0)
-        reader :document\sheet\xlsxio\xlsxioreader document\sheet\xlsxioread_open("values.xlsx")
+        document.sheet\xlsxiowrite_add_cell_int(writer, 12)
+        document.sheet\xlsxiowrite_add_cell_int(writer, 30)
+        document.sheet\xlsxiowrite_next_row(writer)
+        Standard\assert(document.sheet\xlsxiowrite_close(writer) = 0)
+        reader :document.sheet\xlsxio\xlsxioreader document.sheet\xlsxioread_open("values.xlsx")
         Standard\assert(reader != 0)
-        worksheet :document\sheet\xlsxio\xlsxioreadersheet document\sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
-        Standard\assert(worksheet != 0 && document\sheet\xlsxioread_sheet_next_row(worksheet))
-        Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
-        Standard\assert(document\sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
+        worksheet :document.sheet\xlsxio\xlsxioreadersheet document.sheet\xlsxioread_sheet_open(reader, "Measures", XlsxioNative\XLSXIOREAD_SKIP_EMPTY_ROWS())
+        Standard\assert(worksheet != 0 && document.sheet\xlsxioread_sheet_next_row(worksheet))
+        Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @first) && first = 12)
+        Standard\assert(document.sheet\xlsxioread_sheet_next_cell_int(worksheet, @second) && second = 30)
         Standard\assert(first + second = 42)
-        document\sheet\xlsxioread_sheet_close(worksheet)
-        document\sheet\xlsxioread_close(reader)
+        document.sheet\xlsxioread_sheet_close(worksheet)
+        document.sheet\xlsxioread_close(reader)
         Standard\assert(Standard\remove("values.xlsx") = 0)
         Standard\puts("XLSX Measures: 12 + 30 = 42")
         return: 0
@@ -1146,7 +1146,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_cell_string ( xlsxiowriter handle , const
 **Форма вызова [`xlsxiowrite_add_cell_string`](../document.lm2#L103632):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
+document.sheet\xlsxio\xlsxiowrite_add_cell_string(input_handle input_value)
 ```
 
 <details>
@@ -1187,7 +1187,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_add_column ( xlsxiowriter handle , const char
 **Форма вызова [`xlsxiowrite_add_column`](../document.lm2#L103649):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
+document.sheet\xlsxio\xlsxiowrite_add_column(input_handle input_name input_width)
 ```
 
 <details>
@@ -1227,7 +1227,7 @@ DLL_EXPORT_XLSXIO int xlsxiowrite_close ( xlsxiowriter handle )
 **Форма вызова [`xlsxiowrite_close`](../document.lm2#L103862):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_close(input_handle)
+document.sheet\xlsxio\xlsxiowrite_close(input_handle)
 ```
 
 <details>
@@ -1268,7 +1268,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_get_version ( int * pmajor , int * pminor , i
 **Форма вызова [`xlsxiowrite_get_version`](../document.lm2#L103747):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
+document.sheet\xlsxio\xlsxiowrite_get_version(input_pmajor input_pminor input_pmicro)
 ```
 
 <details>
@@ -1342,7 +1342,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_next_row ( xlsxiowriter handle )
 **Форма вызова [`xlsxiowrite_next_row`](../document.lm2#L103872):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_next_row(input_handle)
+document.sheet\xlsxio\xlsxiowrite_next_row(input_handle)
 ```
 
 <details>
@@ -1392,7 +1392,7 @@ DLL_EXPORT_XLSXIO xlsxiowriter xlsxiowrite_open ( const char * filename , const 
 **Форма вызова [`xlsxiowrite_open`](../document.lm2#L103469):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
+document.sheet\xlsxio\xlsxiowrite_open(input_filename input_sheetname)
 ```
 
 <details>
@@ -1432,7 +1432,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_detection_rows ( xlsxiowriter handle , si
 **Форма вызова [`xlsxiowrite_set_detection_rows`](../document.lm2#L103702):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
+document.sheet\xlsxio\xlsxiowrite_set_detection_rows(input_handle input_rows)
 ```
 
 <details>
@@ -1473,7 +1473,7 @@ DLL_EXPORT_XLSXIO void xlsxiowrite_set_row_height ( xlsxiowriter handle , size_t
 **Форма вызова [`xlsxiowrite_set_row_height`](../document.lm2#L103689):**
 
 ```lm2
-document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
+document.sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
 ```
 
 <a id="worked-capi_4157a6593ace0f67"></a>
@@ -1483,7 +1483,7 @@ document\sheet\xlsxio\xlsxiowrite_set_row_height(input_handle input_height)
 
 ```lm2
 if: settingsChanged
-    document\sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
+    document.sheet\xlsxio\xlsxiowrite_set_row_height(handle height)
     settingsChanged := 0
 ```
 

@@ -32,12 +32,12 @@ MAC — проверяемый код подлинности сообщения,
 | `iv`, `iv_len`, `ad`, `ad_len`, `olen`, `tag_len` | Cipher_auth encrypt/decrypt получает `iv` и дополнительные аутентифицируемые данные; `output` принимает преобразованные байты вместе с tag выбранной длины. |
 | `verbose` | Ненулевое значение включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4082)
+- [`crypto.crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4082)
 
   **Форма вызова [`crypto_auth`](../../docs/core_catalog/bindings/crypto.lm2#L4082):**
 
   ```lm2
-  crypto\libsodium\crypto_auth(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [crypto_auth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-24)
@@ -50,12 +50,12 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596)
+- [`crypto.crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596)
 
   **Форма вызова [`crypto_auth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6596):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_bytes()
+  crypto.libsodium\crypto_auth_bytes()
   ```
 
   **Реализация C:** [crypto_auth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-6)
@@ -68,12 +68,12 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646)
+- [`crypto.crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646)
 
   **Форма вызова [`crypto_auth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6646):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_keybytes()
+  crypto.libsodium\crypto_auth_keybytes()
   ```
 
   **Реализация C:** [crypto_auth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-12)
@@ -86,12 +86,12 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434)
+- [`crypto.crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434)
 
   **Форма вызова [`crypto_auth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8434):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_keygen(input_k)
+  crypto.libsodium\crypto_auth_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_auth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-38)
@@ -104,12 +104,12 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308)
+- [`crypto.crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308)
 
   **Форма вызова [`crypto_auth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6308):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_primitive()
+  crypto.libsodium\crypto_auth_primitive()
   ```
 
   **Реализация C:** [crypto_auth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-18)
@@ -122,12 +122,12 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478)
+- [`crypto.crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478)
 
   **Форма вызова [`crypto_auth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2478):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [crypto_auth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fcrypto_auth.c&lang=ru#line-31)
@@ -140,7 +140,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622)
+- [`crypto.mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622)
 
   Эта function реализует pseudorandom function AES-CMAC-PRF-128, определённую в RFC-4615: The Advanced Encryption Standard-Cipher-based Message Authentication Code-Pseudo-Random Function-128 (AES-CMAC-PRF-128) Algorithm for the Internet Key Exchange Protocol (IKE).
 
@@ -149,7 +149,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_aes_cmac_prf_128`](../../docs/core_catalog/bindings/crypto.lm2#L10622):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
+  crypto.mbedtls\mbedtls_aes_cmac_prf_128(input_key input_key_len input_input input_in_len input_output)
   ```
 
   <details>
@@ -169,7 +169,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697)
+- [`crypto.mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697)
 
   Аутентифицированное шифрование (AEAD/NIST_KW) function.
 
@@ -181,7 +181,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_auth_decrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14697):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_auth_decrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
   <details>
@@ -208,7 +208,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725)
+- [`crypto.mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725)
 
   Аутентифицированное шифрование (AEAD/NIST_KW) function.
 
@@ -219,7 +219,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_auth_encrypt_ext`](../../docs/core_catalog/bindings/crypto.lm2#L14725):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
+  crypto.mbedtls\mbedtls_cipher_auth_encrypt_ext(input_ctx input_iv input_iv_len input_ad input_ad_len input_input input_ilen input_output input_output_len input_olen input_tag_len)
   ```
 
   <details>
@@ -244,7 +244,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248)
+- [`crypto.mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248)
 
   Эта function вычисляет полный общий CMAC во input buffer с предоставленным ключом.
 
@@ -254,7 +254,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_cmac`](../../docs/core_catalog/bindings/crypto.lm2#L12248):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_cipher_cmac(input_cipher_info input_key input_keylen input_input input_ilen input_output)
   ```
 
   <details>
@@ -278,7 +278,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850)
+- [`crypto.mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850)
 
   Эта function завершает текущую операцию CMAC и записывает результат в output buffer.
 
@@ -288,7 +288,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_cmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L14850):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_cipher_cmac_finish(input_ctx input_output)
   ```
 
   <details>
@@ -308,7 +308,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866)
+- [`crypto.mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866)
 
   Эта function запускает новую операцию CMAC с тем же ключом, что и предыдущая.
 
@@ -318,7 +318,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_cmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L21866):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
+  crypto.mbedtls\mbedtls_cipher_cmac_reset(input_ctx)
   ```
 
   <details>
@@ -339,7 +339,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637)
+- [`crypto.mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637)
 
   Эта function запускает новое вычисление CMAC, устанавливая ключ CMAC и готовясь к аутентификации входных данных. Его необходимо вызывать с инициализированным context шифрования.
 
@@ -349,7 +349,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_cmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L14637):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
+  crypto.mbedtls\mbedtls_cipher_cmac_starts(input_ctx input_key input_keybits)
   ```
 
   <details>
@@ -373,7 +373,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601)
+- [`crypto.mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601)
 
   Эта function передает input buffer в текущие вычисления CMAC.
 
@@ -383,7 +383,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cipher_cmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L14601):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_cipher_cmac_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -406,7 +406,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092)
+- [`crypto.mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092)
 
   Процедура проверки CMAC.
 
@@ -416,7 +416,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`mbedtls_cmac_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10092):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_cmac_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_cmac_self_test(input_verbose)
   ```
 
   <a id="worked-capi_cf99d7e45cabf378"></a>
@@ -427,7 +427,7 @@ MAC — проверяемый код подлинности сообщения,
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_cmac_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_cmac_self_test(verbose)
       passed := status = 0
   ```
 
@@ -451,7 +451,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как SSH и TLS проверяют identity и защищают обмен](../read.html?doc=html/reading/ssh-files.ru.md&lang=ru)
 
-- [`crypto\psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652)
+- [`crypto.psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652)
 
   Прервите операцию MAC.
 
@@ -485,7 +485,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_abort`](../../docs/core_catalog/bindings/crypto.lm2#L22652):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_abort(input_operation)
+  crypto.mbedtls\psa_mac_abort(input_operation)
   ```
 
   <details>
@@ -509,7 +509,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390)
+- [`crypto.psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390)
 
   Вычислите MAC (код аутентификации сообщения) сообщения.
 
@@ -530,7 +530,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_compute`](../../docs/core_catalog/bindings/crypto.lm2#L11390):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
+  crypto.mbedtls\psa_mac_compute(input_key input_alg input_input input_input_length input_mac input_mac_size input_mac_length)
   ```
 
   <details>
@@ -554,14 +554,14 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832)
+- [`crypto.psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832)
 
   Возвращает начальное значение для object операции MAC.
 
   **Форма вызова [`psa_mac_operation_init`](../../docs/core_catalog/bindings/crypto.lm2#L20832):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_operation_init()
+  crypto.mbedtls\psa_mac_operation_init()
   ```
 
   **Реализация в заголовке:** [crypto_struct.h:153](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Finclude%2Fpsa%2Fcrypto_struct.h&lang=ru#line-153) · [LMX adapter: crypto.lm2:20826](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fcrypto.lm2&lang=ru#line-20826)
@@ -574,7 +574,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
+- [`crypto.psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527)
 
   Добавьте фрагмент сообщения в составную операцию MAC.
 
@@ -610,7 +610,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_update`](../../docs/core_catalog/bindings/crypto.lm2#L19527):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_update(input_operation input_input input_input_length)
+  crypto.mbedtls\psa_mac_update(input_operation input_input input_input_length)
   ```
 
   <details>
@@ -632,7 +632,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293)
+- [`crypto.psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293)
 
   Рассчитайте MAC сообщения и сравните его с эталонным значением.
 
@@ -653,7 +653,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_verify`](../../docs/core_catalog/bindings/crypto.lm2#L11293):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
+  crypto.mbedtls\psa_mac_verify(input_key input_alg input_input input_input_length input_mac input_mac_length)
   ```
 
   <details>
@@ -673,7 +673,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548)
+- [`crypto.psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548)
 
   Завершите расчет MAC сообщения и сравните его с ожидаемым значением.
 
@@ -690,7 +690,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_verify_finish`](../../docs/core_catalog/bindings/crypto.lm2#L19548):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
+  crypto.mbedtls\psa_mac_verify_finish(input_operation input_mac input_mac_length)
   ```
 
   <details>
@@ -716,7 +716,7 @@ MAC — проверяемый код подлинности сообщения,
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591)
+- [`crypto.psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591)
 
   Настройте многочастную операцию проверки MAC.
 
@@ -736,7 +736,7 @@ MAC — проверяемый код подлинности сообщения,
   **Форма вызова [`psa_mac_verify_setup`](../../docs/core_catalog/bindings/crypto.lm2#L19591):**
 
   ```lm2
-  crypto\mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
+  crypto.mbedtls\psa_mac_verify_setup(input_operation input_key input_alg)
   ```
 
   <details>
@@ -784,12 +784,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 | `resistance`, `interval`, `path`, `verbose` | Prediction `resistance` выбирает reseed перед генерацией; `interval` — число запросов до reseed. `path` выбирает файл seed, `verbose` включает вывод результатов самопроверки. |
 | `oid`, `md_hmac` | `oid` — входной ASN.1 OID HMAC; `md_hmac` получает идентификатор соответствующего алгоритма хеширования. |
 
-- [`crypto\crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4092)
+- [`crypto.crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4092)
 
   **Форма вызова [`crypto_auth_hmacsha256`](../../docs/core_catalog/bindings/crypto.lm2#L4092):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha256(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-101)
@@ -802,12 +802,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601)
+- [`crypto.crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601)
 
   **Форма вызова [`crypto_auth_hmacsha256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6601):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_bytes()
+  crypto.libsodium\crypto_auth_hmacsha256_bytes()
   ```
 
   **Реализация C:** [auth_hmacsha256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-14)
@@ -820,12 +820,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644)
+- [`crypto.crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644)
 
   **Форма вызова [`crypto_auth_hmacsha256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2644):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_final(input_state input_out)
+  crypto.libsodium\crypto_auth_hmacsha256_final(input_state input_out)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-86)
@@ -838,12 +838,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616)
+- [`crypto.crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616)
 
   **Форма вызова [`crypto_auth_hmacsha256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2616):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
+  crypto.libsodium\crypto_auth_hmacsha256_init(input_state input_key input_keylen)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-38)
@@ -856,12 +856,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606)
+- [`crypto.crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606)
 
   **Форма вызова [`crypto_auth_hmacsha256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6606):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_keybytes()
+  crypto.libsodium\crypto_auth_hmacsha256_keybytes()
   ```
 
   **Реализация C:** [auth_hmacsha256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-20)
@@ -874,12 +874,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444)
+- [`crypto.crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444)
 
   **Форма вызова [`crypto_auth_hmacsha256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8444):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_keygen(input_k)
+  crypto.libsodium\crypto_auth_hmacsha256_keygen(input_k)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-32)
@@ -892,12 +892,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611)
+- [`crypto.crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611)
 
   **Форма вызова [`crypto_auth_hmacsha256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6611):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_statebytes()
+  crypto.libsodium\crypto_auth_hmacsha256_statebytes()
   ```
 
   **Реализация C:** [auth_hmacsha256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-26)
@@ -910,12 +910,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631)
+- [`crypto.crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631)
 
   **Форма вызова [`crypto_auth_hmacsha256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2631):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_auth_hmacsha256_update(input_state input_in input_inlen)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-77)
@@ -928,12 +928,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449)
+- [`crypto.crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449)
 
   **Форма вызова [`crypto_auth_hmacsha256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2449):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha256_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha256.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha256%2Fauth_hmacsha256.c&lang=ru#line-114)
@@ -946,12 +946,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102)
+- [`crypto.crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102)
 
   **Форма вызова [`crypto_auth_hmacsha512`](../../docs/core_catalog/bindings/crypto.lm2#L4102):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha512(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:101](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-101)
@@ -964,12 +964,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112)
+- [`crypto.crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112)
 
   **Форма вызова [`crypto_auth_hmacsha512256`](../../docs/core_catalog/bindings/crypto.lm2#L4112):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha512256(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:69](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-69)
@@ -982,12 +982,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616)
+- [`crypto.crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616)
 
   **Форма вызова [`crypto_auth_hmacsha512256_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6616):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_bytes()
+  crypto.libsodium\crypto_auth_hmacsha512256_bytes()
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-14)
@@ -1000,12 +1000,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688)
+- [`crypto.crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688)
 
   **Форма вызова [`crypto_auth_hmacsha512256_final`](../../docs/core_catalog/bindings/crypto.lm2#L2688):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
+  crypto.libsodium\crypto_auth_hmacsha512256_final(input_state input_out)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-56)
@@ -1018,12 +1018,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659)
+- [`crypto.crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659)
 
   **Форма вызова [`crypto_auth_hmacsha512256_init`](../../docs/core_catalog/bindings/crypto.lm2#L2659):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
+  crypto.libsodium\crypto_auth_hmacsha512256_init(input_state input_key input_keylen)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:39](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-39)
@@ -1036,12 +1036,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621)
+- [`crypto.crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621)
 
   **Форма вызова [`crypto_auth_hmacsha512256_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6621):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_keybytes()
+  crypto.libsodium\crypto_auth_hmacsha512256_keybytes()
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-20)
@@ -1054,12 +1054,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
+- [`crypto.crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454)
 
   **Форма вызова [`crypto_auth_hmacsha512256_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8454):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_keygen(input_k)
+  crypto.libsodium\crypto_auth_hmacsha512256_keygen(input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-32)
@@ -1072,12 +1072,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626)
+- [`crypto.crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626)
 
   **Форма вызова [`crypto_auth_hmacsha512256_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6626):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_statebytes()
+  crypto.libsodium\crypto_auth_hmacsha512256_statebytes()
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-26)
@@ -1090,12 +1090,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674)
+- [`crypto.crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674)
 
   **Форма вызова [`crypto_auth_hmacsha512256_update`](../../docs/core_catalog/bindings/crypto.lm2#L2674):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_auth_hmacsha512256_update(input_state input_in input_inlen)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:47](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-47)
@@ -1108,12 +1108,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
+- [`crypto.crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459)
 
   **Форма вызова [`crypto_auth_hmacsha512256_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2459):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha512256_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512256.c:83](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512256%2Fauth_hmacsha512256.c&lang=ru#line-83)
@@ -1126,12 +1126,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631)
+- [`crypto.crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631)
 
   **Форма вызова [`crypto_auth_hmacsha512_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L6631):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_bytes()
+  crypto.libsodium\crypto_auth_hmacsha512_bytes()
   ```
 
   **Реализация C:** [auth_hmacsha512.c:14](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-14)
@@ -1144,12 +1144,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731)
+- [`crypto.crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731)
 
   **Форма вызова [`crypto_auth_hmacsha512_final`](../../docs/core_catalog/bindings/crypto.lm2#L2731):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_final(input_state input_out)
+  crypto.libsodium\crypto_auth_hmacsha512_final(input_state input_out)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:86](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-86)
@@ -1162,12 +1162,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703)
+- [`crypto.crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703)
 
   **Форма вызова [`crypto_auth_hmacsha512_init`](../../docs/core_catalog/bindings/crypto.lm2#L2703):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
+  crypto.libsodium\crypto_auth_hmacsha512_init(input_state input_key input_keylen)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-38)
@@ -1180,12 +1180,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636)
+- [`crypto.crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636)
 
   **Форма вызова [`crypto_auth_hmacsha512_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L6636):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_keybytes()
+  crypto.libsodium\crypto_auth_hmacsha512_keybytes()
   ```
 
   **Реализация C:** [auth_hmacsha512.c:20](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-20)
@@ -1198,12 +1198,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464)
+- [`crypto.crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464)
 
   **Форма вызова [`crypto_auth_hmacsha512_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8464):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_keygen(input_k)
+  crypto.libsodium\crypto_auth_hmacsha512_keygen(input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:32](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-32)
@@ -1216,12 +1216,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641)
+- [`crypto.crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641)
 
   **Форма вызова [`crypto_auth_hmacsha512_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L6641):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_statebytes()
+  crypto.libsodium\crypto_auth_hmacsha512_statebytes()
   ```
 
   **Реализация C:** [auth_hmacsha512.c:26](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-26)
@@ -1234,12 +1234,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718)
+- [`crypto.crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718)
 
   **Форма вызова [`crypto_auth_hmacsha512_update`](../../docs/core_catalog/bindings/crypto.lm2#L2718):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_auth_hmacsha512_update(input_state input_in input_inlen)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:77](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-77)
@@ -1252,12 +1252,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469)
+- [`crypto.crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469)
 
   **Форма вызова [`crypto_auth_hmacsha512_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2469):**
 
   ```lm2
-  crypto\libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_auth_hmacsha512_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [auth_hmacsha512.c:114](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_auth%2Fhmacsha512%2Fauth_hmacsha512.c&lang=ru#line-114)
@@ -1270,14 +1270,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155)
+- [`crypto.mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155)
 
   Эта function сбрасывает context HMAC_DRBG в состояние сразу после первоначального вызова mbedtls_hmac_drbg_init().
 
   **Форма вызова [`mbedtls_hmac_drbg_free`](../../docs/core_catalog/bindings/crypto.lm2#L22155):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_free(input_ctx)
+  crypto.mbedtls\mbedtls_hmac_drbg_free(input_ctx)
   ```
 
   **Реализация C:** [hmac_drbg.c:408](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-408)
@@ -1290,14 +1290,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161)
+- [`crypto.mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161)
 
   HMAC_DRBG Инициализация context.
 
   **Форма вызова [`mbedtls_hmac_drbg_init`](../../docs/core_catalog/bindings/crypto.lm2#L22161):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_init(input_ctx)
+  crypto.mbedtls\mbedtls_hmac_drbg_init(input_ctx)
   ```
 
   <details>
@@ -1322,7 +1322,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839)
+- [`crypto.mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839)
 
   out_len > #MBEDTLS_HMAC_DRBG_MAX_REQUEST.
 
@@ -1333,7 +1333,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_random`](../../docs/core_catalog/bindings/crypto.lm2#L11839):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_random(input_p_rng input_output input_out_len)
   ```
 
   <details>
@@ -1353,7 +1353,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910)
+- [`crypto.mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910)
 
   Эта function обновляет instance HMAC_DRBG дополнительными данными и использует их для генерации случайных данных.
 
@@ -1365,7 +1365,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_random_with_add`](../../docs/core_catalog/bindings/crypto.lm2#L11910):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_random_with_add(input_p_rng input_output input_output_len input_additional input_add_len)
   ```
 
   <details>
@@ -1393,7 +1393,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548)
+- [`crypto.mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548)
 
   Эта function повторно заполняет context HMAC_DRBG, то есть извлекает данные из источника энтропии.
 
@@ -1403,7 +1403,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_reseed`](../../docs/core_catalog/bindings/crypto.lm2#L16548):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_reseed(input_ctx input_additional input_len)
   ```
 
   <details>
@@ -1425,7 +1425,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618)
+- [`crypto.mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618)
 
   context p_entropy, buffer для заполнения и длина buffer. f_entropy всегда вызывается с длиной, меньшей или равной энтропийной длине.
 
@@ -1437,7 +1437,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_seed`](../../docs/core_catalog/bindings/crypto.lm2#L16618):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_seed(input_ctx input_md_info input_f_entropy input_p_entropy input_custom input_len)
   ```
 
   <details>
@@ -1459,7 +1459,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590)
+- [`crypto.mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590)
 
   Упрощенная инициализация HMAC_DRBG (для использования с детерминированным ECDSA)
 
@@ -1470,7 +1470,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_seed_buf`](../../docs/core_catalog/bindings/crypto.lm2#L16590):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_seed_buf(input_ctx input_md_info input_data input_data_len)
   ```
 
   **Реализация C:** [hmac_drbg.c:97](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-97)
@@ -1483,7 +1483,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134)
+- [`crypto.mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134)
 
   Процедура проверки HMAC_DRBG.
 
@@ -1493,7 +1493,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10134):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_hmac_drbg_self_test(input_verbose)
   ```
 
   <a id="worked-capi_3d7c399fec9194fc"></a>
@@ -1504,7 +1504,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_hmac_drbg_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_hmac_drbg_self_test(verbose)
       passed := status = 0
   ```
 
@@ -1520,14 +1520,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630)
+- [`crypto.mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630)
 
   Эта function устанавливает количество энтропии, захватываемой каждым начальным или повторным начальным числом.
 
   **Форма вызова [`mbedtls_hmac_drbg_set_entropy_len`](../../docs/core_catalog/bindings/crypto.lm2#L16630):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_set_entropy_len(input_ctx input_len)
   ```
 
   <details>
@@ -1549,14 +1549,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571)
+- [`crypto.mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571)
 
   Эта function включает или выключает сопротивление прогнозированию. Значение по умолчанию выключено.
 
   **Форма вызова [`mbedtls_hmac_drbg_set_prediction_resistance`](../../docs/core_catalog/bindings/crypto.lm2#L16571):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
+  crypto.mbedtls\mbedtls_hmac_drbg_set_prediction_resistance(input_ctx input_resistance)
   ```
 
   <details>
@@ -1579,14 +1579,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560)
+- [`crypto.mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560)
 
   Установите интервал повторного заполнения.
 
   **Форма вызова [`mbedtls_hmac_drbg_set_reseed_interval`](../../docs/core_catalog/bindings/crypto.lm2#L16560):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
+  crypto.mbedtls\mbedtls_hmac_drbg_set_reseed_interval(input_ctx input_interval)
   ```
 
   <details>
@@ -1610,7 +1610,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529)
+- [`crypto.mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529)
 
   Эта function обновляет состояние context HMAC_DRBG.
 
@@ -1619,7 +1619,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_update`](../../docs/core_catalog/bindings/crypto.lm2#L16529):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
+  crypto.mbedtls\mbedtls_hmac_drbg_update(input_ctx input_additional input_add_len)
   ```
 
   <details>
@@ -1641,7 +1641,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503)
+- [`crypto.mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503)
 
   Эта function читает и обновляет исходный файл. К этому instance добавляется начальное число.
 
@@ -1653,7 +1653,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_update_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16503):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
+  crypto.mbedtls\mbedtls_hmac_drbg_update_seed_file(input_ctx input_path)
   ```
 
   **Реализация C:** [hmac_drbg.c:457](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-457)
@@ -1666,7 +1666,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512)
+- [`crypto.mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512)
 
   Эта function записывает исходный файл.
 
@@ -1677,7 +1677,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_hmac_drbg_write_seed_file`](../../docs/core_catalog/bindings/crypto.lm2#L16512):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
+  crypto.mbedtls\mbedtls_hmac_drbg_write_seed_file(input_ctx input_path)
   ```
 
   **Реализация C:** [hmac_drbg.c:426](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fhmac_drbg.c&lang=ru#line-426)
@@ -1690,7 +1690,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646)
+- [`crypto.mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646)
 
   Эта function вычисляет полный общий HMAC во input buffer с предоставленным ключом.
 
@@ -1700,7 +1700,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12646):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
+  crypto.mbedtls\mbedtls_md_hmac(input_md_info input_key input_keylen input_input input_ilen input_output)
   ```
 
   <details>
@@ -1722,7 +1722,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891)
+- [`crypto.mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891)
 
   Эта function завершает операцию HMAC и записывает результат в output buffer.
 
@@ -1752,7 +1752,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_md_hmac_finish`](../../docs/core_catalog/bindings/crypto.lm2#L16891):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
+  crypto.mbedtls\mbedtls_md_hmac_finish(input_ctx input_output)
   ```
 
   <details>
@@ -1772,7 +1772,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232)
+- [`crypto.mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232)
 
   Эта function подготавливает аутентификацию нового сообщения с тем же ключом, что и предыдущая операция HMAC.
 
@@ -1802,7 +1802,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_md_hmac_reset`](../../docs/core_catalog/bindings/crypto.lm2#L22232):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac_reset(input_ctx)
+  crypto.mbedtls\mbedtls_md_hmac_reset(input_ctx)
   ```
 
   <details>
@@ -1823,7 +1823,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809)
+- [`crypto.mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809)
 
   Эта function устанавливает ключ HMAC и готовится к аутентификации нового сообщения.
 
@@ -1853,7 +1853,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_md_hmac_starts`](../../docs/core_catalog/bindings/crypto.lm2#L16809):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
+  crypto.mbedtls\mbedtls_md_hmac_starts(input_ctx input_key input_keylen)
   ```
 
   <details>
@@ -1873,7 +1873,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785)
+- [`crypto.mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785)
 
   Эта function передает input buffer в текущие вычисления HMAC.
 
@@ -1903,7 +1903,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_md_hmac_update`](../../docs/core_catalog/bindings/crypto.lm2#L16785):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_md_hmac_update(input_ctx input_input input_ilen)
   ```
 
   <details>
@@ -1925,7 +1925,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
+- [`crypto.mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164)
 
   Перевести алгоритм hmac OID в md_type
 
@@ -1934,7 +1934,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_oid_get_md_hmac`](../../docs/core_catalog/bindings/crypto.lm2#L12164):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
+  crypto.mbedtls\mbedtls_oid_get_md_hmac(input_oid input_md_hmac)
   ```
 
   **Реализация через макрос:** [oid.c:879](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-879) · [тело макроса: oid.c:82](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Foid.c&lang=ru#line-82)
@@ -1958,12 +1958,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 | `out`, `h`, `mac` | Результат Poly1305 — 16 байтов. Final/finish пишет `mac`, verify читает ожидаемый `h`. |
 | `state`, `ctx`, `verbose` | Состояние хранит обработанные части до завершения; `verbose` включает вывод результатов самопроверки. |
 
-- [`crypto\crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4122)
+- [`crypto.crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4122)
 
   **Форма вызова [`crypto_onetimeauth`](../../docs/core_catalog/bindings/crypto.lm2#L4122):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_onetimeauth(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:24](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-24)
@@ -1976,12 +1976,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
+- [`crypto.crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300)
 
   **Форма вызова [`crypto_onetimeauth_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7300):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_bytes()
+  crypto.libsodium\crypto_onetimeauth_bytes()
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:12](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-12)
@@ -1994,12 +1994,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119)
+- [`crypto.crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119)
 
   **Форма вызова [`crypto_onetimeauth_final`](../../docs/core_catalog/bindings/crypto.lm2#L3119):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_final(input_state input_out)
+  crypto.libsodium\crypto_onetimeauth_final(input_state input_out)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:55](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-55)
@@ -2012,12 +2012,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092)
+- [`crypto.crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092)
 
   **Форма вызова [`crypto_onetimeauth_init`](../../docs/core_catalog/bindings/crypto.lm2#L3092):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_init(input_state input_key)
+  crypto.libsodium\crypto_onetimeauth_init(input_state input_key)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:38](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-38)
@@ -2030,12 +2030,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
+- [`crypto.crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305)
 
   **Форма вызова [`crypto_onetimeauth_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7305):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_keybytes()
+  crypto.libsodium\crypto_onetimeauth_keybytes()
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-18)
@@ -2048,12 +2048,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557)
+- [`crypto.crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557)
 
   **Форма вызова [`crypto_onetimeauth_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8557):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_keygen(input_k)
+  crypto.libsodium\crypto_onetimeauth_keygen(input_k)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-68)
@@ -2066,12 +2066,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132)
+- [`crypto.crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132)
 
   **Форма вызова [`crypto_onetimeauth_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L4132):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
+  crypto.libsodium\crypto_onetimeauth_poly1305(input_out input_in input_inlen input_k)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:18](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-18)
@@ -2084,12 +2084,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
+- [`crypto.crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_bytes`](../../docs/core_catalog/bindings/crypto.lm2#L7310):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_bytes()
+  crypto.libsodium\crypto_onetimeauth_poly1305_bytes()
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:56](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-56)
@@ -2102,12 +2102,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078)
+- [`crypto.crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L3078):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
+  crypto.libsodium\crypto_onetimeauth_poly1305_final(input_state input_out)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:49](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-49)
@@ -2120,12 +2120,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049)
+- [`crypto.crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L3049):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
+  crypto.libsodium\crypto_onetimeauth_poly1305_init(input_state input_key)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:34](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-34)
@@ -2138,12 +2138,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
+- [`crypto.crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_keybytes`](../../docs/core_catalog/bindings/crypto.lm2#L7315):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_keybytes()
+  crypto.libsodium\crypto_onetimeauth_poly1305_keybytes()
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:62](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-62)
@@ -2156,12 +2156,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567)
+- [`crypto.crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_keygen`](../../docs/core_catalog/bindings/crypto.lm2#L8567):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
+  crypto.libsodium\crypto_onetimeauth_poly1305_keygen(input_k)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:74](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-74)
@@ -2174,12 +2174,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
+- [`crypto.crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7320):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_statebytes()
+  crypto.libsodium\crypto_onetimeauth_poly1305_statebytes()
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:68](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-68)
@@ -2192,12 +2192,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064)
+- [`crypto.crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L3064):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_onetimeauth_poly1305_update(input_state input_in input_inlen)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:41](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-41)
@@ -2210,12 +2210,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488)
+- [`crypto.crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488)
 
   **Форма вызова [`crypto_onetimeauth_poly1305_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2488):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_onetimeauth_poly1305_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [onetimeauth_poly1305.c:25](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fpoly1305%2Fonetimeauth_poly1305.c&lang=ru#line-25)
@@ -2228,12 +2228,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343)
+- [`crypto.crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343)
 
   **Форма вызова [`crypto_onetimeauth_primitive`](../../docs/core_catalog/bindings/crypto.lm2#L6343):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_primitive()
+  crypto.libsodium\crypto_onetimeauth_primitive()
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:63](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-63)
@@ -2246,12 +2246,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
+- [`crypto.crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325)
 
   **Форма вызова [`crypto_onetimeauth_statebytes`](../../docs/core_catalog/bindings/crypto.lm2#L7325):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_statebytes()
+  crypto.libsodium\crypto_onetimeauth_statebytes()
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:6](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-6)
@@ -2264,12 +2264,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106)
+- [`crypto.crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106)
 
   **Форма вызова [`crypto_onetimeauth_update`](../../docs/core_catalog/bindings/crypto.lm2#L3106):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
+  crypto.libsodium\crypto_onetimeauth_update(input_state input_in input_inlen)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:46](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-46)
@@ -2282,12 +2282,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498)
+- [`crypto.crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498)
 
   **Форма вызова [`crypto_onetimeauth_verify`](../../docs/core_catalog/bindings/crypto.lm2#L2498):**
 
   ```lm2
-  crypto\libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
+  crypto.libsodium\crypto_onetimeauth_verify(input_h input_in input_inlen input_k)
   ```
 
   **Реализация C:** [crypto_onetimeauth.c:31](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsodium%2Fsrc%2Flibsodium%2Fcrypto_onetimeauth%2Fcrypto_onetimeauth.c&lang=ru#line-31)
@@ -2300,14 +2300,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Как encryption и authentication защищают сообщение](../read.html?doc=html/reading/encryption.ru.md&lang=ru)
 
-- [`crypto\crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173)
+- [`crypto.crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173)
 
   Поли 1305 ---------
 
   **Форма вызова [`crypto_poly1305`](../../docs/core_catalog/bindings/crypto.lm2#L26173):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
+  crypto.monocypher\crypto_poly1305(input_mac input_message input_message_size input_key)
   ```
 
   <details>
@@ -2331,12 +2331,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872)
+- [`crypto.crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872)
 
   **Форма вызова [`crypto_poly1305_final`](../../docs/core_catalog/bindings/crypto.lm2#L25872):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_final(input_ctx input_mac)
+  crypto.monocypher\crypto_poly1305_final(input_ctx input_mac)
   ```
 
   **Реализация C:** [monocypher.c:414](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-414)
@@ -2349,12 +2349,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845)
+- [`crypto.crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845)
 
   **Форма вызова [`crypto_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L25845):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_init(input_ctx input_key)
+  crypto.monocypher\crypto_poly1305_init(input_ctx input_key)
   ```
 
   **Реализация C:** [monocypher.c:367](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-367)
@@ -2367,12 +2367,12 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860)
+- [`crypto.crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860)
 
   **Форма вызова [`crypto_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L25860):**
 
   ```lm2
-  crypto\monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
+  crypto.monocypher\crypto_poly1305_update(input_ctx input_message input_message_size)
   ```
 
   **Реализация C:** [monocypher.c:378](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmonocypher%2Fsrc%2Fmonocypher.c&lang=ru#line-378)
@@ -2385,7 +2385,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875)
+- [`crypto.mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875)
 
   Эта function генерирует код аутентификации сообщения Poly1305 (MAC).
 
@@ -2395,7 +2395,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_poly1305_finish`](../../docs/core_catalog/bindings/crypto.lm2#L17875):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
+  crypto.mbedtls\mbedtls_poly1305_finish(input_ctx input_mac)
   ```
 
   **Реализация C:** [poly1305.c:326](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-326)
@@ -2408,14 +2408,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400)
+- [`crypto.mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400)
 
   Эта function освобождает и очищает указанный context Poly1305.
 
   **Форма вызова [`mbedtls_poly1305_free`](../../docs/core_catalog/bindings/crypto.lm2#L22400):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_free(input_ctx)
+  crypto.mbedtls\mbedtls_poly1305_free(input_ctx)
   ```
 
   **Реализация C:** [poly1305.c:233](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fmbedtls%2Flibrary%2Fpoly1305.c&lang=ru#line-233)
@@ -2428,14 +2428,14 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
+- [`crypto.mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406)
 
   Эта function инициализирует указанный context Poly1305.
 
   **Форма вызова [`mbedtls_poly1305_init`](../../docs/core_catalog/bindings/crypto.lm2#L22406):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_init(input_ctx)
+  crypto.mbedtls\mbedtls_poly1305_init(input_ctx)
   ```
 
   <details>
@@ -2457,7 +2457,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600)
+- [`crypto.mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600)
 
   Эта function вычисляет Poly1305 MAC input buffer с предоставленным ключом.
 
@@ -2467,7 +2467,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_poly1305_mac`](../../docs/core_catalog/bindings/crypto.lm2#L10600):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
+  crypto.mbedtls\mbedtls_poly1305_mac(input_key input_input input_ilen input_mac)
   ```
 
   <details>
@@ -2487,7 +2487,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176)
+- [`crypto.mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176)
 
   Процедура проверки Poly1305.
 
@@ -2497,7 +2497,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_poly1305_self_test`](../../docs/core_catalog/bindings/crypto.lm2#L10176):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_self_test(input_verbose)
+  crypto.mbedtls\mbedtls_poly1305_self_test(input_verbose)
   ```
 
   <a id="worked-capi_0595337b25e050f6"></a>
@@ -2508,7 +2508,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   ```lm2
   int:
       verbose := 0
-      status := crypto\mbedtls\mbedtls_poly1305_self_test(verbose)
+      status := crypto.mbedtls\mbedtls_poly1305_self_test(verbose)
       passed := status = 0
   ```
 
@@ -2524,7 +2524,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842)
+- [`crypto.mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842)
 
   Эта function устанавливает одноразовый ключ аутентификации.
 
@@ -2534,7 +2534,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_poly1305_starts`](../../docs/core_catalog/bindings/crypto.lm2#L17842):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
+  crypto.mbedtls\mbedtls_poly1305_starts(input_ctx input_key)
   ```
 
   <details>
@@ -2554,7 +2554,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
 
   [По теме: Чем cryptographic hash отличается от MAC](../read.html?doc=html/reading/hash-authentication.ru.md&lang=ru)
 
-- [`crypto\mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859)
+- [`crypto.mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859)
 
   Эта function передает input buffer в текущие вычисления Poly1305.
 
@@ -2564,7 +2564,7 @@ HMAC связывает ключ с выбранной хеш-функцией �
   **Форма вызова [`mbedtls_poly1305_update`](../../docs/core_catalog/bindings/crypto.lm2#L17859):**
 
   ```lm2
-  crypto\mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
+  crypto.mbedtls\mbedtls_poly1305_update(input_ctx input_input input_ilen)
   ```
 
   <details>

@@ -75,12 +75,12 @@ test('The fixed project link restores the hidden introduction edition/position a
   assert.equal(projectDocumentsLink(clipped,options),fixed);
   const returned=move(c,fixed,'file.c');
   assert.deepEqual(readNavigationTrail(returned,options),[]);
-  assert.equal(projectDocumentsLink(returned,{...options,positionHash:'#page-12-line-99'}),intro+'#line-31');
+  assert.equal(projectDocumentsLink(returned,{...options,positionHash:'#page-12-line-99'}),intro+'#project-documents');
   for(const language of ['ru','en']){
     const current=initializeCurrentArrival(intro.replace('lang=ru','lang='+language),
       {...options,title:language==='ru'?'Введение':'Introduction',initialHash:'#page-4-line-22'});
     const fixedHere=new URL(projectDocumentsLink(current,{...options,positionHash:'#page-12-line-99'}));
-    assert.equal(fixedHere.hash,'#line-31');assert.equal(fixedHere.searchParams.get('lang'),language);
+    assert.equal(fixedHere.hash,'#project-documents');assert.equal(fixedHere.searchParams.get('lang'),language);
     assert.equal(currentPageLink(current,options),null);
   }
   const renewed=move(returned,B,'Документы проекта LMX','#page-12-line-99');
@@ -260,10 +260,12 @@ test('A shared legacy route becomes readable without changing captions, editions
 });
 
 test('Compact links keep literal captions and query punctuation separate from routing syntax',()=>{
-  const label = 'Ссылка ; | ~ @ = / & # %2F < > + 😀';
+  const label = 'Ссылка ; | ~ @ = / & # %2F < > + 😀 crypto\\monocypher';
   const query = 'one&two#three%four=+five';
   const target = new URL(B);target.searchParams.set('find',query);target.hash='p3l50';
   const linked = move(A,target.href,'Операторы языка','#page-2-line-30',{destinationTitle:label});
+  assert(linked.includes('Ссылка') && linked.includes('😀') && linked.includes('crypto\\monocypher'),
+    'Generated hrefs retain printable captions before browser URL serialization');
   assert.equal(new URL(linked).searchParams.get('find'),query);
   assert.equal(new URL(linked).searchParams.getAll('arrival').length,1);
   const loaded = initializeCurrentArrival(linked,{...options,title:'Ignored'});
@@ -274,4 +276,24 @@ test('Compact links keep literal captions and query punctuation separate from ro
   const deeper = move(loaded,C,'Ignored','#line-57',{destinationTitle:'C source'});
   assert.equal(readNavigationTrail(deeper,options).at(-1).title,label);
   assert.equal(readNavigationTrail(deeper,options).at(-1).position,'line-57');
+  const serialized = new URL(deeper).href;
+  assert.equal(readNavigationTrail(serialized,options).at(-1).title,label);
+  assert.equal(canonicalViewerReference('https://example.test/LMX/html\\read.html?doc=grammar',options),null);
+});
+
+test('The shared reading route compacts labels and keeps the exact LMX arrival and breadcrumb positions',()=>{
+  const shared = 'https://example.test/LMX/html/read.html?doc=docs/core_catalog/bindings/crypto.lm2&lang=ru'
+    + '&trail=v2:intro.ru;p3l40;@introduction.ru|source/html/reading/index.ru.md!ru;p3l45;=Занимательное+чтение'
+    + '|source/html/reading/encryption.ru.md!ru;p4l96;=Как+encryption+и+authentication+защищают+сообщение'
+    + '&arrival=v2:=crypto%5Cmonocypher%5Ccrypto_aead_lock;l26156#page-972-line-26156';
+  const compact = initializeCurrentArrival(shared,{...options,title:'Ignored loaded title'});
+  assert.match(compact,/trail=v2:intro\.ru;p3l40;@introduction\.ru\|reading\/index\.ru;p3l45\|reading\/encryption\.ru;p4l96/);
+  assert(compact.includes('arrival=v2:=crypto\\monocypher\\crypto_aead_lock;l26156'));
+  assert(!/%(?:D0|D1|5C)/i.test(new URL(compact).href));
+  assert.equal(new URL(compact).hash,'#page-972-line-26156');
+  assert.deepEqual(readNavigationTrail(compact,options),readNavigationTrail(shared,options));
+  assert.deepEqual(ancestorLinks(compact,options),ancestorLinks(shared,options));
+  assert.equal(currentPageLink(compact,options).title,'crypto\\monocypher\\crypto_aead_lock');
+  assert.equal(new URL(currentPageLink(compact,options).href).hash,'#line-26156');
+  assert.equal(initializeCurrentArrival(compact,{...options,title:'Another title'}),compact);
 });

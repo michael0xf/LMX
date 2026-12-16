@@ -20,6 +20,8 @@ from urllib.parse import parse_qs, unquote, urlencode, urljoin, urlsplit
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "docs/core_catalog/tools"))
+from package_notation import package_path, source_path as package_source_path
 SITEMAP = "http://www.sitemaps.org/schemas/sitemap/0.9"
 XHTML = "http://www.w3.org/1999/xhtml"
 LMX_SUFFIXES = {".lmx", ".lm3", ".lm2", ".lm1"}
@@ -47,7 +49,8 @@ C_READER_ASSETS = tuple(Path("html") / name for name in (
 SEARCH_ASSETS = tuple(Path("html") / name for name in (
     "site-search.mjs", "site-search-core.mjs", "site-search-worker.mjs"))
 SOURCE_LINK_ASSETS = (Path("html/source-links.mjs"), Path("html/source-files.json"))
-NAVIGATION_TRAIL_ASSETS = (Path("html/navigation-trail.mjs"), Path("html/navigation-context-codec.mjs"))
+NAVIGATION_TRAIL_ASSETS = (Path("html/navigation-trail.mjs"), Path("html/navigation-context-codec.mjs"),
+                           Path("html/reading-navigation-titles.mjs"))
 SOURCE_FILES_MANIFEST = Path("html/source-files.json")
 SEARCH_INDEX = Path("html/search-index")
 METHOD_HELP_DIR = Path("docs/core_catalog/bindings/help")
@@ -645,6 +648,7 @@ def adapter_index_routes(index):
         source_names = {row.get("adapter_file"), row.get("old_adapter_file")}
         paths = {row.get(key) for key in ("public_path", "alias_path", "prefixed_path", "body_path", "prepared_binding_path")}
         paths.update(row.get("old_routes", ()))
+        paths.update(package_path(name) for name in tuple(paths) if name)
         for source_name in source_names - {None, ""}:
             source = Path("docs/core_catalog") / source_name
             for name in paths - {None, ""}:
@@ -673,6 +677,19 @@ def markdown_link_label(label):
     """Match adapter routes against labels that reading pages escape with md_text."""
     # build_reading_pages.md_text escapes \ ` * _ [ ] < > !
     return re.sub(r"\\([\\`*_\[\]<>!])", r"\1", label.strip("` "))
+
+
+def package_reference_labels(text, paths):
+    """Update exact catalogue labels outside code, preserving local examples."""
+    names = {package_source_path(path): package_path(path) for path in paths}
+    replacements = []
+    for match in re.finditer(r"`([^`\n]+)`", prose_without_fences(text)):
+        wanted = names.get(match[1])
+        if wanted is not None and wanted != match[1]:
+            replacements.append((match.start(1), match.end(1), wanted))
+    for start, end, wanted in reversed(replacements):
+        text = text[:start] + wanted + text[end:]
+    return text
 
 
 def reader_bindings(catalogue, index):
@@ -725,6 +742,7 @@ def adapter_source_links(base, refresh=False):
                 if key in named and named[key] != number:
                     raise ValueError(f"Ambiguous adapter path: {row[field]}")
                 named[key] = number
+                named[source, package_path(row[field])] = number
         number = row["body_line"]
         if sources[source][number - 1].strip() != row["body_path"].rsplit("\\", 1)[-1] + ":":
             raise ValueError(f"Regenerate the adapter index: {source}#L{number}")
@@ -789,6 +807,7 @@ def adapter_source_links(base, refresh=False):
                     continue
                 route_names = {row.get(key) for key in ("public_path", "alias_path", "prefixed_path", "body_path", "prepared_binding_path")}
                 route_names.update(row.get("old_routes", ()))
+                route_names.update(package_path(name) for name in tuple(route_names) if name)
                 if label not in route_names or source is None or method_help_document(source, "en") != Path("docs/core_catalog") / row["help_file"]:
                     # A full-reference link keeps its documentation target.
                     continue
@@ -839,9 +858,9 @@ def adapter_source_links(base, refresh=False):
                 if component is None and path.parent.name == "reference":
                     component = path.stem
                 candidates = libraries.get((source, component), {})
-                number = candidates.get(label)
+                number = candidates.get(package_source_path(label))
                 if number is None and group:
-                    number = candidates.get(group[1])
+                    number = candidates.get(package_source_path(group[1]))
                 if number is None and len(set(candidates.values())) == 1:
                     number = next(iter(candidates.values()))
                 if number is not None:
@@ -851,7 +870,7 @@ def adapter_source_links(base, refresh=False):
                     kind = "source_only_links"
                 else:
                     # Type/data cards: final path segment must match "Name:" at the anchor.
-                    leaf = label.rsplit("\\", 1)[-1] + ":"
+                    leaf = package_source_path(label).rsplit("\\", 1)[-1] + ":"
                     number = int(old_anchor[len(prefix):]) if source is not None else 0
                     if source is not None and source not in sources:
                         sources[source] = (ROOT / source).read_text(encoding="utf-8").splitlines()
@@ -867,9 +886,11 @@ def adapter_source_links(base, refresh=False):
             wanted = href + "#" + anchor if target == source and anchor is not None else posixpath.relpath(target.as_posix(), relative_page.parent.as_posix()) + ("#" + anchor if anchor else "")
             display_label = match[1]
             if eid and label in row.get("document_routes", {}):
-                display_label = "`" + row["document_routes"][label] + "`"
+                display_label = "`" + package_path(row["document_routes"][label]) + "`"
             elif eid and (eid in migrated_ids or row.get("typed")) and label in row.get("old_routes", ()):
-                display_label = "`" + row["public_path"] + "`"
+                display_label = "`" + package_path(row["public_path"]) + "`"
+            elif package_path(label) != label:
+                display_label = "`" + package_path(label) + "`"
             if current != wanted or display_label != match[1]:
                 if refresh:
                     replacements.append((match.start(), match.end(), "[" + display_label + "](" + wanted + ")"))
@@ -1146,12 +1167,19 @@ def refresh_adapter_help(base):
     worked = load_examples(catalogue, help_records)
     scenarios = by_method(worked)
     selected = {example["method"]: example for example in examples.values()}
+    inventory = catalogue / "core/inventory.json"
+    public_paths = {row["path"] for row in json.loads(inventory.read_bytes())} if inventory.is_file() else set()
+    operator_pages = sorted((ROOT / "html/operators").glob("*.md"))
+    for page in operator_pages:
+        group = re.search(r"(?m)^(?:Group|Группа): `([^`]+)`", page.read_text(encoding="utf-8"))
+        if group:
+            public_paths.add(group[1])
     help_link = re.compile(r"(?m)^(\|[^|]*\| \[(?:Help|Справка)\]\(../../docs/core_catalog/bindings/"
                            r"([a-zA-Z0-9_]+)\.help\.lm2\))(?= \|)")
     method_link = re.compile(r"^- \[`([^`]+)`\]\(([^)]+)\)(.*)$")
     result = {"method_occurrences": 0, "methods": set(), "selected_examples": 0, "changed_pages": 0}
     outputs, errors, display_sources = {}, [], {}
-    for path in sorted((ROOT / "html/operators").glob("*.md")):
+    for path in operator_pages:
         original = path.read_text(encoding="utf-8")
         language = "ru" if path.name.endswith(".ru.md") else "en"
         with_examples, count = refresh_selected_examples(original, selected, language, help_records, worked)
@@ -1159,6 +1187,7 @@ def refresh_adapter_help(base):
         with_examples = help_link.sub(
             lambda m: f"{m[1]} · [{label}](../../docs/core_catalog/bindings/help/{m[2]}{suffix}#example)",
             with_examples)
+        with_examples = package_reference_labels(with_examples, public_paths)
         result["selected_examples"] += count
         lines, updated, i = with_examples.splitlines(), [], 0
         while i < len(lines):
@@ -1182,6 +1211,7 @@ def refresh_adapter_help(base):
                 label = record["binding_path"]
                 location = record["adapter_source"]
                 href = "../../docs/core_catalog/" + location["path"] + "#L" + str(location["line"])
+            label = package_path(records[eid].get("document_routes", {}).get(label, label))
             updated.append(f"- [`{label}`]({href})")
             notes = render_markdown(method_display_record(record, display_sources), language,
                                     compact=True, conditions=conditions,
@@ -1198,6 +1228,12 @@ def refresh_adapter_help(base):
         text = compact_adapter_terms("\n".join(updated).rstrip() + "\n", language)
         if text != original:
             outputs[path] = text
+    for path in (ROOT / "html/operators.en.md", ROOT / "html/operators.ru.md"):
+        if path.is_file():
+            original = path.read_text(encoding="utf-8")
+            text = package_reference_labels(original, public_paths)
+            if text != original:
+                outputs[path] = text
     if errors:
         raise ValueError("\n".join(errors[:20]))
     for path, text in outputs.items():

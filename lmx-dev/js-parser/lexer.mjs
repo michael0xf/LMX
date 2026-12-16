@@ -44,7 +44,11 @@ export function readNumber(spelling) {
 }
 
 const NUMBER = /(?:0[xX](?:[0-9a-fA-F]+(?:\.[0-9a-fA-F]*)?|\.[0-9a-fA-F]+)[pP][+-]?[0-9]+[fFlL]?|0[xX][0-9a-fA-F]+(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?|(?:(?:[0-9]+\.[0-9]*|\.[0-9]+)(?:[eE][+-]?[0-9]+)?|[0-9]+[eE][+-]?[0-9]+)[fFlL]?|[0-9]+(?:[uU](?:ll|LL|[lL])?|(?:ll|LL|[lL])[uU]?)?)/y;
-const DOOR = /(?:c|py|sys|math)\.(?:\*|[A-Za-z_][A-Za-z_0-9]*(?:(?:\.|->)[A-Za-z_][A-Za-z_0-9]*)*)/y;
+// One opening dot is syntax, not package or scope lookup. Both parts use the
+// same ordinary identifier alphabet as ALPHA/ALNUM below; '*' names a family.
+const DOTTED_NAME = /[\p{L}_][\p{L}\p{N}_]*\.(?:\*|[\p{L}_][\p{L}\p{N}_]*)/uy;
+// Foreign door spellings keep their existing dotted and C pointer members.
+const FOREIGN_DOOR = /(?:c|py)\.(?:\*|[A-Za-z_][A-Za-z_0-9]*(?:(?:\.|->)[A-Za-z_][A-Za-z_0-9]*)*)/y;
 const RAW_FILE_COMMENT = /^\*{3,80}[ \t]*(?:\r\n|\r|\n|$)/;
 const OPERATORS = [
   ">>>", "<<<", ">>=", "<<=", ":=", "::", ".:", "->", "++", "--", "**",
@@ -57,7 +61,7 @@ const OPERATORS = [
 // Python's isspace()/regex \s include U+001C..U+001F and U+0085, but not
 // U+FEFF. JavaScript's built-in \s has different membership.
 const SPACE = /^[\u0009-\u000D\u001C-\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]$/u;
-const DOT_DESIGNATOR = /^\.[\u0009-\u000D\u001C-\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]*[A-Za-z_`]/u;
+const DOT_DESIGNATOR = /^\.[\u0009-\u000D\u001C-\u0020\u0085\u00A0\u1680\u2000-\u200A\u2028\u2029\u202F\u205F\u3000]*[\p{L}_`]/u;
 const ALPHA = /^\p{L}$/u;
 const ALNUM = /^[\p{L}\p{N}]$/u;
 const DECIMAL_DIGIT = /^\p{Nd}$/u;
@@ -380,10 +384,12 @@ function scan(text, source, comments, display) {
       continue;
     }
     if (ALPHA.test(ch) || ch === "_") {
-      DOOR.lastIndex = pos;
-      const door = DOOR.exec(text);
-      if (door !== null) {
-        const piece = door[0];
+      FOREIGN_DOOR.lastIndex = DOTTED_NAME.lastIndex = pos;
+      const foreign = FOREIGN_DOOR.exec(text);
+      const dotted = DOTTED_NAME.exec(text);
+      const name = foreign && foreign[0].length >= (dotted?.[0].length || 0) ? foreign : dotted;
+      if (name !== null) {
+        const piece = name[0];
         token("name", piece, null, /^(?:c|py)\./u.test(piece) ? "door" : "name");
         advance(piece);
         continue;
@@ -400,7 +406,7 @@ function scan(text, source, comments, display) {
       continue;
     }
     if (!display && ch === "." && DOT_DESIGNATOR.test(text.slice(pos))) {
-      throw new LMXParseError("unexpected dot before a designator; native fields use a backslash", location);
+      throw new LMXParseError("unexpected dot before a designator; a name permits one attached dot, then backslash steps", location);
     }
     const op = OPERATORS.find((candidate) => text.startsWith(candidate, pos));
     if (op === undefined) {

@@ -9,11 +9,11 @@
 
 ```lm2
 RootNameLength:
-    parser :@document\markup\yxml\yxml_t
+    parser :@document.markup\yxml\yxml_t
     const: elementName :@char
     return: size_t
     run:
-        return: document\markup\yxml\yxml_symlen(parser elementName)
+        return: document.markup\yxml\yxml_symlen(parser elementName)
 ```
 
 Имя `root` занимает 4 байта. Измерить его нужно до того, как разборщик перейдёт к следующему событию.
@@ -54,7 +54,7 @@ yxml_ret_t yxml_eof ( yxml_t * )
 **Форма вызова [`yxml_eof`](../document.lm2#L68199):**
 
 ```lm2
-document\markup\yxml\yxml_eof(input_arg1)
+document.markup\yxml\yxml_eof(input_arg1)
 ```
 
 **Реализация C:** [yxml.c:1053](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-1053)
@@ -84,7 +84,7 @@ void yxml_init ( yxml_t * , void * , size_t )
 **Форма вызова [`yxml_init`](../document.lm2#L68184):**
 
 ```lm2
-document\markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
+document.markup\yxml\yxml_init(input_arg1 input_arg2 input_arg3)
 ```
 
 **Реализация C:** [yxml.c:324](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-324)
@@ -115,7 +115,7 @@ yxml_ret_t yxml_parse ( yxml_t * , int )
 **Форма вызова [`yxml_parse`](../document.lm2#L68170):**
 
 ```lm2
-document\markup\yxml\yxml_parse(input_arg1 input_arg2)
+document.markup\yxml\yxml_parse(input_arg1 input_arg2)
 ```
 
 **Реализация C:** [yxml.c:335](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.c&lang=ru#line-335)
@@ -142,29 +142,29 @@ YxmlStream:
         invalidBytes :[]char "<a></b>\0"
         const: invalid :@char @invalidBytes[0]
         stack :@char Standard\malloc(512)
-        parser :document\markup\yxml\yxml_t
-        event :document\markup\yxml\yxml_ret_t
+        parser :document.markup\yxml\yxml_t
+        event :document.markup\yxml\yxml_ret_t
         int:
             starts := 0
             ends := 0
             rejected := 0
         i :size_t 0
         Standard\assert(stack != 0)
-        document\markup\yxml_init(@parser, stack, 512)
+        document.markup\yxml_init(@parser, stack, 512)
         while: input[i] != 0
-            event := document\markup\yxml_parse(@parser, input[i])
+            event := document.markup\yxml_parse(@parser, input[i])
             Standard\assert(event >= 0)
             if: event = YxmlNative\YXML_ELEMSTART()
                 starts := starts + 1
             if: event = YxmlNative\YXML_ELEMEND()
                 ends := ends + 1
             i := i + 1
-        Standard\assert(document\markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
+        Standard\assert(document.markup\yxml_eof(@parser) = YxmlNative\YXML_OK())
         Standard\assert(starts = 3 && ends = 3)
-        document\markup\yxml_init(@parser, stack, 512)
+        document.markup\yxml_init(@parser, stack, 512)
         i := 0
         while: invalid[i] != 0
-            event := document\markup\yxml_parse(@parser, invalid[i])
+            event := document.markup\yxml_parse(@parser, invalid[i])
             if: event < 0
                 rejected := 1
                 break
@@ -203,10 +203,10 @@ static inline size_t yxml_symlen ( yxml_t * x , const char * s )
 **Форма вызова [`yxml_symlen`](../document.lm2#L68157):**
 
 ```lm2
-document\markup\yxml\yxml_symlen(input_x input_s)
+document.markup\yxml\yxml_symlen(input_x input_s)
 ```
 
-**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [Адаптер LMX: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
+**Реализация в заголовке:** [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 
 Источник: [yxml.h:150](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-150) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147) · [yxml.h:156](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fyxml%2Fyxml.h&lang=ru#line-156) · [LMX adapter: document.lm2:68147](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=ru#line-68147)
 

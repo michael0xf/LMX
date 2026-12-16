@@ -32,8 +32,8 @@ C99Help_numeric_extra_pcg_c:
     ---
     Fixture:
         entry :[]char "capi_29228789d5154372"
-        adapter :[]char "random\\pcg_output_rxs_m_xs_32_32"
-        call :[]char "random\\pcg_output_rxs_m_xs_32_32"
+        adapter :[]char "random.pcg_output_rxs_m_xs_32_32"
+        call :[]char "random.pcg_output_rxs_m_xs_32_32"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "state"
@@ -45,7 +45,7 @@ C99Help_numeric_extra_pcg_c:
             state :uint32_t
             return: uint32_t
             run:
-                return: random\pcg_output_rxs_m_xs_32_32(state)
+                return: random.pcg_output_rxs_m_xs_32_32(state)
     ---
     Tests:
         file :[]char "numeric_extra_pcg_c.help.lm2"

@@ -36,8 +36,8 @@ C99Help_platform_extra_sdl3:
     ---
     Fixture:
         entry :[]char "capi_7cd9ed001749fd0e"
-        adapter :[]char "math\\sqrt"
-        call :[]char "math\\sqrt"
+        adapter :[]char "math.sqrt"
+        call :[]char "math.sqrt"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
     ---
     Examples:
@@ -45,7 +45,7 @@ C99Help_platform_extra_sdl3:
             x :double 81.0
             return: double
             run:
-                return: math\sqrt(x)
+                return: math.sqrt(x)
     ---
     Tests:
         file :[]char "platform_extra_sdl3.help.lm2"

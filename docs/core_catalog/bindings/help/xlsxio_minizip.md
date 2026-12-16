@@ -15,7 +15,7 @@ SameEntryName:
     run:
         int:
             mode := 2
-            order := archive\minizip\unzStringFileNameCompare(first second mode)
+            order := archive.minizip\unzStringFileNameCompare(first second mode)
         return: order = 0
 ```
 
@@ -63,7 +63,7 @@ voidpf call_zopen64 ( const zlib_filefunc64_32_def * pfilefunc , const void * fi
 **Call shape [`call_zopen64`](../archive.lm2#L10836):**
 
 ```lm2
-archive\minizip\call_zopen64(input_pfilefunc input_filename input_mode)
+archive.minizip\call_zopen64(input_pfilefunc input_filename input_mode)
 ```
 
 <details>
@@ -103,7 +103,7 @@ long call_zseek64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filestream
 **Call shape [`call_zseek64`](../archive.lm2#L10866):**
 
 ```lm2
-archive\minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
+archive.minizip\call_zseek64(input_pfilefunc input_filestream input_offset input_origin)
 ```
 
 **C implementation:** [ioapi.c:40](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-40)
@@ -134,7 +134,7 @@ ZPOS64_T call_ztell64 ( const zlib_filefunc64_32_def * pfilefunc , voidpf filest
 **Call shape [`call_ztell64`](../archive.lm2#L10849):**
 
 ```lm2
-archive\minizip\call_ztell64(input_pfilefunc input_filestream)
+archive.minizip\call_ztell64(input_pfilefunc input_filestream)
 ```
 
 **C implementation:** [ioapi.c:53](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-53)
@@ -162,7 +162,7 @@ void fill_fopen64_filefunc ( zlib_filefunc64_def * pzlib_filefunc_def )
 **Call shape [`fill_fopen64_filefunc`](../archive.lm2#L11499):**
 
 ```lm2
-archive\minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
+archive.minizip\fill_fopen64_filefunc(input_pzlib_filefunc_def)
 ```
 
 **C implementation:** [ioapi.c:222](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-222)
@@ -190,7 +190,7 @@ void fill_fopen_filefunc ( zlib_filefunc_def * pzlib_filefunc_def )
 **Call shape [`fill_fopen_filefunc`](../archive.lm2#L11509):**
 
 ```lm2
-archive\minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
+archive.minizip\fill_fopen_filefunc(input_pzlib_filefunc_def)
 ```
 
 **C implementation:** [ioapi.c:211](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-211)
@@ -219,7 +219,7 @@ void fill_zlib_filefunc64_32_def_from_filefunc32 ( zlib_filefunc64_32_def * p_fi
 **Call shape [`fill_zlib_filefunc64_32_def_from_filefunc32`](../archive.lm2#L10878):**
 
 ```lm2
-archive\minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
+archive.minizip\fill_zlib_filefunc64_32_def_from_filefunc32(input_p_filefunc64_32 input_p_filefunc32)
 ```
 
 **C implementation:** [ioapi.c:66](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fioapi.c&lang=en#line-66)
@@ -251,7 +251,7 @@ extern int ZEXPORT unzClose ( unzFile file )
 **Call shape [`unzClose`](../archive.lm2#L11542):**
 
 ```lm2
-archive\minizip\unzClose(input_file)
+archive.minizip\unzClose(input_file)
 ```
 
 <a id="worked-capi_e62997b436c6391e"></a>
@@ -260,7 +260,7 @@ archive\minizip\unzClose(input_file)
 Compare the result of `unzClose` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := archive\minizip\unzClose(file), matches := observed = expected
+int: observed := archive.minizip\unzClose(file), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -304,7 +304,7 @@ extern int ZEXPORT unzCloseCurrentFile ( unzFile file )
 **Call shape [`unzCloseCurrentFile`](../archive.lm2#L11550):**
 
 ```lm2
-archive\minizip\unzCloseCurrentFile(input_file)
+archive.minizip\unzCloseCurrentFile(input_file)
 ```
 
 <details>
@@ -349,7 +349,7 @@ extern int ZEXPORT unzGetCurrentFileInfo ( unzFile file , unz_file_info * pfile_
 **Call shape [`unzGetCurrentFileInfo`](../archive.lm2#L11055):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+archive.minizip\unzGetCurrentFileInfo(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
 ```
 
 **C implementation:** [unzip.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1019)
@@ -388,7 +388,7 @@ extern int ZEXPORT unzGetCurrentFileInfo64 ( unzFile file , unz_file_info64 * pf
 **Call shape [`unzGetCurrentFileInfo64`](../archive.lm2#L11030):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
+archive.minizip\unzGetCurrentFileInfo64(input_file input_pfile_info input_szFileName input_fileNameBufferSize input_extraField input_extraFieldBufferSize input_szComment input_commentBufferSize)
 ```
 
 **C implementation:** [unzip.c:1008](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1008)
@@ -420,7 +420,7 @@ extern ZPOS64_T ZEXPORT unzGetCurrentFileZStreamPos64 ( unzFile file )
 **Call shape [`unzGetCurrentFileZStreamPos64`](../archive.lm2#L11520):**
 
 ```lm2
-archive\minizip\unzGetCurrentFileZStreamPos64(input_file)
+archive.minizip\unzGetCurrentFileZStreamPos64(input_file)
 ```
 
 **C implementation:** [unzip.c:1524](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1524)
@@ -451,7 +451,7 @@ extern int ZEXPORT unzGetFilePos ( unzFile file , unz_file_pos * file_pos )
 **Call shape [`unzGetFilePos`](../archive.lm2#L11068):**
 
 ```lm2
-archive\minizip\unzGetFilePos(input_file input_file_pos)
+archive.minizip\unzGetFilePos(input_file input_file_pos)
 ```
 
 **C implementation:** [unzip.c:1201](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1201)
@@ -484,7 +484,7 @@ extern int ZEXPORT unzGetFilePos64 ( unzFile file , unz64_file_pos * file_pos )
 **Call shape [`unzGetFilePos64`](../archive.lm2#L11003):**
 
 ```lm2
-archive\minizip\unzGetFilePos64(input_file input_file_pos)
+archive.minizip\unzGetFilePos64(input_file input_file_pos)
 ```
 
 **C implementation:** [unzip.c:1186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1186)
@@ -518,7 +518,7 @@ extern int ZEXPORT unzGetGlobalComment ( unzFile file , char * szComment , uLong
 **Call shape [`unzGetGlobalComment`](../archive.lm2#L10939):**
 
 ```lm2
-archive\minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
+archive.minizip\unzGetGlobalComment(input_file input_szComment input_uSizeBuf)
 ```
 
 <details>
@@ -560,7 +560,7 @@ extern int ZEXPORT unzGetGlobalInfo ( unzFile file , unz_global_info * pglobal_i
 **Call shape [`unzGetGlobalInfo`](../archive.lm2#L11089):**
 
 ```lm2
-archive\minizip\unzGetGlobalInfo(input_file input_pglobal_info)
+archive.minizip\unzGetGlobalInfo(input_file input_pglobal_info)
 ```
 
 **C implementation:** [unzip.c:696](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-696)
@@ -593,7 +593,7 @@ extern int ZEXPORT unzGetGlobalInfo64 ( unzFile file , unz_global_info64 * pglob
 **Call shape [`unzGetGlobalInfo64`](../archive.lm2#L11103):**
 
 ```lm2
-archive\minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
+archive.minizip\unzGetGlobalInfo64(input_file input_pglobal_info)
 ```
 
 **C implementation:** [unzip.c:687](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-687)
@@ -627,7 +627,7 @@ extern int ZEXPORT unzGetLocalExtrafield ( unzFile file , voidp buf , unsigned l
 **Call shape [`unzGetLocalExtrafield`](../archive.lm2#L11130):**
 
 ```lm2
-archive\minizip\unzGetLocalExtrafield(input_file input_buf input_len)
+archive.minizip\unzGetLocalExtrafield(input_file input_buf input_len)
 ```
 
 <details>
@@ -673,7 +673,7 @@ extern uLong ZEXPORT unzGetOffset ( unzFile file )
 **Call shape [`unzGetOffset`](../archive.lm2#L11584):**
 
 ```lm2
-archive\minizip\unzGetOffset(input_file)
+archive.minizip\unzGetOffset(input_file)
 ```
 
 **C implementation:** [unzip.c:1954](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1954)
@@ -705,7 +705,7 @@ extern ZPOS64_T ZEXPORT unzGetOffset64 ( unzFile file )
 **Call shape [`unzGetOffset64`](../archive.lm2#L11526):**
 
 ```lm2
-archive\minizip\unzGetOffset64(input_file)
+archive.minizip\unzGetOffset64(input_file)
 ```
 
 <details>
@@ -743,7 +743,7 @@ extern int ZEXPORT unzGoToFilePos ( unzFile file , unz_file_pos * file_pos )
 **Call shape [`unzGoToFilePos`](../archive.lm2#L11074):**
 
 ```lm2
-archive\minizip\unzGoToFilePos(input_file input_file_pos)
+archive.minizip\unzGoToFilePos(input_file input_file_pos)
 ```
 
 **C implementation:** [unzip.c:1233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1233)
@@ -774,7 +774,7 @@ extern int ZEXPORT unzGoToFilePos64 ( unzFile file , const unz64_file_pos * file
 **Call shape [`unzGoToFilePos64`](../archive.lm2#L10951):**
 
 ```lm2
-archive\minizip\unzGoToFilePos64(input_file input_file_pos)
+archive.minizip\unzGoToFilePos64(input_file input_file_pos)
 ```
 
 **C implementation:** [unzip.c:1212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1212)
@@ -806,7 +806,7 @@ extern int ZEXPORT unzGoToFirstFile ( unzFile file )
 **Call shape [`unzGoToFirstFile`](../archive.lm2#L11556):**
 
 ```lm2
-archive\minizip\unzGoToFirstFile(input_file)
+archive.minizip\unzGoToFirstFile(input_file)
 ```
 
 <details>
@@ -846,7 +846,7 @@ extern int ZEXPORT unzGoToNextFile ( unzFile file )
 **Call shape [`unzGoToNextFile`](../archive.lm2#L11562):**
 
 ```lm2
-archive\minizip\unzGoToNextFile(input_file)
+archive.minizip\unzGoToNextFile(input_file)
 ```
 
 <details>
@@ -890,7 +890,7 @@ UNZ_END_OF_LIST_OF_FILE if the file is not found
 **Call shape [`unzLocateFile`](../archive.lm2#L10923):**
 
 ```lm2
-archive\minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
+archive.minizip\unzLocateFile(input_file input_szFileName input_iCaseSensitivity)
 ```
 
 <details>
@@ -930,7 +930,7 @@ extern unzFile ZEXPORT unzOpen ( const char * path )
 **Call shape [`unzOpen`](../archive.lm2#L10641):**
 
 ```lm2
-archive\minizip\unzOpen(input_path)
+archive.minizip\unzOpen(input_path)
 ```
 
 **C implementation:** [unzip.c:655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-655)
@@ -963,7 +963,7 @@ extern unzFile ZEXPORT unzOpen2 ( const char * path , zlib_filefunc_def * pzlib_
 **Call shape [`unzOpen2`](../archive.lm2#L10734):**
 
 ```lm2
-archive\minizip\unzOpen2(input_path input_pzlib_filefunc_def)
+archive.minizip\unzOpen2(input_path input_pzlib_filefunc_def)
 ```
 
 <details>
@@ -1003,7 +1003,7 @@ extern unzFile ZEXPORT unzOpen2_64 ( const void * path , zlib_filefunc64_def * p
 **Call shape [`unzOpen2_64`](../archive.lm2#L10803):**
 
 ```lm2
-archive\minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
+archive.minizip\unzOpen2_64(input_path input_pzlib_filefunc_def)
 ```
 
 **C implementation:** [unzip.c:640](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-640)
@@ -1033,7 +1033,7 @@ extern unzFile ZEXPORT unzOpen64 ( const void * path )
 **Call shape [`unzOpen64`](../archive.lm2#L10652):**
 
 ```lm2
-archive\minizip\unzOpen64(input_path)
+archive.minizip\unzOpen64(input_path)
 ```
 
 **C implementation:** [unzip.c:659](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-659)
@@ -1065,7 +1065,7 @@ extern int ZEXPORT unzOpenCurrentFile ( unzFile file )
 **Call shape [`unzOpenCurrentFile`](../archive.lm2#L11569):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile(input_file)
+archive.minizip\unzOpenCurrentFile(input_file)
 ```
 
 **C implementation:** [unzip.c:1510](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1510)
@@ -1100,7 +1100,7 @@ extern int ZEXPORT unzOpenCurrentFile2 ( unzFile file , int * method , int * lev
 **Call shape [`unzOpenCurrentFile2`](../archive.lm2#L10968):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
+archive.minizip\unzOpenCurrentFile2(input_file input_method input_level input_raw)
 ```
 
 **C implementation:** [unzip.c:1518](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1518)
@@ -1136,7 +1136,7 @@ extern int ZEXPORT unzOpenCurrentFile3 ( unzFile file , int * method , int * lev
 **Call shape [`unzOpenCurrentFile3`](../archive.lm2#L10988):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
+archive.minizip\unzOpenCurrentFile3(input_file input_method input_level input_raw input_password)
 ```
 
 <details>
@@ -1177,7 +1177,7 @@ extern int ZEXPORT unzOpenCurrentFilePassword ( unzFile file , const char * pass
 **Call shape [`unzOpenCurrentFilePassword`](../archive.lm2#L10904):**
 
 ```lm2
-archive\minizip\unzOpenCurrentFilePassword(input_file input_password)
+archive.minizip\unzOpenCurrentFilePassword(input_file input_password)
 ```
 
 **C implementation:** [unzip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1514)
@@ -1211,7 +1211,7 @@ extern int ZEXPORT unzReadCurrentFile ( unzFile file , voidp buf , unsigned len 
 **Call shape [`unzReadCurrentFile`](../archive.lm2#L11139):**
 
 ```lm2
-archive\minizip\unzReadCurrentFile(input_file input_buf input_len)
+archive.minizip\unzReadCurrentFile(input_file input_buf input_len)
 ```
 
 <details>
@@ -1261,7 +1261,7 @@ extern int ZEXPORT unzRepair ( const char * file , const char * fileOut , const 
 **Call shape [`unzRepair`](../archive.lm2#L10668):**
 
 ```lm2
-archive\minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
+archive.minizip\unzRepair(input_file input_fileOut input_fileOutTmp input_nRecovered input_bytesRecovered)
 ```
 
 **C implementation:** [mztools.c:33](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fmztools.c&lang=en#line-33)
@@ -1292,7 +1292,7 @@ extern int ZEXPORT unzSetOffset ( unzFile file , uLong pos )
 **Call shape [`unzSetOffset`](../archive.lm2#L11115):**
 
 ```lm2
-archive\minizip\unzSetOffset(input_file input_pos)
+archive.minizip\unzSetOffset(input_file input_pos)
 ```
 
 **C implementation:** [unzip.c:1980](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1980)
@@ -1325,7 +1325,7 @@ extern int ZEXPORT unzSetOffset64 ( unzFile file , ZPOS64_T pos )
 **Call shape [`unzSetOffset64`](../archive.lm2#L10891):**
 
 ```lm2
-archive\minizip\unzSetOffset64(input_file input_pos)
+archive.minizip\unzSetOffset64(input_file input_pos)
 ```
 
 **C implementation:** [unzip.c:1963](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1963)
@@ -1359,7 +1359,7 @@ extern int ZEXPORT unzStringFileNameCompare ( const char * fileName1 , const cha
 **Call shape [`unzStringFileNameCompare`](../archive.lm2#L10685):**
 
 ```lm2
-archive\minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
+archive.minizip\unzStringFileNameCompare(input_fileName1 input_fileName2 input_iCaseSensitivity)
 ```
 
 **C implementation:** [unzip.c:301](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-301)
@@ -1391,7 +1391,7 @@ extern int ZEXPORT unzeof ( unzFile file )
 **Call shape [`unzeof`](../archive.lm2#L11575):**
 
 ```lm2
-archive\minizip\unzeof(input_file)
+archive.minizip\unzeof(input_file)
 ```
 
 <details>
@@ -1430,7 +1430,7 @@ extern z_off_t ZEXPORT unztell ( unzFile file )
 **Call shape [`unztell`](../archive.lm2#L11595):**
 
 ```lm2
-archive\minizip\unztell(input_file)
+archive.minizip\unztell(input_file)
 ```
 
 <details>
@@ -1472,7 +1472,7 @@ extern ZPOS64_T ZEXPORT unztell64 ( unzFile file )
 **Call shape [`unztell64`](../archive.lm2#L11531):**
 
 ```lm2
-archive\minizip\unztell64(input_file)
+archive.minizip\unztell64(input_file)
 ```
 
 **C implementation:** [unzip.c:1770](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Funzip.c&lang=en#line-1770)
@@ -1505,7 +1505,7 @@ extern int ZEXPORT zipAlreadyThere ( zipFile file , char const * name )
 **Call shape [`zipAlreadyThere`](../archive.lm2#L11181):**
 
 ```lm2
-archive\minizip\zipAlreadyThere(input_file input_name)
+archive.minizip\zipAlreadyThere(input_file input_name)
 ```
 
 **C implementation:** [zip.c:470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-470)
@@ -1538,7 +1538,7 @@ extern int ZEXPORT zipClose ( zipFile file , const char * global_comment )
 **Call shape [`zipClose`](../archive.lm2#L11168):**
 
 ```lm2
-archive\minizip\zipClose(input_file input_global_comment)
+archive.minizip\zipClose(input_file input_global_comment)
 ```
 
 **C implementation:** [zip.c:2107](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2107)
@@ -1570,7 +1570,7 @@ extern int ZEXPORT zipCloseFileInZip ( zipFile file )
 **Call shape [`zipCloseFileInZip`](../archive.lm2#L11606):**
 
 ```lm2
-archive\minizip\zipCloseFileInZip(input_file)
+archive.minizip\zipCloseFileInZip(input_file)
 ```
 
 **C implementation:** [zip.c:1979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1979)
@@ -1604,7 +1604,7 @@ extern int ZEXPORT zipCloseFileInZipRaw ( zipFile file , uLong uncompressed_size
 **Call shape [`zipCloseFileInZipRaw`](../archive.lm2#L11489):**
 
 ```lm2
-archive\minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
+archive.minizip\zipCloseFileInZipRaw(input_file input_uncompressed_size input_crc32)
 ```
 
 **C implementation:** [zip.c:1729](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1729)
@@ -1636,7 +1636,7 @@ extern int ZEXPORT zipCloseFileInZipRaw64 ( zipFile file , ZPOS64_T uncompressed
 **Call shape [`zipCloseFileInZipRaw64`](../archive.lm2#L11154):**
 
 ```lm2
-archive\minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
+archive.minizip\zipCloseFileInZipRaw64(input_file input_uncompressed_size input_crc32)
 ```
 
 **C implementation:** [zip.c:1733](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1733)
@@ -1667,7 +1667,7 @@ extern zipFile ZEXPORT zipOpen ( const char * pathname , int append )
 **Call shape [`zipOpen`](../archive.lm2#L10698):**
 
 ```lm2
-archive\minizip\zipOpen(input_pathname input_append)
+archive.minizip\zipOpen(input_pathname input_append)
 ```
 
 **C implementation:** [zip.c:1131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1131)
@@ -1702,7 +1702,7 @@ extern zipFile ZEXPORT zipOpen2 ( const char * pathname , int append , zipcharpc
 **Call shape [`zipOpen2`](../archive.lm2#L10719):**
 
 ```lm2
-archive\minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+archive.minizip\zipOpen2(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
 ```
 
 **C implementation:** [zip.c:1104](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1104)
@@ -1735,7 +1735,7 @@ extern zipFile ZEXPORT zipOpen2_64 ( const void * pathname , int append , zipcha
 **Call shape [`zipOpen2_64`](../archive.lm2#L10788):**
 
 ```lm2
-archive\minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
+archive.minizip\zipOpen2_64(input_pathname input_append input_globalcomment input_pzlib_filefunc_def)
 ```
 
 **C implementation:** [zip.c:1115](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1115)
@@ -1768,7 +1768,7 @@ extern zipFile ZEXPORT zipOpen3 ( const void * pathname , int append , zipcharpc
 **Call shape [`zipOpen3`](../archive.lm2#L10768):**
 
 ```lm2
-archive\minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
+archive.minizip\zipOpen3(input_pathname input_append input_globalcomment input_pzlib_filefunc64_32_def)
 ```
 
 **C implementation:** [zip.c:1030](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1030)
@@ -1799,7 +1799,7 @@ extern zipFile ZEXPORT zipOpen64 ( const void * pathname , int append )
 **Call shape [`zipOpen64`](../archive.lm2#L10748):**
 
 ```lm2
-archive\minizip\zipOpen64(input_pathname input_append)
+archive.minizip\zipOpen64(input_pathname input_append)
 ```
 
 **C implementation:** [zip.c:1135](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1135)
@@ -1838,7 +1838,7 @@ extern int ZEXPORT zipOpenNewFileInZip ( zipFile file , const char * filename , 
 **Call shape [`zipOpenNewFileInZip`](../archive.lm2#L11419):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
+archive.minizip\zipOpenNewFileInZip(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level)
 ```
 
 **C implementation:** [zip.c:1578](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1578)
@@ -1860,19 +1860,19 @@ include: "../bindings/extensions/xlsxio_minizip.lm2"
 MinizipEntry:
     return: int
     run:
-        writer :archive\minizip\zipFile archive\zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
+        writer :archive.minizip\zipFile archive.zipOpen("value.zip", MinizipNative\APPEND_STATUS_CREATE())
         text :[3]char
         Standard\memset(@text[0], 0, 3)
         Standard\assert(writer != 0)
-        Standard\assert(archive\zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
-        Standard\assert(archive\zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
-        Standard\assert(archive\zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive\zipClose(writer, 0) = MinizipNative\ZIP_OK())
-        reader :archive\minizip\unzFile archive\unzOpen("value.zip")
+        Standard\assert(archive.zipOpenNewFileInZip(writer, "value.txt", 0, 0, 0, 0, 0, 0, MinizipNative\Z_DEFLATED(), 6) = MinizipNative\ZIP_OK())
+        Standard\assert(archive.zipWriteInFileInZip(writer, "42", 2) = MinizipNative\ZIP_OK())
+        Standard\assert(archive.zipCloseFileInZip(writer) = MinizipNative\ZIP_OK() && archive.zipClose(writer, 0) = MinizipNative\ZIP_OK())
+        reader :archive.minizip\unzFile archive.unzOpen("value.zip")
         Standard\assert(reader != 0)
-        Standard\assert(archive\unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive\unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
-        Standard\assert(archive\unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
-        Standard\assert(archive\unzReadCurrentFile(reader, @text[2], 1) = 0)
-        Standard\assert(archive\unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive\unzClose(reader) = MinizipNative\UNZ_OK())
+        Standard\assert(archive.unzLocateFile(reader, "value.txt", 1) = MinizipNative\UNZ_OK() && archive.unzOpenCurrentFile(reader) = MinizipNative\UNZ_OK())
+        Standard\assert(archive.unzReadCurrentFile(reader, @text[0], 2) = 2 && Standard\strcmp(@text[0], "42") = 0)
+        Standard\assert(archive.unzReadCurrentFile(reader, @text[2], 1) = 0)
+        Standard\assert(archive.unzCloseCurrentFile(reader) = MinizipNative\UNZ_OK() && archive.unzClose(reader) = MinizipNative\UNZ_OK())
         Standard\assert(Standard\remove("value.zip") = 0)
         Standard\puts("MiniZip value.txt: 42; checksum valid")
         return: 0
@@ -1915,7 +1915,7 @@ extern int ZEXPORT zipOpenNewFileInZip2 ( zipFile file , const char * filename ,
 **Call shape [`zipOpenNewFileInZip2`](../archive.lm2#L11320):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
+archive.minizip\zipOpenNewFileInZip2(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw)
 ```
 
 <details>
@@ -1963,7 +1963,7 @@ extern int ZEXPORT zipOpenNewFileInZip2_64 ( zipFile file , const char * filenam
 **Call shape [`zipOpenNewFileInZip2_64`](../archive.lm2#L11288):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
+archive.minizip\zipOpenNewFileInZip2_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_zip64)
 ```
 
 **C implementation:** [zip.c:1554](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1554)
@@ -2010,7 +2010,7 @@ extern int ZEXPORT zipOpenNewFileInZip3 ( zipFile file , const char * filename ,
 **Call shape [`zipOpenNewFileInZip3`](../archive.lm2#L11219):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
+archive.minizip\zipOpenNewFileInZip3(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting)
 ```
 
 **C implementation:** [zip.c:1514](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1514)
@@ -2056,7 +2056,7 @@ extern int ZEXPORT zipOpenNewFileInZip3_64 ( zipFile file , const char * filenam
 **Call shape [`zipOpenNewFileInZip3_64`](../archive.lm2#L11459):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
+archive.minizip\zipOpenNewFileInZip3_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_zip64)
 ```
 
 **C implementation:** [zip.c:1528](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1528)
@@ -2105,7 +2105,7 @@ extern int ZEXPORT zipOpenNewFileInZip4 ( zipFile file , const char * filename ,
 **Call shape [`zipOpenNewFileInZip4`](../archive.lm2#L11258):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
+archive.minizip\zipOpenNewFileInZip4(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase)
 ```
 
 **C implementation:** [zip.c:1499](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1499)
@@ -2155,7 +2155,7 @@ extern int ZEXPORT zipOpenNewFileInZip4_64 ( zipFile file , const char * filenam
 **Call shape [`zipOpenNewFileInZip4_64`](../archive.lm2#L11392):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
+archive.minizip\zipOpenNewFileInZip4_64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_raw input_windowBits input_memLevel input_strategy input_password input_crcForCrypting input_versionMadeBy input_flagBase input_zip64)
 ```
 
 <details>
@@ -2203,7 +2203,7 @@ extern int ZEXPORT zipOpenNewFileInZip64 ( zipFile file , const char * filename 
 **Call shape [`zipOpenNewFileInZip64`](../archive.lm2#L11348):**
 
 ```lm2
-archive\minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
+archive.minizip\zipOpenNewFileInZip64(input_file input_filename input_zipfi input_extrafield_local input_size_extrafield_local input_extrafield_global input_size_extrafield_global input_comment input_method input_level input_zip64)
 ```
 
 **C implementation:** [zip.c:1566](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1566)
@@ -2237,7 +2237,7 @@ extern int ZEXPORT zipRemoveExtraInfoBlock ( char * pData , int * dataLen , shor
 **Call shape [`zipRemoveExtraInfoBlock`](../archive.lm2#L10818):**
 
 ```lm2
-archive\minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
+archive.minizip\zipRemoveExtraInfoBlock(input_pData input_dataLen input_sHeader)
 ```
 
 **C implementation:** [zip.c:2177](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-2177)
@@ -2271,7 +2271,7 @@ extern int ZEXPORT zipWriteInFileInZip ( zipFile file , const void * buf , unsig
 **Call shape [`zipWriteInFileInZip`](../archive.lm2#L11475):**
 
 ```lm2
-archive\minizip\zipWriteInFileInZip(input_file input_buf input_len)
+archive.minizip\zipWriteInFileInZip(input_file input_buf input_len)
 ```
 
 **C implementation:** [zip.c:1628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fzlib%2Fcontrib%2Fminizip%2Fzip.c&lang=en#line-1628)

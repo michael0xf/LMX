@@ -36,8 +36,8 @@ C99Help_base_stb:
     ---
     Fixture:
         entry :[]char "capi_6da1feb467611d74"
-        adapter :[]char "image\\stb_div_eucl"
-        call :[]char "image\\stb_div_eucl"
+        adapter :[]char "image.stb_div_eucl"
+        call :[]char "image.stb_div_eucl"
         state :[]char "Use fresh or explicitly reset native fixture state for independent checks. Native resources may outlive an LMX activation; their documented ownership remains in force."
         argument00:
             name :[]char "value_to_be_divided"
@@ -53,7 +53,7 @@ C99Help_base_stb:
             int: value_to_be_divided value_to_divide_by
             return: int
             run:
-                return: image\stb_div_eucl(value_to_be_divided value_to_divide_by)
+                return: image.stb_div_eucl(value_to_be_divided value_to_divide_by)
     ---
     Tests:
         file :[]char "base_stb.help.lm2"

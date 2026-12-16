@@ -6,7 +6,7 @@
 
 **Adapter** — метод LMX, который передаёт аргументы функции внешней библиотеки. Таблицы используют имена её параметров. [Имена полей LMX, вызов и результат adapter](../operators.ru.md#adapter-use).
 
-Группа: `image\svg`.
+Группа: `image.svg`.
 
 | Библиотека | Справка | Adapters | Что делает |
 | --- | --- | --- | --- |
@@ -26,14 +26,14 @@
 | `buffer`, `size` | Исходные байты SVG и их длина. |
 | `url` | Базовый адрес документа. |
 
-- [`image\svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906)
+- [`image.svg\svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906)
 
   Создайте новую structure svgtiny_diagram.
 
   **Форма вызова [`svgtiny_create`](../../docs/core_catalog/bindings/image.lm2#L76906):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_create()
+  image.svg\libsvgtiny\svgtiny_create()
   ```
 
   <a id="worked-capi_6cf4d2e35be6982c"></a>
@@ -42,7 +42,7 @@
   Сохраним адрес, возвращённый `svgtiny_create`, и проверим его перед обращением к данным.
 
   ```lm2
-  address :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\libsvgtiny\svgtiny_create()
+  address :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\libsvgtiny\svgtiny_create()
   hasAddress :int (address != 0)
   ```
 
@@ -58,14 +58,14 @@
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917)
+- [`image.svg\svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917)
 
   Освободите всю memory, используемую диаграммой.
 
   **Форма вызова [`svgtiny_free`](../../docs/core_catalog/bindings/image.lm2#L76917):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_free(input_svg)
+  image.svg\libsvgtiny\svgtiny_free(input_svg)
   ```
 
   **Реализация C:** [svgtiny.c:1356](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1356)
@@ -78,14 +78,14 @@
 
   [По теме: Как rasterization превращает линии и фигуры в pixels](../read.html?doc=html/reading/raster-vector.ru.md&lang=ru)
 
-- [`image\svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896)
+- [`image.svg\svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896)
 
   Разобрать блок memory на svgtiny_diagram.
 
   **Форма вызова [`svgtiny_parse`](../../docs/core_catalog/bindings/image.lm2#L76896):**
 
   ```lm2
-  image\svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
+  image.svg\libsvgtiny\svgtiny_parse(input_diagram input_buffer input_size input_url input_width input_height)
   ```
 
   **Реализация C:** [svgtiny.c:1313](../read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Flibsvgtiny%2Fsrc%2Fsvgtiny.c&lang=ru#line-1313)
@@ -112,13 +112,13 @@
       return: int
       run:
           svgSource :[]char "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='50'><rect x='1' y='2' width='10' height='20' fill='red'/></svg>\0"
-          diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram image\svg\svgtiny_create()
+          diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram image.svg\svgtiny_create()
           Standard\assert(diagram != 0)
-          Standard\assert(image\svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
+          Standard\assert(image.svg\svgtiny_parse(diagram, @svgSource[0], Standard\strlen(@svgSource[0]), "file:///rectangle.svg", 100, 50) = SvgtinyNative\svgtiny_OK())
           Standard\assert(diagram\width = 100 && diagram\height = 50 && diagram\shape_count = 1)
           Standard\assert(diagram\shape[0]\fill = SvgtinyNative\rgb(255, 0, 0))
           Standard\assert(diagram\shape[0]\path_length > 0 && diagram\shape[0]\path[0] = SvgtinyNative\svgtiny_PATH_MOVE())
-          image\svg\svgtiny_free(diagram)
+          image.svg\svgtiny_free(diagram)
           Standard\puts("SVG 100 x 50: one red rectangle path")
           return: 0
   ```
@@ -134,14 +134,14 @@
 
 ```lm2
 ReadRectangle:
-    diagram :@image\svg\libsvgtiny\struct_svgtiny_diagram
+    diagram :@image.svg\libsvgtiny\struct_svgtiny_diagram
     const: svg :@char
     const: url :@char
-    return: image\svg\libsvgtiny\svgtiny_code
+    return: image.svg\libsvgtiny\svgtiny_code
     run:
         length :size_t 108
         int: width := 16, height := 8
-        return: image\svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
+        return: image.svg\libsvgtiny\svgtiny_parse(diagram svg length url width height)
 ```
 
 При коде 0 рисунок размером 16 × 8 содержит один прямоугольник 4 × 2. После работы освободите рисунок через `svgtiny_free`.

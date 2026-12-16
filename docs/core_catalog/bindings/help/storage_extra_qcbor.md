@@ -9,12 +9,12 @@ Read hexadecimal CBOR bytes `D9 03 E8 01` with `QCBORDecode_GetNext`. The last b
 
 ```lm2
 FirstTag:
-    context :@document\binary\qcbor\QCBORDecodeContext
-    const: item :@document\binary\qcbor\QCBORItem
+    context :@document.binary\qcbor\QCBORDecodeContext
+    const: item :@document.binary\qcbor\QCBORItem
     return: uint64_t
     run:
         index :uint32_t 0
-        return: document\binary\qcbor\QCBORDecode_GetNthTag(context item index)
+        return: document.binary\qcbor\QCBORDecode_GetNthTag(context item index)
 ```
 
 The tag number is 1000. An application can use the tag to decide how to interpret the number.
@@ -66,7 +66,7 @@ map).
 **Call shape [`QCBORDecode_EndCheck`](../document.lm2#L13902):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
+document.binary\qcbor\QCBORDecode_EndCheck(input_pCtx)
 ```
 
 <details>
@@ -104,7 +104,7 @@ static void QCBORDecode_EnterArray ( QCBORDecodeContext * pCtx , QCBORItem * pIt
 **Call shape [`QCBORDecode_EnterArray`](../document.lm2#L10370):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
+document.binary\qcbor\QCBORDecode_EnterArray(input_pCtx input_pItem)
 ```
 
 <details>
@@ -180,7 +180,7 @@ void QCBORDecode_EnterArrayFromMapN ( QCBORDecodeContext * pMe , int64_t uLabel 
 **Call shape [`QCBORDecode_EnterArrayFromMapN`](../document.lm2#L9779):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
+document.binary\qcbor\QCBORDecode_EnterArrayFromMapN(input_pMe input_uLabel)
 ```
 
 **C implementation:** [qcbor_decode.c:4116](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4116)
@@ -211,7 +211,7 @@ void QCBORDecode_EnterArrayFromMapSZ ( QCBORDecodeContext * pMe , const char * s
 **Call shape [`QCBORDecode_EnterArrayFromMapSZ`](../document.lm2#L9235):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
+document.binary\qcbor\QCBORDecode_EnterArrayFromMapSZ(input_pMe input_szLabel)
 ```
 
 **C implementation:** [qcbor_decode.c:4131](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4131)
@@ -243,7 +243,7 @@ void QCBORDecode_EnterBstrWrapped ( QCBORDecodeContext * pCtx , uint8_t uTagRequ
 **Call shape [`QCBORDecode_EnterBstrWrapped`](../document.lm2#L10927):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
+document.binary\qcbor\QCBORDecode_EnterBstrWrapped(input_pCtx input_uTagRequirement input_pBstr)
 ```
 
 **C implementation:** [qcbor_decode.c:4451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4451)
@@ -274,7 +274,7 @@ void QCBORDecode_EnterBstrWrappedFromMapN ( QCBORDecodeContext * pCtx , int64_t 
 **Call shape [`QCBORDecode_EnterBstrWrappedFromMapN`](../document.lm2#L10136):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
+document.binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapN(input_pCtx input_nLabel input_uTagRequirement input_pBstr)
 ```
 
 **C implementation:** [qcbor_decode.c:4467](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4467)
@@ -305,7 +305,7 @@ void QCBORDecode_EnterBstrWrappedFromMapSZ ( QCBORDecodeContext * pCtx , const c
 **Call shape [`QCBORDecode_EnterBstrWrappedFromMapSZ`](../document.lm2#L9585):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
+document.binary\qcbor\QCBORDecode_EnterBstrWrappedFromMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pBstr)
 ```
 
 **C implementation:** [qcbor_decode.c:4483](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4483)
@@ -336,7 +336,7 @@ static void QCBORDecode_EnterMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem
 **Call shape [`QCBORDecode_EnterMap`](../document.lm2#L10396):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
+document.binary\qcbor\QCBORDecode_EnterMap(input_pCtx input_pItem)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2251](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2251) · [LMX adapter: document.lm2:10359](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10359)
@@ -367,7 +367,7 @@ void QCBORDecode_EnterMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLabel )
 **Call shape [`QCBORDecode_EnterMapFromMapN`](../document.lm2#L9756):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBORDecode_EnterMapFromMapN(input_pCtx input_nLabel)
 ```
 
 **C implementation:** [qcbor_decode.c:4079](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4079)
@@ -398,7 +398,7 @@ void QCBORDecode_EnterMapFromMapSZ ( QCBORDecodeContext * pCtx , const char * sz
 **Call shape [`QCBORDecode_EnterMapFromMapSZ`](../document.lm2#L9212):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBORDecode_EnterMapFromMapSZ(input_pCtx input_szLabel)
 ```
 
 **C implementation:** [qcbor_decode.c:4096](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4096)
@@ -428,7 +428,7 @@ static void QCBORDecode_ExitArray ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_ExitArray`](../document.lm2#L13975):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
+document.binary\qcbor\QCBORDecode_ExitArray(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2262](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2262) · [LMX adapter: document.lm2:13966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13966)
@@ -458,7 +458,7 @@ void QCBORDecode_ExitBstrWrapped ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_ExitBstrWrapped`](../document.lm2#L13983):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
+document.binary\qcbor\QCBORDecode_ExitBstrWrapped(input_pCtx)
 ```
 
 <details>
@@ -495,7 +495,7 @@ static void QCBORDecode_ExitMap ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_ExitMap`](../document.lm2#L13993):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
+document.binary\qcbor\QCBORDecode_ExitMap(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2268](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2268) · [LMX adapter: document.lm2:13966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13966)
@@ -537,7 +537,7 @@ performs final checks at the end of the decode, and may also return
 **Call shape [`QCBORDecode_Finish`](../document.lm2#L13913):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Finish(input_pCtx)
+document.binary\qcbor\QCBORDecode_Finish(input_pCtx)
 ```
 
 <details>
@@ -601,7 +601,7 @@ error state to `QCBOR_SUCCESS`.
 **Call shape [`QCBORDecode_GetAndResetError`](../document.lm2#L13921):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
+document.binary\qcbor\QCBORDecode_GetAndResetError(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1662](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1662) · [LMX adapter: document.lm2:13893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13893)
@@ -633,7 +633,7 @@ static void QCBORDecode_GetArray ( QCBORDecodeContext * pCtx , QCBORItem * pItem
 **Call shape [`QCBORDecode_GetArray`](../document.lm2#L10453):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetArray(input_pCtx input_pItem input_pEncodedCBOR)
 ```
 
 <details>
@@ -699,7 +699,7 @@ static void QCBORDecode_GetArrayFromMapN ( QCBORDecodeContext * pCtx , int64_t n
 **Call shape [`QCBORDecode_GetArrayFromMapN`](../document.lm2#L9811):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetArrayFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2300](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2300) · [LMX adapter: document.lm2:9801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9801)
@@ -730,7 +730,7 @@ static void QCBORDecode_GetArrayFromMapSZ ( QCBORDecodeContext * pCtx , const ch
 **Call shape [`QCBORDecode_GetArrayFromMapSZ`](../document.lm2#L9267):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetArrayFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2316](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2316) · [LMX adapter: document.lm2:9257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9257)
@@ -762,7 +762,7 @@ static void QCBORDecode_GetB64 ( QCBORDecodeContext * pCtx , uint8_t uTagRequire
 **Call shape [`QCBORDecode_GetB64`](../document.lm2#L10884):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64(input_pCtx input_uTagRequirement input_pB64Text)
 ```
 
 <details>
@@ -800,7 +800,7 @@ static void QCBORDecode_GetB64InMapN ( QCBORDecodeContext * pCtx , int64_t nLabe
 **Call shape [`QCBORDecode_GetB64InMapN`](../document.lm2#L10114):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64InMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2832](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2832) · [LMX adapter: document.lm2:10104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10104)
@@ -831,7 +831,7 @@ static void QCBORDecode_GetB64InMapSZ ( QCBORDecodeContext * pCtx , const char *
 **Call shape [`QCBORDecode_GetB64InMapSZ`](../document.lm2#L9563):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64InMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2848](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2848) · [LMX adapter: document.lm2:9553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9553)
@@ -863,7 +863,7 @@ static void QCBORDecode_GetB64URL ( QCBORDecodeContext * pCtx , uint8_t uTagRequ
 **Call shape [`QCBORDecode_GetB64URL`](../document.lm2#L10896):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64URL(input_pCtx input_uTagRequirement input_pB64Text)
 ```
 
 <details>
@@ -901,7 +901,7 @@ static void QCBORDecode_GetB64URLInMapN ( QCBORDecodeContext * pCtx , int64_t nL
 **Call shape [`QCBORDecode_GetB64URLInMapN`](../document.lm2#L10122):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64URLInMapN(input_pCtx input_nLabel input_uTagRequirement input_pB64Text)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2879](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2879) · [LMX adapter: document.lm2:10104](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10104)
@@ -932,7 +932,7 @@ static void QCBORDecode_GetB64URLInMapSZ ( QCBORDecodeContext * pCtx , const cha
 **Call shape [`QCBORDecode_GetB64URLInMapSZ`](../document.lm2#L9571):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
+document.binary\qcbor\QCBORDecode_GetB64URLInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pB64Text)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2895](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2895) · [LMX adapter: document.lm2:9553](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9553)
@@ -965,7 +965,7 @@ void QCBORDecode_GetBigFloat ( QCBORDecodeContext * pCtx , uint8_t uTagRequireme
 **Call shape [`QCBORDecode_GetBigFloat`](../document.lm2#L11101):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloat(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7191](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7191)
@@ -1000,7 +1000,7 @@ void QCBORDecode_GetBigFloatBig ( QCBORDecodeContext * pCtx , uint8_t uTagRequir
 **Call shape [`QCBORDecode_GetBigFloatBig`](../document.lm2#L10812):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloatBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
 
 <details>
@@ -1041,7 +1041,7 @@ void QCBORDecode_GetBigFloatBigInMapN ( QCBORDecodeContext * pCtx , int64_t nLab
 **Call shape [`QCBORDecode_GetBigFloatBigInMapN`](../document.lm2#L10063):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloatBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7309)
@@ -1075,7 +1075,7 @@ void QCBORDecode_GetBigFloatBigInMapSZ ( QCBORDecodeContext * pCtx , const char 
 **Call shape [`QCBORDecode_GetBigFloatBigInMapSZ`](../document.lm2#L9520):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloatBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7342](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7342)
@@ -1107,7 +1107,7 @@ void QCBORDecode_GetBigFloatInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel 
 **Call shape [`QCBORDecode_GetBigFloatInMapN`](../document.lm2#L10280):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloatInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7219)
@@ -1139,7 +1139,7 @@ void QCBORDecode_GetBigFloatInMapSZ ( QCBORDecodeContext * pCtx , const char * s
 **Call shape [`QCBORDecode_GetBigFloatInMapSZ`](../document.lm2#L9729):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetBigFloatInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7248)
@@ -1172,7 +1172,7 @@ void QCBORDecode_GetBignum ( QCBORDecodeContext * pCtx , uint8_t uTagRequirement
 **Call shape [`QCBORDecode_GetBignum`](../document.lm2#L11038):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
+document.binary\qcbor\QCBORDecode_GetBignum(input_pCtx input_uTagRequirement input_pValue input_pbIsNegative)
 ```
 
 <details>
@@ -1249,7 +1249,7 @@ void QCBORDecode_GetBignumInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , 
 **Call shape [`QCBORDecode_GetBignumInMapN`](../document.lm2#L10233):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
+document.binary\qcbor\QCBORDecode_GetBignumInMapN(input_pCtx input_nLabel input_uTagRequirement input_pValue input_pbIsNegative)
 ```
 
 **C implementation:** [qcbor_decode.c:4979](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4979)
@@ -1281,7 +1281,7 @@ void QCBORDecode_GetBignumInMapSZ ( QCBORDecodeContext * pCtx , const char * szL
 **Call shape [`QCBORDecode_GetBignumInMapSZ`](../document.lm2#L9682):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
+document.binary\qcbor\QCBORDecode_GetBignumInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pValue input_pbIsNegative)
 ```
 
 **C implementation:** [qcbor_decode.c:5002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5002)
@@ -1313,7 +1313,7 @@ static void QCBORDecode_GetBinaryUUID ( QCBORDecodeContext * pCtx , uint8_t uTag
 **Call shape [`QCBORDecode_GetBinaryUUID`](../document.lm2#L11002):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
+document.binary\qcbor\QCBORDecode_GetBinaryUUID(input_pCtx input_uTagRequirement input_pUUID)
 ```
 
 <details>
@@ -1351,7 +1351,7 @@ static void QCBORDecode_GetBinaryUUIDInMapN ( QCBORDecodeContext * pCtx , int64_
 **Call shape [`QCBORDecode_GetBinaryUUIDInMapN`](../document.lm2#L10200):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
+document.binary\qcbor\QCBORDecode_GetBinaryUUIDInMapN(input_pCtx input_nLabel input_uTagRequirement input_pUUID)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:3036](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3036) · [LMX adapter: document.lm2:10190](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10190)
@@ -1382,7 +1382,7 @@ static void QCBORDecode_GetBinaryUUIDInMapSZ ( QCBORDecodeContext * pCtx , const
 **Call shape [`QCBORDecode_GetBinaryUUIDInMapSZ`](../document.lm2#L9649):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
+document.binary\qcbor\QCBORDecode_GetBinaryUUIDInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pUUID)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:3052](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3052) · [LMX adapter: document.lm2:9639](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9639)
@@ -1413,7 +1413,7 @@ void QCBORDecode_GetBool ( QCBORDecodeContext * pCtx , bool * pbBool )
 **Call shape [`QCBORDecode_GetBool`](../document.lm2#L10600):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
+document.binary\qcbor\QCBORDecode_GetBool(input_pCtx input_pbBool)
 ```
 
 <details>
@@ -1450,7 +1450,7 @@ void QCBORDecode_GetBoolInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , bo
 **Call shape [`QCBORDecode_GetBoolInMapN`](../document.lm2#L9884):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
+document.binary\qcbor\QCBORDecode_GetBoolInMapN(input_pCtx input_nLabel input_pbBool)
 ```
 
 **C implementation:** [qcbor_decode.c:4579](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4579)
@@ -1482,7 +1482,7 @@ void QCBORDecode_GetBoolInMapSZ ( QCBORDecodeContext * pCtx , const char * szLab
 **Call shape [`QCBORDecode_GetBoolInMapSZ`](../document.lm2#L9341):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
+document.binary\qcbor\QCBORDecode_GetBoolInMapSZ(input_pCtx input_szLabel input_pbBool)
 ```
 
 **C implementation:** [qcbor_decode.c:4593](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4593)
@@ -1513,7 +1513,7 @@ static void QCBORDecode_GetByteString ( QCBORDecodeContext * pCtx , UsefulBufC *
 **Call shape [`QCBORDecode_GetByteString`](../document.lm2#L10492):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
+document.binary\qcbor\QCBORDecode_GetByteString(input_pCtx input_pBytes)
 ```
 
 <details>
@@ -1550,7 +1550,7 @@ static void QCBORDecode_GetByteStringInMapN ( QCBORDecodeContext * pCtx , int64_
 **Call shape [`QCBORDecode_GetByteStringInMapN`](../document.lm2#L9832):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
+document.binary\qcbor\QCBORDecode_GetByteStringInMapN(input_pCtx input_nLabel input_pBytes)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2541](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2541) · [LMX adapter: document.lm2:9824](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9824)
@@ -1580,7 +1580,7 @@ static void QCBORDecode_GetByteStringInMapSZ ( QCBORDecodeContext * pCtx , const
 **Call shape [`QCBORDecode_GetByteStringInMapSZ`](../document.lm2#L9288):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
+document.binary\qcbor\QCBORDecode_GetByteStringInMapSZ(input_pCtx input_szLabel input_pBytes)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2555) · [LMX adapter: document.lm2:9280](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9280)
@@ -1612,7 +1612,7 @@ static void QCBORDecode_GetDateString ( QCBORDecodeContext * pCtx , uint8_t uTag
 **Call shape [`QCBORDecode_GetDateString`](../document.lm2#L10943):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDateString(input_pCtx input_uTagRequirement input_pDateString)
 ```
 
 <details>
@@ -1650,7 +1650,7 @@ static void QCBORDecode_GetDateStringInMapN ( QCBORDecodeContext * pCtx , int64_
 **Call shape [`QCBORDecode_GetDateStringInMapN`](../document.lm2#L10150):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDateStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2688](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2688) · [LMX adapter: document.lm2:10140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10140)
@@ -1681,7 +1681,7 @@ static void QCBORDecode_GetDateStringInMapSZ ( QCBORDecodeContext * pCtx , const
 **Call shape [`QCBORDecode_GetDateStringInMapSZ`](../document.lm2#L9599):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDateStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2704](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2704) · [LMX adapter: document.lm2:9589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9589)
@@ -1713,7 +1713,7 @@ static void QCBORDecode_GetDaysString ( QCBORDecodeContext * pCtx , uint8_t uTag
 **Call shape [`QCBORDecode_GetDaysString`](../document.lm2#L10954):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDaysString(input_pCtx input_uTagRequirement input_pDateString)
 ```
 
 <details>
@@ -1751,7 +1751,7 @@ static void QCBORDecode_GetDaysStringInMapN ( QCBORDecodeContext * pCtx , int64_
 **Call shape [`QCBORDecode_GetDaysStringInMapN`](../document.lm2#L10158):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDaysStringInMapN(input_pCtx input_nLabel input_uTagRequirement input_pDateString)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2735](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2735) · [LMX adapter: document.lm2:10140](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10140)
@@ -1782,7 +1782,7 @@ static void QCBORDecode_GetDaysStringInMapSZ ( QCBORDecodeContext * pCtx , const
 **Call shape [`QCBORDecode_GetDaysStringInMapSZ`](../document.lm2#L9607):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
+document.binary\qcbor\QCBORDecode_GetDaysStringInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pDateString)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2751](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2751) · [LMX adapter: document.lm2:9589](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9589)
@@ -1815,7 +1815,7 @@ void QCBORDecode_GetDecimalFraction ( QCBORDecodeContext * pCtx , uint8_t uTagRe
 **Call shape [`QCBORDecode_GetDecimalFraction`](../document.lm2#L11117):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFraction(input_pCtx input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 <details>
@@ -1875,7 +1875,7 @@ void QCBORDecode_GetDecimalFractionBig ( QCBORDecodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBORDecode_GetDecimalFractionBig`](../document.lm2#L10836):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFractionBig(input_pCtx input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7092)
@@ -1909,7 +1909,7 @@ void QCBORDecode_GetDecimalFractionBigInMapN ( QCBORDecodeContext * pCtx , int64
 **Call shape [`QCBORDecode_GetDecimalFractionBigInMapN`](../document.lm2#L10083):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapN(input_pCtx input_nLabel input_uTagRequirement input_MantissaBuffer input_pbMantissaIsNegative input_pbIsNegative input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7124](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7124)
@@ -1943,7 +1943,7 @@ void QCBORDecode_GetDecimalFractionBigInMapSZ ( QCBORDecodeContext * pCtx , cons
 **Call shape [`QCBORDecode_GetDecimalFractionBigInMapSZ`](../document.lm2#L9532):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFractionBigInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MantissaBuffer input_pMantissa input_pbMantissaIsNegative input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7158](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7158)
@@ -1975,7 +1975,7 @@ void QCBORDecode_GetDecimalFractionInMapN ( QCBORDecodeContext * pCtx , int64_t 
 **Call shape [`QCBORDecode_GetDecimalFractionInMapN`](../document.lm2#L10289):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFractionInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7034](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7034)
@@ -2007,7 +2007,7 @@ void QCBORDecode_GetDecimalFractionInMapSZ ( QCBORDecodeContext * pMe , const ch
 **Call shape [`QCBORDecode_GetDecimalFractionInMapSZ`](../document.lm2#L9744):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
+document.binary\qcbor\QCBORDecode_GetDecimalFractionInMapSZ(input_pMe input_szLabel input_uTagRequirement input_pnMantissa input_pnExponent)
 ```
 
 **C implementation:** [qcbor_decode.c:7063](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-7063)
@@ -2038,7 +2038,7 @@ static void QCBORDecode_GetDouble ( QCBORDecodeContext * pCtx , double * pValue 
 **Call shape [`QCBORDecode_GetDouble`](../document.lm2#L10572):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
+document.binary\qcbor\QCBORDecode_GetDouble(input_pCtx input_pValue)
 ```
 
 <details>
@@ -2088,7 +2088,7 @@ static void QCBORDecode_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t 
 **Call shape [`QCBORDecode_GetDoubleConvert`](../document.lm2#L10664):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvert(input_pCtx input_uConvertTypes input_pdValue)
 ```
 
 <details>
@@ -2147,7 +2147,7 @@ void QCBORDecode_GetDoubleConvertAll ( QCBORDecodeContext * pCtx , uint32_t uCon
 **Call shape [`QCBORDecode_GetDoubleConvertAll`](../document.lm2#L10674):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvertAll(input_pCtx input_uConvertTypes input_pdValue)
 ```
 
 <details>
@@ -2196,7 +2196,7 @@ void QCBORDecode_GetDoubleConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t
 **Call shape [`QCBORDecode_GetDoubleConvertAllInMapN`](../document.lm2#L9927):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
 ```
 
 **C implementation:** [qcbor_decode.c:6635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6635)
@@ -2227,7 +2227,7 @@ void QCBORDecode_GetDoubleConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const 
 **Call shape [`QCBORDecode_GetDoubleConvertAllInMapSZ`](../document.lm2#L9384):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
 ```
 
 **C implementation:** [qcbor_decode.c:6668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6668)
@@ -2258,7 +2258,7 @@ static void QCBORDecode_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , int
 **Call shape [`QCBORDecode_GetDoubleConvertInMapN`](../document.lm2#L9935):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2466) · [LMX adapter: document.lm2:9917](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9917)
@@ -2289,7 +2289,7 @@ static void QCBORDecode_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , co
 **Call shape [`QCBORDecode_GetDoubleConvertInMapSZ`](../document.lm2#L9392):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2480](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2480) · [LMX adapter: document.lm2:9374](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9374)
@@ -2319,7 +2319,7 @@ static void QCBORDecode_GetDoubleInMapN ( QCBORDecodeContext * pCtx , int64_t nL
 **Call shape [`QCBORDecode_GetDoubleInMapN`](../document.lm2#L9857):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleInMapN(input_pCtx input_nLabel input_pdValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2500](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2500) · [LMX adapter: document.lm2:9849](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9849)
@@ -2349,7 +2349,7 @@ static void QCBORDecode_GetDoubleInMapSZ ( QCBORDecodeContext * pCtx , const cha
 **Call shape [`QCBORDecode_GetDoubleInMapSZ`](../document.lm2#L9313):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
+document.binary\qcbor\QCBORDecode_GetDoubleInMapSZ(input_pCtx input_szLabel input_pdValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2511](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2511) · [LMX adapter: document.lm2:9305](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9305)
@@ -2381,7 +2381,7 @@ void QCBORDecode_GetEpochDate ( QCBORDecodeContext * pCtx , uint8_t uTagRequirem
 **Call shape [`QCBORDecode_GetEpochDate`](../document.lm2#L11079):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
+document.binary\qcbor\QCBORDecode_GetEpochDate(input_pCtx input_uTagRequirement input_pnTime)
 ```
 
 <details>
@@ -2435,7 +2435,7 @@ void QCBORDecode_GetEpochDateInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel
 **Call shape [`QCBORDecode_GetEpochDateInMapN`](../document.lm2#L10264):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
+document.binary\qcbor\QCBORDecode_GetEpochDateInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnTime)
 ```
 
 **C implementation:** [qcbor_decode.c:4761](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4761)
@@ -2468,7 +2468,7 @@ void QCBORDecode_GetEpochDateInMapSZ ( QCBORDecodeContext * pCtx , const char * 
 **Call shape [`QCBORDecode_GetEpochDateInMapSZ`](../document.lm2#L9713):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
+document.binary\qcbor\QCBORDecode_GetEpochDateInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnTime)
 ```
 
 **C implementation:** [qcbor_decode.c:4776](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4776)
@@ -2500,7 +2500,7 @@ void QCBORDecode_GetEpochDays ( QCBORDecodeContext * pCtx , uint8_t uTagRequirem
 **Call shape [`QCBORDecode_GetEpochDays`](../document.lm2#L11056):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
+document.binary\qcbor\QCBORDecode_GetEpochDays(input_pCtx input_uTagRequirement input_pnDays)
 ```
 
 <details>
@@ -2542,7 +2542,7 @@ void QCBORDecode_GetEpochDaysInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel
 **Call shape [`QCBORDecode_GetEpochDaysInMapN`](../document.lm2#L10249):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
+document.binary\qcbor\QCBORDecode_GetEpochDaysInMapN(input_pCtx input_nLabel input_uTagRequirement input_pnDays)
 ```
 
 **C implementation:** [qcbor_decode.c:4857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4857)
@@ -2575,7 +2575,7 @@ void QCBORDecode_GetEpochDaysInMapSZ ( QCBORDecodeContext * pCtx , const char * 
 **Call shape [`QCBORDecode_GetEpochDaysInMapSZ`](../document.lm2#L9698):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
+document.binary\qcbor\QCBORDecode_GetEpochDaysInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pnDays)
 ```
 
 **C implementation:** [qcbor_decode.c:4872](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4872)
@@ -2628,7 +2628,7 @@ are fetched.
 **Call shape [`QCBORDecode_GetError`](../document.lm2#L13936):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetError(input_pCtx)
+document.binary\qcbor\QCBORDecode_GetError(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1656](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1656) · [LMX adapter: document.lm2:13893](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13893)
@@ -2659,7 +2659,7 @@ static void QCBORDecode_GetInt64 ( QCBORDecodeContext * pCtx , int64_t * pnValue
 **Call shape [`QCBORDecode_GetInt64`](../document.lm2#L10586):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64(input_pCtx input_pnValue)
 ```
 
 <details>
@@ -2706,7 +2706,7 @@ static void QCBORDecode_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t u
 **Call shape [`QCBORDecode_GetInt64Convert`](../document.lm2#L10704):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue)
 ```
 
 <details>
@@ -2773,7 +2773,7 @@ void QCBORDecode_GetInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uConv
 **Call shape [`QCBORDecode_GetInt64ConvertAll`](../document.lm2#L10715):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64ConvertAll(input_pCtx input_uConvertTypes input_pnValue)
 ```
 
 <details>
@@ -2835,7 +2835,7 @@ void QCBORDecode_GetInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t 
 **Call shape [`QCBORDecode_GetInt64ConvertAllInMapN`](../document.lm2#L9969):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
 ```
 
 **C implementation:** [qcbor_decode.c:5828](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5828)
@@ -2866,7 +2866,7 @@ void QCBORDecode_GetInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const c
 **Call shape [`QCBORDecode_GetInt64ConvertAllInMapSZ`](../document.lm2#L9426):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
 ```
 
 **C implementation:** [qcbor_decode.c:5861](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5861)
@@ -2897,7 +2897,7 @@ static void QCBORDecode_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int6
 **Call shape [`QCBORDecode_GetInt64ConvertInMapN`](../document.lm2#L9978):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2396](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2396) · [LMX adapter: document.lm2:9958](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9958)
@@ -2928,7 +2928,7 @@ static void QCBORDecode_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , con
 **Call shape [`QCBORDecode_GetInt64ConvertInMapSZ`](../document.lm2#L9435):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2410](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2410) · [LMX adapter: document.lm2:9415](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9415)
@@ -2958,7 +2958,7 @@ static void QCBORDecode_GetInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nLa
 **Call shape [`QCBORDecode_GetInt64InMapN`](../document.lm2#L9871):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64InMapN(input_pCtx input_nLabel input_pnValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2430](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2430) · [LMX adapter: document.lm2:9862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9862)
@@ -2988,7 +2988,7 @@ static void QCBORDecode_GetInt64InMapSZ ( QCBORDecodeContext * pCtx , const char
 **Call shape [`QCBORDecode_GetInt64InMapSZ`](../document.lm2#L9327):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
+document.binary\qcbor\QCBORDecode_GetInt64InMapSZ(input_pCtx input_szLabel input_pnValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2441](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2441) · [LMX adapter: document.lm2:9318](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9318)
@@ -3021,7 +3021,7 @@ void QCBORDecode_GetItemInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , ui
 **Call shape [`QCBORDecode_GetItemInMapN`](../document.lm2#L10099):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
+document.binary\qcbor\QCBORDecode_GetItemInMapN(input_pCtx input_nLabel input_uQcborType input_pItem)
 ```
 
 <details>
@@ -3086,7 +3086,7 @@ void QCBORDecode_GetItemInMapSZ ( QCBORDecodeContext * pCtx , const char * szLab
 **Call shape [`QCBORDecode_GetItemInMapSZ`](../document.lm2#L9548):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
+document.binary\qcbor\QCBORDecode_GetItemInMapSZ(input_pCtx input_szLabel input_uQcborType input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:3574](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3574)
@@ -3117,7 +3117,7 @@ void QCBORDecode_GetItemsInMap ( QCBORDecodeContext * pCtx , QCBORItem * pItemLi
 **Call shape [`QCBORDecode_GetItemsInMap`](../document.lm2#L10355):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
+document.binary\qcbor\QCBORDecode_GetItemsInMap(input_pCtx input_pItemList)
 ```
 
 <details>
@@ -3208,7 +3208,7 @@ void QCBORDecode_GetItemsInMapWithCallback ( QCBORDecodeContext * pCtx , QCBORIt
 **Call shape [`QCBORDecode_GetItemsInMapWithCallback`](../document.lm2#L10478):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
+document.binary\qcbor\QCBORDecode_GetItemsInMapWithCallback(input_pCtx input_pItemList input_pCallbackCtx input_pfCB)
 ```
 
 <details>
@@ -3264,7 +3264,7 @@ static void QCBORDecode_GetMIMEMessage ( QCBORDecodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBORDecode_GetMIMEMessage`](../document.lm2#L11022):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
+document.binary\qcbor\QCBORDecode_GetMIMEMessage(input_pCtx input_uTagRequirement input_pMessage input_pbIsTag257)
 ```
 
 <details>
@@ -3313,7 +3313,7 @@ static void QCBORDecode_GetMIMEMessageInMapN ( QCBORDecodeContext * pCtx , int64
 **Call shape [`QCBORDecode_GetMIMEMessageInMapN`](../document.lm2#L10217):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
+document.binary\qcbor\QCBORDecode_GetMIMEMessageInMapN(input_pCtx input_nLabel input_uTagRequirement input_pMessage input_pbIsTag257)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2984) · [LMX adapter: document.lm2:10205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10205)
@@ -3345,7 +3345,7 @@ static void QCBORDecode_GetMIMEMessageInMapSZ ( QCBORDecodeContext * pCtx , cons
 **Call shape [`QCBORDecode_GetMIMEMessageInMapSZ`](../document.lm2#L9666):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
+document.binary\qcbor\QCBORDecode_GetMIMEMessageInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pMessage input_pbIsTag257)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:3002](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-3002) · [LMX adapter: document.lm2:9654](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9654)
@@ -3377,7 +3377,7 @@ static void QCBORDecode_GetMap ( QCBORDecodeContext * pCtx , QCBORItem * pItem ,
 **Call shape [`QCBORDecode_GetMap`](../document.lm2#L10462):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetMap(input_pCtx input_pItem input_pEncodedCBOR)
 ```
 
 <details>
@@ -3444,7 +3444,7 @@ static void QCBORDecode_GetMapFromMapN ( QCBORDecodeContext * pCtx , int64_t nLa
 **Call shape [`QCBORDecode_GetMapFromMapN`](../document.lm2#L9819):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetMapFromMapN(input_pCtx input_nLabel input_pItem input_pEncodedCBOR)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2347](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2347) · [LMX adapter: document.lm2:9801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9801)
@@ -3475,7 +3475,7 @@ static void QCBORDecode_GetMapFromMapSZ ( QCBORDecodeContext * pCtx , const char
 **Call shape [`QCBORDecode_GetMapFromMapSZ`](../document.lm2#L9275):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_GetMapFromMapSZ(input_pCtx input_szLabel input_pItem input_pEncodedCBOR)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2363](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2363) · [LMX adapter: document.lm2:9257](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9257)
@@ -3512,7 +3512,7 @@ even if the decoder is in the error state.
 **Call shape [`QCBORDecode_GetNext`](../document.lm2#L10305):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
+document.binary\qcbor\QCBORDecode_GetNext(input_pCtx input_pDecodedItem)
 ```
 
 <details>
@@ -3576,7 +3576,7 @@ hold all the tags for the item.
 **Call shape [`QCBORDecode_GetNextWithTags`](../document.lm2#L10437):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
+document.binary\qcbor\QCBORDecode_GetNextWithTags(input_pCtx input_pDecodedItem input_pTagList)
 ```
 
 <details>
@@ -3628,7 +3628,7 @@ Deep tag nesting is rare so this implementation imposes a limit of
 **Call shape [`QCBORDecode_GetNthTag`](../document.lm2#L10524):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
+document.binary\qcbor\QCBORDecode_GetNthTag(input_pCtx input_pItem input_uIndex)
 ```
 
 <details>
@@ -3692,7 +3692,7 @@ QCBORDecode_VGetNextConsume() but these all return a
 **Call shape [`QCBORDecode_GetNthTagOfLast`](../document.lm2#L13871):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
+document.binary\qcbor\QCBORDecode_GetNthTagOfLast(input_pCtx input_uIndex)
 ```
 
 <details>
@@ -3733,7 +3733,7 @@ static void QCBORDecode_GetNull ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_GetNull`](../document.lm2#L14000):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNull(input_pCtx)
+document.binary\qcbor\QCBORDecode_GetNull(input_pCtx)
 ```
 
 <details>
@@ -3771,7 +3771,7 @@ static void QCBORDecode_GetNullInMapN ( QCBORDecodeContext * pCtx , int64_t nLab
 **Call shape [`QCBORDecode_GetNullInMapN`](../document.lm2#L9762):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBORDecode_GetNullInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2628](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2628) · [LMX adapter: document.lm2:9749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9749)
@@ -3800,7 +3800,7 @@ static void QCBORDecode_GetNullInMapSZ ( QCBORDecodeContext * pCtx , const char 
 **Call shape [`QCBORDecode_GetNullInMapSZ`](../document.lm2#L9218):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBORDecode_GetNullInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2636](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2636) · [LMX adapter: document.lm2:9205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9205)
@@ -3832,7 +3832,7 @@ static void QCBORDecode_GetRegex ( QCBORDecodeContext * pCtx , uint8_t uTagRequi
 **Call shape [`QCBORDecode_GetRegex`](../document.lm2#L10970):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
+document.binary\qcbor\QCBORDecode_GetRegex(input_pCtx input_uTagRequirement input_pRegex)
 ```
 
 <details>
@@ -3870,7 +3870,7 @@ static void QCBORDecode_GetRegexInMapN ( QCBORDecodeContext * pCtx , int64_t nLa
 **Call shape [`QCBORDecode_GetRegexInMapN`](../document.lm2#L10172):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
+document.binary\qcbor\QCBORDecode_GetRegexInMapN(input_pCtx input_nLabel input_uTagRequirement input_pRegex)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2927](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2927) · [LMX adapter: document.lm2:10162](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10162)
@@ -3901,7 +3901,7 @@ static void QCBORDecode_GetRegexInMapSZ ( QCBORDecodeContext * pCtx , const char
 **Call shape [`QCBORDecode_GetRegexInMapSZ`](../document.lm2#L9621):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
+document.binary\qcbor\QCBORDecode_GetRegexInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pRegex)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2943](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2943) · [LMX adapter: document.lm2:9611](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9611)
@@ -3932,7 +3932,7 @@ void QCBORDecode_GetSimple ( QCBORDecodeContext * pCtx , uint8_t * puSimpleValue
 **Call shape [`QCBORDecode_GetSimple`](../document.lm2#L10649):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
+document.binary\qcbor\QCBORDecode_GetSimple(input_pCtx input_puSimpleValue)
 ```
 
 <details>
@@ -3971,7 +3971,7 @@ void QCBORDecode_GetSimpleInMapN ( QCBORDecodeContext * pCtx , int64_t nLabel , 
 **Call shape [`QCBORDecode_GetSimpleInMapN`](../document.lm2#L9912):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
+document.binary\qcbor\QCBORDecode_GetSimpleInMapN(input_pCtx input_nLabel input_puSimpleValue)
 ```
 
 **C implementation:** [qcbor_decode.c:4668](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4668)
@@ -4003,7 +4003,7 @@ void QCBORDecode_GetSimpleInMapSZ ( QCBORDecodeContext * pCtx , const char * szL
 **Call shape [`QCBORDecode_GetSimpleInMapSZ`](../document.lm2#L9369):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
+document.binary\qcbor\QCBORDecode_GetSimpleInMapSZ(input_pCtx input_szLabel input_puSimpleValue)
 ```
 
 **C implementation:** [qcbor_decode.c:4681](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4681)
@@ -4034,7 +4034,7 @@ static void QCBORDecode_GetTextString ( QCBORDecodeContext * pCtx , UsefulBufC *
 **Call shape [`QCBORDecode_GetTextString`](../document.lm2#L10505):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
+document.binary\qcbor\QCBORDecode_GetTextString(input_pCtx input_pText)
 ```
 
 <details>
@@ -4074,7 +4074,7 @@ static void QCBORDecode_GetTextStringInMapN ( QCBORDecodeContext * pCtx , int64_
 **Call shape [`QCBORDecode_GetTextStringInMapN`](../document.lm2#L9844):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
+document.binary\qcbor\QCBORDecode_GetTextStringInMapN(input_pCtx input_nLabel input_pText)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2585) · [LMX adapter: document.lm2:9836](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9836)
@@ -4104,7 +4104,7 @@ static void QCBORDecode_GetTextStringInMapSZ ( QCBORDecodeContext * pCtx , const
 **Call shape [`QCBORDecode_GetTextStringInMapSZ`](../document.lm2#L9300):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
+document.binary\qcbor\QCBORDecode_GetTextStringInMapSZ(input_pCtx input_szLabel input_pText)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2602](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2602) · [LMX adapter: document.lm2:9292](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9292)
@@ -4135,7 +4135,7 @@ static void QCBORDecode_GetUInt64 ( QCBORDecodeContext * pCtx , uint64_t * puVal
 **Call shape [`QCBORDecode_GetUInt64`](../document.lm2#L10634):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64(input_pCtx input_puValue)
 ```
 
 <details>
@@ -4179,7 +4179,7 @@ static void QCBORDecode_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t 
 **Call shape [`QCBORDecode_GetUInt64Convert`](../document.lm2#L10748):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue)
 ```
 
 <details>
@@ -4228,7 +4228,7 @@ void QCBORDecode_GetUInt64ConvertAll ( QCBORDecodeContext * pCtx , uint32_t uCon
 **Call shape [`QCBORDecode_GetUInt64ConvertAll`](../document.lm2#L10759):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64ConvertAll(input_pCtx input_uConvertTypes input_puValue)
 ```
 
 **C implementation:** [qcbor_decode.c:6195](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6195)
@@ -4259,7 +4259,7 @@ void QCBORDecode_GetUInt64ConvertAllInMapN ( QCBORDecodeContext * pCtx , int64_t
 **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapN`](../document.lm2#L10013):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
 ```
 
 **C implementation:** [qcbor_decode.c:6223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6223)
@@ -4290,7 +4290,7 @@ void QCBORDecode_GetUInt64ConvertAllInMapSZ ( QCBORDecodeContext * pCtx , const 
 **Call shape [`QCBORDecode_GetUInt64ConvertAllInMapSZ`](../document.lm2#L9470):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64ConvertAllInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
 ```
 
 **C implementation:** [qcbor_decode.c:6256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6256)
@@ -4321,7 +4321,7 @@ static void QCBORDecode_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int
 **Call shape [`QCBORDecode_GetUInt64ConvertInMapN`](../document.lm2#L10022):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2194](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2194) · [LMX adapter: document.lm2:10002](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10002)
@@ -4352,7 +4352,7 @@ static void QCBORDecode_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , co
 **Call shape [`QCBORDecode_GetUInt64ConvertInMapSZ`](../document.lm2#L9479):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2208](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2208) · [LMX adapter: document.lm2:9459](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9459)
@@ -4382,7 +4382,7 @@ static void QCBORDecode_GetUInt64InMapN ( QCBORDecodeContext * pCtx , int64_t nL
 **Call shape [`QCBORDecode_GetUInt64InMapN`](../document.lm2#L9898):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64InMapN(input_pCtx input_nLabel input_puValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2228](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2228) · [LMX adapter: document.lm2:9889](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9889)
@@ -4412,7 +4412,7 @@ static void QCBORDecode_GetUInt64InMapSZ ( QCBORDecodeContext * pCtx , const cha
 **Call shape [`QCBORDecode_GetUInt64InMapSZ`](../document.lm2#L9355):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
+document.binary\qcbor\QCBORDecode_GetUInt64InMapSZ(input_pCtx input_szLabel input_puValue)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2239](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2239) · [LMX adapter: document.lm2:9346](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9346)
@@ -4444,7 +4444,7 @@ static void QCBORDecode_GetURI ( QCBORDecodeContext * pCtx , uint8_t uTagRequire
 **Call shape [`QCBORDecode_GetURI`](../document.lm2#L10986):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
+document.binary\qcbor\QCBORDecode_GetURI(input_pCtx input_uTagRequirement input_pURI)
 ```
 
 <details>
@@ -4482,7 +4482,7 @@ static void QCBORDecode_GetURIInMapN ( QCBORDecodeContext * pCtx , int64_t nLabe
 **Call shape [`QCBORDecode_GetURIInMapN`](../document.lm2#L10186):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
+document.binary\qcbor\QCBORDecode_GetURIInMapN(input_pCtx input_nLabel input_uTagRequirement input_pURI)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2784](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2784) · [LMX adapter: document.lm2:10176](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-10176)
@@ -4513,7 +4513,7 @@ static void QCBORDecode_GetURIInMapSZ ( QCBORDecodeContext * pCtx , const char *
 **Call shape [`QCBORDecode_GetURIInMapSZ`](../document.lm2#L9635):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
+document.binary\qcbor\QCBORDecode_GetURIInMapSZ(input_pCtx input_szLabel input_uTagRequirement input_pURI)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2800) · [LMX adapter: document.lm2:9625](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9625)
@@ -4543,7 +4543,7 @@ static void QCBORDecode_GetUndefined ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_GetUndefined`](../document.lm2#L14007):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
+document.binary\qcbor\QCBORDecode_GetUndefined(input_pCtx)
 ```
 
 <details>
@@ -4582,7 +4582,7 @@ static void QCBORDecode_GetUndefinedInMapN ( QCBORDecodeContext * pCtx , int64_t
 **Call shape [`QCBORDecode_GetUndefinedInMapN`](../document.lm2#L9768):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBORDecode_GetUndefinedInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2655](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2655) · [LMX adapter: document.lm2:9749](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9749)
@@ -4611,7 +4611,7 @@ static void QCBORDecode_GetUndefinedInMapSZ ( QCBORDecodeContext * pCtx , const 
 **Call shape [`QCBORDecode_GetUndefinedInMapSZ`](../document.lm2#L9224):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBORDecode_GetUndefinedInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_spiffy_decode.h:2663](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_spiffy_decode.h&lang=en#line-2663) · [LMX adapter: document.lm2:9205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9205)
@@ -4643,7 +4643,7 @@ void QCBORDecode_Init ( QCBORDecodeContext * pCtx , UsefulBufC EncodedCBOR , QCB
 **Call shape [`QCBORDecode_Init`](../document.lm2#L9168):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
+document.binary\qcbor\QCBORDecode_Init(input_pCtx input_EncodedCBOR input_nMode)
 ```
 
 <details>
@@ -4682,7 +4682,7 @@ static bool QCBORDecode_IsNotWellFormedError ( QCBORError uErr )
 **Call shape [`QCBORDecode_IsNotWellFormedError`](../document.lm2#L8672):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
+document.binary\qcbor\QCBORDecode_IsNotWellFormedError(input_uErr)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1670](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1670) · [LMX adapter: document.lm2:8665](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8665)
@@ -4731,7 +4731,7 @@ this function.
 **Call shape [`QCBORDecode_IsTagged`](../document.lm2#L10546):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
+document.binary\qcbor\QCBORDecode_IsTagged(input_pCtx input_pItem input_uTag)
 ```
 
 <details>
@@ -4782,7 +4782,7 @@ The unrecoverable errors are a range of the errors in
 **Call shape [`QCBORDecode_IsUnrecoverableError`](../document.lm2#L8685):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
+document.binary\qcbor\QCBORDecode_IsUnrecoverableError(input_uErr)
 ```
 
 <details>
@@ -4838,7 +4838,7 @@ decoding stopped with no open arrays, maps or byte strings.
 **Call shape [`QCBORDecode_PartialFinish`](../document.lm2#L10621):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
+document.binary\qcbor\QCBORDecode_PartialFinish(input_pCtx input_puConsumed)
 ```
 
 <details>
@@ -4878,7 +4878,7 @@ QCBORError QCBORDecode_PeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecod
 **Call shape [`QCBORDecode_PeekNext`](../document.lm2#L10313):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
+document.binary\qcbor\QCBORDecode_PeekNext(input_pCtx input_pDecodedItem)
 ```
 
 <details>
@@ -4917,7 +4917,7 @@ void QCBORDecode_Private_EnterBoundedMapOrArray ( QCBORDecodeContext * pCtx , ui
 **Call shape [`QCBORDecode_Private_EnterBoundedMapOrArray`](../document.lm2#L10850):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
+document.binary\qcbor\QCBORDecode_Private_EnterBoundedMapOrArray(input_pCtx input_uType input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:4160](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4160)
@@ -4948,7 +4948,7 @@ void QCBORDecode_Private_ExitBoundedMapOrArray ( QCBORDecodeContext * pCtx , uin
 **Call shape [`QCBORDecode_Private_ExitBoundedMapOrArray`](../document.lm2#L10788):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
+document.binary\qcbor\QCBORDecode_Private_ExitBoundedMapOrArray(input_pCtx input_uType)
 ```
 
 **C implementation:** [qcbor_decode.c:4299](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4299)
@@ -4981,7 +4981,7 @@ void QCBORDecode_Private_GetArrayOrMap ( QCBORDecodeContext * pCtx , uint8_t uTy
 **Call shape [`QCBORDecode_Private_GetArrayOrMap`](../document.lm2#L10866):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_Private_GetArrayOrMap(input_pCtx input_uType input_pItem input_pEncodedCBOR)
 ```
 
 **C implementation:** [qcbor_decode.c:3637](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3637)
@@ -5014,7 +5014,7 @@ void QCBORDecode_Private_GetDoubleConvert ( QCBORDecodeContext * pCtx , uint32_t
 **Call shape [`QCBORDecode_Private_GetDoubleConvert`](../document.lm2#L10690):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetDoubleConvert(input_pCtx input_uConvertTypes input_pValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6376](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6376)
@@ -5048,7 +5048,7 @@ void QCBORDecode_Private_GetDoubleConvertInMapN ( QCBORDecodeContext * pCtx , in
 **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapN`](../document.lm2#L9953):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pdValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6404](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6404)
@@ -5082,7 +5082,7 @@ void QCBORDecode_Private_GetDoubleConvertInMapSZ ( QCBORDecodeContext * pCtx , c
 **Call shape [`QCBORDecode_Private_GetDoubleConvertInMapSZ`](../document.lm2#L9410):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetDoubleConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pdValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6433](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6433)
@@ -5115,7 +5115,7 @@ void QCBORDecode_Private_GetInt64Convert ( QCBORDecodeContext * pCtx , uint32_t 
 **Call shape [`QCBORDecode_Private_GetInt64Convert`](../document.lm2#L10731):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetInt64Convert(input_pCtx input_uConvertTypes input_pnValue input_pItem)
 ```
 
 <details>
@@ -5156,7 +5156,7 @@ void QCBORDecode_Private_GetInt64ConvertInMapN ( QCBORDecodeContext * pCtx , int
 **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapN`](../document.lm2#L9997):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_pnValue input_pItem)
 ```
 
 <details>
@@ -5197,7 +5197,7 @@ void QCBORDecode_Private_GetInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , co
 **Call shape [`QCBORDecode_Private_GetInt64ConvertInMapSZ`](../document.lm2#L9454):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_pnValue input_pItem)
 ```
 
 <details>
@@ -5239,7 +5239,7 @@ QCBORError QCBORDecode_Private_GetMIME ( uint8_t uTagRequirement , const QCBORIt
 **Call shape [`QCBORDecode_Private_GetMIME`](../document.lm2#L13888):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
+document.binary\qcbor\QCBORDecode_Private_GetMIME(input_uTagRequirement input_pItem input_pMessage input_pbIsTag257)
 ```
 
 **C implementation:** [qcbor_decode.c:5035](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-5035)
@@ -5271,7 +5271,7 @@ void QCBORDecode_Private_GetTaggedString ( QCBORDecodeContext * pCtx , QCBOR_Pri
 **Call shape [`QCBORDecode_Private_GetTaggedString`](../document.lm2#L9142):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
+document.binary\qcbor\QCBORDecode_Private_GetTaggedString(input_pCtx input_TagSpec input_pBstr)
 ```
 
 **C implementation:** [qcbor_decode.c:4888](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-4888)
@@ -5304,7 +5304,7 @@ void QCBORDecode_Private_GetTaggedStringInMapN ( QCBORDecodeContext * pCtx , int
 **Call shape [`QCBORDecode_Private_GetTaggedStringInMapN`](../document.lm2#L9796):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
+document.binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapN(input_pCtx input_nLabel input_TagSpec input_pString)
 ```
 
 **C implementation:** [qcbor_decode.c:3944](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3944)
@@ -5337,7 +5337,7 @@ void QCBORDecode_Private_GetTaggedStringInMapSZ ( QCBORDecodeContext * pCtx , co
 **Call shape [`QCBORDecode_Private_GetTaggedStringInMapSZ`](../document.lm2#L9252):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
+document.binary\qcbor\QCBORDecode_Private_GetTaggedStringInMapSZ(input_pCtx input_szLabel input_TagSpec input_pString)
 ```
 
 **C implementation:** [qcbor_decode.c:3969](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-3969)
@@ -5370,7 +5370,7 @@ void QCBORDecode_Private_GetUInt64Convert ( QCBORDecodeContext * pCtx , uint32_t
 **Call shape [`QCBORDecode_Private_GetUInt64Convert`](../document.lm2#L10776):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetUInt64Convert(input_pCtx input_uConvertTypes input_puValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6000)
@@ -5404,7 +5404,7 @@ void QCBORDecode_Private_GetUInt64ConvertInMapN ( QCBORDecodeContext * pCtx , in
 **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapN`](../document.lm2#L10041):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapN(input_pCtx input_nLabel input_uConvertTypes input_puValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6028](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6028)
@@ -5438,7 +5438,7 @@ void QCBORDecode_Private_GetUInt64ConvertInMapSZ ( QCBORDecodeContext * pCtx , c
 **Call shape [`QCBORDecode_Private_GetUInt64ConvertInMapSZ`](../document.lm2#L9498):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
+document.binary\qcbor\QCBORDecode_Private_GetUInt64ConvertInMapSZ(input_pCtx input_szLabel input_uConvertTypes input_puValue input_pItem)
 ```
 
 **C implementation:** [qcbor_decode.c:6057](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_decode.c&lang=en#line-6057)
@@ -5471,7 +5471,7 @@ void QCBORDecode_Private_SearchAndGetArrayOrMap ( QCBORDecodeContext * pCtx , QC
 **Call shape [`QCBORDecode_Private_SearchAndGetArrayOrMap`](../document.lm2#L10412):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
+document.binary\qcbor\QCBORDecode_Private_SearchAndGetArrayOrMap(input_pCtx input_pTarget input_pItem input_pEncodedCBOR)
 ```
 
 <details>
@@ -5512,7 +5512,7 @@ A simple convenience method, should it be useful to get the original input back.
 **Call shape [`QCBORDecode_RetrieveUndecodedInput`](../document.lm2#L13948):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
+document.binary\qcbor\QCBORDecode_RetrieveUndecodedInput(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1650](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1650) · [LMX adapter: document.lm2:13940](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13940)
@@ -5542,7 +5542,7 @@ void QCBORDecode_Rewind ( QCBORDecodeContext * pCtx )
 **Call shape [`QCBORDecode_Rewind`](../document.lm2#L14017):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Rewind(input_pCtx)
+document.binary\qcbor\QCBORDecode_Rewind(input_pCtx)
 ```
 
 <details>
@@ -5580,7 +5580,7 @@ void QCBORDecode_SetCallerConfiguredTagList ( QCBORDecodeContext * pCtx , const 
 **Call shape [`QCBORDecode_SetCallerConfiguredTagList`](../document.lm2#L10559):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
+document.binary\qcbor\QCBORDecode_SetCallerConfiguredTagList(input_pCtx input_pTagList)
 ```
 
 <details>
@@ -5618,7 +5618,7 @@ static void QCBORDecode_SetError ( QCBORDecodeContext * pCtx , QCBORError uError
 **Call shape [`QCBORDecode_SetError`](../document.lm2#L9104):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
+document.binary\qcbor\QCBORDecode_SetError(input_pCtx input_uError)
 ```
 
 <details>
@@ -5695,7 +5695,7 @@ if this one isn't sufficient.
 **Call shape [`QCBORDecode_SetMemPool`](../document.lm2#L9200):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
+document.binary\qcbor\QCBORDecode_SetMemPool(input_pCtx input_MemPool input_bAllStrings)
 ```
 
 <details>
@@ -5735,7 +5735,7 @@ void QCBORDecode_SetUpAllocator ( QCBORDecodeContext * pCtx , QCBORStringAllocat
 **Call shape [`QCBORDecode_SetUpAllocator`](../document.lm2#L9127):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
+document.binary\qcbor\QCBORDecode_SetUpAllocator(input_pCtx input_pfAllocateFunction input_pAllocateContext input_bAllStrings)
 ```
 
 <details>
@@ -5789,7 +5789,7 @@ If the decoder is in error state from previous decoding,
 **Call shape [`QCBORDecode_Tell`](../document.lm2#L13962):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_Tell(input_pCtx)
+document.binary\qcbor\QCBORDecode_Tell(input_pCtx)
 ```
 
 <details>
@@ -5872,7 +5872,7 @@ integer                     0
 **Call shape [`QCBORDecode_VGetNext`](../document.lm2#L10324):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
+document.binary\qcbor\QCBORDecode_VGetNext(input_pCtx input_pDecodedItem)
 ```
 
 <details>
@@ -6059,7 +6059,7 @@ void QCBORDecode_VGetNextConsume ( QCBORDecodeContext * pCtx , QCBORItem * pDeco
 **Call shape [`QCBORDecode_VGetNextConsume`](../document.lm2#L10331):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
+document.binary\qcbor\QCBORDecode_VGetNextConsume(input_pCtx input_pDecodedItem)
 ```
 
 <details>
@@ -6113,7 +6113,7 @@ void QCBORDecode_VPeekNext ( QCBORDecodeContext * pCtx , QCBORItem * pDecodedIte
 **Call shape [`QCBORDecode_VPeekNext`](../document.lm2#L10344):**
 
 ```lm2
-document\binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
+document.binary\qcbor\QCBORDecode_VPeekNext(input_pCtx input_pDecodedItem)
 ```
 
 <details>
@@ -6153,7 +6153,7 @@ static void QCBOREncode_AddB64Text ( QCBOREncodeContext * pCtx , UsefulBufC B64T
 **Call shape [`QCBOREncode_AddB64Text`](../document.lm2#L11159):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64Text(input_pCtx input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3750](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3750) · [LMX adapter: document.lm2:11152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
@@ -6185,7 +6185,7 @@ static void QCBOREncode_AddB64TextToMap ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddB64TextToMap`](../document.lm2#L11454):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64TextToMap(input_pCtx input_szLabel input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3756) · [LMX adapter: document.lm2:11445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
@@ -6217,7 +6217,7 @@ static void QCBOREncode_AddB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t n
 **Call shape [`QCBOREncode_AddB64TextToMapN`](../document.lm2#L12357):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64TextToMapN(input_pCtx input_nLabel input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3764](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3764) · [LMX adapter: document.lm2:12348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
@@ -6248,7 +6248,7 @@ static void QCBOREncode_AddB64URLText ( QCBOREncodeContext * pCtx , UsefulBufC B
 **Call shape [`QCBOREncode_AddB64URLText`](../document.lm2#L11166):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64URLText(input_pCtx input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3805](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3805) · [LMX adapter: document.lm2:11152](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11152)
@@ -6280,7 +6280,7 @@ static void QCBOREncode_AddB64URLTextToMap ( QCBOREncodeContext * pCtx , const c
 **Call shape [`QCBOREncode_AddB64URLTextToMap`](../document.lm2#L11462):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64URLTextToMap(input_pCtx input_szLabel input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3811](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3811) · [LMX adapter: document.lm2:11445](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11445)
@@ -6312,7 +6312,7 @@ static void QCBOREncode_AddB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64_
 **Call shape [`QCBOREncode_AddB64URLTextToMapN`](../document.lm2#L12365):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
+document.binary\qcbor\QCBOREncode_AddB64URLTextToMapN(input_pCtx input_nLabel input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3822) · [LMX adapter: document.lm2:12348](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12348)
@@ -6344,7 +6344,7 @@ static void QCBOREncode_AddBigFloat ( QCBOREncodeContext * pCtx , int64_t nManti
 **Call shape [`QCBOREncode_AddBigFloat`](../document.lm2#L12630):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloat(input_pCtx input_nMantissa input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3527) · [LMX adapter: document.lm2:12622](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12622)
@@ -6377,7 +6377,7 @@ static void QCBOREncode_AddBigFloatBigNum ( QCBOREncodeContext * pCtx , UsefulBu
 **Call shape [`QCBOREncode_AddBigFloatBigNum`](../document.lm2#L11322):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloatBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3620](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3620) · [LMX adapter: document.lm2:11311](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11311)
@@ -6411,7 +6411,7 @@ static void QCBOREncode_AddBigFloatBigNumToMap ( QCBOREncodeContext * pCtx , con
 **Call shape [`QCBOREncode_AddBigFloatBigNumToMap`](../document.lm2#L11632):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMap(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3632](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3632) · [LMX adapter: document.lm2:11619](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11619)
@@ -6445,7 +6445,7 @@ static void QCBOREncode_AddBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , in
 **Call shape [`QCBOREncode_AddBigFloatBigNumToMapN`](../document.lm2#L12511):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloatBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3647](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3647) · [LMX adapter: document.lm2:12498](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12498)
@@ -6478,7 +6478,7 @@ static void QCBOREncode_AddBigFloatToMap ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddBigFloatToMap`](../document.lm2#L11820):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloatToMap(input_pCtx input_szLabel input_nMantissa input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3538](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3538) · [LMX adapter: document.lm2:11810](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11810)
@@ -6511,7 +6511,7 @@ static void QCBOREncode_AddBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t 
 **Call shape [`QCBOREncode_AddBigFloatToMapN`](../document.lm2#L12657):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddBigFloatToMapN(input_pCtx input_nLabel input_nMantissa input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3551](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3551) · [LMX adapter: document.lm2:12648](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12648)
@@ -6542,7 +6542,7 @@ static void QCBOREncode_AddBinaryUUID ( QCBOREncodeContext * pCtx , UsefulBufC B
 **Call shape [`QCBOREncode_AddBinaryUUID`](../document.lm2#L11195):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBinaryUUID(input_pCtx input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3149](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3149) · [LMX adapter: document.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
@@ -6574,7 +6574,7 @@ static void QCBOREncode_AddBinaryUUIDToMap ( QCBOREncodeContext * pCtx , const c
 **Call shape [`QCBOREncode_AddBinaryUUIDToMap`](../document.lm2#L11496):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMap(input_pCtx input_szLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3155](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3155) · [LMX adapter: document.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
@@ -6606,7 +6606,7 @@ static void QCBOREncode_AddBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64_
 **Call shape [`QCBOREncode_AddBinaryUUIDToMapN`](../document.lm2#L12399):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBinaryUUIDToMapN(input_pCtx input_nLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3163](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3163) · [LMX adapter: document.lm2:12390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
@@ -6637,7 +6637,7 @@ static void QCBOREncode_AddBool ( QCBOREncodeContext * pCtx , bool b )
 **Call shape [`QCBOREncode_AddBool`](../document.lm2#L12930):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
+document.binary\qcbor\QCBOREncode_AddBool(input_pCtx input_b)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4068](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4068) · [LMX adapter: document.lm2:12922](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12922)
@@ -6669,7 +6669,7 @@ static void QCBOREncode_AddBoolToMap ( QCBOREncodeContext * pCtx , const char * 
 **Call shape [`QCBOREncode_AddBoolToMap`](../document.lm2#L11834):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
+document.binary\qcbor\QCBOREncode_AddBoolToMap(input_pCtx input_szLabel input_b)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4085](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4085) · [LMX adapter: document.lm2:11825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
@@ -6699,7 +6699,7 @@ static void QCBOREncode_AddBoolToMapN ( QCBOREncodeContext * pCtx , int64_t nLab
 **Call shape [`QCBOREncode_AddBoolToMapN`](../document.lm2#L12670):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
+document.binary\qcbor\QCBOREncode_AddBoolToMapN(input_pCtx input_nLabel input_b)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4091](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4091) · [LMX adapter: document.lm2:12662](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12662)
@@ -6729,7 +6729,7 @@ static void QCBOREncode_AddBoolToMapSZ ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddBoolToMapSZ`](../document.lm2#L11841):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
+document.binary\qcbor\QCBOREncode_AddBoolToMapSZ(input_pCtx input_szLabel input_b)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4078](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4078) · [LMX adapter: document.lm2:11825](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11825)
@@ -6760,7 +6760,7 @@ static void QCBOREncode_AddBytes ( QCBOREncodeContext * pCtx , UsefulBufC Bytes 
 **Call shape [`QCBOREncode_AddBytes`](../document.lm2#L11204):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytes(input_pCtx input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3042) · [LMX adapter: document.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
@@ -6791,7 +6791,7 @@ static void QCBOREncode_AddBytesLenOnly ( QCBOREncodeContext * pCtx , UsefulBufC
 **Call shape [`QCBOREncode_AddBytesLenOnly`](../document.lm2#L11219):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesLenOnly(input_pCtx input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3092](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3092) · [LMX adapter: document.lm2:11188](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11188)
@@ -6821,7 +6821,7 @@ static void QCBOREncode_AddBytesLenOnlyToMap ( QCBOREncodeContext * pCtx , const
 **Call shape [`QCBOREncode_AddBytesLenOnlyToMap`](../document.lm2#L11503):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMap(input_pCtx input_szLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3099) · [LMX adapter: document.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
@@ -6851,7 +6851,7 @@ static void QCBOREncode_AddBytesLenOnlyToMapN ( QCBOREncodeContext * pCtx , int6
 **Call shape [`QCBOREncode_AddBytesLenOnlyToMapN`](../document.lm2#L12406):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesLenOnlyToMapN(input_pCtx input_nLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3108](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3108) · [LMX adapter: document.lm2:12390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
@@ -6883,7 +6883,7 @@ static void QCBOREncode_AddBytesToMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddBytesToMap`](../document.lm2#L11511):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesToMap(input_pCtx input_szLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3058) · [LMX adapter: document.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
@@ -6913,7 +6913,7 @@ static void QCBOREncode_AddBytesToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_AddBytesToMapN`](../document.lm2#L12413):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesToMapN(input_pCtx input_nLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3064](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3064) · [LMX adapter: document.lm2:12390](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12390)
@@ -6943,7 +6943,7 @@ static void QCBOREncode_AddBytesToMapSZ ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddBytesToMapSZ`](../document.lm2#L11518):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
+document.binary\qcbor\QCBOREncode_AddBytesToMapSZ(input_pCtx input_szLabel input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3049](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3049) · [LMX adapter: document.lm2:11487](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11487)
@@ -6974,7 +6974,7 @@ static void QCBOREncode_AddDateEpoch ( QCBOREncodeContext * pCtx , int64_t nDate
 **Call shape [`QCBOREncode_AddDateEpoch`](../document.lm2#L12270):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
+document.binary\qcbor\QCBOREncode_AddDateEpoch(input_pCtx input_nDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2984](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2984) · [LMX adapter: document.lm2:12263](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12263)
@@ -7006,7 +7006,7 @@ static void QCBOREncode_AddDateEpochToMap ( QCBOREncodeContext * pCtx , const ch
 **Call shape [`QCBOREncode_AddDateEpochToMap`](../document.lm2#L11771):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
+document.binary\qcbor\QCBOREncode_AddDateEpochToMap(input_pCtx input_szLabel input_nDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2991) · [LMX adapter: document.lm2:11762](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11762)
@@ -7038,7 +7038,7 @@ static void QCBOREncode_AddDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_t
 **Call shape [`QCBOREncode_AddDateEpochToMapN`](../document.lm2#L12595):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
+document.binary\qcbor\QCBOREncode_AddDateEpochToMapN(input_pCtx input_nLabel input_nDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3000](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3000) · [LMX adapter: document.lm2:12587](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12587)
@@ -7069,7 +7069,7 @@ static void QCBOREncode_AddDateString ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddDateString`](../document.lm2#L11334):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
+document.binary\qcbor\QCBOREncode_AddDateString(input_pCtx input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3972](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3972) · [LMX adapter: document.lm2:11327](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11327)
@@ -7101,7 +7101,7 @@ static void QCBOREncode_AddDateStringToMap ( QCBOREncodeContext * pCtx , const c
 **Call shape [`QCBOREncode_AddDateStringToMap`](../document.lm2#L11645):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
+document.binary\qcbor\QCBOREncode_AddDateStringToMap(input_pCtx input_szLabel input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3978) · [LMX adapter: document.lm2:11637](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11637)
@@ -7133,7 +7133,7 @@ static void QCBOREncode_AddDateStringToMapN ( QCBOREncodeContext * pCtx , int64_
 **Call shape [`QCBOREncode_AddDateStringToMapN`](../document.lm2#L12525):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
+document.binary\qcbor\QCBOREncode_AddDateStringToMapN(input_pCtx input_nLabel input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3986](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3986) · [LMX adapter: document.lm2:12516](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12516)
@@ -7165,7 +7165,7 @@ static void QCBOREncode_AddDecimalFraction ( QCBOREncodeContext * pCtx , int64_t
 **Call shape [`QCBOREncode_AddDecimalFraction`](../document.lm2#L12618):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFraction(input_pCtx input_nMantissa input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3346](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3346) · [LMX adapter: document.lm2:12610](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12610)
@@ -7198,7 +7198,7 @@ static void QCBOREncode_AddDecimalFractionBigNum ( QCBOREncodeContext * pCtx , U
 **Call shape [`QCBOREncode_AddDecimalFractionBigNum`](../document.lm2#L11307):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNum(input_pCtx input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3438](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3438) · [LMX adapter: document.lm2:11296](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11296)
@@ -7232,7 +7232,7 @@ static void QCBOREncode_AddDecimalFractionBigNumToMapN ( QCBOREncodeContext * pC
 **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapN`](../document.lm2#L12494):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3466](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3466) · [LMX adapter: document.lm2:12481](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12481)
@@ -7266,7 +7266,7 @@ static void QCBOREncode_AddDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * p
 **Call shape [`QCBOREncode_AddDecimalFractionBigNumToMapSZ`](../document.lm2#L11615):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3451](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3451) · [LMX adapter: document.lm2:11602](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11602)
@@ -7299,7 +7299,7 @@ static void QCBOREncode_AddDecimalFractionToMap ( QCBOREncodeContext * pCtx , co
 **Call shape [`QCBOREncode_AddDecimalFractionToMap`](../document.lm2#L11806):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFractionToMap(input_pCtx input_szLabel input_nMantissa input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3357) · [LMX adapter: document.lm2:11796](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11796)
@@ -7332,7 +7332,7 @@ static void QCBOREncode_AddDecimalFractionToMapN ( QCBOREncodeContext * pCtx , i
 **Call shape [`QCBOREncode_AddDecimalFractionToMapN`](../document.lm2#L12644):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddDecimalFractionToMapN(input_pCtx input_nLabel input_nMantissa input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3370](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3370) · [LMX adapter: document.lm2:12635](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12635)
@@ -7363,7 +7363,7 @@ static void QCBOREncode_AddDouble ( QCBOREncodeContext * pCtx , double dNum )
 **Call shape [`QCBOREncode_AddDouble`](../document.lm2#L12225):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
+document.binary\qcbor\QCBOREncode_AddDouble(input_pCtx input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2831](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2831) · [LMX adapter: document.lm2:12205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
@@ -7394,7 +7394,7 @@ static void QCBOREncode_AddDoubleNoPreferred ( QCBOREncodeContext * pCtx , doubl
 **Call shape [`QCBOREncode_AddDoubleNoPreferred`](../document.lm2#L12234):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleNoPreferred(input_pCtx input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2814](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2814) · [LMX adapter: document.lm2:12205](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12205)
@@ -7426,7 +7426,7 @@ static void QCBOREncode_AddDoubleNoPreferredToMap ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddDoubleNoPreferredToMap`](../document.lm2#L11699):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMap(input_pCtx input_szLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2909](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2909) · [LMX adapter: document.lm2:11690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
@@ -7456,7 +7456,7 @@ static void QCBOREncode_AddDoubleNoPreferredToMapN ( QCBOREncodeContext * pCtx ,
 **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapN`](../document.lm2#L12550):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapN(input_pCtx input_nLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2915) · [LMX adapter: document.lm2:12542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
@@ -7486,7 +7486,7 @@ static void QCBOREncode_AddDoubleNoPreferredToMapSZ ( QCBOREncodeContext * pCtx 
 **Call shape [`QCBOREncode_AddDoubleNoPreferredToMapSZ`](../document.lm2#L11706):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleNoPreferredToMapSZ(input_pCtx input_szLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2900](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2900) · [LMX adapter: document.lm2:11690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
@@ -7518,7 +7518,7 @@ static void QCBOREncode_AddDoubleToMap ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddDoubleToMap`](../document.lm2#L11714):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleToMap(input_pCtx input_szLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2850](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2850) · [LMX adapter: document.lm2:11690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
@@ -7548,7 +7548,7 @@ static void QCBOREncode_AddDoubleToMapN ( QCBOREncodeContext * pCtx , int64_t nL
 **Call shape [`QCBOREncode_AddDoubleToMapN`](../document.lm2#L12557):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleToMapN(input_pCtx input_nLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2856](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2856) · [LMX adapter: document.lm2:12542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12542)
@@ -7578,7 +7578,7 @@ static void QCBOREncode_AddDoubleToMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddDoubleToMapSZ`](../document.lm2#L11721):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddDoubleToMapSZ(input_pCtx input_szLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2841](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2841) · [LMX adapter: document.lm2:11690](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11690)
@@ -7609,7 +7609,7 @@ void QCBOREncode_AddEncoded ( QCBOREncodeContext * pCtx , UsefulBufC Encoded )
 **Call shape [`QCBOREncode_AddEncoded`](../document.lm2#L11235):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
+document.binary\qcbor\QCBOREncode_AddEncoded(input_pCtx input_Encoded)
 ```
 
 **C implementation:** [qcbor_encode.c:635](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-635)
@@ -7641,7 +7641,7 @@ static void QCBOREncode_AddEncodedToMap ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddEncodedToMap`](../document.lm2#L11531):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
+document.binary\qcbor\QCBOREncode_AddEncodedToMap(input_pCtx input_szLabel input_Encoded)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4334](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4334) · [LMX adapter: document.lm2:11522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
@@ -7671,7 +7671,7 @@ static void QCBOREncode_AddEncodedToMapN ( QCBOREncodeContext * pCtx , int64_t n
 **Call shape [`QCBOREncode_AddEncodedToMapN`](../document.lm2#L12425):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
+document.binary\qcbor\QCBOREncode_AddEncodedToMapN(input_pCtx input_nLabel input_Encoded)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4340](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4340) · [LMX adapter: document.lm2:12417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12417)
@@ -7701,7 +7701,7 @@ static void QCBOREncode_AddEncodedToMapSZ ( QCBOREncodeContext * pCtx , const ch
 **Call shape [`QCBOREncode_AddEncodedToMapSZ`](../document.lm2#L11538):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
+document.binary\qcbor\QCBOREncode_AddEncodedToMapSZ(input_pCtx input_szLabel input_Encoded)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4325](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4325) · [LMX adapter: document.lm2:11522](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11522)
@@ -7732,7 +7732,7 @@ static void QCBOREncode_AddFloat ( QCBOREncodeContext * pCtx , float fNum )
 **Call shape [`QCBOREncode_AddFloat`](../document.lm2#L12249):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloat(input_pCtx input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2866](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2866) · [LMX adapter: document.lm2:12239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
@@ -7763,7 +7763,7 @@ static void QCBOREncode_AddFloatNoPreferred ( QCBOREncodeContext * pCtx , float 
 **Call shape [`QCBOREncode_AddFloatNoPreferred`](../document.lm2#L12258):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatNoPreferred(input_pCtx input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2822](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2822) · [LMX adapter: document.lm2:12239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12239)
@@ -7795,7 +7795,7 @@ static void QCBOREncode_AddFloatNoPreferredToMap ( QCBOREncodeContext * pCtx , c
 **Call shape [`QCBOREncode_AddFloatNoPreferredToMap`](../document.lm2#L11735):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMap(input_pCtx input_szLabel input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2933) · [LMX adapter: document.lm2:11726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
@@ -7825,7 +7825,7 @@ static void QCBOREncode_AddFloatNoPreferredToMapN ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddFloatNoPreferredToMapN`](../document.lm2#L12582):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapN(input_pCtx input_nLabel input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2939](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2939) · [LMX adapter: document.lm2:12574](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12574)
@@ -7855,7 +7855,7 @@ static void QCBOREncode_AddFloatNoPreferredToMapSZ ( QCBOREncodeContext * pCtx ,
 **Call shape [`QCBOREncode_AddFloatNoPreferredToMapSZ`](../document.lm2#L11742):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatNoPreferredToMapSZ(input_pCtx input_szLabel input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2924) · [LMX adapter: document.lm2:11726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
@@ -7887,7 +7887,7 @@ static void QCBOREncode_AddFloatToMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddFloatToMap`](../document.lm2#L11750):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatToMap(input_pCtx input_szLabel input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2885](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2885) · [LMX adapter: document.lm2:11726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
@@ -7917,7 +7917,7 @@ static void QCBOREncode_AddFloatToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_AddFloatToMapN`](../document.lm2#L12570):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
+document.binary\qcbor\QCBOREncode_AddFloatToMapN(input_pCtx input_nLabel input_dNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2891](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2891) · [LMX adapter: document.lm2:12562](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12562)
@@ -7947,7 +7947,7 @@ static void QCBOREncode_AddFloatToMapSZ ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddFloatToMapSZ`](../document.lm2#L11757):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
+document.binary\qcbor\QCBOREncode_AddFloatToMapSZ(input_pCtx input_szLabel input_fNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2876](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2876) · [LMX adapter: document.lm2:11726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11726)
@@ -7978,7 +7978,7 @@ void QCBOREncode_AddInt64 ( QCBOREncodeContext * pCtx , int64_t nNum )
 **Call shape [`QCBOREncode_AddInt64`](../document.lm2#L12343):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
+document.binary\qcbor\QCBOREncode_AddInt64(input_pCtx input_nNum)
 ```
 
 **C implementation:** [qcbor_encode.c:585](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-585)
@@ -8010,7 +8010,7 @@ static void QCBOREncode_AddInt64ToMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddInt64ToMap`](../document.lm2#L11784):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
+document.binary\qcbor\QCBOREncode_AddInt64ToMap(input_pCtx input_szLabel input_nNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2693](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2693) · [LMX adapter: document.lm2:11775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
@@ -8040,7 +8040,7 @@ static void QCBOREncode_AddInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_AddInt64ToMapN`](../document.lm2#L12606):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
+document.binary\qcbor\QCBOREncode_AddInt64ToMapN(input_pCtx input_nLabel input_nNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2699](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2699) · [LMX adapter: document.lm2:12599](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12599)
@@ -8070,7 +8070,7 @@ static void QCBOREncode_AddInt64ToMapSZ ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddInt64ToMapSZ`](../document.lm2#L11791):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
+document.binary\qcbor\QCBOREncode_AddInt64ToMapSZ(input_pCtx input_szLabel input_nNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2684](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2684) · [LMX adapter: document.lm2:11775](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11775)
@@ -8101,7 +8101,7 @@ static void QCBOREncode_AddMIMEData ( QCBOREncodeContext * pCtx , UsefulBufC MIM
 **Call shape [`QCBOREncode_AddMIMEData`](../document.lm2#L11246):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddMIMEData(input_pCtx input_MIMEData)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3918](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3918) · [LMX adapter: document.lm2:11239](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11239)
@@ -8133,7 +8133,7 @@ static void QCBOREncode_AddMIMEDataToMap ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddMIMEDataToMap`](../document.lm2#L11551):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddMIMEDataToMap(input_pCtx input_szLabel input_MIMEData)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3924](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3924) · [LMX adapter: document.lm2:11542](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11542)
@@ -8165,7 +8165,7 @@ static void QCBOREncode_AddMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t 
 **Call shape [`QCBOREncode_AddMIMEDataToMapN`](../document.lm2#L12438):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddMIMEDataToMapN(input_pCtx input_nLabel input_MIMEData)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3932](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3932) · [LMX adapter: document.lm2:12429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12429)
@@ -8195,7 +8195,7 @@ static void QCBOREncode_AddNULL ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_AddNULL`](../document.lm2#L14088):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
+document.binary\qcbor\QCBOREncode_AddNULL(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4099](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4099) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -8226,7 +8226,7 @@ static void QCBOREncode_AddNULLToMap ( QCBOREncodeContext * pCtx , const char * 
 **Call shape [`QCBOREncode_AddNULLToMap`](../document.lm2#L11345):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_AddNULLToMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4112](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4112) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -8255,7 +8255,7 @@ static void QCBOREncode_AddNULLToMapN ( QCBOREncodeContext * pCtx , int64_t nLab
 **Call shape [`QCBOREncode_AddNULLToMapN`](../document.lm2#L12280):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_AddNULLToMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4118](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4118) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -8284,7 +8284,7 @@ static void QCBOREncode_AddNULLToMapSZ ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddNULLToMapSZ`](../document.lm2#L11351):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_AddNULLToMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4105](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4105) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -8315,7 +8315,7 @@ static void QCBOREncode_AddNegativeBignum ( QCBOREncodeContext * pCtx , UsefulBu
 **Call shape [`QCBOREncode_AddNegativeBignum`](../document.lm2#L11177):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddNegativeBignum(input_pCtx input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3266) · [LMX adapter: document.lm2:11170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
@@ -8347,7 +8347,7 @@ static void QCBOREncode_AddNegativeBignumToMap ( QCBOREncodeContext * pCtx , con
 **Call shape [`QCBOREncode_AddNegativeBignumToMap`](../document.lm2#L11475):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddNegativeBignumToMap(input_pCtx input_szLabel input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3272](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3272) · [LMX adapter: document.lm2:11466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
@@ -8379,7 +8379,7 @@ static void QCBOREncode_AddNegativeBignumToMapN ( QCBOREncodeContext * pCtx , in
 **Call shape [`QCBOREncode_AddNegativeBignumToMapN`](../document.lm2#L12378):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddNegativeBignumToMapN(input_pCtx input_nLabel input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3283](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3283) · [LMX adapter: document.lm2:12369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
@@ -8410,7 +8410,7 @@ static void QCBOREncode_AddPositiveBignum ( QCBOREncodeContext * pCtx , UsefulBu
 **Call shape [`QCBOREncode_AddPositiveBignum`](../document.lm2#L11184):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddPositiveBignum(input_pCtx input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3206) · [LMX adapter: document.lm2:11170](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11170)
@@ -8442,7 +8442,7 @@ static void QCBOREncode_AddPositiveBignumToMap ( QCBOREncodeContext * pCtx , con
 **Call shape [`QCBOREncode_AddPositiveBignumToMap`](../document.lm2#L11483):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddPositiveBignumToMap(input_pCtx input_szLabel input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3212) · [LMX adapter: document.lm2:11466](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11466)
@@ -8474,7 +8474,7 @@ static void QCBOREncode_AddPositiveBignumToMapN ( QCBOREncodeContext * pCtx , in
 **Call shape [`QCBOREncode_AddPositiveBignumToMapN`](../document.lm2#L12386):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddPositiveBignumToMapN(input_pCtx input_nLabel input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3223](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3223) · [LMX adapter: document.lm2:12369](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12369)
@@ -8505,7 +8505,7 @@ static void QCBOREncode_AddRegex ( QCBOREncodeContext * pCtx , UsefulBufC Regex 
 **Call shape [`QCBOREncode_AddRegex`](../document.lm2#L11257):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
+document.binary\qcbor\QCBOREncode_AddRegex(input_pCtx input_Regex)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3863](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3863) · [LMX adapter: document.lm2:11250](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11250)
@@ -8537,7 +8537,7 @@ static void QCBOREncode_AddRegexToMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddRegexToMap`](../document.lm2#L11564):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
+document.binary\qcbor\QCBOREncode_AddRegexToMap(input_pCtx input_szLabel input_Regex)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3869) · [LMX adapter: document.lm2:11555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11555)
@@ -8569,7 +8569,7 @@ static void QCBOREncode_AddRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_AddRegexToMapN`](../document.lm2#L12451):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
+document.binary\qcbor\QCBOREncode_AddRegexToMapN(input_pCtx input_nLabel input_Regex)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3877](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3877) · [LMX adapter: document.lm2:12442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12442)
@@ -8600,7 +8600,7 @@ static void QCBOREncode_AddSZString ( QCBOREncodeContext * pCtx , const char * s
 **Call shape [`QCBOREncode_AddSZString`](../document.lm2#L11440):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
+document.binary\qcbor\QCBOREncode_AddSZString(input_pCtx input_szString)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2772](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2772) · [LMX adapter: document.lm2:11433](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11433)
@@ -8632,7 +8632,7 @@ static void QCBOREncode_AddSZStringToMap ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddSZStringToMap`](../document.lm2#L11657):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
+document.binary\qcbor\QCBOREncode_AddSZStringToMap(input_pCtx input_szLabel input_szString)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2787](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2787) · [LMX adapter: document.lm2:11649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
@@ -8662,7 +8662,7 @@ static void QCBOREncode_AddSZStringToMapN ( QCBOREncodeContext * pCtx , int64_t 
 **Call shape [`QCBOREncode_AddSZStringToMapN`](../document.lm2#L12537):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
+document.binary\qcbor\QCBOREncode_AddSZStringToMapN(input_pCtx input_nLabel input_szString)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2793](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2793) · [LMX adapter: document.lm2:12529](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12529)
@@ -8692,7 +8692,7 @@ static void QCBOREncode_AddSZStringToMapSZ ( QCBOREncodeContext * pCtx , const c
 **Call shape [`QCBOREncode_AddSZStringToMapSZ`](../document.lm2#L11664):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
+document.binary\qcbor\QCBOREncode_AddSZStringToMapSZ(input_pCtx input_szLabel input_szString)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2778](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2778) · [LMX adapter: document.lm2:11649](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11649)
@@ -8723,7 +8723,7 @@ static void QCBOREncode_AddSimple ( QCBOREncodeContext * pCtx , const uint8_t uN
 **Call shape [`QCBOREncode_AddSimple`](../document.lm2#L12166):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
+document.binary\qcbor\QCBOREncode_AddSimple(input_pCtx input_uNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4027) · [LMX adapter: document.lm2:12154](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12154)
@@ -8755,7 +8755,7 @@ static void QCBOREncode_AddSimpleToMap ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddSimpleToMap`](../document.lm2#L11678):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
+document.binary\qcbor\QCBOREncode_AddSimpleToMap(input_pCtx input_szLabel input_uSimple)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4050](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4050) · [LMX adapter: document.lm2:11669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
@@ -8785,7 +8785,7 @@ static void QCBOREncode_AddSimpleToMapN ( QCBOREncodeContext * pCtx , const int6
 **Call shape [`QCBOREncode_AddSimpleToMapN`](../document.lm2#L12135):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
+document.binary\qcbor\QCBOREncode_AddSimpleToMapN(input_pCtx input_nLabel input_uSimple)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4058](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4058) · [LMX adapter: document.lm2:12127](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12127)
@@ -8815,7 +8815,7 @@ static void QCBOREncode_AddSimpleToMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddSimpleToMapSZ`](../document.lm2#L11685):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
+document.binary\qcbor\QCBOREncode_AddSimpleToMapSZ(input_pCtx input_szLabel input_uSimple)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4041](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4041) · [LMX adapter: document.lm2:11669](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11669)
@@ -8847,7 +8847,7 @@ static void QCBOREncode_AddTB64Text ( QCBOREncodeContext * pCtx , uint8_t uTagRe
 **Call shape [`QCBOREncode_AddTB64Text`](../document.lm2#L13160):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64Text(input_pCtx input_uTagRequirement input_B64Text)
 ```
 
 <details>
@@ -8885,7 +8885,7 @@ static void QCBOREncode_AddTB64TextToMapN ( QCBOREncodeContext * pCtx , int64_t 
 **Call shape [`QCBOREncode_AddTB64TextToMapN`](../document.lm2#L12711):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64TextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3740](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3740) · [LMX adapter: document.lm2:12701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
@@ -8916,7 +8916,7 @@ static void QCBOREncode_AddTB64TextToMapSZ ( QCBOREncodeContext * pCtx , const c
 **Call shape [`QCBOREncode_AddTB64TextToMapSZ`](../document.lm2#L11890):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64TextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3730](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3730) · [LMX adapter: document.lm2:11880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
@@ -8948,7 +8948,7 @@ static void QCBOREncode_AddTB64URLText ( QCBOREncodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBOREncode_AddTB64URLText`](../document.lm2#L13170):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64URLText(input_pCtx input_uTagRequirement input_B64Text)
 ```
 
 <details>
@@ -8988,7 +8988,7 @@ static void QCBOREncode_AddTB64URLTextToMapN ( QCBOREncodeContext * pCtx , int64
 **Call shape [`QCBOREncode_AddTB64URLTextToMapN`](../document.lm2#L12719):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapN(input_pCtx input_nLabel input_uTagRequirement input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3795](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3795) · [LMX adapter: document.lm2:12701](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12701)
@@ -9019,7 +9019,7 @@ static void QCBOREncode_AddTB64URLTextToMapSZ ( QCBOREncodeContext * pCtx , cons
 **Call shape [`QCBOREncode_AddTB64URLTextToMapSZ`](../document.lm2#L11898):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
+document.binary\qcbor\QCBOREncode_AddTB64URLTextToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_B64Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3785](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3785) · [LMX adapter: document.lm2:11880](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11880)
@@ -9052,7 +9052,7 @@ static void QCBOREncode_AddTBigFloat ( QCBOREncodeContext * pCtx , uint8_t uTagR
 **Call shape [`QCBOREncode_AddTBigFloat`](../document.lm2#L13409):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloat(input_pCtx input_uTagRequirement input_nMantissa input_nBase2Exponent)
 ```
 
 <details>
@@ -9105,7 +9105,7 @@ static void QCBOREncode_AddTBigFloatBigNum ( QCBOREncodeContext * pCtx , uint8_t
 **Call shape [`QCBOREncode_AddTBigFloatBigNum`](../document.lm2#L13294):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloatBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 <details>
@@ -9145,7 +9145,7 @@ static void QCBOREncode_AddTBigFloatBigNumToMapN ( QCBOREncodeContext * pCtx , i
 **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapN`](../document.lm2#L12834):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3603](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3603) · [LMX adapter: document.lm2:12820](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12820)
@@ -9178,7 +9178,7 @@ static void QCBOREncode_AddTBigFloatBigNumToMapSZ ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddTBigFloatBigNumToMapSZ`](../document.lm2#L12013):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloatBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3587](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3587) · [LMX adapter: document.lm2:11999](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11999)
@@ -9210,7 +9210,7 @@ static void QCBOREncode_AddTBigFloatToMapN ( QCBOREncodeContext * pCtx , int64_t
 **Call shape [`QCBOREncode_AddTBigFloatToMapN`](../document.lm2#L12917):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloatToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3516](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3516) · [LMX adapter: document.lm2:12906](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12906)
@@ -9242,7 +9242,7 @@ static void QCBOREncode_AddTBigFloatToMapSZ ( QCBOREncodeContext * pCtx , const 
 **Call shape [`QCBOREncode_AddTBigFloatToMapSZ`](../document.lm2#L12096):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
+document.binary\qcbor\QCBOREncode_AddTBigFloatToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase2Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3505](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3505) · [LMX adapter: document.lm2:12085](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12085)
@@ -9274,7 +9274,7 @@ static void QCBOREncode_AddTBinaryUUID ( QCBOREncodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBOREncode_AddTBinaryUUID`](../document.lm2#L13206):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
+document.binary\qcbor\QCBOREncode_AddTBinaryUUID(input_pCtx input_uTagRequirement input_Bytes)
 ```
 
 <details>
@@ -9312,7 +9312,7 @@ static void QCBOREncode_AddTBinaryUUIDToMapN ( QCBOREncodeContext * pCtx , int64
 **Call shape [`QCBOREncode_AddTBinaryUUIDToMapN`](../document.lm2#L12755):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
+document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapN(input_pCtx input_nLabel input_uTagRequirement input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3139) · [LMX adapter: document.lm2:12745](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12745)
@@ -9343,7 +9343,7 @@ static void QCBOREncode_AddTBinaryUUIDToMapSZ ( QCBOREncodeContext * pCtx , cons
 **Call shape [`QCBOREncode_AddTBinaryUUIDToMapSZ`](../document.lm2#L11934):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
+document.binary\qcbor\QCBOREncode_AddTBinaryUUIDToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Bytes)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3129](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3129) · [LMX adapter: document.lm2:11924](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11924)
@@ -9375,7 +9375,7 @@ static void QCBOREncode_AddTDateEpoch ( QCBOREncodeContext * pCtx , uint8_t uTag
 **Call shape [`QCBOREncode_AddTDateEpoch`](../document.lm2#L13352):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
+document.binary\qcbor\QCBOREncode_AddTDateEpoch(input_pCtx input_uTagRequirement input_nDate)
 ```
 
 <details>
@@ -9413,7 +9413,7 @@ static void QCBOREncode_AddTDateEpochToMapN ( QCBOREncodeContext * pCtx , int64_
 **Call shape [`QCBOREncode_AddTDateEpochToMapN`](../document.lm2#L12872):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
+document.binary\qcbor\QCBOREncode_AddTDateEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2974](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2974) · [LMX adapter: document.lm2:12862](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12862)
@@ -9444,7 +9444,7 @@ static void QCBOREncode_AddTDateEpochToMapSZ ( QCBOREncodeContext * pCtx , const
 **Call shape [`QCBOREncode_AddTDateEpochToMapSZ`](../document.lm2#L12051):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
+document.binary\qcbor\QCBOREncode_AddTDateEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2964](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2964) · [LMX adapter: document.lm2:12041](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12041)
@@ -9476,7 +9476,7 @@ static void QCBOREncode_AddTDateString ( QCBOREncodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBOREncode_AddTDateString`](../document.lm2#L13314):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDateString(input_pCtx input_uTagRequirement input_szDate)
 ```
 
 <details>
@@ -9514,7 +9514,7 @@ static void QCBOREncode_AddTDateStringToMapN ( QCBOREncodeContext * pCtx , int64
 **Call shape [`QCBOREncode_AddTDateStringToMapN`](../document.lm2#L12849):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDateStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3962](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3962) · [LMX adapter: document.lm2:12839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
@@ -9545,7 +9545,7 @@ static void QCBOREncode_AddTDateStringToMapSZ ( QCBOREncodeContext * pCtx , cons
 **Call shape [`QCBOREncode_AddTDateStringToMapSZ`](../document.lm2#L12028):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDateStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3952](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3952) · [LMX adapter: document.lm2:12018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
@@ -9577,7 +9577,7 @@ static void QCBOREncode_AddTDaysEpoch ( QCBOREncodeContext * pCtx , uint8_t uTag
 **Call shape [`QCBOREncode_AddTDaysEpoch`](../document.lm2#L13369):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
+document.binary\qcbor\QCBOREncode_AddTDaysEpoch(input_pCtx input_uTagRequirement input_nDays)
 ```
 
 <details>
@@ -9615,7 +9615,7 @@ static void QCBOREncode_AddTDaysEpochToMapN ( QCBOREncodeContext * pCtx , int64_
 **Call shape [`QCBOREncode_AddTDaysEpochToMapN`](../document.lm2#L12886):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
+document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapN(input_pCtx input_nLabel input_uTagRequirement input_nDays)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3031](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3031) · [LMX adapter: document.lm2:12876](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12876)
@@ -9646,7 +9646,7 @@ static void QCBOREncode_AddTDaysEpochToMapSZ ( QCBOREncodeContext * pCtx , const
 **Call shape [`QCBOREncode_AddTDaysEpochToMapSZ`](../document.lm2#L12065):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
+document.binary\qcbor\QCBOREncode_AddTDaysEpochToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nDays)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3021](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3021) · [LMX adapter: document.lm2:12055](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12055)
@@ -9678,7 +9678,7 @@ static void QCBOREncode_AddTDaysString ( QCBOREncodeContext * pCtx , uint8_t uTa
 **Call shape [`QCBOREncode_AddTDaysString`](../document.lm2#L13328):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDaysString(input_pCtx input_uTagRequirement input_szDate)
 ```
 
 <details>
@@ -9716,7 +9716,7 @@ static void QCBOREncode_AddTDaysStringToMapN ( QCBOREncodeContext * pCtx , int64
 **Call shape [`QCBOREncode_AddTDaysStringToMapN`](../document.lm2#L12857):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDaysStringToMapN(input_pCtx input_nLabel input_uTagRequirement input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4016](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4016) · [LMX adapter: document.lm2:12839](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12839)
@@ -9747,7 +9747,7 @@ static void QCBOREncode_AddTDaysStringToMapSZ ( QCBOREncodeContext * pCtx , cons
 **Call shape [`QCBOREncode_AddTDaysStringToMapSZ`](../document.lm2#L12036):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
+document.binary\qcbor\QCBOREncode_AddTDaysStringToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_szDate)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4006](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4006) · [LMX adapter: document.lm2:12018](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12018)
@@ -9780,7 +9780,7 @@ static void QCBOREncode_AddTDecimalFraction ( QCBOREncodeContext * pCtx , uint8_
 **Call shape [`QCBOREncode_AddTDecimalFraction`](../document.lm2#L13389):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFraction(input_pCtx input_uTagRequirement input_nMantissa input_nBase10Exponent)
 ```
 
 <details>
@@ -9837,7 +9837,7 @@ static void QCBOREncode_AddTDecimalFractionBigNum ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddTDecimalFractionBigNum`](../document.lm2#L13274):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNum(input_pCtx input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 <details>
@@ -9877,7 +9877,7 @@ static void QCBOREncode_AddTDecimalFractionBigNumToMapN ( QCBOREncodeContext * p
 **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapN`](../document.lm2#L12816):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapN(input_pCtx input_nLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3422](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3422) · [LMX adapter: document.lm2:12802](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12802)
@@ -9910,7 +9910,7 @@ static void QCBOREncode_AddTDecimalFractionBigNumToMapSZ ( QCBOREncodeContext * 
 **Call shape [`QCBOREncode_AddTDecimalFractionBigNumToMapSZ`](../document.lm2#L11995):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFractionBigNumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Mantissa input_bIsNegative input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3406](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3406) · [LMX adapter: document.lm2:11981](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11981)
@@ -9942,7 +9942,7 @@ static void QCBOREncode_AddTDecimalFractionToMapN ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddTDecimalFractionToMapN`](../document.lm2#L12902):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapN(input_pCtx input_nLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3332](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3332) · [LMX adapter: document.lm2:12891](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12891)
@@ -9974,7 +9974,7 @@ static void QCBOREncode_AddTDecimalFractionToMapSZ ( QCBOREncodeContext * pCtx ,
 **Call shape [`QCBOREncode_AddTDecimalFractionToMapSZ`](../document.lm2#L12081):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
+document.binary\qcbor\QCBOREncode_AddTDecimalFractionToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_nMantissa input_nBase10Exponent)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3318](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3318) · [LMX adapter: document.lm2:12070](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12070)
@@ -10006,7 +10006,7 @@ static void QCBOREncode_AddTMIMEData ( QCBOREncodeContext * pCtx , uint8_t uTagR
 **Call shape [`QCBOREncode_AddTMIMEData`](../document.lm2#L13221):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddTMIMEData(input_pCtx input_uTagRequirement input_MIMEData)
 ```
 
 <details>
@@ -10059,7 +10059,7 @@ static void QCBOREncode_AddTMIMEDataToMapN ( QCBOREncodeContext * pCtx , int64_t
 **Call shape [`QCBOREncode_AddTMIMEDataToMapN`](../document.lm2#L12769):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapN(input_pCtx input_nLabel input_uTagRequirement input_MIMEData)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3908](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3908) · [LMX adapter: document.lm2:12759](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12759)
@@ -10090,7 +10090,7 @@ static void QCBOREncode_AddTMIMEDataToMapSZ ( QCBOREncodeContext * pCtx , const 
 **Call shape [`QCBOREncode_AddTMIMEDataToMapSZ`](../document.lm2#L11948):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
+document.binary\qcbor\QCBOREncode_AddTMIMEDataToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_MIMEData)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3898](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3898) · [LMX adapter: document.lm2:11938](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11938)
@@ -10122,7 +10122,7 @@ static void QCBOREncode_AddTNegativeBignum ( QCBOREncodeContext * pCtx , uint8_t
 **Call shape [`QCBOREncode_AddTNegativeBignum`](../document.lm2#L13183):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTNegativeBignum(input_pCtx input_uTagRequirement input_BigNumber)
 ```
 
 <details>
@@ -10173,7 +10173,7 @@ static void QCBOREncode_AddTNegativeBignumToMapN ( QCBOREncodeContext * pCtx , i
 **Call shape [`QCBOREncode_AddTNegativeBignumToMapN`](../document.lm2#L12733):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3256](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3256) · [LMX adapter: document.lm2:12723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
@@ -10204,7 +10204,7 @@ static void QCBOREncode_AddTNegativeBignumToMapSZ ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddTNegativeBignumToMapSZ`](../document.lm2#L11912):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTNegativeBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3246](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3246) · [LMX adapter: document.lm2:11902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
@@ -10236,7 +10236,7 @@ static void QCBOREncode_AddTPositiveBignum ( QCBOREncodeContext * pCtx , uint8_t
 **Call shape [`QCBOREncode_AddTPositiveBignum`](../document.lm2#L13191):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTPositiveBignum(input_pCtx input_uTagRequirement input_BigNumber)
 ```
 
 <details>
@@ -10286,7 +10286,7 @@ static void QCBOREncode_AddTPositiveBignumToMapN ( QCBOREncodeContext * pCtx , i
 **Call shape [`QCBOREncode_AddTPositiveBignumToMapN`](../document.lm2#L12741):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapN(input_pCtx input_nLabel input_uTagRequirement input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3196](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3196) · [LMX adapter: document.lm2:12723](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12723)
@@ -10317,7 +10317,7 @@ static void QCBOREncode_AddTPositiveBignumToMapSZ ( QCBOREncodeContext * pCtx , 
 **Call shape [`QCBOREncode_AddTPositiveBignumToMapSZ`](../document.lm2#L11920):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
+document.binary\qcbor\QCBOREncode_AddTPositiveBignumToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_BigNumber)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3186](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3186) · [LMX adapter: document.lm2:11902](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11902)
@@ -10349,7 +10349,7 @@ static void QCBOREncode_AddTRegex ( QCBOREncodeContext * pCtx , uint8_t uTagRequ
 **Call shape [`QCBOREncode_AddTRegex`](../document.lm2#L13236):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
+document.binary\qcbor\QCBOREncode_AddTRegex(input_pCtx input_uTagRequirement input_Regex)
 ```
 
 <details>
@@ -10387,7 +10387,7 @@ static void QCBOREncode_AddTRegexToMapN ( QCBOREncodeContext * pCtx , int64_t nL
 **Call shape [`QCBOREncode_AddTRegexToMapN`](../document.lm2#L12783):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
+document.binary\qcbor\QCBOREncode_AddTRegexToMapN(input_pCtx input_nLabel input_uTagRequirement input_Regex)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3853](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3853) · [LMX adapter: document.lm2:12773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12773)
@@ -10418,7 +10418,7 @@ static void QCBOREncode_AddTRegexToMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddTRegexToMapSZ`](../document.lm2#L11962):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
+document.binary\qcbor\QCBOREncode_AddTRegexToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_Regex)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3843](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3843) · [LMX adapter: document.lm2:11952](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11952)
@@ -10450,7 +10450,7 @@ static void QCBOREncode_AddTURI ( QCBOREncodeContext * pCtx , uint8_t uTagRequir
 **Call shape [`QCBOREncode_AddTURI`](../document.lm2#L13252):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
+document.binary\qcbor\QCBOREncode_AddTURI(input_pCtx input_uTagRequirement input_URI)
 ```
 
 <details>
@@ -10488,7 +10488,7 @@ static void QCBOREncode_AddTURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLab
 **Call shape [`QCBOREncode_AddTURIToMapN`](../document.lm2#L12797):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
+document.binary\qcbor\QCBOREncode_AddTURIToMapN(input_pCtx input_nLabel input_uTagRequirement input_URI)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3685](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3685) · [LMX adapter: document.lm2:12787](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12787)
@@ -10519,7 +10519,7 @@ static void QCBOREncode_AddTURIToMapSZ ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddTURIToMapSZ`](../document.lm2#L11976):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
+document.binary\qcbor\QCBOREncode_AddTURIToMapSZ(input_pCtx input_szLabel input_uTagRequirement input_URI)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3675](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3675) · [LMX adapter: document.lm2:11966](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11966)
@@ -10550,7 +10550,7 @@ static void QCBOREncode_AddTag ( QCBOREncodeContext * pCtx , uint64_t uTag )
 **Call shape [`QCBOREncode_AddTag`](../document.lm2#L13078):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
+document.binary\qcbor\QCBOREncode_AddTag(input_pCtx input_uTag)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2803](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2803) · [LMX adapter: document.lm2:13064](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13064)
@@ -10581,7 +10581,7 @@ static void QCBOREncode_AddText ( QCBOREncodeContext * pCtx , UsefulBufC Text )
 **Call shape [`QCBOREncode_AddText`](../document.lm2#L11280):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
+document.binary\qcbor\QCBOREncode_AddText(input_pCtx input_Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2741](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2741) · [LMX adapter: document.lm2:11261](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11261)
@@ -10613,7 +10613,7 @@ static void QCBOREncode_AddTextToMap ( QCBOREncodeContext * pCtx , const char * 
 **Call shape [`QCBOREncode_AddTextToMap`](../document.lm2#L11577):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
+document.binary\qcbor\QCBOREncode_AddTextToMap(input_pCtx input_szLabel input_Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2756](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2756) · [LMX adapter: document.lm2:11568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
@@ -10643,7 +10643,7 @@ static void QCBOREncode_AddTextToMapN ( QCBOREncodeContext * pCtx , int64_t nLab
 **Call shape [`QCBOREncode_AddTextToMapN`](../document.lm2#L12463):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
+document.binary\qcbor\QCBOREncode_AddTextToMapN(input_pCtx input_nLabel input_Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2762](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2762) · [LMX adapter: document.lm2:12455](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12455)
@@ -10673,7 +10673,7 @@ static void QCBOREncode_AddTextToMapSZ ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddTextToMapSZ`](../document.lm2#L11584):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
+document.binary\qcbor\QCBOREncode_AddTextToMapSZ(input_pCtx input_szLabel input_Text)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2747](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2747) · [LMX adapter: document.lm2:11568](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11568)
@@ -10704,7 +10704,7 @@ static void QCBOREncode_AddUInt64 ( QCBOREncodeContext * pCtx , uint64_t uNum )
 **Call shape [`QCBOREncode_AddUInt64`](../document.lm2#L13060):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
+document.binary\qcbor\QCBOREncode_AddUInt64(input_pCtx input_uNum)
 ```
 
 <details>
@@ -10746,7 +10746,7 @@ static void QCBOREncode_AddUInt64ToMap ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_AddUInt64ToMap`](../document.lm2#L11868):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
+document.binary\qcbor\QCBOREncode_AddUInt64ToMap(input_pCtx input_szLabel input_uNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2725](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2725) · [LMX adapter: document.lm2:11859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
@@ -10776,7 +10776,7 @@ static void QCBOREncode_AddUInt64ToMapN ( QCBOREncodeContext * pCtx , int64_t nL
 **Call shape [`QCBOREncode_AddUInt64ToMapN`](../document.lm2#L12696):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
+document.binary\qcbor\QCBOREncode_AddUInt64ToMapN(input_pCtx input_nLabel input_uNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2731](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2731) · [LMX adapter: document.lm2:12688](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12688)
@@ -10806,7 +10806,7 @@ static void QCBOREncode_AddUInt64ToMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_AddUInt64ToMapSZ`](../document.lm2#L11875):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
+document.binary\qcbor\QCBOREncode_AddUInt64ToMapSZ(input_pCtx input_szLabel input_uNum)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2716](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2716) · [LMX adapter: document.lm2:11859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11859)
@@ -10837,7 +10837,7 @@ static void QCBOREncode_AddURI ( QCBOREncodeContext * pCtx , UsefulBufC URI )
 **Call shape [`QCBOREncode_AddURI`](../document.lm2#L11291):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
+document.binary\qcbor\QCBOREncode_AddURI(input_pCtx input_URI)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3695](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3695) · [LMX adapter: document.lm2:11284](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11284)
@@ -10869,7 +10869,7 @@ static void QCBOREncode_AddURIToMap ( QCBOREncodeContext * pCtx , const char * s
 **Call shape [`QCBOREncode_AddURIToMap`](../document.lm2#L11597):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
+document.binary\qcbor\QCBOREncode_AddURIToMap(input_pCtx input_szLabel input_URI)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3701](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3701) · [LMX adapter: document.lm2:11588](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11588)
@@ -10901,7 +10901,7 @@ static void QCBOREncode_AddURIToMapN ( QCBOREncodeContext * pCtx , int64_t nLabe
 **Call shape [`QCBOREncode_AddURIToMapN`](../document.lm2#L12476):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
+document.binary\qcbor\QCBOREncode_AddURIToMapN(input_pCtx input_nLabel input_URI)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3709](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3709) · [LMX adapter: document.lm2:12467](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12467)
@@ -10931,7 +10931,7 @@ static void QCBOREncode_AddUndef ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_AddUndef`](../document.lm2#L14097):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
+document.binary\qcbor\QCBOREncode_AddUndef(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4126](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4126) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -10962,7 +10962,7 @@ static void QCBOREncode_AddUndefToMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_AddUndefToMap`](../document.lm2#L11358):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_AddUndefToMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4139](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4139) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -10991,7 +10991,7 @@ static void QCBOREncode_AddUndefToMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_AddUndefToMapN`](../document.lm2#L12286):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_AddUndefToMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4145](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4145) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -11020,7 +11020,7 @@ static void QCBOREncode_AddUndefToMapSZ ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_AddUndefToMapSZ`](../document.lm2#L11364):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_AddUndefToMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4132](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4132) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -11050,7 +11050,7 @@ static void QCBOREncode_BstrWrap ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_BstrWrap`](../document.lm2#L14116):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
+document.binary\qcbor\QCBOREncode_BstrWrap(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4291](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4291) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -11081,7 +11081,7 @@ static void QCBOREncode_BstrWrapInMap ( QCBOREncodeContext * pCtx , const char *
 **Call shape [`QCBOREncode_BstrWrapInMap`](../document.lm2#L11371):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_BstrWrapInMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4304](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4304) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -11110,7 +11110,7 @@ static void QCBOREncode_BstrWrapInMapN ( QCBOREncodeContext * pCtx , int64_t nLa
 **Call shape [`QCBOREncode_BstrWrapInMapN`](../document.lm2#L12292):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_BstrWrapInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4310](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4310) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -11139,7 +11139,7 @@ static void QCBOREncode_BstrWrapInMapSZ ( QCBOREncodeContext * pCtx , const char
 **Call shape [`QCBOREncode_BstrWrapInMapSZ`](../document.lm2#L11377):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_BstrWrapInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4297) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -11169,7 +11169,7 @@ void QCBOREncode_CancelBstrWrap ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_CancelBstrWrap`](../document.lm2#L14125):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
+document.binary\qcbor\QCBOREncode_CancelBstrWrap(input_pCtx)
 ```
 
 <details>
@@ -11208,7 +11208,7 @@ static void QCBOREncode_CloseArray ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_CloseArray`](../document.lm2#L14135):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
+document.binary\qcbor\QCBOREncode_CloseArray(input_pCtx)
 ```
 
 <details>
@@ -11250,7 +11250,7 @@ static void QCBOREncode_CloseArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_CloseArrayIndefiniteLength`](../document.lm2#L14142):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
+document.binary\qcbor\QCBOREncode_CloseArrayIndefiniteLength(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4248) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -11279,7 +11279,7 @@ static void QCBOREncode_CloseBstrWrap ( QCBOREncodeContext * pCtx , UsefulBufC *
 **Call shape [`QCBOREncode_CloseBstrWrap`](../document.lm2#L13017):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
+document.binary\qcbor\QCBOREncode_CloseBstrWrap(input_pCtx input_pWrappedCBOR)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4317](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4317) · [LMX adapter: document.lm2:13011](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13011)
@@ -11311,7 +11311,7 @@ void QCBOREncode_CloseBstrWrap2 ( QCBOREncodeContext * pCtx , bool bIncludeCBORH
 **Call shape [`QCBOREncode_CloseBstrWrap2`](../document.lm2#L12956):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
+document.binary\qcbor\QCBOREncode_CloseBstrWrap2(input_pCtx input_bIncludeCBORHead input_pWrappedCBOR)
 ```
 
 **C implementation:** [qcbor_encode.c:926](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-926)
@@ -11342,7 +11342,7 @@ void QCBOREncode_CloseBytes ( QCBOREncodeContext * pCtx , size_t uAmount )
 **Call shape [`QCBOREncode_CloseBytes`](../document.lm2#L13047):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
+document.binary\qcbor\QCBOREncode_CloseBytes(input_pCtx input_uAmount)
 ```
 
 **C implementation:** [qcbor_encode.c:1019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1019)
@@ -11372,7 +11372,7 @@ static void QCBOREncode_CloseMap ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_CloseMap`](../document.lm2#L14151):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
+document.binary\qcbor\QCBOREncode_CloseMap(input_pCtx)
 ```
 
 <details>
@@ -11414,7 +11414,7 @@ static void QCBOREncode_CloseMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_CloseMapIndefiniteLength`](../document.lm2#L14158):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
+document.binary\qcbor\QCBOREncode_CloseMapIndefiniteLength(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4284](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4284) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -11449,7 +11449,7 @@ UsefulBufC QCBOREncode_EncodeHead ( UsefulBuf Buffer , uint8_t uMajorType , uint
 **Call shape [`QCBOREncode_EncodeHead`](../document.lm2#L8979):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
+document.binary\qcbor\QCBOREncode_EncodeHead(input_Buffer input_uMajorType input_uMinLen input_uNumber)
 ```
 
 <details>
@@ -11550,7 +11550,7 @@ The third type are due to limits in this implementation.
 **Call shape [`QCBOREncode_Finish`](../document.lm2#L13007):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
+document.binary\qcbor\QCBOREncode_Finish(input_pCtx input_pEncodedCBOR)
 ```
 
 <details>
@@ -11615,7 +11615,7 @@ size of the encoded output.
 **Call shape [`QCBOREncode_FinishGetSize`](../document.lm2#L13032):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
+document.binary\qcbor\QCBOREncode_FinishGetSize(input_pCtx input_uEncodedLen)
 ```
 
 <a id="worked-capi_a540d99b5d4e2cfc"></a>
@@ -11625,11 +11625,11 @@ Collect the inputs of `QCBOREncode_FinishGetSize` in one method description.
 
 ```lm2
 ReadQCBOREncodeFinishGetSize:
-    pCtx :@document\binary\qcbor\QCBOREncodeContext
+    pCtx :@document.binary\qcbor\QCBOREncodeContext
     uEncodedLen :@size_t
-    return: document\binary\qcbor\QCBORError
+    return: document.binary\qcbor\QCBORError
     run:
-        return: document\binary\qcbor\QCBOREncode_FinishGetSize(pCtx uEncodedLen)
+        return: document.binary\qcbor\QCBOREncode_FinishGetSize(pCtx uEncodedLen)
 ```
 
 Calling `run` yields a `QCBORError` value that another method of the same input type can receive.
@@ -11676,7 +11676,7 @@ encoding before QCBOREncode_Finish() is called.
 **Call shape [`QCBOREncode_GetErrorState`](../document.lm2#L14031):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
+document.binary\qcbor\QCBOREncode_GetErrorState(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4364](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4364) · [LMX adapter: document.lm2:14022](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14022)
@@ -11707,7 +11707,7 @@ void QCBOREncode_Init ( QCBOREncodeContext * pCtx , UsefulBuf Storage )
 **Call shape [`QCBOREncode_Init`](../document.lm2#L11147):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
+document.binary\qcbor\QCBOREncode_Init(input_pCtx input_Storage)
 ```
 
 <details>
@@ -11756,7 +11756,7 @@ for output size calculation. This returns 1 when that is the true, and 0 if not.
 **Call shape [`QCBOREncode_IsBufferNULL`](../document.lm2#L14055):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
+document.binary\qcbor\QCBOREncode_IsBufferNULL(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4350](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4350) · [LMX adapter: document.lm2:14047](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14047)
@@ -11786,7 +11786,7 @@ static void QCBOREncode_OpenArray ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_OpenArray`](../document.lm2#L14165):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
+document.binary\qcbor\QCBOREncode_OpenArray(input_pCtx)
 ```
 
 <details>
@@ -11840,28 +11840,28 @@ QcborArray:
     return: int
     run:
         bytes :[32]uint8_t
-        storage :document\binary\qcbor\UsefulBuf
+        storage :document.binary\qcbor\UsefulBuf
         storage\ptr := @bytes[0]
         storage\len := 32
-        encoded :document\binary\qcbor\UsefulBufC
-        encoder :document\binary\qcbor\QCBOREncodeContext
-        decoder :document\binary\qcbor\QCBORDecodeContext
+        encoded :document.binary\qcbor\UsefulBufC
+        encoder :document.binary\qcbor\QCBOREncodeContext
+        decoder :document.binary\qcbor\QCBORDecodeContext
         int64_t:
             first := 0
             second := 0
-        document\binary\QCBOREncode_Init(@encoder, storage)
-        document\binary\QCBOREncode_OpenArray(@encoder)
-        document\binary\QCBOREncode_AddInt64(@encoder, 7)
-        document\binary\QCBOREncode_AddInt64(@encoder, -2)
-        document\binary\QCBOREncode_CloseArray(@encoder)
-        Standard\assert(document\binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
+        document.binary\QCBOREncode_Init(@encoder, storage)
+        document.binary\QCBOREncode_OpenArray(@encoder)
+        document.binary\QCBOREncode_AddInt64(@encoder, 7)
+        document.binary\QCBOREncode_AddInt64(@encoder, -2)
+        document.binary\QCBOREncode_CloseArray(@encoder)
+        Standard\assert(document.binary\QCBOREncode_Finish(@encoder, @encoded) = QcborNative\QCBOR_SUCCESS())
         Standard\assert(encoded\len = 3 && bytes[0] = 0x82 && bytes[1] = 7 && bytes[2] = 0x21)
-        document\binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
-        document\binary\QCBORDecode_EnterArray(@decoder, 0)
-        document\binary\QCBORDecode_GetInt64(@decoder, @first)
-        document\binary\QCBORDecode_GetInt64(@decoder, @second)
-        document\binary\QCBORDecode_ExitArray(@decoder)
-        Standard\assert(document\binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
+        document.binary\QCBORDecode_Init(@decoder, encoded, QcborNative\QCBOR_DECODE_MODE_NORMAL())
+        document.binary\QCBORDecode_EnterArray(@decoder, 0)
+        document.binary\QCBORDecode_GetInt64(@decoder, @first)
+        document.binary\QCBORDecode_GetInt64(@decoder, @second)
+        document.binary\QCBORDecode_ExitArray(@decoder)
+        Standard\assert(document.binary\QCBORDecode_Finish(@decoder) = QcborNative\QCBOR_SUCCESS() && first = 7 && second = -2)
         Standard\puts("QCBOR array: 7, -2; 3 bytes")
         return: 0
 ```
@@ -11892,7 +11892,7 @@ static void QCBOREncode_OpenArrayInMap ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_OpenArrayInMap`](../document.lm2#L11384):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayInMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4166](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4166) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -11921,7 +11921,7 @@ static void QCBOREncode_OpenArrayInMapN ( QCBOREncodeContext * pCtx , int64_t nL
 **Call shape [`QCBOREncode_OpenArrayInMapN`](../document.lm2#L12298):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4173](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4173) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -11950,7 +11950,7 @@ static void QCBOREncode_OpenArrayInMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_OpenArrayInMapSZ`](../document.lm2#L11390):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4159](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4159) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -11980,7 +11980,7 @@ static void QCBOREncode_OpenArrayIndefiniteLength ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_OpenArrayIndefiniteLength`](../document.lm2#L14173):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
+document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLength(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4219) · [LMX adapter: document.lm2:14081](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14081)
@@ -12011,7 +12011,7 @@ static void QCBOREncode_OpenArrayIndefiniteLengthInMap ( QCBOREncodeContext * pC
 **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMap`](../document.lm2#L11397):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4233](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4233) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12040,7 +12040,7 @@ static void QCBOREncode_OpenArrayIndefiniteLengthInMapN ( QCBOREncodeContext * p
 **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapN`](../document.lm2#L12304):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4240](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4240) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -12069,7 +12069,7 @@ static void QCBOREncode_OpenArrayIndefiniteLengthInMapSZ ( QCBOREncodeContext * 
 **Call shape [`QCBOREncode_OpenArrayIndefiniteLengthInMapSZ`](../document.lm2#L11403):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenArrayIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4225](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4225) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12100,7 +12100,7 @@ void QCBOREncode_OpenBytes ( QCBOREncodeContext * pCtx , UsefulBuf * pPlace )
 **Call shape [`QCBOREncode_OpenBytes`](../document.lm2#L12979):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
+document.binary\qcbor\QCBOREncode_OpenBytes(input_pCtx input_pPlace)
 ```
 
 <details>
@@ -12137,7 +12137,7 @@ static void QCBOREncode_OpenBytesInMapN ( QCBOREncodeContext * pCtx , int64_t nL
 **Call shape [`QCBOREncode_OpenBytesInMapN`](../document.lm2#L12683):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
+document.binary\qcbor\QCBOREncode_OpenBytesInMapN(input_pCtx input_nLabel input_pPlace)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3082](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3082) · [LMX adapter: document.lm2:12675](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12675)
@@ -12167,7 +12167,7 @@ static void QCBOREncode_OpenBytesInMapSZ ( QCBOREncodeContext * pCtx , const cha
 **Call shape [`QCBOREncode_OpenBytesInMapSZ`](../document.lm2#L11854):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
+document.binary\qcbor\QCBOREncode_OpenBytesInMapSZ(input_pCtx input_szLabel input_pPlace)
 ```
 
 **Implementation in header:** [qcbor_encode.h:3073](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-3073) · [LMX adapter: document.lm2:11846](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11846)
@@ -12197,7 +12197,7 @@ static void QCBOREncode_OpenMap ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_OpenMap`](../document.lm2#L14184):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
+document.binary\qcbor\QCBOREncode_OpenMap(input_pCtx)
 ```
 
 <details>
@@ -12245,7 +12245,7 @@ static void QCBOREncode_OpenMapInMap ( QCBOREncodeContext * pCtx , const char * 
 **Call shape [`QCBOREncode_OpenMapInMap`](../document.lm2#L11410):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenMapInMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4200](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4200) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12274,7 +12274,7 @@ static void QCBOREncode_OpenMapInMapN ( QCBOREncodeContext * pCtx , int64_t nLab
 **Call shape [`QCBOREncode_OpenMapInMapN`](../document.lm2#L12310):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_OpenMapInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4206) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -12303,7 +12303,7 @@ static void QCBOREncode_OpenMapInMapSZ ( QCBOREncodeContext * pCtx , const char 
 **Call shape [`QCBOREncode_OpenMapInMapSZ`](../document.lm2#L11416):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenMapInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4193](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4193) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12333,7 +12333,7 @@ static void QCBOREncode_OpenMapIndefiniteLength ( QCBOREncodeContext * pCtx )
 **Call shape [`QCBOREncode_OpenMapIndefiniteLength`](../document.lm2#L14192):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
+document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(input_pCtx)
 ```
 
 <a id="worked-capi_f5c16c4e87434922"></a>
@@ -12343,7 +12343,7 @@ Call `QCBOREncode_OpenMapIndefiniteLength` only after a settings change.
 
 ```lm2
 if: settingsChanged
-    document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx)
+    document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLength(pCtx)
     settingsChanged := 0
 ```
 
@@ -12377,7 +12377,7 @@ static void QCBOREncode_OpenMapIndefiniteLengthInMap ( QCBOREncodeContext * pCtx
 **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMap`](../document.lm2#L11423):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMap(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4269](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4269) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12406,7 +12406,7 @@ static void QCBOREncode_OpenMapIndefiniteLengthInMapN ( QCBOREncodeContext * pCt
 **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapN`](../document.lm2#L12316):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
+document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapN(input_pCtx input_nLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4276](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4276) · [LMX adapter: document.lm2:12274](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12274)
@@ -12435,7 +12435,7 @@ static void QCBOREncode_OpenMapIndefiniteLengthInMapSZ ( QCBOREncodeContext * pC
 **Call shape [`QCBOREncode_OpenMapIndefiniteLengthInMapSZ`](../document.lm2#L11429):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
+document.binary\qcbor\QCBOREncode_OpenMapIndefiniteLengthInMapSZ(input_pCtx input_szLabel)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4261](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4261) · [LMX adapter: document.lm2:11338](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-11338)
@@ -12467,7 +12467,7 @@ void QCBOREncode_Private_AddBuffer ( QCBOREncodeContext * pCtx , uint8_t uMajorT
 **Call shape [`QCBOREncode_Private_AddBuffer`](../document.lm2#L13145):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
+document.binary\qcbor\QCBOREncode_Private_AddBuffer(input_pCtx input_uMajorType input_Bytes)
 ```
 
 **C implementation:** [qcbor_encode.c:622](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-622)
@@ -12502,7 +12502,7 @@ void QCBOREncode_Private_AddExpMantissa ( QCBOREncodeContext * pCtx , uint64_t u
 **Call shape [`QCBOREncode_Private_AddExpMantissa`](../document.lm2#L13098):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
+document.binary\qcbor\QCBOREncode_Private_AddExpMantissa(input_pCtx input_uTag input_BigNumMantissa input_bBigNumIsNegative input_nMantissa input_nExponent)
 ```
 
 **C implementation:** [qcbor_encode.c:710](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-710)
@@ -12533,7 +12533,7 @@ void QCBOREncode_Private_AddPreferredDouble ( QCBOREncodeContext * pMe , const d
 **Call shape [`QCBOREncode_Private_AddPreferredDouble`](../document.lm2#L12109):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
+document.binary\qcbor\QCBOREncode_Private_AddPreferredDouble(input_pMe input_dNum)
 ```
 
 <details>
@@ -12571,7 +12571,7 @@ void QCBOREncode_Private_AddPreferredFloat ( QCBOREncodeContext * pMe , const fl
 **Call shape [`QCBOREncode_Private_AddPreferredFloat`](../document.lm2#L12122):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
+document.binary\qcbor\QCBOREncode_Private_AddPreferredFloat(input_pMe input_fNum)
 ```
 
 <details>
@@ -12610,7 +12610,7 @@ static inline void QCBOREncode_Private_AddType7 ( QCBOREncodeContext * pMe , con
 **Call shape [`QCBOREncode_Private_AddType7`](../document.lm2#L12183):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
+document.binary\qcbor\QCBOREncode_Private_AddType7(input_pMe input_uMinLen input_uArgument)
 ```
 
 **Implementation in header:** [qcbor_encode.h:2629](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-2629) · [LMX adapter: document.lm2:12171](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-12171)
@@ -12643,7 +12643,7 @@ void QCBOREncode_Private_AppendCBORHead ( QCBOREncodeContext * pMe , const uint8
 **Call shape [`QCBOREncode_Private_AppendCBORHead`](../document.lm2#L12200):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
+document.binary\qcbor\QCBOREncode_Private_AppendCBORHead(input_pMe input_uMajorType input_uArgument input_uMinLen)
 ```
 
 <details>
@@ -12681,7 +12681,7 @@ void QCBOREncode_Private_CloseMapOrArray ( QCBOREncodeContext * pCtx , uint8_t u
 **Call shape [`QCBOREncode_Private_CloseMapOrArray`](../document.lm2#L13110):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
+document.binary\qcbor\QCBOREncode_Private_CloseMapOrArray(input_pCtx input_uMajorType)
 ```
 
 **C implementation:** [qcbor_encode.c:915](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-915)
@@ -12712,7 +12712,7 @@ void QCBOREncode_Private_CloseMapOrArrayIndefiniteLength ( QCBOREncodeContext * 
 **Call shape [`QCBOREncode_Private_CloseMapOrArrayIndefiniteLength`](../document.lm2#L13117):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
+document.binary\qcbor\QCBOREncode_Private_CloseMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
 ```
 
 **C implementation:** [qcbor_encode.c:1042](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-1042)
@@ -12743,7 +12743,7 @@ void QCBOREncode_Private_OpenMapOrArray ( QCBOREncodeContext * pCtx , uint8_t uM
 **Call shape [`QCBOREncode_Private_OpenMapOrArray`](../document.lm2#L13124):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
+document.binary\qcbor\QCBOREncode_Private_OpenMapOrArray(input_pCtx input_uMajorType)
 ```
 
 **C implementation:** [qcbor_encode.c:752](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-752)
@@ -12774,7 +12774,7 @@ void QCBOREncode_Private_OpenMapOrArrayIndefiniteLength ( QCBOREncodeContext * p
 **Call shape [`QCBOREncode_Private_OpenMapOrArrayIndefiniteLength`](../document.lm2#L13131):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
+document.binary\qcbor\QCBOREncode_Private_OpenMapOrArrayIndefiniteLength(input_pCtx input_uMajorType)
 ```
 
 **C implementation:** [qcbor_encode.c:797](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_encode.c&lang=en#line-797)
@@ -12810,7 +12810,7 @@ to QCBOREncode_Init().
 **Call shape [`QCBOREncode_RetrieveOutputStorage`](../document.lm2#L14043):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
+document.binary\qcbor\QCBOREncode_RetrieveOutputStorage(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4357) · [LMX adapter: document.lm2:14035](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14035)
@@ -12843,7 +12843,7 @@ UsefulBufC QCBOREncode_SubString ( QCBOREncodeContext * pCtx , const size_t uSta
 **Call shape [`QCBOREncode_SubString`](../document.lm2#L12149):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
+document.binary\qcbor\QCBOREncode_SubString(input_pCtx input_uStart)
 ```
 
 <details>
@@ -12925,7 +12925,7 @@ they are closed. This insertion will make the offsets incorrect.
 **Call shape [`QCBOREncode_Tell`](../document.lm2#L14077):**
 
 ```lm2
-document\binary\qcbor\QCBOREncode_Tell(input_pCtx)
+document.binary\qcbor\QCBOREncode_Tell(input_pCtx)
 ```
 
 **Implementation in header:** [qcbor_encode.h:4385](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_encode.h&lang=en#line-4385) · [LMX adapter: document.lm2:14059](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14059)
@@ -12956,7 +12956,7 @@ static inline int QCBOR_Int64ToInt16 ( int64_t src , int16_t * dest )
 **Call shape [`QCBOR_Int64ToInt16`](../document.lm2#L9006):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToInt16(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1431](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1431) · [LMX adapter: document.lm2:8998](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8998)
@@ -12992,7 +12992,7 @@ an int64_t unless the integer is in the range of `INT64_MAX` and
 **Call shape [`QCBOR_Int64ToInt32`](../document.lm2#L9021):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToInt32(input_src input_dest)
 ```
 
 <details>
@@ -13061,7 +13061,7 @@ static inline int QCBOR_Int64ToInt8 ( int64_t src , int8_t * dest )
 **Call shape [`QCBOR_Int64ToInt8`](../document.lm2#L9034):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToInt8(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1442](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1442) · [LMX adapter: document.lm2:9026](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9026)
@@ -13094,7 +13094,7 @@ static inline int QCBOR_Int64ToUInt16 ( int64_t src , uint16_t * dest )
 **Call shape [`QCBOR_Int64ToUInt16`](../document.lm2#L9048):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToUInt16(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1470](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1470) · [LMX adapter: document.lm2:9039](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9039)
@@ -13125,7 +13125,7 @@ static inline int QCBOR_Int64ToUInt32 ( int64_t src , uint32_t * dest )
 **Call shape [`QCBOR_Int64ToUInt32`](../document.lm2#L9061):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToUInt32(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1453](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1453) · [LMX adapter: document.lm2:9053](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9053)
@@ -13156,7 +13156,7 @@ static inline int QCBOR_Int64ToUInt64 ( int64_t src , uint64_t * dest )
 **Call shape [`QCBOR_Int64ToUInt64`](../document.lm2#L9074):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToUInt64(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1492](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1492) · [LMX adapter: document.lm2:9066](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9066)
@@ -13187,7 +13187,7 @@ static inline int QCBOR_Int64ToUInt8 ( int64_t src , uint8_t * dest )
 **Call shape [`QCBOR_Int64ToUInt8`](../document.lm2#L9087):**
 
 ```lm2
-document\binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
+document.binary\qcbor\QCBOR_Int64ToUInt8(input_src input_dest)
 ```
 
 **Implementation in header:** [qcbor_decode.h:1481](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2Fqcbor_decode.h&lang=en#line-1481) · [LMX adapter: document.lm2:9079](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-9079)
@@ -13219,7 +13219,7 @@ static inline UsefulBuf UsefulBufC_Unconst ( const UsefulBufC UBC )
 **Call shape [`UsefulBufC_Unconst`](../document.lm2#L8779):**
 
 ```lm2
-document\binary\qcbor\UsefulBufC_Unconst(input_UBC)
+document.binary\qcbor\UsefulBufC_Unconst(input_UBC)
 ```
 
 **Implementation in header:** [UsefulBuf.h:697](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-697) · [LMX adapter: document.lm2:8773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8773)
@@ -13255,7 +13255,7 @@ is a crusty corner of C.
 **Call shape [`UsefulBufUtil_CopyDoubleToUint64`](../document.lm2#L8827):**
 
 ```lm2
-document\binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
+document.binary\qcbor\UsefulBufUtil_CopyDoubleToUint64(input_d)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1953](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1953) · [LMX adapter: document.lm2:8819](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8819)
@@ -13291,7 +13291,7 @@ is a crusty corner of C.
 **Call shape [`UsefulBufUtil_CopyFloatToUint32`](../document.lm2#L8840):**
 
 ```lm2
-document\binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
+document.binary\qcbor\UsefulBufUtil_CopyFloatToUint32(input_f)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1946](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1946) · [LMX adapter: document.lm2:8832](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8832)
@@ -13327,7 +13327,7 @@ is a crusty corner of C.
 **Call shape [`UsefulBufUtil_CopyUint32ToFloat`](../document.lm2#L14437):**
 
 ```lm2
-document\binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
+document.binary\qcbor\UsefulBufUtil_CopyUint32ToFloat(input_u32)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1967](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1967) · [LMX adapter: document.lm2:14429](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14429)
@@ -13363,7 +13363,7 @@ is a crusty corner of C.
 **Call shape [`UsefulBufUtil_CopyUint64ToDouble`](../document.lm2#L14450):**
 
 ```lm2
-document\binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
+document.binary\qcbor\UsefulBufUtil_CopyUint64ToDouble(input_u64)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1960](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1960) · [LMX adapter: document.lm2:14442](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14442)
@@ -13408,7 +13408,7 @@ non-matching byte like `memcmp`() ).
 **Call shape [`UsefulBuf_Compare`](../document.lm2#L8769):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
+document.binary\qcbor\UsefulBuf_Compare(input_UB1 input_UB2)
 ```
 
 <details>
@@ -13447,7 +13447,7 @@ static inline UsefulBufC UsefulBuf_Const ( const UsefulBuf UB )
 **Call shape [`UsefulBuf_Const`](../document.lm2#L8802):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Const(input_UB)
+document.binary\qcbor\UsefulBuf_Const(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1818](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1818) · [LMX adapter: document.lm2:8795](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8795)
@@ -13489,7 +13489,7 @@ The results are undefined if `Dest` and `Src` overlap.
 **Call shape [`UsefulBuf_Copy`](../document.lm2#L8907):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
+document.binary\qcbor\UsefulBuf_Copy(input_Dest input_Src)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1851](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1851) · [LMX adapter: document.lm2:8896](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8896)
@@ -13535,7 +13535,7 @@ Dest and goes to `Src.len` @c + `uOffset.`
 **Call shape [`UsefulBuf_CopyOffset`](../document.lm2#L8945):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
+document.binary\qcbor\UsefulBuf_CopyOffset(input_Dest input_uOffset input_Src)
 ```
 
 <details>
@@ -13583,7 +13583,7 @@ will crash, rather than return 1 if they are `NULL` or invalid.
 **Call shape [`UsefulBuf_CopyPtr`](../document.lm2#L8925):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
+document.binary\qcbor\UsefulBuf_CopyPtr(input_Dest input_ptr input_uLen)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1869](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1869) · [LMX adapter: document.lm2:8912](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8912)
@@ -13616,7 +13616,7 @@ size_t UsefulBuf_FindBytes ( UsefulBufC BytesToSearch , UsefulBufC BytesToFind )
 **Call shape [`UsefulBuf_FindBytes`](../document.lm2#L8698):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
+document.binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 ```
 
 <a id="worked-capi_23e430ef57d7f276"></a>
@@ -13625,7 +13625,7 @@ document\binary\qcbor\UsefulBuf_FindBytes(input_BytesToSearch input_BytesToFind)
 Compare the result of `UsefulBuf_FindBytes` with a reference value `expected` of the same type.
 
 ```lm2
-observed :size_t document\binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
+observed :size_t document.binary\qcbor\UsefulBuf_FindBytes(BytesToSearch BytesToFind)
 matches :int (observed = expected)
 ```
 
@@ -13667,7 +13667,7 @@ static inline UsefulBufC UsefulBuf_FromSZ ( const char * szString )
 **Call shape [`UsefulBuf_FromSZ`](../document.lm2#L8814):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_FromSZ(input_szString)
+document.binary\qcbor\UsefulBuf_FromSZ(input_szString)
 ```
 
 <details>
@@ -13710,7 +13710,7 @@ static inline UsefulBufC UsefulBuf_Head ( UsefulBufC UB , size_t uAmount )
 **Call shape [`UsefulBuf_Head`](../document.lm2#L8868):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
+document.binary\qcbor\UsefulBuf_Head(input_UB input_uAmount)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1878](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1878) · [LMX adapter: document.lm2:8859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8859)
@@ -13749,7 +13749,7 @@ UsefulBuf from an empty one and can have the `ptr` `NULL` and the
 **Call shape [`UsefulBuf_IsEmpty`](../document.lm2#L8738):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsEmpty(input_UB)
+document.binary\qcbor\UsefulBuf_IsEmpty(input_UB)
 ```
 
 <details>
@@ -13790,7 +13790,7 @@ static inline int UsefulBuf_IsEmptyC ( UsefulBufC UB )
 **Call shape [`UsefulBuf_IsEmptyC`](../document.lm2#L8709):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
+document.binary\qcbor\UsefulBuf_IsEmptyC(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1800](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1800) · [LMX adapter: document.lm2:8702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -13822,7 +13822,7 @@ static inline int UsefulBuf_IsNULL ( UsefulBuf UB )
 **Call shape [`UsefulBuf_IsNULL`](../document.lm2#L8745):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsNULL(input_UB)
+document.binary\qcbor\UsefulBuf_IsNULL(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1782](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1782) · [LMX adapter: document.lm2:8728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8728)
@@ -13854,7 +13854,7 @@ static inline int UsefulBuf_IsNULLC ( UsefulBufC UB )
 **Call shape [`UsefulBuf_IsNULLC`](../document.lm2#L8716):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsNULLC(input_UB)
+document.binary\qcbor\UsefulBuf_IsNULLC(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1788](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1788) · [LMX adapter: document.lm2:8702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -13886,7 +13886,7 @@ static inline int UsefulBuf_IsNULLOrEmpty ( UsefulBuf UB )
 **Call shape [`UsefulBuf_IsNULLOrEmpty`](../document.lm2#L8752):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
+document.binary\qcbor\UsefulBuf_IsNULLOrEmpty(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1806](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1806) · [LMX adapter: document.lm2:8728](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8728)
@@ -13918,7 +13918,7 @@ static inline int UsefulBuf_IsNULLOrEmptyC ( UsefulBufC UB )
 **Call shape [`UsefulBuf_IsNULLOrEmptyC`](../document.lm2#L8723):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
+document.binary\qcbor\UsefulBuf_IsNULLOrEmptyC(input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1812](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1812) · [LMX adapter: document.lm2:8702](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8702)
@@ -13951,7 +13951,7 @@ size_t UsefulBuf_IsValue ( const UsefulBufC UB , uint8_t uValue )
 **Call shape [`UsefulBuf_IsValue`](../document.lm2#L8993):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
+document.binary\qcbor\UsefulBuf_IsValue(input_UB input_uValue)
 ```
 
 <details>
@@ -14002,7 +14002,7 @@ static inline const void * UsefulBuf_OffsetToPointer ( UsefulBufC UB , size_t uO
 **Call shape [`UsefulBuf_OffsetToPointer`](../document.lm2#L8891):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
+document.binary\qcbor\UsefulBuf_OffsetToPointer(input_UB input_uOffset)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1933](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1933) · [LMX adapter: document.lm2:8882](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8882)
@@ -14035,7 +14035,7 @@ static inline size_t UsefulBuf_PointerToOffset ( UsefulBufC UB , const void * p 
 **Call shape [`UsefulBuf_PointerToOffset`](../document.lm2#L8854):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
+document.binary\qcbor\UsefulBuf_PointerToOffset(input_UB input_p)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1910](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1910) · [LMX adapter: document.lm2:8845](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8845)
@@ -14068,7 +14068,7 @@ static inline UsefulBufC UsefulBuf_Set ( UsefulBuf pDest , uint8_t value )
 **Call shape [`UsefulBuf_Set`](../document.lm2#L8959):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Set(input_pDest input_value)
+document.binary\qcbor\UsefulBuf_Set(input_pDest input_value)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1857](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1857) · [LMX adapter: document.lm2:8950](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8950)
@@ -14106,7 +14106,7 @@ of the tail.
 **Call shape [`UsefulBuf_Tail`](../document.lm2#L8878):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
+document.binary\qcbor\UsefulBuf_Tail(input_UB input_uAmount)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1892](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1892) · [LMX adapter: document.lm2:8859](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8859)
@@ -14148,7 +14148,7 @@ avoid that warning.
 **Call shape [`UsefulBuf_Unconst`](../document.lm2#L8790):**
 
 ```lm2
-document\binary\qcbor\UsefulBuf_Unconst(input_UBC)
+document.binary\qcbor\UsefulBuf_Unconst(input_UBC)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1827](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1827) · [LMX adapter: document.lm2:8773](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-8773)
@@ -14181,7 +14181,7 @@ static int UsefulInputBuf_BytesAvailable ( UsefulInputBuf * pUInBuf , size_t uLe
 **Call shape [`UsefulInputBuf_BytesAvailable`](../document.lm2#L13449):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
+document.binary\qcbor\UsefulInputBuf_BytesAvailable(input_pUInBuf input_uLen)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2345](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2345) · [LMX adapter: document.lm2:13440](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13440)
@@ -14215,7 +14215,7 @@ Returns 0 if the cursor is invalid or corruption of the
 **Call shape [`UsefulInputBuf_BytesUnconsumed`](../document.lm2#L14258):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 ```
 
 <a id="worked-capi_1ff3f3cbafe681ee"></a>
@@ -14224,7 +14224,7 @@ document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(input_pUInBuf)
 Compare the result of `UsefulInputBuf_BytesUnconsumed` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
+measured :size_t document.binary\qcbor\UsefulInputBuf_BytesUnconsumed(pUInBuf)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14269,7 +14269,7 @@ UsefulInputBuf_Init() or UsefulInputBuf_SetBufferLength().
 **Call shape [`UsefulInputBuf_GetBufferLength`](../document.lm2#L14266):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 ```
 
 <a id="worked-capi_1c6121a2b0dd5203"></a>
@@ -14278,7 +14278,7 @@ document\binary\qcbor\UsefulInputBuf_GetBufferLength(input_pUInBuf)
 Compare the result of `UsefulInputBuf_GetBufferLength` with a threshold of 16, including the boundary.
 
 ```lm2
-measured :size_t document\binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
+measured :size_t document.binary\qcbor\UsefulInputBuf_GetBufferLength(pUInBuf)
 atLeast16 :int (measured >= 16)
 ```
 
@@ -14325,7 +14325,7 @@ UsefulInputBuf_GetUsefulBuf() is `NULL.`
 **Call shape [`UsefulInputBuf_GetByte`](../document.lm2#L14325):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetByte(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2377](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2377) · [LMX adapter: document.lm2:14313](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14313)
@@ -14366,7 +14366,7 @@ This advances the position cursor by `uNum` bytes.
 **Call shape [`UsefulInputBuf_GetBytes`](../document.lm2#L13495):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
+document.binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 ```
 
 <a id="worked-capi_2af1126e5036cbb9"></a>
@@ -14375,7 +14375,7 @@ document\binary\qcbor\UsefulInputBuf_GetBytes(input_pUInBuf input_uNum)
 Save the address returned by `UsefulInputBuf_GetBytes` and check it before accessing the data.
 
 ```lm2
-const: address :@ document\binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
+const: address :@ document.binary\qcbor\UsefulInputBuf_GetBytes(pUInBuf uNum)
 hasAddress :int (address != 0)
 ```
 
@@ -14426,7 +14426,7 @@ The input bytes are interpreted in network order (big endian).
 **Call shape [`UsefulInputBuf_GetDouble`](../document.lm2#L14217):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetDouble(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2535](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2535) · [LMX adapter: document.lm2:14209](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14209)
@@ -14478,7 +14478,7 @@ UsefulInputBuf_GetBytes() can stand in for this because they return
 **Call shape [`UsefulInputBuf_GetError`](../document.lm2#L14247):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetError(input_pUInBuf)
 ```
 
 <details>
@@ -14523,7 +14523,7 @@ The input bytes are interpreted in network order (big endian).
 **Call shape [`UsefulInputBuf_GetFloat`](../document.lm2#L14229):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetFloat(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2527](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2527) · [LMX adapter: document.lm2:14221](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14221)
@@ -14560,7 +14560,7 @@ The input bytes are interpreted in network order (big endian).
 **Call shape [`UsefulInputBuf_GetUint16`](../document.lm2#L14285):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetUint16(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2389](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2389) · [LMX adapter: document.lm2:14277](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14277)
@@ -14597,7 +14597,7 @@ The input bytes are interpreted in network order (big endian).
 **Call shape [`UsefulInputBuf_GetUint32`](../document.lm2#L14297):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetUint32(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2427](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2427) · [LMX adapter: document.lm2:14289](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14289)
@@ -14634,7 +14634,7 @@ The input bytes are interpreted in network order (big endian).
 **Call shape [`UsefulInputBuf_GetUint64`](../document.lm2#L14309):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_GetUint64(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2460](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2460) · [LMX adapter: document.lm2:14301](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14301)
@@ -14671,7 +14671,7 @@ returned will always be `uNum.` The position cursor is advanced by
 **Call shape [`UsefulInputBuf_GetUsefulBuf`](../document.lm2#L13480):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
+document.binary\qcbor\UsefulInputBuf_GetUsefulBuf(input_pUInBuf input_uNum)
 ```
 
 <details>
@@ -14712,7 +14712,7 @@ static inline void UsefulInputBuf_Init ( UsefulInputBuf * pUInBuf , UsefulBufC U
 **Call shape [`UsefulInputBuf_Init`](../document.lm2#L13421):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
+document.binary\qcbor\UsefulInputBuf_Init(input_pUInBuf input_UB)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2289](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2289) · [LMX adapter: document.lm2:13414](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13414)
@@ -14745,7 +14745,7 @@ static const void * UsefulInputBuf_OffsetToPointer ( UsefulInputBuf * pUInBuf , 
 **Call shape [`UsefulInputBuf_OffsetToPointer`](../document.lm2#L13508):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
+document.binary\qcbor\UsefulInputBuf_OffsetToPointer(input_pUInBuf input_uOffset)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2357](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2357) · [LMX adapter: document.lm2:13499](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13499)
@@ -14778,7 +14778,7 @@ static size_t UsefulInputBuf_PointerToOffset ( UsefulInputBuf * pUInBuf , const 
 **Call shape [`UsefulInputBuf_PointerToOffset`](../document.lm2#L13435):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
+document.binary\qcbor\UsefulInputBuf_PointerToOffset(input_pUInBuf input_p)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2351](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2351) · [LMX adapter: document.lm2:13426](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13426)
@@ -14812,7 +14812,7 @@ A simple convenience method, should it be useful to get the original input back.
 **Call shape [`UsefulInputBuf_RetrieveUndecodedInput`](../document.lm2#L14205):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_RetrieveUndecodedInput(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2555](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2555) · [LMX adapter: document.lm2:14197](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14197)
@@ -14843,7 +14843,7 @@ static void UsefulInputBuf_Seek ( UsefulInputBuf * pUInBuf , size_t uPos )
 **Call shape [`UsefulInputBuf_Seek`](../document.lm2#L13521):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
+document.binary\qcbor\UsefulInputBuf_Seek(input_pUInBuf input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2309](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2309) · [LMX adapter: document.lm2:13512](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13512)
@@ -14874,7 +14874,7 @@ static void UsefulInputBuf_SetBufferLength ( UsefulInputBuf * pUInBuf , size_t u
 **Call shape [`UsefulInputBuf_SetBufferLength`](../document.lm2#L13465):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
+document.binary\qcbor\UsefulInputBuf_SetBufferLength(input_pUInBuf input_uNewLen)
 ```
 
 <details>
@@ -14916,7 +14916,7 @@ The position that the next bytes will be returned from.
 **Call shape [`UsefulInputBuf_Tell`](../document.lm2#L14273):**
 
 ```lm2
-document\binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
+document.binary\qcbor\UsefulInputBuf_Tell(input_pUInBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2297](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2297) · [LMX adapter: document.lm2:14251](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14251)
@@ -14947,7 +14947,7 @@ void UsefulOutBuf_Advance ( UsefulOutBuf * pUOutBuf , size_t uAmount )
 **Call shape [`UsefulOutBuf_Advance`](../document.lm2#L13722):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
+document.binary\qcbor\UsefulOutBuf_Advance(input_pUOutBuf input_uAmount)
 ```
 
 <details>
@@ -14985,7 +14985,7 @@ static inline void UsefulOutBuf_AppendByte ( UsefulOutBuf * pUOutBuf , uint8_t b
 **Call shape [`UsefulOutBuf_AppendByte`](../document.lm2#L13839):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
+document.binary\qcbor\UsefulOutBuf_AppendByte(input_pUOutBuf input_byte)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2199](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2199) · [LMX adapter: document.lm2:13831](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13831)
@@ -15017,7 +15017,7 @@ static inline void UsefulOutBuf_AppendData ( UsefulOutBuf * pUOutBuf , const voi
 **Call shape [`UsefulOutBuf_AppendData`](../document.lm2#L13634):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
+document.binary\qcbor\UsefulOutBuf_AppendData(input_pUOutBuf input_pBytes input_uLen)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2179](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2179) · [LMX adapter: document.lm2:13624](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13624)
@@ -15048,7 +15048,7 @@ static inline void UsefulOutBuf_AppendDouble ( UsefulOutBuf * pUOutBuf , double 
 **Call shape [`UsefulOutBuf_AppendDouble`](../document.lm2#L13663):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
+document.binary\qcbor\UsefulOutBuf_AppendDouble(input_pUOutBuf input_d)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2234](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2234) · [LMX adapter: document.lm2:13655](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13655)
@@ -15079,7 +15079,7 @@ static inline void UsefulOutBuf_AppendFloat ( UsefulOutBuf * pUOutBuf , float f 
 **Call shape [`UsefulOutBuf_AppendFloat`](../document.lm2#L13692):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
+document.binary\qcbor\UsefulOutBuf_AppendFloat(input_pUOutBuf input_f)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2227](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2227) · [LMX adapter: document.lm2:13684](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13684)
@@ -15110,7 +15110,7 @@ static inline void UsefulOutBuf_AppendString ( UsefulOutBuf * pUOutBuf , const c
 **Call shape [`UsefulOutBuf_AppendString`](../document.lm2#L13589):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
+document.binary\qcbor\UsefulOutBuf_AppendString(input_pUOutBuf input_szString)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2188](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2188) · [LMX adapter: document.lm2:13582](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13582)
@@ -15141,7 +15141,7 @@ static inline void UsefulOutBuf_AppendUint16 ( UsefulOutBuf * pUOutBuf , uint16_
 **Call shape [`UsefulOutBuf_AppendUint16`](../document.lm2#L13750):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
+document.binary\qcbor\UsefulOutBuf_AppendUint16(input_pUOutBuf input_uInteger16)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2206](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2206) · [LMX adapter: document.lm2:13741](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13741)
@@ -15172,7 +15172,7 @@ static inline void UsefulOutBuf_AppendUint32 ( UsefulOutBuf * pUOutBuf , uint32_
 **Call shape [`UsefulOutBuf_AppendUint32`](../document.lm2#L13780):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
+document.binary\qcbor\UsefulOutBuf_AppendUint32(input_pUOutBuf input_uInteger32)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2212](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2212) · [LMX adapter: document.lm2:13771](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13771)
@@ -15203,7 +15203,7 @@ static inline void UsefulOutBuf_AppendUint64 ( UsefulOutBuf * pUOutBuf , uint64_
 **Call shape [`UsefulOutBuf_AppendUint64`](../document.lm2#L13810):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
+document.binary\qcbor\UsefulOutBuf_AppendUint64(input_pUOutBuf input_uInteger64)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2219](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2219) · [LMX adapter: document.lm2:13801](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13801)
@@ -15234,7 +15234,7 @@ static inline void UsefulOutBuf_AppendUsefulBuf ( UsefulOutBuf * pUOutBuf , Usef
 **Call shape [`UsefulOutBuf_AppendUsefulBuf`](../document.lm2#L13563):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
+document.binary\qcbor\UsefulOutBuf_AppendUsefulBuf(input_pUOutBuf input_NewData)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2171](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2171) · [LMX adapter: document.lm2:13555](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13555)
@@ -15266,7 +15266,7 @@ static inline int UsefulOutBuf_AtStart ( UsefulOutBuf * pUOutBuf )
 **Call shape [`UsefulOutBuf_AtStart`](../document.lm2#L14373):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_AtStart(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1991](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1991) · [LMX adapter: document.lm2:14366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
@@ -15304,7 +15304,7 @@ data to `Dest.`
 **Call shape [`UsefulOutBuf_CopyOut`](../document.lm2#L13536):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
+document.binary\qcbor\UsefulOutBuf_CopyOut(input_pUOutBuf input_Dest)
 ```
 
 <details>
@@ -15352,7 +15352,7 @@ UsefulOutBuf.
 **Call shape [`UsefulOutBuf_GetEndPosition`](../document.lm2#L14405):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_GetEndPosition(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1985](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1985) · [LMX adapter: document.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14396)
@@ -15395,7 +15395,7 @@ Possible error conditions are:
 **Call shape [`UsefulOutBuf_GetError`](../document.lm2#L14384):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_GetError(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2242](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2242) · [LMX adapter: document.lm2:14366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
@@ -15445,7 +15445,7 @@ UsefulOutBuf!
 **Call shape [`UsefulOutBuf_GetOutPlace`](../document.lm2#L14343):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_GetOutPlace(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2266](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2266) · [LMX adapter: document.lm2:14330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14330)
@@ -15476,7 +15476,7 @@ void UsefulOutBuf_Init ( UsefulOutBuf * pUOutBuf , UsefulBuf Storage )
 **Call shape [`UsefulOutBuf_Init`](../document.lm2#L13550):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
+document.binary\qcbor\UsefulOutBuf_Init(input_pUOutBuf input_Storage)
 ```
 
 <details>
@@ -15517,7 +15517,7 @@ static inline void UsefulOutBuf_InsertByte ( UsefulOutBuf * pUOutBuf , uint8_t b
 **Call shape [`UsefulOutBuf_InsertByte`](../document.lm2#L13854):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertByte(input_pUOutBuf input_byte input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2019](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2019) · [LMX adapter: document.lm2:13844](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13844)
@@ -15550,7 +15550,7 @@ static inline void UsefulOutBuf_InsertData ( UsefulOutBuf * pUOutBuf , const voi
 **Call shape [`UsefulOutBuf_InsertData`](../document.lm2#L13650):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertData(input_pUOutBuf input_pBytes input_uLen input_uPos)
 ```
 
 <details>
@@ -15589,7 +15589,7 @@ static inline void UsefulOutBuf_InsertDouble ( UsefulOutBuf * pUOutBuf , double 
 **Call shape [`UsefulOutBuf_InsertDouble`](../document.lm2#L13679):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertDouble(input_pUOutBuf input_d input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2162](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2162) · [LMX adapter: document.lm2:13668](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13668)
@@ -15621,7 +15621,7 @@ static inline void UsefulOutBuf_InsertFloat ( UsefulOutBuf * pUOutBuf , float f 
 **Call shape [`UsefulOutBuf_InsertFloat`](../document.lm2#L13708):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertFloat(input_pUOutBuf input_f input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2154](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2154) · [LMX adapter: document.lm2:13697](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13697)
@@ -15653,7 +15653,7 @@ static inline void UsefulOutBuf_InsertString ( UsefulOutBuf * pUOutBuf , const c
 **Call shape [`UsefulOutBuf_InsertString`](../document.lm2#L13603):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertString(input_pUOutBuf input_szString input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2007](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2007) · [LMX adapter: document.lm2:13594](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13594)
@@ -15685,7 +15685,7 @@ static inline void UsefulOutBuf_InsertUint16 ( UsefulOutBuf * pUOutBuf , uint16_
 **Call shape [`UsefulOutBuf_InsertUint16`](../document.lm2#L13766):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertUint16(input_pUOutBuf input_uInteger16 input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2027](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2027) · [LMX adapter: document.lm2:13755](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13755)
@@ -15717,7 +15717,7 @@ static inline void UsefulOutBuf_InsertUint32 ( UsefulOutBuf * pUOutBuf , uint32_
 **Call shape [`UsefulOutBuf_InsertUint32`](../document.lm2#L13796):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertUint32(input_pUOutBuf input_uInteger32 input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2059](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2059) · [LMX adapter: document.lm2:13785](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13785)
@@ -15749,7 +15749,7 @@ static inline void UsefulOutBuf_InsertUint64 ( UsefulOutBuf * pUOutBuf , uint64_
 **Call shape [`UsefulOutBuf_InsertUint64`](../document.lm2#L13826):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertUint64(input_pUOutBuf input_uInteger64 input_uPos)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2093](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2093) · [LMX adapter: document.lm2:13815](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13815)
@@ -15781,7 +15781,7 @@ void UsefulOutBuf_InsertUsefulBuf ( UsefulOutBuf * pUOutBuf , UsefulBufC NewData
 **Call shape [`UsefulOutBuf_InsertUsefulBuf`](../document.lm2#L13577):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
+document.binary\qcbor\UsefulOutBuf_InsertUsefulBuf(input_pUOutBuf input_NewData input_uPos)
 ```
 
 <details>
@@ -15883,7 +15883,7 @@ just calculating the length of the encoded data.
 **Call shape [`UsefulOutBuf_IsBufferNULL`](../document.lm2#L14392):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_IsBufferNULL(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2260](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2260) · [LMX adapter: document.lm2:14366](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14366)
@@ -15915,7 +15915,7 @@ UsefulBufC UsefulOutBuf_OutUBuf ( UsefulOutBuf * pUOutBuf )
 **Call shape [`UsefulOutBuf_OutUBuf`](../document.lm2#L14362):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_OutUBuf(input_pUOutBuf)
 ```
 
 <details>
@@ -15961,7 +15961,7 @@ static inline void UsefulOutBuf_Reset ( UsefulOutBuf * pUOutBuf )
 **Call shape [`UsefulOutBuf_Reset`](../document.lm2#L14424):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_Reset(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:1978](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-1978) · [LMX adapter: document.lm2:14417](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14417)
@@ -15997,7 +15997,7 @@ to UsefulOutBuf_Init().
 **Call shape [`UsefulOutBuf_RetrieveOutputStorage`](../document.lm2#L14351):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_RetrieveOutputStorage(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2281](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2281) · [LMX adapter: document.lm2:14330](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14330)
@@ -16033,7 +16033,7 @@ this.
 **Call shape [`UsefulOutBuf_RoomLeft`](../document.lm2#L14413):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
+document.binary\qcbor\UsefulOutBuf_RoomLeft(input_pUOutBuf)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2248](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2248) · [LMX adapter: document.lm2:14396](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-14396)
@@ -16067,7 +16067,7 @@ UsefulBufC UsefulOutBuf_SubString ( UsefulOutBuf * pUOutBuf , const size_t uStar
 **Call shape [`UsefulOutBuf_SubString`](../document.lm2#L13619):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
+document.binary\qcbor\UsefulOutBuf_SubString(input_pUOutBuf input_uStart input_uLen)
 ```
 
 <details>
@@ -16113,7 +16113,7 @@ this.
 **Call shape [`UsefulOutBuf_WillItFit`](../document.lm2#L13736):**
 
 ```lm2
-document\binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
+document.binary\qcbor\UsefulOutBuf_WillItFit(input_pUOutBuf input_uLen)
 ```
 
 **Implementation in header:** [UsefulBuf.h:2254](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Finc%2Fqcbor%2FUsefulBuf.h&lang=en#line-2254) · [LMX adapter: document.lm2:13726](../../../../html/read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdocument.lm2&lang=en#line-13726)
@@ -16150,7 +16150,7 @@ consequence is the wrong description.
 **Call shape [`qcbor_err_to_str`](../document.lm2#L8661):**
 
 ```lm2
-document\binary\qcbor\qcbor_err_to_str(input_uErr)
+document.binary\qcbor\qcbor_err_to_str(input_uErr)
 ```
 
 **C implementation:** [qcbor_err_to_str.c:22](../../../../html/read.html?doc=third_party%2Flmx_c99_compact%2Fvendor%2Fqcbor%2Fsrc%2Fqcbor_err_to_str.c&lang=en#line-22)

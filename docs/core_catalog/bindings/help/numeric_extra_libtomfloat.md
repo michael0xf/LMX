@@ -9,11 +9,11 @@ Create two `mp_float` values with equal precision, set to 1 and 2. Compare them 
 
 ```lm2
 ComparePrecise:
-    first :@number\real\libtomfloat\mp_float
-    second :@number\real\libtomfloat\mp_float
+    first :@number.real\libtomfloat\mp_float
+    second :@number.real\libtomfloat\mp_float
     return: int
     run:
-        return: number\real\libtomfloat\mpf_cmp(first second)
+        return: number.real\libtomfloat\mpf_cmp(first second)
 ```
 
 The negative result −1 places the first number before the second in ascending order.
@@ -61,7 +61,7 @@ int mpf_abs ( mp_float * a , mp_float * b )
 **Call shape [`mpf_abs`](../number.lm2#L18135):**
 
 ```lm2
-number\real\libtomfloat\mpf_abs(input_a input_b)
+number.real\libtomfloat\mpf_abs(input_a input_b)
 ```
 
 <a id="worked-capi_87cafad4034d4a0a"></a>
@@ -70,7 +70,7 @@ number\real\libtomfloat\mpf_abs(input_a input_b)
 Compare the result of `mpf_abs` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number\real\libtomfloat\mpf_abs(a b), matches := observed = expected
+int: observed := number.real\libtomfloat\mpf_abs(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -122,7 +122,7 @@ int mpf_acos ( mp_float * a , mp_float * b )
 **Call shape [`mpf_acos`](../number.lm2#L18142):**
 
 ```lm2
-number\real\libtomfloat\mpf_acos(input_a input_b)
+number.real\libtomfloat\mpf_acos(input_a input_b)
 ```
 
 <details>
@@ -173,7 +173,7 @@ int mpf_add ( mp_float * a , mp_float * b , mp_float * c )
 **Call shape [`mpf_add`](../number.lm2#L18276):**
 
 ```lm2
-number\real\libtomfloat\mpf_add(input_a input_b input_c)
+number.real\libtomfloat\mpf_add(input_a input_b input_c)
 ```
 
 <details>
@@ -211,19 +211,19 @@ include: "../bindings/extensions/numeric_extra_libtomfloat.lm2"
 ExtendedPrecisionIncrement:
     return: int
     run:
-        number\real\libtomfloat\mp_float: one epsilon sum difference
-        Standard\assert(number\real\mpf_init(@one 256) = LibTomFloatNative\okay() && number\real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
-        Standard\assert(number\real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number\real\mpf_init(@difference 256) = LibTomFloatNative\okay())
-        Standard\assert(number\real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number\real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
+        number.real\libtomfloat\mp_float: one epsilon sum difference
+        Standard\assert(number.real\mpf_init(@one 256) = LibTomFloatNative\okay() && number.real\mpf_init(@epsilon 256) = LibTomFloatNative\okay())
+        Standard\assert(number.real\mpf_init(@sum 256) = LibTomFloatNative\okay() && number.real\mpf_init(@difference 256) = LibTomFloatNative\okay())
+        Standard\assert(number.real\mpf_const_d(@one 1) = LibTomFloatNative\okay() && number.real\mpf_const_d(@epsilon 1) = LibTomFloatNative\okay())
         epsilon\exp := epsilon\exp - 100
-        Standard\assert(number\real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
-        Standard\assert(number\real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
-        Standard\assert(number\real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
+        Standard\assert(number.real\mpf_add(@one @epsilon @sum) = LibTomFloatNative\okay())
+        Standard\assert(number.real\mpf_sub(@sum @one @difference) = LibTomFloatNative\okay())
+        Standard\assert(number.real\mpf_cmp(@difference @epsilon) = LibTomFloatNative\equal())
         Standard\assert(LibTomFloatNative\isZero(@difference) = LibTomFloatNative\no())
-        number\real\mpf_clear(@difference)
-        number\real\mpf_clear(@sum)
-        number\real\mpf_clear(@epsilon)
-        number\real\mpf_clear(@one)
+        number.real\mpf_clear(@difference)
+        number.real\mpf_clear(@sum)
+        number.real\mpf_clear(@epsilon)
+        number.real\mpf_clear(@one)
         Standard\puts("LibTomFloat: 2^-100 survives addition to and subtraction from 1")
         return: 0
 ```
@@ -257,7 +257,7 @@ int mpf_add_d ( mp_float * a , long b , mp_float * c )
 **Call shape [`mpf_add_d`](../number.lm2#L17996):**
 
 ```lm2
-number\real\libtomfloat\mpf_add_d(input_a input_b input_c)
+number.real\libtomfloat\mpf_add_d(input_a input_b input_c)
 ```
 
 <details>
@@ -307,7 +307,7 @@ int mpf_asin ( mp_float * a , mp_float * b )
 **Call shape [`mpf_asin`](../number.lm2#L18149):**
 
 ```lm2
-number\real\libtomfloat\mpf_asin(input_a input_b)
+number.real\libtomfloat\mpf_asin(input_a input_b)
 ```
 
 <details>
@@ -357,7 +357,7 @@ int mpf_atan ( mp_float * a , mp_float * b )
 **Call shape [`mpf_atan`](../number.lm2#L18156):**
 
 ```lm2
-number\real\libtomfloat\mpf_atan(input_a input_b)
+number.real\libtomfloat\mpf_atan(input_a input_b)
 ```
 
 <details>
@@ -394,7 +394,7 @@ void mpf_clear ( mp_float * a )
 **Call shape [`mpf_clear`](../number.lm2#L18124):**
 
 ```lm2
-number\real\libtomfloat\mpf_clear(input_a)
+number.real\libtomfloat\mpf_clear(input_a)
 ```
 
 <details>
@@ -469,7 +469,7 @@ int mpf_cmp ( mp_float * a , mp_float * b )
 **Call shape [`mpf_cmp`](../number.lm2#L18163):**
 
 ```lm2
-number\real\libtomfloat\mpf_cmp(input_a input_b)
+number.real\libtomfloat\mpf_cmp(input_a input_b)
 ```
 
 <details>
@@ -520,7 +520,7 @@ int mpf_cmp_d ( mp_float * a , long b , int * res )
 **Call shape [`mpf_cmp_d`](../number.lm2#L17981):**
 
 ```lm2
-number\real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
+number.real\libtomfloat\mpf_cmp_d(input_a input_b input_res)
 ```
 
 <details>
@@ -567,7 +567,7 @@ int mpf_const_0 ( mp_float * a )
 **Call shape [`mpf_const_0`](../number.lm2#L18031):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_0(input_a)
+number.real\libtomfloat\mpf_const_0(input_a)
 ```
 
 <a id="worked-capi_f730f5dac6fc7c4d"></a>
@@ -576,7 +576,7 @@ number\real\libtomfloat\mpf_const_0(input_a)
 Compare the result of `mpf_const_0` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number\real\libtomfloat\mpf_const_0(a), matches := observed = expected
+int: observed := number.real\libtomfloat\mpf_const_0(a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -617,7 +617,7 @@ int mpf_const_1pi ( mp_float * a )
 **Call shape [`mpf_const_1pi`](../number.lm2#L18037):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_1pi(input_a)
+number.real\libtomfloat\mpf_const_1pi(input_a)
 ```
 
 <details>
@@ -666,7 +666,7 @@ int mpf_const_1r2 ( mp_float * a )
 **Call shape [`mpf_const_1r2`](../number.lm2#L18043):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_1r2(input_a)
+number.real\libtomfloat\mpf_const_1r2(input_a)
 ```
 
 <details>
@@ -715,7 +715,7 @@ int mpf_const_2pi ( mp_float * a )
 **Call shape [`mpf_const_2pi`](../number.lm2#L18049):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_2pi(input_a)
+number.real\libtomfloat\mpf_const_2pi(input_a)
 ```
 
 <details>
@@ -764,7 +764,7 @@ int mpf_const_2rpi ( mp_float * a )
 **Call shape [`mpf_const_2rpi`](../number.lm2#L18055):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_2rpi(input_a)
+number.real\libtomfloat\mpf_const_2rpi(input_a)
 ```
 
 <details>
@@ -814,7 +814,7 @@ int mpf_const_d ( mp_float * a , long d )
 **Call shape [`mpf_const_d`](../number.lm2#L17966):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_d(input_a input_d)
+number.real\libtomfloat\mpf_const_d(input_a input_d)
 ```
 
 <details>
@@ -863,7 +863,7 @@ int mpf_const_e ( mp_float * a )
 **Call shape [`mpf_const_e`](../number.lm2#L18061):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_e(input_a)
+number.real\libtomfloat\mpf_const_e(input_a)
 ```
 
 <details>
@@ -912,7 +912,7 @@ int mpf_const_l10e ( mp_float * a )
 **Call shape [`mpf_const_l10e`](../number.lm2#L18067):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_l10e(input_a)
+number.real\libtomfloat\mpf_const_l10e(input_a)
 ```
 
 <details>
@@ -961,7 +961,7 @@ int mpf_const_l2e ( mp_float * a )
 **Call shape [`mpf_const_l2e`](../number.lm2#L18073):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_l2e(input_a)
+number.real\libtomfloat\mpf_const_l2e(input_a)
 ```
 
 <details>
@@ -1010,7 +1010,7 @@ int mpf_const_le2 ( mp_float * a )
 **Call shape [`mpf_const_le2`](../number.lm2#L18079):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_le2(input_a)
+number.real\libtomfloat\mpf_const_le2(input_a)
 ```
 
 <details>
@@ -1060,7 +1060,7 @@ int mpf_const_ln_d ( mp_float * a , long b )
 **Call shape [`mpf_const_ln_d`](../number.lm2#L17947):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_ln_d(input_a input_b)
+number.real\libtomfloat\mpf_const_ln_d(input_a input_b)
 ```
 
 <details>
@@ -1109,7 +1109,7 @@ int mpf_const_pi ( mp_float * a )
 **Call shape [`mpf_const_pi`](../number.lm2#L18085):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi(input_a)
+number.real\libtomfloat\mpf_const_pi(input_a)
 ```
 
 <details>
@@ -1148,7 +1148,7 @@ int mpf_const_pi2 ( mp_float * a )
 **Call shape [`mpf_const_pi2`](../number.lm2#L18091):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi2(input_a)
+number.real\libtomfloat\mpf_const_pi2(input_a)
 ```
 
 <details>
@@ -1197,7 +1197,7 @@ int mpf_const_pi4 ( mp_float * a )
 **Call shape [`mpf_const_pi4`](../number.lm2#L18097):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_pi4(input_a)
+number.real\libtomfloat\mpf_const_pi4(input_a)
 ```
 
 <details>
@@ -1246,7 +1246,7 @@ int mpf_const_r2 ( mp_float * a )
 **Call shape [`mpf_const_r2`](../number.lm2#L18103):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_r2(input_a)
+number.real\libtomfloat\mpf_const_r2(input_a)
 ```
 
 <details>
@@ -1296,7 +1296,7 @@ int mpf_const_sqrt_d ( mp_float * a , long b )
 **Call shape [`mpf_const_sqrt_d`](../number.lm2#L17954):**
 
 ```lm2
-number\real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
+number.real\libtomfloat\mpf_const_sqrt_d(input_a input_b)
 ```
 
 <details>
@@ -1346,7 +1346,7 @@ int mpf_copy ( mp_float * src , mp_float * dest )
 **Call shape [`mpf_copy`](../number.lm2#L18319):**
 
 ```lm2
-number\real\libtomfloat\mpf_copy(input_src input_dest)
+number.real\libtomfloat\mpf_copy(input_src input_dest)
 ```
 
 <details>
@@ -1394,7 +1394,7 @@ int mpf_cos ( mp_float * a , mp_float * b )
 **Call shape [`mpf_cos`](../number.lm2#L18170):**
 
 ```lm2
-number\real\libtomfloat\mpf_cos(input_a input_b)
+number.real\libtomfloat\mpf_cos(input_a input_b)
 ```
 
 <a id="worked-capi_d5aa6643b3cc0f87"></a>
@@ -1403,7 +1403,7 @@ number\real\libtomfloat\mpf_cos(input_a input_b)
 Compare the result of `mpf_cos` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number\real\libtomfloat\mpf_cos(a b), matches := observed = expected
+int: observed := number.real\libtomfloat\mpf_cos(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -1446,7 +1446,7 @@ int mpf_div ( mp_float * a , mp_float * b , mp_float * c )
 **Call shape [`mpf_div`](../number.lm2#L18284):**
 
 ```lm2
-number\real\libtomfloat\mpf_div(input_a input_b input_c)
+number.real\libtomfloat\mpf_div(input_a input_b input_c)
 ```
 
 <details>
@@ -1496,7 +1496,7 @@ int mpf_div_2 ( mp_float * a , mp_float * b )
 **Call shape [`mpf_div_2`](../number.lm2#L18177):**
 
 ```lm2
-number\real\libtomfloat\mpf_div_2(input_a input_b)
+number.real\libtomfloat\mpf_div_2(input_a input_b)
 ```
 
 <details>
@@ -1547,7 +1547,7 @@ int mpf_div_d ( mp_float * a , long b , mp_float * c )
 **Call shape [`mpf_div_d`](../number.lm2#L18004):**
 
 ```lm2
-number\real\libtomfloat\mpf_div_d(input_a input_b input_c)
+number.real\libtomfloat\mpf_div_d(input_a input_b input_c)
 ```
 
 <details>
@@ -1595,7 +1595,7 @@ void mpf_exch ( mp_float * a , mp_float * b )
 **Call shape [`mpf_exch`](../number.lm2#L18264):**
 
 ```lm2
-number\real\libtomfloat\mpf_exch(input_a input_b)
+number.real\libtomfloat\mpf_exch(input_a input_b)
 ```
 
 <details>
@@ -1643,7 +1643,7 @@ int mpf_exp ( mp_float * a , mp_float * b )
 **Call shape [`mpf_exp`](../number.lm2#L18184):**
 
 ```lm2
-number\real\libtomfloat\mpf_exp(input_a input_b)
+number.real\libtomfloat\mpf_exp(input_a input_b)
 ```
 
 <details>
@@ -1709,7 +1709,7 @@ int mpf_init ( mp_float * a , long radix )
 **Call shape [`mpf_init`](../number.lm2#L17928):**
 
 ```lm2
-number\real\libtomfloat\mpf_init(input_a input_radix)
+number.real\libtomfloat\mpf_init(input_a input_radix)
 ```
 
 <details>
@@ -1759,7 +1759,7 @@ int mpf_init_copy ( mp_float * a , mp_float * b )
 **Call shape [`mpf_init_copy`](../number.lm2#L18191):**
 
 ```lm2
-number\real\libtomfloat\mpf_init_copy(input_a input_b)
+number.real\libtomfloat\mpf_init_copy(input_a input_b)
 ```
 
 <details>
@@ -1837,7 +1837,7 @@ int mpf_inv ( mp_float * a , mp_float * b )
 **Call shape [`mpf_inv`](../number.lm2#L18198):**
 
 ```lm2
-number\real\libtomfloat\mpf_inv(input_a input_b)
+number.real\libtomfloat\mpf_inv(input_a input_b)
 ```
 
 <details>
@@ -1877,7 +1877,7 @@ int mpf_invsqrt ( mp_float * a , mp_float * b )
 **Call shape [`mpf_invsqrt`](../number.lm2#L18205):**
 
 ```lm2
-number\real\libtomfloat\mpf_invsqrt(input_a input_b)
+number.real\libtomfloat\mpf_invsqrt(input_a input_b)
 ```
 
 <details>
@@ -1916,7 +1916,7 @@ int mpf_iterations ( mp_float * a )
 **Call shape [`mpf_iterations`](../number.lm2#L18109):**
 
 ```lm2
-number\real\libtomfloat\mpf_iterations(input_a)
+number.real\libtomfloat\mpf_iterations(input_a)
 ```
 
 <details>
@@ -1964,7 +1964,7 @@ int mpf_ln ( mp_float * a , mp_float * b )
 **Call shape [`mpf_ln`](../number.lm2#L18212):**
 
 ```lm2
-number\real\libtomfloat\mpf_ln(input_a input_b)
+number.real\libtomfloat\mpf_ln(input_a input_b)
 ```
 
 <a id="worked-capi_69c7250e3bd01b34"></a>
@@ -1973,7 +1973,7 @@ number\real\libtomfloat\mpf_ln(input_a input_b)
 Compare the result of `mpf_ln` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number\real\libtomfloat\mpf_ln(a b), matches := observed = expected
+int: observed := number.real\libtomfloat\mpf_ln(a b), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2018,7 +2018,7 @@ int mpf_mul ( mp_float * a , mp_float * b , mp_float * c )
 **Call shape [`mpf_mul`](../number.lm2#L18292):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul(input_a input_b input_c)
+number.real\libtomfloat\mpf_mul(input_a input_b input_c)
 ```
 
 <details>
@@ -2068,7 +2068,7 @@ int mpf_mul_2 ( mp_float * a , mp_float * b )
 **Call shape [`mpf_mul_2`](../number.lm2#L18219):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul_2(input_a input_b)
+number.real\libtomfloat\mpf_mul_2(input_a input_b)
 ```
 
 <details>
@@ -2119,7 +2119,7 @@ int mpf_mul_d ( mp_float * a , long b , mp_float * c )
 **Call shape [`mpf_mul_d`](../number.lm2#L18012):**
 
 ```lm2
-number\real\libtomfloat\mpf_mul_d(input_a input_b input_c)
+number.real\libtomfloat\mpf_mul_d(input_a input_b input_c)
 ```
 
 <details>
@@ -2169,7 +2169,7 @@ int mpf_neg ( mp_float * a , mp_float * b )
 **Call shape [`mpf_neg`](../number.lm2#L18226):**
 
 ```lm2
-number\real\libtomfloat\mpf_neg(input_a input_b)
+number.real\libtomfloat\mpf_neg(input_a input_b)
 ```
 
 <details>
@@ -2218,7 +2218,7 @@ int mpf_normalize ( mp_float * a )
 **Call shape [`mpf_normalize`](../number.lm2#L18115):**
 
 ```lm2
-number\real\libtomfloat\mpf_normalize(input_a)
+number.real\libtomfloat\mpf_normalize(input_a)
 ```
 
 <a id="worked-capi_84d532432567cdf5"></a>
@@ -2227,7 +2227,7 @@ number\real\libtomfloat\mpf_normalize(input_a)
 Compare the result of `mpf_normalize` with a reference value `expected` of the same type.
 
 ```lm2
-int: observed := number\real\libtomfloat\mpf_normalize(a), matches := observed = expected
+int: observed := number.real\libtomfloat\mpf_normalize(a), matches := observed = expected
 ```
 
 The call runs once. On a mismatch both the actual and expected values remain available.
@@ -2279,7 +2279,7 @@ int mpf_normalize_to ( mp_float * a , long radix )
 **Call shape [`mpf_normalize_to`](../number.lm2#L17935):**
 
 ```lm2
-number\real\libtomfloat\mpf_normalize_to(input_a input_radix)
+number.real\libtomfloat\mpf_normalize_to(input_a input_radix)
 ```
 
 <details>
@@ -2328,7 +2328,7 @@ int mpf_pow ( mp_float * a , mp_float * b , mp_float * c )
 **Call shape [`mpf_pow`](../number.lm2#L18300):**
 
 ```lm2
-number\real\libtomfloat\mpf_pow(input_a input_b input_c)
+number.real\libtomfloat\mpf_pow(input_a input_b input_c)
 ```
 
 <details>
@@ -2368,7 +2368,7 @@ int mpf_sin ( mp_float * a , mp_float * b )
 **Call shape [`mpf_sin`](../number.lm2#L18233):**
 
 ```lm2
-number\real\libtomfloat\mpf_sin(input_a input_b)
+number.real\libtomfloat\mpf_sin(input_a input_b)
 ```
 
 <details>
@@ -2408,7 +2408,7 @@ int mpf_sqr ( mp_float * a , mp_float * b )
 **Call shape [`mpf_sqr`](../number.lm2#L18240):**
 
 ```lm2
-number\real\libtomfloat\mpf_sqr(input_a input_b)
+number.real\libtomfloat\mpf_sqr(input_a input_b)
 ```
 
 <details>
@@ -2458,7 +2458,7 @@ int mpf_sqrt ( mp_float * a , mp_float * b )
 **Call shape [`mpf_sqrt`](../number.lm2#L18247):**
 
 ```lm2
-number\real\libtomfloat\mpf_sqrt(input_a input_b)
+number.real\libtomfloat\mpf_sqrt(input_a input_b)
 ```
 
 <details>
@@ -2499,7 +2499,7 @@ int mpf_sub ( mp_float * a , mp_float * b , mp_float * c )
 **Call shape [`mpf_sub`](../number.lm2#L18308):**
 
 ```lm2
-number\real\libtomfloat\mpf_sub(input_a input_b input_c)
+number.real\libtomfloat\mpf_sub(input_a input_b input_c)
 ```
 
 <details>
@@ -2550,7 +2550,7 @@ int mpf_sub_d ( mp_float * a , long b , mp_float * c )
 **Call shape [`mpf_sub_d`](../number.lm2#L18020):**
 
 ```lm2
-number\real\libtomfloat\mpf_sub_d(input_a input_b input_c)
+number.real\libtomfloat\mpf_sub_d(input_a input_b input_c)
 ```
 
 <details>
@@ -2600,7 +2600,7 @@ int mpf_tan ( mp_float * a , mp_float * b )
 **Call shape [`mpf_tan`](../number.lm2#L18254):**
 
 ```lm2
-number\real\libtomfloat\mpf_tan(input_a input_b)
+number.real\libtomfloat\mpf_tan(input_a input_b)
 ```
 
 <details>

@@ -431,12 +431,10 @@ A prepared statement is a parsed query with parameter slots. Binding fills those
 db is an open SQLite connection; sql is the C string SELECT name FROM moons WHERE radius > ?1. stmt_out and tail_out point to writable output variables.
 
 ```lmx
-db\sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
+db.sql\sqlite3\prepare_v2(db sql -1 stmt_out tail_out)
 ```
 
 After successful preparation, stmt_out holds the statement handle. The ?1 placeholder remains a slot for a value; the SQL grammar has already been parsed.
-
-Example and operations: [db\\sql\\sqlite3\\prepare\_v2](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-25593).
 
 <a id="reading-figure-4"></a>
 
@@ -451,12 +449,10 @@ Prepare fixes the grammar; the value arrives later.
 stmt is the successfully prepared statement from the previous example. The first parameter has index 1.
 
 ```lmx
-db\sql\sqlite3\bind_int(stmt 1 100)
+db.sql\sqlite3\bind_int(stmt 1 100)
 ```
 
 The number 100 becomes the value in radius > ?1. Binding passes a value rather than turning the number into a new SQL-text fragment.
-
-Example and operations: [db\\sql\\sqlite3\\bind\_int](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-27667).
 
 <a id="reading-figure-5"></a>
 
@@ -475,12 +471,10 @@ A transaction groups changes into work that is committed or rolled back together
 stmt is prepared and binding succeeded. One call takes one execution step.
 
 ```lmx
-db\sql\sqlite3\step(stmt)
+db.sql\sqlite3\step(stmt)
 ```
 
 SQLITE_ROW means a row is available; SQLITE_DONE means completion; inspect other results as status values. Finalize the statement after finishing.
-
-Example and operations: [db\\sql\\sqlite3\\step](../read.html?doc=docs%2Fcore_catalog%2Fbindings%2Fdb.lm2&lang=en#line-28921).
 
 <a id="reading-figure-6"></a>
 
